@@ -87,14 +87,14 @@ const showAfter = hasPhase(captures.after);
       <span class="ribbon ribbon--v" aria-hidden="true"></span>
       <span class="ribbon ribbon--h" aria-hidden="true"></span>
       <svg class="big-bow" aria-hidden="true"><use href="#i-bow" /></svg>
-      <div class="wrap">
-        <div class:list={['gift-tag', 'paper-tag', { 'has-people': d.people }]} data-gift={d.day}>
-          {d.people && (
-            <figure class="people">
-              <Image src={d.people.src} alt={d.people.alt} widths={[360, 720]} sizes="(min-width: 52rem) 300px, 80vw" loading="eager" decoding="async" draggable="false" />
-              {d.people.credit && <figcaption>{d.people.credit}</figcaption>}
-            </figure>
-          )}
+      <div class="wrap gift-wrap">
+        {d.people && (
+          <figure class="polaroid">
+            <Image src={d.people.src} alt={d.people.alt} widths={[280, 560]} sizes="(min-width: 52rem) 260px, 60vw" loading="eager" decoding="async" draggable="false" />
+            <figcaption>{d.org.name}{d.people.credit && <span class="visually-hidden">. {d.people.credit}</span>}</figcaption>
+          </figure>
+        )}
+        <div class="gift-tag paper-tag" data-gift={d.day}>
           <p class="kicker">Day {d.day} · {date}</p>
           <h1>{d.org.name}</h1>
           {d.about && (
@@ -278,42 +278,59 @@ const showAfter = hasPhase(captures.after);
     65% { rotate: -1.8deg; }
     100% { rotate: -0.8deg; }
   }
-  /* Lead with people (docs/science-led-design.md, rule 1). On wide screens the
-     photo sits beside the tag's text; on phones it leads, above the name. */
-  .people {
-    margin: 0 0 1rem;
+  /* Lead with people (docs/science-led-design.md, rule 1): the day's own
+     photo, pinned to the wrapping paper as a polaroid beside the gift tag,
+     so the tag itself stays clean. */
+  .gift-wrap {
+    position: relative;
+    display: grid;
+    justify-items: start;
   }
-  .people :global(img) {
+  .polaroid {
+    position: relative;
+    z-index: 3;
+    width: min(62vw, 240px);
+    margin: 0 0 1.25rem 0.5rem;
+    padding: 8px 8px 0;
+    background: #fbf7ef;
+    rotate: -3deg;
+    box-shadow: 0 16px 18px -12px rgb(0 0 0 / 0.7);
+  }
+  .polaroid::before {
+    content: '';
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #f07386, var(--cranberry) 60%, #7a1626);
+    box-shadow: 0 3px 3px rgb(0 0 0 / 0.45);
+  }
+  .polaroid :global(img) {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 1;
     object-fit: cover;
-    object-position: 50% 32%;
-    border-radius: 12px;
+    object-position: 50% 30%;
   }
-  .people figcaption {
-    margin-top: 0.35rem;
-    font-size: var(--step--1);
-    color: var(--ink-soft);
+  .polaroid figcaption {
+    padding: 0.35rem 0 0.5rem;
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--ink);
   }
   @media (min-width: 52rem) {
-    .gift-tag.has-people {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 17rem;
-      column-gap: 2rem;
-      max-width: 60rem;
-    }
-    .gift-tag.has-people > :not(.people) {
-      grid-column: 1;
-    }
-    .gift-tag.has-people .people {
-      grid-column: 2;
-      grid-row: 1 / span 8;
-      align-self: start;
+    .polaroid {
+      position: absolute;
+      right: clamp(2rem, 9vw, 9rem);
+      top: 50%;
+      translate: 0 -50%;
       margin: 0;
-    }
-    .gift-tag.has-people .people :global(img) {
-      aspect-ratio: 4 / 5;
+      width: clamp(200px, 20vw, 260px);
+      rotate: 4deg;
     }
   }
   .gift-tag h1 {

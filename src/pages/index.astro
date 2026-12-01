@@ -66,39 +66,70 @@ const fPublished = featured?.status === 'published';
   ogAlt="Elf Day share card: the words Elf Day on a kraft shop sign, and wrapped parcels on a windowsill in front of a workshop window that looks out on the Front Range at night."
   jsonLd={jsonLd}
 >
-  <section class="hero" id="top" aria-labelledby="hero-title">
+  <section class="hero room" id="top" aria-labelledby="hero-title">
+    <!-- One room at night: a single pendant lamp lights the wall, the sign,
+         the window and the parcel. Everything sits on one oak ledge. -->
+    <div class="lamp" aria-hidden="true">
+      <span class="lamp-cord"></span>
+      <svg class="lamp-shade" viewBox="0 0 80 46" focusable="false">
+        <path d="M40 2c-5 0-8 3-8 7v3C18 14 6 24 3 40h74c-3-16-15-26-29-28V9c0-4-3-7-8-7Z" fill="#3a2a1c" />
+        <path d="M3 40h74v3a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3Z" fill="#6a4a2c" />
+        <path d="M14 26c6-6 14-9 22-10" stroke="#fff3dc" stroke-opacity=".18" stroke-width="2" fill="none" stroke-linecap="round" />
+      </svg>
+      <span class="lamp-bulb"></span>
+    </div>
+
     <div class="wrap hero-grid">
+      <div class="sign">
+        <span class="twine" aria-hidden="true"></span>
+        <h1 id="hero-title">
+          <span class="h1-main">Elf Day</span><span class="visually-hidden">: </span>
+          <span class="h1-sub">31 Denver nonprofit websites, rebuilt as gifts</span>
+        </h1>
+        <p class="sign-foot">December 2026, Denver</p>
+      </div>
+
       <div class="hero-copy">
-        <div class="sign">
-          <span class="twine" aria-hidden="true"></span>
-          <h1 id="hero-title">
-            <span class="h1-main">Elf Day</span><span class="visually-hidden">: </span>
-            <span class="h1-sub">31 Denver nonprofit websites, rebuilt as gifts</span>
-          </h1>
-          <p class="sign-foot">December 2026, Denver</p>
-        </div>
         <p class="lede">
           Every day in December, <a href="https://www.rolln.ai/" rel="noopener">rolln</a> rebuilds one Denver-area
           nonprofit’s website from scratch, using its own words and photos.{' '}
           <span class="lede-more">Each parcel on the wall opens to the before and after, the demo, the open-source repo, and the AI tokens it took.</span>
         </p>
         <p class="wall-link"><a href="#calendar">See all 31 days on the wall</a></p>
+        {totals.published > 0 ? (
+          <dl class="tally" aria-label="Running totals">
+            <div>
+              <dt>Gifts unwrapped</dt>
+              <dd><Odometer value={`${totals.published}`} size="md" /><span class="of">of {DAYS_IN_MONTH}</span></dd>
+            </div>
+            <div>
+              <dt>Tokens spent</dt>
+              <dd><Odometer value={fmtInt(totals.tokens)} size="md" /></dd>
+            </div>
+            <div>
+              <dt>At list price</dt>
+              <dd><Odometer value={fmtUsd(totals.usd)} size="md" /></dd>
+            </div>
+          </dl>
+        ) : (
+          <p class="tally-note">The token tally starts when the first gift is unwrapped.</p>
+        )}
       </div>
 
       {featured && f && (
         <div class="scene">
           <WorkshopWindow />
+          {f.people && (
+            <figure class="polaroid">
+              <Image src={f.people.src} alt={f.people.alt} widths={[200, 400]} sizes="(min-width: 56rem) 168px, 112px" loading="eager" decoding="async" draggable="false" />
+              <figcaption>{f.org.name}{f.people.credit && <span class="visually-hidden">. {f.people.credit}</span>}</figcaption>
+            </figure>
+          )}
           <div class="sill-row">
             <div class="today-parcel">
               <Door door={featured} variant="hero" />
             </div>
             <div class="today-tag paper-tag">
-              {f.people && (
-                <figure class="today-photo">
-                  <Image src={f.people.src} alt={f.people.alt} widths={[320, 640]} sizes="(min-width: 56rem) 336px, 60vw" loading="eager" decoding="async" draggable="false" />
-                  {f.people.credit && <figcaption>{f.people.credit}</figcaption>}
-                </figure>
-              )}
               <p class="kicker">{fPublished ? 'Just unwrapped' : 'On the workbench now'} · {featured.longDate}</p>
               <h2 class="today-name">{f.org.name}</h2>
               {fPublished ? (
@@ -118,34 +149,16 @@ const fPublished = featured?.status === 'published';
               )}
             </div>
           </div>
-          <div class="sill" aria-hidden="true"></div>
+          <div class="scene-ledge" aria-hidden="true"></div>
         </div>
       )}
     </div>
+    <div class="ledge" aria-hidden="true"></div>
+    <div class="wainscot" aria-hidden="true"></div>
 
-    <div class="wrap">
-      {totals.published > 0 ? (
-        <dl class="tally" aria-label="Running totals">
-          <div>
-            <dt>Gifts unwrapped</dt>
-            <dd><Odometer value={`${totals.published}`} size="md" /><span class="of">of {DAYS_IN_MONTH}</span></dd>
-          </div>
-          <div>
-            <dt>Tokens spent</dt>
-            <dd><Odometer value={fmtInt(totals.tokens)} size="md" /></dd>
-          </div>
-          <div>
-            <dt>At list price</dt>
-            <dd><Odometer value={fmtUsd(totals.usd)} size="md" /></dd>
-          </div>
-        </dl>
-      ) : (
-        <p class="tally-note">The token tally starts when the first gift is unwrapped.</p>
-      )}
-    </div>
   </section>
 
-  <section class="workshop" id="calendar" aria-labelledby="wall-title">
+  <section class="workshop lit" id="calendar" aria-labelledby="wall-title">
     <div class="wrap">
       <header class="section-head">
         <h2 id="wall-title">The workshop wall</h2>
@@ -159,7 +172,7 @@ const fPublished = featured?.status === 'published';
     </div>
   </section>
 
-  <section class="how" id="how" aria-labelledby="how-title">
+  <section class="how lit" id="how" aria-labelledby="how-title">
     <div class="wrap">
       <div class="slip">
         <header class="slip-head">
@@ -184,7 +197,7 @@ const fPublished = featured?.status === 'published';
     </div>
   </section>
 
-  <section class="faq" id="faq" aria-labelledby="faq-title">
+  <section class="faq lit" id="faq" aria-labelledby="faq-title">
     <div class="wrap narrow">
       <h2 id="faq-title">Questions</h2>
       {faq.map((f) => (
@@ -198,19 +211,108 @@ const fPublished = featured?.status === 'published';
 </Base>
 
 <style>
+  /* ── The room ─────────────────────────────────────────────────────
+     A dark plaster wall lit by one pendant lamp (warm pool + vignette),
+     one oak ledge that is both the window sill and the cap rail of a plain
+     wainscot panel. Shadows fall straight down from the lamp. */
   .hero {
+    --lamp-x: 50%;
+    --ledge-h: 20px;
     position: relative;
-    padding-block: clamp(5.25rem, 10vh, 7rem) clamp(2.5rem, 6vw, 4rem);
+    isolation: isolate;
+    padding-top: clamp(5.5rem, 11vh, 7.5rem);
     overflow-x: clip;
   }
-  .hero-grid {
+  .room::before,
+  .room::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .room::before {
+    background:
+      radial-gradient(ellipse 34% 46% at var(--lamp-x) 22%, rgb(255 205 140 / 0.2), rgb(255 176 96 / 0.07) 55%, transparent 78%),
+      radial-gradient(ellipse 70% 60% at var(--lamp-x) 30%, rgb(255 190 120 / 0.06), transparent 70%);
+  }
+  .room::after {
+    background: radial-gradient(ellipse 85% 75% at var(--lamp-x) 30%, transparent 55%, rgb(8 5 3 / 0.55) 100%);
+  }
+  @media (min-width: 56rem) {
+    .hero {
+      --lamp-x: 49%;
+    }
+  }
+
+  .lamp {
+    position: absolute;
+    top: 0;
+    left: var(--lamp-x);
+    z-index: 0;
     display: grid;
-    gap: clamp(1.25rem, 3vw, 3rem);
-    align-items: end;
+    justify-items: center;
+    translate: -50% 0;
+    pointer-events: none;
+  }
+  .lamp-cord {
+    width: 2px;
+    height: clamp(48px, 9vh, 96px);
+    background: linear-gradient(#0d0806, #2b1d13);
+  }
+  .lamp-shade {
+    width: clamp(56px, 6vw, 80px);
+    height: auto;
+    margin-top: -2px;
+    filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.5));
+  }
+  .lamp-bulb {
+    width: 18px;
+    height: 10px;
+    margin-top: -6px;
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    background: #fff3d6;
+    box-shadow:
+      0 0 14px 6px rgb(255 214 150 / 0.55),
+      0 0 60px 24px rgb(255 190 110 / 0.18);
+  }
+  @media (max-width: 55.99rem) {
+    .hero {
+      --lamp-x: 78%;
+    }
+    .lamp-cord {
+      height: 64px;
+    }
+  }
+
+  .hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2rem);
+    grid-template-areas: 'sign' 'scene' 'copy';
+  }
+  .sign {
+    grid-area: sign;
+  }
+  .hero-copy {
+    grid-area: copy;
+  }
+  .scene {
+    grid-area: scene;
   }
   @media (min-width: 56rem) {
     .hero-grid {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      grid-template-areas: 'sign scene' 'copy scene';
+      grid-template-rows: auto 1fr;
+      column-gap: clamp(2rem, 5vw, 5rem);
+      row-gap: 1.5rem;
+      align-items: end;
+    }
+    .hero-copy {
+      padding-bottom: 2rem;
+      align-self: start;
     }
   }
 
@@ -309,32 +411,42 @@ const fPublished = featured?.status === 'published';
     font-weight: 700;
   }
 
-  /* Today's parcel on the windowsill. */
+  /* The window set into the wall; the parcel and tag stand on the ledge in
+     front of its lower edge, and a polaroid of the day's people is pinned
+     beside it (docs/science-led-design.md, rule 1). */
   .scene {
     position: relative;
     display: grid;
+    align-self: end;
   }
   .scene :global(.window) {
-    height: clamp(170px, 34vw, 340px);
+    height: clamp(300px, 30vw, 410px);
     width: min(100%, 520px);
     justify-self: center;
+    box-shadow:
+      inset 0 0 0 3px var(--wood-hi),
+      0 0 0 3px #2e1c10,
+      0 24px 30px -22px rgb(0 0 0 / 0.9);
   }
   .sill-row {
-    position: relative;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: var(--ledge-h);
     z-index: 2;
     display: flex;
     align-items: flex-end;
-    gap: 0.75rem;
-    margin-top: calc(-1 * clamp(110px, 18vw, 170px));
+    justify-content: center;
+    gap: 0.5rem;
     padding-inline: 0.25rem;
   }
   .today-parcel {
     flex: none;
-    width: clamp(108px, 22vw, 170px);
-    height: clamp(118px, 24vw, 190px);
+    width: clamp(108px, 22vw, 160px);
+    height: clamp(118px, 24vw, 176px);
   }
   .today-parcel :global(.door--hero) {
-    --cell: clamp(108px, 22vw, 170px);
+    --cell: clamp(108px, 22vw, 160px);
     --plank: 0px;
     height: 100%;
   }
@@ -344,42 +456,67 @@ const fPublished = featured?.status === 'published';
   }
   .today-tag {
     flex: 1;
-    max-width: 24rem;
-    margin-bottom: 0.4rem;
+    max-width: 23rem;
+    margin-bottom: 0.25rem;
     rotate: 0.5deg;
-    filter: drop-shadow(0 6px 12px rgb(0 0 0 / 0.35));
-  }
-  /* Lead with people (docs/science-led-design.md, rule 1): the day's own photo
-     of the people it serves, in a rounded frame (rule 9). */
-  .today-photo {
-    position: relative;
-    margin: 0 0 0.75rem;
-  }
-  .today-photo :global(img) {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    object-position: 50% 32%;
-    border-radius: 10px;
-  }
-  .today-photo figcaption {
-    position: absolute;
-    right: 0.4rem;
-    bottom: 0.4rem;
-    padding: 0.1rem 0.45rem;
-    border-radius: 6px;
-    background: rgb(36 29 44 / 0.72);
-    color: var(--paper);
-    font-size: 0.7rem;
-    font-weight: 700;
+    filter: drop-shadow(0 10px 10px rgb(0 0 0 / 0.4));
   }
   @media (max-width: 30rem) {
-    /* Keep the button above the fold on phones: the photo takes the note's room. */
+    .today-tag {
+      padding: 0.85rem 0.9rem 0.95rem 2.1rem;
+    }
     .today-note {
       display: none;
     }
   }
+
+  .polaroid {
+    position: absolute;
+    z-index: 3;
+    top: clamp(10px, 4%, 28px);
+    left: clamp(-64px, -4vw, -8px);
+    width: clamp(112px, 12vw, 168px);
+    margin: 0;
+    padding: 7px 7px 0;
+    background: #fbf7ef;
+    rotate: -5deg;
+    box-shadow: 0 14px 16px -10px rgb(0 0 0 / 0.75);
+  }
+  .polaroid::before {
+    /* the pushpin */
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    width: 13px;
+    height: 13px;
+    margin-left: -6px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #f07386, var(--cranberry) 60%, #7a1626);
+    box-shadow: 0 3px 3px rgb(0 0 0 / 0.45);
+  }
+  .polaroid :global(img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+  .polaroid figcaption {
+    padding: 0.3rem 0 0.45rem;
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(0.8rem, 0.7rem + 0.4vw, 1rem);
+    color: var(--ink);
+  }
+  @media (max-width: 55.99rem) {
+    .polaroid {
+      left: 4px;
+      top: 10px;
+    }
+  }
+
   .today-name {
     margin-block: 0.2rem 0.5rem;
     font-size: clamp(1.6rem, 1.2rem + 2.4vw, 2.6rem);
@@ -401,18 +538,44 @@ const fPublished = featured?.status === 'published';
     min-height: 44px;
     padding: 0.55em 1em;
   }
-  .sill {
+  /* The ledge: oak, lit from above, casting straight down. On phones it is
+     the scene's own sill; on wide screens one ledge spans the room. */
+  .ledge,
+  .scene-ledge {
     position: relative;
-    z-index: 1;
-    height: 18px;
-    margin-inline: -0.5rem;
-    border-radius: 3px;
-    background: linear-gradient(180deg, var(--wood-hi) 0 4px, var(--wood) 4px calc(100% - 3px), #2e1c10 calc(100% - 3px));
-    box-shadow: 0 16px 20px -14px rgb(0 0 0 / 0.9);
+    z-index: 2;
+    height: 20px;
+    background:
+      linear-gradient(180deg, #a77649 0 2px, #8a5f37 2px 6px, var(--wood) 6px calc(100% - 4px), #2e1c10 calc(100% - 4px));
+    box-shadow: 0 18px 22px -14px rgb(0 0 0 / 0.95);
   }
-  @media (max-width: 30rem) {
-    .today-tag {
-      padding: 0.9rem 1rem 1rem 2.2rem;
+  .scene-ledge {
+    margin-inline: calc(50% - 50vw);
+  }
+  .ledge {
+    display: none;
+  }
+  .wainscot {
+    display: none;
+  }
+  @media (min-width: 56rem) {
+    .hero {
+      --ledge-h: 0px;
+    }
+    .scene-ledge {
+      display: none;
+    }
+    .ledge {
+      display: block;
+    }
+    /* A plain panel below the cap rail, used once: two moulding lines, no boards. */
+    .wainscot {
+      display: block;
+      height: clamp(72px, 8vw, 120px);
+      background:
+        linear-gradient(180deg, rgb(0 0 0 / 0.35), transparent 26px),
+        linear-gradient(180deg, transparent 22px, rgb(255 226 190 / 0.07) 22px 23px, transparent 23px calc(100% - 22px), rgb(0 0 0 / 0.3) calc(100% - 22px) calc(100% - 21px), transparent calc(100% - 21px)),
+        linear-gradient(180deg, #2a1a10, #20150d 70%, var(--wall-1));
     }
   }
 
@@ -420,7 +583,7 @@ const fPublished = featured?.status === 'published';
     display: flex;
     flex-wrap: wrap;
     gap: 1rem 2.4rem;
-    margin: 2.25rem 0 0;
+    margin: 1.5rem 0 0;
     padding: 1rem 1.25rem;
     background: var(--paper);
     color: var(--ink);
@@ -449,7 +612,7 @@ const fPublished = featured?.status === 'published';
     color: var(--ink-soft);
   }
   .tally-note {
-    margin-top: 2rem;
+    margin-top: 1.25rem;
     font-size: var(--step--1);
     color: var(--paper-mute);
   }
@@ -476,6 +639,22 @@ const fPublished = featured?.status === 'published';
   }
   .workshop {
     position: relative;
+  }
+  /* The same lamp light continues down the room: a warm pool from above,
+     falling off toward the edges. No new objects, no glow without a source. */
+  .lit {
+    position: relative;
+    isolation: isolate;
+  }
+  .lit::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 50% 34% at 50% 16%, rgb(255 196 128 / 0.075), transparent 75%),
+      linear-gradient(90deg, rgb(8 5 3 / 0.38), transparent 22%, transparent 78%, rgb(8 5 3 / 0.38));
   }
 
   /* "How a gift is made" is one packing slip, not a row of feature cards. */

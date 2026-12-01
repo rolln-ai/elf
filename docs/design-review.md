@@ -200,13 +200,62 @@ This is the build thread checking its own work, not an independent re-audit. A f
 
 Screenshots of the live page, taken before and after at 1440 and 390 wide, are in [`design-review-evidence/refine/`](design-review-evidence/refine/): `before-*` and `after-*`, each as the first screen and the full page.
 
+## Second refinement pass: the lamplit workshop (Dec 1, 2026)
+
+**Trigger.** Haydn on the flat-walnut version (v2): "that seems in some ways worse." His earlier note still stands: there was "a small feel of AI slop to it — maybe it's the background … I do like the presents and things though."
+
+**What v2 got wrong.** Removing the plank stripes took away the slop cue, but also every sense of material, light, and place. The hero's sign and window floated in an empty dark field and didn't live in the same room. Putting the WeeCycle photo inside the today tag made the tag cramped. The fix for slop is specific art direction, not less texture.
+
+### Directions considered
+
+1. **Lamplit workshop (picked).** One room at night. A single pendant lamp hangs between the sign and the window, and its warm pool of light falls on a dark plaster wall that fades to a vignette at the edges. One oak ledge spans the hero and is both the window sill and the cap rail of a plain wainscot panel, used once, with no boards. Every shadow falls straight down from the lamp. The people photo leaves the tag and becomes a polaroid pinned by the window. References: Aesop's store interiors (one warm material, controlled light, quiet walls), Liberty's and Fortnum & Mason's holiday windows (each a single composed scene with one focal light), and Kinfolk's editorial pages (restraint that reads as intentional, not empty).
+2. **Daytime kraft workshop.** A light kraft-and-paper page with ink type and a snowy daytime Front Range in the window. It would inverse the site's palette and lose the December evening, and the parcel papers are tuned for a dark wall, so it's a bigger and riskier change than a refinement.
+3. **Shop display window.** The hero as a storefront window seen from the street at night, with the sign as the fascia. It's specific, but it puts the viewer outside the workshop and fights the wall of shelves below, which is the inside of the room.
+
+**Why 1.** It answers exactly what got worse: light and material give the dark field a place, and the shared ledge, single light, and consistent shadows make the hero one scene. It keeps the presents, parcels, tags, window, and the v2 improvements, and adds only one material and one light source. Nothing repeats full-bleed.
+
+### What changed
+
+- **Hero as one room.** There's a pendant lamp (cord, brass shade, bulb). The `.room` layers are a warm light pool centered on the lamp and a vignette. One oak ledge runs the full width on desktop, and the window sits on it as its sill. On phones the scene carries its own full-bleed ledge. Below the ledge on desktop is a plain wainscot panel with two moulding lines that fades into the page. The parcel and the today tag stand on the ledge in front of the window's lower edge, and the sign hangs on twine from the wall. Shadows on the sign, window, parcel, polaroid, and ledge all fall straight down.
+- **Composition.** Desktop is a two-column room (sign and text on the left, window on the right), bottom-aligned to the shared ledge, with less dead space. The phone order is sign, scene, then text, so "Peek in the workshop" stays on the first screen.
+- **People without crowding.** The WeeCycle photo moved out of the today tag into a pinned polaroid by the window, captioned with the org's name and credited for screen readers. The day page does the same: the photo is pinned to the wrapping paper beside the gift tag, not inside it. The tags are clean again.
+- **The room continues down the page.** The wall, packing-slip, and Questions sections get the same lamp: a soft warm pool from above and a side-to-side falloff only, so no seams form between sections. No new objects.
+- **Kept from v2.** Smaller headings, the section rhythm, AA contrast, and flat 8 px buttons.
+
+### Critic review: v1 original, v2 live, v3 this pass
+
+| | v1: original (plank stripes) | v2: live flat walnut | v3: lamplit workshop |
+| --- | --- | --- | --- |
+| Background and place | Material, but from full-bleed repeating stripes, the slop cue | No slop cue, but empty: no material, light, or place | One light and one material, placed: a room |
+| Hero composition | The sign and window float separately | Same floating, more visible on a flat field | One scene: shared lamp, one ledge, straight-down shadows |
+| Leading with people | No people | The photo cramps the tag | A polaroid by the window, tag clean |
+| Type and buttons | Loud headings, 3D pills | Quieter, flat | Same as v2 |
+| Lower sections | Stripes, kraft band | Flat dark field | Same layout, lit consistently |
+
+**Verdict.** v3 is clearly better than v2: it fixes the emptiness, the composition, and the cramped tag while keeping v2's gains. It's clearly better than v1: it brings back material and warmth without the repeating stripes, and adds a composed scene v1 never had. **It ships to production.**
+
+Remaining risks, honestly stated:
+- The wainscot band is quiet and could read as a plain strip to some eyes.
+- The lamp is small at phone widths.
+- The lower sections are improved but still mostly dark field with lighting. A future pass could give the packing slip a bench to sit on.
+
+**Checks.**
+- Contrast at the brightest lamp-lit wall pixel behind the hero text: body text 10.8:1, small notes 6.9:1, links 9.1:1.
+- The sign's date line is 5.7:1, and the other text pairs are unchanged from v2.
+
+**Screenshots** (in [`design-review-evidence/refine2/`](design-review-evidence/refine2/), each at 1440 and 390 wide, first screen and full page):
+
+- `v1-original-*`: before the first pass
+- `v2-live-*`: the flat walnut version
+- `v3-new-*`: this pass, taken live on elf.rolln.ai after deploy
+
 ## Science-led check (Dec 1, 2026)
 
 Against [docs/science-led-design.md](science-led-design.md), now a standing input for this hub and every day (see "Science-led design" in `BUILD_STANDARD.md`). This is a build-thread check on Claude Opus 5.5, done after the slider fix was finished and live.
 
 | Rule | Status on the hub | Where | Note |
 | --- | --- | --- | --- |
-| 1. Lead with real people and genuine smiles | **Met (changed)** | Home: today's tag on the windowsill. Day page: the gift tag. | The newest open day's own photo of the people it serves now leads its tag, in a rounded frame with a credit. WeeCycle uses its hero photo (`baby-and-mom.jpg` from the rebuild, WeeCycle's own photo, with WeeCycle's alt text "A smiling baby held by a parent at a WeeCycle event"). It's a new optional `people` field in each day file. On phones it replaces the today tag's note, so the button stays on the first screen. |
+| 1. Lead with real people and genuine smiles | **Met (changed; moved in the second pass)** | Home: a pinned polaroid by the window. Day page: a polaroid on the wrapping paper. | The newest open day's own photo of the people it serves leads the scene, beside the tag rather than inside it. WeeCycle uses its hero photo (`baby-and-mom.jpg` from the rebuild, WeeCycle's own photo, with WeeCycle's alt text "A smiling baby held by a parent at a WeeCycle event"). It's a new optional `people` field in each day file. On phones it replaces the today tag's note, so the button stays on the first screen. |
 | 3. "Gift," not "Donate" | Met | Everywhere | The hub frames every rebuild as a gift and asks for no donations. Each nonprofit's own buttons are that day's concern. |
 | 5. Precise numbers | Met | Hero, tally, day receipt | "31 Denver nonprofit websites" and exact token counts and dollar figures, all from `usage.json`. No rounded slogans. |
 | 8. Three related claims | Not applicable | "How a gift is made" | Four process steps, not persuasive claims. They describe the build standard, and I left them as they are. |

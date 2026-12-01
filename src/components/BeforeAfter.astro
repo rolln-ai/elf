@@ -40,20 +40,37 @@ const widths = [480, 800, 1160, 1600];
   <figure class="ba ba--solo">
     <div class="ba-stage">
       <Image class="ba-img" src={before.src} alt={before.alt} widths={widths} sizes={sizes} loading="eager" fetchpriority="high" decoding="async" />
-      <span class="ba-label ba-label--before" aria-hidden="true">Before</span>
-      <div class="ba-wrap-paper" aria-hidden="true">
-        <span>The after is still on the workbench</span>
-      </div>
+      <p class="ba-pending paper-tag">The after is still on the workbench.</p>
     </div>
-    {before.caption && <figcaption>Before: {before.caption}.</figcaption>}
+    {before.caption && <figcaption>{before.caption}.</figcaption>}
   </figure>
 )}
 
 <script>
+  // The range input handles keyboard and screen readers. Pointer drags anywhere
+  // on the image move the seam too, so touch users don't have to find the
+  // native thumb; touch-action: pan-y keeps vertical swipes scrolling the page.
   for (const fig of document.querySelectorAll<HTMLElement>('[data-ba]')) {
     const range = fig.querySelector<HTMLInputElement>('.ba-range');
-    if (!range) continue;
+    const stage = fig.querySelector<HTMLElement>('.ba-stage');
+    if (!range || !stage) continue;
     const set = () => fig.style.setProperty('--pos', `${range.value}%`);
+    const fromPointer = (e: PointerEvent) => {
+      const r = stage.getBoundingClientRect();
+      range.value = String(Math.round(Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100))));
+      set();
+    };
+    let dragging = false;
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      dragging = true;
+      stage.setPointerCapture(e.pointerId);
+      fromPointer(e);
+    });
+    stage.addEventListener('pointermove', (e) => dragging && fromPointer(e));
+    const stop = () => (dragging = false);
+    stage.addEventListener('pointerup', stop);
+    stage.addEventListener('pointercancel', stop);
     range.addEventListener('input', set);
     set();
   }
@@ -68,9 +85,9 @@ const widths = [480, 800, 1160, 1600];
     position: relative;
     overflow: hidden;
     border-radius: var(--radius);
-    background: var(--night-2);
+    background: var(--wall-2);
     box-shadow:
-      0 0 0 1px rgb(255 255 255 / 0.08),
+      0 0 0 6px var(--wood),
       0 30px 60px -30px rgb(0 0 0 / 0.9);
     aspect-ratio: 16 / 10;
   }
@@ -136,7 +153,12 @@ const widths = [480, 800, 1160, 1600];
     height: 100%;
     margin: 0;
     opacity: 0;
+    pointer-events: none;
+  }
+  [data-ba] .ba-stage {
     cursor: ew-resize;
+    touch-action: pan-y;
+    user-select: none;
   }
   .ba-range:focus-visible + .ba-handle,
   .ba-stage:has(.ba-range:focus-visible) .ba-handle span {
@@ -145,20 +167,17 @@ const widths = [480, 800, 1160, 1600];
   }
   .ba-label {
     position: absolute;
-    top: 0.9rem;
-    padding: 0.25rem 0.7rem;
-    border-radius: 999px;
-    font-family: var(--font-mono);
+    bottom: 0.9rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 3px;
     font-size: var(--step--1);
     font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
     pointer-events: none;
   }
   .ba-label--before {
     left: 0.9rem;
-    background: rgb(10 15 32 / 0.85);
-    color: var(--paper);
+    background: var(--paper);
+    color: var(--ink);
   }
   .ba-label--after {
     right: 0.9rem;
@@ -168,49 +187,33 @@ const widths = [480, 800, 1160, 1600];
   figcaption {
     margin-top: 0.8rem;
     font-size: var(--step--1);
-    color: var(--frost-dim);
+    color: var(--paper-mute);
   }
 
-  /* Building: the after half is still wrapped in kraft paper. */
-  .ba-wrap-paper {
+  /* Building: a small tag pinned to the corner; the before stays readable. */
+  .ba-pending {
     position: absolute;
-    inset: 0 0 0 55%;
-    display: grid;
-    place-items: center;
-    padding: 1rem;
-    text-align: center;
-    background:
-      linear-gradient(90deg, transparent calc(50% - 10px), var(--cranberry) 0 calc(50% + 10px), transparent 0),
-      linear-gradient(180deg, transparent calc(50% - 10px), var(--cranberry) 0 calc(50% + 10px), transparent 0),
-      radial-gradient(circle at 30% 40%, rgb(0 0 0 / 0.1) 0 1px, transparent 1.5px) 0 0 / 9px 9px,
-      var(--kraft);
-    box-shadow: -14px 0 24px -10px rgb(0 0 0 / 0.6);
-    clip-path: polygon(3% 0, 100% 0, 100% 100%, 0 100%, 4% 92%, 1% 84%, 5% 76%, 2% 66%, 5% 56%, 1% 46%, 4% 36%, 1% 26%, 5% 16%, 2% 8%);
-    animation: rustle 5s var(--ease-out) infinite;
-    transform-origin: 100% 50%;
-  }
-  .ba-wrap-paper span {
-    max-width: 14ch;
-    padding: 0.6rem 0.9rem;
-    background: var(--paper);
-    color: var(--ink);
-    border-radius: 6px;
+    right: 0.9rem;
+    bottom: 0.9rem;
+    max-width: 15rem;
+    margin: 0;
+    padding: 0.6rem 0.9rem 0.65rem 2.1rem;
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: var(--step-1);
-    line-height: 1.15;
-    rotate: -4deg;
-    box-shadow: 0 6px 14px rgb(0 0 0 / 0.35);
+    font-size: var(--step-0);
+    line-height: 1.2;
+    rotate: -2deg;
+    filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.45));
   }
-  @keyframes rustle {
-    0%, 86%, 100% { rotate: 0deg; }
-    89% { rotate: -0.8deg; }
-    92% { rotate: 0.6deg; }
-    95% { rotate: -0.3deg; }
+  .ba-pending::before {
+    left: 0.8rem;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .ba-wrap-paper {
-      animation: none;
+  @media (max-width: 34rem) {
+    .ba-pending {
+      max-width: 10.5rem;
+      font-size: var(--step--1);
+      right: 0.5rem;
+      bottom: 0.5rem;
     }
   }
 </style>

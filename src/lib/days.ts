@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export const YEAR = 2026;
@@ -108,3 +109,21 @@ export function wrapFor(day: number) {
     bow: (h >>> 9) % 3,
   };
 }
+
+/** The newest door that is open (building or published): the hero's parcel. */
+export async function getFeatured(): Promise<CalendarDoor | undefined> {
+  const doors = await getCalendar();
+  return doors.filter((d) => d.status !== 'upcoming').at(-1);
+}
+
+/**
+ * Share-card file names change whenever the card's data changes, so social
+ * platforms that cache images by URL pick up the new card (design review D9).
+ */
+export function ogKey(name: string, data: unknown) {
+  return `${name}-${createHash('sha256').update(JSON.stringify(data)).digest('hex').slice(0, 8)}`;
+}
+
+export const homeOgPath = (t: Totals) => ogKey('home', [t.published, t.tokens, t.usd]);
+export const dayOgPath = (d: DayEntry) =>
+  `days/${ogKey(d.slug, [d.day, d.status, d.org.name, d.usage?.totalTokens ?? 0, d.usage?.usdEquivalent ?? 0, String(d.after?.src?.src ?? d.before?.src?.src ?? '')])}`;

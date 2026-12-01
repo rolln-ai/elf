@@ -14,7 +14,7 @@ Each December rebuild, including the `elf.rolln.ai` hub, runs in its own T3 Code
 
 ### What T3 itself exposes
 
-Checked through the `user-t3code` connector against the rolln project (`51bc02cb-b4c9-4ace-8c0c-e708eaf10533`) on mini-2024 (`f75b6fb5-a1c9-4743-bb43-47df3b5b53e9`):
+Checked through the T3 connector against a project on the build machine:
 
 - `t3_thread_list` and `t3_thread_read` (both `messages` and `activity`) return thread id, title, provider, model, run timestamps, and item text. A completed run looks like `{ runId, ordinal, status, providerInstanceId, model, executedModel, requestedAt, startedAt, completedAt }`.
 - Those objects do **not** include input, output, cache-read, cache-write, or dollar fields.
@@ -35,8 +35,6 @@ The script records every session id it counted, so the hub and the repo stay aud
 ## Local log locations (pending on-machine confirmation)
 
 A read-only T3 inspection thread was started on mini-2024 to verify these paths and field names. The first attempt, on Claude Fable 5.2, failed immediately: the 7-day Fable limit is already exhausted and resets Wednesday, Dec 2, 2026 at 12:00 AM America/Denver. The second attempt, on Codex `gpt-6.2-sol`, is waiting for Haydn to approve a read-only `ls` of `~/.claude`, `~/.codex`, and `~/.t3` because it was launched in `approval-required` mode.
-
-Thread: [Elf Day: read-only session log inspection](t3-thread://v2/f75b6fb5-a1c9-4743-bb43-47df3b5b53e9/mcp:launch:a2e6f1535bf58f6c5118affb7915945f18abb1e97ead6c9b07130d8c48d96985)
 
 Until that approval lands, treat the following as the standard layouts the script already parses. Paths should be re-verified on mini-2024 before the Dec 1 build is priced.
 
@@ -185,11 +183,11 @@ Recommended sequence, once the GitHub owner is chosen:
 
 1. Create the public hub repo (recommended: `rolln-ai/elf`) with a short README. This was **not** done tonight; see the org finding.
 2. On mini-2024, clone it to `/Users/hstrauss/Documents/Github/elf` (`t3_project_clone` or a manual `git clone`).
-3. Register it: `t3_project_create` with `environmentId=f75b6fb5-a1c9-4743-bb43-47df3b5b53e9`, `title=Elf Day`, `workspaceRoot=/Users/hstrauss/Documents/Github/elf`. Set the default model to `claude-opus-5-5` or `gpt-6.2-sol` until Fable resets on Dec 2.
+3. Register it: `t3_project_create` with the build machine's `environmentId`, `title=Elf Day`, `workspaceRoot=/Users/hstrauss/Documents/Github/elf`. Set the default model to `claude-opus-5-5` or `gpt-6.2-sol` until Fable resets on Dec 2.
 4. Launch one thread for the hub (`Elf Day: hub`) and one thread per nonprofit (`Elf Day: weecycle`, …), all on this project, on mini-2024, not as cloud agents.
 5. Each nonprofit can later get its own public repo in the same GitHub org, with its own workspace or a T3 worktree. The hub repo stays the calendar; each site repo holds the custom build plus `usage.json`.
 
-Do not attach Elf Day work to the existing `rolln` T3 project (`/Users/hstrauss/Documents/Github/rolln`, repo `10-01/rolln`). That project is for LLC operations and should stay separate.
+Do not attach Elf Day work to the existing `rolln` operations project in T3. That project is for LLC operations and should stay separate.
 
 ## Hub site (`elf.rolln.ai`)
 
@@ -200,23 +198,6 @@ The hub is not a plain list. It should feel as custom and alive as the nonprofit
 - The hub may be indexed. Every **demo** site must be noindexed with both a robots meta tag (`noindex, nofollow`) and an `X-Robots-Tag: noindex, nofollow` response header, so the rebuilds never compete with the nonprofit's own SEO.
 - The hub reads each repo's `usage.json` (or a committed data file the hub thread updates when a day ships).
 
-## GitHub org finding
+## Planning notes kept private
 
-Haydn's authenticated GitHub user is `10-01`. There is **no** GitHub organization literally named `rolln` that he owns. `https://github.com/rolln` is an unrelated user account (Udacity student projects, joined 2018). No `elf` repo was created.
-
-Where he can create repositories:
-
-- **`rolln-ai`** (organization). This is Haydn's rolln org: it lists https://www.rolln.ai/ and haydn@rolln.ai, and already hosts `axel`, `axel-internal`, `binding-thread`, `housestyle`, `nfl-2026`, and `rolln-sports-workspace`. This is the best match for "the rolln GitHub org."
-- **`10-01`** (personal account). He is admin on these repos. The LLC repo `10-01/rolln` already lives here. A workable fallback, but it is not an org.
-- **`ClearFracture`** (organization). Day-job org; he can push to many repos, but this is the wrong place for Elf Day.
-
-Cursor's GitHub App can see `10-01` and `ClearFracture`, but it cannot currently see private `rolln-ai` repos (for example `rolln-ai/axel`). Creating `rolln-ai/elf` may need the `rolln-ai` org granted to Cursor's GitHub App, or creation through the `user-GitHub-xai` connector / `gh` on mini-2024.
-
-## Blockers
-
-- GitHub owner is ambiguous until Haydn confirms `rolln-ai` vs `10-01`. No repo was created.
-- Fable 5.2 is at its weekly limit until Dec 2, 12:00 AM America/Denver. Use Opus 5.5 or Codex for Dec 1.
-- On-machine Claude/Codex/T3 log field names are not yet verified: the Codex inspection thread is waiting for approval of a read-only `ls`. Approve that request (or rerun the same prompt in `full-access`) before pricing the first build.
-- T3 does not currently expose per-thread token usage over its API.
-- mini-2024 is reachable through T3 but is not in the Cursor machine list, so this computer cannot `ls` those paths directly.
-- Do not install the usage script on mini-2024 until the log paths are confirmed and the GitHub repo exists.
+The nonprofit shortlist, GitHub account notes, and machine-specific blockers that used to live in this repo were moved out of the public tree on Nov 30, 2026 (security review S2). They remain in git history before that date. Builders on the Elf Day machine can find the private copies outside the repo; ask Haydn for access.

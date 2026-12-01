@@ -4,18 +4,19 @@ import type { CalendarDoor } from '../lib/days';
 
 interface Props {
   doors: CalendarDoor[];
+  /** The day featured in the hero carries the view-transition name there instead. */
+  heroDay?: number;
 }
-const { doors } = Astro.props;
+const { doors, heroDay } = Astro.props;
 const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-// December 1, 2026 is a Tuesday; on the 7-column wall it starts in column 2.
-const firstCol = ((new Date(Date.UTC(2026, 11, 1)).getUTCDay() + 6) % 7) + 1;
+// December 1, 2026 is a Tuesday, so on the 7-column wall it starts in column 2.
 ---
-<div class="wall-wrap" data-first-col={firstCol}>
+<div class="wall-wrap">
   <div class="weekdays" aria-hidden="true">
     {weekdays.map((d) => <span>{d}</span>)}
   </div>
   <ol class="wall" aria-label="December 2026, one gift a day">
-    {doors.map((door) => <Door door={door} />)}
+    {doors.map((door) => <Door door={door} morph={door.day !== heroDay} />)}
   </ol>
 </div>
 <script>
@@ -39,6 +40,8 @@ const firstCol = ((new Date(Date.UTC(2026, 11, 1)).getUTCDay() + 6) % 7) + 1;
     container-type: inline-size;
     --cols: 3;
     position: relative;
+    overflow-x: clip;
+    padding-bottom: 3rem; /* room for shelf labels that hang below the last plank */
   }
   @media (min-width: 34rem) {
     .wall-wrap {
@@ -84,7 +87,7 @@ const firstCol = ((new Date(Date.UTC(2026, 11, 1)).getUTCDay() + 6) % 7) + 1;
       font-size: var(--step--1);
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--frost-dim);
+      color: var(--paper-mute);
     }
     .wall > :global(li:first-child) {
       grid-column-start: 2;
@@ -100,7 +103,7 @@ const firstCol = ((new Date(Date.UTC(2026, 11, 1)).getUTCDay() + 6) % 7) + 1;
         radial-gradient(ellipse 5px 11px at 50% 61%, #fffbe8 20%, var(--candle) 60%, transparent 72%) no-repeat,
         linear-gradient(90deg, #e9dcc0, #fffaf0 40%, #d8c8a6) 50% 100% / 16% 34% no-repeat,
         linear-gradient(90deg, #6b4a2c, #8a6440, #5a3a22) 50% 100% / 34% 5% no-repeat;
-      animation: candle 2.8s ease-in-out infinite alternate;
+      animation: candle 2.8s ease-in-out 8 alternate;
     }
     @keyframes candle {
       0% { opacity: 0.85; }

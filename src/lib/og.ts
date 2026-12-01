@@ -13,8 +13,10 @@ const fontFile = async (pkg: string, file: string) =>
 let fontsP: Promise<{ name: string; data: Buffer; weight: 400 | 600 | 700 | 800; style: 'normal' }[]> | undefined;
 function fonts() {
   fontsP ??= Promise.all([
-    fontFile('@fontsource/fraunces', 'fraunces-latin-800-normal.woff').then((data) => ({ name: 'Fraunces', data, weight: 800 as const, style: 'normal' as const })),
-    fontFile('@fontsource/fraunces', 'fraunces-latin-600-normal.woff').then((data) => ({ name: 'Fraunces', data, weight: 600 as const, style: 'normal' as const })),
+    // Static SOFT 100 / WONK 1 / opsz 144 instances of the page's display cut
+    // (satori can't read variable fonts). Rebuilt by scripts/subset-fonts.sh.
+    readFile(join(process.cwd(), 'src/assets/og/fraunces-soft-800.woff')).then((data) => ({ name: 'Fraunces', data, weight: 800 as const, style: 'normal' as const })),
+    readFile(join(process.cwd(), 'src/assets/og/fraunces-soft-600.woff')).then((data) => ({ name: 'Fraunces', data, weight: 600 as const, style: 'normal' as const })),
     fontFile('@fontsource/atkinson-hyperlegible-next', 'atkinson-hyperlegible-next-latin-400-normal.woff').then((data) => ({ name: 'Atkinson', data, weight: 400 as const, style: 'normal' as const })),
     fontFile('@fontsource/atkinson-hyperlegible-next', 'atkinson-hyperlegible-next-latin-700-normal.woff').then((data) => ({ name: 'Atkinson', data, weight: 700 as const, style: 'normal' as const })),
   ]);
@@ -28,71 +30,83 @@ export const h = (type: string, style: Record<string, unknown>, children?: unkno
 });
 
 const C = {
-  night0: '#0a0f20',
-  night1: '#0f1630',
-  night2: '#182246',
-  night3: '#24305c',
+  wall: '#1e140d',
+  wallDark: '#140d08',
+  night: '#17223f',
+  ridgeFar: '#24335d',
+  ridgeNear: '#1c2a4f',
   paper: '#f5ecdc',
+  paperDim: '#eadfca',
+  paperMute: '#c6b192',
   ink: '#241d2c',
+  inkSoft: '#4b4152',
   kraft: '#c69a68',
   cranberry: '#b8293f',
+  wine: '#5a1622',
   pine: '#285a4b',
   gold: '#e3a93c',
   candle: '#ffc561',
-  glow: '#ffe2a3',
-  frost: '#c8d4f0',
   wood: '#5a3a22',
   woodHi: '#7a5233',
 };
 
-/** A shelf of wrapped parcels as an SVG data URI. `lit` is the index of a parcel with its lid off. */
+const uri = (svg: string) => `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
+
+/** The walnut plank wall, full card. */
+export function wallSvg() {
+  let boards = '';
+  for (let x = 0; x < 1200; x += 148) {
+    boards += `<rect x="${x}" y="0" width="148" height="630" fill="${(x / 148) % 2 ? '#22170f' : C.wall}"/><rect x="${x}" y="0" width="2" height="630" fill="#000" opacity=".35"/>`;
+  }
+  return uri(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">${boards}</svg>`);
+}
+
+/** The workshop window: flat night, a few still stars, the Front Range with snow. */
+export function windowSvg(w: number, h: number) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 600 360" preserveAspectRatio="xMidYMax slice">
+<rect width="600" height="360" fill="${C.night}"/>
+<g fill="#f4eedf"><circle cx="74" cy="58" r="1.8"/><circle cx="188" cy="96" r="1.4"/><circle cx="262" cy="38" r="2"/><circle cx="402" cy="74" r="1.5"/><circle cx="520" cy="44" r="1.8"/></g>
+<path fill="${C.ridgeFar}" d="M0 214 52 186l38 14 46-52 34 26 40-44 44 36 30-18 52 50 40-30 38 20 54-66 48 44 34-12 50 46 40-22 V360H0Z"/>
+<path fill="#e9e4d6" opacity=".85" d="m136 148 34 26 6-7-40-31-8 9Zm74-18 44 36 5-4-49-40-6 7Zm244 2 48 44 5-6-53-48-9 10Z"/>
+<path fill="${C.ridgeNear}" d="M0 262 70 230l46 18 40-26 58 34 40-16 64 30 52-34 52 26 46-14 62 32 52-30 44 22 74-28 V360H0Z"/>
+<rect x="295" y="0" width="10" height="360" fill="${C.wood}"/><rect x="0" y="160" width="600" height="10" fill="${C.wood}"/>
+</svg>`;
+  return uri(svg);
+}
+
+/** Parcels on a sill. `lit` is the index of a parcel with its lid off. */
 export function shelfSvg(width: number, lit = -1) {
   const parcels = [
     { w: 120, h: 96, fill: C.kraft, ribbon: C.cranberry },
     { w: 92, h: 128, fill: C.cranberry, ribbon: C.paper },
     { w: 150, h: 78, fill: C.pine, ribbon: C.candle },
-    { w: 108, h: 108, fill: C.night3, ribbon: '#e0475e' },
+    { w: 108, h: 108, fill: '#2c3a63', ribbon: '#e0475e' },
     { w: 96, h: 120, fill: C.gold, ribbon: C.cranberry },
-    { w: 130, h: 90, fill: C.paper, ribbon: C.pine },
   ];
   const base = 180;
-  let x = 30;
+  let x = 26;
   let body = '';
   parcels.forEach((p, i) => {
-    if (x + p.w > width - 20) return;
+    if (x + p.w > width - 16) return;
     const y = base - p.h;
     const cx = x + p.w / 2;
     const lid = 18;
-    if (i === lit) {
-      body += `<ellipse cx="${cx}" cy="${y - 10}" rx="${p.w}" ry="${p.h * 0.7}" fill="url(#g)"/>`;
-    }
+    if (i === lit) body += `<ellipse cx="${cx}" cy="${base}" rx="${p.w * 0.8}" ry="12" fill="${C.candle}" opacity=".45"/>`;
     body += `<rect x="${x}" y="${y + lid}" width="${p.w}" height="${p.h - lid}" rx="3" fill="${p.fill}"/>`;
     body += `<rect x="${cx - 7}" y="${y + lid}" width="14" height="${p.h - lid}" fill="${p.ribbon}"/>`;
     body += `<rect x="${x}" y="${y + lid + (p.h - lid) * 0.5 - 7}" width="${p.w}" height="14" fill="${p.ribbon}"/>`;
-    body += `<rect x="${x}" y="${base - 22}" width="${p.w}" height="22" fill="#000" opacity=".22"/>`;
+    body += `<rect x="${x}" y="${base - 8}" width="${p.w}" height="8" fill="#000" opacity=".12"/>`;
     if (i === lit) {
-      body += `<g transform="rotate(24 ${x + p.w} ${y - 30})"><rect x="${x + p.w * 0.35}" y="${y - 40}" width="${p.w + 10}" height="${lid + 2}" rx="3" fill="${p.fill}"/><rect x="${x + p.w * 0.35 + p.w / 2 - 2}" y="${y - 40}" width="14" height="${lid + 2}" fill="${p.ribbon}"/></g>`;
+      body += `<g transform="rotate(22 ${x + p.w} ${y - 24})"><rect x="${x + p.w * 0.35}" y="${y - 34}" width="${p.w + 10}" height="${lid + 2}" rx="3" fill="${p.fill}"/><rect x="${x + p.w * 0.35 + p.w / 2 - 2}" y="${y - 34}" width="14" height="${lid + 2}" fill="${p.ribbon}"/></g>`;
     } else {
       body += `<rect x="${x - 6}" y="${y}" width="${p.w + 12}" height="${lid + 2}" rx="3" fill="${p.fill}"/>`;
       body += `<rect x="${cx - 7}" y="${y}" width="14" height="${lid + 2}" fill="${p.ribbon}"/>`;
       body += `<path d="M${cx} ${y} c-10 -16 -32 -26 -40 -16 s 8 22 40 16 Z M${cx} ${y} c10 -16 32 -26 40 -16 s -8 22 -40 16 Z" fill="${p.ribbon}"/>`;
       body += `<ellipse cx="${cx}" cy="${y}" rx="7" ry="6" fill="${p.ribbon}"/>`;
     }
-    x += p.w + 26;
+    x += p.w + 24;
   });
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="210" viewBox="0 0 ${width} 210"><defs><radialGradient id="g"><stop offset="0" stop-color="${C.candle}" stop-opacity=".75"/><stop offset="1" stop-color="${C.candle}" stop-opacity="0"/></radialGradient></defs>${body}<rect x="0" y="${base}" width="${width}" height="6" fill="${C.woodHi}"/><rect x="0" y="${base + 6}" width="${width}" height="20" fill="${C.wood}"/><rect x="0" y="${base + 26}" width="${width}" height="4" fill="#2e1c10"/></svg>`;
-  return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
-}
-
-export function skySvg(moon = true) {
-  const stars = Array.from({ length: 60 }, (_, i) => {
-    const x = (i * 197) % 1200;
-    const y = (i * 89) % 380;
-    const r = ((i * 7) % 3) * 0.5 + 0.8;
-    return `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${0.35 + ((i * 13) % 10) / 16}"/>`;
-  }).join('');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.night0}"/><stop offset=".6" stop-color="${C.night1}"/><stop offset="1" stop-color="${C.night2}"/></linearGradient><radialGradient id="m" cx=".78" cy=".1" r=".6"><stop offset="0" stop-color="#2b3a76"/><stop offset="1" stop-color="#2b3a76" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="630" fill="url(#s)"/><rect width="1200" height="630" fill="url(#m)"/>${stars}${moon ? '<circle cx="1090" cy="88" r="38" fill="#f6e6bd"/><circle cx="1090" cy="88" r="70" fill="#ffe2a3" opacity=".08"/>' : ''}<path d="M0 520 90 480l70 22 95-70 60 38 80-64 70 48 55-30 90 70 80-52 70 34 95-84 85 60 60-22 95 66 80-40 70 36 L1200 500 V630H0Z" fill="#1f2b55"/><path d="M0 566 110 526l80 26 70-40 100 52 70-28 110 46 90-56 90 40 80-22 110 52 90-48 80 34 100-42 L1200 540 V630H0Z" fill="#172248"/></svg>`;
-  return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
+  return uri(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="210" viewBox="0 0 ${width} 210">${body}<rect x="0" y="${base}" width="${width}" height="6" fill="${C.woodHi}"/><rect x="0" y="${base + 6}" width="${width}" height="20" fill="${C.wood}"/><rect x="0" y="${base + 26}" width="${width}" height="4" fill="#2e1c10"/></svg>`);
 }
 
 export async function render(tree: Node) {

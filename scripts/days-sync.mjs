@@ -10,7 +10,7 @@
 // this script writes, so deploys stay reproducible.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { isAbsolute, join, relative, resolve } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const DAYS = join(ROOT, 'src/content/days');
@@ -18,15 +18,27 @@ const only = process.argv[2];
 
 const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
 
+const REMOTE_PREFIX = 'https://raw.githubusercontent.com/rolln-ai/';
+const MAX_BYTES = 1_000_000;
+
+/** True when `path` is inside `root` (not a sibling that merely shares a prefix). */
+export function inside(root, path) {
+  const rel = relative(root, path);
+  return rel !== '' && !rel.startsWith('..') && !isAbsolute(rel);
+}
+
 async function loadUsage(source) {
   if (/^https:\/\//.test(source)) {
-    const res = await fetch(source, { headers: { Accept: 'application/json' } });
+    if (!source.startsWith(REMOTE_PREFIX)) throw new Error(`${source}: remote usage.json must live under ${REMOTE_PREFIX}`);
+    const res = await fetch(source, { headers: { Accept: 'application/json' }, redirect: 'error', signal: AbortSignal.timeout(10_000) });
     if (!res.ok) throw new Error(`${source}: HTTP ${res.status}`);
-    return res.json();
+    const text = await res.text();
+    if (text.length > MAX_BYTES) throw new Error(`${source}: larger than ${MAX_BYTES} bytes`);
+    return JSON.parse(text);
   }
   if (/^[a-z]+:/i.test(source)) throw new Error(`${source}: only https URLs or repo paths are allowed`);
   const path = resolve(ROOT, source);
-  if (!path.startsWith(ROOT)) throw new Error(`${source}: path escapes the repo`);
+  if (!inside(ROOT, path)) throw new Error(`${source}: path escapes the repo`);
   if (!existsSync(path)) return undefined;
   return JSON.parse(await readFile(path, 'utf8'));
 }

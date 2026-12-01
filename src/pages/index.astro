@@ -1,13 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
-import Sky from '../components/Sky.astro';
+import WorkshopWindow from '../components/WorkshopWindow.astro';
 import Wall from '../components/Wall.astro';
+import Door from '../components/Door.astro';
 import Odometer from '../components/Odometer.astro';
-import { getCalendar, getTotals, fmtInt, fmtUsd, DAYS_IN_MONTH } from '../lib/days';
+import { getCalendar, getTotals, getFeatured, homeOgPath, fmtInt, fmtUsd, DAYS_IN_MONTH } from '../lib/days';
 import { faq, steps } from '../lib/copy';
 
 const doors = await getCalendar();
 const totals = await getTotals();
+const featured = await getFeatured();
 const site = Astro.site!.href.replace(/\/$/, '');
 
 const title = 'Elf Day: 31 Denver nonprofit websites, rebuilt as gifts';
@@ -51,53 +53,87 @@ const jsonLd = [
     })),
   },
 ];
+
+const f = featured?.entry;
+const fPublished = featured?.status === 'published';
 ---
 
 <Base
   title={title}
   description={description}
-  og="home"
-  ogAlt="Elf Day: a wall of wrapped parcels on wooden shelves under a starry Front Range sky, one for each day of December."
+  og={homeOgPath(totals)}
+  ogAlt="Elf Day share card: the words Elf Day on a kraft shop sign, and wrapped parcels on a windowsill in front of a workshop window that looks out on the Front Range at night."
   jsonLd={jsonLd}
 >
   <section class="hero" id="top" aria-labelledby="hero-title">
-    <Sky />
-    <div class="wrap hero-inner">
-      <p class="kicker">December 2026 · Denver, Colorado</p>
-      <h1 id="hero-title">
-        <span class="h1-main">Elf&nbsp;Day</span>
-        <span class="h1-sub">31 Denver nonprofit websites, rebuilt as gifts</span>
-      </h1>
-      <p class="lede">
-        Every day in December, <a href="https://www.rolln.ai/" rel="noopener">rolln</a> rebuilds one Denver-area
-        nonprofit’s website from scratch. The rebuild uses the organization’s own words and photos, and the
-        whole project gets handed over. Each parcel on the wall opens to a rebuild: the before and after, the
-        demo, the open-source repo, and the AI tokens it took.
-      </p>
-      <div class="cta-row">
-        <a class="btn" href="#calendar">
-          Open the wall
-          <svg aria-hidden="true"><use href="#i-star" /></svg>
-        </a>
-        <a class="btn btn--quiet" href="#how">How a gift is made</a>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="sign">
+          <span class="twine" aria-hidden="true"></span>
+          <h1 id="hero-title">
+            <span class="h1-main">Elf Day</span><span class="visually-hidden">: </span>
+            <span class="h1-sub">31 Denver nonprofit websites, rebuilt as gifts</span>
+          </h1>
+          <p class="sign-foot">December 2026, Denver</p>
+        </div>
+        <p class="lede">
+          Every day in December, <a href="https://www.rolln.ai/" rel="noopener">rolln</a> rebuilds one Denver-area
+          nonprofit’s website from scratch, using its own words and photos.{' '}
+          <span class="lede-more">Each parcel on the wall opens to the before and after, the demo, the open-source repo, and the AI tokens it took.</span>
+        </p>
+        <p class="wall-link"><a href="#calendar">See all 31 days on the wall</a></p>
       </div>
 
-      <dl class="tally" aria-label="Running totals">
-        <div>
-          <dt>Gifts unwrapped</dt>
-          <dd><Odometer value={`${totals.published}`} size="md" /><span class="of">of {DAYS_IN_MONTH}</span></dd>
+      {featured && f && (
+        <div class="scene">
+          <WorkshopWindow />
+          <div class="sill-row">
+            <div class="today-parcel">
+              <Door door={featured} variant="hero" />
+            </div>
+            <div class="today-tag paper-tag">
+              <p class="kicker">{fPublished ? 'Just unwrapped' : 'On the workbench now'} · {featured.longDate}</p>
+              <h2 class="today-name">{f.org.name}</h2>
+              {fPublished ? (
+                <div class="today-ctas">
+                  {f.demoUrl && (
+                    <a class="btn" href={f.demoUrl} rel="noopener">See this rebuild<svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                  )}
+                  <a class="btn btn--line" href={featured.href}>Open the gift</a>
+                </div>
+              ) : (
+                <>
+                  <p class="today-note">The rebuild is in progress. Its demo, repo, and token tally go up when it is unwrapped.</p>
+                  <div class="today-ctas">
+                    <a class="btn" href={featured.href}>Peek in the workshop</a>
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+          <div class="sill" aria-hidden="true"></div>
         </div>
-        <div>
-          <dt>Tokens spent</dt>
-          <dd><Odometer value={fmtInt(totals.tokens)} size="md" /></dd>
-        </div>
-        <div>
-          <dt>At list price</dt>
-          <dd><Odometer value={fmtUsd(totals.usd)} size="md" /></dd>
-        </div>
-      </dl>
-      {totals.published === 0 && (
-        <p class="tally-note">The tally starts when the first gift is unwrapped on December 1.</p>
+      )}
+    </div>
+
+    <div class="wrap">
+      {totals.published > 0 ? (
+        <dl class="tally" aria-label="Running totals">
+          <div>
+            <dt>Gifts unwrapped</dt>
+            <dd><Odometer value={`${totals.published}`} size="md" /><span class="of">of {DAYS_IN_MONTH}</span></dd>
+          </div>
+          <div>
+            <dt>Tokens spent</dt>
+            <dd><Odometer value={fmtInt(totals.tokens)} size="md" /></dd>
+          </div>
+          <div>
+            <dt>At list price</dt>
+            <dd><Odometer value={fmtUsd(totals.usd)} size="md" /></dd>
+          </div>
+        </dl>
+      ) : (
+        <p class="tally-note">The token tally starts when the first gift is unwrapped.</p>
       )}
     </div>
   </section>
@@ -107,29 +143,37 @@ const jsonLd = [
       <header class="section-head">
         <h2 id="wall-title">The workshop wall</h2>
         <p>
-          One parcel for each day of December. A lit parcel has been unwrapped. A glowing, rattling one is
-          still on the workbench. The rest are still wrapped.
+          One parcel for each day of December. Parcels with candlelight under them are open: the lid comes off
+          once a gift is unwrapped, and it rattles while the gift is still on the workbench. The rest are still
+          wrapped.
         </p>
       </header>
-      <Wall doors={doors} />
+      <Wall doors={doors} heroDay={featured?.day} />
     </div>
   </section>
 
   <section class="how" id="how" aria-labelledby="how-title">
     <div class="wrap">
-      <header class="section-head">
-        <h2 id="how-title">How a gift is made</h2>
-        <p>Every rebuild, and this hub, follows the same <a href="https://github.com/rolln-ai/elf/blob/main/BUILD_STANDARD.md" rel="noopener">build standard</a>.</p>
-      </header>
-      <ol class="steps">
-        {steps.map((s, i) => (
-          <li class="step" data-step={i + 1}>
-            <span class="step-num" aria-hidden="true">{i + 1}</span>
-            <h3>{s.title}</h3>
-            <p>{s.body}</p>
-          </li>
-        ))}
-      </ol>
+      <div class="slip">
+        <header class="slip-head">
+          <h2 id="how-title">How a gift is made</h2>
+          <p>
+            Every rebuild, and this hub, follows the same{' '}
+            <a href="https://github.com/rolln-ai/elf/blob/main/BUILD_STANDARD.md" rel="noopener">build standard</a>.
+          </p>
+        </header>
+        <ol class="slip-lines">
+          {steps.map((s, i) => (
+            <li>
+              <span class="slip-qty" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -138,7 +182,7 @@ const jsonLd = [
       <h2 id="faq-title">Questions</h2>
       {faq.map((f) => (
         <details>
-          <summary><h3>{f.q}</h3></summary>
+          <summary><span class="q">{f.q}</span></summary>
           <p>{f.a}</p>
         </details>
       ))}
@@ -149,70 +193,215 @@ const jsonLd = [
 <style>
   .hero {
     position: relative;
-    isolation: isolate;
-    min-height: min(100svh, 980px);
-    padding-block: clamp(6rem, 14vh, 9rem) clamp(9rem, 22vw, 16rem);
-    display: grid;
-    align-items: center;
+    padding-block: clamp(5.25rem, 10vh, 7rem) clamp(2.5rem, 6vw, 4rem);
+    overflow-x: clip;
   }
-  .hero-inner {
+  .hero-grid {
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 3rem);
+    align-items: end;
+  }
+  @media (min-width: 56rem) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    }
+  }
+
+  /* The shop sign: a kraft board hung on twine. */
+  .sign {
     position: relative;
-    z-index: 1;
+    display: inline-block;
+    margin-top: 1.4rem;
+    padding: clamp(1rem, 3vw, 1.6rem) clamp(1.1rem, 3.5vw, 2rem) clamp(0.9rem, 2.5vw, 1.3rem);
+    background:
+      radial-gradient(circle at 30% 40%, rgb(0 0 0 / 0.1) 0 1px, transparent 1.5px) 0 0 / 9px 9px,
+      linear-gradient(180deg, #d3a978, var(--kraft));
+    color: var(--ink);
+    border-radius: 6px;
+    rotate: -1.2deg;
+    box-shadow:
+      inset 0 2px 0 rgb(255 255 255 / 0.25),
+      inset 0 -3px 0 rgb(0 0 0 / 0.12),
+      0 14px 24px -12px rgb(0 0 0 / 0.75);
+  }
+  .twine {
+    position: absolute;
+    left: 18%;
+    right: 18%;
+    top: -1.4rem;
+    height: 1.4rem;
+    border: 2px solid #b79a6c;
+    border-bottom: 0;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+  .twine::before,
+  .twine::after {
+    content: '';
+    position: absolute;
+    bottom: -0.35rem;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: #4a3523;
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.3);
+  }
+  .twine::before {
+    left: -0.35rem;
+  }
+  .twine::after {
+    right: -0.35rem;
   }
   h1 {
-    margin-block: 0.6rem 1.2rem;
+    margin: 0;
   }
   .h1-main {
     display: block;
-    font-size: var(--step-5);
+    font-size: min(var(--step-5), 24vw);
     font-weight: 800;
-    line-height: 0.88;
+    line-height: 0.86;
     letter-spacing: -0.03em;
-    color: var(--paper);
-    font-variation-settings: 'SOFT' 100;
-    text-shadow: 0 0 40px rgb(255 214 140 / 0.25);
+    color: var(--ink);
   }
   .h1-sub {
     display: block;
-    margin-top: 0.6rem;
-    max-width: 22ch;
+    margin-top: 0.55rem;
+    max-width: 19ch;
     font-size: var(--step-2);
-    font-weight: 500;
-    color: var(--candle-glow);
-    font-variation-settings: 'SOFT' 50;
+    font-weight: 600;
+    color: #5a1622;
+    font-variation-settings: 'SOFT' 60;
+  }
+  .sign-foot {
+    margin-top: 0.6rem;
+    font-size: var(--step--1);
+    font-weight: 700;
+    color: #4a3523;
   }
   .lede {
-    max-width: var(--measure);
+    max-width: 46ch;
+    margin-top: 1.4rem;
     font-size: var(--step-1);
-    line-height: 1.55;
-    color: var(--frost);
+    line-height: 1.5;
+    color: var(--paper-dim);
   }
   .lede a {
     color: var(--paper);
   }
-  .cta-row {
+  @media (max-width: 34rem) {
+    .lede-more {
+      display: none;
+    }
+    .lede {
+      font-size: var(--step-0);
+    }
+  }
+  .wall-link {
+    margin-top: 0.4rem;
+  }
+  .wall-link a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+  }
+
+  /* Today's parcel on the windowsill. */
+  .scene {
+    position: relative;
+    display: grid;
+  }
+  .scene :global(.window) {
+    height: clamp(170px, 34vw, 340px);
+    width: min(100%, 520px);
+    justify-self: center;
+  }
+  .sill-row {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    gap: 0.75rem;
+    margin-top: calc(-1 * clamp(110px, 18vw, 170px));
+    padding-inline: 0.25rem;
+  }
+  .today-parcel {
+    flex: none;
+    width: clamp(108px, 22vw, 170px);
+    height: clamp(118px, 24vw, 190px);
+  }
+  .today-parcel :global(.door--hero) {
+    --cell: clamp(108px, 22vw, 170px);
+    --plank: 0px;
+    height: 100%;
+  }
+  .today-parcel :global(.door--hero .parcel) {
+    width: 76%;
+    height: 66%;
+  }
+  .today-tag {
+    flex: 1;
+    max-width: 24rem;
+    margin-bottom: 0.4rem;
+    rotate: 1deg;
+    filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.55));
+  }
+  .today-name {
+    margin-block: 0.2rem 0.5rem;
+    font-size: clamp(1.6rem, 1.2rem + 2.4vw, 2.6rem);
+    font-weight: 800;
+    overflow-wrap: normal;
+  }
+  .today-note {
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+    margin-bottom: 0.75rem;
+  }
+  .today-ctas {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.9rem;
-    margin-block: 2rem 2.6rem;
+    gap: 0.6rem;
+  }
+  .today-ctas .btn {
+    font-size: var(--step--1);
+    min-height: 44px;
+    padding: 0.55em 1em;
+  }
+  .sill {
+    position: relative;
+    z-index: 1;
+    height: 18px;
+    margin-inline: -0.5rem;
+    border-radius: 3px;
+    background: linear-gradient(180deg, var(--wood-hi) 0 4px, var(--wood) 4px calc(100% - 3px), #2e1c10 calc(100% - 3px));
+    box-shadow: 0 16px 20px -14px rgb(0 0 0 / 0.9);
+  }
+  @media (max-width: 30rem) {
+    .today-tag {
+      padding: 0.9rem 1rem 1rem 2.2rem;
+    }
   }
 
   .tally {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem 2.4rem;
-    margin: 0;
+    margin: 2.25rem 0 0;
+    padding: 1rem 1.25rem;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 3px;
+    width: fit-content;
+    max-width: 100%;
+    box-shadow: 0 10px 18px -12px rgb(0 0 0 / 0.8);
   }
   .tally div {
     display: grid;
-    gap: 0.4rem;
+    gap: 0.35rem;
   }
   .tally dt {
-    font-family: var(--font-mono);
     font-size: var(--step--1);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--frost-dim);
+    font-weight: 700;
+    color: var(--ink-soft);
   }
   .tally dd {
     margin: 0;
@@ -222,12 +411,12 @@ const jsonLd = [
   }
   .of {
     font-family: var(--font-mono);
-    color: var(--frost-dim);
+    color: var(--ink-soft);
   }
   .tally-note {
-    margin-top: 1rem;
+    margin-top: 2rem;
     font-size: var(--step--1);
-    color: var(--frost-dim);
+    color: var(--paper-mute);
   }
 
   .section-head {
@@ -239,96 +428,79 @@ const jsonLd = [
     margin-bottom: 0.75rem;
   }
   .section-head p {
-    color: var(--frost);
+    color: var(--paper-dim);
   }
 
   .workshop {
     position: relative;
-    padding-block: clamp(2rem, 6vw, 4rem) clamp(4rem, 10vw, 7rem);
-    background:
-      radial-gradient(70% 50% at 50% 0%, rgb(255 197 97 / 0.07), transparent 70%),
-      linear-gradient(180deg, var(--night-1), #121a36 60%, var(--night-1));
+    padding-block: clamp(2rem, 6vw, 4rem) clamp(3rem, 8vw, 5rem);
+    border-top: 1px solid var(--wall-3);
   }
 
+  /* "How a gift is made" is one packing slip, not a row of feature cards. */
   .how {
-    padding-block: clamp(4rem, 10vw, 7rem);
-    background: var(--paper);
-    color: var(--ink);
+    padding-block: clamp(3rem, 8vw, 6rem);
+    background:
+      radial-gradient(circle at 30% 40%, rgb(0 0 0 / 0.1) 0 1px, transparent 1.5px) 0 0 / 9px 9px,
+      var(--kraft);
+  }
+  .slip {
     position: relative;
+    max-width: 50rem;
+    margin-inline: auto;
+    padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.25rem, 4vw, 3rem) clamp(1.25rem, 3vw, 2rem);
+    background: #fffaf0;
+    color: var(--ink);
+    rotate: -0.5deg;
+    box-shadow: 0 18px 30px -20px rgb(60 30 10 / 0.75);
+    /* perforated top edge */
+    mask: radial-gradient(circle 5px at 50% 0, transparent 98%, #000) 0 0 / 18px 100% repeat-x;
   }
-  .how::before {
-    /* torn paper edge */
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: -14px;
-    height: 15px;
-    background: var(--paper);
-    clip-path: polygon(0 60%, 4% 20%, 9% 70%, 14% 30%, 19% 80%, 25% 25%, 31% 65%, 37% 15%, 43% 70%, 49% 35%, 55% 80%, 61% 20%, 67% 60%, 73% 25%, 79% 75%, 85% 30%, 91% 70%, 96% 20%, 100% 55%, 100% 100%, 0 100%);
+  .slip-head {
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--ink);
   }
-  .how .section-head p {
+  .slip-head h2 {
+    font-size: var(--step-3);
+    margin-bottom: 0.4rem;
+  }
+  .slip-head p {
     color: var(--ink-soft);
   }
-  .how a {
+  .slip a {
     color: var(--cranberry);
   }
-  .steps {
+  .slip-lines {
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+  .slip-lines li {
     display: grid;
-    gap: clamp(1.25rem, 3vw, 2rem);
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    counter-reset: step;
+    grid-template-columns: 3rem 1fr;
+    gap: 0.75rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px dashed rgb(36 29 44 / 0.35);
   }
-  .step {
-    position: relative;
-    padding: 1.5rem 1.4rem 1.6rem;
-    background: #fffaf0;
-    border-radius: var(--radius);
-    box-shadow:
-      0 1px 0 rgb(255 255 255 / 0.8) inset,
-      0 14px 30px -18px rgb(60 30 10 / 0.45);
-    rotate: -0.6deg;
-    transition: rotate 400ms var(--ease-spring), translate 400ms var(--ease-spring);
+  .slip-lines li:last-child {
+    border-bottom: 0;
   }
-  .step:nth-child(even) {
-    rotate: 0.7deg;
-  }
-  .step:hover {
-    rotate: 0deg;
-    translate: 0 -4px;
-  }
-  .step-num {
-    display: grid;
-    place-items: center;
-    width: 2.6rem;
-    height: 2.6rem;
-    margin-bottom: 0.9rem;
-    border-radius: 50%;
-    background: var(--cranberry);
-    color: var(--paper);
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.3rem;
-    box-shadow: 0 0 0 4px #fffaf0, 0 0 0 6px var(--cranberry);
-  }
-  .step:nth-child(2) .step-num { background: var(--pine); box-shadow: 0 0 0 4px #fffaf0, 0 0 0 6px var(--pine); }
-  .step:nth-child(3) .step-num { background: var(--kraft-deep); box-shadow: 0 0 0 4px #fffaf0, 0 0 0 6px var(--kraft-deep); }
-  .step:nth-child(4) .step-num { background: var(--night-3); box-shadow: 0 0 0 4px #fffaf0, 0 0 0 6px var(--night-3); }
-  .step h3 {
+  .slip-qty {
+    font-family: var(--font-mono);
     font-size: var(--step-1);
-    margin-bottom: 0.5rem;
+    font-weight: 700;
+    color: var(--cranberry);
   }
-  .step p {
+  .slip-lines h3 {
+    font-size: var(--step-1);
+    margin-bottom: 0.3rem;
+  }
+  .slip-lines p {
     color: var(--ink-soft);
-    font-size: var(--step-0);
   }
 
   .faq {
-    padding-block: clamp(4rem, 10vw, 7rem);
-    background: var(--night-1);
+    padding-block: clamp(3.5rem, 9vw, 6rem);
   }
   .narrow {
     width: min(100% - 2 * var(--gutter), 52rem);
@@ -338,10 +510,10 @@ const jsonLd = [
     margin-bottom: 1.5rem;
   }
   details {
-    border-top: 1px solid var(--night-3);
+    border-top: 1px solid var(--wall-3);
   }
   details:last-of-type {
-    border-bottom: 1px solid var(--night-3);
+    border-bottom: 1px solid var(--wall-3);
   }
   summary {
     display: flex;
@@ -371,14 +543,16 @@ const jsonLd = [
     rotate: 225deg;
     translate: 0 3px;
   }
-  summary h3 {
+  .q {
+    font-family: var(--font-display);
     font-size: var(--step-1);
     font-weight: 600;
+    line-height: 1.15;
   }
   details p {
     max-width: var(--measure);
     padding-bottom: 1.4rem;
-    color: var(--frost);
+    color: var(--paper-dim);
   }
   details::details-content {
     block-size: 0;

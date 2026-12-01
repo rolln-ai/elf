@@ -6,14 +6,15 @@
   "description": "The Elf Day advent workshop at elf.rolln.ai",
   "packageManager": "pnpm@10.28.2",
   "engines": {
-    "node": ">=22.12"
+    "node": "24.x"
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/check-dist.mjs",
     "preview": "astro preview",
     "check": "astro check",
-    "days:sync": "node scripts/days-sync.mjs"
+    "days:sync": "node scripts/days-sync.mjs",
+    "check:links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.5",

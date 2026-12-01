@@ -11,6 +11,68 @@ A build is not shipped until the design red team and the security red team have 
 - Be modern, usable, fast, and accessible. Feel custom and alive: original graphics, typography, and motion (scroll, hover, and micro-interactions) that fit the brand. Honor `prefers-reduced-motion` and do not block first paint on heavy animation.
 - Ship as a complete, maintainable project, not a demo mock. Include local run instructions, deployment, CMS and auth ownership, and a maintenance path.
 
+## No AI-slop design
+
+This applies to every Elf Day build, including the hub. A site that looks like it came out of a generator has failed the brief, however clean it is.
+
+### Banned patterns
+
+Each pattern that shows up is a design-review finding. It is **high** severity if it defines the page (the first screen, a page's main element, or a system used everywhere). It is **medium** if it shows up in one section.
+
+- Generic purple, blue, or indigo gradients and glowing blobs.
+- Glassmorphism used as the default layout: frosted panels, backdrop blur, translucent cards stacked everywhere.
+- The stock landing-page skeleton: a centered hero, then three icon feature cards, then a CTA band.
+- Emoji or checkmark bullet lists.
+- Inter, or system fonts only, with no typographic point of view.
+- Gratuitous sparkles or stars, and floating-orb backgrounds.
+- Stock marketing copy ("Empower", "Unlock", "Seamless", "Elevate", "Revolutionize") and marketing prose heavy with em dashes. Sites reuse the organization's own content and never invent copy.
+- Default shadcn or Tailwind template looks: uniform `rounded-2xl` cards with soft shadows, identical card grids, interchangeable SaaS-starter chrome.
+- Fake testimonials or stats, and meaningless abstract 3D illustrations.
+- Animation that has nothing to do with the organization: generic fades, orbiting rings, particle fields, or any motion that could be dropped onto another site unchanged.
+
+### Required instead
+
+Every build writes a short, brand-specific rationale for its type, color, layout, and motion, tied to that organization's identity, audience, and its own content and imagery. Put it in the design review (`docs/design-review.md`, "Brand rationale").
+
+Apply the swap test to each choice. If it could move onto a generic SaaS site or another nonprofit's site and nobody would notice, it isn't specific enough. Change the choice, or write down why it stays.
+
+## No lost paths: URL map and redirects
+
+A rebuild replaces a site people have linked to for years: search results, flyers, partner pages, PDFs in grant files, bookmarked donation forms. Every old path has to keep working or go somewhere specific. This applies to every nonprofit rebuild. The hub is a new site with no old URLs, so it skips the map but still runs the link check (see below).
+
+### Crawl the live site first
+
+Before building pages, collect every public URL the current site serves:
+
+- Every `sitemap.xml` and sitemap index (also check `robots.txt` for `Sitemap:` lines).
+- Every link in the header, footer, and mobile navigation, followed one level deep.
+- PDFs and other documents (annual reports, forms, flyers), images linked as pages, and anything under `/wp-content/uploads/` or the CMS's media path that is linked from a page.
+- Blog posts, news, events, and campaign pages, including paginated archives, category and tag pages, and date-based slugs.
+- Donation, volunteer, and sign-up pages, including third-party embeds that have their own on-site path.
+- Variants people actually use: with and without a trailing slash, upper and lower case, `www` and apex, `index.html` and `.php` forms, and old query-string URLs (`?page_id=12`, `?p=345`).
+
+### Write `docs/url-map.csv`
+
+One row per old path, using the template in `templates/docs/url-map.csv`. Each row gets exactly one status:
+
+- `kept`: the same path exists on the rebuild and returns 200.
+- `301`: a permanent redirect to one **specific** new page with the same content or purpose. Put the target in `new_path`.
+- `410`: the content is truly gone (an event that ended years ago with no archive, a retired program). Say why in `notes`.
+
+Never blanket-redirect old paths to the homepage. A redirect to `/` for content that moved is treated like a 404. If nothing on the new site matches, either keep the page, add it, or mark it `410` with a reason.
+
+### Implement and prove it
+
+- Implement every `301` and `410` in `vercel.json` (`redirects`, or `routes` with a status) or in the framework's redirect config (Astro `redirects`). Prefer exact paths over wide regex rules, and keep the map and the config in sync.
+- Each redirect is one hop. Old path → final 200 page. No chains (old → interim → final), no redirect to a page that itself redirects, and no trailing-slash bounce on top of a 301.
+- Run a script against the preview (template: `templates/docs/redirect-check.md`) that requests every old path in the map with redirects disabled and proves each one is either a 200, a single-hop 301 whose target returns 200, or an intentional 410. Zero 404s, zero chains.
+- Commit the script output (or a summary with the run date and preview URL) as `docs/redirect-check.md`.
+- `HANDOFF.md` points to the map and explains how to re-run the check after the domain is cut over.
+
+### The hub
+
+The hub has no old site, so it needs no `url-map.csv`. It still has to prove that its own internal links, share-card URLs, sitemap URLs, and day routes return 200 with no redirects. The hub's `pnpm check:links <base-url>` does this. Record the result in `docs/redirect-check.md`.
+
 ## Tech, CMS, and auth
 
 Pick the stack that fits the organization. Do not default to one framework for every site.
@@ -57,6 +119,7 @@ A separate T3 thread (title like `Elf Day: weecycle design review`) reviews the 
 - Accessibility (contrast, keyboard, focus, headings, forms, alt text, `prefers-reduced-motion`, zoom)
 - Motion and "aliveness" (does it feel custom and alive, or generic and noisy? is it fast and safe?)
 - SEO/AEO and share imagery as they appear in the design (titles, social cards, heading structure)
+- An AI-slop audit against every banned pattern in "No AI-slop design", plus a check of the written brand rationale against the swap test
 
 The reviewer files findings in `docs/design-review.md` (severity, evidence, recommendation). The build thread then fixes them. Do not ship with open high-severity design issues. If something is deferred, say why in the review doc.
 
@@ -82,6 +145,8 @@ Every repo, including the hub, must include:
 - `docs/security-review.md` — the review, fixes made, and anything deferred
 - `HANDOFF.md` — how to run the site locally, how to edit content, how to deploy, how to own the CMS and auth, and how to maintain it (updates, backups, domains, removing noindex at cutover)
 - `README.md` — short public intro plus pointers to the handoff
+- `docs/url-map.csv` — every old path and its status (`kept`, `301` to a specific page, or `410`); rebuilds only, see "No lost paths"
+- `docs/redirect-check.md` — the redirect and link check run against the preview, with its date and result
 - `usage.json` — tokens and dollar equivalent for this build, including review threads
 
 Use the templates in `templates/` as the starting shape. The result should feel like a complete project the nonprofit can take over, not a throwaway preview.
@@ -90,7 +155,7 @@ Use the templates in `templates/` as the starting shape. The result should feel 
 
 On mini-2024, in the Elf Day T3 project, not as a cloud agent:
 
-1. `Elf Day: {slug}` — research, brief (stack, brand, motion), custom build, preview deploy, noindex, SEO/AEO/share/PageSpeed work, CMS/auth when appropriate.
+1. `Elf Day: {slug}` — research, crawl the live site into `docs/url-map.csv`, brief (stack, brand, motion), custom build, redirects, preview deploy, redirect check, noindex, SEO/AEO/share/PageSpeed work, CMS/auth when appropriate.
 2. `Elf Day: {slug} design review` — critique, write `docs/design-review.md`. Then the build thread (or a fix turn) applies the fixes.
 3. `Elf Day: {slug} security review` — review, write `docs/security-review.md`. Then fixes.
 4. Finish `HANDOFF.md`, write `usage.json`, add the day to the hub, and stop. Do not email or post; Haydn sends the package and the X post.

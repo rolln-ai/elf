@@ -4,8 +4,12 @@ import { wrapFor, type CalendarDoor } from '../lib/days';
 
 interface Props {
   door: CalendarDoor;
+  /** "wall" renders an <li> on the calendar; "hero" renders the same parcel in the home hero. */
+  variant?: 'wall' | 'hero';
+  /** Carry the view-transition name on this parcel's tag (only one element per page may). */
+  morph?: boolean;
 }
-const { door } = Astro.props;
+const { door, variant = 'wall', morph = true } = Astro.props;
 const w = wrapFor(door.day);
 const name = door.entry?.org.name;
 const monthDay = `December ${door.day}`;
@@ -16,20 +20,22 @@ const label =
       ? `${monthDay}: ${name}. In the workshop now.`
       : `${monthDay}: still wrapped.`;
 const Tag = door.href ? 'a' : 'div';
+const Outer = variant === 'wall' ? 'li' : 'div';
 const peek = door.status === 'published' ? door.entry?.after : undefined;
+const isHero = variant === 'hero';
 ---
-<li
-  class="door"
+<Outer
+  class:list={['door', { 'door--hero': isHero }]}
   data-status={door.status}
   data-paper={w.paper}
   data-shape={w.shape}
   data-tilt={w.tilt}
-  data-date={door.date}
+  data-date={isHero ? undefined : door.date}
   data-day={door.day}
 >
-  <Tag class="door-hit" href={door.href}>
-    <span class="visually-hidden">{label}</span>
-    <span class="parcel" aria-hidden="true" data-gift={door.status !== 'upcoming' ? door.day : undefined}>
+  <Tag class="door-hit" href={door.href} aria-hidden={isHero ? 'true' : undefined} tabindex={isHero ? -1 : undefined}>
+    {!isHero && <span class="visually-hidden">{label}</span>}
+    <span class="parcel" aria-hidden="true">
       <span class="glow"></span>
       {peek && (
         <span class="peek">
@@ -40,22 +46,23 @@ const peek = door.status === 'published' ? door.entry?.after : undefined;
       <span class="lid">
         <svg class="bow" data-bow={w.bow}><use href="#i-bow" /></svg>
       </span>
-      <span class="tag">
+      <span class="tag" data-gift={morph && door.status !== 'upcoming' ? door.day : undefined}>
         <span class="tag-num">{door.day}</span>
       </span>
       {door.status === 'building' && (
         <span class="sparks"><i></i><i></i><i></i><i></i></span>
       )}
-      <span class="today-badge">Today</span>
+      {!isHero && <span class="today-badge">Today</span>}
     </span>
-    {name && (
+    {name && !isHero && (
       <span class="label" aria-hidden="true">
         <span class="label-name">{name}</span>
         <span class="label-state">{door.status === 'published' ? 'Unwrapped' : 'In the workshop'}</span>
+        <span class="label-short">{door.status === 'published' ? 'Open' : 'Workshop'}</span>
       </span>
     )}
   </Tag>
-</li>
+</Outer>
 
 <style>
   .door {
@@ -75,36 +82,6 @@ const peek = door.status === 'published' ? door.entry?.after : undefined;
   .door[data-shape='2'] { --pw: 76%; --ph: 40%; }
   .door[data-shape='3'] { --pw: 58%; --ph: 56%; }
 
-  /* Six wrapping papers, each with its own ribbon. */
-  .door[data-paper='0'] {
-    --wrap: radial-gradient(circle at 30% 40%, rgb(0 0 0 / 0.12) 0 1px, transparent 1.5px) 0 0 / 9px 9px,
-      radial-gradient(circle at 70% 80%, rgb(255 255 255 / 0.14) 0 1px, transparent 1.5px) 0 0 / 13px 13px, var(--kraft);
-    --ribbon: var(--cranberry);
-  }
-  .door[data-paper='1'] {
-    --wrap: radial-gradient(circle, rgb(255 246 230 / 0.9) 0 1.6px, transparent 2.2px) 0 0 / 12px 12px,
-      radial-gradient(circle, rgb(255 246 230 / 0.9) 0 1.6px, transparent 2.2px) 6px 6px / 12px 12px, var(--cranberry);
-    --ribbon: var(--paper);
-  }
-  .door[data-paper='2'] {
-    --wrap: repeating-linear-gradient(45deg, var(--pine) 0 7px, var(--pine-hi) 7px 10px, var(--pine) 10px 17px, #e9d9b6 17px 19px);
-    --ribbon: var(--candle);
-  }
-  .door[data-paper='3'] {
-    --wrap: radial-gradient(circle, var(--gold) 0 1.2px, transparent 1.8px) 0 0 / 16px 16px,
-      radial-gradient(circle, #fff7dd 0 0.8px, transparent 1.3px) 8px 8px / 16px 16px, var(--night-3);
-    --ribbon: var(--cranberry-hi);
-  }
-  .door[data-paper='4'] {
-    --wrap: repeating-linear-gradient(0deg, transparent 0 11px, rgb(184 41 63 / 0.42) 11px 13px),
-      repeating-linear-gradient(90deg, transparent 0 11px, rgb(40 90 75 / 0.38) 11px 13px), var(--paper);
-    --ribbon: var(--pine);
-  }
-  .door[data-paper='5'] {
-    --wrap: conic-gradient(from 45deg, rgb(143 102 57 / 0.38) 25%, transparent 0 50%, rgb(143 102 57 / 0.38) 0 75%, transparent 0) 0 0 / 14px 14px,
-      var(--gold);
-    --ribbon: var(--cranberry);
-  }
 
   .door-hit {
     position: absolute;
@@ -274,11 +251,8 @@ const peek = door.status === 'published' ? door.entry?.after : undefined;
     border-radius: 999px;
     background: var(--candle);
     color: var(--ink);
-    font-family: var(--font-mono);
     font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     white-space: nowrap;
     display: none;
   }
@@ -294,7 +268,8 @@ const peek = door.status === 'published' ? door.entry?.after : undefined;
     rotate: -1.5deg;
     display: grid;
     justify-items: center;
-    max-width: calc(100% - 8px);
+    width: max-content;
+    max-width: calc(var(--cell) * 1.45);
     padding: 0.25em 0.7em 0.3em;
     border-radius: 3px;
     background: linear-gradient(180deg, #fffaf0, var(--paper-2));
@@ -320,24 +295,35 @@ const peek = door.status === 'published' ? door.entry?.after : undefined;
     box-shadow: 0 1px 1px rgb(0 0 0 / 0.5);
   }
   .label-name {
-    max-width: 100%;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    overflow: hidden;
-    overflow-wrap: anywhere;
     font-weight: 700;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: manual;
+    text-wrap: balance;
   }
   .label-state {
     font-family: var(--font-mono);
     font-size: 0.78em;
     color: var(--ink-soft);
   }
+  .label-short {
+    display: none;
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+  /* Phones keep a one-word status instead of dropping it. */
   @container (max-width: 33rem) {
     .label-state {
       display: none;
     }
+    .label-short {
+      display: block;
+    }
+  }
+  .door[data-status='building'] .label-short {
+    color: var(--cranberry);
   }
   .door[data-status='building'] .label-state {
     color: var(--cranberry);
@@ -362,7 +348,7 @@ const peek = door.status === 'published' ? door.entry?.after : undefined;
     background: var(--candle-glow);
     box-shadow: 0 0 6px 1px var(--candle);
     opacity: 0;
-    animation: rise 2.6s ease-out infinite;
+    animation: rise 2.6s ease-out 5;
   }
   .sparks i:nth-child(1) { left: 20%; animation-delay: 0s; }
   .sparks i:nth-child(2) { left: 48%; animation-delay: 0.7s; }
@@ -376,7 +362,19 @@ const peek = door.status === 'published' ? door.entry?.after : undefined;
 
   /* ── States ─────────────────────────────────────────────────────── */
   .door[data-status='upcoming'] .parcel {
-    filter: saturate(0.7) brightness(0.72);
+    filter: saturate(0.45) brightness(0.55);
+  }
+  /* A pool of candlelight on the plank under every open parcel. */
+  .door:not([data-status='upcoming'])::before {
+    content: '';
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    bottom: calc(var(--plank) - 10px);
+    height: 22px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(255 210 130 / 0.55), transparent);
+    pointer-events: none;
   }
   .door[data-status='upcoming'] .lid::after {
     /* a dusting of snow on wrapped days */
@@ -391,15 +389,14 @@ const peek = door.status === 'published' ? door.entry?.after : undefined;
 
   .door[data-status='building'] .glow {
     opacity: 0.9;
-    animation: flicker 3.2s ease-in-out infinite alternate;
+    animation: flicker 3.2s ease-in-out 6 alternate;
   }
   .door[data-status='building'] .lid {
-    animation: jiggle 4.8s var(--ease-out) infinite;
+    animation: jiggle 4.8s var(--ease-out) 3;
   }
 
   .door[data-status='published'] .glow {
     opacity: 1;
-    animation: flicker 4s ease-in-out infinite alternate;
   }
   .door[data-status='published'] .lid {
     transform: translate(34%, -70%) rotate(24deg);
@@ -461,19 +458,26 @@ const peek = door.status === 'published' ? door.entry?.after : undefined;
     100% { opacity: 1; }
   }
 
-  /* Scroll-driven arrival, where supported. */
+  /* Scroll-driven arrival: each parcel is set down on its plank and settles,
+     one column after another, like someone stocking the shelf. */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      .door {
-        animation: arrive linear both;
+      .door:not(.door--hero) .parcel {
+        animation: set-down linear both;
         animation-timeline: view();
-        animation-range: entry 0% entry 70%;
+        animation-range: entry 10% entry 80%;
       }
-      @keyframes arrive {
-        from {
-          opacity: 0;
-          translate: 0 26px;
-        }
+      .door:nth-child(7n + 2) .parcel { animation-range: entry 14% entry 84%; }
+      .door:nth-child(7n + 3) .parcel { animation-range: entry 18% entry 88%; }
+      .door:nth-child(7n + 4) .parcel { animation-range: entry 22% entry 92%; }
+      .door:nth-child(7n + 5) .parcel { animation-range: entry 26% entry 96%; }
+      .door:nth-child(7n + 6) .parcel { animation-range: entry 30% entry 100%; }
+      @keyframes set-down {
+        0% { translate: -50% -34px; rotate: calc(var(--tilt) * -3); opacity: 0; }
+        45% { opacity: 1; }
+        70% { translate: -50% 3px; rotate: calc(var(--tilt) * 1.6); scale: 1.03 0.96; }
+        85% { translate: -50% -2px; scale: 0.99 1.01; }
+        100% { translate: -50% 0; rotate: var(--tilt); scale: 1; }
       }
     }
   }
@@ -481,6 +485,9 @@ const peek = door.status === 'published' ? door.entry?.after : undefined;
   @media (prefers-reduced-motion: reduce) {
     .sparks {
       display: none;
+    }
+    .parcel {
+      animation: none !important;
     }
     .glow,
     .lid,

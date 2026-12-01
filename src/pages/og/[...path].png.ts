@@ -1,15 +1,16 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import sharp from 'sharp';
 import { readdir, readFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import { getOpenDays, getTotals, fmtCompact, fmtUsd, longDateFor, DAYS_IN_MONTH, type DayEntry } from '../../lib/days';
-import { render, h, shelfSvg, skySvg, C } from '../../lib/og';
+import { isAbsolute, join, relative } from 'node:path';
+import { getOpenDays, getTotals, fmtCompact, fmtUsd, longDateFor, homeOgPath, dayOgPath, DAYS_IN_MONTH, type DayEntry } from '../../lib/days';
+import { render, h, shelfSvg, wallSvg, windowSvg, C } from '../../lib/og';
 
 export const getStaticPaths = (async () => {
   const days = await getOpenDays();
+  // File names carry a hash of the card's data (see ogKey in lib/days.ts).
   return [
-    { params: { path: 'home' }, props: { kind: 'home' as const } },
-    ...days.map((d) => ({ params: { path: `days/${d.slug}` }, props: { kind: 'day' as const, d } })),
+    { params: { path: homeOgPath(await getTotals()) }, props: { kind: 'home' as const } },
+    ...days.map((d) => ({ params: { path: dayOgPath(d) }, props: { kind: 'day' as const, d } })),
   ];
 }) satisfies GetStaticPaths;
 
@@ -27,33 +28,41 @@ async function shotDataUri(slug: string, which: 'before' | 'after') {
   }
   if (!rel) return undefined;
   const path = join(DAYS_DIR, rel);
+  const within = relative(join(DAYS_DIR, slug), path);
+  if (!within || within.startsWith('..') || isAbsolute(within)) {
+    throw new Error(`${slug}: screenshot ${rel} must live in src/content/days/${slug}/`);
+  }
   const buf = await sharp(path).resize({ width: 560, height: 350, fit: 'cover', position: 'top' }).jpeg({ quality: 78 }).toBuffer();
   return `data:image/jpeg;base64,${buf.toString('base64')}`;
 }
 
 const footer = (text: string) =>
-  h('div', { position: 'absolute', left: 64, bottom: 34, fontFamily: 'Atkinson', fontSize: 22, color: C.frost, letterSpacing: 2 }, text);
+  h('div', { position: 'absolute', left: 64, bottom: 30, fontFamily: 'Atkinson', fontSize: 22, fontWeight: 700, color: C.paperMute }, text);
+
+const frame = (w: number, h2: number, children: unknown, style: Record<string, unknown> = {}) =>
+  h('div', { position: 'absolute', width: w, height: h2, border: `14px solid ${C.wood}`, borderBottomWidth: 0, borderRadius: '260px 260px 6px 6px', overflow: 'hidden', background: C.night, ...style }, children);
 
 export const GET: APIRoute<Props> = async ({ props }) => {
-  const bg = h('img', { position: 'absolute', left: 0, top: 0, width: 1200, height: 630 }, undefined, { src: skySvg(props.kind === 'home'), width: 1200, height: 630 });
+  const bg = h('img', { position: 'absolute', left: 0, top: 0, width: 1200, height: 630 }, undefined, { src: wallSvg(), width: 1200, height: 630 });
 
   if (props.kind === 'home') {
     const t = await getTotals();
     const line =
       t.published > 0
         ? `${t.published} of ${DAYS_IN_MONTH} unwrapped · ${fmtCompact(t.tokens)} tokens · ${fmtUsd(t.usd)} at list price`
-        : 'One gift a day, December 1–31, 2026';
+        : 'One gift a day, December 1 to 31, 2026';
     const png = await render(
-      h('div', { width: 1200, height: 630, position: 'relative', fontFamily: 'Atkinson', color: C.paper, background: C.night1 }, [
+      h('div', { width: 1200, height: 630, position: 'relative', fontFamily: 'Atkinson', color: C.paper, background: C.wall }, [
         bg,
-        h('div', { position: 'absolute', left: 64, top: 56, flexDirection: 'column' }, [
-          h('div', { fontSize: 24, letterSpacing: 4, color: C.frost, fontWeight: 700 }, 'DECEMBER 2026 · DENVER'),
-          h('div', { fontFamily: 'Fraunces', fontWeight: 800, fontSize: 164, lineHeight: 0.95, marginTop: 14, letterSpacing: -4 }, 'Elf Day'),
-          h('div', { fontFamily: 'Fraunces', fontWeight: 600, fontSize: 46, color: C.glow, marginTop: 14, width: 760, lineHeight: 1.1 }, '31 Denver nonprofit websites, rebuilt as gifts'),
-          h('div', { fontSize: 26, color: C.frost, marginTop: 22 }, line),
+        frame(500, 400, h('img', { width: 472, height: 400 }, undefined, { src: windowSvg(472, 400), width: 472, height: 400 }), { right: 70, top: 56 }),
+        h('img', { position: 'absolute', right: 40, top: 300, width: 560, height: 210 }, undefined, { src: shelfSvg(560, 2), width: 560, height: 210 }),
+        h('div', { position: 'absolute', left: 64, top: 72, width: 560, flexDirection: 'column', background: C.kraft, color: C.ink, borderRadius: 8, padding: '30px 34px 26px', transform: 'rotate(-1.5deg)', boxShadow: '0 20px 30px rgba(0,0,0,0.6)' }, [
+          h('div', { fontFamily: 'Fraunces', fontWeight: 800, fontSize: 150, lineHeight: 0.86, letterSpacing: -4 }, 'Elf Day'),
+          h('div', { fontFamily: 'Fraunces', fontWeight: 600, fontSize: 40, color: C.wine, marginTop: 16, lineHeight: 1.1 }, '31 Denver nonprofit websites, rebuilt as gifts'),
+          h('div', { fontSize: 22, fontWeight: 700, color: '#4a3523', marginTop: 14 }, 'December 2026, Denver'),
         ]),
-        h('img', { position: 'absolute', right: 0, bottom: 20, width: 520, height: 210 }, undefined, { src: shelfSvg(520, 2), width: 520, height: 210 }),
-        footer('ELF.ROLLN.AI'),
+        h('div', { position: 'absolute', left: 64, top: 470, fontSize: 26, color: C.paperDim, width: 560 }, line),
+        footer('elf.rolln.ai'),
       ])
     );
     return new Response(new Uint8Array(png), { headers: { 'Content-Type': 'image/png' } });
@@ -69,36 +78,26 @@ export const GET: APIRoute<Props> = async ({ props }) => {
         ? 'Unwrapped'
         : 'In the workshop now';
   const name = d.org.name;
-  const nameSize = name.length > 26 ? 64 : name.length > 16 ? 80 : 104;
+  const nameSize = name.length > 26 ? 54 : name.length > 16 ? 68 : 88;
 
   const png = await render(
-    h('div', { width: 1200, height: 630, position: 'relative', fontFamily: 'Atkinson', color: C.paper, background: C.night1 }, [
+    h('div', { width: 1200, height: 630, position: 'relative', fontFamily: 'Atkinson', color: C.ink, background: C.wall }, [
       bg,
-      h('div', { position: 'absolute', left: 64, top: 64, width: shot ? 560 : 1000, flexDirection: 'column' }, [
-        h('div', { alignItems: 'center' }, [
-          h('div', { flexDirection: 'column', alignItems: 'center', background: '#fffaf0', color: C.ink, borderRadius: 8, padding: '10px 18px 12px', transform: 'rotate(-4deg)' }, [
-            h('div', { fontFamily: 'Fraunces', fontWeight: 800, fontSize: 64, lineHeight: 1 }, String(d.day)),
-            h('div', { fontSize: 16, letterSpacing: 3, fontWeight: 700 }, 'DEC'),
-          ]),
-          h('div', { marginLeft: 24, flexDirection: 'column', fontSize: 24, letterSpacing: 3, color: C.frost, fontWeight: 700, lineHeight: 1.3 }, [
-            h('div', {}, 'ELF DAY'),
-            h('div', { color: C.glow }, longDateFor(d.day).toUpperCase()),
-          ]),
-        ]),
-        h('div', { fontFamily: 'Fraunces', fontWeight: 800, fontSize: nameSize, lineHeight: 0.98, marginTop: 34, letterSpacing: -2 }, name),
-        h('div', { marginTop: 26, alignItems: 'center' }, [
-          h('div', { background: published ? C.candle : 'rgba(255,197,97,0.16)', color: published ? C.ink : C.glow, borderRadius: 999, padding: '8px 20px', fontSize: 26, fontWeight: 700 }, stat),
-        ]),
-      ]),
       ...(shot
         ? [
-            h('div', { position: 'absolute', right: 56, top: 120, width: 520, height: 345, flexDirection: 'column', borderRadius: 14, overflow: 'hidden', background: '#fff', transform: 'rotate(3deg)', boxShadow: '0 30px 60px rgba(0,0,0,0.6)', borderTop: '14px solid #d9d4cc' }, [
-              h('img', { width: 520, height: 331, objectFit: 'cover' }, undefined, { src: shot, width: 520, height: 331 }),
+            h('div', { position: 'absolute', right: 56, top: 110, width: 520, height: 345, flexDirection: 'column', overflow: 'hidden', background: '#fff', transform: 'rotate(2deg)', border: `10px solid ${C.wood}`, boxShadow: '0 30px 50px rgba(0,0,0,0.6)' }, [
+              h('img', { width: 500, height: 325, objectFit: 'cover' }, undefined, { src: shot, width: 500, height: 325 }),
             ]),
-            h('div', { position: 'absolute', right: 70, top: 92, background: published ? C.candle : C.night0, color: published ? C.ink : C.paper, padding: '6px 16px', borderRadius: 999, fontSize: 20, fontWeight: 700, letterSpacing: 2 }, published ? 'AFTER' : 'BEFORE'),
+            h('div', { position: 'absolute', right: 80, top: 418, background: C.paper, color: C.ink, padding: '4px 14px', borderRadius: 3, fontSize: 22, fontWeight: 700 }, published ? 'After' : 'Before'),
           ]
         : []),
-      footer('ELF.ROLLN.AI'),
+      h('div', { position: 'absolute', left: 48, top: 92, width: shot ? 548 : 1000, flexDirection: 'column', background: '#fffaf0', borderRadius: '0 10px 10px 0', padding: '34px 40px 36px 64px', transform: 'rotate(-1.5deg)', boxShadow: '0 24px 36px rgba(0,0,0,0.6)' }, [
+        h('div', { position: 'absolute', left: 22, top: 40, width: 18, height: 18, borderRadius: 9, background: C.wall }),
+        h('div', { fontSize: 24, fontWeight: 700, color: C.inkSoft }, `Elf Day · ${longDateFor(d.day)}`),
+        h('div', { fontFamily: 'Fraunces', fontWeight: 800, fontSize: nameSize, lineHeight: 0.98, marginTop: 18, letterSpacing: -2 }, name),
+        h('div', { marginTop: 22, fontSize: 26, fontWeight: 700, color: published ? C.ink : C.cranberry }, stat),
+      ]),
+      h('div', { position: 'absolute', left: 64, bottom: 30, fontSize: 22, fontWeight: 700, color: C.paperMute }, 'elf.rolln.ai'),
     ])
   );
   return new Response(new Uint8Array(png), { headers: { 'Content-Type': 'image/png' } });

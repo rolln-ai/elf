@@ -7,6 +7,10 @@ import { z } from 'astro/zod';
  * See docs/adding-a-day.md. Every fact in here must come from the
  * nonprofit's own site, the rebuild's repo, or its usage.json.
  */
+/** Every link in a day file becomes an href, so only https URLs are allowed (security review S4). */
+const httpsUrl = () => z.url({ protocol: /^https$/, hostname: z.regexes.domain });
+
+/** Screenshot paths must stay inside this day's folder: "./<slug>/file.png". */
 const shot = (image: any) =>
   z.object({
     src: image(),
@@ -26,7 +30,7 @@ const usage = z.object({
   threadCount: z.number().int().nonnegative().default(0),
   sessionCount: z.number().int().nonnegative().default(0),
   pricingAsOf: z.string().optional(),
-  pricingSources: z.array(z.url()).default([]),
+  pricingSources: z.array(httpsUrl()).default([]),
   generatedAt: z.string().optional(),
 });
 
@@ -44,22 +48,25 @@ const days = defineCollection({
       status: z.enum(['upcoming', 'building', 'published']),
       org: z.object({
         name: z.string(),
-        url: z.url(),
+        url: httpsUrl(),
         /** Neighborhood or city, only if the org states it. */
         place: z.string().optional(),
       }),
       /** A sentence or two quoted or closely taken from the org's own site. */
       about: z.string().optional(),
-      aboutSource: z.url().optional(),
-      demoUrl: z.url().optional(),
-      repoUrl: z.url().optional(),
+      aboutSource: httpsUrl().optional(),
+      demoUrl: httpsUrl().optional(),
+      repoUrl: httpsUrl().optional(),
       stack: z.array(z.string()).default([]),
       /** What the rebuild fixed, from the rebuild's README or HANDOFF. */
       changes: z.array(z.string()).default([]),
       before: shot(image).optional(),
       after: shot(image).optional(),
       /** Path (repo-relative) or https URL of the build's usage.json. */
-      usageSource: z.string().optional(),
+      usageSource: z
+        .string()
+        .regex(/^(sites\/[a-z0-9-]+\/usage\.json|https:\/\/raw\.githubusercontent\.com\/rolln-ai\/.+\/usage\.json)$/)
+        .optional(),
       usage: usage.optional(),
       publishedAt: z.string().optional(),
     }),

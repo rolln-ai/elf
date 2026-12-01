@@ -7,7 +7,7 @@ Draft only. Haydn sends it. Keep it to 4–6 sentences. Attach `handoff/{slug}-b
 
 Hi {first name or team},
 
-We reimagined {organization}'s website as part of a December project for Denver nonprofits, using your own words and photos. The preview is here: https://{slug}.elf.rolln.ai/
+We reimagined {organization}'s website as part of a December project for Colorado Front Range nonprofits, using your own words and photos. The preview is here: https://{slug}.elf.rolln.ai/
 
 There's no pressure to use any of it. I'm not selling anything; I just wanted to do a little something to give back. If any of it is useful, the code is open source on GitHub ({GitHub folder URL}), and I'm happy to help refine it. The other sites in the series are at https://elf.rolln.ai/.
 

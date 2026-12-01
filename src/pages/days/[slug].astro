@@ -62,6 +62,14 @@ if (published && d.repoUrl) {
   });
 }
 const u = d.usage;
+const ledger = u?.ledger ?? [];
+// Name the harness once in the note when every row shares it; otherwise give it a column.
+const harnesses = [...new Set(ledger.map((r) => r.harness))];
+const oneHarness = harnesses.length === 1 ? harnesses[0] : undefined;
+// Link the committed usage.json next to the site, only from a main-branch tree URL.
+const usageHref = d.repoUrl && /^https:\/\/github\.com\/rolln-ai\/elf\/tree\/main\/sites\/[a-z0-9-]+$/.test(d.repoUrl)
+  ? `${d.repoUrl.replace('/tree/main/', '/blob/main/')}/usage.json`
+  : undefined;
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 const nextDay = d.day < DAYS_IN_MONTH ? d.day + 1 : undefined;
 const captures = getCaptures(d.slug);
@@ -135,9 +143,11 @@ const showAfter = hasPhase(captures.after);
           ) : (
             <p class="note">{[
               showAfter && 'The finished rebuild is shown below.',
-              d.demoUrl && d.repoUrl
-                ? 'The token tally will appear here when this gift is unwrapped.'
-                : 'The demo, the repo, and the token tally will appear here when this gift is unwrapped.',
+              u
+                ? 'The token tally below is still counting.'
+                : d.demoUrl && d.repoUrl
+                  ? 'The token tally will appear here when this gift is unwrapped.'
+                  : 'The demo, the repo, and the token tally will appear here when this gift is unwrapped.',
             ].filter(Boolean).join(' ')}</p>
           )}
         </div>
@@ -151,7 +161,7 @@ const showAfter = hasPhase(captures.after);
       </section>
     )}
 
-    {published && u && (
+    {u && (
       <section class="wrap block" aria-labelledby="tally-title">
         <div class="receipt">
           <h2 id="tally-title">What it took</h2>
@@ -165,19 +175,66 @@ const showAfter = hasPhase(captures.after);
               <Odometer value={fmtUsd(u.usdEquivalent)} label="List-price equivalent" size="lg" />
             </div>
           </div>
-          <dl class="ledger">
-            <div><dt>Fresh input</dt><dd>{fmtInt(u.input)}</dd></div>
-            <div><dt>Output</dt><dd>{fmtInt(u.output)}</dd></div>
-            <div><dt>Cache reads</dt><dd>{fmtInt(u.cacheRead)}</dd></div>
-            <div><dt>Cache writes</dt><dd>{fmtInt(u.cacheWrite)}</dd></div>
-            {u.threadCount > 0 && <div><dt>Threads counted</dt><dd>{u.threadCount}</dd></div>}
-            {u.models.length > 0 && <div><dt>Models</dt><dd>{u.models.join(', ')}</dd></div>}
-          </dl>
+          {ledger.length > 0 ? (
+            <>
+            <div class="ledger-scroll" role="region" aria-labelledby="ledger-caption" tabindex="0">
+              <table class="ledger-table">
+                <caption id="ledger-caption">Tokens by role and model{!published && <span class="caption-note">, so far</span>}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Role</th>
+                    <th scope="col">Model</th>
+                    {!oneHarness && <th scope="col">Harness</th>}
+                    <th scope="col" class="num">Input</th>
+                    <th scope="col" class="num">Output</th>
+                    <th scope="col" class="num">Cached<span class="visually-hidden"> (cache reads plus cache writes)</span></th>
+                    <th scope="col" class="num">Equivalent</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ledger.map((r, i) => {
+                    const repeat = i > 0 && ledger[i - 1].role === r.role;
+                    return (
+                      <tr class:list={[{ repeat }]}>
+                        <th scope="row">
+                          {repeat ? <><span aria-hidden="true">〃</span><span class="visually-hidden">{r.roleLabel}</span></> : r.roleLabel}
+                        </th>
+                        <td>{r.modelName}</td>
+                        {!oneHarness && <td>{r.harness}</td>}
+                        <td class="num">{fmtInt(r.input)}</td>
+                        <td class="num">{fmtInt(r.output)}</td>
+                        <td class="num">{fmtInt(r.cacheRead + r.cacheWrite)}</td>
+                        <td class="num">{r.priced ? fmtUsd(r.usdEquivalent) : 'no list rate'}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <th scope="row" colspan={oneHarness ? 2 : 3}>Total</th>
+                    <td class="num">{fmtInt(u.input)}</td>
+                    <td class="num">{fmtInt(u.output)}</td>
+                    <td class="num">{fmtInt(u.cacheRead + u.cacheWrite)}</td>
+                    <td class="num">{fmtUsd(u.usdEquivalent)}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <p class="ledger-hint" aria-hidden="true">Swipe the table sideways for output, cached, and cost.</p>
+            </>
+          ) : (
+            <dl class="ledger">
+              <div><dt>Fresh input</dt><dd>{fmtInt(u.input)}</dd></div>
+              <div><dt>Output</dt><dd>{fmtInt(u.output)}</dd></div>
+              <div><dt>Cache reads</dt><dd>{fmtInt(u.cacheRead)}</dd></div>
+              <div><dt>Cache writes</dt><dd>{fmtInt(u.cacheWrite)}</dd></div>
+            </dl>
+          )}
           <p class="fine">
-            From this build’s <code>usage.json</code>{u.generatedAt && <>, generated {new Date(u.generatedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/Denver' })}</>}.
-            Priced at public API list rates{u.pricingAsOf && <> as of {u.pricingAsOf}</>}
-            {u.pricingSources.length > 0 && <> ({u.pricingSources.map((s, i) => <>{i > 0 && ', '}<a href={s} rel="noopener">{new URL(s).hostname}</a></>)})</>}.
-            This is a cost equivalent, not the amount paid.
+            Counted from the {u.threadCount > 0 ? `${u.threadCount} ` : ''}threads listed in {usageHref ? <a href={usageHref} rel="noopener"><code>usage.json</code></a> : <code>usage.json</code>}{oneHarness && <>, all run in {oneHarness}</>}{u.generatedAt && <>, as of {new Date(u.generatedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/Denver' })}</>}.
+            Cached is cache reads plus cache writes. Priced at public API list rates{u.pricingAsOf && <> as of {u.pricingAsOf}</>}
+            {u.pricingSources.length > 0 && <> ({u.pricingSources.map((s, i) => <>{i > 0 && ', '}<a href={s} rel="noopener">{new URL(s).hostname}</a></>)})</>}:
+            a cost equivalent, not the amount paid.
           </p>
         </div>
       </section>
@@ -450,6 +507,98 @@ const showAfter = hasPhase(captures.after);
     overflow-wrap: anywhere;
     font-family: var(--font-mono);
     text-align: right;
+  }
+  /* Per-role, per-model receipt lines. Hairline rules, figures right-aligned
+     in the mono face so columns line up; the wrapper scrolls on narrow
+     screens instead of shrinking the type. */
+  .ledger-scroll {
+    /* Contains the visually hidden header text too, so it can't widen the page. */
+    position: relative;
+    margin: 0 0 1.25rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    /* Scroll shadows: a soft edge appears only on the side with more columns. */
+    background:
+      linear-gradient(to right, #fffaf0 40%, rgb(255 250 240 / 0)) left / 2.5rem 100% no-repeat local,
+      linear-gradient(to left, #fffaf0 40%, rgb(255 250 240 / 0)) right / 2.5rem 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgb(36 29 44 / 0.2), transparent) left / 0.8rem 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgb(36 29 44 / 0.2), transparent) right / 0.8rem 100% no-repeat scroll;
+  }
+  .ledger-hint {
+    display: none;
+    margin: -0.75rem 0 1.25rem;
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+  @media (max-width: 44rem) {
+    .ledger-hint {
+      display: block;
+    }
+  }
+  .ledger-scroll:focus-visible {
+    outline: 3px solid var(--cranberry);
+    outline-offset: 3px;
+  }
+  .ledger-table {
+    width: 100%;
+    min-width: 38rem;
+    border-collapse: collapse;
+    font-size: var(--step--1);
+    line-height: 1.35;
+  }
+  .ledger-table caption {
+    caption-side: top;
+    padding-bottom: 0.6rem;
+    text-align: left;
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .caption-note {
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+  .ledger-table th,
+  .ledger-table td {
+    padding: 0.55rem 0.6rem;
+    text-align: left;
+    vertical-align: baseline;
+    white-space: nowrap;
+  }
+  .ledger-table th:first-child,
+  .ledger-table td:first-child {
+    padding-left: 0.2rem;
+  }
+  .ledger-table thead th {
+    font-weight: 700;
+    color: var(--ink-soft);
+    border-bottom: 1px solid rgb(36 29 44 / 0.55);
+  }
+  .ledger-table tbody tr {
+    border-bottom: 1px dashed rgb(36 29 44 / 0.4);
+  }
+  .ledger-table tbody th {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .ledger-table tbody tr.repeat th {
+    color: var(--ink-soft);
+    padding-left: 1rem;
+  }
+  .ledger-table .num {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .ledger-table thead .num {
+    font-family: inherit;
+  }
+  .ledger-table tfoot th,
+  .ledger-table tfoot td {
+    padding-top: 0.7rem;
+    border-top: 2px solid var(--ink);
+    font-weight: 700;
   }
   .fine {
     font-size: var(--step--1);

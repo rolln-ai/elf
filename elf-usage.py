@@ -20,13 +20,30 @@ How sessions are found:
 If the T3 database is missing, a session file is matched when any of its
 lines mentions a thread id. --session adds explicit files or directories.
 
+Roles and the ledger: give each thread a role so usage.json carries a
+per-role, per-model "ledger". Either prefix the id (ROLE=THREAD_ID) or put
+--role ROLE before the --thread-id values it covers. Roles: art-direction,
+builder, design-review, security-review, hub. Append @RUNS to count only some
+runs (turns) of a thread, e.g. hub=mcp:launch:<hex>@5,7-11: only usage logged
+between those runs' start and completion times is counted. Use it for hub
+threads that did a day's work in some turns and hub-wide work in others
+(token-tracking.md, "Attributing hub work to a day"). Child threads inherit
+their parent's role and run windows.
+
+Model names in the ledger come from each usage record's own model field
+(message.model, model, executedModel, ...), mapped to a display name through
+MODEL_NAMES. An id that is not in that table is shown as its raw id; a record
+with no model is "unknown". Nothing is guessed.
+
 Guards: the script exits without writing if a thread id resolves to no
 session log, or if the new dollar total is lower than the file already at
 --out (pass --allow-missing or --allow-decrease to override on purpose).
 
 Example:
     python3 elf-usage.py --slug weecycle --title WeeCycle \
-      --thread-id mcp:launch:BUILD --thread-id mcp:launch:REVIEW ... \
+      --role builder --thread-id mcp:launch:BUILD \
+      --role design-review --thread-id mcp:launch:REVIEW ... \
+      --thread-id hub=mcp:launch:HUB@5,7-11 \
       --out sites/weecycle/usage.json
 """
 
@@ -79,6 +96,45 @@ RATES: dict[str, dict[str, float]] = {
     "gpt-6-luna": {"input": 0.10, "output": 0.50, "cache_read": 0.01, "cache_write_30m": 0.125, "cache_write_12h": 0.25},
 }
 
+# Display names for model ids that appear in session metadata. Explicit only:
+# an id missing from this table is shown raw (never prettified by guesswork).
+MODEL_NAMES: dict[str, str] = {
+    "claude-fable-5-2": "Claude Fable 5.2",
+    "claude-mythos-5-2": "Claude Mythos 5.2",
+    "claude-fable-5-1": "Claude Fable 5.1",
+    "claude-opus-5-5": "Claude Opus 5.5",
+    "claude-opus-5": "Claude Opus 5",
+    "claude-sonnet-5-5": "Claude Sonnet 5.5",
+    "claude-sonnet-5": "Claude Sonnet 5",
+    "claude-haiku-5-5": "Claude Haiku 5.5",
+    "gpt-6.2-astra": "GPT-6.2 Astra",
+    "gpt-6.2-sol": "GPT-6.2 Sol",
+    "gpt-6-astra": "GPT-6 Astra",
+    "gpt-6.1-sol": "GPT-6.1 Sol",
+    "gpt-6-sol": "GPT-6 Sol",
+    "gpt-6-luna": "GPT-6 Luna",
+    "unknown": "unknown",
+}
+
+# Thread roles, in ledger order.
+ROLES: dict[str, str] = {
+    "art-direction": "Art direction",
+    "builder": "Builder",
+    "design-review": "Design review",
+    "security-review": "Security review",
+    "hub": "Hub work for this day",
+    "unassigned": "Unassigned",
+}
+
+T3_HARNESS = "T3 Code"
+
+
+def model_display_name(model: str) -> str:
+    """Friendly name from the explicit table, else the raw id. Display text never carries < or >."""
+    name = MODEL_NAMES.get(model, model)
+    return name if not re.search(r"[<>]", name) else "unknown"
+
+
 TOKEN_KEYS = (
     "input",
     "output",
@@ -103,7 +159,19 @@ def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--slug", required=True, help="Nonprofit or hub slug, e.g. weecycle or hub")
     p.add_argument("--title", help="Display title (defaults to the slug)")
-    p.add_argument("--thread-id", action="append", default=[], help="T3 thread id to include (repeatable: build plus design and security reviews)")
+    p.add_argument(
+        "--role",
+        action=_RoleAction,
+        choices=[r for r in ROLES if r != "unassigned"],
+        help="Role for the --thread-id values that follow (art-direction, builder, design-review, security-review, hub)",
+    )
+    p.add_argument(
+        "--thread-id",
+        action=_ThreadAction,
+        dest="threads",
+        default=[],
+        help="T3 thread id to include, optionally ROLE=ID and/or ID@RUNS (repeatable)",
+    )
     p.add_argument("--session", action="append", default=[], help="Explicit session file or directory (repeatable)")
     p.add_argument("--claude-root", type=Path, default=DEFAULT_CLAUDE_ROOT)
     p.add_argument("--codex-root", type=Path, default=DEFAULT_CODEX_ROOT)
@@ -115,7 +183,51 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--rates", type=Path, help="Optional JSON file that overrides the embedded rate table")
     p.add_argument("--out", type=Path, default=Path("usage.json"))
     p.add_argument("--dry-run", action="store_true", help="Print the report and do not write the file")
-    return p.parse_args()
+    args = p.parse_args()
+    args.thread_id = [t["id"] for t in args.threads]
+    return args
+
+
+def parse_runs(text: str) -> list[int]:
+    """'5,7-11' -> [5, 7, 8, 9, 10, 11]."""
+    out: list[int] = []
+    for part in text.split(","):
+        part = part.strip()
+        if not part:
+            continue
+        if "-" in part:
+            lo, hi = (int(x) for x in part.split("-", 1))
+            out += list(range(lo, hi + 1))
+        else:
+            out.append(int(part))
+    return sorted(set(out))
+
+
+def parse_thread_spec(value: str, default_role: str | None) -> dict[str, Any]:
+    """[ROLE=]THREAD_ID[@RUNS] -> {id, role, runs}. Thread ids contain colons, so the role separator is '='."""
+    role = default_role or "unassigned"
+    runs: list[int] | None = None
+    if "=" in value:
+        role, value = value.split("=", 1)
+        role = role.strip().lower().replace(" ", "-").replace("_", "-")
+    if "@" in value:
+        value, run_text = value.rsplit("@", 1)
+        runs = parse_runs(run_text)
+    if role not in ROLES:
+        raise SystemExit(f"error: unknown role {role!r}; use one of {', '.join(r for r in ROLES if r != 'unassigned')}")
+    return {"id": value.strip(), "role": role, "runs": runs}
+
+
+class _RoleAction(argparse.Action):
+    def __call__(self, parser, namespace, values, option_string=None):  # type: ignore[override]
+        namespace._current_role = values
+
+
+class _ThreadAction(argparse.Action):
+    def __call__(self, parser, namespace, values, option_string=None):  # type: ignore[override]
+        threads = list(getattr(namespace, self.dest, None) or [])
+        threads.append(parse_thread_spec(values, getattr(namespace, "_current_role", None)))
+        setattr(namespace, self.dest, threads)
 
 
 def load_rates(path: Path | None) -> dict[str, dict[str, float]]:
@@ -131,6 +243,9 @@ def normalize_model(name: str | None) -> str:
     if not name:
         return "unknown"
     name = name.strip().lower()
+    if re.search(r"[<>]", name):
+        # e.g. Claude Code's "<synthetic>" placeholder: not a real model.
+        return "unknown"
     name = name.replace("anthropic.", "").replace("openai/", "")
     # T3 sometimes uses underscores; logs sometimes use dated snapshots.
     name = name.replace("_", "-")
@@ -317,7 +432,11 @@ def extract_claude_usage(obj: dict[str, Any]) -> tuple[str, dict[str, int]] | No
         amounts["cache_write_1h"] = creation.get("ephemeral_1h_input_tokens") or 0
     else:
         amounts["cache_write_5m"] = usage.get("cache_creation_input_tokens") or 0
-    return model, {k: int(v) for k, v in amounts.items()}
+    amounts = {k: int(v) for k, v in amounts.items()}
+    if not any(amounts.values()):
+        # Claude Code's "<synthetic>" placeholder turns carry all-zero usage.
+        return None
+    return model, amounts
 
 
 def _first_int(obj: dict[str, Any], *keys: str) -> int:
@@ -441,22 +560,45 @@ def session_key(path: Path, provider: str) -> str:
     return f"{provider}:{path.stem}"
 
 
+Window = tuple[datetime, datetime]
+DEFAULT_CTX: dict[str, Any] = {"role": "unassigned", "windows": None, "harness": None}
+
+
+def in_windows(ts: datetime | None, windows: list[Window] | None) -> bool:
+    if windows is None:
+        return True
+    if ts is None:
+        return False
+    return any(lo <= ts <= hi for lo, hi in windows)
+
+
 def collect(
     paths: list[Path],
     since: datetime | None,
     until: datetime | None,
-) -> tuple[dict[str, dict[str, int]], list[str], dict[str, dict[str, dict[str, int]]]]:
+    path_ctx: dict[Path, dict[str, Any]] | None = None,
+) -> tuple[dict[str, dict[str, int]], list[str], dict[str, dict[str, dict[str, int]]], dict[tuple[str, str, str], dict[str, int]]]:
+    """Returns (tokens by model, session ids, per-session tokens by model,
+    tokens by (role, model, harness))."""
+    path_ctx = path_ctx or {}
     tokens: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
     per_session: dict[str, dict[str, dict[str, int]]] = defaultdict(lambda: defaultdict(lambda: defaultdict(int)))
+    per_role: dict[tuple[str, str, str], dict[str, int]] = defaultdict(lambda: defaultdict(int))
     session_ids: set[str] = set()
     # For Codex cumulative totals, keep the highest total per session rather
     # than summing every token_count event.
-    codex_best: dict[str, tuple[str, dict[str, int]]] = {}
+    codex_best: dict[str, tuple[str, dict[str, int], dict[str, Any]]] = {}
     # Claude Code writes one log line per content block and repeats the same
     # message usage on each, so count each message id once (keep the largest).
-    claude_best: dict[tuple[str, str], tuple[str, dict[str, int]]] = {}
+    claude_best: dict[tuple[str, str], tuple[str, dict[str, int], dict[str, Any]]] = {}
+
+    def add(sid: str, model: str, amounts: dict[str, int], ctx: dict[str, Any]) -> None:
+        add_tokens(tokens[model], **amounts)
+        add_tokens(per_session[sid][model], **amounts)
+        add_tokens(per_role[(ctx["role"], model, ctx["harness"] or "")], **amounts)
 
     for path, obj in walk_jsonl(paths):
+        ctx = path_ctx.get(path, DEFAULT_CTX)
         ts = event_time(obj, path)
         if since and ts and ts < since:
             continue
@@ -465,6 +607,8 @@ def collect(
 
         claude = extract_claude_usage(obj)
         if claude:
+            if not in_windows(ts, ctx["windows"]):
+                continue
             model, amounts = claude
             sid = session_key(path, "claude")
             session_ids.add(sid)
@@ -474,15 +618,19 @@ def collect(
                 key = (sid, str(mid))
                 prev = claude_best.get(key)
                 if prev is None or amounts.get("output", 0) >= prev[1].get("output", 0):
-                    claude_best[key] = (model, amounts)
+                    claude_best[key] = (model, amounts, ctx)
             else:
-                add_tokens(tokens[model], **amounts)
-                add_tokens(per_session[sid][model], **amounts)
+                add(sid, model, amounts, ctx)
             continue
 
         codex = extract_codex_usage(obj)
         if not codex:
             continue
+        if ctx["windows"] is not None:
+            raise SystemExit(
+                f"error: run windows (@RUNS) are not supported for Codex session {path}; "
+                "Codex logs running totals, so pass the whole thread or split it by hand"
+            )
         model, amounts = codex
         # If this looks like a running total (has "total" in surrounding keys),
         # keep the max per file; otherwise add it.
@@ -492,23 +640,85 @@ def collect(
             prev = codex_best.get(sid)
             prev_sum = sum((prev[1] if prev else {}).values())
             if sum(amounts.values()) >= prev_sum:
-                codex_best[sid] = (model, amounts)
+                codex_best[sid] = (model, amounts, ctx)
         else:
-            add_tokens(tokens[model], **amounts)
-            add_tokens(per_session[sid][model], **amounts)
+            add(sid, model, amounts, ctx)
             session_ids.add(sid)
 
-    for (sid, _), (model, amounts) in claude_best.items():
-        add_tokens(tokens[model], **amounts)
-        add_tokens(per_session[sid][model], **amounts)
+    for (sid, _), (model, amounts, ctx) in claude_best.items():
+        add(sid, model, amounts, ctx)
 
-    for sid, (model, amounts) in codex_best.items():
-        add_tokens(tokens[model], **amounts)
-        add_tokens(per_session[sid][model], **amounts)
+    for sid, (model, amounts, ctx) in codex_best.items():
+        add(sid, model, amounts, ctx)
         session_ids.add(sid)
 
     breakdown = {sid: {m: dict(c) for m, c in models.items()} for sid, models in per_session.items()}
-    return {m: dict(c) for m, c in tokens.items()}, sorted(session_ids), breakdown
+    roles = {k: dict(v) for k, v in per_role.items()}
+    return {m: dict(c) for m, c in tokens.items()}, sorted(session_ids), breakdown, roles
+
+
+def build_ledger(
+    per_role: dict[tuple[str, str, str], dict[str, int]], rates: dict[str, dict[str, float]]
+) -> list[dict[str, Any]]:
+    """One row per (role, model): token buckets plus the list-price equivalent."""
+    order = list(ROLES)
+    rows = []
+    for (role, model, harness), counts in sorted(
+        per_role.items(), key=lambda kv: (order.index(kv[0][0]) if kv[0][0] in order else 99, -sum(kv[1].values()), kv[0][1])
+    ):
+        usd, _ = price({model: counts}, rates)
+        cache_read = counts.get("cache_read", 0)
+        cache_write = sum(v for k, v in counts.items() if k.startswith("cache_write"))
+        rows.append(
+            {
+                "role": role,
+                "roleLabel": ROLES.get(role, role),
+                "model": model,
+                "modelName": model_display_name(model),
+                "harness": harness or "unknown",
+                "input": counts.get("input", 0),
+                "output": counts.get("output", 0),
+                "cacheRead": cache_read,
+                "cacheWrite": cache_write,
+                "cached": cache_read + cache_write,
+                "totalTokens": sum(counts.values()),
+                "tokens": counts,
+                "priced": model in rates,
+                "usdEquivalent": usd,
+            }
+        )
+    return rows
+
+
+def run_windows(db: Path, app_id: str, runs: list[int]) -> list[Window]:
+    """Start/finish times of the chosen runs (turns) of a T3 thread."""
+    con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    try:
+        rows = con.execute(
+            "SELECT ordinal, payload_json, requested_at, completed_at FROM orchestration_v2_projection_runs WHERE thread_id = ?",
+            [app_id],
+        ).fetchall()
+    finally:
+        con.close()
+    windows: list[Window] = []
+    seen: set[int] = set()
+    for ordinal, payload_json, requested_at, completed_at in rows:
+        if ordinal not in runs:
+            continue
+        seen.add(ordinal)
+        try:
+            payload = json.loads(payload_json or "{}")
+        except json.JSONDecodeError:
+            payload = {}
+        start = parse_ts(payload.get("startedAt") or requested_at)
+        end = parse_ts(payload.get("completedAt") or completed_at)
+        if not start or not end:
+            raise SystemExit(f"error: run {ordinal} of {app_id} has no start or completion time; it may still be running")
+        windows.append((start, end))
+    missing = sorted(set(runs) - seen)
+    if missing:
+        raise SystemExit(f"error: thread {app_id} has no run(s) {missing}")
+    return sorted(windows)
 
 
 def main() -> int:
@@ -519,32 +729,70 @@ def main() -> int:
 
     paths: list[Path] = [Path(x).expanduser() for x in args.session]
     session_threads: dict[str, dict[str, Any]] = {}
+    path_ctx: dict[Path, dict[str, Any]] = {}
     missing: list[str] = []
+    spec_by_id = {t["id"]: t for t in args.threads}
+    thread_rows: list[dict[str, Any]] = []
+
+    def ctx_for(spec: dict[str, Any], windows: list[Window] | None, harness: str | None) -> dict[str, Any]:
+        return {"role": spec["role"], "windows": windows, "harness": harness}
 
     if args.thread_id:
         if args.t3_db.exists():
             threads = resolve_t3_threads(args.t3_db, args.thread_id)
+            # Run windows are per requested thread; children inherit them.
+            windows_by_req: dict[str, list[Window] | None] = {}
             for app_id, info in threads.items():
+                spec = spec_by_id.get(info["requested"])
+                if spec is not None:
+                    windows_by_req[info["requested"]] = run_windows(args.t3_db, app_id, spec["runs"]) if spec.get("runs") else None
+            for app_id, info in threads.items():
+                requested = info["requested"].split(" (child)")[0]
+                spec = spec_by_id.get(requested, {"id": requested, "role": "unassigned", "runs": None})
+                ctx = ctx_for(spec, windows_by_req.get(requested), T3_HARNESS)
+                thread_rows.append(
+                    {
+                        "threadId": app_id,
+                        "title": info["title"],
+                        "role": spec["role"],
+                        "runs": spec.get("runs"),
+                        "childOf": None if requested == info["requested"] else requested,
+                    }
+                )
                 logs: list[Path] = []
                 for driver, native in info["natives"]:
                     found = locate_native_logs(driver, native, args.claude_root, args.codex_root)
                     if not found:
                         print(f"warning: no log on disk for {driver} session {native} (thread {app_id})", file=sys.stderr)
-                    logs += found
                     provider = "codex" if "codex" in driver.lower() else "claude"
-                    session_threads[f"{provider}:{native}"] = {"threadId": app_id, "title": info["title"]}
-                if not logs:
+                    for log in found:
+                        if log in path_ctx and path_ctx[log]["role"] != ctx["role"]:
+                            print(f"warning: {log} is claimed by two roles; keeping {path_ctx[log]['role']}", file=sys.stderr)
+                            continue
+                        path_ctx.setdefault(log, ctx)
+                        session_threads.setdefault(
+                            session_key(log, provider), {"threadId": app_id, "title": info["title"], "role": spec["role"]}
+                        )
+                    logs += found
+                # A child thread with no session of its own ran inside its parent's session.
+                if not logs and requested == info["requested"]:
                     missing.append(app_id)
                 paths += logs
         else:
             print(f"warning: T3 database {args.t3_db} not found; matching session files that mention a thread id", file=sys.stderr)
             roots = [r for r in (args.claude_root, args.codex_root) if r.exists()]
-            for tid in args.thread_id:
+            for spec in args.threads:
+                if spec.get("runs"):
+                    raise SystemExit("error: @RUNS needs the T3 database to find run times")
+                tid = spec["id"]
                 logs = files_mentioning(roots, [tid])
                 if not logs:
                     missing.append(tid)
                 for log in logs:
-                    session_threads.setdefault(session_key(log, "codex" if "codex" in str(log) else "claude"), {"threadId": tid, "title": None})
+                    provider = "codex" if "codex" in str(log) else "claude"
+                    path_ctx.setdefault(log, ctx_for(spec, None, None))
+                    session_threads.setdefault(session_key(log, provider), {"threadId": tid, "title": None, "role": spec["role"]})
+                thread_rows.append({"threadId": tid, "title": None, "role": spec["role"], "runs": None, "childOf": None})
                 paths += logs
     elif not paths:
         print("error: pass --thread-id (preferred) or --session.", file=sys.stderr)
@@ -552,9 +800,10 @@ def main() -> int:
 
     # De-duplicate while keeping order.
     paths = list(dict.fromkeys(paths))
-    tokens, session_ids, breakdown = collect(paths, since, until)
+    tokens, session_ids, breakdown, per_role = collect(paths, since, until, path_ctx)
 
     usd, unknown = price(tokens, rates)
+    ledger = build_ledger(per_role, rates)
     sessions = []
     for sid in session_ids:
         s_usd, _ = price(breakdown.get(sid, {}), rates)
@@ -564,6 +813,7 @@ def main() -> int:
                 "id": sid,
                 "threadId": meta.get("threadId"),
                 "threadTitle": meta.get("title"),
+                "role": meta.get("role", "unassigned"),
                 "tokens": breakdown.get(sid, {}),
                 "usdEquivalent": s_usd,
             }
@@ -576,8 +826,10 @@ def main() -> int:
         "threadIds": args.thread_id,
         "sessionIds": session_ids,
         "sessions": sessions,
+        "threads": thread_rows,
         "tokens": tokens,
         "usdEquivalent": usd,
+        "ledger": ledger,
         "pricing": {
             "source": RATE_SOURCES,
             "asOf": RATES_AS_OF,
@@ -592,7 +844,13 @@ def main() -> int:
         f"${usd:.2f}, {len(session_ids)} session(s), generated {generated}"
     )
     for item in sessions:
-        print(f"  {item['id']}  ${item['usdEquivalent']:.2f}  {item['threadTitle'] or ''} {item['threadId'] or ''}".rstrip())
+        print(f"  {item['id']}  ${item['usdEquivalent']:.2f}  [{item['role']}] {item['threadTitle'] or ''} {item['threadId'] or ''}".rstrip())
+    print("  ledger (role, model, harness: input / output / cache read / cache write, USD):")
+    for row in ledger:
+        print(
+            f"    {row['roleLabel']:<22} {row['modelName']:<18} {row['harness']:<8} "
+            f"{row['input']:>10,} {row['output']:>11,} {row['cacheRead']:>13,} {row['cacheWrite']:>11,}  ${row['usdEquivalent']:.2f}"
+        )
     if unknown:
         print(
             "warning: no public list rate for: " + ", ".join(unknown) + " (counted in tokens, omitted from USD)",

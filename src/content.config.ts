@@ -16,6 +16,26 @@ const plain = () => z.string().trim().min(1).regex(/^[^<>]*$/, 'must not contain
 /** Alt text: one description, or one per capture device. */
 const altText = () => z.union([plain().min(8), z.object({ desktop: plain().min(8).optional(), mobile: plain().min(8).optional() })]);
 
+/**
+ * One ledger row per (thread role, model), from elf-usage.py via pnpm days:sync.
+ * modelName comes from session metadata through elf-usage.py's explicit name
+ * table; an id it does not know stays raw, and a missing one is "unknown".
+ */
+const ledgerRow = z.object({
+  role: z.enum(['art-direction', 'builder', 'design-review', 'security-review', 'hub', 'unassigned']),
+  roleLabel: plain(),
+  model: plain(),
+  modelName: plain(),
+  harness: plain(),
+  input: z.number().int().nonnegative(),
+  output: z.number().int().nonnegative(),
+  cacheRead: z.number().int().nonnegative(),
+  cacheWrite: z.number().int().nonnegative(),
+  usdEquivalent: z.number().nonnegative(),
+  /** False when the model has no public list rate; its dollars are then left out. */
+  priced: z.boolean().default(true),
+});
+
 const usage = z.object({
   totalTokens: z.number().int().nonnegative(),
   input: z.number().int().nonnegative().default(0),
@@ -24,6 +44,7 @@ const usage = z.object({
   cacheWrite: z.number().int().nonnegative().default(0),
   usdEquivalent: z.number().nonnegative(),
   models: z.array(plain()).default([]),
+  ledger: z.array(ledgerRow).default([]),
   threadCount: z.number().int().nonnegative().default(0),
   sessionCount: z.number().int().nonnegative().default(0),
   pricingAsOf: z.string().optional(),

@@ -39,3 +39,6 @@ export const faq = [
     a: 'Yes. Each repository includes HANDOFF.md, which covers running the site, editing content, deploying, owning the CMS and any accounts, and maintaining it. The tools are open source, so nothing requires a paid subscription to keep the site running.',
   },
 ];
+
+/** Where nonprofits can ask for help with their rebuild. */
+export const HELP_EMAIL = 'haydn@rolln.ai';

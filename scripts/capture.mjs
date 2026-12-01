@@ -3,6 +3,7 @@
 //
 //   pnpm capture <slug> before <live-url>      # as early as possible, from the org's live site
 //   pnpm capture <slug> after  <preview-url>   # only once the rebuild's preview is final
+//   pnpm capture <slug> compare [out.png]      # handoff-email image: before | after, desktop first screens
 //
 // For each of desktop (1440×900) and mobile (390×844) it saves:
 //   first  – the first screen, exactly the viewport, at 2x device pixels
@@ -24,14 +25,73 @@ import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const [slug, phase, url] = process.argv.slice(2);
-if (!/^[a-z0-9-]+$/.test(slug ?? '') || !['before', 'after'].includes(phase) || !/^https:\/\//.test(url ?? '')) {
-  console.error('usage: pnpm capture <slug> <before|after> <https-url>');
+const USAGE = `usage:
+  pnpm capture <slug> <before|after> <https-url>
+  pnpm capture <slug> compare [out.png]`;
+if (!/^[a-z0-9-]+$/.test(slug ?? '') || !['before', 'after', 'compare'].includes(phase)) {
+  console.error(USAGE);
   process.exit(2);
 }
 
 const ROOT = resolve(import.meta.dirname, '..');
 const OUT = join(ROOT, 'src/content/days', slug, 'captures');
 await mkdir(OUT, { recursive: true });
+
+// ── compare: the handoff-email image ────────────────────────────────────
+// The old homepage's desktop first screen on the left, the rebuild's on the
+// right (both from the 1440×900 captures), on a quiet off-white card, with
+// small Before / After captions (and each site's host) above the screenshots. ~1600 px wide PNG, kept under 1 MB.
+// Default output: handoff/<slug>-before-after.png
+if (phase === 'compare') {
+  const out = url ? resolve(url) : join(ROOT, 'handoff', `${slug}-before-after.png`);
+  const src = (p) => join(OUT, `${p}-desktop-first.webp`);
+  for (const p of ['before', 'after']) {
+    if (!existsSync(src(p))) {
+      console.error(`missing ${src(p)}: run "pnpm capture ${slug} ${p} <url>" first`);
+      process.exit(1);
+    }
+  }
+  const W = 1600, PAD = 28, GAP = 16, R = 8, CAP = 34;
+  const colW = (W - 2 * PAD - GAP) / 2; // 764
+  const imgH = Math.round((colW * 900) / 1440); // 478
+  const H = PAD + CAP + imgH + PAD;
+  const manifest = existsSync(join(OUT, 'captures.json')) ? JSON.parse(await readFile(join(OUT, 'captures.json'), 'utf8')) : {};
+  const host = (p) => {
+    const u = manifest.files?.[`${p}-desktop-first.webp`]?.url;
+    return u ? new URL(u).host.replace(/^www\./, '') : '';
+  };
+  const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  // Labels sit above each screenshot, so they never cover the page itself.
+  const caption = (x, label, sub) =>
+    `<text x="${x}" y="${PAD + 21}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" fill="#241d2c"><tspan font-weight="700">${esc(label)}</tspan><tspan fill="#6b6370" dx="8">${esc(sub)}</tspan></text>`;
+  const captions = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${caption(PAD + 2, 'Before', host('before'))}${caption(PAD + colW + GAP + 2, 'After', host('after'))}</svg>`
+  );
+  const panel = async (p) => {
+    const mask = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${colW}" height="${imgH}"><rect width="${colW}" height="${imgH}" rx="${R}"/></svg>`);
+    const edge = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${colW}" height="${imgH}"><rect x="0.5" y="0.5" width="${colW - 1}" height="${imgH - 1}" rx="${R}" fill="none" stroke="#d9d1c4"/></svg>`);
+    return sharp(src(p)).resize({ width: colW, height: imgH, fit: 'cover', position: 'top' }).composite([{ input: mask, blend: 'dest-in' }, { input: edge }]).png().toBuffer();
+  };
+  const [left, right] = await Promise.all([panel('before'), panel('after')]);
+  let png = await sharp({ create: { width: W, height: H, channels: 4, background: '#f7f4ee' } })
+    .composite([{ input: captions }, { input: left, left: PAD, top: PAD + CAP }, { input: right, left: PAD + colW + GAP, top: PAD + CAP }])
+    .png({ compressionLevel: 9 })
+    .toBuffer();
+  for (const colours of [256, 192, 128]) {
+    if (png.length < 1_000_000) break;
+    png = await sharp(png).png({ palette: true, colours, quality: 90, effort: 10, compressionLevel: 9 }).toBuffer();
+  }
+  await mkdir(resolve(out, '..'), { recursive: true });
+  await writeFile(out, png);
+  const meta = await sharp(png).metadata();
+  console.log(`${out}  ${meta.width}×${meta.height}  ${(png.length / 1024).toFixed(0)} KB`);
+  process.exit(png.length < 1_000_000 ? 0 : 1);
+}
+
+if (!/^https:\/\//.test(url ?? '')) {
+  console.error(USAGE);
+  process.exit(2);
+}
 
 const DEVICES = {
   desktop: { viewport: { width: 1440, height: 900 }, isMobile: false, hasTouch: false },

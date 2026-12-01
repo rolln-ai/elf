@@ -1,6 +1,20 @@
 # Domain cutover: elf.rolln.ai → Vercel project `elf-day-hub`
 
-Prepared Dec 1, 2026. **Nothing here has been done yet.** The domain is not added to the project, and no DNS record exists. Haydn makes each change, in order, when he's ready.
+## Status (Dec 1, 2026): attached and live
+
+Haydn completed steps 1–3 below, outside this thread.
+
+| Host | Vercel project | DNS record (Cloudflare, `rolln.ai` zone) | Proxy | State |
+| --- | --- | --- | --- | --- |
+| https://elf.rolln.ai/ | `elf-day-hub` | `CNAME elf → ef640b7c3ca44b81.vercel-dns-016.com` | DNS only | Verified, HTTPS 200, valid certificate. The hub may be indexed (no `X-Robots-Tag`, robots meta `index, follow`). |
+| https://weecycle.elf.rolln.ai/ | `elf-weecycle` | `CNAME weecycle.elf → bc936ce277cc4229.vercel-dns-016.com` | DNS only | Verified, HTTPS 200. A demo, so it must stay noindex (see the note below). |
+
+Future days follow the same pattern: `https://<slug>.elf.rolln.ai/`, a DNS-only CNAME `<slug>.elf` pointing at the project-specific target Vercel shows for that project.
+
+- **Not done, and not approved:** a redirect from `elf-day-hub.vercel.app` to `elf.rolln.ai`. That host keeps serving the hub with 200 (and its own `X-Robots-Tag: noindex`) until Haydn approves a redirect. Step 5's redirect bullet waits on that approval.
+- **Noindex header gap (Dec 1):** `weecycle.elf.rolln.ai` sends the robots meta tag (`noindex, nofollow`), but not the `X-Robots-Tag` header. `elf-weecycle.vercel.app` does send it. The WeeCycle site's header rule should match its `*.elf.rolln.ai` host too. That fix belongs to the WeeCycle thread, on `t3/weecycle-custom-site`.
+
+The plan as originally prepared follows.
 
 ## The record to create (Cloudflare, rolln.ai zone)
 
@@ -51,7 +65,7 @@ Check again before the cutover. Run the `dig` commands below against `clara.ns.c
    - `pnpm check:links https://elf.rolln.ai` should report every URL as a direct 200, with no redirects. Record the run in `docs/redirect-check.md`.
    - Open https://elf.rolln.ai/ and https://elf.rolln.ai/days/weecycle/ in a browser, and paste a day URL into a social-card preview tool. Canonical URLs, the sitemap, and the `og:image` already point at `https://elf.rolln.ai`, so the share cards start working at this step.
 5. **Only after Haydn says so, make elf.rolln.ai the public hub.**
-   - Redirect the preview host: Settings → Domains → `elf-day-hub.vercel.app` → Redirect to `elf.rolln.ai` (308). This closes security review S9.
+   - *(Not approved yet; don't do this without Haydn's explicit go-ahead.)* Redirect the preview host: Settings → Domains → `elf-day-hub.vercel.app` → Redirect to `elf.rolln.ai`. This would close security review S9.
    - Submit `https://elf.rolln.ai/sitemap-index.xml` in Google Search Console, after verifying `elf.rolln.ai` there (a DNS TXT record or the HTML tag method).
    - Then share the link.
 
@@ -59,4 +73,4 @@ To roll back, delete the `elf` CNAME in Cloudflare and remove the domain from th
 
 ## Nonprofit demos stay noindex
 
-Moving the hub to `elf.rolln.ai` changes nothing for the rebuilds. Every nonprofit demo, such as https://elf-weecycle.vercel.app/, keeps both its `noindex, nofollow` robots meta tag and its `X-Robots-Tag: noindex, nofollow` header, and stays on its own Vercel project and URL. The hub links to the demos; it doesn't proxy them, and its indexability doesn't pass to them. A demo comes out of `noindex` only if its nonprofit adopts the rebuild on its own domain, following that site's `HANDOFF.md`.
+Moving the hub to `elf.rolln.ai` changes nothing for the rebuilds. Every nonprofit demo, such as https://weecycle.elf.rolln.ai/ (also served at https://elf-weecycle.vercel.app/), keeps both its `noindex, nofollow` robots meta tag and its `X-Robots-Tag: noindex, nofollow` header, and stays on its own Vercel project and URL. The hub links to the demos; it doesn't proxy them, and its indexability doesn't pass to them. A demo comes out of `noindex` only if its nonprofit adopts the rebuild on its own domain, following that site's `HANDOFF.md`.

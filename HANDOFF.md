@@ -8,8 +8,9 @@ The hub is the advent wall for Elf Day, one parcel per day of December 2026. Eac
 
 | | |
 | --- | --- |
-| Preview | https://elf-day-hub.vercel.app (temporary; `*.vercel.app` hosts send `X-Robots-Tag: noindex, nofollow`) |
-| Production domain | `elf.rolln.ai`, **not attached yet** (see "Attach the domain") |
+| Live hub | https://elf.rolln.ai (attached, verified, HTTPS; may be indexed) |
+| Vercel host | https://elf-day-hub.vercel.app still serves the hub with 200 and `X-Robots-Tag: noindex, nofollow`. A redirect to elf.rolln.ai is not approved. |
+| Demos | `https://<slug>.elf.rolln.ai/`, for example https://weecycle.elf.rolln.ai/ |
 | Source | https://github.com/rolln-ai/elf/tree/t3/elf-day-advent-hub, to be merged into `main` by pull request |
 | Hosting | Vercel project `elf-day-hub`, team `rolln`. CLI deploys only; Git integration not connected. |
 | Data and CMS | One JSON file per day in `src/content/days/`, checked by a schema at build time. No CMS. |
@@ -47,6 +48,8 @@ Full guide: [docs/adding-a-day.md](docs/adding-a-day.md). Short version:
 
 ### Before and after captures
 
+`pnpm capture <slug> compare` makes the handoff-email image (`handoff/<slug>-before-after.png`): the old and new desktop first screens side by side, 1600 px wide and under 1 MB. WeeCycle's is at `handoff/weecycle-before-after.png`.
+
 `scripts/capture.mjs` (`pnpm capture <slug> <before|after> <https-url>`) uses headless Chrome through Playwright. It saves desktop 1440×900 and phone 390×844 captures, each as the first screen (2×) and the full page (1×), as WebP files named `<phase>-<device>-<frame>.webp` in `src/content/days/<slug>/captures/`, with a `captures.json` manifest. The hub serves them as AVIF/WebP. They drive the day page slider and whole-page view, the published parcel's peek, and the share card (the phone first screens side by side, Before and After, once the after set exists). The full rules are in "Before-and-after captures" in [BUILD_STANDARD.md](BUILD_STANDARD.md). It uses the local Google Chrome; set `PLAYWRIGHT_CHROMIUM=1` to use Playwright's bundled browser instead (`pnpm exec playwright install chromium`).
 
 WeeCycle's before set was captured from https://weecycle.org/ on Nov 30, 2026 (about 7:45 pm Denver) and lives in `src/content/days/weecycle/captures/`. Its after set was captured from the final preview https://elf-weecycle.vercel.app/ (deployment `dpl_4yKETbYvR5cKmJXKkt4VJpnDXkoT`, commit `832c814` on `t3/weecycle-custom-site`, after the journey and hero-balance fixes) on Dec 1, 2026. It replaced earlier after sets from `dpl_DZbTW3rvK4hCyaiKkk7fWgj3C4cv` (`7fc865d`), `dpl_3sQDvSXNnTibAESYy9NFdPL4pDAg` (`fc41559`), `dpl_9aVDDsn3XSrsynDjWDhjMeBLsBCB` (`6dd427e`), `dpl_GawgvT6BW25P7F4hCkyKT9bT19zZ` (`5881d80`), and `dpl_5rkDXAcjiYoBfaHvk5jz2pUKHvZZ` (`e6c4b99`).
@@ -77,14 +80,18 @@ Deploy only from a clean commit that is already pushed, so the live site always 
 
 **Last deploy:** see the "Deploy log" at the bottom of this file.
 
-### Attach the domain (when Haydn is ready)
+### The domain (attached and live, Dec 1, 2026)
+
+`elf.rolln.ai` is attached to `elf-day-hub` with a DNS-only Cloudflare `CNAME elf → ef640b7c3ca44b81.vercel-dns-016.com`, verified, and serving HTTPS 200. Demos live at `https://<slug>.elf.rolln.ai/`; WeeCycle is at https://weecycle.elf.rolln.ai/ (`CNAME weecycle.elf → bc936ce277cc4229.vercel-dns-016.com`). Details and the remaining steps are in [docs/domain-cutover.md](docs/domain-cutover.md).
+
+#### How it was attached
 
 The full, ordered checklist is in [docs/domain-cutover.md](docs/domain-cutover.md). In short:
 
 1. Add `elf.rolln.ai` to Project `elf-day-hub` in Vercel (Settings → Domains).
 2. In Cloudflare (the `rolln.ai` zone), create `CNAME elf → ef640b7c3ca44b81.vercel-dns-016.com`, **DNS only**. Use the value Vercel shows, if different.
 3. Wait for Valid Configuration and HTTPS. Confirm there is no `X-Robots-Tag` on `elf.rolln.ai`, and run `pnpm check:links https://elf.rolln.ai`.
-4. Only once Haydn says so: redirect `elf-day-hub.vercel.app` to `elf.rolln.ai` and submit the sitemap in Search Console.
+4. Submit the sitemap in Search Console when Haydn is ready. A redirect from `elf-day-hub.vercel.app` to `elf.rolln.ai` is **not approved**; that host keeps serving the hub with 200 until he says otherwise.
 
 Canonical URLs, the sitemap, and share-card URLs already point at `https://elf.rolln.ai` (`site` in `astro.config.mjs`).
 

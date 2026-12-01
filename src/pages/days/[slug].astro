@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Comparison from '../../components/Comparison.astro';
+import OpenSourceNote from '../../components/OpenSourceNote.astro';
 import { Image } from 'astro:assets';
 import { getCaptures, hasPhase } from '../../lib/captures';
 import Odometer from '../../components/Odometer.astro';
@@ -132,7 +133,12 @@ const showAfter = hasPhase(captures.after);
           {published ? (
             <p class="note">Their current site: <a href={d.org.url} rel="noopener">{host(d.org.url)}</a></p>
           ) : (
-            <p class="note">{showAfter ? 'The finished rebuild is shown below. The demo, the repo, and the token tally will appear here when this gift is unwrapped.' : 'The demo, the repo, and the token tally will appear here when this gift is unwrapped.'}</p>
+            <p class="note">{[
+              showAfter && 'The finished rebuild is shown below.',
+              d.demoUrl && d.repoUrl
+                ? 'The token tally will appear here when this gift is unwrapped.'
+                : 'The demo, the repo, and the token tally will appear here when this gift is unwrapped.',
+            ].filter(Boolean).join(' ')}</p>
           )}
         </div>
       </div>
@@ -188,6 +194,12 @@ const showAfter = hasPhase(captures.after);
         {d.stack.length > 0 && (
           <p class="stack"><span class="visually-hidden">Built with: </span>{d.stack.map((s) => <span class="chip">{s}</span>)}</p>
         )}
+      </section>
+    )}
+
+    {d.repoUrl && (
+      <section class="wrap block os-block">
+        <OpenSourceNote org={d.org.name} repoUrl={d.repoUrl} demoUrl={d.demoUrl} />
       </section>
     )}
 
@@ -385,6 +397,9 @@ const showAfter = hasPhase(captures.after);
 
   .block {
     padding-block: clamp(2.5rem, 6vw, 4rem);
+  }
+  .os-block {
+    padding-top: 0;
   }
   .block h2 {
     font-size: var(--step-3);

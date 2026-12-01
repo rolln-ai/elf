@@ -42,6 +42,10 @@ Every Elf Day design critique, art-direction pass, and visual rebuild — the hu
 
 Before choosing or approving a visual direction, run a **Firecrawl reference scan** of current best-in-class sites (about 15–25). Pull from current Awwwards Sites of the Day or Year, Godly, Siteinspire, Minimal Gallery, and Lapa.ninja picks, plus standout work from studios such as Locomotive, Studio Freight, Basement, Resn, Active Theory, and Pentagram, and from Apple, Linear, Stripe, Teenage Engineering, and Nothing. Save screenshots and a short pattern analysis under `design-references/` (or the site's `docs/` folder) and give them to the Opus or Fable thread as inputs. Use the references to aim, not to copy. The direction still has to fit that organization's brand, content, and audience, and must pass the AI-slop audit.
 
+### Style board
+
+Each build's art direction pulls at least one idea from the shared style board in [`/style-board/`](style-board/) (see `style-board/README.md`) when it fits the organization, and never in a way that breaks the AI-slop rules above. Name the borrowed idea, and why it suits this organization, in the design review's brand rationale. If nothing on the board fits, say so there.
+
 ## Science-led design (required input)
 
 Every day's design, and every design review, uses [docs/science-led-design.md](docs/science-led-design.md) as a standing input next to the art direction and the AI-slop rules. Those principles come from Science Says (tested, published findings), and Haydn asked that Elf Day designs lead with them.
@@ -50,6 +54,33 @@ Every day's design, and every design review, uses [docs/science-led-design.md](d
 - Apply the brief's rules where they fit the organization's own content: gift framing, the concrete impact of one gift, precise numbers, three related claims, statement headlines, rounded buttons and photo frames, honest eligibility, and words that match the picture.
 - Never invent statistics, stories, or quotes to satisfy a rule. If the organization hasn't published the number or the story, leave the rule unapplied and note it in the review.
 - The design review includes a "Science-led check" table (see `templates/docs/design-review.md`): each rule that applies, where it's met, and what's deferred.
+
+## Demo hosting, open source, and the series (required)
+
+### Where things live
+
+- **Hub:** https://elf.rolln.ai/ (Vercel project `elf-day-hub`). The hub may be indexed.
+- **Each demo:** `https://<slug>.elf.rolln.ai/`, for example https://weecycle.elf.rolln.ai/. Each lives in its own Vercel project, attached with a DNS-only CNAME `<slug>.elf` in the `rolln.ai` Cloudflare zone, pointing at the project-specific target Vercel shows (see `docs/domain-cutover.md`).
+- **Demos stay noindex on every demo host,** both `*.vercel.app` and `*.elf.rolln.ai`, with both the robots meta tag (`noindex, nofollow`) and an `X-Robots-Tag: noindex, nofollow` response header. Match the header on every host the project serves, not only `*.vercel.app`. Never set noindex on the nonprofit's own domain, and never redirect it.
+- **Links:** the hub's day file points `demoUrl` at the `*.elf.rolln.ai` host, not the `*.vercel.app` one.
+
+### The open-source note (every demo and its hub day page)
+
+Both the demo and its day page on the hub carry a short, tasteful note with:
+
+- **The code:** a link to the site's folder on GitHub. Use the branch tree URL (`https://github.com/rolln-ai/elf/tree/<branch>/sites/<slug>`) until that site is on `main`, so the link never 404s, then switch to `/tree/main/sites/<slug>`.
+- **An offer to help:** an offer to help refine it, with haydn@rolln.ai, written in the first person (`docs/science-led-design.md`, rule 11).
+- **The series:** a link to https://elf.rolln.ai/ worded like "See the other Denver nonprofit sites in this series."
+
+On the hub, `src/components/OpenSourceNote.astro` renders this from the day's `repoUrl` and `demoUrl`.
+
+### Handoff emails
+
+- **Length:** tight and concise, 4–6 sentences at most.
+- **Content:** the only points are that we reimagined their site, they can use any of it if they want, here is the preview URL, the code is on GitHub and we're happy to help refine it, and the other sites are at elf.rolln.ai.
+- **The picture:** always attach or include the desktop first-screen before/after image from `pnpm capture <slug> compare` (`handoff/<slug>-before-after.png`).
+- **Sign-off:** "Haydn."
+- **Drafts only:** threads write drafts. Haydn sends them. See `templates/handoff-email.md`.
 
 ## Before-and-after captures (required)
 
@@ -67,8 +98,11 @@ From the hub repo root:
 ```sh
 pnpm install
 pnpm capture <slug> before https://<org-live-site>/
-pnpm capture <slug> after  https://<final-noindex-preview>/
+pnpm capture <slug> after  https://<slug>.elf.rolln.ai/
+pnpm capture <slug> compare        # handoff-email image → handoff/<slug>-before-after.png
 ```
+
+`compare` puts the old homepage's desktop first screen (1440×900) on the left and the rebuild's on the right, on a quiet off-white card with small "Before" and "After" captions (and each site's host) above the screenshots. The PNG is 1600 px wide and kept under 1 MB. Run it whenever the after set changes, and attach it to the handoff email.
 
 `scripts/capture.mjs` drives headless Chrome through Playwright and captures four images per phase:
 
@@ -162,9 +196,9 @@ Dial every page, including the hub and every demo, for search, AI search, sharin
 Every nonprofit demo must be noindexed so it never competes with the organization's own SEO. Use both:
 
 - a robots meta tag, `noindex, nofollow`
-- an `X-Robots-Tag: noindex, nofollow` response header
+- an `X-Robots-Tag: noindex, nofollow` response header, on every host the demo answers on: `*.vercel.app` **and** `<slug>.elf.rolln.ai`
 
-The hub at `elf.rolln.ai` may be indexed. `HANDOFF.md` must tell the nonprofit how to remove the noindex tags if they cut the rebuild over to their own domain.
+Check both hosts with `curl -sI https://<slug>.elf.rolln.ai/ | grep -i x-robots-tag`. Never noindex or redirect the nonprofit's own domain. The hub at `elf.rolln.ai` may be indexed. `HANDOFF.md` must tell the nonprofit how to remove the noindex tags if they cut the rebuild over to their own domain.
 
 ## Red-team passes (required before ship)
 
@@ -223,6 +257,6 @@ On mini-2024, in the Elf Day T3 project, not as a cloud agent:
 1. `Elf Day: {slug}` — capture the before set from the live site first (`pnpm capture <slug> before <url>` in the hub repo, committed right away), research, crawl the live site into `docs/url-map.csv`, brief (stack, brand, motion), custom build, redirects, preview deploy, redirect check, noindex, SEO/AEO/share/PageSpeed work, CMS/auth when appropriate.
 2. `Elf Day: {slug} design review` — critique, write `docs/design-review.md`. Then the build thread (or a fix turn) applies the fixes.
 3. `Elf Day: {slug} security review` — review, write `docs/security-review.md`. Then fixes.
-4. Capture the after set from the final noindexed preview (`pnpm capture <slug> after <url>`), finish `HANDOFF.md`, write `usage.json`, add the day to the hub, and stop. Do not email or post; Haydn sends the package and the X post.
+4. Capture the after set from `https://<slug>.elf.rolln.ai/` (`pnpm capture <slug> after <url>`), make the compare image (`pnpm capture <slug> compare`), draft the handoff email from `templates/handoff-email.md`, finish `HANDOFF.md`, write `usage.json`, add the day to the hub, and stop. Do not email or post; Haydn sends the package and the X post.
 
 Thread prompts for the hub and for WeeCycle live in `thread-instructions/`.

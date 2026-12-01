@@ -29,8 +29,8 @@ Days with no file are `upcoming` automatically.
     "alt": "A smiling baby held by a parent at a WeeCycle event",   // reuse the org's own alt text
     "credit": "Photo: WeeCycle"
   },
-  "demoUrl": "https://…",            // the noindexed demo
-  "repoUrl": "https://github.com/rolln-ai/…",
+  "demoUrl": "https://<slug>.elf.rolln.ai/",   // the noindexed demo on its clean host
+  "repoUrl": "https://github.com/rolln-ai/elf/tree/<branch>/sites/<slug>",   // branch tree until merged, so it never 404s
   "stack": ["Astro", "Decap CMS"],
   "changes": ["…"],                  // from the rebuild's README/HANDOFF, one line each
   "alts": {                          // optional alt text: first screens (before/after) and whole pages (beforeFull/afterFull); a string, or { "desktop", "mobile" }
@@ -48,8 +48,11 @@ Screenshots don't go in the day file. Capture them with the script, which writes
 
 ```sh
 pnpm capture <slug> before https://<org-live-site>/       # day one, before the live site can drift
-pnpm capture <slug> after  https://<final-noindex-preview>/   # only after both reviews close
+pnpm capture <slug> after  https://<slug>.elf.rolln.ai/   # only after both reviews close
+pnpm capture <slug> compare                              # handoff image → handoff/<slug>-before-after.png
 ```
+
+When a day has a `repoUrl`, its page shows the open-source note (`src/components/OpenSourceNote.astro`): the GitHub link, the demo, an offer to help at haydn@rolln.ai, and the series link.
 
 Files are named `<phase>-<device>-<frame>.webp`, for example `before-mobile-full.webp`. The hub finds them by name (`src/lib/captures.ts`). Until the after set exists, the day page shows the before with a "still on the workbench" tag. Once it exists, the slider and the before/after share card turn on, even before the day is `published`.
 
@@ -63,4 +66,4 @@ Files are named `<phase>-<device>-<frame>.webp`, for example `before-mobile-full
 
 ## WeeCycle (day one)
 
-`src/content/days/01-weecycle.json` already exists with `status: "building"`, the org name and URL, its homepage headline as `about`, and an `alts.before` description. Its before set (four WebP captures) was captured from weecycle.org on Nov 30, 2026, about 7:45 pm Denver time, and lives in `src/content/days/weecycle/captures/`. Its after set was captured from the final preview https://elf-weecycle.vercel.app/ on Nov 30, 2026. Its `usageSource` points at `sites/weecycle/usage.json`, which is where the WeeCycle thread will write it. If WeeCycle moves to its own repo, change `usageSource` to that file's raw GitHub URL.
+`src/content/days/01-weecycle.json` already exists with `status: "building"`, the org name and URL, its homepage headline as `about`, and an `alts.before` description. Its before set (four WebP captures) was captured from weecycle.org on Nov 30, 2026, about 7:45 pm Denver time, and lives in `src/content/days/weecycle/captures/`. Its after set is captured from https://weecycle.elf.rolln.ai/, and `pnpm capture weecycle compare` makes its handoff-email image. Its `usageSource` points at `sites/weecycle/usage.json`, which is where the WeeCycle thread will write it. If WeeCycle moves to its own repo, change `usageSource` to that file's raw GitHub URL.

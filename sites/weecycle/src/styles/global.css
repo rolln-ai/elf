@@ -285,7 +285,8 @@ a:focus-visible .arw,
 button:hover .arw {
   transform: translateX(4px);
 }
-/* Text link: 2px underline that grows left to right. */
+/* Text link: full 2px underline at rest (phones have no hover), which
+   thickens on hover/focus while the arrowhead moves right. */
 .link {
   display: inline-flex;
   align-items: center;
@@ -294,16 +295,15 @@ button:hover .arw {
   color: var(--ink);
   text-decoration: none;
   background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
-  padding-bottom: 2px;
+  padding-bottom: 3px;
+}
+.link:hover,
+.link:focus-visible {
+  background-size: 100% 3px;
 }
 @media (prefers-reduced-motion: no-preference) {
   .link {
-    background-size: 35% 2px;
-    transition: background-size 0.3s var(--ease);
-  }
-  .link:hover,
-  .link:focus-visible {
-    background-size: 100% 2px;
+    transition: background-size 0.2s var(--ease);
   }
 }
 .link-help {

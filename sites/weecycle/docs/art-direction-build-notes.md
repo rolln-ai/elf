@@ -1,6 +1,6 @@
 # Art direction: build notes
 
-What the build thread did with [art-direction.md](art-direction.md), measured on the live preview https://elf-weecycle.vercel.app/ (deploy `dpl_EFEfQauVjJpKmCH2fKAyurupTTCv`, Nov 30, 2026, America/Denver). Written for the next design review.
+What the build thread did with [art-direction.md](art-direction.md). First measured on deploy `dpl_EFEfQauVjJpKmCH2fKAyurupTTCv`. The phone rows and Lighthouse were re-measured on deploy `dpl_5rkDXAcjiYoBfaHvk5jz2pUKHvZZ` after the [design review](design-review.md#resolutions) fixes (Nov 30, 2026, America/Denver). Preview: https://elf-weecycle.vercel.app/.
 
 ## Acceptance checks (section 2.6)
 
@@ -13,16 +13,17 @@ What the build thread did with [art-direction.md](art-direction.md), measured on
 | Only the six tokens (plus documented darker steps). No green. | **Pass.** Computed colors across all pages: paper, ink, plum, orange, orange-deep, teal, peach, the 18% ink hairline and 6% ink image placeholder, and paper at 20%/85% on the ink section. The only other values are browser defaults on the menu button, which is hidden on desktop. |
 | At most one filled button per viewport (apart from header Donate and the mobile bar) | **Pass by design.** Home has three filled buttons (campaign Donate today, journey Donate, Join Our Village), each in its own section and screen. Interior pages have one, or none where the action is a list (Get Involved's three doors, Gear's hours). |
 | Home has 6 sections or fewer | **Pass.** 6. |
-| Phone home height ≤ 7,500px | **Miss: 8,157px** (main 6,774px plus the footer), down from 11,731px. |
-| First Donate today on a phone above 1,000px | **Miss: 1,232px.** See "Tensions" below. |
+| Phone home height ≤ 7,500px | **Miss: 8,780px** at 390×844, DPR 2, after force-loading all 9 images (method in [design-review.md](design-review.md#resolutions)). Before the D2 cuts it was 9,677px. The 8,157px first reported here was read before lazy images loaded and was wrong. The art director decides whether to move the target (D2). |
+| First Donate today on a phone above 1,000px | **Pass: 984px** (was 1,232). The opening photo now sits beside heading lines two to four on phones (D1). |
 | Home statement ≥ 140px at 1440, ≥ 52px at 390 | **Pass.** 151.2px and 56px. Impact figures are 230px and 62px. |
 | No photo repeats within a page; no interior hero repeats a home journey photo | **Pass.** Checked per page. Home journey photos: `gear-drive-strollers`, `warehouse-diapers`, `distribution-table`, `stroller-market`, `toddler-wagon-diapers`. Interior heroes: `drive-thru-distribution`, `volunteer-group`, `sorting-clothes`, `young-volunteers`, `handing-diapers`, `team-at-van`, `van-market`. |
 | About and Programs each have one primary action | **Pass.** About: Donate (orange), with Get Involved as a text link. Programs: Find Help & Support (teal), with Donate Gear as a text link. |
-| Mobile Lighthouse ≥ 90 on `/`, `/donate/`, `/get-help/partners/`, `/about-us/`; CLS 0; LCP ≤ 2.5s | **Pass.** 100/100/100 on all four. LCP 1.0 to 1.4s. CLS 0, except home at 0.002. |
+| Mobile Lighthouse ≥ 90 on `/`, `/donate/`, `/get-help/partners/`, `/about-us/`; CLS 0; LCP ≤ 2.5s | **Pass.** 100/100/100 on all four. LCP 1.0 to 1.4s. CLS 0 on all four. |
 
 ## Tensions and choices
 
-- **Donate today above 1,000px on phones.** The doc's phone order is statement, then the two doors, then the photo. That puts the campaign title at about 970px and its button at 1,232px. Meeting both rules would mean dropping the home photo on phones or putting the button above the campaign title. I kept the doc's order and left this for the reviewer to call. The orange door "Donate Gear & Get Involved" sits at about 500px, and the header Donate is one tap away in the menu.
+- **Donate today above 1,000px on phones.** First built in the doc's phone order (statement, doors, photo), which put Donate today at 1,232px. The design review (D1) moved the photo into the free space beside heading lines two to four. Order is unchanged and Donate today is at 984px.
+- **The journey stage (D5).** On wide screens with scroll-driven animation, all five photos now share one sticky frame and hand off to each other on their own chapter timelines. Photos keep their aspect ratios inside the frame instead of being cropped. The left edge, bottom edge and caption line hold still.
 - **Taysia's label.** The doc lists "Taysia, Mobile Baby Essentials client" as a leader label on the `toddler-wagon-diapers` photo. A label on the photo would imply the photo shows Taysia's family, which we don't know. Her name sits under her quote instead, and the photo has a neutral caption ("At a WeeCycle Mobile Baby Essentials distribution.").
 - **Chapter 2** has no title of its own. It continues "We Collect" with WeeCycle's cleaning sentence. No new chapter name was written.
 - **Partner count label.** "Over 160 partner organizations statewide" is taken from the Donate page sentence "With over 160 partner organizations statewide…".
@@ -35,7 +36,7 @@ What the build thread did with [art-direction.md](art-direction.md), measured on
 
 ## Kept
 
-- 708-path URL map: 1,400 of 1,400 requests passed against this deploy ([redirect-check.md](redirect-check.md)).
+- 708-path URL map: 1,400 of 1,400 requests passed against `dpl_5rkDXAcjiYoBfaHvk5jz2pUKHvZZ` ([redirect-check.md](redirect-check.md)).
 - Security fixes S1 to S12: git disconnected, OAuth unset with `public_repo` scope, Decap 3.18.0 vendored with an admin CSP of `script-src 'self'`, satori pinned, JSON-LD escaping, URL validation and the donation-host allowlist, `local_backend` off on Vercel, the path-to-regexp override, and the host-scoped `X-Robots-Tag`. The public CSP is unchanged: no new fonts, scripts or libraries.
 - Noindex: the robots meta tag and the `X-Robots-Tag` header on `*.vercel.app`.
 - Live Qgiv links: Donate Today → `/for/weecycle/`, Join Our Village and every ledger row → `/for/ourvillage/`, campaign Donate today and journey Donate (while the campaign is on) → `/for/v5thab/`.

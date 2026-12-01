@@ -69,14 +69,19 @@ const chapters: Chapter[] = [
   },
 ];
 const giveUrl = campaign.enabled ? campaign.primaryUrl : site.donateUrl;
+// One scroll timeline per chapter, scoped to the list so the single shared
+// stage can follow whichever chapter is on screen.
+const count = chapters.length + (story ? 1 : 0);
+const scope = Array.from({ length: count }, (_, i) => `--ch-${i}`).join(', ');
+const vars = (i: number) => `--tl:--ch-${i};--row:${i + 1}`;
 ---
 
 <section class="journey" aria-labelledby="journey-title" id="journey">
   <h2 id="journey-title" class="sr-only">Our Process</h2>
-  <ol class="chapters">
+  <ol class="chapters" style={`timeline-scope:${scope};--n:${count}`}>
     {
-      chapters.map((c) => (
-        <li class="chapter" id={`journey-${c.id}`}>
+      chapters.map((c, i) => (
+        <li class={`chapter${i === 0 ? ' first' : ''}${!story && i === chapters.length - 1 ? ' last' : ''}`} id={`journey-${c.id}`} style={vars(i)}>
           <div class="wrap grid scene">
             <div class="text">
               {c.title && <h3 class="ch-title">{c.title}</h3>}
@@ -117,7 +122,7 @@ const giveUrl = campaign.enabled ? campaign.primaryUrl : site.donateUrl;
     }
     {
       story && (
-        <li class="chapter quote-chapter" id="journey-story">
+        <li class="chapter quote-chapter last" id="journey-story" style={vars(chapters.length)}>
           <div class="wrap grid scene">
             <figure class="text quote">
               <blockquote>
@@ -324,10 +329,10 @@ const giveUrl = campaign.enabled ? campaign.primaryUrl : site.donateUrl;
       border-top: 2px solid var(--ink);
     }
     .photo :global(img) {
-      max-height: 36vh;
+      max-height: 32vh;
     }
     .chapter + .chapter {
-      margin-top: 56px;
+      margin-top: 40px;
     }
     .ch-text {
       font-size: 1.3rem;
@@ -336,69 +341,163 @@ const giveUrl = campaign.enabled ? campaign.primaryUrl : site.donateUrl;
       row-gap: 16px;
     }
     .give {
-      margin-top: 64px;
+      margin-top: 48px;
     }
   }
 
-  /* The scroll-driven version: wide screens only. */
-  @media (min-width: 900px) {
-    .chapter {
-      min-height: 112vh;
-    }
-    .stage {
-      overflow: hidden;
-    }
-    .chapter + .chapter {
-      margin-top: 0;
-    }
-    .text {
-      position: sticky;
-      top: 22vh;
-    }
-    .stage {
-      position: sticky;
-      top: 12vh;
-    }
-  }
-  @supports (animation-timeline: view()) {
+  /* The scroll-driven version: wide screens with support only. The list
+     becomes one 12-column grid. Chapter text runs down the left, one
+     viewport per chapter. Every photo sits in the same sticky frame on the
+     right (same box, same bottom edge, captions on one baseline), and each
+     photo enters from the left and leaves to the right on its own chapter's
+     timeline, so one photo leaves as the next arrives. Without support, with
+     reduced motion or on narrow screens the chapters stay stacked. */
+  @supports (animation-timeline: view()) and (timeline-scope: --x) {
     @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-      .chapter {
-        view-timeline: --chapter block;
+      .chapters {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        column-gap: var(--gap);
+        width: min(100% - 2 * var(--margin), var(--max));
+        margin-inline: auto;
+      }
+      .chapter,
+      .scene {
+        display: contents;
+      }
+      .chapter + .chapter {
+        margin-top: 0;
+      }
+      .text {
+        grid-row: var(--row);
+        min-height: 92vh;
+        padding-top: 22vh;
+        view-timeline-name: var(--tl);
+        view-timeline-axis: block;
+      }
+      .stage {
+        grid-row: 1 / span var(--n);
+        position: sticky;
+        top: 10vh;
+        align-self: start;
+        height: 80vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        overflow: hidden;
+      }
+      .photo :global(img) {
+        max-height: 72vh;
       }
       .stage .photo {
-        animation: handoff linear both;
-        animation-timeline: --chapter;
+        animation: pass linear both;
+        animation-timeline: var(--tl);
         animation-range: cover 0% cover 100%;
+      }
+      .stage figcaption {
+        animation: show linear both;
+        animation-timeline: var(--tl);
+        animation-range: cover 0% cover 100%;
+      }
+      .first .stage .photo {
+        animation-name: pass-first;
+      }
+      .first .stage figcaption {
+        animation-name: show-first;
+      }
+      .last .stage .photo {
+        animation-name: pass-last;
+      }
+      .last .stage figcaption {
+        animation-name: show-last;
       }
       .ch-title {
         animation: weigh linear both;
-        animation-timeline: --chapter;
+        animation-timeline: var(--tl);
         animation-range: cover 10% cover 35%;
       }
       .leads path {
         stroke-dasharray: 1;
         animation: draw linear both;
-        animation-timeline: --chapter;
-        animation-range: cover 22% cover 40%;
+        animation-timeline: var(--tl);
+        animation-range: cover 34% cover 46%;
       }
       .labels li {
         animation: appear linear both;
-        animation-timeline: --chapter;
-        animation-range: cover 30% cover 42%;
+        animation-timeline: var(--tl);
+        animation-range: cover 40% cover 48%;
       }
-      @keyframes handoff {
-        0% {
+      @keyframes pass {
+        0%,
+        27% {
           opacity: 0;
-          transform: translateX(-12%);
+          transform: translateX(-10%);
         }
-        24%,
-        76% {
+        36%,
+        70% {
           opacity: 1;
           transform: none;
         }
+        79%,
         100% {
           opacity: 0;
-          transform: translateX(12%);
+          transform: translateX(10%);
+        }
+      }
+      @keyframes pass-first {
+        0%,
+        70% {
+          opacity: 1;
+          transform: none;
+        }
+        79%,
+        100% {
+          opacity: 0;
+          transform: translateX(10%);
+        }
+      }
+      @keyframes pass-last {
+        0%,
+        27% {
+          opacity: 0;
+          transform: translateX(-10%);
+        }
+        36%,
+        100% {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes show {
+        0%,
+        30%,
+        76%,
+        100% {
+          opacity: 0;
+        }
+        36%,
+        70% {
+          opacity: 1;
+        }
+      }
+      @keyframes show-first {
+        0%,
+        70% {
+          opacity: 1;
+        }
+        76%,
+        100% {
+          opacity: 0;
+        }
+      }
+      @keyframes show-last {
+        0%,
+        30% {
+          opacity: 0;
+        }
+        36%,
+        100% {
+          opacity: 1;
         }
       }
       @keyframes weigh {

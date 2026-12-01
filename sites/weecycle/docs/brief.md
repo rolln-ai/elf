@@ -46,7 +46,7 @@ On the home page, WeeCycle's own process sentences run in the order an item trav
 
 ### Motion
 
-Things move left to right, like the logo's arrow, and only in response to the visitor. Journey photos enter from the left and leave to the right as each chapter scrolls by, leader lines draw out, and chapter titles go from weight 300 to 900. Impact figures go from 200 to 900 as they scroll in, but the digits never count. Arrowheads nudge 4px on hover, and underlines grow left to right. All of it is CSS scroll-driven animation inside `@supports (animation-timeline: view())` and `prefers-reduced-motion: no-preference`. Nothing loops, and without support or with reduced motion everything is simply visible and stacked.
+Things move left to right, like the logo's arrow, and only in response to the visitor. On wide screens the journey's photos share one fixed frame. Each enters from the left and leaves to the right as its chapter scrolls by, leader lines draw out, and chapter titles go from weight 300 to 900. Impact figures go from 200 to 900 as they scroll in, but the digits never count. Arrowheads nudge 4px on hover. Text links are fully underlined at rest, because phones have no hover, and the underline thickens on hover. All of it is CSS scroll-driven animation inside `@supports (animation-timeline: view())` and `prefers-reduced-motion: no-preference`. Nothing loops, and without support or with reduced motion everything is simply visible and stacked.
 
 ## Earlier slop audit (Nov 30, 2026)
 

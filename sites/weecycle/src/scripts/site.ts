@@ -22,12 +22,25 @@ const onScroll = () => document.documentElement.classList.toggle('scrolled', win
 onScroll();
 window.addEventListener('scroll', onScroll, { passive: true });
 
-// Hide the mobile action bar while the footer is on screen so it never covers links
+// Mobile action bar: hidden while the footer is on screen so it never covers
+// links, and on home hidden until the two doors (same two destinations) have
+// scrolled away, so the first screen is not four colour blocks.
+const root = document.documentElement;
 const footer = document.querySelector('.site-footer');
-if (footer && 'IntersectionObserver' in window) {
-  new IntersectionObserver(([entry]) => {
-    document.documentElement.classList.toggle('ab-hidden', entry.isIntersecting);
-  }).observe(footer);
+const barAfter = document.querySelector('[data-bar-after]');
+if ('IntersectionObserver' in window) {
+  if (footer) {
+    new IntersectionObserver(([entry]) => {
+      root.classList.toggle('ab-hidden', entry.isIntersecting);
+    }).observe(footer);
+  }
+  if (barAfter) {
+    new IntersectionObserver(([entry]) => {
+      root.classList.toggle('ab-after', !entry.isIntersecting && entry.boundingClientRect.bottom < 0);
+    }).observe(barAfter);
+  }
+} else {
+  root.classList.add('ab-after');
 }
 
 // Hide distribution events that have already ended (the site is static,

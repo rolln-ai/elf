@@ -2,7 +2,7 @@
 
 This rebuild was made as a gift for WeeCycle on Giving Tuesday, Dec 1, 2026. The copy, photos and numbers come from weecycle.org, WeeCycle's own Qgiv donation forms, and its 2026 year-end campaign. The exceptions are short interface labels written for this site: "What you need to know", "Who to contact", "Impact by year and annual reports", "More ways to get involved", the filter labels in the partner directory, the preview banner, and the 404 page. The demo is noindexed so it never competes with your current site in search.
 
-> Status: the design and security red-team reviews are done and their findings are fixed or explicitly deferred ([docs/design-review.md](docs/design-review.md), [docs/security-review.md](docs/security-review.md)). On Nov 30, 2026 the site was then rebuilt to a new art direction ([docs/art-direction.md](docs/art-direction.md), build notes in [docs/art-direction-build-notes.md](docs/art-direction-build-notes.md)). That rebuild is waiting on a fresh design review.
+> Status: the design and security red-team reviews are done and their findings are fixed or explicitly deferred ([docs/design-review.md](docs/design-review.md), [docs/security-review.md](docs/security-review.md)). On Nov 30, 2026 the site was then rebuilt to a new art direction ([docs/art-direction.md](docs/art-direction.md), build notes in [docs/art-direction-build-notes.md](docs/art-direction-build-notes.md)). A fresh design review of that rebuild ([docs/design-review.md](docs/design-review.md)) found two phone failures. Both are now addressed on deploy `dpl_5rkDXAcjiYoBfaHvk5jz2pUKHvZZ`. Donate today now sits at 984px on a phone, and the home page is 8,780px. That is still over the 7,500px target, and the art director decides whether to move it. The review of the earlier design system is in [docs/design-review-pre-art-direction.md](docs/design-review-pre-art-direction.md).
 
 ## What you received
 
@@ -222,11 +222,14 @@ Also:
 - The 2024 pounds-of-gear figure differs between weecycle.org's home (945,577, "pounds of gear diverted from landfills") and its About page (945,576, "Gear Distributed (lbs)"). Both are shown here exactly as WeeCycle publishes them. Please confirm which is right.
 - The home page journey shows WeeCycle's process in the order an item travels (Collect, Partner, Distribute). WeeCycle's own pages list Partner, Collect, Distribute. Please confirm the order.
 - The only photo of donated gear before cleaning (`gear-drive-strollers.jpg`) is 600×600, so the journey shows it at that size rather than enlarging it. A larger photo of a gear drop-off would make that first chapter stronger.
+- The orange door "Donate Gear & Get Involved" and the phone bar's orange "Get involved" go to Get Involved, which covers gear, time and money. The art direction says orange means money and also specifies the orange door. This is left for the art director and WeeCycle (design review D8).
+- During the holiday campaign, home sends Donate today to the year-end form (`/for/v5thab/`), while Donate Today on `/donate/` uses the general form (`/for/weecycle/`). Should Giving Tuesday visitors on `/donate/` get the year-end form while the campaign is on? (design review D13)
 - The site is English only, as is weecycle.org without its machine-translation widget. Spanish needs a real translation from WeeCycle, not new copy from us.
 
 ## Design and security reviews
 
-- [docs/design-review.md](docs/design-review.md): design critique, AI-slop audit and the fixes made
+- [docs/design-review.md](docs/design-review.md): design review of the current art direction, with resolutions and the phone measurement method
+- [docs/design-review-pre-art-direction.md](docs/design-review-pre-art-direction.md): the review of the earlier design system and its fixes
 - [docs/security-review.md](docs/security-review.md): security review and the fixes made
 - [docs/art-direction.md](docs/art-direction.md) and [docs/art-direction-build-notes.md](docs/art-direction-build-notes.md): the current art direction and how the build meets it
 - [docs/brief.md](docs/brief.md): stack and design rationale

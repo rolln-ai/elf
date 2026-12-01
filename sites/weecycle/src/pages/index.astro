@@ -42,13 +42,13 @@ const campaignPhoto = campaign.pillars[1]?.image ?? campaign.pillars[0]?.image;
           alt="A smiling baby held by a parent at a WeeCycle event"
           formats={['avif', 'webp']}
           widths={[320, 480, 640, 900]}
-          sizes="(max-width: 760px) 44vw, 21vw"
+          sizes="(max-width: 760px) 120px, 21vw"
           loading="eager"
           fetchpriority="high"
         />
       </figure>
     </div>
-    <div class="wrap doors">
+    <div class="wrap doors" data-bar-after>
       <a class="door door-help" href="/get-help/">
         <span class="door-title">Find Help &amp; Support</span>
         <span class="door-text">Diapers, wipes, baby food, formula and baby gear for Colorado families. No documentation is required.</span>
@@ -249,26 +249,20 @@ const campaignPhoto = campaign.pillars[1]?.image ?? campaign.pillars[0]?.image;
       grid-column: 2;
     }
   }
-  /* Phones: statement, then the two doors, then the photo. */
+  /* Phones: the photo sits in the free space to the right of lines two to
+     four (lines two to four are at most ~4.3em wide), so the two doors and
+     Donate today stay near the top of the screen. */
   @media (max-width: 760px) {
-    .opening {
-      display: flex;
-      flex-direction: column;
-    }
     .statement-grid {
-      display: contents;
-    }
-    .statement {
-      order: 1;
-      padding-inline: var(--margin);
-    }
-    .opening .doors {
-      order: 2;
+      display: block;
+      position: relative;
     }
     .opening-photo {
-      order: 3;
-      width: 44%;
-      margin: 20px var(--margin) 0;
+      position: absolute;
+      right: 0;
+      top: calc(var(--statement) * 0.86);
+      width: min(120px, calc(100% - var(--statement) * 4.45));
+      margin: 0;
     }
     .opening {
       padding-top: 18px;
@@ -352,10 +346,9 @@ const campaignPhoto = campaign.pillars[1]?.image ?? campaign.pillars[0]?.image;
     .c-photo {
       grid-column: 1 / -1;
     }
+    /* The campaign photo is desktop only; on phones the page is long enough. */
     .c-photo {
-      order: 5;
-      width: 50%;
-      margin-top: 24px;
+      display: none;
     }
     .pillars {
       grid-template-columns: 1fr;

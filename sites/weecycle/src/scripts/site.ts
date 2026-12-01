@@ -278,3 +278,31 @@ if (thanksName) {
     /* ignore */
   }
 }
+
+// ---------- home hero: "wee ones" underline colour, fallback ----------
+// Browsers with scroll-driven animations shift the colour in CSS
+// (index.astro). Others get --wee-p from the scroll position here. Nothing
+// runs under reduced motion: the line stays drawn and teal.
+function weeAccent() {
+  const wee = document.querySelector<HTMLElement>('.wee');
+  if (!wee || reduce.matches || CSS.supports('animation-timeline: scroll()')) return;
+  let queued = false;
+  const set = () => {
+    queued = false;
+    const t = Math.min(1, Math.max(0, scrollY / 120));
+    // Same steep middle as the CSS curve (smoothstep).
+    wee.style.setProperty('--wee-p', String(t * t * (3 - 2 * t)));
+  };
+  addEventListener(
+    'scroll',
+    () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(set);
+      }
+    },
+    { passive: true },
+  );
+  set();
+}
+weeAccent();

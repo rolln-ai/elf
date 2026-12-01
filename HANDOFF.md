@@ -1,34 +1,37 @@
 # Handoff: Elf Day hub (elf.rolln.ai)
 
-The hub is the advent wall for Elf Day: one parcel per day of December 2026. Each opens to a nonprofit rebuild with its before and after, demo, repo, and token cost. Unlike the demos, the hub is meant to be indexed.
+The hub is the advent wall for Elf Day, one parcel per day of December 2026. Each opens to a nonprofit rebuild: its before and after, demo, repo, and token cost. Unlike the demos, the hub is meant to be indexed.
 
-> **Status:** draft. The design and security red teams have not run yet. This file gets finished after their findings are fixed.
+**Status:** both red-team reviews have run and their fixes are in. No high-severity design, AI-slop, or security findings are open. One design step is deferred until a day is published: the real-device check of the before/after slider (D12). See [docs/design-review.md](docs/design-review.md) and [docs/security-review.md](docs/security-review.md).
 
-## What you received
+## What you have
 
-- **Preview:** https://elf-day-hub.vercel.app (temporary; `*.vercel.app` hosts send `X-Robots-Tag: noindex, nofollow`)
-- **Production domain:** `elf.rolln.ai` (not attached yet; attach it in Vercel when the reviews are closed)
-- **Repo:** https://github.com/rolln-ai/elf (the hub lives at the repo root; nonprofit builds may live under `sites/`)
-- **Hosting:** Vercel project `elf-day-hub` in the `rolln` team. Deployed from the CLI; no Git integration yet.
-- **CMS:** none. Days are JSON files in `src/content/days/`, checked by a schema at build time. See "Why no CMS" below.
-- **Auth:** none. The site is fully static. It has no forms, accounts, API routes, or admin pages.
+| | |
+| --- | --- |
+| Preview | https://elf-day-hub.vercel.app (temporary; `*.vercel.app` hosts send `X-Robots-Tag: noindex, nofollow`) |
+| Production domain | `elf.rolln.ai`, **not attached yet** (see "Attach the domain") |
+| Source | https://github.com/rolln-ai/elf/tree/t3/elf-day-advent-hub, to be merged into `main` by pull request |
+| Hosting | Vercel project `elf-day-hub`, team `rolln`. CLI deploys only; Git integration not connected. |
+| Data and CMS | One JSON file per day in `src/content/days/`, checked by a schema at build time. No CMS. |
+| Auth | None. The site is fully static, with no forms, accounts, API routes, cookies, or admin pages. |
+| Usage | [usage.json](usage.json): the build thread plus both review threads |
 
 ## Stack
 
-- [Astro](https://astro.build) 7, static output. The pages ship a few hundred bytes of inline JavaScript: today's door highlight, the odometer trigger, and the before/after slider.
-- Fonts are self-hosted and Vite-hashed. Fraunces (subset to Latin, ~41 KB) for display, Atkinson Hyperlegible Next for body text, and Atkinson Hyperlegible Mono for the tallies. All three are under the SIL Open Font License.
-- Share cards (`/og/*.png`) are rendered at build time with satori (layout) and sharp (rasterizing).
-- CSP: Astro's `security.csp` writes a hashed `<meta>` policy for every inline script and style. `vercel.json` adds `frame-ancestors`, HSTS, and the other header-only protections.
-- Supply chain: `pnpm-workspace.yaml` sets `minimumReleaseAge` to 14 days, so pnpm refuses package versions younger than two weeks. Lockfile installs are frozen on Vercel.
+- **Astro 7**, static output. Pages ship under 1 KB of inline JavaScript, for three things: today's door highlight, the odometer trigger, and before/after slider dragging.
+- **Fonts**, self-hosted and Vite-hashed. Fraunces (Latin subset pinned to the soft, wonky display cut, about 41 KB) for display; Atkinson Hyperlegible Next for body; Atkinson Hyperlegible Mono for numbers. All are under the SIL Open Font License.
+- **Share cards** (`/og/*.png`) are rendered at build time with satori and sharp. Each file name includes a hash of the card's data, so social platforms fetch a new image when a day changes.
+- **CSP.** Astro's `security.csp` writes a hashed `<meta>` policy. `vercel.json` adds `frame-ancestors`, HSTS, and the other header-only protections. `scripts/check-dist.mjs` runs on every build and fails it if a script appears before the policy or JSON-LD isn't escaped.
+- **Supply chain.** `pnpm-workspace.yaml` refuses package versions younger than 14 days (`minimumReleaseAge`) and pins a patched `fflate`. Vercel installs with `--frozen-lockfile`. Node 24 is pinned in `.node-version`, `engines`, and the Vercel project.
 
 ## Run it locally
 
 ```sh
-fnm use              # Node 24 (see .node-version); Node 22.12+ works
-corepack enable      # uses the pnpm version pinned in package.json
+fnm use              # Node 24 (.node-version)
+corepack enable      # pnpm version pinned in package.json
 pnpm install
 pnpm dev             # http://localhost:4321
-pnpm build           # static site in dist/
+pnpm build           # static site in dist/, then the CSP/JSON-LD guard
 pnpm preview         # serve dist/
 ```
 
@@ -36,48 +39,92 @@ pnpm preview         # serve dist/
 
 Full guide: [docs/adding-a-day.md](docs/adding-a-day.md). Short version:
 
-1. Create or edit `src/content/days/NN-slug.json` (copy `01-weecycle.json`).
-2. Put screenshots in `src/content/days/<slug>/`.
-3. Set `status` to `building` while the site is in progress and to `published` once it has shipped.
-4. Run `pnpm days:sync <slug>` to copy totals from the build's `usage.json`.
-5. Run `pnpm build`, then deploy.
+1. Create or edit `src/content/days/NN-slug.json`. Copy `01-weecycle.json` to start.
+2. Put the before and after screenshots in `src/content/days/<slug>/`, using the same viewport for both.
+3. Set `status`: `building` while the rebuild is in progress (the parcel glows and rattles, and the day page shows the "before"), then `published` after both of that site's red teams are closed (lid off, demo, repo, slider, receipt).
+4. Run `pnpm days:sync <slug>`. It copies counts and pricing from the build's `usage.json` into the day file. `usageSource` must be `sites/<slug>/usage.json` or a `https://raw.githubusercontent.com/rolln-ai/…/usage.json` URL.
+5. Run `pnpm build`, then deploy (below), then run `pnpm check:links https://elf-day-hub.vercel.app`.
 
-Use only facts from the nonprofit's site, the rebuild's repo, and `usage.json`.
+The newest open day automatically becomes the parcel on the hero's windowsill. Use only facts from the nonprofit's site, the rebuild's repo, and `usage.json`. The schema rejects non-https links and any `<` or `>` in display text.
 
-### Why no CMS
+## Own the data path (why there is no CMS)
 
-A git-based CMS such as Decap would need a GitHub OAuth proxy on Vercel: a serverless function, an OAuth app, and a client secret. That is a new auth surface for about 31 edits a year, all made by build threads that already work in the repo. A schema-checked JSON file per day is simpler, and a bad edit fails the build rather than the live page. If non-developers later need to add days, Decap CMS with the GitHub backend can be added on top of the same files without changing the schema.
+A git-based CMS such as Decap would need a GitHub OAuth proxy on Vercel: a serverless function, an OAuth app, and a client secret. That is a new auth surface for about 31 edits a year, all made by build threads that already work in the repo. A schema-checked JSON file per day is simpler, and a bad edit fails the build rather than the live page. Edits reach `main` only by pull request, because of the ruleset described under "Repo guardrails".
+
+### If you add Decap later
+
+- Use a GitHub App, or an OAuth app limited to `rolln-ai/elf`, not a broad `repo` scope.
+- The OAuth proxy must check `state` and must `postMessage` only to the site's own origin.
+- Store the client secret as a Sensitive Vercel environment variable, scoped to Production.
+- Turn on `publish_mode: editorial_workflow`, so CMS edits arrive as pull requests against the protected `main`.
+- Give `/admin/` its own CSP, noindex it, and loosen nothing site-wide.
 
 ## Deploy
 
 ```sh
-vercel deploy --scope rolln            # preview deployment (behind Vercel SSO)
-vercel deploy --prod --scope rolln     # production (elf-day-hub.vercel.app, and elf.rolln.ai once attached)
+git status                              # clean, and pushed
+vercel deploy --prod --scope rolln      # updates elf-day-hub.vercel.app (and elf.rolln.ai once attached)
+vercel deploy --scope rolln             # optional SSO-protected preview of a branch
 ```
 
-Vercel runs `pnpm install --frozen-lockfile` and `pnpm build` and serves `dist/`. The project needs no environment variables. `.vercelignore` keeps `sites/`, `docs/`, and the planning files out of the upload.
+Deploy only from a clean commit that is already pushed, so the live site always matches public source. Vercel runs `pnpm install --frozen-lockfile` and `pnpm build`, then serves `dist/`. No environment variables are needed. `.vercelignore` keeps `sites/`, `docs/`, and the planning files out of the upload.
 
-**Attaching elf.rolln.ai** (after both reviews close): in Vercel, open Project → Settings → Domains and add `elf.rolln.ai`, then create the CNAME record Vercel shows. The `X-Robots-Tag: noindex` rule in `vercel.json` only matches `*.vercel.app` hosts, so the real domain will be indexable. Canonical URLs, the sitemap, and share-card URLs already use `https://elf.rolln.ai` (set as `site` in `astro.config.mjs`).
+**Last deploy:** see the "Deploy log" at the bottom of this file.
+
+### Attach the domain (when Haydn is ready)
+
+1. In Vercel, go to Project `elf-day-hub` → Settings → Domains, add `elf.rolln.ai`, and create the CNAME record it shows.
+2. Check that the real domain is indexable: `curl -sI https://elf.rolln.ai/ | grep -i robots` should print nothing. The noindex rule in `vercel.json` matches only `*.vercel.app` hosts.
+3. Redirect `elf-day-hub.vercel.app` to `https://elf.rolln.ai` (Domains → edit → Redirect to), so the preview host stops serving a duplicate.
+4. Run `pnpm check:links https://elf.rolln.ai` and update [docs/redirect-check.md](docs/redirect-check.md).
+5. Submit `https://elf.rolln.ai/sitemap-index.xml` in Google Search Console.
+
+Canonical URLs, the sitemap, and share-card URLs already point at `https://elf.rolln.ai` (`site` in `astro.config.mjs`).
+
+## Links and redirects
+
+The hub is a new site, so it has no old-site URL map. Rebuilds do need one; see "No lost paths" in [BUILD_STANDARD.md](BUILD_STANDARD.md) and the templates in `templates/docs/`. For the hub, `pnpm check:links <base-url>` crawls every internal link, share card, sitemap URL, and day route and fails on anything that isn't a direct 200. The latest run is in [docs/redirect-check.md](docs/redirect-check.md): 20 URLs, all 200, no redirects.
+
+## Repo guardrails
+
+Turned on for `rolln-ai/elf` on Nov 30, 2026:
+
+- Secret scanning, push protection, and non-provider pattern scanning
+- Dependabot alerts and Dependabot security updates
+- Ruleset "Protect main": no deletion, no force pushes, and a pull request is required to change `main` (0 approvals, so Haydn can merge his own)
+
+Still optional, for Haydn: connect Vercel's Git integration with production branch `main` (then drop the CLI-only rule above), and turn on secret-scanning validity checks. Give each new `rolln-ai` nonprofit repo the same baseline.
+
+### Public history (security review S2)
+
+`shortlist.md` and parts of `token-tracking.md` (GitHub account notes, machine IDs, blockers) were public on `main` before this branch. This branch removes or trims them, and private copies are kept on the build machine outside the repo. They still exist in git history. Rewriting history on a public repo can't be undone and breaks existing clones, so it was not done. If the remaining shortlist must stay secret before the X post, that is Haydn's call.
 
 ## Maintain
 
-- **Dependencies:** `pnpm outdated`, then `pnpm update`. The 14-day release-age guard applies. Rebuild and spot-check `/`, a day page, and `/og/home.png`.
-- **Fonts:** `scripts/subset-fonts.sh` rebuilds the Fraunces subset (needs Python `fonttools` and `brotli`).
-- **Generated CSS:** `node scripts/gen-css.mjs` regenerates the snow positions and per-door view-transition names. Those values are static files because the CSP forbids inline `style` attributes.
-- **After the month ends:** the wall still works after December, because door states come from the data, not the clock. Only the "today" glow depends on the date, and it switches off on its own after Dec 31.
-- **Backups:** everything lives in git. Vercel can redeploy any earlier deployment from its dashboard.
+- **Dependencies.** Run `pnpm outdated`, then `pnpm update` (the 14-day guard applies), then `pnpm audit`. Rebuild and spot-check `/`, a day page, and a share card.
+- **Fonts.** `scripts/subset-fonts.sh` rebuilds the Fraunces subset and the share-card instances. It needs Python `fonttools` and `brotli`.
+- **Generated CSS.** `node scripts/gen-css.mjs` regenerates the per-day view-transition names. They are static rules because the CSP forbids inline `style` attributes.
+- **Motion.** Every decorative loop is finite, and all motion turns off under `prefers-reduced-motion`. Keep it that way (design review D8).
+- **After December.** Door states come from the data, not the clock. Only the "Today" badge depends on the date, and it goes quiet after Dec 31.
+- **Backups.** Everything is in git. Vercel can redeploy any earlier deployment from its dashboard.
 
 ## Search, sharing, and speed
 
-- Unique titles and descriptions per page, canonical URLs, `sitemap-index.xml`, and `robots.txt`.
-- JSON-LD: `WebSite`, `Organization` (rolln), `ItemList` of open days, and `FAQPage` (matches the visible questions) on the home page. Day pages get `WebPage` with `about: NGO`, `BreadcrumbList`, and `SoftwareSourceCode` once a repo exists.
-- Share cards: 1200×630 PNG per page, with alt text in `og:image:alt`.
-- Lighthouse (mobile, Nov 30 on the preview): Performance 100, Accessibility 100, Best Practices 100. SEO showed 66 only because the `vercel.app` host is noindexed on purpose.
+- Each page has a unique title and description. Every page has a canonical URL. The site has `sitemap-index.xml` and `robots.txt`.
+- JSON-LD on the home page: `WebSite`, `Organization` (rolln), an `ItemList` of open days, and `FAQPage` (matching the visible questions). Day pages get `WebPage` with `about: NGO`, `BreadcrumbList`, and `SoftwareSourceCode` once a repo exists. All of it is escaped and rendered after the CSP.
+- Share cards are 1200×630 PNGs in the same workshop look, with alt text in `og:image:alt`.
+- Mobile Lighthouse on the preview after the fixes: Performance 100, Accessibility 100, Best Practices 100 on both home and the WeeCycle page. LCP is 1.4 s and 1.5 s, CLS 0, TBT 0 ms. SEO shows 66 and 69 only because the `vercel.app` host is noindexed on purpose.
 
-## Design and security reviews
+## Reviews and usage
 
-See `docs/design-review.md` and `docs/security-review.md` (written by separate review threads).
+- Design review and AI-slop audit, with resolutions and the brand rationale: [docs/design-review.md](docs/design-review.md)
+- Security review, with resolutions: [docs/security-review.md](docs/security-review.md)
+- Hub link check: [docs/redirect-check.md](docs/redirect-check.md)
+- Tokens: [usage.json](usage.json) covers the build thread (`mcp:launch:04a3e55c…`), the design review (`mcp:launch:d06895fc…`), and the security review (`mcp:launch:55931189…`), from their Claude Code session logs, priced at public list rates. It is a snapshot taken at handoff; regenerate it with `elf-usage.py` (see `token-tracking.md`) if more work happens in these threads.
 
-## Usage
+## Deploy log
 
-`usage.json` for the hub (build thread plus both review threads) gets added once the reviews are closed. See `token-tracking.md` and `elf-usage.py`.
+| Date | Commit | Deployment | URL |
+| --- | --- | --- | --- |
+| 2026-11-30 | `3243112` | first preview | https://elf-day-hub.vercel.app |
+| 2026-11-30 | `de72508` | `dpl_EhCy773G1DUvr3GVeFcwWSoDGxui` | https://elf-day-hub.vercel.app |

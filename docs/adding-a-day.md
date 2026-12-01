@@ -42,8 +42,8 @@ Screenshots go in `src/content/days/<slug>/`. Use the same viewport for before a
 1. While the build is in progress, set `"status": "building"` (WeeCycle already has this).
 2. When the rebuild has passed both red teams and has a `usage.json`, fill in `demoUrl`, `repoUrl`, `stack`, `changes`, the `after` screenshot, and `publishedAt`, and set `"status": "published"`.
 3. Run `pnpm days:sync <slug>`. It reads `usageSource` and writes a `usage` block into the day file. The hub never reads `usage.json` at build time; it reads this committed copy.
-4. Run `pnpm build` and check `/days/<slug>/` and `/og/days/<slug>.png` in `dist/`.
-5. Commit the day file and screenshots, then deploy the hub (see `HANDOFF.md`).
+4. Run `pnpm build` (it also runs the CSP/JSON-LD guard) and check `/days/<slug>/` and its `/og/days/<slug>-<hash>.png` card in `dist/`.
+5. Commit the day file and screenshots, deploy the hub (see `HANDOFF.md`), and run `pnpm check:links https://elf-day-hub.vercel.app`.
 
 ## WeeCycle (day one)
 

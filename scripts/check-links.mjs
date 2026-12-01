@@ -29,7 +29,10 @@ async function check(href) {
   if (!/text\/html|xml|text\/plain/.test(type)) return;
   const body = await res.text();
   const found = new Set();
-  for (const m of body.matchAll(/(?:href|src|content)="([^"]+)"/g)) found.add(m[1]);
+  for (const m of body.matchAll(/\s(?:href|src)="([^"]+)"/g)) found.add(m[1]);
+  for (const m of body.matchAll(/\ssrcset="([^"]+)"/g)) for (const c of m[1].split(',')) found.add(c.trim().split(/\s+/)[0]);
+  // Share-card and canonical URLs live in meta content attributes.
+  for (const m of body.matchAll(/<meta (?:property|name)="(?:og:url|og:image|twitter:image)" content="([^"]+)"/g)) found.add(m[1]);
   for (const m of body.matchAll(/<loc>([^<]+)<\/loc>/g)) found.add(m[1]);
   for (const m of body.matchAll(/^Sitemap:\s*(\S+)/gm)) found.add(m[1]);
   for (const raw of found) {

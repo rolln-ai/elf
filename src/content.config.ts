@@ -10,13 +10,16 @@ import { z } from 'astro/zod';
 /** Every link in a day file becomes an href, so only https URLs are allowed (security review S4). */
 const httpsUrl = () => z.url({ protocol: /^https$/, hostname: z.regexes.domain });
 
+/** Display text from a day file: no angle brackets, so nothing can look like markup. */
+const plain = () => z.string().trim().min(1).regex(/^[^<>]*$/, 'must not contain < or >');
+
 /** Screenshot paths must stay inside this day's folder: "./<slug>/file.png". */
 const shot = (image: any) =>
   z.object({
     src: image(),
-    alt: z.string().min(8),
+    alt: plain().min(8),
     /** Where the screenshot came from and when, e.g. "weecycle.org, Nov 30 2026". */
-    caption: z.string().optional(),
+    caption: plain().optional(),
   });
 
 const usage = z.object({
@@ -26,7 +29,7 @@ const usage = z.object({
   cacheRead: z.number().int().nonnegative().default(0),
   cacheWrite: z.number().int().nonnegative().default(0),
   usdEquivalent: z.number().nonnegative(),
-  models: z.array(z.string()).default([]),
+  models: z.array(plain()).default([]),
   threadCount: z.number().int().nonnegative().default(0),
   sessionCount: z.number().int().nonnegative().default(0),
   pricingAsOf: z.string().optional(),
@@ -47,19 +50,19 @@ const days = defineCollection({
        */
       status: z.enum(['upcoming', 'building', 'published']),
       org: z.object({
-        name: z.string(),
+        name: plain(),
         url: httpsUrl(),
         /** Neighborhood or city, only if the org states it. */
-        place: z.string().optional(),
+        place: plain().optional(),
       }),
       /** A sentence or two quoted or closely taken from the org's own site. */
-      about: z.string().optional(),
+      about: plain().optional(),
       aboutSource: httpsUrl().optional(),
       demoUrl: httpsUrl().optional(),
       repoUrl: httpsUrl().optional(),
-      stack: z.array(z.string()).default([]),
+      stack: z.array(plain()).default([]),
       /** What the rebuild fixed, from the rebuild's README or HANDOFF. */
-      changes: z.array(z.string()).default([]),
+      changes: z.array(plain()).default([]),
       before: shot(image).optional(),
       after: shot(image).optional(),
       /** Path (repo-relative) or https URL of the build's usage.json. */

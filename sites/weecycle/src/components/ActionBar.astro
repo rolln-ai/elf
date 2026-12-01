@@ -1,13 +1,28 @@
 ---
-// Mobile-only sticky bar that keeps both of WeeCycle's doors one tap away.
-// Paper bar with a hairline. Teal means get help; Get involved is ink (it
-// covers gear and time as well as money, so it is never orange).
+// Mobile-only sticky bar that keeps WeeCycle's two doors one tap away.
+// Paper bar with a hairline. Only "Get help" is filled (teal = help);
+// "Get involved" is paper with a 2px ink border, never orange. The item for
+// the section you're in is dropped, the last item fills the bar, and there
+// is no bar on /donate/ (art-direction-modernization §9.4).
+const path = Astro.url.pathname;
+const items = [
+  { href: '/get-help/', label: 'Get help', cls: 'ab-help', hide: path.startsWith('/get-help') },
+  { href: '/get-involved/', label: 'Get involved', cls: 'ab-involved', hide: path.startsWith('/get-involved') },
+].filter((i) => !i.hide);
+const show = !path.startsWith('/donate') && items.length > 0;
 ---
 
-<nav class="action-bar" aria-label="Quick actions">
-  <a href="/get-help/" class="ab ab-help">Get help</a>
-  <a href="/get-involved/" class="ab ab-involved">Get involved</a>
-</nav>
+{
+  show && (
+    <nav class:list={['action-bar', { single: items.length === 1 }]} aria-label="Quick actions">
+      {items.map((i) => (
+        <a href={i.href} class:list={['ab', 'press', i.cls]}>
+          {i.label}
+        </a>
+      ))}
+    </nav>
+  )
+}
 
 <style>
   .action-bar {
@@ -26,7 +41,14 @@
       padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
       background: var(--paper);
       border-top: 1px solid var(--hairline);
-      transition: transform 0.3s var(--ease);
+    }
+    .action-bar.single {
+      grid-template-columns: 1fr;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .action-bar {
+        transition: transform var(--t-ui) var(--ease);
+      }
     }
     :global(.ab-hidden) .action-bar,
     :global(html.js:has([data-bar-after]):not(.ab-after)) .action-bar {
@@ -48,10 +70,11 @@
       color: var(--ink);
     }
     .ab-involved {
-      background: var(--ink);
-      color: var(--paper);
+      background: var(--paper);
+      color: var(--ink);
+      border: 2px solid var(--ink);
     }
-    :global(body) {
+    :global(body:has(.action-bar)) {
       padding-bottom: 72px;
     }
   }

@@ -1,6 +1,8 @@
 ---
-// "Our Village" monthly amounts (CMS: Our Village) as a ledger. Each row is
-// one link to WeeCycle's monthly Qgiv form. Amounts are plain text.
+// "Our Village" monthly amounts (CMS: Our Village) as a ledger
+// (art-direction-modernization §5.7). Each row: the amount and "per month"
+// as one unit in the figures cut, the description, and an orange Join
+// button to WeeCycle's monthly Qgiv form. Rows fill with kraft on hover.
 import { site, village } from '../lib/data';
 import Arrow from './Arrow.astro';
 
@@ -14,14 +16,14 @@ const { moreLink = true } = Astro.props;
   <ul class="ledger">
     {
       village.tiers.map((t) => (
-        <li>
-          <a class="row" href={site.monthlyUrl} rel="noopener">
-            <span class="amt">
-              <span class="sr-only">Give </span>${t.amount}
-            </span>
+        <li class="row">
+          <p class="unit">
+            <span class="amt amount">${t.amount}</span>
             <span class="per t-label">per month</span>
-            <span class="body">{t.body}</span>
-            <Arrow />
+          </p>
+          <p class="body">{t.body}</p>
+          <a class="btn btn-give join" href={site.monthlyUrl} rel="noopener">
+            Join<span class="sr-only"> Our Village at ${t.amount} per month</span>
           </a>
         </li>
       ))
@@ -40,42 +42,59 @@ const { moreLink = true } = Astro.props;
     padding: 0;
     border-top: 1px solid var(--hairline);
   }
-  .ledger li {
-    border-bottom: 1px solid var(--hairline);
-  }
   .row {
     display: grid;
-    grid-template-columns: minmax(4ch, 2fr) minmax(7ch, 1.4fr) 6fr auto;
+    grid-template-columns: 8.5rem minmax(0, 1fr) auto;
     gap: var(--gap);
-    align-items: baseline;
-    padding-block: 20px;
-    color: var(--ink);
-    text-decoration: none;
+    align-items: center;
+    padding: 20px 16px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .row:hover,
+  .row:focus-within {
+    background-color: var(--kraft);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .row {
+      transition: background-color var(--t-hover) var(--ease);
+    }
+  }
+  .unit {
+    margin: 0;
+    display: grid;
+    gap: 2px;
   }
   .amt {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: var(--h3);
-    line-height: 1.18;
-    letter-spacing: -0.01em;
-    font-variant-numeric: tabular-nums;
+    font-size: var(--h1);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
   }
   .per {
     color: var(--plum);
   }
-  .row :global(.arw) {
-    align-self: center;
+  .body {
+    margin: 0;
+    font-size: var(--body);
+    max-width: 52ch;
   }
-  .row:hover .body,
-  .row:focus-visible .body {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 3px;
+  .join {
+    min-height: 44px;
+    padding-inline: 18px;
   }
   @media (max-width: 640px) {
     .row {
-      grid-template-columns: auto 1fr auto;
-      row-gap: 6px;
+      grid-template-columns: 1fr auto;
+      row-gap: 8px;
+      padding: 14px 12px;
+    }
+    .unit {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .join {
+      grid-column: 2;
+      grid-row: 1;
     }
     .body {
       grid-column: 1 / -1;

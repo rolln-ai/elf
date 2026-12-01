@@ -1,16 +1,18 @@
 ---
-// Interior page opening (art-direction-type-balance §6.1). The layout is
+// Interior page opening (art-direction-modernization §10.1). The layout is
 // picked from the photo:
-//   A. portrait photo  -> 7/5 split like the home hero: crumbs, H1, lede and
-//      action in columns 1-7, the photo at 4:5 in columns 8-12. The H1's cap
-//      top sits on the photo top and the action's bottom on the photo bottom.
-//   B. landscape photo -> H1 in 1-7 with the lede and action in 8-12 resting
-//      on its last line, then the photo across 1-12 at 21:9.
-//   C. no photo        -> H1 in 1-8 (1-7 with an aside), lede and action
-//      under it; an optional `aside` slot fills 9-12 (Contact's details).
-// Photos are cropped to their frame, never through a face (object-position
-// per photo). The H1 is Display for titles of four words or fewer, H1 for
-// longer ones, unless `size` says otherwise.
+//   split : portrait source at least 1900px tall (Get Involved, Volunteer).
+//           Crumbs, H1, lede and action in columns 1-7; the photo runs from
+//           column 8 to the viewport edge, its top on the header's bottom,
+//           its height following the text column (560 to 820px).
+//   ingrid: smaller portrait (Gear Donations). Photo in columns 8-12 at 4:5.
+//   band  : landscape source at least 1600px wide (Get Help, Donate, About,
+//           Programs). Crumbs at the top, the H1 resting on the same last
+//           baseline as the lede and action in 8-12, then a full-bleed band.
+//   type  : no photo. H1 across columns 1-10; lede and action under it in
+//           1-7; an optional `aside` slot in 8-12 (Contact's details).
+// The H1 carries view-transition-name page-title and the photo hero-photo.
+// Photos are cropped to their frame, never through a face.
 import { Picture } from 'astro:assets';
 import { getPhoto } from '../lib/images';
 
@@ -20,17 +22,19 @@ interface Props {
   photo?: string;
   photoAlt?: string;
   caption?: string;
-  size?: 'display' | 'h1';
+  size?: 'xl' | 'display' | 'h1';
   position?: string;
   crumbs?: { href: string; label: string }[];
   /** Phones only: put the action after the photo (Get Involved's doors). */
   phoneActionLast?: boolean;
 }
 const { title, lede, photo, photoAlt = '', caption, crumbs = [], phoneActionLast = false } = Astro.props;
-const size = Astro.props.size ?? (title.trim().split(/\s+/).length <= 4 ? 'display' : 'h1');
+const words = title.trim().split(/\s+/).length;
+const size = Astro.props.size ?? (words <= 2 ? 'xl' : words <= 6 ? 'display' : 'h1');
+const sizeClass = { xl: 't-display-xl', display: 't-display', h1: 't-h1' }[size];
 const img = photo ? getPhoto(photo) : undefined;
 const portrait = img ? img.height > img.width * 1.05 : false;
-const layout = !img ? 'c' : portrait ? 'a' : 'b';
+const layout = !img ? 'type' : portrait ? (img.height >= 1900 ? 'split' : 'ingrid') : img.width >= 1600 ? 'band' : 'ingrid';
 const positions: Record<string, string> = {
   'drive-thru-distribution': '50% 55%',
   'team-at-van': '50% 40%',
@@ -39,53 +43,48 @@ const positions: Record<string, string> = {
 };
 const position = Astro.props.position ?? (photo && positions[photo]) ?? (portrait ? '50% 30%' : '50% 50%');
 const widths = img ? [480, 760, 1100, 1500, 1920].filter((w) => w < img.width).concat(Math.min(img.width, 1920)) : [];
+const sizes = { split: '(max-width: 899px) 100vw, 41vw', ingrid: '(max-width: 899px) calc(100vw - 32px), 37vw', band: '100vw', type: '' }[layout];
 const hasAside = Astro.slots.has('aside');
+const hasAction = Astro.slots.has('default');
 ---
 
 <section class:list={['page-hero', `layout-${layout}`, { 'has-aside': hasAside, 'phone-action-last': phoneActionLast }]}>
   <div class="wrap grid ph-grid">
-    {
-      crumbs.length > 0 && (
-        <nav aria-label="Breadcrumb" class="crumbs">
-          <ol>
-            <li>
-              <a href="/">Home</a>
-            </li>
-            {crumbs.map((c) => (
+    <div class="ph-text">
+      {
+        crumbs.length > 0 && (
+          <nav aria-label="Breadcrumb" class="crumbs">
+            <ol>
               <li>
-                <a href={c.href}>{c.label}</a>
+                <a href="/">Home</a>
               </li>
-            ))}
-          </ol>
-        </nav>
-      )
-    }
-    <h1 class:list={['ph-title', size === 'display' ? 't-display' : 't-h1']}>{title}</h1>
+              {crumbs.map((c) => (
+                <li>
+                  <a href={c.href}>{c.label}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+      <h1 class:list={['ph-title', 'page-title', sizeClass]}>{title}</h1>
+      {
+        (lede || hasAction) && (
+          <div class="ph-side">
+            {lede && <p class="ph-lede t-lede">{lede}</p>}
+            {hasAction && (
+              <div class="ph-action">
+                <slot />
+              </div>
+            )}
+          </div>
+        )
+      }
+    </div>
     {
-      (lede || Astro.slots.has('default')) && (
-        <div class="ph-side">
-          {lede && <p class="ph-lede t-lede">{lede}</p>}
-          {Astro.slots.has('default') && (
-            <div class="ph-action">
-              <slot />
-            </div>
-          )}
-        </div>
-      )
-    }
-    {
-      img && (
-        <figure class="plate ph-photo">
-          <Picture
-            src={img}
-            alt={photoAlt}
-            formats={['avif', 'webp']}
-            widths={widths}
-            sizes={portrait ? '(max-width: 899px) calc(100vw - 32px), 37vw' : '(max-width: 899px) calc(100vw - 32px), 92vw'}
-            loading="eager"
-            fetchpriority="high"
-            style={`object-position:${position}`}
-          />
+      img && layout !== 'band' && (
+        <figure class="ph-photo hero-photo">
+          <Picture src={img} alt={photoAlt} formats={['avif', 'webp']} widths={widths} sizes={sizes} loading="eager" fetchpriority="high" style={`object-position:${position}`} />
           {caption && <figcaption>{caption}</figcaption>}
         </figure>
       )
@@ -98,16 +97,22 @@ const hasAside = Astro.slots.has('aside');
       )
     }
   </div>
+  {
+    img && layout === 'band' && (
+      <>
+        <figure class="photo-band ph-band hero-photo">
+          <Picture src={img} alt={photoAlt} formats={['avif', 'webp']} widths={widths} sizes={sizes} loading="eager" fetchpriority="high" style={`object-position:${position}`} />
+        </figure>
+        {caption && <p class="wrap band-caption">{caption}</p>}
+      </>
+    )
+  }
 </section>
 
 <style>
   .page-hero {
     padding-top: 48px;
     padding-bottom: calc(var(--section) / 2);
-  }
-  .crumbs {
-    grid-column: 1 / -1;
-    grid-row: 1;
   }
   .crumbs ol {
     display: flex;
@@ -134,12 +139,16 @@ const hasAside = Astro.slots.has('aside');
   .ph-action {
     margin-top: 32px;
   }
+  .ph-photo {
+    margin: 0;
+  }
   .ph-photo :global(img) {
     display: block;
     width: 100%;
+    max-width: none;
     object-fit: cover;
   }
-  /* Cap top of the H1 on the photo top (A) / a clean top edge (B, C). */
+  /* A clean top edge on the H1 (cap height). */
   .ph-title {
     text-box: trim-both cap alphabetic;
   }
@@ -149,143 +158,179 @@ const hasAside = Astro.slots.has('aside');
     }
   }
 
-  /* A. Portrait: 7/5 split */
-  .layout-a .ph-grid {
-    grid-template-rows: auto auto auto 1fr;
+  /* ---------- split and in-grid: text 1-7, photo 8 onward ---------- */
+  .layout-split .ph-grid,
+  .layout-ingrid .ph-grid {
+    align-items: stretch;
   }
-  .layout-a .ph-title {
+  .layout-split .ph-text,
+  .layout-ingrid .ph-text {
     grid-column: 1 / span 7;
-    grid-row: 2;
-  }
-  .layout-a .ph-side {
-    grid-column: 1 / span 7;
-    grid-row: 3 / span 2;
     display: flex;
     flex-direction: column;
-    margin-top: 32px;
   }
-  .layout-a .ph-action {
+  .layout-split .ph-side,
+  .layout-ingrid .ph-side {
+    flex: 1;
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  /* The action rests on the photo's bottom edge. */
+  .layout-split .ph-action,
+  .layout-ingrid .ph-action {
     margin-top: auto;
     padding-top: 32px;
   }
-
-  .layout-a .ph-photo {
-    grid-column: 8 / -1;
-    grid-row: 2 / span 3;
+  .layout-split .ph-photo,
+  .layout-ingrid .ph-photo {
     position: relative;
+    grid-column: 8 / -1;
   }
-  /* The photo is at least the home hero's height and stretches with the
-     left column, so the action always ends on the photo's bottom edge. */
-  .layout-a .ph-photo {
-    align-self: stretch;
-    min-height: clamp(520px, calc(100svh - 260px), 660px);
-  }
-  .layout-a .ph-photo :global(picture) {
+  .layout-split .ph-photo :global(picture),
+  .layout-ingrid .ph-photo :global(picture) {
     display: contents;
   }
-  .layout-a .ph-photo :global(img) {
+  .layout-split .ph-photo :global(img),
+  .layout-ingrid .ph-photo :global(img) {
     position: absolute;
     inset: 0;
     height: 100%;
   }
-  /* The caption hangs under the photo so the photo's bottom edge, not the
-     caption's, is what the action lines up with. */
-  .layout-a .ph-photo figcaption {
+  .ph-photo figcaption {
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
+    margin-top: 10px;
+    font-size: var(--small);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--plum);
   }
-  .layout-a {
+  /* split: the photo's top sits on the header's bottom and it bleeds right */
+  .layout-split {
+    padding-top: 0;
+    padding-bottom: calc(var(--section) / 2 + 24px);
+  }
+  .layout-split .ph-text {
+    padding-top: 56px;
+  }
+  .layout-split .ph-photo {
+    margin-inline-end: calc(-1 * var(--bleed));
+    min-height: 560px;
+    max-height: 820px;
+    overflow: hidden;
+  }
+  .layout-split .ph-photo figcaption {
+    padding-right: var(--bleed);
+  }
+  /* in-grid: columns 8-12, at least the hero clamp tall */
+  .layout-ingrid .ph-photo {
+    min-height: clamp(520px, calc(100svh - 260px), 660px);
+  }
+  .layout-ingrid {
     padding-bottom: calc(var(--section) / 2 + 24px);
   }
 
-  /* B. Landscape: title row, then the wide photo */
-  /* The statement on the left and the reading on the right rest on one
-     line: the H1's last baseline sits level with the last action's
-     baseline, and the space above a short H1 reads as top margin
-     (design-review-type-balance M1). */
-  .layout-b .ph-title {
+  /* ---------- band: title row, then the full-bleed photo band ---------- */
+  .layout-band .ph-text {
+    display: contents;
+  }
+  .layout-band .crumbs {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .layout-band .ph-title {
     grid-column: 1 / span 7;
     grid-row: 2;
     align-self: end;
     align-self: last baseline;
   }
-  .layout-b .ph-side {
+  .layout-band .ph-side {
     grid-column: 8 / -1;
     grid-row: 2;
     align-self: end;
     align-self: last baseline;
   }
-  .layout-b .ph-photo {
-    grid-column: 1 / -1;
-    grid-row: 3;
+  .ph-band {
     margin-top: 48px;
   }
-  .layout-b .ph-photo :global(img) {
-    aspect-ratio: 21 / 9;
-  }
 
-  /* C. No photo */
-  .layout-c .ph-title {
-    grid-column: 1 / span 8;
+  /* ---------- type-led ---------- */
+  .layout-type .ph-text {
+    display: contents;
+  }
+  .layout-type .crumbs {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .layout-type .ph-title {
+    grid-column: 1 / span 10;
     grid-row: 2;
+    text-wrap: balance;
   }
-  .layout-c.has-aside .ph-title {
-    grid-column: 1 / span 7;
-  }
-  .layout-c .ph-side {
+  .layout-type .ph-side {
     grid-column: 1 / span 7;
     grid-row: 3;
-    margin-top: 24px;
+    margin-top: 32px;
   }
-  .layout-c .ph-aside {
-    grid-column: 9 / -1;
-    grid-row: 2 / span 2;
+  .layout-type .ph-aside {
+    grid-column: 8 / -1;
+    grid-row: 3;
     align-self: start;
+    margin-top: 32px;
   }
 
+  /* ---------- phones: everything stacks ---------- */
   @media (max-width: 899px) {
-    .page-hero {
+    .page-hero,
+    .layout-split {
       padding-top: 24px;
+      padding-bottom: calc(var(--section) / 2);
     }
     .ph-grid {
-      grid-template-rows: none !important;
+      display: flex !important;
+      flex-direction: column;
     }
-    .ph-title,
-    .ph-side,
-    .ph-photo,
-    .ph-aside {
-      grid-column: 1 / -1 !important;
-      grid-row: auto !important;
+    .ph-text {
+      display: contents !important;
+    }
+    .layout-split .ph-text {
+      padding-top: 0;
     }
     .ph-side {
       margin-top: 16px !important;
     }
-    .ph-action,
-    .layout-a .ph-action {
+    .ph-action {
       margin-top: 24px;
-      padding-top: 0;
     }
-    .ph-photo {
-      margin-top: 32px !important;
+    .ph-photo,
+    .ph-band {
+      margin-top: 32px;
     }
-    .ph-photo :global(img) {
-      aspect-ratio: 3 / 2 !important;
-      height: auto !important;
-      min-height: 0 !important;
-    }
-    .layout-a .ph-photo {
+    .layout-split .ph-photo,
+    .layout-ingrid .ph-photo {
+      position: static;
       min-height: 0;
+      max-height: none;
+      overflow: visible;
     }
-    .layout-a .ph-photo :global(img) {
+    .layout-split .ph-photo {
+      margin-inline: calc(-1 * var(--bleed));
+    }
+    .layout-split .ph-photo :global(img),
+    .layout-ingrid .ph-photo :global(img) {
       position: static;
+      height: auto;
+      aspect-ratio: 3 / 2;
     }
-    .layout-a .ph-photo figcaption {
+    .ph-photo figcaption {
       position: static;
+      padding: 0 var(--bleed);
     }
-    .layout-a {
-      padding-bottom: calc(var(--section) / 2);
+    .layout-ingrid .ph-photo figcaption {
+      padding: 0;
     }
     .ph-aside {
       margin-top: 32px;
@@ -295,16 +340,17 @@ const hasAside = Astro.slots.has('aside');
       display: contents;
     }
     .phone-action-last .ph-lede {
-      grid-column: 1 / -1;
       margin-top: 16px;
     }
     .phone-action-last .ph-photo {
       order: 1;
     }
     .phone-action-last .ph-action {
-      grid-column: 1 / -1;
       order: 2;
       margin-top: 48px;
+    }
+    .phone-action-last .ph-photo figcaption {
+      margin-bottom: 0;
     }
   }
 </style>

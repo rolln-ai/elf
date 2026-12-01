@@ -54,11 +54,18 @@ const eventsLd = upcoming.map((e) => {
   .list {
     grid-column: 1 / span 8;
   }
+  /* The page's kraft surface: the sticky "What you need to know" panel. */
   .know {
     grid-column: 10 / span 3;
     position: sticky;
     top: 96px;
     align-self: start;
+    padding: 24px;
+    background: var(--kraft) var(--grain);
+    transition: top var(--t-ui) var(--ease);
+  }
+  :global(.header-hidden) .know {
+    top: 24px;
   }
   .know-title {
     font-size: var(--h3);

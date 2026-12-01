@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import VillageTiers from '../components/VillageTiers.astro';
 import Arrow from '../components/Arrow.astro';
 import { site, village, campaign } from '../lib/data';
+import PhotoBand from '../components/PhotoBand.astro';
 
 const sounds = [
   'The gentle snores and sighs of a baby sleeping in their crib.',
@@ -56,13 +57,15 @@ const ways = [
       <ul class="sounds">
         {sounds.map((s) => <li class="t-lede">{s}</li>)}
       </ul>
-      <h2 id="sounds-title" class="t-h2 sounds-title">All of these sounds are possible because you love and care for kids who aren't your own.</h2>
+      <h2 id="sounds-title" class="sounds-title">All of these sounds are possible because you love and care for kids who aren't your own.</h2>
     </div>
   </section>
 
+  <PhotoBand photo="girl-pink-coat-truck" alt="A smiling girl in a pink coat in front of the WeeCycle truck" position="62% 35%" />
+
   <section class="section" aria-labelledby="gift-h2">
     <div class="wrap grid">
-      <h2 id="gift-h2" class="t-h2 head">What your gift will do</h2>
+      <h2 id="gift-h2" class="t-h2 head sticky-title">What your gift will do</h2>
       <div class="body">
         <ul class="rows">
           {gifts.map((g) => <li>{g}</li>)}
@@ -74,7 +77,7 @@ const ways = [
 
   <section class="section" aria-labelledby="need-title">
     <div class="wrap grid">
-      <h2 id="need-title" class="t-h2 head">Your donation grows a brighter future for Colorado families</h2>
+      <h2 id="need-title" class="t-h2 head sticky-title">Your donation grows a brighter future for Colorado families</h2>
       <div class="body">
         <p>With the generosity of supporters like you, WeeCycle has seen tremendous growth over the past several years. With over 160 partner organizations statewide, we’re reaching more families than ever before. But we know there are still thousands of children who need our help, and with your kindness, we can grow to meet that need.</p>
         <p>More than 45,000 children under the age of 5 live below the federal poverty level in Colorado, which is $31,200 for a family of four. These families struggle to provide essential items like diapers, car seats, safe sleep solutions, formula and more for their children: items that are necessary for young children to grow and thrive.</p>
@@ -82,9 +85,9 @@ const ways = [
     </div>
   </section>
 
-  <section class="section" id="village" aria-labelledby="village-title">
+  <section class="band-kraft" id="village" aria-labelledby="village-title">
     <div class="wrap grid">
-      <h2 id="village-title" class="t-h2 head">Support Colorado Families, Every Month</h2>
+      <h2 id="village-title" class="t-h2 head sticky-title">Support Colorado Families, Every Month</h2>
       <div class="body">
         <p class="t-lede">{village.intro}</p>
         <ol class="rows how">
@@ -105,7 +108,7 @@ const ways = [
 
   <section class="section" id="more-ways" aria-labelledby="ways-title">
     <div class="wrap grid">
-      <h2 id="ways-title" class="t-h2 head">More Ways to Give</h2>
+      <h2 id="ways-title" class="t-h2 head sticky-title">More Ways to Give</h2>
       <div class="body">
         <p>From gifts of stock to donor advised funds, there are many ways to help WeeCycle end diaper need in Colorado.</p>
         <ul class="catalog">
@@ -133,10 +136,17 @@ const ways = [
     border-bottom: 1px solid var(--hairline);
     max-width: none;
   }
+  /* S3: the answer sits under the list, one step above Lede. */
   .sounds-title {
-    grid-column: 1 / span 4;
-    grid-row: 1;
-    align-self: start;
+    grid-column: 6 / -1;
+    grid-row: 2;
+    margin-top: 24px;
+    font-family: var(--font-display);
+    font-size: calc(var(--lede) * 1.15);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    max-width: 34ch;
   }
   .head {
     grid-column: 1 / span 4;

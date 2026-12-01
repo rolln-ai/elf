@@ -9,11 +9,12 @@
 // facts sit as a hairline list under each chapter's sentence. Every photo
 // fills the same square frame, cropped per photo so no face is cut.
 //
-// CSS only. On wide screens with scroll-driven animation support (and no
-// reduced-motion preference) the list becomes one grid: chapter text runs
-// down columns 1-5 and all photos share one sticky square frame in columns
-// 7-12. Each photo enters from the left and leaves to the right on its own
-// chapter's timeline. Otherwise the chapters are plain stacked blocks.
+// On wide screens with scroll-driven animation support (and no
+// reduced-motion preference) the journey is one grid: a sticky step rail in
+// columns 1-2, chapter text in 3-6, and one sticky square stage in 7-12
+// where each photo wipes on left to right over the last (the hand-on wipe).
+// Otherwise the chapters are stacked and the rail is a sticky bar of links.
+// site.ts sets aria-current="step" on the rail either way.
 import { Picture } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Arrow from './Arrow.astro';
@@ -81,61 +82,84 @@ const count = chapters.length + (story ? 1 : 0);
 const scope = Array.from({ length: count }, (_, i) => `--ch-${i}`).join(', ');
 const vars = (i: number) => `--tl:--ch-${i};--row:${i + 1}`;
 const sizes = '(max-width: 899px) calc(100vw - 32px), 45vw';
+// Step rail labels (art-direction-modernization §5.5). "Cleaned" is the one
+// UI label: chapter 2 has no WeeCycle title.
+const railItems = [
+  ...chapters.map((c) => ({ id: `journey-${c.id}`, label: c.title ?? 'Cleaned' })),
+  ...(story ? [{ id: 'journey-story', label: story.data.name }] : []),
+];
 ---
 
 <section class="journey section" aria-labelledby="journey-title" id="journey">
   <h2 id="journey-title" class="sr-only">Our Process</h2>
-  <ol class="chapters" style={`timeline-scope:${scope};--n:${count}`}>
-    {
-      chapters.map((c, i) => (
-        <li class={`chapter${i === 0 ? ' first' : ''}${!story && i === chapters.length - 1 ? ' last' : ''}`} id={`journey-${c.id}`} style={vars(i)}>
-          <div class="wrap grid scene">
-            <div class="text">
-              {c.title && <h3 class="ch-title t-h2">{c.title}</h3>}
-              <p class="ch-text t-lede">{c.text}</p>
-              {c.facts.length > 0 && (
-                <ul class="facts">
-                  {c.facts.map((f) => (
-                    <li>{f}</li>
-                  ))}
-                </ul>
+  <div class="journey-grid" style={`timeline-scope:${scope};--n:${count}`}>
+    <nav class="rail" aria-label="Our Process steps">
+      <ol>
+        {
+          railItems.map((r, i) => (
+            <li>
+              <a href={`#${r.id}`} aria-current={i === 0 ? 'step' : undefined}>
+                <span class="rail-num">{String(i + 1).padStart(2, '0')}</span>
+                <span class="rail-label">{r.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+      <span class="rail-track" aria-hidden="true"><span class="rail-fill"></span></span>
+    </nav>
+    <ol class="chapters">
+      {
+        chapters.map((c, i) => (
+          <li class={`chapter${i === 0 ? ' first' : ''}${!story && i === chapters.length - 1 ? ' last' : ''}`} style={vars(i)}>
+            <div class="wrap grid scene">
+              <div class="text" id={`journey-${c.id}`}>
+                {c.title && <h3 class="ch-title t-h2">{c.title}</h3>}
+                <p class="ch-text t-lede">{c.text}</p>
+                {c.facts.length > 0 && (
+                  <ul class="facts">
+                    {c.facts.map((f) => (
+                      <li>{f}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              <figure class="plate stage">
+                <div class="photo reveal">
+                  <Picture src={getPhoto(c.photo)} alt={c.alt} formats={['avif', 'webp']} widths={widthsFor(c.photo)} sizes={sizes} loading="lazy" style={`object-position:${c.position}`} />
+                </div>
+                <figcaption>{c.caption}</figcaption>
+              </figure>
+            </div>
+          </li>
+        ))
+      }
+      {
+        story && (
+          <li class="chapter quote-chapter last" style={vars(chapters.length)}>
+            <div class="wrap grid scene">
+              <figure class="text quote" id="journey-story">
+                <blockquote>
+                  <p class="ch-quote t-lede">“{story.data.quote}”</p>
+                </blockquote>
+                <figcaption class="t-label">
+                  {story.data.name}, {story.data.role}
+                </figcaption>
+              </figure>
+              {story.data.image && (
+                <figure class="plate stage">
+                  <div class="photo reveal">
+                    <Picture src={getPhoto(story.data.image)} alt={story.data.imageAlt} formats={['avif', 'webp']} widths={widthsFor(story.data.image)} sizes={sizes} loading="lazy" style="object-position:50% 35%" />
+                  </div>
+                  <figcaption>At a WeeCycle Mobile Baby Essentials distribution.</figcaption>
+                </figure>
               )}
             </div>
-            <figure class="plate stage">
-              <div class="photo">
-                <Picture src={getPhoto(c.photo)} alt={c.alt} formats={['avif', 'webp']} widths={widthsFor(c.photo)} sizes={sizes} loading="lazy" style={`object-position:${c.position}`} />
-              </div>
-              <figcaption>{c.caption}</figcaption>
-            </figure>
-          </div>
-        </li>
-      ))
-    }
-    {
-      story && (
-        <li class="chapter quote-chapter last" id="journey-story" style={vars(chapters.length)}>
-          <div class="wrap grid scene">
-            <figure class="text quote">
-              <blockquote>
-                <p class="ch-quote t-lede">“{story.data.quote}”</p>
-              </blockquote>
-              <figcaption class="t-label">
-                {story.data.name}, {story.data.role}
-              </figcaption>
-            </figure>
-            {story.data.image && (
-              <figure class="plate stage">
-                <div class="photo">
-                  <Picture src={getPhoto(story.data.image)} alt={story.data.imageAlt} formats={['avif', 'webp']} widths={widthsFor(story.data.image)} sizes={sizes} loading="lazy" style="object-position:50% 35%" />
-                </div>
-                <figcaption>At a WeeCycle Mobile Baby Essentials distribution.</figcaption>
-              </figure>
-            )}
-          </div>
-        </li>
-      )
-    }
-  </ol>
+          </li>
+        )
+      }
+    </ol>
+  </div>
   <div class="wrap grid give">
     <div class="give-gear">
       <a class="give-title t-h2" href="/get-involved/gear-donations/">
@@ -151,10 +175,18 @@ const sizes = '(max-width: 899px) calc(100vw - 32px), 45vw';
 </section>
 
 <style>
+  .journey {
+    view-timeline-name: --journey;
+  }
   .chapters {
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+  /* Rail links land the chapter text just under the header (the page's
+     scroll-padding-top already allows for it). */
+  .text {
+    scroll-margin-top: 0;
   }
   .chapter + .chapter {
     margin-top: var(--s9);
@@ -203,14 +235,70 @@ const sizes = '(max-width: 899px) calc(100vw - 32px), 45vw';
     color: var(--plum);
   }
   /* The square frame: every photo fills it, cropped per photo. */
+  .photo {
+    overflow: hidden;
+    width: min(100%, 72vh);
+  }
   .photo :global(img) {
     display: block;
-    width: min(100%, 72vh);
+    width: 100%;
     aspect-ratio: 1;
     height: auto;
     object-fit: cover;
   }
-  /* "Donate Gear" and the Donate button share one baseline. */
+
+  /* ---------- the rail: a sticky bar of step links (phones, fallback) ---------- */
+  .rail {
+    position: sticky;
+    top: 64px;
+    z-index: 5;
+    margin-bottom: 32px;
+    background: var(--paper) var(--grain);
+    border-bottom: 1px solid var(--hairline);
+    transition: top var(--t-ui) var(--ease);
+  }
+  :global(.header-hidden) .rail {
+    top: 0;
+  }
+  .rail ol {
+    list-style: none;
+    margin: 0;
+    padding: 0 var(--margin);
+    display: flex;
+    gap: 24px;
+    height: 44px;
+    align-items: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .rail a {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    white-space: nowrap;
+    color: var(--plum);
+    font-size: var(--label);
+    font-weight: 400;
+    text-decoration: none;
+  }
+  .rail-num {
+    font-family: var(--font-figures);
+    font-weight: 500;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .rail a[aria-current='step'] {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  .rail-track {
+    display: none;
+  }
+
+  /* ---------- give row ---------- */
   .give {
     margin-top: var(--s9);
     align-items: baseline;
@@ -252,32 +340,39 @@ const sizes = '(max-width: 899px) calc(100vw - 32px), 45vw';
       grid-column: 1 / -1;
     }
     .chapter + .chapter {
-      margin-top: 48px;
+      margin-top: 32px;
     }
     .ch-title {
       margin-bottom: 16px;
     }
-    .photo :global(img) {
+    .photo {
       width: min(100%, 60svh);
     }
     .scene {
-      row-gap: 20px;
+      row-gap: 16px;
+    }
+    .facts li {
+      padding-block: 8px;
     }
     .give {
-      margin-top: 48px;
+      margin-top: 32px;
+    }
+    .rail {
+      margin-inline: 0;
     }
   }
 
-  /* The scroll-driven version: wide screens with support only. */
+  /* ---------- the scroll-driven stage: wide screens with support ---------- */
   @supports (animation-timeline: view()) and (timeline-scope: --x) {
     @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-      .chapters {
+      .journey-grid {
         display: grid;
         grid-template-columns: repeat(12, minmax(0, 1fr));
         column-gap: var(--gap);
         width: min(100% - 2 * var(--margin), var(--max) - 2 * 64px);
         margin-inline: auto;
       }
+      .chapters,
       .chapter,
       .scene {
         display: contents;
@@ -285,7 +380,70 @@ const sizes = '(max-width: 899px) calc(100vw - 32px), 45vw';
       .chapter + .chapter {
         margin-top: 0;
       }
+      /* Rail: columns 1-2, riding at the vertical centre. */
+      .rail,
+      :global(.header-hidden) .rail {
+        grid-column: 1 / span 2;
+        grid-row: 1 / span var(--n);
+        align-self: start;
+        position: sticky;
+        top: 50vh;
+        transform: translateY(-50%);
+        margin: 0;
+        padding-left: 20px;
+        background: none;
+        border: 0;
+      }
+      .rail ol {
+        display: grid;
+        gap: 18px;
+        height: auto;
+        padding: 0;
+        overflow: visible;
+      }
+      .rail a {
+        position: relative;
+        text-decoration: none;
+      }
+      .rail a[aria-current='step'] {
+        text-decoration: none;
+      }
+      .rail a[aria-current='step']::before {
+        content: '';
+        position: absolute;
+        left: -20px;
+        top: 50%;
+        width: 8px;
+        border-top: 2px solid var(--ink);
+      }
+      .rail-track {
+        display: block;
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: var(--hairline);
+      }
+      .rail-fill {
+        display: block;
+        height: 100%;
+        background: var(--ink);
+        transform-origin: top;
+        animation: rail-fill linear both;
+        animation-timeline: --journey;
+        animation-range: contain 0% contain 100%;
+      }
+      @keyframes rail-fill {
+        from {
+          transform: scaleY(0);
+        }
+        to {
+          transform: scaleY(1);
+        }
+      }
       .text {
+        grid-column: 3 / span 4;
         grid-row: var(--row);
         min-height: 92vh;
         padding-top: 22vh;
@@ -293,65 +451,86 @@ const sizes = '(max-width: 899px) calc(100vw - 32px), 45vw';
         view-timeline-axis: block;
       }
       .stage {
+        grid-column: 7 / -1;
         grid-row: 1 / span var(--n);
         position: sticky;
         top: max(96px, calc(50vh - min(642px, 72vh) / 2 - 16px));
         align-self: start;
-        overflow: hidden;
+        z-index: var(--row);
       }
-      .stage .photo,
+      /* The hand-on wipe: each photo wipes on left to right over the last,
+         its image settling from 1.06 to 1. The first starts revealed. */
+      .stage .photo.reveal {
+        animation: hand-on var(--ease) both;
+        animation-timeline: var(--tl);
+        animation-range: cover 27% cover 36%;
+      }
+      .stage .photo.reveal :global(img) {
+        animation: hand-on-img var(--ease) both;
+        animation-timeline: var(--tl);
+        animation-range: cover 27% cover 36%;
+      }
+      .first .stage .photo.reveal,
+      .first .stage .photo.reveal :global(img) {
+        animation: none;
+      }
       .stage figcaption {
-        animation: pass linear both;
+        animation: hand-on-caption linear both;
         animation-timeline: var(--tl);
         animation-range: cover 0% cover 100%;
       }
-      .first .stage .photo,
       .first .stage figcaption {
-        animation-name: pass-first;
+        animation-name: hand-on-caption-first;
       }
-      .last .stage .photo,
       .last .stage figcaption {
-        animation-name: pass-last;
+        animation-name: hand-on-caption-last;
       }
-      @keyframes pass {
+      @keyframes hand-on {
+        from {
+          clip-path: inset(0 100% 0 0);
+        }
+        to {
+          clip-path: inset(0 0 0 0);
+        }
+      }
+      @keyframes hand-on-img {
+        from {
+          transform: scale(1.06);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+      @keyframes hand-on-caption {
         0%,
-        27% {
+        30%,
+        76%,
+        100% {
           opacity: 0;
-          transform: translateX(-4%);
         }
         36%,
         70% {
           opacity: 1;
-          transform: none;
-        }
-        79%,
-        100% {
-          opacity: 0;
-          transform: translateX(4%);
         }
       }
-      @keyframes pass-first {
+      @keyframes hand-on-caption-first {
         0%,
         70% {
           opacity: 1;
-          transform: none;
         }
-        79%,
+        76%,
         100% {
           opacity: 0;
-          transform: translateX(4%);
         }
       }
-      @keyframes pass-last {
+      @keyframes hand-on-caption-last {
         0%,
-        27% {
+        30% {
           opacity: 0;
-          transform: translateX(-4%);
         }
         36%,
         100% {
           opacity: 1;
-          transform: none;
         }
       }
     }

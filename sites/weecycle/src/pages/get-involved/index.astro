@@ -34,9 +34,9 @@ const doors = [
   current="involved"
 >
   <!-- The three doors (gear, time, funds) are the page's way in, so they sit
-       in the hero under the lede and end on the photo's bottom edge. Rows
-       with an ink rule and an ink chip; the funds chip is orange because it
-       leads to giving. On phones they follow the photo. -->
+       in the hero under the lede and end on the photo's bottom edge. Rows on
+       an ink rule; each has one affordance, WeeCycle's own text link (N2).
+       On phones they follow the photo. -->
   <PageHero
     title="Get Involved"
     lede="One thing remains true throughout generations and cultures, it takes a village to raise children. WeeCycle is and will continue to be a part of that village for many families across Colorado."
@@ -49,9 +49,8 @@ const doors = [
       {
         doors.map((d) => (
           <li>
-            <a class:list={['door', { 'door-money': d.money }]} href={d.href}>
+            <a class:list={['door', 'press', { 'door-money': d.money }]} href={d.href}>
               <span class="door-title">{d.title}</span>
-              <span class="chip"><Arrow /></span>
               <span class="door-body">
                 {d.body} <span class="door-cta">{d.cta}</span>
               </span>
@@ -62,9 +61,9 @@ const doors = [
     </ul>
   </PageHero>
 
-  <section class="section" aria-labelledby="more-title">
+  <section class="band-kraft" aria-labelledby="more-title">
     <div class="wrap grid">
-      <h2 id="more-title" class="t-h2 sec-title">More ways to get involved</h2>
+      <h2 id="more-title" class="t-h2 sec-title sticky-title">More ways to get involved</h2>
       <ul class="rows sec-body">
         <li id="events">
           <h3 class="sub">Upcoming Events</h3>
@@ -108,53 +107,25 @@ const doors = [
     display: grid;
     gap: 0;
   }
+  /* Door rows on an ink rule, one affordance each (the text link). Kraft
+     fill on hover (M7). */
   .door {
-    --door: var(--ink);
-    --chip-fg: var(--paper);
-    --chip-hover: var(--plum);
     display: grid;
-    grid-template-columns: 1fr 44px;
-    column-gap: 16px;
     row-gap: 8px;
     align-content: start;
-    padding: 14px 0 20px;
+    padding: 14px 14px 20px;
     border-top: 3px solid var(--ink);
     color: var(--ink);
     text-decoration: none;
   }
-  .door-money {
-    --door: var(--orange);
-    --chip-fg: var(--ink);
-    --chip-hover: var(--orange-hover);
-  }
   .door-title {
-    grid-column: 1;
     font-family: var(--font-display);
     font-size: var(--h3);
     font-weight: 600;
     line-height: 1.18;
     letter-spacing: -0.01em;
   }
-  .chip {
-    grid-column: 2;
-    grid-row: 1;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: var(--radius);
-    background: var(--door);
-    color: var(--chip-fg);
-    transition: background-color 0.2s var(--ease);
-  }
-  .chip :global(.arw) {
-    width: 20px;
-    height: 20px;
-  }
-  /* Small (15px) so all three rows fit the first screen at 1440x900, as
-     the review's M2 row budget assumes. */
   .door-body {
-    grid-column: 1 / -1;
     font-size: var(--small);
     line-height: 1.45;
     color: var(--plum);
@@ -169,12 +140,16 @@ const doors = [
   }
   .door:hover,
   .door:focus-visible {
+    background-color: var(--kraft);
     border-top-width: 6px;
     margin-top: -3px;
   }
-  .door:hover .chip,
-  .door:focus-visible .chip {
-    background: var(--chip-hover);
+  @media (prefers-reduced-motion: no-preference) {
+    .door {
+      transition:
+        background-color var(--t-hover) var(--ease),
+        transform var(--t-hover) var(--ease);
+    }
   }
   .sub {
     font-size: var(--h3);

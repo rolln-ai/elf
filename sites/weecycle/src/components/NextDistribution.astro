@@ -1,0 +1,176 @@
+---
+// The next distribution, from the CMS `distributions` collection
+// (art-direction-modernization §8.1). The next three events are rendered;
+// site.ts hides any that have ended, and CSS shows only the first one still
+// listed, so a stale build still shows the right event (or the empty
+// state) without new logic. Rebuilds refresh the three.
+import { getCollection } from 'astro:content';
+import Arrow from './Arrow.astro';
+
+const tz = 'America/Denver';
+const buildTime = Date.now();
+const events = (await getCollection('distributions'))
+  .filter((e) => e.data.end.getTime() > buildTime - 24 * 3600 * 1000)
+  .sort((a, b) => a.data.start.getTime() - b.data.start.getTime())
+  .slice(0, 3);
+const month = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: tz });
+const day = new Intl.DateTimeFormat('en-US', { day: 'numeric', timeZone: tz });
+const wk = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: tz });
+const weekday = new Intl.DateTimeFormat('en-US', { weekday: 'long', timeZone: tz });
+const time = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: tz });
+const calendar = '/get-help/distribution-calendar/';
+---
+
+<div class="next">
+  <ul class="next-list" data-event-list>
+    {
+      events.map((e) => {
+        const d = e.data;
+        const reserve = d.reservationRequired && d.registrationUrl;
+        return (
+          <li class="nd" data-ends={d.end.toISOString()}>
+            <p class="nd-date" aria-hidden="true">
+              <span class="nd-mon">{month.format(d.start)}</span>
+              <span class="nd-day t-figure">{day.format(d.start)}</span>
+              <span class="nd-wk">{wk.format(d.start)}</span>
+            </p>
+            <div class="nd-main">
+              <p class="nd-line1">
+                <strong>Next distribution</strong>
+                <span class="nd-meta">
+                  {' · '}
+                  <time datetime={d.start.toISOString()}>
+                    <span class="sr-only">
+                      {weekday.format(d.start)}, {month.format(d.start)} {day.format(d.start)},{' '}
+                    </span>
+                    {time.format(d.start)} to {time.format(d.end)}
+                  </time>
+                  {' · '}
+                  {d.format}
+                </span>
+              </p>
+              <p class="nd-line2">
+                <span class="nd-place">
+                  {d.canceled && 'Canceled: '}
+                  {d.city} · {d.venue}
+                </span>
+                {reserve ? (
+                  <a class="link link-help" href={d.registrationUrl} rel="noopener">
+                    Reserve a time<span class="sr-only"> for {d.city}, {month.format(d.start)} {day.format(d.start)}</span>
+                    <Arrow />
+                  </a>
+                ) : (
+                  <a class="link link-help" href={calendar}>
+                    Distribution Calendar <Arrow />
+                  </a>
+                )}
+              </p>
+            </div>
+          </li>
+        );
+      })
+    }
+  </ul>
+  <p class="nd-empty" data-empty hidden={events.length > 0}>
+    <span class="nd-empty-title">Upcoming Distribution Events</span>
+    <a class="link link-help" href={calendar}>Distribution Calendar <Arrow /></a>
+  </p>
+</div>
+
+<style>
+  .next {
+    border-top: 1px solid var(--hairline);
+  }
+  .next-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nd[hidden],
+  /* only the first event still listed shows */
+  .nd:not([hidden]) ~ .nd {
+    display: none;
+  }
+  .nd {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    column-gap: 20px;
+    align-items: center;
+    min-height: 72px;
+    padding-top: 8px;
+  }
+  .nd-date {
+    margin: 0;
+    display: grid;
+    justify-items: center;
+    align-self: stretch;
+    align-content: center;
+    padding-right: 16px;
+    border-right: 1px solid var(--ink);
+    line-height: 1;
+  }
+  .nd-mon,
+  .nd-wk {
+    font-size: var(--label);
+    font-weight: 600;
+    line-height: 1;
+  }
+  .nd-wk {
+    color: var(--plum);
+  }
+  .nd-day {
+    font-size: 64px;
+    line-height: 0.72;
+    padding-block: 2px;
+    letter-spacing: -0.02em;
+    min-width: 2ch;
+    text-align: center;
+  }
+  .nd-main p {
+    margin: 0;
+  }
+  .nd-line1 {
+    font-size: var(--label);
+    line-height: 1.4;
+  }
+  .nd-line1 strong {
+    font-weight: 600;
+  }
+  .nd-meta {
+    font-size: var(--small);
+    color: var(--plum);
+  }
+  .nd-line2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 24px;
+    margin-top: 6px !important;
+  }
+  .nd-place {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+  }
+  .nd-empty {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    min-height: 72px;
+    margin: 0;
+    padding-top: 12px;
+  }
+  .nd-empty[hidden] {
+    display: none;
+  }
+  .nd-empty-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+  }
+</style>

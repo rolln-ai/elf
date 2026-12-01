@@ -21,6 +21,7 @@ const events = (await getCollection('distributions'))
 const month = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: tz });
 const day = new Intl.DateTimeFormat('en-US', { day: 'numeric', timeZone: tz });
 const weekday = new Intl.DateTimeFormat('en-US', { weekday: 'long', timeZone: tz });
+const wk = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: tz });
 const time = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: tz });
 const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}`;
 ---
@@ -34,7 +35,9 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
         return (
           <li class="tt-row" data-ends={d.end.toISOString()}>
             <p class="tt-date" aria-hidden="true">
-              {month.format(d.start)} {day.format(d.start)}
+              <span class="tt-mon">{month.format(d.start)}</span>
+              <span class="tt-day t-date">{day.format(d.start)}</span>
+              <span class="tt-wk">{wk.format(d.start)}</span>
             </p>
             <div class="tt-main">
               <h3 class="tt-place">
@@ -78,25 +81,57 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
     padding: 0;
     border-top: 1px solid var(--hairline);
   }
+  /* Rows reserve 16px inline padding at rest so the kraft hover fill
+     (M7) never moves the text. */
   .tt-row {
     display: grid;
-    grid-template-columns: minmax(6ch, 1.6fr) 6fr;
+    grid-template-columns: 120px minmax(0, 1fr);
     gap: var(--gap);
-    padding-block: 22px;
+    padding: 22px 16px;
     border-bottom: 1px solid var(--hairline);
+  }
+  .tt-row:hover,
+  .tt-row:focus-within {
+    background-color: var(--kraft);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tt-row {
+      transition: background-color var(--t-hover) var(--ease);
+    }
+    .tt-day {
+      transition: font-stretch var(--t-hover) var(--ease);
+    }
+    /* M6: the day number widens inside its fixed cell */
+    .tt-row:hover .tt-day,
+    .tt-row:focus-within .tt-day {
+      font-stretch: 100%;
+    }
   }
   .tt-row[hidden] {
     display: none;
   }
-  /* Dates scan down one left edge: --h2, Bricolage 500, tabular. */
+  /* Tear-off date: month, day in the narrow figures cut, weekday. */
   .tt-date {
     margin: 0;
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: var(--h2);
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums;
+    width: 120px;
+    display: grid;
+    justify-items: start;
+    align-content: start;
+    gap: 4px;
+  }
+  .tt-mon,
+  .tt-wk {
+    font-size: var(--label);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .tt-wk {
+    color: var(--plum);
+  }
+  .tt-day {
+    display: block;
+    width: 120px;
+    overflow: visible;
     white-space: nowrap;
   }
   .tt-place {
@@ -142,11 +177,22 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
     color: var(--ink);
     text-underline-offset: 3px;
   }
+  /* Phones: the date sits above the row as one line. */
   @media (max-width: 560px) {
     .tt-row {
       grid-template-columns: 1fr;
-      gap: 8px;
-      padding-block: 18px;
+      gap: 6px;
+      padding: 14px 12px;
+    }
+    .tt-date {
+      width: auto;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .tt-day {
+      width: auto;
+      font-size: 56px;
     }
   }
 </style>

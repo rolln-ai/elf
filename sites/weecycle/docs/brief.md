@@ -16,7 +16,10 @@ Elf Day, day one (Tuesday Dec 1, 2026, Giving Tuesday). Build thread: `Elf Day: 
 - Auth is GitHub OAuth through the site's own `/api/auth` and `/api/callback` functions. Editors are GitHub collaborators on WeeCycle's repo, so WeeCycle controls who can publish.
 - Fonts are self-hosted, open source (SIL OFL) and subset with fonttools: Bricolage Grotesque (63.5 KB) and Atkinson Hyperlegible Next (18.7 KB). The CSP stays `font-src 'self'`. Images run through Astro's pipeline to AVIF/WebP at responsive sizes.
 
-## Design rationale (current: art-direction.md as amended by art-direction-type-balance.md)
+## Design rationale (current: art-direction.md as amended by art-direction-type-balance.md and art-direction-modernization.md)
+
+**Dec 1 modernization pass.** [art-direction-modernization.md](art-direction-modernization.md) wins wherever it disagrees with what follows: photos bleed to the screen edge, a kraft band per page and one ink band on home, a digits-only narrow Bricolage cut for dates and figures, the next distribution in the hero, a 160px impact count-up, a scroll-drifting wall of all 77 partners, a journey step rail, and scroll-linked motion with view transitions. Results: [art-direction-modernization-build-notes.md](art-direction-modernization-build-notes.md).
+
 
 On Nov 30, 2026 an art-direction pass ([art-direction.md](art-direction.md), "Handed On") replaced the first design system, which leaned on hand-me-down ornament. On Dec 1, after Haydn's review ("does not look good... more balanced, and more modern fonts"), a second pass ([art-direction-type-balance.md](art-direction-type-balance.md)) kept the ideas and fixed the scale and weight. The current site follows both, with the Dec 1 document winning where they disagree. Build notes: [art-direction-type-balance-build-notes.md](art-direction-type-balance-build-notes.md).
 

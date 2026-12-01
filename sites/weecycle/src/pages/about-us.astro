@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import PhotoBand from '../components/PhotoBand.astro';
 import Arrow from '../components/Arrow.astro';
 import { impact, team, fmt } from '../lib/data';
 import { getTeamPhoto } from '../lib/images';
@@ -36,7 +37,7 @@ const years = [...impact.years].sort((a, b) => Number(b.year) - Number(a.year));
 
   <section class="section" id="mission" aria-labelledby="mission-title">
     <div class="wrap grid">
-      <h2 id="mission-title" class="t-h2 head">Our Mission</h2>
+      <h2 id="mission-title" class="t-h2 head sticky-title">Our Mission</h2>
       <div class="body">
         <p class="t-lede">WeeCycle’s mission is twofold, to support families with infants and toddlers struggling to provide for their children, and to contribute to a healthier, more sustainable planet for future generations.</p>
         <p>WeeCycle walks alongside families, caregivers, and caseworkers to restore dignity for those struggling to provide for their families by connecting them to essential supplies such as formula, a safe place for their baby to sleep, a stroller so they can access public transportation and so much more.</p>
@@ -46,7 +47,9 @@ const years = [...impact.years].sort((a, b) => Number(b.year) - Number(a.year));
     </div>
   </section>
 
-  <section class="section" id="impact" aria-labelledby="impact-h2">
+  <PhotoBand photo="market-families" alt="Families and WeeCycle volunteers at a market table" position="50% 45%" />
+
+  <section class="band-kraft" id="impact" aria-labelledby="impact-h2">
     <div class="wrap">
       <h2 id="impact-h2" class="t-h2">Our Impact</h2>
       <div class="table-wrap" tabindex="0" role="region" aria-labelledby="years-caption">
@@ -90,7 +93,7 @@ const years = [...impact.years].sort((a, b) => Number(b.year) - Number(a.year));
 
   <section class="section" id="history" aria-labelledby="history-title">
     <div class="wrap grid">
-      <div class="head">
+      <div class="head sticky-title">
         <h2 id="history-title" class="t-h2">Our History</h2>
         <p class="t-figure since" aria-hidden="true">2007</p>
       </div>
@@ -111,7 +114,11 @@ const years = [...impact.years].sort((a, b) => Number(b.year) - Number(a.year));
             const img = getTeamPhoto(s.photo);
             return (
               <li>
-                {img && <Image src={img} alt="" width={300} height={300} class="t-photo" loading="lazy" />}
+                {img && (
+                  <span class="reveal t-frame">
+                    <Image src={img} alt="" width={300} height={300} class="t-photo" loading="lazy" />
+                  </span>
+                )}
                 <h3>{s.name}</h3>
                 <p>{s.role}</p>
               </li>
@@ -155,6 +162,17 @@ const years = [...impact.years].sort((a, b) => Number(b.year) - Number(a.year));
     overflow-x: auto;
     margin-top: clamp(28px, 4vw, 48px);
   }
+  /* S7: on phones the table fades at its right edge, so it reads as
+     scrollable; 24px of end padding keeps the last column clear of the
+     fade once scrolled to the end. */
+  @media (max-width: 899px) {
+    .table-wrap {
+      mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+    }
+    .years {
+      margin-right: 24px;
+    }
+  }
   .years {
     width: 100%;
     border-collapse: collapse;
@@ -178,11 +196,13 @@ const years = [...impact.years].sort((a, b) => Number(b.year) - Number(a.year));
     padding-left: 0;
   }
   /* Numbers in Atkinson Next 400 tabular at 18px, right-aligned. */
+  /* Table numbers in the figures cut (unslashed zero), 400, 18px. */
   .years td,
   .yr {
-    font-family: var(--font-body);
+    font-family: var(--font-figures);
     font-weight: 400;
     font-size: 1.125rem;
+    font-variant-numeric: tabular-nums lining-nums;
   }
   .yr {
     font-weight: 600;
@@ -227,11 +247,33 @@ const years = [...impact.years].sort((a, b) => Number(b.year) - Number(a.year));
       gap: 24px 16px;
     }
   }
+  .t-frame {
+    display: block;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  /* Team photos arrive left to right across each row. */
+  @supports (animation-timeline: view()) {
+    @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+      .team li:nth-child(4n + 2) .reveal,
+      .team li:nth-child(4n + 2) .reveal :global(img) {
+        animation-range: entry 9% cover 34%;
+      }
+      .team li:nth-child(4n + 3) .reveal,
+      .team li:nth-child(4n + 3) .reveal :global(img) {
+        animation-range: entry 13% cover 38%;
+      }
+      .team li:nth-child(4n + 4) .reveal,
+      .team li:nth-child(4n + 4) .reveal :global(img) {
+        animation-range: entry 17% cover 42%;
+      }
+    }
+  }
   .team :global(.t-photo) {
     width: 100%;
     height: auto;
     aspect-ratio: 1;
-    margin-bottom: 10px;
+    margin-bottom: 0;
   }
   .team h3 {
     font-size: 1.375rem;

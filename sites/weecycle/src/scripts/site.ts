@@ -1,31 +1,90 @@
 // Small progressive enhancements. Every page works without this file.
-// Mobile menu
+// Each function is guarded and does nothing if its markup is missing.
+// Motion respects prefers-reduced-motion (art-direction-modernization §7).
+const root = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const header = document.querySelector<HTMLElement>('.site-header');
+
+// ---------- phone menu sheet (M12) ----------
 const menuBtn = document.querySelector<HTMLButtonElement>('.menu-btn');
 const nav = document.getElementById('site-nav');
-if (menuBtn && nav) {
-  menuBtn.addEventListener('click', () => {
-    const open = menuBtn.getAttribute('aria-expanded') !== 'true';
-    menuBtn.setAttribute('aria-expanded', String(open));
-    nav.classList.toggle('open', open);
+const isOpen = () => menuBtn?.getAttribute('aria-expanded') === 'true';
+function setMenu(open: boolean, returnFocus = false) {
+  if (!menuBtn || !nav) return;
+  if (open) {
+    root.classList.remove('header-hidden');
+    const bottom = header ? Math.max(0, header.getBoundingClientRect().bottom) : 72;
+    nav.style.setProperty('--sheet-top', `${bottom}px`);
+  }
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.textContent = open ? 'Close' : 'Menu';
+  nav.classList.toggle('open', open);
+  root.classList.toggle('menu-open', open);
+  root.style.overflow = open ? 'hidden' : '';
+  document.querySelectorAll<HTMLElement>('main, .site-footer, .action-bar').forEach((el) => {
+    el.inert = open;
   });
+  if (open) nav.querySelector<HTMLElement>('a')?.focus();
+  else if (returnFocus) menuBtn.focus();
+}
+if (menuBtn && nav) {
+  menuBtn.addEventListener('click', () => setMenu(!isOpen()));
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && nav.classList.contains('open')) {
-      menuBtn.setAttribute('aria-expanded', 'false');
-      nav.classList.remove('open');
-      menuBtn.focus();
-    }
+    if (e.key === 'Escape' && isOpen()) setMenu(false, true);
+  });
+  matchMedia('(min-width: 921px)').addEventListener('change', (e) => {
+    if (e.matches && isOpen()) setMenu(false);
   });
 }
 
-// Header border once the page scrolls
-const onScroll = () => document.documentElement.classList.toggle('scrolled', window.scrollY > 8);
-onScroll();
-window.addEventListener('scroll', onScroll, { passive: true });
+// ---------- header: scrolled state and auto-hide (M11) ----------
+let lastY = scrollY;
+let ticking = false;
+function onScroll() {
+  ticking = false;
+  const y = scrollY;
+  root.classList.toggle('scrolled', y > 8);
+  const dy = y - lastY;
+  if (Math.abs(dy) > 6) {
+    const hide = dy > 0 && y > 480 && !reduce.matches && !isOpen() && !header?.contains(document.activeElement);
+    root.classList.toggle('header-hidden', hide);
+    lastY = y;
+  }
+}
+root.classList.toggle('scrolled', scrollY > 8);
+addEventListener(
+  'scroll',
+  () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(onScroll);
+    }
+  },
+  { passive: true },
+);
+header?.addEventListener('focusin', () => root.classList.remove('header-hidden'));
+reduce.addEventListener('change', () => reduce.matches && root.classList.remove('header-hidden'));
 
-// Mobile action bar: hidden while the footer is on screen so it never covers
-// links, and on home hidden until the two doors (same two destinations) have
-// scrolled away, so the first screen is not four colour blocks.
-const root = document.documentElement;
+// ---------- header over the home ink band ----------
+const inkBands = document.querySelectorAll('.band-ink');
+if (inkBands.length && 'IntersectionObserver' in window) {
+  let io: IntersectionObserver | undefined;
+  const watch = () => {
+    io?.disconnect();
+    // A thin strip at the header's bottom edge.
+    io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => root.classList.toggle('header-on-ink', e.isIntersecting)),
+      { rootMargin: `0px 0px -${Math.max(0, innerHeight - 80)}px 0px` },
+    );
+    inkBands.forEach((b) => io!.observe(b));
+  };
+  watch();
+  addEventListener('resize', watch);
+}
+
+// ---------- mobile action bar ----------
+// Hidden while the footer is on screen, and on home until the doors have
+// scrolled away.
 const footer = document.querySelector('.site-footer');
 const barAfter = document.querySelector('[data-bar-after]');
 if ('IntersectionObserver' in window) {
@@ -43,8 +102,7 @@ if ('IntersectionObserver' in window) {
   root.classList.add('ab-after');
 }
 
-// Hide distribution events that have already ended (the site is static,
-// so this keeps lists honest between rebuilds).
+// ---------- events: hide ended ones, cap lists, show empty states ----------
 const now = Date.now();
 document.querySelectorAll<HTMLElement>('[data-ends]').forEach((el) => {
   const ends = Date.parse(el.dataset.ends || '');
@@ -64,7 +122,113 @@ document.querySelectorAll<HTMLElement>('[data-event-list]').forEach((list) => {
   }
 });
 
-// Pause looping hero motion when the tab is hidden
-document.addEventListener('visibilitychange', () => {
-  document.documentElement.classList.toggle('paused', document.hidden);
-});
+// ---------- impact count-up (M10), once, from real figures ----------
+function countUp() {
+  const figs = [...document.querySelectorAll<HTMLElement>('[data-count]')];
+  if (!figs.length || reduce.matches || !('IntersectionObserver' in window)) return;
+  const fmt = new Intl.NumberFormat('en-US');
+  const items = figs
+    .map((el) => ({ el, span: el.querySelector<HTMLElement>('.count'), to: Number(el.dataset.count) }))
+    .filter((f) => f.span && Number.isFinite(f.to));
+  const visibleNow = (el: Element) => {
+    const r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.top < innerHeight;
+  };
+  const pending = items.filter((f) => !visibleNow(f.el));
+  if (!pending.length) return;
+  const finish = () => pending.forEach((f) => (f.span!.textContent = fmt.format(f.to)));
+  pending.forEach((f) => {
+    const final = fmt.format(f.to);
+    f.span!.style.display = 'inline-block';
+    f.span!.style.minWidth = `${final.length}ch`;
+    f.span!.textContent = '0';
+  });
+  document.addEventListener('visibilitychange', () => document.hidden && finish());
+  let started = 0;
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        const f = pending.find((p) => p.el === e.target)!;
+        const delay = 120 * started++;
+        const t0 = performance.now() + delay;
+        const step = (t: number) => {
+          const k = Math.min(1, Math.max(0, (t - t0) / 1400));
+          const eased = 1 - Math.pow(1 - k, 3);
+          f.span!.textContent = k >= 1 ? fmt.format(f.to) : fmt.format(Math.round(f.to * eased));
+          if (k < 1 && !document.hidden) requestAnimationFrame(step);
+          else f.span!.textContent = fmt.format(f.to);
+        };
+        requestAnimationFrame(step);
+      });
+    },
+    { threshold: 0.4 },
+  );
+  pending.forEach((f) => io.observe(f.el));
+}
+countUp();
+
+// ---------- journey step rail (M4) ----------
+function journeyRail() {
+  const rail = document.querySelector<HTMLElement>('.rail');
+  // Each chapter's text block carries the anchor id (the chapter li is
+  // display: contents in the desktop stage layout, so it has no box).
+  const steps = [...document.querySelectorAll<HTMLElement>('.journey .text[id]')];
+  if (!rail || !steps.length || !('IntersectionObserver' in window)) return;
+  const links = new Map(steps.map((s) => [s, rail.querySelector<HTMLAnchorElement>(`a[href="#${s.id}"]`)]));
+  const list = rail.querySelector<HTMLElement>('ol');
+  const setActive = (step: HTMLElement) => {
+    links.forEach((a, s) => {
+      if (!a) return;
+      if (s === step) a.setAttribute('aria-current', 'step');
+      else a.removeAttribute('aria-current');
+    });
+    const a = links.get(step);
+    // Keep the active item in view in the phone bar without moving the page.
+    if (a && list && list.scrollWidth > list.clientWidth) {
+      const left = a.offsetLeft - (list.clientWidth - a.offsetWidth) / 2;
+      list.scrollTo({ left, behavior: reduce.matches ? 'auto' : 'smooth' });
+    }
+  };
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target as HTMLElement)),
+    { rootMargin: '-45% 0px -45% 0px' },
+  );
+  steps.forEach((s) => io.observe(s));
+}
+journeyRail();
+
+// ---------- partner wall: how far each row drifts (M5) ----------
+function partnerWall() {
+  const rows = [...document.querySelectorAll<HTMLElement>('.wall-row')];
+  if (!rows.length) return;
+  // Without drift (reduced motion, or no scroll-driven animation), each row
+  // is a focusable scroll region the visitor moves through themselves.
+  const frames = document.querySelectorAll<HTMLElement>('[data-wall-frame]');
+  const setStatic = () => {
+    const still = reduce.matches || !CSS.supports('animation-timeline: view()');
+    frames.forEach((f) => {
+      if (still) {
+        f.setAttribute('role', 'region');
+        f.setAttribute('aria-label', f.dataset.wallFrame || 'Partner organizations');
+        f.tabIndex = 0;
+      } else {
+        f.removeAttribute('role');
+        f.removeAttribute('aria-label');
+        f.removeAttribute('tabindex');
+      }
+    });
+  };
+  setStatic();
+  reduce.addEventListener('change', setStatic);
+  const measure = () =>
+    rows.forEach((r) => {
+      const frame = r.parentElement!;
+      r.style.setProperty('--overflow', `${Math.max(0, r.scrollWidth - frame.clientWidth)}px`);
+    });
+  measure();
+  addEventListener('resize', measure);
+  document.fonts?.ready.then(measure);
+}
+partnerWall();

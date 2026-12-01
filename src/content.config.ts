@@ -13,15 +13,6 @@ const httpsUrl = () => z.url({ protocol: /^https$/, hostname: z.regexes.domain }
 /** Display text from a day file: no angle brackets, so nothing can look like markup. */
 const plain = () => z.string().trim().min(1).regex(/^[^<>]*$/, 'must not contain < or >');
 
-/** Screenshot paths must stay inside this day's folder: "./<slug>/file.png". */
-const shot = (image: any) =>
-  z.object({
-    src: image(),
-    alt: plain().min(8),
-    /** Where the screenshot came from and when, e.g. "weecycle.org, Nov 30 2026". */
-    caption: plain().optional(),
-  });
-
 const usage = z.object({
   totalTokens: z.number().int().nonnegative(),
   input: z.number().int().nonnegative().default(0),
@@ -39,7 +30,7 @@ const usage = z.object({
 
 const days = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/days' }),
-  schema: ({ image }) =>
+  schema: () =>
     z.object({
       day: z.number().int().min(1).max(31),
       slug: z.string().regex(/^[a-z0-9-]+$/),
@@ -63,8 +54,12 @@ const days = defineCollection({
       stack: z.array(plain()).default([]),
       /** What the rebuild fixed, from the rebuild's README or HANDOFF. */
       changes: z.array(plain()).default([]),
-      before: shot(image).optional(),
-      after: shot(image).optional(),
+      /**
+       * Screenshots come from scripts/capture.mjs (src/content/days/<slug>/captures/).
+       * These optional lines describe each phase's first screen for alt text;
+       * without them the hub writes a plain description from the capture data.
+       */
+      alts: z.object({ before: plain().min(8).optional(), after: plain().min(8).optional() }).default({}),
       /** Path (repo-relative) or https URL of the build's usage.json. */
       usageSource: z
         .string()

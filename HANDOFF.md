@@ -39,11 +39,17 @@ pnpm preview         # serve dist/
 
 Full guide: [docs/adding-a-day.md](docs/adding-a-day.md). Short version:
 
-1. Create or edit `src/content/days/NN-slug.json`. Copy `01-weecycle.json` to start.
-2. Put the before and after screenshots in `src/content/days/<slug>/`, using the same viewport for both.
+1. **Day one, first thing:** `pnpm capture <slug> before <live-url>`, then commit the captures. The live site can change at any time.
+2. Create or edit `src/content/days/NN-slug.json`. Copy `01-weecycle.json` to start.
 3. Set `status`: `building` while the rebuild is in progress (the parcel glows and rattles, and the day page shows the "before"), then `published` after both of that site's red teams are closed (lid off, demo, repo, slider, receipt).
-4. Run `pnpm days:sync <slug>`. It copies counts and pricing from the build's `usage.json` into the day file. `usageSource` must be `sites/<slug>/usage.json` or a `https://raw.githubusercontent.com/rolln-ai/…/usage.json` URL.
+4. When the rebuild's preview is final (both reviews closed): `pnpm capture <slug> after <preview-url>`, then run `pnpm days:sync <slug>`. It copies counts and pricing from the build's `usage.json` into the day file. `usageSource` must be `sites/<slug>/usage.json` or a `https://raw.githubusercontent.com/rolln-ai/…/usage.json` URL.
 5. Run `pnpm build`, then deploy (below), then run `pnpm check:links https://elf-day-hub.vercel.app`.
+
+### Before and after captures
+
+`scripts/capture.mjs` (`pnpm capture <slug> <before|after> <https-url>`) uses headless Chrome through Playwright. It saves desktop 1440×900 and phone 390×844 captures, each as the first screen (2×) and the full page (1×), as WebP files named `<phase>-<device>-<frame>.webp` in `src/content/days/<slug>/captures/`, with a `captures.json` manifest. The hub serves them as AVIF/WebP. They drive the day page slider and whole-page view, the published parcel's peek, and the share card (split before/after once published). The full rules are in "Before-and-after captures" in [BUILD_STANDARD.md](BUILD_STANDARD.md). It uses the local Google Chrome; set `PLAYWRIGHT_CHROMIUM=1` to use Playwright's bundled browser instead (`pnpm exec playwright install chromium`).
+
+WeeCycle's before set was captured from https://weecycle.org/ on Nov 30, 2026 (about 7:45 pm Denver) and lives in `src/content/days/weecycle/captures/`. Its after set waits until the redesign at https://elf-weecycle.vercel.app/ is final.
 
 The newest open day automatically becomes the parcel on the hero's windowsill. Use only facts from the nonprofit's site, the rebuild's repo, and `usage.json`. The schema rejects non-https links and any `<` or `>` in display text.
 

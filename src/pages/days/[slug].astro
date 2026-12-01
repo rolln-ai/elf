@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import BeforeAfter from '../../components/BeforeAfter.astro';
+import Comparison from '../../components/Comparison.astro';
+import { getCaptures, hasPhase } from '../../lib/captures';
 import Odometer from '../../components/Odometer.astro';
 import { getOpenDays, longDateFor, dayHref, dayOgPath, fmtInt, fmtUsd, fmtCompact, wrapFor, DAYS_IN_MONTH, type DayEntry } from '../../lib/days';
 
@@ -61,6 +62,8 @@ if (published && d.repoUrl) {
 const u = d.usage;
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 const nextDay = d.day < DAYS_IN_MONTH ? d.day + 1 : undefined;
+const captures = getCaptures(d.slug);
+const showAfter = published && hasPhase(captures.after);
 ---
 
 <Base
@@ -125,10 +128,10 @@ const nextDay = d.day < DAYS_IN_MONTH ? d.day + 1 : undefined;
       </div>
     </header>
 
-    {d.before && (
+    {captures.before && (
       <section class="wrap block" aria-labelledby="ba-title">
-        <h2 id="ba-title">{published ? 'Before and after' : 'Before'}</h2>
-        <BeforeAfter before={d.before} after={published ? d.after : undefined} name={d.org.name} />
+        <h2 id="ba-title">{showAfter ? 'Before and after' : 'Before'}</h2>
+        <Comparison name={d.org.name} captures={captures} showAfter={showAfter} alts={d.alts} />
       </section>
     )}
 

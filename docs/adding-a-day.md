@@ -28,23 +28,34 @@ Days with no file are `upcoming` automatically.
   "repoUrl": "https://github.com/rolln-ai/…",
   "stack": ["Astro", "Decap CMS"],
   "changes": ["…"],                  // from the rebuild's README/HANDOFF, one line each
-  "before": { "src": "./weecycle/before.png", "alt": "…", "caption": "weecycle.org homepage, captured Nov 30, 2026" },
-  "after":  { "src": "./weecycle/after.png",  "alt": "…", "caption": "Rebuild preview, captured Dec 1, 2026" },
+  "alts": {                          // optional: describe each desktop first screen for alt text
+    "before": "The weecycle.org homepage before the rebuild: …",
+    "after": "The rebuilt WeeCycle homepage: …"
+  },
   "usageSource": "sites/weecycle/usage.json",          // or an https URL to a raw usage.json
   "publishedAt": "2026-12-01T18:00:00-07:00"
 }
 ```
 
-Screenshots go in `src/content/days/<slug>/`. Use the same viewport for before and after (1440×900 at 2x works well) so the slider lines up. Astro converts them to WebP at several sizes; commit the PNG.
+## Screenshots come from the capture script
+
+Screenshots don't go in the day file. Capture them with the script, which writes eight WebP files and a manifest to `src/content/days/<slug>/captures/` (the full spec is in "Before-and-after captures" in `BUILD_STANDARD.md`):
+
+```sh
+pnpm capture <slug> before https://<org-live-site>/       # day one, before the live site can drift
+pnpm capture <slug> after  https://<final-noindex-preview>/   # only after both reviews close
+```
+
+Files are named `<phase>-<device>-<frame>.webp`, for example `before-mobile-full.webp`. The hub finds them by name (`src/lib/captures.ts`). Until the after set exists and the day is `published`, the day page shows the before with a "still on the workbench" tag.
 
 ## Steps for a build thread
 
-1. While the build is in progress, set `"status": "building"` (WeeCycle already has this).
-2. When the rebuild has passed both red teams and has a `usage.json`, fill in `demoUrl`, `repoUrl`, `stack`, `changes`, the `after` screenshot, and `publishedAt`, and set `"status": "published"`.
+1. On day one, run `pnpm capture <slug> before <live-url>` and commit the captures right away. Then create the day file with `"status": "building"`.
+2. When the rebuild has passed both red teams and has a `usage.json`, run `pnpm capture <slug> after <final-preview-url>`, fill in `demoUrl`, `repoUrl`, `stack`, `changes`, `alts.after`, and `publishedAt`, and set `"status": "published"`.
 3. Run `pnpm days:sync <slug>`. It reads `usageSource` and writes a `usage` block into the day file. The hub never reads `usage.json` at build time; it reads this committed copy.
-4. Run `pnpm build` (it also runs the CSP/JSON-LD guard) and check `/days/<slug>/` and its `/og/days/<slug>-<hash>.png` card in `dist/`.
-5. Commit the day file and screenshots, deploy the hub (see `HANDOFF.md`), and run `pnpm check:links https://elf-day-hub.vercel.app`.
+4. Run `pnpm build` (it also runs the CSP/JSON-LD guard) and check `/days/<slug>/` (slider on desktop and phone, the whole-page view) and its `/og/days/<slug>-<hash>.png` card in `dist/`.
+5. Commit the day file and captures, deploy the hub (see `HANDOFF.md`), and run `pnpm check:links https://elf-day-hub.vercel.app`.
 
 ## WeeCycle (day one)
 
-`src/content/days/01-weecycle.json` already exists with `status: "building"`, the org name and URL, its homepage headline as `about`, and a "before" screenshot of weecycle.org taken Nov 30, 2026. Its `usageSource` points at `sites/weecycle/usage.json`, which is where the WeeCycle thread will write it. If WeeCycle moves to its own repo, change `usageSource` to that file's raw GitHub URL.
+`src/content/days/01-weecycle.json` already exists with `status: "building"`, the org name and URL, its homepage headline as `about`, and an `alts.before` description. Its before set (four WebP captures) was captured from weecycle.org on Nov 30, 2026, about 7:45 pm Denver time, and lives in `src/content/days/weecycle/captures/`. The after set waits for the final preview. Its `usageSource` points at `sites/weecycle/usage.json`, which is where the WeeCycle thread will write it. If WeeCycle moves to its own repo, change `usageSource` to that file's raw GitHub URL.

@@ -1,9 +1,10 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import sharp from 'sharp';
-import { readdir, readFile } from 'node:fs/promises';
-import { isAbsolute, join, relative } from 'node:path';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { getOpenDays, getTotals, fmtCompact, fmtUsd, longDateFor, homeOgPath, dayOgPath, DAYS_IN_MONTH, type DayEntry } from '../../lib/days';
 import { render, h, shelfSvg, wallSvg, windowSvg, C } from '../../lib/og';
+import { capturePath, getCaptures, hasPhase } from '../../lib/captures';
 
 export const getStaticPaths = (async () => {
   const days = await getOpenDays();
@@ -16,23 +17,25 @@ export const getStaticPaths = (async () => {
 
 type Props = { kind: 'home' } | { kind: 'day'; d: DayEntry };
 
-const DAYS_DIR = join(process.cwd(), 'src/content/days');
+const W = 500;
+const H = 313; // 1440×900 first screen at 500 px wide
 
-/** Resolve a day's screenshot from its JSON source (content-layer images don't expose a file path). */
-async function shotDataUri(slug: string, which: 'before' | 'after') {
-  const files = (await readdir(DAYS_DIR)).filter((f) => f.endsWith('.json'));
-  let rel: string | undefined;
-  for (const f of files) {
-    const raw = JSON.parse(await readFile(join(DAYS_DIR, f), 'utf8'));
-    if (raw.slug === slug) rel = raw[which]?.src;
+/**
+ * The card's screenshot, from the day's captures: the desktop first screen.
+ * With an after set (published days) it is split down the middle like the
+ * slider at 50%: before on the left, after on the right, a candle seam between.
+ */
+async function shotDataUri(slug: string, split: boolean) {
+  const file = (phase: 'before' | 'after') => join(process.cwd(), capturePath(slug, phase, 'desktop', 'first'));
+  if (!existsSync(file('before'))) return undefined;
+  const fit = (phase: 'before' | 'after') => sharp(file(phase)).resize({ width: W, height: H, fit: 'cover', position: 'top' }).toBuffer();
+  let img = sharp(await fit('before'));
+  if (split && existsSync(file('after'))) {
+    const right = await sharp(await fit('after')).extract({ left: W / 2, top: 0, width: W / 2, height: H }).toBuffer();
+    const seam = await sharp({ create: { width: 4, height: H, channels: 3, background: C.candle } }).png().toBuffer();
+    img = sharp(await img.composite([{ input: right, left: W / 2, top: 0 }, { input: seam, left: W / 2 - 2, top: 0 }]).toBuffer());
   }
-  if (!rel) return undefined;
-  const path = join(DAYS_DIR, rel);
-  const within = relative(join(DAYS_DIR, slug), path);
-  if (!within || within.startsWith('..') || isAbsolute(within)) {
-    throw new Error(`${slug}: screenshot ${rel} must live in src/content/days/${slug}/`);
-  }
-  const buf = await sharp(path).resize({ width: 560, height: 350, fit: 'cover', position: 'top' }).jpeg({ quality: 78 }).toBuffer();
+  const buf = await img.jpeg({ quality: 80 }).toBuffer();
   return `data:image/jpeg;base64,${buf.toString('base64')}`;
 }
 
@@ -70,7 +73,8 @@ export const GET: APIRoute<Props> = async ({ props }) => {
 
   const d = props.d;
   const published = d.status === 'published';
-  const shot = (published && d.after ? await shotDataUri(d.slug, 'after') : undefined) ?? (await shotDataUri(d.slug, 'before'));
+  const split = published && hasPhase(getCaptures(d.slug).after);
+  const shot = await shotDataUri(d.slug, split);
   const stat =
     published && d.usage
       ? `${fmtCompact(d.usage.totalTokens)} tokens · ${fmtUsd(d.usage.usdEquivalent)} at list price`
@@ -85,13 +89,18 @@ export const GET: APIRoute<Props> = async ({ props }) => {
       bg,
       ...(shot
         ? [
-            h('div', { position: 'absolute', right: 56, top: 110, width: 520, height: 345, flexDirection: 'column', overflow: 'hidden', background: '#fff', transform: 'rotate(2deg)', border: `10px solid ${C.wood}`, boxShadow: '0 30px 50px rgba(0,0,0,0.6)' }, [
-              h('img', { width: 500, height: 325, objectFit: 'cover' }, undefined, { src: shot, width: 500, height: 325 }),
+            h('div', { position: 'absolute', right: 40, top: 110, width: W + 20, height: H + 20, flexDirection: 'column', overflow: 'hidden', background: '#fff', transform: 'rotate(2deg)', border: `10px solid ${C.wood}`, boxShadow: '0 30px 50px rgba(0,0,0,0.6)' }, [
+              h('img', { width: W, height: H, objectFit: 'cover' }, undefined, { src: shot, width: W, height: H }),
             ]),
-            h('div', { position: 'absolute', right: 80, top: 418, background: C.paper, color: C.ink, padding: '4px 14px', borderRadius: 3, fontSize: 22, fontWeight: 700 }, published ? 'After' : 'Before'),
+            ...(split
+              ? [
+                  h('div', { position: 'absolute', right: 320, top: 404, background: C.paper, color: C.ink, padding: '4px 14px', borderRadius: 3, fontSize: 22, fontWeight: 700 }, 'Before'),
+                  h('div', { position: 'absolute', right: 64, top: 414, background: C.candle, color: C.ink, padding: '4px 14px', borderRadius: 3, fontSize: 22, fontWeight: 700 }, 'After'),
+                ]
+              : [h('div', { position: 'absolute', right: 64, top: 414, background: C.paper, color: C.ink, padding: '4px 14px', borderRadius: 3, fontSize: 22, fontWeight: 700 }, 'Before')]),
           ]
         : []),
-      h('div', { position: 'absolute', left: 48, top: 92, width: shot ? 548 : 1000, flexDirection: 'column', background: '#fffaf0', borderRadius: '0 10px 10px 0', padding: '34px 40px 36px 64px', transform: 'rotate(-1.5deg)', boxShadow: '0 24px 36px rgba(0,0,0,0.6)' }, [
+      h('div', { position: 'absolute', left: 40, top: 92, width: shot ? 500 : 1000, flexDirection: 'column', background: '#fffaf0', borderRadius: '0 10px 10px 0', padding: '34px 40px 36px 64px', transform: 'rotate(-1.5deg)', boxShadow: '0 24px 36px rgba(0,0,0,0.6)' }, [
         h('div', { position: 'absolute', left: 22, top: 40, width: 18, height: 18, borderRadius: 9, background: C.wall }),
         h('div', { fontSize: 24, fontWeight: 700, color: C.inkSoft }, `Elf Day · ${longDateFor(d.day)}`),
         h('div', { fontFamily: 'Fraunces', fontWeight: 800, fontSize: nameSize, lineHeight: 0.98, marginTop: 18, letterSpacing: -2 }, name),

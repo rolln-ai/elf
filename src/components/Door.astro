@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { wrapFor, type CalendarDoor } from '../lib/days';
+import { getCaptures } from '../lib/captures';
 
 interface Props {
   door: CalendarDoor;
@@ -21,7 +22,7 @@ const label =
       : `${monthDay}: still wrapped.`;
 const Tag = door.href ? 'a' : 'div';
 const Outer = variant === 'wall' ? 'li' : 'div';
-const peek = door.status === 'published' ? door.entry?.after : undefined;
+const peek = door.status === 'published' && door.entry ? getCaptures(door.entry.slug).after?.desktop?.first : undefined;
 const isHero = variant === 'hero';
 ---
 <Outer
@@ -39,7 +40,7 @@ const isHero = variant === 'hero';
       <span class="glow"></span>
       {peek && (
         <span class="peek">
-          <Image src={peek.src} alt="" width={180} widths={[180, 360]} sizes="180px" loading="lazy" decoding="async" />
+          <Image src={peek.img} alt="" widths={[180, 360]} sizes="180px" loading="lazy" decoding="async" />
         </span>
       )}
       <span class="box"></span>

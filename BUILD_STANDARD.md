@@ -42,6 +42,54 @@ Every Elf Day design critique, art-direction pass, and visual rebuild — the hu
 
 Before choosing or approving a visual direction, run a **Firecrawl reference scan** of current best-in-class sites (about 15–25). Pull from current Awwwards Sites of the Day or Year, Godly, Siteinspire, Minimal Gallery, and Lapa.ninja picks, plus standout work from studios such as Locomotive, Studio Freight, Basement, Resn, Active Theory, and Pentagram, and from Apple, Linear, Stripe, Teenage Engineering, and Nothing. Save screenshots and a short pattern analysis under `design-references/` (or the site's `docs/` folder) and give them to the Opus or Fable thread as inputs. Use the references to aim, not to copy. The direction still has to fit that organization's brand, content, and audience, and must pass the AI-slop audit.
 
+## Before-and-after captures (required)
+
+Every rebuild lands a matched set of screenshots in the hub. The captures drive the hub's before/after slider, the day page, the shelf parcel's peek, and the share card. They are also the record of what changed.
+
+### When
+
+- **Before: as early as possible, on day one of the build, from the organization's live URL.** Do it before research or design starts. Live sites drift: a holiday banner comes down, a broken counter gets fixed, a page is restyled. Once that happens the "before" is gone. Commit the before set as soon as it is captured, even if nothing else is ready.
+- **After: only from the final, noindexed preview,** once both red-team reviews are closed and the design is final. Don't capture a preview that is still in review. If the after changes later, re-capture the whole after set.
+
+### How
+
+From the hub repo root:
+
+```sh
+pnpm install
+pnpm capture <slug> before https://<org-live-site>/
+pnpm capture <slug> after  https://<final-noindex-preview>/
+```
+
+`scripts/capture.mjs` drives headless Chrome through Playwright and captures four images per phase:
+
+| Device | Viewport | First screen (`first`) | Full page (`full`) |
+| --- | --- | --- | --- |
+| `desktop` | 1440×900 | viewport only, at 2× pixels | whole scrolled page, at 1× |
+| `mobile` | 390×844, touch, mobile UA | viewport only, at 2× pixels | whole scrolled page, at 1× |
+
+First screens are taken untouched, the way a visitor first sees the page. Full pages are taken after scrolling top to bottom, so lazy images and scroll-triggered sections (counters, reveals) load. Smooth scrolling is turned off so nothing is caught mid-scroll. Pages taller than 16,000 px are cut at that height and the manifest records the original height.
+
+Files land in `src/content/days/<slug>/captures/`:
+
+```
+before-desktop-first.webp   before-desktop-full.webp
+before-mobile-first.webp    before-mobile-full.webp
+after-desktop-first.webp    after-desktop-full.webp
+after-mobile-first.webp     after-mobile-full.webp
+captures.json               (URL, final URL, page title, time, viewport, DPR, size, SHA-256 per file)
+```
+
+Name pattern: `<phase>-<device>-<frame>.webp`, where phase is `before` or `after`, device is `desktop` or `mobile`, and frame is `first` or `full`. Files are WebP at quality 82. The hub build serves them as AVIF with WebP fallback at responsive sizes. Commit the WebP files and `captures.json`, not raw PNGs.
+
+If a site blocks headless Chrome or Playwright can't get a faithful first screen (bot walls, consent overlays that only clear in a real browser), Firecrawl's screenshot API is the fallback. Save its output under the same names and note it in `captures.json` or the day's `HANDOFF.md`. Never retouch a capture, and keep consent banners and broken widgets in the before: they are part of what the rebuild fixes.
+
+### What the hub does with them
+
+- **Day page:** a desktop/phone switch over a draggable slider of the first screens, plus a "whole page" view of the full captures. Until the after set exists and the day is `published`, it shows the before alone with a "still on the workbench" tag.
+- **Wall and hero:** a published parcel shows the after's desktop first screen peeking out of the box.
+- **Share card:** the desktop first screen, split down the middle (before on the left, after on the right) once the day is published, and the before alone while building. The card's file name changes when the captures change.
+
 ## No lost paths: URL map and redirects
 
 A rebuild replaces a site people have linked to for years: search results, flyers, partner pages, PDFs in grant files, bookmarked donation forms. Every old path has to keep working or go somewhere specific. This applies to every nonprofit rebuild. The hub is a new site with no old URLs, so it skips the map but still runs the link check (see below).
@@ -153,6 +201,7 @@ Every repo, including the hub, must include:
 - `README.md` — short public intro plus pointers to the handoff
 - `docs/url-map.csv` — every old path and its status (`kept`, `301` to a specific page, or `410`); rebuilds only, see "No lost paths"
 - `docs/redirect-check.md` — the redirect and link check run against the preview, with its date and result
+- Before and after captures in the hub repo, under `src/content/days/<slug>/captures/` (see "Before-and-after captures")
 - `usage.json` — tokens and dollar equivalent for this build, including review threads
 
 Use the templates in `templates/` as the starting shape. The result should feel like a complete project the nonprofit can take over, not a throwaway preview.
@@ -161,9 +210,9 @@ Use the templates in `templates/` as the starting shape. The result should feel 
 
 On mini-2024, in the Elf Day T3 project, not as a cloud agent:
 
-1. `Elf Day: {slug}` — research, crawl the live site into `docs/url-map.csv`, brief (stack, brand, motion), custom build, redirects, preview deploy, redirect check, noindex, SEO/AEO/share/PageSpeed work, CMS/auth when appropriate.
+1. `Elf Day: {slug}` — capture the before set from the live site first (`pnpm capture <slug> before <url>` in the hub repo, committed right away), research, crawl the live site into `docs/url-map.csv`, brief (stack, brand, motion), custom build, redirects, preview deploy, redirect check, noindex, SEO/AEO/share/PageSpeed work, CMS/auth when appropriate.
 2. `Elf Day: {slug} design review` — critique, write `docs/design-review.md`. Then the build thread (or a fix turn) applies the fixes.
 3. `Elf Day: {slug} security review` — review, write `docs/security-review.md`. Then fixes.
-4. Finish `HANDOFF.md`, write `usage.json`, add the day to the hub, and stop. Do not email or post; Haydn sends the package and the X post.
+4. Capture the after set from the final noindexed preview (`pnpm capture <slug> after <url>`), finish `HANDOFF.md`, write `usage.json`, add the day to the hub, and stop. Do not email or post; Haydn sends the package and the X post.
 
 Thread prompts for the hub and for WeeCycle live in `thread-instructions/`.

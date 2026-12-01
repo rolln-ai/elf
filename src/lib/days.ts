@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { getCaptures } from './captures';
 
 export const YEAR = 2026;
 export const MONTH_INDEX = 11; // December
@@ -126,4 +127,4 @@ export function ogKey(name: string, data: unknown) {
 
 export const homeOgPath = (t: Totals) => ogKey('home', [t.published, t.tokens, t.usd]);
 export const dayOgPath = (d: DayEntry) =>
-  `days/${ogKey(d.slug, [d.day, d.status, d.org.name, d.usage?.totalTokens ?? 0, d.usage?.usdEquivalent ?? 0, String(d.after?.src?.src ?? d.before?.src?.src ?? '')])}`;
+  `days/${ogKey(d.slug, [d.day, d.status, d.org.name, d.usage?.totalTokens ?? 0, d.usage?.usdEquivalent ?? 0, getCaptures(d.slug).version])}`;

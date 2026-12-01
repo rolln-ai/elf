@@ -33,7 +33,7 @@ const usage = z.object({
 
 const days = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/days' }),
-  schema: () =>
+  schema: ({ image }) =>
     z.object({
       day: z.number().int().min(1).max(31),
       slug: z.string().regex(/^[a-z0-9-]+$/),
@@ -75,6 +75,19 @@ const days = defineCollection({
           afterFull: altText().optional(),
         })
         .default({}),
+      /**
+       * The people the organization serves or the people who serve them, from
+       * the organization's own photos (docs/science-led-design.md, rule 1).
+       * Shown on the hub's day tag and day page. Path: "./<slug>/people/<file>".
+       */
+      people: z
+        .object({
+          src: image(),
+          alt: plain().min(8),
+          /** Whose photo it is, e.g. "Photo: WeeCycle". */
+          credit: plain().optional(),
+        })
+        .optional(),
       /** Path (repo-relative) or https URL of the build's usage.json. */
       usageSource: z
         .string()

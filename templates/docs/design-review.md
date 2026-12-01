@@ -34,6 +34,23 @@ Check the running preview against every banned pattern. Mark each one pass or hi
 | Fake testimonials or stats, abstract 3D illustrations |  |  |  |
 | Animation unrelated to the organization (generic fades, orbiting rings, particle fields) |  |  |  |
 
+## Science-led check
+
+Check the preview against [docs/science-led-design.md](../../docs/science-led-design.md). Rule 1 (lead with people) always applies. For the others, mark each one met, partly met, or not applicable, and give the reason. Don't invent numbers or stories to satisfy a rule.
+
+| Rule | Status | Where | Note |
+| --- | --- | --- | --- |
+| 1. Lead with real people and genuine smiles |  |  |  |
+| 2. Concrete impact of one gift |  |  |  |
+| 3. "Gift," not "Donate" |  |  |  |
+| 5. Precise numbers |  |  |  |
+| 8. Three related claims |  |  |  |
+| 9. Rounded buttons and photo frames |  |  |  |
+| 13. Statement headlines |  |  |  |
+| 15. Who it is (and isn't) for |  |  |  |
+| 17. Words match the picture |  |  |  |
+| Others that apply |  |  |  |
+
 ## Brand rationale
 
 A short, specific reason for each choice, tied to this organization's identity, audience, content, and imagery. Apply the swap test: if a choice could move onto a generic SaaS site or another nonprofit's site without anyone noticing, it fails. Change it, or say why it stays.

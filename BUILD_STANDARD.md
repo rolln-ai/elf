@@ -42,6 +42,15 @@ Every Elf Day design critique, art-direction pass, and visual rebuild — the hu
 
 Before choosing or approving a visual direction, run a **Firecrawl reference scan** of current best-in-class sites (about 15–25). Pull from current Awwwards Sites of the Day or Year, Godly, Siteinspire, Minimal Gallery, and Lapa.ninja picks, plus standout work from studios such as Locomotive, Studio Freight, Basement, Resn, Active Theory, and Pentagram, and from Apple, Linear, Stripe, Teenage Engineering, and Nothing. Save screenshots and a short pattern analysis under `design-references/` (or the site's `docs/` folder) and give them to the Opus or Fable thread as inputs. Use the references to aim, not to copy. The direction still has to fit that organization's brand, content, and audience, and must pass the AI-slop audit.
 
+## Science-led design (required input)
+
+Every day's design, and every design review, uses [docs/science-led-design.md](docs/science-led-design.md) as a standing input next to the art direction and the AI-slop rules. Those principles come from Science Says (tested, published findings), and Haydn asked that Elf Day designs lead with them.
+
+- **Lead with people.** First screens show identifiable people (families, volunteers, staff) with genuine smiles, not logos, warehouses, or abstract graphics. WeeCycle set the standard; every later day and the hub follow it.
+- Apply the brief's rules where they fit the organization's own content: gift framing, the concrete impact of one gift, precise numbers, three related claims, statement headlines, rounded buttons and photo frames, honest eligibility, and words that match the picture.
+- Never invent statistics, stories, or quotes to satisfy a rule. If the organization hasn't published the number or the story, leave the rule unapplied and note it in the review.
+- The design review includes a "Science-led check" table (see `templates/docs/design-review.md`): each rule that applies, where it's met, and what's deferred.
+
 ## Before-and-after captures (required)
 
 Every rebuild lands a matched set of screenshots in the hub. The captures drive the hub's before/after slider, the day page, the shelf parcel's peek, and the share card. They are also the record of what changed.
@@ -174,6 +183,7 @@ A separate T3 thread (title like `Elf Day: weecycle design review`) reviews the 
 - Motion and "aliveness" (does it feel custom and alive, or generic and noisy? is it fast and safe?)
 - SEO/AEO and share imagery as they appear in the design (titles, social cards, heading structure)
 - An AI-slop audit against every banned pattern in "No AI-slop design", plus a check of the written brand rationale against the swap test
+- A science-led check against `docs/science-led-design.md`, starting with "lead with people"
 
 The reviewer files findings in `docs/design-review.md` (severity, evidence, recommendation). The build thread then fixes them. Do not ship with open high-severity design issues. If something is deferred, say why in the review doc.
 

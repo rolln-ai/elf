@@ -4,6 +4,7 @@ import WorkshopWindow from '../components/WorkshopWindow.astro';
 import Wall from '../components/Wall.astro';
 import Door from '../components/Door.astro';
 import Odometer from '../components/Odometer.astro';
+import { Image } from 'astro:assets';
 import { getCalendar, getTotals, getFeatured, homeOgPath, fmtInt, fmtUsd, DAYS_IN_MONTH } from '../lib/days';
 import { faq, steps } from '../lib/copy';
 
@@ -92,6 +93,12 @@ const fPublished = featured?.status === 'published';
               <Door door={featured} variant="hero" />
             </div>
             <div class="today-tag paper-tag">
+              {f.people && (
+                <figure class="today-photo">
+                  <Image src={f.people.src} alt={f.people.alt} widths={[320, 640]} sizes="(min-width: 56rem) 336px, 60vw" loading="eager" decoding="async" draggable="false" />
+                  {f.people.credit && <figcaption>{f.people.credit}</figcaption>}
+                </figure>
+              )}
               <p class="kicker">{fPublished ? 'Just unwrapped' : 'On the workbench now'} · {featured.longDate}</p>
               <h2 class="today-name">{f.org.name}</h2>
               {fPublished ? (
@@ -341,6 +348,37 @@ const fPublished = featured?.status === 'published';
     margin-bottom: 0.4rem;
     rotate: 0.5deg;
     filter: drop-shadow(0 6px 12px rgb(0 0 0 / 0.35));
+  }
+  /* Lead with people (docs/science-led-design.md, rule 1): the day's own photo
+     of the people it serves, in a rounded frame (rule 9). */
+  .today-photo {
+    position: relative;
+    margin: 0 0 0.75rem;
+  }
+  .today-photo :global(img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: 50% 32%;
+    border-radius: 10px;
+  }
+  .today-photo figcaption {
+    position: absolute;
+    right: 0.4rem;
+    bottom: 0.4rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 6px;
+    background: rgb(36 29 44 / 0.72);
+    color: var(--paper);
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+  @media (max-width: 30rem) {
+    /* Keep the button above the fold on phones: the photo takes the note's room. */
+    .today-note {
+      display: none;
+    }
   }
   .today-name {
     margin-block: 0.2rem 0.5rem;

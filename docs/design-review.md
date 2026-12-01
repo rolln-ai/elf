@@ -200,6 +200,24 @@ This is the build thread checking its own work, not an independent re-audit. A f
 
 Screenshots of the live page, taken before and after at 1440 and 390 wide, are in [`design-review-evidence/refine/`](design-review-evidence/refine/): `before-*` and `after-*`, each as the first screen and the full page.
 
+## Science-led check (Dec 1, 2026)
+
+Against [docs/science-led-design.md](science-led-design.md), now a standing input for this hub and every day (see "Science-led design" in `BUILD_STANDARD.md`). This is a build-thread check on Claude Opus 5.5, done after the slider fix was finished and live.
+
+| Rule | Status on the hub | Where | Note |
+| --- | --- | --- | --- |
+| 1. Lead with real people and genuine smiles | **Met (changed)** | Home: today's tag on the windowsill. Day page: the gift tag. | The newest open day's own photo of the people it serves now leads its tag, in a rounded frame with a credit. WeeCycle uses its hero photo (`baby-and-mom.jpg` from the rebuild, WeeCycle's own photo, with WeeCycle's alt text "A smiling baby held by a parent at a WeeCycle event"). It's a new optional `people` field in each day file. On phones it replaces the today tag's note, so the button stays on the first screen. |
+| 3. "Gift," not "Donate" | Met | Everywhere | The hub frames every rebuild as a gift and asks for no donations. Each nonprofit's own buttons are that day's concern. |
+| 5. Precise numbers | Met | Hero, tally, day receipt | "31 Denver nonprofit websites" and exact token counts and dollar figures, all from `usage.json`. No rounded slogans. |
+| 8. Three related claims | Not applicable | "How a gift is made" | Four process steps, not persuasive claims. They describe the build standard, and I left them as they are. |
+| 9. Rounded buttons and photo frames | Met | Buttons, people photos, slider frames | Buttons have 8 px corners (rounded, without the generic full pill the refinement pass removed). People photos use 10–12 px corners, and the slider stage 14 px (22 px on the phone frame). |
+| 13. Statement headlines | Met | Section heads | "The workshop wall", "How a gift is made", "Questions". The four FAQ items are questions because they're an FAQ (and back the `FAQPage` data), not headlines. |
+| 15. Who it is (and isn't) for | Not applicable on the hub | — | Eligibility belongs on each nonprofit's site. |
+| 17. Words match the picture | Met | Day tag, slider captions | The photo of a parent and baby sits beside WeeCycle's own line "Connecting wee ones to baby essentials". The slider captions name the site and date shown in each capture, and its alt text describes what the capture shows (see the desktop full-page deviation note in `captures.json`). |
+| 2, 4, 6, 7, 10, 11, 12, 14, 16, 18 | Not applicable to the hub | — | These cover asks, thank-yous, eligibility, and service copy on a nonprofit's own site. They apply to each day's site and its own review. |
+
+Deferred: nothing. No statistics, stories, or quotes were added; the photo and its alt text are WeeCycle's own.
+
 ## Fixes made
 
 All findings in the table above were addressed in the fix round on 2026-11-30. The main files changed are `src/pages/index.astro` (hero scene, packing slip, FAQ), `src/pages/days/[slug].astro` (gift-wrap header, tag, receipt, labels), `src/components/Door.astro` (labels, candlelight, finite loops, set-down arrival, tag morph), `src/components/WorkshopWindow.astro` (new; replaces `Sky.astro`), `src/components/BeforeAfter.astro` (pointer drag, pending tag), `src/styles/global.css` (workshop palette, shared papers, paper tag, skip link), and `src/lib/og.ts` with `src/pages/og/[...path].png.ts` (redrawn, versioned cards).

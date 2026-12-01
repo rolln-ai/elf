@@ -42,6 +42,13 @@ const positions: Record<string, string> = {
   'handing-diapers': '50% 35%',
 };
 const position = Astro.props.position ?? (photo && positions[photo]) ?? (portrait ? '50% 30%' : '50% 50%');
+// Wide bands crop much more of the photo's height than the 3:2 phone frame,
+// so a band can take its own desktop position (design-review-modernization
+// M1: the Donate band cut the volunteer's head at the brow at 50% 35%).
+const bandDesktop: Record<string, string> = {
+  'handing-diapers': '50% 12%',
+};
+const positionDesktop = (photo && bandDesktop[photo]) ?? position;
 const widths = img ? [480, 760, 1100, 1500, 1920].filter((w) => w < img.width).concat(Math.min(img.width, 1920)) : [];
 const sizes = { split: '(max-width: 899px) 100vw, 41vw', ingrid: '(max-width: 899px) calc(100vw - 32px), 37vw', band: '100vw', type: '' }[layout];
 const hasAside = Astro.slots.has('aside');
@@ -101,7 +108,7 @@ const hasAction = Astro.slots.has('default');
     img && layout === 'band' && (
       <>
         <figure class="photo-band ph-band hero-photo">
-          <Picture src={img} alt={photoAlt} formats={['avif', 'webp']} widths={widths} sizes={sizes} loading="eager" fetchpriority="high" style={`object-position:${position}`} />
+          <Picture src={img} alt={photoAlt} formats={['avif', 'webp']} widths={widths} sizes={sizes} loading="eager" fetchpriority="high" style={`--obj:${position};--obj-d:${positionDesktop}`} />
         </figure>
         {caption && <p class="wrap band-caption">{caption}</p>}
       </>
@@ -255,6 +262,14 @@ const hasAction = Astro.slots.has('default');
   }
   .ph-band {
     margin-top: 48px;
+  }
+  .ph-band :global(img) {
+    object-position: var(--obj);
+  }
+  @media (min-width: 900px) {
+    .ph-band :global(img) {
+      object-position: var(--obj-d);
+    }
   }
 
   /* ---------- type-led ---------- */

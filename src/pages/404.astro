@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkshopWindow from '../components/WorkshopWindow.astro';
+import { getTotals, homeOgPath } from '../lib/days';
+const og = homeOgPath(await getTotals());
+---
+<Base
+  title="Not on the wall: Elf Day"
+  description="This page isn't on the Elf Day wall. Head back to the workshop to see every day of December."
+  og={og}
+  ogAlt="Elf Day share card: the words Elf Day on a kraft shop sign, and wrapped parcels on a windowsill in front of a workshop window."
+  robots="noindex"
+>
+  <section class="lost wrap">
+    <div class="paper-tag note">
+      <p class="kicker">404</p>
+      <h1>This parcel isn’t on the wall.</h1>
+      <p>It may not be wrapped yet, or the link has a typo.</p>
+      <a class="btn" href="/#calendar">Back to the workshop</a>
+    </div>
+    <WorkshopWindow />
+  </section>
+</Base>
+<style>
+  .lost {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    min-height: 80svh;
+    padding-block: 7rem 4rem;
+  }
+  @media (min-width: 52rem) {
+    .lost {
+      grid-template-columns: 1.1fr 1fr;
+    }
+  }
+  .note {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+    rotate: -1deg;
+    filter: drop-shadow(0 12px 16px rgb(0 0 0 / 0.55));
+  }
+  h1 {
+    font-size: var(--step-4);
+    max-width: 16ch;
+  }
+  .lost :global(.window) {
+    height: clamp(200px, 30vw, 320px);
+  }
+</style>

@@ -1,0 +1,930 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkshopWindow from '../components/WorkshopWindow.astro';
+import Wall from '../components/Wall.astro';
+import Door from '../components/Door.astro';
+import ShelfElf from '../components/ShelfElf.astro';
+import WorkshopTree from '../components/WorkshopTree.astro';
+import Odometer from '../components/Odometer.astro';
+import { Image } from 'astro:assets';
+import { getCalendar, getTotals, getFeatured, homeOgPath, fmtInt, fmtUsd, DAYS_IN_MONTH } from '../lib/days';
+import { faq, steps } from '../lib/copy';
+
+const doors = await getCalendar();
+const totals = await getTotals();
+const featured = await getFeatured();
+const site = Astro.site!.href.replace(/\/$/, '');
+
+const title = 'Elf Day: 31 Denver nonprofit websites, rebuilt as gifts';
+const description =
+  'Every day in December 2026, one Denver-area nonprofit gets its website rebuilt from scratch with its own words and photos. Unwrap each day for the before and after, the demo, the open-source repo, and the AI tokens it took.';
+
+const open = doors.filter((d) => d.href);
+const jsonLd = [
+  {
+    '@type': 'WebSite',
+    '@id': `${site}/#website`,
+    name: 'Elf Day',
+    url: `${site}/`,
+    description,
+    inLanguage: 'en-US',
+    publisher: { '@id': `${site}/#rolln` },
+  },
+  {
+    '@type': 'Organization',
+    '@id': `${site}/#rolln`,
+    name: 'rolln',
+    url: 'https://www.rolln.ai/',
+  },
+  {
+    '@type': 'ItemList',
+    name: 'Elf Day 2026 calendar',
+    numberOfItems: open.length,
+    itemListElement: open.map((d, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `${site}${d.href}`,
+      name: `December ${d.day}: ${d.entry!.org.name}`,
+    })),
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+
+const f = featured?.entry;
+const fPublished = featured?.status === 'published';
+---
+
+<Base
+  title={title}
+  description={description}
+  og={homeOgPath(totals)}
+  ogAlt="Elf Day share card: the words Elf Day on a kraft shop sign, and wrapped parcels on a windowsill in front of a workshop window that looks out on the Front Range at night."
+  jsonLd={jsonLd}
+>
+  <section class="hero room" id="top" aria-labelledby="hero-title">
+    <!-- One room at night: a single pendant lamp lights the wall, the sign,
+         the window and the parcel. Everything sits on one oak ledge. -->
+    <div class="lamp" aria-hidden="true">
+      <span class="lamp-cord"></span>
+      <svg class="lamp-shade" viewBox="0 0 80 46" focusable="false">
+        <path d="M40 2c-5 0-8 3-8 7v3C18 14 6 24 3 40h74c-3-16-15-26-29-28V9c0-4-3-7-8-7Z" fill="#3a2a1c" />
+        <path d="M3 40h74v3a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3Z" fill="#6a4a2c" />
+        <path d="M14 26c6-6 14-9 22-10" stroke="#fff3dc" stroke-opacity=".18" stroke-width="2" fill="none" stroke-linecap="round" />
+      </svg>
+      <span class="lamp-bulb"></span>
+    </div>
+
+    <div class="wrap hero-grid">
+      <div class="sign">
+        <span class="twine" aria-hidden="true"></span>
+        <div class="elf elf--sign"><ShelfElf /></div>
+        <h1 id="hero-title">
+          <span class="h1-main">Elf Day</span><span class="visually-hidden">: </span>
+          <span class="h1-sub">31 Denver nonprofit websites, rebuilt as gifts</span>
+        </h1>
+        <p class="sign-foot">December 2026, Denver</p>
+      </div>
+
+      <div class="hero-copy">
+        <p class="lede">
+          Every day in December, <a href="https://www.rolln.ai/" rel="noopener">rolln</a> rebuilds one Denver-area
+          nonprofit’s website from scratch, using its own words and photos.{' '}
+          <span class="lede-more">Each parcel on the wall opens to the before and after, the demo, the open-source repo, and the AI tokens it took.</span>
+        </p>
+        <p class="wall-link"><a href="#calendar">See all 31 days on the wall</a></p>
+        {totals.published > 0 ? (
+          <dl class="tally" aria-label="Running totals">
+            <div>
+              <dt>Gifts unwrapped</dt>
+              <dd><Odometer value={`${totals.published}`} size="md" /><span class="of">of {DAYS_IN_MONTH}</span></dd>
+            </div>
+            <div>
+              <dt>Tokens spent</dt>
+              <dd><Odometer value={fmtInt(totals.tokens)} size="md" /></dd>
+            </div>
+            <div>
+              <dt>At list price</dt>
+              <dd><Odometer value={fmtUsd(totals.usd)} size="md" /></dd>
+            </div>
+          </dl>
+        ) : (
+          <p class="tally-note">The token tally starts when the first gift is unwrapped.</p>
+        )}
+      </div>
+
+      {featured && f && (
+        <div class="scene">
+          <WorkshopWindow />
+          <div class="elf elf--ledge"><ShelfElf /></div>
+          {f.people && (
+            <figure class="polaroid">
+              <Image src={f.people.src} alt={f.people.alt} widths={[200, 400]} sizes="(min-width: 56rem) 168px, 112px" loading="eager" decoding="async" draggable="false" />
+              <figcaption>{f.org.name}{f.people.credit && <span class="visually-hidden">. {f.people.credit}</span>}</figcaption>
+            </figure>
+          )}
+          <div class="sill-row">
+            <div class="today-parcel">
+              <Door door={featured} variant="hero" />
+            </div>
+            <div class="today-tag paper-tag">
+              <p class="kicker"><span>{fPublished ? 'Just unwrapped' : 'On the workbench now'}</span><span class="today-date">{featured.longDate}</span></p>
+              <h2 class="today-name">{f.org.name}</h2>
+              {fPublished ? (
+                <div class="today-ctas">
+                  {f.demoUrl && (
+                    <a class="btn" href={f.demoUrl} rel="noopener">See this rebuild<svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                  )}
+                  <a class="btn btn--line" href={featured.href}>Open the gift</a>
+                </div>
+              ) : (
+                <>
+                  <p class="today-note">{f.demoUrl && f.repoUrl ? 'The preview and its code are up. The token tally goes up when it is unwrapped.' : 'The rebuild is in progress. Its demo, repo, and token tally go up when it is unwrapped.'}</p>
+                  <div class="today-ctas">
+                    <a class="btn" href={featured.href}>Peek in the workshop</a>
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+          <div class="scene-ledge" aria-hidden="true"></div>
+        </div>
+      )}
+    </div>
+    <div class="ledge" aria-hidden="true"></div>
+    <!-- Below the ledge the room keeps going: plaster down to a baseboard,
+         then an oak floor in perspective that fades into the next section. -->
+    <div class="lower-wall" aria-hidden="true"></div>
+    <div class="floor" aria-hidden="true"><div class="floor-plane"></div></div>
+    <div class="tree-wrap" aria-hidden="true"><WorkshopTree /></div>
+
+  </section>
+
+  <section class="workshop lit" id="calendar" aria-labelledby="wall-title">
+    <div class="wrap">
+      <header class="section-head">
+        <h2 id="wall-title">The workshop wall</h2>
+        <p>
+          One parcel for each day of December. Parcels with candlelight under them are open: the lid comes off
+          once a gift is unwrapped, and it rattles while the gift is still on the workbench. The rest are still
+          wrapped.
+        </p>
+      </header>
+      <Wall doors={doors} heroDay={featured?.day} />
+    </div>
+  </section>
+
+  <section class="how lit" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="slip">
+        <header class="slip-head">
+          <h2 id="how-title">How a gift is made</h2>
+          <p>
+            Every rebuild, and this hub, follows the same{' '}
+            <a href="https://github.com/rolln-ai/elf/blob/main/BUILD_STANDARD.md" rel="noopener">build standard</a>.
+          </p>
+        </header>
+        <ol class="slip-lines">
+          {steps.map((s, i) => (
+            <li>
+              <span class="slip-qty" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq lit" id="faq" aria-labelledby="faq-title">
+    <div class="wrap narrow">
+      <h2 id="faq-title">Questions</h2>
+      {faq.map((f) => (
+        <details>
+          <summary><span class="q">{f.q}</span></summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ── The room ─────────────────────────────────────────────────────
+     A dark plaster wall lit by one pendant lamp (warm pool + vignette),
+     one oak ledge that is both the window sill and the cap rail of a plain
+     wainscot panel. Shadows fall straight down from the lamp. */
+  .hero {
+    --lamp-x: 50%;
+    --ledge-h: 20px;
+    position: relative;
+    isolation: isolate;
+    padding-top: clamp(5.5rem, 11vh, 7.5rem);
+    overflow-x: clip;
+  }
+  .room::before,
+  .room::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .room::before {
+    background:
+      radial-gradient(ellipse 34% 46% at var(--lamp-x) 22%, rgb(255 205 140 / 0.2), rgb(255 176 96 / 0.07) 55%, transparent 78%),
+      radial-gradient(ellipse 70% 60% at var(--lamp-x) 30%, rgb(255 190 120 / 0.06), transparent 70%);
+  }
+  .room::after {
+    background: radial-gradient(ellipse 85% 75% at var(--lamp-x) 30%, transparent 55%, rgb(8 5 3 / 0.55) 100%);
+  }
+  @media (min-width: 56rem) {
+    .hero {
+      --lamp-x: 49%;
+    }
+  }
+
+  .lamp {
+    position: absolute;
+    top: 0;
+    left: var(--lamp-x);
+    z-index: 0;
+    display: grid;
+    justify-items: center;
+    translate: -50% 0;
+    pointer-events: none;
+  }
+  .lamp-cord {
+    width: 2px;
+    height: clamp(48px, 9vh, 96px);
+    background: linear-gradient(#0d0806, #2b1d13);
+  }
+  .lamp-shade {
+    width: clamp(56px, 6vw, 80px);
+    height: auto;
+    margin-top: -2px;
+    filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.5));
+  }
+  .lamp-bulb {
+    width: 18px;
+    height: 10px;
+    margin-top: -6px;
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    background: #fff3d6;
+    box-shadow:
+      0 0 14px 6px rgb(255 214 150 / 0.55),
+      0 0 60px 24px rgb(255 190 110 / 0.18);
+  }
+  @media (max-width: 55.99rem) {
+    .hero {
+      --lamp-x: 50%;
+    }
+    .lamp-cord {
+      height: 40px;
+    }
+    .lamp-shade {
+      width: 92px;
+    }
+    .lamp-bulb {
+      width: 22px;
+      height: 12px;
+    }
+  }
+
+  .hero-grid {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2rem);
+    grid-template-areas: 'sign' 'scene' 'copy';
+  }
+  .sign {
+    grid-area: sign;
+    position: relative;
+  }
+  .hero-copy {
+    grid-area: copy;
+  }
+  .scene {
+    grid-area: scene;
+  }
+  @media (min-width: 56rem) {
+    /* A 12-column grid: sign and text in 1–5, the elf's spot in 6, the
+       window scene in 7–11, and the tree standing in 12 and the margin. */
+    .hero-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-areas: none;
+      grid-template-rows: auto 1fr;
+      column-gap: 1.5rem;
+      row-gap: 1.5rem;
+      align-items: end;
+    }
+    .sign {
+      grid-area: 1 / 1 / 2 / 6;
+    }
+    .hero-copy {
+      grid-area: 2 / 1 / 3 / 6;
+    }
+    .scene {
+      grid-area: 1 / 7 / 3 / 12;
+    }
+    .hero-copy {
+      padding-bottom: 2rem;
+      align-self: start;
+    }
+  }
+
+  /* The shop sign: a kraft board hung on twine. */
+  .sign {
+    position: relative;
+    display: inline-block;
+    margin-top: 1.4rem;
+    padding: clamp(1rem, 3vw, 1.6rem) clamp(1.1rem, 3.5vw, 2rem) clamp(0.9rem, 2.5vw, 1.3rem);
+    background: linear-gradient(180deg, #d4aa79, #c8996a);
+    color: var(--ink);
+    border-radius: 4px;
+    rotate: -0.6deg;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.28),
+      0 10px 22px -16px rgb(0 0 0 / 0.8);
+  }
+  .twine {
+    position: absolute;
+    left: 18%;
+    right: 18%;
+    top: -1.4rem;
+    height: 1.4rem;
+    border: 2px solid #b79a6c;
+    border-bottom: 0;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+  .twine::before,
+  .twine::after {
+    content: '';
+    position: absolute;
+    bottom: -0.35rem;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: #4a3523;
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.3);
+  }
+  .twine::before {
+    left: -0.35rem;
+  }
+  .twine::after {
+    right: -0.35rem;
+  }
+  h1 {
+    margin: 0;
+  }
+  .h1-main {
+    display: block;
+    font-size: min(var(--step-5), 24vw);
+    font-weight: 800;
+    line-height: 0.86;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .h1-sub {
+    display: block;
+    margin-top: 0.55rem;
+    max-width: 19ch;
+    font-size: var(--step-2);
+    font-weight: 600;
+    color: #5a1622;
+    font-variation-settings: 'SOFT' 60;
+  }
+  .sign-foot {
+    margin-top: 0.6rem;
+    font-size: var(--step--1);
+    font-weight: 700;
+    color: #35251a;
+  }
+  .lede {
+    max-width: 44ch;
+    margin-top: 1.4rem;
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--paper-dim);
+  }
+  .lede a {
+    color: var(--paper);
+  }
+  @media (max-width: 34rem) {
+    .lede-more {
+      display: none;
+    }
+    .lede {
+      font-size: var(--step-0);
+    }
+  }
+  .wall-link {
+    margin-top: 0.4rem;
+  }
+  .wall-link a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+  }
+
+  /* The window set into the wall; the parcel and tag stand on the ledge in
+     front of its lower edge, and a polaroid of the day's people is pinned
+     beside it (docs/science-led-design.md, rule 1). */
+  .scene {
+    position: relative;
+    display: grid;
+    align-self: end;
+  }
+  .scene :global(.window) {
+    height: clamp(300px, 30vw, 410px);
+    width: min(100%, 520px);
+    justify-self: center;
+    box-shadow:
+      inset 0 0 0 3px var(--wood-hi),
+      0 0 0 3px #2e1c10,
+      0 24px 30px -22px rgb(0 0 0 / 0.9);
+  }
+  .sill-row {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: var(--ledge-h);
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.5rem;
+    padding-inline: 0.25rem;
+  }
+  .today-parcel {
+    flex: none;
+    width: clamp(108px, 22vw, 160px);
+    height: clamp(118px, 24vw, 176px);
+  }
+  .today-parcel :global(.door--hero) {
+    --cell: clamp(108px, 22vw, 160px);
+    --plank: 0px;
+    height: 100%;
+  }
+  .today-parcel :global(.door--hero .parcel) {
+    width: 76%;
+    height: 66%;
+  }
+  .today-tag {
+    flex: 1;
+    max-width: 26rem;
+    margin-bottom: 0.25rem;
+    rotate: 0.5deg;
+    filter: drop-shadow(0 10px 10px rgb(0 0 0 / 0.4));
+  }
+  @media (max-width: 30rem) {
+    .today-tag {
+      padding: 0.85rem 0.9rem 0.95rem 2.1rem;
+    }
+    .today-note {
+      display: none;
+    }
+  }
+
+  .polaroid {
+    position: absolute;
+    z-index: 3;
+    top: clamp(10px, 4%, 28px);
+    left: clamp(-64px, -4vw, -8px);
+    width: clamp(112px, 12vw, 168px);
+    margin: 0;
+    padding: 7px 7px 0;
+    background: #fbf7ef;
+    rotate: -5deg;
+    box-shadow: 0 14px 16px -10px rgb(0 0 0 / 0.75);
+  }
+  .polaroid::before {
+    /* the pushpin */
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    width: 13px;
+    height: 13px;
+    margin-left: -6px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #f07386, var(--cranberry) 60%, #7a1626);
+    box-shadow: 0 3px 3px rgb(0 0 0 / 0.45);
+  }
+  .polaroid :global(img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+  .polaroid figcaption {
+    padding: 0.3rem 0 0.45rem;
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(0.8rem, 0.7rem + 0.4vw, 1rem);
+    color: var(--ink);
+  }
+  @media (max-width: 55.99rem) {
+    .polaroid {
+      left: 4px;
+      top: 10px;
+    }
+  }
+
+  /* The status and the date each get their own line, so the date never
+     breaks mid-phrase. */
+  .today-tag .kicker span {
+    display: block;
+  }
+  .today-date {
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .today-name {
+    margin-block: 0.2rem 0.5rem;
+    font-size: clamp(1.6rem, 1.2rem + 2.4vw, 2.6rem);
+    font-weight: 800;
+    overflow-wrap: normal;
+  }
+  .today-note {
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+    margin-bottom: 0.75rem;
+  }
+  .today-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .today-ctas .btn {
+    font-size: var(--step--1);
+    min-height: 44px;
+    padding: 0.55em 1em;
+  }
+  /* The ledge: oak, lit from above, casting straight down. On phones it is
+     the scene's own sill; on wide screens one ledge spans the room. */
+  .ledge,
+  .scene-ledge {
+    position: relative;
+    z-index: 2;
+    height: 20px;
+    background:
+      linear-gradient(180deg, #a77649 0 2px, #8a5f37 2px 6px, var(--wood) 6px calc(100% - 4px), #2e1c10 calc(100% - 4px));
+    box-shadow: 0 18px 22px -14px rgb(0 0 0 / 0.95);
+  }
+  .scene-ledge {
+    margin-inline: calc(50% - 50vw);
+  }
+  .ledge {
+    display: none;
+  }
+  @media (min-width: 56rem) {
+    .hero {
+      --ledge-h: 0px;
+    }
+    .scene-ledge {
+      display: none;
+    }
+    .ledge {
+      display: block;
+    }
+  }
+
+  /* ── Below the ledge: lower wall, baseboard, floor ───────────────────── */
+  .lower-wall {
+    display: none;
+  }
+  @media (min-width: 56rem) {
+    .lower-wall {
+      display: block;
+      height: clamp(28px, 3vw, 44px);
+      background: linear-gradient(180deg, rgb(0 0 0 / 0.28), transparent 30px);
+    }
+  }
+  .floor {
+    position: relative;
+    height: clamp(96px, 11vw, 160px);
+    overflow: hidden;
+    /* baseboard */
+    border-top: 12px solid #2e1c10;
+    box-shadow: inset 0 1px 0 #5a3a22;
+  }
+  .floor-plane {
+    position: absolute;
+    left: -40%;
+    right: -40%;
+    top: 0;
+    height: 260%;
+    transform-origin: 50% 0;
+    transform: perspective(380px) rotateX(62deg);
+    background:
+      repeating-linear-gradient(90deg, rgb(0 0 0 / 0.38) 0 2px, transparent 2px 118px),
+      repeating-linear-gradient(90deg, transparent 0 236px, rgb(255 226 190 / 0.035) 236px 472px),
+      linear-gradient(180deg, #6a4527, #4a2f1b);
+  }
+  .floor::after {
+    /* the lamp's light on the boards, and the room fading into the page */
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 40% 90% at var(--lamp-x) 0%, rgb(255 200 130 / 0.18), transparent 70%),
+      linear-gradient(180deg, transparent 20%, var(--wall-1) 96%);
+  }
+
+  /* ── The tree, in the foreground on the floor ───────────────────────── */
+  .tree-wrap {
+    position: absolute;
+    z-index: 4;
+    bottom: clamp(20px, 3vw, 44px);
+    right: clamp(-90px, calc((100vw - 1200px) / 2 - 150px), 40px);
+    width: clamp(150px, 19vw, 290px);
+    pointer-events: none;
+    filter: drop-shadow(0 4px 2px rgb(0 0 0 / 0.35));
+  }
+  @media (max-width: 55.99rem) {
+    .tree-wrap {
+      right: -46px;
+      width: clamp(150px, 42vw, 220px);
+      bottom: 26px;
+    }
+    /* On phones the text sits on the wall to the left of the tree. */
+    .hero-copy {
+      max-width: 62%;
+      padding-bottom: 1.25rem;
+    }
+  }
+  @media (max-width: 22rem) {
+    .tree-wrap {
+      display: none;
+    }
+    .hero-copy {
+      max-width: none;
+    }
+  }
+  /* Depth: the near tree drifts a little faster than the wall as you scroll. */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .tree-wrap {
+        animation: near-drift linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 80vh;
+      }
+      @keyframes near-drift {
+        to {
+          translate: 0 -48px;
+        }
+      }
+    }
+  }
+
+  /* ── The shelf elf ──────────────────────────────────────────────────── */
+  .elf {
+    position: absolute;
+    z-index: 5;
+    pointer-events: none;
+  }
+  /* Seat line is 64.4% down the drawing, so legs dangle over the edge. */
+  .elf--ledge {
+    display: none;
+    --elf-w: clamp(84px, 8vw, 116px);
+    width: var(--elf-w);
+    left: calc(-1 * var(--elf-w) - clamp(4px, 1vw, 14px));
+    bottom: calc(var(--ledge-h) - var(--elf-w) * 1.5 * 0.356);
+  }
+  .elf--sign {
+    width: 64px;
+    right: 18px;
+    top: calc(-64px * 1.5 * 0.644 + 2px);
+  }
+  @media (min-width: 56rem) {
+    .elf--ledge {
+      display: block;
+    }
+    .elf--sign {
+      display: none;
+    }
+  }
+
+  .tally {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.4rem;
+    margin: 1.5rem 0 0;
+    padding: 1rem 1.25rem;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 3px;
+    width: fit-content;
+    max-width: 100%;
+    box-shadow: 0 10px 18px -12px rgb(0 0 0 / 0.8);
+  }
+  .tally div {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .tally dt {
+    font-size: var(--step--1);
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+  .tally dd {
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  .of {
+    font-family: var(--font-mono);
+    color: var(--ink-soft);
+  }
+  .tally-note {
+    margin-top: 1.25rem;
+    font-size: var(--step--1);
+    color: var(--paper-mute);
+  }
+
+  .section-head {
+    max-width: 58ch;
+    margin-bottom: clamp(1.5rem, 3.5vw, 2.5rem);
+  }
+  .section-head h2 {
+    font-size: var(--step-4);
+    margin-bottom: 0.6rem;
+  }
+  .section-head p {
+    color: var(--paper-dim);
+    line-height: 1.6;
+  }
+
+  /* One vertical rhythm for every section: generous, equal, hairline-divided. */
+  .workshop,
+  .how,
+  .faq {
+    padding-block: clamp(4rem, 8vw, 6.5rem);
+    border-top: 1px solid rgb(234 223 202 / 0.08);
+  }
+  /* The hero's floor fades into the wall section, so no line between them. */
+  .workshop {
+    border-top: 0;
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+  }
+  .workshop {
+    position: relative;
+  }
+  /* The same lamp light continues down the room: a warm pool from above,
+     falling off toward the edges. No new objects, no glow without a source. */
+  .lit {
+    position: relative;
+    isolation: isolate;
+  }
+  .lit::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 50% 34% at 50% 16%, rgb(255 196 128 / 0.075), transparent 75%),
+      linear-gradient(90deg, rgb(8 5 3 / 0.38), transparent 22%, transparent 78%, rgb(8 5 3 / 0.38));
+  }
+
+  /* "How a gift is made" is one packing slip, not a row of feature cards. */
+  /* The packing slip sits on the same warm surface; no kraft band behind it. */
+  .slip {
+    position: relative;
+    max-width: 50rem;
+    margin-inline: auto;
+    padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.25rem, 4vw, 3rem) clamp(1.25rem, 3vw, 2rem);
+    background: #fffaf0;
+    color: var(--ink);
+    rotate: -0.3deg;
+    box-shadow: 0 14px 28px -20px rgb(0 0 0 / 0.9);
+    /* perforated top edge */
+    mask: radial-gradient(circle 5px at 50% 0, transparent 98%, #000) 0 0 / 18px 100% repeat-x;
+  }
+  .slip-head {
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--ink);
+  }
+  .slip-head h2 {
+    font-size: var(--step-3);
+    margin-bottom: 0.4rem;
+  }
+  .slip-head p {
+    color: var(--ink-soft);
+  }
+  .slip a {
+    color: var(--cranberry);
+  }
+  .slip-lines {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .slip-lines li {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 0.75rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px dashed rgb(36 29 44 / 0.35);
+  }
+  .slip-lines li:last-child {
+    border-bottom: 0;
+  }
+  .slip-qty {
+    font-family: var(--font-mono);
+    font-size: var(--step-1);
+    font-weight: 700;
+    color: var(--cranberry);
+  }
+  .slip-lines h3 {
+    font-size: var(--step-1);
+    margin-bottom: 0.3rem;
+  }
+  .slip-lines p {
+    color: var(--ink-soft);
+  }
+
+  .narrow {
+    width: min(100% - 2 * var(--gutter), 52rem);
+  }
+  .faq h2 {
+    font-size: var(--step-4);
+    margin-bottom: 1.25rem;
+  }
+  details {
+    border-top: 1px solid var(--wall-3);
+  }
+  details:last-of-type {
+    border-bottom: 1px solid var(--wall-3);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 56px;
+    padding-block: 1rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '';
+    flex: none;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-right: 2.5px solid var(--candle);
+    border-bottom: 2.5px solid var(--candle);
+    rotate: 45deg;
+    translate: 0 -3px;
+    transition: rotate 300ms var(--ease-spring);
+  }
+  details[open] summary::after {
+    rotate: 225deg;
+    translate: 0 3px;
+  }
+  .q {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+  details p {
+    max-width: var(--measure);
+    padding-bottom: 1.4rem;
+    color: var(--paper-dim);
+  }
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 380ms var(--ease-out),
+      content-visibility 380ms allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+  @supports (interpolate-size: allow-keywords) {
+    .faq {
+      interpolate-size: allow-keywords;
+    }
+  }
+</style>

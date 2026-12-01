@@ -1,12 +1,33 @@
 #!/usr/bin/env python3
 """Sum token usage for one Elf Day build and write usage.json.
 
-This is a draft. It has not been installed on mini-2024. Log locations and
-field names should be re-verified there before pricing a real build. See
-token-tracking.md.
+Pass every T3 thread that worked on the build: the build thread (and any
+earlier thread it replaced), art direction, and each design and security
+review. See token-tracking.md.
+
+How sessions are found:
+  1. Each --thread-id (full "mcp:launch:<hex>" or a unique hex prefix of at
+     least 8 characters) is looked up in T3's local state database
+     (~/.t3/userdata/statev2.sqlite). Every provider thread T3 recorded for it
+     gives a native session id (Claude Code session uuid or Codex rollout id),
+     and so does every run attempt (a relaunch or resume can change it).
+     Child threads T3 recorded as subagents are followed too.
+  2. Those ids are found on disk: ~/.claude/projects/*/<id>.jsonl plus any
+     <id>/**/*.jsonl (subagent sidechains), and ~/.codex/sessions/**/*<id>*.jsonl.
+  3. Every usage record in a matched session file is counted. Matching is per
+     session file, never per log line: assistant usage lines do not carry the
+     thread id, so a per-line filter undercounts.
+If the T3 database is missing, a session file is matched when any of its
+lines mentions a thread id. --session adds explicit files or directories.
+
+Guards: the script exits without writing if a thread id resolves to no
+session log, or if the new dollar total is lower than the file already at
+--out (pass --allow-missing or --allow-decrease to override on purpose).
 
 Example:
-    python3 elf-usage.py --slug weecycle --thread-id BUILD_ID --thread-id DESIGN_REVIEW_ID --thread-id SECURITY_REVIEW_ID --out usage.json
+    python3 elf-usage.py --slug weecycle --title WeeCycle \
+      --thread-id mcp:launch:BUILD --thread-id mcp:launch:REVIEW ... \
+      --out sites/weecycle/usage.json
 """
 
 from __future__ import annotations
@@ -15,6 +36,7 @@ import argparse
 import json
 import os
 import re
+import sqlite3
 import sys
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -70,6 +92,7 @@ TOKEN_KEYS = (
 HOME = Path.home()
 DEFAULT_CLAUDE_ROOT = HOME / ".claude" / "projects"
 DEFAULT_CODEX_ROOT = HOME / ".codex" / "sessions"
+DEFAULT_T3_DB = HOME / ".t3" / "userdata" / "statev2.sqlite"
 
 
 def now_denver() -> datetime:
@@ -84,6 +107,9 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--session", action="append", default=[], help="Explicit session file or directory (repeatable)")
     p.add_argument("--claude-root", type=Path, default=DEFAULT_CLAUDE_ROOT)
     p.add_argument("--codex-root", type=Path, default=DEFAULT_CODEX_ROOT)
+    p.add_argument("--t3-db", type=Path, default=DEFAULT_T3_DB, help="T3 state database used to map thread ids to provider sessions")
+    p.add_argument("--allow-missing", action="store_true", help="Write even if a thread id resolves to no session log")
+    p.add_argument("--allow-decrease", action="store_true", help="Write even if the new total is lower than the existing --out file")
     p.add_argument("--since", help="ISO timestamp; only count sessions at or after this time")
     p.add_argument("--until", help="ISO timestamp; only count sessions at or before this time")
     p.add_argument("--rates", type=Path, help="Optional JSON file that overrides the embedded rate table")
@@ -154,19 +180,112 @@ def walk_jsonl(paths: Iterable[Path]) -> Iterable[tuple[Path, dict[str, Any]]]:
             print(f"warning: could not read {path}: {exc}", file=sys.stderr)
 
 
-def looks_like_match(path: Path, obj: dict[str, Any], slug: str, thread_ids: list[str]) -> bool:
-    hay = " ".join(
-        [
-            str(path),
-            json.dumps(obj, default=str)[:4000],
-        ]
-    ).lower()
-    if any(tid.lower() in hay for tid in thread_ids if tid):
-        return True
-    # Conservative path/slug match for Elf Day worktrees and titles.
-    slug_l = slug.lower()
-    markers = (f"elf-day-{slug_l}", f"elf_day_{slug_l}", f"elf/{slug_l}", f"elf-day/{slug_l}", f"elf day: {slug_l}")
-    return any(m in hay for m in markers)
+THREAD_PREFIX = "mcp:launch:"
+
+
+def _thread_where(tid: str) -> tuple[str, list[str]]:
+    """Full ids match exactly; bare hex matches as a prefix after mcp:launch:."""
+    tid = tid.strip()
+    if ":" in tid:
+        return "thread_id = ?", [tid]
+    if len(tid) < 8:
+        raise SystemExit(f"error: thread id {tid!r} is too short; pass at least 8 characters or the full id")
+    return "(thread_id LIKE ? OR thread_id LIKE ?)", [THREAD_PREFIX + tid + "%", tid + "%"]
+
+
+def resolve_t3_threads(db: Path, thread_ids: list[str]) -> dict[str, dict[str, Any]]:
+    """Map each requested T3 thread (plus recorded child threads) to native
+    provider session ids. Returns {app_thread_id: {title, requested, natives:[(driver, id)]}}."""
+    uri = f"file:{db}?mode=ro"
+    con = sqlite3.connect(uri, uri=True)
+    con.row_factory = sqlite3.Row
+    found: dict[str, dict[str, Any]] = {}
+    try:
+        queue: list[tuple[str, str]] = []
+        for tid in thread_ids:
+            where, params = _thread_where(tid)
+            rows = con.execute(f"SELECT thread_id, title FROM orchestration_v2_projection_threads WHERE {where}", params).fetchall()
+            if len(rows) > 1:
+                raise SystemExit(f"error: thread id {tid!r} is ambiguous ({len(rows)} threads); pass the full id")
+            if not rows:
+                print(f"warning: thread id {tid} is not in the T3 database {db}", file=sys.stderr)
+                found.setdefault(tid, {"title": None, "requested": tid, "natives": []})
+                continue
+            queue.append((rows[0]["thread_id"], tid))
+        seen: set[str] = set()
+        while queue:
+            app_id, requested = queue.pop()
+            if app_id in seen:
+                continue
+            seen.add(app_id)
+            row = con.execute("SELECT title FROM orchestration_v2_projection_threads WHERE thread_id = ?", [app_id]).fetchone()
+            entry = found.setdefault(app_id, {"title": row["title"] if row else None, "requested": requested, "natives": []})
+            for pt in con.execute(
+                "SELECT driver, payload_json FROM orchestration_v2_projection_provider_threads WHERE thread_id = ?", [app_id]
+            ):
+                try:
+                    ref = (json.loads(pt["payload_json"] or "{}").get("nativeThreadRef") or {})
+                except json.JSONDecodeError:
+                    ref = {}
+                native = ref.get("nativeId")
+                driver = ref.get("driver") or pt["driver"]
+                if native and (driver, native) not in entry["natives"]:
+                    entry["natives"].append((driver, native))
+            # Every run attempt also records the native session it ran in. A
+            # relaunch, resume, or provider restart can move a thread to a new
+            # native session while the provider-thread row keeps only the
+            # latest, so read the attempts too.
+            try:
+                for ra in con.execute(
+                    "SELECT provider, payload_json FROM orchestration_v2_projection_run_attempts WHERE thread_id = ?", [app_id]
+                ):
+                    try:
+                        payload = json.loads(ra["payload_json"] or "{}")
+                    except json.JSONDecodeError:
+                        continue
+                    native = payload.get("nativeThreadId")
+                    driver = payload.get("providerInstanceId") or ra["provider"] or ""
+                    if native and not any(n == native for _, n in entry["natives"]):
+                        entry["natives"].append((driver, native))
+            except sqlite3.OperationalError:
+                pass
+            # Child threads T3 recorded as subagents of this thread.
+            try:
+                for child in con.execute(
+                    "SELECT DISTINCT child_thread_id FROM orchestration_v2_projection_subagents WHERE thread_id = ? AND child_thread_id IS NOT NULL",
+                    [app_id],
+                ):
+                    queue.append((child[0], f"{requested} (child)"))
+            except sqlite3.OperationalError:
+                pass
+    finally:
+        con.close()
+    return found
+
+
+def locate_native_logs(driver: str, native: str, claude_root: Path, codex_root: Path) -> list[Path]:
+    files: list[Path] = []
+    if "claude" in driver.lower() and claude_root.exists():
+        files += sorted(claude_root.glob(f"*/{native}.jsonl"))
+        files += sorted(claude_root.glob(f"*/{native}/**/*.jsonl"))
+    if "codex" in driver.lower() and codex_root.exists():
+        files += sorted(codex_root.rglob(f"*{native}*.jsonl"))
+    return files
+
+
+def files_mentioning(roots: list[Path], needles: list[str]) -> list[Path]:
+    """Fallback without the T3 database: whole session files that mention a thread id anywhere."""
+    needles = [n.lower() for n in needles if n]
+    out: list[Path] = []
+    for root in roots:
+        for path in sorted(root.rglob("*.jsonl")):
+            try:
+                with path.open(encoding="utf-8", errors="replace") as fh:
+                    if any(n in line.lower() for line in fh for n in needles):
+                        out.append(path)
+            except OSError:
+                continue
+    return out
 
 
 def add_tokens(bucket: dict[str, int], **amounts: int) -> None:
@@ -314,23 +433,30 @@ def price(tokens_by_model: dict[str, dict[str, int]], rates: dict[str, dict[str,
     return round(total + 1e-12, 2), unknown
 
 
+def session_key(path: Path, provider: str) -> str:
+    # Subagent sidechain logs roll up into their parent session.
+    for parent in path.parents:
+        if parent.name and re.fullmatch(r"[0-9a-f]{8}-[0-9a-f-]{27}", parent.name) and (parent.parent / f"{parent.name}.jsonl").exists():
+            return f"{provider}:{parent.name}"
+    return f"{provider}:{path.stem}"
+
+
 def collect(
     paths: list[Path],
-    slug: str,
-    thread_ids: list[str],
     since: datetime | None,
     until: datetime | None,
-    restrict_to_tag: bool,
-) -> tuple[dict[str, dict[str, int]], list[str]]:
+) -> tuple[dict[str, dict[str, int]], list[str], dict[str, dict[str, dict[str, int]]]]:
     tokens: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    per_session: dict[str, dict[str, dict[str, int]]] = defaultdict(lambda: defaultdict(lambda: defaultdict(int)))
     session_ids: set[str] = set()
     # For Codex cumulative totals, keep the highest total per session rather
     # than summing every token_count event.
     codex_best: dict[str, tuple[str, dict[str, int]]] = {}
+    # Claude Code writes one log line per content block and repeats the same
+    # message usage on each, so count each message id once (keep the largest).
+    claude_best: dict[tuple[str, str], tuple[str, dict[str, int]]] = {}
 
     for path, obj in walk_jsonl(paths):
-        if restrict_to_tag and not looks_like_match(path, obj, slug, thread_ids):
-            continue
         ts = event_time(obj, path)
         if since and ts and ts < since:
             continue
@@ -340,8 +466,18 @@ def collect(
         claude = extract_claude_usage(obj)
         if claude:
             model, amounts = claude
-            add_tokens(tokens[model], **amounts)
-            session_ids.add(f"claude:{path.stem}")
+            sid = session_key(path, "claude")
+            session_ids.add(sid)
+            msg = obj.get("message") if isinstance(obj.get("message"), dict) else {}
+            mid = msg.get("id") or obj.get("requestId") or obj.get("uuid")
+            if mid:
+                key = (sid, str(mid))
+                prev = claude_best.get(key)
+                if prev is None or amounts.get("output", 0) >= prev[1].get("output", 0):
+                    claude_best[key] = (model, amounts)
+            else:
+                add_tokens(tokens[model], **amounts)
+                add_tokens(per_session[sid][model], **amounts)
             continue
 
         codex = extract_codex_usage(obj)
@@ -359,13 +495,20 @@ def collect(
                 codex_best[sid] = (model, amounts)
         else:
             add_tokens(tokens[model], **amounts)
+            add_tokens(per_session[sid][model], **amounts)
             session_ids.add(sid)
+
+    for (sid, _), (model, amounts) in claude_best.items():
+        add_tokens(tokens[model], **amounts)
+        add_tokens(per_session[sid][model], **amounts)
 
     for sid, (model, amounts) in codex_best.items():
         add_tokens(tokens[model], **amounts)
+        add_tokens(per_session[sid][model], **amounts)
         session_ids.add(sid)
 
-    return {m: dict(c) for m, c in tokens.items()}, sorted(session_ids)
+    breakdown = {sid: {m: dict(c) for m, c in models.items()} for sid, models in per_session.items()}
+    return {m: dict(c) for m, c in tokens.items()}, sorted(session_ids), breakdown
 
 
 def main() -> int:
@@ -374,32 +517,57 @@ def main() -> int:
     since = parse_ts(args.since)
     until = parse_ts(args.until)
 
-    paths: list[Path] = [Path(s).expanduser() for s in args.session]
-    auto_roots = []
-    if args.claude_root.exists():
-        auto_roots.append(args.claude_root)
-    if args.codex_root.exists():
-        auto_roots.append(args.codex_root)
+    paths: list[Path] = [Path(x).expanduser() for x in args.session]
+    session_threads: dict[str, dict[str, Any]] = {}
+    missing: list[str] = []
 
-    restrict = True
-    if paths:
-        # Explicit sessions are trusted as belonging to this build.
-        tokens, session_ids = collect(paths, args.slug, args.thread_id, since, until, restrict_to_tag=False)
-    else:
-        if not auto_roots:
-            print(
-                "error: no --session paths given, and default Claude/Codex log roots do not exist on this machine.",
-                file=sys.stderr,
-            )
-            return 2
-        if not args.thread_id:
-            print(
-                "warning: no --thread-id and no --session; matching only on slug in file paths/metadata.",
-                file=sys.stderr,
-            )
-        tokens, session_ids = collect(auto_roots, args.slug, args.thread_id, since, until, restrict_to_tag=True)
+    if args.thread_id:
+        if args.t3_db.exists():
+            threads = resolve_t3_threads(args.t3_db, args.thread_id)
+            for app_id, info in threads.items():
+                logs: list[Path] = []
+                for driver, native in info["natives"]:
+                    found = locate_native_logs(driver, native, args.claude_root, args.codex_root)
+                    if not found:
+                        print(f"warning: no log on disk for {driver} session {native} (thread {app_id})", file=sys.stderr)
+                    logs += found
+                    provider = "codex" if "codex" in driver.lower() else "claude"
+                    session_threads[f"{provider}:{native}"] = {"threadId": app_id, "title": info["title"]}
+                if not logs:
+                    missing.append(app_id)
+                paths += logs
+        else:
+            print(f"warning: T3 database {args.t3_db} not found; matching session files that mention a thread id", file=sys.stderr)
+            roots = [r for r in (args.claude_root, args.codex_root) if r.exists()]
+            for tid in args.thread_id:
+                logs = files_mentioning(roots, [tid])
+                if not logs:
+                    missing.append(tid)
+                for log in logs:
+                    session_threads.setdefault(session_key(log, "codex" if "codex" in str(log) else "claude"), {"threadId": tid, "title": None})
+                paths += logs
+    elif not paths:
+        print("error: pass --thread-id (preferred) or --session.", file=sys.stderr)
+        return 2
+
+    # De-duplicate while keeping order.
+    paths = list(dict.fromkeys(paths))
+    tokens, session_ids, breakdown = collect(paths, since, until)
 
     usd, unknown = price(tokens, rates)
+    sessions = []
+    for sid in session_ids:
+        s_usd, _ = price(breakdown.get(sid, {}), rates)
+        meta = session_threads.get(sid, {})
+        sessions.append(
+            {
+                "id": sid,
+                "threadId": meta.get("threadId"),
+                "threadTitle": meta.get("title"),
+                "tokens": breakdown.get(sid, {}),
+                "usdEquivalent": s_usd,
+            }
+        )
     generated = now_denver().isoformat(timespec="seconds")
     report = {
         "slug": args.slug,
@@ -407,6 +575,7 @@ def main() -> int:
         "threadId": args.thread_id[0] if len(args.thread_id) == 1 else None,
         "threadIds": args.thread_id,
         "sessionIds": session_ids,
+        "sessions": sessions,
         "tokens": tokens,
         "usdEquivalent": usd,
         "pricing": {
@@ -422,21 +591,44 @@ def main() -> int:
         f"{args.slug}: {sum(sum(v.values()) for v in tokens.values())} tokens, "
         f"${usd:.2f}, {len(session_ids)} session(s), generated {generated}"
     )
+    for item in sessions:
+        print(f"  {item['id']}  ${item['usdEquivalent']:.2f}  {item['threadTitle'] or ''} {item['threadId'] or ''}".rstrip())
     if unknown:
         print(
             "warning: no public list rate for: " + ", ".join(unknown) + " (counted in tokens, omitted from USD)",
             file=sys.stderr,
         )
-    if not session_ids:
-        print("warning: no matching sessions found.", file=sys.stderr)
 
-    if not args.dry_run:
-        args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(json.dumps(report, indent=2) + "\n")
-        print(f"wrote {args.out}")
-    else:
+    if args.dry_run:
         json.dump(report, sys.stdout, indent=2)
         sys.stdout.write("\n")
+        return 0
+
+    if missing and not args.allow_missing:
+        print(
+            "error: no session log found for: " + ", ".join(missing) + ". Not writing (pass --allow-missing to override).",
+            file=sys.stderr,
+        )
+        return 3
+    if not session_ids:
+        print("error: no matching sessions found. Not writing.", file=sys.stderr)
+        return 3
+    if args.out.exists() and not args.allow_decrease:
+        try:
+            previous = float(json.loads(args.out.read_text()).get("usdEquivalent") or 0)
+        except (ValueError, json.JSONDecodeError):
+            previous = 0.0
+        if usd < previous:
+            print(
+                f"error: new total ${usd:.2f} is lower than ${previous:.2f} in {args.out}; this usually means sessions "
+                "were missed. Not writing (pass --allow-decrease if the drop is real).",
+                file=sys.stderr,
+            )
+            return 4
+
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(report, indent=2) + "\n")
+    print(f"wrote {args.out}")
     return 0
 
 

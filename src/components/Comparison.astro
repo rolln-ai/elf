@@ -1,0 +1,498 @@
+---
+// Before/after for one day, driven by the captures in
+// src/content/days/<slug>/captures/ (see scripts/capture.mjs).
+//  - A desktop/phone switch (radio buttons; CSS :has, no JS needed).
+//  - First screens: a draggable slider when both phases exist; otherwise the
+//    before alone with a "still on the workbench" tag.
+//  - Full pages behind a <details>, so the tall images only load on request.
+import { Picture, Image } from 'astro:assets';
+import { captureDate, captureHost, hasPhase, type DayCaptures, type Device, type Shot } from '../lib/captures';
+
+type Alt = string | { desktop?: string; mobile?: string };
+/** A plain-string alt describes the desktop capture only; per-device objects cover both. */
+const pick = (a: Alt | undefined, d: Device) => (typeof a === 'string' ? (d === 'desktop' ? a : undefined) : a?.[d]);
+
+interface Props {
+  name: string;
+  captures: DayCaptures;
+  /** Show the after phase (only once the day is published and the after set exists). */
+  showAfter: boolean;
+  alts?: { before?: Alt; after?: Alt; beforeFull?: Alt; afterFull?: Alt };
+}
+const { name, captures, showAfter, alts = {} } = Astro.props;
+const after = showAfter && hasPhase(captures.after) ? captures.after : undefined;
+const before = captures.before;
+
+const DEVICES: { key: Device; label: string; widths: number[]; sizes: string; w: number; h: number }[] = [
+  { key: 'desktop', label: 'Desktop', widths: [640, 960, 1440, 2160], sizes: '(min-width: 1240px) 1160px, calc(100vw - 2rem)', w: 1440, h: 900 },
+  { key: 'mobile', label: 'Phone', widths: [390, 780], sizes: '(min-width: 480px) 390px, calc(100vw - 2rem)', w: 390, h: 844 },
+];
+const where = (s?: Shot) => [captureHost(s), captureDate(s) && `captured ${captureDate(s)}`].filter(Boolean).join(', ');
+const firstAlt = (phase: 'before' | 'after', d: Device, s?: Shot) => {
+  const custom = pick(phase === 'before' ? alts.before : alts.after, d);
+  const view = d === 'desktop' ? 'on a 1440 by 900 desktop screen' : 'on a 390 by 844 phone screen';
+  if (custom) return custom;
+  return `${captureHost(s) ?? name} ${phase === 'before' ? 'before the rebuild' : 'after the rebuild'}, first screen ${view}.`;
+};
+const fullAlt = (phase: 'before' | 'after', d: Device, s?: Shot) => {
+  const lead = `The whole ${captureHost(s) ?? name} homepage ${phase === 'before' ? 'before' : 'after'} the rebuild on ${d === 'desktop' ? 'a desktop' : 'a phone'}, top to bottom`;
+  const full = phase === 'before' ? alts.beforeFull : alts.afterFull;
+  const custom = typeof full === 'string' ? full : full?.[d];
+  return custom ? `${lead}: ${custom}` : `${lead}.`;
+};
+const uid = `cmp-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+---
+{before?.desktop?.first && (
+  <div class="cmp" data-cmp>
+    <fieldset class="cmp-switch">
+      <legend class="visually-hidden">Screen size</legend>
+      {DEVICES.map((d, i) => (
+        <label>
+          <input type="radio" name={uid} value={d.key} checked={i === 0} />
+          <span>{d.label}</span>
+        </label>
+      ))}
+    </fieldset>
+
+    {DEVICES.map((d) => {
+      const b = before?.[d.key]?.first;
+      const a = after?.[d.key]?.first;
+      if (!b) return null;
+      return (
+        <div class="cmp-panel" data-device={d.key}>
+          {a ? (
+            <figure class="ba" data-ba>
+              <div class="ba-stage" data-device={d.key}>
+                <Picture class="ba-img" pictureAttributes={{ class: 'ba-pic' }} src={b.img} alt={firstAlt('before', d.key, b)} formats={['avif', 'webp']} fallbackFormat="webp" widths={d.widths} sizes={d.sizes} loading="lazy" decoding="async" draggable="false" />
+                <div class="ba-after-clip">
+                  <Picture class="ba-img" pictureAttributes={{ class: 'ba-pic' }} src={a.img} alt={firstAlt('after', d.key, a)} formats={['avif', 'webp']} fallbackFormat="webp" widths={d.widths} sizes={d.sizes} loading="lazy" decoding="async" draggable="false" />
+                </div>
+                <span class="ba-label ba-label--before" aria-hidden="true">Before</span>
+                <span class="ba-label ba-label--after" aria-hidden="true">After</span>
+                <div class="ba-handle" aria-hidden="true"><i class="ba-ring"></i><span></span></div>
+                <input
+                  class="ba-range"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="50"
+                  step="1"
+                  aria-label={`Compare ${name}'s ${d.label.toLowerCase()} first screen before and after the rebuild. Lower values show more of the rebuild.`}
+                />
+              </div>
+              <figcaption>
+                Drag the seam, or use the arrow keys, to compare.{where(b) && ` Before: ${where(b)}.`}{where(a) && ` After: ${where(a)}.`}
+              </figcaption>
+            </figure>
+          ) : (
+            <figure class="ba ba--solo">
+              <div class="ba-stage" data-device={d.key}>
+                <Picture
+                  class="ba-img"
+                  pictureAttributes={{ class: 'ba-pic' }}
+                  src={b.img}
+                  alt={firstAlt('before', d.key, b)}
+                  formats={['avif', 'webp']} fallbackFormat="webp"
+                  widths={d.widths}
+                  sizes={d.sizes}
+                  loading={d.key === 'desktop' ? 'eager' : 'lazy'}
+                  draggable="false"
+                  fetchpriority={d.key === 'desktop' ? 'high' : undefined}
+                  decoding="async"
+                />
+                <p class="ba-pending paper-tag">The after is still on the workbench.</p>
+              </div>
+              {where(b) && <figcaption>Before: {where(b)}.</figcaption>}
+            </figure>
+          )}
+        </div>
+      );
+    })}
+
+    {(before?.desktop?.full || before?.mobile?.full) && (
+      <details class="cmp-full">
+        <summary>See the whole page, top to bottom</summary>
+        <div class="full-grid">
+          {DEVICES.map((d) =>
+            (['before', 'after'] as const).map((phase) => {
+              const s = (phase === 'before' ? before : after)?.[d.key]?.full;
+              return (
+                <figure class:list={['full', `full--${d.key}`]}>
+                  <figcaption>
+                    <strong>{phase === 'before' ? 'Before' : 'After'}</strong>, {d.label.toLowerCase()}
+                    {s && <> · <a href={s.img.src} rel="noopener">open full size</a></>}
+                  </figcaption>
+                  {s ? (
+                    <div class="full-scroll" tabindex="0" role="region" aria-label={`${phase === 'before' ? 'Before' : 'After'}, ${d.label.toLowerCase()}, full page. Scrollable.`}>
+                      <Image src={s.img} alt={fullAlt(phase, d.key, s)} widths={d.key === 'desktop' ? [720, 1080] : [390, 413]} sizes={d.key === 'desktop' ? '(min-width: 1240px) 560px, calc(100vw - 2rem)' : '390px'} loading="lazy" decoding="async" draggable="false" />
+                    </div>
+                  ) : (
+                    <div class="full-pending paper-tag">The after is still on the workbench.</div>
+                  )}
+                </figure>
+              );
+            })
+          )}
+        </div>
+      </details>
+    )}
+  </div>
+)}
+
+<script>
+  // Before/after slider. The interaction follows Frost UI's Slider: dragging is
+  // direct (no easing), the pointer is captured on press so a drag that leaves
+  // the image keeps working, and a press anywhere on the image jumps the seam
+  // there and carries on as a drag. A native range input (visually hidden)
+  // carries the keyboard and screen-reader behaviour.
+  //
+  // Root cause of the old bug, two parts: (1) --pos was written on the <figure>,
+  // but .ba-stage declares its own --pos: 50%, so the seam never moved on
+  // screen whatever the input did; (2) the screenshots were draggable <img>s,
+  // so a mouse press started the browser's native image drag, which fires
+  // pointercancel at once. --pos now lives on the stage, and images can't drag.
+  const LABEL = (v: number) => `${100 - v}% of the rebuild showing`;
+  for (const fig of document.querySelectorAll<HTMLElement>('[data-ba]')) {
+    if (fig.dataset.baReady) continue;
+    fig.dataset.baReady = '1';
+    const range = fig.querySelector<HTMLInputElement>('.ba-range');
+    const stage = fig.querySelector<HTMLElement>('.ba-stage');
+    if (!range || !stage) continue;
+
+    // The seam follows the pointer to the sub-pixel; the range (step 1) keeps
+    // the rounded value for the keyboard and screen readers.
+    const show = (pct: number) => {
+      stage.style.setProperty('--pos', `${pct}%`);
+      range.setAttribute('aria-valuetext', LABEL(Math.round(pct)));
+    };
+    const render = () => show(Number(range.value));
+    const fromX = (clientX: number) => {
+      const r = stage.getBoundingClientRect();
+      const pct = Math.min(100, Math.max(0, ((clientX - r.left) / r.width) * 100));
+      range.value = String(Math.round(pct));
+      show(pct);
+    };
+
+    let active: number | null = null;
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.preventDefault(); // no native image drag, no text selection, no focus flash
+      active = e.pointerId;
+      stage.setPointerCapture(e.pointerId);
+      stage.classList.add('is-dragging');
+      range.focus({ preventScroll: true });
+      fromX(e.clientX);
+    });
+    stage.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== active) return;
+      e.preventDefault();
+      fromX(e.clientX);
+    });
+    const end = (e: PointerEvent) => {
+      if (e.pointerId !== active) return;
+      active = null;
+      stage.classList.remove('is-dragging');
+      if (stage.hasPointerCapture(e.pointerId)) stage.releasePointerCapture(e.pointerId);
+    };
+    stage.addEventListener('pointerup', end);
+    stage.addEventListener('pointercancel', end);
+    stage.addEventListener('lostpointercapture', end);
+    stage.addEventListener('dragstart', (e) => e.preventDefault());
+    range.addEventListener('input', render);
+    render();
+  }
+</script>
+
+<style>
+  .cmp-switch {
+    display: inline-flex;
+    gap: 0.4rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    border: 0;
+  }
+  .cmp-switch label {
+    position: relative;
+    cursor: pointer;
+  }
+  .cmp-switch input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .cmp-switch span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.4rem 1rem;
+    border-radius: 3px;
+    background: var(--wall-2);
+    color: var(--paper-dim);
+    font-weight: 700;
+    box-shadow: inset 0 0 0 1px var(--wall-3);
+  }
+  .cmp-switch input:checked + span {
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 6px 12px -8px rgb(0 0 0 / 0.8);
+  }
+  .cmp-switch input:focus-visible + span {
+    outline: 3px solid var(--candle);
+    outline-offset: 3px;
+  }
+  .cmp-panel[data-device='mobile'] {
+    display: none;
+  }
+  .cmp:has(input[value='mobile']:checked) .cmp-panel[data-device='mobile'] {
+    display: block;
+  }
+  .cmp:has(input[value='mobile']:checked) .cmp-panel[data-device='desktop'] {
+    display: none;
+  }
+
+  .ba {
+    margin: 0;
+  }
+  .ba-stage {
+    --pos: 50%;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--wall-2);
+    box-shadow:
+      0 0 0 6px var(--wood),
+      0 30px 60px -30px rgb(0 0 0 / 0.9);
+    aspect-ratio: 1440 / 900;
+  }
+  .ba-stage[data-device='mobile'] {
+    aspect-ratio: 390 / 844;
+    max-width: 390px;
+    margin-inline: auto;
+    border-radius: 22px;
+  }
+  .ba-stage :global(.ba-pic),
+  .ba-stage :global(.ba-img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .ba-after-clip {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 0 0 var(--pos));
+  }
+  .ba-handle {
+    touch-action: none;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 3px;
+    translate: -50% 0;
+    background: var(--candle);
+    box-shadow: 0 0 18px rgb(255 197 97 / 0.7);
+    pointer-events: none;
+  }
+  .ba-handle span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: var(--candle);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.5);
+  }
+  /* A frosted ring around the knob, after Frost UI's glass menu tier. */
+  .ba-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 62px;
+    height: 62px;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: rgb(255 250 240 / 0.24);
+    border: 1px solid rgb(255 255 255 / 0.45);
+    backdrop-filter: blur(16px) saturate(1.8);
+    -webkit-backdrop-filter: blur(16px) saturate(1.8);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.28);
+  }
+  .ba-handle span {
+    transition: scale 160ms var(--ease-out);
+  }
+  .is-dragging .ba-handle span {
+    scale: 1.1;
+  }
+  .ba-handle span::before,
+  .ba-handle span::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border: solid var(--ink);
+    border-width: 0 0 2.5px 2.5px;
+  }
+  .ba-handle span::before {
+    left: 11px;
+    translate: 0 -50%;
+    rotate: 45deg;
+  }
+  .ba-handle span::after {
+    right: 11px;
+    translate: 0 -50%;
+    rotate: -135deg;
+  }
+  /* Keyboard and screen readers only: the stage takes every pointer. */
+  .ba-range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  /* The stage is the track: it alone receives pointer input. */
+  [data-ba] .ba-stage {
+    cursor: ew-resize;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  [data-ba] .ba-stage :global(img),
+  [data-ba] .ba-stage :global(picture),
+  .ba-after-clip,
+  .ba-label {
+    pointer-events: none;
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+  /* On a phone, keep the tall phone-frame slider shorter than the screen so
+     there is always page left above or below it to scroll with. */
+  @media (max-width: 34rem) {
+    .ba-stage[data-device='mobile'] {
+      width: min(100%, calc(68svh * 390 / 844));
+    }
+  }
+  .ba-stage:has(.ba-range:focus-visible) .ba-handle span {
+    outline: 3px solid var(--paper);
+    outline-offset: 3px;
+  }
+  .ba-label {
+    position: absolute;
+    bottom: 0.9rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 3px;
+    font-size: var(--step--1);
+    font-weight: 700;
+    pointer-events: none;
+  }
+  .ba-label--before {
+    left: 0.9rem;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .ba-label--after {
+    right: 0.9rem;
+    background: var(--candle);
+    color: var(--ink);
+  }
+  figcaption {
+    margin-top: 0.8rem;
+    font-size: var(--step--1);
+    color: var(--paper-mute);
+  }
+  .ba-stage[data-device='mobile'] + figcaption {
+    text-align: center;
+  }
+
+  /* Building: a small tag pinned to the corner; the before stays readable. */
+  .ba-pending {
+    position: absolute;
+    right: 0.9rem;
+    bottom: 0.9rem;
+    max-width: 15rem;
+    margin: 0;
+    padding: 0.6rem 0.9rem 0.65rem 2.1rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--step-0);
+    line-height: 1.2;
+    rotate: -2deg;
+    filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.45));
+  }
+  .ba-pending::before {
+    left: 0.8rem;
+  }
+  @media (max-width: 34rem) {
+    .ba-pending {
+      max-width: 10.5rem;
+      font-size: var(--step--1);
+      right: 0.5rem;
+      bottom: 0.5rem;
+    }
+  }
+  .ba-stage[data-device='mobile'] .ba-pending {
+    max-width: 10.5rem;
+    font-size: var(--step--1);
+  }
+
+  /* Full pages, opened on request. */
+  .cmp-full {
+    margin-top: 1.75rem;
+    border-top: 1px solid var(--wall-3);
+  }
+  .cmp-full summary {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--candle);
+  }
+  .full-grid {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    padding-block: 0.5rem 1rem;
+  }
+  .full {
+    margin: 0;
+    min-width: 0;
+  }
+  .full figcaption {
+    margin: 0 0 0.5rem;
+  }
+  .full figcaption a {
+    color: var(--candle);
+  }
+  .full-scroll {
+    max-height: min(75vh, 720px);
+    overflow: auto;
+    border: 6px solid var(--wood);
+    border-radius: 6px;
+    background: #fff;
+    overscroll-behavior: contain;
+  }
+  .full--mobile .full-scroll {
+    max-width: 390px;
+  }
+  .full-scroll :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  .full-pending {
+    padding: 1rem 1rem 1rem 2.4rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+</style>

@@ -33,32 +33,34 @@ const doors = [
   og="get-involved"
   current="involved"
 >
+  <!-- The three doors (gear, time, funds) are the page's way in, so they sit
+       in the hero under the lede and end on the photo's bottom edge. Rows
+       with an ink rule and an ink chip; the funds chip is orange because it
+       leads to giving. On phones they follow the photo. -->
   <PageHero
     title="Get Involved"
     lede="One thing remains true throughout generations and cultures, it takes a village to raise children. WeeCycle is and will continue to be a part of that village for many families across Colorado."
     photo="volunteer-group"
     photoAlt="A group of volunteers in matching shirts at the WeeCycle warehouse"
     caption="A volunteer group at the WeeCycle warehouse."
-  />
-
-  <!-- Three doors (gear, time, funds): paper blocks with an ink rule and an
-       ink arrow chip; the funds chip is orange because it leads to giving. -->
-  <section class="section ways" aria-label="Ways to get involved">
-    <ul class="wrap doors">
+    phoneActionLast
+  >
+    <ul class="doors" aria-label="Ways to get involved">
       {
         doors.map((d) => (
           <li>
             <a class:list={['door', { 'door-money': d.money }]} href={d.href}>
               <span class="door-title">{d.title}</span>
               <span class="chip"><Arrow /></span>
-              <span class="door-body">{d.body}</span>
-              <span class="door-cta">{d.cta}</span>
+              <span class="door-body">
+                {d.body} <span class="door-cta">{d.cta}</span>
+              </span>
             </a>
           </li>
         ))
       }
     </ul>
-  </section>
+  </PageHero>
 
   <section class="section" aria-labelledby="more-title">
     <div class="wrap grid">
@@ -101,11 +103,10 @@ const doors = [
 <style>
   .doors {
     list-style: none;
-    margin-block: 0;
+    margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--s6) var(--gap);
+    gap: 0;
   }
   .door {
     --door: var(--ink);
@@ -116,8 +117,7 @@ const doors = [
     column-gap: 16px;
     row-gap: 8px;
     align-content: start;
-    height: 100%;
-    padding-top: 20px;
+    padding: 14px 0 20px;
     border-top: 3px solid var(--ink);
     color: var(--ink);
     text-decoration: none;
@@ -151,18 +151,18 @@ const doors = [
     width: 20px;
     height: 20px;
   }
+  /* Small (15px) so all three rows fit the first screen at 1440x900, as
+     the review's M2 row budget assumes. */
   .door-body {
     grid-column: 1 / -1;
     font-size: var(--small);
     line-height: 1.45;
     color: var(--plum);
-    max-width: 44ch;
   }
   .door-cta {
-    grid-column: 1 / -1;
-    margin-top: 4px;
     font-weight: 600;
-    font-size: var(--small);
+    color: var(--ink);
+    white-space: nowrap;
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 4px;
@@ -175,11 +175,6 @@ const doors = [
   .door:hover .chip,
   .door:focus-visible .chip {
     background: var(--chip-hover);
-  }
-  @media (max-width: 899px) {
-    .doors {
-      grid-template-columns: 1fr;
-    }
   }
   .sub {
     font-size: var(--h3);

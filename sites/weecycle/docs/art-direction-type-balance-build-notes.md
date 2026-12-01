@@ -26,7 +26,7 @@ Also kept: noindex as both the robots meta tag and the `X-Robots-Tag` header (ch
 | Get Help | 5,246 | 6,301 |
 | Distribution Calendar | 3,513 | 5,667 |
 | Partners | 18,777 | 25,007 |
-| Get Involved | 3,309 | 4,442 |
+| Get Involved | 3,012 | 4,307 |
 | Gear Donations | 8,864 | 10,855 |
 | Volunteer | 3,839 | 5,030 |
 | Donate | 4,860 | 5,901 |
@@ -44,7 +44,7 @@ Home at 390, by section: hero 702, campaign 1,033, events 1,077, journey 3,835, 
 - **Impact ledger.** The doc places the 2×2 figures in columns 7 to 12 and estimates "7,112,288" at about 335px at 96px. In Bricolage tabular figures it measures about 384px, wider than the 305px cell. The ledger uses the §5.1 title pattern instead (title 1 to 4, figures 6 to 12, 360px cells), each figure is capped at its cell width (`min(var(--figure), 24.4cqi)`), and the grid drops to one column where two cells would be narrower than 336px.
 - **Scrolled header.** The header is 72px and shows 64px once scrolled, as specified, but it does this by sticking 8px higher (`top: -8px`) rather than changing its height. Changing the height would push the page down 8px on every scroll (a layout shift).
 - **Donate on phones.** The direction puts the doors and the full-width photo on the phone's first screen, so the campaign's Donate today now starts at 1,153px (D1 had it at 984). To keep a way to give on the first screen, the header's orange Donate stays visible beside Menu on phones instead of inside the menu. This also follows §5.4 ("Donate is the orange button").
-- **Get Involved doors.** Three doors in a 3-up grid do not fit inside the hero's columns 1 to 7, so they sit in their own full-width section directly under the hero. WeeCycle's link labels ("Learn How", "Volunteer", "Be A Difference Maker") stay under each description.
+- **Get Involved doors.** First built as a 3-up section under the hero; moved into the hero as stacked rows after the design review (M2, below).
 - **Partners.** The D3 sticky filter column stays in columns 1 to 3, so the directory uses columns 5 to 12 with the 4/8 split inside each row, rather than 1 to 12. There are no index letters on the page to restyle. The deep-link highlight changed from an inset `box-shadow` to a left border.
 - **Journey frame.** The square frame is `width: min(100%, 72vh)` with `aspect-ratio: 1`, so it stays square on short windows instead of becoming a 642×561 box.
 - **Hero A captions** hang under the photo (absolutely positioned) so the action lines up with the photo's bottom edge, not the caption's.
@@ -52,6 +52,14 @@ Home at 390, by section: hero 702, campaign 1,033, events 1,077, journey 3,835, 
 - **Donate "sounds".** The section title is placed in columns 1 to 4 by the grid while the list stays first in the source order, so screen readers still hear the sounds before the line that answers them.
 - **Demo note link** is paper with an underline instead of peach, because peach is no longer used for type.
 - **Lauren's photo (Volunteer).** WeeCycle's file `volunteer-lauren.jpg` is itself cut to a circle on white, which showed as a round mask with white corners on paper. The page now shows the square inside the circle (CSS `scale(1.415)` inside a square frame), so there is no mask and both faces stay in frame. The CMS file is unchanged. A scan of every photo found no other white-cornered source.
+
+## Design review must-fixes (M1, M2)
+
+From the Opus design review of this pass (`sites/weecycle/docs/design-review-type-balance.md` on `t3/weecycle-design-review-type-balance` at `90a11bf`, reviewing `dpl_GPM31PPRMgRzMvcmVzTkgpRWht4U`). Fixed on deploy `dpl_9aVDDsn3XSrsynDjWDhjMeBLsBCB`; the should-fixes and nits were left alone.
+
+- **M1. Layout B H1 floating over empty paper.** The H1 and the right-hand lede and actions now both use `align-self: last baseline` (with `end` as the fallback), so the H1's last baseline sits on the same line as the last action and the space above a short H1 reads as top margin. Measured at 1440×900, H1 baseline against last-action baseline: Get Help 433 / 430.5 ("Get Help" now y 381 to 433, beside "Find baby gear through our partners"), Donate 342.9 / 342.9, About 277.8 / 275.3, Programs 443.3 / 440.9. The 2.5px left on text links is their underline padding. Checked at 1024×768 as well, with no overflow; phones are unchanged because B stacks.
+- **M2. Get Involved had no way in on the first screen.** The Gear, Time and Funds doors are stacked rows in the hero's left column under the lede: a 3px ink rule, the title in `--h3`, the description in `--small` with WeeCycle's link label ("Learn How", "Volunteer", "Be A Difference Maker") at its end, and the chip. At 1440×900 they run from y 398 to 839 and end on the photo's bottom edge. `--body` descriptions were tried first (the review's S6 allowance), but the rows grew to 170 to 197px and the last door ended at y 935, below the fold, so the page keeps `--small` as M2's row budget assumes. The Funds chip stays orange and links to `/donate/`. On phones the doors follow the photo, as before (PageHero's new `phoneActionLast` option).
+- **Layout A photos now stretch with the left column.** To make "the action ends on the photo's bottom edge" hold whatever the left column's height, the layout A photo fills its grid area (absolutely positioned inside the figure) with the hero clamp as its minimum. Get Involved's photo grows to 690px to meet the doors; Gear Donations and Volunteer keep 640px with their actions ending on it (y 827). Phones keep the 3:2 photo.
 
 ## Files
 

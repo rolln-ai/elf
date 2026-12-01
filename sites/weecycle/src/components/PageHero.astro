@@ -23,8 +23,10 @@ interface Props {
   size?: 'display' | 'h1';
   position?: string;
   crumbs?: { href: string; label: string }[];
+  /** Phones only: put the action after the photo (Get Involved's doors). */
+  phoneActionLast?: boolean;
 }
-const { title, lede, photo, photoAlt = '', caption, crumbs = [] } = Astro.props;
+const { title, lede, photo, photoAlt = '', caption, crumbs = [], phoneActionLast = false } = Astro.props;
 const size = Astro.props.size ?? (title.trim().split(/\s+/).length <= 4 ? 'display' : 'h1');
 const img = photo ? getPhoto(photo) : undefined;
 const portrait = img ? img.height > img.width * 1.05 : false;
@@ -40,7 +42,7 @@ const widths = img ? [480, 760, 1100, 1500, 1920].filter((w) => w < img.width).c
 const hasAside = Astro.slots.has('aside');
 ---
 
-<section class:list={['page-hero', `layout-${layout}`, { 'has-aside': hasAside }]}>
+<section class:list={['page-hero', `layout-${layout}`, { 'has-aside': hasAside, 'phone-action-last': phoneActionLast }]}>
   <div class="wrap grid ph-grid">
     {
       crumbs.length > 0 && (
@@ -172,9 +174,19 @@ const hasAside = Astro.slots.has('aside');
     grid-row: 2 / span 3;
     position: relative;
   }
+  /* The photo is at least the home hero's height and stretches with the
+     left column, so the action always ends on the photo's bottom edge. */
+  .layout-a .ph-photo {
+    align-self: stretch;
+    min-height: clamp(520px, calc(100svh - 260px), 660px);
+  }
+  .layout-a .ph-photo :global(picture) {
+    display: contents;
+  }
   .layout-a .ph-photo :global(img) {
-    aspect-ratio: 4 / 5;
-    height: clamp(520px, calc(100svh - 260px), 660px);
+    position: absolute;
+    inset: 0;
+    height: 100%;
   }
   /* The caption hangs under the photo so the photo's bottom edge, not the
      caption's, is what the action lines up with. */
@@ -189,15 +201,21 @@ const hasAside = Astro.slots.has('aside');
   }
 
   /* B. Landscape: title row, then the wide photo */
+  /* The statement on the left and the reading on the right rest on one
+     line: the H1's last baseline sits level with the last action's
+     baseline, and the space above a short H1 reads as top margin
+     (design-review-type-balance M1). */
   .layout-b .ph-title {
     grid-column: 1 / span 7;
     grid-row: 2;
-    align-self: start;
+    align-self: end;
+    align-self: last baseline;
   }
   .layout-b .ph-side {
     grid-column: 8 / -1;
     grid-row: 2;
     align-self: end;
+    align-self: last baseline;
   }
   .layout-b .ph-photo {
     grid-column: 1 / -1;
@@ -255,6 +273,13 @@ const hasAside = Astro.slots.has('aside');
     .ph-photo :global(img) {
       aspect-ratio: 3 / 2 !important;
       height: auto !important;
+      min-height: 0 !important;
+    }
+    .layout-a .ph-photo {
+      min-height: 0;
+    }
+    .layout-a .ph-photo :global(img) {
+      position: static;
     }
     .layout-a .ph-photo figcaption {
       position: static;
@@ -264,6 +289,22 @@ const hasAside = Astro.slots.has('aside');
     }
     .ph-aside {
       margin-top: 32px;
+    }
+    /* Opt-in: H1 and lede, then the photo, then the action. */
+    .phone-action-last .ph-side {
+      display: contents;
+    }
+    .phone-action-last .ph-lede {
+      grid-column: 1 / -1;
+      margin-top: 16px;
+    }
+    .phone-action-last .ph-photo {
+      order: 1;
+    }
+    .phone-action-last .ph-action {
+      grid-column: 1 / -1;
+      order: 2;
+      margin-top: 48px;
     }
   }
 </style>

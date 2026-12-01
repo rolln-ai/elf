@@ -126,7 +126,7 @@ Still optional, for Haydn: connect Vercel's Git integration with production bran
 - Design review and AI-slop audit, with resolutions and the brand rationale: [docs/design-review.md](docs/design-review.md)
 - Security review, with resolutions: [docs/security-review.md](docs/security-review.md)
 - Hub link check: [docs/redirect-check.md](docs/redirect-check.md)
-- Tokens: [usage.json](usage.json) covers the build thread (`mcp:launch:04a3e55c…`), the design review (`mcp:launch:d06895fc…`), and the security review (`mcp:launch:55931189…`), from their Claude Code session logs, priced at public list rates. Snapshot at 6:26 pm Nov 30: 131,694,430 tokens on Claude Opus 5.5 across 4 sessions, $54.41 at list price. Most of that (129.2M) is cache reads. Regenerate it with `elf-usage.py` (see `token-tracking.md`) if more work happens in these threads.
+- Tokens: [usage.json](usage.json) covers all four hub threads. The build thread (`mcp:launch:04a3e55c…`) and the earlier build thread it replaced (`mcp:launch:f449cd05…`) are in it, plus the design review (`mcp:launch:d06895fc…`) and security review (`mcp:launch:55931189…`). That's 4 Claude Code sessions, resolved through T3's state database. Snapshot at 8:21 pm Nov 30 (America/Denver): 106,268,701 tokens on Claude Opus 5.5 ($36.50 at list price), most of it (104.9M) cache reads. The build thread keeps growing while it works, so regenerate it at handoff. Regenerate with the command in `token-tracking.md`; it lists every session it counts.
 
 ## Deploy log
 

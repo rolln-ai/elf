@@ -10,7 +10,7 @@ Each December rebuild, including the `elf.rolln.ai` hub, runs in its own T3 Code
 
 1. Create a dedicated T3 project on mini-2024, "Elf Day," bound to a local workspace such as `/Users/hstrauss/Documents/Github/elf` (and later one workspace or worktree per nonprofit repo, or a monorepo — see "T3 project setup").
 2. Launch **one T3 thread per build**, titled with a stable slug, for example `Elf Day: hub` and `Elf Day: weecycle`. Do not reuse those threads for unrelated work. After the first preview, run two more threads for the same slug — `Elf Day: {slug} design review` and `Elf Day: {slug} security review` — and attribute their usage to the same `usage.json`. See `BUILD_STANDARD.md`.
-3. When the build is handed off, run `elf-usage.py --slug weecycle --thread-id <build-thread-id> --thread-id <design-review-thread-id> --thread-id <security-review-thread-id> --out usage.json` on mini-2024 (or pass each review session with `--session`). The script sums only those sessions, prices them, and writes `usage.json`.
+3. When the build is handed off, run `elf-usage.py --slug weecycle --title WeeCycle --thread-id <id> ... --out sites/weecycle/usage.json` with **every** thread that worked on the build: the build thread and any thread it replaced, art direction, and every design and security review pass. The script sums only those sessions, prices them, and writes `usage.json`. Hub threads go in the hub's own `usage.json`, even when they mention a nonprofit.
 
 ### What T3 itself exposes
 
@@ -24,13 +24,23 @@ So T3 is the right *unit of attribution* (one thread = one build), but the actua
 
 ### Mapping a T3 thread to local sessions
 
-Until the on-machine inspection finishes (see blockers), the intended match order is:
+Verified on this Mac on Nov 30, 2026, while pricing WeeCycle. The provider logs never contain the T3 thread id (`mcp:launch:<hex>`), so a thread can't be matched by searching log lines. T3 keeps the mapping in its own state database:
 
-1. A session file or metadata field that contains the T3 `threadId`.
-2. Sessions whose working directory is the Elf Day workspace or that day's worktree, started between the thread's `createdAt` and last `completedAt`.
-3. An explicit `--session` path list, for when a build used a session the heuristic missed.
+- Database: `~/.t3/userdata/statev2.sqlite`. The older `state.sqlite` beside it stopped updating on Oct 9, 2026.
+- `orchestration_v2_projection_threads`: `thread_id` (the `mcp:launch:` id) and `title`.
+- `orchestration_v2_projection_provider_threads`: one row per provider thread of an app thread. `payload_json.nativeThreadRef` holds `{ driver, nativeId }`. For `claudeAgent` the `nativeId` is the Claude Code session uuid. The log is `~/.claude/projects/<encoded cwd>/<nativeId>.jsonl`, plus `<nativeId>/**/*.jsonl` for subagent sidechains. For `codex` it is the rollout id in `~/.codex/sessions/YYYY/MM/DD/rollout-*-<nativeId>.jsonl`.
+- `orchestration_v2_projection_subagents.child_thread_id`: child threads, which the script follows.
 
-The script records every session id it counted, so the hub and the repo stay auditable.
+A thread that was stopped and relaunched gets a new `mcp:launch:` id and a new session. Pass both ids. Compaction keeps the same Claude session file.
+
+`elf-usage.py` resolves each `--thread-id` this way and counts every usage record in each matched session file. Full ids or unique hex prefixes of at least 8 characters both work. It refuses to write when a thread resolves to no log, or when the new total is lower than the existing `usage.json`. Pass `--allow-missing` or `--allow-decrease` only on purpose. The output lists every counted session with its thread, title, tokens and dollar figure.
+
+Two more traps the script now handles:
+
+- **Repeated usage lines.** Claude Code writes one log line per content block of a response and repeats the same `message.usage` on each. The hub's build session had 517 usage lines for 237 responses. Summing every line overcounts about 2×. The script counts each `message.id` once per session. (The hub's first `usage.json`, $54.41 on Nov 30, had this overcount. The deduped figure is $35.75.)
+- **Native session changes.** Each run attempt (`orchestration_v2_projection_run_attempts.payload_json.nativeThreadId`) records the native session it ran in. The provider-thread row keeps only the latest, so the script reads the attempts too.
+
+The first draft filtered log *lines* for the thread id or slug. Assistant usage lines carry neither, so a run without `--session` counted only stray lines: WeeCycle came out at $2.53 against about $86 of real usage. That filter is gone.
 
 ## Local log locations (pending on-machine confirmation)
 

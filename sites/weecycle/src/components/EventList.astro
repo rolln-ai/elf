@@ -47,7 +47,7 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
                   {weekday.format(d.start)}, {month.format(d.start)} {day.format(d.start)}, {time.format(d.start)} to {time.format(d.end)}
                 </time>
               </p>
-              <p class="tt-attrs t-label">{attrs.join(' · ')}</p>
+              <p class="tt-attrs">{attrs.join(' · ')}</p>
               {!compact && e.body && <p class="tt-desc">{e.body}</p>}
               <p class="tt-links">
                 <a href={mapsUrl(d.address)} rel="noopener" class="tt-addr">
@@ -80,34 +80,38 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
   }
   .tt-row {
     display: grid;
-    grid-template-columns: minmax(7.5ch, 2.2fr) 6fr;
+    grid-template-columns: minmax(6ch, 1.6fr) 6fr;
     gap: var(--gap);
-    padding-block: clamp(20px, 2.6vw, 32px);
+    padding-block: 22px;
     border-bottom: 1px solid var(--hairline);
   }
   .tt-row[hidden] {
     display: none;
   }
+  /* Dates scan down one left edge: --h2, Bricolage 500, tabular. */
   .tt-date {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: 900;
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
-    line-height: 0.9;
-    letter-spacing: -0.04em;
+    font-weight: 500;
+    font-size: var(--h2);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
   .tt-place {
-    font-size: clamp(1.5rem, 2.4vw, 2.1rem);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    margin-bottom: 6px;
+    font-size: var(--h3);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
   }
   .tt-venue {
     display: block;
-    font-weight: 300;
+    font-size: var(--lede);
+    font-weight: 400;
+    line-height: 1.38;
+    letter-spacing: -0.005em;
   }
   .tt-cancel {
     color: var(--orange-deep);
@@ -117,12 +121,15 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
     font-variant-numeric: tabular-nums;
   }
   .tt-attrs {
-    margin: 0 0 10px;
+    margin: 0 0 12px;
+    font-family: var(--font-body);
+    font-size: var(--small);
+    font-weight: 400;
     color: var(--plum);
   }
   .tt-desc {
-    font-size: 1rem;
-    max-width: 70ch;
+    font-size: var(--small);
+    max-width: 66ch;
   }
   .tt-links {
     display: flex;
@@ -139,6 +146,7 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
     .tt-row {
       grid-template-columns: 1fr;
       gap: 8px;
+      padding-block: 18px;
     }
   }
 </style>

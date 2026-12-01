@@ -1,7 +1,16 @@
 ---
-// Interior page opening: a big H1, the lede in Voice, one primary action
-// (the page's job, passed in the default slot), then one WeeCycle photo,
-// uncropped, with a museum-label caption.
+// Interior page opening (art-direction-type-balance §6.1). The layout is
+// picked from the photo:
+//   A. portrait photo  -> 7/5 split like the home hero: crumbs, H1, lede and
+//      action in columns 1-7, the photo at 4:5 in columns 8-12. The H1's cap
+//      top sits on the photo top and the action's bottom on the photo bottom.
+//   B. landscape photo -> H1 in 1-7 with the lede and action in 8-12 resting
+//      on its last line, then the photo across 1-12 at 21:9.
+//   C. no photo        -> H1 in 1-8 (1-7 with an aside), lede and action
+//      under it; an optional `aside` slot fills 9-12 (Contact's details).
+// Photos are cropped to their frame, never through a face (object-position
+// per photo). The H1 is Display for titles of four words or fewer, H1 for
+// longer ones, unless `size` says otherwise.
 import { Picture } from 'astro:assets';
 import { getPhoto } from '../lib/images';
 
@@ -11,16 +20,28 @@ interface Props {
   photo?: string;
   photoAlt?: string;
   caption?: string;
-  size?: 'statement' | 'title';
+  size?: 'display' | 'h1';
+  position?: string;
   crumbs?: { href: string; label: string }[];
 }
-const { title, lede, photo, photoAlt = '', caption, size = 'statement', crumbs = [] } = Astro.props;
+const { title, lede, photo, photoAlt = '', caption, crumbs = [] } = Astro.props;
+const size = Astro.props.size ?? (title.trim().split(/\s+/).length <= 4 ? 'display' : 'h1');
 const img = photo ? getPhoto(photo) : undefined;
 const portrait = img ? img.height > img.width * 1.05 : false;
+const layout = !img ? 'c' : portrait ? 'a' : 'b';
+const positions: Record<string, string> = {
+  'drive-thru-distribution': '50% 55%',
+  'team-at-van': '50% 40%',
+  'van-market': '50% 50%',
+  'handing-diapers': '50% 35%',
+};
+const position = Astro.props.position ?? (photo && positions[photo]) ?? (portrait ? '50% 30%' : '50% 50%');
+const widths = img ? [480, 760, 1100, 1500, 1920].filter((w) => w < img.width).concat(Math.min(img.width, 1920)) : [];
+const hasAside = Astro.slots.has('aside');
 ---
 
-<section class="page-hero">
-  <div class="wrap grid">
+<section class:list={['page-hero', `layout-${layout}`, { 'has-aside': hasAside }]}>
+  <div class="wrap grid ph-grid">
     {
       crumbs.length > 0 && (
         <nav aria-label="Breadcrumb" class="crumbs">
@@ -37,29 +58,41 @@ const portrait = img ? img.height > img.width * 1.05 : false;
         </nav>
       )
     }
-    <h1 class:list={['ph-title', size === 'statement' ? 't-statement' : 't-title']}>{title}</h1>
-    {lede && <p class="ph-lede t-voice">{lede}</p>}
+    <h1 class:list={['ph-title', size === 'display' ? 't-display' : 't-h1']}>{title}</h1>
     {
-      Astro.slots.has('default') && (
-        <div class="ph-action">
-          <slot />
+      (lede || Astro.slots.has('default')) && (
+        <div class="ph-side">
+          {lede && <p class="ph-lede t-lede">{lede}</p>}
+          {Astro.slots.has('default') && (
+            <div class="ph-action">
+              <slot />
+            </div>
+          )}
         </div>
       )
     }
     {
       img && (
-        <figure class:list={['plate', 'ph-photo', { portrait }]}>
+        <figure class="plate ph-photo">
           <Picture
             src={img}
             alt={photoAlt}
             formats={['avif', 'webp']}
-            widths={[480, 760, 1100, 1500]}
-            sizes={portrait ? '(max-width: 760px) 92vw, 46vw' : '(max-width: 760px) 92vw, 80vw'}
+            widths={widths}
+            sizes={portrait ? '(max-width: 899px) calc(100vw - 32px), 37vw' : '(max-width: 899px) calc(100vw - 32px), 92vw'}
             loading="eager"
             fetchpriority="high"
+            style={`object-position:${position}`}
           />
           {caption && <figcaption>{caption}</figcaption>}
         </figure>
+      )
+    }
+    {
+      hasAside && (
+        <div class="ph-aside">
+          <slot name="aside" />
+        </div>
       )
     }
   </div>
@@ -67,10 +100,12 @@ const portrait = img ? img.height > img.width * 1.05 : false;
 
 <style>
   .page-hero {
-    padding-top: clamp(40px, 7vw, 112px);
+    padding-top: 48px;
+    padding-bottom: calc(var(--section) / 2);
   }
   .crumbs {
     grid-column: 1 / -1;
+    grid-row: 1;
   }
   .crumbs ol {
     display: flex;
@@ -78,9 +113,9 @@ const portrait = img ? img.height > img.width * 1.05 : false;
     gap: 6px;
     list-style: none;
     padding: 0;
-    margin: 0 0 20px;
+    margin: 0 0 16px;
     font-size: var(--label);
-    font-weight: 700;
+    font-weight: 600;
   }
   .crumbs li + li::before {
     content: '/';
@@ -90,36 +125,145 @@ const portrait = img ? img.height > img.width * 1.05 : false;
   .crumbs a {
     color: var(--plum);
   }
-  .ph-title {
-    grid-column: 1 / span 10;
-  }
-  .ph-title.t-title {
-    font-size: clamp(2.75rem, 7vw, 7rem);
-    font-weight: 900;
-    line-height: 0.9;
-    letter-spacing: -0.04em;
-  }
   .ph-lede {
-    grid-column: 1 / span 8;
-    margin: clamp(20px, 3vw, 40px) 0 0;
+    margin: 0;
     color: var(--ink);
   }
   .ph-action {
+    margin-top: 32px;
+  }
+  .ph-photo :global(img) {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+  }
+  /* Cap top of the H1 on the photo top (A) / a clean top edge (B, C). */
+  .ph-title {
+    text-box: trim-both cap alphabetic;
+  }
+  @supports not (text-box: trim-both cap alphabetic) {
+    .ph-title {
+      margin-top: -0.16em;
+    }
+  }
+
+  /* A. Portrait: 7/5 split */
+  .layout-a .ph-grid {
+    grid-template-rows: auto auto auto 1fr;
+  }
+  .layout-a .ph-title {
+    grid-column: 1 / span 7;
+    grid-row: 2;
+  }
+  .layout-a .ph-side {
+    grid-column: 1 / span 7;
+    grid-row: 3 / span 2;
+    display: flex;
+    flex-direction: column;
+    margin-top: 32px;
+  }
+  .layout-a .ph-action {
+    margin-top: auto;
+    padding-top: 32px;
+  }
+
+  .layout-a .ph-photo {
+    grid-column: 8 / -1;
+    grid-row: 2 / span 3;
+    position: relative;
+  }
+  .layout-a .ph-photo :global(img) {
+    aspect-ratio: 4 / 5;
+    height: clamp(520px, calc(100svh - 260px), 660px);
+  }
+  /* The caption hangs under the photo so the photo's bottom edge, not the
+     caption's, is what the action lines up with. */
+  .layout-a .ph-photo figcaption {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+  }
+  .layout-a {
+    padding-bottom: calc(var(--section) / 2 + 24px);
+  }
+
+  /* B. Landscape: title row, then the wide photo */
+  .layout-b .ph-title {
+    grid-column: 1 / span 7;
+    grid-row: 2;
+    align-self: start;
+  }
+  .layout-b .ph-side {
+    grid-column: 8 / -1;
+    grid-row: 2;
+    align-self: end;
+  }
+  .layout-b .ph-photo {
     grid-column: 1 / -1;
-    margin-top: clamp(24px, 3vw, 40px);
+    grid-row: 3;
+    margin-top: 48px;
   }
-  .ph-photo {
-    grid-column: 1 / -1;
-    margin-top: clamp(48px, 7vw, 112px);
+  .layout-b .ph-photo :global(img) {
+    aspect-ratio: 21 / 9;
   }
-  .ph-photo.portrait {
-    grid-column: 4 / span 6;
+
+  /* C. No photo */
+  .layout-c .ph-title {
+    grid-column: 1 / span 8;
+    grid-row: 2;
   }
-  @media (max-width: 760px) {
+  .layout-c.has-aside .ph-title {
+    grid-column: 1 / span 7;
+  }
+  .layout-c .ph-side {
+    grid-column: 1 / span 7;
+    grid-row: 3;
+    margin-top: 24px;
+  }
+  .layout-c .ph-aside {
+    grid-column: 9 / -1;
+    grid-row: 2 / span 2;
+    align-self: start;
+  }
+
+  @media (max-width: 899px) {
+    .page-hero {
+      padding-top: 24px;
+    }
+    .ph-grid {
+      grid-template-rows: none !important;
+    }
     .ph-title,
-    .ph-lede,
-    .ph-photo.portrait {
-      grid-column: 1 / -1;
+    .ph-side,
+    .ph-photo,
+    .ph-aside {
+      grid-column: 1 / -1 !important;
+      grid-row: auto !important;
+    }
+    .ph-side {
+      margin-top: 16px !important;
+    }
+    .ph-action,
+    .layout-a .ph-action {
+      margin-top: 24px;
+      padding-top: 0;
+    }
+    .ph-photo {
+      margin-top: 32px !important;
+    }
+    .ph-photo :global(img) {
+      aspect-ratio: 3 / 2 !important;
+      height: auto !important;
+    }
+    .layout-a .ph-photo figcaption {
+      position: static;
+    }
+    .layout-a {
+      padding-bottom: calc(var(--section) / 2);
+    }
+    .ph-aside {
+      margin-top: 32px;
     }
   }
 </style>

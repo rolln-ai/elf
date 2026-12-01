@@ -14,39 +14,40 @@ Elf Day, day one (Tuesday Dec 1, 2026, Giving Tuesday). Build thread: `Elf Day: 
 - Astro 7 with static output, deployed on Vercel. Pages are prerendered HTML. The only server code is the CMS sign-in (two functions) and five tiny 410 responses for retired URLs.
 - Decap CMS (open source, git-based) at `/admin`. Content lives in the repo as Markdown and JSON files covering the holiday campaign, impact numbers, distribution events, the partner directory, stories, gear hours and drop-off locations, the FAQ and the team. No database and no license fee.
 - Auth is GitHub OAuth through the site's own `/api/auth` and `/api/callback` functions. Editors are GitHub collaborators on WeeCycle's repo, so WeeCycle controls who can publish.
-- Fonts are self-hosted (Catamaran variable, Atkinson Hyperlegible Next). Images run through Astro's pipeline to AVIF/WebP at responsive sizes.
+- Fonts are self-hosted, open source (SIL OFL) and subset with fonttools: Bricolage Grotesque (63.5 KB) and Atkinson Hyperlegible Next (18.7 KB). The CSP stays `font-src 'self'`. Images run through Astro's pipeline to AVIF/WebP at responsive sizes.
 
-## Design rationale (current: the art direction in art-direction.md)
+## Design rationale (current: art-direction.md as amended by art-direction-type-balance.md)
 
-On Nov 30, 2026 a separate art-direction pass ([art-direction.md](art-direction.md)) replaced the first design system. That system leaned on hand-me-down ornament: stitched dashed seams, gear tags, heart-masked photos, a looping hero and eyebrows. The current site follows the art direction. Its working name never appears on the site.
+On Nov 30, 2026 an art-direction pass ([art-direction.md](art-direction.md), "Handed On") replaced the first design system, which leaned on hand-me-down ornament. On Dec 1, after Haydn's review ("does not look good... more balanced, and more modern fonts"), a second pass ([art-direction-type-balance.md](art-direction-type-balance.md)) kept the ideas and fixed the scale and weight. The current site follows both, with the Dec 1 document winning where they disagree. Build notes: [art-direction-type-balance-build-notes.md](art-direction-type-balance-build-notes.md).
 
-The idea: WeeCycle exists so that a stroller one family outgrew becomes the stroller another family needs. The site shows that object in WeeCycle's own photos, states the real numbers at full size, and otherwise gets out of the way.
+The idea: WeeCycle exists so that a stroller one family outgrew becomes the stroller another family needs. The site shows that in WeeCycle's own photos, states the real numbers plainly, and otherwise gets out of the way.
 
 ### Type
 
-- **Catamaran** is the face weecycle.org already uses. The site uses its whole weight axis. Statements are 900 at `clamp(3.5rem, 10.5vw, 10rem)` (151px at 1440, 56px at 390). Ledes and quotes are 300, and that contrast between light and heavy replaces color bands and eyebrows as the way to tell sections apart. Impact figures run up to 16vw.
-- Four sizes: Statement, Title, Voice and Body/Label. No eyebrows and no all caps.
-- **Atkinson Hyperlegible Next** stays for body text and labels. Parents read addresses, times and phone numbers on phones, sometimes in a second language.
-- "Connecting **wee ones** to baby essentials", with "wee ones" in orange-deep, is WeeCycle's own two-tone hero. It appears once, on the home page.
+- **Bricolage Grotesque** for display and headings. Its optical-size axis tightens the letters at 80px and opens them at 22px, so one family covers the H1 down to the H3 at weights 400 to 600. Nothing on the site is heavier than 600.
+- **Atkinson Hyperlegible Next** for text, labels, buttons and nav. WeeCycle already chose Atkinson; the Next release is the redrawn version with a variable weight axis. Parents read addresses, times and phone numbers on phones, sometimes in a second language.
+- Eight sizes: Display (80/45), H1 (56/36), H2 (48/32), H3 (28/22), Lede (24/19), Body (18/17), Small (15) and Label (14). Impact figures are 96/56 at weight 500. No eyebrows, no all caps, and no weight animation.
+- "Connecting / wee ones to / baby essentials" is WeeCycle's own hero line, set in three lines, all ink. "wee ones" is no longer orange, because orange means money.
 
 ### Color
 
-Six tokens. Paper `#FFF8F0` is the background, ink `#2B1E36` the text, and plum `#4B3A5C` the secondary text and leader lines. Orange `#EE7A10` fills only money actions (header Donate, Donate today, Donate, Join Our Village). The "Donate Gear & Get Involved" door is ink, and the phone bar's "Get involved" is paper, because Get Involved covers gear and time as well as money (Haydn's call on design review D8). Teal `#41BCC8` fills only the family path (Find Help & Support, Distribution Calendar, Get help). Peach `#F8AE6E` colors only the impact numbers on the one ink section. No tints, no green, and no dashed lines. Hairlines are `1px solid rgba(43, 30, 54, 0.18)`.
+Six tokens. Paper `#FFF8F0` is the background, ink `#2B1E36` the text, and plum `#4B3A5C` the secondary text. Orange `#EE7A10` fills only money actions (header Donate, Donate today, Donate, Join Our Village, the funds chip on Get Involved). Teal `#41BCC8` marks only the family path (the help door's rule and chip, Distribution Calendar, Get help). Ink fills only buttons and chips: the default button, the Get Involved door's chip, the phone bar's "Get involved", the partner filter's checked segment, and the demo-note strip. Peach `#F8AE6E` is now only the focus ring on the ink demo note. No color block is wider than a button, apart from the demo note.
 
 ### Layout
 
-- An asymmetric 12-column grid, with space between sections instead of colored bands.
-- Home has 6 sections: the statement with one uncropped photo set into it and WeeCycle's two doors; the holiday campaign; a timetable of the next distributions; the journey (below); the 2024 impact figures on ink; and Our Village as a ledger.
-- Interior pages share one template: a big H1, a Voice lede, one primary action, then one uncropped photo with a museum-label caption. Everything else is rows on hairlines: the events timetable, the partner index, the accepted-items catalog, the impact table and the ledger.
-- Buttons are flat, 6px radius, 56px tall, in Catamaran 800, with the logo's arrowhead as the glyph. There is one filled button per screen; everything else is a text link with a 2px underline.
+- A 12-column grid (1312px content at 1440, 32px gutters), with space between sections instead of colored bands. Section titles sit in columns 1 to 4 and content in 6 to 12.
+- Home: a 7/5 hero (headline, mission sentence and two paper doors on the left; the baby-and-mom photo filling columns 8 to 12 at 4:5); the holiday campaign; the next distributions; the journey; the 2024 impact figures as a paper 2×2 ledger; and Our Village as a ledger.
+- Interior heroes pick their layout from the photo: portrait photos get the 7/5 split, landscape photos a title row then a 21:9 photo, and pages without a photo a title with an optional aside (Contact's details).
+- Photos are cropped to their frame, never through a face (an `object-position` per photo), and keep plain museum-label captions.
+- Buttons are flat, 6px radius, 48px tall, in Atkinson Next 600, with the logo's arrowhead as the glyph. Text links have a full 2px underline.
 
 ### The journey ("follow one stroller")
 
-On the home page, WeeCycle's own process sentences run in the order an item travels: We Collect, then the cleaning sentence, then We Partner, then We Distribute. Taysia's words follow, then Donate Gear and Donate. WeeCycle lists its steps as Partner, Collect, Distribute; the reorder is flagged for WeeCycle to confirm. Thin plum leader lines label each photo with facts the site already states: the warehouse address and hours, the crib and car seat rules, "Over 160 partner organizations statewide", "No documentation is required." and "All items are given free of charge." The labels come from the CMS settings (site, gear, help), so they update with the content. Captions describe each photo; nothing implies the photos show one stroller.
+On the home page, WeeCycle's own process sentences run in the order an item travels: We Collect, then the cleaning sentence, then We Partner, then We Distribute. Taysia's words follow, then Donate Gear and Donate. WeeCycle lists its steps as Partner, Collect, Distribute; the reorder is flagged for WeeCycle to confirm. Nothing is pinned onto the photos: each chapter's facts (the warehouse address and hours, the crib and car seat rules, "Over 160 partner organizations statewide", "No documentation is required." and "All items are given free of charge.") sit as a hairline list under its sentence, read from the CMS settings. Every photo fills the same square frame.
 
 ### Motion
 
-Things move left to right, like the logo's arrow, and only in response to the visitor. On wide screens the journey's photos share one fixed frame. Each enters from the left and leaves to the right as its chapter scrolls by, leader lines draw out, and chapter titles go from weight 300 to 900. Impact figures go from 200 to 900 as they scroll in, but the digits never count. Arrowheads nudge 4px on hover. Text links are fully underlined at rest, because phones have no hover, and the underline thickens on hover. All of it is CSS scroll-driven animation inside `@supports (animation-timeline: view())` and `prefers-reduced-motion: no-preference`. Nothing loops, and without support or with reduced motion everything is simply visible and stacked.
+Things move left to right, like the logo's arrow, and only in response to the visitor. On wide screens the journey's photos share one sticky square frame, and each enters from the left and leaves to the right (4%) as its chapter scrolls by. Arrowheads nudge 4px on hover, and door rules thicken from 3 to 6px. All scroll motion is CSS scroll-driven animation inside `@supports` and `prefers-reduced-motion: no-preference`. Nothing loops, and without support or with reduced motion everything is simply visible and stacked.
 
 ## Earlier slop audit (Nov 30, 2026)
 

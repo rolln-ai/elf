@@ -1,45 +1,61 @@
 /* WeeCycle global styles.
-   Direction: docs/art-direction.md. Paper, ink and WeeCycle's photographs
-   carry the site. Orange only means "give money", teal only means "get help",
-   peach only colors the numbers on the one ink section on the home page.
-   Catamaran (WeeCycle's own face) uses its whole weight axis: 900 for
-   statements against 300 for ledes and quotes. Hairlines are solid. */
+   Direction: docs/art-direction-type-balance.md (amends docs/art-direction.md).
+   Paper, ink and WeeCycle's photographs carry the site. Orange only means
+   "give money", teal only means "get help". Bricolage Grotesque (optical
+   size axis, 400-600) for display and headings; Atkinson Hyperlegible Next
+   for text, labels, buttons and nav. Nothing heavier than 600. */
 
 @font-face {
-  font-family: 'Catamaran';
+  font-family: 'Bricolage';
+  src: url(/fonts/bricolage.woff2) format('woff2-variations');
+  font-weight: 400 600;
   font-style: normal;
   font-display: swap;
-  font-weight: 100 900;
-  src: url(/fonts/catamaran.woff2) format('woff2-variations');
 }
 @font-face {
-  font-family: 'Atkinson';
+  font-family: 'Atkinson Next';
+  src: url(/fonts/atkinson-next.woff2) format('woff2-variations');
+  font-weight: 400 600;
   font-style: normal;
   font-display: swap;
+}
+/* Metric-matched fallbacks (measured against Arial / Arial Bold with
+   fonttools on Dec 1, 2026) so the swap does not shift layout. */
+@font-face {
+  font-family: 'Bricolage Fallback';
+  src: local('Arial'), local('ArialMT');
   font-weight: 400;
-  src: url(/fonts/atkinson-400.woff2) format('woff2');
+  size-adjust: 103.3%;
+  ascent-override: 90.1%;
+  descent-override: 26.1%;
+  line-gap-override: 0%;
 }
 @font-face {
-  font-family: 'Atkinson';
-  font-style: italic;
-  font-display: swap;
+  font-family: 'Bricolage Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 500 600;
+  size-adjust: 94%;
+  ascent-override: 98.9%;
+  descent-override: 28.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Atkinson Next Fallback';
+  src: local('Arial'), local('ArialMT');
   font-weight: 400;
-  src: url(/fonts/atkinson-400-italic.woff2) format('woff2');
+  size-adjust: 99.3%;
+  ascent-override: 99.1%;
+  descent-override: 31.8%;
+  line-gap-override: 0%;
 }
 @font-face {
-  font-family: 'Atkinson';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 700;
-  src: url(/fonts/atkinson-700.woff2) format('woff2');
-}
-/* Metric-matched fallback so the font swap does not shift layout. */
-@font-face {
-  font-family: 'Catamaran Fallback';
-  src: local('Arial');
-  size-adjust: 96%;
-  ascent-override: 108%;
-  descent-override: 46%;
+  font-family: 'Atkinson Next Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 500 600;
+  size-adjust: 97.8%;
+  ascent-override: 100.6%;
+  descent-override: 32.3%;
+  line-gap-override: 0%;
 }
 
 :root {
@@ -56,22 +72,36 @@
   --teal-hover: #2fa9b5;
   --teal-deep: #0e6f78;
   --hairline: rgba(43, 30, 54, 0.18);
+  --hairline-soft: rgba(43, 30, 54, 0.12);
 
-  --font-display: 'Catamaran', 'Catamaran Fallback', Arial, sans-serif;
-  --font-body: 'Atkinson', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Bricolage', 'Bricolage Fallback', Arial, sans-serif;
+  --font-body: 'Atkinson Next', 'Atkinson Next Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  /* four sizes: statement, title, voice, body (label is body-small) */
-  --statement: clamp(3.5rem, 10.5vw, 10rem);
-  --title: clamp(2.25rem, 4.5vw, 4.5rem);
-  --voice: clamp(1.5rem, 2.6vw, 2.5rem);
-  --body: 1.125rem;
+  /* type scale: each clamp lands on 1440 and 390 */
+  --display: clamp(2.75rem, 2rem + 3.3vw, 5rem);
+  --h1: clamp(2.25rem, 1.75rem + 2.1vw, 3.5rem);
+  --h2: clamp(2rem, 1.45rem + 1.85vw, 3rem);
+  --h3: clamp(1.375rem, 1.2rem + 0.65vw, 1.75rem);
+  --lede: clamp(1.1875rem, 1rem + 0.6vw, 1.5rem);
+  --body: clamp(1.0625rem, 1rem + 0.15vw, 1.125rem);
+  --small: 0.9375rem;
   --label: 0.875rem;
-  --figure: clamp(3.875rem, 16vw, 14.5rem);
+  --figure: clamp(3.5rem, 2.6rem + 3.8vw, 6rem);
 
+  /* grid and rhythm */
   --max: 1440px;
-  --margin: clamp(16px, 4vw, 64px);
-  --gap: clamp(16px, 2.8vw, 40px);
-  --space: clamp(72px, 14vw, 200px);
+  --margin: clamp(16px, 4.45vw, 64px);
+  --gap: clamp(16px, 2.2vw, 32px);
+  --section: clamp(72px, 3.4rem + 5vw, 128px);
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --s9: 96px;
   --radius: 6px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
@@ -85,7 +115,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: 96px;
+  scroll-padding-top: 88px;
 }
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -98,14 +128,10 @@ body {
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--body);
+  font-weight: 400;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-}
-@media (max-width: 600px) {
-  body {
-    font-size: 1.0625rem;
-  }
 }
 img,
 svg {
@@ -118,9 +144,22 @@ img {
 h1,
 h2,
 h3,
-h4 {
+h4,
+.t-display,
+.t-h1,
+.t-h2,
+.t-h3,
+.t-lede,
+.t-figure {
   font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+h1,
+h2,
+h3,
+h4 {
   color: var(--ink);
+  font-weight: 600;
   margin: 0;
   text-wrap: balance;
 }
@@ -131,8 +170,9 @@ p {
 a {
   color: inherit;
 }
-strong {
-  font-weight: 700;
+strong,
+b {
+  font-weight: 600;
 }
 :focus-visible {
   outline: 3px solid var(--teal-deep);
@@ -140,7 +180,6 @@ strong {
   border-radius: 2px;
 }
 /* On the ink surfaces the teal ring is too faint, so use peach (8.4:1). */
-.action-bar :focus-visible,
 .demo-note :focus-visible,
 .on-ink :focus-visible {
   outline-color: var(--peach);
@@ -155,7 +194,7 @@ strong {
   color: var(--paper);
   padding: 10px 16px;
   border-radius: var(--radius);
-  font-weight: 700;
+  font-weight: 600;
 }
 .skip:focus {
   top: 12px;
@@ -173,40 +212,54 @@ strong {
 }
 
 /* ---------- type roles ---------- */
-.t-statement {
-  font-family: var(--font-display);
-  font-size: var(--statement);
-  font-weight: 900;
-  line-height: 0.86;
-  letter-spacing: -0.045em;
+.t-display {
+  font-size: var(--display);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.025em;
 }
-.t-title {
-  font-family: var(--font-display);
-  font-size: var(--title);
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.03em;
+.t-h1 {
+  font-size: var(--h1);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
-.t-voice {
-  font-family: var(--font-display);
-  font-size: var(--voice);
-  font-weight: 300;
-  line-height: 1.2;
+.t-h2 {
+  font-size: var(--h2);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.t-h3 {
+  font-size: var(--h3);
+  font-weight: 600;
+  line-height: 1.18;
   letter-spacing: -0.01em;
 }
+.t-lede {
+  font-size: var(--lede);
+  font-weight: 400;
+  line-height: 1.38;
+  letter-spacing: -0.005em;
+  max-width: 34ch;
+}
 .t-figure {
-  font-family: var(--font-display);
   font-size: var(--figure);
-  font-weight: 900;
-  line-height: 0.85;
-  letter-spacing: -0.05em;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
+}
+.t-small {
+  font-size: var(--small);
+  line-height: 1.45;
+  letter-spacing: 0.005em;
 }
 .t-label,
 .label {
   font-family: var(--font-body);
   font-size: var(--label);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.3;
   letter-spacing: 0.01em;
 }
@@ -216,7 +269,7 @@ strong {
 
 /* ---------- layout ---------- */
 .wrap {
-  width: min(100% - 2 * var(--margin), var(--max));
+  width: min(100% - 2 * var(--margin), var(--max) - 2 * 64px);
   margin-inline: auto;
 }
 .grid {
@@ -225,34 +278,51 @@ strong {
   column-gap: var(--gap);
 }
 .section {
-  padding-block: calc(var(--space) / 2);
-}
-.section + .section {
-  padding-top: calc(var(--space) / 2);
+  padding-block: calc(var(--section) / 2);
 }
 .measure {
-  max-width: 62ch;
+  max-width: 66ch;
+}
+/* The section title pattern: title in columns 1-4, content in 6-12.
+   Below 900px the title stacks above the content. */
+.sec-title {
+  grid-column: 1 / span 4;
+  align-self: start;
+}
+.sec-body {
+  grid-column: 6 / -1;
+  min-width: 0;
+}
+@media (max-width: 899px) {
+  .sec-title,
+  .sec-body {
+    grid-column: 1 / -1;
+  }
+  .sec-title {
+    margin-bottom: var(--s5);
+  }
 }
 
 /* ---------- actions ---------- */
-/* Flat fill, 6px radius, 56px tall, Catamaran 800, the logo's arrowhead. */
+/* Flat fill, 6px radius, 48px tall, Atkinson Next 600, the logo's arrowhead. */
 .btn {
   --btn-bg: var(--ink);
   --btn-fg: var(--paper);
   --btn-hover: var(--plum);
   display: inline-flex;
   align-items: center;
-  gap: 0.7em;
-  min-height: 56px;
-  padding: 0.6em 1.4em;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px;
   border: 0;
   border-radius: var(--radius);
   background: var(--btn-bg);
   color: var(--btn-fg);
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.125rem;
-  line-height: 1.1;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1;
+  letter-spacing: 0.005em;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.2s var(--ease);
@@ -261,6 +331,10 @@ strong {
 .btn:focus-visible {
   background: var(--btn-hover);
   color: var(--btn-fg);
+}
+.btn .arw {
+  width: 0.85em;
+  height: 0.85em;
 }
 .btn-give {
   --btn-bg: var(--orange);
@@ -291,7 +365,8 @@ button:hover .arw {
   display: inline-flex;
   align-items: center;
   gap: 0.45em;
-  font-weight: 700;
+  font-family: var(--font-body);
+  font-weight: 600;
   color: var(--ink);
   text-decoration: none;
   background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
@@ -334,7 +409,7 @@ p a:hover {
   border-top: 1px solid var(--hairline);
 }
 .rows > li {
-  padding-block: clamp(18px, 2.4vw, 28px);
+  padding-block: clamp(16px, 1.4vw, 20px);
   border-bottom: 1px solid var(--hairline);
 }
 .hair-top {
@@ -359,10 +434,11 @@ p a:hover {
   left: 0;
   top: 0.8em;
   width: 0.75rem;
-  border-top: 2px solid var(--ink);
+  border-top: 1.5px solid var(--ink);
 }
 
-/* Photo with a museum-label caption. Never masked, framed or tilted. */
+/* Photo with a museum-label caption. Cropped to its column (never to a
+   face); never masked, framed or tilted. */
 .plate {
   margin: 0;
 }
@@ -373,9 +449,9 @@ p a:hover {
 }
 .plate figcaption {
   margin-top: 10px;
-  font-size: var(--label);
-  font-weight: 700;
-  line-height: 1.35;
+  font-size: var(--small);
+  font-weight: 600;
+  line-height: 1.4;
   color: var(--plum);
   max-width: 60ch;
 }
@@ -391,10 +467,11 @@ details.faq summary {
   cursor: pointer;
   list-style: none;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.25rem, 2vw, 1.6rem);
-  line-height: 1.25;
-  padding: 1rem 2.5rem 1rem 0;
+  font-weight: 600;
+  font-size: var(--h3);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  padding: 1.1rem 2.75rem 1.1rem 0;
   position: relative;
 }
 details.faq summary::-webkit-details-marker {
@@ -406,15 +483,16 @@ details.faq summary::after {
   right: 4px;
   top: 50%;
   transform: translateY(-52%);
-  font-size: 1.8rem;
-  font-weight: 300;
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  font-weight: 400;
 }
 details.faq[open] summary::after {
   content: '\2212';
 }
 details.faq > div {
   padding: 0 0 1.25rem;
-  max-width: 68ch;
+  max-width: 66ch;
 }
 
 @media (prefers-reduced-motion: reduce) {

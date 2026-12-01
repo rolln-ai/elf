@@ -6,8 +6,8 @@ import Arrow from '../components/Arrow.astro';
 <Base title="Page not found" description="This page could not be found on the WeeCycle site." og="home" noCanonical>
   <section class="nf">
     <div class="wrap">
-      <h1 class="t-statement">This page has rolled away</h1>
-      <p class="t-voice lede">The page you were looking for isn’t here. These links may help:</p>
+      <h1 class="t-h1">This page has rolled away</h1>
+      <p class="t-lede lede">The page you were looking for isn’t here. These links may help:</p>
       <div class="actions">
         <a class="btn btn-help" href="/get-help/">Get Help <Arrow /></a>
         <a class="link" href="/get-involved/">Get Involved <Arrow /></a>
@@ -18,14 +18,20 @@ import Arrow from '../components/Arrow.astro';
 </Base>
 
 <style>
+  /* Hero C: H1 (--h1), then the lede and links under it. */
   .nf {
-    padding-top: clamp(56px, 9vw, 140px);
+    padding-top: 48px;
+    padding-bottom: calc(var(--section) / 2);
   }
   .nf h1 {
-    max-width: 11ch;
+    max-width: 16ch;
   }
   .lede {
-    margin: clamp(20px, 3vw, 40px) 0 32px;
-    max-width: 30ch;
+    margin: 24px 0 32px;
+  }
+  @media (max-width: 899px) {
+    .nf {
+      padding-top: 24px;
+    }
   }
 </style>

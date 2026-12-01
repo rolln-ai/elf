@@ -2,14 +2,18 @@
 // Follow one stroller: WeeCycle's own process steps, in the order a donated
 // item travels (Collect, Partner, Distribute; WeeCycle lists them Partner,
 // Collect, Distribute), ending with Taysia's words and the two give actions.
-// Every sentence and label is WeeCycle's own content. Photos show different
+// Every sentence and fact is WeeCycle's own content. Photos show different
 // gear and families; captions and alt text describe what is in each photo.
 //
-// CSS only. Each chapter is a named view timeline. On wide screens with
-// scroll-driven animation support and no reduced-motion preference, the photo
-// enters from the left and leaves to the right (the logo arrow's direction),
-// leader lines draw out and the title weight rises 300 -> 900. Otherwise the
-// chapters are plain stacked blocks with everything visible.
+// Nothing is pinned onto the photos (art-direction-type-balance §3): the
+// facts sit as a hairline list under each chapter's sentence. Every photo
+// fills the same square frame, cropped per photo so no face is cut.
+//
+// CSS only. On wide screens with scroll-driven animation support (and no
+// reduced-motion preference) the list becomes one grid: chapter text runs
+// down columns 1-5 and all photos share one sticky square frame in columns
+// 7-12. Each photo enters from the left and leaves to the right on its own
+// chapter's timeline. Otherwise the chapters are plain stacked blocks.
 import { Picture } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Arrow from './Arrow.astro';
@@ -19,9 +23,9 @@ import { getPhoto } from '../lib/images';
 const story = (await getCollection('stories')).filter((s) => s.data.featured).sort((a, b) => a.data.order - b.data.order)[0];
 const hours = gear.hours.map((h) => `${h.day} ${h.time}`);
 const find = (list: string[], start: string) => list.find((x) => x.toLowerCase().startsWith(start.toLowerCase()));
+const present = (list: (string | undefined)[]) => list.filter((x): x is string => Boolean(x));
 
-type Label = { text: string; ax: number; ay: number; lx: number; ly: number };
-type Chapter = { id: string; title?: string; text: string; photo: string; alt: string; caption: string; native?: number; labels: Label[] };
+type Chapter = { id: string; title?: string; text: string; photo: string; alt: string; caption: string; position: string; facts: string[] };
 
 const chapters: Chapter[] = [
   {
@@ -31,11 +35,8 @@ const chapters: Chapter[] = [
     photo: 'gear-drive-strollers',
     alt: 'Donated strollers, car seats and baby gear lined up at a WeeCycle gear drive',
     caption: 'Strollers and car seats dropped off at a WeeCycle gear drive.',
-    native: 600,
-    labels: [
-      { text: `${site.address.street}, ${site.address.city}`, ax: 34, ay: 40, lx: 4, ly: 6 },
-      ...hours.map((h, i) => ({ text: h, ax: 62, ay: 62 + i * 6, lx: 58, ly: 84 + i * 9 })),
-    ],
+    position: '50% 50%',
+    facts: [`${site.address.street}, ${site.address.city}`, ...hours],
   },
   {
     id: 'clean',
@@ -43,9 +44,8 @@ const chapters: Chapter[] = [
     photo: 'warehouse-diapers',
     alt: 'A volunteer stacking packs of diapers on shelves at the WeeCycle warehouse',
     caption: 'Sorting donations on the shelves at the WeeCycle warehouse.',
-    labels: [find(gear.mostNeeded, 'Cribs'), find(gear.mostNeeded, 'Car seats')]
-      .filter((x): x is string => Boolean(x))
-      .map((text, i) => ({ text, ax: 40 + i * 18, ay: 30 + i * 30, lx: i ? 46 : 4, ly: i ? 88 : 8 })),
+    position: '50% 28%',
+    facts: present([find(gear.mostNeeded, 'Cribs'), find(gear.mostNeeded, 'Car seats')]),
   },
   {
     id: 'partner',
@@ -54,7 +54,8 @@ const chapters: Chapter[] = [
     photo: 'distribution-table',
     alt: 'WeeCycle volunteers in orange aprons handing out supplies at a distribution table',
     caption: 'Volunteers and partners at a WeeCycle distribution table.',
-    labels: [{ text: 'Over 160 partner organizations statewide', ax: 48, ay: 44, lx: 4, ly: 86 }],
+    position: '50% 50%',
+    facts: ['Over 160 partner organizations statewide'],
   },
   {
     id: 'distribute',
@@ -63,20 +64,26 @@ const chapters: Chapter[] = [
     photo: 'stroller-market',
     alt: 'A toddler in a stroller at a WeeCycle Mobile Baby Essentials market',
     caption: 'A stroller at a Mobile Baby Essentials market.',
-    labels: [help.needToKnow[0], help.needToKnow[1]]
-      .filter(Boolean)
-      .map((text, i) => ({ text, ax: 44 + i * 10, ay: 34 + i * 26, lx: i ? 30 : 4, ly: i ? 90 : 6 })),
+    position: '50% 40%',
+    facts: present([help.needToKnow[0], help.needToKnow[1]]),
   },
 ];
 const giveUrl = campaign.enabled ? campaign.primaryUrl : site.donateUrl;
+// Never ask Astro for a width larger than the source photo.
+const widthsFor = (name: string) => {
+  const w = getPhoto(name).width;
+  const list = [480, 760, 1100].filter((x) => x < w);
+  return [...list, Math.min(w, 1100)];
+};
 // One scroll timeline per chapter, scoped to the list so the single shared
 // stage can follow whichever chapter is on screen.
 const count = chapters.length + (story ? 1 : 0);
 const scope = Array.from({ length: count }, (_, i) => `--ch-${i}`).join(', ');
 const vars = (i: number) => `--tl:--ch-${i};--row:${i + 1}`;
+const sizes = '(max-width: 899px) calc(100vw - 32px), 45vw';
 ---
 
-<section class="journey" aria-labelledby="journey-title" id="journey">
+<section class="journey section" aria-labelledby="journey-title" id="journey">
   <h2 id="journey-title" class="sr-only">Our Process</h2>
   <ol class="chapters" style={`timeline-scope:${scope};--n:${count}`}>
     {
@@ -84,35 +91,19 @@ const vars = (i: number) => `--tl:--ch-${i};--row:${i + 1}`;
         <li class={`chapter${i === 0 ? ' first' : ''}${!story && i === chapters.length - 1 ? ' last' : ''}`} id={`journey-${c.id}`} style={vars(i)}>
           <div class="wrap grid scene">
             <div class="text">
-              {c.title && <h3 class="ch-title">{c.title}</h3>}
-              <p class="ch-text t-voice">{c.text}</p>
-            </div>
-            <figure class="plate stage">
-              <div class="photo" style={c.native ? `max-width:${c.native}px` : undefined}>
-                <Picture
-                  src={getPhoto(c.photo)}
-                  alt={c.alt}
-                  formats={['avif', 'webp']}
-                  widths={c.native ? [c.native] : [480, 760, 1100]}
-                  sizes={c.native ? `${c.native}px` : '(max-width: 900px) 92vw, 52vw'}
-                  loading="lazy"
-                />
-                <svg class="leads" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                  {c.labels.map((l) => (
-                    <>
-                      <path class="halo" d={`M${l.ax} ${l.ay} L${l.lx + 1} ${l.ly + 2}`} pathLength="1" />
-                      <path d={`M${l.ax} ${l.ay} L${l.lx + 1} ${l.ly + 2}`} pathLength="1" />
-                      <circle cx={l.ax} cy={l.ay} r="0.6" />
-                    </>
-                  ))}
-                </svg>
-                <ul class="labels">
-                  {c.labels.map((l) => (
-                    <li class="t-label" style={`--lx:${l.lx}%;--ly:${l.ly}%`}>
-                      {l.text}
-                    </li>
+              {c.title && <h3 class="ch-title t-h2">{c.title}</h3>}
+              <p class="ch-text t-lede">{c.text}</p>
+              {c.facts.length > 0 && (
+                <ul class="facts">
+                  {c.facts.map((f) => (
+                    <li>{f}</li>
                   ))}
                 </ul>
+              )}
+            </div>
+            <figure class="plate stage">
+              <div class="photo">
+                <Picture src={getPhoto(c.photo)} alt={c.alt} formats={['avif', 'webp']} widths={widthsFor(c.photo)} sizes={sizes} loading="lazy" style={`object-position:${c.position}`} />
               </div>
               <figcaption>{c.caption}</figcaption>
             </figure>
@@ -126,7 +117,7 @@ const vars = (i: number) => `--tl:--ch-${i};--row:${i + 1}`;
           <div class="wrap grid scene">
             <figure class="text quote">
               <blockquote>
-                <p class="ch-quote">“{story.data.quote}”</p>
+                <p class="ch-quote t-lede">“{story.data.quote}”</p>
               </blockquote>
               <figcaption class="t-label">
                 {story.data.name}, {story.data.role}
@@ -135,7 +126,7 @@ const vars = (i: number) => `--tl:--ch-${i};--row:${i + 1}`;
             {story.data.image && (
               <figure class="plate stage">
                 <div class="photo">
-                  <Picture src={getPhoto(story.data.image)} alt={story.data.imageAlt} formats={['avif', 'webp']} widths={[480, 760, 1100]} sizes="(max-width: 900px) 92vw, 46vw" loading="lazy" />
+                  <Picture src={getPhoto(story.data.image)} alt={story.data.imageAlt} formats={['avif', 'webp']} widths={widthsFor(story.data.image)} sizes={sizes} loading="lazy" style="object-position:50% 35%" />
                 </div>
                 <figcaption>At a WeeCycle Mobile Baby Essentials distribution.</figcaption>
               </figure>
@@ -147,14 +138,14 @@ const vars = (i: number) => `--tl:--ch-${i};--row:${i + 1}`;
   </ol>
   <div class="wrap grid give">
     <div class="give-gear">
-      <a class="give-title" href="/get-involved/gear-donations/">
+      <a class="give-title t-h2" href="/get-involved/gear-donations/">
         Donate Gear <Arrow />
       </a>
-      <p class="t-label muted">{hours.join(' · ')}, {site.address.street}</p>
+      <p class="t-small muted">{hours.join(' · ')}, {site.address.street}</p>
     </div>
     <div class="give-funds">
       <a class="btn btn-give" href={giveUrl} rel="noopener">Donate <Arrow /></a>
-      {campaign.enabled && campaign.deadline && <p class="t-label muted">{campaign.deadline}</p>}
+      {campaign.enabled && campaign.deadline && <p class="t-small muted">{campaign.deadline}</p>}
     </div>
   </div>
 </section>
@@ -166,7 +157,7 @@ const vars = (i: number) => `--tl:--ch-${i};--row:${i + 1}`;
     padding: 0;
   }
   .chapter + .chapter {
-    margin-top: clamp(64px, 10vw, 140px);
+    margin-top: var(--s9);
   }
   .scene {
     align-items: start;
@@ -176,18 +167,27 @@ const vars = (i: number) => `--tl:--ch-${i};--row:${i + 1}`;
     grid-column: 1 / span 5;
   }
   .stage {
-    grid-column: 6 / span 7;
+    grid-column: 7 / -1;
   }
   .ch-title {
-    font-size: clamp(3.5rem, 7.2vw, 7.5rem);
-    font-weight: 900;
-    line-height: 0.86;
-    letter-spacing: -0.045em;
-    margin-bottom: clamp(16px, 2vw, 28px);
+    margin-bottom: 24px;
   }
   .ch-text {
     margin: 0;
-    max-width: 22ch;
+  }
+  /* WeeCycle's facts for the chapter: a hairline list, no markers. */
+  .facts {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    max-width: 34ch;
+    border-top: 1px solid var(--hairline);
+  }
+  .facts li {
+    padding-block: 10px;
+    border-bottom: 1px solid var(--hairline);
+    font-size: var(--small);
+    line-height: 1.45;
   }
   .quote {
     margin: 0;
@@ -196,101 +196,54 @@ const vars = (i: number) => `--tl:--ch-${i};--row:${i + 1}`;
     margin: 0;
   }
   .ch-quote {
-    font-family: var(--font-display);
-    font-weight: 300;
-    font-size: clamp(1.6rem, 3vw, 2.9rem);
-    line-height: 1.15;
-    letter-spacing: -0.015em;
-    margin: 0 0 18px;
+    font-size: calc(var(--lede) * 1.15);
+    margin: 0 0 16px;
   }
   .quote figcaption {
     color: var(--plum);
   }
-  .photo {
-    position: relative;
-    width: fit-content;
-    max-width: 100%;
-  }
+  /* The square frame: every photo fills it, cropped per photo. */
   .photo :global(img) {
     display: block;
-    width: auto;
-    max-width: 100%;
-    max-height: 78vh;
+    width: min(100%, 72vh);
+    aspect-ratio: 1;
+    height: auto;
+    object-fit: cover;
   }
-  .leads {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    pointer-events: none;
-  }
-  .leads path {
-    fill: none;
-    stroke: var(--plum);
-    stroke-width: 1.5;
-    vector-effect: non-scaling-stroke;
-  }
-  .leads path.halo {
-    stroke: var(--paper);
-    stroke-width: 4;
-  }
-  .leads circle {
-    fill: var(--plum);
-    stroke: var(--paper);
-    stroke-width: 1.5;
-    vector-effect: non-scaling-stroke;
-  }
-  .labels {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .labels li {
-    position: absolute;
-    left: var(--lx);
-    top: var(--ly);
-    max-width: 46%;
-    padding: 4px 8px;
-    background: var(--paper);
-    color: var(--ink);
-  }
+  /* "Donate Gear" and the Donate button share one baseline. */
   .give {
-    margin-top: clamp(80px, 12vw, 180px);
-    align-items: end;
+    margin-top: var(--s9);
+    align-items: baseline;
     row-gap: 32px;
   }
   .give-gear {
     grid-column: 1 / span 6;
   }
   .give-funds {
-    grid-column: 8 / span 5;
+    grid-column: 8 / -1;
   }
   .give-title {
     display: inline-flex;
     align-items: center;
     gap: 0.3em;
-    font-family: var(--font-display);
-    font-size: var(--title);
-    font-weight: 900;
-    line-height: 0.95;
-    letter-spacing: -0.03em;
     color: var(--ink);
     text-decoration: none;
     margin-bottom: 12px;
   }
   .give-title:hover {
     text-decoration: underline;
-    text-decoration-thickness: 3px;
+    text-decoration-thickness: 2px;
     text-underline-offset: 6px;
   }
+  .give-gear p,
+  .give-funds p {
+    margin: 0;
+  }
   .give-funds .btn {
-    font-size: 1.35rem;
-    min-height: 64px;
     margin-bottom: 12px;
   }
 
-  /* Phones and narrow screens: stacked chapters, labels as a list. */
+  /* Phones and narrow screens: stacked chapters, full-width square photos. */
   @media (max-width: 899px) {
     .text,
     .stage,
@@ -298,67 +251,31 @@ const vars = (i: number) => `--tl:--ch-${i};--row:${i + 1}`;
     .give-funds {
       grid-column: 1 / -1;
     }
-    .ch-text {
-      max-width: none;
+    .chapter + .chapter {
+      margin-top: 48px;
     }
     .ch-title {
-      font-size: 2.75rem;
-    }
-    .leads {
-      display: none;
-    }
-    .labels {
-      display: grid;
-      gap: 4px;
-      margin-top: 12px;
-    }
-    .labels li {
-      position: relative;
-      left: auto;
-      top: auto;
-      max-width: none;
-      padding: 0 0 0 1.4rem;
-      background: none;
-    }
-    .labels li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0.65em;
-      width: 0.8rem;
-      border-top: 2px solid var(--ink);
+      margin-bottom: 16px;
     }
     .photo :global(img) {
-      max-height: 32vh;
-    }
-    .chapter + .chapter {
-      margin-top: 40px;
-    }
-    .ch-text {
-      font-size: 1.3rem;
+      width: min(100%, 60svh);
     }
     .scene {
-      row-gap: 16px;
+      row-gap: 20px;
     }
     .give {
       margin-top: 48px;
     }
   }
 
-  /* The scroll-driven version: wide screens with support only. The list
-     becomes one 12-column grid. Chapter text runs down the left, one
-     viewport per chapter. Every photo sits in the same sticky frame on the
-     right (same box, same bottom edge, captions on one baseline), and each
-     photo enters from the left and leaves to the right on its own chapter's
-     timeline, so one photo leaves as the next arrives. Without support, with
-     reduced motion or on narrow screens the chapters stay stacked. */
+  /* The scroll-driven version: wide screens with support only. */
   @supports (animation-timeline: view()) and (timeline-scope: --x) {
     @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
       .chapters {
         display: grid;
         grid-template-columns: repeat(12, minmax(0, 1fr));
         column-gap: var(--gap);
-        width: min(100% - 2 * var(--margin), var(--max));
+        width: min(100% - 2 * var(--margin), var(--max) - 2 * 64px);
         margin-inline: auto;
       }
       .chapter,
@@ -378,60 +295,29 @@ const vars = (i: number) => `--tl:--ch-${i};--row:${i + 1}`;
       .stage {
         grid-row: 1 / span var(--n);
         position: sticky;
-        top: 10vh;
+        top: max(96px, calc(50vh - min(642px, 72vh) / 2 - 16px));
         align-self: start;
-        height: 80vh;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
         overflow: hidden;
       }
-      .photo :global(img) {
-        max-height: 72vh;
-      }
-      .stage .photo {
+      .stage .photo,
+      .stage figcaption {
         animation: pass linear both;
         animation-timeline: var(--tl);
         animation-range: cover 0% cover 100%;
       }
-      .stage figcaption {
-        animation: show linear both;
-        animation-timeline: var(--tl);
-        animation-range: cover 0% cover 100%;
-      }
-      .first .stage .photo {
+      .first .stage .photo,
+      .first .stage figcaption {
         animation-name: pass-first;
       }
-      .first .stage figcaption {
-        animation-name: show-first;
-      }
-      .last .stage .photo {
-        animation-name: pass-last;
-      }
+      .last .stage .photo,
       .last .stage figcaption {
-        animation-name: show-last;
-      }
-      .ch-title {
-        animation: weigh linear both;
-        animation-timeline: var(--tl);
-        animation-range: cover 10% cover 35%;
-      }
-      .leads path {
-        stroke-dasharray: 1;
-        animation: draw linear both;
-        animation-timeline: var(--tl);
-        animation-range: cover 34% cover 46%;
-      }
-      .labels li {
-        animation: appear linear both;
-        animation-timeline: var(--tl);
-        animation-range: cover 40% cover 48%;
+        animation-name: pass-last;
       }
       @keyframes pass {
         0%,
         27% {
           opacity: 0;
-          transform: translateX(-10%);
+          transform: translateX(-4%);
         }
         36%,
         70% {
@@ -441,7 +327,7 @@ const vars = (i: number) => `--tl:--ch-${i};--row:${i + 1}`;
         79%,
         100% {
           opacity: 0;
-          transform: translateX(10%);
+          transform: translateX(4%);
         }
       }
       @keyframes pass-first {
@@ -453,75 +339,19 @@ const vars = (i: number) => `--tl:--ch-${i};--row:${i + 1}`;
         79%,
         100% {
           opacity: 0;
-          transform: translateX(10%);
+          transform: translateX(4%);
         }
       }
       @keyframes pass-last {
         0%,
         27% {
           opacity: 0;
-          transform: translateX(-10%);
+          transform: translateX(-4%);
         }
         36%,
         100% {
           opacity: 1;
           transform: none;
-        }
-      }
-      @keyframes show {
-        0%,
-        30%,
-        76%,
-        100% {
-          opacity: 0;
-        }
-        36%,
-        70% {
-          opacity: 1;
-        }
-      }
-      @keyframes show-first {
-        0%,
-        70% {
-          opacity: 1;
-        }
-        76%,
-        100% {
-          opacity: 0;
-        }
-      }
-      @keyframes show-last {
-        0%,
-        30% {
-          opacity: 0;
-        }
-        36%,
-        100% {
-          opacity: 1;
-        }
-      }
-      @keyframes weigh {
-        from {
-          font-weight: 300;
-        }
-        to {
-          font-weight: 900;
-        }
-      }
-      @keyframes draw {
-        from {
-          stroke-dashoffset: 1;
-        }
-        to {
-          stroke-dashoffset: 0;
-        }
-      }
-      @keyframes appear {
-        from {
-          opacity: 0;
-        }
-        to {
-          opacity: 1;
         }
       }
     }

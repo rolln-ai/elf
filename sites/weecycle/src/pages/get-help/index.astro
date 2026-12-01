@@ -34,9 +34,9 @@ const faqLd = {
 
   <section class="section" aria-labelledby="mbe-title">
     <div class="wrap grid">
-      <h2 id="mbe-title" class="t-title col-head">Diapers, wipes, baby food &amp; formula</h2>
-      <div class="col-body">
-        <p class="t-voice">{help.distributionIntro}</p>
+      <h2 id="mbe-title" class="t-h2 sec-title">Diapers, wipes, baby food &amp; formula</h2>
+      <div class="sec-body">
+        <p class="t-lede">{help.distributionIntro}</p>
         <p>WeeCycle provides diapers, wipes, baby food, formula and more through our Mobile Baby Essentials Distribution events that we hold several times each week. Events are noted on the calendar if they are a drive-through or walk-up distribution. All drive-through distributions also have a walk-up option.</p>
         <h3 class="sub">What you need to know</h3>
         <ul class="rows know">
@@ -46,10 +46,10 @@ const faqLd = {
     </div>
   </section>
 
-  <section class="section" aria-labelledby="next-title">
+  <section class="section" aria-labelledby="next-h2">
     <div class="wrap grid">
-      <h2 id="next-title" class="t-title col-head">Upcoming Distribution Events</h2>
-      <div class="col-body">
+      <h2 id="next-h2" class="t-h2 sec-title">Upcoming Distribution Events</h2>
+      <div class="sec-body">
         <EventList max={4} compact />
         <p class="more"><a class="link" href="/get-help/distribution-calendar/">Full distribution calendar <Arrow /></a></p>
       </div>
@@ -58,8 +58,8 @@ const faqLd = {
 
   <section class="section" aria-labelledby="partners-title">
     <div class="wrap grid">
-      <h2 id="partners-title" class="t-title col-head">Baby Gear and Diaper Bank Partners</h2>
-      <ul class="rows col-body">
+      <h2 id="partners-title" class="t-h2 sec-title">Baby Gear and Diaper Bank Partners</h2>
+      <ul class="rows sec-body">
         <li>
           <h3 class="sub">Baby Gear Partners</h3>
           <p>All baby gear donations are distributed through our network of baby gear partner agencies serving Colorado families. WeeCycle is unable to provide baby gear directly to individuals. If you are in need of baby gear for your infant or toddler, please see the list of our partner agencies.</p>
@@ -76,8 +76,8 @@ const faqLd = {
 
   <section class="section" id="faq" aria-labelledby="faq-title">
     <div class="wrap grid">
-      <h2 id="faq-title" class="t-title col-head">Get Help FAQ</h2>
-      <div class="col-body">
+      <h2 id="faq-title" class="t-h2 sec-title">Get Help FAQ</h2>
+      <div class="sec-body">
         {
           help.faq.map((f) => (
             <details class="faq">
@@ -97,29 +97,29 @@ const faqLd = {
 </Base>
 
 <style>
-  .col-head {
+  .sec-title {
     grid-column: 1 / span 4;
     align-self: start;
   }
-  .col-body {
-    grid-column: 5 / span 8;
+  .sec-body {
+    grid-column: 6 / -1;
   }
   @media (max-width: 900px) {
-    .col-head,
-    .col-body {
+    .sec-title,
+    .sec-body {
       grid-column: 1 / -1;
     }
-    .col-head {
+    .sec-title {
       margin-bottom: 24px;
     }
   }
   .sub {
     font-size: clamp(1.4rem, 2.2vw, 1.9rem);
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: -0.02em;
     margin: 0 0 12px;
   }
-  .col-body > .sub {
+  .sec-body > .sub {
     margin-top: 40px;
   }
   .know > li {

@@ -41,11 +41,11 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
     </div>
   </PageHero>
 
-  <section class="section" aria-labelledby="visit-title">
+  <section class="section" aria-labelledby="visit-h2">
     <div class="wrap grid">
-      <h2 id="visit-title" class="t-title head">Collection Hours</h2>
+      <h2 id="visit-h2" class="t-h2 head">Collection Hours</h2>
       <div class="body">
-        <p class="t-voice">{gear.condition}</p>
+        <p class="t-lede">{gear.condition}</p>
         <ul class="rows">
           {
             saturdays.length > 0 && (
@@ -82,29 +82,35 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
 
   <section class="section" aria-labelledby="items-title">
     <div class="wrap grid">
-      <h2 id="items-title" class="t-title head">Accepted items</h2>
+      <h2 id="items-title" class="t-h2 head">Accepted items</h2>
       <div class="body">
-        <p class="t-voice">WeeCycle accepts new and gently used essential baby gear and clothing.</p>
+        <p class="t-lede">WeeCycle accepts new and gently used essential baby gear and clothing.</p>
         <h3 class="sub">The items we need most include:</h3>
         <ul class="needed">
           {gear.mostNeeded.map((n) => <li>{n}</li>)}
         </ul>
-        <h3 class="sub">All items we accept</h3>
-        <ul class="catalog">
-          {gear.accepted.map((a) => <li>{a}</li>)}
-        </ul>
-        <h3 class="sub">We are NOT able to accept the following items</h3>
-        <ul class="rows">
-          {gear.notAccepted.map((a) => <li>{a}</li>)}
-        </ul>
-        {gear.notAcceptedNote && <p class="note">{gear.notAcceptedNote}</p>}
+        <div class="lists">
+          <div>
+            <h3 class="sub">All items we accept</h3>
+            <ul class="rows catalog">
+              {gear.accepted.map((a) => <li>{a}</li>)}
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub">We are NOT able to accept the following items</h3>
+            <ul class="rows catalog">
+              {gear.notAccepted.map((a) => <li>{a}</li>)}
+            </ul>
+            {gear.notAcceptedNote && <p class="note">{gear.notAcceptedNote}</p>}
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="section" aria-labelledby="check-title">
     <div class="wrap grid">
-      <h2 id="check-title" class="t-title head">Donations Checklist</h2>
+      <h2 id="check-title" class="t-h2 head">Donations Checklist</h2>
       <div class="body">
         <p>Please review the Donations Checklist below before donating gear or clothing. Please donate only what you feel comfortable seeing your own baby or family member use.</p>
         <ul class="rows">
@@ -135,9 +141,9 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
 
   <section class="section" id="pop-up-gear-drives" aria-labelledby="popup-title">
     <div class="wrap grid">
-      <h2 id="popup-title" class="t-title head">Pop Up Gear Drives</h2>
+      <h2 id="popup-title" class="t-h2 head">Pop Up Gear Drives</h2>
       <div class="body">
-        <p class="t-voice">Have baby gear to donate, but can’t get to our warehouse in Denver? Check out one of our Pop Up Gear Drives, coming soon to a neighborhood near you.</p>
+        <p class="t-lede">Have baby gear to donate, but can’t get to our warehouse in Denver? Check out one of our Pop Up Gear Drives, coming soon to a neighborhood near you.</p>
         <p><strong>Please note that we will not be accepting toys or clothing at these events.</strong> New pop-up dates are posted on WeeCycle’s <a href="https://www.facebook.com/weecycle.colorado/" rel="noopener">Facebook</a> and <a href="https://www.instagram.com/weecycle.co/" rel="noopener">Instagram</a>.</p>
         <h3 class="sub">Host a Gear Drive</h3>
         <p>When you host a gear drive with your school, business or community group, you give baby essentials a second life, keeping quality items out of landfills and putting them into the hands of Colorado families who need them most.</p>
@@ -148,9 +154,9 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
 
   <section class="section" aria-labelledby="drop-title">
     <div class="wrap grid">
-      <h2 id="drop-title" class="t-title head">Donation Locations</h2>
+      <h2 id="drop-title" class="t-h2 head">Donation Locations</h2>
       <div class="body">
-        <p class="t-voice">For diapers, wipes and formula ONLY. “Wee” are only able to accept diapers, wipes and formula at these locations. Be sure to check hours/drop off information for each location.</p>
+        <p class="t-lede">For diapers, wipes and formula ONLY. “Wee” are only able to accept diapers, wipes and formula at these locations. Be sure to check hours/drop off information for each location.</p>
         <ul class="rows places">
           {
             gear.diaperDropoffs.map((p) => (
@@ -180,7 +186,7 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
 
   <section class="section" id="car-seats" aria-labelledby="cs-title">
     <div class="wrap grid">
-      <h2 id="cs-title" class="t-title head">Donation locations for car seats</h2>
+      <h2 id="cs-title" class="t-h2 head">Donation locations for car seats</h2>
       <div class="body">
         <p>WeeCycle accepts car seats and will determine whether they can be reused or recycled through our Car Seat Recycling Program. Fill out the <a href={site.carSeatFormUrl} rel="noopener">Car Seat Donation Form</a> to print and bring with you when you drop-off your car seat. This ensures that we are able to give your accident-free car seat to Colorado families in need.</p>
         <ul class="rows places">
@@ -205,9 +211,9 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
     </div>
   </section>
 
-  <section class="section" id="donation-receipt" aria-labelledby="receipt-title">
+  <section class="section" id="donation-receipt" aria-labelledby="receipt-h2">
     <div class="wrap grid">
-      <h2 id="receipt-title" class="t-title head">Donation Receipt</h2>
+      <h2 id="receipt-h2" class="t-h2 head">Donation Receipt</h2>
       <div class="body">
         <p>Your donations are graciously accepted, please speak to your tax professional regarding tax deductability. For a receipt to keep track of your donation, please fill out the Donation Receipt form and one will be emailed over to you.</p>
         <a class="link" href={site.donationReceiptUrl} rel="noopener">Get Donation Receipt <Arrow /></a>
@@ -217,39 +223,30 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
 </Base>
 
 <style>
-  .visit {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    gap: 24px clamp(32px, 6vw, 96px);
-    padding-top: 20px;
-    border-top: 1px solid var(--ink);
-  }
+  /* Hours as a two-column hairline table, then the address. */
   .hours {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px clamp(32px, 5vw, 72px);
     margin: 0;
+    border-top: 1px solid var(--hairline);
+    max-width: 30rem;
+  }
+  .hours div {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 16px;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--hairline);
   }
   .hours dt {
     color: var(--plum);
-    margin-bottom: 4px;
   }
   .hours dd {
     margin: 0;
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: clamp(2rem, 4vw, 3.6rem);
-    line-height: 0.95;
-    letter-spacing: -0.035em;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
   .addr {
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: 300;
-    font-size: clamp(1.3rem, 2vw, 1.8rem);
-    line-height: 1.15;
+    margin: 16px 0 0;
+    font-weight: 600;
   }
   .addr a {
     color: var(--ink);
@@ -260,7 +257,7 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
     align-self: start;
   }
   .body {
-    grid-column: 5 / span 8;
+    grid-column: 6 / -1;
   }
   @media (max-width: 900px) {
     .head,
@@ -272,8 +269,8 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
     }
   }
   .sub {
-    font-size: clamp(1.3rem, 2vw, 1.7rem);
-    font-weight: 800;
+    font-size: var(--h3);
+    font-weight: 600;
     letter-spacing: -0.02em;
     margin: 0 0 10px;
   }
@@ -292,32 +289,46 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
     margin: 0;
     padding: 0;
   }
+  .needed {
+    border-top: 1px solid var(--hairline);
+  }
   .needed li {
     font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(1.75rem, 3.6vw, 3.4rem);
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    padding-block: 6px;
+    font-weight: 600;
+    font-size: var(--h3);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    padding-block: 12px;
     border-bottom: 1px solid var(--hairline);
   }
-  .catalog {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    columns: 3 200px;
-    column-gap: var(--gap);
-    border-top: 1px solid var(--hairline);
-    padding-top: 12px;
+  /* Accepted and not accepted side by side (columns 6-8 and 10-12). */
+  .lists {
+    display: grid;
+    grid-template-columns: 3fr 3fr;
+    column-gap: calc(var(--gap) * 2 + (100% - 6 * var(--gap)) / 7);
+    margin-top: 48px;
   }
-  .catalog li {
-    break-inside: avoid;
-    padding-block: 4px;
-    font-size: 1rem;
+  .lists .sub {
+    min-height: 2.4em;
+  }
+  .catalog > li {
+    padding-block: 10px;
+    font-size: var(--small);
+    line-height: 1.45;
   }
   .note {
-    font-size: 1rem;
+    margin-top: 16px;
+    font-size: var(--small);
     color: var(--plum);
+  }
+  @media (max-width: 899px) {
+    .lists {
+      grid-template-columns: 1fr;
+      row-gap: 40px;
+    }
+    .lists .sub {
+      min-height: 0;
+    }
   }
   .places > li {
     display: grid;
@@ -325,8 +336,8 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
     gap: var(--gap);
   }
   .place-name {
-    font-size: 1.25rem;
-    font-weight: 800;
+    font-size: var(--h3);
+    font-weight: 600;
   }
   .places p {
     margin-bottom: 0.35rem;
@@ -335,7 +346,7 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
     color: var(--ink);
   }
   .pl {
-    font-weight: 700;
+    font-weight: 600;
   }
   @media (max-width: 560px) {
     .places > li {

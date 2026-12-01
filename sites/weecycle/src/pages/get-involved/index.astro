@@ -22,6 +22,7 @@ const doors = [
     body: 'Your generosity does more than just change diapers, it changes lives. You create a Colorado where every mom, dad and caregiver feels like they have everything they need to raise thriving children. And where perfectly good baby gear is saved from landfills and given new life in loving homes.',
     href: '/donate/',
     cta: 'Be A Difference Maker',
+    money: true,
   },
 ];
 ---
@@ -38,28 +39,31 @@ const doors = [
     photo="volunteer-group"
     photoAlt="A group of volunteers in matching shirts at the WeeCycle warehouse"
     caption="A volunteer group at the WeeCycle warehouse."
-  >
-    <ul class="doors">
+  />
+
+  <!-- Three doors (gear, time, funds): paper blocks with an ink rule and an
+       ink arrow chip; the funds chip is orange because it leads to giving. -->
+  <section class="section ways" aria-label="Ways to get involved">
+    <ul class="wrap doors">
       {
         doors.map((d) => (
           <li>
-            <a class="door" href={d.href}>
+            <a class:list={['door', { 'door-money': d.money }]} href={d.href}>
               <span class="door-title">{d.title}</span>
+              <span class="chip"><Arrow /></span>
               <span class="door-body">{d.body}</span>
-              <span class="door-cta">
-                {d.cta} <Arrow />
-              </span>
+              <span class="door-cta">{d.cta}</span>
             </a>
           </li>
         ))
       }
     </ul>
-  </PageHero>
+  </section>
 
   <section class="section" aria-labelledby="more-title">
     <div class="wrap grid">
-      <h2 id="more-title" class="t-title head">More ways to get involved</h2>
-      <ul class="rows body">
+      <h2 id="more-title" class="t-h2 sec-title">More ways to get involved</h2>
+      <ul class="rows sec-body">
         <li id="events">
           <h3 class="sub">Upcoming Events</h3>
           <p>WeeCycle holds three signature events each year: WeeCycle’s Whimsy, Together We(e) Rock and Birdies for Babies. These events are essential to support our ongoing efforts to provide essential baby items to families across the state of Colorado. “Wee” hope you will join us at one (or all!) of these events.</p>
@@ -97,75 +101,89 @@ const doors = [
 <style>
   .doors {
     list-style: none;
-    margin: 0;
+    margin-block: 0;
     padding: 0;
-    border-top: 1px solid var(--ink);
-  }
-  .doors li {
-    border-bottom: 1px solid var(--ink);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s6) var(--gap);
   }
   .door {
+    --door: var(--ink);
+    --chip-fg: var(--paper);
+    --chip-hover: var(--plum);
     display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 2.4fr);
-    gap: var(--gap);
-    align-items: baseline;
-    padding-block: clamp(22px, 3vw, 36px);
+    grid-template-columns: 1fr 44px;
+    column-gap: 16px;
+    row-gap: 8px;
+    align-content: start;
+    height: 100%;
+    padding-top: 20px;
+    border-top: 3px solid var(--ink);
     color: var(--ink);
     text-decoration: none;
   }
+  .door-money {
+    --door: var(--orange);
+    --chip-fg: var(--ink);
+    --chip-hover: var(--orange-hover);
+  }
   .door-title {
+    grid-column: 1;
     font-family: var(--font-display);
-    font-weight: 900;
-    font-size: var(--title);
-    line-height: 0.95;
-    letter-spacing: -0.035em;
+    font-size: var(--h3);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+  }
+  .chip {
+    grid-column: 2;
+    grid-row: 1;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius);
+    background: var(--door);
+    color: var(--chip-fg);
+    transition: background-color 0.2s var(--ease);
+  }
+  .chip :global(.arw) {
+    width: 20px;
+    height: 20px;
   }
   .door-body {
-    font-size: 1.0625rem;
-    max-width: 58ch;
+    grid-column: 1 / -1;
+    font-size: var(--small);
+    line-height: 1.45;
+    color: var(--plum);
+    max-width: 44ch;
   }
   .door-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45em;
-    font-weight: 700;
-    justify-self: end;
-    white-space: nowrap;
-  }
-  .door:hover .door-cta,
-  .door:focus-visible .door-cta {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+    font-weight: 600;
+    font-size: var(--small);
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 4px;
   }
-  @media (max-width: 900px) {
-    .door {
+  .door:hover,
+  .door:focus-visible {
+    border-top-width: 6px;
+    margin-top: -3px;
+  }
+  .door:hover .chip,
+  .door:focus-visible .chip {
+    background: var(--chip-hover);
+  }
+  @media (max-width: 899px) {
+    .doors {
       grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    .door-cta {
-      justify-self: start;
-    }
-  }
-  .head {
-    grid-column: 1 / span 4;
-    align-self: start;
-  }
-  .body {
-    grid-column: 5 / span 8;
-  }
-  @media (max-width: 900px) {
-    .head,
-    .body {
-      grid-column: 1 / -1;
-    }
-    .head {
-      margin-bottom: 24px;
     }
   }
   .sub {
-    font-size: clamp(1.4rem, 2.2vw, 1.9rem);
-    font-weight: 800;
+    font-size: var(--h3);
+    font-weight: 600;
     letter-spacing: -0.02em;
     margin-bottom: 10px;
   }

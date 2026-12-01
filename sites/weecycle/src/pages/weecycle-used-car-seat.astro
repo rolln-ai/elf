@@ -18,7 +18,7 @@ const questions = [
   description="The car seat or booster seat you received from WeeCycle is used. Read WeeCycle's notice and the questions to consider before using a used car seat."
   og="gear-donations"
 >
-  <PageHero title="WeeCycle Used Car Seat" lede="Attention: The car seat or booster seat you received from WeeCycle is used." />
+  <PageHero title="WeeCycle Used Car Seat" size="h1" lede="Attention: The car seat or booster seat you received from WeeCycle is used." />
 
   <section class="section">
     <div class="wrap narrow">
@@ -36,27 +36,22 @@ const questions = [
 </Base>
 
 <style>
-  .narrow {
-    max-width: 760px;
-    margin-left: var(--margin);
-  }
-  @media (min-width: 1440px) {
-    .narrow {
-      margin-left: calc((100% - var(--max)) / 2);
-    }
+  /* Same left edge as the hero; reading measure capped at 66ch. */
+  .narrow > * {
+    max-width: 66ch;
   }
   .notice {
     margin: 2rem 0;
     padding-block: 18px;
     border-block: 1px solid var(--ink);
-    font-weight: 700;
+    font-weight: 600;
   }
   .notice p:last-child {
     margin-bottom: 0;
   }
   .q-title {
-    font-size: clamp(1.3rem, 2vw, 1.7rem);
-    font-weight: 800;
+    font-size: var(--h3);
+    font-weight: 600;
     margin-top: 2rem;
   }
 </style>

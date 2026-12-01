@@ -2,7 +2,7 @@
 
 This rebuild was made as a gift for WeeCycle on Giving Tuesday, Dec 1, 2026. The copy, photos and numbers come from weecycle.org, WeeCycle's own Qgiv donation forms, and its 2026 year-end campaign. The exceptions are short interface labels written for this site: "What you need to know", "Who to contact", "Impact by year and annual reports", "More ways to get involved", the filter labels in the partner directory, the preview banner, and the 404 page. The demo is noindexed so it never competes with your current site in search.
 
-> Status: the design and security red-team reviews are done and their findings are fixed or explicitly deferred ([docs/design-review.md](docs/design-review.md), [docs/security-review.md](docs/security-review.md)). On Nov 30, 2026 the site was then rebuilt to a new art direction ([docs/art-direction.md](docs/art-direction.md), build notes in [docs/art-direction-build-notes.md](docs/art-direction-build-notes.md)). A fresh design review of that rebuild ([docs/design-review.md](docs/design-review.md)) found two phone failures, and both are fixed. Donate today now sits at 984px on a phone. Haydn accepted the 8,780px phone home height as built, retiring the old 7,500px target, so no WeeCycle copy or event rows were cut. He also decided two open questions. Orange now means money only, so the Get Involved door is ink. During the holiday campaign, `/donate/` uses the year-end form. The current preview is deploy `dpl_GawgvT6BW25P7F4hCkyKT9bT19zZ`. The review of the earlier design system is in [docs/design-review-pre-art-direction.md](docs/design-review-pre-art-direction.md).
+> Status: the design and security red-team reviews are done and their findings are fixed or explicitly deferred ([docs/design-review.md](docs/design-review.md), [docs/security-review.md](docs/security-review.md)). On Nov 30, 2026 the site was then rebuilt to a new art direction ([docs/art-direction.md](docs/art-direction.md), build notes in [docs/art-direction-build-notes.md](docs/art-direction-build-notes.md)). A fresh design review of that rebuild ([docs/design-review.md](docs/design-review.md)) found two phone failures, and both are fixed. Donate today now sits at 984px on a phone. Haydn accepted the 8,780px phone home height as built, retiring the old 7,500px target, so no WeeCycle copy or event rows were cut. He also decided two open questions. Orange now means money only, so the Get Involved door is ink. During the holiday campaign, `/donate/` uses the year-end form. On Dec 1 Haydn asked for a more balanced design with more modern fonts, so the site was rebuilt to [docs/art-direction-type-balance.md](docs/art-direction-type-balance.md): Bricolage Grotesque and Atkinson Hyperlegible Next, a 7/5 home hero, paper doors, and no labels on photos. That pass also removed the "Donate" strikethrough glitch. Build notes and measurements are in [docs/art-direction-type-balance-build-notes.md](docs/art-direction-type-balance-build-notes.md). The current preview is deploy `dpl_GPM31PPRMgRzMvcmVzTkgpRWht4U`. The review of the earlier design system is in [docs/design-review-pre-art-direction.md](docs/design-review-pre-art-direction.md).
 
 ## What you received
 
@@ -31,12 +31,12 @@ Volunteer sign-ups stay on Bloomerang Volunteer, and event reservations stay on 
 
 ## Brand rationale
 
-The site follows the art direction in [docs/art-direction.md](docs/art-direction.md); [docs/brief.md](docs/brief.md#design-rationale-current-the-art-direction-in-art-directionmd) summarizes how it was built. In short:
+The site follows [docs/art-direction.md](docs/art-direction.md) as amended on Dec 1 by [docs/art-direction-type-balance.md](docs/art-direction-type-balance.md); [docs/brief.md](docs/brief.md) summarizes how it was built. In short:
 
-- **Type.** Catamaran, the typeface weecycle.org already uses, across its whole weight range: statements at 900, ledes and quotes at 300. Body text is Atkinson Hyperlegible Next, which keeps addresses, times and phone numbers easy to read on a phone.
-- **Color.** WeeCycle's photos on warm paper, in ink. Orange only ever means "give money" and teal only ever means "get help", so a visitor learns the two in one screen. Peach appears only on the impact numbers.
-- **Layout.** One idea per screen: a big statement, one uncropped photo with a caption, and everything else in plain rows on thin rules (the events timetable, the partner index, the Our Village ledger).
-- **The journey.** On the home page, WeeCycle's own process sentences follow donated gear from the warehouse to a family, labeled with real facts from the site (the warehouse address and hours, "Over 160 partner organizations statewide", "No documentation is required."). It ends with Taysia's words and the two ways to give.
+- **Type.** Bricolage Grotesque for headings, at weights 400 to 600 with its optical-size axis, and Atkinson Hyperlegible Next for everything you read: addresses, times, phone numbers, buttons. Both are open source and served from the site itself. Nothing is heavier than 600.
+- **Color.** WeeCycle's photos on warm paper, in ink. Orange only ever means "give money" and teal only ever means "get help". Color shows up in buttons and thin rules, never in big blocks.
+- **Layout.** Balanced two-column openings: words on the left, a real WeeCycle photo filling the right. Everything else is plain rows on thin rules (the events timetable, the partner index, the Our Village ledger).
+- **The journey.** On the home page, WeeCycle's own process sentences follow donated gear from the warehouse to a family, each with its facts listed underneath (the warehouse address and hours, "Over 160 partner organizations statewide", "No documentation is required."). It ends with Taysia's words and the two ways to give.
 - **Motion.** Left to right like the logo's arrow, and only as the visitor scrolls or hovers. Nothing loops on its own, and visitors who turn on reduced motion see a still, stacked page.
 
 ## Run it locally
@@ -61,6 +61,7 @@ Other commands:
 
 - `pnpm build` builds the site into `dist/`.
 - `pnpm og` regenerates the share images in `public/og/` from `src/lib/og-cards.json`. Run it when a page title changes, check the images, and commit them. It is not part of the build.
+- Fonts live in `public/fonts/` (Bricolage Grotesque and Atkinson Hyperlegible Next, SIL OFL, licenses alongside). They are subsets built with fonttools; the exact commands are in [docs/art-direction-type-balance.md](docs/art-direction-type-balance.md) §1.3. The share-image script uses the static TTF instances in `scripts/fonts/`, which never ship to the browser.
 - `pnpm redirects` rebuilds the redirect rules in `vercel.json` from `docs/url-map.csv`.
 - `pnpm check:redirects https://your-site` requests every old weecycle.org URL against a deployed site and writes `docs/redirect-check.md`.
 - `pnpm check` type-checks the project.

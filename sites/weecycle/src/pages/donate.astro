@@ -43,7 +43,7 @@ const ways = [
   <PageHero
     title="You give hope, comfort and a strong start for every child"
     lede="When you choose to make a gift to WeeCycle, you’re nurturing the littlest ones among us and ensuring that every child has the essentials they need to thrive."
-    size="title"
+    size="h1"
     photo="handing-diapers"
     photoAlt="A WeeCycle volunteer in an orange apron hands a pack of diapers to a mom at a distribution"
     caption="Diapers handed over at a Mobile Baby Essentials distribution."
@@ -54,15 +54,15 @@ const ways = [
   <section class="section" aria-labelledby="sounds-title">
     <div class="wrap grid">
       <ul class="sounds">
-        {sounds.map((s) => <li class="t-voice">{s}</li>)}
+        {sounds.map((s) => <li class="t-lede">{s}</li>)}
       </ul>
-      <h2 id="sounds-title" class="t-title sounds-title">All of these sounds are possible because you love and care for kids who aren't your own.</h2>
+      <h2 id="sounds-title" class="t-h2 sounds-title">All of these sounds are possible because you love and care for kids who aren't your own.</h2>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="gift-title">
+  <section class="section" aria-labelledby="gift-h2">
     <div class="wrap grid">
-      <h2 id="gift-title" class="t-title head">What your gift will do</h2>
+      <h2 id="gift-h2" class="t-h2 head">What your gift will do</h2>
       <div class="body">
         <ul class="rows">
           {gifts.map((g) => <li>{g}</li>)}
@@ -74,7 +74,7 @@ const ways = [
 
   <section class="section" aria-labelledby="need-title">
     <div class="wrap grid">
-      <h2 id="need-title" class="t-title head">Your donation grows a brighter future for Colorado families</h2>
+      <h2 id="need-title" class="t-h2 head">Your donation grows a brighter future for Colorado families</h2>
       <div class="body">
         <p>With the generosity of supporters like you, WeeCycle has seen tremendous growth over the past several years. With over 160 partner organizations statewide, we’re reaching more families than ever before. But we know there are still thousands of children who need our help, and with your kindness, we can grow to meet that need.</p>
         <p>More than 45,000 children under the age of 5 live below the federal poverty level in Colorado, which is $31,200 for a family of four. These families struggle to provide essential items like diapers, car seats, safe sleep solutions, formula and more for their children: items that are necessary for young children to grow and thrive.</p>
@@ -84,9 +84,9 @@ const ways = [
 
   <section class="section" id="village" aria-labelledby="village-title">
     <div class="wrap grid">
-      <h2 id="village-title" class="t-title head">Support Colorado Families, Every Month</h2>
+      <h2 id="village-title" class="t-h2 head">Support Colorado Families, Every Month</h2>
       <div class="body">
-        <p class="t-voice">{village.intro}</p>
+        <p class="t-lede">{village.intro}</p>
         <ol class="rows how">
           {
             village.howItWorks.map((h) => (
@@ -105,7 +105,7 @@ const ways = [
 
   <section class="section" id="more-ways" aria-labelledby="ways-title">
     <div class="wrap grid">
-      <h2 id="ways-title" class="t-title head">More Ways to Give</h2>
+      <h2 id="ways-title" class="t-h2 head">More Ways to Give</h2>
       <div class="body">
         <p>From gifts of stock to donor advised funds, there are many ways to help WeeCycle end diaper need in Colorado.</p>
         <ul class="catalog">
@@ -119,36 +119,47 @@ const ways = [
 </Base>
 
 <style>
+  /* The title in 1-4, the sounds in 6-12 on hairlines. */
   .sounds {
-    grid-column: 1 / span 9;
+    grid-column: 6 / -1;
+    grid-row: 1;
     list-style: none;
-    margin: 0 0 clamp(28px, 4vw, 56px);
+    margin: 0;
     padding: 0;
+    border-top: 1px solid var(--hairline);
   }
-  .sounds li + li {
-    margin-top: 0.4em;
+  .sounds li {
+    padding-block: 16px;
+    border-bottom: 1px solid var(--hairline);
+    max-width: none;
   }
   .sounds-title {
-    grid-column: 1 / span 10;
+    grid-column: 1 / span 4;
+    grid-row: 1;
+    align-self: start;
   }
   .head {
     grid-column: 1 / span 4;
     align-self: start;
   }
   .body {
-    grid-column: 5 / span 8;
+    grid-column: 6 / -1;
   }
   .full {
-    grid-column: 1 / -1;
+    grid-column: 6 / -1;
+    margin-top: 48px;
   }
-  @media (max-width: 900px) {
+  @media (max-width: 899px) {
     .sounds,
     .sounds-title,
     .head,
-    .body {
+    .body,
+    .full {
       grid-column: 1 / -1;
+      grid-row: auto;
     }
-    .head {
+    .head,
+    .sounds-title {
       margin-bottom: 24px;
     }
   }
@@ -170,6 +181,7 @@ const ways = [
   .catalog li {
     break-inside: avoid;
     padding-block: 5px;
-    font-weight: 700;
+    font-weight: 600;
+    font-size: var(--small);
   }
 </style>

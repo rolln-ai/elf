@@ -4,7 +4,7 @@
 - Preview: https://elf-weecycle.vercel.app/ (deploy `dpl_EFEfQauVjJpKmCH2fKAyurupTTCv`, branch `t3/weecycle-custom-site`, commit `ddafff9`). The served HTML had `last-modified: Tue, 01 Dec 2026 02:32:29 GMT`.
 - Reviewed: Monday, Nov 30, 2026, about 7:00 to 7:50 PM (America/Denver).
 - Judged against: [art-direction.md](art-direction.md), the builder's [art-direction-build-notes.md](art-direction-build-notes.md), [brief.md](brief.md), and the review bar in `BUILD_STANDARD.md`.
-- Status: **closed.** The must-fixes (D1, D2 cuts, D4) plus D3, D5, D6 and D11 shipped on deploy `dpl_5rkDXAcjiYoBfaHvk5jz2pUKHvZZ`. Haydn then decided the three open items: D2 is accepted as built at about 8,780px, D8 keeps orange for money only, and D13 sends `/donate/` to the year-end form during the campaign. Those shipped on deploy `dpl_GawgvT6BW25P7F4hCkyKT9bT19zZ` (Nov 30, 2026, evening, America/Denver). D7, D9, D10 and D12 are low and still open. See [Resolutions](#resolutions). The build thread made every change; the reviewer made none.
+- Status: **closed**, then amended by the Dec 1 type-and-balance pass (see [Update after the Dec 1 type-and-balance pass](#update-after-the-dec-1-type-and-balance-pass)). The must-fixes (D1, D2 cuts, D4) plus D3, D5, D6 and D11 shipped on deploy `dpl_5rkDXAcjiYoBfaHvk5jz2pUKHvZZ`. Haydn then decided the three open items: D2 is accepted as built at about 8,780px, D8 keeps orange for money only, and D13 sends `/donate/` to the year-end form during the campaign. Those shipped on deploy `dpl_GawgvT6BW25P7F4hCkyKT9bT19zZ` (Nov 30, 2026, evening, America/Denver). D7, D9, D10 and D12 are low and still open. See [Resolutions](#resolutions). The build thread made every change; the reviewer made none.
 - The review of the previous design system, with its fixes, is kept in [design-review-pre-art-direction.md](design-review-pre-art-direction.md).
 
 ## Verdict
@@ -82,12 +82,23 @@ Measured on https://elf-weecycle.vercel.app/ (deploy `dpl_5rkDXAcjiYoBfaHvk5jz2p
 | D7 | Open, low. Not changed in this pass. | |
 | D8 | **Decided by Haydn: orange stays money-only. Fixed.** The "Donate Gear & Get Involved" door is now ink with paper text (plum on hover). It is not teal, because teal stays the help color. The phone bar's "Get involved" button, which also went to `/get-involved/`, is now paper on the ink bar. The Partners search icon no longer defaults to an orange stroke. Every money action stays orange. | At 390 on `dpl_GawgvT6BW25P7F4hCkyKT9bT19zZ`, the only orange-filled links are header Donate (`/donate/`), Donate today and journey Donate (`/for/v5thab/`), and Join Our Village (`/for/ourvillage/`). Door: ink background, paper text. |
 | D9 | Open, low. Not changed in this pass. | |
-| D10 | Open, low. Not changed in this pass. | |
+| D10 | **Fixed on Dec 1** by the type-and-balance pass: every leader line and on-photo label is gone; the facts are a hairline list under each chapter's sentence. | 0 `.leads` / `.labels` on every page. |
 | D11 | **Fixed.** The table wrapper has `tabindex="0"`, `role="region"` and `aria-labelledby` pointing at the caption. | |
-| D12 | Open, low. Share images not regenerated in this pass. | |
+| D12 | **Partly addressed on Dec 1.** All share images were re-rendered in Bricolage 600 with the all-ink home line. Title scale, the Partners photo and file sizes (316 to 653 KB) are unchanged. | |
 | D13 | **Decided by Haydn: year-end form on `/donate/`. Fixed.** While the CMS Holiday campaign toggle is on, `/donate/` sends both one-time actions, Donate Today and Be A Difference Maker, to the campaign's form (`campaign.primaryUrl`, now `/for/v5thab/`), the same form the home page uses. When the toggle is off they go back to the general form (`site.donateUrl`, `/for/weecycle/`). Monthly Our Village links stay on `/for/ourvillage/`. The header Donate still opens `/donate/`. | `/donate/` links: 2 × `/for/v5thab/`, 5 × `/for/ourvillage/`. All three Qgiv forms return 200. |
 
 Kept on this deploy: the 708-path URL map (`pnpm check:redirects`: 1,400 requests, 0 failed, 0 platform 308s), noindex as both the robots meta tag and the `X-Robots-Tag` header, all three Qgiv forms returning 200, and the security fixes. Lighthouse 13.6.0 mobile, run locally: `/`, `/donate/`, `/get-help/partners/` and `/about-us/` all score 100 for performance, accessibility and best practices, with CLS 0, TBT 0ms and LCP 1.0 to 1.4s. SEO is 69 on each, from the intended noindex.
+
+## Update after the Dec 1 type-and-balance pass
+
+On Dec 1 Haydn reviewed the live site and asked for "a more balanced design, and more modern fonts". A fresh art-direction pass ([art-direction-type-balance.md](art-direction-type-balance.md)) amended the Handed On direction and the build thread implemented it on deploy `dpl_GPM31PPRMgRzMvcmVzTkgpRWht4U`. Measurements and every acceptance check are in [art-direction-type-balance-build-notes.md](art-direction-type-balance-build-notes.md). What it changes for this review, measured the same way at 390×844 with all images loaded:
+
+- **D1.** The new direction puts a full-width 3:2 photo and the two doors on the phone's first screen, so the campaign's Donate today moved down to 1,153px. To keep a way to give on the first screen, the header's orange Donate now stays visible beside Menu on phones (y 66 to 106) instead of hiding inside the menu. Nothing above the campaign title was reordered.
+- **D2.** The phone home is now 9,578px (was 8,780). The growth comes from the photo sizes the new direction specifies: the 3:2 hero photo and five full-width square journey frames. No copy or event rows were cut.
+- **D5.** The journey keeps its single sticky stage, now a square frame that every photo fills, with a 4% hand-off instead of 10%.
+- **D7.** The pillars stay three columns on hairlines; the new direction keeps that layout with `--h3` titles.
+- **D8.** Holds: the involved door is a paper block with an ink rule and ink chip; orange fills only money actions.
+- **The "Donate" strikethrough.** It was the sticky header's hairline and the 1440×900 fold slicing white 900-weight type on the ink door. Fixed by paper doors with ink type, doors that end above the fold, and a lighter, shift-free header line. A 10px-step scroll test (0 to 1,200px) finds 0 frames with light text crossing the header at 1440×900, 1440×780 and 390×844; the same test finds 10 on the previous deploy.
 
 ## AI-slop audit
 

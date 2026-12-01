@@ -31,13 +31,8 @@ const portalIsHere = new URL(portal, Astro.site).pathname.replace(/\/?$/, '/') =
 </Base>
 
 <style>
-  .narrow {
-    max-width: 760px;
-    margin-left: var(--margin);
-  }
-  @media (min-width: 1440px) {
-    .narrow {
-      margin-left: calc((100% - var(--max)) / 2);
-    }
+  /* Same left edge as the hero; reading measure capped at 66ch. */
+  .narrow > * {
+    max-width: 66ch;
   }
 </style>

@@ -1,6 +1,7 @@
 ---
 // Mobile-only sticky bar that keeps both of WeeCycle's doors one tap away.
-// Teal means get help; orange is the giving door.
+// Paper bar with a hairline. Teal means get help; Get involved is ink (it
+// covers gear and time as well as money, so it is never orange).
 ---
 
 <nav class="action-bar" aria-label="Quick actions">
@@ -21,9 +22,10 @@
       bottom: 0;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
-      background: var(--ink);
+      gap: 8px;
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+      background: var(--paper);
+      border-top: 1px solid var(--hairline);
       transition: transform 0.3s var(--ease);
     }
     :global(.ab-hidden) .action-bar,
@@ -34,23 +36,23 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 50px;
+      min-height: 48px;
       border-radius: var(--radius);
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 1.1rem;
-      color: var(--ink);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1.0625rem;
       text-decoration: none;
     }
     .ab-help {
       background: var(--teal);
+      color: var(--ink);
     }
-    /* Paper on the ink bar: Get Involved is not a money action, so not orange. */
     .ab-involved {
-      background: var(--paper);
+      background: var(--ink);
+      color: var(--paper);
     }
     :global(body) {
-      padding-bottom: 70px;
+      padding-bottom: 72px;
     }
   }
 </style>

@@ -1,0 +1,51 @@
+# Upcoming-day candidates
+
+Elf Day serves nonprofits along Colorado's Front Range: Fort Collins, Boulder, Denver, Colorado Springs, Pueblo, and the towns between. This is a **candidate list, not a schedule**. A name here is not a commitment, has no day number, and gets no day file until its build starts (see [adding-a-day.md](adding-a-day.md)).
+
+Each line comes from the organization's own site, and every URL loaded (HTTP 200) on December 1, 2026. Keep this file public-safe: name, city, official URL, and what they do in their own words. Critiques of a current site belong in the build's design review, not here.
+
+## Denver
+
+| Organization | City | Official site | What they do (from their site) |
+| --- | --- | --- | --- |
+| Servicios de La Raza | Denver | https://serviciosdelaraza.org/ | Provides and advocates for "culturally responsive, essential human services and opportunities" (home page). |
+| People House | Denver | https://peoplehouse.org/ | Offers "affordable, low-cost mental health counseling" to people who might otherwise go without, plus classes (home page). |
+| St. Francis Center | Denver | https://www.sfcdenver.org/ | Offers "refuge and peace" to people experiencing homelessness and helps them move into housing (home page). |
+
+## Fort Collins
+
+| Organization | City | Official site | What they do (from their site) |
+| --- | --- | --- | --- |
+| The Matthews House | Fort Collins | https://www.thematthewshouse.org/ | "Empowering youth and families through connection, self-efficacy and independence," with youth, family, and caregiving programs (/about-us/). |
+| Ensight Skills Center | Fort Collins | https://ensightskills.org/ | Its mission: "To provide people with low vision the services and resources that empower independent and productive living" (home page). |
+| *Alternate:* Respite Care | Timnath (Fort Collins area) | https://respitecareinc.org/ | "Specialized care for children with developmental disabilities" (home page). |
+
+## Boulder
+
+| Organization | City | Official site | What they do (from their site) |
+| --- | --- | --- | --- |
+| Bridge House | Boulder | https://boulderbridgehouse.org/ | Serves people experiencing homelessness and connects them to housing and employment (/about/). |
+| Emergency Family Assistance Association (EFAA) | Boulder | https://www.efaa.org/ | "We ensure our community has access to food, housing, and other resources to move toward financial stability and resilience" (home page). |
+| *Alternate:* Meals on Wheels Boulder | Boulder | https://mowboulder.org/ | Delivers "fresh, nutritious meals and a daily well-being check to Boulder residents regardless of age or income" (home page). |
+
+## Colorado Springs
+
+| Organization | City | Official site | What they do (from their site) |
+| --- | --- | --- | --- |
+| Westside CARES | Colorado Springs | https://www.westsidecares.org/ | A collaboration of 20+ interfaith communities offering crisis services; its mission is "to provide care and compassion to our neighbors in need" (/about/). |
+| Concrete Couch | Colorado Springs | https://www.concretecouch.org/ | Works with kids and community groups on public art and creative projects; its mission is "to build community through creative projects" (home page). |
+| *Alternate:* Greccio Housing | Colorado Springs | https://www.greccio.org/ | Provides "stable, safe, affordable housing" (home page). |
+
+## Pueblo
+
+| Organization | City | Official site | What they do (from their site) |
+| --- | --- | --- | --- |
+| Pueblo Cooperative Care Center | Pueblo | https://cooperativecare.org/ | "A community faith-based organization with a mission to prevent hunger and improve the quality of life to citizens residing in Pueblo County" (home page). |
+| Posada | Pueblo | https://www.posadapueblo.org/ | Supports young adults and families experiencing homelessness or housing instability in Pueblo (home page). |
+
+## Picking the next day
+
+- Check that the site still loads, then capture the before set first (`pnpm capture <slug> before <url>`), before any research. See BUILD_STANDARD, "Before-and-after captures".
+- An overnight kickoff (for example 2:00 AM America/Denver) takes one candidate as far as a noindexed preview and stops. It doesn't publish the day on the hub, draft or send the handoff email, post on X, or touch the organization's domain. See BUILD_STANDARD, "Overnight kickoffs".
+- Read [LESSONS_LEARNED.md](LESSONS_LEARNED.md) before the art direction starts.
+- When a candidate becomes a day, add its day file, then move it out of this list or mark it with the date it started.

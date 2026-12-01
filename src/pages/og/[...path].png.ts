@@ -63,8 +63,8 @@ export const GET: APIRoute<Props> = async ({ props }) => {
         h('img', { position: 'absolute', right: 40, top: 300, width: 560, height: 210 }, undefined, { src: shelfSvg(560, 2), width: 560, height: 210 }),
         h('div', { position: 'absolute', left: 64, top: 72, width: 560, flexDirection: 'column', background: C.kraft, color: C.ink, borderRadius: 8, padding: '30px 34px 26px', transform: 'rotate(-1.5deg)', boxShadow: '0 20px 30px rgba(0,0,0,0.6)' }, [
           h('div', { fontFamily: 'Fraunces', fontWeight: 800, fontSize: 150, lineHeight: 0.86, letterSpacing: -4 }, 'Elf Day'),
-          h('div', { fontFamily: 'Fraunces', fontWeight: 600, fontSize: 40, color: C.wine, marginTop: 16, lineHeight: 1.1 }, '31 Denver nonprofit websites, rebuilt as gifts'),
-          h('div', { fontSize: 22, fontWeight: 700, color: '#4a3523', marginTop: 14 }, 'December 2026, Denver'),
+          h('div', { fontFamily: 'Fraunces', fontWeight: 600, fontSize: 40, color: C.wine, marginTop: 16, lineHeight: 1.1 }, '31 Front Range nonprofit websites, rebuilt as gifts'),
+          h('div', { fontSize: 22, fontWeight: 700, color: '#4a3523', marginTop: 14 }, 'December 2026, Colorado'),
         ]),
         h('div', { position: 'absolute', left: 64, top: 470, fontSize: 26, color: C.paperDim, width: 560 }, line),
         footer('elf.rolln.ai'),

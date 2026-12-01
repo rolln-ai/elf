@@ -206,7 +206,7 @@ The demo is noindexed in two places so it won't take search credit from weecycle
 
 ### The demo note
 
-While the site is a demo, every page carries a short disclosure. The ink strip above the header reads "Volunteer-built preview. Official site: weecycle.org." On screens 600px and wider it adds "About this preview", which links to a note above the footer's copyright line. That note says the code is open source on GitHub (https://github.com/rolln-ai/elf/tree/main/sites/weecycle). It offers help refining or improving the site at haydn@rolln.ai, and links "See the other Denver nonprofit sites in this series" to https://elf.rolln.ai/.
+While the site is a demo, every page carries a short disclosure. The ink strip above the header reads "Volunteer-built preview. Official site: weecycle.org." On screens 600px and wider it adds "About this preview", which links to a note above the footer's copyright line. That note says the code is open source on GitHub (https://github.com/rolln-ai/elf/tree/main/sites/weecycle). It offers help refining or improving the site at haydn@rolln.ai, and links "See the other Colorado Front Range nonprofit sites in this series" to https://elf.rolln.ai/.
 
 Both come from one component, `src/components/DemoNote.astro`, with settings in `src/lib/demo-note.json`: `org`, `officialUrl`, `officialLabel`, `repoUrl`, `helpEmail`, `seriesUrl` and `seriesLabel`. Another Elf Day site can copy the two files and change the settings. Base and Footer render the note only while `PUBLIC_INDEXABLE` is off, so it disappears at cutover with the banner.
 

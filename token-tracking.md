@@ -10,7 +10,73 @@ Each December rebuild, including the `elf.rolln.ai` hub, runs in its own T3 Code
 
 1. Create a dedicated T3 project on mini-2024, "Elf Day," bound to a local workspace such as `/Users/hstrauss/Documents/Github/elf` (and later one workspace or worktree per nonprofit repo, or a monorepo — see "T3 project setup").
 2. Launch **one T3 thread per build**, titled with a stable slug, for example `Elf Day: hub` and `Elf Day: weecycle`. Do not reuse those threads for unrelated work. After the first preview, run two more threads for the same slug — `Elf Day: {slug} design review` and `Elf Day: {slug} security review` — and attribute their usage to the same `usage.json`. See `BUILD_STANDARD.md`.
-3. When the build is handed off, run `elf-usage.py --slug weecycle --title WeeCycle --thread-id <id> ... --out sites/weecycle/usage.json` with **every** thread that worked on the build: the build thread and any thread it replaced, art direction, and every design and security review pass. The script sums only those sessions, prices them, and writes `usage.json`. Hub threads go in the hub's own `usage.json`, even when they mention a nonprofit.
+3. When the build is handed off, run `elf-usage.py` with **every** thread that worked on the build, each with its role: `art-direction` (every art-direction pass), `builder` (the build thread and any thread it replaced), `design-review` (every design-review pass), `security-review`, and `hub` (only the hub turns that were for this day; see "Attributing hub work to a day"). The script sums only those sessions, prices them, and writes `usage.json`, including a per-role, per-model `ledger`. Then run `pnpm days:sync <slug>` so the day page shows it. Other hub work goes in the hub's own `usage.json`.
+
+## Roles, the ledger, and the day page
+
+Each `--thread-id` takes a role, either as a prefix (`builder=mcp:launch:<hex>`) or from the `--role` flag before it. Append `@RUNS` (for example `@5,7-11`) to count only those runs (turns) of a thread. The script reads each run's start and completion time from `orchestration_v2_projection_runs` and counts only usage logged between them. Child threads inherit their parent's role and windows, so a builder's subagents count as builder. Run windows work for Claude Code sessions. Codex logs running totals, so the script refuses `@RUNS` on a Codex session.
+
+`usage.json` keeps `tokens`, `sessions`, `usdEquivalent`, `pricing`, and `unknownModels`, and adds:
+
+- `threads`: each counted T3 thread with its title, role, runs (or `null` for all), and parent for child threads.
+- `ledger`: one row per (role, model), with `role`, `roleLabel`, `model` (the id from the log), `modelName`, `harness`, `input`, `output`, `cacheRead`, `cacheWrite`, `cached` (reads plus writes), `totalTokens`, the raw `tokens` buckets, `priced`, and `usdEquivalent`. The rows add up to the top-level totals.
+
+Model names come only from each usage record's own model field (`message.model` for Claude Code; `model`, `model_name`, or `executedModel` for Codex). The explicit `MODEL_NAMES` table in `elf-usage.py` turns known ids into display names (`claude-opus-5-5` → Claude Opus 5.5). An id missing from the table stays raw. A record with no model, or a placeholder such as Claude Code's `<synthetic>`, is "unknown". Placeholder turns with all-zero usage are skipped. The harness is "T3 Code" for every thread resolved through the T3 database.
+
+`pnpm days:sync` copies the ledger into the day file. Display text with `<` or `>` becomes "unknown", and the hub's content schema rejects it. The day page renders the ledger as a table with a total row and a one-line counting note, whenever `usage` exists, even while the day is `building`.
+
+## Attributing hub work to a day
+
+Count a hub-thread turn toward a day only when it was clearly for that day's hub content: its before or after captures and recaptures, its day file and alt text, its share card regenerated from its own captures, or a deploy that only shipped that day's page. Leave out:
+
+- hub-wide features every day uses, even when that day was the first to need them (the capture pipeline, the slider, the share-card layout, the open-source note component, this ledger)
+- hub design passes, domains, hosting, and standards work
+- turns that mixed hub-wide and day work and can't be split by turn
+
+Record each included or left-out turn below, so the next day is counted the same way. The hub's own `usage.json` should leave out the turns a day claims. Pass the hub thread with `@RUNS` listing the remaining turns the next time it is regenerated.
+
+### WeeCycle (day 1), generated Dec 1, 2026
+
+| Role | Threads |
+| --- | --- |
+| Art direction | `fdd2a1d6…` weecycle art direction; `52d25c69…` type and balance (art direction); `ecded276…` modernization (art direction) |
+| Builder | `06133923…` Elf Day: weecycle (with its three subagents: DNS records, a form-endpoint security check, Vercel transfer docs); `4024a21b…` the earlier, interrupted builder |
+| Design review | `c922ef80…`, `7a4efa87…`, `bfd191cc…`, `1613aa5b…` (modernization) |
+| Security review | `cfe937f2…` |
+| Hub work for this day | `04a3e55c…` Elf Day: hub, runs 5, 7, 8, 9, 10, 11; `22d44e3b…` Elf Day: merge to main, runs 3 and 4 |
+
+Hub turns included ($18.13 at list rates): `04a3e55c…` run 5 (first WeeCycle after set, wired into its day page and share card), runs 7 to 11 (WeeCycle after-set recaptures and share-card refreshes after each preview change), and `22d44e3b…` runs 3 and 4 (hub-only deploys that pointed the WeeCycle day page at `tree/main/sites/weecycle` and shipped the "wee ones" after-set recapture).
+
+Hub turns left out:
+
+- `04a3e55c…` runs 1 to 3 and 12 to 18: the hub build, review fixes, standards, domains, the slider drag fix, the homepage design passes, science-led docs, and hosting.
+- Run 4 ($4.39): built the capture pipeline, slider wiring, and share-card hookup for every day. WeeCycle's before set was its first input, but the turn was mostly hub-wide.
+- Run 6 ($5.14): mixed a share-card layout redesign used by every day with regenerating the hub's `usage.json`.
+- Run 17 ($6.75): mixed hosting, standards, the reusable compare image, and the open-source note component with one WeeCycle recapture, and can't be split by turn.
+- `22d44e3b…` runs 1 and 2 ($1.84): merged both the hub and WeeCycle branches into `main`. That's shared repo work.
+- `Elf Day: hub usage ledger` (`29aadb21…`): built this ledger and the Front Range copy for every day.
+- The `Elf Day: read-only session log inspection` threads in the rolln project: token-tracking tooling, not the build.
+
+Command (run on mini-2024, where the T3 database and session logs live):
+
+```sh
+python3 elf-usage.py --slug weecycle --title WeeCycle --out sites/weecycle/usage.json \
+  --role art-direction --thread-id mcp:launch:fdd2a1d6eb0a7c92f59e68ba90b7615f9492eae6c0ab9d6537b2138491ae1c50 \
+    --thread-id mcp:launch:52d25c69efb2207cbac78fe1f33b8a688d5d9360ae2b579466c7d96e88d44c90 \
+    --thread-id mcp:launch:ecded276cc74e9eb9ffd32c4f12b6ef44f5d5a9f7dc14061fae2914aac1a8e40 \
+  --role builder --thread-id mcp:launch:06133923da6985e30239c41be6b8c64f7d696254e1e452974ec081d1d39754e4 \
+    --thread-id mcp:launch:4024a21bd6cdffe89e4dd7c34e8a711037d7c3b502f88e090cca101d2f881877 \
+  --role design-review --thread-id mcp:launch:c922ef80938470da898b1284bfa2a5b634c8cec9098f18b52d3cdac68b5bdf6c \
+    --thread-id mcp:launch:7a4efa8791643794ddb8722da001feb9e598f26c71dbbb318c975d0a13550e55 \
+    --thread-id mcp:launch:bfd191ccbb8dbc3fb8c0e124696b9be61f617c8306cefd946843473cd8f87e5c \
+    --thread-id mcp:launch:1613aa5b2aa0a4c64a6fc701fa37a2745f8afe5a55b326b82363b6495c738d5d \
+  --role security-review --thread-id mcp:launch:cfe937f2ad25f81964b22aca7277e0521b6f3da50e0e067a74b2f616d64c7cc7 \
+  --thread-id hub=mcp:launch:04a3e55ce3aa9f9ec9a4334d9b89985bd1b0b4b79ca76d1d18b7c5cbabe60d2e@5,7-11 \
+  --thread-id hub=mcp:launch:22d44e3be83c639ca919d6bd75499ebec0499df0d7ec1b954760d064bad81e8b@3-4
+pnpm days:sync weecycle
+```
+
+The WeeCycle builder thread is still open. Re-run both commands after it does more work. The guard refuses to write a lower total.
 
 ### What T3 itself exposes
 
@@ -169,13 +235,15 @@ Draft only. Do not install a LaunchAgent or cron job on mini-2024 yet.
 
 ```
 python3 elf-usage.py --slug weecycle \
-  --thread-id <build-thread-id> \
-  --thread-id <design-review-thread-id> \
-  --thread-id <security-review-thread-id> \
+  --role art-direction --thread-id <art-direction-thread-id> \
+  --role builder --thread-id <build-thread-id> \
+  --role design-review --thread-id <design-review-thread-id> \
+  --role security-review --thread-id <security-review-thread-id> \
+  --thread-id hub=<hub-thread-id>@<runs> \
   --out usage.json
 ```
 
-Optional flags: `--claude-root`, `--codex-root`, `--session PATH` (repeatable), `--since` / `--until` (ISO timestamps), `--rates rates.json`. `--thread-id` is repeatable so the build plus both red-team threads land in one `usage.json`. `threadIds` lists all of them; `threadId` is kept when exactly one id is passed.
+`--role` sets the role for the `--thread-id` values after it. `ROLE=ID` and `ID@RUNS` work on any `--thread-id`. Optional flags: `--claude-root`, `--codex-root`, `--session PATH` (repeatable), `--since` / `--until` (ISO timestamps), `--rates rates.json`. `--thread-id` is repeatable so the build plus both red-team threads land in one `usage.json`. `threadIds` lists all of them; `threadId` is kept when exactly one id is passed.
 
 Behavior:
 

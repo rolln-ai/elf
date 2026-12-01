@@ -24,7 +24,7 @@ export const steps = [
 export const faq = [
   {
     q: 'What is Elf Day?',
-    a: 'Elf Day is a December project from rolln: every day of the month, one Denver-area nonprofit gets a custom website rebuilt from scratch, as a gift. Each rebuild is a complete project the organization can take over, with its code, reviews, and handoff guide in a public repository.',
+    a: 'Elf Day is a December project from rolln: every day of the month, one Colorado Front Range nonprofit (Fort Collins and Boulder down through Denver to Colorado Springs and Pueblo) gets a custom website rebuilt from scratch, as a gift. Each rebuild is a complete project the organization can take over, with its code, reviews, and handoff guide in a public repository.',
   },
   {
     q: 'Why are the demo sites hidden from search engines?',
@@ -32,7 +32,7 @@ export const faq = [
   },
   {
     q: 'How are the tokens and dollar amounts counted?',
-    a: 'Each build writes a usage.json file that adds up the tokens from its build thread and both review threads, using the local session logs from Claude Code and Codex. The dollar figure prices those tokens at public API list rates for the models used. It is a cost equivalent, not the amount anyone paid.',
+    a: 'Each build writes a usage.json file that adds up the tokens from every thread that worked on it: art direction, the builder, each design review, the security review, and the hub turns that captured and published that day. It reads the local Claude Code and Codex session logs, and the day page breaks the total down by role and by the model each thread actually ran, as recorded in those logs. The dollar figure prices those tokens at public API list rates for the models used. It is a cost equivalent, not the amount anyone paid.',
   },
   {
     q: 'Can the nonprofit keep and edit its new site?',

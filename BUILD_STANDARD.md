@@ -2,6 +2,8 @@
 
 This is the shared quality bar for every December rebuild, including the hub at `elf.rolln.ai` and day one, WeeCycle. It is not a visual template. Each site is custom: stack, brand, illustration, animation, and motion are chosen to fit that organization so the site feels alive. The only shared pieces are this standard, the review process, and the handoff docs.
 
+**Scope:** Elf Day serves nonprofits along Colorado's Front Range, from Fort Collins and Boulder through Denver to Colorado Springs and Pueblo, not only Denver. The candidate pool is in [docs/upcoming-days.md](docs/upcoming-days.md). It is a list of candidates, not a schedule. Practical lessons from day one are in [docs/LESSONS_LEARNED.md](docs/LESSONS_LEARNED.md). Read both before starting a day.
+
 A build is not shipped until the design red team and the security red team have run, their findings have been fixed, and the repo contains `docs/design-review.md`, `docs/security-review.md`, and `HANDOFF.md`.
 
 ## What every site must do
@@ -9,6 +11,7 @@ A build is not shipped until the design red team and the security red team have 
 - Reuse the nonprofit's own content, photos, logo, and stories. Do not invent new copy. Rearrange, tighten, and design around what they already published.
 - Lead with clear calls to action (usually "I need help," "Donate," and "Volunteer") that are obvious on mobile and desktop.
 - Be modern, usable, fast, and accessible. Feel custom and alive: original graphics, typography, and motion (scroll, hover, and micro-interactions) that fit the brand. Honor `prefers-reduced-motion` and do not block first paint on heavy animation.
+- **Inventory before the first preview.** List every form, embed (donation widget, calendar, map, video, newsletter signup), and outside link (shop, store, registration, payment) on the live site before design starts, and record what each becomes in `HANDOFF.md`. A preview is not done while any of them is missing or silently dropped.
 - Ship as a complete, maintainable project, not a demo mock. Include local run instructions, deployment, CMS and auth ownership, and a maintenance path.
 
 ## No AI-slop design
@@ -33,6 +36,19 @@ Each pattern that shows up is a design-review finding. It is **high** severity i
 ### Required instead
 
 Every build writes a short, brand-specific rationale for its type, color, layout, and motion, tied to that organization's identity, audience, and its own content and imagery. Put it in the design review (`docs/design-review.md`, "Brand rationale").
+
+### Checks every design review runs
+
+These came from Haydn's WeeCycle review rounds (see `docs/LESSONS_LEARNED.md`). Check each on desktop and on a phone:
+
+- Nothing left over that reads as generic or "AI future": a stock hero, generator gradients, or type with no point of view.
+- Balance and modern type: no dead gaps in a column, and a typeface pairing that feels current for the organization.
+- Every step in a process or journey has its own visible heading. No step is a photo or a caption alone.
+- No drifting or auto-scrolling marquees (partner logos, sponsors, quotes). Use a static, readable list or grid.
+- Generous spacing, especially between the header and the first heading.
+- The phone first screen isn't jammed: the headline is small enough to breathe, the gaps are clear, and side-by-side path cards stack below about 1100 px (tablet width).
+- Captions, crossfades, and scroll-linked photos never overlap or stack. Only one caption is visible at a time.
+- Accent marks such as underlines and scribbles never recolor the type they decorate. Scroll-tied color is fine, and with `prefers-reduced-motion` the accent is static.
 
 Apply the swap test to each choice. If it could move onto a generic SaaS site or another nonprofit's site and nobody would notice, it isn't specific enough. Change the choice, or write down why it stays.
 
@@ -70,7 +86,7 @@ Both the demo and its day page on the hub carry a short, tasteful note with:
 
 - **The code:** a link to the site's folder on GitHub. Use the branch tree URL (`https://github.com/rolln-ai/elf/tree/<branch>/sites/<slug>`) until that site is on `main`, so the link never 404s, then switch to `/tree/main/sites/<slug>`.
 - **An offer to help:** an offer to help refine it, with haydn@rolln.ai, written in the first person (`docs/science-led-design.md`, rule 11).
-- **The series:** a link to https://elf.rolln.ai/ worded like "See the other Denver nonprofit sites in this series."
+- **The series:** a link to https://elf.rolln.ai/ worded like "See the other Colorado Front Range nonprofit sites in this series."
 
 On the hub, `src/components/OpenSourceNote.astro` renders this from the day's `repoUrl` and `demoUrl`.
 
@@ -83,6 +99,17 @@ On the hub, `src/components/OpenSourceNote.astro` renders this from the day's `r
 - **Sign-off:** "Haydn."
 - **Drafts only:** threads write drafts. Haydn sends them. See `templates/handoff-email.md`.
 
+### X posts
+
+- Lead with using AI to help a nonprofit, not "I'm rebuilding…". Tag the organization's own account if its site links one. Include the before/after images. Sound human, and sell nothing.
+- **Draft the text in chat only.** Post only after Haydn says yes to that exact text. Never use a send or draft card that could publish by accident.
+- The current X connection cannot upload media or delete posts, so a post with images has to go out by hand.
+
+### Public links and domains
+
+- **Merge to `main` before sharing a public GitHub link,** so the link is `https://github.com/rolln-ai/elf/tree/main/sites/<slug>`, not a buried `t3/` branch path.
+- **Never switch the organization's live domain** (DNS, redirects, or a cutover) until the organization has agreed in writing. Don't schedule any cutover before Colorado Gives Day (December 8, 2026), when nonprofits most need their current donate flow to stay put.
+
 ## Before-and-after captures (required)
 
 Every rebuild lands a matched set of screenshots in the hub. The captures drive the hub's before/after slider, the day page, the shelf parcel's peek, and the share card. They are also the record of what changed.
@@ -91,6 +118,7 @@ Every rebuild lands a matched set of screenshots in the hub. The captures drive 
 
 - **Before: as early as possible, on day one of the build, from the organization's live URL.** Do it before research or design starts. Live sites drift: a holiday banner comes down, a broken counter gets fixed, a page is restyled. Once that happens the "before" is gone. Commit the before set as soon as it is captured, even if nothing else is ready.
 - **After: only from the final, noindexed preview,** once both red-team reviews are closed and the design is final. Don't capture a preview that is still in review. If the after changes later, re-capture the whole after set.
+- **Recapture after the final deploy.** The after set, the compare image, the 16:9 X image, and the after-only phone shot all come from the live `https://<slug>.elf.rolln.ai/` after its last deploy. Never attach an earlier capture (for example a 3 PM shot from before the evening's fixes). `pnpm capture <slug> compare` makes the email image, and `after-mobile-first.webp` is the after-only phone shot. Until `pnpm capture` has an X mode, make the 16:9 (1600×900) X version from the same fresh captures and keep it in `handoff/`.
 
 ### How
 
@@ -177,6 +205,7 @@ Pick the stack that fits the organization. Do not default to one framework for e
 
 When the site needs a CMS or accounts, use open-source tools the nonprofit can take with them at no license fee:
 
+- **What the CMS must cover:** every piece of content staff change during the year, at least events and distribution dates, news, partners, and the home page's own copy. Past events hide automatically by date, so nobody has to delete them.
 - **Default for brochure and program sites:** a static or hybrid site (Astro is a strong default) with a git-based CMS such as [Decap CMS](https://decapcms.org/) or [Tina CMS](https://tina.io/). Content stays in the repo, hosting can stay free, and staff edit through a simple admin UI. Prefer this unless the site truly needs a database.
 - **When the site needs roles, member or volunteer accounts, or structured operational data:** [Payload CMS](https://payloadcms.com/) (open source, TypeScript) with a database the nonprofit can own (for example Postgres on Neon or SQLite for very small installs). Use Payload's auth, or another open-source auth library such as Better Auth or Auth.js, not a paid lock-in the org would lose when the gift is handed over.
 - Record the CMS and auth choice, why it was picked, and how to own it in `HANDOFF.md`.
@@ -205,7 +234,7 @@ Check both hosts with `curl -sI https://<slug>.elf.rolln.ai/ | grep -i x-robots-
 
 Run these on the hub and on every nonprofit site, including WeeCycle. Prefer a **separate T3 thread** for each pass so the critic is not marking its own homework. If a full second thread is impractical, a distinct critic pass in the build thread is the fallback, but it must still produce the same written review and a fix round.
 
-Count design-review and security-review thread usage toward that site's `usage.json` (same slug, additional `--thread-id` or `--session` paths). See `token-tracking.md`.
+Count design-review and security-review thread usage toward that site's `usage.json` with their roles (`--role design-review`, `--role security-review`). See "Token ledger" below and `token-tracking.md`.
 
 ### 1. Design critique, then fixes
 
@@ -236,6 +265,17 @@ A separate T3 thread (title like `Elf Day: weecycle security review`) reviews th
 
 Findings go in `docs/security-review.md`. The build thread fixes them. Do not ship with open high-severity security issues.
 
+## Token ledger on every day page (required)
+
+Every day page on the hub shows what the build took, as a per-role, per-model ledger. It shows as soon as the day has usage data, even while the day is still `building`.
+
+- **Source:** the day's `usage.json`, written by `elf-usage.py` and copied into `src/content/days/NN-<slug>.json` by `pnpm days:sync <slug>`. The hub never reads `usage.json` at build time, and nobody edits the numbers by hand.
+- **Five roles.** Pass every thread with its role: `art-direction` (every art-direction pass), `builder` (the build thread, any thread it replaced, and its subagents), `design-review` (every design-review pass), `security-review`, and `hub` (hub turns attributable to this day; see the rule below). Example: `python3 elf-usage.py --slug <slug> --title <Name> --role builder --thread-id <id> --role design-review --thread-id <id> … --thread-id hub=<hub-thread-id>@<runs> --out sites/<slug>/usage.json`.
+- **Each row** is one (role, model) pair: model display name, harness (T3 Code for these builds), input, output, cached (cache reads plus cache writes), and the dollar equivalent at the public API list rates in `elf-usage.py`. A total row closes the table.
+- **Model names come from session metadata** (`message.model`, `model`, `executedModel` in the Claude Code and Codex logs), mapped through the explicit `MODEL_NAMES` table in `elf-usage.py`. Never guess a model. An id missing from the table is shown raw, a missing model shows as "unknown", and a model with no public list rate is listed in `unknownModels` and left out of the dollars.
+- **Hub work for a day:** count only hub-thread turns that were clearly for that day's hub content: its before or after captures and recaptures, its day file, its share card regenerated from its captures, and deploys that shipped only that day's page. Leave out hub-wide work (features every day uses, hub design passes, domains, standards), even when the day was the first to use it. Leave out turns that mixed hub-wide and day work and can't be split. Pick the turns with `@<runs>` and list which turns were included and which left out in `token-tracking.md`.
+- **One counting note** under the table: the threads come from `usage.json`, the rates are public API list rates (with links to the pricing pages), and the figure is a cost equivalent, not the amount paid.
+
 ## Handoff documentation (required)
 
 Every repo, including the hub, must include:
@@ -247,13 +287,13 @@ Every repo, including the hub, must include:
 - `docs/url-map.csv` — every old path and its status (`kept`, `301` to a specific page, or `410`); rebuilds only, see "No lost paths"
 - `docs/redirect-check.md` — the redirect and link check run against the preview, with its date and result
 - Before and after captures in the hub repo, under `src/content/days/<slug>/captures/` (see "Before-and-after captures")
-- `usage.json` — tokens and dollar equivalent for this build, including review threads
+- `usage.json` — tokens and dollar equivalent for this build, with every thread's role (art direction, builder, design review, security review, hub work for the day), synced to the day page's ledger
 
 Use the templates in `templates/` as the starting shape. The result should feel like a complete project the nonprofit can take over, not a throwaway preview.
 
 ## Build thread shape
 
-On mini-2024, in the Elf Day T3 project, not as a cloud agent:
+On mini-2024, in the Elf Day T3 project, not as a cloud agent. **Every T3 Code thread starts in full access.** Threads launched in approval-required mode stall on the first shell command and have to be relaunched, which also splits their usage across thread ids.
 
 1. `Elf Day: {slug}` — capture the before set from the live site first (`pnpm capture <slug> before <url>` in the hub repo, committed right away), research, crawl the live site into `docs/url-map.csv`, brief (stack, brand, motion), custom build, redirects, preview deploy, redirect check, noindex, SEO/AEO/share/PageSpeed work, CMS/auth when appropriate.
 2. `Elf Day: {slug} design review` — critique, write `docs/design-review.md`. Then the build thread (or a fix turn) applies the fixes.
@@ -261,3 +301,11 @@ On mini-2024, in the Elf Day T3 project, not as a cloud agent:
 4. Capture the after set from `https://<slug>.elf.rolln.ai/` (`pnpm capture <slug> after <url>`), make the compare image (`pnpm capture <slug> compare`), draft the handoff email from `templates/handoff-email.md`, finish `HANDOFF.md`, write `usage.json`, add the day to the hub, and stop. Do not email or post; Haydn sends the package and the X post.
 
 Thread prompts for the hub and for WeeCycle live in `thread-instructions/`.
+
+### Overnight kickoffs
+
+A day started overnight (for example at 2:00 AM America/Denver so Haydn can see it when he wakes) picks its organization from `docs/upcoming-days.md`, captures the before set, and builds as far as a **noindexed preview** at `https://<slug>.elf.rolln.ai/` (or the project's `*.vercel.app` URL until that host is attached). Then it stops. It does not publish the day on the hub, draft or send the handoff email, post on X, or touch the organization's domain.
+
+### Deploys
+
+The hub (`elf-day-hub`) and each site project (for example `elf-weecycle`) are Vercel projects with no Git connection, so pushing to GitHub deploys nothing. Deploy by hand from the right folder, linked to the right project: `vercel build --prod`, then `vercel deploy --prebuilt --prod`. A hub deploy runs from the repo root and its output holds only hub pages. Check that nothing from `sites/` is in it. A site deploy runs from `sites/<slug>/`. Never deploy one project's output to another. Keep every project Git-disconnected.

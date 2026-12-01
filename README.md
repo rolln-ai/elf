@@ -1,6 +1,6 @@
 # Elf Day
 
-Every day in December, one Denver-area nonprofit site is rebuilt from scratch — custom stack, brand, animation, and motion — using the organization's own content. This repo is the program home and the source for the hub at [elf.rolln.ai](https://elf.rolln.ai).
+Every day in December, one Colorado Front Range nonprofit site (Fort Collins, Boulder, Denver, Colorado Springs, Pueblo, and the towns between) is rebuilt from scratch — custom stack, brand, animation, and motion — using the organization's own content. This repo is the program home and the source for the hub at [elf.rolln.ai](https://elf.rolln.ai).
 
 The hub may be indexed. Every nonprofit demo is noindexed (`noindex, nofollow` meta tag and `X-Robots-Tag` header) so it does not compete with the organization's own site.
 

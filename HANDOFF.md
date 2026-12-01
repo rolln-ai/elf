@@ -79,11 +79,12 @@ Deploy only from a clean commit that is already pushed, so the live site always 
 
 ### Attach the domain (when Haydn is ready)
 
-1. In Vercel, go to Project `elf-day-hub` → Settings → Domains, add `elf.rolln.ai`, and create the CNAME record it shows.
-2. Check that the real domain is indexable: `curl -sI https://elf.rolln.ai/ | grep -i robots` should print nothing. The noindex rule in `vercel.json` matches only `*.vercel.app` hosts.
-3. Redirect `elf-day-hub.vercel.app` to `https://elf.rolln.ai` (Domains → edit → Redirect to), so the preview host stops serving a duplicate.
-4. Run `pnpm check:links https://elf.rolln.ai` and update [docs/redirect-check.md](docs/redirect-check.md).
-5. Submit `https://elf.rolln.ai/sitemap-index.xml` in Google Search Console.
+The full, ordered checklist is in [docs/domain-cutover.md](docs/domain-cutover.md). In short:
+
+1. Add `elf.rolln.ai` to Project `elf-day-hub` in Vercel (Settings → Domains).
+2. In Cloudflare (the `rolln.ai` zone), create `CNAME elf → ef640b7c3ca44b81.vercel-dns-016.com`, **DNS only**. Use the value Vercel shows, if different.
+3. Wait for Valid Configuration and HTTPS. Confirm there is no `X-Robots-Tag` on `elf.rolln.ai`, and run `pnpm check:links https://elf.rolln.ai`.
+4. Only once Haydn says so: redirect `elf-day-hub.vercel.app` to `elf.rolln.ai` and submit the sitemap in Search Console.
 
 Canonical URLs, the sitemap, and share-card URLs already point at `https://elf.rolln.ai` (`site` in `astro.config.mjs`).
 

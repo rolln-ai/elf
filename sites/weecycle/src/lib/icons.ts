@@ -1,0 +1,25 @@
+// Custom line icons drawn for WeeCycle in the logo style (48x48 grid).
+export const iconPaths = {
+  crib: `<path d="M8 12v26M40 12v26"/><path d="M8 18h32M8 34h32"/><path d="M14 18v16M20 18v16M26 18v16M32 18v16"/><path class="acc" d="M17 12c2-3 5-4 7-4s5 1 7 4"/><path d="M8 38v3M40 38v3"/>`,
+  stroller: `<path d="M10 14h4l4 16h18"/><path class="acc" d="M20 12c0 9 6 14 16 14V18c0-5-4-8-9-8h-2c-3 0-5 1-5 2z"/><g class="wheel"><circle cx="20" cy="37" r="4"/><path d="M20 33v8M16 37h8"/></g><g class="wheel"><circle cx="34" cy="37" r="4"/><path d="M34 33v8M30 37h8"/></g>`,
+  carseat: `<path d="M16 8c-3 0-5 2-5 5v14c0 6 4 11 10 11h12c3 0 5-2 5-5v-4H22"/><path d="M22 34V18c0-3-2-5-6-5"/><path class="acc" d="M28 18l6 6M34 18l-6 6"/><path d="M8 40h32"/>`,
+  bottle: `<path d="M18 16h12v22c0 2-2 4-4 4h-4c-2 0-4-2-4-4z"/><path d="M19 16l1-4h8l1 4"/><path class="acc" d="M22 12c0-3 1-5 2-5s2 2 2 5"/><path d="M18 24h5M18 30h5"/>`,
+  diaper: `<path d="M7 15h34v6c0 10-7 18-17 18S7 31 7 21z"/><path class="acc" d="M14 15v5c0 4 4 7 10 7s10-3 10-7v-5"/><path d="M7 15l3-4h28l3 4"/>`,
+  onesie: `<path d="M17 8l-9 6 4 7 5-3v22h14V18l5 3 4-7-9-6c-1 3-4 5-7 5s-6-2-7-5z"/><path class="acc" d="M21 40c0-3 1-5 3-5s3 2 3 5"/><circle cx="24" cy="25" r="1.2" class="dot"/>`,
+  heart: `<path d="M24 40C14 33 7 27 7 18.5 7 13 11 9 16 9c3.5 0 6.4 2 8 5 1.6-3 4.5-5 8-5 5 0 9 4 9 9.5 0 4.5-2 8.2-5.4 11.7"/><path class="acc" d="M31 28l4.6 1.7L37.3 25"/>`,
+  truck: `<path d="M5 14h24v18H5z"/><path d="M29 20h7l6 6v6H29"/><circle cx="13" cy="35" r="3.5"/><circle cx="35" cy="35" r="3.5"/><path class="acc" d="M12 23c0-2 1.5-3.5 3.3-3.5 1 0 2 .6 2.7 1.5.7-.9 1.7-1.5 2.7-1.5 1.8 0 3.3 1.5 3.3 3.5 0 3.5-6 6.5-6 6.5s-6-3-6-6.5z"/>`,
+  hands: `<path d="M6 30l8-6c2-1.5 4-2 6-1l8 3c1.5.6 1.8 2.6.4 3.4-1 .6-2.2.6-3.2.1L21 28"/><path d="M6 38l5-3h11c2 0 3.6-.5 5-1.5l11-8c1.4-1 1.6-3 .2-4-1-.8-2.5-.8-3.6 0L28 26"/><path class="acc" d="M28 15c0-2 1.4-3.5 3.2-3.5 1 0 1.9.5 2.5 1.3.6-.8 1.5-1.3 2.5-1.3 1.8 0 3.2 1.5 3.2 3.5 0 3.4-5.7 6.4-5.7 6.4S28 18.4 28 15z"/>`,
+  box: `<path d="M8 16l16-7 16 7v18l-16 7-16-7z"/><path d="M8 16l16 7 16-7M24 23v18"/><path class="acc" d="M16 12.5l16 7"/>`,
+  recycle: `<path d="M17 12l4-6 4 6"/><path d="M21 6c6 0 10 2 13 7l3 5"/><path class="acc" d="M37 18l-7 .5 3-6.5"/><path d="M40 28c0 6-4 12-11 12h-5"/><path d="M24 40l5-4v8z" class="fill"/><path d="M8 26l-2 3c-3 5 1 11 7 11h4"/><path class="acc" d="M5 22l7-1-1 7"/>`,
+  pin: `<path d="M24 42s13-12 13-22a13 13 0 1 0-26 0c0 10 13 22 13 22z"/><circle class="acc" cx="24" cy="20" r="5"/>`,
+  calendar: `<rect x="7" y="10" width="34" height="30" rx="6"/><path d="M7 19h34M16 6v8M32 6v8"/><path class="acc" d="M17 29l5 4 9-9"/>`,
+  clock: `<circle cx="24" cy="24" r="17"/><path class="acc" d="M24 14v10l7 5"/>`,
+  phone: `<path d="M14 7h6l3 9-4 3c2 4 5 7 9 9l3-4 9 3v6c0 3-2 5-5 5C21 38 10 27 9 12c0-3 2-5 5-5z"/>`,
+  mail: `<rect x="6" y="11" width="36" height="26" rx="5"/><path class="acc" d="M8 14l16 12 16-12"/>`,
+  search: `<circle cx="21" cy="21" r="12"/><path class="acc" d="M30 30l10 10"/>`,
+  volunteer: `<circle cx="24" cy="12" r="5"/><path d="M14 40V28c0-5 4-9 10-9s10 4 10 9v12"/><path class="acc" d="M19 30c0-1.7 1.2-3 2.6-3 .9 0 1.7.5 2.4 1.3.7-.8 1.5-1.3 2.4-1.3 1.4 0 2.6 1.3 2.6 3 0 3-5 5.5-5 5.5s-5-2.5-5-5.5z"/>`,
+  gift: `<rect x="8" y="18" width="32" height="22" rx="4"/><path d="M6 18h36v-6H6z"/><path d="M24 12v28"/><path class="acc" d="M24 12c-3-5-10-6-10-2s6 2 10 2c4 0 10 2 10-2s-7-3-10 2z"/>`,
+  arrow: `<path d="M8 24h30M28 14l10 10-10 10"/>`,
+  leaf: `<path d="M10 38C10 20 22 10 40 9c0 18-10 30-28 30"/><path class="acc" d="M10 38c6-8 13-14 22-20"/>`,
+};
+export type IconName = keyof typeof iconPaths;

@@ -1,0 +1,557 @@
+/* WeeCycle global styles.
+   Design rationale lives in docs/brief.md ("Design rationale"). In short:
+   - Catamaran is the face WeeCycle already uses on weecycle.org; heavy weights
+     carry the two-tone plum/orange voice of their logo wordmark.
+   - Colors come from the logo (plum, orange, the baby-face peach) and the
+     2026 holiday campaign art (teal). Flat fills only, no gradients.
+   - Surfaces are "stitched" (a dashed seam, like a onesie or baby blanket)
+     instead of floating shadow cards, and lists of gear or gift amounts use
+     hand-me-down gear tags. Both come from what WeeCycle actually handles. */
+
+@font-face {
+  font-family: 'Catamaran';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/fonts/catamaran.woff2) format('woff2-variations');
+}
+@font-face {
+  font-family: 'Atkinson';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/fonts/atkinson-400.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Atkinson';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/fonts/atkinson-400-italic.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Atkinson';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(/fonts/atkinson-700.woff2) format('woff2');
+}
+/* Metric-matched fallback so the font swap does not shift layout. */
+@font-face {
+  font-family: 'Catamaran Fallback';
+  src: local('Arial');
+  size-adjust: 96%;
+  ascent-override: 108%;
+  descent-override: 46%;
+}
+
+:root {
+  --ink: #2b1e36;
+  --plum-700: #4b3a5c;
+  --plum-600: #5e4c6e;
+  --plum: #73627e;
+  --plum-200: #d9cfe0;
+  --plum-100: #efe9f3;
+  --orange: #ee7a10;
+  --orange-deep: #a64b05;
+  --peach: #f8ae6e;
+  --peach-100: #fdebdb;
+  --teal: #41bcc8;
+  --teal-deep: #0e6f78;
+  --teal-100: #dff4f6;
+  --cream: #fff8f0;
+  --paper: #ffffff;
+  --line: #e8dccf;
+
+  --font-display: 'Catamaran', 'Catamaran Fallback', Arial, sans-serif;
+  --font-body: 'Atkinson', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --step--1: clamp(0.9rem, 0.87rem + 0.15vw, 0.98rem);
+  --step-0: clamp(1.05rem, 1rem + 0.25vw, 1.18rem);
+  --step-1: clamp(1.3rem, 1.18rem + 0.55vw, 1.6rem);
+  --step-2: clamp(1.6rem, 1.38rem + 1.05vw, 2.25rem);
+  --step-3: clamp(2rem, 1.6rem + 2vw, 3.2rem);
+  --step-4: clamp(2.6rem, 1.8rem + 4vw, 5.2rem);
+
+  --radius: 14px;
+  --seam: 2px dashed;
+  --gutter: clamp(16px, 4vw, 40px);
+  --max: 1200px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 96px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+img {
+  height: auto;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--plum-700);
+  line-height: 1.04;
+  margin: 0 0 0.45em;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--step-4);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+h2 {
+  font-size: var(--step-3);
+}
+h3 {
+  font-size: var(--step-1);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.005em;
+}
+p {
+  margin: 0 0 1em;
+  text-wrap: pretty;
+}
+a {
+  color: var(--orange-deep);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+a:hover {
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 3px solid var(--teal-deep);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+ul,
+ol {
+  padding-left: 1.2em;
+}
+strong {
+  font-weight: 700;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+.skip:focus {
+  top: 12px;
+  color: #fff;
+}
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Layout helpers */
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--max));
+  margin-inline: auto;
+}
+.wrap-narrow {
+  width: min(100% - 2 * var(--gutter), 780px);
+  margin-inline: auto;
+}
+.section {
+  padding-block: clamp(56px, 8vw, 112px);
+}
+.section-tight {
+  padding-block: clamp(40px, 5vw, 72px);
+}
+/* Small label above a heading: plum caps after a short orange stitch,
+   the same two colors as the WeeCycle wordmark. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--step--1);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--plum);
+  margin-bottom: 0.7rem;
+}
+.eyebrow::before {
+  content: '';
+  width: 26px;
+  border-top: 3px dashed var(--orange);
+}
+.lede {
+  font-size: var(--step-1);
+  line-height: 1.5;
+  color: var(--plum-700);
+  max-width: 60ch;
+}
+.measure {
+  max-width: 66ch;
+}
+.grid-2 {
+  display: grid;
+  gap: clamp(24px, 4vw, 56px);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  align-items: center;
+}
+
+/* Buttons: flat fills with a hard plum "sole" that presses in. */
+.btn {
+  --btn-bg: var(--orange);
+  --btn-fg: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  min-height: 48px;
+  padding: 0.65em 1.3em;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.08rem;
+  line-height: 1.1;
+  text-decoration: none;
+  border: 2px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  transition:
+    transform 0.15s var(--ease),
+    box-shadow 0.15s var(--ease),
+    background-color 0.2s;
+  cursor: pointer;
+}
+.btn:hover {
+  color: var(--btn-fg);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 var(--ink);
+}
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--ink);
+}
+.btn .arrow {
+  transition: transform 0.2s var(--ease);
+}
+.btn:hover .arrow {
+  transform: translateX(3px);
+}
+.btn-plum {
+  --btn-bg: var(--plum-700);
+  --btn-fg: #fff;
+}
+.btn-teal {
+  --btn-bg: var(--teal);
+  --btn-fg: var(--ink);
+}
+.btn-ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--plum-700);
+  border-color: var(--plum-700);
+  box-shadow: none;
+}
+.btn-ghost:hover {
+  box-shadow: none;
+  background: var(--plum-100);
+}
+.btn-light {
+  --btn-bg: var(--cream);
+  --btn-fg: var(--ink);
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.ext::after {
+  content: '↗';
+  font-size: 0.85em;
+  margin-left: 0.15em;
+}
+
+/* Stitched panel: a flat fill with a dashed seam inset from the edge, like the
+   edge of a baby blanket. Used instead of shadowed cards. */
+.card,
+.stitched {
+  position: relative;
+  background: var(--paper);
+  border-radius: var(--radius);
+  padding: clamp(22px, 3vw, 34px);
+}
+.card::before,
+.stitched::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: var(--seam) var(--plum-200);
+  border-radius: calc(var(--radius) - 6px);
+  pointer-events: none;
+}
+.on-peach {
+  background: var(--peach-100);
+}
+.on-peach::before {
+  border-color: var(--peach);
+}
+.on-teal {
+  background: var(--teal-100);
+}
+.on-teal::before {
+  border-color: #9fdbe1;
+}
+.on-plum {
+  background: var(--plum-100);
+}
+
+/* Ruled list rows (seam between rows) for lists that would otherwise become
+   a grid of identical cards. */
+.rows {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.rows > li {
+  padding-block: clamp(18px, 2.5vw, 26px);
+  border-top: var(--seam) var(--plum-200);
+}
+.rows > li:last-child {
+  border-bottom: var(--seam) var(--plum-200);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.15em 0.7em;
+  border-radius: 6px;
+  font-size: var(--step--1);
+  font-weight: 700;
+  background: var(--plum-100);
+  color: var(--plum-700);
+  line-height: 1.5;
+}
+.pill-orange {
+  background: var(--peach-100);
+  color: var(--orange-deep);
+}
+.pill-teal {
+  background: var(--teal-100);
+  color: var(--teal-deep);
+}
+
+/* Gear tag: the paper tag tied to a donated stroller or crib. A notched top,
+   a punched hole and a string. Used for gift amounts and most-needed gear. */
+.tag {
+  --tag-bg: var(--paper);
+  --tag-edge: var(--plum-200);
+  position: relative;
+  background: var(--tag-bg);
+  border: 2px solid var(--tag-edge);
+  border-radius: 6px 6px 12px 12px;
+  padding: 44px 18px 18px;
+  clip-path: polygon(22% 0, 78% 0, 100% 16%, 100% 100%, 0 100%, 0 16%);
+  transform-origin: 50% 0;
+}
+.tag::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 2px solid var(--tag-edge);
+}
+.tag-wrap {
+  position: relative;
+  padding-top: 26px;
+}
+/* the string */
+.tag-wrap::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: 42px;
+  background: var(--plum);
+  transform: rotate(-8deg);
+  transform-origin: top;
+  z-index: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tag-wrap:hover .tag,
+  .tag-wrap:focus-within .tag {
+    animation: swing 0.9s var(--ease);
+  }
+  @keyframes swing {
+    20% {
+      transform: rotate(5deg);
+    }
+    45% {
+      transform: rotate(-3.5deg);
+    }
+    70% {
+      transform: rotate(1.5deg);
+    }
+  }
+}
+
+/* Photo frame with a stitched inner seam */
+.blanket {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--peach-100);
+}
+.blanket img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.blanket::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 2px dashed rgba(255, 255, 255, 0.8);
+  border-radius: calc(var(--radius) - 7px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Interior page hero */
+.page-hero {
+  position: relative;
+  padding-block: clamp(36px, 6vw, 88px) clamp(32px, 5vw, 64px);
+}
+.page-hero h1 {
+  max-width: 15ch;
+}
+.page-hero .lede {
+  margin-top: 0.5rem;
+}
+
+/* Lists: a short orange stitch as the marker (no checkmarks). */
+.ticks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.ticks li {
+  position: relative;
+  padding-left: 1.6rem;
+}
+.ticks li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 1rem;
+  border-top: 3px dashed var(--orange);
+}
+.ticks-x li::before {
+  border-top-color: var(--plum);
+  border-top-style: solid;
+  width: 0.8rem;
+}
+
+/* FAQ / disclosure */
+details.faq {
+  border-bottom: var(--seam) var(--line);
+  padding-block: 0.3rem;
+}
+details.faq summary {
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--step-1);
+  color: var(--plum-700);
+  padding: 0.75rem 2.5rem 0.75rem 0;
+  position: relative;
+  line-height: 1.25;
+}
+details.faq summary::-webkit-details-marker {
+  display: none;
+}
+details.faq summary::after {
+  content: '+';
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-52%);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--orange-deep);
+  transition: transform 0.25s var(--ease);
+}
+details.faq[open] summary::after {
+  transform: translateY(-52%) rotate(45deg);
+}
+details.faq > div {
+  padding: 0 0 1rem;
+  max-width: 68ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

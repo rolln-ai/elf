@@ -1,0 +1,430 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+
+const partners = (await getCollection('partners')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const counties = [...new Set(partners.flatMap((p) => p.data.counties))].sort();
+const sectors = [...new Set(partners.flatMap((p) => p.data.sectors))].sort();
+const typeLabel = { 'baby-gear': 'Baby Gear Partner', 'diaper-bank': 'Diaper Bank Partner' } as const;
+const norm = (s: string) => s.toLowerCase();
+---
+
+<Base
+  title="Find Baby Gear and Support Through Our Partners"
+  description={`Search ${partners.length} WeeCycle partner organizations across Colorado that distribute baby gear, diapers and wipes, by county, need and whether they are accepting new clients.`}
+  og="partners"
+  current="help"
+>
+  <PageHero
+    eyebrow="Our Partners"
+    title="Find baby gear and additional support through our partners"
+    lede="All baby gear donations are distributed through our network of baby gear partner agencies serving Colorado families. WeeCycle is unable to provide baby gear directly to individuals. WeeCycle also distributes diapers and wipes through partner organizations that serve families directly."
+    tone="teal"
+    icon="hands"
+    crumbs={[{ href: '/get-help/', label: 'Get Help' }]}
+  />
+
+  <section class="section-tight">
+    <div class="wrap dir">
+      <form class="filters card on-teal" role="search" aria-label="Filter partners" id="filters">
+        <div class="field search">
+          <label for="q">Search by name or service</label>
+          <div class="search-box">
+            <Icon name="search" size={22} />
+            <input id="q" name="q" type="search" autocomplete="off" placeholder="e.g. car seats, Aurora, refugee" />
+          </div>
+        </div>
+        <fieldset class="field">
+          <legend>Supplies offered</legend>
+          <div class="seg">
+            <label><input type="radio" name="type" value="" checked /> <span>Show all</span></label>
+            <label><input type="radio" name="type" value="baby-gear" /> <span>Baby gear</span></label>
+            <label><input type="radio" name="type" value="diaper-bank" /> <span>Diaper bank</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="county">County served</label>
+          <select id="county" name="county">
+            <option value="">All counties</option>
+            {counties.map((c) => <option value={norm(c)}>{c}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="sector">Families served</label>
+          <select id="sector" name="sector">
+            <option value="">All</option>
+            {sectors.map((s) => <option value={norm(s)}>{s}</option>)}
+          </select>
+        </div>
+        <label class="check">
+          <input type="checkbox" name="accepting" value="1" />
+          <span>Accepting new clients only</span>
+        </label>
+        <button type="reset" class="btn btn-ghost reset">Clear filters</button>
+      </form>
+
+      <div>
+        <p class="count" aria-live="polite"><strong id="count">{partners.length}</strong> <span id="count-label">partner organizations</span></p>
+        <ul class="cards" id="partner-list">
+          {
+            partners.map((p) => {
+              const d = p.data;
+              return (
+                <li
+                  id={p.id}
+                  class="partner"
+                  data-name={norm(`${d.name} ${d.description} ${d.counties.join(' ')} ${d.sectors.join(' ')}`)}
+                  data-types={d.types.join(' ')}
+                  data-counties={`|${d.counties.map(norm).join('|')}|`}
+                  data-sectors={`|${d.sectors.map(norm).join('|')}|`}
+                  data-accepting={d.acceptingNewClients === false ? '0' : '1'}
+                >
+                  <div class="p-head">
+                    <h2>{d.name}</h2>
+                    <ul class="p-tags">
+                      {d.types.map((t) => (
+                        <li class:list={['pill', t === 'baby-gear' ? 'pill-orange' : 'pill-teal']}>{typeLabel[t]}</li>
+                      ))}
+                      {d.acceptingNewClients === false && <li class="pill">Not accepting new clients</li>}
+                      {d.acceptingNewClients === true && <li class="pill accepting">Accepting new clients</li>}
+                    </ul>
+                  </div>
+                  {d.description && (
+                    <div class="p-desc">
+                      {d.description.split(/\n\n+/).map((para) => (
+                        <p>{para}</p>
+                      ))}
+                    </div>
+                  )}
+                  <p class="p-contact">
+                    {d.website && (
+                      <a href={d.website} rel="noopener">
+                        Visit website<span class="sr-only"> for {d.name}</span>
+                      </a>
+                    )}
+                    {d.phone && <a href={`tel:${d.phone.replace(/[^\d+]/g, '')}`}>{d.phone}</a>}
+                  </p>
+                  {d.counties.length > 0 && (
+                    <details class="p-more">
+                      <summary>
+                        Counties served ({d.counties.length}){d.sectors.length > 0 && ' and families served'}
+                      </summary>
+                      <p>
+                        <strong>Counties:</strong> {d.counties.join(', ')}
+                      </p>
+                      {d.sectors.length > 0 && (
+                        <p>
+                          <strong>Families served:</strong> {d.sectors.join(', ')}
+                        </p>
+                      )}
+                    </details>
+                  )}
+                </li>
+              );
+            })
+          }
+        </ul>
+        <p class="none card" id="none" hidden>No partners match those filters. Try a different county or clear the filters.</p>
+        <p class="partner-note">Is your agency interested in partnering? WeeCycle currently has a waitlist for new organizations. To learn more, email <a href="mailto:info@weecycle.org">info@weecycle.org</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.getElementById('filters') as HTMLFormElement | null;
+  const items = [...document.querySelectorAll<HTMLElement>('#partner-list > li')];
+  const count = document.getElementById('count');
+  const countLabel = document.getElementById('count-label');
+  const none = document.getElementById('none');
+  if (form) {
+    // Pre-select from ?type= / ?county= links
+    const params = new URLSearchParams(location.search);
+    const t = params.get('type');
+    if (t) form.querySelectorAll<HTMLInputElement>('input[name="type"]').forEach((r) => (r.checked = r.value === t));
+    // Old WordPress taxonomy URLs redirect here with these parameters.
+    const slug = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const pick = (name: string, value: string | null) => {
+      if (!value) return;
+      const sel = form.elements.namedItem(name) as HTMLSelectElement;
+      const want = slug(value);
+      const opt = [...sel.options].find((o) => o.value && (slug(o.value) === want || slug(o.value).startsWith(want) || want.startsWith(slug(o.value))));
+      if (opt) sel.value = opt.value;
+    };
+    pick('county', params.get('county'));
+    pick('sector', params.get('sector'));
+    if (params.get('accepting') === '1') (form.elements.namedItem('accepting') as HTMLInputElement).checked = true;
+    const q = params.get('q');
+    if (q) (form.elements.namedItem('q') as HTMLInputElement).value = q;
+
+    const apply = () => {
+      const fd = new FormData(form);
+      const q = String(fd.get('q') || '').trim().toLowerCase();
+      const type = String(fd.get('type') || '');
+      const county = String(fd.get('county') || '');
+      const sector = String(fd.get('sector') || '');
+      const accepting = fd.get('accepting') === '1';
+      let n = 0;
+      for (const li of items) {
+        const ok =
+          (!q || q.split(/\s+/).every((w) => li.dataset.name!.includes(w))) &&
+          (!type || li.dataset.types!.split(' ').includes(type)) &&
+          (!county || li.dataset.counties!.includes(`|${county}|`)) &&
+          (!sector || li.dataset.sectors!.includes(`|${sector}|`)) &&
+          (!accepting || li.dataset.accepting === '1');
+        li.hidden = !ok;
+        if (ok) n++;
+      }
+      if (count) count.textContent = String(n);
+      if (countLabel) countLabel.textContent = n === 1 ? 'partner organization' : 'partner organizations';
+      if (none) none.hidden = n > 0;
+    };
+    form.addEventListener('input', apply);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    form.addEventListener('reset', () => setTimeout(apply));
+    apply();
+    // A link to one partner (#slug, from an old /partner/slug/ URL) opens its details.
+    const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target && target.classList.contains('partner')) {
+      target.querySelector('details')?.setAttribute('open', '');
+      target.classList.add('is-target');
+    }
+  }
+</script>
+
+<style>
+  .dir {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: clamp(20px, 3vw, 40px);
+    align-items: start;
+  }
+  .filters {
+    position: sticky;
+    top: 92px;
+    display: grid;
+    gap: 18px;
+    max-height: calc(100vh - 110px);
+    overflow: auto;
+  }
+  :global(html:not(.js)) .filters {
+    display: none;
+  }
+  @media (max-width: 900px) {
+    .dir {
+      grid-template-columns: 1fr;
+    }
+    .filters {
+      position: static;
+      max-height: none;
+    }
+  }
+  .field {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .field label,
+  legend {
+    font-weight: 700;
+    color: var(--plum-700);
+    padding: 0;
+    margin-bottom: 6px;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 2px solid var(--plum-200);
+    border-radius: 14px;
+    padding: 0 12px;
+    background: var(--cream);
+  }
+  .search-box:focus-within {
+    border-color: var(--teal-deep);
+  }
+  .search-box :global(.icon) {
+    color: var(--plum);
+    flex: none;
+  }
+  input[type='search'],
+  select {
+    width: 100%;
+    min-height: 46px;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    border: 0;
+    background: transparent;
+  }
+  input[type='search']:focus {
+    outline: none;
+  }
+  select {
+    border: 2px solid var(--plum-200);
+    border-radius: 14px;
+    padding: 0 10px;
+    background: var(--cream);
+  }
+  .seg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .seg label {
+    margin: 0;
+  }
+  .seg input,
+  .check input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .seg span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: 2px solid var(--plum-200);
+    background: var(--paper);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--plum-700);
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .seg input:checked + span {
+    background: var(--plum-700);
+    border-color: var(--plum-700);
+    color: #fff;
+  }
+  .seg input:focus-visible + span,
+  .check input:focus-visible + span {
+    outline: 3px solid var(--teal-deep);
+    outline-offset: 2px;
+  }
+  .check {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--plum-700);
+  }
+  .check span {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 8px;
+  }
+  .check span::before {
+    content: '';
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    border: 2px solid var(--plum);
+    background: var(--paper) center/70% no-repeat;
+    flex: none;
+  }
+  .check input:checked + span::before {
+    background-color: var(--orange);
+    border-color: var(--orange);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8' fill='none' stroke='%232b1e36' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  .reset {
+    min-height: 42px;
+    font-size: 0.95rem;
+  }
+  .count {
+    margin: 0 0 12px;
+    color: var(--plum-700);
+  }
+  .count strong {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--orange-deep);
+  }
+  .cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+  .partner {
+    position: relative;
+    background: var(--paper);
+    border-radius: var(--radius);
+    padding: clamp(20px, 2.5vw, 28px);
+  }
+  .partner::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 2px dashed var(--plum-200);
+    border-radius: 9px;
+    pointer-events: none;
+  }
+  .partner.is-target::before {
+    border-color: var(--orange);
+    border-width: 3px;
+  }
+  .partner[hidden] {
+    display: none;
+  }
+  .p-head h2 {
+    font-size: var(--step-1);
+    margin-bottom: 8px;
+  }
+  .p-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+  }
+  .accepting {
+    background: #e3f3e6;
+    color: #1f5f2c;
+  }
+  .p-desc p {
+    font-size: var(--step--1);
+    margin-bottom: 0.6em;
+  }
+  .p-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    font-weight: 700;
+    margin: 4px 0 6px;
+  }
+  .p-contact a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+  }
+  .p-more summary {
+    cursor: pointer;
+    color: var(--plum-700);
+    font-weight: 700;
+    font-size: var(--step--1);
+    padding: 6px 0;
+  }
+  .p-more p {
+    font-size: var(--step--1);
+    margin: 4px 0;
+  }
+  .none {
+    margin-top: 14px;
+  }
+  .partner-note {
+    margin-top: 24px;
+    font-size: var(--step--1);
+  }
+</style>

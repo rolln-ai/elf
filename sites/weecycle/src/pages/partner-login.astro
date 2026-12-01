@@ -1,0 +1,30 @@
+---
+// Kept at the old address so partner agencies' bookmarks still work. The
+// partner ordering portal is a password-protected WordPress page; set
+// "Partner login" in the CMS (Contact details and links) to wherever it lives.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../lib/data';
+
+const portal = site.partnerLoginUrl;
+const portalIsHere = new URL(portal, Astro.site).pathname.replace(/\/?$/, '/') === '/partner-login/' && new URL(portal, Astro.site).host === Astro.site?.host;
+---
+
+<Base title="Partner Login" description="Partner organization login for WeeCycle's baby gear and diaper bank partners." og="partners">
+  <PageHero eyebrow="Partner Organizations" title="Partner Login" lede="Once accepted as a partner, these organizations submit orders through our website on an as needed basis." tone="teal" icon="hands" />
+  <section class="section-tight">
+    <div class="wrap-narrow">
+      {
+        !portalIsHere && (
+          <p>
+            <a class="btn btn-plum" href={portal} rel="noopener">
+              Go to the partner portal <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </p>
+        )
+      }
+      <p>How does my agency partner with WeeCycle to receive baby gear and/or diaper donations? WeeCycle currently has a waitlist for new organizations. To learn more, email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      <p><a href="/get-help/partners/">See the list of partner organizations</a></p>
+    </div>
+  </section>
+</Base>

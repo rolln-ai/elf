@@ -1,0 +1,83 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import EventList from '../../components/EventList.astro';
+import { help } from '../../lib/data';
+
+const now = Date.now();
+const upcoming = (await getCollection('distributions')).filter((e) => e.data.end.getTime() > now && !e.data.canceled);
+const eventsLd = upcoming.map((e) => {
+  const [street, city] = e.data.address.split(',').map((s) => s.trim());
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: `Mobile Baby Essentials distribution: ${e.data.title}`,
+    startDate: e.data.start.toISOString(),
+    endDate: e.data.end.toISOString(),
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    eventStatus: 'https://schema.org/EventScheduled',
+    isAccessibleForFree: true,
+    description: e.body?.slice(0, 300),
+    location: { '@type': 'Place', name: e.data.venue, address: { '@type': 'PostalAddress', streetAddress: street, addressLocality: city, addressRegion: 'CO', addressCountry: 'US' } },
+    organizer: { '@id': 'https://weecycle.org/#org' },
+  };
+});
+---
+
+<Base
+  title="Distribution Calendar: free diapers, wipes and formula"
+  description="Upcoming WeeCycle Mobile Baby Essentials distributions in Denver, Aurora, Lakewood, Commerce City and Colorado Springs. Free diapers, wipes, baby food and formula; no documentation required."
+  og="distribution-calendar"
+  jsonLd={eventsLd}
+  current="help"
+>
+  <PageHero
+    eyebrow="Mobile Baby Essentials"
+    title="Distribution Calendar"
+    lede={help.distributionIntro}
+    tone="teal"
+    icon="calendar"
+    crumbs={[{ href: '/get-help/', label: 'Get Help' }]}
+  />
+
+  <section class="section-tight">
+    <div class="wrap cal-grid">
+      <aside class="card on-teal know" aria-labelledby="know-title">
+        <h2 id="know-title">What you need to know</h2>
+        <ul class="ticks">
+          {help.needToKnow.map((n) => <li>{n}</li>)}
+        </ul>
+      </aside>
+      <div>
+        <h2 class="list-title">Upcoming Distribution Events</h2>
+        <EventList />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cal-grid {
+    display: grid;
+    grid-template-columns: 0.75fr 1.25fr;
+    gap: clamp(24px, 4vw, 48px);
+    align-items: start;
+  }
+  .know {
+    position: sticky;
+    top: 96px;
+  }
+  .know h2,
+  .list-title {
+    font-size: var(--step-2);
+  }
+  @media (max-width: 900px) {
+    .cal-grid {
+      grid-template-columns: 1fr;
+    }
+    .know {
+      position: static;
+    }
+  }
+</style>

@@ -1,0 +1,215 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../lib/data';
+import { getPhoto } from '../../lib/images';
+import type { IconName } from '../../lib/icons';
+
+const ways: { icon: IconName; title: string; body: string; href: string; cta: string; photo: string; alt: string; ext?: boolean }[] = [
+  {
+    icon: 'stroller',
+    title: 'Donate Gear',
+    body: 'WeeCycle matches your donations of essential infant and toddler gear with families in need throughout Colorado. We distribute your donations to the families who need it most through our network of community-based Partner Organizations.',
+    href: '/get-involved/gear-donations/',
+    cta: 'Learn How',
+    photo: 'gear-drive-strollers',
+    alt: 'Donated strollers and car seats lined up at a gear drive',
+  },
+  {
+    icon: 'volunteer',
+    title: 'Donate Time',
+    body: 'Volunteerism is one of the founding elements of what makes WeeCycle successful. WeeCycle has built a volunteer program designed to connect volunteers to the community in meaningful ways.',
+    href: '/get-involved/volunteer/',
+    cta: 'Volunteer',
+    photo: 'young-volunteers',
+    alt: 'Young volunteers cheering while sorting donations at the WeeCycle warehouse',
+  },
+  {
+    icon: 'gift',
+    title: 'Donate Funds',
+    body: 'Your generosity does more than just change diapers, it changes lives. You create a Colorado where every mom, dad and caregiver feels like they have everything they need to raise thriving children. And where perfectly good baby gear is saved from landfills and given new life in loving homes.',
+    href: '/donate/',
+    cta: 'Be A Difference Maker',
+    photo: 'baby-and-mom',
+    alt: 'A smiling baby held by a parent at a WeeCycle event',
+  },
+];
+---
+
+<Base
+  title="Get Involved: donate gear, time or funds"
+  description="Help WeeCycle get diapers, formula, cribs, car seats and strollers to Colorado families: donate baby gear, volunteer a shift, give monthly, host a drive or pack diapers with your group."
+  og="get-involved"
+  current="involved"
+>
+  <PageHero
+    eyebrow="Get Involved"
+    title="Donate gear, time and funds"
+    lede="One thing remains true throughout generations and cultures, it takes a village to raise children. WeeCycle is and will continue to be a part of that village for many families across Colorado."
+    photo="volunteer-group"
+    photoAlt="A group of volunteers in matching shirts at the WeeCycle warehouse"
+  />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <ol class="ways">
+        {
+          ways.map((w, i) => (
+            <li class="way">
+              <div class="way-photo">
+                <Picture src={getPhoto(w.photo)} alt={w.alt} formats={['avif', 'webp']} widths={[360, 560]} sizes="(max-width: 860px) 90vw, 380px" />
+                <span class="way-badge" aria-hidden="true">
+                  <Icon name={w.icon} size={40} />
+                </span>
+              </div>
+              <div class="way-body">
+                <h2>{w.title}</h2>
+                <p>{w.body}</p>
+                <a class="btn" href={w.href}>
+                  {w.cta} <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section more" aria-labelledby="more-title">
+    <div class="wrap">
+      <h2 id="more-title">More ways to get involved</h2>
+      <ul class="rows more-list">
+        <li id="events">
+          <h3>Upcoming Events</h3>
+          <p>WeeCycle holds three signature events each year: WeeCycle’s Whimsy, Together We(e) Rock and Birdies for Babies. These events are essential to support our ongoing efforts to provide essential baby items to families across the state of Colorado. “Wee” hope you will join us at one (or all!) of these events.</p>
+          <a href="https://weecycle.org/get-involved/upcoming-fundraising-events/" rel="noopener" class="ext">View Events</a>
+        </li>
+        <li id="corporate-sponsorships">
+          <h3>Corporate Sponsorships</h3>
+          <p>Corporate sponsorships and in-kind donations allow us to focus on what we do best: collect, “weecycle” and match essential baby items to Colorado families in need. “Wee” are deeply grateful for those who have regularly supported us with monetary and service donations.</p>
+          <a href="/about-us/#supporters">View Supporters</a>
+        </li>
+        <li id="diaper-packing-project">
+          <h3>Diaper Packing Project</h3>
+          <p>More than 1 in 2 Colorado families are experiencing diaper need. By getting together your friends, family, coworkers or community group, you can bring awareness to the diaper need that exists in our community and make a powerful impact. With a $500+ donation, we’ll deliver everything you need to assemble 60 diaper packages for families in need, right from your home, office, school or community space.</p>
+          <a href="https://weecycle.org/get-involved/dnaw-diaper-project/" rel="noopener" class="ext">Learn More</a>
+        </li>
+        <li id="host-a-gear-drive">
+          <h3>Host a Gear Drive</h3>
+          <p>When you host a gear drive with your school, business or community group, you give baby essentials a second life — keeping quality items out of landfills and putting them into the hands of Colorado families who need them most.</p>
+          <a href={site.gearDriveUrl} rel="noopener" class="ext">Host a drive</a>
+        </li>
+        <li id="gift-registry">
+          <h3>Gift Registry</h3>
+          <p>WeeCycle relies on donations from our community to keep our warehouse stocked with essential baby items for Colorado families. You can order items directly from our Amazon Wishlist and have them shipped directly to our warehouse.</p>
+          <a href={site.amazonRegistryUrl} rel="noopener" class="ext">Give Through Amazon</a>
+        </li>
+        <li id="give-monthly">
+          <h3>Give Monthly</h3>
+          <p>Join “Our Village” monthly donors and support our community all year long! Your donation supports your community and Colorado families in need.</p>
+          <a href="/donate/#village">Join Our Village</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ways {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(28px, 5vw, 56px);
+  }
+  .way {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: clamp(20px, 4vw, 48px);
+    align-items: center;
+  }
+  .way:nth-child(even) {
+    grid-template-columns: 1fr 380px;
+  }
+  .way:nth-child(even) .way-photo {
+    order: 2;
+  }
+  .way-photo {
+    position: relative;
+    aspect-ratio: 4 / 3.3;
+    border-radius: var(--radius);
+    overflow: visible;
+  }
+  .way-photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .way:nth-child(1) .way-photo :global(img) {
+    transform: rotate(-1.5deg);
+  }
+  .way:nth-child(3) .way-photo :global(img) {
+    transform: rotate(1.5deg);
+    object-position: 50% 30%;
+  }
+  .way-badge {
+    position: absolute;
+    right: -14px;
+    bottom: -14px;
+    display: grid;
+    place-items: center;
+    width: 78px;
+    height: 86px;
+    border-radius: 6px 6px 12px 12px;
+    clip-path: polygon(22% 0, 78% 0, 100% 16%, 100% 100%, 0 100%, 0 16%);
+    padding-top: 10px;
+    background: var(--orange);
+    color: var(--ink);
+    --accent: var(--paper);
+    transform: rotate(-6deg);
+    transform-origin: 50% 0;
+  }
+  .way h2 {
+    font-size: var(--step-3);
+  }
+  .way p {
+    max-width: 60ch;
+  }
+  @media (max-width: 860px) {
+    .way,
+    .way:nth-child(even) {
+      grid-template-columns: 1fr;
+    }
+    .way:nth-child(even) .way-photo {
+      order: 0;
+    }
+  }
+  .more {
+    background: var(--paper);
+  }
+  .more-list {
+    margin-top: 1.5rem;
+    columns: 2 380px;
+    column-gap: clamp(28px, 5vw, 64px);
+  }
+  .more-list > li {
+    break-inside: avoid;
+  }
+  .more-list > li:last-child {
+    border-bottom: 0;
+  }
+  .more-list h3 {
+    margin-bottom: 0.35rem;
+  }
+  .more-list p {
+    font-size: var(--step--1);
+    margin-bottom: 0.5rem;
+  }
+  .more-list a {
+    font-weight: 700;
+  }
+</style>

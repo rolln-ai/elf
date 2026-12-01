@@ -1,0 +1,141 @@
+---
+// "We Partner, We Collect, We Distribute" drawn as one stitched seam that the
+// gear follows, with WeeCycle's own photo of each step. The seam stitches
+// itself in as it scrolls into view (CSS scroll-driven animation; static where
+// unsupported or when reduced motion is on).
+import { Picture } from 'astro:assets';
+import { getPhoto } from '../lib/images';
+
+interface Props {
+  detailed?: boolean;
+}
+const { detailed = false } = Astro.props;
+const steps = [
+  {
+    title: 'We Partner',
+    photo: 'team-at-van',
+    alt: 'WeeCycle staff and volunteers in front of the WeeCycle van',
+    short: 'WeeCycle partners with nonprofit organizations throughout the state of Colorado to distribute baby gear to families. A broad range of organization type and demographic reach are welcomed.',
+    long: 'WeeCycle partners with nonprofit organizations throughout the state of Colorado to distribute baby gear to families. A broad range of organization type and demographic reach are welcomed. Once accepted as a partner, these organizations submit orders through our website on an as needed basis.',
+  },
+  {
+    title: 'We Collect',
+    photo: 'sorting-clothes',
+    alt: 'A volunteer sorting donated baby clothes at the WeeCycle warehouse',
+    short: 'WeeCycle collects new and gently used baby gear during Gear Collection events held at our Warehouse weekly. All donated gear is carefully inspected, disinfected and cleaned for our recipient families.',
+    long: 'WeeCycle collects new and gently used baby gear during Gear Collection events held at our Warehouse weekly. We help businesses, schools and private parties to host gear drives on WeeCycle’s behalf. We also have several locations throughout the Denver metro area that accept limited donations of diapers, wipes, baby food and formula. All donated gear is carefully inspected, disinfected and cleaned for our recipient families.',
+  },
+  {
+    title: 'We Distribute',
+    photo: 'handing-diapers',
+    alt: 'A WeeCycle volunteer hands a pack of diapers to a mom at a distribution',
+    short: 'WeeCycle distributes essential baby gear through a network of nonprofit partner organizations, and diapers, wipes, baby food and formula at Mobile Baby Essentials distributions held several times a week.',
+    long: 'WeeCycle distributes essential baby gear through a network of nonprofit partner organizations. We distribute diapers, wipes, baby food and formula at our Mobile Baby Essentials distributions held several times a week throughout the Denver metro area and beyond.',
+  },
+];
+---
+
+<ol class="route">
+  {
+    steps.map((s, i) => (
+      <li class="stop">
+        <span class="knot" aria-hidden="true">
+          {i + 1}
+        </span>
+        <div class="stop-text">
+          <h3>{s.title}</h3>
+          <p>{detailed ? s.long : s.short}</p>
+        </div>
+        <div class="stop-photo blanket">
+          <Picture src={getPhoto(s.photo)} alt={s.alt} formats={['avif', 'webp']} widths={[320, 480]} sizes="(max-width: 760px) 80vw, 300px" />
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .route {
+    --seam-x: 27px;
+    position: relative;
+    list-style: none;
+    margin: clamp(24px, 4vw, 44px) 0 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(28px, 5vw, 52px);
+  }
+  /* the seam */
+  .route::before {
+    content: '';
+    position: absolute;
+    left: var(--seam-x);
+    top: 28px;
+    bottom: 28px;
+    border-left: 4px dashed var(--orange);
+    transform-origin: top;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .route::before {
+        animation: stitch linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 55%;
+      }
+      @keyframes stitch {
+        from {
+          transform: scaleY(0);
+        }
+      }
+    }
+  }
+  .stop {
+    position: relative;
+    display: grid;
+    grid-template-columns: 58px 1fr 300px;
+    gap: clamp(16px, 3vw, 36px);
+    align-items: center;
+  }
+  .stop:nth-child(even) .stop-photo {
+    transform: rotate(1.5deg);
+  }
+  .stop:nth-child(odd) .stop-photo {
+    transform: rotate(-1.5deg);
+  }
+  .knot {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--plum-700);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.6rem;
+    border: 4px solid var(--cream);
+    align-self: start;
+    margin-top: 4px;
+  }
+  .stop-text h3 {
+    font-size: var(--step-2);
+    margin-bottom: 0.3em;
+  }
+  .stop-text p {
+    max-width: 56ch;
+    margin: 0;
+  }
+  .stop-photo {
+    aspect-ratio: 4 / 3;
+  }
+  @media (max-width: 760px) {
+    .stop {
+      grid-template-columns: 58px 1fr;
+    }
+    .stop-photo {
+      grid-column: 2;
+      max-width: 320px;
+    }
+  }
+</style>

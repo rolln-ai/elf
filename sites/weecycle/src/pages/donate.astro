@@ -1,0 +1,222 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import VillageTiers from '../components/VillageTiers.astro';
+import Icon from '../components/Icon.astro';
+import { site, village } from '../lib/data';
+import { getPhoto } from '../lib/images';
+
+const gifts = [
+  'Provide relief to a mother that doesn’t know how she will buy formula this week',
+  'Give a newborn baby a warm, cozy and safe place to sleep',
+  'Keep a toddler healthy, clean and dry with diapers',
+  'Provide a seasonal wardrobe for a child to make sure they are dressed warmly during the Colorado winter',
+  'Give a grandmother a way to safely transport her grandchild',
+];
+const ways = [
+  'Gift of Securities',
+  'Gift of Stock',
+  'Gift from your Donor Advised Fund',
+  'Gift in a Will or Trust',
+  'Gift of Retirement Plan Assets',
+  'Gift of Life Insurance',
+  'Gift of Real Estate',
+  'Charitable Gift Annuity',
+  'Purchase items from our Amazon Wishlist',
+];
+---
+
+<Base
+  title="Donate to WeeCycle"
+  description="Your gift gives Colorado babies diapers, formula, a safe place to sleep and a way to get around. Give once, join Our Village with a monthly gift from $12, or give stock or through a donor-advised fund."
+  og="donate"
+  current="donate"
+>
+  <PageHero
+    eyebrow="Donate Funds"
+    title="You give hope, comfort and a strong start for every child"
+    lede="When you choose to make a gift to WeeCycle, you’re nurturing the littlest ones among us and ensuring that every child has the essentials they need to thrive."
+    photo="client-by-truck"
+    photoAlt="A WeeCycle client smiling in front of the WeeCycle truck"
+  >
+    <div class="btn-row">
+      <a class="btn" href={site.donateUrl} rel="noopener">Donate Today <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="#village">Give monthly</a>
+    </div>
+    <p class="match">Your kindness could be doubled. Don’t forget to ask your employer if they have a matching gift program!</p>
+  </PageHero>
+
+  <section class="section sounds" aria-labelledby="sounds-title">
+    <div class="wrap grid-2">
+      <div>
+        <ul class="sound-list">
+          <li><Icon name="crib" size={40} /> The gentle snores and sighs of a baby sleeping in their crib.</li>
+          <li><Icon name="stroller" size={40} /> The giggles of a toddler as they ride in their stroller down a sidewalk.</li>
+          <li><Icon name="bottle" size={40} /> The sweet coo’s of a newborn finishing a bottle with a full tummy.</li>
+        </ul>
+        <h2 id="sounds-title">All of these sounds are possible because you love and care for kids who aren't your own.</h2>
+      </div>
+      <div class="gift-card card on-peach">
+        <h3>What your gift will do</h3>
+        <ul class="ticks">
+          {gifts.map((g) => <li>{g}</li>)}
+        </ul>
+        <a class="btn btn-plum" href={site.donateUrl} rel="noopener">Be A Difference Maker <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight need" aria-labelledby="need-title">
+    <div class="wrap need-grid">
+      <div class="need-photo blanket">
+        <Picture src={getPhoto('stroller-market')} alt="A toddler in a stroller at a WeeCycle Mobile Baby Essentials market" formats={['avif', 'webp']} widths={[320, 480]} sizes="(max-width: 800px) 70vw, 340px" />
+      </div>
+      <div>
+        <h2 id="need-title">Your donation grows a brighter future for Colorado families</h2>
+        <p>With the generosity of supporters like you, WeeCycle has seen tremendous growth over the past several years. With over 160 partner organizations statewide, we’re reaching more families than ever before. But we know there are still thousands of children who need our help, and with your kindness, we can grow to meet that need.</p>
+        <p>More than 45,000 children under the age of 5 live below the federal poverty level in Colorado, which is $31,200 for a family of four. These families struggle to provide essential items like diapers, car seats, safe sleep solutions, formula and more for their children, items that are necessary for young children to grow and thrive.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="village" aria-labelledby="village-title">
+    <div class="wrap">
+      <p class="eyebrow">Our Village</p>
+      <h2 id="village-title">Join an unstoppable village of monthly givers</h2>
+      <p class="lede">{village.intro}</p>
+      <ol class="how">
+        {
+          village.howItWorks.map((h, i) => (
+            <li>
+              <strong>{h.title}</strong> {h.body}
+            </li>
+          ))
+        }
+      </ol>
+      <VillageTiers />
+    </div>
+  </section>
+
+  <section class="section-tight ways" aria-labelledby="ways-title">
+    <div class="wrap">
+      <h2 id="ways-title">More Ways to Give</h2>
+      <p class="measure">From gifts of stock to donor advised funds, there are many ways to help WeeCycle end diaper need in Colorado.</p>
+      <ul class="way-list">
+        {ways.map((w) => <li>{w.includes('Amazon') ? <a href={site.amazonRegistryUrl} rel="noopener">{w}</a> : w}</li>)}
+      </ul>
+      <p>To learn more about how to make a gift through one of these giving opportunities, email Lindsey Zaback, Development Director at <a href="mailto:lindsey@weecycle.org">lindsey@weecycle.org</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .match {
+    margin-top: 1rem;
+    font-size: var(--step--1);
+    color: var(--plum-700);
+  }
+  .sound-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+    display: grid;
+    gap: 12px;
+  }
+  .sound-list li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: var(--step-0);
+    color: var(--plum-700);
+  }
+  .sound-list :global(.icon) {
+    flex: none;
+    border: 2px dashed var(--peach);
+    border-radius: 50%;
+    padding: 6px;
+    width: 52px;
+    height: 52px;
+  }
+  .sounds h2 {
+    font-size: var(--step-2);
+  }
+
+  .gift-card .ticks {
+    margin-bottom: 1.5rem;
+  }
+  .need {
+    background: var(--peach-100);
+  }
+  .need-grid {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: clamp(24px, 5vw, 56px);
+    align-items: center;
+  }
+  .need-photo {
+    aspect-ratio: 3 / 4;
+  }
+  .need h2 {
+    font-size: var(--step-2);
+  }
+  @media (max-width: 800px) {
+    .need-grid {
+      grid-template-columns: 1fr;
+    }
+    .need-photo {
+      max-width: 280px;
+    }
+  }
+  .how {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 12px;
+    counter-reset: h;
+  }
+  .how li {
+    counter-increment: h;
+    border-top: 2px dashed var(--plum-200);
+    padding: 16px 0 6px 46px;
+    position: relative;
+  }
+  .how li::before {
+    content: counter(h);
+    position: absolute;
+    left: 0;
+    top: 14px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--plum-700);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+  }
+  .how strong {
+    display: block;
+    color: var(--plum-700);
+  }
+  .ways {
+    background: var(--paper);
+  }
+  .way-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 1.5rem;
+  }
+  .way-list li {
+    border: 2px dashed var(--plum-200);
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-weight: 700;
+    color: var(--plum-700);
+  }
+</style>

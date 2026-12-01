@@ -1,0 +1,123 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ActionBar from '../components/ActionBar.astro';
+import { site } from '../lib/data';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Share image name in public/og (without extension). */
+  og?: string;
+  ogAlt?: string;
+  jsonLd?: Record<string, unknown>[];
+  current?: string;
+}
+
+const { title, description, og = 'home', ogAlt, jsonLd = [], current } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogUrl = new URL(`/og/${og}.png`, Astro.site);
+// Demo builds are noindexed. Flip NOINDEX=false (and remove the header in
+// vercel.json) when the site moves to WeeCycle's own domain.
+const noindex = (import.meta.env.NOINDEX ?? process.env.NOINDEX ?? 'true') !== 'false';
+const fullTitle = title.includes('WeeCycle') ? title : `${title} | WeeCycle`;
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  '@id': 'https://weecycle.org/#org',
+  name: site.name,
+  url: 'https://weecycle.org/',
+  logo: new URL('/brand/weecycle-logo-square.png', Astro.site).href,
+  description: site.description,
+  slogan: site.tagline,
+  email: site.email,
+  telephone: '+1-' + site.phone,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.region,
+    postalCode: site.address.postalCode,
+    addressCountry: 'US',
+  },
+  areaServed: { '@type': 'State', name: 'Colorado' },
+  sameAs: [site.social.facebook, site.social.instagram, site.social.linkedin],
+};
+const ld = [org, ...jsonLd];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#fff8f0" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href="/fonts/catamaran.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WeeCycle" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt ?? `${title}. WeeCycle, connecting wee ones to baby essentials`} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+    <meta name="twitter:image:alt" content={ogAlt ?? `${title}. WeeCycle`} />
+
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {
+      noindex && (
+        <p class="demo-note">
+          Preview of a volunteer-built redesign. WeeCycle’s official site is{' '}
+          <a href="https://weecycle.org/">weecycle.org</a>.
+        </p>
+      )
+    }
+    <Header current={current} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <ActionBar />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>
+
+<style>
+  .demo-note {
+    margin: 0;
+    padding: 6px var(--gutter);
+    text-align: center;
+    background: var(--ink);
+    color: #f3ecf6;
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+  .demo-note a {
+    color: var(--peach);
+  }
+</style>

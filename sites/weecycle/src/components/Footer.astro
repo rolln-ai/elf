@@ -1,0 +1,165 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo-weecycle-vert-tagline-color.png';
+import Icon from './Icon.astro';
+import { site, phoneHref } from '../lib/data';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="wrap grid">
+      <div class="about">
+        <Image src={logo} alt="WeeCycle, Connecting Wee Ones to Baby Essentials" width={220} height={138} class="logo" />
+        <address>
+          <a href={site.mapUrl} rel="noopener"><Icon name="pin" size={22} />{site.address.street} {site.address.city}, {site.address.region} {site.address.postalCode}</a>
+          <a href={phoneHref(site.phone)}><Icon name="phone" size={22} />{site.phone}</a>
+          <a href={`mailto:${site.email}`}><Icon name="mail" size={22} />{site.email}</a>
+        </address>
+        <ul class="social" aria-label="WeeCycle on social media">
+          <li><a href={site.social.instagram} rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a></li>
+          <li><a href={site.social.facebook} rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.9-4.5 4.6V11H7v4h2.5v6h4v-6H16l.6-4h-3.1V8.9c0-.6.3-.9.9-.9z" fill="currentColor"/></svg></a></li>
+          <li><a href={site.social.linkedin} rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h3.5v11H5zM6.8 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10.5 9H14v1.6c.6-1 1.8-1.9 3.6-1.9 3 0 3.9 2 3.9 4.9V20H18v-5.6c0-1.4-.3-2.6-1.8-2.6s-2.2 1.1-2.2 2.6V20h-3.5z" fill="currentColor"/></svg></a></li>
+        </ul>
+      </div>
+      <nav aria-label="Get help">
+        <h2>Get Help</h2>
+        <ul>
+          <li><a href="/get-help/distribution-calendar/">Get diapers, wipes, baby food and formula at one of our Mobile Baby Essentials distributions</a></li>
+          <li><a href="/get-help/partners/">How to receive baby gear through one of our partners</a></li>
+          <li><a href="/get-help/#faq">Get Help FAQ</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Get involved">
+        <h2>Get Involved</h2>
+        <ul>
+          <li><a href="/get-involved/volunteer/">Volunteer</a></li>
+          <li><a href="/get-involved/gear-donations/">Donate Gear</a></li>
+          <li><a href="/donate/">Donate Funds</a></li>
+          <li><a href={site.donationReceiptUrl} rel="noopener">Donation Receipt</a></li>
+          <li><a href={`mailto:${site.email}?subject=Becoming%20a%20partner%20organization`}>Email us to learn more about becoming a partner organization</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="More">
+        <h2>WeeCycle</h2>
+        <ul>
+          <li><a href="/about-us/">About Us</a></li>
+          <li><a href="/programs/">Programs</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href={site.shopUrl} rel="noopener">Shop</a></li>
+          <li><a href={site.partnerLoginUrl} rel="noopener">Partner Login</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="wrap legal">
+      <p>© {year} WeeCycle. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    color: var(--ink);
+    margin-top: 0;
+  }
+  .inner {
+    background: var(--plum-100);
+    border-top: 4px dashed var(--plum-200);
+    padding: 48px 0 32px;
+  }
+  .grid {
+    display: grid;
+    gap: 32px;
+    grid-template-columns: 1.3fr 1fr 1fr 0.8fr;
+  }
+  @media (max-width: 960px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .logo {
+    width: 180px;
+    height: auto;
+    margin-bottom: 18px;
+  }
+  address {
+    font-style: normal;
+    display: grid;
+    gap: 8px;
+  }
+  address a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 700;
+  }
+  address a:hover {
+    color: var(--orange-deep);
+  }
+  address :global(.icon) {
+    color: var(--plum);
+    flex: none;
+  }
+  h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+  nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+  nav a {
+    color: var(--plum-700);
+    text-decoration: none;
+  }
+  nav a:hover {
+    color: var(--orange-deep);
+    text-decoration: underline;
+  }
+  .social {
+    display: flex;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0;
+  }
+  .social a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--plum-700);
+    border: 2px dashed var(--plum-200);
+    transition: background-color 0.2s;
+  }
+  .social a:hover {
+    background: var(--orange);
+    color: var(--ink);
+  }
+  .social svg {
+    width: 22px;
+    height: 22px;
+  }
+  .legal {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 2px dashed var(--plum-200);
+    font-size: var(--step--1);
+    color: var(--plum-700);
+  }
+  .legal p {
+    margin: 0;
+  }
+</style>

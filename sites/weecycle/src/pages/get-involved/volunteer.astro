@@ -1,0 +1,211 @@
+---
+import { Picture } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { site, phoneHref } from '../../lib/data';
+import { getPhoto } from '../../lib/images';
+import type { IconName } from '../../lib/icons';
+
+const lauren = await getEntry('stories', 'lauren');
+const shifts: { icon: IconName; title: string; body: string; href: string }[] = [
+  { icon: 'diaper', title: 'Volunteer at a Distribution Event', body: 'Help provide diapers, wipes, formula, and baby supplies directly to families in need at our outdoor distribution events.', href: site.volunteerUrl },
+  { icon: 'heart', title: 'Volunteer at a Family Friendly Shift', body: 'Bring your family and support Colorado families behind the scenes at the WeeCycle Warehouse.', href: site.familyShiftUrl },
+  { icon: 'box', title: 'Volunteer at the WeeCycle Warehouse', body: 'Support our mission behind the scenes by sorting and organizing donations in our warehouse. Some heavy lifting may be required.', href: site.volunteerUrl },
+];
+---
+
+<Base
+  title="Volunteer with WeeCycle"
+  description="Volunteer with WeeCycle at a Mobile Baby Essentials distribution, a family-friendly warehouse shift, or with your company, school or group. Every shift helps Colorado families with infants and toddlers."
+  og="volunteer"
+  current="involved"
+>
+  <PageHero
+    eyebrow="Donate Time"
+    title="Volunteer with WeeCycle"
+    lede="At WeeCycle, volunteerism fuels everything we do. Our volunteer program is built to address real, immediate needs for Colorado families, and to connect volunteers to their community in lasting, meaningful ways."
+    photo="young-volunteers"
+    photoAlt="Young volunteers cheering while sorting donations at the WeeCycle warehouse"
+    crumbs={[{ href: '/get-involved/', label: 'Get Involved' }]}
+  >
+    <div class="btn-row">
+      <a class="btn" href={site.volunteerUrl} rel="noopener">View Volunteer Shifts <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </PageHero>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="eyebrow">Positions &amp; Events</p>
+      <h2>Volunteer Opportunities</h2>
+      <ul class="rows shifts">
+        {
+          shifts.map((s, i) => (
+            <li class="shift">
+              <span class="s-icon">
+                <Icon name={s.icon} size={44} />
+              </span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </div>
+              <a class="btn btn-teal" href={s.href} rel="noopener">
+                View Upcoming Shifts<span class="sr-only">: {s.title}</span> <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="small">When you volunteer with WeeCycle, you help provide essential supplies like diapers, formula and baby gear to Colorado families. Each shift supports our mission to keep children clean, healthy, and safe while protecting the planet by giving new life to gently used items.</p>
+    </div>
+  </section>
+
+  {
+    lauren && (
+      <section class="section-tight quote" aria-label="A volunteer’s story">
+        <div class="wrap q-grid">
+          {lauren.data.image && (
+            <div class="q-photo">
+              <Picture src={getPhoto(lauren.data.image)} alt={lauren.data.imageAlt} formats={['avif', 'webp']} widths={[280, 420]} sizes="240px" />
+            </div>
+          )}
+          <figure>
+            <blockquote>
+              <p>“{lauren.data.quote}”</p>
+            </blockquote>
+            <figcaption>{lauren.data.name}, {lauren.data.role}</figcaption>
+          </figure>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" aria-labelledby="groups-title">
+    <div class="wrap">
+      <h2 id="groups-title">More Ways to Donate Time</h2>
+      <ul class="rows groups">
+        <li>
+          <h3>Corporate Volunteering</h3>
+          <p>Our corporate volunteer opportunities are a chance for your team members to build rapport while making a difference in the lives of Colorado families. From small group opportunities at the WeeCycle Warehouse to creating a volunteer experience onsite at your location, we have several different options available for corporate volunteer groups and would love to help you find the one that is right for your team.</p>
+          <p>Reach out to Lindsey Zaback, Development Director, at <a href="mailto:lindsey@weecycle.org">lindsey@weecycle.org</a>.</p>
+        </li>
+        <li>
+          <h3>School/Group Volunteering</h3>
+          <p>Our school/group volunteer opportunities provide a way to engage your group and make a difference in the community at the same time. Most of the volunteer shifts available on our website are suitable for groups.</p>
+          <p>Reach out to Jennifer Perry, Volunteer Coordinator, at <a href="mailto:jennifer@weecycle.org">jennifer@weecycle.org</a> to discuss opportunities specific to your school/group.</p>
+        </li>
+        <li>
+          <h3>Host a Drive</h3>
+          <p>You can support WeeCycle by hosting a baby gear and/or diaper drive in your community. Gear and diaper drives are one of WeeCycle’s largest sources of donations for the essential baby items that we provide to Colorado families in need. Drives can be held in person at your local school, church, business or other venue or we can help you create a virtual drive to restock our warehouse with our highest need items.</p>
+          <p>Contact us at <a href={`mailto:${site.email}`}>{site.email}</a> to learn more.</p>
+        </li>
+      </ul>
+      <p class="contact-line">
+        Questions about volunteering? Contact us at <a href={`mailto:${site.email}`}>{site.email}</a> or <a href={phoneHref(site.phone)}>{site.phone}</a>.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .shifts {
+    margin: 1.5rem 0;
+  }
+  .shift {
+    display: grid;
+    grid-template-columns: 68px 1fr auto;
+    gap: 20px;
+    align-items: center;
+  }
+  .shift h3 {
+    margin-bottom: 0.25rem;
+  }
+  .shift p {
+    margin: 0;
+    max-width: 60ch;
+  }
+  .s-icon {
+    display: grid;
+    place-items: center;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: 2px dashed var(--peach);
+    background: var(--peach-100);
+    color: var(--plum-700);
+  }
+  @media (max-width: 720px) {
+    .shift {
+      grid-template-columns: 56px 1fr;
+    }
+    .s-icon {
+      width: 56px;
+      height: 56px;
+    }
+    .shift .btn {
+      grid-column: 2;
+      justify-self: start;
+    }
+  }
+  .small {
+    font-size: var(--step--1);
+    max-width: 75ch;
+  }
+  .quote {
+    background: var(--plum-700);
+    color: #fff;
+  }
+  .q-grid {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: clamp(20px, 4vw, 48px);
+    align-items: center;
+  }
+  .q-photo :global(img) {
+    border-radius: 50%;
+    border: 4px dashed var(--peach);
+    width: 240px;
+    height: 240px;
+    object-fit: cover;
+  }
+  figure {
+    margin: 0;
+  }
+  blockquote {
+    margin: 0;
+  }
+  blockquote p {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+  figcaption {
+    color: var(--peach);
+    font-weight: 700;
+  }
+  @media (max-width: 760px) {
+    .q-grid {
+      grid-template-columns: 1fr;
+    }
+    .q-photo :global(img) {
+      width: 160px;
+      height: 160px;
+    }
+  }
+  .groups {
+    margin-top: 1.5rem;
+    columns: 3 300px;
+    column-gap: clamp(24px, 4vw, 48px);
+  }
+  .groups > li {
+    break-inside: avoid;
+    border-bottom: 0;
+  }
+  .groups p {
+    font-size: var(--step--1);
+  }
+  .contact-line {
+    margin-top: 1.5rem;
+  }
+</style>

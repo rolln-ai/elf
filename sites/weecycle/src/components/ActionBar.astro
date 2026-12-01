@@ -1,0 +1,65 @@
+---
+// Mobile-only sticky bar that keeps both paths one tap away on every page.
+import Icon from './Icon.astro';
+---
+
+<nav class="action-bar" aria-label="Quick actions">
+  <a href="/get-help/" class="ab ab-help">
+    <Icon name="heart" size={26} />
+    <span>Get help</span>
+  </a>
+  <a href="/get-involved/" class="ab ab-give">
+    <Icon name="gift" size={26} />
+    <span>Give</span>
+  </a>
+</nav>
+
+<style>
+  .action-bar {
+    display: none;
+  }
+  @media (max-width: 720px) {
+    .action-bar {
+      position: fixed;
+      z-index: 60;
+      left: 10px;
+      right: 10px;
+      bottom: calc(10px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 6px;
+      border-radius: 999px;
+      background: var(--ink);
+      box-shadow: 0 14px 30px -10px rgba(43, 30, 54, 0.55);
+      transition: transform 0.4s var(--ease);
+    }
+    :global(.ab-hidden) .action-bar {
+      transform: translateY(140%);
+    }
+    .ab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+    }
+    .ab-help {
+      background: var(--teal);
+      color: var(--ink);
+      --accent: var(--ink);
+    }
+    .ab-give {
+      background: var(--orange);
+      color: var(--ink);
+      --accent: var(--ink);
+    }
+    :global(body) {
+      padding-bottom: 84px;
+    }
+  }
+</style>

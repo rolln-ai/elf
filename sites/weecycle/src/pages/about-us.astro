@@ -1,0 +1,342 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import ProcessRoute from '../components/ProcessRoute.astro';
+import { impact, team, fmt } from '../lib/data';
+import { getTeamPhoto } from '../lib/images';
+import type { IconName } from '../lib/icons';
+
+const metrics: { key: 'diapers' | 'children' | 'gearPounds' | 'carSeats'; label: string; icon: IconName; note?: string }[] = [
+  { key: 'diapers', label: 'Diapers Distributed', icon: 'diaper' },
+  { key: 'children', label: 'Children Served*', icon: 'heart', note: impact.childrenNote },
+  { key: 'gearPounds', label: 'Gear Distributed (lbs)', icon: 'box' },
+  { key: 'carSeats', label: 'Car Seats Recycled', icon: 'carseat' },
+];
+const years = [...impact.years].sort((a, b) => Number(b.year) - Number(a.year));
+---
+
+<Base
+  title="About WeeCycle: mission, history, team and impact"
+  description="WeeCycle is a Colorado nonprofit founded in 2007 that recycles essential baby gear and matches it to families in need. Read our mission, history, process, team and year-by-year impact."
+  og="about"
+  current="about"
+>
+  <PageHero
+    eyebrow="About Us"
+    title="Our mission"
+    lede="WeeCycle’s mission is to recycle essential baby gear and match it to Colorado families in need."
+    photo="team-at-van"
+    photoAlt="WeeCycle staff and volunteers standing in front of the WeeCycle van"
+    tone="plum"
+  />
+
+  <section class="section" id="mission" aria-label="Mission">
+    <div class="wrap grid-2 mission">
+      <p class="big">WeeCycle’s mission is twofold, to support families with infants and toddlers struggling to provide for their children, and to contribute to a healthier, more sustainable planet for future generations.</p>
+      <div>
+        <p>WeeCycle walks alongside families, caregivers, and caseworkers to restore dignity for those struggling to provide for their families by connecting them to essential supplies such as formula, a safe place for their baby to sleep, a stroller so they can access public transportation and so much more.</p>
+        <p>WeeCycle is a Colorado-based nonprofit working hard to improve the lives of local families in need. We collect, “weecycle” and match essential baby gear to families through partner organizations focused on alleviating poverty, homelessness, domestic violence, teen pregnancy, under-employment and other challenges. By “weecycling” baby gear to meet children’s basic needs, we help keep them healthy and safe and contribute to a cleaner environment for their future.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight process" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <h2 id="process-title">Our Process</h2>
+      <ProcessRoute detailed />
+    </div>
+  </section>
+
+  <section class="section" id="impact" aria-labelledby="impact-title">
+    <div class="wrap">
+      <h2 id="impact-title">Our Impact</h2>
+      <div class="metrics">
+        {
+          metrics.map((m, mi) => {
+            const max = Math.max(...years.map((y) => y[m.key]));
+            return (
+              <figure class="metric card">
+                <figcaption>
+                  <Icon name={m.icon} size={36} />
+                  <span>{m.label}</span>
+                </figcaption>
+                <dl>
+                  {years.map((y) => (
+                    <div class="row">
+                      <dt>{y.year}</dt>
+                      <dd>
+                        <span class="bar" style={`--w:${((y[m.key] / max) * 100).toFixed(1)}%`} aria-hidden="true" />
+                        <span class="val">{fmt(y[m.key])}</span>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                {m.note && <p class="note">{m.note}</p>}
+              </figure>
+            );
+          })
+        }
+      </div>
+      <h3 class="reports-title">Annual Reports</h3>
+      <ul class="reports">
+        {
+          years
+            .filter((y) => y.reportUrl)
+            .map((y) => (
+              <li>
+                <a href={y.reportUrl} rel="noopener">
+                  <span class="r-year">{y.year}</span> Annual Report <span class="sr-only">(PDF)</span>
+                  <span class="r-pdf" aria-hidden="true">PDF</span>
+                </a>
+              </li>
+            ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-tight history" id="history" aria-labelledby="history-title">
+    <div class="wrap-narrow">
+      <h2 id="history-title">Our History</h2>
+      <div class="timeline">
+        <p><span class="tl-year">2007</span>In 2007, Sunny Heydorn and Jayme Ricthie were attorneys at a law firm in Denver who left the corporate world and began the career of a lifetime: motherhood. It was during a time of economic recession and, while they were able to support their families, they became concerned about other new moms and babies who had no income to buy essentials like diapers, car seats, and cribs. After researching local poverty statistics and needs, they decided to start a nonprofit called WeeCycle that would provide gently used baby gear to families in need. They used $100 from selling a futon on Craig’s List to build a website and purchase business cards, and they reached out to their neighbors, local schools and companies to gather inventory.</p>
+        <p><span class="tl-year">Growing</span>WeeCycle grew rapidly as they set up partnerships with other local nonprofits and began filling orders for families in need. They realized that they weren’t just helping families but also building community and connecting people, as gear donors would drive miles out of their way to donate and attach loving notes describing how to use a particular piece of equipment. The nonprofit became a catalyst for community change and human empowerment, provided ease and safety for families with infants and toddlers and gave hope for the future.</p>
+        <p><span class="tl-year">Today</span>Now, more than 15 years later, WeeCycle has connected with thousands of families across the state of Colorado, has built partnerships with hundreds of nonprofit organizations doing amazing work in our communities and has become an integral part in the village it takes to raise a child.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="team" aria-labelledby="team-title">
+    <div class="wrap">
+      <h2 id="team-title">Our Team</h2>
+      <ul class="team">
+        {
+          team.staff.map((s, i) => {
+            const img = getTeamPhoto(s.photo);
+            return (
+              <li>
+                <div class="t-photo">{img ? <Image src={img} alt="" width={240} height={240} /> : <Icon name="heart" size={60} />}</div>
+                <h3>{s.name}</h3>
+                <p>{s.role}</p>
+              </li>
+            );
+          })
+        }
+      </ul>
+      <h3 class="board-title">Board of Directors</h3>
+      <ul class="board">
+        {team.board.map((b) => <li>{b}</li>)}
+      </ul>
+      <p id="supporters" class="supporters">Corporate sponsorships and in-kind donations allow us to focus on what we do best: collect, “weecycle” and match essential baby items to Colorado families in need. <a href="https://weecycle.org/about-us/supporters/" rel="noopener" class="ext">See our supporters</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .big {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.3;
+    color: var(--plum-700);
+  }
+  .mission {
+    align-items: start;
+  }
+  .process {
+    background: var(--paper);
+  }
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 16px;
+    margin-top: 1.5rem;
+  }
+  .metric {
+    margin: 0;
+  }
+  .metric figcaption {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-weight: 640;
+    font-size: var(--step-1);
+    color: var(--plum-700);
+    margin-bottom: 14px;
+  }
+  dl {
+    margin: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    align-items: center;
+    gap: 10px;
+  }
+  dt {
+    font-weight: 700;
+    color: var(--plum);
+  }
+  dd {
+    margin: 0;
+    position: relative;
+    height: 36px;
+    display: flex;
+    align-items: center;
+  }
+  .bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: var(--w);
+    border-radius: 4px;
+    background: var(--peach-100);
+    border-right: 4px solid var(--orange);
+  }
+  .row:first-child .bar {
+    background: var(--peach);
+  }
+  .val {
+    position: relative;
+    padding-left: 10px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .note {
+    margin: 10px 0 0;
+    font-size: var(--step--1);
+    color: var(--plum);
+  }
+  .reports-title {
+    margin-top: 2rem;
+  }
+  .reports {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .reports a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: var(--paper);
+    border: 2px dashed var(--plum-200);
+    text-decoration: none;
+    color: var(--plum-700);
+    font-weight: 700;
+  }
+  .reports a:hover {
+    border-color: var(--orange);
+    border-style: solid;
+  }
+  .r-year {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--orange-deep);
+  }
+  .r-pdf {
+    font-size: 0.75rem;
+    background: var(--plum-100);
+    border-radius: 6px;
+    padding: 2px 6px;
+  }
+  .history {
+    background: var(--plum-100);
+  }
+  .timeline {
+    border-left: 4px dashed var(--plum-200);
+    padding-left: 24px;
+    margin-top: 1.5rem;
+  }
+  .timeline p {
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+  .timeline p::before {
+    content: '';
+    position: absolute;
+    left: -35px;
+    top: 4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--orange);
+    border: 4px solid var(--plum-100);
+  }
+  .tl-year {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-1);
+    color: var(--plum-700);
+  }
+  .team {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+    gap: 22px 16px;
+    text-align: center;
+  }
+  .t-photo {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--peach-100);
+    display: grid;
+    place-items: center;
+    border: 3px dashed var(--peach);
+    padding: 5px;
+    background-clip: content-box;
+  }
+  .t-photo :global(img) {
+    border-radius: 50%;
+  }
+  .t-photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .team h3 {
+    font-size: 1.15rem;
+    margin-bottom: 2px;
+  }
+  .team p {
+    font-size: var(--step--1);
+    color: var(--plum);
+    margin: 0;
+  }
+  .board-title {
+    margin-top: 2.5rem;
+  }
+  .board {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+  }
+  .board li {
+    background: var(--plum-100);
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-weight: 700;
+    color: var(--plum-700);
+  }
+  .supporters {
+    margin-top: 2rem;
+  }
+</style>

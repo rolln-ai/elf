@@ -1,0 +1,86 @@
+---
+// "Our Village" monthly amounts (CMS: Our Village), each written on a gear tag
+// like the ones tied to donated strollers and cribs. The amounts are plain
+// text in the HTML; the old site animated them up from "$ 0".
+import { site, village } from '../lib/data';
+import Icon from './Icon.astro';
+const icons = ['diaper', 'onesie', 'bottle', 'crib'] as const;
+const tones = ['var(--paper)', 'var(--peach-100)', 'var(--teal-100)', 'var(--plum-100)'];
+---
+
+<div>
+  <ul class="tiers">
+    {
+      village.tiers.map((t, i) => (
+        <li class="tag-wrap" style={`--tilt:${[-2, 1.5, -1, 2][i % 4]}deg`}>
+          <div class="tag" style={`--tag-bg:${tones[i % tones.length]}`}>
+            <p class="amt">
+              <span class="cur">$</span>
+              {t.amount}
+              <span class="per">per month</span>
+            </p>
+            <Icon name={icons[i % icons.length]} size={40} class="tier-icon" />
+            <p class="body">{t.body}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="btn-row">
+    <a class="btn" href={site.monthlyUrl} rel="noopener">Join Our Village <span class="arrow" aria-hidden="true">→</span></a>
+    <a class="btn btn-ghost" href="/donate/">More ways to give</a>
+  </div>
+</div>
+
+<style>
+  .tiers {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 32px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 10px 22px;
+    align-items: start;
+  }
+  .tag-wrap {
+    transform: rotate(var(--tilt));
+  }
+  .tag {
+    text-align: center;
+    min-height: 100%;
+  }
+  .amt {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 3.4rem;
+    line-height: 0.9;
+    color: var(--plum-700);
+    margin: 0 0 8px;
+  }
+  .cur {
+    font-size: 0.5em;
+    vertical-align: 0.75em;
+    margin-right: 2px;
+    color: var(--orange-deep);
+  }
+  .per {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--plum);
+    margin-top: 6px;
+  }
+  .tag :global(.tier-icon) {
+    color: var(--plum-700);
+    margin: 4px auto 10px;
+  }
+  .body {
+    margin: 0;
+    font-size: var(--step--1);
+    text-align: left;
+    border-top: 2px dashed var(--plum-200);
+    padding-top: 12px;
+  }
+</style>

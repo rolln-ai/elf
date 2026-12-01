@@ -1,0 +1,25 @@
+---
+// Decap CMS admin. The bundle is pinned to an exact version with a
+// Subresource Integrity hash; bump both together (see HANDOFF.md).
+const DECAP_VERSION = '3.17.3';
+const DECAP_SRI = 'sha384-RWRzuHfiZSWCt3nEvG7B0v3cMgM1C2UuJmgBSL92GQh4uXmNSkbcthql/mNBqvjr';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>WeeCycle content editor</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
+  </head>
+  <body>
+    <script
+      src={`https://unpkg.com/decap-cms@${DECAP_VERSION}/dist/decap-cms.js`}
+      integrity={DECAP_SRI}
+      crossorigin="anonymous"
+      is:inline></script>
+  </body>
+</html>

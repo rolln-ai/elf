@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { site, phoneHref } from '../lib/data';
+
+const contacts = [
+  { title: 'Volunteering', body: 'Questions about volunteering with WeeCycle', email: site.email },
+  { title: 'Corporate volunteering and gifts', body: 'Lindsey Zaback, Development Director', email: 'lindsey@weecycle.org' },
+  { title: 'School/Group volunteering', body: 'Jennifer Perry, Volunteer Coordinator', email: 'jennifer@weecycle.org' },
+  { title: 'Becoming a partner organization', body: 'WeeCycle currently has a waitlist for new organizations.', email: site.email },
+];
+---
+
+<Base
+  title="Contact WeeCycle"
+  description="Reach WeeCycle at 5590 Joliet St., Denver, CO 80239, by phone at 720-319-7792 or by email at info@weecycle.org."
+  og="contact"
+  current="contact"
+>
+  <PageHero eyebrow="Contact" title="Contact Us" tone="plum" icon="mail" />
+
+  <section class="section-tight">
+    <div class="wrap contact-grid card on-peach">
+      <a class="c-card" href={phoneHref(site.phone)}>
+        <Icon name="phone" size={44} />
+        <h2>Call</h2>
+        <p>{site.phone}</p>
+      </a>
+      <a class="c-card" href={`mailto:${site.email}`}>
+        <Icon name="mail" size={44} />
+        <h2>Email</h2>
+        <p>{site.email}</p>
+      </a>
+      <a class="c-card" href={site.mapUrl} rel="noopener">
+        <Icon name="pin" size={44} />
+        <h2>Visit the warehouse</h2>
+        <p>{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postalCode}</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <h2 class="h-sm">Who to contact</h2>
+      <ul class="who">
+        {
+          contacts.map((c) => (
+            <li>
+              <h3>{c.title}</h3>
+              <p>{c.body}</p>
+              <a href={`mailto:${c.email}`}>{c.email}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="social-line">
+        Follow WeeCycle on <a href={site.social.instagram} rel="noopener">Instagram</a>, <a href={site.social.facebook} rel="noopener">Facebook</a> and <a href={site.social.linkedin} rel="noopener">LinkedIn</a>. Distribution cancellations are posted there first.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 16px;
+  }
+  .c-card {
+    text-decoration: none;
+    color: var(--ink);
+    padding: 8px 4px;
+  }
+  .c-card:hover p {
+    text-decoration: underline;
+  }
+  .c-card :global(.icon) {
+    color: var(--plum-700);
+    margin-bottom: 10px;
+  }
+  .c-card h2 {
+    font-size: var(--step-1);
+    margin-bottom: 4px;
+  }
+  .c-card p {
+    margin: 0;
+    font-weight: 700;
+    color: var(--orange-deep);
+    font-size: var(--step-1);
+    overflow-wrap: anywhere;
+  }
+  .h-sm {
+    font-size: var(--step-2);
+  }
+  .who {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 14px;
+  }
+  .who li {
+    border-top: 2px dashed var(--plum-200);
+    padding: 16px 0 4px;
+  }
+  .who h3 {
+    font-size: 1.15rem;
+    margin-bottom: 4px;
+  }
+  .who p {
+    font-size: var(--step--1);
+    margin-bottom: 6px;
+  }
+  .who a {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .social-line {
+    margin-top: 1.5rem;
+  }
+</style>

@@ -1,0 +1,205 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo-weecycle.png';
+
+interface Props {
+  current?: string;
+}
+const { current } = Astro.props;
+const nav = [
+  { href: '/get-help/', label: 'Get Help', key: 'help' },
+  { href: '/get-involved/', label: 'Get Involved', key: 'involved' },
+  { href: '/programs/', label: 'Programs', key: 'programs' },
+  { href: '/about-us/', label: 'About Us', key: 'about' },
+  { href: '/contact/', label: 'Contact', key: 'contact' },
+];
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" class="brand" aria-label="WeeCycle home">
+      <Image src={logo} alt="WeeCycle" width={176} height={45} loading="eager" fetchpriority="high" />
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="menu-label">Menu</span>
+    </button>
+    <nav id="site-nav" class="nav" aria-label="Main">
+      <ul>
+        {
+          nav.map((n) => (
+            <li>
+              <a href={n.href} aria-current={current === n.key ? 'page' : undefined}>
+                {n.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="btn donate" href="/donate/" aria-current={current === 'donate' ? 'page' : undefined}>Donate</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--cream);
+    border-bottom: 2px dashed transparent;
+    transition: border-color 0.3s;
+  }
+  :global(.scrolled) .site-header {
+    border-bottom-color: var(--plum-200);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 72px;
+  }
+  .brand {
+    display: block;
+    flex: none;
+  }
+  .brand img {
+    width: 150px;
+    height: auto;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 2vw, 28px);
+  }
+  .nav ul {
+    display: flex;
+    gap: clamp(4px, 1.4vw, 20px);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav ul a {
+    display: inline-block;
+    padding: 8px 6px;
+    color: var(--plum-700);
+    font-weight: 700;
+    text-decoration: none;
+    position: relative;
+  }
+  .nav ul a::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    bottom: 2px;
+    height: 3px;
+    border-radius: 0;
+    background: none;
+    border-top: 3px dashed var(--orange);
+    height: 0;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease);
+  }
+  .nav ul a:hover::after,
+  .nav ul a[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+  .donate {
+    min-height: 44px;
+    padding-inline: 1.2em;
+  }
+  .menu-btn {
+    display: none;
+  }
+
+  @media (max-width: 920px) {
+    .brand img {
+      width: 132px;
+    }
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 2px solid var(--plum-700);
+      background: transparent;
+      color: var(--plum-700);
+      font: 700 1rem var(--font-body);
+      cursor: pointer;
+    }
+    .menu-lines {
+      display: grid;
+      gap: 4px;
+    }
+    .menu-lines span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform 0.3s var(--ease), opacity 0.2s;
+    }
+    .menu-btn[aria-expanded='true'] .menu-lines span:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+    .menu-btn[aria-expanded='true'] .menu-lines span:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-btn[aria-expanded='true'] .menu-lines span:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+    /* Without JS the menu stays visible below the bar. */
+    .bar {
+      flex-wrap: wrap;
+    }
+    :global(.js) .menu-btn {
+      display: inline-flex;
+    }
+    .nav {
+      flex-basis: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      padding: 8px 0 20px;
+    }
+    :global(.js) .nav {
+      display: none;
+    }
+    :global(.js) .nav.open {
+      display: flex;
+      animation: drop 0.35s var(--ease);
+    }
+    .nav ul {
+      flex-direction: column;
+      gap: 0;
+    }
+    .nav ul a {
+      display: block;
+      padding: 14px 4px;
+      font-size: 1.2rem;
+      border-bottom: 2px dashed var(--line);
+    }
+    .nav ul a::after {
+      display: none;
+    }
+    .nav ul a[aria-current='page'] {
+      color: var(--orange-deep);
+    }
+    @keyframes drop {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+    }
+  }
+  @media (min-width: 921px) {
+    .menu-btn {
+      display: none !important;
+    }
+  }
+</style>

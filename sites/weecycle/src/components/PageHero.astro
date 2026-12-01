@@ -1,0 +1,187 @@
+---
+// Interior page header. Flat brand color, left-aligned copy, and either a
+// photo masked to the WeeCycle logo heart or a large gear icon drawn inside
+// the heart outline.
+import { Picture } from 'astro:assets';
+import { getPhoto } from '../lib/images';
+import { iconPaths, type IconName } from '../lib/icons';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  photo?: string;
+  photoAlt?: string;
+  icon?: IconName;
+  tone?: 'peach' | 'teal' | 'plum';
+  crumbs?: { href: string; label: string }[];
+}
+const { eyebrow, title, lede, photo, photoAlt = '', icon, tone = 'peach', crumbs = [] } = Astro.props;
+const heart =
+  'M300 518 C 170 438 52 342 52 210 C 52 118 120 56 200 56 C 248 56 284 82 300 120 C 316 82 352 56 400 56 C 480 56 548 118 548 210 C 548 300 500 362 452 410';
+---
+
+<section class:list={['page-hero', `tone-${tone}`]}>
+  <div class="wrap ph-grid">
+    <div class="ph-copy">
+      {
+        crumbs.length > 0 && (
+          <nav aria-label="Breadcrumb" class="crumbs">
+            <ol>
+              <li>
+                <a href="/">Home</a>
+              </li>
+              {crumbs.map((c) => (
+                <li>
+                  <a href={c.href}>{c.label}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1>{title}</h1>
+      {lede && <p class="lede">{lede}</p>}
+      <slot />
+    </div>
+    {
+      photo ? (
+        <div class="ph-art">
+          <div class="ph-photo">
+            <Picture
+              src={getPhoto(photo)}
+              alt={photoAlt}
+              formats={['avif', 'webp']}
+              widths={[360, 540, 760]}
+              sizes="(max-width: 860px) 80vw, 440px"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+          <svg viewBox="0 0 600 560" aria-hidden="true" class="ph-line">
+            <path d={heart} />
+            <path d="M490 407 L452 410 L455 372" class="tip" />
+          </svg>
+        </div>
+      ) : icon ? (
+        <div class="ph-art ph-iconart" aria-hidden="true">
+          <svg viewBox="0 0 600 560" class="ph-line">
+            <path d={heart} />
+            <path d="M490 407 L452 410 L455 372" class="tip" />
+            <g transform="translate(180 150) scale(5)" class="ph-glyph" set:html={iconPaths[icon]} />
+          </svg>
+        </div>
+      ) : null
+    }
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    border-bottom: 4px dashed var(--plum-200);
+  }
+  .tone-peach {
+    background: var(--peach-100);
+    border-bottom-color: var(--peach);
+  }
+  .tone-teal {
+    background: var(--teal-100);
+    border-bottom-color: #9fdbe1;
+  }
+  .tone-plum {
+    background: var(--plum-100);
+  }
+  .ph-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: clamp(24px, 5vw, 64px);
+    align-items: center;
+  }
+  .ph-art {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    aspect-ratio: 600 / 560;
+    justify-self: end;
+  }
+  .ph-photo {
+    position: absolute;
+    left: 8%;
+    top: 8.3%;
+    width: 84%;
+    aspect-ratio: 600 / 560;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='52 56 496 462' preserveAspectRatio='none'%3E%3Cpath d='M300 518 C 170 438 52 342 52 210 C 52 118 120 56 200 56 C 248 56 284 82 300 120 C 316 82 352 56 400 56 C 480 56 548 118 548 210 C 548 342 430 438 300 518 Z'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='52 56 496 462' preserveAspectRatio='none'%3E%3Cpath d='M300 518 C 170 438 52 342 52 210 C 52 118 120 56 200 56 C 248 56 284 82 300 120 C 316 82 352 56 400 56 C 480 56 548 118 548 210 C 548 342 430 438 300 518 Z'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
+    background: var(--paper);
+  }
+  .ph-photo :global(picture),
+  .ph-photo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ph-line {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .ph-line path {
+    fill: none;
+    stroke: var(--plum);
+    stroke-width: 12;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ph-line .tip {
+    stroke: var(--orange);
+  }
+  .ph-iconart {
+    max-width: 300px;
+    justify-self: center;
+  }
+  .ph-glyph {
+    fill: none;
+    stroke: var(--plum-700);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ph-glyph :global(.acc) {
+    stroke: var(--orange);
+  }
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px;
+    font-size: var(--step--1);
+  }
+  .crumbs li + li::before {
+    content: '/';
+    margin-right: 6px;
+    color: var(--plum);
+  }
+  .crumbs a {
+    color: var(--plum-700);
+  }
+  @media (max-width: 860px) {
+    .ph-grid {
+      grid-template-columns: 1fr;
+    }
+    .ph-art {
+      justify-self: start;
+      max-width: 280px;
+    }
+    .ph-iconart {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,583 @@
+---
+import { Picture, Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import HeartLoop from '../components/HeartLoop.astro';
+import EventList from '../components/EventList.astro';
+import Icon from '../components/Icon.astro';
+import VillageTiers from '../components/VillageTiers.astro';
+import ProcessRoute from '../components/ProcessRoute.astro';
+import campaignHeart from '../assets/brand/campaign-heart.png';
+import { site, campaign, impact, fmt } from '../lib/data';
+import { getPhoto } from '../lib/images';
+
+const stories = (await getCollection('stories')).filter((s) => s.data.featured).sort((a, b) => a.data.order - b.data.order);
+const story = stories[0];
+const statIcons = ['diaper', 'bottle', 'heart', 'recycle'] as const;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'WeeCycle',
+    url: new URL('/', Astro.site).href,
+    description: site.description,
+    publisher: { '@id': 'https://weecycle.org/#org' },
+  },
+];
+---
+
+<Base
+  title="WeeCycle | Connecting wee ones to baby essentials"
+  description="WeeCycle recycles essential baby gear and matches it to Colorado families in need: diapers, wipes, formula, cribs, car seats and strollers. Find help or donate gear, time or funds."
+  og="home"
+  ogAlt="WeeCycle: connecting wee ones to baby essentials. A smiling girl in front of the WeeCycle truck, framed in the WeeCycle heart."
+  jsonLd={jsonLd}
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>Connecting <span class="hl">wee ones</span> to baby essentials</h1>
+        <p class="lede">{site.description}</p>
+        <div class="paths">
+          <a class="path path-help" href="/get-help/">
+            <span class="path-icon"><Icon name="heart" size={40} /></span>
+            <span class="path-text">
+              <strong>Find Help &amp; Support</strong>
+              <span>Diapers, wipes, baby food, formula and baby gear for Colorado families. No documentation is required.</span>
+            </span>
+            <span class="path-go" aria-hidden="true"><Icon name="arrow" size={26} /></span>
+          </a>
+          <a class="path path-give" href="/get-involved/">
+            <span class="path-icon"><Icon name="gift" size={40} /></span>
+            <span class="path-text">
+              <strong>Donate Gear &amp; Get Involved</strong>
+              <span>Donate gear, donate time or donate funds to Colorado families.</span>
+            </span>
+            <span class="path-go" aria-hidden="true"><Icon name="arrow" size={26} /></span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <HeartLoop photo="girl-pink-coat-truck" alt="A smiling girl in a pink coat in front of the WeeCycle truck at a distribution event" />
+      </div>
+    </div>
+  </section>
+
+  <!-- HOLIDAY CAMPAIGN (CMS: Holiday campaign) -->
+  {
+    campaign.enabled && (
+      <section class="campaign" aria-labelledby="campaign-title">
+        <div class="wrap campaign-grid">
+          <div class="campaign-copy">
+            <p class="eyebrow">{campaign.eyebrow}</p>
+            <h2 id="campaign-title">{campaign.title}</h2>
+            <p class="lede">{campaign.body}</p>
+            <div class="btn-row">
+              <a class="btn btn-plum" href={campaign.primaryUrl} rel="noopener">
+                {campaign.primaryLabel} <span class="arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="btn btn-light" href="/get-involved/gear-donations/">Donate Gear</a>
+              <a class="btn btn-light" href="/get-involved/volunteer/">Donate Time</a>
+            </div>
+            {campaign.deadline && <p class="deadline">{campaign.deadline}</p>}
+          </div>
+          <div class="campaign-art stitched">
+            <Image src={campaignHeart} alt="" widths={[260, 400, 560]} sizes="(max-width: 860px) 60vw, 300px" />
+          </div>
+          <ol class="pillars">
+            {campaign.pillars.map((p) => (
+              <li>
+                <div class="pillar-photo">
+                  <Picture src={getPhoto(p.image)} alt="" formats={['avif', 'webp']} widths={[160, 260]} sizes="120px" />
+                </div>
+                <div>
+                  <h3>{p.title}</h3>
+                  <p>{p.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- NEXT DISTRIBUTIONS -->
+  <section class="section next" aria-labelledby="next-title">
+    <div class="wrap next-grid">
+      <div class="next-copy">
+        <p class="eyebrow">Get Help</p>
+        <h2 id="next-title">Upcoming Distribution Events</h2>
+        <p>If you need help with baby essentials like diapers, wipes, baby food or formula, “Wee” are here to provide a helping hand.</p>
+        <ul class="ticks">
+          <li>No documentation is required.</li>
+          <li>All items are given free of charge.</li>
+          <li>Food resources from our food bank partners at each event.</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-teal" href="/get-help/distribution-calendar/">Distribution Calendar <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="/get-help/partners/">Find a partner</a>
+        </div>
+      </div>
+      <EventList max={3} compact />
+    </div>
+  </section>
+
+  <!-- WHAT WE DO -->
+  <section class="section what" aria-labelledby="what-title">
+    <div class="wrap what-grid">
+      <div class="what-photo blanket">
+        <Picture
+          src={getPhoto('van-market')}
+          alt="The WeeCycle van and a table stacked with formula, diapers and baby clothes at a Mobile Baby Essentials distribution"
+          formats={['avif', 'webp']}
+          widths={[420, 640, 900]}
+          sizes="(max-width: 900px) 92vw, 560px"
+        />
+      </div>
+      <div>
+        <p class="eyebrow">What We Do</p>
+        <h2 id="what-title">WeeCycle has two main programs</h2>
+        <div class="programs">
+          <div class="program">
+            <h3><Icon name="stroller" size={40} class="program-icon" /> Essential Baby Gear</h3>
+            <ul class="ticks">
+              <li>Distribute diapers, wipes, formula and other essentials</li>
+              <li>WeeCycle Diaper Bank</li>
+              <li>Find baby gear and additional support through our partners</li>
+            </ul>
+          </div>
+          <div class="program">
+            <h3><Icon name="recycle" size={40} class="program-icon" /> Environmental Preservation</h3>
+            <ul class="ticks">
+              <li>Car seat and textile recycling</li>
+              <li>Gently used clothing for all</li>
+            </ul>
+          </div>
+        </div>
+        <a class="btn btn-ghost" href="/programs/">About Our Programs <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT (CMS: Impact numbers) -->
+  <section class="impact" aria-labelledby="impact-title">
+    <div class="wrap">
+      <h2 id="impact-title">{impact.homeTitle}</h2>
+      <ul class="stats">
+        {
+          impact.homeStats.map((s, i) => (
+            <li>
+              <span class="num">{fmt(s.value)}</span>
+              <span class="label">
+                <Icon name={statIcons[i % statIcons.length]} size={30} class="stat-icon" />
+                {s.label}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+      {impact.homeNote && <p class="note">{impact.homeNote}</p>}
+      <p class="more"><a href="/about-us/#impact">Impact by year and annual reports</a></p>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section process" aria-labelledby="process-title">
+    <div class="wrap">
+      <h2 id="process-title">Our Process</h2>
+      <ProcessRoute />
+    </div>
+  </section>
+
+  <!-- STORY (CMS: Stories) -->
+  {
+    story && (
+      <section class="section-tight story" aria-label="A family’s story">
+        <div class="wrap story-grid">
+          {story.data.image && (
+            <div class="story-photo blanket">
+              <Picture src={getPhoto(story.data.image)} alt={story.data.imageAlt} formats={['avif', 'webp']} widths={[360, 560]} sizes="(max-width: 800px) 80vw, 380px" />
+            </div>
+          )}
+          <figure>
+            <blockquote>
+              <p>“{story.data.quote}”</p>
+            </blockquote>
+            <figcaption>
+              <strong>{story.data.name}</strong>, {story.data.role}
+            </figcaption>
+            {story.body && <p class="story-body">{story.body}</p>}
+          </figure>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- HELP INCREASE OUR IMPACT + OUR VILLAGE -->
+  <section class="section village" aria-labelledby="village-title">
+    <div class="wrap">
+      <div class="village-head">
+        <h2 id="village-title">Help Increase Our Impact</h2>
+        <p class="lede">One thing remains true throughout generations and cultures, it takes a village to raise children. WeeCycle is and will continue to be a part of that village for many families across Colorado.</p>
+        <div class="btn-row">
+          <a class="btn btn-ghost" href="/get-involved/gear-donations/">Donate Gear</a>
+          <a class="btn btn-ghost" href="/get-involved/volunteer/">Donate Time</a>
+        </div>
+      </div>
+      <h3 class="village-sub">Give Monthly with “Our Village”</h3>
+      <p class="measure">Join “Our Village” monthly donors and support our community all year long! Your donation supports your community and Colorado families in need.</p>
+      <VillageTiers />
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero: left-aligned copy, the logo heart on the right. Flat cream, no glow. */
+  .hero {
+    padding: clamp(20px, 4vw, 56px) 0 clamp(40px, 6vw, 80px);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+  }
+  .hero h1 {
+    max-width: 12ch;
+    margin-bottom: 0.3em;
+  }
+  /* Two-tone like WeeCycle's own hero and wordmark: plum, with "wee ones" in orange. */
+  .hl {
+    color: var(--orange-deep);
+    white-space: nowrap;
+  }
+  .paths {
+    display: grid;
+    gap: 14px;
+    margin-top: clamp(20px, 3vw, 32px);
+    max-width: 560px;
+  }
+  .path {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    border-radius: var(--radius);
+    color: var(--ink);
+    text-decoration: none;
+    box-shadow: 0 4px 0 var(--ink);
+    border: 2px solid var(--ink);
+    transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
+  }
+  .path:hover {
+    color: var(--ink);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--ink);
+  }
+  .path:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--ink);
+  }
+  .path-help {
+    background: var(--teal);
+    --accent: var(--ink);
+  }
+  .path-give {
+    background: var(--orange);
+    --accent: var(--ink);
+  }
+  .path-icon {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px dashed var(--ink);
+  }
+  .path-text strong {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--step-1);
+    line-height: 1.1;
+    margin-bottom: 2px;
+  }
+  .path-text span {
+    display: block;
+    font-size: var(--step--1);
+    line-height: 1.4;
+  }
+  .path-go {
+    transition: transform 0.2s var(--ease);
+  }
+  .path:hover .path-go {
+    transform: translateX(4px);
+  }
+  @media (max-width: 860px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-art {
+      max-width: 360px;
+      margin-inline: auto;
+      width: 100%;
+    }
+    .hero h1 {
+      max-width: 14ch;
+    }
+  }
+  @media (max-width: 480px) {
+    .path {
+      grid-template-columns: auto 1fr;
+      padding: 16px;
+    }
+    .path-go {
+      display: none;
+    }
+    .path-icon {
+      width: 52px;
+      height: 52px;
+    }
+  }
+
+  /* Campaign: WeeCycle's own teal heart-with-hands art, flat teal band. */
+  .campaign {
+    background: var(--teal-100);
+    padding-block: clamp(56px, 7vw, 96px);
+    border-top: 4px dashed var(--teal);
+  }
+  .campaign-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+  }
+  .campaign .eyebrow {
+    color: var(--teal-deep);
+  }
+  .campaign .eyebrow::before {
+    border-top-color: var(--teal-deep);
+  }
+  .campaign .btn-row {
+    margin-top: 1.5rem;
+  }
+  .campaign-art {
+    padding: 22px;
+  }
+  .campaign-art :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  .deadline {
+    margin: 16px 0 0;
+    font-weight: 700;
+    color: var(--teal-deep);
+  }
+  .pillars {
+    grid-column: 1 / -1;
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 24px clamp(20px, 3vw, 40px);
+  }
+  .pillars li {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 18px;
+    align-items: start;
+    padding-top: 22px;
+    border-top: 2px dashed #9fdbe1;
+  }
+  .pillar-photo {
+    width: 110px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid var(--paper);
+  }
+  .pillar-photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pillars h3 {
+    color: var(--teal-deep);
+    margin-bottom: 0.3em;
+  }
+  .pillars p {
+    font-size: var(--step--1);
+    margin: 0;
+  }
+  @media (max-width: 860px) {
+    .campaign-grid {
+      grid-template-columns: 1fr;
+    }
+    .campaign-art {
+      max-width: 260px;
+      order: -1;
+    }
+  }
+
+  /* Next distributions */
+  .next-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(28px, 5vw, 64px);
+    align-items: start;
+  }
+  .next-copy .ticks {
+    margin: 1rem 0 1.5rem;
+  }
+  @media (max-width: 900px) {
+    .next-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* What we do */
+  .what {
+    background: var(--paper);
+  }
+  .what-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+  }
+  .what-photo {
+    aspect-ratio: 4 / 3.2;
+  }
+  @media (max-width: 860px) {
+    .what-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .programs {
+    display: grid;
+    gap: 24px;
+    margin: 1.25rem 0 1.75rem;
+  }
+  .program h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0.6rem;
+  }
+  .program :global(.program-icon) {
+    color: var(--plum-700);
+    flex: none;
+  }
+
+  /* Impact: flat plum band, big numbers on stitched rules */
+  .impact {
+    background: var(--plum-700);
+    color: #fff;
+    padding-block: clamp(56px, 8vw, 104px);
+  }
+  .impact h2 {
+    color: #fff;
+    max-width: 16ch;
+  }
+  .stats {
+    list-style: none;
+    margin: clamp(24px, 4vw, 44px) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 0 32px;
+  }
+  .stats li {
+    padding: 22px 0;
+    border-top: 3px dashed rgba(255, 255, 255, 0.35);
+  }
+  .num {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(2.4rem, 1.7rem + 2.8vw, 3.8rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--peach);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 10px;
+  }
+  .label {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    color: #f3ecf6;
+    line-height: 1.4;
+  }
+  .label :global(.stat-icon) {
+    flex: none;
+    color: #fff;
+    --accent: var(--peach);
+  }
+  .note {
+    margin: 18px 0 0;
+    color: #e2d8e9;
+    font-size: var(--step--1);
+  }
+  .impact .more a {
+    color: var(--peach);
+    font-weight: 700;
+  }
+
+  /* Story */
+  .story {
+    background: var(--peach-100);
+  }
+  .story-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(24px, 5vw, 64px);
+    align-items: center;
+  }
+  .story-photo {
+    aspect-ratio: 4 / 5;
+    max-width: 380px;
+    transform: rotate(-2deg);
+  }
+  figure {
+    margin: 0;
+  }
+  blockquote {
+    margin: 0;
+  }
+  blockquote p {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-2);
+    line-height: 1.25;
+    color: var(--plum-700);
+  }
+  .story-body {
+    margin-top: 1rem;
+    font-size: var(--step--1);
+    color: var(--plum-700);
+    max-width: 60ch;
+  }
+  @media (max-width: 800px) {
+    .story-grid {
+      grid-template-columns: 1fr;
+    }
+    .story-photo {
+      max-width: 300px;
+    }
+  }
+
+  /* Village */
+  .village-head .btn-row {
+    margin-top: 1rem;
+  }
+  .village-sub {
+    margin-top: clamp(32px, 5vw, 56px);
+    font-size: var(--step-2);
+  }
+</style>

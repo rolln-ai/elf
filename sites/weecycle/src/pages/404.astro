@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base title="Page not found" description="This page could not be found on the WeeCycle site." og="home">
+  <section class="section nf">
+    <div class="wrap-narrow">
+      <Icon name="stroller" size={120} class="nf-icon" />
+      <h1>This page has rolled away</h1>
+      <p class="lede">The page you were looking for isn’t here. These links may help:</p>
+      <div class="btn-row">
+        <a class="btn btn-teal" href="/get-help/">Get Help</a>
+        <a class="btn" href="/get-involved/">Get Involved</a>
+        <a class="btn btn-ghost" href="/">Home</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    text-align: center;
+  }
+  .nf .btn-row {
+    justify-content: center;
+  }
+  .nf .lede {
+    margin-inline: auto;
+  }
+  .nf :global(.nf-icon) {
+    margin: 0 auto 16px;
+    color: var(--plum-700);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .nf :global(.nf-icon) {
+      animation: roll 3s var(--ease) infinite alternate;
+    }
+    @keyframes roll {
+      from {
+        transform: translateX(-40px) rotate(-4deg);
+      }
+      to {
+        transform: translateX(40px) rotate(4deg);
+      }
+    }
+  }
+</style>

@@ -13,6 +13,9 @@ const httpsUrl = () => z.url({ protocol: /^https$/, hostname: z.regexes.domain }
 /** Display text from a day file: no angle brackets, so nothing can look like markup. */
 const plain = () => z.string().trim().min(1).regex(/^[^<>]*$/, 'must not contain < or >');
 
+/** Alt text: one description, or one per capture device. */
+const altText = () => z.union([plain().min(8), z.object({ desktop: plain().min(8).optional(), mobile: plain().min(8).optional() })]);
+
 const usage = z.object({
   totalTokens: z.number().int().nonnegative(),
   input: z.number().int().nonnegative().default(0),
@@ -59,13 +62,17 @@ const days = defineCollection({
        * These optional lines describe each phase's first screen for alt text;
        * without them the hub writes a plain description from the capture data.
        */
+      /**
+       * Optional alt text for the captures. Each field is either one string
+       * or { desktop, mobile } when the two layouts differ. before/after
+       * describe the first screens; beforeFull/afterFull the whole page.
+       */
       alts: z
         .object({
-          before: plain().min(8).optional(),
-          after: plain().min(8).optional(),
-          /** Describe the whole scrolled page (used for the full-page captures). */
-          beforeFull: plain().min(8).optional(),
-          afterFull: plain().min(8).optional(),
+          before: altText().optional(),
+          after: altText().optional(),
+          beforeFull: altText().optional(),
+          afterFull: altText().optional(),
         })
         .default({}),
       /** Path (repo-relative) or https URL of the build's usage.json. */

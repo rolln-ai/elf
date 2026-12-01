@@ -8,12 +8,16 @@
 import { Picture, Image } from 'astro:assets';
 import { captureDate, captureHost, hasPhase, type DayCaptures, type Device, type Shot } from '../lib/captures';
 
+type Alt = string | { desktop?: string; mobile?: string };
+/** A plain-string alt describes the desktop capture only; per-device objects cover both. */
+const pick = (a: Alt | undefined, d: Device) => (typeof a === 'string' ? (d === 'desktop' ? a : undefined) : a?.[d]);
+
 interface Props {
   name: string;
   captures: DayCaptures;
   /** Show the after phase (only once the day is published and the after set exists). */
   showAfter: boolean;
-  alts?: { before?: string; after?: string; beforeFull?: string; afterFull?: string };
+  alts?: { before?: Alt; after?: Alt; beforeFull?: Alt; afterFull?: Alt };
 }
 const { name, captures, showAfter, alts = {} } = Astro.props;
 const after = showAfter && hasPhase(captures.after) ? captures.after : undefined;
@@ -25,14 +29,15 @@ const DEVICES: { key: Device; label: string; widths: number[]; sizes: string; w:
 ];
 const where = (s?: Shot) => [captureHost(s), captureDate(s) && `captured ${captureDate(s)}`].filter(Boolean).join(', ');
 const firstAlt = (phase: 'before' | 'after', d: Device, s?: Shot) => {
-  const custom = phase === 'before' ? alts.before : alts.after;
+  const custom = pick(phase === 'before' ? alts.before : alts.after, d);
   const view = d === 'desktop' ? 'on a 1440 by 900 desktop screen' : 'on a 390 by 844 phone screen';
-  if (custom && d === 'desktop') return custom;
+  if (custom) return custom;
   return `${captureHost(s) ?? name} ${phase === 'before' ? 'before the rebuild' : 'after the rebuild'}, first screen ${view}.`;
 };
 const fullAlt = (phase: 'before' | 'after', d: Device, s?: Shot) => {
   const lead = `The whole ${captureHost(s) ?? name} homepage ${phase === 'before' ? 'before' : 'after'} the rebuild on ${d === 'desktop' ? 'a desktop' : 'a phone'}, top to bottom`;
-  const custom = phase === 'before' ? alts.beforeFull : alts.afterFull;
+  const full = phase === 'before' ? alts.beforeFull : alts.afterFull;
+  const custom = typeof full === 'string' ? full : full?.[d];
   return custom ? `${lead}: ${custom}` : `${lead}.`;
 };
 const uid = `cmp-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;

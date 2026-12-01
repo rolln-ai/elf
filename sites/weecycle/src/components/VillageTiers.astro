@@ -1,106 +1,85 @@
 ---
-// "Our Village" monthly amounts (CMS: Our Village), each written on a gear tag
-// like the ones tied to donated strollers and cribs. The amounts are plain
-// text in the HTML; the old site animated them up from "$ 0".
+// "Our Village" monthly amounts (CMS: Our Village) as a ledger. Each row is
+// one link to WeeCycle's monthly Qgiv form. Amounts are plain text.
 import { site, village } from '../lib/data';
-import Icon from './Icon.astro';
-const icons = ['diaper', 'onesie', 'bottle', 'crib'] as const;
-const tones = ['var(--paper)', 'var(--peach-100)', 'var(--teal-100)', 'var(--plum-100)'];
+import Arrow from './Arrow.astro';
+
+interface Props {
+  moreLink?: boolean;
+}
+const { moreLink = true } = Astro.props;
 ---
 
-<div>
-  <ul class="tiers">
+<div class="ledger-wrap">
+  <ul class="ledger">
     {
-      village.tiers.map((t, i) => (
-        <li class="tag-wrap" style={`--tilt:${[-2, 1.5, -1, 2][i % 4]}deg`}>
-          <a class="tag" href={site.monthlyUrl} rel="noopener" style={`--tag-bg:${tones[i % tones.length]}`}>
-            <span class="sr-only">Give monthly: </span>
-            <p class="amt">
-              <span class="cur">$</span>
-              {t.amount}
-              <span class="per">per month</span>
-            </p>
-            <Icon name={icons[i % icons.length]} size={40} class="tier-icon" />
-            <p class="body">{t.body}</p>
+      village.tiers.map((t) => (
+        <li>
+          <a class="row" href={site.monthlyUrl} rel="noopener">
+            <span class="amt">
+              <span class="sr-only">Give </span>${t.amount}
+            </span>
+            <span class="per t-label">per month</span>
+            <span class="body">{t.body}</span>
+            <Arrow />
           </a>
         </li>
       ))
     }
   </ul>
-  <div class="btn-row">
-    <a class="btn" href={site.monthlyUrl} rel="noopener">Join Our Village <span class="arrow" aria-hidden="true">→</span></a>
-    <a class="btn btn-ghost" href="/donate/">More ways to give</a>
+  <div class="actions">
+    <a class="btn btn-give" href={site.monthlyUrl} rel="noopener">Join Our Village <Arrow /></a>
+    {moreLink && <a class="link" href="/donate/#more-ways">More ways to give</a>}
   </div>
 </div>
 
 <style>
-  .tiers {
+  .ledger {
     list-style: none;
+    margin: clamp(28px, 4vw, 48px) 0 clamp(32px, 4vw, 48px);
     padding: 0;
-    margin: 20px 0 32px;
+    border-top: 1px solid var(--hairline);
+  }
+  .ledger li {
+    border-bottom: 1px solid var(--hairline);
+  }
+  .row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
-    gap: 10px 22px;
-    align-items: start;
-  }
-  .tag-wrap {
-    transform: rotate(var(--tilt));
-    border-radius: 12px;
-  }
-  /* the tag's notched clip-path would hide its own focus ring */
-  .tag-wrap:has(.tag:focus-visible) {
-    outline: 3px solid var(--teal-deep);
-    outline-offset: 4px;
-  }
-  .tag:focus-visible {
-    outline: none;
-  }
-  .tag {
-    display: block;
-    text-align: center;
-    min-height: 100%;
+    grid-template-columns: minmax(4ch, 2fr) minmax(7ch, 1.4fr) 6fr auto;
+    gap: var(--gap);
+    align-items: baseline;
+    padding-block: clamp(18px, 2.4vw, 28px);
     color: var(--ink);
     text-decoration: none;
-  }
-  .tag:hover {
-    color: var(--ink);
-    --tag-edge: var(--orange);
-  }
-  .tag:hover .per {
-    text-decoration: underline;
   }
   .amt {
     font-family: var(--font-display);
     font-weight: 900;
-    font-size: 3.4rem;
+    font-size: var(--title);
     line-height: 0.9;
-    color: var(--plum-700);
-    margin: 0 0 8px;
-  }
-  .cur {
-    font-size: 0.5em;
-    vertical-align: 0.75em;
-    margin-right: 2px;
-    color: var(--orange-deep);
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
   }
   .per {
-    display: block;
-    font-size: 0.95rem;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: var(--plum);
-    margin-top: 6px;
   }
-  .tag :global(.tier-icon) {
-    color: var(--plum-700);
-    margin: 4px auto 10px;
+  .row :global(.arw) {
+    align-self: center;
   }
-  .body {
-    margin: 0;
-    font-size: var(--step--1);
-    text-align: left;
-    border-top: 2px dashed var(--plum-200);
-    padding-top: 12px;
+  .row:hover .body,
+  .row:focus-visible .body {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 640px) {
+    .row {
+      grid-template-columns: auto 1fr auto;
+      row-gap: 6px;
+    }
+    .body {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
   }
 </style>

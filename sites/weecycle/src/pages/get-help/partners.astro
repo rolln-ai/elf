@@ -20,14 +20,13 @@ const norm = (s: string) => s.toLowerCase();
   <PageHero
     title="Find baby gear and additional support through our partners"
     lede="All baby gear donations are distributed through our network of baby gear partner agencies serving Colorado families. WeeCycle is unable to provide baby gear directly to individuals."
-    tone="teal"
-    icon="hands"
+    size="title"
     crumbs={[{ href: '/get-help/', label: 'Get Help' }]}
   />
 
-  <section class="section-tight">
+  <section class="section dir-section">
     <div class="wrap dir">
-      <form class="filters card on-teal" role="search" aria-label="Filter partners" id="filters">
+      <form class="filters" role="search" aria-label="Filter partners" id="filters">
         <div class="field search">
           <label for="q">Search by name or service</label>
           <div class="search-box">
@@ -35,7 +34,7 @@ const norm = (s: string) => s.toLowerCase();
             <input id="q" name="q" type="search" autocomplete="off" placeholder="e.g. car seats, Aurora, refugee" />
           </div>
         </div>
-        <details class="more-filters" open>
+        <details class="more-filters">
           <summary>Filters <span class="active-count" id="active-count"></span></summary>
           <div class="more-filters-body">
         <fieldset class="field">
@@ -64,7 +63,7 @@ const norm = (s: string) => s.toLowerCase();
           <input type="checkbox" name="accepting" value="1" />
           <span>Accepting new clients only</span>
         </label>
-        <button type="reset" class="btn btn-ghost reset">Clear filters</button>
+        <button type="reset" class="link reset">Clear filters</button>
           </div>
         </details>
       </form>
@@ -72,7 +71,7 @@ const norm = (s: string) => s.toLowerCase();
       <div>
         <h2 class="sr-only">Partner organizations</h2>
         <p class="count" aria-live="polite"><strong id="count">{partners.length}</strong> <span id="count-label">partner organizations</span></p>
-        <ul class="cards" id="partner-list">
+        <ul class="index" id="partner-list">
           {
             partners.map((p) => {
               const d = p.data;
@@ -88,13 +87,11 @@ const norm = (s: string) => s.toLowerCase();
                 >
                   <div class="p-head">
                     <h3>{d.name}</h3>
-                    <ul class="p-tags">
-                      {d.types.map((t) => (
-                        <li class:list={['pill', t === 'baby-gear' ? 'pill-orange' : 'pill-teal']}>{typeLabel[t]}</li>
-                      ))}
-                      {d.acceptingNewClients === false && <li class="pill">Not accepting new clients</li>}
-                      {d.acceptingNewClients === true && <li class="pill accepting">Accepting new clients</li>}
-                    </ul>
+                    <p class="p-tags t-label">
+                      {[...d.types.map((t) => typeLabel[t]), d.acceptingNewClients === false ? 'Not accepting new clients' : d.acceptingNewClients === true ? 'Accepting new clients' : '']
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </p>
                   </div>
                   {d.description && (
                     <div class="p-desc" id={`desc-${p.id}`}>
@@ -136,7 +133,7 @@ const norm = (s: string) => s.toLowerCase();
             })
           }
         </ul>
-        <p class="none card" id="none" hidden>No partners match those filters. Try a different county or clear the filters.</p>
+        <p class="none" id="none" hidden>No partners match those filters. Try a different county or clear the filters.</p>
         <p class="partner-note">WeeCycle also distributes diapers and wipes through partner organizations throughout Colorado. These organizations distribute diapers and wipes directly to individuals and families.</p>
         <p class="partner-note">Is your agency interested in partnering? WeeCycle currently has a waitlist for new organizations. To learn more, email <a href="mailto:info@weecycle.org">info@weecycle.org</a>.</p>
       </div>
@@ -207,10 +204,11 @@ const norm = (s: string) => s.toLowerCase();
     form.addEventListener('input', apply);
     form.addEventListener('submit', (e) => e.preventDefault());
     form.addEventListener('reset', () => setTimeout(apply));
-    // On phones, keep only the search box open so results start near the top.
+    // The filters start closed (so phones never shift). Open them on wide
+    // screens, where they sit beside the list, or when a filter is in the URL.
     const more = form.querySelector<HTMLDetailsElement>('.more-filters');
     const hasFilter = ['type', 'county', 'sector', 'accepting'].some((k) => params.get(k));
-    if (more && window.matchMedia('(max-width: 900px)').matches && !hasFilter) more.open = false;
+    if (more && (hasFilter || !window.matchMedia('(max-width: 900px)').matches)) more.open = true;
     apply();
     // Clamp long descriptions to three lines with a toggle.
     for (const btn of document.querySelectorAll<HTMLButtonElement>('.more-toggle')) {
@@ -238,30 +236,40 @@ const norm = (s: string) => s.toLowerCase();
 </script>
 
 <style>
+  .dir-section {
+    padding-top: clamp(40px, 6vw, 88px);
+  }
   .dir {
     display: grid;
-    grid-template-columns: 300px 1fr;
-    gap: clamp(20px, 3vw, 40px);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
     align-items: start;
   }
   .filters {
+    grid-column: 1 / span 3;
     position: sticky;
-    top: 92px;
+    top: 96px;
     display: grid;
-    gap: 18px;
+    gap: 22px;
     max-height: calc(100vh - 110px);
     overflow: auto;
+    padding-right: 4px;
+  }
+  .dir > div {
+    grid-column: 5 / span 8;
   }
   :global(html:not(.js)) .filters {
     display: none;
   }
   @media (max-width: 900px) {
-    .dir {
-      grid-template-columns: 1fr;
+    .filters,
+    .dir > div {
+      grid-column: 1 / -1;
     }
     .filters {
       position: static;
       max-height: none;
+      margin-bottom: 28px;
     }
   }
   .field {
@@ -273,8 +281,8 @@ const norm = (s: string) => s.toLowerCase();
   }
   .field label,
   legend {
+    font-size: var(--label);
     font-weight: 700;
-    color: var(--plum-700);
     padding: 0;
     margin-bottom: 6px;
   }
@@ -282,24 +290,18 @@ const norm = (s: string) => s.toLowerCase();
     display: flex;
     align-items: center;
     gap: 8px;
-    border: 2px solid var(--plum-200);
-    border-radius: 14px;
-    padding: 0 12px;
-    background: var(--cream);
-  }
-  .search-box:focus-within {
-    border-color: var(--teal-deep);
+    border-bottom: 2px solid var(--ink);
   }
   .search-box :global(.icon) {
-    color: var(--plum);
+    color: var(--ink);
     flex: none;
   }
   input[type='search'],
   select {
     width: 100%;
-    min-height: 46px;
+    min-height: 48px;
     font: inherit;
-    font-size: 1rem;
+    font-size: 1.125rem;
     color: var(--ink);
     border: 0;
     background: transparent;
@@ -307,11 +309,33 @@ const norm = (s: string) => s.toLowerCase();
   input[type='search']:focus {
     outline: none;
   }
+  .search-box:focus-within {
+    border-bottom-color: var(--teal-deep);
+  }
   select {
-    border: 2px solid var(--plum-200);
-    border-radius: 14px;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
     padding: 0 10px;
-    background: var(--cream);
+  }
+  .more-filters > summary {
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.15rem;
+    padding: 6px 0;
+  }
+  .active-count {
+    color: var(--orange-deep);
+  }
+  .more-filters-body {
+    display: grid;
+    gap: 20px;
+    padding-top: 10px;
+  }
+  @media (min-width: 901px) {
+    .more-filters > summary {
+      display: none;
+    }
   }
   .seg {
     display: flex;
@@ -332,20 +356,16 @@ const norm = (s: string) => s.toLowerCase();
     display: inline-flex;
     align-items: center;
     min-height: 40px;
-    padding: 0 14px;
-    border-radius: 8px;
-    border: 2px solid var(--plum-200);
-    background: var(--paper);
+    padding: 0 12px;
+    border-radius: var(--radius);
+    border: 1px solid var(--ink);
     cursor: pointer;
     font-weight: 700;
     font-size: 0.95rem;
-    color: var(--plum-700);
-    transition: background-color 0.2s, border-color 0.2s;
   }
   .seg input:checked + span {
-    background: var(--plum-700);
-    border-color: var(--plum-700);
-    color: #fff;
+    background: var(--ink);
+    color: var(--paper);
   }
   .seg input:focus-visible + span,
   .check input:focus-visible + span {
@@ -357,89 +377,76 @@ const norm = (s: string) => s.toLowerCase();
     align-items: center;
     cursor: pointer;
     font-weight: 700;
-    color: var(--plum-700);
   }
   .check span {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    border-radius: 8px;
   }
   .check span::before {
     content: '';
-    width: 24px;
-    height: 24px;
-    border-radius: 7px;
-    border: 2px solid var(--plum);
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    border: 2px solid var(--ink);
     background: var(--paper) center/70% no-repeat;
     flex: none;
   }
   .check input:checked + span::before {
-    background-color: var(--orange);
-    border-color: var(--orange);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8' fill='none' stroke='%232b1e36' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-color: var(--ink);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8' fill='none' stroke='%23fff8f0' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   }
   .reset {
-    min-height: 42px;
-    font-size: 0.95rem;
+    justify-self: start;
+    border: 0;
+    background-color: transparent;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
   }
   .count {
-    margin: 0 0 12px;
-    color: var(--plum-700);
+    margin: 0 0 16px;
+    font-size: var(--label);
+    font-weight: 700;
   }
   .count strong {
     font-family: var(--font-display);
-    font-size: 1.6rem;
-    color: var(--orange-deep);
+    font-size: 2rem;
+    font-weight: 900;
+    margin-right: 4px;
   }
-  .cards {
+  .index {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    gap: 14px;
+    border-top: 1px solid var(--hairline);
   }
   .partner {
-    position: relative;
-    background: var(--paper);
-    border-radius: var(--radius);
-    padding: clamp(20px, 2.5vw, 28px);
-  }
-  .partner::before {
-    content: '';
-    position: absolute;
-    inset: 6px;
-    border: 2px dashed var(--plum-200);
-    border-radius: 9px;
-    pointer-events: none;
-  }
-  .partner.is-target::before {
-    border-color: var(--orange);
-    border-width: 3px;
+    padding-block: clamp(20px, 2.6vw, 30px);
+    border-bottom: 1px solid var(--hairline);
+    scroll-margin-top: 110px;
   }
   .partner[hidden] {
     display: none;
   }
-  .more-filters > summary {
-    cursor: pointer;
-    font-family: var(--font-display);
+  .partner.is-target {
+    box-shadow: inset 4px 0 0 var(--teal);
+    padding-left: 16px;
+  }
+  .p-head h3 {
+    font-size: clamp(1.4rem, 2.2vw, 1.85rem);
     font-weight: 800;
-    font-size: 1.15rem;
-    color: var(--plum-700);
-    padding: 6px 0;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
   }
-  .active-count {
-    color: var(--orange-deep);
+  .p-tags {
+    margin: 0 0 10px;
+    color: var(--ink);
   }
-  .more-filters-body {
-    display: grid;
-    gap: 18px;
-    padding-top: 10px;
-  }
-  @media (min-width: 901px) {
-    .more-filters > summary {
-      display: none;
-    }
+  .p-desc p {
+    font-size: 1rem;
+    margin-bottom: 0.6em;
   }
   .p-desc.clamped {
     display: -webkit-box;
@@ -458,61 +465,42 @@ const norm = (s: string) => s.toLowerCase();
     margin: 0 0 6px;
     font: inherit;
     font-weight: 700;
-    font-size: var(--step--1);
-    color: var(--orange-deep);
+    font-size: var(--label);
+    color: var(--ink);
     text-decoration: underline;
+    text-decoration-thickness: 2px;
     text-underline-offset: 3px;
     cursor: pointer;
     text-align: left;
   }
-  .p-head h3 {
-    font-size: var(--step-1);
-    margin-bottom: 8px;
-  }
-  .p-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    list-style: none;
-    margin: 0 0 12px;
-    padding: 0;
-  }
-  .accepting {
-    background: #e3f3e6;
-    color: #1f5f2c;
-  }
-  .p-desc p {
-    font-size: var(--step--1);
-    margin-bottom: 0.6em;
-  }
   .p-contact {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 20px;
+    gap: 8px 24px;
     font-weight: 700;
     margin: 4px 0 6px;
   }
   .p-contact a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 32px;
+    color: var(--ink);
+    text-underline-offset: 3px;
   }
   .p-more summary {
     cursor: pointer;
-    color: var(--plum-700);
+    font-size: var(--label);
     font-weight: 700;
-    font-size: var(--step--1);
     padding: 6px 0;
   }
   .p-more p {
-    font-size: var(--step--1);
+    font-size: 0.95rem;
     margin: 4px 0;
   }
   .none {
-    margin-top: 14px;
+    margin-top: 16px;
+    font-weight: 700;
   }
   .partner-note {
     margin-top: 24px;
-    font-size: var(--step--1);
+    font-size: 1rem;
+    max-width: 62ch;
   }
 </style>

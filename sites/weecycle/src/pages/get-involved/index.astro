@@ -1,39 +1,27 @@
 ---
-import { Picture } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import Icon from '../../components/Icon.astro';
+import Arrow from '../../components/Arrow.astro';
 import { site } from '../../lib/data';
-import { getPhoto } from '../../lib/images';
-import type { IconName } from '../../lib/icons';
 
-const ways: { icon: IconName; title: string; body: string; href: string; cta: string; photo: string; alt: string; ext?: boolean }[] = [
+const doors = [
   {
-    icon: 'stroller',
     title: 'Donate Gear',
     body: 'WeeCycle matches your donations of essential infant and toddler gear with families in need throughout Colorado. We distribute your donations to the families who need it most through our network of community-based Partner Organizations.',
     href: '/get-involved/gear-donations/',
     cta: 'Learn How',
-    photo: 'gear-drive-strollers',
-    alt: 'Donated strollers and car seats lined up at a gear drive',
   },
   {
-    icon: 'volunteer',
     title: 'Donate Time',
     body: 'Volunteerism is one of the founding elements of what makes WeeCycle successful. WeeCycle has built a volunteer program designed to connect volunteers to the community in meaningful ways.',
     href: '/get-involved/volunteer/',
     cta: 'Volunteer',
-    photo: 'young-volunteers',
-    alt: 'Young volunteers cheering while sorting donations at the WeeCycle warehouse',
   },
   {
-    icon: 'gift',
     title: 'Donate Funds',
     body: 'Your generosity does more than just change diapers, it changes lives. You create a Colorado where every mom, dad and caregiver feels like they have everything they need to raise thriving children. And where perfectly good baby gear is saved from landfills and given new life in loving homes.',
     href: '/donate/',
     cta: 'Be A Difference Maker',
-    photo: 'baby-and-mom',
-    alt: 'A smiling baby held by a parent at a WeeCycle event',
   },
 ];
 ---
@@ -45,71 +33,61 @@ const ways: { icon: IconName; title: string; body: string; href: string; cta: st
   current="involved"
 >
   <PageHero
-    title="Donate gear, time and funds"
+    title="Get Involved"
     lede="One thing remains true throughout generations and cultures, it takes a village to raise children. WeeCycle is and will continue to be a part of that village for many families across Colorado."
     photo="volunteer-group"
     photoAlt="A group of volunteers in matching shirts at the WeeCycle warehouse"
-  />
+    caption="A volunteer group at the WeeCycle warehouse."
+  >
+    <ul class="doors">
+      {
+        doors.map((d) => (
+          <li>
+            <a class="door" href={d.href}>
+              <span class="door-title">{d.title}</span>
+              <span class="door-body">{d.body}</span>
+              <span class="door-cta">
+                {d.cta} <Arrow />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </PageHero>
 
-  <section class="section-tight">
-    <div class="wrap">
-      <ol class="ways">
-        {
-          ways.map((w, i) => (
-            <li class="way">
-              <div class="way-photo">
-                <Picture src={getPhoto(w.photo)} alt={w.alt} formats={['avif', 'webp']} widths={[360, 560]} sizes="(max-width: 860px) 90vw, 380px" />
-                <span class="way-badge" aria-hidden="true">
-                  <Icon name={w.icon} size={40} />
-                </span>
-              </div>
-              <div class="way-body">
-                <h2>{w.title}</h2>
-                <p>{w.body}</p>
-                <a class="btn" href={w.href}>
-                  {w.cta} <span class="arrow" aria-hidden="true">→</span>
-                </a>
-              </div>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
-  <section class="section more" aria-labelledby="more-title">
-    <div class="wrap">
-      <h2 id="more-title">More ways to get involved</h2>
-      <ul class="rows more-list">
+  <section class="section" aria-labelledby="more-title">
+    <div class="wrap grid">
+      <h2 id="more-title" class="t-title head">More ways to get involved</h2>
+      <ul class="rows body">
         <li id="events">
-          <h3>Upcoming Events</h3>
+          <h3 class="sub">Upcoming Events</h3>
           <p>WeeCycle holds three signature events each year: WeeCycle’s Whimsy, Together We(e) Rock and Birdies for Babies. These events are essential to support our ongoing efforts to provide essential baby items to families across the state of Colorado. “Wee” hope you will join us at one (or all!) of these events.</p>
-          <p class="packets">2026 sponsorship materials: <a href="/wp-content/uploads/2026/02/WeeCycles-Whimsy-Sponsorship-Materials.pdf">WeeCycle’s Whimsy (PDF)</a>, <a href="/wp-content/uploads/2026/05/2026-Together-Wee-Rock-Sponsorship-Materials.pdf">Together We(e) Rock (PDF)</a>, <a href="/wp-content/uploads/2026/05/WeeCycle-2026-Birdies-for-Babies-Sponsorship-Materials.pdf">Birdies for Babies (PDF)</a></p>
+          <p class="t-label">2026 sponsorship materials: <a href="/wp-content/uploads/2026/02/WeeCycles-Whimsy-Sponsorship-Materials.pdf">WeeCycle’s Whimsy (PDF)</a> · <a href="/wp-content/uploads/2026/05/2026-Together-Wee-Rock-Sponsorship-Materials.pdf">Together We(e) Rock (PDF)</a> · <a href="/wp-content/uploads/2026/05/WeeCycle-2026-Birdies-for-Babies-Sponsorship-Materials.pdf">Birdies for Babies (PDF)</a></p>
         </li>
         <li id="corporate-sponsorships">
-          <h3>Corporate Sponsorships</h3>
+          <h3 class="sub">Corporate Sponsorships</h3>
           <p>Corporate sponsorships and in-kind donations allow us to focus on what we do best: collect, “weecycle” and match essential baby items to Colorado families in need. “Wee” are deeply grateful for those who have regularly supported us with monetary and service donations.</p>
-          <a href="/about-us/#supporters">View Supporters</a>
         </li>
         <li id="diaper-packing-project">
-          <h3>Diaper Packing Project</h3>
+          <h3 class="sub">Diaper Packing Project</h3>
           <p>More than 1 in 2 Colorado families are experiencing diaper need. By getting together your friends, family, coworkers or community group, you can bring awareness to the diaper need that exists in our community and make a powerful impact. With a $500+ donation, we’ll deliver everything you need to assemble 60 diaper packages for families in need, right from your home, office, school or community space.</p>
           <p>For more information about our Diaper Packing Projects, please email Lindsey Zaback, Development Director, at <a href="mailto:lindsey@weecycle.org?subject=Diaper%20Packing%20Project">lindsey@weecycle.org</a>.</p>
         </li>
         <li id="host-a-gear-drive">
-          <h3>Host a Gear Drive</h3>
+          <h3 class="sub">Host a Gear Drive</h3>
           <p>When you host a gear drive with your school, business or community group, you give baby essentials a second life — keeping quality items out of landfills and putting them into the hands of Colorado families who need them most.</p>
-          <a href={site.gearDriveUrl} rel="noopener" class="ext">Host a drive</a>
+          <a class="link" href={site.gearDriveUrl} rel="noopener">Host a drive <Arrow /></a>
         </li>
         <li id="gift-registry">
-          <h3>Gift Registry</h3>
+          <h3 class="sub">Gift Registry</h3>
           <p>WeeCycle relies on donations from our community to keep our warehouse stocked with essential baby items for Colorado families. You can order items directly from our Amazon Wishlist and have them shipped directly to our warehouse.</p>
-          <a href={site.amazonRegistryUrl} rel="noopener" class="ext">Give Through Amazon</a>
+          <a class="link" href={site.amazonRegistryUrl} rel="noopener">Give Through Amazon <Arrow /></a>
         </li>
         <li id="give-monthly">
-          <h3>Give Monthly</h3>
+          <h3 class="sub">Give Monthly</h3>
           <p>Join “Our Village” monthly donors and support our community all year long! Your donation supports your community and Colorado families in need.</p>
-          <a href="/donate/#village">Join Our Village</a>
+          <a class="link" href="/donate/#village">Join Our Village <Arrow /></a>
         </li>
       </ul>
     </div>
@@ -117,98 +95,78 @@ const ways: { icon: IconName; title: string; body: string; href: string; cta: st
 </Base>
 
 <style>
-  .ways {
+  .doors {
     list-style: none;
     margin: 0;
     padding: 0;
+    border-top: 1px solid var(--ink);
+  }
+  .doors li {
+    border-bottom: 1px solid var(--ink);
+  }
+  .door {
     display: grid;
-    gap: clamp(28px, 5vw, 56px);
-  }
-  .way {
-    display: grid;
-    grid-template-columns: 380px 1fr;
-    gap: clamp(20px, 4vw, 48px);
-    align-items: center;
-  }
-  .way:nth-child(even) {
-    grid-template-columns: 1fr 380px;
-  }
-  .way:nth-child(even) .way-photo {
-    order: 2;
-  }
-  .way-photo {
-    position: relative;
-    aspect-ratio: 4 / 3.3;
-    border-radius: var(--radius);
-    overflow: visible;
-  }
-  .way-photo :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: var(--radius);
-  }
-  .way:nth-child(1) .way-photo :global(img) {
-    transform: rotate(-1.5deg);
-  }
-  .way:nth-child(3) .way-photo :global(img) {
-    transform: rotate(1.5deg);
-    object-position: 50% 30%;
-  }
-  .way-badge {
-    position: absolute;
-    right: -14px;
-    bottom: -14px;
-    display: grid;
-    place-items: center;
-    width: 78px;
-    height: 86px;
-    border-radius: 6px 6px 12px 12px;
-    clip-path: polygon(22% 0, 78% 0, 100% 16%, 100% 100%, 0 100%, 0 16%);
-    padding-top: 10px;
-    background: var(--orange);
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 2.4fr);
+    gap: var(--gap);
+    align-items: baseline;
+    padding-block: clamp(22px, 3vw, 36px);
     color: var(--ink);
-    --accent: var(--paper);
-    transform: rotate(-6deg);
-    transform-origin: 50% 0;
+    text-decoration: none;
   }
-  .way h2 {
-    font-size: var(--step-3);
+  .door-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--title);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
   }
-  .way p {
-    max-width: 60ch;
+  .door-body {
+    font-size: 1.0625rem;
+    max-width: 58ch;
   }
-  @media (max-width: 860px) {
-    .way,
-    .way:nth-child(even) {
-      grid-template-columns: 1fr;
-    }
-    .way:nth-child(even) .way-photo {
-      order: 0;
-    }
-  }
-  .more {
-    background: var(--paper);
-  }
-  .more-list {
-    margin-top: 1.5rem;
-    columns: 2 380px;
-    column-gap: clamp(28px, 5vw, 64px);
-  }
-  .more-list > li {
-    break-inside: avoid;
-  }
-  .more-list > li:last-child {
-    border-bottom: 0;
-  }
-  .more-list h3 {
-    margin-bottom: 0.35rem;
-  }
-  .more-list p {
-    font-size: var(--step--1);
-    margin-bottom: 0.5rem;
-  }
-  .more-list a {
+  .door-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
     font-weight: 700;
+    justify-self: end;
+    white-space: nowrap;
+  }
+  .door:hover .door-cta,
+  .door:focus-visible .door-cta {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 900px) {
+    .door {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .door-cta {
+      justify-self: start;
+    }
+  }
+  .head {
+    grid-column: 1 / span 4;
+    align-self: start;
+  }
+  .body {
+    grid-column: 5 / span 8;
+  }
+  @media (max-width: 900px) {
+    .head,
+    .body {
+      grid-column: 1 / -1;
+    }
+    .head {
+      margin-bottom: 24px;
+    }
+  }
+  .sub {
+    font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
   }
 </style>

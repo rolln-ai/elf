@@ -18,12 +18,12 @@ const questions = [
   description="The car seat or booster seat you received from WeeCycle is used. Read WeeCycle's notice and the questions to consider before using a used car seat."
   og="gear-donations"
 >
-  <PageHero eyebrow="Attention" title="WeeCycle Used Car Seat" lede="The car seat or booster seat you received from WeeCycle is used." icon="carseat" tone="peach" />
+  <PageHero title="WeeCycle Used Car Seat" lede="Attention: The car seat or booster seat you received from WeeCycle is used." />
 
-  <section class="section-tight">
-    <div class="wrap-narrow">
+  <section class="section">
+    <div class="wrap narrow">
       <p>WeeCycle distributes used car seats and booster seats. Please note that a CPS Technician cannot certify or verify that a used car seat or booster seat is safe to use. The caregiver always makes the final decision as to whether to use a used car seat or booster seat. WeeCycle cannot and does not certify the car seat’s safety or condition and cannot decide for you if it is safe to use.</p>
-      <div class="card on-peach notice">
+      <div class="notice">
         <p>WEECYCLE ASSUMES NO LIABILITY, INCLUDING LEGAL RISKS, FOR THE CAREGIVER’S DECISION TO USE A USED CAR SEAT OR BOOSTER SEAT.</p>
         <p>WEECYCLE WILL NOT BE LIABLE FOR ANY ACCIDENTS OR INJURIES THAT RESULT FROM USE OF A USED CAR SEAT OR BOOSTER SEAT.</p>
       </div>
@@ -36,15 +36,27 @@ const questions = [
 </Base>
 
 <style>
+  .narrow {
+    max-width: 760px;
+    margin-left: var(--margin);
+  }
+  @media (min-width: 1440px) {
+    .narrow {
+      margin-left: calc((100% - var(--max)) / 2);
+    }
+  }
   .notice {
-    margin: 1.5rem 0;
+    margin: 2rem 0;
+    padding-block: 18px;
+    border-block: 1px solid var(--ink);
     font-weight: 700;
   }
   .notice p:last-child {
     margin-bottom: 0;
   }
   .q-title {
-    font-size: var(--step-1);
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    font-weight: 800;
     margin-top: 2rem;
   }
 </style>

@@ -32,52 +32,52 @@ const eventsLd = upcoming.map((e) => {
   jsonLd={eventsLd}
   current="help"
 >
-  <PageHero
-    eyebrow="Mobile Baby Essentials"
-    title="Distribution Calendar"
-    lede={help.distributionIntro}
-    tone="teal"
-    icon="calendar"
-    crumbs={[{ href: '/get-help/', label: 'Get Help' }]}
-  />
+  <PageHero title="Distribution Calendar" lede={help.distributionIntro} crumbs={[{ href: '/get-help/', label: 'Get Help' }]} />
 
-  <section class="section-tight">
-    <div class="wrap cal-grid">
-      <aside class="card on-teal know" aria-labelledby="know-title">
-        <h2 id="know-title">What you need to know</h2>
-        <ul class="ticks">
+  <section class="section">
+    <div class="wrap grid">
+      <div class="list">
+        <h2 class="sr-only">Upcoming Distribution Events</h2>
+        <EventList />
+      </div>
+      <aside class="know" aria-labelledby="know-title">
+        <h2 id="know-title" class="know-title">What you need to know</h2>
+        <ul class="rows">
           {help.needToKnow.map((n) => <li>{n}</li>)}
         </ul>
       </aside>
-      <div>
-        <h2 class="list-title">Upcoming Distribution Events</h2>
-        <EventList />
-      </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .cal-grid {
-    display: grid;
-    grid-template-columns: 0.75fr 1.25fr;
-    gap: clamp(24px, 4vw, 48px);
-    align-items: start;
+  .list {
+    grid-column: 1 / span 8;
   }
   .know {
+    grid-column: 10 / span 3;
     position: sticky;
-    top: 96px;
+    top: 100px;
+    align-self: start;
   }
-  .know h2,
-  .list-title {
-    font-size: var(--step-2);
+  .know-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+  .know .rows > li {
+    padding-block: 12px;
+    font-size: 1rem;
   }
   @media (max-width: 900px) {
-    .cal-grid {
-      grid-template-columns: 1fr;
+    .list,
+    .know {
+      grid-column: 1 / -1;
+      position: static;
     }
     .know {
-      position: static;
+      order: -1;
+      margin-bottom: 40px;
     }
   }
 </style>

@@ -1,6 +1,6 @@
 # Before and after
 
-Captured Monday, Nov 30, 2026 (America/Denver) in a 1280×800 browser. The "after" shot is the post-audit design (Catamaran headings, logo-heart hero, gear tags). "Before" is https://weecycle.org/. "After" is the preview at https://elf-weecycle.vercel.app/.
+Captured Monday, Nov 30, 2026 (America/Denver) in a 1280×800 browser. The "after" shot is the current design from the art direction in art-direction.md. "Before" is https://weecycle.org/. "After" is the preview at https://elf-weecycle.vercel.app/.
 
 ## What the live homepage shows today
 
@@ -38,13 +38,13 @@ The numbers are plain text in the HTML. There is no count-up animation, so nothi
 
 ## Lighthouse, mobile, on the preview
 
-Run locally with Lighthouse 13.6.0 and mobile emulation against https://elf-weecycle.vercel.app/ on Nov 30, 2026, after the design audit. The PageSpeed Insights API had hit its daily anonymous quota.
+Run locally with Lighthouse 13.6.0 and mobile emulation against https://elf-weecycle.vercel.app/ on Nov 30, 2026, after the art-direction rebuild (deploy `dpl_EFEfQauVjJpKmCH2fKAyurupTTCv`). The PageSpeed Insights API had hit its daily anonymous quota.
 
 | Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `/` | 100 | 100 | 100 | 69 | 1.0 s | 0 |
+| `/` | 100 | 100 | 100 | 69 | 1.2 s | 0.002 |
+| `/donate/` | 100 | 100 | 100 | 69 | 1.4 s | 0 |
 | `/get-help/partners/` | 100 | 100 | 100 | 69 | 1.0 s | 0 |
 | `/about-us/` | 100 | 100 | 100 | 69 | 1.4 s | 0 |
-| `/get-involved/gear-donations/` | 100 | 100 | 100 | 69 | 1.0 s | 0 |
 
 SEO is 69 only because the demo is deliberately noindexed. That audit passes once the noindex rules come off at cutover (see HANDOFF.md).

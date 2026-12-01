@@ -10,7 +10,8 @@ Start with [HANDOFF.md](HANDOFF.md). It covers running the site, editing content
 
 Other docs:
 
-- [docs/brief.md](docs/brief.md): stack, visual direction and motion
+- [docs/art-direction.md](docs/art-direction.md) and [docs/art-direction-build-notes.md](docs/art-direction-build-notes.md): the current art direction and how the build meets it
+- [docs/brief.md](docs/brief.md): stack and design rationale
 - [docs/before-after.md](docs/before-after.md): what was broken on the old homepage and what changed
 - [docs/design-review.md](docs/design-review.md) and [docs/security-review.md](docs/security-review.md): red-team reviews and the fixes made
 - [docs/url-map.csv](docs/url-map.csv) and [docs/redirect-check.md](docs/redirect-check.md): every old weecycle.org URL and where it goes now

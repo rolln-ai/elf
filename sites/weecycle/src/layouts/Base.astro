@@ -21,7 +21,7 @@ interface Props {
 const { title, description, og = 'home', ogAlt, jsonLd = [], current, noCanonical = false } = Astro.props;
 // Share-image alt text matches what the card itself says.
 const card = ogCards.find((c) => c.slug === og);
-const cardAlt = card ? `${card.kicker}: ${card.title}. WeeCycle share card with a WeeCycle photo inside the WeeCycle logo heart.` : `${title}. WeeCycle`;
+const cardAlt = card ? `${card.title}, with the WeeCycle logo. Photo: ${card.photoAlt}.` : `${title}. WeeCycle`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogUrl = new URL(`/og/${og}.png`, Astro.site);
 // Demo builds are noindexed. Flip NOINDEX=false (and remove the header in
@@ -95,7 +95,7 @@ const ld = [org, ...jsonLd];
     <a class="skip" href="#main">Skip to content</a>
     {
       noindex && (
-        <p class="demo-note">
+        <p class="demo-note on-ink">
           Preview of a volunteer-built redesign. WeeCycle’s official site is{' '}
           <a href="https://weecycle.org/">weecycle.org</a>.
         </p>
@@ -116,10 +116,10 @@ const ld = [org, ...jsonLd];
 <style>
   .demo-note {
     margin: 0;
-    padding: 6px var(--gutter);
+    padding: 6px var(--margin);
     text-align: center;
     background: var(--ink);
-    color: #f3ecf6;
+    color: var(--paper);
     font-size: 0.8rem;
     line-height: 1.35;
   }

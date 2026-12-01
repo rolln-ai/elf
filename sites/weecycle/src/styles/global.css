@@ -1,12 +1,9 @@
 /* WeeCycle global styles.
-   Design rationale lives in docs/brief.md ("Design rationale"). In short:
-   - Catamaran is the face WeeCycle already uses on weecycle.org; heavy weights
-     carry the two-tone plum/orange voice of their logo wordmark.
-   - Colors come from the logo (plum, orange, the baby-face peach) and the
-     2026 holiday campaign art (teal). Flat fills only, no gradients.
-   - Surfaces are "stitched" (a dashed seam, like a onesie or baby blanket)
-     instead of floating shadow cards, and lists of gear or gift amounts use
-     hand-me-down gear tags. Both come from what WeeCycle actually handles. */
+   Direction: docs/art-direction.md. Paper, ink and WeeCycle's photographs
+   carry the site. Orange only means "give money", teal only means "get help",
+   peach only colors the numbers on the one ink section on the home page.
+   Catamaran (WeeCycle's own face) uses its whole weight axis: 900 for
+   statements against 300 for ledes and quotes. Hairlines are solid. */
 
 @font-face {
   font-family: 'Catamaran';
@@ -46,37 +43,36 @@
 }
 
 :root {
+  /* the six tokens */
+  --paper: #fff8f0;
   --ink: #2b1e36;
-  --plum-700: #4b3a5c;
-  --plum-600: #5e4c6e;
-  --plum: #73627e;
-  --plum-200: #d9cfe0;
-  --plum-100: #efe9f3;
+  --plum: #4b3a5c;
   --orange: #ee7a10;
-  --orange-deep: #a64b05;
-  --peach: #f8ae6e;
-  --peach-100: #fdebdb;
   --teal: #41bcc8;
+  --peach: #f8ae6e;
+  /* documented darker steps (text, hover, focus) */
+  --orange-deep: #a64b05;
+  --orange-hover: #d96c06;
+  --teal-hover: #2fa9b5;
   --teal-deep: #0e6f78;
-  --teal-100: #dff4f6;
-  --cream: #fff8f0;
-  --paper: #ffffff;
-  --line: #e8dccf;
+  --hairline: rgba(43, 30, 54, 0.18);
 
   --font-display: 'Catamaran', 'Catamaran Fallback', Arial, sans-serif;
   --font-body: 'Atkinson', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
-  --step--1: clamp(0.9rem, 0.87rem + 0.15vw, 0.98rem);
-  --step-0: clamp(1.05rem, 1rem + 0.25vw, 1.18rem);
-  --step-1: clamp(1.3rem, 1.18rem + 0.55vw, 1.6rem);
-  --step-2: clamp(1.6rem, 1.38rem + 1.05vw, 2.25rem);
-  --step-3: clamp(2rem, 1.6rem + 2vw, 3.2rem);
-  --step-4: clamp(2.6rem, 1.8rem + 4vw, 5.2rem);
+  /* four sizes: statement, title, voice, body (label is body-small) */
+  --statement: clamp(3.5rem, 10.5vw, 10rem);
+  --title: clamp(2.25rem, 4.5vw, 4.5rem);
+  --voice: clamp(1.5rem, 2.6vw, 2.5rem);
+  --body: 1.125rem;
+  --label: 0.875rem;
+  --figure: clamp(3.875rem, 16vw, 14.5rem);
 
-  --radius: 14px;
-  --seam: 2px dashed;
-  --gutter: clamp(16px, 4vw, 40px);
-  --max: 1200px;
+  --max: 1440px;
+  --margin: clamp(16px, 4vw, 64px);
+  --gap: clamp(16px, 2.8vw, 40px);
+  --space: clamp(72px, 14vw, 200px);
+  --radius: 6px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
 }
@@ -98,13 +94,18 @@ html {
 }
 body {
   margin: 0;
-  background: var(--cream);
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: var(--step-0);
+  font-size: var(--body);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+@media (max-width: 600px) {
+  body {
+    font-size: 1.0625rem;
+  }
 }
 img,
 svg {
@@ -119,59 +120,30 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  color: var(--plum-700);
-  line-height: 1.04;
-  margin: 0 0 0.45em;
-  font-weight: 800;
-  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0;
   text-wrap: balance;
-}
-h1 {
-  font-size: var(--step-4);
-  font-weight: 900;
-  line-height: 0.98;
-  letter-spacing: -0.025em;
-}
-h2 {
-  font-size: var(--step-3);
-}
-h3 {
-  font-size: var(--step-1);
-  line-height: 1.15;
-  font-weight: 800;
-  letter-spacing: -0.005em;
 }
 p {
   margin: 0 0 1em;
   text-wrap: pretty;
 }
 a {
-  color: var(--orange-deep);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
+  color: inherit;
 }
-a:hover {
-  color: var(--ink);
+strong {
+  font-weight: 700;
 }
 :focus-visible {
   outline: 3px solid var(--teal-deep);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 2px;
 }
-/* On dark surfaces the teal ring is too faint (2.7:1), so use peach (8.4:1). */
+/* On the ink surfaces the teal ring is too faint, so use peach (8.4:1). */
 .action-bar :focus-visible,
 .demo-note :focus-visible,
-.impact :focus-visible,
-.quote :focus-visible,
-.on-dark :focus-visible {
+.on-ink :focus-visible {
   outline-color: var(--peach);
-}
-ul,
-ol {
-  padding-left: 1.2em;
-}
-strong {
-  font-weight: 700;
 }
 
 .skip {
@@ -180,14 +152,13 @@ strong {
   top: -60px;
   z-index: 100;
   background: var(--ink);
-  color: #fff;
+  color: var(--paper);
   padding: 10px 16px;
-  border-radius: 8px;
+  border-radius: var(--radius);
   font-weight: 700;
 }
 .skip:focus {
   top: 12px;
-  color: #fff;
 }
 .sr-only {
   position: absolute !important;
@@ -201,336 +172,230 @@ strong {
   border: 0;
 }
 
-/* Layout helpers */
-.wrap {
-  width: min(100% - 2 * var(--gutter), var(--max));
-  margin-inline: auto;
-}
-.wrap-narrow {
-  width: min(100% - 2 * var(--gutter), 780px);
-  margin-inline: auto;
-}
-.section {
-  padding-block: clamp(56px, 8vw, 112px);
-}
-.section-tight {
-  padding-block: clamp(40px, 5vw, 72px);
-}
-/* Small label above a heading: plum caps after a short orange stitch,
-   the same two colors as the WeeCycle wordmark. */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55em;
+/* ---------- type roles ---------- */
+.t-statement {
   font-family: var(--font-display);
+  font-size: var(--statement);
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+}
+.t-title {
+  font-family: var(--font-display);
+  font-size: var(--title);
   font-weight: 800;
-  font-size: var(--step--1);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.t-voice {
+  font-family: var(--font-display);
+  font-size: var(--voice);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.t-figure {
+  font-family: var(--font-display);
+  font-size: var(--figure);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.t-label,
+.label {
+  font-family: var(--font-body);
+  font-size: var(--label);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+}
+.muted {
   color: var(--plum);
-  margin-bottom: 0.7rem;
-}
-.eyebrow::before {
-  content: '';
-  width: 26px;
-  border-top: 3px dashed var(--orange);
-}
-.lede {
-  font-size: var(--step-1);
-  line-height: 1.5;
-  color: var(--plum-700);
-  max-width: 60ch;
-}
-.measure {
-  max-width: 66ch;
-}
-.grid-2 {
-  display: grid;
-  gap: clamp(24px, 4vw, 56px);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-  align-items: center;
 }
 
-/* Buttons: flat fills with a hard plum "sole" that presses in. */
+/* ---------- layout ---------- */
+.wrap {
+  width: min(100% - 2 * var(--margin), var(--max));
+  margin-inline: auto;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+.section {
+  padding-block: calc(var(--space) / 2);
+}
+.section + .section {
+  padding-top: calc(var(--space) / 2);
+}
+.measure {
+  max-width: 62ch;
+}
+
+/* ---------- actions ---------- */
+/* Flat fill, 6px radius, 56px tall, Catamaran 800, the logo's arrowhead. */
 .btn {
-  --btn-bg: var(--orange);
-  --btn-fg: var(--ink);
+  --btn-bg: var(--ink);
+  --btn-fg: var(--paper);
+  --btn-hover: var(--plum);
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.55em;
-  min-height: 48px;
-  padding: 0.65em 1.3em;
-  border-radius: 999px;
+  gap: 0.7em;
+  min-height: 56px;
+  padding: 0.6em 1.4em;
+  border: 0;
+  border-radius: var(--radius);
   background: var(--btn-bg);
   color: var(--btn-fg);
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.08rem;
+  font-size: 1.125rem;
   line-height: 1.1;
   text-decoration: none;
-  border: 2px solid var(--ink);
-  box-shadow: 0 3px 0 var(--ink);
-  transition:
-    transform 0.15s var(--ease),
-    box-shadow 0.15s var(--ease),
-    background-color 0.2s;
   cursor: pointer;
+  transition: background-color 0.2s var(--ease);
 }
-.btn:hover {
+.btn:hover,
+.btn:focus-visible {
+  background: var(--btn-hover);
   color: var(--btn-fg);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 0 var(--ink);
 }
-.btn:active {
-  transform: translateY(3px);
-  box-shadow: 0 0 0 var(--ink);
+.btn-give {
+  --btn-bg: var(--orange);
+  --btn-fg: var(--ink);
+  --btn-hover: var(--orange-hover);
 }
-.btn .arrow {
-  transition: transform 0.2s var(--ease);
-}
-.btn:hover .arrow {
-  transform: translateX(3px);
-}
-.btn-plum {
-  --btn-bg: var(--plum-700);
-  --btn-fg: #fff;
-}
-.btn-teal {
+.btn-help {
   --btn-bg: var(--teal);
   --btn-fg: var(--ink);
+  --btn-hover: var(--teal-hover);
 }
-.btn-ghost {
-  --btn-bg: transparent;
-  --btn-fg: var(--plum-700);
-  border-color: var(--plum-700);
-  box-shadow: none;
+/* Arrowhead glyph (from the logo's arrow). Moves right on hover/focus. */
+.arw {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  flex: none;
+  transition: transform 0.25s var(--ease);
 }
-.btn-ghost:hover {
-  box-shadow: none;
-  background: var(--plum-100);
+a:hover .arw,
+a:focus-visible .arw,
+button:hover .arw {
+  transform: translateX(4px);
 }
-.btn-light {
-  --btn-bg: var(--cream);
-  --btn-fg: var(--ink);
-}
-.btn-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.ext::after {
-  content: '↗';
-  font-size: 0.85em;
-  margin-left: 0.15em;
-}
-
-/* Stitched panel: a flat fill with a dashed seam inset from the edge, like the
-   edge of a baby blanket. Used instead of shadowed cards. */
-.card,
-.stitched {
-  position: relative;
-  background: var(--paper);
-  border-radius: var(--radius);
-  padding: clamp(22px, 3vw, 34px);
-}
-.card::before,
-.stitched::before {
-  content: '';
-  position: absolute;
-  inset: 7px;
-  border: var(--seam) var(--plum-200);
-  border-radius: calc(var(--radius) - 6px);
-  pointer-events: none;
-}
-.on-peach {
-  background: var(--peach-100);
-}
-.on-peach::before {
-  border-color: var(--peach);
-}
-.on-teal {
-  background: var(--teal-100);
-}
-.on-teal::before {
-  border-color: #9fdbe1;
-}
-.on-plum {
-  background: var(--plum-100);
-}
-
-/* Ruled list rows (seam between rows) for lists that would otherwise become
-   a grid of identical cards. */
-.rows {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.rows > li {
-  padding-block: clamp(18px, 2.5vw, 26px);
-  border-top: var(--seam) var(--plum-200);
-}
-.rows > li:last-child {
-  border-bottom: var(--seam) var(--plum-200);
-}
-
-.pill {
+/* Text link: 2px underline that grows left to right. */
+.link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 0.15em 0.7em;
-  border-radius: 6px;
-  font-size: var(--step--1);
+  gap: 0.45em;
   font-weight: 700;
-  background: var(--plum-100);
-  color: var(--plum-700);
-  line-height: 1.5;
-}
-.pill-orange {
-  background: var(--peach-100);
-  color: var(--orange-deep);
-}
-.pill-teal {
-  background: var(--teal-100);
-  color: var(--teal-deep);
-}
-
-/* Gear tag: the paper tag tied to a donated stroller or crib. A notched top,
-   a punched hole and a string. Used for gift amounts and most-needed gear. */
-.tag {
-  --tag-bg: var(--paper);
-  --tag-edge: var(--plum-200);
-  position: relative;
-  background: var(--tag-bg);
-  border: 2px solid var(--tag-edge);
-  border-radius: 6px 6px 12px 12px;
-  padding: 44px 18px 18px;
-  clip-path: polygon(22% 0, 78% 0, 100% 16%, 100% 100%, 0 100%, 0 16%);
-  transform-origin: 50% 0;
-}
-.tag::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 14px;
-  width: 14px;
-  height: 14px;
-  margin-left: -7px;
-  border-radius: 50%;
-  background: var(--cream);
-  border: 2px solid var(--tag-edge);
-}
-.tag-wrap {
-  position: relative;
-  padding-top: 26px;
-}
-/* the string */
-.tag-wrap::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 2px;
-  height: 42px;
-  background: var(--plum);
-  transform: rotate(-8deg);
-  transform-origin: top;
-  z-index: 1;
+  color: var(--ink);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
+  padding-bottom: 2px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .tag-wrap:hover .tag,
-  .tag-wrap:focus-within .tag {
-    animation: swing 0.9s var(--ease);
+  .link {
+    background-size: 35% 2px;
+    transition: background-size 0.3s var(--ease);
   }
-  @keyframes swing {
-    20% {
-      transform: rotate(5deg);
-    }
-    45% {
-      transform: rotate(-3.5deg);
-    }
-    70% {
-      transform: rotate(1.5deg);
-    }
+  .link:hover,
+  .link:focus-visible {
+    background-size: 100% 2px;
   }
 }
-
-/* Photo frame with a stitched inner seam */
-.blanket {
-  position: relative;
-  border-radius: var(--radius);
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--peach-100);
+.link-help {
+  background-image: linear-gradient(var(--teal-deep), var(--teal-deep));
 }
-.blanket img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.prose a,
+p a {
+  color: var(--ink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
 }
-.blanket::after {
-  content: '';
-  position: absolute;
-  inset: 9px;
-  border: 2px dashed rgba(255, 255, 255, 0.8);
-  border-radius: calc(var(--radius) - 7px);
-  pointer-events: none;
-  z-index: 1;
+.prose a:hover,
+p a:hover {
+  color: var(--orange-deep);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
 }
 
-/* Interior page hero */
-.page-hero {
-  position: relative;
-  padding-block: clamp(36px, 6vw, 88px) clamp(32px, 5vw, 64px);
+/* ---------- rows on hairlines ---------- */
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hairline);
 }
-.page-hero h1 {
-  max-width: 15ch;
+.rows > li {
+  padding-block: clamp(18px, 2.4vw, 28px);
+  border-bottom: 1px solid var(--hairline);
 }
-.page-hero .lede {
-  margin-top: 0.5rem;
+.hair-top {
+  border-top: 1px solid var(--hairline);
 }
 
-/* Lists: a short orange stitch as the marker (no checkmarks). */
+/* Plain list with a short solid rule as the marker (no checkmarks). */
 .ticks {
   list-style: none;
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 0.6rem;
+  gap: 0.55rem;
 }
 .ticks li {
   position: relative;
-  padding-left: 1.6rem;
+  padding-left: 1.4rem;
 }
 .ticks li::before {
   content: '';
   position: absolute;
   left: 0;
   top: 0.8em;
-  width: 1rem;
-  border-top: 3px dashed var(--orange);
-}
-.ticks-x li::before {
-  border-top-color: var(--plum);
-  border-top-style: solid;
-  width: 0.8rem;
+  width: 0.75rem;
+  border-top: 2px solid var(--ink);
 }
 
-/* FAQ / disclosure */
+/* Photo with a museum-label caption. Never masked, framed or tilted. */
+.plate {
+  margin: 0;
+}
+.plate img {
+  width: 100%;
+  height: auto;
+  background: rgba(43, 30, 54, 0.06);
+}
+.plate figcaption {
+  margin-top: 10px;
+  font-size: var(--label);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--plum);
+  max-width: 60ch;
+}
+
+/* FAQ / disclosure on hairlines */
 details.faq {
-  border-bottom: var(--seam) var(--line);
-  padding-block: 0.3rem;
+  border-bottom: 1px solid var(--hairline);
+}
+details.faq:first-of-type {
+  border-top: 1px solid var(--hairline);
 }
 details.faq summary {
   cursor: pointer;
   list-style: none;
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: var(--step-1);
-  color: var(--plum-700);
-  padding: 0.75rem 2.5rem 0.75rem 0;
-  position: relative;
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
   line-height: 1.25;
+  padding: 1rem 2.5rem 1rem 0;
+  position: relative;
 }
 details.faq summary::-webkit-details-marker {
   display: none;
@@ -538,19 +403,17 @@ details.faq summary::-webkit-details-marker {
 details.faq summary::after {
   content: '+';
   position: absolute;
-  right: 6px;
+  right: 4px;
   top: 50%;
   transform: translateY(-52%);
   font-size: 1.8rem;
-  font-weight: 700;
-  color: var(--orange-deep);
-  transition: transform 0.25s var(--ease);
+  font-weight: 300;
 }
 details.faq[open] summary::after {
-  transform: translateY(-52%) rotate(45deg);
+  content: '\2212';
 }
 details.faq > div {
-  padding: 0 0 1rem;
+  padding: 0 0 1.25rem;
   max-width: 68ch;
 }
 

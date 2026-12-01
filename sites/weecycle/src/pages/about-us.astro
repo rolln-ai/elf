@@ -2,17 +2,15 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import Icon from '../components/Icon.astro';
-import ProcessRoute from '../components/ProcessRoute.astro';
+import Arrow from '../components/Arrow.astro';
 import { impact, team, fmt } from '../lib/data';
 import { getTeamPhoto } from '../lib/images';
-import type { IconName } from '../lib/icons';
 
-const metrics: { key: 'diapers' | 'children' | 'gearPounds' | 'carSeats'; label: string; icon: IconName; note?: string }[] = [
-  { key: 'diapers', label: 'Diapers Distributed', icon: 'diaper' },
-  { key: 'children', label: 'Children Served*', icon: 'heart', note: impact.childrenNote },
-  { key: 'gearPounds', label: 'Gear Distributed (lbs)', icon: 'box' },
-  { key: 'carSeats', label: 'Car Seats Recycled', icon: 'carseat' },
+const metrics: { key: 'diapers' | 'children' | 'gearPounds' | 'carSeats'; label: string }[] = [
+  { key: 'diapers', label: 'Diapers Distributed' },
+  { key: 'children', label: 'Children Served*' },
+  { key: 'gearPounds', label: 'Gear Distributed (lbs)' },
+  { key: 'carSeats', label: 'Car Seats Recycled' },
 ];
 const years = [...impact.years].sort((a, b) => Number(b.year) - Number(a.year));
 ---
@@ -24,70 +22,64 @@ const years = [...impact.years].sort((a, b) => Number(b.year) - Number(a.year));
   current="about"
 >
   <PageHero
-    title="Our mission"
+    title="About Us"
     lede="WeeCycle’s mission is to recycle essential baby gear and match it to Colorado families in need."
     photo="team-at-van"
     photoAlt="WeeCycle staff and volunteers standing in front of the WeeCycle van"
-    tone="plum"
-  />
+    caption="WeeCycle staff and volunteers with the WeeCycle van."
+  >
+    <div class="actions">
+      <a class="btn btn-give" href="/donate/">Donate <Arrow /></a>
+      <a class="link" href="/get-involved/">Get Involved <Arrow /></a>
+    </div>
+  </PageHero>
 
-  <section class="section" id="mission" aria-label="Mission">
-    <div class="wrap grid-2 mission">
-      <p class="big">WeeCycle’s mission is twofold, to support families with infants and toddlers struggling to provide for their children, and to contribute to a healthier, more sustainable planet for future generations.</p>
-      <div>
+  <section class="section" id="mission" aria-labelledby="mission-title">
+    <div class="wrap grid">
+      <h2 id="mission-title" class="t-title head">Our Mission</h2>
+      <div class="body">
+        <p class="t-voice">WeeCycle’s mission is twofold, to support families with infants and toddlers struggling to provide for their children, and to contribute to a healthier, more sustainable planet for future generations.</p>
         <p>WeeCycle walks alongside families, caregivers, and caseworkers to restore dignity for those struggling to provide for their families by connecting them to essential supplies such as formula, a safe place for their baby to sleep, a stroller so they can access public transportation and so much more.</p>
         <p>WeeCycle is a Colorado-based nonprofit working hard to improve the lives of local families in need. We collect, “weecycle” and match essential baby gear to families through partner organizations focused on alleviating poverty, homelessness, domestic violence, teen pregnancy, under-employment and other challenges. By “weecycling” baby gear to meet children’s basic needs, we help keep them healthy and safe and contribute to a cleaner environment for their future.</p>
+        <p id="process"><a class="link" href="/#journey">Our Process <Arrow /></a></p>
       </div>
-    </div>
-  </section>
-
-  <section class="section-tight process" id="process" aria-labelledby="process-title">
-    <div class="wrap">
-      <h2 id="process-title">Our Process</h2>
-      <ProcessRoute detailed />
     </div>
   </section>
 
   <section class="section" id="impact" aria-labelledby="impact-title">
     <div class="wrap">
-      <h2 id="impact-title">Our Impact</h2>
-      <div class="metrics">
-        {
-          metrics.map((m, mi) => {
-            const max = Math.max(...years.map((y) => y[m.key]));
-            return (
-              <figure class="metric card">
-                <figcaption>
-                  <Icon name={m.icon} size={36} />
-                  <span>{m.label}</span>
-                </figcaption>
-                <dl>
-                  {years.map((y) => (
-                    <div class="row">
-                      <dt>{y.year}</dt>
-                      <dd>
-                        <span class="bar" style={`--w:${((y[m.key] / max) * 100).toFixed(1)}%`} aria-hidden="true" />
-                        <span class="val">{fmt(y[m.key])}</span>
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-                {m.note && <p class="note">{m.note}</p>}
-              </figure>
-            );
-          })
-        }
+      <h2 id="impact-title" class="t-title">Our Impact</h2>
+      <div class="table-wrap">
+        <table class="years">
+          <caption class="sr-only">WeeCycle impact by year</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="t-label">Year</th>
+              {metrics.map((m) => <th scope="col" class="t-label">{m.label}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              years.map((y) => (
+                <tr>
+                  <th scope="row" class="yr">{y.year}</th>
+                  {metrics.map((m) => <td>{fmt(y[m.key])}</td>)}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
       </div>
-      <h3 class="reports-title">Annual Reports</h3>
+      {impact.childrenNote && <p class="t-label muted note">{impact.childrenNote}</p>}
+      <h3 class="sub">Annual Reports</h3>
       <ul class="reports">
         {
           years
             .filter((y) => y.reportUrl)
             .map((y) => (
               <li>
-                <a href={y.reportUrl} rel="noopener">
-                  <span class="r-year">{y.year}</span> Annual Report <span class="sr-only">(PDF)</span>
-                  <span class="r-pdf" aria-hidden="true">PDF</span>
+                <a class="link" href={y.reportUrl} rel="noopener">
+                  {y.year} Annual Report <span class="t-label">PDF</span>
                 </a>
               </li>
             ))
@@ -96,27 +88,28 @@ const years = [...impact.years].sort((a, b) => Number(b.year) - Number(a.year));
     </div>
   </section>
 
-  <section class="section-tight history" id="history" aria-labelledby="history-title">
-    <div class="wrap-narrow">
-      <h2 id="history-title">Our History</h2>
-      <div class="timeline">
-        <p><span class="tl-year">2007</span>In 2007, Sunny Heydorn and Jayme Ricthie were attorneys at a law firm in Denver who left the corporate world and began the career of a lifetime: motherhood. It was during a time of economic recession and, while they were able to support their families, they became concerned about other new moms and babies who had no income to buy essentials like diapers, car seats, and cribs. After researching local poverty statistics and needs, they decided to start a nonprofit called WeeCycle that would provide gently used baby gear to families in need. They used $100 from selling a futon on Craig’s List to build a website and purchase business cards, and they reached out to their neighbors, local schools and companies to gather inventory.</p>
-        <p><span class="tl-year">Growing</span>WeeCycle grew rapidly as they set up partnerships with other local nonprofits and began filling orders for families in need. They realized that they weren’t just helping families but also building community and connecting people, as gear donors would drive miles out of their way to donate and attach loving notes describing how to use a particular piece of equipment. The nonprofit became a catalyst for community change and human empowerment, provided ease and safety for families with infants and toddlers and gave hope for the future.</p>
-        <p><span class="tl-year">Today</span>Now, more than 15 years later, WeeCycle has connected with thousands of families across the state of Colorado, has built partnerships with hundreds of nonprofit organizations doing amazing work in our communities and has become an integral part in the village it takes to raise a child.</p>
+  <section class="section" id="history" aria-labelledby="history-title">
+    <div class="wrap grid">
+      <h2 id="history-title" class="t-title head">Our History</h2>
+      <div class="body history">
+        <p class="t-figure since" aria-hidden="true">2007</p>
+          <p>In 2007, Sunny Heydorn and Jayme Ricthie were attorneys at a law firm in Denver who left the corporate world and began the career of a lifetime: motherhood. It was during a time of economic recession and, while they were able to support their families, they became concerned about other new moms and babies who had no income to buy essentials like diapers, car seats, and cribs. After researching local poverty statistics and needs, they decided to start a nonprofit called WeeCycle that would provide gently used baby gear to families in need. They used $100 from selling a futon on Craig’s List to build a website and purchase business cards, and they reached out to their neighbors, local schools and companies to gather inventory.</p>
+          <p>WeeCycle grew rapidly as they set up partnerships with other local nonprofits and began filling orders for families in need. They realized that they weren’t just helping families but also building community and connecting people, as gear donors would drive miles out of their way to donate and attach loving notes describing how to use a particular piece of equipment. The nonprofit became a catalyst for community change and human empowerment, provided ease and safety for families with infants and toddlers and gave hope for the future.</p>
+          <p>Now, more than 15 years later, WeeCycle has connected with thousands of families across the state of Colorado, has built partnerships with hundreds of nonprofit organizations doing amazing work in our communities and has become an integral part in the village it takes to raise a child.</p>
       </div>
     </div>
   </section>
 
   <section class="section" id="team" aria-labelledby="team-title">
     <div class="wrap">
-      <h2 id="team-title">Our Team</h2>
+      <h2 id="team-title" class="t-title">Our Team</h2>
       <ul class="team">
         {
-          team.staff.map((s, i) => {
+          team.staff.map((s) => {
             const img = getTeamPhoto(s.photo);
             return (
               <li>
-                <div class="t-photo">{img ? <Image src={img} alt="" width={240} height={240} /> : <Icon name="heart" size={60} />}</div>
+                {img && <Image src={img} alt="" width={300} height={300} class="t-photo" loading="lazy" />}
                 <h3>{s.name}</h3>
                 <p>{s.role}</p>
               </li>
@@ -124,7 +117,7 @@ const years = [...impact.years].sort((a, b) => Number(b.year) - Number(a.year));
           })
         }
       </ul>
-      <h3 class="board-title">Board of Directors</h3>
+      <h3 class="sub">Board of Directors</h3>
       <ul class="board">
         {team.board.map((b) => <li>{b}</li>)}
       </ul>
@@ -134,208 +127,125 @@ const years = [...impact.years].sort((a, b) => Number(b.year) - Number(a.year));
 </Base>
 
 <style>
-  .big {
-    font-family: var(--font-display);
-    font-size: var(--step-2);
-    line-height: 1.3;
-    color: var(--plum-700);
+  .head {
+    grid-column: 1 / span 4;
+    align-self: start;
   }
-  .mission {
-    align-items: start;
+  .body {
+    grid-column: 5 / span 8;
   }
-  .process {
-    background: var(--paper);
+  @media (max-width: 900px) {
+    .head,
+    .body {
+      grid-column: 1 / -1;
+    }
+    .head {
+      margin-bottom: 24px;
+    }
   }
-  .metrics {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-    gap: 16px;
-    margin-top: 1.5rem;
+  .sub {
+    font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 48px 0 14px;
   }
-  .metric {
-    margin: 0;
+  .table-wrap {
+    overflow-x: auto;
+    margin-top: clamp(28px, 4vw, 48px);
   }
-  .metric figcaption {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--font-display);
-    font-weight: 640;
-    font-size: var(--step-1);
-    color: var(--plum-700);
-    margin-bottom: 14px;
-  }
-  dl {
-    margin: 0;
-    display: grid;
-    gap: 8px;
-  }
-  .row {
-    display: grid;
-    grid-template-columns: 48px 1fr;
-    align-items: center;
-    gap: 10px;
-  }
-  dt {
-    font-weight: 700;
-    color: var(--plum);
-  }
-  dd {
-    margin: 0;
-    position: relative;
-    height: 36px;
-    display: flex;
-    align-items: center;
-  }
-  .bar {
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: var(--w);
-    border-radius: 4px;
-    background: var(--peach-100);
-    border-right: 4px solid var(--orange);
-  }
-  .row:first-child .bar {
-    background: var(--peach);
-  }
-  .val {
-    position: relative;
-    padding-left: 10px;
-    font-weight: 700;
+  .years {
+    width: 100%;
+    border-collapse: collapse;
     font-variant-numeric: tabular-nums;
   }
-  .note {
-    margin: 10px 0 0;
-    font-size: var(--step--1);
-    color: var(--plum);
+  .years th,
+  .years td {
+    text-align: right;
+    padding: 14px 0 14px 20px;
+    border-bottom: 1px solid var(--hairline);
+    white-space: nowrap;
   }
-  .reports-title {
-    margin-top: 2rem;
+  .years thead th {
+    color: var(--plum);
+    vertical-align: bottom;
+    white-space: normal;
+  }
+  .years th:first-child,
+  .years td:first-child {
+    text-align: left;
+    padding-left: 0;
+  }
+  .years td,
+  .yr {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.25rem, 2.6vw, 2.6rem);
+    letter-spacing: -0.03em;
+  }
+  .years tbody tr:first-child td,
+  .years tbody tr:first-child .yr {
+    font-weight: 900;
+  }
+  .note {
+    margin-top: 12px;
   }
   .reports {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
     list-style: none;
     padding: 0;
     margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 32px;
   }
-  .reports a {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 16px;
-    border-radius: 8px;
-    background: var(--paper);
-    border: 2px dashed var(--plum-200);
-    text-decoration: none;
-    color: var(--plum-700);
-    font-weight: 700;
+  .reports .t-label {
+    color: var(--plum);
   }
-  .reports a:hover {
-    border-color: var(--orange);
-    border-style: solid;
+  .since {
+    margin: 0 0 20px;
   }
-  .r-year {
-    font-family: var(--font-display);
-    font-size: 1.3rem;
-    color: var(--orange-deep);
-  }
-  .r-pdf {
-    font-size: 0.75rem;
-    background: var(--plum-100);
-    border-radius: 6px;
-    padding: 2px 6px;
-  }
-  .history {
-    background: var(--plum-100);
-  }
-  .timeline {
-    border-left: 4px dashed var(--plum-200);
-    padding-left: 24px;
-    margin-top: 1.5rem;
-  }
-  .timeline p {
-    position: relative;
-    margin-bottom: 1.5rem;
-  }
-  .timeline p::before {
-    content: '';
-    position: absolute;
-    left: -35px;
-    top: 4px;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: var(--orange);
-    border: 4px solid var(--plum-100);
-  }
-  .tl-year {
-    display: block;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--step-1);
-    color: var(--plum-700);
+  .history p:not(.since) {
+    max-width: 66ch;
   }
   .team {
     list-style: none;
     padding: 0;
-    margin: 1.5rem 0 0;
+    margin: clamp(28px, 4vw, 48px) 0 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
-    gap: 22px 16px;
-    text-align: center;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+    gap: 32px var(--gap);
   }
-  .t-photo {
-    width: 150px;
-    height: 150px;
-    margin: 0 auto 12px;
-    border-radius: 50%;
-    overflow: hidden;
-    background: var(--peach-100);
-    display: grid;
-    place-items: center;
-    border: 3px dashed var(--peach);
-    padding: 5px;
-    background-clip: content-box;
-  }
-  .t-photo :global(img) {
-    border-radius: 50%;
-  }
-  .t-photo :global(img) {
+  .team :global(.t-photo) {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    aspect-ratio: 1;
+    margin-bottom: 10px;
   }
   .team h3 {
     font-size: 1.15rem;
+    font-weight: 800;
     margin-bottom: 2px;
   }
   .team p {
-    font-size: var(--step--1);
+    font-size: 0.95rem;
     color: var(--plum);
     margin: 0;
   }
-  .board-title {
-    margin-top: 2.5rem;
-  }
   .board {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
     list-style: none;
     padding: 0;
+    margin: 0;
+    columns: 3 200px;
+    column-gap: var(--gap);
+    border-top: 1px solid var(--hairline);
   }
   .board li {
-    background: var(--plum-100);
-    border-radius: 6px;
-    padding: 6px 14px;
+    padding-block: 10px;
+    border-bottom: 1px solid var(--hairline);
+    break-inside: avoid;
     font-weight: 700;
-    color: var(--plum-700);
   }
   .supporters {
-    margin-top: 2rem;
+    margin-top: 40px;
+    max-width: 66ch;
   }
 </style>

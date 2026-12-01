@@ -2,7 +2,7 @@
 
 This rebuild was made as a gift for WeeCycle on Giving Tuesday, Dec 1, 2026. The copy, photos and numbers come from weecycle.org, WeeCycle's own Qgiv donation forms, and its 2026 year-end campaign. The exceptions are short interface labels written for this site: "What you need to know", "Who to contact", "Impact by year and annual reports", "More ways to get involved", the filter labels in the partner directory, the preview banner, and the 404 page. The demo is noindexed so it never competes with your current site in search.
 
-> Status: the design and security red-team reviews are done and their findings are fixed or explicitly deferred. See [docs/design-review.md](docs/design-review.md) and [docs/security-review.md](docs/security-review.md).
+> Status: the design and security red-team reviews are done and their findings are fixed or explicitly deferred ([docs/design-review.md](docs/design-review.md), [docs/security-review.md](docs/security-review.md)). On Nov 30, 2026 the site was then rebuilt to a new art direction ([docs/art-direction.md](docs/art-direction.md), build notes in [docs/art-direction-build-notes.md](docs/art-direction-build-notes.md)). That rebuild is waiting on a fresh design review.
 
 ## What you received
 
@@ -31,12 +31,13 @@ Volunteer sign-ups stay on Bloomerang Volunteer, and event reservations stay on 
 
 ## Brand rationale
 
-The full rationale is in [docs/brief.md](docs/brief.md#design-rationale). In short, every visual choice traces back to something WeeCycle already has:
+The site follows the art direction in [docs/art-direction.md](docs/art-direction.md); [docs/brief.md](docs/brief.md#design-rationale-current-the-art-direction-in-art-directionmd) summarizes how it was built. In short:
 
-- **Type.** Headings use Catamaran, the typeface weecycle.org already uses, set heavy like the wordmark. Body text uses Atkinson Hyperlegible Next, which is built for legibility on phones and keeps similar characters (I, l, 1, O, 0) distinct in addresses and phone numbers.
-- **Color.** Plum `#73627E` and orange `#EE7A10` come from the logo, peach `#F8AE6E` is the baby's face in the logo, and teal `#41BCC8` is the 2026 holiday campaign heart. The site uses flat fills on warm cream, with no gradients.
-- **Layout.** The two paths come first, using WeeCycle's own labels. Photos sit inside the logo's heart. Panels and lists use a stitched seam, like a baby blanket, instead of floating cards. Gift amounts and most-needed items hang on paper gear tags like the ones tied to donated strollers.
-- **Motion.** Gear tags ride the logo's heart line toward the arrowhead, the process seam stitches itself in as you scroll, and tags swing on hover. All of it stops for visitors who turn on reduced motion.
+- **Type.** Catamaran, the typeface weecycle.org already uses, across its whole weight range: statements at 900, ledes and quotes at 300. Body text is Atkinson Hyperlegible Next, which keeps addresses, times and phone numbers easy to read on a phone.
+- **Color.** WeeCycle's photos on warm paper, in ink. Orange only ever means "give money" and teal only ever means "get help", so a visitor learns the two in one screen. Peach appears only on the impact numbers.
+- **Layout.** One idea per screen: a big statement, one uncropped photo with a caption, and everything else in plain rows on thin rules (the events timetable, the partner index, the Our Village ledger).
+- **The journey.** On the home page, WeeCycle's own process sentences follow donated gear from the warehouse to a family, labeled with real facts from the site (the warehouse address and hours, "Over 160 partner organizations statewide", "No documentation is required."). It ends with Taysia's words and the two ways to give.
+- **Motion.** Left to right like the logo's arrow, and only as the visitor scrolls or hovers. Nothing loops on its own, and visitors who turn on reduced motion see a still, stacked page.
 
 ## Run it locally
 
@@ -218,11 +219,15 @@ Also:
 
 - Fundraising event pages, the Clothing for All calendar and the supporters logo wall were not rebuilt. Their old URLs redirect to the matching sections here (see the URL map). The 2026 sponsorship packets for WeeCycle's Whimsy, Together We(e) Rock and Birdies for Babies are linked from Get Involved.
 - The home page shows WeeCycle's 2024 Year in Review numbers, matching weecycle.org's home. About Us also has 2025. If 2025 is final, update Impact numbers so the home page shows 2025.
+- The 2024 pounds-of-gear figure differs between weecycle.org's home (945,577, "pounds of gear diverted from landfills") and its About page (945,576, "Gear Distributed (lbs)"). Both are shown here exactly as WeeCycle publishes them. Please confirm which is right.
+- The home page journey shows WeeCycle's process in the order an item travels (Collect, Partner, Distribute). WeeCycle's own pages list Partner, Collect, Distribute. Please confirm the order.
+- The only photo of donated gear before cleaning (`gear-drive-strollers.jpg`) is 600×600, so the journey shows it at that size rather than enlarging it. A larger photo of a gear drop-off would make that first chapter stronger.
 - The site is English only, as is weecycle.org without its machine-translation widget. Spanish needs a real translation from WeeCycle, not new copy from us.
 
 ## Design and security reviews
 
 - [docs/design-review.md](docs/design-review.md): design critique, AI-slop audit and the fixes made
 - [docs/security-review.md](docs/security-review.md): security review and the fixes made
-- [docs/brief.md](docs/brief.md): stack, design rationale and slop audit
+- [docs/art-direction.md](docs/art-direction.md) and [docs/art-direction-build-notes.md](docs/art-direction-build-notes.md): the current art direction and how the build meets it
+- [docs/brief.md](docs/brief.md): stack and design rationale
 - [docs/before-after.md](docs/before-after.md): what was broken on the old homepage and what changed

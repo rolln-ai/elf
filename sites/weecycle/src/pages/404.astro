@@ -1,18 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
+import Arrow from '../components/Arrow.astro';
 ---
 
 <Base title="Page not found" description="This page could not be found on the WeeCycle site." og="home" noCanonical>
-  <section class="section nf">
-    <div class="wrap-narrow">
-      <Icon name="stroller" size={120} class="nf-icon" />
-      <h1>This page has rolled away</h1>
-      <p class="lede">The page you were looking for isn’t here. These links may help:</p>
-      <div class="btn-row">
-        <a class="btn btn-teal" href="/get-help/">Get Help</a>
-        <a class="btn" href="/get-involved/">Get Involved</a>
-        <a class="btn btn-ghost" href="/">Home</a>
+  <section class="nf">
+    <div class="wrap">
+      <h1 class="t-statement">This page has rolled away</h1>
+      <p class="t-voice lede">The page you were looking for isn’t here. These links may help:</p>
+      <div class="actions">
+        <a class="btn btn-help" href="/get-help/">Get Help <Arrow /></a>
+        <a class="link" href="/get-involved/">Get Involved <Arrow /></a>
+        <a class="link" href="/">Home <Arrow /></a>
       </div>
     </div>
   </section>
@@ -20,29 +19,13 @@ import Icon from '../components/Icon.astro';
 
 <style>
   .nf {
-    text-align: center;
+    padding-top: clamp(56px, 9vw, 140px);
   }
-  .nf .btn-row {
-    justify-content: center;
+  .nf h1 {
+    max-width: 11ch;
   }
-  .nf .lede {
-    margin-inline: auto;
-  }
-  .nf :global(.nf-icon) {
-    margin: 0 auto 16px;
-    color: var(--plum-700);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .nf :global(.nf-icon) {
-      animation: roll 3s var(--ease) infinite alternate;
-    }
-    @keyframes roll {
-      from {
-        transform: translateX(-40px) rotate(-4deg);
-      }
-      to {
-        transform: translateX(40px) rotate(4deg);
-      }
-    }
+  .lede {
+    margin: clamp(20px, 3vw, 40px) 0 32px;
+    max-width: 30ch;
   }
 </style>

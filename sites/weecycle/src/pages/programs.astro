@@ -1,9 +1,7 @@
 ---
-import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import Icon from '../components/Icon.astro';
-import { getPhoto } from '../lib/images';
+import Arrow from '../components/Arrow.astro';
 
 const recycling = [
   'Unusable car seats are recycled in partnership with CDOT and the Colorado State Patrol',
@@ -23,139 +21,90 @@ const recycling = [
   <PageHero
     title="Programs"
     lede="WeeCycle has two main programs: Our Essential Baby Gear Program includes partner orders, Mobile Baby Essentials distributions and the WeeCycle Diaper Bank. Our Environmental Preservation program includes car seat and textile recycling and Clothing for All."
-    photo="distribution-table"
-    photoAlt="WeeCycle volunteers in orange aprons handing out supplies at a distribution table"
-  />
+    photo="van-market"
+    photoAlt="The WeeCycle van and a table stacked with formula, diapers and baby clothes at a Mobile Baby Essentials distribution"
+    caption="The WeeCycle van at a Mobile Baby Essentials distribution."
+  >
+    <div class="actions">
+      <a class="btn btn-help" href="/get-help/">Find Help &amp; Support <Arrow /></a>
+      <a class="link" href="/get-involved/gear-donations/">Donate Gear <Arrow /></a>
+    </div>
+  </PageHero>
 
   <section class="section" aria-labelledby="ebg-title">
-    <div class="wrap">
-      <div class="prog-head">
-        <span class="prog-badge"><Icon name="stroller" size={54} /></span>
-        <div>
-          <h2 id="ebg-title">Essential Baby Gear Program</h2>
-          <p class="lede">Essential Baby Gear is WeeCycle’s original and primary program that provides free essential baby gear such as car seats, strollers, cribs, formula, diapers, safety gates and more to low-income families through a network of partner organizations.</p>
-        </div>
-      </div>
-      <ul class="rows subprogs">
+    <div class="wrap grid">
+      <h2 id="ebg-title" class="t-statement prog-title">Essential Baby Gear Program</h2>
+      <p class="t-voice prog-lede">Essential Baby Gear is WeeCycle’s original and primary program that provides free essential baby gear such as car seats, strollers, cribs, formula, diapers, safety gates and more to low-income families through a network of partner organizations.</p>
+      <ul class="rows prog-rows">
         <li>
-          <h3>Distribution of diapers, wipes and other essentials</h3>
+          <h3 class="sub">Distribution of diapers, wipes and other essentials</h3>
           <p>At our Mobile Baby Essentials distribution events WeeCycle provides accessible services to families across the Denver-metro area and beyond to further WeeCycle’s reach to directly serve families most in need. Through this program, WeeCycle visits targeted, underserved and under-resourced communities and distributes needed items including infant and toddler-specific meals of baby food and formula, diapers, wipes and other needed items specific to the distribution location. We partner with food banks for these events so that families are able to access food for the older members of their family as well.</p>
-          <a href="/get-help/distribution-calendar/">Distribution Calendar</a>
+          <a class="link" href="/get-help/distribution-calendar/">Distribution Calendar <Arrow /></a>
         </li>
         <li>
-          <h3>WeeCycle Diaper Bank</h3>
+          <h3 class="sub">WeeCycle Diaper Bank</h3>
           <p>The WeeCycle Diaper Bank Program was established in 2018 as a result of the significant amount of requests for diapering supplies. The Diaper Bank Program supplies diapers to all of WeeCycle’s programs and also provides bulk diapers to a network of more than 150 partner organizations throughout the state of Colorado.</p>
-          <a href="/get-help/partners/?type=diaper-bank">Diaper Bank Partners</a>
+          <a class="link" href="/get-help/partners/?type=diaper-bank">Diaper Bank Partners <Arrow /></a>
         </li>
         <li>
-          <h3>Find baby gear and additional support through our partners</h3>
+          <h3 class="sub">Find baby gear and additional support through our partners</h3>
           <p>WeeCycle partners with individual families and local businesses to obtain baby gear and essential items. The baby gear is distributed each week through partnerships with local community nonprofits.</p>
-          <a href="/get-help/partners/">Find a partner</a>
+          <a class="link" href="/get-help/partners/">Find a partner <Arrow /></a>
         </li>
       </ul>
     </div>
   </section>
 
-  <section class="section green" id="environmental-preservation" aria-labelledby="env-title">
-    <div class="wrap">
-      <div class="prog-head">
-        <span class="prog-badge"><Icon name="recycle" size={54} /></span>
-        <div>
-          <h2 id="env-title">Environmental Preservation Program</h2>
-          <p class="lede">WeeCycle’s Environmental Preservation program keeps thousands of pounds of consumer goods out of landfills by recycling and reusing them. This program also houses the Car Seat Recycling and Clothing for All programs.</p>
-        </div>
+  <section class="section" id="environmental-preservation" aria-labelledby="env-title">
+    <div class="wrap grid">
+      <h2 id="env-title" class="t-statement prog-title">Environmental Preservation Program</h2>
+      <p class="t-voice prog-lede">WeeCycle’s Environmental Preservation program keeps thousands of pounds of consumer goods out of landfills by recycling and reusing them. This program also houses the Car Seat Recycling and Clothing for All programs.</p>
+      <div class="prog-rows">
+        <h3 class="sub">If an item is unusable, WeeCycle has created outlets for recycling many items including:</h3>
+        <ul class="rows">
+          {recycling.map((r) => <li>{r}</li>)}
+        </ul>
+        <h3 class="sub gap" id="clothing-for-all">Gently used clothing for all</h3>
+        <p>WeeCycle’s Clothing for All Program encourages our supporters, regardless of ability to buy new clothing, to make the intentional choice to reuse gently used clothing whenever possible to live more sustainably and benefit the environment.</p>
+        <details class="faq">
+          <summary>Car seat and textile recycling: what happens to a car seat?</summary>
+          <div>
+            <p>The car seats are brought to a recycling center where they are mixed in with all the other daily drop-offs (mainly cars and scrap metal) and then sent through a large shredder. The pieces are broken down and sent into another shredder reducing the size of the material to about the size of a dollar bill or less. They are transported by conveyor belts into a building of sorters. The sorters are programmed to read the materials coming in and sorts them accordingly. Plastics, metals, and waste. The materials that can be recycled are shipped off and sold to become new products. The remainder that cannot be recycled is refined into almost a powder-like material that is used by the landfills to stop the off-gassing of methane that occurs by laying this material down after each day as required by law.</p>
+          </div>
+        </details>
       </div>
-      <div class="grid-2 env">
-        <div>
-          <h3>If an item is unusable, WeeCycle has created outlets for recycling many items including:</h3>
-          <ul class="ticks">
-            {recycling.map((r) => <li>{r}</li>)}
-          </ul>
-          <h3 class="mt" id="clothing-for-all">Gently used clothing for all</h3>
-          <p>WeeCycle’s Clothing for All Program encourages our supporters, regardless of ability to buy new clothing, to make the intentional choice to reuse gently used clothing whenever possible to live more sustainably and benefit the environment.</p>
-        </div>
-        <div class="env-photo blanket">
-          <Picture src={getPhoto('sorting-clothes')} alt="A volunteer sorting donated baby clothes at the WeeCycle warehouse" formats={['avif', 'webp']} widths={[360, 560]} sizes="(max-width: 900px) 90vw, 480px" />
-        </div>
-      </div>
-
-      <details class="faq carseat">
-        <summary>Car seat and textile recycling: what happens to a car seat?</summary>
-        <div>
-          <p>The car seats are brought to a recycling center where they are mixed in with all the other daily drop-offs (mainly cars and scrap metal) and then sent through a large shredder. The pieces are broken down and sent into another shredder reducing the size of the material to about the size of a dollar bill or less. They are transported by conveyor belts into a building of sorters. The sorters are programmed to read the materials coming in and sorts them accordingly. Plastics, metals, and waste. The materials that can be recycled are shipped off and sold to become new products. The remainder that cannot be recycled is refined into almost a powder-like material that is used by the landfills to stop the off-gassing of methane that occurs by laying this material down after each day as required by law.</p>
-        </div>
-      </details>
     </div>
   </section>
 </Base>
 
 <style>
-  .prog-head {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: clamp(16px, 3vw, 28px);
-    align-items: start;
-    margin-bottom: clamp(24px, 4vw, 40px);
+  .prog-title {
+    grid-column: 1 / span 11;
   }
-  .prog-badge {
-    display: grid;
-    place-items: center;
-    width: 96px;
-    height: 96px;
-    border-radius: 50%;
-    background: var(--paper);
-    color: var(--plum-700);
-    border: 3px dashed var(--orange);
+  .prog-lede {
+    grid-column: 1 / span 8;
+    margin: clamp(24px, 3vw, 40px) 0 clamp(32px, 4vw, 56px);
   }
-  @media (max-width: 560px) {
-    .prog-head {
-      grid-template-columns: 1fr;
+  .prog-rows {
+    grid-column: 5 / span 8;
+  }
+  @media (max-width: 900px) {
+    .prog-title,
+    .prog-lede,
+    .prog-rows {
+      grid-column: 1 / -1;
     }
   }
-  .subprogs > li {
-    display: grid;
-    grid-template-columns: minmax(200px, 0.8fr) 2fr;
-    gap: 8px clamp(20px, 4vw, 48px);
-    align-items: start;
+  .sub {
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 10px;
   }
-  .subprogs > li > a {
-    grid-column: 2;
+  .gap {
+    margin-top: 44px;
   }
-  .subprogs p {
-    margin: 0;
-    grid-column: 2;
-  }
-  @media (max-width: 720px) {
-    .subprogs > li {
-      grid-template-columns: 1fr;
-    }
-    .subprogs p,
-    .subprogs > li > a {
-      grid-column: 1;
-    }
-  }
-  .subprogs a {
-    font-weight: 700;
-  }
-  .green {
-    background: #eef6ee;
-  }
-  .green .prog-badge {
-    background: #dcefdc;
-    border-color: #8cc79a;
-  }
-  .env {
-    align-items: start;
-  }
-  .env-photo {
-    aspect-ratio: 3 / 4;
-    max-width: 440px;
-    justify-self: center;
-  }
-  .mt {
-    margin-top: 1.75rem;
-  }
-  .carseat {
-    margin-top: 2rem;
+  .prog-rows details {
+    margin-top: 32px;
   }
 </style>

@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import Icon from '../components/Icon.astro';
 import { site, phoneHref } from '../lib/data';
 
 const contacts = [
@@ -18,35 +17,30 @@ const contacts = [
   og="contact"
   current="contact"
 >
-  <PageHero title="Contact Us" tone="plum" icon="mail" />
+  <PageHero title="Contact Us">
+    <dl class="reach">
+      <div>
+        <dt class="t-label">Call</dt>
+        <dd><a href={phoneHref(site.phone)}>{site.phone}</a></dd>
+      </div>
+      <div>
+        <dt class="t-label">Email</dt>
+        <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+      </div>
+      <div>
+        <dt class="t-label">Visit the warehouse</dt>
+        <dd class="addr"><a href={site.mapUrl} rel="noopener">{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postalCode}</a></dd>
+      </div>
+    </dl>
+  </PageHero>
 
-  <section class="section-tight">
-    <div class="wrap contact-grid card on-peach">
-      <a class="c-card" href={phoneHref(site.phone)}>
-        <Icon name="phone" size={44} />
-        <h2>Call</h2>
-        <p>{site.phone}</p>
-      </a>
-      <a class="c-card" href={`mailto:${site.email}`}>
-        <Icon name="mail" size={44} />
-        <h2>Email</h2>
-        <p>{site.email}</p>
-      </a>
-      <a class="c-card" href={site.mapUrl} rel="noopener">
-        <Icon name="pin" size={44} />
-        <h2>Visit the warehouse</h2>
-        <p>{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postalCode}</p>
-      </a>
-    </div>
-  </section>
-
-  <section class="section-tight">
-    <div class="wrap">
-      <h2 class="h-sm">Who to contact</h2>
-      <ul class="who">
+  <section class="section" aria-labelledby="who-title">
+    <div class="wrap grid">
+      <h2 id="who-title" class="t-title head">Who to contact</h2>
+      <ul class="rows body">
         {
           contacts.map((c) => (
-            <li>
+            <li class="who">
               <h3>{c.title}</h3>
               <p>{c.body}</p>
               <a href={`mailto:${c.email}`}>{c.email}</a>
@@ -54,7 +48,7 @@ const contacts = [
           ))
         }
       </ul>
-      <p class="social-line">
+      <p class="social-line body">
         Follow WeeCycle on <a href={site.social.instagram} rel="noopener">Instagram</a>, <a href={site.social.facebook} rel="noopener">Facebook</a> and <a href={site.social.linkedin} rel="noopener">LinkedIn</a>. Distribution cancellations are posted there first.
       </p>
     </div>
@@ -62,61 +56,83 @@ const contacts = [
 </Base>
 
 <style>
-  .contact-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-    gap: 16px;
-  }
-  .c-card {
-    text-decoration: none;
-    color: var(--ink);
-    padding: 8px 4px;
-  }
-  .c-card:hover p {
-    text-decoration: underline;
-  }
-  .c-card :global(.icon) {
-    color: var(--plum-700);
-    margin-bottom: 10px;
-  }
-  .c-card h2 {
-    font-size: var(--step-1);
-    margin-bottom: 4px;
-  }
-  .c-card p {
+  .reach {
     margin: 0;
-    font-weight: 700;
-    color: var(--orange-deep);
-    font-size: var(--step-1);
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--ink);
+  }
+  .reach > div {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 10fr);
+    gap: var(--gap);
+    align-items: baseline;
+    padding-block: clamp(14px, 2vw, 24px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .reach dt {
+    color: var(--plum);
+  }
+  .reach dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--title);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
   }
-  .h-sm {
-    font-size: var(--step-2);
+  .reach dd.addr {
+    font-weight: 300;
+    font-size: var(--voice);
+    letter-spacing: -0.01em;
   }
-  .who {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-    gap: 14px;
+  .reach a {
+    color: var(--ink);
+    text-decoration: none;
   }
-  .who li {
-    border-top: 2px dashed var(--plum-200);
-    padding: 16px 0 4px;
+  .reach a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
+  @media (max-width: 640px) {
+    .reach > div {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+  .head {
+    grid-column: 1 / span 4;
+    align-self: start;
+  }
+  .body {
+    grid-column: 5 / span 8;
+  }
+  @media (max-width: 900px) {
+    .head,
+    .body {
+      grid-column: 1 / -1;
+    }
+    .head {
+      margin-bottom: 24px;
+    }
   }
   .who h3 {
-    font-size: 1.15rem;
+    font-size: 1.25rem;
+    font-weight: 800;
     margin-bottom: 4px;
   }
   .who p {
-    font-size: var(--step--1);
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
   .who a {
     font-weight: 700;
+    color: var(--ink);
     overflow-wrap: anywhere;
   }
   .social-line {
-    margin-top: 1.5rem;
+    margin-top: 28px;
   }
 </style>

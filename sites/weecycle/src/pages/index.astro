@@ -20,10 +20,11 @@ const jsonLd = [
     publisher: { '@id': 'https://weecycle.org/#org' },
   },
 ];
-// Every partner in the CMS, once, sorted by name, split into two rows.
-const partners = (await getCollection('partners')).map((p) => p.data.name).sort((a, b) => a.localeCompare(b));
-const half = Math.ceil(partners.length / 2);
-const wallRows = [partners.slice(0, half), partners.slice(half)];
+// Every partner in the CMS, once, sorted by name; each links to its entry
+// in the partners directory.
+const partners = (await getCollection('partners'))
+  .map((p) => ({ id: p.id, name: p.data.name }))
+  .sort((a, b) => a.name.localeCompare(b.name));
 ---
 
 <Base
@@ -149,20 +150,19 @@ const wallRows = [partners.slice(0, half), partners.slice(half)];
         {impact.homeNote && <p>{impact.homeNote}</p>}
         <p><a href="/about-us/#impact">Impact by year and annual reports</a></p>
       </div>
-      <p class="wall-label">Our partners</p>
+      <h3 class="wall-label t-h3" id="partners-title">Our partners</h3>
     </div>
-    <div class="wall" role="group" aria-label="Partner organizations">
-      {
-        wallRows.map((names, r) => (
-          <div class="wall-frame" data-wall-frame={`Partner organizations, row ${r + 1}`}>
-            <ul class:list={['wall-row', `wall-row-${r + 1}`]}>
-              {names.map((n) => (
-                <li>{n}</li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
+    <div class="wrap partner-index" data-partner-index>
+      <ul class="pi-list" aria-labelledby="partners-title">
+        {
+          partners.map((p) => (
+            <li>
+              <a href={`/get-help/partners/#${p.id}`}>{p.name}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <button type="button" class="pi-more" data-pi-more aria-expanded="false">Show all {partners.length} partners</button>
     </div>
     <div class="wrap">
       <p class="wall-more"><a href="/get-help/partners/">Find baby gear through our partners <Arrow /></a></p>
@@ -192,14 +192,16 @@ const wallRows = [partners.slice(0, half), partners.slice(half)];
     align-items: stretch;
   }
   .hero-text {
-    /* 28 / 40 / 40 at 900px tall, tighter on short windows so the doors
-       and the strip stay on the first screen (A1); never above 48 (A2). */
-    --hero-gap: clamp(20px, 9svh - 41px, 40px);
-    --lede-gap: clamp(18px, 5svh - 17px, 28px);
+    /* Room under the header and between the blocks: 72 / 36 / 48 / 48 at
+       900px tall. At 800px and shorter the spacing tightens so the doors and
+       the strip still close the first screen (A1); never above 48 (A2). */
+    --hero-top: clamp(56px, 16svh - 72px, 72px);
+    --hero-gap: clamp(20px, 17svh - 105px, 48px);
+    --lede-gap: clamp(18px, 13svh - 81px, 36px);
     grid-column: 1 / span 7;
     display: flex;
     flex-direction: column;
-    padding-top: 56px;
+    padding-top: var(--hero-top);
   }
   .hero-title {
     font-size: min(var(--display-xl), 11.5svh);
@@ -379,12 +381,12 @@ const wallRows = [partners.slice(0, half), partners.slice(half)];
     }
     .hero-title {
       order: 1;
-      margin-top: 24px;
+      margin-top: 40px;
       font-size: var(--display-xl);
     }
     .hero-photo {
       order: 2;
-      margin: 20px calc(-1 * var(--bleed)) 0;
+      margin: 28px calc(-1 * var(--bleed)) 0;
       min-height: 0;
       max-height: none;
       aspect-ratio: 3 / 2;
@@ -394,11 +396,11 @@ const wallRows = [partners.slice(0, half), partners.slice(half)];
     }
     .hero-lede {
       order: 3;
-      margin-top: 20px;
+      margin-top: 24px;
     }
     .doors {
       order: 4;
-      margin-top: 20px;
+      margin-top: 28px;
       grid-template-columns: 1fr;
       gap: 12px;
     }
@@ -413,7 +415,7 @@ const wallRows = [partners.slice(0, half), partners.slice(half)];
     }
     .hero-next {
       order: 5;
-      margin-top: 24px;
+      margin-top: 32px;
     }
   }
   @media (max-width: 599px) {
@@ -591,85 +593,68 @@ const wallRows = [partners.slice(0, half), partners.slice(half)];
     margin: 96px 0 0;
     padding-bottom: 16px;
     border-bottom: 1px solid var(--hairline-paper);
-    font-size: var(--label);
-    font-weight: 600;
-    color: var(--paper-72);
+    color: var(--paper);
   }
-  /* Partner wall: every name once, two lines that drift against each other
-     as the band scrolls (M5). With reduced motion or no support, each line
-     is a scrollable region instead. */
-  .wall {
-    margin: 32px 0 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+  /* Partner index: every name once, alphabetical, in calm columns. Each
+     name links to its entry in the directory. Nothing moves. */
+  .partner-index {
+    margin-top: 32px;
   }
-  .wall-frame {
-    min-width: 0;
-    overflow: clip;
-  }
-  .wall-row {
+  .pi-list {
     list-style: none;
     margin: 0;
-    padding: 0 var(--bleed);
-    display: flex;
-    gap: 48px;
-    width: max-content;
-    font-family: var(--font-display);
-    font-size: var(--h2);
-    font-weight: 400;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-    color: var(--paper-72);
-    /* the band's own ink, carried by the moving row */
-    background: var(--ink);
+    padding: 0;
+    columns: 4 14rem;
+    column-gap: var(--gap);
   }
-  .wall-row li {
-    white-space: nowrap;
+  .pi-list li {
+    break-inside: avoid;
+    padding: 6px 0;
+    border-top: 1px solid var(--hairline-paper);
+    font-size: var(--small);
+    line-height: 1.4;
+  }
+  .pi-list a {
+    color: var(--paper-72);
+    text-decoration: none;
+  }
+  .pi-list a:hover,
+  .pi-list a:focus-visible {
+    color: var(--paper);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .pi-more {
+    display: none;
   }
   .wall-more {
     margin: 40px 0 0;
     font-weight: 600;
   }
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .wall-row {
-        animation: wall-left linear both;
-        animation-timeline: view();
-        animation-range: cover 0% cover 100%;
-      }
-      .wall-row-2 {
-        animation-name: wall-right;
-      }
-      @keyframes wall-left {
-        from {
-          transform: translateX(0);
-        }
-        to {
-          transform: translateX(calc(-1 * var(--overflow, 0px)));
-        }
-      }
-      @keyframes wall-right {
-        from {
-          transform: translateX(calc(-1 * var(--overflow, 0px)));
-        }
-        to {
-          transform: translateX(0);
-        }
-      }
+  /* Phones (with JS): the first 12 names, then a button for the rest. */
+  @media (max-width: 599px) {
+    .pi-list {
+      columns: 1;
     }
-  }
-  /* Reduced motion and no support: scroll the names yourself. */
-  @media (prefers-reduced-motion: reduce) {
-    .wall-frame {
-      overflow-x: auto;
-      scrollbar-width: thin;
+    :global(.js) .partner-index:not(.expanded) .pi-list li:nth-child(n + 13) {
+      display: none;
     }
-  }
-  @supports not (animation-timeline: view()) {
-    .wall-frame {
-      overflow-x: auto;
-      scrollbar-width: thin;
+    :global(.js) .pi-more {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 16px;
+      padding: 0 16px;
+      border: 2px solid var(--paper);
+      border-radius: var(--radius);
+      background: transparent;
+      color: var(--paper);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    :global(.js) .partner-index.expanded .pi-more {
+      display: none;
     }
   }
   @media (max-width: 899px) {

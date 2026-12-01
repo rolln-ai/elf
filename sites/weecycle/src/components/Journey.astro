@@ -41,6 +41,8 @@ const chapters: Chapter[] = [
   },
   {
     id: 'clean',
+    // From WeeCycle's own sentence: "carefully inspected, disinfected and cleaned".
+    title: 'Inspected and Cleaned',
     text: 'All donated gear is carefully inspected, disinfected and cleaned for our recipient families.',
     photo: 'warehouse-diapers',
     alt: 'A volunteer stacking packs of diapers on shelves at the WeeCycle warehouse',
@@ -82,11 +84,15 @@ const count = chapters.length + (story ? 1 : 0);
 const scope = Array.from({ length: count }, (_, i) => `--ch-${i}`).join(', ');
 const vars = (i: number) => `--tl:--ch-${i};--row:${i + 1}`;
 const sizes = '(max-width: 899px) calc(100vw - 32px), 45vw';
-// Step rail labels (art-direction-modernization §5.5). "Cleaned" is the one
-// UI label: chapter 2 has no WeeCycle title.
+// Every step has the same structure: rail label = heading, then WeeCycle's
+// sentence, then facts (or the family's own words), then the photo.
+// Chapter 2's heading takes WeeCycle's words ("inspected ... and cleaned");
+// chapter 5 is a family's story, told in WeeCycle's words from the CMS.
+const storyTitle = "A family's story";
+const storyBody = story?.body?.trim() ?? '';
 const railItems = [
-  ...chapters.map((c) => ({ id: `journey-${c.id}`, label: c.title ?? 'Cleaned' })),
-  ...(story ? [{ id: 'journey-story', label: story.data.name }] : []),
+  ...chapters.map((c) => ({ id: `journey-${c.id}`, label: c.title ?? '' })),
+  ...(story ? [{ id: 'journey-story', label: storyTitle }] : []),
 ];
 ---
 
@@ -138,14 +144,18 @@ const railItems = [
         story && (
           <li class="chapter quote-chapter last" style={vars(chapters.length)}>
             <div class="wrap grid scene">
-              <figure class="text quote" id="journey-story">
-                <blockquote>
-                  <p class="ch-quote t-lede">“{story.data.quote}”</p>
-                </blockquote>
-                <figcaption class="t-label">
-                  {story.data.name}, {story.data.role}
-                </figcaption>
-              </figure>
+              <div class="text" id="journey-story">
+                <h3 class="ch-title t-h2">{storyTitle}</h3>
+                {storyBody && <p class="ch-text t-lede">{storyBody}</p>}
+                <figure class="quote">
+                  <blockquote>
+                    <p class="ch-quote">“{story.data.quote}”</p>
+                  </blockquote>
+                  <figcaption class="t-label">
+                    {story.data.name}, {story.data.role}
+                  </figcaption>
+                </figure>
+              </div>
               {story.data.image && (
                 <figure class="plate stage">
                   <div class="photo reveal">
@@ -221,15 +231,21 @@ const railItems = [
     font-size: var(--small);
     line-height: 1.45;
   }
+  /* The family's own words sit where the other chapters list facts: under
+     a hairline, in body size. */
   .quote {
-    margin: 0;
+    margin: 24px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--hairline);
+    max-width: 34ch;
   }
   .quote blockquote {
     margin: 0;
   }
   .ch-quote {
-    font-size: calc(var(--lede) * 1.15);
-    margin: 0 0 16px;
+    font-size: var(--body);
+    line-height: 1.5;
+    margin: 0 0 10px;
   }
   .quote figcaption {
     color: var(--plum);

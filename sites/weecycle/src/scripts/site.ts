@@ -199,36 +199,15 @@ function journeyRail() {
 }
 journeyRail();
 
-// ---------- partner wall: how far each row drifts (M5) ----------
-function partnerWall() {
-  const rows = [...document.querySelectorAll<HTMLElement>('.wall-row')];
-  if (!rows.length) return;
-  // Without drift (reduced motion, or no scroll-driven animation), each row
-  // is a focusable scroll region the visitor moves through themselves.
-  const frames = document.querySelectorAll<HTMLElement>('[data-wall-frame]');
-  const setStatic = () => {
-    const still = reduce.matches || !CSS.supports('animation-timeline: view()');
-    frames.forEach((f) => {
-      if (still) {
-        f.setAttribute('role', 'region');
-        f.setAttribute('aria-label', f.dataset.wallFrame || 'Partner organizations');
-        f.tabIndex = 0;
-      } else {
-        f.removeAttribute('role');
-        f.removeAttribute('aria-label');
-        f.removeAttribute('tabindex');
-      }
-    });
-  };
-  setStatic();
-  reduce.addEventListener('change', setStatic);
-  const measure = () =>
-    rows.forEach((r) => {
-      const frame = r.parentElement!;
-      r.style.setProperty('--overflow', `${Math.max(0, r.scrollWidth - frame.clientWidth)}px`);
-    });
-  measure();
-  addEventListener('resize', measure);
-  document.fonts?.ready.then(measure);
+// ---------- partner index: phones show the first names, then the rest ----------
+function partnerIndex() {
+  const box = document.querySelector<HTMLElement>('[data-partner-index]');
+  const more = box?.querySelector<HTMLButtonElement>('[data-pi-more]');
+  if (!box || !more) return;
+  more.addEventListener('click', () => {
+    box.classList.add('expanded');
+    more.setAttribute('aria-expanded', 'true');
+    box.querySelectorAll<HTMLAnchorElement>('.pi-list li a')[12]?.focus();
+  });
 }
-partnerWall();
+partnerIndex();

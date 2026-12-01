@@ -32,6 +32,8 @@ const ways = [
   'Gift of Real Estate',
   'Charitable Gift Annuity',
   'Purchase items from our Amazon Wishlist',
+  // weecycle.org's Colorado Gives Day pages embedded this form.
+  'Colorado Gives Day',
 ];
 ---
 
@@ -112,7 +114,7 @@ const ways = [
       <div class="body">
         <p>From gifts of stock to donor advised funds, there are many ways to help WeeCycle end diaper need in Colorado.</p>
         <ul class="catalog">
-          {ways.map((w) => <li>{w.includes('Amazon') ? <a href={site.amazonRegistryUrl} rel="noopener">{w}</a> : w}</li>)}
+          {ways.map((w) => <li>{w.includes('Amazon') ? <a href={site.amazonRegistryUrl} rel="noopener">{w}</a> : w === 'Colorado Gives Day' ? <a href="https://www.coloradogives.org/forms/Weecycle" rel="noopener">{w}</a> : w}</li>)}
         </ul>
         <p>Your kindness could be doubled. Don’t forget to ask your employer if they have a matching gift program!</p>
         <p>To learn more about how to make a gift through one of these giving opportunities, email Lindsey Zaback, Development Director at <a href="mailto:lindsey@weecycle.org">lindsey@weecycle.org</a>.</p>

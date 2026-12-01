@@ -2,11 +2,16 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Arrow from '../../components/Arrow.astro';
-import { gear, site } from '../../lib/data';
+import { gear, site, phoneHref } from '../../lib/data';
+import SiteForm from '../../components/SiteForm.astro';
 
 const satFmt = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const today = new Date().toISOString().slice(0, 10);
 const saturdays = gear.saturdays.filter((s) => s.date >= today);
+// WeeCycle's Qgiv form for the suggested $40+ pick-up donation (embedded on
+// weecycle.org's old pick-up page; linked here, as the site's CSP allows no frames).
+const pickupDonationUrl = 'https://secure.qgiv.com/for/weecyclegearpickupdonationform/';
+const carSeatForm = '/get-involved/gear-donations/car-seat-donations/';
 const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}`;
 ---
 
@@ -67,12 +72,17 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
             <p>{gear.directions}</p>
             <p>Please do not leave items outside of these hours.</p>
           </li>
-          <li>{gear.pickupNote}</li>
+          <li>
+            {gear.pickupNote}
+            <p class="actions links">
+              <a class="link" href="#pick-up">Baby Gear Donation Pick Up <Arrow /></a>
+            </p>
+          </li>
           <li>
             If you are donating a used car seat, you need to submit a Car Seat Donation Form with each car seat you are donating. Save time by filling it out ahead of time!
             <p class="actions links">
-              <a class="link" href="#car-seats">Car Seat Donation Form <Arrow /></a>
-              <a class="link" href="#donation-receipt">Get Donation Receipt <Arrow /></a>
+              <a class="link" href={carSeatForm}>Car Seat Donation Form <Arrow /></a>
+              <a class="link" href="#donation-forms">Get Donation Receipt <Arrow /></a>
             </p>
           </li>
         </ul>
@@ -147,7 +157,7 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
         <p><strong>Please note that we will not be accepting toys or clothing at these events.</strong> New pop-up dates are posted on WeeCycle’s <a href="https://www.facebook.com/weecycle.colorado/" rel="noopener">Facebook</a> and <a href="https://www.instagram.com/weecycle.co/" rel="noopener">Instagram</a>.</p>
         <h3 class="sub">Host a Gear Drive</h3>
         <p>When you host a gear drive with your school, business or community group, you give baby essentials a second life, keeping quality items out of landfills and putting them into the hands of Colorado families who need them most.</p>
-        <a class="link" href={site.gearDriveUrl} rel="noopener">Learn More <Arrow /></a>
+        <a class="link" href={site.gearDriveUrl} rel="noopener">Learn More<span class="sr-only"> about hosting a gear drive</span> <Arrow /></a>
       </div>
     </div>
   </section>
@@ -187,8 +197,8 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
   <section class="section" id="car-seats" aria-labelledby="cs-title">
     <div class="wrap grid">
       <h2 id="cs-title" class="t-h2 head sticky-title">Donation locations for car seats</h2>
-      <div class="body">
-        <p>WeeCycle accepts car seats and will determine whether they can be reused or recycled through our Car Seat Recycling Program. Fill out the <a href={site.carSeatFormUrl} rel="noopener">Car Seat Donation Form</a> to print and bring with you when you drop-off your car seat. This ensures that we are able to give your accident-free car seat to Colorado families in need.</p>
+      <div class="body" id="carseat">
+        <p>WeeCycle accepts car seats and will determine whether they can be reused or recycled through our Car Seat Recycling Program. Fill out the <a href={carSeatForm}>Car Seat Donation Form</a> to print and bring with you when you drop-off your car seat. This ensures that we are able to give your accident-free car seat to Colorado families in need.</p>
         <ul class="rows places">
           {
             gear.carSeatDropoffs.map((p) => (
@@ -211,12 +221,34 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
     </div>
   </section>
 
-  <section class="section" id="donation-receipt" aria-labelledby="receipt-h2">
+  <!-- From weecycle.org's "Baby Gear Donation Pick Up" page
+       (/get-involved/gear-donations/baby-gear-pick-up-donation-page/, which
+       now redirects here). WeeCycle's own words. -->
+  <section class="section" id="pick-up" aria-labelledby="pickup-h2">
     <div class="wrap grid">
-      <h2 id="receipt-h2" class="t-h2 head sticky-title">Donation Receipt</h2>
+      <h2 id="pickup-h2" class="t-h2 head sticky-title">Baby Gear Donation Pick Up</h2>
       <div class="body">
+        <p>Thank you for donating your gently used baby gear to WeeCycle. Please confirm your pick up with the WeeCycle team before completing this donation form. Email <a href={`mailto:${site.email}`}>{site.email}</a> or call <a href={phoneHref(site.phone)}>720.319.7792</a> to schedule if you have not already done so.</p>
+        <p>We kindly ask for a suggested donation of $40 or more to help support the cost of the pick up service and ensure that baby gear can reach Colorado families who need it most.</p>
+        <p>If you are donating a car seat, please complete our <a href={carSeatForm}>Used Car Seat Donation Form</a>.</p>
+        <p class="actions">
+          <a class="btn btn-give" href={pickupDonationUrl} rel="noopener">WeeCycle Gear Pick Up Donation Form <Arrow /></a>
+        </p>
+        <p><a class="link" href="#donation-forms">Get Donation Receipt <Arrow /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- The "Baby Gear and Supplies Donation Receipt" form (Gravity Form #2 on
+       weecycle.org), same fields, at the same #donation-forms anchor. Posts to
+       /api/forms/receipt, which emails info@weecycle.org and sends the donor a
+       copy. #donation-receipt and #Donation-Forms are kept for old links. -->
+  <section class="section" id="donation-forms" aria-labelledby="Donation-Forms">
+    <div class="wrap grid">
+      <h2 id="Donation-Forms" class="t-h2 head sticky-title">Donation Receipt</h2>
+      <div class="body" id="donation-receipt">
         <p>Your donations are graciously accepted, please speak to your tax professional regarding tax deductability. For a receipt to keep track of your donation, please fill out the Donation Receipt form and one will be emailed over to you.</p>
-        <a class="link" href={site.donationReceiptUrl} rel="noopener">Get Donation Receipt <Arrow /></a>
+        <SiteForm form="receipt" />
       </div>
     </div>
   </section>
@@ -283,6 +315,9 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
   }
   .links {
     margin-top: 12px;
+  }
+  .body > :global(.site-form) {
+    margin-top: 40px;
   }
   .needed {
     list-style: none;

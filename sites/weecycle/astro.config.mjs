@@ -14,7 +14,7 @@ export default defineConfig({
   // Old weecycle.org URLs are mapped in docs/url-map.csv and turned into
   // vercel.json redirects by `pnpm redirects` (scripts/redirects.mjs).
   adapter: vercel(),
-  integrations: [sitemap({ filter: (page) => !page.includes('/admin') })],
+  integrations: [sitemap({ filter: (page) => !page.includes('/admin') && !page.includes('/forms/') })],
   image: { responsiveStyles: true },
   build: { inlineStylesheets: 'always' },
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },

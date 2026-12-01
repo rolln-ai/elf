@@ -1,14 +1,14 @@
 # Redirect check
 
-Checked Dec 1, 2026, 11:43 AM (America/Denver) against https://elf-weecycle.vercel.app with `node scripts/check-redirects.mjs https://elf-weecycle.vercel.app`.
+Checked Dec 1, 2026, 2:35 PM (America/Denver) against https://elf-weecycle.vercel.app with `node scripts/check-redirects.mjs https://elf-weecycle.vercel.app`.
 
 ## Summary
 
-- Old paths inventoried in [url-map.csv](url-map.csv): **708**
-- Status breakdown: **28 kept**, **675 301**, **5 410**
+- Old paths inventoried in [url-map.csv](url-map.csv): **709**
+- Status breakdown: **30 kept**, **674 301**, **5 410**
 - Unmapped paths: **0**
-- Requests made: **1400** (each path as published, plus its opposite trailing-slash form where that applies)
-- Passed: **1400**
+- Requests made: **1402** (each path as published, plus its opposite trailing-slash form where that applies)
+- Passed: **1402**
 - Failed: **0**
 - Redirects that land on the homepage: **2** (requests for /home/, which was itself a homepage URL)
 - Platform 308s (trailing-slash normalisation instead of a 301): **0**
@@ -30,6 +30,7 @@ A pass means one of three outcomes:
 | Mixed-case variants of kept pages | 13 |
 | Archive, feed and alias URLs that answered on weecycle.org | 11 |
 | Shortcut links in weecycle.org navigation and footer | 9 |
+| added | 1 |
 
 Not inventoried on purpose:
 

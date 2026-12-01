@@ -222,3 +222,32 @@ function partnerIndex() {
   });
 }
 partnerIndex();
+
+// ---------- forms: "+" adds a Donated Items row (receipt form) ----------
+function repeatRows() {
+  document.querySelectorAll<HTMLFieldSetElement>('fieldset[data-repeat]').forEach((set) => {
+    const add = set.querySelector<HTMLButtonElement>('[data-add-row]');
+    const max = Number(set.dataset.repeat || 0);
+    if (!add || !max) return;
+    add.addEventListener('click', () => {
+      const rows = set.querySelectorAll<HTMLElement>('.sf-repeat-row');
+      if (rows.length >= max) return;
+      const n = rows.length;
+      const row = rows[n - 1].cloneNode(true) as HTMLElement;
+      row.querySelectorAll<HTMLInputElement>('input, textarea, select').forEach((el) => {
+        el.value = '';
+        el.id = el.id.replace(/-\d+$/, `-${n}`);
+        const lab = el.getAttribute('aria-label');
+        if (lab) el.setAttribute('aria-label', lab.replace(/row \d+$/, `row ${n + 1}`));
+      });
+      row.querySelectorAll<HTMLLabelElement>('label[for]').forEach((l) => {
+        l.htmlFor = l.htmlFor.replace(/-\d+$/, `-${n}`);
+        l.classList.add('sr-only');
+      });
+      add.before(row);
+      row.querySelector<HTMLElement>('input, textarea')?.focus();
+      if (n + 1 >= max) add.disabled = true;
+    });
+  });
+}
+repeatRows();

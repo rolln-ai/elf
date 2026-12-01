@@ -80,3 +80,33 @@ Applied by the build thread on branch `t3/weecycle-custom-site` and redeployed t
 - S10: `pnpm audit` still lists `zod` and `@hapi/joi` (via the local-only `decap-server`) and a moderate `fflate` (via the local-only share-image script). Neither runs in the deployed site.
 - S2 and S3 are partly handoff decisions (repo ownership, public vs. private content repo). The demo-side part is to keep OAuth unset and state that in `HANDOFF.md`.
 - End-to-end GitHub sign-in was not tested, because no OAuth app is configured and this review was not allowed to create one. Retest the popup handshake, token storage and logout once WeeCycle sets up its OAuth app.
+
+## Addendum, Dec 1, 2026: form endpoint
+
+The forms rebuild ([forms-inventory.md](forms-inventory.md)) added the site's first public write endpoint, `POST /api/forms/<form>/` (`src/pages/api/forms/[form].ts`). It emails submissions through SendGrid or Resend. A separate reviewer agent, started from the build thread, read the code only (no live requests). These are its findings and what the build thread did about them.
+
+| ID | Severity | Finding | Resolution |
+| --- | --- | --- | --- |
+| F1 | high | The receipt and car seat forms email the submitter a copy of their answers. Anyone could type a victim's address and a phishing link, and WeeCycle's authenticated SendGrid domain would deliver it. | Fixed. The copy is skipped whenever any answer holds a link or a bare domain; WeeCycle still gets the full submission. Free text in the copy is cut to 120 characters on one line, and the copy starts "The details you entered on WeeCycle's website:". Rate limiting is a cutover step (below). |
+| F2 | medium | A donor can email themselves a "receipt" listing any items and values. | Accepted, as on the old Gravity Form. The copy says the details are the ones the donor entered. |
+| F3 | low | The size check passed when Content-Length was missing or not a number. | Fixed. Requests without a valid Content-Length of 1 to 32,000 bytes are refused. |
+| F4 | low | A provider network error gave a 500, a hung provider held the function, and failures weren't logged. | Fixed. 10-second timeout, try/catch, and a log line with the provider's status code only. |
+| F5 | low | `__proto__` and similar form names threw a 500. | Fixed with `Object.hasOwn`. Now 404. |
+| F6 | low | The "sent" page always said a copy had been sent. | Fixed. It now says only "We received your form." |
+| F7 | low | Resend keeps message bodies in its dashboard, which would hold tax-credit SSN/FEIN digits. | Use SendGrid (weecycle.org is already authenticated there). The runbook says so. |
+
+The reviewer found these fine as written: header injection, CSRF (Astro's origin check plus the handler's own), open redirects, trailing-slash routing, SSN handling and error output.
+
+Tests run by the build thread on Dec 1 against the endpoint, with the provider call stubbed:
+
+- A normal receipt sends two emails, the full one to `info@weecycle.org` and the copy to the donor.
+- A link in any answer sends only the full one.
+- The tax form's SSN digits appear only in the email to WeeCycle.
+- A cross-origin post answers 403, `__proto__` 404, and a missing Content-Length goes to "invalid".
+- The honeypot fakes success.
+- A network failure goes to "unavailable".
+
+Still open, and required before the forms go live:
+
+- **F8 (rate limit).** Add a Vercel Firewall rate-limit rule for `POST /api/forms/`, for example 5 requests per 10 minutes per IP. This also covers S9 for `/api/auth/`. See [cutover-runbook.md](cutover-runbook.md).
+- **F9 (no CAPTCHA).** The honeypot stops simple bots only. If spam gets through after the rate limit, add a same-origin challenge (a signed timestamp from a small `/api/` endpoint, or a self-hosted proof-of-work widget). Turnstile also works but needs `challenges.cloudflare.com` in the CSP.

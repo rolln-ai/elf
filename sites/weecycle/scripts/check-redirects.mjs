@@ -86,6 +86,14 @@ async function check(row, reqPath, variant) {
   if (first.status === 308) out.problem = 'permanent 308 (platform trailing-slash), not 301';
 
   const loc = new URL(first.location, base + reqPath);
+  // An absolute target (only the /shop/ shortcut to WeeCycle's Bonfire shop)
+  // must be reached in exactly one 301 with that exact Location.
+  if (row.status === '301' && /^https?:\/\//.test(row.new_path)) {
+    if (loc.href !== row.new_path) return fail(`expected Location ${row.new_path}, got ${loc.href}`);
+    if (first.status !== 301) return fail(`expected 301, got ${first.status}`);
+    out.final_status = 'external';
+    return out;
+  }
   const want = row.status === 'kept' ? row.old_path : row.new_path;
   const wantUrl = new URL(want, base);
   const landing = loc.pathname + loc.search;

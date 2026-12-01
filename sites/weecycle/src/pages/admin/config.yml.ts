@@ -151,12 +151,9 @@ collections:
           - ${str('volunteerUrl', 'Volunteer shifts link')}
           - ${str('familyShiftUrl', 'Family-friendly shifts link')}
           - ${str('gearDriveUrl', 'Host a gear drive form')}
-          - ${str('donationReceiptUrl', 'Donation receipt form')}
-          - ${str('carSeatFormUrl', 'Car seat donation form')}
           - ${str('amazonRegistryUrl', 'Amazon registry')}
           - ${str('shopUrl', 'Shop')}
           - ${str('partnerLoginUrl', 'Partner login')}
-          - ${str('newsletterUrl', 'Newsletter sign-up link', ', required: false')}
           - { name: social, label: "Social media", widget: object, fields: [${str('facebook', 'Facebook')}, ${str('instagram', 'Instagram')}, ${str('linkedin', 'LinkedIn')}] }
 
   - name: distributions

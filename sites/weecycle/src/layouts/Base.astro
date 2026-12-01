@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import ActionBar from '../components/ActionBar.astro';
 import { site } from '../lib/data';
 import ogCards from '../lib/og-cards.json';
+import { indexable } from '../lib/indexing';
 
 interface Props {
   title: string;
@@ -16,17 +17,20 @@ interface Props {
   current?: string;
   /** Leave out the canonical link (the 404 page). */
   noCanonical?: boolean;
+  /** Always noindex, even on the live site (form result pages). */
+  noindex?: boolean;
 }
 
-const { title, description, og = 'home', ogAlt, jsonLd = [], current, noCanonical = false } = Astro.props;
+const { title, description, og = 'home', ogAlt, jsonLd = [], current, noCanonical = false, noindex: forceNoindex = false } = Astro.props;
 // Share-image alt text matches what the card itself says.
 const card = ogCards.find((c) => c.slug === og);
 const cardAlt = card ? `${card.title}, with the WeeCycle logo. Photo: ${card.photoAlt}.` : `${title}. WeeCycle`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogUrl = new URL(`/og/${og}.png`, Astro.site);
-// Demo builds are noindexed. Flip NOINDEX=false (and remove the header in
-// vercel.json) when the site moves to WeeCycle's own domain.
-const noindex = (import.meta.env.NOINDEX ?? process.env.NOINDEX ?? 'true') !== 'false';
+// Demo builds are noindexed. PUBLIC_INDEXABLE=true turns indexing on when the
+// site moves to WeeCycle's own domain (src/lib/indexing.ts).
+const demo = !indexable;
+const noindex = demo || forceNoindex;
 const fullTitle = title.includes('WeeCycle') ? title : `${title} | WeeCycle`;
 
 const org = {
@@ -94,7 +98,7 @@ const ld = [org, ...jsonLd];
   <body>
     <a class="skip" href="#main">Skip to content</a>
     {
-      noindex && (
+      demo && (
         <p class="demo-note on-ink">
           Volunteer-built preview. Official site: <a href="https://weecycle.org/">weecycle.org</a>.
         </p>

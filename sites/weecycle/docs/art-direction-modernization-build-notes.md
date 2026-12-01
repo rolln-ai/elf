@@ -144,6 +144,37 @@ Deployed as `dpl_DZbTW3rvK4hCyaiKkk7fWgj3C4cv`. Checks on that deploy: all 77 pa
 - Tablets (600 to 899px) show the photo at 16:9 instead of 3:2 so the cards aren't pushed off screen.
 - Trade-off: at 1280×800 and 960×800 the strip now ends at 834 and 862, just past the fold, and on a 390×844 phone the second door ends at 879 (its description runs under the fold). The earlier "everything on the first screen" target gives way to Haydn's request for room.
 
+## Addendum: shop, forms, index switch and cutover prep (Dec 1, evening)
+
+Haydn asked for the Bonfire shop link and for everything to be ready to hand to WeeCycle. Then: "It looks like we didn't capture all of the forms and things either."
+
+**Shop.** weecycle.org's header links "Shop" to https://www.bonfire.com/store/weecycle-shop/, in its utility bar and its main menu, on every page except Donate. The old footer has no Shop link. Here "Shop" is the last item in the header nav and phone menu sheet, same tab, `rel="noopener"`. The footer's WeeCycle column already had it. `/shop/` (never a page on weecycle.org, which answered 404) is a single 301 to Bonfire. `check-redirects.mjs` now accepts an absolute target only as one 301 with that exact `Location`. Screenshot: `docs/shop-placement-1440.png`.
+
+**Forms.** Crawled weecycle.org in a real browser; the results are in [forms-inventory.md](forms-inventory.md). The five forms that posted to WordPress or Bloomerang are rebuilt with their old fields from one definition file (`src/lib/forms.ts`), rendered by `SiteForm.astro` and handled by `/api/forms/[form]/`:
+
+- contact, at `/contact/#contact-form`
+- donation receipt, at the old `#donation-forms` anchor on Gear Drop Off (`#donation-receipt` and `#Donation-Forms` still land there)
+- car seat and EZ tax credit, at their old URLs, which are now `kept` instead of 301s
+- the footer newsletter
+
+Inputs are 48px tall with a 1px ink border, and submit buttons are the ink `.btn` (D8: these aren't money). Qgiv, Google Form and ColoradoGives embeds are links, because the CSP allows no frames:
+
+- the pick-up donation form, in the new `#pick-up` section; the old pick-up page 301s there
+- Host a Diaper Packing Get Together and Host a Diaper Drive, on Get Involved
+- Colorado Gives Day, under More Ways to Give
+
+The pick-up donation link is the one orange button added, because it is a donation.
+
+**Index switch.** `PUBLIC_INDEXABLE=true` (or the old `NOINDEX=false`) removes the robots meta and the preview banner (`src/lib/indexing.ts`). `robots.txt` is now built (`src/pages/robots.txt.ts`), so its sitemap line follows `SITE_URL`. Form result pages are always noindex and are left out of the sitemap. Both modes were checked with real builds (see [cutover-runbook.md](cutover-runbook.md), section 3). The preview keeps `NOINDEX=true` and stays noindex.
+
+**Checks** on deploy `dpl_4ZpSoQY6QfE8rR6WJ1uPPBfFuoPN`:
+
+- **Lighthouse.** Mobile Lighthouse 13.6.0 on `/`, `/donate/`, `/get-help/`, `/get-help/partners/` and `/about-us/`, normal and reduced motion: performance, accessibility and best practices 100 on all five pages in both runs, CLS 0, TBT 0ms, LCP 1.0 to 1.7s. Gear Drop Off and Contact, which carry the new forms, are 100 / 100 / 100 too. SEO is 69 only from `is-crawlable` (the intended noindex).
+- **Redirects.** 709 paths, 1,402 requests, 0 failed (`/shop/` one 301 to Bonfire)
+- **Axe.** At 1440 and 390, axe on contact, gear, car seat, tax credit, a result page, home, Donate and Get Involved: no violations except the existing best-practice `region` note on the preview banner. No horizontal overflow.
+- **Repeat rows.** "+" adds rows up to 20 with unique ids.
+- **Endpoint.** With the provider stubbed, the endpoint sends the right emails, blocks link-bearing copies and never copies SSN digits. A separate review found one high issue (spam relay through the donor copy), now fixed ([security-review.md](security-review.md), addendum).
+
 ## Files
 
 - New: `public/fonts/bricolage-figures.woff2`, `src/components/NextDistribution.astro`, `src/components/PhotoBand.astro`.

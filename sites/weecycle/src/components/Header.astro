@@ -13,6 +13,9 @@ const nav = [
   { href: '/programs/', label: 'Programs', key: 'programs' },
   { href: '/about-us/', label: 'About Us', key: 'about' },
   { href: '/contact/', label: 'Contact', key: 'contact' },
+  // WeeCycle's merchandise shop on Bonfire, labelled "Shop" as on
+  // weecycle.org's header. Opens in the same tab.
+  { href: site.shopUrl, label: 'Shop', key: 'shop', external: true },
 ];
 ---
 
@@ -32,7 +35,7 @@ const nav = [
         {
           nav.map((n, i) => (
             <li style={`--i:${i}`}>
-              <a href={n.href} aria-current={current === n.key ? 'page' : undefined}>
+              <a href={n.href} aria-current={current === n.key ? 'page' : undefined} rel={n.external ? 'noopener' : undefined}>
                 {n.label}
               </a>
             </li>

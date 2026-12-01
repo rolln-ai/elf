@@ -2,7 +2,7 @@
 
 This rebuild was made as a gift for WeeCycle on Giving Tuesday, Dec 1, 2026. The copy, photos and numbers come from weecycle.org, WeeCycle's own Qgiv donation forms, and its 2026 year-end campaign. The exceptions are short interface labels written for this site: "What you need to know", "Who to contact", "Impact by year and annual reports", "More ways to get involved", the filter labels in the partner directory, the preview banner, and the 404 page. The demo is noindexed so it never competes with your current site in search.
 
-> Status: the design and security red-team reviews are done and their findings are fixed or explicitly deferred ([docs/design-review.md](docs/design-review.md), [docs/security-review.md](docs/security-review.md)). On Nov 30, 2026 the site was then rebuilt to a new art direction ([docs/art-direction.md](docs/art-direction.md), build notes in [docs/art-direction-build-notes.md](docs/art-direction-build-notes.md)). A fresh design review of that rebuild ([docs/design-review.md](docs/design-review.md)) found two phone failures, and both are fixed. Donate today now sits at 984px on a phone. Haydn accepted the 8,780px phone home height as built, retiring the old 7,500px target, so no WeeCycle copy or event rows were cut. He also decided two open questions. Orange now means money only, so the Get Involved door is ink. During the holiday campaign, `/donate/` uses the year-end form. On Dec 1 Haydn asked for a more balanced design with more modern fonts, so the site was rebuilt to [docs/art-direction-type-balance.md](docs/art-direction-type-balance.md): Bricolage Grotesque and Atkinson Hyperlegible Next, a 7/5 home hero, paper doors, and no labels on photos. That pass also removed the "Donate" strikethrough glitch. Build notes and measurements are in [docs/art-direction-type-balance-build-notes.md](docs/art-direction-type-balance-build-notes.md). An Opus design review of that pass found two layout must-fixes (layout B heroes leaving the H1 floating, and no Get Involved door on the first screen at 1440); both are fixed, see the build notes. After Haydn's 9:58 AM note ("Better but it still feels like the weecycle site could use more modernization"), a modernization pass ([docs/art-direction-modernization.md](docs/art-direction-modernization.md)) made photos bleed to the screen edge, added a kraft band per page and one ink band on home, a narrow figures cut for dates and numbers, live elements built from WeeCycle's own content (the next distribution, the impact count-up, a wall of all 77 partners) and scroll-linked motion that honours reduced motion. Results for every acceptance check are in [docs/art-direction-modernization-build-notes.md](docs/art-direction-modernization-build-notes.md). A design review of that pass found one must-fix (the Donate hero band cut a volunteer's head at 1440), now fixed. After Haydn's 11:17 AM review, every journey step has a heading ("Inspected and Cleaned", "A family's story"), the drifting partner wall became a static linked index of all 77 partners, and the spacing at the top of pages and between sections was loosened. Later the same afternoon the journey's photos and captions were tied to the active step (one caption at a time; "Inspected and Cleaned" now shows WeeCycle's clothes-sorting photo), and the home hero was rebalanced (smaller headline, looser rhythm, cards stacked below 1100px). The current preview is deploy `dpl_4yKETbYvR5cKmJXKkt4VJpnDXkoT`. The review of the earlier design system is in [docs/design-review-pre-art-direction.md](docs/design-review-pre-art-direction.md).
+> Status: the design and security red-team reviews are done and their findings are fixed or explicitly deferred ([docs/design-review.md](docs/design-review.md), [docs/security-review.md](docs/security-review.md)). On Nov 30, 2026 the site was then rebuilt to a new art direction ([docs/art-direction.md](docs/art-direction.md), build notes in [docs/art-direction-build-notes.md](docs/art-direction-build-notes.md)). A fresh design review of that rebuild ([docs/design-review.md](docs/design-review.md)) found two phone failures, and both are fixed. Donate today now sits at 984px on a phone. Haydn accepted the 8,780px phone home height as built, retiring the old 7,500px target, so no WeeCycle copy or event rows were cut. He also decided two open questions. Orange now means money only, so the Get Involved door is ink. During the holiday campaign, `/donate/` uses the year-end form. On Dec 1 Haydn asked for a more balanced design with more modern fonts, so the site was rebuilt to [docs/art-direction-type-balance.md](docs/art-direction-type-balance.md): Bricolage Grotesque and Atkinson Hyperlegible Next, a 7/5 home hero, paper doors, and no labels on photos. That pass also removed the "Donate" strikethrough glitch. Build notes and measurements are in [docs/art-direction-type-balance-build-notes.md](docs/art-direction-type-balance-build-notes.md). An Opus design review of that pass found two layout must-fixes (layout B heroes leaving the H1 floating, and no Get Involved door on the first screen at 1440); both are fixed, see the build notes. After Haydn's 9:58 AM note ("Better but it still feels like the weecycle site could use more modernization"), a modernization pass ([docs/art-direction-modernization.md](docs/art-direction-modernization.md)) made photos bleed to the screen edge, added a kraft band per page and one ink band on home, a narrow figures cut for dates and numbers, live elements built from WeeCycle's own content (the next distribution, the impact count-up, a wall of all 77 partners) and scroll-linked motion that honours reduced motion. Results for every acceptance check are in [docs/art-direction-modernization-build-notes.md](docs/art-direction-modernization-build-notes.md). A design review of that pass found one must-fix (the Donate hero band cut a volunteer's head at 1440), now fixed. After Haydn's 11:17 AM review, every journey step has a heading ("Inspected and Cleaned", "A family's story"), the drifting partner wall became a static linked index of all 77 partners, and the spacing at the top of pages and between sections was loosened. Later the same afternoon the journey's photos and captions were tied to the active step (one caption at a time; "Inspected and Cleaned" now shows WeeCycle's clothes-sorting photo), and the home hero was rebalanced (smaller headline, looser rhythm, cards stacked below 1100px). On Dec 1 Haydn asked for three more things before handoff, and all of them are on the preview. First, the Bonfire merchandise shop is linked as "Shop" in the header and footer, as on weecycle.org, and `/shop/` redirects there. Second, every form on weecycle.org is accounted for in [docs/forms-inventory.md](docs/forms-inventory.md). The five WordPress and Bloomerang forms are rebuilt with the same fields, and the other embeds are linked. Third, the cutover is written up step by step in [docs/cutover-runbook.md](docs/cutover-runbook.md), with one switch (`PUBLIC_INDEXABLE`) that turns search indexing on. The current preview is deploy `dpl_4ZpSoQY6QfE8rR6WJ1uPPBfFuoPN`. The review of the earlier design system is in [docs/design-review-pre-art-direction.md](docs/design-review-pre-art-direction.md).
 
 ## What you received
 
@@ -11,7 +11,10 @@ This rebuild was made as a gift for WeeCycle on Giving Tuesday, Dec 1, 2026. The
 - CMS: [Decap CMS](https://decapcms.org/) at `/admin/`. It is open source and git-based. Content lives in the repo as Markdown and JSON files.
 - Auth: GitHub sign-in, handled by two small functions in this project (`/api/auth/` and `/api/callback/`). No paid identity service.
 - Hosting: any static host works. The preview runs on Vercel.
-- Old URLs: all 708 published weecycle.org paths are mapped and checked (see "Old URLs and redirects").
+- Old URLs: all 708 published weecycle.org paths, plus the `/shop/` shortcut, are mapped and checked (see "Old URLs and redirects").
+- Forms: the contact, donation receipt, car seat, EZ tax credit and newsletter forms are rebuilt and email `info@weecycle.org` once WeeCycle adds its SendGrid key ([docs/forms-inventory.md](docs/forms-inventory.md)).
+- Cutover: [docs/cutover-runbook.md](docs/cutover-runbook.md) covers DNS, the Vercel project, environment variables, search, CMS sign-in, rollback and the decisions still open.
+- Editors: [docs/cms-editor-guide.md](docs/cms-editor-guide.md) is the short guide for WeeCycle staff who will edit the site.
 
 ### Why this stack
 
@@ -27,7 +30,9 @@ Money never touches this site. Every Donate, Give and Join Our Village button op
 | Join Our Village and the $12 / $25 / $50 / $100 tags | https://secure.qgiv.com/for/ourvillage/ |
 | Donate today (holiday campaign band) | https://secure.qgiv.com/for/v5thab/ (End of Year Giving) |
 
-Volunteer sign-ups stay on Bloomerang Volunteer, and event reservations stay on the food banks' reservation pages.
+Volunteer sign-ups stay on Bloomerang Volunteer, and event reservations stay on the food banks' reservation pages. The merchandise shop stays on Bonfire (https://www.bonfire.com/store/weecycle-shop/), linked as "Shop" in the header and footer. It opens in the same tab, as WeeCycle's main menu did.
+
+The forms that WordPress and Bloomerang handled (contact, donation receipt, car seat, EZ tax credit, newsletter) are rebuilt with the same fields. They post to one small function, `/api/forms/<form>/`, which emails each submission to `info@weecycle.org`. Until a SendGrid key is set, they show WeeCycle's email and phone number instead of sending. That is the state on the preview.
 
 ## Brand rationale
 
@@ -112,7 +117,10 @@ The preview is a Vercel project named `elf-weecycle` on the rolln team. It is **
 | Variable | Value | Notes |
 | --- | --- | --- |
 | `SITE_URL` | `https://weecycle.org` (or the domain you use) | Canonical links, sitemap and share images |
-| `NOINDEX` | `true` while testing, `false` at cutover | See "Domain and search" |
+| `PUBLIC_INDEXABLE` | unset while testing, `true` at cutover | Turns search indexing on. See "Domain and search". `NOINDEX=false` is the older spelling and still works. |
+| `SENDGRID_API_KEY` | a SendGrid API key with only "Mail Send" access | Secret. The forms send nothing without it. weecycle.org is already authenticated in WeeCycle's SendGrid account. |
+| `FORMS_FROM` | `WeeCycle website <forms@weecycle.org>` | Any address on the authenticated domain |
+| `FORMS_TO` | `info@weecycle.org` | Where form submissions go |
 | `CMS_REPO` | `your-org/weecycle-site` | The WeeCycle-owned repository the CMS commits to |
 | `CMS_BRANCH` | `main` | |
 | `CMS_PATH_PREFIX` | empty | Only set this if the site sits in a subfolder of the repo |
@@ -159,19 +167,19 @@ When you turn sign-in on, add a rate limit for `/api/` in your host's firewall (
 - **Updates.** Every dependency version is pinned exactly in `package.json`, and pnpm refuses packages published in the last day (its `minimumReleaseAge` policy). Every few months, run `pnpm outdated`, update, run `pnpm audit` and `pnpm build`, and check the site before you publish. Turn on Dependabot or Renovate in your repository to get update pull requests.
 - **The CMS admin script** is Decap CMS 3.18.0, copied into `public/admin/decap/` and pinned with an integrity hash in `src/pages/admin/index.astro`. Because it is served from the site itself, the admin page's security policy allows no outside scripts. To upgrade, follow `public/admin/decap/README.md`.
 - **Backups.** The repository is the backup. Every content change is a commit, and GitHub keeps the full history. Clone it somewhere else now and then if you want a second copy.
-- **Forms and spam.** The site has no forms that send data, so there is nothing to spam-protect. Donations run through Qgiv and volunteer sign-ups through Bloomerang, and both handle their own spam protection.
+- **Forms and spam.** The five rebuilt forms post to `/api/forms/<form>/`. Spam protection is a hidden honeypot field, a same-site check, and the Vercel Firewall rate limit in the cutover runbook. That limit must be in place before the SendGrid key goes in. A donor's emailed copy is skipped if any answer contains a link, so the copy can't carry spam. If spam still gets through, see F9 in [docs/security-review.md](docs/security-review.md). Donations still run through Qgiv and volunteer sign-ups through Bloomerang, and both handle their own spam protection.
 - **Weekly upkeep.** Add the next distribution events, refresh the Saturday gear collection dates, and update the campaign band when the season changes.
 - **Yearly upkeep.** Add the new year's impact numbers and annual report, and review the partner list. To add a report, copy the PDF into `public/wp-content/uploads/YYYY/MM/` and set its path in Impact numbers.
 
 ## Old URLs and redirects
 
-Every published URL on weecycle.org is listed in [docs/url-map.csv](docs/url-map.csv). As of Nov 30, 2026 that is 708 paths: pages, all 392 event pages, 77 partner pages, venues, partner taxonomies, PDFs, feeds, mixed-case variants, and the shortcut links your old navigation used. Each one has a status:
+Every published URL on weecycle.org is listed in [docs/url-map.csv](docs/url-map.csv). As of Dec 1, 2026 that is 709 paths, 708 from weecycle.org plus `/shop/`: pages, all 392 event pages, 77 partner pages, venues, partner taxonomies, PDFs, feeds, mixed-case variants, and the shortcut links your old navigation used. Each one has a status:
 
-- `kept` (28): the same path serves the equivalent page here. That covers `/get-help/`, `/about-us/`, `/partner-login/`, `/weecycle-used-car-seat/` and all 15 PDFs.
-- `301` (675): a permanent redirect to one specific page. Old distribution events go to the distribution calendar. Pop-up gear drives go to the pop-up section of Gear Donations. Each partner goes to its own entry in the partner directory. County and "families served" pages open the directory with that filter set. Nothing is redirected to the homepage except the old `/home/` alias.
+- `kept` (30): the same path serves the equivalent page here. That covers `/get-help/`, `/about-us/`, `/partner-login/`, `/weecycle-used-car-seat/`, the car seat and EZ tax credit forms, and all 15 PDFs.
+- `301` (674): a permanent redirect to one specific page. The gear pick-up page goes to the new `#pick-up` section of Gear Drop Off, and the Colorado Gives Day pages go to More Ways to Give on `/donate/`. `/shop/` is the only redirect that leaves the site, straight to WeeCycle's Bonfire shop in one hop. Old distribution events go to the distribution calendar. Pop-up gear drives go to the pop-up section of Gear Donations. Each partner goes to its own entry in the partner directory. County and "families served" pages open the directory with that filter set. Nothing is redirected to the homepage except the old `/home/` alias.
 - `410` (5): gone for good, with no honest equivalent. That covers the 2024 sweepstakes rules, three RSS feeds and an empty category archive.
 
-[docs/redirect-check.md](docs/redirect-check.md) is the latest automated check. Every old path, with and without its trailing slash, answered 200, one 301 to a page that answers 200, or 410.
+[docs/redirect-check.md](docs/redirect-check.md) is the latest automated check. Every old path, with and without its trailing slash, answered 200, one 301 to a page that answers 200, or 410. `/shop/` answered one 301 with Bonfire's exact address.
 
 The annual reports and sponsorship PDFs are copied to the same paths under `public/wp-content/uploads/`, so links to them keep working after cutover.
 
@@ -187,34 +195,25 @@ Vercel matches redirect paths case-sensitively. If an old link used capital lett
 
 The demo is noindexed in two places so it won't take search credit from weecycle.org:
 
-1. A `<meta name="robots" content="noindex, nofollow">` tag on every page, controlled by the `NOINDEX` environment variable (`src/layouts/Base.astro`).
-2. An `X-Robots-Tag: noindex, nofollow` response header, set in `vercel.json`. It is sent only when the host name ends in `.vercel.app`, so it can't follow the site onto weecycle.org by accident.
+1. A `<meta name="robots" content="noindex, nofollow">` tag on every page. It is on unless `PUBLIC_INDEXABLE=true` (`src/lib/indexing.ts`). The same switch removes the dark "Volunteer-built preview" bar and changes the comment at the top of `robots.txt`.
+2. An `X-Robots-Tag: noindex, nofollow` response header, set in `vercel.json`. It is sent only when the host name ends in `.vercel.app`, so it can't follow the site onto weecycle.org.
 
-To cut over to weecycle.org:
+`robots.txt` is built with the site (`src/pages/robots.txt.ts`), so its `Sitemap:` line always follows `SITE_URL`. The form result pages under `/forms/` stay noindex even on the live site, and the sitemap leaves them out.
 
-1. Set `NOINDEX=false` and `SITE_URL=https://weecycle.org` in your host. This removes the meta tag and the dark "Preview of a volunteer-built redesign" bar.
-2. Optional: delete the `X-Robots-Tag` block (the one with `"has": [{ "type": "host", ... }]`) from `vercel.json`. It already skips weecycle.org.
-3. Update the `Sitemap:` line in `public/robots.txt` to `https://weecycle.org/sitemap-index.xml`.
-4. Make sure every weecycle.org subdomain you still use serves HTTPS. The site sends `Strict-Transport-Security` with `includeSubDomains`, so browsers will refuse plain-HTTP subdomains afterwards. If one can't move to HTTPS, remove `; includeSubDomains` from that header in `vercel.json` first.
-5. Move the WordPress-only forms listed under "Known gaps" first.
-6. Point weecycle.org's DNS at the new host and add the domain in the host's settings.
-7. Update the GitHub OAuth app's homepage and callback URLs to the new domain.
-8. Run `pnpm check:redirects https://weecycle.org` and confirm it passes.
-9. Submit `https://weecycle.org/sitemap-index.xml` in Google Search Console.
+The cutover itself is in [docs/cutover-runbook.md](docs/cutover-runbook.md): DNS at Cloudflare, the exact Vercel records, the Vercel project, environment variables, Search Console, CMS sign-in, form email, rollback and TTLs. Nothing has been attached or changed yet. The weecycle.org DNS, the preview's noindex and the shared `rolln-ai/elf` repository are as they were.
 
 ## Known gaps
 
-These still live only on WordPress. The new site links to them through the settings named below, so they need a new home before WordPress is retired:
+The five forms that lived in WordPress or Bloomerang are rebuilt here ([docs/forms-inventory.md](docs/forms-inventory.md)). What still needs WeeCycle:
 
-| What | Where it lives today | Setting to update | Where the new site links to it |
-| --- | --- | --- | --- |
-| Gear donation receipt form | Gravity Form on `weecycle.org/get-involved/gear-donations/` | `donationReceiptUrl` | "Donation Receipt" section on `/get-involved/gear-donations/#donation-receipt` (the footer links there) |
-| Used car seat donation form | Gravity Form on `/get-involved/gear-donations/car-seat-donations/` | `carSeatFormUrl` | Car seat section on `/get-involved/gear-donations/#car-seats` |
-| Partner ordering portal | Password-protected WordPress page `/partner-login/` | `partnerLoginUrl` | `/partner-login/` on this site (the footer links there) |
-| EZ tax credit form (Next Chapter Capital Campaign) | `/get-involved/ezcp-tax-credit-form/` | none yet | Old URL redirects to `/donate/` |
-| WeeWords newsletter sign-up | Bloomerang form embedded in WordPress | `newsletterUrl` | Hidden until set |
-
-Move the two Gravity Forms to Google Forms or Bloomerang and paste the new links into the settings. For the partner portal, keep WordPress on a subdomain (for example `partners.weecycle.org`) or move ordering elsewhere, then update `partnerLoginUrl`. The EZ tax credit form reports gifts to the state, so it must move before cutover.
+| What | State | What WeeCycle needs to do |
+| --- | --- | --- |
+| Form email (contact, donation receipt, car seat, EZ tax credit, newsletter) | Built. Shows WeeCycle's email and phone until a key is set | Create a SendGrid API key with only "Mail Send" access, then set `SENDGRID_API_KEY` and `FORMS_FROM`. Add the firewall rate limit first (runbook section 5, step 6). |
+| EZ tax credit form | Rebuilt at `/get-involved/ezcp-tax-credit-form/`. Collects the last 4 of SSN/FEIN | Keep SendGrid as the provider (Resend stores message bodies). Confirm who at WeeCycle reads these emails. |
+| Car seat form | Rebuilt at `/get-involved/gear-donations/car-seat-donations/`. The donor gets a plain-text copy to print | Confirm the plain copy is enough to tape to a car seat, compared with Bloomerang's old results email. |
+| Newsletter sign-up | Rebuilt in the footer. Sign-ups arrive by email | Add them to Bloomerang by hand, or allow Bloomerang's widget script in the CSP and use it again. |
+| Partner ordering portal | Password-protected WordPress page `/partner-login/` | Keep WordPress on a subdomain (for example `partners.weecycle.org`) or move ordering elsewhere, then update "Partner login" in the CMS. This is the one tool that cannot move without WeeCycle. |
+| Diaper packing numbers | Get Involved says a $500+ donation covers "60 diaper packages"; the old Diaper Packing Project page says "120" | Confirm which is current. |
 
 Also:
 
@@ -230,7 +229,11 @@ Also:
 
 - [docs/design-review.md](docs/design-review.md): design review of the current art direction, with resolutions and the phone measurement method
 - [docs/design-review-pre-art-direction.md](docs/design-review-pre-art-direction.md): the review of the earlier design system and its fixes
-- [docs/security-review.md](docs/security-review.md): security review and the fixes made
+- [docs/security-review.md](docs/security-review.md): security review and the fixes made, with the Dec 1 addendum on the form endpoint
+- [docs/design-review-modernization.md](docs/design-review-modernization.md): design review of the modernization pass
+- [docs/forms-inventory.md](docs/forms-inventory.md): every form and embed on weecycle.org and where it went
+- [docs/cutover-runbook.md](docs/cutover-runbook.md): the steps to move weecycle.org to this site
+- [docs/cms-editor-guide.md](docs/cms-editor-guide.md): a short guide for WeeCycle's editors
 - [docs/art-direction.md](docs/art-direction.md) and [docs/art-direction-build-notes.md](docs/art-direction-build-notes.md): the current art direction and how the build meets it
 - [docs/brief.md](docs/brief.md): stack and design rationale
 - [docs/before-after.md](docs/before-after.md): what was broken on the old homepage and what changed

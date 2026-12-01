@@ -1,0 +1,41 @@
+---
+// Same URL as weecycle.org's car seat donation form (a Bloomerang interaction
+// form there). Same fields; posts to /api/forms/car-seat, which emails
+// info@weecycle.org and sends the donor the copy to print. Wording is
+// WeeCycle's own.
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SiteForm from '../../../components/SiteForm.astro';
+---
+
+<Base
+  title="Car Seat Donations"
+  description="Fill out WeeCycle's Car Seat Donation Form, then print the email and attach it to each car seat you donate."
+  og="gear-donations"
+  current="involved"
+>
+  <PageHero
+    title="Car Seat Donations"
+    size="h1"
+    crumbs={[
+      { href: '/get-involved/', label: 'Get Involved' },
+      { href: '/get-involved/gear-donations/', label: 'Gear Drop Off' },
+    ]}
+  />
+  <section class="section" id="car-seat-form" aria-label="Car Seat Donation Form">
+    <div class="wrap narrow">
+      <p>After you complete this form, you’ll receive an email with your results – be sure to check your spam folder if it doesn’t appear shortly after submitting. Once you receive the email, print it and securely attach it to your donated car seat.</p>
+      <p><strong>Car seats donated without this email attached cannot be distributed to families in need and will be recycled instead.</strong></p>
+      <SiteForm form="car-seat" hideTitle />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .narrow > p {
+    max-width: 66ch;
+  }
+  .narrow > :global(.site-form) {
+    margin-top: 40px;
+  }
+</style>

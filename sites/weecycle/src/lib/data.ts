@@ -25,8 +25,7 @@ export const site = z.object({
   address: z.object({ street: z.string(), city: z.string(), region: z.string(), postalCode: z.string() }),
   mapUrl: url, phone: z.string(), email: z.string(),
   donateUrl: donationUrl, monthlyUrl: donationUrl, yearEndUrl: donationUrl, volunteerUrl: url, familyShiftUrl: url, gearDriveUrl: url,
-  donationReceiptUrl: url, carSeatFormUrl: url, amazonRegistryUrl: url, shopUrl: url, partnerLoginUrl: url,
-  newsletterUrl: optionalUrl,
+  amazonRegistryUrl: url, shopUrl: url, partnerLoginUrl: url,
   social: z.object({ facebook: url, instagram: url, linkedin: url }),
 }).parse(siteRaw);
 

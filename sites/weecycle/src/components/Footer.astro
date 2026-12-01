@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo-weecycle-vert-tagline-color.png';
 import { site, phoneHref } from '../lib/data';
+import SiteForm from './SiteForm.astro';
 const year = new Date().getFullYear();
 ---
 
@@ -34,7 +35,7 @@ const year = new Date().getFullYear();
         <li><a href="/get-involved/volunteer/">Volunteer</a></li>
         <li><a href="/get-involved/gear-donations/">Donate Gear</a></li>
         <li><a href="/donate/">Donate Funds</a></li>
-        <li><a href="/get-involved/gear-donations/#donation-receipt">Donation Receipt</a></li>
+        <li><a href="/get-involved/gear-donations/#donation-forms">Donation Receipt</a></li>
         <li><a href={`mailto:${site.email}?subject=Becoming%20a%20partner%20organization`}>Email us to learn more about becoming a partner organization</a></li>
       </ul>
     </nav>
@@ -48,6 +49,14 @@ const year = new Date().getFullYear();
         <li><a href="/partner-login/">Partner Login</a></li>
       </ul>
     </nav>
+  </div>
+  <!-- "Get the Latest News", the email sign-up in weecycle.org's footer
+       (a Bloomerang widget there). Same fields; posts to /api/forms/newsletter. -->
+  <div class="wrap grid news" id="newsletter">
+    <h2 class="t-h3 news-title" id="news-title">Get the Latest News</h2>
+    <div class="news-form">
+      <SiteForm form="newsletter" hideTitle />
+    </div>
   </div>
   <div class="wrap legal">
     <p>© {year} WeeCycle. All rights reserved.</p>
@@ -143,6 +152,24 @@ const year = new Date().getFullYear();
     gap: 20px;
     margin-top: 18px;
     font-weight: 600;
+  }
+  .news {
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--hairline);
+    font-size: 1rem;
+  }
+  .news-title {
+    grid-column: 1 / span 4;
+  }
+  .news-form {
+    grid-column: 6 / -1;
+  }
+  @media (max-width: 960px) {
+    .news-title,
+    .news-form {
+      grid-column: 1 / -1;
+    }
   }
   .legal {
     margin-top: 48px;

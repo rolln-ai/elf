@@ -21,7 +21,7 @@
 import { Picture } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Arrow from './Arrow.astro';
-import { site, gear, help, campaign } from '../lib/data';
+import { site, gear, help, campaign, home } from '../lib/data';
 import { getPhoto } from '../lib/images';
 
 const story = (await getCollection('stories')).filter((s) => s.data.featured).sort((a, b) => a.data.order - b.data.order)[0];
@@ -34,8 +34,8 @@ type Chapter = { id: string; title?: string; text: string; photo: string; alt: s
 const chapters: Chapter[] = [
   {
     id: 'collect',
-    title: 'We Collect',
-    text: 'WeeCycle collects new and gently used baby gear during Gear Collection events held at our Warehouse weekly.',
+    title: home.journey.collect.title,
+    text: home.journey.collect.text,
     photo: 'gear-drive-strollers',
     alt: 'Donated strollers, car seats and baby gear lined up at a WeeCycle gear drive',
     caption: 'Strollers and car seats dropped off at a WeeCycle gear drive.',
@@ -45,8 +45,8 @@ const chapters: Chapter[] = [
   {
     id: 'clean',
     // From WeeCycle's own sentence: "carefully inspected, disinfected and cleaned".
-    title: 'Inspected and Cleaned',
-    text: 'All donated gear is carefully inspected, disinfected and cleaned for our recipient families.',
+    title: home.journey.clean.title,
+    text: home.journey.clean.text,
     photo: 'sorting-clothes',
     alt: 'A volunteer sorting donated baby clothes at the WeeCycle warehouse',
     caption: 'Sorting donated baby clothes at the WeeCycle warehouse.',
@@ -55,8 +55,8 @@ const chapters: Chapter[] = [
   },
   {
     id: 'partner',
-    title: 'We Partner',
-    text: 'WeeCycle partners with nonprofit organizations throughout the state of Colorado to distribute baby gear to families.',
+    title: home.journey.partner.title,
+    text: home.journey.partner.text,
     photo: 'distribution-table',
     alt: 'WeeCycle volunteers in orange aprons handing out supplies at a distribution table',
     caption: 'Volunteers and partners at a WeeCycle distribution table.',
@@ -65,8 +65,8 @@ const chapters: Chapter[] = [
   },
   {
     id: 'distribute',
-    title: 'We Distribute',
-    text: 'WeeCycle distributes essential baby gear through a network of nonprofit partner organizations.',
+    title: home.journey.distribute.title,
+    text: home.journey.distribute.text,
     photo: 'stroller-market',
     alt: 'A toddler in a stroller at a WeeCycle Mobile Baby Essentials market',
     caption: 'A stroller at a Mobile Baby Essentials market.',

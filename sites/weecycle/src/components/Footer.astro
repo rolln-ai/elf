@@ -5,6 +5,9 @@ import { site, phoneHref } from '../lib/data';
 import SiteForm from './SiteForm.astro';
 import DemoNote from './DemoNote.astro';
 import { indexable } from '../lib/indexing';
+import { getCollection } from 'astro:content';
+// The News link appears once the CMS has a news post.
+const hasNews = (await getCollection('news')).length > 0;
 const year = new Date().getFullYear();
 ---
 
@@ -46,6 +49,7 @@ const year = new Date().getFullYear();
       <ul>
         <li><a href="/about-us/">About Us</a></li>
         <li><a href="/programs/">Programs</a></li>
+        {hasNews && <li><a href="/news/">News</a></li>}
         <li><a href="/contact/">Contact</a></li>
         <li><a href={site.shopUrl} rel="noopener">Shop</a></li>
         <li><a href="/partner-login/">Partner Login</a></li>

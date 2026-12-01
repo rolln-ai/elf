@@ -49,4 +49,32 @@ const stories = defineCollection({
   }),
 });
 
-export const collections = { distributions, partners, stories };
+// WeeCycle's own events (fundraisers, community events). Hidden on the site
+// once they end; past entries can stay in the CMS.
+const events = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/events' }),
+  schema: z.object({
+    title: z.string(),
+    start: z.coerce.date(),
+    end: z.coerce.date().optional(),
+    location: z.string().default(''),
+    address: z.string().default(''),
+    summary: z.string().default(''),
+    link: optionalHttps,
+    linkLabel: z.string().default(''),
+  }),
+});
+
+// News posts. The News pages exist only once there is at least one post.
+const news = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    summary: z.string().default(''),
+    image: z.string().optional(),
+    imageAlt: z.string().default(''),
+  }),
+});
+
+export const collections = { distributions, partners, stories, events, news };

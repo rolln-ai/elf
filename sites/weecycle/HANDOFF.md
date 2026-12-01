@@ -74,10 +74,11 @@ Other commands:
 
 ## Edit content
 
-Open `/admin/` on the live site and sign in with GitHub. Your GitHub account must have write access to the content repository.
+Open `/admin/` on the live site and sign in with GitHub. Your GitHub account must have write access to the content repository. [docs/cms-editor-guide.md](docs/cms-editor-guide.md) is the staff guide: what can be edited, how to add a distribution or an event, and how logging in works on the demo and after cutover.
 
 | In the CMS | What it changes | File |
 | --- | --- | --- |
+| Site settings → Home page | Headline (with the underlined words), sentence under it, the two cards, the distributions title, the four journey steps, the Our Village title and intro | `src/content/settings/home.json` |
 | Site settings → Holiday / seasonal campaign | The teal campaign band on the home page. Turn it off with the first switch. | `src/content/settings/campaign.json` |
 | Site settings → Impact numbers | Home page numbers and the year-by-year bars on About Us | `src/content/settings/impact.json` |
 | Site settings → Gear donations | Collection hours, Saturday dates, closures, accepted items, drop-off locations | `src/content/settings/gear.json` |
@@ -86,6 +87,8 @@ Open `/admin/` on the live site and sign in with GitHub. Your GitHub account mus
 | Site settings → Team and board | Staff and board lists | `src/content/settings/team.json` |
 | Site settings → Contact details and links | Address, phone, email, donation forms, volunteer and registry links, social links | `src/content/settings/site.json` |
 | Distribution events | One entry per Mobile Baby Essentials distribution | `src/content/distributions/*.md` |
+| Events | WeeCycle's own events (fundraisers, community events), listed on Get Involved under Upcoming Events. They hide after they end, or 12 hours after the start if no end is set. | `src/content/events/*.md` |
+| News | News posts. `/news/` and the footer "News" link exist only once there is a post. | `src/content/news/*.md` |
 | Partner organizations | The searchable partner directory (77 partners at handoff) | `src/content/partners/*.json` |
 | Stories and quotes | Quotes from families and volunteers. "Feature on the home page" picks the home page story. | `src/content/stories/*.md` |
 

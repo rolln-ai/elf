@@ -7,7 +7,7 @@ import Journey from '../components/Journey.astro';
 import VillageTiers from '../components/VillageTiers.astro';
 import NextDistribution from '../components/NextDistribution.astro';
 import Arrow from '../components/Arrow.astro';
-import { site, campaign, impact, fmt } from '../lib/data';
+import { site, campaign, impact, home, fmt } from '../lib/data';
 import { getPhoto } from '../lib/images';
 
 const jsonLd = [
@@ -40,28 +40,28 @@ const partners = (await getCollection('partners'))
     <div class="wrap grid hero-grid">
       <div class="hero-text">
         <h1 class="hero-title t-display-xl page-title">
-          <span>Connecting</span>
+          <span>{home.heroLine1}</span>
           <span
             ><span class="wee"
-              >wee ones<svg class="wee-line" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"
+              >{home.heroUnderlined}<svg class="wee-line" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"
                 ><path d="M3 15.5c26-3.2 52-4.6 79-3.9 22 .6 40 2.6 63 2.4 31-.3 54-4.4 83-5.1 25-.6 46 .7 69 3.3" pathLength="1"
                 /></svg
               ></span
-            > to</span
+            >{home.heroLine2End && ` ${home.heroLine2End}`}</span
           >
-          <span>baby essentials</span>
+          <span>{home.heroLine3}</span>
         </h1>
-        <p class="hero-lede t-lede">{site.description}</p>
+        <p class="hero-lede t-lede">{home.heroIntro}</p>
         <div class="doors" data-bar-after>
           <a class="door door-help press" href="/get-help/">
-            <span class="door-title">Find Help &amp; Support</span>
+            <span class="door-title">{home.helpDoor.title}</span>
             <span class="chip"><Arrow /></span>
-            <span class="door-text">Diapers, wipes, baby food, formula and baby gear for Colorado families. No documentation is required.</span>
+            <span class="door-text">{home.helpDoor.text}</span>
           </a>
           <a class="door door-involved press" href="/get-involved/">
-            <span class="door-title">Donate Gear &amp; Get Involved</span>
+            <span class="door-title">{home.involvedDoor.title}</span>
             <span class="chip"><Arrow /></span>
-            <span class="door-text">Donate gear, donate time or donate funds to Colorado families.</span>
+            <span class="door-text">{home.involvedDoor.text}</span>
           </a>
         </div>
         <div class="hero-next">
@@ -125,7 +125,7 @@ const partners = (await getCollection('partners'))
   <!-- 3. Next distributions -->
   <section class="section next" aria-labelledby="next-title">
     <div class="wrap grid">
-      <h2 id="next-title" class="t-h2 sec-title sticky-title">Upcoming Distribution Events</h2>
+      <h2 id="next-title" class="t-h2 sec-title sticky-title">{home.distributionsTitle}</h2>
       <div class="sec-body">
         <EventList max={3} compact />
         <p class="next-more"><a class="link" href="/get-help/distribution-calendar/">Distribution Calendar <Arrow /></a></p>
@@ -180,8 +180,8 @@ const partners = (await getCollection('partners'))
   <section class:list={['village', campaign.enabled ? 'section' : 'band-kraft']} aria-labelledby="village-title">
     <div class="wrap grid">
       <div class="sec-title sticky-title">
-        <h2 id="village-title" class="t-h2">Give Monthly with “Our Village”</h2>
-        <p class="village-lede">Join “Our Village” monthly donors and support our community all year long! Your donation supports your community and Colorado families in need.</p>
+        <h2 id="village-title" class="t-h2">{home.villageTitle}</h2>
+        <p class="village-lede">{home.villageIntro}</p>
       </div>
       <div class="sec-body">
         <VillageTiers />

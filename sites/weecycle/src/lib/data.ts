@@ -8,6 +8,7 @@ import gearRaw from '../content/settings/gear.json';
 import villageRaw from '../content/settings/village.json';
 import helpRaw from '../content/settings/help.json';
 import teamRaw from '../content/settings/team.json';
+import homeRaw from '../content/settings/home.json';
 
 // Links must be https (no javascript:, no plain http). Money links may only
 // point at WeeCycle's own donation hosts, so a bad edit fails the build.
@@ -68,6 +69,16 @@ export const team = z.object({
   staff: z.array(z.object({ name: z.string(), role: z.string(), photo: z.string().default('') })),
   board: z.array(z.string()),
 }).parse(teamRaw);
+
+// Home page copy (CMS: Site settings → Home page).
+const line = z.string().min(1);
+const titled = z.object({ title: line, text: line });
+export const home = z.object({
+  heroLine1: line, heroUnderlined: line, heroLine2End: z.string().default(''), heroLine3: line, heroIntro: line,
+  helpDoor: titled, involvedDoor: titled, distributionsTitle: line,
+  journey: z.object({ collect: titled, clean: titled, partner: titled, distribute: titled }),
+  villageTitle: line, villageIntro: line,
+}).parse(homeRaw);
 
 export const fmt = (n: number) => n.toLocaleString('en-US');
 export const phoneHref = (p: string) => 'tel:+1' + p.replace(/\D/g, '');

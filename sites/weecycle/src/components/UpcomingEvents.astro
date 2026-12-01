@@ -1,0 +1,74 @@
+---
+// WeeCycle's own events from the CMS "Events" collection, soonest first.
+// Ended events are left out at build time (with a day of slack) and hidden
+// in the browser by site.ts as soon as their end time passes, so a stale
+// build never shows a past event. No end time: hidden 12 hours after start.
+import { getCollection } from 'astro:content';
+import Arrow from './Arrow.astro';
+
+const tz = 'America/Denver';
+const now = Date.now();
+const endOf = (start: Date, end?: Date) => (end ?? new Date(start.getTime() + 12 * 3600 * 1000));
+const events = (await getCollection('events'))
+  .map((e) => ({ ...e.data, id: e.id, ends: endOf(e.data.start, e.data.end) }))
+  .filter((e) => e.ends.getTime() > now - 24 * 3600 * 1000)
+  .sort((a, b) => a.start.getTime() - b.start.getTime());
+const date = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: tz });
+const time = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: tz });
+---
+
+{
+  events.length > 0 && (
+    <ul class="ev-list" data-event-list>
+      {events.map((e) => (
+        <li class="ev" data-ends={e.ends.toISOString()}>
+          <p class="ev-when">
+            <time datetime={e.start.toISOString()}>
+              {date.format(e.start)}, {time.format(e.start)}
+              {e.end && ` to ${time.format(e.end)}`}
+            </time>
+          </p>
+          <h4 class="ev-title">{e.title}</h4>
+          {(e.location || e.address) && <p class="ev-where">{[e.location, e.address].filter(Boolean).join(', ')}</p>}
+          {e.summary && <p class="ev-summary">{e.summary}</p>}
+          {e.link && (
+            <a class="link" href={e.link} rel="noopener">
+              {e.linkLabel || 'Details'}
+              <span class="sr-only">: {e.title}</span> <Arrow />
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .ev-list {
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .ev {
+    padding-block: 16px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .ev-when {
+    margin: 0 0 4px;
+    font-family: var(--font-time);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--plum);
+  }
+  .ev-title {
+    margin: 0 0 6px;
+    font-size: var(--h3);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .ev-where,
+  .ev-summary {
+    margin: 0 0 6px;
+  }
+</style>

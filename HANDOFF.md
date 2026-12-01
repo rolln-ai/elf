@@ -140,3 +140,4 @@ Still optional, for Haydn: connect Vercel's Git integration with production bran
 | 2026-11-30 | `33fa5c7` (pushed): share card redrawn as Before/After phone screens | `dpl_9Tkqx21pC722gWqTQtRZZiY5uSrs` | https://elf-day-hub.vercel.app |
 | 2026-11-30 | `8aa6e66` (pushed): WeeCycle after set recaptured after D8 | `dpl_CC8rSKnmQesFQGxVUQ4nKFvXmPDH` | https://elf-day-hub.vercel.app |
 | 2026-12-01 | `9e09222` (pushed): WeeCycle after set recaptured after the type-and-balance pass | `dpl_3S4jnLhZZjGu9qUXtzDGtjm6KbpU` | https://elf-day-hub.vercel.app |
+| 2026-12-01 | `9d30333` (pushed): WeeCycle after set recaptured after the modernization pass | `dpl_GVFRcJxgXvPu9QMic3GYwF2GBFrJ` | https://elf-day-hub.vercel.app |

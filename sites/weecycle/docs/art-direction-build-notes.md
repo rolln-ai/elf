@@ -30,7 +30,7 @@ What the build thread did with [art-direction.md](art-direction.md). First measu
 - **Leader lines** are plum with a thin paper halo so they read on both light and dark parts of a photo.
 - **`gear-drive-strollers`** (600×600) is shown at its native size in chapter 1, never upscaled.
 - **The ink section's figures** go from weight 200 to 900 as they enter, in CSS. The digits are static text.
-- **The action bar's "Get involved"** is orange, matching the orange giving door it leads to. Teal "Get help" matches the family door.
+- **The action bar's "Get involved"** was orange at first, to match the orange door. After design review D8, Haydn kept orange for money only. The door is now ink and the bar button paper. Teal "Get help" matches the family door.
 - **Programs green, partner green pills, and tinted bands** are all removed. "Accepting new clients" is an ink Label in the partner index.
 - **Share images** were regenerated. Each is the page's own H1 in Catamaran 900 (the home card keeps the two-tone statement), the logo, and one uncropped photo. There is no frame, eyebrow or mask. Card titles now match the page H1s instead of the summaries the old cards used.
 

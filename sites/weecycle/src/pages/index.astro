@@ -54,7 +54,7 @@ const campaignPhoto = campaign.pillars[1]?.image ?? campaign.pillars[0]?.image;
         <span class="door-text">Diapers, wipes, baby food, formula and baby gear for Colorado families. No documentation is required.</span>
         <Arrow />
       </a>
-      <a class="door door-give" href="/get-involved/">
+      <a class="door door-involved" href="/get-involved/">
         <span class="door-title">Donate Gear &amp; Get Involved</span>
         <span class="door-text">Donate gear, donate time or donate funds to Colorado families.</span>
         <Arrow />
@@ -208,11 +208,14 @@ const campaignPhoto = campaign.pillars[1]?.image ?? campaign.pillars[0]?.image;
   .door-help:hover {
     background: var(--teal-hover);
   }
-  .door-give {
-    background: var(--orange);
+  /* Ink, not orange: this door covers gear, time and money, and orange is
+     reserved for actions that go straight to a donation form. */
+  .door-involved {
+    background: var(--ink);
+    color: var(--paper);
   }
-  .door-give:hover {
-    background: var(--orange-hover);
+  .door-involved:hover {
+    background: var(--plum);
   }
   .door-title {
     font-family: var(--font-display);

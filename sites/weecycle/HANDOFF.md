@@ -2,7 +2,7 @@
 
 This rebuild was made as a gift for WeeCycle on Giving Tuesday, Dec 1, 2026. The copy, photos and numbers come from weecycle.org, WeeCycle's own Qgiv donation forms, and its 2026 year-end campaign. The exceptions are short interface labels written for this site: "What you need to know", "Who to contact", "Impact by year and annual reports", "More ways to get involved", the filter labels in the partner directory, the preview banner, and the 404 page. The demo is noindexed so it never competes with your current site in search.
 
-> Status: the design and security red-team reviews are done and their findings are fixed or explicitly deferred ([docs/design-review.md](docs/design-review.md), [docs/security-review.md](docs/security-review.md)). On Nov 30, 2026 the site was then rebuilt to a new art direction ([docs/art-direction.md](docs/art-direction.md), build notes in [docs/art-direction-build-notes.md](docs/art-direction-build-notes.md)). A fresh design review of that rebuild ([docs/design-review.md](docs/design-review.md)) found two phone failures. Both are now addressed on deploy `dpl_5rkDXAcjiYoBfaHvk5jz2pUKHvZZ`. Donate today now sits at 984px on a phone, and the home page is 8,780px. That is still over the 7,500px target, and the art director decides whether to move it. The review of the earlier design system is in [docs/design-review-pre-art-direction.md](docs/design-review-pre-art-direction.md).
+> Status: the design and security red-team reviews are done and their findings are fixed or explicitly deferred ([docs/design-review.md](docs/design-review.md), [docs/security-review.md](docs/security-review.md)). On Nov 30, 2026 the site was then rebuilt to a new art direction ([docs/art-direction.md](docs/art-direction.md), build notes in [docs/art-direction-build-notes.md](docs/art-direction-build-notes.md)). A fresh design review of that rebuild ([docs/design-review.md](docs/design-review.md)) found two phone failures, and both are fixed. Donate today now sits at 984px on a phone. Haydn accepted the 8,780px phone home height as built, retiring the old 7,500px target, so no WeeCycle copy or event rows were cut. He also decided two open questions. Orange now means money only, so the Get Involved door is ink. During the holiday campaign, `/donate/` uses the year-end form. The current preview is deploy `dpl_GawgvT6BW25P7F4hCkyKT9bT19zZ`. The review of the earlier design system is in [docs/design-review-pre-art-direction.md](docs/design-review-pre-art-direction.md).
 
 ## What you received
 
@@ -222,8 +222,7 @@ Also:
 - The 2024 pounds-of-gear figure differs between weecycle.org's home (945,577, "pounds of gear diverted from landfills") and its About page (945,576, "Gear Distributed (lbs)"). Both are shown here exactly as WeeCycle publishes them. Please confirm which is right.
 - The home page journey shows WeeCycle's process in the order an item travels (Collect, Partner, Distribute). WeeCycle's own pages list Partner, Collect, Distribute. Please confirm the order.
 - The only photo of donated gear before cleaning (`gear-drive-strollers.jpg`) is 600×600, so the journey shows it at that size rather than enlarging it. A larger photo of a gear drop-off would make that first chapter stronger.
-- The orange door "Donate Gear & Get Involved" and the phone bar's orange "Get involved" go to Get Involved, which covers gear, time and money. The art direction says orange means money and also specifies the orange door. This is left for the art director and WeeCycle (design review D8).
-- During the holiday campaign, home sends Donate today to the year-end form (`/for/v5thab/`), while Donate Today on `/donate/` uses the general form (`/for/weecycle/`). Should Giving Tuesday visitors on `/donate/` get the year-end form while the campaign is on? (design review D13)
+- Which donation form each button uses: while **Holiday campaign** is on in the CMS, Donate today on home, the journey's Donate, and Donate Today and Be A Difference Maker on `/donate/` all go to the campaign link (now the year-end form, `/for/v5thab/`). Turn the campaign off after Dec 31 and they all return to the general form, `/for/weecycle/`, with no other edits. Our Village links always use `/for/ourvillage/`.
 - The site is English only, as is weecycle.org without its machine-translation widget. Spanish needs a real translation from WeeCycle, not new copy from us.
 
 ## Design and security reviews
@@ -234,3 +233,7 @@ Also:
 - [docs/art-direction.md](docs/art-direction.md) and [docs/art-direction-build-notes.md](docs/art-direction-build-notes.md): the current art direction and how the build meets it
 - [docs/brief.md](docs/brief.md): stack and design rationale
 - [docs/before-after.md](docs/before-after.md): what was broken on the old homepage and what changed
+
+## What the build cost
+
+[usage.json](usage.json) records the model usage for this rebuild, priced at public API list rates as of Nov 30, 2026. It is not a bill. As of 8:18 PM America/Denver on Nov 30 it is $88.13: 271.2M tokens on Claude Opus 5.5 across six T3 threads. The build thread cost $63.63, plus $0.32 for an earlier build thread that was stopped and relaunched. Art direction cost $6.00, the first design review $9.35, the second design review $6.39 and the security review $2.45. Regenerate it with `elf-usage.py` from the repository root (see `token-tracking.md`).

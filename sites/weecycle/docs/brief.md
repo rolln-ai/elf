@@ -31,7 +31,7 @@ The idea: WeeCycle exists so that a stroller one family outgrew becomes the stro
 
 ### Color
 
-Six tokens. Paper `#FFF8F0` is the background, ink `#2B1E36` the text, and plum `#4B3A5C` the secondary text and leader lines. Orange `#EE7A10` fills only money actions (header Donate, Donate today, Donate, Join Our Village, the giving door). Teal `#41BCC8` fills only the family path (Find Help & Support, Distribution Calendar, Get help). Peach `#F8AE6E` colors only the impact numbers on the one ink section. No tints, no green, and no dashed lines. Hairlines are `1px solid rgba(43, 30, 54, 0.18)`.
+Six tokens. Paper `#FFF8F0` is the background, ink `#2B1E36` the text, and plum `#4B3A5C` the secondary text and leader lines. Orange `#EE7A10` fills only money actions (header Donate, Donate today, Donate, Join Our Village). The "Donate Gear & Get Involved" door is ink, and the phone bar's "Get involved" is paper, because Get Involved covers gear and time as well as money (Haydn's call on design review D8). Teal `#41BCC8` fills only the family path (Find Help & Support, Distribution Calendar, Get help). Peach `#F8AE6E` colors only the impact numbers on the one ink section. No tints, no green, and no dashed lines. Hairlines are `1px solid rgba(43, 30, 54, 0.18)`.
 
 ### Layout
 

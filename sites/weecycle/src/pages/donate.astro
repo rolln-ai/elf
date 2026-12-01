@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import VillageTiers from '../components/VillageTiers.astro';
 import Arrow from '../components/Arrow.astro';
-import { site, village } from '../lib/data';
+import { site, village, campaign } from '../lib/data';
 
 const sounds = [
   'The gentle snores and sighs of a baby sleeping in their crib.',
@@ -17,6 +17,10 @@ const gifts = [
   'Provide a seasonal wardrobe for a child to make sure they are dressed warmly during the Colorado winter',
   'Give a grandmother a way to safely transport her grandchild',
 ];
+// While the holiday campaign is on (CMS: Holiday campaign), Donate Today and
+// Be A Difference Maker go to the same year-end form as the home page;
+// otherwise to the general form.
+const donateTodayUrl = campaign.enabled ? campaign.primaryUrl : site.donateUrl;
 const ways = [
   'Gift of Securities',
   'Gift of Stock',
@@ -44,7 +48,7 @@ const ways = [
     photoAlt="A WeeCycle volunteer in an orange apron hands a pack of diapers to a mom at a distribution"
     caption="Diapers handed over at a Mobile Baby Essentials distribution."
   >
-    <a class="btn btn-give" href={site.donateUrl} rel="noopener">Donate Today <Arrow /></a>
+    <a class="btn btn-give" href={donateTodayUrl} rel="noopener">Donate Today <Arrow /></a>
   </PageHero>
 
   <section class="section" aria-labelledby="sounds-title">
@@ -63,7 +67,7 @@ const ways = [
         <ul class="rows">
           {gifts.map((g) => <li>{g}</li>)}
         </ul>
-        <p class="after"><a class="link" href={site.donateUrl} rel="noopener">Be A Difference Maker <Arrow /></a></p>
+        <p class="after"><a class="link" href={donateTodayUrl} rel="noopener">Be A Difference Maker <Arrow /></a></p>
       </div>
     </div>
   </section>

@@ -1,0 +1,289 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo-weecycle.png';
+import { site, phoneHref } from '../lib/data';
+
+interface Props {
+  current?: string;
+}
+const { current } = Astro.props;
+const nav = [
+  { href: '/get-help/', label: 'Get Help', key: 'help' },
+  { href: '/get-involved/', label: 'Get Involved', key: 'involved' },
+  { href: '/programs/', label: 'Programs', key: 'programs' },
+  { href: '/about-us/', label: 'About Us', key: 'about' },
+  { href: '/contact/', label: 'Contact', key: 'contact' },
+  // WeeCycle's merchandise shop on Bonfire, labelled "Shop" as on
+  // weecycle.org's header. Opens in the same tab.
+  { href: site.shopUrl, label: 'Shop', key: 'shop', external: true },
+];
+---
+
+<!-- Paper, solid. 72px at rest; 64px once scrolled (sticks 8px higher, so
+     nothing below shifts). Hides on scroll down past 480px and shows on
+     scroll up (site.ts headerAutoHide), never under reduced motion. On
+     phones the nav is a full-height sheet below the header. -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" class="brand" aria-label="WeeCycle home">
+      <Image src={logo} alt="WeeCycle" width={176} height={45} loading="eager" fetchpriority="high" />
+    </a>
+    <a class="btn btn-give donate donate-bar" href="/donate/" aria-current={current === 'donate' ? 'page' : undefined}>Donate</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="nav" aria-label="Main">
+      <ul>
+        {
+          nav.map((n, i) => (
+            <li style={`--i:${i}`}>
+              <a href={n.href} aria-current={current === n.key ? 'page' : undefined} rel={n.external ? 'noopener' : undefined}>
+                {n.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="btn btn-give donate" href="/donate/" aria-current={current === 'donate' ? 'page' : undefined}>Donate</a>
+      <p class="sheet-contact">
+        <a href={phoneHref(site.phone)}>{site.phone}</a>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--paper) var(--grain);
+    border-bottom: 1px solid transparent;
+  }
+  :global(.scrolled) .site-header {
+    top: -8px;
+    border-bottom-color: var(--hairline-soft);
+  }
+  /* Over the home ink band the hairline goes, so light text sliding under
+     the paper header is never crossed by a line (the old strikethrough). */
+  :global(.header-on-ink) .site-header {
+    border-bottom-color: transparent;
+  }
+  :global(.header-hidden) .site-header {
+    transform: translateY(-100%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header {
+      transition:
+        border-color 0.3s,
+        top var(--t-ui) var(--ease),
+        transform var(--t-ui) var(--ease);
+    }
+    .brand img {
+      transition: transform var(--t-ui) var(--ease);
+    }
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 72px;
+    padding-top: 8px;
+  }
+  .brand img {
+    width: 150px;
+    height: auto;
+    transform-origin: left center;
+  }
+  :global(.scrolled) .brand img {
+    transform: scale(0.88);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2.2vw, 32px);
+  }
+  .nav ul {
+    display: flex;
+    gap: clamp(12px, 1.95vw, 28px);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  /* Nav underline draws left to right on hover (M9); the active page keeps
+     a 2px ink underline 6px below the baseline. */
+  .nav ul a {
+    display: inline-block;
+    padding: 10px 2px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1;
+    color: var(--ink);
+    text-decoration: none;
+    background: linear-gradient(var(--ink), var(--ink)) 0 calc(100% - 6px) / 0 2px no-repeat;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .nav ul a {
+      transition: background-size var(--t-hover) var(--ease);
+    }
+  }
+  .nav ul a:hover,
+  .nav ul a:focus-visible,
+  .nav ul a[aria-current='page'] {
+    background-size: 100% 2px;
+  }
+  .donate {
+    min-height: 40px;
+    padding-inline: 16px;
+    font-size: 1rem;
+  }
+  /* Donate on /donate/ (N5): the same 2px ink underline, 6px below. */
+  .donate[aria-current='page'] {
+    position: relative;
+  }
+  .donate[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -8px;
+    border-top: 2px solid var(--ink);
+  }
+  .sheet-contact {
+    display: none;
+  }
+  .menu-btn,
+  .donate-bar {
+    display: none;
+  }
+
+  /* Phones */
+  @media (max-width: 920px) {
+    .brand img {
+      width: 132px;
+    }
+    :global(.js) .donate-bar {
+      display: inline-flex;
+      margin-left: auto;
+      align-self: center;
+    }
+    :global(.js) .nav .donate {
+      display: none;
+    }
+    :global(.js) .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 76px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      font: 600 1rem var(--font-body);
+      cursor: pointer;
+    }
+    /* Without JS the nav is simply listed under the bar. */
+    .bar {
+      flex-wrap: wrap;
+    }
+    .nav {
+      flex-basis: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      padding: 4px 0 20px;
+    }
+    .nav ul {
+      flex-direction: column;
+      gap: 0;
+    }
+    .nav ul a {
+      display: block;
+      padding: 10px 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: var(--h2);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      background: none;
+    }
+    .nav ul a[aria-current='page'] {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 6px;
+    }
+    /* With JS: a full-height sheet below the header (M12). */
+    :global(.js) .nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: var(--sheet-top, 72px);
+      bottom: 0;
+      z-index: 70;
+      padding: 24px var(--margin) calc(24px + env(safe-area-inset-bottom));
+      background: var(--paper) var(--grain);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    :global(.js) .nav.open {
+      display: flex;
+    }
+    :global(.js) .nav ul {
+      gap: 20px;
+    }
+    :global(.js) .nav ul a {
+      padding: 0;
+    }
+    :global(.js) .nav .donate {
+      display: flex;
+      justify-content: center;
+      min-height: 56px;
+      margin-top: auto;
+      font-size: 1.0625rem;
+    }
+    :global(.js) .nav .donate[aria-current='page']::after {
+      display: none;
+    }
+    :global(.js) .sheet-contact {
+      display: grid;
+      gap: 6px;
+      margin: 8px 0 0;
+      font-size: var(--small);
+    }
+    .sheet-contact a {
+      color: var(--ink);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      :global(.js) .nav.open {
+        animation: sheet-open var(--t-ui) var(--ease) both;
+      }
+      :global(.js) .nav.open li {
+        animation: sheet-link var(--t-ui) var(--ease) both;
+        animation-delay: calc(var(--i, 0) * 30ms);
+      }
+      @keyframes sheet-open {
+        from {
+          clip-path: inset(0 0 100% 0);
+        }
+        to {
+          clip-path: inset(0 0 0 0);
+        }
+      }
+      @keyframes sheet-link {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+      }
+    }
+  }
+  @media (min-width: 921px) {
+    .menu-btn {
+      display: none !important;
+    }
+  }
+</style>

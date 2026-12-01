@@ -1,0 +1,3580 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^.+\\.vercel\\.app$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:[a-vx-z0-9-][a-z0-9-]*|w(?:[a-vx-z0-9-][a-z0-9-]*)?|ww(?:[a-vx-z0-9-][a-z0-9-]*)?|www[a-z0-9-]+)\\.elf\\.rolln\\.ai$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        }
+      ]
+    },
+    {
+      "source": "/((?!admin(?:/|$)|api/).*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/admin/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com https://*.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://api.github.com https://github.com; frame-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^elf-weecycle\\.vercel\\.app$"
+        }
+      ],
+      "destination": "https://weecycle.elf.rolln.ai/$1",
+      "statusCode": 301
+    },
+    {
+      "source": "/2025-colorado-gives-day{/}?",
+      "destination": "/donate/#more-ways",
+      "statusCode": 301
+    },
+    {
+      "source": "/ABOUT-US{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/About-us{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/supporters{/}?",
+      "destination": "/about-us/#supporters",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/uncategorized",
+      "destination": "/category/uncategorized/",
+      "statusCode": 301
+    },
+    {
+      "source": "/colorado-gives-day{/}?",
+      "destination": "/donate/#more-ways",
+      "statusCode": 301
+    },
+    {
+      "source": "/comments/feed",
+      "destination": "/comments/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Contact{/}?",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/adams{/}?",
+      "destination": "/get-help/partners/?county=adams",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/alamosa{/}?",
+      "destination": "/get-help/partners/?county=alamosa",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/arapahoe{/}?",
+      "destination": "/get-help/partners/?county=arapahoe",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/archuleta{/}?",
+      "destination": "/get-help/partners/?county=archuleta",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/baca{/}?",
+      "destination": "/get-help/partners/?county=baca",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/bent{/}?",
+      "destination": "/get-help/partners/?county=bent",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/boulder{/}?",
+      "destination": "/get-help/partners/?county=boulder",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/broomfield{/}?",
+      "destination": "/get-help/partners/?county=broomfield",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/chaffee{/}?",
+      "destination": "/get-help/partners/?county=chaffee",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/cheyenne{/}?",
+      "destination": "/get-help/partners/?county=cheyenne",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/clear-creek{/}?",
+      "destination": "/get-help/partners/?county=clear-creek",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/conejos{/}?",
+      "destination": "/get-help/partners/?county=conejos",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/costilla{/}?",
+      "destination": "/get-help/partners/?county=costilla",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/crowley{/}?",
+      "destination": "/get-help/partners/?county=crowley",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/custer{/}?",
+      "destination": "/get-help/partners/?county=custer",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/delta{/}?",
+      "destination": "/get-help/partners/?county=delta",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/denver{/}?",
+      "destination": "/get-help/partners/?county=denver",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/dolores{/}?",
+      "destination": "/get-help/partners/?county=dolores",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/douglas{/}?",
+      "destination": "/get-help/partners/?county=douglas",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/eagle{/}?",
+      "destination": "/get-help/partners/?county=eagle",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/el-paso{/}?",
+      "destination": "/get-help/partners/?county=el-paso",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/elbert{/}?",
+      "destination": "/get-help/partners/?county=elbert",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/fremont{/}?",
+      "destination": "/get-help/partners/?county=fremont",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/garfield{/}?",
+      "destination": "/get-help/partners/?county=garfield",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/gilpin{/}?",
+      "destination": "/get-help/partners/?county=gilpin",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/grand{/}?",
+      "destination": "/get-help/partners/?county=grand",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/gunnison{/}?",
+      "destination": "/get-help/partners/?county=gunnison",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/hinsdale{/}?",
+      "destination": "/get-help/partners/?county=hinsdale",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/huerfano{/}?",
+      "destination": "/get-help/partners/?county=huerfano",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/jackson{/}?",
+      "destination": "/get-help/partners/?county=jackson",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/jefferson{/}?",
+      "destination": "/get-help/partners/?county=jefferson",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/kiowa{/}?",
+      "destination": "/get-help/partners/?county=kiowa",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/kit-carson{/}?",
+      "destination": "/get-help/partners/?county=kit-carson",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/la-plata{/}?",
+      "destination": "/get-help/partners/?county=la-plata",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/lake{/}?",
+      "destination": "/get-help/partners/?county=lake",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/larimer{/}?",
+      "destination": "/get-help/partners/?county=larimer",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/las-animas{/}?",
+      "destination": "/get-help/partners/?county=las-animas",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/lincoln{/}?",
+      "destination": "/get-help/partners/?county=lincoln",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/logan{/}?",
+      "destination": "/get-help/partners/?county=logan",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/mesa{/}?",
+      "destination": "/get-help/partners/?county=mesa",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/mineral{/}?",
+      "destination": "/get-help/partners/?county=mineral",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/moffatt{/}?",
+      "destination": "/get-help/partners/?county=moffatt",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/montezuma{/}?",
+      "destination": "/get-help/partners/?county=montezuma",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/montrose{/}?",
+      "destination": "/get-help/partners/?county=montrose",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/morgan{/}?",
+      "destination": "/get-help/partners/?county=morgan",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/otero{/}?",
+      "destination": "/get-help/partners/?county=otero",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/ouray{/}?",
+      "destination": "/get-help/partners/?county=ouray",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/park{/}?",
+      "destination": "/get-help/partners/?county=park",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/phillips{/}?",
+      "destination": "/get-help/partners/?county=phillips",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/pitkin{/}?",
+      "destination": "/get-help/partners/?county=pitkin",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/prowers{/}?",
+      "destination": "/get-help/partners/?county=prowers",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/pueblo{/}?",
+      "destination": "/get-help/partners/?county=pueblo",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/rio-blanca{/}?",
+      "destination": "/get-help/partners/?county=rio-blanca",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/rio-grande{/}?",
+      "destination": "/get-help/partners/?county=rio-grande",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/routt{/}?",
+      "destination": "/get-help/partners/?county=routt",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/saguache{/}?",
+      "destination": "/get-help/partners/?county=saguache",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/san-juan{/}?",
+      "destination": "/get-help/partners/?county=san-juan",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/san-miguel{/}?",
+      "destination": "/get-help/partners/?county=san-miguel",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/sedgwick{/}?",
+      "destination": "/get-help/partners/?county=sedgwick",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/summit{/}?",
+      "destination": "/get-help/partners/?county=summit",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/teller{/}?",
+      "destination": "/get-help/partners/?county=teller",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/washington{/}?",
+      "destination": "/get-help/partners/?county=washington",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/weld{/}?",
+      "destination": "/get-help/partners/?county=weld",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-county/yuma{/}?",
+      "destination": "/get-help/partners/?county=yuma",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-new-clients/no{/}?",
+      "destination": "/get-help/partners/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-new-clients/yes{/}?",
+      "destination": "/get-help/partners/?accepting=1",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-sectors/addiction-support{/}?",
+      "destination": "/get-help/partners/?sector=addiction%2Frecovery%20support",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-sectors/children-critical-illness{/}?",
+      "destination": "/get-help/partners/?sector=children%20suffering%20with%20critical%20illness",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-sectors/disabled-children{/}?",
+      "destination": "/get-help/partners/?sector=disabled%20children",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-sectors/domestic-abuse{/}?",
+      "destination": "/get-help/partners/?sector=domestic%20abuse%20or%20violence",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-sectors/foster-families{/}?",
+      "destination": "/get-help/partners/?sector=foster%20families",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-sectors/homelessness{/}?",
+      "destination": "/get-help/partners/?sector=homelessness",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-sectors/immigrant-families{/}?",
+      "destination": "/get-help/partners/?sector=immigrant%20families",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-sectors/low-income-families{/}?",
+      "destination": "/get-help/partners/?sector=low-income%20families",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-sectors/other{/}?",
+      "destination": "/get-help/partners/?sector=other",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-sectors/refugee-families{/}?",
+      "destination": "/get-help/partners/?sector=refugee%20families",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-sectors/unemployment-under-employment{/}?",
+      "destination": "/get-help/partners/?sector=unemployment%20or%20under-employment",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-sectors/veterans{/}?",
+      "destination": "/get-help/partners/?sector=veterans",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-sectors/young-parents{/}?",
+      "destination": "/get-help/partners/?sector=young%2Fteen%20parents",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-type-of-partner/baby-gear{/}?",
+      "destination": "/get-help/partners/?type=baby-gear",
+      "statusCode": 301
+    },
+    {
+      "source": "/ct-type-of-partner/diaper-bank{/}?",
+      "destination": "/get-help/partners/?type=diaper-bank",
+      "statusCode": 301
+    },
+    {
+      "source": "/distribution-calendar{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Donate{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/aurora-north-middle-school-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/boulder-birth-center-gear-drive{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/boulder-plant-based-living-festival{/}?",
+      "destination": "/programs/#clothing-for-all",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/broomfield-centennial-elementary-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/broomfield-centennial-elementary{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/broomfield-fish{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/broomfield{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/cancelledget-help-commerce-city-dicks-sporting-goods-parkcancelled{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/clothing-for-all-aspen-grove{/}?",
+      "destination": "/programs/#clothing-for-all",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/colorado-springs-care-and-share-mobile-market-academy-school-district-20-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/colorado-springs-care-and-share-mobile-market-academy-school-district-20{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/colorado-springs-monroe-elementary-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/colorado-springs-monroe-elementary{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/colorado-springs-walk-up{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/colorado-springs{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/commerce-city-dicks-sporting-goods-park{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/commerce-city{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/denver-bruce-randolph-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/denver-focus-points-family-resource-center{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/denver-focus-points{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/denver-garden-place-academy-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/denver-garden-place-academy{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/denver-lalo-delgado-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/denver-lalo-delgado{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/denver-presentation-of-our-lady{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/denver-strive-prep-sunnyside{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/denver-walk-up{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/direct-distribution-denver{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/donate-gear-berkeley-untapped-pop-up-gear-drive{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/donate-gear-boulder-birth-holistic-health-pop-up-gear-drive-2{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/donate-gear-boulder-birth-holistic-health-pop-up-gear-drive{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/gear-drive-childrens-museum-of-denver/2026-09-21{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/gear-drive-childrens-museum-of-denver/2026-09-22{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/gear-drive-childrens-museum-of-denver/2026-09-23{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/gear-drive-childrens-museum-of-denver/2026-09-24{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/gear-drive-childrens-museum-of-denver/2026-09-25{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/gear-drive-childrens-museum-of-denver/2026-09-26{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/gear-drive-childrens-museum-of-denver/2026-09-27{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-aurora-aps-avenues-reservation-required-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-aurora-aps-avenues-reservation-required-3{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-aurora-aps-avenues-reservation-required-4{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-aurora-aps-avenues-reservation-required-5{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-aurora-aps-avenues-reservation-required-6{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-aurora-aps-avenues-reservation-required-7{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-aurora-aps-avenues-reservation-required{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-aurora-north-middle-school-10{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-aurora-north-middle-school-11{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-aurora-north-middle-school-12{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-aurora-north-middle-school-13{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-aurora-north-middle-school-14{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-aurora-north-middle-school-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-aurora-north-middle-school-3{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-aurora-north-middle-school-4{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-aurora-north-middle-school-5{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-aurora-north-middle-school-6{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-aurora-north-middle-school-7{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-aurora-north-middle-school-8{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-aurora-north-middle-school-9{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-aurora-north-middle-school-reservation-required-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-aurora-north-middle-school-reservation-required-3{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-aurora-north-middle-school-reservation-required-4{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-aurora-north-middle-school-reservation-required-5{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-aurora-north-middle-school-reservation-required-6{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-aurora-north-middle-school-reservation-required{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-aurora-north-middle-school{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-broomfield-broomfield-commons-sport-complex-10{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-broomfield-broomfield-commons-sport-complex-11{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-broomfield-broomfield-commons-sport-complex-12{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-broomfield-broomfield-commons-sport-complex-13{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-broomfield-broomfield-commons-sport-complex-14{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-broomfield-broomfield-commons-sport-complex-15{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-broomfield-broomfield-commons-sport-complex-16{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-broomfield-broomfield-commons-sport-complex-17{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-broomfield-broomfield-commons-sport-complex-18{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-broomfield-broomfield-commons-sport-complex-19{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-broomfield-broomfield-commons-sport-complex-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-broomfield-broomfield-commons-sport-complex-20{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-broomfield-broomfield-commons-sport-complex-21{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-broomfield-broomfield-commons-sport-complex-22{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-broomfield-broomfield-commons-sport-complex-3{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-broomfield-broomfield-commons-sport-complex-4{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-broomfield-broomfield-commons-sport-complex-5{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-broomfield-broomfield-commons-sport-complex-6{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-broomfield-broomfield-commons-sport-complex-7{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-broomfield-broomfield-commons-sport-complex-8{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-broomfield-broomfield-commons-sport-complex-9{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-broomfield-broomfield-commons-sport-complex{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-broomfield-centennial-elementary-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-broomfield-centennial-elementary{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry-10{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry-11{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry-12{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry-13{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry-14{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry-15{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry-16{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry-17{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry-18{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry-19{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry-20{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry-21{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry-22{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry-23{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry-24{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry-25{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry-26{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry-27{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry-28{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry-3{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry-4{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry-5{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry-6{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry-7{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry-8{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry-9{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-colorado-springs-solid-rock-community-food-pantry{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-72nd-ave-rtd-market-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-72nd-ave-rtd-market-reservation-required-10{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-72nd-ave-rtd-market-reservation-required-11{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-72nd-ave-rtd-market-reservation-required-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-72nd-ave-rtd-market-reservation-required-3{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-72nd-ave-rtd-market-reservation-required-4{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-72nd-ave-rtd-market-reservation-required-5{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-72nd-ave-rtd-market-reservation-required-6{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-72nd-ave-rtd-market-reservation-required-7{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-72nd-ave-rtd-market-reservation-required-8{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-72nd-ave-rtd-market-reservation-required-9{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-72nd-ave-rtd-market-reservation-required{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-72nd-ave-rtd-market{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-dicks-sporting-goods-park-10{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-dicks-sporting-goods-park-11{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-dicks-sporting-goods-park-12{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-dicks-sporting-goods-park-13{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-dicks-sporting-goods-park-14{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-dicks-sporting-goods-park-15{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-dicks-sporting-goods-park-16{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-dicks-sporting-goods-park-17{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-dicks-sporting-goods-park-18{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-dicks-sporting-goods-park-19{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-dicks-sporting-goods-park-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-dicks-sporting-goods-park-20{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-dicks-sporting-goods-park-21{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-dicks-sporting-goods-park-22{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-dicks-sporting-goods-park-23{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-dicks-sporting-goods-park-3{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-dicks-sporting-goods-park-4{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-dicks-sporting-goods-park-5{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-dicks-sporting-goods-park-6{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-dicks-sporting-goods-park-7{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-dicks-sporting-goods-park-8{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-dicks-sporting-goods-park-9{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-dicks-sporting-goods-park-w-we-dont-waste{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-dicks-sporting-goods-park{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-commerce-city-dicks-sporting-goods-park2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-barnum-rec-center-10{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-barnum-rec-center-11{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-barnum-rec-center-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-barnum-rec-center-3{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-barnum-rec-center-4{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-barnum-rec-center-5{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-barnum-rec-center-6{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-barnum-rec-center-7{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-barnum-rec-center-8{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-barnum-rec-center-9{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-barnum-rec-center-reservation-required-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-barnum-rec-center-reservation-required-3{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-barnum-rec-center-reservation-required-4{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-barnum-rec-center-reservation-required-5{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-barnum-rec-center-reservation-required{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-barnum-rec-center{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-barnum-recreation-center{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-bruce-randolph-10{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-bruce-randolph-11{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-bruce-randolph-12{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-bruce-randolph-13{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-bruce-randolph-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-bruce-randolph-3{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-bruce-randolph-4{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-bruce-randolph-5{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-bruce-randolph-6{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-bruce-randolph-7{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-bruce-randolph-8{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-bruce-randolph-9{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-bruce-randolph-reservation-required-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-bruce-randolph-reservation-required-3{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-bruce-randolph-reservation-required-4{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-bruce-randolph-reservation-required-5{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-bruce-randolph-reservation-required-6{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-bruce-randolph-reservation-required-7{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-bruce-randolph-reservation-required{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-garden-place-academy-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-garden-place-academy{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-la-alma-recreation-center-10{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-la-alma-recreation-center-11{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-la-alma-recreation-center-12{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-la-alma-recreation-center-13{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-la-alma-recreation-center-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-la-alma-recreation-center-3{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-la-alma-recreation-center-4{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-la-alma-recreation-center-5{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-la-alma-recreation-center-6{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-la-alma-recreation-center-7{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-la-alma-recreation-center-8{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-la-alma-recreation-center-9{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-la-alma-recreation-center-reservation-required-10{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-la-alma-recreation-center-reservation-required-11{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-la-alma-recreation-center-reservation-required-12{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-la-alma-recreation-center-reservation-required-13{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-la-alma-recreation-center-reservation-required-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-la-alma-recreation-center-reservation-required-3{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-la-alma-recreation-center-reservation-required-4{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-la-alma-recreation-center-reservation-required-5{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-la-alma-recreation-center-reservation-required-6{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-la-alma-recreation-center-reservation-required-7{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-la-alma-recreation-center-reservation-required-8{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-la-alma-recreation-center-reservation-required-9{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-la-alma-recreation-center-reservation-required{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-la-alma-recreation-center{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-10{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-11{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-12{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-13{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-14{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-15{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-16{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-17{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-18{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-19{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-3{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-4{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-5{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-6{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-7{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-8{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-9{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-reservation-required-10{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-reservation-required-11{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-reservation-required-12{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-reservation-required-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-reservation-required-3{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-reservation-required-4{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-reservation-required-5{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-reservation-required-6{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-reservation-required-7{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-reservation-required-8{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-reservation-required-9{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado-reservation-required{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-lalo-delgado{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-national-western-center-reservation-required{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-national-western-complex-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-national-western-complex-3{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-national-western-complex-4{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-national-western-complex-5{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-national-western-complex-6{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-national-western-complex-reservation-required-10{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-national-western-complex-reservation-required-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-national-western-complex-reservation-required-3{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-national-western-complex-reservation-required-4{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-national-western-complex-reservation-required-5{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-national-western-complex-reservation-required-6{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-national-western-complex-reservation-required-7{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-national-western-complex-reservation-required-8{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-national-western-complex-reservation-required-9{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-national-western-complex-reservation-required{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-national-western-complex{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-pascual-ledoux-academy-reservation-required{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-presentation-of-our-lady{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-quigg-newton-early-learning-center{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-quigg-newton-head-start-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-quigg-newton-head-start-3{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-quigg-newton-head-start-4{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-quigg-newton-head-start{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-we-dont-waste-warehouse-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-we-dont-waste-warehouse-3{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-we-dont-waste-warehouse-4{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-we-dont-waste-warehouse-5{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-we-dont-waste-warehouse-6{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-we-dont-waste-warehouse-7{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-we-dont-waste-warehouse-8{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-we-dont-waste-warehouse-9{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-we-dont-waste-warehouse-reservation-required-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-we-dont-waste-warehouse-reservation-required{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-denver-we-dont-waste-warehouse{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-mile-hi-church-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-mile-hi-church-3{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-mile-hi-church-4{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-mile-hi-church-reservation-required-10{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-mile-hi-church-reservation-required-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-mile-hi-church-reservation-required-3{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-mile-hi-church-reservation-required-4{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-mile-hi-church-reservation-required-5{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-mile-hi-church-reservation-required-6{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-mile-hi-church-reservation-required-7{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-mile-hi-church-reservation-required-8{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-mile-hi-church-reservation-required-9{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-mile-hi-church-reservation-required{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-mile-hi-church{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-st-pauls-episcopal-church-10{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-st-pauls-episcopal-church-11{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-st-pauls-episcopal-church-12{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-st-pauls-episcopal-church-13{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-st-pauls-episcopal-church-14{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-st-pauls-episcopal-church-15{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-st-pauls-episcopal-church-16{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-st-pauls-episcopal-church-17{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-st-pauls-episcopal-church-18{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-st-pauls-episcopal-church-19{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-st-pauls-episcopal-church-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-st-pauls-episcopal-church-20{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-st-pauls-episcopal-church-21{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-st-pauls-episcopal-church-3{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-st-pauls-episcopal-church-4{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-st-pauls-episcopal-church-5{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-st-pauls-episcopal-church-6{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-st-pauls-episcopal-church-7{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-st-pauls-episcopal-church-8{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-st-pauls-episcopal-church-9{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-lakewood-st-pauls-episcopal-church{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-littleton-saint-james-presbyterian-church-2{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-littleton-saint-james-presbyterian-church-3{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-littleton-saint-james-presbyterian-church-4{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-littleton-saint-james-presbyterian-church-5{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-littleton-saint-james-presbyterian-church-6{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-littleton-saint-james-presbyterian-church-7{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-littleton-saint-james-presbyterian-church-8{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-littleton-saint-james-presbyterian-church{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-nwc-10{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/get-help-santa-in-the-park-w-aurora-police-department{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/indian-crest-pediatrics-gear-drive{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/lalo-delgado-denver{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-aspen-grove-kids-carnival{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-better-together-community-resource-fair{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-goddard-school-of-northfield-2-2{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-goddard-school-of-northfield-2{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-goddard-school-of-northfield-3/2024-06-29{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-goddard-school-of-northfield-3/2024-06-29/1{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-goddard-school-of-northfield-3/2024-06-29/2{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-goddard-school-of-northfield/2023-09-22{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-goddard-school-of-northfield/2023-09-23{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-good-shepherd-catholic-school{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-guide-real-estate{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-health-one{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-hush-little-baby-boutique{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-indian-crest-pediatrics-in-arvada-2{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-indian-crest-pediatrics-in-arvada-3{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-indian-crest-pediatrics-in-arvada{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-indian-ridge{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-just-serve-aurora-location-2{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-just-serve-aurora-location-3{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-just-serve-aurora-location-4{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-just-serve-aurora-location-5{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-just-serve-aurora-location{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-just-serve-denver-location-2{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-just-serve-denver-location-3{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-just-serve-denver-location-4{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-just-serve-denver-location{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-little-bird-2{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-little-bird{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-littleton-peregrine{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-mission-viejo-library{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-nude-foods-market{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-orchard-valley-learning-center/2026-03-23{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-orchard-valley-learning-center/2026-03-24{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-orchard-valley-learning-center/2026-03-25{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-orchard-valley-learning-center/2026-03-26{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-orchard-valley-learning-center/2026-03-27{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-rock-n-roll-playhouse-bluebird-theater{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-se-denver-pediatrics{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-southeast-denver-pediatrics{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-stanley-marketplace{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-the-goddard-school-of-northfield{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-the-nest-schools-of-smoky-hill{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-the-shops-at-northfield{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-the-vernas{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-timbuk-toys-2{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-timbuk-toys-aspen-grove-2{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-timbuk-toys-aspen-grove-3{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-timbuk-toys-aspen-grove-4{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-timbuk-toys-aspen-grove{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-timbuk-toys-university-hills{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-timbuk-toys{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-uc-health-car-seats-only{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-winter-coats-baby-essentials-little-bird-cory-merrill{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-wow-childrens-museum-2{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-gear-drive-wow-childrens-museum{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/se-denver-pediatrics{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/select-get-help-colorado-springs-solid-rock-community-food-pantry-get-help-colorado-springs-solid-rock-community-food-pantry{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/sunnyside-strive-prep{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/thornton-north-suburban-medical-center{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/wdw-mobile-market-denver{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/wdw-mobile-market-focus-points-frc{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/events{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/events/category/clothing-for-all{/}?",
+      "destination": "/programs/#clothing-for-all",
+      "statusCode": 301
+    },
+    {
+      "source": "/events/category/distribution{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/events/category/pop-up-gear{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/events/feed",
+      "destination": "/events/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/events/list{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/events/month{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/events/today{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feed",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/gear-donation{/}?",
+      "destination": "/get-involved/gear-donations/",
+      "statusCode": 301
+    },
+    {
+      "source": "/gear-donations{/}?",
+      "destination": "/get-involved/gear-donations/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Get-help{/}?",
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help",
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Get-help/Distribution-calendar{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/distribution-calendar",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Get-help/Partners{/}?",
+      "destination": "/get-help/partners/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/partners",
+      "destination": "/get-help/partners/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Get-involved{/}?",
+      "destination": "/get-involved/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-involved",
+      "destination": "/get-involved/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-involved/clothing-for-all-calendar{/}?",
+      "destination": "/programs/#clothing-for-all",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-involved/colorado-gives-day{/}?",
+      "destination": "/donate/#more-ways",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-involved/diaper-month{/}?",
+      "destination": "/get-involved/#diaper-packing-project",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-involved/dnaw-diaper-project{/}?",
+      "destination": "/get-involved/#diaper-packing-project",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-involved/donate{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-involved/ezcp-tax-credit-form",
+      "destination": "/get-involved/ezcp-tax-credit-form/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Get-involved/Gear-donations{/}?",
+      "destination": "/get-involved/gear-donations/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-involved/gear-donations",
+      "destination": "/get-involved/gear-donations/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-involved/gear-donations/baby-gear-pick-up-donation-page{/}?",
+      "destination": "/get-involved/gear-donations/#pick-up",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-involved/gear-donations/car-seat-donations",
+      "destination": "/get-involved/gear-donations/car-seat-donations/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-involved/monetary-donation{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-involved/our-village{/}?",
+      "destination": "/donate/#village",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-involved/upcoming-fundraising-events{/}?",
+      "destination": "/get-involved/#events",
+      "statusCode": 301
+    },
+    {
+      "source": "/Get-involved/Volunteer{/}?",
+      "destination": "/get-involved/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-involved/volunteer",
+      "destination": "/get-involved/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-involved/word-of-thanks{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home{/}?",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/impact-video{/}?",
+      "destination": "/about-us/#impact",
+      "statusCode": 301
+    },
+    {
+      "source": "/official-rules",
+      "destination": "/official-rules/",
+      "statusCode": 301
+    },
+    {
+      "source": "/organizer/weecycle{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Partner-login{/}?",
+      "destination": "/partner-login/",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner-login",
+      "destination": "/partner-login/",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner{/}?",
+      "destination": "/partner-login/",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/a-caring-pregnancy-resource-center-of-northeast-colorado{/}?",
+      "destination": "/get-help/partners/#a-caring-pregnancy-resource-center-of-northeast-colorado",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/a-precious-child{/}?",
+      "destination": "/get-help/partners/#a-precious-child",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/adams-county-school-district-14-help-center{/}?",
+      "destination": "/get-help/partners/#adams-county-school-district-14-help-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/alpine-achievers-initiative{/}?",
+      "destination": "/get-help/partners/#alpine-achievers-initiative",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/alpine-elementary-cupboard-closet{/}?",
+      "destination": "/get-help/partners/#alpine-elementary-cupboard-closet",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/archway-communities{/}?",
+      "destination": "/get-help/partners/#archway-communities",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/aurora-housing-authority{/}?",
+      "destination": "/get-help/partners/#aurora-housing-authority",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/aurora-interfaith-community-services{/}?",
+      "destination": "/get-help/partners/#aurora-interfaith-community-services",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/aurora-mental-health-center{/}?",
+      "destination": "/get-help/partners/#aurora-mental-health-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/aurora-public-school-welcome-center{/}?",
+      "destination": "/get-help/partners/#aurora-public-school-welcome-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/bethesource{/}?",
+      "destination": "/get-help/partners/#bethesource",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/bienvenidos-food-bank{/}?",
+      "destination": "/get-help/partners/#bienvenidos-food-bank",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/big-brothers-big-sisters-of-colorado{/}?",
+      "destination": "/get-help/partners/#big-brothers-big-sisters-of-colorado",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/boulder-county-housing-and-human-services-tanf{/}?",
+      "destination": "/get-help/partners/#boulder-county-housing-and-human-services-tanf",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/boulder-county-public-health-genesis-program{/}?",
+      "destination": "/get-help/partners/#boulder-county-public-health-genesis-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/broomfield-fish{/}?",
+      "destination": "/get-help/partners/#broomfield-fish",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/calvary-church-golden{/}?",
+      "destination": "/get-help/partners/#calvary-church-golden",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/casa-advocates-for-children{/}?",
+      "destination": "/get-help/partners/#casa-advocates-for-children",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/casa-of-jefferson-and-gilpin-counties{/}?",
+      "destination": "/get-help/partners/#casa-of-jefferson-and-gilpin-counties",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/casa-of-the-pikes-peak-region{/}?",
+      "destination": "/get-help/partners/#casa-of-the-pikes-peak-region",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/catholic-charities-of-southern-colorado{/}?",
+      "destination": "/get-help/partners/#catholic-charities-of-southern-colorado",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/center-for-work-education-and-employment-cwee{/}?",
+      "destination": "/get-help/partners/#center-for-work-education-and-employment-cwee",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/cherry-creek-preschools{/}?",
+      "destination": "/get-help/partners/#cherry-creek-preschools",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/cheyenne-kiowa-lincoln-early-childhood-council{/}?",
+      "destination": "/get-help/partners/#cheyenne-kiowa-lincoln-early-childhood-council",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/city-of-creede{/}?",
+      "destination": "/get-help/partners/#city-of-creede",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/clarvida{/}?",
+      "destination": "/get-help/partners/#clarvida",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/clayton-early-learning{/}?",
+      "destination": "/get-help/partners/#clayton-early-learning",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/clear-creek-county-public-health{/}?",
+      "destination": "/get-help/partners/#clear-creek-county-public-health",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/colorado-adolescent-maternity-program-camp{/}?",
+      "destination": "/get-help/partners/#colorado-adolescent-maternity-program-camp",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/colorado-native-outreach-project{/}?",
+      "destination": "/get-help/partners/#colorado-native-outreach-project",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/commonspirit-st-thomas-more-hospital{/}?",
+      "destination": "/get-help/partners/#commonspirit-st-thomas-more-hospital",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/community-food-share{/}?",
+      "destination": "/get-help/partners/#community-food-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/covenant-cupboard-food-pantry{/}?",
+      "destination": "/get-help/partners/#covenant-cupboard-food-pantry",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/denver-childrens-advocacy-center{/}?",
+      "destination": "/get-help/partners/#denver-childrens-advocacy-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/denver-indian-family-resource-center{/}?",
+      "destination": "/get-help/partners/#denver-indian-family-resource-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/denver-public-schools-fne-hub{/}?",
+      "destination": "/get-help/partners/#denver-public-schools-fne-hub",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/denver-public-schools-sw-hub{/}?",
+      "destination": "/get-help/partners/#denver-public-schools-sw-hub",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/developmental-pathways{/}?",
+      "destination": "/get-help/partners/#developmental-pathways",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/early-childhood-partnership-of-adams-county-ecpac{/}?",
+      "destination": "/get-help/partners/#early-childhood-partnership-of-adams-county-ecpac",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/early-learning-ventures{/}?",
+      "destination": "/get-help/partners/#early-learning-ventures",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/ecdc-african-community-center{/}?",
+      "destination": "/get-help/partners/#ecdc-african-community-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/every-child-pediatrics{/}?",
+      "destination": "/get-help/partners/#every-child-pediatrics",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/family-star-montessori-school{/}?",
+      "destination": "/get-help/partners/#family-star-montessori-school",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/family-tree{/}?",
+      "destination": "/get-help/partners/#family-tree",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/florence-crittenton-services{/}?",
+      "destination": "/get-help/partners/#florence-crittenton-services",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/glass-hearts{/}?",
+      "destination": "/get-help/partners/#glass-hearts",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/growing-home{/}?",
+      "destination": "/get-help/partners/#growing-home",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/hope-in-our-city{/}?",
+      "destination": "/get-help/partners/#hope-in-our-city",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/huerfano-las-animas-counties-early-childhood-advisory-council-hula{/}?",
+      "destination": "/get-help/partners/#huerfano-las-animas-counties-early-childhood-advisory-council-hula",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/international-rescue-committee{/}?",
+      "destination": "/get-help/partners/#international-rescue-committee",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/jeffco-prosperity-partners{/}?",
+      "destination": "/get-help/partners/#jeffco-prosperity-partners",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/jefferson-county-public-health{/}?",
+      "destination": "/get-help/partners/#jefferson-county-public-health",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/joyful-journeys-community-enrichment{/}?",
+      "destination": "/get-help/partners/#joyful-journeys-community-enrichment",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/love-for-lily{/}?",
+      "destination": "/get-help/partners/#love-for-lily",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/metro-migrant-education-program{/}?",
+      "destination": "/get-help/partners/#metro-migrant-education-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/mile-high-behavioral-healthcare{/}?",
+      "destination": "/get-help/partners/#mile-high-behavioral-healthcare",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/mile-high-early-learning{/}?",
+      "destination": "/get-help/partners/#mile-high-early-learning",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/motherwise-thriving-families{/}?",
+      "destination": "/get-help/partners/#motherwise-thriving-families",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/new-legacy-charter-school{/}?",
+      "destination": "/get-help/partners/#new-legacy-charter-school",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/no-one-left-behind-restoration-community-church{/}?",
+      "destination": "/get-help/partners/#no-one-left-behind-restoration-community-church",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/our-front-porch{/}?",
+      "destination": "/get-help/partners/#our-front-porch",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/place-bridge-academy{/}?",
+      "destination": "/get-help/partners/#place-bridge-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/project-worthmore{/}?",
+      "destination": "/get-help/partners/#project-worthmore",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/promise-clinic{/}?",
+      "destination": "/get-help/partners/#promise-clinic",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/roots-family-center{/}?",
+      "destination": "/get-help/partners/#roots-family-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/savio-house{/}?",
+      "destination": "/get-help/partners/#savio-house",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/shiloh-house{/}?",
+      "destination": "/get-help/partners/#shiloh-house",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/stork-support-of-northern-colorado{/}?",
+      "destination": "/get-help/partners/#stork-support-of-northern-colorado",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/the-cornerstone-resource-center{/}?",
+      "destination": "/get-help/partners/#the-cornerstone-resource-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/the-gathering-place{/}?",
+      "destination": "/get-help/partners/#the-gathering-place",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/the-spring-institute-for-intercultural-learning{/}?",
+      "destination": "/get-help/partners/#the-spring-institute-for-intercultural-learning",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/the-village-institute{/}?",
+      "destination": "/get-help/partners/#the-village-institute",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/there-with-care{/}?",
+      "destination": "/get-help/partners/#there-with-care",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/transformative-justice-project-of-colorado{/}?",
+      "destination": "/get-help/partners/#transformative-justice-project-of-colorado",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/warren-village{/}?",
+      "destination": "/get-help/partners/#warren-village",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/womens-bean-project{/}?",
+      "destination": "/get-help/partners/#womens-bean-project",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/young-mothers-clinic{/}?",
+      "destination": "/get-help/partners/#young-mothers-clinic",
+      "statusCode": 301
+    },
+    {
+      "source": "/partners{/}?",
+      "destination": "/get-help/partners/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Programs{/}?",
+      "destination": "/programs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/programs",
+      "destination": "/programs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/series/gear-drive-childrens-museum-of-denver{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/series/pop-up-gear-drive-goddard-school-of-northfield{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/series/pop-up-gear-drive-health-one{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/series/pop-up-gear-drive-orchard-valley-learning-center{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/share-weecycle-with-a-friend{/}?",
+      "destination": "/get-involved/",
+      "statusCode": 301
+    },
+    {
+      "source": "/supporters{/}?",
+      "destination": "/about-us/#supporters",
+      "statusCode": 301
+    },
+    {
+      "source": "/together-wee-rock{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/upcoming-FUNdraising-events{/}?",
+      "destination": "/get-involved/#events",
+      "statusCode": 301
+    },
+    {
+      "source": "/upcoming-fundraising-events{/}?",
+      "destination": "/get-involved/#events",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/28050-e-otero-pl{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/4735-n-pecos-street-denver-co{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/5-peregrine-littleton-co{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/academy-school-district-20{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/aps-avenues{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/aspen-grove{/}?",
+      "destination": "/programs/#clothing-for-all",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/barnum-recreation-center{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/berkeley-untapped{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/boulder-bandshell-central-prk{/}?",
+      "destination": "/programs/#clothing-for-all",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/boulder-birth-center{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/broomfield-commons-sport-complex{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/bruce-randoph{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/centennial-elementary{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/childrens-museum-of-denver{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/commerce-city-and-72nd-ave-rtd-station{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/common-ground-golf-course{/}?",
+      "destination": "/get-involved/#events",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/dicks-sporting-goods-park{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/family-village{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/focus-points-family-resource-center{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/garden-place-academy{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/goddard-school-of-northfield{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/good-shepherd-catholic-school{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/guide-real-estate{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/health-one{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/hush-little-baby-boutique{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/indian-crest-pediatrics{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/indian-ridge-elementary-school{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/just-serve-aurora{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/just-serve-denver{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/la-alma-rec-center{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/lalo-delgado{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/levitt-pavillion{/}?",
+      "destination": "/get-involved/#events",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/little-bird-cory-merrill{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/little-bird{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/mile-hi-church{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/mission-viejo-library{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/monroe-elementary{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/national-western-alternate-location{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/national-western-complex{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/north-middle-school{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/north-suburban-medical-center{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/nude-foods-market-denver{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/orchard-valley-learning-center{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/our-lady-of-grace{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/pascual-ledoux-academy{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/presentation-of-our-lady{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/quigg-newton-early-learning-center{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/rock-n-roll-playhouse-bluebird-theater{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/saint-james-presbyterian-church{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/se-denver-pediatrics-parker{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/solid-rock-community-food-pantry{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/southeast-denver-pediatrics{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/spencer-garrett-park{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/st-pauls-episcopal-church{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/stanley-marketplace{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/strive-prep-sunnyside{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/the-nest-schools-of-smoky-hill{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/the-shops-at-northfield{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/the-vernas{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/tibuk-toys-aspen-grove{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/timbuk-toys-aspen-grove{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/timbuk-toys{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/uc-health{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/we-dont-waste-warehouse{/}?",
+      "destination": "/get-help/distribution-calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/venue/wow-childrens-museum{/}?",
+      "destination": "/get-involved/gear-donations/#pop-up-gear-drives",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer{/}?",
+      "destination": "/get-involved/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/weecycle-colorado-gives-day{/}?",
+      "destination": "/donate/#more-ways",
+      "statusCode": 301
+    },
+    {
+      "source": "/Weecycle-used-car-seat{/}?",
+      "destination": "/weecycle-used-car-seat/",
+      "statusCode": 301
+    },
+    {
+      "source": "/weecycle-used-car-seat",
+      "destination": "/weecycle-used-car-seat/",
+      "statusCode": 301
+    },
+    {
+      "source": "/weecycle-year-end-giving{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/yourimpact{/}?",
+      "destination": "/about-us/#impact",
+      "statusCode": 301
+    },
+    {
+      "source": "/shop{/}?",
+      "destination": "https://www.bonfire.com/store/weecycle-shop/",
+      "statusCode": 301
+    }
+  ]
+}

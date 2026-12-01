@@ -1,0 +1,42 @@
+---
+// Custom line icons: plum stroke (currentColor) with an orange accent (--accent).
+import { iconPaths as paths, type IconName } from '../lib/icons';
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+  label?: string;
+}
+
+const { name, size = 48, class: cls = '', label } = Astro.props;
+const body = paths[name];
+---
+
+<svg
+  class:list={['icon', `icon-${name}`, cls]}
+  width={size}
+  height={size}
+  viewBox="0 0 48 48"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  set:html={body}
+/>
+
+<style is:global>
+  .icon .acc {
+    stroke: var(--accent, currentColor);
+  }
+  .icon .fill {
+    fill: currentColor;
+    stroke: none;
+  }
+  .icon .dot {
+    fill: currentColor;
+  }
+</style>

@@ -1,0 +1,137 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import EventList from '../../components/EventList.astro';
+import Arrow from '../../components/Arrow.astro';
+import { help, site, phoneHref } from '../../lib/data';
+import PhotoBand from '../../components/PhotoBand.astro';
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: help.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<Base
+  title="Get Help: diapers, formula and baby gear for Colorado families"
+  description="Free diapers, wipes, baby food and formula at WeeCycle’s Mobile Baby Essentials distributions, and baby gear through partner agencies across Colorado. No documentation is required."
+  og="get-help"
+  jsonLd={[faqLd]}
+  current="help"
+>
+  <PageHero
+    title="Get Help"
+    lede={help.intro}
+    photo="drive-thru-distribution"
+    photoAlt="A WeeCycle volunteer loads supplies into a family's car at a drive-through distribution"
+    caption="A drive-through Mobile Baby Essentials distribution. All drive-through distributions also have a walk-up option."
+  >
+    <div class="actions">
+      <a class="btn btn-help" href="/get-help/distribution-calendar/">Distribution Calendar <Arrow /></a>
+      <a class="link" href="/get-help/partners/">Find baby gear through our partners <Arrow /></a>
+    </div>
+  </PageHero>
+
+  <section class="band-kraft" aria-labelledby="mbe-title">
+    <div class="wrap grid">
+      <h2 id="mbe-title" class="t-h2 sec-title sticky-title">Diapers, wipes, baby food &amp; formula</h2>
+      <div class="sec-body">
+        <p class="t-lede">{help.distributionIntro}</p>
+        <p>WeeCycle provides diapers, wipes, baby food, formula and more through our Mobile Baby Essentials Distribution events that we hold several times each week. Events are noted on the calendar if they are a drive-through or walk-up distribution. All drive-through distributions also have a walk-up option.</p>
+        <h3 class="sub">What you need to know</h3>
+        <ul class="rows know">
+          {help.needToKnow.map((n) => <li>{n}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <PhotoBand photo="client-by-truck" alt="A WeeCycle client standing in front of the WeeCycle truck" position="50% 24%" caption="At a WeeCycle Mobile Baby Essentials distribution." />
+
+  <section class="section" aria-labelledby="next-h2">
+    <div class="wrap grid">
+      <h2 id="next-h2" class="t-h2 sec-title sticky-title">Upcoming Distribution Events</h2>
+      <div class="sec-body">
+        <EventList max={4} compact />
+        <p class="more"><a class="link" href="/get-help/distribution-calendar/">Full distribution calendar <Arrow /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="partners-title">
+    <div class="wrap grid">
+      <h2 id="partners-title" class="t-h2 sec-title sticky-title">Baby Gear and Diaper Bank Partners</h2>
+      <ul class="rows sec-body">
+        <li>
+          <h3 class="sub">Baby Gear Partners</h3>
+          <p>All baby gear donations are distributed through our network of baby gear partner agencies serving Colorado families. WeeCycle is unable to provide baby gear directly to individuals. If you are in need of baby gear for your infant or toddler, please see the list of our partner agencies.</p>
+          <a class="link" href="/get-help/partners/?type=baby-gear">View Partner Organizations <Arrow /></a>
+        </li>
+        <li>
+          <h3 class="sub">Diaper Bank Partners</h3>
+          <p>WeeCycle also distributes diapers and wipes through partner organizations throughout Colorado. These organizations distribute diapers and wipes directly to individuals and families. You can reach out to them for more information about how to receive items from them.</p>
+          <a class="link" href="/get-help/partners/?type=diaper-bank">Diaper bank partners <Arrow /></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap grid">
+      <h2 id="faq-title" class="t-h2 sec-title sticky-title">Get Help FAQ</h2>
+      <div class="sec-body">
+        {
+          help.faq.map((f) => (
+            <details class="faq">
+              <summary>{f.q}</summary>
+              <div>
+                <p>{f.a}</p>
+              </div>
+            </details>
+          ))
+        }
+        <p class="more">
+          Still have a question? Call <a href={phoneHref(site.phone)}>{site.phone}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sec-title {
+    grid-column: 1 / span 4;
+    align-self: start;
+  }
+  .sec-body {
+    grid-column: 6 / -1;
+  }
+  @media (max-width: 900px) {
+    .sec-title,
+    .sec-body {
+      grid-column: 1 / -1;
+    }
+    .sec-title {
+      margin-bottom: 24px;
+    }
+  }
+  .sub {
+    font-size: var(--h3);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 0 0 12px;
+  }
+  .sec-body > .sub {
+    margin-top: 40px;
+  }
+  .know > li {
+    padding-block: 14px;
+  }
+  .rows > li > .link {
+    margin-top: 4px;
+  }
+  .more {
+    margin-top: 28px;
+  }
+</style>

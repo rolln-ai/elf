@@ -1,0 +1,53 @@
+---
+// Same URL as weecycle.org's EZ tax credit form (a Bloomerang interaction form
+// there). Same fields; posts to /api/forms/tax-credit, which emails
+// info@weecycle.org. The SSN/FEIN digits are never copied back to the donor.
+// Wording is WeeCycle's own.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SiteForm from '../../components/SiteForm.astro';
+---
+
+<Base
+  title="EZCP Tax Credit Form"
+  description="WeeCycle's Next Chapter Capital Campaign is approved for the Colorado Enterprise Zone Community Project Program. After your gift, complete this form for the EZ tax credit."
+  og="donate"
+>
+  <PageHero
+    title="EZCP Tax Credit Form"
+    size="h1"
+    lede="WeeCycle’s Next Chapter Capital Campaign has been approved for the Colorado Enterprise Zone (EZ) Community Project Program."
+    crumbs={[{ href: '/get-involved/', label: 'Get Involved' }]}
+  />
+  <section class="section" id="tax-credit-form" aria-label="EZCP Tax Credit Form">
+    <div class="wrap narrow">
+      <p>Anyone who donates to qualifying EZ projects like WeeCycle’s Next Chapter Capital Campaign is eligible for:</p>
+      <ul class="rows">
+        <li>25% state income tax credit for cash gifts*</li>
+        <li>12.5% state income tax credit for gifts of appreciated assets (stocks, securities, etc)</li>
+      </ul>
+      <p class="note">*Gifts made from a Donor Advised Fund are not eligible for the EZ credit.</p>
+      <p>EZ credits are available for donations of $250 or more made to WeeCycle’s Next Chapter Capital Campaign.</p>
+      <p>After making your gift to WeeCycle, please complete the form below. WeeCycle will report this information to the state of Colorado. You will receive the DR 0075 Form from the Enterprise Zone Tax Administrator. Please retain that form and file it with your Colorado State Income Tax Return.</p>
+      <p>WeeCycle provides no tax advice. Please consult your tax advisor to determine your deduction eligibility.</p>
+      <SiteForm form="tax-credit" hideTitle />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .narrow > p,
+  .narrow > ul {
+    max-width: 66ch;
+  }
+  .narrow > ul {
+    margin-bottom: 1rem;
+  }
+  .note {
+    font-size: var(--small);
+    color: var(--plum);
+  }
+  .narrow > :global(.site-form) {
+    margin-top: 40px;
+  }
+</style>

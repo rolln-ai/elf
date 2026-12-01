@@ -1,0 +1,81 @@
+---
+// News from the CMS "News" collection. With no posts, no pages are built
+// (nothing in the sitemap, no footer link). The first post creates /news/
+// and /news/<post>/.
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Arrow from '../../components/Arrow.astro';
+import { getPhoto } from '../../lib/images';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('news')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+  if (!posts.length) return [];
+  return [{ params: { slug: undefined }, props: { posts } }, ...posts.map((post) => ({ params: { slug: post.id }, props: { post } }))];
+}
+
+type Props = { posts?: CollectionEntry<'news'>[]; post?: CollectionEntry<'news'> };
+const { posts, post } = Astro.props;
+const fmt = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const rendered = post ? await render(post) : null;
+---
+
+{
+  posts && (
+    <Base title="News" description="News from WeeCycle." og="about">
+      <PageHero title="News" size="h1" />
+      <section class="section">
+        <ul class="wrap narrow rows news-list">
+          {posts.map((p) => (
+            <li>
+              <p class="t-label muted">
+                <time datetime={p.data.date.toISOString().slice(0, 10)}>{fmt.format(p.data.date)}</time>
+              </p>
+              <h2 class="t-h3">
+                <a href={`/news/${p.id}/`}>{p.data.title}</a>
+              </h2>
+              {p.data.summary && <p>{p.data.summary}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </Base>
+  )
+}
+{
+  post && rendered && (
+    <Base title={post.data.title} description={post.data.summary || post.data.title} og="about">
+      <PageHero title={post.data.title} size="h1" lede={post.data.summary || undefined} crumbs={[{ href: '/news/', label: 'News' }]} />
+      <article class="section">
+        <div class="wrap narrow prose">
+          <p class="t-label muted">
+            <time datetime={post.data.date.toISOString().slice(0, 10)}>{fmt.format(post.data.date)}</time>
+          </p>
+          {post.data.image && (
+            <figure class="plate">
+              <Picture src={getPhoto(post.data.image)} alt={post.data.imageAlt} formats={['avif', 'webp']} widths={[480, 760, 1100]} sizes="(max-width: 899px) calc(100vw - 32px), 760px" />
+            </figure>
+          )}
+          <rendered.Content />
+          <p>
+            <a class="link" href="/news/">All news <Arrow /></a>
+          </p>
+        </div>
+      </article>
+    </Base>
+  )
+}
+
+<style>
+  .narrow > * {
+    max-width: 66ch;
+  }
+  .news-list a {
+    color: var(--ink);
+  }
+  .prose :global(img) {
+    max-width: 100%;
+    height: auto;
+  }
+</style>

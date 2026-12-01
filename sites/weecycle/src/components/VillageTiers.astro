@@ -1,0 +1,104 @@
+---
+// "Our Village" monthly amounts (CMS: Our Village) as a ledger
+// (art-direction-modernization §5.7). Each row: the amount and "per month"
+// as one unit in the figures cut, the description, and an orange Join
+// button to WeeCycle's monthly Qgiv form. Rows fill with kraft on hover.
+import { site, village } from '../lib/data';
+import Arrow from './Arrow.astro';
+
+interface Props {
+  moreLink?: boolean;
+}
+const { moreLink = true } = Astro.props;
+---
+
+<div class="ledger-wrap">
+  <ul class="ledger">
+    {
+      village.tiers.map((t) => (
+        <li class="row">
+          <p class="unit">
+            <span class="amt amount">${t.amount}</span>
+            <span class="per t-label">per month</span>
+          </p>
+          <p class="body">{t.body}</p>
+          <a class="btn btn-give join" href={site.monthlyUrl} rel="noopener">
+            Join<span class="sr-only"> Our Village at ${t.amount} per month</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="actions">
+    <a class="btn btn-give" href={site.monthlyUrl} rel="noopener">Join Our Village <Arrow /></a>
+    {moreLink && <a class="link" href="/donate/#more-ways">More ways to give</a>}
+  </div>
+</div>
+
+<style>
+  .ledger {
+    list-style: none;
+    margin: 0 0 32px;
+    padding: 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr) auto;
+    gap: var(--gap);
+    align-items: center;
+    padding: 20px 16px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .row:hover,
+  .row:focus-within {
+    background-color: var(--kraft);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .row {
+      transition: background-color var(--t-hover) var(--ease);
+    }
+  }
+  .unit {
+    margin: 0;
+    display: grid;
+    gap: 2px;
+  }
+  .amt {
+    font-size: var(--h1);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .per {
+    color: var(--plum);
+  }
+  .body {
+    margin: 0;
+    font-size: var(--body);
+    max-width: 52ch;
+  }
+  .join {
+    min-height: 44px;
+    padding-inline: 18px;
+  }
+  @media (max-width: 640px) {
+    .row {
+      grid-template-columns: 1fr auto;
+      row-gap: 8px;
+      padding: 14px 12px;
+    }
+    .unit {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .join {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .body {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+  }
+</style>

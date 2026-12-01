@@ -1,0 +1,31 @@
+---
+// A full-bleed photo interlude between sections
+// (art-direction-modernization §6.3). Wipes on left to right as it enters
+// (M1) and drifts inside its frame on wide screens (M3). Real WeeCycle
+// photos only, sources at least 1600px wide.
+import { Picture } from 'astro:assets';
+import { getPhoto } from '../lib/images';
+
+interface Props {
+  photo: string;
+  alt: string;
+  position?: string;
+  caption?: string;
+}
+const { photo, alt, position = '50% 50%', caption } = Astro.props;
+const img = getPhoto(photo);
+const widths = [640, 960, 1280, 1600, 1920].filter((w) => w < img.width).concat(Math.min(img.width, 1920));
+---
+
+<div class="interlude">
+  <figure class="photo-band reveal">
+    <Picture src={img} alt={alt} formats={['avif', 'webp']} widths={widths} sizes="100vw" loading="lazy" style={`object-position:${position}`} />
+  </figure>
+  {caption && <p class="wrap band-caption">{caption}</p>}
+</div>
+
+<style>
+  .interlude {
+    margin-block: calc(var(--section) / 2);
+  }
+</style>

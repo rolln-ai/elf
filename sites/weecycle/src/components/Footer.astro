@@ -1,0 +1,197 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo-weecycle-vert-tagline-color.png';
+import { site, phoneHref } from '../lib/data';
+import SiteForm from './SiteForm.astro';
+import DemoNote from './DemoNote.astro';
+import { indexable } from '../lib/indexing';
+import { getCollection } from 'astro:content';
+// The News link appears once the CMS has a news post.
+const hasNews = (await getCollection('news')).length > 0;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap grid cols">
+    <div class="about">
+      <Image src={logo} alt="WeeCycle, Connecting Wee Ones to Baby Essentials" width={220} height={138} class="logo" />
+      <address>
+        <a href={site.mapUrl} rel="noopener">{site.address.street} {site.address.city}, {site.address.region} {site.address.postalCode}</a>
+        <a href={phoneHref(site.phone)}>{site.phone}</a>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </address>
+      <ul class="social" aria-label="WeeCycle on social media">
+        <li><a href={site.social.instagram} rel="noopener">Instagram</a></li>
+        <li><a href={site.social.facebook} rel="noopener">Facebook</a></li>
+        <li><a href={site.social.linkedin} rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+    <nav aria-label="Get help" class="col">
+      <h2 class="t-h3">Get Help</h2>
+      <ul>
+        <li><a href="/get-help/distribution-calendar/">Get diapers, wipes, baby food and formula at one of our Mobile Baby Essentials distributions</a></li>
+        <li><a href="/get-help/partners/">How to receive baby gear through one of our partners</a></li>
+        <li><a href="/get-help/#faq">Get Help FAQ</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Get involved" class="col">
+      <h2 class="t-h3">Get Involved</h2>
+      <ul>
+        <li><a href="/get-involved/volunteer/">Volunteer</a></li>
+        <li><a href="/get-involved/gear-donations/">Donate Gear</a></li>
+        <li><a href="/donate/">Donate Funds</a></li>
+        <li><a href="/get-involved/gear-donations/#donation-forms">Donation Receipt</a></li>
+        <li><a href={`mailto:${site.email}?subject=Becoming%20a%20partner%20organization`}>Email us to learn more about becoming a partner organization</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="More" class="col">
+      <h2 class="t-h3">WeeCycle</h2>
+      <ul>
+        <li><a href="/about-us/">About Us</a></li>
+        <li><a href="/programs/">Programs</a></li>
+        {hasNews && <li><a href="/news/">News</a></li>}
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href={site.shopUrl} rel="noopener">Shop</a></li>
+        <li><a href="/partner-login/">Partner Login</a></li>
+      </ul>
+    </nav>
+  </div>
+  <!-- "Get the Latest News", the email sign-up in weecycle.org's footer
+       (a Bloomerang widget there). Same fields; posts to /api/forms/newsletter. -->
+  <div class="wrap grid news" id="newsletter">
+    <h2 class="t-h3 news-title" id="news-title">Get the Latest News</h2>
+    <div class="news-form">
+      <SiteForm form="newsletter" hideTitle />
+    </div>
+  </div>
+  {
+    !indexable && (
+      <div class="wrap">
+        <DemoNote variant="footer" />
+      </div>
+    )
+  }
+  <div class="wrap legal">
+    <p>© {year} WeeCycle. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: calc(var(--section) / 2);
+    border-top: 1px solid var(--hairline);
+    padding: clamp(40px, 5vw, 72px) 0 32px;
+    font-size: var(--small);
+    line-height: 1.45;
+  }
+  .cols {
+    row-gap: 36px;
+  }
+  .about {
+    grid-column: 1 / span 4;
+  }
+  .col {
+    grid-column: span 3;
+  }
+  .col:last-child {
+    grid-column: span 2;
+  }
+  @media (max-width: 960px) {
+    .about {
+      grid-column: 1 / -1;
+    }
+    .col,
+    .col:last-child {
+      grid-column: span 6;
+    }
+  }
+  /* Phones: Get Involved and WeeCycle side by side; Get Help (long link
+     text) keeps the full width. */
+  @media (max-width: 560px) {
+    .col {
+      grid-column: 1 / -1;
+    }
+    .col + .col,
+    .col:last-child {
+      grid-column: span 6;
+    }
+    .col ul {
+      gap: 8px;
+    }
+    .cols {
+      row-gap: 28px;
+    }
+  }
+  .logo {
+    width: 170px;
+    height: auto;
+    margin-bottom: 20px;
+  }
+  address {
+    font-style: normal;
+    display: grid;
+    gap: 6px;
+  }
+  address a {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  address a:hover,
+  .col a:hover,
+  .social a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  h2 {
+    margin-bottom: 16px;
+  }
+  .col ul,
+  .social {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .col a,
+  .social a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .social {
+    display: flex;
+    gap: 20px;
+    margin-top: 18px;
+    font-weight: 600;
+  }
+  .news {
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--hairline);
+    font-size: 1rem;
+  }
+  .news-title {
+    grid-column: 1 / span 4;
+  }
+  .news-form {
+    grid-column: 6 / -1;
+  }
+  @media (max-width: 960px) {
+    .news-title,
+    .news-form {
+      grid-column: 1 / -1;
+    }
+  }
+  .legal {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid var(--hairline);
+    font-size: var(--label);
+    color: var(--plum);
+  }
+  .legal p {
+    margin: 0;
+  }
+</style>

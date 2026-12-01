@@ -1,0 +1,238 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import VillageTiers from '../components/VillageTiers.astro';
+import Arrow from '../components/Arrow.astro';
+import { site, village, campaign } from '../lib/data';
+import PhotoBand from '../components/PhotoBand.astro';
+import { getEntry } from 'astro:content';
+
+// A named caregiver in her own words, from WeeCycle's Colorado Gives Day page
+// (docs/science-led-design.md rules 1 and 6: identifiable people, specific
+// and slightly imperfect proof).
+const cassandra = await getEntry('stories', 'cassandra');
+
+const sounds = [
+  'The gentle snores and sighs of a baby sleeping in their crib.',
+  'The giggles of a toddler as they ride in their stroller down a sidewalk.',
+  'The sweet coo’s of a newborn finishing a bottle with a full tummy.',
+];
+const gifts = [
+  'Provide relief to a mother that doesn’t know how she will buy formula this week',
+  'Give a newborn baby a warm, cozy and safe place to sleep',
+  'Keep a toddler healthy, clean and dry with diapers',
+  'Provide a seasonal wardrobe for a child to make sure they are dressed warmly during the Colorado winter',
+  'Give a grandmother a way to safely transport her grandchild',
+];
+// While the holiday campaign is on (CMS: Holiday campaign), Donate Today and
+// Be A Difference Maker go to the same year-end form as the home page;
+// otherwise to the general form.
+const donateTodayUrl = campaign.enabled ? campaign.primaryUrl : site.donateUrl;
+const ways = [
+  'Gift of Securities',
+  'Gift of Stock',
+  'Gift from your Donor Advised Fund',
+  'Gift in a Will or Trust',
+  'Gift of Retirement Plan Assets',
+  'Gift of Life Insurance',
+  'Gift of Real Estate',
+  'Charitable Gift Annuity',
+  'Purchase items from our Amazon Wishlist',
+  // weecycle.org's Colorado Gives Day pages embedded this form.
+  'Colorado Gives Day',
+];
+---
+
+<Base
+  title="Donate to WeeCycle"
+  description="Your gift gives Colorado babies diapers, formula, a safe place to sleep and a way to get around. Give once, join Our Village with a monthly gift from $12, or give stock or through a donor-advised fund."
+  og="donate"
+  current="donate"
+>
+  <PageHero
+    title="You give hope, comfort and a strong start for every child"
+    lede="When you choose to make a gift to WeeCycle, you’re nurturing the littlest ones among us and ensuring that every child has the essentials they need to thrive."
+    size="h1"
+    photo="handing-diapers"
+    photoAlt="A WeeCycle volunteer in an orange apron hands a pack of diapers to a mom at a distribution"
+    caption="Diapers handed over at a Mobile Baby Essentials distribution."
+  >
+    <a class="btn btn-give" href={donateTodayUrl} rel="noopener">Donate Today <Arrow /></a>
+  </PageHero>
+
+  <section class="section" aria-labelledby="sounds-title">
+    <div class="wrap grid">
+      <ul class="sounds">
+        {sounds.map((s) => <li class="t-lede">{s}</li>)}
+      </ul>
+      <h2 id="sounds-title" class="sounds-title">All of these sounds are possible because you love and care for kids who aren't your own.</h2>
+    </div>
+  </section>
+
+  <PhotoBand photo="girl-pink-coat-truck" alt="A smiling girl in a pink coat in front of the WeeCycle truck" position="62% 35%" />
+
+  <section class="section" aria-labelledby="gift-h2">
+    <div class="wrap grid">
+      <h2 id="gift-h2" class="t-h2 head sticky-title">What your gift will do</h2>
+      <div class="body">
+        <ul class="rows">
+          {gifts.map((g) => <li>{g}</li>)}
+        </ul>
+        <p class="after"><a class="link" href={donateTodayUrl} rel="noopener">Be A Difference Maker <Arrow /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="need-title">
+    <div class="wrap grid">
+      <h2 id="need-title" class="t-h2 head sticky-title">Your donation grows a brighter future for Colorado families</h2>
+      <div class="body">
+        <p>With the generosity of supporters like you, WeeCycle has seen tremendous growth over the past several years. With over 160 partner organizations statewide, we’re reaching more families than ever before. But we know there are still thousands of children who need our help, and with your kindness, we can grow to meet that need.</p>
+        <p>More than 45,000 children under the age of 5 live below the federal poverty level in Colorado, which is $31,200 for a family of four. These families struggle to provide essential items like diapers, car seats, safe sleep solutions, formula and more for their children: items that are necessary for young children to grow and thrive.</p>
+        {
+          cassandra && (
+            <figure class="voice">
+              <blockquote>
+                <p>“{cassandra.data.quote}”</p>
+              </blockquote>
+              <figcaption class="t-label">
+                {cassandra.data.name}, {cassandra.data.role}
+              </figcaption>
+            </figure>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band-kraft" id="village" aria-labelledby="village-title">
+    <div class="wrap grid">
+      <h2 id="village-title" class="t-h2 head sticky-title">Support Colorado Families, Every Month</h2>
+      <div class="body">
+        <p class="t-lede">{village.intro}</p>
+        <ol class="rows how">
+          {
+            village.howItWorks.map((h) => (
+              <li>
+                <strong>{h.title}.</strong> {h.body}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <div class="full">
+        <VillageTiers moreLink={false} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="more-ways" aria-labelledby="ways-title">
+    <div class="wrap grid">
+      <h2 id="ways-title" class="t-h2 head sticky-title">More Ways to Give</h2>
+      <div class="body">
+        <p>From gifts of stock to donor advised funds, there are many ways to help WeeCycle end diaper need in Colorado.</p>
+        <ul class="catalog">
+          {ways.map((w) => <li>{w.includes('Amazon') ? <a href={site.amazonRegistryUrl} rel="noopener">{w}</a> : w === 'Colorado Gives Day' ? <a href="https://www.coloradogives.org/forms/Weecycle" rel="noopener">{w}</a> : w}</li>)}
+        </ul>
+        <p>Your kindness could be doubled. Don’t forget to ask your employer if they have a matching gift program!</p>
+        <p>To learn more about how to make a gift through one of these giving opportunities, email Lindsey Zaback, Development Director at <a href="mailto:lindsey@weecycle.org">lindsey@weecycle.org</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Cassandra's words: one step above body on a hairline, in ink. */
+  .voice {
+    margin: 40px 0 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--ink);
+    max-width: 40rem;
+  }
+  .voice blockquote {
+    margin: 0 0 14px;
+  }
+  .voice p {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: calc(var(--lede) * 1.1);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+  .voice figcaption {
+    color: var(--plum);
+  }
+  /* The title in 1-4, the sounds in 6-12 on hairlines. */
+  .sounds {
+    grid-column: 6 / -1;
+    grid-row: 1;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .sounds li {
+    padding-block: 16px;
+    border-bottom: 1px solid var(--hairline);
+    max-width: none;
+  }
+  /* S3: the answer sits under the list, one step above Lede. */
+  .sounds-title {
+    grid-column: 6 / -1;
+    grid-row: 2;
+    margin-top: 24px;
+    font-family: var(--font-display);
+    font-size: calc(var(--lede) * 1.15);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    max-width: 34ch;
+  }
+  .head {
+    grid-column: 1 / span 4;
+    align-self: start;
+  }
+  .body {
+    grid-column: 6 / -1;
+  }
+  .full {
+    grid-column: 6 / -1;
+    margin-top: 48px;
+  }
+  @media (max-width: 899px) {
+    .sounds,
+    .sounds-title,
+    .head,
+    .body,
+    .full {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+    .head,
+    .sounds-title {
+      margin-bottom: 24px;
+    }
+  }
+  .after {
+    margin-top: 24px;
+  }
+  .how {
+    padding: 0;
+    margin-top: 20px;
+  }
+  .catalog {
+    list-style: none;
+    margin: 20px 0 28px;
+    padding: 12px 0 0;
+    columns: 2 220px;
+    column-gap: var(--gap);
+    border-top: 1px solid var(--hairline);
+  }
+  .catalog li {
+    break-inside: avoid;
+    padding-block: 5px;
+    font-weight: 600;
+    font-size: var(--small);
+  }
+</style>

@@ -1,0 +1,57 @@
+---
+// WeeCycle's used car seat notice. Kept at its original URL because families
+// who receive a used car seat are pointed here. Wording is WeeCycle's own.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+
+const questions = [
+  'Is the history of the car seat known?',
+  'Does the car seat appear to be in good working order?',
+  'Are the labels present?',
+  'Is the car seat expired?',
+  'If recalled, has the recall been corrected?',
+];
+---
+
+<Base
+  title="WeeCycle Used Car Seat"
+  description="The car seat or booster seat you received from WeeCycle is used. Read WeeCycle's notice and the questions to consider before using a used car seat."
+  og="gear-donations"
+>
+  <PageHero title="WeeCycle Used Car Seat" size="h1" lede="Attention: The car seat or booster seat you received from WeeCycle is used." />
+
+  <section class="section">
+    <div class="wrap narrow">
+      <p>WeeCycle distributes used car seats and booster seats. Please note that a CPS Technician cannot certify or verify that a used car seat or booster seat is safe to use. The caregiver always makes the final decision as to whether to use a used car seat or booster seat. WeeCycle cannot and does not certify the car seat’s safety or condition and cannot decide for you if it is safe to use.</p>
+      <div class="notice">
+        <p>WEECYCLE ASSUMES NO LIABILITY, INCLUDING LEGAL RISKS, FOR THE CAREGIVER’S DECISION TO USE A USED CAR SEAT OR BOOSTER SEAT.</p>
+        <p>WEECYCLE WILL NOT BE LIABLE FOR ANY ACCIDENTS OR INJURIES THAT RESULT FROM USE OF A USED CAR SEAT OR BOOSTER SEAT.</p>
+      </div>
+      <h2 class="q-title">Before using any used car seat or booster seat, the caregiver should consider the following questions:</h2>
+      <ul class="ticks">
+        {questions.map((q) => <li>{q}</li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Same left edge as the hero; reading measure capped at 66ch. */
+  .narrow > * {
+    max-width: 66ch;
+  }
+  .notice {
+    margin: 2rem 0;
+    padding-block: 18px;
+    border-block: 1px solid var(--ink);
+    font-weight: 600;
+  }
+  .notice p:last-child {
+    margin-bottom: 0;
+  }
+  .q-title {
+    font-size: var(--h3);
+    font-weight: 600;
+    margin-top: 2rem;
+  }
+</style>

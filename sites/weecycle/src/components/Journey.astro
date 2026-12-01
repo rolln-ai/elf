@@ -1,0 +1,537 @@
+---
+// Follow one stroller: WeeCycle's own process steps, in the order a donated
+// item travels (Collect, Partner, Distribute; WeeCycle lists them Partner,
+// Collect, Distribute), ending with Taysia's words and the two give actions.
+// Every sentence and fact is WeeCycle's own content. Photos show different
+// gear and families; captions and alt text describe what is in each photo.
+//
+// Nothing is pinned onto the photos (art-direction-type-balance §3): the
+// facts sit as a hairline list under each chapter's sentence. Every photo
+// fills the same square frame, cropped per photo so no face is cut.
+//
+// On wide screens with JavaScript the journey is one grid: a sticky step
+// rail in columns 1-2, chapter text in 3-6, and one sticky square stage in
+// 7-12. One source of truth drives the stage: site.ts marks the chapter in
+// the middle of the screen `is-active` (earlier ones `is-past`) and sets
+// aria-current on the rail. The active chapter's photo wipes on left to
+// right over the last, and only the active chapter's caption is shown, so
+// two captions are never visible at once. With reduced motion the swap is
+// instant. Without JavaScript, or under 900px, the chapters are stacked and
+// each shows its own photo and caption.
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Arrow from './Arrow.astro';
+import { site, gear, help, campaign, home } from '../lib/data';
+import { getPhoto } from '../lib/images';
+
+const story = (await getCollection('stories')).filter((s) => s.data.featured).sort((a, b) => a.data.order - b.data.order)[0];
+const hours = gear.hours.map((h) => `${h.day} ${h.time}`);
+const find = (list: string[], start: string) => list.find((x) => x.toLowerCase().startsWith(start.toLowerCase()));
+const present = (list: (string | undefined)[]) => list.filter((x): x is string => Boolean(x));
+
+type Chapter = { id: string; title?: string; text: string; photo: string; alt: string; caption: string; position: string; facts: string[] };
+
+const chapters: Chapter[] = [
+  {
+    id: 'collect',
+    title: home.journey.collect.title,
+    text: home.journey.collect.text,
+    photo: 'gear-drive-strollers',
+    alt: 'Donated strollers, car seats and baby gear lined up at a WeeCycle gear drive',
+    caption: 'Strollers and car seats dropped off at a WeeCycle gear drive.',
+    position: '50% 50%',
+    facts: [`${site.address.street}, ${site.address.city}`, ...hours],
+  },
+  {
+    id: 'clean',
+    // From WeeCycle's own sentence: "carefully inspected, disinfected and cleaned".
+    title: home.journey.clean.title,
+    text: home.journey.clean.text,
+    photo: 'sorting-clothes',
+    alt: 'A volunteer sorting donated baby clothes at the WeeCycle warehouse',
+    caption: 'Sorting donated baby clothes at the WeeCycle warehouse.',
+    position: '50% 30%',
+    facts: present([find(gear.mostNeeded, 'Cribs'), find(gear.mostNeeded, 'Car seats')]),
+  },
+  {
+    id: 'partner',
+    title: home.journey.partner.title,
+    text: home.journey.partner.text,
+    photo: 'distribution-table',
+    alt: 'WeeCycle volunteers in orange aprons handing out supplies at a distribution table',
+    caption: 'Volunteers and partners at a WeeCycle distribution table.',
+    position: '50% 50%',
+    facts: ['Over 160 partner organizations statewide'],
+  },
+  {
+    id: 'distribute',
+    title: home.journey.distribute.title,
+    text: home.journey.distribute.text,
+    photo: 'stroller-market',
+    alt: 'A toddler in a stroller at a WeeCycle Mobile Baby Essentials market',
+    caption: 'A stroller at a Mobile Baby Essentials market.',
+    position: '50% 40%',
+    facts: present([help.needToKnow[0], help.needToKnow[1]]),
+  },
+];
+const giveUrl = campaign.enabled ? campaign.primaryUrl : site.donateUrl;
+// Never ask Astro for a width larger than the source photo.
+const widthsFor = (name: string) => {
+  const w = getPhoto(name).width;
+  const list = [480, 760, 1100].filter((x) => x < w);
+  return [...list, Math.min(w, 1100)];
+};
+const count = chapters.length + (story ? 1 : 0);
+const vars = (i: number) => `--row:${i + 1}`;
+const sizes = '(max-width: 899px) calc(100vw - 32px), 45vw';
+// Every step has the same structure: rail label = heading, then WeeCycle's
+// sentence, then facts (or the family's own words), then the photo.
+// Chapter 2's heading takes WeeCycle's words ("inspected ... and cleaned");
+// chapter 5 is a family's story, told in WeeCycle's words from the CMS.
+const storyTitle = "A family's story";
+const storyBody = story?.body?.trim() ?? '';
+const railItems = [
+  ...chapters.map((c) => ({ id: `journey-${c.id}`, label: c.title ?? '' })),
+  ...(story ? [{ id: 'journey-story', label: storyTitle }] : []),
+];
+---
+
+<section class="journey section" aria-labelledby="journey-title" id="journey">
+  <h2 id="journey-title" class="sr-only">Our Process</h2>
+  <div class="journey-grid" style={`--n:${count}`}>
+    <nav class="rail" aria-label="Our Process steps">
+      <ol>
+        {
+          railItems.map((r, i) => (
+            <li>
+              <a href={`#${r.id}`}>
+                <span class="rail-num">{String(i + 1).padStart(2, '0')}</span>
+                <span class="rail-label">{r.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+      <span class="rail-track" aria-hidden="true"><span class="rail-fill"></span></span>
+    </nav>
+    <ol class="chapters">
+      {
+        chapters.map((c, i) => (
+          <li class={`chapter${i === 0 ? ' first' : ''}${!story && i === chapters.length - 1 ? ' last' : ''}`} style={vars(i)}>
+            <div class="wrap grid scene">
+              <div class="text" id={`journey-${c.id}`}>
+                {c.title && <h3 class="ch-title t-h2">{c.title}</h3>}
+                <p class="ch-text t-lede">{c.text}</p>
+                {c.facts.length > 0 && (
+                  <ul class="facts">
+                    {c.facts.map((f) => (
+                      <li>{f}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              <figure class="plate stage">
+                <div class="photo reveal">
+                  <Picture src={getPhoto(c.photo)} alt={c.alt} formats={['avif', 'webp']} widths={widthsFor(c.photo)} sizes={sizes} loading="lazy" style={`object-position:${c.position}`} />
+                </div>
+                <figcaption>{c.caption}</figcaption>
+              </figure>
+            </div>
+          </li>
+        ))
+      }
+      {
+        story && (
+          <li class="chapter quote-chapter last" style={vars(chapters.length)}>
+            <div class="wrap grid scene">
+              <div class="text" id="journey-story">
+                <h3 class="ch-title t-h2">{storyTitle}</h3>
+                {storyBody && <p class="ch-text t-lede">{storyBody}</p>}
+                <figure class="quote">
+                  <blockquote>
+                    <p class="ch-quote">“{story.data.quote}”</p>
+                  </blockquote>
+                  <figcaption class="t-label">
+                    {story.data.name}, {story.data.role}
+                  </figcaption>
+                </figure>
+              </div>
+              {story.data.image && (
+                <figure class="plate stage">
+                  <div class="photo reveal">
+                    <Picture src={getPhoto(story.data.image)} alt={story.data.imageAlt} formats={['avif', 'webp']} widths={widthsFor(story.data.image)} sizes={sizes} loading="lazy" style="object-position:50% 35%" />
+                  </div>
+                  <figcaption>At a WeeCycle Mobile Baby Essentials distribution.</figcaption>
+                </figure>
+              )}
+            </div>
+          </li>
+        )
+      }
+    </ol>
+  </div>
+  <div class="wrap grid give">
+    <div class="give-gear">
+      <a class="give-title t-h2" href="/get-involved/gear-donations/">
+        Donate Gear <Arrow />
+      </a>
+      <p class="t-small muted">{hours.join(' · ')}, {site.address.street}</p>
+    </div>
+    <div class="give-funds">
+      <a class="btn btn-give" href={giveUrl} rel="noopener">Donate <Arrow /></a>
+      {campaign.enabled && campaign.deadline && <p class="t-small muted">{campaign.deadline}</p>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .journey {
+    view-timeline-name: --journey;
+  }
+  .chapters {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  /* Rail links land the chapter text just under the header (the page's
+     scroll-padding-top already allows for it). */
+  .text {
+    scroll-margin-top: 0;
+  }
+  .chapter + .chapter {
+    margin-top: var(--s9);
+  }
+  .scene {
+    align-items: start;
+    row-gap: 24px;
+  }
+  .text {
+    grid-column: 1 / span 5;
+  }
+  .stage {
+    grid-column: 7 / -1;
+  }
+  .ch-title {
+    margin-bottom: 24px;
+  }
+  .ch-text {
+    margin: 0;
+  }
+  /* WeeCycle's facts for the chapter: a hairline list, no markers. */
+  .facts {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    max-width: 34ch;
+    border-top: 1px solid var(--hairline);
+  }
+  .facts li {
+    padding-block: 10px;
+    border-bottom: 1px solid var(--hairline);
+    font-size: var(--small);
+    line-height: 1.45;
+  }
+  /* The family's own words sit where the other chapters list facts: under
+     a hairline, in body size. */
+  .quote {
+    margin: 24px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--hairline);
+    max-width: 34ch;
+  }
+  .quote blockquote {
+    margin: 0;
+  }
+  .ch-quote {
+    font-size: var(--body);
+    line-height: 1.5;
+    margin: 0 0 10px;
+  }
+  .quote figcaption {
+    color: var(--plum);
+  }
+  /* The square frame: every photo fills it, cropped per photo. */
+  .photo {
+    overflow: hidden;
+    width: min(100%, 72vh);
+  }
+  .photo :global(img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    height: auto;
+    object-fit: cover;
+  }
+
+  /* ---------- the rail: a sticky bar of step links (phones, fallback) ---------- */
+  .rail {
+    position: sticky;
+    top: 64px;
+    z-index: 5;
+    margin-bottom: 32px;
+    background: var(--paper) var(--grain);
+    border-bottom: 1px solid var(--hairline);
+    transition: top var(--t-ui) var(--ease);
+  }
+  :global(.header-hidden) .rail {
+    top: 0;
+  }
+  .rail ol {
+    list-style: none;
+    margin: 0;
+    padding: 0 var(--margin);
+    display: flex;
+    gap: 24px;
+    height: 44px;
+    align-items: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .rail a {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    white-space: nowrap;
+    color: var(--plum);
+    font-size: var(--label);
+    font-weight: 400;
+    text-decoration: none;
+  }
+  .rail-num {
+    font-family: var(--font-figures);
+    font-weight: 500;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .rail a[aria-current='step'] {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  .rail-track {
+    display: none;
+  }
+
+  /* ---------- give row ---------- */
+  .give {
+    margin-top: var(--s9);
+    align-items: baseline;
+    row-gap: 32px;
+  }
+  .give-gear {
+    grid-column: 1 / span 6;
+  }
+  .give-funds {
+    grid-column: 8 / -1;
+  }
+  .give-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    color: var(--ink);
+    text-decoration: none;
+    margin-bottom: 12px;
+  }
+  .give-title:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  .give-gear p,
+  .give-funds p {
+    margin: 0;
+  }
+  .give-funds .btn {
+    margin-bottom: 12px;
+  }
+
+  /* Phones and narrow screens: stacked chapters, full-width square photos. */
+  @media (max-width: 899px) {
+    .text,
+    .stage,
+    .give-gear,
+    .give-funds {
+      grid-column: 1 / -1;
+    }
+    .chapter + .chapter {
+      margin-top: 32px;
+    }
+    .ch-title {
+      margin-bottom: 16px;
+    }
+    .photo {
+      width: min(100%, 60svh);
+    }
+    .scene {
+      row-gap: 16px;
+    }
+    .facts li {
+      padding-block: 8px;
+    }
+    .give {
+      margin-top: 32px;
+    }
+    .rail {
+      margin-inline: 0;
+    }
+  }
+
+  /* ---------- the stage: wide screens with JavaScript ---------- */
+  @media (min-width: 900px) {
+    :global(.js) .journey-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gap);
+      width: min(100% - 2 * var(--margin), var(--max) - 2 * 64px);
+      margin-inline: auto;
+    }
+    :global(.js) .chapters,
+    :global(.js) .chapter,
+    :global(.js) .scene {
+      display: contents;
+    }
+    :global(.js) .chapter + .chapter {
+      margin-top: 0;
+    }
+    /* Rail: columns 1-2, riding at the vertical centre. */
+    :global(.js) .rail,
+    :global(.js.header-hidden) .rail {
+      grid-column: 1 / span 2;
+      grid-row: 1 / span var(--n);
+      align-self: start;
+      position: sticky;
+      top: 50vh;
+      transform: translateY(-50%);
+      margin: 0;
+      padding-left: 20px;
+      background: none;
+      border: 0;
+    }
+    :global(.js) .rail ol {
+      display: grid;
+      gap: 18px;
+      height: auto;
+      padding: 0;
+      overflow: visible;
+    }
+    :global(.js) .rail a {
+      position: relative;
+      text-decoration: none;
+    }
+    :global(.js) .rail a[aria-current='step'] {
+      text-decoration: none;
+    }
+    :global(.js) .rail a[aria-current='step']::before {
+      content: '';
+      position: absolute;
+      left: -20px;
+      top: 50%;
+      width: 8px;
+      border-top: 2px solid var(--ink);
+    }
+    :global(.js) .rail-track {
+      display: block;
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--hairline);
+    }
+    :global(.js) .rail-fill {
+      display: block;
+      height: 100%;
+      background: var(--ink);
+      transform-origin: top;
+    }
+    :global(.js) .text {
+      grid-column: 3 / span 4;
+      grid-row: var(--row);
+      min-height: 92vh;
+      padding-top: 22vh;
+    }
+    :global(.js) .stage {
+      grid-column: 7 / -1;
+      grid-row: 1 / span var(--n);
+      position: sticky;
+      top: max(96px, calc(50vh - min(642px, 72vh) / 2 - 16px));
+      align-self: start;
+      z-index: var(--row);
+    }
+    /* Photos stack by step. The active step's photo and every earlier one
+       are revealed; later ones wait, clipped from the right. */
+    :global(.js) .stage .photo {
+      clip-path: inset(0 100% 0 0);
+      animation: none;
+    }
+    :global(.js) .stage .photo :global(img) {
+      animation: none;
+    }
+    :global(.js) .first .stage .photo,
+    :global(.js) .is-past .stage .photo,
+    :global(.js) .is-active .stage .photo {
+      clip-path: inset(0 0 0 0);
+    }
+    /* One caption at a time: inactive captions are hidden at once (no
+       fade-out, no layout space taken from the stage), the active one is
+       shown. Before site.ts runs, the first chapter's caption shows. */
+    :global(.js) .stage {
+      padding-bottom: 52px;
+    }
+    :global(.js) .stage figcaption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 42px;
+      margin: 0;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+    }
+    :global(.js) .is-active .stage figcaption,
+    :global(.js) .journey-grid:not(:has(.is-active)) .first .stage figcaption {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+  /* Motion allowed: the photo wipes on left to right and settles; the new
+     caption fades in (opacity only, after the old one is already gone). */
+  @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+    :global(.js) .stage .photo {
+      transition: clip-path 520ms var(--ease);
+    }
+    :global(.js) .stage .photo :global(img) {
+      transform: scale(1.06);
+      transition: transform 520ms var(--ease);
+    }
+    :global(.js) .first .stage .photo :global(img),
+    :global(.js) .is-past .stage .photo :global(img),
+    :global(.js) .is-active .stage .photo :global(img) {
+      transform: none;
+    }
+    :global(.js) .is-active .stage figcaption {
+      transition: opacity 220ms var(--ease);
+    }
+  }
+  /* The rail's progress line follows the journey's scroll. */
+  @supports (animation-timeline: view()) {
+    @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+      :global(.js) .rail-fill {
+        animation: rail-fill linear both;
+        animation-timeline: --journey;
+        animation-range: contain 0% contain 100%;
+      }
+      @keyframes rail-fill {
+        from {
+          transform: scaleY(0);
+        }
+        to {
+          transform: scaleY(1);
+        }
+      }
+    }
+  }
+</style>

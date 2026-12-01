@@ -1,0 +1,65 @@
+---
+// Where /api/forms/[form] sends people after they submit: sent, not
+// connected yet (no email provider configured), or missing fields.
+import Base from '../../../layouts/Base.astro';
+import Arrow from '../../../components/Arrow.astro';
+import { FORMS } from '../../../lib/forms';
+import { site, phoneHref } from '../../../lib/data';
+
+export function getStaticPaths() {
+  return Object.keys(FORMS).flatMap((form) => ['sent', 'unavailable', 'invalid'].map((status) => ({ params: { form, status } })));
+}
+const def = FORMS[Astro.params.form!];
+const status = Astro.params.status as 'sent' | 'unavailable' | 'invalid';
+const backHref = `${def.page}#${def.anchor}`;
+---
+
+<Base title={def.title} description={def.title} noCanonical noindex>
+  <section class="result wrap">
+    <p class="t-label muted">{def.title}</p>
+    {
+      status === 'sent' && (
+        <>
+          {/* site.ts adds the first name once, from this tab's session (science-led rule 7). */}
+          <h1 class="t-h1 page-title">
+            Thank you<span data-thanks-name></span>
+          </h1>
+          <p class="t-lede">We received your form.</p>
+        </>
+      )
+    }
+    {
+      status === 'unavailable' && (
+        <>
+          {/* "Thank you", not "sorry", after friction (science-led rule 12). */}
+          <h1 class="t-h1 page-title">Thank you for your patience</h1>
+          <p class="t-lede">
+            This form isn’t connected yet. Please email <a href={`mailto:${site.email}`}>{site.email}</a> or call <a href={phoneHref(site.phone)}>{site.phone}</a>.
+          </p>
+        </>
+      )
+    }
+    {
+      status === 'invalid' && (
+        <>
+          <h1 class="t-h1 page-title">Thank you for your patience</h1>
+          <p class="t-lede">Some fields need another look. Please go back, fill in the required fields and submit again.</p>
+        </>
+      )
+    }
+    <p><a class="link" href={backHref}>Back to {def.title} <Arrow /></a></p>
+  </section>
+</Base>
+
+<style>
+  .result {
+    padding-block: 72px calc(var(--section) / 2);
+  }
+  .result h1 {
+    margin: 12px 0 24px;
+    max-width: 20ch;
+  }
+  .result .t-lede {
+    margin-bottom: 32px;
+  }
+</style>

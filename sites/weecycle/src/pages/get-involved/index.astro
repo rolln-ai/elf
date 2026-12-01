@@ -1,0 +1,169 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Arrow from '../../components/Arrow.astro';
+import { site } from '../../lib/data';
+import UpcomingEvents from '../../components/UpcomingEvents.astro';
+
+const doors = [
+  {
+    title: 'Donate Gear',
+    body: 'WeeCycle matches your donations of essential infant and toddler gear with families in need throughout Colorado. We distribute your donations to the families who need it most through our network of community-based Partner Organizations.',
+    href: '/get-involved/gear-donations/',
+    cta: 'Learn How',
+  },
+  {
+    title: 'Donate Time',
+    body: 'Volunteerism is one of the founding elements of what makes WeeCycle successful. WeeCycle has built a volunteer program designed to connect volunteers to the community in meaningful ways.',
+    href: '/get-involved/volunteer/',
+    cta: 'Volunteer',
+  },
+  {
+    title: 'Donate Funds',
+    body: 'Your generosity does more than just change diapers, it changes lives. You create a Colorado where every mom, dad and caregiver feels like they have everything they need to raise thriving children. And where perfectly good baby gear is saved from landfills and given new life in loving homes.',
+    href: '/donate/',
+    cta: 'Be A Difference Maker',
+    money: true,
+  },
+];
+---
+
+<Base
+  title="Get Involved: donate gear, time or funds"
+  description="Help WeeCycle get diapers, formula, cribs, car seats and strollers to Colorado families: donate baby gear, volunteer a shift, give monthly, host a drive or pack diapers with your group."
+  og="get-involved"
+  current="involved"
+>
+  <!-- The three doors (gear, time, funds) are the page's way in, so they sit
+       in the hero under the lede and end on the photo's bottom edge. Rows on
+       an ink rule; each has one affordance, WeeCycle's own text link (N2).
+       On phones they follow the photo. -->
+  <PageHero
+    title="Get Involved"
+    lede="One thing remains true throughout generations and cultures, it takes a village to raise children. WeeCycle is and will continue to be a part of that village for many families across Colorado."
+    photo="volunteer-group"
+    photoAlt="A group of volunteers in matching shirts at the WeeCycle warehouse"
+    caption="A volunteer group at the WeeCycle warehouse."
+    phoneActionLast
+  >
+    <ul class="doors" aria-label="Ways to get involved">
+      {
+        doors.map((d) => (
+          <li>
+            <a class:list={['door', 'press', { 'door-money': d.money }]} href={d.href}>
+              <span class="door-title">{d.title}</span>
+              <span class="door-body">
+                {d.body} <span class="door-cta">{d.cta}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </PageHero>
+
+  <section class="band-kraft" aria-labelledby="more-title">
+    <div class="wrap grid">
+      <h2 id="more-title" class="t-h2 sec-title sticky-title">More ways to get involved</h2>
+      <ul class="rows sec-body">
+        <li id="events">
+          <h3 class="sub">Upcoming Events</h3>
+          <p>WeeCycle holds three signature events each year: WeeCycle’s Whimsy, Together We(e) Rock and Birdies for Babies. These events are essential to support our ongoing efforts to provide essential baby items to families across the state of Colorado. “Wee” hope you will join us at one (or all!) of these events.</p>
+          <p class="t-label">2026 sponsorship materials: <a href="/wp-content/uploads/2026/02/WeeCycles-Whimsy-Sponsorship-Materials.pdf">WeeCycle’s Whimsy (PDF)</a> · <a href="/wp-content/uploads/2026/05/2026-Together-Wee-Rock-Sponsorship-Materials.pdf">Together We(e) Rock (PDF)</a> · <a href="/wp-content/uploads/2026/05/WeeCycle-2026-Birdies-for-Babies-Sponsorship-Materials.pdf">Birdies for Babies (PDF)</a></p>
+          <UpcomingEvents />
+        </li>
+        <li id="corporate-sponsorships">
+          <h3 class="sub">Corporate Sponsorships</h3>
+          <p>Corporate sponsorships and in-kind donations allow us to focus on what we do best: collect, “weecycle” and match essential baby items to Colorado families in need. “Wee” are deeply grateful for those who have regularly supported us with monetary and service donations.</p>
+        </li>
+        <li id="diaper-packing-project">
+          <h3 class="sub">Diaper Packing Project</h3>
+          <p>More than 1 in 2 Colorado families are experiencing diaper need. By getting together your friends, family, coworkers or community group, you can bring awareness to the diaper need that exists in our community and make a powerful impact. With a $500+ donation, we’ll deliver everything you need to assemble 60 diaper packages for families in need, right from your home, office, school or community space.</p>
+          <p>For more information about our Diaper Packing Projects, please email Lindsey Zaback, Development Director, at <a href="mailto:lindsey@weecycle.org?subject=Diaper%20Packing%20Project">lindsey@weecycle.org</a>.</p>
+          <!-- weecycle.org's Diaper Packing Project page embedded this Qgiv form
+               ("Make your donation and reserve your packing project"); Diaper
+               Month linked the Google Form to host a diaper drive. -->
+          <p class="actions links">
+            <a class="link" href="https://secure.qgiv.com/for/2025diaperneedawarenessweek/" rel="noopener">Host a Diaper Packing Get Together <Arrow /></a>
+            <a class="link" href="https://docs.google.com/forms/d/e/1FAIpQLSdfk95OCgnkxv2QvXpT6q9_Ee7je6GyjnJeIRHzSCUlyfvhTA/viewform" rel="noopener">Host a Diaper Drive <Arrow /></a>
+          </p>
+        </li>
+        <li id="host-a-gear-drive">
+          <h3 class="sub">Host a Gear Drive</h3>
+          <p>When you host a gear drive with your school, business or community group, you give baby essentials a second life — keeping quality items out of landfills and putting them into the hands of Colorado families who need them most.</p>
+          <a class="link" href={site.gearDriveUrl} rel="noopener">Host a drive <Arrow /></a>
+        </li>
+        <li id="gift-registry">
+          <h3 class="sub">Gift Registry</h3>
+          <p>WeeCycle relies on donations from our community to keep our warehouse stocked with essential baby items for Colorado families. You can order items directly from our Amazon Wishlist and have them shipped directly to our warehouse.</p>
+          <a class="link" href={site.amazonRegistryUrl} rel="noopener">Give Through Amazon <Arrow /></a>
+        </li>
+        <li id="give-monthly">
+          <h3 class="sub">Give Monthly</h3>
+          <p>Join “Our Village” monthly donors and support our community all year long! Your donation supports your community and Colorado families in need.</p>
+          <a class="link" href="/donate/#village">Join Our Village <Arrow /></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .doors {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+  }
+  /* Door rows on an ink rule, one affordance each (the text link). Kraft
+     fill on hover (M7). */
+  .door {
+    display: grid;
+    row-gap: 8px;
+    align-content: start;
+    padding: 14px 14px 20px;
+    border-top: 3px solid var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .door-title {
+    font-family: var(--font-display);
+    font-size: var(--h3);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+  }
+  .door-body {
+    font-size: var(--small);
+    line-height: 1.45;
+    color: var(--plum);
+  }
+  .door-cta {
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .door:hover,
+  .door:focus-visible {
+    background-color: var(--kraft);
+    border-top-width: 6px;
+    margin-top: -3px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .door {
+      transition:
+        background-color var(--t-hover) var(--ease),
+        transform var(--t-hover) var(--ease);
+    }
+  }
+  .sub {
+    font-size: var(--h3);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+</style>

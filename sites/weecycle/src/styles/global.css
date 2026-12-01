@@ -1,0 +1,776 @@
+/* WeeCycle global styles.
+   Direction: docs/art-direction-type-balance.md (amends docs/art-direction.md).
+   Paper, ink and WeeCycle's photographs carry the site. Orange only means
+   "give money", teal only means "get help". Bricolage Grotesque (optical
+   size axis, 400-600) for display and headings; Atkinson Hyperlegible Next
+   for text, labels, buttons and nav. Nothing heavier than 600. */
+
+@font-face {
+  font-family: 'Bricolage';
+  src: url(/fonts/bricolage.woff2) format('woff2-variations');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson Next';
+  src: url(/fonts/atkinson-next.woff2) format('woff2-variations');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+/* Digits-and-punctuation cut of Bricolage with its width axis open (75 to
+   100), for dates, amounts, times and figures (art-direction-modernization
+   §2.1). Not preloaded; ~19 KB. Unslashed zero. */
+@font-face {
+  font-family: 'Bricolage Figures';
+  src: url(/fonts/bricolage-figures.woff2) format('woff2-variations');
+  font-weight: 400 600;
+  font-stretch: 75% 100%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-003A, U+2009, U+2013, U+2212;
+}
+/* Metric-matched fallbacks (measured against Arial / Arial Bold with
+   fonttools on Dec 1, 2026) so the swap does not shift layout. */
+@font-face {
+  font-family: 'Bricolage Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 400;
+  size-adjust: 103.3%;
+  ascent-override: 90.1%;
+  descent-override: 26.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Bricolage Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 500 600;
+  size-adjust: 94%;
+  ascent-override: 98.9%;
+  descent-override: 28.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Atkinson Next Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 400;
+  size-adjust: 99.3%;
+  ascent-override: 99.1%;
+  descent-override: 31.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Atkinson Next Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 500 600;
+  size-adjust: 97.8%;
+  ascent-override: 100.6%;
+  descent-override: 32.3%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* the six tokens */
+  --paper: #fff8f0;
+  --ink: #2b1e36;
+  --plum: #4b3a5c;
+  --orange: #ee7a10;
+  --teal: #41bcc8;
+  --peach: #f8ae6e;
+  /* documented darker steps (text, hover, focus) */
+  --orange-deep: #a64b05;
+  --orange-hover: #d96c06;
+  --teal-hover: #2fa9b5;
+  --teal-deep: #0e6f78;
+  --hairline: rgba(43, 30, 54, 0.18);
+  --hairline-soft: rgba(43, 30, 54, 0.12);
+  /* modernization surfaces */
+  --kraft: #f1e3cf;
+  --hairline-paper: rgba(255, 248, 240, 0.2);
+  --paper-72: #c4bbbc;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .12 0 0 0 0 .21 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+
+  --font-display: 'Bricolage', 'Bricolage Fallback', Arial, sans-serif;
+  --font-body: 'Atkinson Next', 'Atkinson Next Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-figures: 'Bricolage Figures', 'Bricolage', 'Bricolage Fallback', Arial, sans-serif;
+  --font-time: 'Bricolage Figures', 'Atkinson Next', 'Atkinson Next Fallback', system-ui, sans-serif;
+
+  /* type scale: each clamp lands on 1440 and 390 */
+  --display: clamp(2.75rem, 2rem + 3.3vw, 5rem);
+  --h1: clamp(2.25rem, 1.75rem + 2.1vw, 3.5rem);
+  --h2: clamp(2rem, 1.45rem + 1.85vw, 3rem);
+  --h3: clamp(1.375rem, 1.2rem + 0.65vw, 1.75rem);
+  --lede: clamp(1.1875rem, 1rem + 0.6vw, 1.5rem);
+  --body: clamp(1.0625rem, 1rem + 0.15vw, 1.125rem);
+  --small: 0.9375rem;
+  --label: 0.875rem;
+  --figure: clamp(3.5rem, 2.6rem + 3.8vw, 6rem);
+  --display-xl: clamp(3rem, 1.7rem + 5.333vw, 6.5rem);
+  --figure-xl: clamp(4rem, 1.771rem + 9.143vw, 10rem);
+  --date: clamp(3.5rem, 2.757rem + 3.048vw, 5.5rem);
+
+  /* grid and rhythm */
+  --max: 1440px;
+  --margin: clamp(16px, 4.45vw, 64px);
+  --gap: clamp(16px, 2.2vw, 32px);
+  /* section rhythm: ~151px at 1440, ~96px at 390 */
+  --section: clamp(96px, 4.6rem + 5.4vw, 160px);
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --s9: 96px;
+  /* Rounded buttons and photo frames (docs/science-led-design.md rule 9:
+     curvy CTAs and images drew more clicks). Photos that bleed to the
+     screen edge stay square. */
+  --radius: 8px;
+  --radius-photo: 12px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-press: cubic-bezier(0.3, 0, 0.2, 1);
+  --t-press: 90ms;
+  --t-hover: 180ms;
+  --t-ui: 260ms;
+  /* distance from the content edge to the viewport edge */
+  --bleed: calc((100vw - min(100vw - 2 * var(--margin), var(--max) - 128px)) / 2);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 88px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+body {
+  margin: 0;
+  background: var(--paper) var(--grain);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--body);
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+main {
+  overflow-x: clip; /* clip, not hidden: keeps position: sticky working */
+}
+/* Form controls use the site's text face, not the browser default. */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+@media (forced-colors: active) {
+  body,
+  .band-kraft {
+    background-image: none;
+  }
+}
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+img {
+  height: auto;
+}
+h1,
+h2,
+h3,
+h4,
+.t-display-xl,
+.t-display,
+.t-h1,
+.t-h2,
+.t-h3,
+.t-lede,
+.t-figure {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+h1,
+h2,
+h3,
+h4 {
+  color: var(--ink);
+  font-weight: 600;
+  margin: 0;
+  text-wrap: balance;
+}
+p {
+  margin: 0 0 1em;
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+}
+strong,
+b {
+  font-weight: 600;
+}
+:focus-visible {
+  outline: 3px solid var(--teal-deep);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+/* On the ink surfaces the teal ring is too faint, so use peach (8.4:1). */
+.demo-note :focus-visible,
+.on-ink :focus-visible {
+  outline-color: var(--peach);
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+.skip:focus {
+  top: 12px;
+}
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- type roles ---------- */
+.t-display {
+  font-size: var(--display);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+.t-h1 {
+  font-size: var(--h1);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.t-h2 {
+  font-size: var(--h2);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.t-h3 {
+  font-size: var(--h3);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+.t-lede {
+  font-size: var(--lede);
+  font-weight: 400;
+  line-height: 1.38;
+  letter-spacing: -0.005em;
+  max-width: 34ch;
+}
+.t-figure,
+.t-figure-xl,
+.t-date,
+.amount {
+  font-family: var(--font-figures);
+  font-weight: 500;
+  font-stretch: 80%;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-optical-sizing: auto;
+}
+time {
+  font-family: var(--font-time);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.t-figure {
+  font-size: var(--figure);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.t-figure-xl {
+  font-size: var(--figure-xl);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+.t-date {
+  font-size: var(--date);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+.t-display-xl {
+  font-size: var(--display-xl);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+.t-small {
+  font-size: var(--small);
+  line-height: 1.45;
+  letter-spacing: 0.005em;
+}
+.t-label,
+.label {
+  font-family: var(--font-body);
+  font-size: var(--label);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+}
+.muted {
+  color: var(--plum);
+}
+
+/* ---------- layout ---------- */
+.wrap {
+  width: min(100% - 2 * var(--margin), var(--max) - 2 * 64px);
+  margin-inline: auto;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+.section {
+  padding-block: calc(var(--section) / 2);
+}
+.measure {
+  max-width: 66ch;
+}
+/* Break out of the grid to the viewport edge (modernization §4.1). */
+.bleed-right {
+  margin-inline-end: calc(-1 * var(--bleed));
+}
+.bleed-full {
+  margin-inline: calc(-1 * var(--bleed));
+}
+/* Surfaces: one kraft band per page, one ink band on home only. Bands are
+   full-bleed; their content sits on the grid inside. */
+.band-kraft {
+  background: var(--kraft) var(--grain);
+  padding-block: calc(var(--section) / 2);
+}
+.band-ink {
+  background: var(--ink);
+  color: var(--paper);
+  padding-block: var(--section);
+}
+.band-kraft + .band-kraft,
+.band-ink + .band-ink {
+  margin-top: calc(var(--section) / 2);
+}
+/* A section title that rides down beside long content, then releases at
+   its section's end (review S2). */
+.sticky-title {
+  position: sticky;
+  top: 96px;
+  align-self: start;
+  transition: top var(--t-ui) var(--ease);
+}
+:root.header-hidden .sticky-title {
+  top: 24px;
+}
+@media (max-width: 899px) {
+  .sticky-title {
+    position: static;
+  }
+}
+/* Full-bleed photo band (interludes and band-bleed heroes). */
+.photo-band {
+  position: relative;
+  height: clamp(320px, 56svh, 600px);
+  overflow: hidden;
+  margin: 0;
+}
+.photo-band img {
+  position: absolute;
+  inset: -6% 0;
+  width: 100%;
+  height: 112%;
+  max-width: none;
+  object-fit: cover;
+}
+.band-caption {
+  margin-top: 10px;
+  font-size: var(--small);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--plum);
+}
+@media (min-width: 900px) {
+  .band-caption {
+    padding-left: calc((100% + var(--gap)) * 7 / 12);
+  }
+}
+@media (max-width: 899px) {
+  .photo-band {
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+  .photo-band img {
+    inset: 0;
+    height: 100%;
+  }
+}
+/* The section title pattern: title in columns 1-4, content in 6-12.
+   Below 900px the title stacks above the content. */
+.sec-title {
+  grid-column: 1 / span 4;
+  align-self: start;
+}
+.sec-body {
+  grid-column: 6 / -1;
+  min-width: 0;
+}
+@media (max-width: 899px) {
+  .sec-title,
+  .sec-body {
+    grid-column: 1 / -1;
+  }
+  .sec-title {
+    margin-bottom: var(--s5);
+  }
+}
+
+/* ---------- actions ---------- */
+/* Flat fill, 8px radius, 48px tall, Atkinson Next 600, the logo's arrowhead. */
+.btn {
+  --btn-bg: var(--ink);
+  --btn-fg: var(--paper);
+  --btn-hover: var(--plum);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease);
+}
+.btn:hover,
+.btn:focus-visible {
+  background: var(--btn-hover);
+  color: var(--btn-fg);
+}
+.btn .arw {
+  width: 0.85em;
+  height: 0.85em;
+}
+.btn-give {
+  --btn-bg: var(--orange);
+  --btn-fg: var(--ink);
+  --btn-hover: var(--orange-hover);
+}
+.btn-help {
+  --btn-bg: var(--teal);
+  --btn-fg: var(--ink);
+  --btn-hover: var(--teal-hover);
+}
+/* Arrowhead glyph (from the logo's arrow). Moves right on hover/focus. */
+.arw {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  flex: none;
+  transition: transform 0.25s var(--ease);
+}
+a:hover .arw,
+a:focus-visible .arw,
+button:hover .arw {
+  transform: translateX(4px);
+}
+/* Text link: full 2px underline at rest (phones have no hover), which
+   thickens on hover/focus while the arrowhead moves right. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  /* Two layers: the full 2px underline at rest (phones have no hover, D4),
+     and a 3px line that draws left to right over it on hover (M9). */
+  background:
+    linear-gradient(currentColor, currentColor) 0 100% / 0% 3px no-repeat,
+    linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
+  padding-bottom: 3px;
+}
+.link:hover,
+.link:focus-visible {
+  background-size: 100% 3px, 100% 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .link {
+    transition: background-size var(--t-hover) var(--ease);
+  }
+}
+.link-help {
+  background-image: linear-gradient(var(--teal-deep), var(--teal-deep)), linear-gradient(var(--teal-deep), var(--teal-deep));
+}
+.prose a,
+p a {
+  color: var(--ink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.prose a:hover,
+p a:hover {
+  color: var(--orange-deep);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+
+/* ---------- rows on hairlines ---------- */
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hairline);
+}
+.rows > li {
+  padding-block: clamp(16px, 1.4vw, 20px);
+  border-bottom: 1px solid var(--hairline);
+}
+.hair-top {
+  border-top: 1px solid var(--hairline);
+}
+
+/* Plain list with a short solid rule as the marker (no checkmarks). */
+.ticks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.ticks li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+.ticks li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 0.75rem;
+  border-top: 1.5px solid var(--ink);
+}
+
+/* Photo with a museum-label caption. Cropped to its column (never to a
+   face); never framed or tilted. Rounded corners (science-led rule 9). */
+.plate {
+  margin: 0;
+}
+.plate img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-photo);
+  background: rgba(43, 30, 54, 0.06);
+}
+.plate figcaption {
+  margin-top: 10px;
+  font-size: var(--small);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--plum);
+  max-width: 60ch;
+}
+
+/* FAQ / disclosure on hairlines */
+details.faq {
+  border-bottom: 1px solid var(--hairline);
+}
+details.faq:first-of-type {
+  border-top: 1px solid var(--hairline);
+}
+details.faq summary {
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--h3);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  padding: 1.1rem 2.75rem 1.1rem 0;
+  position: relative;
+}
+details.faq summary::-webkit-details-marker {
+  display: none;
+}
+details.faq summary::after {
+  content: '+';
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-52%);
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+details.faq[open] summary::after {
+  content: '\2212';
+}
+details.faq > div {
+  padding: 0 0 1.25rem;
+  max-width: 66ch;
+}
+
+/* ---------- motion (art-direction-modernization §7) ----------
+   Everything here is inside no-preference, so reduced motion is the
+   default and needs no overrides. Scroll-driven animations are
+   position-based: anything already in view renders finished, and browsers
+   without support show everything. */
+@media (prefers-reduced-motion: no-preference) {
+  /* M8: press */
+  .btn,
+  .press {
+    transition:
+      background-color var(--t-hover) var(--ease),
+      transform var(--t-hover) var(--ease);
+  }
+  .btn:active,
+  .press:active {
+    transform: translateY(1px) scale(0.98);
+    transition-duration: var(--t-press);
+    transition-timing-function: var(--ease-press);
+  }
+  /* M13: cross-document view transitions, header held still */
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: vt-out 160ms var(--ease-press) both;
+  }
+  ::view-transition-new(root) {
+    animation: vt-in 260ms var(--ease) both;
+  }
+  ::view-transition-group(hero-photo) {
+    animation-duration: 380ms;
+    animation-timing-function: var(--ease);
+  }
+  ::view-transition-group(page-title) {
+    animation-duration: 300ms;
+    animation-timing-function: var(--ease);
+  }
+  @keyframes vt-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes vt-in {
+    from {
+      opacity: 0;
+      transform: translateX(-12px);
+    }
+  }
+}
+.demo-note {
+  view-transition-name: demo-note;
+}
+.site-header {
+  view-transition-name: site-header;
+}
+.action-bar {
+  view-transition-name: action-bar;
+}
+.hero-photo {
+  view-transition-name: hero-photo;
+}
+.page-title {
+  view-transition-name: page-title;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* M1: the hand-on wipe, left to right like the logo's arrow */
+    .reveal {
+      animation: hand-on var(--ease) both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 30%;
+    }
+    .reveal img {
+      animation: settle var(--ease) both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 30%;
+    }
+    @keyframes hand-on {
+      from {
+        clip-path: inset(0 100% 0 0);
+      }
+      to {
+        clip-path: inset(0 0 0 0);
+      }
+    }
+    @keyframes settle {
+      from {
+        transform: scale(1.06);
+      }
+      to {
+        transform: scale(1);
+      }
+    }
+  }
+  /* M3: band parallax, desktop only */
+  @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+    .photo-band img {
+      animation: drift-y linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    @keyframes drift-y {
+      from {
+        transform: translateY(-5%);
+      }
+      to {
+        transform: translateY(5%);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

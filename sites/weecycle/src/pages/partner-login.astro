@@ -1,0 +1,43 @@
+---
+// Kept at the old address so partner agencies' bookmarks still work. The
+// partner ordering portal is a password-protected WordPress page; set
+// "Partner login" in the CMS (Contact details and links) to wherever it lives.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../lib/data';
+import Arrow from '../components/Arrow.astro';
+
+const portal = site.partnerLoginUrl;
+const portalIsHere = new URL(portal, Astro.site).pathname.replace(/\/?$/, '/') === '/partner-login/' && new URL(portal, Astro.site).host === Astro.site?.host;
+---
+
+<Base title="Partner Login" description="Partner organization login for WeeCycle's baby gear and diaper bank partners." og="partners">
+  <PageHero title="Partner Login" lede="Once accepted as a partner, these organizations submit orders through our website on an as needed basis." />
+  <section class="section" aria-labelledby="partner-q">
+    <div class="wrap narrow">
+      {
+        !portalIsHere && (
+          <p>
+            <a class="btn" href={portal} rel="noopener">
+              Go to the partner portal <Arrow />
+            </a>
+          </p>
+        )
+      }
+      <h2 id="partner-q" class="t-h3 q-title">How does my agency partner with WeeCycle to receive baby gear and/or diaper donations?</h2>
+      <p>WeeCycle currently has a waitlist for new organizations. To learn more, email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      <p><a class="link" href="/get-help/partners/">See the list of partner organizations <Arrow /></a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Same left edge as the hero; reading measure capped at 66ch. */
+  .narrow > * {
+    max-width: 66ch;
+  }
+  .q-title {
+    margin: 48px 0 16px;
+    max-width: 30ch;
+  }
+</style>

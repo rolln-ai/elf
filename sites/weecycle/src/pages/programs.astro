@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Arrow from '../components/Arrow.astro';
+
+const recycling = [
+  'Unusable car seats are recycled in partnership with CDOT and the Colorado State Patrol',
+  'Unusable textiles are recycled through local partnerships and breast pumps are recycled with Techno Rescue',
+  'Unusable shoes are donated to Soles4Souls.',
+  'Recalled boppy pillows and small bassinet mattresses are given to animal shelters',
+  'We are continually looking for creative ways to repurpose items that we are not able to recycle or redistribute.',
+];
+---
+
+<Base
+  title="Programs: Essential Baby Gear and Environmental Preservation"
+  description="WeeCycle’s Essential Baby Gear program provides car seats, strollers, cribs, formula and diapers to Colorado families. Its Environmental Preservation program recycles car seats and textiles and runs Clothing for All."
+  og="programs"
+  current="programs"
+>
+  <PageHero
+    title="Programs"
+    lede="WeeCycle has two main programs: Our Essential Baby Gear Program includes partner orders, Mobile Baby Essentials distributions and the WeeCycle Diaper Bank. Our Environmental Preservation program includes car seat and textile recycling and Clothing for All."
+    photo="van-market"
+    photoAlt="The WeeCycle van and a table stacked with formula, diapers and baby clothes at a Mobile Baby Essentials distribution"
+    caption="The WeeCycle van at a Mobile Baby Essentials distribution."
+  >
+    <div class="actions">
+      <a class="btn btn-help" href="/get-help/">Find Help &amp; Support <Arrow /></a>
+      <a class="link" href="/get-involved/gear-donations/">Donate Gear <Arrow /></a>
+    </div>
+  </PageHero>
+
+  <section class="section" aria-labelledby="ebg-title">
+    <div class="wrap grid">
+      <h2 id="ebg-title" class="t-h1 prog-title">Essential Baby Gear Program</h2>
+      <p class="t-lede prog-lede">Essential Baby Gear is WeeCycle’s original and primary program that provides free essential baby gear such as car seats, strollers, cribs, formula, diapers, safety gates and more to low-income families through a network of partner organizations.</p>
+      <ul class="rows prog-rows">
+        <li>
+          <h3 class="sub">Distribution of diapers, wipes and other essentials</h3>
+          <p>At our Mobile Baby Essentials distribution events WeeCycle provides accessible services to families across the Denver-metro area and beyond to further WeeCycle’s reach to directly serve families most in need. Through this program, WeeCycle visits targeted, underserved and under-resourced communities and distributes needed items including infant and toddler-specific meals of baby food and formula, diapers, wipes and other needed items specific to the distribution location. We partner with food banks for these events so that families are able to access food for the older members of their family as well.</p>
+          <a class="link" href="/get-help/distribution-calendar/">Distribution Calendar <Arrow /></a>
+        </li>
+        <li>
+          <h3 class="sub">WeeCycle Diaper Bank</h3>
+          <p>The WeeCycle Diaper Bank Program was established in 2018 as a result of the significant amount of requests for diapering supplies. The Diaper Bank Program supplies diapers to all of WeeCycle’s programs and also provides bulk diapers to a network of more than 150 partner organizations throughout the state of Colorado.</p>
+          <a class="link" href="/get-help/partners/?type=diaper-bank">Diaper Bank Partners <Arrow /></a>
+        </li>
+        <li>
+          <h3 class="sub">Find baby gear and additional support through our partners</h3>
+          <p>WeeCycle partners with individual families and local businesses to obtain baby gear and essential items. The baby gear is distributed each week through partnerships with local community nonprofits.</p>
+          <a class="link" href="/get-help/partners/">Find a partner <Arrow /></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band-kraft" id="environmental-preservation" aria-labelledby="env-title">
+    <div class="wrap grid">
+      <h2 id="env-title" class="t-h1 prog-title">Environmental Preservation Program</h2>
+      <p class="t-lede prog-lede">WeeCycle’s Environmental Preservation program keeps thousands of pounds of consumer goods out of landfills by recycling and reusing them. This program also houses the Car Seat Recycling and Clothing for All programs.</p>
+      <div class="prog-rows">
+        <h3 class="sub">If an item is unusable, WeeCycle has created outlets for recycling many items including:</h3>
+        <ul class="rows">
+          {recycling.map((r) => <li>{r}</li>)}
+        </ul>
+        <h3 class="sub gap" id="clothing-for-all">Gently used clothing for all</h3>
+        <p>WeeCycle’s Clothing for All Program encourages our supporters, regardless of ability to buy new clothing, to make the intentional choice to reuse gently used clothing whenever possible to live more sustainably and benefit the environment.</p>
+        <details class="faq">
+          <summary>Car seat and textile recycling: what happens to a car seat?</summary>
+          <div>
+            <p>The car seats are brought to a recycling center where they are mixed in with all the other daily drop-offs (mainly cars and scrap metal) and then sent through a large shredder. The pieces are broken down and sent into another shredder reducing the size of the material to about the size of a dollar bill or less. They are transported by conveyor belts into a building of sorters. The sorters are programmed to read the materials coming in and sorts them accordingly. Plastics, metals, and waste. The materials that can be recycled are shipped off and sold to become new products. The remainder that cannot be recycled is refined into almost a powder-like material that is used by the landfills to stop the off-gassing of methane that occurs by laying this material down after each day as required by law.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Same pattern as hero B: title in 1-7, lede in 8-12 on its last line. */
+  .prog-title {
+    grid-column: 1 / span 7;
+    grid-row: 1;
+  }
+  .prog-lede {
+    grid-column: 8 / -1;
+    grid-row: 1;
+    align-self: end;
+    margin: 0;
+  }
+  .prog-rows {
+    grid-column: 6 / -1;
+    margin-top: 48px;
+  }
+  @media (max-width: 899px) {
+    .prog-title,
+    .prog-lede,
+    .prog-rows {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+    .prog-lede {
+      margin-top: 16px;
+    }
+    .prog-rows {
+      margin-top: 32px;
+    }
+  }
+  .sub {
+    font-size: var(--h3);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 0 0 10px;
+  }
+  .gap {
+    margin-top: 44px;
+  }
+  .prog-rows details {
+    margin-top: 32px;
+  }
+</style>

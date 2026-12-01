@@ -1,0 +1,783 @@
+---
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import EventList from '../components/EventList.astro';
+import Journey from '../components/Journey.astro';
+import VillageTiers from '../components/VillageTiers.astro';
+import NextDistribution from '../components/NextDistribution.astro';
+import Arrow from '../components/Arrow.astro';
+import { site, campaign, impact, home, fmt } from '../lib/data';
+import { getPhoto } from '../lib/images';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'WeeCycle',
+    url: new URL('/', Astro.site).href,
+    description: site.description,
+    publisher: { '@id': 'https://weecycle.org/#org' },
+  },
+];
+// Every partner in the CMS, once, sorted by name; each links to its entry
+// in the partners directory.
+const partners = (await getCollection('partners'))
+  .map((p) => ({ id: p.id, name: p.data.name }))
+  .sort((a, b) => a.name.localeCompare(b.name));
+---
+
+<Base
+  title="WeeCycle | Connecting wee ones to baby essentials"
+  description="WeeCycle recycles essential baby gear and matches it to Colorado families in need: diapers, wipes, formula, cribs, car seats and strollers. Find help or donate gear, time or funds."
+  og="home"
+  jsonLd={jsonLd}
+>
+  <!-- 1. Hero (art-direction-modernization §5.2). Text in columns 1-7; the
+       photo bleeds from column 8 to the viewport edge, its top on the
+       header's bottom, its height following the text column. -->
+  <section class="hero">
+    <div class="wrap grid hero-grid">
+      <div class="hero-text">
+        <h1 class="hero-title t-display-xl page-title">
+          <span>{home.heroLine1}</span>
+          <span
+            ><span class="wee"
+              >{home.heroUnderlined}<svg class="wee-line" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"
+                ><path d="M3 15.5c26-3.2 52-4.6 79-3.9 22 .6 40 2.6 63 2.4 31-.3 54-4.4 83-5.1 25-.6 46 .7 69 3.3" pathLength="1"
+                /></svg
+              ></span
+            >{home.heroLine2End && ` ${home.heroLine2End}`}</span
+          >
+          <span>{home.heroLine3}</span>
+        </h1>
+        <p class="hero-lede t-lede">{home.heroIntro}</p>
+        <div class="doors" data-bar-after>
+          <a class="door door-help press" href="/get-help/">
+            <span class="door-title">{home.helpDoor.title}</span>
+            <span class="chip"><Arrow /></span>
+            <span class="door-text">{home.helpDoor.text}</span>
+          </a>
+          <a class="door door-involved press" href="/get-involved/">
+            <span class="door-title">{home.involvedDoor.title}</span>
+            <span class="chip"><Arrow /></span>
+            <span class="door-text">{home.involvedDoor.text}</span>
+          </a>
+        </div>
+        <div class="hero-next">
+          <NextDistribution />
+        </div>
+      </div>
+      <figure class="hero-photo bleed-right">
+        <Picture
+          src={getPhoto('baby-and-mom')}
+          alt="A smiling baby held by a parent at a WeeCycle event"
+          formats={['avif', 'webp']}
+          widths={[480, 640, 900, 1200, 1600]}
+          sizes="(max-width: 899px) 100vw, 41vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. Holiday campaign on kraft (CMS: Holiday campaign) -->
+  {
+    campaign.enabled && (
+      <section class="band-kraft campaign" aria-labelledby="campaign-title">
+        <div class="wrap grid">
+          <div class="c-head">
+            <p class="c-label t-label muted">{campaign.eyebrow}</p>
+            <h2 id="campaign-title" class="c-title t-display">
+              {campaign.title}
+            </h2>
+          </div>
+          <div class="c-body">
+            <p class="t-lede">{campaign.body}</p>
+            <div class="actions">
+              <a class="btn btn-give" href={campaign.primaryUrl} rel="noopener">
+                {campaign.primaryLabel} <Arrow />
+              </a>
+            </div>
+            {campaign.deadline && <p class="t-small muted c-deadline">{campaign.deadline}</p>}
+          </div>
+          <div class="pillars-scroll" tabindex="0" role="region" aria-label={campaign.eyebrow}>
+          <ul class="pillars">
+            {campaign.pillars.map((p) => (
+              <li>
+                {p.image && (
+                  <figure class="reveal pillar-photo">
+                    <Picture src={getPhoto(p.image)} alt="" formats={['avif', 'webp']} widths={[400, 640, 1024]} sizes="(max-width: 899px) 78vw, 30vw" loading="lazy" />
+                  </figure>
+                )}
+                <h3 class="t-h3">{p.title}</h3>
+                <p>{p.body}</p>
+              </li>
+            ))}
+          </ul>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- 3. Next distributions -->
+  <section class="section next" aria-labelledby="next-title">
+    <div class="wrap grid">
+      <h2 id="next-title" class="t-h2 sec-title sticky-title">{home.distributionsTitle}</h2>
+      <div class="sec-body">
+        <EventList max={3} compact />
+        <p class="next-more"><a class="link" href="/get-help/distribution-calendar/">Distribution Calendar <Arrow /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Follow one stroller -->
+  <Journey />
+
+  <!-- 5. Impact and partners: the one ink band (CMS: Impact numbers, Partners) -->
+  <section class="band-ink on-ink impact" aria-labelledby="impact-title">
+    <div class="wrap">
+      <h2 id="impact-title" class="t-h2 impact-title">{impact.homeTitle}</h2>
+      <ul class="figures">
+        {
+          impact.homeStats.map((s) => (
+            <li>
+              <p class="fig t-figure-xl" data-count={s.value}>
+                <span class="count" aria-hidden="true">{fmt(s.value)}</span>
+                <span class="sr-only">{fmt(s.value)}</span>
+              </p>
+              <p class="fig-label">{s.label}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="impact-foot">
+        {impact.homeNote && <p>{impact.homeNote}</p>}
+        <p><a href="/about-us/#impact">Impact by year and annual reports</a></p>
+      </div>
+      <h3 class="wall-label t-h3" id="partners-title">Our partners</h3>
+    </div>
+    <div class="wrap partner-index" data-partner-index>
+      <ul class="pi-list" aria-labelledby="partners-title">
+        {
+          partners.map((p) => (
+            <li>
+              <a href={`/get-help/partners/#${p.id}`}>{p.name}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <button type="button" class="pi-more" data-pi-more aria-expanded="false">Show all {partners.length} partners</button>
+    </div>
+    <div class="wrap">
+      <p class="wall-more"><a href="/get-help/partners/">Find baby gear through our partners <Arrow /></a></p>
+    </div>
+  </section>
+
+  <!-- 6. Our Village (CMS: Our Village) -->
+  <section class:list={['village', campaign.enabled ? 'section' : 'band-kraft']} aria-labelledby="village-title">
+    <div class="wrap grid">
+      <div class="sec-title sticky-title">
+        <h2 id="village-title" class="t-h2">{home.villageTitle}</h2>
+        <p class="village-lede">{home.villageIntro}</p>
+      </div>
+      <div class="sec-body">
+        <VillageTiers />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ---------- 1. Hero ---------- */
+  .hero {
+    padding-bottom: calc(var(--section) / 2);
+  }
+  .hero-grid {
+    align-items: stretch;
+  }
+  .hero-text {
+    /* Clear vertical rhythm (Haydn, Dec 1: "too jammed together"):
+       72 under the header, 32 headline to intro, 48 to the cards, 48 to the
+       strip at 900px tall; only slightly tighter on short windows. */
+    --hero-top: clamp(56px, 16svh - 72px, 72px);
+    --hero-gap: clamp(36px, 12svh - 60px, 48px);
+    --lede-gap: clamp(24px, 8svh - 40px, 32px);
+    grid-column: 1 / span 7;
+    display: flex;
+    flex-direction: column;
+    padding-top: var(--hero-top);
+  }
+  /* The headline scales down with the viewport (88px at 1440, 64 at 960,
+     54 at 768, 44 at 390) with slightly looser leading. */
+  .hero-title {
+    font-size: min(clamp(2.75rem, 1rem + 5vw, 5.5rem), 11svh);
+    line-height: 1.04;
+    /* Cap top of "Connecting" on a clean top edge. */
+    text-box: trim-both cap alphabetic;
+  }
+  @supports not (text-box: trim-both cap alphabetic) {
+    .hero-title {
+      margin-top: -0.16em;
+    }
+  }
+  .hero-title > span {
+    display: block;
+  }
+  /* "wee ones": a hand-drawn underline in the gap under the baseline. It is
+     absolutely placed, so the headline never moves (no CLS), and it is an
+     SVG path, so it stays crisp and scales with the words. The text colour
+     never changes. It draws in once on load, then a scroll-driven
+     --wee-p (0 at the top, 1 after 120px, while the words are still on screen
+     at 390 and 1440) shifts the stroke from teal to
+     peach; scrolling back up returns it to teal. Orange stays for money (D8).
+     Reduced motion: drawn and teal, no animation. */
+  .wee {
+    position: relative;
+    display: inline-block;
+  }
+  .wee-line {
+    position: absolute;
+    left: -0.02em;
+    width: calc(100% + 0.05em);
+    top: 0.86em;
+    height: 0.16em;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .wee-line path {
+    fill: none;
+    stroke: var(--teal);
+    stroke: color-mix(in oklab, var(--teal), var(--peach) calc(var(--wee-p, 0) * 100%));
+    stroke-width: 0.065em;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  @property --wee-p {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .wee-line path {
+      /* pathLength is 1; the dash and gap are 2 so the whole stretched path
+         is covered whatever its on-screen length. */
+      stroke-dasharray: 2 2;
+      stroke-dashoffset: 0;
+      animation: wee-draw 900ms cubic-bezier(0.45, 0, 0.2, 1) 350ms both;
+    }
+    @keyframes wee-draw {
+      from {
+        stroke-dashoffset: 2;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+    @supports (animation-timeline: scroll()) {
+      .wee {
+        /* Steep in the middle so the blend between teal and peach is brief. */
+        animation: wee-warm cubic-bezier(0.65, 0, 0.35, 1) both;
+        animation-timeline: scroll(root);
+        animation-range: 0 120px;
+      }
+      @keyframes wee-warm {
+        from {
+          --wee-p: 0;
+        }
+        to {
+          --wee-p: 1;
+        }
+      }
+    }
+  }
+  .hero-lede {
+    margin: var(--lede-gap) 0 0;
+  }
+  .doors {
+    margin-top: var(--hero-gap);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 32px;
+  }
+  /* Below 1100px the text column is too narrow for two cards side by side:
+     stack them. */
+  @media (max-width: 1099px) {
+    .doors {
+      grid-template-columns: 1fr;
+    }
+    .doors .door-title {
+      min-height: 0;
+    }
+  }
+  .hero-next {
+    margin-top: var(--hero-gap);
+  }
+  /* The photo runs from column 8 to the viewport edge, from the header's
+     bottom to the strip's bottom. It never sets the height itself. */
+  .hero-photo {
+    grid-column: 8 / -1;
+    position: relative;
+    margin: 0;
+    margin-inline-end: calc(-1 * var(--bleed));
+    min-height: 560px;
+    max-height: 820px;
+    overflow: hidden;
+  }
+  .hero-photo :global(picture) {
+    display: contents;
+  }
+  .hero-photo :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 50% 28%;
+    transform-origin: 50% 28%;
+  }
+  /* A paper block whose colour shows only in a 3px rule and a 44px chip:
+     teal for help, ink for gear and getting involved. Never orange. */
+  .door {
+    display: grid;
+    grid-template-columns: 1fr 44px;
+    column-gap: 16px;
+    row-gap: 12px;
+    align-content: start;
+    position: relative;
+    isolation: isolate;
+    padding-top: 18px;
+    border-top: 3px solid var(--door);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  /* M7: the kraft fill sits behind the door and reaches 12px past its
+     sides, so the text never moves. */
+  .door::before {
+    content: '';
+    position: absolute;
+    inset: 0 -12px -12px;
+    z-index: -1;
+    background: var(--kraft);
+    opacity: 0;
+  }
+  .door:hover::before,
+  .door:focus-visible::before {
+    opacity: 1;
+  }
+  .door-help {
+    --door: var(--teal);
+    --chip-hover: var(--teal-hover);
+    --chip-fg: var(--ink);
+  }
+  .door-involved {
+    --door: var(--ink);
+    --chip-hover: var(--plum);
+    --chip-fg: var(--paper);
+  }
+  .door-title {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 2lh;
+    font-family: var(--font-display);
+    font-size: var(--h3);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .chip {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius);
+    background: var(--door);
+    color: var(--chip-fg);
+  }
+  .chip :global(.arw) {
+    width: 20px;
+    height: 20px;
+  }
+  .door-text {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: 46ch;
+    font-size: var(--body);
+    line-height: 1.5;
+    color: var(--plum);
+  }
+  /* M7: thicker rule, chip arrow nudges */
+  .door:hover,
+  .door:focus-visible {
+    border-top-width: 6px;
+    margin-top: -3px;
+  }
+  .door:hover .chip :global(.arw),
+  .door:focus-visible .chip :global(.arw) {
+    transform: translateX(4px);
+  }
+  .door:hover .chip,
+  .door:focus-visible .chip {
+    background: var(--chip-hover);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .door,
+    .chip {
+      transition:
+        background-color var(--t-hover) var(--ease),
+        transform var(--t-hover) var(--ease);
+    }
+    .door::before {
+      transition: opacity var(--t-hover) var(--ease);
+    }
+  }
+  /* M2: the hero photo pushes in as the hero scrolls away */
+  @supports (animation-timeline: scroll()) {
+    @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+      .hero-photo :global(img) {
+        animation: push-in linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 80svh;
+      }
+      @keyframes push-in {
+        from {
+          transform: scale(1);
+        }
+        to {
+          transform: scale(1.06);
+        }
+      }
+    }
+  }
+  @media (max-width: 899px) {
+    .hero-grid {
+      display: block;
+    }
+    .hero-text {
+      display: contents;
+    }
+    .hero-grid {
+      display: flex;
+      flex-direction: column;
+    }
+    .hero-title {
+      order: 1;
+      margin-top: 40px;
+      font-size: clamp(2.75rem, 1rem + 5vw, 5.5rem);
+    }
+    .hero-photo {
+      order: 2;
+      margin: 28px calc(-1 * var(--bleed)) 0;
+      min-height: 0;
+      max-height: none;
+      aspect-ratio: 3 / 2;
+    }
+    .hero-photo :global(img) {
+      object-position: 50% 18%;
+    }
+    .hero-lede {
+      order: 3;
+      margin-top: 24px;
+    }
+    .doors {
+      order: 4;
+      margin-top: 32px;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .door {
+      padding: 12px 0 4px;
+    }
+    .door-title {
+      min-height: 0;
+    }
+    .door::before {
+      inset: 0 -8px -8px;
+    }
+    .hero-next {
+      order: 5;
+      margin-top: 32px;
+    }
+  }
+  /* Tablets: a wider frame so the photo doesn't push the cards off screen. */
+  @media (min-width: 600px) and (max-width: 899px) {
+    .hero-photo {
+      aspect-ratio: 16 / 9;
+    }
+  }
+  @media (max-width: 599px) {
+    .hero-lede {
+      display: none;
+    }
+  }
+
+  /* ---------- 2. Campaign on kraft ---------- */
+  .c-head {
+    grid-column: 1 / span 7;
+    grid-row: 1;
+    align-self: end;
+    align-self: last baseline;
+  }
+  .c-label {
+    margin: 0 0 16px;
+  }
+  .c-body {
+    grid-column: 8 / -1;
+    grid-row: 1;
+    align-self: end;
+    align-self: last baseline;
+  }
+  .c-body .t-lede {
+    margin-bottom: 24px;
+  }
+  .c-deadline {
+    margin: 16px 0 0;
+  }
+  .pillars-scroll {
+    grid-column: 1 / -1;
+  }
+  .pillars {
+    list-style: none;
+    padding: 0;
+    margin: var(--s8) 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+  .pillar-photo {
+    margin: 0 0 20px;
+    overflow: hidden;
+  }
+  .pillar-photo :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 35%;
+  }
+  .pillars h3 {
+    padding-top: 16px;
+    border-top: 1px solid var(--hairline);
+    margin-bottom: 12px;
+  }
+  .pillars p {
+    margin: 0;
+    max-width: 34ch;
+  }
+  /* The pillar photos arrive left to right */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .pillars li:nth-child(2) .reveal,
+      .pillars li:nth-child(2) .reveal :global(img) {
+        animation-range: entry 9% cover 34%;
+      }
+      .pillars li:nth-child(3) .reveal,
+      .pillars li:nth-child(3) .reveal :global(img) {
+        animation-range: entry 13% cover 38%;
+      }
+    }
+  }
+  @media (min-width: 900px) {
+    .pillars {
+      overflow: visible;
+    }
+  }
+  @media (max-width: 899px) {
+    .c-head,
+    .c-body {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+    .c-body {
+      margin-top: 16px;
+    }
+    /* Phones: the pillars scroll sideways, one at a time, inside a
+       focusable region. */
+    .pillars-scroll {
+      margin: 40px calc(-1 * var(--margin)) 0;
+      padding: 0 var(--margin) 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--margin);
+      scrollbar-width: thin;
+    }
+    .pillars {
+      display: flex;
+      gap: 16px;
+      margin: 0;
+      width: max-content;
+    }
+    .pillars li {
+      flex: 0 0 78vw;
+      scroll-snap-align: start;
+    }
+  }
+
+  /* ---------- 3. Next distributions ---------- */
+  .next-more {
+    margin: 24px 0 0;
+  }
+
+  /* ---------- 5. Ink band: impact and partners ---------- */
+  .impact-title {
+    color: var(--paper);
+    max-width: 20ch;
+    margin-bottom: 48px;
+  }
+  .figures {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .figures li {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    padding: 24px 0 32px;
+    border-top: 1px solid var(--hairline-paper);
+  }
+  .fig {
+    grid-column: 1 / span 7;
+    margin: 0;
+    text-align: end;
+    white-space: nowrap;
+    color: var(--paper);
+    align-self: last baseline;
+  }
+  .fig .count {
+    display: inline-block;
+    text-align: end;
+  }
+  .fig-label {
+    grid-column: 8 / -1;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--lede);
+    line-height: 1.38;
+    color: var(--paper-72);
+    align-self: last baseline;
+    max-width: 24ch;
+  }
+  .impact-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--hairline-paper);
+    font-size: var(--label);
+    font-weight: 600;
+    color: var(--paper-72);
+  }
+  .impact-foot p {
+    margin: 0;
+  }
+  .impact-foot a,
+  .wall-more a {
+    color: var(--paper);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .wall-label {
+    margin: 96px 0 0;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--hairline-paper);
+    color: var(--paper);
+  }
+  /* Partner index: every name once, alphabetical, in calm columns. Each
+     name links to its entry in the directory. Nothing moves. */
+  .partner-index {
+    margin-top: 32px;
+  }
+  .pi-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 4 14rem;
+    column-gap: var(--gap);
+  }
+  .pi-list li {
+    break-inside: avoid;
+    padding: 6px 0;
+    border-top: 1px solid var(--hairline-paper);
+    font-size: var(--small);
+    line-height: 1.4;
+  }
+  .pi-list a {
+    color: var(--paper-72);
+    text-decoration: none;
+  }
+  .pi-list a:hover,
+  .pi-list a:focus-visible {
+    color: var(--paper);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .pi-more {
+    display: none;
+  }
+  .wall-more {
+    margin: 40px 0 0;
+    font-weight: 600;
+  }
+  /* Phones (with JS): the first 12 names, then a button for the rest. */
+  @media (max-width: 599px) {
+    .pi-list {
+      columns: 1;
+    }
+    :global(.js) .partner-index:not(.expanded) .pi-list li:nth-child(n + 13) {
+      display: none;
+    }
+    :global(.js) .pi-more {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 16px;
+      padding: 0 16px;
+      border: 2px solid var(--paper);
+      border-radius: var(--radius);
+      background: transparent;
+      color: var(--paper);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    :global(.js) .partner-index.expanded .pi-more {
+      display: none;
+    }
+  }
+  @media (max-width: 899px) {
+    .impact-title {
+      margin-bottom: 32px;
+    }
+    .figures li {
+      grid-template-columns: 1fr;
+      row-gap: 8px;
+      padding: 16px 0 20px;
+    }
+    .fig,
+    .fig-label {
+      grid-column: 1;
+      text-align: start;
+    }
+    .fig-label {
+      font-family: var(--font-body);
+      font-size: var(--body);
+    }
+    .wall-label {
+      margin-top: 48px;
+    }
+  }
+
+  /* ---------- 6. Our Village ---------- */
+  .village-lede {
+    margin: 24px 0 0;
+    max-width: 34ch;
+  }
+</style>

@@ -1,0 +1,91 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import EventList from '../../components/EventList.astro';
+import { help } from '../../lib/data';
+
+const now = Date.now();
+const upcoming = (await getCollection('distributions')).filter((e) => e.data.end.getTime() > now && !e.data.canceled);
+const eventsLd = upcoming.map((e) => {
+  const [street, city] = e.data.address.split(',').map((s) => s.trim());
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: `Mobile Baby Essentials distribution: ${e.data.title}`,
+    startDate: e.data.start.toISOString(),
+    endDate: e.data.end.toISOString(),
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    eventStatus: 'https://schema.org/EventScheduled',
+    isAccessibleForFree: true,
+    description: e.body?.slice(0, 300),
+    location: { '@type': 'Place', name: e.data.venue, address: { '@type': 'PostalAddress', streetAddress: street, addressLocality: city, addressRegion: 'CO', addressCountry: 'US' } },
+    organizer: { '@id': 'https://weecycle.org/#org' },
+  };
+});
+---
+
+<Base
+  title="Distribution Calendar: free diapers, wipes and formula"
+  description="Upcoming WeeCycle Mobile Baby Essentials distributions in Denver, Aurora, Lakewood, Commerce City and Colorado Springs. Free diapers, wipes, baby food and formula; no documentation required."
+  og="distribution-calendar"
+  jsonLd={eventsLd}
+  current="help"
+>
+  <PageHero title="Distribution Calendar" lede={help.distributionIntro} crumbs={[{ href: '/get-help/', label: 'Get Help' }]} />
+
+  <section class="section">
+    <div class="wrap grid">
+      <div class="list">
+        <h2 class="sr-only">Upcoming Distribution Events</h2>
+        <EventList />
+      </div>
+      <aside class="know" aria-labelledby="know-title">
+        <h2 id="know-title" class="know-title">What you need to know</h2>
+        <ul class="rows">
+          {help.needToKnow.map((n) => <li>{n}</li>)}
+        </ul>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .list {
+    grid-column: 1 / span 8;
+  }
+  /* The page's kraft surface: the sticky "What you need to know" panel. */
+  .know {
+    grid-column: 10 / span 3;
+    position: sticky;
+    top: 96px;
+    align-self: start;
+    padding: 24px;
+    background: var(--kraft) var(--grain);
+    transition: top var(--t-ui) var(--ease);
+  }
+  :global(.header-hidden) .know {
+    top: 24px;
+  }
+  .know-title {
+    font-size: var(--h3);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .know .rows > li {
+    padding-block: 12px;
+    font-size: var(--small);
+    line-height: 1.45;
+  }
+  /* Phones: the list first, then what to know underneath. */
+  @media (max-width: 899px) {
+    .list,
+    .know {
+      grid-column: 1 / -1;
+      position: static;
+    }
+    .know {
+      margin-top: 48px;
+    }
+  }
+</style>

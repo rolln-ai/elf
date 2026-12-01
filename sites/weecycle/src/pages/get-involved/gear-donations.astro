@@ -1,0 +1,392 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Arrow from '../../components/Arrow.astro';
+import { gear, site, phoneHref } from '../../lib/data';
+import SiteForm from '../../components/SiteForm.astro';
+
+const satFmt = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const today = new Date().toISOString().slice(0, 10);
+const saturdays = gear.saturdays.filter((s) => s.date >= today);
+// WeeCycle's Qgiv form for the suggested $40+ pick-up donation (embedded on
+// weecycle.org's old pick-up page; linked here, as the site's CSP allows no frames).
+const pickupDonationUrl = 'https://secure.qgiv.com/for/weecyclegearpickupdonationform/';
+const carSeatForm = '/get-involved/gear-donations/car-seat-donations/';
+const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}`;
+---
+
+<Base
+  title="Donate Baby Gear: hours, drop-off and accepted items"
+  description="Drop off new and gently used cribs, car seats, strollers, pack n’ plays and diapers at the WeeCycle warehouse, 5590 Joliet St., Denver. Collection hours, accepted items and diaper drop-off locations."
+  og="gear-donations"
+  current="involved"
+>
+  <PageHero
+    title="Gear Drop Off"
+    lede={gear.intro}
+    photo="sorting-clothes"
+    photoAlt="A volunteer sorting donated baby clothes at the WeeCycle warehouse"
+    caption="Sorting donated baby clothes at the WeeCycle warehouse."
+    crumbs={[{ href: '/get-involved/', label: 'Get Involved' }]}
+  >
+    <div class="visit">
+      <dl class="hours">
+        {
+          gear.hours.map((h) => (
+            <div>
+              <dt class="t-label">{h.day}</dt>
+              <dd>{h.time}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="addr">
+        <a href={site.mapUrl} rel="noopener">{site.address.street.replace('St.', 'Street')}<br />{site.address.city}, {site.address.region} {site.address.postalCode}</a>
+      </p>
+    </div>
+  </PageHero>
+
+  <section class="section" aria-labelledby="visit-h2">
+    <div class="wrap grid">
+      <h2 id="visit-h2" class="t-h2 head sticky-title">Collection Hours</h2>
+      <div class="body">
+        <p class="t-lede">{gear.condition}</p>
+        <ul class="rows">
+          {
+            saturdays.length > 0 && (
+              <li>
+                <h3 class="sub">Upcoming Saturdays</h3>
+                <p class="tab">
+                  {saturdays.map((s) => (
+                    <span>
+                      {satFmt.format(new Date(s.date + 'T12:00:00Z'))}, {s.time}
+                    </span>
+                  ))}
+                </p>
+              </li>
+            )
+          }
+          {gear.closureNote && <li>{gear.closureNote}</li>}
+          <li>
+            <h3 class="sub">WeeCycle Warehouse</h3>
+            <p>{gear.directions}</p>
+            <p>Please do not leave items outside of these hours.</p>
+          </li>
+          <li>
+            {gear.pickupNote}
+            <p class="actions links">
+              <a class="link" href="#pick-up">Baby Gear Donation Pick Up <Arrow /></a>
+            </p>
+          </li>
+          <li>
+            If you are donating a used car seat, you need to submit a Car Seat Donation Form with each car seat you are donating. Save time by filling it out ahead of time!
+            <p class="actions links">
+              <a class="link" href={carSeatForm}>Car Seat Donation Form <Arrow /></a>
+              <a class="link" href="#donation-forms">Get Donation Receipt <Arrow /></a>
+            </p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-kraft" aria-labelledby="items-title">
+    <div class="wrap grid">
+      <h2 id="items-title" class="t-h2 head sticky-title">Accepted items</h2>
+      <div class="body">
+        <p class="t-lede">WeeCycle accepts new and gently used essential baby gear and clothing.</p>
+        <h3 class="sub">The items we need most include:</h3>
+        <ul class="needed">
+          {gear.mostNeeded.map((n) => <li>{n}</li>)}
+        </ul>
+        <div class="lists">
+          <div>
+            <h3 class="sub">All items we accept</h3>
+            <ul class="rows catalog">
+              {gear.accepted.map((a) => <li>{a}</li>)}
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub">We are NOT able to accept the following items</h3>
+            <ul class="rows catalog">
+              {gear.notAccepted.map((a) => <li>{a}</li>)}
+            </ul>
+            {gear.notAcceptedNote && <p class="note">{gear.notAcceptedNote}</p>}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="check-title">
+    <div class="wrap grid">
+      <h2 id="check-title" class="t-h2 head sticky-title">Donations Checklist</h2>
+      <div class="body">
+        <p>Please review the Donations Checklist below before donating gear or clothing. Please donate only what you feel comfortable seeing your own baby or family member use.</p>
+        <ul class="rows">
+          {
+            gear.checklist.map((c) => (
+              <li>
+                <h3 class="sub">{c.q}</h3>
+                <p>
+                  {c.a.includes('cpsc.gov') ? (
+                    <>
+                      Please check with the Consumer Product Safety Commission{' '}
+                      <a href="https://www.cpsc.gov/Recalls" rel="noopener">
+                        website
+                      </a>{' '}
+                      to ensure.
+                    </>
+                  ) : (
+                    c.a
+                  )}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pop-up-gear-drives" aria-labelledby="popup-title">
+    <div class="wrap grid">
+      <h2 id="popup-title" class="t-h2 head sticky-title">Pop Up Gear Drives</h2>
+      <div class="body">
+        <p class="t-lede">Have baby gear to donate, but can’t get to our warehouse in Denver? Check out one of our Pop Up Gear Drives, coming soon to a neighborhood near you.</p>
+        <p><strong>Please note that we will not be accepting toys or clothing at these events.</strong> New pop-up dates are posted on WeeCycle’s <a href="https://www.facebook.com/weecycle.colorado/" rel="noopener">Facebook</a> and <a href="https://www.instagram.com/weecycle.co/" rel="noopener">Instagram</a>.</p>
+        <h3 class="sub">Host a Gear Drive</h3>
+        <p>When you host a gear drive with your school, business or community group, you give baby essentials a second life, keeping quality items out of landfills and putting them into the hands of Colorado families who need them most.</p>
+        <a class="link" href={site.gearDriveUrl} rel="noopener">Learn More<span class="sr-only"> about hosting a gear drive</span> <Arrow /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="drop-title">
+    <div class="wrap grid">
+      <h2 id="drop-title" class="t-h2 head sticky-title">Donation Locations</h2>
+      <div class="body">
+        <p class="t-lede">For diapers, wipes and formula ONLY. “Wee” are only able to accept diapers, wipes and formula at these locations. Be sure to check hours/drop off information for each location.</p>
+        <ul class="rows places">
+          {
+            gear.diaperDropoffs.map((p) => (
+              <li>
+                <h3 class="place-name">{p.name}</h3>
+                <div>
+                  {p.place && <p class="pl">{p.place}</p>}
+                  <p>
+                    <a href={mapsUrl(p.address)} rel="noopener">
+                      {p.address}
+                    </a>
+                  </p>
+                  <p class="note">{p.note}</p>
+                  {p.url && (
+                    <a class="link" href={p.url} rel="noopener">
+                      Website<span class="sr-only"> for {p.place || p.name}</span> <Arrow />
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="car-seats" aria-labelledby="cs-title">
+    <div class="wrap grid">
+      <h2 id="cs-title" class="t-h2 head sticky-title">Donation locations for car seats</h2>
+      <div class="body" id="carseat">
+        <p>WeeCycle accepts car seats and will determine whether they can be reused or recycled through our Car Seat Recycling Program. Fill out the <a href={carSeatForm}>Car Seat Donation Form</a> to print and bring with you when you drop-off your car seat. This ensures that we are able to give your accident-free car seat to Colorado families in need.</p>
+        <ul class="rows places">
+          {
+            gear.carSeatDropoffs.map((p) => (
+              <li>
+                <h3 class="place-name">{p.name}</h3>
+                <div>
+                  {p.place && <p class="pl">{p.place}</p>}
+                  <p>
+                    <a href={mapsUrl(p.address)} rel="noopener">
+                      {p.address}
+                    </a>
+                  </p>
+                  <p class="note">{p.note}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- From weecycle.org's "Baby Gear Donation Pick Up" page
+       (/get-involved/gear-donations/baby-gear-pick-up-donation-page/, which
+       now redirects here). WeeCycle's own words. -->
+  <section class="section" id="pick-up" aria-labelledby="pickup-h2">
+    <div class="wrap grid">
+      <h2 id="pickup-h2" class="t-h2 head sticky-title">Baby Gear Donation Pick Up</h2>
+      <div class="body">
+        <p>Thank you for donating your gently used baby gear to WeeCycle. Please confirm your pick up with the WeeCycle team before completing this donation form. Email <a href={`mailto:${site.email}`}>{site.email}</a> or call <a href={phoneHref(site.phone)}>720.319.7792</a> to schedule if you have not already done so.</p>
+        <p>We kindly ask for a suggested donation of $40 or more to help support the cost of the pick up service and ensure that baby gear can reach Colorado families who need it most.</p>
+        <p>If you are donating a car seat, please complete our <a href={carSeatForm}>Used Car Seat Donation Form</a>.</p>
+        <p class="actions">
+          <a class="btn btn-give" href={pickupDonationUrl} rel="noopener">WeeCycle Gear Pick Up Donation Form <Arrow /></a>
+        </p>
+        <p><a class="link" href="#donation-forms">Get Donation Receipt <Arrow /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- The "Baby Gear and Supplies Donation Receipt" form (Gravity Form #2 on
+       weecycle.org), same fields, at the same #donation-forms anchor. Posts to
+       /api/forms/receipt, which emails info@weecycle.org and sends the donor a
+       copy. #donation-receipt and #Donation-Forms are kept for old links. -->
+  <section class="section" id="donation-forms" aria-labelledby="Donation-Forms">
+    <div class="wrap grid">
+      <h2 id="Donation-Forms" class="t-h2 head sticky-title">Donation Receipt</h2>
+      <div class="body" id="donation-receipt">
+        <p>Your donations are graciously accepted, please speak to your tax professional regarding tax deductability. For a receipt to keep track of your donation, please fill out the Donation Receipt form and one will be emailed over to you.</p>
+        <SiteForm form="receipt" />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hours as a two-column hairline table, then the address. */
+  .hours {
+    margin: 0;
+    border-top: 1px solid var(--hairline);
+    max-width: 30rem;
+  }
+  .hours div {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 16px;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .hours dt {
+    color: var(--plum);
+  }
+  .hours dd {
+    margin: 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .addr {
+    margin: 16px 0 0;
+    font-weight: 600;
+  }
+  .addr a {
+    color: var(--ink);
+    text-underline-offset: 4px;
+  }
+  .head {
+    grid-column: 1 / span 4;
+    align-self: start;
+  }
+  .body {
+    grid-column: 6 / -1;
+  }
+  @media (max-width: 900px) {
+    .head,
+    .body {
+      grid-column: 1 / -1;
+    }
+    .head {
+      margin-bottom: 24px;
+    }
+  }
+  .sub {
+    font-size: var(--h3);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 0 0 10px;
+  }
+  .body > .sub {
+    margin-top: 44px;
+  }
+  .tab span {
+    display: block;
+    font-variant-numeric: tabular-nums;
+  }
+  .links {
+    margin-top: 12px;
+  }
+  .body > :global(.site-form) {
+    margin-top: 40px;
+  }
+  .needed {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .needed {
+    border-top: 1px solid var(--hairline);
+  }
+  .needed li {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--h3);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  /* Accepted and not accepted side by side (columns 6-8 and 10-12). */
+  .lists {
+    display: grid;
+    grid-template-columns: 3fr 3fr;
+    column-gap: calc(var(--gap) * 2 + (100% - 6 * var(--gap)) / 7);
+    margin-top: 48px;
+  }
+  .lists .sub {
+    min-height: 2.4em;
+  }
+  .catalog > li {
+    padding-block: 10px;
+    font-size: var(--small);
+    line-height: 1.45;
+  }
+  .note {
+    margin-top: 16px;
+    font-size: var(--small);
+    color: var(--plum);
+  }
+  @media (max-width: 899px) {
+    .lists {
+      grid-template-columns: 1fr;
+      row-gap: 40px;
+    }
+    .lists .sub {
+      min-height: 0;
+    }
+  }
+  .places > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--gap);
+  }
+  .place-name {
+    font-size: var(--h3);
+    font-weight: 600;
+  }
+  .places p {
+    margin-bottom: 0.35rem;
+  }
+  .places a {
+    color: var(--ink);
+  }
+  .pl {
+    font-weight: 600;
+  }
+  @media (max-width: 560px) {
+    .places > li {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+  }
+</style>

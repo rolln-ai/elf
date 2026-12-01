@@ -10,11 +10,11 @@ Each December rebuild, including the `elf.rolln.ai` hub, runs in its own T3 Code
 
 1. Create a dedicated T3 project on mini-2024, "Elf Day," bound to a local workspace such as `/Users/hstrauss/Documents/Github/elf` (and later one workspace or worktree per nonprofit repo, or a monorepo — see "T3 project setup").
 2. Launch **one T3 thread per build**, titled with a stable slug, for example `Elf Day: hub` and `Elf Day: weecycle`. Do not reuse those threads for unrelated work. After the first preview, run two more threads for the same slug — `Elf Day: {slug} design review` and `Elf Day: {slug} security review` — and attribute their usage to the same `usage.json`. See `BUILD_STANDARD.md`.
-3. When the build is handed off, run `elf-usage.py --slug weecycle --thread-id <build-thread-id> --thread-id <design-review-thread-id> --thread-id <security-review-thread-id> --out usage.json` on mini-2024 (or pass each review session with `--session`). The script sums only those sessions, prices them, and writes `usage.json`.
+3. When the build is handed off, run `elf-usage.py --slug weecycle --title WeeCycle --thread-id <id> ... --out sites/weecycle/usage.json` with **every** thread that worked on the build: the build thread and any thread it replaced, art direction, and every design and security review pass. The script sums only those sessions, prices them, and writes `usage.json`. Hub threads go in the hub's own `usage.json`, even when they mention a nonprofit.
 
 ### What T3 itself exposes
 
-Checked through the `user-t3code` connector against the rolln project (`51bc02cb-b4c9-4ace-8c0c-e708eaf10533`) on mini-2024 (`f75b6fb5-a1c9-4743-bb43-47df3b5b53e9`):
+Checked through the T3 connector against a project on the build machine:
 
 - `t3_thread_list` and `t3_thread_read` (both `messages` and `activity`) return thread id, title, provider, model, run timestamps, and item text. A completed run looks like `{ runId, ordinal, status, providerInstanceId, model, executedModel, requestedAt, startedAt, completedAt }`.
 - Those objects do **not** include input, output, cache-read, cache-write, or dollar fields.
@@ -24,19 +24,27 @@ So T3 is the right *unit of attribution* (one thread = one build), but the actua
 
 ### Mapping a T3 thread to local sessions
 
-Until the on-machine inspection finishes (see blockers), the intended match order is:
+Verified on this Mac on Nov 30, 2026, while pricing WeeCycle. The provider logs never contain the T3 thread id (`mcp:launch:<hex>`), so a thread can't be matched by searching log lines. T3 keeps the mapping in its own state database:
 
-1. A session file or metadata field that contains the T3 `threadId`.
-2. Sessions whose working directory is the Elf Day workspace or that day's worktree, started between the thread's `createdAt` and last `completedAt`.
-3. An explicit `--session` path list, for when a build used a session the heuristic missed.
+- Database: `~/.t3/userdata/statev2.sqlite`. The older `state.sqlite` beside it stopped updating on Oct 9, 2026.
+- `orchestration_v2_projection_threads`: `thread_id` (the `mcp:launch:` id) and `title`.
+- `orchestration_v2_projection_provider_threads`: one row per provider thread of an app thread. `payload_json.nativeThreadRef` holds `{ driver, nativeId }`. For `claudeAgent` the `nativeId` is the Claude Code session uuid. The log is `~/.claude/projects/<encoded cwd>/<nativeId>.jsonl`, plus `<nativeId>/**/*.jsonl` for subagent sidechains. For `codex` it is the rollout id in `~/.codex/sessions/YYYY/MM/DD/rollout-*-<nativeId>.jsonl`.
+- `orchestration_v2_projection_subagents.child_thread_id`: child threads, which the script follows.
 
-The script records every session id it counted, so the hub and the repo stay auditable.
+A thread that was stopped and relaunched gets a new `mcp:launch:` id and a new session. Pass both ids. Compaction keeps the same Claude session file.
+
+`elf-usage.py` resolves each `--thread-id` this way and counts every usage record in each matched session file. Full ids or unique hex prefixes of at least 8 characters both work. It refuses to write when a thread resolves to no log, or when the new total is lower than the existing `usage.json`. Pass `--allow-missing` or `--allow-decrease` only on purpose. The output lists every counted session with its thread, title, tokens and dollar figure.
+
+Two more traps the script now handles:
+
+- **Repeated usage lines.** Claude Code writes one log line per content block of a response and repeats the same `message.usage` on each. The hub's build session had 517 usage lines for 237 responses. Summing every line overcounts about 2×. The script counts each `message.id` once per session. (The hub's first `usage.json`, $54.41 on Nov 30, had this overcount. The deduped figure is $35.75.)
+- **Native session changes.** Each run attempt (`orchestration_v2_projection_run_attempts.payload_json.nativeThreadId`) records the native session it ran in. The provider-thread row keeps only the latest, so the script reads the attempts too.
+
+The first draft filtered log *lines* for the thread id or slug. Assistant usage lines carry neither, so a run without `--session` counted only stray lines: WeeCycle came out at $2.53 against about $86 of real usage. That filter is gone.
 
 ## Local log locations (pending on-machine confirmation)
 
 A read-only T3 inspection thread was started on mini-2024 to verify these paths and field names. The first attempt, on Claude Fable 5.2, failed immediately: the 7-day Fable limit is already exhausted and resets Wednesday, Dec 2, 2026 at 12:00 AM America/Denver. The second attempt, on Codex `gpt-6.2-sol`, is waiting for Haydn to approve a read-only `ls` of `~/.claude`, `~/.codex`, and `~/.t3` because it was launched in `approval-required` mode.
-
-Thread: [Elf Day: read-only session log inspection](t3-thread://v2/f75b6fb5-a1c9-4743-bb43-47df3b5b53e9/mcp:launch:a2e6f1535bf58f6c5118affb7915945f18abb1e97ead6c9b07130d8c48d96985)
 
 Until that approval lands, treat the following as the standard layouts the script already parses. Paths should be re-verified on mini-2024 before the Dec 1 build is priced.
 
@@ -185,11 +193,11 @@ Recommended sequence, once the GitHub owner is chosen:
 
 1. Create the public hub repo (recommended: `rolln-ai/elf`) with a short README. This was **not** done tonight; see the org finding.
 2. On mini-2024, clone it to `/Users/hstrauss/Documents/Github/elf` (`t3_project_clone` or a manual `git clone`).
-3. Register it: `t3_project_create` with `environmentId=f75b6fb5-a1c9-4743-bb43-47df3b5b53e9`, `title=Elf Day`, `workspaceRoot=/Users/hstrauss/Documents/Github/elf`. Set the default model to `claude-opus-5-5` or `gpt-6.2-sol` until Fable resets on Dec 2.
+3. Register it: `t3_project_create` with the build machine's `environmentId`, `title=Elf Day`, `workspaceRoot=/Users/hstrauss/Documents/Github/elf`. Set the default model to `claude-opus-5-5` or `gpt-6.2-sol` until Fable resets on Dec 2.
 4. Launch one thread for the hub (`Elf Day: hub`) and one thread per nonprofit (`Elf Day: weecycle`, …), all on this project, on mini-2024, not as cloud agents.
 5. Each nonprofit can later get its own public repo in the same GitHub org, with its own workspace or a T3 worktree. The hub repo stays the calendar; each site repo holds the custom build plus `usage.json`.
 
-Do not attach Elf Day work to the existing `rolln` T3 project (`/Users/hstrauss/Documents/Github/rolln`, repo `10-01/rolln`). That project is for LLC operations and should stay separate.
+Do not attach Elf Day work to the existing `rolln` operations project in T3. That project is for LLC operations and should stay separate.
 
 ## Hub site (`elf.rolln.ai`)
 
@@ -200,23 +208,6 @@ The hub is not a plain list. It should feel as custom and alive as the nonprofit
 - The hub may be indexed. Every **demo** site must be noindexed with both a robots meta tag (`noindex, nofollow`) and an `X-Robots-Tag: noindex, nofollow` response header, so the rebuilds never compete with the nonprofit's own SEO.
 - The hub reads each repo's `usage.json` (or a committed data file the hub thread updates when a day ships).
 
-## GitHub org finding
+## Planning notes kept private
 
-Haydn's authenticated GitHub user is `10-01`. There is **no** GitHub organization literally named `rolln` that he owns. `https://github.com/rolln` is an unrelated user account (Udacity student projects, joined 2018). No `elf` repo was created.
-
-Where he can create repositories:
-
-- **`rolln-ai`** (organization). This is Haydn's rolln org: it lists https://www.rolln.ai/ and haydn@rolln.ai, and already hosts `axel`, `axel-internal`, `binding-thread`, `housestyle`, `nfl-2026`, and `rolln-sports-workspace`. This is the best match for "the rolln GitHub org."
-- **`10-01`** (personal account). He is admin on these repos. The LLC repo `10-01/rolln` already lives here. A workable fallback, but it is not an org.
-- **`ClearFracture`** (organization). Day-job org; he can push to many repos, but this is the wrong place for Elf Day.
-
-Cursor's GitHub App can see `10-01` and `ClearFracture`, but it cannot currently see private `rolln-ai` repos (for example `rolln-ai/axel`). Creating `rolln-ai/elf` may need the `rolln-ai` org granted to Cursor's GitHub App, or creation through the `user-GitHub-xai` connector / `gh` on mini-2024.
-
-## Blockers
-
-- GitHub owner is ambiguous until Haydn confirms `rolln-ai` vs `10-01`. No repo was created.
-- Fable 5.2 is at its weekly limit until Dec 2, 12:00 AM America/Denver. Use Opus 5.5 or Codex for Dec 1.
-- On-machine Claude/Codex/T3 log field names are not yet verified: the Codex inspection thread is waiting for approval of a read-only `ls`. Approve that request (or rerun the same prompt in `full-access`) before pricing the first build.
-- T3 does not currently expose per-thread token usage over its API.
-- mini-2024 is reachable through T3 but is not in the Cursor machine list, so this computer cannot `ls` those paths directly.
-- Do not install the usage script on mini-2024 until the log paths are confirmed and the GitHub repo exists.
+The nonprofit shortlist, GitHub account notes, and machine-specific blockers that used to live in this repo were moved out of the public tree on Nov 30, 2026 (security review S2). They remain in git history before that date. Builders on the Elf Day machine can find the private copies outside the repo; ask Haydn for access.

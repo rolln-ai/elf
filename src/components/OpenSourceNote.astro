@@ -1,0 +1,52 @@
+---
+// The open-source note every day page carries (BUILD_STANDARD, "Demo
+// hosting, open source, and the series"): where the code lives, an offer to
+// help, and the rest of the series. Written in the first person (rule 11 of
+// docs/science-led-design.md). The repo link is the site's folder on GitHub,
+// on its branch tree until that site is merged to main, so it never 404s.
+import { HELP_EMAIL } from '../lib/copy';
+
+interface Props {
+  org: string;
+  repoUrl: string;
+  demoUrl?: string;
+  /** On the hub itself the series link points back to the wall. */
+  seriesHref?: string;
+}
+const { org, repoUrl, demoUrl, seriesHref = '/#calendar' } = Astro.props;
+---
+<aside class="os-note" aria-labelledby="os-title">
+  <h2 id="os-title">Open source, and yours to use</h2>
+  <p>
+    The rebuild of {org}’s site is open source.{' '}
+    <a href={repoUrl} rel="noopener">The code is on GitHub</a>{demoUrl && <>, and the <a href={demoUrl} rel="noopener">preview is live</a></>}.{' '}
+    If {org} wants to use any of it, I’m happy to help refine it:{' '}
+    <a href={`mailto:${HELP_EMAIL}`}>{HELP_EMAIL}</a>.
+  </p>
+  <p class="os-series"><a href={seriesHref}>See the other Denver nonprofit sites in this series</a></p>
+</aside>
+
+<style>
+  .os-note {
+    max-width: 46rem;
+    padding: 1.4rem 1.6rem 1.5rem;
+    border-radius: 12px;
+    background: #fffaf0;
+    color: var(--ink);
+    box-shadow: 0 14px 26px -20px rgb(0 0 0 / 0.9);
+  }
+  h2 {
+    font-size: var(--step-1);
+    margin-bottom: 0.5rem;
+  }
+  p {
+    color: var(--ink-soft);
+  }
+  a {
+    color: var(--cranberry);
+    font-weight: 700;
+  }
+  .os-series {
+    margin-top: 0.75rem;
+  }
+</style>

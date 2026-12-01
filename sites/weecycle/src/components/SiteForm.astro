@@ -1,0 +1,199 @@
+---
+// Renders one of WeeCycle's rebuilt forms (src/lib/forms.ts). Plain HTML
+// that posts to /api/forms/<id>; works without JavaScript. The "+" for the
+// receipt's Donated Items adds rows with JavaScript; without it, three rows
+// show. Labels and fields match weecycle.org's live forms.
+import { FORMS, type Field } from '../lib/forms';
+
+interface Props {
+  form: string;
+  /** Hide the form's own title (when the page heading already says it). */
+  hideTitle?: boolean;
+}
+const { form, hideTitle = false } = Astro.props;
+const def = FORMS[form];
+const fid = (n: string, i?: number) => `${def.id}-${n}${i !== undefined ? '-' + i : ''}`;
+const hasRequired = def.groups.some((g) => g.fields.some((f) => f.required));
+---
+
+<form class="site-form" method="post" action={`/api/forms/${def.id}/`} id={`form-${def.id}`} data-site-form data-remember-name={def.sensitive?.length ? undefined : ''}>
+  {!hideTitle && <h3 class="sf-title t-h3">{def.title}</h3>}
+  {hasRequired && <p class="sf-note">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>}
+  {
+    def.groups.map((g) => {
+      const rows = g.repeat ? Array.from({ length: g.repeat.min }, (_, i) => i) : [undefined];
+      return (
+        <fieldset class:list={['sf-group', { 'sf-plain': !g.legend }]} data-repeat={g.repeat ? g.repeat.max : undefined}>
+          {g.legend && <legend class="sf-legend">{g.legend}</legend>}
+          {g.hint && <p class="sf-hint">{g.hint}</p>}
+          {rows.map((i) => (
+            <div class:list={['sf-row', { 'sf-repeat-row': g.repeat }]}>
+              {g.fields.map((f: Field) => {
+                const id = fid(f.name, i);
+                const label = g.repeat && i !== undefined ? `${f.label}, row ${i + 1}` : f.label;
+                if (f.type === 'checkbox') {
+                  return (
+                    <label class="sf-check" for={id}>
+                      <input type="checkbox" id={id} name={f.name} value="yes" />
+                      <span>{f.label}</span>
+                    </label>
+                  );
+                }
+                return (
+                  <div class:list={['sf-field', { half: f.half }]}>
+                    <label for={id} class:list={{ 'sr-only': g.repeat && i !== 0 }}>
+                      {g.repeat ? f.label : label}
+                      {f.required && <span class="req" aria-hidden="true">*</span>}
+                    </label>
+                    {f.type === 'textarea' ? (
+                      <textarea id={id} name={f.name} rows="4" required={f.required} maxlength={f.maxLength} autocomplete={f.autocomplete} aria-describedby={f.hint ? id + '-hint' : undefined} aria-label={g.repeat ? label : undefined} />
+                    ) : f.type === 'select' ? (
+                      <select id={id} name={f.name} required={f.required} autocomplete={f.autocomplete}>
+                        <option value="">{f.required ? 'Choose…' : '—'}</option>
+                        {f.options!.map((o) => (
+                          <option>{o}</option>
+                        ))}
+                      </select>
+                    ) : (
+                      <input id={id} name={f.name} type={f.type} required={f.required} maxlength={f.maxLength} autocomplete={f.autocomplete} value={f.value} aria-label={g.repeat ? label : undefined} inputmode={f.name === 'zip' || f.name === 'ssn_last4' ? 'numeric' : undefined} />
+                    )}
+                    {f.hint && (
+                      <p class="sf-hint" id={id + '-hint'}>
+                        {f.hint}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          ))}
+          {g.repeat && (
+            <button type="button" class="sf-add" data-add-row aria-label={`Add another ${g.legend?.toLowerCase() ?? 'row'} row`}>
+              {g.repeat.addLabel}
+            </button>
+          )}
+        </fieldset>
+      );
+    })
+  }
+  <div class="sf-hp" aria-hidden="true">
+    <label for={fid('website')}>Leave this field empty</label>
+    <input id={fid('website')} name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <button type="submit" class="btn sf-submit press">{def.submit}</button>
+</form>
+
+<style>
+  .site-form {
+    display: grid;
+    gap: 24px;
+    max-width: 44rem;
+  }
+  .sf-title {
+    margin: 0;
+  }
+  .sf-note,
+  .sf-hint {
+    margin: 0;
+    font-size: var(--small);
+    color: var(--plum);
+  }
+  .sf-group {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .sf-legend {
+    padding: 0;
+    margin-bottom: 8px;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .sf-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+  }
+  .sf-field {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+  }
+  .sf-field.half {
+    grid-column: span 1;
+  }
+  .sf-field label,
+  .sf-check {
+    font-size: var(--label);
+    font-weight: 600;
+  }
+  .req {
+    margin-left: 2px;
+    color: var(--plum);
+  }
+  .sf-field input,
+  .sf-field select,
+  .sf-field textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem;
+  }
+  .sf-field textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+  .sf-check {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 32px;
+  }
+  .sf-check input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--ink);
+  }
+  .sf-add {
+    justify-self: start;
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--ink);
+    font-size: 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  :global(html:not(.js)) .sf-add {
+    display: none;
+  }
+  .sf-hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .sf-submit {
+    justify-self: start;
+  }
+  @media (max-width: 599px) {
+    .sf-field.half {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

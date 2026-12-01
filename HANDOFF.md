@@ -136,3 +136,4 @@ Still optional, for Haydn: connect Vercel's Git integration with production bran
 | 2026-11-30 | `de72508` | `dpl_EhCy773G1DUvr3GVeFcwWSoDGxui` | https://elf-day-hub.vercel.app |
 | 2026-11-30 | `e288229` (pushed) | `dpl_GfsJWM4Sk1dH5XFb3AWFXQtziUtC` | https://elf-day-hub.vercel.app |
 | 2026-11-30 | `73bfa98` (pushed): captures drive the slider and share cards | `dpl_3G83qKb2L3yVdNqsbB3YwKi8LzC6` | https://elf-day-hub.vercel.app |
+| 2026-11-30 | `c8dd4f5` (pushed): WeeCycle after set, live slider and split share card | `dpl_FvXxxxfq8rngbKpHyHdYb1Rwbq7w` | https://elf-day-hub.vercel.app |

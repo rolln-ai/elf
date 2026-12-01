@@ -46,7 +46,7 @@ pnpm capture <slug> before https://<org-live-site>/       # day one, before the 
 pnpm capture <slug> after  https://<final-noindex-preview>/   # only after both reviews close
 ```
 
-Files are named `<phase>-<device>-<frame>.webp`, for example `before-mobile-full.webp`. The hub finds them by name (`src/lib/captures.ts`). Until the after set exists and the day is `published`, the day page shows the before with a "still on the workbench" tag.
+Files are named `<phase>-<device>-<frame>.webp`, for example `before-mobile-full.webp`. The hub finds them by name (`src/lib/captures.ts`). Until the after set exists, the day page shows the before with a "still on the workbench" tag. Once it exists, the slider and the split share card turn on, even before the day is `published`.
 
 ## Steps for a build thread
 
@@ -58,4 +58,4 @@ Files are named `<phase>-<device>-<frame>.webp`, for example `before-mobile-full
 
 ## WeeCycle (day one)
 
-`src/content/days/01-weecycle.json` already exists with `status: "building"`, the org name and URL, its homepage headline as `about`, and an `alts.before` description. Its before set (four WebP captures) was captured from weecycle.org on Nov 30, 2026, about 7:45 pm Denver time, and lives in `src/content/days/weecycle/captures/`. The after set waits for the final preview. Its `usageSource` points at `sites/weecycle/usage.json`, which is where the WeeCycle thread will write it. If WeeCycle moves to its own repo, change `usageSource` to that file's raw GitHub URL.
+`src/content/days/01-weecycle.json` already exists with `status: "building"`, the org name and URL, its homepage headline as `about`, and an `alts.before` description. Its before set (four WebP captures) was captured from weecycle.org on Nov 30, 2026, about 7:45 pm Denver time, and lives in `src/content/days/weecycle/captures/`. Its after set was captured from the final preview https://elf-weecycle.vercel.app/ on Nov 30, 2026. Its `usageSource` points at `sites/weecycle/usage.json`, which is where the WeeCycle thread will write it. If WeeCycle moves to its own repo, change `usageSource` to that file's raw GitHub URL.

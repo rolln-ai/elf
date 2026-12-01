@@ -63,14 +63,17 @@ const u = d.usage;
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 const nextDay = d.day < DAYS_IN_MONTH ? d.day + 1 : undefined;
 const captures = getCaptures(d.slug);
-const showAfter = published && hasPhase(captures.after);
+// The after set is only captured from the final preview (BUILD_STANDARD,
+// "Before-and-after captures"), so once it exists the comparison is shown,
+// even while the day waits for its repo and token tally to be published.
+const showAfter = hasPhase(captures.after);
 ---
 
 <Base
   title={title}
   description={description}
   og={dayOgPath(d)}
-  ogAlt={`Elf Day share card for December ${d.day}: ${d.org.name} on a paper gift tag${published ? ', unwrapped, with a screenshot of the rebuilt site' : ', in the workshop, with a screenshot of its current site'}.`}
+  ogAlt={`Elf Day share card for December ${d.day}: ${d.org.name} on a paper gift tag${published ? ', unwrapped' : ', in the workshop'}, ${showAfter ? 'with a screenshot split down the middle: the old site on the left, the rebuild on the right' : 'with a screenshot of its current site'}.`}
   jsonLd={jsonLd}
   bodyClass="day-page"
 >
@@ -122,7 +125,7 @@ const showAfter = published && hasPhase(captures.after);
           {published ? (
             <p class="note">Their current site: <a href={d.org.url} rel="noopener">{host(d.org.url)}</a></p>
           ) : (
-            <p class="note">The demo, the repo, and the token tally will appear here when this gift is unwrapped.</p>
+            <p class="note">{showAfter ? 'The finished rebuild is shown below. The demo, the repo, and the token tally will appear here when this gift is unwrapped.' : 'The demo, the repo, and the token tally will appear here when this gift is unwrapped.'}</p>
           )}
         </div>
       </div>

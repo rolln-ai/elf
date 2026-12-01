@@ -73,7 +73,8 @@ export const GET: APIRoute<Props> = async ({ props }) => {
 
   const d = props.d;
   const published = d.status === 'published';
-  const split = published && hasPhase(getCaptures(d.slug).after);
+  // Split before/after as soon as the after set exists (it is only captured from the final preview).
+  const split = hasPhase(getCaptures(d.slug).after);
   const shot = await shotDataUri(d.slug, split);
   const stat =
     published && d.usage

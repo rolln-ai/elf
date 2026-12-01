@@ -155,3 +155,4 @@ Still optional, for Haydn: connect Vercel's Git integration with production bran
 | 2026-12-01 | `a678058` (pushed): homepage refinement pass (single warm surface, quieter type and chrome) | `dpl_EDCdV1iAPS9VcbARBTvevZc5kuUk` | https://elf.rolln.ai |
 | 2026-12-01 | `e6aa6c2` (pushed): lead with people (science-led brief) | `dpl_6Gm6jfSwe22hCLUvwgg1QTxS3qHU` | https://elf.rolln.ai |
 | 2026-12-01 | `79c9308` (pushed): second refinement, lamplit workshop hero | `dpl_3R42thNdtF3kS363osfEyh5eYDxs` | https://elf.rolln.ai |
+| 2026-12-01 | `bd6960c` (pushed): v4, inside the workshop (shelf elf, tree, floor) | `dpl_8RgAbVyx2jDbyDqDUEoLqe3tj746` | https://elf.rolln.ai |

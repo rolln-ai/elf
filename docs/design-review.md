@@ -242,7 +242,7 @@ Screenshots of the live page, taken before and after at 1440 and 390 wide, are i
 - It fixes everything Haydn called out (the space under the line, immersion, the elf and tree) and the three approved fixes.
 - Performance and accessibility hold: Lighthouse 100/100/100 locally, CLS 0, TBT 0 ms, and the slider passes 30/30.
 
-**Shipping to production.**
+**Shipped to production** as deployment `dpl_8RgAbVyx2jDbyDqDUEoLqe3tj746` (commit `bd6960c`). Live on elf.rolln.ai: HTTPS 200, the elf, tree, and floor are in the served page, mobile Lighthouse is 100/100/100/100 (LCP 1.4 s, CLS 0), the slider passes 30/30, and all 59 URLs return 200. `elf-day-hub.vercel.app` still serves 200 with no redirect (hold in force).
 
 **Remaining risks.**
 - The busier scene could tip into clutter if more objects are added later; hold the line at what's here.

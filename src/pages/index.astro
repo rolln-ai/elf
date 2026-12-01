@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import WorkshopWindow from '../components/WorkshopWindow.astro';
 import Wall from '../components/Wall.astro';
 import Door from '../components/Door.astro';
+import ShelfElf from '../components/ShelfElf.astro';
+import WorkshopTree from '../components/WorkshopTree.astro';
 import Odometer from '../components/Odometer.astro';
 import { Image } from 'astro:assets';
 import { getCalendar, getTotals, getFeatured, homeOgPath, fmtInt, fmtUsd, DAYS_IN_MONTH } from '../lib/days';
@@ -82,6 +84,7 @@ const fPublished = featured?.status === 'published';
     <div class="wrap hero-grid">
       <div class="sign">
         <span class="twine" aria-hidden="true"></span>
+        <div class="elf elf--sign"><ShelfElf /></div>
         <h1 id="hero-title">
           <span class="h1-main">Elf Day</span><span class="visually-hidden">: </span>
           <span class="h1-sub">31 Denver nonprofit websites, rebuilt as gifts</span>
@@ -119,6 +122,7 @@ const fPublished = featured?.status === 'published';
       {featured && f && (
         <div class="scene">
           <WorkshopWindow />
+          <div class="elf elf--ledge"><ShelfElf /></div>
           {f.people && (
             <figure class="polaroid">
               <Image src={f.people.src} alt={f.people.alt} widths={[200, 400]} sizes="(min-width: 56rem) 168px, 112px" loading="eager" decoding="async" draggable="false" />
@@ -130,7 +134,7 @@ const fPublished = featured?.status === 'published';
               <Door door={featured} variant="hero" />
             </div>
             <div class="today-tag paper-tag">
-              <p class="kicker">{fPublished ? 'Just unwrapped' : 'On the workbench now'} · {featured.longDate}</p>
+              <p class="kicker"><span>{fPublished ? 'Just unwrapped' : 'On the workbench now'}</span><span class="today-date">{featured.longDate}</span></p>
               <h2 class="today-name">{f.org.name}</h2>
               {fPublished ? (
                 <div class="today-ctas">
@@ -154,7 +158,11 @@ const fPublished = featured?.status === 'published';
       )}
     </div>
     <div class="ledge" aria-hidden="true"></div>
-    <div class="wainscot" aria-hidden="true"></div>
+    <!-- Below the ledge the room keeps going: plaster down to a baseboard,
+         then an oak floor in perspective that fades into the next section. -->
+    <div class="lower-wall" aria-hidden="true"></div>
+    <div class="floor" aria-hidden="true"><div class="floor-plane"></div></div>
+    <div class="tree-wrap" aria-hidden="true"><WorkshopTree /></div>
 
   </section>
 
@@ -278,22 +286,30 @@ const fPublished = featured?.status === 'published';
   }
   @media (max-width: 55.99rem) {
     .hero {
-      --lamp-x: 78%;
+      --lamp-x: 50%;
     }
     .lamp-cord {
-      height: 64px;
+      height: 40px;
+    }
+    .lamp-shade {
+      width: 92px;
+    }
+    .lamp-bulb {
+      width: 22px;
+      height: 12px;
     }
   }
 
   .hero-grid {
     position: relative;
-    z-index: 1;
+    z-index: 3;
     display: grid;
     gap: clamp(1.25rem, 3vw, 2rem);
     grid-template-areas: 'sign' 'scene' 'copy';
   }
   .sign {
     grid-area: sign;
+    position: relative;
   }
   .hero-copy {
     grid-area: copy;
@@ -302,13 +318,24 @@ const fPublished = featured?.status === 'published';
     grid-area: scene;
   }
   @media (min-width: 56rem) {
+    /* A 12-column grid: sign and text in 1–5, the elf's spot in 6, the
+       window scene in 7–11, and the tree standing in 12 and the margin. */
     .hero-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-      grid-template-areas: 'sign scene' 'copy scene';
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-areas: none;
       grid-template-rows: auto 1fr;
-      column-gap: clamp(2rem, 5vw, 5rem);
+      column-gap: 1.5rem;
       row-gap: 1.5rem;
       align-items: end;
+    }
+    .sign {
+      grid-area: 1 / 1 / 2 / 6;
+    }
+    .hero-copy {
+      grid-area: 2 / 1 / 3 / 6;
+    }
+    .scene {
+      grid-area: 1 / 7 / 3 / 12;
     }
     .hero-copy {
       padding-bottom: 2rem;
@@ -384,7 +411,7 @@ const fPublished = featured?.status === 'published';
     color: #35251a;
   }
   .lede {
-    max-width: 46ch;
+    max-width: 44ch;
     margin-top: 1.4rem;
     font-size: var(--step-1);
     line-height: 1.5;
@@ -456,7 +483,7 @@ const fPublished = featured?.status === 'published';
   }
   .today-tag {
     flex: 1;
-    max-width: 23rem;
+    max-width: 26rem;
     margin-bottom: 0.25rem;
     rotate: 0.5deg;
     filter: drop-shadow(0 10px 10px rgb(0 0 0 / 0.4));
@@ -517,6 +544,16 @@ const fPublished = featured?.status === 'published';
     }
   }
 
+  /* The status and the date each get their own line, so the date never
+     breaks mid-phrase. */
+  .today-tag .kicker span {
+    display: block;
+  }
+  .today-date {
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+  }
   .today-name {
     margin-block: 0.2rem 0.5rem;
     font-size: clamp(1.6rem, 1.2rem + 2.4vw, 2.6rem);
@@ -555,9 +592,6 @@ const fPublished = featured?.status === 'published';
   .ledge {
     display: none;
   }
-  .wainscot {
-    display: none;
-  }
   @media (min-width: 56rem) {
     .hero {
       --ledge-h: 0px;
@@ -568,14 +602,121 @@ const fPublished = featured?.status === 'published';
     .ledge {
       display: block;
     }
-    /* A plain panel below the cap rail, used once: two moulding lines, no boards. */
-    .wainscot {
+  }
+
+  /* ── Below the ledge: lower wall, baseboard, floor ───────────────────── */
+  .lower-wall {
+    display: none;
+  }
+  @media (min-width: 56rem) {
+    .lower-wall {
       display: block;
-      height: clamp(72px, 8vw, 120px);
-      background:
-        linear-gradient(180deg, rgb(0 0 0 / 0.35), transparent 26px),
-        linear-gradient(180deg, transparent 22px, rgb(255 226 190 / 0.07) 22px 23px, transparent 23px calc(100% - 22px), rgb(0 0 0 / 0.3) calc(100% - 22px) calc(100% - 21px), transparent calc(100% - 21px)),
-        linear-gradient(180deg, #2a1a10, #20150d 70%, var(--wall-1));
+      height: clamp(28px, 3vw, 44px);
+      background: linear-gradient(180deg, rgb(0 0 0 / 0.28), transparent 30px);
+    }
+  }
+  .floor {
+    position: relative;
+    height: clamp(96px, 11vw, 160px);
+    overflow: hidden;
+    /* baseboard */
+    border-top: 12px solid #2e1c10;
+    box-shadow: inset 0 1px 0 #5a3a22;
+  }
+  .floor-plane {
+    position: absolute;
+    left: -40%;
+    right: -40%;
+    top: 0;
+    height: 260%;
+    transform-origin: 50% 0;
+    transform: perspective(380px) rotateX(62deg);
+    background:
+      repeating-linear-gradient(90deg, rgb(0 0 0 / 0.38) 0 2px, transparent 2px 118px),
+      repeating-linear-gradient(90deg, transparent 0 236px, rgb(255 226 190 / 0.035) 236px 472px),
+      linear-gradient(180deg, #6a4527, #4a2f1b);
+  }
+  .floor::after {
+    /* the lamp's light on the boards, and the room fading into the page */
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 40% 90% at var(--lamp-x) 0%, rgb(255 200 130 / 0.18), transparent 70%),
+      linear-gradient(180deg, transparent 20%, var(--wall-1) 96%);
+  }
+
+  /* ── The tree, in the foreground on the floor ───────────────────────── */
+  .tree-wrap {
+    position: absolute;
+    z-index: 4;
+    bottom: clamp(20px, 3vw, 44px);
+    right: clamp(-90px, calc((100vw - 1200px) / 2 - 150px), 40px);
+    width: clamp(150px, 19vw, 290px);
+    pointer-events: none;
+    filter: drop-shadow(0 4px 2px rgb(0 0 0 / 0.35));
+  }
+  @media (max-width: 55.99rem) {
+    .tree-wrap {
+      right: -46px;
+      width: clamp(150px, 42vw, 220px);
+      bottom: 26px;
+    }
+    /* On phones the text sits on the wall to the left of the tree. */
+    .hero-copy {
+      max-width: 62%;
+      padding-bottom: 1.25rem;
+    }
+  }
+  @media (max-width: 22rem) {
+    .tree-wrap {
+      display: none;
+    }
+    .hero-copy {
+      max-width: none;
+    }
+  }
+  /* Depth: the near tree drifts a little faster than the wall as you scroll. */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .tree-wrap {
+        animation: near-drift linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 80vh;
+      }
+      @keyframes near-drift {
+        to {
+          translate: 0 -48px;
+        }
+      }
+    }
+  }
+
+  /* ── The shelf elf ──────────────────────────────────────────────────── */
+  .elf {
+    position: absolute;
+    z-index: 5;
+    pointer-events: none;
+  }
+  /* Seat line is 64.4% down the drawing, so legs dangle over the edge. */
+  .elf--ledge {
+    display: none;
+    --elf-w: clamp(84px, 8vw, 116px);
+    width: var(--elf-w);
+    left: calc(-1 * var(--elf-w) - clamp(4px, 1vw, 14px));
+    bottom: calc(var(--ledge-h) - var(--elf-w) * 1.5 * 0.356);
+  }
+  .elf--sign {
+    width: 64px;
+    right: 18px;
+    top: calc(-64px * 1.5 * 0.644 + 2px);
+  }
+  @media (min-width: 56rem) {
+    .elf--ledge {
+      display: block;
+    }
+    .elf--sign {
+      display: none;
     }
   }
 
@@ -636,6 +777,11 @@ const fPublished = featured?.status === 'published';
   .faq {
     padding-block: clamp(4rem, 8vw, 6.5rem);
     border-top: 1px solid rgb(234 223 202 / 0.08);
+  }
+  /* The hero's floor fades into the wall section, so no line between them. */
+  .workshop {
+    border-top: 0;
+    padding-top: clamp(2.5rem, 5vw, 4rem);
   }
   .workshop {
     position: relative;

@@ -200,6 +200,60 @@ This is the build thread checking its own work, not an independent re-audit. A f
 
 Screenshots of the live page, taken before and after at 1440 and 390 wide, are in [`design-review-evidence/refine/`](design-review-evidence/refine/): `before-*` and `after-*`, each as the first screen and the full page.
 
+## v4: inside the workshop (Dec 1, 2026)
+
+**Trigger.** Haydn on v3: "Go with your recommendation, then continue to make it feel a little more modern. And the space under the brown line is weird. Can we also work in an 'elf on the shelf' and a tree and make it feel like I'm inside the workshop with it."
+
+### What changed (built on v3's lamplit direction, not a revert)
+
+- **The three approved v3 fixes.**
+  - The plain wainscot strip is gone: the plaster wall now runs down to a baseboard.
+  - The lamp on phones is larger (92 px shade) and centered over the sign.
+  - The today tag gives "On the workbench now" and the date their own lines, so the date (`white-space: nowrap`) never breaks mid-phrase.
+- **Under the brown line.** The ledge is a wall shelf. Below it, a short stretch of lower wall in the ledge's shadow meets a 12 px baseboard and an oak floor drawn in CSS perspective, with board seams converging under the lamp. The floor is lit where the lamp falls and fades into the wall section, which lost its hairline so the hero ends on the floor, not on a band.
+- **Immersion.** The room now has layers:
+  - The back wall and window.
+  - The ledge layer: the parcel, tag, polaroid, and elf.
+  - The floor.
+  - A foreground Christmas tree, cropped by the screen edge the way a near object is, with two presents underneath.
+
+  On scroll, the tree drifts 48 px faster than the wall (CSS scroll-driven animation, off under reduced motion and where unsupported).
+- **The shelf elf** (`src/components/ShelfElf.astro`). An original drawing: pine-green felt suit and hat, a mustard pom-pom, a cream-and-mustard knit scarf, cranberry mittens, striped stockings, curled boots, and a simple front-facing face. It deliberately avoids the trademarked Elf on the Shelf design (no red suit with white collar, no matching face, no side-glance). On desktop it sits on the ledge left of the window with its legs over the edge; on phones it sits on the hanging sign's corner.
+- **The tree** (`src/components/WorkshopTree.astro`). Geometric tiers in two pine greens with crisp underside shading and a lamp-side highlight, a brass paper-star topper, five baubles, and 21 warm string lights that twinkle six times and settle (finite, per D8). It stands on a wooden crate. Inline SVG, no images.
+- **More modern.**
+  - A 12-column grid: the sign and text in 1–5, the elf's spot in 6, the window scene in 7–11, and the tree in 12 plus the margin.
+  - Crisp contact shadows on the elf and tree.
+  - A tighter lede measure (44ch).
+  - Kept from v3: flat buttons, the type scale, and AA contrast.
+- **Frost UI.** Not used here. It's React plus `motion`, and none of its components is a scene element; the slider already borrows its glass ring.
+
+### Critic review: v4 vs live v3
+
+| | v3 live (lamplit) | v4 (inside the workshop) |
+| --- | --- | --- |
+| Under the ledge | A plain wainscot strip and an empty band | Lower wall, baseboard, and a lit perspective floor with the tree and presents on it |
+| Immersion | One composed wall, seen flat | Wall, ledge, floor, and a foreground tree, with scroll parallax |
+| Elf and tree | None | An original shelf elf on the ledge (desktop) or sign (phone), and a lit tree |
+| Tag date | Breaks as "Tuesday, / December 1" at 1440 | Status and date on their own lines; the date never breaks |
+| Phone lamp | Small, off to the side | Larger, centered over the sign |
+| Clutter risk | Low | Higher (more objects), but placed at distinct depths around clear text space |
+
+**Verdict.** At both 1440 and 390, v4 is clearly better than v3:
+- It fixes everything Haydn called out (the space under the line, immersion, the elf and tree) and the three approved fixes.
+- Performance and accessibility hold: Lighthouse 100/100/100 locally, CLS 0, TBT 0 ms, and the slider passes 30/30.
+
+**Shipping to production.**
+
+**Remaining risks.**
+- The busier scene could tip into clutter if more objects are added later; hold the line at what's here.
+- The floor's fade into the wall section leaves a faint transition at very large screens.
+- On phones the tree sits beside the lede, below the first screen.
+
+**Screenshots** (in [`design-review-evidence/refine3/`](design-review-evidence/refine3/), each at 1440 and 390 wide, first screen and full page):
+
+- `v3-live-*`: live v3, before this pass
+- `v4-new-*`: this pass
+
 ## Second refinement pass: the lamplit workshop (Dec 1, 2026)
 
 **Trigger.** Haydn on the flat-walnut version (v2): "that seems in some ways worse." His earlier note still stands: there was "a small feel of AI slop to it — maybe it's the background … I do like the presents and things though."

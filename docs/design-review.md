@@ -209,7 +209,7 @@ Screenshots of the live page, taken before and after at 1440 and 390 wide, are i
 ### Directions considered
 
 1. **Lamplit workshop (picked).** One room at night. A single pendant lamp hangs between the sign and the window, and its warm pool of light falls on a dark plaster wall that fades to a vignette at the edges. One oak ledge spans the hero and is both the window sill and the cap rail of a plain wainscot panel, used once, with no boards. Every shadow falls straight down from the lamp. The people photo leaves the tag and becomes a polaroid pinned by the window. References: Aesop's store interiors (one warm material, controlled light, quiet walls), Liberty's and Fortnum & Mason's holiday windows (each a single composed scene with one focal light), and Kinfolk's editorial pages (restraint that reads as intentional, not empty).
-2. **Daytime kraft workshop.** A light kraft-and-paper page with ink type and a snowy daytime Front Range in the window. It would inverse the site's palette and lose the December evening, and the parcel papers are tuned for a dark wall, so it's a bigger and riskier change than a refinement.
+2. **Daytime kraft workshop.** A light kraft-and-paper page with ink type and a snowy daytime Front Range in the window. It would invert the site's palette and lose the December evening, and the parcel papers are tuned for a dark wall, so it's a bigger and riskier change than a refinement.
 3. **Shop display window.** The hero as a storefront window seen from the street at night, with the sign as the fascia. It's specific, but it puts the viewer outside the workshop and fights the wall of shelves below, which is the inside of the room.
 
 **Why 1.** It answers exactly what got worse: light and material give the dark field a place, and the shared ledge, single light, and consistent shadows make the hero one scene. It keeps the presents, parcels, tags, window, and the v2 improvements, and adds only one material and one light source. Nothing repeats full-bleed.
@@ -232,7 +232,7 @@ Screenshots of the live page, taken before and after at 1440 and 390 wide, are i
 | Type and buttons | Loud headings, 3D pills | Quieter, flat | Same as v2 |
 | Lower sections | Stripes, kraft band | Flat dark field | Same layout, lit consistently |
 
-**Verdict.** v3 is clearly better than v2: it fixes the emptiness, the composition, and the cramped tag while keeping v2's gains. It's clearly better than v1: it brings back material and warmth without the repeating stripes, and adds a composed scene v1 never had. **It ships to production.**
+**Verdict.** v3 is clearly better than v2: it fixes the emptiness, the composition, and the cramped tag while keeping v2's gains. It's clearly better than v1: it brings back material and warmth without the repeating stripes, and adds a composed scene v1 never had. **It ships to production** as deployment `dpl_3R42thNdtF3kS363osfEyh5eYDxs` (commit `79c9308`). Live on elf.rolln.ai: HTTPS 200; the lamp, ledge, and polaroid are in the served HTML, and the window, parcel, and ledge share one baseline (717 px at 1440×900). The slider passes 30/30 real-input checks, all 59 URLs return 200, and mobile Lighthouse is 100/100/100/100 (LCP 1.5 s, CLS 0).
 
 Remaining risks, honestly stated:
 - The wainscot band is quiet and could read as a plain strip to some eyes.

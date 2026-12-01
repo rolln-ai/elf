@@ -193,6 +193,15 @@ Checks on deploy `dpl_4tXEgwkJzAG8KLCowPAtvNNFYas8`: mobile Lighthouse 13.6.0 on
 - **Demo note.** `DemoNote.astro`, with settings in `src/lib/demo-note.json`. The banner adds "About this preview" at 600px and wider; phones keep the 28px one-line strip. The footer note links the GitHub branch tree, offers help at haydn@rolln.ai, and links "See the other Denver nonprofit sites in this series" to https://elf.rolln.ai/.
 - **Checks on `dpl_9QjXrRbHmca37FN6im96uMvzkkD8`.** The new host answers 200 with a Let's Encrypt certificate for weecycle.elf.rolln.ai (expires Mar 1, 2027). The robots meta tag and the `X-Robots-Tag` header are on `/` and `/donate/`. Mobile Lighthouse on the five pages, normal and reduced motion: 100 / 100 / 100, CLS 0, TBT 0ms (SEO 69 from noindex). `pnpm check:redirects https://weecycle.elf.rolln.ai --alias https://elf-weecycle.vercel.app`: 709 paths, 2,115 requests, 0 failed. The D13 Qgiv links are unchanged.
 
+## Addendum: "wee ones" accent (Dec 1, evening)
+
+Haydn: "put a little accent under 'wee ones' in the main hero headline. Do not color the font. Give it a nice little animation with color as he scrolls."
+
+- **Mark.** A hand-drawn-style SVG stroke under "wee ones" only (`.wee-line` in `src/pages/index.astro`). It is a single slightly uneven path with round caps, `pathLength="1"`, and a non-scaling stroke of 0.065em: 5.7px at 1440, 3.75px at 834, 2.9px at 390. It is absolutely placed in the gap under the baseline, so the headline box, line positions and lede are pixel-identical to the previous deploy at 1440, 834 and 390, with no layout shift. The text stays ink.
+- **Motion.** It draws in once on load (900ms, 350ms delay). A scroll-driven custom property `--wee-p` (`animation-timeline: scroll(root)`, range 0 to 120px, eased steep in the middle) mixes the stroke from teal to peach in oklab. Scrolling back up returns it to teal. Where scroll timelines aren't supported, `site.ts` sets `--wee-p` from `scrollY` with the same curve. Orange is not used (D8).
+- **Reduced motion.** The stroke is fully drawn and teal, with no animation running.
+- **Checks on `dpl_4DFt6zoPMRXCZnfd1cSLHb7gYsrk`.** Home mobile Lighthouse, two runs each, normal and reduced motion: 100 / 100 / 100, CLS 0, TBT 0ms (SEO 69 from noindex). The robots meta tag and the `X-Robots-Tag` header are still on https://weecycle.elf.rolln.ai/. The D13 Qgiv links are unchanged. Live screenshots: `docs/evidence/home-hero-wee-ones-1440.png` and `docs/evidence/home-hero-wee-ones-390.png` (390 at 2×).
+
 ## Files
 
 - New: `public/fonts/bricolage-figures.woff2`, `src/components/NextDistribution.astro`, `src/components/PhotoBand.astro`.

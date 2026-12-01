@@ -59,7 +59,15 @@ const days = defineCollection({
        * These optional lines describe each phase's first screen for alt text;
        * without them the hub writes a plain description from the capture data.
        */
-      alts: z.object({ before: plain().min(8).optional(), after: plain().min(8).optional() }).default({}),
+      alts: z
+        .object({
+          before: plain().min(8).optional(),
+          after: plain().min(8).optional(),
+          /** Describe the whole scrolled page (used for the full-page captures). */
+          beforeFull: plain().min(8).optional(),
+          afterFull: plain().min(8).optional(),
+        })
+        .default({}),
       /** Path (repo-relative) or https URL of the build's usage.json. */
       usageSource: z
         .string()

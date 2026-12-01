@@ -13,7 +13,7 @@ interface Props {
   captures: DayCaptures;
   /** Show the after phase (only once the day is published and the after set exists). */
   showAfter: boolean;
-  alts?: { before?: string; after?: string };
+  alts?: { before?: string; after?: string; beforeFull?: string; afterFull?: string };
 }
 const { name, captures, showAfter, alts = {} } = Astro.props;
 const after = showAfter && hasPhase(captures.after) ? captures.after : undefined;
@@ -30,8 +30,11 @@ const firstAlt = (phase: 'before' | 'after', d: Device, s?: Shot) => {
   if (custom && d === 'desktop') return custom;
   return `${captureHost(s) ?? name} ${phase === 'before' ? 'before the rebuild' : 'after the rebuild'}, first screen ${view}.`;
 };
-const fullAlt = (phase: 'before' | 'after', d: Device, s?: Shot) =>
-  `The whole ${captureHost(s) ?? name} homepage ${phase === 'before' ? 'before' : 'after'} the rebuild on ${d === 'desktop' ? 'a desktop' : 'a phone'}, top to bottom.`;
+const fullAlt = (phase: 'before' | 'after', d: Device, s?: Shot) => {
+  const lead = `The whole ${captureHost(s) ?? name} homepage ${phase === 'before' ? 'before' : 'after'} the rebuild on ${d === 'desktop' ? 'a desktop' : 'a phone'}, top to bottom`;
+  const custom = phase === 'before' ? alts.beforeFull : alts.afterFull;
+  return custom ? `${lead}: ${custom}` : `${lead}.`;
+};
 const uid = `cmp-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 ---
 {before?.desktop?.first && (

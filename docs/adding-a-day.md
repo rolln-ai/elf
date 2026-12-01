@@ -28,7 +28,7 @@ Days with no file are `upcoming` automatically.
   "repoUrl": "https://github.com/rolln-ai/…",
   "stack": ["Astro", "Decap CMS"],
   "changes": ["…"],                  // from the rebuild's README/HANDOFF, one line each
-  "alts": {                          // optional: describe each desktop first screen for alt text
+  "alts": {                          // optional alt text: each desktop first screen, and (beforeFull/afterFull) each whole page
     "before": "The weecycle.org homepage before the rebuild: …",
     "after": "The rebuilt WeeCycle homepage: …"
   },

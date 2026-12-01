@@ -17,27 +17,29 @@ export const getStaticPaths = (async () => {
 
 type Props = { kind: 'home' } | { kind: 'day'; d: DayEntry };
 
-const W = 500;
-const H = 313; // 1440×900 first screen at 500 px wide
+// Phone first screens (390×844) are the share card's screenshots: on both
+// the old site and the rebuild the whole headline fits in that first screen,
+// so neither side is sliced through its type (a 50/50 split of the desktop
+// shot cut the rebuild's headline down to one letter).
+const PW = 236;
+const PH = 511; // 390×844 at 236 px wide
 
-/**
- * The card's screenshot, from the day's captures: the desktop first screen.
- * With an after set (published days) it is split down the middle like the
- * slider at 50%: before on the left, after on the right, a candle seam between.
- */
-async function shotDataUri(slug: string, split: boolean) {
-  const file = (phase: 'before' | 'after') => join(process.cwd(), capturePath(slug, phase, 'desktop', 'first'));
-  if (!existsSync(file('before'))) return undefined;
-  const fit = (phase: 'before' | 'after') => sharp(file(phase)).resize({ width: W, height: H, fit: 'cover', position: 'top' }).toBuffer();
-  let img = sharp(await fit('before'));
-  if (split && existsSync(file('after'))) {
-    const right = await sharp(await fit('after')).extract({ left: W / 2, top: 0, width: W / 2, height: H }).toBuffer();
-    const seam = await sharp({ create: { width: 4, height: H, channels: 3, background: C.candle } }).png().toBuffer();
-    img = sharp(await img.composite([{ input: right, left: W / 2, top: 0 }, { input: seam, left: W / 2 - 2, top: 0 }]).toBuffer());
-  }
-  const buf = await img.jpeg({ quality: 80 }).toBuffer();
+async function phoneDataUri(slug: string, phase: 'before' | 'after') {
+  const file = join(process.cwd(), capturePath(slug, phase, 'mobile', 'first'));
+  if (!existsSync(file)) return undefined;
+  const buf = await sharp(file).resize({ width: PW * 2, height: PH * 2, fit: 'cover', position: 'top' }).jpeg({ quality: 82 }).toBuffer();
   return `data:image/jpeg;base64,${buf.toString('base64')}`;
 }
+
+const chip = (text: string, bg: string) =>
+  h('div', { position: 'absolute', left: 14, bottom: 14, background: bg, color: C.ink, padding: '4px 14px', borderRadius: 3, fontSize: 24, fontWeight: 700, boxShadow: '0 4px 10px rgba(0,0,0,0.35)' }, text);
+
+/** A phone-shaped wooden frame holding one capture, with its Before/After chip. */
+const phone = (src: string, label: string, chipBg: string, left: number, top: number, rotate: number) =>
+  h('div', { position: 'absolute', left, top, width: PW + 16, height: PH + 16, transform: `rotate(${rotate}deg)`, border: `8px solid ${C.wood}`, borderRadius: 28, overflow: 'hidden', background: '#fff', boxShadow: '0 28px 44px rgba(0,0,0,0.6)' }, [
+    h('img', { width: PW, height: PH, objectFit: 'cover' }, undefined, { src, width: PW, height: PH }),
+    chip(label, chipBg),
+  ]);
 
 const footer = (text: string) =>
   h('div', { position: 'absolute', left: 64, bottom: 30, fontFamily: 'Atkinson', fontSize: 22, fontWeight: 700, color: C.paperMute }, text);
@@ -73,9 +75,9 @@ export const GET: APIRoute<Props> = async ({ props }) => {
 
   const d = props.d;
   const published = d.status === 'published';
-  // Split before/after as soon as the after set exists (it is only captured from the final preview).
-  const split = hasPhase(getCaptures(d.slug).after);
-  const shot = await shotDataUri(d.slug, split);
+  const before = await phoneDataUri(d.slug, 'before');
+  // The after appears as soon as its set exists (it is only captured from the final preview).
+  const after = hasPhase(getCaptures(d.slug).after) ? await phoneDataUri(d.slug, 'after') : undefined;
   const stat =
     published && d.usage
       ? `${fmtCompact(d.usage.totalTokens)} tokens · ${fmtUsd(d.usage.usdEquivalent)} at list price`
@@ -83,29 +85,28 @@ export const GET: APIRoute<Props> = async ({ props }) => {
         ? 'Unwrapped'
         : 'In the workshop now';
   const name = d.org.name;
-  const nameSize = name.length > 26 ? 54 : name.length > 16 ? 68 : 88;
+  const nameSize = name.length > 26 ? 50 : name.length > 16 ? 64 : 84;
 
   const png = await render(
     h('div', { width: 1200, height: 630, position: 'relative', fontFamily: 'Atkinson', color: C.ink, background: C.wall }, [
       bg,
-      ...(shot
+      ...(before ? [phone(before, 'Before', C.paper, 590, 44, -3)] : []),
+      ...(before && after ? [phone(after, 'After', C.candle, 886, 44, 2.5)] : []),
+      ...(before && !after
         ? [
-            h('div', { position: 'absolute', right: 40, top: 110, width: W + 20, height: H + 20, flexDirection: 'column', overflow: 'hidden', background: '#fff', transform: 'rotate(2deg)', border: `10px solid ${C.wood}`, boxShadow: '0 30px 50px rgba(0,0,0,0.6)' }, [
-              h('img', { width: W, height: H, objectFit: 'cover' }, undefined, { src: shot, width: W, height: H }),
+            h('div', { position: 'absolute', left: 890, top: 230, width: 250, boxSizing: 'border-box', flexDirection: 'column', background: '#fffaf0', borderRadius: '0 8px 8px 0', padding: '22px 22px 24px 40px', transform: 'rotate(3deg)', boxShadow: '0 18px 28px rgba(0,0,0,0.55)' }, [
+              h('div', { position: 'absolute', left: 14, top: 30, width: 14, height: 14, borderRadius: 7, background: C.wall }),
+              h('div', { fontSize: 22, fontWeight: 700, color: C.inkSoft }, 'After'),
+              h('div', { fontFamily: 'Fraunces', fontWeight: 600, fontSize: 32, lineHeight: 1.1, marginTop: 6 }, 'Still on the workbench'),
             ]),
-            ...(split
-              ? [
-                  h('div', { position: 'absolute', right: 320, top: 404, background: C.paper, color: C.ink, padding: '4px 14px', borderRadius: 3, fontSize: 22, fontWeight: 700 }, 'Before'),
-                  h('div', { position: 'absolute', right: 64, top: 414, background: C.candle, color: C.ink, padding: '4px 14px', borderRadius: 3, fontSize: 22, fontWeight: 700 }, 'After'),
-                ]
-              : [h('div', { position: 'absolute', right: 64, top: 414, background: C.paper, color: C.ink, padding: '4px 14px', borderRadius: 3, fontSize: 22, fontWeight: 700 }, 'Before')]),
           ]
         : []),
-      h('div', { position: 'absolute', left: 40, top: 92, width: shot ? 500 : 1000, flexDirection: 'column', background: '#fffaf0', borderRadius: '0 10px 10px 0', padding: '34px 40px 36px 64px', transform: 'rotate(-1.5deg)', boxShadow: '0 24px 36px rgba(0,0,0,0.6)' }, [
+      h('div', { position: 'absolute', left: 36, top: 120, width: before ? 520 : 1000, boxSizing: 'border-box', flexDirection: 'column', background: '#fffaf0', borderRadius: '0 10px 10px 0', padding: '34px 36px 36px 64px', transform: 'rotate(-1.5deg)', boxShadow: '0 24px 36px rgba(0,0,0,0.6)' }, [
         h('div', { position: 'absolute', left: 22, top: 40, width: 18, height: 18, borderRadius: 9, background: C.wall }),
         h('div', { fontSize: 24, fontWeight: 700, color: C.inkSoft }, `Elf Day · ${longDateFor(d.day)}`),
         h('div', { fontFamily: 'Fraunces', fontWeight: 800, fontSize: nameSize, lineHeight: 0.98, marginTop: 18, letterSpacing: -2 }, name),
         h('div', { marginTop: 22, fontSize: 26, fontWeight: 700, color: published ? C.ink : C.cranberry }, stat),
+        ...(after ? [h('div', { marginTop: 12, fontSize: 22, color: C.inkSoft }, 'Before and after, on a phone')] : []),
       ]),
       h('div', { position: 'absolute', left: 64, bottom: 30, fontSize: 22, fontWeight: 700, color: C.paperMute }, 'elf.rolln.ai'),
     ])

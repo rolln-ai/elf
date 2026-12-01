@@ -121,8 +121,11 @@ export async function getFeatured(): Promise<CalendarDoor | undefined> {
  * Share-card file names change whenever the card's data changes, so social
  * platforms that cache images by URL pick up the new card (design review D9).
  */
+/** Bump when the share-card layout changes, so every card gets a new URL. */
+export const OG_LAYOUT = 2;
+
 export function ogKey(name: string, data: unknown) {
-  return `${name}-${createHash('sha256').update(JSON.stringify(data)).digest('hex').slice(0, 8)}`;
+  return `${name}-${createHash('sha256').update(JSON.stringify([OG_LAYOUT, data])).digest('hex').slice(0, 8)}`;
 }
 
 export const homeOgPath = (t: Totals) => ogKey('home', [t.published, t.tokens, t.usd]);

@@ -46,7 +46,7 @@ pnpm capture <slug> before https://<org-live-site>/       # day one, before the 
 pnpm capture <slug> after  https://<final-noindex-preview>/   # only after both reviews close
 ```
 
-Files are named `<phase>-<device>-<frame>.webp`, for example `before-mobile-full.webp`. The hub finds them by name (`src/lib/captures.ts`). Until the after set exists, the day page shows the before with a "still on the workbench" tag. Once it exists, the slider and the split share card turn on, even before the day is `published`.
+Files are named `<phase>-<device>-<frame>.webp`, for example `before-mobile-full.webp`. The hub finds them by name (`src/lib/captures.ts`). Until the after set exists, the day page shows the before with a "still on the workbench" tag. Once it exists, the slider and the before/after share card turn on, even before the day is `published`.
 
 ## Steps for a build thread
 

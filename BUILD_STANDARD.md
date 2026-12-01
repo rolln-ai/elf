@@ -88,7 +88,7 @@ If a site blocks headless Chrome or Playwright can't get a faithful first screen
 
 - **Day page:** a desktop/phone switch over a draggable slider of the first screens, plus a "whole page" view of the full captures. Until the after set exists, it shows the before alone with a "still on the workbench" tag. The after is only captured from the final preview, so the slider appears as soon as it lands, even before the day is `published`.
 - **Wall and hero:** a published parcel shows the after's desktop first screen peeking out of the box.
-- **Share card:** the desktop first screen, split down the middle (before on the left, after on the right) once the after set exists, and the before alone until then. The card's file name changes when the captures change.
+- **Share card:** the phone first screens side by side in wooden frames, labeled Before and After, once the after set exists, and the before with a "still on the workbench" tag until then. Phone first screens are used because they show each site's whole headline; don't crop a desktop shot through its type. The card's file name changes when the captures or the card layout change.
 
 ## No lost paths: URL map and redirects
 

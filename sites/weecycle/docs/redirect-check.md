@@ -1,17 +1,18 @@
 # Redirect check
 
-Checked Dec 1, 2026, 2:35 PM (America/Denver) against https://elf-weecycle.vercel.app with `node scripts/check-redirects.mjs https://elf-weecycle.vercel.app`.
+Checked Dec 1, 2026, 2:56 PM (America/Denver) against https://weecycle.elf.rolln.ai with `node scripts/check-redirects.mjs https://weecycle.elf.rolln.ai`.
 
 ## Summary
 
 - Old paths inventoried in [url-map.csv](url-map.csv): **709**
 - Status breakdown: **30 kept**, **674 301**, **5 410**
 - Unmapped paths: **0**
-- Requests made: **1402** (each path as published, plus its opposite trailing-slash form where that applies)
-- Passed: **1402**
+- Requests made: **2115** (each path as published, plus its opposite trailing-slash form where that applies, plus the old preview host requests below)
+- Passed: **2115**
 - Failed: **0**
-- Redirects that land on the homepage: **2** (requests for /home/, which was itself a homepage URL)
+- Redirects that land on the homepage: **4** (requests for /home/, /, /?utm_source=check, which was itself a homepage URL)
 - Platform 308s (trailing-slash normalisation instead of a 301): **0**
+- Old preview host https://elf-weecycle.vercel.app: **713** requests (every old path, plus query-string samples), **713** answered one 301 to the same path and query on https://weecycle.elf.rolln.ai
 
 A pass means one of three outcomes:
 

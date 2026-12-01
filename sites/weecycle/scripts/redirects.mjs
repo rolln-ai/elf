@@ -44,9 +44,21 @@ const esc = (p) => p.replace(/[(){}*+?:]/g, (c) => '\\' + c);
 const isFile = (p) => /\.[a-z0-9]+$/i.test(p);
 const trim = (p) => (p.length > 1 ? p.replace(/\/$/, '') : p);
 
+// The demo's public host. Old preview hosts answer one 301 to the same path
+// (and query) there, before any path rule. Future days: change both to
+// https://<slug>.elf.rolln.ai and <project>.vercel.app.
+const DEMO_ORIGIN = 'https://weecycle.elf.rolln.ai';
+const OLD_PREVIEW_HOSTS = ['elf-weecycle.vercel.app'];
+const hostRe = (h) => '^' + h.replace(/[.]/g, '\\.') + '$';
+
 const rows = parseCsv(fs.readFileSync(csvPath, 'utf8'));
 const errors = [];
-const redirects = [];
+const redirects = OLD_PREVIEW_HOSTS.map((h) => ({
+  source: '/(.*)',
+  has: [{ type: 'host', value: hostRe(h) }],
+  destination: `${DEMO_ORIGIN}/$1`,
+  statusCode: 301,
+}));
 const gone = [];
 const seen = new Set();
 

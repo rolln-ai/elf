@@ -9,7 +9,22 @@
       "has": [
         {
           "type": "host",
-          "value": ".*\\.vercel\\.app"
+          "value": "^.+\\.vercel\\.app$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:[a-vx-z0-9-][a-z0-9-]*|w(?:[a-vx-z0-9-][a-z0-9-]*)?|ww(?:[a-vx-z0-9-][a-z0-9-]*)?|www[a-z0-9-]+)\\.elf\\.rolln\\.ai$"
         }
       ],
       "headers": [
@@ -90,6 +105,17 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^elf-weecycle\\.vercel\\.app$"
+        }
+      ],
+      "destination": "https://weecycle.elf.rolln.ai/$1",
+      "statusCode": 301
+    },
     {
       "source": "/2025-colorado-gives-day{/}?",
       "destination": "/donate/#more-ways",

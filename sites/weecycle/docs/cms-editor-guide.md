@@ -8,7 +8,7 @@ A short guide for WeeCycle staff. You don't need to know any code.
 2. Click "Login with GitHub" and sign in with your own GitHub account.
 3. If it says you don't have access, ask whoever manages WeeCycle's GitHub organization to add your account to the website repository with write access.
 
-Sign-in is switched off on the preview at elf-weecycle.vercel.app. It starts working once WeeCycle sets up its GitHub sign-in ([cutover-runbook.md](cutover-runbook.md), step 8).
+Sign-in is switched off on the preview at weecycle.elf.rolln.ai. It starts working once WeeCycle sets up its GitHub sign-in ([cutover-runbook.md](cutover-runbook.md), step 8).
 
 ## What you can change
 

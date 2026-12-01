@@ -4,7 +4,7 @@ How to move weecycle.org from WordPress to this site. Nothing in this document h
 
 - weecycle.org and www still point at WordPress through Cloudflare.
 - No custom domain is attached to the preview project.
-- The preview (https://elf-weecycle.vercel.app/) is noindex.
+- The preview (https://weecycle.elf.rolln.ai/, with https://elf-weecycle.vercel.app/ redirecting to it) is noindex.
 
 Do the steps in order. Every step before "Switch DNS" can be done days ahead without visitors noticing.
 
@@ -45,6 +45,7 @@ The old site's form posts go to `wp-login.php?action=postpass&wpe-login=true`, s
 ### The preview project
 
 - Vercel project `elf-weecycle` (`prj_5Xpbt41nYCFZl6iTFJDiWwTB3O3Q`) on the rolln team.
+- Served at https://weecycle.elf.rolln.ai/: a DNS-only CNAME `weecycle.elf` → `bc936ce277cc4229.vercel-dns-016.com` in rolln.ai's Cloudflare zone, not WeeCycle's. `elf-weecycle.vercel.app` 301s there.
 - **Not** connected to Git. It is deployed by hand with `vercel build --prod` then `vercel deploy --prebuilt --prod` from `sites/weecycle`.
 - Its environment variables: `SITE_URL`, `NOINDEX=true`, `CMS_REPO`, `CMS_BRANCH`. No OAuth or form email secrets are set.
 
@@ -87,14 +88,14 @@ One environment variable turns search indexing on.
 
 `NOINDEX=false` is the older spelling and does the same thing. The preview project has `NOINDEX=true`, which keeps it noindex.
 
-The `X-Robots-Tag: noindex, nofollow` header in `vercel.json` has a host condition (`.*\.vercel\.app`). Vercel sends it on `elf-weecycle.vercel.app` and every deployment URL, but never on weecycle.org, whatever the switch says. Leave it in: it keeps per-deployment URLs out of search after cutover too.
+The `X-Robots-Tag: noindex, nofollow` header in `vercel.json` has two host conditions: `^.+\.vercel\.app$` and a pattern that matches `<slug>.elf.rolln.ai` demo hosts but never the hub `elf.rolln.ai` or `www.elf.rolln.ai`. Vercel sends it on `weecycle.elf.rolln.ai`, `elf-weecycle.vercel.app` and every deployment URL, but never on weecycle.org or www.weecycle.org, whatever the switch says. Leave it in: it keeps per-deployment URLs out of search after cutover too. The demo note (the banner's "About this preview" and the footer note with the GitHub link, offer to help and series link) also disappears when `PUBLIC_INDEXABLE=true`.
 
 Form result pages (`/forms/…`) stay noindex in both modes, and the sitemap leaves them out.
 
 Verified on Dec 1, 2026 with two builds of this commit:
 
 - **`PUBLIC_INDEXABLE=true SITE_URL=https://www.weecycle.org`:** no robots meta on `/` or `/donate/`, no banner, canonical `https://www.weecycle.org/`, `robots.txt` ends `Sitemap: https://www.weecycle.org/sitemap-index.xml`, sitemap URLs on the same host, and `/forms/contact/sent/` still noindex.
-- **No flag:** `noindex, nofollow` on every page, banner shown, sitemap at `elf-weecycle.vercel.app`.
+- **No flag:** `noindex, nofollow` on every page, banner shown, sitemap at the preview host (`weecycle.elf.rolln.ai` since Dec 1).
 
 ## 4. Environment variables
 
@@ -215,7 +216,7 @@ If only the forms misbehave, remove `SENDGRID_API_KEY` and redeploy instead. The
 
 - Keep WordPress on WP Engine, at least read-only, for 30 days: for rollback, and for the partner portal until it moves.
 - **Partner portal.** Keep WordPress at a subdomain, for example `partners.weecycle.org`. In WP Engine, add the domain and change the WordPress site URL. In Cloudflare, add the record WP Engine gives you. Then set Site settings → Contact details and links → "Partner login" in the CMS to `https://partners.weecycle.org/partner-login/`. Until then, the "Go to the partner portal" button on `/partner-login/` points at `https://weecycle.org/partner-login/`, which after cutover is this site's own page, so the button hides itself.
-- Delete the preview project (`elf-weecycle`) or keep it as a staging copy. It stays noindex either way.
+- Delete the preview project (`elf-weecycle`) or keep it as a staging copy at weecycle.elf.rolln.ai. It stays noindex either way. If it is deleted, remove the `weecycle.elf` CNAME from rolln.ai's Cloudflare zone and tell the Elf Day hub so its link can change.
 - Rotate the GitHub OAuth secret and the SendGrid key once a year, or right away if either may have leaked.
 
 ## Open WordPress gaps

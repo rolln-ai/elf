@@ -110,3 +110,12 @@ Still open, and required before the forms go live:
 
 - **F8 (rate limit).** Add a Vercel Firewall rate-limit rule for `POST /api/forms/`, for example 5 requests per 10 minutes per IP. This also covers S9 for `/api/auth/`. See [cutover-runbook.md](cutover-runbook.md).
 - **F9 (no CAPTCHA).** The honeypot stops simple bots only. If spam gets through after the rate limit, add a same-origin challenge (a signed timestamp from a small `/api/` endpoint, or a self-hosted proof-of-work widget). Turnstile also works but needs `challenges.cloudflare.com` in the CSP.
+
+## Addendum, Dec 1, 2026: demo host
+
+The demo moved to https://weecycle.elf.rolln.ai/ (DNS-only CNAME in rolln.ai's Cloudflare zone). `SITE_URL` points there. Two changes touch the findings above:
+
+- **S11 (noindex header scope).** `X-Robots-Tag` now has two host rules: `^.+\.vercel\.app$`, and a pattern for `<slug>.elf.rolln.ai` that excludes `www`. Neither matches weecycle.org, www.weecycle.org or the hub at elf.rolln.ai, so copying the rule into the hub project would not noindex it.
+- **Old preview host.** `elf-weecycle.vercel.app` answers one 301 to the same path and query on the new host (`scripts/redirects.mjs`). Per-deployment `*.vercel.app` URLs are not redirected; they keep the noindex header.
+
+The demo note now links the GitHub branch tree and Haydn's address (haydn@rolln.ai) for help offers, both at Haydn's request.

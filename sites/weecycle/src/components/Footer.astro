@@ -3,6 +3,8 @@ import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo-weecycle-vert-tagline-color.png';
 import { site, phoneHref } from '../lib/data';
 import SiteForm from './SiteForm.astro';
+import DemoNote from './DemoNote.astro';
+import { indexable } from '../lib/indexing';
 const year = new Date().getFullYear();
 ---
 
@@ -58,6 +60,13 @@ const year = new Date().getFullYear();
       <SiteForm form="newsletter" hideTitle />
     </div>
   </div>
+  {
+    !indexable && (
+      <div class="wrap">
+        <DemoNote variant="footer" />
+      </div>
+    )
+  }
   <div class="wrap legal">
     <p>© {year} WeeCycle. All rights reserved.</p>
   </div>

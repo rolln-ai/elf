@@ -2,7 +2,8 @@
 
 A rebuild of [weecycle.org](https://weecycle.org/) made for WeeCycle on Giving Tuesday 2026, as day one of [Elf Day](https://github.com/rolln-ai/elf). WeeCycle recycles essential baby gear and gets diapers, formula, cribs, car seats and strollers to Colorado families who need them.
 
-- Preview: https://elf-weecycle.vercel.app/ (noindexed)
+- Preview: https://weecycle.elf.rolln.ai/ (noindexed). The old https://elf-weecycle.vercel.app/ address redirects there.
+- Elf Day series: https://elf.rolln.ai/
 - Stack: Astro 7 static site, Decap CMS at `/admin/`, GitHub sign-in through the site's own OAuth functions (off on the preview)
 - Content: WeeCycle's own words, photos, numbers, distribution dates and partner list
 

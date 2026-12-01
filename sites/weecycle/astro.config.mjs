@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 // SITE_URL is the public origin used for canonical URLs, the sitemap and share
 // images. Set it in Vercel (or .env) to the domain the site is served from.
-const site = process.env.SITE_URL || 'https://elf-weecycle.vercel.app';
+const site = process.env.SITE_URL || 'https://weecycle.elf.rolln.ai';
 
 export default defineConfig({
   site,

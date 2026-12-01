@@ -4,13 +4,21 @@
 // landings), 410 paths answer 410. Each path is also tried with the opposite
 // trailing slash. Writes docs/redirect-check.md and docs/redirect-check.csv.
 //
-//   node scripts/check-redirects.mjs https://elf-weecycle.vercel.app
+//   node scripts/check-redirects.mjs https://weecycle.elf.rolln.ai
+//   node scripts/check-redirects.mjs https://weecycle.elf.rolln.ai --alias https://elf-weecycle.vercel.app
+//
+// With --alias, every old path (and a few with query strings) is also
+// requested on the old preview host, which must answer exactly one 301 to the
+// same path and query on the main host.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const base = (process.argv[2] || 'https://elf-weecycle.vercel.app').replace(/\/$/, '');
+const args = process.argv.slice(2);
+const aliasAt = args.indexOf('--alias');
+const alias = aliasAt >= 0 ? args.splice(aliasAt, 2)[1].replace(/\/$/, '') : null;
+const base = (args[0] || 'https://weecycle.elf.rolln.ai').replace(/\/$/, '');
 const csv = fs.readFileSync(path.join(root, 'docs/url-map.csv'), 'utf8');
 
 function parseCsv(text) {
@@ -128,6 +136,28 @@ await Promise.all(
 );
 results.sort((a, b) => a.old_path.localeCompare(b.old_path) || a.variant.localeCompare(b.variant));
 
+// Old preview host: one 301 to the same path and query on the main host.
+const aliasResults = [];
+if (alias) {
+  const paths = [...new Set(rows.map((r) => r.old_path)), '/?utm_source=check', '/donate/?utm_source=check&utm_medium=test', '/shop/?a=1', '/get-involved/gear-donations/#donation-forms'];
+  let k = 0;
+  await Promise.all(
+    Array.from({ length: CONCURRENCY }, async () => {
+      while (k < paths.length) {
+        const p = paths[k++];
+        const reqUrl = alias + encodeURI(strip(p)).replace(/%25/g, '%');
+        const r = await get(reqUrl);
+        const want = new URL(strip(p), base).href;
+        const got = r.location ? new URL(r.location, reqUrl).href : '';
+        const ok = r.status === 301 && decodeURI(got) === decodeURI(want);
+        aliasResults.push({ old_path: p, requested: alias + p, variant: 'old preview host', expected: '301', expected_target: want, status: r.status, location: r.location || '', final_status: '', result: ok ? 'ok' : 'FAIL', problem: ok ? '' : `expected one 301 to ${want}` });
+      }
+    }),
+  );
+  aliasResults.sort((a, b) => a.old_path.localeCompare(b.old_path));
+  results.push(...aliasResults);
+}
+
 const by = (k) => rows.filter((r) => r.status === k).length;
 const fails = results.filter((r) => r.result === 'FAIL');
 const r308 = results.filter((r) => r.result === 'ok' && r.status === 308);
@@ -146,12 +176,12 @@ Checked ${now} (America/Denver) against ${base} with \`node scripts/check-redire
 - Old paths inventoried in [url-map.csv](url-map.csv): **${rows.length}**
 - Status breakdown: **${by('kept')} kept**, **${by('301')} 301**, **${by('410')} 410**
 - Unmapped paths: **${unmapped.length}**
-- Requests made: **${results.length}** (each path as published, plus its opposite trailing-slash form where that applies)
+- Requests made: **${results.length}** (each path as published, plus its opposite trailing-slash form where that applies${alias ? ', plus the old preview host requests below' : ''})
 - Passed: **${results.length - fails.length}**
 - Failed: **${fails.length}**
 - Redirects that land on the homepage: **${homepage.length}**${homepage.length ? ` (requests for ${[...new Set(homepage.map((h) => h.old_path))].join(', ')}, which was itself a homepage URL)` : ''}
 - Platform 308s (trailing-slash normalisation instead of a 301): **${r308.length}**
-
+${alias ? `- Old preview host ${alias}: **${aliasResults.length}** requests (every old path, plus query-string samples), **${aliasResults.filter((r) => r.result === 'ok').length}** answered one 301 to the same path and query on ${base}\n` : ''}
 A pass means one of three outcomes:
 
 - A kept path answers 200 directly.

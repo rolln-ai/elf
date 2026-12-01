@@ -8,7 +8,7 @@ This rebuild was made as a gift for WeeCycle on Giving Tuesday, Dec 1, 2026. The
 
 - Demo: https://weecycle.elf.rolln.ai/ (temporary preview, noindexed). The first preview address, https://elf-weecycle.vercel.app/, answers one 301 to the same path there.
 - Elf Day series hub: https://elf.rolln.ai/
-- Code: `sites/weecycle/` on branch `t3/weecycle-custom-site` of https://github.com/rolln-ai/elf. Copy that folder into a repository WeeCycle owns (see "Move it to your own GitHub" below).
+- Code: `sites/weecycle/` on `main` of https://github.com/rolln-ai/elf: https://github.com/rolln-ai/elf/tree/main/sites/weecycle. Copy that folder into a repository WeeCycle owns (see "Move it to your own GitHub" below).
 - CMS: [Decap CMS](https://decapcms.org/) at `/admin/`. It is open source and git-based. Content lives in the repo as Markdown and JSON files.
 - Auth: GitHub sign-in, handled by two small functions in this project (`/api/auth/` and `/api/callback/`). No paid identity service.
 - Hosting: any static host works. The preview runs on Vercel.
@@ -137,7 +137,7 @@ The preview is a Vercel project named `elf-weecycle` on the rolln team, served a
 ### Move it to your own GitHub
 
 ```sh
-git clone --branch t3/weecycle-custom-site https://github.com/rolln-ai/elf.git
+git clone https://github.com/rolln-ai/elf.git
 cp -R elf/sites/weecycle weecycle-site
 cd weecycle-site
 git init && git add . && git commit -m "WeeCycle site"
@@ -206,7 +206,7 @@ The demo is noindexed in two places so it won't take search credit from weecycle
 
 ### The demo note
 
-While the site is a demo, every page carries a short disclosure. The ink strip above the header reads "Volunteer-built preview. Official site: weecycle.org." On screens 600px and wider it adds "About this preview", which links to a note above the footer's copyright line. That note says the code is open source on GitHub (https://github.com/rolln-ai/elf/tree/t3/weecycle-custom-site/sites/weecycle, the branch tree, since the `main` path 404s until a merge). It offers help refining or improving the site at haydn@rolln.ai, and links "See the other Denver nonprofit sites in this series" to https://elf.rolln.ai/.
+While the site is a demo, every page carries a short disclosure. The ink strip above the header reads "Volunteer-built preview. Official site: weecycle.org." On screens 600px and wider it adds "About this preview", which links to a note above the footer's copyright line. That note says the code is open source on GitHub (https://github.com/rolln-ai/elf/tree/main/sites/weecycle). It offers help refining or improving the site at haydn@rolln.ai, and links "See the other Denver nonprofit sites in this series" to https://elf.rolln.ai/.
 
 Both come from one component, `src/components/DemoNote.astro`, with settings in `src/lib/demo-note.json`: `org`, `officialUrl`, `officialLabel`, `repoUrl`, `helpEmail`, `seriesUrl` and `seriesLabel`. Another Elf Day site can copy the two files and change the settings. Base and Footer render the note only while `PUBLIC_INDEXABLE` is off, so it disappears at cutover with the banner.
 

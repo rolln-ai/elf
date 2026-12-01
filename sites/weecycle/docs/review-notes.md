@@ -7,7 +7,7 @@ Status as of Monday, Nov 30, 2026, evening (America/Denver). The build thread ha
 ## Where things are
 
 - Preview: https://elf-weecycle.vercel.app/ (Vercel project `elf-weecycle`, rolln team, production alias only, no custom domain)
-- Code: `sites/weecycle/` on branch `t3/weecycle-custom-site` of https://github.com/rolln-ai/elf
+- Code: `sites/weecycle/` on `main` of https://github.com/rolln-ai/elf: https://github.com/rolln-ai/elf/tree/main/sites/weecycle
 - Live site to compare against: https://weecycle.org/
 - Write findings to `sites/weecycle/docs/design-review.md` and `sites/weecycle/docs/security-review.md`, using the templates in `templates/docs/`.
 

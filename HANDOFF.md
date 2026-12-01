@@ -11,7 +11,7 @@ The hub is the advent wall for Elf Day, one parcel per day of December 2026. Eac
 | Live hub | https://elf.rolln.ai (attached, verified, HTTPS; may be indexed) |
 | Vercel host | https://elf-day-hub.vercel.app still serves the hub with 200 and `X-Robots-Tag: noindex, nofollow`. A redirect to elf.rolln.ai is not approved. |
 | Demos | `https://<slug>.elf.rolln.ai/`, for example https://weecycle.elf.rolln.ai/ |
-| Source | https://github.com/rolln-ai/elf/tree/t3/elf-day-advent-hub, to be merged into `main` by pull request |
+| Source | https://github.com/rolln-ai/elf (`main`). WeeCycle's site is at https://github.com/rolln-ai/elf/tree/main/sites/weecycle |
 | Hosting | Vercel project `elf-day-hub`, team `rolln`. CLI deploys only; Git integration not connected. |
 | Data and CMS | One JSON file per day in `src/content/days/`, checked by a schema at build time. No CMS. |
 | Auth | None. The site is fully static, with no forms, accounts, API routes, cookies, or admin pages. |

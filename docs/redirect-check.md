@@ -2,7 +2,7 @@
 
 The hub is a new site with no old-site URLs, so it has no `docs/url-map.csv` (see "No lost paths" in `BUILD_STANDARD.md`). This check proves the hub's own links, share-card URLs, sitemap URLs, and day routes all resolve directly.
 
-- Preview tested: https://elf-day-hub.vercel.app (production alias of Vercel project `elf-day-hub`, deployment `dpl_EhCy773G1DUvr3GVeFcwWSoDGxui`)
+- Preview tested: https://elf-day-hub.vercel.app (production alias of Vercel project `elf-day-hub`, deployment `dpl_EhCy773G1DUvr3GVeFcwWSoDGxui`; re-run with the same result on `dpl_GfsJWM4Sk1dH5XFb3AWFXQtziUtC`, commit `e288229`)
 - Run at: 2026-11-30, about 6:20 pm America/Denver
 - Command: `pnpm check:links https://elf-day-hub.vercel.app` (`scripts/check-links.mjs`)
 - Result: **20 URLs, all 200, no redirects, no 404s.**

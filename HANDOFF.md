@@ -120,7 +120,7 @@ Still optional, for Haydn: connect Vercel's Git integration with production bran
 - Design review and AI-slop audit, with resolutions and the brand rationale: [docs/design-review.md](docs/design-review.md)
 - Security review, with resolutions: [docs/security-review.md](docs/security-review.md)
 - Hub link check: [docs/redirect-check.md](docs/redirect-check.md)
-- Tokens: [usage.json](usage.json) covers the build thread (`mcp:launch:04a3e55c…`), the design review (`mcp:launch:d06895fc…`), and the security review (`mcp:launch:55931189…`), from their Claude Code session logs, priced at public list rates. It is a snapshot taken at handoff; regenerate it with `elf-usage.py` (see `token-tracking.md`) if more work happens in these threads.
+- Tokens: [usage.json](usage.json) covers the build thread (`mcp:launch:04a3e55c…`), the design review (`mcp:launch:d06895fc…`), and the security review (`mcp:launch:55931189…`), from their Claude Code session logs, priced at public list rates. Snapshot at 6:26 pm Nov 30: 131,694,430 tokens on Claude Opus 5.5 across 4 sessions, $54.41 at list price. Most of that (129.2M) is cache reads. Regenerate it with `elf-usage.py` (see `token-tracking.md`) if more work happens in these threads.
 
 ## Deploy log
 
@@ -128,3 +128,4 @@ Still optional, for Haydn: connect Vercel's Git integration with production bran
 | --- | --- | --- | --- |
 | 2026-11-30 | `3243112` | first preview | https://elf-day-hub.vercel.app |
 | 2026-11-30 | `de72508` | `dpl_EhCy773G1DUvr3GVeFcwWSoDGxui` | https://elf-day-hub.vercel.app |
+| 2026-11-30 | `e288229` (pushed) | `dpl_GfsJWM4Sk1dH5XFb3AWFXQtziUtC` | https://elf-day-hub.vercel.app |

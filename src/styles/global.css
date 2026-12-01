@@ -76,8 +76,8 @@
   --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
   --step-2: clamp(1.5rem, 1.3rem + 0.9vw, 2.05rem);
   --step-3: clamp(1.9rem, 1.5rem + 1.8vw, 3rem);
-  --step-4: clamp(2.6rem, 1.8rem + 3.6vw, 5rem);
-  --step-5: clamp(3.6rem, 2rem + 8vw, 9.5rem);
+  --step-4: clamp(2.1rem, 1.6rem + 2.2vw, 3.5rem);
+  --step-5: clamp(3.25rem, 2.2rem + 5vw, 7rem);
 
   --gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
   --measure: 62ch;
@@ -106,10 +106,10 @@ body {
   line-height: 1.6;
   color: var(--paper);
   background-color: var(--wall-1);
-  /* Vertical walnut boards: seams every 148px, alternate boards a shade lighter. */
-  background-image:
-    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.32) 0 2px, transparent 2px 148px),
-    repeating-linear-gradient(90deg, transparent 0 148px, rgb(255 225 190 / 0.025) 148px 296px);
+  /* One warm surface with a faint paper grain (an SVG noise tile, 4% ink).
+     The shelves, parcels and window carry the workshop; the page doesn't
+     need wall planks behind them. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .92 0 0 0 0 .82 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   overflow-x: clip;
   text-rendering: optimizeLegibility;
 }
@@ -202,7 +202,7 @@ a:hover {
   gap: 0.55em;
   min-height: 48px;
   padding: 0.7em 1.25em;
-  border-radius: 999px;
+  border-radius: 8px;
   background: var(--btn-bg);
   color: var(--btn-fg);
   font-weight: 700;
@@ -210,21 +210,17 @@ a:hover {
   line-height: 1.1;
   text-decoration: none;
   box-shadow:
-    0 1px 0 rgb(255 255 255 / 0.35) inset,
-    0 6px 0 -1px color-mix(in oklab, var(--btn-bg), black 38%),
-    0 10px 24px -8px rgb(0 0 0 / 0.6);
+    0 1px 0 rgb(255 255 255 / 0.3) inset,
+    0 1px 2px rgb(0 0 0 / 0.35);
   transition:
-    transform 180ms var(--ease-out),
-    box-shadow 180ms var(--ease-out);
+    background-color 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
 }
 .btn:hover {
-  transform: translateY(-2px);
+  background-color: color-mix(in oklab, var(--btn-bg), white 12%);
 }
 .btn:active {
-  transform: translateY(3px);
-  box-shadow:
-    0 1px 0 rgb(255 255 255 / 0.35) inset,
-    0 2px 0 -1px color-mix(in oklab, var(--btn-bg), black 38%);
+  transform: translateY(1px);
 }
 .btn--ghost {
   --btn-bg: var(--paper);

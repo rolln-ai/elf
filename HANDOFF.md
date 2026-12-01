@@ -40,7 +40,7 @@ pnpm preview         # serve dist/
 Full guide: [docs/adding-a-day.md](docs/adding-a-day.md). Short version:
 
 1. **Day one, first thing:** `pnpm capture <slug> before <live-url>`, then commit the captures. The live site can change at any time.
-2. Create or edit `src/content/days/NN-slug.json`. Copy `01-weecycle.json` to start.
+2. Create or edit `src/content/days/NN-slug.json`. Copy `01-weecycle.json` to start. Add a `people` photo from the organization's own images; the hub leads with it (`docs/science-led-design.md`, rule 1).
 3. Set `status`: `building` while the rebuild is in progress (the parcel glows and rattles, and the day page shows the "before"), then `published` after both of that site's red teams are closed (lid off, demo, repo, slider, receipt).
 4. When the rebuild's preview is final (both reviews closed): `pnpm capture <slug> after <preview-url>`, then run `pnpm days:sync <slug>`. It copies counts and pricing from the build's `usage.json` into the day file. `usageSource` must be `sites/<slug>/usage.json` or a `https://raw.githubusercontent.com/rolln-ai/…/usage.json` URL.
 5. Run `pnpm build`, then deploy (below), then run `pnpm check:links https://elf-day-hub.vercel.app`.
@@ -146,3 +146,4 @@ Still optional, for Haydn: connect Vercel's Git integration with production bran
 | 2026-12-01 | `8b44323` (pushed): WeeCycle after set recaptured after the journey and hero fixes | `dpl_6usEo1sNzdt1HVpoBQWPR38jRhGs` | https://elf-day-hub.vercel.app |
 | 2026-12-01 | `08f2027` (pushed): before/after slider drag fix | `dpl_nd6jiRPEDESHUErADpwi98P4EFXh` | https://elf.rolln.ai (also elf-day-hub.vercel.app) |
 | 2026-12-01 | `a678058` (pushed): homepage refinement pass (single warm surface, quieter type and chrome) | `dpl_EDCdV1iAPS9VcbARBTvevZc5kuUk` | https://elf.rolln.ai |
+| 2026-12-01 | `e6aa6c2` (pushed): lead with people (science-led brief) | `dpl_6Gm6jfSwe22hCLUvwgg1QTxS3qHU` | https://elf.rolln.ai |

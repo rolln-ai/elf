@@ -24,6 +24,11 @@ Days with no file are `upcoming` automatically.
   "org": { "name": "WeeCycle", "url": "https://weecycle.org/" },
   "about": "Connecting wee ones to baby essentials.",   // quoted from their site
   "aboutSource": "https://weecycle.org/",
+  "people": {                        // lead with people (docs/science-led-design.md, rule 1)
+    "src": "./weecycle/people/lead.webp",              // the org's own photo, in src/content/days/<slug>/people/
+    "alt": "A smiling baby held by a parent at a WeeCycle event",   // reuse the org's own alt text
+    "credit": "Photo: WeeCycle"
+  },
   "demoUrl": "https://…",            // the noindexed demo
   "repoUrl": "https://github.com/rolln-ai/…",
   "stack": ["Astro", "Decap CMS"],

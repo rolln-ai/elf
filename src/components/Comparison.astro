@@ -55,9 +55,9 @@ const uid = `cmp-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
           {a ? (
             <figure class="ba" data-ba>
               <div class="ba-stage" data-device={d.key}>
-                <Picture class="ba-img" pictureAttributes={{ class: 'ba-pic' }} src={b.img} alt={firstAlt('before', d.key, b)} formats={['avif', 'webp']} widths={d.widths} sizes={d.sizes} loading="lazy" decoding="async" />
+                <Picture class="ba-img" pictureAttributes={{ class: 'ba-pic' }} src={b.img} alt={firstAlt('before', d.key, b)} formats={['avif', 'webp']} fallbackFormat="webp" widths={d.widths} sizes={d.sizes} loading="lazy" decoding="async" />
                 <div class="ba-after-clip">
-                  <Picture class="ba-img" pictureAttributes={{ class: 'ba-pic' }} src={a.img} alt={firstAlt('after', d.key, a)} formats={['avif', 'webp']} widths={d.widths} sizes={d.sizes} loading="lazy" decoding="async" />
+                  <Picture class="ba-img" pictureAttributes={{ class: 'ba-pic' }} src={a.img} alt={firstAlt('after', d.key, a)} formats={['avif', 'webp']} fallbackFormat="webp" widths={d.widths} sizes={d.sizes} loading="lazy" decoding="async" />
                 </div>
                 <span class="ba-label ba-label--before" aria-hidden="true">Before</span>
                 <span class="ba-label ba-label--after" aria-hidden="true">After</span>
@@ -84,7 +84,7 @@ const uid = `cmp-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
                   pictureAttributes={{ class: 'ba-pic' }}
                   src={b.img}
                   alt={firstAlt('before', d.key, b)}
-                  formats={['avif', 'webp']}
+                  formats={['avif', 'webp']} fallbackFormat="webp"
                   widths={d.widths}
                   sizes={d.sizes}
                   loading={d.key === 'desktop' ? 'eager' : 'lazy'}

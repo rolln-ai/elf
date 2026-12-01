@@ -3,11 +3,13 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { site, phoneHref } from '../lib/data';
 import SiteForm from '../components/SiteForm.astro';
+import { Image } from 'astro:assets';
+import { getTeamPhoto } from '../lib/images';
 
 const contacts = [
   { title: 'Volunteering', body: 'Questions about volunteering with WeeCycle', email: site.email },
-  { title: 'Corporate volunteering and gifts', body: 'Lindsey Zaback, Development Director', email: 'lindsey@weecycle.org' },
-  { title: 'School/Group volunteering', body: 'Jennifer Perry, Volunteer Coordinator', email: 'jennifer@weecycle.org' },
+  { title: 'Corporate volunteering and gifts', body: 'Lindsey Zaback, Development Director', email: 'lindsey@weecycle.org', photo: 'lindsey-zaback' },
+  { title: 'School/Group volunteering', body: 'Jennifer Perry, Volunteer Coordinator', email: 'jennifer@weecycle.org', photo: 'jennifer-perry' },
   { title: 'Becoming a partner organization', body: 'WeeCycle currently has a waitlist for new organizations.', email: site.email },
 ];
 ---
@@ -35,6 +37,28 @@ const contacts = [
     </dl>
   </PageHero>
 
+  <section class="section" aria-labelledby="who-title">
+    <div class="wrap grid">
+      <h2 id="who-title" class="t-h2 head sticky-title">Who to contact</h2>
+      <ul class="rows body">
+        {
+          contacts.map((c) => (
+            <li class:list={['who', { 'has-face': c.photo }]}>
+              {c.photo && getTeamPhoto(c.photo) && <Image src={getTeamPhoto(c.photo)!} alt="" width={160} height={160} class="face" loading="lazy" />}
+              <div>
+                <h3>{c.title}</h3>
+                <p>{c.body}</p>
+                <a href={`mailto:${c.email}`}>{c.email}</a>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="social-line body">
+        Follow WeeCycle on <a href={site.social.instagram} rel="noopener">Instagram</a>, <a href={site.social.facebook} rel="noopener">Facebook</a> and <a href={site.social.linkedin} rel="noopener">LinkedIn</a>. Distribution cancellations are posted there first.
+      </p>
+    </div>
+  </section>
   <!-- The contact form from weecycle.org/contact/ (Gravity Form #4), same
        fields. Posts to /api/forms/contact, which emails info@weecycle.org. -->
   <section class="section" id="contact-form" aria-labelledby="form-title">
@@ -43,26 +67,6 @@ const contacts = [
       <div class="body">
         <SiteForm form="contact" hideTitle />
       </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="who-title">
-    <div class="wrap grid">
-      <h2 id="who-title" class="t-h2 head sticky-title">Who to contact</h2>
-      <ul class="rows body">
-        {
-          contacts.map((c) => (
-            <li class="who">
-              <h3>{c.title}</h3>
-              <p>{c.body}</p>
-              <a href={`mailto:${c.email}`}>{c.email}</a>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="social-line body">
-        Follow WeeCycle on <a href={site.social.instagram} rel="noopener">Instagram</a>, <a href={site.social.facebook} rel="noopener">Facebook</a> and <a href={site.social.linkedin} rel="noopener">LinkedIn</a>. Distribution cancellations are posted there first.
-      </p>
     </div>
   </section>
 </Base>
@@ -117,6 +121,29 @@ const contacts = [
     }
     .head {
       margin-bottom: 24px;
+    }
+  }
+  /* The named staff lead with their own photos (science-led rule 1). */
+  .who.has-face {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .face {
+    width: 88px;
+    height: 88px;
+    object-fit: cover;
+    border-radius: var(--radius-photo);
+  }
+  @media (max-width: 560px) {
+    .who.has-face {
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 16px;
+    }
+    .face {
+      width: 64px;
+      height: 64px;
     }
   }
   .who h3 {

@@ -251,3 +251,30 @@ function repeatRows() {
   });
 }
 repeatRows();
+
+// ---------- forms: say the person's first name once on the thank-you page ----------
+// docs/science-led-design.md rule 7. The name stays in this tab's
+// sessionStorage (never the URL) and is cleared once shown. Forms with
+// sensitive fields (the tax credit form) don't set it.
+const NAME_KEY = 'weecycle-form-name';
+document.querySelectorAll<HTMLFormElement>('form[data-remember-name]').forEach((f) => {
+  f.addEventListener('submit', () => {
+    const v = (f.elements.namedItem('first_name') as HTMLInputElement | null)?.value.trim().slice(0, 40);
+    try {
+      if (v) sessionStorage.setItem(NAME_KEY, v);
+      else sessionStorage.removeItem(NAME_KEY);
+    } catch {
+      /* storage unavailable: the page just says "Thank you" */
+    }
+  });
+});
+const thanksName = document.querySelector<HTMLElement>('[data-thanks-name]');
+if (thanksName) {
+  try {
+    const v = sessionStorage.getItem(NAME_KEY);
+    sessionStorage.removeItem(NAME_KEY);
+    if (v) thanksName.textContent = `, ${v}`;
+  } catch {
+    /* ignore */
+  }
+}

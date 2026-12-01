@@ -175,6 +175,17 @@ The pick-up donation link is the one orange button added, because it is a donati
 - **Repeat rows.** "+" adds rows up to 20 with unique ids.
 - **Endpoint.** With the provider stubbed, the endpoint sends the right emails, blocks link-bearing copies and never copies SSN digits. A separate review found one high issue (spam relay through the donor copy), now fixed ([security-review.md](security-review.md), addendum).
 
+## Addendum: science-led pass (Dec 1, late)
+
+Haydn: lead with science-backed, tested ideas; WeeCycle leading with people is exactly right. The brief is `docs/science-led-design.md` at the Elf Day repo root. The rule-by-rule mapping is in [science-led-pass.md](science-led-pass.md). Changes:
+
+- **Contact.** "Who to contact" comes before the form, and Lindsey Zaback and Jennifer Perry have their team photos: 88px, 64px on phones, 12px corners.
+- **Donate.** Cassandra's words from WeeCycle's Colorado Gives Day page sit under the poverty statistics on an ink hairline. She is a CMS story entry.
+- **Form results.** The friction pages open "Thank you for your patience". The sent page says "Thank you, <first name>" once, from session storage, and never on the tax-credit form.
+- **Corners.** `--radius` 6px to 8px for buttons and inputs, matching the hub. A new `--radius-photo` (12px) rounds the contained photos: the journey stage, Lauren, team portraits and contact faces. Bleeds stay square.
+
+Checks on deploy `dpl_4tXEgwkJzAG8KLCowPAtvNNFYas8`: mobile Lighthouse 13.6.0 on `/`, `/donate/`, `/get-help/`, `/get-help/partners/` and `/about-us/`, normal and reduced motion, plus `/contact/`: performance, accessibility and best practices 100 everywhere, CLS 0, TBT 0ms (SEO 69 only from the intended noindex). Axe at 1440 and 390 on the changed pages: only the existing banner `region` note; no overflow. "Thank you, Ana" shows once and is gone on reload. `vercel.json`, `url-map.csv` and the sitemap config are unchanged; noindex and the `/shop/` 301 are as before.
+
 ## Files
 
 - New: `public/fonts/bricolage-figures.woff2`, `src/components/NextDistribution.astro`, `src/components/PhotoBand.astro`.

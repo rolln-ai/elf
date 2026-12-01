@@ -125,7 +125,11 @@
   --s7: 48px;
   --s8: 64px;
   --s9: 96px;
-  --radius: 6px;
+  /* Rounded buttons and photo frames (docs/science-led-design.md rule 9:
+     curvy CTAs and images drew more clicks). Photos that bleed to the
+     screen edge stay square. */
+  --radius: 8px;
+  --radius-photo: 12px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-press: cubic-bezier(0.3, 0, 0.2, 1);
   --t-press: 90ms;
@@ -453,7 +457,7 @@ time {
 }
 
 /* ---------- actions ---------- */
-/* Flat fill, 6px radius, 48px tall, Atkinson Next 600, the logo's arrowhead. */
+/* Flat fill, 8px radius, 48px tall, Atkinson Next 600, the logo's arrowhead. */
 .btn {
   --btn-bg: var(--ink);
   --btn-fg: var(--paper);
@@ -591,13 +595,14 @@ p a:hover {
 }
 
 /* Photo with a museum-label caption. Cropped to its column (never to a
-   face); never masked, framed or tilted. */
+   face); never framed or tilted. Rounded corners (science-led rule 9). */
 .plate {
   margin: 0;
 }
 .plate img {
   width: 100%;
   height: auto;
+  border-radius: var(--radius-photo);
   background: rgba(43, 30, 54, 0.06);
 }
 .plate figcaption {

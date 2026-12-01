@@ -16,7 +16,7 @@ const fid = (n: string, i?: number) => `${def.id}-${n}${i !== undefined ? '-' + 
 const hasRequired = def.groups.some((g) => g.fields.some((f) => f.required));
 ---
 
-<form class="site-form" method="post" action={`/api/forms/${def.id}/`} id={`form-${def.id}`} data-site-form>
+<form class="site-form" method="post" action={`/api/forms/${def.id}/`} id={`form-${def.id}`} data-site-form data-remember-name={def.sensitive?.length ? undefined : ''}>
   {!hideTitle && <h3 class="sf-title t-h3">{def.title}</h3>}
   {hasRequired && <p class="sf-note">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>}
   {

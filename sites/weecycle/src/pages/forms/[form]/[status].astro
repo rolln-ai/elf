@@ -20,7 +20,10 @@ const backHref = `${def.page}#${def.anchor}`;
     {
       status === 'sent' && (
         <>
-          <h1 class="t-h1 page-title">Thank you</h1>
+          {/* site.ts adds the first name once, from this tab's session (science-led rule 7). */}
+          <h1 class="t-h1 page-title">
+            Thank you<span data-thanks-name></span>
+          </h1>
           <p class="t-lede">We received your form.</p>
         </>
       )
@@ -28,9 +31,10 @@ const backHref = `${def.page}#${def.anchor}`;
     {
       status === 'unavailable' && (
         <>
-          <h1 class="t-h1 page-title">This form isn’t connected yet</h1>
+          {/* "Thank you", not "sorry", after friction (science-led rule 12). */}
+          <h1 class="t-h1 page-title">Thank you for your patience</h1>
           <p class="t-lede">
-            Please email <a href={`mailto:${site.email}`}>{site.email}</a> or call <a href={phoneHref(site.phone)}>{site.phone}</a>.
+            This form isn’t connected yet. Please email <a href={`mailto:${site.email}`}>{site.email}</a> or call <a href={phoneHref(site.phone)}>{site.phone}</a>.
           </p>
         </>
       )
@@ -38,8 +42,8 @@ const backHref = `${def.page}#${def.anchor}`;
     {
       status === 'invalid' && (
         <>
-          <h1 class="t-h1 page-title">Some fields need another look</h1>
-          <p class="t-lede">Please go back, fill in the required fields and submit again.</p>
+          <h1 class="t-h1 page-title">Thank you for your patience</h1>
+          <p class="t-lede">Some fields need another look. Please go back, fill in the required fields and submit again.</p>
         </>
       )
     }

@@ -5,6 +5,12 @@ import VillageTiers from '../components/VillageTiers.astro';
 import Arrow from '../components/Arrow.astro';
 import { site, village, campaign } from '../lib/data';
 import PhotoBand from '../components/PhotoBand.astro';
+import { getEntry } from 'astro:content';
+
+// A named caregiver in her own words, from WeeCycle's Colorado Gives Day page
+// (docs/science-led-design.md rules 1 and 6: identifiable people, specific
+// and slightly imperfect proof).
+const cassandra = await getEntry('stories', 'cassandra');
 
 const sounds = [
   'The gentle snores and sighs of a baby sleeping in their crib.',
@@ -83,6 +89,18 @@ const ways = [
       <div class="body">
         <p>With the generosity of supporters like you, WeeCycle has seen tremendous growth over the past several years. With over 160 partner organizations statewide, we’re reaching more families than ever before. But we know there are still thousands of children who need our help, and with your kindness, we can grow to meet that need.</p>
         <p>More than 45,000 children under the age of 5 live below the federal poverty level in Colorado, which is $31,200 for a family of four. These families struggle to provide essential items like diapers, car seats, safe sleep solutions, formula and more for their children: items that are necessary for young children to grow and thrive.</p>
+        {
+          cassandra && (
+            <figure class="voice">
+              <blockquote>
+                <p>“{cassandra.data.quote}”</p>
+              </blockquote>
+              <figcaption class="t-label">
+                {cassandra.data.name}, {cassandra.data.role}
+              </figcaption>
+            </figure>
+          )
+        }
       </div>
     </div>
   </section>
@@ -124,6 +142,27 @@ const ways = [
 </Base>
 
 <style>
+  /* Cassandra's words: one step above body on a hairline, in ink. */
+  .voice {
+    margin: 40px 0 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--ink);
+    max-width: 40rem;
+  }
+  .voice blockquote {
+    margin: 0 0 14px;
+  }
+  .voice p {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: calc(var(--lede) * 1.1);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+  .voice figcaption {
+    color: var(--plum);
+  }
   /* The title in 1-4, the sounds in 6-12 on hairlines. */
   .sounds {
     grid-column: 6 / -1;

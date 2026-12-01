@@ -1,16 +1,17 @@
 # Handoff: WeeCycle website
 
-This rebuild was made as a gift for WeeCycle on Giving Tuesday, Dec 1, 2026. Every word, photo and number on it comes from weecycle.org. The demo is noindexed so it never competes with your current site in search.
+This rebuild was made as a gift for WeeCycle on Giving Tuesday, Dec 1, 2026. The copy, photos and numbers come from weecycle.org, WeeCycle's own Qgiv donation forms, and its 2026 year-end campaign. The exceptions are short interface labels written for this site: "What you need to know", "Who to contact", "Impact by year and annual reports", "More ways to get involved", the filter labels in the partner directory, the preview banner, and the 404 page. The demo is noindexed so it never competes with your current site in search.
 
-> Status: preview, waiting on the design and security red-team reviews. Sections marked "after review" get updated when those findings are fixed.
+> Status: the design and security red-team reviews are done and their findings are fixed or explicitly deferred. See [docs/design-review.md](docs/design-review.md) and [docs/security-review.md](docs/security-review.md).
 
 ## What you received
 
 - Demo: https://elf-weecycle.vercel.app/ (temporary preview, noindexed)
-- Code: `sites/weecycle/` in https://github.com/rolln-ai/elf. Copy that folder into a repository WeeCycle owns (see "Move it to your own GitHub" below).
+- Code: `sites/weecycle/` on branch `t3/weecycle-custom-site` of https://github.com/rolln-ai/elf. Copy that folder into a repository WeeCycle owns (see "Move it to your own GitHub" below).
 - CMS: [Decap CMS](https://decapcms.org/) at `/admin/`. It is open source and git-based. Content lives in the repo as Markdown and JSON files.
 - Auth: GitHub sign-in, handled by two small functions in this project (`/api/auth/` and `/api/callback/`). No paid identity service.
-- Hosting: any static host works. The preview runs on Vercel's free tier.
+- Hosting: any static host works. The preview runs on Vercel.
+- Old URLs: all 708 published weecycle.org paths are mapped and checked (see "Old URLs and redirects").
 
 ### Why this stack
 
@@ -18,9 +19,24 @@ WeeCycle needs to update a holiday campaign, impact numbers, distribution dates,
 
 Payload CMS was the alternative. It needs a database and a running server, which brings patching, backups and hosting costs. That only pays off with member accounts or operational data, and this site has neither.
 
-Donations, volunteer sign-ups, the newsletter and event reservations stay on the systems you already use (Bloomerang and the food bank reservation links). The site links to them and does not replace them.
+Money never touches this site. Every Donate, Give and Join Our Village button opens one of WeeCycle's existing Qgiv (Bloomerang) forms:
 
-The design choices (Catamaran from your current site, the logo's plum and orange, the logo heart as a photo frame, stitched seams and gear tags) are explained in [docs/brief.md](docs/brief.md#design-rationale).
+| Button | Form |
+| --- | --- |
+| Donate Today, Be A Difference Maker (`/donate/`) | https://secure.qgiv.com/for/weecycle/ |
+| Join Our Village and the $12 / $25 / $50 / $100 tags | https://secure.qgiv.com/for/ourvillage/ |
+| Donate today (holiday campaign band) | https://secure.qgiv.com/for/v5thab/ (End of Year Giving) |
+
+Volunteer sign-ups stay on Bloomerang Volunteer, and event reservations stay on the food banks' reservation pages.
+
+## Brand rationale
+
+The full rationale is in [docs/brief.md](docs/brief.md#design-rationale). In short, every visual choice traces back to something WeeCycle already has:
+
+- **Type.** Headings use Catamaran, the typeface weecycle.org already uses, set heavy like the wordmark. Body text uses Atkinson Hyperlegible Next, which is built for legibility on phones and keeps similar characters (I, l, 1, O, 0) distinct in addresses and phone numbers.
+- **Color.** Plum `#73627E` and orange `#EE7A10` come from the logo, peach `#F8AE6E` is the baby's face in the logo, and teal `#41BCC8` is the 2026 holiday campaign heart. The site uses flat fills on warm cream, with no gradients.
+- **Layout.** The two paths come first, using WeeCycle's own labels. Photos sit inside the logo's heart. Panels and lists use a stitched seam, like a baby blanket, instead of floating cards. Gift amounts and most-needed items hang on paper gear tags like the ones tied to donated strollers.
+- **Motion.** Gear tags ride the logo's heart line toward the arrowhead, the process seam stitches itself in as you scroll, and tags swing on hover. All of it stops for visitors who turn on reduced motion.
 
 ## Run it locally
 
@@ -38,19 +54,19 @@ To edit content locally without signing in to GitHub, run the CMS's local server
 pnpm cms                   # starts decap-server on port 8081
 ```
 
-Click "Login". Saving writes straight to the files on your computer. Commit and push them when you're done.
+Click "Login". Saving writes straight to the files on your computer. Commit and push them when you're done. Local editing only works on your own computer; production builds leave it switched off.
 
 Other commands:
 
-- `pnpm build` regenerates the share images, then builds the site into `dist/`.
-- `pnpm og` regenerates only the share images in `public/og/`.
+- `pnpm build` builds the site into `dist/`.
+- `pnpm og` regenerates the share images in `public/og/` from `src/lib/og-cards.json`. Run it when a page title changes, check the images, and commit them. It is not part of the build.
 - `pnpm redirects` rebuilds the redirect rules in `vercel.json` from `docs/url-map.csv`.
 - `pnpm check:redirects https://your-site` requests every old weecycle.org URL against a deployed site and writes `docs/redirect-check.md`.
 - `pnpm check` type-checks the project.
 
 ## Edit content
 
-Open `/admin/` on the live site and sign in with GitHub. Your GitHub account must have write access to the repository.
+Open `/admin/` on the live site and sign in with GitHub. Your GitHub account must have write access to the content repository.
 
 | In the CMS | What it changes | File |
 | --- | --- | --- |
@@ -60,7 +76,7 @@ Open `/admin/` on the live site and sign in with GitHub. Your GitHub account mus
 | Site settings → Get Help page and FAQ | Get Help intro, "What you need to know", FAQ | `src/content/settings/help.json` |
 | Site settings → Our Village | Monthly giving amounts and text | `src/content/settings/village.json` |
 | Site settings → Team and board | Staff and board lists | `src/content/settings/team.json` |
-| Site settings → Contact details and links | Address, phone, email, donate/volunteer/registry links, social links | `src/content/settings/site.json` |
+| Site settings → Contact details and links | Address, phone, email, donation forms, volunteer and registry links, social links | `src/content/settings/site.json` |
 | Distribution events | One entry per Mobile Baby Essentials distribution | `src/content/distributions/*.md` |
 | Partner organizations | The searchable partner directory (77 partners at handoff) | `src/content/partners/*.json` |
 | Stories and quotes | Quotes from families and volunteers. "Feature on the home page" picks the home page story. | `src/content/stories/*.md` |
@@ -69,7 +85,7 @@ How publishing works:
 
 1. Edit and click "Save". That saves a draft and opens a pull request in GitHub.
 2. In the CMS "Workflow" tab, move the draft to "Ready", then "Publish".
-3. Publishing merges the pull request. Your host rebuilds the site in about a minute.
+3. Publishing merges the pull request. Your host rebuilds the site in about a minute (once the host is connected to your repository; see "Deploy").
 
 Some notes from setting it up:
 
@@ -77,32 +93,37 @@ Some notes from setting it up:
 - To cancel an event, open it and switch on "Canceled". It stays listed with a "Canceled" label.
 - New photos uploaded in the CMS land in `src/assets/photos/`. The build converts them to modern formats and sizes, so upload the largest original you have.
 - Staff photos live in `src/assets/team/` as square JPGs named after the person (for example `morgan-seibel.jpg`). Put that name, without `.jpg`, in the staff entry's photo field.
-- A bad edit (a missing required field, text where a number belongs) fails the build instead of breaking the live site. The last good version stays up. Vercel's deployment log shows the error.
+- A bad edit fails the build instead of breaking the live site, and the last good version stays up. That covers a missing required field, text where a number belongs, a link that isn't `https://`, or a donation link that doesn't go to `secure.qgiv.com`, `*.bloomerang.co` or `weecycle.org`. The host's deployment log shows the error.
 
 ## Deploy
 
-The preview is a Vercel project named `elf-weecycle` on the rolln team. To run it under WeeCycle's own account:
+### The preview
+
+The preview is a Vercel project named `elf-weecycle` on the rolln team. It is **not connected to git**. It is deployed by hand from this folder with `vercel build --prod` then `vercel deploy --prebuilt --prod`, so nothing pushed to the shared `rolln-ai/elf` repository (the Elf Day hub or another nonprofit's site) can rebuild or overwrite it.
+
+### Your own deployment
 
 1. Move the code into a GitHub repository WeeCycle owns (next section).
-2. In Vercel, choose "Add New → Project", import that repository, and keep the detected Astro settings. Set the root directory to the folder that holds `package.json`.
+2. In Vercel, choose "Add New → Project", import that repository, and keep the detected Astro settings. If the site is at the root of your repository, leave the root directory as it is. If it is in a subfolder, set Root Directory to that folder.
 3. Add these environment variables (Project → Settings → Environment Variables):
 
 | Variable | Value | Notes |
 | --- | --- | --- |
 | `SITE_URL` | `https://weecycle.org` (or the domain you use) | Canonical links, sitemap and share images |
 | `NOINDEX` | `true` while testing, `false` at cutover | See "Domain and search" |
-| `CMS_REPO` | `your-org/your-repo` | The repository the CMS commits to |
+| `CMS_REPO` | `your-org/weecycle-site` | The WeeCycle-owned repository the CMS commits to |
 | `CMS_BRANCH` | `main` | |
 | `CMS_PATH_PREFIX` | empty | Only set this if the site sits in a subfolder of the repo |
 | `GITHUB_CLIENT_ID` | from your GitHub OAuth app | Secret. Never commit it. |
 | `GITHUB_CLIENT_SECRET` | from your GitHub OAuth app | Secret. Never commit it. |
+| `GITHUB_OAUTH_SCOPE` | leave unset (`public_repo`) | Set to `repo` only if the content repository is private |
 
-`.env.example` lists the same variables. Netlify and Cloudflare Pages also work, but the security headers live in `vercel.json`. On another host you'd copy them into that host's headers file.
+`.env.example` lists the same variables. Netlify and Cloudflare Pages also work, but the security headers and redirects live in `vercel.json`, so on another host you would port them to that host's config.
 
 ### Move it to your own GitHub
 
 ```sh
-git clone https://github.com/rolln-ai/elf.git
+git clone --branch t3/weecycle-custom-site https://github.com/rolln-ai/elf.git
 cp -R elf/sites/weecycle weecycle-site
 cd weecycle-site
 git init && git add . && git commit -m "WeeCycle site"
@@ -110,40 +131,45 @@ git remote add origin git@github.com:YOUR-ORG/weecycle-site.git
 git push -u origin main
 ```
 
+In the new repository, go to Settings → Branches and protect `main` against force-pushes and deletion. If you want every edit reviewed by a second person, also require a pull request review. Editors without permission to bypass it will then need someone to approve before "Publish" goes through.
+
 ## Own the CMS and auth
 
-Who can edit is decided by GitHub. Anyone with write access to the repository can sign in to `/admin/` and publish. To add an editor, invite their GitHub account under the repository's Settings → Collaborators (or a team in your GitHub organization). Remove them there to take access away.
+Who can edit is decided by GitHub. Anyone with write access to the content repository can sign in to `/admin/` and publish. To add an editor, invite their GitHub account under the repository's Settings → Collaborators, or add them to a team in your GitHub organization. Remove them there to take access away.
 
-Set up sign-in once:
+**The preview's CMS sign-in is switched off on purpose.** `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` are not set on the preview, so `/api/auth/` answers "CMS sign-in is not configured" and nobody can sign in. The preview's CMS config also points at `weecycle/weecycle-site`, a placeholder for the repository WeeCycle will own, not at the shared `rolln-ai/elf` repository. Please don't invite WeeCycle staff to `rolln-ai/elf`: write access there would also cover the Elf Day hub and every other nonprofit's site.
+
+Set up sign-in once, after the code is in your own repository:
 
 1. In GitHub, go to your organization's Settings → Developer settings → OAuth Apps → New OAuth App.
 2. Homepage URL: your site, for example `https://weecycle.org`.
 3. Authorization callback URL: `https://weecycle.org/api/callback/` (note the trailing slash).
 4. Copy the Client ID and generate a client secret. Put both in your host's environment variables as `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`, then redeploy.
 
-Until those two variables are set, `/api/auth/` returns "CMS sign-in is not configured" and nobody can sign in. That's how the public preview is set up on purpose.
+The sign-in asks GitHub for the `public_repo` scope, which only reaches public repositories. Keep the content repository public: it holds nothing private, and a public repo keeps editors' tokens narrow. If you must make it private, set `GITHUB_OAUTH_SCOPE=repo`, and ask editors to use GitHub accounts that only belong to the WeeCycle organization. A `repo` token reaches every private repository the editor can.
 
-Rotate the client secret in the same GitHub screen at least once a year, or right away if it may have leaked. Update the environment variable and redeploy. Editors' existing sessions keep working until they sign out. To cut everyone off at once, revoke all user tokens on the OAuth app's page.
+Rotate the client secret in the same GitHub screen at least once a year, or right away if it may have leaked. Update the environment variable and redeploy. Editors' existing sessions keep working until they sign out. Signing out of Decap clears the browser copy of the token but does not revoke it. To cut everyone off at once, revoke all user tokens on the OAuth app's page.
 
-The OAuth app asks for the `repo` scope, which GitHub requires for private repositories. If your repository is public, set `GITHUB_OAUTH_SCOPE=public_repo` to ask for less.
+When you turn sign-in on, add a rate limit for `/api/` in your host's firewall (for example 30 requests per minute per IP on Vercel Firewall). The endpoints are safe without it, but the limit keeps bots from running up function calls.
 
 ## Maintain the site
 
-- **Updates.** Every dependency version is pinned exactly in `package.json`. Every few months run `pnpm outdated`, update, run `pnpm build`, and check the site before you publish. The Decap admin script loads from unpkg with a pinned version and an integrity hash in `src/pages/admin/index.astro`. Change both together when you upgrade Decap.
+- **Updates.** Every dependency version is pinned exactly in `package.json`, and pnpm refuses packages published in the last day (its `minimumReleaseAge` policy). Every few months, run `pnpm outdated`, update, run `pnpm audit` and `pnpm build`, and check the site before you publish. Turn on Dependabot or Renovate in your repository to get update pull requests.
+- **The CMS admin script** is Decap CMS 3.18.0, copied into `public/admin/decap/` and pinned with an integrity hash in `src/pages/admin/index.astro`. Because it is served from the site itself, the admin page's security policy allows no outside scripts. To upgrade, follow `public/admin/decap/README.md`.
 - **Backups.** The repository is the backup. Every content change is a commit, and GitHub keeps the full history. Clone it somewhere else now and then if you want a second copy.
-- **Forms and spam.** The site has no forms of its own, so it has nothing to spam-protect. Donations, volunteer sign-ups and the newsletter run through Bloomerang, which handles its own spam protection.
+- **Forms and spam.** The site has no forms that send data, so there is nothing to spam-protect. Donations run through Qgiv and volunteer sign-ups through Bloomerang, and both handle their own spam protection.
 - **Weekly upkeep.** Add the next distribution events, refresh the Saturday gear collection dates, and update the campaign band when the season changes.
-- **Yearly upkeep.** Add the new year's impact numbers and annual report link, and review the partner list.
+- **Yearly upkeep.** Add the new year's impact numbers and annual report, and review the partner list. To add a report, copy the PDF into `public/wp-content/uploads/YYYY/MM/` and set its path in Impact numbers.
 
 ## Old URLs and redirects
 
-Every published URL on weecycle.org is listed in [docs/url-map.csv](docs/url-map.csv). As of Nov 30, 2026 that is 708 paths: pages, all 392 event pages, 77 partner pages, venues, partner taxonomies, PDFs, feeds and the shortcut links your old navigation used. Each one has a status:
+Every published URL on weecycle.org is listed in [docs/url-map.csv](docs/url-map.csv). As of Nov 30, 2026 that is 708 paths: pages, all 392 event pages, 77 partner pages, venues, partner taxonomies, PDFs, feeds, mixed-case variants, and the shortcut links your old navigation used. Each one has a status:
 
-- `kept`: the same path serves the equivalent page here (for example `/get-help/`, `/about-us/`, the annual report PDFs).
-- `301`: a permanent redirect to one specific page. Old distribution events go to the distribution calendar. Pop-up gear drives go to the pop-up section of Gear Donations. Each partner goes to its own entry in the partner directory. County and "families served" pages open the directory with that filter set. Nothing is redirected to the homepage except the old `/home/` alias.
-- `410`: gone for good, with no honest equivalent. That covers 5 URLs: the 2024 sweepstakes rules, three RSS feeds and an empty category archive.
+- `kept` (28): the same path serves the equivalent page here. That covers `/get-help/`, `/about-us/`, `/partner-login/`, `/weecycle-used-car-seat/` and all 15 PDFs.
+- `301` (675): a permanent redirect to one specific page. Old distribution events go to the distribution calendar. Pop-up gear drives go to the pop-up section of Gear Donations. Each partner goes to its own entry in the partner directory. County and "families served" pages open the directory with that filter set. Nothing is redirected to the homepage except the old `/home/` alias.
+- `410` (5): gone for good, with no honest equivalent. That covers the 2024 sweepstakes rules, three RSS feeds and an empty category archive.
 
-[docs/redirect-check.md](docs/redirect-check.md) is the latest automated check. Every old path, with and without its trailing slash, answered 200 or one 301 to a page that answers 200.
+[docs/redirect-check.md](docs/redirect-check.md) is the latest automated check. Every old path, with and without its trailing slash, answered 200, one 301 to a page that answers 200, or 410.
 
 The annual reports and sponsorship PDFs are copied to the same paths under `public/wp-content/uploads/`, so links to them keep working after cutover.
 
@@ -159,36 +185,44 @@ Vercel matches redirect paths case-sensitively. If an old link used capital lett
 
 The demo is noindexed in two places so it won't take search credit from weecycle.org:
 
-1. A `<meta name="robots" content="noindex, nofollow">` tag, controlled by the `NOINDEX` environment variable (`src/layouts/Base.astro`).
-2. An `X-Robots-Tag: noindex, nofollow` response header on every path, set in `vercel.json`.
+1. A `<meta name="robots" content="noindex, nofollow">` tag on every page, controlled by the `NOINDEX` environment variable (`src/layouts/Base.astro`).
+2. An `X-Robots-Tag: noindex, nofollow` response header, set in `vercel.json`. It is sent only when the host name ends in `.vercel.app`, so it can't follow the site onto weecycle.org by accident.
 
 To cut over to weecycle.org:
 
-1. Set `NOINDEX=false` and `SITE_URL=https://weecycle.org` in your host.
-2. Delete the `{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }` line from `vercel.json`.
+1. Set `NOINDEX=false` and `SITE_URL=https://weecycle.org` in your host. This removes the meta tag and the dark "Preview of a volunteer-built redesign" bar.
+2. Optional: delete the `X-Robots-Tag` block (the one with `"has": [{ "type": "host", ... }]`) from `vercel.json`. It already skips weecycle.org.
 3. Update the `Sitemap:` line in `public/robots.txt` to `https://weecycle.org/sitemap-index.xml`.
-4. Point weecycle.org's DNS at the new host and add the domain in the host's settings.
-5. Update the GitHub OAuth app's homepage and callback URLs to the new domain.
-6. Submit `https://weecycle.org/sitemap-index.xml` in Google Search Console.
-7. Old WordPress URLs that moved already redirect (see "Old URLs and redirects" above). After DNS points at the new site, run `pnpm check:redirects https://weecycle.org` to confirm them on the real domain.
-
-The dark "Preview of a volunteer-built redesign" bar at the top disappears when `NOINDEX=false`.
+4. Make sure every weecycle.org subdomain you still use serves HTTPS. The site sends `Strict-Transport-Security` with `includeSubDomains`, so browsers will refuse plain-HTTP subdomains afterwards. If one can't move to HTTPS, remove `; includeSubDomains` from that header in `vercel.json` first.
+5. Move the WordPress-only forms listed under "Known gaps" first.
+6. Point weecycle.org's DNS at the new host and add the domain in the host's settings.
+7. Update the GitHub OAuth app's homepage and callback URLs to the new domain.
+8. Run `pnpm check:redirects https://weecycle.org` and confirm it passes.
+9. Submit `https://weecycle.org/sitemap-index.xml` in Google Search Console.
 
 ## Known gaps
 
-Before cutover, these WordPress forms and pages need a new home, because the new site links to them on weecycle.org:
+These still live only on WordPress. The new site links to them through the settings named below, so they need a new home before WordPress is retired:
 
-- **Used car seat donation form** (`/get-involved/gear-donations/car-seat-donations/`) and the **gear donation receipt form**. Both are Gravity Forms on WordPress. Move them to Google Forms or Bloomerang, then paste the new links into Contact details and links (`carSeatFormUrl`, `donationReceiptUrl`).
-- **EZ tax credit form** (`/get-involved/ezcp-tax-credit-form/`) for the Next Chapter Capital Campaign. It reports gifts to the state, so it must move before WordPress is retired. Until then its old URL redirects to Donate.
-- **Partner portal** (`/partner-login/`). It is password-protected on WordPress. The new `/partner-login/` page keeps the address and links to the portal at whatever URL you set as `partnerLoginUrl`. Keep WordPress running on a subdomain (for example `partners.weecycle.org`) or move ordering elsewhere, then update that setting.
-- **Contact form.** The new Contact page lists phone, email and address instead of a form, so there is nothing to spam.
+| What | Where it lives today | Setting to update | Where the new site links to it |
+| --- | --- | --- | --- |
+| Gear donation receipt form | Gravity Form on `weecycle.org/get-involved/gear-donations/` | `donationReceiptUrl` | "Donation Receipt" section on `/get-involved/gear-donations/#donation-receipt` (the footer links there) |
+| Used car seat donation form | Gravity Form on `/get-involved/gear-donations/car-seat-donations/` | `carSeatFormUrl` | Car seat section on `/get-involved/gear-donations/#car-seats` |
+| Partner ordering portal | Password-protected WordPress page `/partner-login/` | `partnerLoginUrl` | `/partner-login/` on this site (the footer links there) |
+| EZ tax credit form (Next Chapter Capital Campaign) | `/get-involved/ezcp-tax-credit-form/` | none yet | Old URL redirects to `/donate/` |
+| WeeWords newsletter sign-up | Bloomerang form embedded in WordPress | `newsletterUrl` | Hidden until set |
 
+Move the two Gravity Forms to Google Forms or Bloomerang and paste the new links into the settings. For the partner portal, keep WordPress on a subdomain (for example `partners.weecycle.org`) or move ordering elsewhere, then update `partnerLoginUrl`. The EZ tax credit form reports gifts to the state, so it must move before cutover.
 
-- The WeeWords newsletter sign-up is a Bloomerang form embedded in WordPress. The new site has a `newsletterUrl` setting but no form yet. Paste a Bloomerang sign-up link there, or embed the form at cutover.
-- Donate buttons point to the existing Bloomerang pages on weecycle.org. At cutover, either keep those WordPress pages alive under a subdomain or point `donateUrl`, `monthlyUrl` and `yearEndUrl` at Bloomerang-hosted donation forms.
-- Pages that weren't rebuilt (fundraising events, Clothing for All calendar, Diaper Packing Project, supporters logos) still link to weecycle.org.
+Also:
+
+- Fundraising event pages, the Clothing for All calendar and the supporters logo wall were not rebuilt. Their old URLs redirect to the matching sections here (see the URL map). The 2026 sponsorship packets for WeeCycle's Whimsy, Together We(e) Rock and Birdies for Babies are linked from Get Involved.
+- The home page shows WeeCycle's 2024 Year in Review numbers, matching weecycle.org's home. About Us also has 2025. If 2025 is final, update Impact numbers so the home page shows 2025.
 - The site is English only, as is weecycle.org without its machine-translation widget. Spanish needs a real translation from WeeCycle, not new copy from us.
 
 ## Design and security reviews
 
-See [docs/design-review.md](docs/design-review.md) and [docs/security-review.md](docs/security-review.md) (after review).
+- [docs/design-review.md](docs/design-review.md): design critique, AI-slop audit and the fixes made
+- [docs/security-review.md](docs/security-review.md): security review and the fixes made
+- [docs/brief.md](docs/brief.md): stack, design rationale and slop audit
+- [docs/before-after.md](docs/before-after.md): what was broken on the old homepage and what changed

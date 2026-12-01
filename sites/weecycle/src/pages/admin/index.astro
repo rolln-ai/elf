@@ -1,8 +1,9 @@
 ---
-// Decap CMS admin. The bundle is pinned to an exact version with a
-// Subresource Integrity hash; bump both together (see HANDOFF.md).
-const DECAP_VERSION = '3.17.3';
-const DECAP_SRI = 'sha384-RWRzuHfiZSWCt3nEvG7B0v3cMgM1C2UuJmgBSL92GQh4uXmNSkbcthql/mNBqvjr';
+// Decap CMS admin. The bundle is vendored in public/admin/decap/ (see the
+// README there) so the admin CSP allows scripts from this site only, and it is
+// pinned with a Subresource Integrity hash. Bump both together.
+const DECAP_VERSION = '3.18.0';
+const DECAP_SRI = 'sha384-Vu0vdYOBhK+2KywHCtNZ9sCqpzkwx358AT6pCSg8om/clLoDzpWYF41jrtEk/WMM';
 ---
 
 <!doctype html>
@@ -17,7 +18,7 @@ const DECAP_SRI = 'sha384-RWRzuHfiZSWCt3nEvG7B0v3cMgM1C2UuJmgBSL92GQh4uXmNSkbcth
   </head>
   <body>
     <script
-      src={`https://unpkg.com/decap-cms@${DECAP_VERSION}/dist/decap-cms.js`}
+      src={`/admin/decap/decap-cms.js?v=${DECAP_VERSION}`}
       integrity={DECAP_SRI}
       crossorigin="anonymous"
       is:inline></script>

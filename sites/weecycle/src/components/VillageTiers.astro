@@ -13,7 +13,8 @@ const tones = ['var(--paper)', 'var(--peach-100)', 'var(--teal-100)', 'var(--plu
     {
       village.tiers.map((t, i) => (
         <li class="tag-wrap" style={`--tilt:${[-2, 1.5, -1, 2][i % 4]}deg`}>
-          <div class="tag" style={`--tag-bg:${tones[i % tones.length]}`}>
+          <a class="tag" href={site.monthlyUrl} rel="noopener" style={`--tag-bg:${tones[i % tones.length]}`}>
+            <span class="sr-only">Give monthly: </span>
             <p class="amt">
               <span class="cur">$</span>
               {t.amount}
@@ -21,7 +22,7 @@ const tones = ['var(--paper)', 'var(--peach-100)', 'var(--teal-100)', 'var(--plu
             </p>
             <Icon name={icons[i % icons.length]} size={40} class="tier-icon" />
             <p class="body">{t.body}</p>
-          </div>
+          </a>
         </li>
       ))
     }
@@ -44,10 +45,29 @@ const tones = ['var(--paper)', 'var(--peach-100)', 'var(--teal-100)', 'var(--plu
   }
   .tag-wrap {
     transform: rotate(var(--tilt));
+    border-radius: 12px;
+  }
+  /* the tag's notched clip-path would hide its own focus ring */
+  .tag-wrap:has(.tag:focus-visible) {
+    outline: 3px solid var(--teal-deep);
+    outline-offset: 4px;
+  }
+  .tag:focus-visible {
+    outline: none;
   }
   .tag {
+    display: block;
     text-align: center;
     min-height: 100%;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .tag:hover {
+    color: var(--ink);
+    --tag-edge: var(--orange);
+  }
+  .tag:hover .per {
+    text-decoration: underline;
   }
   .amt {
     font-family: var(--font-display);

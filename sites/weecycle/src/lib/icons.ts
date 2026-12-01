@@ -1,6 +1,7 @@
 // Custom line icons drawn for WeeCycle in the logo style (48x48 grid).
 export const iconPaths = {
   crib: `<path d="M8 12v26M40 12v26"/><path d="M8 18h32M8 34h32"/><path d="M14 18v16M20 18v16M26 18v16M32 18v16"/><path class="acc" d="M17 12c2-3 5-4 7-4s5 1 7 4"/><path d="M8 38v3M40 38v3"/>`,
+  playyard: `<rect x="7" y="14" width="34" height="22" rx="3"/><path d="M7 20h34" class="acc"/><path d="M12 20v16M17 20v16M22 20v16M27 20v16M32 20v16M37 20v16" stroke-width="1.6"/><path d="M9 36v4M39 36v4"/>`,
   stroller: `<path d="M10 14h4l4 16h18"/><path class="acc" d="M20 12c0 9 6 14 16 14V18c0-5-4-8-9-8h-2c-3 0-5 1-5 2z"/><g class="wheel"><circle cx="20" cy="37" r="4"/><path d="M20 33v8M16 37h8"/></g><g class="wheel"><circle cx="34" cy="37" r="4"/><path d="M34 33v8M30 37h8"/></g>`,
   carseat: `<path d="M16 8c-3 0-5 2-5 5v14c0 6 4 11 10 11h12c3 0 5-2 5-5v-4H22"/><path d="M22 34V18c0-3-2-5-6-5"/><path class="acc" d="M28 18l6 6M34 18l-6 6"/><path d="M8 40h32"/>`,
   bottle: `<path d="M18 16h12v22c0 2-2 4-4 4h-4c-2 0-4-2-4-4z"/><path d="M19 16l1-4h8l1 4"/><path class="acc" d="M22 12c0-3 1-5 2-5s2 2 2 5"/><path d="M18 24h5M18 30h5"/>`,

@@ -31,9 +31,7 @@ backend:
 
 # Drafts open a pull request; publishing merges it and Vercel redeploys.
 publish_mode: editorial_workflow
-# Lets staff edit on their own computer with \`pnpm cms\` (only used on localhost).
-local_backend: true
-
+${process.env.VERCEL ? '' : '# Lets staff edit on their own computer with `pnpm cms` (local builds only).\nlocal_backend: true\n'}
 site_url: ${base}
 display_url: ${base}
 logo_url: ${base}/brand/weecycle-logo-square.png

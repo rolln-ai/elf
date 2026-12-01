@@ -7,8 +7,11 @@ export const STATE_COOKIE = '__Host-decap_oauth_state';
 export function oauthConfig() {
   const clientId = env('GITHUB_CLIENT_ID');
   const clientSecret = env('GITHUB_CLIENT_SECRET');
-  // "repo" is required for private repositories; "public_repo" is enough for public ones.
-  const scope = env('GITHUB_OAUTH_SCOPE') || 'repo';
+  // "public_repo" limits the editor's token to public repositories, which is all
+  // a public content repo needs. Set GITHUB_OAUTH_SCOPE=repo only if the content
+  // repository is private: that token can then reach every private repo the
+  // editor can, and Decap keeps it in the browser's localStorage.
+  const scope = env('GITHUB_OAUTH_SCOPE') || 'public_repo';
   return { clientId, clientSecret, scope, configured: Boolean(clientId && clientSecret) };
 }
 

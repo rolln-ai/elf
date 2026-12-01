@@ -1,5 +1,7 @@
 # Notes for the red-team reviewers
 
+> Both reviews are done and their fixes are applied. See `design-review.md` and `security-review.md`. These notes are kept as the brief the reviewers worked from.
+
 Status as of Monday, Nov 30, 2026, evening (America/Denver). The build thread has paused here for the two reviews. The preview was redeployed after the AI-slop design audit (see the "Design rationale" and "Slop audit" sections of `docs/brief.md`). Screenshots taken before that redeploy are stale.
 
 ## Where things are

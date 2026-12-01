@@ -9,22 +9,30 @@ import villageRaw from '../content/settings/village.json';
 import helpRaw from '../content/settings/help.json';
 import teamRaw from '../content/settings/team.json';
 
-const url = z.string();
-const place = z.object({ name: z.string(), place: z.string().default(''), address: z.string(), note: z.string().default(''), url: z.string().default('') });
+// Links must be https (no javascript:, no plain http). Money links may only
+// point at WeeCycle's own donation hosts, so a bad edit fails the build.
+const url = z.string().url().refine((v) => v.startsWith('https://'), 'Links must start with https://');
+const DONATION_HOSTS = ['secure.qgiv.com', 'weecycle.org', 'www.weecycle.org'];
+const donationUrl = url.refine((v) => {
+  const h = new URL(v).hostname;
+  return DONATION_HOSTS.includes(h) || h.endsWith('.bloomerang.co');
+}, `Donation links must go to ${DONATION_HOSTS.join(', ')} or *.bloomerang.co`);
+const optionalUrl = z.union([z.literal(''), url]).default('');
+const place = z.object({ name: z.string(), place: z.string().default(''), address: z.string(), note: z.string().default(''), url: optionalUrl });
 
 export const site = z.object({
   name: z.string(), tagline: z.string(), description: z.string(),
   address: z.object({ street: z.string(), city: z.string(), region: z.string(), postalCode: z.string() }),
   mapUrl: url, phone: z.string(), email: z.string(),
-  donateUrl: url, monthlyUrl: url, yearEndUrl: url, volunteerUrl: url, familyShiftUrl: url, gearDriveUrl: url,
+  donateUrl: donationUrl, monthlyUrl: donationUrl, yearEndUrl: donationUrl, volunteerUrl: url, familyShiftUrl: url, gearDriveUrl: url,
   donationReceiptUrl: url, carSeatFormUrl: url, amazonRegistryUrl: url, shopUrl: url, partnerLoginUrl: url,
-  newsletterUrl: z.string().default(''),
+  newsletterUrl: optionalUrl,
   social: z.object({ facebook: url, instagram: url, linkedin: url }),
 }).parse(siteRaw);
 
 export const campaign = z.object({
   enabled: z.boolean(), eyebrow: z.string(), title: z.string(), body: z.string(), deadline: z.string().default(''),
-  primaryLabel: z.string(), primaryUrl: url,
+  primaryLabel: z.string(), primaryUrl: donationUrl,
   pillars: z.array(z.object({ title: z.string(), body: z.string(), image: z.string() })),
 }).parse(campaignRaw);
 

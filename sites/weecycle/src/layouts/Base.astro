@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ActionBar from '../components/ActionBar.astro';
 import { site } from '../lib/data';
+import ogCards from '../lib/og-cards.json';
 
 interface Props {
   title: string;
@@ -13,9 +14,14 @@ interface Props {
   ogAlt?: string;
   jsonLd?: Record<string, unknown>[];
   current?: string;
+  /** Leave out the canonical link (the 404 page). */
+  noCanonical?: boolean;
 }
 
-const { title, description, og = 'home', ogAlt, jsonLd = [], current } = Astro.props;
+const { title, description, og = 'home', ogAlt, jsonLd = [], current, noCanonical = false } = Astro.props;
+// Share-image alt text matches what the card itself says.
+const card = ogCards.find((c) => c.slug === og);
+const cardAlt = card ? `${card.kicker}: ${card.title}. WeeCycle share card with a WeeCycle photo inside the WeeCycle logo heart.` : `${title}. WeeCycle`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogUrl = new URL(`/og/${og}.png`, Astro.site);
 // Demo builds are noindexed. Flip NOINDEX=false (and remove the header in
@@ -56,7 +62,7 @@ const ld = [org, ...jsonLd];
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="canonical" href={canonical} />
+    {!noCanonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -70,20 +76,20 @@ const ld = [org, ...jsonLd];
     <meta property="og:site_name" content="WeeCycle" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noCanonical && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={ogAlt ?? `${title}. WeeCycle, connecting wee ones to baby essentials`} />
+    <meta property="og:image:alt" content={ogAlt ?? cardAlt} />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogUrl} />
-    <meta name="twitter:image:alt" content={ogAlt ?? `${title}. WeeCycle`} />
+    <meta name="twitter:image:alt" content={ogAlt ?? cardAlt} />
 
     <script is:inline>document.documentElement.classList.add('js');</script>
-    {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+    {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

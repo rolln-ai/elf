@@ -11,19 +11,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'public/og');
 const nm = (p) => path.join(root, 'node_modules', p);
 
-const PAGES = [
-  { slug: 'home', title: 'Connecting wee ones to baby essentials', kicker: 'WeeCycle · Colorado', photo: 'girl-pink-coat-truck', pos: '74% 50%' },
-  { slug: 'get-help', title: 'Diapers, formula and baby gear for Colorado families', kicker: 'Get Help', photo: 'handing-diapers', pos: '50% 40%' },
-  { slug: 'distribution-calendar', title: 'Mobile Baby Essentials distribution calendar', kicker: 'Get Help', photo: 'distribution-table', pos: '50% 50%' },
-  { slug: 'partners', title: 'Find baby gear and support through our partners', kicker: 'Get Help', photo: 'market-families', pos: '50% 50%' },
-  { slug: 'get-involved', title: 'Donate gear, time and funds', kicker: 'Get Involved', photo: 'volunteer-group', pos: '50% 35%' },
-  { slug: 'gear-donations', title: 'Donate cribs, car seats, strollers and diapers', kicker: 'Gear Drop Off', photo: 'warehouse-diapers', pos: '50% 40%' },
-  { slug: 'volunteer', title: 'Volunteer with WeeCycle', kicker: 'Donate Time', photo: 'young-volunteers', pos: '50% 40%' },
-  { slug: 'donate', title: 'Give little ones a little more', kicker: 'Donate', photo: 'baby-and-mom', pos: '50% 35%' },
-  { slug: 'about', title: 'Recycling baby gear for Colorado families since 2007', kicker: 'About Us', photo: 'team-at-van', pos: '50% 50%' },
-  { slug: 'programs', title: 'Essential Baby Gear and Environmental Preservation', kicker: 'Programs', photo: 'sorting-clothes', pos: '50% 40%' },
-  { slug: 'contact', title: 'Contact WeeCycle', kicker: '5590 Joliet St., Denver', photo: 'van-market', pos: '50% 50%' },
-];
+// Card text lives in src/lib/og-cards.json so the pages can reuse it for og:image:alt.
+const PAGES = JSON.parse(await fs.readFile(path.join(root, 'src/lib/og-cards.json'), 'utf8'));
 
 const C = { peachSeam: '#f8ae6e', cream: '#fff8f0', ink: '#2b1e36', plum: '#4b3a5c', plumSoft: '#73627e', orange: '#ee7a10' };
 

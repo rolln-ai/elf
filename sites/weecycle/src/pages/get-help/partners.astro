@@ -18,9 +18,8 @@ const norm = (s: string) => s.toLowerCase();
   current="help"
 >
   <PageHero
-    eyebrow="Our Partners"
     title="Find baby gear and additional support through our partners"
-    lede="All baby gear donations are distributed through our network of baby gear partner agencies serving Colorado families. WeeCycle is unable to provide baby gear directly to individuals. WeeCycle also distributes diapers and wipes through partner organizations that serve families directly."
+    lede="All baby gear donations are distributed through our network of baby gear partner agencies serving Colorado families. WeeCycle is unable to provide baby gear directly to individuals."
     tone="teal"
     icon="hands"
     crumbs={[{ href: '/get-help/', label: 'Get Help' }]}
@@ -36,6 +35,9 @@ const norm = (s: string) => s.toLowerCase();
             <input id="q" name="q" type="search" autocomplete="off" placeholder="e.g. car seats, Aurora, refugee" />
           </div>
         </div>
+        <details class="more-filters" open>
+          <summary>Filters <span class="active-count" id="active-count"></span></summary>
+          <div class="more-filters-body">
         <fieldset class="field">
           <legend>Supplies offered</legend>
           <div class="seg">
@@ -63,9 +65,12 @@ const norm = (s: string) => s.toLowerCase();
           <span>Accepting new clients only</span>
         </label>
         <button type="reset" class="btn btn-ghost reset">Clear filters</button>
+          </div>
+        </details>
       </form>
 
       <div>
+        <h2 class="sr-only">Partner organizations</h2>
         <p class="count" aria-live="polite"><strong id="count">{partners.length}</strong> <span id="count-label">partner organizations</span></p>
         <ul class="cards" id="partner-list">
           {
@@ -82,7 +87,7 @@ const norm = (s: string) => s.toLowerCase();
                   data-accepting={d.acceptingNewClients === false ? '0' : '1'}
                 >
                   <div class="p-head">
-                    <h2>{d.name}</h2>
+                    <h3>{d.name}</h3>
                     <ul class="p-tags">
                       {d.types.map((t) => (
                         <li class:list={['pill', t === 'baby-gear' ? 'pill-orange' : 'pill-teal']}>{typeLabel[t]}</li>
@@ -92,11 +97,16 @@ const norm = (s: string) => s.toLowerCase();
                     </ul>
                   </div>
                   {d.description && (
-                    <div class="p-desc">
+                    <div class="p-desc" id={`desc-${p.id}`}>
                       {d.description.split(/\n\n+/).map((para) => (
                         <p>{para}</p>
                       ))}
                     </div>
+                  )}
+                  {d.description && (
+                    <button type="button" class="more-toggle" aria-expanded="false" aria-controls={`desc-${p.id}`} hidden>
+                      More about {d.name}
+                    </button>
                   )}
                   <p class="p-contact">
                     {d.website && (
@@ -127,6 +137,7 @@ const norm = (s: string) => s.toLowerCase();
           }
         </ul>
         <p class="none card" id="none" hidden>No partners match those filters. Try a different county or clear the filters.</p>
+        <p class="partner-note">WeeCycle also distributes diapers and wipes through partner organizations throughout Colorado. These organizations distribute diapers and wipes directly to individuals and families.</p>
         <p class="partner-note">Is your agency interested in partnering? WeeCycle currently has a waitlist for new organizations. To learn more, email <a href="mailto:info@weecycle.org">info@weecycle.org</a>.</p>
       </div>
     </div>
@@ -180,11 +191,43 @@ const norm = (s: string) => s.toLowerCase();
       if (count) count.textContent = String(n);
       if (countLabel) countLabel.textContent = n === 1 ? 'partner organization' : 'partner organizations';
       if (none) none.hidden = n > 0;
+      const active = [type, county, sector, accepting ? '1' : ''].filter(Boolean).length;
+      const ac = document.getElementById('active-count');
+      if (ac) ac.textContent = active ? `(${active} on)` : '';
+      // keep the filter state in the URL so a filtered list can be shared
+      const next = new URLSearchParams();
+      if (q) next.set('q', q);
+      if (type) next.set('type', type);
+      if (county) next.set('county', county);
+      if (sector) next.set('sector', sector);
+      if (accepting) next.set('accepting', '1');
+      const qs = next.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
     };
     form.addEventListener('input', apply);
     form.addEventListener('submit', (e) => e.preventDefault());
     form.addEventListener('reset', () => setTimeout(apply));
+    // On phones, keep only the search box open so results start near the top.
+    const more = form.querySelector<HTMLDetailsElement>('.more-filters');
+    const hasFilter = ['type', 'county', 'sector', 'accepting'].some((k) => params.get(k));
+    if (more && window.matchMedia('(max-width: 900px)').matches && !hasFilter) more.open = false;
     apply();
+    // Clamp long descriptions to three lines with a toggle.
+    for (const btn of document.querySelectorAll<HTMLButtonElement>('.more-toggle')) {
+      const desc = document.getElementById(btn.getAttribute('aria-controls') || '');
+      if (!desc) continue;
+      desc.classList.add('clamped');
+      if (desc.scrollHeight <= desc.clientHeight + 2) {
+        desc.classList.remove('clamped');
+        continue;
+      }
+      btn.hidden = false;
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', String(open));
+        desc.classList.toggle('clamped', !open);
+      });
+    }
     // A link to one partner (#slug, from an old /partner/slug/ URL) opens its details.
     const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (target && target.classList.contains('partner')) {
@@ -377,7 +420,52 @@ const norm = (s: string) => s.toLowerCase();
   .partner[hidden] {
     display: none;
   }
-  .p-head h2 {
+  .more-filters > summary {
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--plum-700);
+    padding: 6px 0;
+  }
+  .active-count {
+    color: var(--orange-deep);
+  }
+  .more-filters-body {
+    display: grid;
+    gap: 18px;
+    padding-top: 10px;
+  }
+  @media (min-width: 901px) {
+    .more-filters > summary {
+      display: none;
+    }
+  }
+  .p-desc.clamped {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .p-desc.clamped p {
+    display: inline;
+  }
+  .more-toggle {
+    background: none;
+    border: 0;
+    padding: 4px 0;
+    margin: 0 0 6px;
+    font: inherit;
+    font-weight: 700;
+    font-size: var(--step--1);
+    color: var(--orange-deep);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .p-head h3 {
     font-size: var(--step-1);
     margin-bottom: 8px;
   }

@@ -20,5 +20,10 @@ export default defineConfig({
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   // Keep scripts as external files so the Content-Security-Policy in vercel.json
   // can stay strict (only the one-line "js" class snippet is inline and hashed).
-  vite: { build: { assetsInlineLimit: 0 } },
+  vite: {
+    // Browser targets for CSS minification. Without them the minifier folds
+    // \`animation-timeline: view()\` into the \`animation\` shorthand, which
+    // Chrome rejects, and the stitched process seam stops animating.
+    build: { assetsInlineLimit: 0, cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'] },
+  },
 });

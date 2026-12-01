@@ -2,6 +2,9 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+// https links only, so a CMS edit can't publish javascript: or http: links.
+const optionalHttps = z.union([z.literal(''), z.string().url().refine((v) => v.startsWith('https://'), 'Links must start with https://')]).default('');
+
 const distributions = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/distributions' }),
   schema: z.object({
@@ -14,7 +17,7 @@ const distributions = defineCollection({
     reservationRequired: z.boolean().default(false),
     format: z.enum(['Drive-through', 'Walk-up', 'Walk-up and drive-through']).default('Walk-up'),
     foodPartner: z.string().optional().default(''),
-    registrationUrl: z.string().optional().default(''),
+    registrationUrl: optionalHttps,
     canceled: z.boolean().optional().default(false),
   }),
 });
@@ -26,7 +29,7 @@ const partners = defineCollection({
     types: z.array(z.enum(['baby-gear', 'diaper-bank'])).default([]),
     description: z.string().default(''),
     acceptingNewClients: z.boolean().nullable().default(null),
-    website: z.string().default(''),
+    website: optionalHttps,
     phone: z.string().default(''),
     counties: z.array(z.string()).default([]),
     sectors: z.array(z.string()).default([]),

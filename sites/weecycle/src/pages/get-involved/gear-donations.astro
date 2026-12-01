@@ -66,8 +66,8 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
         <p>{gear.directions}</p>
         <p class="small">{gear.pickupNote}</p>
         <div class="btn-row">
-          <a class="btn" href={site.carSeatFormUrl} rel="noopener">Car Seat Donation Form</a>
-          <a class="btn btn-ghost" href={site.donationReceiptUrl} rel="noopener">Get Donation Receipt</a>
+          <a class="btn" href="#car-seats">Car Seat Donation Form</a>
+          <a class="btn btn-ghost" href="#donation-receipt">Get Donation Receipt</a>
         </div>
         <p class="small">If you are donating a used car seat, you need to submit a Car Seat Donation Form with each car seat you are donating. Save time by filling it out ahead of time!</p>
       </div>
@@ -104,7 +104,7 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
             gear.mostNeeded.map((n, i) => (
               <li class="tag-wrap" style={`--tilt:${[-2, 1.5, -1, 2, -1.5][i % 5]}deg`}>
                 <div class="tag">
-                  <Icon name={(['crib', 'carseat', 'stroller', 'crib', 'diaper'] as const)[i % 5]} size={44} />
+                  <Icon name={(['crib', 'carseat', 'stroller', 'playyard', 'diaper'] as const)[i % 5]} size={44} />
                   <span>{n}</span>
                 </div>
               </li>
@@ -207,6 +207,16 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
           ))
         }
       </ul>
+    </div>
+  </section>
+
+  <section class="section-tight receipt" id="donation-receipt" aria-labelledby="receipt-title">
+    <div class="wrap-narrow">
+      <h2 id="receipt-title">Donation Receipt</h2>
+      <p>Your donations are graciously accepted, please speak to your tax professional regarding tax deductability. For a receipt to keep track of your donation, please fill out the Donation Receipt form and one will be emailed over to you.</p>
+      <div class="btn-row">
+        <a class="btn" href={site.donationReceiptUrl} rel="noopener">Get Donation Receipt <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
     </div>
   </section>
 </Base>
@@ -388,6 +398,9 @@ const mapsUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=
   }
   .pl {
     font-weight: 700;
+  }
+  .receipt {
+    background: var(--peach-100);
   }
   .cs-title {
     font-size: var(--step-2);

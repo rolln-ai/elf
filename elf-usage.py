@@ -327,6 +327,9 @@ def collect(
     # For Codex cumulative totals, keep the highest total per session rather
     # than summing every token_count event.
     codex_best: dict[str, tuple[str, dict[str, int]]] = {}
+    # Claude Code writes one log line per content block and repeats the same
+    # message usage on each, so count each message id once (keep the largest).
+    claude_best: dict[tuple[str, str], tuple[str, dict[str, int]]] = {}
 
     for path, obj in walk_jsonl(paths):
         if restrict_to_tag and not looks_like_match(path, obj, slug, thread_ids):
@@ -340,8 +343,16 @@ def collect(
         claude = extract_claude_usage(obj)
         if claude:
             model, amounts = claude
-            add_tokens(tokens[model], **amounts)
             session_ids.add(f"claude:{path.stem}")
+            msg = obj.get("message") if isinstance(obj.get("message"), dict) else {}
+            mid = msg.get("id") or obj.get("requestId") or obj.get("uuid")
+            if mid:
+                key = (path.stem, str(mid))
+                prev = claude_best.get(key)
+                if prev is None or amounts.get("output", 0) >= prev[1].get("output", 0):
+                    claude_best[key] = (model, amounts)
+            else:
+                add_tokens(tokens[model], **amounts)
             continue
 
         codex = extract_codex_usage(obj)
@@ -360,6 +371,9 @@ def collect(
         else:
             add_tokens(tokens[model], **amounts)
             session_ids.add(sid)
+
+    for (_, _), (model, amounts) in claude_best.items():
+        add_tokens(tokens[model], **amounts)
 
     for sid, (model, amounts) in codex_best.items():
         add_tokens(tokens[model], **amounts)

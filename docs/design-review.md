@@ -148,7 +148,7 @@ Quiet the hero, make the shelf the first thing that moves, and tidy the morph (D
 The build thread adopts the reviewer's rationale above and applies it as follows:
 
 - **Type.** Fraunces is set only at display sizes, always with SOFT and WONK on, and is used for the shop sign, gift tags, names, and headings. The share cards now use static instances of that same cut. Atkinson Hyperlegible Next is the reading face. Atkinson Hyperlegible Mono is kept for numbers only: the odometer, the ledger, and the slip's line numbers.
-- **Color.** Walnut (`--wall-*`), kraft, paper, ink, cranberry, pine, gold, and candle. Night (`--night`, two ridge blues) appears only inside the workshop window. No gradients or glows are used for decoration. The only light effects are candle pools under open parcels and the candle in the Monday slot.
+- **Color.** One warm walnut surface (`--wall-1`) with a faint paper grain, plus kraft, paper, ink, cranberry, pine, gold, and candle. Night (`--night`, two ridge blues) appears only inside the workshop window. The shelves under the parcels are the only wood; since the Dec 1 refinement pass, the page has no wall planks behind it. No gradients or glows are used for decoration. The only light effects are candle pools under open parcels and the candle in the Monday slot.
 - **Layout.** Every block is a workshop object: the shop sign, today's parcel on the windowsill with its tag, the shelf wall, the packing slip, the opened gift (wrapping, tag, contents, receipt), and shipping labels for the pager.
 - **Illustration.** CSS parcels in six papers, the bow, tags, planks, the candle, and the arched window over the Front Range. Real screenshots are the only photography.
 - **Motion.** Things a gift or a shelf does: a parcel set down on a plank, a tag swinging, a lid rattling a few times while the gift is being made, a lid off once it's unwrapped, an odometer rolling up real numbers, and the number tag flying into the day page's gift tag. There is no ambient motion that runs forever.
@@ -171,6 +171,34 @@ This is the build thread checking its own work, not an independent re-audit. A f
 | Default card looks | Pass. The dark rounded cards (day header, steps, pager) are replaced by paper objects. |
 | Fake stats, abstract 3D | Pass (unchanged). |
 | Unrelated animation | Pass. The particle field, fade-up, root fade-rise, and pulsing dot are removed. Every loop is finite. |
+
+## Refinement pass (Dec 1, 2026)
+
+**Trigger.** Haydn, on the live homepage at https://elf.rolln.ai: "I mostly like this, but there is a small feel of AI slop to it, maybe it's the background? … I do like the presents and things though."
+
+**Reviewer.** This is a critic pass inside the build thread (the fallback `BUILD_STANDARD.md` allows), on Claude Opus 5.5. No separate review thread was started. `docs/science-led-design.md` doesn't exist in the repo yet, so this pass doesn't apply it.
+
+### Critique of the live page before the pass
+
+| ID | Severity | Finding | Resolution |
+| --- | --- | --- | --- |
+| R1 | Medium (AI-slop: decoration on a system used everywhere) | Even, full-bleed vertical plank stripes (a dark seam every 148 px and alternating light boards) sat behind every section. They were the strongest generated-site cue: a repeated texture that carried no information and competed with the shelves and parcels. | **Fixed.** One warm walnut surface (`#1e140d`) with a faint 180 px SVG fractal-noise grain at 4.5% alpha. The shelves under the parcels are now the only wood. |
+| R2 | Medium | Loud type scale. Section heads ran up to 80 px ("The workshop wall", "Questions") and the hero sign to 152 px, so every block shouted. | **Fixed.** `--step-4` went from 2.6–5rem to 2.1–3.5rem (56 px at 1440), and `--step-5` from 3.6–9.5rem to 3.25–7rem. Section intros are capped at 58ch. |
+| R3 | Medium | Stacked gimmicks: the sign had a dot texture, tilt, an inner bevel and a 24 px drop shadow; the full-bleed dotted kraft band behind the packing slip added a second texture; the tags had heavy shadows. | **Fixed.** The sign is a plain kraft gradient with a 0.6° tilt and a soft shadow. The kraft band is gone, so the slip sits on the surface. The today tag and slip have lighter shadows and less rotation. The twine, the punched tag holes, and the perforated slip edge stay. |
+| R4 | Low | Over-rounded pill buttons with a 6 px 3D edge and a 24 px drop shadow read as a starter-kit button. | **Fixed.** Corners are 8 px, with a flat inset highlight and a 1 px shadow. Hover changes the color slightly instead of lifting the button. This applies site-wide. |
+| R5 | Low | Uneven vertical rhythm between sections, plus an extra gap under the last shelf. | **Fixed.** Every section uses one rhythm (4–6.5rem) with hairline dividers, and the gap under the last shelf shrank from 3rem to 2rem. |
+| R6 | Low (accessibility) | The sign's small date line was 4.5:1 on kraft: a pass, but with no margin. | **Fixed.** It's darkened to 5.7:1. |
+
+**Kept, as Haydn asked:** the parcels and their six papers, the shelves, the candle, the window over the Front Range, the gift tags, the packing slip, and the warm workshop idea. The parcel-to-tag morph and the slider are untouched. After the pass, the slider still passes all 30 real-input checks on elf.rolln.ai.
+
+### Checks after the pass (live, elf.rolln.ai, deployment `dpl_EDCdV1iAPS9VcbARBTvevZc5kuUk`)
+
+- Contrast on the new surface, including the lightest grain pixel: paper text 13.7:1, body text 12.2:1, small notes 7.7:1, candle links 10.3:1, ink on the candle button 10.4:1, and the sign's date line 5.7:1. All pass AA.
+- Mobile Lighthouse on https://elf.rolln.ai/: Performance 100, Accessibility 100, Best Practices 100, SEO 100. LCP 1.4 s, CLS 0.
+- `pnpm check:links https://elf.rolln.ai`: 54 URLs, all 200, no redirects.
+- AI-slop re-check for the patterns this pass touched. Repeated decorative background: pass, now a single surface. Stacked texture and shadow gimmicks: pass. Generic pill buttons: pass. The other rows of the earlier audit are unchanged.
+
+Screenshots of the live page, taken before and after at 1440 and 390 wide, are in [`design-review-evidence/refine/`](design-review-evidence/refine/): `before-*` and `after-*`, each as the first screen and the full page.
 
 ## Fixes made
 

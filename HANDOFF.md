@@ -145,3 +145,4 @@ Still optional, for Haydn: connect Vercel's Git integration with production bran
 | 2026-12-01 | `e5269d6` (pushed): WeeCycle after set recaptured after the 11:17 AM review fixes | `dpl_3PMyv7zsu9Cr8FUHNRMgypeQNdi3` | https://elf-day-hub.vercel.app |
 | 2026-12-01 | `8b44323` (pushed): WeeCycle after set recaptured after the journey and hero fixes | `dpl_6usEo1sNzdt1HVpoBQWPR38jRhGs` | https://elf-day-hub.vercel.app |
 | 2026-12-01 | `08f2027` (pushed): before/after slider drag fix | `dpl_nd6jiRPEDESHUErADpwi98P4EFXh` | https://elf.rolln.ai (also elf-day-hub.vercel.app) |
+| 2026-12-01 | `a678058` (pushed): homepage refinement pass (single warm surface, quieter type and chrome) | `dpl_EDCdV1iAPS9VcbARBTvevZc5kuUk` | https://elf.rolln.ai |

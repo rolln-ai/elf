@@ -1,6 +1,6 @@
 # Redirect check
 
-Checked Dec 1, 2026, 11:24 AM (America/Denver) against https://elf-weecycle.vercel.app with `node scripts/check-redirects.mjs https://elf-weecycle.vercel.app`.
+Checked Dec 1, 2026, 11:43 AM (America/Denver) against https://elf-weecycle.vercel.app with `node scripts/check-redirects.mjs https://elf-weecycle.vercel.app`.
 
 ## Summary
 

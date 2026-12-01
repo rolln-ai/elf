@@ -126,6 +126,24 @@ Deployed as `dpl_DZbTW3rvK4hCyaiKkk7fWgj3C4cv`. Checks on that deploy: all 77 pa
 - The home page is now about 11,060px at 1440 and 11,080px at 390 (the spec's 10,200px phone budget predates the looser spacing).
 - Should-fixes S1 to S6 from the modernization design review remain open.
 
+## Addendum: journey captions and photos; hero rebalance (Dec 1, afternoon)
+
+**Journey caption/photo fix.** Reported from `weecycle-journey-1440-v4.png`: several captions stacked as overlapping text, and step 02 "Inspected and Cleaned" showing a distribution-table photo.
+
+- **Cause.** The stage's photos and captions each ran on their own chapter's scroll timeline, separately from the rail's active step (an IntersectionObserver). Their thresholds could disagree, so a later photo could arrive while the rail still showed the earlier step, and any browser with partial support for named, scoped timelines could show more than one caption.
+- **Fix.** One source of truth: `site.ts` marks the chapter in the middle of the screen `is-active` (earlier ones `is-past`) and sets `aria-current` on the rail. The active chapter's photo wipes on left to right with a short transition and stays under the next; only the active chapter's caption is visible. Inactive captions get `visibility: hidden` and `opacity: 0` at once, with no fade-out, in a reserved 42px slot, so two are never visible together, even mid-transition; the new one fades in (opacity only). With reduced motion the swap is instant. The stage is on only at 900px and wider with JavaScript; without JavaScript or under 900px, the chapters stack and each shows its own photo and caption. The rail no longer marks step 1 as current in the static HTML.
+- **Photo.** Step 02 now uses `sorting-clothes` ("Sorting donated baby clothes at the WeeCycle warehouse."), which matches "inspected, disinfected and cleaned" better than the diaper shelves. All five: We Collect → gear drive; Inspected and Cleaned → sorting donated clothes; We Partner → distribution table; We Distribute → stroller at a market; A family's story → toddler in a wagon with diapers.
+- The per-chapter scroll timelines (`timeline-scope`) for the stage are gone; the rail's progress line still follows the journey's scroll.
+
+**Hero rebalance.** Haydn at about 960px: "This is all too jammed together."
+
+- The headline is `clamp(2.75rem, 1rem + 5vw, 5.5rem)`: 88px at 1440, 80 at 1280, 64 at 960, 54 at 768, 44 at 390 (was 104/92/78/59/48), with leading 1.04 (was 0.96).
+- Rhythm: headline to intro 32px, intro to cards 48px, cards to strip 48px at 900px tall; on short windows they shrink only to 24 / 36 / 36 (were 20).
+- The two cards stack below 1100px. Their descriptions are now body size (17 to 18px, line height 1.5) with 12px between title and text.
+- The next-distribution strip has 16px above and 12px below its content and still closes the hero on the photo's bottom edge (1440×900: strip and photo end at 895).
+- Tablets (600 to 899px) show the photo at 16:9 instead of 3:2 so the cards aren't pushed off screen.
+- Trade-off: at 1280×800 and 960×800 the strip now ends at 834 and 862, just past the fold, and on a 390×844 phone the second door ends at 879 (its description runs under the fold). The earlier "everything on the first screen" target gives way to Haydn's request for room.
+
 ## Files
 
 - New: `public/fonts/bricolage-figures.woff2`, `src/components/NextDistribution.astro`, `src/components/PhotoBand.astro`.

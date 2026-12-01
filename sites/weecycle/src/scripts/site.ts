@@ -178,7 +178,17 @@ function journeyRail() {
   if (!rail || !steps.length || !('IntersectionObserver' in window)) return;
   const links = new Map(steps.map((s) => [s, rail.querySelector<HTMLAnchorElement>(`a[href="#${s.id}"]`)]));
   const list = rail.querySelector<HTMLElement>('ol');
+  // The one source of truth for the stage: the active chapter is
+  // `is-active`, earlier ones `is-past` (their photos stay revealed under
+  // it), and only the active chapter's caption shows.
+  const chapterOf = (step: HTMLElement) => step.closest<HTMLElement>('.chapter');
   const setActive = (step: HTMLElement) => {
+    const idx = steps.indexOf(step);
+    steps.forEach((s, i) => {
+      const c = chapterOf(s);
+      c?.classList.toggle('is-active', i === idx);
+      c?.classList.toggle('is-past', i < idx);
+    });
     links.forEach((a, s) => {
       if (!a) return;
       if (s === step) a.setAttribute('aria-current', 'step');
@@ -196,6 +206,7 @@ function journeyRail() {
     { rootMargin: '-45% 0px -45% 0px' },
   );
   steps.forEach((s) => io.observe(s));
+  setActive(steps[0]);
 }
 journeyRail();
 

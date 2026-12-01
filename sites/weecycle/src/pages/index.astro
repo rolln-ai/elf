@@ -192,19 +192,22 @@ const partners = (await getCollection('partners'))
     align-items: stretch;
   }
   .hero-text {
-    /* Room under the header and between the blocks: 72 / 36 / 48 / 48 at
-       900px tall. At 800px and shorter the spacing tightens so the doors and
-       the strip still close the first screen (A1); never above 48 (A2). */
+    /* Clear vertical rhythm (Haydn, Dec 1: "too jammed together"):
+       72 under the header, 32 headline to intro, 48 to the cards, 48 to the
+       strip at 900px tall; only slightly tighter on short windows. */
     --hero-top: clamp(56px, 16svh - 72px, 72px);
-    --hero-gap: clamp(20px, 17svh - 105px, 48px);
-    --lede-gap: clamp(18px, 13svh - 81px, 36px);
+    --hero-gap: clamp(36px, 12svh - 60px, 48px);
+    --lede-gap: clamp(24px, 8svh - 40px, 32px);
     grid-column: 1 / span 7;
     display: flex;
     flex-direction: column;
     padding-top: var(--hero-top);
   }
+  /* The headline scales down with the viewport (88px at 1440, 64 at 960,
+     54 at 768, 44 at 390) with slightly looser leading. */
   .hero-title {
-    font-size: min(var(--display-xl), 11.5svh);
+    font-size: min(clamp(2.75rem, 1rem + 5vw, 5.5rem), 11svh);
+    line-height: 1.04;
     /* Cap top of "Connecting" on a clean top edge. */
     text-box: trim-both cap alphabetic;
   }
@@ -223,7 +226,17 @@ const partners = (await getCollection('partners'))
     margin-top: var(--hero-gap);
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 32px;
+    gap: 24px 32px;
+  }
+  /* Below 1100px the text column is too narrow for two cards side by side:
+     stack them. */
+  @media (max-width: 1099px) {
+    .doors {
+      grid-template-columns: 1fr;
+    }
+    .doors .door-title {
+      min-height: 0;
+    }
   }
   .hero-next {
     margin-top: var(--hero-gap);
@@ -258,11 +271,11 @@ const partners = (await getCollection('partners'))
     display: grid;
     grid-template-columns: 1fr 44px;
     column-gap: 16px;
-    row-gap: 8px;
+    row-gap: 12px;
     align-content: start;
     position: relative;
     isolation: isolate;
-    padding-top: 16px;
+    padding-top: 18px;
     border-top: 3px solid var(--door);
     color: var(--ink);
     text-decoration: none;
@@ -321,8 +334,9 @@ const partners = (await getCollection('partners'))
   .door-text {
     grid-column: 1 / -1;
     grid-row: 2;
-    font-size: var(--small);
-    line-height: 1.45;
+    max-width: 46ch;
+    font-size: var(--body);
+    line-height: 1.5;
     color: var(--plum);
   }
   /* M7: thicker rule, chip arrow nudges */
@@ -382,7 +396,7 @@ const partners = (await getCollection('partners'))
     .hero-title {
       order: 1;
       margin-top: 40px;
-      font-size: var(--display-xl);
+      font-size: clamp(2.75rem, 1rem + 5vw, 5.5rem);
     }
     .hero-photo {
       order: 2;
@@ -400,9 +414,9 @@ const partners = (await getCollection('partners'))
     }
     .doors {
       order: 4;
-      margin-top: 28px;
+      margin-top: 32px;
       grid-template-columns: 1fr;
-      gap: 12px;
+      gap: 20px;
     }
     .door {
       padding: 12px 0 4px;
@@ -416,6 +430,12 @@ const partners = (await getCollection('partners'))
     .hero-next {
       order: 5;
       margin-top: 32px;
+    }
+  }
+  /* Tablets: a wider frame so the photo doesn't push the cards off screen. */
+  @media (min-width: 600px) and (max-width: 899px) {
+    .hero-photo {
+      aspect-ratio: 16 / 9;
     }
   }
   @media (max-width: 599px) {

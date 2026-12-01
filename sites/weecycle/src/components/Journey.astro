@@ -9,12 +9,15 @@
 // facts sit as a hairline list under each chapter's sentence. Every photo
 // fills the same square frame, cropped per photo so no face is cut.
 //
-// On wide screens with scroll-driven animation support (and no
-// reduced-motion preference) the journey is one grid: a sticky step rail in
-// columns 1-2, chapter text in 3-6, and one sticky square stage in 7-12
-// where each photo wipes on left to right over the last (the hand-on wipe).
-// Otherwise the chapters are stacked and the rail is a sticky bar of links.
-// site.ts sets aria-current="step" on the rail either way.
+// On wide screens with JavaScript the journey is one grid: a sticky step
+// rail in columns 1-2, chapter text in 3-6, and one sticky square stage in
+// 7-12. One source of truth drives the stage: site.ts marks the chapter in
+// the middle of the screen `is-active` (earlier ones `is-past`) and sets
+// aria-current on the rail. The active chapter's photo wipes on left to
+// right over the last, and only the active chapter's caption is shown, so
+// two captions are never visible at once. With reduced motion the swap is
+// instant. Without JavaScript, or under 900px, the chapters are stacked and
+// each shows its own photo and caption.
 import { Picture } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Arrow from './Arrow.astro';
@@ -44,10 +47,10 @@ const chapters: Chapter[] = [
     // From WeeCycle's own sentence: "carefully inspected, disinfected and cleaned".
     title: 'Inspected and Cleaned',
     text: 'All donated gear is carefully inspected, disinfected and cleaned for our recipient families.',
-    photo: 'warehouse-diapers',
-    alt: 'A volunteer stacking packs of diapers on shelves at the WeeCycle warehouse',
-    caption: 'Sorting donations on the shelves at the WeeCycle warehouse.',
-    position: '50% 28%',
+    photo: 'sorting-clothes',
+    alt: 'A volunteer sorting donated baby clothes at the WeeCycle warehouse',
+    caption: 'Sorting donated baby clothes at the WeeCycle warehouse.',
+    position: '50% 30%',
     facts: present([find(gear.mostNeeded, 'Cribs'), find(gear.mostNeeded, 'Car seats')]),
   },
   {
@@ -78,11 +81,8 @@ const widthsFor = (name: string) => {
   const list = [480, 760, 1100].filter((x) => x < w);
   return [...list, Math.min(w, 1100)];
 };
-// One scroll timeline per chapter, scoped to the list so the single shared
-// stage can follow whichever chapter is on screen.
 const count = chapters.length + (story ? 1 : 0);
-const scope = Array.from({ length: count }, (_, i) => `--ch-${i}`).join(', ');
-const vars = (i: number) => `--tl:--ch-${i};--row:${i + 1}`;
+const vars = (i: number) => `--row:${i + 1}`;
 const sizes = '(max-width: 899px) calc(100vw - 32px), 45vw';
 // Every step has the same structure: rail label = heading, then WeeCycle's
 // sentence, then facts (or the family's own words), then the photo.
@@ -98,13 +98,13 @@ const railItems = [
 
 <section class="journey section" aria-labelledby="journey-title" id="journey">
   <h2 id="journey-title" class="sr-only">Our Process</h2>
-  <div class="journey-grid" style={`timeline-scope:${scope};--n:${count}`}>
+  <div class="journey-grid" style={`--n:${count}`}>
     <nav class="rail" aria-label="Our Process steps">
       <ol>
         {
           railItems.map((r, i) => (
             <li>
-              <a href={`#${r.id}`} aria-current={i === 0 ? 'step' : undefined}>
+              <a href={`#${r.id}`}>
                 <span class="rail-num">{String(i + 1).padStart(2, '0')}</span>
                 <span class="rail-label">{r.label}</span>
               </a>
@@ -378,74 +378,148 @@ const railItems = [
     }
   }
 
-  /* ---------- the scroll-driven stage: wide screens with support ---------- */
-  @supports (animation-timeline: view()) and (timeline-scope: --x) {
+  /* ---------- the stage: wide screens with JavaScript ---------- */
+  @media (min-width: 900px) {
+    :global(.js) .journey-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gap);
+      width: min(100% - 2 * var(--margin), var(--max) - 2 * 64px);
+      margin-inline: auto;
+    }
+    :global(.js) .chapters,
+    :global(.js) .chapter,
+    :global(.js) .scene {
+      display: contents;
+    }
+    :global(.js) .chapter + .chapter {
+      margin-top: 0;
+    }
+    /* Rail: columns 1-2, riding at the vertical centre. */
+    :global(.js) .rail,
+    :global(.js.header-hidden) .rail {
+      grid-column: 1 / span 2;
+      grid-row: 1 / span var(--n);
+      align-self: start;
+      position: sticky;
+      top: 50vh;
+      transform: translateY(-50%);
+      margin: 0;
+      padding-left: 20px;
+      background: none;
+      border: 0;
+    }
+    :global(.js) .rail ol {
+      display: grid;
+      gap: 18px;
+      height: auto;
+      padding: 0;
+      overflow: visible;
+    }
+    :global(.js) .rail a {
+      position: relative;
+      text-decoration: none;
+    }
+    :global(.js) .rail a[aria-current='step'] {
+      text-decoration: none;
+    }
+    :global(.js) .rail a[aria-current='step']::before {
+      content: '';
+      position: absolute;
+      left: -20px;
+      top: 50%;
+      width: 8px;
+      border-top: 2px solid var(--ink);
+    }
+    :global(.js) .rail-track {
+      display: block;
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--hairline);
+    }
+    :global(.js) .rail-fill {
+      display: block;
+      height: 100%;
+      background: var(--ink);
+      transform-origin: top;
+    }
+    :global(.js) .text {
+      grid-column: 3 / span 4;
+      grid-row: var(--row);
+      min-height: 92vh;
+      padding-top: 22vh;
+    }
+    :global(.js) .stage {
+      grid-column: 7 / -1;
+      grid-row: 1 / span var(--n);
+      position: sticky;
+      top: max(96px, calc(50vh - min(642px, 72vh) / 2 - 16px));
+      align-self: start;
+      z-index: var(--row);
+    }
+    /* Photos stack by step. The active step's photo and every earlier one
+       are revealed; later ones wait, clipped from the right. */
+    :global(.js) .stage .photo {
+      clip-path: inset(0 100% 0 0);
+      animation: none;
+    }
+    :global(.js) .stage .photo :global(img) {
+      animation: none;
+    }
+    :global(.js) .first .stage .photo,
+    :global(.js) .is-past .stage .photo,
+    :global(.js) .is-active .stage .photo {
+      clip-path: inset(0 0 0 0);
+    }
+    /* One caption at a time: inactive captions are hidden at once (no
+       fade-out, no layout space taken from the stage), the active one is
+       shown. Before site.ts runs, the first chapter's caption shows. */
+    :global(.js) .stage {
+      padding-bottom: 52px;
+    }
+    :global(.js) .stage figcaption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 42px;
+      margin: 0;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+    }
+    :global(.js) .is-active .stage figcaption,
+    :global(.js) .journey-grid:not(:has(.is-active)) .first .stage figcaption {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+  /* Motion allowed: the photo wipes on left to right and settles; the new
+     caption fades in (opacity only, after the old one is already gone). */
+  @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+    :global(.js) .stage .photo {
+      transition: clip-path 520ms var(--ease);
+    }
+    :global(.js) .stage .photo :global(img) {
+      transform: scale(1.06);
+      transition: transform 520ms var(--ease);
+    }
+    :global(.js) .first .stage .photo :global(img),
+    :global(.js) .is-past .stage .photo :global(img),
+    :global(.js) .is-active .stage .photo :global(img) {
+      transform: none;
+    }
+    :global(.js) .is-active .stage figcaption {
+      transition: opacity 220ms var(--ease);
+    }
+  }
+  /* The rail's progress line follows the journey's scroll. */
+  @supports (animation-timeline: view()) {
     @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-      .journey-grid {
-        display: grid;
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-        column-gap: var(--gap);
-        width: min(100% - 2 * var(--margin), var(--max) - 2 * 64px);
-        margin-inline: auto;
-      }
-      .chapters,
-      .chapter,
-      .scene {
-        display: contents;
-      }
-      .chapter + .chapter {
-        margin-top: 0;
-      }
-      /* Rail: columns 1-2, riding at the vertical centre. */
-      .rail,
-      :global(.header-hidden) .rail {
-        grid-column: 1 / span 2;
-        grid-row: 1 / span var(--n);
-        align-self: start;
-        position: sticky;
-        top: 50vh;
-        transform: translateY(-50%);
-        margin: 0;
-        padding-left: 20px;
-        background: none;
-        border: 0;
-      }
-      .rail ol {
-        display: grid;
-        gap: 18px;
-        height: auto;
-        padding: 0;
-        overflow: visible;
-      }
-      .rail a {
-        position: relative;
-        text-decoration: none;
-      }
-      .rail a[aria-current='step'] {
-        text-decoration: none;
-      }
-      .rail a[aria-current='step']::before {
-        content: '';
-        position: absolute;
-        left: -20px;
-        top: 50%;
-        width: 8px;
-        border-top: 2px solid var(--ink);
-      }
-      .rail-track {
-        display: block;
-        position: absolute;
-        left: 0;
-        top: 0;
-        bottom: 0;
-        width: 2px;
-        background: var(--hairline);
-      }
-      .rail-fill {
-        display: block;
-        height: 100%;
-        background: var(--ink);
-        transform-origin: top;
+      :global(.js) .rail-fill {
         animation: rail-fill linear both;
         animation-timeline: --journey;
         animation-range: contain 0% contain 100%;
@@ -456,97 +530,6 @@ const railItems = [
         }
         to {
           transform: scaleY(1);
-        }
-      }
-      .text {
-        grid-column: 3 / span 4;
-        grid-row: var(--row);
-        min-height: 92vh;
-        padding-top: 22vh;
-        view-timeline-name: var(--tl);
-        view-timeline-axis: block;
-      }
-      .stage {
-        grid-column: 7 / -1;
-        grid-row: 1 / span var(--n);
-        position: sticky;
-        top: max(96px, calc(50vh - min(642px, 72vh) / 2 - 16px));
-        align-self: start;
-        z-index: var(--row);
-      }
-      /* The hand-on wipe: each photo wipes on left to right over the last,
-         its image settling from 1.06 to 1. The first starts revealed. */
-      .stage .photo.reveal {
-        animation: hand-on var(--ease) both;
-        animation-timeline: var(--tl);
-        animation-range: cover 27% cover 36%;
-      }
-      .stage .photo.reveal :global(img) {
-        animation: hand-on-img var(--ease) both;
-        animation-timeline: var(--tl);
-        animation-range: cover 27% cover 36%;
-      }
-      .first .stage .photo.reveal,
-      .first .stage .photo.reveal :global(img) {
-        animation: none;
-      }
-      .stage figcaption {
-        animation: hand-on-caption linear both;
-        animation-timeline: var(--tl);
-        animation-range: cover 0% cover 100%;
-      }
-      .first .stage figcaption {
-        animation-name: hand-on-caption-first;
-      }
-      .last .stage figcaption {
-        animation-name: hand-on-caption-last;
-      }
-      @keyframes hand-on {
-        from {
-          clip-path: inset(0 100% 0 0);
-        }
-        to {
-          clip-path: inset(0 0 0 0);
-        }
-      }
-      @keyframes hand-on-img {
-        from {
-          transform: scale(1.06);
-        }
-        to {
-          transform: scale(1);
-        }
-      }
-      @keyframes hand-on-caption {
-        0%,
-        30%,
-        76%,
-        100% {
-          opacity: 0;
-        }
-        36%,
-        70% {
-          opacity: 1;
-        }
-      }
-      @keyframes hand-on-caption-first {
-        0%,
-        70% {
-          opacity: 1;
-        }
-        76%,
-        100% {
-          opacity: 0;
-        }
-      }
-      @keyframes hand-on-caption-last {
-        0%,
-        30% {
-          opacity: 0;
-        }
-        36%,
-        100% {
-          opacity: 1;
         }
       }
     }

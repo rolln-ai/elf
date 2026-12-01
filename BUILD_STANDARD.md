@@ -36,6 +36,12 @@ Every build writes a short, brand-specific rationale for its type, color, layout
 
 Apply the swap test to each choice. If it could move onto a generic SaaS site or another nonprofit's site and nobody would notice, it isn't specific enough. Change the choice, or write down why it stays.
 
+## Design and art-direction process (required)
+
+Every Elf Day design critique, art-direction pass, and visual rebuild — the hub, WeeCycle, and later days — must be done by **Claude Opus 5.5** or **Fable 5.2** (use Fable when it is not at its weekly cap; otherwise Opus). Do not use Grok or Codex for design, art direction, or visual review.
+
+Before choosing or approving a visual direction, run a **Firecrawl reference scan** of current best-in-class sites (about 15–25). Pull from current Awwwards Sites of the Day or Year, Godly, Siteinspire, Minimal Gallery, and Lapa.ninja picks, plus standout work from studios such as Locomotive, Studio Freight, Basement, Resn, Active Theory, and Pentagram, and from Apple, Linear, Stripe, Teenage Engineering, and Nothing. Save screenshots and a short pattern analysis under `design-references/` (or the site's `docs/` folder) and give them to the Opus or Fable thread as inputs. Use the references to aim, not to copy. The direction still has to fit that organization's brand, content, and audience, and must pass the AI-slop audit.
+
 ## No lost paths: URL map and redirects
 
 A rebuild replaces a site people have linked to for years: search results, flyers, partner pages, PDFs in grant files, bookmarked donation forms. Every old path has to keep working or go somewhere specific. This applies to every nonprofit rebuild. The hub is a new site with no old URLs, so it skips the map but still runs the link check (see below).

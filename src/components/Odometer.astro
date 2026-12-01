@@ -1,0 +1,139 @@
+---
+// A number that rolls up like a mechanical tally counter. The final value is
+// in the HTML (and in an accessible text node), so it reads correctly with no
+// JS and no motion. CSS rolls each wheel from 0 to its digit on first paint;
+// wheels below the fold wait for the IntersectionObserver in Odometer's script.
+interface Props {
+  value: string; // already formatted, e.g. "12,480,331" or "$41.27"
+  label?: string;
+  size?: 'lg' | 'md';
+}
+const { value, label, size = 'md' } = Astro.props;
+const chars = [...value];
+const wheels = Array.from({ length: 10 }, (_, i) => i);
+---
+<span class:list={['odo', `odo--${size}`]} data-odo>
+  <span class="visually-hidden">{label ? `${label}: ${value}` : value}</span>
+  <span class="odo-face" aria-hidden="true">
+    {chars.map((c, i) =>
+      /\d/.test(c) ? (
+        <span class="wheel" data-n={c} data-i={Math.min(chars.length - i, 9)}>
+          <span class="strip">{wheels.map((d) => <span>{d}</span>)}</span>
+        </span>
+      ) : (
+        <span class="sep">{c}</span>
+      )
+    )}
+  </span>
+</span>
+
+<script>
+  const odos = document.querySelectorAll<HTMLElement>('[data-odo]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add('odo--go');
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { threshold: 0.4 }
+    );
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    for (const o of still ? [] : odos) {
+      const r = o.getBoundingClientRect();
+      if (r.top > innerHeight) {
+        o.classList.add('odo--wait');
+        io.observe(o);
+      }
+    }
+  }
+</script>
+
+<style>
+  .odo {
+    display: inline-flex;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  .odo-face {
+    display: inline-flex;
+    align-items: stretch;
+  }
+  .odo--lg {
+    font-size: var(--step-3);
+  }
+  .odo--md {
+    font-size: var(--step-2);
+  }
+  .wheel {
+    display: inline-block;
+    height: 1em;
+    width: 0.62em;
+    overflow: hidden;
+    position: relative;
+    margin-inline: 0.03em;
+    padding-block: 0.12em;
+    box-sizing: content-box;
+    border-radius: 0.12em;
+    background: linear-gradient(180deg, #0b1022 0%, #1e2850 45%, #1e2850 55%, #0b1022 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.08),
+      inset 0 -1px 0 rgb(0 0 0 / 0.5);
+    color: var(--paper);
+  }
+  .strip {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    animation: roll 1.6s var(--ease-out) both;
+  }
+  .strip > span {
+    height: 1em;
+  }
+  .sep {
+    align-self: flex-end;
+    padding-inline: 0.04em;
+    color: var(--frost-dim);
+  }
+  /* Stagger: rightmost wheels settle first, like a real counter. */
+  .wheel[data-i='1'] .strip { animation-delay: 0ms; }
+  .wheel[data-i='2'] .strip { animation-delay: 60ms; }
+  .wheel[data-i='3'] .strip { animation-delay: 120ms; }
+  .wheel[data-i='4'] .strip { animation-delay: 180ms; }
+  .wheel[data-i='5'] .strip { animation-delay: 240ms; }
+  .wheel[data-i='6'] .strip { animation-delay: 300ms; }
+  .wheel[data-i='7'] .strip { animation-delay: 360ms; }
+  .wheel[data-i='8'] .strip { animation-delay: 420ms; }
+  .wheel[data-i='9'] .strip { animation-delay: 480ms; }
+
+  .wheel[data-n='0'] .strip { translate: 0 0; }
+  .wheel[data-n='1'] .strip { translate: 0 -1em; }
+  .wheel[data-n='2'] .strip { translate: 0 -2em; }
+  .wheel[data-n='3'] .strip { translate: 0 -3em; }
+  .wheel[data-n='4'] .strip { translate: 0 -4em; }
+  .wheel[data-n='5'] .strip { translate: 0 -5em; }
+  .wheel[data-n='6'] .strip { translate: 0 -6em; }
+  .wheel[data-n='7'] .strip { translate: 0 -7em; }
+  .wheel[data-n='8'] .strip { translate: 0 -8em; }
+  .wheel[data-n='9'] .strip { translate: 0 -9em; }
+
+  @keyframes roll {
+    from {
+      translate: 0 0;
+    }
+  }
+  .odo--wait:not(.odo--go) .wheel .strip {
+    animation: none;
+    translate: 0 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .strip {
+      animation: none;
+    }
+  }
+</style>

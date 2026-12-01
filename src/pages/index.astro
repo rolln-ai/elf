@@ -1,0 +1,398 @@
+---
+import Base from '../layouts/Base.astro';
+import Sky from '../components/Sky.astro';
+import Wall from '../components/Wall.astro';
+import Odometer from '../components/Odometer.astro';
+import { getCalendar, getTotals, fmtInt, fmtUsd, DAYS_IN_MONTH } from '../lib/days';
+import { faq, steps } from '../lib/copy';
+
+const doors = await getCalendar();
+const totals = await getTotals();
+const site = Astro.site!.href.replace(/\/$/, '');
+
+const title = 'Elf Day: 31 Denver nonprofit websites, rebuilt as gifts';
+const description =
+  'Every day in December 2026, one Denver-area nonprofit gets its website rebuilt from scratch with its own words and photos. Unwrap each day for the before and after, the demo, the open-source repo, and the AI tokens it took.';
+
+const open = doors.filter((d) => d.href);
+const jsonLd = [
+  {
+    '@type': 'WebSite',
+    '@id': `${site}/#website`,
+    name: 'Elf Day',
+    url: `${site}/`,
+    description,
+    inLanguage: 'en-US',
+    publisher: { '@id': `${site}/#rolln` },
+  },
+  {
+    '@type': 'Organization',
+    '@id': `${site}/#rolln`,
+    name: 'rolln',
+    url: 'https://www.rolln.ai/',
+  },
+  {
+    '@type': 'ItemList',
+    name: 'Elf Day 2026 calendar',
+    numberOfItems: open.length,
+    itemListElement: open.map((d, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `${site}${d.href}`,
+      name: `December ${d.day}: ${d.entry!.org.name}`,
+    })),
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  og="home"
+  ogAlt="Elf Day: a wall of wrapped parcels on wooden shelves under a starry Front Range sky, one for each day of December."
+  jsonLd={jsonLd}
+>
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <Sky />
+    <div class="wrap hero-inner">
+      <p class="kicker">December 2026 · Denver, Colorado</p>
+      <h1 id="hero-title">
+        <span class="h1-main">Elf&nbsp;Day</span>
+        <span class="h1-sub">31 Denver nonprofit websites, rebuilt as gifts</span>
+      </h1>
+      <p class="lede">
+        Every day in December, <a href="https://www.rolln.ai/" rel="noopener">rolln</a> rebuilds one Denver-area
+        nonprofit’s website from scratch. The rebuild uses the organization’s own words and photos, and the
+        whole project gets handed over. Each parcel on the wall opens to a rebuild: the before and after, the
+        demo, the open-source repo, and the AI tokens it took.
+      </p>
+      <div class="cta-row">
+        <a class="btn" href="#calendar">
+          Open the wall
+          <svg aria-hidden="true"><use href="#i-star" /></svg>
+        </a>
+        <a class="btn btn--quiet" href="#how">How a gift is made</a>
+      </div>
+
+      <dl class="tally" aria-label="Running totals">
+        <div>
+          <dt>Gifts unwrapped</dt>
+          <dd><Odometer value={`${totals.published}`} size="md" /><span class="of">of {DAYS_IN_MONTH}</span></dd>
+        </div>
+        <div>
+          <dt>Tokens spent</dt>
+          <dd><Odometer value={fmtInt(totals.tokens)} size="md" /></dd>
+        </div>
+        <div>
+          <dt>At list price</dt>
+          <dd><Odometer value={fmtUsd(totals.usd)} size="md" /></dd>
+        </div>
+      </dl>
+      {totals.published === 0 && (
+        <p class="tally-note">The tally starts when the first gift is unwrapped on December 1.</p>
+      )}
+    </div>
+  </section>
+
+  <section class="workshop" id="calendar" aria-labelledby="wall-title">
+    <div class="wrap">
+      <header class="section-head">
+        <h2 id="wall-title">The workshop wall</h2>
+        <p>
+          One parcel for each day of December. A lit parcel has been unwrapped. A glowing, rattling one is
+          still on the workbench. The rest are still wrapped.
+        </p>
+      </header>
+      <Wall doors={doors} />
+    </div>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <header class="section-head">
+        <h2 id="how-title">How a gift is made</h2>
+        <p>Every rebuild, and this hub, follows the same <a href="https://github.com/rolln-ai/elf/blob/main/BUILD_STANDARD.md" rel="noopener">build standard</a>.</p>
+      </header>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="step" data-step={i + 1}>
+            <span class="step-num" aria-hidden="true">{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap narrow">
+      <h2 id="faq-title">Questions</h2>
+      {faq.map((f) => (
+        <details>
+          <summary><h3>{f.q}</h3></summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    min-height: min(100svh, 980px);
+    padding-block: clamp(6rem, 14vh, 9rem) clamp(9rem, 22vw, 16rem);
+    display: grid;
+    align-items: center;
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+  }
+  h1 {
+    margin-block: 0.6rem 1.2rem;
+  }
+  .h1-main {
+    display: block;
+    font-size: var(--step-5);
+    font-weight: 800;
+    line-height: 0.88;
+    letter-spacing: -0.03em;
+    color: var(--paper);
+    font-variation-settings: 'SOFT' 100;
+    text-shadow: 0 0 40px rgb(255 214 140 / 0.25);
+  }
+  .h1-sub {
+    display: block;
+    margin-top: 0.6rem;
+    max-width: 22ch;
+    font-size: var(--step-2);
+    font-weight: 500;
+    color: var(--candle-glow);
+    font-variation-settings: 'SOFT' 50;
+  }
+  .lede {
+    max-width: var(--measure);
+    font-size: var(--step-1);
+    line-height: 1.55;
+    color: var(--frost);
+  }
+  .lede a {
+    color: var(--paper);
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-block: 2rem 2.6rem;
+  }
+
+  .tally {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.4rem;
+    margin: 0;
+  }
+  .tally div {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .tally dt {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--frost-dim);
+  }
+  .tally dd {
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  .of {
+    font-family: var(--font-mono);
+    color: var(--frost-dim);
+  }
+  .tally-note {
+    margin-top: 1rem;
+    font-size: var(--step--1);
+    color: var(--frost-dim);
+  }
+
+  .section-head {
+    max-width: var(--measure);
+    margin-bottom: clamp(1.5rem, 4vw, 2.75rem);
+  }
+  .section-head h2 {
+    font-size: var(--step-4);
+    margin-bottom: 0.75rem;
+  }
+  .section-head p {
+    color: var(--frost);
+  }
+
+  .workshop {
+    position: relative;
+    padding-block: clamp(2rem, 6vw, 4rem) clamp(4rem, 10vw, 7rem);
+    background:
+      radial-gradient(70% 50% at 50% 0%, rgb(255 197 97 / 0.07), transparent 70%),
+      linear-gradient(180deg, var(--night-1), #121a36 60%, var(--night-1));
+  }
+
+  .how {
+    padding-block: clamp(4rem, 10vw, 7rem);
+    background: var(--paper);
+    color: var(--ink);
+    position: relative;
+  }
+  .how::before {
+    /* torn paper edge */
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -14px;
+    height: 15px;
+    background: var(--paper);
+    clip-path: polygon(0 60%, 4% 20%, 9% 70%, 14% 30%, 19% 80%, 25% 25%, 31% 65%, 37% 15%, 43% 70%, 49% 35%, 55% 80%, 61% 20%, 67% 60%, 73% 25%, 79% 75%, 85% 30%, 91% 70%, 96% 20%, 100% 55%, 100% 100%, 0 100%);
+  }
+  .how .section-head p {
+    color: var(--ink-soft);
+  }
+  .how a {
+    color: var(--cranberry);
+  }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    counter-reset: step;
+  }
+  .step {
+    position: relative;
+    padding: 1.5rem 1.4rem 1.6rem;
+    background: #fffaf0;
+    border-radius: var(--radius);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.8) inset,
+      0 14px 30px -18px rgb(60 30 10 / 0.45);
+    rotate: -0.6deg;
+    transition: rotate 400ms var(--ease-spring), translate 400ms var(--ease-spring);
+  }
+  .step:nth-child(even) {
+    rotate: 0.7deg;
+  }
+  .step:hover {
+    rotate: 0deg;
+    translate: 0 -4px;
+  }
+  .step-num {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    margin-bottom: 0.9rem;
+    border-radius: 50%;
+    background: var(--cranberry);
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.3rem;
+    box-shadow: 0 0 0 4px #fffaf0, 0 0 0 6px var(--cranberry);
+  }
+  .step:nth-child(2) .step-num { background: var(--pine); box-shadow: 0 0 0 4px #fffaf0, 0 0 0 6px var(--pine); }
+  .step:nth-child(3) .step-num { background: var(--kraft-deep); box-shadow: 0 0 0 4px #fffaf0, 0 0 0 6px var(--kraft-deep); }
+  .step:nth-child(4) .step-num { background: var(--night-3); box-shadow: 0 0 0 4px #fffaf0, 0 0 0 6px var(--night-3); }
+  .step h3 {
+    font-size: var(--step-1);
+    margin-bottom: 0.5rem;
+  }
+  .step p {
+    color: var(--ink-soft);
+    font-size: var(--step-0);
+  }
+
+  .faq {
+    padding-block: clamp(4rem, 10vw, 7rem);
+    background: var(--night-1);
+  }
+  .narrow {
+    width: min(100% - 2 * var(--gutter), 52rem);
+  }
+  .faq h2 {
+    font-size: var(--step-4);
+    margin-bottom: 1.5rem;
+  }
+  details {
+    border-top: 1px solid var(--night-3);
+  }
+  details:last-of-type {
+    border-bottom: 1px solid var(--night-3);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 56px;
+    padding-block: 1rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '';
+    flex: none;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-right: 2.5px solid var(--candle);
+    border-bottom: 2.5px solid var(--candle);
+    rotate: 45deg;
+    translate: 0 -3px;
+    transition: rotate 300ms var(--ease-spring);
+  }
+  details[open] summary::after {
+    rotate: 225deg;
+    translate: 0 3px;
+  }
+  summary h3 {
+    font-size: var(--step-1);
+    font-weight: 600;
+  }
+  details p {
+    max-width: var(--measure);
+    padding-bottom: 1.4rem;
+    color: var(--frost);
+  }
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 380ms var(--ease-out),
+      content-visibility 380ms allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+  @supports (interpolate-size: allow-keywords) {
+    .faq {
+      interpolate-size: allow-keywords;
+    }
+  }
+</style>

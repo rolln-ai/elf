@@ -1,0 +1,88 @@
+---
+const isHome = Astro.url.pathname === '/';
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Elf Day home">
+      <svg class="brand-star" aria-hidden="true"><use href="#i-star" /></svg>
+      <span class="brand-word">Elf&nbsp;Day</span>
+    </a>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href={isHome ? '#calendar' : '/#calendar'}>The wall</a></li>
+        <li><a href={isHome ? '#how' : '/#how'}>How it works</a></li>
+        <li>
+          <a href="https://github.com/rolln-ai/elf" rel="noopener">
+            Repo<svg class="ext" aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 20;
+    padding-block: 0.9rem;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--paper);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    min-height: 44px;
+  }
+  .brand-star {
+    width: 1.6rem;
+    height: 1.6rem;
+    color: var(--candle);
+    transition: transform 600ms var(--ease-spring);
+  }
+  .brand:hover .brand-star {
+    transform: rotate(72deg) scale(1.1);
+  }
+  ul {
+    display: flex;
+    gap: clamp(0.25rem, 2vw, 1.5rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2em;
+    min-height: 44px;
+    padding-inline: 0.35rem;
+    color: var(--frost);
+    text-decoration: none;
+    font-size: var(--step--1);
+    font-weight: 600;
+  }
+  nav a:hover {
+    color: var(--paper);
+    text-decoration: underline;
+  }
+  .ext {
+    width: 0.9em;
+    height: 0.9em;
+  }
+  @media (max-width: 30rem) {
+    nav li:first-child {
+      display: none;
+    }
+  }
+</style>

@@ -4,6 +4,17 @@ Every day in December, one Denver-area nonprofit site is rebuilt from scratch â€
 
 The hub may be indexed. Every nonprofit demo is noindexed (`noindex, nofollow` meta tag and `X-Robots-Tag` header) so it does not compete with the organization's own site.
 
+## The hub
+
+The repo root is the hub: an Astro site with one parcel per day of December. Each day is a JSON file in `src/content/days/`.
+
+```sh
+pnpm install && pnpm dev    # http://localhost:4321
+```
+
+- Add or update a day: [docs/adding-a-day.md](docs/adding-a-day.md)
+- Run, deploy, and maintain the hub: [HANDOFF.md](HANDOFF.md)
+
 ## How a build ships
 
 Follow [BUILD_STANDARD.md](BUILD_STANDARD.md). In short:

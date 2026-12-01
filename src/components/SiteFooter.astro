@@ -1,0 +1,67 @@
+---
+const year = 2026;
+---
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div class="sign">
+      <p class="sign-line">
+        Made in Denver by <a href="https://www.rolln.ai/" rel="noopener">rolln</a>, one gift a day, December {year}.
+      </p>
+      <p class="small">
+        Every rebuild is a demo for its nonprofit. Demo sites carry <code>noindex</code> so they never compete with
+        the organization's own site in search.
+      </p>
+    </div>
+    <div class="small">
+      <p><strong>About the numbers.</strong> Token counts come from each build's <code>usage.json</code>, which sums the build thread and both review threads. Dollar amounts are what those tokens would cost at public API list prices (<a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener">Anthropic</a>, <a href="https://developers.openai.com/api/docs/pricing" rel="noopener">OpenAI</a>), not what was paid.</p>
+    </div>
+    <ul class="links">
+      <li><a href="https://github.com/rolln-ai/elf" rel="noopener">Hub source on GitHub</a></li>
+      <li><a href="/sitemap-index.xml">Sitemap</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    padding-block: 3.5rem 3rem;
+    background: var(--night-0);
+    color: var(--frost);
+    border-top: 1px solid var(--night-3);
+  }
+  .cols {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+  .sign-line {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    color: var(--paper);
+    margin-bottom: 0.6rem;
+  }
+  .small {
+    font-size: var(--step--1);
+    color: var(--frost-dim);
+  }
+  .small strong {
+    color: var(--frost);
+  }
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+  }
+  .links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.25rem;
+    align-content: start;
+  }
+  .links a {
+    display: inline-block;
+    padding-block: 0.4rem;
+  }
+</style>

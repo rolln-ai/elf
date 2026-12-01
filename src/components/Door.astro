@@ -1,0 +1,491 @@
+---
+import { Image } from 'astro:assets';
+import { wrapFor, type CalendarDoor } from '../lib/days';
+
+interface Props {
+  door: CalendarDoor;
+}
+const { door } = Astro.props;
+const w = wrapFor(door.day);
+const name = door.entry?.org.name;
+const monthDay = `December ${door.day}`;
+const label =
+  door.status === 'published'
+    ? `${monthDay}: ${name}. Unwrap this gift.`
+    : door.status === 'building'
+      ? `${monthDay}: ${name}. In the workshop now.`
+      : `${monthDay}: still wrapped.`;
+const Tag = door.href ? 'a' : 'div';
+const peek = door.status === 'published' ? door.entry?.after : undefined;
+---
+<li
+  class="door"
+  data-status={door.status}
+  data-paper={w.paper}
+  data-shape={w.shape}
+  data-tilt={w.tilt}
+  data-date={door.date}
+  data-day={door.day}
+>
+  <Tag class="door-hit" href={door.href}>
+    <span class="visually-hidden">{label}</span>
+    <span class="parcel" aria-hidden="true" data-gift={door.status !== 'upcoming' ? door.day : undefined}>
+      <span class="glow"></span>
+      {peek && (
+        <span class="peek">
+          <Image src={peek.src} alt="" width={180} widths={[180, 360]} sizes="180px" loading="lazy" decoding="async" />
+        </span>
+      )}
+      <span class="box"></span>
+      <span class="lid">
+        <svg class="bow" data-bow={w.bow}><use href="#i-bow" /></svg>
+      </span>
+      <span class="tag">
+        <span class="tag-num">{door.day}</span>
+      </span>
+      {door.status === 'building' && (
+        <span class="sparks"><i></i><i></i><i></i><i></i></span>
+      )}
+      <span class="today-badge">Today</span>
+    </span>
+    {name && (
+      <span class="label" aria-hidden="true">
+        <span class="label-name">{name}</span>
+        <span class="label-state">{door.status === 'published' ? 'Unwrapped' : 'In the workshop'}</span>
+      </span>
+    )}
+  </Tag>
+</li>
+
+<style>
+  .door {
+    position: relative;
+    height: 100%;
+    list-style: none;
+    --tilt: 0deg;
+    --lid-h: 19%;
+  }
+  .door[data-tilt='-2'] { --tilt: -2.5deg; }
+  .door[data-tilt='-1'] { --tilt: -1.2deg; }
+  .door[data-tilt='1'] { --tilt: 1.2deg; }
+  .door[data-tilt='2'] { --tilt: 2.5deg; }
+
+  .door[data-shape='0'] { --pw: 62%; --ph: 50%; }
+  .door[data-shape='1'] { --pw: 48%; --ph: 64%; }
+  .door[data-shape='2'] { --pw: 76%; --ph: 40%; }
+  .door[data-shape='3'] { --pw: 58%; --ph: 56%; }
+
+  /* Six wrapping papers, each with its own ribbon. */
+  .door[data-paper='0'] {
+    --wrap: radial-gradient(circle at 30% 40%, rgb(0 0 0 / 0.12) 0 1px, transparent 1.5px) 0 0 / 9px 9px,
+      radial-gradient(circle at 70% 80%, rgb(255 255 255 / 0.14) 0 1px, transparent 1.5px) 0 0 / 13px 13px, var(--kraft);
+    --ribbon: var(--cranberry);
+  }
+  .door[data-paper='1'] {
+    --wrap: radial-gradient(circle, rgb(255 246 230 / 0.9) 0 1.6px, transparent 2.2px) 0 0 / 12px 12px,
+      radial-gradient(circle, rgb(255 246 230 / 0.9) 0 1.6px, transparent 2.2px) 6px 6px / 12px 12px, var(--cranberry);
+    --ribbon: var(--paper);
+  }
+  .door[data-paper='2'] {
+    --wrap: repeating-linear-gradient(45deg, var(--pine) 0 7px, var(--pine-hi) 7px 10px, var(--pine) 10px 17px, #e9d9b6 17px 19px);
+    --ribbon: var(--candle);
+  }
+  .door[data-paper='3'] {
+    --wrap: radial-gradient(circle, var(--gold) 0 1.2px, transparent 1.8px) 0 0 / 16px 16px,
+      radial-gradient(circle, #fff7dd 0 0.8px, transparent 1.3px) 8px 8px / 16px 16px, var(--night-3);
+    --ribbon: var(--cranberry-hi);
+  }
+  .door[data-paper='4'] {
+    --wrap: repeating-linear-gradient(0deg, transparent 0 11px, rgb(184 41 63 / 0.42) 11px 13px),
+      repeating-linear-gradient(90deg, transparent 0 11px, rgb(40 90 75 / 0.38) 11px 13px), var(--paper);
+    --ribbon: var(--pine);
+  }
+  .door[data-paper='5'] {
+    --wrap: conic-gradient(from 45deg, rgb(143 102 57 / 0.38) 25%, transparent 0 50%, rgb(143 102 57 / 0.38) 0 75%, transparent 0) 0 0 / 14px 14px,
+      var(--gold);
+    --ribbon: var(--cranberry);
+  }
+
+  .door-hit {
+    position: absolute;
+    inset: 0;
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 10px;
+  }
+  .door-hit:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .parcel {
+    position: absolute;
+    left: 50%;
+    bottom: calc(var(--plank) - 1px);
+    width: var(--pw);
+    height: var(--ph);
+    translate: -50% 0;
+    rotate: var(--tilt);
+    transform-origin: 50% 100%;
+    transition:
+      translate 420ms var(--ease-spring),
+      rotate 420ms var(--ease-spring);
+  }
+
+  .box,
+  .lid {
+    position: absolute;
+    background:
+      linear-gradient(90deg, transparent calc(50% - 0.42em), var(--ribbon) 0 calc(50% + 0.42em), transparent 0),
+      var(--wrap);
+  }
+  .box {
+    inset: var(--lid-h) 0 0;
+    z-index: 2;
+    border-radius: 2px 2px 3px 3px;
+    background:
+      linear-gradient(180deg, transparent calc(56% - 0.42em), var(--ribbon) 0 calc(56% + 0.42em), transparent 0),
+      linear-gradient(90deg, transparent calc(50% - 0.42em), var(--ribbon) 0 calc(50% + 0.42em), transparent 0),
+      var(--wrap);
+    box-shadow:
+      inset 0 -12px 18px -12px rgb(0 0 0 / 0.5),
+      inset 10px 0 14px -12px rgb(255 255 255 / 0.25),
+      inset -10px 0 14px -10px rgb(0 0 0 / 0.3),
+      0 12px 14px -10px rgb(0 0 0 / 0.7);
+  }
+  .door[data-shape='3'] .box {
+    border-radius: 3px 3px 40% 40% / 3px 3px 14% 14%;
+  }
+  .lid {
+    top: 0;
+    left: -5%;
+    right: -5%;
+    height: calc(var(--lid-h) + 3px);
+    z-index: 3;
+    border-radius: 3px;
+    box-shadow:
+      inset 0 2px 0 rgb(255 255 255 / 0.22),
+      inset 0 -4px 6px -3px rgb(0 0 0 / 0.45),
+      0 4px 6px -3px rgb(0 0 0 / 0.45);
+    transform-origin: 85% 100%;
+    transition: transform 520ms var(--ease-spring);
+  }
+  .bow {
+    position: absolute;
+    left: 50%;
+    bottom: 55%;
+    width: clamp(30px, 62%, 70px);
+    height: auto;
+    aspect-ratio: 64 / 40;
+    translate: -50% 0;
+    color: var(--ribbon);
+    filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.35));
+    transition: scale 420ms var(--ease-spring);
+  }
+  .bow[data-bow='1'] {
+    rotate: -8deg;
+  }
+  .bow[data-bow='2'] {
+    rotate: 6deg;
+    scale: 0.9;
+  }
+
+  .tag {
+    position: absolute;
+    z-index: 4;
+    left: -10%;
+    bottom: 10%;
+    display: grid;
+    justify-items: start;
+    gap: 0.1em;
+    min-width: 2.4em;
+    padding: 0.35em 0.6em 0.4em 0.95em;
+    background: linear-gradient(180deg, #fffaf0, var(--paper-2));
+    color: var(--ink);
+    border-radius: 3px 6px 6px 3px;
+    clip-path: polygon(0.55em 0, 100% 0, 100% 100%, 0.55em 100%, 0 50%);
+    box-shadow: 0 3px 6px rgb(0 0 0 / 0.35);
+    rotate: -6deg;
+    transform-origin: 0 50%;
+    font-size: clamp(0.72rem, calc(var(--cell) * 0.085), 0.95rem);
+    line-height: 1.1;
+  }
+  .tag::before {
+    /* the punched hole */
+    content: '';
+    position: absolute;
+    left: 0.42em;
+    top: 50%;
+    width: 0.32em;
+    height: 0.32em;
+    margin-top: -0.16em;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.55);
+  }
+  .tag-num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.85em;
+    line-height: 0.95;
+    font-variant-numeric: lining-nums;
+  }
+
+  .glow {
+    position: absolute;
+    left: -45%;
+    right: -45%;
+    top: -70%;
+    height: 120%;
+    z-index: 0;
+    background: radial-gradient(ellipse 50% 45% at 50% 70%, rgb(255 214 140 / 0.55), transparent 70%);
+    opacity: 0;
+    transition: opacity 400ms ease;
+  }
+
+  .peek {
+    position: absolute;
+    z-index: 1;
+    left: 12%;
+    right: 12%;
+    bottom: 42%;
+    height: 78%;
+    overflow: hidden;
+    border-radius: 4px;
+    border-top: 5px solid #d9d4cc;
+    background: #fff;
+    rotate: -5deg;
+    box-shadow: 0 6px 14px rgb(0 0 0 / 0.4);
+    transition: translate 520ms var(--ease-spring);
+  }
+  .peek :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .today-badge {
+    position: absolute;
+    z-index: 5;
+    top: -34%;
+    left: 50%;
+    translate: -50% 0;
+    padding: 0.15em 0.6em;
+    border-radius: 999px;
+    background: var(--candle);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    display: none;
+  }
+
+
+  /* Shelf-edge label for open days, hanging off the plank like a shop tag. */
+  .label {
+    position: absolute;
+    z-index: 6;
+    left: 50%;
+    top: calc(100% - var(--plank) + 5px);
+    translate: -50% 0;
+    rotate: -1.5deg;
+    display: grid;
+    justify-items: center;
+    max-width: calc(100% - 8px);
+    padding: 0.25em 0.7em 0.3em;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #fffaf0, var(--paper-2));
+    color: var(--ink);
+    box-shadow: 0 4px 8px rgb(0 0 0 / 0.45);
+    font-size: clamp(0.7rem, calc(var(--cell) * 0.07), 0.9rem);
+    line-height: 1.15;
+    text-align: center;
+    transform-origin: 50% 0;
+    transition: rotate 500ms var(--ease-spring);
+  }
+  .label::before {
+    /* the pin */
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 1px 1px rgb(0 0 0 / 0.5);
+  }
+  .label-name {
+    max-width: 100%;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    font-weight: 700;
+  }
+  .label-state {
+    font-family: var(--font-mono);
+    font-size: 0.78em;
+    color: var(--ink-soft);
+  }
+  @container (max-width: 33rem) {
+    .label-state {
+      display: none;
+    }
+  }
+  .door[data-status='building'] .label-state {
+    color: var(--cranberry);
+  }
+  a.door-hit:hover .label,
+  a.door-hit:focus-visible .label {
+    rotate: 2deg;
+  }
+
+  /* Workshop sparks rising from a gift that is still being made. */
+  .sparks {
+    position: absolute;
+    inset: -40% 10% 60%;
+    z-index: 1;
+  }
+  .sparks i {
+    position: absolute;
+    bottom: 0;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--candle-glow);
+    box-shadow: 0 0 6px 1px var(--candle);
+    opacity: 0;
+    animation: rise 2.6s ease-out infinite;
+  }
+  .sparks i:nth-child(1) { left: 20%; animation-delay: 0s; }
+  .sparks i:nth-child(2) { left: 48%; animation-delay: 0.7s; }
+  .sparks i:nth-child(3) { left: 70%; animation-delay: 1.3s; }
+  .sparks i:nth-child(4) { left: 35%; animation-delay: 1.9s; }
+  @keyframes rise {
+    0% { opacity: 0; translate: 0 0; }
+    15% { opacity: 1; }
+    100% { opacity: 0; translate: 6px -60px; scale: 0.4; }
+  }
+
+  /* ── States ─────────────────────────────────────────────────────── */
+  .door[data-status='upcoming'] .parcel {
+    filter: saturate(0.7) brightness(0.72);
+  }
+  .door[data-status='upcoming'] .lid::after {
+    /* a dusting of snow on wrapped days */
+    content: '';
+    position: absolute;
+    inset: -3px 4% auto;
+    height: 6px;
+    border-radius: 6px 6px 2px 2px;
+    background: #f4f7ff;
+    opacity: 0.85;
+  }
+
+  .door[data-status='building'] .glow {
+    opacity: 0.9;
+    animation: flicker 3.2s ease-in-out infinite alternate;
+  }
+  .door[data-status='building'] .lid {
+    animation: jiggle 4.8s var(--ease-out) infinite;
+  }
+
+  .door[data-status='published'] .glow {
+    opacity: 1;
+    animation: flicker 4s ease-in-out infinite alternate;
+  }
+  .door[data-status='published'] .lid {
+    transform: translate(34%, -70%) rotate(24deg);
+  }
+
+  .door[data-today] .today-badge {
+    display: block;
+  }
+  .door[data-today] .glow {
+    opacity: 1;
+  }
+
+  /* ── Interaction ───────────────────────────────────────────────── */
+  a.door-hit:hover .parcel,
+  a.door-hit:focus-visible .parcel {
+    translate: -50% -10px;
+    rotate: calc(var(--tilt) * -1.4);
+  }
+  a.door-hit:hover .bow,
+  a.door-hit:focus-visible .bow {
+    scale: 1.12;
+  }
+  a.door-hit:hover .tag,
+  a.door-hit:focus-visible .tag {
+    animation: swing 900ms var(--ease-out);
+  }
+  a.door-hit:hover .glow,
+  a.door-hit:focus-visible .glow {
+    opacity: 1;
+  }
+  .door[data-status='building'] a.door-hit:hover .lid,
+  .door[data-status='building'] a.door-hit:focus-visible .lid {
+    animation: none;
+    transform: translate(6%, -26%) rotate(9deg);
+  }
+  .door[data-status='published'] a.door-hit:hover .peek,
+  .door[data-status='published'] a.door-hit:focus-visible .peek {
+    translate: 0 -12%;
+  }
+
+  @keyframes swing {
+    0% { rotate: -6deg; }
+    30% { rotate: 7deg; }
+    55% { rotate: -9deg; }
+    80% { rotate: -4deg; }
+    100% { rotate: -6deg; }
+  }
+  @keyframes jiggle {
+    0%, 84%, 100% { transform: none; }
+    87% { transform: translateY(-5px) rotate(-4deg); }
+    90% { transform: translateY(-2px) rotate(3deg); }
+    93% { transform: translateY(-4px) rotate(-2deg); }
+    96% { transform: none; }
+  }
+  @keyframes flicker {
+    0% { opacity: 0.75; }
+    40% { opacity: 1; }
+    65% { opacity: 0.85; }
+    100% { opacity: 1; }
+  }
+
+  /* Scroll-driven arrival, where supported. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .door {
+        animation: arrive linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 70%;
+      }
+      @keyframes arrive {
+        from {
+          opacity: 0;
+          translate: 0 26px;
+        }
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sparks {
+      display: none;
+    }
+    .glow,
+    .lid,
+    .tag {
+      animation: none !important;
+    }
+  }
+</style>

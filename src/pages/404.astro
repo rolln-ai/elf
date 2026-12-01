@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Sky from '../components/Sky.astro';
+---
+<Base
+  title="Not on the wall: Elf Day"
+  description="This page isn't on the Elf Day wall. Head back to the workshop to see every day of December."
+  og="home"
+  ogAlt="Elf Day: wrapped parcels on a wooden shelf under a starry Front Range sky."
+  robots="noindex"
+>
+  <section class="lost">
+    <Sky />
+    <div class="wrap inner">
+      <p class="kicker">404</p>
+      <h1>This parcel isn’t on the wall.</h1>
+      <p>It may not be wrapped yet, or the link has a typo.</p>
+      <a class="btn" href="/#calendar">Back to the workshop</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .lost {
+    position: relative;
+    isolation: isolate;
+    min-height: 90svh;
+    display: grid;
+    align-items: center;
+    padding-block: 7rem 12rem;
+  }
+  .inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+  h1 {
+    font-size: var(--step-4);
+    max-width: 16ch;
+  }
+</style>

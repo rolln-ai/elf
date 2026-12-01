@@ -1,0 +1,68 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+/**
+ * One JSON file per day in src/content/days/, named NN-slug.json.
+ * See docs/adding-a-day.md. Every fact in here must come from the
+ * nonprofit's own site, the rebuild's repo, or its usage.json.
+ */
+const shot = (image: any) =>
+  z.object({
+    src: image(),
+    alt: z.string().min(8),
+    /** Where the screenshot came from and when, e.g. "weecycle.org, Nov 30 2026". */
+    caption: z.string().optional(),
+  });
+
+const usage = z.object({
+  totalTokens: z.number().int().nonnegative(),
+  input: z.number().int().nonnegative().default(0),
+  output: z.number().int().nonnegative().default(0),
+  cacheRead: z.number().int().nonnegative().default(0),
+  cacheWrite: z.number().int().nonnegative().default(0),
+  usdEquivalent: z.number().nonnegative(),
+  models: z.array(z.string()).default([]),
+  threadCount: z.number().int().nonnegative().default(0),
+  sessionCount: z.number().int().nonnegative().default(0),
+  pricingAsOf: z.string().optional(),
+  pricingSources: z.array(z.url()).default([]),
+  generatedAt: z.string().optional(),
+});
+
+const days = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/days' }),
+  schema: ({ image }) =>
+    z.object({
+      day: z.number().int().min(1).max(31),
+      slug: z.string().regex(/^[a-z0-9-]+$/),
+      /**
+       * upcoming  – door stays wrapped, no page
+       * building  – door opens to a "still in the workshop" page
+       * published – full unwrap: demo, repo, before/after, tokens
+       */
+      status: z.enum(['upcoming', 'building', 'published']),
+      org: z.object({
+        name: z.string(),
+        url: z.url(),
+        /** Neighborhood or city, only if the org states it. */
+        place: z.string().optional(),
+      }),
+      /** A sentence or two quoted or closely taken from the org's own site. */
+      about: z.string().optional(),
+      aboutSource: z.url().optional(),
+      demoUrl: z.url().optional(),
+      repoUrl: z.url().optional(),
+      stack: z.array(z.string()).default([]),
+      /** What the rebuild fixed, from the rebuild's README or HANDOFF. */
+      changes: z.array(z.string()).default([]),
+      before: shot(image).optional(),
+      after: shot(image).optional(),
+      /** Path (repo-relative) or https URL of the build's usage.json. */
+      usageSource: z.string().optional(),
+      usage: usage.optional(),
+      publishedAt: z.string().optional(),
+    }),
+});
+
+export const collections = { days };

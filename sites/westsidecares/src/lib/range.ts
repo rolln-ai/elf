@@ -57,8 +57,6 @@ const fill = (pts: [number, number][], bottom: number) => `${smooth(pts)} L1000 
 
 /** The front ridge: the band's own top edge. */
 export const frontPath = fill(RIDGE, 200);
-/** The same ridge with ground below the trail's lowest point, for the close of the page. */
-export const endPath = fill(RIDGE, 232);
 
 // The ranges behind are the same mountain, seen again further off: the
 // middle one mirrored, its peak to the right of the band's; the far one wider
@@ -71,77 +69,73 @@ export const midPath = fill(MID, 320);
 export const farPath = fill(FAR, 320);
 
 /**
- * The trail, up the face of the front ridge to its summit: a long traverse in,
- * from beyond the right-hand edge, two switchbacks, then the last pitch. Each
- * leg is straight and climbs; each turn is a round hairpin (the two legs
- * arrive already apart, so it never comes to a point). It keeps below the
- * crest and above the band's words at every width.
+ * The trail, up the face of the band to its summit. It is drawn in its own
+ * box at true proportions (never stretched), anchored so it ends 6 px below
+ * the summit, and sized from the width of the screen.
+ *
+ * Three legs that shorten as they climb (about 100%, 62% and 38% of the
+ * box), each bowed a little, joined by round hairpins. It comes up from the
+ * left, under the gentle shoulder, where the crest is shallow.
+ *
+ * It is shown from 1100 px, where the band's face is deep enough. Below that
+ * the band's words sit 60 to 100 px under the summit, two hairpins of 10 px
+ * or more leave the legs no room to climb, and the drawing became a ribbon,
+ * so narrower screens have the ranges alone.
+ * Units: the first leg is 420 long. x is measured from the summit, y down
+ * from the trail's end.
  */
-const LEGS: [[number, number], [number, number]][] = [
-  [[1000, 192], [505, 152]],
-  [[512, 130], [560, 112]],
-  [[552, 94], [450, 66]],
-];
-const TURN = 22;
-function unit([ax, ay]: [number, number], [bx, by]: [number, number]): [number, number] {
-  const l = Math.hypot(bx - ax, by - ay);
-  return [(bx - ax) / l, (by - ay) / l];
-}
 type Pt = [number, number];
-type Seg = Pt[]; // two points for a line, four for a cubic
-function trailFrom(legs: typeof LEGS, [sx, sy]: Pt): Seg[] {
-  const segs: Seg[] = [[legs[0][0], legs[0][1]]];
-  for (let i = 1; i < legs.length; i++) {
-    const [, q] = legs[i - 1];
-    const [p, n] = legs[i];
-    const din = unit(legs[i - 1][0], q);
-    const dout = unit(p, n);
-    segs.push([q, [f(q[0] + din[0] * TURN), f(q[1] + din[1] * TURN)], [f(p[0] - dout[0] * TURN), f(p[1] - dout[1] * TURN)], p]);
-    segs.push([p, n]);
-  }
-  // The last pitch bends up to the summit.
-  const [a, b] = legs[legs.length - 1];
-  const dl = unit(a, b);
-  segs.push([b, [f(b[0] + dl[0] * 35), f(b[1] + dl[1] * 35)], [sx + 5, sy + 22], [sx + 5, sy + 4]]);
-  return segs;
-}
-const segs = trailFrom(LEGS, SUMMIT);
-export const trailPath =
-  `M${segs[0][0].join(' ')}` + segs.map((g) => (g.length === 2 ? ` L${g[1].join(' ')}` : ` C${g.slice(1).map((q) => q.join(' ')).join(' ')}`)).join('');
+type Leg = [number, number, number, number];
+type Shape = { legs: Leg[]; r: number; sag: number[] };
+const TRAIL: Shape = { legs: [[-320, 140, 100, 112], [100, 86, -160, 58], [-160, 32, 0, 0]], r: 13, sag: [-7, 7, 6] };
 
-/**
- * The trail's length on screen, as CSS. The box is stretched to the page
- * width and the ridge height, and the line keeps a constant width
- * (non-scaling stroke), so browsers measure its dashes on screen, not in the
- * path's own units. This adds up the stretched pieces with hypot(): x in
- * container units (the box is a size container), y in --ridge-h.
- */
-function samples(): Pt[] {
-  const out: Pt[] = [segs[0][0]];
-  for (const g of segs) {
-    if (g.length === 2) out.push(g[1]);
-    else {
-      const [p0, c1, c2, p3] = g;
-      for (let i = 1; i <= 10; i++) {
-        const t = i / 10;
-        const u = 1 - t;
-        out.push([
-          u * u * u * p0[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * p3[0],
-          u * u * u * p0[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * p3[1],
-        ]);
-      }
-    }
-  }
+/** Cubic pieces: each leg bowed by `sag` (positive bows down), each turn a round hairpin of radius r. */
+function pieces({ legs, r, sag }: Shape): Pt[][] {
+  const bowed = legs.map(([x0, y0, x1, y1], i): Pt[] => {
+    const dx = x1 - x0;
+    const dy = y1 - y0;
+    const len = Math.hypot(dx, dy);
+    const [nx, ny] = [-dy / len, dx / len];
+    const k = (ny > 0 ? 1 : -1) * sag[i] * (4 / 3);
+    return [[x0, y0], [x0 + dx / 3 + nx * k, y0 + dy / 3 + ny * k], [x0 + (2 * dx) / 3 + nx * k, y0 + (2 * dy) / 3 + ny * k], [x1, y1]];
+  });
+  const unit = ([ax, ay]: Pt, [bx, by]: Pt): Pt => {
+    const l = Math.hypot(bx - ax, by - ay);
+    return [(bx - ax) / l, (by - ay) / l];
+  };
+  const out: Pt[][] = [];
+  const h = (4 * r) / 3;
+  bowed.forEach((g, i) => {
+    out.push(g);
+    const next = bowed[i + 1];
+    if (!next) return;
+    // The turn leaves along the leg's own end tangent and joins the next along its start tangent: no kinks.
+    const din = unit(g[2], g[3]);
+    const dout = unit(next[0], next[1]);
+    const [a, b] = [g[3], next[0]];
+    out.push([a, [a[0] + din[0] * h, a[1] + din[1] * h], [b[0] - dout[0] * h, b[1] - dout[1] * h], b]);
+  });
   return out;
 }
-const pts = samples();
-export const trailLength =
-  'calc(1.02 * (' +
-  pts
-    .slice(1)
-    .map(([x, y], i) => `hypot(${f(Math.abs(x - pts[i][0]) / 10)}cqw, calc(var(--ridge-h) * ${+(Math.abs(y - pts[i][1]) / 200).toFixed(4)}))`)
-    .join(' + ') +
-  '))';
+const at = (g: Pt[], t: number): Pt => {
+  const u = 1 - t;
+  return [0, 1].map((j) => u * u * u * g[0][j] + 3 * u * u * t * g[1][j] + 3 * u * t * t * g[2][j] + t * t * t * g[3][j]) as Pt;
+};
+export type Trail = { d: string; viewBox: string; /** box width and height, and the end point, per 420 units */ w: number; h: number; ex: number; ey: number; /** path length per 420 units */ len: number };
+function trail(shape: Shape): Trail {
+  const gs = pieces(shape);
+  const pts = gs.flatMap((g) => Array.from({ length: 33 }, (_, i) => at(g, i / 32)));
+  let len = 0;
+  for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  const pad = 4;
+  const x0 = Math.min(...pts.map((p) => p[0])) - pad;
+  const y0 = Math.min(...pts.map((p) => p[1])) - pad;
+  const x1 = Math.max(...pts.map((p) => p[0])) + pad;
+  const y1 = Math.max(...pts.map((p) => p[1])) + pad;
+  const d = `M${gs[0][0].map(f).join(' ')}` + gs.map((g) => ` C${g.slice(1).map((q) => q.map(f).join(' ')).join(' ')}`).join('');
+  return { d, viewBox: `${f(x0)} ${f(y0)} ${f(x1 - x0)} ${f(y1 - y0)}`, w: (x1 - x0) / 420, h: (y1 - y0) / 420, ex: -x0 / 420, ey: -y0 / 420, len: len / 420 };
+}
+export const trailShape = trail(TRAIL);
 
 /** The band's mask: the smooth front ridge as a data URI. */
 export const ridgeMask =

@@ -1,23 +1,23 @@
 # The climb: art direction
 
-**Current version: v4, "the range" (this section).** v3 and v3b (the margin trail) and v1 and v2 (the walkers, signposts and cairn) are kept below as history. None of them is in the build.
+**Current version: v4, "the range" (this section), revised after its independent review ([design-review-v4.md](design-review-v4.md)).** v3 and v3b (the margin trail) and v1 and v2 (the walkers, signposts and cairn) are kept below as history. None of them is in the build.
 
 ## v4. The range
 
-- Thread: Day 2, design and build, on Claude Opus 5.5. Written Wednesday, Dec 2, 2026 (America/Denver). Not deployed: it waits for an independent review.
+- Thread: Day 2, design and build, on Claude Opus 5.5. Written Wednesday, Dec 2, 2026 (America/Denver), and revised the same day after the review failed the first build (`8ea0617`). This section describes the revised build. What the review changed is in v4.10. Not deployed: it waits for the next review.
 - Brief, from Haydn, on v3b (t74u): "These added animations are terrible slop. Make them better." Earlier (t73u) he called the signposts "super cheesy" and asked for "a fun scroller that goes with you". He likes the band from the header down through the green mountains.
 - The manager's fallback, which v4 starts from: one fine trail line that draws with scroll, and gentle layered-ridge parallax. Add only what clearly improves it.
-- Files: `src/lib/range.ts` (every shape), `src/components/MountainBand.astro` (the ranges behind the band, the trail over it, the band's smooth mask), `src/components/RangeEnd.astro` (the closing ridge), two lines in `src/pages/index.astro`.
+- Files: `src/lib/range.ts` (every shape), `src/components/MountainBand.astro` (the ranges behind the band, the trail over it, the band's smooth mask), `src/components/RangeEnd.astro` (the closing ridge), `--range-far` and `--range-mid` in `src/styles/global.css`, two lines in `src/pages/index.astro`.
 
 ### v4.1 Concept
 
 **The logo's mountain, three times over, and one path up it.**
 
-Where the hero ends, the green band rises as before, its top edge the logo's ridgeline. Behind it two more ranges now stand in paler greens, the way a printed landscape steps back into haze. The middle range is the same ridge mirrored, so its peak sits to the right of the band's. The far range is the same ridge again, wider and higher, its peak between the two, like the big mountain behind the foothills. While the band passes, the ranges behind drift a few pixels against it. That small difference in speed is the only depth cue.
+Where the hero ends, the green band rises as before, its top edge the logo's ridgeline. Behind it two more ranges stand in paler greens, the way a printed landscape steps back into haze. The middle range is the same ridge mirrored, so its peak sits to the right of the band's. The far range is the same ridge again, wider and higher, its peak between the two, like the big mountain behind the foothills. While the band passes, the ranges behind drift a few pixels against it. That small difference in speed is the only depth cue.
 
-On the band's green face one fine paper-white line draws itself as you scroll: a long traverse in from the right-hand edge, two hairpin switchbacks, and a last pitch to the summit. It finishes while the band is in the middle of the screen. Then it stays.
+On screens 1100 px and wider, one fine paper-white line draws itself up the band's face as you scroll. It runs a long traverse, a hairpin, a shorter traverse, a second hairpin, and a last short pitch, and ends just under the summit. It finishes while the band is in the middle of the screen, and then it stays. Narrower screens have the ranges alone (v4.5).
 
-At the end of the page the same ridge comes back once, small and pale, as the ground the footer stands on. The same trail, now in ink, draws to its top before the page runs out.
+The footer stands on the same ridge, in the far range's pale green. The page ends where it began, on that shape, with nothing moving.
 
 Nothing else on the page moves.
 
@@ -31,27 +31,28 @@ Nothing else on the page moves.
 | The N-shaped climbs across each section gap and the margin legs | The diagonals cut across the reading order five times. On desktop the legs framed the page like a scroll indicator |
 | The heading rules that drew in as the dot passed | Motion on content the reader is trying to read |
 | The rising-marker logic (`--trail-h0`, `--trail-step`, `--trail-cross`, the stepped resting lines, the 360 px give-back) | It only existed to move the dot |
-| The green summit strip above the footer with the paper route | Replaced by one pale ridge, without a marker |
+| The green summit strip above the footer with the paper route | Replaced by the footer's own ridge edge |
 | `Stage.astro`, `Summit.astro`, `src/lib/trail.ts`, the generated keyframes in the page head, every `--trail-*` and `--summit-h` token, the `overflow-x: clip` the moving pieces needed | Nothing uses them |
+| (After the review) the stretched trail, the closing ink trail, the trail on screens under 1100 px | See v4.10 |
 
 A grep of `src/` and the built home page finds no `trail__`, `summit__`, `stage--`, walker, cairn, signpost, pine or contour code. The v1/v2 walkers, cairn and signposts were already gone in v3 and stay gone.
 
 ### v4.3 The drawing
 
-| Layer | Shape | Color | Height at 1440 |
+| Layer | Shape | Color (lightness L*) | Size at 1440 |
 | --- | --- | --- | --- |
-| Far range | Logo ridge stretched 1.3 times about its summit, peak at 52% of the width, lifted 92 units | Sage 30% into stucco, about `#dcdcc6` | Peak 57 px above the band's top |
-| Middle range | Logo ridge mirrored, peak at 69%, 85% height, lifted 24 units | Sage 72% into stucco, about `#b2bf91` | Shows only right of the band's summit |
-| Front | The band itself, its mask now the smooth ridge | The band's own greens, unchanged | 140 px ridge box, as before |
-| Trail | Traverse, two switchbacks, last pitch | Paper at 72%, 1.25 px (1 px on phones), round caps and joins | Below the crest along its whole length; 18 px or more above the band's words and panel (24 px at 1920, 94 px at 1024, 25 px at 390, 20 px at 320) |
-| Closing ridge | The front ridge with 32 units of ground under the trail | The far range's color | 80 px plus ground |
-| Closing trail | The same path | Ink at 42%, 1 px | |
+| Far range | Logo ridge stretched 1.3 times about its summit, peak at 52% of the width, lifted 92 units | Sage 46% into stucco, `#c8d1ae` (82.3) | Peak 57 px above the band's top |
+| Middle range | Logo ridge mirrored, peak at 69%, 85% height, lifted 24 units | Sage, `#93ab6e` (66.9) | Shows only right of the band's summit |
+| Front | The band itself, its mask now the smooth ridge | The band's own greens, unchanged (47 to 52 as rendered) | 140 px ridge box, as before |
+| Trail (1100 px and up) | Three bowed legs and two hairpins, drawn at true proportions | Paper at 72%, 1.25 px, round caps and joins | Legs 420, 260 and 162 px; 433 px across with the turns; turn radius 13 px; ends 6 px under the summit |
+| Closing ridge | The front ridge, as the footer's top edge | The far range's green, which the footer takes on this page | 80 px |
 
-- All three ridges come from the logo's traced points through one Catmull-Rom curve, so the band's top edge has no facets at 1440 any more (v3 used the straight-segment polyline). The ranges behind are resampled every 20 units, so they are smooth too.
+- The page's tones step down from stucco: 95.3, far 82.3, middle 66.9, band about 47 as rendered. Steps of 13, 15 and 20. The review asked for the far range at 38%. I measured that at 84.4, which left the first step the smallest (11, 17.5, 20), so I took it to 46%. Footer text on it is 10.1:1 (ink) and 5.45:1 (secondary ink).
+- All three ridges come from the logo's traced points through one Catmull-Rom curve, so the band's top edge has no facets. The ranges behind are resampled every 20 units.
 - Flat fills only. No gradients, glows, outlines or blur are added. The band keeps its existing grain and light sweep.
-- The tones step evenly from stucco to the band: stucco, far, middle, green. They overlap the way paper layers do, with no lines between them.
-- The switchback turns are round hairpins. The two legs arrive apart, and each turn's handles run on along its leg, so a turn never comes to a point. Each leg climbs, and the whole path rises the entire way (it is monotonic in height).
-- One coordinate box (1000 units wide, the band's ridge 200 units tall) holds every shape. It stretches to the page width and the band's ridge height, so the layers line up with the band's mask at every width.
+- **The trail is never stretched.** It has its own box with a fixed aspect (`preserveAspectRatio="xMidYMin meet"`), sized from `--bw: clamp(200px, 30vw, 420px)`, which is the first leg's width on screen. The box is anchored so the path ends 6 px under the summit (37.2% across the band, 5% down its ridge box). From 1100 to 1440 px the whole drawing scales evenly with the screen: 330 px wide at 1100, 420 px from 1400.
+- **The shape.** It comes up from the left, under the gentle shoulder, where the crest is shallow. The legs shorten as they climb (about 100%, 62% and 38% of the first). They climb more steeply as they go: about 4°, then 6°, then 11°. Each leg bows 6 to 7 px at 1440 (5 to 6 px at 1100). The bottom leg bows up, away from the band's words; the upper two bow down, away from the crest. The turns are hairpins of radius 13 units, 10.2 px at 1100 and 13 px at 1440. Each turn leaves a leg along that leg's own end tangent, so nothing kinks. The last pitch runs straight on to the summit, with no hook.
+- **It stays clear of everything.** Measured from the drawn geometry (`scripts/trail-check.mjs`): 24 px from the band's words at 1440 and 1920, 61 at 1280 and 68 at 1100. It is 202 px from the hours panel at 1440 (158 at 1100, 265 at 1920), and below the crest along its whole length.
 
 ### v4.4 Motion
 
@@ -59,54 +60,68 @@ A grep of `src/` and the built home page finds no `trail__`, `summit__`, `stage-
 | --- | --- | --- | --- |
 | Far range drift | `view-timeline` on the ranges' box | The whole time it is on screen | `transform: translateY`, from -32 to +32 px desktop, -8 to +8 px phones |
 | Middle range drift | Same | Same | Half the far range: ±16 px desktop, ±4 px phones |
-| Band trail draws | `view-timeline` on the trail's box | From the ridge entering at about 85% down the screen to its summit about 40% down | `stroke-dashoffset` |
-| Closing trail draws | `view-timeline` on the closing ridge | Finishes when the ridge is halfway up the screen, before the page can end | `stroke-dashoffset` |
+| Trail draws (1100 px and up) | `view-timeline` on the band's ridge box | From the ridge entering about 85% down the screen to its summit about 40% down | `stroke-dashoffset` |
 
 - At rest (band centered) the ranges sit at zero, which is also the still picture.
 - Linear throughout. It is the scroll position, so there is nothing to ease.
-- **Why the trail's length is computed in CSS.** The trail keeps a constant width on a stretched box (`vector-effect: non-scaling-stroke`). Chromium, WebKit and Firefox then all measure dashes on screen, not in the path's own units. `pathLength` is wrong by the stretch factor: at 1440 the line stopped about 60% of the way up. So `trailLength` in `range.ts` writes the on-screen length as a sum of `hypot()` terms, with x in container units and y in `--ridge-h`. The dash and offset use it, with 2% to spare. All three engines draw the full line at 320, 390, 1024, 1440 and 1920 (`scripts/trail-check.mjs`).
+- **The dash length is in px.** The trail keeps a constant line width at any size (`vector-effect: non-scaling-stroke`). Chromium, WebKit and Firefox then all measure dashes on screen, not in the path's own units, so `pathLength` cannot be used. Now that the box is scaled evenly, the on-screen length is just the path's length times the scale. `range.ts` measures the path once at build time, and the CSS multiplies by `--bw` (with 2% to spare). All three engines draw the full line, from 100% undrawn at the top of the page to 0% at the end.
 
-### v4.5 Phones
+### v4.5 Phones and tablets
 
-- Both ranges stay. They are small (the ridge box is 70 px) and they make the band.
-- Drift is a quarter of desktop: far ±8 px, middle ±4 px.
-- The trail is 1 px.
-- The closing ridge is 44 px plus ground. The footer is taller than the screen, so the closing trail finishes while the ridge is mid-screen, and then the ridge scrolls away.
+- Both ranges stay. Drift is a quarter of desktop: far ±8 px, middle ±4 px.
+- **No trail under 1100 px.** Below 1100 the band's words sit 60 to 100 px under the summit. I drew a second, narrower trail for those widths and checked it at 3x. Two hairpins of 10 px or more left no room for the legs to climb, and it read as a stacked ribbon at 1024, 390 and 320. The review's rule was to remove a trail that reads as a scribble, so I removed it there. The ranges alone make a cleaner band on a phone. The trail returns from 1100, where the band goes two-column and the face is deep enough.
 
 ### v4.6 Reduced motion, no script, older browsers
 
-One still picture: the ranges at rest and both trails drawn to the top. All motion sits inside `@supports (animation-timeline: view())` and `prefers-reduced-motion: no-preference`. Nothing needs JavaScript. With the script off, the motion still runs, because it is CSS.
+One still picture: the ranges at rest and the trail drawn to the top (1100 px and up). All motion sits inside `@supports (animation-timeline: view())` and `prefers-reduced-motion: no-preference`. Nothing needs JavaScript. With the script off, the motion still runs, because it is CSS.
 
 ### v4.7 Accessibility
 
-The ranges, the trail and the closing ridge are three `aria-hidden="true"` elements with `pointer-events: none` and `focusable="false"` SVGs. Nothing in them can be focused. They add no words.
+- The ranges, the trail and the closing ridge are three `aria-hidden="true"` elements with `pointer-events: none` and `focusable="false"` SVGs. Nothing in them can be focused. They add no words.
+- axe 4.14.1 and 4.10.3 report 0 violations at 1440, 1024, 390 and 320. Three fixes, two of them to faults that were already in v3b:
+  - **Hero portrait row:** now `tabindex="0"` with an `aria-label`, like the gallery row (`scrollable-region-focusable`). It has no `role="group"`: on the `<ul>` that would leave its `<li>`s without a list, which is its own axe violation (`listitem`).
+  - **Preview banner:** now an `<aside aria-label="Preview notice">` (`region`). Not "About this preview": the footer's section already has that name, and two landmarks with one name break `landmark-unique`.
+  - **Service Area block on the home page:** a labelled `<section>` instead of an `<aside>` nested in a section. That clears `landmark-complementary-is-top-level`, which axe 4.10 reports.
 
-### v4.8 Self-scoring
+### v4.8 Self-scoring (after the review)
 
-Scored 1 to 5, honestly, from the frames in `evidence-v4/` and the videos.
+Scored 1 to 5 from the frames in `evidence-v4/`, at 3x where it matters.
 
 | Against | Score | Notes |
 | --- | --- | --- |
-| "Slop" (Haydn, t74u) | 4 | No mascot, marker, ticks, props, glows or pulses. One idea, one place. The risk left is that layered-mountain parallax is a familiar move. What keeps it from being generic: the ridges are their own logo, the palette is their own, and the motion is ±32 px at most |
-| "Cheesy" (Haydn, t73u) | 5 | Nothing literal. No figure, sign, label, tree or arrival effect |
-| Codrops Seam Transitions / Canopy | 3 | Same principle: the landscape lives at the seam between hero and band. Canopy's seam is denser and more inventive. Here there is one seam on purpose |
-| Chrome scroll-driven Baseline demo | 4 | CSS only, compositor-friendly, reversible, no script |
-| Tuscan Journey | 3 | The landscape as wayfinding, at a much smaller scale. A single path up the logo is the only journey cue |
-| Santioni (two-color discipline) | 4 | Four greens from the existing palette, paper and ink. No new color |
-| Alethia (quiet earnest org) | 4 | The page reads as calm. Motion is only where the color already is |
-| Still (ink-wash flatness) | 4 | Flat tonal planes stepped back by value. No outline on any ridge |
-| "Goes with you through the whole site" (t73u) | 2 | Deliberately traded away. v4 has motion at the band and a quiet echo at the end, not a companion for the whole page. Every earlier attempt at a companion became the slop he objected to. If he still wants one, a reviewer should say so before anything is added |
+| "Slop" (Haydn, t74u) | 4 | One idea, one place. The trail now reads as a mountain switchback at 3x, not a Z. Layered-mountain parallax is still a familiar move. What keeps it specific is that the ridges are their own logo, the palette is theirs, and the motion is ±32 px at most |
+| "Cheesy" (Haydn, t73u) | 5 | Nothing literal. No figure, sign, label, tree, marker or arrival effect |
+| Codrops Seam Transitions / Canopy | 3 | The landscape lives at the seam between hero and band, and now at the footer's edge too |
+| Chrome scroll-driven Baseline demo | 4 | CSS only, reversible, no script |
+| Santioni (two-color discipline) | 4 | Four greens from the existing palette, and paper. The footer's green is one of them. No new color |
+| Still (ink-wash flatness) | 4 | Flat tonal planes, more evenly stepped now. No outline on any ridge |
+| "Goes with you through the whole site" (t73u) | 2 | Deliberately traded away. Motion at the band, and the same ridge where the page ends. If Haydn still wants a companion, say so before anything is added |
 
-Two things a reviewer may question:
+What a reviewer may question:
 
-- **The closing ridge.** It is the one thing beyond the manager's fallback. I kept it because it closes the page on the same shape it opened with, and it is pale and still once drawn. If it reads as a footer graphic, delete `<RangeEnd>` from `index.astro`. Nothing else depends on it.
-- **The trail starts off-screen right.** On wide screens it enters at the right edge just under the crest, so it reads as coming from beyond the page. On a 1920 screen that first traverse is long (about 950 px).
+- **No trail under 1100 px.** See v4.5. If the reviewer prefers a trail on tablets and phones, the band would need more room under its ridge (a taller `--ridge-h` or more padding on top). That changes the spacing Haydn has accepted, so I did not do it.
+- **The footer is green on the home page only.** Inner pages keep the stucco footer and its hairline. That is deliberate (only the home page has the range), but it means the footer differs between pages.
+- **The far tone is 46%, not 38%** (v4.3).
 
 ### v4.9 Turn it off or tune it
 
-- `enabled: false` in `src/lib/range.ts` removes the ranges, both trails and the closing ridge. The band keeps its smooth top edge.
-- `--drift` on `.landscape` sets the travel (the far range moves twice it). `--far` and `--mid` set the two tones.
-- The trail's corners are `LEGS` in `range.ts`. Keep each leg climbing and below the crest. `scripts/trail-check.mjs` fails if the trail comes within 12 px of the band's words, if the far range reaches the caption above, or if either trail is not complete when it should be.
+- `enabled: false` in `src/lib/range.ts` removes the ranges, the trail and the closing ridge. The band keeps its smooth top edge, and the footer goes back to stucco with its hairline.
+- To drop only the trail, delete the `.ascent` block from `MountainBand.astro`. To drop only the footer's ridge, delete `<RangeEnd>` from `index.astro`.
+- `--drift` on `.landscape` sets the travel (the far range moves twice it). `--range-far` and `--range-mid` in `global.css` set the two tones. Keep footer text at 4.5:1 on `--range-far`.
+- The trail's corners are `TRAIL` in `range.ts` (units: the first leg is 420 long, x from the summit, y down from the end). `scripts/trail-check.mjs` fails if the trail comes within 18 px of the band's words or 32 px of the hours panel, is wider than 460 px, does not end 6 px under the summit, shows under 1100 px, or does not draw completely. It also fails if the far range reaches the caption, if the closing ridge is not the footer's top edge, or if anything scrolls sideways.
+
+### v4.10 What the independent review changed
+
+| Review item | Change | Deviation |
+| --- | --- | --- |
+| 1, unstretched trail | Own box, fixed aspect, anchored 6 px under the summit, `--bw: clamp(200px, 30vw, 420px)`, legs about 100/62/38%, turns 10.2 to 13 px radius, no hook, paper 72%, 1.25 px, computed px length | Shown from 1100 px only (v4.5) |
+| 2, start on the band, bowed legs | Starts on the band's face (x 216 at 1440), longest leg 420 px, every leg bowed 6 to 7 px at 1440 (5 to 6 at 1100); 24 px or more from text, 202 px from the hours panel at 1440 | None |
+| 3, closing ridge | The footer takes the far tone on the home page; the ridge is its top edge, with no gap or hairline; footer text 10.1:1 and 5.45:1 | None |
+| 4, one trail | The ink trail on the closing ridge is gone | None |
+| 5, tonal steps | Middle range 100% sage; far range 46% | 46%, not 38%: at 38% the first step was still the smallest (v4.3) |
+| 6, hero row | `tabindex="0"` and `aria-label` | No `role="group"` (v4.7) |
+| 7, banner landmark | `<aside aria-label="Preview notice">` | The label differs (v4.7). Also changed the Service Area `<aside>` to a `<section>` |
+| 8, Neighbors | From 1100 px the remark centers on the statements, sets at up to 44 px, and the last statement has no rule; the attribution is balanced | None |
 
 ---
 

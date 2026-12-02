@@ -7,7 +7,12 @@
 import Week from './Week.astro';
 import { site, hours, phoneHref } from '../lib/data';
 import { clock } from '../lib/status';
-import { range, ridgeMask, midPath, farPath, trailPath, trailLength } from '../lib/range';
+import { range, ridgeMask, midPath, farPath, trailShape, type Trail } from '../lib/range';
+
+// The trail's box, its anchor (its end, 6 px under the summit) and its length, all as
+// multiples of --bw, the width of its first leg on screen.
+const place = (t: Trail) =>
+  `--w:${t.w.toFixed(4)};--h:${t.h.toFixed(4)};--ex:${t.ex.toFixed(4)};--ey:${t.ey.toFixed(4)};--l:${t.len.toFixed(4)}`;
 
 const first = hours.days[0];
 const opens = first ? clock(first.opens).replace(' am', '').replace(' pm', '') : '';
@@ -55,7 +60,7 @@ const closes = first ? clock(first.closes).replace(' am', '').replace(' pm', '')
 {
   range.enabled && (
     <div class="ascent" aria-hidden="true">
-      <svg viewBox="0 0 1000 200" preserveAspectRatio="none" focusable="false"><path d={trailPath} style={`--len:${trailLength}`} /></svg>
+      <svg class="ascent__trail" viewBox={trailShape.viewBox} preserveAspectRatio="xMidYMin meet" style={place(trailShape)} focusable="false"><path d={trailShape.d} /></svg>
     </div>
   )
 }
@@ -73,8 +78,6 @@ const closes = first ? clock(first.closes).replace(' am', '').replace(' pm', '')
     --ridge-h: clamp(70px, 10vw, 140px);
     /* How far the ranges drift either side of rest: the far one twice the middle. */
     --drift: 4px;
-    --far: color-mix(in oklab, var(--sage) 30%, var(--stucco));
-    --mid: color-mix(in oklab, var(--sage) 72%, var(--stucco));
     position: relative;
     isolation: isolate;
   }
@@ -101,12 +104,11 @@ const closes = first ? clock(first.closes).replace(' am', '').replace(' pm', '')
     overflow: visible;
   }
   .range__layer--far {
-    fill: #dcdcc6;
-    fill: var(--far);
+    fill: #c8d1ae;
+    fill: var(--range-far);
   }
   .range__layer--mid {
-    fill: #b2bf91;
-    fill: var(--mid);
+    fill: var(--range-mid);
   }
   /* The trail: the band's ridge box again, over the band. */
   .ascent {
@@ -117,13 +119,19 @@ const closes = first ? clock(first.closes).replace(' am', '').replace(' pm', '')
     height: var(--ridge-h);
     z-index: 2;
     pointer-events: none;
-    /* The trail's length is measured in this box's width (see trailLength). */
-    container-type: inline-size;
   }
-  .ascent svg {
+  /* The trail is drawn at true proportions in its own box, never stretched.
+     --bw is its first leg's width on screen; the box ends 6 px under the
+     summit, which is 37.2% across the band and 5% down its ridge box. */
+  .ascent__trail {
+    --bw: clamp(200px, 30vw, 420px);
+    --len: calc(var(--l) * var(--bw) * 1.02);
+    position: absolute;
     display: block;
-    width: 100%;
-    height: 100%;
+    width: calc(var(--w) * var(--bw));
+    height: calc(var(--h) * var(--bw));
+    left: calc(37.2% - var(--ex) * var(--bw));
+    top: calc(var(--ridge-h) * 0.05 + 6px - var(--ey) * var(--bw));
     overflow: visible;
     fill: none;
     stroke: var(--paper);
@@ -132,12 +140,14 @@ const closes = first ? clock(first.closes).replace(' am', '').replace(' pm', '')
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  .ascent path {
+  /* A constant line width at any size; browsers then measure its dashes on screen, hence --len in px. */
+  .ascent__trail path {
     vector-effect: non-scaling-stroke;
   }
-  @media (max-width: 699px) {
-    .ascent svg {
-      stroke-width: 1;
+  /* Narrower screens: the ranges alone (see TRAIL in range.ts). */
+  @media (max-width: 1099px) {
+    .ascent {
+      display: none;
     }
   }
 
@@ -162,7 +172,7 @@ const closes = first ? clock(first.closes).replace(' am', '').replace(' pm', '')
       .ascent {
         view-timeline: --ascent block;
       }
-      .ascent path {
+      .ascent__trail path {
         stroke-dasharray: var(--len) var(--len);
         animation: range-draw linear both;
         animation-timeline: --ascent;

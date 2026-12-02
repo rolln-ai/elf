@@ -18,7 +18,7 @@ const capId = `${id ?? variant}-caption`;
 ---
 
 <figure class:list={['fence', `fence--${variant}`]} id={id} aria-labelledby={capId}>
-  <ul class="fence__row" tabindex={variant === 'gallery' ? 0 : undefined} aria-label={variant === 'gallery' ? `${caption}: swipe or scroll for more` : undefined}>
+  <ul class="fence__row" tabindex="0" aria-label={`${caption}: swipe or scroll for more`}>
     {
       portraits.map((p, i) => (
         <li class:list={['fence__item', { 'is-short': variant === 'hero' && (i === 1 || i === 3) }]}>

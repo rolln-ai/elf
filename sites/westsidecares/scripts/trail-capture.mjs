@@ -4,6 +4,7 @@
 //   node scripts/trail-capture.mjs [base-url] [out-dir] [what] [prefix]   (prefix defaults to v4-)
 //
 // what: "look" (frames only), "video" (only the scroll-throughs) or "all" (the committed evidence set, the default).
+// BEFORE=<url> also captures Neighbors from that site as ${prefix}before-<width>-neighbors.png.
 // Playwright comes from the repository root.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -47,13 +48,13 @@ if (what !== 'video') {
       await to(page, (max * f) / 100);
       await page.screenshot({ path: `${out}/${pre}${w}-p${String(f).padStart(3, '0')}.png` });
     }
-    // The band as it rises: entering, part-drawn, arrived (its ridge box at 85%, 62% and 38% down the screen).
+    // The band as it rises: entering, part-drawn, arrived (the band's top at 85%, 62% and 38% down the screen).
     for (const [name, at] of [['band-a', 0.85], ['band-b', 0.62], ['band-c', 0.38]]) {
-      await to(page, Math.max(0, await yFor(page, '.ascent', at)));
+      await to(page, Math.max(0, await yFor(page, '.band', at)));
       await page.screenshot({ path: `${out}/${pre}${w}-${name}.png` });
     }
     // Close-ups of the band's ridge and of the ending.
-    await to(page, Math.max(0, await yFor(page, '.ascent', 0.38)));
+    await to(page, Math.max(0, await yFor(page, '.band', 0.38)));
     const band = await page.evaluate(() => { const r = document.querySelector('.range').getBoundingClientRect(); const a = document.querySelector('.band__inner').getBoundingClientRect(); return { x: 0, y: Math.max(0, r.top - 24), width: innerWidth, height: Math.min(innerHeight, a.top + 40) - Math.max(0, r.top - 24) }; });
     await page.screenshot({ path: `${out}/${pre}${w}-closeup-band.png`, clip: band });
     await to(page, max);
@@ -78,11 +79,24 @@ if (what !== 'video') {
     await ctx.close();
   }
 
+  if (process.env.BEFORE) {
+    for (const w of [1440, 390]) {
+      const [width, height] = SIZES[w];
+      const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: w < 700 ? 2 : 1, reducedMotion: 'reduce' });
+      const page = await ctx.newPage();
+      await page.goto(process.env.BEFORE + '/', { waitUntil: 'networkidle' });
+      await page.locator('.home-neighbors').scrollIntoViewIfNeeded();
+      await page.waitForTimeout(600);
+      await page.locator('.home-neighbors').screenshot({ path: `${out}/${pre}before-${w}-neighbors.png` });
+      await ctx.close();
+    }
+  }
+
   // Reduced motion, no script, and both: the band and the end.
   for (const w of [1440, 390]) {
     for (const [name, c] of [['reduced', { reducedMotion: 'reduce' }], ['nojs', { javaScriptEnabled: false }], ['nojs-reduced', { javaScriptEnabled: false, reducedMotion: 'reduce' }]]) {
       const { ctx, page } = await open(w, c);
-      await to(page, Math.max(0, await yFor(page, '.ascent', 0.5)));
+      await to(page, Math.max(0, await yFor(page, '.band', 0.5)));
       await page.screenshot({ path: `${out}/${pre}${w}-${name}-band.png` });
       await to(page, Math.max(0, await yFor(page, '.range-end', 0.5)));
       await page.screenshot({ path: `${out}/${pre}${w}-${name}-end.png` });

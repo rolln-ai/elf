@@ -2,7 +2,19 @@
 
 All on Wednesday, Dec 2, 2026 (America/Denver), branch `t3/day-02-westsidecares`.
 
-## v4, the range (not deployed; waiting for independent review)
+## v4, after its independent review (not deployed; waiting for the next review)
+
+The review ([design-review-v4.md](design-review-v4.md)) failed `8ea0617` on craft, reference fit, slop and two axe violations. The ridges stay; the trail and the closing ridge were redone.
+
+- The trail is redrawn in its own unstretched box, anchored 6 px under the summit. It has three bowed legs (420, 260 and 162 px at 1440) and two round hairpins (13 px radius), and starts on the band's face. It is 24 px from the words and 202 px from the hours panel at 1440.
+- No trail under 1100 px. A narrower version read as a ribbon at 1024, 390 and 320, so those widths show the ranges alone.
+- The footer takes the far range's green on the home page, and the closing ridge is its top edge. The ink trail on it is gone, so there is one trail on the page.
+- Tones: the middle range is full sage, the far range sage 46% into stucco. Lightness 95, 82, 67, about 47.
+- axe: the hero portrait row is focusable and labelled, the preview banner is a labelled `<aside>`, and the home page's Service Area block is a `<section>`. 0 violations at four widths.
+- Neighbors from 1100 px: the remark centers on the statements, sets at up to 44 px, and loses the rule under the last statement. The attribution is balanced.
+- `trail-check.mjs` checks the new rules. `trail-capture.mjs` also saves the live v3b Neighbors for comparison. `evidence-v4/` is regenerated.
+
+## v4, the range (`8ea0617`, failed review)
 
 After Haydn's feedback on v3b (t74u): "These added animations are terrible slop. Make them better."
 

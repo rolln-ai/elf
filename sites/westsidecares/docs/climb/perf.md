@@ -1,8 +1,71 @@
 # The climb: performance
 
-**Current version: v4, the range.** v3b, v3, v1 and v2 measurements are kept below as history.
+**Current version: v4, the range, revised after its review.** The first v4 build (`8ea0617`), v3b, v3, v1 and v2 are kept below as history.
 
-## v4, measured Wednesday, Dec 2, 2026 (America/Denver), on localhost
+## v4 after the review, measured Wednesday, Dec 2, 2026 (America/Denver), on localhost
+
+The build is served by `node scripts/serve-local.mjs` (port 4330), with Lighthouse 13.6.0 and Playwright's Chromium, three runs each. It is not deployed, so these are local numbers. Compare them with the first v4 and the v3b local numbers in the next section, not with the live-host numbers further down.
+
+### Lighthouse, home page
+
+| | Mobile, simulated | Mobile, real throttling | Desktop |
+| --- | --- | --- | --- |
+| Performance | 95, 95, 96 | 100, 100, 100 | 100, 100, 100 |
+| LCP | 3.00, 2.93, 2.85 s | 1.66, 1.66, 1.65 s | 0.54 s ×3 |
+| CLS | 0.0007, 0.0007, 0 | 0.0415 ×3 | 0.0016 ×3 |
+| TBT | 0 ms | 0 ms | 0 ms |
+| FCP | 0.80, 0.79, 0.77 s | 0.79, 0.80, 0.79 s | 0.21 s |
+| Accessibility, best practices | 100, 100 | 100, 100 | 100, 100 |
+
+The same as the first v4 build. The simulated mobile LCP is still Lighthouse's estimate rather than the page; the next section explains why. The 0.0415 CLS under real throttling is the same in v3b.
+
+### Main thread and scroll
+
+- **Load:** no long tasks in 8 of 8 loads (390×844, 2x, CPU slowed 4x). The first v4 build had one 56 to 60 ms task in about 3 of 8.
+- **Scroll:** `scripts/trail-perf.mjs`, three twelve-second scrolls of the whole page. 0 long tasks on load and while scrolling, 0 layout shift, 722 frames, 95th-percentile gap 16.7 ms, longest 16.8 ms.
+
+### Accessibility
+
+axe-core 4.14.1 and 4.10.3, the whole home page, injected with the CSP bypassed in the test browser only:
+
+| Width | v3b (live) | v4 now |
+| --- | --- | --- |
+| 1440 | `region` (`.demo-note`) | 0 |
+| 1024 | `region` | 0 |
+| 390 | `region`, `scrollable-region-focusable` (hero row) | 0 |
+| 320 | `region`, `scrollable-region-focusable` | 0 |
+
+### Checks (`scripts/trail-check.mjs`)
+
+All pass in Chromium at 1920, 1440, 1280, 1100, 1024, 390 and 320, WebKit at 1440 and Firefox at 1440:
+
+| Width | Trail | To the words | To the hours panel | Far range under the caption at full drift |
+| --- | --- | --- | --- | --- |
+| 1920 | 433 px across, ends 6.0 px under the summit | 24 px | 265 px | 39 px |
+| 1440 | 433 px, 6.0 px | 24 px | 202 px | 39 px |
+| 1280 | 396 px, 6.0 px | 61 px | 181 px | 31 px |
+| 1100 | 340 px, 6.0 px | 68 px | 158 px | 22 px |
+| 1024, 390, 320 | not shown | | | 18, 19, 19 px |
+
+Also checked at every row:
+
+- **Ranges and trail:** drift within ±32 px (±8 on phones). Where the trail is shown, it is 100% undrawn at the top of the page and complete by the end.
+- **Closing ridge:** the same color as the footer, with no gap.
+- **Accessibility:** the three layers are `aria-hidden` and nothing in them is focusable.
+- **Reduced motion:** no animation runs and the trail is solid.
+- **Overflow:** no sideways scroll.
+
+### Other checks
+
+- `pnpm check`: 0 errors, 0 warnings (3 existing deprecation hints). `node scripts/tests/status.test.mjs`: 9 cases pass.
+- `vercel.json` untouched.
+- Page height (still picture): 6,195 px at 1440, 6,406 at 1024, 7,661 at 390, 8,314 at 320.
+
+---
+
+## v4 as first built (`8ea0617`, superseded)
+
+### v4 first build, measured Wednesday, Dec 2, 2026 (America/Denver), on localhost
 
 v4 is not deployed, so both builds were measured locally, side by side. Both are `pnpm build` served by `node scripts/serve-local.mjs`. v4 is this branch on port 4330. v3b is commit `461c2ab` (the deployed v3b) in a separate worktree on port 4331. Lighthouse 13.6.0 with Playwright's Chromium, three runs each. Local numbers are not comparable with the live-host numbers further down. Compare v4 with the v3b column only.
 

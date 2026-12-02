@@ -149,17 +149,34 @@ The Volunteer Inquiry form posts to `/api/forms/volunteer/` on this site. It che
 
 ## Climb animation (the range)
 
-On the home page the green mountain band now has two paler ranges behind it, the logo's ridge again in the site's greens, and they drift a few pixels against the band as it scrolls past. One fine white line draws up the band's face to the summit as you scroll. At the end of the page the same ridge stands once more, small and pale, under the footer, and the same line draws to its top in ink. Nothing else moves. This is the fourth version (Dec 2, 2026), after Haydn called v3b's dot, footsteps and pines "terrible slop". **It is not deployed.** It waits for an independent review. Design: [docs/climb/art-direction.md](docs/climb/art-direction.md). Measurements: [docs/climb/perf.md](docs/climb/perf.md). History: [docs/climb/CHANGELOG.md](docs/climb/CHANGELOG.md).
+On the home page the green mountain band has two paler ranges behind it: the logo's ridge again, in the site's greens. They drift a few pixels against the band as it scrolls past. On screens 1100 px and wider, one fine white line draws up the band's face to the summit as you scroll: three legs and two hairpins, drawn at true proportions. On narrower screens the ranges stand alone. The footer stands on the same ridge, in the far range's pale green. Nothing else moves.
+
+This is the fourth version (Dec 2, 2026). Haydn called v3b's dot, footsteps and pines "terrible slop". The first v4 build failed its independent review and was revised. **It is not deployed.** It waits for the next review.
+
+- Design: [docs/climb/art-direction.md](docs/climb/art-direction.md)
+- Review: [docs/climb/design-review-v4.md](docs/climb/design-review-v4.md)
+- Measurements: [docs/climb/perf.md](docs/climb/perf.md)
+- History: [docs/climb/CHANGELOG.md](docs/climb/CHANGELOG.md)
 
 - **It is CSS only.** No script, no images, nothing new for the Content-Security-Policy. Scroll-driven animations (`animation-timeline: view()`) move the ranges (`transform`) and draw the line (`stroke-dashoffset`). A browser without them, or a visitor with reduced motion, sees the finished picture.
-- **It is decoration.** Three `aria-hidden` layers that cannot be focused or pressed.
-- **Files:** `src/lib/range.ts` (the switch and every shape: the logo's ridge points, the smooth curves, the two ranges behind, the trail's corners, and its on-screen length as CSS), `src/components/MountainBand.astro` (the ranges, the trail over the band, and the band's mask), `src/components/RangeEnd.astro` (the closing ridge, placed through the `end` slot of `Base.astro`).
-- **Turn it off:** `enabled: false` in `src/lib/range.ts`. The band keeps its smooth top edge. To drop only the closing ridge, delete `<RangeEnd>` from `src/pages/index.astro`.
-- **Tune it:** `--drift` on `.landscape` in `MountainBand.astro` (the far range moves twice it; 16 px desktop, 4 px phones), `--far` and `--mid` for the two tones, the `animation-range` values for when the line draws.
-- **If the logo's ridge is retraced:** change `RIDGE` in `range.ts`. The band's mask, both ranges, and the closing ridge are all generated from it.
-- **Why the line's length is computed:** the line keeps a constant width on a stretched box, and every browser then measures dashes on screen, so `pathLength` cannot be used. `trailLength` in `range.ts` sums the stretched pieces with `hypot()`. If the trail's corners change, it follows automatically.
+- **It is decoration.** Three `aria-hidden` layers that cannot be focused or pressed. axe reports 0 violations at 1440, 1024, 390 and 320.
+- **Files:**
+  - `src/lib/range.ts`: the switch and every shape. That covers the logo's ridge points, the smooth curves, the two ranges behind, and the trail's legs and turns (`TRAIL`), with its box and length.
+  - `src/components/MountainBand.astro`: the ranges, the trail over the band, and the band's mask.
+  - `src/components/RangeEnd.astro`: the footer's ridge, placed through the `end` slot of `Base.astro`. It also gives the footer the far green on this page only.
+  - The two tones are `--range-far` and `--range-mid` in `src/styles/global.css`.
+- **Turn it off:** `enabled: false` in `src/lib/range.ts`. The band keeps its smooth top edge, and the footer goes back to stucco. To drop only the footer's ridge, delete `<RangeEnd>` from `src/pages/index.astro`.
+- **Tune it:**
+  - `--drift` on `.landscape` in `MountainBand.astro`. The far range moves twice it: 16 px desktop, 4 px phones.
+  - `--range-far` and `--range-mid` for the tones. Keep footer text at 4.5:1 or better on `--range-far`: it is 10.1:1 and 5.45:1 now.
+  - The `animation-range` values for when the line draws.
+- **If the logo's ridge is retraced:** change `RIDGE` in `range.ts`. The band's mask, both ranges and the footer's ridge are all generated from it. Then run the check below; the trail may need its corners moved.
 - **Spacing:** the home page uses one scale from `global.css`: `--section`, `--gap-block`, `--gap-head`, `--gap-text`.
-- **Checks and evidence:** `node scripts/trail-check.mjs [url]` (clearances from the drawn geometry, drift limits, complete drawing, accessibility, sideways scroll; Chromium at five widths, WebKit and Firefox). `node scripts/trail-capture.mjs` and `node scripts/trail-perf.mjs` remake `docs/climb/evidence-v4/` and the scroll trace. All three use Playwright from the repository root.
+- **Checks and evidence:**
+  - `node scripts/trail-check.mjs [url]` measures the trail against the band's words, the hours panel and the summit. It also checks drift limits, complete drawing, the footer's ridge, accessibility and sideways scroll, in Chromium at seven widths plus WebKit and Firefox.
+  - `node scripts/trail-capture.mjs` remakes `docs/climb/evidence-v4/`. With `BEFORE=<url>` it also saves that site's Neighbors section for comparison.
+  - `node scripts/trail-perf.mjs` remakes the scroll trace.
+  - All three use Playwright from the repository root.
 
 ## Old URLs and redirects
 
@@ -196,7 +213,7 @@ Every page carries a one-line "Volunteer-built preview" banner and an "About thi
 - **No vector logo** in their files; the site uses their 897 px PNG.
 - **Events:** both 2026 events (FOSA June 13, creek clean-up May 31) are past, so the Events page says nothing is upcoming. The old site still listed them as upcoming.
 - **Performance:** Lighthouse on the live host ([docs/lighthouse.md](docs/lighthouse.md)): mobile home 99 (LCP 2.0 s), Food and Financial 100, Service Area and Hours 99; desktop 100 on all four; accessibility and best practices 100.
-- **Phone home height** was 7,485 px including the preview banner and note (target 7,500). With the range it is 7,668 px, over the target (docs/climb/perf.md).
+- **Phone home height** was 7,485 px including the preview banner and note (target 7,500). With the range it is 7,661 px, over the target (docs/climb/perf.md).
 - **The X/Twitter account** exists but the site doesn't show it (docs/contacts.md).
 
 ## What the build cost

@@ -16,9 +16,11 @@ const { variant } = Astro.props;
 
 {
   variant === 'banner' ? (
-    <p class="demo-note">
-      Volunteer-built preview. Official site: <a href={note.officialUrl}>{note.officialLabel}</a>.<span class="demo-note__more"> <a href="#about-preview">About this preview</a></span>
-    </p>
+    <aside class="demo-note" aria-label="Preview notice">
+      <p>
+        Volunteer-built preview. Official site: <a href={note.officialUrl}>{note.officialLabel}</a>.<span class="demo-note__more"> <a href="#about-preview">About this preview</a></span>
+      </p>
+    </aside>
   ) : (
     <section class="about-preview" id="about-preview" aria-labelledby="about-preview-title">
       <h2 class="about-preview__title" id="about-preview-title">
@@ -32,6 +34,9 @@ const { variant } = Astro.props;
 }
 
 <style>
+  .demo-note p {
+    margin: 0;
+  }
   .demo-note {
     margin: 0;
     padding: 6px var(--margin);

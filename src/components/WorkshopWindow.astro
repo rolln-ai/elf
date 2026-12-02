@@ -1,61 +1,257 @@
 ---
 // The one view of the night: the Front Range through the workshop window.
-// Flat colors, a handful of still stars, snow on the peaks. Decorative.
+// Layered ridges fading into haze, snow on the peaks, a waxing moon, stars of
+// many sizes (a few breathe slowly), and the plains' town lights at the foot
+// of the mountains. Frost creeps up from the pane corners, and the lamp in
+// the room is caught on the glass. Decorative.
+//
+// The view is drawn tall (600×640) and anchored to the bottom, so a tall
+// window on desktop shows more sky and a short one on phones keeps the peaks.
+
+// Deterministic stars: mostly small, a few bright, none on the moon.
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const stars: { x: number; y: number; r: number; o: number; t?: number }[] = [];
+while (stars.length < 46) {
+  const x = Math.round(rnd() * 590 + 5);
+  const y = Math.round(rnd() * 300 + 8);
+  if (Math.hypot(x - 430, y - 190) < 60) continue;
+  const k = rnd();
+  const r = k > 0.93 ? 2 : k > 0.75 ? 1.35 : k > 0.4 ? 0.95 : 0.65;
+  const o = r > 1.5 ? 1 : 0.45 + rnd() * 0.45;
+  stars.push({ x, y, r, o });
+}
+// Four of the brighter ones get a halo and a slow breath.
+const bright = stars.filter((s) => s.r >= 1.35).slice(0, 4);
+bright.forEach((s, i) => (s.t = i));
+
+// Town lights strung along the plains, warmer and denser toward the middle.
+const towns: [number, number, number][] = [];
+for (let i = 0; i < 38; i++) {
+  const x = Math.round(rnd() * 600);
+  const y = Math.round(574 + rnd() * 58 - Math.abs(x - 300) * 0.02);
+  towns.push([x, y, rnd() > 0.8 ? 1.5 : 0.9]);
+}
 ---
 <div class="window" aria-hidden="true">
-  <svg class="view" viewBox="0 0 600 360" preserveAspectRatio="xMidYMax slice" focusable="false">
-    <rect width="600" height="360" fill="var(--night)" />
-    <g fill="#f4eedf">
-      <circle cx="74" cy="58" r="1.6" />
-      <circle cx="188" cy="96" r="1.2" />
-      <circle cx="262" cy="38" r="1.8" />
-      <circle cx="402" cy="74" r="1.3" />
-      <circle cx="520" cy="44" r="1.6" />
-      <circle cx="468" cy="126" r="1.1" />
-    </g>
-    <path fill="var(--ridge-far)" d="M0 214 52 186l38 14 46-52 34 26 40-44 44 36 30-18 52 50 40-30 38 20 54-66 48 44 34-12 50 46 40-22 V360H0Z" />
-    <path fill="#e9e4d6" d="m136 148 34 26 6-7-40-31-8 9Zm74-18 44 36 5-4-49-40-6 7Zm244 2 48 44 5-6-53-48-9 10Z" opacity=".85" />
-    <path fill="var(--ridge-near)" d="M0 262 70 230l46 18 40-26 58 34 40-16 64 30 52-34 52 26 46-14 62 32 52-30 44 22 74-28 V360H0Z" />
-    <path fill="#0f1830" d="M0 306c90-14 170-6 250 4s170 10 230-2 120-8 120-8V360H0Z" />
-  </svg>
+  <div class="pane">
+    <svg class="view" viewBox="0 0 600 640" preserveAspectRatio="xMidYMax slice" focusable="false">
+      <defs>
+        <linearGradient id="ww-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0a1029" />
+          <stop offset=".42" stop-color="#16213f" />
+          <stop offset=".7" stop-color="#25305a" />
+          <stop offset=".86" stop-color="#3a3a5e" />
+          <stop offset="1" stop-color="#4a3b52" />
+        </linearGradient>
+        <radialGradient id="ww-halo">
+          <stop offset="0" stop-color="#f6efd9" stop-opacity=".34" />
+          <stop offset=".35" stop-color="#c9d3f0" stop-opacity=".12" />
+          <stop offset="1" stop-color="#c9d3f0" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="ww-star">
+          <stop offset="0" stop-color="#fff8e6" stop-opacity=".7" />
+          <stop offset="1" stop-color="#fff8e6" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="ww-city" cx=".5" cy="1" r=".9">
+          <stop offset="0" stop-color="#ffb867" stop-opacity=".32" />
+          <stop offset="1" stop-color="#ffb867" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="ww-snow" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#f2f4fb" />
+          <stop offset="1" stop-color="#9fb0d6" />
+        </linearGradient>
+        <mask id="ww-crescent">
+          <circle cx="430" cy="190" r="25" fill="#fff" />
+          <circle cx="442" cy="182" r="22" fill="#000" />
+        </mask>
+      </defs>
+
+      <rect width="600" height="640" fill="url(#ww-sky)" />
+
+      <!-- moon -->
+      <circle cx="430" cy="190" r="110" fill="url(#ww-halo)" />
+      <g mask="url(#ww-crescent)">
+        <circle cx="430" cy="190" r="25" fill="#f4ecd4" />
+        <circle cx="420" cy="200" r="4" fill="#d9cfb4" />
+        <circle cx="414" cy="184" r="2.6" fill="#d9cfb4" />
+        <circle cx="424" cy="210" r="2" fill="#d9cfb4" />
+      </g>
+      <circle cx="430" cy="190" r="25" fill="#f4ecd4" fill-opacity=".05" />
+
+      <!-- stars -->
+      {bright.map((s) => <circle class="tw" data-t={s.t} cx={s.x} cy={s.y} r={s.r * 5} fill="url(#ww-star)" />)}
+      <g fill="#f6f0df">
+        {stars.map((s) => <circle cx={s.x} cy={s.y} r={s.r} fill-opacity={s.o.toFixed(2)} />)}
+      </g>
+
+      <g transform="translate(0 44)">
+      <!-- far range, hazy, with snowfields -->
+      <path fill="#2c3b68" d="M0 352 38 330l30 8 40-44 30 22 36-38 28 20 26-12 46 42 34-26 32 16 50-58 40 36 30-10 44 40 36-18 46 30 34-14V640H0Z" />
+      <path fill="url(#ww-snow)" fill-opacity=".85" d="m108 294 30 22-6 4-18-12-12 10-6-4Zm66-16 28 20-8 2-12-6-10 6-6-6Zm150 8-11 10 6 2 7-5 9 5 6-3Zm32 0 40 36-10 0-16-12-10 8-8-4Zm-40-6 4-2 18 18-6 0Z" />
+      <path fill="#2c3b68" fill-opacity=".55" d="M0 380h600v40H0Z" />
+
+      <!-- middle ridge -->
+      <path fill="#212f58" d="M0 398 60 370l40 16 36-24 52 30 38-14 58 28 48-32 46 24 44-12 56 30 48-28 40 20 34-12V640H0Z" />
+      <path fill="#dfe5f3" fill-opacity=".35" d="m136 362 18 12-10 2-8-6-8 4Zm154 4 16 10-8 2-8-6Zm188 8 18 12-10 0-8-6Z" />
+
+      <!-- near foothills with a fringe of pines -->
+      <path fill="#172345" d="M0 452c40-14 70-22 110-16s80 18 130 10 90-26 140-22 70 18 110 16 70-12 110-8V640H0Z" />
+      <path fill="#121c3a" d="M34 444l6-16 6 16Zm14 2 5-12 5 12Zm216-6 7-18 7 18Zm16 0 5-13 5 13Zm150-18 6-16 6 16Zm14 2 5-12 5 12Zm-306 6 4-10 4 10Zm378 2 5-13 5 13Z" />
+
+      </g>
+      <!-- the plains and their town lights -->
+      <path fill="#0f1730" d="M0 560c80-10 180-14 300-10s220 8 300 2V640H0Z" />
+      <rect y="536" width="600" height="104" fill="url(#ww-city)" />
+      <g fill="#ffd38a">
+        {towns.map(([x, y, r]) => <circle cx={x} cy={y} r={r} />)}
+      </g>
+    </svg>
+
+    <!-- frost on the glass, creeping up from the corners of each pane -->
+    <svg class="frost frost--tl"><use href="#frost" width="100%" height="100%" /></svg>
+    <svg class="frost frost--tr"><use href="#frost" width="100%" height="100%" /></svg>
+    <svg class="frost frost--cl"><use href="#frost" width="100%" height="100%" /></svg>
+    <svg class="frost frost--cr"><use href="#frost" width="100%" height="100%" /></svg>
+    <svg class="frost frost--bl"><use href="#frost" width="100%" height="100%" /></svg>
+    <svg class="frost frost--br"><use href="#frost" width="100%" height="100%" /></svg>
+
+    <span class="mullion mullion--v"></span>
+    <span class="mullion mullion--h"></span>
+    <span class="glass"></span>
+  </div>
 </div>
 
-<style>
+<style is:global>
+  /* Global (prefixed by .window) so Astro does not stamp a scope attribute
+     on every SVG element. */
+  /* The frame: an oak casing, brightest on the side that faces the lamp
+     (--frame-light: where the lamp sits relative to the window). */
   .window {
+    --frame-light: 0% 20%;
+    --cross: 46%;
     position: relative;
-    overflow: clip;
+    padding: 12px 12px 0;
     border-radius: 999px 999px 6px 6px / 46% 46% 6px 6px;
-    border: 12px solid var(--wood);
-    border-bottom-width: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at var(--frame-light), rgb(255 206 140 / 0.3), transparent 70%),
+      repeating-linear-gradient(96deg, rgb(0 0 0 / 0.08) 0 2px, transparent 2px 9px),
+      linear-gradient(180deg, #6a4527, var(--wood) 40%, #4a2f1b);
     box-shadow:
-      inset 0 0 0 3px var(--wood-hi),
+      inset 0 0 0 1px rgb(255 226 190 / 0.18),
       0 0 0 3px #2e1c10;
-    background: var(--night);
   }
-  .view {
+  .window .pane {
+    position: relative;
+    height: 100%;
+    overflow: clip;
+    border-radius: 999px 999px 2px 2px / 44% 44% 2px 2px;
+    background: var(--night);
+    box-shadow: 0 0 0 3px var(--wood-hi);
+  }
+  .window .view {
     display: block;
     width: 100%;
     height: 100%;
   }
-  /* Mullions: one upright, one crossbar. */
-  .window::before,
-  .window::after {
-    content: '';
+
+  .window .mullion {
     position: absolute;
-    background: var(--wood);
-    box-shadow: inset 0 0 0 1px var(--wood-hi);
+    z-index: 2;
+    background: linear-gradient(90deg, #7a5233, var(--wood) 40%, #3e2716);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.45);
   }
-  .window::before {
+  .window .mullion--v {
     left: 50%;
     top: 0;
     bottom: 0;
     width: 10px;
     margin-left: -5px;
   }
-  .window::after {
+  .window .mullion--h {
     left: 0;
     right: 0;
-    top: 46%;
+    top: var(--cross);
     height: 10px;
+    background: linear-gradient(180deg, #8a5f37, var(--wood) 45%, #3e2716);
+  }
+
+  /* The glass: the frame's shadow on its inner edge, the lamp caught as a
+     warm smudge, and one faint diagonal sheen. */
+  .window .glass {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    border-radius: inherit;
+    background:
+      radial-gradient(circle at 14% 18%, rgb(255 214 150 / 0.16), transparent 22%),
+      linear-gradient(118deg, transparent 30%, rgb(255 255 255 / 0.045) 36%, transparent 44%);
+    box-shadow:
+      inset 0 10px 14px -8px rgb(0 0 0 / 0.6),
+      inset 6px 0 10px -6px rgb(255 196 128 / 0.18);
+  }
+
+  .window .frost {
+    position: absolute;
+    z-index: 1;
+    width: clamp(64px, 26%, 120px);
+    aspect-ratio: 3 / 2;
+    pointer-events: none;
+  }
+  .window .frost--tl,
+  .window .frost--cl {
+    bottom: calc(100% - var(--cross));
+  }
+  .window .frost--tr,
+  .window .frost--cr {
+    bottom: calc(100% - var(--cross));
+    scale: -1 1;
+  }
+  .window .frost--tl {
+    left: 0;
+  }
+  .window .frost--tr {
+    right: 0;
+  }
+  .window .frost--cl {
+    right: calc(50% + 5px);
+    width: clamp(40px, 15%, 72px);
+    scale: -1 1;
+  }
+  .window .frost--cr {
+    left: calc(50% + 5px);
+    width: clamp(40px, 15%, 72px);
+    scale: 1 1;
+  }
+  .window .frost--bl {
+    left: 0;
+    bottom: 0;
+  }
+  .window .frost--br {
+    right: 0;
+    bottom: 0;
+    scale: -1 1;
+  }
+
+  /* A few of the brightest stars breathe, slowly and only a while. */
+  @media (prefers-reduced-motion: no-preference) {
+    .window .tw {
+      animation: ww-breathe 5s ease-in-out 8 alternate;
+    }
+    .window .tw[data-t='1'] {
+      animation-delay: 1.7s;
+    }
+    .window .tw[data-t='2'] {
+      animation-delay: 3.1s;
+    }
+    .window .tw[data-t='3'] {
+      animation-delay: 4.2s;
+    }
+  }
+  @keyframes ww-breathe {
+    to {
+      opacity: 0.25;
+    }
   }
 </style>

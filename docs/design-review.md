@@ -412,3 +412,8 @@ Haydn on v2: "The window seems off. And the tag feels a little off balance."
 - **AI-slop check:** pass. Fewer elements than v2, and all of them handmade objects from the room: a kraft sign, a paper tag, a pinned polaroid, and an oak ledge. No new copy, no motion, and no generic cards.
 - **Mobile Lighthouse** (local, compressed): 100/100/100/100 on two runs.
 - **Evidence:** `evidence/hub-rebalance/mobile-v3-390.png`, `mobile-v3-320.png`, `mobile-v3-430.png`, `after-1440-v3.png`.
+- **Live (Dec 1, 2026)** after PR #9 shipped (production deploy `dpl_DDB82NXez1foyKnb9BCgVcK8SQmu`):
+  - `live-mobile-v3-390.png` is byte-identical to `mobile-v3-390.png`.
+  - `live-1440-after-pr9.png` is byte-identical to the pre-merge live desktop and to `after-1440-v3.png`. 960 and 700 are unchanged too.
+  - The Umami script is present, with `data-domains="elf.rolln.ai"`.
+  - Live Lighthouse: 100/100/100/100 on mobile (LCP 1.5 s) and on desktop (LCP 0.5 s).

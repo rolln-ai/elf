@@ -181,10 +181,13 @@ Every page carries a one-line "Volunteer-built preview" banner and an "About thi
 - **Phone logo:** their "WSC" icon at 50 px tall from 375 px wide up; on the narrowest phones (under 375) it is 40 px so the chip, "Make a gift" and Menu stay on one row.
 - **No vector logo** in their files; the site uses their 897 px PNG.
 - **Events:** both 2026 events (FOSA June 13, creek clean-up May 31) are past, so the Events page says nothing is upcoming. The old site still listed them as upcoming.
-- **Performance:** local mobile Lighthouse: home 96 (LCP 2.9 s against the 2.5 s target), `/get-help/`, `/get-help/food/` and `/donate/financial/` 100; desktop 99–100; accessibility and best practices 100 everywhere. Re-measure with PageSpeed on the live host.
-- **Phone home height** is 7,483 px including the preview banner and note (target 7,500).
+- **Performance:** Lighthouse on the live host ([docs/lighthouse.md](docs/lighthouse.md)): mobile home 99 (LCP 2.0 s), Food and Financial 100, Service Area and Hours 99; desktop 100 on all four; accessibility and best practices 100.
+- **Phone home height** is 7,485 px including the preview banner and note (target 7,500).
 - **The X/Twitter account** exists but the site doesn't show it (docs/contacts.md).
-- **Usage ledger** (`usage.json`) and the after captures come at ship time, after the design and security reviews.
+
+## What the build cost
+
+`usage.json` (from `elf-usage.py`, synced to the hub day file with `pnpm days:sync westsidecares`): 266,827,512 tokens, **$92.85** at public API list rates (a cost equivalent, not the amount paid). Art direction (Claude Fable 5.2) $12.39, builder (Claude Opus 5.5) $56.54, design review (Claude Fable 5.2) $19.36, security review (Claude Opus 5.5) $4.55. No hub-thread turns were counted for this day.
 
 ## Design and security reviews
 

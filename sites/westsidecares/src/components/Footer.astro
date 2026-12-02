@@ -85,15 +85,26 @@ const social = [
     display: grid;
     gap: 36px var(--gutter);
   }
-  @media (min-width: 700px) {
-    .site-footer__inner {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Phones: the two link lists side by side; address and giving full width. */
+  .site-footer__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (max-width: 699px) {
+    .col:first-child,
+    .col--give {
+      grid-column: 1 / -1;
     }
   }
   @media (min-width: 1100px) {
     .site-footer__inner {
       grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
     }
+  }
+  .col {
+    min-width: 0;
+  }
+  .col a {
+    overflow-wrap: anywhere;
   }
   .col__title {
     font-family: var(--sans);
@@ -108,8 +119,11 @@ const social = [
     padding: 0;
     margin: 0;
   }
-  .col__list li + li {
-    margin-top: 8px;
+  /* 44 px tap rows (design review B22). */
+  .col__list a,
+  .col__social a {
+    display: inline-block;
+    padding: 10px 0;
   }
   .col__social {
     display: flex;

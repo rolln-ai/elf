@@ -142,7 +142,7 @@ export const pages = {
   donate: basic.extend({ donateLabel: z.string(), paths: z.array(z.object({ title: z.string(), url: href })) }).parse(raw('donate')),
   financial: basic.extend({ campaigns: z.array(z.object({ name: z.string(), url: donation })) }).parse(raw('financial')),
   inKind: basic.parse(raw('in-kind')),
-  volunteer: basic.extend({ status: md, statusLinks: z.array(link) }).parse(raw('volunteer')),
+  volunteer: basic.extend({ statusLead: z.string().default(''), status: md, statusLinks: z.array(link) }).parse(raw('volunteer')),
   volunteerInquiry: basic.extend({ heading: z.string() }).parse(raw('volunteer-inquiry')),
   about: basic.parse(raw('about')),
   history: basic.extend({ body: md }).parse(raw('history')),

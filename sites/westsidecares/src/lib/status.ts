@@ -75,7 +75,8 @@ export function statusAt(h: HoursData, now: Date): Status {
   const closure = h.closures.find((c) => c.date === ymd);
   const today = h.days.find((d) => d.day === weekday);
   if (closure && today) {
-    return { state: 'closure', sentence: `Closed ${longDay(ymd)}: ${closure.label}`, chip: 'Closed today', chipShort: 'Closed now' };
+    const next = nextPhrase(h, ymd);
+    return { state: 'closure', sentence: `Closed ${longDay(ymd)}: ${closure.label}.${next ? ' ' + next : ''}`, chip: 'Closed today', chipShort: 'Closed now' };
   }
   if (!today) {
     const next = nextPhrase(h, ymd);

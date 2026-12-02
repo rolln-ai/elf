@@ -89,7 +89,21 @@ const todays = pantries?.filter(pantryToday) ?? [];
 const closedToday = hours?.closures.some((c) => c.date === ymd);
 document.querySelectorAll<HTMLElement>('[data-today-pantry]').forEach((el) => {
   if (!todays.length || closedToday) return;
-  el.textContent = 'Today: ' + todays.map((p) => `${p.name}, ${p.times.join(', ')}`).join('; ');
+  // One line per pantry: the name, then its times (design review B7).
+  el.replaceChildren();
+  const label = document.createElement('span');
+  label.className = 'row__today-label';
+  label.textContent = 'Today';
+  const list = document.createElement('ul');
+  list.className = 'row__today';
+  for (const p of todays) {
+    const li = document.createElement('li');
+    const name = document.createElement('strong');
+    name.textContent = p.name;
+    li.append(name, ' ' + p.times.join(', '));
+    list.append(li);
+  }
+  el.append(label, list);
   el.hidden = false;
 });
 // Food page: today's weekday group first, with a "Today" label.
@@ -195,3 +209,8 @@ document.querySelectorAll<HTMLElement>('[data-video]').forEach((fig) => {
     f.focus();
   });
 });
+
+// ---------- "Before you come": open the area and closures on wide screens ----------
+if (matchMedia('(min-width: 1100px)').matches) {
+  document.querySelectorAll<HTMLDetailsElement>('details[data-open-wide]').forEach((d) => (d.open = true));
+}

@@ -1,7 +1,7 @@
 ---
 title: "2014 Holiday Closures"
 date: 2014-02-05
-summary: "Westside CARES Closings 2014 Wednesday, January 1             New Year’s Holiday Monday, January 20                 Martin Luther King, Jr. Day (Rent day Monday, January 27) Monday, February 17              …"
+summary: "Westside CARES Closings 2014 Wednesday, January 1 New Year’s Holiday Monday, January 20 Martin Luther King, Jr. Day (Rent day Monday, January 27) Monday, February 17 …"
 categories: ["news", "uncategorized"]
 oldPath: "/uncategorized/2014-holiday-closures/"
 ---

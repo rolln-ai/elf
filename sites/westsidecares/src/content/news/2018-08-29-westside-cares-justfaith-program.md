@@ -1,7 +1,7 @@
 ---
 title: "Westside CARES & JustFaith program"
 date: 2018-08-29
-summary: "Westside CARES’ Member Faith Communities have chosen to make a difference by responding generously to the needs of our community. Some of you give so much that you need to “recharge your batteries.” Others give…"
+summary: "Westside CARES’ Member Faith Communities have chosen to make a difference by responding generously to the needs of our community. Some of you give so much that you need to “recharge your batteries.” Others give…"
 categories: ["events"]
 oldPath: "/events/westside-cares-justfaith-program/"
 ---

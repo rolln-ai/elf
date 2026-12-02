@@ -73,15 +73,19 @@ const place = {
 
       <section id="area" aria-labelledby="area-title">
         <h2 class="section__title" id="area-title">Service Area</h2>
+        <div class="area-cols">
+          <div class="area-cols__text">
         <p>{hours.areaDescription}</p>
         <ul class="bounds">{hours.boundaries.map((b) => <li>{b}</li>)}</ul>
         <p>{hours.areaCharacter}</p>
+          </div>
+          <figure class="figure visit__map">
+            <Image src={map} alt="Map of the Westside CARES service area: west Colorado Springs and Manitou Springs, west of I-25, between the Air Force Academy and Fort Carson, east of the Teller County line" widths={[400, 800]} sizes="(min-width: 1100px) 400px, 92vw" />
+            <figcaption>Our member faith communities and service boundaries.</figcaption>
+          </figure>
+        </div>
       </section>
     </div>
-    <figure class="page-aside figure visit__map">
-      <Image src={map} alt="Map of the Westside CARES service area: west Colorado Springs and Manitou Springs, west of I-25, between the Air Force Academy and Fort Carson, east of the Teller County line" widths={[400, 800]} sizes="(min-width: 1100px) 400px, 92vw" />
-      <figcaption>Our member faith communities and service boundaries.</figcaption>
-    </figure>
   </div>
 </Base>
 
@@ -115,7 +119,7 @@ const place = {
     letter-spacing: -0.02em;
     color: var(--crimson);
     font-variant-numeric: lining-nums;
-    white-space: nowrap;
+    text-wrap: balance;
   }
   @media (min-width: 900px) {
     .visit__photo {
@@ -188,6 +192,16 @@ const place = {
     padding: 6px 0;
     border-bottom: 1px solid var(--line);
     font-weight: 600;
+  }
+  .area-cols {
+    display: grid;
+    gap: 28px;
+  }
+  @media (min-width: 1100px) {
+    .area-cols {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+      align-items: start;
+    }
   }
   .visit__map img {
     width: 100%;

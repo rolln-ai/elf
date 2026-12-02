@@ -24,7 +24,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { timeZone: 'UTC', month:
               <li class="row">
                 <a class="row__link" href={`/news/${p.id.replace(/^\d{4}-\d{2}-\d{2}-/, '')}/`}>
                   <h3 class="row__name">{p.data.title}</h3>
-                  <p class="row__text"><time datetime={p.data.date.toISOString().slice(0, 10)}>{fmt(p.data.date)}</time>{p.data.summary && <> · {p.data.summary}</>}</p>
+                  <p class="row__text"><time datetime={p.data.date.toISOString().slice(0, 10)}>{fmt(p.data.date)}</time>{p.data.summary && <> · {p.data.summary.replace(/\s+/g, ' ').trim()}</>}</p>
                   <span class="arrow" aria-hidden="true">→</span>
                 </a>
               </li>

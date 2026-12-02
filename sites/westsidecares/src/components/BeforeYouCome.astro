@@ -19,30 +19,42 @@ const next = upcomingClosures().slice(0, 3);
     <a href={site.mapUrl} rel="noopener">{site.address.street}, {site.address.city}, {site.address.region} {site.address.postalCode}</a><br />
     <a href={phoneHref(site.phone)}>{site.phone}</a>
   </p>
-  <h3 class="before__sub">Service Area</h3>
-  <p>{hours.areaIntro}</p>
-  <ul class="before__bounds">{hours.boundaries.map((b) => <li>{b}</li>)}</ul>
-  {
-    Astro.props.closures && next.length > 0 && (
-      <>
-        <h3 class="before__sub">Closures</h3>
-        <ul class="before__bounds">
-          {next.map((c) => (
-            <li data-date={c.date}>
-              {longDate(c.date)}: {c.label}
-            </li>
-          ))}
-        </ul>
-      </>
-    )
-  }
-  <p class="before__links">
-    <a href="/about/service-area-hours/">Service area map and closures</a><br />
-    <a href={site.links.rackCard}>Westside CARES’ Service Flyer<span class="sr-only"> (PDF)</span></a>
-  </p>
+  <details class="before__more" data-open-wide>
+    <summary>Service area and closures</summary>
+    <h3 class="before__sub">Service Area</h3>
+    <p>{hours.areaIntro}</p>
+    <ul class="before__bounds">{hours.boundaries.map((b) => <li>{b}</li>)}</ul>
+    {
+      Astro.props.closures && next.length > 0 && (
+        <>
+          <h3 class="before__sub">Closures</h3>
+          <ul class="before__bounds">
+            {next.map((c) => (
+              <li data-date={c.date}>
+                {longDate(c.date)}: {c.label}
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+    <p class="before__links">
+      <a href="/about/service-area-hours/">Service area map and closures</a><br />
+      <a href={site.links.rackCard}>Westside CARES’ Service Flyer<span class="sr-only"> (PDF)</span></a>
+    </p>
+  </details>
 </section>
 
 <style>
+  /* Phones get three lines (status, address, phone); the area and closures
+     open on demand. Wide screens open it on load (src/scripts/site.ts). */
+  .before__more summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    cursor: pointer;
+  }
   .before__sub {
     font-family: var(--sans);
     font-weight: 600;

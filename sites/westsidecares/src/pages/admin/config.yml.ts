@@ -166,7 +166,7 @@ ${page('give-help', 'Give Help', pg('give-help'), [lede, str('listIntro', 'Line 
 ${page('donate', 'Donate', pg('donate'), [lede, str('donateLabel', 'Donate button text'), `{ name: paths, label: "Links", widget: list, fields: [${str('title', 'Title')}, ${str('url', 'Link')}] }`])}
 ${page('financial', 'Financial donations', pg('financial'), [lede, sections(imageExtra + `, ${str('imageUrl', 'Image link', 'required: false')}`), `{ name: campaigns, label: "Giving campaigns", widget: list, fields: [${str('name', 'Name')}, ${str('url', 'Link')}] }`])}
 ${page('in-kind', 'In-kind support', pg('in-kind'), [lede, sections()])}
-${page('volunteer', 'Volunteer', pg('volunteer'), [lede, mdf('status', 'Current volunteer status'), links('statusLinks', 'Buttons under the status'), sections()])}
+${page('volunteer', 'Volunteer', pg('volunteer'), [str('statusLead', 'First line under the title (current openings)', 'required: false'), lede, mdf('status', 'Current volunteer status'), links('statusLinks', 'Buttons under the status'), sections()])}
 ${page('volunteer-inquiry', 'Volunteer Inquiry', pg('volunteer-inquiry'), [str('heading', 'Heading above the intro'), lede])}
 
   - name: about

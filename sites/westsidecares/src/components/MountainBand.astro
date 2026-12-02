@@ -45,13 +45,14 @@ const closes = first ? clock(first.closes).replace(' am', '').replace(' pm', '')
 <style>
   .band {
     --light: 50%;
+    --sweep: 0.13;
     position: relative;
     color: #fff;
     padding-top: clamp(84px, 12vw, 150px);
     padding-bottom: clamp(56px, 7vw, 96px);
     background:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
-      linear-gradient(118deg, transparent calc(var(--light) - 16%), rgba(255, 250, 235, 0.13) var(--light), transparent calc(var(--light) + 16%)),
+      linear-gradient(118deg, transparent calc(var(--light) - 16%), rgba(255, 250, 235, var(--sweep)) var(--light), transparent calc(var(--light) + 16%)),
       radial-gradient(120% 90% at 100% 100%, #93ab6e 0%, rgba(147, 171, 110, 0) 46%),
       radial-gradient(90% 80% at 85% 70%, #e0e3ad 0%, rgba(224, 227, 173, 0) 30%),
       linear-gradient(160deg, #0a6b53 0%, #0a755a 55%, #098666 100%);
@@ -59,8 +60,10 @@ const closes = first ? clock(first.closes).replace(' am', '').replace(' pm', '')
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 200' preserveAspectRatio='none'%3E%3Cpath d='M0 111 L23 81 L47 62 L70 51 L93 42 L116 36 L140 40 L163 55 L186 55 L209 42 L233 35 L256 33 L279 32 L302 23 L326 16 L349 11 L372 10 L395 14 L419 20 L442 29 L465 37 L488 43 L512 48 L535 54 L558 60 L581 73 L605 81 L628 85 L651 88 L674 93 L698 105 L721 120 L744 124 L767 126 L791 128 L814 130 L837 133 L860 140 L884 150 L907 158 L930 161 L953 165 L977 168 L1000 170 L1000 200 L0 200Z'/%3E%3C/svg%3E") top / 100% clamp(70px, 10vw, 140px) no-repeat, linear-gradient(#000, #000) 0 clamp(69px, calc(10vw - 1px), 139px) / 100% 100% no-repeat;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 200' preserveAspectRatio='none'%3E%3Cpath d='M0 111 L23 81 L47 62 L70 51 L93 42 L116 36 L140 40 L163 55 L186 55 L209 42 L233 35 L256 33 L279 32 L302 23 L326 16 L349 11 L372 10 L395 14 L419 20 L442 29 L465 37 L488 43 L512 48 L535 54 L558 60 L581 73 L605 81 L628 85 L651 88 L674 93 L698 105 L721 120 L744 124 L767 126 L791 128 L814 130 L837 133 L860 140 L884 150 L907 158 L930 161 L953 165 L977 168 L1000 170 L1000 200 L0 200Z'/%3E%3C/svg%3E") top / 100% clamp(70px, 10vw, 140px) no-repeat, linear-gradient(#000, #000) 0 clamp(69px, calc(10vw - 1px), 139px) / 100% 100% no-repeat;
   }
+  /* Outside open hours the morning light rests at the right and dims
+     (the script places it there; this only lowers its strength). */
   .band.is-after {
-    --light: 78%;
+    --sweep: 0.07;
   }
   .band__inner {
     display: grid;

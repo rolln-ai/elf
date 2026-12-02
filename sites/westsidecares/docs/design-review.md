@@ -212,3 +212,32 @@ After the fixes I rebuilt, recaptured 17 pages at 1440 and 390, reran `scripts/t
 5. Run Lighthouse or PageSpeed against https://westsidecares.elf.rolln.ai/ for `/`, `/get-help/`, `/get-help/food/` and `/donate/financial/`.
 6. Questions for Westside CARES: a sharp street photo of the building, and Vivian's photo.
 7. Add the brand rationale and the R3 change to the day's notes, since the Visit page no longer matches style board entry 02 as written.
+
+## Builder resolutions (Dec 2, 2026, about 3:45 am)
+
+Merged with this review's 15 fixes and the security review, then deployed together to `elf-westsidecares` (https://westsidecares.elf.rolln.ai/).
+
+| ID | Resolution |
+| --- | --- |
+| B1 | **Fixed, pending Haydn's call.** The phone dock now uses the doors in miniature: paper buttons with green and crimson titles, no fills, so green and crimson never sit side by side as equal blocks. Art direction §6 still describes a filled dock; if Haydn prefers that, revert the block marked "design review B1" in `Header.astro`. |
+| B2 | Fixed. "Before you come" shows the status, the preference line, the address and the phone. Service area, closures and the two links sit in a `<details>` ("Service area and closures"), closed on phones and opened by the script on screens 1100 px and up. |
+| B3 | Fixed. Each video shows its own poster frame (YouTube's thumbnail, Vimeo's via oEmbed), saved in `src/assets/videos/<id>.jpg` and served from this site, under the play mark. |
+| B4 | Improved. Newsreader italic is now a static 400 at opsz 24, basic Latin only: 13 KB instead of 87 KB. Local mobile Lighthouse on `/` is 96, LCP 2.9 s (was 93 / 3.2 s), 505 KiB. Re-measure with PageSpeed on the live host. |
+| B5 | Fixed. A closure day now says when they reopen: "Closed Thursday, December 24: Christmas Day (observed). Open Monday at 9:30 am" (unit test updated). The phone door's status is ink at 16 px. |
+| B6 | Fixed. The map moved into "Service Area", beside the boundaries (two columns at 1100 px and up). |
+| B7 | Fixed. The Food row's "Today" is a label and a small list, one pantry per line, name in 600, times in 400. |
+| B8 | Fixed. "Westside CARES currently does not have immediate volunteer openings." is the first line under the Volunteer H1 (a CMS field, `statusLead`); "NOT" is lower case in the paragraph too. |
+| B9 | Fixed. A subset Public Sans italic (21 KB) ships, and `font-synthesis: none` is on `body`. |
+| B10 | Fixed. Past events drop links labelled tickets, registration, sign-up or RSVP. |
+| B11 | Fixed. Under 460 px the header shows their "WSC" icon logo (same 3:2 shape), which reads at 44 px. |
+| B12 | Fixed. "Thank you for your interest in supporting our work!" is now the first sentence of the lede. |
+| B13 | Fixed. Phone home is 7,483 px including the preview banner and note (footer lists side by side on phones, B7). |
+| B14 | Fixed. The static chip uses the closed look (ink outline, hollow dot) until the script runs. |
+| B15 | Fixed. The light sweep's strength reads from `--sweep`; outside open hours it drops from 0.13 to 0.07. The dead `--light` rule is gone. |
+| B16 | Fixed. Give Help uses the 2025 team photo, cropped out of its baked-in drop-shadow frame. |
+| B17 | Fixed. Home Give Help rows hold columns 1 to 8, with the in-kind fact and "Make a gift" in 10 to 12. Subscribe sits under the history line when nothing is upcoming. |
+| B18 | Fixed. Excerpts collapse whitespace when rendered, and the eight affected summaries were cleaned in the content. |
+| B19 | Fixed. "Today" on Food is a green text label, not a pill. |
+| B20 | Kept green, as recommended: on the Visit page the way to the door is the help action. Noted in HANDOFF. |
+| B21 | Fixed. At 200% text, 390 and 320 have no sideways scroll on `/`, Food, Visit, Membership & Leadership and Volunteer Inquiry: headings may hyphenate, the week cells wrap by a rem minimum, the footer columns shrink, and a few long single words may break. Nothing changes at normal size. |
+| B22 | Fixed. Footer links are 44 px tap rows. |

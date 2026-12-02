@@ -36,7 +36,9 @@ const short = (hhmm: string) => clock(hhmm).replace(/ (am|pm)$/, '');
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    /* Five across at normal text size; with text enlarged the rem minimum
+       grows and the cells wrap instead of spilling sideways. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 3.25rem), 1fr));
     gap: 6px;
   }
   .week__day {

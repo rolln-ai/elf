@@ -4,12 +4,18 @@
 // links move into a Menu sheet that also lists every page. "Español" opens the
 // page through Google Translate (it replaces the old GTranslate widget; no
 // third-party script runs here).
-import { Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import logo from '../assets/brand/logo.png';
+import icon from '../assets/brand/logo-icon.png';
 import StatusChip from './StatusChip.astro';
 import { nav, sectionOf, spanishUrl } from '../lib/nav';
 import { site, phoneHref } from '../lib/data';
 
+// Wide screens: the full logo. Under 460 px the bar is too tight for the
+// wordmark to read, so their "WSC" icon logo stands in (design review B11).
+const wide = await getImage({ src: logo, width: 204, format: 'webp' });
+const wide1 = await getImage({ src: logo, width: 102, format: 'webp' });
+const narrow = await getImage({ src: icon, width: 132, format: 'webp' });
 const path = Astro.url.pathname;
 const current = sectionOf(path);
 const es = spanishUrl(new URL(path, Astro.site));
@@ -25,7 +31,10 @@ const isCurrent = (k: string) => (k === 'events' ? path.startsWith('/about/event
 <header class="site-header">
   <div class="site-header__bar wrap">
     <a class="brand" href="/">
-      <Image src={logo} alt="Westside CARES home" width={102} height={68} widths={[102, 204]} sizes="102px" loading="eager" class="brand__logo" />
+      <picture>
+        <source media="(max-width: 459px)" srcset={narrow.src} />
+        <img src={wide1.src} srcset={`${wide1.src} 1x, ${wide.src} 2x`} alt="Westside CARES home" width="102" height="68" class="brand__logo" />
+      </picture>
     </a>
     <nav class="topnav" aria-label="Main">
       <ul>
@@ -254,6 +263,11 @@ const isCurrent = (k: string) => (k === 'events' ? path.startsWith('/about/event
     }
   }
   @media (max-width: 359px) {
+    /* Normal text still fits on one line; only enlarged text wraps. */
+    .site-header__actions :global(.chip) {
+      white-space: normal;
+      text-align: center;
+    }
     .brand__logo {
       width: 54px;
       height: 36px;
@@ -296,6 +310,21 @@ const isCurrent = (k: string) => (k === 'events' ? path.startsWith('/about/event
       transform: translateY(110%);
       visibility: hidden;
       transition: transform 0.2s ease, visibility 0.2s;
+    }
+    /* The doors in miniature: paper buttons with the colored titles, so the
+       dock never sets green and crimson fills side by side (design review B1). */
+    :global(html.js) .dock .btn {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.25rem;
+    }
+    :global(html.js) .dock .btn--help {
+      color: var(--green);
+    }
+    :global(html.js) .dock .btn--give {
+      color: var(--crimson);
     }
     :global(html.dock-on) .dock {
       transform: none;

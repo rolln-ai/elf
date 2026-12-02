@@ -81,7 +81,7 @@ The rebuild reuses Westside CARES's own words. The only changes:
 
 - Buttons in sentence case ("Get Help", not "GET HELP"), and "Make a gift" for the giving button, from their heading "Make a One-time or Recurring Gift". Page titles and URLs keep "Donate".
 - "you may do so either through PayPal (the icon at the top), or through Colorado Gives (the icon at the bottom)" became "through PayPal or through Colorado Gives", because the icons moved.
-- The typo "local food panties" on Volunteer is fixed to "pantries".
+- The typo "local food panties" on Volunteer is fixed to "pantries", and "does NOT have immediate volunteer openings" is in lower case, with that sentence first under the title.
 - Email addresses written with spaces to dodge scrapers ("info @ westsidecares.org") are real links.
 - A few interface labels that had no text on the old site: "Before you come", "Nurses and providers", "Availability", "Rent assistance this month", "Community giving campaigns", "Service hours". No taglines or new claims.
 - Portrait alt text describes what is visible ("A neighbor in a green cap sits with a black dog in front of a cedar fence"). No names, no needs.
@@ -178,11 +178,13 @@ Every page carries a one-line "Volunteer-built preview" banner and an "About thi
 - **Photographer credit and the Photo Shoot Day caption** are unconfirmed, so the caption is "Our neighbors".
 - **No vector logo** in their files; the site uses their 897 px PNG.
 - **Events:** both 2026 events (FOSA June 13, creek clean-up May 31) are past, so the Events page says nothing is upcoming. The old site still listed them as upcoming.
-- **Performance:** local mobile Lighthouse on the home page is 94 (desktop 100; `/get-help/`, `/get-help/food/`, `/donate/financial/` are 100), with a simulated LCP of about 3.1 s on the home page against the 2.5 s target. Re-measure on Vercel's CDN after deploy.
-- **Phone home height** is 7,520 px including about 180 px of preview-only banner and note (target 7,500 without them).
+- **Performance:** local mobile Lighthouse: home 96 (LCP 2.9 s against the 2.5 s target), `/get-help/`, `/get-help/food/` and `/donate/financial/` 100; desktop 99–100; accessibility and best practices 100 everywhere. Re-measure with PageSpeed on the live host.
+- **Phone home height** is 7,483 px including the preview banner and note (target 7,500).
 - **The X/Twitter account** exists but the site doesn't show it (docs/contacts.md).
 - **Usage ledger** (`usage.json`) and the after captures come at ship time, after the design and security reviews.
 
 ## Design and security reviews
 
-In progress. The manager runs separate design-review and security-review threads next; their findings go in `docs/design-review.md` and `docs/security-review.md`, and this thread fixes them before anything ships.
+Both ran on Dec 2, 2026 and their fixes are deployed: [docs/design-review.md](docs/design-review.md) (15 reviewer fixes, B1–B22 resolved by the builder) and [docs/security-review.md](docs/security-review.md) (no high findings; W1 and W8 fixed, W2 is a cutover gate in "Form email").
+
+Two design decisions to confirm with Haydn: the phone dock uses paper buttons with colored titles instead of two filled buttons (B1, art direction §13 bans green and crimson side by side as equal blocks), and "Directions" on the Visit page stays a green help button (B20). The manager runs separate design-review and security-review threads next; their findings go in `docs/design-review.md` and `docs/security-review.md`, and this thread fixes them before anything ships.

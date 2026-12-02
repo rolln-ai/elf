@@ -1,7 +1,7 @@
 ---
 title: "Substance Use & Poverty"
 date: 2019-05-09
-summary: "Substance Use & Poverty written by Kolt Woofter, Westside CARES intern              Substance abuse and poverty are both significant issues throughout the country, and it has been difficult to narrow down any root…"
+summary: "Substance Use & Poverty written by Kolt Woofter, Westside CARES intern Substance abuse and poverty are both significant issues throughout the country, and it has been difficult to narrow down any root…"
 categories: ["home-page", "news"]
 oldPath: "/news/substance-use-poverty/"
 ---

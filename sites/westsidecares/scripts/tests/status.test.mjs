@@ -12,7 +12,7 @@ const cases = [
   ['2027-03-02T08:15:00-07:00', 'Opens today at 9:30 am', 'Opens at 9:30 am'],
   ['2027-03-05T10:00:00-07:00', 'Closed today. Open Monday at 9:30 am', 'Closed today'], // Friday 10:00
   ['2027-03-07T10:00:00-07:00', 'Closed today. Open tomorrow at 9:30 am', 'Closed today'], // Sunday
-  ['2026-12-24T10:00:00-07:00', 'Closed Thursday, December 24: Christmas Day (observed)', 'Closed today'],
+  ['2026-12-24T10:00:00-07:00', 'Closed Thursday, December 24: Christmas Day (observed). Open Monday at 9:30 am', 'Closed today'],
   ['2026-12-23T13:00:00-07:00', 'Closed today. Open Monday at 9:30 am', 'Closed today'], // skips the Dec 24 closure
   ['2026-12-02T12:29:00-07:00', 'Open today until 12:30 pm', 'Open until 12:30 pm'],
   ['2026-12-02T12:30:00-07:00', 'Closed today. Open tomorrow at 9:30 am', 'Closed today'],

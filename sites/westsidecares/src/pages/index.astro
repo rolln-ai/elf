@@ -53,7 +53,7 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
               <a class="row__link" href={s.href}>
                 <h3 class="row__name">{s.label}</h3>
                 <p class="row__text">{summaries[s.href]}</p>
-                {s.href === '/get-help/food/' && <p class="row__extra" data-today-pantry hidden />}
+                {s.href === '/get-help/food/' && <div class="row__extra" data-today-pantry hidden />}
                 <span class="arrow" aria-hidden="true">→</span>
               </a>
             </li>
@@ -91,8 +91,8 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
   </section>
 
   <section class="home-give wrap" aria-labelledby="give-title">
-    <h2 class="t-title" id="give-title">{home.giveTitle}</h2>
-    <ul class="rows">
+    <h2 class="t-title home-give__title" id="give-title">{home.giveTitle}</h2>
+    <ul class="rows home-give__rows">
       {
         home.giveRows.map((r) => (
           <li class="row">
@@ -129,19 +129,21 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
     </ul>
     <div class="home-community__foot">
       <p class="t-voice home-community__history">{home.history} <a href="/about/history/">History</a></p>
-      <div class="home-community__side">
-        {
-          next && (
+      {
+        next ? (
+          <div class="home-community__side">
             <section aria-labelledby="next-event">
               <h3 class="t-heading" id="next-event">{home.eventsTitle}</h3>
               <p>
                 <a href="/about/events/">{next.data.title}</a>, {eventDate(next)}
               </p>
             </section>
-          )
-        }
-        <p><a class="home-subscribe" href={site.links.newsletter} rel="noopener">{home.subscribeLabel} <span class="arrow" aria-hidden="true">→</span></a></p>
-      </div>
+            <p><a class="home-subscribe" href={site.links.newsletter} rel="noopener">{home.subscribeLabel} <span class="arrow" aria-hidden="true">→</span></a></p>
+          </div>
+        ) : (
+          <p class="home-community__sub"><a class="home-subscribe" href={site.links.newsletter} rel="noopener">{home.subscribeLabel} <span class="arrow" aria-hidden="true">→</span></a></p>
+        )
+      }
     </div>
   </section>
 
@@ -264,10 +266,34 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
     max-width: 52ch;
     color: var(--ink-2);
   }
-  @media (min-width: 900px) {
+  /* Rows in columns 1 to 8 like Get Help; the fact and the button beside them (B17). */
+  @media (min-width: 1100px) {
+    .home-give {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      align-items: start;
+    }
+    .home-give__title {
+      grid-column: 1 / -1;
+    }
+    .home-give__rows {
+      grid-column: 1 / span 8;
+    }
     .home-give__foot {
-      grid-template-columns: auto 1fr;
-      gap: 40px;
+      grid-column: 10 / span 3;
+      margin-top: 24px;
+      grid-template-columns: 1fr;
+      justify-items: start;
+    }
+  }
+  .home-community__sub {
+    margin: 0;
+    font-weight: 600;
+  }
+  @media (min-width: 1100px) {
+    .home-community__sub {
+      grid-column: 1 / span 7;
     }
   }
   .roll {

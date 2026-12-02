@@ -1,7 +1,7 @@
 ---
 title: "Benevolence at its Best at Westside CARES"
 date: 2019-01-28
-summary: "Benevolence at its Best at Westside CARES by Asha Dewan Westside CARES was delighted to meet with Asha Dewan, the owner of Cognition. The following is a piece she created specifically for Westside CARES, after a day…"
+summary: "Benevolence at its Best at Westside CARES by Asha Dewan Westside CARES was delighted to meet with Asha Dewan, the owner of Cognition. The following is a piece she created specifically for Westside CARES, after a day…"
 categories: ["home-page", "news"]
 oldPath: "/news/benevolence-at-its-best-at-westside-cares/"
 ---

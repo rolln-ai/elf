@@ -7,6 +7,8 @@ import Base from '../layouts/Base.astro';
 import Doors from '../components/Doors.astro';
 import FenceLine from '../components/FenceLine.astro';
 import MountainBand from '../components/MountainBand.astro';
+import Climb from '../components/Climb.astro';
+import { climb } from '../lib/climb';
 import map from '../assets/maps/service-area.png';
 import { home, site, hours, pages, denverToday } from '../lib/data';
 import { services } from '../lib/nav';
@@ -40,6 +42,7 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
     <FenceLine portraits={home.fence} caption={home.portraitCaption} variant="hero" />
   </section>
 
+  {climb.enabled && <Climb />}
   <MountainBand />
 
   <section class="home-help wrap" id="services" aria-labelledby="help-title">

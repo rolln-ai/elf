@@ -1,0 +1,371 @@
+---
+// The climb (docs/climb/art-direction.md). A layer over the top of the
+// mountain band: a trail along the logo's ridgeline, two walkers who go up it
+// as the page scrolls, three signposts that are real links, a cairn at the
+// top and the morning sun behind the ridge. The band itself is untouched.
+//
+// Without script, or with reduced motion, this is a still picture: the trail
+// drawn, the walkers at the top, the sun up. src/scripts/climb.ts only moves
+// what is already here. Turn it off in src/lib/climb.ts.
+import { climb, RIDGE, SUMMIT, ridgeY, trailPath } from '../lib/climb';
+
+// Real routes only (src/pages, src/lib/nav.ts). Left to right, top of the trail first.
+const signs = [
+  { label: 'Get Help', href: '/get-help/', tone: 'help', wide: 478, phone: 262 },
+  { label: 'Volunteer', href: '/volunteer/', tone: 'ink', wide: 672, phone: 580 },
+  { label: 'Give Help', href: '/give-help/', tone: 'give', wide: 866, phone: 842 },
+];
+// The route runs a little past the top, so the trail reads as going on.
+const route = 'M' + RIDGE.filter(([x]) => x >= 256).map(([x, y]) => `${x} ${y}`).join(' L');
+// The far ridge is the same logo ridgeline, mirrored.
+const far = 'M0 200 L' + [...RIDGE].reverse().map(([x, y]) => `${1000 - x} ${y}`).join(' L') + ' L1000 200Z';
+const ridge = RIDGE.map(([x, y]) => `${x},${y}`).join(' ');
+---
+
+<div class:list={['climb', { 'climb--still': !climb.motion }]} data-climb={climb.motion ? 'on' : 'still'} data-ridge={ridge} data-summit={SUMMIT}>
+  <div class="climb__sky" aria-hidden="true">
+    <span class="climb__sun" data-climb-sun style={`--sun-y:${ridgeY(500).toFixed(1)}`}></span>
+    <svg class="climb__far" data-climb-far viewBox="0 0 1000 200" preserveAspectRatio="none" focusable="false"><path d={far}></path></svg>
+  </div>
+  <div class="climb__front">
+    <svg class="climb__line climb__route" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d={route}></path></svg>
+    <div class="climb__walked" data-climb-walked aria-hidden="true">
+      <div class="climb__walked-inner" data-climb-walked-inner>
+        <svg class="climb__line climb__trail" viewBox="0 0 1000 200" preserveAspectRatio="none" focusable="false"><path d={trailPath}></path></svg>
+      </div>
+    </div>
+    <svg class="climb__cairn" style={`--y:${ridgeY(SUMMIT)}`} viewBox="0 0 26 28" aria-hidden="true" focusable="false">
+      <g transform="translate(0 4)">
+        <path d="M3 23C1.5 19.5 4 17 8 16.8L18 16.6C22.5 16.8 24.5 19.5 23 23Z"></path>
+        <path d="M6.5 16.6C5.5 13.5 7.5 11.4 10.5 11.2L16.5 11.4C19.5 11.6 20.8 14 19.6 16.6Z"></path>
+        <path d="M9.8 11.2C9.2 8.6 10.8 6.6 13.2 6.6C15.6 6.6 17 8.6 16.2 11.2Z"></path>
+      </g>
+      {/* The stone a walker adds at the top. */}
+      <path class="climb__stone" d="M11 10.6C10.6 8.6 11.6 7 13.1 7C14.6 7 15.6 8.6 15.2 10.6Z"></path>
+    </svg>
+    <ul class="climb__signs">
+      {
+        signs.map((s) => (
+          <li>
+            <a class={`climb__sign climb__sign--${s.tone}`} href={s.href} style={`--xw:${s.wide};--yw:${ridgeY(s.wide).toFixed(1)};--xp:${s.phone};--yp:${ridgeY(s.phone).toFixed(1)}`}>
+              <span class="climb__board">{s.label}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="climb__walkers" data-climb-walkers aria-hidden="true" style={`--y:${ridgeY(SUMMIT + 24).toFixed(1)}`}>
+      <svg viewBox="0 0 44 36" focusable="false">
+        <g class="climb__body">
+          <path d="M8.6 13 6 34"></path>
+          <path d="M14.5 11.8C18 12 18.6 14 18.4 16.4C18.2 18.6 16.6 19.4 15 19.2"></path>
+          <path d="M12.5 10.5 14 21M12.8 13.5 8 17.5"></path>
+          <circle cx="12" cy="6.5" r="3.4"></circle>
+          <path d="M30.4 13.6 31.6 22.5M30.8 16.5 27 20.5"></path>
+          <circle cx="30" cy="10" r="3.1"></circle>
+        </g>
+        <g class="climb__step climb__step--a" data-climb-step="a">
+          <path d="M14 21 9.5 27 9 34M14 21 17.5 28 19.5 33.5"></path>
+          <path d="M31.6 22.5 30.6 28.5 29.5 34M31.6 22.5 33 28.5 32.6 34"></path>
+        </g>
+        <g class="climb__step climb__step--b" data-climb-step="b">
+          <path d="M14 21 13 28 11.5 34M14 21 15.5 27.5 15 34"></path>
+          <path d="M31.6 22.5 27.6 28 27 34M31.6 22.5 35 28.5 36.8 33.5"></path>
+        </g>
+      </svg>
+    </div>
+  </div>
+  {/* Inside the layer, so the band stays its next sibling (the rule below depends on it). */}
+  {
+    climb.motion && (
+      <script>
+        import '../scripts/climb';
+      </script>
+    )
+  }
+</div>
+
+<style>
+  /* Space is reserved here in CSS, so nothing moves when the script runs. */
+  .climb {
+    --ridge: clamp(70px, 10vw, 140px); /* the band's own ridge height */
+    --sky: 82px;
+    --drop: 6px; /* the trail sits this far inside the green */
+    --post: 31px;
+    --walk: 28px;
+    --sun: 0px; /* no sun on phones: the boards fill the sky */
+    --top: 34%; /* where the cairn stands; the ridge is nearly flat from here to the summit */
+    position: relative;
+    height: calc(var(--sky) + var(--ridge));
+    margin-top: max(10px, calc(var(--section) - var(--sky) + 24px));
+    margin-bottom: calc(-1 * var(--ridge));
+    overflow: hidden;
+    pointer-events: none;
+  }
+  @supports (overflow: clip) {
+    .climb {
+      overflow-x: clip;
+      overflow-y: visible;
+    }
+  }
+  @media (min-width: 700px) {
+    .climb {
+      --sky: 104px;
+      --drop: 7px;
+      --post: 48px;
+      --walk: 44px;
+      --sun: 72px;
+      --top: 37.2%;
+    }
+  }
+  /* The band keeps its place in the stack between the sky and the trail. */
+  :global(.climb + .band) {
+    margin-top: 0;
+    z-index: 1;
+  }
+  .climb__sky,
+  .climb__front {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--ridge);
+  }
+  .climb__sky {
+    z-index: 0;
+  }
+  .climb__front {
+    z-index: 2;
+  }
+
+  /* ---------- behind the ridge: the sun and the far ridge ---------- */
+  .climb__sun {
+    position: absolute;
+    left: var(--sun-x, 50%);
+    top: calc(var(--sun-y) / 200 * var(--ridge) - var(--sun) * 0.62);
+    width: var(--sun);
+    height: var(--sun);
+    margin-left: calc(var(--sun) / -2);
+    border-radius: 50%;
+    background: #f4e9c4;
+    box-shadow: inset 0 0 0 1.5px rgba(147, 171, 110, 0.9);
+  }
+  @media (max-width: 699px) {
+    .climb__sun {
+      display: none;
+    }
+  }
+  .climb__far {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 118%;
+    fill: var(--meadow);
+    opacity: 0.6;
+  }
+
+  /* ---------- the trail ---------- */
+  .climb__line {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: var(--paper);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .climb__line path {
+    vector-effect: non-scaling-stroke;
+  }
+  .climb__route {
+    top: var(--drop);
+    stroke-width: 2;
+    stroke-dasharray: 0.1 7;
+    opacity: 0.75;
+  }
+  .climb__walked,
+  .climb__walked-inner {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .climb__walked {
+    top: var(--drop);
+    overflow: hidden;
+  }
+  .climb__trail {
+    stroke-width: 2.5;
+  }
+
+  /* ---------- the cairn at the top ---------- */
+  .climb__cairn {
+    position: absolute;
+    left: var(--top);
+    top: calc(var(--y) / 200 * var(--ridge) + var(--drop));
+    width: calc(var(--walk) * 0.6);
+    height: auto;
+    aspect-ratio: 26 / 28;
+    transform: translate(-50%, -96%);
+    overflow: visible;
+    fill: var(--paper);
+    stroke: var(--ink);
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+  }
+
+  /* ---------- the signposts: real links ---------- */
+  .climb__signs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .climb__sign {
+    --x: var(--xp);
+    --y: var(--yp);
+    position: absolute;
+    left: calc(var(--x) * 0.1%);
+    bottom: calc((200 - var(--y)) / 200 * var(--ridge) - var(--drop) + var(--post));
+    transform: translateX(-50%);
+    display: block;
+    pointer-events: auto;
+    text-decoration: none;
+    color: var(--ink);
+    border-radius: 10px;
+  }
+  @media (min-width: 700px) {
+    .climb__sign {
+      --x: var(--xw);
+      --y: var(--yw);
+    }
+  }
+  .climb__sign--help {
+    color: var(--green);
+  }
+  .climb__sign--give {
+    color: var(--crimson);
+  }
+  /* The post, and the dot where it meets the trail. */
+  .climb__sign::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 2px;
+    height: var(--post);
+    margin-left: -1px;
+    background: var(--ink);
+  }
+  .climb__sign::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: calc(100% + var(--post) - 5px);
+    z-index: 1;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    transition: background-color 0.15s ease;
+  }
+  .climb__board {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 min(11px, 2.6vw);
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    border-radius: 10px;
+    font-family: var(--sans);
+    font-weight: 600;
+    /* Three boards share a 320 px ridge, so the label is capped by the width. */
+    font-size: min(var(--t-label), 4.3vw);
+    line-height: 1.2;
+    white-space: nowrap;
+    transition:
+      transform 0.18s ease-out,
+      background-color 0.15s ease;
+  }
+  @media (min-width: 700px) {
+    .climb__board {
+      padding: 0 16px;
+      font-size: var(--t-label);
+    }
+  }
+  .climb__sign:hover .climb__board,
+  .climb__sign:focus-visible .climb__board,
+  .climb__sign:active .climb__board {
+    background: color-mix(in srgb, var(--meadow) 55%, var(--paper));
+  }
+  /* The board lifts under a pointer or a finger; under the keyboard it stays inside its focus ring. */
+  .climb__sign:hover .climb__board,
+  .climb__sign:active .climb__board {
+    transform: translateY(-3px);
+  }
+  .climb__sign:hover::before,
+  .climb__sign:focus-visible::before,
+  .climb__sign:active::before {
+    background: var(--ink);
+  }
+  .climb__sign:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  /* ---------- the walkers ---------- */
+  .climb__walkers {
+    position: absolute;
+    left: calc(var(--top) + var(--walk) * 0.92);
+    top: calc(var(--y) / 200 * var(--ridge) + var(--drop));
+    width: 0;
+    height: 0;
+  }
+  .climb__walkers svg {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    height: var(--walk);
+    width: auto;
+    aspect-ratio: 44 / 36;
+    margin-left: calc(var(--walk) * -0.61);
+    overflow: visible;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .climb__walkers circle {
+    fill: var(--stucco);
+  }
+  .climb__step--b {
+    opacity: 0;
+  }
+
+  /* ---------- motion: only when the script has taken over ---------- */
+  .climb.is-live .climb__walkers,
+  .climb.is-live .climb__walked,
+  .climb.is-live .climb__walked-inner,
+  .climb.is-live .climb__sun,
+  .climb.is-live .climb__far {
+    will-change: transform;
+  }
+  .climb.is-live .climb__stone {
+    opacity: 0;
+    transform: translateY(-7px);
+    transition:
+      transform 0.5s cubic-bezier(0.3, 1.3, 0.5, 1),
+      opacity 0.2s ease-out;
+  }
+  .climb.is-live.is-arrived .climb__stone {
+    opacity: 1;
+    transform: none;
+  }
+</style>

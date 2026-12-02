@@ -57,7 +57,27 @@ One extra request on the home page (the script, a deferred module). Other pages 
 - `pnpm check`: 0 errors, 0 warnings.
 - `node scripts/tests/status.test.mjs`: 9 cases pass.
 - `pnpm check:redirects http://localhost:4330` (local `serve-local.mjs`): 1,070 paths, 1,629 requests, 0 failed, 0 platform 308s. `vercel.json` is unchanged, including the CSP and its hash.
+- The design review ran axe on the first round: 0 violations.
 - Chromium, WebKit and Firefox (Playwright builds) render the layer the same at 1440 and 390. No sideways scroll at 320, 390 or 1440.
+
+## Live host, after the deploy
+
+https://westsidecares.elf.rolln.ai/ (deployment `elf-westsidecares-jypdcghwv-rolln.vercel.app`), Dec 2, 2026, about 2:10 PM America/Denver. Lighthouse 13.6.0, default mobile emulation, three runs.
+
+| | Before the climb ([../lighthouse.md](../lighthouse.md), 3:50 AM the same day) | After (3 runs) |
+| --- | --- | --- |
+| Performance score | 99 | 100, 100, 100 |
+| LCP | 2.0 s | 1.93 s, 1.57 s, 1.69 s |
+| CLS | 0 to 0.001 | 0, 0, 0.0007 |
+| Total blocking time | 0 ms | 0, 0, 0 ms |
+| First contentful paint | not recorded | 1.05 s, 0.96 s, 0.97 s |
+| Accessibility | 100 | 100, 100, 100 |
+| Best practices | 100 | 100, 100, 100 |
+| Console errors (a CSP block would show here) | none | none |
+
+The before figure is a single earlier run from a different hour, so the small LCP gain is network variance, not the climb. The fair reading is "no regression".
+
+Also on the live host: `/`, `/get-help/`, `/volunteer/` and `/give-help/` answer 200. `X-Robots-Tag: noindex, nofollow` is present. The `Content-Security-Policy` header is byte-for-byte the one in `vercel.json`, with the same single hash. `pnpm check:redirects https://westsidecares.elf.rolln.ai --alias https://elf-westsidecares.vercel.app`: 1,070 paths, 2,702 requests, 0 failed, 0 platform 308s, the same totals as [../redirect-check.md](../redirect-check.md), so that record is unchanged.
 
 ## The 72 px of page height that appears mid-scroll on phones
 

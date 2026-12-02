@@ -16,36 +16,43 @@ export const RIDGE: [number, number][] = [
 ];
 export const SUMMIT = 372;
 export const ridgePath = 'M' + RIDGE.map(([x, y]) => `${x} ${y}`).join(' L');
+/** The ridge as a closed shape, down to the ground. */
+export const hillPath = ridgePath + ' L1000 200 L0 200Z';
 /** The last stretch of the trail: up the ridge from its right-hand foot to the summit. */
 export const CLIMB = RIDGE.filter(([x]) => x >= SUMMIT).reverse();
 export const climbPath = 'M' + CLIMB.map(([x, y]) => `${x} ${y}`).join(' L');
 
-/** A hillside between two sections, from the top corner on one side to the bottom corner on the other (0 to 100 both ways). It only ever goes down, so the marker can ride it at scroll position. */
-export const SLOPE: [number, number][] = [
-  [0, 0], [1.5, 14], [8, 19], [18, 22], [27, 29], [36, 33], [45, 41], [54, 45], [62, 52], [70, 57], [77, 65], [85, 69],
-  [92, 76], [98.5, 81], [100, 100],
+/**
+ * A hillside between two sections (0 to 100 both ways). The trail comes down
+ * one margin to its bottom corner, climbs it to the opposite top corner, and
+ * goes on down the other margin: the line rises in the direction of travel.
+ */
+export const RISE: [number, number][] = [
+  [0, 100], [1.5, 86], [8, 81], [18, 78], [27, 71], [36, 67], [45, 59], [54, 55], [62, 48], [70, 43], [77, 35], [85, 31],
+  [92, 24], [98.5, 19], [100, 0],
 ];
-export const slopePath = 'M' + SLOPE.map(([x, y]) => `${x} ${y}`).join(' L');
-/** Height of the slope (0 to 100) at x. */
-export function slopeY(x: number): number {
-  for (let i = 1; i < SLOPE.length; i++) {
-    const [x0, y0] = SLOPE[i - 1];
-    const [x1, y1] = SLOPE[i];
+export const risePath = 'M' + RISE.map(([x, y]) => `${x} ${y}`).join(' L');
+/** Height of the hillside (0 at the top, 100 at the bottom) at x. */
+export function riseY(x: number): number {
+  for (let i = 1; i < RISE.length; i++) {
+    const [x0, y0] = RISE[i - 1];
+    const [x1, y1] = RISE[i];
     if (x <= x1) return y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
   }
-  return 100;
+  return 0;
 }
 
 // Keyframes that keep each marker on its line. They are generated from the
 // same points as the paths, so the two cannot drift apart.
 const f = (n: number) => +n.toFixed(2);
 const span = 1000 - SUMMIT;
+const at = (x: number) => f(((1000 - x) / span) * 100);
 export const trailKeyframes = [
-  // Across a hillside: the marker's height is the scroll position itself (it is sticky); this is its x.
-  '@keyframes trail-cross{' + SLOPE.map(([x, y]) => `${y}%{transform:translateX(${x}%)}`).join('') + '}',
+  // Up a hillside: evenly across, and up by the line's own points.
+  '@keyframes trail-cross{' + RISE.map(([x, y]) => `${x}%{transform:translate(${x}%,${y}%)}`).join('') + '}',
   // Up the summit ridge, right to left.
-  '@keyframes trail-climb{' + CLIMB.map(([x, y]) => `${f(((1000 - x) / span) * 100)}%{transform:translate(${f(x / 10)}%,${f(y / 2)}%)}`).join('') + '}',
-  // The walked line on the ridge: a window that opens from the right-hand foot to the marker.
-  '@keyframes trail-climb-open{' + CLIMB.map(([x]) => `${f(((1000 - x) / span) * 100)}%{transform:translateX(${f(x / 10)}%)}`).join('') + '}',
-  '@keyframes trail-climb-hold{' + CLIMB.map(([x]) => `${f(((1000 - x) / span) * 100)}%{transform:translateX(calc(${f(-x / 10)}% - ${f(x / 250)}px))}`).join('') + '}',
+  '@keyframes trail-climb{' + CLIMB.map(([x, y]) => `${at(x)}%{transform:translate(${f(x / 10)}%,${f(y / 2)}%)}`).join('') + '}',
+  // The walked route on the ridge: a window that opens from the right-hand foot to the marker.
+  '@keyframes trail-climb-open{' + CLIMB.map(([x]) => `${at(x)}%{transform:translateX(${f(x / 10)}%)}`).join('') + '}',
+  '@keyframes trail-climb-hold{' + CLIMB.map(([x]) => `${at(x)}%{transform:translateX(${f(-x / 10)}%)}`).join('') + '}',
 ].join('');

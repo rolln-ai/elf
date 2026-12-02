@@ -1,7 +1,7 @@
 // Evidence for the trail (docs/climb/, v3). Run against a local build:
 //
 //   pnpm build && node scripts/serve-local.mjs &
-//   node scripts/trail-capture.mjs [base-url] [out-dir] [what]
+//   node scripts/trail-capture.mjs [base-url] [out-dir] [what] [prefix]   (prefix defaults to v3b-)
 //
 // what: "look" (a quick set), "video" (only the scroll-throughs) or "all" (the committed evidence set, the default).
 // Playwright comes from the repository root.
@@ -12,6 +12,7 @@ import { chromium } from 'playwright';
 const base = process.argv[2] || 'http://localhost:4330';
 const out = path.resolve(process.argv[3] || 'docs/climb/evidence-v3');
 const what = process.argv[4] || 'all';
+const pre = process.argv[5] || 'v3b-';
 fs.mkdirSync(out, { recursive: true });
 const browser = await chromium.launch(process.env.PW_EXE ? { executablePath: process.env.PW_EXE } : {});
 const NOW = new Date('2026-12-02T17:30:00Z'); // Wednesday 10:30 am in Denver: open
@@ -36,13 +37,21 @@ for (const w of what === 'video' ? [] : [1440, 390]) {
   const max = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
   for (const f of [0, 20, 40, 60, 80, 100]) {
     await to(page, (max * f) / 100);
-    await page.screenshot({ path: `${out}/v3-${w}-p${String(f).padStart(3, '0')}.png` });
+    await page.screenshot({ path: `${out}/${pre}${w}-p${String(f).padStart(3, '0')}.png` });
   }
-  // Each hillside, with the marker part-way across it.
-  const seams = await page.evaluate(() => [...document.querySelectorAll('.trail__seam')].map((s) => { const r = s.getBoundingClientRect(); return r.top + scrollY + r.height * 0.5; }));
+  // Each climb, with the marker part-way up it.
+  const seams = await page.evaluate(() => [...document.querySelectorAll('.trail__probe')].map((p) => {
+    const cs = getComputedStyle(p);
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:fixed;top:0;height:calc(var(--Lp) - var(--trail-cross) / 2)';
+    p.appendChild(probe);
+    const line = probe.getBoundingClientRect().height;
+    probe.remove();
+    return p.getBoundingClientRect().bottom + scrollY - line;
+  }));
   for (const [i, y] of seams.entries()) {
-    await to(page, Math.max(0, y - height * 0.6));
-    await page.screenshot({ path: `${out}/v3-${w}-seam${i + 1}.png` });
+    await to(page, Math.max(0, y));
+    await page.screenshot({ path: `${out}/${pre}${w}-seam${i + 1}.png` });
   }
   console.log(w, 'page height', await page.evaluate(() => document.documentElement.scrollHeight), 'sideways', await page.evaluate(() => document.documentElement.scrollWidth - innerWidth));
   await ctx.close();
@@ -53,9 +62,9 @@ if (what !== 'video') {
 // Every section at four widths, as a still (reduced motion draws the whole trail).
 for (const w of [1440, 1024, 390, 320]) {
   const { ctx, page } = await open(w, { reducedMotion: 'reduce' });
-  await page.screenshot({ path: `${out}/v3-${w}-full.png`, fullPage: true });
+  await page.screenshot({ path: `${out}/${pre}${w}-full.png`, fullPage: true });
   if (w === 1440 || w === 390) {
-    await page.locator('.home-neighbors').screenshot({ path: `${out}/v3-after-${w}-neighbors.png` });
+    await page.locator('.home-neighbors').screenshot({ path: `${out}/${pre}after-${w}-neighbors.png` });
   }
   console.log(w, 'reduced: page height', await page.evaluate(() => document.documentElement.scrollHeight), 'sideways', await page.evaluate(() => document.documentElement.scrollWidth - innerWidth));
   await ctx.close();
@@ -71,10 +80,10 @@ for (const w of [1440, 390]) {
     const max = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
     await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), max * 0.45);
     await page.waitForTimeout(500);
-    await page.screenshot({ path: `${out}/v3-${w}-${name}-mid.png` });
+    await page.screenshot({ path: `${out}/${pre}${w}-${name}-mid.png` });
     await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), max);
     await page.waitForTimeout(500);
-    await page.screenshot({ path: `${out}/v3-${w}-${name}-end.png` });
+    await page.screenshot({ path: `${out}/${pre}${w}-${name}-end.png` });
     await ctx.close();
   }
 }
@@ -109,7 +118,7 @@ for (const w of [1440, 390]) {
   await page.waitForTimeout(1200);
   await ctx.close();
   const f = fs.readdirSync(dir).find((n) => n.endsWith('.webm'));
-  fs.renameSync(path.join(dir, f), `${out}/v3-${w}-scroll.webm`);
+  fs.renameSync(path.join(dir, f), `${out}/${pre}${w}-scroll.webm`);
   fs.rmSync(dir, { recursive: true });
 }
 await browser.close();

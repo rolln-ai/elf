@@ -1,44 +1,82 @@
 ---
-// Where the trail ends (docs/climb/art-direction.md, v3): the logo's ridgeline
-// in ink, standing on the footer's hairline. The trail comes up its
-// right-hand slope and the marker rests on the summit when the page ends,
-// where the rest of the ridge comes in as a solid line.
-// Decorative only. The still picture is the arrival.
-import { ridgePath, climbPath, RIDGE, SUMMIT } from '../lib/trail';
+// Where the trail ends (docs/climb/art-direction.md, v3): the logo's mountain
+// again, in the band's flat green, standing where the footer begins. The
+// route comes up its right-hand slope and the marker rests on the summit when
+// the page ends. Decorative only. The still picture is the arrival.
+import { hillPath, climbPath, RIDGE, SUMMIT } from '../lib/trail';
 const top = RIDGE.find(([x]) => x === SUMMIT)!;
 ---
 
 <div class="summit" aria-hidden="true">
   <div class="summit__box">
-    <svg class="summit__line summit__line--ridge" viewBox="0 0 1000 200" preserveAspectRatio="none" focusable="false"><path d={ridgePath}></path></svg>
-    <div class="summit__open">
-      <div class="summit__hold">
-        <svg class="summit__line" viewBox="0 0 1000 200" preserveAspectRatio="none" focusable="false"><path d={climbPath}></path></svg>
+    <svg class="summit__hill" viewBox="0 0 1000 200" preserveAspectRatio="none" focusable="false"><path d={hillPath}></path></svg>
+    <div class="summit__trail">
+      <svg class="summit__line summit__line--route" viewBox="0 0 1000 200" preserveAspectRatio="none" focusable="false"><path d={climbPath}></path></svg>
+      <div class="summit__open">
+        <div class="summit__hold">
+          <svg class="summit__line" viewBox="0 0 1000 200" preserveAspectRatio="none" focusable="false"><path d={climbPath}></path></svg>
+        </div>
       </div>
+      <div class="summit__run" style={`--x:${top[0] / 10}%;--y:${top[1] / 2}%`}><i class="summit__ring"></i><i class="summit__dot"></i></div>
     </div>
-    <svg class="summit__line summit__whole" viewBox="0 0 1000 200" preserveAspectRatio="none" focusable="false"><path d={ridgePath}></path></svg>
-    <div class="summit__run" style={`--x:${top[0] / 10}%;--y:${top[1] / 2}%`}><i class="summit__dot"></i></div>
   </div>
 </div>
 
 <style is:global>
   .summit {
-    --rail: max(calc(var(--margin) * 0.4), calc((100% - var(--max)) / 2 - var(--margin) * 0.6));
     position: relative;
     height: var(--summit-h);
     pointer-events: none;
-    color: var(--ink);
+    color: var(--green);
   }
-  /* The ridge stands on the footer's hairline, so the footer needs no gap of its own here. */
+  /* The mountain is the ground the footer stands on: no gap and no rule between them. */
   .summit + .site-footer {
     margin-top: 0;
+    border-top: 0;
   }
   .summit__box {
     position: absolute;
     top: 0;
     bottom: 0;
-    left: var(--rail);
-    right: var(--rail);
+    left: var(--trail-rail);
+    right: var(--trail-rail);
+  }
+  /* The ground runs on level to both edges of the screen. */
+  .summit__box::before,
+  .summit__box::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    width: 100vw;
+    background: currentColor;
+  }
+  .summit__box::before {
+    right: calc(100% - 1px);
+    top: 55.5%;
+  }
+  .summit__box::after {
+    left: calc(100% - 1px);
+    top: 85%;
+  }
+  .summit__hill {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+  .summit__hill path {
+    vector-effect: non-scaling-stroke;
+  }
+  /* The route sits just inside the green, in paper. */
+  .summit__trail {
+    position: absolute;
+    inset: 6px 0 -6px;
+    color: var(--paper);
   }
   .summit__line {
     position: absolute;
@@ -55,62 +93,65 @@ const top = RIDGE.find(([x]) => x === SUMMIT)!;
   .summit__line path {
     vector-effect: non-scaling-stroke;
   }
-  .summit__line--ridge {
-    stroke-dasharray: 0.1 6;
-    opacity: 0.5;
+  .summit__line--route {
+    stroke-width: 1;
+    stroke-dasharray: 3 5;
+    opacity: 0.7;
   }
   .summit__open,
-  .summit__hold {
+  .summit__hold,
+  .summit__run {
     position: absolute;
     inset: 0;
   }
   .summit__open {
-    inset: -2px;
     overflow: hidden;
+    top: -6px;
+    bottom: -6px;
   }
   .summit__hold {
-    inset: 2px;
-  }
-  /* The whole ridge in a solid line: what the page shows once the trail has reached the top. */
-  .summit__whole {
-    opacity: 1;
+    top: 6px;
+    bottom: 6px;
   }
   .summit__run {
-    position: absolute;
-    inset: 0;
     transform: translate(var(--x), var(--y));
   }
-  .summit__dot {
+  .summit__dot,
+  .summit__ring {
     position: absolute;
-    left: 0;
-    top: 0;
-    width: 11px;
-    height: 11px;
-    margin: -5.5px 0 0 -5.5px;
+    left: calc(var(--trail-dot) / -2);
+    top: calc(var(--trail-dot) / -2);
+    width: var(--trail-dot);
+    height: var(--trail-dot);
     border-radius: 50%;
-    background: currentColor;
-    box-shadow:
-      0 0 0 3px var(--stucco),
-      0 0 0 4px rgba(22, 36, 30, 0.28);
+  }
+  .summit__dot {
+    background: var(--crimson);
+    box-shadow: 0 0 0 3px var(--stucco);
+  }
+  /* The arrival: the marker's ring opens once and is gone. */
+  .summit__ring {
+    box-shadow: 0 0 0 3px var(--stucco);
+    opacity: 0;
   }
 
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      /* The last climb runs from the moment the trail's last leg reaches the
-         ridge's foot (the same line across the screen, 60% down), so the marker
-         reaches the summit as the page ends. */
+      /* The last climb starts when the trail's last leg reaches the ridge's
+         foot (on the last stage's line across the screen). It ends at the end
+         of the page, or sooner where the footer is long (phones), while the
+         summit is still on the screen. */
       .page-end {
+        --from: calc(100dvh - (var(--trail-h0) - 5 * var(--trail-step)) + var(--summit-h) * 0.85 + 6px);
         view-timeline: --end block;
       }
       .summit__run,
       .summit__open,
       .summit__hold,
       .summit__dot,
-      .summit__whole {
+      .summit__ring {
         animation-timeline: --end;
-        /* It ends at the end of the page, or, where the footer is taller than the
-           screen (phones), while the ridge is still in view near the top. */
-        animation-range: entry-crossing calc(40dvh + var(--summit-h) * 0.85) entry-crossing min(100%, calc(76dvh + var(--summit-h) * 0.85));
+        animation-range: entry-crossing var(--from) entry-crossing min(100%, calc(var(--from) + var(--trail-top)));
         animation-timing-function: linear;
       }
       .summit__run {
@@ -130,20 +171,24 @@ const top = RIDGE.find(([x]) => x === SUMMIT)!;
         animation-name: trail-on;
         animation-fill-mode: forwards;
       }
-      /* The rest of the mountain comes in as the marker comes over the last rise. */
-      .summit__whole {
-        animation-name: trail-whole;
+      .summit__ring {
+        animation-name: trail-arrive;
         animation-fill-mode: both;
-        animation-range: entry-crossing min(calc(100% - 70px), calc(68dvh + var(--summit-h) * 0.85)) entry-crossing min(100%, calc(76dvh + var(--summit-h) * 0.85));
+        animation-range: entry-crossing min(calc(100% - 36px), calc(var(--from) + var(--trail-top) - 36px)) entry-crossing min(100%, calc(var(--from) + var(--trail-top)));
       }
     }
   }
-  @keyframes trail-whole {
-    from {
+  @keyframes trail-arrive {
+    0% {
       opacity: 0;
+      transform: scale(1);
     }
-    to {
-      opacity: 1;
+    25% {
+      opacity: 0.9;
+    }
+    100% {
+      opacity: 0;
+      transform: scale(2.6);
     }
   }
 </style>

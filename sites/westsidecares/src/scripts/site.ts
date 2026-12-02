@@ -49,6 +49,7 @@ function renderStatus() {
   document.querySelectorAll<HTMLElement>('[data-band]').forEach((b) => {
     const at = s.progress !== undefined ? 33 + s.progress * 34 : 72;
     b.style.setProperty('--light', `${reduce.matches ? 50 : at}%`);
+    b.dataset.state = s.state;
     b.classList.toggle('is-after', s.state !== 'open' && !reduce.matches);
   });
   // The week: today filled green, closures marked.

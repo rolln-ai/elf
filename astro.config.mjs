@@ -29,11 +29,16 @@ export default defineConfig({
         "default-src 'self'",
         "img-src 'self' data:",
         "font-src 'self'",
-        "connect-src 'self'",
+        // Umami Cloud pageview beacon (POST /api/send). Hub only; demos are not tracked.
+        "connect-src 'self' https://cloud.umami.is",
         "base-uri 'self'",
         "form-action 'none'",
         "object-src 'none'",
       ],
+      // Umami Cloud analytics script, loaded from the hub's Base layout.
+      scriptDirective: {
+        resources: ["'self'", 'https://cloud.umami.is'],
+      },
     },
   },
   markdown: { syntaxHighlight: false },

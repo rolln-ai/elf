@@ -335,3 +335,47 @@ Checks after the fixes, on https://elf-day-hub.vercel.app:
 
 - **D12 slider.** Haydn reported on Dec 1 that the live slider didn't drag. Two root causes: the seam position (`--pos`) was written on the `<figure>` while `.ba-stage` set its own `--pos: 50%`, so the seam never moved on screen; and the screenshots were draggable images, so a mouse press started a native image drag that cancelled the pointer. Fixed with `--pos` on the stage, `draggable="false"` images that ignore pointer events, pointer capture, click-to-jump, keyboard via a native range, and `touch-action: none` on the track and handle. Verified with real mouse and touch input in Chrome (Playwright) at 1440×900 and 390×844 on elf.rolln.ai. A check on physical iPhone and Android phones is still worth doing. Before WeeCycle flips to `published`, open its day page on a real iPhone and a real Android phone and drag the seam. Vertical swipes should still scroll.
 - A fresh independent design pass is recommended once WeeCycle is published, because the published state (lid off, slider, receipt) was only checked with a local fixture.
+
+## Hero rebalance and illustration pass (Dec 1, 2026)
+
+Haydn's note: the right side of the hero sat too far down next to the left, so the first screen looked bottom-heavy. He also asked for better illustrations. Build pass on Claude Opus 5.5. This refines the existing lamplit-workshop direction and doesn't start a new one, so no new reference scan was run.
+
+**Cause.** On desktop the hero grid used `align-items: end`, and the window scene had a fixed height (`clamp(300px, 30vw, 410px)`) while spanning both rows. The scene was pinned to the ledge, so every line added to the left column pushed its top lower. The Front Range copy change in `c166306` made the lede one line longer, and at 1440 the window's arch ended up about 230 px below the top of the sign.
+
+**Layout and copy**
+
+- Both columns now hang from one line. The window's arch starts level with the top of the sign board (`margin-top` matches the sign's twine offset). The scene stretches to the full height of the grid, and the window grows to fill it (`flex: 1`, at least 400 px). Its height now follows the left column instead of fighting it.
+- The lede is trimmed from five lines to four at 1440: "Colorado" is dropped, because the sign already says it, and the second sentence is shorter. There are no em dashes and no new claims.
+- Spacing: the row gap is `clamp(1.5rem, 2.5vw, 2.25rem)`, and the copy has more padding above the ledge, so the left column breathes and doesn't crowd the ledge.
+- Phones: below 56rem the lamp hangs at 40%, in the gap between the logo and the nav. It no longer runs through the "The wall" or "How it works" links. Below 22rem the nav wraps under the logo, so the lamp is hidden there, as the tree already is. The phone crossbar sits higher (34%), so the peaks stay below it.
+
+**Illustrations** (all hand-built inline SVG; decorative and `aria-hidden`)
+
+- **Window and night sky** (`WorkshopWindow.astro`): a tall 600×640 view, anchored to the bottom. It has a graded sky that warms toward the horizon from the town lights, a waxing crescent moon with faint earthshine, craters, and a halo, and 46 stars in four sizes. Four of the brightest stars breathe slowly for eight cycles, then stop. Three ridge layers fade into haze, with snowfields. The foothills have a fringe of pines, and the plains at the foot of the range carry warm town lights: the Front Range at night, specific to this series. Frost creeps up from the pane corners. The glass has an inner frame shadow, a warm smudge where the lamp is reflected, and one faint sheen. The frame is an oak casing with grain, brightest on the side facing the lamp, and the mullions are shaded.
+- **Shelf elf** (`ShelfElf.astro`): felt texture (a shared `#felt` pattern in `Sprite.astro`, so the two elves on a page never duplicate ids), dashed stitching on the hat cuff, hem, sleeve cuffs, and scarf, pointed ears, an auburn fringe, brows, eyes with catchlights, a nose, freckles, a pointed hem, a belt with a brass buckle, cream cuffs, and mittens with thumbs. The scarf is ribbed and fringed, the pom-pom fuzzy, and the boots curled with soles. The legs swing four times, then the elf settles.
+- **Tree** (`WorkshopTree.astro`): four tiers of drooping, scalloped boughs with ragged sides and needle strokes. Each tier casts a shadow on the one below, and the boughs are lit warm on the lamp side. It carries eleven glass baubles with caps, hooks, specular highlights, and a warm reflection, a garland of bulbs whose light pools on the floor, and a faceted brass star with a halo. The plank crate stand has nail heads.
+- **Gifts under the tree**: three boxes drawn with top and side faces. A cranberry felt box carries a cream ribbon and a shaded bow with tails. A kraft-paper box is tied with red-and-white baker's twine and a pine sprig with berries. A small pine felt box has a mustard ribbon and stitching.
+- **Lamp** (in `index.astro`): a pine enamel dome with a brass cap and rim, its lit inner surface visible, a layered bulb glow, and a soft cone of light that fades in at the shade and out before the ledge. The sign carries a matching highlight on its lamp-facing corner, as does the window frame. The lamp sways three times, then hangs still.
+- Every animation is finite and sits inside `prefers-reduced-motion: no-preference`.
+- Weight: the three components use root-prefixed global styles, so Astro doesn't stamp a scope attribute on every SVG node. The home HTML is 20.0 KB gzipped (live was 10.6 KB).
+
+**AI-slop audit** (against every banned pattern in `BUILD_STANDARD.md`)
+
+| Pattern | Result |
+| --- | --- |
+| Purple, blue, or indigo generator gradients; glowing blobs | Pass. The only blue is the night seen through the window, a real place (the Front Range) with ridges, moon, and town lights. Every glow has a visible source: lamp, bulbs, moon, or star. |
+| Glassmorphism | Pass. The "glass" is literal window glass. No backdrop blur and no translucent cards. |
+| Stock skeleton (centered hero, three icon cards, CTA band) | Pass. Unchanged: a sign and a window scene on one ledge. |
+| Emoji or checkmark bullets | Pass. None. |
+| Inter or system fonts | Pass. Fraunces and Atkinson Hyperlegible, unchanged. |
+| Gratuitous sparkles or stars, floating orbs | Pass, checked closely. The stars are plain dots inside the window's sky, in four sizes, with no sparkle glyphs. Four of them breathe slowly eight times, then stop. The tree star is a tree topper. No orbs. |
+| Stock marketing copy, em-dash prose | Pass. The copy was only trimmed: no new claims, no em dashes. |
+| Template looks (uniform `rounded-2xl` cards, card grids) | Pass. None added. |
+| Fake testimonials or stats; abstract 3D | Pass. None. The polaroid is still WeeCycle's own photo. |
+| Motion unrelated to the organization | Pass. Each motion belongs to an object in the room: the elf swings its legs, the lamp sways once someone brushes past, the bulbs and stars twinkle. All are finite and off under reduced motion. |
+| Swap test | Pass. The Front Range skyline with the plains' town lights, the kraft shop sign, and the felt elf are specific to a Colorado holiday series. They wouldn't move unnoticed to a SaaS site. |
+
+**Checks**
+
+- Screenshots at 1440, 1280, 1100, 960, 900, 700, 600, 390, and 320, inspected for overlaps, clipping, and alignment. The sign and window tops line up at every two-column width. Nothing clips, and there's no horizontal overflow. Evidence is in [`evidence/hub-rebalance/`](evidence/hub-rebalance/): `before-*` (live elf.rolln.ai), `main-1440` (local build of main, identical to live), `after-*`, and `detail-*` (2× crops of the elf, tree, window, and lamp).
+- Lighthouse 12 on the built hub, served locally with compression: desktop 100/100/100/100 on two runs; mobile 99 then 100 for performance (LCP 1.7–1.9 s, CLS 0) and 100 for accessibility, best practices, and SEO.

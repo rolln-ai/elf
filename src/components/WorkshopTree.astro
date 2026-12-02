@@ -1,103 +1,304 @@
 ---
-// The workshop's Christmas tree, standing on the floor: geometric tiers in two
-// pine greens with crisp underside shading, a brass paper-star topper, a few
-// baubles, and warm string lights that glow, twinkle a few times, then settle.
-// Two wrapped presents sit underneath. Inline SVG, decorative.
-const lights: [number, number][] = [
-  [150, 92], [132, 118], [172, 128], [118, 168], [150, 176], [186, 160],
-  [104, 222], [134, 236], [170, 238], [204, 222], [92, 286], [126, 300],
-  [160, 306], [196, 298], [226, 282], [84, 356], [116, 372], [152, 380],
-  [190, 374], [224, 360], [246, 344],
+// The workshop's Christmas tree, standing on the floor in a wooden crate.
+// Four tiers of drooping boughs with ragged edges and needle strokes, each
+// tier shading the one below; the lamp-side faces are lit warm. Glass
+// baubles catch the light, a string of warm bulbs glows (twinkles a few times,
+// then settles), and a faceted brass star sits on top. Three wrapped presents
+// wait underneath: cranberry paper, kraft with baker's twine, and pine felt.
+// Inline SVG, decorative. Used once per page, so its ids are unique.
+const CX = 160;
+const f = (n: number) => n.toFixed(1);
+
+type Tier = { apex: number; base: number; hw: number; n: number };
+const tiers: Tier[] = [
+  { apex: 44, base: 150, hw: 62, n: 5 },
+  { apex: 104, base: 236, hw: 94, n: 7 },
+  { apex: 172, base: 322, hw: 120, n: 8 },
+  { apex: 246, base: 410, hw: 142, n: 10 },
 ];
+
+// Base edge sags a little in the middle; bough tips droop between points.
+const baseY = (t: Tier, x: number) => t.base + 7 * (1 - ((x - CX) / t.hw) ** 2);
+
+function tierPath(t: Tier, grow = 0, dy = 0) {
+  const hw = t.hw + grow;
+  const L = CX - hw;
+  const R = CX + hw;
+  const apex = t.apex - grow * 0.6 + dy;
+  let d = `M${CX} ${f(apex)}`;
+  // left side: ragged bough tips stepping outward
+  const steps = 4;
+  for (let i = 1; i < steps; i++) {
+    const k = i / steps;
+    const x = CX - hw * k;
+    const y = apex + (t.base + dy - apex) * k;
+    d += ` L${f(x - 7)} ${f(y + 3)} L${f(x + 3)} ${f(y - 1)}`;
+  }
+  d += ` L${f(L)} ${f(t.base + dy)}`;
+  // scalloped base
+  for (let i = 0; i < t.n; i++) {
+    const x0 = L + ((R - L) * i) / t.n;
+    const x1 = L + ((R - L) * (i + 1)) / t.n;
+    const xm = (x0 + x1) / 2;
+    d += ` Q${f(xm)} ${f(baseY(t, xm) + 12 + dy)} ${f(x1)} ${f((i + 1 === t.n ? t.base : baseY(t, x1) - 2) + dy)}`;
+  }
+  for (let i = steps - 1; i >= 1; i--) {
+    const k = i / steps;
+    const x = CX + hw * k;
+    const y = apex + (t.base + dy - apex) * k;
+    d += ` L${f(x - 3)} ${f(y - 1)} L${f(x + 7)} ${f(y + 3)}`;
+  }
+  return d + 'Z';
+}
+
+// Needle strokes: short lines fanning down and out from the trunk line.
+let seed = 11;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+function needles(t: Tier) {
+  let d = '';
+  const count = Math.round(t.hw / 5);
+  for (let i = 0; i < count; i++) {
+    const k = 0.25 + rnd() * 0.7;
+    const y = t.apex + (t.base - t.apex) * k;
+    const span = t.hw * k * 0.85;
+    const x = CX + (rnd() * 2 - 1) * span;
+    const dir = x < CX ? -1 : 1;
+    d += `M${f(x)} ${f(y)}l${f(dir * (4 + rnd() * 5))} ${f(5 + rnd() * 4)}`;
+  }
+  return d;
+}
+
+// A string of bulbs draped across each tier.
+const lights: [number, number, number][] = [];
+const garlands: string[] = [];
+tiers.forEach((t, ti) => {
+  const y0 = t.apex + (t.base - t.apex) * 0.42;
+  const y1 = t.apex + (t.base - t.apex) * 0.8;
+  const hw0 = t.hw * 0.42 - 4;
+  const hw1 = t.hw * 0.8 - 6;
+  const ax = CX - hw0, ay = y0, bx = CX + hw1, by = y1 - 6;
+  const cx = CX - 10, cy = y1 + 22;
+  garlands.push(`M${f(ax)} ${f(ay)}Q${f(cx)} ${f(cy)} ${f(bx)} ${f(by)}`);
+  const n = 3 + ti * 2;
+  for (let i = 0; i <= n; i++) {
+    const u = (i + 0.5) / (n + 1);
+    const x = (1 - u) ** 2 * ax + 2 * (1 - u) * u * cx + u ** 2 * bx;
+    const y = (1 - u) ** 2 * ay + 2 * (1 - u) * u * cy + u ** 2 * by;
+    lights.push([Math.round(x), Math.round(y + 3), lights.length % 4]);
+  }
+});
+
+// Baubles hang from bough tips: [x, y, radius, color].
+const baubles: [number, number, number, 'red' | 'gold' | 'cream'][] = [
+  [118, 158, 6.5, 'red'],
+  [204, 246, 7.5, 'gold'],
+  [96, 242, 7, 'cream'],
+  [150, 210, 6, 'gold'],
+  [74, 330, 8, 'gold'],
+  [178, 300, 7, 'red'],
+  [238, 330, 8, 'cream'],
+  [120, 384, 8, 'red'],
+  [254, 414, 9, 'red'],
+  [52, 416, 8.5, 'cream'],
+  [194, 396, 7.5, 'gold'],
+];
+
+// Faceted five-point star.
+const star = (() => {
+  const cx = 160, cy = 30, R = 21, r = 8.6;
+  const pts: [number, number][] = [];
+  for (let i = 0; i < 10; i++) {
+    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+    const rr = i % 2 ? r : R;
+    pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]);
+  }
+  const outline = 'M' + pts.map(([x, y]) => `${f(x)} ${f(y)}`).join('L') + 'Z';
+  let lit = '';
+  let shade = '';
+  for (let i = 0; i < 10; i++) {
+    const [x0, y0] = pts[i];
+    const [x1, y1] = pts[(i + 1) % 10];
+    const tri = `M${cx} ${cy}L${f(x0)} ${f(y0)}L${f(x1)} ${f(y1)}Z`;
+    if (i % 2) shade += tri;
+    else lit += tri;
+  }
+  return { outline, lit, shade };
+})();
 ---
 <svg class="tree" viewBox="0 0 320 520" aria-hidden="true" focusable="false">
   <defs>
-    <radialGradient id="tree-bulb">
+    <linearGradient id="wt-bough" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3f8470" />
+      <stop offset=".45" stop-color="#2f6956" />
+      <stop offset="1" stop-color="#1c4134" />
+    </linearGradient>
+    <radialGradient id="wt-bulb">
       <stop offset="0" stop-color="#fff6d8" />
-      <stop offset=".45" stop-color="#ffc561" />
+      <stop offset=".4" stop-color="#ffc561" stop-opacity=".85" />
       <stop offset="1" stop-color="#ffc561" stop-opacity="0" />
     </radialGradient>
+    <radialGradient id="wt-red" cx=".35" cy=".32" r=".75">
+      <stop offset="0" stop-color="#f48a98" />
+      <stop offset=".35" stop-color="#c7324a" />
+      <stop offset="1" stop-color="#6e1222" />
+    </radialGradient>
+    <radialGradient id="wt-gold" cx=".35" cy=".32" r=".75">
+      <stop offset="0" stop-color="#fff0bf" />
+      <stop offset=".35" stop-color="#e3a93c" />
+      <stop offset="1" stop-color="#7d5218" />
+    </radialGradient>
+    <radialGradient id="wt-cream" cx=".35" cy=".32" r=".75">
+      <stop offset="0" stop-color="#fff" />
+      <stop offset=".4" stop-color="#ece2cc" />
+      <stop offset="1" stop-color="#8f8370" />
+    </radialGradient>
+    <radialGradient id="wt-halo">
+      <stop offset="0" stop-color="#ffe2a3" stop-opacity=".55" />
+      <stop offset="1" stop-color="#ffc561" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="wt-pool" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffc56a" stop-opacity=".3" />
+      <stop offset="1" stop-color="#ffc56a" stop-opacity="0" />
+    </radialGradient>
   </defs>
-  <!-- floor contact shadow -->
-  <ellipse cx="160" cy="506" rx="150" ry="12" fill="#000" fill-opacity=".45" />
-  <!-- stand: a wooden crate -->
-  <rect x="128" y="430" width="64" height="62" rx="3" fill="#7a5233" />
-  <rect x="128" y="430" width="64" height="8" fill="#a77649" />
-  <path d="M128 461h64" stroke="#5a3a22" stroke-width="3" />
-  <rect x="150" y="410" width="20" height="24" fill="#4a2f1b" />
-  <!-- tiers: back (shadow) then front -->
-  <path d="M160 40 80 160h160Z" fill="#1d4437" />
-  <path d="M160 40 92 152h136Z" fill="#285a4b" />
-  <path d="M160 110 60 252h200Z" fill="#1d4437" />
-  <path d="M160 110 72 242h176Z" fill="#2c6352" />
-  <path d="M160 190 40 340h240Z" fill="#1d4437" />
-  <path d="M160 190 52 330h216Z" fill="#306b58" />
-  <path d="M160 270 22 420h276Z" fill="#1d4437" />
-  <path d="M160 270 34 410h252Z" fill="#33735e" />
-  <!-- lamp-side highlight on the left faces -->
-  <path d="M160 40 92 152h30Zm0 70L72 242h34Zm0 80L52 330h38Zm0 80L34 410h42Z" fill="#fff3dc" fill-opacity=".06" />
+
+  <!-- the lights' warm pool on the floor, and the tree's contact shadow -->
+  <ellipse cx="160" cy="500" rx="170" ry="26" fill="url(#wt-pool)" />
+  <ellipse cx="160" cy="506" rx="132" ry="9" fill="#000" fill-opacity=".45" />
+
+  <!-- trunk and crate stand -->
+  <rect x="150" y="398" width="20" height="40" fill="#3e2716" />
+  <rect x="150" y="398" width="7" height="40" fill="#5a3a22" />
+  <g>
+    <rect x="124" y="432" width="72" height="62" rx="2" fill="#6a4527" />
+    <rect x="124" y="432" width="72" height="19" fill="#7a5233" />
+    <rect x="124" y="453" width="72" height="19" fill="#6f4a2b" />
+    <rect x="124" y="474" width="72" height="20" fill="#634024" />
+    <path d="M124 451.5h72m-72 21h72" stroke="#2e1c10" stroke-width="2" />
+    <path d="M124 432h72" stroke="#a77649" stroke-width="2" />
+    <rect x="124" y="432" width="7" height="62" fill="#fff3dc" fill-opacity=".1" />
+    <rect x="186" y="432" width="10" height="62" fill="#000" fill-opacity=".22" />
+    <g fill="#2a1a0f"><circle cx="130" cy="441" r="1.3" /><circle cx="190" cy="441" r="1.3" /><circle cx="130" cy="463" r="1.3" /><circle cx="190" cy="463" r="1.3" /><circle cx="130" cy="484" r="1.3" /><circle cx="190" cy="484" r="1.3" /></g>
+  </g>
+
+  <!-- boughs, bottom tier first; each tier casts a shadow on the one below -->
+  {[...tiers].reverse().map((t, i, all) => (
+    <g>
+      <path d={tierPath(t, 8, 4)} fill="#163629" />
+      <path d={tierPath(t)} fill="url(#wt-bough)" />
+      <path d={needles(t)} stroke="#7fb7a1" stroke-opacity=".28" stroke-width="1.3" stroke-linecap="round" fill="none" />
+      <path d={needles(t)} stroke="#0f2a20" stroke-opacity=".35" stroke-width="1.2" stroke-linecap="round" fill="none" />
+      {i < all.length - 1 && <path d={tierPath(all[i + 1], 2, 12)} fill="#0c231b" fill-opacity=".55" />}
+    </g>
+  ))}
+
   <!-- garland the lights hang on -->
-  <path d="M126 120c22 14 46 14 64 2M96 182c38 22 92 22 132-6M70 250c56 34 130 32 180-8M50 330c66 40 160 40 212-12" stroke="#c9b27a" stroke-opacity=".45" stroke-width="1.6" fill="none" />
-  <!-- baubles -->
-  <circle cx="122" cy="196" r="7" fill="#b8293f" />
-  <circle cx="208" cy="262" r="8" fill="#e3a93c" />
-  <circle cx="108" cy="318" r="8" fill="#e3a93c" />
-  <circle cx="232" cy="392" r="9" fill="#b8293f" />
-  <circle cx="150" cy="352" r="7" fill="#f5ecdc" />
+  <path d={garlands.join('')} stroke="#c9b27a" stroke-opacity=".5" stroke-width="1.4" fill="none" />
+
+  <!-- glass baubles: a cap, a hook, a highlight that catches the lamp -->
+  {baubles.map(([x, y, r, c]) => (
+    <g>
+      <path d={`M${x} ${y - r - 6}v4`} stroke="#c9b27a" stroke-width=".9" />
+      <rect x={x - r * 0.35} y={y - r - 3} width={r * 0.7} height="3.2" rx=".8" fill="#c9a45a" />
+      <circle cx={x} cy={y} r={r} fill={`url(#wt-${c})`} />
+      <ellipse cx={x - r * 0.38} cy={y - r * 0.4} rx={r * 0.28} ry={r * 0.18} fill="#fff" fill-opacity=".75" transform={`rotate(-30 ${x - r * 0.38} ${y - r * 0.4})`} />
+      <circle cx={x + r * 0.35} cy={y + r * 0.42} r={r * 0.14} fill="#ffd690" fill-opacity=".8" />
+    </g>
+  ))}
+
   <!-- lights -->
   <g class="tree-lights">
-    {lights.map(([x, y], i) => (
-      <g class="bulb" data-n={i % 4}>
-        <circle cx={x} cy={y} r="11" fill="url(#tree-bulb)" />
-        <circle cx={x} cy={y} r="2.6" fill="#fff6d8" />
+    {lights.map(([x, y, n]) => (
+      <g class="bulb" data-n={n}>
+        <circle cx={x} cy={y} r="10" fill="url(#wt-bulb)" />
+        <circle cx={x} cy={y} r="2.4" fill="#fff6d8" />
       </g>
     ))}
   </g>
-  <!-- paper star topper -->
-  <path d="M160 6l7.6 15.4 17 2.5-12.3 12 2.9 16.9L160 44.8l-15.2 8 2.9-16.9-12.3-12 17-2.5Z" fill="#e3a93c" />
-  <path d="M160 6v38.8M135.5 23.9l24.5 20.9M184.5 23.9 160 44.8" stroke="#8f6639" stroke-opacity=".5" stroke-width="1.2" />
+
+  <!-- brass star, faceted, with a soft halo -->
+  <circle class="star-halo" cx="160" cy="30" r="40" fill="url(#wt-halo)" />
+  <path d={star.outline} fill="#c98f2c" />
+  <path d={star.lit} fill="#f4c763" />
+  <path d={star.shade} fill="#a8701f" fill-opacity=".55" />
+  <path d={star.outline} fill="none" stroke="#7d5218" stroke-width=".8" />
+  <circle cx="155" cy="24" r="2" fill="#fff6d8" fill-opacity=".9" />
+
   <!-- presents under the tree -->
   <g class="under">
-    <rect x="34" y="452" width="78" height="52" rx="3" fill="#b8293f" />
-    <rect x="68" y="452" width="10" height="52" fill="#f5ecdc" />
-    <rect x="34" y="472" width="78" height="9" fill="#f5ecdc" />
-    <path d="M73 452c-8-12-22-14-24-6s14 8 24 6Zm0 0c8-12 22-14 24-6s-14 8-24 6Z" fill="#f5ecdc" />
-    <rect x="214" y="462" width="66" height="42" rx="3" fill="#e3a93c" />
-    <rect x="243" y="462" width="9" height="42" fill="#285a4b" />
-    <rect x="214" y="478" width="66" height="8" fill="#285a4b" />
-    <path d="M247 462c-7-10-19-12-21-5s12 7 21 5Zm0 0c7-10 19-12 21-5s-12 7-21 5Z" fill="#285a4b" />
+    <!-- cranberry paper, cream ribbon -->
+    <path d="M28 450h76l9-7H37Z" fill="#d5455c" />
+    <path d="M104 450l9-7v54l-9 7Z" fill="#7d1a2b" />
+    <rect x="28" y="450" width="76" height="54" fill="#b8293f" />
+    <path d="M28 450h76v54H28Z" fill="url(#felt)" fill-opacity=".6" />
+    <rect x="61" y="450" width="10" height="54" fill="#f2e7d3" />
+    <path d="M61 450l9-7h10l-9 7Z" fill="#fff8ea" />
+    <rect x="28" y="472" width="76" height="9" fill="#f2e7d3" />
+    <path d="M104 472l9-7v9l-9 7Z" fill="#c9bca3" />
+    <rect x="71" y="450" width="3" height="54" fill="#000" fill-opacity=".12" />
+    <path d="M70 446c-10-14-26-15-27-6-1 7 16 8 27 6Z" fill="#f2e7d3" />
+    <path d="M70 446c10-14 26-15 27-6 1 7-16 8-27 6Z" fill="#e2d5bc" />
+    <path d="M66 444c-6-6-14-8-17-5m25 5c6-6 14-8 17-5" stroke="#b9a684" stroke-width="1.2" fill="none" />
+    <path d="M68 446l-6 14 4-1 3 4 3-15Zm4 0 6 14-4-1-3 4-3-15Z" fill="#e2d5bc" />
+    <ellipse cx="70" cy="446" rx="4.5" ry="3.6" fill="#fff8ea" />
+    <path d="M28 450h22v54H28Z" fill="#fff3dc" fill-opacity=".07" />
+
+    <!-- kraft paper, baker's twine, a pine sprig -->
+    <path d="M206 458h74l8-6h-74Z" fill="#d6ae7d" />
+    <path d="M280 458l8-6v46l-8 6Z" fill="#8f6639" />
+    <rect x="206" y="458" width="74" height="46" fill="#c69a68" />
+    <path d="M206 466h74M206 482h74M206 496h74" stroke="#a97f4d" stroke-opacity=".35" stroke-width=".8" />
+    <path d="M242 458v46M206 480h74M242 458l8-6M280 480l8-6" stroke="#f5ecdc" stroke-width="2.6" />
+    <path d="M242 458v46M206 480h74M242 458l8-6M280 480l8-6" stroke="#b8293f" stroke-width="2.6" stroke-dasharray="3 3" />
+    <path d="M244 454c-6-8-16-8-16-3s9 5 16 3Zm0 0c6-8 16-8 16-3s-9 5-16 3Z" fill="none" stroke="#b8293f" stroke-width="1.8" />
+    <path d="M232 452c6-5 14-8 22-8m-18 1 4 3m2-5 3 4m3-5 2 4m3-4 1 3" stroke="#2c6352" stroke-width="2" stroke-linecap="round" fill="none" />
+    <circle cx="246" cy="452" r="2.2" fill="#b8293f" />
+    <circle cx="249" cy="450" r="2" fill="#d23b52" />
+    <rect x="206" y="458" width="12" height="46" fill="#fff3dc" fill-opacity=".1" />
+
+    <!-- small pine felt box in front, mustard ribbon -->
+    <path d="M96 482h36l6-5h-36Z" fill="#3b7c69" />
+    <path d="M132 482l6-5v24l-6 5Z" fill="#163629" />
+    <rect x="96" y="482" width="36" height="24" fill="#285a4b" />
+    <rect x="96" y="482" width="36" height="24" fill="url(#felt)" />
+    <rect x="111" y="482" width="6" height="24" fill="#e3a93c" />
+    <path d="M111 482l6-5h6l-6 5Z" fill="#f0bf5a" />
+    <path d="M114 480c-5-6-11-6-11-2s6 3 11 2Zm0 0c5-6 11-6 11-2s-6 3-11 2Z" fill="#e3a93c" />
+    <path d="M96.5 486.5h35" stroke="#f5ecdc" stroke-opacity=".4" stroke-width=".6" stroke-dasharray="1.4 1.4" />
   </g>
 </svg>
 
-<style>
+<style is:global>
+  /* Global (prefixed by the root class) so Astro does not stamp a scope
+     attribute on every SVG element; that alone doubled the markup. */
   .tree {
     display: block;
     width: 100%;
     height: auto;
   }
-  .bulb {
-    animation: bulb 2.4s ease-in-out 6 alternate;
+  @media (prefers-reduced-motion: no-preference) {
+    .tree .bulb {
+      animation: wt-twinkle 2.4s ease-in-out 6 alternate;
+    }
+    .tree .bulb[data-n='1'] {
+      animation-delay: 0.6s;
+    }
+    .tree .bulb[data-n='2'] {
+      animation-delay: 1.2s;
+    }
+    .tree .bulb[data-n='3'] {
+      animation-delay: 1.8s;
+    }
+    .tree .star-halo {
+      animation: wt-twinkle 3.6s ease-in-out 4 alternate;
+    }
   }
-  .bulb[data-n='1'] {
-    animation-delay: 0.6s;
-  }
-  .bulb[data-n='2'] {
-    animation-delay: 1.2s;
-  }
-  .bulb[data-n='3'] {
-    animation-delay: 1.8s;
-  }
-  @keyframes bulb {
+  @keyframes wt-twinkle {
     from {
       opacity: 1;
     }
     to {
       opacity: 0.55;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .bulb {
-      animation: none;
     }
   }
 </style>

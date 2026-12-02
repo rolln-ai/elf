@@ -1,57 +1,155 @@
 ---
 // An original little shelf elf, sitting with its legs over an edge. Drawn for
-// Elf Day: pine-green felt suit and hat, a mustard pom-pom, a cream-and-
-// mustard knit scarf, cranberry mittens, striped stockings, curled boots, and
-// a simple front-facing face. Deliberately not the trademarked Elf on the
-// Shelf character (no red suit, white collar, that face, or side-glance).
-// Place it so the element's `--seat` line (64% of its height) sits on the edge.
+// Elf Day: a pine-green felt tunic with a pointed hem and a long floppy hat,
+// a fuzzy mustard pom-pom, a cream-and-mustard knit scarf, cranberry mittens,
+// striped stockings, curled boots, pointed ears and a freckled, front-facing
+// face. Deliberately not the trademarked Elf on the Shelf character (no red
+// suit, white collar, that face, or side-glance).
+// Felt is a shared pattern (#felt in Sprite.astro) so two elves on one page
+// never duplicate ids. Light comes from above, a little to the right.
+// Place it so the element's seat line (64.4% of its height, y = 116) sits on the edge.
+
+// A fuzzy pom-pom: a circle with a ragged, tufted edge.
+function tuft(cx: number, cy: number, r: number, n = 14) {
+  let d = '';
+  for (let i = 0; i <= n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    const rr = i % 2 ? r * 0.82 : r * 1.06;
+    const x = (cx + Math.cos(a) * rr).toFixed(1);
+    const y = (cy + Math.sin(a) * rr).toFixed(1);
+    d += i ? ` L${x} ${y}` : `M${x} ${y}`;
+  }
+  return d + 'Z';
+}
+const pom = tuft(101, 54, 7.4);
+const pomHi = tuft(99.4, 52, 3.4, 10);
 ---
 <svg class="shelf-elf" viewBox="0 0 120 180" aria-hidden="true" focusable="false">
-  <!-- legs dangle over the edge (seat line y = 116) -->
-  <g class="legs">
-    <path d="M47 112 44 160" stroke="#f5ecdc" stroke-width="11" stroke-linecap="round" />
-    <path d="M73 112 78 160" stroke="#f5ecdc" stroke-width="11" stroke-linecap="round" />
-    <path d="M45.6 124l-.4 6m-.6 10-.4 6M71.2 124l.6 6m.8 10 .5 6" stroke="#b8293f" stroke-width="11" stroke-linecap="butt" />
-    <path d="M36 160c0-5 5-7 9-7s8 3 8 7c0 4-5 5-9 5-3 0-8 1-8-5Zm-1 0c-4 0-7-4-6-7" fill="#5a3a22" stroke="#5a3a22" stroke-width="2" stroke-linecap="round" />
-    <path d="M69 160c0-5 4-7 8-7s9 2 9 7c0 6-5 5-8 5-4 0-9-1-9-5Zm17 0c4 0 7-4 6-7" fill="#5a3a22" stroke="#5a3a22" stroke-width="2" stroke-linecap="round" />
+  <!-- legs dangle over the edge; each swings from the hip -->
+  <g class="leg leg--l">
+    <path d="M47 112 44.5 156" stroke="#f3e8d6" stroke-width="11" stroke-linecap="round" />
+    <path d="M46.2 122l-.3 5.5m-.6 6.5-.3 5.5m-.6 6.5-.2 4" stroke="#b8293f" stroke-width="11.2" />
+    <path d="M41.6 116 40 152" stroke="#000" stroke-opacity=".14" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M37 157c0-5 4-7.5 8.5-7.5 4.6 0 8 3 8 7.6 0 3.6-3.6 5.4-8.6 5.4H33c-4.5 0-7.4-3.2-6.4-7 .4-1.4 2.4-1.4 2.6.2.3 2 1.6 3 3.4 3H37Z" fill="#4a2f1b" />
+    <path d="M38.5 153.6c1.8-1.8 4.4-2.4 7-2" stroke="#a77649" stroke-width="1.4" stroke-linecap="round" fill="none" />
+    <path d="M29 162.4h24" stroke="#2a1a0f" stroke-width="1.6" stroke-linecap="round" />
   </g>
-  <!-- body -->
-  <path d="M38 118c0-22 9-40 22-40s22 18 22 40Z" fill="#285a4b" />
-  <path d="M60 78c13 0 22 18 22 40H66c0-20-2-34-6-40Z" fill="#1f4a3d" />
-  <path d="M38 118h44v4a3 3 0 0 1-3 3H41a3 3 0 0 1-3-3Z" fill="#1f4a3d" />
-  <!-- arms and mittens resting on the knees -->
-  <path d="M41 92c-6 8-8 16-6 22" stroke="#285a4b" stroke-width="9" stroke-linecap="round" fill="none" />
-  <path d="M79 92c6 8 8 16 6 22" stroke="#1f4a3d" stroke-width="9" stroke-linecap="round" fill="none" />
-  <ellipse cx="36" cy="116" rx="6.5" ry="6" fill="#b8293f" />
-  <ellipse cx="85" cy="116" rx="6.5" ry="6" fill="#b8293f" />
-  <!-- knit scarf -->
-  <path d="M42 78c10 6 26 6 36 0l1 8c-12 6-26 6-38 0Z" fill="#e3a93c" />
-  <path d="M48 81v7m6-6v7m6-7v7m6-7v7m6-8v7" stroke="#f5ecdc" stroke-width="2.4" />
-  <path d="M68 84l5 20-8 1-3-18Z" fill="#e3a93c" />
-  <path d="M66 92l6-1m-5 6 6-1" stroke="#f5ecdc" stroke-width="2.2" />
-  <!-- head -->
-  <path d="M33 54c-6-3-11-1-12 2 5 4 9 6 14 6Z" fill="#e8b48f" />
-  <path d="M87 54c6-3 11-1 12 2-5 4-9 6-14 6Z" fill="#e8b48f" />
-  <circle cx="60" cy="58" r="22" fill="#f2c9a5" />
-  <circle cx="51" cy="60" r="2.6" fill="#241d2c" />
-  <circle cx="69" cy="60" r="2.6" fill="#241d2c" />
-  <circle cx="45.5" cy="67" r="4.5" fill="#e0475e" fill-opacity=".35" />
-  <circle cx="74.5" cy="67" r="4.5" fill="#e0475e" fill-opacity=".35" />
-  <path d="M54 69c3.5 3 8.5 3 12 0" stroke="#7a3f2c" stroke-width="2.2" fill="none" stroke-linecap="round" />
-  <!-- felt hat, folded over, with a pom-pom -->
-  <path d="M36 50c0-18 10-30 26-34 14-3 26 4 32 14-8-3-16-2-21 4 3 6 5 12 5 16Z" fill="#285a4b" />
-  <path d="M62 16c14-3 26 4 32 14-8-3-16-2-21 4-3-8-7-14-11-18Z" fill="#1f4a3d" />
-  <path d="M34 48c8-4 34-4 46 0v6c-12-4-38-4-46 0Z" fill="#1f4a3d" />
-  <circle cx="96" cy="31" r="6.5" fill="#e3a93c" />
-  <circle cx="94" cy="29" r="2.2" fill="#fff3d6" fill-opacity=".6" />
+  <g class="leg leg--r">
+    <path d="M73 112 76.5 156" stroke="#f3e8d6" stroke-width="11" stroke-linecap="round" />
+    <path d="M73.8 122l.4 5.5m.6 6.5.4 5.5m.5 6.5.3 4" stroke="#b8293f" stroke-width="11.2" />
+    <path d="M79 117l2.2 35" stroke="#000" stroke-opacity=".2" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M84 157c0-5-4-7.5-8.5-7.5-4.6 0-8 3-8 7.6 0 3.6 3.6 5.4 8.6 5.4H88c4.5 0 7.4-3.2 6.4-7-.4-1.4-2.4-1.4-2.6.2-.3 2-1.6 3-3.4 3H84Z" fill="#4a2f1b" />
+    <path d="M71 152c2-1 4.6-1.2 7-.4" stroke="#a77649" stroke-width="1.4" stroke-linecap="round" fill="none" />
+    <path d="M68 162.4h24" stroke="#2a1a0f" stroke-width="1.6" stroke-linecap="round" />
+  </g>
+
+  <!-- tunic with a pointed hem that falls over the edge -->
+  <path d="M37 117c0-24 9.5-41 23-41s23 17 23 41l-4.6 8-6-6.6-6 7.4-6.4-7.2-6.4 7.2-6-7.4-6 6.6Z" fill="#2c6352" />
+  <path d="M60 76c13.5 0 23 17 23 41l-4.6 8-6-6.6-6 7.4-6.4-7.2V113c4-8 4-28 0-37Z" fill="#1f4a3d" />
+  <path d="M37 117c0-24 9.5-41 23-41s23 17 23 41l-4.6 8-6-6.6-6 7.4-6.4-7.2-6.4 7.2-6-7.4-6 6.6Z" fill="url(#felt)" />
+  <path d="M40.6 119.4l3.8 3.4 6-6.4 6 7 3.6-4 3.6 4 6-7 6 6.4 3.8-3.4" stroke="#f5ecdc" stroke-opacity=".55" stroke-width=".8" stroke-dasharray="1.6 1.6" fill="none" />
+  <!-- belt and brass buckle -->
+  <path d="M38.4 103.5c14 2.4 29.2 2.4 43.2 0l.6 6.4c-14.6 2.6-30 2.6-44.4 0Z" fill="#3a2516" />
+  <rect x="55.4" y="103.8" width="9.2" height="7.4" rx="1.4" fill="none" stroke="#e3a93c" stroke-width="1.8" />
+  <path d="M56.6 104.6h3" stroke="#fff3d6" stroke-opacity=".6" stroke-width=".8" />
+  <circle cx="60" cy="96" r="1.7" fill="#e3a93c" />
+  <circle cx="59.5" cy="95.5" r=".6" fill="#fff3d6" fill-opacity=".8" />
+
+  <!-- sleeves, cream cuffs, and mittens resting on the knees -->
+  <path d="M42 90c-6.5 8-8.8 15.6-7 22" stroke="#2c6352" stroke-width="9.5" stroke-linecap="round" fill="none" />
+  <path d="M78 90c6.5 8 8.8 15.6 7 22" stroke="#1f4a3d" stroke-width="9.5" stroke-linecap="round" fill="none" />
+  <path d="M42 90c-6.5 8-8.8 15.6-7 22M78 90c6.5 8 8.8 15.6 7 22" stroke="url(#felt)" stroke-width="9.5" stroke-linecap="round" fill="none" />
+  <path d="M30.6 108.6c3-1.4 6.6-1.4 9.4.2l-.4 3.6c-2.8-1.2-6-1.2-8.6-.2ZM80 108.8c2.8-1.6 6.4-1.6 9.4-.2l.2 3.6c-2.6-1-5.8-1-8.6.2Z" fill="#efe4d0" />
+  <path d="M31.2 110.6c2.6-1 5.4-1 8 0m41.6 0c2.6-1 5.4-1 8 0" stroke="#b9a684" stroke-width=".7" stroke-dasharray="1.2 1.2" fill="none" />
+  <path d="M30 113.4c0-2.4 2.6-3.6 5.6-3.6s5.8 1.6 5.8 4.4c0 3.6-2.6 5.6-5.8 5.6s-5.6-2.6-5.6-6.4Z" fill="#b8293f" />
+  <path d="M30.4 113.6c-2.6-.8-3.6 1.6-2 3.2 1 1 2.2.6 2.6-.4" fill="#9e2236" />
+  <path d="M90 113.4c0-2.4-2.6-3.6-5.6-3.6s-5.8 1.6-5.8 4.4c0 3.6 2.6 5.6 5.8 5.6s5.6-2.6 5.6-6.4Z" fill="#9e2236" />
+  <path d="M89.6 113.6c2.6-.8 3.6 1.6 2 3.2-1 1-2.2.6-2.6-.4" fill="#86182b" />
+  <path d="M32.4 112.4c1-1 2.4-1.4 3.8-1.2" stroke="#e0475e" stroke-width="1" stroke-linecap="round" fill="none" />
+
+  <!-- knit scarf, with a ribbed wrap and a fringed tail -->
+  <path d="M41.6 77.4c11 6.4 25.8 6.4 36.8 0l1.4 8.4c-12.6 6.4-27 6.4-39.6 0Z" fill="#e3a93c" />
+  <path d="M41.6 77.4c11 6.4 25.8 6.4 36.8 0l.5 3c-11.6 6-26.2 6-37.8 0Z" fill="#f0bf5a" />
+  <path d="M47 80.6v7.4m5-6v7.6m5-7.2v7.6m5-7.6v7.6m5-7.4v7.4m5-8.2v7.2" stroke="#b98326" stroke-opacity=".7" stroke-width="1" />
+  <path d="M67.4 84.2l5.6 19.4-8.2 1.4-3-18.2Z" fill="#d89a2e" />
+  <path d="M64.6 91.8l6.4-1.2m-5.2 6.6 6.6-1.2" stroke="#f5ecdc" stroke-width="2.2" />
+  <path d="M65.4 105.4l-.4 3.2m2.4-3.5-.2 3.4m2.4-3.8.2 3.4m2.2-4 .6 3.2" stroke="#e3a93c" stroke-width="1.2" stroke-linecap="round" />
+
+  <!-- pointed ears -->
+  <path d="M40.6 55.4c-6.4-3.4-13.4-4.4-18-3.4 3.4 5.6 10.2 10 18.8 10.4Z" fill="#eab590" />
+  <path d="M38.4 57.2c-3.8-1.8-8-2.6-11-2.4 2.4 3 6.2 5 11 5.4Z" fill="#d9907a" fill-opacity=".7" />
+  <path d="M79.4 55.4c6.4-3.4 13.4-4.4 18-3.4-3.4 5.6-10.2 10-18.8 10.4Z" fill="#dda57f" />
+  <path d="M81.6 57.2c3.8-1.8 8-2.6 11-2.4-2.4 3-6.2 5-11 5.4Z" fill="#c9806b" fill-opacity=".7" />
+
+  <!-- face -->
+  <circle cx="60" cy="58.5" r="21.5" fill="#f2c9a5" />
+  <path d="M81.5 58.5a21.5 21.5 0 0 1-30 19.8c14 .6 25-8.6 26.6-23.4 1.6-.6 3.4 1.2 3.4 3.6Z" fill="#e3b08b" fill-opacity=".7" />
+  <!-- auburn fringe peeking from under the hat -->
+  <path d="M41 50.4c3 4.4 6.8 5.8 9.6 4.6 1.6 3 5 3.6 7.6 1.6 2.4 2.4 6 2.2 8-.4 2.8 1.8 6.8 1 8.6-2.4 2.4.8 4.6-.2 5.6-2.4Z" fill="#8a3f22" />
+  <path d="M47 53.6c1.4.8 2.8.9 3.6.6m5.4 1.6c1 .5 2 .5 2.8 0" stroke="#b35a30" stroke-width="1" stroke-linecap="round" fill="none" />
+  <path d="M48 59.4c1.4-1.4 3.4-1.6 5-.6m14 0c1.6-1 3.6-.8 5 .6" stroke="#6b3a24" stroke-width="1.3" stroke-linecap="round" fill="none" />
+  <ellipse cx="51.2" cy="63.4" rx="2.3" ry="2.9" fill="#241d2c" />
+  <ellipse cx="68.8" cy="63.4" rx="2.3" ry="2.9" fill="#241d2c" />
+  <circle cx="52" cy="62.4" r=".9" fill="#fff" />
+  <circle cx="69.6" cy="62.4" r=".9" fill="#fff" />
+  <ellipse cx="60" cy="67.4" rx="2.4" ry="1.8" fill="#e09a7a" />
+  <ellipse cx="59.4" cy="66.9" rx=".8" ry=".5" fill="#fff" fill-opacity=".5" />
+  <circle cx="46" cy="69" r="4.6" fill="#e0475e" fill-opacity=".28" />
+  <circle cx="74" cy="69" r="4.6" fill="#e0475e" fill-opacity=".28" />
+  <path d="M44.4 67.6h.01m2.6 1.6h.01m-1 2.2h.01m28-3.8h.01m-2.6 1.6h.01m1 2.2h.01" stroke="#a5583a" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round" />
+  <path d="M54.6 71.4c3.2 2.8 7.6 2.8 10.8 0" stroke="#7a3f2c" stroke-width="2" fill="none" stroke-linecap="round" />
+
+  <!-- long felt hat flopping to the right, with a folded cuff -->
+  <path d="M37.4 50C37 31 47 19 61.6 16.4c15.6-2.8 29 3.6 37.4 15.2 4.2 5.8 5.2 12.6 2.6 18.4-2.6-6.6-7.4-10.6-13.6-11.2-5-.4-8.6 1.6-10.6 5 2.6 2 4.2 4.4 4.8 6.6Z" fill="#2c6352" />
+  <path d="M61.6 16.4c15.6-2.8 29 3.6 37.4 15.2 4.2 5.8 5.2 12.6 2.6 18.4-2.6-6.6-7.4-10.6-13.6-11.2-5-.4-8.6 1.6-10.6 5-2.6-11-8.4-21.4-15.8-27.4Z" fill="#1f4a3d" />
+  <path d="M37.4 50C37 31 47 19 61.6 16.4c15.6-2.8 29 3.6 37.4 15.2 4.2 5.8 5.2 12.6 2.6 18.4-2.6-6.6-7.4-10.6-13.6-11.2-5-.4-8.6 1.6-10.6 5 2.6 2 4.2 4.4 4.8 6.6Z" fill="url(#felt)" />
+  <path d="M44 30c4-7 10-11 17-12.4" stroke="#fff3dc" stroke-opacity=".22" stroke-width="2.4" stroke-linecap="round" fill="none" />
+  <path d="M33.6 47.2c12.2-5.8 40.6-5.8 52.8 0l-.6 8.4c-12.4-5.2-39.2-5.2-51.6 0Z" fill="#1f4a3d" />
+  <path d="M33.6 47.2c12.2-5.8 40.6-5.8 52.8 0l-.6 8.4c-12.4-5.2-39.2-5.2-51.6 0Z" fill="url(#felt)" />
+  <path d="M34.6 49.2c12-5 39.8-5 50.8 0" stroke="#5f9583" stroke-opacity=".55" stroke-width="1" fill="none" />
+  <path d="M35 53c11.8-4.6 38.2-4.6 50 0" stroke="#f5ecdc" stroke-opacity=".5" stroke-width=".8" stroke-dasharray="1.6 1.6" fill="none" />
+  <!-- pom-pom -->
+  <path d={pom} fill="#e3a93c" />
+  <path d={pom} fill="url(#felt)" />
+  <path d={pomHi} fill="#ffe2a3" fill-opacity=".7" />
 </svg>
 
-<style>
+<style is:global>
+  /* Global (prefixed by the root class) so Astro does not stamp a scope
+     attribute on every SVG element; that alone doubled the markup. */
   .shelf-elf {
     display: block;
     width: 100%;
     height: auto;
     overflow: visible;
     filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.35)) drop-shadow(0 10px 8px rgb(0 0 0 / 0.3));
+  }
+  /* The legs swing a few times, then the elf settles. */
+  .shelf-elf .leg {
+    transform-box: view-box;
+    transform-origin: 47px 114px;
+  }
+  .shelf-elf .leg--r {
+    transform-origin: 73px 114px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .shelf-elf .leg--l {
+      animation: elf-kick 2.6s ease-in-out 0.8s 4;
+    }
+    .shelf-elf .leg--r {
+      animation: elf-kick 2.6s ease-in-out 2.1s 4 reverse;
+    }
+  }
+  @keyframes elf-kick {
+    0%,
+    100% {
+      rotate: 0deg;
+    }
+    30% {
+      rotate: -8deg;
+    }
+    70% {
+      rotate: 6deg;
+    }
   }
 </style>

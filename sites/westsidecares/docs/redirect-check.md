@@ -1,6 +1,6 @@
 # Redirect check
 
-Checked Dec 2, 2026, 3:49 AM (America/Denver) against https://westsidecares.elf.rolln.ai with `node scripts/check-redirects.mjs https://westsidecares.elf.rolln.ai`.
+Checked Dec 2, 2026, 2:46 PM (America/Denver) against https://westsidecares.elf.rolln.ai with `node scripts/check-redirects.mjs https://westsidecares.elf.rolln.ai`.
 
 
 ## Summary

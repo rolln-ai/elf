@@ -1,5 +1,75 @@
 # The climb: performance
 
+**Current version: v3, the trail.** The v1 and v2 measurements are kept below as history.
+
+## v3, measured Wednesday, Dec 2, 2026 (America/Denver)
+
+"Before" is the v2 build as deployed at `15f66f1`. "After" is the v3 build, `7fc67ed`, deployment `dpl_MhFyVyEwSBpghADQRdRAsjZTaaQT` (`elf-westsidecares-3l1uje6ik-rolln.vercel.app`). Both were measured on the live host, https://westsidecares.elf.rolln.ai/, with Lighthouse 13.6.0, three runs each, about 2:25 PM (before) and 2:45 PM (after).
+
+### Lighthouse, home page, live host
+
+| | Mobile before | Mobile after | Desktop before | Desktop after |
+| --- | --- | --- | --- | --- |
+| Performance score | 100, 100, 100 | 100, 100, 100 | 100, 100, 100 | 100, 100, 100 |
+| LCP | 1.55, 1.54, 1.58 s | 1.74, 1.57, 1.57 s | 0.44, 0.30, 0.35 s | 0.40, 0.36, 0.36 s |
+| CLS | 0.0007, 0.0007, 0 | 0, 0, 0 | 0, 0.0032, 0.0016 | 0.0018, 0.0016, 0 |
+| Total blocking time | 0 ms | 0 ms | 0 ms | 0 ms |
+| First contentful paint | 1.00, 0.99, 0.97 s | 0.99, 0.97, 0.98 s | 0.29, 0.28, 0.28 s | 0.30, 0.29, 0.29 s |
+| Accessibility | 100 | 100 | 100 | 100 |
+| Best practices, console errors | 100, none | 100, none | 100, none | 100, none |
+
+No regression. Median mobile LCP is 1.55 s before and 1.57 s after; one after run was 1.74 s, which is inside the run-to-run spread on this network. The trail has no images and the first screen's markup is unchanged apart from a 1.5 px line in the margin.
+
+### Scripted scroll, phone profile
+
+`scripts/trail-perf.mjs`: 390×844 at 2x, CPU slowed 4x, a twelve-second scroll of the whole home page, three runs each. v2 is the live site before the redeploy; v3 is the local build.
+
+| | v2 | v3 |
+| --- | --- | --- |
+| Long tasks during load | 0, 0, 0 | 0, 0, 0 |
+| Long tasks during the scroll | 0, 0, 0 | 0, 0, 0 |
+| Layout shift, load plus scroll | 0, 0, 0 | 0, 0, 0 |
+| Frames in 12 s | 722 | 722 |
+| 95th-percentile frame gap | 16.7 ms | 16.7 to 16.8 ms |
+| Longest frame gap | 16.8 ms | 16.8 ms |
+
+This measures the main thread. The trail's animations are scroll-driven CSS on `transform` and `opacity`, which the browser can run off the main thread, so a main-thread trace cannot show their smoothness directly. It does show that the trail adds no main-thread work. It is headless Chromium on a Mac mini, not a phone, and it has not been run on a physical device.
+
+### Weight
+
+| | v2 | v3 |
+| --- | --- | --- |
+| Home page HTML, gzipped | 20.3 KB | 20.7 KB |
+| Scripts on the home page | 3 | 2 (the 1.5 KB climb script is gone) |
+| Images, fonts, third-party requests added | none | none |
+
+### How it works, for whoever tunes it
+
+- No JavaScript. Each piece of the line declares a `view-timeline` measured against one line across the screen, 60% of the way down (`view-timeline-inset: 60% 40%`).
+- The dot is `position: sticky; top: 60%` inside each piece, so the browser's own scroller places it. Only its sideways move across a hillside is animated.
+- Animated properties: `transform` and `opacity` only.
+- All of it sits inside `@supports (animation-timeline: view())` and `@media (prefers-reduced-motion: no-preference)`. Outside those, the page shows the finished line.
+- `main` and the footer wrapper have `overflow-x: clip` on the home page, because the moving clipping windows are wider than the page while they travel. Sideways scroll is 0 at 1440, 1024, 390 and 320.
+
+### Checks
+
+- `pnpm check`: 0 errors, 0 warnings. `node scripts/tests/status.test.mjs`: 9 cases pass.
+- Live host: `/`, `/get-help/`, `/get-help/food/`, `/volunteer/`, `/give-help/`, `/about/` answer 200. `X-Robots-Tag: noindex, nofollow` present. The `Content-Security-Policy` header is identical to `vercel.json`, which this pass did not touch.
+- `pnpm check:redirects https://westsidecares.elf.rolln.ai --alias https://elf-westsidecares.vercel.app`: 1,070 paths, 2,702 requests, 0 failed, 0 platform 308s ([../redirect-check.md](../redirect-check.md)).
+- Chromium, WebKit and Firefox (Playwright builds) at 1440 and 390: all three support the timelines, show exactly one dot at a time, and put the dot on the summit at the same pixel at the end of the page.
+
+### Tradeoffs
+
+- **Page height.** The home page is 6,329 px at 1440 (6,310 in v2) and 7,734 px at 390 (7,666 in v2, both with the preview banner and note, before the phone dock's 72 px). The summit above the footer adds its own height; removing the signposts and the doubled footer gap gives most of it back. The Day 2 phone target was 7,500.
+- **Phones: the line is close to the text.** It sits 6 px from the screen edge, 10 px from the copy. On a 16 px margin there is nowhere else for it to go.
+- **Phones: the last climb ends early.** The footer is taller than a phone screen, so the dot reaches the summit while the ridge is still in view, a few hundred pixels before the page ends.
+- **Very tall, short pages.** If the footer is shorter than about 40% of the window height, the last climb has no room to run and the browser shows the dot part-way up the ridge at the page end. Not seen at any tested size (up to 1920×1400).
+- **Home only.** Inner pages get no trail.
+
+---
+
+# History: v1 and v2 measurements
+
 Measured Wednesday, Dec 2, 2026 (America/Denver), on local production builds (`pnpm build`), before and after the change. "Before" is commit `9d5dca4`. "After" is the build revised for the design review (the first round, `657ecb0`, measured the same). For the Lighthouse and scroll-trace runs both builds were served by `python3 -m http.server`, which does not compress, so the two columns are comparable with each other but not with the live host. (`scripts/serve-local.mjs`, which gzips and applies `vercel.json`, was used for the screenshots and the redirect check.) Live-host Lighthouse is at the end of this file.
 
 ## Lighthouse, mobile profile, home page

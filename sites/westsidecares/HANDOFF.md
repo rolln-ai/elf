@@ -147,15 +147,19 @@ The Volunteer Inquiry form posts to `/api/forms/volunteer/` on this site. It che
 
 **Do not set an email provider key until the rate limit exists (security review W2).** First add a Vercel Firewall rule on the production project: path starts with `/api/forms/`, method `POST`, rate limit **5 requests per 10 minutes per IP**, action deny (429). Only then set `SENDGRID_API_KEY` or `RESEND_API_KEY` (a key limited to sending mail), `FORMS_FROM` (a verified sender on their domain) and `FORMS_TO`. Without the key the form says it isn't connected and gives the office phone and email, so nothing is lost. If spam still gets through, add a same-origin challenge (WeeCycle F9).
 
-## Climb animation
+## Climb animation (the trail)
 
-On the home page, two small walkers go up the ridge of the green band as the visitor scrolls, and stop at a cairn above the opening hours. Three signposts on the trail are ordinary links: Get Help (`/get-help/`), Volunteer (`/volunteer/`) and Give Help (`/give-help/`). It moves only with the scroll. With reduced motion, or without JavaScript, it is a still picture and the links still work. Added Dec 2, 2026 at Haydn's request; the design is in [docs/climb/art-direction.md](docs/climb/art-direction.md), the measurements in [docs/climb/perf.md](docs/climb/perf.md).
+On the home page a thin ink line runs down the page margin from the first heading to the footer, crossing to the other side on a hillside between each pair of sections. A small dot rides the end of the line at the reader's scroll position; the line is solid behind it and dotted ahead. Pines grow on the lower hillsides and thin out at the tree line. Above the footer the line climbs the logo's ridge and the dot rests on the summit. Added Dec 2, 2026 at Haydn's request (third version; the first two, with signposts, were removed). Design: [docs/climb/art-direction.md](docs/climb/art-direction.md). Measurements: [docs/climb/perf.md](docs/climb/perf.md). History: [docs/climb/CHANGELOG.md](docs/climb/CHANGELOG.md).
 
-- **Files:** `src/components/Climb.astro` (markup and CSS), `src/scripts/climb.ts` (the motion), `src/lib/climb.ts` (the switches and the ridge points), and one line in `src/pages/index.astro`. `MountainBand.astro` and `vercel.json` are untouched.
-- **Turn it off:** in `src/lib/climb.ts`, set `enabled: false` to remove the whole layer (the band goes back to its old spacing), or `motion: false` to keep the still picture and load no script. Rebuild and deploy.
-- **Tune it:** the signposts and their positions are the `signs` list at the top of `Climb.astro` (`wide` and `phone` are positions along the ridge, 0 to 1000). Sizes are the CSS variables at the top of its `<style>` (`--walk`, `--post`, `--sky`). How far the visitor scrolls for the whole walk is in `target()` in `climb.ts` (0.56 of the screen height on desktop, 0.8 on phones).
-- **If the logo's ridge is retraced:** change the path in `MountainBand.astro` and the same points in `src/lib/climb.ts` together.
-- **Evidence:** `node scripts/climb-capture.mjs` and `node scripts/climb-perf.mjs` remake the screenshots and the scroll trace in `docs/climb/evidence/`. They use Playwright from the repository root.
+- **It is CSS only.** No script, no images, nothing for the Content-Security-Policy. It uses scroll-driven animations (`animation-timeline`); a browser without them, a visitor with reduced motion, or a page with scripts off sees the finished line as a still picture.
+- **It is decoration.** Everything in it is `aria-hidden` and cannot be focused or pressed.
+- **Files:** `src/components/Stage.astro` (wraps each home section; draws the leg beside it and the hillside above it), `src/components/Summit.astro` (the ridge above the footer), `src/lib/trail.ts` (the switch, the shapes and the generated keyframes), `src/pages/index.astro` (which side each section's leg is on and what grows above it). `src/layouts/Base.astro` wraps the footer in `.page-end` so the last climb can be timed to the end of the page.
+- **Turn it off:** set `enabled: false` in `src/lib/trail.ts`, rebuild and deploy. The sections and spacing stay as they are; only the line, the pines and the summit go.
+- **Tune it:** each `<Stage>` in `index.astro` takes `side` (`left` or `right`; they must alternate) and `seam` (`none`, `bare`, `pines`, `treeline`). The hillside's shape is `SLOPE` in `trail.ts`. The dot's height on the screen is the `60%` in `Stage.astro` (`top: 60%` and `view-timeline-inset: 60% 40%`, which must match, and the `40dvh` in `Summit.astro`, which is 100 minus it).
+- **If the logo's ridge is retraced:** change the path in `MountainBand.astro` and `RIDGE` in `src/lib/trail.ts` together.
+- **If a section is added to the home page:** wrap it in a `<Stage>` and keep the sides alternating, ending on `right` with `last` on the final one.
+- **Spacing:** the home page uses one scale from `src/styles/global.css`: `--section`, `--gap-block`, `--gap-head`, `--gap-text`.
+- **Evidence:** `node scripts/trail-capture.mjs` and `node scripts/trail-perf.mjs` remake the screenshots, videos and scroll trace in `docs/climb/evidence-v3/`. They use Playwright from the repository root.
 
 ## Old URLs and redirects
 
@@ -192,12 +196,12 @@ Every page carries a one-line "Volunteer-built preview" banner and an "About thi
 - **No vector logo** in their files; the site uses their 897 px PNG.
 - **Events:** both 2026 events (FOSA June 13, creek clean-up May 31) are past, so the Events page says nothing is upcoming. The old site still listed them as upcoming.
 - **Performance:** Lighthouse on the live host ([docs/lighthouse.md](docs/lighthouse.md)): mobile home 99 (LCP 2.0 s), Food and Financial 100, Service Area and Hours 99; desktop 100 on all four; accessibility and best practices 100.
-- **Phone home height** was 7,485 px including the preview banner and note (target 7,500). The climb's signposts add 42 px, so it is now over the target (docs/climb/perf.md, "Tradeoffs").
+- **Phone home height** was 7,485 px including the preview banner and note (target 7,500). With the trail's summit above the footer it is now 7,734 px, over the target (docs/climb/perf.md, "Tradeoffs").
 - **The X/Twitter account** exists but the site doesn't show it (docs/contacts.md).
 
 ## What the build cost
 
-`usage.json` (from `elf-usage.py`, synced to the hub day file with `pnpm days:sync westsidecares`): 285,668,843 tokens, **$107.80** at public API list rates (a cost equivalent, not the amount paid). Art direction (Claude Fable 5.2) $12.39, builder $67.82 (Claude Opus 5.5 $57.79 for the site, Claude Fable 5.2 $10.03 for the climb), design review (Claude Fable 5.2) $23.03 including the climb review, security review (Claude Opus 5.5) $4.55. No hub-thread turns were counted for this day. Before the climb the total was 266,827,512 tokens and $92.85.
+`usage.json` (from `elf-usage.py`, synced to the hub day file with `pnpm days:sync westsidecares`): 295,869,230 tokens, **$115.26** at public API list rates (a cost equivalent, not the amount paid). Art direction (Claude Fable 5.2) $12.39, builder $75.29 (Claude Opus 5.5 $57.79 for the site, Claude Fable 5.2 $17.50 for the three versions of the climb), design review (Claude Fable 5.2) $23.03 including the first climb review, security review (Claude Opus 5.5) $4.55. No hub-thread turns were counted for this day. The site before any climb work was 266,827,512 tokens and $92.85.
 
 ## Design and security reviews
 

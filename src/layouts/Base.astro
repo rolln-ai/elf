@@ -22,7 +22,7 @@ const { title, description, og, ogAlt, jsonLd = [], bodyClass, robots = 'index, 
 const site = Astro.site!;
 const canonical = new URL(Astro.url.pathname, site).href;
 const ogImage = new URL(`/og/${og}.png`, site).href;
-// JSON-LD sits at the end of <body>, after the CSP <meta>, and is escaped so
+// JSON-LD (and the Umami script) sit at the end of <body>, after the CSP <meta>. JSON-LD is escaped so
 // no string from a day file can close the <script> element (security review S1).
 const ld = jsonLd.length
   ? safeJson(jsonLd.length === 1 ? { '@context': 'https://schema.org', ...jsonLd[0] } : { '@context': 'https://schema.org', '@graph': jsonLd })
@@ -77,5 +77,10 @@ const ld = jsonLd.length
     </main>
     <SiteFooter />
     {ld && <script type="application/ld+json" set:html={ld} />}
+    {/* Umami Cloud analytics: cookieless pageview counts for the hub only (elf.rolln.ai).
+        Nonprofit demos under sites/ are not tracked. It sits in <body>, not <head>, because
+        Astro emits the CSP <meta> at the end of <head> and check-dist requires every <script>
+        to come after it (security review S1). `defer` makes the placement irrelevant to timing. */}
+    <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="cf57fbcf-5fe3-4b05-a179-687231d48040" data-domains="elf.rolln.ai"></script>
   </body>
 </html>

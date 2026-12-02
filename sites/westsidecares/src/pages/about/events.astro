@@ -36,7 +36,7 @@ const ld = upcoming.map((e) => ({
       upcoming.length > 0 ? (
         <section aria-labelledby="upcoming-title">
           <h2 class="sr-only" id="upcoming-title">Upcoming events</h2>
-          <ul class="rows">
+          <ul class="rows" data-glide>
             {upcoming.map((e) => {
               const im = maybeImg('events', e.data.image);
               return (
@@ -70,7 +70,7 @@ const ld = upcoming.map((e) => ({
     <section aria-labelledby="past-title">
       <h2 class="section__title" id="past-title">Past Events</h2>
       <p>{p.pastIntro}</p>
-      <ul class="rows">
+      <ul class="rows" data-glide>
         {past.map((e) => (
           <li class="row past">
             <h3 class="past__title">{e.data.title}</h3>

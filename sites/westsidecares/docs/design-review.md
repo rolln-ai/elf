@@ -1,5 +1,7 @@
 # Design review: Westside CARES
 
+> This review is of the first direction ("Glad you're here", draft PR #11, on stucco). Branch `t3/rebuild-westside-cares-preview` replaces that visual layer with "Neighbors, on the wall" ([art-direction-2.md](art-direction-2.md)), which has not had its own design review yet. The content findings below still apply. The layout, color and motion findings describe pages that no longer look like this.
+
 - Reviewer thread: `Elf Day: westsidecares design review` (red team), on Claude Fable 5.2.
 - Reviewed: Wednesday, December 2, 2026, 3:05 to 3:40 am (America/Denver).
 - Build reviewed: `95bfaea`, then `e9dccae`, on `t3/day-02-westsidecares` (draft PR #11). `e9dccae` changes redirects and docs only.

@@ -30,6 +30,8 @@ const show = alertActive();
 }
 
 <style>
+  /* Green means help is here, so the closure notice is theirs too: the one
+     green strip above the header, in white type. */
   .alert {
     background: var(--green);
     color: #fff;
@@ -50,14 +52,21 @@ const show = alertActive();
   .alert__close {
     margin-left: auto;
     flex: none;
-    min-height: 36px;
-    padding: 4px 12px;
-    border: 2px solid #fff;
-    border-radius: 10px;
+    min-height: 44px;
+    padding: 4px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 999px;
     background: transparent;
     color: #fff;
     font: 600 0.9375rem/1 var(--sans);
     cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .alert__close:hover {
+    background: #fff;
+    color: var(--green-deep);
   }
   .alert :focus-visible {
     outline-color: #fff;

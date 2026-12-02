@@ -1,18 +1,21 @@
 ---
-// Header (art-direction.md §6): logo, Get Help, Give Help, About, Events,
-// Shop WSC Gear, the open chip and a crimson "Make a gift". Under 1100 px the
-// links move into a Menu sheet that also lists every page. "Español" opens the
-// page through Google Translate (it replaces the old GTranslate widget; no
-// third-party script runs here).
+// Header (docs/art-direction-2.md §5): logo, the five links in one rail with
+// a single highlight that slides between them, the open lamp, the Lights
+// switch and a crimson "Make a gift". Under 1180 px the links move into the
+// Menu sheet, which rises from the bottom edge and can be dragged back down.
+// Once the header has scrolled away, a small dock holds the two doors.
+// "Español" opens the page through Google Translate (it replaces the old
+// GTranslate widget; no third-party script runs here).
 import { getImage } from 'astro:assets';
 import logo from '../assets/brand/logo.png';
 import icon from '../assets/brand/logo-icon-tight.png';
 import StatusChip from './StatusChip.astro';
+import LightsSwitch from './LightsSwitch.astro';
 import { nav, sectionOf, spanishUrl } from '../lib/nav';
 import { site, phoneHref } from '../lib/data';
 
 // Wide screens: the full logo. Under 460 px the bar is too tight for the
-// wordmark to read, so their "WSC" icon logo stands in (design review B11).
+// wordmark to read, so their "WSC" icon logo stands in.
 const wide = await getImage({ src: logo, width: 204, format: 'webp' });
 const wide1 = await getImage({ src: logo, width: 102, format: 'webp' });
 const narrow = await getImage({ src: icon, width: 140, format: 'webp' });
@@ -28,7 +31,7 @@ const top = [
 const isCurrent = (k: string) => (k === 'events' ? path.startsWith('/about/events/') : k === 'about' ? current === 'about' && !path.startsWith('/about/events/') : current === k);
 ---
 
-<header class="site-header">
+<header class="site-header" data-header>
   <div class="site-header__bar wrap">
     <a class="brand" href="/">
       <picture>
@@ -37,31 +40,43 @@ const isCurrent = (k: string) => (k === 'events' ? path.startsWith('/about/event
       </picture>
     </a>
     <nav class="topnav" aria-label="Main">
-      <ul>
+      <ul data-glide>
         {
           top.map((t) => (
             <li>
-              <a href={t.href} aria-current={path === t.href ? 'page' : isCurrent(t.key) ? 'true' : undefined}>
+              <a href={t.href} data-glide-item aria-current={path === t.href ? 'page' : isCurrent(t.key) ? 'true' : undefined}>
                 {t.label}
               </a>
             </li>
           ))
         }
-        <li><a href={site.links.shop} rel="noopener">Shop WSC Gear</a></li>
+        <li><a href={site.links.shop} rel="noopener" data-glide-item>Shop WSC Gear</a></li>
       </ul>
     </nav>
     <div class="site-header__actions">
       <StatusChip />
+      <LightsSwitch class="site-header__lights" />
       <a class="btn btn--give site-header__gift" href={site.links.donate} rel="noopener">Make a gift</a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet">Menu</button>
+      <a class="menu-btn" href="#site-map" data-menu-open aria-haspopup="dialog">Menu</a>
     </div>
   </div>
-  <div class="menu-sheet" id="menu-sheet" hidden>
-    <div class="menu-sheet__inner wrap">
+</header>
+
+<dialog class="sheet" id="menu-sheet" aria-label="Menu" data-sheet>
+  <div class="sheet__grip" data-sheet-grip>
+    <span class="sheet__handle" aria-hidden="true"></span>
+    <button class="sheet__close" type="button" data-sheet-close>Close</button>
+  </div>
+  <div class="sheet__body">
+    <div class="sheet__doors">
+      <a class="btn btn--help" href="/get-help/">Get Help <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn--give" href={site.links.donate} rel="noopener">Make a gift <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <div class="sheet__groups">
       {
         nav.map((g) => (
-          <section class="menu-sheet__group" aria-labelledby={`ms-${g.key}`}>
-            <h2 class="menu-sheet__title" id={`ms-${g.key}`}>
+          <section class="sheet__group" aria-labelledby={`ms-${g.key}`}>
+            <h2 class="sheet__title" id={`ms-${g.key}`}>
               <a href={g.href}>{g.label}</a>
             </h2>
             <ul>
@@ -76,139 +91,116 @@ const isCurrent = (k: string) => (k === 'events' ? path.startsWith('/about/event
           </section>
         ))
       }
-      <p class="menu-sheet__extra">
-        <a href={phoneHref(site.phone)}>Call {site.phone}</a>
-        <a href={es} lang="es" hreflang="es" rel="noopener">Español</a>
-      </p>
     </div>
+    <p class="sheet__extra">
+      <a href={phoneHref(site.phone)}>Call {site.phone}</a>
+      <a href={es} lang="es" hreflang="es" rel="noopener">Español</a>
+      <LightsSwitch label />
+    </p>
   </div>
-</header>
+</dialog>
 
 <nav class="dock" aria-label="Get Help or Give Help" data-dock>
-  <a class="btn btn--help" href="/get-help/">Get Help</a>
-  <a class="btn btn--give" href="/give-help/">Give Help</a>
+  <a class="chip dock__status" href="/about/service-area-hours/" data-status-chip data-state="static">
+    <span data-status="chip">Mon–Thu 9:30–12:30</span>
+  </a>
+  <a class="dock__door dock__door--help" href="/get-help/">Get Help</a>
+  <a class="dock__door dock__door--give" href="/give-help/">Give Help</a>
+  <a class="dock__menu" href="#site-map" data-menu-open aria-haspopup="dialog">Menu</a>
 </nav>
 
 <style>
   .site-header {
     position: relative;
     z-index: 20;
-    background: var(--stucco);
   }
   /* The bar wraps instead of pushing Menu off-screen when text is enlarged. */
   .site-header__bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px 24px;
-    min-height: 92px;
-    padding-block: 12px;
+    gap: 12px 20px;
+    min-height: 96px;
+    padding-block: 14px;
   }
   .brand {
     flex: none;
     display: block;
     border-radius: 8px;
+    transition: transform 0.3s var(--ease);
+  }
+  .brand:hover {
+    transform: scale(1.03);
   }
   .brand__logo {
     width: 102px;
     height: 68px;
   }
+  /* The rail: five links in one hairline pill; one highlight moves between them. */
   .topnav {
-    margin-left: auto;
+    margin-inline: auto;
   }
   .topnav ul {
+    --glide-radius: 999px;
+    --glide-color: color-mix(in srgb, var(--text) 13%, transparent);
     display: flex;
-    gap: clamp(14px, 1.6vw, 28px);
+    gap: 2px;
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 5px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--wall-2) 70%, transparent);
   }
   .topnav a {
-    display: inline-block;
-    padding: 10px 0;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    color: var(--text-2);
     font-weight: 600;
     font-size: var(--t-label);
     text-decoration: none;
     white-space: nowrap;
+    transition: color 0.2s ease;
   }
   .topnav a:hover,
+  .topnav a:focus-visible,
   .topnav a[aria-current] {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 6px;
+    color: var(--text);
+  }
+  :global(html:not(.js)) .topnav a[aria-current],
+  :global(html:not(.js)) .topnav a:hover {
+    background: var(--hover);
   }
   .site-header__actions {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
     align-items: center;
-    gap: 8px 14px;
+    gap: 8px 12px;
+  }
+  .site-header__gift {
+    min-height: 44px;
+    padding-block: 8px;
+    border-radius: 999px;
+    white-space: nowrap;
   }
   .menu-btn {
     display: none;
-    min-height: 44px;
-    padding: 8px 14px;
-    border: 2px solid var(--ink);
-    border-radius: var(--r-btn);
-    background: transparent;
-    color: var(--ink);
-    font: 600 var(--t-label) / 1 var(--sans);
-    cursor: pointer;
-  }
-  .menu-sheet {
-    border-top: 1px solid var(--line);
-    background: var(--stucco);
-  }
-  .menu-sheet[hidden] {
-    display: none;
-  }
-  .menu-sheet__inner {
-    display: grid;
-    gap: 28px;
-    padding-block: 24px 32px;
-  }
-  .menu-sheet__title {
-    font-size: 1.5rem;
-    margin-bottom: 8px;
-  }
-  .menu-sheet__title a {
-    text-decoration: none;
-  }
-  .menu-sheet ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  .menu-sheet li a {
-    display: block;
-    padding: 9px 0;
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .menu-sheet li a:hover {
-    text-decoration: underline;
-  }
-  .menu-sheet__extra {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 28px;
-    margin: 0;
-    font-weight: 600;
-  }
-  .menu-sheet__extra a {
-    display: inline-flex;
     align-items: center;
     min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: var(--hover);
+    color: var(--text);
+    font: 600 var(--t-label) / 1 var(--sans);
+    text-decoration: none;
+    cursor: pointer;
   }
-  @media (min-width: 700px) {
-    .menu-sheet__inner {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .menu-sheet__extra {
-      grid-column: 1 / -1;
-    }
-  }
-  @media (max-width: 1099px) {
+  @media (max-width: 1179px) {
     .topnav {
       display: none;
     }
@@ -217,13 +209,12 @@ const isCurrent = (k: string) => (k === 'events' ? path.startsWith('/about/event
     }
     .menu-btn {
       display: inline-flex;
-      align-items: center;
     }
   }
   @media (max-width: 699px) {
     .site-header__bar {
       min-height: 72px;
-      gap: 10px;
+      gap: 8px;
     }
     .brand__logo {
       width: 75px;
@@ -232,109 +223,253 @@ const isCurrent = (k: string) => (k === 'events' ? path.startsWith('/about/event
     .site-header__actions {
       gap: 8px;
     }
+    /* The gift lives in the Menu sheet and the dock on phones. The Lights
+       switch stays: a phone in sunlight is who it is for. */
     .site-header__gift {
-      padding-inline: 14px;
-      white-space: nowrap;
+      display: none;
     }
   }
   @media (max-width: 459px) {
-    .site-header__bar {
-      gap: 4px;
-    }
-    /* Their "WSC" icon, trimmed to its edges: a true 50 px tall (design review B11). */
+    /* Their "WSC" icon, trimmed to its edges: a true 50 px tall. */
     .brand__logo {
       width: 70px;
       height: 50px;
       object-fit: contain;
     }
-    .site-header__actions {
-      gap: 4px;
-    }
-    .site-header__actions :global(.chip) {
-      min-height: 44px;
-      padding: 4px 8px;
-      gap: 5px;
-      font-size: 0.875rem;
-    }
-    .site-header__gift,
-    .menu-btn {
-      min-height: 44px;
-      padding: 6px 8px;
-      font-size: 0.875rem;
-      white-space: nowrap;
-    }
   }
   @media (max-width: 374px) {
-    /* Normal text still fits on one line; only enlarged text wraps. */
-    .site-header__actions :global(.chip) {
-      white-space: normal;
-      text-align: center;
+    .site-header__bar {
+      padding-inline: 12px;
     }
     .brand__logo {
       width: 56px;
       height: 40px;
-      object-fit: contain;
-    }
-    .site-header__actions :global(.chip::before) {
-      display: none;
-    }
-    .site-header__bar,
-    .site-header__actions {
-      gap: 4px;
-    }
-    .site-header__bar {
-      padding-inline: 12px;
     }
     .site-header__actions :global(.chip) {
-      padding: 4px 7px;
-      font-size: 0.8125rem;
+      padding: 4px 10px;
+      font-size: 0.875rem;
+      white-space: normal;
     }
-    .site-header__gift,
     .menu-btn {
-      padding: 6px 7px;
-      font-size: 0.8125rem;
+      padding: 6px 12px;
+      font-size: 0.875rem;
+    }
+    /* No room in the bar at 320 px: the switch is in the Menu sheet and the footer. */
+    .site-header__actions :global(button.site-header__lights) {
+      display: none;
     }
   }
-  /* Phones: after the doors scroll away, Get Help and Give Help dock at the bottom. */
+
+  /* ---------- the Menu sheet ---------- */
+  .sheet {
+    position: fixed;
+    inset: auto 0 0 0;
+    width: 100%;
+    max-width: 720px;
+    max-height: min(88dvh, 760px);
+    margin: 0 auto;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-bottom: 0;
+    border-radius: 26px 26px 0 0;
+    background: var(--wall-2);
+    color: var(--text);
+    overflow: hidden;
+    transform: translateY(var(--drag, 100%));
+    transition: transform 0.5s var(--ease);
+    touch-action: pan-y;
+  }
+  .sheet[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .sheet.is-open {
+    --drag: 0px;
+  }
+  .sheet.is-dragging {
+    transition: none;
+  }
+  .sheet::backdrop {
+    background: rgba(0, 0, 0, 0);
+    transition: background-color 0.4s ease;
+  }
+  .sheet.is-open::backdrop {
+    background: rgba(0, 0, 0, 0.62);
+  }
+  .sheet__grip {
+    position: relative;
+    flex: none;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 12px 16px 8px;
+    cursor: grab;
+    touch-action: none;
+  }
+  .sheet__handle {
+    position: absolute;
+    left: 50%;
+    top: 10px;
+    width: 44px;
+    height: 5px;
+    margin-left: -22px;
+    border-radius: 99px;
+    background: var(--line-2);
+  }
+  .sheet__close {
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    font: 600 var(--t-label) / 1 var(--sans);
+    cursor: pointer;
+  }
+  .sheet__body {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px clamp(18px, 5vw, 32px) calc(28px + env(safe-area-inset-bottom));
+  }
+  .sheet__doors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 26px;
+  }
+  .sheet__groups {
+    display: grid;
+    gap: 26px;
+  }
+  @media (min-width: 600px) {
+    .sheet__groups {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .sheet__title {
+    font-size: 1.625rem;
+    margin-bottom: 6px;
+  }
+  .sheet__title a {
+    text-decoration: none;
+  }
+  .sheet ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .sheet li a {
+    display: block;
+    padding: 10px 0;
+    color: var(--text-2);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .sheet li a:hover,
+  .sheet li a[aria-current] {
+    color: var(--text);
+  }
+  .sheet__extra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 28px;
+    margin: 22px 0 0;
+    font-weight: 600;
+  }
+  .sheet__extra a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* ---------- the dock: the two doors, once the header has scrolled away ---------- */
   .dock {
     display: none;
   }
+  :global(html.js) .dock {
+    position: fixed;
+    left: 50%;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: var(--wall-2);
+    box-shadow:
+      0 18px 44px rgba(0, 0, 0, 0.5),
+      0 2px 6px rgba(0, 0, 0, 0.35);
+    transform: translate(-50%, calc(100% + 40px));
+    visibility: hidden;
+    transition:
+      transform 0.55s var(--ease),
+      visibility 0.55s;
+  }
+  :global(html.js.dock-on) .dock {
+    transform: translate(-50%, 0);
+    visibility: visible;
+  }
+  :global(html[data-lights='on']) .dock {
+    box-shadow:
+      0 18px 44px rgba(22, 36, 30, 0.18),
+      0 2px 6px rgba(22, 36, 30, 0.12);
+  }
+  .dock__status {
+    border-color: transparent;
+    background: transparent;
+    padding-inline: 12px 10px;
+  }
+  .dock__door,
+  .dock__menu {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 600;
+    font-size: var(--t-label);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s var(--ease);
+  }
+  .dock__door:active {
+    transform: scale(0.96);
+  }
+  .dock__door--help {
+    background: var(--green);
+  }
+  .dock__door--help:hover {
+    background: var(--green-hover);
+  }
+  .dock__door--give {
+    background: var(--crimson);
+  }
+  .dock__door--give:hover {
+    background: var(--crimson-hover);
+  }
+  .dock__menu {
+    display: none;
+    color: var(--text);
+  }
+  @media (max-width: 1179px) {
+    .dock__menu {
+      display: inline-flex;
+    }
+  }
   @media (max-width: 699px) {
-    :global(html.js) .dock {
-      position: fixed;
-      inset: auto 0 0 0;
-      z-index: 30;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      padding: 10px var(--margin) calc(10px + env(safe-area-inset-bottom));
-      background: var(--stucco);
-      border-top: 1px solid var(--line);
-      transform: translateY(110%);
-      visibility: hidden;
-      transition: transform 0.2s ease, visibility 0.2s;
+    .dock__status {
+      display: none;
     }
-    /* The doors in miniature: paper buttons with the colored titles, so the
-       dock never sets green and crimson fills side by side (design review B1). */
-    :global(html.js) .dock .btn {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: 1.25rem;
-    }
-    :global(html.js) .dock .btn--help {
-      color: var(--green);
-    }
-    :global(html.js) .dock .btn--give {
-      color: var(--crimson);
-    }
-    :global(html.dock-on) .dock {
-      transform: none;
-      visibility: visible;
-    }
-    :global(html.dock-on) body {
-      padding-bottom: 72px;
+    .dock__door,
+    .dock__menu {
+      padding-inline: 16px;
     }
   }
 </style>

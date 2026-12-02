@@ -1,7 +1,7 @@
 ---
 // Food: the pantry schedule as a timetable grouped by weekday, each group
-// with its own heading. The browser puts today's group first with a "Today"
-// label (src/scripts/site.ts). SNAP and the weekly hot meal follow.
+// with its own heading. The browser marks today's group with a "Today" label
+// (src/scripts/site.ts). SNAP and the weekly hot meal follow.
 import { Image } from 'astro:assets';
 import ServicePage from '../../layouts/ServicePage.astro';
 import Sections from '../../components/Sections.astro';
@@ -63,22 +63,28 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
     padding: 18px 0;
     border-bottom: 1px solid var(--line);
   }
+  /* Today's pantries: a raised row with a green edge. The placard beside
+     the page stays the one bright card. */
   .tt-day.is-today {
-    background: var(--meadow);
+    background: var(--wall-2);
     margin-inline: -16px;
     padding-inline: 16px;
-    border-radius: 10px;
+    border-radius: 14px;
+    border-bottom-color: transparent;
+    box-shadow:
+      inset 3px 0 0 var(--emerald),
+      inset 0 0 0 1px var(--line);
   }
   .tt-day__name {
     font-size: var(--t-heading);
     line-height: 1.15;
     margin-bottom: 8px;
   }
-  /* A label in green text, not a pill: the open chip is the site's one pill (design review B19). */
+  /* A label in green text, not a pill. */
   .tt-day__today {
     display: inline-block;
     margin-left: 10px;
-    color: var(--green);
+    color: var(--help-text);
     font: 600 var(--t-label) / 1.3 var(--sans);
     vertical-align: 0.15em;
   }
@@ -109,7 +115,7 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
     margin: 0;
   }
   .tt-row__note {
-    color: var(--ink-2);
+    color: var(--text-2);
   }
   .tt-row__time {
     font-variant-numeric: tabular-nums;

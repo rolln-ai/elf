@@ -1,6 +1,6 @@
 ---
 // The demo disclosure, in two places:
-//   variant="banner"  a one-line strip above everything
+//   variant="banner"  a one-line strip above everything, on the wall
 //   variant="footer"  "About this preview" at the end of the footer: the
 //                     open-source repo, an offer to help, the Elf Day series
 // Settings live in src/lib/demo-note.json. Rendered only on the demo
@@ -34,18 +34,15 @@ const { variant } = Astro.props;
 <style>
   .demo-note {
     margin: 0;
-    padding: 6px var(--margin);
-    background: var(--ink);
-    color: #fff;
+    padding: 7px var(--margin);
+    border-bottom: 1px solid var(--line);
+    color: var(--text-2);
     text-align: center;
     font-size: 0.8125rem;
     line-height: 1.4;
   }
   .demo-note a {
-    color: #fff;
-  }
-  .demo-note :focus-visible {
-    outline-color: #fff;
+    color: var(--text);
   }
   @media (max-width: 599px) {
     .demo-note__more {
@@ -53,9 +50,10 @@ const { variant } = Astro.props;
     }
   }
   .about-preview {
-    margin-top: 32px;
-    padding-top: 20px;
+    margin-top: 36px;
+    padding-top: 22px;
     border-top: 1px solid var(--line);
+    color: var(--text-2);
     font-size: var(--t-small);
     max-width: 78ch;
   }
@@ -63,9 +61,11 @@ const { variant } = Astro.props;
     font-family: var(--sans);
     font-weight: 600;
     font-size: var(--t-label);
+    color: var(--text);
     margin-bottom: 6px;
   }
   .about-preview a {
+    color: var(--text);
     font-weight: 600;
   }
 </style>

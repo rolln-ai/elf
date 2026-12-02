@@ -1,5 +1,5 @@
 ---
-// 404: their welcome and the two doors (art-direction.md §7).
+// 404: their welcome and the two doors.
 import Base from '../layouts/Base.astro';
 import Doors from '../components/Doors.astro';
 import { home } from '../lib/data';
@@ -15,9 +15,12 @@ import { home } from '../lib/data';
 
 <style>
   .nf :global(.doors) {
-    max-width: 848px;
+    max-width: 720px;
   }
   .nf__title {
-    margin: 8px 0 32px;
+    margin: 8px 0 clamp(24px, 4vw, 48px);
+  }
+  .nf {
+    padding-bottom: var(--section);
   }
 </style>

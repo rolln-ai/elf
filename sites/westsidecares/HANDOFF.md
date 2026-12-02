@@ -2,7 +2,9 @@
 
 A volunteer-built rebuild of https://www.westsidecares.org/ for Elf Day (day 2, December 2, 2026). It is a **private, noindexed preview**: nothing here touches westsidecares.org, its domain, or its donation flow, and nothing should change before Colorado Gives Day (December 8, 2026).
 
-Status: first full preview on branch `t3/day-02-westsidecares` (draft PR, not merged), deployed to the Vercel project `elf-westsidecares` at https://elf-westsidecares.vercel.app/. Design and security reviews are next.
+Status (Dec 2, 2026): second visual direction, "Neighbors, on the wall" ([docs/art-direction-2.md](docs/art-direction-2.md)), on branch `t3/rebuild-westside-cares-preview` (draft PR, not merged). It is deployed to its own Vercel project, `elf-westsidecares-v2`, at https://elf-westsidecares-v2.vercel.app/. The first direction stays up at https://westsidecares.elf.rolln.ai/ (project `elf-westsidecares`, draft PR #11) so the two can be compared. The content, CMS, URL map and redirects are the same in both.
+
+Not done yet for the second direction: its own design review and security review. [docs/design-review.md](docs/design-review.md) and [docs/security-review.md](docs/security-review.md) record the first direction. The after captures, the compare image and the handoff email wait for those reviews.
 
 ## What every old item becomes
 
@@ -14,7 +16,7 @@ Every one of the 22 WordPress pages keeps its path, so links in flyers, newslett
 
 | Old page | On the rebuild |
 | --- | --- |
-| `/` Home (logo over building photo, Get Help / Give Help buttons, 21-portrait carousel) | `/` rebuilt per the art direction: “We are glad you’re here.” (their phrase), Get Help and Give Help doors, five of their neighbor portraits along the fence, the live open status with the week and the morning rail, the six services, Neighbors (mission, vision, values, Kristy’s remark, more portraits), Give Help, and the member faith communities. Nothing auto-rotates. Two portraits (13 and 19) are left out, per the art direction, until Westside CARES says otherwise. |
+| `/` Home (logo over building photo, Get Help / Give Help buttons, 21-portrait carousel) | `/` rebuilt per the second art direction: “We are glad you’re here.” (their phrase) in one line, Get Help and Give Help doors, six of their neighbor portraits hung across a dark wall, the live open status in the green room with a week of hours and pantries by day, the six services, Neighbors (mission, vision, values, Kristy’s remark, eight more portraits in a strip the visitor moves), Give Help in the crimson room, and the member faith communities. Nothing auto-rotates. Two portraits (13 and 19) are left out, per the art direction, until Westside CARES says otherwise. |
 | `/get-help/` and its six service pages | Kept at the same paths. The repeated "Service Area / Service Hours / Closures / Flyer" accordion becomes one shared, always-visible block. Pantry schedule, health team, SNAP, hot meal, rent and utility rules, clothing/mail services, seasonal programs and the referral directory are CMS content. |
 | `/give-help/` | Kept. Links to Volunteer, Donate, In-kind needs, About, Newsletters and the Mailchimp sign-up. |
 | `/donate/`, `/donate/financial/`, `/donate/in-kind/` | Kept. Every giving route stays: PayPal, Colorado Gives, check by mail, stock (Raymond James, via Maryann), HCTC tax credit, IRA QCD, bequests, vehicle donation, Bonfire shop, King Soopers rewards, Amazon wish list, food/toiletry/clothing needs, Goodwill note, seasonal programs. |
@@ -117,6 +119,8 @@ Settings are validated when the site builds (`src/lib/data.ts`, `src/content.con
 
 The preview runs on the Git-disconnected Vercel project **`elf-westsidecares`** (team `rolln`, `prj_cP9jmnPDTVJOz10o1wAEEaKgoh79`, Node 24.x). Pushing to GitHub deploys nothing. Deploy by hand from this folder (BUILD_STANDARD, "Deploys"):
 
+Two projects exist while both directions are up. `elf-westsidecares` serves the first direction from `t3/day-02-westsidecares` at `westsidecares.elf.rolln.ai`. `elf-westsidecares-v2` serves this branch at `elf-westsidecares-v2.vercel.app`, with `SITE_URL` set to that host. This branch's `vercel.json` was written with `REDIRECT_PREVIEW_HOSTS=false pnpm redirects`, so its `*.vercel.app` host answers directly. If this direction is chosen, run plain `pnpm redirects` again, set `SITE_URL` back, and deploy it to `elf-westsidecares`. The commands below name the first project; swap in `elf-westsidecares-v2` for this branch.
+
 ```sh
 cd sites/westsidecares
 vercel link --yes --project elf-westsidecares --scope rolln   # once
@@ -191,6 +195,6 @@ Every page carries a one-line "Volunteer-built preview" banner and an "About thi
 
 ## Design and security reviews
 
-Both ran on Dec 2, 2026 and their fixes are deployed: [docs/design-review.md](docs/design-review.md) (15 reviewer fixes, B1–B22 resolved by the builder) and [docs/security-review.md](docs/security-review.md) (no high findings; W1 and W8 fixed, W2 is a cutover gate in "Form email").
+Both ran on Dec 2, 2026 on the first direction, and their fixes are in the content layer this branch carries over: [docs/design-review.md](docs/design-review.md) (15 reviewer fixes, B1–B22 resolved by the builder) and [docs/security-review.md](docs/security-review.md) (no high findings; W1 and W8 fixed, W2 is a cutover gate in "Form email").
 
-Two design decisions to confirm with Haydn: the phone dock uses paper buttons with colored titles instead of two filled buttons (B1, art direction §13 bans green and crimson side by side as equal blocks), and "Directions" on the Visit page stays a green help button (B20). The manager runs separate design-review and security-review threads next; their findings go in `docs/design-review.md` and `docs/security-review.md`, and this thread fixes them before anything ships.
+The second direction has had neither review. Three decisions in it are worth a reviewer's eye first. The page is dark by default, with a Lights switch for a white wall. The two doors are solid green and solid crimson side by side, on the first screen, in the dock and in the Menu sheet, which reverses the first review's B1. And the address on the Visit page is white, because crimson type on the dark wall measures 2.0:1.

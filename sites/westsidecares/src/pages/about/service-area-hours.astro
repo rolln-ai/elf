@@ -1,10 +1,11 @@
 ---
 // The Visit page (style board 02, "the name on the building"): their own
-// photo of 2808 West Colorado Ave. with the address in crimson beside its
-// base, then hours, closures, the service area and their map.
+// photo of 2808 West Colorado Ave. with the address beside its base, then
+// hours, closures, the service area and their map. The week (hours and
+// pantries by day) rides beside the text on wide screens.
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import Week from '../../components/Week.astro';
+import Planner from '../../components/Planner.astro';
 import building from '../../assets/photos/building.jpg';
 import map from '../../assets/maps/service-area.png';
 import { site, hours, upcomingClosures, longDate, phoneHref } from '../../lib/data';
@@ -41,10 +42,9 @@ const place = {
     <div class="page-main">
       <section id="service" aria-labelledby="hours-title">
         <h2 class="section__title" id="hours-title">Service Hours</h2>
-        <p class="visit__status t-voice"><span class="flip" data-flip><span data-status="sentence">Open {hours.hours}</span></span></p>
+        <p class="visit__status t-voice"><span class="flip" data-flip data-static={`Open ${hours.hours}`}><span data-status="sentence">Open {hours.hours}</span></span></p>
         <p>Westside CARES is open {hours.hours}. <strong>{hours.preference}</strong></p>
         <p>{site.address.street}, {site.address.city}, {site.address.region} {site.address.postalCode}</p>
-        <div class="visit__week"><Week /></div>
         <div class="prose" set:html={md(hours.weather)} />
       </section>
 
@@ -86,6 +86,9 @@ const place = {
         </div>
       </section>
     </div>
+    <aside class="page-aside visit__aside" aria-label="This week">
+      <div class="visit__week panel"><Planner id="visit-week" /></div>
+    </aside>
   </div>
 </Base>
 
@@ -108,8 +111,8 @@ const place = {
   }
   /* The building in their photo is out of focus (the leaves in front are the
      sharp part), so it runs at a modest size with the leaves and the street in
-     frame, never as a full-width strip. The address stands beside it on
-     stucco, where crimson measures 8.5:1. Phones: one line under the photo. */
+     frame, never as a full-width strip. The address stands beside it on the
+     wall like a title beside a print. Phones: one line under the photo. */
   .visit__addr {
     margin: 12px 0 0;
     font-family: var(--serif);
@@ -117,7 +120,7 @@ const place = {
     font-size: clamp(1.5rem, 8vw, 3.5rem);
     line-height: 0.95;
     letter-spacing: -0.02em;
-    color: var(--crimson);
+    color: var(--text);
     font-variant-numeric: lining-nums;
     text-wrap: balance;
   }
@@ -143,12 +146,29 @@ const place = {
     margin-top: 0;
   }
   .visit__status {
-    color: var(--ink);
+    color: var(--text);
     margin-bottom: 12px;
   }
   .visit__week {
-    max-width: 34rem;
-    margin: 20px 0;
+    max-width: 36rem;
+    padding: clamp(18px, 2.2vw, 26px);
+  }
+  /* Phones and tablets: the week comes right after the hours sentence. */
+  @media (max-width: 1099px) {
+    .visit__aside {
+      order: -1;
+    }
+    :global(.page-visit) .page-body {
+      gap: clamp(40px, 6vw, 64px);
+    }
+  }
+  @media (min-width: 1100px) {
+    .visit__aside {
+      grid-row: 1;
+      align-self: start;
+      position: sticky;
+      top: 24px;
+    }
   }
   .page-main > section + section {
     margin-top: clamp(48px, 6vw, 80px);
@@ -175,7 +195,7 @@ const place = {
     font-variant-numeric: tabular-nums;
   }
   .closures .is-training span:last-child {
-    color: var(--ink-2);
+    color: var(--text-2);
   }
   @media (max-width: 599px) {
     .closures li {

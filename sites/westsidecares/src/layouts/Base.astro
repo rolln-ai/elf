@@ -86,7 +86,8 @@ const ld = [org, ...breadcrumbs, ...jsonLd];
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin />
-    <meta name="theme-color" content="#f6f1e6" />
+    <meta name="theme-color" content="#0b0f0d" />
+    <meta name="color-scheme" content="dark light" />
     <link rel="alternate" type="application/rss+xml" title="Westside CARES News" href="/feed/" />
     <slot name="head" />
 
@@ -106,7 +107,7 @@ const ld = [org, ...breadcrumbs, ...jsonLd];
     <meta name="twitter:image" content={ogUrl} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
 
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('wsc-lights')==='on')d.dataset.lights='on'}catch(e){}})();</script>
     {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
   </head>
   <body class={bodyClass}>

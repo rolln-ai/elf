@@ -1,5 +1,7 @@
 # Security review: Westside CARES
 
+> This review is of the first build (draft PR #11). Branch `t3/rebuild-westside-cares-preview` changes the visual layer only, with one security-relevant edit: the inline script in `src/layouts/Base.astro` now also reads the Lights choice from `localStorage` (key `wsc-lights`, values `on` or `off`), so the `script-src` hash in `vercel.json` changed to `sha256-4fdqjyDTQx3rpvMKVyyR6gSxqGNUwQoka1X4BBmxykc=`. No new dependency, endpoint, header or third-party host. That change has not been through a security review yet.
+
 - Reviewer thread: `Elf Day: westsidecares security review` (Claude Opus 5.5)
 - Code: `sites/westsidecares/` on `t3/day-02-westsidecares` (draft PR https://github.com/rolln-ai/elf/pull/11), reviewed at `e9dccae`. Fixes are on `t3/westsidecares-security-review`.
 - Preview: https://elf-westsidecares.vercel.app/ (Vercel project `elf-westsidecares`, `prj_cP9jmnPDTVJOz10o1wAEEaKgoh79`, team `rolln`). https://westsidecares.elf.rolln.ai/ did not resolve yet (no DNS record), so live checks ran on the `*.vercel.app` host only.

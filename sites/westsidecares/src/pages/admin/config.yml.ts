@@ -98,11 +98,11 @@ collections:
         file: ${c}/settings/home.json
         fields:
           - ${str('headline', 'Headline')}
-          - ${str('lede', 'Line under the headline')}
+          - ${str('lede', 'Line under the headline', 'hint: "Put two asterisks around the words to light up, like **care and compassion**."')}
           - { name: getHelp, label: "Get Help door", widget: object, fields: [${str('title', 'Title')}, ${txt('text', 'Sentence')}, ${str('label', 'Button text')}] }
           - { name: giveHelp, label: "Give Help door", widget: object, fields: [${str('title', 'Title')}, ${txt('text', 'Sentence')}, ${str('short', 'Short line (phones)')}, ${str('label', 'Button text')}] }
           - ${str('portraitCaption', 'Caption under the portraits')}
-          - { name: fence, label: "First-screen portraits (five)", widget: list, summary: "{{fields.file}}", fields: [${str('file', 'Photo name in src/assets/photos/portraits', 'hint: "e.g. portrait-22a"')}, ${txt('alt', 'What the photo shows (for screen readers)', 'hint: "Describe what is visible. No names, no needs."')}] }
+          - { name: fence, label: "First-screen portraits (six)", widget: list, summary: "{{fields.file}}", fields: [${str('file', 'Photo name in src/assets/photos/portraits', 'hint: "e.g. portrait-22a"')}, ${txt('alt', 'What the photo shows (for screen readers)', 'hint: "Describe what is visible. No names, no needs."')}] }
           - ${str('servicesIntro', 'Line above the services')}
           - ${str('neighborsTitle', 'Neighbors heading')}
           - { name: neighbors, label: "Neighbors section portraits", widget: list, summary: "{{fields.file}}", fields: [${str('file', 'Photo name in src/assets/photos/portraits', 'hint: "e.g. portrait-22a"')}, ${txt('alt', 'What the photo shows (for screen readers)', 'hint: "Describe what is visible. No names, no needs."')}] }

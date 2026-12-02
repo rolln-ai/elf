@@ -24,9 +24,9 @@ const items = nav[2].items.slice(1);
       <div class="prose" set:html={`<p>${p.lede.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')}</p>`} />
       <section aria-labelledby="about-more">
         <h2 class="list-intro" id="about-more">{p.listIntro}</h2>
-        <ul class="rows">
-          <li class="row"><a class="row__link" href="/get-help/"><h3 class="row__name">Services</h3><span class="arrow" aria-hidden="true">→</span></a></li>
-          {items.map((i) => <li class="row"><a class="row__link" href={i.href}><h3 class="row__name">{i.label}</h3><span class="arrow" aria-hidden="true">→</span></a></li>)}
+        <ul class="rows" data-glide>
+          <li class="row"><a class="row__link" data-glide-item href="/get-help/"><h3 class="row__name">Services</h3><span class="arrow" aria-hidden="true">→</span></a></li>
+          {items.map((i) => <li class="row"><a class="row__link" data-glide-item href={i.href}><h3 class="row__name">{i.label}</h3><span class="arrow" aria-hidden="true">→</span></a></li>)}
         </ul>
       </section>
     </div>

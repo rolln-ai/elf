@@ -1,6 +1,8 @@
 ---
-// "Before you come" (art-direction.md §7, service pages): the live status,
-// the address, the service area and the flyer. Replaces the four-part
+// "Before you come" (docs/art-direction-2.md §8, service pages): the live
+// status, the address, the service area and the flyer, on the placard: the
+// one bright card on the page, the way a wall label is the one white thing
+// beside a print. Replaces the four-part
 // accordion the old site repeated on every page; edited once in the CMS.
 import { site, hours, upcomingClosures, longDate, phoneHref } from '../lib/data';
 
@@ -11,9 +13,9 @@ interface Props {
 const next = upcomingClosures().slice(0, 3);
 ---
 
-<section class="before panel" aria-labelledby="before-title">
+<section class="before placard" aria-labelledby="before-title">
   <h2 class="before__title" id="before-title">Before you come</h2>
-  <p class="before__status"><span class="flip" data-flip><span data-status="sentence">Open {hours.hours}</span></span></p>
+  <p class="before__status"><span class="flip" data-flip data-static={`Open ${hours.hours}`}><span data-status="sentence">Open {hours.hours}</span></span></p>
   <p><strong>{hours.preference}</strong></p>
   <p>
     <a href={site.mapUrl} rel="noopener">{site.address.street}, {site.address.city}, {site.address.region} {site.address.postalCode}</a><br />

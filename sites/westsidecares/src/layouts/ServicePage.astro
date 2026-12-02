@@ -30,8 +30,8 @@ const others = services.filter((s) => s.href !== path);
   </div>
   <nav class="wrap more" aria-labelledby="more-title">
     <h2 class="section__title" id="more-title">WSC Services</h2>
-    <ul class="rows">
-      {others.map((s) => <li class="row"><a class="row__link" href={s.href}><span class="row__name">{s.label}</span><span class="arrow" aria-hidden="true">→</span></a></li>)}
+    <ul class="rows" data-glide>
+      {others.map((s) => <li class="row"><a class="row__link" data-glide-item href={s.href}><span class="row__name">{s.label}</span><span class="arrow" aria-hidden="true">→</span></a></li>)}
     </ul>
   </nav>
 </Base>

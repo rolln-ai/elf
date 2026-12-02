@@ -16,11 +16,11 @@ const ext = (u: string) => /^https?:/.test(u);
   <div class="page-body wrap">
     <section class="page-main" aria-labelledby="ways-title">
       <h2 class="list-intro" id="ways-title">{p.listIntro}</h2>
-      <ul class="rows">
+      <ul class="rows" data-glide>
         {
           p.paths.map((x) => (
             <li class="row">
-              <a class="row__link" href={x.url} rel={ext(x.url) ? 'noopener' : undefined}>
+              <a class="row__link" data-glide-item href={x.url} rel={ext(x.url) ? 'noopener' : undefined}>
                 <h3 class="row__name">{x.title}</h3>
                 <span class="arrow" aria-hidden="true">→</span>
               </a>
@@ -28,7 +28,7 @@ const ext = (u: string) => /^https?:/.test(u);
           ))
         }
         <li class="row">
-          <a class="row__link" href={site.links.shop} rel="noopener"><h3 class="row__name">Shop WSC Gear</h3><span class="arrow" aria-hidden="true">→</span></a>
+          <a class="row__link" data-glide-item href={site.links.shop} rel="noopener"><h3 class="row__name">Shop WSC Gear</h3><span class="arrow" aria-hidden="true">→</span></a>
         </li>
       </ul>
     </section>

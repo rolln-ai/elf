@@ -1,0 +1,124 @@
+---
+// The wall (docs/art-direction-2.md §6): their Neighbor Photo Shoot
+// portraits hung in one row across the whole page, uncropped and untinted,
+// tops stepped like a salon hang. They are the light in the room: on load
+// they come up from dim, one after another, and the print under the pointer
+// stays lit while the others fall back a step. Under 900 px it is a row the
+// visitor swipes. Nothing moves on its own.
+import { Picture } from 'astro:assets';
+import { img } from '../lib/images';
+
+interface Props {
+  portraits: { file: string; alt: string }[];
+  caption: string;
+}
+const { portraits, caption } = Astro.props;
+---
+
+<figure class="wall" aria-labelledby="wall-caption">
+  <ul class="wall__row">
+    {
+      portraits.map((p, i) => (
+        <li class="wall__print lights-up" style={`--i:${i}`}>
+          <Picture
+            src={img('photos/portraits', p.file)}
+            alt={p.alt}
+            formats={['avif', 'webp']}
+            widths={[240, 360, 480, 640]}
+            sizes="(min-width: 900px) 16vw, (min-width: 600px) 40vw, 62vw"
+            loading={i < 3 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : undefined}
+            quality={i === 0 ? 48 : 55}
+          />
+        </li>
+      ))
+    }
+  </ul>
+  <figcaption class="wall__label wrap" id="wall-caption">{caption}</figcaption>
+</figure>
+
+<style>
+  .wall {
+    margin: 0;
+  }
+  .wall__row {
+    list-style: none;
+    margin: 0;
+    padding: 0 var(--margin);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 62%;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--margin);
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .wall__row::-webkit-scrollbar {
+    display: none;
+  }
+  .wall__print {
+    scroll-snap-align: start;
+    border-radius: var(--r-photo);
+    overflow: hidden;
+    background: var(--print-ground);
+    transition:
+      transform 0.5s var(--ease),
+      filter 0.45s ease;
+  }
+  .wall__print :global(picture) {
+    display: block;
+  }
+  .wall__print :global(img) {
+    width: 100%;
+    aspect-ratio: 5 / 7;
+    object-fit: cover;
+  }
+  .wall__label {
+    margin-top: 14px;
+    color: var(--text-2);
+    font-size: var(--t-small);
+  }
+  @media (min-width: 600px) {
+    .wall__row {
+      grid-auto-columns: 40%;
+    }
+  }
+  @media (min-width: 900px) {
+    .wall__row {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: clamp(10px, 1vw, 16px);
+      padding: 0 clamp(10px, 1vw, 16px) 48px;
+      overflow: visible;
+    }
+    /* The hang: each print sits at its own height on the wall. */
+    .wall__print:nth-child(2) {
+      translate: 0 34px;
+    }
+    .wall__print:nth-child(3) {
+      translate: 0 10px;
+    }
+    .wall__print:nth-child(4) {
+      translate: 0 46px;
+    }
+    .wall__print:nth-child(6) {
+      translate: 0 26px;
+    }
+    .wall__print:nth-child(n + 7) {
+      display: none;
+    }
+    .wall__label {
+      margin-top: 12px;
+    }
+  }
+  @media (hover: hover) and (min-width: 900px) {
+    .wall__row:hover .wall__print:not(:hover) {
+      filter: brightness(0.62) saturate(0.85);
+    }
+    .wall__print:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+  }
+</style>

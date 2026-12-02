@@ -1060,75 +1060,65 @@ const fPublished = featured?.status === 'published';
       margin-top: 0.5rem;
     }
 
-    /* The workbench tag comes first, with the day's polaroid pinned to its
-       corner; a small window on the oak ledge closes the room. */
+    /* The day's polaroid is pinned above the workbench tag, centered, and
+       overlaps the tag's top edge; the tag is centered with even padding,
+       and the room ends on the oak ledge. The window stays on wider screens. */
     .scene {
       display: grid;
-      grid-template-areas: 'tag' 'window' 'sill';
-      row-gap: 1.75rem;
+      grid-template-areas: 'photo' 'tag' 'sill';
+      justify-items: center;
+    }
+    .scene :global(.window) {
+      display: none;
+    }
+    .polaroid {
+      grid-area: photo;
+      position: relative;
+      top: auto;
+      left: auto;
+      width: 7rem;
+      margin: 0 0 -1.4rem 1.25rem;
+      padding: 5px 5px 0;
+      rotate: 3deg;
+      z-index: 3;
+    }
+    .polaroid figcaption {
+      padding: 0.2rem 0 0.3rem;
+      font-size: 0.82rem;
     }
     .sill-row {
       grid-area: tag;
       position: static;
       display: block;
+      width: 100%;
+      max-width: 22rem;
       padding: 0;
     }
     .today-tag {
       max-width: none;
       margin: 0;
-      padding-right: 7.5rem;
-      rotate: -0.4deg;
+      padding: 2.1rem 2rem 1.5rem 2.6rem;
+      text-align: center;
+      rotate: -0.6deg;
     }
-    .polaroid {
-      top: -0.9rem;
-      left: auto;
-      right: 0.35rem;
-      width: 6.4rem;
-      padding: 5px 5px 0;
-      rotate: 4deg;
-    }
-    .polaroid figcaption {
-      padding: 0.2rem 0 0.3rem;
-      font-size: 0.8rem;
-    }
-    .scene :global(.window) {
-      grid-area: window;
-      justify-self: center;
-      width: min(62%, 15rem);
-      height: clamp(8.5rem, 38vw, 10rem);
-      padding: 8px 8px 0;
-      border-radius: 50% 50% 4px 4px / 40% 40% 4px 4px;
-    }
-    .scene :global(.window .pane) {
-      border-radius: 50% 50% 2px 2px / 38% 38% 2px 2px;
-    }
-    .scene :global(.window .mullion--h),
-    .scene :global(.window .frost--tl),
-    .scene :global(.window .frost--tr),
-    .scene :global(.window .frost--cl),
-    .scene :global(.window .frost--cr) {
-      display: none;
-    }
-    .scene :global(.window .mullion--v) {
-      width: 7px;
-      margin-left: -3.5px;
+    .today-tag .today-ctas {
+      justify-content: center;
     }
     .scene-ledge {
       grid-area: sill;
-      height: 14px;
+      justify-self: stretch;
+      margin-top: 2rem;
+      height: 16px;
     }
 
     /* Under ~22rem the nav wraps below the logo: hang the sign lower so its
-       twine clears the links, and give the tag a little more room. */
+       twine clears the links. */
     @media (max-width: 22rem) {
       .hero {
         padding-top: 7.5rem;
       }
       .today-tag {
-        padding-right: 6rem;
-      }
-      .polaroid {
-        width: 5.4rem;
+        padding-inline: 2.3rem 1.25rem;
       }
     }
 

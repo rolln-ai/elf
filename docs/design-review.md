@@ -401,3 +401,14 @@ Haydn's note on the live hero: "mobile maybe needs a slightly different layout w
 - Screenshots at 320, 390, and 430 show no nav collisions, clipping, or art crowding the text. Tablet and desktop were checked by pixel diff against live.
 - Mobile Lighthouse, local build served with compression: 100/100/100/100 on two runs (LCP 1.7 s, CLS 0).
 - Evidence: `evidence/hub-rebalance/mobile-v2-*`, `mobile-v1-live-390.png`, `after-1440-v2.png`, `live-1440-before-v2.png`, `tablet-v2-*`.
+
+### Phone hero, v3 (Dec 1, 2026)
+
+Haydn on v2: "The window seems off. And the tag feels a little off balance."
+
+- **Window:** dropped on phones. The small arch below the card floated alone, its bottom was cropped at the fold, and its frosty base read as noise. The phone hero now ends on the full-width oak ledge, the same ledge the desktop scene stands on. The window remains on tablet and desktop.
+- **Tag:** centered in the column (up to 22rem), with even padding and its kicker, date, name, and button centered. The polaroid now sits above the tag on the same centerline, nudged slightly right and tilted 3°, and its pin and lower edge overlap the tag's top. The space is shared evenly, with no dead room on the right.
+- **Desktop and tablet:** still byte-identical to live elf.rolln.ai at 1440, 960, and 700, and to `after-1440-v2.png`. Every change is inside the `max-width: 34rem` block.
+- **AI-slop check:** pass. Fewer elements than v2, and all of them handmade objects from the room: a kraft sign, a paper tag, a pinned polaroid, and an oak ledge. No new copy, no motion, and no generic cards.
+- **Mobile Lighthouse** (local, compressed): 100/100/100/100 on two runs.
+- **Evidence:** `evidence/hub-rebalance/mobile-v3-390.png`, `mobile-v3-320.png`, `mobile-v3-430.png`, `after-1440-v3.png`.

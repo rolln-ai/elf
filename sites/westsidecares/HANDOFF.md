@@ -46,7 +46,7 @@ The full map: [`docs/url-map.csv`](docs/url-map.csv) (1,070 old paths: 108 kept,
 
 | Old form | On the rebuild |
 | --- | --- |
-| Volunteer Inquiry (WPForms #2294, reCAPTCHA, honeypot, "which state" question) | **Rebuilt** at `/volunteer/inquiry/` with the same fields, choices and spam question, plus a honeypot and a minimum fill time instead of Google reCAPTCHA. It posts to this site's own `/api/forms/volunteer/` and emails Westside CARES once they add an email provider key (`SENDGRID_API_KEY` or `RESEND_API_KEY`, `FORMS_FROM`, `FORMS_TO`, default `info@westsidecares.org`). Until then it does not pretend to send: it shows the office phone and email instead. |
+| Volunteer Inquiry (WPForms #2294, reCAPTCHA, honeypot, "which state" question) | **Rebuilt** at `/volunteer/inquiry/` with the same fields, choices and spam question, plus a honeypot field instead of Google reCAPTCHA (no timing check; add a Vercel Firewall rate limit before it goes live, see "Form email"). It posts to this site's own `/api/forms/volunteer/` and emails Westside CARES once they add an email provider key (`SENDGRID_API_KEY` or `RESEND_API_KEY`, `FORMS_FROM`, `FORMS_TO`, default `info@westsidecares.org`). Until then it does not pretend to send: it shows the office phone and email instead. |
 | Mailchimp newsletter sign-up | **Linked out** to the same Mailchimp page from the footer, Give Help, and Newsletters & Videos. |
 | PayPal donate button | **Linked out** to the same hosted PayPal button (header Donate, `/donate/`, `/donate/financial/`). |
 | Colorado Gives, Give Pikes Peak, Empty Stocking Fund | **Linked out** to the same campaign pages, by name rather than only as logos. |

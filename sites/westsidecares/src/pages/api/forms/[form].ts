@@ -17,8 +17,11 @@ import { FORMS } from '../../../lib/forms';
 export const prerender = false;
 
 const env = (k: string) => (process.env[k] ?? (import.meta.env as Record<string, string | undefined>)[k] ?? '').trim();
-const oneLine = (s: string) => s.replace(/[\r\n]+/g, ' ').trim();
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Line breaks (including Unicode ones) and other control characters become a
+// space, so a typed value can't add lines to a subject or a one-line answer.
+const oneLine = (s: string) => s.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ').trim();
+// One plain address: no spaces, commas, angle brackets, quotes or a second @.
+const EMAIL = /^[^\s@,;:<>()\[\]"\\]{1,64}@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/i;
 
 function back(form: string, status: 'sent' | 'unavailable' | 'invalid' | 'check') {
   return new Response(null, { status: 303, headers: { Location: `/forms/${form}/${status}/`, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
@@ -83,6 +86,7 @@ export const POST: APIRoute = async ({ params, request }) => {
   if (def.check && !def.check.accept.test(String(data.get(def.check.name) ?? ''))) return back(def.id, 'check');
 
   const lines: string[] = [];
+  const values: Record<string, string> = {};
   for (const f of def.fields) {
     if (f.type === 'checkboxes') {
       const picked = data.getAll(f.name).map((v) => String(v));
@@ -93,7 +97,8 @@ export const POST: APIRoute = async ({ params, request }) => {
     }
     const v = String(data.get(f.name) ?? '').trim().slice(0, f.maxLength ?? 4000);
     if (f.required && !v) return back(def.id, 'invalid');
-    if (f.type === 'email' && v && !EMAIL.test(v)) return back(def.id, 'invalid');
+    if (f.type === 'email' && v && (v.length > 254 || !EMAIL.test(v))) return back(def.id, 'invalid');
+    values[f.name] = v;
     if (v) lines.push(`${f.label}: ${f.type === 'textarea' ? '\n' + v : oneLine(v)}`);
   }
 
@@ -101,8 +106,9 @@ export const POST: APIRoute = async ({ params, request }) => {
   const to = env('FORMS_TO') || 'info@westsidecares.org';
   if (!from || !(env('SENDGRID_API_KEY') || env('RESEND_API_KEY'))) return back(def.id, 'unavailable');
 
-  const who = oneLine(`${data.get('first_name') ?? ''} ${data.get('last_name') ?? ''}`).slice(0, 120);
-  const submitter = oneLine(String(data.get('email') ?? ''));
+  const who = oneLine(`${values.first_name ?? ''} ${values.last_name ?? ''}`).slice(0, 120);
+  // Reply-To only: the visitor's address is never a recipient.
+  const submitter = values.email ?? '';
   const ok = await send({
     to,
     from,

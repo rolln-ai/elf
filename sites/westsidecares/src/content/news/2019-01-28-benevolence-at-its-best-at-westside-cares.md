@@ -8,7 +8,7 @@ oldPath: "/news/benevolence-at-its-best-at-westside-cares/"
 **Benevolence at its Best at Westside CARES**
  by Asha Dewan
 
-*Westside CARES was delighted to meet with Asha Dewan, the owner of [Cognition](https://www.cognitionvision.com/). The following is a piece she created specifically for Westside CARES, after a day of observation of our staff.*
+*Westside CARES was delighted to meet with Asha Dewan, the owner of Cognition. The following is a piece she created specifically for Westside CARES, after a day of observation of our staff.*
 
 Once my dad stopped wearing ties to work, he became incredibly difficult to shop for. He’s a guy who gets his own gadgets, has simple taste for food and drink, and already has the same corny grandpa t-shirts in heavy rotation. But since he’s a philanthropic man, I’ve recently been giving him the gift of volunteering side-by-side. It’s been a great way to maximize quality time while furthering causes he cares about.
 

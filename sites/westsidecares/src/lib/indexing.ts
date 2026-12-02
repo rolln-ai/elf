@@ -6,8 +6,9 @@
 //                           "Volunteer-built preview" banner.
 //
 // NOINDEX=false (the switch used before) still works the same way.
-// The X-Robots-Tag header in vercel.json only matches *.vercel.app hosts, so it
-// is never sent on westsidecares.org whatever this flag says.
+// The X-Robots-Tag header in vercel.json only matches *.vercel.app and
+// <slug>.elf.rolln.ai hosts, so it is never sent on westsidecares.org whatever
+// this flag says.
 // See docs/cutover-runbook.md, "Turn indexing on".
 const env = (k: string) => String((import.meta.env as Record<string, unknown>)[k] ?? process.env[k] ?? '').trim().toLowerCase();
 

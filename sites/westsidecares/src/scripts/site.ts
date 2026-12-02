@@ -20,11 +20,13 @@ function renderStatus() {
   if (!hours) return;
   const now = new Date();
   const s = statusAt(hours, now);
+  // A time and its "am"/"pm" stay on one line ("12:30 pm" never strands "pm").
+  const tie = (t: string) => t.replace(/(\d) (am|pm)\b/g, '$1\u00a0$2');
   const set = (key: 'sentence' | 'chip' | 'chipShort', text: string) =>
     document.querySelectorAll<HTMLElement>(`[data-status="${key}"]`).forEach((el) => {
-      if (el.textContent !== text) el.textContent = text;
+      if (el.textContent !== tie(text)) el.textContent = tie(text);
     });
-  const changed = document.querySelector('[data-status="sentence"]')?.textContent !== s.sentence;
+  const changed = document.querySelector('[data-status="sentence"]')?.textContent !== tie(s.sentence);
   set('sentence', s.sentence);
   set('chip', s.chip);
   set('chipShort', s.chipShort);

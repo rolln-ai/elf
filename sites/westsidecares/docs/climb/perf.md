@@ -1,6 +1,79 @@
 # The climb: performance
 
-**Current version: v3, the trail.** The v1 and v2 measurements are kept below as history.
+**Current version: v3b, the trail after the independent review.** The first v3 measurements and the v1 and v2 ones are kept below as history.
+
+## v3b, measured Wednesday, Dec 2, 2026 (America/Denver)
+
+"Before" is the first v3 build (`7fc67ed`, deployment `dpl_MhFyVyEwSBpghADQRdRAsjZTaaQT`), measured about 2:45 PM. "After" is v3b (`dbde732`, deployment `dpl_79ooxEKEKuaWaBUcES3ww6jTE7rx`, `elf-westsidecares-gg9e2rnpu-rolln.vercel.app`), measured about 3:25 PM. Both on the live host, https://westsidecares.elf.rolln.ai/, Lighthouse 13.6.0, three runs each.
+
+### Lighthouse, home page, live host
+
+| | Mobile before | Mobile after | Desktop before | Desktop after |
+| --- | --- | --- | --- | --- |
+| Performance score | 100, 100, 100 | 100, 100, 100 | 100, 100, 100 | 100, 100, 100 |
+| LCP | 1.74, 1.57, 1.57 s | 1.57, 1.57, 1.54 s | 0.40, 0.36, 0.36 s | 0.36, 0.36, 0.36 s |
+| CLS | 0, 0, 0 | 0, 0, 0.0007 | 0.0018, 0.0016, 0 | 0.0016, 0.0016, 0.0016 |
+| Total blocking time | 0 ms | 0 ms | 0 ms | 0 ms |
+| First contentful paint | 0.99, 0.97, 0.98 s | 0.98, 0.98, 1.00 s | 0.30, 0.29, 0.29 s | 0.29, 0.29, 0.29 s |
+| Accessibility | 100 | 100 | 100 | 100 |
+| Best practices, console errors | 100, none | 100, none | 100, none | 100, none |
+
+No regression against v3, or against v2 at `15f66f1` (mobile LCP 1.55, 1.54, 1.58 s; desktop 0.44, 0.30, 0.35 s; see the next section).
+
+### Scripted scroll, phone profile
+
+`scripts/trail-perf.mjs` on the v3b build: 390×844 at 2x, CPU slowed 4x, a twelve-second scroll of the whole page, three runs. Long tasks 0, 0, 0 on load and 0, 0, 0 during the scroll. Layout shift 0. 722 frames in 12 s, 95th-percentile frame gap 16.7 to 16.8 ms, longest 16.8 ms. The same as v3 and v2. The same caveat applies: this traces the main thread, and the trail's animations are compositor-eligible `transform` and `opacity` on scroll timelines, so it shows that the trail adds no main-thread work, not how smooth the compositor is. Not run on a physical phone.
+
+### The marker is continuous
+
+`scripts/trail-check.mjs` scrolls the page in 6 px steps and finds every visible marker at each step.
+
+| Browser, window | Steps | Exactly one marker | None | More than one | Biggest move in 6 px of scroll | Marker's height on screen |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Chromium 1440×900 (also run on the live host) | 890 | 890 | 0 | 0 | 74 px | 186 to 709 px |
+| WebKit 1440×900 | 890 | 886 | 0 | 4 | 68 px | 185 to 709 px |
+| Firefox 1440×900 | 890 | 890 | 0 | 0 | 73 px | 186 to 709 px |
+| Chromium 1920×1300 | 829 | 829 | 0 | 0 | 71 px | 578 to 1,021 px |
+| Chromium 1024×800 | 937 | 936 | 0 | 1 | 65 px | up to 631 px |
+| Chromium 390×844 | 1,124 | 277 | 847 | 0 | 21 px | up to 611 px |
+| Chromium 320×568 | 1,294 | 323 | 971 | 0 | 19 px | up to 420 px |
+
+- 74 px in 6 px of scroll is the climb: the dot crosses 1,390 px of page in 128 px of scrolling. There is no larger move anywhere, so no jump.
+- "More than one" is a hand-off frame where the outgoing and incoming dots are a few pixels apart.
+- On phones "none" is by design: there is no line beside the text, so the dot shows for about a quarter of the scroll.
+- At 1024 and on phones the footer is taller than the window, so at the very end the summit and its dot have scrolled off the top.
+
+### Weight
+
+| | v2 | v3 | v3b |
+| --- | --- | --- | --- |
+| Home page HTML, gzipped | 20.3 KB | 20.7 KB | 22.1 KB |
+| Scripts on the home page | 3 | 2 | 2 |
+| Images, fonts, third-party requests added | none | none | none |
+
+### Checks
+
+- `pnpm check`: 0 errors, 0 warnings. `node scripts/tests/status.test.mjs`: 9 cases pass.
+- Live host: six paths answer 200. `X-Robots-Tag: noindex, nofollow` present. The `Content-Security-Policy` header is identical to `vercel.json`, which is unchanged.
+- `pnpm check:redirects https://westsidecares.elf.rolln.ai --alias https://elf-westsidecares.vercel.app`: 1,070 paths, 2,702 requests, 0 failed, 0 platform 308s ([../redirect-check.md](../redirect-check.md)).
+- Sideways scroll: 0 at 1440, 1024, 390 and 320.
+- Review targets, measured: history sentence to footer 176 px at 1440 (limit 180) and 104 px at 390 (limit 120); rail at x 24 and 1416 at 1440, and 248 and 1672 at 1920 (content edge 280); the remark's first baseline and the first sentence's are the same to a tenth of a pixel at 1440 and 1920.
+
+### Tradeoffs
+
+- **The desktop dot rests between 78% and 60% of the screen height, not 72% to 34%.** With the line at 34% the last leg does not reach the mountain before the page ends on a window taller than about 800 px. The climbs carry the on-screen movement instead (256 px each).
+- **After each climb the dot eases back down the screen** for 360 px of scrolling. It is the cost of climbs that large.
+- **Short windows.** At 1280×720 the dot gets to within 21 px of the top of the screen at the end of a climb.
+- **Very tall windows.** If the footer is shorter than about 40% of the window height plus 100 px (roughly a 1,500 px tall window at 1440 wide), the last climb has no room and the dot stops at the mountain's foot.
+- **Phones.** The dot is absent for about three quarters of the scroll, by the review's design. The last climb finishes before the page ends, because the footer is longer than the screen.
+- **Page height.** 6,236 px at 1440 (6,329 in v3) and 7,689 px at 390 (7,734 in v3), preview banner and note included. Still over the Day 2 phone target of 7,500.
+- **Crimson.** The dot uses the giving color for something that is not a giving action.
+
+---
+
+## First v3 build (superseded by v3b)
+
+The section below was written for the first v3 build. Its "How it works" and "Tradeoffs" describe that build: the dot fixed at 60% of the screen, a solid line behind it, and legs on phones.
 
 ## v3, measured Wednesday, Dec 2, 2026 (America/Denver)
 

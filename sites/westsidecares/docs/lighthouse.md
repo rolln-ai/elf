@@ -22,3 +22,11 @@ Run Wednesday, Dec 2, 2026, about 2:45 PM America/Denver, against https://westsi
 | `/` | 100, 100, 100 | 1.74, 1.57, 1.57 s | 100, 100, 100 | 0.40, 0.36, 0.36 s | 100 | 100 | 0 to 0.002 | 0 ms |
 
 The same host twenty minutes earlier, before the redeploy: mobile 100 with LCP 1.55, 1.54, 1.58 s; desktop 100 with LCP 0.44, 0.30, 0.35 s. Details in [climb/perf.md](climb/perf.md).
+
+## After the review fixes to the trail (climb v3b)
+
+Run Wednesday, Dec 2, 2026, about 3:25 PM America/Denver, against https://westsidecares.elf.rolln.ai/ (deployment `dpl_79ooxEKEKuaWaBUcES3ww6jTE7rx`), Lighthouse 13.6.0, three runs each. Only the home page changed.
+
+| Page | Mobile perf | Mobile LCP | Desktop perf | Desktop LCP | Accessibility | Best practices | CLS | TBT |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `/` | 100, 100, 100 | 1.57, 1.57, 1.54 s | 100, 100, 100 | 0.36, 0.36, 0.36 s | 100 | 100 | 0 to 0.002 | 0 ms |

@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import team from '../../assets/photos/team-2023.jpg';
+import { pages, site } from '../../lib/data';
+import { nav } from '../../lib/nav';
+
+const p = pages.about;
+const items = nav[2].items.slice(1);
+---
+
+<Base title={p.title} description={p.description} og="about" crumbs={[['About Us', '/about/']]} bodyClass="page-about">
+  <PageHeader title={p.title}>
+    <div class="mvv t-voice">
+      <p><strong>Our mission</strong> is {site.mission}</p>
+      <p><strong>Our vision</strong> is {site.vision}</p>
+      <p><strong>Our values</strong> inform our mission delivery model: {site.values}</p>
+    </div>
+    <p class="about-doors"><a class="help-link" href="/get-help/">Get Help <span class="arrow" aria-hidden="true">→</span></a><a class="give-link" href="/give-help/">Give Help <span class="arrow" aria-hidden="true">→</span></a></p>
+  </PageHeader>
+  <div class="page-body wrap">
+    <div class="page-main">
+      <div class="prose" set:html={`<p>${p.lede.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')}</p>`} />
+      <section aria-labelledby="about-more">
+        <h2 class="list-intro" id="about-more">{p.listIntro}</h2>
+        <ul class="rows" data-glide>
+          <li class="row"><a class="row__link" data-glide-item href="/get-help/"><h3 class="row__name">Services</h3><span class="arrow" aria-hidden="true">→</span></a></li>
+          {items.map((i) => <li class="row"><a class="row__link" data-glide-item href={i.href}><h3 class="row__name">{i.label}</h3><span class="arrow" aria-hidden="true">→</span></a></li>)}
+        </ul>
+      </section>
+    </div>
+    <figure class="page-aside figure">
+      <Image src={team} alt="Westside CARES staff and volunteers in matching T-shirts in front of the Westside CARES sign" widths={[400, 800]} sizes="(min-width: 1100px) 400px, 92vw" />
+      <figcaption>The Westside CARES team.</figcaption>
+    </figure>
+  </div>
+</Base>
+
+<style>
+  .mvv {
+    margin-top: 20px;
+    max-width: 40ch;
+  }
+  .mvv p {
+    margin-bottom: 0.35em;
+  }
+  .mvv strong {
+    font-weight: 500;
+  }
+  .about-doors {
+    display: flex;
+    gap: 28px;
+    margin-top: 12px;
+    font-weight: 600;
+    font-size: 1.125rem;
+  }
+  .about-doors a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    text-decoration: underline;
+  }
+  .page-main > section {
+    margin-top: 48px;
+  }
+</style>

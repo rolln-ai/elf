@@ -1,0 +1,521 @@
+---
+// Home (docs/art-direction-2.md §6): the statement and the two doors, the
+// wall of portraits, the green room with today's hours and pantries, Get
+// Help, Neighbors, the crimson room for giving, and the member communities.
+// Every sentence is Westside CARES's own (src/content/settings/home.json).
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Doors from '../components/Doors.astro';
+import Wall from '../components/Wall.astro';
+import Strip from '../components/Strip.astro';
+import Today from '../components/Today.astro';
+import map from '../assets/maps/service-area.png';
+import { home, site, hours, pages, denverToday } from '../lib/data';
+import { services } from '../lib/nav';
+import { splitEvents, eventDate } from '../lib/events';
+import { mdInline } from '../lib/md';
+
+const summaries: Record<string, string> = {
+  '/get-help/food/': pages.food.summary,
+  '/get-help/clothing-hygiene-mail/': pages.clothing.summary,
+  '/get-help/health/': pages.health.summary,
+  '/get-help/rent-utilities/': pages.rent.summary,
+  '/get-help/seasonal/': pages.seasonal.summary,
+  '/get-help/referrals/': pages.referrals.summary,
+};
+const communities = [...pages.leadership.communities].sort((a, b) => a.name.localeCompare(b.name));
+const { upcoming } = await splitEvents();
+const next = upcoming[0];
+const campaignOn = home.campaign.enabled && (!home.campaign.until || home.campaign.until >= denverToday());
+const words = home.headline.split(' ');
+---
+
+<Base title="Westside CARES | Colorado Springs" description={site.summary} og="home" bodyClass="page-home">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <h1 class="hero__title t-statement" id="hero-title">
+        {words.map((w, i) => [<span class="hero__word" style={`--i:${i}`}>{w}</span>, i < words.length - 1 ? ' ' : ''])}
+      </h1>
+      <div class="hero__row">
+        <div class="hero__words">
+          <p class="hero__lede lit" set:html={mdInline(home.lede)} />
+          <p class="hero__status">
+            <span class="lamp" data-status-lamp data-state="static" aria-hidden="true"></span>
+            <span class="flip" data-flip data-static={`Open ${hours.hours}`}>
+              <span class="hero__long" data-status="sentence">Open {hours.hours}</span>
+              <span class="hero__short" data-status="chip">Mon–Thu 9:30–12:30</span>
+            </span>
+            <span class="hero__where">{site.address.street}</span>
+          </p>
+        </div>
+        <Doors />
+      </div>
+    </div>
+    <Wall portraits={home.fence} caption={home.portraitCaption} />
+  </section>
+
+  <Today />
+
+  <section class="home-help wrap" id="services" aria-labelledby="help-title">
+    <div class="home-help__main">
+      <h2 class="t-title" id="help-title">Get Help</h2>
+      <p class="home-help__intro t-voice">{home.servicesIntro}:</p>
+      <ul class="rows" data-glide>
+        {
+          services.map((s) => (
+            <li class="row">
+              <a class="row__link" href={s.href} data-glide-item>
+                <h3 class="row__name">{s.label}</h3>
+                <p class="row__text">{summaries[s.href]}</p>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <aside class="home-help__area" aria-labelledby="area-title">
+      <h3 class="area__title" id="area-title">Service Area</h3>
+      <p class="area__intro">{hours.areaIntro}</p>
+      <ul class="bounds">{hours.boundaries.map((b) => <li>{b}</li>)}</ul>
+      <a href="/about/service-area-hours/#area" class="area-map">
+        <Image src={map} alt="Map of the Westside CARES service area: west Colorado Springs and Manitou Springs, west of I-25, between the Air Force Academy and Fort Carson, east of the Teller County line" widths={[360, 720]} sizes="(min-width: 1100px) 360px, 60vw" />
+      </a>
+    </aside>
+  </section>
+
+  <section class="home-neighbors" aria-labelledby="neighbors-title">
+    <div class="wrap home-neighbors__top">
+      <h2 class="t-title home-neighbors__title" id="neighbors-title">{home.neighborsTitle}</h2>
+      <div class="mvv lit">
+        <p><strong>Our mission</strong> is {site.mission}</p>
+        <p><strong>Our vision</strong> is {site.vision}</p>
+        <p><strong>Our values</strong> inform our mission delivery model: {site.values}</p>
+        <p class="mvv__more"><a href="/about/">All About Westside CARES <span class="arrow" aria-hidden="true">→</span></a></p>
+      </div>
+      <blockquote class="quote home-quote">
+        <p>{home.quote}</p>
+        <footer>{home.quoteBy}</footer>
+      </blockquote>
+    </div>
+    <Strip portraits={home.neighbors} caption={home.portraitCaption} />
+  </section>
+
+  <section class="home-give wrap" aria-labelledby="give-title">
+    <div class="give">
+      <div class="give__lead">
+        <h2 class="give__title" id="give-title">{home.giveTitle}</h2>
+        <p class="give__text">{home.giveHelp.text}</p>
+        <p class="give__fact">{home.inKindFact}</p>
+        <a class="btn give__btn" href={site.links.donate} rel="noopener">Make a gift <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <ul class="rows give__rows" data-glide>
+        {
+          home.giveRows.map((r) => (
+            <li class="row">
+              <a class="row__link" href={r.url} data-glide-item>
+                <h3 class="row__name">{r.title}</h3>
+                <p class="row__text">{r.text}</p>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+        {
+          campaignOn && (
+            <li class="row">
+              <a class="row__link" href={home.campaign.url} rel="noopener" data-glide-item>
+                <h3 class="row__name">{home.campaign.title}</h3>
+                {home.campaign.text && <p class="row__text">{home.campaign.text}</p>}
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          )
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="home-community wrap" aria-labelledby="communities-title">
+    <div class="home-community__head">
+      <h2 class="t-title" id="communities-title">{home.communitiesTitle}</h2>
+      <p class="home-community__history lit">{home.history} <a href="/about/history/">History <span class="arrow" aria-hidden="true">→</span></a></p>
+    </div>
+    <ul class="roll">
+      {communities.map((c) => <li>{c.url ? <a href={c.url} rel="noopener">{c.name}</a> : c.name}</li>)}
+    </ul>
+    <div class="home-community__foot">
+      {
+        next && (
+          <section class="home-next" aria-labelledby="next-event">
+            <h3 class="home-next__title" id="next-event">{home.eventsTitle}</h3>
+            <p>
+              <a href="/about/events/">{next.data.title}</a>, {eventDate(next)}
+            </p>
+          </section>
+        )
+      }
+      <p class="home-community__sub"><a class="btn" href={site.links.newsletter} rel="noopener">{home.subscribeLabel} <span class="arrow" aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ---------- the first screen ---------- */
+  :global(.page-home main > :first-child) {
+    margin-top: clamp(16px, 3vw, 44px);
+  }
+  .hero__title {
+    margin: 0;
+    /* One line across the wall on a wide screen; two on a phone. */
+    max-width: 16ch;
+  }
+  @media (min-width: 1000px) {
+    .hero__title {
+      max-width: none;
+      white-space: nowrap;
+    }
+  }
+  /* The statement is lit a word at a time, dim to white. Dim, never hidden. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .hero__word {
+      animation: word-up 0.9s ease backwards;
+      animation-delay: calc(var(--i) * 110ms + 80ms);
+    }
+  }
+  @keyframes word-up {
+    from {
+      color: color-mix(in srgb, var(--text) 26%, var(--wall));
+    }
+  }
+  .hero__row {
+    display: grid;
+    gap: 22px;
+    margin-top: clamp(18px, 2.4vw, 36px);
+    margin-bottom: clamp(26px, 3.6vw, 56px);
+  }
+  .hero__lede {
+    margin: 0;
+    max-width: 30ch;
+    font-size: clamp(1.25rem, 0.9vw + 1.05rem, 1.75rem);
+    line-height: 1.3;
+  }
+  .hero__status {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 4px 12px;
+    margin: 14px 0 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  /* The address always takes its own line, so the status above it can
+     change length without moving the wall. */
+  .hero__where {
+    grid-column: 2;
+    color: var(--text-2);
+    font-weight: 400;
+  }
+  /* Phones get the short form ("Open until 12:30 pm"), which is one line in
+     every state. Wider screens get the whole sentence. */
+  .hero__long {
+    display: none;
+  }
+  .hero__status :global(.flip)::after {
+    display: none;
+  }
+  @media (min-width: 600px) {
+    .hero__long {
+      display: inline;
+    }
+    .hero__short {
+      display: none;
+    }
+    .hero__status :global(.flip)::after {
+      display: block;
+    }
+  }
+  @media (min-width: 1000px) {
+    .hero__row {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      align-items: end;
+    }
+    .hero__words {
+      grid-column: 1 / span 6;
+    }
+    .hero__row :global(.doors) {
+      grid-column: 7 / span 6;
+    }
+  }
+
+  /* ---------- sections ---------- */
+  :global(.today) {
+    margin-top: clamp(40px, 6vw, 96px);
+  }
+  .home-help,
+  .home-neighbors,
+  .home-give,
+  .home-community {
+    margin-top: var(--section);
+  }
+  .home-help {
+    display: grid;
+    gap: 48px var(--gutter);
+  }
+  .home-help__intro {
+    margin: 14px 0 28px;
+    max-width: 36ch;
+    color: var(--text-2);
+  }
+  .area__title {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: var(--t-label);
+    color: var(--text-2);
+    margin-bottom: 8px;
+  }
+  .area__intro {
+    font-family: var(--serif);
+    font-size: 1.375rem;
+    line-height: 1.3;
+  }
+  .bounds {
+    list-style: none;
+    padding: 0;
+    margin: 14px 0 22px;
+    border-top: 1px solid var(--line);
+  }
+  .bounds li {
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+  }
+  .area-map {
+    display: block;
+    max-width: 360px;
+    border-radius: var(--r-photo);
+    overflow: hidden;
+  }
+  .area-map :global(img) {
+    width: 100%;
+    transition: transform 0.6s var(--ease);
+  }
+  .area-map:hover :global(img) {
+    transform: scale(1.03);
+  }
+  /* Phones: the map lives on Service Area and Hours; the four boundaries stay. */
+  @media (max-width: 699px) {
+    .area-map {
+      display: none;
+    }
+  }
+  @media (min-width: 1100px) {
+    .home-help {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .home-help__main {
+      grid-column: 1 / span 7;
+    }
+    .home-help__area {
+      grid-column: 9 / span 4;
+      padding-top: 10px;
+    }
+  }
+
+  .home-neighbors__top {
+    display: grid;
+    gap: 28px var(--gutter);
+    margin-bottom: clamp(36px, 5vw, 64px);
+  }
+  .mvv {
+    max-width: 34ch;
+    font-size: clamp(1.25rem, 0.6vw + 1.1rem, 1.625rem);
+    line-height: 1.35;
+  }
+  .mvv p {
+    margin-bottom: 0.55em;
+  }
+  .mvv__more {
+    margin-top: 1.1em;
+    font-size: var(--t-body);
+  }
+  .mvv__more a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  .home-quote {
+    align-self: end;
+    padding-left: 22px;
+    border-left: 1px solid var(--line-2);
+    font-size: clamp(1.375rem, 1vw + 1.1rem, 2rem);
+    line-height: 1.28;
+    max-width: 24ch;
+  }
+  @media (min-width: 1100px) {
+    .home-neighbors__top {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .home-neighbors__title {
+      grid-column: 1 / -1;
+    }
+    .mvv {
+      grid-column: 1 / span 6;
+    }
+    .home-quote {
+      grid-column: 8 / span 5;
+    }
+  }
+
+  /* ---------- the crimson room ---------- */
+  .give {
+    --text: #fff;
+    --text-2: rgba(255, 255, 255, 0.84);
+    --line: rgba(255, 255, 255, 0.26);
+    --hover: rgba(255, 255, 255, 0.12);
+    --focus: #fff;
+    display: grid;
+    gap: 36px var(--gutter);
+    padding: clamp(26px, 4.6vw, 72px);
+    border-radius: clamp(22px, 2.6vw, 36px);
+    color: #fff;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+      radial-gradient(110% 120% at 0% 0%, #a30a33 0%, rgba(163, 10, 51, 0) 52%),
+      linear-gradient(160deg, #8f0024 0%, #7a0020 60%, #5e0018 100%);
+    background-blend-mode: soft-light, normal, normal;
+  }
+  .give__title {
+    font-size: clamp(2.75rem, 5.2vw + 1rem, 6rem);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+  }
+  .give__text {
+    margin: 20px 0 0;
+    max-width: 26ch;
+    font-family: var(--serif);
+    font-size: clamp(1.375rem, 0.6vw + 1.25rem, 1.75rem);
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  .give__fact {
+    margin: 18px 0 0;
+    max-width: 44ch;
+    color: var(--text-2);
+  }
+  .give__btn {
+    margin-top: 28px;
+    background: #fff;
+    border-color: #fff;
+    color: var(--crimson);
+  }
+  .give__btn:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .give__rows {
+    align-self: end;
+  }
+  @media (min-width: 1100px) {
+    .give {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .give__lead {
+      grid-column: 1 / span 5;
+    }
+    .give__rows {
+      grid-column: 7 / span 6;
+    }
+  }
+
+  /* ---------- the roll ---------- */
+  .home-community__head {
+    display: grid;
+    gap: 20px var(--gutter);
+    align-items: end;
+  }
+  .home-community__history {
+    margin: 0;
+    max-width: 42ch;
+    font-size: clamp(1.125rem, 0.4vw + 1.02rem, 1.3125rem);
+    line-height: 1.45;
+  }
+  .home-community__history a {
+    white-space: nowrap;
+  }
+  @media (min-width: 1100px) {
+    .home-community__head {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .home-community__head h2 {
+      grid-column: 1 / span 6;
+    }
+    .home-community__history {
+      grid-column: 8 / span 5;
+    }
+  }
+  .roll {
+    list-style: none;
+    padding: 0;
+    margin: clamp(28px, 4vw, 48px) 0 0;
+    columns: 2;
+    column-gap: var(--gutter);
+    border-top: 1px solid var(--line);
+  }
+  .roll li {
+    break-inside: avoid;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .roll a {
+    display: block;
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .roll a:hover {
+    color: var(--help-text);
+  }
+  @media (max-width: 699px) {
+    .roll {
+      column-gap: 16px;
+      font-size: 0.9375rem;
+      line-height: 1.35;
+    }
+    .roll li {
+      padding: 8px 0;
+    }
+  }
+  @media (min-width: 1100px) {
+    .roll {
+      columns: 3;
+    }
+  }
+  .home-community__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px var(--gutter);
+    margin-top: 44px;
+  }
+  .home-next__title {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: var(--t-label);
+    color: var(--text-2);
+    margin-bottom: 4px;
+  }
+  .home-next p {
+    font-family: var(--serif);
+    font-size: 1.375rem;
+    line-height: 1.3;
+  }
+  .home-community__sub {
+    margin: 0;
+  }
+</style>

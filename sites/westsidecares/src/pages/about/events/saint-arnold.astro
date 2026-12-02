@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import logo from '../../../assets/events/fosa-2026-logo.jpg';
+import { pages } from '../../../lib/data';
+import { md } from '../../../lib/md';
+import { maybeImg } from '../../../lib/images';
+
+const p = pages.saintArnold;
+const title = maybeImg('events', p.titleSponsor.logo);
+---
+
+<Base title={p.title} description={p.description} og="events" crumbs={[['Events', '/about/events/'], [p.title, '/about/events/saint-arnold/']]} bodyClass="page-fosa">
+  <PageHeader title={p.title} lede={p.lede} parent={['Events', '/about/events/']} />
+  <div class="page-body wrap">
+    <div class="page-main">
+      <div class="prose" set:html={md(p.body)} />
+      <section class="section" aria-labelledby="sponsors-title">
+        <h2 class="section__title" id="sponsors-title">Sponsors</h2>
+        <p>{p.sponsorsIntro}</p>
+        <h3 class="tier">Title Sponsor</h3>
+        <p>
+          <a href={p.titleSponsor.url} rel="noopener" class="title-sponsor">
+            {title && <Image src={title} alt="" widths={[200, 400]} sizes="200px" />}
+            <span>{p.titleSponsor.name}</span>
+          </a>
+        </p>
+        {
+          p.sponsorTiers.map((t) => (
+            <section aria-label={t.tier}>
+              <h3 class="tier">{t.tier}</h3>
+              <ul class="sponsors">{t.sponsors.map((s) => <li>{s.url ? <a href={s.url} rel="noopener">{s.label}</a> : s.label}</li>)}</ul>
+            </section>
+          ))
+        }
+      </section>
+    </div>
+    <figure class="page-aside figure">
+      <Image src={logo} alt="Feast of Saint Arnold XIV 2026 logo" widths={[320, 640]} sizes="(min-width: 1100px) 320px, 70vw" />
+    </figure>
+  </div>
+</Base>
+
+<style>
+  .tier {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: var(--t-label);
+    margin: 24px 0 8px;
+  }
+  .sponsors {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    columns: 2;
+    column-gap: var(--gutter);
+  }
+  .sponsors li {
+    break-inside: avoid;
+    padding: 5px 0;
+  }
+  .title-sponsor {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    font-weight: 600;
+  }
+  .title-sponsor :global(img) {
+    width: 160px;
+    border-radius: 8px;
+  }
+</style>

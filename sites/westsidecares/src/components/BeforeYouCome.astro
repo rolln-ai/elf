@@ -1,0 +1,79 @@
+---
+// "Before you come" (docs/art-direction-2.md §8, service pages): the live
+// status, the address, the service area and the flyer, on the placard: the
+// one bright card on the page, the way a wall label is the one white thing
+// beside a print. Replaces the four-part
+// accordion the old site repeated on every page; edited once in the CMS.
+import { site, hours, upcomingClosures, longDate, phoneHref } from '../lib/data';
+
+interface Props {
+  /** Show the next closures too (hubs). */
+  closures?: boolean;
+}
+const next = upcomingClosures().slice(0, 3);
+---
+
+<section class="before placard" aria-labelledby="before-title">
+  <h2 class="before__title" id="before-title">Before you come</h2>
+  <p class="before__status"><span class="flip" data-flip data-static={`Open ${hours.hours}`}><span data-status="sentence">Open {hours.hours}</span></span></p>
+  <p><strong>{hours.preference}</strong></p>
+  <p>
+    <a href={site.mapUrl} rel="noopener">{site.address.street}, {site.address.city}, {site.address.region} {site.address.postalCode}</a><br />
+    <a href={phoneHref(site.phone)}>{site.phone}</a>
+  </p>
+  <details class="before__more" data-open-wide>
+    <summary>Service area and closures</summary>
+    <h3 class="before__sub">Service Area</h3>
+    <p>{hours.areaIntro}</p>
+    <ul class="before__bounds">{hours.boundaries.map((b) => <li>{b}</li>)}</ul>
+    {
+      Astro.props.closures && next.length > 0 && (
+        <>
+          <h3 class="before__sub">Closures</h3>
+          <ul class="before__bounds">
+            {next.map((c) => (
+              <li data-date={c.date}>
+                {longDate(c.date)}: {c.label}
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+    <p class="before__links">
+      <a href="/about/service-area-hours/">Service area map and closures</a><br />
+      <a href={site.links.rackCard}>Westside CARES’ Service Flyer<span class="sr-only"> (PDF)</span></a>
+    </p>
+  </details>
+</section>
+
+<style>
+  /* Phones get three lines (status, address, phone); the area and closures
+     open on demand. Wide screens open it on load (src/scripts/site.ts). */
+  .before__more summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .before__sub {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: var(--t-label);
+    margin: 18px 0 6px;
+  }
+  .before__bounds {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 8px;
+  }
+  .before__bounds li {
+    padding: 4px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .before__links {
+    margin-top: 16px;
+    font-weight: 600;
+  }
+</style>

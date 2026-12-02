@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { pages, site } from '../../lib/data';
+
+const p = pages.donate;
+---
+
+<Base title={p.title} description={p.description} og="donate" crumbs={[['Donate', '/donate/']]} bodyClass="page-donate">
+  <PageHeader title={p.title} lede={p.lede}>
+    <p class="buttons">
+      <a class="btn btn--give" href={site.links.donate} rel="noopener">Make a gift <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn" href={site.links.coloradoGives} rel="noopener">Give through Colorado Gives</a>
+    </p>
+  </PageHeader>
+  <section class="wrap" aria-labelledby="donate-ways">
+    <h2 class="sr-only" id="donate-ways">Ways to give</h2>
+    <ul class="rows" data-glide>
+      {p.paths.map((x) => <li class="row"><a class="row__link" data-glide-item href={x.url}><h3 class="row__name">{x.title}</h3><span class="arrow" aria-hidden="true">→</span></a></li>)}
+    </ul>
+  </section>
+</Base>

@@ -1,0 +1,80 @@
+---
+// The Lights switch. The wall is dark by default, like the room their
+// Neighbors portraits were shown in; this turns it white for reading outdoors
+// or for anyone who finds light type on dark hard. The choice is kept in
+// localStorage ("wsc-lights") and applied before first paint by the one-line
+// script in Base.astro. Needs the script, so it is hidden without it.
+interface Props {
+  /** Show the word "Lights" beside the switch (the Menu sheet and the footer). */
+  label?: boolean;
+  class?: string;
+}
+const { label = false, class: cls } = Astro.props;
+---
+
+<button class:list={['lights', cls]} type="button" role="switch" aria-checked="false" data-lights-toggle title="Lights: switch between the dark and the light page">
+  <span class:list={[{ 'sr-only': !label }, 'lights__label']}>Lights</span>
+  <span class="lights__track" aria-hidden="true"><span class="lights__knob"></span></span>
+</button>
+
+<style>
+  .lights {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: 600 var(--t-label) / 1 var(--sans);
+    cursor: pointer;
+  }
+  :global(html.js) .lights {
+    display: inline-flex;
+  }
+  .lights__track {
+    position: relative;
+    width: 46px;
+    height: 26px;
+    border-radius: 99px;
+    border: 1px solid var(--line-2);
+    background: var(--hover);
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease;
+  }
+  .lights:hover .lights__track {
+    border-color: var(--text);
+  }
+  /* The knob is a small lamp: a ring when the lights are down, lit when up. */
+  .lights__knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--text);
+    background: transparent;
+    transition:
+      transform 0.4s var(--ease),
+      background-color 0.3s ease,
+      width 0.2s var(--ease);
+  }
+  .lights:active .lights__knob {
+    width: 23px;
+  }
+  .lights[aria-checked='true'] .lights__track {
+    background: var(--meadow);
+    border-color: transparent;
+  }
+  .lights[aria-checked='true'] .lights__knob {
+    transform: translateX(20px);
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+  .lights[aria-checked='true']:active .lights__knob {
+    transform: translateX(15px);
+  }
+</style>

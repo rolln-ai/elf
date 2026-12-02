@@ -1,0 +1,147 @@
+---
+// Food: the pantry schedule as a timetable grouped by weekday, each group
+// with its own heading. The browser marks today's group with a "Today" label
+// (src/scripts/site.ts). SNAP and the weekly hot meal follow.
+import { Image } from 'astro:assets';
+import ServicePage from '../../layouts/ServicePage.astro';
+import Sections from '../../components/Sections.astro';
+import { pages } from '../../lib/data';
+import { maybeImg } from '../../lib/images';
+
+const p = pages.food;
+const groups: { day: string; rows: typeof p.pantries }[] = [];
+for (const x of p.pantries) {
+  const g = groups.find((g) => g.day === x.day);
+  g ? g.rows.push(x) : groups.push({ day: x.day, rows: [x] });
+}
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+---
+
+<ServicePage title={p.title} description={p.description} lede={p.lede} og="food">
+  <section class="pantries" id="pantries" aria-labelledby="pantries-title">
+    <h2 class="section__title" id="pantries-title">{p.pantriesTitle}</h2>
+    <div class="timetable" data-timetable>
+      {
+        groups.map((g) => (
+          <section class="tt-day" data-group-day={g.day} aria-labelledby={`tt-${slug(g.day)}`}>
+            <h3 class="tt-day__name" id={`tt-${slug(g.day)}`}>
+              {g.day} <span class="tt-day__today" data-today-label hidden>Today</span>
+            </h3>
+            <ul class="tt-day__rows">
+              {g.rows.map((x) => {
+                const img = maybeImg('pantries', x.image);
+                return (
+                  <li class="tt-row">
+                    {img && <Image class="tt-row__img" src={img} alt="" widths={[72, 144]} sizes="72px" />}
+                    <div class="tt-row__main">
+                      <p class="tt-row__name">{x.name}</p>
+                      {x.note && <p class="tt-row__note">{x.note}</p>}
+                    </div>
+                    <p class="tt-row__time">{x.times.map((t, i) => (i ? [<br />, t] : t))}</p>
+                    {x.directions && (
+                      <a class="tt-row__dir" href={x.directions} rel="noopener">
+                        Directions<span class="sr-only"> to {x.name}</span>
+                      </a>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </section>
+  <Sections sections={p.sections} />
+</ServicePage>
+
+<style>
+  .timetable {
+    border-top: 1px solid var(--line);
+  }
+  .tt-day {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  /* Today's pantries: a raised row with a green edge. The placard beside
+     the page stays the one bright card. */
+  .tt-day.is-today {
+    background: var(--wall-2);
+    margin-inline: -16px;
+    padding-inline: 16px;
+    border-radius: 14px;
+    border-bottom-color: transparent;
+    box-shadow:
+      inset 3px 0 0 var(--emerald),
+      inset 0 0 0 1px var(--line);
+  }
+  .tt-day__name {
+    font-size: var(--t-heading);
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  /* A label in green text, not a pill. */
+  .tt-day__today {
+    display: inline-block;
+    margin-left: 10px;
+    color: var(--help-text);
+    font: 600 var(--t-label) / 1.3 var(--sans);
+    vertical-align: 0.15em;
+  }
+  .tt-day__today[hidden] {
+    display: none;
+  }
+  .tt-day__rows {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 14px;
+  }
+  .tt-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .tt-row__img {
+    display: none;
+  }
+  .tt-row__name {
+    margin: 0;
+    font-weight: 600;
+  }
+  .tt-row__note,
+  .tt-row__time {
+    margin: 0;
+  }
+  .tt-row__note {
+    color: var(--text-2);
+  }
+  .tt-row__time {
+    font-variant-numeric: tabular-nums;
+  }
+  .tt-row__dir {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    justify-self: start;
+  }
+  @media (min-width: 900px) {
+    .tt-row {
+      grid-template-columns: 72px minmax(0, 1.3fr) minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+    }
+    .tt-row__img {
+      display: block;
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .tt-row:not(:has(.tt-row__img)) .tt-row__main {
+      grid-column: 2;
+    }
+  }
+</style>

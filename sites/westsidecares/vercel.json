@@ -1,0 +1,7858 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^.+\\.vercel\\.app$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:[a-vx-z0-9-][a-z0-9-]*|w(?:[a-vx-z0-9-][a-z0-9-]*)?|ww(?:[a-vx-z0-9-][a-z0-9-]*)?|www[a-z0-9-]+)\\.elf\\.rolln\\.ai$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        }
+      ]
+    },
+    {
+      "source": "/((?!admin(?:/|$)|api/).*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-4fdqjyDTQx3rpvMKVyyR6gSxqGNUwQoka1X4BBmxykc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/admin/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com https://*.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://api.github.com https://github.com; frame-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/10",
+      "destination": "/10/",
+      "statusCode": 301
+    },
+    {
+      "source": "/11",
+      "destination": "/11/",
+      "statusCode": 301
+    },
+    {
+      "source": "/12",
+      "destination": "/12/",
+      "statusCode": 301
+    },
+    {
+      "source": "/13",
+      "destination": "/13/",
+      "statusCode": 301
+    },
+    {
+      "source": "/14",
+      "destination": "/14/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15b",
+      "destination": "/15b/",
+      "statusCode": 301
+    },
+    {
+      "source": "/17",
+      "destination": "/17/",
+      "statusCode": 301
+    },
+    {
+      "source": "/18a",
+      "destination": "/18a/",
+      "statusCode": 301
+    },
+    {
+      "source": "/19",
+      "destination": "/19/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2",
+      "destination": "/2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/20",
+      "destination": "/20/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2013{/}?",
+      "destination": "/news/#y2013",
+      "statusCode": 301
+    },
+    {
+      "source": "/2013/11{/}?",
+      "destination": "/news/#y2013",
+      "statusCode": 301
+    },
+    {
+      "source": "/2013/11/22{/}?",
+      "destination": "/news/#y2013",
+      "statusCode": 301
+    },
+    {
+      "source": "/2014{/}?",
+      "destination": "/news/#y2014",
+      "statusCode": 301
+    },
+    {
+      "source": "/2014/02{/}?",
+      "destination": "/news/#y2014",
+      "statusCode": 301
+    },
+    {
+      "source": "/2014/02/05{/}?",
+      "destination": "/news/#y2014",
+      "statusCode": 301
+    },
+    {
+      "source": "/2014/02/06{/}?",
+      "destination": "/news/#y2014",
+      "statusCode": 301
+    },
+    {
+      "source": "/2014/10{/}?",
+      "destination": "/news/#y2014",
+      "statusCode": 301
+    },
+    {
+      "source": "/2014/10/06{/}?",
+      "destination": "/news/#y2014",
+      "statusCode": 301
+    },
+    {
+      "source": "/2015{/}?",
+      "destination": "/news/#y2015",
+      "statusCode": 301
+    },
+    {
+      "source": "/2015/09{/}?",
+      "destination": "/news/#y2015",
+      "statusCode": 301
+    },
+    {
+      "source": "/2015/09/16{/}?",
+      "destination": "/news/#y2015",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017{/}?",
+      "destination": "/news/#y2017",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017/07{/}?",
+      "destination": "/news/#y2017",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017/07/11{/}?",
+      "destination": "/news/#y2017",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017/07/28{/}?",
+      "destination": "/news/#y2017",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017/11{/}?",
+      "destination": "/news/#y2017",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017/11/09{/}?",
+      "destination": "/news/#y2017",
+      "statusCode": 301
+    },
+    {
+      "source": "/2018{/}?",
+      "destination": "/news/#y2018",
+      "statusCode": 301
+    },
+    {
+      "source": "/2018/03{/}?",
+      "destination": "/news/#y2018",
+      "statusCode": 301
+    },
+    {
+      "source": "/2018/03/16{/}?",
+      "destination": "/news/#y2018",
+      "statusCode": 301
+    },
+    {
+      "source": "/2018/05{/}?",
+      "destination": "/news/#y2018",
+      "statusCode": 301
+    },
+    {
+      "source": "/2018/05/11{/}?",
+      "destination": "/news/#y2018",
+      "statusCode": 301
+    },
+    {
+      "source": "/2018/08{/}?",
+      "destination": "/news/#y2018",
+      "statusCode": 301
+    },
+    {
+      "source": "/2018/08/29{/}?",
+      "destination": "/news/#y2018",
+      "statusCode": 301
+    },
+    {
+      "source": "/2018/10{/}?",
+      "destination": "/news/#y2018",
+      "statusCode": 301
+    },
+    {
+      "source": "/2018/10/19{/}?",
+      "destination": "/news/#y2018",
+      "statusCode": 301
+    },
+    {
+      "source": "/2019-wsc-990-public-inspection-copy-final{/}?",
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2019{/}?",
+      "destination": "/news/#y2019",
+      "statusCode": 301
+    },
+    {
+      "source": "/2019/01{/}?",
+      "destination": "/news/#y2019",
+      "statusCode": 301
+    },
+    {
+      "source": "/2019/01/22{/}?",
+      "destination": "/news/#y2019",
+      "statusCode": 301
+    },
+    {
+      "source": "/2019/01/24{/}?",
+      "destination": "/news/#y2019",
+      "statusCode": 301
+    },
+    {
+      "source": "/2019/01/28{/}?",
+      "destination": "/news/#y2019",
+      "statusCode": 301
+    },
+    {
+      "source": "/2019/03{/}?",
+      "destination": "/news/#y2019",
+      "statusCode": 301
+    },
+    {
+      "source": "/2019/03/26{/}?",
+      "destination": "/news/#y2019",
+      "statusCode": 301
+    },
+    {
+      "source": "/2019/04{/}?",
+      "destination": "/news/#y2019",
+      "statusCode": 301
+    },
+    {
+      "source": "/2019/04/01{/}?",
+      "destination": "/news/#y2019",
+      "statusCode": 301
+    },
+    {
+      "source": "/2019/05{/}?",
+      "destination": "/news/#y2019",
+      "statusCode": 301
+    },
+    {
+      "source": "/2019/05/02{/}?",
+      "destination": "/news/#y2019",
+      "statusCode": 301
+    },
+    {
+      "source": "/2019/05/09{/}?",
+      "destination": "/news/#y2019",
+      "statusCode": 301
+    },
+    {
+      "source": "/2019/07{/}?",
+      "destination": "/news/#y2019",
+      "statusCode": 301
+    },
+    {
+      "source": "/2019/07/12{/}?",
+      "destination": "/news/#y2019",
+      "statusCode": 301
+    },
+    {
+      "source": "/2019/08{/}?",
+      "destination": "/news/#y2019",
+      "statusCode": 301
+    },
+    {
+      "source": "/2019/08/12{/}?",
+      "destination": "/news/#y2019",
+      "statusCode": 301
+    },
+    {
+      "source": "/2019/09{/}?",
+      "destination": "/news/#y2019",
+      "statusCode": 301
+    },
+    {
+      "source": "/2019/09/09{/}?",
+      "destination": "/news/#y2019",
+      "statusCode": 301
+    },
+    {
+      "source": "/2019/09/16{/}?",
+      "destination": "/news/#y2019",
+      "statusCode": 301
+    },
+    {
+      "source": "/2019/11{/}?",
+      "destination": "/news/#y2019",
+      "statusCode": 301
+    },
+    {
+      "source": "/2019/11/14{/}?",
+      "destination": "/news/#y2019",
+      "statusCode": 301
+    },
+    {
+      "source": "/2019/page/2{/}?",
+      "destination": "/news/#y2019",
+      "statusCode": 301
+    },
+    {
+      "source": "/2020-fosa-community-report-final{/}?",
+      "destination": "/about/events/saint-arnold/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2020{/}?",
+      "destination": "/news/#y2020",
+      "statusCode": 301
+    },
+    {
+      "source": "/2020/01{/}?",
+      "destination": "/news/#y2020",
+      "statusCode": 301
+    },
+    {
+      "source": "/2020/01/09{/}?",
+      "destination": "/news/#y2020",
+      "statusCode": 301
+    },
+    {
+      "source": "/2020/01/30{/}?",
+      "destination": "/news/#y2020",
+      "statusCode": 301
+    },
+    {
+      "source": "/2020/02{/}?",
+      "destination": "/news/#y2020",
+      "statusCode": 301
+    },
+    {
+      "source": "/2020/02/11{/}?",
+      "destination": "/news/#y2020",
+      "statusCode": 301
+    },
+    {
+      "source": "/2020/02/24{/}?",
+      "destination": "/news/#y2020",
+      "statusCode": 301
+    },
+    {
+      "source": "/2020/09{/}?",
+      "destination": "/news/#y2020",
+      "statusCode": 301
+    },
+    {
+      "source": "/2020/09/08{/}?",
+      "destination": "/news/#y2020",
+      "statusCode": 301
+    },
+    {
+      "source": "/2020_westside-cares-inc-pic{/}?",
+      "destination": "/wp-content/uploads/2021/06/2020_WestSide-Cares-Inc-PIC.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/2021{/}?",
+      "destination": "/news/#y2021",
+      "statusCode": 301
+    },
+    {
+      "source": "/2021/03{/}?",
+      "destination": "/news/#y2021",
+      "statusCode": 301
+    },
+    {
+      "source": "/2021/03/02{/}?",
+      "destination": "/news/#y2021",
+      "statusCode": 301
+    },
+    {
+      "source": "/2023-annualreportwithtimelineinsert3-18-24{/}?",
+      "destination": "/wp-content/uploads/2024/03/2023-AnnualReportWithTimelineInsert3.18.24.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/2025-cc-sponsorship-form{/}?",
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2025-fosa-sponsor-invitation-new-sponsors{/}?",
+      "destination": "/about/events/saint-arnold/",
+      "statusCode": 301
+    },
+    {
+      "source": "/21c",
+      "destination": "/21c/",
+      "statusCode": 301
+    },
+    {
+      "source": "/22a",
+      "destination": "/22a/",
+      "statusCode": 301
+    },
+    {
+      "source": "/23",
+      "destination": "/23/",
+      "statusCode": 301
+    },
+    {
+      "source": "/24",
+      "destination": "/24/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3",
+      "destination": "/3/",
+      "statusCode": 301
+    },
+    {
+      "source": "/4",
+      "destination": "/4/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5",
+      "destination": "/5/",
+      "statusCode": 301
+    },
+    {
+      "source": "/6",
+      "destination": "/6/",
+      "statusCode": 301
+    },
+    {
+      "source": "/8",
+      "destination": "/8/",
+      "statusCode": 301
+    },
+    {
+      "source": "/9b",
+      "destination": "/9b/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ABOUT{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/About{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/DONATE{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Donate{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/GET-HELP{/}?",
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/GIVE-HELP{/}?",
+      "destination": "/give-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Get-Help{/}?",
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Give-Help{/}?",
+      "destination": "/give-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/VOLUNTEER{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Volunteer{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/annual-reports-990s",
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/annual-reports-990s/attachment/12729-pdc{/}?",
+      "destination": "/wp-content/uploads/2024/10/12729-PDC.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/annual-reports-990s/attachment/1547731_westside-cares-inc_2025-public-disclosure-copy{/}?",
+      "destination": "/wp-content/uploads/2026/11/1547731_WESTSIDE-CARES-INC_2025-PUBLIC-DISCLOSURE-COPY.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/annual-reports-990s/attachment/2022-pic-copy{/}?",
+      "destination": "/wp-content/uploads/2023/10/2022-PIC-COPY.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/annual-reports-990s/attachment/pic-copy{/}?",
+      "destination": "/wp-content/uploads/2022/11/PIC-COPY.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/annual-reports-990s/attachment/website-header-annualreports{/}?",
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/annual-reports-990s/attachment/westside-cares-2024-form-990-_pd_{/}?",
+      "destination": "/wp-content/uploads/2025/06/Westside-CARES-2024-Form-990-_PD_.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/annual-reports-990s/attachment/westside-cares-inc-2023-reviewed-financial-statements{/}?",
+      "destination": "/wp-content/uploads/2024/09/Westside-Cares-Inc.-2023-Reviewed-Financial-Statements.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/annual-reports-990s/attachment/westside21-final{/}?",
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/annual-reports-990s/attachment/westsidecares21-final-financial-review{/}?",
+      "destination": "/wp-content/uploads/2022/11/WestsideCares21-FINAL-Financial-Review.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/annual-reports-990s/attachment/wsc-2021annualreport-2pagesrs{/}?",
+      "destination": "/wp-content/uploads/2022/04/WSC-2021AnnualReport-2PagesRS.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/annual-reports-990s/feed{/}?",
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/attachment/website-aboutus-annualreports990{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/attachment/website-aboutus-events-2{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/attachment/website-aboutus-history{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/attachment/website-aboutus-membersandleaders{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/attachment/website-aboutus-newsvideos{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/attachment/website-aboutus-services{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/events",
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/events/attachment/cleanup-4-24-20-9{/}?",
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/events/attachment/cleanup-427{/}?",
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/events/attachment/cleanup-61-1-2{/}?",
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/events/attachment/cleanup-61-1{/}?",
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/events/attachment/cleanup-61-2{/}?",
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/events/attachment/cleanup-61{/}?",
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/events/attachment/feastofstarnold2022{/}?",
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/events/attachment/fosa-2023-logo{/}?",
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/events/attachment/fosa_2026_logo_color{/}?",
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/events/attachment/fountaincreekcleanup{/}?",
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/events/attachment/ibio8xxb{/}?",
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/events/attachment/logo-2024{/}?",
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/events/attachment/neighbor-photo-shoot-2{/}?",
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/events/attachment/neighbors-auricgalleryshow-jan-2-15-2025-2{/}?",
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/events/attachment/neighbors-auricgalleryshow-jan-2-15-2025{/}?",
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/events/attachment/website-header-events{/}?",
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/events/feed{/}?",
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/events/saint-arnold",
+      "destination": "/about/events/saint-arnold/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/events/saint-arnold/attachment/2023-fosa-recap-flyer-v1{/}?",
+      "destination": "/about/events/saint-arnold/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/events/saint-arnold/attachment/eventlogos10{/}?",
+      "destination": "/about/events/saint-arnold/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/events/saint-arnold/feed{/}?",
+      "destination": "/about/events/saint-arnold/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/feed{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/history",
+      "destination": "/about/history/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/history/attachment/website-header-wschistory{/}?",
+      "destination": "/about/history/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/history/feed{/}?",
+      "destination": "/about/history/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/1964149246632043841{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/3482234758715316374{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/5c20bdaa-45a6-4281-9d1b-685a226b6a94{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/_dsf4598{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/adrian{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/asouls{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/bccc-2{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/bccc{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/bhm{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/callum{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/carol{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/churchoflatterdaysaints{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/deb{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/generic{/}?",
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/highplainsuniversalist{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/ian{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/james{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/kristy-cathyorobbinsaward{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/kristy{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/kristyquote4{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/kristyquoteset{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/maryann{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/mike-2{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/p1000909_edited{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/paprika-671840_640{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/sallie{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/shelby{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/st-mikes{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/standrewsepiscopal{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/tbt{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/tss{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/website-header-membershipleaders{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/attachment/youtubethumbnail-csli-kristy2025{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/membership-leadership/feed{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/news-videos",
+      "destination": "/about/news-videos/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/news-videos/attachment/_wsc-newsletter-july-august-september{/}?",
+      "destination": "/wp-content/uploads/2024/09/WSC-Newsletter-July-August-September.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/news-videos/attachment/newsletter-final-octnovdec22-11-18-22dw{/}?",
+      "destination": "/about/news-videos/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/news-videos/attachment/newsletter-template-aprmayjun22-6-16-22final{/}?",
+      "destination": "/about/news-videos/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/news-videos/attachment/website-headernews-videos{/}?",
+      "destination": "/about/news-videos/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/news-videos/attachment/wsc-2025annualreport-flattened2-5-26{/}?",
+      "destination": "/wp-content/uploads/2026/03/WSC-2025AnnualReport-Flattened2.5.26.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/news-videos/attachment/wsc-newsletter-april-may-june-2025-1{/}?",
+      "destination": "/wp-content/uploads/2025/05/WSC-Newsletter-April-May-June-2025-1.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/news-videos/attachment/wsc-newsletter-april-may-june-2026{/}?",
+      "destination": "/wp-content/uploads/2026/05/WSC-Newsletter-April-May-June-2026.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/news-videos/attachment/wsc-newsletter-jan-feb-mar-2026-5{/}?",
+      "destination": "/wp-content/uploads/2026/03/WSC-Newsletter-Jan-Feb-Mar-2026-5.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/news-videos/attachment/wsc-newsletter-july-august-september-2026-2{/}?",
+      "destination": "/wp-content/uploads/2026/08/WSC-Newsletter-July-August-September-2026-2.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/news-videos/attachment/wsc-newsletter-october-nov-dec-2024-1{/}?",
+      "destination": "/wp-content/uploads/2024/11/WSC-Newsletter-October-Nov-Dec-2024-1.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/news-videos/attachment/wsc-newsletter-october-november-december-2026-3{/}?",
+      "destination": "/wp-content/uploads/2026/10/WSC-Newsletter-October-November-December-2026-3.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/news-videos/feed{/}?",
+      "destination": "/about/news-videos/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/service-area-hours",
+      "destination": "/about/service-area-hours/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/service-area-hours/attachment/servicearea-googlemap{/}?",
+      "destination": "/about/service-area-hours/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/service-area-hours/feed{/}?",
+      "destination": "/about/service-area-hours/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/service-area{/}?",
+      "destination": "/about/service-area-hours/",
+      "statusCode": 301
+    },
+    {
+      "source": "/author/dmitguard{/}?",
+      "destination": "/about/membership-leadership/#staff",
+      "statusCode": 301
+    },
+    {
+      "source": "/author/kmilligan{/}?",
+      "destination": "/about/membership-leadership/#staff",
+      "statusCode": 301
+    },
+    {
+      "source": "/author/kmilligan/page/2{/}?",
+      "destination": "/about/membership-leadership/#staff",
+      "statusCode": 301
+    },
+    {
+      "source": "/author/kmilligan/page/3{/}?",
+      "destination": "/about/membership-leadership/#staff",
+      "statusCode": 301
+    },
+    {
+      "source": "/backpackchallenge-flyer{/}?",
+      "destination": "/wp-content/uploads/2019/01/BackpackChallenge-Flyer.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/bdc_04_feaststarnold_logodesign2{/}?",
+      "destination": "/about/events/saint-arnold/",
+      "statusCode": 301
+    },
+    {
+      "source": "/benefits-in-action-logo{/}?",
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bethany-baptist-hallway{/}?",
+      "destination": "/about/history/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bethany-baptist-stairway{/}?",
+      "destination": "/about/history/",
+      "statusCode": 301
+    },
+    {
+      "source": "/betti-chaffin{/}?",
+      "destination": "/about/news-videos/#videos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bonfire-storefront{/}?",
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/car-donation-faq{/}?",
+      "destination": "/wp-content/uploads/2013/11/Car-donation-FAQ.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/events{/}?",
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/events/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/events/page/2{/}?",
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/home-page{/}?",
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/home-page/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/home-page/page/2{/}?",
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/home-page/page/3{/}?",
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/news{/}?",
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/news/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/news/page/2{/}?",
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/news/page/3{/}?",
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/uncategorized{/}?",
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/uncategorized/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/uncategorized/page/2{/}?",
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cogives365-logo{/}?",
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/colorado-gives-day-2026_white-vertical-logo-scaled{/}?",
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/comments/feed",
+      "destination": "/comments/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/copy-of-2018-give-logo-rgb-01{/}?",
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cropped-wsc-icon2021_sq-png{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cropped-wsc-icon2021rgb-png{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cropped-wsc-logo2021rgb-png{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/dhcosflyer{/}?",
+      "destination": "/wp-content/uploads/2021/03/DHCOSFlyer.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/feed{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/financial",
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/financial/attachment/cgdlogo-evergreen_sq{/}?",
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/financial/attachment/colorado-gives-day-2026_vertical-logo-scaled{/}?",
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/financial/attachment/kristy-tshirt{/}?",
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/financial/attachment/website-header-donate{/}?",
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/financial/feed{/}?",
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/in-kind",
+      "destination": "/donate/in-kind/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/in-kind/attachment/website-header-inkind{/}?",
+      "destination": "/donate/in-kind/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/in-kind/feed{/}?",
+      "destination": "/donate/in-kind/",
+      "statusCode": 301
+    },
+    {
+      "source": "/emptystockingfund-logo{/}?",
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/esf-ppa-stacked-white{/}?",
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/esf2019_logo_stacked_fnlredblack{/}?",
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/esf2024_stacked-logo-ppa-white{/}?",
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/events{/}?",
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/events/thanksgiving-eve-service-and-pie-social{/}?",
+      "destination": "/news/thanksgiving-eve-service-and-pie-social/",
+      "statusCode": 301
+    },
+    {
+      "source": "/events/thanksgiving-eve-service-and-pie-social/feed{/}?",
+      "destination": "/news/thanksgiving-eve-service-and-pie-social/",
+      "statusCode": 301
+    },
+    {
+      "source": "/events/westside-cares-justfaith-program{/}?",
+      "destination": "/news/westside-cares-justfaith-program/",
+      "statusCode": 301
+    },
+    {
+      "source": "/events/westside-cares-justfaith-program/attachment/choosetolisten{/}?",
+      "destination": "/news/westside-cares-justfaith-program/",
+      "statusCode": 301
+    },
+    {
+      "source": "/events/westside-cares-justfaith-program/feed{/}?",
+      "destination": "/news/westside-cares-justfaith-program/",
+      "statusCode": 301
+    },
+    {
+      "source": "/faithcommunities{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feaststarnold-logo-2014{/}?",
+      "destination": "/about/events/saint-arnold/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feed",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feed/atom{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feed/rss{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/forrest{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fosa-2019-impact-report{/}?",
+      "destination": "/wp-content/uploads/2019/04/FOSA-2019-Impact-Report.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/fosa-check-presentation{/}?",
+      "destination": "/about/events/saint-arnold/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fosa-full-group-check{/}?",
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fosa{/}?",
+      "destination": "/about/events/saint-arnold/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fosa2021{/}?",
+      "destination": "/about/events/saint-arnold/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fosa_facebook_graphics_732x312{/}?",
+      "destination": "/about/events/saint-arnold/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help",
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/attachment/gethelp-clothinghygienemail{/}?",
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/attachment/gethelp-health{/}?",
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/attachment/gethelp-referrals{/}?",
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/attachment/gethelp-rent-utilites{/}?",
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/attachment/gethelp-seasonalprograms{/}?",
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/attachment/wsc-servicearea{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/clothing-hygiene-mail",
+      "destination": "/get-help/clothing-hygiene-mail/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/clothing-hygiene-mail/attachment/website-header-clothinghygienemail{/}?",
+      "destination": "/get-help/clothing-hygiene-mail/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/clothing-hygiene-mail/feed{/}?",
+      "destination": "/get-help/clothing-hygiene-mail/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/feed{/}?",
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food",
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/1stcongucofchrist{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/academychristianchurch-westside{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/broadmoorcc{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/bstreet{/}?",
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/care-and-share-logo{/}?",
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/chapelofoursavior{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/christkinglutheran{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/churchinwildwood{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/communitycongregmanitouspgs{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/foodtrucksagainsthomelessness{/}?",
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/gatewaypresbyterian{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/gracelutheran{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/holyrosary{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/ourladyperphelp{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/pantry{/}?",
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/ppmetrocommchurch{/}?",
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/ppunitedmethodist{/}?",
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/sacredheart{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/sanctuarychurch{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/st-a{/}?",
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/standrewscommunitypantry{/}?",
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/stpaulscatholic{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/stratmoorhillsunitedmethodist{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/trinityunitedmethodist{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/unityspiritualcenterandhighplainschurch{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/website-header-food{/}?",
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/westsidecommunitycenter-pantry{/}?",
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/attachment/wilson{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food/feed{/}?",
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/health",
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/health/attachment/fountainvalleyhealthcare-logo{/}?",
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/health/attachment/nurses-wsc-carla{/}?",
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/health/attachment/nurses-wsc-eric{/}?",
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/health/attachment/nurses-wsc-jamie{/}?",
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/health/attachment/nurses-wsc-jason{/}?",
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/health/attachment/nurses-wsc-loretta{/}?",
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/health/attachment/nurses-wsc-lori{/}?",
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/health/attachment/nurses-wsc-ruby{/}?",
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/health/attachment/nurses-wsc-shannon{/}?",
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/health/attachment/website-header-health{/}?",
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/health/attachment/wsc-nurseteam-2024-cropped{/}?",
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/health/attachment/wsc-nurseteam-2024{/}?",
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/health/attachment/wsc-psychnp-michael-2024-cropped{/}?",
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/health/feed{/}?",
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/referrals",
+      "destination": "/get-help/referrals/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/referrals/attachment/helping-hands-01-14-2025-1{/}?",
+      "destination": "/get-help/referrals/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/referrals/attachment/website-header-referrals-2{/}?",
+      "destination": "/get-help/referrals/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/referrals/feed{/}?",
+      "destination": "/get-help/referrals/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/rent-utilities",
+      "destination": "/get-help/rent-utilities/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/rent-utilities/attachment/website-header-rentutilities{/}?",
+      "destination": "/get-help/rent-utilities/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/rent-utilities/feed{/}?",
+      "destination": "/get-help/rent-utilities/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/seasonal",
+      "destination": "/get-help/seasonal/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/seasonal/attachment/website-header-seasonalprograms{/}?",
+      "destination": "/get-help/seasonal/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/seasonal/feed{/}?",
+      "destination": "/get-help/seasonal/",
+      "statusCode": 301
+    },
+    {
+      "source": "/gethelp-food{/}?",
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/give-help-get-help/all-about-westside-cares/service-area{/}?",
+      "destination": "/about/service-area-hours/",
+      "statusCode": 301
+    },
+    {
+      "source": "/give-help-get-help/get-help{/}?",
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/give-help-get-help/give-help{/}?",
+      "destination": "/give-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/give-help-get-help/volunteer{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/give-help",
+      "destination": "/give-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/give-help/attachment/website-givehelp-donate{/}?",
+      "destination": "/give-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/give-help/attachment/website-givehelp-emailsignup{/}?",
+      "destination": "/give-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/give-help/attachment/website-givehelp-inkind{/}?",
+      "destination": "/give-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/give-help/attachment/website-givehelp-volunteer{/}?",
+      "destination": "/give-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/give-help/feed{/}?",
+      "destination": "/give-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/helping-hands-05-12-25{/}?",
+      "destination": "/wp-content/uploads/2025/05/Helping-Hands-05.12.25.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/home-page{/}?",
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home-page/2019-scheduled-closures-3{/}?",
+      "destination": "/about/service-area-hours/#closures",
+      "statusCode": 301
+    },
+    {
+      "source": "/home-page/2019-scheduled-closures-3/feed{/}?",
+      "destination": "/about/service-area-hours/#closures",
+      "statusCode": 301
+    },
+    {
+      "source": "/home-page/hours-of-operation{/}?",
+      "destination": "/about/service-area-hours/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home-page/hours-of-operation/attachment/bill-linda-carmelita-ani-rose{/}?",
+      "destination": "/about/service-area-hours/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home-page/hours-of-operation/feed{/}?",
+      "destination": "/about/service-area-hours/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home-page/new-location{/}?",
+      "destination": "/about/service-area-hours/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home-page/new-location/attachment/westside-cares-building{/}?",
+      "destination": "/about/service-area-hours/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home-page/new-location/feed{/}?",
+      "destination": "/about/service-area-hours/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home-page/westside-cares-video-who-we-are-3{/}?",
+      "destination": "/about/news-videos/#videos",
+      "statusCode": 301
+    },
+    {
+      "source": "/home-page/westside-cares-video-who-we-are-3/feed{/}?",
+      "destination": "/about/news-videos/#videos",
+      "statusCode": 301
+    },
+    {
+      "source": "/home{/}?",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home/attachment/wsc-front-team{/}?",
+      "destination": "/about/membership-leadership/#staff",
+      "statusCode": 301
+    },
+    {
+      "source": "/home/attachment/wsc-front-team2023-3{/}?",
+      "destination": "/about/membership-leadership/#staff",
+      "statusCode": 301
+    },
+    {
+      "source": "/home/attachment/wsc-front-teammay2023{/}?",
+      "destination": "/about/membership-leadership/#staff",
+      "statusCode": 301
+    },
+    {
+      "source": "/home/attachment/wsc-frontbldg-mar2025{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home/attachment/wsc-teampic-4-1-25-websitehome{/}?",
+      "destination": "/about/membership-leadership/#staff",
+      "statusCode": 301
+    },
+    {
+      "source": "/impact-report-fosa-wsc-2018{/}?",
+      "destination": "/wp-content/uploads/2018/08/Impact-Report-FOSA-WSC-2018.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.php",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/indygives-logo-3{/}?",
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/indygives-logo{/}?",
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/jeffrey-smelker{/}?",
+      "destination": "/about/news-videos/#videos",
+      "statusCode": 301
+    },
+    {
+      "source": "/jimmy-stokes{/}?",
+      "destination": "/about/news-videos/#videos",
+      "statusCode": 301
+    },
+    {
+      "source": "/joyce-kunkle",
+      "destination": "/joyce-kunkle/",
+      "statusCode": 301
+    },
+    {
+      "source": "/june2023newsletter-2{/}?",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/june2023newsletter{/}?",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/lisa-and-robert-2{/}?",
+      "destination": "/news/we-say-goodbye-we-say-hello/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lojr{/}?",
+      "destination": "/about/service-area-hours/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mama-bear",
+      "destination": "/mama-bear/",
+      "statusCode": 301
+    },
+    {
+      "source": "/march2023newsletterwithannualreportinsert{/}?",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/membership-report{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news",
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/2019-founders-award-recipient",
+      "destination": "/news/2019-founders-award-recipient/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/2019-founders-award-recipient/feed{/}?",
+      "destination": "/news/2019-founders-award-recipient/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/a-possible-solution-to-housing-shortages-all-about-accessory-dwelling-units-adus",
+      "destination": "/news/a-possible-solution-to-housing-shortages-all-about-accessory-dwelling-units-adus/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/a-possible-solution-to-housing-shortages-all-about-accessory-dwelling-units-adus/feed{/}?",
+      "destination": "/news/a-possible-solution-to-housing-shortages-all-about-accessory-dwelling-units-adus/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/annual-point-in-time-count",
+      "destination": "/news/annual-point-in-time-count/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/annual-point-in-time-count/feed{/}?",
+      "destination": "/news/annual-point-in-time-count/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/benevolence-at-its-best-at-westside-cares",
+      "destination": "/news/benevolence-at-its-best-at-westside-cares/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/benevolence-at-its-best-at-westside-cares/attachment/img_1265{/}?",
+      "destination": "/news/benevolence-at-its-best-at-westside-cares/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/benevolence-at-its-best-at-westside-cares/feed{/}?",
+      "destination": "/news/benevolence-at-its-best-at-westside-cares/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/broadmoor-community-church-ucc-challenge",
+      "destination": "/news/broadmoor-community-church-ucc-challenge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/broadmoor-community-church-ucc-challenge/feed{/}?",
+      "destination": "/news/broadmoor-community-church-ucc-challenge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/census-2020-stand-up-and-be-counted",
+      "destination": "/news/census-2020-stand-up-and-be-counted/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/census-2020-stand-up-and-be-counted/feed{/}?",
+      "destination": "/news/census-2020-stand-up-and-be-counted/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/getting-involved-fountain-creek-clean-up-day",
+      "destination": "/news/getting-involved-fountain-creek-clean-up-day/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/getting-involved-fountain-creek-clean-up-day/attachment/img_1876{/}?",
+      "destination": "/news/getting-involved-fountain-creek-clean-up-day/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/getting-involved-fountain-creek-clean-up-day/feed{/}?",
+      "destination": "/news/getting-involved-fountain-creek-clean-up-day/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/revolution-of-the-heart-a-film-screening",
+      "destination": "/news/revolution-of-the-heart-a-film-screening/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/revolution-of-the-heart-a-film-screening/feed{/}?",
+      "destination": "/news/revolution-of-the-heart-a-film-screening/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/substance-use-poverty",
+      "destination": "/news/substance-use-poverty/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/substance-use-poverty/feed{/}?",
+      "destination": "/news/substance-use-poverty/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/thank-you-and-this-weeks-needs",
+      "destination": "/news/thank-you-and-this-weeks-needs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/thank-you-and-this-weeks-needs/attachment/img_4537{/}?",
+      "destination": "/news/thank-you-and-this-weeks-needs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/thank-you-and-this-weeks-needs/attachment/img_51501{/}?",
+      "destination": "/news/thank-you-and-this-weeks-needs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/thank-you-and-this-weeks-needs/feed{/}?",
+      "destination": "/news/thank-you-and-this-weeks-needs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/we-say-goodbye-we-say-hello",
+      "destination": "/news/we-say-goodbye-we-say-hello/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/we-say-goodbye-we-say-hello/attachment/fam{/}?",
+      "destination": "/news/we-say-goodbye-we-say-hello/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/we-say-goodbye-we-say-hello/attachment/lisa-1-1{/}?",
+      "destination": "/news/we-say-goodbye-we-say-hello/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/we-say-goodbye-we-say-hello/attachment/lisa-3-1{/}?",
+      "destination": "/news/we-say-goodbye-we-say-hello/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/we-say-goodbye-we-say-hello/feed{/}?",
+      "destination": "/news/we-say-goodbye-we-say-hello/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/westside-cares-and-partners-to-launch-cosbackpack-challenge",
+      "destination": "/news/westside-cares-and-partners-to-launch-cosbackpack-challenge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/westside-cares-and-partners-to-launch-cosbackpack-challenge/attachment/1-backpackchallenge-homeless{/}?",
+      "destination": "/news/westside-cares-and-partners-to-launch-cosbackpack-challenge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/westside-cares-and-partners-to-launch-cosbackpack-challenge/attachment/2b-backpackchallenge-bedcount{/}?",
+      "destination": "/news/westside-cares-and-partners-to-launch-cosbackpack-challenge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/westside-cares-and-partners-to-launch-cosbackpack-challenge/attachment/4b-backpackchallenge-students{/}?",
+      "destination": "/news/westside-cares-and-partners-to-launch-cosbackpack-challenge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/westside-cares-and-partners-to-launch-cosbackpack-challenge/attachment/a-backpackchallenge-choosekindness{/}?",
+      "destination": "/news/westside-cares-and-partners-to-launch-cosbackpack-challenge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/westside-cares-and-partners-to-launch-cosbackpack-challenge/attachment/tryalittlekindness-blue{/}?",
+      "destination": "/news/westside-cares-and-partners-to-launch-cosbackpack-challenge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/westside-cares-and-partners-to-launch-cosbackpack-challenge/feed{/}?",
+      "destination": "/news/westside-cares-and-partners-to-launch-cosbackpack-challenge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/westside-cares-closed-january-22-inclement-weather-policy",
+      "destination": "/news/westside-cares-closed-january-22-inclement-weather-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/westside-cares-closed-january-22-inclement-weather-policy/feed{/}?",
+      "destination": "/news/westside-cares-closed-january-22-inclement-weather-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/westside-cares-covid-19-plan",
+      "destination": "/news/westside-cares-covid-19-plan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/westside-cares-covid-19-plan/feed{/}?",
+      "destination": "/news/westside-cares-covid-19-plan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/westside-cares-highlighted-in-the-pikes-peak-bulletin",
+      "destination": "/news/westside-cares-highlighted-in-the-pikes-peak-bulletin/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/westside-cares-highlighted-in-the-pikes-peak-bulletin/feed{/}?",
+      "destination": "/news/westside-cares-highlighted-in-the-pikes-peak-bulletin/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/westside-cares-welcomes-new-ceo{/}?",
+      "destination": "/news/westside-cares-welcomes-new-ceo-kristy-milligan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/westside-cares-wins-choose-your-charity",
+      "destination": "/news/westside-cares-wins-choose-your-charity/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/westside-cares-wins-choose-your-charity/feed{/}?",
+      "destination": "/news/westside-cares-wins-choose-your-charity/",
+      "statusCode": 301
+    },
+    {
+      "source": "/newsletter-template-aprmayjune2024rs{/}?",
+      "destination": "/wp-content/uploads/2024/06/Newsletter-Template-AprMayJune2024RS.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/newsletter-template-decemberfinal{/}?",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/newsletter-template-julyaugsept-9-6-22-1{/}?",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/newsletter-template-mar2022{/}?",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/newsletter-template-print-jan-feb-march-final{/}?",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/newsletter-template-refreshwebseptdonna{/}?",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/newsletter-template-sept-final{/}?",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/newsletter-template-web-april-may-june-2020-kmdm-2{/}?",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/newsletter-template-web-april-may-june107716{/}?",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/newsletter-template-web-jan-feb-march-2020-kmdm-2{/}?",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/newsletter-template-web-jan-feb-march-final{/}?",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/newsletter-template-web-july-aug-sept-2020-kmdm-216539{/}?",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/newsletter_template-print_oct_nov_dec_202057142{/}?",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/newsletterwithannualreport-timelineinsertrs{/}?",
+      "destination": "/wp-content/uploads/2024/03/NewsletterWithAnnualReport-TimelineInsertRS.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/nikki{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/nurse{/}?",
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/page/2{/}?",
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/page/3{/}?",
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/photo-1",
+      "destination": "/photo-1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pikes-peak-gives-2022-westside-cares-mixdown-1{/}?",
+      "destination": "/about/news-videos/#videos",
+      "statusCode": 301
+    },
+    {
+      "source": "/ppb-nov-5-2020-westside-cares{/}?",
+      "destination": "/news/westside-cares-highlighted-in-the-pikes-peak-bulletin/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ppvg-intro-2-lindadick",
+      "destination": "/ppvg-intro-2-lindadick/",
+      "statusCode": 301
+    },
+    {
+      "source": "/purple-and-white-work-from-home-tools-instagram-post",
+      "destination": "/purple-and-white-work-from-home-tools-instagram-post/",
+      "statusCode": 301
+    },
+    {
+      "source": "/rackcard-printableonletterpage-2{/}?",
+      "destination": "/wp-content/uploads/2024/06/RackCard-PrintableOnLetterPage.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/rackcard-printableonletterpage{/}?",
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/redacted-990-for-public-inspection{/}?",
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/redacted-tax-return-2017-wsc{/}?",
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resource-guide-final-dont-edit45254{/}?",
+      "destination": "/wp-content/uploads/2020/10/RESOURCE-GUIDE-FINAL-DONT-EDIT45254.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/sally{/}?",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/santa-and-maryann",
+      "destination": "/santa-and-maryann/",
+      "statusCode": 301
+    },
+    {
+      "source": "/scott-garden-picture2",
+      "destination": "/scott-garden-picture2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/shopwscgear-tshirtgraphic{/}?",
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/steves-head-shot",
+      "destination": "/steves-head-shot/",
+      "statusCode": 301
+    },
+    {
+      "source": "/summer-2011-backpacks-volunteers-043{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tax-return-pdc-westside-cares-inc-2018{/}?",
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/thomas-wools-2012-007",
+      "destination": "/thomas-wools-2012-007/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized{/}?",
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/2014-holiday-closures{/}?",
+      "destination": "/news/2014-holiday-closures/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/2014-holiday-closures/feed{/}?",
+      "destination": "/news/2014-holiday-closures/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/annual-point-in-time-count-2{/}?",
+      "destination": "/news/annual-point-in-time-count-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/annual-point-in-time-count-2/feed{/}?",
+      "destination": "/news/annual-point-in-time-count-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/capital-campaign-update{/}?",
+      "destination": "/news/capital-campaign-update/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/capital-campaign-update/feed{/}?",
+      "destination": "/news/capital-campaign-update/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/five-uncomfortable-truths-we-must-face-about-homelessness-poverty{/}?",
+      "destination": "/news/five-uncomfortable-truths-we-must-face-about-homelessness-poverty/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/five-uncomfortable-truths-we-must-face-about-homelessness-poverty/feed{/}?",
+      "destination": "/news/five-uncomfortable-truths-we-must-face-about-homelessness-poverty/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/life-and-death-in-the-margins{/}?",
+      "destination": "/news/life-and-death-in-the-margins/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/life-and-death-in-the-margins/feed{/}?",
+      "destination": "/news/life-and-death-in-the-margins/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/make-a-difference-share-your-home{/}?",
+      "destination": "/news/make-a-difference-share-your-home/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/make-a-difference-share-your-home/feed{/}?",
+      "destination": "/news/make-a-difference-share-your-home/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/running-intheirshoes{/}?",
+      "destination": "/news/running-intheirshoes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/running-intheirshoes/feed{/}?",
+      "destination": "/news/running-intheirshoes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/westside-cares-community-clean-up{/}?",
+      "destination": "/news/westside-cares-community-clean-up/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/westside-cares-community-clean-up/feed{/}?",
+      "destination": "/news/westside-cares-community-clean-up/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/westside-cares-donation-drive-aims-to-provide-feminine-hygiene-product-to-neighbors-in-need{/}?",
+      "destination": "/news/westside-cares-donation-drive-aims-to-provide-feminine-hygiene-product-to-neighbors-in-need/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/westside-cares-donation-drive-aims-to-provide-feminine-hygiene-product-to-neighbors-in-need/feed{/}?",
+      "destination": "/news/westside-cares-donation-drive-aims-to-provide-feminine-hygiene-product-to-neighbors-in-need/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/westside-cares-welcomes-new-ceo-kristy-milligan{/}?",
+      "destination": "/news/westside-cares-welcomes-new-ceo-kristy-milligan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/westside-cares-welcomes-new-ceo-kristy-milligan/feed{/}?",
+      "destination": "/news/westside-cares-welcomes-new-ceo-kristy-milligan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/winter-weather-closures{/}?",
+      "destination": "/news/winter-weather-closures/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uncategorized/winter-weather-closures/feed{/}?",
+      "destination": "/news/winter-weather-closures/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/120809032_3616413591702711_4667211637001324304_n{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/136104800_3881673921843342_3986878326726246847_o{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/219658202_10160943074018238_3272795979950973022_n{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/448161896_870371768451686_455579381754400749_n{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/482235827_1062752969213564_2539942184762303391_n{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/95242247_3162532917090783_4187365566232657920_n{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/church{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/church2{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/deb-birthday{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/gateway1{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/group-fosa-sized{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/holiday-staff{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/image000000-1{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/img_20220215_112627176{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/img_2609{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/img_4073{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/img_4773{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/img_6555{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/img_7146{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/img_7149{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/img_7161{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/img_8971{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/img_8982{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/img_8983{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/img_8986{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/img_8995{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/img_9009{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/img_9020{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/img_9025{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/img_9036{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/img_9043{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/img_9275-2{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/img_9275{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/img_9284{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/local-family{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/marcus2{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/p1{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/p2{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/p3{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/p4{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/p55{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/p7{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/pantry-vol-builds-new-shelves{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/pic{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/ramona{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/ray{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/red-david-kristy{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/red-hand-vector-volunteer-flyer-3-2{/}?",
+      "destination": "/wp-content/uploads/2022/09/Red-Hand-Vector-Volunteer-Flyer-3.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/red-hand-vector-volunteer-flyer-3{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/stp1{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/stp2{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/stp3{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/thumbnail_img_1458{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/website-header-volunteer{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/westside-cares-photo1{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/wildwood{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/attachment/wsc-tuesday-team-2{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/feed{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/inquiry",
+      "destination": "/volunteer/inquiry/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/inquiry/feed{/}?",
+      "destination": "/volunteer/inquiry/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wcc-pantry-oct-2012-016{/}?",
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2013/11/Redacted-990-for-public-inspection.pdf",
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2013/11/Redacted-Tax-Return-2017-WSC.pdf",
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2013/11/Tax-Return-PDC-WestSide-Cares-Inc.-2018.pdf",
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2013/11/WSC-Annual-Report-2017.pdf",
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2019/03/WSC-2018AnnualReport.pdf",
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/02/WSC-2019AnnualReport-NoBleed.pdf",
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/03/Newsletter-Template-Web-Jan-Feb-March-2020-kmdm-2.pdf",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/Newsletter-Template-Web-April-May-June-2020-kmdm-2.pdf",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/07/2020-FOSA-Community-Report-FINAL.pdf",
+      "destination": "/about/events/saint-arnold/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/09/Newsletter-Template-Web-July-Aug-Sept-2020-kmdm-216539.pdf",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/10/Membership-Report.pdf",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/11/2019-WSC-990-Public-Inspection-Copy-FINAL.pdf",
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/11/Betti-Chaffin.mp4",
+      "destination": "/about/news-videos/#videos",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/11/Jeffrey-Smelker.mp4",
+      "destination": "/about/news-videos/#videos",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/11/Jimmy-Stokes.mp4",
+      "destination": "/about/news-videos/#videos",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/11/PPB-Nov-5-2020-Westside-Cares.pdf",
+      "destination": "/news/westside-cares-highlighted-in-the-pikes-peak-bulletin/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/12/Newsletter_Template-Print_Oct_Nov_Dec_202057142.pdf",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2021/03/Newsletter-Template-Print-Jan-Feb-March-Final.pdf",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2021/03/Newsletter-Template-Web-Jan-Feb-March-Final.pdf",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2021/06/Newsletter-Template-Web-April-May-June107716.pdf",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2021/09/Newsletter-Template-RefreshWebSeptDonna.pdf",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2021/09/Newsletter-Template-Sept.-Final.pdf",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/04/Newsletter-Template-DecemberFinal.pdf",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/04/Newsletter-Template-Mar2022.pdf",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/04/WSC-2022-Closings.pdf",
+      "destination": "/about/service-area-hours/#closures",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/07/Newsletter-Template-AprMayJun22-6.16.22Final.pdf",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/08/Westside21-FINAL.pdf",
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/09/Newsletter-Template-JulyAugSept-9.6.22-1.pdf",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/12/Newsletter-FINAL-OctNovDec22-11.18.22DW.pdf",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/12/Pikes-Peak-Gives-2022-Westside-Cares-Mixdown-1.mp3",
+      "destination": "/about/news-videos/#videos",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/03/March2023NewsletterWithAnnualReportInsert.pdf",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/06/June2023Newsletter-1.pdf",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/06/June2023Newsletter.pdf",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/07/RackCard-PrintableOnLetterPage.pdf",
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/10/WSCNewsletter-JulyAugSept2023-RS.pdf",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/10/WSCNewsletter-OctNovDec2023-RS.pdf",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2024/02/2023-FOSA-Recap-Flyer-v1.pdf",
+      "destination": "/about/events/saint-arnold/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2024/10/wsc13.mp4",
+      "destination": "/about/news-videos/#videos",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2025/01/Helping-Hands-01.14.2025-1.pdf",
+      "destination": "/get-help/referrals/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2025/02/WSC-2024AnnualReport-FINALFlattened1.27.25.pdf",
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2025/04/2025-CC-Sponsorship-Form.pdf",
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2025/04/2025-FOSA-Sponsor-Invitation-New-Sponsors.pdf",
+      "destination": "/about/events/saint-arnold/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2025/12/Neighbors-AuricGalleryShow-Jan.2-15.2025.pdf",
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2026/09/faithcommunities.mp4",
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-sitemap-posts-page-1.xml",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-sitemap-posts-post-1.xml",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-sitemap-taxonomies-category-1.xml",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/wsc-2018annualreport{/}?",
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wsc-2019annualreport-nobleed{/}?",
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wsc-2020annualreport-2pages{/}?",
+      "destination": "/wp-content/uploads/2021/03/WSC-2020AnnualReport-2Pages.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wsc-2022-closings{/}?",
+      "destination": "/about/service-area-hours/#closures",
+      "statusCode": 301
+    },
+    {
+      "source": "/wsc-2022annualreport2-17-23-2-sidedrs{/}?",
+      "destination": "/wp-content/uploads/2023/03/WSC-2022AnnualReport2.17.23-2-sidedRS.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wsc-2024annualreport-final1-27-25{/}?",
+      "destination": "/wp-content/uploads/2025/10/WSC-2024AnnualReport-FINAL1.27.25.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wsc-2024annualreport-finalflattened1-27-25{/}?",
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wsc-annual-report-2017{/}?",
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wsc-footprint{/}?",
+      "destination": "/about/service-area-hours/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wsc-front-team2023-2{/}?",
+      "destination": "/about/membership-leadership/#staff",
+      "statusCode": 301
+    },
+    {
+      "source": "/wsc-icon2021_sq{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wsc-icon2021rgb{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wsc-logo-300x100{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wsc-logo2021rgb{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wsc-newsletter-jan-feb-mar-2025-annualreport{/}?",
+      "destination": "/wp-content/uploads/2025/03/WSC-Newsletter-Jan-Feb-Mar-2025-AnnualReport.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wsc-newsletter-july-august-september2025{/}?",
+      "destination": "/wp-content/uploads/2025/07/WSC-Newsletter-July-August-September2025.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wsc-newsletter-october-november-december2025-1{/}?",
+      "destination": "/wp-content/uploads/2025/10/WSC-Newsletter-October-November-December2025-1.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wsc13{/}?",
+      "destination": "/about/news-videos/#videos",
+      "statusCode": 301
+    },
+    {
+      "source": "/wscnewsletter-julyaugsept2023-rs{/}?",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wscnewsletter-octnovdec2023-rs{/}?",
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/your-ira-can-help-westside-cares{/}?",
+      "destination": "/wp-content/uploads/2017/08/Your-IRA-can-help-Westside-Cares.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1009$"
+        }
+      ],
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1020$"
+        }
+      ],
+      "destination": "/about/service-area-hours/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1102$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2018/08/Impact-Report-FOSA-WSC-2018.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1103$"
+        }
+      ],
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1108$"
+        }
+      ],
+      "destination": "/news/westside-cares-justfaith-program/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1145$"
+        }
+      ],
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1164$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2013/11/Car-donation-FAQ.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1174$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2019/01/BackpackChallenge-Flyer.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1176$"
+        }
+      ],
+      "destination": "/news/westside-cares-and-partners-to-launch-cosbackpack-challenge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1177$"
+        }
+      ],
+      "destination": "/news/westside-cares-and-partners-to-launch-cosbackpack-challenge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1178$"
+        }
+      ],
+      "destination": "/news/westside-cares-and-partners-to-launch-cosbackpack-challenge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1179$"
+        }
+      ],
+      "destination": "/news/westside-cares-and-partners-to-launch-cosbackpack-challenge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1180$"
+        }
+      ],
+      "destination": "/news/westside-cares-and-partners-to-launch-cosbackpack-challenge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1201$"
+        }
+      ],
+      "destination": "/news/benevolence-at-its-best-at-westside-cares/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1220$"
+        }
+      ],
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1254$"
+        }
+      ],
+      "destination": "/about/events/saint-arnold/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1291$"
+        }
+      ],
+      "destination": "/news/getting-involved-fountain-creek-clean-up-day/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1305$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2019/04/FOSA-2019-Impact-Report.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1333$"
+        }
+      ],
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1398$"
+        }
+      ],
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1416$"
+        }
+      ],
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1521$"
+        }
+      ],
+      "destination": "/news/thank-you-and-this-weeks-needs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1623$"
+        }
+      ],
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1647$"
+        }
+      ],
+      "destination": "/about/events/saint-arnold/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1663$"
+        }
+      ],
+      "destination": "/news/thank-you-and-this-weeks-needs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1678$"
+        }
+      ],
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1680$"
+        }
+      ],
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1757$"
+        }
+      ],
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1771$"
+        }
+      ],
+      "destination": "/news/we-say-goodbye-we-say-hello/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1772$"
+        }
+      ],
+      "destination": "/news/we-say-goodbye-we-say-hello/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1773$"
+        }
+      ],
+      "destination": "/news/we-say-goodbye-we-say-hello/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1819$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2020/10/RESOURCE-GUIDE-FINAL-DONT-EDIT45254.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1834$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1858$"
+        }
+      ],
+      "destination": "/news/westside-cares-highlighted-in-the-pikes-peak-bulletin/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1866$"
+        }
+      ],
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1869$"
+        }
+      ],
+      "destination": "/about/news-videos/#videos",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1870$"
+        }
+      ],
+      "destination": "/about/news-videos/#videos",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1871$"
+        }
+      ],
+      "destination": "/about/news-videos/#videos",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1889$"
+        }
+      ],
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1965$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2021/03/WSC-2020AnnualReport-2Pages.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1988$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2021/03/DHCOSFlyer.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1991$"
+        }
+      ],
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^1992$"
+        }
+      ],
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2065$"
+        }
+      ],
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2072$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2021/06/2020_WestSide-Cares-Inc-PIC.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2114$"
+        }
+      ],
+      "destination": "/about/events/saint-arnold/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2153$"
+        }
+      ],
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2154$"
+        }
+      ],
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2303$"
+        }
+      ],
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2304$"
+        }
+      ],
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2305$"
+        }
+      ],
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2306$"
+        }
+      ],
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2624$"
+        }
+      ],
+      "destination": "/about/membership-leadership/#staff",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2661$"
+        }
+      ],
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2665$"
+        }
+      ],
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2670$"
+        }
+      ],
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2672$"
+        }
+      ],
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2675$"
+        }
+      ],
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2678$"
+        }
+      ],
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2707$"
+        }
+      ],
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2779$"
+        }
+      ],
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2782$"
+        }
+      ],
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2784$"
+        }
+      ],
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2788$"
+        }
+      ],
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2793$"
+        }
+      ],
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2795$"
+        }
+      ],
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2869$"
+        }
+      ],
+      "destination": "/give-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2870$"
+        }
+      ],
+      "destination": "/give-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2871$"
+        }
+      ],
+      "destination": "/give-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2872$"
+        }
+      ],
+      "destination": "/give-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^288$"
+        }
+      ],
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2919$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^292$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2923$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2935$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2939$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2940$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2942$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2944$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2948$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2952$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2954$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2956$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2957$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2961$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2963$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2964$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^2966$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3002$"
+        }
+      ],
+      "destination": "/get-help/clothing-hygiene-mail/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3006$"
+        }
+      ],
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3008$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3017$"
+        }
+      ],
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3024$"
+        }
+      ],
+      "destination": "/get-help/rent-utilities/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3030$"
+        }
+      ],
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3040$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3041$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3042$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3043$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3044$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3045$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3046$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3048$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3049$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3050$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3051$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3052$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3053$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3054$"
+        }
+      ],
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3055$"
+        }
+      ],
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3056$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3057$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3058$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3059$"
+        }
+      ],
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3061$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3063$"
+        }
+      ],
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3064$"
+        }
+      ],
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3091$"
+        }
+      ],
+      "destination": "/about/service-area-hours/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3122$"
+        }
+      ],
+      "destination": "/get-help/seasonal/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3126$"
+        }
+      ],
+      "destination": "/get-help/referrals/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3135$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3165$"
+        }
+      ],
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3177$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3178$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3179$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3180$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3181$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3182$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3183$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3184$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3185$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3186$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3187$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3188$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3189$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3190$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3191$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3192$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3193$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3194$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3195$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3196$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3197$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3198$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3199$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3200$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3201$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3202$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3203$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3204$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3205$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3208$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2022/04/WSC-2021AnnualReport-2PagesRS.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3212$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3213$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3214$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3215$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3234$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3250$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3251$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3252$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3261$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3266$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3267$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3268$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3269$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3270$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3282$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3283$"
+        }
+      ],
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3308$"
+        }
+      ],
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3309$"
+        }
+      ],
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3314$"
+        }
+      ],
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3319$"
+        }
+      ],
+      "destination": "/about/history/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3337$"
+        }
+      ],
+      "destination": "/about/news-videos/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3342$"
+        }
+      ],
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3357$"
+        }
+      ],
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3363$"
+        }
+      ],
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3364$"
+        }
+      ],
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3395$"
+        }
+      ],
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3397$"
+        }
+      ],
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3409$"
+        }
+      ],
+      "destination": "/donate/in-kind/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3416$"
+        }
+      ],
+      "destination": "/about/service-area-hours/#closures",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3473$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3479$"
+        }
+      ],
+      "destination": "/about/news-videos/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3485$"
+        }
+      ],
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3489$"
+        }
+      ],
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3495$"
+        }
+      ],
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3498$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3500$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2022/09/Red-Hand-Vector-Volunteer-Flyer-3.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3508$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3584$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2022/11/WestsideCares21-FINAL-Financial-Review.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3588$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2022/11/PIC-COPY.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3605$"
+        }
+      ],
+      "destination": "/about/news-videos/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3611$"
+        }
+      ],
+      "destination": "/about/news-videos/#videos",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3666$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2023/03/WSC-2022AnnualReport2.17.23-2-sidedRS.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3668$"
+        }
+      ],
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3684$"
+        }
+      ],
+      "destination": "/about/membership-leadership/#staff",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3686$"
+        }
+      ],
+      "destination": "/about/membership-leadership/#staff",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3693$"
+        }
+      ],
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3694$"
+        }
+      ],
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3699$"
+        }
+      ],
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3700$"
+        }
+      ],
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3701$"
+        }
+      ],
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3703$"
+        }
+      ],
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3716$"
+        }
+      ],
+      "destination": "/about/membership-leadership/#staff",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3738$"
+        }
+      ],
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3739$"
+        }
+      ],
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3749$"
+        }
+      ],
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3760$"
+        }
+      ],
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3761$"
+        }
+      ],
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3764$"
+        }
+      ],
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^379$"
+        }
+      ],
+      "destination": "/news/we-say-goodbye-we-say-hello/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3810$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2023/10/2022-PIC-COPY.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3814$"
+        }
+      ],
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3819$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3820$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3845$"
+        }
+      ],
+      "destination": "/about/news-videos/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3850$"
+        }
+      ],
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3873$"
+        }
+      ],
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3888$"
+        }
+      ],
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3891$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3898$"
+        }
+      ],
+      "destination": "/about/events/saint-arnold/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3907$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2024/03/NewsletterWithAnnualReport-TimelineInsertRS.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3909$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2024/03/2023-AnnualReportWithTimelineInsert3.18.24.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3917$"
+        }
+      ],
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3920$"
+        }
+      ],
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3933$"
+        }
+      ],
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3962$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2024/06/Newsletter-Template-AprMayJune2024RS.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3966$"
+        }
+      ],
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3969$"
+        }
+      ],
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3971$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2024/06/RackCard-PrintableOnLetterPage.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^398$"
+        }
+      ],
+      "destination": "/about/history/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^3983$"
+        }
+      ],
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^399$"
+        }
+      ],
+      "destination": "/about/history/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4008$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2024/09/Westside-Cares-Inc.-2023-Reviewed-Financial-Statements.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4010$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2024/09/WSC-Newsletter-July-August-September.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4012$"
+        }
+      ],
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4018$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2024/10/12729-PDC.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4024$"
+        }
+      ],
+      "destination": "/about/news-videos/#videos",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4029$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4064$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4074$"
+        }
+      ],
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4080$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2024/11/WSC-Newsletter-October-Nov-Dec-2024-1.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4102$"
+        }
+      ],
+      "destination": "/get-help/referrals/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4114$"
+        }
+      ],
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4117$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4121$"
+        }
+      ],
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4124$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4125$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4126$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4127$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4128$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4135$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4137$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4144$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4156$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2025/03/WSC-Newsletter-Jan-Feb-Mar-2025-AnnualReport.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4171$"
+        }
+      ],
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4177$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4181$"
+        }
+      ],
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4182$"
+        }
+      ],
+      "destination": "/about/events/saint-arnold/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4189$"
+        }
+      ],
+      "destination": "/about/membership-leadership/#staff",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4194$"
+        }
+      ],
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4197$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2025/05/Helping-Hands-05.12.25.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4199$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2025/05/WSC-Newsletter-April-May-June-2025-1.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4225$"
+        }
+      ],
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4234$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2025/06/Westside-CARES-2024-Form-990-_PD_.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4240$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2025/07/WSC-Newsletter-July-August-September2025.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4251$"
+        }
+      ],
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4311$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2025/10/WSC-Newsletter-October-November-December2025-1.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4319$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2025/10/WSC-2024AnnualReport-FINAL1.27.25.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4330$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4331$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4332$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4334$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4335$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4355$"
+        }
+      ],
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4375$"
+        }
+      ],
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4376$"
+        }
+      ],
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4377$"
+        }
+      ],
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4385$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4389$"
+        }
+      ],
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4390$"
+        }
+      ],
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4402$"
+        }
+      ],
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4406$"
+        }
+      ],
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4408$"
+        }
+      ],
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4411$"
+        }
+      ],
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4413$"
+        }
+      ],
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4456$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2026/03/WSC-Newsletter-Jan-Feb-Mar-2026-5.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4457$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2026/03/WSC-2025AnnualReport-Flattened2.5.26.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4460$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4477$"
+        }
+      ],
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4481$"
+        }
+      ],
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4485$"
+        }
+      ],
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4490$"
+        }
+      ],
+      "destination": "/about/events/saint-arnold/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4493$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2026/05/WSC-Newsletter-April-May-June-2026.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4526$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4528$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2026/08/WSC-Newsletter-July-August-September-2026-2.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4534$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4537$"
+        }
+      ],
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4544$"
+        }
+      ],
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4546$"
+        }
+      ],
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4549$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4579$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4580$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4581$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4587$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2026/10/WSC-Newsletter-October-November-December-2026-3.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^4592$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2026/11/1547731_WESTSIDE-CARES-INC_2025-PUBLIC-DISCLOSURE-COPY.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^499$"
+        }
+      ],
+      "destination": "/about/events/saint-arnold/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^611$"
+        }
+      ],
+      "destination": "/about/service-area-hours/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^720$"
+        }
+      ],
+      "destination": "/about/events/saint-arnold/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^882$"
+        }
+      ],
+      "destination": "/wp-content/uploads/2017/08/Your-IRA-can-help-Westside-Cares.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^96$"
+        }
+      ],
+      "destination": "/about/service-area-hours/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^972$"
+        }
+      ],
+      "destination": "/about/events/saint-arnold/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^973$"
+        }
+      ],
+      "destination": "/about/events/saint-arnold/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "attachment_id",
+          "value": "^992$"
+        }
+      ],
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "cat",
+          "value": "^1$"
+        }
+      ],
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "cat",
+          "value": "^3$"
+        }
+      ],
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "cat",
+          "value": "^4$"
+        }
+      ],
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "cat",
+          "value": "^5$"
+        }
+      ],
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^1013$"
+        }
+      ],
+      "destination": "/news/westside-cares-wins-choose-your-charity/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^1107$"
+        }
+      ],
+      "destination": "/news/westside-cares-justfaith-program/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^1129$"
+        }
+      ],
+      "destination": "/news/thanksgiving-eve-service-and-pie-social/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^1170$"
+        }
+      ],
+      "destination": "/news/westside-cares-closed-january-22-inclement-weather-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^1173$"
+        }
+      ],
+      "destination": "/news/westside-cares-and-partners-to-launch-cosbackpack-challenge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^1195$"
+        }
+      ],
+      "destination": "/about/service-area-hours/#closures",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^1199$"
+        }
+      ],
+      "destination": "/news/benevolence-at-its-best-at-westside-cares/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^1223$"
+        }
+      ],
+      "destination": "/news/running-intheirshoes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^1238$"
+        }
+      ],
+      "destination": "/news/2019-founders-award-recipient/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^1259$"
+        }
+      ],
+      "destination": "/news/westside-cares-donation-drive-aims-to-provide-feminine-hygiene-product-to-neighbors-in-need/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^1267$"
+        }
+      ],
+      "destination": "/news/substance-use-poverty/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^1290$"
+        }
+      ],
+      "destination": "/news/getting-involved-fountain-creek-clean-up-day/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^1297$"
+        }
+      ],
+      "destination": "/news/annual-point-in-time-count/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^1319$"
+        }
+      ],
+      "destination": "/news/census-2020-stand-up-and-be-counted/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^1335$"
+        }
+      ],
+      "destination": "/news/a-possible-solution-to-housing-shortages-all-about-accessory-dwelling-units-adus/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^1361$"
+        }
+      ],
+      "destination": "/news/make-a-difference-share-your-home/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^1382$"
+        }
+      ],
+      "destination": "/news/annual-point-in-time-count-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^1391$"
+        }
+      ],
+      "destination": "/news/revolution-of-the-heart-a-film-screening/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^1399$"
+        }
+      ],
+      "destination": "/news/five-uncomfortable-truths-we-must-face-about-homelessness-poverty/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^1403$"
+        }
+      ],
+      "destination": "/news/life-and-death-in-the-margins/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^1412$"
+        }
+      ],
+      "destination": "/news/westside-cares-covid-19-plan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^1455$"
+        }
+      ],
+      "destination": "/news/thank-you-and-this-weeks-needs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^1767$"
+        }
+      ],
+      "destination": "/news/we-say-goodbye-we-say-hello/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^1955$"
+        }
+      ],
+      "destination": "/news/broadmoor-community-church-ucc-challenge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2202$"
+        }
+      ],
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2204$"
+        }
+      ],
+      "destination": "/give-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2206$"
+        }
+      ],
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2208$"
+        }
+      ],
+      "destination": "/get-help/rent-utilities/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2210$"
+        }
+      ],
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2212$"
+        }
+      ],
+      "destination": "/get-help/seasonal/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2215$"
+        }
+      ],
+      "destination": "/get-help/clothing-hygiene-mail/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2217$"
+        }
+      ],
+      "destination": "/get-help/referrals/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2223$"
+        }
+      ],
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2225$"
+        }
+      ],
+      "destination": "/donate/in-kind/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2227$"
+        }
+      ],
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2233$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2239$"
+        }
+      ],
+      "destination": "/about/history/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2241$"
+        }
+      ],
+      "destination": "/about/service-area-hours/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2245$"
+        }
+      ],
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2247$"
+        }
+      ],
+      "destination": "/about/news-videos/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2249$"
+        }
+      ],
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2251$"
+        }
+      ],
+      "destination": "/about/events/saint-arnold/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2259$"
+        }
+      ],
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2267$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2974$"
+        }
+      ],
+      "destination": "/volunteer/inquiry/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^320$"
+        }
+      ],
+      "destination": "/news/2014-holiday-closures/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^346$"
+        }
+      ],
+      "destination": "/about/service-area-hours/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^595$"
+        }
+      ],
+      "destination": "/about/news-videos/#videos",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^623$"
+        }
+      ],
+      "destination": "/news/winter-weather-closures/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^847$"
+        }
+      ],
+      "destination": "/news/westside-cares-welcomes-new-ceo-kristy-milligan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^870$"
+        }
+      ],
+      "destination": "/news/capital-campaign-update/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^937$"
+        }
+      ],
+      "destination": "/news/westside-cares-highlighted-in-the-pikes-peak-bulletin/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^95$"
+        }
+      ],
+      "destination": "/about/service-area-hours/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^980$"
+        }
+      ],
+      "destination": "/news/westside-cares-community-clean-up/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^2202$"
+        }
+      ],
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^2204$"
+        }
+      ],
+      "destination": "/give-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^2206$"
+        }
+      ],
+      "destination": "/get-help/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^2208$"
+        }
+      ],
+      "destination": "/get-help/rent-utilities/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^2210$"
+        }
+      ],
+      "destination": "/get-help/health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^2212$"
+        }
+      ],
+      "destination": "/get-help/seasonal/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^2215$"
+        }
+      ],
+      "destination": "/get-help/clothing-hygiene-mail/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^2217$"
+        }
+      ],
+      "destination": "/get-help/referrals/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^2223$"
+        }
+      ],
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^2225$"
+        }
+      ],
+      "destination": "/donate/in-kind/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^2227$"
+        }
+      ],
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^2233$"
+        }
+      ],
+      "destination": "/about/membership-leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^2239$"
+        }
+      ],
+      "destination": "/about/history/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^2241$"
+        }
+      ],
+      "destination": "/about/service-area-hours/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^2245$"
+        }
+      ],
+      "destination": "/about/annual-reports-990s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^2247$"
+        }
+      ],
+      "destination": "/about/news-videos/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^2249$"
+        }
+      ],
+      "destination": "/about/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^2251$"
+        }
+      ],
+      "destination": "/about/events/saint-arnold/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^2259$"
+        }
+      ],
+      "destination": "/donate/financial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^2267$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^2974$"
+        }
+      ],
+      "destination": "/volunteer/inquiry/",
+      "statusCode": 301
+    }
+  ]
+}

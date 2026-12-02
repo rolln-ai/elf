@@ -279,3 +279,14 @@ The hub is not a plain list. It should feel as custom and alive as the nonprofit
 ## Planning notes kept private
 
 The nonprofit shortlist, GitHub account notes, and machine-specific blockers that used to live in this repo were moved out of the public tree on Nov 30, 2026 (security review S2). They remain in git history before that date. Builders on the Elf Day machine can find the private copies outside the repo; ask Haydn for access.
+
+## Day 2, Westside CARES (Dec 2, 2026)
+
+`sites/westsidecares/usage.json`, from four T3 threads, counted from 2026-12-02T09:05Z (2:05 AM Denver):
+
+- art-direction: `Elf Day: westsidecares art direction` (Claude Fable 5.2), `mcp:launch:f7f0bdd9…`
+- builder: `Elf Day: westsidecares` (Claude Opus 5.5), `mcp:launch:56b2f7cb…` (no subagents)
+- security-review: `Elf Day: westsidecares security review` (Claude Opus 5.5), `mcp:launch:b09c3e6c…`
+- design-review: `Elf Day: westsidecares design review` (Claude Fable 5.2), `mcp:launch:5bec3039…`
+
+Hub turns: none included. The day's hub content (day file, captures, compare and handoff images) was made by the builder thread on its own branch and is counted under builder. The builder thread was still running when the ledger was written, so its last few turns (this push and PR update) are not in the total; re-run `elf-usage.py` with the same arguments and `pnpm days:sync westsidecares` to top it up.

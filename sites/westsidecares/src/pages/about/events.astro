@@ -1,0 +1,119 @@
+---
+// Events: upcoming events until they end, then "Past Events" by themselves.
+// The browser also hides an upcoming event whose end has passed since the
+// last build (data-ends).
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import LinkButtons from '../../components/LinkButtons.astro';
+import fosaCheck from '../../assets/photos/fosa-check-2025.jpg';
+import { pages, site } from '../../lib/data';
+import { md } from '../../lib/md';
+import { maybeImg } from '../../lib/images';
+import { splitEvents, eventDate, eventTime, endOf } from '../../lib/events';
+
+const p = pages.events;
+// Once an event is over, its ticket and registration links go (design review B10).
+const pastLinks = (e: (typeof past)[number]) => e.data.links.filter((l) => !/ticket|regist|sign.?up|rsvp/i.test(l.label));
+const { upcoming, past } = await splitEvents();
+const ld = upcoming.map((e) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: e.data.title,
+  startDate: e.data.start.toISOString(),
+  ...(e.data.end ? { endDate: e.data.end.toISOString() } : {}),
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  eventStatus: 'https://schema.org/EventScheduled',
+  location: { '@type': 'Place', name: e.data.location || 'Colorado Springs', address: { '@type': 'PostalAddress', addressLocality: 'Colorado Springs', addressRegion: 'CO', addressCountry: 'US' } },
+  organizer: { '@type': 'NGO', name: 'Westside CARES', url: 'https://www.westsidecares.org/' },
+}));
+---
+
+<Base title={p.title} description={p.description} og="events" jsonLd={ld} crumbs={[['About Us', '/about/'], ['Events', '/about/events/']]} bodyClass="page-events">
+  <PageHeader title={p.title} lede={upcoming.length ? p.lede : undefined} parent={['About Us', '/about/']} />
+  <div class="wrap page-main events">
+    {
+      upcoming.length > 0 ? (
+        <section aria-labelledby="upcoming-title">
+          <h2 class="sr-only" id="upcoming-title">Upcoming events</h2>
+          <ul class="rows" data-glide>
+            {upcoming.map((e) => {
+              const im = maybeImg('events', e.data.image);
+              return (
+                <li class="row ev" data-ends={endOf(e).toISOString()}>
+                  <div class="ev__main">
+                    <h3 class="row__name">{e.data.title}</h3>
+                    <p class="ev__when">
+                      <time datetime={e.data.start.toISOString()}>{eventDate(e)}</time>
+                      {eventTime(e) && <> · {eventTime(e)}</>}
+                      {e.data.location && <> · {e.data.location}</>}
+                    </p>
+                    {e.data.summary && <p>{e.data.summary}</p>}
+                    <LinkButtons links={e.data.links} />
+                  </div>
+                  {im && <Image class="ev__img" src={im} alt={e.data.imageAlt} widths={[240, 480]} sizes="240px" />}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : (
+        <p class="t-voice events__none">
+          {p.noUpcoming || 'No upcoming events are listed right now.'} <a href={site.social.facebook} rel="noopener">Follow us on social media</a> for real time updates and news about topics important to Westside CARES and our neighbors.
+        </p>
+      )
+    }
+    <figure class="figure events__photo">
+      <Image src={fosaCheck} alt="Westside CARES staff and volunteers hold a large Feast of Saint Arnold check outside a brick church" widths={[480, 960]} sizes="(min-width: 960px) 640px, 92vw" />
+      <figcaption>The Feast of Saint Arnold check presentation. <a href="/about/events/saint-arnold/">Feast of Saint Arnold</a></figcaption>
+    </figure>
+    <section aria-labelledby="past-title">
+      <h2 class="section__title" id="past-title">Past Events</h2>
+      <p>{p.pastIntro}</p>
+      <ul class="rows" data-glide>
+        {past.map((e) => (
+          <li class="row past">
+            <h3 class="past__title">{e.data.title}</h3>
+            <p class="past__when"><time datetime={e.data.start.toISOString()}>{eventDate(e)}</time></p>
+            {e.data.recap && <div class="past__recap" set:html={md(e.data.recap)} />}
+            {e.data.photos && <p><a href={e.data.photos} rel="noopener">Photos</a></p>}
+            {!e.data.recap && pastLinks(e).length > 0 && <p>{pastLinks(e).map((l, i) => <>{i ? ' · ' : ''}<a href={l.url} rel="noopener">{l.label}</a></>)}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .events > * + * {
+    margin-top: clamp(48px, 6vw, 80px);
+  }
+  .ev {
+    display: grid;
+    gap: 16px;
+    padding: 20px 0;
+  }
+  @media (min-width: 800px) {
+    .ev {
+      grid-template-columns: 1fr 240px;
+    }
+  }
+  .ev :global(.ev__img) {
+    border-radius: var(--r-photo);
+  }
+  .ev__when,
+  .past__when {
+    font-weight: 600;
+    margin: 4px 0 8px;
+  }
+  .past {
+    padding: 18px 0;
+  }
+  .past__title {
+    font-size: 1.375rem;
+  }
+  .events__photo {
+    max-width: 640px;
+  }
+</style>

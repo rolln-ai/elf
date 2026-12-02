@@ -1,0 +1,71 @@
+---
+// Service area, service hours, closures and the service flyer. On the old
+// site this was a four-part accordion repeated on every Get Help, Give Help
+// and About page; here it is one block, always open, edited once in the CMS.
+// Past closures drop off by themselves (build time, and in the browser).
+import { Image } from 'astro:assets';
+import map from '../assets/maps/service-area.png';
+import { hours, site, upcomingClosures, longDate, phoneHref } from '../lib/data';
+
+interface Props {
+  /** "full" on Service Area and Hours; "compact" elsewhere. */
+  variant?: 'full' | 'compact';
+  headingLevel?: 2 | 3;
+  id?: string;
+}
+const { variant = 'compact', headingLevel = 2, id = 'hours' } = Astro.props;
+const H = `h${headingLevel}` as 'h2' | 'h3';
+const closures = upcomingClosures();
+const shown = variant === 'full' ? closures : closures.slice(0, 3);
+---
+
+<section class:list={['hours', `hours--${variant}`]} id={id} aria-labelledby={`${id}-title`}>
+  <H class="hours__title" id={`${id}-title`}>Service Hours</H>
+  <p class="hours__when">{hours.hours}</p>
+  <p class="hours__pref"><strong>{hours.preference}</strong></p>
+  <p class="hours__where">
+    <a href={site.mapUrl} rel="noopener">{site.address.street}, {site.address.city}, {site.address.region} {site.address.postalCode}</a> · <a href={phoneHref(site.phone)}>{site.phone}</a>
+  </p>
+
+  <div class="hours__area">
+    <H class="hours__subtitle" id={`${id}-area`}>Service Area</H>
+    <p>{variant === 'full' ? hours.areaDescription : hours.areaIntro}</p>
+    <ul class="hours__bounds">
+      {hours.boundaries.map((b) => <li>{b}</li>)}
+    </ul>
+    {variant === 'full' && <p>{hours.areaCharacter}</p>}
+    {
+      variant === 'full' ? (
+        <figure class="hours__map">
+          <Image src={map} alt="Map of the Westside CARES service area: west Colorado Springs and Manitou Springs, west of I-25, between the Air Force Academy and Fort Carson, east of the Teller County line" widths={[400, 800]} sizes="(min-width: 960px) 400px, 90vw" />
+        </figure>
+      ) : (
+        <p><a href="/about/service-area-hours/">See the service area map</a></p>
+      )
+    }
+  </div>
+
+  <div class="hours__closures" data-closures>
+    <H class="hours__subtitle" id={`${id}-closures`}>Closures</H>
+    {
+      shown.length > 0 ? (
+        <ul class="hours__closure-list">
+          {shown.map((c) => (
+            <li data-date={c.date} class:list={[`is-${c.kind}`]}>
+              <span class="hours__date">{longDate(c.date)}</span>: {c.label}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>No upcoming closures are listed.</p>
+      )
+    }
+    {variant === 'compact' && closures.length > shown.length && <p><a href="/about/service-area-hours/#closures">All upcoming closures</a></p>}
+    {variant === 'full' && <div class="prose" set:html={hours.weather.replace(/\[([^\]]+)\]\((https:[^)]+)\)/g, '<a href="$2" rel="noopener">$1</a>')} />}
+  </div>
+
+  <div class="hours__flyer">
+    <H class="hours__subtitle" id={`${id}-flyer`}>Westside CARES Flyer</H>
+    <p>{hours.flyer} <a href={site.links.rackCard}>Westside CARES’ Service Flyer<span class="sr-only"> (PDF)</span></a></p>
+  </div>
+</section>

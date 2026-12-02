@@ -1,0 +1,183 @@
+---
+// Today (docs/art-direction-2.md §7): the one green room on the site, and
+// the answer to "are you open". It is the logo's mountain, enlarged: the top
+// edge is the ridgeline traced from their icon file, the fill is their four
+// greens with grain, and one band of light rests where the clock is (placed,
+// not animated). On the dark wall it reads as the mountain at first light.
+// White type only at 24 px and up; the week sits on its own card.
+import Planner from './Planner.astro';
+import { site, hours, phoneHref } from '../lib/data';
+import { clock } from '../lib/status';
+
+const first = hours.days[0];
+const opens = first ? clock(first.opens).replace(' am', '').replace(' pm', '') : '';
+const closes = first ? clock(first.closes).replace(' am', '').replace(' pm', '') : '';
+---
+
+<section class="today" aria-labelledby="today-status" data-band>
+  <div class="today__inner wrap">
+    <div class="today__lead">
+      <p class="today__where">{site.address.street}</p>
+      <h2 class="today__status" id="today-status">
+        <span class="flip" data-flip><span data-status="sentence">Open {hours.hours}</span></span>
+      </h2>
+      <p class="today__pref">{hours.preference}</p>
+      <div class="clock" data-rail hidden>
+        <span class="clock__end">{opens}</span>
+        <span class="clock__track"><span class="clock__marker" data-rail-marker></span></span>
+        <span class="clock__end">{closes}</span>
+      </div>
+      <p class="buttons today__buttons">
+        <a class="btn today__btn today__btn--solid" href={site.mapUrl} rel="noopener">Directions <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn today__btn" href={phoneHref(site.phone)}>Call {site.phone}</a>
+      </p>
+    </div>
+    <div class="today__card">
+      <Planner id="home-week" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .today {
+    --light: 50%;
+    --sweep: 0.16;
+    --ridge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 200' preserveAspectRatio='none'%3E%3Cpath d='M0 111 L23 81 L47 62 L70 51 L93 42 L116 36 L140 40 L163 55 L186 55 L209 42 L233 35 L256 33 L279 32 L302 23 L326 16 L349 11 L372 10 L395 14 L419 20 L442 29 L465 37 L488 43 L512 48 L535 54 L558 60 L581 73 L605 81 L628 85 L651 88 L674 93 L698 105 L721 120 L744 124 L767 126 L791 128 L814 130 L837 133 L860 140 L884 150 L907 158 L930 161 L953 165 L977 168 L1000 170 L1000 200 L0 200Z'/%3E%3C/svg%3E");
+    --ridge-h: clamp(70px, 10vw, 150px);
+    position: relative;
+    color: #fff;
+    padding-top: calc(var(--ridge-h) + clamp(28px, 4vw, 64px));
+    padding-bottom: clamp(56px, 7vw, 104px);
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+      linear-gradient(118deg, transparent calc(var(--light) - 16%), rgba(255, 250, 235, var(--sweep)) var(--light), transparent calc(var(--light) + 16%)),
+      radial-gradient(120% 90% at 100% 100%, #93ab6e 0%, rgba(147, 171, 110, 0) 46%),
+      radial-gradient(90% 80% at 85% 70%, #e0e3ad 0%, rgba(224, 227, 173, 0) 28%),
+      linear-gradient(170deg, #06503d 0%, #0a6b53 38%, #098666 100%);
+    background-blend-mode: soft-light, normal, normal, normal, normal;
+    -webkit-mask:
+      var(--ridge) top / 100% var(--ridge-h) no-repeat,
+      linear-gradient(#000, #000) 0 calc(var(--ridge-h) - 1px) / 100% 100% no-repeat;
+    mask:
+      var(--ridge) top / 100% var(--ridge-h) no-repeat,
+      linear-gradient(#000, #000) 0 calc(var(--ridge-h) - 1px) / 100% 100% no-repeat;
+  }
+  /* Outside open hours the light rests at the right and dims (the script
+     places it there; this only lowers its strength). */
+  .today.is-after {
+    --sweep: 0.08;
+  }
+  .today__inner {
+    display: grid;
+    gap: 36px;
+  }
+  .today__where {
+    margin: 0 0 14px;
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 0.6vw + 1.35rem, 1.75rem);
+    font-variant-numeric: lining-nums;
+  }
+  .today__status {
+    --status-size: clamp(2.75rem, 5.2vw + 1rem, 6rem);
+    max-width: calc(13 * 0.5 * var(--status-size));
+    font-size: var(--status-size);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    font-variant-numeric: lining-nums;
+    /* Two lines are always held, so the printed hours (set smaller, below)
+       and the live sentence take the same room. */
+    min-height: calc(1.96 * var(--status-size));
+  }
+  .today__status .flip:not(.is-live) {
+    font-size: 0.5em;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+  /* A closure names the date and the reason, so it gets a longer measure. */
+  .today[data-state='closure'] .today__status,
+  .today[data-state='closed'] .today__status,
+  .today[data-state='after'] .today__status {
+    max-width: calc(13 * 0.5 * var(--status-size));
+    font-size: calc(0.66 * var(--status-size));
+  }
+  .today__pref {
+    margin: 20px 0 0;
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 0.6vw + 1.35rem, 1.75rem);
+    line-height: 1.3;
+  }
+  .today :focus-visible {
+    outline-color: #fff;
+  }
+  .today__card :focus-visible {
+    outline-color: var(--focus);
+  }
+  .clock {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 14px;
+    margin-top: 28px;
+    max-width: 30rem;
+    font-weight: 600;
+    font-size: 1.5rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .clock[hidden] {
+    display: none;
+  }
+  .clock__track {
+    position: relative;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.7);
+  }
+  .clock__marker {
+    position: absolute;
+    top: 50%;
+    left: var(--at, 0%);
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border-radius: 50%;
+    background: #fff;
+    transition: left 0.6s ease;
+  }
+  .today__buttons {
+    margin-top: 32px;
+  }
+  .today__btn {
+    border-color: rgba(255, 255, 255, 0.75);
+    background: transparent;
+    color: #fff;
+  }
+  .today__btn:hover,
+  .today__btn--solid {
+    background: #fff;
+    border-color: #fff;
+    color: var(--ink);
+  }
+  .today__btn--solid:hover {
+    background: var(--meadow);
+    border-color: var(--meadow);
+  }
+  .today__card {
+    padding: clamp(18px, 2.2vw, 28px);
+    border-radius: var(--r-panel);
+    background: var(--wall-2);
+    color: var(--text);
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55);
+  }
+  @media (min-width: 1100px) {
+    .today__inner {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      align-items: center;
+    }
+    .today__lead {
+      grid-column: 1 / span 6;
+    }
+    .today__card {
+      grid-column: 8 / span 5;
+    }
+  }
+</style>

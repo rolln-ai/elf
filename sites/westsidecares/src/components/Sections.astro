@@ -1,0 +1,48 @@
+---
+// CMS page sections: a heading, Markdown text, optional image and buttons.
+// Every section has its own visible heading and an anchor.
+import { Image } from 'astro:assets';
+import LinkButtons from './LinkButtons.astro';
+import { md } from '../lib/md';
+import { maybeImg } from '../lib/images';
+
+interface Props {
+  sections: { id: string; heading: string; body: string; links: { label: string; url: string }[]; image?: string; imageAlt?: string; imageUrl?: string }[];
+  /** Asset folders to look in for section images, in order. */
+  imageFolders?: string[];
+  headingLevel?: 2 | 3;
+}
+const { sections, imageFolders = ['partners', 'photos'], headingLevel = 2 } = Astro.props;
+const H = `h${headingLevel}` as 'h2' | 'h3';
+const find = (name?: string) => {
+  for (const f of imageFolders) {
+    const i = maybeImg(f, name);
+    if (i) return i;
+  }
+  return undefined;
+};
+---
+
+{
+  sections.map((s) => {
+    const image = find(s.image);
+    return (
+      <section class:list={['section', { 'section--with-image': image }]} id={s.id} aria-labelledby={`${s.id}-title`}>
+        <H class="section__title" id={`${s.id}-title`}>{s.heading}</H>
+        {image && (
+          <figure class="section__image">
+            {s.imageUrl ? (
+              <a href={s.imageUrl} rel="noopener">
+                <Image src={image} alt={s.imageAlt ?? ''} widths={[240, 480]} sizes="240px" />
+              </a>
+            ) : (
+              <Image src={image} alt={s.imageAlt ?? ''} widths={[240, 480]} sizes="240px" />
+            )}
+          </figure>
+        )}
+        {s.body && <div class="prose" set:html={md(s.body)} />}
+        <LinkButtons links={s.links} primaryFirst />
+      </section>
+    );
+  })
+}

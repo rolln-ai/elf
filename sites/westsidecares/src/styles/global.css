@@ -1,0 +1,1110 @@
+/* Westside CARES, second direction: "Neighbors, on the wall".
+   docs/art-direction-2.md has the reasons. In short: the page is the dark
+   wall of their own Neighbors portrait show, the portraits are the light on
+   it, and the logo's two colors stay the two call-outs. Green means help is
+   here. Crimson means give. Everything else is wall, type and photographs.
+
+   Two themes share every rule below. The wall is dark by default; the
+   "Lights" switch in the header turns it white for reading in sunlight
+   (html[data-lights='on'], remembered in localStorage). */
+
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/fonts/newsreader.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader';
+  /* Static 400 at opsz 24, Latin basics only: it sets the quoted remarks. */
+  src: url('/fonts/newsreader-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Public Sans';
+  src: url('/fonts/public-sans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Public Sans';
+  src: url('/fonts/public-sans-italic.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+/* Metric-matched fallbacks so the swap doesn't move anything (CLS 0). */
+@font-face {
+  font-family: 'Newsreader Fallback';
+  src: local('Georgia');
+  size-adjust: 93%;
+  ascent-override: 104%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Public Sans Fallback';
+  src: local('Arial');
+  size-adjust: 102%;
+  ascent-override: 93%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* the wall */
+  --wall: #0b0f0d;
+  --wall-2: #121815;
+  --wall-3: #1b2420;
+  --text: #f3f5f2;
+  --text-2: #a7b1ab;
+  --line: rgba(255, 255, 255, 0.14);
+  --line-2: rgba(255, 255, 255, 0.24);
+  --hover: rgba(255, 255, 255, 0.07);
+  --focus: #fff;
+  --wash: rgba(255, 240, 214, 0.075);
+  --grain-opacity: 0.5;
+  /* what a print shows before its photo arrives: cedar in shadow */
+  --print-ground: #2a211a;
+
+  /* the logo's two colors, unchanged from their files */
+  --green: #0b6b52;
+  --green-deep: #0d5c47;
+  --emerald: #098666;
+  --sage: #93ab6e;
+  --meadow: #e0e3ad;
+  --crimson: #8f0024;
+  --crimson-deep: #6e001c;
+  /* hover steps on a dark wall go one step lighter, not darker */
+  --green-hover: #0e7d60;
+  --crimson-hover: #a8062f;
+  /* ink, for type on the light placards and in the light theme */
+  --ink: #16241e;
+  --ink-2: #3f4f47;
+  /* green that reads as text on the current ground */
+  --help-text: #a9c285;
+  --open-dot: #2fbf8f;
+
+  --serif: 'Newsreader', 'Newsreader Fallback', Georgia, serif;
+  --sans: 'Public Sans', 'Public Sans Fallback', Arial, sans-serif;
+
+  --margin: clamp(16px, 4vw, 56px);
+  --max: 1360px;
+  --gutter: 28px;
+  --section: clamp(72px, 10vw, 152px);
+  --below-header: 36px;
+  --r-photo: 10px;
+  --r-panel: 22px;
+  --r-btn: 14px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --t-statement: clamp(3rem, 8.6vw, 8.25rem);
+  --t-title: clamp(2.125rem, 3.2vw + 1.1rem, 4rem);
+  --t-heading: clamp(1.5rem, 0.5vw + 1.35rem, 1.875rem);
+  --t-voice: clamp(1.25rem, 0.55vw + 1.12rem, 1.625rem);
+  --t-body: clamp(1.0625rem, 0.1vw + 1.04rem, 1.125rem);
+  --t-label: clamp(0.9375rem, 0.1vw + 0.92rem, 1rem);
+  --t-small: 0.9375rem;
+
+  color-scheme: dark;
+}
+@media (min-width: 700px) {
+  :root {
+    --below-header: 72px;
+  }
+}
+/* Lights on: the same wall, painted white. */
+:root[data-lights='on'] {
+  --wall: #f4f6f3;
+  --wall-2: #ffffff;
+  --wall-3: #e9ede8;
+  --text: #16241e;
+  --text-2: #4a5952;
+  --line: rgba(22, 36, 30, 0.16);
+  --line-2: rgba(22, 36, 30, 0.32);
+  --hover: rgba(22, 36, 30, 0.06);
+  --focus: #16241e;
+  --wash: rgba(255, 255, 255, 0);
+  --grain-opacity: 0;
+  --print-ground: #d8cbb9;
+  --green-hover: var(--green-deep);
+  --crimson-hover: var(--crimson-deep);
+  --help-text: #0b6b52;
+  --open-dot: #098666;
+  color-scheme: light;
+}
+@media (prefers-contrast: more) {
+  :root {
+    --text-2: #c9d1cc;
+    --line: rgba(255, 255, 255, 0.4);
+  }
+  :root[data-lights='on'] {
+    --text-2: #2c3a33;
+    --line: rgba(22, 36, 30, 0.5);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 96px;
+  background: var(--wall);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+body {
+  margin: 0;
+  background-color: var(--wall);
+  /* The wall: a warm wash from the track lights above, and plaster grain. */
+  background-image:
+    radial-gradient(120% 620px at 50% -140px, var(--wash), transparent 70%);
+  background-repeat: no-repeat;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: var(--t-body);
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  isolation: isolate;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+::selection {
+  background: var(--meadow);
+  color: var(--ink);
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--serif);
+  font-weight: 400;
+  margin: 0;
+  text-wrap: balance;
+  font-variant-numeric: lining-nums;
+  /* At 200% text a long word ("Communities") must wrap, not push the page sideways. */
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+p {
+  margin: 0 0 1em;
+  text-wrap: pretty;
+}
+p:last-child {
+  margin-bottom: 0;
+}
+ul,
+ol {
+  margin: 0 0 1em;
+  padding-left: 1.2em;
+}
+strong {
+  font-weight: 600;
+}
+.num,
+time,
+.tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip {
+  position: absolute;
+  left: 8px;
+  top: -80px;
+  z-index: 100;
+  padding: 10px 14px;
+  background: var(--meadow);
+  color: var(--ink);
+  font-weight: 600;
+  border-radius: 8px;
+}
+.skip:focus {
+  top: 8px;
+}
+
+/* ---------- layout ---------- */
+.wrap {
+  width: 100%;
+  max-width: calc(var(--max) + 2 * var(--margin));
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+main {
+  display: block;
+}
+main > :first-child {
+  margin-top: var(--below-header);
+}
+
+/* ---------- type roles ---------- */
+.t-statement {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: var(--t-statement);
+  line-height: 0.98;
+  letter-spacing: -0.028em;
+}
+.t-title,
+.page-header__title,
+.section-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: var(--t-title);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+.t-heading,
+.section__title,
+.row__name {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: var(--t-heading);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.t-voice,
+.page-header__lede {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: var(--t-voice);
+  line-height: 1.35;
+}
+.t-label {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: var(--t-label);
+  line-height: 1.3;
+}
+.muted {
+  color: var(--text-2);
+}
+/* Running sentences are set quiet, and the words that matter are lit:
+   <strong> in a .lit block is full white, the rest is the dim tone. */
+.lit {
+  color: var(--text-2);
+}
+.lit strong,
+.lit a {
+  color: var(--text);
+  font-weight: 600;
+}
+.prose {
+  max-width: 68ch;
+  color: color-mix(in srgb, var(--text) 86%, var(--wall));
+}
+.prose strong {
+  color: var(--text);
+}
+.prose a {
+  color: var(--text);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.25em;
+}
+.prose li + li {
+  margin-top: 0.35em;
+}
+.prose li::marker {
+  color: var(--text-2);
+}
+.prose h3,
+.prose h4 {
+  font-size: var(--t-heading);
+  margin: 1.4em 0 0.4em;
+  color: var(--text);
+}
+
+/* ---------- buttons ---------- */
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0 0;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 22px;
+  border-radius: var(--r-btn);
+  border: 1px solid var(--line-2);
+  background: var(--hover);
+  color: var(--text);
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: var(--t-label);
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s var(--ease);
+}
+.btn:hover {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--wall);
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn--help,
+.btn--give {
+  border-color: transparent;
+  color: #fff;
+  /* a hairline of light on the top edge, so the fill reads on the dark wall */
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.btn--help {
+  background: var(--green);
+}
+.btn--help:hover {
+  background: var(--green-hover);
+  border-color: transparent;
+  color: #fff;
+}
+.btn--give {
+  background: var(--crimson);
+}
+.btn--give:hover {
+  background: var(--crimson-hover);
+  border-color: transparent;
+  color: #fff;
+}
+.arrow {
+  display: inline-block;
+  transition: transform 0.25s var(--ease);
+}
+a:hover .arrow,
+a:focus-visible .arrow,
+.btn:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* ---------- surfaces ---------- */
+.panel {
+  background: var(--wall-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+}
+/* The placard: the one bright card on a page, the way a wall label is the
+   one white thing beside a print. It always holds the open status. */
+.placard {
+  --text: #16241e;
+  --text-2: #3f4f47;
+  --line: rgba(22, 36, 30, 0.2);
+  --line-2: rgba(22, 36, 30, 0.4);
+  --hover: rgba(22, 36, 30, 0.07);
+  --focus: #16241e;
+  --help-text: #0b6b52;
+  --open-dot: #098666;
+  --wall: #e0e3ad;
+  background: var(--meadow);
+  color: var(--text);
+  border: 0;
+  border-radius: var(--r-panel);
+}
+
+/* ---------- the glide: one highlight that slides between items ----------
+   Without the script every item gets its own hover ground. With it, a single
+   block moves to the item under the pointer or the focus, and rests on the
+   current one (src/scripts/site.ts). */
+[data-glide] {
+  position: relative;
+}
+.glide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  border-radius: var(--glide-radius, 12px);
+  background: var(--glide-color, var(--hover));
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.38s var(--ease),
+    width 0.38s var(--ease),
+    height 0.38s var(--ease),
+    opacity 0.2s ease;
+}
+.glide.is-snapping {
+  transition: opacity 0.2s ease;
+}
+[data-glide-item] {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- rows: a name, one sentence, an arrow; the whole row links ---------- */
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.row {
+  border-bottom: 1px solid var(--line);
+}
+.row__link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 24px;
+  align-items: center;
+  padding: clamp(16px, 1.8vw, 24px) 16px;
+  margin-inline: -16px;
+  text-decoration: none;
+  border-radius: 12px;
+  transition: background-color 0.15s ease;
+}
+html:not(.js) .row__link:hover,
+html:not(.js) .row__link:focus-visible,
+.rows:not([data-glide]) .row__link:hover {
+  background: var(--hover);
+}
+.row__name {
+  grid-column: 1;
+}
+.row__text {
+  grid-column: 1;
+  margin: 0;
+  color: var(--text-2);
+  max-width: 62ch;
+  transition: color 0.2s ease;
+}
+.row__link:hover .row__text,
+.row__link:focus-visible .row__text {
+  color: var(--text);
+}
+.row__extra {
+  grid-column: 1;
+  margin: 4px 0 0;
+  font-weight: 600;
+  color: var(--text);
+}
+.row__link .arrow {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  font-size: 1.5rem;
+  color: var(--text-2);
+}
+.row__link:hover .arrow,
+.row__link:focus-visible .arrow {
+  color: var(--text);
+}
+
+/* ---------- inner page frame ---------- */
+.page-header {
+  padding-bottom: clamp(36px, 5vw, 72px);
+}
+.page-header__title {
+  max-width: 18ch;
+  margin-top: 12px;
+}
+.page-header__lede {
+  margin-top: 24px;
+  max-width: 36ch;
+  color: var(--text);
+}
+.page-header__lede.is-long {
+  max-width: 60ch;
+  font-size: clamp(1.1875rem, 0.4vw + 1.1rem, 1.375rem);
+}
+.page-header__first {
+  margin: 20px 0 0;
+  max-width: 36ch;
+}
+.page-header__eyebrow {
+  font-weight: 600;
+  margin: 12px 0 0;
+  color: var(--text-2);
+}
+.crumbs {
+  font-weight: 600;
+  font-size: var(--t-label);
+}
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  color: var(--text-2);
+}
+.crumbs a::before {
+  content: '← ';
+  white-space: pre;
+}
+.crumbs a:hover {
+  color: var(--text);
+}
+.page-body > * {
+  min-width: 0;
+}
+.page-body {
+  display: grid;
+  gap: var(--section) var(--gutter);
+}
+@media (min-width: 1100px) {
+  .page-body {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .page-main {
+    grid-column: 1 / span 7;
+  }
+  .page-aside {
+    grid-column: 9 / span 4;
+  }
+}
+.page-main > * + * {
+  margin-top: clamp(56px, 6vw, 88px);
+}
+.section__title {
+  margin-bottom: 16px;
+}
+.section--with-image {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 24px;
+}
+/* Partner marks are drawn for white paper, so they sit on a white mat. */
+.section__image img {
+  width: 120px;
+  border-radius: var(--r-photo);
+  background: #fff;
+}
+.section__image {
+  margin: 0 0 16px;
+}
+@media (min-width: 700px) {
+  .section--with-image {
+    grid-template-columns: minmax(0, 1fr) 140px;
+  }
+  .section--with-image > * {
+    grid-column: 1;
+  }
+  .section--with-image > .section__image {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+  }
+}
+.list-intro {
+  font-family: var(--serif);
+  font-size: var(--t-voice);
+  line-height: 1.35;
+  max-width: 36ch;
+}
+/* The sentence that introduces a list sits one step above it, on every hub. */
+.page-main .list-intro + .rows {
+  margin-top: 24px;
+}
+
+/* ---------- status pieces ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 6px 16px 6px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--hover);
+  color: var(--text);
+  font-weight: 600;
+  font-size: var(--t-label);
+  white-space: nowrap;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+.chip:hover {
+  border-color: var(--text);
+}
+/* The lamp: lit green while the door is open, a hollow ring when it is not.
+   The words always say which (status is never color alone). */
+.chip::before,
+.lamp {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: transparent;
+  border: 2px solid var(--text-2);
+  flex: none;
+}
+.chip[data-state='open']::before,
+.lamp[data-state='open'] {
+  background: var(--open-dot);
+  border-color: var(--open-dot);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--open-dot) 22%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chip[data-state='open']::before,
+  .lamp[data-state='open'] {
+    animation: lamp 2.6s ease-in-out infinite;
+  }
+}
+@keyframes lamp {
+  50% {
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--open-dot) 0%, transparent);
+  }
+}
+/* Enlarged text (200%) on the narrowest phones: long single words may break
+   rather than push the page sideways. No effect at normal sizes. */
+.roll li,
+.community a,
+.chip {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.chip__short {
+  display: none;
+}
+@media (max-width: 699px) {
+  .chip__long {
+    display: none;
+  }
+  .chip__short {
+    display: inline;
+  }
+}
+/* The status sentence settles in once, when the live answer replaces the
+   printed hours: it rises a few pixels, like a label being set straight. */
+.flip {
+  display: inline-grid;
+}
+.flip > * {
+  grid-area: 1 / 1;
+}
+/* The printed hours keep their space under the live sentence, so nothing
+   below moves when the answer arrives (data-static repeats the printed text). */
+.flip[data-static]::after {
+  content: attr(data-static);
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flip.is-turning {
+    animation: settle-in 0.5s var(--ease) 1;
+  }
+}
+@keyframes settle-in {
+  from {
+    transform: translateY(0.18em);
+    filter: blur(3px);
+  }
+  to {
+    transform: none;
+    filter: none;
+  }
+}
+
+/* ---------- before you come (service pages) ---------- */
+.before {
+  padding: clamp(22px, 2.4vw, 30px);
+}
+.before__title {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: var(--t-label);
+  color: var(--text-2);
+  margin-bottom: 10px;
+}
+.before__status {
+  font-family: var(--serif);
+  font-size: clamp(1.625rem, 1vw + 1.3rem, 2.125rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  font-variant-numeric: lining-nums;
+  margin-bottom: 14px;
+  text-wrap: balance;
+}
+.before p {
+  margin-bottom: 0.75em;
+}
+.before .btn {
+  width: 100%;
+}
+
+/* ---------- people ---------- */
+.people__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 32px 24px;
+}
+.person {
+  margin: 0;
+}
+.person__photo {
+  width: 100%;
+  max-width: 180px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  background: var(--wall-2);
+}
+/* No photo yet: their initial in the voice face, not an empty disc. */
+.person__photo--none {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  font-family: var(--serif);
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--text-2);
+}
+.person__name {
+  margin: 12px 0 0;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+.person__role {
+  margin: 4px 0 0;
+  color: var(--text-2);
+  font-size: var(--t-small);
+}
+
+/* ---------- documents ---------- */
+.doc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.doc-list li {
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+}
+.doc-list a {
+  font-weight: 600;
+}
+.doc-list__type {
+  color: var(--text-2);
+  font-weight: 400;
+}
+.doc-list__topics {
+  color: var(--text-2);
+}
+
+/* ---------- video ---------- */
+.videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 28px;
+}
+.video {
+  margin: 0;
+}
+.video__play,
+.video iframe {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--r-photo);
+  background: #000;
+  color: #fff;
+  text-decoration: none;
+}
+.video__play {
+  position: relative;
+  overflow: hidden;
+  align-content: center;
+  gap: 12px;
+}
+.video__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+.video__play:hover .video__poster {
+  transform: scale(1.03);
+}
+.video__play .video__icon,
+.video__play .video__label {
+  position: relative;
+}
+.video__play .video__icon {
+  background: rgba(11, 15, 13, 0.72);
+}
+.video__play .video__label {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(11, 15, 13, 0.72);
+}
+.video__icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  position: relative;
+}
+.video__icon::after {
+  content: '';
+  position: absolute;
+  left: 25px;
+  top: 19px;
+  border-left: 18px solid #fff;
+  border-top: 13px solid transparent;
+  border-bottom: 13px solid transparent;
+}
+.video__label {
+  font-weight: 600;
+}
+.video__title {
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: var(--t-label);
+}
+
+/* ---------- forms ---------- */
+.site-form {
+  padding: clamp(20px, 3vw, 40px);
+  max-width: 48rem;
+}
+.site-form__note {
+  color: var(--text-2);
+  font-size: var(--t-small);
+}
+.site-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 20px;
+  margin: 20px 0 28px;
+}
+.site-form__field,
+.site-form__set {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.site-form__field.half {
+  grid-column: span 1;
+}
+@media (max-width: 599px) {
+  .site-form__field.half {
+    grid-column: 1 / -1;
+  }
+}
+.site-form label,
+.site-form legend {
+  font-weight: 600;
+  font-size: var(--t-label);
+}
+.site-form__set {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  gap: 4px;
+}
+.site-form__set legend {
+  margin-bottom: 8px;
+  padding: 0;
+}
+.req {
+  color: var(--text-2);
+  margin-left: 3px;
+}
+.site-form input[type='text'],
+.site-form input[type='email'],
+.site-form input[type='tel'],
+.site-form textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  background: var(--wall);
+  color: var(--text);
+  font: inherit;
+  transition: border-color 0.2s ease;
+}
+.site-form input:hover,
+.site-form textarea:hover {
+  border-color: var(--text-2);
+}
+.site-form input.short {
+  max-width: 20rem;
+}
+.site-form textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+.site-form__check {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  min-height: 44px;
+  padding-block: 9px;
+  font-weight: 400 !important;
+}
+.site-form__check input {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  accent-color: var(--emerald);
+  flex: none;
+}
+.site-form__hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ---------- misc ---------- */
+.figure {
+  margin: 0;
+}
+.figure img {
+  border-radius: var(--r-photo);
+}
+.figure figcaption,
+.label {
+  margin-top: 12px;
+  color: var(--text-2);
+  font-size: var(--t-small);
+  max-width: 62ch;
+}
+.quote {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: var(--t-voice);
+  line-height: 1.35;
+  max-width: 34ch;
+}
+.quote footer {
+  margin-top: 14px;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: var(--t-small);
+  color: var(--text-2);
+}
+.toc ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.toc li + li {
+  margin-top: 8px;
+}
+.toc a {
+  font-weight: 600;
+  text-decoration: none;
+}
+.toc a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- the lights come up ----------
+   The one entrance on the site. Prints and type start dim and come up to
+   full, the way a gallery's track lights are switched on. Nothing is hidden
+   while it waits: dim, not invisible, so first paint and LCP are not held. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .lights-up {
+    /* "backwards": dim while it waits its turn, then the rule lets go, so a
+       hover can dim a print again afterwards. */
+    animation: lights-up 1.1s var(--ease) backwards;
+    animation-delay: calc(var(--i, 0) * 90ms + 120ms);
+  }
+  @supports (animation-timeline: view()) {
+    .js .lights-up--scroll {
+      animation: lights-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+      animation-delay: 0s;
+    }
+  }
+}
+@keyframes lights-up {
+  from {
+    filter: brightness(0.32) saturate(0.55);
+  }
+  to {
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -26,7 +26,9 @@ const p = pages.inKind;
   .in-kind :global(.prose li) {
     break-inside: avoid;
   }
-  .in-kind {
-    max-width: 960px;
+  /* Cap the sections, not the wrap: a capped .wrap centres itself and the
+     sections drift off the left edge the title sits on. */
+  .in-kind > :global(.section) {
+    max-width: 904px;
   }
 </style>

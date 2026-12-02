@@ -1,0 +1,46 @@
+---
+// Rent & Utilities. The rent program pauses from the 1st to the 7th of each
+// month; the browser shows which applies today (their wording, both lines
+// shown when script is off). Eligibility as a plain list, from their text.
+import ServicePage from '../../layouts/ServicePage.astro';
+import Sections from '../../components/Sections.astro';
+import { pages } from '../../lib/data';
+
+const p = pages.rent;
+---
+
+<ServicePage title={p.title} description={p.description} lede={p.lede} og="rent">
+  <section class="rent-status panel" aria-labelledby="rent-now" data-rent-status>
+    <h2 class="t-heading" id="rent-now">Rent assistance this month</h2>
+    <p data-when="always">Westside CARES’ rent and mortgage assistance program pauses from the 1-7th of each month. On and after the 8th of each month, rent assistance is conducted in-person at our central office, 2808 W Colorado Avenue, Monday – Thursday, 9:30am-12:30pm.</p>
+    <p class="rent-status__now" data-when="paused" hidden>Paused until the 8th. Rent and mortgage assistance pauses from the 1-7th of each month, as additional opportunities for support are available during this time period at <a href="/get-help/referrals/">other agencies</a>.</p>
+    <p class="rent-status__now" data-when="open" hidden>Open in person. On and after the 8th of each month, rent assistance is conducted in-person at our central office, 2808 W Colorado Avenue, Monday – Thursday, 9:30am-12:30pm. Please arrive early.</p>
+    <h3 class="rent-status__sub">You may be eligible to receive help if you:</h3>
+    <ul>
+      <li>currently live within our <a href="/about/service-area-hours/">service area</a></li>
+      <li>have a valid government-issued ID</li>
+      <li>have not received rental help from Westside CARES before</li>
+    </ul>
+  </section>
+  <Sections sections={p.sections} />
+</ServicePage>
+
+<style>
+  .rent-status {
+    padding: clamp(20px, 2.4vw, 28px);
+  }
+  .rent-status h2 {
+    margin-bottom: 10px;
+  }
+  .rent-status__now {
+    font-family: var(--serif);
+    font-size: var(--t-voice);
+    line-height: 1.3;
+  }
+  .rent-status__sub {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: var(--t-label);
+    margin: 18px 0 8px;
+  }
+</style>

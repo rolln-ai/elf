@@ -1,0 +1,71 @@
+---
+// The demo disclosure, in two places:
+//   variant="banner"  a one-line strip above everything
+//   variant="footer"  "About this preview" at the end of the footer: the
+//                     open-source repo, an offer to help, the Elf Day series
+// Settings live in src/lib/demo-note.json. Rendered only on the demo
+// (PUBLIC_INDEXABLE not "true"), so it goes away at cutover. The repo link
+// points at main and 404s until the branch is merged.
+import note from '../lib/demo-note.json';
+
+interface Props {
+  variant: 'banner' | 'footer';
+}
+const { variant } = Astro.props;
+---
+
+{
+  variant === 'banner' ? (
+    <p class="demo-note">
+      Volunteer-built preview. Official site: <a href={note.officialUrl}>{note.officialLabel}</a>.<span class="demo-note__more"> <a href="#about-preview">About this preview</a></span>
+    </p>
+  ) : (
+    <section class="about-preview" id="about-preview" aria-labelledby="about-preview-title">
+      <h2 class="about-preview__title" id="about-preview-title">
+        About this preview
+      </h2>
+      <p>
+        This is a volunteer-built preview of {note.officialLabel}, made for Elf Day. The code is open source on <a href={note.repoUrl} rel="noopener">GitHub</a>. If {note.org} would like help refining or improving it, I’m glad to help: email <a href={`mailto:${note.helpEmail}`}>{note.helpEmail}</a>. <a href={note.seriesUrl}>{note.seriesLabel}</a>
+      </p>
+    </section>
+  )
+}
+
+<style>
+  .demo-note {
+    margin: 0;
+    padding: 6px var(--margin);
+    background: var(--ink);
+    color: #fff;
+    text-align: center;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+  .demo-note a {
+    color: #fff;
+  }
+  .demo-note :focus-visible {
+    outline-color: #fff;
+  }
+  @media (max-width: 599px) {
+    .demo-note__more {
+      display: none;
+    }
+  }
+  .about-preview {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: var(--t-small);
+    max-width: 78ch;
+  }
+  .about-preview__title {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: var(--t-label);
+    margin-bottom: 6px;
+  }
+  .about-preview a {
+    font-weight: 600;
+  }
+</style>

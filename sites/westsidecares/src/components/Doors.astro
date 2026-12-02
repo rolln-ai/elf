@@ -1,0 +1,115 @@
+---
+// The two doors, from the logo: Get Help in the mountain's green, Give Help
+// in the heart's crimson. Side by side from 1100 px; below that they become
+// stacked rows (title, a short line, an arrow) with the whole row as the link.
+import { home } from '../lib/data';
+---
+
+<div class="doors" data-doors>
+  <a class="door door--help panel" href="/get-help/">
+    <h2 class="door__title">{home.getHelp.title}</h2>
+    <p class="door__text">{home.getHelp.text}</p>
+    <p class="door__short" aria-hidden="true"><span class="flip" data-flip><span data-status="sentence">Open Mon–Thu, 9:30–12:30</span></span></p>
+    <span class="btn btn--help door__btn">{home.getHelp.label} <span class="arrow" aria-hidden="true">→</span></span>
+    <span class="door__arrow arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="door door--give panel" href="/give-help/">
+    <h2 class="door__title">{home.giveHelp.title}</h2>
+    <p class="door__text">{home.giveHelp.text}</p>
+    <p class="door__short" aria-hidden="true">{home.giveHelp.short}</p>
+    <span class="btn btn--give door__btn">{home.giveHelp.label} <span class="arrow" aria-hidden="true">→</span></span>
+    <span class="door__arrow arrow" aria-hidden="true">→</span>
+  </a>
+</div>
+
+<style>
+  .doors {
+    display: grid;
+    gap: 12px;
+  }
+  .door {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 16px;
+    min-height: 68px;
+    padding: 12px 18px;
+    text-decoration: none;
+    transition: border-color 0.15s ease;
+  }
+  .door:hover {
+    border-color: currentColor;
+  }
+  .door__title {
+    font-size: clamp(1.5rem, 1vw + 1.2rem, 1.875rem);
+    line-height: 1.1;
+  }
+  .door--help .door__title {
+    color: var(--green);
+  }
+  .door--give .door__title {
+    color: var(--crimson);
+  }
+  .door__text,
+  .door__btn {
+    display: none;
+  }
+  .door__short {
+    margin: 0;
+    font-size: var(--t-small);
+    line-height: 1.35;
+    color: var(--ink-2);
+    text-wrap: balance;
+  }
+  /* The live status is the thing a neighbor needs: full ink, body size. */
+  .door--help .door__short {
+    color: var(--ink);
+    font-size: 1rem;
+  }
+  .door__arrow {
+    font-size: 1.5rem;
+  }
+  @media (min-width: 700px) and (max-width: 1099px) {
+    .door__short {
+      display: none;
+    }
+    .door__text {
+      display: block;
+      margin: 0;
+      font-size: var(--t-small);
+      color: var(--ink-2);
+    }
+  }
+  @media (min-width: 1100px) {
+    .doors {
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .door {
+      grid-template-columns: 1fr;
+      align-content: start;
+      gap: 0;
+      padding: 22px 22px 22px;
+    }
+    .door__title {
+      margin-bottom: 14px;
+    }
+    .door__text {
+      display: block;
+      margin: 0 0 24px;
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    .door__short,
+    .door__arrow {
+      display: none;
+    }
+    .door__btn {
+      display: inline-flex;
+      width: 100%;
+      justify-content: flex-start;
+      align-self: end;
+    }
+  }
+</style>

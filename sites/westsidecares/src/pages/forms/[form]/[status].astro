@@ -1,0 +1,65 @@
+---
+// Where /api/forms/[form] sends people after they submit. Thanks, not
+// apologies (science-led rule 12).
+import Base from '../../../layouts/Base.astro';
+import { FORMS } from '../../../lib/forms';
+import { site, phoneHref } from '../../../lib/data';
+
+export function getStaticPaths() {
+  return Object.keys(FORMS).flatMap((form) => ['sent', 'unavailable', 'invalid', 'check'].map((status) => ({ params: { form, status } })));
+}
+const def = FORMS[Astro.params.form!];
+const status = Astro.params.status as 'sent' | 'unavailable' | 'invalid' | 'check';
+const back = `${def.page}#${def.anchor}`;
+---
+
+<Base title={def.title} description={def.title} noCanonical noindex>
+  <section class="wrap result">
+    <p class="t-label muted">{def.title}</p>
+    {
+      status === 'sent' && (
+        <>
+          <h1 class="page-header__title">Thank you!</h1>
+          <p class="t-voice">Deb or Kristy will get back to you just as soon as they can – please be patient with our small team!</p>
+        </>
+      )
+    }
+    {
+      status === 'unavailable' && (
+        <>
+          <h1 class="page-header__title">Thank you for your patience</h1>
+          <p class="t-voice">
+            This form isn’t connected yet. Please email <a href={`mailto:${site.email}`}>{site.email}</a> or call <a href={phoneHref(site.phone)}>{site.phone}</a> during service hours.
+          </p>
+        </>
+      )
+    }
+    {
+      status === 'invalid' && (
+        <>
+          <h1 class="page-header__title">Thank you for your patience</h1>
+          <p class="t-voice">Some fields need another look. Please go back, fill in the required fields and send it again.</p>
+        </>
+      )
+    }
+    {
+      status === 'check' && def.check && (
+        <>
+          <h1 class="page-header__title">{def.check.wrong.heading}</h1>
+          <p class="t-voice">{def.check.wrong.text}</p>
+        </>
+      )
+    }
+    <p class="result__back"><a href={back}>Back to the {def.title} form</a></p>
+  </section>
+</Base>
+
+<style>
+  .result p {
+    max-width: 44ch;
+    margin-top: 16px;
+  }
+  .result__back {
+    font-weight: 600;
+  }
+</style>

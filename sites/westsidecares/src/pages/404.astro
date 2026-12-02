@@ -1,0 +1,23 @@
+---
+// 404: their welcome and the two doors (art-direction.md §7).
+import Base from '../layouts/Base.astro';
+import Doors from '../components/Doors.astro';
+import { home } from '../lib/data';
+---
+
+<Base title="Page not found" description="This page isn’t on the Westside CARES website." noCanonical noindex bodyClass="page-404">
+  <section class="wrap nf">
+    <p class="t-label muted">Page not found</p>
+    <h1 class="t-statement nf__title">{home.headline}</h1>
+    <Doors />
+  </section>
+</Base>
+
+<style>
+  .nf :global(.doors) {
+    max-width: 848px;
+  }
+  .nf__title {
+    margin: 8px 0 32px;
+  }
+</style>

@@ -1,0 +1,162 @@
+---
+// Footer (art-direction.md §6): stucco, a top hairline, plain columns. Their
+// headings ("Need Help?", "Keep in Touch!"), social links as words, the
+// giving campaigns' logos in a still row, the shop graphic linking to Bonfire,
+// and the demo note last.
+import { Image } from 'astro:assets';
+import DemoNote from './DemoNote.astro';
+import esf from '../assets/giving/empty-stocking-fund.png';
+import gpp from '../assets/giving/give-pikes-peak.png';
+import cgd from '../assets/giving/colorado-gives.png';
+import shop from '../assets/photos/shop-gear.png';
+import { site, hours, phoneHref } from '../lib/data';
+import { indexable } from '../lib/indexing';
+
+interface Props {
+  address: string;
+}
+const year = new Date().getFullYear();
+const social = [
+  ['Facebook', site.social.facebook],
+  ['Instagram', site.social.instagram],
+  ['Threads', site.social.threads],
+  ['LinkedIn', site.social.linkedin],
+  ['YouTube', site.social.youtube],
+] as const;
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner wrap">
+    <section class="col" aria-labelledby="ft-wsc">
+      <h2 class="col__title" id="ft-wsc">{site.name}</h2>
+      <p>
+        <a href={site.mapUrl} rel="noopener">{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postalCode}</a><br />
+        <a href={phoneHref(site.phone)}>{site.phone}</a><br />
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+      <p>{hours.hours}<br />{hours.preference}</p>
+      <ul class="col__social" aria-label="Westside CARES on social media">
+        {social.map(([l, h]) => <li><a href={h} rel="noopener">{l}</a></li>)}
+      </ul>
+    </section>
+    <section class="col" aria-labelledby="ft-help">
+      <h2 class="col__title" id="ft-help">Need Help?</h2>
+      <ul class="col__list">
+        <li><a href="/about/service-area-hours/">Our Service Area &amp; Hours</a></li>
+        <li><a href="/get-help/">Our Services</a></li>
+        <li><a href={site.links.rackCard}>Westside CARES’ Service Flyer<span class="sr-only"> (PDF)</span></a></li>
+        <li><a href="/get-help/referrals/">Referrals</a></li>
+      </ul>
+    </section>
+    <section class="col" aria-labelledby="ft-touch">
+      <h2 class="col__title" id="ft-touch">Keep in Touch!</h2>
+      <ul class="col__list">
+        <li><a href="/about/news-videos/">Read Our Newsletters</a></li>
+        <li><a href={site.links.newsletter} rel="noopener">Subscribe to Our Email List</a></li>
+        <li><a href="/volunteer/">Volunteer</a></li>
+        <li><a href="/about/events/">Events</a></li>
+        <li><a href="/news/">News</a></li>
+      </ul>
+    </section>
+    <section class="col col--give" aria-labelledby="ft-give">
+      <h2 class="col__title" id="ft-give">Give</h2>
+      <ul class="logos">
+        <li><a href={site.links.emptyStockingFund} rel="noopener"><Image src={esf} alt="Empty Stocking Fund" width={96} height={96} /></a></li>
+        <li><a href={site.links.givePikesPeak} rel="noopener"><Image src={gpp} alt="Give Pikes Peak (Indy Gives)" width={96} height={96} /></a></li>
+        <li><a href={site.links.coloradoGives} rel="noopener"><Image src={cgd} alt="Colorado Gives Day 2026" width={96} height={96} /></a></li>
+      </ul>
+      <a class="shop" href={site.links.shop} rel="noopener"><Image src={shop} alt="Shop WSC Gear" width={120} height={103} /></a>
+    </section>
+  </div>
+  <div class="site-footer__base wrap">
+    {!indexable && <DemoNote variant="footer" />}
+    <p class="legal">© {year} Westside CARES · {Astro.props.address}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--section);
+    border-top: 1px solid var(--line);
+    padding-block: clamp(40px, 5vw, 56px) 40px;
+    font-size: var(--t-small);
+  }
+  .site-footer__inner {
+    display: grid;
+    gap: 36px var(--gutter);
+  }
+  /* Phones: the two link lists side by side; address and giving full width. */
+  .site-footer__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (max-width: 699px) {
+    .col:first-child,
+    .col--give {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 1100px) {
+    .site-footer__inner {
+      grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
+    }
+  }
+  .col {
+    min-width: 0;
+  }
+  .col a {
+    overflow-wrap: anywhere;
+  }
+  .col__title {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: var(--t-label);
+    margin-bottom: 12px;
+  }
+  .col__list,
+  .col__social,
+  .logos {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  /* 44 px tap rows (design review B22). */
+  .col__list a,
+  .col__social a {
+    display: inline-block;
+    padding: 10px 0;
+  }
+  .col__social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    font-weight: 600;
+  }
+  .logos {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  /* The Empty Stocking Fund and Give! marks are white on transparent, so
+     they sit on ink tiles. Colorado Gives carries its own ground. */
+  .logos img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: var(--ink);
+  }
+  .shop {
+    display: inline-block;
+    margin-top: 18px;
+  }
+  /* The shirt graphic has clear padding on its left; pull it back to the column edge. */
+  .shop img {
+    width: 110px;
+    height: auto;
+    margin-left: -13px;
+  }
+  .legal {
+    margin-top: 24px;
+    color: var(--ink-2);
+  }
+</style>

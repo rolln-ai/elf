@@ -1,0 +1,46 @@
+---
+// News: the 29 posts from 2013–2021 (and anything new), grouped by year.
+// Old date archives (/2019/, /2019/01/) redirect to the year anchors here.
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+
+const posts = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date);
+const years = [...new Set(posts.map((p) => p.data.date.getUTCFullYear()))];
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
+---
+
+<Base title="News" description="News and announcements from Westside CARES, 2013 to 2021, and the quarterly newsletters." og="news" crumbs={[['About Us', '/about/'], ['News', '/news/']]} bodyClass="page-news">
+  <PageHeader title="News" parent={['About Us', '/about/']}>
+    <p class="news-nl">Recent updates are in the <a href="/about/news-videos/">quarterly newsletters</a>.</p>
+  </PageHeader>
+  <div class="wrap page-main">
+    {
+      years.map((y) => (
+        <section id={`y${y}`} aria-labelledby={`h${y}`} class="news-year">
+          <h2 class="section__title" id={`h${y}`}>{y}</h2>
+          <ul class="rows">
+            {posts.filter((p) => p.data.date.getUTCFullYear() === y).map((p) => (
+              <li class="row">
+                <a class="row__link" href={`/news/${p.id.replace(/^\d{4}-\d{2}-\d{2}-/, '')}/`}>
+                  <h3 class="row__name">{p.data.title}</h3>
+                  <p class="row__text"><time datetime={p.data.date.toISOString().slice(0, 10)}>{fmt(p.data.date)}</time>{p.data.summary && <> · {p.data.summary.replace(/\s+/g, ' ').trim()}</>}</p>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .news-year + .news-year {
+    margin-top: 56px;
+  }
+  .news-nl {
+    margin-top: 16px;
+  }
+</style>

@@ -1,0 +1,69 @@
+---
+// History: their three paragraphs at reading measure, with the years they
+// name pulled into the margin as labels on desktop. No invented chapter titles.
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import building from '../../assets/photos/building-2013.jpg';
+import { pages } from '../../lib/data';
+import { mdInline } from '../../lib/md';
+
+const p = pages.history;
+const paras = p.body.split(/\n{2,}/).map((t) => ({ text: t, years: [...new Set(t.match(/\b(18\d\d|19\d\d|20\d\d)\b(?!s)/g) ?? [])] }));
+---
+
+<Base title={p.title} description={p.description} og="about" crumbs={[['About Us', '/about/'], ['History', '/about/history/']]} bodyClass="page-history">
+  <PageHeader title={p.title} lede={p.lede} parent={['About Us', '/about/']} />
+  <div class="wrap">
+    <div class="history">
+      {
+        paras.map((x) => (
+          <div class="history__row">
+            <p class="history__years t-label" aria-hidden={x.years.length ? undefined : 'true'}>{x.years.join(' · ')}</p>
+            <p class="history__text" set:html={mdInline(x.text)} />
+          </div>
+        ))
+      }
+    </div>
+    <figure class="figure history__fig">
+      <Image src={building} alt="The Westside CARES building on West Colorado Avenue" widths={[480, 960]} sizes="(min-width: 960px) 480px, 92vw" />
+      <figcaption>2808 W. Colorado Avenue, Westside CARES’ home since September 2013.</figcaption>
+    </figure>
+  </div>
+</Base>
+
+<style>
+  .history__row {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 28px;
+  }
+  .history__years {
+    margin: 0;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .history__text {
+    margin: 0;
+    max-width: 66ch;
+  }
+  @media (min-width: 900px) {
+    .history__row {
+      grid-template-columns: 9rem minmax(0, 66ch);
+      gap: var(--gutter);
+    }
+    .history__years {
+      padding-top: 4px;
+      text-align: right;
+    }
+  }
+  .history__fig {
+    margin-top: 48px;
+    max-width: 480px;
+  }
+  @media (min-width: 900px) {
+    .history__fig {
+      margin-left: calc(9rem + var(--gutter));
+    }
+  }
+</style>

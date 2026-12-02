@@ -7,7 +7,9 @@ interface Props {
   id: string;
   title: string;
 }
-const { provider, id, title } = Astro.props;
+const { provider, title } = Astro.props;
+// IDs are checked in src/lib/data.ts; encode anyway so a bad value can't change the path or query.
+const id = encodeURIComponent(Astro.props.id);
 const watch = provider === 'youtube' ? `https://www.youtube.com/watch?v=${id}` : `https://vimeo.com/${id}`;
 const embed = provider === 'youtube' ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0` : `https://player.vimeo.com/video/${id}?autoplay=1&dnt=1`;
 ---

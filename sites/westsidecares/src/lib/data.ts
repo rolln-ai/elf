@@ -149,10 +149,10 @@ export const pages = {
   leadership: basic
     .extend({
       communitiesIntro: z.string(),
-      communities: z.array(z.object({ name: z.string(), url: z.union([z.literal(''), z.string().url()]).default(''), logo: z.string().default('') })),
+      communities: z.array(z.object({ name: z.string(), url: z.union([z.literal(''), https]).default(''), logo: z.string().default('') })),
       boardIntro: z.string(),
       board: z.array(z.object({ role: z.string(), names: z.array(z.string()) })),
-      award: z.object({ heading: z.string(), caption: z.string(), videoNote: z.string(), video: z.string(), videoTitle: z.string(), quote: z.string(), quoteBy: z.string() }),
+      award: z.object({ heading: z.string(), caption: z.string(), videoNote: z.string(), video: z.string().regex(/^[A-Za-z0-9_-]+$/), videoTitle: z.string(), quote: z.string(), quoteBy: z.string() }),
       staffIntro: z.string(),
       staff: z.array(z.object({ name: z.string(), role: z.string(), photo: z.string().default('') })),
     })
@@ -173,7 +173,7 @@ export const pages = {
       body: md,
       sponsorsIntro: z.string(),
       titleSponsor: z.object({ name: z.string(), url: optionalHref, logo: z.string().default('') }),
-      sponsorTiers: z.array(z.object({ tier: z.string(), sponsors: z.array(z.object({ label: z.string(), url: z.union([z.literal(''), z.string().url()]).default('') })) })),
+      sponsorTiers: z.array(z.object({ tier: z.string(), sponsors: z.array(z.object({ label: z.string(), url: z.union([z.literal(''), https]).default('') })) })),
     })
     .parse(raw('saint-arnold')),
 };

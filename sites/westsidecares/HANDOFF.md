@@ -72,6 +72,7 @@ Every donate, shop, wish-list, newsletter, ticket and social link listed in the 
 - **Four faith-community links that point at another church's website** on the old Membership page (Bear Creek Christian Church → All Souls UU's site; Temple Beit Torah, First United Methodist Church and Temple Shalom → Wilson UMC's site). The names stay; the wrong links are left off until Westside CARES supplies the right ones.
 - **"Springs Dentistry"** in the FOSA sponsor list linked to an unrelated old post. The name stays, without that link.
 - **The X/Twitter link** stays off, as on the live site (it is commented out there). See [`docs/contacts.md`](docs/contacts.md).
+- **"Cognition" (cognitionvision.com)** in the 2019 post "Benevolence at its best" is left unlinked: the domain has lapsed and is parked for sale (security review W6).
 
 
 ### Copy edits, each deliberate
@@ -159,6 +160,7 @@ Edit `scripts/build-url-map.py` (or a row in `docs/url-map.csv`), run `pnpm url-
 - The preview is **noindex everywhere**: a `noindex, nofollow` robots meta tag on every page, and an `X-Robots-Tag: noindex, nofollow` header on `*.vercel.app` and `*.elf.rolln.ai` hosts (`vercel.json`). `robots.txt` allows crawling on purpose, so search engines see the noindex.
 - **Never** point westsidecares.org at this site without Westside CARES's written agreement, and not before Colorado Gives Day (December 8, 2026).
 - **At cutover:** set `PUBLIC_INDEXABLE=true` and `SITE_URL=https://www.westsidecares.org` in their project. That removes the robots meta tag and the preview banner and note. The `X-Robots-Tag` header rules only match demo hosts, so they never reach their domain. Then submit `/sitemap-index.xml` in Google Search Console and re-run the redirect check on the real domain.
+- **HSTS at cutover:** `vercel.json` sends `Strict-Transport-Security: max-age=63072000; includeSubDomains`. Before the rebuild answers on westsidecares.org, confirm every westsidecares.org subdomain serves HTTPS, or drop `includeSubDomains` first (security review W11).
 - **SEO and sharing:** unique titles and descriptions from their copy, canonical URLs, a sitemap, Open Graph and X cards per section (`public/og/`, made by `pnpm og`), and JSON-LD: NGO on every page, BreadcrumbList on inner pages, Place with opening hours on Service Area and Hours, Event for upcoming events, NewsArticle on posts.
 
 ### The demo note

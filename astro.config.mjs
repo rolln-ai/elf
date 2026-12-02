@@ -29,8 +29,9 @@ export default defineConfig({
         "default-src 'self'",
         "img-src 'self' data:",
         "font-src 'self'",
-        // Umami Cloud pageview beacon (POST /api/send). Hub only; demos are not tracked.
-        "connect-src 'self' https://cloud.umami.is",
+        // Umami Cloud pageview beacon. cloud.umami.is/script.js POSTs to
+        // https://gateway.umami.is/api/send (its default host). Hub only; demos are not tracked.
+        "connect-src 'self' https://gateway.umami.is",
         "base-uri 'self'",
         "form-action 'none'",
         "object-src 'none'",

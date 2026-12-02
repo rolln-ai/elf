@@ -176,6 +176,9 @@ Every page carries a one-line "Volunteer-built preview" banner and an "About thi
 - **Four faith-community links** pointed at another church's site (see above). Names kept, links left off until confirmed.
 - **Portraits 13 and 19** are not used (art direction §10: a rude novelty on one bike; a shirt naming a gang on the other). Their call.
 - **Photographer credit and the Photo Shoot Day caption** are unconfirmed, so the caption is "Our neighbors".
+- **A sharper street photo of the building.** Their March 2025 photo has the leaves in focus and the building soft, so the Visit page sets "2808 West Colorado Ave." beside the photo rather than straddling its base (design review R3; style board entry 02 describes the straddle). With a sharp daylight photo from across the street, the address can cross its lower edge as designed.
+- **Vivian's photo** (volunteer RN). The Health page shows her initial until they send one.
+- **Phone logo:** their "WSC" icon at 50 px tall from 375 px wide up; on the narrowest phones (under 375) it is 40 px so the chip, "Make a gift" and Menu stay on one row.
 - **No vector logo** in their files; the site uses their 897 px PNG.
 - **Events:** both 2026 events (FOSA June 13, creek clean-up May 31) are past, so the Events page says nothing is upcoming. The old site still listed them as upcoming.
 - **Performance:** local mobile Lighthouse: home 96 (LCP 2.9 s against the 2.5 s target), `/get-help/`, `/get-help/food/` and `/donate/financial/` 100; desktop 99–100; accessibility and best practices 100 everywhere. Re-measure with PageSpeed on the live host.

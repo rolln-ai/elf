@@ -40,6 +40,13 @@ const others = services.filter((s) => s.href !== path);
   .more {
     margin-top: var(--section);
   }
+  /* Phones and tablets: today's content first, then "Before you come"
+     (manager decision after design review B2). */
+  @media (max-width: 1099px) {
+    .service-aside {
+      order: 2;
+    }
+  }
   @media (min-width: 1100px) {
     .service-aside {
       grid-row: 1;

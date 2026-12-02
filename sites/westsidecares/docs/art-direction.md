@@ -183,7 +183,7 @@ Logo at left, 68 px tall on desktop so the wordmark inside the heart stays reada
 - **The open chip** is an outlined green pill with a dot. It reads "Open until 12:30 pm", "Opens at 9:30 am", or "Closed today", and links to Service Area and Hours. Under 700 px it shortens to "Open now" or "Closed now" and never wraps.
 - **Shop WSC Gear** stays in the nav and links to their Bonfire store. Day 1 lost the shop link until late. Do not repeat that.
 - **Closure alert.** Their copy promises closure alerts "in the top green banner". Build that banner as a CMS field: one sentence, green ground, white text, above the header, dismissible, hidden when empty.
-- **Phones.** Logo, chip and "Make a gift" stay in the bar. The nav opens from a labelled Menu button. After the hero doors scroll away, a two-button bar docks at the bottom: Get Help in green, Give Help in crimson.
+- **Phones.** Logo, chip and "Make a gift" stay in the bar. The nav opens from a labelled Menu button. After the hero doors scroll away, a two-button bar docks at the bottom: the doors in miniature, paper buttons with "Get Help" in green and "Give Help" in crimson type, no fills. (Revised Dec 2, 2026, after design review B1: two equal filled buttons in green and crimson side by side broke the §13 rule against red and green as equal blocks.)
 
 ### Footer
 

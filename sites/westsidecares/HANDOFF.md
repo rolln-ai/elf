@@ -201,7 +201,7 @@ Every page carries a one-line "Volunteer-built preview" banner and an "About thi
 
 ## What the build cost
 
-`usage.json` (from `elf-usage.py`, synced to the hub day file with `pnpm days:sync westsidecares`): 305,131,401 tokens, **$121.79** at public API list rates (a cost equivalent, not the amount paid). Art direction (Claude Fable 5.2) $12.39, builder $81.81 (Claude Opus 5.5 $57.79 for the site, Claude Fable 5.2 $24.02 for the climb's versions), design review (Claude Fable 5.2) $23.03 including the first climb review, security review (Claude Opus 5.5) $4.55. No hub-thread turns were counted for this day. The independent review of the trail (Claude Opus 5.5, a separate thread) is not in this ledger yet; its thread id was not given to the build thread. The site before any climb work was 266,827,512 tokens and $92.85.
+`usage.json` (from `elf-usage.py`, synced to the hub day file with `pnpm days:sync westsidecares`): 309,579,357 tokens, **$124.47** at public API list rates (a cost equivalent, not the amount paid). Art direction (Claude Fable 5.2) $12.39, builder $82.56 (Claude Opus 5.5 $57.79 for the site, Claude Fable 5.2 $24.77 for the climb's versions), design review $24.96 (Claude Fable 5.2 $23.03 for the site and the first climb review, Claude Opus 5.5 $1.93 for the trail's review), security review (Claude Opus 5.5) $4.55. No hub-thread turns were counted for this day. The site before any climb work was 266,827,512 tokens and $92.85.
 
 ## Design and security reviews
 

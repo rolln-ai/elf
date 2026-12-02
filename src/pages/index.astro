@@ -1019,4 +1019,112 @@ const fPublished = featured?.status === 'published';
       interpolate-size: allow-keywords;
     }
   }
+
+  /* ── Phones: a calmer, content-first hero ───────────────────────────
+     Phones only (≤34rem); tablets and desktop keep the full lamplit room.
+     The order is: the sign, the short lede, then one small shelf (the day's
+     polaroid beside a narrow strip of the Front Range window) with the
+     workbench tag and its button under it. The lamp, the elf on the sign,
+     the tree, and the parcel step out; the room keeps a soft ambient wash. */
+  @media (max-width: 34rem) {
+    .room::before {
+      opacity: 0.55;
+    }
+    .lamp,
+    .elf--sign,
+    .tree-wrap,
+    .today-parcel {
+      display: none;
+    }
+    .hero {
+      padding-top: clamp(4.75rem, 10vh, 5.75rem);
+    }
+    .hero-grid {
+      grid-template-areas: 'sign' 'copy' 'scene';
+      gap: 1.75rem;
+    }
+    .sign {
+      display: block;
+    }
+    .hero-copy {
+      max-width: none;
+      padding-bottom: 0;
+    }
+    .lede {
+      max-width: 34ch;
+    }
+    .wall-link {
+      margin-top: 0.25rem;
+    }
+    .tally-note {
+      margin-top: 0.5rem;
+    }
+
+    /* The day's polaroid is pinned above the workbench tag, centered, and
+       overlaps the tag's top edge; the tag is centered with even padding,
+       and the room ends on the oak ledge. The window stays on wider screens. */
+    .scene {
+      display: grid;
+      grid-template-areas: 'photo' 'tag' 'sill';
+      justify-items: center;
+    }
+    .scene :global(.window) {
+      display: none;
+    }
+    .polaroid {
+      grid-area: photo;
+      position: relative;
+      top: auto;
+      left: auto;
+      width: 7rem;
+      margin: 0 0 -1.4rem 1.25rem;
+      padding: 5px 5px 0;
+      rotate: 3deg;
+      z-index: 3;
+    }
+    .polaroid figcaption {
+      padding: 0.2rem 0 0.3rem;
+      font-size: 0.82rem;
+    }
+    .sill-row {
+      grid-area: tag;
+      position: static;
+      display: block;
+      width: 100%;
+      max-width: 22rem;
+      padding: 0;
+    }
+    .today-tag {
+      max-width: none;
+      margin: 0;
+      padding: 2.1rem 2rem 1.5rem 2.6rem;
+      text-align: center;
+      rotate: -0.6deg;
+    }
+    .today-tag .today-ctas {
+      justify-content: center;
+    }
+    .scene-ledge {
+      grid-area: sill;
+      justify-self: stretch;
+      margin-top: 2rem;
+      height: 16px;
+    }
+
+    /* Under ~22rem the nav wraps below the logo: hang the sign lower so its
+       twine clears the links. */
+    @media (max-width: 22rem) {
+      .hero {
+        padding-top: 7.5rem;
+      }
+      .today-tag {
+        padding-inline: 2.3rem 1.25rem;
+      }
+    }
+
+    /* A short floor is enough to close the room without the tree. */
+    .floor {
+      height: 56px;
+    }
+  }
 </style>

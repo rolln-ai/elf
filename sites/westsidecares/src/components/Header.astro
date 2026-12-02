@@ -178,9 +178,14 @@ const isCurrent = (k: string) => (k === 'events' ? path.startsWith('/about/event
   .menu-sheet__extra {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px 28px;
+    gap: 0 28px;
     margin: 0;
     font-weight: 600;
+  }
+  .menu-sheet__extra a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
   @media (min-width: 700px) {
     .menu-sheet__inner {
@@ -231,7 +236,7 @@ const isCurrent = (k: string) => (k === 'events' ? path.startsWith('/about/event
       gap: 6px;
     }
     .site-header__actions :global(.chip) {
-      min-height: 38px;
+      min-height: 44px;
       padding: 4px 10px;
       gap: 6px;
       font-size: 0.875rem;

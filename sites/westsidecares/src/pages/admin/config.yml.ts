@@ -23,7 +23,10 @@ const page = (name: string, label: string, file: string, fields: string[]) =>
   `      - name: ${name}\n        label: ${q(label)}\n        file: ${file}\n        fields:\n${[str('title', 'Page title'), txt('description', 'Search and share description', 'hint: "One or two sentences, shown by Google and in link previews."'), ...fields].map((f) => '          - ' + f).join('\n')}`;
 
 export const GET: APIRoute = ({ site }) => {
-  const repo = env('CMS_REPO', 'westsidecares/westsidecares-site');
+  // Placeholder on purpose (security review W1, W8): the demo must never point
+  // the CMS at the shared Elf Day repo, and no real account should be named
+  // until Westside CARES owns one. Set CMS_REPO to their own repository.
+  const repo = env('CMS_REPO', 'YOUR-GITHUB-ORG/westsidecares-site');
   const branch = env('CMS_BRANCH', 'main');
   const p = env('CMS_PATH_PREFIX', '').replace(/^\/+/, '').replace(/\/?$/, '/').replace(/^\/$/, '');
   const base = (site?.origin ?? 'http://localhost:4321').replace(/\/$/, '');

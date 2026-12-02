@@ -125,7 +125,7 @@ vercel build --prod --scope rolln
 vercel deploy --prebuilt --prod --scope rolln
 ```
 
-- **Project env (production and preview):** `SITE_URL=https://westsidecares.elf.rolln.ai`, `CMS_REPO=rolln-ai/elf`, `CMS_BRANCH=main`, `CMS_PATH_PREFIX=sites/westsidecares`. No GitHub OAuth values (demo login off) and no email provider key (the form shows the phone and email instead). Values are plain "encrypted" variables, not "sensitive" ones: sensitive variables pull back as `[SENSITIVE]` placeholders and break `vercel build`.
+- **Project env (production and preview):** only `SITE_URL=https://westsidecares.elf.rolln.ai`. No `CMS_*` values (security review W1): the preview's CMS config names the placeholder repository `YOUR-GITHUB-ORG/westsidecares-site`, branch `main`, so it never points at the shared Elf Day repository. No GitHub OAuth values (demo login off) and no email provider key (the form shows the phone and email instead). Set variables as plain "encrypted" ones, not "sensitive": sensitive values pull back as `[SENSITIVE]` placeholders and break `vercel build`.
 - **Deployment Protection:** preview deployments only, so the production `*.vercel.app` aliases are public for reviewers. (elf-weecycle protects everything except custom domains.)
 - **Domain:** `westsidecares.elf.rolln.ai` is added to the project. It needs one DNS-only CNAME in the `rolln.ai` Cloudflare zone: `westsidecares.elf` → `39120c728fe2407c.vercel-dns-016.com` (Vercel's rank-1 recommendation on Dec 2, 2026; use whatever Settings → Domains shows if it differs). Haydn adds that record; the build thread doesn't touch DNS.
 - **Domain live (Dec 2, 2026):** DNS-only CNAME `westsidecares.elf` → `39120c728fe2407c.vercel-dns-016.com` in Cloudflare (added by Haydn), Let's Encrypt certificate issued. `elf-westsidecares.vercel.app` and `elf-westsidecares-rolln.vercel.app` answer one 301 to the same path and query on `https://westsidecares.elf.rolln.ai` (the first rules in `vercel.json`; `REDIRECT_PREVIEW_HOSTS=false pnpm redirects` turns them off). Per-deployment URLs are left alone.
@@ -137,12 +137,15 @@ For Westside CARES's own deployment, connect the repository to their own Vercel 
 
 - **CMS:** Decap CMS 3.18.0, vendored in `public/admin/decap/` with a Subresource Integrity hash, so `/admin/` loads scripts from this site only. Config is generated from `src/pages/admin/config.yml.ts`.
 - **Auth:** GitHub OAuth served by this site (`/api/auth/`, `/api/callback/`), with a state cookie and a strict CSP on the callback. No third-party auth service and no license fee. GitHub decides who can publish: anyone with write access to the content repository.
+- **Repository placeholder (W8):** the code's fallback repository is `YOUR-GITHUB-ORG/westsidecares-site`, deliberately not a real account (`westsidecares` is unregistered on GitHub, so anyone could claim it). Westside CARES creates or claims its GitHub organization first, puts this folder in a repository it owns, sets `CMS_REPO` to that repository, and only then turns on OAuth.
 - **Demo login is OFF.** The preview has no `GITHUB_CLIENT_ID`/`SECRET`, so sign-in answers 503 and nobody can edit the Elf Day repository through it. Westside CARES switches it on in their own project (`.env.example`).
 - **Drafts:** `editorial_workflow`, so edits open a pull request and go live on Publish.
 
 ## Form email
 
-The Volunteer Inquiry form posts to `/api/forms/volunteer/` on this site. It checks a honeypot field and the old form's "In which state is Westside CARES located?" question (wrong answers get their own "We’re not interested in SPAM" message), accepts same-origin posts only, and never emails the address a visitor types. To turn sending on, set `SENDGRID_API_KEY` or `RESEND_API_KEY`, `FORMS_FROM` (a verified sender on their domain) and `FORMS_TO`. Until then it says so and gives the office phone and email. Before going live, add a Vercel Firewall rate limit on `/api/forms/` (for example 5 requests per minute per IP).
+The Volunteer Inquiry form posts to `/api/forms/volunteer/` on this site. It checks a honeypot field and the old form's "In which state is Westside CARES located?" question (wrong answers get their own "We’re not interested in SPAM" message), accepts same-origin posts only, validates every field, and never emails the address a visitor types (it goes in Reply-To only). The state answer is public, so it stops casual bots, not a script.
+
+**Do not set an email provider key until the rate limit exists (security review W2).** First add a Vercel Firewall rule on the production project: path starts with `/api/forms/`, method `POST`, rate limit **5 requests per 10 minutes per IP**, action deny (429). Only then set `SENDGRID_API_KEY` or `RESEND_API_KEY` (a key limited to sending mail), `FORMS_FROM` (a verified sender on their domain) and `FORMS_TO`. Without the key the form says it isn't connected and gives the office phone and email, so nothing is lost. If spam still gets through, add a same-origin challenge (WeeCycle F9).
 
 ## Old URLs and redirects
 

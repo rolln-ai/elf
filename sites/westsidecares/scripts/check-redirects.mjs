@@ -167,7 +167,7 @@ if (alias) {
 const by = (k) => rows.filter((r) => r.status === k).length;
 const fails = results.filter((r) => r.result === 'FAIL');
 const r308 = results.filter((r) => r.result === 'ok' && r.status === 308);
-const homepage = results.filter((r) => r.result === 'ok' && [301, 308].includes(r.status) && r.location && new URL(r.location, base).pathname === '/');
+const homepage = results.filter((r) => r.variant !== 'old preview host' && r.result === 'ok' && [301, 308].includes(r.status) && r.location && new URL(r.location, base).pathname === '/');
 const groups = {};
 for (const r of rows) groups[r.source.split('+')[0]] = (groups[r.source.split('+')[0]] || 0) + 1;
 const unmapped = rows.filter((r) => !['kept', '301', '410'].includes(r.status));

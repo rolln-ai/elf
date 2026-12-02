@@ -1,6 +1,6 @@
 # Redirect check
 
-Checked Dec 2, 2026, 3:10 AM (America/Denver) against https://elf-westsidecares.vercel.app with `node scripts/check-redirects.mjs https://elf-westsidecares.vercel.app`.
+Checked Dec 2, 2026, 3:22 AM (America/Denver) against https://westsidecares.elf.rolln.ai with `node scripts/check-redirects.mjs https://westsidecares.elf.rolln.ai`.
 
 
 ## Summary
@@ -8,11 +8,12 @@ Checked Dec 2, 2026, 3:10 AM (America/Denver) against https://elf-westsidecares.
 - Old paths inventoried in [url-map.csv](url-map.csv): **1070**
 - Status breakdown: **108 kept**, **931 301**, **31 410**
 - Unmapped paths: **0**
-- Requests made: **1629** (each path as published, plus its opposite trailing-slash form where that applies)
-- Passed: **1629**
+- Requests made: **2702** (each path as published, plus its opposite trailing-slash form where that applies, plus the old preview host requests below)
+- Passed: **2702**
 - Failed: **0**
 - Redirects that land on the homepage: **3** (requests for /home/, /index.php, which was itself a homepage URL)
 - Platform 308s (trailing-slash normalisation instead of a 301): **0**
+- Old preview host https://elf-westsidecares.vercel.app: **1073** requests (every old path, plus query-string samples), **1073** answered one 301 to the same path and query on https://westsidecares.elf.rolln.ai
 
 A pass means one of three outcomes:
 

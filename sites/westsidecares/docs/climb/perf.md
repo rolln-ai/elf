@@ -1,8 +1,94 @@
 # The climb: performance
 
-**Current version: v3b, the trail after the independent review.** The first v3 measurements and the v1 and v2 ones are kept below as history.
+**Current version: v4, the range.** v3b, v3, v1 and v2 measurements are kept below as history.
 
-## v3b, measured Wednesday, Dec 2, 2026 (America/Denver)
+## v4, measured Wednesday, Dec 2, 2026 (America/Denver), on localhost
+
+v4 is not deployed, so both builds were measured locally, side by side. Both are `pnpm build` served by `node scripts/serve-local.mjs`. v4 is this branch on port 4330. v3b is commit `461c2ab` (the deployed v3b) in a separate worktree on port 4331. Lighthouse 13.6.0 with Playwright's Chromium, three runs each. Local numbers are not comparable with the live-host numbers further down. Compare v4 with the v3b column only.
+
+### Lighthouse, home page, default (simulated) throttling
+
+| | v3b mobile | v4 mobile | v3b desktop | v4 desktop |
+| --- | --- | --- | --- | --- |
+| Performance | 98, 98, 98 | 95, 95, 95 | 100, 100, 100 | 100, 100, 100 |
+| LCP | 2.49, 2.40, 2.40 s | 3.00, 3.00, 3.00 s | 0.52, 0.52, 0.52 s | 0.58, 0.58, 0.58 s |
+| CLS | 0.0007 ×3 | 0, 0, 0.0007 | 0.0016 ×3 | 0.0016, 0.0016, 0 |
+| TBT | 0, 0, 0 ms | 21, 0, 0 ms | 0 ms | 0 ms |
+| FCP | 0.82, 0.80, 0.80 s | 0.79, 0.77, 0.79 s | 0.22 s | 0.21, 0.21, 0.30 s |
+| Accessibility, best practices | 100, 100 | 100, 100 | 100, 100 | 100, 100 |
+
+**The mobile LCP gap is Lighthouse's estimate, not the page.** The LCP element is the same in both (the first hero portrait, 21 KB AVIF). The requests are the same files in the same order. The measured LCP is 84 ms for v3b and 98 ms for v4 on an unthrottled local load. The simulated (Lantern) figure rebuilds the load from the request graph and the main-thread tasks, and it moved from 2.4 to 3.0 s. With real throttling (`--throttling-method=devtools`, mobile, three runs each, alternating builds) there is no difference:
+
+| Real throttling, mobile | v3b | v4 |
+| --- | --- | --- |
+| Performance | 100, 100, 100 | 100, 100, 100 |
+| LCP | 1.67, 1.67, 1.63 s | 1.66, 1.67, 1.66 s |
+| FCP | 0.83, 0.83, 0.82 s | 0.80, 0.81, 0.82 s |
+| TBT | 0 ms | 0 ms |
+| CLS | 0.0415 ×3 | 0.0415 ×3 |
+
+The 0.0415 CLS under real throttling is the same in both builds, so v4 did not cause it. It was not investigated here.
+
+### Main thread
+
+Chromium traces of six loads each (390×844, 2x, CPU slowed 4x):
+
+- Style recalculation totals 18 to 27 ms for v4 and 20 to 30 ms for v3b. Layout totals 23 to 25 ms for both. Paint totals 4 to 11 ms for v4 and 5 to 6 ms for v3b (the two filled SVG ranges).
+- **One long task on load, in some runs.** In 3 of 8 v4 loads (and 2 to 5 of 8 in each diagnostic variant below), one task of 56 to 60 ms appears: the site's existing script evaluating (22 ms) and the first full layout (20 ms) landing in the same task. v3b showed none in 8 loads, and v4 with the range switched off showed none in 8. The style and layout work itself is the same size in both builds, so this is when the work happens, not more work. Removing the containment, the motion, the trail's length calc, or any single layer did not remove it. Lighthouse TBT was 21 ms in one of three mobile runs and 0 in the rest. It is not a scroll cost (below).
+
+### Scripted scroll, phone profile
+
+`scripts/trail-perf.mjs`, 390×844 at 2x, CPU slowed 4x, a twelve-second scroll of the whole page, three runs each:
+
+| | v3b | v4 |
+| --- | --- | --- |
+| Long tasks during the scroll | 0, 0, 0 | 0, 0, 0 |
+| Long tasks on load | 0, 0, 0 | 1, 0, 1 (see above) |
+| Layout shift | 0 | 0 |
+| Frames in 12 s | 722 | 722 |
+| 95th-percentile frame gap | 16.7 to 16.8 ms | 16.7 to 16.8 ms |
+| Longest frame gap | 16.8 ms | 16.8 ms |
+
+Same caveat as before: this traces the main thread. The drift is a `transform` on a scroll timeline. The trail is `stroke-dashoffset`, which repaints a small SVG while it draws. Not run on a physical phone.
+
+### Checks (`scripts/trail-check.mjs`)
+
+| Browser, window | Trail to the band's words | Far range under the caption (at full drift) | Drift | Band trail | Closing trail at the end of the page | Sideways |
+| --- | --- | --- | --- | --- | --- | --- |
+| Chromium 1920×1080 | 24 px | 39 px | -25.5 to +32 px (already part-way in at the top) | 0% to 100% drawn | complete | 0 |
+| Chromium 1440×900 | 18 px | 39 px | ±32 px | 0% to 100% | complete | 0 |
+| Chromium 1024×800 | 94 px | 18 px | ±32 px | 0% to 100% | complete | 0 |
+| Chromium 390×844 | 25 px | 19 px | ±8 px | 0% to 100% | complete | 0 |
+| Chromium 320×568 | 20 px | 19 px | ±8 px | 0% to 100% | complete | 0 |
+| WebKit 1440×900 | 18 px | 39 px | ±32 px | 0% to 100% | complete | 0 |
+| Firefox 1440×900 | 18 px | 39 px | ±32 px | 0% to 100% | complete | 0 |
+
+Also checked at every row: the three layers are `aria-hidden`, nothing in them is focusable, and with reduced motion no animation runs and both trails are drawn solid. All pass.
+
+### Weight
+
+| | v3b | v4 |
+| --- | --- | --- |
+| Home page HTML, gzipped | 21.8 KB | 21.6 KB |
+| Scripts, images, fonts, third-party requests added | | none |
+
+### Other checks
+
+- `pnpm check`: 0 errors, 0 warnings (3 existing deprecation hints). `node scripts/tests/status.test.mjs`: 9 cases pass.
+- `vercel.json` is untouched, so the Content-Security-Policy and every redirect are unchanged. The ranges use inline SVG and one inline style (the band's mask), which the existing `style-src 'unsafe-inline'` already allows. No new origins.
+- Page height: 6,208 px at 1440 (v3b 6,236) and 7,668 px at 390 (v3b 7,689). Still over the Day 2 phone target of 7,500.
+
+### Tradeoffs
+
+- The occasional 56 to 60 ms load task on a 4x-slowed phone profile (above).
+- Lighthouse's simulated mobile score is 95 locally instead of 98. Real throttling shows the same LCP. Re-measure on the live host after review before treating either number as final.
+- `hypot()` and container query units are required for the trail to draw exactly. A browser with scroll timelines but without them would compute no dash, and the line would show complete and still. That is the still picture, so nothing breaks.
+
+---
+
+## v3b (superseded by v4)
+
+### v3b, measured Wednesday, Dec 2, 2026 (America/Denver)
 
 "Before" is the first v3 build (`7fc67ed`, deployment `dpl_MhFyVyEwSBpghADQRdRAsjZTaaQT`), measured about 2:45 PM. "After" is v3b (`dbde732`, deployment `dpl_79ooxEKEKuaWaBUcES3ww6jTE7rx`, `elf-westsidecares-gg9e2rnpu-rolln.vercel.app`), measured about 3:25 PM. Both on the live host, https://westsidecares.elf.rolln.ai/, Lighthouse 13.6.0, three runs each.
 

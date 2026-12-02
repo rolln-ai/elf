@@ -76,18 +76,6 @@
   --gap-block: clamp(32px, 4vw, 56px);
   --gap-head: clamp(20px, 2.2vw, 32px);
   --gap-text: 12px;
-  --summit-h: clamp(72px, 8.4vw, 120px);
-  /* The trail (home page; docs/climb/art-direction.md, v3). Its marker rides
-     a line across the screen that starts at --trail-h0 and moves up by
-     --trail-step at each of the five climbs. A climb takes --trail-cross of
-     scrolling; the last one, up the summit, --trail-top. */
-  --trail-h0: 74dvh;
-  --trail-step: 6.8dvh;
-  --trail-cross: 180px;
-  --trail-top: 24dvh;
-  --trail-dot: 10px;
-  --trail-lead: 0px;
-  --trail-rail: calc(var(--margin) * 0.4);
   --r-photo: 14px;
   --r-panel: 18px;
   --r-btn: 12px;
@@ -105,20 +93,6 @@
 @media (min-width: 700px) {
   :root {
     --below-header: 64px;
-    /* With a leg beside every section the marker stays lower on the screen,
-       so the last leg still reaches the summit before the page ends. */
-    --trail-h0: 78dvh;
-    --trail-step: 3.6dvh;
-    --trail-cross: var(--section);
-    --trail-top: 30dvh;
-    --trail-dot: 14px;
-    --trail-lead: 90px;
-  }
-}
-/* On wide screens the trail belongs to the content block, 32 px outside it. */
-@media (min-width: 1280px) {
-  :root {
-    --trail-rail: calc(max(var(--margin), (100% - var(--max)) / 2) - 32px);
   }
 }
 

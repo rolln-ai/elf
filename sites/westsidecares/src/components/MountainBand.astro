@@ -7,13 +7,24 @@
 import Week from './Week.astro';
 import { site, hours, phoneHref } from '../lib/data';
 import { clock } from '../lib/status';
+import { range, ridgeMask, midPath, farPath, trailPath, trailLength } from '../lib/range';
 
 const first = hours.days[0];
 const opens = first ? clock(first.opens).replace(' am', '').replace(' pm', '') : '';
 const closes = first ? clock(first.closes).replace(' am', '').replace(' pm', '') : '';
 ---
 
-<section class="band" aria-labelledby="band-status" data-band>
+<div class="landscape">
+{
+  // The range behind the band, and the trail up its face (docs/climb/art-direction.md, v4). Decoration only.
+  range.enabled && (
+    <div class="range" aria-hidden="true">
+      <svg class="range__layer range__layer--far" viewBox="0 -120 1000 320" preserveAspectRatio="none" focusable="false"><path d={farPath} /></svg>
+      <svg class="range__layer range__layer--mid" viewBox="0 -120 1000 320" preserveAspectRatio="none" focusable="false"><path d={midPath} /></svg>
+    </div>
+  )
+}
+<section class="band" aria-labelledby="band-status" data-band style={`--ridge:${ridgeMask}`}>
   <div class="band__inner wrap">
     <div class="band__lead">
       <h2 class="band__status t-title" id="band-status">
@@ -41,10 +52,145 @@ const closes = first ? clock(first.closes).replace(' am', '').replace(' pm', '')
     </div>
   </div>
 </section>
+{
+  range.enabled && (
+    <div class="ascent" aria-hidden="true">
+      <svg viewBox="0 0 1000 200" preserveAspectRatio="none" focusable="false"><path d={trailPath} style={`--len:${trailLength}`} /></svg>
+    </div>
+  )
+}
+</div>
 
 <style>
+  /* ---------- the range (docs/climb/art-direction.md, v4) ----------
+     Three ridges of the logo's mountain, back to front: far, middle, and the
+     band itself. Flat tones stepped from paper to the band's green, like a
+     printed landscape. While the band passes, the ranges behind drift a
+     little against it; one fine trail draws up the front face to the summit.
+     Everything else on the page is still. */
+  .landscape {
+    /* The front ridge's height: the band's mask and every layer share it. */
+    --ridge-h: clamp(70px, 10vw, 140px);
+    /* How far the ranges drift either side of rest: the far one twice the middle. */
+    --drift: 4px;
+    --far: color-mix(in oklab, var(--sage) 30%, var(--stucco));
+    --mid: color-mix(in oklab, var(--sage) 72%, var(--stucco));
+    position: relative;
+    isolation: isolate;
+  }
+  @media (min-width: 700px) {
+    .landscape {
+      --drift: 16px;
+    }
+  }
+  /* The ranges' box: the band's ridge box, extended upward into the gap above. */
+  .range {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--ridge-h) * -0.6);
+    height: calc(var(--ridge-h) * 1.6);
+    z-index: 0;
+    pointer-events: none;
+  }
+  .range__layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .range__layer--far {
+    fill: #dcdcc6;
+    fill: var(--far);
+  }
+  .range__layer--mid {
+    fill: #b2bf91;
+    fill: var(--mid);
+  }
+  /* The trail: the band's ridge box again, over the band. */
+  .ascent {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: var(--ridge-h);
+    z-index: 2;
+    pointer-events: none;
+    /* The trail's length is measured in this box's width (see trailLength). */
+    container-type: inline-size;
+  }
+  .ascent svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: var(--paper);
+    stroke-opacity: 0.72;
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ascent path {
+    vector-effect: non-scaling-stroke;
+  }
+  @media (max-width: 699px) {
+    .ascent svg {
+      stroke-width: 1;
+    }
+  }
+
+  /* Motion, only where scroll timelines exist and motion is welcome. Without
+     it the picture is complete: the ranges at rest, the trail drawn to the top. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .range {
+        view-timeline: --range block;
+      }
+      .range__layer {
+        animation: range-drift linear both;
+        animation-timeline: --range;
+        animation-range: cover 0% cover 100%;
+      }
+      .range__layer--far {
+        --d: calc(var(--drift) * 2);
+      }
+      .range__layer--mid {
+        --d: var(--drift);
+      }
+      .ascent {
+        view-timeline: --ascent block;
+      }
+      .ascent path {
+        stroke-dasharray: var(--len) var(--len);
+        animation: range-draw linear both;
+        animation-timeline: --ascent;
+        /* From the ridge entering the lower part of the screen to its summit standing about 40% down it. */
+        animation-range: cover 15% cover 50%;
+      }
+    }
+  }
+  @keyframes range-drift {
+    from {
+      transform: translateY(calc(var(--d) * -1));
+    }
+    to {
+      transform: translateY(var(--d));
+    }
+  }
+  @keyframes range-draw {
+    from {
+      stroke-dashoffset: var(--len);
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
   .band {
     --light: 50%;
+    z-index: 1;
     --sweep: 0.13;
     position: relative;
     color: #fff;
@@ -57,8 +203,8 @@ const closes = first ? clock(first.closes).replace(' am', '').replace(' pm', '')
       radial-gradient(90% 80% at 85% 70%, #e0e3ad 0%, rgba(224, 227, 173, 0) 30%),
       linear-gradient(160deg, #0a6b53 0%, #0a755a 55%, #098666 100%);
     background-blend-mode: soft-light, normal, normal, normal, normal;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 200' preserveAspectRatio='none'%3E%3Cpath d='M0 111 L23 81 L47 62 L70 51 L93 42 L116 36 L140 40 L163 55 L186 55 L209 42 L233 35 L256 33 L279 32 L302 23 L326 16 L349 11 L372 10 L395 14 L419 20 L442 29 L465 37 L488 43 L512 48 L535 54 L558 60 L581 73 L605 81 L628 85 L651 88 L674 93 L698 105 L721 120 L744 124 L767 126 L791 128 L814 130 L837 133 L860 140 L884 150 L907 158 L930 161 L953 165 L977 168 L1000 170 L1000 200 L0 200Z'/%3E%3C/svg%3E") top / 100% clamp(70px, 10vw, 140px) no-repeat, linear-gradient(#000, #000) 0 clamp(69px, calc(10vw - 1px), 139px) / 100% 100% no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 200' preserveAspectRatio='none'%3E%3Cpath d='M0 111 L23 81 L47 62 L70 51 L93 42 L116 36 L140 40 L163 55 L186 55 L209 42 L233 35 L256 33 L279 32 L302 23 L326 16 L349 11 L372 10 L395 14 L419 20 L442 29 L465 37 L488 43 L512 48 L535 54 L558 60 L581 73 L605 81 L628 85 L651 88 L674 93 L698 105 L721 120 L744 124 L767 126 L791 128 L814 130 L837 133 L860 140 L884 150 L907 158 L930 161 L953 165 L977 168 L1000 170 L1000 200 L0 200Z'/%3E%3C/svg%3E") top / 100% clamp(70px, 10vw, 140px) no-repeat, linear-gradient(#000, #000) 0 clamp(69px, calc(10vw - 1px), 139px) / 100% 100% no-repeat;
+    -webkit-mask: var(--ridge) top / 100% var(--ridge-h) no-repeat, linear-gradient(#000, #000) 0 calc(var(--ridge-h) - 1px) / 100% 100% no-repeat;
+    mask: var(--ridge) top / 100% var(--ridge-h) no-repeat, linear-gradient(#000, #000) 0 calc(var(--ridge-h) - 1px) / 100% 100% no-repeat;
   }
   /* Outside open hours the morning light rests at the right and dims
      (the script places it there; this only lowers its strength). */

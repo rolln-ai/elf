@@ -2,6 +2,19 @@
 
 All on Wednesday, Dec 2, 2026 (America/Denver), branch `t3/day-02-westsidecares`.
 
+## v4, the range (not deployed; waiting for independent review)
+
+After Haydn's feedback on v3b (t74u): "These added animations are terrible slop. Make them better."
+
+- Removed everything v3 and v3b added: the crimson dot and its ring pulse, footsteps, the dotted route, pines, contours, the climbs across the section gaps, the margin legs, the drawing heading rules, the rising-marker logic, the green summit strip. Deleted `Stage.astro`, `Summit.astro`, `src/lib/trail.ts` and every `--trail-*` and `--summit-h` token. No walker, cairn or signpost code remains.
+- Added the range: two ridges behind the mountain band in paler greens (the logo's ridge mirrored, and wider and higher), drifting ±16 and ±32 px against the band on desktop (±4 and ±8 on phones). One fine paper line draws up the band's face to its summit with scroll.
+- The band's top edge is now a smooth curve through the logo's traced points, not straight segments.
+- At the end of the page the same ridge stands once more, small and pale, under the footer. The same trail draws to its top in ink before the page ends.
+- Everything else is still. CSS only, `transform` and `stroke-dashoffset`, behind `@supports` and `prefers-reduced-motion`.
+- Files: `src/lib/range.ts`, `src/components/RangeEnd.astro`, `src/components/MountainBand.astro`.
+- Scripts: `trail-check.mjs` rewritten for v4 (clearances, drift, complete drawing, accessibility, sideways scroll, in Chromium, WebKit and Firefox). `trail-capture.mjs` writes `evidence-v4/v4-*`.
+- Evidence: `evidence-v4/`. Design notes: `art-direction.md`, v4. Measurements: `perf.md`, v4.
+
 ## v3b, after the independent review of v3
 
 The review ([design-review-v3.md](design-review-v3.md)) passed v3 as clean but too timid, with nothing that read as climbing.

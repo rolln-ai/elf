@@ -1,0 +1,75 @@
+---
+// The close of the range (docs/climb/art-direction.md, v4): the band's ridge
+// once more, small and pale, standing on the footer, with the same trail
+// drawn to its summit as the page ends. Decoration only.
+import { endPath, trailPath, trailLength } from '../lib/range';
+---
+
+<div class="range-end" aria-hidden="true">
+  <svg class="range-end__hill" viewBox="0 0 1000 232" preserveAspectRatio="none" focusable="false"><path d={endPath} /></svg>
+  <svg class="range-end__trail" viewBox="0 0 1000 232" preserveAspectRatio="none" focusable="false"><path d={trailPath} style={`--len:${trailLength}`} /></svg>
+</div>
+
+<style is:global>
+  .range-end {
+    --ridge-h: clamp(44px, 5.6vw, 80px);
+    position: relative;
+    /* The ridge (200 units) and the ground under the trail (32 more). */
+    height: calc(var(--ridge-h) * 1.16);
+    /* The trail's length is measured in this box's width (see trailLength). */
+    container-type: inline-size;
+    /* Close under the last line: the ridge's own slope gives the air. */
+    margin-top: var(--gap-block);
+    pointer-events: none;
+  }
+  /* The ridge is the footer's top edge: no gap and no hairline between them. */
+  .page-end > .range-end + .site-footer {
+    margin-top: 0;
+    border-top: 0;
+  }
+  .range-end svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .range-end__hill {
+    fill: #dcdcc6;
+    fill: color-mix(in oklab, var(--sage) 30%, var(--stucco));
+  }
+  .range-end__trail {
+    fill: none;
+    stroke: var(--ink);
+    stroke-opacity: 0.42;
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .range-end__trail path {
+    vector-effect: non-scaling-stroke;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .range-end {
+        view-timeline: --range-end block;
+      }
+      .range-end__trail path {
+        stroke-dasharray: var(--len) var(--len);
+        animation: range-end-draw linear both;
+        animation-timeline: --range-end;
+        /* Done by the time the ridge is halfway up the screen, before the page can end. */
+        animation-range: cover 8% cover 46%;
+      }
+    }
+  }
+  @keyframes range-end-draw {
+    from {
+      stroke-dashoffset: var(--len);
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

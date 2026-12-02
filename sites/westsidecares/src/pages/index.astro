@@ -1,18 +1,16 @@
 ---
 // Home, six sections (art-direction.md §7): statement, doors and the fence
 // line; the mountain band; Get Help; Neighbors; Give Help; the community.
-// Each sits in a Stage, which draws the trail down one side of it and the
-// hillside above it (docs/climb/art-direction.md, v3). The trail ends on the
-// Summit above the footer.
+// The mountain band carries the range: the logo's ridge three times over,
+// and one fine trail up its face (docs/climb/art-direction.md, v4).
 // Every sentence is Westside CARES's own (src/content/settings/home.json).
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Doors from '../components/Doors.astro';
 import FenceLine from '../components/FenceLine.astro';
 import MountainBand from '../components/MountainBand.astro';
-import Stage from '../components/Stage.astro';
-import Summit from '../components/Summit.astro';
-import { trail, trailKeyframes } from '../lib/trail';
+import RangeEnd from '../components/RangeEnd.astro';
+import { range } from '../lib/range';
 import map from '../assets/maps/service-area.png';
 import { home, site, hours, pages, denverToday } from '../lib/data';
 import { services } from '../lib/nav';
@@ -35,9 +33,7 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
 ---
 
 <Base title="Westside CARES | Colorado Springs" description={site.summary} og="home" bodyClass="page-home">
-  {trail.enabled && <style slot="head" set:html={trailKeyframes} />}
-  {trail.enabled && <Summit slot="end" />}
-  <Stage side="left" step={0} seam="none">
+  {range.enabled && <RangeEnd slot="end" />}
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero__top">
       <div class="hero__words">
@@ -48,13 +44,9 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
     </div>
     <FenceLine portraits={home.fence} caption={home.portraitCaption} variant="hero" />
   </section>
-  </Stage>
 
-  <Stage side="right" step={1} seam="plain" over>
   <MountainBand />
-  </Stage>
 
-  <Stage side="left" step={2} seam="forest">
   <section class="home-help wrap" id="services" aria-labelledby="help-title">
     <div class="home-help__main">
       <h2 class="t-title" id="help-title">Get Help</h2>
@@ -83,9 +75,7 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
       </a>
     </aside>
   </section>
-  </Stage>
 
-  <Stage side="right" step={3} seam="treeline">
   <section class="home-neighbors" aria-labelledby="neighbors-title">
     <div class="wrap neighbors">
       <h2 class="t-title neighbors__title" id="neighbors-title">{home.neighborsTitle}</h2>
@@ -105,9 +95,7 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
     </div>
     <p class="wrap home-neighbors__more"><a href="/about/">All About Westside CARES <span class="arrow" aria-hidden="true">→</span></a></p>
   </section>
-  </Stage>
 
-  <Stage side="left" step={4} seam="contours-2">
   <section class="home-give wrap" aria-labelledby="give-title">
     <h2 class="t-title home-give__title" id="give-title">{home.giveTitle}</h2>
     <ul class="rows home-give__rows">
@@ -139,9 +127,7 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
       <p class="home-give__fact">{home.inKindFact}</p>
     </div>
   </section>
-  </Stage>
 
-  <Stage side="right" step={5} seam="contours-3" last>
   <section class="home-community wrap" aria-labelledby="communities-title">
     <h2 class="t-title" id="communities-title">{home.communitiesTitle}</h2>
     <ul class="roll">
@@ -166,7 +152,6 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
       }
     </div>
   </section>
-  </Stage>
 
   <script type="application/json" id="wsc-pantries" set:html={JSON.stringify(pantryDays).replace(/</g, '\\u003c')} />
 </Base>
@@ -198,13 +183,8 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
       grid-column: 7 / span 6;
     }
   }
-  :global(.band) {
+  :global(.landscape) {
     margin-top: var(--section);
-  }
-  /* The trail's moving pieces are wider than the page while they travel; they must never add a sideways scroll. */
-  :global(.page-home main),
-  :global(.page-home .page-end) {
-    overflow-x: clip;
   }
   .home-help,
   .home-neighbors,
@@ -434,8 +414,6 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
     display: grid;
     gap: 32px var(--gutter);
     margin-top: var(--gap-block);
-    /* Then the summit, close under the last line. The footer's own top margin is dropped on this page. */
-    margin-bottom: var(--gap-block);
   }
   .home-community__history {
     max-width: 40ch;

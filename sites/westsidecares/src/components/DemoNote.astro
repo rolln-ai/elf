@@ -1,0 +1,32 @@
+---
+// The demo disclosure, in two places:
+//   variant="banner"  a one-line strip above the header
+//   variant="footer"  "About this preview" in the footer: the open-source
+//                     repo, an offer to help, and the Elf Day series hub
+// Settings live in src/lib/demo-note.json. Base.astro and Footer.astro render
+// it only on the demo (PUBLIC_INDEXABLE not "true"), so it goes at cutover.
+// The repo link points at main and 404s until the branch is merged.
+import note from '../lib/demo-note.json';
+
+interface Props {
+  variant: 'banner' | 'footer';
+}
+const { variant } = Astro.props;
+---
+
+{
+  variant === 'banner' ? (
+    <p class="demo-note">
+      Volunteer-built preview. Official site: <a href={note.officialUrl}>{note.officialLabel}</a>.<span class="demo-note__more"> <a href="#about-preview">About this preview</a></span>
+    </p>
+  ) : (
+    <section class="about-preview" id="about-preview" aria-labelledby="about-preview-title">
+      <h2 class="about-preview__title" id="about-preview-title">
+        About this preview
+      </h2>
+      <p>
+        This is a volunteer-built preview of {note.officialLabel}, made for Elf Day. The code is open source on <a href={note.repoUrl} rel="noopener">GitHub</a>. If {note.org} would like help refining or improving it, I’m glad to help: email <a href={`mailto:${note.helpEmail}`}>{note.helpEmail}</a>. <a href={note.seriesUrl}>{note.seriesLabel}</a>
+      </p>
+    </section>
+  )
+}

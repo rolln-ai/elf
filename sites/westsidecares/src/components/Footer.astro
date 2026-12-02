@@ -1,0 +1,70 @@
+---
+// Footer: address, phone, email and hours; where to give (by name, not only
+// as logos); keep in touch; social links; and the demo note on the preview.
+import DemoNote from './DemoNote.astro';
+import { site, hours, phoneHref } from '../lib/data';
+import { indexable } from '../lib/indexing';
+
+interface Props {
+  address: string;
+}
+const { address } = Astro.props;
+const year = new Date().getFullYear();
+const social = [
+  ['Facebook', site.social.facebook],
+  ['Instagram', site.social.instagram],
+  ['Threads', site.social.threads],
+  ['LinkedIn', site.social.linkedin],
+  ['YouTube', site.social.youtube],
+] as const;
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner wrap">
+    <section class="site-footer__col" aria-labelledby="ft-visit">
+      <h2 class="site-footer__title" id="ft-visit">Westside CARES</h2>
+      <p>
+        <a href={site.mapUrl} rel="noopener">{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postalCode}</a>
+      </p>
+      <p>
+        <a href={phoneHref(site.phone)}>{site.phone}</a><br />
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+      <p>{hours.hours}<br />{hours.preference}</p>
+    </section>
+    <section class="site-footer__col" aria-labelledby="ft-help">
+      <h2 class="site-footer__title" id="ft-help">Need Help?</h2>
+      <ul class="site-footer__list">
+        <li><a href="/about/service-area-hours/">Our Service Area &amp; Hours</a></li>
+        <li><a href="/get-help/">Our Services</a></li>
+        <li><a href={site.links.rackCard}>Westside CARES’ Service Flyer<span class="sr-only"> (PDF)</span></a></li>
+      </ul>
+    </section>
+    <section class="site-footer__col" aria-labelledby="ft-give">
+      <h2 class="site-footer__title" id="ft-give">Give</h2>
+      <ul class="site-footer__list">
+        <li><a href={site.links.donate} rel="noopener">Donate now</a></li>
+        <li><a href={site.links.coloradoGives} rel="noopener">Colorado Gives</a></li>
+        <li><a href={site.links.givePikesPeak} rel="noopener">Give Pikes Peak</a></li>
+        <li><a href={site.links.emptyStockingFund} rel="noopener">Empty Stocking Fund</a></li>
+        <li><a href={site.links.shop} rel="noopener">Shop WSC Gear</a></li>
+      </ul>
+    </section>
+    <section class="site-footer__col" aria-labelledby="ft-touch">
+      <h2 class="site-footer__title" id="ft-touch">Keep in Touch!</h2>
+      <ul class="site-footer__list">
+        <li><a href="/about/news-videos/">Read Our Newsletters</a></li>
+        <li><a href={site.links.newsletter} rel="noopener">Subscribe to Our Email List</a></li>
+        <li><a href="/volunteer/">Volunteer</a></li>
+        <li><a href="/news/">News</a></li>
+      </ul>
+      <ul class="site-footer__social" aria-label="Westside CARES on social media">
+        {social.map(([label, href]) => <li><a href={href} rel="noopener">{label}</a></li>)}
+      </ul>
+    </section>
+  </div>
+  <div class="site-footer__base wrap">
+    {!indexable && <DemoNote variant="footer" />}
+    <p class="site-footer__legal">© {year} Westside CARES · {address}</p>
+  </div>
+</footer>

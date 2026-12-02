@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import HoursBlock from '../../components/HoursBlock.astro';
+
+const description = 'Westside CARES serves the west side of Colorado Springs and El Paso County: west of I-25, south of the Air Force Academy, east of the Teller County line and north of Fort Carson. Open Monday-Thursday, 9:30am-12:30pm.';
+---
+
+<Base title="Service Area and Hours" description={description} og="hours" crumbs={[['About Us', '/about/'], ['Service Area and Hours', '/about/service-area-hours/']]} bodyClass="page-hours">
+  <PageHeader title="Service Area and Hours" parent={['About Us', '/about/']} />
+  <div class="wrap">
+    <HoursBlock variant="full" id="service" />
+    <p class="closures-anchor" id="closures"></p>
+  </div>
+</Base>

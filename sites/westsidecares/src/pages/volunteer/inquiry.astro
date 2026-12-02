@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import SiteForm from '../../components/SiteForm.astro';
+import { pages } from '../../lib/data';
+
+const p = pages.volunteerInquiry;
+---
+
+<Base title={p.title} description={p.description} og="volunteer" crumbs={[['Volunteer', '/volunteer/'], [p.title, '/volunteer/inquiry/']]} bodyClass="page-inquiry">
+  <PageHeader title={p.title} lede={p.lede} parent={['Volunteer', '/volunteer/']} eyebrow={p.heading} />
+  <section class="wrap form-wrap" aria-labelledby="form-title">
+    <h2 id="form-title" class="form-wrap__title">Volunteer Inquiry form</h2>
+    <SiteForm form="volunteer" />
+  </section>
+</Base>

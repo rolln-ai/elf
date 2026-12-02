@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { pages } from '../lib/data';
+
+const p = pages.giveHelp;
+const ext = (u: string) => /^https?:/.test(u);
+---
+
+<Base title={p.title} description={p.description} og="give-help" crumbs={[['Give Help', '/give-help/']]} bodyClass="page-give-help">
+  <PageHeader title={p.title} lede={p.lede} />
+  <section class="paths wrap" aria-labelledby="paths-title">
+    <h2 class="paths__title" id="paths-title">{p.listIntro}</h2>
+    <ul class="paths__list">
+      {
+        p.paths.map((x) => (
+          <li class="paths__item">
+            <a href={x.url} rel={ext(x.url) ? 'noopener' : undefined}>{x.title}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>

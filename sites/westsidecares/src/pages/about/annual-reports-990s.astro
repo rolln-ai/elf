@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { pages } from '../../lib/data';
+
+const p = pages.reports;
+---
+
+<Base title={p.title} description={p.description} og="about" crumbs={[['About Us', '/about/'], [p.title, '/about/annual-reports-990s/']]} bodyClass="page-reports">
+  <PageHeader title={p.title} lede={p.lede} parent={['About Us', '/about/']} />
+  <div class="wrap page-main docs">
+    <section class="section" id="annual-reports" aria-labelledby="ar-title">
+      <h2 class="section__title" id="ar-title">Annual Reports</h2>
+      <ul class="doc-list">{p.annualReports.map((r) => <li><a href={r.url}>{r.label}<span class="doc-list__type"> (PDF)</span></a></li>)}</ul>
+    </section>
+    <section class="section" id="forms-990" aria-labelledby="990-title">
+      <h2 class="section__title" id="990-title">Forms 990</h2>
+      <ul class="doc-list">{p.forms990.map((r) => <li><a href={r.url}>{r.label}<span class="doc-list__type"> (PDF)</span></a></li>)}</ul>
+    </section>
+  </div>
+</Base>

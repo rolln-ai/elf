@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import HoursBlock from '../../components/HoursBlock.astro';
+import { pages, site } from '../../lib/data';
+import { nav } from '../../lib/nav';
+
+const p = pages.about;
+const items = nav[2].items.slice(1);
+---
+
+<Base title={p.title} description={p.description} og="about" crumbs={[['About Us', '/about/']]} bodyClass="page-about">
+  <PageHeader title={p.title} lede={p.lede} />
+  <section class="wrap mvv" aria-label="Mission, vision and values">
+    <dl class="mvv__list">
+      <div><dt>Our mission</dt><dd>is {site.mission}</dd></div>
+      <div><dt>Our vision</dt><dd>is {site.vision}</dd></div>
+      <div><dt>Our values</dt><dd>inform our mission delivery model: {site.values}</dd></div>
+    </dl>
+  </section>
+  <section class="paths wrap" aria-labelledby="about-more">
+    <h2 class="paths__title" id="about-more">{p.listIntro}</h2>
+    <ul class="paths__list">
+      <li class="paths__item"><a href="/get-help/">Services</a></li>
+      {items.map((i) => <li class="paths__item"><a href={i.href}>{i.label}</a></li>)}
+    </ul>
+  </section>
+  <div class="wrap"><HoursBlock /></div>
+</Base>

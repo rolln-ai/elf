@@ -1,0 +1,27 @@
+---
+// The top of an inner page: breadcrumb, title and the page's own intro.
+import { md } from '../lib/md';
+
+interface Props {
+  title: string;
+  lede?: string;
+  /** Parent section for the breadcrumb, e.g. ['Get Help', '/get-help/']. */
+  parent?: [string, string];
+  eyebrow?: string;
+}
+const { title, lede, parent, eyebrow } = Astro.props;
+---
+
+<header class="page-header wrap">
+  {
+    parent && (
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href={parent[1]}>{parent[0]}</a>
+      </nav>
+    )
+  }
+  {eyebrow && <p class="page-header__eyebrow">{eyebrow}</p>}
+  <h1 class="page-header__title">{title}</h1>
+  {lede && <div class="page-header__lede prose" set:html={md(lede)} />}
+  <slot />
+</header>

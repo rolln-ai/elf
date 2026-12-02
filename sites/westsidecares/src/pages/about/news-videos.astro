@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import VideoEmbed from '../../components/VideoEmbed.astro';
+import { pages, site } from '../../lib/data';
+
+const p = pages.newsVideos;
+const years = [...new Set(p.newsletters.map((n) => n.year))];
+const social = [
+  ['Facebook', site.social.facebook],
+  ['Instagram', site.social.instagram],
+  ['Threads', site.social.threads],
+  ['LinkedIn', site.social.linkedin],
+  ['YouTube', site.social.youtube],
+] as const;
+---
+
+<Base title={p.title} description={p.description} og="news-videos" crumbs={[['About Us', '/about/'], [p.title, '/about/news-videos/']]} bodyClass="page-news-videos">
+  <PageHeader title={p.title} lede={p.lede} parent={['About Us', '/about/']}>
+    <p class="buttons"><a class="btn btn--primary" href={site.links.newsletter} rel="noopener">{p.signupLabel}</a></p>
+  </PageHeader>
+  <div class="wrap page-main">
+    <section class="section" id="newsletters" aria-labelledby="nl-title">
+      <h2 class="section__title" id="nl-title">Newsletters</h2>
+      {
+        years.map((y) => (
+          <section class="nl-year" aria-labelledby={`nl-${y}`}>
+            <h3 class="nl-year__title" id={`nl-${y}`}>{y}</h3>
+            <ul class="doc-list">
+              {p.newsletters.filter((n) => n.year === y).map((n) => (
+                <li>
+                  <a href={n.url}>{n.title}<span class="doc-list__type"> (PDF)</span></a>
+                  {n.topics && <span class="doc-list__topics"> – {n.topics}</span>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </section>
+    <section class="section" id="videos" aria-labelledby="videos-title">
+      <h2 class="section__title" id="videos-title">Videos</h2>
+      <p>{p.videosIntro}</p>
+      <div class="videos">{p.videos.map((v) => <VideoEmbed {...v} />)}</div>
+    </section>
+    <section class="section" id="social" aria-labelledby="social-title">
+      <h2 class="section__title" id="social-title">Social Media</h2>
+      <p>{p.socialIntro}</p>
+      <ul class="social">{social.map(([l, h]) => <li><a href={h} rel="noopener">{l}</a></li>)}</ul>
+    </section>
+  </div>
+</Base>

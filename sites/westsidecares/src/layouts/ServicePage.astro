@@ -1,0 +1,36 @@
+---
+// Shared frame for the six Get Help service pages: title and intro, the
+// page's own content, the service hours and area, and the other services.
+import Base from './Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import HoursBlock from '../components/HoursBlock.astro';
+import { services } from '../lib/nav';
+
+interface Props {
+  title: string;
+  description: string;
+  lede: string;
+  og?: string;
+}
+const { title, description, lede, og = 'get-help' } = Astro.props;
+const path = Astro.url.pathname;
+const others = services.filter((s) => s.href !== path);
+---
+
+<Base title={title} description={description} og={og} crumbs={[['Get Help', '/get-help/'], [title, path]]} bodyClass="page-service">
+  <PageHeader title={title} lede={lede} parent={['Get Help', '/get-help/']} />
+  <div class="page-body wrap">
+    <div class="page-main">
+      <slot />
+    </div>
+    <aside class="page-aside">
+      <HoursBlock headingLevel={2} />
+    </aside>
+  </div>
+  <nav class="more-services wrap" aria-labelledby="more-services-title">
+    <h2 id="more-services-title" class="more-services__title">WSC Services</h2>
+    <ul>
+      {others.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+    </ul>
+  </nav>
+</Base>

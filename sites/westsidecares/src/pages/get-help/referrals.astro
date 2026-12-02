@@ -1,0 +1,12 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+import Sections from '../../components/Sections.astro';
+import { pages } from '../../lib/data';
+
+const p = pages.referrals;
+---
+
+<ServicePage title={p.title} description={p.description} lede={p.lede} og="referrals">
+  {p.listIntro && <p class="list-intro">{p.listIntro}</p>}
+  <Sections sections={p.sections} />
+</ServicePage>

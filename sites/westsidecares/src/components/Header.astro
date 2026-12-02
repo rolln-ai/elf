@@ -1,0 +1,54 @@
+---
+// Site header: logo, the three sections with their pages, Donate, and an
+// "Español" link (Google Translate's proxy; replaces the old GTranslate
+// widget without running any third-party script here).
+// Without JavaScript each section name is a plain link to its section page,
+// which lists every page in it.
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo.png';
+import { nav, sectionOf, spanishUrl } from '../lib/nav';
+import { site } from '../lib/data';
+
+const path = Astro.url.pathname;
+const current = sectionOf(path);
+const es = spanishUrl(new URL(path, Astro.site));
+---
+
+<header class="site-header">
+  <div class="site-header__inner wrap">
+    <a class="brand" href="/" aria-label="Westside CARES home">
+      <Image src={logo} alt="" width={150} height={100} widths={[150, 300]} sizes="150px" loading="eager" fetchpriority="high" class="brand__logo" />
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul class="site-nav__groups">
+        {
+          nav.map((g) => (
+            <li class:list={['site-nav__group', { 'is-current': current === g.key }]} data-group>
+              <a class="site-nav__top" href={g.href} aria-current={path === g.href ? 'page' : current === g.key ? 'true' : undefined}>
+                {g.label}
+              </a>
+              <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls={`menu-${g.key}`} hidden>
+                <span class="sr-only">Show {g.label} pages</span>
+              </button>
+              <ul class="site-nav__menu" id={`menu-${g.key}`}>
+                {g.items.map((i) => (
+                  <li>
+                    <a href={i.href} aria-current={path === i.href ? 'page' : undefined} rel={i.external ? 'noopener' : undefined}>
+                      {i.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="site-nav__extra">
+        <a class="site-nav__phone" href={`tel:+1${site.phone.replace(/\D/g, '')}`}>{site.phone}</a>
+        <a class="site-nav__lang" href={es} lang="es" hreflang="es" rel="noopener">Español</a>
+      </p>
+    </nav>
+    <a class="btn btn--donate" href="/donate/">Donate</a>
+  </div>
+</header>

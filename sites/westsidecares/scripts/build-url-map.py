@@ -244,13 +244,15 @@ def new_path_for_crawled(name):
 IMAGE_HINTS = [
     (r'^(?:nurses-wsc|fountainvalley|generic$)', '/get-help/health/'),
     (r'website-header-food|sacredheart$|stand?rews|westsidecommunitycenter|benefits-in-action|foodtrucks', '/get-help/food/'),
-    (r'^\d+[a-c]?$', '/'),  # Oct 2026 portrait series on the home page
     (r'^nurse$', '/get-help/health/'),
     (r'gethelp-food|wcc-pantry', '/get-help/food/'),
     (r'cogives|give-logo|emptystocking|esf20|indygives|bonfire', '/donate/financial/'),
     (r'^wsc-(?:icon|logo)', '/about/'),
     (r'bethany-baptist', '/about/history/'),
-    (r'wsc-front-team', '/about/membership-leadership/#staff'),
+    (r'wsc-front-team|wsc-teampic', '/about/membership-leadership/#staff'),
+    (r'wsc-frontbldg|wsc-logo|wsc-icon|cropped-wsc', '/about/'),
+    (r'shopwscgear|colorado-gives-day', '/donate/financial/'),
+    (r'esf-ppa', '/donate/financial/'),
     (r'wsc-footprint', '/about/service-area-hours/'),
     (r'lisa-and-robert', '/news/we-say-goodbye-we-say-hello/'),
 ]
@@ -265,6 +267,12 @@ for m in media:
         target, why = src, 'the re-hosted PDF'
     if not target:
         used = usage.get(stem) or usage.get(re.sub(r'-scaled$', '', stem))
+        # Header and footer images appear on every page; they belong to no
+        # one page, so the filename hints below decide. Images shown only on
+        # the home page can't redirect there (the home page is never a
+        # redirect target), so they fall through too.
+        if used and (len(used) >= 20 or used == ['_home']):
+            used = None
         if used:
             # prefer a real page over posts/archives
             cand = sorted(used, key=lambda n: (n.startswith(('category', 'news', 'uncategorized', 'events', 'home-page')), n))
@@ -275,7 +283,7 @@ for m in media:
                     break
     if not target and m['post']:
         par = page_path.get(m['post']) or post_path.get(m['post'])
-        if par:
+        if par and par != '/':
             target, why = par, 'the page this file was attached to'
     if not target and m['mime_type'].startswith('image/'):
         base = os.path.basename(stem).lower()
@@ -289,10 +297,15 @@ for m in media:
             target, why = t, 'the page for this kind of document'
     if target:
         add(old, '301', target, 'attachment', 'Media attachment page (%s). Redirects to %s.' % (m['mime_type'], why))
+    elif re.match(r'^\d+[a-c]?$', os.path.basename(stem).lower()):
+        add(old, '410', '', 'attachment', 'Media attachment page for one of the October 2026 neighbor portraits (%s). The portraits now appear on the home page, which is never a redirect target.' % os.path.basename(src))
     else:
         add(old, '410', '', 'attachment', 'Media attachment page for an image no page uses (%s).' % os.path.basename(src))
-    add('/?attachment_id=%d' % m['id'], '301', target or old, 'shortlink',
-        'WordPress attachment ID URL.' if target else 'WordPress attachment ID URL; its attachment page is 410.')
+    if target:
+        add('/?attachment_id=%d' % m['id'], '301', target, 'shortlink', 'WordPress attachment ID URL.')
+    else:
+        # No redirect rule: "/" with an unknown query string serves the home page.
+        add('/?attachment_id=%d' % m['id'], 'kept', '/', 'shortlink', 'WordPress attachment ID URL for an image with no page of its own (its attachment page is 410). With no rule it serves the home page, where the portraits appear.')
 
 # ---------------------------------------------------------------- write
 rows.sort(key=lambda r: (r[0].startswith('/?'), r[0]))

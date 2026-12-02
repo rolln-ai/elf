@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import VideoEmbed from '../../components/VideoEmbed.astro';
+import award from '../../assets/photos/kristy-robbins-award.jpg';
+import { pages } from '../../lib/data';
+import { maybeImg } from '../../lib/images';
+
+const p = pages.leadership;
+---
+
+<Base title={p.title} description={p.description} og="leadership" crumbs={[['About Us', '/about/'], [p.title, '/about/membership-leadership/']]} bodyClass="page-leadership">
+  <PageHeader title={p.title} lede={p.lede} parent={['About Us', '/about/']} />
+  <div class="wrap page-main">
+    <section class="section" id="communities" aria-labelledby="communities-title">
+      <h2 class="section__title" id="communities-title">Member Faith Communities</h2>
+      <p>{p.communitiesIntro}</p>
+      <ul class="communities">
+        {
+          p.communities.map((c) => {
+            const logo = maybeImg('communities', c.logo);
+            return (
+              <li class="community">
+                {logo && <Image class="community__logo" src={logo} alt="" widths={[96, 192]} sizes="96px" />}
+                {c.url ? <a href={c.url} rel="noopener">{c.name}</a> : <span>{c.name}</span>}
+              </li>
+            );
+          })
+        }
+      </ul>
+    </section>
+
+    <section class="section" id="board" aria-labelledby="board-title">
+      <h2 class="section__title" id="board-title">Executive Board</h2>
+      <p>{p.boardIntro}</p>
+      <dl class="board">
+        {p.board.map((b) => <div class="board__row"><dt>{b.role}</dt>{b.names.map((n) => <dd>{n}</dd>)}</div>)}
+      </dl>
+    </section>
+
+    <section class="section award" id="award" aria-labelledby="award-title">
+      <h2 class="section__title" id="award-title">{p.award.heading}</h2>
+      <figure class="figure">
+        <Image src={award} alt="Kristy Milligan and Cathy O. Robbins holding the award" widths={[480, 960]} sizes="(min-width: 960px) 480px, 92vw" />
+        <figcaption>{p.award.caption}</figcaption>
+      </figure>
+      <blockquote class="quote">
+        <p>{p.award.quote}</p>
+        <footer>{p.award.quoteBy}</footer>
+      </blockquote>
+      <p>{p.award.videoNote}</p>
+      <VideoEmbed provider="youtube" id={p.award.video} title={p.award.videoTitle} />
+    </section>
+
+    <section class="section" id="staff" aria-labelledby="staff-title">
+      <h2 class="section__title" id="staff-title">Staff</h2>
+      <p>{p.staffIntro}</p>
+      <ul class="people__list">
+        {
+          p.staff.map((s) => {
+            const img = maybeImg('team/staff', s.photo);
+            return (
+              <li class="person">
+                {img ? <Image class="person__photo" src={img} alt={`Photo of ${s.name}`} widths={[160, 320]} sizes="160px" /> : <span class="person__photo person__photo--none" aria-hidden="true" />}
+                <p class="person__name">{s.name}</p>
+                <p class="person__role">{s.role}</p>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </section>
+  </div>
+</Base>

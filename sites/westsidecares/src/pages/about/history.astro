@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import building from '../../assets/photos/building.jpg';
+import { pages } from '../../lib/data';
+import { md } from '../../lib/md';
+
+const p = pages.history;
+---
+
+<Base title={p.title} description={p.description} og="about" crumbs={[['About Us', '/about/'], ['History', '/about/history/']]} bodyClass="page-history">
+  <PageHeader title={p.title} lede={p.lede} parent={['About Us', '/about/']} />
+  <div class="wrap page-main">
+    <ol class="timeline" aria-label="Timeline">
+      {p.milestones.map((m) => <li class="timeline__item"><h2 class="timeline__year">{m.year}</h2><p>{m.text}</p></li>)}
+    </ol>
+    <section class="section" aria-labelledby="story-title">
+      <h2 class="section__title" id="story-title">How Westside CARES began</h2>
+      <div class="prose" set:html={md(p.body)} />
+    </section>
+    <figure class="figure">
+      <Image src={building} alt="The Westside CARES building at 2808 W. Colorado Avenue" widths={[640, 1280]} sizes="(min-width: 960px) 640px, 92vw" />
+      <figcaption>2808 W. Colorado Avenue, home of Westside CARES since September 2013.</figcaption>
+    </figure>
+  </div>
+</Base>

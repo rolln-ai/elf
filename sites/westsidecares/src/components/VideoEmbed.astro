@@ -1,0 +1,21 @@
+---
+// A video that loads only when someone presses play. Until then the page
+// shows the title and a play button and nothing is fetched from YouTube or
+// Vimeo. Without JavaScript the button is a plain link to the video.
+interface Props {
+  provider: 'youtube' | 'vimeo';
+  id: string;
+  title: string;
+}
+const { provider, id, title } = Astro.props;
+const watch = provider === 'youtube' ? `https://www.youtube.com/watch?v=${id}` : `https://vimeo.com/${id}`;
+const embed = provider === 'youtube' ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0` : `https://player.vimeo.com/video/${id}?autoplay=1&dnt=1`;
+---
+
+<figure class="video" data-video={embed} data-title={title}>
+  <a class="video__play" href={watch} rel="noopener">
+    <span class="video__icon" aria-hidden="true"></span>
+    <span class="video__label">Play video<span class="sr-only">: {title}</span></span>
+  </a>
+  <figcaption class="video__title">{title}</figcaption>
+</figure>

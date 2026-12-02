@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Sections from '../../components/Sections.astro';
+import { pages, site } from '../../lib/data';
+
+const p = pages.financial;
+---
+
+<Base title={p.title} description={p.description} og="donate" crumbs={[['Donate', '/donate/'], [p.title, '/donate/financial/']]} bodyClass="page-financial">
+  <PageHeader title={p.title} lede={p.lede} parent={['Donate', '/donate/']}>
+    <p class="buttons"><a class="btn btn--primary" href={site.links.donate} rel="noopener">Donate now</a></p>
+  </PageHeader>
+  <nav class="toc wrap" aria-label="On this page">
+    <ul>{p.sections.map((s) => <li><a href={`#${s.id}`}>{s.heading}</a></li>)}</ul>
+  </nav>
+  <div class="wrap page-main">
+    <Sections sections={p.sections} imageFolders={['photos']} />
+    <section class="section" id="campaigns" aria-labelledby="campaigns-title">
+      <h2 class="section__title" id="campaigns-title">Colorado Gives, Give Pikes Peak and Empty Stocking Fund</h2>
+      <ul class="campaigns">
+        {p.campaigns.map((c) => <li><a href={c.url} rel="noopener">{c.name}</a></li>)}
+      </ul>
+    </section>
+  </div>
+</Base>

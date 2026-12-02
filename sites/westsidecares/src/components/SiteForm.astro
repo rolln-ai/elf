@@ -1,0 +1,63 @@
+---
+// Renders a rebuilt form (src/lib/forms.ts) as plain HTML that posts to
+// /api/forms/<id>/. Works without JavaScript.
+import { FORMS } from '../lib/forms';
+
+interface Props {
+  form: string;
+}
+const def = FORMS[Astro.props.form];
+const fid = (n: string, i?: number) => `${def.id}-${n}${i !== undefined ? '-' + i : ''}`;
+---
+
+<form class="site-form" method="post" action={`/api/forms/${def.id}/`} id={def.anchor}>
+  <p class="site-form__note">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+  <div class="site-form__grid">
+    {
+      def.fields.map((f) =>
+        f.type === 'checkboxes' ? (
+          <fieldset class="site-form__set" aria-required={f.required ? 'true' : undefined}>
+            <legend>
+              {f.label}
+              {f.required && <span class="req" aria-hidden="true">*</span>}
+            </legend>
+            {f.options!.map((o, i) => (
+              <label class="site-form__check" for={fid(f.name, i)}>
+                <input type="checkbox" id={fid(f.name, i)} name={f.name} value={o} />
+                <span>{o}</span>
+              </label>
+            ))}
+          </fieldset>
+        ) : (
+          <div class:list={['site-form__field', { half: f.half }]}>
+            <label for={fid(f.name)}>
+              {f.label}
+              {f.required && <span class="req" aria-hidden="true">*</span>}
+            </label>
+            {f.type === 'textarea' ? (
+              <textarea id={fid(f.name)} name={f.name} rows="6" required={f.required} maxlength={f.maxLength} />
+            ) : (
+              <input id={fid(f.name)} name={f.name} type={f.type} required={f.required} maxlength={f.maxLength} autocomplete={f.autocomplete} />
+            )}
+          </div>
+        ),
+      )
+    }
+    {
+      def.check && (
+        <div class="site-form__field">
+          <label for={fid(def.check.name)}>
+            {def.check.label}
+            <span class="req" aria-hidden="true">*</span>
+          </label>
+          <input id={fid(def.check.name)} name={def.check.name} type="text" required maxlength="60" autocomplete="off" class="short" />
+        </div>
+      )
+    }
+  </div>
+  <div class="site-form__hp" aria-hidden="true">
+    <label for={fid('website')}>Leave this field empty</label>
+    <input id={fid('website')} name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <button type="submit" class="btn btn--primary">{def.submit}</button>
+</form>

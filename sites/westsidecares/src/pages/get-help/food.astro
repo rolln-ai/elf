@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import ServicePage from '../../layouts/ServicePage.astro';
+import Sections from '../../components/Sections.astro';
+import { pages } from '../../lib/data';
+import { maybeImg } from '../../lib/images';
+
+const p = pages.food;
+---
+
+<ServicePage title={p.title} description={p.description} lede={p.lede} og="food">
+  <section class="pantries" id="pantries" aria-labelledby="pantries-title">
+    <h2 class="pantries__title" id="pantries-title">{p.pantriesTitle}</h2>
+    <ol class="pantries__list">
+      {
+        p.pantries.map((x) => {
+          const img = maybeImg('pantries', x.image);
+          return (
+            <li class="pantry">
+              <h3 class="pantry__day">{x.day}</h3>
+              <p class="pantry__name"><strong>{x.name}</strong></p>
+              {x.note && <p class="pantry__note">{x.note}</p>}
+              <p class="pantry__times">{x.times.map((t, i) => (i ? [<br />, t] : t))}</p>
+              {x.directions && (
+                <p class="pantry__dir">
+                  <a href={x.directions} rel="noopener">Directions<span class="sr-only"> to {x.name}</span></a>
+                </p>
+              )}
+              {img && <Image class="pantry__img" src={img} alt="" widths={[120, 240]} sizes="120px" />}
+            </li>
+          );
+        })
+      }
+    </ol>
+  </section>
+  <Sections sections={p.sections} />
+</ServicePage>

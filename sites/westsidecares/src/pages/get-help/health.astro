@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import ServicePage from '../../layouts/ServicePage.astro';
+import Sections from '../../components/Sections.astro';
+import { pages } from '../../lib/data';
+import { maybeImg } from '../../lib/images';
+
+const p = pages.health;
+const [general, ...rest] = p.sections;
+---
+
+<ServicePage title={p.title} description={p.description} lede={p.lede} og="health">
+  <Sections sections={[general]} />
+  <section class="people" aria-labelledby="health-team-title">
+    <h2 class="people__title" id="health-team-title">Nurses and providers</h2>
+    <ul class="people__list">
+      {
+        p.team.map((t) => {
+          const img = maybeImg('team/health', t.photo);
+          return (
+            <li class="person">
+              {img ? <Image class="person__photo" src={img} alt={`Photo of ${t.name.split(',')[0]}`} widths={[160, 320]} sizes="160px" /> : <span class="person__photo person__photo--none" aria-hidden="true" />}
+              <p class="person__name">{t.name}</p>
+              <p class="person__role">{t.role}</p>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+  <Sections sections={rest} />
+</ServicePage>

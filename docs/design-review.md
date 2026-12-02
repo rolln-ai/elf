@@ -379,3 +379,25 @@ Haydn's note: the right side of the hero sat too far down next to the left, so t
 
 - Screenshots at 1440, 1280, 1100, 960, 900, 700, 600, 390, and 320, inspected for overlaps, clipping, and alignment. The sign and window tops line up at every two-column width. Nothing clips, and there's no horizontal overflow. Evidence is in [`evidence/hub-rebalance/`](evidence/hub-rebalance/): `before-*` (live elf.rolln.ai), `main-1440` (local build of main, identical to live), `after-*`, and `detail-*` (2× crops of the elf, tree, window, and lamp).
 - Lighthouse 12 on the built hub, served locally with compression: desktop 100/100/100/100 on two runs; mobile 99 then 100 for performance (LCP 1.7–1.9 s, CLS 0) and 100 for accessibility, best practices, and SEO.
+
+## Phone hero, v2 (Dec 1, 2026)
+
+Haydn's note on the live hero: "mobile maybe needs a slightly different layout with less art. I'm loving desktop now though." Build pass on Claude Opus 5.5. It is phone-only: all 118 new lines sit in one `@media (max-width: 34rem)` block at the end of `src/pages/index.astro`. No existing rule or markup changed.
+
+**On phones (≤544 px)**
+
+- Order: the kraft sign, the short lede and wall link, then the workbench tag with its button, then a small arched window on the oak ledge that closes the room.
+- The day's polaroid of WeeCycle's people is pinned to the tag's corner, so people and the CTA share the first screen.
+- Removed on phones: the lamp and cord (they crowded the nav), the elf on the sign, the tree, and the parcel. The room keeps a softer ambient wash, so there's no glow without a source.
+- The window becomes a narrow arch with one mullion and corner frost. It still shows the Front Range ridges and the plains' town lights.
+- Under 22rem the nav wraps below the logo, so the sign hangs lower and its twine clears the links.
+
+**Unchanged:** desktop and tablet are pixel-identical to the live build at 1440, 960, and 700 (0 differing pixels each).
+
+**AI-slop audit:** pass. The phone layout is the kraft sign, a paper tag with a pinned polaroid, and an oak ledge with a Front Range window. It is not a generic card stack: there are no rounded SaaS cards, gradients, or icon rows, and no new copy. No motion was added. The existing finite animations still stop under `prefers-reduced-motion`.
+
+**Checks**
+
+- Screenshots at 320, 390, and 430 show no nav collisions, clipping, or art crowding the text. Tablet and desktop were checked by pixel diff against live.
+- Mobile Lighthouse, local build served with compression: 100/100/100/100 on two runs (LCP 1.7 s, CLS 0).
+- Evidence: `evidence/hub-rebalance/mobile-v2-*`, `mobile-v1-live-390.png`, `after-1440-v2.png`, `live-1440-before-v2.png`, `tablet-v2-*`.

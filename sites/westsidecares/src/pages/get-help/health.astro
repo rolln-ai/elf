@@ -28,7 +28,7 @@ const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday'];
           const img = maybeImg('team/health', t.photo);
           return (
             <li class="person">
-              {img ? <Image class="person__photo" src={img} alt={`${t.name.split(',')[0]}, ${t.role}`} widths={[180, 360]} sizes="180px" /> : <span class="person__photo person__photo--none" aria-hidden="true" />}
+              {img ? <Image class="person__photo" src={img} alt={`${t.name.split(',')[0]}, ${t.role}`} widths={[180, 360]} sizes="180px" /> : <span class="person__photo person__photo--none" aria-hidden="true">{t.name.charAt(0)}</span>}
               <p class="person__name">{t.name}</p>
               <p class="person__role">{t.role}</p>
             </li>

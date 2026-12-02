@@ -62,7 +62,7 @@ const p = pages.leadership;
             const img = maybeImg('team/staff', s.photo);
             return (
               <li class="person">
-                {img ? <Image class="person__photo" src={img} alt={`Photo of ${s.name}`} widths={[160, 320]} sizes="160px" /> : <span class="person__photo person__photo--none" aria-hidden="true" />}
+                {img ? <Image class="person__photo" src={img} alt={`Photo of ${s.name}`} widths={[160, 320]} sizes="160px" /> : <span class="person__photo person__photo--none" aria-hidden="true">{s.name.charAt(0)}</span>}
                 <p class="person__name">{s.name}</p>
                 <p class="person__role">{s.role}</p>
               </li>

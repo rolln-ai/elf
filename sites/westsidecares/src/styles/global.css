@@ -61,7 +61,7 @@
   --max: 1360px;
   --gutter: 28px;
   --section: clamp(56px, 9vw, 128px);
-  --below-header: clamp(28px, 4vw, 56px);
+  --below-header: 32px;
   --r-photo: 14px;
   --r-panel: 18px;
   --r-btn: 12px;
@@ -75,6 +75,11 @@
   --t-small: 0.9375rem;
 
   color-scheme: light;
+}
+@media (min-width: 700px) {
+  :root {
+    --below-header: 64px;
+  }
 }
 
 *,
@@ -242,6 +247,7 @@ main > :first-child {
 }
 .prose a {
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 .prose ul,
 .prose ol {

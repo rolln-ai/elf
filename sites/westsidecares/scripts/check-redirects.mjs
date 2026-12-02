@@ -88,6 +88,8 @@ async function check(row, reqPath, variant) {
 
   if (first.status === 200) {
     if (row.status === 'kept') return out;
+    // The slash variant of a slash-only redirect ("/donate" -> "/donate/") is the target itself.
+    if (variant !== 'as published' && strip(row.new_path) === reqPath) return out;
     return fail('expected a 301, got 200');
   }
   if (![301, 308].includes(first.status)) return fail(`got ${first.status}${first.error ? ' ' + first.error : ''}`);
@@ -170,6 +172,9 @@ const now = new Date().toLocaleString('en-US', { timeZone: 'America/Denver', dat
 const md = `# Redirect check
 
 Checked ${now} (America/Denver) against ${base} with \`node scripts/check-redirects.mjs ${base}\`.
+${/localhost/.test(base) ? `
+> **Local run.** No Vercel project exists yet for this preview (Haydn deploys later). This run used \`scripts/serve-local.mjs\`, which serves the production build and applies \`vercel.json\` through Vercel's own \`@vercel/routing-utils\`, with the redirects ahead of the Astro adapter's trailing-slash rule as on Vercel. Re-run against https://westsidecares.elf.rolln.ai after the first deploy and replace this file.
+` : ''}
 
 ## Summary
 

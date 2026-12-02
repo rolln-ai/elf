@@ -84,7 +84,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         redirects.push({ source: '/', has: [{ type: 'query', key: k, value: `^${v}$` }], destination: r.new_path, statusCode: 301 });
         continue;
       }
-      const source = isFile(p) ? esc(p) : esc(trim(p)) + '{/}?';
+      // A row that only adds the trailing slash ("/donate" -> "/donate/")
+      // must match the slash-less form alone, or it would loop.
+      const slashOnly = trim(p) === trim(r.new_path.replace(/#.*$/, ''));
+      const source = isFile(p) || slashOnly ? esc(p) : esc(trim(p)) + '{/}?';
       if (seen.has(source)) continue;
       seen.add(source);
       redirects.push({ source, destination: r.new_path, statusCode: 301 });

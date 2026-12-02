@@ -3,7 +3,7 @@
 // side, uncropped and untinted, one caption under the row. The second and
 // fourth are a little shorter so the tops step like pickets. Under 700 px it
 // becomes a row the visitor swipes. Nothing moves on its own.
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import { img } from '../lib/images';
 
 interface Props {
@@ -22,14 +22,15 @@ const capId = `${id ?? variant}-caption`;
     {
       portraits.map((p, i) => (
         <li class:list={['fence__item', { 'is-short': variant === 'hero' && (i === 1 || i === 3) }]}>
-          <Image
+          <Picture
             src={img('photos/portraits', p.file)}
             alt={p.alt}
-            widths={[300, 460, 640]}
-            sizes={variant === 'hero' ? '(min-width: 1440px) 260px, (min-width: 700px) 19vw, 72vw' : '(min-width: 700px) 260px, 72vw'}
-            loading={variant === 'hero' && i === 0 ? 'eager' : variant === 'hero' && i < 5 ? 'eager' : 'lazy'}
+            formats={['avif', 'webp']}
+            widths={[260, 380, 520]}
+            sizes={variant === 'hero' ? '(min-width: 1440px) 260px, (min-width: 700px) 19vw, 70vw' : '(min-width: 700px) 260px, 70vw'}
+            loading={variant === 'hero' && i === 0 ? 'eager' : 'lazy'}
             fetchpriority={variant === 'hero' && i === 0 ? 'high' : undefined}
-            quality={variant === 'hero' && i === 0 ? 62 : 70}
+            quality={variant === 'hero' && i === 0 ? 45 : 55}
             class="fence__img"
           />
         </li>
@@ -64,7 +65,12 @@ const capId = `${id ?? variant}-caption`;
     display: flex;
     align-items: flex-end;
   }
-  .fence__img {
+  .fence__item :global(picture) {
+    display: block;
+    width: 100%;
+  }
+  .fence__img,
+  .fence__item :global(img) {
     width: 100%;
     aspect-ratio: 5 / 7;
     object-fit: cover;
@@ -85,7 +91,7 @@ const capId = `${id ?? variant}-caption`;
       align-items: end;
     }
     /* Pickets: the 2nd and 4th trim a little sky, so their tops step down. */
-    .fence--hero .is-short .fence__img {
+    .fence--hero .is-short :global(img) {
       aspect-ratio: 5 / 6.5;
     }
     .fence--gallery .fence__row {

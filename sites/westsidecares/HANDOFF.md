@@ -2,7 +2,7 @@
 
 A volunteer-built rebuild of https://www.westsidecares.org/ for Elf Day (day 2, December 2, 2026). It is a **private, noindexed preview**: nothing here touches westsidecares.org, its domain, or its donation flow, and nothing should change before Colorado Gives Day (December 8, 2026).
 
-Status: work in progress on branch `t3/day-02-westsidecares`. Sections marked _(to finish)_ are completed as the build lands.
+Status: first full preview on branch `t3/day-02-westsidecares` (draft PR, not merged, not deployed). Design and security reviews are next.
 
 ## What every old item becomes
 
@@ -14,7 +14,7 @@ Every one of the 22 WordPress pages keeps its path, so links in flyers, newslett
 
 | Old page | On the rebuild |
 | --- | --- |
-| `/` Home (logo over building photo, Get Help / Give Help buttons, 21-portrait carousel) | `/` rebuilt around their own portrait series, the mission line, the three paths (Get Help, Donate, Volunteer), hours and address, and any closure alert. The carousel becomes a static, readable set (no auto-rotation). |
+| `/` Home (logo over building photo, Get Help / Give Help buttons, 21-portrait carousel) | `/` rebuilt per the art direction: “We are glad you’re here.” (their phrase), Get Help and Give Help doors, five of their neighbor portraits along the fence, the live open status with the week and the morning rail, the six services, Neighbors (mission, vision, values, Kristy’s remark, more portraits), Give Help, and the member faith communities. Nothing auto-rotates. Two portraits (13 and 19) are left out, per the art direction, until Westside CARES says otherwise. |
 | `/get-help/` and its six service pages | Kept at the same paths. The repeated "Service Area / Service Hours / Closures / Flyer" accordion becomes one shared, always-visible block. Pantry schedule, health team, SNAP, hot meal, rent and utility rules, clothing/mail services, seasonal programs and the referral directory are CMS content. |
 | `/give-help/` | Kept. Links to Volunteer, Donate, In-kind needs, About, Newsletters and the Mailchimp sign-up. |
 | `/donate/`, `/donate/financial/`, `/donate/in-kind/` | Kept. Every giving route stays: PayPal, Colorado Gives, check by mail, stock (Raymond James, via Maryann), HCTC tax credit, IRA QCD, bequests, vehicle donation, Bonfire shop, King Soopers rewards, Amazon wish list, food/toiletry/clothing needs, Goodwill note, seasonal programs. |
@@ -32,7 +32,7 @@ Every one of the 22 WordPress pages keeps its path, so links in flyers, newslett
 | `/feed/` | Kept: an RSS feed of News. Atom and category feeds 301 to it. Per-page comment feeds 301 to their page. `/comments/feed/` is 410 (the site never had comments). |
 | WordPress sitemaps | 301 to the rebuild's `/sitemap-index.xml`. |
 | `?p=`, `?page_id=`, `?cat=`, `?attachment_id=` URLs | One 301 each to the specific page. |
-| 343 attachment pages | One 301 each to the page that shows the file, the re-hosted PDF, or the page for that kind of document. 10 are 410: images that no page uses (listed in `docs/url-map.csv`). |
+| 343 attachment pages | One 301 each to the page that shows the file, the re-hosted PDF, or the page for that kind of document. 30 are 410: 21 for the October 2026 neighbor portraits (their photos now live on the home page, which is never a redirect target) and 9 for images no page uses (listed in `docs/url-map.csv`). Their `?attachment_id=` URLs simply load the home page. |
 | 36 live PDFs linked from pages | Re-hosted at the same `/wp-content/uploads/...` path. |
 | 38 orphaned PDFs, 5 videos and 1 audio file in the media library (linked from no page) | Not re-hosted. One 301 each to the page for that kind of document (newsletters, annual reports, events, videos). They remain in Westside CARES's WordPress media library and export. |
 | Images under `/wp-content/uploads/` | Not mapped one by one (hundreds of size variants, and `robots.txt` already blocks `/wp-content/` from search engines). The images the pages use are re-served, optimized, from the rebuild's own asset paths. |
@@ -40,7 +40,7 @@ Every one of the 22 WordPress pages keeps its path, so links in flyers, newslett
 | Legacy redirects (`/give-help-get-help/...`, `/about/service-area/`, old CEO post slug, `/index.php`, `/home/`, `/donate`), Pretty Link `/lojr`, mixed-case section URLs | One 301 each, straight to the final page (no chains). |
 | Site search (`/?s=`) | Dropped. Search covered only the 2013–2021 posts. The rebuild has a News archive grouped by year and a full navigation instead. |
 
-The full map: [`docs/url-map.csv`](docs/url-map.csv) (1,070 old paths: 76 kept, 983 single-hop 301s, 11 410s). The plain list: [`docs/old-urls.txt`](docs/old-urls.txt).
+The full map: [`docs/url-map.csv`](docs/url-map.csv) (1,070 old paths: 106 kept, 933 single-hop 301s, 31 410s). The plain list: [`docs/old-urls.txt`](docs/old-urls.txt).
 
 ### Forms
 
@@ -58,10 +58,11 @@ The full map: [`docs/url-map.csv`](docs/url-map.csv) (1,070 old paths: 76 kept, 
 
 | Old embed | On the rebuild |
 | --- | --- |
-| Google Map iframe (Service Area and Hours) | The address with an "Open in Google Maps" link and their own service-area map image. No map iframe, so the strict Content-Security-Policy holds and no Google cookies load. |
-| Five YouTube videos, one Vimeo video | Each shown as a poster with its real title; the player loads only when someone presses play (privacy-enhanced `youtube-nocookie.com`). |
+| Google Map iframe (Service Area and Hours) | Their building photo with the address across its base, a Directions button to Google Maps, and their own service-area map. No map iframe, so the strict Content-Security-Policy holds and no Google cookies load. |
+| Five YouTube videos, one Vimeo video | Each shown as a play button with its real title; the player loads only when someone presses play (privacy-enhanced `youtube-nocookie.com`, Vimeo with `dnt=1`). |
 | Home photo carousel | A static set of their portraits. |
-| Closure banner | A CMS-controlled alert strip with an optional end date, so it disappears on its own. |
+| Closure banner | A CMS-controlled green alert strip above the header, with an optional last day (it hides itself) and a Dismiss button. |
+| Fourteen tinted page-header banners (`Website-Header*.jpg`) | Retired. Most are stock photos with a green-to-crimson wash. Pages use Westside CARES's own photos instead: portraits, staff, nurses, pantry buildings, the building. |
 | Google reCAPTCHA, Google Fonts | Not used. Fonts are self-hosted. |
 
 ### Outside links
@@ -72,18 +73,101 @@ Every donate, shop, wish-list, newsletter, ticket and social link listed in the 
 - **"Springs Dentistry"** in the FOSA sponsor list linked to an unrelated old post. The name stays, without that link.
 - **The X/Twitter link** stays off, as on the live site (it is commented out there). See [`docs/contacts.md`](docs/contacts.md).
 
-## Run it locally _(to finish)_
 
-## Edit content _(to finish)_
+### Copy edits, each deliberate
 
-## Deploy _(to finish)_
+The rebuild reuses Westside CARES's own words. The only changes:
 
-No Vercel project has been created yet. The preview will live at `https://westsidecares.elf.rolln.ai/` once Haydn says to deploy.
+- Buttons in sentence case ("Get Help", not "GET HELP"), and "Make a gift" for the giving button, from their heading "Make a One-time or Recurring Gift". Page titles and URLs keep "Donate".
+- "you may do so either through PayPal (the icon at the top), or through Colorado Gives (the icon at the bottom)" became "through PayPal or through Colorado Gives", because the icons moved.
+- The typo "local food panties" on Volunteer is fixed to "pantries".
+- Email addresses written with spaces to dodge scrapers ("info @ westsidecares.org") are real links.
+- A few interface labels that had no text on the old site: "Before you come", "Nurses and providers", "Availability", "Rent assistance this month", "Community giving campaigns", "Service hours". No taglines or new claims.
+- Portrait alt text describes what is visible ("A neighbor in a green cap sits with a black dog in front of a cedar fence"). No names, no needs.
 
-## Own the CMS and auth _(to finish)_
+## Run it locally
 
-## Old URLs and redirects _(to finish)_
+```sh
+cd sites/westsidecares
+fnm use                 # Node 24 (.node-version)
+pnpm install            # pnpm 12, lockfile preserved
+pnpm dev                # http://localhost:4321
+pnpm build              # static pages + the Vercel function, in .vercel/output
+node scripts/tests/status.test.mjs   # the open/closed sentence, against the art-direction cases
+```
 
-## Domain and search _(to finish)_
+Other scripts: `pnpm og` (share cards in `public/og/`), `node scripts/icons.mjs` (favicons), `pnpm url-map` (rebuild `docs/url-map.csv` from `docs/crawl/`), `pnpm redirects` (write `vercel.json` redirects and 410 endpoints), `pnpm check:redirects <base-url>`, and `node scripts/serve-local.mjs` (a local server that applies `vercel.json` the way Vercel does, for checks before a deploy).
 
-## Known gaps _(to finish)_
+## Edit content
+
+Staff edit at `/admin/`; see [docs/cms-editor-guide.md](docs/cms-editor-guide.md). Everything they change during the year is in the CMS:
+
+- **Hours and closures** (`src/content/settings/hours.json`): open days and times drive the live status; past closures drop off by themselves.
+- **Closure alert** (`settings/alert.json`): the green banner, with a last day.
+- **Home page copy** (`settings/home.json`), **contact details and links** (`settings/site.json`).
+- **Services**: every Get Help page, including the pantry schedule and the referral directory (`src/content/pages/*.json`).
+- **Events** (`src/content/events/*.md`): upcoming until they end, then "Past Events", at build time and in the browser.
+- **News** (`src/content/news/*.md`): the 29 old posts and anything new.
+- Giving pages, volunteer status, faith communities, board, staff, newsletters, reports, videos, FOSA sponsors.
+
+Settings are validated when the site builds (`src/lib/data.ts`, `src/content.config.ts`), so a bad edit fails the build instead of breaking a page. Money links may only point at the donation sites they already use (PayPal, Colorado Gives, Give Pikes Peak, Empty Stocking Fund).
+
+## Deploy
+
+**Nothing has been deployed yet.** No Vercel project exists. When Haydn says to deploy, it follows the Elf Day pattern (BUILD_STANDARD, "Deploys"): a Git-disconnected Vercel project (for example `elf-westsidecares`) linked from this folder, `vercel build --prod`, then `vercel deploy --prebuilt --prod`, and a DNS-only CNAME `westsidecares.elf` in the `rolln.ai` zone pointing at the target Vercel shows (docs/domain-cutover.md in the hub). Then:
+
+1. Check both hosts send `X-Robots-Tag: noindex, nofollow`: `curl -sI https://westsidecares.elf.rolln.ai/ | grep -i x-robots-tag`, and the same for the `*.vercel.app` host.
+2. Re-run the redirect check against the real host and replace `docs/redirect-check.md`: `pnpm check:redirects https://westsidecares.elf.rolln.ai`.
+3. Add the `*.vercel.app` host to `OLD_PREVIEW_HOSTS` in `scripts/redirects.mjs` if it should 301 to the custom domain, and re-run step 2 with `--alias`.
+
+For Westside CARES's own deployment, connect the repository to their own Vercel (or Netlify) account with Git, so every CMS publish redeploys. A daily scheduled redeploy keeps date-based content exact between edits; the browser also hides passed closures and events, so a missed rebuild is never wrong for long.
+
+## Own the CMS and auth
+
+- **CMS:** Decap CMS 3.18.0, vendored in `public/admin/decap/` with a Subresource Integrity hash, so `/admin/` loads scripts from this site only. Config is generated from `src/pages/admin/config.yml.ts`.
+- **Auth:** GitHub OAuth served by this site (`/api/auth/`, `/api/callback/`), with a state cookie and a strict CSP on the callback. No third-party auth service and no license fee. GitHub decides who can publish: anyone with write access to the content repository.
+- **Demo login is OFF.** The preview has no `GITHUB_CLIENT_ID`/`SECRET`, so sign-in answers 503 and nobody can edit the Elf Day repository through it. Westside CARES switches it on in their own project (`.env.example`).
+- **Drafts:** `editorial_workflow`, so edits open a pull request and go live on Publish.
+
+## Form email
+
+The Volunteer Inquiry form posts to `/api/forms/volunteer/` on this site. It checks a honeypot field and the old form's "In which state is Westside CARES located?" question (wrong answers get their own "We’re not interested in SPAM" message), accepts same-origin posts only, and never emails the address a visitor types. To turn sending on, set `SENDGRID_API_KEY` or `RESEND_API_KEY`, `FORMS_FROM` (a verified sender on their domain) and `FORMS_TO`. Until then it says so and gives the office phone and email. Before going live, add a Vercel Firewall rate limit on `/api/forms/` (for example 5 requests per minute per IP).
+
+## Old URLs and redirects
+
+- The crawl snapshot is in `docs/crawl/`; `scripts/build-url-map.py` turns it into `docs/url-map.csv` (one row per old path: kept, one 301 to a specific page, or 410 with a reason). Never a blanket homepage redirect; the script refuses one.
+- `pnpm redirects` writes the 301s into `vercel.json` (exact paths, one hop, `?p=`/`?page_id=` URLs as query rules on `/`) and writes a small 410 endpoint for each gone path.
+- 36 live PDFs are re-hosted at their old `/wp-content/uploads/...` paths in `public/`.
+- [docs/redirect-check.md](docs/redirect-check.md): **1,070 paths, 1,629 requests, 0 failures, 0 chains, 0 platform 308s**, run locally against the production build (no deploy yet). Re-run against the preview, and again after any domain cutover.
+
+### Add or change a redirect
+
+Edit `scripts/build-url-map.py` (or a row in `docs/url-map.csv`), run `pnpm url-map` if you edited the script, then `pnpm redirects`, build, and `pnpm check:redirects <url>`. Commit the CSV, `vercel.json` and the check.
+
+## Domain and search
+
+- The preview is **noindex everywhere**: a `noindex, nofollow` robots meta tag on every page, and an `X-Robots-Tag: noindex, nofollow` header on `*.vercel.app` and `*.elf.rolln.ai` hosts (`vercel.json`). `robots.txt` allows crawling on purpose, so search engines see the noindex.
+- **Never** point westsidecares.org at this site without Westside CARES's written agreement, and not before Colorado Gives Day (December 8, 2026).
+- **At cutover:** set `PUBLIC_INDEXABLE=true` and `SITE_URL=https://www.westsidecares.org` in their project. That removes the robots meta tag and the preview banner and note. The `X-Robots-Tag` header rules only match demo hosts, so they never reach their domain. Then submit `/sitemap-index.xml` in Google Search Console and re-run the redirect check on the real domain.
+- **SEO and sharing:** unique titles and descriptions from their copy, canonical URLs, a sitemap, Open Graph and X cards per section (`public/og/`, made by `pnpm og`), and JSON-LD: NGO on every page, BreadcrumbList on inner pages, Place with opening hours on Service Area and Hours, Event for upcoming events, NewsArticle on posts.
+
+### The demo note
+
+Every page carries a one-line "Volunteer-built preview" banner and an "About this preview" note in the footer, from `src/lib/demo-note.json`: the code on GitHub (`https://github.com/rolln-ai/elf/tree/main/sites/westsidecares`, which 404s until this branch is merged, as expected), an offer to help at haydn@rolln.ai, and "See the other Colorado Front Range nonprofit sites in this series." linking https://elf.rolln.ai/. Both disappear when `PUBLIC_INDEXABLE=true`.
+
+## Known gaps and questions for Westside CARES
+
+- **Medicaid days conflict on their site.** Food says Benefits in Action helps with Medicaid on Wednesday and Thursday; Health says Monday and Tuesday, not Wednesday or Thursday. Both are shown as published; the Health availability table follows the Health page.
+- **Four faith-community links** pointed at another church's site (see above). Names kept, links left off until confirmed.
+- **Portraits 13 and 19** are not used (art direction §10: a rude novelty on one bike; a shirt naming a gang on the other). Their call.
+- **Photographer credit and the Photo Shoot Day caption** are unconfirmed, so the caption is "Our neighbors".
+- **No vector logo** in their files; the site uses their 897 px PNG.
+- **Events:** both 2026 events (FOSA June 13, creek clean-up May 31) are past, so the Events page says nothing is upcoming. The old site still listed them as upcoming.
+- **Performance:** local mobile Lighthouse on the home page is 94 (desktop 100; `/get-help/`, `/get-help/food/`, `/donate/financial/` are 100), with a simulated LCP of about 3.1 s on the home page against the 2.5 s target. Re-measure on Vercel's CDN after deploy.
+- **Phone home height** is 7,520 px including about 180 px of preview-only banner and note (target 7,500 without them).
+- **The X/Twitter account** exists but the site doesn't show it (docs/contacts.md).
+- **Usage ledger** (`usage.json`) and the after captures come at ship time, after the design and security reviews.
+
+## Design and security reviews
+
+Not run yet. The manager runs separate design-review and security-review threads next; their findings go in `docs/design-review.md` and `docs/security-review.md`, and this thread fixes them before anything ships.

@@ -1,6 +1,6 @@
 # The climb: performance
 
-Measured Wednesday, Dec 2, 2026 (America/Denver), on local production builds (`pnpm build`), before and after the change. "Before" is commit `9d5dca4`. Both builds were served by the same plain static server (`python3 -m http.server`, no compression), so the two columns are comparable with each other but not with the live-host figures in [../lighthouse.md](../lighthouse.md), where Vercel compresses and caches.
+Measured Wednesday, Dec 2, 2026 (America/Denver), on local production builds (`pnpm build`), before and after the change. "Before" is commit `9d5dca4`. "After" is the build revised for the design review (the first round, `657ecb0`, measured the same). For the Lighthouse and scroll-trace runs both builds were served by `python3 -m http.server`, which does not compress, so the two columns are comparable with each other but not with the live host. (`scripts/serve-local.mjs`, which gzips and applies `vercel.json`, was used for the screenshots and the redirect check.) Live-host Lighthouse is at the end of this file.
 
 ## Lighthouse, mobile profile, home page
 
@@ -8,14 +8,14 @@ Lighthouse 13.6.0, default mobile emulation (Moto G Power, simulated slow 4G, 4x
 
 | | Before (3 runs) | After (3 runs) |
 | --- | --- | --- |
-| Performance score | 92, 93, 93 | 92, 93, 93 |
-| LCP | 3.30 s, 3.23 s, 3.23 s | 3.30 s, 3.23 s, 3.23 s |
-| CLS | 0, 0.0007, 0 | 0.0007, 0.0007, 0 |
+| Performance score | 92, 93, 93 | 93, 93, 93 |
+| LCP | 3.30 s, 3.23 s, 3.23 s | 3.23 s, 3.23 s, 3.23 s |
+| CLS | 0, 0.0007, 0 | 0.0007, 0, 0.0007 |
 | Total blocking time | 0, 13, 0 ms | 0, 0, 0 ms |
 | First contentful paint | 1.08 s, 1.06 s, 1.06 s | 1.06 s, 1.06 s, 1.06 s |
 | Accessibility score | 100 | 100 |
 
-No change. The 0.0007 shift shows up in both builds, so it is not from the climb. The local LCP is higher than the 2.0 s measured on the live host because this server sends everything uncompressed. Lighthouse has to be re-run on the live host after the deploy.
+No change. The 0.0007 shift shows up in both builds, so it is not from the climb. The local LCP is higher than the 2.0 s measured on the live host because this server sends everything uncompressed.
 
 ## Scripted scroll, phone profile
 
@@ -36,9 +36,9 @@ Every frame landed on the 60 Hz tick in both builds. This is headless Chromium o
 
 | | Size | Gzipped |
 | --- | --- | --- |
-| Layer markup (inline SVG and links) | 5.0 KB | 1.5 KB |
-| Script (`/_astro/Climb.astro_astro_type_script_*.js`, home page only) | 2.7 KB | 1.3 KB |
-| CSS, inlined with the page's styles | about 4 KB | about 1 KB |
+| Layer markup (inline SVG and links) | 5.4 KB | 1.6 KB |
+| Script (`/_astro/Climb.astro_astro_type_script_*.js`, home page only) | 3.2 KB | 1.5 KB |
+| CSS, inlined with the page's styles | about 5 KB | about 1.2 KB |
 | Images, fonts, third-party requests | none | none |
 
 One extra request on the home page (the script, a deferred module). Other pages are unchanged.
@@ -49,7 +49,8 @@ One extra request on the home page (the script, a deferred module). Other pages 
 - One passive `scroll` listener, bound only while the layer is within a quarter of a screen of the viewport (IntersectionObserver), and removed when it leaves.
 - One `requestAnimationFrame` per scroll event at most. The loop stops when the walkers have caught up with the scroll position.
 - One `getBoundingClientRect` read per frame, before any write. Sizes are measured on start and on resize, never in the loop.
-- With `prefers-reduced-motion: reduce` it binds nothing and writes nothing.
+- The easing is time-based, so it settles the same at 60 and 120 Hz.
+- With `prefers-reduced-motion: reduce` it binds nothing, starts no timer and writes nothing.
 
 ## Checks
 
@@ -58,8 +59,19 @@ One extra request on the home page (the script, a deferred module). Other pages 
 - `pnpm check:redirects http://localhost:4330` (local `serve-local.mjs`): 1,070 paths, 1,629 requests, 0 failed, 0 platform 308s. `vercel.json` is unchanged, including the CSP and its hash.
 - Chromium, WebKit and Firefox (Playwright builds) render the layer the same at 1440 and 390. No sideways scroll at 320, 390 or 1440.
 
+## The 72 px of page height that appears mid-scroll on phones
+
+The design review saw the phone home page grow by 72 px partway down. It is not from the climb. `Header.astro` adds `padding-bottom` to the body when the Get Help / Give Help dock appears (`html.dock-on body`), so the dock never covers the footer. Measured at 390×844 after scrolling 1,400 px:
+
+| | At load | After the dock appears | Body padding |
+| --- | --- | --- | --- |
+| Before, `9d5dca4` | 7,519 px | 7,591 px | 72 px |
+| After | 7,561 px | 7,633 px | 72 px |
+
+The padding is added at the bottom of the page, below everything on screen, so nothing visible moves and it registers no layout shift. Left as it is.
+
 ## Tradeoffs
 
-- **Phone page height.** The layer adds 36 px to the phone home page: 7,519 to 7,555 px here (preview banner and note included). The Day 2 art direction's target was 7,500. The boards need 44 px of height plus a post above the ridge, and I did not shrink tap targets or restyle the band to win it back.
+- **Phone page height.** The layer adds 42 px to the phone home page: 7,519 to 7,561 px here (preview banner and note included). The Day 2 art direction's target was 7,500. The boards need 44 px of height plus a post above the ridge, and I did not shrink tap targets or restyle the band to win it back.
 - **Desktop spacing.** The stucco gap between the portrait caption and the ridge grows from 128 px to 152 px at 1440, to make room for the boards.
 - **Video format.** The scroll-throughs are WebM (VP8) because the only ffmpeg on this Mac is Playwright's, which has no H.264 or GIF encoder. GitHub plays WebM inline.

@@ -17,6 +17,8 @@ if (el && 'IntersectionObserver' in window) {
   const far = q<SVGElement>('[data-climb-far]');
   const stepA = q<SVGElement>('[data-climb-step="a"]');
   const stepB = q<SVGElement>('[data-climb-step="b"]');
+  const signs = [...el.querySelectorAll<HTMLElement>('[data-climb-sign]')];
+  const touch = matchMedia('(pointer: coarse)');
   const front = q<HTMLElement>('.climb__front');
   const band = document.querySelector<HTMLElement>('[data-band]');
   const ridge = (el.dataset.ridge || '').split(' ').map((p) => p.split(',').map(Number) as [number, number]);
@@ -44,6 +46,10 @@ if (el && 'IntersectionObserver' in window) {
   let start = 0; // the trailhead x, in px
   let parkY = 0;
   let sunSize = 0;
+  let home = 0; // where the ridge top sits on the page, in px from the top of the document
+  let posts: number[] = []; // each signpost's x, in px
+  let last = 0; // time of the last frame
+  let clock = 0;
   let light = '';
   const sunY = sun ? sun.style.getPropertyValue('--sun-y') : '';
 
@@ -55,14 +61,24 @@ if (el && 'IntersectionObserver' in window) {
     start = Math.min(w - 28, w * 0.955);
     parkY = (ridgeY((park / w) * 1000) / 200) * h;
     sunSize = sun ? sun.offsetWidth : 0;
+    home = front.getBoundingClientRect().top + window.scrollY;
+    posts = signs.map((s) => s.offsetLeft);
   }
 
-  /** Where the scroll says the walkers are: 0 as the ridge comes in at the bottom, 1 when it is well up the screen. */
+  /**
+   * Where the scroll says the walkers are: 0 at the trailhead, 1 at the top.
+   * The walk starts as the ridge comes in at the bottom of the screen, or, on a
+   * tall screen that already shows the ridge, at the top of the page. It ends
+   * when the ridge is well up the screen. Phones get a longer walk, so it
+   * lasts through a flick.
+   */
   function target() {
     if (!front) return 1;
     const top = front.getBoundingClientRect().top;
     const vh = window.innerHeight;
-    return clamp((vh * 0.97 - top) / (vh * 0.56));
+    const from = Math.min(vh * 0.97, home);
+    const span = Math.max(120, Math.min(vh * (w < 700 ? 0.8 : 0.56), from - vh * 0.12));
+    return clamp((from - top) / span);
   }
 
   /** The sun stands where the band's light is (site.ts places that by the clock). Placed, not animated. */
@@ -79,7 +95,12 @@ if (el && 'IntersectionObserver' in window) {
     if (!walkers || !walked || !walkedInner) return;
     const x = start + (park - start) * p;
     const y = (ridgeY((x / w) * 1000) / 200) * h;
-    walkers.style.transform = `translate3d(${(x - park).toFixed(1)}px,${(y - parkY).toFixed(1)}px,0)`;
+    // A small step up over each post's dot, so the walkers go past the signposts and not through them.
+    let hop = 0;
+    for (const s of posts) hop = Math.max(hop, 1 - Math.abs(x - s) / 16);
+    hop = hop > 0 ? 3 * hop * hop * (3 - 2 * hop) : 0;
+    walkers.style.transform = `translate3d(${(x - park).toFixed(1)}px,${(y - parkY - hop).toFixed(1)}px,0)`;
+    signs.forEach((s, i) => s.classList.toggle('is-passed', p > 0.985 || x <= posts[i] + 2));
     // The walked trail is a window that opens from the trailhead to the walkers.
     walked.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
     walkedInner.style.transform = `translate3d(${(-x).toFixed(1)}px,0,0)`;
@@ -97,15 +118,21 @@ if (el && 'IntersectionObserver' in window) {
     el!.classList.toggle('is-arrived', p > 0.985);
   }
 
-  function tick() {
+  function tick(now: number) {
     frame = 0;
     if (!live) return;
     const goal = target();
     // Ease toward the scroll position so a mouse wheel's jumps read as walking.
-    shown = shown < 0 ? goal : shown + (goal - shown) * 0.16;
+    // Time-based, so 60 and 120 Hz screens settle alike; shorter under a finger,
+    // where the scroll is already smooth and lag reads as falling behind.
+    const dt = last ? Math.min(64, now - last) : 16.7;
+    last = now;
+    const k = 1 - Math.exp(-dt / (touch.matches ? 38 : 95));
+    shown = shown < 0 ? goal : shown + (goal - shown) * k;
     if (Math.abs(goal - shown) < 0.0015) shown = goal;
     draw(shown);
     if (shown !== goal) frame = requestAnimationFrame(tick);
+    else last = 0;
   }
   const request = () => {
     if (!frame && live) frame = requestAnimationFrame(tick);
@@ -120,6 +147,7 @@ if (el && 'IntersectionObserver' in window) {
     if (on === near) return;
     near = on;
     if (on) {
+      measure();
       placeSun();
       window.addEventListener('scroll', request, { passive: true });
       request();
@@ -138,6 +166,8 @@ if (el && 'IntersectionObserver' in window) {
     shown = -1;
     io.observe(el!);
     window.addEventListener('resize', onResize, { passive: true });
+    // The clock moves the band's light once a minute; follow it while in view.
+    clock = window.setInterval(() => near && placeSun(), 60_000);
   }
   function stop() {
     if (!live) return;
@@ -145,8 +175,11 @@ if (el && 'IntersectionObserver' in window) {
     io.disconnect();
     listen(false);
     window.removeEventListener('resize', onResize);
+    clearInterval(clock);
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
+    last = 0;
+    signs.forEach((s) => s.classList.remove('is-passed'));
     el!.classList.remove('is-live', 'is-arrived');
     [walkers, walked, walkedInner, sun, far].forEach((n) => n?.style.removeProperty('transform'));
     [stepA, stepB].forEach((n) => n?.style.removeProperty('opacity'));
@@ -161,6 +194,4 @@ if (el && 'IntersectionObserver' in window) {
   const sync = () => (reduce.matches ? stop() : go());
   reduce.addEventListener('change', sync);
   sync();
-  // The clock moves the band's light once a minute; follow it while in view.
-  setInterval(() => near && placeSun(), 60_000);
 }

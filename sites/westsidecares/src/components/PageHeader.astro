@@ -22,6 +22,6 @@ const { title, lede, parent, eyebrow } = Astro.props;
   }
   {eyebrow && <p class="page-header__eyebrow">{eyebrow}</p>}
   <h1 class="page-header__title">{title}</h1>
-  {lede && <div class="page-header__lede prose" set:html={md(lede)} />}
+  {lede && <div class:list={['page-header__lede', 'prose', { 'is-long': lede.length > 300 }]} set:html={md(lede)} />}
   <slot />
 </header>

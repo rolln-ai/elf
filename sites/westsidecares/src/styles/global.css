@@ -463,6 +463,10 @@ a:focus-visible .arrow,
   line-height: 1.35;
   max-width: 36ch;
 }
+/* The sentence that introduces a list sits one step above it, on every hub. */
+.page-main .list-intro + .rows {
+  margin-top: 20px;
+}
 
 /* ---------- status pieces ---------- */
 .chip {
@@ -577,9 +581,15 @@ a:focus-visible .arrow,
   border-radius: 50%;
   background: var(--paper);
 }
+/* No photo yet: their initial in the voice face, not an empty disc. */
 .person__photo--none {
-  display: block;
+  display: grid;
+  place-items: center;
   border: 1px solid var(--line);
+  font-family: var(--serif);
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--ink-2);
 }
 .person__name {
   margin: 12px 0 0;
@@ -738,7 +748,8 @@ a:focus-visible .arrow,
   display: flex;
   gap: 12px;
   align-items: flex-start;
-  min-height: 36px;
+  min-height: 44px;
+  padding-block: 9px;
   font-weight: 400 !important;
 }
 .site-form__check input {

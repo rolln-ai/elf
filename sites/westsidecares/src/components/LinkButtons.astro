@@ -16,6 +16,9 @@ const give = (u: string) => {
     return false;
   }
 };
+// One filled crimson button per group: the first giving link. Any other
+// giving link in the same row is an ink outline (art-direction.md §6).
+const firstGive = links.findIndex((l) => give(l.url));
 const external = (u: string) => /^https?:\/\//.test(u);
 const pdf = (u: string) => /\.pdf($|[?#])/i.test(u);
 ---
@@ -23,8 +26,8 @@ const pdf = (u: string) => /\.pdf($|[?#])/i.test(u);
 {
   links.length > 0 && (
     <p class:list={['buttons', cls]}>
-      {links.map((l) => (
-        <a class:list={['btn', { 'btn--give': give(l.url) }]} href={l.url} rel={external(l.url) ? 'noopener' : undefined}>
+      {links.map((l, i) => (
+        <a class:list={['btn', { 'btn--give': i === firstGive }]} href={l.url} rel={external(l.url) ? 'noopener' : undefined}>
           {l.label}
           {pdf(l.url) && <span class="sr-only"> (PDF)</span>}
         </a>

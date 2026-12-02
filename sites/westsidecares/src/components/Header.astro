@@ -1,54 +1,298 @@
 ---
-// Site header: logo, the three sections with their pages, Donate, and an
-// "Español" link (Google Translate's proxy; replaces the old GTranslate
-// widget without running any third-party script here).
-// Without JavaScript each section name is a plain link to its section page,
-// which lists every page in it.
+// Header (art-direction.md §6): logo, Get Help, Give Help, About, Events,
+// Shop WSC Gear, the open chip and a crimson "Make a gift". Under 1100 px the
+// links move into a Menu sheet that also lists every page. "Español" opens the
+// page through Google Translate (it replaces the old GTranslate widget; no
+// third-party script runs here).
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo.png';
+import StatusChip from './StatusChip.astro';
 import { nav, sectionOf, spanishUrl } from '../lib/nav';
-import { site } from '../lib/data';
+import { site, phoneHref } from '../lib/data';
 
 const path = Astro.url.pathname;
 const current = sectionOf(path);
 const es = spanishUrl(new URL(path, Astro.site));
+const top = [
+  { label: 'Get Help', href: '/get-help/', key: 'get-help' },
+  { label: 'Give Help', href: '/give-help/', key: 'give-help' },
+  { label: 'About', href: '/about/', key: 'about' },
+  { label: 'Events', href: '/about/events/', key: 'events' },
+];
+const isCurrent = (k: string) => (k === 'events' ? path.startsWith('/about/events/') : k === 'about' ? current === 'about' && !path.startsWith('/about/events/') : current === k);
 ---
 
 <header class="site-header">
-  <div class="site-header__inner wrap">
-    <a class="brand" href="/" aria-label="Westside CARES home">
-      <Image src={logo} alt="" width={150} height={100} widths={[150, 300]} sizes="150px" loading="eager" fetchpriority="high" class="brand__logo" />
+  <div class="site-header__bar wrap">
+    <a class="brand" href="/">
+      <Image src={logo} alt="Westside CARES home" width={102} height={68} widths={[102, 204]} sizes="102px" loading="eager" class="brand__logo" />
     </a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav class="site-nav" id="site-nav" aria-label="Main">
-      <ul class="site-nav__groups">
+    <nav class="topnav" aria-label="Main">
+      <ul>
         {
-          nav.map((g) => (
-            <li class:list={['site-nav__group', { 'is-current': current === g.key }]} data-group>
-              <a class="site-nav__top" href={g.href} aria-current={path === g.href ? 'page' : current === g.key ? 'true' : undefined}>
-                {g.label}
+          top.map((t) => (
+            <li>
+              <a href={t.href} aria-current={path === t.href ? 'page' : isCurrent(t.key) ? 'true' : undefined}>
+                {t.label}
               </a>
-              <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls={`menu-${g.key}`} hidden>
-                <span class="sr-only">Show {g.label} pages</span>
-              </button>
-              <ul class="site-nav__menu" id={`menu-${g.key}`}>
-                {g.items.map((i) => (
-                  <li>
-                    <a href={i.href} aria-current={path === i.href ? 'page' : undefined} rel={i.external ? 'noopener' : undefined}>
-                      {i.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
             </li>
           ))
         }
+        <li><a href={site.links.shop} rel="noopener">Shop WSC Gear</a></li>
       </ul>
-      <p class="site-nav__extra">
-        <a class="site-nav__phone" href={`tel:+1${site.phone.replace(/\D/g, '')}`}>{site.phone}</a>
-        <a class="site-nav__lang" href={es} lang="es" hreflang="es" rel="noopener">Español</a>
-      </p>
     </nav>
-    <a class="btn btn--donate" href="/donate/">Donate</a>
+    <div class="site-header__actions">
+      <StatusChip />
+      <a class="btn btn--give site-header__gift" href={site.links.donate} rel="noopener">Make a gift</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet">Menu</button>
+    </div>
+  </div>
+  <div class="menu-sheet" id="menu-sheet" hidden>
+    <div class="menu-sheet__inner wrap">
+      {
+        nav.map((g) => (
+          <section class="menu-sheet__group" aria-labelledby={`ms-${g.key}`}>
+            <h2 class="menu-sheet__title" id={`ms-${g.key}`}>
+              <a href={g.href}>{g.label}</a>
+            </h2>
+            <ul>
+              {g.items.slice(1).map((i) => (
+                <li>
+                  <a href={i.href} rel={i.external ? 'noopener' : undefined} aria-current={path === i.href ? 'page' : undefined}>
+                    {i.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+      <p class="menu-sheet__extra">
+        <a href={phoneHref(site.phone)}>Call {site.phone}</a>
+        <a href={es} lang="es" hreflang="es" rel="noopener">Español</a>
+      </p>
+    </div>
   </div>
 </header>
+
+<nav class="dock" aria-label="Get Help or Give Help" data-dock>
+  <a class="btn btn--help" href="/get-help/">Get Help</a>
+  <a class="btn btn--give" href="/give-help/">Give Help</a>
+</nav>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 20;
+    background: var(--stucco);
+  }
+  .site-header__bar {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: 92px;
+    padding-block: 12px;
+  }
+  .brand {
+    flex: none;
+    display: block;
+    border-radius: 8px;
+  }
+  .brand__logo {
+    width: 102px;
+    height: 68px;
+  }
+  .topnav {
+    margin-left: auto;
+  }
+  .topnav ul {
+    display: flex;
+    gap: clamp(14px, 1.6vw, 28px);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .topnav a {
+    display: inline-block;
+    padding: 10px 0;
+    font-weight: 600;
+    font-size: var(--t-label);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .topnav a:hover,
+  .topnav a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .menu-btn {
+    display: none;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 2px solid var(--ink);
+    border-radius: var(--r-btn);
+    background: transparent;
+    color: var(--ink);
+    font: 600 var(--t-label) / 1 var(--sans);
+    cursor: pointer;
+  }
+  .menu-sheet {
+    border-top: 1px solid var(--line);
+    background: var(--stucco);
+  }
+  .menu-sheet[hidden] {
+    display: none;
+  }
+  .menu-sheet__inner {
+    display: grid;
+    gap: 28px;
+    padding-block: 24px 32px;
+  }
+  .menu-sheet__title {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+  }
+  .menu-sheet__title a {
+    text-decoration: none;
+  }
+  .menu-sheet ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .menu-sheet li a {
+    display: block;
+    padding: 9px 0;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .menu-sheet li a:hover {
+    text-decoration: underline;
+  }
+  .menu-sheet__extra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    margin: 0;
+    font-weight: 600;
+  }
+  @media (min-width: 700px) {
+    .menu-sheet__inner {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .menu-sheet__extra {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 1099px) {
+    .topnav {
+      display: none;
+    }
+    .site-header__actions {
+      margin-left: auto;
+    }
+    .menu-btn {
+      display: inline-flex;
+    }
+  }
+  @media (max-width: 699px) {
+    .site-header__bar {
+      min-height: 72px;
+      gap: 10px;
+    }
+    .brand__logo {
+      width: 75px;
+      height: 50px;
+    }
+    .site-header__actions {
+      gap: 8px;
+    }
+    .site-header__gift {
+      padding-inline: 14px;
+      white-space: nowrap;
+    }
+  }
+  @media (max-width: 459px) {
+    .site-header__bar {
+      gap: 6px;
+    }
+    .brand__logo {
+      width: 66px;
+      height: 44px;
+    }
+    .site-header__actions {
+      gap: 6px;
+    }
+    .site-header__actions :global(.chip) {
+      min-height: 38px;
+      padding: 4px 10px;
+      gap: 6px;
+      font-size: 0.875rem;
+    }
+    .site-header__gift,
+    .menu-btn {
+      min-height: 44px;
+      padding: 6px 10px;
+      font-size: 0.875rem;
+      white-space: nowrap;
+    }
+  }
+  @media (max-width: 359px) {
+    .brand__logo {
+      width: 54px;
+      height: 36px;
+    }
+    .site-header__actions :global(.chip::before) {
+      display: none;
+    }
+    .site-header__bar,
+    .site-header__actions {
+      gap: 4px;
+    }
+    .site-header__bar {
+      padding-inline: 12px;
+    }
+    .site-header__actions :global(.chip) {
+      padding: 4px 7px;
+      font-size: 0.8125rem;
+    }
+    .site-header__gift,
+    .menu-btn {
+      padding: 6px 7px;
+      font-size: 0.8125rem;
+    }
+  }
+  /* Phones: after the doors scroll away, Get Help and Give Help dock at the bottom. */
+  .dock {
+    display: none;
+  }
+  @media (max-width: 699px) {
+    :global(html.js) .dock {
+      position: fixed;
+      inset: auto 0 0 0;
+      z-index: 30;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 10px var(--margin) calc(10px + env(safe-area-inset-bottom));
+      background: var(--stucco);
+      border-top: 1px solid var(--line);
+      transform: translateY(110%);
+      visibility: hidden;
+      transition: transform 0.2s ease, visibility 0.2s;
+    }
+    :global(html.dock-on) .dock {
+      transform: none;
+      visibility: visible;
+    }
+    :global(html.dock-on) body {
+      padding-bottom: 72px;
+    }
+  }
+</style>

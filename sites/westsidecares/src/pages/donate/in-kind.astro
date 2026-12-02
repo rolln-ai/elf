@@ -9,7 +9,24 @@ const p = pages.inKind;
 
 <Base title={p.title} description={p.description} og="donate" crumbs={[['Donate', '/donate/'], [p.title, '/donate/in-kind/']]} bodyClass="page-in-kind">
   <PageHeader title={p.title} lede={p.lede} parent={['Donate', '/donate/']} />
-  <div class="wrap page-main">
+  <div class="wrap page-main in-kind">
     <Sections sections={p.sections} />
   </div>
 </Base>
+
+<style>
+  /* The needs lists as columns of plain text. No icons, no checkmarks. */
+  @media (min-width: 700px) {
+    .in-kind :global(#food .prose ul),
+    .in-kind :global(#clothing .prose ul:first-of-type) {
+      columns: 2;
+      column-gap: var(--gutter);
+    }
+  }
+  .in-kind :global(.prose li) {
+    break-inside: avoid;
+  }
+  .in-kind {
+    max-width: 960px;
+  }
+</style>

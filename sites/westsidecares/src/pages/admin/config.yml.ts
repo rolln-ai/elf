@@ -75,7 +75,7 @@ collections:
         file: ${c}/settings/hours.json
         fields:
           - ${str('hours', 'Hours, one line')}
-          - { name: days, label: "Hours by day", widget: list, fields: [${str('day', 'Day')}, ${str('time', 'Time')}] }
+          - { name: days, label: "Open days and times (drives the “Open today until …” line)", widget: list, summary: "{{fields.day}} {{fields.opens}}–{{fields.closes}}", fields: [{ name: day, label: "Day", widget: select, options: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday] }, ${str('opens', 'Opens (24-hour, e.g. 09:30)', "pattern: ['^\\d{2}:\\d{2}$', 'Use HH:MM, e.g. 09:30']")}, ${str('closes', 'Closes (24-hour, e.g. 12:30)', "pattern: ['^\\d{2}:\\d{2}$', 'Use HH:MM, e.g. 12:30']")}] }
           - ${str('preference', 'Note under the hours')}
           - { name: closures, label: "Closures", widget: list, summary: "{{fields.date}} · {{fields.label}}", hint: "Past dates drop off the site by themselves.", fields: [${dateOnly('date', 'Date')}, ${str('label', 'What')}, { name: kind, label: "Kind", widget: select, options: [{ label: "Holiday", value: holiday }, { label: "Staff training", value: training }], default: holiday }] }
           - ${txt('closuresNote', 'Closures note')}
@@ -95,12 +95,24 @@ collections:
         file: ${c}/settings/home.json
         fields:
           - ${str('headline', 'Headline')}
-          - ${txt('intro', 'Sentence under the headline')}
-          - { name: getHelp, label: "Get Help card", widget: object, fields: [${str('title', 'Title')}, ${txt('text', 'Text')}, ${str('label', 'Button text')}] }
-          - { name: giveHelp, label: "Give Help card", widget: object, fields: [${str('title', 'Title')}, ${txt('text', 'Text')}, ${str('label', 'Button text')}] }
-          - ${str('servicesTitle', 'Line above the list of services')}
-          - ${str('portraitsAlt', 'Description of the portrait set')}
-          - ${strList('portraits', 'Portraits, in order', 'hint: "File names in src/assets/photos/portraits, e.g. portrait-14."')}
+          - ${str('lede', 'Line under the headline')}
+          - { name: getHelp, label: "Get Help door", widget: object, fields: [${str('title', 'Title')}, ${txt('text', 'Sentence')}, ${str('label', 'Button text')}] }
+          - { name: giveHelp, label: "Give Help door", widget: object, fields: [${str('title', 'Title')}, ${txt('text', 'Sentence')}, ${str('short', 'Short line (phones)')}, ${str('label', 'Button text')}] }
+          - ${str('portraitCaption', 'Caption under the portraits')}
+          - { name: fence, label: "First-screen portraits (five)", widget: list, summary: "{{fields.file}}", fields: [${str('file', 'Photo name in src/assets/photos/portraits', 'hint: "e.g. portrait-22a"')}, ${txt('alt', 'What the photo shows (for screen readers)', 'hint: "Describe what is visible. No names, no needs."')}] }
+          - ${str('servicesIntro', 'Line above the services')}
+          - ${str('neighborsTitle', 'Neighbors heading')}
+          - { name: neighbors, label: "Neighbors section portraits", widget: list, summary: "{{fields.file}}", fields: [${str('file', 'Photo name in src/assets/photos/portraits', 'hint: "e.g. portrait-22a"')}, ${txt('alt', 'What the photo shows (for screen readers)', 'hint: "Describe what is visible. No names, no needs."')}] }
+          - ${txt('quote', 'Quote')}
+          - ${str('quoteBy', 'Quote attribution')}
+          - ${str('giveTitle', 'Give Help heading')}
+          - { name: giveRows, label: "Ways to give", widget: list, summary: "{{fields.title}}", fields: [${str('title', 'Title')}, ${txt('text', 'Sentence')}, ${str('url', 'Link')}] }
+          - ${txt('inKindFact', 'In-kind fact')}
+          - { name: campaign, label: "Giving campaign row (e.g. Colorado Gives Day)", widget: object, fields: [${bool('enabled', 'Show it')}, ${str('title', 'Title')}, ${txt('text', 'Sentence', 'required: false')}, ${str('url', 'Link')}, ${dateOnly('until', 'Last day to show it', 'required: false')}] }
+          - ${str('communitiesTitle', 'Faith communities heading')}
+          - ${txt('history', 'History sentence')}
+          - ${str('eventsTitle', 'Events heading')}
+          - ${str('subscribeLabel', 'Email sign-up link text')}
       - name: site
         label: "Contact details and links"
         file: ${c}/settings/site.json
@@ -159,7 +171,7 @@ ${page('volunteer-inquiry', 'Volunteer Inquiry', pg('volunteer-inquiry'), [str('
     editor: { preview: false }
     files:
 ${page('about', 'All About Westside CARES', pg('about'), [lede, str('listIntro', 'Line above the list')])}
-${page('history', 'History', pg('history'), [lede, mdf('body', 'History'), `{ name: milestones, label: "Timeline", widget: list, summary: "{{fields.year}}", fields: [${str('year', 'Year')}, ${txt('text', 'What happened')}] }`])}
+${page('history', 'History', pg('history'), [lede, mdf('body', 'History')])}
 ${page('leadership', 'Membership & Leadership', pg('leadership'), [
   lede,
   txt('communitiesIntro', 'Member faith communities intro'),

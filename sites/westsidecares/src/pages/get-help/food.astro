@@ -1,4 +1,7 @@
 ---
+// Food: the pantry schedule as a timetable grouped by weekday, each group
+// with its own heading. The browser puts today's group first with a "Today"
+// label (src/scripts/site.ts). SNAP and the weekly hot meal follow.
 import { Image } from 'astro:assets';
 import ServicePage from '../../layouts/ServicePage.astro';
 import Sections from '../../components/Sections.astro';
@@ -6,32 +9,132 @@ import { pages } from '../../lib/data';
 import { maybeImg } from '../../lib/images';
 
 const p = pages.food;
+const groups: { day: string; rows: typeof p.pantries }[] = [];
+for (const x of p.pantries) {
+  const g = groups.find((g) => g.day === x.day);
+  g ? g.rows.push(x) : groups.push({ day: x.day, rows: [x] });
+}
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 ---
 
 <ServicePage title={p.title} description={p.description} lede={p.lede} og="food">
   <section class="pantries" id="pantries" aria-labelledby="pantries-title">
-    <h2 class="pantries__title" id="pantries-title">{p.pantriesTitle}</h2>
-    <ol class="pantries__list">
+    <h2 class="section__title" id="pantries-title">{p.pantriesTitle}</h2>
+    <div class="timetable" data-timetable>
       {
-        p.pantries.map((x) => {
-          const img = maybeImg('pantries', x.image);
-          return (
-            <li class="pantry">
-              <h3 class="pantry__day">{x.day}</h3>
-              <p class="pantry__name"><strong>{x.name}</strong></p>
-              {x.note && <p class="pantry__note">{x.note}</p>}
-              <p class="pantry__times">{x.times.map((t, i) => (i ? [<br />, t] : t))}</p>
-              {x.directions && (
-                <p class="pantry__dir">
-                  <a href={x.directions} rel="noopener">Directions<span class="sr-only"> to {x.name}</span></a>
-                </p>
-              )}
-              {img && <Image class="pantry__img" src={img} alt="" widths={[120, 240]} sizes="120px" />}
-            </li>
-          );
-        })
+        groups.map((g) => (
+          <section class="tt-day" data-group-day={g.day} aria-labelledby={`tt-${slug(g.day)}`}>
+            <h3 class="tt-day__name" id={`tt-${slug(g.day)}`}>
+              {g.day} <span class="tt-day__today" data-today-label hidden>Today</span>
+            </h3>
+            <ul class="tt-day__rows">
+              {g.rows.map((x) => {
+                const img = maybeImg('pantries', x.image);
+                return (
+                  <li class="tt-row">
+                    {img && <Image class="tt-row__img" src={img} alt="" widths={[72, 144]} sizes="72px" />}
+                    <div class="tt-row__main">
+                      <p class="tt-row__name">{x.name}</p>
+                      {x.note && <p class="tt-row__note">{x.note}</p>}
+                    </div>
+                    <p class="tt-row__time">{x.times.map((t, i) => (i ? [<br />, t] : t))}</p>
+                    {x.directions && (
+                      <a class="tt-row__dir" href={x.directions} rel="noopener">
+                        Directions<span class="sr-only"> to {x.name}</span>
+                      </a>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))
       }
-    </ol>
+    </div>
   </section>
   <Sections sections={p.sections} />
 </ServicePage>
+
+<style>
+  .timetable {
+    border-top: 1px solid var(--line);
+  }
+  .tt-day {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .tt-day.is-today {
+    background: var(--meadow);
+    margin-inline: -16px;
+    padding-inline: 16px;
+    border-radius: 10px;
+  }
+  .tt-day__name {
+    font-size: var(--t-heading);
+    margin-bottom: 8px;
+  }
+  .tt-day__today {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--green);
+    color: #fff;
+    font: 600 0.875rem/1.5 var(--sans);
+    vertical-align: middle;
+  }
+  .tt-day__today[hidden] {
+    display: none;
+  }
+  .tt-day__rows {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 14px;
+  }
+  .tt-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .tt-row__img {
+    display: none;
+  }
+  .tt-row__name {
+    margin: 0;
+    font-weight: 600;
+  }
+  .tt-row__note,
+  .tt-row__time {
+    margin: 0;
+  }
+  .tt-row__note {
+    color: var(--ink-2);
+  }
+  .tt-row__time {
+    font-variant-numeric: tabular-nums;
+  }
+  .tt-row__dir {
+    font-weight: 600;
+    justify-self: start;
+    padding: 6px 0;
+  }
+  @media (min-width: 900px) {
+    .tt-row {
+      grid-template-columns: 72px minmax(0, 1.3fr) minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+    }
+    .tt-row__img {
+      display: block;
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .tt-row:not(:has(.tt-row__img)) .tt-row__main {
+      grid-column: 2;
+    }
+  }
+</style>

@@ -1,15 +1,192 @@
 ---
+// The Visit page (style board 02, "the name on the building"): their own
+// photo of 2808 West Colorado Ave. with the address set across its base in
+// crimson, then hours, closures, the service area and their map.
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import PageHeader from '../../components/PageHeader.astro';
-import HoursBlock from '../../components/HoursBlock.astro';
+import Week from '../../components/Week.astro';
+import building from '../../assets/photos/building.jpg';
+import map from '../../assets/maps/service-area.png';
+import { site, hours, upcomingClosures, longDate, phoneHref } from '../../lib/data';
+import { md } from '../../lib/md';
 
-const description = 'Westside CARES serves the west side of Colorado Springs and El Paso County: west of I-25, south of the Air Force Academy, east of the Teller County line and north of Fort Carson. Open Monday-Thursday, 9:30am-12:30pm.';
+const closures = upcomingClosures();
+const years = [...new Set(closures.map((c) => c.date.slice(0, 4)))];
+const description = 'Westside CARES is at 2808 West Colorado Ave., Colorado Springs, open Monday-Thursday, 9:30am-12:30pm. It serves the west side of Colorado Springs and El Paso County.';
+const place = {
+  '@context': 'https://schema.org',
+  '@type': 'Place',
+  name: 'Westside CARES',
+  address: { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.address.city, addressRegion: site.address.region, postalCode: site.address.postalCode, addressCountry: 'US' },
+  openingHoursSpecification: hours.days.map((d) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: d.day, opens: d.opens, closes: d.closes })),
+  telephone: '+1-' + site.phone,
+};
 ---
 
-<Base title="Service Area and Hours" description={description} og="hours" crumbs={[['About Us', '/about/'], ['Service Area and Hours', '/about/service-area-hours/']]} bodyClass="page-hours">
-  <PageHeader title="Service Area and Hours" parent={['About Us', '/about/']} />
-  <div class="wrap">
-    <HoursBlock variant="full" id="service" />
-    <p class="closures-anchor" id="closures"></p>
+<Base title="Service Area and Hours" description={description} og="hours" jsonLd={[place]} crumbs={[['About Us', '/about/'], ['Service Area and Hours', '/about/service-area-hours/']]} bodyClass="page-visit">
+  <header class="visit wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/about/">About Us</a></nav>
+    <h1 class="visit__title t-title">Service Area and Hours</h1>
+    <figure class="visit__photo">
+      <Image src={building} alt="The Westside CARES building, tan stucco with green trim and the Westside CARES sign, seen from across West Colorado Avenue" widths={[640, 1100, 1800]} sizes="(min-width: 1400px) 1330px, 94vw" loading="eager" />
+      <p class="visit__addr" aria-hidden="true">{site.address.street}</p>
+    </figure>
+    <p class="buttons visit__actions">
+      <a class="btn btn--help" href={site.mapUrl} rel="noopener">Directions <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn" href={phoneHref(site.phone)}>Call {site.phone}</a>
+    </p>
+  </header>
+
+  <div class="page-body wrap">
+    <div class="page-main">
+      <section id="service" aria-labelledby="hours-title">
+        <h2 class="section__title" id="hours-title">Service Hours</h2>
+        <p class="visit__status t-voice"><span class="flip" data-flip><span data-status="sentence">Open {hours.hours}</span></span></p>
+        <p>Westside CARES is open {hours.hours}. <strong>{hours.preference}</strong></p>
+        <p>{site.address.street}, {site.address.city}, {site.address.region} {site.address.postalCode}</p>
+        <div class="visit__week"><Week /></div>
+        <div class="prose" set:html={md(hours.weather)} />
+      </section>
+
+      <section id="closures" aria-labelledby="closures-title">
+        <h2 class="section__title" id="closures-title">Upcoming Westside CARES Closures</h2>
+        {
+          closures.length ? (
+            years.map((y) => (
+              <section aria-labelledby={`cl-${y}`}>
+                <h3 class="closures__year" id={`cl-${y}`}>{y} Closures</h3>
+                <ul class="closures">
+                  {closures.filter((c) => c.date.startsWith(y)).map((c) => (
+                    <li data-date={c.date} class:list={[`is-${c.kind}`]}>
+                      <span class="closures__date">{longDate(c.date).replace(/, \d{4}$/, '')}</span>
+                      <span>{c.label}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))
+          ) : (
+            <p>No upcoming closures are listed.</p>
+          )
+        }
+      </section>
+
+      <section id="area" aria-labelledby="area-title">
+        <h2 class="section__title" id="area-title">Service Area</h2>
+        <p>{hours.areaDescription}</p>
+        <ul class="bounds">{hours.boundaries.map((b) => <li>{b}</li>)}</ul>
+        <p>{hours.areaCharacter}</p>
+      </section>
+    </div>
+    <figure class="page-aside figure visit__map">
+      <Image src={map} alt="Map of the Westside CARES service area: west Colorado Springs and Manitou Springs, west of I-25, between the Air Force Academy and Fort Carson, east of the Teller County line" widths={[400, 800]} sizes="(min-width: 1100px) 400px, 92vw" />
+      <figcaption>Our member faith communities and service boundaries.</figcaption>
+    </figure>
   </div>
 </Base>
+
+<style>
+  .visit__title {
+    margin: 8px 0 20px;
+  }
+  .visit {
+    padding-bottom: 8px;
+  }
+  .visit__photo {
+    position: relative;
+    margin: 0 0 clamp(44px, 6vw, 88px);
+  }
+  .visit__photo img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: 50% 78%;
+    border-radius: var(--r-photo);
+  }
+  @media (min-width: 900px) {
+    .visit__photo img {
+      aspect-ratio: auto;
+      height: min(56vh, 620px);
+    }
+  }
+  /* The address straddles the photo's lower edge, over the street, never the
+     building's sign or the people on the sidewalk. Phones: below the photo. */
+  .visit__addr {
+    margin: 12px 0 0;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(2.25rem, 7vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--crimson);
+    font-variant-numeric: lining-nums;
+  }
+  @media (min-width: 900px) {
+    .visit__addr {
+      position: absolute;
+      left: clamp(20px, 3vw, 48px);
+      bottom: 0;
+      transform: translateY(50%);
+      margin: 0;
+      white-space: nowrap;
+    }
+  }
+  .visit__actions {
+    margin-top: 0;
+  }
+  .visit__status {
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .visit__week {
+    max-width: 34rem;
+    margin: 20px 0;
+  }
+  .page-main > section + section {
+    margin-top: clamp(48px, 6vw, 80px);
+  }
+  .closures__year {
+    font-size: 1.375rem;
+    margin: 20px 0 8px;
+  }
+  .closures {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .closures li {
+    display: grid;
+    grid-template-columns: minmax(10rem, 14rem) 1fr;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .closures__date {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .closures .is-training span:last-child {
+    color: var(--ink-2);
+  }
+  @media (max-width: 599px) {
+    .closures li {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+  .bounds {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 20px;
+  }
+  .bounds li {
+    padding: 6px 0;
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+  }
+  .visit__map img {
+    width: 100%;
+    max-width: 400px;
+  }
+</style>

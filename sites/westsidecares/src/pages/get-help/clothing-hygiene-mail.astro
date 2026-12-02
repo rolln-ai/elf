@@ -1,12 +1,37 @@
 ---
+// Six headings, theirs, as rows. Two have a sentence; the other four don't,
+// and no filler was written for them (art-direction.md §7).
 import ServicePage from '../../layouts/ServicePage.astro';
-import Sections from '../../components/Sections.astro';
 import { pages } from '../../lib/data';
+import { md } from '../../lib/md';
 
 const p = pages.clothing;
 ---
 
 <ServicePage title={p.title} description={p.description} lede={p.lede} og="clothing">
-  {p.listIntro && <p class="list-intro">{p.listIntro}</p>}
-  <Sections sections={p.sections} />
+  <section aria-labelledby="offer-title">
+    <h2 class="list-intro" id="offer-title">{p.listIntro}</h2>
+    <ul class="rows offer">
+      {
+        p.sections.map((s) => (
+          <li class="row offer__row" id={s.id}>
+            <h3 class="row__name">{s.heading}</h3>
+            {s.body && <div class="row__text" set:html={md(s.body)} />}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 </ServicePage>
+
+<style>
+  .offer {
+    margin-top: 24px;
+  }
+  .offer__row {
+    padding: 18px 0;
+  }
+  .offer__row .row__text {
+    margin-top: 4px;
+  }
+</style>

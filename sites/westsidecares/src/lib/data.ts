@@ -59,7 +59,7 @@ export const alert = z
 export const hours = z
   .object({
     hours: z.string(),
-    days: z.array(z.object({ day: z.string(), time: z.string() })),
+    days: z.array(z.object({ day: z.enum(['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']), opens: z.string().regex(/^\d{2}:\d{2}$/), closes: z.string().regex(/^\d{2}:\d{2}$/) })),
     preference: z.string(),
     areaIntro: z.string(),
     boundaries: z.array(z.string()),
@@ -72,16 +72,28 @@ export const hours = z
   })
   .parse(hoursRaw);
 
-const doorway = z.object({ title: z.string(), text: z.string(), label: z.string() });
+const portrait = z.object({ file: z.string(), alt: z.string().min(1) });
 export const home = z
   .object({
     headline: z.string(),
-    intro: z.string(),
-    getHelp: doorway,
-    giveHelp: doorway,
-    servicesTitle: z.string(),
-    portraitsAlt: z.string(),
-    portraits: z.array(z.string()),
+    lede: z.string(),
+    getHelp: z.object({ title: z.string(), text: z.string(), label: z.string() }),
+    giveHelp: z.object({ title: z.string(), text: z.string(), short: z.string(), label: z.string() }),
+    portraitCaption: z.string(),
+    fence: z.array(portrait).min(1),
+    servicesIntro: z.string(),
+    neighborsTitle: z.string(),
+    neighbors: z.array(portrait),
+    quote: z.string(),
+    quoteBy: z.string(),
+    giveTitle: z.string(),
+    giveRows: z.array(z.object({ title: z.string(), text: z.string(), url: href })),
+    inKindFact: z.string(),
+    campaign: z.object({ enabled: z.boolean(), title: z.string(), text: z.string().default(''), url: donation, until: z.union([z.literal(''), z.string().regex(/^\d{4}-\d{2}-\d{2}$/)]).default('') }),
+    communitiesTitle: z.string(),
+    history: z.string(),
+    eventsTitle: z.string(),
+    subscribeLabel: z.string(),
   })
   .parse(homeRaw);
 
@@ -133,7 +145,7 @@ export const pages = {
   volunteer: basic.extend({ status: md, statusLinks: z.array(link) }).parse(raw('volunteer')),
   volunteerInquiry: basic.extend({ heading: z.string() }).parse(raw('volunteer-inquiry')),
   about: basic.parse(raw('about')),
-  history: basic.extend({ body: md, milestones: z.array(z.object({ year: z.string(), text: z.string() })) }).parse(raw('history')),
+  history: basic.extend({ body: md }).parse(raw('history')),
   leadership: basic
     .extend({
       communitiesIntro: z.string(),

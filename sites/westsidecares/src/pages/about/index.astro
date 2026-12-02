@@ -1,7 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import HoursBlock from '../../components/HoursBlock.astro';
+import team from '../../assets/photos/team-2023.jpg';
 import { pages, site } from '../../lib/data';
 import { nav } from '../../lib/nav';
 
@@ -10,20 +11,57 @@ const items = nav[2].items.slice(1);
 ---
 
 <Base title={p.title} description={p.description} og="about" crumbs={[['About Us', '/about/']]} bodyClass="page-about">
-  <PageHeader title={p.title} lede={p.lede} />
-  <section class="wrap mvv" aria-label="Mission, vision and values">
-    <dl class="mvv__list">
-      <div><dt>Our mission</dt><dd>is {site.mission}</dd></div>
-      <div><dt>Our vision</dt><dd>is {site.vision}</dd></div>
-      <div><dt>Our values</dt><dd>inform our mission delivery model: {site.values}</dd></div>
-    </dl>
-  </section>
-  <section class="paths wrap" aria-labelledby="about-more">
-    <h2 class="paths__title" id="about-more">{p.listIntro}</h2>
-    <ul class="paths__list">
-      <li class="paths__item"><a href="/get-help/">Services</a></li>
-      {items.map((i) => <li class="paths__item"><a href={i.href}>{i.label}</a></li>)}
-    </ul>
-  </section>
-  <div class="wrap"><HoursBlock /></div>
+  <PageHeader title={p.title}>
+    <div class="mvv t-voice">
+      <p><strong>Our mission</strong> is {site.mission}</p>
+      <p><strong>Our vision</strong> is {site.vision}</p>
+      <p><strong>Our values</strong> inform our mission delivery model: {site.values}</p>
+    </div>
+    <p class="about-doors"><a class="help-link" href="/get-help/">Get Help <span class="arrow" aria-hidden="true">→</span></a><a class="give-link" href="/give-help/">Give Help <span class="arrow" aria-hidden="true">→</span></a></p>
+  </PageHeader>
+  <div class="page-body wrap">
+    <div class="page-main">
+      <div class="prose" set:html={`<p>${p.lede.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')}</p>`} />
+      <section aria-labelledby="about-more">
+        <h2 class="list-intro" id="about-more">{p.listIntro}</h2>
+        <ul class="rows">
+          <li class="row"><a class="row__link" href="/get-help/"><h3 class="row__name">Services</h3><span class="arrow" aria-hidden="true">→</span></a></li>
+          {items.map((i) => <li class="row"><a class="row__link" href={i.href}><h3 class="row__name">{i.label}</h3><span class="arrow" aria-hidden="true">→</span></a></li>)}
+        </ul>
+      </section>
+    </div>
+    <figure class="page-aside figure">
+      <Image src={team} alt="Westside CARES staff and volunteers in matching T-shirts in front of the Westside CARES sign" widths={[400, 800]} sizes="(min-width: 1100px) 400px, 92vw" />
+      <figcaption>The Westside CARES team.</figcaption>
+    </figure>
+  </div>
 </Base>
+
+<style>
+  .mvv {
+    margin-top: 20px;
+    max-width: 40ch;
+  }
+  .mvv p {
+    margin-bottom: 0.35em;
+  }
+  .mvv strong {
+    font-weight: 500;
+  }
+  .about-doors {
+    display: flex;
+    gap: 28px;
+    margin-top: 20px;
+    font-weight: 600;
+    font-size: 1.125rem;
+  }
+  .about-doors a {
+    text-decoration: none;
+  }
+  .about-doors a {
+    text-decoration: underline;
+  }
+  .page-main > section {
+    margin-top: 48px;
+  }
+</style>

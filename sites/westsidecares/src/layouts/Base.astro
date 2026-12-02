@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import DemoNote from '../components/DemoNote.astro';
 import Alert from '../components/Alert.astro';
-import { site, fullAddress } from '../lib/data';
+import { site, fullAddress, hours } from '../lib/data';
 import { indexable } from '../lib/indexing';
 import ogCards from '../lib/og-cards.json';
 
@@ -84,6 +84,9 @@ const ld = [org, ...breadcrumbs, ...jsonLd];
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#f6f1e6" />
     <link rel="alternate" type="application/rss+xml" title="Westside CARES News" href="/feed/" />
     <slot name="head" />
 
@@ -115,6 +118,7 @@ const ld = [org, ...breadcrumbs, ...jsonLd];
       <slot />
     </main>
     <Footer address={fullAddress} />
+    <script type="application/json" id="wsc-hours" set:html={JSON.stringify({ days: hours.days, closures: hours.closures.map((c) => ({ date: c.date, label: c.label })) }).replace(/</g, '\\u003c')} />
     <script>
       import '../scripts/site';
     </script>

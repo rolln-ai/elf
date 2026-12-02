@@ -1,13 +1,21 @@
 ---
-// A row of buttons from CMS links. External links open in the same tab and
-// say where they go; PDFs say so for screen readers.
+// A row of buttons from CMS links. Giving links (their PayPal and campaign
+// pages) are crimson; every other action is an ink outline
+// (art-direction.md §5). PDFs say so for screen readers.
 interface Props {
   links: { label: string; url: string }[];
-  /** Style the first button as the main action. */
-  primaryFirst?: boolean;
   class?: string;
+  primaryFirst?: boolean;
 }
-const { links, primaryFirst = false, class: cls } = Astro.props;
+const { links, class: cls } = Astro.props;
+const GIVE = ['www.paypal.com', 'www.coloradogives.org', 'campaign.givepikespeak.org', 'emptystockingfundco.org'];
+const give = (u: string) => {
+  try {
+    return GIVE.includes(new URL(u).hostname);
+  } catch {
+    return false;
+  }
+};
 const external = (u: string) => /^https?:\/\//.test(u);
 const pdf = (u: string) => /\.pdf($|[?#])/i.test(u);
 ---
@@ -15,8 +23,8 @@ const pdf = (u: string) => /\.pdf($|[?#])/i.test(u);
 {
   links.length > 0 && (
     <p class:list={['buttons', cls]}>
-      {links.map((l, i) => (
-        <a class:list={['btn', primaryFirst && i === 0 ? 'btn--primary' : 'btn--secondary']} href={l.url} rel={external(l.url) ? 'noopener' : undefined}>
+      {links.map((l) => (
+        <a class:list={['btn', { 'btn--give': give(l.url) }]} href={l.url} rel={external(l.url) ? 'noopener' : undefined}>
           {l.label}
           {pdf(l.url) && <span class="sr-only"> (PDF)</span>}
         </a>

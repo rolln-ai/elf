@@ -1,12 +1,65 @@
 ---
+// Referrals (directory): 211 first, then their categories as native
+// <details>, so a long list stays scannable without any script.
 import ServicePage from '../../layouts/ServicePage.astro';
-import Sections from '../../components/Sections.astro';
 import { pages } from '../../lib/data';
+import { md } from '../../lib/md';
 
 const p = pages.referrals;
 ---
 
 <ServicePage title={p.title} description={p.description} lede={p.lede} og="referrals">
-  {p.listIntro && <p class="list-intro">{p.listIntro}</p>}
-  <Sections sections={p.sections} />
+  <p class="two-one-one panel">
+    <a href="tel:211"><strong>211</strong> (dial this number from your phone)</a>
+  </p>
+  <div class="dir">
+    {
+      p.sections.map((s, i) => (
+        <details class="dir__item" id={s.id} open={i === 0}>
+          <summary>
+            <h2 class="dir__title">{s.heading}</h2>
+          </summary>
+          <div class="prose" set:html={md(s.body)} />
+        </details>
+      ))
+    }
+  </div>
 </ServicePage>
+
+<style>
+  .two-one-one {
+    padding: 18px 22px;
+    font-size: 1.125rem;
+  }
+  .dir {
+    border-top: 1px solid var(--line);
+  }
+  .dir__item {
+    border-bottom: 1px solid var(--line);
+  }
+  .dir__item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  .dir__item summary::-webkit-details-marker {
+    display: none;
+  }
+  .dir__item summary::after {
+    content: '+';
+    font: 500 1.75rem/1 var(--serif);
+  }
+  .dir__item[open] summary::after {
+    content: '−';
+  }
+  .dir__title {
+    font-size: var(--t-heading);
+  }
+  .dir__item .prose {
+    padding-bottom: 24px;
+  }
+</style>

@@ -1,0 +1,75 @@
+---
+// The week: five cells, Monday to Friday, from the CMS hours. The browser
+// fills today green and marks closures (src/scripts/site.ts). Static HTML
+// shows the regular week.
+import { hours } from '../lib/data';
+import { clock } from '../lib/status';
+
+const names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+const cells = names.map((n) => ({ name: n, short: n.slice(0, 3), day: hours.days.find((d) => d.day === n) }));
+const short = (hhmm: string) => clock(hhmm).replace(/ (am|pm)$/, '');
+---
+
+<ol class="week" data-week aria-label="Service hours this week">
+  {
+    cells.map((c) => (
+      <li class:list={['week__day', { 'is-closed': !c.day }]} data-day={c.name}>
+        <span class="week__name"><abbr title={c.name}>{c.short}</abbr></span>
+        <span class="week__time" data-week-time>
+          {c.day ? (
+            <>
+              {short(c.day.opens)}–<wbr />
+              {short(c.day.closes)}
+            </>
+          ) : (
+            'Closed'
+          )}
+        </span>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .week {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .week__day {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    padding: 8px 2px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+  }
+  .week__name {
+    font-weight: 600;
+  }
+  .week__name abbr {
+    text-decoration: none;
+  }
+  .week__time {
+    font-size: 0.8125rem;
+    color: var(--ink-2);
+  }
+  .week__day.is-closed {
+    background: #efe8d9;
+  }
+  .week__day.is-today {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+  .week__day.is-today .week__time {
+    color: #fff;
+  }
+</style>

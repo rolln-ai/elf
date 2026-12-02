@@ -1,4 +1,7 @@
 ---
+// Health: lead with the people (art-direction.md §7). Volunteer RNs and the
+// Fountain Valley Healthcare practitioners with their own headshots and
+// roles as published, then availability by weekday, then the details.
 import { Image } from 'astro:assets';
 import ServicePage from '../../layouts/ServicePage.astro';
 import Sections from '../../components/Sections.astro';
@@ -6,20 +9,26 @@ import { pages } from '../../lib/data';
 import { maybeImg } from '../../lib/images';
 
 const p = pages.health;
-const [general, ...rest] = p.sections;
+// From their published hours on this page.
+const table = [
+  ['Nurses', ['Monday', 'Tuesday', 'Wednesday', 'Thursday']],
+  ['Nurse Practitioners', ['Monday', 'Tuesday', 'Wednesday']],
+  ['Behavioral health provider', ['Tuesday']],
+  ['Medicaid support', ['Monday', 'Tuesday']],
+] as const;
+const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday'];
 ---
 
 <ServicePage title={p.title} description={p.description} lede={p.lede} og="health">
-  <Sections sections={[general]} />
-  <section class="people" aria-labelledby="health-team-title">
-    <h2 class="people__title" id="health-team-title">Nurses and providers</h2>
+  <section aria-labelledby="team-title">
+    <h2 class="section__title" id="team-title">Nurses and providers</h2>
     <ul class="people__list">
       {
         p.team.map((t) => {
           const img = maybeImg('team/health', t.photo);
           return (
             <li class="person">
-              {img ? <Image class="person__photo" src={img} alt={`Photo of ${t.name.split(',')[0]}`} widths={[160, 320]} sizes="160px" /> : <span class="person__photo person__photo--none" aria-hidden="true" />}
+              {img ? <Image class="person__photo" src={img} alt={`${t.name.split(',')[0]}, ${t.role}`} widths={[180, 360]} sizes="180px" /> : <span class="person__photo person__photo--none" aria-hidden="true" />}
               <p class="person__name">{t.name}</p>
               <p class="person__role">{t.role}</p>
             </li>
@@ -28,5 +37,55 @@ const [general, ...rest] = p.sections;
       }
     </ul>
   </section>
-  <Sections sections={rest} />
+  <section aria-labelledby="avail-title">
+    <h2 class="section__title" id="avail-title">Availability, 9:30am – 12:30pm</h2>
+    <div class="avail-wrap">
+      <table class="avail">
+        <thead>
+          <tr><th scope="col"><span class="sr-only">Who</span></th>{days.map((d) => <th scope="col"><abbr title={d}>{d.slice(0, 3)}</abbr></th>)}</tr>
+        </thead>
+        <tbody>
+          {table.map(([who, on]) => (
+            <tr>
+              <th scope="row">{who}</th>
+              {days.map((d) => (on as readonly string[]).includes(d) ? <td class="is-on">Yes</td> : <td class="is-off"><span class="sr-only">No</span></td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <Sections sections={p.sections} />
 </ServicePage>
+
+<style>
+  .avail-wrap {
+    overflow-x: auto;
+  }
+  .avail {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 40rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .avail th,
+  .avail td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+  }
+  .avail tbody th {
+    text-align: left;
+    font-weight: 600;
+  }
+  .avail thead th {
+    font-weight: 600;
+  }
+  .avail abbr {
+    text-decoration: none;
+  }
+  .avail .is-on {
+    color: var(--ink);
+    font-weight: 600;
+  }
+</style>

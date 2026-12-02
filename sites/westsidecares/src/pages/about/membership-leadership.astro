@@ -73,3 +73,79 @@ const p = pages.leadership;
     </section>
   </div>
 </Base>
+
+<style>
+  .communities {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 0;
+    columns: 1;
+    column-gap: var(--gutter);
+    border-top: 1px solid var(--line);
+  }
+  @media (min-width: 700px) {
+    .communities {
+      columns: 2;
+    }
+  }
+  .community {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    break-inside: avoid;
+  }
+  .community :global(.community__logo) {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #fff;
+    flex: none;
+  }
+  .community a {
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .community a:hover {
+    text-decoration: underline;
+  }
+  .board {
+    margin: 20px 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .board__row {
+    display: grid;
+    gap: 2px 24px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (min-width: 700px) {
+    .board__row {
+      grid-template-columns: 14rem 1fr;
+    }
+    .board__row dd {
+      grid-column: 2;
+    }
+  }
+  .board dt {
+    font-weight: 600;
+  }
+  .board dd {
+    margin: 0;
+  }
+  .award .quote {
+    margin: 28px 0;
+  }
+  .award .figure {
+    max-width: 480px;
+  }
+  .award :global(.video) {
+    max-width: 640px;
+    margin-top: 16px;
+  }
+  .page-main > .section + .section {
+    margin-top: clamp(56px, 7vw, 96px);
+  }
+</style>

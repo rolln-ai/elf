@@ -1,4 +1,6 @@
 ---
+// Six ways to give, each with its own heading and action; a short jump list
+// at left on desktop. The tax credit section keeps their precise terms.
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import Sections from '../../components/Sections.astro';
@@ -9,18 +11,47 @@ const p = pages.financial;
 
 <Base title={p.title} description={p.description} og="donate" crumbs={[['Donate', '/donate/'], [p.title, '/donate/financial/']]} bodyClass="page-financial">
   <PageHeader title={p.title} lede={p.lede} parent={['Donate', '/donate/']}>
-    <p class="buttons"><a class="btn btn--primary" href={site.links.donate} rel="noopener">Donate now</a></p>
+    <p class="buttons">
+      <a class="btn btn--give" href={site.links.donate} rel="noopener">Make a gift <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn" href={site.links.coloradoGives} rel="noopener">Give through Colorado Gives</a>
+    </p>
   </PageHeader>
-  <nav class="toc wrap" aria-label="On this page">
-    <ul>{p.sections.map((s) => <li><a href={`#${s.id}`}>{s.heading}</a></li>)}</ul>
-  </nav>
-  <div class="wrap page-main">
-    <Sections sections={p.sections} imageFolders={['photos']} />
-    <section class="section" id="campaigns" aria-labelledby="campaigns-title">
-      <h2 class="section__title" id="campaigns-title">Colorado Gives, Give Pikes Peak and Empty Stocking Fund</h2>
-      <ul class="campaigns">
-        {p.campaigns.map((c) => <li><a href={c.url} rel="noopener">{c.name}</a></li>)}
-      </ul>
-    </section>
+  <div class="page-body wrap fin">
+    <nav class="toc fin__toc" aria-label="On this page">
+      <ul>{p.sections.map((s) => <li><a href={`#${s.id}`}>{s.heading}</a></li>)}<li><a href="#campaigns">Community giving campaigns</a></li></ul>
+    </nav>
+    <div class="fin__main">
+      <Sections sections={p.sections} imageFolders={['photos']} />
+      <section class="section" id="campaigns" aria-labelledby="campaigns-title">
+        <h2 class="section__title" id="campaigns-title">Community giving campaigns</h2>
+        <ul class="rows">
+          {p.campaigns.map((c) => <li class="row"><a class="row__link" href={c.url} rel="noopener"><span class="row__name">{c.name}</span><span class="arrow" aria-hidden="true">→</span></a></li>)}
+        </ul>
+      </section>
+    </div>
   </div>
 </Base>
+
+<style>
+  .fin__main > :global(* + *) {
+    margin-top: clamp(48px, 6vw, 80px);
+  }
+  @media (min-width: 1100px) {
+    .fin__toc {
+      grid-column: 1 / span 3;
+      position: sticky;
+      top: 24px;
+      align-self: start;
+    }
+    .fin__main {
+      grid-column: 4 / span 8;
+    }
+  }
+  @media (max-width: 1099px) {
+    .fin__toc {
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+  }
+</style>

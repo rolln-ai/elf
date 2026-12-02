@@ -18,7 +18,7 @@ const p = pages.leadership;
       <p>{p.communitiesIntro}</p>
       <ul class="communities">
         {
-          p.communities.map((c) => {
+          [...p.communities].sort((a, b) => a.name.localeCompare(b.name)).map((c) => {
             const logo = maybeImg('communities', c.logo);
             return (
               <li class="community">

@@ -1,5 +1,141 @@
 # The climb: art direction
 
+**Current version: v3, "the trail" (this section).** The first two versions (the walkers, signposts and cairn on the band's ridge) are kept below as history and are no longer in the build.
+
+## v3. The trail
+
+- Thread: Day 2 follow-up, design and build, on Claude Fable 5.2. Written Wednesday, Dec 2, 2026 (America/Denver).
+- Brief, from Haydn, on v2: "that's super cheesy looking with the signs. I was thinking it would be more of a fun scroller that goes with you as you go through the whole site. Also, this spacing looks terrible. Give it a design pass again."
+- References: [references-v3.md](references-v3.md), gathered by the manager from X and Firecrawl. This version is designed from that file.
+- Files: `src/components/Stage.astro`, `src/components/Summit.astro`, `src/lib/trail.ts`, `src/pages/index.astro`, three spacing tokens in `src/styles/global.css`, one wrapper in `src/layouts/Base.astro`. `Climb.astro` and `climb.ts` are deleted. There is no script.
+
+### v3.1 Concept
+
+**One ink line goes down the whole home page with the reader, and ends on the logo's summit.**
+
+The trail starts as a small ring beside "We are glad you're here." It runs down the page margin beside each section. Between sections it crosses the page on a hillside, to the other margin, so it switches back the way a mountain trail does. Above the footer it meets the logo's ridgeline, drawn in the same ink line, and goes up its right-hand slope to the top.
+
+A small ink dot rides the end of the line. It is always at the same height on the screen (60% of the way down), so it is exactly where the reader has scrolled to. Above it the line is solid, because it has been walked. Below it the line is dotted, because it is still ahead. Scroll back and it un-walks.
+
+Everything v2 added is gone: the signboards, the posts, the cairn, the two walkers, the wave, the sun and the far ridge. There are no labels and no new words.
+
+### v3.2 What each reference became
+
+| From references-v3 | In the build |
+| --- | --- |
+| One continuous line, owned by the page, not a widget (1) | The line runs in the grid's own margin and across the gaps the layout already had between sections. It never crosses text. It sits behind photographs. |
+| The marker is exactly where you've scrolled to (2, ref 4) | The dot is `position: sticky` at 60% of the screen inside each piece of the line, so its height is the scroll position by construction. No easing, no lag, no script. |
+| Transitions live at the seams (3, ref 3) | Each gap between sections is a hillside. Low on the mountain it carries pines, which grow as the dot passes them. One section later the pines thin out at the tree line. Above that the hillsides are bare. |
+| Restraint and a tight palette (4, refs 6, 8) | Ink line, one flat green for the pines, nothing else. No crimson in the layer. No gradients, glows or outlines-plus-fills. |
+| CSS scroll-driven animations (5, refs 1, 2) | The whole thing is CSS: `view-timeline` per piece, behind `@supports (animation-timeline: view())` and `prefers-reduced-motion: no-preference`. Zero JavaScript, so nothing to add to the CSP. |
+| Motion at reading pace (6, ref 10) | Nothing moves unless the reader scrolls, and it moves by exactly as much as they scroll. The type itself is not animated. |
+
+### v3.3 The route
+
+| Stage | Section | Side | The hillside above it |
+| --- | --- | --- | --- |
+| Trailhead | Hero | Left margin, from the H1 | None. A 9 px ring marks the start |
+| Foothills | The mountain band | Right, drawn over the green | Bare, falling left to right above the band's ridge |
+| Forest | Get Help | Left | Eleven pines, falling right to left |
+| Tree line | Neighbors | Right | Six smaller pines on the lower half only |
+| Above the trees | Give Help | Left | Bare |
+| The last pitch | Member Faith Communities | Right, running on down to the ridge's foot | Bare |
+| Summit | Above the footer's hairline | Up the logo's ridge, right to left, to its top at 37% | The logo's whole ridgeline, dotted until the dot arrives |
+
+The hillside is one traced polyline (`SLOPE` in `src/lib/trail.ts`) that only ever goes down, mirrored for alternate gaps. The summit is the same ridgeline the band's mask uses (`RIDGE`).
+
+Going down the page is going up the mountain: forest, tree line, bare ground, summit. The line cannot literally rise while the page scrolls down, so the altitude is told by what grows at each seam and by the last pitch, where the line does climb, up the logo's ridge.
+
+### v3.4 Storyboard
+
+| Scroll | What the reader sees |
+| --- | --- |
+| 0% | The ring beside the H1, a solid line down to the dot at 60% of the screen, dotted below |
+| About 15% | The dot leaves the left margin and crosses the first hillside, above the green band |
+| 20 to 30% | The dot goes down the band's right edge, over the green |
+| About 32% | It crosses back on the forest hillside. Each pine grows from its base as the dot reaches it |
+| 40 to 60% | Left margin beside Get Help, then the tree line, then the right margin beside Neighbors |
+| 60 to 85% | Two bare hillsides, either side of Give Help |
+| 85 to 97% | The right margin beside the communities, on down past the last sentence to the foot of the ridge |
+| 97 to 100% | The dot climbs the ridge. As it comes over the last rise, the rest of the mountain turns from dotted to solid. The page ends with the dot on the summit |
+
+Frames: `evidence-v3/v3-1440-p000.png` to `p100.png` and the same for 390; each hillside with the dot part-way across in `v3-1440-seam1.png` to `seam5.png` (and 390).
+
+### v3.5 Motion table
+
+| Motion | Driver | Curve | Property |
+| --- | --- | --- | --- |
+| The dot's height | Sticky positioning | It is the scroll position | Layout by the browser's scroller, not animated |
+| The dot's sideways move across a hillside | The hillside's own view timeline | Linear between the polyline's own points, so it stays on the line | `transform` |
+| The walked line down a margin | That leg's view timeline | Linear | `transform: scaleY` |
+| The walked line across a hillside | The hillside's view timeline | Linear | Two opposite `translateY`s (a clipping window) |
+| A pine | The hillside's timeline, over the 16% before the dot reaches it | Linear | `transform: scaleY` from the base |
+| The last climb | The page-end wrapper's view timeline | Linear between the ridge's points | `transform` |
+| The mountain completing | The last 70 px of that timeline | Linear | `opacity` |
+
+No `stroke-dashoffset`: the paths are stretched to the page width, and dash lengths on stretched paths differ between browsers, so "drawing" is done with clipping windows moved by transforms. Nothing runs on a timer.
+
+### v3.6 Phones
+
+- The line sits 6 px from the screen edge and the text starts at 16 px.
+- Hillsides are 56 px tall and pines are two-thirds the desktop size.
+- In Neighbors the right-hand leg passes behind the portrait row, which bleeds to the edge.
+- The footer is taller than a phone screen, so the last climb finishes while the ridge is still in view near the top, not at the very end of the page.
+
+### v3.7 Reduced motion, no script, older browsers
+
+One still picture in all three cases: the whole line solid from the ring to the summit, every pine standing, the whole ridge solid, one dot on the summit, no other dots.
+
+- `prefers-reduced-motion: reduce`: none of the animation rules apply.
+- No JavaScript: there is no script to miss. With motion allowed, the trail still works.
+- A browser without `animation-timeline`: the still picture.
+
+### v3.8 Accessibility
+
+- Every piece is inside `aria-hidden="true"`, and the SVGs are `focusable="false"`. Nothing in the layer can be focused or pressed. The v2 signpost links are gone; the same destinations are the hero's two doors, the header and the Give Help rows.
+- `pointer-events: none` on the whole layer.
+- The section wrappers (`.stage`) are plain `div`s with no role, so the heading outline and landmarks are unchanged.
+
+### v3.9 Spacing and layout pass
+
+One scale, in `global.css`: `--section` between sections, `--gap-block` between blocks in a section, `--gap-head` between a section title and its first block, `--gap-text` between a title and its own sentence. The home page's hand-set gaps (12, 24, 28, 32, 40, 48 px) are replaced by these.
+
+| Where | Before | After |
+| --- | --- | --- |
+| Neighbors, 900 px and up | Three sentences and the quote stacked in a 40-character column on the left; the right half empty | 12 columns. The three sentences are rows on hairlines in columns 1 to 6. Kristy Milligan's remark is a pull quote in columns 8 to 12: Newsreader italic at up to 40 px, in real quotation marks with the opening mark hung, her attribution under it |
+| Neighbors, phones | Sentences, then a small quote | The same rows, then the pull quote at 26 px, then the portraits |
+| Get Help and Give Help, 900 to 1099 px | One long left-hand column | Two columns from 900 px (rows in 1 to 8, the side column in 9 to 12) |
+| Communities, no upcoming event | The sign-up link under the history, right half empty | History in columns 1 to 7, the sign-up link in 9 to 12 |
+| End of the home page | Two stacked section gaps (the communities' bottom margin and the footer's top margin) | One gap, then the summit standing on the footer's hairline |
+| The band | 152 px above its ridge (v2's signposts) | Back to the standard section gap |
+
+Checked at 1440, 1024, 390 and 320: `evidence-v3/v3-1440-full.png`, `v3-1024-full.png`, `v3-390-full.png`, `v3-320-full.png`. Neighbors before and after: `v3-before-1440-neighbors.png`, `v3-after-1440-neighbors.png` (and 390).
+
+### v3.10 Self-check against the references' anti-patterns
+
+| Anti-pattern | Result |
+| --- | --- |
+| Signposts with labels, cairns, waving figures | All removed. No object in the layer has a label or a face |
+| A self-contained animation in one band | The line runs from the first heading to the footer |
+| Decoration that competes with content | The line is 1.5 px, in the margin and the existing gaps, behind photographs. No text was moved to make room for it |
+| Clip-art figures | No figure. An 11 px dot with a paper ring |
+| Mixed illustration styles, glows, gradient blobs, emoji-like icons | One ink line and one flat green triangle shape. No glow, blur, gradient or icon |
+| Build standard: generic motion that could move to any site | The summit is their logo's ridge. Remove the logo and the trail has nowhere to end. The dot-on-a-line mechanic alone would transfer, which is why it is kept this plain |
+| Build standard: purple gradients, glass, sparkles, stock copy | None. No new copy at all |
+
+What a reviewer might still question, stated plainly: a margin line beside every section can read as a border on phones, where it is 10 px from the text; and the pines are the one illustrative element, so if anything reads as decoration it is those.
+
+### v3.11 Not done, on purpose
+
+- No trail on inner pages. The band is home-only, and a line beside a form or a pantry timetable would be decoration next to a task.
+- No walker. The references allow "a minimal 2-stroke walker at most"; after v2, a dot is the safer reading of "not cheesy".
+- No snow line. Paper-white marks do not show on the stucco ground, and outlined ones looked like stray dashes.
+- No line-by-line reveal of the mission or the quote. The type stays still.
+
+---
+
+# History: v1 and v2 (superseded)
+
 - Thread: Day 2 follow-up, design and build, on Claude Fable 5.2. Written Wednesday, Dec 2, 2026 (America/Denver).
 - Brief, from Haydn: "I like the header down through the green mountains, but can we give it a nice 'going up the mountain' type animation to make it more interesting, fun, and interactive."
 - Scope: one new layer on the home page, over the top edge of the mountain band. The header, the hero, the portraits and the band are unchanged.

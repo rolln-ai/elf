@@ -1,8 +1,8 @@
-// Scroll trace for the climb (docs/climb/perf.md): long tasks, layout shift
-// and frame pacing during a scripted scroll from the top of the home page to
-// past the mountain band, phone profile, CPU slowed 4x.
+// Scroll trace for the trail (docs/climb/perf.md): long tasks, layout shift
+// and frame pacing during a scripted scroll of the whole home page, phone
+// profile, CPU slowed 4x.
 //
-//   node scripts/climb-perf.mjs http://localhost:4331 http://localhost:4332
+//   node scripts/trail-perf.mjs http://localhost:4330
 import { chromium } from 'playwright';
 
 const browser = await chromium.launch(process.env.PW_EXE ? { executablePath: process.env.PW_EXE } : {});
@@ -21,17 +21,16 @@ for (const base of process.argv.slice(2)) {
     });
     await page.goto(base + '/', { waitUntil: 'networkidle' });
     await page.waitForTimeout(500);
-    const load = await page.evaluate(() => ({ long: window.__long.slice(), cls: window.__cls }));
+    const load = await page.evaluate(() => window.__long.length);
     const r = await page.evaluate(
       () =>
         new Promise((done) => {
-          const band = document.querySelector('.band');
-          const end = band.getBoundingClientRect().bottom + scrollY;
+          const end = document.documentElement.scrollHeight - innerHeight;
           const before = window.__long.length;
           const gaps = [];
           let last = performance.now();
           const t0 = last;
-          const D = 5000;
+          const D = 12000;
           const step = (t) => {
             gaps.push(t - last);
             last = t;
@@ -47,7 +46,7 @@ for (const base of process.argv.slice(2)) {
           requestAnimationFrame(step);
         }),
     );
-    runs.push({ loadLongTasks: load.long.length, scrollLongTasks: r.long.length, longest: Math.max(0, ...r.long), clsTotal: Number(r.cls.toFixed(4)), frames: r.frames, p95FrameMs: r.p95, maxFrameMs: r.max });
+    runs.push({ loadLongTasks: load, scrollLongTasks: r.long.length, longest: Math.max(0, ...r.long), clsTotal: Number(r.cls.toFixed(4)), frames: r.frames, p95FrameMs: r.p95, maxFrameMs: r.max });
     await ctx.close();
   }
   console.log(base, JSON.stringify(runs));

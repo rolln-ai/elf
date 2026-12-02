@@ -117,7 +117,10 @@ const ld = [org, ...breadcrumbs, ...jsonLd];
     <main id="main">
       <slot />
     </main>
-    <Footer address={fullAddress} />
+    <div class="page-end">
+      <slot name="end" />
+      <Footer address={fullAddress} />
+    </div>
     <script type="application/json" id="wsc-hours" set:html={JSON.stringify({ days: hours.days, closures: hours.closures.map((c) => ({ date: c.date, label: c.label })) }).replace(/</g, '\\u003c')} />
     <script>
       import '../scripts/site';

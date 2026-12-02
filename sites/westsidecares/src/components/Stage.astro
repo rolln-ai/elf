@@ -1,0 +1,283 @@
+---
+// One stage of the trail (docs/climb/art-direction.md, v3). It wraps a home
+// page section and draws the trail's leg down one side of it, and, above it,
+// the hillside the trail crosses to get there. Decorative only: no words, no
+// links, nothing to focus. Without scroll-timeline support, with reduced
+// motion or with no script, the whole line is simply drawn.
+import { trail, slopePath, slopeY } from '../lib/trail';
+
+interface Props {
+  /** Which margin this section's leg runs down. The hillside above crosses from the other side. */
+  side: 'left' | 'right';
+  /** What grows on the hillside above this section. Lower on the page is higher on the mountain. */
+  seam?: 'none' | 'bare' | 'pines' | 'treeline';
+  /** The section is a solid color (the mountain band): draw the leg over it, not behind it. */
+  over?: boolean;
+  /** The last section: the leg runs on down to the foot of the summit ridge. */
+  last?: boolean;
+}
+const { side, seam = 'bare', over = false, last = false } = Astro.props;
+
+// Marks sit on the slope line. x is along the hillside (0 at the top corner), h is the height in px.
+const sets: Record<string, { kind: string; x: number; h: number }[]> = {
+  pines: [8, 14, 22, 30, 41, 49, 58, 66, 74, 83, 92].map((x, i) => ({ kind: 'pine', x, h: [15, 21, 13, 19, 23, 14, 20, 16, 22, 13, 18][i] })),
+  treeline: [52, 60, 69, 76, 86, 93].map((x, i) => ({ kind: 'pine', x, h: [10, 14, 12, 17, 15, 20][i] })),
+};
+const marks = (sets[seam] ?? []).map((m) => ({ ...m, y: slopeY(m.x) }));
+---
+
+<div class:list={['stage', `stage--${side}`, { 'stage--over': over, 'stage--last': last }]}>
+  <slot />
+  {
+    trail.enabled && (
+  <div class="trail" aria-hidden="true">
+    {
+      seam !== 'none' && (
+        <div class="trail__seam">
+          <svg class="trail__path trail__path--route" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><path d={slopePath} /></svg>
+          <div class="trail__open">
+            <div class="trail__hold">
+              <svg class="trail__path" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><path d={slopePath} /></svg>
+            </div>
+          </div>
+          {marks.map((m) => <i class={`trail__mark trail__mark--${m.kind}`} style={`left:${m.x}%;top:${m.y.toFixed(1)}%;--h:${m.h}px;--at:${m.y.toFixed(1)}`} />)}
+          <div class="trail__run"><i class="trail__dot" /></div>
+        </div>
+      )
+    }
+    <div class="trail__leg">
+      <i class="trail__line" />
+      <i class="trail__dot" />
+    </div>
+  </div>
+    )
+  }
+</div>
+
+<style is:global>
+  /* ---------- the trail: one ink line down the page (home only) ---------- */
+  .stage {
+    /* The line runs down the middle of the page margin, on the grid's own edge. */
+    --rail: max(calc(var(--margin) * 0.4), calc((100% - var(--max)) / 2 - var(--margin) * 0.6));
+    --mark: 1;
+    position: relative;
+    isolation: isolate;
+  }
+  @media (min-width: 700px) {
+    .stage {
+      --mark: 1.5;
+    }
+  }
+  .trail {
+    position: absolute;
+    inset: 0;
+    z-index: -1; /* behind the section's words and photographs */
+    pointer-events: none;
+    color: var(--ink);
+  }
+  .stage--over .trail {
+    z-index: 1;
+  }
+  .trail__leg {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 0;
+  }
+  .stage--left .trail__leg {
+    left: var(--rail);
+  }
+  .stage--right .trail__leg {
+    right: var(--rail);
+  }
+  .stage--last .trail__leg {
+    bottom: calc(-1 * (var(--section) + var(--summit-h) * 0.85));
+  }
+  /* The route, dotted; and over it the walked line, solid. */
+  .trail__leg::before,
+  .trail__line {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -0.75px;
+    width: 1.5px;
+  }
+  .trail__leg::before {
+    background: repeating-linear-gradient(to bottom, currentColor 0 2px, transparent 2px 8px);
+    opacity: 0.5;
+  }
+  .trail__line {
+    background: currentColor;
+    transform-origin: 50% 0;
+  }
+  .trail__seam {
+    position: absolute;
+    left: var(--rail);
+    right: var(--rail);
+    bottom: 100%;
+    height: var(--section);
+  }
+  /* The hillside falls toward this section's side. */
+  .stage--left .trail__seam {
+    transform: scaleX(-1);
+  }
+  .trail__path {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .trail__path path {
+    vector-effect: non-scaling-stroke;
+  }
+  .trail__path--route {
+    stroke-dasharray: 0.1 6;
+    opacity: 0.5;
+  }
+  .trail__open,
+  .trail__hold {
+    position: absolute;
+    inset: 0;
+  }
+  .trail__open {
+    /* Room for the stroke's own width at the two ends. */
+    inset: -2px;
+    overflow: hidden;
+  }
+  .trail__hold {
+    inset: 2px;
+  }
+  /* The marker: a small ink dot with a paper ring. Hidden unless the page is being scrolled with motion allowed. */
+  .trail__run {
+    position: sticky;
+    top: 60%;
+    height: 0;
+  }
+  .trail__dot {
+    display: none;
+    position: sticky;
+    top: 60%;
+    width: 11px;
+    height: 11px;
+    margin: -5.5px 0 -5.5px -5.5px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow:
+      0 0 0 3px var(--stucco),
+      0 0 0 4px rgba(22, 36, 30, 0.28);
+  }
+  .trail__run .trail__dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin-top: -5.5px;
+  }
+  /* What grows on the hillside: pines low down, thinning to the tree line, then nothing. One flat green. */
+  .trail__mark {
+    position: absolute;
+    translate: -50% -100%;
+    transform-origin: 50% 100%;
+  }
+  .trail__mark--pine {
+    width: calc(var(--h) * var(--mark) * 0.5);
+    height: calc(var(--h) * var(--mark));
+    background: var(--green);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+  /* The trailhead: a small ring where the line starts, beside the first heading. */
+  .stage:first-child .trail__leg::after {
+    content: '';
+    position: absolute;
+    top: -9px;
+    left: -4.5px;
+    width: 9px;
+    height: 9px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+  }
+
+  /* ---------- motion: the line draws to where the reader is, and the marker rides its end ---------- */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      /* Each piece measures itself against one line across the screen, 60% of the way down. */
+      .trail__leg,
+      .trail__seam {
+        view-timeline: --piece block;
+        view-timeline-inset: 60% 40%;
+      }
+      .trail__dot {
+        display: block;
+        opacity: 0;
+        animation: trail-on linear;
+        animation-timeline: --piece;
+      }
+      .trail__line {
+        animation: trail-draw linear both;
+        animation-timeline: --piece;
+      }
+      .trail__open {
+        animation: trail-open linear both;
+        animation-timeline: --piece;
+      }
+      .trail__hold {
+        animation: trail-hold linear both;
+        animation-timeline: --piece;
+      }
+      .trail__run {
+        animation: trail-cross linear both;
+        animation-timeline: --piece;
+      }
+      .trail__mark {
+        animation: trail-grow linear both;
+        animation-timeline: --piece;
+        animation-range: cover calc(var(--at) * 1% - 16%) cover calc(var(--at) * 1% + 2%);
+      }
+    }
+  }
+  @keyframes trail-on {
+    from,
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes trail-draw {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+  @keyframes trail-open {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  @keyframes trail-hold {
+    from {
+      /* The window is 4 px taller than the line it holds (2 px of room at each end). */
+      transform: translateY(calc(100% + 4px));
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  @keyframes trail-grow {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+</style>

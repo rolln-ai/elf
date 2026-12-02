@@ -1,14 +1,18 @@
 ---
 // Home, six sections (art-direction.md §7): statement, doors and the fence
 // line; the mountain band; Get Help; Neighbors; Give Help; the community.
+// Each sits in a Stage, which draws the trail down one side of it and the
+// hillside above it (docs/climb/art-direction.md, v3). The trail ends on the
+// Summit above the footer.
 // Every sentence is Westside CARES's own (src/content/settings/home.json).
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Doors from '../components/Doors.astro';
 import FenceLine from '../components/FenceLine.astro';
 import MountainBand from '../components/MountainBand.astro';
-import Climb from '../components/Climb.astro';
-import { climb } from '../lib/climb';
+import Stage from '../components/Stage.astro';
+import Summit from '../components/Summit.astro';
+import { trail, trailKeyframes } from '../lib/trail';
 import map from '../assets/maps/service-area.png';
 import { home, site, hours, pages, denverToday } from '../lib/data';
 import { services } from '../lib/nav';
@@ -31,6 +35,9 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
 ---
 
 <Base title="Westside CARES | Colorado Springs" description={site.summary} og="home" bodyClass="page-home">
+  {trail.enabled && <style slot="head" set:html={trailKeyframes} />}
+  {trail.enabled && <Summit slot="end" />}
+  <Stage side="left" seam="none">
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero__top">
       <div class="hero__words">
@@ -41,10 +48,13 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
     </div>
     <FenceLine portraits={home.fence} caption={home.portraitCaption} variant="hero" />
   </section>
+  </Stage>
 
-  {climb.enabled && <Climb />}
+  <Stage side="right" seam="bare" over>
   <MountainBand />
+  </Stage>
 
+  <Stage side="left" seam="pines">
   <section class="home-help wrap" id="services" aria-labelledby="help-title">
     <div class="home-help__main">
       <h2 class="t-title" id="help-title">Get Help</h2>
@@ -73,26 +83,30 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
       </a>
     </aside>
   </section>
+  </Stage>
 
+  <Stage side="right" seam="treeline">
   <section class="home-neighbors" aria-labelledby="neighbors-title">
-    <div class="wrap">
-      <h2 class="t-title" id="neighbors-title">{home.neighborsTitle}</h2>
+    <div class="wrap neighbors">
+      <h2 class="t-title neighbors__title" id="neighbors-title">{home.neighborsTitle}</h2>
       <div class="mvv t-voice">
         <p><strong>Our mission</strong> is {site.mission}</p>
         <p><strong>Our vision</strong> is {site.vision}</p>
         <p><strong>Our values</strong> inform our mission delivery model: {site.values}</p>
       </div>
-      <blockquote class="quote home-quote">
+      <blockquote class="pull">
         <p>{home.quote}</p>
         <footer>{home.quoteBy}</footer>
       </blockquote>
     </div>
-    <div class="wrap wrap--bleed-phone">
+    <div class="wrap wrap--bleed-phone neighbors__row">
       <FenceLine portraits={home.neighbors} caption={home.portraitCaption} variant="gallery" id="neighbors-row" />
     </div>
     <p class="wrap home-neighbors__more"><a href="/about/">All About Westside CARES <span class="arrow" aria-hidden="true">→</span></a></p>
   </section>
+  </Stage>
 
+  <Stage side="left" seam="bare">
   <section class="home-give wrap" aria-labelledby="give-title">
     <h2 class="t-title home-give__title" id="give-title">{home.giveTitle}</h2>
     <ul class="rows home-give__rows">
@@ -124,7 +138,9 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
       <p class="home-give__fact">{home.inKindFact}</p>
     </div>
   </section>
+  </Stage>
 
+  <Stage side="right" seam="bare" last>
   <section class="home-community wrap" aria-labelledby="communities-title">
     <h2 class="t-title" id="communities-title">{home.communitiesTitle}</h2>
     <ul class="roll">
@@ -149,6 +165,7 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
       }
     </div>
   </section>
+  </Stage>
 
   <script type="application/json" id="wsc-pantries" set:html={JSON.stringify(pantryDays).replace(/</g, '\\u003c')} />
 </Base>
@@ -183,6 +200,11 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
   :global(.band) {
     margin-top: var(--section);
   }
+  /* The trail's moving pieces are wider than the page while they travel; they must never add a sideways scroll. */
+  :global(.page-home main),
+  :global(.page-home .page-end) {
+    overflow-x: clip;
+  }
   .home-help,
   .home-neighbors,
   .home-give,
@@ -194,7 +216,7 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
     gap: 40px var(--gutter);
   }
   .home-help__intro {
-    margin: 12px 0 24px;
+    margin: var(--gap-text) 0 var(--gap-head);
     max-width: 36ch;
   }
   .bounds {
@@ -218,7 +240,8 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
       display: none;
     }
   }
-  @media (min-width: 1100px) {
+  /* Two columns from 900 px, so a tablet in landscape is not one long left-hand column. */
+  @media (min-width: 900px) {
     .home-help {
       grid-template-columns: repeat(12, minmax(0, 1fr));
     }
@@ -226,29 +249,90 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
       grid-column: 1 / span 8;
     }
     .home-help__area {
-      grid-column: 10 / span 3;
+      grid-column: 9 / span 4;
       padding-top: 12px;
     }
   }
+  @media (min-width: 1100px) {
+    .home-help__area {
+      grid-column: 10 / span 3;
+    }
+  }
+  /* Neighbors: the title, then their three sentences as rows on hairlines
+     beside Kristy's remark as a pull quote, then the portraits. */
+  .neighbors {
+    display: grid;
+    gap: var(--gap-head) var(--gutter);
+  }
   .mvv {
-    margin-top: 24px;
-    max-width: 40ch;
+    border-top: 1px solid var(--line);
   }
   .mvv p {
-    margin-bottom: 0.4em;
+    margin: 0;
+    padding: clamp(14px, 1.6vw, 20px) 0;
+    border-bottom: 1px solid var(--line);
+    max-width: none;
+    text-wrap: pretty;
   }
   .mvv strong {
     font-weight: 500;
   }
-  .home-quote {
-    margin: 40px 0 48px;
+  .pull {
+    margin: var(--gap-head) 0 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.625rem, 1.6vw + 1.1rem, 2.5rem);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .pull p {
+    margin: 0;
+    /* Their sentence in real quotation marks, the opening one hung in the margin. */
+    text-indent: -0.42em;
+    quotes: '“' '”';
+  }
+  .pull p::before {
+    content: open-quote;
+  }
+  .pull p::after {
+    content: close-quote;
+  }
+  .pull footer {
+    margin-top: 16px;
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: var(--t-small);
+    letter-spacing: 0;
+    color: var(--ink-2);
+  }
+  .neighbors__row {
+    margin-top: var(--gap-block);
   }
   .home-neighbors__more {
-    margin-top: 24px;
+    margin-top: var(--gap-head);
     font-weight: 600;
   }
   .home-neighbors__more a {
     text-decoration: none;
+  }
+  @media (min-width: 900px) {
+    .neighbors {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: start;
+    }
+    .neighbors__title {
+      grid-column: 1 / -1;
+    }
+    .mvv {
+      grid-column: 1 / span 6;
+    }
+    .pull {
+      grid-column: 8 / span 5;
+      margin-top: 0;
+      /* The first line of the remark sits on the first row's line of text. */
+      padding-top: clamp(14px, 1.6vw, 20px);
+    }
   }
   @media (max-width: 699px) {
     .wrap--bleed-phone {
@@ -256,12 +340,12 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
     }
   }
   .home-give .rows {
-    margin-top: 24px;
+    margin-top: var(--gap-head);
   }
   .home-give__foot {
     display: grid;
     gap: 24px;
-    margin-top: 32px;
+    margin-top: var(--gap-head);
     align-items: center;
   }
   .home-give__fact {
@@ -270,7 +354,7 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
     color: var(--ink-2);
   }
   /* Rows in columns 1 to 8 like Get Help; the fact and the button beside them (B17). */
-  @media (min-width: 1100px) {
+  @media (min-width: 900px) {
     .home-give {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -284,25 +368,30 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
       grid-column: 1 / span 8;
     }
     .home-give__foot {
-      grid-column: 10 / span 3;
-      margin-top: 24px;
+      grid-column: 9 / span 4;
       grid-template-columns: 1fr;
       justify-items: start;
+    }
+  }
+  @media (min-width: 1100px) {
+    .home-give__foot {
+      grid-column: 10 / span 3;
     }
   }
   .home-community__sub {
     margin: 0;
     font-weight: 600;
   }
+  /* With no event to show, the sign-up link takes the right-hand column beside the history. */
   @media (min-width: 1100px) {
     .home-community__sub {
-      grid-column: 1 / span 7;
+      grid-column: 9 / span 4;
     }
   }
   .roll {
     list-style: none;
     padding: 0;
-    margin: 28px 0 0;
+    margin: var(--gap-head) 0 0;
     columns: 1;
     column-gap: var(--gutter);
   }
@@ -341,7 +430,8 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
   .home-community__foot {
     display: grid;
     gap: 32px var(--gutter);
-    margin-top: 48px;
+    margin-top: var(--gap-block);
+    /* The gap before the summit and the footer. The footer's own top margin is dropped on this page. */
     margin-bottom: var(--section);
   }
   .home-community__history {

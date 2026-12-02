@@ -47,11 +47,15 @@ const esc = (p) => p.replace(/[(){}*+?:]/g, (c) => '\\' + c);
 const isFile = (p) => /\.[a-z0-9]+$/i.test(p);
 const trim = (p) => (p.length > 1 ? p.replace(/\/$/, '') : p);
 
-// The demo's public host. Other hosts of the same project (its *.vercel.app
-// production alias) answer one 301 to the same path there, before any path
-// rule, once the custom domain is attached. Until then this list stays empty.
+// The demo's public host. The project's *.vercel.app aliases answer one 301
+// to the same path (and query) there, before any path rule, like WeeCycle.
+// It is switched on only once westsidecares.elf.rolln.ai resolves and has its
+// certificate; before that, the alias would redirect reviewers to a dead host:
+//   REDIRECT_PREVIEW_HOSTS=true pnpm redirects   (then build and deploy)
+// Per-deployment URLs (elf-westsidecares-<hash>-rolln.vercel.app) stay as they
+// are, so a specific deployment can still be inspected.
 const DEMO_ORIGIN = 'https://westsidecares.elf.rolln.ai';
-const OLD_PREVIEW_HOSTS = [];
+const OLD_PREVIEW_HOSTS = process.env.REDIRECT_PREVIEW_HOSTS === 'true' ? ['elf-westsidecares.vercel.app', 'elf-westsidecares-rolln.vercel.app'] : [];
 // Old URLs that were the home page itself (WordPress page 2375).
 const HOME_ALIASES = ['/', '/home/', '/index.php', '/?p=2375', '/?page_id=2375'];
 const hostRe = (h) => '^' + h.replace(/[.]/g, '\\.') + '$';

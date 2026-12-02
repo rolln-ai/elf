@@ -2,7 +2,7 @@
 
 A volunteer-built rebuild of https://www.westsidecares.org/ for Elf Day (day 2, December 2, 2026). It is a **private, noindexed preview**: nothing here touches westsidecares.org, its domain, or its donation flow, and nothing should change before Colorado Gives Day (December 8, 2026).
 
-Status: first full preview on branch `t3/day-02-westsidecares` (draft PR, not merged, not deployed). Design and security reviews are next.
+Status: first full preview on branch `t3/day-02-westsidecares` (draft PR, not merged), deployed to the Vercel project `elf-westsidecares` at https://elf-westsidecares.vercel.app/. Design and security reviews are next.
 
 ## What every old item becomes
 
@@ -31,7 +31,7 @@ Every one of the 22 WordPress pages keeps its path, so links in flyers, newslett
 | Category, category-base, date, author and paginated archives | One 301 each to the News page (by year where it applies), the Events page, or the staff list. |
 | `/feed/` | Kept: an RSS feed of News. Atom and category feeds 301 to it. Per-page comment feeds 301 to their page. `/comments/feed/` is 410 (the site never had comments). |
 | WordPress sitemaps | 301 to the rebuild's `/sitemap-index.xml`. |
-| `?p=`, `?page_id=`, `?cat=`, `?attachment_id=` URLs | One 301 each to the specific page. |
+| `?p=`, `?page_id=`, `?cat=`, `?attachment_id=` URLs | One 301 each to the specific page (Vercel carries the old query string along, e.g. `/get-help/?p=2202`; canonical tags point at the clean URL). The home page's own IDs (`?p=2375`, `?page_id=2375`) have no rule, since `/` already serves them and a rule would loop. |
 | 343 attachment pages | One 301 each to the page that shows the file, the re-hosted PDF, or the page for that kind of document. 30 are 410: 21 for the October 2026 neighbor portraits (their photos now live on the home page, which is never a redirect target) and 9 for images no page uses (listed in `docs/url-map.csv`). Their `?attachment_id=` URLs simply load the home page. |
 | 36 live PDFs linked from pages | Re-hosted at the same `/wp-content/uploads/...` path. |
 | 38 orphaned PDFs, 5 videos and 1 audio file in the media library (linked from no page) | Not re-hosted. One 301 each to the page for that kind of document (newsletters, annual reports, events, videos). They remain in Westside CARES's WordPress media library and export. |
@@ -40,7 +40,7 @@ Every one of the 22 WordPress pages keeps its path, so links in flyers, newslett
 | Legacy redirects (`/give-help-get-help/...`, `/about/service-area/`, old CEO post slug, `/index.php`, `/home/`, `/donate`), Pretty Link `/lojr`, mixed-case section URLs | One 301 each, straight to the final page (no chains). |
 | Site search (`/?s=`) | Dropped. Search covered only the 2013–2021 posts. The rebuild has a News archive grouped by year and a full navigation instead. |
 
-The full map: [`docs/url-map.csv`](docs/url-map.csv) (1,070 old paths: 106 kept, 933 single-hop 301s, 31 410s). The plain list: [`docs/old-urls.txt`](docs/old-urls.txt).
+The full map: [`docs/url-map.csv`](docs/url-map.csv) (1,070 old paths: 108 kept, 931 single-hop 301s, 31 410s). The plain list: [`docs/old-urls.txt`](docs/old-urls.txt).
 
 ### Forms
 
@@ -114,11 +114,21 @@ Settings are validated when the site builds (`src/lib/data.ts`, `src/content.con
 
 ## Deploy
 
-**Nothing has been deployed yet.** No Vercel project exists. When Haydn says to deploy, it follows the Elf Day pattern (BUILD_STANDARD, "Deploys"): a Git-disconnected Vercel project (for example `elf-westsidecares`) linked from this folder, `vercel build --prod`, then `vercel deploy --prebuilt --prod`, and a DNS-only CNAME `westsidecares.elf` in the `rolln.ai` zone pointing at the target Vercel shows (docs/domain-cutover.md in the hub). Then:
+The preview runs on the Git-disconnected Vercel project **`elf-westsidecares`** (team `rolln`, `prj_cP9jmnPDTVJOz10o1wAEEaKgoh79`, Node 24.x). Pushing to GitHub deploys nothing. Deploy by hand from this folder (BUILD_STANDARD, "Deploys"):
 
-1. Check both hosts send `X-Robots-Tag: noindex, nofollow`: `curl -sI https://westsidecares.elf.rolln.ai/ | grep -i x-robots-tag`, and the same for the `*.vercel.app` host.
-2. Re-run the redirect check against the real host and replace `docs/redirect-check.md`: `pnpm check:redirects https://westsidecares.elf.rolln.ai`.
-3. Add the `*.vercel.app` host to `OLD_PREVIEW_HOSTS` in `scripts/redirects.mjs` if it should 301 to the custom domain, and re-run step 2 with `--alias`.
+```sh
+cd sites/westsidecares
+vercel link --yes --project elf-westsidecares --scope rolln   # once
+vercel pull --yes --environment=production --scope rolln
+vercel build --prod --scope rolln
+vercel deploy --prebuilt --prod --scope rolln
+```
+
+- **Project env (production and preview):** `SITE_URL=https://westsidecares.elf.rolln.ai`, `CMS_REPO=rolln-ai/elf`, `CMS_BRANCH=main`, `CMS_PATH_PREFIX=sites/westsidecares`. No GitHub OAuth values (demo login off) and no email provider key (the form shows the phone and email instead). Values are plain "encrypted" variables, not "sensitive" ones: sensitive variables pull back as `[SENSITIVE]` placeholders and break `vercel build`.
+- **Deployment Protection:** preview deployments only, so the production `*.vercel.app` aliases are public for reviewers. (elf-weecycle protects everything except custom domains.)
+- **Domain:** `westsidecares.elf.rolln.ai` is added to the project. It needs one DNS-only CNAME in the `rolln.ai` Cloudflare zone: `westsidecares.elf` → `39120c728fe2407c.vercel-dns-016.com` (Vercel's rank-1 recommendation on Dec 2, 2026; use whatever Settings → Domains shows if it differs). Haydn adds that record; the build thread doesn't touch DNS.
+- **After the CNAME verifies and HTTPS works:** `REDIRECT_PREVIEW_HOSTS=true pnpm redirects`, build and deploy again. `elf-westsidecares.vercel.app` and `elf-westsidecares-rolln.vercel.app` then answer one 301 to the same path and query on `https://westsidecares.elf.rolln.ai`. Re-run `pnpm check:redirects https://westsidecares.elf.rolln.ai --alias https://elf-westsidecares.vercel.app`. It stays off until then so reviewers aren't sent to a host that doesn't resolve yet.
+- **Noindex:** check both hosts with `curl -sI <host>/ | grep -i x-robots-tag`.
 
 For Westside CARES's own deployment, connect the repository to their own Vercel (or Netlify) account with Git, so every CMS publish redeploys. A daily scheduled redeploy keeps date-based content exact between edits; the browser also hides passed closures and events, so a missed rebuild is never wrong for long.
 
@@ -138,7 +148,7 @@ The Volunteer Inquiry form posts to `/api/forms/volunteer/` on this site. It che
 - The crawl snapshot is in `docs/crawl/`; `scripts/build-url-map.py` turns it into `docs/url-map.csv` (one row per old path: kept, one 301 to a specific page, or 410 with a reason). Never a blanket homepage redirect; the script refuses one.
 - `pnpm redirects` writes the 301s into `vercel.json` (exact paths, one hop, `?p=`/`?page_id=` URLs as query rules on `/`) and writes a small 410 endpoint for each gone path.
 - 36 live PDFs are re-hosted at their old `/wp-content/uploads/...` paths in `public/`.
-- [docs/redirect-check.md](docs/redirect-check.md): **1,070 paths, 1,629 requests, 0 failures, 0 chains, 0 platform 308s**, run locally against the production build (no deploy yet). Re-run against the preview, and again after any domain cutover.
+- [docs/redirect-check.md](docs/redirect-check.md): **1,070 paths, 1,629 requests, 0 failures, 0 chains, 0 platform 308s**, run against https://elf-westsidecares.vercel.app on Dec 2, 2026. Re-run on `westsidecares.elf.rolln.ai` once it resolves, and again after any domain cutover. `scripts/serve-local.mjs` runs the same check locally before a deploy.
 
 ### Add or change a redirect
 
@@ -170,4 +180,4 @@ Every page carries a one-line "Volunteer-built preview" banner and an "About thi
 
 ## Design and security reviews
 
-Not run yet. The manager runs separate design-review and security-review threads next; their findings go in `docs/design-review.md` and `docs/security-review.md`, and this thread fixes them before anything ships.
+In progress. The manager runs separate design-review and security-review threads next; their findings go in `docs/design-review.md` and `docs/security-review.md`, and this thread fixes them before anything ships.

@@ -108,7 +108,11 @@ async function check(row, reqPath, variant) {
   const wantUrl = new URL(want, base);
   const landing = loc.pathname + loc.search;
   if (loc.origin !== new URL(base).origin) return fail(`redirects off-site to ${loc.href}`);
-  if (strip(landing) !== strip(wantUrl.pathname + wantUrl.search)) return fail(`lands on ${landing}${loc.hash}, expected ${want}`);
+  // Vercel passes an old URL's query string through to the target
+  // (/?p=2202 -> /get-help/?p=2202). For query-string rows, the page is
+  // what must match; the landing (with its query) must still answer 200.
+  const sameTarget = reqPath.includes('?') ? loc.pathname === wantUrl.pathname : strip(landing) === strip(wantUrl.pathname + wantUrl.search);
+  if (!sameTarget) return fail(`lands on ${landing}${loc.hash}, expected ${want}`);
   if (loc.pathname === '/' && wantUrl.pathname !== '/') return fail('lands on the homepage');
 
   const second = await fetchOnce(base + landing);

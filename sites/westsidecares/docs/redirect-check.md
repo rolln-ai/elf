@@ -1,19 +1,17 @@
 # Redirect check
 
-Checked Dec 2, 2026, 2:54 AM (America/Denver) against http://localhost:4330 with `node scripts/check-redirects.mjs http://localhost:4330`.
-
-> **Local run.** No Vercel project exists yet for this preview (Haydn deploys later). This run used `scripts/serve-local.mjs`, which serves the production build and applies `vercel.json` through Vercel's own `@vercel/routing-utils`, with the redirects ahead of the Astro adapter's trailing-slash rule as on Vercel. Re-run against https://westsidecares.elf.rolln.ai after the first deploy and replace this file.
+Checked Dec 2, 2026, 3:10 AM (America/Denver) against https://elf-westsidecares.vercel.app with `node scripts/check-redirects.mjs https://elf-westsidecares.vercel.app`.
 
 
 ## Summary
 
 - Old paths inventoried in [url-map.csv](url-map.csv): **1070**
-- Status breakdown: **106 kept**, **933 301**, **31 410**
+- Status breakdown: **108 kept**, **931 301**, **31 410**
 - Unmapped paths: **0**
 - Requests made: **1629** (each path as published, plus its opposite trailing-slash form where that applies)
 - Passed: **1629**
 - Failed: **0**
-- Redirects that land on the homepage: **5** (requests for /?p=2375, /?page_id=2375, /home/, /index.php, which was itself a homepage URL)
+- Redirects that land on the homepage: **3** (requests for /home/, /index.php, which was itself a homepage URL)
 - Platform 308s (trailing-slash normalisation instead of a 301): **0**
 
 A pass means one of three outcomes:

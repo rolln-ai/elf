@@ -171,6 +171,13 @@ for sec in ('get-help', 'give-help', 'donate', 'volunteer', 'about'):
 # ---------------------------------------------------------------- query-string URLs
 for p in pages:
     pp = page_path[p['id']]
+    if pp == '/':
+        # Vercel passes the query string through to redirect targets, so a
+        # rule here would loop (/?p=2375 -> /?p=2375). "/" with any query
+        # already serves the home page.
+        add('/?page_id=%d' % p['id'], 'kept', '/', 'shortlink', 'WordPress page ID URL of the home page. No rule: "/" with this query serves the home page.')
+        add('/?p=%d' % p['id'], 'kept', '/', 'shortlink', 'WordPress shortlink of the home page. No rule: "/" with this query serves the home page.')
+        continue
     add('/?page_id=%d' % p['id'], '301', pp, 'shortlink', 'WordPress page ID URL.')
     add('/?p=%d' % p['id'], '301', pp, 'shortlink', 'WordPress shortlink (rel=shortlink on the page).')
 for p in posts:

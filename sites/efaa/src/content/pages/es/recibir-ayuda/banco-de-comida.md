@@ -16,7 +16,7 @@ A partir de mayo de 2026, el Banco de Comida de EFAA ofrecerá una oportunidad d
 
 ![](/media/2020/05/food-pantry-1140x400-1.webp)
 
-Las personas que viven en la Ciudad de Boulder y en las Comunidades de Zonas de Montaña del Condado de Boulder, con acceso a una cocina, podrían reunir los requisitos para recibir comida de nuestro banco de comida. Llame a EFAA al 303.442.3024 para aprender más.
+Las personas que viven en la Ciudad de Boulder y en las Comunidades de Zonas de Montaña del Condado de Boulder, con acceso a una cocina, podrían reunir los requisitos para recibir comida de nuestro banco de comida. Llame a EFAA al 303.442.3042 para aprender más.
 
 **El banco de comida de EFAA está disponible para personas que necesitan ayuda y que viven en la Ciudad de Boulder y en las comunidades de zonas de montañas del Condado de Boulder.** Reservaciones para comprar en el banco de comida están disponibles. Las reservaciones no son requeridas, pero las recomendamos. A partir del 1 de abril de 2024, los hogares podrán comprar en el Banco de Comida dos veces al mes.  A partir del 1 de mayo de 2024, todos los hogares (nuevos y existentes) tendrán que mostrar un documento de identidad con fotografía y una prueba de residencia en la ciudad de Boulder o las comunidades de las montañas del Distrito Escolar del Valle de Boulder (BVSD). La prueba de residencia puede ser un contrato de alquiler vigente o una factura de servicios públicos de los últimos 3 meses.  El servicio de entrega de comida durante la semana también podría estar disponible para familias que reúnen los requisitos. **[Más información aquí](/wp-content/uploads/2024/03/food-bank-Spanish-Flyer.pdf)**.
 

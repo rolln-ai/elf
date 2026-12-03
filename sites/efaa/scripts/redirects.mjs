@@ -49,15 +49,15 @@ const trim = (p) => (p.length > 1 ? p.replace(/\/$/, '') : p);
 
 // The demo's public host. The project's *.vercel.app aliases answer one 301
 // to the same path (and query) there, before any path rule, like WeeCycle.
-// On since westsidecares.elf.rolln.ai went live (Dec 2, 2026). To serve the
+// On since the demo host resolves. To serve the
 // aliases directly again (for example on a new project before its domain
 // resolves): REDIRECT_PREVIEW_HOSTS=false pnpm redirects, then build and deploy.
-// Per-deployment URLs (elf-westsidecares-<hash>-rolln.vercel.app) are left
+// Per-deployment URLs (elf-efaa-<hash>-rolln.vercel.app) are left
 // alone, so a specific deployment can still be inspected.
-const DEMO_ORIGIN = 'https://westsidecares.elf.rolln.ai';
-const OLD_PREVIEW_HOSTS = process.env.REDIRECT_PREVIEW_HOSTS === 'false' ? [] : ['elf-westsidecares.vercel.app', 'elf-westsidecares-rolln.vercel.app'];
-// Old URLs that were the home page itself (WordPress page 2375).
-const HOME_ALIASES = ['/', '/home/', '/index.php', '/?p=2375', '/?page_id=2375'];
+const DEMO_ORIGIN = 'https://efaa.elf.rolln.ai';
+const OLD_PREVIEW_HOSTS = process.env.REDIRECT_PREVIEW_HOSTS === 'false' ? [] : ['elf-efaa.vercel.app', 'elf-efaa-rolln.vercel.app'];
+// Old URLs that were the home page itself (WordPress page 8).
+const HOME_ALIASES = ['/', '/?page_id=8', '/?s='];
 const hostRe = (h) => '^' + h.replace(/[.]/g, '\\.') + '$';
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -1,55 +1,61 @@
 ---
+// Footer: address and contact, appointment hours, food bank hours, and the
+// newsletter signup (left out on help pages). The signup posts to EFAA's
+// existing Mailchimp audience, list 42d0290cac, the same list as the
+// WordPress footer form.
 import DemoNote from './DemoNote.astro';
+import HoursTable from './HoursTable.astro';
 import { site, hours, tel } from '../lib/site';
 import { indexable } from '../lib/indexing';
-import { t, type Lang } from '../lib/i18n';
+import type { Lang } from '../lib/i18n';
 
-interface Props { lang: Lang; address: string }
-const { lang, address } = Astro.props;
-const s = t[lang];
+interface Props { lang: Lang; address: string; noSignup?: boolean }
+const { lang, address, noSignup = false } = Astro.props;
 const es = lang === 'es';
 ---
 
 <footer class="site-footer">
-  <div class="site-footer__inner">
-    <section class="site-footer__contact" aria-labelledby="footer-contact">
-      <h2 id="footer-contact">{site.name}</h2>
-      <p>{address}</p>
-      <p><a href={tel(site.phone)}>{site.phone}</a> · <a href={`mailto:${site.email}`}>{site.email}</a></p>
-      <ul class="plain">
-        {hours.office.slice(0, 2).map((h) => <li>{es ? h.labelEs : h.label}: {es ? h.daysEs : h.days}, {h.hours}</li>)}
-      </ul>
-      <p><a href={es ? '/es/horario-y-ubicacion/' : '/hours-location/'}>{s.hours}</a></p>
-    </section>
-
-    <section class="site-footer__news" aria-labelledby="footer-news">
-      <h2 id="footer-news">{s.newsletter}</h2>
-      <!-- Posts to EFAA's existing Mailchimp audience (list 42d0290cac), the same list as the WordPress footer form. -->
-      <form class="signup" action={site.mailchimp.action} method="post" target="_blank" rel="noopener">
-        <p class="field"><label for="mc-first">{s.firstName}</label><input id="mc-first" name="FNAME" type="text" autocomplete="given-name" /></p>
-        <p class="field"><label for="mc-last">{s.lastName}</label><input id="mc-last" name="MMERGE16" type="text" autocomplete="family-name" /></p>
-        <p class="field"><label for="mc-email">{s.email}</label><input id="mc-email" name="EMAIL" type="email" autocomplete="email" required /></p>
-        <div class="visually-hidden" aria-hidden="true"><input type="text" name={site.mailchimp.honeypot} tabindex="-1" value="" /></div>
-        <p><button type="submit">{s.subscribe}</button></p>
-      </form>
-    </section>
-
-    <section class="site-footer__links" aria-label={es ? 'Más enlaces' : 'More links'}>
-      <ul class="plain">
-        <li><a href="/news-reports/">{s.news}</a></li>
-        <li><a href="/employment/">{s.employment}</a></li>
-        <li><a href={es ? '/es/declaraciones-politicas-de-privacidad/' : '/disclosures-privacy-policy/'}>{s.legal}</a></li>
-        <li><a href={site.links.volunteerLogin}>{es ? 'Ingreso de voluntarios' : 'Volunteer Login'}</a></li>
-      </ul>
-      <h2 class="site-footer__follow">{s.follow}</h2>
-      <ul class="plain site-footer__social">
-        <li><a href={site.social.facebook}>Facebook</a></li>
-        <li><a href={site.social.instagram}>Instagram</a></li>
-        <li><a href={site.social.x}>X (Twitter)</a></li>
-        <li><a href={site.social.linkedin}>LinkedIn</a></li>
-      </ul>
-      <p class="site-footer__ein">EFAA is a 501(c)(3) tax-exempt charitable organization. Tax ID/EIN {site.ein}.</p>
-    </section>
+  <div class="wrap">
+    <div class="site-footer__cols">
+      <section aria-labelledby="footer-org">
+        <img class="roundel" src="/brand/efaa-roundel.png" width="56" height="56" alt="" loading="lazy" />
+        <h2 id="footer-org">{site.name}</h2>
+        <p>{address}<br /><a href={tel(site.phone)}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p class="site-footer__note">Tax ID #{site.ein}</p>
+      </section>
+      <section aria-labelledby="footer-appt">
+        <h2 id="footer-appt">{es ? 'Horario de EFAA' : 'EFAA hours'}</h2>
+        <HoursTable which="office" lang={lang} />
+      </section>
+      <section aria-labelledby="footer-food">
+        <h2 id="footer-food">{es ? 'Banco de Comida' : 'Food bank hours'}</h2>
+        <HoursTable which="foodBank" lang={lang} />
+      </section>
+      {!noSignup && (
+        <section aria-labelledby="footer-news">
+          <h2 id="footer-news">{es ? 'Reciba noticias de EFAA' : 'Sign up to stay in touch with EFAA'}</h2>
+          <form class="signup" action={site.mailchimp.action} method="post" target="_blank">
+            <label for="mc-email">{es ? 'Correo electrónico' : 'Email address'}</label>
+            <input id="mc-email" name="EMAIL" type="email" autocomplete="email" required />
+            <div class="visually-hidden" aria-hidden="true"><input type="text" name={site.mailchimp.honeypot} tabindex="-1" value="" autocomplete="off" /></div>
+            <button class="btn" type="submit">{es ? 'Suscribirse' : 'Sign up'}</button>
+          </form>
+        </section>
+      )}
+    </div>
+    <ul class="site-footer__links">
+      <li><a href="/employment/">{es ? 'Empleo' : 'Employment'}</a></li>
+      <li><a href={es ? '/es/recibir-ayuda/recursos/' : '/get-help/resources/'}>{es ? 'Recursos' : 'Resources'}</a></li>
+      <li><a href={es ? '/es/declaraciones-politicas-de-privacidad/' : '/disclosures-privacy-policy/'}>{es ? 'Declaraciones & Políticas de Privacidad' : 'Disclosures & Privacy Policy'}</a></li>
+      <li><a href={es ? '/es/horario-y-ubicacion/' : '/hours-location/'}>{es ? 'Comuníquese con nosotros' : 'Contact Us'}</a></li>
+      <li><a href="/news-reports/">News &amp; Reports</a></li>
+      <li><a href={site.links.volunteerLogin}>{es ? 'Ingreso de voluntarios' : 'Volunteer Login'}</a></li>
+      <li><a href={site.social.facebook}>Facebook</a></li>
+      <li><a href={site.social.instagram}>Instagram</a></li>
+      <li><a href={site.social.x}>X</a></li>
+      <li><a href={site.social.linkedin}>LinkedIn</a></li>
+    </ul>
+    <p class="site-footer__note">{es ? 'EFAA está cerrada el primer miércoles de cada mes. ' : 'EFAA is closed the first Wednesday of every month. '}{es ? hours.closedNoteEs : hours.closedNote}</p>
     {!indexable && <DemoNote variant="footer" />}
   </div>
 </footer>

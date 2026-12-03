@@ -12,6 +12,8 @@ const out = path.join(root, 'src/assets/photos');
 fs.mkdirSync(out, { recursive: true });
 
 export const CHOSEN = {
+  'telma-and-children': '5343-Telma-scaled.jpg',
+  'staff-outside': '5209-ACP_EFAA_1574-scaled.jpg',
   'que-jones-and-son': '3791-ACP_EFAA_1066-scaled.jpg',
   'johanna-ricardo-family': '5770-johanna13-DEFINITELY-USE-THIS-ONE-1.jpg',
   'johanna-ricardo-birthday': '5771-johanna5-DEFINITELY-USE-THIS-ONE.jpg',

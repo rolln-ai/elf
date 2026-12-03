@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PostRows from './PostRows.astro';
+import type { Post } from '../lib/blog';
+interface Props { title: string; description?: string; posts: Post[]; newer?: string; older?: string; intro?: string; lang?: 'en' | 'es' }
+const { title, description, posts, newer, older, intro, lang } = Astro.props;
+---
+
+<Base title={title} description={description ?? `${title}: news and stories from EFAA.`} crumbs={[['Blog', '/blog/']]}>
+  <section class="lead lead--plain" aria-labelledby="page-title">
+    <div class="lead__words">
+      <div class="mark" aria-hidden="true"></div>
+      <h1 id="page-title" class="lead__title">{title}</h1>
+      {intro && <p class="lead__deck" lang={lang}>{intro}</p>}
+    </div>
+  </section>
+  <div class="wrap section">
+    <PostRows posts={posts} />
+    {(newer || older) && (
+      <nav class="pager" aria-label="Blog pages">
+        {newer ? <a href={newer}>Newer posts</a> : <span />}
+        {older ? <a href={older}>Older posts</a> : <span />}
+      </nav>
+    )}
+  </div>
+</Base>

@@ -1,0 +1,51 @@
+---
+// /es/: EFAA's own Spanish home page (/inicio/ on www.efaa.org). Telma's
+// quote has no published Spanish version, so her photo leads with EFAA's
+// own Spanish line at h1 size (docs/art-direction.md, "Spanish rules").
+// The older impact figures on /inicio/ are left out; see HANDOFF.md.
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import FoodBankHours from '../../components/FoodBankHours.astro';
+import HoursTable from '../../components/HoursTable.astro';
+import { photo } from '../../lib/photos';
+
+const telma = (await getEntry('stories', 'telma'))!.data;
+const doors = [
+  { label: 'Recibir Ayuda', text: 'Fijar una cita. Banco de comida, asistencia financiera y vivienda para familias.', url: '/es/recibir-ayuda/' },
+  { label: 'Donar', text: 'Donar comida, apoyar a nuestro banco de comida.', url: '/es/donar/' },
+  { label: 'Ser Voluntario', text: 'Únase a nuestro equipo de 500 voluntarios compasivos y dedicados.', url: '/es/ser-voluntario/' },
+];
+---
+
+<Base title="Emergency Family Assistance Association (EFAA) | Boulder, Colorado" description="Cambiando vidas una familia a la vez. Más de 7,000 niños viven en la pobreza en el Condado de Boulder. Juntos, podemos lograr que nuestra comunidad sea un lugar donde todos puedan prosperar.">
+  <section class="lead" aria-labelledby="es-title">
+    <figure class="lead__photo">
+      <Image src={photo(telma.photo)} alt="Telma abraza a su hija y a su hijo en una acera soleada de Boulder. Los tres sonríen." widths={[480, 800, 1400]} sizes="(min-width: 861px) 43vw, 100vw" loading="eager" fetchpriority="high" style={`object-position:${telma.photoPosition}`} />
+      <figcaption class="caption">{telma.captionEs}</figcaption>
+    </figure>
+    <div class="lead__words">
+      <div class="mark" aria-hidden="true"></div>
+      <h1 id="es-title" class="lead__title">Cambiando vidas una familia a la vez</h1>
+      <p class="lead__deck">Más de 7,000 niños viven en la pobreza en el Condado de Boulder. Juntos, podemos lograr que nuestra comunidad sea un lugar donde todos puedan prosperar.</p>
+    </div>
+  </section>
+
+  <nav class="doors wrap" aria-label="Qué lo trae a EFAA">
+    <ul>{doors.map((d) => <li class="door"><a href={d.url}><b>{d.label}</b><span>{d.text}</span></a></li>)}</ul>
+  </nav>
+
+  <div class="wrap">
+    <div class="section"><FoodBankHours lang="es" button={false} /></div>
+    <section class="hours-block" aria-labelledby="es-office">
+      <div>
+        <h2 id="es-office">Citas &amp; Horario de Atención</h2>
+        <HoursTable which="office" lang="es" />
+      </div>
+      <div>
+        <p>Las personas que viven en la Ciudad de Boulder y en las comunidades montañosas del Condado de Boulder pueden calificar para los servicios de EFAA.</p>
+        <p><a class="link-strong" href="/es/recibir-ayuda/citas-horario-de-atencion/">Citas &amp; Horario de Atención</a></p>
+      </div>
+    </section>
+  </div>
+</Base>

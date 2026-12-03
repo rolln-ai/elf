@@ -1,41 +1,76 @@
 ---
-import { navFor, otherLang, t, type Lang } from '../lib/i18n';
-import { site, tel } from '../lib/site';
+// Top strip (today's hours, address, phone, English / Español) and the header.
+// The strip's "Open today" line is worked out in the browser from the CMS
+// hours (public/js/site.js), because a static page cannot know which day it
+// is: weekends and the first Wednesday of each month read "Closed today",
+// and a current closure notice replaces the hours. Without JavaScript the
+// strip shows the weekday hours.
+import { otherLang, type Lang } from '../lib/i18n';
+import { site, hours, tel, isCurrent } from '../lib/site';
 
-interface Props { lang: Lang; path: string }
-const { lang, path } = Astro.props;
-const nav = navFor(lang);
+interface Props { lang: Lang; path: string; donate?: 'fill' | 'outline' | 'none' }
+const { lang, path, donate = 'fill' } = Astro.props;
+const es = lang === 'es';
 const alt = otherLang(path);
-const home = lang === 'es' ? '/es/' : '/';
-const current = (href: string) => (href === home ? path === href : path.startsWith(href));
+const home = es ? '/es/' : '/';
+const nav = es
+  ? [
+      { href: '/es/recibir-ayuda/banco-de-comida/', label: 'Banco de Comida' },
+      { href: '/es/ser-voluntario/', label: 'Ser Voluntario' },
+      { href: '/es/acerca-de-efaa/', label: 'Acerca de EFAA' },
+      { href: '/blog/language/espanol/', label: 'Blog' },
+    ]
+  : [
+      { href: '/get-help/food-bank/', label: 'Food bank' },
+      { href: '/volunteer/', label: 'Volunteer' },
+      { href: '/about/', label: 'About' },
+      { href: '/blog/', label: 'Blog' },
+    ];
+const help = es ? { href: '/es/recibir-ayuda/', label: 'Recibir Ayuda' } : { href: '/get-help/', label: 'Get help' };
+const give = es ? { href: '/es/donar/', label: 'Donar' } : { href: '/donate/', label: 'Donate' };
+const a = hours.alert;
+const alert = a.enabled && isCurrent(a.until) ? (es ? a.messageEs || a.message : a.message || a.messageEs) : '';
+const strip = {
+  office: hours.office[0].hours,
+  food: hours.foodBank.map((d) => d.hours),
+  alert: a.enabled ? { until: a.until, text: es ? a.messageEs || a.message : a.message || a.messageEs } : null,
+};
+const current = (href: string) => path === href || (href !== home && path.startsWith(href));
 ---
 
-<header class="site-header">
-  <div class="site-header__inner">
-    <a class="brand" href={home}>
-      <img src="/brand/efaa-logo.png" width="56" height="56" alt="" />
-      <span class="brand__name">Emergency Family Assistance Association</span>
-    </a>
-    <nav class="site-nav" aria-label={lang === 'es' ? 'Principal' : 'Main'}>
-      <ul>
-        {nav.map((n) => (
-          <li><a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a></li>
-        ))}
-      </ul>
-    </nav>
-    <div class="site-header__aside">
-      <a class="site-header__phone" href={tel(site.phone)}>{site.phone}</a>
-      <a class="site-header__lang" href={alt.href} hreflang={alt.lang} lang={alt.lang}>{alt.label}</a>
-    </div>
+<div class="strip wrap" data-strip={JSON.stringify(strip)} data-lang={lang}>
+  <span class="strip__hours">
+    <span data-strip-lead>{alert ? <strong>{alert}</strong> : es ? <><strong>Horario</strong> lunes a viernes, {hours.office[0].hours}. Banco de Comida desde las 12:00pm.</> : <><strong>Open</strong> Monday – Friday, {hours.office[0].hours}. Food bank from 12:00pm.</>}</span>
+    {' '}{site.address.street}, {site.address.city}. <a href={tel(site.phone)}>{site.phone}</a>
+  </span>
+  <span class="strip__call"><a href={tel(site.phone)}><strong>{es ? 'Recibir Ayuda' : 'Get help'}</strong> {site.phone}</a></span>
+  <span class="lang">
+    {es ? <a href={alt.href} lang="en" hreflang="en">English</a> : <span aria-current="true" lang="en">English</span>}
+    <span class="sep" aria-hidden="true">/</span>
+    {es ? <span aria-current="true" lang="es">Español</span> : <a href={alt.href} lang="es" hreflang="es">Español</a>}
+  </span>
+</div>
+<header class="head wrap">
+  <a class="brand" href={home}>
+    <img src="/brand/efaa-roundel.png" width="72" height="72" alt="EFAA" />
+    <span>Emergency Family<br />Assistance Association</span>
+  </a>
+  <nav class="nav" aria-label={es ? 'Principal' : 'Main'}>
+    <ul>{nav.map((n) => <li><a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a></li>)}</ul>
+  </nav>
+  <div class="head__actions">
+    <a class="btn" href={help.href}>{help.label}</a>
+    {donate !== 'none' && <a class:list={['btn', donate === 'fill' && 'btn--fill']} href={give.href}>{give.label}</a>}
     <details class="menu">
-      <summary>{t[lang].menu}</summary>
+      <summary>{es ? 'Menú' : 'Menu'}</summary>
       <div class="menu__panel">
         <ul>
+          <li><a href={help.href}>{help.label}</a></li>
           {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
-          <li><a href={lang === 'es' ? '/es/horario-y-ubicacion/' : '/hours-location/'}>{t[lang].hours}</a></li>
-          <li><a href={alt.href} hreflang={alt.lang} lang={alt.lang}>{alt.label}</a></li>
+          <li><a href={give.href}>{give.label}</a></li>
+          <li><a href={es ? '/es/horario-y-ubicacion/' : '/hours-location/'}>{es ? 'Horario y Dirección' : 'Hours & Location'}</a></li>
         </ul>
-        <p><a href={tel(site.phone)}>{t[lang].callUs}: {site.phone}</a></p>
+        <p><a href={tel(site.phone)}>{site.phone}</a> · <a href={alt.href} lang={alt.lang} hreflang={alt.lang}>{alt.label}</a></p>
       </div>
     </details>
   </div>

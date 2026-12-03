@@ -1,42 +1,49 @@
 ---
-// One named person, in their own published words, with EFAA's photo of them.
+// A named person in their own published words, with EFAA's photo of them.
+// variant="lead": the story-led first view (photo left to the screen edge,
+//   the quote as the page h1). variant="block": a later story on a page.
 // Data: src/content/stories/<slug>.json (CMS: "Stories").
 import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import { photo } from '../lib/photos';
 
-interface Props {
-  slug: string;
-  /** "lead" = the first-screen story; loads eagerly at high priority. */
-  variant?: 'lead' | 'card';
-  headingLevel?: 2 | 3;
-  lang?: 'en' | 'es';
-}
-const { slug, variant = 'card', headingLevel = 3, lang = 'en' } = Astro.props;
+interface Props { slug: string; variant?: 'lead' | 'block'; lang?: 'en' | 'es'; headingLevel?: 2 | 3 }
+const { slug, variant = 'block', lang = 'en', headingLevel = 2 } = Astro.props;
 const entry = await getEntry('stories', slug);
 if (!entry) throw new Error(`Unknown story ${slug}`);
 const s = entry.data;
+const es = lang === 'es';
+const img = photo(s.photo);
+const first = (s.quoteBy ?? s.name).replace(/[“”]/g, '').split(' ')[0];
+const long = s.quote.length > 40;
 const H = `h${headingLevel}` as 'h2' | 'h3';
-const lead = variant === 'lead';
+const caption = (es && s.captionEs) || s.caption || `${s.name}. Photo: EFAA.`;
 ---
 
-<figure class:list={['story', `story--${variant}`]}>
-  <Image
-    class="story__photo"
-    src={photo(s.photo)}
-    alt={s.photoAlt}
-    widths={lead ? [480, 800, 1200, 1600] : [400, 640, 900]}
-    sizes={lead ? '(min-width: 1000px) 55vw, 100vw' : '(min-width: 1000px) 30vw, 100vw'}
-    loading={lead ? 'eager' : 'lazy'}
-    fetchpriority={lead ? 'high' : 'auto'}
-  />
-  <figcaption class="story__text">
-    <blockquote class="story__quote" lang="en">
-      <p>“{s.quote}”</p>
-    </blockquote>
-    <H class="story__name">{s.quoteBy ? `${s.quoteBy}, ` : ''}{s.name}</H>
-    <p class="story__role">{lang === 'es' && s.roleEs ? s.roleEs : s.role}</p>
-    {lead && <p class="story__summary">{s.summary}</p>}
-    <p class="story__more"><a href={s.post}>{lang === 'es' ? 'Lea la historia (en inglés)' : `Read ${s.quoteBy ?? s.name.split(' ')[0].replace(/“|”/g, '')}’s story`}</a></p>
-  </figcaption>
-</figure>
+{variant === 'lead' ? (
+  <section class="lead" aria-labelledby={`story-${slug}`}>
+    <figure class="lead__photo">
+      <Image src={img} alt={s.photoAlt} widths={[480, 800, 1400]} sizes="(min-width: 861px) 43vw, 100vw" loading="eager" fetchpriority="high" style={s.photoPosition ? `object-position:${s.photoPosition}` : undefined} />
+      <figcaption class="caption">{caption}</figcaption>
+    </figure>
+    <div class="lead__words">
+      <div class="mark" aria-hidden="true"></div>
+      <h1 id={`story-${slug}`} class:list={['lead__quote', long && 'lead__quote--long']}>“{s.quote}”</h1>
+      <p class="lead__who">{es && s.roleEs ? s.roleEs : s.role}</p>
+      <p class="lead__deck">{s.summary} <a class="link-strong" href={s.post}>{es ? `Lea la historia de ${first} (en inglés)` : `Read ${first}’s story`}</a></p>
+    </div>
+  </section>
+) : (
+  <figure class="story">
+    <div>
+      <Image src={img} alt={s.photoAlt} widths={[480, 800, 1200]} sizes="(min-width: 861px) 42vw, 100vw" loading="lazy" style={s.photoPosition ? `object-position:${s.photoPosition}` : undefined} />
+      <p class="caption">{caption}</p>
+    </div>
+    <figcaption>
+      <H class="story__quote"><span lang="en">“{s.quote}”</span></H>
+      <p class="story__who">{s.quoteBy ? `${s.quoteBy}, of ${s.name}` : s.name}. {es && s.roleEs ? s.roleEs : s.role}</p>
+      <p>{s.summary}</p>
+      <p><a class="link-strong" href={s.post}>{es ? `Lea la historia de ${first} (en inglés)` : `Read ${first}’s story`}</a></p>
+    </figcaption>
+  </figure>
+)}

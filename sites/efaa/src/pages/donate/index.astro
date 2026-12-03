@@ -1,103 +1,45 @@
 ---
-// The one-page donate flow. Monthly is pre-selected (EFAA's real monthly
-// Blackbaud form); one switch goes to the one-time form. The impact ladder
-// is EFAA's own published mapping and pre-fills the Blackbaud form amount.
-// The match note is inline (never a modal) and dates itself out. Copy and
-// form ids: src/content/settings/donate.json. Sources: docs/inventory.md.
+// The one-page donate flow: EFAA's monthly ask with monthly pre-selected,
+// the ledger, and EFAA's real Blackbaud form opened under the button with the
+// chosen amount. No steps, no account. Then the other ways EFAA lists and
+// its donation F.A.Q. Header Donate is hidden on this page.
 import Base from '../../layouts/Base.astro';
-import BlackbaudForm from '../../components/BlackbaudForm.astro';
-import Story from '../../components/Story.astro';
-import { donate, isCurrent, site, tel } from '../../lib/site';
+import DonateLedger from '../../components/DonateLedger.astro';
+import { donate, site } from '../../lib/site';
 import { md, mdInline } from '../../lib/md';
 import { getEntry } from 'astro:content';
 
-const page = await getEntry('pages', 'donate');
-const match = donate.match.enabled && isCurrent(donate.match.until) ? donate.match : null;
-const rec = donate.ladder.find((l) => l.recommended) ?? donate.ladder[0];
-const recAmount = Number(rec.amount.replace(/\D/g, ''));
-const forms = { monthly: { id: donate.monthly.form.id, svc: donate.monthly.form.svc }, once: { id: donate.once.form.id, svc: donate.once.form.svc } };
-const h = donate.hctc;
+const funds = await getEntry('pages', 'donate/funds');
+// EFAA's donation F.A.Q., from /donate/funds/ as published.
+const faqAt = funds?.body?.indexOf('Donation F.A.Q.') ?? -1;
+const faq = funds?.body && faqAt >= 0 ? funds.body.slice(funds.body.indexOf('Donation F.A.Q.')).replace(/^.*Donation F\.A\.Q\.\s*/, '') : '';
 ---
 
-<Base title="Give to EFAA" description={donate.intro} scripts={['/js/blackbaud.js']} crumbs={[['Donate', '/donate/']]}>
-  <section class="donate" data-donate-flow data-frequency="monthly" data-forms={JSON.stringify(forms)} aria-labelledby="donate-title">
-    <div class="donate__intro">
-      <h1 id="donate-title">{donate.headline}</h1>
-      <p>{donate.intro}</p>
-    </div>
+<Base title="Donate to EFAA" description={donate.intro} scripts={['/js/blackbaud.js', '/js/ledger.js']} donate="none" crumbs={[['Donate', '/donate/']]}>
+  <DonateLedger mode="form" headingLevel={1} />
 
-    <div class="donate__story">
-      <Story slug="que-jones" variant="card" headingLevel={2} />
-    </div>
+  <div class="wrap">
+    <section class="section rule-top" aria-labelledby="ways-title">
+      <h2 id="ways-title" class="section__title">Other ways to give</h2>
+      <ul class="rows">
+        {donate.otherWays.map((w) => (
+          <li><h3>{w.url ? <a href={w.url}>{w.label}</a> : w.label}</h3><p>{w.text}</p></li>
+        ))}
+      </ul>
+    </section>
 
-    <div class="donate__panel">
-      <div class="donate__freq" role="group" aria-label="How often">
-        <button type="button" data-freq="monthly" aria-pressed="true">{donate.monthly.label}</button>
-        <button type="button" data-freq="once" aria-pressed="false">{donate.once.label}</button>
-      </div>
-      <div data-freq-text="monthly">
-        <h2>{donate.monthly.title}</h2>
-        <p>{donate.monthly.text}</p>
-        <p class="donate__renewal">{donate.monthly.renewal}</p>
-      </div>
-      <div data-freq-text="once" hidden>
-        <h2>{donate.once.title}</h2>
-        <p>{donate.once.text}</p>
-      </div>
+    <section class="section" aria-labelledby="proof-title">
+      <h2 id="proof-title" class="section__title">Where your gift goes</h2>
+      <p class="deck">{donate.spending.text} <span class="source">Source: <a href={site.links.annualReport}>{donate.spending.source}</a> (PDF).</span></p>
+      <p>{donate.proof.by} rates EFAA a <a href={donate.proof.url}>{donate.proof.rating}, {donate.proof.score}</a>, based on its {donate.proof.basis}.</p>
+    </section>
 
-      {match && (
-        <p class="donate__match" data-until={match.until} data-freq-text="monthly">
-          <strong>{match.title}.</strong> {match.text} <a href={match.url}>{match.linkLabel}</a>.
-        </p>
-      )}
-
-      <fieldset class="donate__ladder">
-        <legend>What one gift does</legend>
-        <ul>
-          {donate.ladder.map((l) => (
-            <li>
-              <button type="button" data-amount={l.amount.replace(/\D/g, '')} aria-pressed={String(l === rec)}>
-                <span class="donate__amount">{l.amount}</span> <span>{l.impact}</span>
-                {l.recommended && <span class="donate__rec"> (suggested)</span>}
-              </button>
-            </li>
-          ))}
-        </ul>
-        <p class="donate__ladder-note">{donate.ladderNote} <span class="source">Impact amounts: {donate.ladderSource}.</span></p>
-      </fieldset>
-
-      <BlackbaudForm kind="donor" env={donate.monthly.form.env} id={donate.monthly.form.id} svc={donate.monthly.form.svc} amount={recAmount} frequency="monthly" />
-      <p class="donate__fee">{donate.feeNote}</p>
-      <p class="donate__questions" set:html={mdInline(donate.questions.replace(site.donationsEmail, `[${site.donationsEmail}](mailto:${site.donationsEmail})`))} />
-    </div>
-  </section>
-
-  <section class="hctc" aria-labelledby="hctc-title">
-    <h2 id="hctc-title">{h.title}</h2>
-    <p>{h.text}</p>
-    <p class="hctc__example">A ${h.example.gift} gift can earn a ${h.example.credit} Colorado income tax credit ({h.rate}% of ${h.example.gift}).</p>
-    <ol>{h.steps.map((s) => <li set:html={mdInline(s.replace(site.donationsEmail, `[${site.donationsEmail}](mailto:${site.donationsEmail})`))} />)}</ol>
-    <p>{h.notAutomatic} {h.change2027}</p>
-    <p><a href={h.page}>EFAA’s HCTC page</a> · <a href={site.links.stateHctc}>Colorado Division of Housing: HCTC</a></p>
-  </section>
-
-  <section class="proof" aria-labelledby="proof-title">
-    <h2 id="proof-title">Where your gift goes</h2>
-    <p>{donate.spending.text} <span class="source">Source: <a href={site.links.annualReport}>{donate.spending.source}</a>.</span></p>
-    <p>{donate.proof.by}: <a href={donate.proof.url}>{donate.proof.rating}, {donate.proof.score}</a> (based on EFAA’s {donate.proof.basis}).</p>
-  </section>
-
-  <section class="ways" aria-labelledby="ways-title">
-    <h2 id="ways-title">Other ways to give</h2>
-    <ul class="ways__list">
-      {donate.otherWays.map((w) => (
-        <li><h3>{w.url ? <a href={w.url}>{w.label}</a> : w.label}</h3><p>{w.text}</p></li>
-      ))}
-    </ul>
-    <p>Questions about giving: <a href={`mailto:${site.donationsEmail}`}>{site.donationsEmail}</a> or <a href={tel(site.donationsPhone)}>{site.donationsPhone}</a>.</p>
-  </section>
-
-  {page && (
-    <section class="prose donate__more" aria-label="More from EFAA" set:html={md(page.body ?? '')} />
-  )}
+    {faq && (
+      <section class="section prose" aria-labelledby="faq-title">
+        <h2 id="faq-title" class="section__title">Donation F.A.Q.</h2>
+        <Fragment set:html={md(faq)} />
+      </section>
+    )}
+    <p set:html={mdInline(donate.questions.replace(site.donationsEmail, `[${site.donationsEmail}](mailto:${site.donationsEmail})`))} />
+  </div>
 </Base>

@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { md } from '../../lib/md';
+export async function getStaticPaths() {
+  return (await getCollection('history')).map((h) => ({ params: { slug: h.id }, props: { h } }));
+}
+const { h } = Astro.props;
+---
+<Base title={h.data.title} crumbs={[['History', '/announcement/'], [h.data.title, `/announcement/${h.id}/`]]}>
+  <article class="post wrap">
+    <header class="post__head"><div class="mark" aria-hidden="true"></div><h1>{h.data.title}</h1><p class="post__date">{h.data.year}</p></header>
+    {h.data.image && <img src={h.data.image} alt="" width="650" height="390" />}
+    <div class="prose" set:html={md(h.body ?? '')} />
+    <footer class="post__end"><p><a class="link-strong" href="/announcement/">All of EFAA’s history</a> · <a href="/about/who-we-are/">Who we are</a></p></footer>
+  </article>
+</Base>

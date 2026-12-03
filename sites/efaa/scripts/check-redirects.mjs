@@ -1,10 +1,10 @@
-// Requests every old westsidecares.org path in docs/url-map.csv against a deployed
+// Requests every old www.efaa.org path in docs/url-map.csv against a deployed
 // site and checks it: kept paths answer 200, 301 paths answer one permanent
 // redirect to the mapped page which answers 200 (no chains, no homepage
 // landings), 410 paths answer 410. Each path is also tried with the opposite
 // trailing slash. Writes docs/redirect-check.md and docs/redirect-check.csv.
 //
-//   node scripts/check-redirects.mjs https://westsidecares.elf.rolln.ai
+//   node scripts/check-redirects.mjs https://efaa.elf.rolln.ai
 //   node scripts/check-redirects.mjs http://localhost:4330      (scripts/serve-local.mjs)
 //
 // With --alias, every old path (and a few with query strings) is also
@@ -18,7 +18,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const aliasAt = args.indexOf('--alias');
 const alias = aliasAt >= 0 ? args.splice(aliasAt, 2)[1].replace(/\/$/, '') : null;
-const base = (args[0] || 'https://westsidecares.elf.rolln.ai').replace(/\/$/, '');
+const base = (args[0] || 'https://efaa.elf.rolln.ai').replace(/\/$/, '');
 const csv = fs.readFileSync(path.join(root, 'docs/url-map.csv'), 'utf8');
 
 function parseCsv(text) {
@@ -52,7 +52,7 @@ const strip = (u) => u.replace(/#.*$/, '');
 async function get(url) {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const res = await fetch(url, { redirect: 'manual', headers: { 'User-Agent': 'westsidecares-redirect-check' } });
+      const res = await fetch(url, { redirect: 'manual', headers: { 'User-Agent': 'efaa-redirect-check' } });
       await res.arrayBuffer().catch(() => {});
       return { status: res.status, location: res.headers.get('location') };
     } catch (e) {
@@ -145,7 +145,7 @@ results.sort((a, b) => a.old_path.localeCompare(b.old_path) || a.variant.localeC
 // Old preview host: one 301 to the same path and query on the main host.
 const aliasResults = [];
 if (alias) {
-  const paths = [...new Set(rows.map((r) => r.old_path)), '/?utm_source=check', '/donate/?utm_source=check&utm_medium=test', '/get-help/food/?a=1'];
+  const paths = [...new Set(rows.map((r) => r.old_path)), '/?utm_source=check', '/donate/?utm_source=check&utm_medium=test', '/get-help/food-bank/?a=1'];
   let k = 0;
   await Promise.all(
     Array.from({ length: CONCURRENCY }, async () => {
@@ -177,7 +177,7 @@ const md = `# Redirect check
 
 Checked ${now} (America/Denver) against ${base} with \`node scripts/check-redirects.mjs ${base}\`.
 ${/localhost/.test(base) ? `
-> **Local run.** No Vercel project exists yet for this preview (Haydn deploys later). This run used \`scripts/serve-local.mjs\`, which serves the production build and applies \`vercel.json\` through Vercel's own \`@vercel/routing-utils\`, with the redirects ahead of the Astro adapter's trailing-slash rule as on Vercel. Re-run against https://westsidecares.elf.rolln.ai after the first deploy and replace this file.
+> **Local run.** This run used \`scripts/serve-local.mjs\`, which serves the production build and applies \`vercel.json\` through Vercel's own \`@vercel/routing-utils\`, with the redirects ahead of the Astro adapter's trailing-slash rule as on Vercel. Re-run against https://efaa.elf.rolln.ai after the first deploy and replace this file.
 ` : ''}
 
 ## Summary
@@ -201,13 +201,13 @@ A pass means one of three outcomes:
 
 | Source | Paths |
 | --- | ---: |
-${Object.entries(groups).sort((a, b) => b[1] - a[1]).map(([k, v]) => `| ${({ sitemap: 'WordPress sitemaps (pages, posts, categories)', shortlink: 'Query-string URLs (?p=, ?page_id=, ?attachment_id=)', attachment: 'Media attachment pages (WordPress REST media)', probe: 'Archive, feed and sitemap URLs that answered on westsidecares.org', crawl: 'Links found in the pages, and legacy redirects', media: 'Files in the media library that no page links to', pdf: 'PDFs linked from pages (re-hosted)', case: 'Mixed-case variants of section pages', robots: 'robots.txt and sitemap index' })[k] || k} | ${v} |`).join('\n')}
+${Object.entries(groups).sort((a, b) => b[1] - a[1]).map(([k, v]) => `| ${({ sitemap: 'WordPress sitemaps (pages, posts, categories)', shortlink: 'Query-string URLs (?p=, ?page_id=, ?attachment_id=)', attachment: 'Media attachment pages (WordPress REST media)', probe: 'Feeds, archive pages and the search URL probed on www.efaa.org', rest: 'WordPress REST API links (pages, posts, history, categories, tags)', 'content-link': 'Links inside EFAA’s own content', crawl: 'Links found in the pages, and legacy redirects', media: 'Files in the media library that no page links to', pdf: 'PDFs linked from pages and posts', case: 'Mixed-case variants of section pages', robots: 'robots.txt and sitemap index' })[k] || k} | ${v} |`).join('\n')}
 
 Not inventoried on purpose (see docs/inventory.md and HANDOFF.md):
 
-- Image files under \`/wp-content/uploads/\` (hundreds of size variants; robots.txt already kept them out of search). The photos this site uses are served from its own image pipeline.
+- Image files under \`/wp-content/uploads/\`. The images this site uses are re-hosted under \`/media/\` and \`/_astro/\`.
 - WordPress system paths such as \`/wp-admin/\`, \`/wp-login.php\`, \`/wp-json/\` and \`/xmlrpc.php\`. They are not published pages.
-- Links that were already 404 on westsidecares.org (docs/crawl/broken-links.json).
+- Links that were already 404 or 403 on www.efaa.org (docs/crawl/url-map-leftovers.json, "alreadyBroken").
 
 ## Failures
 

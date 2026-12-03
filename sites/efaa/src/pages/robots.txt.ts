@@ -8,7 +8,7 @@ import { indexable } from '../lib/indexing';
 export const GET: APIRoute = ({ site }) => {
   const sitemap = new URL('/sitemap-index.xml', site).href;
   const body = [
-    indexable ? '# Westside CARES' : '# Preview build: every page is noindex (PUBLIC_INDEXABLE is not set).',
+    indexable ? '# EFAA' : '# Preview build: every page is noindex (PUBLIC_INDEXABLE is not set).',
     'User-agent: *',
     'Allow: /',
     'Disallow: /admin/',

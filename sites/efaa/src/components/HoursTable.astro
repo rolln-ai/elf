@@ -1,5 +1,6 @@
 ---
 // Office or food bank hours from src/content/settings/hours.json (CMS: "Hours").
+// Food bank rows carry data-dow so public/js/site.js can mark today's row.
 import { hours } from '../lib/site';
 interface Props { which: 'office' | 'foodBank'; lang?: 'en' | 'es'; caption?: string }
 const { which, lang = 'en', caption } = Astro.props;
@@ -16,11 +17,11 @@ const es = lang === 'es';
     </tbody>
   </table>
 ) : (
-  <table class="hours">
+  <table class="hours" data-week>
     {caption && <caption>{caption}</caption>}
     <tbody>
-      {hours.foodBank.map((h) => (
-        <tr><th scope="row">{es ? h.dayEs : h.day}</th><td>{h.hours}</td></tr>
+      {hours.foodBank.map((h, i) => (
+        <tr data-dow={i + 1}><th scope="row">{es ? h.dayEs : h.day}</th><td>{h.hours}</td></tr>
       ))}
     </tbody>
   </table>

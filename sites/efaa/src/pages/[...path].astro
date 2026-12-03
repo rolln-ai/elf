@@ -1,0 +1,83 @@
+---
+// Every page migrated from www.efaa.org (src/content/pages/), at its own
+// path. Home, /donate/ and /es/ have their own templates. The section sets
+// the header button and what the page carries:
+//   help       office facts beside the text, the food bank hours block on the
+//              food bank pages, no signup and no third-party scripts
+//   give       the page's own Blackbaud form, when it had one
+//   volunteer  one filled "Apply to volunteer" button
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import HelpFacts from '../components/HelpFacts.astro';
+import FoodBankHours from '../components/FoodBankHours.astro';
+import BlackbaudForm from '../components/BlackbaudForm.astro';
+import { md } from '../lib/md';
+import { photo } from '../lib/photos';
+import { PAGE_PHOTOS } from '../lib/page-photos';
+import { site } from '../lib/site';
+
+export async function getStaticPaths() {
+  const BESPOKE = new Set(['/', '/donate/', '/es/']);
+  const pages = await getCollection('pages');
+  return pages
+    .filter((p) => !BESPOKE.has(p.data.path))
+    .map((p) => ({ params: { path: p.data.path.replace(/^\/|\/$/g, '') }, props: { page: p } }));
+}
+
+const { page } = Astro.props;
+const d = page.data;
+const es = d.lang === 'es';
+const lead = PAGE_PHOTOS[d.path];
+const foodBank = /\/(food-bank|banco-de-comida)\/$/.test(d.path);
+const help = d.section === 'help';
+const volunteer = d.section === 'volunteer';
+const body = md(page.body ?? '');
+const crumbs: [string, string][] = d.path
+  .split('/')
+  .filter(Boolean)
+  .map((_, i, parts): [string, string] => ['/' + parts.slice(0, i + 1).join('/') + '/', ''])
+  .map(([p]) => [p === d.path ? d.title : p.split('/').filter(Boolean).pop()!.replace(/-/g, ' '), p]);
+---
+
+<Base
+  title={d.title}
+  description={d.description}
+  donate={help || volunteer ? 'outline' : 'fill'}
+  noSignup={help}
+  scripts={d.form ? ['/js/blackbaud.js'] : []}
+  noindex={d.unlisted}
+  crumbs={crumbs}
+>
+  <section class:list={['lead', !lead && 'lead--plain']} aria-labelledby="page-title">
+    {lead && (
+      <figure class="lead__photo">
+        <Image src={photo(lead.photo)} alt={lead.alt} widths={[480, 800, 1400]} sizes="(min-width: 861px) 43vw, 100vw" loading="eager" fetchpriority="high" style={lead.position ? `object-position:${lead.position}` : undefined} />
+        <figcaption class="caption">{lead.caption}</figcaption>
+      </figure>
+    )}
+    <div class="lead__words">
+      <div class="mark" aria-hidden="true"></div>
+      <h1 id="page-title" class="lead__title">{d.title}</h1>
+      {d.description && <p class="lead__deck">{d.description}</p>}
+      {volunteer && (
+        <p><a class="btn btn--fill" href={site.links.volunteerApplication}>{es ? 'Solicitar ser voluntario' : 'Apply to volunteer'}</a></p>
+      )}
+    </div>
+  </section>
+
+  <div class="wrap">
+    {foodBank && <div class="section"><FoodBankHours lang={d.lang} /></div>}
+    <div class:list={['page', !help && 'page--single']}>
+      <div>
+        {d.form && (
+          <div class="section">
+            <BlackbaudForm kind={d.form.kind} env={d.form.env} id={d.form.id} svc={d.form.svc} lang={d.lang} />
+          </div>
+        )}
+        <article class="prose" lang={d.lang} set:html={body} />
+      </div>
+      {help && <HelpFacts lang={d.lang} />}
+    </div>
+  </div>
+</Base>

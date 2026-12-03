@@ -1,40 +1,31 @@
-// Generates the Decap CMS config at build time so the repository, branch and
-// folder can change per deployment without editing YAML by hand.
-// Every field here matches a schema in src/lib/data.ts or src/content.config.ts.
+// Decap CMS config, generated at build time so the repository, branch and
+// folder can change per deployment. Every collection matches a schema in
+// src/content.config.ts or a settings file in src/content/settings/.
 import type { APIRoute } from 'astro';
 
 const env = (k: string, d = '') => (process.env[k] ?? import.meta.env[k] ?? d) as string;
-
-// YAML flow-map helpers
 const q = (s: string) => JSON.stringify(s);
-const opt = (extra: string) => (extra ? ', ' + extra : '');
-const str = (name: string, label: string, extra = '') => `{ name: ${name}, label: ${q(label)}, widget: string${opt(extra)} }`;
-const txt = (name: string, label: string, extra = '') => `{ name: ${name}, label: ${q(label)}, widget: text${opt(extra)} }`;
-const mdf = (name: string, label: string, extra = '') => `{ name: ${name}, label: ${q(label)}, widget: markdown, buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [], modes: [rich_text, raw]${opt(extra)} }`;
-const bool = (name: string, label: string, extra = '') => `{ name: ${name}, label: ${q(label)}, widget: boolean${opt(extra)} }`;
-const strList = (name: string, label: string, extra = '') => `{ name: ${name}, label: ${q(label)}, widget: list${opt(extra)} }`;
-const dateOnly = (name: string, label: string, extra = '') => `{ name: ${name}, label: ${q(label)}, widget: datetime, time_format: false, date_format: "ddd, MMM D, YYYY", format: "YYYY-MM-DD", picker_utc: true${opt(extra)} }`;
-const dt = (name: string, label: string, extra = '') => `{ name: ${name}, label: ${q(label)}, widget: datetime, date_format: "ddd, MMM D, YYYY", time_format: "h:mm A", format: "YYYY-MM-DDTHH:mm:ssZ"${opt(extra)} }`;
-const linkFields = `[${str('label', 'Button text')}, ${str('url', 'Link', 'hint: "https://…, a page on this site like /donate/, tel:+17193890759 or mailto:…"')}]`;
-const links = (name = 'links', label = 'Buttons') => `{ name: ${name}, label: ${q(label)}, widget: list, required: false, summary: "{{fields.label}}", fields: ${linkFields} }`;
-const sections = (extra = '') =>
-  `{ name: sections, label: "Sections", widget: list, summary: "{{fields.heading}}", fields: [${str('id', 'Anchor (lowercase-with-dashes)', 'hint: "Used in links like /page/#anchor. Don’t change it once people link to it."')}, ${str('heading', 'Heading')}, ${mdf('body', 'Text', 'required: false')}, ${links()}${extra}] }`;
-const page = (name: string, label: string, file: string, fields: string[]) =>
-  `      - name: ${name}\n        label: ${q(label)}\n        file: ${file}\n        fields:\n${[str('title', 'Page title'), txt('description', 'Search and share description', 'hint: "One or two sentences, shown by Google and in link previews."'), ...fields].map((f) => '          - ' + f).join('\n')}`;
+const f = (name: string, label: string, widget: string, extra = '') => `{ name: ${name}, label: ${q(label)}, widget: ${widget}${extra ? ', ' + extra : ''} }`;
+const str = (n: string, l: string, e = '') => f(n, l, 'string', e);
+const txt = (n: string, l: string, e = '') => f(n, l, 'text', e);
+const num = (n: string, l: string, e = '') => f(n, l, 'number', e);
+const bool = (n: string, l: string, e = '') => f(n, l, 'boolean', e);
+const md = (n: string, l: string, e = '') => f(n, l, 'markdown', `buttons: [bold, italic, link, heading, bulleted-list, numbered-list, quote], editor_components: [image]${e ? ', ' + e : ''}`);
+const date = (n: string, l: string, e = '') => f(n, l, 'datetime', `time_format: false, date_format: "MMM D, YYYY", format: "YYYY-MM-DD", picker_utc: true${e ? ', ' + e : ''}`);
+const list = (n: string, l: string, fields: string[], e = '') => `{ name: ${n}, label: ${q(l)}, widget: list${e ? ', ' + e : ''}, fields: [${fields.join(', ')}] }`;
+const obj = (n: string, l: string, fields: string[], e = '') => `{ name: ${n}, label: ${q(l)}, widget: object${e ? ', ' + e : ''}, fields: [${fields.join(', ')}] }`;
+const fields = (xs: string[]) => xs.map((x) => '          - ' + x).join('\n');
+const opt = 'required: false';
 
 export const GET: APIRoute = ({ site }) => {
-  // Placeholder on purpose (security review W1, W8): the demo must never point
-  // the CMS at the shared Elf Day repo, and no real account should be named
-  // until Westside CARES owns one. Set CMS_REPO to their own repository.
-  const repo = env('CMS_REPO', 'YOUR-GITHUB-ORG/westsidecares-site');
+  // Placeholder on purpose: the demo must never point the CMS at the shared
+  // Elf Day repo. EFAA sets CMS_REPO to its own repository (HANDOFF.md).
+  const repo = env('CMS_REPO', 'YOUR-GITHUB-ORG/efaa-site');
   const branch = env('CMS_BRANCH', 'main');
   const p = env('CMS_PATH_PREFIX', '').replace(/^\/+/, '').replace(/\/?$/, '/').replace(/^\/$/, '');
   const base = (site?.origin ?? 'http://localhost:4321').replace(/\/$/, '');
   const c = `${p}src/content`;
-  const pg = (f: string) => `${c}/pages/${f}.json`;
-  const lede = mdf('lede', 'Intro');
-  const summary = txt('summary', 'One-line summary (Get Help list)');
-  const imageExtra = `, ${str('image', 'Image name (optional)', 'required: false')}, ${str('imageAlt', 'Image description', 'required: false')}`;
+  const form = obj('form', 'Blackbaud form (donation or tickets)', [f('kind', 'Kind', 'select', 'options: [donor, registration]'), str('env', 'Environment id'), str('id', 'Form id'), str('svc', 'Service (tcs or renxt)', opt)], opt);
 
   const yml = `# Generated by src/pages/admin/config.yml.ts. Edit that file, not this output.
 backend:
@@ -43,208 +34,98 @@ backend:
   branch: ${branch}
   base_url: ${base}
   auth_endpoint: api/auth/
-  commit_messages:
-    create: "Create {{collection}} “{{slug}}”"
-    update: "Update {{collection}} “{{slug}}”"
-    delete: "Delete {{collection}} “{{slug}}”"
-    uploadMedia: "Upload “{{path}}”"
-    deleteMedia: "Delete “{{path}}”"
-
-# Drafts open a pull request; publishing merges it and the site redeploys.
 publish_mode: editorial_workflow
-${process.env.VERCEL ? '' : '# Lets staff edit on their own computer with `pnpm cms` (local builds only).\nlocal_backend: true\n'}
-site_url: ${base}
+${process.env.VERCEL ? '' : 'local_backend: true\n'}site_url: ${base}
 display_url: ${base}
-logo_url: ${base}/icon-192.png
-media_folder: ${p}src/assets/photos
-public_folder: /src/assets/photos
+logo_url: ${base}/brand/efaa-roundel.png
+media_folder: ${p}public/media/uploads
+public_folder: /media/uploads
 
 collections:
-  - name: quick
-    label: "Hours, closures and alerts"
+  - name: settings
+    label: "Hours, closures, home page and giving"
     editor: { preview: false }
     files:
-      - name: alert
-        label: "Closure alert banner (top of every page)"
-        file: ${c}/settings/alert.json
-        fields:
-          - ${bool('enabled', 'Show the banner')}
-          - ${txt('message', 'Message', 'required: false, hint: "e.g. Westside CARES is closed today, January 18, for Martin Luther King, Jr. Day."')}
-          - ${str('linkLabel', 'Link text', 'required: false')}
-          - ${str('linkUrl', 'Link', 'required: false')}
-          - ${dateOnly('until', 'Last day to show it', 'required: false, hint: "Optional. The banner hides itself after this day (Denver time)."')}
       - name: hours
-        label: "Service area, hours and closures"
+        label: "Hours and the closure notice"
         file: ${c}/settings/hours.json
         fields:
-          - ${str('hours', 'Hours, one line')}
-          - { name: days, label: "Open days and times (drives the “Open today until …” line)", widget: list, summary: "{{fields.day}} {{fields.opens}}–{{fields.closes}}", fields: [{ name: day, label: "Day", widget: select, options: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday] }, ${str('opens', 'Opens (24-hour, e.g. 09:30)', "pattern: ['^\\d{2}:\\d{2}$', 'Use HH:MM, e.g. 09:30']")}, ${str('closes', 'Closes (24-hour, e.g. 12:30)', "pattern: ['^\\d{2}:\\d{2}$', 'Use HH:MM, e.g. 12:30']")}] }
-          - ${str('preference', 'Note under the hours')}
-          - { name: closures, label: "Closures", widget: list, summary: "{{fields.date}} · {{fields.label}}", hint: "Past dates drop off the site by themselves.", fields: [${dateOnly('date', 'Date')}, ${str('label', 'What')}, { name: kind, label: "Kind", widget: select, options: [{ label: "Holiday", value: holiday }, { label: "Staff training", value: training }], default: holiday }] }
-          - ${txt('closuresNote', 'Closures note')}
-          - ${mdf('weather', 'Inclement weather policy')}
-          - ${str('areaIntro', 'Service area, short intro')}
-          - ${strList('boundaries', 'Service area boundaries')}
-          - ${txt('areaDescription', 'Service area, long intro')}
-          - ${txt('areaCharacter', 'About the service area')}
-          - ${txt('flyer', 'Rack card sentence')}
-
-  - name: settings
-    label: "Site settings"
-    editor: { preview: false }
-    files:
+${fields([
+  list('office', 'Office hours', [str('label', 'Label'), str('labelEs', 'Label (Spanish)'), str('days', 'Days'), str('daysEs', 'Days (Spanish)'), str('hours', 'Hours')]),
+  list('foodBank', 'Food bank hours (Monday to Friday, in order)', [str('day', 'Day'), str('dayEs', 'Day (Spanish)'), str('hours', 'Hours')]),
+  txt('formHelp', 'Help with the request form'),
+  str('closedNote', 'Closed note'), str('closedNoteEs', 'Closed note (Spanish)'),
+  str('monthlyClosure', 'Monthly closure'), str('foodDropOff', 'Food drop-off hours'),
+  obj('alert', 'Closure notice (top strip of every page)', [bool('enabled', 'Show it'), txt('message', 'Message', opt), txt('messageEs', 'Message (Spanish)', opt), date('until', 'Last day to show it', `${opt}, hint: "It hides itself after this day, Denver time."`)]),
+])}
       - name: home
         label: "Home page"
         file: ${c}/settings/home.json
         fields:
-          - ${str('headline', 'Headline')}
-          - ${str('lede', 'Line under the headline')}
-          - { name: getHelp, label: "Get Help door", widget: object, fields: [${str('title', 'Title')}, ${txt('text', 'Sentence')}, ${str('label', 'Button text')}] }
-          - { name: giveHelp, label: "Give Help door", widget: object, fields: [${str('title', 'Title')}, ${txt('text', 'Sentence')}, ${str('short', 'Short line (phones)')}, ${str('label', 'Button text')}] }
-          - ${str('portraitCaption', 'Caption under the portraits')}
-          - { name: fence, label: "First-screen portraits (five)", widget: list, summary: "{{fields.file}}", fields: [${str('file', 'Photo name in src/assets/photos/portraits', 'hint: "e.g. portrait-22a"')}, ${txt('alt', 'What the photo shows (for screen readers)', 'hint: "Describe what is visible. No names, no needs."')}] }
-          - ${str('servicesIntro', 'Line above the services')}
-          - ${str('neighborsTitle', 'Neighbors heading')}
-          - { name: neighbors, label: "Neighbors section portraits", widget: list, summary: "{{fields.file}}", fields: [${str('file', 'Photo name in src/assets/photos/portraits', 'hint: "e.g. portrait-22a"')}, ${txt('alt', 'What the photo shows (for screen readers)', 'hint: "Describe what is visible. No names, no needs."')}] }
-          - ${txt('quote', 'Quote')}
-          - ${str('quoteBy', 'Quote attribution')}
-          - ${str('giveTitle', 'Give Help heading')}
-          - { name: giveRows, label: "Ways to give", widget: list, summary: "{{fields.title}}", fields: [${str('title', 'Title')}, ${txt('text', 'Sentence')}, ${str('url', 'Link')}] }
-          - ${txt('inKindFact', 'In-kind fact')}
-          - { name: campaign, label: "Giving campaign row (e.g. Colorado Gives Day)", widget: object, fields: [${bool('enabled', 'Show it')}, ${str('title', 'Title')}, ${txt('text', 'Sentence', 'required: false')}, ${str('url', 'Link')}, ${dateOnly('until', 'Last day to show it', 'required: false')}] }
-          - ${str('communitiesTitle', 'Faith communities heading')}
-          - ${txt('history', 'History sentence')}
-          - ${str('eventsTitle', 'Events heading')}
-          - ${str('subscribeLabel', 'Email sign-up link text')}
+${fields([
+  str('leadStory', 'Lead story (file name in Stories)'), str('secondStory', 'Second story'), str('headline', 'Fallback headline'), txt('intro', 'Intro'),
+  list('doors', 'Three doors (help first)', [str('key', 'Key'), str('label', 'Heading'), txt('text', 'Sentence'), str('url', 'Link')]),
+  str('figuresTitle', 'Impact heading'), txt('figuresSentence', 'Impact sentence (figures with their source)'), str('figuresSource', 'Source name'), str('figuresSourceUrl', 'Source link'),
+])}
+      - name: donate
+        label: "Giving: ledger, match, tax credit"
+        file: ${c}/settings/donate.json
+        fields:
+${fields([
+  str('headline', 'Headline'), txt('intro', 'Intro'),
+  obj('ladder', 'Gift amounts', [list('monthly', 'Monthly', [num('amount', 'Amount'), bool('recommended', 'Recommended', opt), str('impact', 'What it does (EFAA’s own figure only)', opt)]), list('once', 'One time', [num('amount', 'Amount'), bool('recommended', 'Recommended', opt), str('impact', 'What it does (EFAA’s own figure only)', opt)])]),
+  str('ladderSource', 'Where the impact lines come from'), txt('ladderNote', 'Note under the button'), txt('fine', 'Fine print (monthly)'),
+  str('hctcLine', 'Tax credit line'), txt('hctcHow', 'How to claim'),
+  obj('match', 'Match (inline, never a popup)', [bool('enabled', 'Show it'), date('until', 'Last day', `hint: "Hides itself after this day."`), str('title', 'Headline'), txt('text', 'Details: matcher, cap, conditions'), str('linkLabel', 'Link text'), str('url', 'Link')]),
+  txt('feeNote', 'Processing fee note'), txt('questions', 'Questions line'),
+])}
       - name: site
         label: "Contact details and links"
         file: ${c}/settings/site.json
         fields:
-          - ${str('name', 'Organization name')}
-          - ${str('tagline', 'Tagline')}
-          - ${txt('summary', 'Who we are, one sentence')}
-          - ${str('mission', 'Our mission is …')}
-          - ${str('vision', 'Our vision is …')}
-          - ${str('values', 'Our values')}
-          - { name: history, label: "Footer: our history", widget: object, hint: "Shown at the top of every page's footer. Use only facts from the History page.", fields: [${str('title', 'Heading')}, ${txt('text', 'A few sentences')}] }
-          - { name: address, label: "Address", widget: object, fields: [${str('street', 'Street')}, ${str('city', 'City')}, ${str('region', 'State')}, ${str('postalCode', 'ZIP')}] }
-          - ${str('mapUrl', 'Map link')}
-          - ${str('phone', 'Phone')}
-          - ${str('email', 'Email')}
-          - name: links
-            label: "Giving and other links"
-            widget: object
-            fields:
-              - ${str('donate', 'Donate now (PayPal)')}
-              - ${str('coloradoGives', 'Colorado Gives')}
-              - ${str('givePikesPeak', 'Give Pikes Peak')}
-              - ${str('emptyStockingFund', 'Empty Stocking Fund')}
-              - ${str('shop', 'Shop WSC Gear (Bonfire)')}
-              - ${str('amazonWishlist', 'Amazon wish list')}
-              - ${str('kingSoopers', 'King Soopers Community Rewards')}
-              - ${str('vehicleDonation', 'Vehicle donation')}
-              - ${str('newsletter', 'Email newsletter sign-up (Mailchimp)')}
-              - ${str('rackCard', 'Service flyer (rack card PDF)')}
-          - { name: social, label: "Social media", widget: object, fields: [${str('facebook', 'Facebook')}, ${str('instagram', 'Instagram')}, ${str('threads', 'Threads')}, ${str('linkedin', 'LinkedIn')}, ${str('youtube', 'YouTube')}] }
+${fields([str('phone', 'Phone'), str('mountainPhone', 'Mountain services phone'), str('donationsPhone', 'Donations phone'), str('email', 'Email'), str('donationsEmail', 'Donations email'), str('volunteerEmail', 'Volunteer email'), str('foodBankEmail', 'Food bank email'), txt('mission', 'Mission'), txt('serviceArea', 'Who EFAA serves'), txt('serviceAreaEs', 'Who EFAA serves (Spanish)')])}
 
-  - name: services
-    label: "Get Help pages"
-    editor: { preview: false }
-    files:
-${page('get-help', 'Get Help', pg('get-help'), [lede, str('servicesIntro', 'Line above the list of services')])}
-${page('food', 'Food', pg('food'), [summary, lede, str('pantriesTitle', 'Pantry schedule title'), `{ name: pantries, label: "Pantry schedule", widget: list, summary: "{{fields.day}} · {{fields.name}}", fields: [${str('day', 'Day(s)')}, ${str('name', 'Pantry')}, ${strList('times', 'Times')}, ${str('note', 'Note', 'required: false')}, ${str('directions', 'Directions link', 'required: false')}, ${str('image', 'Photo name', 'required: false')}] }`, sections(imageExtra)])}
-${page('clothing', 'Clothing, Hygiene, Mail & More', pg('clothing-hygiene-mail'), [summary, lede, txt('listIntro', 'Line above the services'), sections()])}
-${page('health', 'Health', pg('health'), [summary, lede, sections(imageExtra), `{ name: team, label: "Nurses and providers", widget: list, summary: "{{fields.name}} · {{fields.role}}", fields: [${str('name', 'Name')}, ${str('role', 'Role')}, ${str('photo', 'Photo name in src/assets/team/health', 'required: false')}] }`])}
-${page('rent', 'Rent & Utilities', pg('rent-utilities'), [summary, lede, sections()])}
-${page('seasonal', 'Seasonal Programs', pg('seasonal'), [summary, lede, sections()])}
-${page('referrals', 'Referrals', pg('referrals'), [summary, lede, sections()])}
-
-  - name: giving
-    label: "Give Help, Donate and Volunteer pages"
-    editor: { preview: false }
-    files:
-${page('give-help', 'Give Help', pg('give-help'), [lede, str('listIntro', 'Line above the list'), `{ name: paths, label: "Links", widget: list, fields: [${str('title', 'Title')}, ${str('url', 'Link')}] }`])}
-${page('donate', 'Donate', pg('donate'), [lede, str('donateLabel', 'Donate button text'), `{ name: paths, label: "Links", widget: list, fields: [${str('title', 'Title')}, ${str('url', 'Link')}] }`])}
-${page('financial', 'Financial donations', pg('financial'), [lede, sections(imageExtra + `, ${str('imageUrl', 'Image link', 'required: false')}`), `{ name: campaigns, label: "Giving campaigns", widget: list, fields: [${str('name', 'Name')}, ${str('url', 'Link')}] }`])}
-${page('in-kind', 'In-kind support', pg('in-kind'), [lede, sections()])}
-${page('volunteer', 'Volunteer', pg('volunteer'), [str('statusLead', 'First line under the title (current openings)', 'required: false'), lede, mdf('status', 'Current volunteer status'), links('statusLinks', 'Buttons under the status'), sections()])}
-${page('volunteer-inquiry', 'Volunteer Inquiry', pg('volunteer-inquiry'), [str('heading', 'Heading above the intro'), lede])}
-
-  - name: about
-    label: "About pages"
-    editor: { preview: false }
-    files:
-${page('about', 'All About Westside CARES', pg('about'), [lede, str('listIntro', 'Line above the list')])}
-${page('history', 'History', pg('history'), [lede, mdf('body', 'History')])}
-${page('leadership', 'Membership & Leadership', pg('leadership'), [
-  lede,
-  txt('communitiesIntro', 'Member faith communities intro'),
-  `{ name: communities, label: "Member faith communities", widget: list, summary: "{{fields.name}}", fields: [${str('name', 'Name')}, ${str('url', 'Website', 'required: false')}, ${str('logo', 'Logo name in src/assets/communities', 'required: false')}] }`,
-  txt('boardIntro', 'Executive board intro'),
-  `{ name: board, label: "Executive board", widget: list, summary: "{{fields.role}}", fields: [${str('role', 'Role')}, ${strList('names', 'Names')}] }`,
-  `{ name: award, label: "Award feature", widget: object, fields: [${str('heading', 'Heading')}, ${txt('caption', 'Photo caption')}, ${txt('videoNote', 'Video note')}, ${str('video', 'YouTube video ID')}, ${str('videoTitle', 'Video title')}, ${txt('quote', 'Quote')}, ${str('quoteBy', 'Quote attribution')}] }`,
-  txt('staffIntro', 'Staff intro'),
-  `{ name: staff, label: "Staff", widget: list, summary: "{{fields.name}} · {{fields.role}}", fields: [${str('name', 'Name')}, ${str('role', 'Role')}, ${str('photo', 'Photo name in src/assets/team/staff', 'required: false')}] }`,
-])}
-${page('reports', 'Annual Reports & 990s', pg('reports'), [lede, links('annualReports', 'Annual reports'), links('forms990', 'Forms 990 and financial reviews')])}
-${page('news-videos', 'Newsletters & Videos', pg('news-videos'), [
-  lede,
-  str('signupLabel', 'Sign-up button text'),
-  `{ name: newsletters, label: "Newsletters", widget: list, summary: "{{fields.title}}", hint: "Newest first. Upload the PDF under Media, or paste its link.", fields: [${str('year', 'Year')}, ${str('title', 'Title')}, ${str('url', 'PDF link')}, ${txt('topics', 'In this issue', 'required: false')}] }`,
-  txt('videosIntro', 'Videos intro'),
-  `{ name: videos, label: "Videos", widget: list, summary: "{{fields.title}}", fields: [{ name: provider, label: "Site", widget: select, options: [youtube, vimeo] }, ${str('id', 'Video ID', 'hint: "The part after watch?v= on YouTube, or the number on Vimeo."')}, ${str('title', 'Title')}] }`,
-  txt('socialIntro', 'Social media intro'),
-])}
-${page('events-page', 'Events page', pg('events'), [lede, str('noUpcoming', 'Text when nothing is coming up', 'required: false'), str('pastIntro', 'Past events intro')])}
-${page('saint-arnold', 'Feast of Saint Arnold', pg('saint-arnold'), [
-  lede,
-  mdf('body', 'Details'),
-  str('sponsorsIntro', 'Sponsors intro'),
-  `{ name: titleSponsor, label: "Title sponsor", widget: object, fields: [${str('name', 'Name')}, ${str('url', 'Website', 'required: false')}, ${str('logo', 'Logo name in src/assets/events', 'required: false')}] }`,
-  `{ name: sponsorTiers, label: "Sponsors", widget: list, summary: "{{fields.tier}}", fields: [${str('tier', 'Level')}, { name: sponsors, label: "Sponsors", widget: list, summary: "{{fields.label}}", fields: [${str('label', 'Name')}, ${str('url', 'Website', 'required: false')}] }] }`,
-])}
-
-  - name: events
-    label: "Events"
-    label_singular: "Event"
-    description: "Upcoming events are listed on the Events page and the home page until they end, then move to Past events by themselves."
-    folder: ${c}/events
+  - name: stories
+    label: "Stories (named people, their own words)"
+    folder: ${c}/stories
+    extension: json
+    format: json
     create: true
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    summary: "{{start | date('MMM D, YYYY')}} · {{title}}"
-    sortable_fields: [start, title]
+    slug: "{{fields.slug}}"
+    summary: "{{name}}: {{quote}}"
     fields:
-      - ${str('title', 'Event name')}
-      - ${dt('start', 'Starts', 'hint: "Denver time."')}
-      - ${dt('end', 'Ends', 'required: false, hint: "Optional. The event moves to Past events after this time, or 12 hours after it starts."')}
-      - ${bool('approximateDate', 'Show the year only', 'default: false, required: false')}
-      - ${str('location', 'Place', 'required: false')}
-      - ${txt('summary', 'Short description', 'required: false')}
-      - ${str('image', 'Image name in src/assets/events', 'required: false')}
-      - ${str('imageAlt', 'Image description', 'required: false')}
-      - ${links('links', 'Links (tickets, details)')}
-      - ${mdf('recap', 'Recap after the event', 'required: false')}
-      - ${str('photos', 'Photo album link', 'required: false')}
+${fields([
+  str('slug', 'File name', 'hint: "lowercase-with-dashes"'), num('order', 'Order'), str('name', 'Name, exactly as EFAA published it'), str('role', 'One line about them'), str('roleEs', 'One line (Spanish)', opt),
+  str('photo', 'Photo file name in src/assets/photos (no .jpg)'), str('photoAlt', 'Photo description (alt text)'), str('photoPosition', 'Crop focus, e.g. 50% 10%', opt), str('caption', 'Caption', opt), str('captionEs', 'Caption (Spanish)', opt),
+  txt('quote', 'Their words, exactly as published'), str('quoteBy', 'Who said it, if the story has two names', opt), txt('summary', 'One or two sentences from the story'),
+  str('post', 'Link to the full story'), date('published', 'Published'), f('kind', 'Kind', 'select', 'options: [participant, volunteer, donor, staff]'),
+])}
 
-  - name: news
-    label: "News"
-    label_singular: "News post"
-    folder: ${c}/news
-    # Photos sit next to the old posts' photos, relative to each post file,
-    # so Astro can optimize them.
-    media_folder: ../../assets/news
-    public_folder: ../../assets/news
+  - name: posts
+    label: "Blog"
+    folder: ${c}/posts
     create: true
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    summary: "{{date | date('MMM D, YYYY')}} · {{title}}"
+    slug: "{{slug}}"
+    summary: "{{date}}: {{title}}"
     sortable_fields: [date, title]
     fields:
-      - ${str('title', 'Headline')}
-      - ${dateOnly('date', 'Date')}
-      - ${txt('summary', 'Short summary (shown in the list)', 'required: false')}
-      - { name: image, label: "Photo", widget: image, required: false, choose_url: false }
-      - ${str('imageAlt', 'Photo description (for screen readers)', 'required: false')}
-      - { name: body, label: "Post", widget: markdown }
+${fields([str('title', 'Title'), txt('description', 'Search and share description', opt), date('date', 'Date'), f('categories', 'Categories (slugs from src/content/taxonomy/categories.json)', 'list', opt), f('image', 'Lead image', 'image', opt), str('imageAlt', 'Lead image description', opt), bool('spanish', 'Has a Spanish section', opt), md('body', 'Post')])}
+
+  - name: pages
+    label: "Pages (help, giving, volunteer, about, Spanish)"
+    folder: ${c}/pages
+    nested: { depth: 4 }
+    create: false
+    summary: "{{path}}: {{title}}"
+    fields:
+${fields([str('title', 'Title'), txt('description', 'One-sentence description (shown under the title)', opt), str('path', 'Path (do not change)'), f('lang', 'Language', 'select', 'options: [en, es]'), f('section', 'Section', 'select', 'options: [help, give, volunteer, about]'), form, md('body', 'Page')])}
+
+  - name: history
+    label: "History"
+    folder: ${c}/history
+    create: true
+    fields:
+${fields([str('title', 'Title'), num('year', 'Year'), f('image', 'Image', 'image', opt), md('body', 'Text')])}
 `;
   return new Response(yml, { headers: { 'Content-Type': 'text/yaml; charset=utf-8' } });
 };

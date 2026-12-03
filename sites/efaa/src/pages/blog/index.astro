@@ -1,0 +1,6 @@
+---
+import BlogList from '../../components/BlogList.astro';
+import { allPosts, PER_PAGE, pageCount, pageHref } from '../../lib/blog';
+const posts = await allPosts();
+---
+<BlogList title="Blog" posts={posts.slice(0, PER_PAGE)} older={pageCount(posts.length) > 1 ? pageHref(2) : undefined} />

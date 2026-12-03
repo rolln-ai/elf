@@ -21,7 +21,7 @@ Las personas que viven en la Ciudad de Boulder y en las comunidades montañosas 
 
 ### **Banco de Comida**
 
-Las personas que viven en la Ciudad de Boulder y en las Comunidades de Zonas de Montaña del Condado de Boulder, con acceso a una cocina, podrían reunir los requisitos para recibir comida de nuestro banco de comida. Llame a EFAA al 303.442.3024 para aprender más.
+Las personas que viven en la Ciudad de Boulder y en las Comunidades de Zonas de Montaña del Condado de Boulder, con acceso a una cocina, podrían reunir los requisitos para recibir comida de nuestro banco de comida. Llame a EFAA al 303.442.3042 para aprender más.
 
 [Aprenda Más](/es/recibir-ayuda/banco-de-comida/)
 

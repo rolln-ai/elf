@@ -49,7 +49,7 @@ http
       if (r.handle) continue;
       const m = new RegExp(r.src).exec(url.pathname);
       if (!m) continue;
-      if (r.has && !r.has.every((h) => (h.type === 'query' ? new RegExp(h.value ?? '.*').test(url.searchParams.get(h.key) ?? '\u0000') && url.searchParams.has(h.key) : h.type === 'host' ? new RegExp(h.value).test('westsidecares.elf.rolln.ai') : false))) continue;
+      if (r.has && !r.has.every((h) => (h.type === 'query' ? new RegExp(h.value ?? '.*').test(url.searchParams.get(h.key) ?? '\u0000') && url.searchParams.has(h.key) : h.type === 'host' ? new RegExp(h.value).test('efaa.elf.rolln.ai') : false))) continue;
       if (r.missing) continue;
       const sub = (s) => s.replace(/\$(\d+)/g, (_, i) => m[+i] ?? '');
       if (r.headers && !r.status) {

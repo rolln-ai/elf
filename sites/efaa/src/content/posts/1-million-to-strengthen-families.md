@@ -6,6 +6,7 @@ updated: "2019-09-06"
 categories: ["donors"]
 image: "/media/2019/09/acp-efaa-0959.webp"
 wpId: 3715
+photo: true
 ---
 
 ![](/media/2019/09/acp-efaa-0959.webp)

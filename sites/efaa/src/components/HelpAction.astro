@@ -1,0 +1,32 @@
+---
+// The first-view block on every help page, beside the lead photo (design
+// review H8): today's hours, the phone once, the address, and the page's one
+// filled action. Food bank pages: food bank hours and "Make a reservation".
+// Every other help page: EFAA hours and the Online Financial Help Request Form.
+import HoursTable from './HoursTable.astro';
+import { site, hours, tel, fullAddress } from '../lib/site';
+interface Props { lang?: 'en' | 'es'; food?: boolean; id?: string }
+const { lang = 'en', food = false, id = 'help-action' } = Astro.props;
+const es = lang === 'es';
+---
+
+<section class="help-action" aria-labelledby={id}>
+  {food ? (
+    <>
+      <p><a class="btn btn--fill" href={site.links.foodBankReservation}>{es ? 'Hacer una reservación' : 'Make a reservation'}</a></p>
+      <p class="small">{es ? 'Las reservaciones no son obligatorias, pero se recomiendan.' : 'Reservations are not required but are highly encouraged.'}</p>
+    </>
+  ) : (
+    <>
+      <p><a class="btn btn--fill" href={site.links.helpRequestForm}>{es ? 'Formulario de solicitud de ayuda financiera en línea' : 'Online Financial Help Request Form'}</a></p>
+      <p class="small">{es ? 'Todas las solicitudes de asistencia financiera deben enviarse a través de nuestro formulario de solicitud de ayuda financiera en línea.' : hours.formHelp}</p>
+    </>
+  )}
+  <h2 id={id} class="help-action__title">{food ? (es ? 'Horario del banco de comida' : 'Food bank hours') : es ? 'Horario de EFAA' : 'EFAA hours'}</h2>
+  <HoursTable which={food ? 'foodBank' : 'office'} lang={lang} />
+  <p class="help-action__where">
+    <a class="nowrap" href={tel(site.phone)}>{site.phone}</a> · <a href={site.address.mapUrl}>{fullAddress}</a><br />
+    <span class="small">{es ? site.address.directionsEs : site.address.directions} {es ? hours.closedNoteEs : hours.closedNote}</span>
+  </p>
+  <p class="small">{es ? 'Para servicios de zonas de montaña, llame al' : 'For mountain services, call'} <a class="nowrap" href={tel(site.mountainPhone)}>{site.mountainPhone}</a>. <a href={site.links.textAlerts}>{es ? 'Alertas por mensaje de texto' : 'Sign Up for Text Alerts'}</a></p>
+</section>

@@ -1,5 +1,6 @@
 ---
 title: "Give Now Event"
+description: "More families are coming to EFAA for support than ever before."
 path: "/donate/give-now-event/"
 lang: "en"
 section: "give"

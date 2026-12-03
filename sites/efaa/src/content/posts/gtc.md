@@ -6,6 +6,7 @@ updated: "2022-05-12"
 categories: ["celebration-gala","volunteer-spotlight"]
 image: "/media/2021/11/gtc-thumbnail.webp"
 wpId: 5795
+photo: true
 ---
 
 ![](/media/2021/11/gtc-2-use-both-images.webp)For nearly 30 years, EFAA’s annual Celebration Gala has drawn friends, family, and supporters together for a special evening to raise critical funds to support EFAA’s mission. Complete with live entertainment, a silent and live auction, and a shared interest in helping all of our neighbors to thrive, this annual fundraising event gathers 350-400 people and typically raises over $350,000 in support of EFAA.

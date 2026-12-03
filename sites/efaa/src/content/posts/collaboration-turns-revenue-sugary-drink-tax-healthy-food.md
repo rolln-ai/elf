@@ -7,6 +7,7 @@ categories: ["food-insecurity","nutrition","poverty-reduction"]
 tags: ["boulderssugarydrinktax","bridgehouse","communityfoodshare","nutrition"]
 image: "/media/2018/01/fullsizeoutput-1bf0.webp"
 wpId: 2943
+photo: true
 ---
 
 ![](/media/2018/01/fullsizeoutput-1bf0.webp)

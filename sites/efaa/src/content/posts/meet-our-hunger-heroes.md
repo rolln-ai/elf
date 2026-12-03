@@ -6,6 +6,7 @@ updated: "2020-09-25"
 categories: ["food-insecurity"]
 image: "/media/2020/09/kd-efaa-1-e1599082528856.webp"
 wpId: 5471
+photo: true
 ---
 
 While most of EFAA’s services have moved to remote operations in order to curb the spread of COVID-19, our food bank has kept its doors open to help feed our community. Meet two of the dedicated food bank workers hired this spring who have made this work possible: 

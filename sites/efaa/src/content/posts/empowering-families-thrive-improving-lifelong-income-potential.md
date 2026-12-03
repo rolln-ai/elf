@@ -6,6 +6,7 @@ updated: "2018-04-09"
 categories: ["empowering-families","jump","wages-income"]
 image: "/media/2018/04/angie.webp"
 wpId: 3250
+photo: true
 ---
 
 #### **EFAA’s JUMP Program Links Low-Income Parents to Job Skills to End the Cycle of Poverty and Creates Blueprint for other Poverty-Reduction Programs Statewide**

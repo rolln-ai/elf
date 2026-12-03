@@ -6,18 +6,14 @@ interface Props { posts: CollectionEntry<'posts'>[]; headingLevel?: 2 | 3 }
 const { posts, headingLevel = 2 } = Astro.props;
 const H = `h${headingLevel}` as 'h2' | 'h3';
 const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-const sentence = (s = '') => {
-  const t = s.replace(/\s+/g, ' ').trim();
-  const m = t.match(/^.{20,220}?[.!?](\s|$)/);
-  return m ? m[0].trim() : t.length > 200 ? t.slice(0, 200).replace(/\s\S*$/, '') + '…' : t;
-};
+import { firstSentence as sentence } from '../lib/text';
 ---
 
 <ul class="rows">
   {posts.map((p) => (
     <li>
-      <a class:list={['row', !p.data.image && 'row--text']} href={`/blog/${p.id}/`}>
-        {p.data.image && <img src={p.data.image} alt="" loading="lazy" decoding="async" width="640" height="427" />}
+      <a class:list={['row', !(p.data.image && p.data.photo) && 'row--text']} href={`/blog/${p.id}/`}>
+        {p.data.image && p.data.photo && <img src={p.data.image} alt="" loading="lazy" decoding="async" width="640" height="427" />}
         <span>
           <H class="row__title">{p.data.title}</H>
           <p class="row__date"><time datetime={p.data.date.toISOString().slice(0, 10)}>{fmt(p.data.date)}</time></p>

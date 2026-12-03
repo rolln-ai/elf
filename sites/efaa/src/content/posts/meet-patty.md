@@ -6,6 +6,7 @@ updated: "2022-04-07"
 categories: ["efaa-news"]
 image: "/media/2022/03/patty-thumbnail.webp"
 wpId: 5909
+photo: true
 ---
 
 EFAA is excited to introduce Patty Carvajal, EFAA’s first ever Director of Operations. As EFAA has grown and expanded our services over the years, Patty will bring much needed support and coordination to keep EFAA delivering its very best to our community.

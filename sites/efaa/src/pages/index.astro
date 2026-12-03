@@ -10,7 +10,11 @@ import PostRows from '../components/PostRows.astro';
 import { getCollection } from 'astro:content';
 import { home } from '../lib/site';
 
-const posts = (await getCollection('posts')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+// The newest stories about EFAA participants that have a real photo of them (design review 7).
+const posts = (await getCollection('posts'))
+  .filter((p) => p.data.categories.includes('participants') && p.data.photo)
+  .sort((a, b) => +b.data.date - +a.data.date)
+  .slice(0, 3);
 ---
 
 <Base title="Emergency Family Assistance Association (EFAA) | Boulder, Colorado" description={home.intro} scripts={['/js/ledger.js']}>
@@ -30,15 +34,16 @@ const posts = (await getCollection('posts')).sort((a, b) => +b.data.date - +a.da
     <section class="section rule-top" aria-labelledby="impact-title">
       <h2 id="impact-title" class="section__title">{home.figuresTitle}</h2>
       <p class="deck">{home.figuresSentence} <span class="source">Source: <a href={home.figuresSourceUrl}>{home.figuresSource}</a> (PDF).</span></p>
+      <p class="figures-video"><a href="https://www.youtube.com/watch?v=5PvZd7_nGlE">Watch EFAA’s video on YouTube</a></p>
       <Story slug={home.secondStory} headingLevel={3} />
     </section>
 
     <FoodBankHours button={false} />
 
     <section class="section" aria-labelledby="blog-title">
-      <h2 id="blog-title" class="section__title">From the blog</h2>
+      <h2 id="blog-title" class="section__title">Participant stories</h2>
       <PostRows posts={posts} headingLevel={3} />
-      <p class="pager"><a href="/blog/">All blog posts</a></p>
+      <p class="pager"><a href="/blog/category/participants/">All participant stories</a> <a href="/blog/">All blog posts</a></p>
     </section>
   </div>
 </Base>

@@ -1,5 +1,7 @@
 ---
-title: "summer-match"
+title: "Summer match"
+unlisted: true
+description: "The Leffingwell Foundation’s summer match ran until August 31."
 path: "/donate/summer-match/"
 lang: "en"
 section: "give"

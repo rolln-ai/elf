@@ -1,5 +1,6 @@
 ---
 title: "Give Now Paypal"
+description: "To make a gift using a digital wallet, such as PayPal or Venmo, use EFAA’s secure form below."
 path: "/donate/give-now-paypal/"
 lang: "en"
 section: "give"

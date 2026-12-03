@@ -60,8 +60,20 @@
           var amt = parseInt(box.dataset.bbAmount || '', 10);
           if (amt > 0) params[box.dataset.bbFrequency === 'monthly' ? 'rgamt' : 'onetimeamt'] = amt;
           window.BBDonorFormLoader.newBlackbaudDonationFormZoned(box.dataset.bbSvc || 'tcs', box.dataset.bbEnv, box.dataset.bbId, 'usa', params);
+        } else if (window.BBEventRegistrationFormLoader && window.BBEventRegistrationFormLoader.newEventRegistrationForm) {
+          // The registration loader only scans on window "load", which has
+          // already fired when it is loaded on demand: run its scan directly.
+          window.BBEventRegistrationFormLoader.newEventRegistrationForm(window);
         }
         box.dataset.bbState = 'ready';
+        // A form that never appears (blocked, or Blackbaud down) shows the fallback link.
+        setTimeout(function () {
+          var f = target.querySelector('iframe');
+          if (!f || f.offsetHeight < 40) {
+            box.dataset.bbState = 'blocked';
+            status(box, 'The secure form did not load here.');
+          }
+        }, 12000);
       })
       .catch(function () {
         box.dataset.bbState = 'blocked';

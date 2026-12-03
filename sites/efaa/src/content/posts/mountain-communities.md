@@ -6,6 +6,7 @@ updated: "2020-03-03"
 categories: ["mountain-communities"]
 image: "/media/2020/03/kristi-scaled-1.webp"
 wpId: 5333
+photo: true
 ---
 
 

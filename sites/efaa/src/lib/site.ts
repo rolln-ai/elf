@@ -83,7 +83,7 @@ const donateSchema = z
     monthly: z.object({ label: z.string(), title: z.string(), form: bbForm, story: z.string() }).passthrough(),
     once: z.object({ label: z.string(), title: z.string(), form: bbForm }).passthrough(),
     ladder: z.object({ monthly: z.array(rung).min(1), once: z.array(rung).min(1) }),
-    match: z.object({ enabled: z.boolean(), until: date, title: z.string(), text: z.string(), linkLabel: z.string(), url: optLink }).passthrough(),
+    match: z.object({ enabled: z.boolean(), until: date, title: z.string(), text: z.string(), linkLabel: z.string(), url: optLink, note: z.string().optional() }).passthrough(),
     hctc: z.object({ rate: z.number(), minimum: z.number(), page: link }).passthrough(),
     proof: z.object({ url: link }).passthrough(),
     otherWays: z.array(z.object({ label: z.string(), text: z.string(), url: optLink })),

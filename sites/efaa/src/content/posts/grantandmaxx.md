@@ -6,6 +6,7 @@ updated: "2020-09-04"
 categories: ["donors"]
 image: "/media/2020/08/maxx-grant-rotated-e1598544167983.webp"
 wpId: 5432
+photo: true
 ---
 
 ![](/media/2020/08/maxx-grant-rotated-e1598544167983.webp)

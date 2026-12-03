@@ -76,7 +76,7 @@ ${fields([
   obj('ladder', 'Gift amounts', [list('monthly', 'Monthly', [num('amount', 'Amount'), bool('recommended', 'Recommended', opt), str('impact', 'What it does (EFAA’s own figure only)', opt)]), list('once', 'One time', [num('amount', 'Amount'), bool('recommended', 'Recommended', opt), str('impact', 'What it does (EFAA’s own figure only)', opt)])]),
   str('ladderSource', 'Where the impact lines come from'), txt('ladderNote', 'Note under the button'), txt('fine', 'Fine print (monthly)'),
   str('hctcLine', 'Tax credit line'), txt('hctcHow', 'How to claim'),
-  obj('match', 'Match (inline, never a popup)', [bool('enabled', 'Show it'), date('until', 'Last day', `hint: "Hides itself after this day."`), str('title', 'Headline'), txt('text', 'Details: matcher, cap, conditions'), str('linkLabel', 'Link text'), str('url', 'Link')]),
+  obj('match', 'Match (inline, never a popup)', [bool('enabled', 'Show it'), date('until', 'Last day', `hint: "Hides itself after this day."`), str('title', 'Headline'), txt('text', 'Details: matcher, cap, conditions'), str('linkLabel', 'Link text'), str('url', 'Link'), txt('note', 'Where the match does NOT apply', opt)]),
   txt('feeNote', 'Processing fee note'), txt('questions', 'Questions line'),
 ])}
       - name: site

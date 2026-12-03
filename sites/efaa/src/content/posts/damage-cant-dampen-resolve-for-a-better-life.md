@@ -6,6 +6,7 @@ updated: "2019-11-22"
 categories: ["participants"]
 image: "/media/2019/11/telma.webp"
 wpId: 5326
+photo: true
 ---
 
 ![](/media/2019/11/telma.webp)

@@ -6,6 +6,7 @@ updated: "2022-04-07"
 categories: ["participants"]
 image: "/media/2022/03/robert-thumbnail.webp"
 wpId: 5912
+photo: true
 ---
 
 ![](/media/2022/03/robert-cover-story.webp)Robert, a retired UPS driver and small business owner, moved 20 years ago from Kentucky to Colorado to be near his son. Things were going well for Robert, until his wireless internet business was hit hard during the 2008 recession. In the blink of an eye, he lost his business, his home, his ability to make ends meet.

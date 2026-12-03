@@ -1,5 +1,6 @@
 ---
 title: "Give Monthly"
+description: "Become a Sustaining Partner and help families every month, all year long."
 path: "/donate/give-monthly/"
 lang: "en"
 section: "give"

@@ -1,76 +1,35 @@
 ---
-// The demo disclosure, in two places:
-//   variant="banner"  a one-line strip above everything
-//   variant="footer"  "About this preview" at the end of the footer: the
-//                     open-source repo, an offer to help, the Elf Day series
-// Settings live in src/lib/demo-note.json. Rendered only on the demo
-// (PUBLIC_INDEXABLE not "true"), so it goes away at cutover. The repo link
-// points at main and 404s until the branch is merged.
+// The demo disclosure: a one-line banner and "About this preview" in the
+// footer (repo, an offer to help, the Elf Day series). Settings in
+// src/lib/demo-note.json. Only on the noindexed demo (PUBLIC_INDEXABLE unset).
+// The Spanish version also says which Spanish interface text is a draft for
+// EFAA to approve (design review 13; HANDOFF.md lists every string).
 import note from '../lib/demo-note.json';
 
-interface Props {
-  variant: 'banner' | 'footer';
-}
-const { variant } = Astro.props;
+interface Props { variant: 'banner' | 'footer'; lang?: 'en' | 'es' }
+const { variant, lang = 'en' } = Astro.props;
+const es = lang === 'es';
 ---
 
 {
   variant === 'banner' ? (
-    <aside class="demo-note" aria-label="Preview notice">
+    <aside class="demo-note" aria-label={es ? 'Aviso de vista previa' : 'Preview notice'}>
       <p>
-        Volunteer-built preview. Official site: <a href={note.officialUrl}>{note.officialLabel}</a>.<span class="demo-note__more"> <a href="#about-preview">About this preview</a></span>
+        {es ? 'Vista previa hecha por voluntarios. Sitio oficial:' : 'Volunteer-built preview. Official site:'} <a href={note.officialUrl}>{note.officialLabel}</a>.<span class="demo-note__more"> <a href="#about-preview">{es ? 'Acerca de esta vista previa' : 'About this preview'}</a></span>
       </p>
     </aside>
   ) : (
     <section class="about-preview" id="about-preview" aria-labelledby="about-preview-title">
-      <h2 class="about-preview__title" id="about-preview-title">
-        About this preview
-      </h2>
-      <p>
-        This is a volunteer-built preview of {note.officialLabel}, made for Elf Day. The code is open source on <a href={note.repoUrl} rel="noopener">GitHub</a>. If {note.org} would like help refining or improving it, I’m glad to help: email <a href={`mailto:${note.helpEmail}`}>{note.helpEmail}</a>. <a href={note.seriesUrl}>{note.seriesLabel}</a>
-      </p>
+      <h2 class="about-preview__title" id="about-preview-title">{es ? 'Acerca de esta vista previa' : 'About this preview'}</h2>
+      {es ? (
+        <p>
+          Esta es una vista previa de {note.officialLabel} hecha por voluntarios para Elf Day. Los textos de las páginas en español son de EFAA; algunos textos breves de la interfaz (botones, horarios, pies de foto) son un borrador que EFAA debe revisar. El código es abierto en <a href={note.repoUrl}>GitHub</a>. Si {note.org} quiere ayuda para mejorarlo, con gusto ayudo: <a href={`mailto:${note.helpEmail}`}>{note.helpEmail}</a>. <a href={note.seriesUrl}>Vea los otros sitios de organizaciones sin fines de lucro del Front Range de Colorado en esta serie.</a>
+        </p>
+      ) : (
+        <p>
+          This is a volunteer-built preview of {note.officialLabel}, made for Elf Day. The code is open source on <a href={note.repoUrl}>GitHub</a>. If {note.org} would like help refining or improving it, I’m glad to help: email <a href={`mailto:${note.helpEmail}`}>{note.helpEmail}</a>. <a href={note.seriesUrl}>{note.seriesLabel}</a> Some Spanish interface text is a draft for EFAA to approve.
+        </p>
+      )}
     </section>
   )
 }
-
-<style>
-  .demo-note p {
-    margin: 0;
-  }
-  .demo-note {
-    margin: 0;
-    padding: 6px var(--margin);
-    background: var(--ink);
-    color: #fff;
-    text-align: center;
-    font-size: 0.8125rem;
-    line-height: 1.4;
-  }
-  .demo-note a {
-    color: #fff;
-  }
-  .demo-note :focus-visible {
-    outline-color: #fff;
-  }
-  @media (max-width: 599px) {
-    .demo-note__more {
-      display: none;
-    }
-  }
-  .about-preview {
-    margin-top: 32px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
-    font-size: var(--t-small);
-    max-width: 78ch;
-  }
-  .about-preview__title {
-    font-family: var(--sans);
-    font-weight: 600;
-    font-size: var(--t-label);
-    margin-bottom: 6px;
-  }
-  .about-preview a {
-    font-weight: 600;
-  }
-</style>

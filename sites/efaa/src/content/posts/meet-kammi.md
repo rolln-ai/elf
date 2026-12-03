@@ -6,6 +6,7 @@ updated: "2022-08-09"
 categories: ["efaa-news"]
 image: "/media/2022/08/kammi-blog.webp"
 wpId: 6003
+photo: true
 ---
 
 ![](/media/2022/08/kammi.webp)

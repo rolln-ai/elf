@@ -6,6 +6,7 @@ updated: "2019-09-06"
 categories: ["volunteer-spotlight"]
 image: "/media/2019/09/jake-reagan3ga.webp"
 wpId: 3713
+photo: true
 ---
 
 ![](/media/2019/09/jake-reagan3ga.webp)

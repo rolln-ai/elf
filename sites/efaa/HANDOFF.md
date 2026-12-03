@@ -79,9 +79,18 @@ Not carried over as embeds, with what to do:
 - **Photographer credits** for the 2020 `ACP_EFAA` set and the OneK Creative shoot; captions say "Photo: EFAA" until then.
 - **Per-dollar impact figures** beyond the $50 and $100 lines from the healthy food appeal.
 - **A vector logo**; the roundel is cropped from the PNG.
-- **Spanish.** Telma's quote has no published Spanish version, so /es/ leads with EFAA's own line. Machine-assisted interface words, to review: "Recibir alertas por mensaje de texto", "Las reservaciones no son obligatorias, pero se recomiendan", "Hacer una reservación", "Horario del Banco de Comida", "Reciba noticias de EFAA", "Suscribirse", "Ingreso de voluntarios", "Comuníquese con nosotros", "Empleo", "Lea la historia (en inglés)", "Solicitar ser voluntario", "Telma con sus dos hijos. Foto: EFAA.", the Spanish alt text on /es/, and the /es/ door sentences (built from EFAA's /inicio/ and /ser-voluntario/ wording).
+- **Spanish.** Every Spanish page keeps EFAA's own Spanish copy. Telma's quote has no published Spanish version, so /es/ leads with EFAA's own line. The short interface strings below were written for the rebuild (not machine translated, but not EFAA's either) and need EFAA's approval; the Spanish preview note says so on the page:
+  - Top strip and hours: "Abierto hoy", "Cerrado hoy.", "Horario lunes a viernes", "Banco de Comida desde las 12:00pm", "Horario de citas", "Recepción", "Horario del banco de comida", "EFAA está cerrada el primer miércoles de cada mes."
+  - Help actions: "Hacer una reservación", "Las reservaciones no son obligatorias, pero se recomiendan.", "Alertas por mensaje de texto", "Todas las solicitudes de asistencia financiera deben enviarse a través de nuestro formulario de solicitud de ayuda financiera en línea." (adapted from EFAA's /recibir-ayuda/ sentence)
+  - Footer and navigation: "Reciba noticias de EFAA", "Correo electrónico", "Suscribirse", "Empleo", "Recursos", "Comuníquese con nosotros", "Noticias e informes", "Ingreso de voluntarios", "Menú", "Principal", "Qué lo trae a EFAA", "Recibir ayuda en español"
+  - Pages: "Solicitar ser voluntario", "Lea la historia de … (en inglés)", "Vea el video de EFAA en YouTube", "Blog en español", "Publicaciones de EFAA con información en español.", the /es/ door sentences (built from EFAA's /inicio/ and /ser-voluntario/ wording)
+  - Captions and alt text: "Telma con sus dos hijos. Foto: EFAA.", "Telma abraza a su hija y a su hijo en una acera soleada de Boulder. Los tres sonríen.", "En el banco de comida de EFAA, 1575 Yarmouth Ave. Foto: EFAA.", "Una madre y su hijo eligen comida en los estantes del banco de comida de EFAA."
+  - Preview note: "Vista previa hecha por voluntarios…", "Acerca de esta vista previa" and its paragraph
+- **Pages with no counterpart in the other language** (/es/recibir-ayuda/programa-de-ninos/, /es/recibir-ayuda/regalos-y-comida/, /donate/give-monthly/ and most give and blog pages): the language switch goes to the other language's home page.
 - **Phone typo fixed:** the Spanish help pages printed 303.442.3024; the rebuild uses 303-442-3042. The Family Housing page's link pointed at 720-442-7813; the text and the rebuild use 720-422-7813.
 - The Spanish home page on www.efaa.org shows older impact figures; the rebuild leaves them out.
+- **Stale campaign pages.** /donate/double-your-impact/ (the 2025 Niveau Philanthropy match, met) and /donate/summer-match/ (the Leffingwell Foundation match to August 31) keep their URLs and forms. Their titles now say what EFAA's own text says (the match was met, or ran until August 31) instead of claiming a live match; summer-match is left out of the sitemap. EFAA to update or retire both.
+- **Two SharePoint documents** (the /donate/food/ shopping list, the 2025 Stamp Out Hunger document) were private on www.efaa.org; send public versions.
 
 ## Own the CMS and auth
 

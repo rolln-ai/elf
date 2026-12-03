@@ -14,27 +14,6 @@ People living in the City of Boulder and Mountain Communities of Boulder County 
 
 **EFAA’s food bank is available for people living in the City of Boulder and Mountain Communities of Boulder County who need help.** Reservations for shopping are now available. Reservations are not required but are highly encouraged. Starting April 1st, 2024, all households can shop in the food bank twice per month. Starting May 1st, 2024, all households (new and returning) will need to show a picture ID and proof of residency in the City of Boulder or Mountain Communities in Boulder Valley School District (BVSD). Proof of residency is either a current lease or a utility bill within the last 3 months. This program is an equal opportunity provider. [**More information here.**](/wp-content/uploads/2024/03/food-bank-English-Flyer.pdf)
 
-[Make a Reservation](https://form.jotform.com/231226169903152)
-
-### EFAA Food Bank
-
-1575 Yarmouth Ave  
-Boulder, CO 80304
-
-EFAA is located at 16th & Yarmouth in North Boulder along the [SKIP](https://www.rtd-denver.com/app/nextride/route/SKIP?direction=0) and [204](https://www.rtd-denver.com/app/nextride/route/204) bus lines.
-
-Monday  
-Tuesday  
-Wednesday  
-Thursday  
-Friday
-
-12:00 – 4:30pm  
-12:00 – 4:30pm  
-12:00 – 4:30pm  
-12:00 – 7:00pm  
-12:00 – 4:30pm
-
 ### Other Food Programs
 
 ### Pet Pantry

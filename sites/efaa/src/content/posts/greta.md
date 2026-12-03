@@ -6,6 +6,7 @@ updated: "2020-09-04"
 categories: ["donors"]
 image: "/media/2020/08/greta-scaled-e1598545450563.webp"
 wpId: 5435
+photo: true
 ---
 
 ![](/media/2020/08/greta.webp)Greta is an incoming sophomore at Fairview High School who, along with her soccer teammates, hosted a walkathon fundraiser for EFAA. Ten hours, 26.8 miles, and a few blisters later, they were able to raise over $1,000 through their walkathon!

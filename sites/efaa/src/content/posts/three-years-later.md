@@ -6,6 +6,7 @@ updated: "2019-12-09"
 categories: ["participants"]
 image: "/media/2019/12/acp-efaa-1066.webp"
 wpId: 5331
+photo: true
 ---
 
 ![](/media/2019/12/acp-efaa-1066.webp)

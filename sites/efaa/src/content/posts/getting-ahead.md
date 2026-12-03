@@ -6,6 +6,7 @@ updated: "2019-09-06"
 categories: ["community-enrichment"]
 image: "/media/2019/09/20190710-193203.webp"
 wpId: 3717
+photo: true
 ---
 
 ![](/media/2019/09/20190710-193203.webp)

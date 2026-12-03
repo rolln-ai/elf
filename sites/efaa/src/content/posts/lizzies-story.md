@@ -6,6 +6,7 @@ updated: "2022-08-09"
 categories: ["participants"]
 image: "/media/2022/08/lizzie-blog.webp"
 wpId: 6009
+photo: true
 ---
 
 ![](/media/2022/08/lizzie-cropped.webp)

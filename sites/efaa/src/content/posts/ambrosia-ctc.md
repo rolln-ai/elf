@@ -6,6 +6,7 @@ updated: "2021-08-13"
 categories: ["participants","poverty-reduction","strategic-education"]
 image: "/media/2021/07/ambrosia-new.webp"
 wpId: 5697
+photo: true
 ---
 
 ![](/media/2021/07/ambrosia-cropped.webp)

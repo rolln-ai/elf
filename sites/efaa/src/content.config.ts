@@ -42,6 +42,8 @@ const posts = defineCollection({
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     spanish: z.boolean().optional(),
+    /** The lead image is a real photo of people (shown in blog rows). Off by default: flyers and graphics run as text rows. */
+    photo: z.boolean().optional(),
     wpId: z.number().optional(),
   }),
 });

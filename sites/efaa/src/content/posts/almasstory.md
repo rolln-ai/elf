@@ -6,6 +6,7 @@ updated: "2020-03-03"
 categories: ["participants"]
 image: "/media/2020/03/alma-choice-2.webp"
 wpId: 3819
+photo: true
 ---
 
 ![](/media/2020/03/alma-choice-2.webp)

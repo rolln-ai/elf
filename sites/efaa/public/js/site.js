@@ -46,6 +46,15 @@
     }
   }
 
+  // Escape closes the phone menu and returns focus to its button.
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    [].forEach.call(document.querySelectorAll('details.menu[open]'), function (d) {
+      d.open = false;
+      d.querySelector('summary').focus();
+    });
+  });
+
   if (weekday) {
     [].forEach.call(document.querySelectorAll('table[data-week] tr[data-dow="' + dow + '"]'), function (tr) {
       tr.classList.add('is-today');

@@ -6,6 +6,7 @@ updated: "2019-09-06"
 categories: ["participants"]
 image: "/media/2019/09/mai-and-evan.webp"
 wpId: 3711
+photo: true
 ---
 
 ![](/media/2019/09/mai-and-evan.webp)

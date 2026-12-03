@@ -6,6 +6,7 @@ updated: "2021-10-20"
 categories: ["family-strengthening","participants"]
 image: "/media/2021/10/johanna-ricardo-thumbnail.webp"
 wpId: 5767
+photo: true
 ---
 
 *Johanna and Ricardo immigrated to the United States from Mexico in hopes of creating a better future for their children. The parents tirelessly worked to make ends meet while their children learned English and adapted to a new life in Colorado. Today, with a little support from EFAA’s Housing and Children’s Programs, they have saved enough money for a down payment to purchase a mobile home.*

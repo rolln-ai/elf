@@ -6,6 +6,7 @@ updated: "2021-10-20"
 categories: ["volunteer-spotlight"]
 image: "/media/2021/10/ryan-thumbnail.webp"
 wpId: 5777
+photo: true
 ---
 
 ![](/media/2021/10/ryan-1.webp)Ryan was just 11 years old when he began volunteering at EFAA. It started out as a family affair, with him and his older brother hosting a Mother’s Day food drive. At thirteen, he joined his mother, who serves on EFAA’s Development and Communications committee, by volunteering as photographer for the annual Celebration Gala.

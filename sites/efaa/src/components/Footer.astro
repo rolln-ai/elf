@@ -48,7 +48,7 @@ const es = lang === 'es';
       <li><a href={es ? '/es/recibir-ayuda/recursos/' : '/get-help/resources/'}>{es ? 'Recursos' : 'Resources'}</a></li>
       <li><a href={es ? '/es/declaraciones-politicas-de-privacidad/' : '/disclosures-privacy-policy/'}>{es ? 'Declaraciones & Políticas de Privacidad' : 'Disclosures & Privacy Policy'}</a></li>
       <li><a href={es ? '/es/horario-y-ubicacion/' : '/hours-location/'}>{es ? 'Comuníquese con nosotros' : 'Contact Us'}</a></li>
-      <li><a href="/news-reports/">News &amp; Reports</a></li>
+      <li><a href="/news-reports/">{es ? 'Noticias e informes' : 'News & Reports'}</a></li>
       <li><a href={site.links.volunteerLogin}>{es ? 'Ingreso de voluntarios' : 'Volunteer Login'}</a></li>
       <li><a href={site.social.facebook}>Facebook</a></li>
       <li><a href={site.social.instagram}>Instagram</a></li>
@@ -56,6 +56,6 @@ const es = lang === 'es';
       <li><a href={site.social.linkedin}>LinkedIn</a></li>
     </ul>
     <p class="site-footer__note">{es ? 'EFAA está cerrada el primer miércoles de cada mes. ' : 'EFAA is closed the first Wednesday of every month. '}{es ? hours.closedNoteEs : hours.closedNote}</p>
-    {!indexable && <DemoNote variant="footer" />}
+    {!indexable && <DemoNote variant="footer" lang={lang} />}
   </div>
 </footer>

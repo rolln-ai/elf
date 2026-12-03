@@ -5,14 +5,16 @@ import { hours } from '../lib/site';
 interface Props { which: 'office' | 'foodBank'; lang?: 'en' | 'es'; caption?: string }
 const { which, lang = 'en', caption } = Astro.props;
 const es = lang === 'es';
+// Spanish tables use EFAA's own Spanish format ("12:00pm – 4:30pm", /horario-y-ubicacion/).
+const h = (x: string) => (es ? x.replace(/\bnoon\b/g, '12:00pm') : x);
 ---
 
 {which === 'office' ? (
   <table class="hours">
     {caption && <caption>{caption}</caption>}
     <tbody>
-      {hours.office.map((h) => (
-        <tr><th scope="row">{es ? h.labelEs : h.label}<span class="hours__days">{es ? h.daysEs : h.days}</span></th><td>{h.hours}</td></tr>
+      {hours.office.map((row) => (
+        <tr><th scope="row">{es ? row.labelEs : row.label}<span class="hours__days">{es ? row.daysEs : row.days}</span></th><td>{h(row.hours)}</td></tr>
       ))}
     </tbody>
   </table>
@@ -20,8 +22,8 @@ const es = lang === 'es';
   <table class="hours" data-week>
     {caption && <caption>{caption}</caption>}
     <tbody>
-      {hours.foodBank.map((h, i) => (
-        <tr data-dow={i + 1}><th scope="row">{es ? h.dayEs : h.day}</th><td>{h.hours}</td></tr>
+      {hours.foodBank.map((row, i) => (
+        <tr data-dow={i + 1}><th scope="row">{es ? row.dayEs : row.day}</th><td>{h(row.hours)}</td></tr>
       ))}
     </tbody>
   </table>

@@ -1,5 +1,6 @@
 ---
 title: "Give Now"
+description: "Your gift helps neighbors achieve stability and helps create a thriving community."
 path: "/donate/give-now/"
 lang: "en"
 section: "give"

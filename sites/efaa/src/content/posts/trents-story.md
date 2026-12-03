@@ -6,6 +6,7 @@ updated: "2021-03-29"
 categories: ["donors"]
 image: "/media/2021/03/cole-photo-for-posting.webp"
 wpId: 5623
+photo: true
 ---
 
 **![](/media/2021/03/cole-photo-for-posting.webp)Unearthing a Family Treasure**

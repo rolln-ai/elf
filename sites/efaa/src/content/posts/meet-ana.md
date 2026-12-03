@@ -6,6 +6,7 @@ updated: "2021-10-20"
 categories: ["efaa-news","strategic-education"]
 image: "/media/2021/10/ana-thumbnail.webp"
 wpId: 5773
+photo: true
 ---
 
 ###### *EFAA’s Strategic Education efforts help raise awareness and advocate for systemic change on the broader issues facing the most vulnerable in our community. To advance this important work, EFAA is pleased to have brought on Ana Fernandez Frank as our full-time Public Policy and Outreach Coordinator.*

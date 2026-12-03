@@ -6,6 +6,7 @@ updated: "2020-05-28"
 categories: ["nutrition"]
 image: "/media/2020/05/satya-and-beth-scaled-e1590682101783.webp"
 wpId: 3980
+photo: true
 ---
 
 Q: What is your role as EFAA’s on-site nutritionist?

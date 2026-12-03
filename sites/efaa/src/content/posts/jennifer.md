@@ -6,6 +6,7 @@ updated: "2020-09-04"
 categories: ["donors"]
 image: "/media/2020/08/jennifer-e1599235369738.webp"
 wpId: 5440
+photo: true
 ---
 
 ![](/media/2020/08/jennifer.webp)Jennifer loves her job as a fitness instructor with the City of Boulder, but due to the coronavirus she was laid off from her position this spring. She decided the best way for her to give back during the pandemic would be to keep her fitness classes alive by providing them to the community for free. When people began asking her how to pay for the classes, she told them to donate to EFAA, resulting in one of our biggest fundraising campaigns to date!

@@ -6,6 +6,7 @@ updated: "2020-06-25"
 categories: ["volunteer-spotlight"]
 image: "/media/2019/11/beth.webp"
 wpId: 5328
+photo: true
 ---
 
 ![](/media/2019/11/beth.webp)

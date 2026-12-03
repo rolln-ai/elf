@@ -1,5 +1,6 @@
 ---
-title: "Your Gift Doubled Through December 31st!"
+title: "Our end-of-year match has been met"
+description: "Thanks to the generosity of Niveau Philanthropy and our wonderful community, the $75,000 goal was met, and EFAA unlocked the match gift."
 path: "/donate/double-your-impact/"
 lang: "en"
 section: "give"

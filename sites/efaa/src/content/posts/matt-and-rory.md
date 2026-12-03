@@ -6,6 +6,7 @@ updated: "2022-05-04"
 categories: ["food-bank","volunteerism"]
 image: "/media/2022/03/matt-and-rory.webp"
 wpId: 5906
+photo: true
 ---
 
 We would like to celebrate Matt and his father, Rory, for volunteering in EFAA’s Food Bank for a decade!

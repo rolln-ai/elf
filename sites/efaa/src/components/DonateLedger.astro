@@ -10,6 +10,7 @@
 import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import BlackbaudForm from './BlackbaudForm.astro';
+import { mdInline } from '../lib/md';
 import { donate, isCurrent, site } from '../lib/site';
 import { photo } from '../lib/photos';
 
@@ -24,9 +25,13 @@ const match = donate.match.enabled && isCurrent(donate.match.until) ? donate.mat
 const story = (await getEntry('stories', donate.monthly.story))!.data;
 const rate = donate.hctc.rate / 100;
 const money = (n: number) => '$' + (Number.isInteger(n) ? n.toLocaleString('en-US') : n.toFixed(2));
+// Monthly rows show the yearly total only: the credit depends on what a donor
+// gives inside one tax year, so a per-row credit would be wrong for a gift
+// started in December (design review 4). One-time rows show the credit for a
+// gift made in 2026, when the minimum is $100.
 const row = (amount: number, freq: 'monthly' | 'once') => {
   const yearly = freq === 'monthly' ? amount * 12 : amount;
-  const credit = yearly >= donate.hctc.minimum ? money(yearly * rate) : null;
+  const credit = freq === 'once' && yearly >= donate.hctc.minimum ? money(yearly * rate) : null;
   return { yearly: money(yearly), credit };
 };
 const rec = { monthly: donate.ladder.monthly.find((l) => l.recommended)!.amount, once: donate.ladder.once.find((l) => l.recommended)!.amount };
@@ -40,7 +45,7 @@ const forms = { monthly: { id: donate.monthly.form.id, svc: donate.monthly.form.
     <H id="give-title" class="give__title">{donate.headline}</H>
     <p>{donate.intro}</p>
     <div class="facts">
-      {match && <p data-until={match.until}><strong>{match.title}</strong> {match.text} <a href={match.url}>{match.linkLabel}</a>.</p>}
+      {match && <p data-until={match.until}><strong>{match.title}</strong> {match.text} <a href={match.url}>{match.linkLabel}</a>. {match.note}</p>}
       <p>{donate.hctcLine} <a href={donate.hctc.page}>How the credit works</a>.</p>
     </div>
     <figure class="give__photo give__aside">
@@ -80,7 +85,7 @@ const forms = { monthly: { id: donate.monthly.form.id, svc: donate.monthly.form.
                     {l.recommended && <span class="rec">Recommended</span>}
                     {'impact' in l && l.impact && <><b>{l.impact}.</b> </>}
                     {freq === 'monthly' ? <><b>{r.yearly} a year.</b> </> : null}
-                    {r.credit ? <>Your Colorado tax credit: {r.credit}.</> : <>Under the ${donate.hctc.minimum} tax credit minimum.</>}
+                    {freq === 'once' && (r.credit ? <>Colorado tax credit for a 2026 gift: {r.credit}.</> : <>Under the ${donate.hctc.minimum} tax credit minimum.</>)}
                   </span>
                 </label>
               </li>
@@ -103,6 +108,6 @@ const forms = { monthly: { id: donate.monthly.form.id, svc: donate.monthly.form.
         <p class="fine">{donate.feeNote}</p>
       </div>
     )}
-    <p class="fine source">{donate.ladderSource}</p>
+    <p class="fine source" set:html={mdInline(donate.ladderSource)} />
   </form>
 </section>

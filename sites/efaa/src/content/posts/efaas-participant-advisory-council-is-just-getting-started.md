@@ -6,6 +6,7 @@ updated: "2019-11-22"
 categories: ["participants"]
 image: "/media/2019/11/pac-photo.webp"
 wpId: 5330
+photo: true
 ---
 
 ![](/media/2019/11/pac-photo.webp)It’s been one year since EFAA’s Participant Advisory Council (PAC) has been introduced as a catalyst for positive change on EFAA’s programs and services. The group of seven participants, representing a variety of backgrounds and family forms, has been meeting every three weeks since last October to focus on ways to strengthen the EFAA community. EFAA supplies dinner, free childcare and help with transportation to each meeting to help eliminate barriers to participating on the PAC.

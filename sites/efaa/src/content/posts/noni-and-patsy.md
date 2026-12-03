@@ -6,6 +6,7 @@ updated: "2020-09-24"
 categories: ["donors"]
 image: "/media/2020/08/noni-and-patsy.webp"
 wpId: 5427
+photo: true
 ---
 
 ![](/media/2020/08/noni-and-patsy.webp)Noni Murdock, a Centennial Middle School student, and her grandmother Patsy Helmetag decided to write a children’s book together as a way to stay connected during quarantine. *Squeakestered* follows a family of mice who are stuck underground as a dangerous cat lurks outside. Throughout their time together, the mice learn how to develop their talents and grow closer as a family to survive their sequestering. [The book is available on Amazon](https://www.amazon.com/Squeakestered-Patsy-Helmetag/dp/B0892DHD41) and half of the proceeds benefit EFAA.

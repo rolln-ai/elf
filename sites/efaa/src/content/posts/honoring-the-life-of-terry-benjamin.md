@@ -6,6 +6,7 @@ updated: "2021-03-10"
 categories: ["in-memoriam"]
 image: "/media/2021/03/terrybenjamin.webp"
 wpId: 5619
+photo: true
 ---
 
 ![](/media/2021/03/terrybenjamin.webp)It is with great sadness that we share the news of the recent passing of one of our community’s great leaders and visionaries. On January 21, 2021, Terry Benjamin passed away at his home surrounded by family. Terry was the Executive Director of EFAA for 33 years and was also a founding member of our Longmont sister agency, OUR Center, where he simultaneously served as Executive Director for 12 years.

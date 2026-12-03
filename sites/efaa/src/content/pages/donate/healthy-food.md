@@ -1,5 +1,6 @@
 ---
 title: "Healthy Food"
+description: "Provide nutritious food for a family in need!"
 path: "/donate/healthy-food/"
 lang: "en"
 section: "give"

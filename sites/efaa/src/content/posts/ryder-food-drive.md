@@ -6,6 +6,7 @@ updated: "2022-08-09"
 categories: ["food-bank"]
 image: "/media/2022/08/ryder-blog.webp"
 wpId: 6006
+photo: true
 ---
 
 ![](/media/2022/08/ryder-1.webp)

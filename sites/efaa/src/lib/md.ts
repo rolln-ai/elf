@@ -1,4 +1,5 @@
 import { marked } from 'marked';
+import dims from './media-dims.json' with { type: 'json' };
 
 // Markdown from the CMS and the migrated WordPress content (security review,
 // finding 1). Every attribute is escaped; links may only be https, http,
@@ -47,8 +48,39 @@ renderer.link = function ({ href, title, tokens }) {
 renderer.image = ({ href, text, title }) => {
   const safe = safeSrc(href);
   if (!safe) return attr(text);
-  return `<img src="${attr(safe)}" alt="${attr(text)}"${title ? ` title="${attr(title)}"` : ''} loading="lazy" decoding="async">`;
+  const d = (dims as Record<string, [number, number]>)[safe];
+  const wh = d ? ` width="${d[0]}" height="${d[1]}"` : '';
+  return `<img src="${attr(safe)}" alt="${attr(text)}"${title ? ` title="${attr(title)}"` : ''}${wh} loading="lazy" decoding="async">`;
 };
 
-export const md = (s: string) => marked.parse(s ?? '', { renderer, async: false }) as string;
+export interface MdOptions {
+  /** 'all' (posts), 'info' (pages: only EFAA's informational graphics), 'none'. */
+  images?: 'all' | 'info' | 'none';
+  /** Demote headings so the body's top level is h2 (the page owns the h1). */
+  shiftHeadings?: boolean;
+}
+// Pages keep EFAA's lists and scorecards that carry information found nowhere
+// else on the page; tile photos, flyers and stock images are dropped
+// (design review 1, 2).
+const INFO = /wish-list|shopping-list|donation-list|scorecard|dashboard|community-dasboard/i;
+
+function prepare(src: string, o: MdOptions) {
+  let s = src ?? '';
+  if (o.images && o.images !== 'all') {
+    s = s.replace(/\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)/g, '').replace(/!\[([^\]]*)\]\(([^)\s]+)[^)]*\)/g, (all, alt, url) => (o.images === 'info' && INFO.test(url) ? `![${alt || 'Image from EFAA: ' + url.split('/').pop().replace(/[-_]/g, ' ').replace(/\.\w+$/, '')}](${url})` : ''));
+  }
+  // A photo followed by an italic line is EFAA's caption: use it as alt text too.
+  s = s.replace(/!\[\]\(([^)\s]+)\)\s*\n\*([^*\n]{3,200})\*/g, (_, url, cap) => `![${cap.trim()}](${url})\n\n*${cap.trim()}*`);
+  if (o.shiftHeadings) {
+    const levels = [...s.matchAll(/^(#{1,6}) /gm)].map((m) => m[1].length);
+    const min = levels.length ? Math.min(...levels) : 2;
+    if (min !== 2) s = s.replace(/^(#{1,6}) /gm, (_, h) => '#'.repeat(Math.min(6, Math.max(2, h.length - min + 2))) + ' ');
+  }
+  return s;
+}
+// <p><img></p><p><em>caption</em></p> -> <figure> with <figcaption>
+const figures = (html: string) =>
+  html.replace(/<p>(<img [^>]+>)<\/p>\s*<p><em>([^<]{3,200})<\/em><\/p>/g, '<figure class="figure">$1<figcaption class="caption">$2</figcaption></figure>');
+
+export const md = (s: string, o: MdOptions = { images: 'all' }) => figures(marked.parse(prepare(s, o), { renderer, async: false }) as string);
 export const mdInline = (s: string) => marked.parseInline(s ?? '', { renderer, async: false }) as string;

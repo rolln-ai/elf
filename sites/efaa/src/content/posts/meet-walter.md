@@ -6,6 +6,7 @@ updated: "2021-05-14"
 categories: ["efaa-news"]
 image: "/media/2021/05/walter-1.webp"
 wpId: 5642
+photo: true
 ---
 
 *After 22 years, EFAA bade Food Bank Manager, Liz Rowland farewell for retirement. EFAA is excited to welcome Walter O’Toole who brings years of experience working to end hunger through food pantries like ours!*

@@ -6,6 +6,7 @@ updated: "2020-11-24"
 categories: ["empowering-families","participants"]
 image: "/media/2020/11/christina-e1606255260257.webp"
 wpId: 5538
+photo: true
 ---
 
 ![](/media/2020/11/christina-e1606255260257.webp)Christina’s parents taught her to be grateful for everything she has in life. It’s a value that is immediately apparent when you speak with her — she takes nothing for granted and is quick to offer a helping hand. Accustomed to being the one giving, Christina never imagined needing help herself.

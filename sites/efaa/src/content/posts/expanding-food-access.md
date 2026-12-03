@@ -6,6 +6,7 @@ updated: "2020-11-24"
 categories: ["food-insecurity","nutrition","volunteer-spotlight","volunteerism"]
 image: "/media/2020/11/scott.webp"
 wpId: 5540
+photo: true
 ---
 
 ![](/media/2020/11/scott.webp)For several years, Scott volunteered with EFAA by driving our food truck to grocery stores across Boulder to pick up produce, dairy, meats, and prepared food and deliver these essential items to our food bank. But early in the pandemic grocery shelves were bare and most stores had limited food items to donate, reducing the need for Scott’s regular volunteer role.

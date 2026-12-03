@@ -1,5 +1,6 @@
 ---
 title: "Give Now-Urgent Appeal"
+description: "Help our neighbors when they need us most!"
 path: "/donate/give-now-urgent-appeal/"
 lang: "en"
 section: "give"

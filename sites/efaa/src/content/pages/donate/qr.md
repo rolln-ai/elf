@@ -1,5 +1,6 @@
 ---
 title: "Give Now QR"
+description: "Your gift today makes a meaningful difference in our community!"
 path: "/donate/qr/"
 lang: "en"
 section: "give"

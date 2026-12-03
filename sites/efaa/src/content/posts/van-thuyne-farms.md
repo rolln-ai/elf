@@ -6,6 +6,7 @@ updated: "2022-08-09"
 categories: ["community-partnerships","nutrition"]
 image: "/media/2022/08/pinto-beans-blog.webp"
 wpId: 6000
+photo: true
 ---
 
 ![](/media/2022/08/jules-pinto-beans.webp)

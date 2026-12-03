@@ -67,6 +67,8 @@ OVERRIDES = {
     # WordPress pages that only ever redirected off-site (Amazon wish list, Funraise peer fundraising)
     '/wishlist/': ('https://www.amazon.com/hz/wishlist/ls/3KFTLE1LP8I41/ref=hz_ls_biz_ex', 'Live 301 off-site (Amazon wish list); kept as the same one-hop redirect'),
     '/fundraise/': ('/donate/', 'Live 301 to efaafundraiser.funraise.org, which now shows Funraise "Campaign ended" (security review, finding 9)'),
+    # Adopt a Shelf was a WordPress-only Gravity Form (live 301 to /adopt-shelf/, which 404s)
+    '/adopt-shelf-form/': ('/donate/food-goods/', 'Adopt a Shelf (Gravity Forms) has no page on the rebuild; Food & Goods is where EFAA lists food donations (design review 10)'),
     '/get-help/family-housing-2/': ('/get-help/family-housing/', 'Empty duplicate page on WordPress (no content)'),
     '/volunteer/volunteer-opportunities/': ('/volunteer/opportunities/', 'Empty old page on WordPress (no content)'),
     '/recibir-ayuda/programa-de-regalos/': ('/es/recibir-ayuda/regalos-y-comida/', 'Already 404 on www.efaa.org; linked from the Spanish menu; the holiday gifts page is the match'),

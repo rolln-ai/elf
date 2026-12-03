@@ -222,7 +222,7 @@ Standing checks:
 
 ## Fixes applied
 
-Builder thread, Dec 3, 2026, about 3:25–3:55 AM MT, after merging this review (`3ce7dd5`). Verified locally with `scripts/serve-local.mjs`, then on https://safehousedenver.elf.rolln.ai after redeploy (see the PR for the run results).
+Builder thread, Dec 3, 2026, about 3:22–3:33 AM MT, after merging this review (`3ce7dd5`). Verified locally with `scripts/serve-local.mjs`, then on https://safehousedenver.elf.rolln.ai after redeploy (see the PR for the run results).
 
 | # | Finding | Status | What changed |
 | --- | --- | --- | --- |

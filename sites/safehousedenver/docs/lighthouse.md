@@ -15,7 +15,7 @@ Re-run against https://safehousedenver.elf.rolln.ai/ after DNS and the review fi
 
 ## After the design-review fixes
 
-Run Thursday, Dec 3, 2026, about 3:58 AM America/Denver, against https://safehousedenver.elf.rolln.ai (Chromium given `--host-resolver-rules` to the address public DNS returns, because the local DNS cache still had the new hostname as missing; requests still went to Vercel's edge with the real hostname and certificate). Lighthouse 12.6.0, mobile.
+Run Thursday, Dec 3, 2026, about 3:32 AM America/Denver, against https://safehousedenver.elf.rolln.ai (Chromium given `--host-resolver-rules` to the address public DNS returns, because the local DNS cache still had the new hostname as missing; requests still went to Vercel's edge with the real hostname and certificate). Lighthouse 12.6.0, mobile.
 
 | Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

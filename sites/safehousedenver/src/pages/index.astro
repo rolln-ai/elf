@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import { Image } from 'astro:assets';
 import { site, figures, page, money } from '../lib/data';
 import { allNews, fmtDate, isoDate } from '../lib/news';
 import { heroSources, PHONE_MEDIA, WIDE_MEDIA } from '../lib/hero';
@@ -73,27 +72,29 @@ const hero = await heroSources();
       <h2 id="what-we-do" class="t-section"><span class="hl">What</span> we do</h2>
       <p class="t-lead">{site.summary}</p>
     </div>
-    <ul class="cards">
-      {
-        services.sections.map((s: { id: string; heading: string; summary: string }) => (
-          <li class="card">
-            <h3>
-              <a href={`/services/#${s.id}`}>{s.heading}</a>
-            </h3>
-            <p>{s.summary}</p>
-          </li>
-        ))
-      }
-      <li class="card">
-        <h3><a href="/services/#safety">Safety Planning</a></h3>
-        <p>A personalized, practical process that helps survivors prepare for and respond to danger.</p>
-      </li>
-      <li class="card card--call">
+    <div class="services-split">
+      <ul class="service-rows">
+        {
+          services.sections.map((s: { id: string; heading: string; summary: string }) => (
+            <li>
+              <h3>
+                <a href={`/services/#${s.id}`}>{s.heading}</a>
+              </h3>
+              <p>{s.summary}</p>
+            </li>
+          ))
+        }
+        <li>
+          <h3><a href="/services/#safety">Safety Planning</a></h3>
+          <p>A personalized, practical process that helps survivors prepare for and respond to danger.</p>
+        </li>
+      </ul>
+      <div class="call-card ticks">
         <p>{services.callHeading}</p>
         <a class="t-phone" href={`tel:${site.crisisLine.tel}`}>{site.crisisLine.display}</a>
         <p>{services.callText}</p>
-      </li>
-    </ul>
+      </div>
+    </div>
   </section>
 
   <section class="band section figures-band" aria-labelledby="figures">
@@ -118,15 +119,12 @@ const hero = await heroSources();
       <h2 id="latest-news" class="t-section">From the <span class="hl">News/Blog</span></h2>
       <a class="link-action" href="/news/">All news</a>
     </div>
-    <ul class="news-cards">
+    <ul class="news-rows">
       {
         news.map((n) => (
-          <li class="news-card">
-            {n.data.image && <Image class="news-card__img" src={n.data.image} widths={[400, 640, 800]} sizes="(min-width: 860px) 380px, 100vw" alt="" loading="lazy" />}
-            <div class="news-card__body">
-              <time class="tnum" datetime={isoDate(n.data.date)}>{fmtDate(n.data.date)}</time>
-              <a href={`/news/${n.id}/`}>{n.data.title}</a>
-            </div>
+          <li>
+            <time class="tnum" datetime={isoDate(n.data.date)}>{fmtDate(n.data.date)}</time>
+            <a href={`/news/${n.id}/`}>{n.data.title}</a>
           </li>
         ))
       }

@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { Image } from 'astro:assets';
 import { page } from '../../lib/data';
 import { allNews, fmtDate, isoDate } from '../../lib/news';
 const p = page('news');
@@ -17,7 +16,6 @@ const posts = await allNews();
       {
         posts.map((n) => (
           <li class="news-card">
-            {n.data.image && <Image class="news-card__img" src={n.data.image} widths={[400, 640, 800]} sizes="(min-width: 860px) 380px, 100vw" alt="" loading="lazy" />}
             <div class="news-card__body">
               <time class="tnum" datetime={isoDate(n.data.date)}>{fmtDate(n.data.date)}</time>
               <a href={`/news/${n.id}/`}>{n.data.title}</a>

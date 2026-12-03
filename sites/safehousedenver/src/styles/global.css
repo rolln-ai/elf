@@ -1779,3 +1779,350 @@ div.t-voice,
     overflow-wrap: anywhere;
   }
 }
+
+/* ===== Design review v2 fixes (docs/v2/design-review-v2.md, Dec 3, 2026) ===== */
+
+/* 1: the hero shows her whole head at 1440, as on their site. The height comes
+ * back from the header, the safety strip and the band's top padding. */
+@media (min-width: 700px) {
+  .hero img {
+    height: clamp(300px, 34vw, 600px);
+    object-position: 50% 14%;
+  }
+}
+@media (min-width: 1100px) {
+  .site-header__inner {
+    min-height: 5rem;
+  }
+  .site-header__logo img {
+    height: 52px;
+  }
+  .home-band {
+    padding-top: var(--space-8);
+  }
+}
+@media (min-width: 1100px) and (max-width: 1599px) {
+  .safety-strip__911 {
+    display: none;
+  }
+}
+
+/* 2: the active language is a quiet lilac segment, not a filled brand button. */
+.lang-switch {
+  border-color: var(--line-strong);
+}
+.lang-switch a[aria-current] {
+  background: var(--lilac-strong);
+  color: var(--ink);
+}
+
+/* 3, 7, 13: phone header. The logo is transparent, so at night it is drawn
+ * light instead of sitting on a white chip; the row always fits inside the
+ * gutters; Menu is the same bordered button at every phone width. */
+@media (prefers-color-scheme: dark) {
+  .site-header__logo img {
+    background: none;
+    padding: 0;
+    box-sizing: border-box;
+    filter: brightness(0) invert(1);
+  }
+}
+.site-header__logo {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+@media (max-width: 1099px) {
+  .site-header__inner,
+  .site-nav {
+    gap: var(--space-2);
+  }
+  .lang-switch a {
+    padding: 0 var(--space-2);
+  }
+}
+@media (max-width: 379px) {
+  .site-header__logo img {
+    height: 26px;
+  }
+  .lang-switch a {
+    padding: 0 4px;
+  }
+  .site-menu summary {
+    border: var(--border-control) solid var(--purple-display);
+    padding: 0 5px;
+    letter-spacing: 0;
+    text-decoration: none;
+  }
+  .site-header__inner,
+  .site-nav {
+    gap: 6px;
+  }
+}
+
+/* 4: quick exit has its own focus state: the fill and text swap, with a ring
+ * in each colour, so it shows on the dark strip, on white and on purple. */
+.quick-exit:focus-visible,
+.skip-exit:focus-visible {
+  background: var(--exit-fg);
+  color: var(--exit-bg);
+  outline: 3px solid var(--exit-bg);
+  outline-offset: 0;
+  box-shadow: 0 0 0 6px var(--exit-fg);
+  text-decoration: underline;
+}
+
+/* 5: "What we do" is a list of link rows beside the crisis card, and the news
+ * is a list of rows, so the page is not three card grids in a row. */
+.services-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+@media (min-width: 1000px) {
+  .services-split {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-16);
+  }
+}
+.service-rows {
+  list-style: none;
+  padding: 0;
+}
+.service-rows li {
+  position: relative;
+  padding: var(--space-4) var(--space-10) var(--space-4) 0;
+  border-bottom: 2px solid var(--lilac-strong);
+}
+.service-rows li:first-child {
+  border-top: 2px solid var(--lilac-strong);
+}
+.service-rows h3 {
+  font-size: var(--text-heading);
+  font-weight: 800;
+}
+.service-rows h3 a {
+  text-decoration: none;
+  font-weight: inherit;
+}
+.service-rows h3 a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.service-rows h3 a::after {
+  content: '→';
+  position: absolute;
+  right: var(--space-2);
+  top: var(--space-4);
+}
+.service-rows li:hover {
+  background: var(--lilac);
+}
+.service-rows li:hover h3 a {
+  text-decoration: underline;
+}
+.service-rows p {
+  margin-top: var(--space-1);
+  max-width: 56ch;
+}
+.call-card {
+  position: relative;
+  background: var(--purple);
+  color: var(--on-purple);
+  padding: var(--space-10) var(--space-8) var(--space-8);
+}
+.call-card .t-phone {
+  color: var(--on-purple);
+  text-decoration: none;
+  margin-block: var(--space-2);
+}
+.call-card p:first-child {
+  font-weight: 600;
+}
+/* The hand-drawn ticks around the hero lettering, as two straight corner marks. */
+.ticks::before,
+.ticks::after {
+  content: '';
+  position: absolute;
+  width: 3rem;
+  height: 2.25rem;
+  pointer-events: none;
+}
+.ticks::before {
+  left: var(--space-3);
+  top: var(--space-3);
+  border-left: 4px solid currentColor;
+  border-top: 4px solid currentColor;
+}
+.ticks::after {
+  right: var(--space-3);
+  bottom: var(--space-3);
+  border-right: 4px solid currentColor;
+  border-bottom: 4px solid currentColor;
+}
+.news-rows {
+  list-style: none;
+  padding: 0;
+}
+.news-rows li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  padding: var(--space-5) var(--space-10) var(--space-5) 0;
+  border-bottom: 2px solid var(--lilac-strong);
+}
+.news-rows li:first-child {
+  border-top: 2px solid var(--lilac-strong);
+}
+@media (min-width: 700px) {
+  .news-rows li {
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: baseline;
+  }
+}
+.news-rows time {
+  font-size: var(--text-small);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--track-caps);
+  color: var(--purple-text);
+}
+.news-rows a {
+  font-size: clamp(1.25rem, 1.16rem + 0.38vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+  text-decoration: none;
+}
+.news-rows a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.news-rows a::after {
+  content: '→';
+  position: absolute;
+  right: var(--space-2);
+  top: var(--space-5);
+  color: var(--purple-text);
+}
+.news-rows li:hover {
+  background: var(--lilac);
+}
+.news-rows li:hover a {
+  text-decoration: underline;
+}
+/* News index: typographic cards, two across. No cover photographs on cards. */
+@media (min-width: 1000px) {
+  .news-cards--index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.news-cards--index .news-card {
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  background: var(--lilac);
+}
+.news-cards--index .news-card__body {
+  padding: var(--space-6);
+}
+.news-cards--index time {
+  color: var(--purple-text);
+  text-transform: uppercase;
+  letter-spacing: var(--track-caps);
+}
+
+/* 6: the call bar never breaks the number; under 360px the label stacks above it. */
+.callbar__num {
+  white-space: nowrap;
+}
+@media (max-width: 359px) {
+  .callbar .btn {
+    flex-direction: column;
+    gap: 0;
+    padding-block: var(--space-1);
+  }
+}
+
+/* 10: band leads hold the reading width everywhere. */
+.page-head .t-voice,
+.page-head .t-lead,
+.page-head > p {
+  max-width: 44rem !important;
+}
+
+/* 11: 12px more reserved beside the fixed tools; at short, wide windows
+ * (200% zoom on a laptop) the crisis number stays fixed beside Quick exit. */
+.demo-note__inner,
+.safety-strip__inner {
+  padding-right: calc(var(--gutter) + 164px);
+}
+@media (min-width: 860px) {
+  .demo-note__inner,
+  .safety-strip__inner {
+    padding-right: calc(var(--gutter) + 482px);
+  }
+}
+@media (max-width: 859px) and (min-width: 560px) and (max-height: 480px) {
+  .fixed-call {
+    display: inline-flex;
+  }
+  .fixed-call span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+  .demo-note__inner,
+  .safety-strip__inner {
+    padding-right: calc(var(--gutter) + 340px);
+  }
+}
+.demo-note + .safety-strip .safety-strip__inner {
+  padding-right: var(--gutter);
+}
+@media (max-width: 299px) {
+  .demo-note__inner {
+    padding-right: var(--gutter);
+  }
+}
+
+/* 12: the footer information line is a full-height target. */
+.site-footer__info {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+
+/* Contact and the year-end appeal: two columns from 1000px, so the right side is used. */
+@media (min-width: 1000px) {
+  .two-col {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--space-16);
+    align-content: start;
+  }
+  .two-col > * {
+    grid-column: 1;
+    max-width: none;
+  }
+  .two-col > .page-head {
+    grid-column: 1 / -1;
+  }
+  .two-col > .two-col__side {
+    grid-column: 2;
+    grid-row: 2 / span 12;
+    margin-top: 0;
+    background: var(--lilac);
+    padding: var(--space-8);
+    align-self: start;
+  }
+  .two-col > .page-head + * {
+    margin-top: 0 !important;
+  }
+}

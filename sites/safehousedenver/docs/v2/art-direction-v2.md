@@ -90,6 +90,7 @@ Why Open Sans and not a "better" sans: the hero lettering is baked into their ph
 |---|---|---|---|---|
 | Display (home h1 in the band) | 30 → 52px | 800 | UPPERCASE | 1.05 |
 | Page title (h1 in a page band) | 30 → 50px | 800 | UPPERCASE | 1.06 |
+| News post title (h1 in a post band) | 28 → 40px | 800 | Sentence case: post titles run to 80 characters and are their authors' own wording | 1.15 |
 | Section heading (h2) | 24 → 34px | 800 | UPPERCASE | 1.12 |
 | Sub heading (h3) | 20 → 22px | 700 | Sentence | 1.25 |
 | Lead | 19 → 22px | 600 | Sentence | 1.4 |
@@ -112,7 +113,7 @@ Nothing is smaller than 15px. Uppercase is for headings and buttons only; body c
 
 ### Components
 
-- **Band**: a full-width `--purple` block with white text. Used for the home statement and crisis line, every inner page's title, the 2025 figures, and the call-to-action above the footer.
+- **Band**: a full-width `--purple` block with white text. Used for the home statement and crisis line, every inner page's title, the yearly figures ("In 2023", their latest published), and the call-to-action above the footer.
 - **Page band** (inner pages): kicker, uppercase h1, lead, all white on purple, left aligned on the page grid.
 - **Block card**: square, flat. Three kinds: purple fill with white text (the primary door), lilac fill with purple heading (other doors, services, steps), white with a 1px outline (news cards with their cover image, forms, the donate panel).
 - **Door**: a block card that is one whole link, with an arrow at the bottom. Stacked below 1100px.

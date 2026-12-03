@@ -25,7 +25,7 @@ const giving = /donat|gift|give|fundrais|gala|tax credit/i.test(d.title + ' ' + 
       <h1 class="t-title">{d.title}</h1>
       <p class="page-head__meta tnum"><time datetime={isoDate(d.date)}>{fmtDate(d.date)}</time>{d.author && ` · ${d.author}`}</p>
     </header>
-    {d.image && <Image class="cover" style="margin-top:var(--space-8)" src={d.image} widths={[400, 672, 1000, 1344]} sizes="(min-width: 760px) 672px, 100vw" alt={d.imageAlt} />}
+    {d.image && d.showCover && <Image class="cover" style="margin-top:var(--space-8)" src={d.image} widths={[400, 672, 1000, 1344]} sizes="(min-width: 760px) 672px, 100vw" alt={d.imageAlt} />}
     <div class="prose" style="margin-top:var(--space-8)">
       <Content />
     </div>

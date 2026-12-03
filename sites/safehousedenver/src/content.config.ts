@@ -20,6 +20,8 @@ const news = defineCollection({
       summary: z.string().default(''),
       image: image().optional(),
       imageAlt: z.string().default(''),
+      // false hides the cover on the post page (used for stock photographs of people)
+      showCover: z.boolean().default(true),
       legacyUrl: z.string().default(''),
     }),
 });

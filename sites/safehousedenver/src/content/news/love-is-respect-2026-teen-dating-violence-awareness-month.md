@@ -5,6 +5,7 @@ author: "Basmala Ahmad"
 summary: "People of all ages deserve to be in relationships where they feel safe, respected, and loved, and dating and intimate partnerships in the teenage years are especially important for setting healthy relationship foundations. Every February, Teen Dating Violence Awareness Month is recognized across the nation."
 image: ../../assets/news/love-is-respect-2026-teen-dating-violence-awareness-month-cover.jpg
 imageAlt: "Two young women smiling at each other while reading together."
+showCover: false
 legacyUrl: "https://www.safehouse-denver.org/news/love-is-respect-2026-teen-dating-violence-awareness-month"
 ---
 

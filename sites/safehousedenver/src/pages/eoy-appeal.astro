@@ -9,7 +9,7 @@ const links = site.links as Record<string, string>;
 ---
 
 <Base title={p.title} description={p.description} crumbs={[['End of Year Appeal', '/eoy-appeal/']]} quietCallbar>
-  <div class="wrap page-top reading">
+  <div class="wrap page-top reading two-col">
     <header class="page-head">
       <p class="crumb">Colorado Gives Day, Tuesday, December 8</p>
       <h1 class="t-title">{p.headline}</h1>
@@ -21,7 +21,7 @@ const links = site.links as Record<string, string>;
       <h2 id="story-h" class="t-heading">{p.storyHeading}</h2>
       <div class="prose" style="margin-top:var(--space-4)" set:html={md(p.story)} />
     </section>
-    <section class="section rule-top" aria-labelledby="gift-h">
+    <section class="section rule-top two-col__side" aria-labelledby="gift-h">
       <h2 id="gift-h" class="t-heading">{p.giftHeading}</h2>
       <p style="margin-top:var(--space-3)" set:html={mdInline(p.giftText)} />
       <ul class="links-list" style="margin-top:var(--space-4)">

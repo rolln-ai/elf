@@ -14,11 +14,14 @@ interface Props {
 const { lang = 'en', altHref } = Astro.props;
 const es = lang === 'es';
 const path = Astro.url.pathname;
+// The header Donate is filled only on pages with no filled purple action of
+// their own in the first screen (design review v2, finding 2).
+const donateFilled = path === '/' || path.startsWith('/news/') || path === '/contact-us/' || path === '/careers/';
 const top = [
-  { label: 'Get help', href: '/im-experiencing-abuse/', match: ['/im-experiencing-abuse/', '/someone-i-know-is-experiencing-abuse/', '/browse-safely/'] },
-  { label: 'Services', href: '/services/', match: ['/services/', '/what-is-dv/', '/resources/'] },
-  { label: 'Get involved', href: '/community-events-and-initiatives/', match: ['/community-events-and-initiatives/', '/in-kind-donations/', '/careers/'] },
-  { label: 'About', href: '/about/', match: ['/about/', '/news/', '/contact-us/'] },
+  { label: 'Get help', es: 'Obtener ayuda', href: '/im-experiencing-abuse/', match: ['/im-experiencing-abuse/', '/someone-i-know-is-experiencing-abuse/', '/browse-safely/'] },
+  { label: 'Services', es: 'Servicios', href: '/services/', match: ['/services/', '/what-is-dv/', '/resources/'] },
+  { label: 'Get involved', es: 'Participar', href: '/community-events-and-initiatives/', match: ['/community-events-and-initiatives/', '/in-kind-donations/', '/careers/'] },
+  { label: 'About', es: 'Acerca de', href: '/about/', match: ['/about/', '/news/', '/contact-us/'] },
 ];
 const isCurrent = (m: string[]) => (m.some((p) => path === p || (p === '/news/' && path.startsWith('/news/'))) ? 'page' : undefined);
 const enHref = es ? (altHref ?? '/') : path;
@@ -31,17 +34,17 @@ const esHref = es ? path : (altHref ?? '/es/');
       <Image src={logo} alt={es ? 'SafeHouse Denver, inicio' : 'SafeHouse Denver home'} height={60} densities={[1, 2]} loading="eager" />
     </a>
     <nav class="site-nav" aria-label={es ? 'Principal' : 'Main'}>
-      <ul class="site-nav__links" lang="en">
+      <ul class="site-nav__links">
         {
           top.map((t) => (
             <li>
               <a href={t.href} aria-current={isCurrent(t.match)}>
-                {t.label}
+                {es ? t.es : t.label}
               </a>
             </li>
           ))
         }
-        <li><a class="btn btn--primary site-nav__donate" href="/donate/" aria-current={path === '/donate/' ? 'page' : undefined}>Donate</a></li>
+        <li><a class={`btn ${donateFilled ? 'btn--primary' : 'btn--outline'} site-nav__donate`} href="/donate/" aria-current={path === '/donate/' ? 'page' : undefined}>{es ? 'Donar' : 'Donate'}</a></li>
       </ul>
       <div class="lang-switch" role="group" aria-label={es ? 'Idioma' : 'Language'}>
         <a href={enHref} lang="en" hreflang="en" aria-current={es ? undefined : 'true'}>English</a>

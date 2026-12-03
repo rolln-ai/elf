@@ -7,7 +7,7 @@ const f = FORMS.contact;
 ---
 
 <Base title={p.title} description={p.description} crumbs={[['Contact Us', '/contact-us/']]} quietCallbar>
-  <div class="wrap page-top reading">
+  <div class="wrap page-top reading two-col">
     <header class="page-head">
       <h1 class="t-title">{p.headline}</h1>
       <p class="t-voice" style="max-width:none">{p.lead}</p>
@@ -17,7 +17,7 @@ const f = FORMS.contact;
       <li><a href={`tel:${site.crisisLine.tel}`}>{site.crisisLine.label}: &nbsp;{site.crisisLine.display}</a></li>
       <li><a href={`tel:${site.infoLine.tel}`}>{site.infoLine.label}: &nbsp;{site.infoLine.display}</a></li>
     </ul>
-    <section class="section rule-top" id={f.anchor} aria-labelledby="form-h">
+    <section class="section rule-top two-col__side" id={f.anchor} aria-labelledby="form-h">
       <h2 id="form-h" class="t-heading">Send a message</h2>
       <p class="muted" style="margin-top:var(--space-2)">Email can be read by anyone with access to your account. If that isn’t safe, call instead.</p>
       <form method="post" action={`/api/forms/${f.id}/`} style="max-width:32rem">

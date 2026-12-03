@@ -129,6 +129,7 @@ ${fileEntries(pageFiles, 'pages', c)}
       - { name: summary, label: "Short summary (search and share description)", widget: text, required: false }
       - { name: image, label: "Photo", widget: image, required: false, choose_url: false, hint: "Never a photo that shows a survivor without consent, or anything that could identify a shelter. Remove location data before uploading." }
       - { name: imageAlt, label: "Photo description (for screen readers)", widget: string, required: false }
+      - { name: showCover, label: "Show the photo on the post page", widget: boolean, default: true, required: false }
       - { name: legacyUrl, label: "Old address (for the record)", widget: hidden, required: false }
       - { name: body, label: "Post", widget: markdown }
 `;

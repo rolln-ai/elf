@@ -1,0 +1,44 @@
+---
+// The card on the edge of the home hero: how often, three amounts, and one
+// filled button that states the gift. Monthly is pre-selected. The line under
+// the amounts is EFAA's own impact line where it published one (CMS: Giving,
+// gift amounts), then the yearly total. The button goes to /donate/ with the
+// choice, where EFAA's real Blackbaud form opens with the amount filled in.
+// Works without JavaScript as a plain GET form (public/js/ledger.js adds the
+// amount swap and the label).
+import { donate } from '../lib/site';
+
+const money = (n: number) => '$' + n.toLocaleString('en-US');
+const rung = (l: { amount: number; recommended?: boolean; impact?: string }, freq: 'monthly' | 'once') => ({
+  amount: l.amount,
+  rec: Boolean(l.recommended),
+  strong: l.impact ? `${l.impact}.` : '',
+  rest: freq === 'monthly' ? `${money(l.amount * 12)} a year.` : l.impact ? '' : `A one-time gift of ${money(l.amount)}.`,
+});
+const ladder = { monthly: donate.ladder.monthly.map((l) => rung(l, 'monthly')), once: donate.ladder.once.map((l) => rung(l, 'once')) };
+const first = ladder.monthly.find((l) => l.rec) ?? ladder.monthly[0];
+---
+
+<form class="hero-card" action="/donate/" method="get" data-hero-give data-ladder={JSON.stringify(ladder)}>
+  <div class="hero-card__grid">
+    <fieldset>
+      <legend>{donate.headline}<span class="sr"> How often</span></legend>
+      <div class="freq">
+        <label><input class="sr" type="radio" name="frequency" value="monthly" checked /> {donate.monthly.label}</label>
+        <label><input class="sr" type="radio" name="frequency" value="once" /> {donate.once.label}</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend class="sr">Amount</legend>
+      <div class="chips">
+        {ladder.monthly.map((l) => (
+          <label class="chip"><input class="sr" type="radio" name="amount" value={l.amount} checked={l === first || undefined} /><span data-chip>{money(l.amount)}</span></label>
+        ))}
+      </div>
+    </fieldset>
+    <button class="btn btn--fill" type="submit" data-give>Give {money(first.amount)} monthly</button>
+    <p class="hero-card__does" data-does><b>{first.strong}</b> <span>{first.rest}</span></p>
+    <p class="hero-card__help">Need help? <a href="/get-help/">Get help</a></p>
+  </div>
+  <span class="sr" aria-live="polite" data-give-live></span>
+</form>

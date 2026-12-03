@@ -1,24 +1,44 @@
 ---
-// Home: a named family is the lead story (her words are the h1), then the
-// three doors with help first, then the donate ledger, the food bank hours
-// and the blog. Copy: src/content/settings/home.json and donate.json.
+// Home (v2). In order:
+//   1. The ink band: a named family's words as the h1, their photograph, and
+//      the give card on the band's edge (monthly pre-selected).
+//   2. Three doors, help first.
+//   3. Proof: verified 2025 Annual Report figures, the Charity Navigator
+//      rating, "Since 1918". The story stays above the statistics.
+//   4. Our services: four cards with EFAA's photographs.
+//   5. EFAA's video (a facade; YouTube loads only on play) and a second story.
+//   6. The donate band: the full ledger with impact lines, the live match
+//      (hides itself after its last day) and the Colorado tax credit.
+//   7. Participant stories, food bank hours, partners by name.
+// Copy: src/content/settings/home.json and donate.json. Every line is EFAA's.
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Story from '../components/Story.astro';
+import HeroGive from '../components/HeroGive.astro';
+import HeroLoop from '../components/HeroLoop.astro';
+import Video from '../components/Video.astro';
 import DonateLedger from '../components/DonateLedger.astro';
 import FoodBankHours from '../components/FoodBankHours.astro';
-import PostRows from '../components/PostRows.astro';
 import { getCollection } from 'astro:content';
-import { home } from '../lib/site';
+import { home, donate, site } from '../lib/site';
+import { photo } from '../lib/photos';
+import { firstSentence } from '../lib/text';
+import poster from '../assets/video/5PvZd7_nGlE.jpg';
 
-// The newest stories about EFAA participants that have a real photo of them (design review 7).
+// The newest stories about EFAA participants that have a real photo of them.
 const posts = (await getCollection('posts'))
-  .filter((p) => p.data.categories.includes('participants') && p.data.photo)
+  .filter((p) => p.data.categories.includes('participants') && p.data.photo && p.data.image)
   .sort((a, b) => +b.data.date - +a.data.date)
   .slice(0, 3);
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const loop = home.heroLoop?.enabled ? home.heroLoop : null;
 ---
 
 <Base title="Emergency Family Assistance Association (EFAA) | Boulder, Colorado" description={home.intro} scripts={['/js/ledger.js']}>
-  <Story slug={home.leadStory} variant="lead" />
+  <Story slug={home.leadStory} variant="lead">
+    {loop && <HeroLoop slot="loop" mp4={loop.mp4} webm={loop.webm} />}
+    <HeroGive />
+  </Story>
 
   <nav class="doors wrap" aria-label="What brings you to EFAA">
     <ul>
@@ -28,22 +48,90 @@ const posts = (await getCollection('posts'))
     </ul>
   </nav>
 
+  <section class="proof band" aria-labelledby="impact-title">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <h2 id="impact-title" class="section__title">{home.figuresTitle}</h2>
+        <p class="source">Source: <a href={home.figuresSourceUrl}>{home.figuresSource}</a> (PDF)</p>
+      </div>
+      <ul class="stats">
+        {home.figures.map((f, i) => (
+          <li class="stat" data-reveal style={`--i:${i}`}>
+            <span class="stat__num" data-count>{f.value}</span>
+            <span class="stat__label">{f.label}</span>
+          </li>
+        ))}
+      </ul>
+      <ul class="creds" data-reveal>
+        <li>{donate.proof.by}: <a href={donate.proof.url}><b>{donate.proof.rating}, {donate.proof.score}</b></a></li>
+        <li><b>{home.heritage.lead}</b>, <a href={home.heritage.url}>{home.heritage.text}</a></li>
+        <li>501(c)3, Tax ID {site.ein}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="programs-title">
+    <div class="section__head" data-reveal>
+      <h2 id="programs-title" class="section__title">{home.programsTitle}</h2>
+      <p><a class="link-strong" href="/get-help/">Get help</a></p>
+    </div>
+    <ul class="cards">
+      {home.programs.map((p, i) => (
+        <li data-reveal style={`--i:${i}`}>
+          <article class="card">
+            <div class="card__photo"><Image src={photo(p.photo)} alt={p.alt} widths={[360, 640]} sizes="(min-width: 1101px) 22vw, (min-width: 601px) 46vw, 100vw" loading="lazy" /></div>
+            <div class="card__body">
+              <h3 class="card__title"><a href={p.url}>{p.title}</a></h3>
+              <p>{p.text}</p>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section band" aria-labelledby="watch-title">
+    <div class="wrap">
+      <div class="watch">
+        <div data-reveal><Video id={home.video.id} title={home.video.title} poster={poster} /></div>
+        <div class="watch__words" data-reveal style="--i:1">
+          <h2 id="watch-title" class="section__title">{home.video.title}</h2>
+          <p class="deck">{home.intro}</p>
+        </div>
+      </div>
+      <div data-reveal><Story slug={home.secondStory} headingLevel={3} /></div>
+    </div>
+  </section>
+
   <DonateLedger mode="handoff" />
 
-  <div class="wrap">
-    <section class="section rule-top" aria-labelledby="impact-title">
-      <h2 id="impact-title" class="section__title">{home.figuresTitle}</h2>
-      <p class="deck">{home.figuresSentence} <span class="source">Source: <a href={home.figuresSourceUrl}>{home.figuresSource}</a> (PDF).</span></p>
-      <p class="figures-video"><a href="https://www.youtube.com/watch?v=5PvZd7_nGlE">Watch EFAA’s video on YouTube</a></p>
-      <Story slug={home.secondStory} headingLevel={3} />
-    </section>
-
-    <FoodBankHours button={false} />
-
-    <section class="section" aria-labelledby="blog-title">
+  <section class="section wrap" aria-labelledby="blog-title">
+    <div class="section__head" data-reveal>
       <h2 id="blog-title" class="section__title">Participant stories</h2>
-      <PostRows posts={posts} headingLevel={3} />
       <p class="pager"><a href="/blog/category/participants/">All participant stories</a> <a href="/blog/">All blog posts</a></p>
+    </div>
+    <ul class="cards cards--3">
+      {posts.map((p, i) => (
+        <li data-reveal style={`--i:${i}`}>
+          <article class="card">
+            <div class="card__photo"><img src={p.data.image} alt="" loading="lazy" decoding="async" width="640" height="427" /></div>
+            <div class="card__body">
+              <h3 class="card__title"><a href={`/blog/${p.id}/`}>{p.data.title}</a></h3>
+              <p class="card__date"><time datetime={p.data.date.toISOString().slice(0, 10)}>{fmt(p.data.date)}</time></p>
+              {p.data.description && <p>{firstSentence(p.data.description)}</p>}
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <div class="wrap">
+    <div data-reveal><FoodBankHours button={false} /></div>
+
+    <section class="partners" aria-labelledby="partners-title" data-reveal>
+      <h2 id="partners-title">{home.partners.title}</h2>
+      <ul class="names">{home.partners.names.map((n) => <li>{n}</li>)}</ul>
     </section>
   </div>
 </Base>

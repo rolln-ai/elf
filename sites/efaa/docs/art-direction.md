@@ -1,5 +1,7 @@
 # EFAA art direction: Front page
 
+> **v2 note (Dec 3, 2026).** Layout, header, hero, impact, donate block, footer and motion were redone in the v2 design pass. Read [`v2/README.md`](v2/README.md) for those. Colour, type families, photographs, captions and the Spanish rules below still hold. v1 is the git tag `efaa-v1`.
+
 Written Dec 3, 2026 by the Day 3 art-direction thread. Tokens are in [`src/styles/tokens.css`](../src/styles/tokens.css). The working mockup is [`art-direction/concepts/concept-a.html`](art-direction/concepts/concept-a.html), and the reasons it beat two other concepts are in [`art-direction/concepts/README.md`](art-direction/concepts/README.md). The style tile is [`art-direction/style-tile.html`](art-direction/style-tile.html).
 
 ## 1. Concept

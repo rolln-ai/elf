@@ -1,7 +1,8 @@
 ---
 // A named person in their own published words, with EFAA's photo of them.
-// variant="lead": the story-led first view (photo left to the screen edge,
-//   the quote as the page h1). variant="block": a later story on a page.
+// variant="lead": the home hero (v2): the quote as the page h1 in white on the
+//   ink band, the photo breaking out of the band, and whatever is slotted in
+//   (the give card) on the band's edge. variant="block": a later story.
 // Data: src/content/stories/<slug>.json (CMS: "Stories").
 import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
@@ -18,19 +19,32 @@ const first = (s.quoteBy ?? s.name).replace(/[“”]/g, '').split(' ')[0];
 const long = s.quote.length > 40;
 const H = `h${headingLevel}` as 'h2' | 'h3';
 const caption = (es && s.captionEs) || s.caption || `${s.name}. Photo: EFAA.`;
+// The lead quote is broken by hand (CMS: "Quote, line by line") so it never
+// leaves a widow; without it the browser balances the lines.
+const lines = s.quoteLines?.length ? s.quoteLines : [s.quote];
+// "Telma, who moved into…": the name in bold, EFAA's description after it.
+const role = es && s.roleEs ? s.roleEs : s.role;
+const cut = role.indexOf(',');
+const whoName = cut > 0 ? role.slice(0, cut + 1) : role;
+const whoRest = cut > 0 ? role.slice(cut + 1) : '';
 ---
 
 {variant === 'lead' ? (
-  <section class="lead" aria-labelledby={`story-${slug}`}>
-    <figure class="lead__photo">
-      <Image src={img} alt={s.photoAlt} widths={[480, 800, 1400]} sizes="(min-width: 861px) 43vw, 100vw" loading="eager" fetchpriority="high" style={s.photoPosition ? `object-position:${s.photoPosition}` : undefined} />
-      <figcaption class="caption">{caption}</figcaption>
-    </figure>
-    <div class="lead__words">
-      <div class="mark" aria-hidden="true"></div>
-      <h1 id={`story-${slug}`} class:list={['lead__quote', long && 'lead__quote--long']}>“{s.quote}”</h1>
-      <p class="lead__who">{es && s.roleEs ? s.roleEs : s.role}</p>
-      <p class="lead__deck">{s.summary} <a class="link-strong" href={s.post}>{es ? `Lea la historia de ${first} (en inglés)` : `Read ${first}’s story`}</a></p>
+  <section class="hero" aria-labelledby={`story-${slug}`}>
+    <div class="wrap hero__in">
+      <div class="hero__words">
+        <h1 id={`story-${slug}`} class:list={['hero__quote', long && 'hero__quote--long']}>
+          <span class="hero__open">“</span>{lines.map((l, i) => <>{i > 0 && <br />}{l}</>)}”
+        </h1>
+        <p class="hero__who"><b>{whoName}</b>{whoRest}</p>
+        <p class="hero__deck">{s.summary} <a href={s.post}>{es ? `Lea la historia de ${first} (en inglés)` : `Read ${first}’s story`}</a></p>
+      </div>
+      <figure class="hero__photo">
+        <Image src={img} alt={s.photoAlt} widths={[480, 760, 1088]} sizes="(min-width: 1101px) 544px, (min-width: 861px) 384px, 100vw" loading="eager" fetchpriority="high" style={s.photoPosition ? `object-position:${s.photoPosition}` : undefined} />
+        <slot name="loop" />
+        <figcaption class="caption">{caption}</figcaption>
+      </figure>
+      <slot />
     </div>
   </section>
 ) : (

@@ -1,0 +1,23 @@
+---
+// A light YouTube facade. The page loads only a poster (self-hosted) and a
+// link to the video on YouTube. public/js/motion.js swaps in the
+// youtube-nocookie.com player when the visitor presses play, so nothing from
+// YouTube loads, and no cookie is set, until then. Without JavaScript the
+// poster is a plain link to YouTube. The CSP allows the youtube-nocookie
+// frame only on the routes that carry a video (vercel.json).
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props { id: string; title: string; poster: ImageMetadata; lang?: 'en' | 'es' }
+const { id, title, poster, lang = 'en' } = Astro.props;
+if (!/^[A-Za-z0-9_-]{11}$/.test(id)) throw new Error(`Not a YouTube video id: ${id}`);
+const es = lang === 'es';
+---
+
+<div class="video" data-video={id} data-title={title}>
+  <a href={`https://www.youtube.com/watch?v=${id}`} aria-label={`${es ? 'Reproducir el video' : 'Play the video'}: ${title}`}>
+    <Image src={poster} alt="" widths={[480, 800, 1280]} sizes="(min-width: 861px) 55vw, 100vw" loading="lazy" />
+    <span class="video__play" aria-hidden="true"></span>
+  </a>
+</div>
+<p class="video__note">{es ? 'El video se reproduce desde YouTube (youtube-nocookie.com) cuando usted lo inicia.' : 'Plays from YouTube (youtube-nocookie.com) once you press play.'}</p>

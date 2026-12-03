@@ -38,6 +38,7 @@
         lead.appendChild(al);
       } else {
         var open = weekday && !firstWednesday;
+        lead.className = open ? 'is-open' : 'is-closed';
         var b = document.createElement('strong');
         b.textContent = open ? (es ? 'Abierto hoy' : 'Open today') : (es ? 'Cerrado hoy.' : 'Closed today.');
         lead.appendChild(b);

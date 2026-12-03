@@ -65,6 +65,7 @@ const stories = defineCollection({
     photo: z.string(),
     photoAlt: z.string(),
     quote: z.string(),
+    quoteLines: z.array(z.string()).optional(),
     caption: z.string().optional(),
     captionEs: z.string().optional(),
     photoPosition: z.string().optional(),

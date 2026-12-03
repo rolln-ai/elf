@@ -64,11 +64,24 @@
       ]
     },
     {
-      "source": "/((?!admin(?:/|$)|api/|donate/(?:$|give-now/|give-monthly/|give-now-paypal/|give-now-event/|give-now-giving-tree/|give-now-urgent-appeal/|healthy-food/|qr/|summer-match/|double-your-impact/|farm-to-table-tickets/|farm-to-table-tickets-2026/|friendfest-tickets/|employer-matching/|funds/)).*)",
+      "source": "/((?!admin(?:/|$)|api/|$|es/$|donate/(?:$|give-now/|give-monthly/|give-now-paypal/|give-now-event/|give-now-giving-tree/|give-now-urgent-appeal/|healthy-food/|qr/|summer-match/|double-your-impact/|farm-to-table-tickets/|farm-to-table-tickets-2026/|friendfest-tickets/|employer-matching/|funds/)).*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://efaa.us6.list-manage.com; frame-ancestors 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+        }
+      ]
+    },
+    {
+      "source": "/(|es/)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self' https://efaa.us6.list-manage.com; frame-ancestors 'none'; upgrade-insecure-requests"
         },
         {
           "key": "Permissions-Policy",

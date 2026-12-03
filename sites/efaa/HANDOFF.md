@@ -2,10 +2,39 @@
 
 A volunteer-built rebuild of [www.efaa.org](https://www.efaa.org/) for Elf Day (Day 3, Dec 3, 2026). Preview: https://efaa.elf.rolln.ai/ (noindexed). Code: this folder. It reuses EFAA's own words, photos, forms and Spanish pages; nothing about EFAA was invented. Sources for every figure and story are in [docs/inventory.md](docs/inventory.md).
 
-## What changed
+## v2 design pass (Dec 3, 2026)
+
+The design was redone the same day after Haydn's review. v1 is recoverable at the git tag **`efaa-v1`** (commit `80464ab`). Full notes, the three hero comps, before and after captures and the checks are in [docs/v2/README.md](docs/v2/README.md).
+
+- **Header.** A utility row (today's hours, Hours & location, phone, News, English / Español) and a main row (Food bank, Ways to give, Volunteer, About, Blog, then Get help and a filled Donate). The main row sticks and condenses on scroll.
+- **Hero.** Telma's words in white on an ink band, her photograph breaking out of the band, and a give card on the band's edge: Monthly pre-selected, $25 / $50 / $100, "Give $50 monthly". The card hands the choice to /donate/, where EFAA's Blackbaud form opens with it.
+- **Proof band.** 7,921 people, 95 households housed, 589 volunteers and 89% of expenses to programs, each from the 2025 Annual Report, with the Charity Navigator rating and "Since 1918". Edit in the CMS (Home page, proof numbers). Only use figures EFAA has published.
+- **Our services.** Four cards with EFAA's photographs. **Donate band** near the end with the full ledger, the Colorado Gives match (hides itself after Dec 8) and the tax credit. **Partners** by name, as on www.efaa.org.
+- **Motion.** Reveals, hover and press states, count-up, selection feedback, the condensing header. `public/js/motion.js`, 4.6 KB, no library. All of it stops under reduced motion and the page reads the same without JavaScript.
+- **Inside pages** use the same ink band; help pages carry their action in a white card on it.
+
+### Video
+
+- The home page plays EFAA's own YouTube video `5PvZd7_nGlE` ("Life Happens. EFAA Is Here When You Need It."); /es/ plays `pe6B9sFN0kk`. Both use a facade: a self-hosted poster and a play button. Nothing loads from YouTube until a visitor presses play, and then it loads from `www.youtube-nocookie.com`.
+- The CSP allows that frame on `/` and `/es/` only (`vercel.json`, the `/(|es/)` rule). To put a video on another page, add its route there and to the public rule's exclusion list.
+- To change the video: CMS, Home page, Video (the 11-character id and the title), and replace the poster in `src/assets/video/<id>.jpg` (the import is at the top of `src/pages/index.astro`).
+- **A looping hero clip is wired and off.** EFAA has no video file it can host (its media library has no mp4). If EFAA supplies 8 to 15 seconds of silent footage, put `hero.mp4` and `hero.webm` in `public/video/` and set `heroLoop` in `src/content/settings/home.json` to `{ "enabled": true, "mp4": "/video/hero.mp4", "webm": "/video/hero.webm" }`. The photograph stays as the poster; the clip is muted, loops, plays inline, pauses off screen and never plays under reduced motion (`src/components/HeroLoop.astro`).
+
+### Design checks
+
+```sh
+node scripts/shoot.mjs https://efaa.elf.rolln.ai/ out/home          # first views at 1440, 1024, 390
+node scripts/probe.mjs https://efaa.elf.rolln.ai/                   # horizontal overflow at five widths
+node scripts/states.mjs https://efaa.elf.rolln.ai out/states        # header, card, video, reduced motion, keyboard, zoom
+node scripts/axe.mjs https://efaa.elf.rolln.ai path/to/axe.min.js out/axe.json / /donate/
+```
+
+These use the repository root's Playwright (`pnpm install` at the root).
+
+## What changed (v1)
 
 - The first screen is a named EFAA family and their own words: Telma, “Now, I can sleep at night.” (her 2019 story). Statistics sit below a story, from the 2025 Annual Report.
-- Three doors with help first: I need help, I want to give, I want to volunteer. Today's hours, the address and the phone are in a strip at the top of every page.
+- Three doors with help first: I need help, I want to give, I want to volunteer. Today's hours and the phone are in the utility row at the top of every page; the address is one tap away under Hours & location.
 - One donate page. **Monthly is pre-selected** and One time is one tap away; each amount row shows EFAA's own impact line where EFAA published one ($50 feeds a family for a week, $100 supplements a family for a month), the yearly total and the exact Colorado tax credit. The button states the gift ("Give $50 monthly") and opens EFAA's real Blackbaud form under it with that amount filled in.
 - The real Colorado Gives Day 2026 match (Colorado Gives Foundation, new recurring gifts on ColoradoGives.org, 100% up to $100) shows inline until Dec 8, then hides itself. No modal, no countdown.
 - Help pages carry the phone, the request form, hours, address and a Spanish link, and load no third-party scripts, maps or signup forms.

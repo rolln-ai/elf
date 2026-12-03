@@ -1,6 +1,6 @@
 # Redirect check
 
-Checked Dec 3, 2026, 10:24 AM (America/Denver) against https://efaa.elf.rolln.ai with `node scripts/check-redirects.mjs https://efaa.elf.rolln.ai`.
+Checked Dec 3, 2026, 11:22 AM (America/Denver) against https://efaa.elf.rolln.ai with `node scripts/check-redirects.mjs https://efaa.elf.rolln.ai`.
 
 
 ## Summary
@@ -8,12 +8,11 @@ Checked Dec 3, 2026, 10:24 AM (America/Denver) against https://efaa.elf.rolln.ai
 - Old paths inventoried in [url-map.csv](url-map.csv): **706**
 - Status breakdown: **279 kept**, **427 301**, **0 410**
 - Unmapped paths: **0**
-- Requests made: **1716** (each path as published, plus its opposite trailing-slash form where that applies, plus the old preview host requests below)
-- Passed: **1716**
+- Requests made: **1007** (each path as published, plus its opposite trailing-slash form where that applies)
+- Passed: **1007**
 - Failed: **0**
 - Redirects that land on the homepage: **0**
 - Platform 308s (trailing-slash normalisation instead of a 301): **0**
-- Old preview host https://elf-efaa.vercel.app: **709** requests (every old path, plus query-string samples), **709** answered one 301 to the same path and query on https://efaa.elf.rolln.ai
 
 A pass means one of three outcomes:
 

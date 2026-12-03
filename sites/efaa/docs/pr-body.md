@@ -1,5 +1,23 @@
 **Draft, not for merge.** Day 3 restart: Emergency Family Assistance Association (Boulder). Preview: https://efaa.elf.rolln.ai/ (noindexed). Both red teams have run and every finding is fixed (`docs/design-review.md`, `docs/security-review.md`, each with a "Fixes made" table).
 
+## v2 design pass (Dec 3, 2026)
+
+Redone after Haydn's review of v1 ("the quote is awkwardly spaced, there aren't nice animations or videos, the CTA feels separate from the header, it doesn't scream well organised non-profit I should help"). v1 is the tag [`efaa-v1`](https://github.com/rolln-ai/elf/tree/efaa-v1/sites/efaa). Notes: [`sites/efaa/docs/v2/README.md`](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/README.md). Comps and the pick (C, the ink band): [`docs/v2/comps/`](https://github.com/rolln-ai/elf/tree/t3/day-03-efaa/sites/efaa/docs/v2/comps). After captures: [`docs/v2/after/`](https://github.com/rolln-ai/elf/tree/t3/day-03-efaa/sites/efaa/docs/v2/after).
+
+What to look at:
+
+- **Hero and quote:** https://efaa.elf.rolln.ai/ at 1440, 1024 and 390. Telma's words in two hand-set lines, white on an ink band, the opening mark hung in gold; her photo breaks out of the band; the give card sits on the band's edge. Pick $100, then One time: the label reads "Give $100 once" and the amounts become $50 / $100 / $250. Press it: /donate/ opens with that choice.
+- **Header:** scroll the home page. The utility row leaves, the main row sticks and condenses, nothing below it jumps. Get help (outline) and Donate (filled) stay in it.
+- **Proof band:** https://efaa.elf.rolln.ai/#impact-title : 7,921 / 95 / 589 / 89% count up once; source and Charity Navigator links under them.
+- **Services grid:** https://efaa.elf.rolln.ai/#programs-title : four cards with EFAA's photos; hover one.
+- **Video:** https://efaa.elf.rolln.ai/#watch-title : press play. EFAA's own video plays in the page from youtube-nocookie.com. Before play, the network panel shows no YouTube request.
+- **Donate band:** https://efaa.elf.rolln.ai/#give : the ledger on ink, the Colorado Gives match (until Dec 8) and the tax credit.
+- **Inside pages:** https://efaa.elf.rolln.ai/get-help/ and https://efaa.elf.rolln.ai/get-help/food-bank/ : the same band, the action in a white card.
+- **Spanish:** https://efaa.elf.rolln.ai/es/ : help-first card (phone and Recibir Ayuda), EFAA's Spanish video.
+- **Reduced motion:** turn it on in the OS and reload. No reveals, no count-up, no entrance.
+
+Verified on the final deploy: redirects 706 paths, 0 failed, 0 chains; mobile Lighthouse 99 to 100 performance, 100 accessibility, 100 best practices on home, food bank, donate, get help and /es/, CLS 0 to 0.003; axe 0 serious or critical on 10 pages; 18 of 18 interaction checks. Kept: every redirect, form, embed and link target, the security fixes and CSP (one narrow addition: the youtube-nocookie frame on `/` and `/es/`), the Spanish mirror, noindex, story above stats, monthly pre-selected.
+
 ## Test links
 
 - Home, people first: https://efaa.elf.rolln.ai/ : Telma and her children with her words as the h1; three doors with help first; the donate ledger with Monthly pre-selected.

@@ -1,6 +1,7 @@
 /*
- * EFAA design tokens: "Front page".
- * Source of truth: sites/efaa/docs/art-direction.md. Change both together.
+ * EFAA design tokens. v1 "Front page" (docs/art-direction.md), revised for
+ * v2 "The ink band" (docs/v2/README.md): ink and mist grounds, 8px cards,
+ * one shadow, purposeful motion.
  * Fonts are self-hosted from /fonts/ (copy from docs/art-direction/concepts/fonts/).
  */
 
@@ -34,6 +35,15 @@
   descent-override: 28%;
   line-gap-override: 0%;
 }
+/* Arial sized to Libre Franklin's set width (measured: 1.0535), so the swap does not re-wrap the top rows. */
+@font-face {
+  font-family: "Libre Franklin Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
+  size-adjust: 105.35%;
+  ascent-override: 91.7%;
+  descent-override: 23.4%;
+  line-gap-override: 0%;
+}
 
 :root {
   /* Colour. Each one has a single job. Ratios are against --white unless noted. */
@@ -47,23 +57,29 @@
   --sky: #eaf1fb;        /* the chosen row and "open today" cell. Never a page or section ground */
   --rule: #c9d1de;       /* hairlines between rows. Decorative, 1.54:1 */
   --line: #6b7690;       /* borders that carry meaning but are not controls. 4.55:1 */
+  /* v2 */
+  --mist: #f4f6fa;       /* quiet section ground: utility row, proof band, footer. Ink on it 15.9:1, ink-2 7.4:1 */
+  --ink-soft: #dfe5f0;   /* body text on the ink band. 13.4:1 on ink */
+  --gold-lite: #e2b44c;  /* gold on ink: the hanging quote mark, stat rules. 8.9:1 on ink */
+  --open: #1f7a4d;       /* the "open today" dot. Decorative; the words carry it */
 
   /* Type */
   --font-display: "League Gothic", "League Gothic Fallback", "Arial Narrow", sans-serif;
-  --font-text: "Libre Franklin", Arial, "Helvetica Neue", sans-serif;
+  --font-text: "Libre Franklin", "Libre Franklin Fallback", Arial, "Helvetica Neue", sans-serif;
 
-  --fs-lead: clamp(4.5rem, 2.2rem + 9.4vw, 9.5rem);    /* 72 to 152. Home h1 only */
-  --fs-h1: clamp(3.5rem, 2.4rem + 4.6vw, 6rem);        /* 56 to 96. Every other page h1 */
-  --fs-h2: clamp(3.25rem, 2.6rem + 2.3vw, 4.75rem);    /* 52 to 76 */
-  --fs-h3: clamp(2.5rem, 2.3rem + 0.6vw, 2.875rem);    /* 40 to 46. Doors, amounts */
+  --fs-lead: clamp(3.5rem, 1.4rem + 6.2vw, 7.25rem);   /* 56 to 116. Home h1 (the quote) only */
+  --fs-h1: clamp(3rem, 2.1rem + 3.8vw, 5.25rem);       /* 48 to 84. Every other page h1 */
+  --fs-h2: clamp(2.75rem, 2.3rem + 1.9vw, 4rem);       /* 44 to 64 */
+  --fs-h3: clamp(2rem, 1.85rem + 0.6vw, 2.375rem);     /* 32 to 38. Doors, amounts, card titles */
+  --fs-stat: clamp(3.5rem, 2.6rem + 3.4vw, 5.5rem);    /* 56 to 88. Proof numbers */
   --fs-h4: 1.25rem;      /* 20. Franklin 650. Attributions, card titles */
   --fs-deck: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);  /* 17 to 20 */
   --fs-body: clamp(1.0625rem, 1.04rem + 0.1vw, 1.125rem); /* 17 to 18 */
   --fs-small: 0.9375rem; /* 15. Fine print, strip */
   --fs-caption: 0.875rem;/* 14. Photo captions. Never smaller */
 
-  --lh-lead: 0.9;
-  --lh-display: 0.95;
+  --lh-lead: 1;
+  --lh-display: 1;
   --lh-h3: 1;
   --lh-body: 1.55;
   --lh-tight: 1.4;
@@ -101,7 +117,18 @@
   /* Radius: three steps, no pill */
   --r-0: 0;     /* photos, bands, rows */
   --r-1: 2px;   /* focus ring corners, checkbox */
-  --r-2: 6px;   /* buttons, inputs, the frequency switch */
+  --r-2: 6px;   /* buttons, inputs, the frequency switch, photos */
+  --r-3: 8px;   /* cards */
+
+  /* One shadow family: the card that sits over a photo, and a hover lift */
+  --shadow-card: 0 1px 2px rgb(14 27 51 / 0.08), 0 14px 32px -10px rgb(14 27 51 / 0.3);
+  --shadow-lift: 0 1px 2px rgb(14 27 51 / 0.06), 0 10px 24px -12px rgb(14 27 51 / 0.28);
+  --shadow-head: 0 1px 0 var(--rule), 0 6px 16px -10px rgb(14 27 51 / 0.25);
+
+  /* Header heights (the bar condenses once the page scrolls) */
+  --head-h: 5.25rem;
+  --head-h-stuck: 3.75rem;
+  --util-h: 2.5rem;
 
   /* Rules */
   --rule-hair: 1px solid var(--rule);
@@ -114,10 +141,13 @@
   --focus: 3px solid var(--blue);
   --focus-offset: 3px;
 
-  /* Motion: state changes only */
-  --t-state: 120ms ease-out;
+  /* Motion */
+  --t-state: 160ms ease-out;                        /* hover, press, selection */
+  --t-move: 520ms cubic-bezier(0.2, 0.7, 0.2, 1);   /* entrance reveals */
+  --t-head: 220ms ease;                             /* header condense */
+  --rise: 14px;                                     /* reveal travel */
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { --t-state: 0ms; }
+  :root { --t-state: 0ms; --t-move: 0ms; --t-head: 0ms; --rise: 0px; }
 }

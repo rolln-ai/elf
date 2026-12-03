@@ -1,10 +1,15 @@
 ---
-// Top strip (today's hours, address, phone, English / Español) and the header.
-// The strip's "Open today" line is worked out in the browser from the CMS
-// hours (public/js/site.js), because a static page cannot know which day it
-// is: weekends and the first Wednesday of each month read "Closed today",
-// and a current closure notice replaces the hours. Without JavaScript the
-// strip shows the weekday hours.
+// The header (v2): a utility row and the main row.
+//   Utility row: today's hours, Hours & location, the phone, News, and
+//     English / Español. The "Open today" line is worked out in the browser
+//     from the CMS hours (public/js/site.js): weekends and the first
+//     Wednesday of each month read "Closed today", and a current closure
+//     notice replaces the hours. Without JavaScript it shows weekday hours.
+//     On phones the row is "Get help", the phone and the language switch.
+//   Main row: logo, navigation, Get help (outline) and Donate (filled). It
+//     sticks to the top once the utility row has scrolled away and condenses
+//     (public/js/motion.js adds .is-stuck). .head keeps its height, so the
+//     page below never moves.
 import { otherLang, type Lang } from '../lib/i18n';
 import { site, hours, tel, isCurrent } from '../lib/site';
 
@@ -22,12 +27,15 @@ const nav = es
     ]
   : [
       { href: '/get-help/food-bank/', label: 'Food bank' },
+      { href: '/donate/#ways-title', label: 'Ways to give' },
       { href: '/volunteer/', label: 'Volunteer' },
       { href: '/about/', label: 'About' },
       { href: '/blog/', label: 'Blog' },
     ];
 const help = es ? { href: '/es/recibir-ayuda/', label: 'Recibir Ayuda' } : { href: '/get-help/', label: 'Get help' };
 const give = es ? { href: '/es/donar/', label: 'Donar' } : { href: '/donate/', label: 'Donate' };
+const where = es ? { href: '/es/horario-y-ubicacion/', label: 'Horario y Dirección' } : { href: '/hours-location/', label: 'Hours & location' };
+const news = { href: '/news-reports/', label: es ? 'Noticias e informes' : 'News' };
 const a = hours.alert;
 const alert = a.enabled && isCurrent(a.until) ? (es ? a.messageEs || a.message : a.message || a.messageEs) : '';
 const strip = {
@@ -35,45 +43,59 @@ const strip = {
   food: hours.foodBank.map((d) => d.hours),
   alert: a.enabled ? { until: a.until, text: es ? a.messageEs || a.message : a.message || a.messageEs } : null,
 };
-const current = (href: string) => path === href || (href !== home && path.startsWith(href));
+const current = (href: string) => !href.includes('#') && (path === href || (href !== home && path.startsWith(href)));
 ---
 
 <header class="site-header">
-<div class="strip wrap" data-strip={JSON.stringify(strip)} data-lang={lang}>
-  <span class="strip__hours">
-    <span data-strip-lead>{alert ? <strong>{alert}</strong> : es ? <><strong>Horario</strong> lunes a viernes, {hours.office[0].hours}. Banco de Comida desde las 12:00pm.</> : <><strong>Open</strong> Monday – Friday, {hours.office[0].hours}. Food bank from 12:00pm.</>}</span>
-    {' '}{site.address.street}, {site.address.city}. <a class="nowrap" href={tel(site.phone)}>{site.phone}</a>
-  </span>
-  <span class="strip__call"><a class="nowrap" href={tel(site.phone)}><strong>{es ? 'Recibir Ayuda' : 'Get help'}</strong> {site.phone}</a></span>
-  <span class="lang">
-    {es ? <a href={alt.href} lang="en" hreflang="en">English</a> : <span aria-current="true" lang="en">English</span>}
-    <span class="sep" aria-hidden="true">/</span>
-    {es ? <span aria-current="true" lang="es">Español</span> : <a href={alt.href} lang="es" hreflang="es">Español</a>}
-  </span>
-</div>
-<div class="head wrap">
-  <a class="brand" href={home}>
-    <img src="/brand/efaa-roundel.png" width="72" height="72" alt="EFAA" />
-    <span>Emergency Family<br />Assistance Association</span>
-  </a>
-  <nav class="nav" aria-label={es ? 'Principal' : 'Main'}>
-    <ul>{nav.map((n) => <li><a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a></li>)}</ul>
-  </nav>
-  <div class="head__actions">
-    <a class="btn" href={help.href}>{help.label}</a>
-    {donate !== 'none' && <a class:list={['btn', donate === 'fill' && 'btn--fill']} href={give.href}>{give.label}</a>}
-    <details class="menu">
-      <summary>{es ? 'Menú' : 'Menu'}</summary>
-      <div class="menu__panel">
-        <ul>
-          <li><a href={help.href}>{help.label}</a></li>
-          {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
-          <li><a href={give.href}>{give.label}</a></li>
-          <li><a href={es ? '/es/horario-y-ubicacion/' : '/hours-location/'}>{es ? 'Horario y Dirección' : 'Hours & Location'}</a></li>
-        </ul>
-        <p><a href={tel(site.phone)}>{site.phone}</a> · <a href={alt.href} lang={alt.lang} hreflang={alt.lang}>{alt.label}</a></p>
-      </div>
-    </details>
+  <div class="util" data-strip={JSON.stringify(strip)} data-lang={lang}>
+    <div class="wrap">
+      <p class="util__hours">
+        <span data-strip-lead>{alert ? <strong>{alert}</strong> : es ? <><strong>Horario</strong> lunes a viernes, {hours.office[0].hours}. Banco de Comida desde las 12:00pm.</> : <><strong>Open</strong> Monday – Friday, {hours.office[0].hours}. Food bank from 12:00pm.</>}</span>
+      </p>
+      <ul class="util__links">
+        <li class="util__extra"><a href={where.href}>{where.label}</a></li>
+        <li><a class="nowrap" href={tel(site.phone)}><strong>{site.phone}</strong></a></li>
+        <li class="util__extra"><a href={news.href}>{news.label}</a></li>
+      </ul>
+      <p class="util__call">
+        <a href={help.href}>{help.label}</a>
+        <a class="nowrap" href={tel(site.phone)}>{site.phone}</a>
+      </p>
+      <span class="lang">
+        {es ? <a href={alt.href} lang="en" hreflang="en">English</a> : <span aria-current="true" lang="en">English</span>}
+        <span class="sep" aria-hidden="true">/</span>
+        {es ? <span aria-current="true" lang="es">Español</span> : <a href={alt.href} lang="es" hreflang="es">Español</a>}
+      </span>
+    </div>
   </div>
-</div>
+  <div class="head">
+    <div class="head__bar">
+      <div class="wrap">
+        <a class="brand" href={home}>
+          <img src="/brand/efaa-roundel.png" width="56" height="56" alt="EFAA" />
+          <span>Emergency Family<br />Assistance Association</span>
+        </a>
+        <nav class="nav" aria-label={es ? 'Principal' : 'Main'}>
+          <ul>{nav.map((n) => <li><a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a></li>)}</ul>
+        </nav>
+        <div class="head__actions">
+          <a class="btn" href={help.href}>{help.label}</a>
+          {donate !== 'none' && <a class:list={['btn', donate === 'fill' ? 'btn--fill' : 'btn--keep']} href={give.href}>{give.label}</a>}
+          <details class="menu">
+            <summary>{es ? 'Menú' : 'Menu'}</summary>
+            <div class="menu__panel">
+              <ul>
+                <li><a href={help.href}>{help.label}</a></li>
+                {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+                <li><a href={give.href}>{give.label}</a></li>
+                <li><a href={where.href}>{where.label}</a></li>
+                <li><a href={news.href}>{news.label}</a></li>
+              </ul>
+              <p><a href={tel(site.phone)}>{site.phone}</a> · <a href={alt.href} lang={alt.lang} hreflang={alt.lang}>{alt.label}</a></p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
 </header>

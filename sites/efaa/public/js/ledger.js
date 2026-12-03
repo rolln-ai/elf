@@ -6,8 +6,52 @@
 //  - On /donate/ it opens EFAA's Blackbaud form right under the button with
 //    the amount filled in (window.efaaBlackbaud, public/js/blackbaud.js).
 //    /donate/?frequency=once&amount=100 pre-selects a choice.
+//  - The home hero card (src/components/HeroGive.astro) is the short form of
+//    the same choice: three amounts that follow the frequency, EFAA's impact
+//    line under them, and the same stated button.
+//  - A chosen amount is announced once through a polite live region.
 (function () {
   'use strict';
+  function say(form, text) {
+    var live = form.querySelector('[data-give-live]');
+    if (live) live.textContent = text;
+  }
+  function bump(button) {
+    button.classList.remove('is-bump');
+    void button.offsetWidth;
+    button.classList.add('is-bump');
+  }
+  var money = function (n) { return '$' + n.toLocaleString('en-US'); };
+
+  var card = document.querySelector('form[data-hero-give]');
+  if (card) (function () {
+    var ladder = JSON.parse(card.getAttribute('data-ladder'));
+    var chips = [].slice.call(card.querySelectorAll('input[name="amount"]'));
+    var go = card.querySelector('[data-give]');
+    var does = card.querySelector('[data-does]');
+    var f = function () { return card.querySelector('input[name="frequency"]:checked').value; };
+    function paint(announce) {
+      var rung = ladder[f()][chips.findIndex(function (c) { return c.checked; })] || ladder[f()][0];
+      go.textContent = 'Give ' + money(rung.amount) + (f() === 'monthly' ? ' monthly' : ' once');
+      does.firstElementChild.textContent = rung.strong;
+      does.lastElementChild.textContent = rung.rest;
+      if (announce) { bump(go); say(card, go.textContent + '. ' + rung.strong + ' ' + rung.rest); }
+    }
+    [].forEach.call(card.querySelectorAll('input[name="frequency"]'), function (r) {
+      r.addEventListener('change', function () {
+        ladder[f()].forEach(function (rung, i) {
+          if (!chips[i]) return;
+          chips[i].value = rung.amount;
+          chips[i].checked = rung.rec;
+          chips[i].parentNode.querySelector('[data-chip]').textContent = money(rung.amount);
+        });
+        paint(true);
+      });
+    });
+    chips.forEach(function (c) { c.addEventListener('change', function () { paint(true); }); });
+    paint(false);
+  })();
+
   var form = document.querySelector('form[data-ledger]');
   if (!form) return;
   var mode = form.getAttribute('data-ledger');
@@ -30,7 +74,9 @@
     var a = amount();
     button.textContent = a > 0 ? 'Give $' + a.toLocaleString('en-US') + (freq() === 'monthly' ? ' monthly' : ' once') : 'Choose an amount';
     button.disabled = !(a > 0);
+    if (ready && a > 0 && button.textContent !== said) { said = button.textContent; bump(button); say(form, said); }
   }
+  var ready = false, said = '';
   function showFreq() {
     var f = freq();
     q('li[data-for]').forEach(function (li) { li.hidden = li.getAttribute('data-for') !== f; });
@@ -65,6 +111,8 @@
     if (match) { match.checked = true; } else { other.value = asked; q('input[name="rgamt"], input[name="onetimeamt"]').forEach(function (r) { r.checked = false; }); }
     label();
   }
+
+  ready = true;
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();

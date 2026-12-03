@@ -1,0 +1,23 @@
+---
+// A muted, looping clip over the hero photograph. OFF by default: EFAA has no
+// self-hostable footage yet (HANDOFF.md, "Video"). To turn it on, put the
+// files in public/video/ and set "heroLoop" in src/content/settings/home.json:
+//   { "enabled": true, "mp4": "/video/hero.mp4", "webm": "/video/hero.webm" }
+// Keep the clip short (8 to 15 seconds), silent, under about 2 MB, and of the
+// same people and framing as the photo, which stays as the poster and as the
+// fallback. The clip is fetched only after the page has loaded, never plays
+// under prefers-reduced-motion or on a data-saver connection, and pauses when
+// it is off screen (public/js/motion.js).
+interface Props { mp4?: string; webm?: string }
+const { mp4, webm } = Astro.props;
+const safe = (s?: string) => (s && /^\/video\/[\w.-]+\.(mp4|webm)$/.test(s) ? s : undefined);
+const m = safe(mp4);
+const w = safe(webm);
+---
+
+{(m || w) && (
+  <video class="hero__loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-loop>
+    {w && <source data-src={w} type="video/webm" />}
+    {m && <source data-src={m} type="video/mp4" />}
+  </video>
+)}

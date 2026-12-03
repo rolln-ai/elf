@@ -21,6 +21,8 @@ interface Props {
 }
 const { headingLevel = 2, mode = 'handoff' } = Astro.props;
 const H = `h${headingLevel}` as 'h1' | 'h2';
+// On the home page the band is below the fold and reveals on scroll; on /donate/ it is the first view.
+const reveal = mode === 'handoff' ? '' : undefined;
 const match = donate.match.enabled && isCurrent(donate.match.until) ? donate.match : null;
 const story = (await getEntry('stories', donate.monthly.story))!.data;
 const rate = donate.hctc.rate / 100;
@@ -39,8 +41,9 @@ const forms = { monthly: { id: donate.monthly.form.id, svc: donate.monthly.form.
 
 ---
 
-<section class="give section wrap" id="give" aria-labelledby="give-title">
-  <div class="give__words">
+<section class="give" id="give" aria-labelledby="give-title">
+ <div class="wrap give__in">
+  <div class="give__words" data-reveal={reveal}>
     {headingLevel === 1 && <div class="mark" aria-hidden="true"></div>}
     <H id="give-title" class="give__title">{donate.headline}</H>
     <p>{donate.intro}</p>
@@ -54,7 +57,7 @@ const forms = { monthly: { id: donate.monthly.form.id, svc: donate.monthly.form.
     </figure>
   </div>
 
-  <form class="ledger" data-forms={JSON.stringify(forms)} action={mode === 'form' ? 'https://host.nxt.blackbaud.com/donor-form' : '/donate/'} method="get" data-ledger={mode}>
+  <form class="ledger" data-reveal={reveal} style={reveal === '' ? '--i:1' : undefined} data-forms={JSON.stringify(forms)} action={mode === 'form' ? 'https://host.nxt.blackbaud.com/donor-form' : '/donate/'} method="get" data-ledger={mode}>
     {mode === 'form' && (
       <>
         <input type="hidden" name="svcid" value={forms.monthly.svc} />
@@ -109,5 +112,7 @@ const forms = { monthly: { id: donate.monthly.form.id, svc: donate.monthly.form.
       </div>
     )}
     <p class="fine source" set:html={mdInline(donate.ladderSource)} />
+    <span class="sr" aria-live="polite" data-give-live></span>
   </form>
+ </div>
 </section>

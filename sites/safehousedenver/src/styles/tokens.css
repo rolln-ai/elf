@@ -1,0 +1,199 @@
+/*
+ * SafeHouse Denver design tokens. Elf Day 3 art direction, Dec 3, 2026.
+ * Source of truth: sites/safehousedenver/docs/art-direction.md
+ * Fonts are self-hosted from /fonts/ (see public/fonts/, both SIL OFL 1.1).
+ * No third-party requests. No gradients, shadows, blur or glow tokens exist on purpose.
+ */
+
+/* ---------- Fonts ---------- */
+@font-face {
+  font-family: "Literata";
+  src: url("/fonts/literata-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Literata";
+  src: url("/fonts/literata-latin-wght-italic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap; /* quotes only, below the first screen: do not preload */
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("/fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* ---------- Colour: day (default) ---------- */
+  --paper: #FAF6F1;        /* page ground, about 70% of any view */
+  --card: #FFFDFA;         /* raised surfaces: forms, the donate panel, inputs */
+  --linen: #F1EAE3;        /* sunk bands: safety strip, footer, table stripes */
+  --ink: #281A2C;          /* text. An aubergine black, their purple taken almost to black */
+  --ink-2: #55465A;        /* secondary text, captions, hints */
+  --plum: #5E2B66;         /* THE action colour: one filled button per view, links, selected state */
+  --plum-deep: #47204E;    /* hover and pressed for plum */
+  --orchid: #8A4A95;       /* their brand purple, as measured. Logo and large marks only, never body text */
+  --thistle: #EDE2EE;      /* tint of their purple: selected amount, current nav item, focus-within fields */
+  --brick: #8E2A2A;        /* form errors only */
+  --line: #D9CFD3;         /* hairlines, dividers (decorative, 1px) */
+  --line-strong: #8A7A8C;  /* input and outline-button borders (3.7:1 on paper) */
+
+  --on-plum: #FAF6F1;      /* text on a plum fill */
+  --exit-bg: #281A2C;      /* quick exit: ink fill, so it never competes with the plum CTA */
+  --exit-fg: #FAF6F1;
+  --exit-ring: #FAF6F1;    /* 2px outer ring so the button holds on any surface */
+  --overlay-blank: #FFFFFF;/* the instant quick-exit blank. Plain white, like an empty tab */
+  --focus: #281A2C;        /* focus outline */
+  --focus-gap: #FAF6F1;    /* the gap between element and outline */
+
+  /* ---------- Type ---------- */
+  --font-voice: "Literata", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-ui: "Hanken Grotesk", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+  /* size / line-height / tracking. Fluid from 390 to 1440. */
+  --text-statement: clamp(2.125rem, 1.59rem + 2.29vw, 3.625rem); /* 34 -> 58 */
+  --lh-statement: 1.1;
+  --track-statement: -0.015em;
+
+  --text-title: clamp(1.75rem, 1.44rem + 1.33vw, 2.625rem);      /* 28 -> 42 */
+  --lh-title: 1.14;
+  --track-title: -0.012em;
+
+  --text-heading: clamp(1.3125rem, 1.22rem + 0.38vw, 1.5625rem); /* 21 -> 25 */
+  --lh-heading: 1.25;
+  --track-heading: -0.005em;
+
+  --text-voice: clamp(1.1875rem, 1.12rem + 0.29vw, 1.375rem);    /* 19 -> 22, ledes and quotes */
+  --lh-voice: 1.45;
+
+  --text-body: clamp(1.0625rem, 1.04rem + 0.1vw, 1.125rem);      /* 17 -> 18 */
+  --lh-body: 1.6;
+
+  --text-label: 1rem;        /* 16: nav, buttons, form labels */
+  --lh-label: 1.3;
+  --text-small: 0.9375rem;   /* 15: captions, hints, legal. Nothing on the site is smaller */
+  --lh-small: 1.5;
+
+  --text-phone: clamp(1.75rem, 1.39rem + 1.52vw, 2.75rem);       /* 28 -> 44, the crisis number */
+  --text-amount: clamp(1.5rem, 1.41rem + 0.38vw, 1.75rem);       /* 24 -> 28, dollar amounts */
+
+  --weight-voice: 500;       /* Literata headings */
+  --weight-voice-body: 400;  /* Literata ledes and quotes */
+  --weight-body: 400;
+  --weight-label: 600;
+  --weight-figure: 600;
+
+  --measure: 66ch;           /* body copy */
+  --measure-voice: 34ch;     /* ledes */
+  --measure-statement: 17ch; /* the home statement */
+
+  /* ---------- Space: 4px ladder ---------- */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.25rem;  /* 20, phone gutter */
+  --space-6: 1.5rem;   /* 24 */
+  --space-8: 2rem;     /* 32 */
+  --space-10: 2.5rem;  /* 40 */
+  --space-12: 3rem;    /* 48 */
+  --space-16: 4rem;    /* 64 */
+  --space-20: 5rem;    /* 80 */
+  --space-24: 6rem;    /* 96 */
+  --space-32: 8rem;    /* 128 */
+
+  --gutter: clamp(1.25rem, 0.51rem + 3.05vw, 3.25rem);       /* 20 -> 52 */
+  --section: clamp(3rem, 1.89rem + 4.57vw, 6rem);            /* 48 -> 96 between sections */
+  --header-gap: clamp(2.5rem, 1.57rem + 3.81vw, 5rem);       /* 40 -> 80 header to first heading */
+  --page-max: 72rem;                                         /* 1152 */
+  --text-col: 42rem;                                         /* 672, reading column */
+
+  /* ---------- Radius ladder (matches the space ladder) ---------- */
+  --radius-1: 4px;    /* tags, focus corners, checkbox */
+  --radius-2: 8px;    /* inputs, small buttons, the quick exit */
+  --radius-3: 12px;   /* buttons, amount tiles, the call bar button */
+  --radius-4: 16px;   /* panels: the donate panel, photo frames */
+  --radius-pill: 999px; /* the monthly toggle and language switch only */
+
+  /* ---------- Controls ---------- */
+  --tap: 3rem;          /* 48px minimum target */
+  --tap-large: 3.5rem;  /* 56px: Call and Donate now */
+  --border: 1px;
+  --border-control: 1.5px;
+  --focus-width: 3px;
+  --focus-offset: 3px;
+  --callbar-height: 4.5rem;  /* 72px + safe-area inset, phones only */
+  --header-height: 3.75rem;  /* 60px */
+
+  /* ---------- Motion: functional only ---------- */
+  --dur-press: 80ms;      /* button press */
+  --dur-state: 120ms;     /* hover, selected, toggle */
+  --dur-disclose: 160ms;  /* details open */
+  --dur-exit: 0ms;        /* quick-exit overlay is instant, always */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---------- Layers ---------- */
+  --z-header: 100;
+  --z-callbar: 200;
+  --z-drawer: 300;
+  --z-exit: 2147483646;         /* quick exit sits above every other layer */
+  --z-exit-overlay: 2147483647; /* the blank sits above the button */
+}
+
+/* ---------- Colour: night ----------
+ * A lit white screen in a dark room gives a reader away. When the phone is in
+ * dark mode the site goes dark without being asked. No toggle, no stored preference.
+ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1B141E;
+    --card: #251B29;
+    --linen: #15101A;
+    --ink: #EFE7EC;
+    --ink-2: #BDB0C0;
+    --plum: #D9B3DE;        /* the fill flips light at night; text on it is the night ground */
+    --plum-deep: #E7CDEA;
+    --orchid: #B98AC2;
+    --thistle: #3A2A40;
+    --brick: #F0A8A0;
+    --line: #3E3143;
+    --line-strong: #8F7F93;
+    --on-plum: #1B141E;
+    --exit-bg: #EFE7EC;
+    --exit-fg: #1B141E;
+    --exit-ring: #1B141E;
+    --overlay-blank: #000000;
+    --focus: #EFE7EC;
+    --focus-gap: #1B141E;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-press: 0ms;
+    --dur-state: 0ms;
+    --dur-disclose: 0ms;
+  }
+}
+
+/* ---------- Base helpers the builder can rely on ---------- */
+.figures,
+[data-figures] {
+  font-family: var(--font-ui);
+  font-weight: var(--weight-figure);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+  box-shadow: 0 0 0 var(--focus-offset) var(--focus-gap); /* the gap colour, not a glow */
+}

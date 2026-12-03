@@ -1,6 +1,6 @@
 # Redirect check
 
-Checked Dec 3, 2026, 2:43 AM (America/Denver) against https://elf-safehousedenver.vercel.app with `node scripts/check-redirects.mjs https://elf-safehousedenver.vercel.app`.
+Checked Dec 3, 2026, 2:54 AM (America/Denver) against https://elf-safehousedenver.vercel.app with `node scripts/check-redirects.mjs https://elf-safehousedenver.vercel.app`.
 
 
 ## Summary

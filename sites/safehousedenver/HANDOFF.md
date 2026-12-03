@@ -24,10 +24,11 @@ These are the reasons for most of the build's choices. Keep them when you change
 
 ## Quick exit: how it works
 
-- **Button:** "Quick exit ×", fixed top right on every page at every width, above every other layer (`--z-exit` in tokens.css). Ink fill, not the purple used for actions.
+- **Button:** "Leave this site ×" (the art direction's label; its accessible name adds "quick exit" and the shortcuts), fixed top right on every page at every width, above every other layer (`--z-exit` in tokens.css). Ink fill, not the purple used for actions.
 - **Action:** an instant blank overlay, the page title changes to "Weather", `sessionStorage` is cleared, then `window.location.replace()` opens the National Weather Service Denver/Boulder page (`https://www.weather.gov/bou/`). Replacing means Back doesn't return to the page that was exited; earlier pages of this site can still be in history (the browse-safely page says so).
 - **Keyboard:** Escape twice, or Shift three times, each within one second. Shift is ignored while typing in a form field. Listeners run in the capture phase, so the menu can't swallow them.
 - **Assistive tech:** a "Quick exit: leave this site now (press Escape twice)" link is the first tab stop; the button's accessible name includes the shortcuts.
+- **Night:** with the phone in dark mode the button is light on dark (14.9:1) and the blank overlay is black, not white.
 - **Without JavaScript:** the button and skip link are ordinary links (`rel="nofollow noreferrer"`) to the same page.
 - **Code:** `src/scripts/quick-exit.inline.js` (inline in `<head>` so it works before anything else loads), `src/components/FixedTools.astro`, `.quick-exit` and `.exit-overlay` in `src/styles/global.css`. If you edit the script, run `pnpm redirects` to update its CSP hash in `vercel.json`, or the browser will block it.
 - **Destination and wording** live in `src/content/settings/safety.json` (CMS: "Quick exit and safety alert"). SafeHouse should confirm the destination.
@@ -35,7 +36,7 @@ These are the reasons for most of the build's choices. Keep them when you change
 
 ## Things for SafeHouse Denver to confirm
 
-1. **Quick exit destination** (NWS Denver/Boulder) and label ("Quick exit"). The old site's button went to google.com, which can show personalised history.
+1. **Quick exit destination** (NWS Denver/Boulder) and label ("Leave this site"). The old site's button went to google.com, which can show personalised history.
 2. **Safety alert wording.** It quotes the National Domestic Violence Hotline: "Internet usage can be monitored and is impossible to erase completely." The browse-safely page quotes NNEDV Safety Net. Both are credited.
 3. **Spanish (`/es/`).** SafeHouse publishes no Spanish web copy. The page quotes the Hotline's own Spanish site, credited, and every other Spanish sentence is a **machine-assisted draft**, marked "Borrador" on the page and in the preview note. A native Spanish speaker on staff must review it before launch. Also confirm: do advocates take calls in Spanish directly, or with an interpreter? The "Salida rápida" label and the headline "Le escucharemos, le creeremos y le apoyaremos." are drafts too.
 4. **HCTC minimum.** The donate page says gifts of **$100** or more qualify; the HCTC news post says **$500** or more. The state leaves the minimum to each nonprofit. Which is current? (Change it in "Donate page" in the CMS; the post is in News.) The credit itself is confirmed at 25% for urban nonprofits and is extended through tax year 2030 (HB26-1015).
@@ -53,7 +54,38 @@ These are the reasons for most of the build's choices. Keep them when you change
 - Crisis-line links in the safety lists pointed at `safehouse-denver.org/services/crisis-line.html` (a 404). They now go to `/services/#crisis-line`.
 - The leaving checklist repeated the heading "Safety In Your Own Home" over the documents list; it's "Legal papers" here.
 - Sentence case for headings (the live site uses all caps).
-- New strings written for this build, all flagged above or functional UI text: the Quick exit label and shortcut hints, the safety-strip link "How to browse more safely", "What happens when you call", door actions ("Get help", "Help someone", "Ways to give"), the donate-panel processor note, "No positions are posted…", the contact-form email-safety line, "Find a page", and the browse-safely page's "Quick exit on this site" and "What this website keeps" paragraphs.
+- Every string written for this build is listed in "Strings for SafeHouse to approve" below.
+
+
+## Strings for SafeHouse to approve
+
+Everything else on the site is SafeHouse Denver's own published wording or a credited quote. These strings were written for the rebuild (functional labels and a few connecting lines). Where SafeHouse already had words for the job, theirs are used instead.
+
+| Where | String | Notes |
+| --- | --- | --- |
+| Exit button | "Leave this site ×"; Spanish "Salir del sitio" | Art-direction label. The old site used "ESCAPE SITE" |
+| Exit skip link (first tab stop) | "Quick exit: leave this site now (press Escape twice)"; Spanish "Salir del sitio ahora (Escape dos veces)" | |
+| Exit button, screen-reader text | "now (quick exit). You can also press Escape twice, or Shift three times." | |
+| Safety strip | "Safety alert:" + the Hotline's sentence (credited) + "How to browse more safely." + "In danger now? Call 911." | The sentence itself is the Hotline's. "In danger now? Call 911." condenses SafeHouse's own 911 line |
+| Fixed call chip / call bar | "24-Hour Crisis Line (303) 318-9989", "Call 24/7" | Label is theirs; "Call 24/7" is new |
+| Home, beside the number | "What happens when you call" (link), "100% free of charge to survivors." | The second is their phrase from /donate |
+| Home, door actions | "Get help", "Help someone", "Ways to give"; door titles "I’m experiencing abuse", "Someone I know is experiencing abuse", "Support SafeHouse" | Titles are their page names and footer heading |
+| Home, door sentences | "You are not alone! We are here for you." / "Do you know someone who is in an abusive relationship?" / "Your gift of $100 covers 1 night of emergency shelter for a survivor fleeing violence." | All three are their sentences; the third joins "Your gift of $100…" with their ladder text |
+| Home section headings | "What we do", "In 2023", "From the News/Blog", "All news" | |
+| Home service one-liners | Counseling: "Advocacy-based counseling, support groups, safety planning, and resource referrals for survivors who are not in need of shelter." Shelter: "Safe and secure emergency housing for survivors of domestic violence and intimate partner violence and their children." Extended Stay: "A stepping stone to safe, long-term or permanent housing for survivors of domestic violence and their children." | Trimmed from their own service descriptions |
+| Help pages | "Other ways to reach help", "On this page", "Get help" (breadcrumb) | National numbers are the Hotline's |
+| Leaving checklist | Heading "Legal papers" | Their page repeats "Safety In Your Own Home" here |
+| Donate panel | "Make a gift", "How often", "One time", "Monthly", "Choose an amount", "More amounts", "Other amount", "Donate $100" (amount follows the choice), "Become a Sustainer of Hope. $100 every month until you cancel.", "$25 back on $100, if your gift qualifies.", "How it works" | "Sustainer of Hope" and the HCTC lead are theirs |
+| Donate panel note | "Gifts are made on SafeHouse Denver's own secure DonorPerfect form. You choose your amount there. It takes cards; Apple Pay and Google Pay aren’t available on it yet." and "You’ll confirm your amount on SafeHouse Denver’s secure DonorPerfect form. No account needed. Services are 100% free of charge to survivors." | Update if wallets are turned on |
+| Donate page | "Go straight to the donation form", "Monthly giving form", "An example: Jane Donor’s five gifts", "Questions about giving? Call the General Information Line…" | |
+| Contact | "Send a message", "Email can be read by anyone with access to your account. If that isn’t safe, call instead." | Safety Net guidance |
+| Careers | "No positions are posted on this page right now. For questions, call the General Information Line…" | Replaces template placeholders |
+| In-kind, events | "Wish lists", "Questions? Call the General Information Line…", "No upcoming events are listed right now.", "Sign up for King Soopers Community Rewards", "Want to get involved? Please call the General Information Line… or use the contact form." | Replace staff emails |
+| Resources | "For more information or to inquire about scheduling, email communityed@… or call the General Information Line…" | Replaces a staff name, email and direct line |
+| Browse more safely | Headings "Leaving this site quickly", "What the button can’t do", "Ways to leave less of a trail", "What this website keeps", "Other ways to reach help"; the paragraph on how the button works; "This website sets no cookies and uses no analytics, ads, tracking pixels, chat widgets or embedded videos or maps…" | Tips and limits are NNEDV's words, credited |
+| Footer | "This site sets no cookies and loads nothing from other websites."; on /es/ "Línea de crisis 24 horas", "Llamar 24/7", "Si está en peligro inmediato, llame al 911." (Spanish drafts) | |
+| Search, 404 | "Find a page", "Every page on this site.", "This page isn’t here" | |
+| `/es/` | Every Spanish sentence not in quotation marks, including the headline "Le escucharemos, le creeremos y le apoyaremos." | **Machine-assisted drafts**, marked "Borrador" on the page. Needs a native speaker on SafeHouse staff |
 
 ## Run it locally
 

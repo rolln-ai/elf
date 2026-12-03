@@ -1217,3 +1217,14 @@ th:first-child {
     padding: 0 var(--space-2);
   }
 }
+/* At night the preview note stays dark too: a light strip would light up a dark room. */
+@media (prefers-color-scheme: dark) {
+  .demo-note {
+    background: #0f0b12;
+    color: var(--ink);
+    border-bottom: var(--border) solid var(--line);
+  }
+  .demo-note a {
+    color: var(--ink);
+  }
+}

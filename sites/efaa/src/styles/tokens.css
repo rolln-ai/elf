@@ -2,13 +2,15 @@
  * EFAA design tokens. v1 "Front page" (docs/art-direction.md), revised for
  * v2 "The ink band" (docs/v2/README.md): ink and mist grounds, 8px cards,
  * one shadow, purposeful motion.
- * Fonts are self-hosted from /fonts/ (copy from docs/art-direction/concepts/fonts/).
+ * Fonts are self-hosted from /fonts/. The display face changed from League Gothic to
+ * Source Serif 4 on Dec 3, 2026 (docs/v2/font-comps/README.md).
  */
 
+/* Display: Source Serif 4, weight 600 only, optical size 20 to 60 (the browser picks the cut from the font size). 32 KB. */
 @font-face {
-  font-family: "League Gothic";
-  src: url("/fonts/league-gothic.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Source Serif 4";
+  src: url("/fonts/source-serif-4-display.woff2") format("woff2");
+  font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
@@ -26,13 +28,16 @@
   font-style: italic;
   font-display: swap;
 }
-/* Metric-matched fallbacks so the swap does not shift layout. Measure and tune in the build. */
+/* Metric-matched fallbacks so the swap does not shift layout.
+   Georgia at 92% sets "Now, I can sleep" within 1% of Source Serif's display cut (measured in Chrome);
+   the weight is declared so the browser does not synthesise a bold. */
 @font-face {
-  font-family: "League Gothic Fallback";
-  src: local("Arial Narrow"), local("Helvetica Neue Condensed Bold"), local("Arial");
-  size-adjust: 78%;
-  ascent-override: 118%;
-  descent-override: 28%;
+  font-family: "Source Serif Fallback";
+  src: local("Georgia"), local("Noto Serif"), local("Times New Roman");
+  font-weight: 600;
+  size-adjust: 92%;
+  ascent-override: 112.6%;
+  descent-override: 36.4%;
   line-gap-override: 0%;
 }
 /* Arial sized to Libre Franklin's set width (measured: 1.0535), so the swap does not re-wrap the top rows. */
@@ -64,30 +69,34 @@
   --open: #1f7a4d;       /* the "open today" dot. Decorative; the words carry it */
 
   /* Type */
-  --font-display: "League Gothic", "League Gothic Fallback", "Arial Narrow", sans-serif;
+  --font-display: "Source Serif 4", "Source Serif Fallback", Georgia, "Times New Roman", serif;
   --font-text: "Libre Franklin", "Libre Franklin Fallback", Arial, "Helvetica Neue", sans-serif;
 
-  --fs-lead: clamp(3.5rem, 1.4rem + 6.2vw, 7.25rem);   /* 56 to 116. Home h1 (the quote) only */
-  --fs-h1: clamp(3rem, 2.1rem + 3.8vw, 5.25rem);       /* 48 to 84. Every other page h1 */
-  --fs-h2: clamp(2.75rem, 2.3rem + 1.9vw, 4rem);       /* 44 to 64 */
-  --fs-h3: clamp(2rem, 1.85rem + 0.6vw, 2.375rem);     /* 32 to 38. Doors, amounts, card titles */
-  --fs-stat: clamp(3.5rem, 2.6rem + 3.4vw, 5.5rem);    /* 56 to 88. Proof numbers */
-  --fs-h4: 1.25rem;      /* 20. Franklin 650. Attributions, card titles */
+  --fs-lead: clamp(2.625rem, 1.75rem + 3.7vw, 5.5rem); /* 42 to 88. Home h1 (the quote) only; global.css sizes it to its column where container units work */
+  --fs-h1: clamp(2.25rem, 1.69rem + 2.29vw, 3.75rem);  /* 36 to 60. Every other page h1 */
+  --fs-h2: clamp(1.875rem, 1.55rem + 1.33vw, 2.75rem); /* 30 to 44 */
+  --fs-h3: clamp(1.375rem, 1.28rem + 0.38vw, 1.625rem); /* 22 to 26. Doors, amounts, card titles */
+  --fs-stat: clamp(2.5rem, 1.94rem + 2.29vw, 4rem);    /* 40 to 64. Proof numbers */
+  --fs-chip: 1.25rem;    /* gift amounts on the hero card */
+  --fs-menu: 1.5rem;     /* links in the phone menu */
+  --fs-voice: 1.375rem;  /* the three short quotes on the home page */
+  --fs-h4: 1.25rem;     /* 20. Franklin 650. Attributions, card titles */
   --fs-deck: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);  /* 17 to 20 */
   --fs-body: clamp(1.0625rem, 1.04rem + 0.1vw, 1.125rem); /* 17 to 18 */
   --fs-small: 0.9375rem; /* 15. Fine print, strip */
   --fs-caption: 0.875rem;/* 14. Photo captions. Never smaller */
 
-  --lh-lead: 1;
-  --lh-display: 1;
-  --lh-h3: 1;
+  --lh-lead: 1.04;
+  --lh-display: 1.1;
+  --lh-h3: 1.2;
   --lh-body: 1.55;
   --lh-tight: 1.4;
 
-  --track-lead: -0.005em;
+  --track-lead: -0.015em;
   --track-display: 0;
   --track-text: 0;
 
+  --w-display: 600;      /* the only weight in the display file */
   --w-regular: 400;
   --w-medium: 500;
   --w-strong: 650;

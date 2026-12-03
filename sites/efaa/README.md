@@ -3,7 +3,7 @@
 A volunteer-built rebuild of [www.efaa.org](https://www.efaa.org/), the Boulder food bank and family housing, financial assistance and economic empowerment nonprofit. Preview: https://efaa.elf.rolln.ai/ (noindexed). Part of [Elf Day](https://elf.rolln.ai/), a series of Colorado Front Range nonprofit sites.
 
 - Astro (static) with Decap CMS and GitHub OAuth served by the site
-- League Gothic and Libre Franklin, self-hosted
+- Source Serif 4 (display) and Libre Franklin, self-hosted
 - EFAA's own copy, photos, stories, Spanish pages and Blackbaud forms
 - Every old URL kept or one-hop redirected
 

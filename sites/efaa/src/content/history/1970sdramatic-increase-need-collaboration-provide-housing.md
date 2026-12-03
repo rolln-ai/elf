@@ -1,5 +1,5 @@
 ---
-title: "<year>1970s:</year> DRAMATIC INCREASE IN NEED AND COLLABORATION TO PROVIDE HOUSING"
+title: "1970s: DRAMATIC INCREASE IN NEED AND COLLABORATION TO PROVIDE HOUSING"
 year: 1970
 image: "/media/2020/05/efaatimeline-1970s-announcement-echohouse.webp"
 wpId: 3000

@@ -1,5 +1,5 @@
 ---
-title: "<year>1915:</year> LOCAL MINING BOOM"
+title: "1915: LOCAL MINING BOOM"
 year: 1915
 image: "/media/2020/05/efaatimeline-1915-announcement-miners.webp"
 wpId: 2977

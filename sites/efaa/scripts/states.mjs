@@ -33,7 +33,7 @@ const open = async (path, opts = {}) => {
   const start = await page.evaluate(() => ({ nums: [...document.querySelectorAll('[data-count]')].map((e) => e.textContent).join(' '), hero: getComputedStyle(document.querySelector('.hero__quote')).animationName + '/' + getComputedStyle(document.querySelector('.hero__quote')).opacity, reveals: document.querySelectorAll('[data-reveal]').length }));
   check('count-up starts from zero out of view (no flash of the final number)', start.nums === '0 0 0 0%', start.nums);
   check('hero renders at once, no entrance animation', start.hero === 'none/1', start.hero);
-  check('reveals limited to proof numbers, service cards, video and story', start.reveals === 11, String(start.reveals));
+  check('reveals limited to proof numbers, service cards, video and story', start.reveals === 10, String(start.reveals));
   const bar0 = await page.evaluate(() => document.querySelector('.head__bar').getBoundingClientRect().height);
   await page.evaluate(() => window.scrollTo(0, 1100));
   await page.waitForTimeout(500);
@@ -166,6 +166,126 @@ const open = async (path, opts = {}) => {
   const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   check('200% zoom: no horizontal scroll', over <= 0, `${over}px`);
   await shot(page, 'zoom200-first');
+  await ctx.close();
+}
+
+// 10. Pathway cards (the three doors): a button each, the whole card opens it, the phone is its own link
+{
+  const { ctx, page } = await open('/');
+  const doors = await page.evaluate(() => [...document.querySelectorAll('.door')].map((d) => {
+    const b = d.querySelector('.door__btn');
+    return { label: b.textContent.trim(), href: b.getAttribute('href'), fill: b.classList.contains('btn--fill'), h: Math.round(b.getBoundingClientRect().height) };
+  }));
+  check('each pathway card has its button', JSON.stringify(doors.map((d) => [d.label, d.href])) === JSON.stringify([['Get help', '/get-help/'], ['Give now', '/donate/'], ['See volunteer roles', '/volunteer/']]), JSON.stringify(doors.map((d) => [d.label, d.href])));
+  check('Give now is the one filled pathway button; all are 44px or taller', doors.map((d) => d.fill).join() === 'false,true,false' && doors.every((d) => d.h >= 44), JSON.stringify(doors.map((d) => [d.fill, d.h])));
+  for (const d of doors) {
+    await page.goto(base + '/', { waitUntil: 'load' });
+    await page.locator(`.door__btn[href="${d.href}"]`).click();
+    await page.waitForLoadState('load');
+    check(`"${d.label}" opens ${d.href}`, new URL(page.url()).pathname === d.href, new URL(page.url()).pathname);
+  }
+  await page.goto(base + '/', { waitUntil: 'networkidle' });
+  // Click the card's sentence, well away from the button: the stretched link takes it.
+  const text = page.locator('.door').nth(2).locator('.door__text');
+  await text.scrollIntoViewIfNeeded();
+  const tb = await text.boundingBox();
+  await page.mouse.click(tb.x + tb.width - 6, tb.y + 6);
+  await page.waitForURL('**/volunteer/', { timeout: 8000 }).catch(() => {});
+  check('clicking anywhere on a pathway card opens it', new URL(page.url()).pathname === '/volunteer/', new URL(page.url()).pathname);
+  await page.goto(base + '/', { waitUntil: 'networkidle' });
+  const tel = await page.evaluate(() => {
+    const a = document.querySelector('.door__text a');
+    a.scrollIntoView({ block: 'center' });
+    const r = a.getBoundingClientRect();
+    return { href: a.getAttribute('href'), top: document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === a, h: Math.round(r.height) };
+  });
+  check('the phone number in the help card is a tel: link, not covered by the card link', tel.href === 'tel:+13034423042' && tel.top && tel.h >= 24, JSON.stringify(tel));
+  const card = page.locator('.door').first();
+  const rest = await card.evaluate((d) => ({ bg: getComputedStyle(d).backgroundColor, arrow: getComputedStyle(d.querySelector('.arrow')).transform }));
+  await card.hover();
+  await page.waitForTimeout(300);
+  const hov = await card.evaluate((d) => ({ bg: getComputedStyle(d).backgroundColor, arrow: getComputedStyle(d.querySelector('.arrow')).transform }));
+  check('pathway card hover: the card tints and the arrow moves', rest.bg !== hov.bg && rest.arrow !== hov.arrow, `${rest.bg} -> ${hov.bg}`);
+  await shot(page, 'pathways-hover-1440');
+  await page.locator('.door__btn').first().focus();
+  const ring = await card.evaluate((d) => { const cs = getComputedStyle(d); return cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2; });
+  check('pathway card keyboard focus: ring around the whole card', ring);
+  await ctx.close();
+
+  const still = await open('/', { reducedMotion: 'reduce' });
+  const a0 = await still.page.locator('.door .arrow').first().evaluate((a) => getComputedStyle(a).transform);
+  await still.page.locator('.door').first().hover();
+  await still.page.waitForTimeout(200);
+  const a1 = await still.page.locator('.door .arrow').first().evaluate((a) => getComputedStyle(a).transform);
+  check('reduced motion: the arrow does not move on hover', a0 === a1);
+  await still.ctx.close();
+
+  const phone = await open('/', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const pb = await phone.page.evaluate(() => [...document.querySelectorAll('.door')].map((d) => { const b = d.querySelector('.door__btn').getBoundingClientRect(); const c = d.getBoundingClientRect(); return [Math.round(b.width), Math.round(c.width), Math.round(b.height)]; }));
+  check('390: pathway buttons are full width and 44px or taller', pb.every(([b, c, h]) => c - b <= 44 && h >= 44), JSON.stringify(pb));
+  await phone.ctx.close();
+
+  const es = await open('/es/');
+  const esd = await es.page.evaluate(() => [...document.querySelectorAll('.door__btn')].map((b) => [b.textContent.trim(), b.getAttribute('href')]));
+  check('/es/ pathway cards have buttons', JSON.stringify(esd) === JSON.stringify([['Pedir ayuda', '/es/recibir-ayuda/'], ['Donar ahora', '/es/donar/'], ['Ver oportunidades', '/es/ser-voluntario/']]), JSON.stringify(esd));
+  await es.ctx.close();
+}
+
+// 11. Impact band: counts once, the gold rules draw in, nothing shifts
+{
+  const { ctx, page } = await open('/');
+  const proof = page.locator('.proof');
+  const h0 = await proof.evaluate((p) => Math.round(p.getBoundingClientRect().height));
+  await page.evaluate(() => window.scrollTo(0, document.querySelector('.proof').getBoundingClientRect().top + scrollY - 200));
+  await page.waitForTimeout(120);
+  const mid = await page.evaluate(() => [...document.querySelectorAll('[data-count]')].map((e) => e.textContent).join(' '));
+  await page.waitForTimeout(2600);
+  const end = await page.evaluate(() => ({
+    nums: [...document.querySelectorAll('[data-count]')].map((e) => e.textContent).join(' '),
+    rules: [...document.querySelectorAll('.stat')].map((s) => getComputedStyle(s, '::before').transform).every((t) => t === 'none' || t === 'matrix(1, 0, 0, 1, 0, 0)'),
+    tab: getComputedStyle(document.querySelector('.stat__num')).fontVariantNumeric,
+    h: Math.round(document.querySelector('.proof').getBoundingClientRect().height),
+  }));
+  check('impact numbers count from below their final values to the published figures', mid !== '7,921 95 589 89%' && end.nums === '7,921 95 589 89%', `${mid} -> ${end.nums}`);
+  check('impact: gold rules fully drawn, tabular figures, section height unchanged by the count', end.rules && /tabular-nums/.test(end.tab) && end.h === h0, `${end.tab}, ${h0}px -> ${end.h}px`);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(300);
+  await page.evaluate(() => window.scrollTo(0, document.querySelector('.proof').getBoundingClientRect().top + scrollY - 200));
+  await page.waitForTimeout(80);
+  const again = await page.evaluate(() => [...document.querySelectorAll('[data-count]')].map((e) => e.textContent).join(' '));
+  check('impact counts once: scrolling back shows the final figures at once', again === '7,921 95 589 89%', again);
+  const trust = await page.evaluate(() => [...document.querySelectorAll('.trust > li')].map((li) => [li.querySelector('b').textContent.trim(), (li.querySelector('a') || {}).href || '']));
+  check('trust badges: Charity Navigator, Since 1918, 501(c)(3)', trust.length === 3 && /charitynavigator\.org/.test(trust[0][1]) && trust[1][0] === 'Since 1918' && /501\(c\)\(3\)/.test(trust[2][0]), JSON.stringify(trust));
+  await ctx.close();
+}
+
+// 12. Video and story share one grid; every service has media and a call to action
+{
+  const { ctx, page } = await open('/', { reducedMotion: 'reduce' });
+  const g = await page.evaluate(() => {
+    const r = (s) => document.querySelector(s).getBoundingClientRect();
+    const v = r('.video'), sp = r('.story > :first-child'), st = r('.story > figcaption'), deck = r('.feature__head > :last-child'), head = r('.feature__head > :first-child'), q = r('.story__quote');
+    return { left: [v.left, sp.left, head.left].map(Math.round), right: [v.right, st.right, deck.right].map(Math.round), text: [deck.left, st.left, q.left].map(Math.round), ratio: +(v.width / v.height).toFixed(3) };
+  });
+  const same = (a) => Math.max(...a) - Math.min(...a) <= 1;
+  check('video, story photo and heading share a left edge; video, story text and deck share a right edge', same(g.left) && same(g.right), JSON.stringify(g));
+  check('the deck, the story text and every line of the quote start on the same grid line; video is 16:9', same(g.text) && Math.abs(g.ratio - 16 / 9) < 0.01, JSON.stringify(g.text) + ' ' + g.ratio);
+  const cards = await page.evaluate(() => [...document.querySelectorAll('section[aria-labelledby="programs-title"] .card')].map((c) => ({ img: Boolean(c.querySelector('.card__photo img')), cta: c.querySelector('.card__cta').textContent.trim(), href: c.querySelector('.card__title a').getAttribute('href') })));
+  check('home services: four cards, each with a photograph, a call to action and a link', cards.length === 4 && cards.every((c) => c.img && c.cta.startsWith('Learn about') && c.href.startsWith('/get-help/')), JSON.stringify(cards.map((c) => c.cta)));
+  await page.goto(base + '/get-help/', { waitUntil: 'networkidle' });
+  const rows = await page.evaluate(() => [...document.querySelectorAll('.rows--media .row')].map((r) => {
+    const m = r.querySelector('.row__media').getBoundingClientRect(), w = r.querySelector('.row__words').getBoundingClientRect();
+    return { media: r.querySelector('.row__media img') ? (r.querySelector('.tile') ? 'tile' : 'photo') : 'none', mw: Math.round(m.width), mh: Math.round(m.height), ml: Math.round(m.left), wl: Math.round(w.left), cta: r.querySelector('.row__cta').textContent.trim(), href: r.querySelector('.row__title a').getAttribute('href') };
+  }));
+  const one = (k) => new Set(rows.map((r) => r[k])).size === 1;
+  check('get help: six service rows, every one with media of the same size on the same grid', rows.length === 6 && rows.every((r) => r.media !== 'none') && one('mw') && one('mh') && one('ml') && one('wl'), JSON.stringify(rows.map((r) => [r.media, r.mw, r.mh, r.wl])));
+  check('get help: every service row has a call to action', rows.every((r) => r.cta.length > 8 && r.href.startsWith('/get-help/')), JSON.stringify(rows.map((r) => r.cta)));
+  // The title link is stretched over the row, so click by position, on the sentence.
+  await page.locator('.rows--media .row').nth(2).evaluate((r) => r.scrollIntoView({ block: 'center' }));
+  const rb = await page.locator('.rows--media .row').nth(2).locator('.row__words p').first().boundingBox();
+  await page.mouse.click(rb.x + 40, rb.y + 8);
+  await page.waitForURL('**/get-help/financial-assistance/', { timeout: 8000 }).catch(() => {});
+  check('clicking a service row opens that service', new URL(page.url()).pathname === '/get-help/financial-assistance/', new URL(page.url()).pathname);
   await ctx.close();
 }
 

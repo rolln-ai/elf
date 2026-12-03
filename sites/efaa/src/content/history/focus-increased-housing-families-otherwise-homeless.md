@@ -1,5 +1,5 @@
 ---
-title: "<year>1980s:</year> FOCUS ON INCREASED HOUSING FOR FAMILIES & HOMELESSNESS PREVENTION"
+title: "1980s: FOCUS ON INCREASED HOUSING FOR FAMILIES & HOMELESSNESS PREVENTION"
 year: 1980
 image: "/media/2020/05/efaatimeline-1980s-announcement-church.webp"
 wpId: 2965

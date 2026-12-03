@@ -64,13 +64,13 @@ ${fields([
         fields:
 ${fields([
   str('leadStory', 'Lead story (file name in Stories)'), str('secondStory', 'Second story'), str('headline', 'Fallback headline'), txt('intro', 'Intro'),
-  list('doors', 'Three doors (help first)', [str('key', 'Key'), str('label', 'Heading'), txt('text', 'Sentence'), str('url', 'Link')]),
+  list('doors', 'Three doors (help first)', [str('key', 'Key'), str('label', 'Heading'), txt('text', 'Sentence'), str('cta', 'Button label'), str('url', 'Link')]),
   str('figuresTitle', 'Impact heading'), txt('figuresSentence', 'Impact sentence (figures with their source)'), str('figuresSource', 'Source name'), str('figuresSourceUrl', 'Source link'),
-  list('figures', 'Proof numbers (only figures EFAA has published; they count up once on the page)', [str('value', 'Number, as printed (7,921 or 89%)'), txt('label', 'What it counts')]),
-  obj('heritage', 'Heritage line', [str('lead', 'Lead (Since 1918)'), str('text', 'Sentence'), str('url', 'Link')]),
+  list('figures', 'Proof numbers (only figures EFAA has published; they count up once on the page)', [str('value', 'Number, as printed (7,921 or 89%)'), str('lead', 'Bold phrase under the number'), txt('rest', 'The line after it'), txt('label', 'The full sentence from the source (not shown)')]),
+  obj('heritage', 'Heritage line', [str('lead', 'Lead (Since 1918)'), str('short', 'Short line under it'), str('text', 'Sentence'), str('url', 'Link')]),
   str('programsTitle', 'Services heading'),
-  list('programs', 'Service cards (four)', [str('title', 'Name'), txt('text', 'One sentence'), str('url', 'Link'), str('photo', 'Photo file name in src/assets/photos (no .jpg)'), str('alt', 'Photo description (alt text)')]),
-  obj('video', 'Video (plays from YouTube only after the visitor presses play)', [str('id', 'YouTube video id (11 characters)'), str('title', 'Title')]),
+  list('programs', 'Service cards (four)', [str('title', 'Name'), txt('text', 'One sentence'), str('url', 'Link'), str('cta', 'Link label at the foot of the card'), str('photo', 'Photo file name in src/assets/photos (no .jpg)'), str('alt', 'Photo description (alt text)')]),
+  obj('video', 'Video (plays from YouTube only after the visitor presses play)', [str('id', 'YouTube video id (11 characters)'), str('title', 'Title'), str('poster', 'Poster: photo file name in src/assets/photos (no .jpg)')]),
   obj('partners', 'Partners (names only)', [str('title', 'Heading'), f('names', 'Names', 'list')]),
 ])}
       - name: donate

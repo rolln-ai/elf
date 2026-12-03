@@ -1,5 +1,5 @@
 ---
-title: "<year>1920s + 1930s:</year> HELPING FAMILIES RECOVER FROM THE DEPRESSION"
+title: "1920s + 1930s: HELPING FAMILIES RECOVER FROM THE DEPRESSION"
 year: 1920
 image: "/media/2020/05/efaatimeline-1920s-1930s-announcement-family.webp"
 wpId: 2984

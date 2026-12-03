@@ -2,13 +2,15 @@
 // Home (v2). In order:
 //   1. The ink band: a named family's words as the h1, their photograph, and
 //      the give card on the band's edge (monthly pre-selected).
-//   2. Three doors, help first.
-//   3. Proof: verified 2025 Annual Report figures, the Charity Navigator
-//      rating, "Since 1918". The story stays above the statistics.
+//   2. Three doors, help first: a card each, with one button (Doors.astro).
+//   3. Proof, on the ink band: verified 2025 Annual Report figures, then
+//      three trust badges (Charity Navigator, Since 1918, 501(c)(3)) and one
+//      source line. The story stays above the statistics.
 //   Reveals (data-reveal) are only on the proof numbers, the service cards
 //   and the video and story blocks. Nothing else fades in.
 //   4. Our services: four cards with EFAA's photographs.
-//   5. EFAA's video (a facade; YouTube loads only on play) and a second story.
+//   5. EFAA's video as a feature, the full width of the grid (a facade;
+//      YouTube loads only on play), and a second story on the same grid.
 //   6. The donate band: the full ledger with impact lines, the live match
 //      (hides itself after its last day) and the Colorado tax credit.
 //   7. Participant stories, food bank hours, partners by name.
@@ -25,7 +27,11 @@ import { getCollection } from 'astro:content';
 import { home, donate, site } from '../lib/site';
 import { photo } from '../lib/photos';
 import { firstSentence } from '../lib/text';
-import poster from '../assets/video/5PvZd7_nGlE.jpg';
+import Doors from '../components/Doors.astro';
+import thumb from '../assets/video/5PvZd7_nGlE.jpg';
+
+// The poster EFAA itself uses for this video on www.efaa.org; the YouTube thumbnail is the fallback.
+const poster = home.video.poster ? photo(home.video.poster) : thumb;
 
 // The newest stories about EFAA participants that have a real photo of them.
 const posts = (await getCollection('posts'))
@@ -42,33 +48,44 @@ const loop = home.heroLoop?.enabled ? home.heroLoop : null;
     <HeroGive />
   </Story>
 
-  <nav class="doors wrap" aria-label="What brings you to EFAA">
-    <ul>
-      {home.doors.map((d) => (
-        <li class="door"><a href={d.url}><b>{d.label}</b><span>{d.text}</span></a></li>
-      ))}
-    </ul>
-  </nav>
+  <Doors doors={home.doors} label="What brings you to EFAA" />
 
-  <section class="proof band" aria-labelledby="impact-title">
+  <section class="proof" aria-labelledby="impact-title">
     <div class="wrap">
-      <div class="section__head">
-        <h2 id="impact-title" class="section__title">{home.figuresTitle}</h2>
-        <p class="source">Source: <a href={home.figuresSourceUrl}>{home.figuresSource}</a> (PDF)</p>
+      <div class="proof__head">
+        <div class="mark" aria-hidden="true"></div>
+        <h2 id="impact-title" class="proof__title">{home.figuresTitle}</h2>
       </div>
       <ul class="stats">
         {home.figures.map((f, i) => (
           <li class="stat" data-reveal style={`--i:${i}`}>
             <span class="stat__num" data-count>{f.value}</span>
-            <span class="stat__label">{f.label}</span>
+            <span class="stat__label"><b>{f.lead}</b> <span>{f.rest}</span></span>
           </li>
         ))}
       </ul>
-      <ul class="creds">
-        <li><a href={donate.proof.url}>{donate.proof.by}: <b>{donate.proof.rating}, {donate.proof.score}</b></a></li>
-        <li><b>{home.heritage.lead}</b>, <a href={home.heritage.url}>{home.heritage.text}</a></li>
-        <li>501(c)3, Tax ID {site.ein}</li>
+      <ul class="trust">
+        <li>
+          <a href={donate.proof.url}>
+            <span class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <b>{donate.proof.rating}, {donate.proof.score}</b>
+            <span>{donate.proof.by}</span>
+          </a>
+        </li>
+        <li>
+          <a href={home.heritage.url}>
+            <b>{home.heritage.lead}</b>
+            <span>{home.heritage.short}</span>
+          </a>
+        </li>
+        <li>
+          <div>
+            <b>501(c)(3) nonprofit</b>
+            <span>Tax ID {site.ein}</span>
+          </div>
+        </li>
       </ul>
+      <p class="proof__source">Figures: <a href={home.figuresSourceUrl}>{home.figuresSource}</a> (PDF)</p>
     </div>
   </section>
 
@@ -85,6 +102,7 @@ const loop = home.heroLoop?.enabled ? home.heroLoop : null;
             <div class="card__body">
               <h3 class="card__title"><a href={p.url}>{p.title}</a></h3>
               <p>{p.text}</p>
+              <p class="card__cta" aria-hidden="true">{p.cta}<span class="arrow"></span></p>
             </div>
           </article>
         </li>
@@ -93,14 +111,12 @@ const loop = home.heroLoop?.enabled ? home.heroLoop : null;
   </section>
 
   <section class="section band" aria-labelledby="watch-title">
-    <div class="wrap">
-      <div class="watch">
-        <div data-reveal><Video id={home.video.id} title={home.video.title} poster={poster} /></div>
-        <div class="watch__words" data-reveal style="--i:1">
-          <h2 id="watch-title" class="section__title">{home.video.title}</h2>
-          <p class="deck">{home.intro}</p>
-        </div>
+    <div class="wrap feature">
+      <div class="feature__head">
+        <h2 id="watch-title" class="section__title">{home.video.title}</h2>
+        <p class="deck">{home.intro}</p>
       </div>
+      <div data-reveal><Video id={home.video.id} title={home.video.title} poster={poster} /></div>
       <div data-reveal><Story slug={home.secondStory} headingLevel={3} /></div>
     </div>
   </section>

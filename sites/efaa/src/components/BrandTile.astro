@@ -1,0 +1,12 @@
+---
+// Stands in for a photograph where EFAA has none that honestly fits: the gold
+// seal on the teal ink (or on mist, for long lists), with faint rings that
+// echo the seal's own double ring. Same 3:2 frame as the photographs beside
+// it, so a list keeps its rhythm. Decorative: it carries no information.
+interface Props { variant?: 'ink' | 'mist' }
+const { variant = 'ink' } = Astro.props;
+---
+
+<div class:list={['tile', `tile--${variant}`]} aria-hidden="true">
+  <img src="/brand/efaa-roundel.png" alt="" width="180" height="193" loading="lazy" decoding="async" />
+</div>

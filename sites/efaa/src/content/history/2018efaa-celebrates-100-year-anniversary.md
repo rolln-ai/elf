@@ -1,5 +1,5 @@
 ---
-title: "<year>2018:</year> EFAA CELEBRATES ITS 100-YEAR ANNIVERSARY!"
+title: "2018: EFAA CELEBRATES ITS 100-YEAR ANNIVERSARY!"
 year: 2018
 image: "/media/2020/05/efaatimeline-2018-announcement-family.webp"
 wpId: 3005

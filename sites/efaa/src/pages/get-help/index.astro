@@ -2,22 +2,25 @@
 // Get help (design review 2, 8): EFAA's front desk line and eligibility
 // beside the lead photo with the hours and the one filled action (the Online
 // Financial Help Request Form), then one row per service: heading, EFAA's
-// own sentence, the link, and a photo only where EFAA has one of people.
+// own sentence, a link, and a photo. Every row has the same 3:2 frame on
+// the same grid; where EFAA has no photograph that honestly fits (Resources)
+// the frame holds the brand tile (BrandTile.astro).
 // No third-party scripts, no signup.
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import HelpAction from '../../components/HelpAction.astro';
+import BrandTile from '../../components/BrandTile.astro';
 import { photo } from '../../lib/photos';
 import { site, tel } from '../../lib/site';
 
 // EFAA's sentences from www.efaa.org/get-help/ and each service page (Dec 3, 2026).
 const services = [
-  { title: 'Appointments and hours', text: 'People living in the City of Boulder and Mountain Communities of Boulder County may qualify for EFAA services. All requests for financial assistance must be submitted through our Online Financial Help Request Form.', url: '/get-help/appointments/', photo: 'resource-navigator', alt: 'A resource navigator talks with a mother and her son at a desk in EFAA’s office.', caption: 'An appointment at EFAA’s office. Photo: EFAA.' },
-  { title: 'Food bank', text: 'People living in the City of Boulder and Mountain Communities of Boulder County with access to a kitchen may qualify to receive food from our food bank.', url: '/get-help/food-bank/', photo: 'food-bank-shopping', alt: 'A mother and her son choose groceries from the shelves of EFAA’s food bank.', caption: 'Shopping at EFAA’s food bank, 1575 Yarmouth Ave. Photo: EFAA.' },
-  { title: 'Financial assistance', text: 'We offer financial assistance for critical necessities to help stabilize households and prevent homelessness.', url: '/get-help/financial-assistance/' },
-  { title: 'Family housing', text: 'EFAA offers a variety of housing supports, including over fifty housing units throughout Boulder County.', url: '/get-help/family-housing/', photo: 'swing', alt: 'A girl laughs on a playground swing at an EFAA housing site.', caption: 'At an EFAA housing site. Photo: EFAA.' },
-  { title: 'Economic empowerment', text: 'Our Economic Empowerment program helps people learn about money, build financial skills, and find safe financial tools and resources.', url: '/get-help/economic-empowerment/', photo: 'fhc-graduates-spring-2026', alt: 'The spring 2026 Financial Health Class graduates stand together holding their certificates.', caption: 'Financial Health Class graduates, spring 2026. Photo: EFAA.' },
-  { title: 'Resources', text: 'EFAA may also help participants connect with other organizations and resources for needs outside of EFAA’s services.', url: '/get-help/resources/' },
+  { title: 'Appointments and hours', text: 'People living in the City of Boulder and Mountain Communities of Boulder County may qualify for EFAA services. All requests for financial assistance must be submitted through our Online Financial Help Request Form.', url: '/get-help/appointments/', cta: 'See appointments and hours', photo: 'resource-navigator', alt: 'A resource navigator talks with a mother and her son at a desk in EFAA’s office.' },
+  { title: 'Food bank', text: 'People living in the City of Boulder and Mountain Communities of Boulder County with access to a kitchen may qualify to receive food from our food bank.', url: '/get-help/food-bank/', cta: 'Learn about the food bank', photo: 'food-bank-shopping', alt: 'A mother and her son choose groceries from the shelves of EFAA’s food bank.' },
+  { title: 'Financial assistance', text: 'We offer financial assistance for critical necessities to help stabilize households and prevent homelessness.', url: '/get-help/financial-assistance/', cta: 'Learn about financial assistance', photo: 'financial-assistance-desk', alt: 'An EFAA staff member smiles as she talks with a man across her desk.', position: '85% 50%' },
+  { title: 'Family housing', text: 'EFAA offers a variety of housing supports, including over fifty housing units throughout Boulder County.', url: '/get-help/family-housing/', cta: 'Learn about family housing', photo: 'swing', alt: 'A girl laughs on a playground swing at an EFAA housing site.' },
+  { title: 'Economic empowerment', text: 'Our Economic Empowerment program helps people learn about money, build financial skills, and find safe financial tools and resources.', url: '/get-help/economic-empowerment/', cta: 'Learn about economic empowerment', photo: 'fhc-graduates-spring-2026', alt: 'The spring 2026 Financial Health Class graduates stand together holding their certificates.' },
+  { title: 'Resources', text: 'EFAA may also help participants connect with other organizations and resources for needs outside of EFAA’s services.', url: '/get-help/resources/', cta: 'See other resources' },
 ];
 ---
 
@@ -38,18 +41,18 @@ const services = [
   <div class="wrap">
     <section class="section" aria-labelledby="services-title">
       <h2 id="services-title" class="section__title">Our services</h2>
-      <ul class="rows">
+      <ul class="rows rows--media">
         {services.map((s) => (
-          <li class:list={['row', !s.photo && 'row--text']}>
-            {s.photo && (
-              <figure class="row__photo">
-                <Image format="avif" src={photo(s.photo)} alt={s.alt} widths={[400, 700]} sizes="(min-width: 861px) 33vw, 100vw" loading="lazy" />
-                <figcaption class="caption">{s.caption}</figcaption>
-              </figure>
-            )}
-            <div>
+          <li class="row">
+            <div class="row__media">
+              {s.photo
+                ? <Image format="avif" src={photo(s.photo)} alt={s.alt} widths={[400, 700]} sizes="(min-width: 861px) 33vw, 100vw" loading="lazy" style={s.position ? `object-position:${s.position}` : undefined} />
+                : <BrandTile />}
+            </div>
+            <div class="row__words">
               <h3 class="row__title"><a href={s.url}>{s.title}</a></h3>
               <p>{s.text}</p>
+              <p class="row__cta" aria-hidden="true">{s.cta}<span class="arrow"></span></p>
             </div>
           </li>
         ))}

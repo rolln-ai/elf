@@ -1,5 +1,5 @@
 ---
-title: "<year>1940s + 1950s:</year> LOCAL GROWTH AND HIGHER EMPLOYMENT"
+title: "1940s + 1950s: LOCAL GROWTH AND HIGHER EMPLOYMENT"
 year: 1940
 image: "/media/2020/05/efaatimeline-1940s-1950s-announcement-workingwomen.webp"
 wpId: 2991

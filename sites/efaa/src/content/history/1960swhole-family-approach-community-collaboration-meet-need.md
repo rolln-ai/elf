@@ -1,5 +1,5 @@
 ---
-title: "<year>1960s:</year> WHOLE FAMILY APPROACH & COMMUNITY COLLABORATION TO MEET NEED"
+title: "1960s: WHOLE FAMILY APPROACH & COMMUNITY COLLABORATION TO MEET NEED"
 year: 1960
 image: "/media/2020/05/efaatimeline-1960s-announcement-edithandchildren.webp"
 wpId: 2986

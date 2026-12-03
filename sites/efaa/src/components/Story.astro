@@ -53,11 +53,11 @@ const bound = s.quote.replace(/\b(a|an|at|be|by|for|I|in|my|of|on|to|the)\s/gi, 
 ) : (
   <figure class="story">
     <div>
-      <Image format="avif" src={img} alt={s.photoAlt} widths={[420, 640, 900, 1200]} sizes="(min-width: 1441px) 580px, (min-width: 861px) 42vw, 100vw" loading="lazy" style={s.photoPosition ? `object-position:${s.photoPosition}` : undefined} />
+      <Image format="avif" src={img} alt={s.photoAlt} widths={[420, 640, 900, 1200]} sizes="(min-width: 1441px) 660px, (min-width: 861px) 46vw, 100vw" loading="lazy" style={s.photoPosition ? `object-position:${s.photoPosition}` : undefined} />
       <p class="caption">{caption}</p>
     </div>
     <figcaption>
-      <H class="story__quote"><span lang="en">“{bound}”</span></H>
+      <H class="story__quote"><span lang="en"><span class="hang">“</span>{bound}”</span></H>
       <p class="story__who">{s.quoteBy ? `${s.quoteBy}, of ${s.name}` : s.name}. {es && s.roleEs ? s.roleEs : s.role}</p>
       <p>{s.summary}</p>
       <p><a class="link-strong" href={s.post}>{es ? `Lea la historia de ${first} (en inglés)` : `Read ${first}’s story`}</a></p>

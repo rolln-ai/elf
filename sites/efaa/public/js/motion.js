@@ -61,14 +61,15 @@
         var final = el.getAttribute('data-final');
         var m = final.match(/^(\D*)([\d,]+)(.*)$/);
         var to = parseInt(m[2].replace(/,/g, ''), 10);
-        var t0 = performance.now();
-        var dur = 1000;
+        // Each number starts a little after the one before it, in step with its gold rule.
+        var t0 = performance.now() + (parseInt(el.getAttribute('data-i'), 10) || 0) * 120;
+        var dur = 1200;
         (function tick(t) {
-          var p = Math.min(1, (t - t0) / dur);
+          var p = Math.max(0, Math.min(1, (t - t0) / dur));
           var eased = 1 - Math.pow(1 - p, 3);
           el.textContent = p < 1 ? m[1] + Math.round(to * eased).toLocaleString('en-US') + m[3] : final;
           if (p < 1) requestAnimationFrame(tick);
-        })(t0);
+        })(performance.now());
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     each('[data-count]', function (el) {
@@ -79,6 +80,7 @@
       if (!m) return;
       // Zero goes in now, while the number is out of view, so the final value never flashes first.
       el.setAttribute('data-final', final);
+      el.setAttribute('data-i', [].indexOf.call(document.querySelectorAll('[data-count]'), el));
       el.setAttribute('aria-label', final);
       el.textContent = m[1] + '0' + m[3];
       count.observe(el);

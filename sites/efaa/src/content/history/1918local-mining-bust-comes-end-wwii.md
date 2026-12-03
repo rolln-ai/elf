@@ -1,5 +1,5 @@
 ---
-title: "<year>1918:</year> LOCAL MINING BUST COMES WITH THE END OF WWI"
+title: "1918: LOCAL MINING BUST COMES WITH THE END OF WWI"
 year: 1918
 image: "/media/2020/05/efaatimeline-1918-announcement-family.webp"
 wpId: 2985

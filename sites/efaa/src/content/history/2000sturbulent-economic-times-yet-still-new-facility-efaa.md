@@ -1,5 +1,5 @@
 ---
-title: "<year>2000s:</year> TURBULENT ECONOMIC TIMES, NEW FACILITY FOR EFAA"
+title: "2000s: TURBULENT ECONOMIC TIMES, NEW FACILITY FOR EFAA"
 year: 2000
 image: "/media/2020/05/efaatimeline-2000s-announcement-heymanconstruction.webp"
 wpId: 3003

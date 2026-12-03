@@ -557,7 +557,41 @@ Risks the design review should look at first:
 | Dark mode | No | No | Yes, automatic, for safety |
 | Always on screen | Donate | Open status | Quick exit and the crisis line |
 
-## 14. Notes for the builder
+## 14. Taste-pack study
+
+All fourteen posters in [docs/research/taste-in-tech/](../../../docs/research/taste-in-tech/README.md) were opened and read on Dec 3, 2026. One line each: what SafeHouse takes as a principle, or what it refuses. No palette, mark, pairing or layout is copied.
+
+| Poster | Taken or rejected for SafeHouse |
+| --- | --- |
+| 01 Anthropic | **Taken:** warm paper instead of white, a bookish serif at weight 500 for voice with a sans for interface, and labelling a low-contrast accent so it stays large (their terracotta is tagged 3.4:1, our orchid is tagged "logo and roofline only"). **Rejected:** Lora and Poppins, terracotta, and a serif for body text. |
+| 02 Linear | **Taken:** 1px hairlines instead of shadows, and one accent on an otherwise colourless field. **Rejected:** the void canvas as a default, 14px body (ours is 17 to 18), Inter. |
+| 03 Notion | **Taken:** the canvas-heavy ratio. Notion gives its action colour 4% of the surface, and plum gets 5%. A warm ink, not `#000`. **Rejected:** pure white `#FFFFFF` as the page, which glares at night, and a blue action colour. |
+| 04 PostHog | **Taken:** every colour has one job, and CTA and link are decided separately. Here both are plum on purpose, and nothing else is. **Rejected:** four saturated hues, the wit and the loudness. Wrong register for a crisis page. |
+| 05 Whop | **Taken:** "Zero gradients", and a pale tint of the brand hue as the only soft surface (their blush, our thistle). **Rejected:** the brand colour at 45% coverage, weight 800 display, the volume. Our purple is powerful because it is scarce. |
+| 06 Clay | **Taken:** rounded rectangles instead of making every button a pill. Our buttons are 12px and the pill is kept for two toggles. **Rejected:** two pop colours and playful colour blocks. |
+| 07 HQ | **Rejected outright.** Its indigo to violet to rose spectrum is the generic purple gradient the brief bans, and violet `#A855F7` is the look a purple brand must stay away from. **Taken:** only the discipline that an accent has one job. |
+| 08 Stripe | **Taken:** a precise radius ramp of 4, 8 and 12, which is the lower half of ours. **Rejected:** blurple, cyan, the diagonal mesh and "crisp elevation". No gradient and no shadow exist in our tokens. |
+| 09 Granola | **Taken:** the closest mood. Quiet, human, light, soft. A soft serif display at weight 500 with −0.02em tracking, body at 16px on 1.55, an oat paper ground, a ramp of tag, input, card. **Rejected:** Quadrant and Melange, olive and sun yellow, the 68px display (ours stops at 58, because the phone number has to share the first screen), a brand-coloured header band, and the second pop colour. I tried an amber notice colour and removed it. |
+| 10 Lovable | **Rejected:** the heart spectrum gradient, a gradient button, magenta, and "creator energy". **Taken:** nothing new. Its warm white agrees with the paper ground. |
+| 11 Mercury | **Taken:** tabular figures specified as typography, which is how the crisis number and every dollar amount are set, and the lesson that a dark ground should have a hue. Our night ground `#1B141E` is aubergine, not grey. **Rejected:** dark as the default, the frosted button, periwinkle glow. |
+| 12 Ramp | **Taken:** the scarce action colour (their "8% yellow rule", our 5% plum), two-tone type where the second colour is a fainter ink (our `--ink-2`), and `tnum` for money. **Rejected:** weight 400 display, which is too thin on a cheap phone, and the clinical feel. |
+| 13 Grok Build | **Taken:** warmth from the ground and tinted hairlines with no saturated accent at all. Our `--line` values are purple-tinted, not grey. A serif labelled "story voice", used only for speech. **Rejected:** three font families, and dark by default. |
+| 14 Wispr Flow | **Taken:** warm ivory, an editorial serif with a sans for interface, and the quiet, human, light profile. **Rejected, and steered away from on purpose:** this is the nearest neighbour to where a purple brand lands by default. It pairs a serif with Figtree and uses lilac `#E7E1FA` with butter cream as mood colours. So: no Figtree (Hanken Grotesk), no butter or amber, and our lilac is a selected state, never a surface. Wispr's lilac is atmosphere and its button is black. Ours is the reverse: the purple is the button and the atmosphere is paper. Their 999px pill buttons are also not used. |
+
+What the study checked in [tokens.css](../src/styles/tokens.css), and the result:
+
+| Check | Result |
+| --- | --- |
+| Spacing is a clean 4px ladder | Pass. 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128. The pack shows 4, 8, 16, 24, 32, 48. Ours adds 12 and 20 for control gaps and the phone gutter, and the larger steps for sections. Fluid values (`--gutter`, `--section`, `--header-gap`) start and end on the ladder. |
+| Radius is a matching ladder | Pass. 4, 8, 12, 16, pill. All multiples of 4, in the pack's order of tag, input, button, panel, pill. |
+| Control sizes sit on the ladder | Pass. 44 (quick exit), 48, 56, 60 (header), 72 (call bar). |
+| Figures are tabular | Pass. `.figures` sets `tabular-nums lining-nums` with `"tnum" 1`, and the tile shows the phone number and amounts aligned. |
+| One filled CTA per view | Pass. Section 6. The posters' own button rows show a filled primary beside a second filled button (Anthropic's accent, Clay's pink). We do not follow that: the second and third buttons are outline and text. |
+| Ink is AAA, weak accents are labelled | Pass. Section 3. |
+
+No token changed as a result of the study.
+
+## 15. Notes for the builder
 
 - Import `src/styles/tokens.css` first. It declares the three `@font-face` rules against `/fonts/`, which are already in `public/fonts/` with their licences.
 - Preload `literata-latin-wght-normal.woff2` and `hanken-grotesk-latin-wght-normal.woff2` only.

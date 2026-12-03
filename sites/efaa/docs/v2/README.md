@@ -2,7 +2,7 @@
 
 Design pass of Dec 3, 2026, after Haydn's note on v1: the quote was awkwardly spaced, nothing moved, there was no video, the CTA felt separate from the header, and the site did not read as a well organised non-profit. v1 is tagged `efaa-v1` (commit `80464ab`). Live: https://efaa.elf.rolln.ai/
 
-**The live demo is built from commit `87e8849`** on `t3/day-03-efaa` (deploy `elf-efaa-427pg71q3-rolln.vercel.app`), with a clean working tree. Later commits on the branch change documents only.
+**The live demo is built from commit `6a170f8`** on `t3/day-03-efaa` (deploy `elf-efaa-a4sddxlg0-rolln.vercel.app`), with a clean working tree. Later commits on the branch change documents only. That build is v2 with the display face changed; see "v2 typography" below. The rest of this file describes v2 as built at `87e8849`, and where it says League Gothic or gives a display size, the typography section replaces it.
 
 This file replaces sections 5, 6, 8 (header, hero, doors, impact, donate, footer) and 10 of [`../art-direction.md`](../art-direction.md). Colour, type families, photographs, captions and the Spanish rules in that document still hold.
 
@@ -11,6 +11,36 @@ This file replaces sections 5, 6, 8 (header, hero, doors, impact, donate, footer
 - v2 on the live demo: [`after/`](after/) (first views at 1440, 1024 and 390; full home pages)
 - Independent review (Opus 5.5): `design-review-v2.md` on branch `t3/efaa-v2-review` (commit `4be2426`). Its 19 findings and what was done about each are under "Review fixes" below.
 - Checks: [`evidence/`](evidence/), [`lighthouse/`](lighthouse/)
+
+## v2 typography (Dec 3, 2026, later the same day)
+
+Haydn on v2: "better but the header font still seems weirdly narrow." The display face was League Gothic, a condensed gothic. It is now **Source Serif 4** (semibold, optical size by font size, one self-hosted 32 KB file, OFL). Libre Franklin stays for body text, buttons, labels and the nav. v2 as it was is the tag `efaa-v2` (commit `fbea30b`).
+
+- Comps of four faces and the reasons for the pick: [`font-comps/README.md`](font-comps/README.md), [`font-comps/contact-sheet.png`](font-comps/contact-sheet.png). In short: the "efaa" in the seal is a serif, a quote reads as a person's words in a serif, and it looks like an organisation founded in 1918. Fraunces is the Elf Day hub's face; Archivo was too close to Franklin.
+- Where it is used: the hero quote, every h1 to h3, door and card titles, proof numbers, gift amounts, pull quotes, the donate band headline, the phone menu links. Not on buttons or body text.
+- Scale for a normal-width face: quote 88 / 70 / 47px at 1440 / 1024 / 390 (it was 112 / 86 / 56 in the condensed face), h1 36 to 60, h2 30 to 44, h3 22 to 26, proof numbers 40 to 64. Leading 1.04 on the quote, 1.1 on h1 and h2, 1.2 on h3.
+- **The quote sizes itself to its column** (`14.4cqi`, capped at 88px), so it is the two hand-set lines at every width. v2 broke it into three lines just above 1100px wide (seen at 1120). `node scripts/quote-sweep.mjs https://efaa.elf.rolln.ai/` checks every 10px from 320 to 1920 with the web font and with the fallback: 161 widths each, all two lines ([`evidence/font/quote-sweep.txt`](evidence/font/quote-sweep.txt)).
+- The fallback is Georgia at 92% with Source Serif's ascent and descent, so the swap moves nothing (CLS 0).
+- Spanish: á é í ó ú ñ ü ¿ ¡ are in the file. Checked on [/es/](https://efaa.elf.rolln.ai/es/) ([`after-font/es-1440.png`](after-font/es-1440.png), [1024](after-font/es-1024.png), [390](after-font/es-390.png)).
+- Captures on the live demo: [`after-font/home-1440.png`](after-font/home-1440.png), [1024](after-font/home-1024.png), [390](after-font/home-390.png), full pages [1440](after-font/home-full-1440.png) and [390](after-font/home-full-390.png).
+
+**Checks on deploy `elf-efaa-a4sddxlg0-rolln.vercel.app`, commit `6a170f8`:**
+
+- Redirects: 706 paths, 1007 requests, 0 failed, 0 platform 308s, 0 chains.
+- Mobile Lighthouse 12.8.2 ([`lighthouse/font/`](lighthouse/font/)):
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
+| --- | ---: | ---: | ---: | ---: | --- | --- | --- |
+| [/](https://efaa.elf.rolln.ai/) | 100 | 100 | 100 | 69 | 1.9 s | 0 | 0 ms |
+| [/donate/](https://efaa.elf.rolln.ai/donate/) | 100 | 100 | 100 | 69 | 1.6 s | 0 | 0 ms |
+| [/es/](https://efaa.elf.rolln.ai/es/) | 100 | 100 | 100 | 69 | 1.8 s | 0 | 0 ms |
+
+- axe-core on /, /donate/, /get-help/, /get-help/food-bank/, /es/ and /blog/ at 390 and 1440: 0 violations of any level on all 12 runs ([`evidence/font/axe.txt`](evidence/font/axe.txt)).
+- `node scripts/states.mjs`: 22 of 22. No sideways scroll at 1024 or 1440 on six page types. `pnpm test` 5 of 5.
+
+### Colour: analysis only, nothing shipped
+
+Haydn also asked for an analysis of EFAA's logo colours against the blue. It is in [`color-comps/README.md`](color-comps/README.md) with three palettes drawn on the hero ([`color-comps/side-by-side.png`](color-comps/side-by-side.png)). EFAA's brand is one gold (`#B1841D`) with a teal second colour (`#68B8B3`); it has no blue. The recommendation is palette 3, a deep teal built from EFAA's own teal, with the seal gold. **The live demo still uses the v2 navy and blue** until Haydn decides.
 
 ## What changed
 
@@ -56,7 +86,7 @@ Radius: 6px on controls and photos, 8px on cards. Shadows: one on a card that si
 
 ## Quote typography
 
-- League Gothic, sentence case, `line-height: 1`. `--fs-lead: clamp(3.5rem, 1.4rem + 6.2vw, 7.25rem)`; 60px between 761 and 900 so two lines still fit beside the photo.
+- (v2 as first built; now Source Serif 4, see "v2 typography".) League Gothic, sentence case, `line-height: 1`. `--fs-lead: clamp(3.5rem, 1.4rem + 6.2vw, 7.25rem)`; 60px between 761 and 900 so two lines still fit beside the photo.
 - Lines are set by hand in the CMS (Stories, "Quote, line by line"): "Now, I can sleep" / "at night." Without that field the browser balances the lines (`text-wrap: balance`).
 - The opening mark is positioned outside the text block (`right: 100%`), in gold. "Now", "at", the attribution and the deck share a left edge.
 - Attribution: the name in bold and EFAA's own description, 18px under the quote. Deck: 30em, `text-wrap: pretty`, the story link kept on one line.
@@ -170,7 +200,7 @@ Findings from the independent review (`design-review-v2.md`, branch `t3/efaa-v2-
 | Arrows and icon glyphs | None. The play triangle is the only glyph |
 | Eyebrow labels | None |
 | Tinted dark ground with tone-on-tone cards | The dark ground is EFAA's blue-black ink; cards on it are white |
-| One weight doing everything | League Gothic against Libre Franklin 400 / 650 / 700 |
+| One weight doing everything | Source Serif 4 semibold against Libre Franklin 400 / 650 / 700 |
 | Generic animation | No blanket fade. The proof numbers count, the service cards and the story arrive, the gift choice answers, the header gets out of the way |
 | Invented copy or figures | None; sources above |
 

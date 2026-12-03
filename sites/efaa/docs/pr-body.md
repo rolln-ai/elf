@@ -1,5 +1,21 @@
 **Draft, not for merge.** Day 3 restart: Emergency Family Assistance Association (Boulder). Preview: https://efaa.elf.rolln.ai/ (noindexed). Both red teams have run and every finding is fixed (`docs/design-review.md`, `docs/security-review.md`, each with a "Fixes made" table).
 
+## v2 typography and colour analysis (Dec 3, 2026)
+
+After Haydn on v2: "better but the header font still seems weirdly narrow", then "do a little color theory/analysis on their logo/primary colors vs. blue or other options." v2 before this change is the tag [`efaa-v2`](https://github.com/rolln-ai/elf/tree/efaa-v2/sites/efaa).
+
+**Font (shipped).** League Gothic, a condensed face, is replaced by **Source Serif 4** semibold on the hero quote, all h1 to h3, door and card titles, proof numbers, gift amounts and the donate band headline. Body, buttons and nav stay Libre Franklin. Why: the "efaa" in the seal is a serif, the quote reads as Telma's words, and it looks like an organisation founded in 1918. Comps of four faces: [font-comps/README.md](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/font-comps/README.md), [contact sheet](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/font-comps/contact-sheet.png).
+
+- Look at https://efaa.elf.rolln.ai/ at 1440, 1024 and 390: "Now, I can sleep / at night." in two lines with the gold mark hung outside the text edge. Drag the window from 320 to 1920: it stays two lines at every width (it now sizes itself to its column; v2 broke into three lines at about 1120).
+- Section headings and numbers: https://efaa.elf.rolln.ai/#impact-title
+- Spanish headings with accents: https://efaa.elf.rolln.ai/es/ and https://efaa.elf.rolln.ai/es/recibir-ayuda/banco-de-comida/
+- Donate: https://efaa.elf.rolln.ai/donate/
+- Captures: [1440](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/after-font/home-1440.png), [1024](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/after-font/home-1024.png), [390](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/after-font/home-390.png)
+
+**Colour (comps and a recommendation only; production colours unchanged).** [color-comps/README.md](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/color-comps/README.md), [side by side](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/color-comps/side-by-side.png), [sampled logo colours](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/color-comps/logo-colors.png). EFAA's brand is one gold (`#B1841D`) and a teal (`#68B8B3`); it has no blue, so v2's navy and blue are the rebuild's own. Three palettes on the hero and give card, all AA: current navy (button 9.93:1), logo-forward slate and teal (5.15:1), deep teal (6.37:1). Recommended: deep teal. **Waiting for Haydn's decision.**
+
+Verified on deploy `elf-efaa-a4sddxlg0-rolln.vercel.app` (`6a170f8`): redirects 706 paths, 1007 requests, 0 failed, 0 chains; mobile Lighthouse 100 / 100 / 100 on home, donate and /es/ with CLS 0 and LCP 1.6 to 1.9 s; axe 0 violations on 6 pages at two widths; 22 of 22 interaction checks; the quote sets two lines at 161 widths with the web font and with the fallback.
+
 ## v2 design pass (Dec 3, 2026)
 
 Redone after Haydn's review of v1 ("the quote is awkwardly spaced, there aren't nice animations or videos, the CTA feels separate from the header, it doesn't scream well organised non-profit I should help"). v1 is the tag [`efaa-v1`](https://github.com/rolln-ai/elf/tree/efaa-v1/sites/efaa). Notes: [`sites/efaa/docs/v2/README.md`](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/README.md). Comps and the pick (C, the ink band): [`docs/v2/comps/`](https://github.com/rolln-ai/elf/tree/t3/day-03-efaa/sites/efaa/docs/v2/comps). After captures: [`docs/v2/after/`](https://github.com/rolln-ai/elf/tree/t3/day-03-efaa/sites/efaa/docs/v2/after).

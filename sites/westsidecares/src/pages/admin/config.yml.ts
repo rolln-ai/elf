@@ -126,6 +126,7 @@ collections:
           - ${str('mission', 'Our mission is …')}
           - ${str('vision', 'Our vision is …')}
           - ${str('values', 'Our values')}
+          - { name: history, label: "Footer: our history", widget: object, hint: "Shown at the top of every page's footer. Use only facts from the History page.", fields: [${str('title', 'Heading')}, ${txt('text', 'A few sentences')}] }
           - { name: address, label: "Address", widget: object, fields: [${str('street', 'Street')}, ${str('city', 'City')}, ${str('region', 'State')}, ${str('postalCode', 'ZIP')}] }
           - ${str('mapUrl', 'Map link')}
           - ${str('phone', 'Phone')}

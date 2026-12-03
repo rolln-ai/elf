@@ -1,8 +1,9 @@
 ---
 // The fence line (art-direction.md §8): portraits at 5:7 standing side by
-// side, uncropped and untinted, one caption under the row. The second and
-// fourth are a little shorter so the tops step like pickets. Under 700 px it
-// becomes a row the visitor swipes. Nothing moves on its own.
+// side, uncropped and untinted, one caption under the row. Every portrait
+// is the same height at every width (the stepped "picket" tops were dropped
+// on Dec 2, 2026 at Haydn's request). Under 700 px it becomes a row the
+// visitor swipes. Nothing moves on its own.
 import { Picture } from 'astro:assets';
 import { img } from '../lib/images';
 
@@ -21,7 +22,7 @@ const capId = `${id ?? variant}-caption`;
   <ul class="fence__row" tabindex="0" aria-label={`${caption}: swipe or scroll for more`}>
     {
       portraits.map((p, i) => (
-        <li class:list={['fence__item', { 'is-short': variant === 'hero' && (i === 1 || i === 3) }]}>
+        <li class="fence__item">
           <Picture
             src={img('photos/portraits', p.file)}
             alt={p.alt}
@@ -89,10 +90,6 @@ const capId = `${id ?? variant}-caption`;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       overflow: visible;
       align-items: end;
-    }
-    /* Pickets: the 2nd and 4th trim a little sky, so their tops step down. */
-    .fence--hero .is-short :global(img) {
-      aspect-ratio: 5 / 6.5;
     }
     .fence--gallery .fence__row {
       grid-auto-columns: calc((100% - 40px) / 4.5);

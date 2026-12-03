@@ -26,6 +26,13 @@ const social = [
 ---
 
 <footer class="site-footer">
+  <section class="history wrap" aria-labelledby="ft-history">
+    <h2 class="history__title" id="ft-history">{site.history.title}</h2>
+    <div class="history__body">
+      <p>{site.history.text}</p>
+      <p class="history__more"><a href="/about/history/">Our history <span class="arrow" aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
   <div class="site-footer__inner wrap">
     <section class="col" aria-labelledby="ft-wsc">
       <h2 class="col__title" id="ft-wsc">{site.name}</h2>
@@ -80,6 +87,52 @@ const social = [
     border-top: 1px solid var(--line);
     padding-block: clamp(40px, 5vw, 56px) 40px;
     font-size: var(--t-small);
+  }
+  /* Their history, first and largest in the footer: the year they began and the road since. */
+  .history {
+    display: grid;
+    gap: 12px var(--gutter);
+    padding-bottom: clamp(32px, 4vw, 48px);
+    margin-bottom: clamp(32px, 4vw, 48px);
+    border-bottom: 1px solid var(--line);
+  }
+  .history__title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: var(--t-title);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    max-width: 16ch;
+    text-wrap: balance;
+  }
+  .history__body p {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: var(--t-voice);
+    line-height: 1.4;
+    max-width: 46ch;
+    text-wrap: pretty;
+  }
+  .history__body .history__more {
+    margin-top: 16px;
+    font-family: var(--sans);
+    font-size: var(--t-label);
+    font-weight: 600;
+  }
+  .history__more a {
+    text-decoration: none;
+  }
+  @media (min-width: 900px) {
+    .history {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: start;
+    }
+    .history__title {
+      grid-column: 1 / span 5;
+    }
+    .history__body {
+      grid-column: 7 / span 6;
+    }
   }
   .site-footer__inner {
     display: grid;

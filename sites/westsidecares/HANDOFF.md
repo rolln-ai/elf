@@ -4,10 +4,26 @@ A volunteer-built rebuild of https://www.westsidecares.org/ for Elf Day (day 2, 
 
 Status: preview on branch `t3/day-02-westsidecares` (draft PR, not merged), deployed to the Vercel project `elf-westsidecares` at https://westsidecares.elf.rolln.ai/.
 
-The current deployment is `dpl_AhQ4UPvU9ReF4eVwTMaaswRWaKmx` (`elf-westsidecares-ns8vjyzdv-rolln.vercel.app`), Dec 2, 2026, 6 PM. It is the static home page from commit `ac158fb`:
+The current deployment is `dpl_145FtX8kZonXQxoVXLhA1SK6rLiy` (`elf-westsidecares-6uhc2z6hf-rolln.vercel.app`), Dec 2, 2026, about 6:25 PM, from commit `08fc801`. It is the static home page:
 
 - the mountain band as before the climb, with no scroll animation;
-- the spacing and Neighbors work kept.
+- the spacing and Neighbors work kept;
+- Haydn's 6:15 PM edits:
+  - the hero headline "Providing Care and Compassion" and subheadline "To our neighbors in need";
+  - the footer history block;
+  - the Get Help title in green and the Give Help title in crimson;
+  - "Donate now" for every giving button;
+  - all hero portraits one height;
+  - the Get Help and Give Help cards (and their buttons) equal height at every width.
+
+Live checks after that deploy:
+- Redirects: 1,070 paths, 2,702 requests, 0 failed, 0 chains, 0 platform 308s; the 1,073 alias requests each answered one 301.
+- `X-Robots-Tag: noindex, nofollow` and the robots meta tag are both present.
+- Security headers are unchanged.
+- Lighthouse mobile 99, 100, 100; desktop 100 ×3.
+- axe: 0 violations at 1440, 1024, 390 and 320.
+
+The previous deployment was `dpl_AhQ4UPvU9ReF4eVwTMaaswRWaKmx` (commit `ac158fb`).
 
 Design, security and spacing reviews have passed.
 
@@ -86,7 +102,9 @@ Every donate, shop, wish-list, newsletter, ticket and social link listed in the 
 
 The rebuild reuses Westside CARES's own words. The only changes:
 
-- Buttons in sentence case ("Get Help", not "GET HELP"), and "Make a gift" for the giving button, from their heading "Make a One-time or Recurring Gift". Page titles and URLs keep "Donate".
+- Buttons in sentence case ("Get Help", not "GET HELP"). The giving button says "Donate now" everywhere (Haydn, Dec 2, 2026; it was "Make a gift" before). Page titles and URLs keep "Donate".
+- Home hero, at Haydn's request (Dec 2, 2026): headline "Providing Care and Compassion", subheadline "To our neighbors in need". That is their own phrase from the old lede, "Providing care and compassion to our neighbors in need.", split in two; "We are glad you’re here." is no longer the headline.
+- Footer history (Dec 2, 2026), on every page: "Serving the west side since 1984", then four sentences, every fact from their History page (`site.history` in `settings/site.json`, editable in the CMS). Their 2023 Annual Report is titled "40th Anniversary", which would put the founding in 1983; the History page says 1984. The footer follows the History page. Worth asking them which year is right.
 - "you may do so either through PayPal (the icon at the top), or through Colorado Gives (the icon at the bottom)" became "through PayPal or through Colorado Gives", because the icons moved.
 - The typo "local food panties" on Volunteer is fixed to "pantries", and "does NOT have immediate volunteer openings" is in lower case, with that sentence first under the title.
 - Email addresses written with spaces to dodge scrapers ("info @ westsidecares.org") are real links.
@@ -198,13 +216,15 @@ Every page carries a one-line "Volunteer-built preview" banner and an "About thi
 
 ## Known gaps and questions for Westside CARES
 
+- **Founding year.** Their History page says 1984; their 2023 Annual Report is titled "40th Anniversary", which implies 1983. The footer says "since 1984", following the History page. It is one CMS field (`site.history`).
+- **Handoff email draft:** [../../handoff/westsidecares-email.md](../../handoff/westsidecares-email.md). Not sent; Haydn sends it.
 - **Medicaid days conflict on their site.** Food says Benefits in Action helps with Medicaid on Wednesday and Thursday; Health says Monday and Tuesday, not Wednesday or Thursday. Both are shown as published; the Health availability table follows the Health page.
 - **Four faith-community links** pointed at another church's site (see above). Names kept, links left off until confirmed.
 - **Portraits 13 and 19** are not used (art direction §10: a rude novelty on one bike; a shirt naming a gang on the other). Their call.
 - **Photographer credit and the Photo Shoot Day caption** are unconfirmed, so the caption is "Our neighbors".
 - **A sharper street photo of the building.** Their March 2025 photo has the leaves in focus and the building soft, so the Visit page sets "2808 West Colorado Ave." beside the photo rather than straddling its base (design review R3; style board entry 02 describes the straddle). With a sharp daylight photo from across the street, the address can cross its lower edge as designed.
 - **Vivian's photo** (volunteer RN). The Health page shows her initial until they send one.
-- **Phone logo:** their "WSC" icon at 50 px tall from 375 px wide up; on the narrowest phones (under 375) it is 40 px so the chip, "Make a gift" and Menu stay on one row.
+- **Phone logo:** their "WSC" icon at 50 px tall from 375 px wide up; on the narrowest phones (under 375) it is 40 px so the chip, "Donate now" and Menu stay on one row.
 - **No vector logo** in their files; the site uses their 897 px PNG.
 - **Events:** both 2026 events (FOSA June 13, creek clean-up May 31) are past, so the Events page says nothing is upcoming. The old site still listed them as upcoming.
 - **Performance:** Lighthouse on the live host ([docs/lighthouse.md](docs/lighthouse.md)): mobile home 99 (LCP 2.0 s), Food and Financial 100, Service Area and Hours 99; desktop 100 on all four; accessibility and best practices 100.

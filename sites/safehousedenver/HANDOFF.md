@@ -177,15 +177,19 @@ To re-crawl: `python3 scripts/crawl.py` (writes `docs/crawl/`), `python3 scripts
 
 ## What the build cost
 
-Token ledger: `usage.json` (written by `elf-usage.py` on Dec 3, 2026, about 3:55 AM MT, synced into `src/content/days/03-safehousedenver.json` by `pnpm days:sync`), shown on the Elf Day hub's day page. Cost equivalent at public API list rates, not the amount paid.
+Token ledger: `usage.json` (written by `elf-usage.py` on Dec 3, 2026, about 7:19 AM MT, synced into `src/content/days/03-safehousedenver.json` by `pnpm days:sync`), shown on the Elf Day hub's day page. Cost equivalent at public API list rates, not the amount paid.
 
 | Role | Model | Output tokens | Total tokens | USD equivalent |
 | --- | --- | ---: | ---: | ---: |
-| Builder (incl. its research subagent) | Claude Opus 5.5 | 321,618 | 98.9 M | $31.33 |
+| Builder (incl. its research subagent) | Claude Opus 5.5 | 328,853 | 103.27 M | $32.42 |
 | Art direction | Claude Fable 5.2 | 60,106 | 3.66 M | $5.97 |
 | Design review | Claude Fable 5.2 | 47,714 | 6.03 M | $6.27 |
 | Security review | Claude Opus 5.5 | 24,214 | 3.84 M | $2.15 |
-| **Total** | | **453,652** | **112.4 M** | **$45.72** |
+| v2 redesign: art direction and build | Claude Fable 5.2 | 116,115 | 17.64 M | $12.91 |
+| v2 design review | Claude Fable 5.2 | 34,502 | 2.26 M | $4.07 |
+| **Total** | | **611,504** | **136.7 M** | **$63.79** |
+
+The two v2 threads together: 19.9 M tokens, $16.98. The v2 build thread was still writing its final report when the ledger was cut, so its last few messages are not counted.
 
 ## Design and security reviews
 

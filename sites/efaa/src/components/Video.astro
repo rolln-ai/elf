@@ -18,11 +18,11 @@ const note = es ? 'Se carga desde YouTube cuando usted lo inicia' : 'Loads from 
 ---
 
 <div class="video" data-video={id} data-title={title}>
-  <a href={`https://www.youtube.com/watch?v=${id}`} aria-label={`${es ? 'Reproducir el video' : 'Play the video'}: ${title}`} title={note}>
+  <a href={`https://www.youtube.com/watch?v=${id}`}>
     <Image format="avif" src={poster} alt="" widths={[480, 800, 1280, 1600]} sizes="(min-width: 1441px) 1344px, 94vw" loading="lazy" style={position ? `object-position:${position}` : undefined} />
-    <span class="video__play" aria-hidden="true">
-      <span class="video__disc"></span>
-      <span class="video__label"><b>{es ? 'Reproducir el video' : 'Play video'}</b><small>{note}</small></span>
+    <span class="video__play">
+      <span class="video__disc" aria-hidden="true"></span>
+      <span class="video__label"><b>{es ? 'Reproducir el video' : 'Play video'}<span class="sr">: {title}.</span></b> <small>{note}</small></span>
     </span>
   </a>
 </div>

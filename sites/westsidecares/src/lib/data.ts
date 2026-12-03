@@ -25,6 +25,8 @@ export const site = z
     mission: z.string(),
     vision: z.string(),
     values: z.string(),
+    /** The footer's history block: a heading and a few sentences from their History page. */
+    history: z.object({ title: z.string(), text: z.string() }),
     address: z.object({ street: z.string(), city: z.string(), region: z.string(), postalCode: z.string() }),
     mapUrl: https,
     phone: z.string(),

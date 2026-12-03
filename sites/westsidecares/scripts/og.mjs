@@ -27,7 +27,7 @@ const h = (type, style, children) => ({ type, props: { style, children } });
 const img = (src, style) => ({ type: 'img', props: { src, style } });
 
 const cards = [
-  { slug: 'home', title: 'We are glad you’re here.', sub: 'Providing care and compassion to our neighbors in need.', portrait: true },
+  { slug: 'home', title: 'Providing Care and Compassion', sub: 'To our neighbors in need', portrait: true },
   { slug: 'get-help', title: 'Get Help', sub: 'Whatever brought you to this page, we are glad you’re here.' },
   { slug: 'food', title: 'Food', sub: 'Groceries at six Colorado Springs pantries to anyone in need.' },
   { slug: 'clothing', title: 'Clothing, Hygiene, Mail & More', sub: 'Westside CARES offers several services from its main office that can help you.' },
@@ -37,7 +37,7 @@ const cards = [
   { slug: 'referrals', title: 'Referrals', sub: 'The most frequently updated page on our site.' },
   { slug: 'hours', title: '2808 West Colorado Ave.', sub: 'Open Monday-Thursday, 9:30am-12:30pm. We prefer in-person inquiries.' },
   { slug: 'give-help', title: 'Give Help', sub: 'Whether you have time, talent, or treasure to offer our beloved community, we are glad you’re here.' },
-  { slug: 'donate', title: 'Make a gift', sub: 'A gift to charity is an investment in hope.' },
+  { slug: 'donate', title: 'Donate now', sub: 'A gift to charity is an investment in hope.' },
   { slug: 'volunteer', title: 'Volunteer', sub: 'The most precious gift of all: your time and talent!' },
   { slug: 'about', title: 'All About Westside CARES', sub: 'A collaboration of 20+ interfaith communities in El Paso County.' },
   { slug: 'leadership', title: 'Membership & Leadership', sub: 'Our member faith communities, executive board, and staff.' },

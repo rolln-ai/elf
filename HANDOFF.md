@@ -156,3 +156,5 @@ Still optional, for Haydn: connect Vercel's Git integration with production bran
 | 2026-12-01 | `e6aa6c2` (pushed): lead with people (science-led brief) | `dpl_6Gm6jfSwe22hCLUvwgg1QTxS3qHU` | https://elf.rolln.ai |
 | 2026-12-01 | `79c9308` (pushed): second refinement, lamplit workshop hero | `dpl_3R42thNdtF3kS363osfEyh5eYDxs` | https://elf.rolln.ai |
 | 2026-12-01 | `bd6960c` (pushed): v4, inside the workshop (shelf elf, tree, floor) | `dpl_8RgAbVyx2jDbyDqDUEoLqe3tj746` | https://elf.rolln.ai |
+| 2026-12-02 | `7a5a004` (pushed): Day 2 Westside CARES merged (#11) | `dpl_61j9ECfQzi8skJBf3ttcN2HoXejb` | https://elf.rolln.ai |
+| 2026-12-02 | `e605355` (pushed): Day 2 Westside CARES, Haydn's 6:15 PM edits, refreshed after captures (#14) | `dpl_3PRE4iXd8GzQUZJFG5e9zGMQN7Sj` | https://elf.rolln.ai |

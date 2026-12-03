@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import HelpAside from '../components/HelpAside.astro';
+import SafetyPlan from '../components/SafetyPlan.astro';
+import { page } from '../lib/data';
+import { md } from '../lib/md';
+const p = page('services');
+type Part = { heading: string; lead?: string; body: string };
+type Sec = { id: string; eyebrow?: string; heading: string; lead: string; body: string; parts: Part[] };
+---
+
+<Base title={p.title} description={p.description} crumbs={[['Services', '/services/']]} altHref="/es/">
+  <div class="wrap page-top help-layout">
+    <div>
+      <header class="page-head">
+        <h1 class="t-title">{p.headline}</h1>
+        <p class="t-voice">{p.lead}</p>
+      </header>
+      <div class="prose" style="margin-top:var(--space-6)" set:html={md(p.body)} />
+      <p class="note" style="margin-top:var(--space-6)">{p.callHeading} <a class="tnum" href="tel:+13033189989"><strong>303-318-9989</strong></a>. {p.callText}</p>
+      {
+        (p.sections as Sec[]).map((s) => (
+          <section class="help-block" id={s.id} aria-labelledby={`${s.id}-h`} style={s.id === 'crisis-line' ? 'margin-top:var(--space-12)' : undefined}>
+            {s.eyebrow && <p class="t-kicker">{s.eyebrow}</p>}
+            <h2 id={`${s.id}-h`}>{s.heading}</h2>
+            <p style="font-weight:600">{s.lead}</p>
+            <div class="prose" style="margin-top:var(--space-4)" set:html={md(s.body)} />
+            {s.parts.length > 0 && (
+              <div style="margin-top:var(--space-6)">
+                {s.parts.map((pt) => (
+                  <details class="disclose">
+                    <summary>{pt.heading}</summary>
+                    <div class="disclose__body prose">
+                      {pt.lead && <p style="font-weight:600">{pt.lead}</p>}
+                      <Fragment set:html={md(pt.body)} />
+                    </div>
+                  </details>
+                ))}
+              </div>
+            )}
+          </section>
+        ))
+      }
+      <section class="help-block" id="safety" aria-labelledby="safety-h">
+        <h2 id="safety-h">Safety Planning</h2>
+        <SafetyPlan variant="services" />
+      </section>
+      <section class="help-block" aria-label="From a survivor">
+        <blockquote class="quote">
+          <p>“{p.quote.text}”</p>
+          <footer>{p.quote.by}</footer>
+        </blockquote>
+      </section>
+    </div>
+    <HelpAside toc={[['Crisis Line', '#crisis-line'], ['Counseling & Advocacy', '#counseling'], ['Emergency Shelter', '#shelter'], ['Extended Stay Program', '#stay'], ['Safety Planning', '#safety']]} />
+  </div>
+</Base>

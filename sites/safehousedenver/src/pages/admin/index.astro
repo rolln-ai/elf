@@ -1,0 +1,26 @@
+---
+// Decap CMS admin. The bundle is vendored in public/admin/decap/ (see the
+// README there) so the admin CSP allows scripts from this site only, and it is
+// pinned with a Subresource Integrity hash. Bump both together.
+const DECAP_VERSION = '3.18.0';
+const DECAP_SRI = 'sha384-Vu0vdYOBhK+2KywHCtNZ9sCqpzkwx358AT6pCSg8om/clLoDzpWYF41jrtEk/WMM';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>SafeHouse Denver content editor</title>
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
+  </head>
+  <body>
+    <script
+      src={`/admin/decap/decap-cms.js?v=${DECAP_VERSION}`}
+      integrity={DECAP_SRI}
+      crossorigin="anonymous"
+      is:inline></script>
+  </body>
+</html>

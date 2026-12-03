@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import HelpAside from '../components/HelpAside.astro';
+import NationalLines from '../components/NationalLines.astro';
+import { page } from '../lib/data';
+import { mdInline } from '../lib/md';
+const p = page('browse-safely');
+---
+
+<Base title={p.title} description={p.description} crumbs={[['Browse more safely', '/browse-safely/']]}>
+  <div class="wrap page-top help-layout">
+    <div>
+      <header class="page-head">
+        <p class="crumb">Get help</p>
+        <h1 class="t-title">{p.headline}</h1>
+        <p class="t-voice">{p.lead}</p>
+        <p class="muted" style="margin-top:var(--space-2)">{p.leadNote} <a href="https://www.thehotline.org/" rel="noopener noreferrer">thehotline.org</a></p>
+      </header>
+      <section class="help-block" style="margin-top:var(--space-12)" id="exit" aria-labelledby="exit-h">
+        <h2 id="exit-h">{p.exitHeading}</h2>
+        <p set:html={mdInline(p.exitText)} />
+      </section>
+      <section class="help-block" id="limits" aria-labelledby="limits-h">
+        <h2 id="limits-h">{p.limitsHeading}</h2>
+        {
+          p.limits.map((l: { quote: string; source: string; url: string }) => (
+            <blockquote class="quote" style="margin-top:var(--space-4);max-width:none;font-style:normal">
+              <p>“{l.quote}”</p>
+              <footer>
+                <a href={l.url} rel="noopener noreferrer">{l.source}</a>
+              </footer>
+            </blockquote>
+          ))
+        }
+      </section>
+      <section class="help-block" id="tips" aria-labelledby="tips-h">
+        <h2 id="tips-h">{p.tipsHeading}</h2>
+        <ul style="margin-top:var(--space-3)">{p.tips.map((t: string) => <li>{t}</li>)}</ul>
+        <p style="margin-top:var(--space-4)">{p.closeTip}</p>
+        <p class="muted" style="margin-top:var(--space-2)">From <a href={p.tipsSource.url} rel="noopener noreferrer">{p.tipsSource.label}</a>.</p>
+      </section>
+      <section class="help-block" id="site" aria-labelledby="site-h">
+        <h2 id="site-h">{p.siteHeading}</h2>
+        <p>{p.site}</p>
+      </section>
+      <section class="help-block" id="other-help" aria-labelledby="other-h">
+        <h2 id="other-h">{p.nationalHeading}</h2>
+        <NationalLines />
+      </section>
+    </div>
+    <HelpAside toc={[['Quick exit on this site', '#exit'], ['What it can’t do', '#limits'], ['Leave less of a trail', '#tips'], ['Other ways to reach help', '#other-help']]} />
+  </div>
+</Base>

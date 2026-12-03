@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import HelpAside from '../components/HelpAside.astro';
+import NationalLines from '../components/NationalLines.astro';
+import { site, page } from '../lib/data';
+import { md } from '../lib/md';
+const p = page('someone-i-know-is-experiencing-abuse');
+---
+
+<Base title={p.title} description={p.description} crumbs={[['Someone I Know Is Experiencing Abuse', '/someone-i-know-is-experiencing-abuse/']]} altHref="/es/">
+  <div class="wrap page-top help-layout">
+    <div>
+      <header class="page-head">
+        <p class="crumb">Get help</p>
+        <h1 class="t-title">Someone I know is experiencing abuse</h1>
+        <p class="t-voice">{p.lead}</p>
+      </header>
+      <p class="note" style="margin-top:var(--space-6)">{site.emergency}</p>
+      <div class="prose" style="margin-top:var(--space-6)" set:html={md(p.body)} />
+      <section class="help-block" id="how" aria-labelledby="how-h" style="margin-top:var(--space-12)">
+        <h2 id="how-h">{p.howHeading}</h2>
+        <p class="muted">{p.howLead}</p>
+        <ol class="rows" style="margin-top:var(--space-6);list-style:none">
+          {
+            p.steps.map((s: { heading: string; text: string }) => (
+              <li>
+                <h3>{s.heading}</h3>
+                <p style="color:var(--ink)">{s.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+      <section class="help-block" id="other-help" aria-labelledby="other-h">
+        <h2 id="other-h">Other ways to reach help</h2>
+        <NationalLines />
+      </section>
+      <section class="help-block" aria-label="From a survivor">
+        <blockquote class="quote">
+          <p>“{p.quote.text}”</p>
+          <footer>{p.quote.by}</footer>
+        </blockquote>
+        <p style="margin-top:var(--space-8)"><a href="/what-is-dv/">What is DV?</a> · <a href="/browse-safely/">Browse more safely</a></p>
+      </section>
+    </div>
+    <HelpAside toc={[['How to help', '#how'], ['Other ways to reach help', '#other-help']]} />
+  </div>
+</Base>

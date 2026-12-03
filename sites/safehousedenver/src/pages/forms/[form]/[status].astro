@@ -1,0 +1,37 @@
+---
+// Where /api/forms/[form] sends people after they submit.
+import Base from '../../../layouts/Base.astro';
+import { FORMS } from '../../../lib/forms';
+import { site } from '../../../lib/data';
+
+export function getStaticPaths() {
+  return Object.keys(FORMS).flatMap((form) => ['sent', 'unavailable', 'invalid'].map((status) => ({ params: { form, status } })));
+}
+const def = FORMS[Astro.params.form!];
+const status = Astro.params.status as 'sent' | 'unavailable' | 'invalid';
+---
+
+<Base title={def.title} description={def.title} noCanonical noindex quietCallbar>
+  <section class="wrap page-top reading">
+    <p class="crumb">{def.title}</p>
+    {status === 'sent' && <h1 class="t-title">Thank you. Your message was sent.</h1>}
+    {
+      status === 'unavailable' && (
+        <>
+          <h1 class="t-title">This form isn’t connected yet</h1>
+          <p class="t-voice">Please call the {site.infoLine.label} at <a class="tnum" href={`tel:${site.infoLine.tel}`}>{site.infoLine.display}</a>.</p>
+        </>
+      )
+    }
+    {
+      status === 'invalid' && (
+        <>
+          <h1 class="t-title">Some fields need another look</h1>
+          <p class="t-voice">Please go back, fill in the required fields and send it again.</p>
+        </>
+      )
+    }
+    <p class="note" style="margin-top:var(--space-6)">{site.emergency} {site.confidential}</p>
+    <p style="margin-top:var(--space-6)"><a href={`${def.page}#${def.anchor}`}>Back to the {def.title} form</a></p>
+  </section>
+</Base>

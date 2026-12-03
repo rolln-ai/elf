@@ -1,0 +1,18 @@
+---
+// Phones and tablets below 860px: the crisis line fixed to the bottom of the
+// screen. On pages whose own button is the one filled action (donate, forms)
+// it is an outline button so there is still one plum fill per view.
+import { site } from '../lib/data';
+interface Props {
+  lang?: 'en' | 'es';
+  quiet?: boolean;
+}
+const { lang = 'en', quiet = false } = Astro.props;
+const es = lang === 'es';
+---
+
+<div class="callbar">
+  <a class={`btn ${quiet ? 'btn--outline' : 'btn--primary'}`} href={`tel:${site.crisisLine.tel}`}>
+    <span>{es ? 'Llamar 24/7' : 'Call 24/7'}</span> <span class="tnum">{site.crisisLine.display}</span>
+  </a>
+</div>

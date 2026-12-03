@@ -1,0 +1,85 @@
+---
+// Spanish crisis page. Two kinds of text, kept visibly apart:
+//  1. Quoted from the National Domestic Violence Hotline's own Spanish site
+//     (espanol.thehotline.org), credited.
+//  2. SafeHouse Denver's English help text, machine-assisted draft
+//     translations marked "Borrador" on the page. SafeHouse Denver has no
+//     Spanish web copy; a native speaker on their staff must review these
+//     before launch (HANDOFF.md, "Spanish").
+import Base from '../../layouts/Base.astro';
+import Roofline from '../../components/Roofline.astro';
+import { site } from '../../lib/data';
+const hotline = 'https://espanol.thehotline.org/';
+---
+
+<Base title="Ayuda en español" description="Línea de crisis las 24 horas de SafeHouse Denver: (303) 318-9989. Servicios en inglés y español." lang="es" altHref="/">
+  <div class="wrap page-top">
+    <p class="note" lang="en" style="max-width:none">
+      <span class="draft-flag">Draft</span> Text marked <strong>Borrador</strong> is a machine-assisted draft of SafeHouse Denver’s English help pages, for SafeHouse Denver to review. It is not SafeHouse Denver’s own translation. Quoted text from the National Domestic Violence Hotline is marked with its source.
+    </p>
+    <section class="home-hero section" aria-labelledby="es-h">
+      <div>
+        <Roofline />
+        <p><span class="draft-flag">Borrador</span></p>
+        <h1 id="es-h" class="t-statement" style="max-width:20ch">Le escucharemos, le creeremos y le apoyaremos.</h1>
+        <p class="t-voice"><span class="draft-flag">Borrador</span> Cuando alguien llama a nuestra Línea de Crisis, habla con una Defensora de Violencia Doméstica de SafeHouse. Los servicios están disponibles en inglés y en español.</p>
+      </div>
+      <div class="call-panel">
+        <p class="t-kicker">Línea de crisis las 24 horas</p>
+        <a class="call-panel__num t-phone" href={`tel:${site.crisisLine.tel}`}>{site.crisisLine.display}</a>
+        <div class="call-panel__actions">
+          <a class="btn btn--primary call-panel__btn" href={`tel:${site.crisisLine.tel}`}>Llamar 24/7</a>
+        </div>
+        <div class="call-panel__notes muted">
+          <p>“Por favor, llama al 9-1-1 si se siente en peligro inmediato o en una situación que amenaza la vida.” <a href={hotline} rel="noopener noreferrer">Línea Nacional sobre la Violencia Doméstica</a></p>
+          <p>Línea de información: <a class="tnum" href={`tel:${site.infoLine.tel}`}>{site.infoLine.display}</a></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="reading section">
+      <section class="rule-top" aria-labelledby="llamar-h">
+        <h2 id="llamar-h" class="t-heading"><span class="draft-flag">Borrador</span> Hablar con una Defensora</h2>
+        <dl class="def-list" style="margin-top:var(--space-4)">
+          <dt>¿Con quién voy a hablar?</dt>
+          <dd>Cuando alguien llama a nuestra Línea de Crisis, habla con una Defensora de Violencia Doméstica de SafeHouse.</dd>
+          <dt>¿Cómo me puede ayudar una Defensora?</dt>
+          <dd>Las personas sobrevivientes pueden recibir consejería o servicios de albergue, referencias de vivienda o apoyo emocional inmediato. Sobre todo, le escucharemos, le creeremos y le apoyaremos.</dd>
+        </dl>
+      </section>
+
+      <section class="section rule-top" aria-labelledby="servicios-h">
+        <h2 id="servicios-h" class="t-heading"><span class="draft-flag">Borrador</span> Nuestros servicios</h2>
+        <ul style="margin-top:var(--space-3)">
+          <li>Línea de Crisis e Información las 24 horas</li>
+          <li>Centro de Consejería y Defensa (servicios sin residencia)</li>
+          <li>Albergue de Emergencia</li>
+          <li>Programa de Estadía Extendida</li>
+          <li>Plan de seguridad</li>
+        </ul>
+        <p style="margin-top:var(--space-3)">El primer paso para recibir cualquiera de nuestros servicios es hablar con una Defensora, las 24 horas del día, los 7 días de la semana. Los servicios son 100% gratuitos.</p>
+        <p style="margin-top:var(--space-3)" lang="en"><a href="/services/">Services (in English)</a> · <a href="/im-experiencing-abuse/">I’m experiencing abuse (in English)</a></p>
+      </section>
+
+      <section class="section rule-top" id="navegar" aria-labelledby="navegar-h">
+        <h2 id="navegar-h" class="t-heading">Navegar de forma más segura</h2>
+        <blockquote class="quote" style="margin-top:var(--space-4);max-width:none;font-style:normal">
+          <p>“¡Alerta de seguridad! El uso de Internet puede ser monitoreado y es imposible de eliminar por completo.”</p>
+          <p style="margin-top:var(--space-3)">“Su historial de búsqueda nunca se puede borrar por completo de una computadora o dispositivo, incluso si navega en modo «privado» o «incógnito».”</p>
+          <footer><a href="https://espanol.thehotline.org/plan-de-seguridad/internet/" rel="noopener noreferrer">Línea Nacional sobre la Violencia Doméstica</a></footer>
+        </blockquote>
+        <p style="margin-top:var(--space-4)"><span class="draft-flag">Borrador</span> El botón «Salida rápida», arriba a la derecha, abre el pronóstico del tiempo del Servicio Meteorológico Nacional. También puede pulsar Escape dos veces.</p>
+      </section>
+
+      <section class="section rule-top" aria-labelledby="nacional-h">
+        <h2 id="nacional-h" class="t-heading">Línea Nacional sobre la Violencia Doméstica</h2>
+        <blockquote class="quote" style="margin-top:var(--space-4);max-width:none;font-style:normal">
+          <p>“Estamos aquí para usted.”</p>
+          <p style="margin-top:var(--space-3)">“Llame 1.800.799.SAFE (7233)”</p>
+          <footer><a href={hotline} rel="noopener noreferrer">espanol.thehotline.org</a></footer>
+        </blockquote>
+        <p style="margin-top:var(--space-3)"><a class="link-action tnum" href="tel:+18007997233">1.800.799.SAFE (7233)</a></p>
+      </section>
+    </div>
+  </div>
+</Base>

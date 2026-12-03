@@ -1,0 +1,25 @@
+---
+// Fixed at the top right of every page, above every other layer
+// (tokens.css --z-exit): the crisis line from 860px, and Quick exit at every
+// width. Quick exit is a plain link to a neutral page, so it works with
+// JavaScript off; the inline script in Base.astro adds the instant blank,
+// location.replace() and the Esc×2 / Shift×3 shortcuts.
+import { site, safety } from '../lib/data';
+interface Props {
+  lang?: 'en' | 'es';
+}
+const { lang = 'en' } = Astro.props;
+const es = lang === 'es';
+---
+
+<div class="fixed-tools">
+  <a class="fixed-call" href={`tel:${site.crisisLine.tel}`}>
+    <span>{es ? 'Línea de crisis 24 horas' : '24-Hour Crisis Line'}</span>
+    <strong class="tnum">{site.crisisLine.display}</strong>
+  </a>
+  <a class="quick-exit" id="quick-exit" href={safety.exitUrl} rel="nofollow noreferrer" data-quick-exit>
+    <span>{es ? safety.esExitLabel : safety.exitLabel}</span>
+    <span class="quick-exit__x" aria-hidden="true">×</span>
+    <span class="sr-only">{es ? ': sale de este sitio ahora. También puede pulsar Escape dos veces.' : ': leave this site now. You can also press Escape twice, or Shift three times.'}</span>
+  </a>
+</div>

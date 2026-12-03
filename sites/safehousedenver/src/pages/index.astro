@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import Roofline from '../components/Roofline.astro';
+import { site, figures, page, money } from '../lib/data';
+import { allNews, fmtDate, isoDate } from '../lib/news';
+
+const home = page('home');
+const services = page('services');
+const news = (await allNews()).slice(0, 3);
+---
+
+<Base title="SafeHouse Denver" description={home.description} altHref="/es/">
+  <section class="wrap page-top home-hero" aria-labelledby="statement">
+    <div>
+      <Roofline />
+      <h1 id="statement" class="t-statement">You will be heard, believed and supported.</h1>
+      <p class="t-voice">When someone calls our Crisis Line, they speak to a SafeHouse Domestic Violence Advocate.</p>
+    </div>
+    <div class="call-panel">
+      <p class="t-kicker">{site.crisisLine.label}</p>
+      <a class="call-panel__num t-phone" href={`tel:${site.crisisLine.tel}`}>{site.crisisLine.display}</a>
+      <div class="call-panel__actions">
+        <a class="btn btn--primary call-panel__btn" href={`tel:${site.crisisLine.tel}`}>Call 24/7</a>
+        <a class="link-action" href="/im-experiencing-abuse/#advocate">What happens when you call</a>
+      </div>
+      <div class="call-panel__notes muted">
+        <p>Services are offered 100% free of charge to survivors, in English and Spanish.</p>
+        <p>If you are in immediate danger, call <a href="tel:911">911</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-label="Where to start">
+    <ul class="doors">
+      <li class="door">
+        <h2>I’m experiencing abuse</h2>
+        <p>You are not alone! We are here for you.</p>
+        <a class="door__action" href="/im-experiencing-abuse/">Get help</a>
+      </li>
+      <li class="door">
+        <h2>Someone I know is experiencing abuse</h2>
+        <p>Do you know someone who is in an abusive relationship? Our Advocates can help you support them.</p>
+        <a class="door__action" href="/someone-i-know-is-experiencing-abuse/">Help someone</a>
+      </li>
+      <li class="door">
+        <h2>Support SafeHouse</h2>
+        <p>Your gift of {money(100)} covers 1 night of emergency shelter for a survivor fleeing violence.</p>
+        <a class="door__action" href="/donate/">Ways to give</a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="wrap section split" aria-labelledby="what-we-do">
+    <h2 id="what-we-do">What we do</h2>
+    <div>
+      <p class="prose">{site.summary}</p>
+      <ul class="rows" style="margin-top:var(--space-6)">
+        {
+          services.sections.map((s: { id: string; heading: string; summary: string }) => (
+            <li>
+              <h3>
+                <a href={`/services/#${s.id}`}>{s.heading}</a>
+              </h3>
+              <p>{s.summary}</p>
+            </li>
+          ))
+        }
+        <li>
+          <h3><a href="/services/#safety">Safety Planning</a></h3>
+          <p>A personalized, practical process that helps survivors prepare for and respond to danger.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="figures">
+    <div class="figures-row">
+      <h2 id="figures" class="t-kicker" style="font-family:var(--font-ui)">In {figures.year}</h2>
+      {
+        figures.items.map((f) => (
+          <p class="figure">
+            <span class="figure__value figures">{f.value}</span>
+            <span class="figure__label">{f.label.toLowerCase()}</span>
+          </p>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap section split" aria-labelledby="latest-news">
+    <h2 id="latest-news">From the News/Blog</h2>
+    <div>
+      <ul class="news-list">
+        {
+          news.map((n) => (
+            <li>
+              <time class="tnum" datetime={isoDate(n.data.date)}>{fmtDate(n.data.date)}</time>
+              <a href={`/news/${n.id}/`}>{n.data.title}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <p style="margin-top:var(--space-4)"><a class="link-action" href="/news/">All news</a></p>
+    </div>
+  </section>
+</Base>

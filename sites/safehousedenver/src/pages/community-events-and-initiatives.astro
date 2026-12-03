@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { site, page } from '../lib/data';
+import { md, mdInline } from '../lib/md';
+const p = page('community-events-and-initiatives');
+const now = Date.now();
+// Upcoming events stay listed until they end (or 12 hours after they start).
+const events = (await getCollection('events'))
+  .filter((e) => (e.data.end ?? new Date(e.data.start.getTime() + 12 * 3600e3)).getTime() > now)
+  .sort((a, b) => a.data.start.getTime() - b.data.start.getTime());
+---
+
+<Base title={p.title} description={p.description} crumbs={[['Community Events and Initiatives', '/community-events-and-initiatives/']]}>
+  <div class="wrap page-top reading">
+    <header class="page-head">
+      <p class="crumb">Get involved</p>
+      <h1 class="t-title">{p.headline}</h1>
+    </header>
+    <div class="prose" style="margin-top:var(--space-6)" set:html={md(p.body)} />
+    <section class="section" aria-labelledby="events-h">
+      <h2 id="events-h" class="t-heading">{p.eventsHeading}</h2>
+      {events.length === 0 && <p style="margin-top:var(--space-3)">{p.noEvents}</p>}
+      <ul class="rows" style="margin-top:var(--space-4)">
+        {
+          events.map((e) => (
+            <li data-ends={(e.data.end ?? new Date(e.data.start.getTime() + 12 * 3600e3)).toISOString()}>
+              <h3>{e.data.title}</h3>
+              <p class="tnum" style="color:var(--ink)"><strong>Date:</strong> {e.data.when}</p>
+              <p style="color:var(--ink)"><strong>Where:</strong> {e.data.location}</p>
+              <p>{e.data.summary}</p>
+              {e.data.links.map((l) => (
+                <p><a class="link-action" href={l.url} rel="noopener noreferrer">{l.label}</a></p>
+              ))}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    <section class="section rule-top" aria-labelledby="init-h">
+      <h2 id="init-h" class="t-heading">{p.initiativesHeading}</h2>
+      <h3 style="font-size:1.1875rem;margin-top:var(--space-6)">{p.kingSoopers.heading}</h3>
+      <p style="margin-top:var(--space-2)">{p.kingSoopers.text}</p>
+      <p style="margin-top:var(--space-2)" set:html={mdInline(p.kingSoopers.signup)} />
+      <p><a class="link-action" href={site.links.kingSoopers} rel="noopener noreferrer">Sign up for King Soopers Community Rewards</a></p>
+    </section>
+  </div>
+</Base>

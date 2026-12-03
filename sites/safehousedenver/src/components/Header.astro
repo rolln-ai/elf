@@ -1,51 +1,74 @@
 ---
-// Site header: logo, the help-first navigation and one Donate button.
-// Desktop shows the five sections with their pages in a plain list on hover
-// or focus; phones get a Menu disclosure (a <details>, so it works without
-// JavaScript). The header scrolls away; the safety bar above it stays.
+// 60px header, not sticky (Quick exit and the call bar are the fixed things).
+// From 1100px: five text links and the language pill. Below: logo, language
+// pill and a Menu disclosure that opens a full-screen list (shown, not slid;
+// a <details>, so it works without JavaScript). Quick exit stays above it.
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/safehouse-logo.webp';
 import { nav } from '../lib/data';
 
 interface Props {
   lang?: 'en' | 'es';
+  altHref?: string;
 }
-const { lang = 'en' } = Astro.props;
+const { lang = 'en', altHref } = Astro.props;
 const es = lang === 'es';
 const path = Astro.url.pathname;
-const current = (href: string) => (href.split('#')[0] === path ? 'page' : undefined);
+const top = [
+  { label: 'Get help', href: '/im-experiencing-abuse/', match: ['/im-experiencing-abuse/', '/someone-i-know-is-experiencing-abuse/', '/browse-safely/'] },
+  { label: 'Services', href: '/services/', match: ['/services/', '/what-is-dv/', '/resources/'] },
+  { label: 'Get involved', href: '/community-events-and-initiatives/', match: ['/community-events-and-initiatives/', '/in-kind-donations/', '/careers/'] },
+  { label: 'About', href: '/about/', match: ['/about/', '/news/', '/contact-us/'] },
+];
+const isCurrent = (m: string[]) => (m.some((p) => path === p || (p === '/news/' && path.startsWith('/news/'))) ? 'page' : undefined);
+const enHref = es ? (altHref ?? '/') : path;
+const esHref = es ? path : (altHref ?? '/es/');
 ---
 
 <header class="site-header">
   <div class="site-header__inner wrap">
     <a class="site-header__logo" href={es ? '/es/' : '/'}>
-      <Image src={logo} alt="SafeHouse Denver home" width={180} loading="eager" />
+      <Image src={logo} alt={es ? 'SafeHouse Denver, inicio' : 'SafeHouse Denver home'} height={40} densities={[1, 2]} loading="eager" />
     </a>
-    <nav class="site-nav" aria-label={es ? 'Principal' : 'Main'} lang="en">
-      <details class="site-nav__menu" data-menu>
-        <summary class="site-nav__toggle">{es ? 'Menú' : 'Menu'}</summary>
-        <ul class="site-nav__list">
+    <nav class="site-nav" aria-label={es ? 'Principal' : 'Main'}>
+      <ul class="site-nav__links" lang="en">
+        {
+          top.map((t) => (
+            <li>
+              <a href={t.href} aria-current={isCurrent(t.match)}>
+                {t.label}
+              </a>
+            </li>
+          ))
+        }
+        <li><a class="site-nav__donate" href="/donate/" aria-current={path === '/donate/' ? 'page' : undefined}>Donate</a></li>
+      </ul>
+      <div class="lang-switch" role="group" aria-label={es ? 'Idioma' : 'Language'}>
+        <a href={enHref} lang="en" hreflang="en" aria-current={es ? undefined : 'true'}>English</a>
+        <a href={esHref} lang="es" hreflang="es" aria-current={es ? 'true' : undefined}>Español</a>
+      </div>
+      <details class="site-menu" data-menu>
+        <summary>{es ? 'Menú' : 'Menu'}</summary>
+        <div class="site-menu__panel" lang="en">
+          <button type="button" class="site-menu__close" data-menu-close>{es ? 'Cerrar menú' : 'Close menu'}</button>
           {
             nav.map((item) => (
-              <li class="site-nav__item">
-                <a class="site-nav__top" href={item.href} aria-current={current(item.href)}>
-                  {item.label}
-                </a>
-                <ul class="site-nav__sub">
+              <>
+                <h2>{item.label}</h2>
+                <ul>
                   {item.children.map((c) => (
                     <li>
-                      <a href={c.href} aria-current={current(c.href)}>
-                        {c.label}
-                      </a>
+                      <a href={c.href}>{c.label}</a>
                     </li>
                   ))}
                 </ul>
-              </li>
+              </>
             ))
           }
-        </ul>
+          <h2>Donate</h2>
+          <ul><li><a href="/donate/">Ways to Give</a></li></ul>
+        </div>
       </details>
     </nav>
-    <a class="btn btn--primary site-header__donate" href="/donate/">Donate</a>
   </div>
 </header>

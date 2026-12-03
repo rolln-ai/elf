@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import HelpAside from '../components/HelpAside.astro';
+import { page } from '../lib/data';
+import { md, mdInline } from '../lib/md';
+const p = page('resources');
+const e = p.education;
+---
+
+<Base title={p.title} description={p.description} crumbs={[['Resources', '/resources/']]}>
+  <div class="wrap page-top help-layout">
+    <div>
+      <header class="page-head">
+        <p class="crumb">Prevention &amp; Education</p>
+        <h1 class="t-title">{p.headline}</h1>
+        <p class="t-voice">{p.lead}</p>
+      </header>
+      <section class="help-block" id={e.id} aria-labelledby="ce-h" style="margin-top:var(--space-12)">
+        <h2 id="ce-h">{e.heading}</h2>
+        <p style="font-weight:600">{e.lead}</p>
+        <p style="margin-top:var(--space-4)">{e.body}</p>
+        <div style="margin-top:var(--space-6)">
+          {
+            e.trainings.map((t: { title: string; text: string; time: string; audience: string; donation: string[] }) => (
+              <details class="disclose">
+                <summary>{t.title}</summary>
+                <div class="disclose__body prose">
+                  <p>{t.text}</p>
+                  <p><strong>Approximate Time Needed:</strong> {t.time}</p>
+                  <p><strong>Target Audience:</strong> {t.audience}</p>
+                  <p><strong>Suggested Donation*:</strong></p>
+                  <ul class="tnum">{t.donation.map((d) => <li>{d}</li>)}</ul>
+                </div>
+              </details>
+            ))
+          }
+        </div>
+        <p class="muted" style="margin-top:var(--space-4)" set:html={mdInline(e.donationNote)} />
+        <h3 class="t-heading" style="margin-top:var(--space-8)">{e.moreHeading}</h3>
+        <p style="margin-top:var(--space-2)" set:html={mdInline(e.more)} />
+      </section>
+      <section class="help-block" id="external" aria-labelledby="ext-h">
+        <h2 id="ext-h">{p.external.heading}</h2>
+        <p>{p.external.lead}</p>
+        <ul class="links-list" style="margin-top:var(--space-4)">
+          {
+            p.external.links.map((l: { label: string; url: string }) => (
+              <li>
+                <a href={l.url} rel="noopener noreferrer">{l.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="prose" style="margin-top:var(--space-4)" set:html={md(p.external.after)} />
+      </section>
+    </div>
+    <HelpAside toc={[['Community Education', '#community-education'], ['External Resources', '#external']]} />
+  </div>
+</Base>

@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, page } from '../lib/data';
+import { FORMS } from '../lib/forms';
+const p = page('contact-us');
+const f = FORMS.contact;
+---
+
+<Base title={p.title} description={p.description} crumbs={[['Contact Us', '/contact-us/']]} quietCallbar>
+  <div class="wrap page-top reading">
+    <header class="page-head">
+      <h1 class="t-title">{p.headline}</h1>
+      <p class="t-voice" style="max-width:none">{p.lead}</p>
+    </header>
+    <p class="note" style="margin-top:var(--space-6)">{p.helpFirst}</p>
+    <ul class="links-list tnum" style="margin-top:var(--space-6)">
+      <li><a href={`tel:${site.crisisLine.tel}`}>{site.crisisLine.label}: &nbsp;{site.crisisLine.display}</a></li>
+      <li><a href={`tel:${site.infoLine.tel}`}>{site.infoLine.label}: &nbsp;{site.infoLine.display}</a></li>
+    </ul>
+    <section class="section rule-top" id={f.anchor} aria-labelledby="form-h">
+      <h2 id="form-h" class="t-heading">Send a message</h2>
+      <p class="muted" style="margin-top:var(--space-2)">Email can be read by anyone with access to your account. If that isn’t safe, call instead.</p>
+      <form method="post" action={`/api/forms/${f.id}/`} style="max-width:32rem">
+        {
+          f.fields.map((x) => (
+            <div class="field">
+              <label for={`f-${x.name}`}>{x.label}{x.required ? '' : ' (optional)'}</label>
+              {x.type === 'textarea' ? (
+                <textarea id={`f-${x.name}`} name={x.name} required={x.required} maxlength={x.maxLength} />
+              ) : (
+                <input id={`f-${x.name}`} name={x.name} type={x.type} required={x.required} maxlength={x.maxLength} autocomplete={x.autocomplete} />
+              )}
+            </div>
+          ))
+        }
+        <div class="sr-only" aria-hidden="true">
+          <label for="f-website">Leave this empty</label>
+          <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <p style="margin-top:var(--space-6)"><button class="btn btn--primary" type="submit">{f.submit}</button></p>
+      </form>
+    </section>
+  </div>
+</Base>

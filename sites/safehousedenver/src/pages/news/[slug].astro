@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import { allNews, fmtDate, isoDate } from '../../lib/news';
+
+export async function getStaticPaths() {
+  return (await allNews()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const giving = /donat|gift|give|fundrais|gala|tax credit/i.test(d.title + ' ' + d.summary);
+---
+
+<Base
+  title={d.title}
+  description={d.summary.slice(0, 155)}
+  crumbs={[['News', '/news/'], [d.title, `/news/${post.id}/`]]}
+  jsonLd={[{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, datePublished: isoDate(d.date), author: { '@type': 'Organization', name: 'SafeHouse Denver' }, publisher: { '@id': 'https://www.safehouse-denver.org/#org' } }]}
+>
+  <article class="wrap page-top post">
+    <p class="crumb"><a href="/news/">News</a></p>
+    <h1 class="t-title">{d.title}</h1>
+    <p class="muted tnum" style="margin-top:var(--space-3)"><time datetime={isoDate(d.date)}>{fmtDate(d.date)}</time>{d.author && ` · ${d.author}`}</p>
+    {d.image && <Image class="cover" style="margin-top:var(--space-8)" src={d.image} widths={[400, 672, 1000, 1344]} sizes="(min-width: 760px) 672px, 100vw" alt={d.imageAlt} />}
+    <div class="prose" style="margin-top:var(--space-8)">
+      <Content />
+    </div>
+    {giving && <p style="margin-top:var(--space-10)"><a class="btn btn--primary" href="/donate/">Donate</a></p>}
+    <p style="margin-top:var(--space-8)"><a href="/news/">All news</a></p>
+  </article>
+</Base>

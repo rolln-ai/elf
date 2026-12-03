@@ -1,0 +1,17 @@
+---
+// Non-blocking safety alert on every page (playbook DV section A.8): a line in
+// the page flow, never a pop-up, so it can't cover Quick exit.
+import { safety } from '../lib/data';
+interface Props {
+  lang?: 'en' | 'es';
+}
+const { lang = 'en' } = Astro.props;
+const es = lang === 'es';
+---
+
+<aside class="safety-alert" aria-label={es ? 'Alerta de seguridad' : 'Safety alert'}>
+  <p>
+    <span>{es ? safety.esAlert : safety.alert}</span>
+    {' '}<a href={es ? '/es/#navegar' : '/browse-safely/'}>{es ? safety.esAlertLink : safety.alertLink}</a>
+  </p>
+</aside>

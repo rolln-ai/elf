@@ -1,0 +1,51 @@
+---
+// Site header: logo, the help-first navigation and one Donate button.
+// Desktop shows the five sections with their pages in a plain list on hover
+// or focus; phones get a Menu disclosure (a <details>, so it works without
+// JavaScript). The header scrolls away; the safety bar above it stays.
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/safehouse-logo.webp';
+import { nav } from '../lib/data';
+
+interface Props {
+  lang?: 'en' | 'es';
+}
+const { lang = 'en' } = Astro.props;
+const es = lang === 'es';
+const path = Astro.url.pathname;
+const current = (href: string) => (href.split('#')[0] === path ? 'page' : undefined);
+---
+
+<header class="site-header">
+  <div class="site-header__inner wrap">
+    <a class="site-header__logo" href={es ? '/es/' : '/'}>
+      <Image src={logo} alt="SafeHouse Denver home" width={180} loading="eager" />
+    </a>
+    <nav class="site-nav" aria-label={es ? 'Principal' : 'Main'} lang="en">
+      <details class="site-nav__menu" data-menu>
+        <summary class="site-nav__toggle">{es ? 'Menú' : 'Menu'}</summary>
+        <ul class="site-nav__list">
+          {
+            nav.map((item) => (
+              <li class="site-nav__item">
+                <a class="site-nav__top" href={item.href} aria-current={current(item.href)}>
+                  {item.label}
+                </a>
+                <ul class="site-nav__sub">
+                  {item.children.map((c) => (
+                    <li>
+                      <a href={c.href} aria-current={current(c.href)}>
+                        {c.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+    </nav>
+    <a class="btn btn--primary site-header__donate" href="/donate/">Donate</a>
+  </div>
+</header>

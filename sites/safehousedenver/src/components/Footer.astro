@@ -1,0 +1,56 @@
+---
+import { site, nav } from '../lib/data';
+import DemoNote from './DemoNote.astro';
+import { indexable } from '../lib/indexing';
+interface Props {
+  lang?: 'en' | 'es';
+}
+const { lang = 'en' } = Astro.props;
+const es = lang === 'es';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__help">
+      <p class="site-footer__eyebrow">{es ? 'Ayuda las 24 horas' : 'Help, 24 hours a day'}</p>
+      <p class="site-footer__call">
+        <a href={`tel:${site.crisisLine.tel}`}><span>{site.crisisLine.label}</span> <strong class="tnum">{site.crisisLine.display}</strong></a>
+      </p>
+      <p class="site-footer__call site-footer__call--info">
+        <a href={`tel:${site.infoLine.tel}`}><span>{site.infoLine.label}</span> <strong class="tnum">{site.infoLine.display}</strong></a>
+      </p>
+      <p class="site-footer__911">{site.emergency}</p>
+    </div>
+    <div class="site-footer__support">
+      <h2 class="site-footer__h">Support Survivors</h2>
+      <p>{site.footerSupport}</p>
+      <p><a class="btn btn--secondary" href="/donate/">Donate</a></p>
+    </div>
+    <nav class="site-footer__nav" aria-label="Footer" lang="en">
+      {
+        nav.map((item) => (
+          <div>
+            <h2 class="site-footer__h">{item.label}</h2>
+            <ul>
+              {item.children.map((c) => (
+                <li>
+                  <a href={c.href}>{c.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
+    <div class="site-footer__meta">
+      <ul class="site-footer__social" aria-label="SafeHouse Denver on social media">
+        <li><a href={site.social.facebook} rel="noopener noreferrer">Facebook</a></li>
+        <li><a href={site.social.instagram} rel="noopener noreferrer">Instagram</a></li>
+        <li><a href={site.social.linkedin} rel="noopener noreferrer">LinkedIn</a></li>
+      </ul>
+      <p>© SafeHouse Denver {year} · <a href="/browse-safely/">Privacy and browsing safely</a> · <a href="/es/" lang="es" hreflang="es">Español</a></p>
+    </div>
+    {!indexable && <DemoNote variant="footer" />}
+  </div>
+</footer>

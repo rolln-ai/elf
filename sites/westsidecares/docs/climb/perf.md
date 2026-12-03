@@ -2,6 +2,23 @@
 
 **Final: no climb.** Haydn had the scroll animation removed, and the static band from `9d5dca4` is back. The v4, v3b, v3, v1 and v2 measurements below are history.
 
+## Live, after the deploy (`dpl_AhQ4UPvU9ReF4eVwTMaaswRWaKmx`), Wednesday, Dec 2, 2026, about 6 PM
+
+https://westsidecares.elf.rolln.ai/, Lighthouse 13.6.0, three runs each:
+
+| | Mobile | Desktop |
+| --- | --- | --- |
+| Performance | 99, 100, 100 | 100, 100, 100 |
+| LCP | 1.80, 1.69, 1.69 s | 0.40, 0.36, 0.33 s |
+| CLS | 0, 0.0007, 0 | 0, 0, 0.0032 |
+| TBT | 0 ms | 0 ms |
+| FCP | 1.09, 0.98, 0.98 s | 0.29, 0.29, 0.30 s |
+| Accessibility, best practices | 100, 100 | 100, 100 |
+| SEO | 69 (`is-crawlable`: the preview's intended `noindex`) | 69 |
+
+- **axe-core 4.14.1 and 4.10.3:** 0 violations at 1440 and 390.
+- **Redirects:** `check-redirects.mjs` with `--alias https://elf-westsidecares.vercel.app` found 1,070 paths, 2,702 requests, 0 failed, 0 chains, 0 platform 308s ([../redirect-check.md](../redirect-check.md)).
+
 ## Final static home page, measured Wednesday, Dec 2, 2026 (America/Denver), on localhost
 
 The build is served by `node scripts/serve-local.mjs` (port 4330), with Lighthouse 13.6.0 and Playwright's Chromium, three runs each. It is not deployed.

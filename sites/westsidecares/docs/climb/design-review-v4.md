@@ -59,7 +59,14 @@ Engineering:
 
 If the redrawn trail still reads as a scribble at 1440, 1024, 390 or 320 after a genuine attempt, remove it and ship the ranges alone. The reviewer says that would score higher than the current version. Judge with 3x zooms, not thumbnails.
 
-## Spacing review of the static page (`c441133`)
+## Spacing reviews of the static page
+
+- Round 1, `c441133`, narrow FAIL: [design-review-v4-spacing.md](design-review-v4-spacing.md).
+- Round 2, `ac158fb`, PASS (Neighbors 9, pull quote 9, whole-page rhythm 8, phone 9, overall 9): [design-review-v4-spacing-round2.md](design-review-v4-spacing-round2.md).
+
+The preview was then deployed as `dpl_AhQ4UPvU9ReF4eVwTMaaswRWaKmx`.
+
+### Round 1 summary (`c441133`)
 
 An independent spacing-only review (Claude Fable 5.2) after the climb was removed. **Verdict: a narrow FAIL.** Every score had to be 8 or more.
 

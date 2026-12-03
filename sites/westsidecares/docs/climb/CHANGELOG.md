@@ -2,7 +2,20 @@
 
 All on Wednesday, Dec 2, 2026 (America/Denver), branch `t3/day-02-westsidecares`.
 
-## Spacing review fixes (not deployed)
+## Deployed: the static home page (`dpl_AhQ4UPvU9ReF4eVwTMaaswRWaKmx`)
+
+The spacing re-review of `ac158fb` passed: Neighbors 9, pull quote 9, whole-page rhythm 8, phone 9, overall 9 ([design-review-v4-spacing-round2.md](design-review-v4-spacing-round2.md)). Deployed by hand to `elf-westsidecares` and served at https://westsidecares.elf.rolln.ai/.
+
+- **Live checks:**
+  - The home page is byte-identical to the local build: no climb code, the pull quote present.
+  - Security headers are identical to the previous deployment, and the CSP matches `vercel.json`. `X-Robots-Tag: noindex, nofollow` is still sent.
+  - Both `*.vercel.app` aliases answer one 301 to the custom domain.
+- **Redirects:** 1,070 paths, 2,702 requests, 0 failed, 0 chains, 0 platform 308s.
+- **Lighthouse:** mobile 99 to 100, desktop 100.
+- **axe:** 0 violations at 1440 and 390.
+- **Evidence:** live captures in `evidence-v4/v4-live-*`. Ledger updated: 390,326,112 tokens, $160.87.
+
+## Spacing review fixes (`ac158fb`)
 
 The spacing review of `c441133` was a narrow fail: whole-page rhythm scored 7 ([design-review-v4.md](design-review-v4.md)).
 

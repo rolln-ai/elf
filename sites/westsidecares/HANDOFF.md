@@ -2,7 +2,14 @@
 
 A volunteer-built rebuild of https://www.westsidecares.org/ for Elf Day (day 2, December 2, 2026). It is a **private, noindexed preview**: nothing here touches westsidecares.org, its domain, or its donation flow, and nothing should change before Colorado Gives Day (December 8, 2026).
 
-Status: first full preview on branch `t3/day-02-westsidecares` (draft PR, not merged), deployed to the Vercel project `elf-westsidecares` at https://elf-westsidecares.vercel.app/. Design and security reviews are next.
+Status: preview on branch `t3/day-02-westsidecares` (draft PR, not merged), deployed to the Vercel project `elf-westsidecares` at https://westsidecares.elf.rolln.ai/.
+
+The current deployment is `dpl_AhQ4UPvU9ReF4eVwTMaaswRWaKmx` (`elf-westsidecares-ns8vjyzdv-rolln.vercel.app`), Dec 2, 2026, 6 PM. It is the static home page from commit `ac158fb`:
+
+- the mountain band as before the climb, with no scroll animation;
+- the spacing and Neighbors work kept.
+
+Design, security and spacing reviews have passed.
 
 ## What every old item becomes
 
@@ -149,7 +156,7 @@ The Volunteer Inquiry form posts to `/api/forms/volunteer/` on this site. It che
 
 ## Climb animation: removed
 
-The home page has no scroll animation. Between Dec 2 drafts it carried a "climb": walkers and signposts, then a trail with a dot, then layered ridges with a drawn trail. Haydn removed it: "Lets get rid of the scrolling animation thing, its really distracting." The hero and the green mountain band are the static design from before that work (`MountainBand.astro` and `Base.astro` as of commit `9d5dca4`). What stayed from that work:
+The home page has no scroll animation. This is live since `dpl_AhQ4UPvU9ReF4eVwTMaaswRWaKmx` (Dec 2, 2026), after a spacing review passed it ([docs/climb/design-review-v4-spacing-round2.md](docs/climb/design-review-v4-spacing-round2.md)). Between Dec 2 drafts it carried a "climb": walkers and signposts, then a trail with a dot, then layered ridges with a drawn trail. Haydn removed it: "Lets get rid of the scrolling animation thing, its really distracting." The hero and the green mountain band are the static design from before that work (`MountainBand.astro` and `Base.astro` as of commit `9d5dca4`). What stayed from that work:
 
 - the Neighbors layout (statements beside a pull quote);
 - the home page's spacing scale (`--section`, `--gap-block`, `--gap-head`, `--gap-text` in `global.css`);
@@ -171,7 +178,7 @@ None of it is scroll-driven decoration, and reduced motion turns the flip and tr
 - The crawl snapshot is in `docs/crawl/`; `scripts/build-url-map.py` turns it into `docs/url-map.csv` (one row per old path: kept, one 301 to a specific page, or 410 with a reason). Never a blanket homepage redirect; the script refuses one.
 - `pnpm redirects` writes the 301s into `vercel.json` (exact paths, one hop, `?p=`/`?page_id=` URLs as query rules on `/`) and writes a small 410 endpoint for each gone path.
 - 36 live PDFs are re-hosted at their old `/wp-content/uploads/...` paths in `public/`.
-- [docs/redirect-check.md](docs/redirect-check.md): **1,070 paths, 1,629 requests, 0 failures, 0 chains, 0 platform 308s**, run against https://westsidecares.elf.rolln.ai on Dec 2, 2026, with `--alias https://elf-westsidecares.vercel.app` (1,073 alias requests, each one 301 to the same path and query). Re-run after any domain cutover. `scripts/serve-local.mjs` runs the same check locally before a deploy.
+- [docs/redirect-check.md](docs/redirect-check.md): **1,070 paths, 2,702 requests, 0 failures, 0 chains, 0 platform 308s**. Run against https://westsidecares.elf.rolln.ai on Dec 2, 2026 at 6:03 PM, after the `dpl_AhQ4UPvU9ReF4eVwTMaaswRWaKmx` deploy, with `--alias https://elf-westsidecares.vercel.app`. The 1,073 alias requests each answered one 301 to the same path and query. Re-run after any domain cutover. `scripts/serve-local.mjs` runs the same check locally before a deploy.
 
 ### Add or change a redirect
 
@@ -201,12 +208,25 @@ Every page carries a one-line "Volunteer-built preview" banner and an "About thi
 - **No vector logo** in their files; the site uses their 897 px PNG.
 - **Events:** both 2026 events (FOSA June 13, creek clean-up May 31) are past, so the Events page says nothing is upcoming. The old site still listed them as upcoming.
 - **Performance:** Lighthouse on the live host ([docs/lighthouse.md](docs/lighthouse.md)): mobile home 99 (LCP 2.0 s), Food and Financial 100, Service Area and Hours 99; desktop 100 on all four; accessibility and best practices 100.
+  - Home again after the Dec 2, 6 PM deploy (Lighthouse 13.6.0, three runs): mobile 99, 100, 100 (LCP 1.80, 1.69, 1.69 s); desktop 100, 100, 100 (LCP 0.33 to 0.40 s). TBT 0 and CLS 0.0032 or less, with accessibility and best practices at 100. SEO is 69 only because of the preview's intended `noindex`.
+  - axe-core 4.14.1 and 4.10.3: 0 violations at 1440 and 390 on the live home page.
 - **Phone home height** was 7,485 px including the preview banner and note (target 7,500). It is now 7,570 px, still over the target (docs/climb/perf.md).
 - **The X/Twitter account** exists but the site doesn't show it (docs/contacts.md).
 
 ## What the build cost
 
-`usage.json` (from `elf-usage.py`, synced to the hub day file with `pnpm days:sync westsidecares`): 309,579,357 tokens, **$124.47** at public API list rates (a cost equivalent, not the amount paid). Art direction (Claude Fable 5.2) $12.39, builder $82.56 (Claude Opus 5.5 $57.79 for the site, Claude Fable 5.2 $24.77 for the climb's versions), design review $24.96 (Claude Fable 5.2 $23.03 for the site and the first climb review, Claude Opus 5.5 $1.93 for the trail's review), security review (Claude Opus 5.5) $4.55. No hub-thread turns were counted for this day. The site before any climb work was 266,827,512 tokens and $92.85.
+`usage.json` comes from `elf-usage.py` and is synced to the hub day file with `pnpm days:sync westsidecares`. Run on Dec 2, 2026 at 6:06 PM: **390,326,112 tokens, $160.87** at public API list rates (a cost equivalent, not the amount paid). By model: Claude Opus 5.5, 298,259,168 tokens and $86.68; Claude Fable 5.2, 92,066,944 tokens and $74.19.
+
+| Role | Model | Cost | What |
+| --- | --- | --- | --- |
+| Art direction | Claude Fable 5.2 | $12.39 | |
+| Builder | Claude Opus 5.5 | $80.20 | $57.79 for the site; $22.41 for climb v4, its removal and this deploy (that thread, counted up to the ledger run) |
+| Builder | Claude Fable 5.2 | $25.12 | The climb's earlier versions |
+| Design review | Claude Fable 5.2 | $36.68 | Site $19.36; first climb review $3.66; v4 review $3.35; v4 round 2, stopped early, $4.64; spacing reviews $3.33 and $2.34 |
+| Design review | Claude Opus 5.5 | $1.93 | The trail's review |
+| Security review | Claude Opus 5.5 | $4.55 | |
+
+No hub-thread turns were counted for this day. The day was 309,579,357 tokens and $124.47 before v4. The site before any climb work was 266,827,512 tokens and $92.85.
 
 ## Design and security reviews
 

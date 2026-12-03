@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup 5 · One-sheet · SafeHouse Denver</title>
+<style>
+/* Mockup 5: ONE-SHEET. A film poster in black and white: the question is the
+   title in a condensed civic gothic (Big Shoulders Display), the choices are
+   the cast list, and the crisis line is the billing block along the bottom
+   edge, which stays on screen at every width. No colour but the logo. */
+@font-face{font-family:"Big Shoulders";src:url(fonts/big-shoulders-display-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Public Sans";src:url(fonts/public-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+:root{--ground:#070707;--ink:#fff;--soft:#a3a3a3;--rule:#3a3a3a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ground);color:var(--ink);font:400 16px/1.5 "Public Sans",Helvetica,Arial,sans-serif;padding-bottom:104px}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+ul{list-style:none}
+.wrap{max-width:1296px;margin:0 auto;padding:0 32px}
+
+.strip{font-size:13.5px;line-height:1.3;color:var(--soft);border-bottom:1px solid var(--rule)}
+.strip .wrap{display:flex;gap:24px;align-items:center;min-height:44px;padding-right:220px}
+.strip strong{color:var(--ink);font-weight:700}
+.exit{position:fixed;top:0;right:0;z-index:5;background:var(--ground);border:1px solid var(--ink);border-width:0 0 1px 1px;height:44px;padding:0 20px;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700;text-decoration:none}
+.exit small{font-weight:400;font-size:12.5px;color:var(--soft)}
+
+.head{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px}
+.name{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 24px/1 "Big Shoulders",Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.mark{--k:.16;display:block;width:calc(194px*var(--k));height:calc(222px*var(--k));background:url(assets/safehouse-logo.webp) calc(-422px*var(--k)) 0/calc(1033px*var(--k)) auto no-repeat}
+.nav{display:flex;gap:28px;font-size:15px;font-weight:500}
+.nav a{text-decoration:none}
+
+.sheet{display:grid;grid-template-columns:auto 1fr;gap:72px;align-items:end;padding-top:8px}
+h1{white-space:nowrap;font:800 186px/.84 "Big Shoulders",Impact,sans-serif;letter-spacing:-.012em;text-transform:uppercase;margin-left:-.03em}
+.cast{padding-bottom:10px}
+.cast a{display:block;border-top:1px solid var(--rule);padding:13px 0 12px;text-decoration:none}
+.cast li:first-child a{border-top:1px solid var(--ink)}
+.cast b{display:block;font-weight:600;font-size:25px;line-height:1.2;letter-spacing:-.01em}
+.cast span{font-size:14.5px;color:var(--soft)}
+.cast p{border-top:1px solid var(--rule);padding-top:14px;font-size:14.5px;color:var(--soft)}
+.cast p a{display:inline;border:0;padding:0;text-decoration:underline;color:var(--ink)}
+.foot{margin-top:64px;border-top:1px solid var(--rule);padding:16px 0 40px;font-size:13.5px;color:var(--soft)}
+
+.billing{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--ink);color:var(--ground);text-decoration:none;display:block}
+.billing .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px;min-height:88px;font:600 23px/1.1 "Big Shoulders",Impact,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.billing b{font-weight:800;font-size:62px;line-height:1;letter-spacing:0;white-space:nowrap;padding-top:2px}
+@media (max-width:760px){
+  body{padding-bottom:84px}
+  .wrap{padding:0 20px}
+  .strip .wrap{padding-right:150px}
+  .strip .long{display:none}
+  .exit{padding:0 14px}.exit small{display:none}
+  .head{padding-top:12px;padding-bottom:12px}
+  .name{font-size:19px}.mark{--k:.13}
+  .nav{gap:16px}.nav .wide{display:none}
+  .sheet{display:block;padding-top:4px}
+  h1{font-size:82px;margin-bottom:18px}
+  .cast a{padding:10px 0 9px}
+  .cast b{font-size:21px}
+  .cast span{font-size:14px}
+  .billing .wrap{min-height:66px;font-size:15px;gap:12px}
+  .billing .wide{display:none}
+  .billing b{font-size:36px}
+}
+</style>
+</head>
+<body>
+<aside class="strip" aria-label="Safety alert and preview notice">
+  <div class="wrap">
+    <p><strong>Safety alert</strong><span class="long">: Internet usage can be monitored and is impossible to erase completely.</span> · Preview</p>
+    <a class="long" href="#">How to browse more safely</a>
+  </div>
+</aside>
+<a class="exit" href="https://www.weather.gov/bou/">Leave this site <small>Esc twice</small></a>
+
+<header class="wrap head">
+  <a class="name" href="#"><i class="mark"></i>SafeHouse Denver</a>
+  <nav class="nav" aria-label="Main">
+    <a class="wide" href="#">Services</a><a class="wide" href="#">Get involved</a><a class="wide" href="#">About</a><a href="#">Donate</a><a href="#" lang="es">Español</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="sheet">
+    <h1 id="q">What do <br>you need <br>right now?</h1>
+    <nav class="cast" aria-labelledby="q">
+      <ul>
+        <li><a href="#"><b>I’m in danger</b><span>If you are in immediate danger, call 911.</span></a></li>
+        <li><a href="#"><b>I need a safe place to stay</b><span>Emergency Shelter</span></a></li>
+        <li><a href="#"><b>I want to talk to someone</b><span>You are not alone! We are here for you.</span></a></li>
+        <li><a href="#"><b>I’m helping someone else</b><span>Someone I know is experiencing abuse</span></a></li>
+        <li><a href="#"><b>I want to give</b><span>Donate, in-kind donations, events</span></a></li>
+      </ul>
+      <p>100% free of charge to survivors. Services are available in both English and Spanish. <a href="#" lang="es">Ayuda en español</a></p>
+    </nav>
+  </div>
+  <section class="foot">
+    <p><strong>About this preview.</strong> This is a volunteer-built preview of safehouse-denver.org, made for Elf Day. The code is open source on GitHub.</p>
+  </section>
+</main>
+
+<a class="billing" href="tel:+13033189989">
+  <span class="wrap"><span>24-Hour Crisis Line</span><span class="wide">You will be heard, believed and supported.</span><b>(303) 318-9989</b></span>
+</a>
+</body>
+</html>

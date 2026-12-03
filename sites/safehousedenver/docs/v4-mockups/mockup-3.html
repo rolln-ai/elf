@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup 3 · Directory board · SafeHouse Denver</title>
+<style>
+/* Mockup 3: DIRECTORY BOARD. The lobby sign of a public building at night:
+   one road-sign sans (Overpass, drawn from Highway Gothic), heavy white rules,
+   night blue, and nothing else. Each row says where it leads. */
+@font-face{font-family:Overpass;src:url(fonts/overpass-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+:root{--ground:#0a1724;--ink:#f5f6f4;--soft:#a7b3bd;--rule:#f5f6f4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ground);color:var(--ink);font:400 17px/1.45 Overpass,Helvetica,Arial,sans-serif}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+ul{list-style:none}
+.wrap{max-width:1296px;margin:0 auto;padding:0 32px}
+
+.strip{font-size:14px;line-height:1.3;color:var(--soft)}
+.strip .wrap{display:flex;gap:24px;align-items:center;min-height:44px;padding-right:220px}
+.strip strong{color:var(--ink);font-weight:700}
+.exit{position:fixed;top:0;right:0;z-index:5;background:var(--ground);border:2px solid var(--ink);border-width:0 0 2px 2px;height:46px;padding:2px 20px 0;display:flex;align-items:center;gap:12px;font-size:16px;font-weight:800;text-decoration:none}
+.exit small{font-weight:400;font-size:13px;color:var(--soft)}
+
+.head{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:18px}
+.name{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:20px;line-height:1}
+.mark{--k:.17;display:block;width:calc(194px*var(--k));height:calc(222px*var(--k));background:url(assets/safehouse-logo.webp) calc(-422px*var(--k)) 0/calc(1033px*var(--k)) auto no-repeat}
+.nav{display:flex;gap:28px;font-size:16px;font-weight:600}
+.nav a{text-decoration:none}
+
+.panel{display:flex;justify-content:space-between;align-items:center;gap:32px;background:var(--ink);color:var(--ground);text-decoration:none;padding:18px 28px 12px}
+.panel span{font-weight:700;font-size:22px;line-height:1.2}
+.panel span small{display:block;font-weight:500;font-size:16px}
+.panel b{font-weight:800;font-size:76px;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+h1{font-weight:500;font-size:26px;line-height:1.2;padding:26px 0 14px}
+.rows a{display:grid;grid-template-columns:7fr 5fr;gap:32px;align-items:baseline;border-top:3px solid var(--rule);padding:14px 0 8px;text-decoration:none}
+.rows li:last-child a{border-bottom:3px solid var(--rule)}
+.rows b{font-weight:800;font-size:50px;line-height:1.05;letter-spacing:-.015em}
+.rows span{font-size:19px;font-weight:500;color:var(--soft)}
+.notes{display:grid;grid-template-columns:7fr 5fr;gap:32px;padding:20px 0 0;color:var(--soft)}
+.notes strong{color:var(--ink);font-weight:800}
+.notes a{color:var(--ink);font-weight:700}
+.foot{margin-top:48px;border-top:1px solid #3c4a57;padding:16px 0 120px;font-size:14px;color:var(--soft)}
+
+.sticky{display:none}
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  .strip .wrap{padding-right:150px}
+  .strip .long{display:none}
+  .exit{padding:2px 14px 0}.exit small{display:none}
+  .head{padding-top:12px;padding-bottom:14px}
+  .name{font-size:17px}.mark{--k:.14}
+  .nav{gap:16px;font-size:15px}.nav .wide{display:none}
+  .panel{display:none}
+  h1{font-size:21px;padding:8px 0 12px}
+  .rows a{display:block;padding:11px 0 7px}
+  .rows b{display:block;font-size:29px}
+  .rows span{font-size:15.5px}
+  .notes{display:block;font-size:15.5px}
+  .notes p{margin-bottom:10px}
+  .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--ink);color:var(--ground);text-decoration:none;align-items:center;justify-content:space-between;padding:15px 20px 11px;font-weight:700;font-size:15px;line-height:1.15}
+  .sticky b{font-weight:800;font-size:27px;letter-spacing:-.01em}
+}
+</style>
+</head>
+<body>
+<aside class="strip" aria-label="Safety alert and preview notice">
+  <div class="wrap">
+    <p><strong>Safety alert</strong><span class="long">: Internet usage can be monitored and is impossible to erase completely.</span> · Preview</p>
+    <a class="long" href="#">How to browse more safely</a>
+  </div>
+</aside>
+<a class="exit" href="https://www.weather.gov/bou/">Leave this site <small>Esc twice</small></a>
+
+<header class="wrap head">
+  <a class="name" href="#"><i class="mark"></i>SafeHouse Denver</a>
+  <nav class="nav" aria-label="Main">
+    <a class="wide" href="#">Services</a><a class="wide" href="#">Get involved</a><a class="wide" href="#">About</a><a href="#">Donate</a><a href="#" lang="es">Español</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <a class="panel" href="tel:+13033189989">
+    <span>24-Hour Crisis Line<small>You will be heard, believed and supported.</small></span>
+    <b>(303) 318-9989</b>
+  </a>
+  <nav aria-labelledby="q">
+    <h1 id="q">What do you need right now?</h1>
+    <ul class="rows">
+      <li><a href="#"><b>I’m in danger</b><span>Immediate danger: call 911</span></a></li>
+      <li><a href="#"><b>I need a safe place to stay</b><span>Emergency Shelter</span></a></li>
+      <li><a href="#"><b>I want to talk to someone</b><span>I’m experiencing abuse</span></a></li>
+      <li><a href="#"><b>I’m helping someone else</b><span>Someone I know is experiencing abuse</span></a></li>
+      <li><a href="#"><b>I want to give</b><span>Donate, in-kind donations, events</span></a></li>
+    </ul>
+  </nav>
+  <div class="notes">
+    <p>When someone calls our Crisis Line, they speak to a SafeHouse Domestic Violence Advocate. 100% free of charge to survivors.</p>
+    <p>Services are available in both English and Spanish. <a href="#" lang="es">Ayuda en español</a></p>
+  </div>
+  <section class="foot">
+    <p><strong>About this preview.</strong> This is a volunteer-built preview of safehouse-denver.org, made for Elf Day. The code is open source on GitHub.</p>
+  </section>
+</main>
+
+<a class="sticky" href="tel:+13033189989"><span>24-Hour<br>Crisis Line</span><b>(303) 318-9989</b></a>
+</body>
+</html>

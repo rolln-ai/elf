@@ -1,0 +1,65 @@
+---
+// The closure alert (their "top green banner"): one sentence on green above
+// the header, edited in the CMS under "Hours, closures and alerts". Hidden
+// when empty or after its last day (at build time and in the browser), and
+// the visitor can dismiss it for the rest of their visit.
+import { alert, alertActive } from '../lib/data';
+import { mdInline } from '../lib/md';
+const show = alertActive();
+---
+
+{
+  show && (
+    <aside class="alert" aria-label="Closure alert" data-alert data-until={alert.until || undefined}>
+      <div class="alert__inner wrap">
+        <p class="alert__text">
+          <span set:html={mdInline(alert.message)} />
+          {alert.linkUrl && alert.linkLabel && (
+            <>
+              {' '}
+              <a href={alert.linkUrl}>{alert.linkLabel}</a>
+            </>
+          )}
+        </p>
+        <button class="alert__close" type="button" data-alert-close hidden>
+          Dismiss<span class="sr-only"> the closure alert</span>
+        </button>
+      </div>
+    </aside>
+  )
+}
+
+<style>
+  .alert {
+    background: var(--green);
+    color: #fff;
+  }
+  .alert__inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-block: 10px;
+  }
+  .alert__text {
+    margin: 0;
+    font-weight: 600;
+  }
+  .alert a {
+    color: #fff;
+  }
+  .alert__close {
+    margin-left: auto;
+    flex: none;
+    min-height: 36px;
+    padding: 4px 12px;
+    border: 2px solid #fff;
+    border-radius: 10px;
+    background: transparent;
+    color: #fff;
+    font: 600 0.9375rem/1 var(--sans);
+    cursor: pointer;
+  }
+  .alert :focus-visible {
+    outline-color: #fff;
+  }
+</style>

@@ -1,0 +1,126 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import DemoNote from '../components/DemoNote.astro';
+import Alert from '../components/Alert.astro';
+import { site, fullAddress, hours } from '../lib/data';
+import { indexable } from '../lib/indexing';
+import ogCards from '../lib/og-cards.json';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Share card name in public/og (without extension). */
+  og?: string;
+  ogAlt?: string;
+  jsonLd?: Record<string, unknown>[];
+  /** Breadcrumb trail for structured data: [label, path] pairs after Home. */
+  crumbs?: [string, string][];
+  /** Leave out the canonical link (the 404 page, form results). */
+  noCanonical?: boolean;
+  /** Always noindex, even on the live site (form result pages). */
+  noindex?: boolean;
+  /** Extra class on <body> (page-specific layouts). */
+  bodyClass?: string;
+}
+
+const { title, description, og = 'home', ogAlt, jsonLd = [], crumbs = [], noCanonical = false, noindex: forceNoindex = false, bodyClass } = Astro.props;
+const card = (ogCards as { slug: string; file: string; alt: string }[]).find((c) => c.slug === og) ?? (ogCards as { slug: string; file: string; alt: string }[]).find((c) => c.slug === 'home');
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogUrl = new URL(`/og/${card?.file ?? 'home.png'}`, Astro.site);
+const ogImageAlt = ogAlt ?? card?.alt ?? `${title}. Westside CARES`;
+// Demo builds are noindexed. PUBLIC_INDEXABLE=true turns indexing on if the
+// site moves to Westside CARES's own domain (src/lib/indexing.ts).
+const demo = !indexable;
+const noindex = demo || forceNoindex;
+const fullTitle = title.includes('Westside CARES') ? title : `${title} | Westside CARES`;
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  '@id': 'https://www.westsidecares.org/#org',
+  name: site.name,
+  url: 'https://www.westsidecares.org/',
+  logo: new URL('/icon-512.png', Astro.site).href,
+  description: site.summary,
+  slogan: site.tagline,
+  email: site.email,
+  telephone: '+1-' + site.phone,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.region,
+    postalCode: site.address.postalCode,
+    addressCountry: 'US',
+  },
+  areaServed: { '@type': 'Place', name: 'West side of Colorado Springs and El Paso County, Colorado' },
+  sameAs: Object.values(site.social),
+};
+const breadcrumbs = crumbs.length
+  ? [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [['Home', '/'], ...crumbs].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(path, Astro.site).href })),
+      },
+    ]
+  : [];
+const ld = [org, ...breadcrumbs, ...jsonLd];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {!noCanonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#f6f1e6" />
+    <link rel="alternate" type="application/rss+xml" title="Westside CARES News" href="/feed/" />
+    <slot name="head" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Westside CARES" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {!noCanonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
+  </head>
+  <body class={bodyClass}>
+    <a class="skip" href="#main">Skip to content</a>
+    {demo && <DemoNote variant="banner" />}
+    <Alert />
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer address={fullAddress} />
+    <script type="application/json" id="wsc-hours" set:html={JSON.stringify({ days: hours.days, closures: hours.closures.map((c) => ({ date: c.date, label: c.label })) }).replace(/</g, '\\u003c')} />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

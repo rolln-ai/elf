@@ -1,0 +1,30 @@
+---
+// A video that loads only when someone presses play. Until then the page
+// shows the title and a play button and nothing is fetched from YouTube or
+// Vimeo. Without JavaScript the button is a plain link to the video.
+// The poster is the video's own frame, saved in src/assets/videos/<id>.jpg
+// (design review B3); a new video without one shows the plain dark tile.
+import { Image } from 'astro:assets';
+import { maybeImg } from '../lib/images';
+
+interface Props {
+  provider: 'youtube' | 'vimeo';
+  id: string;
+  title: string;
+}
+const { provider, title } = Astro.props;
+// IDs are checked in src/lib/data.ts; encode anyway so a bad value can't change the path or query.
+const id = encodeURIComponent(Astro.props.id);
+const watch = provider === 'youtube' ? `https://www.youtube.com/watch?v=${id}` : `https://vimeo.com/${id}`;
+const poster = maybeImg('videos', Astro.props.id);
+const embed = provider === 'youtube' ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0` : `https://player.vimeo.com/video/${id}?autoplay=1&dnt=1`;
+---
+
+<figure class="video" data-video={embed} data-title={title}>
+  <a class="video__play" href={watch} rel="noopener">
+    {poster && <Image class="video__poster" src={poster} alt="" widths={[400, 800]} sizes="(min-width: 1100px) 420px, 92vw" />}
+    <span class="video__icon" aria-hidden="true"></span>
+    <span class="video__label">Play video<span class="sr-only">: {title}</span></span>
+  </a>
+  <figcaption class="video__title">{title}</figcaption>
+</figure>

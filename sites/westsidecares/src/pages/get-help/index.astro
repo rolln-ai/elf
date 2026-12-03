@@ -1,0 +1,56 @@
+---
+// Get Help hub: their welcome sentence, the live status, the six services as
+// rows, and the service area, hours, closures and flyer as one open block.
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import BeforeYouCome from '../../components/BeforeYouCome.astro';
+import { pages } from '../../lib/data';
+import { services } from '../../lib/nav';
+
+const p = pages.getHelp;
+const summaries: Record<string, string> = {
+  '/get-help/food/': pages.food.summary,
+  '/get-help/clothing-hygiene-mail/': pages.clothing.summary,
+  '/get-help/health/': pages.health.summary,
+  '/get-help/rent-utilities/': pages.rent.summary,
+  '/get-help/seasonal/': pages.seasonal.summary,
+  '/get-help/referrals/': pages.referrals.summary,
+};
+---
+
+<Base title={p.title} description={p.description} og="get-help" crumbs={[['Get Help', '/get-help/']]} bodyClass="page-get-help">
+  <PageHeader title={p.title} lede={p.lede}>
+    <p class="hub-status t-voice"><span class="flip" data-flip><span data-status="sentence">Open Monday-Thursday, 9:30am-12:30pm</span></span></p>
+  </PageHeader>
+  <div class="page-body wrap">
+    <section class="page-main" aria-labelledby="services-title">
+      <h2 class="list-intro" id="services-title">{p.servicesIntro}</h2>
+      <ul class="rows hub-rows">
+        {
+          services.map((s) => (
+            <li class="row">
+              <a class="row__link" href={s.href}>
+                <h3 class="row__name">{s.label}</h3>
+                <p class="row__text">{summaries[s.href]}</p>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    <aside class="page-aside">
+      <BeforeYouCome closures />
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .hub-status {
+    color: var(--ink);
+    margin-top: 16px;
+  }
+  .hub-rows {
+    margin-top: 24px;
+  }
+</style>

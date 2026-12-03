@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Sections from '../../components/Sections.astro';
+import { pages } from '../../lib/data';
+
+const p = pages.inKind;
+---
+
+<Base title={p.title} description={p.description} og="donate" crumbs={[['Donate', '/donate/'], [p.title, '/donate/in-kind/']]} bodyClass="page-in-kind">
+  <PageHeader title={p.title} lede={p.lede} parent={['Donate', '/donate/']} />
+  <div class="wrap page-main in-kind">
+    <Sections sections={p.sections} />
+  </div>
+</Base>
+
+<style>
+  /* The needs lists as columns of plain text. No icons, no checkmarks. */
+  @media (min-width: 700px) {
+    .in-kind :global(#food .prose ul),
+    .in-kind :global(#clothing .prose ul:first-of-type) {
+      columns: 2;
+      column-gap: var(--gutter);
+    }
+  }
+  .in-kind :global(.prose li) {
+    break-inside: avoid;
+  }
+  /* Cap the sections, not the wrap: a capped .wrap centres itself and the
+     sections drift off the left edge the title sits on. */
+  .in-kind > :global(.section) {
+    max-width: 904px;
+  }
+</style>

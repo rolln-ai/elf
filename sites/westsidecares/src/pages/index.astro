@@ -1,0 +1,474 @@
+---
+// Home, six sections (art-direction.md §7): statement, doors and the fence
+// line; the mountain band; Get Help; Neighbors; Give Help; the community.
+// Every sentence is Westside CARES's own (src/content/settings/home.json).
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Doors from '../components/Doors.astro';
+import FenceLine from '../components/FenceLine.astro';
+import MountainBand from '../components/MountainBand.astro';
+import map from '../assets/maps/service-area.png';
+import { home, site, hours, pages, denverToday } from '../lib/data';
+import { services } from '../lib/nav';
+import { splitEvents, eventDate } from '../lib/events';
+
+const summaries: Record<string, string> = {
+  '/get-help/food/': pages.food.summary,
+  '/get-help/clothing-hygiene-mail/': pages.clothing.summary,
+  '/get-help/health/': pages.health.summary,
+  '/get-help/rent-utilities/': pages.rent.summary,
+  '/get-help/seasonal/': pages.seasonal.summary,
+  '/get-help/referrals/': pages.referrals.summary,
+};
+const communities = [...pages.leadership.communities].sort((a, b) => a.name.localeCompare(b.name));
+const { upcoming } = await splitEvents();
+const next = upcoming[0];
+const campaignOn = home.campaign.enabled && (!home.campaign.until || home.campaign.until >= denverToday());
+// Pantries by weekday for the Food row ("today's pantry"), filled in by the browser.
+// The remark's attribution in two unbreakable parts, split at the first comma, so a narrow
+// phone breaks it between the name and the date, never inside the name. Same text either way.
+const quoteByComma = home.quoteBy.indexOf(',');
+const quoteBy = quoteByComma > 0 ? [home.quoteBy.slice(0, quoteByComma + 1), home.quoteBy.slice(quoteByComma + 1).trim()] : [home.quoteBy];
+const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, times: p.times }));
+---
+
+<Base title="Westside CARES | Colorado Springs" description={site.summary} og="home" bodyClass="page-home">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero__top">
+      <div class="hero__words">
+        <h1 class="t-statement" id="hero-title">{home.headline}</h1>
+        <p class="hero__lede t-voice">{home.lede}</p>
+      </div>
+      <Doors />
+    </div>
+    <FenceLine portraits={home.fence} caption={home.portraitCaption} variant="hero" />
+  </section>
+
+  <MountainBand />
+
+  <section class="home-help wrap" id="services" aria-labelledby="help-title">
+    <div class="home-help__main">
+      <h2 class="t-title" id="help-title">Get Help</h2>
+      <p class="home-help__intro t-voice">{home.servicesIntro}:</p>
+      <ul class="rows">
+        {
+          services.map((s) => (
+            <li class="row">
+              <a class="row__link" href={s.href}>
+                <h3 class="row__name">{s.label}</h3>
+                <p class="row__text">{summaries[s.href]}</p>
+                {s.href === '/get-help/food/' && <div class="row__extra" data-today-pantry hidden />}
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <section class="home-help__area" aria-labelledby="area-title">
+      <h3 class="t-heading" id="area-title">Service Area</h3>
+      <p>{hours.areaIntro}</p>
+      <ul class="bounds">{hours.boundaries.map((b) => <li>{b}</li>)}</ul>
+      <a href="/about/service-area-hours/" class="area-map">
+        <Image src={map} alt="Map of the Westside CARES service area: west Colorado Springs and Manitou Springs, west of I-25, between the Air Force Academy and Fort Carson, east of the Teller County line" widths={[320, 640]} sizes="(min-width: 1100px) 320px, 60vw" />
+      </a>
+    </section>
+  </section>
+
+  <section class="home-neighbors" aria-labelledby="neighbors-title">
+    <div class="wrap neighbors">
+      <h2 class="t-title neighbors__title" id="neighbors-title">{home.neighborsTitle}</h2>
+      <div class="neighbors__rule"></div>
+      <div class="mvv t-voice">
+        <p><strong>Our mission</strong> is {site.mission}</p>
+        <p><strong>Our vision</strong> is {site.vision}</p>
+        <p><strong>Our values</strong> inform our mission delivery model: {site.values}</p>
+      </div>
+      <blockquote class="pull">
+        <p>{home.quote}</p>
+        <footer>{quoteBy.map((part, i) => <>{i > 0 && ' '}<span class="pull__by">{part}</span></>)}</footer>
+      </blockquote>
+    </div>
+    <div class="wrap wrap--bleed-phone neighbors__row">
+      <FenceLine portraits={home.neighbors} caption={home.portraitCaption} variant="gallery" id="neighbors-row" />
+    </div>
+    <p class="wrap home-neighbors__more"><a href="/about/">All About Westside CARES <span class="arrow" aria-hidden="true">→</span></a></p>
+  </section>
+
+  <section class="home-give wrap" aria-labelledby="give-title">
+    <h2 class="t-title home-give__title" id="give-title">{home.giveTitle}</h2>
+    <ul class="rows home-give__rows">
+      {
+        home.giveRows.map((r) => (
+          <li class="row">
+            <a class="row__link" href={r.url}>
+              <h3 class="row__name">{r.title}</h3>
+              <p class="row__text">{r.text}</p>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))
+      }
+      {
+        campaignOn && (
+          <li class="row">
+            <a class="row__link" href={home.campaign.url} rel="noopener">
+              <h3 class="row__name">{home.campaign.title}</h3>
+              {home.campaign.text && <p class="row__text">{home.campaign.text}</p>}
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        )
+      }
+    </ul>
+    <div class="home-give__foot">
+      <a class="btn btn--give" href={site.links.donate} rel="noopener">Make a gift <span class="arrow" aria-hidden="true">→</span></a>
+      <p class="home-give__fact">{home.inKindFact}</p>
+    </div>
+  </section>
+
+  <section class="home-community wrap" aria-labelledby="communities-title">
+    <h2 class="t-title" id="communities-title">{home.communitiesTitle}</h2>
+    <ul class="roll">
+      {communities.map((c) => <li>{c.url ? <a href={c.url} rel="noopener">{c.name}</a> : c.name}</li>)}
+    </ul>
+    <div class="home-community__foot">
+      <p class="t-voice home-community__history">{home.history} <a href="/about/history/">History</a></p>
+      {
+        next ? (
+          <div class="home-community__side">
+            <section aria-labelledby="next-event">
+              <h3 class="t-heading" id="next-event">{home.eventsTitle}</h3>
+              <p>
+                <a href="/about/events/">{next.data.title}</a>, {eventDate(next)}
+              </p>
+            </section>
+            <p><a class="home-subscribe" href={site.links.newsletter} rel="noopener">{home.subscribeLabel} <span class="arrow" aria-hidden="true">→</span></a></p>
+          </div>
+        ) : (
+          <p class="home-community__sub"><a class="home-subscribe" href={site.links.newsletter} rel="noopener">{home.subscribeLabel} <span class="arrow" aria-hidden="true">→</span></a></p>
+        )
+      }
+    </div>
+  </section>
+
+  <script type="application/json" id="wsc-pantries" set:html={JSON.stringify(pantryDays).replace(/</g, '\\u003c')} />
+</Base>
+
+<style>
+  .hero {
+    padding-top: clamp(4px, 2vw, 24px);
+  }
+  .hero__top {
+    display: grid;
+    gap: 20px;
+    margin-bottom: clamp(20px, 3vw, 40px);
+  }
+  .hero__lede {
+    margin: 16px 0 0;
+    max-width: 30ch;
+    color: var(--ink-2);
+  }
+  @media (min-width: 1100px) {
+    .hero__top {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      align-items: end;
+    }
+    .hero__words {
+      grid-column: 1 / span 6;
+    }
+    .hero__top :global(.doors) {
+      grid-column: 7 / span 6;
+    }
+  }
+  :global(.band) {
+    margin-top: var(--section);
+  }
+  .home-help,
+  .home-neighbors,
+  .home-give,
+  .home-community {
+    margin-top: var(--section);
+  }
+  .home-help {
+    display: grid;
+    gap: 40px var(--gutter);
+  }
+  .home-help__intro {
+    margin: var(--gap-text) 0 var(--gap-head);
+    max-width: 36ch;
+  }
+  .bounds {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 20px;
+  }
+  .bounds li {
+    padding: 6px 0;
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+  }
+  .area-map img {
+    width: 100%;
+    max-width: 320px;
+    border-radius: var(--r-photo);
+  }
+  /* Phones: the map lives on Service Area and Hours; the four boundaries stay. */
+  @media (max-width: 699px) {
+    .area-map {
+      display: none;
+    }
+  }
+  /* Tablets in portrait (700 to 899 px): the area sits under the services, so its words and the map
+     share the width instead of leaving a blank beside the map. */
+  @media (min-width: 700px) and (max-width: 899px) {
+    .home-help__area {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      /* The map is taller than the words; a last flexible row takes the difference, so the words stay together. */
+      grid-template-rows: auto auto auto 1fr;
+      column-gap: 28px;
+      align-items: start;
+    }
+    .home-help__area > :not(.area-map) {
+      grid-column: 1;
+    }
+    .area-map {
+      grid-column: 2;
+      grid-row: 1 / -1;
+      align-self: start;
+    }
+  }
+  /* Two columns from 900 px, so a tablet in landscape is not one long left-hand column. */
+  @media (min-width: 900px) {
+    .home-help {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .home-help__main {
+      grid-column: 1 / span 8;
+    }
+    .home-help__area {
+      grid-column: 9 / span 4;
+      padding-top: 12px;
+    }
+  }
+  @media (min-width: 1100px) {
+    .home-help__area {
+      grid-column: 10 / span 3;
+    }
+  }
+  /* Neighbors: the title, then their three sentences as rows on hairlines
+     beside Kristy's remark as a pull quote, then the portraits. */
+  .neighbors {
+    display: grid;
+    gap: 0 var(--gutter);
+  }
+  /* One rule under the title, across both columns, so the sentences and the remark share a top edge. */
+  .neighbors__rule {
+    margin-top: var(--gap-head);
+    border-top: 1px solid var(--line);
+  }
+  .mvv p {
+    margin: 0;
+    padding: clamp(14px, 1.6vw, 20px) 0;
+    border-bottom: 1px solid var(--line);
+    max-width: none;
+    text-wrap: pretty;
+  }
+  .mvv strong {
+    font-weight: 500;
+  }
+  .pull {
+    margin: var(--gap-block) 0 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.625rem, 1.8vw + 1.1rem, 2.75rem);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .pull p {
+    margin: 0;
+    /* Their sentence in real quotation marks, the opening one hung in the margin. */
+    text-indent: -0.42em;
+    quotes: '“' '”';
+  }
+  .pull p::before {
+    content: open-quote;
+  }
+  .pull p::after {
+    content: close-quote;
+  }
+  .pull footer {
+    margin-top: 16px;
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: var(--t-small);
+    letter-spacing: 0;
+    color: var(--ink-2);
+    text-wrap: balance;
+  }
+  .pull__by {
+    white-space: nowrap;
+  }
+  .neighbors__row {
+    margin-top: var(--gap-block);
+  }
+  .home-neighbors__more {
+    margin-top: var(--gap-head);
+    font-weight: 600;
+  }
+  .home-neighbors__more a {
+    text-decoration: none;
+  }
+  @media (min-width: 900px) {
+    .neighbors {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      /* The remark's first line sits on the first sentence's baseline. */
+      align-items: first baseline;
+    }
+    .neighbors__title,
+    .neighbors__rule {
+      grid-column: 1 / -1;
+    }
+    .mvv {
+      grid-column: 1 / span 6;
+    }
+    .pull {
+      grid-column: 8 / span 5;
+      margin-top: 0;
+    }
+    /* Beside the remark, the last statement needs no rule under it. */
+    .mvv p:last-child {
+      border-bottom: 0;
+    }
+  }
+  /* From 1100 px the remark centers on the three statements and fills its column. */
+  @media (min-width: 1100px) {
+    .pull {
+      align-self: center;
+    }
+  }
+  @media (max-width: 699px) {
+    .wrap--bleed-phone {
+      padding-right: 0;
+    }
+  }
+  .home-give .rows {
+    margin-top: var(--gap-head);
+  }
+  .home-give__foot {
+    display: grid;
+    gap: 24px;
+    margin-top: var(--gap-head);
+    align-items: center;
+  }
+  .home-give__fact {
+    margin: 0;
+    max-width: 52ch;
+    color: var(--ink-2);
+  }
+  /* Rows in columns 1 to 8 like Get Help; the fact and the button beside them (B17). */
+  @media (min-width: 900px) {
+    .home-give {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      align-items: start;
+    }
+    .home-give__title {
+      grid-column: 1 / -1;
+    }
+    .home-give__rows {
+      grid-column: 1 / span 8;
+    }
+    .home-give__foot {
+      grid-column: 9 / span 4;
+      grid-template-columns: 1fr;
+      justify-items: start;
+    }
+  }
+  @media (min-width: 1100px) {
+    .home-give__foot {
+      grid-column: 10 / span 3;
+    }
+  }
+  .home-community__sub {
+    margin: 0;
+    font-weight: 600;
+  }
+  /* With no event to show, the sign-up link takes the right-hand column beside the history. */
+  @media (min-width: 1100px) {
+    .home-community__sub {
+      grid-column: 9 / span 4;
+    }
+  }
+  .roll {
+    list-style: none;
+    padding: 0;
+    margin: var(--gap-head) 0 0;
+    columns: 1;
+    column-gap: var(--gutter);
+  }
+  .roll li {
+    break-inside: avoid;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (max-width: 699px) {
+    .roll {
+      columns: 2;
+      column-gap: 16px;
+      font-size: 0.9375rem;
+      line-height: 1.35;
+    }
+    .roll li {
+      padding: 7px 0;
+    }
+  }
+  .roll a {
+    text-decoration: none;
+  }
+  .roll a:hover {
+    text-decoration: underline;
+  }
+  @media (min-width: 700px) {
+    .roll {
+      columns: 2;
+    }
+  }
+  @media (min-width: 1100px) {
+    .roll {
+      columns: 3;
+    }
+  }
+  .home-community__foot {
+    display: grid;
+    gap: 32px var(--gutter);
+    margin-top: var(--gap-block);
+  }
+  .home-community__history {
+    max-width: 40ch;
+    margin: 0;
+  }
+  .home-community__history a {
+    font-family: var(--sans);
+    font-size: var(--t-label);
+    font-weight: 600;
+  }
+  .home-subscribe {
+    font-weight: 600;
+  }
+  @media (min-width: 1100px) {
+    .home-community__foot {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .home-community__history {
+      grid-column: 1 / span 7;
+    }
+    .home-community__side {
+      grid-column: 9 / span 4;
+    }
+  }
+</style>

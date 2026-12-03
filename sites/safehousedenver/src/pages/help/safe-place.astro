@@ -1,0 +1,39 @@
+---
+// "I need a safe place to stay": the Emergency Shelter, in SafeHouse Denver's
+// own words from the Services page (src/content/pages/services.json), cut to
+// the call and what happens next. Nothing here promises a bed: openings are
+// first-call, first-serve, and the page says so.
+import Base from '../../layouts/Base.astro';
+import HelpPath from '../../components/HelpPath.astro';
+import CrisisSide from '../../components/CrisisSide.astro';
+import { page } from '../../lib/data';
+import { md } from '../../lib/md';
+const hp = page('help-paths');
+const s = hp.safePlace;
+const shelter = page('services').sections.find((x: { id: string }) => x.id === 'shelter');
+const part = (start: string) => shelter.parts.find((p: { heading: string }) => p.heading.startsWith(start));
+const steps = [part('How Survivors Access'), part('What Survivors Should Expect'), part('Services and Support')].filter(Boolean);
+---
+
+<Base title={s.label} description={s.description} crumbs={[[s.label, '/help/safe-place/']]} altHref="/es/lugar-seguro/" ground="night">
+  <HelpPath kicker={s.kicker} title={s.label} lead={s.lead} small={s.small}>
+    <section class="path__block" aria-labelledby="next-h">
+      <h2 id="next-h">{hp.nextHeading}</h2>
+      <p>{s.next}</p>
+      <ol class="steps" style="margin-top:var(--space-6)">
+        {
+          steps.map((p: { heading: string; body: string }) => (
+            <li>
+              <div>
+                <h3>{p.heading.replace(/:$/, '')}</h3>
+                <div class="prose" style="margin-top:var(--space-1)" set:html={md(p.body)} />
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <p style="margin-top:var(--space-4)"><a class="link-action" href="/services/#shelter">{s.moreLabel}</a></p>
+    </section>
+    <CrisisSide slot="side" show="911" />
+  </HelpPath>
+</Base>

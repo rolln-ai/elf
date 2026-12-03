@@ -1,0 +1,35 @@
+---
+// One help path: back to the choices, the choice as the heading, one sentence,
+// the house with the number to call, then the page's own blocks (default slot).
+// The right-hand column (slot "side") shows from 1000px beside the path and
+// below it on phones.
+import House from './House.astro';
+import { page } from '../lib/data';
+interface Props {
+  lang?: 'en' | 'es';
+  kicker?: string;
+  title: string;
+  lead?: string;
+  call?: 'crisis' | '911';
+  small?: string;
+  draft?: boolean;
+}
+const { lang = 'en', kicker, title, lead, call = 'crisis', small, draft = false } = Astro.props;
+const es = lang === 'es';
+const hp = page('help-paths');
+---
+
+<div class="wrap path">
+  <div class="path__main">
+    <a class="path__back" href={es ? '/es/' : '/'}>{es ? 'Todas las opciones' : hp.backLabel}</a>
+    {draft && <p><span class="draft-flag">Borrador</span></p>}
+    {kicker && <p class="t-kicker path__kicker">{kicker}</p>}
+    <h1 class="t-display">{title}</h1>
+    {lead && <p class="path__lead" set:html={lead} />}
+    <House call={call} lang={lang} small={small} />
+    <slot />
+  </div>
+  <aside class="path__side" aria-label={es ? 'Más ayuda' : 'More help'}>
+    <slot name="side" />
+  </aside>
+</div>

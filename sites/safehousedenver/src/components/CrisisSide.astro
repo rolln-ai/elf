@@ -1,0 +1,44 @@
+---
+// The quiet column beside the choices and the help paths: the crisis line (or
+// 911 on paths whose house already holds the crisis line), their promise, and
+// one sentence about who answers.
+import { site, page, telify } from '../lib/data';
+interface Props {
+  lang?: 'en' | 'es';
+  show?: 'crisis' | '911';
+  button?: boolean;
+}
+const { lang = 'en', show = 'crisis', button = false } = Astro.props;
+const es = lang === 'es';
+const hp = page('help-paths');
+---
+
+<div class="crisis">
+  {
+    show === 'crisis' ? (
+      <>
+        <p class="t-kicker">{es ? 'Línea de crisis 24 horas' : site.crisisLine.label}</p>
+        <p><a class="t-phone" href={`tel:${site.crisisLine.tel}`}>{site.crisisLine.display}</a></p>
+        {button && <a class="btn btn--call crisis__btn" href={`tel:${site.crisisLine.tel}`}>{es ? 'Llamar 24/7' : 'Call 24/7'}</a>}
+      </>
+    ) : (
+      <>
+        <p class="t-kicker">{es ? 'Peligro inmediato' : 'Immediate danger'}</p>
+        <p><a class="t-phone" href="tel:911">{es ? 'Llame al 911' : 'Call 911'}</a></p>
+      </>
+    )
+  }
+  {
+    es ? (
+      <>
+        <p class="crisis__voice"><span class="draft-flag">Borrador</span> Le escucharemos, le creeremos y le apoyaremos.</p>
+        <p class="crisis__text">Cuando alguien llama a nuestra Línea de Crisis, habla con una Defensora de Violencia Doméstica de SafeHouse. Los servicios están disponibles en inglés y en español.</p>
+      </>
+    ) : (
+      <>
+        <p class="crisis__voice">{hp.voice}</p>
+        <p class="crisis__text">{hp.voiceText}{show === 'crisis' && <> <span set:html={telify('If you are in immediate danger, call 911.')} /></>}</p>
+      </>
+    )
+  }
+</div>

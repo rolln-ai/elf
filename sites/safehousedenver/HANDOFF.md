@@ -5,7 +5,7 @@ A volunteer-built rebuild of [safehouse-denver.org](https://www.safehouse-denver
 - **Preview:** https://safehousedenver.elf.rolln.ai/
 - **Code:** this folder, `sites/safehousedenver/` in [rolln-ai/elf](https://github.com/rolln-ai/elf/tree/t3/day-03-safehousedenver/sites/safehousedenver)
 - **Stack:** [Astro](https://astro.build/) (static pages plus three small server routes) on Vercel, [Decap CMS](https://decapcms.org/) at `/admin/`, content as JSON and Markdown in `src/content/`
-- **Design:** v2, [docs/v2/art-direction-v2.md](docs/v2/art-direction-v2.md) ("Their site, done well"), tokens in `src/styles/tokens.css`. See "v2 redesign" at the end of this file. The v1 direction ([docs/art-direction.md](docs/art-direction.md), "Under this roof") is kept for the record only
+- **Design:** v3, [docs/v3/art-direction-v3.md](docs/v3/art-direction-v3.md) ("The light is on"), tokens in `src/styles/tokens.css`. See "v3 concept" at the end of this file. Earlier versions are kept as git tags: v1 `safehousedenver-v1` (`1ded700`, [docs/art-direction.md](docs/art-direction.md), "Under this roof") and v2 `safehousedenver-v2` (`b240806`, [docs/v2/art-direction-v2.md](docs/v2/art-direction-v2.md), "Their site, done well"). `git checkout safehousedenver-v2 -- sites/safehousedenver` brings one back
 - **Inventory of the old site and what each item became:** [docs/inventory.md](docs/inventory.md)
 - **Every old URL:** [docs/url-map.csv](docs/url-map.csv), checked in [docs/redirect-check.md](docs/redirect-check.md)
 
@@ -13,22 +13,22 @@ A volunteer-built rebuild of [safehouse-denver.org](https://www.safehouse-denver
 
 These are the reasons for most of the build's choices. Keep them when you change anything.
 
-1. **No third-party requests on any page.** No analytics, pixels, tag managers, chat widgets, embedded video or maps, newsletter widgets, cookie banners or remote fonts. Fonts (Literata, Hanken Grotesk; SIL OFL) and images are served from this site. The Content-Security-Policy in `vercel.json` enforces it: `default-src 'self'`, `frame-src 'none'`, `form-action 'self'`, and one hashed inline script (Quick exit). `scripts/test-safety.mjs` checks every key page for third-party requests and cookies.
+1. **No third-party requests on any page.** No analytics, pixels, tag managers, chat widgets, embedded video or maps, newsletter widgets, cookie banners or remote fonts. Fonts (Lexend; SIL OFL) and images are served from this site. The Content-Security-Policy in `vercel.json` enforces it: `default-src 'self'`, `frame-src 'none'`, `form-action 'self'`, and one hashed inline script (Quick exit). `scripts/test-safety.mjs` checks every key page for third-party requests and cookies.
 2. **No cookies.** The only cookie anywhere is a short-lived CMS sign-in state cookie on `/api/auth/`, which visitors never reach.
 3. **`Referrer-Policy: no-referrer`**, and outside links carry `rel="noopener noreferrer"`, so the next site isn't told which SafeHouse page someone came from.
 4. **Help pages carry no photographs, no donate banner and no email capture.** Photos appear only on donor and news pages, and only ones SafeHouse already publishes.
 5. **Never publish anything that could locate a shelter:** no exterior or interior photos, no addresses, no maps. Remove location data (EXIF) from photos before uploading. Events list public venues only.
 6. **Files are hosted here** (`/files/`, `/s/`), not on Google Drive, so opening a checklist doesn't leave a Drive trail. Document metadata was cleaned on the copies: the HCTC .docx had a staff member's name as author and last editor, and the emotional-safety checklist PDF named an individual as author; both now say "SafeHouse Denver". Check the properties of any new download before uploading it.
 7. **No web app manifest or "add to home screen".** A home-screen icon would reveal a visit.
-8. **Night colours follow the phone's dark mode** automatically, so the page doesn't light up a dark room.
+8. **Help pages are always dim.** The home page, the help paths, Browse more safely and `/es/` use the plum night ground whatever the phone's setting, so the page doesn't light up a dark room. Community and reading pages are pale by day and follow the phone's dark mode at night.
 
 ## Quick exit: how it works
 
-- **Button:** "Leave this site ×" (the art direction's label; its accessible name adds "quick exit" and the shortcuts), fixed top right on every page at every width, above every other layer (`--z-exit` in tokens.css). Ink fill, not the purple used for actions.
+- **Button:** "Leave this site ×" (the art direction's label; its accessible name adds "quick exit" and the shortcuts), fixed top right on every page at every width, above every other layer (`--z-exit` in tokens.css). A light block on the plum header: the one light object at the top of every page.
 - **Action:** an instant blank overlay, the page title changes to "Weather", `sessionStorage` is cleared, then `window.location.replace()` opens the National Weather Service Denver/Boulder page (`https://www.weather.gov/bou/`). Replacing means Back doesn't return to the page that was exited; earlier pages of this site can still be in history (the browse-safely page says so).
 - **Keyboard:** Escape twice, or Shift three times, each within one second. Shift is ignored while typing in a form field. Listeners run in the capture phase, so the menu can't swallow them.
 - **Assistive tech:** a "Quick exit: leave this site now (press Escape twice)" link is the first tab stop; the button's accessible name includes the shortcuts.
-- **Night:** with the phone in dark mode the button is light on dark (14.9:1) and the blank overlay is black, not white.
+- **Colours:** the button is plum on light (16.4:1) on every page, and the blank overlay is black.
 - **Without JavaScript:** the button and skip link are ordinary links (`rel="nofollow noreferrer"`) to the same page.
 - **Code:** `src/scripts/quick-exit.inline.js` (inline in `<head>` so it works before anything else loads), `src/components/FixedTools.astro`, `.quick-exit` and `.exit-overlay` in `src/styles/global.css`. If you edit the script, run `pnpm redirects` to update its CSP hash in `vercel.json`, or the browser will block it.
 - **Destination and wording** live in `src/content/settings/safety.json` (CMS: "Quick exit and safety alert"). SafeHouse should confirm the destination.
@@ -209,3 +209,29 @@ The owner asked for the site to look like SafeHouse Denver's current site, tidie
 - **Review:** [docs/v2/design-review-v2.md](docs/v2/design-review-v2.md) (independent, no high findings, 5 medium, 9 low). All 14 are fixed; the table is in [docs/design-review.md](docs/design-review.md) under "v2 redesign".
 - **Checks added:** `node scripts/check-v2-layout.mjs <url>` (no sideways scroll at 195px and 320px; the donate button and the crisis number inside the first screen) next to the existing `check-redirects.mjs` and `test-safety.mjs`. Results on the preview: [docs/v2/safety-test-v2.txt](docs/v2/safety-test-v2.txt), [docs/v2/layout-check-v2.txt](docs/v2/layout-check-v2.txt), [docs/redirect-check.md](docs/redirect-check.md) (the v1 run is kept as `docs/redirect-check-v1.md`), Lighthouse in [docs/lighthouse.md](docs/lighthouse.md).
 - **Captures:** the hub's `after-*.webp` captures are now v2. The v1 captures are kept beside them as `after-v1-*.webp` with their manifest in `captures-v1.json`. Compare image: `handoff/safehousedenver-before-after-v2.png`.
+
+## v3 concept (Dec 3, 2026): "The light is on"
+
+The owner found v2 too close to SafeHouse Denver's current site and asked for a much more creative concept. v3 changes how every page looks and how the home page works. The safety behaviour, redirects, CMS and security work above are unchanged.
+
+- **Earlier versions:** tag `safehousedenver-v1` = `1ded700`, tag `safehousedenver-v2` = `b240806` (both pushed).
+- **Process and choice:** [docs/v3/references.md](docs/v3/references.md) (nine reference sites), [docs/v3/concepts.md](docs/v3/concepts.md) (three concepts with screenshots in `docs/v3/concepts/`), [docs/v3/art-direction-v3.md](docs/v3/art-direction-v3.md) (concept A chosen, with a comparison against Day 1, Day 2, v1, v2 and their live site).
+- **Home page:** asks "What do you need right now?" with five choices inside the house from their logo. Each opens a short page: `/help/in-danger/`, `/help/safe-place/`, `/help/talk/`, their existing `/someone-i-know-is-experiencing-abuse/`, and `/donate/`. Donors and the community have their own list below the first screen.
+- **New pages:** the three `/help/…` paths and four Spanish drafts (`/es/peligro/`, `/es/lugar-seguro/`, `/es/hablar/`, `/es/ayudar/`). `/im-experiencing-abuse/` keeps its URL and content as the fuller page. No old URL changed; the 44-row URL map is the same.
+- **Content for the paths** is SafeHouse Denver's own wording, read from the same files as the Services and help pages, so it is edited once. The new labels are in `src/content/pages/help-paths.json` (CMS: "Home question and help paths") and the Spanish drafts in `src/content/pages/es-paths.json` (CMS: "Spanish help paths (drafts for review)").
+- **No text or chat line is claimed.** SafeHouse Denver publishes none. "Other ways to reach help" lists the National Domestic Violence Hotline's numbers, including its text line, under the Hotline's name.
+- **"A safe place to stay" promises nothing.** It says, in their words, that openings are first-call, first-serve and that an Advocate arranges entry if space is available.
+- **Colour and type:** plum `#1B0F21`, their purple `#8A4A95`, amber `#FFC759` for calling only; Lexend (SIL OFL 1.1) in `public/fonts/`. Open Sans and the v2 hero photograph are removed.
+- **Motion:** one 160ms cross-fade between pages (CSS cross-document view transition), off with `prefers-reduced-motion`. No script was added, so the CSP hash is unchanged.
+- **Share image:** `public/og/home.png`, rebuilt by `pnpm og` (plum ground, the house with the crisis line; no photograph). It needs Playwright from the repo root.
+- **Checks:** `node scripts/check-v3-layout.mjs <url>` replaces the v2 layout check (no sideways scroll at 195px and 320px on 25 pages; all five choices and the donate button inside the first screen; night ground on help pages). `test-safety.mjs` now also covers the seven new pages.
+
+### New strings in v3 for SafeHouse to approve
+
+| Where | String | Notes |
+| --- | --- | --- |
+| Home | "What do you need right now?" | The question |
+| Home choices | "I’m in danger", "I need a safe place to stay", "I want to talk to someone", "I’m helping someone else", "I want to give" | Also the headings of the pages they open |
+| Help paths | "All options" (back link), "What happens next", "Immediate danger", "Emergency" (above 911), "Call 911", "More for survivors", "All safety planning lists", "Emergency Shelter, in full" | Labels |
+| Home, lower | "For donors and the community" | Heading above their own page names |
+| `/es/` | "¿Qué necesita en este momento?", the four Spanish choices and every sentence on the four Spanish path pages | **Machine-assisted drafts**, marked "Borrador". A native speaker on staff must review them. "Quiero donar" leads to the English donate page and says so |

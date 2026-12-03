@@ -6,7 +6,7 @@ It is a private, noindexed preview. Nothing here changes safehouse-denver.org or
 
 - **Safety first:** a Quick exit button on every page (Esc twice or Shift three times), the crisis line on screen at every width, no third-party scripts, cookies, fonts or embeds anywhere, and automatic night colours. Details in [HANDOFF.md](HANDOFF.md).
 - **Stack:** [Astro](https://astro.build/) with [Decap CMS](https://decapcms.org/) at `/admin/`, on Vercel.
-- **Design:** v2, "Their site, done well", from [docs/v2/art-direction-v2.md](docs/v2/art-direction-v2.md): SafeHouse Denver's own hero photograph, white ground, their purple in flat bands, Open Sans. It replaced the v1 look ("Under this roof", [docs/art-direction.md](docs/art-direction.md)) on Dec 3, 2026. Independent v2 review and fixes: [docs/v2/design-review-v2.md](docs/v2/design-review-v2.md).
+- **Design:** v3, "The light is on", from [docs/v3/art-direction-v3.md](docs/v3/art-direction-v3.md): the home page asks "What do you need right now?" and offers five choices inside the house from SafeHouse Denver's logo; help pages use a dim plum ground, amber is kept for calling the crisis line, and the type is Lexend. Three concepts were sketched first ([docs/v3/concepts.md](docs/v3/concepts.md)). v1 and v2 are kept as the git tags `safehousedenver-v1` and `safehousedenver-v2`.
 - **Every old URL** is kept or redirected in one hop: [docs/url-map.csv](docs/url-map.csv), checked in [docs/redirect-check.md](docs/redirect-check.md).
 - **What was on the old site and what each item became:** [docs/inventory.md](docs/inventory.md).
 - **Editing:** [docs/cms-editor-guide.md](docs/cms-editor-guide.md).

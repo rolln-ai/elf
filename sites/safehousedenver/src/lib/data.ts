@@ -27,8 +27,11 @@ export const money = (n: number) => '$' + n.toLocaleString('en-US');
 export const nav = [
   {
     label: 'Get Help',
-    href: '/im-experiencing-abuse/',
+    href: '/',
     children: [
+      { label: 'I’m in danger', href: '/help/in-danger/' },
+      { label: 'I need a safe place to stay', href: '/help/safe-place/' },
+      { label: 'I want to talk to someone', href: '/help/talk/' },
       { label: 'I’m Experiencing Abuse', href: '/im-experiencing-abuse/' },
       { label: 'Someone I Know Is Experiencing Abuse', href: '/someone-i-know-is-experiencing-abuse/' },
       { label: 'Browse more safely', href: '/browse-safely/' },

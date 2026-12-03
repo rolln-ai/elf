@@ -9,19 +9,19 @@ const { lang = 'en' } = Astro.props;
 const es = lang === 'es';
 const year = new Date().getFullYear();
 const cols = [
-  { h: 'Get Help', links: [['I’m Experiencing Abuse', '/im-experiencing-abuse/'], ['Someone I Know Is Experiencing Abuse', '/someone-i-know-is-experiencing-abuse/'], ['Services', '/services/'], ['Safety Planning', '/services/#safety'], ['What is DV?', '/what-is-dv/'], ['Resources', '/resources/'], ['Browse more safely', '/browse-safely/'], ['Español', '/es/']] },
+  { h: 'Get Help', links: [['What do you need right now?', '/'], ['I’m Experiencing Abuse', '/im-experiencing-abuse/'], ['Someone I Know Is Experiencing Abuse', '/someone-i-know-is-experiencing-abuse/'], ['Services', '/services/'], ['Safety Planning', '/services/#safety'], ['What is DV?', '/what-is-dv/'], ['Resources', '/resources/'], ['Browse more safely', '/browse-safely/'], ['Español', '/es/']] },
   { h: 'Get Involved', links: [['Donate', '/donate/'], ['In-Kind Donations', '/in-kind-donations/'], ['Community Events and Initiatives', '/community-events-and-initiatives/'], ['Community Education', '/resources/#community-education'], ['Careers', '/careers/']] },
   { h: 'About', links: [['About Us', '/about/'], ['News', '/news/'], ['Contact Us', '/contact-us/']] },
 ];
 ---
 
-<footer class="site-footer">
+<footer class="site-footer night">
   <div class="wrap">
     <div class="site-footer__top">
       <div>
         <p class="t-kicker">{es ? 'Línea de crisis 24 horas' : site.crisisLine.label}</p>
         <a class="site-footer__num t-phone" href={`tel:${site.crisisLine.tel}`}>{site.crisisLine.display}</a>
-        <p><a class="btn btn--onband" href={`tel:${site.crisisLine.tel}`}>{es ? 'Llamar 24/7' : 'Call 24/7'}</a></p>
+        <p><a class="btn btn--call-outline" href={`tel:${site.crisisLine.tel}`}>{es ? 'Llamar 24/7' : 'Call 24/7'}</a></p>
         <p class="muted" style="margin-top:var(--space-4)" set:html={telify(es ? 'Si está en peligro inmediato, llame al 911.' : site.emergency)} />
         <p class="muted" style="margin-top:var(--space-2)">{site.infoLine.label}: <a class="tnum site-footer__info" href={`tel:${site.infoLine.tel}`}>{site.infoLine.display}</a></p>
       </div>

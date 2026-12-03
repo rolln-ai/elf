@@ -1,0 +1,43 @@
+---
+// "I'm in danger": 911 first (their own emergency sentence), then the crisis
+// line, then their two safety lists that apply in the moment. The amber button
+// here calls 911, so the bar at the bottom is an outline.
+import Base from '../../layouts/Base.astro';
+import HelpPath from '../../components/HelpPath.astro';
+import CrisisSide from '../../components/CrisisSide.astro';
+import { site, page, safetyPlan, telify } from '../../lib/data';
+import { mdInline } from '../../lib/md';
+const hp = page('help-paths');
+const d = hp.danger;
+const groups = safetyPlan.groups.slice(0, 2);
+---
+
+<Base title={d.label} description={d.description} crumbs={[[d.label, '/help/in-danger/']]} altHref="/es/peligro/" ground="night" quietCallbar>
+  <HelpPath kicker={d.kicker} title={d.label} lead={telify(site.emergency)} call="911">
+    <section class="path__block" aria-labelledby="line-h">
+      <h2 id="line-h">{site.crisisLine.label}</h2>
+      <p set:html={telify(site.confidential)} />
+    </section>
+    <section class="path__block" aria-labelledby="plan-h">
+      <h2 id="plan-h">{d.planHeading}</h2>
+      <div>
+        {
+          groups.map((g) => (
+            <details class="disclose">
+              <summary>{g.heading}</summary>
+              <div class="disclose__body">
+                <ul>
+                  {g.items.map((i) => (
+                    <li set:html={mdInline(i)} />
+                  ))}
+                </ul>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+      <p style="margin-top:var(--space-4)"><a class="link-action" href="/im-experiencing-abuse/#safety">{d.planLink}</a></p>
+    </section>
+    <CrisisSide slot="side" />
+  </HelpPath>
+</Base>

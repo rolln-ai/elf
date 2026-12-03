@@ -1,6 +1,6 @@
 ---
 // Phones and tablets below 860px: the crisis line fixed to the bottom of the
-// screen. On pages whose own button is the one filled action (donate, forms)
+// screen, in amber (the one colour kept for calling). On pages whose own button is the one filled action (donate, forms)
 // it is an outline button so the page's own action leads.
 import { site } from '../lib/data';
 interface Props {
@@ -11,8 +11,8 @@ const { lang = 'en', quiet = false } = Astro.props;
 const es = lang === 'es';
 ---
 
-<div class="callbar">
-  <a class={`btn ${quiet ? 'btn--onband-outline' : 'btn--onband'}`} href={`tel:${site.crisisLine.tel}`}>
+<div class="callbar night">
+  <a class={`btn ${quiet ? 'btn--call-outline' : 'btn--call'}`} href={`tel:${site.crisisLine.tel}`}>
     <span>{es ? 'Llamar 24/7' : 'Call 24/7'}</span> <span class="tnum callbar__num">{site.crisisLine.display}</span>
   </a>
 </div>

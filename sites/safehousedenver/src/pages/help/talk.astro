@@ -1,0 +1,48 @@
+---
+// "I want to talk to someone": the crisis line, who answers and how an
+// Advocate can help (their own questions and answers), then other ways to
+// reach help. SafeHouse Denver has no text or chat line of its own; the text
+// number listed is the National Domestic Violence Hotline's, and says so.
+import Base from '../../layouts/Base.astro';
+import HelpPath from '../../components/HelpPath.astro';
+import CrisisSide from '../../components/CrisisSide.astro';
+import NationalLines from '../../components/NationalLines.astro';
+import { page } from '../../lib/data';
+const hp = page('help-paths');
+const t = hp.talk;
+const p = page('im-experiencing-abuse');
+const services = page('services');
+---
+
+<Base title={t.label} description={t.description} crumbs={[[t.label, '/help/talk/']]} altHref="/es/hablar/" ground="night">
+  <HelpPath kicker={p.advocate.heading} title={t.label} lead={p.lead} small={services.callText}>
+    <section class="path__block" aria-labelledby="advocate-h">
+      <h2 id="advocate-h">{p.advocate.eyebrow}</h2>
+      <ol class="steps">
+        {
+          p.advocate.qa.map((q: { q: string; a: string }) => (
+            <li>
+              <div>
+                <h3>{q.q}</h3>
+                <p>{q.a}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+    <section class="path__block" id="other-help" aria-labelledby="other-h">
+      <h2 id="other-h">{t.otherHeading}</h2>
+      <NationalLines />
+    </section>
+    <section class="path__block" aria-labelledby="more-h">
+      <h2 id="more-h">{t.moreHeading}</h2>
+      <ul class="links-list">
+        <li><a href="/im-experiencing-abuse/#safety">Safety Planning</a></li>
+        <li><a href="/services/#counseling">Counseling & Advocacy Center (Non-residential services)</a></li>
+        <li><a href="/im-experiencing-abuse/">I’m Experiencing Abuse</a></li>
+      </ul>
+    </section>
+    <CrisisSide slot="side" show="911" />
+  </HelpPath>
+</Base>

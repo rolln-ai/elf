@@ -7,7 +7,7 @@ import { mdInline } from '../lib/md';
 const p = page('browse-safely');
 ---
 
-<Base title={p.title} description={p.description} crumbs={[['Browse more safely', '/browse-safely/']]}>
+<Base title={p.title} description={p.description} crumbs={[['Browse more safely', '/browse-safely/']]} ground="night">
   <div class="wrap page-top help-layout">
     <div>
       <header class="page-head">
@@ -24,7 +24,7 @@ const p = page('browse-safely');
         <h2 id="limits-h">{p.limitsHeading}</h2>
         {
           p.limits.map((l: { quote: string; source: string; url: string }) => (
-            <blockquote class="quote" style="margin-top:var(--space-4);max-width:none;font-style:normal">
+            <blockquote class="quote" style="margin-top:var(--space-6)">
               <p>“{l.quote}”</p>
               <footer>
                 <a href={l.url} rel="noopener noreferrer">{l.source}</a>

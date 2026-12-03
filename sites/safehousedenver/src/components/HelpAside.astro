@@ -1,6 +1,7 @@
 ---
-// The help-page aside card: the crisis number, a filled Call button (desktop),
-// their promise, and an "On this page" list. Sticky from 860px.
+// The crisis card beside reading pages: a small house with the crisis number,
+// a Call button (desktop; phones have the amber bar), their promise, and an
+// "On this page" list. Sticky from 860px.
 import { site } from '../lib/data';
 interface Props {
   toc?: [string, string][];
@@ -10,23 +11,26 @@ const { toc = [], lang = 'en' } = Astro.props;
 const es = lang === 'es';
 ---
 
-<aside class="help-aside" aria-label={es ? 'Línea de crisis' : 'Crisis line'}>
-  <p class="t-kicker">{es ? 'Línea de crisis 24 horas' : site.crisisLine.label}</p>
-  <a class="t-phone" href={`tel:${site.crisisLine.tel}`}>{site.crisisLine.display}</a>
-  <p class="call-panel__btn-wrap"><a class="btn btn--primary call-panel__btn" href={`tel:${site.crisisLine.tel}`}>{es ? 'Llamar 24/7' : 'Call 24/7'}</a></p>
-  {!es && <p class="help-aside__voice">You will be heard, believed and supported.</p>}
-  {
-    toc.length > 0 && (
-      <nav class="help-aside__toc" aria-label={es ? 'En esta página' : 'On this page'}>
-        <p class="t-kicker">{es ? 'En esta página' : 'On this page'}</p>
-        <ul>
-          {toc.map(([l, h]) => (
-            <li>
-              <a href={h}>{l}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    )
-  }
+<aside class="help-aside house" aria-label={es ? 'Línea de crisis' : 'Crisis line'}>
+  <div class="house__roof" aria-hidden="true"></div>
+  <div class="house__body house__body--pad">
+    <p class="t-kicker">{es ? 'Línea de crisis 24 horas' : site.crisisLine.label}</p>
+    <a class="t-phone" href={`tel:${site.crisisLine.tel}`}>{site.crisisLine.display}</a>
+    <p><a class="btn btn--call-outline" data-desktop href={`tel:${site.crisisLine.tel}`}>{es ? 'Llamar 24/7' : 'Call 24/7'}</a></p>
+    {!es && <p class="help-aside__voice">You will be heard, believed and supported.</p>}
+    {
+      toc.length > 0 && (
+        <nav class="help-aside__toc" aria-label={es ? 'En esta página' : 'On this page'}>
+          <p class="t-kicker">{es ? 'En esta página' : 'On this page'}</p>
+          <ul>
+            {toc.map(([l, h]) => (
+              <li>
+                <a href={h}>{l}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+  </div>
 </aside>

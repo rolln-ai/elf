@@ -6,7 +6,7 @@
 //   node scripts/test-safety.mjs https://safehousedenver.elf.rolln.ai
 import { chromium } from 'playwright';
 const base = (process.argv[2] || 'https://safehousedenver.elf.rolln.ai').replace(/\/$/, '');
-const pages = ['/', '/im-experiencing-abuse/', '/someone-i-know-is-experiencing-abuse/', '/services/', '/what-is-dv/', '/resources/', '/browse-safely/', '/es/', '/donate/', '/in-kind-donations/', '/community-events-and-initiatives/', '/eoy-appeal/', '/about/', '/careers/', '/contact-us/', '/news/', '/news/word-of-thanks/', '/search/'];
+const pages = ['/', '/help/in-danger/', '/help/safe-place/', '/help/talk/', '/es/peligro/', '/es/lugar-seguro/', '/es/hablar/', '/es/ayudar/', '/im-experiencing-abuse/', '/someone-i-know-is-experiencing-abuse/', '/services/', '/what-is-dv/', '/resources/', '/browse-safely/', '/es/', '/donate/', '/in-kind-donations/', '/community-events-and-initiatives/', '/eoy-appeal/', '/about/', '/careers/', '/contact-us/', '/news/', '/news/word-of-thanks/', '/search/'];
 const results = [];
 const fail = (m) => { results.push('FAIL ' + m); };
 const ok = (m) => results.push('ok   ' + m);

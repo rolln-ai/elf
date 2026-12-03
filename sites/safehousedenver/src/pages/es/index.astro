@@ -7,32 +7,30 @@
 //     Spanish web copy; a native speaker on their staff must review these
 //     before launch (HANDOFF.md, "Spanish").
 import Base from '../../layouts/Base.astro';
-import HelpAside from "../../components/HelpAside.astro";
-import { site } from '../../lib/data';
+import House from '../../components/House.astro';
+import CrisisSide from '../../components/CrisisSide.astro';
+import { site, page } from '../../lib/data';
+const ep = page('es-paths');
 const hotline = 'https://espanol.thehotline.org/';
 ---
 
-<Base title="Ayuda en español" description="Línea de crisis las 24 horas de SafeHouse Denver: (303) 318-9989. Servicios en inglés y español." lang="es" altHref="/">
-  <section class="band home-band" aria-labelledby="es-h">
-    <div class="wrap home-band__inner">
-      <div>
-        <p><span class="draft-flag">Borrador</span></p>
-        <h1 id="es-h" class="t-display">Le escucharemos, le creeremos y le apoyaremos.</h1>
-        <p class="t-lead">Cuando alguien llama a nuestra Línea de Crisis, habla con una Defensora de Violencia Doméstica de SafeHouse. Los servicios están disponibles en inglés y en español.</p>
-      </div>
-      <div class="call-panel">
-        <p class="t-kicker">Línea de crisis las 24 horas</p>
-        <a class="call-panel__num t-phone" href={`tel:${site.crisisLine.tel}`}>{site.crisisLine.display}</a>
-        <div class="call-panel__actions">
-          <a class="btn btn--onband call-panel__btn" href={`tel:${site.crisisLine.tel}`}>Llamar 24/7</a>
-        </div>
-        <div class="call-panel__notes">
-          <p>“Por favor, llama al 9-1-1 si se siente en peligro inmediato o en una situación que amenaza la vida.” <a href={hotline} rel="noopener noreferrer">Línea Nacional sobre la Violencia Doméstica</a></p>
-          <p>Línea de información: <a class="tnum" href={`tel:${site.infoLine.tel}`}>{site.infoLine.display}</a></p>
-        </div>
-      </div>
+<Base title="Ayuda en español" description={ep.description} lang="es" altHref="/" ground="night">
+  <div class="wrap triage">
+    <div>
+      <p><span class="draft-flag">Borrador</span></p>
+      <h1 class="t-display" id="pregunta" style="margin-top:var(--space-2)">{ep.question}</h1>
+      <nav aria-labelledby="pregunta">
+        <House>
+          <ul class="choices">
+            {ep.paths.map((x: { slug: string; label: string }) => <li><a href={`/es/${x.slug}/`}>{x.label}</a></li>)}
+            <li class="choice--quiet"><a href="/donate/" hreflang="en"><span>{ep.giveLabel}<small>{ep.giveSmall}</small></span></a></li>
+          </ul>
+        </House>
+      </nav>
+      <p class="triage__note">{ep.note} Línea de información: <a class="tnum" href={`tel:${site.infoLine.tel}`}>{site.infoLine.display}</a></p>
     </div>
-  </section>
+    <CrisisSide lang="es" button />
+  </div>
 
   <div class="wrap">
     <aside class="note section" aria-label="Borrador">
@@ -66,7 +64,7 @@ const hotline = 'https://espanol.thehotline.org/';
 
       <section class="section rule-top" id="navegar" aria-labelledby="navegar-h">
         <h2 id="navegar-h" class="t-heading">Navegar de forma más segura</h2>
-        <blockquote class="quote" style="margin-top:var(--space-4);max-width:none;font-style:normal">
+        <blockquote class="quote" style="margin-top:var(--space-4)">
           <p>“¡Alerta de seguridad! El uso de Internet puede ser monitoreado y es imposible de eliminar por completo.”</p>
           <p style="margin-top:var(--space-3)">“Su historial de búsqueda nunca se puede borrar por completo de una computadora o dispositivo, incluso si navega en modo «privado» o «incógnito».”</p>
           <footer><a href="https://espanol.thehotline.org/plan-de-seguridad/internet/" rel="noopener noreferrer">Línea Nacional sobre la Violencia Doméstica</a></footer>
@@ -76,14 +74,13 @@ const hotline = 'https://espanol.thehotline.org/';
 
       <section class="section rule-top" aria-labelledby="nacional-h">
         <h2 id="nacional-h" class="t-heading">Línea Nacional sobre la Violencia Doméstica</h2>
-        <blockquote class="quote" style="margin-top:var(--space-4);max-width:none;font-style:normal">
+        <blockquote class="quote" style="margin-top:var(--space-4)">
           <p>“Estamos aquí para usted.”</p>
           <p style="margin-top:var(--space-3)">“Llame 1.800.799.SAFE (7233)”</p>
           <footer><a href={hotline} rel="noopener noreferrer">espanol.thehotline.org</a></footer>
         </blockquote>
         <p style="margin-top:var(--space-3)"><a class="link-action tnum" href="tel:+18007997233">1.800.799.SAFE (7233)</a></p>
       </section>
-      <HelpAside lang="es" />
     </div>
   </div>
 </Base>

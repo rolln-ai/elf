@@ -1,12 +1,12 @@
 # Redirect check
 
-Checked Dec 3, 2026, 9:52 AM (America/Denver) against https://efaa.elf.rolln.ai with `node scripts/check-redirects.mjs https://efaa.elf.rolln.ai`.
+Checked Dec 3, 2026, 10:24 AM (America/Denver) against https://efaa.elf.rolln.ai with `node scripts/check-redirects.mjs https://efaa.elf.rolln.ai`.
 
 
 ## Summary
 
 - Old paths inventoried in [url-map.csv](url-map.csv): **706**
-- Status breakdown: **280 kept**, **426 301**, **0 410**
+- Status breakdown: **279 kept**, **427 301**, **0 410**
 - Unmapped paths: **0**
 - Requests made: **1716** (each path as published, plus its opposite trailing-slash form where that applies, plus the old preview host requests below)
 - Passed: **1716**

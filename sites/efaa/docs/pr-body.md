@@ -1,4 +1,4 @@
-**Draft, not for merge.** Day 3 restart: Emergency Family Assistance Association (Boulder). Preview: https://efaa.elf.rolln.ai/ (noindexed). Red teams (design, security) running against the demo now.
+**Draft, not for merge.** Day 3 restart: Emergency Family Assistance Association (Boulder). Preview: https://efaa.elf.rolln.ai/ (noindexed). Both red teams have run and every finding is fixed (`docs/design-review.md`, `docs/security-review.md`, each with a "Fixes made" table).
 
 ## Test links
 
@@ -14,7 +14,7 @@
 ## Must-haves (docs/research/science-led-design-principles.md, playbook)
 
 - [x] **Identifiable person over statistics** (principle 1, 17; playbook top 10 #9): first screen is Telma's photo with her own words; 2025 figures sit below as one sentence.
-- [x] **Impact-per-dollar ladder from EFAA's own numbers** (principle 2, 5, 14): $50 "can help feed a family for a week", $100 "will supplement a family for a month" (EFAA's healthy food appeal); every row also shows the yearly total and the exact Colorado credit. $50 monthly recommended (mid amount).
+- [x] **Impact-per-dollar ladder from EFAA's own numbers** (principle 2, 5, 14): $50 "can help feed a family for a week", $100 "will supplement a family for a month" (EFAA's healthy food appeal). Monthly rows show the yearly total, and one sentence explains the tax-year threshold (design review H4). $50 monthly is recommended (the mid amount).
 - [x] **Monthly by default** (playbook #8, principle 16): Monthly pre-selected, One time one tap; renewal stated in the button and the line under it; hands off to EFAA's real Blackbaud monthly form (`rgamt` pre-fill). Blackbaud embeds under a strict CSP on donate routes only.
 - [x] **Matching, true and inline** (playbook "Urgency"): no 2026 year-end match exists on efaa.org (the page describes the 2025 Niveau match as met), so "doubled through December 31" is **not shown**. The verified live match is shown instead: Colorado Gives Foundation's $250K New Recurring Donation Match, 100% up to $100 per new recurring gift on ColoradoGives.org, Colorado Gives Day; inline, hides itself after Dec 8, no countdown.
 - [x] **Colorado HCTC explained** (playbook #7): 25%, $100 minimum and $100,000 cap verified at doh.colorado.gov; worked examples in every row ($50/mo → $600/yr → $150 credit); EFAA's 2027 $500 change attributed to EFAA; how to claim.
@@ -23,7 +23,7 @@
 - [x] **Help pages**: hours, address, request form, phone and the Spanish link equally prominent; no third-party scripts, maps or signup.
 - [x] **Spanish `/es/`**: EFAA's own Spanish pages; machine-assisted interface words listed in HANDOFF.md. Phone typo 303.442.3024 fixed.
 - [x] **Removed** cookie modal, UserWay overlay, carousel, hero newsletter popup, GTM; Mailchimp signup in the footer, same list. Fonts self-hosted; site JS is two small files (plus Blackbaud on donate routes only).
-- [ ] Mobile Lighthouse 95+: to be measured after the red-team fixes.
+- [x] Mobile Lighthouse: Performance, Accessibility and Best practices 100 on home, food bank, donate, get-help and /es/ (`docs/lighthouse.md`). SEO 69 only because the demo is noindex on purpose.
 
 ## URLs and redirects
 
@@ -33,14 +33,24 @@
 | --- | ---: | ---: | ---: | ---: |
 | Local (`serve-local`) | 1007 | 0 | 0 | 0 |
 | https://elf-efaa.vercel.app (before the alias redirect) | 1007 | 0 | 0 | 0 |
-| https://efaa.elf.rolln.ai + alias host | 1716 | 0 | 0 | 0 |
+| https://efaa.elf.rolln.ai + alias host (after both review rounds) | 1716 | 0 | 0 | 0 |
 
 PDFs stay on www.efaa.org for now (one 301 each); HANDOFF.md has the cutover step that copies them in (about 245 MB, too heavy for this repo).
+
+## Red-team rounds
+
+- **Security** (11 findings, no high): fixed. The Markdown renderer escapes attributes and uses a scheme allow-list, with tests. Settings files are schema-checked. `same-origin` referrers and `noopener noreferrer` are applied everywhere. Private, wrapped and shortened links are cleaned and lint-blocked (62 links). The Blackbaud CSP is narrowed to 3 hosts. Build checks cover the CSP route list and post-cutover redirect loops. `/fundraise/` → `/donate/`. Double the Donation is embedded under its own CSP.
+- **Design** (25 findings, 8 high): fixed. Inside pages are rebuilt: lead block, then one centred measure, with no stock or flyer photos. `/get-help/` is one row per service. Every help page has a filled action plus hours in the first view. Ticket forms render (Farm to Table $195 / $1,500). Per-row tax credits are gone from monthly rows. The match line now says where it applies. The header works at 320 and targets are 48px. Blog and home rows use real people photos only. Spanish strings are listed for EFAA's approval.
+
+## Evidence
+
+AFTER captures are in `src/content/days/efaa/captures/`, and the compare image is `handoff/efaa-before-after.png`.
 
 ## Open
 
 - Story consent for Telma (2019), Johanna and Ricardo (2021), Que Jones: EFAA to reconfirm.
-- Double the Donation widget not embedded yet; Adopt a Shelf (Gravity Forms) needs a Jotform rebuild.
+- Adopt a Shelf (Gravity Forms) needs a Jotform rebuild; `/adopt-shelf-form/` 301s to Food & Goods meanwhile.
+- Spanish interface strings and two stale campaign pages need EFAA's review (HANDOFF.md).
 - Token ledger (`usage.json`, `days:sync`) after the review rounds.
 
 Docs: `sites/efaa/HANDOFF.md`, `docs/inventory.md`, `docs/url-map.csv`, `docs/redirect-check.md`, `docs/art-direction.md`.

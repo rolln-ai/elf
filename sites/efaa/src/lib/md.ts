@@ -71,6 +71,18 @@ function prepare(src: string, o: MdOptions) {
   }
   // A photo followed by an italic line is EFAA's caption: use it as alt text too.
   s = s.replace(/!\[\]\(([^)\s]+)\)\s*\n\*([^*\n]{3,200})\*/g, (_, url, cap) => `![${cap.trim()}](${url})\n\n*${cap.trim()}*`);
+  // "Learn More" links name the section they belong to (link text that makes sense alone).
+  if (o.images !== 'all') {
+    let last = '';
+    s = s
+      .split('\n')
+      .map((line) => {
+        const h = line.match(/^#{1,6} (.+)$/);
+        if (h) last = h[1].replace(/[*_]/g, '').trim();
+        return last ? line.replace(/\[(Learn More|Learn more|Aprenda Más|Aprenda más)\]\(/g, (_, t) => `[${t.replace('More', 'more').replace('Más', 'más')}: ${last}](`) : line;
+      })
+      .join('\n');
+  }
   if (o.shiftHeadings) {
     const levels = [...s.matchAll(/^(#{1,6}) /gm)].map((m) => m[1].length);
     const min = levels.length ? Math.min(...levels) : 2;

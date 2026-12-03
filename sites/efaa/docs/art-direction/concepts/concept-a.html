@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>EFAA concept A: Front page</title>
+<style>
+@font-face { font-family: "League Gothic"; src: url(fonts/league-gothic.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Libre Franklin"; src: url(fonts/libre-franklin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Libre Franklin"; src: url(fonts/libre-franklin-italic.woff2) format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+:root {
+  --white: #fff; --ink: #0e1b33; --ink-2: #44506a; --blue: #123f8c; --blue-deep: #0c2e6b;
+  --gold: #b08018; --gold-deep: #7a5600; --sky: #eaf1fb; --rule: #c9d1de;
+  --display: "League Gothic", "Arial Narrow", sans-serif; --text: "Libre Franklin", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--white); color: var(--ink); font: 400 18px/1.55 var(--text); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible, input:focus-visible, label:focus-within { outline: 3px solid var(--blue); outline-offset: 3px; }
+img { display: block; max-width: 100%; }
+.wrap { padding-inline: 48px; }
+
+/* utility strip */
+.strip { display: flex; justify-content: space-between; gap: 24px; padding-block: 10px; border-bottom: 1px solid var(--rule); font-size: 15px; }
+.strip strong { font-weight: 650; }
+.lang a[aria-current] { font-weight: 650; text-decoration: none; }
+.lang span { color: var(--ink-2); padding-inline: 6px; }
+
+/* header */
+.head { display: flex; align-items: center; gap: 40px; padding-block: 16px; }
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+.brand img { width: 72px; height: 72px; }
+.brand span { font-weight: 700; font-size: 16px; line-height: 1.2; color: var(--gold-deep); }
+.nav { display: flex; gap: 32px; margin-left: auto; font-weight: 600; font-size: 17px; }
+.nav a { text-decoration: none; }
+.nav a:hover { text-decoration: underline; }
+.btn { display: inline-block; font: 650 17px/1 var(--text); padding: 15px 22px; border-radius: 6px; border: 2px solid var(--ink); text-decoration: none; color: var(--ink); background: var(--white); cursor: pointer; }
+.btn--fill { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn--fill:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
+.head-actions { display: flex; gap: 12px; }
+.menu { display: none; }
+
+/* lead story */
+.lead { display: grid; grid-template-columns: 43fr 57fr; border-top: 2px solid var(--ink); }
+.lead figure { margin: 0; }
+.lead figure img { width: 100%; height: 520px; object-fit: cover; object-position: 50% 10%; }
+.lead figcaption, .cap { font-size: 14px; color: var(--ink-2); padding: 8px 48px 0; }
+.lead-words { padding: 36px 48px 0 64px; }
+.mark { width: 96px; height: 8px; background: var(--gold); margin-bottom: 20px; }
+h1 { font: 400 152px/0.9 var(--display); letter-spacing: -0.005em; margin: 0; text-indent: -0.36em; padding-left: 0.36em; }
+.who { font-weight: 650; font-size: 20px; margin: 24px 0 8px; }
+.deck { font-size: 20px; line-height: 1.5; max-width: 34em; margin: 0 0 16px; }
+.more { font-weight: 650; }
+
+/* three doors */
+.doors { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); border-bottom: 2px solid var(--ink); margin-top: 28px; }
+.door { display: block; padding: 22px 32px 26px 0; text-decoration: none; }
+.door + .door { padding-left: 32px; border-left: 1px solid var(--rule); }
+.door b { display: block; font: 400 46px/1 var(--display); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.14em; text-decoration-color: var(--gold); }
+.door:hover b { text-decoration-color: var(--ink); }
+.door span { display: block; margin-top: 10px; font-size: 17px; line-height: 1.45; max-width: 26em; }
+.door:first-child b { font-size: 46px; }
+
+/* donate block */
+.give { display: grid; grid-template-columns: 5fr 6fr; gap: 72px; padding-block: 96px; align-items: start; }
+h2 { font: 400 76px/0.95 var(--display); margin: 0 0 20px; }
+.give p { margin: 0 0 16px; max-width: 30em; }
+.give figure { margin: 32px 0 0; }
+.give figure img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 60%; }
+.give figcaption { font-size: 14px; color: var(--ink-2); padding-top: 8px; }
+.facts { border-left: 8px solid var(--gold); padding-left: 16px; margin: 24px 0 0; }
+.facts p { margin: 0 0 8px; }
+.facts strong { font-weight: 650; }
+
+form { border-top: 2px solid var(--ink); }
+fieldset { border: 0; padding: 0; margin: 0; }
+legend { font-weight: 650; font-size: 15px; padding: 20px 0 10px; }
+.freq { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; }
+.freq label { text-align: center; padding: 14px; font-weight: 650; cursor: pointer; }
+.freq label + label { border-left: 2px solid var(--ink); }
+.freq label:has(input:checked) { background: var(--ink); color: #fff; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ladder label { display: grid; grid-template-columns: 132px 1fr; align-items: baseline; gap: 16px; padding: 14px 16px 14px 12px; border-bottom: 1px solid var(--rule); border-left: 4px solid transparent; cursor: pointer; }
+.ladder label:has(input:checked) { background: var(--sky); border-left-color: var(--blue); }
+.amt { font: 400 46px/1 var(--display); font-variant-numeric: tabular-nums lining-nums; }
+.amt small { font: 500 15px/1 var(--text); color: var(--ink-2); }
+.does { font-size: 17px; line-height: 1.4; }
+.does em { font-style: normal; font-weight: 650; }
+.rec { font-weight: 650; font-size: 14px; color: var(--blue); display: block; }
+.other { display: flex; align-items: center; gap: 12px; padding: 16px 0 24px; }
+.other input { font: 500 18px var(--text); font-variant-numeric: tabular-nums; width: 140px; padding: 12px; border: 2px solid var(--ink); border-radius: 6px; }
+.go { width: 100%; font-size: 20px; padding: 20px; }
+.fine { font-size: 15px; color: var(--ink-2); margin-top: 12px; }
+
+@media (max-width: 860px) {
+  body { font-size: 17px; }
+  .wrap { padding-inline: 20px; }
+  .strip { font-size: 14px; padding-block: 8px; }
+  .strip .hours { display: none; }
+  .strip .call { display: inline; }
+  .head { gap: 12px; padding-block: 12px; }
+  .brand img { width: 56px; height: 56px; }
+  .brand span { font-size: 13px; }
+  .nav, .head-actions .btn:not(.btn--fill) { display: none; }
+  .head-actions { margin-left: auto; align-items: center; }
+  .btn { padding: 13px 16px; font-size: 16px; }
+  .menu { display: inline-block; font: 650 16px var(--text); background: none; border: 0; color: var(--ink); text-decoration: underline; padding: 12px 0 12px 8px; }
+  .lead { grid-template-columns: 1fr; }
+  .lead figure img { height: 330px; }
+  .lead figcaption { padding: 6px 20px 0; font-size: 13px; }
+  .lead-words { padding: 20px 20px 0; }
+  .mark { width: 64px; height: 6px; margin-bottom: 14px; }
+  h1 { font-size: 72px; }
+  br.d { display: none; }
+  .who { font-size: 17px; margin-top: 16px; }
+  .deck { font-size: 17px; }
+  .doors { grid-template-columns: 1fr; margin-top: 24px; }
+  .door, .door + .door { padding: 18px 0 20px; border-left: 0; }
+  .door + .door { border-top: 1px solid var(--rule); }
+  .door b { font-size: 40px; }
+  .give { grid-template-columns: 1fr; gap: 32px; padding-block: 56px; }
+  h2 { font-size: 52px; }
+  .ladder label { grid-template-columns: 96px 1fr; gap: 12px; }
+  .amt { font-size: 38px; }
+  .does { font-size: 16px; }
+}
+@media (min-width: 861px) { .strip .call { display: none; } }
+</style>
+</head>
+<body>
+<div class="strip wrap">
+  <span class="hours"><strong>Open today</strong> 9:30am – 4:30pm. Food bank 12:00 – 7:00pm. 1575 Yarmouth Ave, Boulder. <a href="tel:+13034423042">303-442-3042</a></span>
+  <span class="call"><a href="tel:+13034423042"><strong>Get help</strong> 303-442-3042</a></span>
+  <span class="lang"><a href="#" aria-current="true" lang="en">English</a><span>/</span><a href="#" lang="es" hreflang="es">Español</a></span>
+</div>
+<header class="head wrap">
+  <a class="brand" href="#"><img src="img/efaa-roundel.png" alt="EFAA" width="72" height="72"><span>Emergency Family<br>Assistance Association</span></a>
+  <nav class="nav" aria-label="Main"><a href="#">Food bank</a><a href="#">Volunteer</a><a href="#">About</a><a href="#">Blog</a></nav>
+  <div class="head-actions">
+    <a class="btn" href="#">Get help</a>
+    <a class="btn btn--fill" href="#give">Donate</a>
+    <button class="menu" type="button">Menu</button>
+  </div>
+</header>
+
+<main>
+  <section class="lead">
+    <figure>
+      <img src="img/telma.jpg" alt="Telma hugs her daughter and her son on a sunny Boulder sidewalk. All three are smiling." width="1400" height="1867">
+      <figcaption>Telma with her two children. Photo: EFAA.</figcaption>
+    </figure>
+    <div class="lead-words">
+      <div class="mark"></div>
+      <h1>“Now, I can <br class="d">sleep at night.”</h1>
+      <p class="who">Telma, who moved into EFAA housing with her two children</p>
+      <p class="deck">For the first time in a long time, she had her own place to call home. <a class="more" href="#">Read Telma’s story</a></p>
+    </div>
+  </section>
+
+  <nav class="doors wrap" aria-label="Start here">
+    <a class="door" href="#"><b>I need help</b><span>Food, help with rent and bills, and family housing. Call 303-442-3042 or make an appointment.</span></a>
+    <a class="door" href="#give"><b>I want to give</b><span>EFAA relies on generous supporters like you to stabilize families today for a brighter future tomorrow.</span></a>
+    <a class="door" href="#"><b>I want to volunteer</b><span>Volunteer with us. See the opportunities and how to apply.</span></a>
+  </nav>
+
+  <section class="give wrap" id="give">
+    <div>
+      <h2>Help families every month, all year long.</h2>
+      <p>Change doesn’t happen overnight. Sustaining Partners make a difference every month by showing up for our neighbors who are working hard to make ends meet.</p>
+      <div class="facts">
+        <p><strong>Your gift doubled through December 31st.</strong></p>
+        <p>Gifts of $100 or more earn a 25% Colorado income tax credit. In 2027 the minimum rises to $500.</p>
+      </div>
+      <figure>
+        <img src="img/johanna-truck.jpg" alt="Johanna and Ricardo stand with their three children beside the family’s landscaping truck." width="1024" height="768">
+        <figcaption>Johanna and Ricardo with their children and the truck for Ricardo’s landscaping business. “Coming to EFAA was a total 360,” said Johanna.</figcaption>
+      </figure>
+    </div>
+    <form action="#">
+      <fieldset>
+        <legend>How often</legend>
+        <div class="freq">
+          <label><input class="sr" type="radio" name="f" checked>Monthly</label>
+          <label><input class="sr" type="radio" name="f">One time</label>
+        </div>
+      </fieldset>
+      <fieldset class="ladder">
+        <legend>Your gift</legend>
+        <label><input class="sr" type="radio" name="a"><span class="amt">$25 <small>/mo</small></span><span class="does"><em>$300 a year</em> for food, housing and financial assistance. Your Colorado tax credit: $75.</span></label>
+        <label><input class="sr" type="radio" name="a" checked><span class="amt">$50 <small>/mo</small></span><span class="does"><span class="rec">Recommended</span><em>$600 a year.</em> Your Colorado tax credit: $150.</span></label>
+        <label><input class="sr" type="radio" name="a"><span class="amt">$100 <small>/mo</small></span><span class="does"><em>$1,200 a year.</em> Your Colorado tax credit: $300.</span></label>
+      </fieldset>
+      <div class="other"><label for="oa">Other amount</label><input id="oa" inputmode="decimal" placeholder="$"></div>
+      <button class="btn btn--fill go" type="submit">Give $50 monthly</button>
+      <p class="fine">Renews each month until you cancel. Questions: donations@efaa.org or 303-951-7675. EFAA is a 501(c)3, Tax ID 84-0454115.</p>
+    </form>
+  </section>
+</main>
+</body>
+</html>

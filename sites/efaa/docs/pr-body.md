@@ -46,6 +46,21 @@ PDFs stay on www.efaa.org for now (one 301 each); HANDOFF.md has the cutover ste
 
 AFTER captures are in `src/content/days/efaa/captures/`, and the compare image is `handoff/efaa-before-after.png`.
 
+## Token ledger
+
+From `python3 elf-usage.py` (4 threads), stored in `sites/efaa/usage.json` and synced into `src/content/days/03-efaa.json` (status `building`). Dollar figures are at public API list rates (pricing as of 2026-11-30), as a cost equivalent.
+
+| Role | Model | Output | Cache read | USD |
+| --- | --- | ---: | ---: | ---: |
+| Art direction | Claude Fable 5.2 | 78,498 | 6,700,880 | $8.03 |
+| Builder | Claude Opus 5.5 | 303,292 | 137,138,264 | $39.93 |
+| Builder | Claude Haiku 5.5 | 5,509 | 81,268 | $0.01 |
+| Design review | Claude Fable 5.2 | 59,696 | 8,953,157 | $7.99 |
+| Security review | Claude Opus 5.5 | 44,999 | 7,878,519 | $3.59 |
+| **Total** | | **491,994** | **160,752,088** | **$59.55** |
+
+Handoff contact: info@efaa.org (footer of every efaa.org page, /hours-location/). X: @efaa_boulder, active (last post May 2026).
+
 ## Open
 
 - Story consent for Telma (2019), Johanna and Ricardo (2021), Que Jones: EFAA to reconfirm.

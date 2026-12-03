@@ -65,13 +65,13 @@ const o = d.other;
           </div>
         </details>
       </fieldset>
-      <a class="btn btn--primary btn--block panel__go" data-go href={site.links.donate} rel="noopener"><span data-go-label>Continue to give {money(d.defaultAmount)}</span></a>
+      <a class="btn btn--primary btn--block panel__go" data-go href={site.links.donate} rel="noopener noreferrer"><span data-go-label>Continue to give {money(d.defaultAmount)}</span></a>
       <p class="tax-note"><strong>{d.hctc.lead}.</strong> <span data-tax class="tnum">{money(d.hctc.minimum * d.hctc.percent / 100)} back on {money(d.hctc.minimum)}, if your gift qualifies.</span> <a href="#hctc">How it works</a></p>
       <p class="panel__fine">Next: SafeHouse Denver’s secure DonorPerfect form, where you confirm the amount and pay by card (Apple Pay and Google Pay aren’t available on it yet). No account needed. Services are 100% free of charge to survivors.</p>
     </section>
 
     <div class="donate-body">
-      <p style="margin-bottom:var(--space-4)"><a href={site.links.donate} rel="noopener">Go straight to the donation form</a> · <a href={site.links.monthly} rel="noopener">Monthly giving form</a></p>
+      <p style="margin-bottom:var(--space-4)"><a href={site.links.donate} rel="noopener noreferrer">Go straight to the donation form</a> · <a href={site.links.monthly} rel="noopener noreferrer">Monthly giving form</a></p>
       <section class="rule-top" id="impact" aria-labelledby="impact-h">
         <h2 id="impact-h" class="t-heading">What Your Gift Supports</h2>
         <div class="t-voice" style="max-width:40ch;margin-top:var(--space-4)" set:html={md(d.intro)} />
@@ -96,7 +96,7 @@ const o = d.other;
         <h2 id="monthly-h" class="t-heading">{d.monthly.heading}</h2>
         <p style="margin-top:var(--space-3);font-weight:600">{d.monthly.lead}</p>
         <p style="margin-top:var(--space-3)">{d.monthly.text}</p>
-        <p style="margin-top:var(--space-3)"><a class="link-action" href={site.links.monthly} rel="noopener">{d.monthly.button}</a></p>
+        <p style="margin-top:var(--space-3)"><a class="link-action" href={site.links.monthly} rel="noopener noreferrer">{d.monthly.button}</a></p>
       </section>
 
       <section class="section rule-top" id="hctc" aria-labelledby="hctc-h">

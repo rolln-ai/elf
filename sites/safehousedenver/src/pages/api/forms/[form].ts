@@ -8,7 +8,9 @@
 // Without a provider key and FORMS_FROM nothing is sent, and the visitor is
 // sent to a page that gives the information line instead.
 //
-// Spam: a honeypot field, same-origin
+// Spam: a same-origin Origin header is required (scripts that omit it are
+// refused), a best-effort per-IP limit of 5 posts per 10 minutes per function
+// instance, a honeypot field, same-origin
 // posts only, and a size limit. Nothing is ever sent back to the address the
 // visitor typed, so the form can't be used to mail strangers.
 import type { APIRoute } from 'astro';
@@ -25,6 +27,22 @@ const EMAIL = /^[^\s@,;:<>()\[\]"\\]{1,64}@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[
 
 function back(form: string, status: 'sent' | 'unavailable' | 'invalid' | 'check') {
   return new Response(null, { status: 303, headers: { Location: `/forms/${form}/${status}/`, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
+}
+
+// Best-effort rate limit. Function instances are reused (Fluid Compute) but
+// not shared, so this slows a flood without stopping a distributed one. The
+// real limit is a Vercel Firewall rule (HANDOFF.md, "Form email"): set that
+// before any email provider key.
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_POSTS = 5;
+const hits = new Map<string, number[]>();
+function limited(ip: string): boolean {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) for (const [k, v] of hits) if (now - v[v.length - 1] >= WINDOW_MS) hits.delete(k);
+  return recent.length > MAX_POSTS;
 }
 
 async function send(msg: { to: string; from: string; replyTo?: string; subject: string; text: string }) {
@@ -45,6 +63,8 @@ async function send(msg: { to: string; from: string; replyTo?: string; subject: 
           ...(msg.replyTo ? { reply_to: { email: msg.replyTo } } : {}),
           subject: msg.subject,
           content: [{ type: 'text/plain', value: msg.text }],
+          // No open or click tracking on messages that may describe abuse.
+          tracking_settings: { click_tracking: { enable: false, enable_text: false }, open_tracking: { enable: false } },
         }),
       });
       if (!res.ok) console.error('forms: SendGrid answered', res.status);
@@ -71,7 +91,9 @@ export const POST: APIRoute = async ({ params, request }) => {
   if (!Object.hasOwn(FORMS, id)) return new Response('Not found', { status: 404 });
   const def = FORMS[id];
   const origin = request.headers.get('origin');
-  if (origin && origin !== new URL(request.url).origin) return new Response('Forbidden', { status: 403 });
+  if (!origin || origin !== new URL(request.url).origin) return new Response('Forbidden', { status: 403, headers: { 'Cache-Control': 'no-store' } });
+  const ip = (request.headers.get('x-real-ip') || request.headers.get('x-forwarded-for')?.split(',')[0] || '').trim() || 'unknown';
+  if (limited(ip)) return new Response('Too many requests. Please call the General Information Line, (303) 318-9959.', { status: 429, headers: { 'Retry-After': '600', 'Cache-Control': 'no-store', 'Content-Type': 'text/plain; charset=utf-8' } });
   const size = Number(request.headers.get('content-length'));
   if (!Number.isFinite(size) || size <= 0 || size > 32_000) return back(def.id, 'invalid');
 

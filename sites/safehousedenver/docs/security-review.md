@@ -63,3 +63,16 @@ pnpm audit --prod
 ```
 
 Files: `docs/security-review-evidence/probe-results.json` (per-page requests, storage, outbound links with `rel`, Quick exit timings), `docs/security-review-evidence/har/*.har`, and `docs/security-review-evidence/pnpm-audit-prod.json`.
+
+## Fixes applied
+
+Builder thread, Dec 3, 2026, about 3:47–4:05 AM MT, after merging this review (`2835693`). Verified on https://safehousedenver.elf.rolln.ai after redeploy (results in the PR).
+
+| # | Finding | Status | What changed |
+| --- | --- | --- | --- |
+| 1 | No rate limit on `/api/forms/contact/` (medium, gate) | Fixed in code + gated in HANDOFF | The endpoint now refuses any POST without this site's own `Origin` (403), and keeps a best-effort in-function limit of 5 posts per 10 minutes per IP (429, `Retry-After: 600`). HANDOFF "Form email" makes the Vercel Firewall rule (`/api/forms/`, POST, 5 per 10 min per IP, deny 429) a precondition for setting any provider key. Lesson added to `docs/LESSONS_LEARNED.md` |
+| 2 | SendGrid tracking; provider sees bodies (low) | Fixed | `send()` sets `tracking_settings` with click and open tracking off. HANDOFF says the provider receives and stores message bodies, and to keep Resend tracking off and logs short |
+| 3 | DonorPerfect links lacked `noreferrer` (low) | Fixed | All four DonorPerfect links on `/donate/` use `rel="noopener noreferrer"`. News-post Markdown links (rendered by Astro, not `md.ts`) now get the same through a small rehype step in `astro.config.mjs`. Demo-note links are left as they are (removed at cutover) |
+| 4 | tar advisories via `@vercel/nft` (low) | Accepted | Build-time only. HANDOFF "Maintain the site" asks for Dependabot or Renovate and a `pnpm audit --prod` before launch |
+| 5 | Staff name in the mirrored .docx metadata (low) | Fixed | `dc:creator`, `cp:lastModifiedBy` and the company field now read "SafeHouse Denver". The builder also found an individual's name as Author in `public/files/emotional-safety-checklist.pdf` (re-hosted from SafeHouse's Google Drive); it now reads "SafeHouse Denver" and the XMP packet was removed (4 pages, content unchanged) |
+| 6–8 | Info | No change | Quick exit, headers and CMS confirmed as designed |

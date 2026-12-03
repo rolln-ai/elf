@@ -18,7 +18,7 @@ These are the reasons for most of the build's choices. Keep them when you change
 3. **`Referrer-Policy: no-referrer`**, and outside links carry `rel="noopener noreferrer"`, so the next site isn't told which SafeHouse page someone came from.
 4. **Help pages carry no photographs, no donate banner and no email capture.** Photos appear only on donor and news pages, and only ones SafeHouse already publishes.
 5. **Never publish anything that could locate a shelter:** no exterior or interior photos, no addresses, no maps. Remove location data (EXIF) from photos before uploading. Events list public venues only.
-6. **Files are hosted here** (`/files/`, `/s/`), not on Google Drive, so opening a checklist doesn't leave a Drive trail.
+6. **Files are hosted here** (`/files/`, `/s/`), not on Google Drive, so opening a checklist doesn't leave a Drive trail. Document metadata was cleaned on the copies: the HCTC .docx had a staff member's name as author and last editor, and the emotional-safety checklist PDF named an individual as author; both now say "SafeHouse Denver". Check the properties of any new download before uploading it.
 7. **No web app manifest or "add to home screen".** A home-screen icon would reveal a visit.
 8. **Night colours follow the phone's dark mode** automatically, so the page doesn't light up a dark room.
 
@@ -145,7 +145,12 @@ For SafeHouse's own deployment, connect the repository to their own Vercel (or N
 
 ## Form email
 
-The Contact Us form posts to `/api/forms/contact/`. Set `FORMS_FROM` (a sender on a verified domain), `FORMS_TO` (a role address SafeHouse monitors) and either `SENDGRID_API_KEY` or `RESEND_API_KEY` (mail-send scope only). Without them the form sends nothing and shows the information line. Spam controls: honeypot field, same-origin check, 32 KB limit. Visitors' addresses are only ever a Reply-To, never a recipient.
+**Before setting any email provider key, add a Vercel Firewall rule on SafeHouse's project:** path starts with `/api/forms/`, method `POST`, 5 requests per 10 minutes per IP, action deny (429). Without it, a bot can flood SafeHouse's inbox through their own authenticated sending domain (security review finding 1; Day 2 had the same gap).
+
+Then set `FORMS_FROM` (a sender on a verified domain), `FORMS_TO` (a role address SafeHouse monitors) and either `SENDGRID_API_KEY` or `RESEND_API_KEY` (mail-send scope only). Without them the form sends nothing and shows the information line.
+
+- **Controls in the code:** requests must carry this site's own `Origin` header (scripts that omit it get 403); a best-effort limit of 5 posts per 10 minutes per IP per function instance (429; instances aren't shared, so this is no substitute for the firewall rule); a honeypot field; a 32 KB size limit. Visitors' addresses are only ever a Reply-To, never a recipient.
+- **The provider sees message bodies.** SendGrid or Resend receives and stores each message, and a survivor may write about their situation. SendGrid open and click tracking are switched off in each request (`tracking_settings`); with Resend, leave open and click tracking off on the domain. Choose a provider SafeHouse is comfortable holding that text, and set its log retention as short as it allows.
 
 ## Old URLs and redirects
 
@@ -166,12 +171,21 @@ To re-crawl: `python3 scripts/crawl.py` (writes `docs/crawl/`), `python3 scripts
 ## Maintain the site
 
 - `pnpm outdated` monthly; keep Astro and the Vercel adapter current. Decap upgrades: see `public/admin/decap/README.md`.
+- **Turn on Dependabot or Renovate** on SafeHouse's repository. `pnpm audit --prod` reports advisories in `tar` 7.5.24, pulled in by `@astrojs/vercel` → `@vercel/nft` at build time only (file tracing, no untrusted archives). Accepted for the preview; it clears when `@vercel/nft` moves to tar 8. Re-run `pnpm audit --prod` before launch.
 - Everything is in Git, so the repository is the backup.
 - Watch: the safety test and redirect check after each deploy; Lighthouse mobile ([docs/lighthouse.md](docs/lighthouse.md)).
 
 ## What the build cost
 
-Token ledger: `usage.json` (written by `elf-usage.py`), shown on the Elf Day hub's day page.
+Token ledger: `usage.json` (written by `elf-usage.py` on Dec 3, 2026, about 3:55 AM MT, synced into `src/content/days/03-safehousedenver.json` by `pnpm days:sync`), shown on the Elf Day hub's day page. Cost equivalent at public API list rates, not the amount paid.
+
+| Role | Model | Output tokens | Total tokens | USD equivalent |
+| --- | --- | ---: | ---: | ---: |
+| Builder (incl. its research subagent) | Claude Opus 5.5 | 321,618 | 98.9 M | $31.33 |
+| Art direction | Claude Fable 5.2 | 60,106 | 3.66 M | $5.97 |
+| Design review | Claude Fable 5.2 | 47,714 | 6.03 M | $6.27 |
+| Security review | Claude Opus 5.5 | 24,214 | 3.84 M | $2.15 |
+| **Total** | | **453,652** | **112.4 M** | **$45.72** |
 
 ## Design and security reviews
 

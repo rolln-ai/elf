@@ -44,11 +44,14 @@ const isFile = (p) => /\.[a-z0-9]+$/i.test(p);
 const trim = (p) => (p.length > 1 ? p.replace(/\/$/, '') : p);
 const hostRe = (h) => '^' + h.replace(/[.]/g, '\\.') + '$';
 
-// The demo's public host. Once safehousedenver.elf.rolln.ai resolves, the
-// project's *.vercel.app aliases answer one 301 to the same path there.
-// Off until DNS is live: REDIRECT_PREVIEW_HOSTS=true pnpm redirects.
+// The demo's public host. Since safehousedenver.elf.rolln.ai went live
+// (Dec 3, 2026), the project's *.vercel.app aliases answer one 301 to the
+// same path (and query) there, before any path rule. To serve the aliases
+// directly again: REDIRECT_PREVIEW_HOSTS=false pnpm redirects.
+// Per-deployment URLs (elf-safehousedenver-<hash>-rolln.vercel.app) are left
+// alone so a specific deployment can still be inspected.
 const DEMO_ORIGIN = 'https://safehousedenver.elf.rolln.ai';
-const OLD_PREVIEW_HOSTS = process.env.REDIRECT_PREVIEW_HOSTS === 'true' ? ['elf-safehousedenver.vercel.app', 'elf-safehousedenver-rolln.vercel.app'] : [];
+const OLD_PREVIEW_HOSTS = process.env.REDIRECT_PREVIEW_HOSTS === 'false' ? [] : ['elf-safehousedenver.vercel.app', 'elf-safehousedenver-rolln.vercel.app'];
 
 const exitScript = fs.readFileSync(path.join(root, 'src/scripts/quick-exit.inline.js'), 'utf8');
 export const exitHash = 'sha256-' + crypto.createHash('sha256').update(exitScript).digest('base64');

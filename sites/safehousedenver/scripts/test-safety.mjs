@@ -10,7 +10,9 @@ const pages = ['/', '/im-experiencing-abuse/', '/someone-i-know-is-experiencing-
 const results = [];
 const fail = (m) => { results.push('FAIL ' + m); };
 const ok = (m) => results.push('ok   ' + m);
-const browser = await chromium.launch();
+// RESOLVE="host ip" maps a freshly created hostname for Chromium while the
+// local DNS cache still has it as missing (requests still go to Vercel's edge).
+const browser = await chromium.launch({ args: process.env.RESOLVE ? [`--host-resolver-rules=MAP ${process.env.RESOLVE}`] : [] });
 const host = new URL(base).host;
 
 for (const [w, h] of [[320, 640], [390, 844], [1440, 900]]) {

@@ -2,7 +2,7 @@
 
 A volunteer-built rebuild of [safehouse-denver.org](https://www.safehouse-denver.org/) for Elf Day, day 3 (December 3, 2026). It uses SafeHouse Denver's own words, figures and photos. The preview is noindexed so it never competes with the real site, and nothing here changes safehouse-denver.org, its donation forms or its domain.
 
-- **Preview:** https://safehousedenver.elf.rolln.ai/ (until DNS resolves: https://elf-safehousedenver.vercel.app/)
+- **Preview:** https://safehousedenver.elf.rolln.ai/
 - **Code:** this folder, `sites/safehousedenver/` in [rolln-ai/elf](https://github.com/rolln-ai/elf/tree/t3/day-03-safehousedenver/sites/safehousedenver)
 - **Stack:** [Astro](https://astro.build/) (static pages plus three small server routes) on Vercel, [Decap CMS](https://decapcms.org/) at `/admin/`, content as JSON and Markdown in `src/content/`
 - **Design:** [docs/art-direction.md](docs/art-direction.md) ("Under this roof"), tokens in `src/styles/tokens.css`
@@ -124,7 +124,7 @@ vercel deploy --prebuilt --prod --scope rolln
 - **Environment:** none needed for the preview. `SITE_URL` defaults to `https://safehousedenver.elf.rolln.ai` in `astro.config.mjs`. (The team marks new variables "sensitive", which pull back as placeholders and break `vercel build`; that's why there is no project variable.) No CMS or email variables are set on the preview, so CMS sign-in and form email are off.
 - **Deployment Protection:** preview deployments only, so the production `*.vercel.app` aliases are public for reviewers.
 - **Domain:** `safehousedenver.elf.rolln.ai` is added to the project. It needs one DNS-only CNAME in the `rolln.ai` Cloudflare zone: `safehousedenver.elf` → `6b7ed3b6d657c3d4.vercel-dns-016.com` (Vercel's rank-1 recommendation on Dec 3, 2026). The manager adds DNS; the build thread doesn't.
-- **After DNS is live:** `REDIRECT_PREVIEW_HOSTS=true pnpm redirects`, rebuild and redeploy, so `elf-safehousedenver.vercel.app` 301s to the demo host (as Day 2 does).
+- **Domain live (Dec 3, 2026):** DNS-only CNAME `safehousedenver.elf` → `6b7ed3b6d657c3d4.vercel-dns-016.com` in Cloudflare (added by the manager), certificate issued. `elf-safehousedenver.vercel.app` and `elf-safehousedenver-rolln.vercel.app` answer one 301 to the same path and query on `https://safehousedenver.elf.rolln.ai` (the first rules in `vercel.json`; `REDIRECT_PREVIEW_HOSTS=false pnpm redirects` turns them off). Per-deployment URLs are left alone.
 - **Checks after every deploy:** `node scripts/check-redirects.mjs https://safehousedenver.elf.rolln.ai`, `node scripts/test-safety.mjs https://safehousedenver.elf.rolln.ai`, and `curl -sI https://safehousedenver.elf.rolln.ai/ | grep -i x-robots-tag`.
 
 For SafeHouse's own deployment, connect the repository to their own Vercel (or Netlify) account with Git, so every CMS publish redeploys. A daily scheduled redeploy keeps past events hidden on time.
@@ -150,7 +150,7 @@ To re-crawl: `python3 scripts/crawl.py` (writes `docs/crawl/`), `python3 scripts
 ## Domain and search
 
 - The preview is noindexed twice: `<meta name="robots" content="noindex, nofollow">` on every page while `PUBLIC_INDEXABLE` is unset, and an `X-Robots-Tag: noindex, nofollow` header that `vercel.json` sends only on `*.vercel.app` and `*.elf.rolln.ai` hosts.
-- **At cutover to safehouse-denver.org** (only with SafeHouse's written agreement, and not before Colorado Gives Day, December 8, 2026): set `PUBLIC_INDEXABLE=true` and `SITE_URL=https://www.safehouse-denver.org` in their project, delete the two `X-Robots-Tag` header blocks from `scripts/redirects.mjs` if you like (they never match their domain anyway), set `DEMO_ORIGIN` handling off (`REDIRECT_PREVIEW_HOSTS` unset), rebuild, and check `curl -sI https://www.safehouse-denver.org/ | grep -i x-robots-tag` returns nothing.
+- **At cutover to safehouse-denver.org** (only with SafeHouse's written agreement, and not before Colorado Gives Day, December 8, 2026): set `PUBLIC_INDEXABLE=true` and `SITE_URL=https://www.safehouse-denver.org` in their project, delete the two `X-Robots-Tag` header blocks from `scripts/redirects.mjs` if you like (they never match their domain anyway), turn the preview-host redirects off (`REDIRECT_PREVIEW_HOSTS=false pnpm redirects`), rebuild, and check `curl -sI https://www.safehouse-denver.org/ | grep -i x-robots-tag` returns nothing.
 - `PUBLIC_INDEXABLE=true` also removes the "Volunteer-built preview" note.
 
 ### The demo note

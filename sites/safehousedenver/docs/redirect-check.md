@@ -1,6 +1,6 @@
 # Redirect check
 
-Checked Dec 3, 2026, 2:54 AM (America/Denver) against https://elf-safehousedenver.vercel.app with `node scripts/check-redirects.mjs https://elf-safehousedenver.vercel.app`.
+Checked Dec 3, 2026, 2:57 AM (America/Denver) against https://safehousedenver.elf.rolln.ai with `node scripts/check-redirects.mjs https://safehousedenver.elf.rolln.ai`.
 
 
 ## Summary
@@ -8,11 +8,12 @@ Checked Dec 3, 2026, 2:54 AM (America/Denver) against https://elf-safehousedenve
 - Old paths inventoried in [url-map.csv](url-map.csv): **44**
 - Status breakdown: **29 kept**, **15 301**, **0 410**
 - Unmapped paths: **0**
-- Requests made: **78** (each path as published, plus its opposite trailing-slash form where that applies)
-- Passed: **78**
+- Requests made: **125** (each path as published, plus its opposite trailing-slash form where that applies, plus the old preview host requests below)
+- Passed: **125**
 - Failed: **0**
 - Redirects that land on the homepage: **2** (requests for /home, which was itself a homepage URL)
 - Platform 308s (trailing-slash normalisation instead of a 301): **0**
+- Old preview host https://elf-safehousedenver.vercel.app: **47** requests (every old path, plus query-string samples), **47** answered one 301 to the same path and query on https://safehousedenver.elf.rolln.ai
 
 A pass means one of three outcomes:
 

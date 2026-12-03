@@ -294,3 +294,60 @@ Manager decisions carried out with the fixes:
 - Mobile Lighthouse: 100 / 100 / 100 on home, help, donate and /es/ ([lighthouse.md](lighthouse.md)).
 
 Not tested for v2: physical phones, Safari and Firefox, screen readers, form submission, the DonorPerfect hand-off.
+
+## v3 concept (Dec 3, 2026): "The light is on"
+
+The owner asked for a much more creative concept than v2. Direction: [v3/art-direction-v3.md](v3/art-direction-v3.md). Independent review by a separate Fable 5.2 thread: [v3/design-review-v3.md](v3/design-review-v3.md), with evidence in [v3/design-review-evidence/](v3/design-review-evidence/). It found 1 high, 6 medium and 9 low. All 16 are closed below (15 fixed, 1 needing no action).
+
+### Brand rationale for v3
+
+- **Colour.** Help pages are plum at all times because a survivor may read them at night near the person hurting them, and a dim screen shows less across a room. Purple is SafeHouse Denver's own. Amber means one thing: call.
+- **Type.** Lexend was designed for easier reading under strain. Sentence case, because capitals read as shouting.
+- **Layout.** The house is the mark in their logo (a triangle roof floating over a square body). It holds the choices on the home page, the call on a help path, a section's pages on community pages, the giving panel on Donate and the form on Contact.
+- **Motion.** One 160ms cross-fade between help pages, so a tap is seen to have done something. Off with reduced motion.
+- **Swap test.** The dim ground, the house and amber-for-calling only make sense for an organisation whose mark is a house and whose main job is one phone call taken at any hour.
+- **Style board.** Nothing on the shared board fits a dark help site; v3 takes "one filled action per view" and the 4px spacing ladder from the taste pack.
+
+### v3 fixes applied
+
+| # | Severity | Finding | Fix |
+| --- | --- | --- | --- |
+| 1 | High | At 200% zoom on a phone (195×422) no page showed the crisis line or any content on the first screen | The call bar stays fixed at every size (one 44px line with the number at short heights). The preview strip and safety strip are one line. Under 300px the header is one 48px row (logo, EN/ES, Menu) and gutters shrink. `check-v3-layout.mjs` now fails unless a `tel:+13033189989` link and the h1 are inside the first screen at 195×422 on all 24 pages |
+| 2 | Medium | Top chrome took 26 to 42% of a phone's first screen | Preview note and safety line merged into one 52px disclosure line (`Notice.astro`); header 56px. Chrome is 108px of 844 (13%). h1 top: home 124, help paths about 168, `/es/` paths the same (the "Borrador" badge no longer sits above the heading) |
+| 3 | Medium | The concept thinned to a text template on about 15 pages | The house is on every page. Page heads continue the plum header; a house stands across the edge with the section's pages as rows and the amber call as its last row. Services lists its four services and safety planning as rooms (straight under the page head on phones). The donate panel is a house and "Continue to give" its door. Contact's form and the appeal's gift box are houses. News is a list beside the About house. The home page's community list is a second house |
+| 4 | Medium | The house stretched to 8:1 at 1440; the amber light sat outside it; empty upper right at 1440 | Roof at the logo's pitch (4:1), house capped at 480px. The amber call is the house's last row at every width. At 1440 SafeHouse's promise sits beside the question and the cost-and-language line sits level with the lit row. `check-v3-layout.mjs` checks the ratio, the width and that the call is inside the house at 1440, 720 and 390 |
+| 5 | Medium | "Call 911" was followed by "You will be heard, believed and supported" | The 911 block shows only "Immediate danger", "Call 911" and their emergency sentence. The promise appears only with the crisis line |
+| 6 | Medium | Old and new page names mixed in the menu, footer and 404; `/im-experiencing-abuse/` duplicated the paths | One list (`nav` in `src/lib/data.ts`) feeds the menu, the footer and the houses, using the home page's five choices in the same words and order. `/im-experiencing-abuse/` is now the "I want to talk to someone" path itself (same URL, their words, with their safety planning lists), and `/help/talk/` is gone, so nothing is duplicated. No redirect changed: all 44 old URLs still land in one hop |
+| 7 | Medium | Back returned to the site after Quick exit, and the safety test printed it as ok | Home choices and "All options" replace the current history entry, so a reader who came in through the home page has one entry for the site and Back after Quick exit does not return to it. `test-safety.mjs` now fails if it does, and reports the remaining case (a reader who moved between pages by ordinary links) as "limit". `/browse-safely/` keeps its sentence about Back |
+| 8 | Low | Amber outline button faint on the day ground | No amber outline remains on a day ground: the call in each house is filled amber with plum text (11.6:1) |
+| 9 | Low | Fixed tools and call bar outside landmarks | Both are `aside` elements with labels ("Crisis line and quick exit", "Crisis line") |
+| 10 | Low | Call bar was the last Tab stop on phones | "Call the crisis line (303) 318-9989" is the second skip link, after Quick exit |
+| 11 | Low | Focused skip-exit link wrapped one word per line at 390 | The skip links' container spans the page; a focused link sits under the top line at up to full width |
+| 12 | Low | Menu h2s came before the h1 below 860px | Menu group labels are paragraphs |
+| 13 | Low | "Borrador" inside Spanish headings | Removed from every heading. Each Spanish page carries one draft note below the content, and `/es/` keeps its explanation block. The menu on `/es/` says "Menú en inglés" |
+| 14 | Low | Cross-fade ran on every navigation | Only night-ground (help) pages opt in, so it runs between help pages and never into or out of the community side. The art direction says the same |
+| 15 | Low | Landscape phones showed no choice on the first screen | At short heights the house is smaller and the fixed chip replaces the bottom bar. At 844×390 the first choice is inside the first screen (checked) |
+| 16 | Low | Lighthouse SEO 69 from `noindex` | No action: the preview must stay noindexed |
+
+### v3 verification on https://safehousedenver.elf.rolln.ai (Dec 3, 2026, about 8:20 AM America/Denver)
+
+| Check | Result |
+| --- | --- |
+| `pnpm check`, `pnpm build` | 0 errors; clean |
+| Redirects (`check-redirects.mjs`) | 44 old paths, 78 requests, 78 passed, 0 failed, 0 chains, 0 platform 308s ([redirect-check.md](redirect-check.md)) |
+| Safety (`test-safety.mjs`) | 22 ok, 0 fail, 1 "limit" (Back after ordinary-link browsing), on 24 pages at 195×422, 320, 390, 844×390 and 1440 ([v3/safety-test-v3.txt](v3/safety-test-v3.txt)) |
+| Layout (`check-v3-layout.mjs`) | 37 of 37 ([v3/layout-check-v3.txt](v3/layout-check-v3.txt)) |
+| Noindex | `x-robots-tag: noindex, nofollow` on the demo host |
+
+| Lighthouse mobile (12.8.2) | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT | Weight |
+| --- | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
+| `/` | 100 | 100 | 100 | 69 | 1.3 s | 0 | 0 ms | 60 KiB |
+| `/help/in-danger/` | 100 | 100 | 100 | 69 | 1.0 s | 0.013 | 0 ms | 61 KiB |
+| `/donate/` | 100 | 100 | 100 | 69 | 1.4 s | 0 | 0 ms | 64 KiB |
+| `/es/` | 100 | 100 | 100 | 69 | 1.3 s | 0 | 0 ms | 61 KiB |
+
+SEO is 69 only because the preview is noindexed. Reports: [v3/lighthouse/](v3/lighthouse/).
+
+### Not re-checked in v3
+
+axe-core was run by the reviewer on the checkpoint build, not re-run by the builder after the fixes; Lighthouse accessibility is 100 on the four pages above. No physical phone was used: all phone results are viewport emulation in Chromium.

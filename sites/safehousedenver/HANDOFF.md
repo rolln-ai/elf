@@ -177,7 +177,7 @@ To re-crawl: `python3 scripts/crawl.py` (writes `docs/crawl/`), `python3 scripts
 
 ## What the build cost
 
-Token ledger: `usage.json` (written by `elf-usage.py` on Dec 3, 2026, about 7:19 AM MT, synced into `src/content/days/03-safehousedenver.json` by `pnpm days:sync`), shown on the Elf Day hub's day page. Cost equivalent at public API list rates, not the amount paid.
+Token ledger: `usage.json` (written by `elf-usage.py` on Dec 3, 2026, about 8:20 AM MT, synced into `src/content/days/03-safehousedenver.json` by `pnpm days:sync`), shown on the Elf Day hub's day page. Cost equivalent at public API list rates, not the amount paid.
 
 | Role | Model | Output tokens | Total tokens | USD equivalent |
 | --- | --- | ---: | ---: | ---: |
@@ -185,11 +185,13 @@ Token ledger: `usage.json` (written by `elf-usage.py` on Dec 3, 2026, about 7:19
 | Art direction | Claude Fable 5.2 | 60,106 | 3.66 M | $5.97 |
 | Design review | Claude Fable 5.2 | 47,714 | 6.03 M | $6.27 |
 | Security review | Claude Opus 5.5 | 24,214 | 3.84 M | $2.15 |
-| v2 redesign: art direction and build | Claude Fable 5.2 | 116,115 | 17.64 M | $12.91 |
+| v2 redesign: art direction and build | Claude Fable 5.2 | 121,501 | 18.65 M | $13.41 |
 | v2 design review | Claude Fable 5.2 | 34,502 | 2.26 M | $4.07 |
-| **Total** | | **611,504** | **136.7 M** | **$63.79** |
+| v3 concept: art direction and build | Claude Fable 5.2 | 165,871 | 20.05 M | $16.88 |
+| v3 design review | Claude Fable 5.2 | 54,915 | 4.54 M | $6.14 |
+| **Total** | | **837,676** | **162.3 M** | **$87.31** |
 
-The two v2 threads together: 19.9 M tokens, $16.98. The v2 build thread was still writing its final report when the ledger was cut, so its last few messages are not counted.
+The two v3 threads together: 24.6 M tokens, $23.02. The v3 build thread was still finishing (commit, push, report) when the ledger was cut, so its last messages are not counted.
 
 ## Design and security reviews
 
@@ -228,6 +230,7 @@ The owner found v2 too close to SafeHouse Denver's current site and asked for a 
 - **"A safe place to stay" promises nothing.** It says, in their words, that openings are first-call, first-serve and that an Advocate arranges entry if space is available.
 - **Colour and type:** plum `#1B0F21`, their purple `#8A4A95`, amber `#FFC759` for calling only; Lexend (SIL OFL 1.1) in `public/fonts/`. Open Sans and the v2 hero photograph are removed.
 - **Motion:** one 160ms cross-fade between help pages only (CSS cross-document view transition; only night-ground pages opt in), off with `prefers-reduced-motion`. The Quick exit script is unchanged, so the CSP hash is unchanged.
+- **Captures:** the hub's `after-*.webp` captures are now v3 (copies kept as `after-v3-*.webp`). v2 is kept as `after-v2-*.webp` with `captures-v2.json`, v1 as `after-v1-*.webp` with `captures-v1.json`. Compare image: `handoff/safehousedenver-before-after-v3.png`.
 - **Share image:** `public/og/home.png`, rebuilt by `pnpm og` (plum ground, the house with the crisis line; no photograph). It needs Playwright from the repo root.
 - **Checks:** `node scripts/check-v3-layout.mjs <url>` replaces the v2 layout check: no sideways scroll at 195px and 320px on 24 pages; all five choices, the amber call and the donate button inside the first screen; at 195×422 (a phone at 200%) the crisis line and the h1 inside the first screen on every page; a choice visible on a phone on its side; the roof at 4:1 and no wider than 480px. `test-safety.mjs` covers the new pages at 195×422, 320, 390, 844×390 and 1440.
 - **Review:** [docs/v3/design-review-v3.md](docs/v3/design-review-v3.md) (independent; 1 high, 6 medium, 9 low). The fixes table is in [docs/design-review.md](docs/design-review.md) under "v3 concept".

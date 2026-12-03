@@ -108,3 +108,16 @@ You should be aware that other Internet sites that are linked from EFAA’s site
 Your personal data is processed in the United States, where privacy laws may be less stringent than the laws in your country and where the government, courts, or law enforcement may be able to access your data. By submitting your personal data to us, you agree to the transfer, storage and processing of your personal data in the United States.
 
 *Revised 7/8/25*
+
+## Payment processors and other services on this site
+
+*Added for this preview (Dec 3, 2026); EFAA to review before launch.*
+
+Pages on this site load nothing from other companies except where a form needs it. Help pages (food bank, appointments, housing, financial assistance) load no third-party services at all.
+
+- **Blackbaud** processes donations and event tickets on the donate and ticket pages (www.efaa.org/donate/ and the pages under it). Blackbaud's form loads only when it is about to appear on screen. Inside its form, Blackbaud uses Stripe for card payments, Google reCAPTCHA against fraud, and its own analytics (Mixpanel, Azure Application Insights). See Blackbaud's privacy policy at https://www.blackbaud.com/company/privacy-policy.
+- **Double the Donation** provides the employer-match search on the Employer Matching and Donate Funds pages.
+- **Mailchimp** receives your name and email only if you sign up for EFAA's newsletter in the footer.
+- **Jotform** receives the Online Financial Help Request, food bank reservations and food drive registrations when you open and submit those forms. **Volgistics** handles volunteer applications and logins.
+
+This site sets no cookies of its own and uses no analytics.

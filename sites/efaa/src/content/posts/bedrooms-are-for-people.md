@@ -16,4 +16,4 @@ When families lose their homes, the most common solution is to “double up” w
 
 However, in most of Boulder, it is currently illegal for more than three unrelated people to live together. These occupancy limits defy the occupancy standards recommended in the Fair Housing Act, and disproportionately affect low-income families at risk of homelessness, including those we serve at EFAA.
 
-**Because of how the City’s occupancy limits put children and families at risk of further homelessness, EFAA is endorsing the November 2021 ballot measure set forth by Bedrooms Are For People**. We encourage you to learn more about this issue by visiting [www.bedroomsareforpeople.com](http://www.bedroomsareforpeople.com).
+**Because of how the City’s occupancy limits put children and families at risk of further homelessness, EFAA is endorsing the November 2021 ballot measure set forth by Bedrooms Are For People**. We encourage you to learn more about this issue by visiting [www.bedroomsareforpeople.com](https://www.bedroomsareforpeople.com).

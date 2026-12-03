@@ -18,7 +18,7 @@ Los reembolsos del Crédito Tributario por **Ingresos Ganados y del Crédito Tri
 
 Un **Embajador de Impuestos de CRC** estará proporcionando información a los participantes y respondiendo preguntas fuera de nuestro Banco de Alimentos desde marzo hasta mediados de abril. Pase por su mesa y obtenga respuestas a sus preguntas sobre los impuestos. Incluso puede reservar su cita para obtener ayuda para la preparación de sus impuestos (ver más abajo).
 
-**Ayuda para la preparación de impuestos****:** además Emergency Family Assistance Association (EFAA) con la Bibiloteca Publica de Boulder (BPL), [Tax Help Colorado](https://gcc02.safelinks.protection.outlook.com/?url=https%3A%2F%2Fwww.taxhelpco.org%2F&data=04%7C01%7CKelschK%40boulderlibrary.org%7Cd654b8dfd7a2414982ec08da020aa5a8%7C0a7f94bb40af4edcafad2c1af27bc0f3%7C0%7C0%7C637824543257848350%7CUnknown%7CTWFpbGZsb3d8eyJWIjoiMC4wLjAwMDAiLCJQIjoiV2luMzIiLCJBTiI6Ik1haWwiLCJXVCI6Mn0%3D%7C2000&sdata=8xW0Dcrg9%2B9%2BTewHsQdq5iSTVQAf%2BjecTcjRBz22X%2B4%3D&reserved=0), y el Centro de Recursos Comunitarios (CRC) estarán  proporcionando ayuda GRATUITA y de alta calidad para la preparación de impuestos a los **hogares que ganaron menos de $58.000 en el 2021**. Los preparadores de impuestos certificados por el IRS estarán en la Biblioteca Principal de Boulder ([1001 Arapahoe Ave, Boulder, CO 80302](https://goo.gl/maps/sZ6aF5vHq79JqSt38)), Salón Boulder Creek, los martes de 3 a 6:30 p.m. y los sábados de 10:30 a.m. a 3 p.m. a partir del 15 de marzo hasta el 16 de abril. ¡No pierda la oportunidad de solicitar un reembolso de sus impuestos!
+**Ayuda para la preparación de impuestos****:** además Emergency Family Assistance Association (EFAA) con la Bibiloteca Publica de Boulder (BPL), [Tax Help Colorado](https://www.taxhelpco.org/), y el Centro de Recursos Comunitarios (CRC) estarán  proporcionando ayuda GRATUITA y de alta calidad para la preparación de impuestos a los **hogares que ganaron menos de $58.000 en el 2021**. Los preparadores de impuestos certificados por el IRS estarán en la Biblioteca Principal de Boulder ([1001 Arapahoe Ave, Boulder, CO 80302](https://www.google.com/maps/search/?api=1&query=1001+Arapahoe+Ave,+Boulder,+CO+80302)), Salón Boulder Creek, los martes de 3 a 6:30 p.m. y los sábados de 10:30 a.m. a 3 p.m. a partir del 15 de marzo hasta el 16 de abril. ¡No pierda la oportunidad de solicitar un reembolso de sus impuestos!
 
 Apúntese a su cita aquí: [https://go.oncehub.com/TaxHelpBPL](https://go.oncehub.com/TaxHelpBPL) ; no es necesario pedir cita, pero es muy recomendable.
 
@@ -26,6 +26,6 @@ Apúntese a su cita aquí: [https://go.oncehub.com/TaxHelpBPL](https://go.oncehu
 
 [Haga clic](/wp-content/uploads/2022/03/Tax-Prep-Help-Centers-CRC-flyer.pdf) para ver una lista de otros **sitios de ayuda para la preparación de impuestos**
 
-Visite [GetAheadColorado.org](http://GetAheadColorado.org) para obtener más información
+Visite [GetAheadColorado.org](https://GetAheadColorado.org) para obtener más información
 
 ![](/media/2022/03/microsoftteams-image.webp)

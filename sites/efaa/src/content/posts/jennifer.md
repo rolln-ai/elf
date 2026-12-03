@@ -28,6 +28,6 @@ Jennifer: One of my favorite parts is that Drew and Scott, my daughter and husba
 
 Jennifer: I think that if you’re blessed enough to be able to give back, there are so many great things you can do. Take a look at your life and ask yourself, am I healthy? Am I safe? Am I able to pay my bills? Is everything okay in my life? If the answer is yes, reach out and see how you are able to help.
 
-**Feeling inspired? Start your own fundraiser for EFAA by visiting [efaa.org/cares](https://efaacares.funraise.org/) during the month of September!**
+**Feeling inspired? Start your own fundraiser for EFAA by visiting [efaa.org/cares](/donate/) during the month of September!**
 
 You can also request to join one of Jennifer’s Zoom classes by emailing jenniferbergquist@comcast.net.

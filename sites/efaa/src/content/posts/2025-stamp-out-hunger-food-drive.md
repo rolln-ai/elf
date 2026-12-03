@@ -28,7 +28,7 @@ About 1 in 5 public school students in Bouder Valley are eligible for free or re
 Mark your calendars to participate in the Stamp Out Hunger Food Drive:
 
 1.  **Check your mail:** If your letter carrier is participating in the food drive, they should have left a postcard and/or plastic bag in your mailbox.
-2.  **Gather Food:** Check to see if you have canned goods to donate. Some of our food bank’s greatest needs are canned beans, soups, canned fruit, dried chilis, masa, cooking oil, vegan and gluten-free snacks, as well as personal care items such as unopened/unused shampoo, toothbrushes, and toilet paper. Items must not be more than one year past the expiration date. Here’s a list of our most needed items: **[May 2025 Food Bank Needs](https://efaa1575.sharepoint.com/:w:/s/ExternalSharing/EZ4H9eKilFZIrE4hUjnaTd4BR4zdLpytpZzQ2AAPbkPHGQ?rtime=ZiGkG5Ly2kg)** 
+2.  **Gather Food:** Check to see if you have canned goods to donate. Some of our food bank’s greatest needs are canned beans, soups, canned fruit, dried chilis, masa, cooking oil, vegan and gluten-free snacks, as well as personal care items such as unopened/unused shampoo, toothbrushes, and toilet paper. Items must not be more than one year past the expiration date. Here’s a list of our most needed items: **[May 2025 Food Bank Needs)__DROP__** 
 3.  **Leave the food/items by your mailbox.** Make sure your bag containing non-perishable food and/or personal care items is next to your mailbox before 9:00 a.m. Saturday, May 10th. Your letter carrier will take care of the rest.
 
 **It’s That Easy! We hope you’ll participate and help EFAA Stamp Out Hunger with the NALC!**

@@ -13,9 +13,9 @@ Crawled Dec 3, 2026, 9:05 to 9:45 AM MT: the six Yoast sitemaps, the WordPress R
 | Blackbaud donation form (event, "renxt") | /donate/give-now-event/ | form `deeffb2b-7e76-4a16-8bd3-dd4f65ba2244` | Same page and form |
 | Blackbaud donation form (giving tree, "renxt") | /donate/give-now-giving-tree/ | form `9ccfb5b7-19de-4779-8a14-eabcc3652a13` | Same page and form |
 | Blackbaud registration (tickets) | /donate/farm-to-table-tickets-2026/, /donate/farm-to-table-tickets/, /donate/friendfest-tickets/ | `a79f8b19-fdd8-4e5c-9bd2-81afaa5c2540`, `f45a497a-436f-43ff-ba8b-44f1a9fc4e76`, `1effa3ea-d1d6-4359-9dc0-053be69a17e4`; loader `reg-form-loader/5/main.js` | Same pages and forms |
-| Funraise | /fundraise/ (301 to efaafundraiser.funraise.org), /beth-test-funraise-plugin-page/ (test page) | form `a14d66b5-2466-4a50-b2ce-19167534c184` on the test page only | /fundraise/ keeps its one 301 to Funraise; the test page 301s to /donate/ |
+| Funraise | /fundraise/ (301 to efaafundraiser.funraise.org), /beth-test-funraise-plugin-page/ (test page) | form `a14d66b5-2466-4a50-b2ce-19167534c184` on the test page only | /fundraise/ 301s to /donate/ (the Funraise campaign has ended); the test page 301s to /donate/ |
 | Colorado Gives | Footer welcome bar, /donate/funds/ | https://www.coloradogives.org/organization/EFAA | Linked from /donate/ ("Other ways to give") and the match line |
-| Double the Donation (employer matching search) | /donate/funds/, /donate/employer-matching/ | API key in page source | **Not embedded** (third-party script). The text and a link stay; EFAA can add the widget back on that one page (HANDOFF.md) |
+| Double the Donation (employer matching search) | /donate/funds/, /donate/employer-matching/ | API key in page source | Embedded on those two pages under their own route CSP |
 | Jotform: Online Financial Help Request Form | /get-help/*, /recibir-ayuda/* | https://emergencyfamilyassistanceassociation.jotform.com/250554264305048 | Linked (not embedded) from every help page and HelpFacts |
 | Jotform: food bank reservation | /get-help/food-bank/ | https://form.jotform.com/231226169903152 | "Make a reservation", the filled button on the food bank page |
 | Jotform: food donation form | /donate/food-goods/ (embedded script) | form `262445662383058` | Linked from the page body (no embed script) |

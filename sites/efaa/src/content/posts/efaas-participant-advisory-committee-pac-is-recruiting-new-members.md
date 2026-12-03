@@ -21,7 +21,7 @@ In 2018, EFAA created the Participant Advisory Committee (PAC) to bring the pers
 -   Weighs in on EFAA’s public policy positions and engages with decision makers to give voice to the participant experience both inside and outside of EFAA
 -   Provides ongoing feedback on program changes, participant focused surveys and communications
 
-***The PAC is currently recruiting new*** ***members! If you are an EFAA participant* and would like to bring your perspective and experience to improve EFAA’s programs and services, consider applying by filling out** [**this application**](http://bit.ly/PACapply) **or request a paper application at EFAA’s Front Desk.**
+***The PAC is currently recruiting new*** ***members! If you are an EFAA participant* and would like to bring your perspective and experience to improve EFAA’s programs and services, consider applying by filling out** [**this application**](https://forms.office.com/r/9y6zGBrZr4) **or request a paper application at EFAA’s Front Desk.**
 
 What you need to know:
 
@@ -47,7 +47,7 @@ En 2018, EFAA creó el Comité Asesor de Participantes (PAC) para incorporar las
 -   Opinan sobre las posiciones de EFAA en materia de política pública y se involucran con los responsables de la toma de decisiones para dar voz a la experiencia de los participantes tanto dentro como fuera de EFAA.
 -   Proporciona información continuamente sobre los cambios en los programas, las encuestas centradas en los participantes y las comunicaciones.
 
-***El PAC está reclutando nuevos miembros. Si es participante de EFAA*** **y le gustaría aportar su perspectiva y experiencia para mejorar los programas y servicios de EFAA, considere la posibilidad de presentar su candidatura rellenando** [**esta solicitud**](http://bit.ly/PACapply) **o pida una solicitud en papel en la recepción de EFAA.**
+***El PAC está reclutando nuevos miembros. Si es participante de EFAA*** **y le gustaría aportar su perspectiva y experiencia para mejorar los programas y servicios de EFAA, considere la posibilidad de presentar su candidatura rellenando** [**esta solicitud**](https://forms.office.com/r/9y6zGBrZr4) **o pida una solicitud en papel en la recepción de EFAA.**
 
 Lo que hay que saber:
 

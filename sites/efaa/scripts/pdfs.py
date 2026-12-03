@@ -11,8 +11,16 @@ Files that already 404 on www.efaa.org are listed and skipped (the URL map
 redirects them). Run from sites/efaa/:  python3 scripts/pdfs.py
 """
 import os
+import shutil
+import subprocess
+import sys
 import time
 import urllib.request
+
+# Author, creator and XMP metadata are stripped from every copy (security
+# review, finding 3; SafeHouse finding 5). Requires qpdf: brew install qpdf.
+if not shutil.which('qpdf'):
+    sys.exit('qpdf is required to strip PDF metadata before re-hosting: brew install qpdf (or apt install qpdf)')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = 'Mozilla/5.0 (compatible; elf-day-crawl/1.0; one-time site inventory)'
@@ -25,7 +33,12 @@ for url in open(os.path.join(ROOT, 'docs/crawl/pdf-list.txt')).read().split():
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=120) as r:
-            open(dest, 'wb').write(r.read())
+            raw = dest + '.orig'
+            open(raw, 'wb').write(r.read())
+        subprocess.run(['qpdf', '--remove-info', '--remove-metadata', '--linearize', raw, dest], check=False)
+        os.remove(raw)
+        if not os.path.exists(dest):
+            missing.append(f'{rel} qpdf could not rewrite it')
     except Exception as e:  # noqa: BLE001
         missing.append(f'{rel} {e}')
     time.sleep(1)

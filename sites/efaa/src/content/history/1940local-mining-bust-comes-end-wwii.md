@@ -11,7 +11,7 @@ wpId: 2991
 
 After the United States entered WWII in **1941**, family dynamics shifted. Women started working outside the home in greater numbers while men were away at war.
 
-*“Within another year they expanded for the Coronet offices for a total of 180 jobs. Newspaper reports stated that 90 percent of the positions went to women.” – [Daily Camera story](http://www.dailycamera.com/news/ci_31073298/boulder-county-history-esquire-brought-womens-jobs-technology) regarding the growth of magazine subscription services in Boulder in the 40s.*
+*“Within another year they expanded for the Coronet offices for a total of 180 jobs. Newspaper reports stated that 90 percent of the positions went to women.” – [Daily Camera story](https://www.dailycamera.com/news/ci_31073298/boulder-county-history-esquire-brought-womens-jobs-technology) regarding the growth of magazine subscription services in Boulder in the 40s.*
 
 * * *
 

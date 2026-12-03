@@ -103,3 +103,22 @@ pnpm audit --prod
 - Finding 9: `curl -sIL https://efaa.elf.rolln.ai/fundraise/ | grep -i location` ends at `funraise.org/about/campaign-ended`.
 
 Evidence files: `security-review-evidence/probe/` (scripts), `har/` (24 HAR files with content omitted), `probe-results.json`, `redirect-spotcheck.csv` and `pnpm-audit-prod.json`.
+
+## Fixes made (build thread, Dec 3, 2026)
+
+| # | Fix | Where |
+| --- | --- | --- |
+| 1 | `md.ts` escapes every attribute (`& " ' < >`) for `href`, `title`, `src` and `alt`. Links allow only https, http, mailto, tel, site paths and `#`; images allow only site paths and https. Anything else renders as plain text. External links get `rel="noopener noreferrer"`. `pnpm test` runs the review's payloads (5 tests, all pass). | `src/lib/md.ts`, `scripts/tests/md.test.mts` |
+| 2 | The four settings files are zod-checked at build time. There is one link rule (https, site path, tel, mailto, sms), and processor links are allow-listed by host (`*.jotform.com`, `host.nxt.blackbaud.com`, `efaa.us6.list-manage.com`, `www.volgistics.com`, `docs.google.com`, `www.coloradogives.org`). Blackbaud `id` must be a UUID and `env` must match `^p-[A-Za-z0-9_-]+$`, in both settings and page frontmatter. Story links must be site paths. | `src/lib/site.ts`, `src/content.config.ts` |
+| 3 | `pnpm build` fails when `SITE_URL` is efaa.org and any redirect still points at www.efaa.org. `scripts/pdfs.py` requires qpdf and strips Info and XMP metadata from every copy. HANDOFF keeps the copy-in step and adds a participant-name check. | `scripts/lint-content.mjs`, `scripts/pdfs.py`, HANDOFF.md |
+| 4 | `Referrer-Policy: same-origin`, plus `<meta name="referrer" content="same-origin">`, on every route except the Blackbaud form routes, which keep `strict-origin-when-cross-origin`. A build step adds `rel="noopener noreferrer"` to every external link in all 224 built pages. | `vercel.json`, `Base.astro`, `scripts/outbound-rel.mjs` |
+| 5 | Proofpoint link → innerbody.com. OneDrive path → getaheadcolorado.org. The two SharePoint links (/donate/food/ and the 2025 Stamp Out Hunger post) are removed, with the text kept, and EFAA is asked for public versions. Two Outlook Safe Links wrappers in the tax-help posts (not in the review) are unwrapped to go.oncehub.com and taxhelpco.org. The build fails on any of these link types or on a URL shortener. | content, `scripts/migrate/fix-links.py`, `docs/link-fixes.md`, `scripts/lint-content.mjs` |
+| 6 | `http` → `https` wherever the same URL answers over https, including all five help-page links named in the review. Nineteen http-only sites stay http. bit.ly ×4 and goo.gl ×4 are expanded to their final targets. The goo.gl map link still resolved (302), so it now points at the full Google Maps URL. | `docs/link-fixes.md` |
+| 7 | Accepted for the demo. HANDOFF asks EFAA to turn on Dependabot or Renovate and take the tar 8 update. | HANDOFF.md, "Security notes" |
+| 8 | Donate-route CSP narrowed from `*.blackbaud.com` to `host.nxt.blackbaud.com` (frame) and `payments.blackbaud.com` (checkout), plus the loader on `sky.blackbaudcdn.net`. These are the only hosts the parent page requests in the review's HAR files. Checked locally: the monthly form mounts with 0 CSP violations. The privacy page now lists Blackbaud and its sub-processors, Double the Donation, Mailchimp, Jotform and Volgistics. | `vercel.json`, `disclosures-privacy-policy.md` |
+| 9 | `/fundraise/` and `/?page_id=5802` → `/donate/`. The four story links to `efaacares.funraise.org` → `/donate/`. | `scripts/build-url-map.py`, content |
+| 10 | HSTS subdomain check before cutover is noted. | HANDOFF.md |
+| 11 | `pnpm build` fails if any page with `form:` is missing from the donate-route CSP, if the CSP lists a route with no form, or if a form route is missing from the public CSP's exclusion. | `scripts/lint-content.mjs` |
+| also | Double the Donation is embedded on /donate/employer-matching/ and /donate/funds/ under its own route CSP (`doublethedonation.com`, `maxcdn.bootstrapcdn.com`, `cdn.jsdelivr.net`). It is not on any help page. | `public/js/dtd.js`, `vercel.json` |
+
+Not yet redeployed: fixes ship with the design-review round.

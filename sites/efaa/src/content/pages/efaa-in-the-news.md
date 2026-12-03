@@ -156,22 +156,22 @@ Daily Camera
 [Home Fires Burning](https://www.boulderweekly.com/news/home-fires-burning/)  
 Boulder Weekly
 
-[Boulder County calls on congressional delegation to end shutdown, community offers supports](http://www.dailycamera.com/boulder-county-news/ci_32402689/boulder-county-calls-congressional-delegation-end-shutdown-community)  
+[Boulder County calls on congressional delegation to end shutdown, community offers supports](https://www.dailycamera.com/boulder-county-news/ci_32402689/boulder-county-calls-congressional-delegation-end-shutdown-community)  
 Daily Camera
 
-[Economic gains can’t keep up with the cost of living in Boulder County](http://www.timescall.com/longmont-local-news/ci_32326949)  
+[Economic gains can’t keep up with the cost of living in Boulder County](https://www.timescall.com/longmont-local-news/ci_32326949)  
 Longmont Times-Call
 
-[Julie Van Domelen, Edwina Salazar and Suzanne Crawford: Public charge rule change would threaten family stability](http://www.dailycamera.com/letters/ci_32322358/julie-van-domelen-edwina-salazar-and-suzanne-crawford)  
+[Julie Van Domelen, Edwina Salazar and Suzanne Crawford: Public charge rule change would threaten family stability](https://www.dailycamera.com/letters/ci_32322358/julie-van-domelen-edwina-salazar-and-suzanne-crawford)  
 Daily Camera
 
-[The Resources to Thrive](http://www.dailycamera.com/business/sponsored/ci_32256216/emergency-family-assistance-association)  
+[The Resources to Thrive](https://www.dailycamera.com/business/sponsored/ci_32256216/emergency-family-assistance-association)  
 Daily Camera
 
 [Support Ballot Issue 2D to Improve Health Equity](https://www.boulderweekly.com/opinion/letters-11-1-18/)  
 Boulder Weekly
 
-[Nonprofit leaders unite in support of Boulder Issue 2D](http://www.dailycamera.com/guest-opinions/ci_32228698/nonprofit-leaders-unite-support-boulder-issue-2d)  
+[Nonprofit leaders unite in support of Boulder Issue 2D](https://www.dailycamera.com/guest-opinions/ci_32228698/nonprofit-leaders-unite-support-boulder-issue-2d)  
 Daily Camera
 
 [Inside Boulder – Emergency Family Assistance Association 100 Year Anniversary](https://vimeo.com/289951493)  
@@ -180,14 +180,14 @@ Channel 8
 [Inside Boulder – EFAA Day](https://vimeo.com/285569487)  
 Channel 8
 
-[Council Recognizes EFAA for 100th Anniversary](http://www.dailycamera.com/news/boulder/ci_32056858/council-recognizes-efaa-100th-anniversary)  
+[Council Recognizes EFAA for 100th Anniversary](https://www.dailycamera.com/news/boulder/ci_32056858/council-recognizes-efaa-100th-anniversary)  
 Daily Camera
 
-[Boulder County service agency Emergency Family Assistance Association turns 100](http://www.dailycamera.com/boulder-county-news/ci_31839334/boulder-county-service-agency-emergency-family-assistance-association)  
+[Boulder County service agency Emergency Family Assistance Association turns 100](https://www.dailycamera.com/boulder-county-news/ci_31839334/boulder-county-service-agency-emergency-family-assistance-association)  
 Daily Camera
 
 [Empowering Boulder County Families to Thrive (and you can help)  
-](http://www.dailycamera.com/business/sponsored/ci_31431667/emergency-family-assistance-association)Daily Camera
+](https://www.dailycamera.com/business/sponsored/ci_31431667/emergency-family-assistance-association)Daily Camera
 
 [Assistance for Families in Boulder County  
 ](http://kdvr.com/2017/08/22/assistance-for-homeless-families/)KDVR Fox 31
@@ -199,7 +199,7 @@ Daily Camera
 ](https://vimeo.com/208899000)Channel 8
 
 [New program unveiled to help struggling Boulder families cover rent  
-](http://www.dailycamera.com/news/boulder/ci_30854244/new-program-unveiled-help-struggling-boulder-families-cover)Daily Camera
+](https://www.dailycamera.com/news/boulder/ci_30854244/new-program-unveiled-help-struggling-boulder-families-cover)Daily Camera
 
 [Investing in Boulder County families today, for a brighter tomorrow  
-](http://www.dailycamera.com/ci_30547381/emergency-family-assistance-association)Daily Camera
+](https://www.dailycamera.com/ci_30547381/emergency-family-assistance-association)Daily Camera

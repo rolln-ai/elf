@@ -6,9 +6,9 @@ import { glob, file } from 'astro/loaders';
 const form = z
   .object({
     kind: z.enum(['donor', 'registration']),
-    env: z.string(),
-    id: z.string(),
-    svc: z.string().optional(),
+    env: z.string().regex(/^p-[A-Za-z0-9_-]+$/, 'Blackbaud environment ids look like p-xxxx'),
+    id: z.string().uuid('Blackbaud form ids are UUIDs'),
+    svc: z.enum(['tcs', 'renxt']).optional(),
   })
   .optional();
 
@@ -68,7 +68,7 @@ const stories = defineCollection({
     photoPosition: z.string().optional(),
     quoteBy: z.string().optional(),
     summary: z.string(),
-    post: z.string(),
+    post: z.string().regex(/^\/(?!\/)\S*$/, 'Story links are site paths like /blog/…/'),
     published: z.string(),
     kind: z.enum(['participant', 'volunteer', 'donor', 'staff']),
   }),

@@ -22,7 +22,7 @@ It’s tax filing season! You can save up to $200 in filing fees and you may als
 -   **In person:** January 27th – April 5, come to the Main Boulder Public Library ([1001 Arapahoe Ave, Boulder, CO 80302](https://taxhelpco.org/location/boulder-public-library/)) on Saturdays from 10am–4pm and Tuesdays from 2:15pm–6pm to get FREE, high-quality tax preparation to households that earned **less than $67,000 in 2024**. IRS-certified tax preparers will be at BPL’s Main Library, Boulder Creek Room, to make sure you don’t miss a chance to claim a tax refund! Appointments preferred but walk-ins will be accepted as capacity allows. To make an appointment visit: **[taxhelpcolorado.as.me/BPL.](https://www.taxhelpcolorado.as.me/BPL) You will need to remain in-person while your taxes are prepared. This process can range from 45 minutes to a few hours depending on the complexity of the tax return and how busy the site is.**
 -   **Online**: Doing your own taxes can be intimidating, but don’t worry! A team of local, IRS-certified volunteers will be available to help you work through any tricky or confusing situations that may arise. You can do it! If you made **less than $84,000 in 2024**, file your taxes for free, online, at: [**myfreetaxes.com**](https://myfreetaxes.com/)
 
-Visit [**www.getaheadcolorado.org**](http://www.getaheadcolorado.org/) for more information.  
+Visit [**www.getaheadcolorado.org**](https://www.getaheadcolorado.org/) for more information.  
 Tax Credit Calculator: **[www.getaheadcolorado.org/calculator](https://www.getaheadcolorado.org/calculator)**
 
 ![](/media/2023/02/organizers-logos-eng.webp)
@@ -38,7 +38,7 @@ Tax Credit Calculator: **[www.getaheadcolorado.org/calculator](https://www.getah
 
 Visite [**www.211colorado.org/tax-assistance**](https://www.211colorado.org/tax-assistance) o llame al **2-1-1** para obtener detalles sobre otros sitios que ofrecen servicios gratuitos al declarar impuestos.
 
-Para más información, visite [**www.getaheadcolorado.org**](http://www.getaheadcolorado.org/)  
+Para más información, visite [**www.getaheadcolorado.org**](https://www.getaheadcolorado.org/)  
 Calcule sus créditos fiscales: **[www.getaheadcolorado.org/calculator](https://www.getaheadcolorado.org/calculator)**
 
 ![](/media/2023/02/organizers-logos-spa.webp)

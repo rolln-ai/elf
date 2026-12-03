@@ -21,7 +21,7 @@ Access Boulder County’s Immigration Resources page
 ](https://www.211colorado.org/)Find local listings for financial and other types of assistance.
 
 [**findhelp.org**  
-](http://findhelp.org)Enter your zip code to find services in your area.
+](https://findhelp.org)Enter your zip code to find services in your area.
 
 [**PEAK**  
 ](https://coloradopeak.secure.force.com/ABWEL?Language=EN)Web application public benefits including health insurance, cash assistance, and food assistance.
@@ -32,7 +32,7 @@ Access Boulder County’s Immigration Resources page
 
 ### Housing & Shelter
 
-[**Boulder County Housing**](http://bouldercounty.gov/departments/housing/housing-authority/)  
+[**Boulder County Housing**](https://bouldercounty.gov/departments/housing/housing-authority/)  
 3460 Broadway, Boulder | 303-441-3929  
 515 Coffman Street, Longmont | 303-441-3929  
 *Help for Boulder County residents in need of access to housing and rental assistance.  
@@ -84,14 +84,14 @@ Boulder, CO | 303-447-9602
 [https://www.safehousealliance.org/](https://www.safehousealliance.org/)  
 ***Serves: Survivors fleeing domestic violence in Boulder County and surrounding areas.***
 
-[**Safe Shelter of St. Vrain**](http://safeshelterofstvrain.org/)  
+[**Safe Shelter of St. Vrain**](https://safeshelterofstvrain.org/)  
 24/7 Crisis Line: 303-772-4422  
-*Emergency shelter for survivors of domestic violence located in Longmont.*[http://safeshelterofstvrain.org/](http://safeshelterofstvrain.org/)  
+*Emergency shelter for survivors of domestic violence located in Longmont.*[http://safeshelterofstvrain.org/](https://safeshelterofstvrain.org/)  
 ***Serves: Survivors fleeing domestic violence in Boulder County and surrounding areas.***
 
 ### Food
 
-[**Community Food Share**](http://www.communityfoodshare.org/)650 S. Taylor Avenue, Louisville | (303) 652-6332*Food bank with programs for families, seniors, and others in need to access food as well as mobile food banks across the county.  
+[**Community Food Share**](https://www.communityfoodshare.org/)650 S. Taylor Avenue, Louisville | (303) 652-6332*Food bank with programs for families, seniors, and others in need to access food as well as mobile food banks across the county.  
 *[https://communityfoodshare.org/get-food/](https://communityfoodshare.org/get-food/)  
 ***Serves: People living in Boulder and Broomfield Counties.***
 
@@ -144,7 +144,7 @@ Boulder, CO | 303-447-9602
 1455 Dixon Ave, Lafayette | Withdrawal Mgmt: 303-441-1281  
 100 Spader Way, Broomfield | Sexual Assault Hotline: 303-443-7300*Affordable mental health services with locations in Boulder, Longmont, Lafayette, and Broomfield. Emergency drop-in services available.  
 *[https://www.mhpcolorado.org/](https://www.mhpcolorado.org/)  
-[www.movingtoendsexualassault.org](http://www.movingtoendsexualassault.org)  
+[www.movingtoendsexualassault.org](https://www.movingtoendsexualassault.org)  
 ***Serves: People with or without insurance in need of mental health services.***
 
 [**Boulder County AIDS Project**](https://www.bcap.org/)2118 14th Street, Boulder | 303.444.6121  
@@ -228,4 +228,4 @@ Article from Innerbody Research that offers essential mental health resources, c
 [https://www.innerbody.com/mental-health-resources-for-veterans-and-first-responders](https://www.innerbody.com/mental-health-resources-for-veterans-and-first-responders)
 
 [**A Comprehensive Guide dedicated to Gold Star families**](https://www.innerbody.com/resources-for-gold-star-families)  
-This guide focuses on the unique challenges Gold Star Families face and the support available to them: [https://www.innerbody.com/resources-for-gold-star-families.](https://urldefense.proofpoint.com/v2/url?u=https-3A__www.innerbody.com_resources-2Dfor-2Dgold-2Dstar-2Dfamilies&d=DwMFaQ&c=euGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&r=6CHnYcAtJ2STw5QI6p9RLg&m=KgO3eJOi2h3YuBYXERfd-EkZuULQcN_acazTJgdLvJRYomESwaD_9T9eiUjYox2Z&s=iA0u_qXeizUV8bMbcymjnmw9dbRlpTAaDxlbxd5bhMQ&e=) The guide covers essential mental health support, financial resources, and community programs designed for military families navigating loss.
+This guide focuses on the unique challenges Gold Star Families face and the support available to them: [https://www.innerbody.com/resources-for-gold-star-families.](https://www.innerbody.com/resources-for-gold-star-families) The guide covers essential mental health support, financial resources, and community programs designed for military families navigating loss.

@@ -33,6 +33,8 @@ const foodBank = /\/(food-bank|banco-de-comida)\/$/.test(d.path);
 const help = d.section === 'help';
 const volunteer = d.section === 'volunteer';
 const body = md(page.body ?? '');
+// Double the Donation's employer-match search, as on www.efaa.org (its own route CSP in vercel.json).
+const dtd = d.path === '/donate/employer-matching/' || d.path === '/donate/funds/';
 const crumbs: [string, string][] = d.path
   .split('/')
   .filter(Boolean)
@@ -45,7 +47,7 @@ const crumbs: [string, string][] = d.path
   description={d.description}
   donate={help || volunteer ? 'outline' : 'fill'}
   noSignup={help}
-  scripts={d.form ? ['/js/blackbaud.js'] : []}
+  scripts={d.form ? ['/js/blackbaud.js'] : dtd ? ['/js/dtd.js'] : []}
   noindex={d.unlisted}
   crumbs={crumbs}
 >
@@ -74,6 +76,14 @@ const crumbs: [string, string][] = d.path
           <div class="section">
             <BlackbaudForm kind={d.form.kind} env={d.form.env} id={d.form.id} svc={d.form.svc} lang={d.lang} />
           </div>
+        )}
+        {dtd && (
+          <section class="section dtd" aria-labelledby="dtd-title">
+            <h2 id="dtd-title" class="h3">Employer Matching</h2>
+            <div id="dd-container">
+              <a href="https://doublethedonation.com/matching-grant-resources/matching-gift-basics/">Matching Gift</a> and <a href="https://doublethedonation.com/matching-grant-resources/volunteer-grant-basics/">Volunteer Grant</a> information provided by <a href="https://doublethedonation.com">Double the Donation</a>.
+            </div>
+          </section>
         )}
         <article class="prose" lang={d.lang} set:html={body} />
       </div>

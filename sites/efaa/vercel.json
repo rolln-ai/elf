@@ -47,7 +47,7 @@
         },
         {
           "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
+          "value": "same-origin"
         },
         {
           "key": "Permissions-Policy",
@@ -64,7 +64,7 @@
       ]
     },
     {
-      "source": "/((?!admin(?:/|$)|api/|donate/(?:$|give-now/|give-monthly/|give-now-paypal/|give-now-event/|give-now-giving-tree/|give-now-urgent-appeal/|healthy-food/|qr/|summer-match/|double-your-impact/|farm-to-table-tickets/|farm-to-table-tickets-2026/|friendfest-tickets/)).*)",
+      "source": "/((?!admin(?:/|$)|api/|donate/(?:$|give-now/|give-monthly/|give-now-paypal/|give-now-event/|give-now-giving-tree/|give-now-urgent-appeal/|healthy-food/|qr/|summer-match/|double-your-impact/|farm-to-table-tickets/|farm-to-table-tickets-2026/|friendfest-tickets/|employer-matching/|funds/)).*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -81,11 +81,28 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' https://sky.blackbaudcdn.net https://payments.blackbaud.com; style-src 'self' 'unsafe-inline' https://payments.blackbaud.com https://sky.blackbaudcdn.net; img-src 'self' data: https://*.blackbaud.com https://*.blackbaudcdn.net; font-src 'self' https://sky.blackbaudcdn.net; connect-src 'self' https://*.blackbaud.com https://*.blackbaudcdn.net; frame-src https://host.nxt.blackbaud.com https://payments.blackbaud.com https://*.blackbaud.com; object-src 'none'; base-uri 'self'; form-action 'self' https://efaa.us6.list-manage.com https://host.nxt.blackbaud.com; frame-ancestors 'none'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' https://sky.blackbaudcdn.net https://payments.blackbaud.com; style-src 'self' 'unsafe-inline' https://payments.blackbaud.com; img-src 'self' data: https://payments.blackbaud.com; font-src 'self'; connect-src 'self' https://payments.blackbaud.com; frame-src https://host.nxt.blackbaud.com https://payments.blackbaud.com; object-src 'none'; base-uri 'self'; form-action 'self' https://efaa.us6.list-manage.com https://host.nxt.blackbaud.com; frame-ancestors 'none'; upgrade-insecure-requests"
         },
         {
           "key": "Permissions-Policy",
           "value": "camera=(), microphone=(), geolocation=(), usb=(), interest-cohort=(), payment=(self \"https://host.nxt.blackbaud.com\" \"https://payments.blackbaud.com\")"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/donate/(employer-matching/|funds/)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' https://doublethedonation.com; style-src 'self' 'unsafe-inline' https://doublethedonation.com https://maxcdn.bootstrapcdn.com https://cdn.jsdelivr.net; img-src 'self' data: https://doublethedonation.com; font-src 'self' https://doublethedonation.com https://maxcdn.bootstrapcdn.com https://cdn.jsdelivr.net; connect-src 'self' https://doublethedonation.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://efaa.us6.list-manage.com; frame-ancestors 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
         }
       ]
     },
@@ -2025,7 +2042,7 @@
           "value": "^5802$"
         }
       ],
-      "destination": "https://efaafundraiser.funraise.org/",
+      "destination": "/donate/",
       "statusCode": 301
     },
     {
@@ -3567,7 +3584,7 @@
     },
     {
       "source": "/fundraise{/}?",
-      "destination": "https://efaafundraiser.funraise.org/",
+      "destination": "/donate/",
       "statusCode": 301
     },
     {

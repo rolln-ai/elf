@@ -66,7 +66,7 @@ OVERRIDES = {
     '/wp-content/uploads/2022/01/2022-Saturday-Food-Bank-Flyer-English-Spanish-3.pdf': ('/get-help/food-bank/', 'Already 404 on www.efaa.org; linked from a post about the food bank'),
     # WordPress pages that only ever redirected off-site (Amazon wish list, Funraise peer fundraising)
     '/wishlist/': ('https://www.amazon.com/hz/wishlist/ls/3KFTLE1LP8I41/ref=hz_ls_biz_ex', 'Live 301 off-site (Amazon wish list); kept as the same one-hop redirect'),
-    '/fundraise/': ('https://efaafundraiser.funraise.org/', 'Live 301 off-site (Funraise); kept as the same one-hop redirect'),
+    '/fundraise/': ('/donate/', 'Live 301 to efaafundraiser.funraise.org, which now shows Funraise "Campaign ended" (security review, finding 9)'),
     '/get-help/family-housing-2/': ('/get-help/family-housing/', 'Empty duplicate page on WordPress (no content)'),
     '/volunteer/volunteer-opportunities/': ('/volunteer/opportunities/', 'Empty old page on WordPress (no content)'),
     '/recibir-ayuda/programa-de-regalos/': ('/es/recibir-ayuda/regalos-y-comida/', 'Already 404 on www.efaa.org; linked from the Spanish menu; the holiday gifts page is the match'),

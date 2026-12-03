@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/lint-content.mjs && astro build",
     "preview": "astro preview",
     "cms": "decap-server",
     "check": "astro check",
@@ -18,7 +18,8 @@
     "url-map": "python3 scripts/build-url-map.py",
     "redirects": "node scripts/redirects.mjs",
     "check:redirects": "node scripts/check-redirects.mjs",
-    "serve:local": "node scripts/serve-local.mjs"
+    "serve:local": "node scripts/serve-local.mjs",
+    "test": "node --test \"scripts/tests/*.test.mts\""
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",

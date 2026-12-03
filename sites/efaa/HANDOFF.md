@@ -60,11 +60,11 @@ For EFAA's own deployment, connect this folder's repository to their Vercel (or 
 | Newsletter | Mailchimp list `42d0290cac` | Footer form, same list |
 | Volunteer application and login | Volgistics | Links |
 
-Full ids and every page are in [docs/inventory.md](docs/inventory.md). Blackbaud loads only on the donate and ticket routes, only when a form is near the screen, under a CSP that allows only `sky.blackbaudcdn.net`, `payments.blackbaud.com` and `*.blackbaud.com` there. Every other page allows no third-party script.
+Full ids and every page are in [docs/inventory.md](docs/inventory.md). Blackbaud loads only on the donate and ticket routes, only when a form is near the screen, under a CSP that allows only `sky.blackbaudcdn.net` (loader), `host.nxt.blackbaud.com` (the form frame) and `payments.blackbaud.com` (checkout) there. Everything else Blackbaud uses (Stripe, reCAPTCHA, its analytics) runs inside its own frame and is listed on the privacy page. `pnpm build` fails if a page gets a Blackbaud form without being on that CSP's route list (`scripts/lint-content.mjs`). Every other page allows no third-party script.
 
 Not carried over as embeds, with what to do:
 
-- **Double the Donation** employer-match search (/donate/employer-matching/, /donate/funds/): the text and links stay; the widget is not embedded yet. Add `doublethedonation.com` to that route's CSP if EFAA wants it back.
+- **Double the Donation** employer-match search is embedded on /donate/employer-matching/ and /donate/funds/ only, with EFAA's own public plugin key, under its own route CSP (`doublethedonation.com`, plus the two CDNs its widget styles load from).
 - **Adopt a Shelf** (Gravity Forms on WordPress) and the **contact form** (Contact Form 7): WordPress-only. Rebuild Adopt a Shelf in Jotform; the contact page already gives the phone and info@efaa.org.
 - **Google Maps and Teamup** iframes: removed from help pages on purpose; the address links to Google Maps.
 
@@ -91,9 +91,18 @@ Decap CMS 3.18.0 is vendored in `public/admin/decap/` with an SRI hash. GitHub O
 
 Don't move www.efaa.org before EFAA agrees in writing, and not before Colorado Gives Day (Dec 8, 2026).
 
-1. **Copy the PDFs in first.** Until cutover the old PDF paths 301 to the originals on www.efaa.org (WordPress). Before switching DNS, run `python3 scripts/pdfs.py` (157 files, about 245 MB), then `python3 scripts/build-url-map.py && pnpm redirects` so they become "kept".
+1. **Copy the PDFs in first.** Until cutover the old PDF paths 301 to the originals on www.efaa.org (WordPress). Before switching DNS, install qpdf (`brew install qpdf`) and run `python3 scripts/pdfs.py` (157 files, about 245 MB): it strips author and XMP metadata from every copy. Skim the list for any PDF that names a participant and leave that one out. Then `python3 scripts/build-url-map.py && pnpm redirects` so they become "kept". `pnpm build` refuses to build with `SITE_URL` on efaa.org while any redirect still points at www.efaa.org, because those would loop.
 2. Set `PUBLIC_INDEXABLE=true` and `SITE_URL=https://www.efaa.org` in EFAA's project. That removes the robots meta tag and the preview note. The `X-Robots-Tag` header in vercel.json only matches `*.vercel.app` and `efaa.elf.rolln.ai`, so it never reaches www.efaa.org. Remove the two preview-host redirect rules too.
 3. Re-run `pnpm check:redirects https://www.efaa.org`.
+
+## Security notes (from the security review, Dec 3, 2026)
+
+- **HSTS** is sent with `includeSubDomains`. Before www.efaa.org moves here, check that no efaa.org subdomain is served only over http (mail webmail, a staging site); if one is, drop `includeSubDomains` from vercel.json first.
+- **Dependencies.** `pnpm audit --prod` reports advisories in `tar` 7.5.24, pulled in at build time by `@astrojs/vercel` → `@vercel/nft`. Nothing in this site extracts untrusted archives, so the risk is accepted for now (as on Days 1 and 2). Turn on Dependabot or Renovate for the repository and take the `@vercel/nft` update that moves to tar 8.
+- **Links.** Content links to mail-security wrappers (Proofpoint, Outlook Safe Links), staff OneDrive or SharePoint files and URL shorteners fail the build. The 62 links changed in the migrated content are listed in [docs/link-fixes.md](docs/link-fixes.md). EFAA to supply public versions of two SharePoint documents that were already private on www.efaa.org: the shopping list on /donate/food/ and the linked document on the 2025 Stamp Out Hunger post (both now plain text). Nineteen links to sites that serve only http are left as http.
+- **Markdown** from the CMS is rendered with escaped attributes and a link allow-list (https, http, mailto, tel, site paths, anchors); `pnpm test` covers the payloads. Settings files are schema-checked at build time.
+- **Referrers.** `Referrer-Policy: same-origin` everywhere except the Blackbaud form routes; every outbound link has `rel="noopener noreferrer"` (added at build time).
+- **/fundraise/** now goes to /donate/; the Funraise campaign it used to open has ended, as have the ones four older stories linked (now /donate/).
 
 ## Maintenance
 

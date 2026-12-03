@@ -34,7 +34,7 @@ Colorado does not have a voter registration deadline. Eligible voters can regist
 -   Voters registered with a minor party (ex: Green, Libertarian, etc.) cannot participate in a primary election, but can in the November General Election.
 
 **I am not sure if I am registered or I moved since I last registered, how do I check my registration?**  
-If you are not yet registered, have recently moved, or are not sure, Boulder County Elections recommends you check your voter registration. It only takes a minute! Visit [GoVoteColorado.gov.](http://GoVoteColorado.gov)
+If you are not yet registered, have recently moved, or are not sure, Boulder County Elections recommends you check your voter registration. It only takes a minute! Visit [GoVoteColorado.gov.](https://GoVoteColorado.gov)
 
 Colorado does not have a voter registration deadline. Eligible voters can register and vote up to and including Election Day. However, you must be registered as a Democrat, Republican, or Unaffiliated voter to participate in these primaries.
 
@@ -49,7 +49,7 @@ If you prefer to vote in person, simply discard/recycle your mail ballot and vis
 In Boulder County, you can request to vote in Spanish at a Vote Center. Additionally, the county has access to language assistance by phone in Spanish and in many other languages. Either call the elections office at 303-413-7740 for help or visit a Vote Center in person.
 
 **Where can I get my election questions answered?**   
-For more information, see [BoulderCountyVotes.gov](http://bouldercountyvotes.gov) or by calling the elections office at 303-413-7740.
+For more information, see [BoulderCountyVotes.gov](https://bouldercountyvotes.gov) or by calling the elections office at 303-413-7740.
 
 **How can I learn more about the candidates?**  
 EFAA is a 501(c)3 nonprofit organization and as such we encourage voter participation, work to educate voters on issues related to our mission and connect with candidates on a nonpartisan basis.
@@ -78,7 +78,7 @@ Colorado no tiene una fecha límite para empadronamiento de electores. Las y los
 -   Las y los electores registrados en un partido pequeño (por ejemplo, Verde, Libertario, etc.) no pueden participar en una elección primaria, pero pueden hacerlo en la Elección General de noviembre.
 
 **No sé si estoy empadronado o me mudé desde mi último empadronamiento, ¿cómo verifico mi registro?**  
-Si todavía no está empadronado, se mudó hace poco o no está seguro, Boulder County Elections recomienda que cheque su registro de elector. ¡Le tomará solo un minuto! Visite [GoVoteColorado.gov.](http://govotecolorado.gov)
+Si todavía no está empadronado, se mudó hace poco o no está seguro, Boulder County Elections recomienda que cheque su registro de elector. ¡Le tomará solo un minuto! Visite [GoVoteColorado.gov.](https://govotecolorado.gov)
 
 Colorado no tiene una fecha límite para empadronamiento de electores. Las y los electores elegibles pueden empadronarse y votar hasta el día mismo de la Jornada Electoral. Sin embargo, debe estar registrado como elector demócrata, republicano o sin afiliación para participar en estas primarias.
 
@@ -93,7 +93,7 @@ Si prefiere votar en persona, simplemente deseche o recicle su boleta postal y a
 En el Condado de Boulder, puede solicitar votar en español en un Centro de Votación. Además, el condado tiene acceso a asistencia de idiomas por teléfono en español y en muchos otros idiomas. Llame a la oficina de elecciones al 303-413-7740 para pedir ayuda o acuda a un Centro de Votación en persona.
 
 **¿Dónde pueden responder mis preguntas sobre la elección?**   
-Para obtener más información, vea [BoulderCountyVotes.gov](http://bouldercountyvotes.gov) o llame a la oficina de elecciones al 303-413-7740.
+Para obtener más información, vea [BoulderCountyVotes.gov](https://bouldercountyvotes.gov) o llame a la oficina de elecciones al 303-413-7740.
 
 **¿Dónde puedo obtener más información sobre los candidatos?**  
 EFAA es una organización sin fines de lucro tipo 501(c)3 y, en ese carácter, fomentamos la participación de los electores, trabajamos para educar a los electores sobre cuestiones vinculadas con nuestra misión y nos conectamos con candidatos de manera apartidista.

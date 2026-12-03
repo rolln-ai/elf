@@ -44,7 +44,7 @@ If you prefer to vote in person, simply discard/recycle your mail ballot and vis
 In Boulder County, you can request to vote in Spanish at a Vote Center. Additionally, the county has access to language assistance by phone in Spanish and in many other languages. Either call the elections office at 303-413-7740 for help or visit a Vote Center in person.
 
 **Where can I get my election questions answered?**   
-For more information, see [BoulderCountyVotes.gov](http://bouldercountyvotes.gov) or call the elections office at 303-413-7740.
+For more information, see [BoulderCountyVotes.gov](https://bouldercountyvotes.gov) or call the elections office at 303-413-7740.
 
 **How can I learn more about the candidates?**   
 EFAA is a 501(c)3 nonprofit organization and as such we encourage voter participation, work to educate voters on issues related to our mission and connect with candidates on a nonpartisan basis.
@@ -66,7 +66,7 @@ Las elecciones en Colorado se celebran por boleta postal con [Centros de Votaci�
 **![](/media/2024/06/efaa-ballot-box2-spanish.webp)****No sé si estoy empadronado o me mudé desde mi último empadronamiento, ¿cómo verifico mi registro?**  
 Si todavía no está empadronado, se mudó hace poco o no está seguro, Boulder County Elections recomienda que cheque su registro de elector. ¡Le tomará solo un minuto! Visite [https://linktr.ee/efaavotes.](https://linktr.ee/efaavotes)
 
-Colorado no tiene una fecha límite para empadronamiento de electores. Las y los electores elegibles pueden empadronarse y votar hasta el día mismo de la Jornada Electoral. Y, si necesita ayuda, no dude en contactarse con Boulder County Elections ([BoulderCountyVotes.gov](http://bouldercountyvotes.gov/) / 303-413-7740 / Vote@BoulderCounty.gov). ¡Estamos aquí para ayudarle!
+Colorado no tiene una fecha límite para empadronamiento de electores. Las y los electores elegibles pueden empadronarse y votar hasta el día mismo de la Jornada Electoral. Y, si necesita ayuda, no dude en contactarse con Boulder County Elections ([BoulderCountyVotes.gov](https://bouldercountyvotes.gov/) / 303-413-7740 / Vote@BoulderCounty.gov). ¡Estamos aquí para ayudarle!
 
 **¿Cuándo y dónde puedo votar?**  
 La Elección General de este otoño es el martes 5 de noviembre y las boletas se enviarán por correo a los electores registrados activos a partir del 11 de octubre. Se seguirán enviando las boletas postales a los electores a medida que se empadronen para votar hasta el 28 de octubre. Después de esta fecha, igual puede empadronarse y votar, pero deberá hacerlo en persona o usar el servicio [ballot-to-go](https://bouldercounty.gov/elections/information/ballot-services/).
@@ -79,7 +79,7 @@ Si prefiere votar en persona, simplemente deseche o recicle su boleta postal y a
 En el Condado de Boulder, puede solicitar votar en español en un Centro de Votación. Además, el condado tiene acceso a asistencia de idiomas por teléfono en español y en muchos otros idiomas. Llame a la oficina de elecciones al 303-413-7740 para pedir ayuda o acuda a un Centro de Votación en persona.
 
 **¿Dónde pueden responder mis preguntas sobre la elección?**   
-Para obtener más información, vea [BoulderCountyVotes.gov](http://bouldercountyvotes.gov) o llame a la oficina de elecciones al 303-413-7740.
+Para obtener más información, vea [BoulderCountyVotes.gov](https://bouldercountyvotes.gov) o llame a la oficina de elecciones al 303-413-7740.
 
 **¿Dónde puedo obtener más información sobre los candidatos?**  
 EFAA es una organización sin fines de lucro tipo 501(c)3 y, en ese carácter, fomentamos la participación de los electores, trabajamos para educar a los electores sobre cuestiones vinculadas con nuestra misión y nos conectamos con candidatos de manera apartidista.

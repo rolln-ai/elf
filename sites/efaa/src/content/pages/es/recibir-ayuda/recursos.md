@@ -85,15 +85,15 @@ Boulder, CO | 303-447-9602
 [https://www.safehousealliance.org/](https://www.safehousealliance.org/)  
 ***Ofrece Servicios Para: Supervivientes que están huyendo de violencia domestica en el Condado de Boulder y zonas circundantes.***
 
-**[Refugio Seguro de St. Vrain](http://safeshelterofstvrain.org/)  
+**[Refugio Seguro de St. Vrain](https://safeshelterofstvrain.org/)  
 **Línea directa disponible las 24 horas: 303-772-4422  
 *Refugio de emergencia para supervivientes de violencia doméstica en Longmont.  
-*[http://safeshelterofstvrain.org/](http://safeshelterofstvrain.org/)  
+*[http://safeshelterofstvrain.org/](https://safeshelterofstvrain.org/)  
 ***Ofrece Servicios Para: Supervivientes que están huyendo de violencia doméstica en el Condado de Boulder y zonas circundantes.***
 
 ### Comida
 
-[**Community Food Share**](http://www.communityfoodshare.org/)650 S. Taylor Avenue, Louisville | (303) 652-6332*Banco de comida con programas para familias, mayores de edad, y otros, que necesitan acceso a comida además de bancos móviles de comida en todo el condado.  
+[**Community Food Share**](https://www.communityfoodshare.org/)650 S. Taylor Avenue, Louisville | (303) 652-6332*Banco de comida con programas para familias, mayores de edad, y otros, que necesitan acceso a comida además de bancos móviles de comida en todo el condado.  
 *[https://communityfoodshare.org/get-food/](https://communityfoodshare.org/get-food/)  
 ***Ofrece Servicios Para: Personas que viven en los Condados de Boulder y Broomfield.***
 
@@ -180,10 +180,10 @@ Boulder, CO | 303-447-9602
 [https://www.elcentroamistad.org/](https://www.elcentroamistad.org/)  
 ***Sirve a: La comunidad Latina del Condado de Boulder***
 
-**[El Comité de Longmont](http://www.elcomitedelongmont.org/)**  
+**[El Comité de Longmont](https://www.elcomitedelongmont.org/)**  
 455 Kimbark St, Longmont, CO 80501 | (303) 651-6125  
 *Facilita la comunicación y el entendimiento dentro de la comunidad para mejorar el estatus de justicia social, educación, y nivel económico*  
-[http://www.elcomitedelongmont.org/](http://www.elcomitedelongmont.org/)  
+[http://www.elcomitedelongmont.org/](https://www.elcomitedelongmont.org/)  
 ***Sirve a: Miembros latinos y no latinos de la comunidad***
 
 **[El Proyecto SUMA](https://bocosuma.com/?fbclid=IwAR1Vn6XAi_bjcpRAd-Vx4svAXE2tGzVqUqEmWeGwRPjjSF1c3In1xvoyd6Q)**  

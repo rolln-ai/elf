@@ -40,4 +40,4 @@ Grant: I would encourage people to make it a big part of who they are for that p
 
 Maxx: I think picking something that is unique to you and unique to the people that you know helps you engage your own community. It’s better to find people who are already big supporters of you and the fundraiser you are doing rather than trying to find support through the broader community. It helps make a bigger impact, it makes it more fun, and it raises more money.
 
-**Feeling inspired? Start your own fundraiser for EFAA by visiting [efaa.org/cares](https://efaacares.funraise.org/) during the month of September!**
+**Feeling inspired? Start your own fundraiser for EFAA by visiting [efaa.org/cares](/donate/) during the month of September!**

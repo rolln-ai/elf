@@ -40,4 +40,4 @@ Noni: I think that we decided that it was really important to take what we had m
 
 Patsy: The charity I chose, Seeds for Success, has been my favorite charity for years and my sister is on the board. It helps girls who live in federal housing who are underserved, and gives them mentoring, tutoring, and psychiatric support. It’s a small enough group that it makes a difference.
 
-**Feeling inspired? Start your own fundraiser for EFAA by visiting [efaa.org/cares](https://efaacares.funraise.org/) during the month of September!**
+**Feeling inspired? Start your own fundraiser for EFAA by visiting [efaa.org/cares](/donate/) during the month of September!**

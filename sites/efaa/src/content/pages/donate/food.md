@@ -15,7 +15,7 @@ Last year, EFAA provided over $1.7 million worth of food to our participants and
 
 EFAA takes pride in providing highly nutritious and culturally appropriate foods for our participants. We also distribute personal care items and infant/childcare items, like diapers and formula.
 
-*Visit our [shopping list here](https://efaa1575.sharepoint.com/:w:/s/ExternalSharing/EZ4H9eKilFZIrE4hUjnaTd4BR4zdLpytpZzQ2AAPbkPHGQ?rtime=fBlVvV4s2kg) for our most up to date food needs.*
+*Visit our [shopping list here)__DROP__ for our most up to date food needs.*
 
 *Or [shop online](https://www.amazon.com/hz/wishlist/ls/3JPC48BV9CGPU/ref=hz_ls_biz_ex) using EFAA’s Amazon Wishlist!*
 

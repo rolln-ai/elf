@@ -67,6 +67,8 @@ const ld = [org, ...breadcrumbs, ...jsonLd];
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {/* Same-origin referrers everywhere except the Blackbaud form routes, which keep the header default (security review, finding 4). */}
+    {!scripts.includes('/js/blackbaud.js') && <meta name="referrer" content="same-origin" />}
     {!noCanonical && <link rel="canonical" href={canonical} />}
     <link rel="alternate" hreflang={alt.lang} href={new URL(alt.href, Astro.site)} />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />

@@ -146,7 +146,7 @@ The Mountain Ear – October 2023
 [Boulder community divided over wait for minimum wage increase](https://www.dailycamera.com/2023/10/14/boulder-community-divided-over-wait-for-minimum-wage-increase/)  
 Daily Camera – October 2023
 
-[EFAA was voted Best Non-Profit in the Boulder County Gold 2023 People’s Choice Awards](http://• EFAA was voted Best Non-Profit in the Boulder County Gold 2023 People’s Choice Awards!)  
+EFAA was voted Best Non-Profit in the Boulder County Gold 2023 People’s Choice Awards  
 Daily Camera – September 2023
 
 [Homelessness in Boulder: What’s new, what’s working — and what’s left to do](https://boulderbeat.news/2023/09/23/homelessness-2023/)  

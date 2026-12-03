@@ -28,4 +28,4 @@ Greta: I think that while it was great to have fun while doing it, the best part
 
 Greta: I think it’s important to reach out to friends and family and find someone who is willing to do it with you. Doing it with my three teammates helped us expand our contacts and raise over $1,000.
 
-Feeling inspired? Start your own fundraiser for EFAA by visiting [efaa.org/cares](https://efaacares.funraise.org/) during the month of September!
+Feeling inspired? Start your own fundraiser for EFAA by visiting [efaa.org/cares](/donate/) during the month of September!

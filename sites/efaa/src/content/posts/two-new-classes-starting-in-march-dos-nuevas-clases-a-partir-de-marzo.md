@@ -26,7 +26,7 @@ Spaces are limited so **sign up today! ![](/media/2024/02/english-combined-class
 
 **For more information, [check out this flyer.](/wp-content/uploads/2024/02/Digital-Divide-Spring-2024-Flyer.pdf)**  
 Call or text to register: **720-425-4170 (Lara)**  
-Or [**register here**](https://bit.ly/3T5yt1S)
+Or [**register here**](https://docs.google.com/forms/d/e/1FAIpQLSdaZH0-k44Y6mkJf9dcsh5b5kYA-wc_LXQqhTnx73_o7CxRMQ/viewform)
 
 #### 2\. Introductory Financial Health Course!
 
@@ -40,7 +40,7 @@ Would you like to create a habit of savings, navigate financial systems better, 
 -   **Where: TBD**
 
 **For more information, [check out this flyer.](/wp-content/uploads/2024/02/2024-FHC-Flyer-Spanish-English.pdf)**  
-**Or [click here to register](https://bit.ly/49nSLsO)**
+**Or [click here to register](https://forms.monday.com/forms/7e7dd3f833478ad47e1105844b32900d?r=use1)**
 
 **Questions?**  
 Jordan Bailey (303) 522-6806 Jordan@philanthropiece.org 
@@ -60,7 +60,7 @@ Las plazas son limitadas, así que no pierda esta oportunidad: **¡inscríbase h
 
 **Para más información, consulte [este folleto.](/wp-content/uploads/2024/02/Digital-Divide-Spring-2024-Flyer.pdf)**  
 LLamada o texto para inscribirse **720-425-4170 (Lara)**  
-**O [inscribirse aquí](https://bit.ly/3T5yt1S)** 
+**O [inscribirse aquí](https://docs.google.com/forms/d/e/1FAIpQLSdaZH0-k44Y6mkJf9dcsh5b5kYA-wc_LXQqhTnx73_o7CxRMQ/viewform)** 
 
 #### 2\. Curso Introductorio de Bienestar Financerio
 
@@ -77,4 +77,4 @@ LLamada o texto para inscribirse **720-425-4170 (Lara)**
 Jordan Bailey (303) 522-6806 Jordan@philanthropiece.org 
 
 **Para más información, consulte [este folleto.](/wp-content/uploads/2024/02/2024-FHC-Flyer-Spanish-English.pdf)**  
-**O [inscribirse aquí](https://bit.ly/3SqlQgm)**
+**O [inscribirse aquí](https://forms.monday.com/forms/6d36e7781c2b80f0fc808f44cf181cb0?r=use1)**

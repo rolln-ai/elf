@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SafeHouse Denver v2 style tile</title>
+<style>
+@font-face { font-family: "Open Sans"; src: url("../../public/fonts/open-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 300 800; }
+:root { --white:#fff; --purple:#8A4A95; --deep:#6B2C76; --night:#2C1432; --lilac:#F5EEF6; --lilac2:#E6D5E9; --ink:#221C25; --ink2:#5A5160; --line:#DBD0DE; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: "Open Sans", Arial, sans-serif; color: var(--ink); background: #fff; font-size: 17px; line-height: 1.5; }
+.tile { padding: 32px; display: grid; gap: 40px; }
+.cap { font-size: 15px; font-weight: 700; color: var(--ink2); margin-bottom: 12px; }
+h2.sec { font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 16px; }
+.old { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.old figure { border: 1px solid var(--line); }
+.old img { display: block; width: 100%; }
+.old figcaption { font-size: 15px; padding: 8px 12px; background: var(--lilac); }
+.old-notes { margin-top: 12px; font-size: 15px; color: var(--ink2); max-width: 90ch; }
+.v2 { border: 1px solid var(--line); }
+.hero img { display: block; width: 100%; aspect-ratio: 1440 / 460; object-fit: cover; object-position: 50% 72%; }
+.band { background: var(--purple); color: #fff; padding: 40px; display: grid; grid-template-columns: 7fr 5fr; gap: 40px; align-items: start; }
+.band h1 { font-size: 46px; line-height: 1.05; font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; }
+.band .lead { font-size: 20px; font-weight: 600; margin-top: 16px; max-width: 34ch; }
+.kick { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.num { font-size: 50px; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; margin: 4px 0 16px; }
+.btn { display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 2px; font-weight: 800; font-size: 15px; text-transform: uppercase; letter-spacing: .04em; }
+.btn.white { background: #fff; color: var(--deep); }
+.btn.fill { background: var(--purple); color: #fff; }
+.btn.out { border: 2px solid var(--purple); color: var(--deep); }
+.btn.exit { background: var(--night); color: #fff; min-height: 44px; text-transform: none; letter-spacing: 0; font-size: 16px; font-weight: 700; }
+.body { padding: 40px; display: grid; gap: 40px; }
+.doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.door { padding: 28px; background: var(--lilac); min-height: 190px; display: flex; flex-direction: column; }
+.door h3 { font-size: 24px; line-height: 1.12; font-weight: 800; text-transform: uppercase; color: var(--purple); }
+.door p { margin-top: 10px; }
+.door .go { margin-top: auto; padding-top: 16px; font-weight: 700; color: var(--deep); }
+.door.p { background: var(--purple); color: #fff; }
+.door.p h3, .door.p .go { color: #fff; }
+.h2 { font-size: 34px; font-weight: 800; text-transform: uppercase; line-height: 1.12; }
+.h2 span { background: var(--purple); color: #fff; padding: 0 .18em; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.sw { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.sw div { height: 84px; padding: 8px; font-size: 13px; font-weight: 700; display: flex; align-items: flex-end; border: 1px solid var(--line); }
+.disc { border: 1px solid var(--line); padding: 14px 16px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+.disc i { width: 28px; height: 28px; background: var(--purple); color: #fff; display: grid; place-items: center; font-style: normal; font-weight: 800; }
+.btns { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 20px; }
+.quote { font-size: 22px; font-weight: 600; line-height: 1.4; padding: 18px 0 0 22px; border-left: 4px solid var(--purple); border-top: 4px solid var(--purple); border-image: linear-gradient(var(--purple), var(--purple)) 1; max-width: 30ch; position: relative; }
+.type p + p { margin-top: 10px; }
+@media (max-width: 700px) {
+  .tile { padding: 16px; gap: 28px; }
+  .old, .doors, .band, .row { grid-template-columns: 1fr; }
+  .band, .body { padding: 20px; gap: 24px; }
+  .band h1 { font-size: 30px; }
+  .num { font-size: 34px; }
+  .h2 { font-size: 24px; }
+  .hero img { aspect-ratio: 2000 / 1073; object-position: 50% 50%; }
+  .sw { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="tile">
+  <section>
+    <h2 class="sec">The shared look we are leaving: Day 1, Day 2, Day 3 v1</h2>
+    <div class="old">
+      <figure><img src="compare/day1-weecycle-1440-first.png" alt="" /><figcaption>Day 1 WeeCycle</figcaption></figure>
+      <figure><img src="compare/day2-westsidecares-1440-first.png" alt="" /><figcaption>Day 2 Westside CARES</figcaption></figure>
+      <figure><img src="compare/v1-safehousedenver-1440-first.png" alt="" /><figcaption>Day 3 v1 SafeHouse Denver</figcaption></figure>
+    </div>
+    <p class="old-notes">Tinted off-white paper. Dark strip on top. Big sentence-case headline top left. Hairline rules. Brand colour rationed to one rounded button.</p>
+  </section>
+
+  <section>
+    <h2 class="sec">v2: their site, done well. White, their purple, their photo, their capitals (Open Sans 800)</h2>
+    <div class="v2">
+      <div class="hero"><img src="../../src/assets/hero/im-a-survivor.png" alt="I’m a survivor." /></div>
+      <div class="band">
+        <div>
+          <h1>You will be heard, believed and supported.</h1>
+          <p class="lead">When someone calls our Crisis Line, they speak to a SafeHouse Domestic Violence Advocate.</p>
+        </div>
+        <div>
+          <p class="kick">24-Hour Crisis Line</p>
+          <p class="num">(303) 318-9989</p>
+          <span class="btn white">Call 24/7</span>
+        </div>
+      </div>
+      <div class="body">
+        <div class="doors">
+          <div class="door p"><h3>I’m experiencing abuse</h3><p>You are not alone! We are here for you.</p><span class="go">Get help →</span></div>
+          <div class="door"><h3>Someone I know is experiencing abuse</h3><p>Do you know someone who is in an abusive relationship?</p><span class="go">Help someone →</span></div>
+          <div class="door"><h3>Support SafeHouse</h3><p>Your gift of $100 covers 1 night of emergency shelter for a survivor fleeing violence.</p><span class="go">Ways to give →</span></div>
+        </div>
+        <div class="row">
+          <div class="type">
+            <p class="h2"><span>What</span> we do</p>
+            <p style="font-size:21px;font-weight:600;margin-top:14px">Lead, 22px semibold, sentence case.</p>
+            <p>Body copy is Open Sans 400 at 17 to 18px on white, 16.6:1. Links are <span style="color:var(--deep);text-decoration:underline;font-weight:600">deep purple, 9.3:1</span>. Nothing is smaller than 15px.</p>
+            <div class="disc"><span>Safety during an explosive incident</span><i>+</i></div>
+            <div class="disc" style="background:var(--lilac)"><span>Safety when preparing to leave</span><i>−</i></div>
+            <div class="btns"><span class="btn fill">Continue to give $100</span><span class="btn out">Monthly giving</span><span class="btn exit">Leave this site ×</span></div>
+          </div>
+          <div>
+            <div class="sw">
+              <div style="background:#fff">#FFFFFF ground</div>
+              <div style="background:var(--purple);color:#fff">#8A4A95 purple 6.0:1</div>
+              <div style="background:var(--deep);color:#fff">#6B2C76 deep 9.3:1</div>
+              <div style="background:var(--night);color:#fff">#2C1432 night</div>
+              <div style="background:var(--lilac)">#F5EEF6 lilac</div>
+              <div style="background:var(--lilac2)">#E6D5E9 selected</div>
+              <div style="background:var(--ink);color:#fff">#221C25 ink</div>
+              <div style="background:var(--ink2);color:#fff">#5A5160 ink 2</div>
+            </div>
+            <p class="quote" style="margin-top:28px">“I felt very wrapped in support from all the resources I’ve received.”</p>
+            <p class="cap" style="margin-top:8px;font-weight:400">Quote specimen (from “Current survivor in our services”, shortened for the tile). Corner ticks echo the hero’s hand-drawn marks. Corners are square everywhere.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

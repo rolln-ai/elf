@@ -216,6 +216,8 @@ Every page carries a one-line "Volunteer-built preview" banner and an "About thi
 
 ## Known gaps and questions for Westside CARES
 
+- **Founding year.** Their History page says 1984; their 2023 Annual Report is titled "40th Anniversary", which implies 1983. The footer says "since 1984", following the History page. It is one CMS field (`site.history`).
+- **Handoff email draft:** [../../handoff/westsidecares-email.md](../../handoff/westsidecares-email.md). Not sent; Haydn sends it.
 - **Medicaid days conflict on their site.** Food says Benefits in Action helps with Medicaid on Wednesday and Thursday; Health says Monday and Tuesday, not Wednesday or Thursday. Both are shown as published; the Health availability table follows the Health page.
 - **Four faith-community links** pointed at another church's site (see above). Names kept, links left off until confirmed.
 - **Portraits 13 and 19** are not used (art direction §10: a rude novelty on one bike; a shirt naming a gang on the other). Their call.

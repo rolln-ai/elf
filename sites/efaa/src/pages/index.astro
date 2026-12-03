@@ -81,7 +81,7 @@ const loop = home.heroLoop?.enabled ? home.heroLoop : null;
       {home.programs.map((p, i) => (
         <li data-reveal style={`--i:${i}`}>
           <article class="card">
-            <div class="card__photo"><Image src={photo(p.photo)} alt={p.alt} widths={[360, 640]} sizes="(min-width: 1101px) 22vw, (min-width: 601px) 46vw, 100vw" loading="lazy" /></div>
+            <div class="card__photo"><Image format="avif" src={photo(p.photo)} alt={p.alt} widths={[360, 640]} sizes="(min-width: 1101px) 22vw, (min-width: 601px) 46vw, 100vw" loading="lazy" /></div>
             <div class="card__body">
               <h3 class="card__title"><a href={p.url}>{p.title}</a></h3>
               <p>{p.text}</p>

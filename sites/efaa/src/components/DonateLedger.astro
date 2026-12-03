@@ -46,7 +46,7 @@ const forms = { monthly: { id: donate.monthly.form.id, svc: donate.monthly.form.
     <H id="give-title" class="give__title">{donate.headline}</H>
     <p>{donate.intro}</p>
     <figure class="give__photo give__aside">
-      <Image src={photo(story.photo)} alt={story.photoAlt} widths={[420, 640, 900, 1200]} sizes="(min-width: 1441px) 580px, (min-width: 861px) 40vw, 100vw" loading={mode === 'form' ? 'eager' : 'lazy'} />
+      <Image format="avif" src={photo(story.photo)} alt={story.photoAlt} widths={[420, 640, 900, 1200]} sizes="(min-width: 1441px) 580px, (min-width: 861px) 40vw, 100vw" loading="lazy" />
       <figcaption class="caption">{story.caption} “{story.quote.replace(/[.!]$/, ",")}” said {story.quoteBy}.</figcaption>
     </figure>
   </div>

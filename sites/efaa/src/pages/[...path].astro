@@ -71,7 +71,7 @@ const twoCol = Boolean(lead) || help;
   <section class:list={['lead', !twoCol && 'lead--plain', help && !lead && 'lead--help']} aria-labelledby="page-title">
     {lead && (
       <figure class="lead__photo">
-        <Image src={photo(lead.photo)} alt={lead.alt} widths={[480, 640, 800, 1200]} sizes="(min-width: 861px) 600px, 100vw" loading="eager" fetchpriority="high" style={lead.position ? `object-position:${lead.position}` : undefined} />
+        <Image format="avif" src={photo(lead.photo)} alt={lead.alt} widths={[480, 640, 800, 1200]} sizes="(min-width: 861px) 600px, 100vw" loading="eager" fetchpriority="high" style={lead.position ? `object-position:${lead.position}` : undefined} />
         <figcaption class="caption">{lead.caption}</figcaption>
       </figure>
     )}

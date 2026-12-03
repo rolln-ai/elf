@@ -112,7 +112,7 @@ People who are interested in making toy/gift donations should reach out to Share
 
 **I’ve lost my tax receipt. Can I get a replacement?**
 
-For gifts made directly to EFAA, please contact donations@efaa.org or 303-951-7675 to replace a lost tax receipt. For gifts made through the Colorado Gives platform, [visit their site here](https://coloradogives.zendesk.com/hc/en-us/articles/7387908451604-Donation-Receipts-History-Annual-Giving-Statements-on-ColoradoGives-org) for a lost receipt.
+For gifts made directly to EFAA, please contact donations@efaa.org or 303-951-7675 to replace a lost tax receipt. For gifts made through the Colorado Gives platform, [visit their site here](https://coloradogives.zendesk.com/hc/en-us/articles/7387908451604-Donation-Receipts-and-Giving-History-on-ColoradoGives-org) for a lost receipt.
 
 **Does EFAA qualify for the Colorado Child Care Contribution Credit?**
 

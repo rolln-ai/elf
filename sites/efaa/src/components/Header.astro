@@ -6,7 +6,8 @@
 //     Wednesday of each month read "Closed today", and a current closure
 //     notice replaces the hours. Without JavaScript it shows weekday hours.
 //     On phones the row is "Get help", the phone and the language switch.
-//   Main row: logo, navigation, Get help (outline) and Donate (filled). It
+//   Main row: logo, navigation, Get help (outline) and Donate (filled on
+//     every page; only /donate/ itself leaves it out). It
 //     sticks to the top once the utility row has scrolled away and condenses
 //     (public/js/motion.js adds .is-stuck). .head keeps its height, so the
 //     page below never moves.
@@ -27,7 +28,7 @@ const nav = es
     ]
   : [
       { href: '/get-help/food-bank/', label: 'Food bank' },
-      { href: '/donate/#ways-title', label: 'Ways to give' },
+      { href: '/donate/funds/', label: 'Ways to give' },
       { href: '/volunteer/', label: 'Volunteer' },
       { href: '/about/', label: 'About' },
       { href: '/blog/', label: 'Blog' },
@@ -43,7 +44,8 @@ const strip = {
   food: hours.foodBank.map((d) => d.hours),
   alert: a.enabled ? { until: a.until, text: es ? a.messageEs || a.message : a.message || a.messageEs } : null,
 };
-const current = (href: string) => !href.includes('#') && (path === href || (href !== home && path.startsWith(href)));
+// The most specific match wins, so /donate/funds/ marks Ways to give, not also Donate.
+const current = (href: string) => path === href || (href !== home && path.startsWith(href));
 ---
 
 <header class="site-header">
@@ -58,8 +60,8 @@ const current = (href: string) => !href.includes('#') && (path === href || (href
         <li class="util__extra"><a href={news.href}>{news.label}</a></li>
       </ul>
       <p class="util__call">
-        <a href={help.href}>{help.label}</a>
         <a class="nowrap" href={tel(site.phone)}>{site.phone}</a>
+        <a class="util__help" href={help.href}>{help.label}</a>
       </p>
       <span class="lang">
         {es ? <a href={alt.href} lang="en" hreflang="en">English</a> : <span aria-current="true" lang="en">English</span>}
@@ -72,7 +74,7 @@ const current = (href: string) => !href.includes('#') && (path === href || (href
     <div class="head__bar">
       <div class="wrap">
         <a class="brand" href={home}>
-          <img src="/brand/efaa-roundel.png" width="56" height="56" alt="EFAA" />
+          <img src="/brand/efaa-roundel-112.png" width="56" height="56" alt="EFAA" />
           <span>Emergency Family<br />Assistance Association</span>
         </a>
         <nav class="nav" aria-label={es ? 'Principal' : 'Main'}>
@@ -80,7 +82,7 @@ const current = (href: string) => !href.includes('#') && (path === href || (href
         </nav>
         <div class="head__actions">
           <a class="btn" href={help.href}>{help.label}</a>
-          {donate !== 'none' && <a class:list={['btn', donate === 'fill' ? 'btn--fill' : 'btn--keep']} href={give.href}>{give.label}</a>}
+          {donate !== 'none' && <a class="btn btn--fill" href={give.href}>{give.label}</a>}
           <details class="menu">
             <summary>{es ? 'Menú' : 'Menu'}</summary>
             <div class="menu__panel">

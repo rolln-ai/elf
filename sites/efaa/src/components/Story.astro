@@ -27,6 +27,9 @@ const role = es && s.roleEs ? s.roleEs : s.role;
 const cut = role.indexOf(',');
 const whoName = cut > 0 ? role.slice(0, cut + 1) : role;
 const whoRest = cut > 0 ? role.slice(cut + 1) : '';
+// Block quotes: a line never ends on a short word ("there for / me"), so bind
+// each one to the word after it. The words themselves are unchanged.
+const bound = s.quote.replace(/\b(a|an|at|be|by|for|I|in|my|of|on|to|the)\s/gi, '$1\u00a0');
 ---
 
 {variant === 'lead' ? (
@@ -40,7 +43,7 @@ const whoRest = cut > 0 ? role.slice(cut + 1) : '';
         <p class="hero__deck">{s.summary} <a href={s.post}>{es ? `Lea la historia de ${first} (en inglés)` : `Read ${first}’s story`}</a></p>
       </div>
       <figure class="hero__photo">
-        <Image src={img} alt={s.photoAlt} widths={[480, 760, 1088]} sizes="(min-width: 1101px) 544px, (min-width: 861px) 384px, 100vw" loading="eager" fetchpriority="high" style={s.photoPosition ? `object-position:${s.photoPosition}` : undefined} />
+        <Image src={img} alt={s.photoAlt} format="avif" widths={[420, 600, 760, 1088]} sizes="(min-width: 1101px) 544px, (min-width: 861px) 384px, 100vw" loading="eager" fetchpriority="high" style={s.photoPosition ? `object-position:${s.photoPosition}` : undefined} />
         <slot name="loop" />
         <figcaption class="caption">{caption}</figcaption>
       </figure>
@@ -50,11 +53,11 @@ const whoRest = cut > 0 ? role.slice(cut + 1) : '';
 ) : (
   <figure class="story">
     <div>
-      <Image src={img} alt={s.photoAlt} widths={[480, 800, 1200]} sizes="(min-width: 861px) 42vw, 100vw" loading="lazy" style={s.photoPosition ? `object-position:${s.photoPosition}` : undefined} />
+      <Image src={img} alt={s.photoAlt} widths={[420, 640, 900, 1200]} sizes="(min-width: 1441px) 580px, (min-width: 861px) 42vw, 100vw" loading="lazy" style={s.photoPosition ? `object-position:${s.photoPosition}` : undefined} />
       <p class="caption">{caption}</p>
     </div>
     <figcaption>
-      <H class="story__quote"><span lang="en">“{s.quote}”</span></H>
+      <H class="story__quote"><span lang="en">“{bound}”</span></H>
       <p class="story__who">{s.quoteBy ? `${s.quoteBy}, of ${s.name}` : s.name}. {es && s.roleEs ? s.roleEs : s.role}</p>
       <p>{s.summary}</p>
       <p><a class="link-strong" href={s.post}>{es ? `Lea la historia de ${first} (en inglés)` : `Read ${first}’s story`}</a></p>

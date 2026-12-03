@@ -17,22 +17,22 @@ const es = lang === 'es';
 <footer class="site-footer">
   <div class="wrap">
     <div class="site-footer__cols">
-      <section aria-labelledby="footer-org">
-        <img class="roundel" src="/brand/efaa-roundel.png" width="56" height="56" alt="" loading="lazy" />
+      <div class="site-footer__col">
+        <img class="roundel" src="/brand/efaa-roundel-112.png" width="56" height="56" alt="" loading="lazy" />
         <h2 id="footer-org">{site.name}</h2>
         <p>{address}<br /><a href={tel(site.phone)}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
         <p class="site-footer__note">Tax ID #{site.ein}</p>
-      </section>
-      <section aria-labelledby="footer-appt">
+      </div>
+      <div class="site-footer__col">
         <h2 id="footer-appt">{es ? 'Horario de EFAA' : 'EFAA hours'}</h2>
         <HoursTable which="office" lang={lang} />
-      </section>
-      <section aria-labelledby="footer-food">
+      </div>
+      <div class="site-footer__col">
         <h2 id="footer-food">{es ? 'Banco de Comida' : 'Food bank hours'}</h2>
         <HoursTable which="foodBank" lang={lang} />
-      </section>
+      </div>
       {!noSignup && (
-        <section aria-labelledby="footer-news">
+        <div class="site-footer__col">
           <h2 id="footer-news">{es ? 'Reciba noticias de EFAA' : 'Sign up to stay in touch with EFAA'}</h2>
           <form class="signup" action={site.mailchimp.action} method="post" target="_blank">
             <label for="mc-email">{es ? 'Correo electrónico' : 'Email address'}</label>
@@ -40,7 +40,7 @@ const es = lang === 'es';
             <div class="visually-hidden" aria-hidden="true"><input type="text" name={site.mailchimp.honeypot} tabindex="-1" value="" autocomplete="off" /></div>
             <button class="btn" type="submit">{es ? 'Suscribirse' : 'Sign up'}</button>
           </form>
-        </section>
+        </div>
       )}
     </div>
     <ul class="site-footer__links">

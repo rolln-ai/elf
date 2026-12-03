@@ -30,6 +30,11 @@ const open = async (path, opts = {}) => {
 {
   const { ctx, page, errors } = await open('/');
   const before = await page.evaluate(() => document.querySelector('main').getBoundingClientRect().top + window.scrollY);
+  const start = await page.evaluate(() => ({ nums: [...document.querySelectorAll('[data-count]')].map((e) => e.textContent).join(' '), hero: getComputedStyle(document.querySelector('.hero__quote')).animationName + '/' + getComputedStyle(document.querySelector('.hero__quote')).opacity, reveals: document.querySelectorAll('[data-reveal]').length }));
+  check('count-up starts from zero out of view (no flash of the final number)', start.nums === '0 0 0 0%', start.nums);
+  check('hero renders at once, no entrance animation', start.hero === 'none/1', start.hero);
+  check('reveals limited to proof numbers, service cards, video and story', start.reveals === 11, String(start.reveals));
+  const bar0 = await page.evaluate(() => document.querySelector('.head__bar').getBoundingClientRect().height);
   await page.evaluate(() => window.scrollTo(0, 1100));
   await page.waitForTimeout(500);
   const s = await page.evaluate(() => ({
@@ -37,7 +42,7 @@ const open = async (path, opts = {}) => {
     bar: document.querySelector('.head__bar').getBoundingClientRect(),
     main: document.querySelector('main').getBoundingClientRect().top + window.scrollY,
   }));
-  check('header sticks and condenses', s.stuck && Math.round(s.bar.top) === 0 && s.bar.height < 70, `bar ${Math.round(s.bar.height)}px at top ${Math.round(s.bar.top)}`);
+  check('header sticks and condenses', s.stuck && Math.round(s.bar.top) === 0 && bar0 === 84 && s.bar.height === 60, `bar ${bar0}px -> ${Math.round(s.bar.height)}px at top ${Math.round(s.bar.top)}`);
   check('condensing moves nothing below', Math.abs(s.main - before) < 1, `main ${before} -> ${s.main}`);
   await shot(page, 'header-stuck-1440');
   check('no console errors on home', errors.length === 0, errors.join(' | '));
@@ -67,10 +72,16 @@ const open = async (path, opts = {}) => {
   check('hero card announces the choice', /Give \$100 monthly/.test(live), live);
   check('hero card swaps amounts for One time', b === 'Give $100 once' && chips.join(' ') === '$50 $100 $250', `${b} / ${chips.join(' ')}`);
   await shot(page, 'hero-card-once-1440');
-  await Promise.all([page.waitForURL(/\/donate\/\?frequency=once&amount=100/), page.locator('.hero-card [data-give]').click()]);
-  await page.waitForTimeout(400);
-  const d = await page.evaluate(() => ({ btn: document.querySelector('form[data-ledger] [data-give]').textContent, freq: document.querySelector('form[data-ledger] input[name="frequency"]:checked').value }));
-  check('hero card hands the choice to /donate/', d.btn === 'Give $100 once' && d.freq === 'once', `${d.btn} (${d.freq})`);
+  await Promise.all([page.waitForURL(/\/donate\/\?frequency=once&amount=100&open=1/), page.locator('.hero-card [data-give]').click()]);
+  await page.waitForTimeout(2500);
+  const d = await page.evaluate(() => {
+    const box = document.querySelector('form[data-ledger] .bb-form');
+    return { btn: document.querySelector('form[data-ledger] [data-give]').textContent, freq: document.querySelector('form[data-ledger] input[name="frequency"]:checked').value, open: !document.querySelector('[data-bb-slot]').hidden, amount: box.dataset.bbAmount, bbFreq: box.dataset.bbFrequency, state: box.dataset.bbState };
+  });
+  check('hero card opens the Blackbaud form in one step, amount kept', d.btn === 'Give $100 once' && d.freq === 'once' && d.open && d.amount === '100' && d.bbFreq === 'once', JSON.stringify(d));
+  const bb = page.frames().find((f) => /blackbaud/.test(f.url()));
+  check('Blackbaud frame present on /donate/ after the handoff', Boolean(bb), bb ? new URL(bb.url()).hostname : 'no frame (state ' + d.state + ')');
+  await shot(page, 'donate-opened-from-hero-1440');
   await ctx.close();
 }
 

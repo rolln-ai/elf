@@ -5,6 +5,8 @@
 //   2. Three doors, help first.
 //   3. Proof: verified 2025 Annual Report figures, the Charity Navigator
 //      rating, "Since 1918". The story stays above the statistics.
+//   Reveals (data-reveal) are only on the proof numbers, the service cards
+//   and the video and story blocks. Nothing else fades in.
 //   4. Our services: four cards with EFAA's photographs.
 //   5. EFAA's video (a facade; YouTube loads only on play) and a second story.
 //   6. The donate band: the full ledger with impact lines, the live match
@@ -50,7 +52,7 @@ const loop = home.heroLoop?.enabled ? home.heroLoop : null;
 
   <section class="proof band" aria-labelledby="impact-title">
     <div class="wrap">
-      <div class="section__head" data-reveal>
+      <div class="section__head">
         <h2 id="impact-title" class="section__title">{home.figuresTitle}</h2>
         <p class="source">Source: <a href={home.figuresSourceUrl}>{home.figuresSource}</a> (PDF)</p>
       </div>
@@ -62,8 +64,8 @@ const loop = home.heroLoop?.enabled ? home.heroLoop : null;
           </li>
         ))}
       </ul>
-      <ul class="creds" data-reveal>
-        <li>{donate.proof.by}: <a href={donate.proof.url}><b>{donate.proof.rating}, {donate.proof.score}</b></a></li>
+      <ul class="creds">
+        <li><a href={donate.proof.url}>{donate.proof.by}: <b>{donate.proof.rating}, {donate.proof.score}</b></a></li>
         <li><b>{home.heritage.lead}</b>, <a href={home.heritage.url}>{home.heritage.text}</a></li>
         <li>501(c)3, Tax ID {site.ein}</li>
       </ul>
@@ -71,7 +73,7 @@ const loop = home.heroLoop?.enabled ? home.heroLoop : null;
   </section>
 
   <section class="section wrap" aria-labelledby="programs-title">
-    <div class="section__head" data-reveal>
+    <div class="section__head">
       <h2 id="programs-title" class="section__title">{home.programsTitle}</h2>
       <p><a class="link-strong" href="/get-help/">Get help</a></p>
     </div>
@@ -106,13 +108,13 @@ const loop = home.heroLoop?.enabled ? home.heroLoop : null;
   <DonateLedger mode="handoff" />
 
   <section class="section wrap" aria-labelledby="blog-title">
-    <div class="section__head" data-reveal>
+    <div class="section__head">
       <h2 id="blog-title" class="section__title">Participant stories</h2>
       <p class="pager"><a href="/blog/category/participants/">All participant stories</a> <a href="/blog/">All blog posts</a></p>
     </div>
     <ul class="cards cards--3">
-      {posts.map((p, i) => (
-        <li data-reveal style={`--i:${i}`}>
+      {posts.map((p) => (
+        <li>
           <article class="card">
             <div class="card__photo"><img src={p.data.image} alt="" loading="lazy" decoding="async" width="640" height="427" /></div>
             <div class="card__body">
@@ -127,9 +129,9 @@ const loop = home.heroLoop?.enabled ? home.heroLoop : null;
   </section>
 
   <div class="wrap">
-    <div data-reveal><FoodBankHours button={false} /></div>
+    <FoodBankHours button={false} />
 
-    <section class="partners" aria-labelledby="partners-title" data-reveal>
+    <section class="partners" aria-labelledby="partners-title">
       <h2 id="partners-title">{home.partners.title}</h2>
       <ul class="names">{home.partners.names.map((n) => <li>{n}</li>)}</ul>
     </section>

@@ -44,9 +44,10 @@ const title = sentenceCase(d.title);
 const plain = (s: string) => s.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/^#+ .*$/gm, '').replace(/[*_>|]/g, '');
 const deck = (es ? '' : d.description) || firstSentence(plain(page.body ?? ''));
 // Drop the body's opening paragraph when it repeats the deck (design review 11).
-const norm = (x: string) => plain(x).replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 36);
+// Headings count too: /about/who-we-are/ opens with its description as a heading (v2 review 8).
+const norm = (x: string) => plain(x.replace(/^#+\s*/gm, '')).replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 36);
 const paras = (page.body ?? '').split(/\n{2,}/);
-const firstText = paras.findIndex((x) => plain(x).trim().length > 0);
+const firstText = paras.findIndex((x) => plain(x.replace(/^#+\s*/gm, '')).trim().length > 0);
 const bodySrc = firstText >= 0 && deck && norm(paras[firstText]) === norm(deck) ? paras.filter((_, i) => i !== firstText).join('\n\n') : (page.body ?? '');
 const body = md(bodySrc, { images: 'info', shiftHeadings: true });
 const dtd = d.path === '/donate/employer-matching/' || d.path === '/donate/funds/';
@@ -70,7 +71,7 @@ const twoCol = Boolean(lead) || help;
   <section class:list={['lead', !twoCol && 'lead--plain', help && !lead && 'lead--help']} aria-labelledby="page-title">
     {lead && (
       <figure class="lead__photo">
-        <Image src={photo(lead.photo)} alt={lead.alt} widths={[480, 800, 1200]} sizes="(min-width: 861px) 43vw, 100vw" loading="eager" fetchpriority="high" style={lead.position ? `object-position:${lead.position}` : undefined} />
+        <Image src={photo(lead.photo)} alt={lead.alt} widths={[480, 640, 800, 1200]} sizes="(min-width: 861px) 600px, 100vw" loading="eager" fetchpriority="high" style={lead.position ? `object-position:${lead.position}` : undefined} />
         <figcaption class="caption">{lead.caption}</figcaption>
       </figure>
     )}

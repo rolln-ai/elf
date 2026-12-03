@@ -2,8 +2,8 @@
 // EFAA photographs of people; a page with none runs without a photo. ACP_EFAA
 // photos have no published names, so their captions say what is happening.
 export const PAGE_PHOTOS: Record<string, { photo: string; alt: string; caption: string; position?: string }> = {
-  '/get-help/food-bank/': { photo: 'food-bank-shopping', alt: 'A mother and her son choose groceries from the shelves of EFAA’s food bank, a reusable bag on her arm.', caption: 'Shopping at EFAA’s food bank, 1575 Yarmouth Ave. Photo: EFAA.' },
-  '/es/recibir-ayuda/banco-de-comida/': { photo: 'food-bank-shopping', alt: 'Una madre y su hijo eligen comida en los estantes del banco de comida de EFAA.', caption: 'En el banco de comida de EFAA, 1575 Yarmouth Ave. Foto: EFAA.' },
+  '/get-help/food-bank/': { photo: 'food-bank-shopping', alt: 'A mother and her son choose groceries from the shelves of EFAA’s food bank, a reusable bag on her arm.', caption: 'Shopping at EFAA’s food bank, 1575 Yarmouth Ave. Photo: EFAA.', position: '32% 30%' },
+  '/es/recibir-ayuda/banco-de-comida/': { photo: 'food-bank-shopping', alt: 'Una madre y su hijo eligen comida en los estantes del banco de comida de EFAA.', caption: 'En el banco de comida de EFAA, 1575 Yarmouth Ave. Foto: EFAA.', position: '32% 30%' },
   '/get-help/appointments/': { photo: 'resource-navigator', alt: 'A resource navigator at her desk talks with a mother and her son in EFAA’s office.', caption: 'An appointment at EFAA’s office. Photo: EFAA.' },
   '/get-help/family-housing/': { photo: 'swing', alt: 'A girl laughs on a playground swing at an EFAA housing site.', caption: 'At an EFAA housing site. Photo: EFAA.' },
   '/get-help/economic-empowerment/': { photo: 'fhc-graduates-spring-2026', alt: 'The spring 2026 Financial Health Class graduates stand together holding their certificates.', caption: 'Financial Health Class graduates, spring 2026. Photo: EFAA.' },

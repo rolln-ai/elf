@@ -5,7 +5,9 @@
 //  - On the home page the button goes to /donate/ with the choice.
 //  - On /donate/ it opens EFAA's Blackbaud form right under the button with
 //    the amount filled in (window.efaaBlackbaud, public/js/blackbaud.js).
-//    /donate/?frequency=once&amount=100 pre-selects a choice.
+//    /donate/?frequency=once&amount=100 pre-selects a choice, and with
+//    &open=1 (the home hero card and the home donate band) the form opens
+//    at once, so a donor is one press from Blackbaud.
 //  - The home hero card (src/components/HeroGive.astro) is the short form of
 //    the same choice: three amounts that follow the frequency, EFAA's impact
 //    line under them, and the same stated button.
@@ -50,6 +52,12 @@
     });
     chips.forEach(function (c) { c.addEventListener('change', function () { paint(true); }); });
     paint(false);
+    // One step to the real form: /donate/ opens EFAA's Blackbaud form at once with this choice.
+    card.addEventListener('submit', function (e) {
+      var c = chips.filter(function (x) { return x.checked; })[0] || chips[0];
+      e.preventDefault();
+      location.href = '/donate/?frequency=' + f() + '&amount=' + c.value + '&open=1#give';
+    });
   })();
 
   var form = document.querySelector('form[data-ledger]');
@@ -120,7 +128,7 @@
     var a = amount();
     if (!(a > 0)) { other.focus(); return; }
     if (mode !== 'form' || !window.efaaBlackbaud) {
-      location.href = '/donate/?frequency=' + f + '&amount=' + a + '#give';
+      location.href = '/donate/?frequency=' + f + '&amount=' + a + '&open=1#give';
       return;
     }
     var slot = form.querySelector('[data-bb-slot]');
@@ -135,4 +143,9 @@
     box.focus({ preventScroll: true });
     box.scrollIntoView({ block: 'start' });
   });
+
+  // Arriving from the home page with a gift already chosen (open=1): open the form now.
+  if (mode === 'form' && params.get('open') === '1' && amount() > 0 && window.efaaBlackbaud) {
+    form.dispatchEvent(new Event('submit', { cancelable: true }));
+  }
 })();

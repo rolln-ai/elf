@@ -87,6 +87,14 @@ function prepare(src: string, o: MdOptions) {
     const levels = [...s.matchAll(/^(#{1,6}) /gm)].map((m) => m[1].length);
     const min = levels.length ? Math.min(...levels) : 2;
     if (min !== 2) s = s.replace(/^(#{1,6}) /gm, (_, h) => '#'.repeat(Math.min(6, Math.max(2, h.length - min + 2))) + ' ');
+    // Never skip a level (v2 review 14): /about/who-we-are/ opens with h3s
+    // before its first h2. A heading is at most one level below the one before it.
+    let prev = 1;
+    s = s.replace(/^(#{1,6}) /gm, (_, h) => {
+      const level = Math.min(h.length, prev + 1);
+      prev = level;
+      return '#'.repeat(level) + ' ';
+    });
   }
   return s;
 }

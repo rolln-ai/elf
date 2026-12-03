@@ -2,10 +2,12 @@
 // reads the same without it.
 //  1. Header: --util-live tracks the utility row so the main row sticks exactly
 //     when that row has scrolled away; .is-stuck condenses the bar.
-//  2. Reveals: [data-reveal] elements that are still below the fold fade up
-//     once, the first time they enter the view.
-//  3. Count-up: [data-count] numbers run from zero to the value already in
-//     the HTML, once.
+//  2. Reveals: the proof numbers, the service cards and the video and story
+//     blocks ([data-reveal]) rise 10px and fade in once, if they are still
+//     below the fold when the page loads. Nothing else fades.
+//  3. Count-up: a [data-count] number is set to zero while it is still out
+//     of view and counts to the published value as it is revealed, once. The
+//     value in the HTML is the final one (no JavaScript, reduced motion).
 //  4. Video: the poster link becomes the youtube-nocookie.com player on play.
 //  5. The optional hero loop (off unless EFAA supplies footage).
 // Under prefers-reduced-motion: no reveals, no count-up, no loop.
@@ -56,13 +58,11 @@
         if (!e.isIntersecting) return;
         count.unobserve(e.target);
         var el = e.target;
-        var final = el.textContent;
+        var final = el.getAttribute('data-final');
         var m = final.match(/^(\D*)([\d,]+)(.*)$/);
-        if (!m) return;
         var to = parseInt(m[2].replace(/,/g, ''), 10);
         var t0 = performance.now();
-        var dur = 1100;
-        el.setAttribute('aria-label', final);
+        var dur = 1000;
         (function tick(t) {
           var p = Math.min(1, (t - t0) / dur);
           var eased = 1 - Math.pow(1 - p, 3);
@@ -70,9 +70,17 @@
           if (p < 1) requestAnimationFrame(tick);
         })(t0);
       });
-    }, { threshold: 0.6 });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     each('[data-count]', function (el) {
-      if (el.getBoundingClientRect().top < window.innerHeight * 0.5) return;
+      // Already on screen: leave the published number alone.
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      var final = el.textContent;
+      var m = final.match(/^(\D*)([\d,]+)(.*)$/);
+      if (!m) return;
+      // Zero goes in now, while the number is out of view, so the final value never flashes first.
+      el.setAttribute('data-final', final);
+      el.setAttribute('aria-label', final);
+      el.textContent = m[1] + '0' + m[3];
       count.observe(el);
     });
   }

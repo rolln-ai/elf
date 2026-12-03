@@ -3,9 +3,11 @@
 // filled button that states the gift. Monthly is pre-selected. The line under
 // the amounts is EFAA's own impact line where it published one (CMS: Giving,
 // gift amounts), then the yearly total. The button goes to /donate/ with the
-// choice, where EFAA's real Blackbaud form opens with the amount filled in.
-// Works without JavaScript as a plain GET form (public/js/ledger.js adds the
-// amount swap and the label).
+// choice and open=1, and EFAA's real Blackbaud form opens there at once with
+// the amount and frequency filled in (the form cannot load on the home page:
+// only the donate routes' CSP allows Blackbaud). Without JavaScript it is a
+// plain GET form to /donate/ (public/js/ledger.js adds the amount swap, the
+// label and open=1).
 import { donate } from '../lib/site';
 
 const money = (n: number) => '$' + n.toLocaleString('en-US');

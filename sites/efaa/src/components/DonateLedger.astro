@@ -21,8 +21,6 @@ interface Props {
 }
 const { headingLevel = 2, mode = 'handoff' } = Astro.props;
 const H = `h${headingLevel}` as 'h1' | 'h2';
-// On the home page the band is below the fold and reveals on scroll; on /donate/ it is the first view.
-const reveal = mode === 'handoff' ? '' : undefined;
 const match = donate.match.enabled && isCurrent(donate.match.until) ? donate.match : null;
 const story = (await getEntry('stories', donate.monthly.story))!.data;
 const rate = donate.hctc.rate / 100;
@@ -43,21 +41,17 @@ const forms = { monthly: { id: donate.monthly.form.id, svc: donate.monthly.form.
 
 <section class="give" id="give" aria-labelledby="give-title">
  <div class="wrap give__in">
-  <div class="give__words" data-reveal={reveal}>
+  <div class="give__words">
     {headingLevel === 1 && <div class="mark" aria-hidden="true"></div>}
     <H id="give-title" class="give__title">{donate.headline}</H>
     <p>{donate.intro}</p>
-    <div class="facts">
-      {match && <p data-until={match.until}><strong>{match.title}</strong> {match.text} <a href={match.url}>{match.linkLabel}</a>. {match.note}</p>}
-      <p>{donate.hctcLine} <a href={donate.hctc.page}>How the credit works</a>.</p>
-    </div>
     <figure class="give__photo give__aside">
-      <Image src={photo(story.photo)} alt={story.photoAlt} widths={[480, 800, 1200]} sizes="(min-width: 861px) 40vw, 100vw" loading="lazy" />
+      <Image src={photo(story.photo)} alt={story.photoAlt} widths={[420, 640, 900, 1200]} sizes="(min-width: 1441px) 580px, (min-width: 861px) 40vw, 100vw" loading={mode === 'form' ? 'eager' : 'lazy'} />
       <figcaption class="caption">{story.caption} “{story.quote.replace(/[.!]$/, ",")}” said {story.quoteBy}.</figcaption>
     </figure>
   </div>
 
-  <form class="ledger" data-reveal={reveal} style={reveal === '' ? '--i:1' : undefined} data-forms={JSON.stringify(forms)} action={mode === 'form' ? 'https://host.nxt.blackbaud.com/donor-form' : '/donate/'} method="get" data-ledger={mode}>
+  <form class="ledger" data-forms={JSON.stringify(forms)} action={mode === 'form' ? 'https://host.nxt.blackbaud.com/donor-form' : '/donate/'} method="get" data-ledger={mode}>
     {mode === 'form' && (
       <>
         <input type="hidden" name="svcid" value={forms.monthly.svc} />
@@ -114,5 +108,10 @@ const forms = { monthly: { id: donate.monthly.form.id, svc: donate.monthly.form.
     <p class="fine source" set:html={mdInline(donate.ladderSource)} />
     <span class="sr" aria-live="polite" data-give-live></span>
   </form>
+
+  <div class="facts">
+    {match && <p data-until={match.until}><strong>{match.title}</strong> {match.text} <a href={match.url}>{match.linkLabel}</a>. {match.note}</p>}
+    <p><strong>{donate.hctc.title}.</strong> {donate.hctcLine} <a href={donate.hctc.page}>How the credit works</a>.</p>
+  </div>
  </div>
 </section>

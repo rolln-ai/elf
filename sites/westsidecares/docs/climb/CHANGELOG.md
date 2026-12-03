@@ -2,7 +2,17 @@
 
 All on Wednesday, Dec 2, 2026 (America/Denver), branch `t3/day-02-westsidecares`.
 
-## Final: no climb (not deployed; waiting for a spacing review)
+## Spacing review fixes (not deployed)
+
+The spacing review of `c441133` was a narrow fail: whole-page rhythm scored 7 ([design-review-v4.md](design-review-v4.md)).
+
+- Get Help at 700 to 899 px: Service Area's words and map side by side (`minmax(0, 1fr) 320px`, 28 px gap), so there is no blank beside the map.
+- Stacked pull quote under 900 px: 32 px above it, not 20.
+- Attribution: two unbreakable parts split at the first comma. Two clean lines at 320, one line from 390.
+- The rule under the last statement is dropped from 900 px, not 1100.
+- Evidence: `evidence-v4/` stills regenerated, plus a 768 full page.
+
+## Final: no climb (`c441133`)
 
 Haydn: "Lets get rid of the scrolling animation thing, its really distracting." The round-2 review of v4 is cancelled.
 

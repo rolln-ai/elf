@@ -58,3 +58,28 @@ Engineering:
 8. Neighbors from 1100 px: `align-self: center` on `.pull` so it centers against the three statements, raise it from 40 px to 44 px so it fills the column, and drop the bottom rule under "Our values". At 320, give the attribution `text-wrap: balance`.
 
 If the redrawn trail still reads as a scribble at 1440, 1024, 390 or 320 after a genuine attempt, remove it and ship the ranges alone. The reviewer says that would score higher than the current version. Judge with 3x zooms, not thumbnails.
+
+## Spacing review of the static page (`c441133`)
+
+An independent spacing-only review (Claude Fable 5.2) after the climb was removed. **Verdict: a narrow FAIL.** Every score had to be 8 or more.
+
+| Measure | Score |
+| --- | --- |
+| Neighbors layout | 8 |
+| Pull quote | 8 |
+| Phone spacing | 8 |
+| Overall | 8 |
+| Whole-page rhythm | 7 (the fail) |
+
+Fixes made, as the manager specified:
+
+1. **Get Help at 700 to 899 px.** The Service Area block left a 386×479 px blank to the right of the map. It is now two columns: heading, sentence and boundaries on the left, the 320 px map on the right, 28 px apart. A last flexible row takes the map's extra height, so the words stay together. Below 700 and from 900 nothing changes.
+2. **Stacked pull quote (under 900 px).** The space above it goes from `--gap-head` (20 px at 390) to `--gap-block` (32 px).
+3. **Attribution at 320.** It renders as two unbreakable parts split at the first comma, "Remarks by Kristy Milligan," and "October 23, 2025". At 320 they stack as two lines and the name never breaks. From 390 up it is one line. The text content is unchanged: two spans and the space between them, with no added punctuation.
+4. **No rule under the last statement from 900 px,** where the statements sit beside the remark. Before, that held only from 1100, which left a half-width hairline at 900 to 1099.
+
+Skipped on purpose:
+
+- Item 5, the band's top margin. The band's geometry is restored to `9d5dca4` deliberately.
+- Item 6, the footer's social links grid. It is shared by every page and is the same on live.
+

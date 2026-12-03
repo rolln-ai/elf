@@ -5,7 +5,7 @@
 //   node scripts/home-capture.mjs [base-url] [out-dir]
 //
 // Writes v4-<width>-hero.png, -band.png, -neighbors.png (1440 and 390) and
-// v4-<width>-full.png (1440, 1024, 390, 320). The clock is fixed to a
+// v4-<width>-full.png (1440, 1024, 768, 390, 320). The clock is fixed to a
 // Wednesday morning so the band shows "Open today". Playwright comes from the
 // repository root.
 import fs from 'node:fs';
@@ -15,9 +15,9 @@ import { chromium } from 'playwright';
 const base = process.argv[2] || 'http://localhost:4330';
 const out = path.resolve(process.argv[3] || 'docs/climb/evidence-v4');
 fs.mkdirSync(out, { recursive: true });
-const SIZES = { 1440: [1440, 900], 1024: [1024, 800], 390: [390, 844], 320: [320, 568] };
+const SIZES = { 1440: [1440, 900], 1024: [1024, 800], 768: [768, 1024], 390: [390, 844], 320: [320, 568] };
 const browser = await chromium.launch();
-for (const w of [1440, 1024, 390, 320]) {
+for (const w of [1440, 1024, 768, 390, 320]) {
   const [width, height] = SIZES[w];
   const phone = w < 700;
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: phone ? 2 : 1, isMobile: phone, hasTouch: phone });

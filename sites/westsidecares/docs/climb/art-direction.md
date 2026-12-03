@@ -22,8 +22,10 @@ A grep of `src/`, `public/` and the built site finds no walker, cairn, signpost,
 
 ### Kept
 
-- **Neighbors:** the 12-column grid. The three statements are rows in columns 1 to 6. Kristy Milligan's remark is a real pull quote in columns 8 to 12, centered on the statements from 1100 px and set at up to 44 px. The last statement has no rule under it, and the attribution is balanced at 320.
+- **Neighbors:** the 12-column grid. The three statements are rows in columns 1 to 6, and Kristy Milligan's remark is a real pull quote in columns 8 to 12. From 1100 px the remark centers on the statements and sets at up to 44 px. From 900 px, where the two sit side by side, the last statement has no rule under it. Below 900 the remark stacks 32 px under the statements (`--gap-block`). Its attribution breaks only between the name and the date: two lines at 320, one from 390.
+- **Get Help at 700 to 899 px:** the Service Area's words and its map sit side by side (`minmax(0, 1fr) 320px`).
 - **Spacing:** one scale (`--section` 128/92/56 px at 1440/1024/390, `--gap-block`, `--gap-head`, `--gap-text`). Get Help and Give Help go two-column from 900 px. The sign-up link sits beside the history. There is one section gap above the footer, not two.
+- **After the spacing review** ([design-review-v4.md](design-review-v4.md), last section): the 768 blank, the stacked quote's gap, the attribution at 320 and the 900 px rule were fixed.
 - **Accessibility:** the hero portrait row is focusable and labelled, the preview banner is `<aside aria-label="Preview notice">`, and the home Service Area block is a `<section>`. axe reports 0 violations.
 
 ---

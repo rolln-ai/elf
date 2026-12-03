@@ -11,7 +11,7 @@ const p = page('someone-i-know-is-experiencing-abuse');
 const hp = page('help-paths');
 ---
 
-<Base title={p.title} description={p.description} crumbs={[['Someone I Know Is Experiencing Abuse', '/someone-i-know-is-experiencing-abuse/']]} altHref="/es/ayudar/" ground="night">
+<Base title={hp.someone.label} description={p.description} crumbs={[[hp.someone.label, '/someone-i-know-is-experiencing-abuse/']]} altHref="/es/ayudar/" ground="night" quietCallbar>
   <HelpPath kicker={hp.someone.kicker} title={hp.someone.label} lead={p.lead}>
     <div class="path__block prose" set:html={md(p.body)} />
     <section class="path__block" id="how" aria-labelledby="how-h">

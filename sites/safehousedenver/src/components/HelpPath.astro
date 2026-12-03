@@ -1,10 +1,12 @@
 ---
 // One help path: back to the choices, the choice as the heading, one sentence,
-// the house with the number to call, then the page's own blocks (default slot).
-// The right-hand column (slot "side") shows from 1000px beside the path and
-// below it on phones.
+// then the house: the name of the line, one line of their own words, and the
+// amber call as its last row. The page's own blocks follow (default slot).
+// The second column (slot "side") sits beside the heading from 1000px and
+// below the path on phones. `data-replace` links swap the current history
+// entry (src/scripts/site.ts), so Back does not walk through help pages.
 import House from './House.astro';
-import { page } from '../lib/data';
+import { site, page } from '../lib/data';
 interface Props {
   lang?: 'en' | 'es';
   kicker?: string;
@@ -12,21 +14,24 @@ interface Props {
   lead?: string;
   call?: 'crisis' | '911';
   small?: string;
-  draft?: boolean;
 }
-const { lang = 'en', kicker, title, lead, call = 'crisis', small, draft = false } = Astro.props;
+const { lang = 'en', kicker, title, lead, call = 'crisis', small } = Astro.props;
 const es = lang === 'es';
 const hp = page('help-paths');
 ---
 
 <div class="wrap path">
   <div class="path__main">
-    <a class="path__back" href={es ? '/es/' : '/'}>{es ? 'Todas las opciones' : hp.backLabel}</a>
-    {draft && <p><span class="draft-flag">Borrador</span></p>}
+    <a class="path__back" href={es ? '/es/' : '/'} data-replace>{es ? 'Todas las opciones' : hp.backLabel}</a>
     {kicker && <p class="t-kicker path__kicker">{kicker}</p>}
     <h1 class="t-display">{title}</h1>
     {lead && <p class="path__lead" set:html={lead} />}
-    <House call={call} lang={lang} small={small} />
+    <House call={call} lang={lang}>
+      <div class="house__head">
+        <p class="house__label">{call === '911' ? (es ? 'Emergencia' : 'Emergency') : es ? 'Línea de crisis 24 horas' : site.crisisLine.label}</p>
+        {small && <p class="house__small">{small}</p>}
+      </div>
+    </House>
     <slot />
   </div>
   <aside class="path__side" aria-label={es ? 'Más ayuda' : 'More help'}>

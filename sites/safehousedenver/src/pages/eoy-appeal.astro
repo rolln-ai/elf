@@ -21,7 +21,9 @@ const links = site.links as Record<string, string>;
       <h2 id="story-h" class="t-heading">{p.storyHeading}</h2>
       <div class="prose" style="margin-top:var(--space-4)" set:html={md(p.story)} />
     </section>
-    <section class="section rule-top two-col__side" aria-labelledby="gift-h">
+    <section class="two-col__side house" aria-labelledby="gift-h">
+      <div class="house__roof" aria-hidden="true"></div>
+      <div class="house__body house__body--pad">
       <h2 id="gift-h" class="t-heading">{p.giftHeading}</h2>
       <p style="margin-top:var(--space-3)" set:html={mdInline(p.giftText)} />
       <ul class="links-list" style="margin-top:var(--space-4)">
@@ -29,6 +31,7 @@ const links = site.links as Record<string, string>;
         <li><a href="/donate/">Other ways to give, including the Colorado tax credit</a></li>
       </ul>
       <Image class="photo" style="margin-top:var(--space-8)" src={art} widths={[400, 672, 1000]} sizes="(min-width: 760px) 672px, 100vw" alt="SafeHouse Denver's Colorado Gives Day card: “I’m a survivor.” with coloradogives.org/SafeHouseDenver." />
+      </div>
     </section>
   </div>
 </Base>

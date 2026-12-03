@@ -1,5 +1,5 @@
 ---
-import { site, telify } from '../lib/data';
+import { site, telify, nav } from '../lib/data';
 import DemoNote from './DemoNote.astro';
 import { indexable } from '../lib/indexing';
 interface Props {
@@ -8,11 +8,9 @@ interface Props {
 const { lang = 'en' } = Astro.props;
 const es = lang === 'es';
 const year = new Date().getFullYear();
-const cols = [
-  { h: 'Get Help', links: [['What do you need right now?', '/'], ['I’m Experiencing Abuse', '/im-experiencing-abuse/'], ['Someone I Know Is Experiencing Abuse', '/someone-i-know-is-experiencing-abuse/'], ['Services', '/services/'], ['Safety Planning', '/services/#safety'], ['What is DV?', '/what-is-dv/'], ['Resources', '/resources/'], ['Browse more safely', '/browse-safely/'], ['Español', '/es/']] },
-  { h: 'Get Involved', links: [['Donate', '/donate/'], ['In-Kind Donations', '/in-kind-donations/'], ['Community Events and Initiatives', '/community-events-and-initiatives/'], ['Community Education', '/resources/#community-education'], ['Careers', '/careers/']] },
-  { h: 'About', links: [['About Us', '/about/'], ['News', '/news/'], ['Contact Us', '/contact-us/']] },
-];
+// The same groups, names and order as the menu (src/lib/data.ts).
+const cols = nav.map((g) => ({ h: g.label, links: g.children.map((c) => [c.label, c.href]) }));
+cols[0].links.push(['Español', '/es/']);
 ---
 
 <footer class="site-footer night">

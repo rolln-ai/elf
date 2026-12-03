@@ -17,7 +17,9 @@ const f = FORMS.contact;
       <li><a href={`tel:${site.crisisLine.tel}`}>{site.crisisLine.label}: &nbsp;{site.crisisLine.display}</a></li>
       <li><a href={`tel:${site.infoLine.tel}`}>{site.infoLine.label}: &nbsp;{site.infoLine.display}</a></li>
     </ul>
-    <section class="section rule-top two-col__side" id={f.anchor} aria-labelledby="form-h">
+    <section class="two-col__side house" id={f.anchor} aria-labelledby="form-h">
+      <div class="house__roof" aria-hidden="true"></div>
+      <div class="house__body house__body--pad">
       <h2 id="form-h" class="t-heading">Send a message</h2>
       <p class="muted" style="margin-top:var(--space-2)">Email can be read by anyone with access to your account. If that isn’t safe, call instead.</p>
       <form method="post" action={`/api/forms/${f.id}/`} style="max-width:32rem">
@@ -39,6 +41,7 @@ const f = FORMS.contact;
         </div>
         <p style="margin-top:var(--space-6)"><button class="btn btn--primary" type="submit">{f.submit}</button></p>
       </form>
+      </div>
     </section>
   </div>
 </Base>

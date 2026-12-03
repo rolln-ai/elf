@@ -17,6 +17,18 @@ if (menu) {
   });
 }
 
+// Help pages: a choice and "All options" replace the current history entry, so
+// the tab holds one entry for the help side and Back does not walk back
+// through help pages (it leaves the site, or returns to where the reader was
+// before). Modified clicks and JavaScript-off browsers follow the plain link.
+document.addEventListener('click', (e) => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-replace]');
+  if (!a || a.origin !== location.origin) return;
+  e.preventDefault();
+  location.replace(a.href);
+});
+
 // Donate panel: amount ladder, monthly toggle, tax-credit line, button label.
 // The amount is not passed to DonorPerfect (no documented URL parameter), so
 // the button says "Continue to give $X" and the form there confirms it.

@@ -26,42 +26,31 @@ export const money = (n: number) => '$' + n.toLocaleString('en-US');
 /** Main navigation. Help first (playbook Top-10 #4), then giving, then the rest. */
 export const nav = [
   {
-    label: 'Get Help',
+    label: 'Get help',
     href: '/',
+    // The five choices, in the home page's words and order.
     children: [
       { label: 'I’m in danger', href: '/help/in-danger/' },
       { label: 'I need a safe place to stay', href: '/help/safe-place/' },
-      { label: 'I want to talk to someone', href: '/help/talk/' },
-      { label: 'I’m Experiencing Abuse', href: '/im-experiencing-abuse/' },
-      { label: 'Someone I Know Is Experiencing Abuse', href: '/someone-i-know-is-experiencing-abuse/' },
+      { label: 'I want to talk to someone', href: '/im-experiencing-abuse/' },
+      { label: 'I’m helping someone else', href: '/someone-i-know-is-experiencing-abuse/' },
       { label: 'Browse more safely', href: '/browse-safely/' },
     ],
   },
   {
-    label: 'Services',
+    label: 'Services and learning',
     href: '/services/',
     children: [
-      { label: 'Crisis Line', href: '/services/#crisis-line' },
-      { label: 'Counseling & Advocacy Center', href: '/services/#counseling' },
-      { label: 'Emergency Shelter', href: '/services/#shelter' },
-      { label: 'Extended Stay Program', href: '/services/#stay' },
-      { label: 'Safety Planning', href: '/services/#safety' },
-      { label: 'Community Education', href: '/resources/#community-education' },
-    ],
-  },
-  {
-    label: 'Prevention & Education',
-    href: '/what-is-dv/',
-    children: [
+      { label: 'Services', href: '/services/' },
       { label: 'What is DV?', href: '/what-is-dv/' },
       { label: 'Resources', href: '/resources/' },
     ],
   },
   {
-    label: 'Get Involved',
+    label: 'Get involved',
     href: '/donate/',
     children: [
-      { label: 'Ways to Give', href: '/donate/' },
+      { label: 'I want to give', href: '/donate/' },
       { label: 'In-Kind Donations', href: '/in-kind-donations/' },
       { label: 'Community Events and Initiatives', href: '/community-events-and-initiatives/' },
       { label: 'Careers', href: '/careers/' },

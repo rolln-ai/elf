@@ -12,7 +12,7 @@ const { lang = 'en' } = Astro.props;
 const es = lang === 'es';
 ---
 
-<div class="fixed-tools">
+<aside class="fixed-tools" aria-label={es ? 'Línea de crisis y salida rápida' : 'Crisis line and quick exit'}>
   <a class="fixed-call" href={`tel:${site.crisisLine.tel}`}>
     <span>{es ? 'Línea de crisis 24 horas' : '24-Hour Crisis Line'}</span>
     <strong class="tnum">{site.crisisLine.display}</strong>
@@ -22,4 +22,4 @@ const es = lang === 'es';
     <span class="quick-exit__x" aria-hidden="true">×</span>
     <span class="sr-only">{es ? ' ahora (salida rápida). También puede pulsar Escape dos veces.' : ' now (quick exit). You can also press Escape twice, or Shift three times.'}</span>
   </a>
-</div>
+</aside>

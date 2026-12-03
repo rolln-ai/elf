@@ -17,7 +17,7 @@ const { lang = 'en', altHref } = Astro.props;
 const es = lang === 'es';
 const path = Astro.url.pathname;
 const top = [
-  { label: 'Get help', es: 'Obtener ayuda', href: es ? '/es/' : '/', match: ['/', '/help/in-danger/', '/help/safe-place/', '/help/talk/', '/im-experiencing-abuse/', '/someone-i-know-is-experiencing-abuse/', '/browse-safely/'] },
+  { label: 'Get help', es: 'Obtener ayuda', href: es ? '/es/' : '/', match: ['/', '/help/in-danger/', '/help/safe-place/', '/im-experiencing-abuse/', '/someone-i-know-is-experiencing-abuse/', '/browse-safely/'] },
   { label: 'Services', es: 'Servicios', href: '/services/', match: ['/services/', '/what-is-dv/', '/resources/'] },
   { label: 'Get involved', es: 'Participar', href: '/community-events-and-initiatives/', match: ['/community-events-and-initiatives/', '/in-kind-donations/', '/careers/'] },
   { label: 'About', es: 'Acerca de', href: '/about/', match: ['/about/', '/news/', '/contact-us/'] },
@@ -46,18 +46,19 @@ const esHref = es ? path : (altHref ?? '/es/');
         <li><a class="btn btn--outline site-nav__donate" href="/donate/" aria-current={path === '/donate/' ? 'page' : undefined}>{es ? 'Donar' : 'Donate'}</a></li>
       </ul>
       <div class="lang-switch" role="group" aria-label={es ? 'Idioma' : 'Language'}>
-        <a href={enHref} lang="en" hreflang="en" aria-current={es ? undefined : 'true'}>English</a>
-        <a href={esHref} lang="es" hreflang="es" aria-current={es ? 'true' : undefined}>Español</a>
+        <a href={enHref} lang="en" hreflang="en" aria-current={es ? undefined : 'true'}><span class="lang-full">English</span><abbr class="lang-short" title="English">EN</abbr></a>
+        <a href={esHref} lang="es" hreflang="es" aria-current={es ? 'true' : undefined}><span class="lang-full">Español</span><abbr class="lang-short" title="Español">ES</abbr></a>
       </div>
       <details class="site-menu" data-menu>
         <summary>{es ? 'Menú' : 'Menu'}</summary>
         <div class="site-menu__panel" lang="en">
           <button type="button" class="site-menu__close" data-menu-close>{es ? 'Cerrar menú' : 'Close menu'}</button>
+          {es && <p class="muted" lang="es">Menú en inglés</p>}
           <a class="site-menu__call" href="tel:+13033189989">{es ? 'Línea de crisis 24 horas' : '24-Hour Crisis Line'} <strong class="tnum">(303) 318-9989</strong></a>
           {
             nav.map((item) => (
               <>
-                <h2>{item.label}</h2>
+                <p class="site-menu__label">{item.label}</p>
                 <ul>
                   {item.children.map((c) => (
                     <li>
@@ -68,8 +69,6 @@ const esHref = es ? path : (altHref ?? '/es/');
               </>
             ))
           }
-          <h2>Donate</h2>
-          <ul><li><a href="/donate/">Ways to Give</a></li></ul>
         </div>
       </details>
     </nav>

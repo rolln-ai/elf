@@ -1,0 +1,41 @@
+---
+// One compact line at the top of every page, in the page flow (never sticky,
+// so it can't cover Quick exit): the safety alert, and on the demo the preview
+// note. The line is a disclosure; opening it shows the National Domestic
+// Violence Hotline's full sentence (credited), the link to Browse more safely,
+// 911, and the preview note. The link to Browse more safely is also outside
+// the disclosure wherever there is room, and always inside it.
+import { safety } from '../lib/data';
+import note from '../lib/demo-note.json';
+interface Props {
+  lang?: 'en' | 'es';
+  demo?: boolean;
+}
+const { lang = 'en', demo = false } = Astro.props;
+const es = lang === 'es';
+const safeHref = es ? '/es/#navegar' : '/browse-safely/';
+---
+
+<aside class="notice night" aria-label={es ? 'Alerta de seguridad' : demo ? 'Safety alert and preview notice' : 'Safety alert'}>
+  <div class="notice__inner wrap">
+    <details class="notice__details">
+      <summary>
+        <strong>{es ? 'Alerta de seguridad' : 'Safety alert'}</strong><span class="notice__long">: {es ? safety.esAlert.replace(/^¡Alerta de seguridad! /, '') : safety.alert}</span>{demo && <span class="notice__tag" lang="en">{' · Preview'}</span>}
+      </summary>
+      <div class="notice__panel">
+        <p>
+          {es ? safety.esAlert : safety.alert} <span class="muted">({es ? safety.esAlertSource : safety.alertSource})</span>
+          <a href={safeHref}>{es ? safety.esAlertLink : safety.alertLink}</a>. {es ? <>Si está en peligro inmediato, llame al <a href="tel:911">911</a>.</> : <>In danger now? Call <a href="tel:911">911</a>.</>}
+        </p>
+        {
+          demo && (
+            <p lang="en">
+              Volunteer-built preview. Official site: <a href={note.officialUrl}>{note.officialLabel}</a>. <a href="#about-preview">About this preview</a>
+            </p>
+          )
+        }
+      </div>
+    </details>
+    <a class="notice__link" href={safeHref}>{es ? safety.esAlertLink : safety.alertLink}</a>
+  </div>
+</aside>

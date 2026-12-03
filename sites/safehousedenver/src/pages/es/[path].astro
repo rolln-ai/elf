@@ -28,8 +28,8 @@ const { p } = Astro.props as { p: EsPath };
 const hotline = 'https://espanol.thehotline.org/';
 ---
 
-<Base title={p.label} description={page('es-paths').description} lang="es" altHref={p.en} ground="night" quietCallbar={p.call === '911'}>
-  <HelpPath lang="es" draft kicker={p.kicker} title={p.label} lead={telify(p.lead)} call={p.call} small={p.small || undefined}>
+<Base title={p.label} description={page('es-paths').description} lang="es" altHref={p.en} ground="night" quietCallbar>
+  <HelpPath lang="es" kicker={p.kicker} title={p.label} lead={telify(p.lead)} call={p.call} small={p.small || undefined}>
     <section class="path__block" aria-labelledby="bloque-h">
       <h2 id="bloque-h">{p.blockHeading}</h2>
       {p.blockText && <p set:html={telify(p.blockText)} />}
@@ -57,6 +57,6 @@ const hotline = 'https://espanol.thehotline.org/';
       <p style="margin-top:var(--space-3)"><a class="link-action tnum" href="tel:+18007997233">1.800.799.SAFE (7233)</a></p>
       <p class="muted" style="margin-top:var(--space-4)"><span class="draft-flag">Borrador</span> Esta página es una traducción preliminar para que SafeHouse Denver la revise. <a href={p.en} lang="en" hreflang="en">This page in English</a></p>
     </section>
-    <CrisisSide slot="side" lang="es" show={p.call === '911' ? 'crisis' : '911'} />
+    <CrisisSide slot="side" lang="es" show={p.call === '911' ? 'voice' : '911'} number={p.call === '911'} />
   </HelpPath>
 </Base>

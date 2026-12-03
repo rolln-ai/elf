@@ -2,9 +2,8 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import DemoNote from '../components/DemoNote.astro';
+import Notice from '../components/Notice.astro';
 import FixedTools from '../components/FixedTools.astro';
-import SafetyStrip from '../components/SafetyStrip.astro';
 import CallBar from '../components/CallBar.astro';
 import { site, safety } from '../lib/data';
 import { indexable } from '../lib/indexing';
@@ -88,17 +87,19 @@ const ld = [org, ...breadcrumbs, ...jsonLd];
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogUrl} />
     <script is:inline set:html={exitScript} />
+    {/* The one moving thing: a short cross-fade between help pages (choice to path and back). Both pages must opt in, so it never runs into or out of the community side. Off with reduced motion. */}
+    {ground === 'night' && <style is:inline>{`@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}`}</style>}
     {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
   </head>
   <body class={`has-callbar ${ground}`}>
     <nav class="skip-links" aria-label={es ? 'Atajos' : 'Skip links'}>
-    <a class="skip-exit" href={safety.exitUrl} rel="nofollow noreferrer" data-quick-exit>{es ? 'Salir del sitio ahora (Escape dos veces)' : 'Quick exit: leave this site now (press Escape twice)'}</a>
-    <a class="skip" href="#main">{es ? 'Ir al contenido' : 'Skip to content'}</a>
+      <a class="skip-exit" href={safety.exitUrl} rel="nofollow noreferrer" data-quick-exit>{es ? 'Salir del sitio ahora (Escape dos veces)' : 'Quick exit: leave this site now (press Escape twice)'}</a>
+      <a class="skip" href={`tel:${site.crisisLine.tel}`}>{es ? 'Llamar a la línea de crisis' : 'Call the crisis line'} <span class="tnum">{site.crisisLine.display}</span></a>
+      <a class="skip" href="#main">{es ? 'Ir al contenido' : 'Skip to content'}</a>
     </nav>
     <div class="exit-overlay" aria-hidden="true"></div>
     <FixedTools lang={lang} />
-    {demo && <DemoNote variant="banner" />}
-    <SafetyStrip lang={lang} />
+    <Notice lang={lang} demo={demo} />
     <Header lang={lang} altHref={altHref} />
     <main id="main">
       <slot />

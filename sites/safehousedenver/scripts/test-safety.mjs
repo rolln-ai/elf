@@ -6,7 +6,7 @@
 //   node scripts/test-safety.mjs https://safehousedenver.elf.rolln.ai
 import { chromium } from 'playwright';
 const base = (process.argv[2] || 'https://safehousedenver.elf.rolln.ai').replace(/\/$/, '');
-const pages = ['/', '/help/in-danger/', '/help/safe-place/', '/help/talk/', '/es/peligro/', '/es/lugar-seguro/', '/es/hablar/', '/es/ayudar/', '/im-experiencing-abuse/', '/someone-i-know-is-experiencing-abuse/', '/services/', '/what-is-dv/', '/resources/', '/browse-safely/', '/es/', '/donate/', '/in-kind-donations/', '/community-events-and-initiatives/', '/eoy-appeal/', '/about/', '/careers/', '/contact-us/', '/news/', '/news/word-of-thanks/', '/search/'];
+const pages = ['/', '/help/in-danger/', '/help/safe-place/', '/es/peligro/', '/es/lugar-seguro/', '/es/hablar/', '/es/ayudar/', '/im-experiencing-abuse/', '/someone-i-know-is-experiencing-abuse/', '/services/', '/what-is-dv/', '/resources/', '/browse-safely/', '/es/', '/donate/', '/in-kind-donations/', '/community-events-and-initiatives/', '/eoy-appeal/', '/about/', '/careers/', '/contact-us/', '/news/', '/news/word-of-thanks/', '/search/'];
 const results = [];
 const fail = (m) => { results.push('FAIL ' + m); };
 const ok = (m) => results.push('ok   ' + m);
@@ -15,7 +15,7 @@ const ok = (m) => results.push('ok   ' + m);
 const browser = await chromium.launch({ args: process.env.RESOLVE ? [`--host-resolver-rules=MAP ${process.env.RESOLVE}`] : [] });
 const host = new URL(base).host;
 
-for (const [w, h] of [[320, 640], [390, 844], [1440, 900]]) {
+for (const [w, h] of [[195, 422], [320, 640], [390, 844], [844, 390], [1440, 900]]) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h } });
   const page = await ctx.newPage();
   const third = new Set();
@@ -45,25 +45,43 @@ for (const [w, h] of [[320, 640], [390, 844], [1440, 900]]) {
   await ctx.close();
 }
 
-async function exitTest(name, act) {
+// Back after Quick exit. location.replace() swaps only the page that was
+// exited, so what Back shows depends on how the reader got there:
+//  - via a home choice (the usual way in): choices replace the history entry,
+//    so the tab holds one entry for the site and Back must leave the site;
+//  - via ordinary links between pages (menu, footer, community pages): an
+//    earlier page of this site is still in history. That is a known limit of
+//    any exit button; /browse-safely/ tells the reader. Reported as "limit".
+const note = (m) => results.push('limit ' + m);
+const onSite = (u) => { try { return new URL(u).host === host; } catch { return false; } };
+async function exitTest(name, act, how = 'choice') {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await ctx.newPage();
   await page.route(/weather\.gov/, (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<title>weather</title>' }));
   await page.goto(base + '/', { waitUntil: 'load' });
-  await page.goto(base + '/im-experiencing-abuse/', { waitUntil: 'load' });
+  if (how === 'choice') {
+    await Promise.all([page.waitForURL(/im-experiencing-abuse/), page.click('.choices a[href="/im-experiencing-abuse/"]')]);
+  } else {
+    await page.goto(base + '/services/', { waitUntil: 'load' });
+    await page.goto(base + '/im-experiencing-abuse/', { waitUntil: 'load' });
+  }
+  await page.waitForLoadState('load');
   await act(page);
   await page.waitForURL(/weather\.gov/, { timeout: 4000 }).catch(() => {});
   const at = page.url();
   if (!/weather\.gov\/bou\//.test(at)) { fail(`${name}: did not leave (at ${at})`); await ctx.close(); return; }
-  await page.goBack().catch(() => {});
+  await page.goBack({ timeout: 3000 }).catch(() => {});
   const back = page.url();
-  /im-experiencing-abuse/.test(back) ? fail(`${name}: Back returned to the help page`) : ok(`${name}: left for weather.gov/bou/; Back goes to ${new URL(back).pathname} (not the page that was exited)`);
+  if (/im-experiencing-abuse/.test(back)) fail(`${name}: Back returned to the help page that was exited`);
+  else if (how === 'choice') onSite(back) ? fail(`${name}: left for weather.gov/bou/, but Back returned to this site (${new URL(back).pathname})`) : ok(`${name}: left for weather.gov/bou/; Back does not return to this site (now at ${back.slice(0, 40)})`);
+  else onSite(back) ? note(`${name}: left for weather.gov/bou/; Back shows an earlier page of this site (${new URL(back).pathname}), not the page that was exited. Known limit, disclosed on /browse-safely/`) : ok(`${name}: left; Back does not return to this site`);
   await ctx.close();
 }
 await exitTest('click', (p) => p.click('.quick-exit'));
 await exitTest('Esc×2', async (p) => { await p.keyboard.press('Escape'); await p.keyboard.press('Escape'); });
 await exitTest('Shift×3', async (p) => { for (let i = 0; i < 3; i++) await p.keyboard.press('Shift'); });
 await exitTest('Esc×2 with menu open', async (p) => { await p.click('.site-menu summary'); await p.keyboard.press('Escape'); await p.keyboard.press('Escape'); });
+await exitTest('click after browsing by ordinary links', (p) => p.click('.quick-exit'), 'links');
 
 {
   const ctx = await browser.newContext();

@@ -14,22 +14,24 @@ const ep = page('es-paths');
 const hotline = 'https://espanol.thehotline.org/';
 ---
 
-<Base title="Ayuda en español" description={ep.description} lang="es" altHref="/" ground="night">
+<Base title="Ayuda en español" description={ep.description} lang="es" altHref="/" ground="night" quietCallbar>
   <div class="wrap triage">
-    <div>
-      <p><span class="draft-flag">Borrador</span></p>
-      <h1 class="t-display" id="pregunta" style="margin-top:var(--space-2)">{ep.question}</h1>
+    <div class="triage__main">
+      <h1 class="t-display" id="pregunta">{ep.question}</h1>
       <nav aria-labelledby="pregunta">
-        <House>
+        <House lang="es">
           <ul class="choices">
-            {ep.paths.map((x: { slug: string; label: string }) => <li><a href={`/es/${x.slug}/`}>{x.label}</a></li>)}
+            {ep.paths.map((x: { slug: string; label: string }) => <li><a href={`/es/${x.slug}/`} data-replace>{x.label}</a></li>)}
             <li class="choice--quiet"><a href="/donate/" hreflang="en"><span>{ep.giveLabel}<small>{ep.giveSmall}</small></span></a></li>
           </ul>
         </House>
       </nav>
-      <p class="triage__note">{ep.note} Línea de información: <a class="tnum" href={`tel:${site.infoLine.tel}`}>{site.infoLine.display}</a></p>
     </div>
-    <CrisisSide lang="es" button />
+    <div class="triage__side">
+      <CrisisSide lang="es" />
+      <p class="triage__note">{ep.note} Línea de información: <a class="tnum" href={`tel:${site.infoLine.tel}`}>{site.infoLine.display}</a></p>
+      <p class="triage__note"><span class="draft-flag">Borrador</span> Esta página es una traducción preliminar para que SafeHouse Denver la revise.</p>
+    </div>
   </div>
 
   <div class="wrap">
@@ -39,7 +41,7 @@ const hotline = 'https://espanol.thehotline.org/';
     </aside>
     <div class="reading section">
       <section class="rule-top" aria-labelledby="llamar-h">
-        <h2 id="llamar-h" class="t-heading"><span class="draft-flag">Borrador</span> Hablar con una Defensora</h2>
+        <h2 id="llamar-h" class="t-heading">Hablar con una Defensora</h2>
         <dl class="def-list" style="margin-top:var(--space-4)">
           <dt>¿Con quién voy a hablar?</dt>
           <dd>Cuando alguien llama a nuestra Línea de Crisis, habla con una Defensora de Violencia Doméstica de SafeHouse.</dd>
@@ -49,7 +51,7 @@ const hotline = 'https://espanol.thehotline.org/';
       </section>
 
       <section class="section rule-top" aria-labelledby="servicios-h">
-        <h2 id="servicios-h" class="t-heading"><span class="draft-flag">Borrador</span> Nuestros servicios</h2>
+        <h2 id="servicios-h" class="t-heading">Nuestros servicios</h2>
         <p class="muted" style="margin-top:var(--space-1)">Borrador: lista y párrafo.</p>
         <ul style="margin-top:var(--space-3)">
           <li>Línea de Crisis e Información las 24 horas</li>

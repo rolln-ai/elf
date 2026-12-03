@@ -1,36 +1,42 @@
 ---
-// The crisis card beside reading pages: a small house with the crisis number,
-// a Call button (desktop; phones have the amber bar), their promise, and an
-// "On this page" list. Sticky from 860px.
-import { site } from '../lib/data';
+// The house beside every reading page. Its rows are the rooms the reader can
+// go to from here: the sections of this page (toc), or the other pages of this
+// part of the site (found from the navigation in src/lib/data.ts). Its last
+// row is the amber call. On wide screens it stands across the edge between the
+// plum page head and the page; `first` puts it straight under the page head on
+// phones (Services), otherwise it comes after the content.
+import House from './House.astro';
+import { nav } from '../lib/data';
 interface Props {
   toc?: [string, string][];
   lang?: 'en' | 'es';
+  first?: boolean;
+  label?: string;
 }
-const { toc = [], lang = 'en' } = Astro.props;
+const { toc = [], lang = 'en', first = false, label } = Astro.props;
 const es = lang === 'es';
+const path = Astro.url.pathname;
+const group = nav.find((g) => g.children.some((c) => c.href === path || (c.href === '/news/' && path.startsWith('/news/')))) ?? nav[0];
+const rows: [string, string][] = toc.length ? toc : group.children.map((c) => [c.label, c.href]);
+const heading = label ?? (toc.length ? (es ? 'En esta página' : 'On this page') : group.label);
+const current = (h: string) => (!toc.length && (h === path || (h === '/news/' && path.startsWith('/news/'))) ? 'page' : undefined);
 ---
 
-<aside class="help-aside house" aria-label={es ? 'Línea de crisis' : 'Crisis line'}>
-  <div class="house__roof" aria-hidden="true"></div>
-  <div class="house__body house__body--pad">
-    <p class="t-kicker">{es ? 'Línea de crisis 24 horas' : site.crisisLine.label}</p>
-    <a class="t-phone" href={`tel:${site.crisisLine.tel}`}>{site.crisisLine.display}</a>
-    <p><a class="btn btn--call-outline" data-desktop href={`tel:${site.crisisLine.tel}`}>{es ? 'Llamar 24/7' : 'Call 24/7'}</a></p>
-    {!es && <p class="help-aside__voice">You will be heard, believed and supported.</p>}
-    {
-      toc.length > 0 && (
-        <nav class="help-aside__toc" aria-label={es ? 'En esta página' : 'On this page'}>
-          <p class="t-kicker">{es ? 'En esta página' : 'On this page'}</p>
-          <ul>
-            {toc.map(([l, h]) => (
-              <li>
-                <a href={h}>{l}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )
-    }
-  </div>
+<aside class:list={['help-aside', { 'help-aside--first': first }]}>
+  <nav aria-label={heading}>
+    <House lang={lang}>
+      <p class="house__label">{heading}</p>
+      <ul class="choices choices--small">
+        {
+          rows.map(([l, h]) => (
+            <li>
+              <a href={h} aria-current={current(h)}>
+                {l}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </House>
+  </nav>
 </aside>

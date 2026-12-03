@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import HelpAside from '../../components/HelpAside.astro';
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import { allNews, fmtDate, isoDate } from '../../lib/news';
@@ -19,7 +20,7 @@ const giving = /donat|gift|give|fundrais|gala|tax credit/i.test(d.title + ' ' + 
   crumbs={[['News', '/news/'], [d.title, `/news/${post.id}/`]]}
   jsonLd={[{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, datePublished: isoDate(d.date), author: { '@type': 'Organization', name: 'SafeHouse Denver' }, publisher: { '@id': 'https://www.safehouse-denver.org/#org' } }]}
 >
-  <article class="wrap page-top post">
+  <article class="wrap page-top post reading">
     <header class="page-head page-head--post">
       <p class="crumb"><a href="/news/">News</a></p>
       <h1 class="t-title">{d.title}</h1>
@@ -31,5 +32,6 @@ const giving = /donat|gift|give|fundrais|gala|tax credit/i.test(d.title + ' ' + 
     </div>
     {giving && <p style="margin-top:var(--space-10)"><a class="btn btn--primary" href="/donate/">Donate</a></p>}
     <p style="margin-top:var(--space-8)"><a href="/news/">All news</a></p>
+    <HelpAside />
   </article>
 </Base>

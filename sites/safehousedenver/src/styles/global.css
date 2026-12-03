@@ -324,27 +324,34 @@ p.t-heading {
 .skip {
   position: absolute;
   left: var(--space-2);
-  top: var(--space-2);
+  top: 3.5rem;
+  max-width: calc(100% - 2 * var(--space-2));
   z-index: var(--z-exit);
   padding: var(--space-3) var(--space-4);
   background: var(--exit-bg);
   color: var(--exit-fg);
   border-radius: var(--radius-small);
   font-weight: 600;
-  transform: translateY(-200%);
+  text-decoration: none;
+  clip-path: inset(50%);
+  pointer-events: none;
 }
 .skip-exit:focus,
 .skip:focus {
-  transform: none;
+  clip-path: none;
+  pointer-events: auto;
 }
+/* The bar spans the page so a focused link keeps its words on one or two
+ * lines, under Quick exit and never beside it. */
 .skip-links {
   position: absolute;
   top: 0;
   left: 0;
+  width: 100%;
 }
 .fixed-tools {
   position: fixed;
-  top: var(--space-2);
+  top: var(--space-1);
   right: var(--gutter);
   z-index: var(--z-exit);
   display: flex;
@@ -424,62 +431,100 @@ html.exiting .exit-overlay {
   display: block;
 }
 
-/* ---------- Preview note and safety line ----------
- * The first strip reserves the fixed tools' width in px (not rem, so text zoom
- * doesn't eat the line). On phones they show short versions; below 300px the
- * reserve goes and the text runs full width under the button. */
-.demo-note {
+/* ---------- The notice line: safety alert and preview note in one row ----------
+ * In the page flow. It reserves the fixed tools' width in px (not rem, so text
+ * zoom doesn't eat the line); below 300px the reserve goes and the line sits
+ * under Quick exit. Opening it shows the full alert, its source and the
+ * preview note across the whole width. */
+.notice {
+  --reserve: 170px;
   background: var(--night-deep);
   color: var(--ink-2);
   font-size: var(--text-small);
   line-height: var(--lh-small);
 }
-.demo-note a {
-  color: var(--ink);
-}
-.demo-note__inner {
-  min-height: 3.75rem;
+.notice__inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  padding-right: calc(var(--gutter) + 164px);
+  gap: 0 var(--space-5);
+  min-height: 3.25rem;
+  padding-right: calc(var(--gutter) + var(--reserve));
 }
-.demo-note__short {
+.notice__details[open] {
+  flex-basis: 100%;
+}
+.notice summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  cursor: pointer;
+  list-style: none;
+  line-height: 1.25;
+}
+.notice summary::-webkit-details-marker {
   display: none;
 }
-.safety-strip {
-  font-size: var(--text-small);
-  line-height: var(--lh-small);
-  color: var(--ink-2);
-  border-bottom: var(--border) solid var(--line);
+.notice summary::after {
+  content: '+';
+  flex: none;
+  margin-left: var(--space-2);
+  color: var(--link);
+  font-weight: 600;
 }
-.safety-strip strong {
+.notice__details[open] summary::after {
+  content: '−';
+}
+.notice summary strong {
   color: var(--ink);
+  white-space: nowrap;
 }
-.safety-strip__inner {
-  min-height: 3rem;
-  display: flex;
-  align-items: center;
-  padding-right: calc(var(--gutter) + 164px);
-  padding-block: var(--space-2);
+.notice__tag {
+  white-space: pre;
 }
-.safety-strip p {
-  margin: 0;
+.notice__long,
+.notice__link {
+  display: none;
 }
-.safety-strip a {
+.notice__link {
+  white-space: nowrap;
   padding-block: 0.7em;
 }
-.safety-strip__911 {
+.notice__details[open] + .notice__link {
   display: none;
 }
-@media (min-width: 1600px) {
-  .safety-strip__911 {
+.notice__panel {
+  max-width: 46rem;
+  margin-right: calc(-1 * var(--reserve));
+  padding-bottom: var(--space-4);
+}
+.notice__panel p + p {
+  margin-top: var(--space-2);
+}
+.notice__panel a {
+  padding-block: 0.7em;
+}
+@media (min-width: 700px) {
+  .notice__link {
     display: inline;
   }
 }
 @media (min-width: 860px) {
-  .demo-note__inner,
-  .safety-strip__inner {
-    padding-right: calc(var(--gutter) + 482px);
+  .notice {
+    --reserve: 482px;
+  }
+  .notice__link {
+    display: none;
+  }
+}
+@media (min-width: 1040px) {
+  .notice__link {
+    display: inline;
+  }
+}
+@media (min-width: 1600px) {
+  .notice__long {
+    display: inline;
   }
 }
 @media (max-width: 859px) and (min-width: 560px) and (max-height: 480px) {
@@ -493,34 +538,27 @@ html.exiting .exit-overlay {
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
   }
-  .demo-note__inner,
-  .safety-strip__inner {
-    padding-right: calc(var(--gutter) + 340px);
+  .notice {
+    --reserve: 340px;
   }
-}
-.demo-note + .safety-strip .safety-strip__inner {
-  padding-right: var(--gutter);
-}
-@media (max-width: 599px) {
-  .demo-note__long,
-  .demo-note__more,
-  .safety-strip__src {
+  .notice__link {
     display: none;
   }
-  .demo-note__short {
-    display: inline;
+  /* The chip beside Quick exit is the call button here, so the bar steps aside. */
+  .callbar {
+    display: none;
   }
-  .safety-strip__inner {
-    min-height: 0;
+  body.has-callbar {
+    padding-bottom: 0;
   }
 }
 @media (max-width: 299px) {
-  .demo-note__inner {
-    padding-top: 60px;
-    padding-right: var(--gutter);
+  .notice {
+    --reserve: 0px;
   }
-  .safety-strip__inner {
-    padding-right: var(--gutter);
+  .notice__inner {
+    padding-top: 3rem;
+    min-height: 0;
   }
 }
 
@@ -538,7 +576,7 @@ html.exiting .exit-overlay {
   padding-block: var(--space-2);
 }
 .site-header__logo img {
-  height: 38px;
+  height: 34px;
   width: auto;
   filter: brightness(0) invert(1); /* their logo drawn in white on the plum header */
 }
@@ -611,12 +649,17 @@ html.exiting .exit-overlay {
   color: var(--ink-2);
   text-decoration: none;
 }
+.lang-short {
+  display: none;
+  text-decoration: none;
+}
 .lang-switch a[aria-current] {
   background: var(--tint-strong);
   color: var(--ink);
   font-weight: 600;
 }
 .site-menu summary {
+  white-space: nowrap;
   list-style: none;
   cursor: pointer;
   display: inline-flex;
@@ -673,7 +716,7 @@ html.exiting .exit-overlay {
   font-size: 1.375rem;
   font-weight: 700;
 }
-.site-menu__panel h2 {
+.site-menu__label {
   font-size: var(--text-small);
   font-weight: 600;
   color: var(--link);
@@ -701,23 +744,19 @@ html.exiting .exit-overlay {
   .site-header__logo img {
     height: 26px;
   }
+  .lang-full {
+    display: none;
+  }
+  .lang-short {
+    display: inline;
+  }
   .lang-switch a {
-    padding: 0 5px;
+    padding: 0 8px;
   }
   .site-menu summary {
-    padding: 0 6px;
+    padding: 0 8px;
   }
 }
-@media (max-width: 299px) {
-  .site-header__inner,
-  .site-nav {
-    flex-wrap: wrap;
-  }
-  .site-nav {
-    margin-left: 0;
-  }
-}
-
 /* ---------- Page frame ---------- */
 main {
   display: block;
@@ -742,28 +781,29 @@ main {
   gap: var(--space-2) var(--space-6);
 }
 
-/* Page title: a small roof, the title, one lead. No band. */
+/* Page head: the plum of the header runs on behind the title, to both screen
+ * edges (a flat fill painted through border-image, so it adds no layout). On
+ * community pages the page turns pale below it, and the house beside the text
+ * stands across that edge. */
 .page-head {
-  position: relative;
-  padding-block: calc(var(--space-10) + 1.25rem) var(--space-8);
-  margin-bottom: var(--space-8);
-  border-bottom: var(--border) solid var(--line);
-}
-.page-head::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: var(--space-10);
-  width: 3.5rem;
-  height: 1rem;
-  background: var(--purple);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  --ink: #f7f0f9;
+  --ink-2: #cdb9d4;
+  --link: #ddbfe4;
+  --line: #54375f;
+  --focus: #f7f0f9;
+  --focus-gap: #1b0f21;
+  background: var(--night);
+  border-image: linear-gradient(var(--night), var(--night)) fill 0 / 0 / 0 100vmax;
+  color: var(--ink);
+  padding-block: var(--space-8) var(--space-10);
+  margin-bottom: var(--space-10);
+  max-width: none;
 }
 .page-head .t-voice,
 .page-head .t-lead,
 .page-head > p {
   margin-top: var(--space-4);
-  max-width: 44rem;
+  max-width: 40rem;
   color: var(--ink-2);
 }
 .page-head .muted,
@@ -793,33 +833,80 @@ main {
   max-width: var(--measure);
 }
 
-/* ---------- The house: their logo's mark as the container ---------- */
+/* ---------- The house: their logo's mark as the container ----------
+ * A roof at the logo's pitch (a quarter as tall as it is wide), a gap, a body
+ * inset from the eaves. Never wider than 30rem, so it stays a house on a wide
+ * screen and at zoom. Its last row is the amber call: the lit window. */
+.house {
+  width: 100%;
+  max-width: 30rem;
+}
 .house__roof {
-  height: var(--roof-height);
+  aspect-ratio: 4 / 1;
   background: var(--purple);
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 .house__body {
   margin: var(--roof-gap) var(--eave) 0;
   background: var(--raised);
+  border: var(--border) solid var(--line);
   border-radius: 0 0 var(--radius-panel) var(--radius-panel);
   overflow: hidden;
 }
 .house__body--pad {
   padding: var(--space-5) var(--space-5) var(--space-6);
 }
-@media (min-width: 860px) {
-  .house__body--pad {
-    padding: var(--space-6) var(--space-8) var(--space-8);
-  }
+.house__label {
+  padding: var(--space-4) var(--space-5) var(--space-2);
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--link);
 }
-/* The choices: rows in one house, divided by hairlines. */
+.house__head {
+  padding-bottom: var(--space-4);
+}
+.house__small {
+  padding-inline: var(--space-5);
+  color: var(--ink-2);
+}
+.house__call {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+  min-height: 4rem;
+  padding: var(--space-2) var(--space-5);
+  background: var(--amber);
+  color: var(--on-amber);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--dur-state) var(--ease);
+}
+.house__call strong {
+  font-size: clamp(1.375rem, 1.3rem + 0.4vw, 1.625rem);
+  font-weight: 700;
+  letter-spacing: var(--track-heading);
+  white-space: nowrap;
+}
+.house__call:hover {
+  background: var(--amber-deep);
+  color: var(--on-amber);
+}
+.house__call:focus-visible {
+  outline-offset: -5px;
+  outline-color: var(--on-amber);
+  box-shadow: none;
+}
+/* Rows in the house, divided by hairlines. */
 .choices {
   list-style: none;
   padding: 0;
   margin: 0;
 }
-.choices li + li {
+.choices li + li,
+.house__label + .choices,
+.choices + .house__call {
   border-top: var(--border) solid var(--line);
 }
 .choices a {
@@ -827,7 +914,7 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  min-height: 3.875rem;
+  min-height: 3.5rem;
   padding: var(--space-3) var(--space-5);
   font-size: var(--text-choice);
   font-weight: 500;
@@ -857,14 +944,29 @@ main {
   display: block;
   font-size: var(--text-small);
   font-weight: 400;
+  line-height: 1.45;
   letter-spacing: 0;
   color: var(--ink-2);
   margin-top: 2px;
 }
+.choices--small a {
+  min-height: 3rem;
+  padding-block: var(--space-2);
+  font-size: var(--text-label);
+}
+.choices a[aria-current] {
+  background: var(--tint);
+  box-shadow: inset 4px 0 0 var(--purple);
+  font-weight: 600;
+}
+.choices--text a {
+  padding-block: var(--space-4);
+  font-size: var(--text-heading);
+  font-weight: 600;
+}
 @media (min-width: 860px) {
-  .choices a {
-    min-height: 4.375rem;
-    padding-inline: var(--space-6);
+  .triage .choices a {
+    min-height: 3.75rem;
   }
 }
 
@@ -872,14 +974,19 @@ main {
 .triage {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-10);
+  gap: var(--space-8);
   padding-top: var(--space-4);
 }
 .triage .house {
-  margin-top: var(--space-5);
+  margin-top: var(--space-4);
+}
+.triage__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 34rem;
 }
 .triage__note {
-  margin: var(--space-4) var(--eave) 0;
   font-size: var(--text-small);
   line-height: var(--lh-small);
   color: var(--ink-2);
@@ -889,42 +996,48 @@ main {
   padding-block: 0.7em;
   margin-block: -0.7em;
 }
-.crisis {
-  max-width: 30rem;
-}
 .crisis .t-phone {
-  margin-block: var(--space-1) var(--space-2);
-}
-.crisis__btn {
-  display: none;
-  margin-bottom: var(--space-6);
+  margin-block: 0 var(--space-1);
 }
 .crisis__voice {
-  font-size: clamp(1.25rem, 1.16rem + 0.38vw, 1.5rem);
-  line-height: 1.3;
-  font-weight: 500;
-  letter-spacing: -0.015em;
+  margin-top: var(--space-1);
+  font-size: clamp(1.375rem, 0.86rem + 2.1vw, 2.75rem);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: var(--track-heading);
+  text-wrap: balance;
 }
 .crisis__text {
   margin-top: var(--space-3);
   color: var(--ink-2);
 }
-@media (min-width: 860px) {
-  .crisis__btn {
-    display: inline-flex;
-  }
-}
 @media (min-width: 1000px) {
   .triage {
-    grid-template-columns: minmax(0, 38.75rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
     gap: var(--space-24);
-    padding-top: var(--space-8);
+    padding-top: var(--space-6);
   }
-  .triage .crisis {
-    padding-top: calc(var(--text-display) * 2.16 + var(--space-5) + var(--roof-height));
+  /* The promise sits beside the question; the note lines up with the lit row. */
+  .triage__side {
+    justify-content: space-between;
+    padding-block: var(--space-2) var(--space-3);
   }
 }
-/* Below the first screen: the community's own list, and the figures. */
+/* Short, wide screens (a phone on its side): a smaller house, so a choice shows. */
+@media (max-height: 480px) {
+  .triage .house {
+    max-width: 18rem;
+  }
+  .triage .choices a {
+    min-height: 3rem;
+    padding-block: var(--space-2);
+  }
+  .triage .t-display {
+    max-width: none;
+    font-size: 1.75rem;
+  }
+}
+/* Below the first screen: the community's own house, and the figures. */
 .plain-rows {
   list-style: none;
   padding: 0;
@@ -935,28 +1048,29 @@ main {
   padding: var(--space-4) var(--space-10) var(--space-4) 0;
   border-bottom: var(--border) solid var(--line);
 }
+.plain-rows h2,
 .plain-rows h3 {
   font-size: var(--text-heading);
   font-weight: 600;
 }
-.plain-rows h3 a {
+.plain-rows :is(h2, h3) a {
   color: var(--ink);
   text-decoration: none;
   font-weight: inherit;
 }
-.plain-rows h3 a::before {
+.plain-rows :is(h2, h3) a::before {
   content: '';
   position: absolute;
   inset: 0;
 }
-.plain-rows h3 a::after {
+.plain-rows :is(h2, h3) a::after {
   content: '→';
   position: absolute;
   right: var(--space-2);
   top: var(--space-4);
   color: var(--link);
 }
-.plain-rows li:hover h3 a {
+.plain-rows li:hover :is(h2, h3) a {
   text-decoration: underline;
 }
 .plain-rows p {
@@ -976,15 +1090,19 @@ main {
   gap: var(--space-12);
   align-items: start;
 }
+.split .house {
+  margin-top: var(--space-5);
+}
 @media (min-width: 1000px) {
   .split {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
     gap: var(--space-24);
   }
 }
 .figures-col {
   display: grid;
   gap: var(--space-6);
+  margin-top: var(--space-5);
 }
 .figure {
   display: block;
@@ -1001,7 +1119,6 @@ main {
   color: var(--ink-2);
 }
 .figures-source {
-  margin-top: var(--space-2);
   font-size: var(--text-small);
   color: var(--ink-2);
 }
@@ -1022,12 +1139,12 @@ main {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-12);
-  padding-top: var(--space-2);
+  padding-top: var(--space-1);
 }
 .path__back {
   display: inline-flex;
   align-items: center;
-  min-height: var(--tap);
+  min-height: 2.75rem;
   font-size: var(--text-label);
   text-decoration: none;
 }
@@ -1038,53 +1155,23 @@ main {
 .path__back:hover {
   text-decoration: underline;
 }
-.path__kicker {
-  margin-top: var(--space-2);
-}
 .path h1 {
   margin-top: var(--space-1);
+  max-width: 16ch;
 }
 .path__lead {
-  margin-top: var(--space-4);
+  margin-top: var(--space-3);
   font-size: var(--text-lead);
   line-height: var(--lh-lead);
   color: var(--ink-2);
   max-width: 34em;
 }
 .path .house {
-  margin-top: var(--space-8);
-  max-width: 38.75rem;
-}
-.house__num {
-  display: flex;
-}
-.house__small {
-  font-size: var(--text-small);
-  line-height: var(--lh-small);
-  color: var(--ink-2);
-  margin-top: var(--space-1);
-}
-.house .btn--call {
-  margin-top: var(--space-4);
-}
-/* On phones the amber bar at the bottom is the call button, so the one in the
- * house shows from 860px (unless this house calls a different number). */
-.house [data-desktop] {
-  display: none;
-}
-@media (min-width: 860px) {
-  .house [data-desktop] {
-    display: inline-flex;
-  }
-}
-@media (max-width: 859px) {
-  .house .btn--call:not([data-desktop]) {
-    width: 100%;
-  }
+  margin-top: var(--space-5);
 }
 .path__block {
   margin-top: var(--space-12);
-  max-width: 38.75rem;
+  max-width: 36rem;
 }
 .path__block > h2 {
   font-size: var(--text-section);
@@ -1132,25 +1219,21 @@ main {
 .path__side {
   max-width: 30rem;
 }
-.path__more {
-  margin-top: var(--space-12);
-  max-width: 38.75rem;
-}
 @media (min-width: 1000px) {
   .path {
-    grid-template-columns: minmax(0, 38.75rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 36rem) minmax(0, 1fr);
     gap: var(--space-24);
-    padding-top: var(--space-4);
+    padding-top: var(--space-6);
   }
   .path__side {
     position: sticky;
-    top: var(--space-20);
+    top: var(--space-16);
     align-self: start;
-    padding-top: var(--space-24);
+    padding-top: calc(2.75rem + var(--space-2));
   }
 }
 
-/* ---------- Page layouts ---------- */
+/* ---------- Page layouts: the reading column and the house beside it ---------- */
 .page-top {
   padding-top: 0;
 }
@@ -1158,86 +1241,41 @@ main {
 .post > * {
   max-width: var(--text-col);
 }
-.reading > .page-head,
-.post > .page-head {
-  max-width: none;
-}
-.help-layout {
+.help-layout,
+.reading:has(> .help-aside) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-12);
+  align-content: start;
 }
-@media (min-width: 860px) {
-  .help-layout {
-    grid-template-columns: minmax(0, var(--text-col)) 20rem;
-    justify-content: space-between;
-    gap: var(--space-12);
-  }
+.help-aside {
+  margin-top: var(--space-16);
+  max-width: 30rem;
+}
+/* Services: the rooms come straight after the page head on phones. */
+.help-aside--first {
+  margin-top: 0;
+  margin-bottom: var(--space-10);
+}
+@media (min-width: 1000px) {
+  .help-layout,
   .reading:has(> .help-aside) {
-    display: grid;
-    grid-template-columns: minmax(0, var(--text-col)) 20rem;
+    grid-template-columns: minmax(0, var(--text-col)) 22rem;
     justify-content: space-between;
     column-gap: var(--space-12);
-    align-content: start;
   }
   .reading:has(> .help-aside) > * {
     grid-column: 1;
   }
-  .reading:has(> .help-aside) > .page-head {
-    grid-column: 1 / -1;
-  }
+  /* The house stands across the edge of the plum page head. */
+  .help-aside,
   .reading:has(> .help-aside) > .help-aside {
     grid-column: 2;
-    grid-row: 2 / span 40;
-  }
-}
-/* The crisis card beside reading pages: a small house. */
-.help-aside {
-  align-self: start;
-}
-.help-aside .house__body {
-  margin-inline: var(--space-3);
-}
-.help-aside .house__roof {
-  height: 2.5rem;
-}
-.reading > .help-aside {
-  margin-top: var(--space-12);
-}
-@media (min-width: 860px) {
-  .help-aside,
-  .reading > .help-aside {
+    grid-row: 1 / span 60;
+    align-self: start;
     position: sticky;
-    top: var(--space-20);
-    margin-top: var(--space-10);
+    top: var(--space-4);
+    margin-block: var(--space-8) 0;
   }
-  .reading > .help-aside {
-    margin-top: 0;
-  }
-}
-.help-aside .t-phone {
-  font-size: 1.625rem;
-  margin-block: 0 var(--space-2);
-}
-.help-aside__voice {
-  font-weight: 500;
-  margin-top: var(--space-4);
-}
-.help-aside__toc {
-  margin-top: var(--space-5);
-  padding-top: var(--space-3);
-  border-top: var(--border) solid var(--line);
-  font-size: var(--text-small);
-}
-.help-aside__toc ul {
-  list-style: none;
-  padding: 0;
-  margin-top: var(--space-1);
-}
-.help-aside__toc a {
-  display: flex;
-  align-items: center;
-  min-height: 2.75rem;
 }
 .help-block + .help-block {
   margin-top: var(--space-16);
@@ -1250,7 +1288,8 @@ main {
 }
 div.t-voice,
 .reading > section .t-voice,
-.help-block .t-voice {
+.help-block .t-voice,
+.path__block .t-voice {
   font-weight: 400;
 }
 
@@ -1470,10 +1509,11 @@ th:first-child {
 }
 .donate-head {
   grid-area: head;
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-5);
 }
-.donate-layout .panel {
+.donate-layout .house--panel {
   grid-area: panel;
+  max-width: 30rem;
 }
 .donate-body {
   grid-area: body;
@@ -1494,20 +1534,18 @@ th:first-child {
     margin-bottom: var(--space-10);
     align-self: start;
   }
-  .donate-layout .panel {
+  .donate-layout .house--panel {
     position: sticky;
-    top: var(--space-20);
+    top: var(--space-4);
     align-self: start;
-    margin-top: var(--space-8);
+    justify-self: end;
+    margin-top: var(--space-6);
   }
   .donate-body {
     margin-top: 0;
   }
 }
 .panel {
-  background: var(--raised);
-  border: var(--border) solid var(--line);
-  border-radius: var(--radius-panel);
   padding: var(--space-5);
 }
 .panel fieldset {
@@ -1680,11 +1718,15 @@ th:first-child {
   margin-top: var(--space-16);
 }
 
-/* Contact and the year-end appeal: two columns from 1000px. */
+/* Contact and the year-end appeal: the form or the gift box is a house, in the
+ * second column from 1000px, standing across the edge of the page head. */
+.two-col__side {
+  margin-top: var(--space-12);
+}
 @media (min-width: 1000px) {
   .two-col {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 30rem);
     column-gap: var(--space-16);
     align-content: start;
   }
@@ -1692,20 +1734,11 @@ th:first-child {
     grid-column: 1;
     max-width: none;
   }
-  .two-col > .page-head {
-    grid-column: 1 / -1;
-  }
   .two-col > .two-col__side {
     grid-column: 2;
-    grid-row: 2 / span 12;
-    margin-top: 0;
-    background: var(--tint);
-    border-radius: var(--radius-panel);
-    padding: var(--space-8);
+    grid-row: 1 / span 12;
+    margin-top: var(--space-6);
     align-self: start;
-  }
-  .two-col > .page-head + * {
-    margin-top: 0 !important;
   }
 }
 
@@ -1789,7 +1822,11 @@ th:first-child {
   margin-top: var(--space-2);
 }
 
-/* ---------- Phone call bar: the lit window ---------- */
+/* ---------- Phone call bar ----------
+ * Fixed at every size, so the crisis line is always one tap away. It is amber
+ * on pages with no lit house in the first screen, and an amber outline where
+ * the house already holds the amber call. At short heights (a phone at 200%
+ * zoom, or on its side) it is one 44px line with the number only. */
 .callbar {
   position: fixed;
   left: 0;
@@ -1797,7 +1834,7 @@ th:first-child {
   bottom: 0;
   z-index: var(--z-callbar);
   border-top: var(--border) solid var(--line);
-  padding: var(--space-3) var(--gutter) calc(var(--space-3) + env(safe-area-inset-bottom));
+  padding: var(--space-2) var(--gutter) calc(var(--space-2) + env(safe-area-inset-bottom));
 }
 .callbar .btn {
   width: 100%;
@@ -1806,10 +1843,23 @@ th:first-child {
   white-space: nowrap;
 }
 @media (max-width: 359px) {
+  .callbar__label {
+    display: none;
+  }
+}
+@media (max-height: 480px) {
+  :root {
+    --callbar-height: 3.5rem;
+  }
+  .callbar {
+    padding-block: 5px;
+  }
   .callbar .btn {
-    flex-direction: column;
-    gap: 0;
-    padding-block: var(--space-1);
+    min-height: 2.75rem;
+    padding-block: 0;
+  }
+  .callbar__label {
+    display: none;
   }
 }
 @media (min-width: 860px) {
@@ -1817,25 +1867,9 @@ th:first-child {
     display: none;
   }
 }
-
-/* ---------- Focus never hides under the call bar; at short (zoomed) heights the bar scrolls ---------- */
 @media (max-width: 859px) {
   html {
     scroll-padding-bottom: calc(var(--callbar-height) + 16px);
-  }
-}
-@media (max-height: 480px) {
-  .callbar {
-    position: static;
-  }
-  body.has-callbar {
-    padding-bottom: 0;
-  }
-  html {
-    scroll-padding-bottom: 0;
-  }
-  main {
-    padding-bottom: var(--space-12);
   }
 }
 
@@ -1849,27 +1883,23 @@ th:first-child {
     clip: rect(0, 0, 0, 0);
   }
   .page-head {
-    padding-block: calc(var(--space-6) + 1.25rem) var(--space-6);
-    margin-bottom: var(--space-6);
-  }
-  .page-head::before {
-    top: var(--space-6);
-  }
-  .donate-head {
-    padding-bottom: var(--space-4);
-    margin-bottom: var(--space-4);
-  }
-  .donate-head .t-title {
-    font-size: 1.625rem;
+    padding-block: var(--space-6);
   }
   .donate-head .donate-head__lead {
-    font-size: var(--text-body);
+    display: none;
   }
   .donate-layout .panel {
     padding: var(--space-4);
   }
+  .amount__line {
+    line-height: 1.25;
+  }
 }
 @media (max-width: 299px) {
+  :root {
+    --gutter: 0.625rem;
+    --eave: 0.375rem;
+  }
   body {
     overflow-wrap: anywhere;
   }
@@ -1885,43 +1915,24 @@ th:first-child {
   .freq {
     grid-template-columns: 1fr;
   }
-  .house__body {
-    margin-inline: 0;
-  }
-  .choices a {
+  .choices a,
+  .house__call,
+  .house__label,
+  .house__small {
     padding-inline: var(--space-3);
   }
-}
-
-/* ---------- First-screen fit on phones ---------- */
-@media (max-width: 599px) {
-  /* Donate: the amounts and "Continue to give" sit inside the first screen. */
-  .donate-head {
-    padding-top: calc(var(--space-4) + 1.25rem);
-    border-bottom: 0;
-    padding-bottom: 0;
+  .site-header__inner {
+    min-height: 3rem;
   }
-  .donate-head::before {
-    top: var(--space-4);
+  .site-header__inner,
+  .site-nav {
+    gap: 4px;
   }
-  .donate-head .donate-head__lead {
-    display: none;
+  .site-header__logo img {
+    height: 22px;
   }
-  .amount__line {
-    font-size: 0.9375rem;
-    line-height: 1.25;
-  }
-  /* Home: all five choices and the note above the call bar. */
-  .triage {
-    padding-top: var(--space-2);
-  }
-  .triage .house {
-    margin-top: var(--space-4);
-  }
-  .triage .choices a {
-    min-height: 3.5rem;
-  }
-  .triage .house__roof {
-    height: 2.25rem;
+  .lang-switch a,
+  .site-menu summary {
+    padding: 0 6px;
   }
 }

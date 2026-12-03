@@ -11,6 +11,7 @@ import { md, mdInline } from '../lib/md';
 const open = d.ladder.filter((l) => l.amount <= 500);
 const more = d.ladder.filter((l) => l.amount > 500);
 const o = d.other;
+// The panel is the house (roof above it); "Continue to give" is its door.
 // The panel comes after the page head in the DOM (heading order); CSS puts it
 // in the right-hand column at desktop width.
 ---
@@ -22,7 +23,9 @@ const o = d.other;
       <p class="donate-head__lead">Gifts of any amount are appreciated and impactful.</p>
     </header>
 
-    <section class="panel" data-donate data-default={d.defaultAmount} data-pct={d.hctc.percent} data-min={d.hctc.minimum} data-once={site.links.donate} data-monthly={site.links.monthly} aria-label="Make a gift">
+    <div class="house house--panel">
+    <div class="house__roof" aria-hidden="true"></div>
+    <section class="panel house__body" data-donate data-default={d.defaultAmount} data-pct={d.hctc.percent} data-min={d.hctc.minimum} data-once={site.links.donate} data-monthly={site.links.monthly} aria-label="Make a gift">
       <fieldset>
         <legend class="sr-only">How often</legend>
         <div class="freq">
@@ -69,6 +72,7 @@ const o = d.other;
       <p class="tax-note"><strong>{d.hctc.lead}.</strong> <span data-tax class="tnum">{money(d.hctc.minimum * d.hctc.percent / 100)} back on {money(d.hctc.minimum)}, if your gift qualifies.</span> <a href="#hctc">How it works</a></p>
       <p class="panel__fine">Next: SafeHouse Denver’s secure DonorPerfect form, where you confirm the amount and pay by card (Apple Pay and Google Pay aren’t available on it yet). No account needed. Services are 100% free of charge to survivors.</p>
     </section>
+    </div>
 
     <div class="donate-body">
       <p style="margin-bottom:var(--space-4)"><a href={site.links.donate} rel="noopener noreferrer">Go straight to the donation form</a> · <a href={site.links.monthly} rel="noopener noreferrer">Monthly giving form</a></p>

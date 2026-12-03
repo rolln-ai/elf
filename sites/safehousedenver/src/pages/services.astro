@@ -10,12 +10,13 @@ type Sec = { id: string; eyebrow?: string; heading: string; lead: string; body: 
 ---
 
 <Base title={p.title} description={p.description} crumbs={[['Services', '/services/']]} altHref="/es/">
-  <div class="wrap page-top help-layout">
+  <div class="wrap page-top reading">
+    <header class="page-head">
+      <h1 class="t-title">{p.headline}</h1>
+      <p class="t-voice">{p.lead}</p>
+    </header>
+    <HelpAside first label="Our services" toc={[['24-Hour Crisis & Information Line', '#crisis-line'], ['Non-Residential Counseling & Advocacy', '#counseling'], ['Emergency Shelter', '#shelter'], ['Extended Stay Program', '#stay'], ['Safety Planning', '#safety']]} />
     <div>
-      <header class="page-head">
-        <h1 class="t-title">{p.headline}</h1>
-        <p class="t-voice">{p.lead}</p>
-      </header>
       <div class="prose" style="margin-top:var(--space-6)" set:html={md(p.body)} />
       <p class="note" style="margin-top:var(--space-6)">{p.callHeading} <a class="tnum" href="tel:+13033189989"><strong>303-318-9989</strong></a>. {p.callText}</p>
       {
@@ -52,6 +53,5 @@ type Sec = { id: string; eyebrow?: string; heading: string; lead: string; body: 
         </blockquote>
       </section>
     </div>
-    <HelpAside toc={[['Crisis Line', '#crisis-line'], ['Counseling & Advocacy', '#counseling'], ['Emergency Shelter', '#shelter'], ['Extended Stay Program', '#stay'], ['Safety Planning', '#safety']]} />
   </div>
 </Base>

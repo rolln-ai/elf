@@ -38,7 +38,7 @@ The help pages are short and set large, so light text on plum is comfortable. Th
 | Amber | `#FFC759` | Calling the crisis line. Plum text on it: 11.6:1 |
 | Day | `#FAF6FB` | Community ground |
 
-No gradients, shadows, blur or glow. One filled button per view: amber Call on help pages; purple "Continue to give" on Donate (where the call bar becomes an outline).
+No gradients, shadows, blur or glow. One filled button per view: the amber call in the house; purple "Continue to give" on Donate (where the call bar is an outline).
 
 ### Type
 
@@ -48,28 +48,31 @@ Open Sans (v2) is removed.
 
 ### Shape
 
-- **The house.** A triangle roof in their purple, a 5–6px gap, then a body with square top corners and 18px bottom corners, inset from the roof's eaves as in the logo. It appears once per help screen: around the choices on the home page, around the crisis line on a path.
-- **Rows, not cards.** Choices are rows divided by hairlines inside the one house, like a list in a well-made app. No grid of matching rounded cards.
-- **Corners.** 14px on buttons, 18px on the house body and panels, 10px on small controls. Quick exit is a 10px rounded block.
+- **The house.** A triangle roof in their purple at the logo's pitch (a quarter as tall as it is wide), a 5px gap, then a body with square top corners and 18px bottom corners, inset from the eaves as in the logo. It is never wider than 480px, so it is still a house at 1440 and at zoom.
+- **The lit window.** The last row of the house is the amber call ("Call 24/7 (303) 318-9989"), at every width. The light is inside the house, on the first screen.
+- **Rows, not cards.** What the house holds is rows divided by hairlines: the five choices on the home page, the name of the line and one sentence on a help path, the rooms of a section on community pages.
+- **Corners.** 14px on buttons, 18px on the house body, 10px on small controls. Quick exit is a 10px rounded block.
 - **Numbered steps** use a small outlined circle with the number; headings are the organisation's own.
 
 ### Layout
 
-- **Home, phone.** Preview note, safety line, header, the question, the house with five rows, one line about cost and language. The amber call bar is fixed to the bottom. Everything fits in 844px.
-- **Home, desktop.** Two columns: the question and house at left (620px), the crisis line with its amber Call at right.
-- **Below the first screen on home:** a short "For donors and the community" list (Donate, In-kind donations, Events, About, News) and the three 2023 figures. It never appears above the choices.
-- **A help path.** Back to all options, a label naming the service, the choice as the heading, one sentence, the house with the number and Call, "What happens next" as numbered steps in their words, then other ways to reach help. One next step per page.
-- **Community pages.** A plum header, then the day ground. The donate one-pager keeps its panel (impact ladder, monthly toggle, tax-credit note, "Continue to give $X").
+- **Top of every page.** One 52px line (the safety alert, and "Preview" on the demo, opening to the Hotline's full sentence, its source, Browse more safely, 911 and the preview note), then a 56px header. On a phone the page's heading starts in the top quarter.
+- **Home, phone.** The question, then the house: five rows and the amber call. Everything fits in 844px, and at 200% zoom the question and a fixed call bar are still on the first screen.
+- **Home, desktop.** Two columns: the question and house at left; at right, beside the question, SafeHouse Denver's promise ("You will be heard, believed and supported."), and at the foot, level with the lit row, the line about cost and language.
+- **Below the first screen on home:** a second house holding the community's pages (I want to give, In-Kind Donations, Community Events and Initiatives, Services, About Us), with the three 2023 figures beside it. It never appears above the choices.
+- **A help path.** Back to all options, a label naming the service, the choice as the heading, one sentence, the house (the line's name, one sentence, the amber call), "What happens next" as numbered steps in their words, then other ways to reach help. 911 and their emergency sentence sit in the second column; their promise is never placed under 911.
+- **Community pages: the same house, in daylight.** The plum of the header runs on behind the page title. Below it the page turns pale. A house stands across that edge at the right: its rows are the rooms the reader can go to (the four services on Services; the other pages of the section on About, News, Contact, In-kind, Events, Careers, Resources, What is DV?), with the current page marked, and its last row is the amber call. On Donate the house is the giving panel and "Continue to give" is its door. On Contact the house holds the form; on the appeal it holds the gift links.
 
 ### Motion
 
-One thing moves: going from the list of choices to a path, and back, cross-fades over 160ms (the browser's cross-document view transition). It tells the reader the screen changed in response to their tap. It is off with `prefers-reduced-motion`. Nothing animates on scroll and nothing loops.
+One thing moves: going from the list of choices to a help path, and back, cross-fades over 160ms (the browser's cross-document view transition). Only help pages opt in, so it never runs into or out of the community side. It tells the reader the screen changed in response to their tap. It is off with `prefers-reduced-motion`. Nothing animates on scroll and nothing loops.
 
 ### Safety pieces (unchanged in behaviour)
 
-- **Quick exit:** fixed top right on every page, above everything; a light block on the plum header, so it is the one light object at the top. The preview note and safety line keep clear of it.
-- **Crisis line:** amber bar fixed to the bottom below 860px; a fixed chip beside Quick exit from 860px; first in the menu.
-- **Safety line:** the Hotline's sentence with the link to Browse more safely, in the page flow.
+- **Quick exit:** fixed top right on every page, above everything; a light block on the plum header, so it is the one light object at the top. The notice line keeps clear of it.
+- **Crisis line:** a bar fixed to the bottom below 860px at every size, including 200% zoom (amber, or an amber outline where the house on the first screen already holds the amber call); a fixed chip beside Quick exit from 860px; first in the menu; a skip link.
+- **Safety line:** "Safety alert" opens the Hotline's sentence with the link to Browse more safely, in the page flow.
+- **History:** choices and "All options" replace the current history entry, so after Quick exit Back does not walk back into help pages.
 - **No photographs on help pages.** The v2 hero photograph is removed. Photos remain only on news posts and the appeal, as SafeHouse published them.
 
 ## Side by side: why it differs from all five
@@ -83,7 +86,7 @@ Captures: Day 1, Day 2, v1 and their live site in [../v2/compare/](../v2/compare
 | **Day 2, Westside CARES** ([shot](../v2/compare/day2-westsidecares-1440-first.png)) | Warm paper | Newsreader serif + Public Sans | Editorial headline with photo | Photos | Filled colour button |
 | **v1** ([shot](../v2/compare/v1-safehousedenver-1440-first.png)) | Warm paper | Literata serif + Hanken Grotesk | Serif statement, doors below | None | Purple button |
 | **v2** ([shot](compare/v2-safehousedenver-1440-first.png)) | White | Open Sans capitals | Their hero photograph, purple band, three doors | Their photo | White button on a purple band |
-| **v3** | Plum, always, on help pages | Lexend, sentence case | A question and five choices inside the house | The house from their logo, as geometry | Amber, used only for calling |
+| **v3** | Plum, always, on help pages | Lexend, sentence case | A question and five choices inside the house, lit by the amber call | The house from their logo, as geometry, on every page | Amber, used only for calling |
 
 Concretely:
 

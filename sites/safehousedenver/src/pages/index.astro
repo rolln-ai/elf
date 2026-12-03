@@ -13,49 +13,51 @@ const hp = page('help-paths');
 const news = (await allNews()).slice(0, 3);
 ---
 
-<Base title="SafeHouse Denver" description={hp.description} altHref="/es/" ground="night">
+<Base title="SafeHouse Denver" description={hp.description} altHref="/es/" ground="night" quietCallbar>
   <div class="wrap triage">
-    <div>
+    <div class="triage__main">
       <h1 class="t-display" id="question">{hp.question}</h1>
       <nav aria-labelledby="question">
         <House>
           <ul class="choices">
-            <li><a href="/help/in-danger/">{hp.danger.label}</a></li>
-            <li><a href="/help/safe-place/">{hp.safePlace.label}</a></li>
-            <li><a href="/help/talk/">{hp.talk.label}</a></li>
-            <li><a href="/someone-i-know-is-experiencing-abuse/">{hp.someone.label}</a></li>
+            <li><a href="/help/in-danger/" data-replace>{hp.danger.label}</a></li>
+            <li><a href="/help/safe-place/" data-replace>{hp.safePlace.label}</a></li>
+            <li><a href="/im-experiencing-abuse/" data-replace>{hp.talk.label}</a></li>
+            <li><a href="/someone-i-know-is-experiencing-abuse/" data-replace>{hp.someone.label}</a></li>
             <li class="choice--quiet"><a href="/donate/">{hp.give.label}</a></li>
           </ul>
         </House>
       </nav>
+    </div>
+    <div class="triage__side">
+      <CrisisSide />
       <p class="triage__note">{hp.note} <a href="/es/" lang="es" hreflang="es">Ayuda en español</a></p>
     </div>
-    <CrisisSide button />
   </div>
 
   <section class="wrap section" aria-labelledby="community">
     <div class="split">
       <div>
-        <div class="section-head">
-          <h2 id="community" class="t-section">{hp.community.heading}</h2>
-        </div>
-        <ul class="plain-rows">
-          {
-            hp.community.rows.map((r: { label: string; url: string; text: string }) => (
-              <li>
-                <h3>
-                  <a href={r.url}>{r.label}</a>
-                </h3>
-                {r.text && <p>{r.text}</p>}
-              </li>
-            ))
-          }
-        </ul>
+        <h2 id="community" class="t-section">{hp.community.heading}</h2>
+        <House call="none" class="house--list">
+          <ul class="choices choices--text">
+            {
+              hp.community.rows.map((r: { label: string; url: string; text: string }) => (
+                <li>
+                  <a href={r.url}>
+                    <span>
+                      {r.label}
+                      {r.text && <small>{r.text}</small>}
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </House>
       </div>
-      <div>
-        <div class="section-head">
-          <h2 class="t-section">In {figures.year}</h2>
-        </div>
+      <div class="split__side">
+        <h2 class="t-section">In {figures.year}</h2>
         <div class="figures-col">
           {
             figures.items.map((f) => (

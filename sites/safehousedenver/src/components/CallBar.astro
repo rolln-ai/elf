@@ -11,8 +11,8 @@ const { lang = 'en', quiet = false } = Astro.props;
 const es = lang === 'es';
 ---
 
-<div class="callbar night">
+<aside class="callbar night" aria-label={es ? 'Línea de crisis' : 'Crisis line'}>
   <a class={`btn ${quiet ? 'btn--call-outline' : 'btn--call'}`} href={`tel:${site.crisisLine.tel}`}>
-    <span>{es ? 'Llamar 24/7' : 'Call 24/7'}</span> <span class="tnum callbar__num">{site.crisisLine.display}</span>
+    <span class="callbar__label">{es ? 'Llamar 24/7' : 'Call 24/7'}</span> <span class="tnum callbar__num">{site.crisisLine.display}</span>
   </a>
-</div>
+</aside>

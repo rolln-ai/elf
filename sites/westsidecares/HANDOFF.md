@@ -4,10 +4,26 @@ A volunteer-built rebuild of https://www.westsidecares.org/ for Elf Day (day 2, 
 
 Status: preview on branch `t3/day-02-westsidecares` (draft PR, not merged), deployed to the Vercel project `elf-westsidecares` at https://westsidecares.elf.rolln.ai/.
 
-The current deployment is `dpl_AhQ4UPvU9ReF4eVwTMaaswRWaKmx` (`elf-westsidecares-ns8vjyzdv-rolln.vercel.app`), Dec 2, 2026, 6 PM. It is the static home page from commit `ac158fb`:
+The current deployment is `dpl_145FtX8kZonXQxoVXLhA1SK6rLiy` (`elf-westsidecares-6uhc2z6hf-rolln.vercel.app`), Dec 2, 2026, about 6:25 PM, from commit `08fc801`. It is the static home page:
 
 - the mountain band as before the climb, with no scroll animation;
-- the spacing and Neighbors work kept.
+- the spacing and Neighbors work kept;
+- Haydn's 6:15 PM edits:
+  - the hero headline "Providing Care and Compassion" and subheadline "To our neighbors in need";
+  - the footer history block;
+  - the Get Help title in green and the Give Help title in crimson;
+  - "Donate now" for every giving button;
+  - all hero portraits one height;
+  - the Get Help and Give Help cards (and their buttons) equal height at every width.
+
+Live checks after that deploy:
+- Redirects: 1,070 paths, 2,702 requests, 0 failed, 0 chains, 0 platform 308s; the 1,073 alias requests each answered one 301.
+- `X-Robots-Tag: noindex, nofollow` and the robots meta tag are both present.
+- Security headers are unchanged.
+- Lighthouse mobile 99, 100, 100; desktop 100 ×3.
+- axe: 0 violations at 1440, 1024, 390 and 320.
+
+The previous deployment was `dpl_AhQ4UPvU9ReF4eVwTMaaswRWaKmx` (commit `ac158fb`).
 
 Design, security and spacing reviews have passed.
 

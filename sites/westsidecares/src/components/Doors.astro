@@ -2,6 +2,8 @@
 // The two doors, from the logo: Get Help in the mountain's green, Give Help
 // in the heart's crimson. Side by side from 1100 px; below that they become
 // stacked rows (title, a short line, an arrow) with the whole row as the link.
+// The two are always the same height: equal rows when stacked, equal columns
+// side by side with the buttons on one line.
 import { home } from '../lib/data';
 ---
 
@@ -25,6 +27,7 @@ import { home } from '../lib/data';
 <style>
   .doors {
     display: grid;
+    grid-auto-rows: 1fr;
     gap: 12px;
   }
   .door {
@@ -85,9 +88,28 @@ import { home } from '../lib/data';
       grid-template-columns: 1fr 1fr;
       gap: 16px;
     }
+    /* Both cards share one set of rows (title, sentence, button), so the
+       buttons are the same height even when one label wraps. */
+    @supports (grid-template-rows: subgrid) {
+      .doors {
+        grid-template-rows: auto 1fr auto;
+        grid-auto-rows: auto;
+        row-gap: 0;
+      }
+      .door {
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+      }
+    }
+    /* Without subgrid: the sentence row takes any spare height, so both buttons still sit on the bottom edge. */
+    @supports not (grid-template-rows: subgrid) {
+      .door {
+        grid-template-rows: auto 1fr auto;
+      }
+    }
     .door {
       grid-template-columns: 1fr;
-      align-content: start;
+      align-content: stretch;
       gap: 0;
       padding: 22px 22px 22px;
     }
@@ -109,7 +131,7 @@ import { home } from '../lib/data';
       display: inline-flex;
       width: 100%;
       justify-content: flex-start;
-      align-self: end;
+      align-self: stretch;
     }
   }
 </style>

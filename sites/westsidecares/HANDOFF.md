@@ -86,7 +86,9 @@ Every donate, shop, wish-list, newsletter, ticket and social link listed in the 
 
 The rebuild reuses Westside CARES's own words. The only changes:
 
-- Buttons in sentence case ("Get Help", not "GET HELP"), and "Make a gift" for the giving button, from their heading "Make a One-time or Recurring Gift". Page titles and URLs keep "Donate".
+- Buttons in sentence case ("Get Help", not "GET HELP"). The giving button says "Donate now" everywhere (Haydn, Dec 2, 2026; it was "Make a gift" before). Page titles and URLs keep "Donate".
+- Home hero, at Haydn's request (Dec 2, 2026): headline "Providing Care and Compassion", subheadline "To our neighbors in need". That is their own phrase from the old lede, "Providing care and compassion to our neighbors in need.", split in two; "We are glad you’re here." is no longer the headline.
+- Footer history (Dec 2, 2026), on every page: "Serving the west side since 1984", then four sentences, every fact from their History page (`site.history` in `settings/site.json`, editable in the CMS). Their 2023 Annual Report is titled "40th Anniversary", which would put the founding in 1983; the History page says 1984. The footer follows the History page. Worth asking them which year is right.
 - "you may do so either through PayPal (the icon at the top), or through Colorado Gives (the icon at the bottom)" became "through PayPal or through Colorado Gives", because the icons moved.
 - The typo "local food panties" on Volunteer is fixed to "pantries", and "does NOT have immediate volunteer openings" is in lower case, with that sentence first under the title.
 - Email addresses written with spaces to dodge scrapers ("info @ westsidecares.org") are real links.
@@ -204,7 +206,7 @@ Every page carries a one-line "Volunteer-built preview" banner and an "About thi
 - **Photographer credit and the Photo Shoot Day caption** are unconfirmed, so the caption is "Our neighbors".
 - **A sharper street photo of the building.** Their March 2025 photo has the leaves in focus and the building soft, so the Visit page sets "2808 West Colorado Ave." beside the photo rather than straddling its base (design review R3; style board entry 02 describes the straddle). With a sharp daylight photo from across the street, the address can cross its lower edge as designed.
 - **Vivian's photo** (volunteer RN). The Health page shows her initial until they send one.
-- **Phone logo:** their "WSC" icon at 50 px tall from 375 px wide up; on the narrowest phones (under 375) it is 40 px so the chip, "Make a gift" and Menu stay on one row.
+- **Phone logo:** their "WSC" icon at 50 px tall from 375 px wide up; on the narrowest phones (under 375) it is 40 px so the chip, "Donate now" and Menu stay on one row.
 - **No vector logo** in their files; the site uses their 897 px PNG.
 - **Events:** both 2026 events (FOSA June 13, creek clean-up May 31) are past, so the Events page says nothing is upcoming. The old site still listed them as upcoming.
 - **Performance:** Lighthouse on the live host ([docs/lighthouse.md](docs/lighthouse.md)): mobile home 99 (LCP 2.0 s), Food and Financial 100, Service Area and Hours 99; desktop 100 on all four; accessibility and best practices 100.

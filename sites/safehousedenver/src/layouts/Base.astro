@@ -20,7 +20,7 @@ interface Props {
   crumbs?: [string, string][];
   noCanonical?: boolean;
   noindex?: boolean;
-  /** Pages whose own submit/donate button is the one filled action. */
+  /** Pages whose own submit/donate button leads: the call bar button is an outline there. */
   quietCallbar?: boolean;
 }
 
@@ -67,10 +67,10 @@ const ld = [org, ...breadcrumbs, ...jsonLd];
     {!noCanonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="preload" href="/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <meta name="theme-color" content="#FAF6F1" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1B141E" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href="/fonts/open-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+    <meta name="theme-color" content="#2C1432" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0F0A12" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
     <link rel="alternate" type="application/rss+xml" title="SafeHouse Denver News" href="/news/rss.xml" />
     {altHref && <link rel="alternate" hreflang={es ? 'en' : 'es'} href={new URL(altHref, Astro.site)} />}

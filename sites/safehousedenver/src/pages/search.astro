@@ -2,6 +2,7 @@
 // The old Squarespace /search page. A plain index of every page instead of a
 // search box: no search service, nothing sent anywhere.
 import Base from '../layouts/Base.astro';
+import HelpAside from '../components/HelpAside.astro';
 import { nav } from '../lib/data';
 import { allNews } from '../lib/news';
 const news = await allNews();
@@ -9,8 +10,10 @@ const news = await allNews();
 
 <Base title="Find a page" description="Every page on the SafeHouse Denver website." crumbs={[['Find a page', '/search/']]}>
   <div class="wrap page-top reading">
-    <h1 class="t-title">Find a page</h1>
-    <p class="t-voice">Every page on this site. For help now, call the 24-Hour Crisis Line at <a class="tnum" href="tel:+13033189989">(303) 318-9989</a>.</p>
+    <header class="page-head">
+      <h1 class="t-title">Find a page</h1>
+      <p class="t-voice">Every page on this site. For help now, call the 24-Hour Crisis Line at <a class="tnum" href="tel:+13033189989">(303) 318-9989</a>.</p>
+    </header>
     {
       nav.map((item) => (
         <section class="section rule-top">
@@ -38,5 +41,6 @@ const news = await allNews();
       <h2 class="t-heading">News</h2>
       <ul style="margin-top:var(--space-3)">{news.map((n) => <li><a href={`/news/${n.id}/`}>{n.data.title}</a></li>)}</ul>
     </section>
+    <HelpAside />
   </div>
 </Base>

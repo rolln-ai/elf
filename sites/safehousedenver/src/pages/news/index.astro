@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { Image } from 'astro:assets';
 import { page } from '../../lib/data';
 import { allNews, fmtDate, isoDate } from '../../lib/news';
 const p = page('news');
@@ -7,17 +8,20 @@ const posts = await allNews();
 ---
 
 <Base title={p.title} description={p.description} crumbs={[['News', '/news/']]}>
-  <div class="wrap page-top reading">
+  <div class="wrap page-top">
     <header class="page-head">
       <h1 class="t-title">{p.headline}</h1>
       <p class="t-voice" style="max-width:none">{p.lead}</p>
     </header>
-    <ul class="news-list section">
+    <ul class="news-cards news-cards--index">
       {
         posts.map((n) => (
-          <li>
-            <time class="tnum" datetime={isoDate(n.data.date)}>{fmtDate(n.data.date)}</time>
-            <a href={`/news/${n.id}/`}>{n.data.title}</a>
+          <li class="news-card">
+            {n.data.image && <Image class="news-card__img" src={n.data.image} widths={[400, 640, 800]} sizes="(min-width: 860px) 380px, 100vw" alt="" loading="lazy" />}
+            <div class="news-card__body">
+              <time class="tnum" datetime={isoDate(n.data.date)}>{fmtDate(n.data.date)}</time>
+              <a href={`/news/${n.id}/`}>{n.data.title}</a>
+            </div>
           </li>
         ))
       }

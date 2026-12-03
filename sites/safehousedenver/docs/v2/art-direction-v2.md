@@ -130,22 +130,22 @@ Nothing is smaller than 15px. Uppercase is for headings and buttons only; body c
 Their file, unaltered: `Screenshot 2026-03-29 at 10.04.53 PM.png`, 2500×1073, fetched at original resolution from their Squarespace CDN on Dec 3, 2026 and stored as `src/assets/hero/im-a-survivor.png`. The lettering and tick marks are part of the picture. The build writes AVIF and WebP at 960, 1280, 1600, 1920 and 2500px wide, plus a phone crop, and preloads the right one as the LCP image.
 
 - **The lettering box** inside the file runs from x 345 to 2105 and y 358 to 871 (13.8% to 84.2% across, 33% to 81% down).
-- **1440**: full width, 1440×460, `object-fit: cover`, `object-position: 50% 72%`. The picture scales to 1440×618 and loses 114px off the top and 44px off the bottom: wall and the bottom of the shirt. All the lettering, her face and the plant stay.
+- **1440**: full width, 1440×432 (30vw), `object-fit: cover`, `object-position: 50% 72%`. The picture scales to 1440×618 and loses 134px off the top and 52px off the bottom: wall and the bottom of the shirt. All the lettering, her face and the plant stay.
 - **390**: a separate crop, the centre 2000px of the width at full height (x 250 to 2250), drawn at 390×209. All of "I'M A SURVIVOR." fits with a 19px margin left and 28px right. The original site crops the word on a phone; this is the main fix to their hero.
-- From 1440 up the height grows with the width to a 560px cap.
+- From 1440 up the height grows with the width to a 540px cap.
 - **Legibility without a gradient**: none is needed. The lettering is already white on a mid-grey wall and a black shirt, as they designed it. No text of ours is set on the photograph. The real `<h1>` and the crisis line sit in the purple band directly under it, white on `#8A4A95` at 6.0:1.
 - Alt text: "I’m a survivor." with a short description of the photograph.
 - No motion, no parallax, no fade-in.
 
 ### First screen, home
 
-1440×900 from the top: preview note 44px, safety strip 48px, header 92px, hero 460px, then the purple band with "YOU WILL BE HEARD, BELIEVED AND SUPPORTED." on the left and the 24-Hour Crisis Line number with a white Call button on the right. At 390×844: note, strip, header 68px, hero 209px, the band with the statement, the number, and the fixed Call bar at the bottom.
+1440×900 from the top: preview note 60px, safety strip 60px, header 92px, hero 432px, then the purple band with "YOU WILL BE HEARD, BELIEVED AND SUPPORTED." on the left and the 24-Hour Crisis Line number with a white Call button on the right. At 390×844: note 60px, strip 38px, header 68px, hero 209px, the band with the statement, the number, and the fixed Call bar at the bottom.
 
 ### Safety furniture on a white and purple site
 
 - **Quick exit** ("Leave this site ×"): fixed top right at every width, above every layer, first tab stop. Fill `--purple-night` `#2C1432` with white bold text and a 2px white ring. It is the one near-black object on the page, so it does not blend into any purple band or the white ground, and it is never the same colour as a donate or call button. Behaviour is untouched from v1.
 - **Crisis line, desktop**: fixed beside the quick exit from 860px. White fill, 2px purple outline, the number in purple-deep.
-- **Sticky call bar, phones**: fixed to the bottom below 860px. A purple bar with one full-width white button, "CALL 24/7 (303) 318-9989". On the donate, contact and appeal pages the button is an outline so the page's own action leads. It unfixes at short heights (200% zoom) as in v1.
+- **Sticky call bar, phones**: fixed to the bottom below 860px. A dark `--purple-night` bar (so it separates from the purple bands) with one full-width white button, "CALL 24/7 (303) 318-9989". On the donate, contact and appeal pages the button is an outline so the page's own action leads. It unfixes at short heights (200% zoom) as in v1.
 - **Preview note (DemoNote)**: the top strip, `--purple-night` with white text. It is ours, not theirs, so it is the dark neutral, not brand purple.
 - **Safety alert strip**: directly under it, lilac with ink text and a bold "Safety alert:" in purple-deep. Both strips keep v1's reserved space on the right so the fixed tools never cover their text.
 - **Header**: white, their logo at 60px (40px in v1, where it was hard to recognise), nav in bold ink, Donate as their filled purple block.

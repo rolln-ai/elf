@@ -1,5 +1,5 @@
 ---
-// 60px header, not sticky (Quick exit and the call bar are the fixed things).
+// 68px header (92px from 1100px), not sticky (Quick exit and the call bar are the fixed things).
 // From 1100px: five text links and the language pill. Below: logo, language
 // pill and a Menu disclosure that opens a full-screen list (shown, not slid;
 // a <details>, so it works without JavaScript). Quick exit stays above it.
@@ -28,7 +28,7 @@ const esHref = es ? path : (altHref ?? '/es/');
 <header class="site-header">
   <div class="site-header__inner wrap">
     <a class="site-header__logo" href={es ? '/es/' : '/'}>
-      <Image src={logo} alt={es ? 'SafeHouse Denver, inicio' : 'SafeHouse Denver home'} height={40} densities={[1, 2]} loading="eager" />
+      <Image src={logo} alt={es ? 'SafeHouse Denver, inicio' : 'SafeHouse Denver home'} height={60} densities={[1, 2]} loading="eager" />
     </a>
     <nav class="site-nav" aria-label={es ? 'Principal' : 'Main'}>
       <ul class="site-nav__links" lang="en">
@@ -41,7 +41,7 @@ const esHref = es ? path : (altHref ?? '/es/');
             </li>
           ))
         }
-        <li><a class="site-nav__donate" href="/donate/" aria-current={path === '/donate/' ? 'page' : undefined}>Donate</a></li>
+        <li><a class="btn btn--primary site-nav__donate" href="/donate/" aria-current={path === '/donate/' ? 'page' : undefined}>Donate</a></li>
       </ul>
       <div class="lang-switch" role="group" aria-label={es ? 'Idioma' : 'Language'}>
         <a href={enHref} lang="en" hreflang="en" aria-current={es ? undefined : 'true'}>English</a>

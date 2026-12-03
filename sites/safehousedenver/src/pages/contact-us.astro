@@ -28,7 +28,7 @@ const f = FORMS.contact;
               {x.type === 'textarea' ? (
                 <textarea id={`f-${x.name}`} name={x.name} required={x.required} maxlength={x.maxLength} />
               ) : (
-                <input id={`f-${x.name}`} name={x.name} type={x.type} required={x.required} maxlength={x.maxLength} autocomplete={x.autocomplete} />
+                <input id={`f-${x.name}`} name={x.name} type={x.type as 'text' | 'email' | 'tel'} required={x.required} maxlength={x.maxLength} autocomplete={x.autocomplete} />
               )}
             </div>
           ))

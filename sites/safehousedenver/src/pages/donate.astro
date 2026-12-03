@@ -37,7 +37,7 @@ const o = d.other;
           {
             open.map((l) => (
               <li>
-                <button type="button" class="amount" data-amount={l.amount} aria-pressed={String(l.amount === d.defaultAmount)}>
+                <button type="button" class="amount" data-amount={l.amount} aria-pressed={l.amount === d.defaultAmount ? 'true' : 'false'}>
                   <span class="amount__value figures">{money(l.amount)}</span>
                   <span class="amount__line">{l.headline}</span>
                 </button>

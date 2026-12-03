@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import HelpAside from '../components/HelpAside.astro';
 import { getCollection } from 'astro:content';
 import { site, page } from '../lib/data';
 import { md, mdInline } from '../lib/md';
@@ -44,5 +45,6 @@ const events = (await getCollection('events'))
       <p style="margin-top:var(--space-2)" set:html={mdInline(p.kingSoopers.signup)} />
       <p><a class="link-action" href={site.links.kingSoopers} rel="noopener noreferrer">Sign up for King Soopers Community Rewards</a></p>
     </section>
+    <HelpAside />
   </div>
 </Base>

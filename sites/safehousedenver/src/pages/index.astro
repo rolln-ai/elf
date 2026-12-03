@@ -1,38 +1,56 @@
 ---
 import Base from '../layouts/Base.astro';
-import Roofline from '../components/Roofline.astro';
+import { Image } from 'astro:assets';
 import { site, figures, page, money } from '../lib/data';
 import { allNews, fmtDate, isoDate } from '../lib/news';
+import { heroSources, PHONE_MEDIA, WIDE_MEDIA } from '../lib/hero';
 
 const home = page('home');
 const services = page('services');
 const news = (await allNews()).slice(0, 3);
+const hero = await heroSources();
 ---
 
 <Base title="SafeHouse Denver" description={home.description} altHref="/es/">
-  <section class="wrap page-top home-hero" aria-labelledby="statement">
-    <div>
-      <Roofline />
-      <h1 id="statement" class="t-statement">You will be heard, believed and supported.</h1>
-      <p class="t-voice">When someone calls our Crisis Line, they speak to a SafeHouse Domestic Violence Advocate.</p>
-    </div>
-    <div class="call-panel">
-      <p class="t-kicker">{site.crisisLine.label}</p>
-      <a class="call-panel__num t-phone" href={`tel:${site.crisisLine.tel}`}>{site.crisisLine.display}</a>
-      <div class="call-panel__actions">
-        <a class="btn btn--primary call-panel__btn" href={`tel:${site.crisisLine.tel}`}>Call 24/7</a>
-        <a class="link-action" href="/im-experiencing-abuse/#advocate">What happens when you call</a>
+  <Fragment slot="head">
+    <link rel="preload" as="image" type="image/avif" media={PHONE_MEDIA} imagesrcset={hero.phoneAvif.srcset} imagesizes="100vw" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" media={WIDE_MEDIA} imagesrcset={hero.wideAvif.srcset} imagesizes="100vw" fetchpriority="high" />
+  </Fragment>
+
+  <div class="hero">
+    <picture>
+      <source media={PHONE_MEDIA} type="image/avif" srcset={hero.phoneAvif.srcset} sizes="100vw" />
+      <source media={PHONE_MEDIA} type="image/webp" srcset={hero.phoneWebp.srcset} sizes="100vw" />
+      <source type="image/avif" srcset={hero.wideAvif.srcset} sizes="100vw" />
+      <source type="image/webp" srcset={hero.wideWebp.srcset} sizes="100vw" />
+      <img src={hero.wideWebp.fallback} width="2500" height="1073" alt="“I’m a survivor.” in large white letters across a photograph of a woman in sunglasses standing in front of a wooden fence." fetchpriority="high" decoding="sync" />
+    </picture>
+  </div>
+
+  <section class="band home-band" aria-labelledby="statement">
+    <div class="wrap home-band__inner">
+      <div>
+        <h1 id="statement" class="t-display">You will be heard, believed and supported.</h1>
+        <p class="t-lead">When someone calls our Crisis Line, they speak to a SafeHouse Domestic Violence Advocate.</p>
       </div>
-      <div class="call-panel__notes muted">
-        <p>100% free of charge to survivors. Services are available in both English and Spanish.</p>
-        <p>If you are in immediate danger, call <a href="tel:911">911</a>.</p>
+      <div class="call-panel">
+        <p class="t-kicker">{site.crisisLine.label}</p>
+        <a class="call-panel__num t-phone" href={`tel:${site.crisisLine.tel}`}>{site.crisisLine.display}</a>
+        <div class="call-panel__actions">
+          <a class="btn btn--onband call-panel__btn" href={`tel:${site.crisisLine.tel}`}>Call 24/7</a>
+          <a class="link-action" href="/im-experiencing-abuse/#advocate">What happens when you call</a>
+        </div>
+        <div class="call-panel__notes">
+          <p>100% free of charge to survivors. Services are available in both English and Spanish.</p>
+          <p>If you are in immediate danger, call <a href="tel:911">911</a>.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="wrap section" aria-label="Where to start">
+  <section class="wrap doors-wrap" aria-label="Where to start">
     <ul class="doors">
-      <li class="door">
+      <li class="door door--primary">
         <h2>I’m experiencing abuse</h2>
         <p>You are not alone! We are here for you.</p>
         <a class="door__action" href="/im-experiencing-abuse/">Get help</a>
@@ -50,58 +68,68 @@ const news = (await allNews()).slice(0, 3);
     </ul>
   </section>
 
-  <section class="wrap section split" aria-labelledby="what-we-do">
-    <h2 id="what-we-do">What we do</h2>
-    <div>
-      <p class="prose">{site.summary}</p>
-      <ul class="rows" style="margin-top:var(--space-6)">
-        {
-          services.sections.map((s: { id: string; heading: string; summary: string }) => (
-            <li>
-              <h3>
-                <a href={`/services/#${s.id}`}>{s.heading}</a>
-              </h3>
-              <p>{s.summary}</p>
-            </li>
-          ))
-        }
-        <li>
-          <h3><a href="/services/#safety">Safety Planning</a></h3>
-          <p>A personalized, practical process that helps survivors prepare for and respond to danger.</p>
-        </li>
-      </ul>
+  <section class="wrap section" aria-labelledby="what-we-do">
+    <div class="section-head">
+      <h2 id="what-we-do" class="t-section"><span class="hl">What</span> we do</h2>
+      <p class="t-lead">{site.summary}</p>
     </div>
-  </section>
-
-  <section class="wrap section" aria-labelledby="figures">
-    <div class="figures-row">
-      <h2 id="figures" class="t-kicker" style="font-family:var(--font-ui)">In {figures.year}</h2>
+    <ul class="cards">
       {
-        figures.items.map((f) => (
-          <p class="figure">
-            <span class="figure__value figures">{f.value}</span>
-            <span class="figure__label">{f.label.toLowerCase()}</span>
-          </p>
+        services.sections.map((s: { id: string; heading: string; summary: string }) => (
+          <li class="card">
+            <h3>
+              <a href={`/services/#${s.id}`}>{s.heading}</a>
+            </h3>
+            <p>{s.summary}</p>
+          </li>
         ))
       }
-    </div>
-    <p class="figures-source muted">Source: SafeHouse Denver, {figures.year} figures, as published on safehouse-denver.org.</p>
+      <li class="card">
+        <h3><a href="/services/#safety">Safety Planning</a></h3>
+        <p>A personalized, practical process that helps survivors prepare for and respond to danger.</p>
+      </li>
+      <li class="card card--call">
+        <p>{services.callHeading}</p>
+        <a class="t-phone" href={`tel:${site.crisisLine.tel}`}>{site.crisisLine.display}</a>
+        <p>{services.callText}</p>
+      </li>
+    </ul>
   </section>
 
-  <section class="wrap section split" aria-labelledby="latest-news">
-    <h2 id="latest-news">From the News/Blog</h2>
-    <div>
-      <ul class="news-list">
+  <section class="band section figures-band" aria-labelledby="figures">
+    <div class="wrap">
+      <h2 id="figures" class="t-section">In {figures.year}</h2>
+      <div class="figures-row">
         {
-          news.map((n) => (
-            <li>
-              <time class="tnum" datetime={isoDate(n.data.date)}>{fmtDate(n.data.date)}</time>
-              <a href={`/news/${n.id}/`}>{n.data.title}</a>
-            </li>
+          figures.items.map((f) => (
+            <p class="figure">
+              <span class="figure__value figures">{f.value}</span>
+              <span class="figure__label">{f.label.toLowerCase()}</span>
+            </p>
           ))
         }
-      </ul>
-      <p style="margin-top:var(--space-4)"><a class="link-action" href="/news/">All news</a></p>
+      </div>
+      <p class="figures-source">Source: SafeHouse Denver, {figures.year} figures, as published on safehouse-denver.org.</p>
     </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="latest-news">
+    <div class="section-head section-head--row">
+      <h2 id="latest-news" class="t-section">From the <span class="hl">News/Blog</span></h2>
+      <a class="link-action" href="/news/">All news</a>
+    </div>
+    <ul class="news-cards">
+      {
+        news.map((n) => (
+          <li class="news-card">
+            {n.data.image && <Image class="news-card__img" src={n.data.image} widths={[400, 640, 800]} sizes="(min-width: 860px) 380px, 100vw" alt="" loading="lazy" />}
+            <div class="news-card__body">
+              <time class="tnum" datetime={isoDate(n.data.date)}>{fmtDate(n.data.date)}</time>
+              <a href={`/news/${n.id}/`}>{n.data.title}</a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 </Base>

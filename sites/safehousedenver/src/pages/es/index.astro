@@ -7,34 +7,34 @@
 //     Spanish web copy; a native speaker on their staff must review these
 //     before launch (HANDOFF.md, "Spanish").
 import Base from '../../layouts/Base.astro';
-import Roofline from '../../components/Roofline.astro';
+import HelpAside from "../../components/HelpAside.astro";
 import { site } from '../../lib/data';
 const hotline = 'https://espanol.thehotline.org/';
 ---
 
 <Base title="Ayuda en español" description="Línea de crisis las 24 horas de SafeHouse Denver: (303) 318-9989. Servicios en inglés y español." lang="es" altHref="/">
-  <div class="wrap page-top">
-
-    <section class="home-hero" aria-labelledby="es-h">
+  <section class="band home-band" aria-labelledby="es-h">
+    <div class="wrap home-band__inner">
       <div>
-        <Roofline />
         <p><span class="draft-flag">Borrador</span></p>
-        <h1 id="es-h" class="t-statement" style="max-width:20ch">Le escucharemos, le creeremos y le apoyaremos.</h1>
-        <p class="t-voice"><span class="draft-flag">Borrador</span> Cuando alguien llama a nuestra Línea de Crisis, habla con una Defensora de Violencia Doméstica de SafeHouse. Los servicios están disponibles en inglés y en español.</p>
+        <h1 id="es-h" class="t-display">Le escucharemos, le creeremos y le apoyaremos.</h1>
+        <p class="t-lead"><span class="draft-flag">Borrador</span> Cuando alguien llama a nuestra Línea de Crisis, habla con una Defensora de Violencia Doméstica de SafeHouse. Los servicios están disponibles en inglés y en español.</p>
       </div>
       <div class="call-panel">
         <p class="t-kicker">Línea de crisis las 24 horas</p>
         <a class="call-panel__num t-phone" href={`tel:${site.crisisLine.tel}`}>{site.crisisLine.display}</a>
         <div class="call-panel__actions">
-          <a class="btn btn--primary call-panel__btn" href={`tel:${site.crisisLine.tel}`}>Llamar 24/7</a>
+          <a class="btn btn--onband call-panel__btn" href={`tel:${site.crisisLine.tel}`}>Llamar 24/7</a>
         </div>
-        <div class="call-panel__notes muted">
+        <div class="call-panel__notes">
           <p>“Por favor, llama al 9-1-1 si se siente en peligro inmediato o en una situación que amenaza la vida.” <a href={hotline} rel="noopener noreferrer">Línea Nacional sobre la Violencia Doméstica</a></p>
           <p>Línea de información: <a class="tnum" href={`tel:${site.infoLine.tel}`}>{site.infoLine.display}</a></p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
+  <div class="wrap">
     <aside class="note section" aria-label="Borrador">
       <p><span class="draft-flag">Borrador</span> Los textos marcados «Borrador» son traducciones preliminares, hechas con ayuda de una máquina, de las páginas en inglés de SafeHouse Denver. SafeHouse Denver debe revisarlas. Las citas de la Línea Nacional sobre la Violencia Doméstica llevan su fuente.</p>
       <p lang="en" style="margin-top:var(--space-3)"><span class="draft-flag">Draft</span> Text marked <strong>Borrador</strong> is a machine-assisted draft of SafeHouse Denver’s English help pages, for SafeHouse Denver to review. It is not SafeHouse Denver’s own translation. Quoted text from the National Domestic Violence Hotline is marked with its source.</p>
@@ -83,6 +83,7 @@ const hotline = 'https://espanol.thehotline.org/';
         </blockquote>
         <p style="margin-top:var(--space-3)"><a class="link-action tnum" href="tel:+18007997233">1.800.799.SAFE (7233)</a></p>
       </section>
+      <HelpAside lang="es" />
     </div>
   </div>
 </Base>

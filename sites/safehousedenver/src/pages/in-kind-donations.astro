@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import HelpAside from '../components/HelpAside.astro';
 import { site, page } from '../lib/data';
 import { mdInline } from '../lib/md';
 const p = page('in-kind-donations');
@@ -44,5 +45,6 @@ const links = site.links as Record<string, string>;
       <p style="margin-top:var(--space-6)" set:html={mdInline(p.questions)} />
       <p class="muted" style="margin-top:var(--space-4)">{p.thanks}</p>
     </section>
+    <HelpAside />
   </div>
 </Base>

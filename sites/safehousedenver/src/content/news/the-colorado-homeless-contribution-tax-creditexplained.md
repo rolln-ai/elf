@@ -4,7 +4,7 @@ date: 2026-04-20
 author: "Basmala Ahmad"
 summary: "What if your donation to SafeHouse Denver could positively impact the community, and lower your Colorado tax bill? Thanks to the Colorado Homeless Contribution Tax Credit, or HCTC, it can. When you donate to approved nonprofits like SafeHouse Denver, you can receive 25% of your donation back as a Colorado state tax credit . Unlike a standard tax deduction, a tax credit reduces your taxes dollar-for-dollar. It directly lowers what you owe the State of Colorado."
 image: ../../assets/news/the-colorado-homeless-contribution-tax-creditexplained-cover.jpg
-imageAlt: ""
+imageAlt: "Graphic: a dollar sign surrounded by small house outlines on purple."
 legacyUrl: "https://www.safehouse-denver.org/news/the-colorado-homeless-contribution-tax-creditexplained"
 ---
 

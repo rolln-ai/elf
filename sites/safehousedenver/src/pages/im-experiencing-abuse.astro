@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import HelpAside from '../components/HelpAside.astro';
 import SafetyPlan from '../components/SafetyPlan.astro';
 import NationalLines from '../components/NationalLines.astro';
-import { site, page } from '../lib/data';
+import { site, page, telify } from '../lib/data';
 import { md } from '../lib/md';
 const p = page('im-experiencing-abuse');
 ---
@@ -16,7 +16,7 @@ const p = page('im-experiencing-abuse');
         <h1 class="t-title">I’m experiencing abuse</h1>
         <p class="t-voice">{p.lead}</p>
       </header>
-      <p class="note" style="margin-top:var(--space-6)">{site.emergency}</p>
+      <p class="note" style="margin-top:var(--space-6)" set:html={telify(site.emergency)} />
       <div class="prose" style="margin-top:var(--space-6)" set:html={md(p.body)} />
 
       <section class="help-block" id="advocate" aria-labelledby="advocate-h" style="margin-top:var(--space-12)">

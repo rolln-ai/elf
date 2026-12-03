@@ -18,6 +18,8 @@ if (menu) {
 }
 
 // Donate panel: amount ladder, monthly toggle, tax-credit line, button label.
+// The amount is not passed to DonorPerfect (no documented URL parameter), so
+// the button says "Continue to give $X" and the form there confirms it.
 const panel = document.querySelector<HTMLElement>('[data-donate]');
 if (panel) {
   const btns = [...panel.querySelectorAll<HTMLButtonElement>('[data-amount]')];
@@ -29,34 +31,42 @@ if (panel) {
   const pct = Number(panel.dataset.pct || 25);
   const min = Number(panel.dataset.min || 100);
   const urls = { once: panel.dataset.once!, monthly: panel.dataset.monthly! };
-  let amount = Number(panel.dataset.default || 100);
-  const fmt = (n: number) => '$' + n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  let ladderAmount = Number(panel.dataset.default || 100);
+  let otherAmount = 0;
+  const amount = () => (otherAmount > 0 ? otherAmount : ladderAmount);
+  const fmt = (n: number) => '$' + (Number.isInteger(n) ? n.toLocaleString('en-US') : n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
   const freq = () => (panel.querySelector<HTMLInputElement>('input[name="frequency"]:checked')?.value === 'monthly' ? 'monthly' : 'once');
 
   const render = () => {
-    btns.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.amount) === amount && !(other && other.value))));
+    const a = amount();
     const monthly = freq() === 'monthly';
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(otherAmount === 0 && Number(b.dataset.amount) === ladderAmount)));
     if (go && goLabel) {
-      goLabel.textContent = amount > 0 ? `Donate ${fmt(amount)}${monthly ? ' monthly' : ''}` : 'Donate';
+      goLabel.textContent = `Continue to give ${fmt(a)}${monthly ? ' a month' : ''}`;
       go.href = monthly ? urls.monthly : urls.once;
     }
     if (freqNote) freqNote.hidden = !monthly;
     const every = panel.querySelector<HTMLElement>('[data-every]');
-    if (every) every.textContent = amount > 0 ? `${fmt(amount)} every month until you cancel.` : 'Every month until you cancel.';
+    if (every) every.textContent = `${fmt(a)} every month until you cancel.`;
     if (tax) {
-      tax.textContent = amount >= min ? `${fmt(Math.round(amount * pct) / 100)} back on ${fmt(amount)}${monthly ? ' each month' : ''}, if your gift qualifies.` : `Gifts of ${fmt(min)} or more usually qualify.`;
+      // Only SafeHouse's own worked case: a one-time ladder gift of $100 or more.
+      tax.textContent =
+        !monthly && otherAmount === 0 && a >= min
+          ? `${fmt(Math.round(a * pct) / 100)} back on ${fmt(a)}, if your gift qualifies.`
+          : `Most monetary donations of ${fmt(min)} or more qualify.`;
     }
   };
   btns.forEach((b) =>
     b.addEventListener('click', () => {
-      amount = Number(b.dataset.amount);
+      ladderAmount = Number(b.dataset.amount);
+      otherAmount = 0;
       if (other) other.value = '';
       render();
     }),
   );
   other?.addEventListener('input', () => {
     const v = Number(other.value.replace(/[^0-9.]/g, ''));
-    amount = Number.isFinite(v) && v > 0 ? v : 0;
+    otherAmount = Number.isFinite(v) && v > 0 ? Math.round(v * 100) / 100 : 0;
     render();
   });
   panel.querySelectorAll('input[name="frequency"]').forEach((r) => r.addEventListener('change', render));

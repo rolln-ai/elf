@@ -4,7 +4,7 @@ date: 2026-03-25
 author: "Basmala Ahmad"
 summary: "March is Women's History Month, a time to publicly recognize the achievements and contributions women have made throughout history, and continue to make today. Begun at the grassroots level in Sonoma, California, in 1978, Women’s History Month was made into a month-long, nationwide celebration when Congress officially passed the designation in 1987."
 image: ../../assets/news/to-celebrate-women-is-to-serve-survivors-cover.jpg
-imageAlt: ""
+imageAlt: "Graphic: “Women’s History Month: Celebrating Strength, Courage & Change”, with a collage of photos of women and children."
 legacyUrl: "https://www.safehouse-denver.org/news/to-celebrate-women-is-to-serve-survivors"
 ---
 

@@ -1228,3 +1228,285 @@ th:first-child {
     color: var(--ink);
   }
 }
+
+/* ===== Design review fixes (docs/design-review.md, Dec 3, 2026) ===== */
+
+/* 1, 8, 15: the preview note and safety strip. Reserve the fixed tools' width in px
+   (not rem, so text zoom doesn't eat the line); on phones show short versions;
+   below 300px drop the reserve and run the text full width under the button. */
+.demo-note {
+  padding: 0;
+}
+.demo-note__inner {
+  min-height: 3.75rem;
+  display: flex;
+  align-items: center;
+  padding-right: calc(var(--gutter) + 152px);
+}
+.demo-note__short {
+  display: none;
+}
+.safety-strip__inner {
+  padding-right: calc(var(--gutter) + 152px);
+}
+@media (min-width: 860px) {
+  .demo-note__inner,
+  .safety-strip__inner {
+    padding-right: calc(var(--gutter) + 400px);
+  }
+  .demo-note__inner {
+    min-height: 3.75rem;
+  }
+  .safety-strip__inner {
+    min-height: 3rem;
+  }
+}
+@media (max-width: 599px) {
+  .demo-note__long,
+  .demo-note__more,
+  .safety-strip__alert {
+    display: none;
+  }
+  .demo-note__short {
+    display: inline;
+  }
+  .demo-note__inner,
+  .safety-strip__inner {
+    min-height: 0;
+    padding-block: var(--space-2);
+  }
+  .demo-note__inner {
+    min-height: 3.75rem;
+  }
+}
+@media (max-width: 299px) {
+  .demo-note__inner {
+    padding-top: 60px;
+    padding-right: var(--gutter);
+  }
+  .safety-strip__inner {
+    padding-right: var(--gutter);
+  }
+}
+.skip-links {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* 2, 14: donate page. Head first in the DOM; the panel sits right at desktop. */
+.donate-layout {
+  grid-template-areas: 'head' 'panel' 'body';
+  gap: var(--space-6);
+}
+.donate-head {
+  grid-area: head;
+}
+.donate-layout .panel {
+  grid-area: panel;
+}
+.donate-body {
+  grid-area: body;
+  margin-top: var(--space-6);
+}
+.donate-head__lead {
+  margin-top: var(--space-2);
+  color: var(--ink-2);
+}
+@media (min-width: 1000px) {
+  .donate-layout {
+    grid-template-columns: 7fr 5fr;
+    grid-template-areas: 'head panel' 'body panel';
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-16);
+    row-gap: 0;
+  }
+  .donate-layout .panel {
+    position: sticky;
+    top: calc(var(--space-16) + var(--space-2));
+    align-self: start;
+    order: 0;
+  }
+  .donate-body {
+    margin-top: var(--space-10);
+  }
+}
+.panel {
+  padding: var(--space-5);
+}
+.panel__amounts {
+  margin-top: var(--space-4) !important;
+}
+.panel .ladder {
+  margin-top: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+.amount {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  height: 100%;
+  min-height: var(--tap);
+  padding: var(--space-3);
+}
+.amount[aria-pressed='true'] {
+  padding: calc(var(--space-3) - 0.5px);
+}
+.amount__line {
+  font-weight: 600;
+  font-size: var(--text-small);
+  line-height: 1.3;
+}
+.more-amounts .ladder {
+  margin-top: 0;
+}
+.panel__go {
+  margin-top: var(--space-4);
+}
+.tax-note {
+  margin-top: var(--space-4);
+}
+.tax-note a {
+  display: inline-block;
+  padding-block: var(--space-3);
+  margin-block: calc(-1 * var(--space-3));
+}
+
+/* 6, 11: focus never hides under the call bar; at short (zoomed) heights the bar scrolls. */
+@media (max-width: 859px) {
+  html {
+    scroll-padding-bottom: calc(var(--callbar-height) + 16px);
+  }
+}
+@media (max-height: 480px) {
+  .callbar {
+    position: static;
+  }
+  body.has-callbar {
+    padding-bottom: 0;
+  }
+  html {
+    scroll-padding-bottom: 0;
+  }
+}
+
+/* 9: 44px+ targets. */
+.t-phone[href],
+.call-panel__num,
+.site-footer__num,
+.help-aside .t-phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+.site-footer__cols a,
+.site-footer__meta a,
+.lang-switch a,
+.freq label,
+.more-amounts summary {
+  min-height: var(--tap);
+}
+.site-footer__meta a {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 12: the crisis line in the open menu. */
+.site-menu__call {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  margin-top: var(--space-2);
+  font-weight: 600;
+}
+.site-menu__call strong {
+  font-size: 1.25rem;
+  margin-left: var(--space-2);
+}
+
+/* 13: home first screen, top-aligned. */
+.home-hero {
+  align-items: start;
+}
+@media (min-width: 860px) {
+  .home-hero .call-panel {
+    margin-top: calc(40px + var(--space-6));
+  }
+}
+.figures-source {
+  margin-top: var(--space-3);
+}
+@media (max-width: 599px) {
+  .donate-layout {
+    padding-top: var(--space-6);
+  }
+  .panel__amounts > legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+}
+@media (max-width: 299px) {
+  .site-header__inner,
+  .site-nav {
+    flex-wrap: wrap;
+  }
+  .site-nav {
+    margin-left: 0;
+  }
+}
+/* Grids never grow past the screen; long words break only when they must (200% zoom). */
+.home-hero,
+.help-layout,
+.donate-layout,
+.split,
+.figures-row {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 860px) {
+  .home-hero {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .help-layout {
+    grid-template-columns: minmax(0, var(--text-col)) 18rem;
+  }
+  .split {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+  .figures-row {
+    grid-template-columns: 1fr 3fr 3fr 3fr;
+  }
+}
+@media (min-width: 1000px) {
+  .donate-layout {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+@media (max-width: 299px) {
+  h1,
+  h2,
+  h3,
+  .t-phone,
+  .amount__value {
+    overflow-wrap: anywhere;
+  }
+  .freq {
+    flex-wrap: wrap;
+    border-radius: var(--radius-3);
+  }
+  .panel .ladder {
+    grid-template-columns: 1fr;
+  }
+}
+.links-list a {
+  flex-wrap: wrap;
+}
+@media (max-width: 299px) {
+  .figure {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

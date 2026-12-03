@@ -4,7 +4,7 @@ date: 2025-10-07
 author: "Basmala Ahmad"
 summary: "October is a time to pause and reflect on the pervasive issue of domestic violence, but it’s also a time to amplify the voices of survivors, celebrate their resilience, and remind ourselves that this issue is not confined to a single month, but affects individuals, families, and communities every day of the year."
 image: ../../assets/news/domestic-violence-awareness-month-amplifying-survivor-voices-to-inspire-change-cover.png
-imageAlt: ""
+imageAlt: "Graphic: “Leading Through Change. Domestic Violence Awareness Month: Amplifying Survivor Voices to Inspire Change”, with a photo of SafeHouse Denver supporters at an outdoor table."
 legacyUrl: "https://www.safehouse-denver.org/news/domestic-violence-awareness-month-amplifying-survivor-voices-to-inspire-change"
 ---
 

@@ -4,7 +4,7 @@ date: 2026-06-15
 author: "Basmala Ahmad"
 summary: "SafeHouse Denver is entering an exciting new chapter with the appointment of Sarah Marx Poulain as chief executive officer. A seasoned nonprofit leader and licensed marriage and family therapist, Sarah brings over 20 years of experience advancing programs that strengthen families, support vulnerable communities, and expand access to essential services."
 image: ../../assets/news/in-service-to-hope-introducing-safehouse-ceo-sarah-marx-poulain-cover.jpg
-imageAlt: ""
+imageAlt: "Graphic: “In Service to Hope. Introducing SafeHouse CEO Sarah Marx Poulain”, with her portrait."
 legacyUrl: "https://www.safehouse-denver.org/news/in-service-to-hope-introducing-safehouse-ceo-sarah-marx-poulain"
 ---
 

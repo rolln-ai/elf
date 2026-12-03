@@ -4,13 +4,13 @@ date: 2025-12-15
 author: "Basmala Ahmad"
 summary: "You can bring hope to survivors of domestic violence this season. By making a gift to SafeHouse Denver today, you turn hope into action—helping adults, children, and youth find safety, healing, and stability."
 image: ../../assets/news/you-can-bring-hope-to-survivors-of-domestic-violence-this-season-cover.jpg
-imageAlt: ""
+imageAlt: "A man in front of a mural beside the words “I’m a survivor.”"
 legacyUrl: "https://www.safehouse-denver.org/news/you-can-bring-hope-to-survivors-of-domestic-violence-this-season"
 ---
 
 **You can bring hope to survivors of domestic violence this season. By making a gift to SafeHouse Denver today, you turn hope into action—helping adults, children, and youth find safety, healing, and stability. Across the country, essential human services organizations are facing unprecedented funding cuts, leaving more people in need of food, housing, basic necessities, childcare, and healthy relationships. Your partnership allows SafeHouse Denver to respond to this growing need every day, even in the most uncertain times.**
 
-![](../../assets/news/you-can-bring-hope-to-survivors-of-domestic-violence-this-season-1.webp)
+![SafeHouse Denver’s “Leading Through Change” appeal card, with gift amounts and what each provides.](../../assets/news/you-can-bring-hope-to-survivors-of-domestic-violence-this-season-1.webp)
 
 #### THANK YOU for making journeys like Susan's possible.
 

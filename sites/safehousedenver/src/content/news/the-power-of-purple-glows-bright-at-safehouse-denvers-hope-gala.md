@@ -4,7 +4,7 @@ date: 2025-10-29
 author: "Basmala Ahmad"
 summary: "On Saturday, October 11, SafeHouse Denver hosted its annual Hope Gala, Power of Purple: A Glow for Hope, bringing the community together in the heart of the city to stand in support of survivors of domestic violence. Serving as the organization’s largest annual fundraising event, the gala is also a collective expression of compassion and strength."
 image: ../../assets/news/the-power-of-purple-glows-bright-at-safehouse-denvers-hope-gala-cover.webp
-imageAlt: ""
+imageAlt: "Graphic: “The Power of Purple Glows Bright at SafeHouse Denver’s Hope Gala” over the Denver skyline at night."
 legacyUrl: "https://www.safehouse-denver.org/news/the-power-of-purple-glows-bright-at-safehouse-denvers-hope-gala"
 ---
 

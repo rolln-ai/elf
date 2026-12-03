@@ -2,7 +2,7 @@
 // Where /api/forms/[form] sends people after they submit.
 import Base from '../../../layouts/Base.astro';
 import { FORMS } from '../../../lib/forms';
-import { site } from '../../../lib/data';
+import { site, telify } from '../../../lib/data';
 
 export function getStaticPaths() {
   return Object.keys(FORMS).flatMap((form) => ['sent', 'unavailable', 'invalid'].map((status) => ({ params: { form, status } })));
@@ -31,7 +31,7 @@ const status = Astro.params.status as 'sent' | 'unavailable' | 'invalid';
         </>
       )
     }
-    <p class="note" style="margin-top:var(--space-6)">{site.emergency} {site.confidential}</p>
+    <p class="note" style="margin-top:var(--space-6)" set:html={telify(`${site.emergency} ${site.confidential}`)} />
     <p style="margin-top:var(--space-6)"><a href={`${def.page}#${def.anchor}`}>Back to the {def.title} form</a></p>
   </section>
 </Base>

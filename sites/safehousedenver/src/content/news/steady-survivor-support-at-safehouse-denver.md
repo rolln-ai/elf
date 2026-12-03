@@ -4,7 +4,7 @@ date: 2026-02-16
 author: "Basmala Ahmad"
 summary: "When the world feels uncertain and unsteady, it’s natural to look for something solid to hold onto. At SafeHouse Denver, we want to take a moment to remind you that you are not alone, and that we are here for you. Just like every day before and ahead, SafeHouse Denver is a calm, secure, and safe space designed to support you, no matter what."
 image: ../../assets/news/steady-survivor-support-at-safehouse-denver-cover.jpg
-imageAlt: ""
+imageAlt: "A smiling woman hugged by a girl."
 legacyUrl: "https://www.safehouse-denver.org/news/steady-survivor-support-at-safehouse-denver"
 ---
 

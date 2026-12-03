@@ -46,8 +46,9 @@ These are the reasons for most of the build's choices. Keep them when you change
 8. **Staff contacts.** The rebuild doesn't republish staff names with direct emails and phone numbers on public pages (Safety Net guidance); it uses `communityed@safehouse-denver.org` and the information line. Choose the role address the contact form should send to (`FORMS_TO`).
 9. **Photo consent.** Photos used: their campaign card on the appeal page and news-post photos, as already published. Confirm consent before adding portraits.
 10. **Logo.** A vector logo with a transparent background would sharpen the header and night mode (the current file is a 1033px WebP; at night it sits on a paper-coloured chip).
-11. **Careers.** The live page shows Squarespace template placeholders ("FOUNDER", "SALES MANAGER"). The rebuild shows only the EEO statement and says no positions are posted.
-12. **Newsletter.** The Constant Contact widget isn't on the rebuild. If you want sign-ups, add a first-party form on donor and news pages only, never help pages.
+11. **Current figures.** The site shows SafeHouse's 2023 figures (6,202 calls, 7,761 nights, 807 survivors) with a source line, because those are what the live site publishes. A photo in the Raising Our Voices for Hope post shows a newer sign: "In 2025, we provided 6,781 nights of shelter." Send the full 2025 figures and update them in the CMS (Impact figures).
+12. **Careers.** The live page shows Squarespace template placeholders ("FOUNDER", "SALES MANAGER"). The rebuild shows only the EEO statement and says no positions are posted.
+13. **Newsletter.** The Constant Contact widget isn't on the rebuild. If you want sign-ups, add a first-party form on donor and news pages only, never help pages.
 
 ## Copy edits, each deliberate
 
@@ -64,6 +65,9 @@ Everything else on the site is SafeHouse Denver's own published wording or a cre
 | Where | String | Notes |
 | --- | --- | --- |
 | Exit button | "Leave this site ×"; Spanish "Salir del sitio" | Art-direction label. The old site used "ESCAPE SITE" |
+| Preview note on phones | "Preview of safehouse-denver.org" | Goes away at cutover |
+| Menu drawer | "24-Hour Crisis Line (303) 318-9989" at the top, "Close menu" | |
+| Figures | "Source: SafeHouse Denver, 2023 figures, as published on safehouse-denver.org." | |
 | Exit skip link (first tab stop) | "Quick exit: leave this site now (press Escape twice)"; Spanish "Salir del sitio ahora (Escape dos veces)" | |
 | Exit button, screen-reader text | "now (quick exit). You can also press Escape twice, or Shift three times." | |
 | Safety strip | "Safety alert:" + the Hotline's sentence (credited) + "How to browse more safely." + "In danger now? Call 911." | The sentence itself is the Hotline's. "In danger now? Call 911." condenses SafeHouse's own 911 line |
@@ -75,8 +79,9 @@ Everything else on the site is SafeHouse Denver's own published wording or a cre
 | Home service one-liners | Counseling: "Advocacy-based counseling, support groups, safety planning, and resource referrals for survivors who are not in need of shelter." Shelter: "Safe and secure emergency housing for survivors of domestic violence and intimate partner violence and their children." Extended Stay: "A stepping stone to safe, long-term or permanent housing for survivors of domestic violence and their children." | Trimmed from their own service descriptions |
 | Help pages | "Other ways to reach help", "On this page", "Get help" (breadcrumb) | National numbers are the Hotline's |
 | Leaving checklist | Heading "Legal papers" | Their page repeats "Safety In Your Own Home" here |
-| Donate panel | "Make a gift", "How often", "One time", "Monthly", "Choose an amount", "More amounts", "Other amount", "Donate $100" (amount follows the choice), "Become a Sustainer of Hope. $100 every month until you cancel.", "$25 back on $100, if your gift qualifies.", "How it works" | "Sustainer of Hope" and the HCTC lead are theirs |
-| Donate panel note | "Gifts are made on SafeHouse Denver's own secure DonorPerfect form. You choose your amount there. It takes cards; Apple Pay and Google Pay aren’t available on it yet." and "You’ll confirm your amount on SafeHouse Denver’s secure DonorPerfect form. No account needed. Services are 100% free of charge to survivors." | Update if wallets are turned on |
+| Donate panel | "One time", "Monthly", "Choose an amount", "More amounts", "Other amount", "Continue to give $100" (amount and "a month" follow the choice), "Become a Sustainer of Hope. $100 every month until you cancel.", "$25 back on $100, if your gift qualifies." / "Most monetary donations of $100 or more qualify.", "How it works" | "Sustainer of Hope" and the HCTC lead are theirs. The amount isn't passed to DonorPerfect (no documented URL parameter), so the button says "Continue to give" |
+| Donate panel fine print | "Next: SafeHouse Denver’s secure DonorPerfect form, where you confirm the amount and pay by card (Apple Pay and Google Pay aren’t available on it yet). No account needed. Services are 100% free of charge to survivors." | Update if wallets are turned on |
+| Donate page | "Gifts of any amount are appreciated and impactful." (theirs, moved up as the lead) | |
 | Donate page | "Go straight to the donation form", "Monthly giving form", "An example: Jane Donor’s five gifts", "Questions about giving? Call the General Information Line…" | |
 | Contact | "Send a message", "Email can be read by anyone with access to your account. If that isn’t safe, call instead." | Safety Net guidance |
 | Careers | "No positions are posted on this page right now. For questions, call the General Information Line…" | Replaces template placeholders |
@@ -85,6 +90,7 @@ Everything else on the site is SafeHouse Denver's own published wording or a cre
 | Browse more safely | Headings "Leaving this site quickly", "What the button can’t do", "Ways to leave less of a trail", "What this website keeps", "Other ways to reach help"; the paragraph on how the button works; "This website sets no cookies and uses no analytics, ads, tracking pixels, chat widgets or embedded videos or maps…" | Tips and limits are NNEDV's words, credited |
 | Footer | "This site sets no cookies and loads nothing from other websites."; on /es/ "Línea de crisis 24 horas", "Llamar 24/7", "Si está en peligro inmediato, llame al 911." (Spanish drafts) | |
 | Search, 404 | "Find a page", "Every page on this site.", "This page isn’t here" | |
+| `/es/` interface | "Llamar 24/7", "Línea de crisis las 24 horas", "Línea de información", "Salir del sitio", "Menú", "Cerrar menú", "Ir al contenido", "Atajos", "Idioma", "Principal", "En esta página", the Spanish draft note («Los textos marcados “Borrador”…») | Interface strings, unmarked on the page but drafts all the same |
 | `/es/` | Every Spanish sentence not in quotation marks, including the headline "Le escucharemos, le creeremos y le apoyaremos." | **Machine-assisted drafts**, marked "Borrador" on the page. Needs a native speaker on SafeHouse staff |
 
 ## Run it locally

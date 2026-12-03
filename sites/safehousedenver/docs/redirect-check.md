@@ -1,6 +1,6 @@
 # Redirect check
 
-Checked Dec 3, 2026, 2:57 AM (America/Denver) against https://safehousedenver.elf.rolln.ai with `node scripts/check-redirects.mjs https://safehousedenver.elf.rolln.ai`.
+Checked Dec 3, 2026, 3:31 AM (America/Denver) against https://safehousedenver.elf.rolln.ai with `node scripts/check-redirects.mjs https://safehousedenver.elf.rolln.ai`.
 
 
 ## Summary

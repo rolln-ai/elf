@@ -74,3 +74,12 @@ export const nav = [
     ],
   },
 ];
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/** Text with "911" and the two SafeHouse numbers turned into tap-to-call links. */
+export function telify(text: string): string {
+  return esc(text)
+    .replace(/\b911\b/g, '<a href="tel:911">911</a>')
+    .replace(/\(?303\)?[\s-]?318-9989/g, (m) => `<a class="tnum" href="tel:+13033189989">${m}</a>`)
+    .replace(/\(?303\)?[\s-]?318-9959/g, (m) => `<a class="tnum" href="tel:+13033189959">${m}</a>`);
+}

@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, page } from '../lib/data';
+import { site, page, telify } from '../lib/data';
 import { FORMS } from '../lib/forms';
 const p = page('contact-us');
 const f = FORMS.contact;
@@ -12,7 +12,7 @@ const f = FORMS.contact;
       <h1 class="t-title">{p.headline}</h1>
       <p class="t-voice" style="max-width:none">{p.lead}</p>
     </header>
-    <p class="note" style="margin-top:var(--space-6)">{p.helpFirst}</p>
+    <p class="note" style="margin-top:var(--space-6)" set:html={telify(p.helpFirst)} />
     <ul class="links-list tnum" style="margin-top:var(--space-6)">
       <li><a href={`tel:${site.crisisLine.tel}`}>{site.crisisLine.label}: &nbsp;{site.crisisLine.display}</a></li>
       <li><a href={`tel:${site.infoLine.tel}`}>{site.infoLine.label}: &nbsp;{site.infoLine.display}</a></li>

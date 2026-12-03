@@ -17,11 +17,11 @@ const es = lang === 'es';
       {
         es ? (
           <>
-            {safety.esAlert} <span class="safety-strip__src">({safety.esAlertSource})</span> <a href="/es/#navegar">{safety.esAlertLink}</a>.
+            <strong>¡Alerta de seguridad!</strong> <span class="safety-strip__alert">{safety.esAlert.replace(/^¡Alerta de seguridad! /, "")} <span class="safety-strip__src">({safety.esAlertSource})</span> </span><a href="/es/#navegar">{safety.esAlertLink}</a>.
           </>
         ) : (
           <>
-            <strong>Safety alert:</strong> {safety.alert} <span class="safety-strip__src">({safety.alertSource})</span> <a href="/browse-safely/">{safety.alertLink}</a>.<span class="safety-strip__911"> In danger now? Call <a href="tel:911">911</a>.</span>
+            <strong>Safety alert:</strong> <span class="safety-strip__alert">{safety.alert} <span class="safety-strip__src">({safety.alertSource})</span> </span><a href="/browse-safely/">{safety.alertLink}</a>.<span class="safety-strip__911"> In danger now? Call <a href="tel:911">911</a>.</span>
           </>
         )
       }

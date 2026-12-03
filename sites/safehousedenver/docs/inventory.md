@@ -69,6 +69,12 @@ Every old path is kept (same path, now with a trailing slash) or 301s in one hop
 
 The playbook (Safety Net guidance) asks for role-based contacts. The live site publishes two staff names with direct email and phone on public pages. The rebuild routes those to role contacts and does not republish them:
 
+| Live page | Published there | On the rebuild |
+| --- | --- | --- |
+| [/in-kind-donations](https://www.safehouse-denver.org/in-kind-donations) | Program Resource Coordinator's name and direct email (`droberts@safehouse-denver.org`) | "Questions? Call the General Information Line" (303) 318-9959 |
+| [/resources](https://www.safehouse-denver.org/resources) | Community Engagement Manager's name, direct line (303) 302-6130 and email (`hschreck@safehouse-denver.org`) | `communityed@safehouse-denver.org` (their role address) or the information line |
+| [/community-events-and-initiatives](https://www.safehouse-denver.org/community-events-and-initiatives) | Community Engagement Manager's name and email | The information line or the contact form |
+
 - In-kind questions (Program Resource Coordinator's email) → the General Information Line.
 - Community Education and community events (Community Engagement Manager's email and direct line) → `communityed@safehouse-denver.org` (their role address, already published) and the information line / contact form.
 

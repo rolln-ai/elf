@@ -12,3 +12,14 @@ Run Thursday, Dec 3, 2026, about 2:50 AM America/Denver, against https://elf-saf
 SEO is 69 on purpose: every page is `noindex` (robots meta and `X-Robots-Tag`), which Lighthouse counts against the page. At cutover (`PUBLIC_INDEXABLE=true`) that audit passes.
 
 Re-run against https://safehousedenver.elf.rolln.ai/ after DNS and the review fixes.
+
+## After the design-review fixes
+
+Run Thursday, Dec 3, 2026, about 3:58 AM America/Denver, against https://safehousedenver.elf.rolln.ai (Chromium given `--host-resolver-rules` to the address public DNS returns, because the local DNS cache still had the new hostname as missing; requests still went to Vercel's edge with the real hostname and certificate). Lighthouse 12.6.0, mobile.
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `/` | 100 | 100 | 100 | 69 | 1.2 s | 0 | 0 ms |
+| `/im-experiencing-abuse/` | 100 | 100 | 100 | 69 | 1.5 s | 0 | 0 ms |
+| `/donate/` | 100 | 100 | 100 | 69 | 1.5 s | 0 | 0 ms |
+| `/es/` | 100 | 100 | 100 | 69 | 1.4 s | 0 | 0 ms |

@@ -4,7 +4,7 @@ date: 2025-10-06
 author: "Basmala Ahmad"
 summary: "SafeHouse Denver has entered a season of renewal under the guidance of interim CEO Michelle Wiley. With more than two decades of experience leading organizations through times of change, Wiley brings both professional expertise and personal passion to her role, ensuring that SafeHouse Denver is poised to thrive during this important transition."
 image: ../../assets/news/safehouse-denver-enters-a-new-chapter-with-strength-stability-and-energy-cover.png
-imageAlt: ""
+imageAlt: "Graphic: “Leading Through Change. A brief video message from Michelle Wiley, Interim CEO, SafeHouse Denver”, with her portrait."
 legacyUrl: "https://www.safehouse-denver.org/news/safehouse-denver-enters-a-new-chapter-with-strength-stability-and-energy"
 ---
 

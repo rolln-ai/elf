@@ -219,3 +219,32 @@ Standing checks:
 - EXIF on the served images.
 - Whether DonorPerfect accepts an amount in the URL (finding 3).
 - The CMS admin and the forms' server side, which belong to the security review.
+
+## Fixes applied
+
+Builder thread, Dec 3, 2026, about 3:25–3:55 AM MT, after merging this review (`3ce7dd5`). Verified locally with `scripts/serve-local.mjs`, then on https://safehousedenver.elf.rolln.ai after redeploy (see the PR for the run results).
+
+| # | Finding | Status | What changed |
+| --- | --- | --- | --- |
+| 1 | 200% phone zoom collapses the top | Fixed | Note and strip reserve the tools' width in px (152 / 400), not rem. Below 300px the reserve is dropped and the note gets 60px top padding so text runs full width under the button. The header wraps, grids use `minmax(0, 1fr)`, and long words break only below 300px. 0 of 18 pages scroll sideways at 195px. The home `h1` starts at y=416 (was 1,821) |
+| 2 | Donate button two screens down | Fixed | The panel shows amount + bold line only, in two columns. "Other amount" sits inside "More amounts", and the tax note and fine print are under the button. "Choose an amount" is visually hidden on phones. Button bottom is at y=699 of 900 at 1440 and y=756 at 390 (call bar starts at 779) |
+| 3 | Amount not passed on | Fixed (relabelled) | Tested DonorPerfect with `?amount=`, `?amt=`, `?donationAmount=` and `?a=`: no documented parameter and no visible preselection. Button reads "Continue to give $250" (and "a month" for monthly). "You choose your amount there" is gone; the fine print says the amount is confirmed on the next form |
+| 4 | Panel leads with "no wallets" | Fixed | Moved to the fine print under the button. No wallet buttons. HANDOFF still asks SafeHouse to switch wallets on |
+| 5 | Tax-credit line | Fixed | Two-decimal money when not whole ($62.50). The credit is computed only for one-time ladder amounts of $100+ (SafeHouse's worked case). Monthly and Other show "Most monetary donations of $100 or more qualify." Added a link to https://doh.colorado.gov/hctc. The $100 vs $500 conflict stays flagged in HANDOFF |
+| 6 | Focus under the call bar | Fixed | `scroll-padding-bottom` below 860px. Tabbing the home page at 390: 0 of 68 stops under the bar |
+| 7 | Back after quick exit | Fixed | /browse-safely/ now says in bold that Back can still return to earlier pages of the site, and to close the tab too. Replacing internal navigation with `location.replace` is left to SafeHouse (it would break Back inside the site) |
+| 8 | Note + strip take 25–43% of a phone | Fixed | On phones the note is "Preview of safehouse-denver.org" and the strip is "Safety alert: How to browse more safely." (sentence and credit stay on wider screens and on /browse-safely/). The header now starts at 125px of 844 at 390 (was 209) and at 172px of 640 at 320 (was 278) |
+| 9 | Targets under 44px | Fixed | Crisis-number links, footer links, the language switch, the frequency toggle and "More amounts" get `min-height: var(--tap)`. "How it works" gets a 12px padded hit area. A sweep of home, donate and the abuse page finds none under 44px |
+| 10 | /es/ English first, unmarked drafts | Fixed | The Spanish statement and crisis panel come first. The draft note moved below them, Spanish first, English second. The service list and paragraph are marked "Borrador". Interface strings are listed in HANDOFF's strings table |
+| 11 | Fixed elements at desktop zoom | Fixed | `@media (max-height: 480px)`: the call bar scrolls with the page (the exit button stays fixed) |
+| 12 | Crisis line hidden with menu open | Fixed | The drawer's top row is "24-Hour Crisis Line (303) 318-9989" as a `tel:` link. A focus trap and scroll lock were not added: the drawer is a native `<details>`, and Esc×2 / Shift×3 still exit from it |
+| 13 | Blank paper above the call panel | Fixed | Hero grid is top-aligned; the panel starts level with the statement's first line |
+| 14 | Donate `h2` before `h1` | Fixed | Page head first in the DOM; the panel's heading was removed (`aria-label="Make a gift"`) and CSS grid places the panel right at desktop |
+| 15 | Fixed tools straddle the note; note off grid | Fixed | The note's text sits in `.wrap` (x=144) and the note is 60px tall at desktop, so the 44px tools sit inside it |
+| 16 | 911 and number as plain text | Fixed | A `telify()` helper links 911 and both SafeHouse numbers in the danger notes (help pages, contact, form results, footer). The body's "303-318-9989" is a `tel:` link |
+| 17 | Clearing Other leaves nothing selected | Fixed | Falls back to the last chosen ladder amount, which is marked pressed again |
+| 18 | Unused stock photos | Fixed | Deleted 26 unused files from `src/assets/photos/` (only the appeal card is used) |
+| 19 | Empty news image alt | Fixed | Every cover and inline news image has factual alt text (graphics transcribe their words) |
+| 20 | axe `region` on skip links | Fixed | Skip links are in `<nav aria-label="Skip links">` |
+| 21 | Dropped staff email not recorded | Fixed | inventory.md, "Staff names and emails", now has a table: page, what it published, what the rebuild shows |
+| 22 | Figures have no source line | Fixed | "Source: SafeHouse Denver, 2023 figures, as published on safehouse-denver.org." on Home and About. HANDOFF asks for current figures and notes a 2025 sign in their gala post ("6,781 nights of shelter") |

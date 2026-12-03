@@ -99,7 +99,9 @@ async function check(row, reqPath, variant) {
   // An absolute target (none today) must be reached in exactly one 301 with that exact Location.
   // must be reached in exactly one 301 with that exact Location.
   if (row.status === '301' && /^https?:\/\//.test(row.new_path)) {
-    if (loc.href !== row.new_path) return fail(`expected Location ${row.new_path}, got ${loc.href}`);
+    // Vercel passes an old query string through (/?page_id=5801 -> …?page_id=5801); the page must still match.
+    const same = loc.href === row.new_path || (reqPath.includes('?') && loc.origin + loc.pathname === new URL(row.new_path).origin + new URL(row.new_path).pathname);
+    if (!same) return fail(`expected Location ${row.new_path}, got ${loc.href}`);
     if (first.status !== 301) return fail(`expected 301, got ${first.status}`);
     out.final_status = 'external';
     return out;
@@ -167,7 +169,7 @@ if (alias) {
 const by = (k) => rows.filter((r) => r.status === k).length;
 const fails = results.filter((r) => r.result === 'FAIL');
 const r308 = results.filter((r) => r.result === 'ok' && r.status === 308);
-const homepage = results.filter((r) => r.variant !== 'old preview host' && r.result === 'ok' && [301, 308].includes(r.status) && r.location && new URL(r.location, base).pathname === '/');
+const homepage = results.filter((r) => r.variant !== 'old preview host' && r.result === 'ok' && [301, 308].includes(r.status) && r.location && new URL(r.location, base).origin === new URL(base).origin && new URL(r.location, base).pathname === '/');
 const groups = {};
 for (const r of rows) groups[r.source.split('+')[0]] = (groups[r.source.split('+')[0]] || 0) + 1;
 const unmapped = rows.filter((r) => !['kept', '301', '410'].includes(r.status));

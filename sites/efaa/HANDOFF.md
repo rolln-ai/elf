@@ -1,0 +1,103 @@
+# EFAA rebuild: handoff
+
+A volunteer-built rebuild of [www.efaa.org](https://www.efaa.org/) for Elf Day (Day 3, Dec 3, 2026). Preview: https://efaa.elf.rolln.ai/ (noindexed). Code: this folder. It reuses EFAA's own words, photos, forms and Spanish pages; nothing about EFAA was invented. Sources for every figure and story are in [docs/inventory.md](docs/inventory.md).
+
+## What changed
+
+- The first screen is a named EFAA family and their own words: Telma, “Now, I can sleep at night.” (her 2019 story). Statistics sit below a story, from the 2025 Annual Report.
+- Three doors with help first: I need help, I want to give, I want to volunteer. Today's hours, the address and the phone are in a strip at the top of every page.
+- One donate page. **Monthly is pre-selected** and One time is one tap away; each amount row shows EFAA's own impact line where EFAA published one ($50 feeds a family for a week, $100 supplements a family for a month), the yearly total and the exact Colorado tax credit. The button states the gift ("Give $50 monthly") and opens EFAA's real Blackbaud form under it with that amount filled in.
+- The real Colorado Gives Day 2026 match (Colorado Gives Foundation, new recurring gifts on ColoradoGives.org, 100% up to $100) shows inline until Dec 8, then hides itself. No modal, no countdown.
+- Help pages carry the phone, the request form, hours, address and a Spanish link, and load no third-party scripts, maps or signup forms.
+- Removed: the carousel, the newsletter popup over the hero, the cookie modal (nothing tracks visitors), the UserWay overlay (the site is built to WCAG 2.2 AA instead), Google Tag Manager, the welcome bar.
+- Every old URL works: 280 kept, 426 one-hop 301s (docs/url-map.csv, docs/redirect-check.md).
+
+## Run it
+
+```sh
+cd sites/efaa
+fnm use            # Node 24 (.node-version)
+pnpm install
+pnpm dev           # http://localhost:4321
+pnpm build         # static build in .vercel/output
+pnpm serve:local   # serves the build with vercel.json's redirects and headers (port 4330, or pass one)
+pnpm check:redirects http://localhost:4330
+```
+
+## Edit content
+
+Decap CMS at `/admin/` (see [docs/cms-editor-guide.md](docs/cms-editor-guide.md)). Collections: hours and the closure notice, home page, giving (ledger amounts, match, tax credit), contact details, stories, blog, every page, history. Locally: `pnpm cms` and open http://localhost:4321/admin/.
+
+Date-limited things hide themselves: the closure notice (`hours.json`, `alert.until`) and the match (`donate.json`, `match.until`), at build time and again in the visitor's browser (Denver time).
+
+## Deploy
+
+Vercel project **`elf-efaa`** (team rolln, `prj_Fp2us0SSt0vUlp3ZwHdHo4VgvviV`, Node 24.x), Git-disconnected. Deploy by hand from this folder:
+
+```sh
+vercel link --yes --project elf-efaa --scope rolln   # once
+vercel pull --yes --environment=production --scope rolln
+vercel build --prod --scope rolln
+vercel deploy --prebuilt --prod --scope rolln
+```
+
+- Env: only `SITE_URL=https://efaa.elf.rolln.ai`, as a **Config** variable (`vercel env add SITE_URL production --type config`). Secret variables pull back as placeholders and break `vercel build`.
+- Deployment Protection: preview deployments only.
+- Domain: `efaa.elf.rolln.ai`, DNS-only CNAME `efaa.elf` → `84c1760ffe86a975.vercel-dns-016.com` in Cloudflare (added Dec 3). `elf-efaa.vercel.app` and `elf-efaa-rolln.vercel.app` answer one 301 to the same path on the demo host (`REDIRECT_PREVIEW_HOSTS=false pnpm redirects` turns that off).
+
+For EFAA's own deployment, connect this folder's repository to their Vercel (or Netlify) account with Git so every CMS publish redeploys, and add a daily scheduled redeploy.
+
+## Donations, tickets and forms (all EFAA's existing accounts)
+
+| What | Processor | Where it lives now |
+| --- | --- | --- |
+| Monthly gift (default) | Blackbaud form `20d49f37-…` | /donate/ ledger, /donate/give-monthly/ |
+| One-time gift | Blackbaud form `1e631ec3-…` | /donate/ ledger, /donate/give-now/ and the campaign pages |
+| PayPal / Venmo, QR, event, giving tree | Blackbaud forms `46c2053c-…`, `b9d38c29-…`, `deeffb2b-…`, `9ccfb5b7-…` | Their own pages, unchanged paths |
+| Event tickets | Blackbaud registration `a79f8b19-…`, `f45a497a-…`, `1effa3ea-…` | Ticket pages, unchanged paths |
+| Colorado Gives, Funraise, JustGiving, Vehicles for Charity, wish lists | External | Links |
+| Help request, food bank reservation, food donation | Jotform | Links (not embedded) |
+| Newsletter | Mailchimp list `42d0290cac` | Footer form, same list |
+| Volunteer application and login | Volgistics | Links |
+
+Full ids and every page are in [docs/inventory.md](docs/inventory.md). Blackbaud loads only on the donate and ticket routes, only when a form is near the screen, under a CSP that allows only `sky.blackbaudcdn.net`, `payments.blackbaud.com` and `*.blackbaud.com` there. Every other page allows no third-party script.
+
+Not carried over as embeds, with what to do:
+
+- **Double the Donation** employer-match search (/donate/employer-matching/, /donate/funds/): the text and links stay; the widget is not embedded yet. Add `doublethedonation.com` to that route's CSP if EFAA wants it back.
+- **Adopt a Shelf** (Gravity Forms on WordPress) and the **contact form** (Contact Form 7): WordPress-only. Rebuild Adopt a Shelf in Jotform; the contact page already gives the phone and info@efaa.org.
+- **Google Maps and Teamup** iframes: removed from help pages on purpose; the address links to Google Maps.
+
+## The tax credit and the match (checked Dec 3, 2026)
+
+- HCTC: 25% Colorado credit for non-rural projects, $100 cash minimum, $100,000 per taxpayer per year ([doh.colorado.gov/hctc](https://doh.colorado.gov/hctc)). EFAA's page says the minimum rises to $500 for tax year 2027; the state page doesn't say so yet. Donors claim it by writing "HCTC" in the form's comments and emailing donations@efaa.org; the Blackbaud form has no field for it, so the site says so instead of showing a checkbox that would do nothing.
+- Year-end match: **not shown.** /donate/double-your-impact/ still describes the 2025 Niveau Philanthropy match as met. If EFAA has a 2026 year-end match, enter it in the CMS (giving → match) with its matcher, cap and end date.
+
+## Before launch (EFAA to confirm)
+
+- **Story consent.** Reconfirm consent for every named family: Telma (2019; her story mentions domestic abuse), Johanna and Ricardo (2021), Andrew “Que” Jones (2019), Robert, Matt and Rory, Beth.
+- **Photographer credits** for the 2020 `ACP_EFAA` set and the OneK Creative shoot; captions say "Photo: EFAA" until then.
+- **Per-dollar impact figures** beyond the $50 and $100 lines from the healthy food appeal.
+- **A vector logo**; the roundel is cropped from the PNG.
+- **Spanish.** Telma's quote has no published Spanish version, so /es/ leads with EFAA's own line. Machine-assisted interface words, to review: "Recibir alertas por mensaje de texto", "Las reservaciones no son obligatorias, pero se recomiendan", "Hacer una reservación", "Horario del Banco de Comida", "Reciba noticias de EFAA", "Suscribirse", "Ingreso de voluntarios", "Comuníquese con nosotros", "Empleo", "Lea la historia (en inglés)", "Solicitar ser voluntario", "Telma con sus dos hijos. Foto: EFAA.", the Spanish alt text on /es/, and the /es/ door sentences (built from EFAA's /inicio/ and /ser-voluntario/ wording).
+- **Phone typo fixed:** the Spanish help pages printed 303.442.3024; the rebuild uses 303-442-3042. The Family Housing page's link pointed at 720-442-7813; the text and the rebuild use 720-422-7813.
+- The Spanish home page on www.efaa.org shows older impact figures; the rebuild leaves them out.
+
+## Own the CMS and auth
+
+Decap CMS 3.18.0 is vendored in `public/admin/decap/` with an SRI hash. GitHub OAuth is served by this site (`/api/auth/`, `/api/callback/`). The preview's CMS points at the placeholder `YOUR-GITHUB-ORG/efaa-site` and has no OAuth keys, so sign-in answers 503 and nobody can edit the Elf Day repository through it. EFAA creates a repository it owns, sets `CMS_REPO`, `CMS_BRANCH`, `CMS_PATH_PREFIX`, `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` (`.env.example`), and editors with write access can publish. Drafts open a pull request (editorial workflow).
+
+## Domain and search (cutover)
+
+Don't move www.efaa.org before EFAA agrees in writing, and not before Colorado Gives Day (Dec 8, 2026).
+
+1. **Copy the PDFs in first.** Until cutover the old PDF paths 301 to the originals on www.efaa.org (WordPress). Before switching DNS, run `python3 scripts/pdfs.py` (157 files, about 245 MB), then `python3 scripts/build-url-map.py && pnpm redirects` so they become "kept".
+2. Set `PUBLIC_INDEXABLE=true` and `SITE_URL=https://www.efaa.org` in EFAA's project. That removes the robots meta tag and the preview note. The `X-Robots-Tag` header in vercel.json only matches `*.vercel.app` and `efaa.elf.rolln.ai`, so it never reaches www.efaa.org. Remove the two preview-host redirect rules too.
+3. Re-run `pnpm check:redirects https://www.efaa.org`.
+
+## Maintenance
+
+- Hours, closures, the match and the ledger: CMS. Blackbaud form ids: `src/content/settings/donate.json` and page frontmatter.
+- Dependencies are pinned (`pnpm-lock.yaml`); update with `pnpm up` and re-run `pnpm build`.
+- Backups: the content is in Git.
+- Migration scripts (`scripts/crawl.py`, `scripts/migrate/`) are a record of where each line came from. Don't re-run them after launch: the CMS owns the content.

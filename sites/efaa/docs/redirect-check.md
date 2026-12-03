@@ -1,8 +1,6 @@
 # Redirect check
 
-Checked Dec 3, 2026, 9:45 AM (America/Denver) against http://localhost:4343 with `node scripts/check-redirects.mjs http://localhost:4343`.
-
-> **Local run.** This run used `scripts/serve-local.mjs`, which serves the production build and applies `vercel.json` through Vercel's own `@vercel/routing-utils`, with the redirects ahead of the Astro adapter's trailing-slash rule as on Vercel. Re-run against https://efaa.elf.rolln.ai after the first deploy and replace this file.
+Checked Dec 3, 2026, 9:52 AM (America/Denver) against https://efaa.elf.rolln.ai with `node scripts/check-redirects.mjs https://efaa.elf.rolln.ai`.
 
 
 ## Summary
@@ -10,11 +8,12 @@ Checked Dec 3, 2026, 9:45 AM (America/Denver) against http://localhost:4343 with
 - Old paths inventoried in [url-map.csv](url-map.csv): **706**
 - Status breakdown: **280 kept**, **426 301**, **0 410**
 - Unmapped paths: **0**
-- Requests made: **1007** (each path as published, plus its opposite trailing-slash form where that applies)
-- Passed: **1007**
+- Requests made: **1716** (each path as published, plus its opposite trailing-slash form where that applies, plus the old preview host requests below)
+- Passed: **1716**
 - Failed: **0**
-- Redirects that land on the homepage: **3** (requests for /?page_id=5802, /fundraise/, which was itself a homepage URL)
+- Redirects that land on the homepage: **0**
 - Platform 308s (trailing-slash normalisation instead of a 301): **0**
+- Old preview host https://elf-efaa.vercel.app: **709** requests (every old path, plus query-string samples), **709** answered one 301 to the same path and query on https://efaa.elf.rolln.ai
 
 A pass means one of three outcomes:
 

@@ -14,7 +14,7 @@ EFAA offers a variety of housing supports. Learn more about how EFAA can help yo
 
 ### EFAA Housing Program
 
-EFAA’s Housing Program supports families with children under the age of 18 who are experiencing homelessness. We also have limited housing for older adults, 60+, living in the mountain communities. EFAA strives to help as many families as possible, but assistance is dependent on the number of units available. If you live in the **City of Boulder** and want to learn more about the program and see if you qualify, call EFAA’s front desk at [**(303) 442-3042**](tel:303-442-3042). If you live in the **Mountain Communities of Boulder County**, call [**(720) 422-7813**](tel:720-442-7813).
+EFAA’s Housing Program supports families with children under the age of 18 who are experiencing homelessness. We also have limited housing for older adults, 60+, living in the mountain communities. EFAA strives to help as many families as possible, but assistance is dependent on the number of units available. If you live in the **City of Boulder** and want to learn more about the program and see if you qualify, call EFAA’s front desk at [**(303) 442-3042**](tel:303-442-3042). If you live in the **Mountain Communities of Boulder County**, call [**(720) 422-7813**](tel:720-422-7813).
 
 For families experiencing homelessness living in:
 

@@ -1,5 +1,18 @@
 **Draft, not for merge.** Day 3 restart: Emergency Family Assistance Association (Boulder). Preview: https://efaa.elf.rolln.ai/ (noindexed). Both red teams have run and every finding is fixed (`docs/design-review.md`, `docs/security-review.md`, each with a "Fixes made" table).
 
+## Polish pass: Haydn's four notes on the teal demo (Dec 3, 2026)
+
+All four are fixed in the live build. The teal build before this pass is the tag [`efaa-v2-teal`](https://github.com/rolln-ai/elf/tree/efaa-v2-teal/sites/efaa) (`8ea93b3`). Notes: "Polish pass" in [`docs/v2/README.md`](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/README.md). Captures: [`docs/v2/after-polish/`](https://github.com/rolln-ai/elf/tree/t3/day-03-efaa/sites/efaa/docs/v2/after-polish).
+
+1. **Pathway cards** (https://efaa.elf.rolln.ai/ , under the hero): three cards with a button each: Get help, Give now (filled), See volunteer roles. Click anywhere on a card. The phone number is a tel: link. Hover: the card tints and the arrow moves. [1440](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/after-polish/pathways-1440.png), [hover](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/after-polish/pathways-hover-1440.png), [390](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/after-polish/pathways-390.png)
+2. **Our impact in 2025** (https://efaa.elf.rolln.ai/#impact-title): on the teal band, heading 60px and numbers 96px, bold lead captions, three trust badges, one source line. Scroll to it: the numbers count up once, one after another, as their gold rules draw in. [1440](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/after-polish/impact-1440.png), [390](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/after-polish/impact-390.png), [recording](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/after-polish/impact-motion-1440.mp4)
+3. **Video and story** (https://efaa.elf.rolln.ai/#watch-title): the video is the full width of the grid at 16:9 with EFAA's own poster and a labelled play control; press it and the youtube-nocookie player loads. The story under it sits on the same 12 columns, text starting on the same line as the deck, the quote mark hung. [1440](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/after-polish/video-story-1440.png), [390](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/after-polish/video-story-390.png)
+4. **Services** (https://efaa.elf.rolln.ai/get-help/#services-title): six rows, each with the same 3:2 frame and a call to action. Financial assistance has EFAA's own photograph; Resources has the brand tile. Home cards (https://efaa.elf.rolln.ai/#programs-title) have a link line each. [get help](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/after-polish/get-help-services-1440.png), [390](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/after-polish/get-help-services-390.png), [home](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/after-polish/services-1440.png)
+
+Also: the same door buttons and video layout on https://efaa.elf.rolln.ai/es/ ; the history list (https://efaa.elf.rolln.ai/announcement/) and blog lists keep one rhythm; eleven history titles lose a stray `<year>` tag.
+
+Verified on deploy `elf-efaa-mqsm1jftb-rolln.vercel.app` (`832e426`): redirects 706 paths, 1007 requests, 0 failed, 0 chains; 44 of 44 interaction checks (the earlier 22 plus 22 for this pass); every text run AA or better on seven pages at two widths (lowest 5.48:1); axe 0 violations of any level on those seven pages at 390 and 1440; mobile Lighthouse 100 / 100 / 100 on home, /es/ and donate, CLS 0, LCP 1.6 to 1.8 s. Quote typography and colour tokens unchanged.
+
 ## Palette 3, deep teal (Dec 3, 2026): shipped
 
 Haydn chose palette 3. The navy and blue are replaced by EFAA's own teal, deepened to an ink (`#0F2F33`) for text and the band and to `#0E6B62` for the filled button and focus ring, with the exact seal gold `#B1841D` for rules and marks. Tokens only, plus the shadows and photo placeholder that were navy literals. The serif build with the navy palette is the tag [`efaa-v2-serif`](https://github.com/rolln-ai/elf/tree/efaa-v2-serif/sites/efaa) (`6a170f8`). Notes: [`docs/v2/README.md`](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/README.md).
@@ -97,24 +110,24 @@ AFTER captures are in `src/content/days/efaa/captures/`, and the compare image i
 
 ## Token ledger
 
-From `python3 elf-usage.py` (7 threads, re-run Dec 3 at 1:35 PM), stored in `sites/efaa/usage.json` and synced into `src/content/days/03-efaa.json` (status `building`). Dollar figures are at public API list rates (pricing as of 2026-11-30), as a cost equivalent. The last thread was still running when this was taken, so its row is a little short.
+From `python3 elf-usage.py` (7 threads, re-run Dec 3 at 2:06 PM), stored in `sites/efaa/usage.json` and synced into `src/content/days/03-efaa.json` (status `building`). Dollar figures are at public API list rates (pricing as of 2026-11-30), as a cost equivalent. The last thread was still running when this was taken, so its row is a little short.
 
 | Role | Model | Output | Cache read | USD |
 | --- | --- | ---: | ---: | ---: |
 | Art direction | Claude Fable 5.2 | 78,498 | 6,700,880 | $8.03 |
 | Builder | Claude Opus 5.5 | 306,631 | 141,330,003 | $40.91 |
-| Builder (v2 design, typography and colour) | Claude Fable 5.2 | 254,710 | 48,276,317 | $30.27 |
+| Builder (v2 design, typography, colour, polish) | Claude Fable 5.2 | 322,256 | 61,812,183 | $37.90 |
 | Builder | Claude Haiku 5.5 | 5,509 | 81,268 | $0.01 |
 | Design review | Claude Opus 5.5 | 44,621 | 9,175,873 | $3.87 |
 | Design review | Claude Fable 5.2 | 59,696 | 8,953,157 | $7.99 |
 | Security review | Claude Opus 5.5 | 44,999 | 7,878,519 | $3.59 |
-| **Total** | | **794,664** | **222,396,017** | **$94.67** |
+| **Total** | | **862,210** | **235,931,883** | **$102.29** |
 
 | Thread | Role | USD |
 | --- | --- | ---: |
 | Builder `4313b77a` | Builder | $40.91 |
 | v2 design pass `1a28b792` | Builder | $21.59 |
-| Font swap and colour `3d848af0` | Builder | $8.68 |
+| Font, colour and polish `3d848af0` | Builder | $16.30 |
 | Art direction `b7c138d7` | Art direction | $8.03 |
 | Design review `7010c42a` | Design review | $7.99 |
 | v2 review `015d72dd` | Design review | $3.87 |

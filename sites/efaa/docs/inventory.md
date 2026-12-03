@@ -74,6 +74,7 @@ All are EFAA's own uploads, downloaded at the largest size published (`scripts/p
 | food-bank-shopping.jpg, food-bank-stocking.jpg, food-bank-volunteer-boxes.jpg, lobby-welcome.jpg, resource-navigator.jpg, swing.jpg, staff-outside.jpg | ACP_EFAA_0137, 0364-1, 0341, 1413-1, 0078, 0959, 1574 (2020/06 professional set) | EFAA media library, 2020 professional set (no names published) |
 | fhc-graduates-spring-2026.jpg | 2026/11/FHC-Spring-2026-Grads-1.jpg | Economic Empowerment page |
 | staff-2026.jpg | 2026/06/EFAA-Staff-Retreat-Group-2resize.jpg | Who We Are |
+| financial-assistance-desk.jpg | 2020/05/financial-assistance-1140x400-1.jpg | The header of EFAA's Financial Assistance page. Used for Financial assistance on the home page, /get-help/ and /es/ (added Dec 3, 2026) |
 | lights-of-december-2025.jpg, produce-volunteer.jpg, onek-portrait.jpg | 2026/11/2025-12-13-17.42.03, 2018/01/fullsizeoutput_1bf0, 2022/10/EFAA_Stills_OneKCreative_May2022_10 | Holiday Giving 2026 page; a 2018 post; the home page ("When Life Happens, EFAA Is There") |
 
 The 319 images inside migrated pages and posts are in `public/media/` (WebP, 1,600 px max), mapped in `crawl/media-map.json`. Eleven content images were already 404 on www.efaa.org and are dropped (`crawl/media-missing.txt`).

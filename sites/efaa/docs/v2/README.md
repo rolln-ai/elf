@@ -2,7 +2,7 @@
 
 Design pass of Dec 3, 2026, after Haydn's note on v1: the quote was awkwardly spaced, nothing moved, there was no video, the CTA felt separate from the header, and the site did not read as a well organised non-profit. v1 is tagged `efaa-v1` (commit `80464ab`). Live: https://efaa.elf.rolln.ai/
 
-**The live demo is built from commit `8ea93b3`** on `t3/day-03-efaa` (deploy `elf-efaa-arhn0muot-rolln.vercel.app`), with a clean working tree. Later commits on the branch change documents and the token ledger only. That build is v2 with the display face changed ("v2 typography") and the palette changed ("Palette 3, deep teal"). The rest of this file describes v2 as built at `87e8849`: where it says League Gothic, gives a display size, or names navy, blue or a colour value, those two sections replace it.
+**The live demo is built from commit `832e426`** on `t3/day-03-efaa` (deploy `elf-efaa-mqsm1jftb-rolln.vercel.app`), with a clean working tree. Later commits on the branch change documents and the token ledger only. That build is v2 with the display face changed ("v2 typography"), the palette changed ("Palette 3, deep teal") and four sections reworked ("Polish pass"). The rest of this file describes v2 as built at `87e8849`: where it says League Gothic, gives a display size, or names navy, blue or a colour value, those two sections replace it.
 
 This file replaces sections 5, 6, 8 (header, hero, doors, impact, donate, footer) and 10 of [`../art-direction.md`](../art-direction.md). Colour, type families, photographs, captions and the Spanish rules in that document still hold.
 
@@ -11,6 +11,51 @@ This file replaces sections 5, 6, 8 (header, hero, doors, impact, donate, footer
 - v2 on the live demo: [`after/`](after/) (first views at 1440, 1024 and 390; full home pages)
 - Independent review (Opus 5.5): `design-review-v2.md` on branch `t3/efaa-v2-review` (commit `4be2426`). Its 19 findings and what was done about each are under "Review fixes" below.
 - Checks: [`evidence/`](evidence/), [`lighthouse/`](lighthouse/)
+
+## Polish pass: four notes from Haydn (Dec 3, 2026, 1:43 PM)
+
+Haydn reviewed the teal demo and sent four notes. All four are in the live build. The teal build before this pass is the tag `efaa-v2-teal` (commit `8ea93b3`). Captures: [`after-polish/`](after-polish/).
+
+**1. The three doors read as text, not as links.** They are now three cards, each with EFAA's sentence and one button: Get help, Give now (filled, the same teal as Donate), See volunteer roles. The whole card opens the button's page. The phone number in the help card is its own tap-to-call link. On hover the card tints, the gold mark runs the width of the heading and the button's arrow moves 3px; under reduced motion nothing moves. On phones the buttons are full width. /es/ has the same cards (`src/components/Doors.astro`). [1440](after-polish/pathways-1440.png), [hover](after-polish/pathways-hover-1440.png), [390](after-polish/pathways-390.png), [/es/](after-polish/es-pathways-1440.png).
+
+**2. "Our impact in 2025" looked sloppy.** It is now a chapter of its own on the ink band. [1440](after-polish/impact-1440.png), [390](after-polish/impact-390.png), [recording](after-polish/impact-motion-1440.mp4).
+
+- Heading at the h1 size (60px) under a gold mark; numbers at 96px (52px on phones), up from 44px and 64px. The heading row no longer shares a line with the source.
+- Captions lead with a bold phrase ("Boulder County residents helped", "households housed", "volunteers", "of expenses went to programs") and one shorter line. Same figures, same source; nothing added.
+- The trust row is three badges: Charity Navigator (four gold stars drawn in CSS, "Four-Star Charity, 95%"), Since 1918, and 501(c)(3) with the tax ID. The source is one quiet line under them.
+- Motion: each number counts up once as it arrives, 120ms after the one before it, while its gold rule draws in from the left. The final values are in the HTML, the section's height does not change while counting, and reduced motion turns all of it off.
+- /es/ has no figures section, as before (EFAA has not published these figures in Spanish).
+- No pages were fetched for reference. The choices follow what the best annual-report impact sections share: one large number per idea, a short bold label, a single dark or tinted ground, sources and trust marks kept quiet.
+
+**3. The video and the story did not line up, and the video was not prominent.** [1440](after-polish/video-story-1440.png), [390](after-polish/video-story-390.png), [/es/](after-polish/es-video-1440.png).
+
+- The video runs the full width of the grid at 16:9 (1344 x 756 at 1440), with its heading and EFAA's sentence above it. It was 7 of 12 columns.
+- The poster is the still EFAA itself uses for this video on www.efaa.org (`EFAA_Stills_OneKCreative_May2022_10`, already in the repo as `onek-portrait.jpg`), not the YouTube thumbnail.
+- The play control is a labelled plate in the lower left corner, clear of the face: "Play video" with "Loads from YouTube when you press play" under it. The separate caption line is gone. Still a facade: nothing loads from YouTube until play, and the CSP is unchanged.
+- One 12-column grid for the whole block. The video, the story photo and the heading share the left edge; the video, the story text and the deck share the right edge; the deck, the story text and every line of the quote start on the column 7 line. The quote's opening mark hangs outside that line.
+
+**4. Services: one row had no image.** [get help 1440](after-polish/get-help-services-1440.png), [390](after-polish/get-help-services-390.png), [home cards](after-polish/services-1440.png).
+
+- On /get-help/ all six rows use the same frame: a 3:2 image in columns 1 to 4, the words from column 5. Financial assistance now has the photograph EFAA uses at the top of its own Financial Assistance page. Resources has no honest photograph (EFAA's own page uses stock), so it gets the brand tile: the gold seal on the teal ink (`src/components/BrandTile.astro`).
+- Every service has a call to action ("Learn about the food bank", "See other resources") and the whole row or card is clickable. Row captions are dropped so all six rows match; the alt text still describes each photograph.
+- The home Financial assistance card uses the same EFAA photograph instead of the appointment photo.
+- Audit of other lists: the blog list and the history list mixed rows with and without images. A mixed page now gives every row the frame, with a quiet version of the tile where there is no photograph; a page where no post has a photograph stays a plain list. Eleven history titles showed a stray `<year>` tag; fixed.
+
+**Checks on deploy `elf-efaa-mqsm1jftb-rolln.vercel.app`, commit `832e426`:**
+
+- Redirects: 706 paths, 1007 requests, 0 failed, 0 platform 308s, 0 chains.
+- Interaction checks: 44 of 44 ([`evidence/polish/states.txt`](evidence/polish/states.txt)). The earlier 22, plus: each door's button and where it goes, clicking anywhere on a card, the tel: link, hover, keyboard focus, reduced motion, full-width buttons at 390, the /es/ buttons, the count running once, the rules drawn, the shared grid edges (measured), media on all six service rows, and the service calls to action.
+- Contrast: every text run AA or better on /, /es/, /get-help/, /donate/, /get-help/food-bank/, /blog/ and /announcement/ at two widths; lowest 5.48:1 ([`evidence/polish/contrast.txt`](evidence/polish/contrast.txt)). The story's quote mark was gold on the pale ground at 3.12:1 and is now the darker gold, 6.11:1.
+- axe-core on the same seven pages at 390 and 1440: 0 violations of any level on all 14 runs ([`evidence/polish/axe.txt`](evidence/polish/axe.txt)).
+- Mobile Lighthouse 12.8.2 ([`lighthouse/polish/`](lighthouse/polish/)):
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
+| --- | ---: | ---: | ---: | ---: | --- | --- | --- |
+| [/](https://efaa.elf.rolln.ai/) | 100 | 100 | 100 | 69 | 1.8 s | 0 | 0 ms |
+| [/es/](https://efaa.elf.rolln.ai/es/) | 100 | 100 | 100 | 69 | 1.7 s | 0 | 0 ms |
+| [/donate/](https://efaa.elf.rolln.ai/donate/) | 100 | 100 | 100 | 69 | 1.6 s | 0 | 0 ms |
+
+- Quote: unchanged, Source Serif 4 in two lines at 161 widths. Colour tokens unchanged.
 
 ## Palette 3, deep teal: shipped (Dec 3, 2026)
 

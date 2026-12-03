@@ -98,23 +98,4 @@ const capId = `${id ?? variant}-caption`;
       grid-auto-columns: calc((100% - 40px) / 4.5);
     }
   }
-  /* The pickets settle: as the row enters, the shorter portraits rise the
-     last 16 px into place. Transform only; reduced motion leaves them still. */
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) and (min-width: 700px) {
-      .fence--hero .is-short {
-        animation: settle linear both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 35%;
-      }
-    }
-  }
-  @keyframes settle {
-    from {
-      transform: translateY(16px);
-    }
-    to {
-      transform: none;
-    }
-  }
 </style>

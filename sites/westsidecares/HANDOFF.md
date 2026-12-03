@@ -147,36 +147,24 @@ The Volunteer Inquiry form posts to `/api/forms/volunteer/` on this site. It che
 
 **Do not set an email provider key until the rate limit exists (security review W2).** First add a Vercel Firewall rule on the production project: path starts with `/api/forms/`, method `POST`, rate limit **5 requests per 10 minutes per IP**, action deny (429). Only then set `SENDGRID_API_KEY` or `RESEND_API_KEY` (a key limited to sending mail), `FORMS_FROM` (a verified sender on their domain) and `FORMS_TO`. Without the key the form says it isn't connected and gives the office phone and email, so nothing is lost. If spam still gets through, add a same-origin challenge (WeeCycle F9).
 
-## Climb animation (the range)
+## Climb animation: removed
 
-On the home page the green mountain band has two paler ranges behind it: the logo's ridge again, in the site's greens. They drift a few pixels against the band as it scrolls past. On screens 1100 px and wider, one fine white line draws up the band's face to the summit as you scroll: three legs and two hairpins, drawn at true proportions. On narrower screens the ranges stand alone. The footer stands on the same ridge, in the far range's pale green. Nothing else moves.
+The home page has no scroll animation. Between Dec 2 drafts it carried a "climb": walkers and signposts, then a trail with a dot, then layered ridges with a drawn trail. Haydn removed it: "Lets get rid of the scrolling animation thing, its really distracting." The hero and the green mountain band are the static design from before that work (`MountainBand.astro` and `Base.astro` as of commit `9d5dca4`). What stayed from that work:
 
-This is the fourth version (Dec 2, 2026). Haydn called v3b's dot, footsteps and pines "terrible slop". The first v4 build failed its independent review and was revised. **It is not deployed.** It waits for the next review.
+- the Neighbors layout (statements beside a pull quote);
+- the home page's spacing scale (`--section`, `--gap-block`, `--gap-head`, `--gap-text` in `global.css`);
+- three accessibility fixes (hero portrait row focusable and labelled, preview banner as a labelled `<aside>`, home Service Area as a `<section>`).
 
-- Design: [docs/climb/art-direction.md](docs/climb/art-direction.md)
-- Review: [docs/climb/design-review-v4.md](docs/climb/design-review-v4.md)
-- Measurements: [docs/climb/perf.md](docs/climb/perf.md)
-- History: [docs/climb/CHANGELOG.md](docs/climb/CHANGELOG.md)
+History and reasons: [docs/climb/art-direction.md](docs/climb/art-direction.md) and [docs/climb/CHANGELOG.md](docs/climb/CHANGELOG.md). Measurements: [docs/climb/perf.md](docs/climb/perf.md). Screenshots: `docs/climb/evidence-v4/`, made by `node scripts/home-capture.mjs` against a local build.
 
-- **It is CSS only.** No script, no images, nothing new for the Content-Security-Policy. Scroll-driven animations (`animation-timeline: view()`) move the ranges (`transform`) and draw the line (`stroke-dashoffset`). A browser without them, or a visitor with reduced motion, sees the finished picture.
-- **It is decoration.** Three `aria-hidden` layers that cannot be focused or pressed. axe reports 0 violations at 1440, 1024, 390 and 320.
-- **Files:**
-  - `src/lib/range.ts`: the switch and every shape. That covers the logo's ridge points, the smooth curves, the two ranges behind, and the trail's legs and turns (`TRAIL`), with its box and length.
-  - `src/components/MountainBand.astro`: the ranges, the trail over the band, and the band's mask.
-  - `src/components/RangeEnd.astro`: the footer's ridge, placed through the `end` slot of `Base.astro`. It also gives the footer the far green on this page only.
-  - The two tones are `--range-far` and `--range-mid` in `src/styles/global.css`.
-- **Turn it off:** `enabled: false` in `src/lib/range.ts`. The band keeps its smooth top edge, and the footer goes back to stucco. To drop only the footer's ridge, delete `<RangeEnd>` from `src/pages/index.astro`.
-- **Tune it:**
-  - `--drift` on `.landscape` in `MountainBand.astro`. The far range moves twice it: 16 px desktop, 4 px phones.
-  - `--range-far` and `--range-mid` for the tones. Keep footer text at 4.5:1 or better on `--range-far`: it is 10.1:1 and 5.45:1 now.
-  - The `animation-range` values for when the line draws.
-- **If the logo's ridge is retraced:** change `RIDGE` in `range.ts`. The band's mask, both ranges and the footer's ridge are all generated from it. Then run the check below; the trail may need its corners moved.
-- **Spacing:** the home page uses one scale from `global.css`: `--section`, `--gap-block`, `--gap-head`, `--gap-text`.
-- **Checks and evidence:**
-  - `node scripts/trail-check.mjs [url]` measures the trail against the band's words, the hours panel and the summit. It also checks drift limits, complete drawing, the footer's ridge, accessibility and sideways scroll, in Chromium at seven widths plus WebKit and Firefox.
-  - `node scripts/trail-capture.mjs` remakes `docs/climb/evidence-v4/`. With `BEFORE=<url>` it also saves that site's Neighbors section for comparison.
-  - `node scripts/trail-perf.mjs` remakes the scroll trace.
-  - All three use Playwright from the repository root.
+The only motion left on the site:
+
+- hover and focus transitions;
+- the status sentence's flip when it changes on the clock;
+- the hours rail's marker;
+- on phones, the Get Help / Give Help dock sliding up after the doors scroll away.
+
+None of it is scroll-driven decoration, and reduced motion turns the flip and transitions off.
 
 ## Old URLs and redirects
 
@@ -213,7 +201,7 @@ Every page carries a one-line "Volunteer-built preview" banner and an "About thi
 - **No vector logo** in their files; the site uses their 897 px PNG.
 - **Events:** both 2026 events (FOSA June 13, creek clean-up May 31) are past, so the Events page says nothing is upcoming. The old site still listed them as upcoming.
 - **Performance:** Lighthouse on the live host ([docs/lighthouse.md](docs/lighthouse.md)): mobile home 99 (LCP 2.0 s), Food and Financial 100, Service Area and Hours 99; desktop 100 on all four; accessibility and best practices 100.
-- **Phone home height** was 7,485 px including the preview banner and note (target 7,500). With the range it is 7,661 px, over the target (docs/climb/perf.md).
+- **Phone home height** was 7,485 px including the preview banner and note (target 7,500). It is now 7,570 px, still over the target (docs/climb/perf.md).
 - **The X/Twitter account** exists but the site doesn't show it (docs/contacts.md).
 
 ## What the build cost

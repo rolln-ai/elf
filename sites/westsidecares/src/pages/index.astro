@@ -1,16 +1,12 @@
 ---
 // Home, six sections (art-direction.md §7): statement, doors and the fence
 // line; the mountain band; Get Help; Neighbors; Give Help; the community.
-// The mountain band carries the range: the logo's ridge three times over,
-// and one fine trail up its face (docs/climb/art-direction.md, v4).
 // Every sentence is Westside CARES's own (src/content/settings/home.json).
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Doors from '../components/Doors.astro';
 import FenceLine from '../components/FenceLine.astro';
 import MountainBand from '../components/MountainBand.astro';
-import RangeEnd from '../components/RangeEnd.astro';
-import { range } from '../lib/range';
 import map from '../assets/maps/service-area.png';
 import { home, site, hours, pages, denverToday } from '../lib/data';
 import { services } from '../lib/nav';
@@ -33,7 +29,6 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
 ---
 
 <Base title="Westside CARES | Colorado Springs" description={site.summary} og="home" bodyClass="page-home">
-  {range.enabled && <RangeEnd slot="end" />}
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero__top">
       <div class="hero__words">
@@ -183,7 +178,7 @@ const pantryDays = pages.food.pantries.map((p) => ({ day: p.day, name: p.name, t
       grid-column: 7 / span 6;
     }
   }
-  :global(.landscape) {
+  :global(.band) {
     margin-top: var(--section);
   }
   .home-help,

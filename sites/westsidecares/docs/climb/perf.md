@@ -1,6 +1,35 @@
 # The climb: performance
 
-**Current version: v4, the range, revised after its review.** The first v4 build (`8ea0617`), v3b, v3, v1 and v2 are kept below as history.
+**Final: no climb.** Haydn had the scroll animation removed, and the static band from `9d5dca4` is back. The v4, v3b, v3, v1 and v2 measurements below are history.
+
+## Final static home page, measured Wednesday, Dec 2, 2026 (America/Denver), on localhost
+
+The build is served by `node scripts/serve-local.mjs` (port 4330), with Lighthouse 13.6.0 and Playwright's Chromium, three runs each. It is not deployed.
+
+### Lighthouse, home page
+
+| | Mobile, simulated | Mobile, real throttling | Desktop |
+| --- | --- | --- | --- |
+| Performance | 96, 96, 96 | 100, 100, 100 | 100, 100, 100 |
+| LCP | 2.85 s ×3 | 1.64, 1.63, 1.64 s | 0.54 s ×3 |
+| CLS | 0.0007 ×3 | 0.0415 ×3 | 0.0016 ×3 |
+| TBT | 18, 0, 0 ms | 0 ms | 0 ms |
+| FCP | 0.83, 0.79, 0.79 s | 0.80, 0.79, 0.80 s | 0.21 s |
+| Accessibility, best practices | 100, 100 | 100, 100 | 100, 100 |
+| SEO | 69 | 69 | 69 |
+
+SEO 69 is the preview's intended `noindex`. The simulated mobile LCP is Lighthouse's estimate; real throttling measures 1.64 s. The 0.0415 CLS under real throttling was the same before any v4 work.
+
+### Other checks
+
+- **axe-core 4.14.1 and 4.10.3:** 0 violations at 1440, 1024, 390 and 320. Live v3b has `region` at every width and `scrollable-region-focusable` at 390 and 320.
+- **No scroll animation:** scrolling the whole page runs no animation at 1440. At 390 the only motion is the phone dock's existing 0.2 s slide-in (document clock, not a scroll timeline). Reduced motion and no-JS show the same page.
+- **Redirects:** `node scripts/check-redirects.mjs http://localhost:4330` found 1,070 paths, 1,629 requests, 0 failed, 0 platform 308s. The script fails any chain, so 0 failed means 0 chains. [../redirect-check.md](../redirect-check.md) still records the live-host run.
+- **Build checks:** `pnpm check` 0 errors, 0 warnings (3 existing deprecation hints). `node scripts/tests/status.test.mjs`: 9 cases pass.
+- **Config:** `vercel.json` is identical to `9d5dca4`, so the CSP and every redirect are unchanged.
+- **Page height:** 6,188 px at 1440, 6,401 at 1024, 7,570 at 390, 8,295 at 320. No sideways scroll.
+
+---
 
 ## v4 after the review, measured Wednesday, Dec 2, 2026 (America/Denver), on localhost
 

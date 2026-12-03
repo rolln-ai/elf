@@ -2,6 +2,20 @@
 
 All on Wednesday, Dec 2, 2026 (America/Denver), branch `t3/day-02-westsidecares`.
 
+## Final: no climb (not deployed; waiting for a spacing review)
+
+Haydn: "Lets get rid of the scrolling animation thing, its really distracting." The round-2 review of v4 is cancelled.
+
+- Removed every scroll animation and climb layer:
+  - the v4 ridges, the trail, the footer's ridge and the green footer;
+  - `RangeEnd.astro`, `src/lib/range.ts` and the range tokens;
+  - the `page-end` wrapper and `end` slot in `Base.astro`;
+  - the hero portraits' scroll-driven "settle";
+  - `scripts/trail-*.mjs`.
+- Restored `MountainBand.astro` and `Base.astro` from `9d5dca4`, byte for byte: the static band as it was before the climb.
+- Kept the Neighbors layout, the spacing scale and the axe fixes.
+- Added `scripts/home-capture.mjs` for the static evidence in `evidence-v4/`. The trail frames and videos were deleted.
+
 ## v4, after its independent review (not deployed; waiting for the next review)
 
 The review ([design-review-v4.md](design-review-v4.md)) failed `8ea0617` on craft, reference fit, slop and two axe violations. The ridges stay; the trail and the closing ridge were redone.

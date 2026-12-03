@@ -1,6 +1,34 @@
 # The climb: art direction
 
-**Current version: v4, "the range" (this section), revised after its independent review ([design-review-v4.md](design-review-v4.md)).** v3 and v3b (the margin trail) and v1 and v2 (the walkers, signposts and cairn) are kept below as history. None of them is in the build.
+**Final decision (Wednesday, Dec 2, 2026): there is no climb.** Haydn, after seeing the v4 work: "Lets get rid of the scrolling animation thing, its really distracting." Every scroll animation is gone from the site. The home page's hero and green mountain band are back to the static design he liked before the climb work, as of commit `9d5dca4`. The spacing and accessibility work from v3 and v4 stays. The v4, v3 and v1/v2 sections below are kept as history. None of them is in the build.
+
+## Final state
+
+### Removed
+
+- **The v4 range:** the two parallax ridges behind the band, the trail drawn up its face, the footer's ridge edge and the home-only green footer. Deleted `src/components/RangeEnd.astro`, `src/lib/range.ts` and the `--range-far` and `--range-mid` tokens.
+- **The `page-end` wrapper and `end` slot** in `src/layouts/Base.astro`. They existed only for the climb, so `Base.astro` is back to its `9d5dca4` version.
+- **The hero portraits' "settle".** The two shorter portraits used to rise their last 16 px as the row scrolled in. It was part of the original build, not the climb, but it was a scroll-driven animation, so it went too. Its resting position is the same as the static layout.
+- **The climb's scripts:** `scripts/trail-capture.mjs`, `trail-check.mjs` and `trail-perf.mjs`.
+- **Everything from v1 to v3b was already gone:** walkers, cairn, signposts, the dot, footsteps, pines, contours, `Stage.astro`, `Summit.astro`, `src/lib/trail.ts`, `src/lib/climb.ts` and `src/scripts/climb.ts`.
+
+A grep of `src/`, `public/` and the built site finds no walker, cairn, signpost, trail, summit, stage, footstep, pine, contour, climb or range code, and no `animation-timeline`, `view-timeline` or `animation-range`. The only matches are the word "trails" in three 2019 news posts and the fonts' `ascent-override`. Scrolling the whole home page in Chromium runs no animation at 1440. At 390 the only motion is the phone dock's existing 0.2 s slide-in when the doors scroll away (design review B1). That runs on the document clock, not a scroll timeline.
+
+### Restored
+
+- `src/components/MountainBand.astro` is checked out from `9d5dca4`, byte for byte. That brings back the band's original traced ridge mask (straight segments between the traced points, as before), its grain, gradient and light sweep, the status sentence, the hours rail and the hours panel.
+- The hero markup was never changed by the climb work. The band again sits one `--section` gap under the portrait caption, as in `9d5dca4`.
+- Checked against the pre-climb capture committed at `9d5dca4` (`docs/design-review-evidence/home-1440-full-after.jpg`, `home-390-full-after.jpg`): the hero and band match. The only differences on the page are the spacing work below.
+
+### Kept
+
+- **Neighbors:** the 12-column grid. The three statements are rows in columns 1 to 6. Kristy Milligan's remark is a real pull quote in columns 8 to 12, centered on the statements from 1100 px and set at up to 44 px. The last statement has no rule under it, and the attribution is balanced at 320.
+- **Spacing:** one scale (`--section` 128/92/56 px at 1440/1024/390, `--gap-block`, `--gap-head`, `--gap-text`). Get Help and Give Help go two-column from 900 px. The sign-up link sits beside the history. There is one section gap above the footer, not two.
+- **Accessibility:** the hero portrait row is focusable and labelled, the preview banner is `<aside aria-label="Preview notice">`, and the home Service Area block is a `<section>`. axe reports 0 violations.
+
+---
+
+# History: v4 (removed)
 
 ## v4. The range
 

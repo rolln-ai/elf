@@ -1,5 +1,13 @@
 # Westside CARES climb v4: independent design review
 
+> **Outcome:** superseded. After this review, Haydn decided to remove the scroll animation altogether ("Lets get rid of the scrolling animation thing, its really distracting"). The round-2 review was cancelled.
+>
+> - **Removed:** the trail and the ranges, the subject of findings (a) to (d) and items 1 to 5.
+> - **Kept:** the axe fixes (items 6 and 7) and the Neighbors fixes (item 8).
+> - **Restored:** the band, to its static `9d5dca4` design.
+>
+> See [art-direction.md](art-direction.md), "Final state".
+
 - **Reviewed:** commit `8ea0617` on `t3/day-02-westsidecares`, served locally (not deployed).
 - **Reviewer:** Claude Fable 5.2, independent of the builder.
 - **Date:** Wednesday, Dec 2, 2026 (America/Denver).

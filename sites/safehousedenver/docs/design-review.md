@@ -1,0 +1,221 @@
+# SafeHouse Denver design review (independent red team)
+
+- Reviewer: `Elf Day: safehousedenver design review`, Claude Fable 5.2. I did not build this site and changed no code.
+- Date: Thursday, Dec 3, 2026 (America/Denver), about 3:00 to 3:45 AM.
+- Reviewed: the running demo at https://safehousedenver.elf.rolln.ai/ (it answered partway through the run; https://elf-safehousedenver.vercel.app/ now 301s to it). Build branch `t3/day-03-safehousedenver` at `dd7ca9c`.
+- Compared against: https://www.safehouse-denver.org/ (links, figures and tax-credit text fetched live).
+- Method: Playwright 1.65 (Chromium), 19 pages × 320 / 390 / 768 / 1440 × light and dark = 152 page loads; axe-core 4.14 at 390 and 1440 in both schemes; separate runs for quick exit, keyboard, JavaScript off, reduced motion, 200% and 400% zoom, the donate panel, and every outbound link. Lighthouse 13.6 mobile on four pages.
+- Evidence: [design-review-evidence/](design-review-evidence/) holds the screenshots, the raw JSON (`sweep.json`, `behave.json`, `extra.json`, `links.json`, `lighthouse.json`) and the scripts that produced them (`scripts/`).
+
+## Verdict
+
+The safety work is solid and the build keeps to the art direction: quick exit, crisis line, no third-party requests, no animation, AAA contrast in both schemes, Lighthouse 100. **Two high findings block ship:** the top of every page breaks when a phone is zoomed to 200%, and the donate button sits about two screens below the top of the donate page on both phone and desktop. Eleven medium and nine low findings follow.
+
+## What passed
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Quick exit visible, top right, on every page | Pass, 152 of 152 loads. 8px from the top, one gutter from the right, 44px tall, at the top and at three scroll positions | `sweep.json` |
+| Quick exit never covered | Pass. Nothing sits over it: preview note, safety strip, call bar, open menu drawer | `sweep.json`, [menu-open-390.png](design-review-evidence/menu-open-390.png) |
+| Overlay is instant | Pass. Overlay shown, title set to "Weather" and `location.replace` called in 0.8 ms, no transition or animation | `behave.json` `exit_click_*` |
+| Esc×2 and Shift×3 | Pass, including with the menu open. Two Escapes 1.2 s apart do not fire. Shift+Tab three times does not fire | `behave.json` |
+| JavaScript off | Pass. The button is a plain link to weather.gov with `rel="nofollow noreferrer"`. The menu still opens | [nojs-menu-390.png](design-review-evidence/nojs-menu-390.png) |
+| Skip link | Pass. First Tab stop is "Quick exit: leave this site now", second is "Skip to content" | [focus-first-390_.png](design-review-evidence/focus-first-390_.png) |
+| Crisis line on every page | Pass. `tel:+13033189989` is in view at the top and at every scroll position on all 152 loads: the fixed chip from 860px, the call bar below it | `sweep.json` |
+| Three doors, help first | Pass. Order and labels follow the art direction | [home-1440-light.png](design-review-evidence/home-1440-light.png) |
+| One filled button per view | Pass. Never more than one plum fill in any viewport, at any scroll position | `sweep.json` |
+| No scroll-driven or decorative animation | Pass. No `@keyframes`, `animation`, scroll or view timelines, `IntersectionObserver`, scroll listeners or `requestAnimationFrame` in any CSS or JS served. `getAnimations()` was empty on every load. The only transitions are 80 to 120 ms colour and press states | `extra.json` `scan` |
+| Reduced motion | Pass. Every transition is 0 s | `behave.json` `reduced` |
+| Third-party requests and cookies | Pass. None on any page, including help pages. No local or session storage. CSP is `default-src 'self'` | `sweep.json` |
+| No victim imagery, nothing that locates a shelter | Pass. The only images served are the logo, one campaign card on `/eoy-appeal/` and news-post photos. No maps, no iframes, no address | `sweep.json` `imgs` |
+| Different from Day 1 and Day 2 | Pass. No mountain, no green band, no gradient, no photo first screen. Literata and Hanken Grotesk, a 58px statement, hairline rules | screenshots |
+| Figures match the source | Pass. 6,202, 7,761 and 807 with their 2023 sentences are on the live home page. The seven impact amounts and the tax-credit paragraph match the live donate page word for word | live fetch, Dec 3 |
+| Donate, in-kind and event links | Pass. Every link on the live donate, in-kind, events and appeal pages is on the rebuild and answers 200 (DonorPerfect one-time and monthly, Colorado Gives, both Amazon lists, King Soopers, Givebutter, four workplace campaigns, the HCTC document). Facebook returns 400 to scripts only | `links.json` |
+| axe | Pass. Zero serious or critical in light and dark. One moderate (`region`, the two skip links) | `sweep.json` |
+| Contrast | Pass in light and dark (axe `color-contrast` clean, and the art direction's ratios hold) | `sweep.json` |
+| Headings, landmarks, `lang` | One `h1` per page, `main` and `nav` present, `lang="es"` on `/es/`. One order problem on donate (finding 14) | `sweep.json` `struct` |
+| No horizontal scroll | Pass at 320, 390, 768 and 1440 | `sweep.json` |
+
+### Lighthouse, mobile, against safehousedenver.elf.rolln.ai
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `/` | 100 | 100 | 100 | 69 | 0.8 s | 0.001 | 0 ms |
+| `/im-experiencing-abuse/` | 100 | 100 | 100 | 69 | 0.9 s | 0 | 0 ms |
+| `/donate/` | 100 | 100 | 100 | 69 | 1.0 s | 0 | 20 ms |
+| `/es/` | 100 | 100 | 100 | 69 | 0.9 s | 0 | 0 ms |
+
+SEO is 69 only because the demo is `noindex` (the single failed audit is `is-crawlable`). Pages weigh 103 to 159 KB.
+
+## Findings
+
+### High
+
+**1. Zoomed to 200% on a phone, the top of every page collapses.**
+At a 195px viewport (a 390px phone at 200%), the preview note is 1,352px tall with one letter per line, the safety strip adds 331px, and the `h1` starts 1,821px down. The page also scrolls sideways by 95px. Cause: `.demo-note` and `.safety-strip__inner` reserve `9.5rem` on the right for the exit button, which leaves 3px of text width at 195px. Setting the root font to 200% at 390px gives the same result. The exit button and the call bar still work.
+Evidence: [phone-zoom200-195px_.png](design-review-evidence/phone-zoom200-195px_.png), [text200-390-home.png](design-review-evidence/text200-390-home.png), `extra.json` `phone200/`.
+Fix: below about 300px of available width, stop reserving space beside the button. Give the note and the strip `padding-top: 60px` and no right padding so the text runs full width under the button. Keep the reserve in `px`, not `rem`, where it stays.
+
+**2. The donate button is about two screens down on the donate page.**
+The panel is 1,514px tall at 1440, so "Donate $100" sits at y=1,584 on a 900px screen and the sticky panel never fits in view. At 390 the button is at y=2,061 and the page is 9,131px long. The first screen of the donate page has no filled button at any width. Each of the four open amounts carries a full sentence, which is what makes the panel tall, and the same sentences are repeated in the table beside it.
+Evidence: [donate-1440-light.png](design-review-evidence/donate-1440-light.png), [donate-390-light-full.png](design-review-evidence/donate-390-light-full.png), `extra.json` `donate1440`.
+Fix: in the panel show the amount and its bold line only (the sentences stay in "What Your Gift Supports"), and put amounts in two columns on phones. Target: the Donate button in view at 1440×900 and within one scroll at 390×844.
+
+### Medium
+
+**3. The chosen amount is not passed on, and the panel says so in its first sentence.**
+The button reads "Donate $250" but links to the plain DonorPerfect form with no amount. The panel opens with "You choose your amount there", which makes the picker feel like a dead step.
+Fix: test whether the DonorPerfect form accepts an amount in the URL and pass it. If it doesn't, label the button "Continue to give $250" and drop "You choose your amount there" from the top.
+
+**4. No wallet slot; the panel opens with what is not available.**
+The art direction and the brief put a wallet slot first. The builder found that SafeHouse's forms take cards only and wrote "Apple Pay and Google Pay aren't available on it yet" as the panel's second sentence. That is honest, and it is also a negative as the lead of a donate panel.
+Fix: move the sentence to the fine print under the button. Keep the HANDOFF item asking SafeHouse to switch wallets on. Do not add fake wallet buttons.
+
+**5. The tax-credit line computes claims SafeHouse does not make, and has a money bug.**
+- "$62.5 back on $250" (should be $62.50). `toLocaleString` is called with only `maximumFractionDigits`.
+- Monthly shows "$25 back on $100 each month", and "Other amount" computes a credit for any figure ("$308.64 back on $1,234.57"). SafeHouse publishes the 25% rule and three worked rows, not a calculator.
+- The claim is sourced to SafeHouse's own page and Word document only. There is no link to the state programme page (https://doh.colorado.gov/hctc), which `research-notes.md` already cites.
+- Their news post says "Donate $500 or more" for the same credit while the donate page says $100. Both are their words; the rebuild shows both.
+Fix: format with two decimals when the value is not whole. Keep "if your gift qualifies". Add the state link beside "How it works". Ask SafeHouse which threshold is current and list it in HANDOFF.
+
+**6. Keyboard focus is hidden under the call bar on phones.**
+Tabbing through the home page at 390, eleven stops land fully behind the fixed call bar (911, Ways to give, All news, and eight footer links). This fails WCAG 2.2 2.4.11.
+Evidence: `extra.json` `focusObscured390`.
+Fix: `html { scroll-padding-bottom: calc(var(--callbar-height) + 16px) }` below 860px.
+
+**7. The Back button after a quick exit returns to the site.**
+`location.replace` only replaces the current entry. After home → "I'm experiencing abuse" → exit, Back shows the SafeHouse home page. With JavaScript off, Back returns to the help page itself. "What the button can't do" on `/browse-safely/` quotes NNEDV on browser history but does not say this plainly.
+Evidence: `behave.json` `exit_click_390` (`afterBack`), `nojs`.
+Fix: add one sentence there: the Back button can still show pages opened before the last one, so close the tab too. Optional: on help pages, follow internal links with `location.replace` so only one entry exists. That costs the Back button inside the site, so it is SafeHouse's call.
+
+**8. The preview note and safety strip take a quarter to nearly half of a phone's first screen.**
+They take 209px at 390 (25% of 844) and 278px at 320 (43% of 640). The strip runs five to seven lines where the art direction asked for two, because it now carries the Hotline's longer sentence in a column narrowed by the exit button. At 320×640 the statement is the only content on the first screen.
+Evidence: [home-320-light.png](design-review-evidence/home-320-light.png), `extra.json` `geo320`, `geo390`.
+Fix: on phones shorten the strip to the link alone ("Safety alert: how to browse more safely") and cut the preview note to one line. Part of this goes away at cutover when the note is removed.
+
+**9. Several targets are under 44px, including the crisis number.**
+The large crisis-number links are 31px tall (home panel, help aside, footer). Footer links are 36px. The language switch and the One time / Monthly toggle are 40px. "How it works" in the tax note is 20px. The art direction sets a 48px minimum.
+Evidence: `sweep.json` `small`.
+Fix: `min-height: var(--tap)` with `display: inline-flex` on the number links, footer links, `.lang-switch a` and `.freq label`.
+
+**10. `/es/` opens with an English note, and the draft labels do not cover everything.**
+A Spanish reader's first screen is an English paragraph about drafts, and the Spanish statement starts about 700px down at 390. The art direction said not to machine-translate and to ship "needs translation" markers. The builder shipped machine-assisted drafts marked "Borrador", which is labelled honestly. Unmarked strings that are also not SafeHouse's translation: "Llamar 24/7", "Línea de crisis las 24 horas", "Salir del sitio", "Menú", the service list and the paragraph under it, and the skip links. The route does reach help and the hotline: the call bar, the number, 911 and the national line are all there.
+Evidence: [es-390-light.png](design-review-evidence/es-390-light.png).
+Fix: move the note below the crisis panel and write it in Spanish first, English second. Mark the service list and its paragraph "Borrador". Keep interface strings unmarked but list them in HANDOFF's strings-to-approve.
+
+**11. At desktop zoom the fixed elements take 26% to 46% of the screen.**
+At 1440 zoomed 200% (720×450) the exit row and call bar cover 26% of the viewport. At 1280 zoomed 400% (320×256) they cover 46%.
+Evidence: [zoom400_of_1280_.png](design-review-evidence/zoom400_of_1280_.png), `behave.json` `zoom*`.
+Fix: `@media (max-height: 480px) { .callbar { position: static } }`. The exit button stays fixed.
+
+**12. With the menu open, the crisis line is not on screen.**
+The drawer covers the call bar and has no number of its own. It also has no focus trap and does not lock page scroll.
+Evidence: [menu-open-390.png](design-review-evidence/menu-open-390.png), `behave.json` `menu390`.
+Fix: put "24-Hour Crisis Line (303) 318-9989" as a `tel:` link in the drawer's top row, left of the exit button.
+
+**13. The home first screen at 1440 leaves the right column half empty.**
+The call panel is bottom-aligned as specified, which leaves about 180px of blank paper above it beside the roofline, and "What we do" and "From the News/Blog" each leave a four-column gap under a short heading. This is the art direction's "too plain" risk. It reads as unfinished to me, more than quiet.
+Evidence: [home-1440-light-full.png](design-review-evidence/home-1440-light-full.png).
+Fix: top-align the call panel with the statement's first line, or raise the number to the 44px Phone size in the spec (it renders smaller than the statement's weight suggests). No ornament is needed.
+
+### Low
+
+**14.** Donate page heading order: the panel's `h2` "Make a gift" comes before the `h1` in the DOM, and on phones the `h1` "Ways to Give" is 2,334px down. Fix: put the page head first in the DOM and order the panel visually.
+
+**15.** On desktop the fixed crisis chip and exit button straddle the dark preview note and the linen strip, and the note's text starts at x=52 while everything else starts at x=144. Fix: put the note's content in `.wrap`, and make the note at least 60px tall or the strip's top padding match.
+
+**16.** In the body of "I'm experiencing abuse", "Call 911" in the danger note and "303-318-9989" in the first paragraph are plain text. Fix: make both `tel:` links.
+
+**17.** Clearing "Other amount" leaves no amount selected and the button reads "Donate". Fix: fall back to the last chosen amount.
+
+**18.** `src/assets/photos/` holds about 25 unused files, most of them Unsplash stock, including `mother-and-daughter.jpeg`, `kiss-goodnight.jpg` and `mom-and-two-girls.jpg`. None is served. Fix: delete them so an editor cannot publish one.
+
+**19.** News-post images have empty `alt` (cover and inline on `/news/word-of-thanks/`). Fix: add alt text in the CMS field, or keep empty only for covers that repeat the title.
+
+**20.** axe `region` (moderate): the two skip links sit outside a landmark. Acceptable. Wrapping them in the header would clear it.
+
+**21.** The live in-kind page publishes a staff email (`droberts@…`) that the rebuild drops in favour of the General Information Line. That follows the playbook (no staff emails without consent), but `inventory.md` does not record the decision. Fix: add one row.
+
+**22.** The 2023 figures have no source or date line beside them, and they are three years old in December 2026. They are SafeHouse's own. Fix: ask SafeHouse for current figures, and list it in HANDOFF.
+
+## Art direction: does the build honour it?
+
+Yes, with these departures:
+
+| Art direction | Build | Finding |
+| --- | --- | --- |
+| Wallet slot on top of the donate panel | Omitted, with a sentence saying wallets are not available | 4 |
+| Safety strip: "Websites leave a trail.", two lines at 390 | The Hotline's sentence with credit, five to seven lines | 8 |
+| No call bar on donate | Call bar shown as an outline button. This fits the brief's "every page" better, and still one fill | none |
+| Spanish: placeholders only, no machine translation | Machine-assisted drafts marked "Borrador" | 10 |
+| Minimum target 48px | Several at 31 to 40px | 9 |
+| Panel stays in view at 1440 | Panel is taller than the screen | 2 |
+| Drawer never covers the quick exit | Holds | none |
+| Roofline once per page | Holds: home and `/es/` only | none |
+
+Tokens hold: 4px spacing ladder, radius 4 / 8 / 12 / 16 / pill, tabular figures on phone numbers, money and dates, sentence-case headings, no shadows other than the exit ring and focus ring.
+
+## Brand rationale (swap test)
+
+The rationale in `art-direction.md` section 2 stands, and the build matches it. The statement is their sentence. The roofline is the gable from their logo and appears once. Plum is the only fill, and only on the most useful action. Night colours exist for a safety reason that belongs to this audience. Literata sets their words at reading size. Hanken Grotesk fails the swap test alone, as the art direction admits, and earns its place on the phone number. Nothing from the style board is used, for the reasons given in `style-board-entry.md`. I agree.
+
+## AI-slop audit (BUILD_STANDARD, run in full)
+
+| Banned pattern | Result |
+| --- | --- |
+| Purple, blue or indigo gradients, glowing blobs | Pass. No gradient in any stylesheet |
+| Glassmorphism | Pass. No blur, no translucency |
+| Centred hero, three icon cards, CTA band | Pass. Left-aligned split, three text doors with rules, no band |
+| Emoji or checkmark bullets | Pass |
+| Inter or system fonts only | Pass |
+| Sparkles, stars, orbs | Pass |
+| Stock marketing copy, em-dash prose | Pass. Copy is theirs. New strings are listed in HANDOFF for approval |
+| Uniform rounded cards with soft shadows | Pass. One boxed panel on the site |
+| Fake testimonials or stats, abstract 3D | Pass. Figures verified against the live site |
+| Generic animation | Pass. None exists |
+
+Standing checks:
+
+| Check | Result |
+| --- | --- |
+| Nothing generic or "AI future" | Pass |
+| Balance, no dead gaps | Partly. Finding 13 |
+| Every step has a heading | Pass |
+| No marquees | Pass |
+| Generous spacing under the header | Pass: 80px at 1440, 40px at 390 |
+| Phone first screen not jammed | Partly. The content is calm, but the note and strip crowd it. Finding 8 |
+| Doors stack below 1100px | Pass |
+| Captions and crossfades never overlap | Not applicable. None exist |
+| Accents do not recolour type | Pass |
+
+## Science-led check
+
+| Rule | Status |
+| --- | --- |
+| Lead with people | Overridden on help pages by the DV playbook. Correct |
+| Concrete impact of one gift | Met: their seven-amount ladder |
+| Gift framing | Button says "Donate", copy says "gift". As agreed |
+| Precise numbers | Met: 6,202, 7,761, 807. Dated 2023 (finding 22) |
+| Three related claims | Met in their statement |
+| Recommended mid amount | Met: $100 preselected |
+| Explicit renewal | Met: "$100 every month until you cancel" |
+| Public sharing, names | Not applied. Correct |
+
+## Playbook DV checklist (section F)
+
+| Item | Result |
+| --- | --- |
+| Exit visible at 390 and 1440 on all pages, never overlapped | Pass |
+| Esc×2 and Shift×3 with a drawer open; skip link first | Pass |
+| Back button after exit does not return to the site | **Partly.** It does not return to the exited page, but it returns to the site's earlier page. Finding 7 |
+| Only first-party requests on help pages; no cookies | Pass |
+| No staff emails or names without consent; no shelter location | Pass. One role address (community education) is kept from their site. EXIF was not checked |
+| Spanish switch present; items listed in HANDOFF | Pass, with finding 10 |
+| Crisis number tappable on every page; 911 on help pages | Pass, with finding 16 |
+
+## Not checked
+
+- Physical devices and real screen readers. Widths were emulated in Chromium only.
+- EXIF on the served images.
+- Whether DonorPerfect accepts an amount in the URL (finding 3).
+- The CMS admin and the forms' server side, which belong to the security review.

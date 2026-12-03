@@ -4,14 +4,15 @@ A volunteer-built rebuild of [www.efaa.org](https://www.efaa.org/) for Elf Day (
 
 ## v2 design pass (Dec 3, 2026)
 
-The design was redone the same day after Haydn's review. v1 is recoverable at the git tag **`efaa-v1`** (commit `80464ab`). Full notes, the three hero comps, before and after captures and the checks are in [docs/v2/README.md](docs/v2/README.md).
+The design was redone the same day after Haydn's review. v1 is recoverable at the git tag **`efaa-v1`** (commit `80464ab`). Full notes, the three hero comps, before and after captures and the checks are in [docs/v2/README.md](docs/v2/README.md). An independent review followed (19 findings, on branch `t3/efaa-v2-review`); every one is answered in that file under "Review fixes". The live demo is built from commit `87e8849`.
 
-- **Header.** A utility row (today's hours, Hours & location, phone, News, English / Español) and a main row (Food bank, Ways to give, Volunteer, About, Blog, then Get help and a filled Donate). The main row sticks and condenses on scroll.
-- **Hero.** Telma's words in white on an ink band, her photograph breaking out of the band, and a give card on the band's edge: Monthly pre-selected, $25 / $50 / $100, "Give $50 monthly". The card hands the choice to /donate/, where EFAA's Blackbaud form opens with it.
+- **Header.** A utility row (today's hours, Hours & location, phone, News, English / Español) and a main row (Food bank, Ways to give, Volunteer, About, Blog, then Get help and a filled Donate). Donate is filled on every page, English and Spanish. Ways to give goes to /donate/funds/. The main row sticks and its bar condenses from 84px to 60px on scroll. On phones the whole header is 118px and the phone number is always one tap away.
+- **Hero.** Telma's words in white on an ink band, her photograph breaking out of the band, and a give card on the band's edge: Monthly pre-selected, $25 / $50 / $100, "Give $50 monthly". One press opens EFAA's real Blackbaud form on /donate/ with that amount and frequency filled in (`/donate/?frequency=monthly&amount=50&open=1`). The form cannot load on the home page itself, because only the donate routes' CSP allows Blackbaud. Without JavaScript the card is a plain form to /donate/.
 - **Proof band.** 7,921 people, 95 households housed, 589 volunteers and 89% of expenses to programs, each from the 2025 Annual Report, with the Charity Navigator rating and "Since 1918". Edit in the CMS (Home page, proof numbers). Only use figures EFAA has published.
-- **Our services.** Four cards with EFAA's photographs. **Donate band** near the end with the full ledger, the Colorado Gives match (hides itself after Dec 8) and the tax credit. **Partners** by name, as on www.efaa.org.
-- **Motion.** Reveals, hover and press states, count-up, selection feedback, the condensing header. `public/js/motion.js`, 4.6 KB, no library. All of it stops under reduced motion and the page reads the same without JavaScript.
-- **Inside pages** use the same ink band; help pages carry their action in a white card on it.
+- **Our services.** Four cards with EFAA's photographs. The Financial assistance card uses the appointment photograph (a resource navigator with a family) because EFAA has no photograph of that program; send one if there is a better fit. **Donate band** near the end with the full ledger, the Colorado Gives match (hides itself after Dec 8) and the tax credit. **Partners** by name, as on www.efaa.org.
+- **Motion.** The proof numbers count up as they are revealed, the service cards and the video and story blocks rise in, gift amounts answer a choice, the header condenses. Nothing else fades and the hero renders at once. `public/js/motion.js`, 5.2 KB, no library. All of it stops under reduced motion and the page reads the same without JavaScript.
+- **Inside pages** use the same ink band with the page's photo in a 5:4 frame; help pages carry their action in a white card on it. To set where a photo is cropped, add `position` (for example `32% 30%`) to its entry in `src/lib/page-photos.ts`.
+- **Charity Navigator.** The home page prints "Four-Star Charity, 95%" as text with a link to EFAA's profile (`donate.json`, `proof`). Recheck the score after each new Form 990.
 
 ### Video
 

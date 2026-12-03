@@ -2,11 +2,14 @@
 
 Design pass of Dec 3, 2026, after Haydn's note on v1: the quote was awkwardly spaced, nothing moved, there was no video, the CTA felt separate from the header, and the site did not read as a well organised non-profit. v1 is tagged `efaa-v1` (commit `80464ab`). Live: https://efaa.elf.rolln.ai/
 
+**The live demo is built from commit `87e8849`** on `t3/day-03-efaa` (deploy `elf-efaa-427pg71q3-rolln.vercel.app`), with a clean working tree. Later commits on the branch change documents only.
+
 This file replaces sections 5, 6, 8 (header, hero, doors, impact, donate, footer) and 10 of [`../art-direction.md`](../art-direction.md). Colour, type families, photographs, captions and the Spanish rules in that document still hold.
 
 - Comps and the pick: [`comps/README.md`](comps/README.md), [`comps/contact-sheet.png`](comps/contact-sheet.png)
 - v1 as it was: [`before/`](before/)
 - v2 on the live demo: [`after/`](after/) (first views at 1440, 1024 and 390; full home pages)
+- Independent review (Opus 5.5): `design-review-v2.md` on branch `t3/efaa-v2-review` (commit `4be2426`). Its 19 findings and what was done about each are under "Review fixes" below.
 - Checks: [`evidence/`](evidence/), [`lighthouse/`](lighthouse/)
 
 ## What changed
@@ -14,25 +17,27 @@ This file replaces sections 5, 6, 8 (header, hero, doors, impact, donate, footer
 | Haydn's point | v1 | v2 |
 | --- | --- | --- |
 | The quote is awkwardly spaced | 152px at 0.9 leading, mark indented with the text, three ragged lines at 1024 | 116 / 85 / 56px at 1.0 leading, two hand-set lines, the opening mark hung in gold outside the text edge, attribution 18px under it |
-| No nice animations or videos | None; the video was a text link | Entrance reveals, hover and press states, count-up on the proof numbers, selection feedback on gift amounts, a header that condenses. EFAA's own video plays in the page from a facade |
+| No nice animations or videos | None; the video was a text link | The proof numbers count up as they are revealed, the service cards and the video and story blocks rise in, gift amounts answer a choice, the header condenses. EFAA's own video plays in the page from a facade |
 | The CTA feels separate from the header | One Donate button in the header, the form a screen further down | The give card sits on the edge of the hero band and laps over the photo. Header: Get help (outline) and Donate (filled) |
 | Doesn't say "well organised non-profit I should help" | White page, hairlines, impact as one sentence | Utility row and main nav, ink and mist bands, a proof band with four sourced numbers and the Charity Navigator rating, a four-card services grid, a donate band, partners by name |
 
 ## Structure
 
-**Header.** A utility row (today's hours with an "open" dot, Hours & location, the phone, News, English / Español) and a main row (logo, Food bank, Ways to give, Volunteer, About, Blog, then Get help outline and Donate filled). The main row sticks once the utility row has scrolled off and condenses from 84px to 60px. Its outer box keeps its height, so nothing below moves. Under 1100px the nav moves into Menu; under 860px the utility row is "Get help", the phone and the language switch. On short or heavily zoomed screens (under 520px tall) the header does not stick.
+**Header.** A utility row (today's hours with an "open" dot, Hours & location, the phone, News, English / Español) and a main row (logo, Food bank, Ways to give, Volunteer, About, Blog, then Get help outline and Donate filled). The main row sticks once the utility row has scrolled off, and its bar condenses from 84px to 60px over 220ms. The bar's outer box (`.head`) keeps its 84px, so nothing below moves; measure `.head__bar`, not `.head`. Under 1100px the nav moves into Menu.
 
-"Get help" is not repeated as a nav link at desktop width because the outline button is beside the nav. It is the first item in the Menu.
+On phones the chrome is 118px in all (it was 163px): a one-line preview note, a 36px utility row (the phone number as a tap-to-call link, Get help, the language switch) and a 56px bar. At 320 the row keeps the phone number and drops Get help, which is in the Menu and is the first door on the page. On short or heavily zoomed screens (under 520px tall) the header does not stick.
+
+Get help is the outline button and is not repeated as a nav link at desktop width (decided). Ways to give goes to /donate/funds/, EFAA's own "Ways To Give" page.
 
 **Home, in order.** The ink band (Telma's words, her photo, the give card). Three doors, help first. Proof band. Our services. EFAA's video and Andrew "Que" Jones's story. The donate band. Participant stories. Food bank hours. Partners by name. The story is still above the statistics.
 
-**Inside pages.** The same ink band, smaller: the page title in white, EFAA's sentence, the page's photo breaking out of the band on the right. On help pages the action (request form or reservation, hours, phone, address) is a white card on the band.
+**Inside pages.** The same ink band, smaller: the page title in white, EFAA's sentence, and the page's photo in a 5:4 frame inside the band on the right. On help pages the action (request form or reservation, hours, phone, address) is a white card on the band. The body starts 56px under the band.
 
-**/es/.** The same layout with EFAA's Spanish. The card on the band is help first (the phone and Recibir Ayuda, the one filled action there). The proof band is left out because EFAA has not published the 2025 figures in Spanish. The video is EFAA's own Spanish video.
+**/es/.** The same layout with EFAA's Spanish. The card on the band is help first (EFAA's eligibility sentence, the phone, Recibir Ayuda). The proof band is left out because EFAA has not published the 2025 figures in Spanish. The video is EFAA's own Spanish video.
 
-## One filled action per view
+## Filled buttons
 
-The rule holds as one filled *action*. On the home page the header's Donate and the card's "Give $50 monthly" are the same action. On help and volunteer pages Donate is outline and the page's own action is filled. On /es/ Recibir Ayuda is filled and Donar is outline. On /donate/ the header has no Donate.
+Donate is the filled button in the header on every page, English and Spanish. Only /donate/ leaves it out, because the page is the form. On the home page the card's "Give $50 monthly" is the same action. On help pages and /es/ the page's own help action (the request form, Make a reservation, Recibir Ayuda) is also filled, in the content.
 
 ## Colour and surface
 
@@ -47,7 +52,7 @@ v1's palette, plus two tokens: `--mist` `#F4F6FA` (utility row, proof band, vide
 | Ink-2 on mist | 7.4:1 |
 | White on blue (button on ink or white) | 9.93:1 |
 
-Radius: 6px on controls and photos, 8px on cards. Shadows: one on a card that sits over a photo or on the ink band, one lighter on hover lift and the condensed header. No gradients, no glass, no icons, no arrows, no pills, no eyebrow labels.
+Radius: 6px on controls and photos, 8px on cards. Shadows: one on a card that sits over a photo or on the ink band, one lighter on a hovered button and the condensed header. No gradients, no glass, no icons, no arrows, no pills, no eyebrow labels.
 
 ## Quote typography
 
@@ -55,28 +60,32 @@ Radius: 6px on controls and photos, 8px on cards. Shadows: one on a card that si
 - Lines are set by hand in the CMS (Stories, "Quote, line by line"): "Now, I can sleep" / "at night." Without that field the browser balances the lines (`text-wrap: balance`).
 - The opening mark is positioned outside the text block (`right: 100%`), in gold. "Now", "at", the attribution and the deck share a left edge.
 - Attribution: the name in bold and EFAA's own description, 18px under the quote. Deck: 30em, `text-wrap: pretty`, the story link kept on one line.
-- Later quotes (story blocks) hang their mark with `text-indent: -0.4em` and are balanced.
+- Later quotes (story blocks) hang their mark with `text-indent: -0.4em`, are balanced, and bind every short word to the word after it with a non-breaking space, so no line ends on "for", "to" or "I". Andrew's quote now breaks "…EFAA was there for me, / and now I want to be there for others."
 - Checked at 1440, 1024, 768, 390 and 320: no widow, orphan, river or clipped line. See [`after/home-1440.png`](after/home-1440.png), [`after/home-1024.png`](after/home-1024.png), [`after/home-390.png`](after/home-390.png).
 
 ## Motion
 
-All of it is CSS plus `public/js/motion.js` (4.6 KB before compression, no library). Content is visible without JavaScript: the script adds `.reveal-on` to `<html>` only once it is watching, and holds back only elements still below the fold.
+CSS plus `public/js/motion.js` (5.2 KB before compression, no library). Content is visible without JavaScript: the script adds `.reveal-on` to `<html>` only once it is watching, and holds back only elements still below the fold.
 
 | What | How |
 | --- | --- |
-| Hero entrance | The quote, attribution, deck and card rise 14px and fade in over 560ms, 70ms apart, once. The photo does not animate (it is the largest paint) |
-| Reveals | `[data-reveal]` sections and cards: opacity and a 14px rise over 520ms, staggered 70ms, once, by IntersectionObserver |
-| Count-up | The four proof numbers run from zero to the published value over 1.1s, once, when 60% visible. The final value is in the HTML; figures are tabular; nothing shifts |
+| Hero | Renders at once. No entrance animation |
+| Reveals | Only three things: the proof numbers, the four service cards (70ms apart) and the video and story blocks. A 10px rise and a fade over 450ms, ease-out, once, by IntersectionObserver. Section headings, the donate band, story cards, hours and partners do not fade |
+| Count-up | Each proof number is set to zero while it is still out of view, then counts to the published value over 1s as its block is revealed, once. The final value is what is in the HTML, so it is what shows with no JavaScript or under reduced motion. Figures are tabular; nothing shifts |
 | Buttons | Hover: fill darkens (outline buttons fill with ink), 1px lift and shadow. Press: scale 0.98 |
-| Cards | Hover: 3px lift, shadow, the photo scales to 1.03, the title underlines in gold |
+| Cards | Hover: the photo eases to 1.02 and nothing else. No lift, no shadow, no underline |
 | Links | Nav links grow a gold underline from the left. Doors grow their gold mark to the width of the heading. Text links thicken their underline and turn it blue |
 | Gift selection | The chosen chip or row fills, takes the blue border and pulses once to 1.03. The button label updates ("Give $50 monthly") and pulses once. The choice is announced through a polite live region |
-| Header | Condenses 84px to 60px over 220ms after 24px of scroll past the utility row; the logo scales to 0.75 |
+| Header | The bar condenses 84px to 60px (56 to 52 on phones) over 220ms after 24px of scroll past the utility row; the logo scales to 0.75 |
 | Video | Play button scales on hover; the player replaces the poster on click |
 | Focus | 3px ring, 3px offset, blue on light grounds and white on ink |
-| `prefers-reduced-motion: reduce` | No reveals (the class is never added), no count-up, no entrance, no zoom or lift, instant state changes, no hero loop |
+| `prefers-reduced-motion: reduce` | No reveals (the class is never added), no count-up, no zoom or lift, instant state changes, no hero loop |
 
 No scroll-jacking, parallax, carousel, marquee, modal, toast or countdown.
+
+## Giving, in one step
+
+The hero card and the home donate band both go to `/donate/?frequency=…&amount=…&open=1#give`, and /donate/ opens EFAA's real Blackbaud form at once with that amount and frequency filled in (`rgamt` or `onetimeamt`, the parameters Blackbaud's loader accepts). A donor presses one button and is in the form. The form cannot load on the home page itself: only the donate routes' CSP allows Blackbaud's scripts and frames, and that stays as the security review left it. Without JavaScript the card is a plain GET form to /donate/, where the button posts to Blackbaud's hosted form.
 
 ## Video
 
@@ -85,41 +94,69 @@ EFAA has no self-hostable video file: its WordPress media library has no mp4, an
 - Home: `5PvZd7_nGlE`, "Life Happens. EFAA Is Here When You Need It." from EFAA's channel, the video embedded on www.efaa.org's home page.
 - /es/: `pe6B9sFN0kk`, "Conozca la Clase de Bienestar Financiero de EFAA", from EFAA's channel.
 - The page loads a self-hosted poster (the video's own thumbnail, in `src/assets/video/`) and a link to YouTube. Nothing is requested from YouTube until the visitor presses play. Then the script inserts an iframe for `www.youtube-nocookie.com/embed/<id>` with `referrerpolicy="strict-origin-when-cross-origin"` (YouTube refuses to play with no referrer).
+- The play button sits on the poster's gold field at the lower left, clear of the three faces.
 - CSP: `frame-src https://www.youtube-nocookie.com` on `/` and `/es/` only. Every other public page keeps `frame-src 'none'`.
 - Without JavaScript the poster is a plain link to the video on YouTube.
 
 Not used: `1log09Gzobc` (Julie Van Domelen, TEDxBoulderSalon 2025). It would suit /about/; adding it needs that route in the video CSP rule.
 
-**Hero loop, wired and off.** `src/components/HeroLoop.astro` renders a muted, looping, `playsinline` clip over the hero photograph, which stays as the poster and the fallback. It is off (`heroLoop.enabled: false` in `home.json`). To turn it on, put `hero.mp4` and `hero.webm` in `public/video/` and set the paths. The clip is fetched after page load, never plays under reduced motion or data-saver, pauses off screen, and fades in over the photo once it is playing.
+**Hero loop, wired and off (decided: stays off).** `src/components/HeroLoop.astro` renders a muted, looping, `playsinline` clip over the hero photograph, which stays as the poster and the fallback. It is off (`heroLoop.enabled: false` in `home.json`). To turn it on, put `hero.mp4` and `hero.webm` in `public/video/` and set the paths. The clip is fetched after page load, never plays under reduced motion or data-saver, pauses off screen, and fades in over the photo once it is playing.
 
 ## Content
 
 Nothing was invented. New lines and where they come from:
 
-- Proof numbers: 7,921, 95 and 589 with their labels, and 89% of 2025 expenses to programs ($8,941,291 of $10,096,051), all from the 2025 Annual Report (`docs/inventory.md`, "Figures verified").
-- Charity Navigator Four-Star, 95%: charitynavigator.org/ein/840454115, read Dec 3, 2026.
+- Proof numbers: 7,921, 95 and 589 with their labels, and 89% of 2025 expenses to programs ($8,941,291 of $10,096,051), all from the 2025 Annual Report (`docs/inventory.md`, "Figures verified"). The reviewer checked each against the PDF.
+- Charity Navigator Four-Star, 95%: charitynavigator.org/ein/840454115. The rating and the score are plain text in this site's HTML, linked to that profile. Rechecked in a browser on Dec 3, 2026 after the review: the profile shows Four-Star and 95%. The score is drawn by script there, which is why it is not in that page's static HTML.
 - "Since 1918, a locally operated community safety net for families in times of need.": EFAA, /about/who-we-are/.
 - Service names and sentences: www.efaa.org/get-help/ and each service page.
-- Partners: the names on www.efaa.org's home page on Dec 3, 2026, under EFAA's own heading, as text. No logos.
+- Partners: the names on www.efaa.org's home page on Dec 3, 2026, under EFAA's own heading, as text. No logos (decided: logos wait for EFAA to confirm each partner).
 - The give card's label is EFAA's donate headline. Its impact lines are EFAA's two published ones; amounts without one show the yearly total.
+- The Financial assistance card uses the appointment photograph (a resource navigator with a family), because EFAA has no photograph specific to that program (decided: fine; noted in HANDOFF).
 
-## Verification (final deploy `elf-efaa-b2nmapmrh-rolln.vercel.app`, Dec 3, 2026)
+## Review fixes
+
+Findings from the independent review (`design-review-v2.md`, branch `t3/efaa-v2-review`).
+
+| # | Finding | Fix |
+| --- | --- | --- |
+| 1 | The live site was built from uncommitted work | Stale by the time it was read: `f55be65` was pushed after the reviewer looked. The live demo is now built from pushed commit `87e8849` with a clean tree |
+| 2 | /es/ hero card cramped (13px, tight leading, 6px above the phone) | The sentence is 16px at 1.45 leading in ink, 16px above the phone number, and the card has the English card's padding ([after/es-1440.png](after/es-1440.png)) |
+| 3 | Food bank hero photo upscaled about 3x and blurry; the crop cut the mother's head | Inside-page photos sit in a fixed 5:4 frame (3:2 on phones) and no longer stretch to the band's height. `sizes` asks for 600px, so a 640 to 1200px file is served. The food bank photo has a crop focus of 32% 30%; both heads are whole at 390, 1024 and 1440 ([after/food-bank-1440.png](after/food-bank-1440.png), [1024](after/food-bank-1024.png), [390](after/food-bank-390.png)) |
+| 4 | The hero card went to /donate/ before Blackbaud | One press now opens the real Blackbaud form with the amount and frequency filled in (see "Giving, in one step"). The home donate band does the same. /donate/ is the fallback without JavaScript |
+| 5 | Generic fades | Reveals are kept only on the proof numbers, the service cards (staggered) and the video and story blocks: 10px, 450ms, ease-out. The hero renders at once. 11 revealed elements on the home page |
+| 6 | Count-up showed the final number, then reset and counted | The number is set to zero while it is out of view and counts as its block is revealed. The final value stays in the HTML for no JavaScript and reduced motion |
+| 7 | About 250px of empty ink under the home give card at 1440 | The match and tax credit notes moved to a row under both columns. The family photo now fills the left column to the card's bottom edge, so the photo and the card end on the same line at 1440 and 1024 ([after/home-full-1440.png](after/home-full-1440.png)) |
+| 8 | "Who we are" repeated its intro and had about 190px empty under the band | The duplicate is dropped when the body opens with the deck as a heading. The photo sits inside the band, so the body starts 56px below it ([after/who-we-are-1440.png](after/who-we-are-1440.png)) |
+| 9 | Hero card heading 13px grey | 16px, ink, semibold |
+| 10 | Donate filled on English pages, outlined on /es/, /get-help/ and food bank | Donate is filled in the header on every page, English and Spanish |
+| 11 | Phone header 163px; the phone number dropped at 320 | 118px: one-line preview note, 36px utility row, 56px bar. The tap-to-call number stays at 320 |
+| 12 | Card hover read as a template (lift, shadow and zoom together) | One thing: the photo eases to 1.02 |
+| 13 | Header sticks but doesn't condense | It does condense: the inner bar goes 84px to 60px. The reviewer measured the outer box, which keeps its height on purpose so the page does not shift. `scripts/states.mjs` now asserts 84 to 60 and that nothing below moves; the README says which box to measure |
+| 14 | axe moderate: duplicate landmark names, a skipped heading level | The footer columns are no longer landmarks, so "Food bank hours" and "EFAA hours" name one section each. Migrated bodies never skip a heading level. axe reports no violations of any level on 12 pages |
+| 15 | Charity Navigator 95% not in static HTML | The rating and score are text in this site's HTML with a link to EFAA's profile. The 95% was reconfirmed on the profile in a browser; the note in `donate.json` says to recheck after each Form 990 |
+| 16 | ColoradoGives help article returned 403 to bots | It loads in a browser. ColoradoGives has renamed the article; the link now uses the current address (same article, id 7387908451604) |
+| 17 | Image savings of 61 to 104 KiB | Content photographs are served as AVIF with tighter `sizes` and more width steps; the header logo is a 112px file. Lighthouse now estimates 12 to 34 KiB |
+| 18 | Andrew's quote broke between "there for" and "me" | Short words are bound to the word after them and the quote is balanced. Checked at 390, 1024 and 1440 |
+| 19 | The video play button sat between two faces | It sits on the poster's gold field at the lower left |
+
+## Verification (deploy `elf-efaa-427pg71q3-rolln.vercel.app`, commit `87e8849`, Dec 3, 2026)
 
 - **Redirects:** `pnpm check:redirects https://efaa.elf.rolln.ai`: 706 paths, 1007 requests, 0 failed, 0 platform 308s, 0 chains ([`../redirect-check.md`](../redirect-check.md)).
 - **Mobile Lighthouse 12.8.2** ([`lighthouse/`](lighthouse/)):
 
 | Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
 | --- | ---: | ---: | ---: | ---: | --- | --- | --- |
-| [/](https://efaa.elf.rolln.ai/) | 99 | 100 | 100 | 69 | 2.0 s | 0 | 0 ms |
-| [/get-help/food-bank/](https://efaa.elf.rolln.ai/get-help/food-bank/) | 100 | 100 | 100 | 69 | 1.2 s | 0.003 | 0 ms |
-| [/donate/](https://efaa.elf.rolln.ai/donate/) | 100 | 100 | 100 | 69 | 1.3 s | 0 | 0 ms |
+| [/](https://efaa.elf.rolln.ai/) | 100 | 100 | 100 | 69 | 1.6 s | 0 | 0 ms |
+| [/get-help/food-bank/](https://efaa.elf.rolln.ai/get-help/food-bank/) | 100 | 100 | 100 | 69 | 1.1 s | 0.003 | 0 ms |
+| [/donate/](https://efaa.elf.rolln.ai/donate/) | 100 | 100 | 100 | 69 | 1.2 s | 0 | 0 ms |
 | [/get-help/](https://efaa.elf.rolln.ai/get-help/) | 100 | 100 | 100 | 69 | 1.3 s | 0 | 0 ms |
-| [/es/](https://efaa.elf.rolln.ai/es/) | 99 | 100 | 100 | 69 | 2.0 s | 0 | 0 ms |
+| [/es/](https://efaa.elf.rolln.ai/es/) | 100 | 100 | 100 | 69 | 1.5 s | 0 | 0 ms |
 
   SEO is 69 only because the demo is `noindex` on purpose.
-- **axe-core 4** on 10 pages at 390 and 1440 ([`evidence/axe.txt`](evidence/axe.txt)): 0 serious, 0 critical. One moderate finding carried over from v1 (`landmark-unique`, two hours blocks share a name) on four pages.
-- **Interaction checks** ([`evidence/states.txt`](evidence/states.txt), `node scripts/states.mjs`): 18 of 18 pass on the live demo. Header sticks and condenses and moves nothing below it; reveals all end visible; count-up ends on 7,921 / 95 / 589 / 89%; the hero card's label, live region and One time amounts; its handoff to /donate/ with the choice; no YouTube request before play and the nocookie player playing after; reduced motion; no JavaScript; a focus ring on every one of the first 16 tab stops; the phone menu and Escape; 200% zoom with no horizontal scroll.
-- **Overflow:** none at 320, 390, 768, 1024 or 1440 on nine page types (`node scripts/probe.mjs`).
+- **axe-core 4** on 12 pages at 390 and 1440 ([`evidence/axe.txt`](evidence/axe.txt)): 0 violations of any level on all 24 runs.
+- **Interaction checks** ([`evidence/states.txt`](evidence/states.txt), `node scripts/states.mjs`): 22 of 22 pass on the live demo. Count-up starts from zero out of view and ends on 7,921 / 95 / 589 / 89%; the hero has no entrance; 11 reveals; the bar condenses 84 to 60 and moves nothing below it; the hero card's label, live region and One time amounts; one press opens the Blackbaud frame on /donate/ with $100 once kept; no YouTube request before play and the nocookie player playing after; reduced motion; no JavaScript; a focus ring on every one of the first 16 tab stops; the phone menu and Escape; 200% zoom with no horizontal scroll. Nothing was submitted.
+- **Overflow:** none at 320, 390, 768, 1024 or 1440 on eleven page types (`node scripts/probe.mjs`).
 - `pnpm test`: 5 of 5. `pnpm build` passes, including the content lint (Blackbaud forms against the donate-route CSP).
 
 ## Slop audit
@@ -128,24 +165,29 @@ Nothing was invented. New lines and where they come from:
 | --- | --- |
 | Gradients, glow, glass | None |
 | Centred hero, three icon cards, CTA band | The hero is asymmetric with a named family. The four service cards carry EFAA's photographs and sentences and no icons. The donate band holds the working ledger, not a slogan and a button |
-| Uniform rounded cards with soft shadows | Cards have a 1px border and no shadow at rest. The shadow appears only on hover and on the two cards that sit over a photo or the band |
+| Uniform rounded cards with soft shadows | Cards have a 1px border and no shadow, at rest or on hover. The shadow is only on the cards that sit over a photo or the band |
 | Radius on everything | 6px and 8px. Bands, tables and rules are square. No pills |
 | Arrows and icon glyphs | None. The play triangle is the only glyph |
 | Eyebrow labels | None |
 | Tinted dark ground with tone-on-tone cards | The dark ground is EFAA's blue-black ink; cards on it are white |
 | One weight doing everything | League Gothic against Libre Franklin 400 / 650 / 700 |
-| Generic animation | Each motion is tied to a thing: the proof numbers count, the gift choice answers, the header gets out of the way |
+| Generic animation | No blanket fade. The proof numbers count, the service cards and the story arrive, the gift choice answers, the header gets out of the way |
 | Invented copy or figures | None; sources above |
 
 Swap test: remove Telma's words and photograph, the 2025 report figures and the service photographs, and what is left is an empty ink band and four empty cards.
 
-## Open questions
+## Decisions (Haydn, Dec 3, 2026)
 
-1. **Get help in the nav.** The brief listed Get help both as a nav link and as the outline button. At desktop width it is the button only. Say if the link should be there too.
-2. **"Ways to give"** goes to /donate/#ways-title (the other ways EFAA lists). EFAA may prefer /donate/funds/.
-3. **News** in the utility row goes to /news-reports/; **Blog** is in the main nav.
-4. **Hero loop.** Needs 8 to 15 seconds of EFAA footage of the same family or scene. Off until then.
-5. **Second video** (TEDxBoulderSalon) is not placed. It fits /about/.
-6. **Partners.** The names are EFAA's current home-page list. EFAA to confirm each is current before logos are considered.
-7. **Service card for Financial assistance** uses the appointment photograph (a resource navigator with a family), because EFAA has no photograph specific to that program.
-8. **/es/ proof band** is left out until EFAA supplies the 2025 figures in Spanish.
+1. Get help stays the outline button only at desktop width; it is not added as a nav link.
+2. Donate is filled in the header on every page.
+3. Ways to give goes to /donate/funds/, which lists all of EFAA's ways to give.
+4. The Financial assistance card keeps the appointment photograph.
+5. Partners stay a text list; logos wait for EFAA.
+6. The hero loop stays off.
+
+## Still open for EFAA
+
+- 8 to 15 seconds of footage if EFAA wants the hero loop.
+- Whether to place the TEDxBoulderSalon talk on /about/.
+- The 2025 figures in Spanish, for a proof band on /es/.
+- Confirmation that each listed partner is current.

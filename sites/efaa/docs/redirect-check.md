@@ -1,6 +1,6 @@
 # Redirect check
 
-Checked Dec 3, 2026, 11:44 AM (America/Denver) against https://efaa.elf.rolln.ai with `node scripts/check-redirects.mjs https://efaa.elf.rolln.ai`.
+Checked Dec 3, 2026, 11:48 AM (America/Denver) against https://efaa.elf.rolln.ai with `node scripts/check-redirects.mjs https://efaa.elf.rolln.ai`.
 
 
 ## Summary

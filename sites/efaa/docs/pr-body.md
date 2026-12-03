@@ -4,19 +4,21 @@
 
 Redone after Haydn's review of v1 ("the quote is awkwardly spaced, there aren't nice animations or videos, the CTA feels separate from the header, it doesn't scream well organised non-profit I should help"). v1 is the tag [`efaa-v1`](https://github.com/rolln-ai/elf/tree/efaa-v1/sites/efaa). Notes: [`sites/efaa/docs/v2/README.md`](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/README.md). Comps and the pick (C, the ink band): [`docs/v2/comps/`](https://github.com/rolln-ai/elf/tree/t3/day-03-efaa/sites/efaa/docs/v2/comps). After captures: [`docs/v2/after/`](https://github.com/rolln-ai/elf/tree/t3/day-03-efaa/sites/efaa/docs/v2/after).
 
+**Independent review (Opus 5.5), then fixes.** 19 findings in [`design-review-v2.md`](https://github.com/rolln-ai/elf/blob/t3/efaa-v2-review/sites/efaa/docs/v2/design-review-v2.md). Finding 1 (live built from uncommitted work) was stale once `f55be65` was pushed; the other 18 are fixed. The fix for each is in the "Review fixes" table of [`docs/v2/README.md`](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/README.md#review-fixes). The live demo is built from pushed commit `87e8849` with a clean tree.
+
 What to look at:
 
-- **Hero and quote:** https://efaa.elf.rolln.ai/ at 1440, 1024 and 390. Telma's words in two hand-set lines, white on an ink band, the opening mark hung in gold; her photo breaks out of the band; the give card sits on the band's edge. Pick $100, then One time: the label reads "Give $100 once" and the amounts become $50 / $100 / $250. Press it: /donate/ opens with that choice.
-- **Header:** scroll the home page. The utility row leaves, the main row sticks and condenses, nothing below it jumps. Get help (outline) and Donate (filled) stay in it.
-- **Proof band:** https://efaa.elf.rolln.ai/#impact-title : 7,921 / 95 / 589 / 89% count up once; source and Charity Navigator links under them.
-- **Services grid:** https://efaa.elf.rolln.ai/#programs-title : four cards with EFAA's photos; hover one.
+- **Hero and quote:** https://efaa.elf.rolln.ai/ at 1440, 1024 and 390. Telma's words in two hand-set lines, white on an ink band, the opening mark hung in gold; her photo breaks out of the band; the give card sits on the band's edge. Pick $100, then One time: the label reads "Give $100 once" and the amounts become $50 / $100 / $250. Press it: EFAA's Blackbaud form opens on /donate/ in one step with $100 once filled in. Don't submit.
+- **Header:** scroll the home page. The utility row leaves, the main row sticks and its bar condenses from 84px to 60px, nothing below it jumps. Get help (outline) and Donate (filled, on every page) stay in it. On a phone the header is 118px.
+- **Proof band:** https://efaa.elf.rolln.ai/#impact-title : 7,921 / 95 / 589 / 89% count up from zero as they come into view, once; source and Charity Navigator links under them.
+- **Services grid:** https://efaa.elf.rolln.ai/#programs-title : four cards with EFAA's photos; they rise in one after another. Hover one: only the photo eases in.
 - **Video:** https://efaa.elf.rolln.ai/#watch-title : press play. EFAA's own video plays in the page from youtube-nocookie.com. Before play, the network panel shows no YouTube request.
-- **Donate band:** https://efaa.elf.rolln.ai/#give : the ledger on ink, the Colorado Gives match (until Dec 8) and the tax credit.
-- **Inside pages:** https://efaa.elf.rolln.ai/get-help/ and https://efaa.elf.rolln.ai/get-help/food-bank/ : the same band, the action in a white card.
-- **Spanish:** https://efaa.elf.rolln.ai/es/ : help-first card (phone and Recibir Ayuda), EFAA's Spanish video.
-- **Reduced motion:** turn it on in the OS and reload. No reveals, no count-up, no entrance.
+- **Donate band:** https://efaa.elf.rolln.ai/#give : the ledger on ink; the family photo and the card end on the same line; the Colorado Gives match (until Dec 8) and the tax credit run under both.
+- **Inside pages:** https://efaa.elf.rolln.ai/get-help/ and https://efaa.elf.rolln.ai/get-help/food-bank/ : the same band, the action in a white card, the photo sharp in a 5:4 frame with both heads whole. Also https://efaa.elf.rolln.ai/about/who-we-are/ : the intro is not repeated and the body starts right under the band.
+- **Spanish:** https://efaa.elf.rolln.ai/es/ : help-first card (EFAA's sentence at 16px, the phone, Recibir Ayuda), Donar filled in the header, EFAA's Spanish video.
+- **Reduced motion:** turn it on in the OS and reload. No reveals and no count-up; the numbers are the published ones from the start.
 
-Verified on the final deploy: redirects 706 paths, 0 failed, 0 chains; mobile Lighthouse 99 to 100 performance, 100 accessibility, 100 best practices on home, food bank, donate, get help and /es/, CLS 0 to 0.003; axe 0 serious or critical on 10 pages; 18 of 18 interaction checks. Kept: every redirect, form, embed and link target, the security fixes and CSP (one narrow addition: the youtube-nocookie frame on `/` and `/es/`), the Spanish mirror, noindex, story above stats, monthly pre-selected.
+Verified on the final deploy (`87e8849`): redirects 706 paths, 1007 requests, 0 failed, 0 chains; mobile Lighthouse 100 performance, 100 accessibility, 100 best practices on home, food bank, donate, get help and /es/, CLS 0 to 0.003, LCP 1.1 to 1.6 s; axe 0 violations of any level on 12 pages at two widths; 22 of 22 interaction checks. Kept: every redirect, form, embed and link target, the security fixes and CSP (one narrow addition: the youtube-nocookie frame on `/` and `/es/`), the Spanish mirror, noindex, story above stats, monthly pre-selected.
 
 ## Test links
 

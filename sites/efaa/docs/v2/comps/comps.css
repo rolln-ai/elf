@@ -1,0 +1,89 @@
+/* EFAA v2 hero comps: shared chrome (header, buttons, give card). Static, no JS. */
+@font-face { font-family: "League Gothic"; src: url("../../../public/fonts/league-gothic.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Libre Franklin"; src: url("../../../public/fonts/libre-franklin.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+
+:root {
+  --white: #fff; --ink: #0e1b33; --ink-2: #44506a; --blue: #123f8c; --blue-deep: #0c2e6b;
+  --gold: #b08018; --gold-deep: #7a5600; --gold-lite: #e2b44c; --sky: #eaf1fb; --mist: #f4f6fa; --rule: #c9d1de;
+  --display: "League Gothic", "Arial Narrow", sans-serif; --text: "Libre Franklin", Arial, sans-serif;
+  --gutter: clamp(1.25rem, 0.4rem + 3.4vw, 3rem);
+  --shadow: 0 1px 2px rgb(14 27 51 / 0.08), 0 12px 32px -8px rgb(14 27 51 / 0.28);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--white); color: var(--ink); font: 400 1.0625rem/1.55 var(--text); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 2px; }
+p { margin: 0; }
+.wrap { max-width: 90rem; margin-inline: auto; padding-inline: var(--gutter); }
+
+/* Preview note, utility row, main header */
+.demo { text-align: center; font-size: 0.8125rem; padding: 0.3rem var(--gutter); border-bottom: 1px solid var(--rule); }
+.util { background: var(--mist); font-size: 0.875rem; }
+.util .wrap { display: flex; align-items: center; gap: 1.5rem; min-height: 2.5rem; }
+.util b { font-weight: 650; }
+.util__open::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #1f7a4d; margin-right: 0.5em; vertical-align: 0.05em; }
+.util__links { display: flex; gap: 1.5rem; margin-left: auto; list-style: none; padding: 0; margin-block: 0; }
+.util__links a { text-decoration: none; }
+.util .lang { padding-left: 1.5rem; border-left: 1px solid var(--rule); }
+.util .lang b { font-weight: 650; }
+.head { border-bottom: 1px solid var(--rule); background: var(--white); }
+.head .wrap { display: flex; align-items: center; gap: 2.5rem; min-height: 5.25rem; }
+.brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+.brand img { width: 56px; height: 56px; }
+.brand span { font-weight: 700; font-size: 0.9375rem; line-height: 1.2; color: var(--gold-deep); }
+.nav { display: flex; gap: 2rem; margin-left: auto; list-style: none; padding: 0; margin-block: 0; font-weight: 600; font-size: 1rem; }
+.nav a { text-decoration: none; }
+.actions { display: flex; gap: 0.625rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.35rem; border: 2px solid var(--ink); border-radius: 6px; background: var(--white); color: var(--ink); font: 650 1rem/1 var(--text); text-decoration: none; white-space: nowrap; }
+.btn--fill { background: var(--blue); border-color: var(--blue); color: #fff; }
+.menu { display: none; font-weight: 650; text-decoration: underline; }
+
+/* Give card */
+.give { background: var(--white); border-radius: 8px; box-shadow: var(--shadow); padding: 1.25rem 1.5rem 1.25rem; }
+.give__label { font: 650 0.8125rem/1.2 var(--text); color: var(--ink-2); margin-bottom: 0.5rem; }
+.freq { display: inline-grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; font-weight: 650; font-size: 0.9375rem; }
+.freq span { padding: 0.55rem 1rem; text-align: center; white-space: nowrap; }
+.freq .on { background: var(--ink); color: #fff; }
+.chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.chip { border: 2px solid var(--ink); border-radius: 6px; min-height: 48px; display: flex; align-items: center; justify-content: center; font: 400 1.75rem/1 var(--display); font-variant-numeric: tabular-nums; padding: 0 1rem; }
+.chip.on { background: var(--sky); border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); color: var(--blue-deep); }
+.give__does { font-size: 0.9375rem; line-height: 1.35; }
+.give__does b { font-weight: 650; }
+.give__help { font-size: 0.875rem; color: var(--ink-2); }
+.give__help a { color: var(--ink); font-weight: 650; }
+
+/* Quote */
+.quote { font: 400 var(--q, 6rem) / 1 var(--display); letter-spacing: -0.005em; margin: 0; position: relative; }
+.quote .open { position: absolute; right: 100%; margin-right: 0.04em; color: var(--gold); }
+.who { font-size: 1.0625rem; line-height: 1.35; margin-top: 1.1rem; }
+.who b { font-weight: 700; }
+.deck { font-size: 1.125rem; line-height: 1.5; margin-top: 0.9rem; max-width: 30em; text-wrap: pretty; }
+.deck a { font-weight: 650; white-space: nowrap; }
+.caption { font-size: 0.8125rem; color: var(--ink-2); margin-top: 0.5rem; }
+
+/* What follows the hero, to show how it lands */
+.doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; list-style: none; padding: 0; margin: 0; }
+.doors li { padding: 1.5rem 2rem 1.75rem 0; }
+.doors li + li { padding-left: 2rem; border-left: 1px solid var(--rule); }
+.doors b { display: block; font: 400 2.25rem/1 var(--display); }
+.doors span { display: block; font-size: 0.9375rem; line-height: 1.45; margin-top: 0.4rem; color: var(--ink-2); }
+
+@media (max-width: 1100px) {
+  .nav { display: none; }
+  .actions { margin-left: auto; }
+  .menu { display: block; }
+  .util__hide { display: none; }
+}
+@media (max-width: 700px) {
+  .util .wrap { gap: 0.75rem; min-height: 2.75rem; }
+  .util__open, .util__links li:not(.keep) { display: none; }
+  .util__links { margin-left: 0; }
+  .util .lang { margin-left: auto; border: 0; padding: 0; }
+  .head .wrap { min-height: 4.25rem; gap: 0.75rem; }
+  .brand img { width: 44px; height: 44px; }
+  .brand span { font-size: 0.75rem; }
+  .actions .btn:not(.btn--fill) { display: none; }
+  .btn { padding: 0 1rem; min-height: 44px; }
+  .doors { grid-template-columns: 1fr; }
+  .doors li, .doors li + li { padding: 1rem 0; border-left: 0; border-top: 1px solid var(--rule); }
+}

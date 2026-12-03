@@ -1,0 +1,140 @@
+# Handoff: SafeHouse Denver website
+
+A volunteer-built rebuild of [safehouse-denver.org](https://www.safehouse-denver.org/) for Elf Day, day 3 (December 3, 2026). It uses SafeHouse Denver's own words, figures and photos. The preview is noindexed so it never competes with the real site, and nothing here changes safehouse-denver.org, its donation forms or its domain.
+
+- **Preview:** https://safehousedenver.elf.rolln.ai/ (until DNS resolves: https://elf-safehousedenver.vercel.app/)
+- **Code:** this folder, `sites/safehousedenver/` in [rolln-ai/elf](https://github.com/rolln-ai/elf/tree/t3/day-03-safehousedenver/sites/safehousedenver)
+- **Stack:** [Astro](https://astro.build/) (static pages plus three small server routes) on Vercel, [Decap CMS](https://decapcms.org/) at `/admin/`, content as JSON and Markdown in `src/content/`
+- **Design:** [docs/art-direction.md](docs/art-direction.md) ("Under this roof"), tokens in `src/styles/tokens.css`
+- **Inventory of the old site and what each item became:** [docs/inventory.md](docs/inventory.md)
+- **Every old URL:** [docs/url-map.csv](docs/url-map.csv), checked in [docs/redirect-check.md](docs/redirect-check.md)
+
+## Safety and privacy rules this site keeps
+
+These are the reasons for most of the build's choices. Keep them when you change anything.
+
+1. **No third-party requests on any page.** No analytics, pixels, tag managers, chat widgets, embedded video or maps, newsletter widgets, cookie banners or remote fonts. Fonts (Literata, Hanken Grotesk; SIL OFL) and images are served from this site. The Content-Security-Policy in `vercel.json` enforces it: `default-src 'self'`, `frame-src 'none'`, `form-action 'self'`, and one hashed inline script (Quick exit). `scripts/test-safety.mjs` checks every key page for third-party requests and cookies.
+2. **No cookies.** The only cookie anywhere is a short-lived CMS sign-in state cookie on `/api/auth/`, which visitors never reach.
+3. **`Referrer-Policy: no-referrer`**, and outside links carry `rel="noopener noreferrer"`, so the next site isn't told which SafeHouse page someone came from.
+4. **Help pages carry no photographs, no donate banner and no email capture.** Photos appear only on donor and news pages, and only ones SafeHouse already publishes.
+5. **Never publish anything that could locate a shelter:** no exterior or interior photos, no addresses, no maps. Remove location data (EXIF) from photos before uploading. Events list public venues only.
+6. **Files are hosted here** (`/files/`, `/s/`), not on Google Drive, so opening a checklist doesn't leave a Drive trail.
+7. **No web app manifest or "add to home screen".** A home-screen icon would reveal a visit.
+8. **Night colours follow the phone's dark mode** automatically, so the page doesn't light up a dark room.
+
+## Quick exit: how it works
+
+- **Button:** "Quick exit ×", fixed top right on every page at every width, above every other layer (`--z-exit` in tokens.css). Ink fill, not the purple used for actions.
+- **Action:** an instant blank overlay, the page title changes to "Weather", `sessionStorage` is cleared, then `window.location.replace()` opens the National Weather Service Denver/Boulder page (`https://www.weather.gov/bou/`). Replacing means Back doesn't return to the page that was exited; earlier pages of this site can still be in history (the browse-safely page says so).
+- **Keyboard:** Escape twice, or Shift three times, each within one second. Shift is ignored while typing in a form field. Listeners run in the capture phase, so the menu can't swallow them.
+- **Assistive tech:** a "Quick exit: leave this site now (press Escape twice)" link is the first tab stop; the button's accessible name includes the shortcuts.
+- **Without JavaScript:** the button and skip link are ordinary links (`rel="nofollow noreferrer"`) to the same page.
+- **Code:** `src/scripts/quick-exit.inline.js` (inline in `<head>` so it works before anything else loads), `src/components/FixedTools.astro`, `.quick-exit` and `.exit-overlay` in `src/styles/global.css`. If you edit the script, run `pnpm redirects` to update its CSP hash in `vercel.json`, or the browser will block it.
+- **Destination and wording** live in `src/content/settings/safety.json` (CMS: "Quick exit and safety alert"). SafeHouse should confirm the destination.
+- **Test:** `node scripts/test-safety.mjs https://safehousedenver.elf.rolln.ai` (needs Playwright from the repo root).
+
+## Things for SafeHouse Denver to confirm
+
+1. **Quick exit destination** (NWS Denver/Boulder) and label ("Quick exit"). The old site's button went to google.com, which can show personalised history.
+2. **Safety alert wording.** It quotes the National Domestic Violence Hotline: "Internet usage can be monitored and is impossible to erase completely." The browse-safely page quotes NNEDV Safety Net. Both are credited.
+3. **Spanish (`/es/`).** SafeHouse publishes no Spanish web copy. The page quotes the Hotline's own Spanish site, credited, and every other Spanish sentence is a **machine-assisted draft**, marked "Borrador" on the page and in the preview note. A native Spanish speaker on staff must review it before launch. Also confirm: do advocates take calls in Spanish directly, or with an interpreter? The "Salida rápida" label and the headline "Le escucharemos, le creeremos y le apoyaremos." are drafts too.
+4. **HCTC minimum.** The donate page says gifts of **$100** or more qualify; the HCTC news post says **$500** or more. The state leaves the minimum to each nonprofit. Which is current? (Change it in "Donate page" in the CMS; the post is in News.) The credit itself is confirmed at 25% for urban nonprofits and is extended through tax year 2030 (HB26-1015).
+5. **Wallet payments.** SafeHouse's two DonorPerfect forms take cards only (PayPal is switched off). DonorPerfect says its forms can take PayPal and Venmo; Apple Pay and Google Pay weren't confirmed. The donate page says this plainly. If SafeHouse turns wallets on, update the processor note in "Donate page".
+6. **Statistics on What is DV?** The live page credits NCADV, which has merged into the Hotline. The rebuild quotes the Hotline's current wording and links it. Please approve.
+7. **The "Word of Thanks" post** says 72 deaths were "a 24% increase". The Fatality Review Board report counts the 24% across victims and collateral fatalities, not all 72 deaths (which include perpetrators). Suggested wording: "In 2024, Colorado recorded 72 domestic violence-related deaths, and deaths of victims and others caught in the violence rose 24% from the year before."
+8. **Staff contacts.** The rebuild doesn't republish staff names with direct emails and phone numbers on public pages (Safety Net guidance); it uses `communityed@safehouse-denver.org` and the information line. Choose the role address the contact form should send to (`FORMS_TO`).
+9. **Photo consent.** Photos used: their campaign card on the appeal page and news-post photos, as already published. Confirm consent before adding portraits.
+10. **Logo.** A vector logo with a transparent background would sharpen the header and night mode (the current file is a 1033px WebP; at night it sits on a paper-coloured chip).
+11. **Careers.** The live page shows Squarespace template placeholders ("FOUNDER", "SALES MANAGER"). The rebuild shows only the EEO statement and says no positions are posted.
+12. **Newsletter.** The Constant Contact widget isn't on the rebuild. If you want sign-ups, add a first-party form on donor and news pages only, never help pages.
+
+## Copy edits, each deliberate
+
+- Crisis-line links in the safety lists pointed at `safehouse-denver.org/services/crisis-line.html` (a 404). They now go to `/services/#crisis-line`.
+- The leaving checklist repeated the heading "Safety In Your Own Home" over the documents list; it's "Legal papers" here.
+- Sentence case for headings (the live site uses all caps).
+- New strings written for this build, all flagged above or functional UI text: the Quick exit label and shortcut hints, the safety-strip link "How to browse more safely", "What happens when you call", door actions ("Get help", "Help someone", "Ways to give"), the donate-panel processor note, "No positions are posted…", the contact-form email-safety line, "Find a page", and the browse-safely page's "Quick exit on this site" and "What this website keeps" paragraphs.
+
+## Run it locally
+
+```sh
+cd sites/safehousedenver
+fnm use            # Node 24
+pnpm install
+pnpm dev           # http://localhost:4321
+pnpm build         # static site + Vercel functions in .vercel/output
+node scripts/serve-local.mjs 4330    # serve the build with vercel.json's redirects and headers
+```
+
+## Edit content
+
+Staff edit at `/admin/` (Decap CMS) once sign-in is set up (below). See [docs/cms-editor-guide.md](docs/cms-editor-guide.md). Everything on the site is in the CMS:
+
+- **Site settings:** phone lines, links (DonorPerfect, Colorado Gives, Amazon lists), impact figures, Quick exit and safety alert, donate page (amounts, monthly, tax credit), safety-planning lists.
+- **Pages:** every help, services, resources, about, careers, contact, in-kind, events and appeal page.
+- **Community events:** listed until they end, then hidden by themselves at the next build.
+- **News.**
+
+Without the CMS, edit the JSON in `src/content/settings/` and `src/content/pages/`, or the Markdown in `src/content/news/` and `src/content/events/`.
+
+## Deploy
+
+The preview runs on the Git-disconnected Vercel project **`elf-safehousedenver`** (team `rolln`, `prj_6oRu1RLGUz1hIzPlnblmr0xtQ50M`, Node 24.x). Pushing to GitHub deploys nothing. Deploy by hand from this folder:
+
+```sh
+cd sites/safehousedenver
+vercel link --yes --project elf-safehousedenver --scope rolln   # once
+vercel pull --yes --environment=production --scope rolln
+vercel build --prod --scope rolln
+vercel deploy --prebuilt --prod --scope rolln
+```
+
+- **Environment:** none needed for the preview. `SITE_URL` defaults to `https://safehousedenver.elf.rolln.ai` in `astro.config.mjs`. (The team marks new variables "sensitive", which pull back as placeholders and break `vercel build`; that's why there is no project variable.) No CMS or email variables are set on the preview, so CMS sign-in and form email are off.
+- **Deployment Protection:** preview deployments only, so the production `*.vercel.app` aliases are public for reviewers.
+- **Domain:** `safehousedenver.elf.rolln.ai` is added to the project. It needs one DNS-only CNAME in the `rolln.ai` Cloudflare zone: `safehousedenver.elf` → `6b7ed3b6d657c3d4.vercel-dns-016.com` (Vercel's rank-1 recommendation on Dec 3, 2026). The manager adds DNS; the build thread doesn't.
+- **After DNS is live:** `REDIRECT_PREVIEW_HOSTS=true pnpm redirects`, rebuild and redeploy, so `elf-safehousedenver.vercel.app` 301s to the demo host (as Day 2 does).
+- **Checks after every deploy:** `node scripts/check-redirects.mjs https://safehousedenver.elf.rolln.ai`, `node scripts/test-safety.mjs https://safehousedenver.elf.rolln.ai`, and `curl -sI https://safehousedenver.elf.rolln.ai/ | grep -i x-robots-tag`.
+
+For SafeHouse's own deployment, connect the repository to their own Vercel (or Netlify) account with Git, so every CMS publish redeploys. A daily scheduled redeploy keeps past events hidden on time.
+
+## Own the CMS and auth
+
+- Decap CMS 3.18.0 is vendored in `public/admin/decap/` (pinned with Subresource Integrity), so the admin page loads nothing from other sites. `src/pages/admin/config.yml.ts` builds the CMS config from the content files' own shape.
+- Sign-in is GitHub OAuth served by this site (`/api/auth/`, `/api/callback/`, `src/lib/oauth.ts`). No third-party auth service. GitHub decides who can edit: anyone with write access to the content repository.
+- To turn it on: create a repository SafeHouse owns, a GitHub OAuth app under their GitHub organization with callback `https://<their-domain>/api/callback/`, then set `CMS_REPO`, `CMS_BRANCH`, `CMS_PATH_PREFIX` (if the site isn't the repo root), `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in their hosting. See `.env.example`.
+- Drafts open a pull request (editorial workflow); publishing merges it and the site redeploys.
+- Remove an editor by removing their repository access. Rotate the OAuth secret in GitHub and the host if it ever leaks.
+
+## Form email
+
+The Contact Us form posts to `/api/forms/contact/`. Set `FORMS_FROM` (a sender on a verified domain), `FORMS_TO` (a role address SafeHouse monitors) and either `SENDGRID_API_KEY` or `RESEND_API_KEY` (mail-send scope only). Without them the form sends nothing and shows the information line. Spam controls: honeypot field, same-origin check, 32 KB limit. Visitors' addresses are only ever a Reply-To, never a recipient.
+
+## Old URLs and redirects
+
+`docs/url-map.csv` lists all 44 old URLs (29 kept, 15 permanent redirects). `pnpm redirects` turns it into `vercel.json` (and recomputes the Quick exit CSP hash). Squarespace URLs had no trailing slash; each one answers a single 301 to the same path with a slash. Re-run `node scripts/check-redirects.mjs <url>` after any change, and after a domain cutover against the real domain.
+
+To re-crawl: `python3 scripts/crawl.py` (writes `docs/crawl/`), `python3 scripts/extract.py`, then `python3 scripts/build-url-map.py`.
+
+## Domain and search
+
+- The preview is noindexed twice: `<meta name="robots" content="noindex, nofollow">` on every page while `PUBLIC_INDEXABLE` is unset, and an `X-Robots-Tag: noindex, nofollow` header that `vercel.json` sends only on `*.vercel.app` and `*.elf.rolln.ai` hosts.
+- **At cutover to safehouse-denver.org** (only with SafeHouse's written agreement, and not before Colorado Gives Day, December 8, 2026): set `PUBLIC_INDEXABLE=true` and `SITE_URL=https://www.safehouse-denver.org` in their project, delete the two `X-Robots-Tag` header blocks from `scripts/redirects.mjs` if you like (they never match their domain anyway), set `DEMO_ORIGIN` handling off (`REDIRECT_PREVIEW_HOSTS` unset), rebuild, and check `curl -sI https://www.safehouse-denver.org/ | grep -i x-robots-tag` returns nothing.
+- `PUBLIC_INDEXABLE=true` also removes the "Volunteer-built preview" note.
+
+### The demo note
+
+`src/components/DemoNote.astro`, settings in `src/lib/demo-note.json`: a one-line strip at the top (in the page flow, never over Quick exit) and "About this preview" in the footer with the GitHub link, an offer to help (haydn@rolln.ai), the Elf Day series link, and a line saying the Spanish page is a draft.
+
+## Maintain the site
+
+- `pnpm outdated` monthly; keep Astro and the Vercel adapter current. Decap upgrades: see `public/admin/decap/README.md`.
+- Everything is in Git, so the repository is the backup.
+- Watch: the safety test and redirect check after each deploy; Lighthouse mobile ([docs/lighthouse.md](docs/lighthouse.md)).
+
+## What the build cost
+
+Token ledger: `usage.json` (written by `elf-usage.py`), shown on the Elf Day hub's day page.
+
+## Design and security reviews
+
+[docs/design-review.md](docs/design-review.md) and [docs/security-review.md](docs/security-review.md), written by separate review threads, with the fixes made.

@@ -1,8 +1,6 @@
 # Redirect check
 
-Checked Dec 3, 2026, 2:40 AM (America/Denver) against http://localhost:4341 with `node scripts/check-redirects.mjs http://localhost:4341`.
-
-> **Local run** against the production build, with vercel.json applied by Vercel's own @vercel/routing-utils (scripts/serve-local.mjs). Re-run against the demo host after each deploy.
+Checked Dec 3, 2026, 2:43 AM (America/Denver) against https://elf-safehousedenver.vercel.app with `node scripts/check-redirects.mjs https://elf-safehousedenver.vercel.app`.
 
 
 ## Summary

@@ -1,0 +1,123 @@
+/*
+ * EFAA design tokens: "Front page".
+ * Source of truth: sites/efaa/docs/art-direction.md. Change both together.
+ * Fonts are self-hosted from /fonts/ (copy from docs/art-direction/concepts/fonts/).
+ */
+
+@font-face {
+  font-family: "League Gothic";
+  src: url("/fonts/league-gothic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Franklin";
+  src: url("/fonts/libre-franklin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Franklin";
+  src: url("/fonts/libre-franklin-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+/* Metric-matched fallbacks so the swap does not shift layout. Measure and tune in the build. */
+@font-face {
+  font-family: "League Gothic Fallback";
+  src: local("Arial Narrow"), local("Helvetica Neue Condensed Bold"), local("Arial");
+  size-adjust: 78%;
+  ascent-override: 118%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* Colour. Each one has a single job. Ratios are against --white unless noted. */
+  --white: #ffffff;      /* page ground, 82% of any view */
+  --ink: #0e1b33;        /* all text and rules. 17.17:1 */
+  --ink-2: #44506a;      /* captions, fine print. 8.07:1 (7.10:1 on --sky) */
+  --blue: #123f8c;       /* the one filled button, focus ring, chosen-row bar. White on it 9.93:1 */
+  --blue-deep: #0c2e6b;  /* hover and pressed. White on it 12.97:1 */
+  --gold: #b08018;       /* EFAA logo gold. Marks only: the lead rule, door underlines. 3.53:1, never text */
+  --gold-deep: #7a5600;  /* gold as text: the name beside the roundel. 6.65:1 */
+  --sky: #eaf1fb;        /* the chosen row and "open today" cell. Never a page or section ground */
+  --rule: #c9d1de;       /* hairlines between rows. Decorative, 1.54:1 */
+  --line: #6b7690;       /* borders that carry meaning but are not controls. 4.55:1 */
+
+  /* Type */
+  --font-display: "League Gothic", "League Gothic Fallback", "Arial Narrow", sans-serif;
+  --font-text: "Libre Franklin", Arial, "Helvetica Neue", sans-serif;
+
+  --fs-lead: clamp(4.5rem, 2.2rem + 9.4vw, 9.5rem);    /* 72 to 152. Home h1 only */
+  --fs-h1: clamp(3.5rem, 2.4rem + 4.6vw, 6rem);        /* 56 to 96. Every other page h1 */
+  --fs-h2: clamp(3.25rem, 2.6rem + 2.3vw, 4.75rem);    /* 52 to 76 */
+  --fs-h3: clamp(2.5rem, 2.3rem + 0.6vw, 2.875rem);    /* 40 to 46. Doors, amounts */
+  --fs-h4: 1.25rem;      /* 20. Franklin 650. Attributions, card titles */
+  --fs-deck: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);  /* 17 to 20 */
+  --fs-body: clamp(1.0625rem, 1.04rem + 0.1vw, 1.125rem); /* 17 to 18 */
+  --fs-small: 0.9375rem; /* 15. Fine print, strip */
+  --fs-caption: 0.875rem;/* 14. Photo captions. Never smaller */
+
+  --lh-lead: 0.9;
+  --lh-display: 0.95;
+  --lh-h3: 1;
+  --lh-body: 1.55;
+  --lh-tight: 1.4;
+
+  --track-lead: -0.005em;
+  --track-display: 0;
+  --track-text: 0;
+
+  --w-regular: 400;
+  --w-medium: 500;
+  --w-strong: 650;
+  --w-name: 700;
+
+  --figures: tabular-nums lining-nums;
+
+  /* Space: 4px base */
+  --s-1: 0.25rem;  /* 4 */
+  --s-2: 0.5rem;   /* 8 */
+  --s-3: 0.75rem;  /* 12 */
+  --s-4: 1rem;     /* 16 */
+  --s-5: 1.25rem;  /* 20 */
+  --s-6: 1.5rem;   /* 24 */
+  --s-8: 2rem;     /* 32 */
+  --s-10: 2.5rem;  /* 40 */
+  --s-12: 3rem;    /* 48 */
+  --s-14: 3.5rem;  /* 56 */
+  --s-18: 4.5rem;  /* 72 */
+  --s-24: 6rem;    /* 96 */
+
+  --gutter: clamp(1.25rem, 0.4rem + 3.4vw, 3rem);  /* 20 at 390, 48 at 1440 */
+  --section: clamp(3.5rem, 2.6rem + 3.7vw, 6rem);  /* 56 to 96 between sections */
+  --measure: 34em;                                 /* longest line of body copy */
+  --page-max: 90rem;                               /* 1440. Wider screens get side margin */
+
+  /* Radius: three steps, no pill */
+  --r-0: 0;     /* photos, bands, rows */
+  --r-1: 2px;   /* focus ring corners, checkbox */
+  --r-2: 6px;   /* buttons, inputs, the frequency switch */
+
+  /* Rules */
+  --rule-hair: 1px solid var(--rule);
+  --rule-ink: 2px solid var(--ink);   /* opens and closes a story or a form */
+  --mark: 8px;                        /* thickness of the gold lead rule; 6px under 860 */
+  --mark-w: 96px;                     /* 64px under 860 */
+
+  /* Controls */
+  --tap: 48px;                        /* minimum target height */
+  --focus: 3px solid var(--blue);
+  --focus-offset: 3px;
+
+  /* Motion: state changes only */
+  --t-state: 120ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-state: 0ms; }
+}

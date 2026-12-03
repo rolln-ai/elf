@@ -56,7 +56,7 @@ Reviewed Dec 3, 2026 by Fable 5.2 in a separate thread. I did not build v2. Revi
 | Emoji or check bullets | None. One "✓" marks the selected donate tab, which is state, not a bullet |
 | Inter or system fonts | Open Sans, chosen because it is the lettering in their photo |
 | Sparkles, orbs | None |
-| Invented marketing copy | None found. "Empower" appears once, in their own services text |
+| Invented marketing copy | None found. "Empower" appears in three content files (services, resources, about); the services sentence is word for word in the crawl of their site, the other two were not checked |
 | Uniform rounded shadowed cards | Square, no shadows. One box-shadow per page, the focus ring |
 | Fake stats or testimonials | Figures are theirs and sourced on the page |
 | Unrelated animation | None |

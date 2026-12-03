@@ -1,5 +1,18 @@
 **Draft, not for merge.** Day 3 restart: Emergency Family Assistance Association (Boulder). Preview: https://efaa.elf.rolln.ai/ (noindexed). Both red teams have run and every finding is fixed (`docs/design-review.md`, `docs/security-review.md`, each with a "Fixes made" table).
 
+## Palette 3, deep teal (Dec 3, 2026): shipped
+
+Haydn chose palette 3. The navy and blue are replaced by EFAA's own teal, deepened to an ink (`#0F2F33`) for text and the band and to `#0E6B62` for the filled button and focus ring, with the exact seal gold `#B1841D` for rules and marks. Tokens only, plus the shadows and photo placeholder that were navy literals. The serif build with the navy palette is the tag [`efaa-v2-serif`](https://github.com/rolln-ai/elf/tree/efaa-v2-serif/sites/efaa) (`6a170f8`). Notes: [`docs/v2/README.md`](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/README.md).
+
+- Home: https://efaa.elf.rolln.ai/ : teal band, white serif quote, gold mark; Donate and "Give $50 monthly" are teal with white text (6.37:1). Hover either: it darkens (9.05:1). Tab through: the focus ring is teal on white and white on the band.
+- Donate: https://efaa.elf.rolln.ai/donate/ : the chosen row is a pale teal tint with a teal border; "Recommended" is 5.48:1, the lowest text contrast on the site.
+- Help page: https://efaa.elf.rolln.ai/get-help/food-bank/ : "Make a reservation" filled on the white card; today's row tinted.
+- Inside page: https://efaa.elf.rolln.ai/about/who-we-are/
+- Spanish: https://efaa.elf.rolln.ai/es/ and https://efaa.elf.rolln.ai/es/recibir-ayuda/banco-de-comida/
+- Captures: [home 1440](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/after-teal/home-1440.png), [1024](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/after-teal/home-1024.png), [390](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/after-teal/home-390.png), [donate](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/after-teal/donate-1440.png), [food bank](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/after-teal/food-bank-1440.png), [/es/](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/after-teal/es-1440.png), [full home](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/after-teal/home-full-1440.png)
+
+Verified on deploy `elf-efaa-arhn0muot-rolln.vercel.app` (`8ea93b3`): redirects 706 paths, 1007 requests, 0 failed, 0 chains; every text run on seven pages at two widths is AA or better (`scripts/contrast.mjs`, lowest 5.48:1); axe 0 violations of any level on those seven pages at 390 and 1440; mobile Lighthouse 100 / 100 / 100 on home, donate and /es/, CLS 0, LCP 1.6 to 1.8 s; 22 of 22 interaction checks; the quote is still Source Serif 4 in two lines at 161 widths.
+
 ## v2 typography and colour analysis (Dec 3, 2026)
 
 After Haydn on v2: "better but the header font still seems weirdly narrow", then "do a little color theory/analysis on their logo/primary colors vs. blue or other options." v2 before this change is the tag [`efaa-v2`](https://github.com/rolln-ai/elf/tree/efaa-v2/sites/efaa).
@@ -12,7 +25,7 @@ After Haydn on v2: "better but the header font still seems weirdly narrow", then
 - Donate: https://efaa.elf.rolln.ai/donate/
 - Captures: [1440](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/after-font/home-1440.png), [1024](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/after-font/home-1024.png), [390](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/after-font/home-390.png)
 
-**Colour (comps and a recommendation only; production colours unchanged).** [color-comps/README.md](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/color-comps/README.md), [side by side](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/color-comps/side-by-side.png), [sampled logo colours](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/color-comps/logo-colors.png). EFAA's brand is one gold (`#B1841D`) and a teal (`#68B8B3`); it has no blue, so v2's navy and blue are the rebuild's own. Three palettes on the hero and give card, all AA: current navy (button 9.93:1), logo-forward slate and teal (5.15:1), deep teal (6.37:1). Recommended: deep teal. **Waiting for Haydn's decision.**
+**Colour analysis (written before the decision above).** [color-comps/README.md](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/color-comps/README.md), [side by side](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/color-comps/side-by-side.png), [sampled logo colours](https://github.com/rolln-ai/elf/blob/t3/day-03-efaa/sites/efaa/docs/v2/color-comps/logo-colors.png). EFAA's brand is one gold (`#B1841D`) and a teal (`#68B8B3`); it has no blue, so v2's navy and blue are the rebuild's own. Three palettes on the hero and give card, all AA: current navy (button 9.93:1), logo-forward slate and teal (5.15:1), deep teal (6.37:1). Recommended: deep teal, which Haydn chose.
 
 Verified on deploy `elf-efaa-a4sddxlg0-rolln.vercel.app` (`6a170f8`): redirects 706 paths, 1007 requests, 0 failed, 0 chains; mobile Lighthouse 100 / 100 / 100 on home, donate and /es/ with CLS 0 and LCP 1.6 to 1.9 s; axe 0 violations on 6 pages at two widths; 22 of 22 interaction checks; the quote sets two lines at 161 widths with the web font and with the fallback.
 
@@ -55,7 +68,7 @@ Verified on the final deploy (`87e8849`): redirects 706 paths, 1007 requests, 0 
 - [x] **Matching, true and inline** (playbook "Urgency"): no 2026 year-end match exists on efaa.org (the page describes the 2025 Niveau match as met), so "doubled through December 31" is **not shown**. The verified live match is shown instead: Colorado Gives Foundation's $250K New Recurring Donation Match, 100% up to $100 per new recurring gift on ColoradoGives.org, Colorado Gives Day; inline, hides itself after Dec 8, no countdown.
 - [x] **Colorado HCTC explained** (playbook #7): 25%, $100 minimum and $100,000 cap verified at doh.colorado.gov; worked examples in every row ($50/mo → $600/yr → $150 credit); EFAA's 2027 $500 change attributed to EFAA; how to claim.
 - [x] **True social proof** (principle 6): named people in their own published words; Charity Navigator Four-Star 95% (verified today); 89% to programs from the annual report. Partner names kept in settings, not shown as a logo wall.
-- [x] **One primary CTA per view; help first** (playbook #4): one filled blue button per view (Donate in the header; "Make a reservation" on the food bank page; "Apply to volunteer" on volunteer pages; "Give $50 monthly" on /donate/).
+- [x] **One primary CTA per view; help first** (playbook #4): one filled button per view (Donate in the header; "Make a reservation" on the food bank page; "Apply to volunteer" on volunteer pages; "Give $50 monthly" on /donate/).
 - [x] **Help pages**: hours, address, request form, phone and the Spanish link equally prominent; no third-party scripts, maps or signup.
 - [x] **Spanish `/es/`**: EFAA's own Spanish pages; machine-assisted interface words listed in HANDOFF.md. Phone typo 303.442.3024 fixed.
 - [x] **Removed** cookie modal, UserWay overlay, carousel, hero newsletter popup, GTM; Mailchimp signup in the footer, same list. Fonts self-hosted; site JS is two small files (plus Blackbaud on donate routes only).
@@ -84,16 +97,28 @@ AFTER captures are in `src/content/days/efaa/captures/`, and the compare image i
 
 ## Token ledger
 
-From `python3 elf-usage.py` (4 threads), stored in `sites/efaa/usage.json` and synced into `src/content/days/03-efaa.json` (status `building`). Dollar figures are at public API list rates (pricing as of 2026-11-30), as a cost equivalent.
+From `python3 elf-usage.py` (7 threads, re-run Dec 3 at 1:35 PM), stored in `sites/efaa/usage.json` and synced into `src/content/days/03-efaa.json` (status `building`). Dollar figures are at public API list rates (pricing as of 2026-11-30), as a cost equivalent. The last thread was still running when this was taken, so its row is a little short.
 
 | Role | Model | Output | Cache read | USD |
 | --- | --- | ---: | ---: | ---: |
 | Art direction | Claude Fable 5.2 | 78,498 | 6,700,880 | $8.03 |
-| Builder | Claude Opus 5.5 | 303,292 | 137,138,264 | $39.93 |
+| Builder | Claude Opus 5.5 | 306,631 | 141,330,003 | $40.91 |
+| Builder (v2 design, typography and colour) | Claude Fable 5.2 | 254,710 | 48,276,317 | $30.27 |
 | Builder | Claude Haiku 5.5 | 5,509 | 81,268 | $0.01 |
+| Design review | Claude Opus 5.5 | 44,621 | 9,175,873 | $3.87 |
 | Design review | Claude Fable 5.2 | 59,696 | 8,953,157 | $7.99 |
 | Security review | Claude Opus 5.5 | 44,999 | 7,878,519 | $3.59 |
-| **Total** | | **491,994** | **160,752,088** | **$59.55** |
+| **Total** | | **794,664** | **222,396,017** | **$94.67** |
+
+| Thread | Role | USD |
+| --- | --- | ---: |
+| Builder `4313b77a` | Builder | $40.91 |
+| v2 design pass `1a28b792` | Builder | $21.59 |
+| Font swap and colour `3d848af0` | Builder | $8.68 |
+| Art direction `b7c138d7` | Art direction | $8.03 |
+| Design review `7010c42a` | Design review | $7.99 |
+| v2 review `015d72dd` | Design review | $3.87 |
+| Security review `c82b8a65` | Security review | $3.59 |
 
 Handoff contact: info@efaa.org (footer of every efaa.org page, /hours-location/). X: @efaa_boulder, active (last post May 2026).
 
@@ -102,7 +127,6 @@ Handoff contact: info@efaa.org (footer of every efaa.org page, /hours-location/)
 - Story consent for Telma (2019), Johanna and Ricardo (2021), Que Jones: EFAA to reconfirm.
 - Adopt a Shelf (Gravity Forms) needs a Jotform rebuild; `/adopt-shelf-form/` 301s to Food & Goods meanwhile.
 - Spanish interface strings and two stale campaign pages need EFAA's review (HANDOFF.md).
-- Token ledger (`usage.json`, `days:sync`) after the review rounds.
 
 Docs: `sites/efaa/HANDOFF.md`, `docs/inventory.md`, `docs/url-map.csv`, `docs/redirect-check.md`, `docs/art-direction.md`.
 

@@ -1,6 +1,6 @@
 # EFAA colour: the logo against blue and two other options
 
-Dec 3, 2026, for Haydn: "do a little color theory/analysis on their logo/primary colors vs. blue or other options." **Nothing here is shipped.** The live demo still uses palette 1. These are comps and a recommendation.
+Dec 3, 2026, for Haydn: "do a little color theory/analysis on their logo/primary colors vs. blue or other options." **Decision (Dec 3, 2026): Haydn chose palette 3, deep teal, and it is shipped.** See "Palette 3, deep teal" in [`../README.md`](../README.md) for the tokens, the measured contrast and the checks. The rest of this file is the analysis as written before the decision.
 
 - Side by side: [side-by-side.png](side-by-side.png)
 - Each at 1440: [1 current v2](1-current-v2-1440.png), [2 logo-forward](2-logo-forward-1440.png), [3 deep teal](3-deep-teal-1440.png)

@@ -1,5 +1,7 @@
 # EFAA art direction: Front page
 
+> **Colour note (Dec 3, 2026).** The blue-black ink and the blue are replaced by EFAA's teal (ink `#0F2F33`, button `#0E6B62`) with the exact seal gold `#B1841D`. Read [`v2/README.md`](v2/README.md), "Palette 3, deep teal".
+>
 > **Type note (Dec 3, 2026).** The display face is now Source Serif 4, not League Gothic. Where this document says League Gothic or gives a display size, read [`v2/README.md`](v2/README.md), "v2 typography". Libre Franklin is unchanged.
 >
 > **v2 note (Dec 3, 2026).** Layout, header, hero, impact, donate block, footer and motion were redone in the v2 design pass. Read [`v2/README.md`](v2/README.md) for those. Colour, type families, photographs, captions and the Spanish rules below still hold. v1 is the git tag `efaa-v1`.

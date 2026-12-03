@@ -2,7 +2,7 @@
 
 Design pass of Dec 3, 2026, after Haydn's note on v1: the quote was awkwardly spaced, nothing moved, there was no video, the CTA felt separate from the header, and the site did not read as a well organised non-profit. v1 is tagged `efaa-v1` (commit `80464ab`). Live: https://efaa.elf.rolln.ai/
 
-**The live demo is built from commit `6a170f8`** on `t3/day-03-efaa` (deploy `elf-efaa-a4sddxlg0-rolln.vercel.app`), with a clean working tree. Later commits on the branch change documents only. That build is v2 with the display face changed; see "v2 typography" below. The rest of this file describes v2 as built at `87e8849`, and where it says League Gothic or gives a display size, the typography section replaces it.
+**The live demo is built from commit `8ea93b3`** on `t3/day-03-efaa` (deploy `elf-efaa-arhn0muot-rolln.vercel.app`), with a clean working tree. Later commits on the branch change documents and the token ledger only. That build is v2 with the display face changed ("v2 typography") and the palette changed ("Palette 3, deep teal"). The rest of this file describes v2 as built at `87e8849`: where it says League Gothic, gives a display size, or names navy, blue or a colour value, those two sections replace it.
 
 This file replaces sections 5, 6, 8 (header, hero, doors, impact, donate, footer) and 10 of [`../art-direction.md`](../art-direction.md). Colour, type families, photographs, captions and the Spanish rules in that document still hold.
 
@@ -11,6 +11,60 @@ This file replaces sections 5, 6, 8 (header, hero, doors, impact, donate, footer
 - v2 on the live demo: [`after/`](after/) (first views at 1440, 1024 and 390; full home pages)
 - Independent review (Opus 5.5): `design-review-v2.md` on branch `t3/efaa-v2-review` (commit `4be2426`). Its 19 findings and what was done about each are under "Review fixes" below.
 - Checks: [`evidence/`](evidence/), [`lighthouse/`](lighthouse/)
+
+## Palette 3, deep teal: shipped (Dec 3, 2026)
+
+Haydn chose palette 3 from [`color-comps/README.md`](color-comps/README.md). The navy and blue, which were the rebuild's own, are gone. Every colour is now EFAA's gold or EFAA's teal at some depth. The serif build with the navy palette is the tag `efaa-v2-serif` (commit `6a170f8`).
+
+| Token | Value | Job |
+| --- | --- | --- |
+| `--ink` | `#0F2F33` | Text, rules, the band. EFAA's teal taken down to an ink |
+| `--ink-2` | `#44595C` | Captions and fine print |
+| `--blue` | `#0E6B62` | The filled button, focus ring, chosen-row border. Deep teal; the token name is kept so nothing else changes |
+| `--blue-deep` | `#0A524B` | Hover and pressed |
+| `--gold` | `#B1841D` | The seal gold, exact. Rules and marks only |
+| `--gold-lite` | `#EDB742` | Gold on the band: the hanging quote mark, the lead rule |
+| `--gold-deep` | `#7A5600` | Gold as text: the name beside the roundel |
+| `--sky` | `#E2F1EF` | The chosen amount and today's row |
+| `--mist` | `#F3F6F5` | Quiet section ground |
+| `--ink-soft` | `#DCE8E7` | Body text on the band |
+| `--rule` / `--line` | `#CBD6D5` / `#5C7472` | Hairlines / borders that carry meaning |
+
+The shadows and the photo placeholder, which were written as navy literals, now use the ink. **Gold is never a button fill and never text**: white on `#B1841D` is 3.39:1.
+
+**Contrast, measured on the live pages.** `node scripts/contrast.mjs` walks every text run on a page, resolves the ground behind it and fails under AA. On /, /donate/, /get-help/, /get-help/food-bank/, /about/who-we-are/, /es/ and /es/recibir-ayuda/banco-de-comida/ at 1440 and 390 (14 runs, [`evidence/teal/contrast.txt`](evidence/teal/contrast.txt)): no text under AA. Every pair it found:
+
+| Text on ground | Ratio | Where |
+| --- | ---: | --- |
+| Teal `#0E6B62` on the chosen tint `#E2F1EF` | 5.48:1 | "Recommended", "Today" / "Hoy" (the lowest on the site) |
+| White on the filled button `#0E6B62` | 6.37:1 | Donate, Donar, Give $50 monthly, Make a reservation, Recibir Ayuda |
+| White on the button, hover `#0A524B` | 9.05:1 | |
+| Teal on white | 6.37:1 | "Today" in the hours table; also the focus ring and the button's edge |
+| Fine print `#44595C` on tint / mist / white | 6.38 / 6.83 / 7.42:1 | |
+| Gold-deep `#7A5600` on white | 6.65:1 | The name beside the roundel |
+| Gold `#EDB742` on the band | 7.77:1 | The quote mark |
+| Chosen amount `#0A524B` on its tint | 7.78:1 | |
+| Ink-soft on the band | 11.35:1 | Deck text |
+| Ink on tint / mist / white | 12.25 / 13.10 / 14.24:1 | |
+| White on the band | 14.24:1 | The quote, page titles |
+
+Outline buttons are ink on white (14.24:1). On the band the filled button keeps its 1px white ring, because teal on teal ink is 2.24:1, and focus rings there are white.
+
+**Checks on deploy `elf-efaa-arhn0muot-rolln.vercel.app`, commit `8ea93b3`:**
+
+- Redirects: 706 paths, 1007 requests, 0 failed, 0 platform 308s, 0 chains.
+- Mobile Lighthouse 12.8.2 ([`lighthouse/teal/`](lighthouse/teal/)):
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
+| --- | ---: | ---: | ---: | ---: | --- | --- | --- |
+| [/](https://efaa.elf.rolln.ai/) | 100 | 100 | 100 | 69 | 1.7 s | 0 | 0 ms |
+| [/donate/](https://efaa.elf.rolln.ai/donate/) | 100 | 100 | 100 | 69 | 1.6 s | 0 | 0 ms |
+| [/es/](https://efaa.elf.rolln.ai/es/) | 100 | 100 | 100 | 69 | 1.8 s | 0 | 0 ms |
+
+- axe-core on the same seven pages at 390 and 1440: 0 violations of any level on all 14 runs ([`evidence/teal/axe.txt`](evidence/teal/axe.txt)).
+- Interaction checks: 22 of 22 ([`evidence/teal/states.txt`](evidence/teal/states.txt)).
+- Quote: Source Serif 4, two lines at 161 widths with the web font and the fallback; 88px at 1440, 69.7px at 1024, 46.9px at 390 ([`evidence/teal/quote-sweep.txt`](evidence/teal/quote-sweep.txt)).
+- Captures: [`after-teal/`](after-teal/): home, donate, food bank and /es/ at 1440, 1024 and 390; who-we-are at 1440 and 390; full home pages.
 
 ## v2 typography (Dec 3, 2026, later the same day)
 
@@ -38,9 +92,9 @@ Haydn on v2: "better but the header font still seems weirdly narrow." The displa
 - axe-core on /, /donate/, /get-help/, /get-help/food-bank/, /es/ and /blog/ at 390 and 1440: 0 violations of any level on all 12 runs ([`evidence/font/axe.txt`](evidence/font/axe.txt)).
 - `node scripts/states.mjs`: 22 of 22. No sideways scroll at 1024 or 1440 on six page types. `pnpm test` 5 of 5.
 
-### Colour: analysis only, nothing shipped
+### Colour: the analysis
 
-Haydn also asked for an analysis of EFAA's logo colours against the blue. It is in [`color-comps/README.md`](color-comps/README.md) with three palettes drawn on the hero ([`color-comps/side-by-side.png`](color-comps/side-by-side.png)). EFAA's brand is one gold (`#B1841D`) with a teal second colour (`#68B8B3`); it has no blue. The recommendation is palette 3, a deep teal built from EFAA's own teal, with the seal gold. **The live demo still uses the v2 navy and blue** until Haydn decides.
+(Written before the decision. Palette 3 has since shipped; see the section above.) Haydn also asked for an analysis of EFAA's logo colours against the blue. It is in [`color-comps/README.md`](color-comps/README.md) with three palettes drawn on the hero ([`color-comps/side-by-side.png`](color-comps/side-by-side.png)). EFAA's brand is one gold (`#B1841D`) with a teal second colour (`#68B8B3`); it has no blue. The recommendation is palette 3, a deep teal built from EFAA's own teal, with the seal gold. At the time of this build the demo still used the v2 navy and blue.
 
 ## What changed
 
@@ -199,7 +253,7 @@ Findings from the independent review (`design-review-v2.md`, branch `t3/efaa-v2-
 | Radius on everything | 6px and 8px. Bands, tables and rules are square. No pills |
 | Arrows and icon glyphs | None. The play triangle is the only glyph |
 | Eyebrow labels | None |
-| Tinted dark ground with tone-on-tone cards | The dark ground is EFAA's blue-black ink; cards on it are white |
+| Tinted dark ground with tone-on-tone cards | The dark ground is a teal ink made from EFAA's own teal; cards on it are white |
 | One weight doing everything | Source Serif 4 semibold against Libre Franklin 400 / 650 / 700 |
 | Generic animation | No blanket fade. The proof numbers count, the service cards and the story arrive, the gift choice answers, the header gets out of the way |
 | Invented copy or figures | None; sources above |

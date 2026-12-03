@@ -34,3 +34,16 @@ Run Thursday, Dec 3, 2026, about 3:50 AM America/Denver, against https://safehou
 | `/im-experiencing-abuse/` | 100 | 100 | 100 | 69 | 1.5 s | 0 | 0 ms |
 | `/donate/` | 100 | 100 | 100 | 69 | 1.5 s | 0 | 10 ms |
 | `/es/` | 100 | 100 | 100 | 69 | 0.9 s | 0 | 0 ms |
+
+## v2 redesign, after the v2 design-review fixes
+
+Run Thursday, Dec 3, 2026, about 7:15 AM America/Denver, against https://safehousedenver.elf.rolln.ai (deployment `elf-safehousedenver-5pyttkjcu-rolln.vercel.app`), Lighthouse 12.6.0 in headless Chrome, mobile. Reports: [v2/lighthouse/](v2/lighthouse/).
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT | Weight |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `/` | 100 | 100 | 100 | 69 | 1.5 s | 0.002 | 0 ms | 92 KiB |
+| `/im-experiencing-abuse/` | 100 | 100 | 100 | 69 | 1.2 s | 0 | 0 ms | 73 KiB |
+| `/donate/` | 100 | 100 | 100 | 69 | 1.4 s | 0 | 0 ms | 73 KiB |
+| `/es/` | 100 | 100 | 100 | 69 | 1.4 s | 0.028 | 0 ms | 70 KiB |
+
+SEO is 69 because the preview is `noindex`, as before. The home page now carries the hero photograph and is still 92 KiB on a phone (the phone crop is an 11 to 22 KB AVIF).

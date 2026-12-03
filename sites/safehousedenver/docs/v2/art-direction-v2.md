@@ -115,7 +115,7 @@ Nothing is smaller than 15px. Uppercase is for headings and buttons only; body c
 
 - **Band**: a full-width `--purple` block with white text. Used for the home statement and crisis line, every inner page's title, the yearly figures ("In 2023", their latest published), and the call-to-action above the footer.
 - **Page band** (inner pages): kicker, uppercase h1, lead, all white on purple, left aligned on the page grid.
-- **Block card**: square, flat. Three kinds: purple fill with white text (the primary door), lilac fill with purple heading (other doors, services, steps), white with a 1px outline (news cards with their cover image, forms, the donate panel).
+- **Block card**: square, flat. Three kinds: purple fill with white text (the primary door), lilac fill with purple heading (other doors, services, steps), white with a 1px outline (forms, the donate panel). News cards are text only: no cover photographs.
 - **Door**: a block card that is one whole link, with an arrow at the bottom. Stacked below 1100px.
 - **Buttons**: uppercase 15px bold, 2px corners, 48px tall (56px for Call and Donate). Filled purple on white; white fill with purple text on a band; outline for secondary.
 - **Disclosure**: an outlined box with a bold summary and a plus/minus mark in a purple square. Open state fills the summary lilac. A stack has 8px gaps.
@@ -131,16 +131,16 @@ Nothing is smaller than 15px. Uppercase is for headings and buttons only; body c
 Their file, unaltered: `Screenshot 2026-03-29 at 10.04.53 PM.png`, 2500×1073, fetched at original resolution from their Squarespace CDN on Dec 3, 2026 and stored as `src/assets/hero/im-a-survivor.png`. The lettering and tick marks are part of the picture. The build writes AVIF and WebP at 960, 1280, 1600, 1920 and 2500px wide, plus a phone crop, and preloads the right one as the LCP image.
 
 - **The lettering box** inside the file runs from x 345 to 2105 and y 358 to 871 (13.8% to 84.2% across, 33% to 81% down).
-- **1440**: full width, 1440×432 (30vw), `object-fit: cover`, `object-position: 50% 72%`. The picture scales to 1440×618 and loses 134px off the top and 52px off the bottom: wall and the bottom of the shirt. All the lettering, her face and the plant stay.
+- **1440**: full width, 1440×490 (34vw), `object-fit: cover`, `object-position: 50% 14%`. The picture scales to 1440×618 and loses 18px off the top and 110px off the bottom: wall and the lower part of the shirt. Her whole head, all the lettering and the plant stay (changed after the v2 review, finding 1).
 - **390**: a separate crop, the centre 2000px of the width at full height (x 250 to 2250), drawn at 390×209. All of "I'M A SURVIVOR." fits with a 19px margin left and 28px right. The original site crops the word on a phone; this is the main fix to their hero.
-- From 1440 up the height grows with the width to a 540px cap.
+- From 1440 up the height grows with the width to a 600px cap.
 - **Legibility without a gradient**: none is needed. The lettering is already white on a mid-grey wall and a black shirt, as they designed it. No text of ours is set on the photograph. The real `<h1>` and the crisis line sit in the purple band directly under it, white on `#8A4A95` at 6.0:1.
 - Alt text: "I’m a survivor." with a short description of the photograph.
 - No motion, no parallax, no fade-in.
 
 ### First screen, home
 
-1440×900 from the top: preview note 60px, safety strip 60px, header 92px, hero 432px, then the purple band with "YOU WILL BE HEARD, BELIEVED AND SUPPORTED." on the left and the 24-Hour Crisis Line number with a white Call button on the right. At 390×844: note 60px, strip 38px, header 68px, hero 209px, the band with the statement, the number, and the fixed Call bar at the bottom.
+1440×900 from the top: preview note 60px, safety strip 48px, header 80px, hero 490px, then the purple band with "YOU WILL BE HEARD, BELIEVED AND SUPPORTED." on the left and the 24-Hour Crisis Line number with a white Call button on the right. At 390×844: note 60px, strip 38px, header 68px, hero 209px, the band with the statement, the number, and the fixed Call bar at the bottom.
 
 ### Safety furniture on a white and purple site
 
@@ -149,7 +149,7 @@ Their file, unaltered: `Screenshot 2026-03-29 at 10.04.53 PM.png`, 2500×1073, f
 - **Sticky call bar, phones**: fixed to the bottom below 860px. A dark `--purple-night` bar (so it separates from the purple bands) with one full-width white button, "CALL 24/7 (303) 318-9989". On the donate, contact and appeal pages the button is an outline so the page's own action leads. It unfixes at short heights (200% zoom) as in v1.
 - **Preview note (DemoNote)**: the top strip, `--purple-night` with white text. It is ours, not theirs, so it is the dark neutral, not brand purple.
 - **Safety alert strip**: directly under it, lilac with ink text and a bold "Safety alert:" in purple-deep. Both strips keep v1's reserved space on the right so the fixed tools never cover their text.
-- **Header**: white, their logo at 60px (40px in v1, where it was hard to recognise), nav in bold ink, Donate as their filled purple block.
+- **Header**: white, their logo at 52px (40px in v1, where it was hard to recognise), nav in bold ink, Donate as their purple block. Donate is filled only on pages with no filled action of their own in the first screen (home, news, contact, careers) and an outline elsewhere. The active language is a lilac segment. At night the logo is drawn white.
 
 ## Banned-pattern audit (BUILD_STANDARD "No AI-slop design")
 

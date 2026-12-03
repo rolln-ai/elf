@@ -5,7 +5,7 @@ A volunteer-built rebuild of [safehouse-denver.org](https://www.safehouse-denver
 - **Preview:** https://safehousedenver.elf.rolln.ai/
 - **Code:** this folder, `sites/safehousedenver/` in [rolln-ai/elf](https://github.com/rolln-ai/elf/tree/t3/day-03-safehousedenver/sites/safehousedenver)
 - **Stack:** [Astro](https://astro.build/) (static pages plus three small server routes) on Vercel, [Decap CMS](https://decapcms.org/) at `/admin/`, content as JSON and Markdown in `src/content/`
-- **Design:** [docs/art-direction.md](docs/art-direction.md) ("Under this roof"), tokens in `src/styles/tokens.css`
+- **Design:** v2, [docs/v2/art-direction-v2.md](docs/v2/art-direction-v2.md) ("Their site, done well"), tokens in `src/styles/tokens.css`. See "v2 redesign" at the end of this file. The v1 direction ([docs/art-direction.md](docs/art-direction.md), "Under this roof") is kept for the record only
 - **Inventory of the old site and what each item became:** [docs/inventory.md](docs/inventory.md)
 - **Every old URL:** [docs/url-map.csv](docs/url-map.csv), checked in [docs/redirect-check.md](docs/redirect-check.md)
 
@@ -190,3 +190,18 @@ Token ledger: `usage.json` (written by `elf-usage.py` on Dec 3, 2026, about 3:55
 ## Design and security reviews
 
 [docs/design-review.md](docs/design-review.md) and [docs/security-review.md](docs/security-review.md), written by separate review threads, with the fixes made.
+
+## v2 redesign (Dec 3, 2026)
+
+The owner asked for the site to look like SafeHouse Denver's current site, tidied, instead of like the two earlier Elf Day sites. v2 changes how every page looks. It does not change the content, the safety behaviour, the redirects, the CMS or the security work described above.
+
+- **Direction:** [docs/v2/art-direction-v2.md](docs/v2/art-direction-v2.md). Style board: [docs/v2/style-board-v2.md](docs/v2/style-board-v2.md), tile [docs/v2/style-tile-v2-1440.png](docs/v2/style-tile-v2-1440.png). Comparison shots of their site, Day 1, Day 2 and v1: [docs/v2/compare/](docs/v2/compare/).
+- **Hero photograph:** `src/assets/hero/im-a-survivor.png` is SafeHouse Denver's own home-page image ("I'M A SURVIVOR."), fetched at original size (2500×1073) from their Squarespace site on Dec 3, 2026. The build writes AVIF and WebP in five widths plus a phone crop (`src/lib/hero.ts`) and preloads it. **For SafeHouse to confirm:** that they hold the licence for this photograph for web use, as they already use it on safehouse-denver.org. To change the hero, replace that file with another 2500px-wide image; if the new picture has no lettering, the phone crop in `src/lib/hero.ts` can go.
+- **Font:** Open Sans (variable, SIL OFL 1.1) in `public/fonts/`. Literata and Hanken Grotesk are removed. Open Sans is the lettering in the hero photograph.
+- **Colour:** their purple `#8A4A95` as flat bands and buttons (white on it is 6.0:1), `#6B2C76` for links, white ground. A night set follows the phone's dark mode, as in v1. At night the logo is drawn in white with a CSS filter, so item 10 under "Things for SafeHouse Denver to confirm" (a transparent logo) is no longer needed for dark mode; a vector file would still be sharper.
+- **News photos:** news cards on the home page and the news index show no photographs. A post's cover shows on its own page unless `showCover: false` is set in the post (CMS: "Show the photo on the post page"). It is off for three posts whose covers are stock photographs of people (Steady Survivor Support, Love is Respect, To Celebrate Women). SafeHouse can turn any of them back on.
+- **Spanish page:** the five header labels on `/es/` are now Spanish (Obtener ayuda, Servicios, Participar, Acerca de, Donar). These are draft translations like the rest of that page and need the same review.
+- **Share image:** `public/og/home.png` is rebuilt in the v2 style by `pnpm og` (their photograph over a purple band with the crisis line).
+- **Review:** [docs/v2/design-review-v2.md](docs/v2/design-review-v2.md) (independent, no high findings, 5 medium, 9 low). All 14 are fixed; the table is in [docs/design-review.md](docs/design-review.md) under "v2 redesign".
+- **Checks added:** `node scripts/check-v2-layout.mjs <url>` (no sideways scroll at 195px and 320px; the donate button and the crisis number inside the first screen) next to the existing `check-redirects.mjs` and `test-safety.mjs`. Results on the preview: [docs/v2/safety-test-v2.txt](docs/v2/safety-test-v2.txt), [docs/v2/layout-check-v2.txt](docs/v2/layout-check-v2.txt), [docs/redirect-check.md](docs/redirect-check.md) (the v1 run is kept as `docs/redirect-check-v1.md`), Lighthouse in [docs/lighthouse.md](docs/lighthouse.md).
+- **Captures:** the hub's `after-*.webp` captures are now v2. The v1 captures are kept beside them as `after-v1-*.webp` with their manifest in `captures-v1.json`. Compare image: `handoff/safehousedenver-before-after-v2.png`.

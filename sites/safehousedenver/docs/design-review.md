@@ -248,3 +248,49 @@ Builder thread, Dec 3, 2026, about 3:22–3:33 AM MT, after merging this review 
 | 20 | axe `region` on skip links | Fixed | Skip links are in `<nav aria-label="Skip links">` |
 | 21 | Dropped staff email not recorded | Fixed | inventory.md, "Staff names and emails", now has a table: page, what it published, what the rebuild shows |
 | 22 | Figures have no source line | Fixed | "Source: SafeHouse Denver, 2023 figures, as published on safehouse-denver.org." on Home and About. HANDOFF asks for current figures and notes a 2025 sign in their gala post ("6,781 nights of shelter") |
+
+## v2 redesign (Dec 3, 2026)
+
+The site was redesigned after the review above (direction: [v2/art-direction-v2.md](v2/art-direction-v2.md)). A second independent review, by Fable 5.2 in a separate thread, is in [v2/design-review-v2.md](v2/design-review-v2.md) with its evidence in [v2/design-review-evidence/](v2/design-review-evidence/): **no high findings, 5 medium, 9 low**. It records the brand rationale check, the AI-slop audit and the safety checks for v2.
+
+### Brand rationale for v2
+
+Type, colour, layout and motion all come from SafeHouse Denver's own home page. The typeface is Open Sans because that is the lettering in their hero photograph. The colour is their purple, used the way they use it, as flat bands. The layout keeps their order (photo, statement, three ways in) and their highlighted-word headings. There is no decorative motion. Swap test: the photograph, the purple, the capitals and the corner ticks would all be wrong on any other organization's site.
+
+### v2 fixes applied
+
+All 14 findings are fixed. Evidence is from the live preview after the fixes, in [v2/fix-evidence/](v2/fix-evidence/).
+
+| # | Severity | Finding | Fix | Evidence |
+|---|---|---|---|---|
+| 1 | Medium | Hero crop at 1440 cut her head at the brow | Hero is 34vw tall (490px at 1440) with `object-position: 50% 14%`, so her whole head and all the lettering show. The height came back from the header (92 to 80px), a one-line safety strip and the band's top padding. Call 24/7 ends at y 863 of 900. | [fix01-home-1440-first.png](v2/fix-evidence/fix01-home-1440-first.png) |
+| 2 | Medium | More than one filled purple control per first screen | Header Donate is an outline button on every page that has its own filled action (help pages, donate, appeal, about, /es/). It stays filled on home, news, contact and careers, which have none in the first screen. The active language is a lilac segment with ink text. | [fix02-help-1440-first.png](v2/fix-evidence/fix02-help-1440-first.png) |
+| 3 | Medium | Dark 390: Menu ran off the right edge; 11px right gutter in light | The logo no longer gets a white pad at night, the header row can shrink, and the language switch is tighter below 1100px. Measured gutters are 20px left and right at 320, 360, 375, 390 and 412px in both schemes. | [fix03-home-390-dark-first.png](v2/fix-evidence/fix03-home-390-dark-first.png) |
+| 4 | Medium | Quick exit focus hard to see | Quick exit has its own focus state: fill and text swap, a 3px dark outline and a 3px light outer ring. It shows on the dark strip and over white. | [fix04-quick-exit-focus-top.png](v2/fix-evidence/fix04-quick-exit-focus-top.png) |
+| 5 | Medium | Home below the hero was three card grids | "What we do" is a list of five link rows beside one purple crisis card that carries the hero's corner ticks. News is three typographic rows. Only the three doors are still a row of blocks. | [fix05-home-1440-full.jpg](v2/fix-evidence/fix05-home-1440-full.jpg) |
+| 6 | Low | Call bar number wrapped at 320 | The number never wraps; below 360px the label sits above it. | [fix06-home-320-first.png](v2/fix-evidence/fix06-home-320-first.png) |
+| 7 | Low | Dark mode logo in a white rectangle | The logo file is transparent, so at night it is drawn white with a CSS filter. No rectangle. | [fix07-home-1440-dark-first.png](v2/fix-evidence/fix07-home-1440-dark-first.png) |
+| 8 | Low | News post titles sentence case | Kept, and written into the type table in art-direction-v2.md: post titles are long and are their authors' wording. | [news-post-no-cover-1440-first.png](v2/fix-evidence/news-post-no-cover-1440-first.png) |
+| 9 | Low | /es/ English nav and two "Borrador" chips | The five header labels are Spanish on /es/. One chip in the band (on the h1); the draft note under the band explains the rest. | [fix09-es-1440-first.png](v2/fix-evidence/fix09-es-1440-first.png) |
+| 10 | Low | Contact lead about 1,150px wide | Every band lead is capped at 44rem. Contact and the year-end appeal are two columns from 1000px, so the right side is used. | [fix10-contact-1440-full.jpg](v2/fix-evidence/fix10-contact-1440-full.jpg) |
+| 11 | Low | No sticky crisis line at 200% zoom; note touched quick exit | At short, wide windows (720×450) the crisis number stays fixed beside Quick exit. The reserved space beside the fixed tools is 12px wider. | [fix11-home-zoom200-first.png](v2/fix-evidence/fix11-home-zoom200-first.png) |
+| 12 | Low | Footer information line target 104×20 | It is 48px tall. | [fix05-home-1440-full.jpg](v2/fix-evidence/fix05-home-1440-full.jpg) |
+| 13 | Low | Menu changed form by width | Menu is the same bordered button at every phone width. | [fix13-home-360-first.png](v2/fix-evidence/fix13-home-360-first.png) |
+| 14 | Low | Doc said "2025 figures"; crisis card on careers | The art direction now says the yearly figures ("In 2023"). Careers has no crisis card. | [fix14-careers-1440-first.png](v2/fix-evidence/fix14-careers-1440-first.png) |
+
+Manager decisions carried out with the fixes:
+
+| Decision | What changed | Evidence |
+|---|---|---|
+| No cover photographs on news cards | Home shows three text rows; the news index shows text cards. Post-page covers are off for the three posts whose covers are stock photographs of people (`showCover: false`). | [news-index-1440-full.jpg](v2/fix-evidence/news-index-1440-full.jpg), [news-post-no-cover-1440-first.png](v2/fix-evidence/news-post-no-cover-1440-first.png) |
+| Share image in the v2 style | `public/og/home.png` is their photograph over a purple band with the statement and the crisis line. | `public/og/home.png` |
+| Contact and appeal right column | Two columns from 1000px: the form, and the gift block, sit on the right. | [fix10-contact-1440-full.jpg](v2/fix-evidence/fix10-contact-1440-full.jpg), [fix10-appeal-1440-full.jpg](v2/fix-evidence/fix10-appeal-1440-full.jpg) |
+
+### v2 verification on https://safehousedenver.elf.rolln.ai (Dec 3, 2026, about 7:16 AM America/Denver)
+
+- Redirects: 44 old paths, 78 requests, 78 passed, 0 failed, 0 chains, 0 platform 308s, 0 404s ([redirect-check.md](redirect-check.md)).
+- Safety and quick-exit script: 16 of 16 pass ([v2/safety-test-v2.txt](v2/safety-test-v2.txt)).
+- Layout script: 8 of 8 pass ([v2/layout-check-v2.txt](v2/layout-check-v2.txt)); header gutters 10 of 10 ([v2/fix-evidence-gutters.txt](v2/fix-evidence-gutters.txt)).
+- Mobile Lighthouse: 100 / 100 / 100 on home, help, donate and /es/ ([lighthouse.md](lighthouse.md)).
+
+Not tested for v2: physical phones, Safari and Firefox, screen readers, form submission, the DonorPerfect hand-off.

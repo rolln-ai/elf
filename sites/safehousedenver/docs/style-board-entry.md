@@ -41,3 +41,7 @@ Everywhere, through `tokens.css`. The home statement, the crisis line and the st
 ### Why it belongs on the board
 
 Many Elf Day organizations serve people who look for help late, on a phone, in a shared room: shelters, crisis lines, clinics, food banks checking tomorrow's hours. It costs one block of CSS, no JavaScript and no image requests, and it cannot be mistaken for decoration because the visitor never sees it unless they need it.
+
+## v2 (Dec 3, 2026)
+
+The site was redesigned the same day. What v2 did with entries 01 to 03, and a proposed entry 04 ("start from the organization's own best screen"), are in [v2/style-board-v2.md](v2/style-board-v2.md).

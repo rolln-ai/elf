@@ -1,0 +1,42 @@
+---
+import { navFor, otherLang, t, type Lang } from '../lib/i18n';
+import { site, tel } from '../lib/site';
+
+interface Props { lang: Lang; path: string }
+const { lang, path } = Astro.props;
+const nav = navFor(lang);
+const alt = otherLang(path);
+const home = lang === 'es' ? '/es/' : '/';
+const current = (href: string) => (href === home ? path === href : path.startsWith(href));
+---
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href={home}>
+      <img src="/brand/efaa-logo.png" width="56" height="56" alt="" />
+      <span class="brand__name">Emergency Family Assistance Association</span>
+    </a>
+    <nav class="site-nav" aria-label={lang === 'es' ? 'Principal' : 'Main'}>
+      <ul>
+        {nav.map((n) => (
+          <li><a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="site-header__aside">
+      <a class="site-header__phone" href={tel(site.phone)}>{site.phone}</a>
+      <a class="site-header__lang" href={alt.href} hreflang={alt.lang} lang={alt.lang}>{alt.label}</a>
+    </div>
+    <details class="menu">
+      <summary>{t[lang].menu}</summary>
+      <div class="menu__panel">
+        <ul>
+          {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          <li><a href={lang === 'es' ? '/es/horario-y-ubicacion/' : '/hours-location/'}>{t[lang].hours}</a></li>
+          <li><a href={alt.href} hreflang={alt.lang} lang={alt.lang}>{alt.label}</a></li>
+        </ul>
+        <p><a href={tel(site.phone)}>{t[lang].callUs}: {site.phone}</a></p>
+      </div>
+    </details>
+  </div>
+</header>

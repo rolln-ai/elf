@@ -1,0 +1,45 @@
+---
+// One of EFAA's real Blackbaud forms (donation or event registration), as
+// embedded on www.efaa.org. Nothing loads from Blackbaud until the form is
+// close to the screen (public/js/blackbaud.js). Without JavaScript, or if
+// Blackbaud is blocked, the link opens the same form on Blackbaud's own host.
+//
+// A page that uses this must pass scripts={['/js/blackbaud.js']} to Base, and
+// its path must be covered by the donate-route CSP in vercel.json.
+interface Props {
+  kind: 'donor' | 'registration';
+  env: string;
+  id: string;
+  /** Blackbaud service for donor forms: "tcs" or "renxt". */
+  svc?: string;
+  /** Pre-fill: recurring (rgamt) or one-time (onetimeamt) amount. */
+  amount?: number;
+  frequency?: 'monthly' | 'once';
+  label?: string;
+  lang?: 'en' | 'es';
+}
+const { kind, env, id, svc = 'tcs', amount, frequency, label, lang = 'en' } = Astro.props;
+const hosted =
+  kind === 'donor'
+    ? `https://host.nxt.blackbaud.com/donor-form?svcid=${svc}&formId=${id}&envid=${env}&zone=usa`
+    : `https://host.nxt.blackbaud.com/registration-form/?formId=${id}&envId=${env}&zone=usa`;
+const es = lang === 'es';
+---
+
+<div
+  class="bb-form"
+  data-bb-kind={kind}
+  data-bb-env={env}
+  data-bb-id={id}
+  data-bb-svc={svc}
+  data-bb-amount={amount}
+  data-bb-frequency={frequency}
+  role="group"
+  aria-label={label ?? (kind === 'donor' ? (es ? 'Formulario seguro de donación' : 'Secure donation form') : 'Secure ticket form')}
+>
+  <p class="bb-form__status" data-bb-status>
+    {kind === 'donor' ? (es ? 'Aquí se abre el formulario seguro de Blackbaud de EFAA.' : 'EFAA’s secure Blackbaud form opens here.') : 'EFAA’s secure Blackbaud ticket form opens here.'}
+    {' '}<a href={hosted} rel="noopener">{es ? 'Abrir el formulario en Blackbaud' : 'Open the form on Blackbaud'}</a>.
+  </p>
+  <div class="bb-form__mount" data-bb-mount></div>
+</div>

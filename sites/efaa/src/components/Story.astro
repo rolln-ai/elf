@@ -1,0 +1,42 @@
+---
+// One named person, in their own published words, with EFAA's photo of them.
+// Data: src/content/stories/<slug>.json (CMS: "Stories").
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import { photo } from '../lib/photos';
+
+interface Props {
+  slug: string;
+  /** "lead" = the first-screen story; loads eagerly at high priority. */
+  variant?: 'lead' | 'card';
+  headingLevel?: 2 | 3;
+  lang?: 'en' | 'es';
+}
+const { slug, variant = 'card', headingLevel = 3, lang = 'en' } = Astro.props;
+const entry = await getEntry('stories', slug);
+if (!entry) throw new Error(`Unknown story ${slug}`);
+const s = entry.data;
+const H = `h${headingLevel}` as 'h2' | 'h3';
+const lead = variant === 'lead';
+---
+
+<figure class:list={['story', `story--${variant}`]}>
+  <Image
+    class="story__photo"
+    src={photo(s.photo)}
+    alt={s.photoAlt}
+    widths={lead ? [480, 800, 1200, 1600] : [400, 640, 900]}
+    sizes={lead ? '(min-width: 1000px) 55vw, 100vw' : '(min-width: 1000px) 30vw, 100vw'}
+    loading={lead ? 'eager' : 'lazy'}
+    fetchpriority={lead ? 'high' : 'auto'}
+  />
+  <figcaption class="story__text">
+    <blockquote class="story__quote" lang="en">
+      <p>“{s.quote}”</p>
+    </blockquote>
+    <H class="story__name">{s.quoteBy ? `${s.quoteBy}, ` : ''}{s.name}</H>
+    <p class="story__role">{lang === 'es' && s.roleEs ? s.roleEs : s.role}</p>
+    {lead && <p class="story__summary">{s.summary}</p>}
+    <p class="story__more"><a href={s.post}>{lang === 'es' ? 'Lea la historia (en inglés)' : `Read ${s.quoteBy ?? s.name.split(' ')[0].replace(/“|”/g, '')}’s story`}</a></p>
+  </figcaption>
+</figure>

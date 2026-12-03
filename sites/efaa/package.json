@@ -1,0 +1,36 @@
+{
+  "name": "efaa-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.2",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "cms": "decap-server",
+    "check": "astro check",
+    "crawl": "python3 scripts/crawl.py --html",
+    "migrate": "node scripts/migrate/content.mjs",
+    "url-map": "python3 scripts/build-url-map.py",
+    "redirects": "node scripts/redirects.mjs",
+    "check:redirects": "node scripts/check-redirects.mjs",
+    "serve:local": "node scripts/serve-local.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.6",
+    "@astrojs/vercel": "11.0.22",
+    "astro": "7.4.13",
+    "marked": "18.1.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "decap-server": "3.11.6",
+    "sharp": "0.35.6",
+    "turndown": "7.2.0",
+    "typescript": "6.0.3"
+  }
+}

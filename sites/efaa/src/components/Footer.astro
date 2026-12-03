@@ -1,0 +1,55 @@
+---
+import DemoNote from './DemoNote.astro';
+import { site, hours, tel } from '../lib/site';
+import { indexable } from '../lib/indexing';
+import { t, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang; address: string }
+const { lang, address } = Astro.props;
+const s = t[lang];
+const es = lang === 'es';
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <section class="site-footer__contact" aria-labelledby="footer-contact">
+      <h2 id="footer-contact">{site.name}</h2>
+      <p>{address}</p>
+      <p><a href={tel(site.phone)}>{site.phone}</a> · <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <ul class="plain">
+        {hours.office.slice(0, 2).map((h) => <li>{es ? h.labelEs : h.label}: {es ? h.daysEs : h.days}, {h.hours}</li>)}
+      </ul>
+      <p><a href={es ? '/es/horario-y-ubicacion/' : '/hours-location/'}>{s.hours}</a></p>
+    </section>
+
+    <section class="site-footer__news" aria-labelledby="footer-news">
+      <h2 id="footer-news">{s.newsletter}</h2>
+      <!-- Posts to EFAA's existing Mailchimp audience (list 42d0290cac), the same list as the WordPress footer form. -->
+      <form class="signup" action={site.mailchimp.action} method="post" target="_blank" rel="noopener">
+        <p class="field"><label for="mc-first">{s.firstName}</label><input id="mc-first" name="FNAME" type="text" autocomplete="given-name" /></p>
+        <p class="field"><label for="mc-last">{s.lastName}</label><input id="mc-last" name="MMERGE16" type="text" autocomplete="family-name" /></p>
+        <p class="field"><label for="mc-email">{s.email}</label><input id="mc-email" name="EMAIL" type="email" autocomplete="email" required /></p>
+        <div class="visually-hidden" aria-hidden="true"><input type="text" name={site.mailchimp.honeypot} tabindex="-1" value="" /></div>
+        <p><button type="submit">{s.subscribe}</button></p>
+      </form>
+    </section>
+
+    <section class="site-footer__links" aria-label={es ? 'Más enlaces' : 'More links'}>
+      <ul class="plain">
+        <li><a href="/news-reports/">{s.news}</a></li>
+        <li><a href="/employment/">{s.employment}</a></li>
+        <li><a href={es ? '/es/declaraciones-politicas-de-privacidad/' : '/disclosures-privacy-policy/'}>{s.legal}</a></li>
+        <li><a href={site.links.volunteerLogin}>{es ? 'Ingreso de voluntarios' : 'Volunteer Login'}</a></li>
+      </ul>
+      <h2 class="site-footer__follow">{s.follow}</h2>
+      <ul class="plain site-footer__social">
+        <li><a href={site.social.facebook}>Facebook</a></li>
+        <li><a href={site.social.instagram}>Instagram</a></li>
+        <li><a href={site.social.x}>X (Twitter)</a></li>
+        <li><a href={site.social.linkedin}>LinkedIn</a></li>
+      </ul>
+      <p class="site-footer__ein">EFAA is a 501(c)(3) tax-exempt charitable organization. Tax ID/EIN {site.ein}.</p>
+    </section>
+    {!indexable && <DemoNote variant="footer" />}
+  </div>
+</footer>

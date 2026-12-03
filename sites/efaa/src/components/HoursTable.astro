@@ -1,0 +1,27 @@
+---
+// Office or food bank hours from src/content/settings/hours.json (CMS: "Hours").
+import { hours } from '../lib/site';
+interface Props { which: 'office' | 'foodBank'; lang?: 'en' | 'es'; caption?: string }
+const { which, lang = 'en', caption } = Astro.props;
+const es = lang === 'es';
+---
+
+{which === 'office' ? (
+  <table class="hours">
+    {caption && <caption>{caption}</caption>}
+    <tbody>
+      {hours.office.map((h) => (
+        <tr><th scope="row">{es ? h.labelEs : h.label}<span class="hours__days">{es ? h.daysEs : h.days}</span></th><td>{h.hours}</td></tr>
+      ))}
+    </tbody>
+  </table>
+) : (
+  <table class="hours">
+    {caption && <caption>{caption}</caption>}
+    <tbody>
+      {hours.foodBank.map((h) => (
+        <tr><th scope="row">{es ? h.dayEs : h.day}</th><td>{h.hours}</td></tr>
+      ))}
+    </tbody>
+  </table>
+)}

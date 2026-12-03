@@ -1,0 +1,73 @@
+---
+// Home. Leads with a named person in his own words (science-led principle 1:
+// identifiable people before statistics), then the three doors with help
+// first, then the figures, then giving. Copy: src/content/settings/home.json.
+import Base from '../layouts/Base.astro';
+import Story from '../components/Story.astro';
+import GiveTeaser from '../components/GiveTeaser.astro';
+import PostList from '../components/PostList.astro';
+import { getCollection } from 'astro:content';
+import { home, site } from '../lib/site';
+
+const stories = (await getCollection('stories')).sort((a, b) => a.data.order - b.data.order).filter((s) => s.data.slug !== home.leadStory);
+const posts = (await getCollection('posts')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+---
+
+<Base title="Emergency Family Assistance Association (EFAA) | Boulder, Colorado" description={home.intro}>
+  <section class="lead" aria-labelledby="lead-title">
+    <h1 id="lead-title" class="lead__title">{home.headline}</h1>
+    <Story slug={home.leadStory} variant="lead" headingLevel={2} />
+  </section>
+
+  <nav class="doors" aria-label="What brings you to EFAA">
+    <ul>
+      {home.doors.map((d, i) => (
+        <li class:list={['door', `door--${d.key}`]}>
+          <h2 class="door__title"><a href={d.url} class:list={[i === 0 && 'door__link--primary']}>{d.label}</a></h2>
+          <p>{d.text}</p>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <section class="figures" aria-labelledby="figures-title">
+    <h2 id="figures-title">{home.figuresTitle}</h2>
+    <p class="figures__intro">{home.intro}</p>
+    <dl class="figures__list">
+      {home.figures.map((f) => (
+        <div><dt>{f.value}</dt><dd>{f.label}</dd></div>
+      ))}
+    </dl>
+    <p class="source">Source: <a href={home.figuresSourceUrl}>{home.figuresSource}</a> (PDF).</p>
+  </section>
+
+  <GiveTeaser />
+
+  <section class="stories" aria-labelledby="stories-title">
+    <h2 id="stories-title">Our neighbors</h2>
+    <div class="stories__list">
+      {stories.map((s) => <Story slug={s.data.slug} />)}
+    </div>
+  </section>
+
+  <section class="voices" aria-labelledby="voices-title">
+    <h2 id="voices-title">Voices from our community</h2>
+    <ul class="voices__list">
+      {home.voices.map((v) => (
+        <li><blockquote><p>“{v.quote}”</p></blockquote><p class="voices__by">{v.by}</p></li>
+      ))}
+    </ul>
+    <p class="source">From the <a href={home.figuresSourceUrl}>{home.voicesSource.replace(/, .*/, '')}</a>.</p>
+  </section>
+
+  <section class="recent" aria-labelledby="recent-title">
+    <h2 id="recent-title">Recent blog posts</h2>
+    <PostList posts={posts} headingLevel={3} />
+    <p><a href="/blog/">See all posts</a></p>
+  </section>
+
+  <section class="partners" aria-labelledby="partners-title">
+    <h2 id="partners-title">{home.partners.title}</h2>
+    <ul class="partners__list">{home.partners.names.map((n) => <li>{n}</li>)}</ul>
+  </section>
+</Base>

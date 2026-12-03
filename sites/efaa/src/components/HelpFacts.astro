@@ -1,0 +1,25 @@
+---
+// The facts every help page carries, equally prominent in English and
+// Spanish: phone, hours, address, the request form and who EFAA serves.
+// Help pages load no third-party scripts, embeds or maps.
+import HoursTable from './HoursTable.astro';
+import { site, hours, tel, fullAddress } from '../lib/site';
+interface Props { lang?: 'en' | 'es'; food?: boolean }
+const { lang = 'en', food = false } = Astro.props;
+const es = lang === 'es';
+---
+
+<aside class="help-facts" aria-labelledby="help-facts-title">
+  <h2 id="help-facts-title">{es ? 'Cómo comunicarse con EFAA' : 'How to reach EFAA'}</h2>
+  <p class="help-facts__phone"><a href={tel(site.phone)}>{site.phone}</a><br />{es ? 'Para servicios de zonas de montaña' : 'For mountain services'}: <a href={tel(site.mountainPhone)}>{site.mountainPhone}</a></p>
+  <p><a href={site.links.helpRequestForm}>{es ? 'Formulario de solicitud de ayuda financiera en línea' : 'Online Financial Help Request Form'}</a></p>
+  {!es && <p class="help-facts__note">{hours.formHelp}</p>}
+  {food ? <HoursTable which="foodBank" lang={lang} caption={es ? 'Banco de comida' : 'Food bank hours'} /> : <HoursTable which="office" lang={lang} caption={es ? 'Horario de EFAA' : 'EFAA hours'} />}
+  {food && <p><a href={site.links.foodBankReservation}>{es ? 'Hacer una reservación' : 'Make a Reservation'}</a></p>}
+  <p>{es ? hours.closedNoteEs : hours.closedNote}</p>
+  <p><a href={site.address.mapUrl}>{fullAddress}</a><br />{es ? site.address.directionsEs : site.address.directions}</p>
+  <p lang={es ? 'en' : 'es'} class="help-facts__other">
+    {es ? <a href="/get-help/" hreflang="en">Get help in English</a> : <a href="/es/recibir-ayuda/" hreflang="es">Recibir ayuda en español</a>}
+  </p>
+  <p><a href={site.links.textAlerts}>{es ? 'Recibir alertas por mensaje de texto' : 'Sign Up for Text Alerts'}</a></p>
+</aside>

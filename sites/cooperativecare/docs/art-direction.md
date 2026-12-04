@@ -1,5 +1,7 @@
 # Pueblo Cooperative Care Center art direction: The sign on the door
 
+> Partly superseded on Dec 4, 2026. The type (Besley and Figtree) and the navy stand. Three things changed: the hours left the hero photo for a band of their own, giving is the logo teal and not the softened aqua, and the page now moves. The colours were also measured from the logo file, which this document had not done. The current design is in [directions/README.md](directions/README.md).
+
 Elf Day 4, Dec 4, 2026. Written by the art-direction thread for the builder on `t3/day-04-cooperativecare`. The picked concept tile is [concept A](art-direction/concepts/concept-a.html) ([1440](art-direction/concepts/concept-a-1440.png), [390](art-direction/concepts/concept-a-390.png)); the two rejected ones and the reasons are in [concepts/README.md](art-direction/concepts/README.md). Tokens are in [`src/styles/tokens.css`](../src/styles/tokens.css).
 
 ## 1. Concept

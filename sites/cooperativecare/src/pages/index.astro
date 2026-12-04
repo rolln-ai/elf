@@ -14,6 +14,9 @@ import Visit from '../components/Visit.astro';
 import CtaGroup from '../components/CtaGroup.astro';
 import { photo, give, stillOn, site } from '../lib/site';
 const day = stillOn(give.givesDay);
+// PCCC's own sentence. Each word is a span so the words can arrive in order;
+// the text, and what a screen reader hears, is unchanged.
+const headline = 'We do something every day that brings people closer to a better tomorrow.';
 
 const stories = (await getCollection('stories'))
   .filter((s) => s.data.image)
@@ -21,17 +24,18 @@ const stories = (await getCollection('stories'))
   .slice(0, 3);
 ---
 <Base title="Home" description="Food, clothing, ID vouchers, prescriptions, bus tokens and showers for people in Pueblo County. Open Monday to Thursday, 9am to 1pm, at 326 West 8th Street.">
+  <Sign />
+
   <section class="hero">
     <div class="wrap grid">
       <figure class="hero__fig">
         <div class="hero__frame">
-          <Image src={photo('family-right.jpg')} alt="Two girls laugh beside a small boy holding a case of ramen outside the center, with grocery bags in hand." widths={[390, 502]} sizes="(min-width: 1000px) 400px, 100vw" loading="eager" fetchpriority="high" />
+          <Image src={photo('family-right.jpg')} alt="Two girls laugh beside a small boy holding a case of ramen outside the center, with grocery bags in hand." widths={[390, 502]} sizes="(min-width: 700px) 400px, 100vw" loading="eager" fetchpriority="high" />
         </div>
-        <Sign />
         <figcaption class="hero__credit">Photo: Pueblo Cooperative Care Center</figcaption>
       </figure>
       <div class="hero__words">
-        <h1>We do something every day that brings people closer to a better tomorrow.</h1>
+        <h1>{headline.split(' ').map((w, i) => <><span class="w" style={`--i:${i}`}>{w}</span>{' '}</>)}</h1>
         <p class="lede">We are a community faith-based organization with a mission to prevent hunger and improve the quality of life to citizens residing in Pueblo County. Our center is the largest non-profit emergency assistance program in southern Colorado.</p>
         <CtaGroup class="hero__ctas" context="home hero" items={[
           { label: 'Get help', href: '/get-help/', role: 'help', rank: 1, size: 'lg' },

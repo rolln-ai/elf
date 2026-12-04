@@ -32,8 +32,9 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
   const [label, href] = await btn();
   check('give button continues to Colorado Gives', label === 'Continue to Colorado Gives' && href === 'https://www.coloradogives.org/donate/Pueblo-Cooperative-Care-Center', label);
   check('give default is $50 monthly, Suggested tag on $50', (await sumText()).startsWith('You chose $50 monthly.') && (await p.textContent('.seg__tag')) === 'Suggested', await sumText());
-  const day = await p.$eval('.give__day', (e) => [e.innerText, getComputedStyle(e).fontFamily]);
-  check('Gives Day line at heading size in Besley', day[0].includes('Colorado Gives Day is Tuesday, December 8.') && day[1].includes('Besley'), day[0].replace(/\s+/g, ' '));
+  // The Gives Day line is set like a heading: at least 20px, in the display face.
+  const day = await p.$eval('.give__day', (e) => [e.innerText, getComputedStyle(e).fontFamily, parseFloat(getComputedStyle(e).fontSize)]);
+  check('Gives Day line at heading size in Besley', day[0].includes('Colorado Gives Day is Tuesday, December 8.') && day[2] >= 20 && day[1].includes('Besley'), `${day[2]}px ${day[1].split(',')[0]}`);
   await p.click('.seg--2 label:nth-child(2)');
   const matchHidden = await p.$eval('[data-match-monthly]', (e) => e.hidden);
   check('one time hides the monthly match line', matchHidden && (await sumText()).startsWith('You chose a one-time gift of $50.'), await sumText());
@@ -119,20 +120,76 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
   check('phone sign is in the first screen', sign < 844, `${Math.round(sign)}px`);
   await ctx.close();
 }
-// Hero crop at phone widths: the asset is PCCC's photo from x=224 (every face
-// whole); the sign must sit below the lowest face (the boy's chin is at y=390 of
-// 927 in the asset), and the frame must show the asset's full width.
-for (const w of [320, 375, 390, 430]) {
-  const ctx = await b.newContext({ viewport: { width: w, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+// The hero photo and the hours band. The asset is PCCC's photo from x=224, 502
+// by 927; the lowest face is the boy's, whose chin is at y=395. At every width
+// the frame must show the asset's full width from the top down past his chin,
+// and the hours band must not touch the photo: it is its own band above the
+// hero, never on, under or framed with the photograph.
+for (const w of [320, 375, 390, 430, 768, 1024, 1280, 1440]) {
+  const phone = w < 700;
+  const ctx = await b.newContext({ viewport: { width: w, height: 900 }, isMobile: phone, hasTouch: phone, reducedMotion: 'reduce' });
   const p = await ctx.newPage();
   await p.goto(base + '/', { waitUntil: 'networkidle' });
   const m = await p.evaluate(() => {
     const img = document.querySelector('.hero__frame img'); const r = img.getBoundingClientRect();
-    const sign = document.querySelector('.sign').getBoundingClientRect();
-    const scale = r.width / 502; // object-fit cover, width-fit at phone widths
-    return { src: img.currentSrc.includes('family-right'), fullWidth: Math.abs(r.width - innerWidth) < 1, chin: r.top + 395 * scale, sign: sign.top };
+    const cs = getComputedStyle(img);
+    const s = document.querySelector('.sign').getBoundingClientRect();
+    const f = document.querySelector('.hero__fig').getBoundingClientRect();
+    const scale = r.width / 502; // object-fit: cover on a box wider than the asset's shape, so the width fits
+    const x = Math.min(s.right, f.right) - Math.max(s.left, f.left); const y = Math.min(s.bottom, f.bottom) - Math.max(s.top, f.top);
+    return {
+      src: img.currentSrc.includes('family-right'), widthFit: r.width / r.height >= 502 / 927, top: cs.objectFit === 'cover' && /^50% 0(px|%)?$/.test(cs.objectPosition),
+      shown: Math.round(r.height / scale), overlap: x > 0.5 && y > 0.5 ? Math.round(x * y) : 0, gap: Math.round(f.top - s.bottom),
+      inHero: !!document.querySelector('.hero .sign'), over: document.documentElement.scrollWidth > innerWidth,
+    };
   });
-  check(`hero at ${w}: whole faces, sign below the faces`, m.src && m.fullWidth && m.sign >= m.chin, `chin ${Math.round(m.chin)}px, sign top ${Math.round(m.sign)}px`);
+  check(`hero at ${w}: every face whole, hours band clear of the photo`, m.src && m.widthFit && m.top && m.shown >= 440 && m.overlap === 0 && m.gap >= 16 && !m.inHero && !m.over, `photo shows the top ${m.shown} of 927px (chin at 395); band ends ${m.gap}px above the photo; overlap ${m.overlap}px²`);
+  await ctx.close();
+}
+// Motion is progressive enhancement. The figures are in the HTML; with motion
+// they count up and land on the same values; nothing is left hidden; with
+// reduced motion, with JavaScript off, and on the calm help pages nothing is
+// ever hidden or moved.
+{
+  const figures = ['53,975', '6,609', '13,838', '1,403', '25,382', '10,988', '6,339', '4,364', '6,902'];
+  const html = await (await fetch(base + '/')).text();
+  check('impact figures are in the HTML, final values', figures.every((f) => html.includes(`>${f}<`)), figures.filter((f) => !html.includes(`>${f}<`)).join(' '));
+  check('headline text is intact in the HTML', html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').includes('We do something every day that brings people closer to a better tomorrow.'));
+  const read = (p) => p.$$eval('.impact__total, .figure__n, .lrow__n', (els) => els.map((e) => e.textContent.trim()));
+  const walk = (p) => p.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += 300) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); } });
+  const hiddenNow = (p) => p.evaluate(() => [...document.querySelectorAll('main *:not(input), footer *')].filter((e) => e.getClientRects().length && getComputedStyle(e).opacity === '0').length);
+  // motion on
+  let ctx = await b.newContext({ viewport: { width: 1280, height: 800 } }); let p = await ctx.newPage();
+  await p.goto(base + '/', { waitUntil: 'networkidle' });
+  const armed = await p.evaluate(() => document.querySelectorAll('.rv').length);
+  const fold = await p.evaluate(() => [...document.querySelectorAll('.rv')].every((e) => e.getBoundingClientRect().top > innerHeight * 0.9));
+  check('with motion: only blocks below the fold wait to be revealed', armed > 10 && fold, `${armed} blocks`);
+  await p.evaluate(() => document.querySelector('#impact').scrollIntoView()); await p.waitForTimeout(350);
+  const mid = await p.$eval('.impact__total', (e) => (e.querySelector('[aria-hidden]') || e).textContent.trim());
+  await walk(p); await p.waitForTimeout(2800);
+  const after = await read(p);
+  check('with motion: figures count up and land on the HTML values', mid !== '53,975' && JSON.stringify(after) === JSON.stringify(figures), `mid-count ${mid}, then ${after[0]}`);
+  check('with motion: nothing is left hidden after scrolling', (await p.evaluate(() => document.querySelectorAll('.rv').length)) === 0 && (await hiddenNow(p)) === 0);
+  await ctx.close();
+  // reduced motion
+  ctx = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' }); p = await ctx.newPage();
+  await p.goto(base + '/', { waitUntil: 'networkidle' });
+  const r1 = { rv: await p.evaluate(() => document.querySelectorAll('.rv').length), hidden: await hiddenNow(p), figs: await read(p), anim: await p.evaluate(() => document.getAnimations().length) };
+  await p.evaluate(() => document.querySelector('#impact').scrollIntoView()); await p.waitForTimeout(300);
+  check('reduced motion: nothing hidden, nothing animating, figures at their final values', r1.rv === 0 && r1.hidden === 0 && r1.anim === 0 && JSON.stringify(r1.figs) === JSON.stringify(figures) && (await read(p))[0] === '53,975', JSON.stringify({ rv: r1.rv, hidden: r1.hidden, animations: r1.anim }));
+  await ctx.close();
+  // JavaScript off
+  ctx = await b.newContext({ viewport: { width: 1280, height: 800 }, javaScriptEnabled: false }); p = await ctx.newPage();
+  await p.goto(base + '/', { waitUntil: 'load' });
+  const nojs = await p.evaluate(() => ({ hidden: [...document.querySelectorAll('main *:not(input), footer *')].filter((e) => e.getClientRects().length && getComputedStyle(e).opacity === '0').length, anim: document.getAnimations().length, h1: document.querySelector('h1').innerText.replace(/\s+/g, ' ').trim(), total: document.querySelector('.impact__total').textContent, sign: document.querySelector('.sign').innerText.includes('9am to 1pm') }));
+  check('JavaScript off: everything visible, no animation, hours and figures present', nojs.hidden === 0 && nojs.anim === 0 && nojs.h1.startsWith('We do something every day') && nojs.total === '53,975' && nojs.sign, JSON.stringify(nojs));
+  await ctx.close();
+  // calm help pages
+  ctx = await b.newContext({ viewport: { width: 1280, height: 800 } }); p = await ctx.newPage();
+  for (const path of ['/get-help/', '/contact/']) {
+    await p.goto(base + path, { waitUntil: 'networkidle' });
+    check(`calm page ${path}: no scroll reveals`, (await p.evaluate(() => document.body.hasAttribute('data-calm') && document.querySelectorAll('.rv').length === 0)) && (await hiddenNow(p)) === 0);
+  }
   await ctx.close();
 }
 // Play plate: labelled, large, clear of the client's head (x 10-36%, y 0-56% of the poster)

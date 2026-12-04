@@ -5,8 +5,8 @@ A volunteer-built rebuild of https://cooperativecare.org/ for Elf Day 4 (Dec 4, 
 ## What changed
 
 - One page with no menu becomes a site with a header and pages: Home, Get help, What we do, Give, Give food and goods, Volunteer, About, Stories (29), Contact and Privacy.
-- The hours, address and phone sit on the hero photo as a sign, and appear again on Get help, Contact and in the footer.
-- Navy means help and aqua means giving. Get help and Give a gift appear in the header, the hero, the doors and the footer.
+- The hours, address and phone sit in their own band under the header on the home page, and appear again on Get help, Contact and in the footer.
+- Help and giving each keep one colour, both from PCCC's logo: navy is help and teal is giving. Get help and Give a gift appear in the header, the hero, the doors and the footer.
 - A give card defaults to $50 monthly and finishes on PCCC's existing Colorado Gives page, with the confirmed Colorado Gives Day match line.
 - PCCC's 2025 figures (53,975 services, 6,609 households and more) are shown large.
 - PCCC's YouTube video, "NOW Client Testimonial", plays on Home and Get help, and loads only when clicked.
@@ -130,6 +130,21 @@ Every recommendation from the Neon and Fable reviews, and what happened to it, i
 5. **Give button relabel.** Now: "Continue to Colorado Gives", because Colorado Gives can't receive the amount.
    - Options: (a) keep; (b) "Give $50 monthly" (promises a prefill that won't happen); (c) "Give on Colorado Gives".
    - Recommendation: **(a)**. It says what happens next, and the summary line carries the amount.
+
+## Brand and motion (Dec 4, 2026): not on the live site yet
+
+After Haydn's review of the merged site, branch `t3/day-04-ccc-directions` tried three other looks, then came back to PCCC's own brand and added motion. The write-up is [docs/directions/README.md](docs/directions/README.md). The v2 and v4 sections above describe the first navy and aqua build, so read their colour names as history.
+
+- **Colours.** Navy `#155475` and teal `#2E95A6`, both measured from PCCC's logo file. Aqua `#02D3C9`, which the official site uses for one pair of rules, is used for rules and as the highlight on navy. `node scripts/brand-colours.mjs` repeats the measurement. The tokens are in `src/styles/tokens.css`.
+- **Hours.** The hours, open-or-closed line, address and phone are a band of their own between the header and the hero. Haydn's rule: the hours are not about the photo, so they never sit on it, under it or in its frame.
+- **Hero photo.** It stands alone on the navy hero with two aqua brackets outside its corners. All three children's faces are whole at every width, and `scripts/interactions.mjs` checks that at eight widths.
+- **Impact.** One spacing rhythm, and the five service figures as a ledger, so no label wraps under a number.
+- **Motion.** A hero entrance, scroll reveals, counting impact figures and hover and press feedback. It is off under reduced motion, absent on /get-help/ and /contact/, and never hides content if the script fails. The list is in the directions README. The CSS is the last section of `src/styles/global.css` and the script is the last part of `public/js/site.js`.
+- **Share image.** `node scripts/og.mjs` rebuilds `public/og.jpg`.
+
+For PCCC to approve: the line drawing of their mark in the impact band (it is their logo's cross and three Cs, redrawn in a thin white line), and the use of aqua on navy.
+
+The branch is a draft pull request. Do not merge it or deploy it to production until Haydn says so.
 
 ## Before launch (PCCC to confirm)
 

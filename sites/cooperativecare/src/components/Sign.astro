@@ -1,12 +1,15 @@
 ---
-// The sign on the door: days, hours, address, phone. The static text is the
-// fallback; site.js may add a live line ("Open now until 1pm, except holidays").
+// The hours band: days, hours, address, phone, in a full-width band of its own
+// between the header and the hero. It is not part of the hero photograph.
+// The static text is the fallback; site.js may add a live line ("Open now
+// until 1pm, except holidays").
 import { site } from '../lib/site';
 const h = site.hours;
 ---
-<div class="sign" data-sign data-days={h.openDays.join(',')} data-open={h.openHour} data-close={h.closeHour}>
-  <b class="sign__days">{h.days}</b>
-  <span class="sign__time">{h.time}</span>
-  <span class="sign__live" data-sign-live aria-live="polite"></span>
-  <p class="sign__where"><a href={site.mapUrl}>{site.address}, Pueblo</a><br /><a href={site.phoneHref}>{site.phone}</a></p>
-</div>
+<section class="sign" aria-label="Hours and location" data-sign data-days={h.openDays.join(',')} data-open={h.openHour} data-close={h.closeHour}>
+  <div class="wrap sign__row">
+    <p class="sign__when"><b class="sign__days">{h.days}</b> <span class="sign__time">{h.time}</span></p>
+    <p class="sign__live" data-sign-live aria-live="polite"></p>
+    <p class="sign__where"><a href={site.mapUrl}>{site.address}, Pueblo</a> <a href={site.phoneHref}>{site.phone}</a></p>
+  </div>
+</section>

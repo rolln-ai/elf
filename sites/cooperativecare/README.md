@@ -8,6 +8,6 @@ The site is built with Astro, with self-hosted Besley and Figtree, Decap CMS, an
 
 - Run, edit, deploy and own it: [HANDOFF.md](HANDOFF.md)
 - Every old URL and where it goes: [docs/url-map.csv](docs/url-map.csv)
-- Design: [docs/art-direction.md](docs/art-direction.md)
+- Design: [docs/directions/README.md](docs/directions/README.md) (the current look: PCCC's navy and teal, with motion) and [docs/art-direction.md](docs/art-direction.md) (the first one)
 
 Questions, or want help refining it: haydn@rolln.ai. See the other Colorado Front Range nonprofit sites in this series at https://elf.rolln.ai/.

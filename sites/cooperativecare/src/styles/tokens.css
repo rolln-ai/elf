@@ -1,6 +1,33 @@
 /*
- * Pueblo Cooperative Care Center design tokens. "The sign on the door" (docs/art-direction.md).
- * Navy is help. Aqua is giving. Fonts are self-hosted from /fonts/ (both SIL OFL 1.1).
+ * Pueblo Cooperative Care Center design tokens. PCCC's own brand, measured
+ * from PCCC's own files on Dec 4, 2026 (docs/directions/README.md):
+ *
+ * navy  #155475  the logo. 59.2% of the pixels in public/logo.png, which is
+ *                byte-identical to cooperativecare.org's own logo file. Also the
+ *                "primary" colour in the official site's Elementor kit.
+ * teal  #2E95A6  the logo, the other 40.8%. "Secondary" and "accent" in the kit.
+ * aqua  #02D3C9  not in the logo. The official site uses it once, as 5px rules
+ *                above and below one section. Here it is a rule colour too, and
+ *                the highlight on navy, where teal is too dark to read.
+ *
+ * Four colours, one job each:
+ * canvas  ice    #f1f8f9  ~45%  page ground: white with 6% of the logo teal
+ *         white  #ffffff  ~20%  header, cards, long-reading sections
+ * ink     navy   #155475 / #0c3349  ~28%  headings and help in the logo navy; body
+ *                               text and the deepest bands in the navy taken down
+ *                               (12.3:1 on ice, AAA)
+ * accent  teal   #2e95a6 / #1f7585  ~6%  giving. The logo teal for edges and marks
+ *                               (3.5:1, so never small text); taken down for
+ *                               filled buttons so white type on it is 5.3:1
+ * spark   aqua   #02d3c9  ~1%   rules, and the highlight on navy (4.4:1 on navy,
+ *                               7.0:1 on deep navy; large type and fills only)
+ *
+ * Two grounds, two sets of tokens: light (the default) and deep (the home hero,
+ * impact, the footer). A component reads the same token names on both, so it
+ * needs no ground-specific rules. --steel is the HELP colour on the current
+ * ground and --give the GIVING colour; the names are older than this file.
+ *
+ * Fonts are self-hosted from /fonts/ (both SIL OFL 1.1, see /fonts/LICENSES.md).
  */
 
 @font-face {
@@ -17,7 +44,7 @@
   font-style: normal;
   font-display: swap;
 }
-/* Fallbacks. The size-adjust values are starting points: measure against the real files in Chrome and correct them. */
+/* Fallbacks, sized close to the real files so the swap does not move the page. */
 @font-face {
   font-family: "Besley Fallback";
   src: local("Georgia"), local("Noto Serif"), local("Times New Roman");
@@ -31,36 +58,15 @@
 }
 
 :root {
-  /* Colour. One job each. Ratios are WCAG 2.2, computed. */
-  --ice: #faf6ee;         /* page ground: warm paper (v4; was a cool #e8f5f5) */
-  --paper: #faf6ee;
-  --white: #ffffff;       /* header, cards, the sign, fields */
-  --ink: #0c3349;         /* all text, rules and edges. 11.87 on ice, 13.25 on white, 7.04 on aqua, 10.84 on kraft */
-  --ink-2: #2f5063;       /* captions, fine print. 7.68 on ice, 8.58 on white, 7.02 on kraft. Never on aqua (4.56) */
-  --steel: #155475;       /* HELP: Get help button, links. Logo navy. White on it 8.21; on ice 7.36 */
-  --steel-deep: #0e3f59;  /* help hover and pressed. White on it 11.21 */
-  --aqua: #02d3c9;        /* GIVING: Give button, the give field. Brand aqua. Ink on it 7.04. Always with a 2px ink edge on light grounds */
-  --aqua-light: #5fe6df;  /* give hover. Ink on it 8.75 */
-  --teal: #2e95a6;        /* decoration only: nav hover underline, brand tiles with large ink type (3.76). Never text on light */
-  --kraft: #f1e6d2;       /* warm surface: the give field. Ink on it 10.72 */
-  /* Giving role (v4): a calmer PCCC aqua for filled Give buttons (ink on it 6.6),
-     a deep teal for outlines and edges (4.44 on paper). The bright brand aqua
-     stays for small accents only. */
-  --give: #4fc9c1;
-  --give-light: #7fd8d2;
-  --give-edge: #177f80;
-  --line: rgba(12, 51, 73, 0.22);  /* 1px card and section hairlines */
-  --line-strong: rgba(12, 51, 73, 0.45);
-
-  /* Semantic */
-  --ground: var(--ice);
-  --text: var(--ink);
-  --text-quiet: var(--ink-2);
-  --link: var(--steel);
-  --edge: 1px solid var(--line);   /* v4: hairlines on cards and section rules; the sign and focus stay ink */
-  --hairline: 1px solid var(--ink);
-  --focus: 3px solid var(--ink);
-  --focus-offset: 3px;
+  /* Brand constants: the same on every ground */
+  --navy: #155475;
+  --teal: #2e95a6;
+  --aqua: #02d3c9;
+  --deep: #0c3349;        /* the navy taken down: body ink, the impact band, the footer */
+  --on-dark: #ffffff;
+  --on-dark-2: #d5e6ec;   /* quiet text on navy. 6.4 on navy, 10.3 on deep */
+  --tint: #e4f2f4;        /* white with 13% teal: the give field, hovers, image mats */
+  --mat: var(--tint);
 
   /* Type */
   --font-display: "Besley", "Besley Fallback", Georgia, serif;
@@ -70,10 +76,10 @@
   --w-strong: 600;
   --w-ui: 700;
 
-  --t-hero: 2.0625rem;    /* 33 */
-  --lh-hero: 1.1;
+  --t-hero: 2.125rem;     /* 34 */
+  --lh-hero: 1.08;
   --t-figure: 3.25rem;    /* 52 */
-  --t-figure-2: 2rem;     /* 32, supporting figures */
+  --t-figure-2: 2rem;     /* 32, the ledger */
   --t-h2: 2rem;           /* 32 */
   --lh-h2: 1.1;
   --t-h3: 1.375rem;       /* 22 */
@@ -84,10 +90,10 @@
   --t-ui: 1.0625rem;      /* 17 */
   --t-nav: 1rem;
   --t-small: 0.875rem;    /* 14 */
-  --track-hero: -0.015em;
-  --track-h2: -0.01em;
+  --track-hero: -0.02em;
+  --track-h2: -0.012em;
 
-  /* Space ladder */
+  /* Space ladder, on 4px */
   --s-1: 4px;
   --s-2: 8px;
   --s-3: 12px;
@@ -103,9 +109,9 @@
   --wrap: 1248px;         /* 1200 content + 2 x 24 */
   --measure: 34em;
 
-  /* Radius ladder: 0 and 6. Nothing is a pill. */
+  /* Radius: 0 and 8. Nothing is a pill. */
   --r-0: 0;
-  --r: 6px;
+  --r: 8px;
 
   /* Controls */
   --btn-h: 48px;
@@ -114,19 +120,86 @@
   --header-h: 68px;
   --target: 48px;
 
-  /* Motion. Once-only; all off under prefers-reduced-motion. */
+  /* Motion. Every animation runs once and reports a state: arrived, hovered,
+     pressed, chosen. All of it is off under prefers-reduced-motion. */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --d-fast: 150ms;        /* button lift and fill */
-  --d-sign: 250ms;        /* the sign drops in */
-  --d-rule: 500ms;        /* impact rules draw */
-  --d-settle: 900ms;      /* hero photo 1.04 to 1 */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);        /* reveals: fast in, long settle */
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);      /* lifts and the chooser thumb: one small overshoot */
+  --d-fast: 150ms;        /* fills */
+  --d-press: 90ms;
+  --d-lift: 260ms;        /* hover lifts */
+  --d-reveal: 700ms;      /* scroll reveals, the hero words */
+  --d-rule: 500ms;        /* rules draw */
+  --d-settle: 1100ms;     /* hero photo 1.06 to 1 */
+  --stagger: 70ms;
   --lift: -2px;
+  --rise: 18px;           /* how far a revealed block travels */
+}
+
+/* Light ground: the default, and any light surface that sits on a deep one */
+:root, .hd, .menu, .skip, .sign, .card, .door, .scard, .on-white, .on-ice, .on-aqua, .on-kraft, .article, .ft__plate {
+  --ice: #f1f8f9;
+  --paper: #f1f8f9;
+  --white: #ffffff;
+  --kraft: #ffffff;
+  --ink: #0c3349;         /* 12.3 on ice, 13.3 on white */
+  --ink-2: #2f5063;       /* captions, fine print. 8.0 on ice */
+  --heading: #155475;     /* headings in the logo navy. 7.6 on ice, 8.2 on white */
+  --steel: #155475;       /* HELP: links, the help button */
+  --steel-deep: #0e3f59;
+  --give: #1f7585;        /* GIVING, filled. White on it 5.3 */
+  --give-light: #18616f;
+  --give-edge: #2e95a6;   /* the logo teal, for edges. 3.5 on white, 3.3 on ice */
+  --line: rgba(12, 51, 73, 0.18);
+  --line-strong: rgba(12, 51, 73, 0.45);
+
+  /* Button roles on this ground (src/lib/cta.ts decides rank; these decide colour) */
+  --b-help-bg: #155475; --b-help-fg: #ffffff; --b-help-hover: #0e3f59; --b-help-line: #155475;
+  --b-give-bg: #1f7585; --b-give-fg: #ffffff; --b-give-hover: #18616f; --b-give-line: #2e95a6; --b-give-text: #0c3349;
+  --b-act-bg: #0c3349; --b-act-fg: #ffffff; --b-act-hover: #155475; --b-act-line: #0c3349;
+  --b-wash: rgba(21, 84, 117, 0.08);
+
+  --ground: var(--paper);
+  --text: var(--ink);
+  --text-quiet: var(--ink-2);
+  --link: var(--steel);
+  --edge: 1px solid var(--line);
+  --hairline: 1px solid var(--line-strong);
+  --focus: 3px solid var(--ink);
+  --focus-offset: 3px;
+  --impact-bg: #0c3349;
+  color: var(--ink);
+}
+
+/* Deep ground: the home hero (navy), impact and the footer (deep navy), the preview note */
+.hero, .on-navy, .ft, .demo-note {
+  --ink: #ffffff;
+  --ink-2: #d5e6ec;
+  --heading: #ffffff;
+  --steel: #ffffff;
+  --steel-deep: #9fe9e4;  /* link hover: aqua, lightened. 6.0 on navy */
+  --give: #02d3c9;
+  --give-light: #5fe6df;
+  --give-edge: #02d3c9;
+  --line: rgba(255, 255, 255, 0.26);
+  --line-strong: rgba(255, 255, 255, 0.6);
+  --b-help-bg: #ffffff; --b-help-fg: #0c3349; --b-help-hover: #e4f2f4; --b-help-line: #ffffff;
+  --b-give-bg: #02d3c9; --b-give-fg: #0c3349; --b-give-hover: #5fe6df; --b-give-line: #02d3c9; --b-give-text: #ffffff;
+  --b-act-bg: #e4f2f4; --b-act-fg: #0c3349; --b-act-hover: #ffffff; --b-act-line: #ffffff;
+  --b-wash: rgba(255, 255, 255, 0.12);
+  --text: var(--ink);
+  --text-quiet: var(--ink-2);
+  --link: var(--steel);
+  --edge: 1px solid var(--line);
+  --hairline: 1px solid var(--line-strong);
+  --focus: 3px solid var(--ink);
+  color: var(--ink);
 }
 
 @media (min-width: 1000px) {
   :root {
-    --t-hero: 3.875rem;   /* 62 */
-    --lh-hero: 1.06;
+    --t-hero: 3.75rem;    /* 60 */
+    --lh-hero: 1.04;
     --t-figure: 5.5rem;   /* 88 */
     --t-figure-2: 2.875rem; /* 46 */
     --t-h2: 2.875rem;     /* 46 */
@@ -143,9 +216,13 @@
 @media (prefers-reduced-motion: reduce) {
   :root {
     --d-fast: 0ms;
-    --d-sign: 0ms;
+    --d-press: 0ms;
+    --d-lift: 0ms;
+    --d-reveal: 0ms;
     --d-rule: 0ms;
     --d-settle: 0ms;
+    --stagger: 0ms;
     --lift: 0px;
+    --rise: 0px;
   }
 }

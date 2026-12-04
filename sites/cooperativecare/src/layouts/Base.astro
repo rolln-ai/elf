@@ -10,8 +10,9 @@ import { createHash } from 'node:crypto';
 // site.js is served with a long cache; the query string changes when it does.
 const jsv = createHash('sha256').update(readFileSync('public/js/site.js')).digest('hex').slice(0, 10);
 
-interface Props { title: string; description: string; image?: string; current?: string }
-const { title, description, image = '/og.jpg' } = Astro.props;
+// calm: help pages (Get help, Contact) skip the scroll reveals and counting figures.
+interface Props { title: string; description: string; image?: string; current?: string; calm?: boolean }
+const { title, description, image = '/og.jpg', calm = false } = Astro.props;
 const fullTitle = Astro.url.pathname === '/' ? `${site.name} | Pueblo, Colorado` : `${title} | ${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const og = new URL(image, Astro.site).href;
@@ -57,7 +58,7 @@ const ld = {
     <script is:inline>document.documentElement.classList.add('js')</script>
     <script src={`/js/site.js?v=${jsv}`} defer></script>
   </head>
-  <body>
+  <body data-calm={calm ? '' : undefined}>
     <a class="skip" href="#main">Skip to content</a>
     {!indexable && <DemoNote variant="banner" />}
     <Header />

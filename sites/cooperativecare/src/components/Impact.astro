@@ -1,7 +1,9 @@
 ---
 // Impact: PCCC's 2025 figures on navy, the darkest block on the page.
-// 53,975 stands alone; three lead figures; supporting figures; PCCC's sentence
-// beside a photo of the center. Nothing counts up.
+// 53,975 stands alone; three lead figures; the five service figures as a ledger
+// beside a photo of the center; then PCCC's sentence. The final figures are in
+// the HTML. site.js counts up to them once, when they scroll into view, and
+// only if the visitor allows motion. The line drawing is PCCC's mark, redrawn.
 import { Image } from 'astro:assets';
 import { impact, photo } from '../lib/site';
 interface Props { all?: boolean }
@@ -14,6 +16,12 @@ const [q1, q2] = impact.closing.split('number—it');
 ---
 <section class="section on-navy rule-top impact" id="impact" aria-labelledby="impact-title">
   <div class="wrap">
+    <svg class="impact__mark" viewBox="0 0 124 200" aria-hidden="true" focusable="false">
+      <path pathLength="1" d="M80 10H58Q46 10 46 22V40Q46 52 58 52H80" />
+      <path pathLength="1" d="M40 60H18Q6 60 6 72V90Q6 102 18 102H40" />
+      <path pathLength="1" d="M118 60H98Q86 60 86 72V90Q86 102 98 102H118" />
+      <path pathLength="1" d="M46 110V178Q46 192 60 192H66Q80 192 80 178V110" />
+    </svg>
     <h2 id="impact-title" class="impact__h">Our impact in {impact.year}.</h2>
     <p class="impact__big"><span class="impact__total">{total}</span><span class="impact__label">services to our community in {impact.year}</span></p>
     <p class="visually-hidden">During the year we served:</p>
@@ -22,22 +30,22 @@ const [q1, q2] = impact.closing.split('number—it');
         <p class="figure"><span class="figure__n">{f.value}</span><span class="figure__l">{f.label}</span></p>
       ))}
     </div>
-    <div class="impact__support" data-rows>
-      {support.map((f) => (
-        <p class="figure"><span class="figure__n">{f.value}</span><span class="figure__l"><b>{f.label}</b>{all && ' ' + f.detail}</span></p>
-      ))}
-    </div>
-    <div class="impact__foot">
-      <div>
-        <p class="impact__close">{q2 !== undefined ? <>{q1}<span class="nowrap">number—it</span>{q2}</> : impact.closing}</p>
-        {all && <p class="impact__faith">{impact.faith}</p>}
-        <p class="impact__est">An estimated {impact.estimate} in direct community impact.</p>
-        <p class="impact__src">{impact.source}</p>
+    <div class="impact__body">
+      <div class="impact__ledger">
+        {support.map((f) => (
+          <p class="lrow"><span class="lrow__n">{f.value}</span><span class="lrow__l"><b>{f.label}</b>{all && <span class="lrow__d">{f.detail}</span>}</span></p>
+        ))}
       </div>
       <figure class="photo">
-        <Image src={photo('inside.jpg')} alt="Neighbors waiting in the bright front room of the center." widths={[600]} sizes="(min-width: 1000px) 490px, 100vw" loading="lazy" />
+        <Image src={photo('inside.jpg')} alt="Neighbors waiting in the bright front room of the center." widths={[600]} sizes="(min-width: 1000px) 400px, 100vw" loading="lazy" />
         <figcaption>Inside the center at 326 West 8th Street. Photo: Pueblo Cooperative Care Center</figcaption>
       </figure>
+    </div>
+    <div class="impact__foot">
+      <p class="impact__close">{q2 !== undefined ? <>{q1}<span class="nowrap">number—it</span>{q2}</> : impact.closing}</p>
+      {all && <p class="impact__faith">{impact.faith}</p>}
+      <p class="impact__est">An estimated {impact.estimate} in direct community impact.</p>
+      <p class="impact__src">{impact.source}</p>
     </div>
   </div>
 </section>

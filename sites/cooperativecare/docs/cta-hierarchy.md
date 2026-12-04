@@ -18,11 +18,13 @@ Code: [`src/lib/cta.ts`](../src/lib/cta.ts) (the rules) and [`src/components/Cta
 
 | Role | Colour | Used for |
 | --- | --- | --- |
-| `help` | Navy `#155475` (white text when filled) | Get help, call, directions, Nutrition On Wheels |
-| `give` | PCCC aqua, softened to `#4FC9C1` with ink text, edged in deep teal `#177F80` | Give a gift, give monthly, give goods |
-| `act` | Ink `#0C3349` | Volunteer, read a story, learn more, contact |
+| `help` | Logo navy `#155475` with white text when filled. On the navy hero and the footer: white, with deep navy text when filled | Get help, call, directions, Nutrition On Wheels |
+| `give` | Logo teal: `#2E95A6` for the outline, taken down to `#1F7585` when filled so white text on it is 5.3:1. On navy: aqua `#02D3C9` with deep navy text | Give a gift, give monthly, give goods |
+| `act` | Deep navy `#0C3349` | Volunteer, read a story, learn more, contact |
 
 A visitor learns two things once: navy means help and teal means giving; filled means "start here".
+
+The colours come from PCCC's logo file (see [directions/README.md](directions/README.md)). Each ground (light, deep) sets the `--b-*` button tokens in `src/styles/tokens.css`, so a button needs no ground-specific CSS. The rules below have not changed since v4.
 
 ## Rules
 
@@ -75,4 +77,4 @@ Classes, for places that need a single button (cards, the header): `ctaClass({ r
 
 ## Adopting it on another Elf Day site
 
-Copy the two files and map the roles to that site's tokens: `help`, `give` and `act` each need a fill colour, an outline colour and a text colour that pass AA on the site's grounds. Keep the rules as they are. This pass changes no other Elf Day site.
+Copy the two files and map the roles to that site's tokens: `help`, `give` and `act` each need a fill colour, an outline colour and a text colour that pass AA on the site's grounds (here, the `--b-*` tokens). Keep the rules as they are. This pass changes no other Elf Day site.

@@ -1,7 +1,7 @@
 ---
 // Impact: PCCC's 2025 figures on navy, the darkest block on the page.
-// 53,975 stands alone; three lead figures; supporting figures; PCCC's sentence
-// beside a photo of the center. Nothing counts up.
+// 53,975 stands alone; three lead figures; the five service figures as a ledger
+// beside a photo of the center; then PCCC's sentence. Nothing counts up.
 import { Image } from 'astro:assets';
 import { impact, photo } from '../lib/site';
 interface Props { all?: boolean }
@@ -22,22 +22,22 @@ const [q1, q2] = impact.closing.split('number—it');
         <p class="figure"><span class="figure__n">{f.value}</span><span class="figure__l">{f.label}</span></p>
       ))}
     </div>
-    <div class="impact__support" data-rows>
-      {support.map((f) => (
-        <p class="figure"><span class="figure__n">{f.value}</span><span class="figure__l"><b>{f.label}</b>{all && ' ' + f.detail}</span></p>
-      ))}
-    </div>
-    <div class="impact__foot">
-      <div>
-        <p class="impact__close">{q2 !== undefined ? <>{q1}<span class="nowrap">number—it</span>{q2}</> : impact.closing}</p>
-        {all && <p class="impact__faith">{impact.faith}</p>}
-        <p class="impact__est">An estimated {impact.estimate} in direct community impact.</p>
-        <p class="impact__src">{impact.source}</p>
+    <div class="impact__body">
+      <div class="impact__ledger">
+        {support.map((f) => (
+          <p class="lrow"><span class="lrow__n">{f.value}</span><span class="lrow__l"><b>{f.label}</b>{all && <span class="lrow__d">{f.detail}</span>}</span></p>
+        ))}
       </div>
       <figure class="photo">
-        <Image src={photo('inside.jpg')} alt="Neighbors waiting in the bright front room of the center." widths={[600]} sizes="(min-width: 1000px) 490px, 100vw" loading="lazy" />
+        <Image src={photo('inside.jpg')} alt="Neighbors waiting in the bright front room of the center." widths={[600]} sizes="(min-width: 1000px) 400px, 100vw" loading="lazy" />
         <figcaption>Inside the center at 326 West 8th Street. Photo: Pueblo Cooperative Care Center</figcaption>
       </figure>
+    </div>
+    <div class="impact__foot">
+      <p class="impact__close">{q2 !== undefined ? <>{q1}<span class="nowrap">number—it</span>{q2}</> : impact.closing}</p>
+      {all && <p class="impact__faith">{impact.faith}</p>}
+      <p class="impact__est">An estimated {impact.estimate} in direct community impact.</p>
+      <p class="impact__src">{impact.source}</p>
     </div>
   </div>
 </section>

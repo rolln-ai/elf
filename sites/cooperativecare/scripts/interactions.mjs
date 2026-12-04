@@ -32,8 +32,10 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
   const [label, href] = await btn();
   check('give button continues to Colorado Gives', label === 'Continue to Colorado Gives' && href === 'https://www.coloradogives.org/donate/Pueblo-Cooperative-Care-Center', label);
   check('give default is $50 monthly, Suggested tag on $50', (await sumText()).startsWith('You chose $50 monthly.') && (await p.textContent('.seg__tag')) === 'Suggested', await sumText());
-  const day = await p.$eval('.give__day', (e) => [e.innerText, getComputedStyle(e).fontFamily]);
-  check('Gives Day line at heading size in Besley', day[0].includes('Colorado Gives Day is Tuesday, December 8.') && day[1].includes('Besley'), day[0].replace(/\s+/g, ' '));
+  // The Gives Day line is set like a heading: at least 20px, and in the display
+  // face (Besley on the live site; a direction preview may set its own heading face).
+  const day = await p.$eval('.give__day', (e) => [e.innerText, getComputedStyle(e).fontFamily, parseFloat(getComputedStyle(e).fontSize), getComputedStyle(document.querySelector('.give h2')).fontFamily, document.documentElement.dataset.theme || '']);
+  check('Gives Day line at heading size' + (day[4] ? '' : ' in Besley'), day[0].includes('Colorado Gives Day is Tuesday, December 8.') && day[2] >= 19 && (day[4] ? true : day[1].includes('Besley')), `${day[2]}px ${day[1].split(',')[0]}`);
   await p.click('.seg--2 label:nth-child(2)');
   const matchHidden = await p.$eval('[data-match-monthly]', (e) => e.hidden);
   check('one time hides the monthly match line', matchHidden && (await sumText()).startsWith('You chose a one-time gift of $50.'), await sumText());
@@ -133,6 +135,19 @@ for (const w of [320, 375, 390, 430]) {
     return { src: img.currentSrc.includes('family-right'), fullWidth: Math.abs(r.width - innerWidth) < 1, chin: r.top + 395 * scale, sign: sign.top };
   });
   check(`hero at ${w}: whole faces, sign below the faces`, m.src && m.fullWidth && m.sign >= m.chin, `chin ${Math.round(m.chin)}px, sign top ${Math.round(m.sign)}px`);
+  await ctx.close();
+}
+// The sign never overlaps the hero photo, so it cannot cover a face (directions pass).
+for (const w of [390, 768, 1024, 1440]) {
+  const ctx = await b.newContext({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(base + '/', { waitUntil: 'networkidle' });
+  const o = await p.evaluate(() => {
+    const s = document.querySelector('.sign').getBoundingClientRect(); const f = document.querySelector('.hero__frame').getBoundingClientRect();
+    const x = Math.min(s.right, f.right) - Math.max(s.left, f.left); const y = Math.min(s.bottom, f.bottom) - Math.max(s.top, f.top);
+    return { area: x > 0.5 && y > 0.5 ? Math.round(x * y) : 0, over: document.documentElement.scrollWidth > innerWidth };
+  });
+  check(`hero at ${w}: the sign does not overlap the photo`, o.area === 0 && !o.over, `${o.area}px² overlap`);
   await ctx.close();
 }
 // Play plate: labelled, large, clear of the client's head (x 10-36%, y 0-56% of the poster)

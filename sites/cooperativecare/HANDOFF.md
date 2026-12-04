@@ -131,6 +131,16 @@ Every recommendation from the Neon and Fable reviews, and what happened to it, i
    - Options: (a) keep; (b) "Give $50 monthly" (promises a prefill that won't happen); (c) "Give on Colorado Gives".
    - Recommendation: **(a)**. It says what happens next, and the summary line carries the amount.
 
+## Directions pass (Dec 4, 2026): not on the live site
+
+After Haydn's review of the merged site, branch `t3/day-04-ccc-directions` holds two fixes and three alternative looks. All of it is written up in [docs/directions/README.md](docs/directions/README.md), with a [contact sheet](docs/directions/contact-sheet.jpg).
+
+- **Hero.** The hours sign is now a plate under the hero photo. It never overlaps the photo, so it cannot cover a face.
+- **Impact.** The section has one spacing rhythm, and the five service figures are a ledger, so no label wraps under a number.
+- **Three directions.** Bessemer (steel), Union Avenue (brick) and Mirasol (sun), each a build-time theme chosen with `PUBLIC_THEME`. With it unset, the site builds as the current look.
+
+Do not merge or deploy the branch to production until Haydn picks a direction.
+
 ## Before launch (PCCC to confirm)
 
 1. Consent for the hero photo of children, and permission to use the other recovered photos.

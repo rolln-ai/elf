@@ -55,7 +55,14 @@ const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   }
   .wall {
     --cell: calc(100cqw / var(--cols));
-    --row: calc(var(--cell) * 1.22);
+    /* Below this column width a label name may take two lines (Door.astro). */
+    --two-line-below: 7.5rem;
+    --shelf: calc(var(--cell) * 1.22);
+    /* Labels hang under the plank, and a hovered gift lifts 10px. Each row is
+       this much taller than its shelf so the two never meet; two-line labels
+       need the larger figure. */
+    --label-room: clamp(0.75rem, calc((var(--two-line-below) - var(--cell)) * 999), 2rem);
+    --row: calc(var(--shelf) + var(--label-room));
     --plank: clamp(16px, calc(var(--cell) * 0.16), 26px);
     display: grid;
     grid-template-columns: repeat(var(--cols), 1fr);

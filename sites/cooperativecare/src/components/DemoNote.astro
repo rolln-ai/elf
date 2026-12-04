@@ -2,13 +2,12 @@
 // The demo disclosure: a one-line banner and "About this preview" in the footer
 // (repo, an offer to help, the Elf Day series). Settings in src/lib/demo-note.json.
 import note from '../lib/demo-note.json';
-import { theme } from '../lib/theme';
 interface Props { variant: 'banner' | 'footer' }
 const { variant } = Astro.props;
 ---
 {variant === 'banner' ? (
   <aside class="demo-note" aria-label="Preview notice">
-    <p>{theme && <b>Direction preview: {theme.name}. </b>}<span class="demo-note__long">Volunteer-built preview. Official site: </span><span class="demo-note__short">Preview. Official site: </span><a href={note.officialUrl}>{note.officialLabel}</a>. <a href="#about-preview">About<span class="demo-note__long"> this preview</span></a></p>
+    <p><span class="demo-note__long">Volunteer-built preview. Official site: </span><span class="demo-note__short">Preview. Official site: </span><a href={note.officialUrl}>{note.officialLabel}</a>. <a href="#about-preview">About<span class="demo-note__long"> this preview</span></a></p>
   </aside>
 ) : (
   <section class="about-preview" id="about-preview" aria-labelledby="about-preview-title">

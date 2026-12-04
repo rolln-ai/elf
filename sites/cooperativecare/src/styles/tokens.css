@@ -1,91 +1,115 @@
 /*
- * Pueblo Cooperative Care Center design tokens. "The sign on the door" (docs/art-direction.md).
- * Navy is help. Aqua is giving. Fonts are self-hosted from /fonts/ (both SIL OFL 1.1).
+ * Pueblo Cooperative Care Center design tokens. "Union Avenue": Pueblo brick
+ * (docs/directions/README.md). The page is the brick wall, words are limewash
+ * painted on it, and cards are painted signs.
+ *
+ * canvas  #872b1c  fired brick   ~62%   page ground
+ * ink     #fdf3e7  limewash      ~20%   text on brick (8.0:1)
+ * surface #fbf1e4  painted sign  ~14%   header, cards, long-reading sections (text #2e0f0a, 15.8:1)
+ * accent  #f2b441  sign gold     ~4%    giving, and the one big number. On brick 4.8:1,
+ *                                       so fills and large type only; oxblood on it 9.6:1
+ * deep    #4a150d / #2e0f0a  oxblood    the hours band, the impact band, the footer, text on light
+ *
+ * Three grounds, three sets of tokens: brick (:root), light (signs and reading
+ * sections) and deep (hours, impact, story, footer). A component reads the same
+ * token names on every ground, so it needs no ground-specific rules.
+ *
+ * Token names are older than this palette. --steel is the HELP colour and
+ * --give the GIVING colour on the current ground; --white is the sign surface;
+ * --paper and --ice are the canvas; --kraft is the deep ground.
+ *
+ * Fonts are self-hosted from /fonts/ (both SIL OFL 1.1, see /fonts/LICENSES.md).
  */
 
 @font-face {
-  font-family: "Besley";
-  src: url("/fonts/besley.woff2") format("woff2");
-  font-weight: 400 900;
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif.woff2") format("woff2");
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Figtree";
-  src: url("/fonts/figtree.woff2") format("woff2");
-  font-weight: 300 900;
+  font-family: "Ysabeau Office";
+  src: url("/fonts/ysabeau-office.woff2") format("woff2");
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
-/* Fallbacks. The size-adjust values are starting points: measure against the real files in Chrome and correct them. */
+/* Fallbacks, sized to the real files: measured in Chrome over one long line,
+   Instrument Serif is 83% of Times New Roman's width and Ysabeau Office 94% of Arial's. */
 @font-face {
-  font-family: "Besley Fallback";
-  src: local("Georgia"), local("Noto Serif"), local("Times New Roman");
-  font-weight: 700;
-  size-adjust: 108%;
+  font-family: "Instrument Serif Fallback";
+  src: local("Times New Roman"), local("Times"), local("Noto Serif");
+  size-adjust: 83%;
 }
 @font-face {
-  font-family: "Figtree Fallback";
+  font-family: "Ysabeau Office Fallback";
   src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
-  size-adjust: 99%;
+  size-adjust: 94%;
 }
 
 :root {
-  /* Colour. One job each. Ratios are WCAG 2.2, computed. */
-  --ice: #faf6ee;         /* page ground: warm paper (v4; was a cool #e8f5f5) */
-  --paper: #faf6ee;
-  --white: #ffffff;       /* header, cards, the sign, fields */
-  --ink: #0c3349;         /* all text, rules and edges. 11.87 on ice, 13.25 on white, 7.04 on aqua, 10.84 on kraft */
-  --ink-2: #2f5063;       /* captions, fine print. 7.68 on ice, 8.58 on white, 7.02 on kraft. Never on aqua (4.56) */
-  --steel: #155475;       /* HELP: Get help button, links. Logo navy. White on it 8.21; on ice 7.36 */
-  --steel-deep: #0e3f59;  /* help hover and pressed. White on it 11.21 */
-  --aqua: #02d3c9;        /* GIVING: Give button, the give field. Brand aqua. Ink on it 7.04. Always with a 2px ink edge on light grounds */
-  --aqua-light: #5fe6df;  /* give hover. Ink on it 8.75 */
-  --teal: #2e95a6;        /* decoration only: nav hover underline, brand tiles with large ink type (3.76). Never text on light */
-  --kraft: #f1e6d2;       /* warm surface: the give field. Ink on it 10.72 */
-  /* Giving role (v4): a calmer PCCC aqua for filled Give buttons (ink on it 6.6),
-     a deep teal for outlines and edges (4.44 on paper). The bright brand aqua
-     stays for small accents only. */
-  --give: #4fc9c1;
-  --give-light: #7fd8d2;
-  --give-edge: #177f80;
-  --line: rgba(12, 51, 73, 0.22);  /* 1px card and section hairlines */
-  --line-strong: rgba(12, 51, 73, 0.45);
+  /* Brick ground. Ratios are WCAG 2.2, computed. */
+  --ice: #872b1c;         /* canvas */
+  --paper: #872b1c;
+  --white: #fbf1e4;       /* the sign surface: header, cards, fields, reading sections */
+  --kraft: #4a150d;       /* the deep ground */
+  --ink: #fdf3e7;         /* text and edges on this ground. 8.0 on brick, 13.6 on deep */
+  --ink-2: #f3dccd;       /* captions, fine print. 6.7 on brick */
+  --steel: #fdf3e7;       /* HELP on this ground: links, the help outline */
+  --steel-deep: #ffd98a;  /* link hover */
+  --give: #f2b441;        /* GIVING: sign gold. 4.8 on brick, 8.1 on deep */
+  --give-light: #f7c96b;
+  --give-edge: #f2b441;
+  --line: rgba(253, 243, 231, 0.3);         /* mortar hairlines */
+  --line-strong: rgba(253, 243, 231, 0.62);
+  /* The same on every ground */
+  --limewash: #fdf3e7;
+  --limewash-2: #f3dccd;
+  --oxblood: #2e0f0a;     /* text on light and on gold; the footer */
+  --mat: #f3e2d0;         /* quiet fill on the sign surface: hover, image mats */
+
+  /* Button roles on this ground (src/lib/cta.ts decides rank; these decide colour) */
+  --b-help-bg: #fdf3e7; --b-help-fg: #2e0f0a; --b-help-hover: #ffffff; --b-help-line: #fdf3e7;
+  --b-give-bg: #f2b441; --b-give-fg: #2e0f0a; --b-give-hover: #f7c96b; --b-give-line: #f2b441; --b-give-text: #fdf3e7;
+  --b-act-bg: #2e0f0a; --b-act-fg: #fdf3e7; --b-act-hover: #4a150d; --b-act-line: #fdf3e7;
+  --b-wash: rgba(253, 243, 231, 0.12);      /* outline hover */
 
   /* Semantic */
-  --ground: var(--ice);
+  --ground: var(--paper);
   --text: var(--ink);
   --text-quiet: var(--ink-2);
   --link: var(--steel);
-  --edge: 1px solid var(--line);   /* v4: hairlines on cards and section rules; the sign and focus stay ink */
-  --hairline: 1px solid var(--ink);
+  --edge: 1px solid var(--line);
+  --hairline: 1px solid var(--line-strong);
   --focus: 3px solid var(--ink);
   --focus-offset: 3px;
+  --impact-bg: #4a150d;
 
   /* Type */
-  --font-display: "Besley", "Besley Fallback", Georgia, serif;
-  --font-text: "Figtree", "Figtree Fallback", Arial, sans-serif;
-  --w-display: 600;
-  --w-text: 400;
-  --w-strong: 600;
+  --font-display: "Instrument Serif", "Instrument Serif Fallback", "Iowan Old Style", Georgia, serif;
+  --font-text: "Ysabeau Office", "Ysabeau Office Fallback", "Gill Sans", "Trebuchet MS", sans-serif;
+  --w-display: 400;
+  --w-text: 450;          /* a little heavier on brick; 400 on light */
+  --w-strong: 650;
   --w-ui: 700;
 
-  --t-hero: 2.0625rem;    /* 33 */
-  --lh-hero: 1.1;
-  --t-figure: 3.25rem;    /* 52 */
-  --t-figure-2: 2rem;     /* 32, supporting figures */
-  --t-h2: 2rem;           /* 32 */
-  --lh-h2: 1.1;
-  --t-h3: 1.375rem;       /* 22 */
-  --lh-h3: 1.18;
-  --t-lede: 1.125rem;     /* 18 */
-  --t-body: 1.125rem;     /* 18, never smaller */
+  --t-hero: 2.875rem;     /* 46 */
+  --lh-hero: 1;
+  --t-figure: 3.75rem;    /* 60 */
+  --t-figure-2: 2.5rem;   /* 40, the ledger */
+  --t-h2: 2.5rem;         /* 40 */
+  --lh-h2: 1.02;
+  --t-h3: 1.75rem;        /* 28 */
+  --lh-h3: 1.08;
+  --t-lede: 1.25rem;      /* 20 */
+  --t-body: 1.1875rem;    /* 19 */
   --lh-body: 1.55;
-  --t-ui: 1.0625rem;      /* 17 */
-  --t-nav: 1rem;
-  --t-small: 0.875rem;    /* 14 */
+  --t-ui: 1.125rem;       /* 18 */
+  --t-nav: 1.0625rem;
+  --t-small: 0.9375rem;   /* 15 */
   --track-hero: -0.015em;
-  --track-h2: -0.01em;
+  --track-h2: -0.012em;
 
   /* Space ladder */
   --s-1: 4px;
@@ -103,9 +127,9 @@
   --wrap: 1248px;         /* 1200 content + 2 x 24 */
   --measure: 34em;
 
-  /* Radius ladder: 0 and 6. Nothing is a pill. */
+  /* Radius: 0 and 4. Nothing is a pill. */
   --r-0: 0;
-  --r: 6px;
+  --r: 4px;
 
   /* Controls */
   --btn-h: 48px;
@@ -117,22 +141,45 @@
   /* Motion. Once-only; all off under prefers-reduced-motion. */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --d-fast: 150ms;        /* button lift and fill */
-  --d-sign: 250ms;        /* the sign drops in */
   --d-rule: 500ms;        /* impact rules draw */
   --d-settle: 900ms;      /* hero photo 1.04 to 1 */
   --lift: -2px;
 }
 
+/* Light ground: painted signs and reading sections */
+.hd, .menu, .skip, .card, .door, .scard, .sign, .on-white, .article, .ft__plate {
+  --ink: #2e0f0a; --ink-2: #5c2a20;
+  --steel: #872b1c;       /* help is brick here. 7.9 on the sign surface */
+  --steel-deep: #6a1f13;
+  --give-edge: #a8690a;   /* the gold outline needs a darker edge on light. 4.0 */
+  --line: rgba(46, 15, 10, 0.2); --line-strong: rgba(46, 15, 10, 0.5);
+  --text: var(--ink); --text-quiet: var(--ink-2); --link: var(--steel);
+  --edge: 1px solid var(--line); --hairline: 1px solid var(--line-strong); --focus: 3px solid var(--ink);
+  --b-help-bg: #872b1c; --b-help-fg: #fdf3e7; --b-help-hover: #6a1f13; --b-help-line: #872b1c;
+  --b-give-line: #a8690a; --b-give-text: #2e0f0a;
+  --b-act-line: #2e0f0a;
+  --b-wash: rgba(135, 43, 28, 0.08);
+  --w-text: 400;
+  color: var(--ink); font-weight: var(--w-text);
+}
+
+/* Deep ground: the hours band, impact, the story block, the footer, the preview note.
+   Text tokens are the brick ground's; only the act button changes, so it shows on oxblood. */
+.on-navy, .on-kraft, .ft, .demo-note {
+  --b-act-bg: #872b1c; --b-act-hover: #a03623;
+  color: var(--ink);
+}
+
 @media (min-width: 1000px) {
   :root {
-    --t-hero: 3.875rem;   /* 62 */
-    --lh-hero: 1.06;
-    --t-figure: 5.5rem;   /* 88 */
-    --t-figure-2: 2.875rem; /* 46 */
-    --t-h2: 2.875rem;     /* 46 */
-    --lh-h2: 1.08;
-    --t-h3: 1.625rem;     /* 26 */
-    --t-lede: 1.3125rem;  /* 21 */
+    --t-hero: 4.75rem;    /* 76 */
+    --lh-hero: 0.98;
+    --t-figure: 6.5rem;   /* 104 */
+    --t-figure-2: 3.25rem; /* 52 */
+    --t-h2: 3.5rem;       /* 56 */
+    --lh-h2: 1;
+    --t-h3: 2rem;         /* 32 */
+    --t-lede: 1.375rem;   /* 22 */
     --section: var(--s-9);
     --side: 24px;
     --btn-h-big: 60px;
@@ -143,7 +190,6 @@
 @media (prefers-reduced-motion: reduce) {
   :root {
     --d-fast: 0ms;
-    --d-sign: 0ms;
     --d-rule: 0ms;
     --d-settle: 0ms;
     --lift: 0px;

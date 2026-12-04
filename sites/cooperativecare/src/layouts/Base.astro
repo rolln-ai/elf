@@ -5,7 +5,6 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import DemoNote from '../components/DemoNote.astro';
 import { site, indexable } from '../lib/site';
-import { theme } from '../lib/theme';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 // site.js is served with a long cache; the query string changes when it does.
@@ -30,7 +29,7 @@ const ld = {
 };
 ---
 <!doctype html>
-<html lang="en" data-theme={theme?.id}>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -38,11 +37,11 @@ const ld = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {!indexable && <meta name="robots" content="noindex, nofollow" />}
-    <meta name="theme-color" content={theme?.themeColor ?? '#155475'} />
+    <meta name="theme-color" content="#872b1c" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    {(theme?.preload ?? ['besley.woff2', 'figtree.woff2']).map((f) => <link rel="preload" href={`/fonts/${f}`} as="font" type="font/woff2" crossorigin />)}
-    {theme && <style is:inline set:html={theme.css} />}
+    <link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/ysabeau-office.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />

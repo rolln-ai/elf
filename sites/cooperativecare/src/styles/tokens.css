@@ -1,0 +1,142 @@
+/*
+ * Pueblo Cooperative Care Center design tokens. "The sign on the door" (docs/art-direction.md).
+ * Navy is help. Aqua is giving. Fonts are self-hosted from /fonts/ (both SIL OFL 1.1).
+ */
+
+@font-face {
+  font-family: "Besley";
+  src: url("/fonts/besley.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("/fonts/figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+/* Fallbacks. The size-adjust values are starting points: measure against the real files in Chrome and correct them. */
+@font-face {
+  font-family: "Besley Fallback";
+  src: local("Georgia"), local("Noto Serif"), local("Times New Roman");
+  font-weight: 700;
+  size-adjust: 108%;
+}
+@font-face {
+  font-family: "Figtree Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
+  size-adjust: 99%;
+}
+
+:root {
+  /* Colour. One job each. Ratios are WCAG 2.2, computed. */
+  --ice: #e8f5f5;         /* page ground */
+  --white: #ffffff;       /* header, cards, the sign, fields */
+  --ink: #0c3349;         /* all text, rules and edges. 11.87 on ice, 13.25 on white, 7.04 on aqua, 10.84 on kraft */
+  --ink-2: #2f5063;       /* captions, fine print. 7.68 on ice, 8.58 on white, 7.02 on kraft. Never on aqua (4.56) */
+  --steel: #155475;       /* HELP: Get help button, links. Logo navy. White on it 8.21; on ice 7.36 */
+  --steel-deep: #0e3f59;  /* help hover and pressed. White on it 11.21 */
+  --aqua: #02d3c9;        /* GIVING: Give button, the give field. Brand aqua. Ink on it 7.04. Always with a 2px ink edge on light grounds */
+  --aqua-light: #5fe6df;  /* give hover. Ink on it 8.75 */
+  --teal: #2e95a6;        /* decoration only: nav hover underline, brand tiles with large ink type (3.76). Never text on light */
+  --kraft: #f3e7d3;       /* the story block ground, once per page */
+
+  /* Semantic */
+  --ground: var(--ice);
+  --text: var(--ink);
+  --text-quiet: var(--ink-2);
+  --link: var(--steel);
+  --edge: 2px solid var(--ink);
+  --hairline: 1px solid var(--ink);
+  --focus: 3px solid var(--ink);
+  --focus-offset: 3px;
+
+  /* Type */
+  --font-display: "Besley", "Besley Fallback", Georgia, serif;
+  --font-text: "Figtree", "Figtree Fallback", Arial, sans-serif;
+  --w-display: 700;
+  --w-text: 400;
+  --w-strong: 600;
+  --w-ui: 700;
+
+  --t-hero: 2.0625rem;    /* 33 */
+  --lh-hero: 1.1;
+  --t-figure: 3.25rem;    /* 52 */
+  --t-figure-2: 2rem;     /* 32, supporting figures */
+  --t-h2: 2rem;           /* 32 */
+  --lh-h2: 1.1;
+  --t-h3: 1.375rem;       /* 22 */
+  --lh-h3: 1.18;
+  --t-lede: 1.125rem;     /* 18 */
+  --t-body: 1.125rem;     /* 18, never smaller */
+  --lh-body: 1.55;
+  --t-ui: 1.0625rem;      /* 17 */
+  --t-nav: 1rem;
+  --t-small: 0.875rem;    /* 14 */
+  --track-hero: -0.015em;
+  --track-h2: -0.01em;
+
+  /* Space ladder */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 36px;
+  --s-7: 56px;
+  --s-8: 72px;
+  --s-9: 96px;
+  --section: var(--s-7);
+  --gutter: 24px;
+  --side: 20px;
+  --wrap: 1248px;         /* 1200 content + 2 x 24 */
+  --measure: 34em;
+
+  /* Radius ladder: 0 and 6. Nothing is a pill. */
+  --r-0: 0;
+  --r: 6px;
+
+  /* Controls */
+  --btn-h: 48px;
+  --btn-h-big: 54px;
+  --btn-pad: 22px;
+  --header-h: 68px;
+  --target: 48px;
+
+  /* Motion. Once-only; all off under prefers-reduced-motion. */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --d-fast: 150ms;        /* button lift and fill */
+  --d-sign: 250ms;        /* the sign drops in */
+  --d-rule: 500ms;        /* impact rules draw */
+  --d-settle: 900ms;      /* hero photo 1.04 to 1 */
+  --lift: -2px;
+}
+
+@media (min-width: 1000px) {
+  :root {
+    --t-hero: 3.875rem;   /* 62 */
+    --lh-hero: 1.06;
+    --t-figure: 5.5rem;   /* 88 */
+    --t-figure-2: 2.875rem; /* 46 */
+    --t-h2: 2.875rem;     /* 46 */
+    --lh-h2: 1.08;
+    --t-h3: 1.625rem;     /* 26 */
+    --t-lede: 1.3125rem;  /* 21 */
+    --section: var(--s-9);
+    --side: 24px;
+    --btn-h-big: 60px;
+    --header-h: 84px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --d-fast: 0ms;
+    --d-sign: 0ms;
+    --d-rule: 0ms;
+    --d-settle: 0ms;
+    --lift: 0px;
+  }
+}

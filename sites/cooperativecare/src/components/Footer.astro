@@ -1,16 +1,17 @@
 ---
 import { site, give, indexable } from '../lib/site';
 import DemoNote from './DemoNote.astro';
+import CtaGroup from './CtaGroup.astro';
 const year = new Date().getFullYear();
 ---
 <footer class="ft on-ink">
   <div class="wrap">
     <div class="ft__top">
-      <a class="ft__plate" href="/"><img src="/logo.png" alt="Pueblo Cooperative Care Center, home" width="230" height="64" loading="lazy" /></a>
-      <div class="acts">
-        <a class="btn btn--help" href="/get-help/">Get help</a>
-        <a class="btn btn--give" href="/give/">Give a gift</a>
-      </div>
+      <a class="ft__plate" href="/"><img src="/logo-2x.png" alt="Pueblo Cooperative Care Center, home" width="230" height="64" loading="lazy" /></a>
+      <CtaGroup context="footer" items={[
+        { label: 'Get help', href: '/get-help/', role: 'help', rank: 2 },
+        { label: 'Give a gift', href: '/give/', role: 'give', rank: 1 },
+      ]} />
     </div>
     <div class="ft__cols">
       <div>
@@ -21,7 +22,7 @@ const year = new Date().getFullYear();
       <div>
         <h2>Give</h2>
         <ul class="ft__list">
-          <li><a href={give.url}>Give on Colorado Gives</a></li>
+          <li><a href="/give/">Give a gift</a></li>
           <li><a href="/give/goods/">Give food, clothing or hygiene supplies</a></li>
           <li><a href="/volunteer/">Volunteer</a></li>
         </ul>
@@ -30,7 +31,7 @@ const year = new Date().getFullYear();
         <h2>About</h2>
         <ul class="ft__list">
           <li><a href="/about/">Our story</a></li>
-          <li><a href="/stories/">Stories</a></li>
+          <li><a href="/stories/">Stories from 2018 and 2019</a></li>
           <li><a href="/contact/">Contact</a></li>
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
           <li><a href={site.facebook}>Facebook</a></li>

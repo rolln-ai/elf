@@ -35,7 +35,17 @@
       var day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(wd);
       var days = sign.getAttribute('data-days').split(',').map(Number);
       var open = +sign.getAttribute('data-open'), close = +sign.getAttribute('data-close');
-      if (days.indexOf(day) >= 0 && hr >= open && hr < close) live.textContent = 'Open now until 1pm, except holidays.';
+      var names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      var fmtHr = function (h) { return (h % 12 || 12) + (h < 12 ? 'am' : 'pm'); };
+      if (days.indexOf(day) >= 0 && hr >= open && hr < close) {
+        live.textContent = 'Open now until ' + fmtHr(close) + ', except holidays.';
+      } else {
+        var when = '';
+        if (days.indexOf(day) >= 0 && hr < open) when = 'today';
+        else for (var i = 1; i <= 7; i++) { var dd = (day + i) % 7; if (days.indexOf(dd) >= 0) { when = i === 1 ? 'tomorrow' : names[dd]; break; } }
+        live.textContent = 'Closed now. Opens ' + when + ' at ' + fmtHr(open) + ', except holidays.';
+        live.classList.add('sign__live--closed');
+      }
     } catch (e) { /* static text stays */ }
   });
 
@@ -51,7 +61,7 @@
     function update() {
       var monthly = form.querySelector('input[name="frequency"]:checked').value === 'monthly';
       var a = form.querySelector('input[name="amount"]:checked').value;
-      if (other) other.hidden = a !== 'other';
+      if (other) { var wasHidden = other.hidden; other.hidden = a !== 'other'; if (wasHidden && !other.hidden && update.fromUser) otherIn.focus(); }
       if (mMonthly) { mMonthly.hidden = !monthly; mOnce.hidden = monthly; }
       var n = a === 'other' ? Math.round(Number(otherIn.value)) : Number(a);
       if (!n || n < 1) { sum.textContent = 'Enter the amount you would like to give.'; return; }
@@ -59,7 +69,7 @@
         ? '<b>You chose ' + fmt(n) + ' monthly.</b> Enter the same on Colorado Gives. ' + fmt(n) + ' a month is ' + fmt(n * 12) + ' over a year.'
         : '<b>You chose a one-time gift of ' + fmt(n) + '.</b> Enter the same on Colorado Gives.';
     }
-    form.addEventListener('change', update);
+    form.addEventListener('change', function () { update.fromUser = true; update(); update.fromUser = false; });
     otherIn && otherIn.addEventListener('input', update);
     form.addEventListener('submit', function (e) { e.preventDefault(); form.querySelector('[data-give-btn]').click(); });
     update();

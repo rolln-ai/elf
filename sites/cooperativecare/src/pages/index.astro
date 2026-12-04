@@ -11,7 +11,8 @@ import GiveField from '../components/GiveField.astro';
 import StoryBlock from '../components/StoryBlock.astro';
 import StoryCards from '../components/StoryCards.astro';
 import Visit from '../components/Visit.astro';
-import { photo, give, stillOn } from '../lib/site';
+import CtaGroup from '../components/CtaGroup.astro';
+import { photo, give, stillOn, site } from '../lib/site';
 const day = stillOn(give.givesDay);
 
 const stories = (await getCollection('stories'))
@@ -32,10 +33,11 @@ const stories = (await getCollection('stories'))
       <div class="hero__words">
         <h1>We do something every day that brings people closer to a better tomorrow.</h1>
         <p class="lede">We are a community faith-based organization with a mission to prevent hunger and improve the quality of life to citizens residing in Pueblo County. Our center is the largest non-profit emergency assistance program in southern Colorado.</p>
-        <div class="acts">
-          <a class="btn btn--help btn--big" href="/get-help/">Get help</a>
-          <a class="btn btn--give btn--big" href="/give/">Give a gift</a>
-        </div>
+        <CtaGroup class="hero__ctas" context="home hero" items={[
+          { label: 'Get help', href: '/get-help/', role: 'help', rank: 1, size: 'lg' },
+          { label: 'Give a gift', href: '/give/', role: 'give', rank: 2, size: 'lg' },
+          { label: `Call ${site.phone}`, href: site.phoneHref, role: 'help', rank: 3 },
+        ]} />
         {day && <p class="hero__day" data-until={give.givesDay.until}>{give.givesDay.day} {give.givesDay.match}</p>}
       </div>
     </div>
@@ -51,10 +53,10 @@ const stories = (await getCollection('stories'))
       <div class="video-wide">
         <Video id="zlm5OfIrEBk" title="NOW Client Testimonial" poster="video-now.jpg" alt="A Nutrition On Wheels client stands at her open refrigerator at home." />
       </div>
-      <div class="acts" style="margin-top:24px">
-        <a class="btn btn--plain" href="/get-help/#now">About Nutrition On Wheels</a>
-        <a class="btn btn--give" href="/give/">Give a gift</a>
-      </div>
+      <CtaGroup class="mt-24" context="video section" items={[
+        { label: 'Give a gift', href: '/give/', role: 'give', rank: 1 },
+        { label: 'About Nutrition On Wheels', href: '/get-help/#now', role: 'act', rank: 3 },
+      ]} />
     </div>
   </section>
 
@@ -78,7 +80,7 @@ const stories = (await getCollection('stories'))
         <h2 id="stories-title">We make a difference, and you can make a difference too.</h2>
       </div>
       <StoryCards items={stories} />
-      <div class="acts" style="margin-top:36px"><a class="btn btn--plain" href="/stories/">All stories</a></div>
+      <CtaGroup class="mt-36" context="stories section" items={[{ label: 'All stories from 2018 and 2019', href: '/stories/', role: 'act', rank: 2 }]} />
     </div>
   </section>
 

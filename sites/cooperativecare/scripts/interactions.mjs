@@ -20,7 +20,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
   check('header has Get help and Give a gift', JSON.stringify(hdr.map((h) => h[0])) === '["Get help","Give a gift"]' && hdr.every((h) => h[2] !== 'none'), JSON.stringify(hdr));
   const nav = await p.$$eval('.hd__nav a', (as) => as.map((a) => a.textContent.trim()));
   check('nav does not repeat the header buttons', !nav.includes('Get help') && !nav.includes('Give'), nav.join(', '));
-  const hero = await p.$$eval('.hero .acts a', (as) => as.map((a) => [a.textContent.trim(), a.getAttribute('href')]));
+  const hero = await p.$$eval('.hero .cta-group .btn', (as) => as.map((a) => [a.textContent.trim(), a.getAttribute('href')]));
   check('hero has Get help and Give a gift', hero.length === 2 && hero[0][1] === '/get-help/' && hero[1][1] === '/give/', JSON.stringify(hero));
   const sign = await p.$eval('.sign', (s) => { const r = s.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, opacity: getComputedStyle(s).opacity, text: s.innerText }; });
   check('sign is in the first screen', sign.bottom < 900 && sign.top > 0 && +sign.opacity === 1, `${Math.round(sign.top)}-${Math.round(sign.bottom)}px`);
@@ -59,6 +59,19 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
   await p.hover('.door .btn--help'); await p.waitForTimeout(300);
   const bg1 = await p.$eval('.door .btn--help', (a) => getComputedStyle(a).backgroundColor);
   check('door button hover changes fill', bg0 !== bg1, `${bg0} -> ${bg1}`);
+  // CTA hierarchy: at most one filled (primary) button per group, header and hero
+  await p.goto(base + '/', { waitUntil: 'networkidle' });
+  const groups = await p.evaluate(() => [...document.querySelectorAll('.hd__cta, .cta-group')].map((g) => g.querySelectorAll('.btn:not(.btn--outline):not(.menu-btn)').length));
+  check('no CTA group has more than one filled button', groups.every((n) => n <= 1), groups.join(','));
+  const heroPrimary = await p.$eval('.hero .cta-group .btn:not(.btn--outline)', (a) => a.textContent.trim());
+  const hdrPrimary = await p.$eval('.hd__cta .btn:not(.btn--outline)', (a) => a.textContent.trim());
+  check('header primary is Give a gift, hero primary is Get help', hdrPrimary === 'Give a gift' && heroPrimary === 'Get help', `${hdrPrimary} / ${heroPrimary}`);
+  for (const [path, label] of [['/stories/', 'About'], ['/stories/madisons-mission/', 'About'], ['/get-help/', 'Get help'], ['/give/', 'Give a gift'], ['/give/goods/', 'Give a gift'], ['/volunteer/', 'Volunteer']]) {
+    await p.goto(base + path, { waitUntil: 'networkidle' });
+    const cur = await p.$$eval('.hd [aria-current="page"]', (as) => as.map((a) => a.textContent.trim()));
+    check(`aria-current on ${path}`, cur.includes(label), cur.join(', '));
+  }
+  await p.goto(base + '/', { waitUntil: 'networkidle' });
   // Sticky header
   await p.evaluate(() => scrollTo(0, 3000)); await p.waitForTimeout(200);
   const hdTop = await p.$eval('.hd', (h) => h.getBoundingClientRect().top);
@@ -89,7 +102,10 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
   check('menu starts closed', await p.isHidden('#menu'));
   await p.click('.menu-btn');
   const items = await p.$$eval('#menu a', (as) => as.map((a) => a.textContent.trim()));
-  check('menu opens with Get help first', (await p.isVisible('#menu')) && items[0] === 'Get help', items.join(', '));
+  const bullets = await p.$eval('#menu ul', (u) => getComputedStyle(u).listStyleType);
+  check('menu opens, no bullets, does not repeat the sticky Get help / Give a gift row', (await p.isVisible('#menu')) && bullets === 'none' && !items.includes('Get help') && !items.includes('Give a gift'), items.join(', '));
+  const small = await p.$$eval('#menu a, .sign__where a', (as) => as.filter((a) => a.getBoundingClientRect().height < 44).map((a) => a.textContent.trim()));
+  check('menu and sign links are at least 44px tall', small.length === 0, small.join(', '));
   await p.keyboard.press('Escape');
   check('Escape closes the menu', await p.isHidden('#menu'));
   await p.evaluate(() => scrollTo(0, 4000)); await p.waitForTimeout(200);

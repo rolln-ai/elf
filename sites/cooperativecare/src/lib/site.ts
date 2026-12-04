@@ -30,10 +30,18 @@ export const stillOn = (x: { show: boolean; until: string }) => x.show && Date.n
 export const nav = [
   { href: '/what-we-do/', label: 'What we do' },
   { href: '/volunteer/', label: 'Volunteer' },
-  { href: '/stories/', label: 'Stories' },
   { href: '/about/', label: 'About' },
   { href: '/contact/', label: 'Contact' },
 ];
+// Stories (2018-2019 archive) are linked from About, the footer and home, not
+// the top nav, so the site does not lead with seven-year-old news (v4).
+
+// The section a path belongs to, for aria-current: /stories/* sits under About.
+export const sectionOf = (path: string) => {
+  if (path.startsWith('/stories/')) return '/about/';
+  const first = '/' + (path.split('/')[1] ?? '') + '/';
+  return first === '//' ? '/' : first;
+};
 
 // Indexing: the demo is noindexed on every host. PCCC sets PUBLIC_INDEXABLE=true
 // only when this build is served from cooperativecare.org.

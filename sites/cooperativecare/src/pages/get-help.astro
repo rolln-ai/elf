@@ -4,18 +4,24 @@ import Services from '../components/Services.astro';
 import Video from '../components/Video.astro';
 import Visit from '../components/Visit.astro';
 import { Image } from 'astro:assets';
-import { site, photo } from '../lib/site';
+import CtaGroup from '../components/CtaGroup.astro';
+import { site, photo, services } from '../lib/site';
+const short: Record<string, string> = { food: 'Food', clothing: 'Clothing', vouchers: 'ID vouchers', prescriptions: 'Prescriptions', transportation: 'Bus tokens', hygiene: 'Hygiene', showers: 'Showers', now: 'Nutrition On Wheels' };
 ---
 <Base title="Get help" current="/get-help/" description="Food sacks, clothing, ID and birth certificate vouchers, prescription help, bus tokens, hygiene supplies, showers and Nutrition On Wheels. Monday to Thursday, 9am to 1pm.">
   <section class="page-hero">
     <div class="wrap split help-hero">
       <div>
-        <h1>If you are in need of food assistance we are here to help.</h1>
-        <p class="lede">We provide food sacks for the homeless, small families, large families and beyond. Come to {site.address}, Pueblo, {site.hours.days.replace('Open ', '')}, {site.hours.time}.</p>
-        <div class="acts">
-          <a class="btn btn--help btn--big" href={site.phoneHref}>Call {site.phone}</a>
-          <a class="btn btn--plain btn--big" href={site.mapUrl}>Get directions</a>
-        </div>
+        <h1>Food, clothing, showers and more, Monday to Thursday.</h1>
+        <p class="lede">If you are in need of food assistance we are here to help. Come to {site.address}, Pueblo, {site.hours.days.replace('Open ', '')}, {site.hours.time}.</p>
+        <CtaGroup class="mt-24" context="get help hero" items={[
+          { label: `Call ${site.phone}`, href: site.phoneHref, role: 'help', rank: 1, size: 'lg' },
+          { label: 'Get directions', href: site.mapUrl, role: 'help', rank: 2, size: 'lg' },
+        ]} />
+        <nav class="jump" aria-labelledby="jump-title">
+          <h2 id="jump-title">Jump to a service</h2>
+          <ul>{services.map((x) => <li><a href={`#${x.id}`}>{short[x.id] ?? x.name}</a></li>)}</ul>
+        </nav>
       </div>
       <div class="card">
         <h2 style="font-size:1.625rem">{site.hours.days}, <span class="sign__time" style="display:inline">{site.hours.time}</span>.</h2>
@@ -34,7 +40,7 @@ import { site, photo } from '../lib/site';
     <div class="wrap">
       <div class="head">
         <h2 id="services-title">We offer the following types of services.</h2>
-        <p>What to bring is set out under each service. If you are not sure, call <a href={site.phoneHref}>{site.phone}</a> and just ask.</p>
+        <p>If you are not sure what to bring or whether a service fits, call <a href={site.phoneHref}>{site.phone}</a> and just ask.</p>
       </div>
       <Services links={false} />
     </div>
@@ -46,7 +52,7 @@ import { site, photo } from '../lib/site';
       <div>
         <h2 id="now-title">Nutrition On Wheels is for homebound residents ages 60 and older.</h2>
         <p style="margin-top:16px">Nutrition On Wheels (NOW) is for homebound residents ages 60 and older who live in Pueblo County, in alliance with the Pueblo Area Agency on Aging (PAAA). Call today to see if you qualify to be enrolled in this program.</p>
-        <div class="acts" style="margin-top:24px"><a class="btn btn--help" href={site.phoneHref}>Call {site.phone}</a></div>
+        <CtaGroup class="mt-24" context="NOW" items={[{ label: `Call ${site.phone}`, href: site.phoneHref, role: 'help', rank: 1 }]} />
       </div>
     </div>
   </section>
@@ -55,7 +61,7 @@ import { site, photo } from '../lib/site';
     <div class="wrap">
       <div class="head">
         <h2 id="other-title">Other help in Pueblo County.</h2>
-        <p>Pueblo Cooperative Care Center makes every effort to help reduce dental, vision, medical prescription and other costs to residents of Pueblo County. We recommended that you explore available resources to reduce your out of pocket expenses.</p>
+        <p>Pueblo Cooperative Care Center makes every effort to help reduce dental, vision, medical prescription and other costs to residents of Pueblo County. We recommend that you explore available resources to reduce your out-of-pocket expenses.</p>
         <p>Ask our staff about other programs in Pueblo County when you visit, or call <a href={site.phoneHref}>{site.phone}</a>.</p>
       </div>
     </div>

@@ -1,5 +1,5 @@
 ---
-title: "Girl's On the Run!"
+title: "Girls on the Run!"
 date: 2019-06-18
 summary: "On May 6th, Pueblo Cooperative Care Center received 12 hygiene sacks for homeless clients from “Girl’s On the Run!” and Cedar Ridge Elementary School."
 oldPath: /about-us/news-events/308-girl-s-on-the-run

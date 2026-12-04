@@ -24,20 +24,20 @@ fs.writeFileSync('public/favicon.ico', Buffer.concat([h, png]));
 
 // Share image 1200x630: ice ground, PCCC's headline, the hero photo with the sign.
 const W = 1200, H = 630;
-const photo = await sharp('src/assets/photos/family.jpg').resize(460, 630, { fit: 'cover', position: 'top' }).toBuffer();
+const photo = await sharp('src/assets/photos/family-right.jpg').resize(460, 630, { fit: 'cover', position: 'top' }).toBuffer();
 const esc = (s) => s.replace(/&/g, '&amp;');
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-  <rect x="0" y="${H - 10}" width="740" height="10" fill="#02d3c9"/>
+  <rect x="0" y="${H - 10}" width="740" height="10" fill="#177f80"/>
   <g font-family="Georgia, serif" font-weight="700" fill="#0c3349" font-size="54">
     <text x="64" y="232">We do something</text><text x="64" y="294">every day that</text><text x="64" y="356">brings people closer</text><text x="64" y="418">to a better tomorrow.</text>
   </g>
-  <rect x="560" y="440" width="350" height="130" rx="6" fill="#fff" stroke="#0c3349" stroke-width="3"/>
-  <text x="582" y="484" font-family="Georgia, serif" font-weight="700" font-size="24" fill="#0c3349">Open Monday to Thursday</text>
-  <text x="582" y="516" font-family="Georgia, serif" font-weight="700" font-size="24" fill="#155475">9am to 1pm</text>
-  <text x="582" y="550" font-family="Arial, sans-serif" font-size="18" fill="#0c3349">326 West 8th Street, Pueblo</text>
+  <rect x="548" y="436" width="392" height="130" rx="6" fill="#fff" stroke="#0c3349" stroke-width="3"/>
+  <text x="572" y="480" font-family="Georgia, serif" font-weight="700" font-size="24" fill="#0c3349">Open Monday to Thursday</text>
+  <text x="572" y="514" font-family="Georgia, serif" font-weight="700" font-size="24" fill="#155475">9am to 1pm</text>
+  <text x="572" y="548" font-family="Arial, sans-serif" font-size="18" fill="#0c3349">326 West 8th Street, Pueblo</text>
 </svg>`;
 const logoSmall = await sharp(logo).resize({ height: 64 }).toBuffer();
-await sharp({ create: { width: W, height: H, channels: 3, background: '#e8f5f5' } })
+await sharp({ create: { width: W, height: H, channels: 3, background: '#faf6ee' } })
   .composite([{ input: photo, left: W - 460, top: 0 }, { input: Buffer.from(svg).subarray(0), left: 0, top: 0, blend: 'over' }, { input: logoSmall, left: 64, top: 56 }])
-  .png({ compressionLevel: 9, palette: false }).toFile('public/og.png');
-console.log('icons and og.png written');
+  .jpeg({ quality: 82, mozjpeg: true }).toFile('public/og.jpg');
+console.log('icons and og.jpg written');

@@ -1,6 +1,7 @@
 ---
 // PCCC's background statement on kraft (once per page), with the team photo.
 import { Image } from 'astro:assets';
+import CtaGroup from './CtaGroup.astro';
 import { photo } from '../lib/site';
 ---
 <section class="section on-kraft story rule-top" aria-labelledby="story-title">
@@ -9,7 +10,7 @@ import { photo } from '../lib/site';
       <h2 id="story-title">Established by five local churches and Colorado Fuel &amp; Iron Corporation.</h2>
       <p>In 1982, Pueblo Cooperative Care Center was established to provide emergency services to less fortunate individuals in the Pueblo community. It was established as an emergency food assistance program to address the needs of over 800 families (2,000 individuals) who were devastated by a loss of employment.</p>
       <p>Pueblo survived and so did Pueblo Cooperative Care Center which now has support from over 60 churches of multiple denominations, businesses, corporations, foundations, government, civic organizations and individuals.</p>
-      <div class="acts"><a class="btn btn--plain" href="/about/">Read our story</a></div>
+      <CtaGroup class="mt-24" context="story block" items={[{ label: 'Read our story', href: '/about/', role: 'act', rank: 2 }]} />
     </div>
     <figure class="photo story__wide">
       <Image src={photo('team.jpg')} alt="A large group of Pueblo Cooperative Care Center staff, volunteers and supporters standing together outside." widths={[600, 1200]} sizes="(min-width: 1248px) 1200px, 100vw" loading="lazy" />

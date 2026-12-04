@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import CtaGroup from '../../components/CtaGroup.astro';
 export async function getStaticPaths() {
   const stories = await getCollection('stories');
   return stories.map((s) => ({ params: { slug: s.id }, props: { story: s } }));
@@ -24,10 +25,10 @@ const d = story.data.date;
         </figure>
       )}
       <div class="prose"><Content /></div>
-      <div class="acts">
-        <a class="btn btn--give" href="/give/">Give a gift</a>
-        <a class="btn btn--plain" href="/stories/">All stories</a>
-      </div>
+      <CtaGroup class="mt-36" context="story" items={[
+        { label: 'Give a gift', href: '/give/', role: 'give', rank: 1 },
+        { label: 'All stories', href: '/stories/', role: 'act', rank: 2 },
+      ]} />
     </div>
   </article>
 </Base>

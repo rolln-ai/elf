@@ -1,4 +1,17 @@
-# Mobile Lighthouse (Dec 4, 2026, v2)
+# Mobile Lighthouse
+
+## v4 (Dec 4, 2026), deploy `dpl_BGhEcCMMpKLA7KMxdwg9JJqYGAbB`
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
+| --- | ---: | ---: | ---: | ---: | --- | --- | --- |
+| [/](https://cooperativecare.elf.rolln.ai/) | 100 | 100 | 100 | 69 | 1.7 s | 0 | 0 ms |
+| [/give/](https://cooperativecare.elf.rolln.ai/give/) | 100 | 100 | 100 | 69 | 1.1 s | 0 | 0 ms |
+
+- **axe-core 4.10.3:** 0 violations on 12 pages at 390 and 1440 (24 runs).
+- **Interactions:** 50/50, adding the CTA hierarchy, `aria-current` and menu checks to v3's 41 (see [review-v4.md](review-v4.md)).
+- **Redirects:** 163/163, 0 failed.
+
+## v2 (Dec 4, 2026)
 
 Lighthouse 12.8.2, mobile preset, headless Chrome, run against https://cooperativecare.elf.rolln.ai/ after the v2 deploy (`dpl_Hx8qPVSXLn3TmMSkxqZNcGMqtneK`). Raw reports are in `lighthouse/*.json`.
 

@@ -7,7 +7,7 @@ const { variant } = Astro.props;
 ---
 {variant === 'banner' ? (
   <aside class="demo-note" aria-label="Preview notice">
-    <p>Volunteer-built preview. Official site: <a href={note.officialUrl}>{note.officialLabel}</a>. <a href="#about-preview">About this preview</a></p>
+    <p><span class="demo-note__long">Volunteer-built preview. Official site: </span><span class="demo-note__short">Preview. Official site: </span><a href={note.officialUrl}>{note.officialLabel}</a>. <a href="#about-preview">About<span class="demo-note__long"> this preview</span></a></p>
   </aside>
 ) : (
   <section class="about-preview" id="about-preview" aria-labelledby="about-preview-title">

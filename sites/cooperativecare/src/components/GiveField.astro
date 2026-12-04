@@ -1,41 +1,33 @@
 ---
-// The give field: PCCC's 2025 figures on the left, the give card on the right.
-// Monthly and $50 (the middle amount, labelled Suggested) are chosen by default.
-// Gifts finish on Colorado Gives, which does not take an amount in the link, so
-// the button says "Continue to Colorado Gives" and the summary says what to enter.
+// The give field. CTA hierarchy: the card's "Continue to Colorado Gives" is the
+// one primary action; goods and volunteering are secondary and tertiary.
+// Colorado Gives does not take an amount in the link, so the card is framed as
+// "Plan your gift" and the summary says what to enter there.
+// On phones the card comes straight after the heading (v4).
 import { Image } from 'astro:assets';
-import { give, impact, stillOn, photo } from '../lib/site';
+import CtaGroup from './CtaGroup.astro';
+import { give, impact, site, stillOn, photo } from '../lib/site';
 interface Props { headingLevel?: 'h1' | 'h2'; id?: string; withPhoto?: boolean }
 const { headingLevel = 'h2', id = 'give', withPhoto = false } = Astro.props;
 const H = headingLevel;
 const H2 = headingLevel === 'h1' ? 'h2' : 'h3';
 const s = give.suggested;
-const ladder = [impact.lead[0], impact.support[0], impact.support[1]];
 const day = stillOn(give.givesDay);
 const gd = give.givesDay;
 ---
 <section class="section on-aqua give rule-top rule-bottom" id={id} aria-labelledby={`${id}-title`}>
   <div class="wrap grid">
-    <div class="give__say">
+    <div class="give__head">
       <H id={`${id}-title`}>Your gift helps us prevent hunger in Pueblo County.</H>
       {day && headingLevel === 'h1'
         ? <p class="give__lede" data-until={gd.until}>{gd.day} {gd.match}</p>
         : <p>Your support and contributions will enable us to meet our goals and improve conditions.</p>}
-      {withPhoto && (
-        <figure class="photo give__photo">
-          <Image src={photo('sack-volunteer.jpg')} alt="A smiling girl and a volunteer with a red bag of groceries at the center." widths={[425]} sizes="(min-width: 1000px) 425px, 100vw" loading="eager" />
-        </figure>
-      )}
-      <dl class="ladder">
-        {ladder.map((f) => (<><dt>{f.value}</dt><dd>{f.label} in {impact.year}</dd></>))}
-      </dl>
-      <p class="give__src">{impact.source}</p>
     </div>
     <form class="card give__card" action={give.url} method="get" data-give data-url={give.url} data-suggested={s} aria-labelledby={`${id}-card`}>
-      <H2 class="visually-hidden" id={`${id}-card`}>Give a gift</H2>
+      <H2 class="give__card-title" id={`${id}-card`}>Plan your gift</H2>
       {day && (
-        <p class="give__day" data-until={gd.until}>
-          {gd.day} <span data-match-monthly>{gd.match}</span><span data-match-once hidden>{gd.matchOnce}</span>
+        <p class:list={['give__day', headingLevel === 'h1' && 'give__day--short']} data-until={gd.until}>
+          {headingLevel !== 'h1' && <>{gd.day} </>}<span data-match-monthly>{gd.match}</span><span data-match-once hidden>{gd.matchOnce}</span>
         </p>
       )}
       <fieldset>
@@ -60,10 +52,24 @@ const gd = give.givesDay;
       </div>
       <p class="sum" data-sum aria-live="polite"><b>You chose ${s} monthly.</b> Enter the same on Colorado Gives. ${s} a month is ${s * 12} over a year.</p>
       <a class="btn btn--give btn--big btn--wide" href={give.url} data-give-btn>Continue to Colorado Gives</a>
-      <p class="fine">Colorado Gives opens in this tab, where you finish your gift.</p>
+      <p class="give__trust">Colorado Gives opens in this tab, where you finish your gift. {site.name} is a 501(c)(3) nonprofit, EIN {site.ein}.</p>
     </form>
-  </div>
-  <div class="wrap give__more">
-    <a class="btn btn--plain" href="/give/goods/"><span class="only-wide">Give food, clothing or hygiene supplies</span><span class="only-narrow">Give food or supplies</span></a>
+    <div class="give__info">
+      {withPhoto && (
+        <figure class="photo give__photo">
+          <Image src={photo('sack-volunteer.jpg')} alt="A smiling girl and a volunteer with a red bag of groceries at the center." widths={[425]} sizes="(min-width: 1000px) 425px, 100vw" loading="lazy" />
+        </figure>
+      )}
+      <div class="supports">
+        <h3>In {impact.year}, gifts supported:</h3>
+        <ul>{give.supports.map((x) => <li>{x}</li>)}</ul>
+        <p class="give__est">An estimated {impact.estimate} in direct community impact.</p>
+        <p class="give__src">{impact.source}</p>
+      </div>
+      <CtaGroup class="mt-24" context="give field" items={[
+        { label: 'Give food or supplies', href: '/give/goods/', role: 'give', rank: 2 },
+        { label: 'Volunteer', href: '/volunteer/', role: 'act', rank: 3 },
+      ]} />
+    </div>
   </div>
 </section>

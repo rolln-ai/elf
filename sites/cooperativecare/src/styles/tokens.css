@@ -32,7 +32,8 @@
 
 :root {
   /* Colour. One job each. Ratios are WCAG 2.2, computed. */
-  --ice: #e8f5f5;         /* page ground */
+  --ice: #faf6ee;         /* page ground: warm paper (v4; was a cool #e8f5f5) */
+  --paper: #faf6ee;
   --white: #ffffff;       /* header, cards, the sign, fields */
   --ink: #0c3349;         /* all text, rules and edges. 11.87 on ice, 13.25 on white, 7.04 on aqua, 10.84 on kraft */
   --ink-2: #2f5063;       /* captions, fine print. 7.68 on ice, 8.58 on white, 7.02 on kraft. Never on aqua (4.56) */
@@ -41,14 +42,22 @@
   --aqua: #02d3c9;        /* GIVING: Give button, the give field. Brand aqua. Ink on it 7.04. Always with a 2px ink edge on light grounds */
   --aqua-light: #5fe6df;  /* give hover. Ink on it 8.75 */
   --teal: #2e95a6;        /* decoration only: nav hover underline, brand tiles with large ink type (3.76). Never text on light */
-  --kraft: #f3e7d3;       /* the story block ground, once per page */
+  --kraft: #f1e6d2;       /* warm surface: the give field. Ink on it 10.72 */
+  /* Giving role (v4): a calmer PCCC aqua for filled Give buttons (ink on it 6.6),
+     a deep teal for outlines and edges (4.44 on paper). The bright brand aqua
+     stays for small accents only. */
+  --give: #4fc9c1;
+  --give-light: #7fd8d2;
+  --give-edge: #177f80;
+  --line: rgba(12, 51, 73, 0.22);  /* 1px card and section hairlines */
+  --line-strong: rgba(12, 51, 73, 0.45);
 
   /* Semantic */
   --ground: var(--ice);
   --text: var(--ink);
   --text-quiet: var(--ink-2);
   --link: var(--steel);
-  --edge: 2px solid var(--ink);
+  --edge: 1px solid var(--line);   /* v4: hairlines on cards and section rules; the sign and focus stay ink */
   --hairline: 1px solid var(--ink);
   --focus: 3px solid var(--ink);
   --focus-offset: 3px;
@@ -56,7 +65,7 @@
   /* Type */
   --font-display: "Besley", "Besley Fallback", Georgia, serif;
   --font-text: "Figtree", "Figtree Fallback", Arial, sans-serif;
-  --w-display: 700;
+  --w-display: 600;
   --w-text: 400;
   --w-strong: 600;
   --w-ui: 700;

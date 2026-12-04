@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import Services from '../components/Services.astro';
 import Impact from '../components/Impact.astro';
 import StoryCards from '../components/StoryCards.astro';
+import CtaGroup from '../components/CtaGroup.astro';
 import { photo } from '../lib/site';
 const programs = (await getCollection('stories')).filter((s) => ['power-up-kidz-sacks', 'toilet-paper-challenge', 'madisons-mission'].includes(s.id));
 ---
@@ -12,9 +13,12 @@ const programs = (await getCollection('stories')).filter((s) => ['power-up-kidz-
   <section class="page-hero">
     <div class="wrap split">
       <div>
-        <h1>We do something every day that brings people closer to a better tomorrow, we make a difference!</h1>
+        <h1>Eight ways we help people in Pueblo County.</h1>
         <p class="lede">Pueblo Cooperative Care Center is known as the central hub for individuals in crisis and is now the largest emergency food resource in southern Colorado.</p>
-        <div class="acts"><a class="btn btn--help btn--big" href="/get-help/">Get help</a><a class="btn btn--give btn--big" href="/give/">Give a gift</a></div>
+        <CtaGroup class="mt-24" context="what we do hero" items={[
+          { label: 'Get help', href: '/get-help/', role: 'help', rank: 1, size: 'lg' },
+          { label: 'Give a gift', href: '/give/', role: 'give', rank: 2, size: 'lg' },
+        ]} />
       </div>
       <figure class="photo">
         <Image src={photo('mother-baby.jpg')} alt="A mother holds her baby beside a smiling volunteer and bags of food at the center." widths={[425]} sizes="(min-width: 1000px) 425px, 100vw" loading="eager" />

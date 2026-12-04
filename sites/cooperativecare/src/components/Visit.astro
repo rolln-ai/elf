@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import CtaGroup from './CtaGroup.astro';
 import { site, photo } from '../lib/site';
 interface Props { headingLevel?: 'h1' | 'h2' }
 const { headingLevel = 'h2' } = Astro.props;
@@ -15,10 +16,10 @@ const H = headingLevel;
         <dt>Phone</dt><dd><a href={site.phoneHref}>{site.phone}</a></dd>
         <dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
       </dl>
-      <div class="acts">
-        <a class="btn btn--help" href={site.phoneHref}>Call {site.phone}</a>
-        <a class="btn btn--plain" href={site.mapUrl}>Get directions</a>
-      </div>
+      <CtaGroup class="mt-24" context="visit" items={[
+        { label: `Call ${site.phone}`, href: site.phoneHref, role: 'help', rank: 1 },
+        { label: 'Get directions', href: site.mapUrl, role: 'help', rank: 2 },
+      ]} />
     </div>
     <figure class="photo">
       <Image src={photo('mother-baby.jpg')} alt="A mother holds her baby beside a smiling volunteer and bags of food at the center." widths={[425]} sizes="(min-width: 1000px) 425px, 100vw" loading="lazy" class="cap-425" />

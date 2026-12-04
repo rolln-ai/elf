@@ -78,6 +78,7 @@ Editors with write access can then publish. Drafts open a pull request.
 
 ## Domain and search (cutover)
 
+- The footer's GitHub link points at the branch until this is merged; switch `repoUrl` in `src/lib/demo-note.json` to `/tree/main/sites/cooperativecare` at merge.
 - Do not switch cooperativecare.org before PCCC agrees in writing, and not before Colorado Gives Day (Dec 8, 2026).
 - At cutover, set `PUBLIC_INDEXABLE=true` and `SITE_URL=https://cooperativecare.org`. Then remove the two `X-Robots-Tag` header blocks for `*.vercel.app` and the demo host from `vercel.json`, set `repoUrl` in `src/lib/demo-note.json`, and redeploy. The demo note and noindex disappear when `PUBLIC_INDEXABLE=true`.
 
@@ -85,8 +86,50 @@ Editors with write access can then publish. Drafts open a pull request.
 
 These changes follow the independent design review ([docs/design-review-independent.md](docs/design-review-independent.md)); what changed is listed in [docs/design-review.md](docs/design-review.md), under "v2 fix pass". Two notes for PCCC:
 
-- **"We recommended that you explore available resources..."** on /get-help/ is PCCC's own sentence. The typo ("recommended" for "recommend") is kept as written. PCCC should fix it.
+- **"We recommended that you explore available resources..."** on /get-help/ was kept as written in v2. v4 corrects it (see below).
 - **EndTheHunger.org**, linked from the old Blueprint to End Hunger page, is now a parked domain: it redirects to a `/lander` page. It is left as plain text, not a link.
+
+## v4 (Dec 4, 2026): both reviews and the CTA hierarchy
+
+Every recommendation from the Neon and Fable reviews, and what happened to it, is in [docs/review-v4.md](docs/review-v4.md). The calls-to-action pattern is documented in [docs/cta-hierarchy.md](docs/cta-hierarchy.md) and implemented in `src/lib/cta.ts` and `src/components/CtaGroup.astro`.
+
+### Edits to PCCC's own text (for PCCC to approve)
+
+| Where | Was | Now |
+| --- | --- | --- |
+| /get-help/, other help | We recommended that you explore … out of pocket expenses. | We recommend that you explore … out-of-pocket expenses. |
+| Voucher Program (all pages) | …Driver's License. Our staff can assist you… | …Driver's License, our staff can assist you… |
+| /about/, history | CF&I, now known as EVRAZ Rocky Mountain Steel | CF&I (later EVRAZ Rocky Mountain Steel, and since 2025 Rocky Mountain Steel). Atlas Holdings bought EVRAZ North America on July 31, 2025 and formed Orion Steel ([Business Wire](https://www.businesswire.com/news/home/20250731856704/en/)). |
+| /about/, history | the cities lifeblood | the city’s lifeblood |
+| Story title | Girl's On the Run! | Girls on the Run! |
+| /what-we-do/ h1 | We do something every day that brings people closer to a better tomorrow, we make a difference! | Eight ways we help people in Pueblo County. |
+| /get-help/ h1 | If you are in need of food assistance we are here to help. (now the lede) | Food, clothing, showers and more, Monday to Thursday. |
+| Colorado Gives Day match | New monthly gifts are matched up to $100. | Start a new monthly gift by then and your first month is matched up to $100 while matching funds last. Source: [coloradogives.org/p/match](https://www.coloradogives.org/p/match), checked Dec 4. |
+
+### Not verified, so not published (PCCC to supply)
+
+- **A donor wish list,** and what PCCC cannot accept. /give/goods/ asks donors to call first.
+- **How and when to register for the Shower Program.** The site says only "Clients must register", which is what PCCC publishes.
+- **Intake requirements** (for example ID or proof of Pueblo County residency) for food, clothing and vouchers. Nothing is shown until PCCC publishes them.
+- **The USDA non-discrimination statement** is linked from PCCC's Google Drive. PCCC may want it on its own site.
+
+### The Fable review's five decision items (built in v2 at the manager's direction; Haydn to confirm)
+
+1. **Colorado Gives Day treatment.** Now: a dated line at heading size in the give card, the /give/ lede, and a line under the home hero buttons; all of them hide after Dec 8.
+   - Options: (a) keep; (b) card only; (c) add a slim site-wide notice until Dec 8.
+   - Recommendation: **(a)**. It is the strongest reason to give this week, it is now factually exact, and it removes itself after Dec 8.
+2. **Stories index split.** Now: six photo cards, then a text list, under "Stories from 2018 and 2019", and out of the top nav.
+   - Options: (a) keep; (b) show only the six photo stories and drop the archive list; (c) hide /stories/ until PCCC posts something new (keeping the redirect targets).
+   - Recommendation: **(a)**. The archive keeps 29 legacy URLs meaningful, and the heading is honest about the dates.
+3. **Dark impact section.** Now: navy with 53,975 at 152px.
+   - Options: (a) keep navy; (b) warm paper with large ink figures (the art direction's original); (c) kraft.
+   - Recommendation: **(a)**. It is the one dark block between light sections, so the figures carry, and it sits well on the warmer palette.
+4. **Hero photo swap.** Not needed: the v3 crop keeps every face whole from 320 to 1440px.
+   - Options: (a) keep PCCC's family photo, cropped; (b) swap to the volunteers in blue shirts; (c) wait for PCCC's original file.
+   - Recommendation: **(a) now, then (c)**: replace it with the full-resolution original when PCCC sends it.
+5. **Give button relabel.** Now: "Continue to Colorado Gives", because Colorado Gives can't receive the amount.
+   - Options: (a) keep; (b) "Give $50 monthly" (promises a prefill that won't happen); (c) "Give on Colorado Gives".
+   - Recommendation: **(a)**. It says what happens next, and the summary line carries the amount.
 
 ## Before launch (PCCC to confirm)
 

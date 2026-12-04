@@ -17,11 +17,13 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
   const p = await ctx.newPage();
   await p.goto(base + '/', { waitUntil: 'networkidle' });
   const hdr = await p.$$eval('.hd__cta a', (as) => as.map((a) => [a.textContent.trim(), a.getAttribute('href'), getComputedStyle(a).display]));
-  check('header has Get help and Give a gift', JSON.stringify(hdr.map((h) => h[0])) === '["Get help","Give a gift"]' && hdr.every((h) => h[2] !== 'none'), JSON.stringify(hdr));
-  const nav = await p.$$eval('.hd__nav a', (as) => as.map((a) => a.textContent.trim()));
-  check('nav does not repeat the header buttons', !nav.includes('Get help') && !nav.includes('Give'), nav.join(', '));
+  check('header has Get help, Give a gift, and Volunteer', JSON.stringify(hdr.map((h) => h[0])) === '["Get help","Give a gift","Volunteer"]' && hdr.every((h) => h[2] !== 'none'), JSON.stringify(hdr));
+  const nav = await p.$$eval('.hd__nav a', (as) => as.filter((a) => a.getBoundingClientRect().width > 0).map((a) => a.textContent.trim()));
+  check('nav does not repeat the header buttons', !nav.includes('Get help') && !nav.includes('Give') && !nav.includes('Volunteer'), nav.join(', '));
+  const hdrBox = await p.$eval('.hd__bar', (h) => Math.round(h.getBoundingClientRect().height));
+  check('header stays one row with three buttons', hdrBox <= 90, `${hdrBox}px`);
   const hero = await p.$$eval('.hx .cta-group .btn', (as) => as.map((a) => [a.textContent.trim(), a.getAttribute('href')]));
-  check('hero has Get help and Give a gift', hero.length === 2 && hero[0][1] === '/get-help/' && hero[1][1] === '/give/', JSON.stringify(hero));
+  check('hero has Get help, Give a gift, and Volunteer', hero.length === 3 && hero[0][1] === '/get-help/' && hero[1][1] === '/give/' && hero[2][1] === '/volunteer/', JSON.stringify(hero));
   const hrs = await p.$eval('.hx__hours', (s) => s.getBoundingClientRect().bottom);
   check('hours are in the first screen', hrs < 900, `${Math.round(hrs)}px`);
   const tels = await p.$$eval('a[href^="tel:"]', (as) => [...new Set(as.map((a) => a.getAttribute('href')))]);
@@ -66,7 +68,13 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
   check('one filled button per CTA group, except the help + give pair', groups.every((g) => g.length <= 1 || (g.length === 2 && g.includes('help') && g.includes('give'))), JSON.stringify(groups));
   const pairs = await p.evaluate(() => ['.hd__cta', '.hx .cta-group'].map((sel) => [...document.querySelectorAll(sel + ' .btn')].map((b) => { const cs = getComputedStyle(b); return [b.textContent.trim(), cs.backgroundColor, cs.color]; })));
   const same = JSON.stringify(pairs[0].map((x) => x.slice(1))) === JSON.stringify(pairs[1].map((x) => x.slice(1)));
-  check('header and hero use the same emphasis: Get help navy fill, Give a gift aqua fill', same && pairs[0][0][0] === 'Get help' && pairs[0][0][1] === 'rgb(21, 84, 117)' && pairs[0][1][0] === 'Give a gift' && pairs[0][1][1] === 'rgb(79, 201, 193)', JSON.stringify(pairs));
+  check('header and hero use the same emphasis: Get help navy fill, Give a gift aqua fill, Volunteer ink outline', same && pairs[0].length === 3 && pairs[0][0][0] === 'Get help' && pairs[0][0][1] === 'rgb(21, 84, 117)' && pairs[0][1][0] === 'Give a gift' && pairs[0][1][1] === 'rgb(79, 201, 193)' && pairs[0][2][0] === 'Volunteer' && pairs[0][2][1] === 'rgba(0, 0, 0, 0)' && pairs[0][2][2] === 'rgb(12, 51, 73)', JSON.stringify(pairs));
+  for (const w of [1000, 1024]) {
+    await p.setViewportSize({ width: w, height: 700 });
+    const hb = await p.$eval('.hd__bar', (h) => Math.round(h.getBoundingClientRect().height));
+    check(`header fits one row at ${w}`, hb <= 90, `${hb}px`);
+  }
+  await p.setViewportSize({ width: 1440, height: 900 });
   for (const [path, label] of [['/stories/', 'About'], ['/stories/madisons-mission/', 'About'], ['/get-help/', 'Get help'], ['/give/', 'Give a gift'], ['/give/goods/', 'Give a gift'], ['/volunteer/', 'Volunteer']]) {
     await p.goto(base + path, { waitUntil: 'networkidle' });
     const cur = await p.$$eval('.hd [aria-current="page"]', (as) => as.map((a) => a.textContent.trim()));
@@ -118,6 +126,21 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
   check('no horizontal scroll at 390', !over);
   const ph = await p.evaluate(() => ({ hours: document.querySelector('.hx__hours').getBoundingClientRect().bottom, day: document.querySelector('.hx__day').getBoundingClientRect().bottom, ctas: document.querySelector('.hx__ctas').getBoundingClientRect().bottom }));
   check('phone (390x844): hero CTAs, hours and Gives Day line on the first screen', ph.ctas < 844 && ph.hours < 844 && ph.day < 844, JSON.stringify(ph));
+  await ctx.close();
+}
+// Hero CTAs on phones (v8): Get help and Give a gift side by side, Volunteer
+// under them; every hero button at least 44px tall; the sticky header row
+// stays at two buttons.
+for (const w of [320, 390]) {
+  const ctx = await b.newContext({ viewport: { width: w, height: 844 }, isMobile: true, hasTouch: true });
+  const p = await ctx.newPage();
+  await p.goto(base + '/', { waitUntil: 'networkidle' });
+  const m = await p.evaluate(() => ({
+    hero: [...document.querySelectorAll('.hx .cta-group .btn')].map((b) => { const r = b.getBoundingClientRect(); return [b.textContent.trim(), Math.round(r.height), Math.round(r.top)]; }),
+    sticky: [...document.querySelectorAll('.hd__cta .btn')].filter((b) => b.getBoundingClientRect().width > 0).map((b) => b.textContent.trim()),
+  }));
+  const ok = m.hero.length === 3 && m.hero.every((x) => x[1] >= 44) && m.hero[0][2] === m.hero[1][2] && m.hero[2][2] > m.hero[0][2] && m.sticky.join('|') === 'Get help|Give a gift';
+  check(`phone ${w}: hero buttons wrap cleanly with 44px+ targets; sticky row stays two`, ok, JSON.stringify(m));
   await ctx.close();
 }
 // Hero (v7), face-safe at every width: for each band photo, compute the part of

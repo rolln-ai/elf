@@ -52,6 +52,14 @@ These came from Haydn's WeeCycle review rounds (see `docs/LESSONS_LEARNED.md`). 
 
 Apply the swap test to each choice. If it could move onto a generic SaaS site or another nonprofit's site and nobody would notice, it isn't specific enough. Change the choice, or write down why it stays.
 
+## Writing rules (every site)
+
+Haydn's rules for all copy we write: page text, headings, buttons, alt text, meta and share text, data files, PR descriptions, HANDOFF and docs.
+
+- **Always use the Oxford (serial) comma.** Write "food, clothing, and showers", not "food, clothing and showers". This applies to "or" lists too.
+- **No em dashes.** Don't use "—", or a spaced en dash (" – ") in its place. Use a comma, period, colon, or parentheses instead. Number ranges may use an unspaced en dash ("9am–1pm") or "to".
+- **The organization's own words stay as they wrote them.** Don't silently correct quotes or verbatim copy. List each one in the site's HANDOFF.md under "Suggested edits" so the organization can decide.
+
 ## Design and art-direction process (required)
 
 Every Elf Day design critique, art-direction pass, and visual rebuild — the hub, WeeCycle, and later days — must be done by **Claude Opus 5.5** or **Fable 5.2** (use Fable when it is not at its weekly cap; otherwise Opus). Do not use Grok or Codex for design, art direction, or visual review.

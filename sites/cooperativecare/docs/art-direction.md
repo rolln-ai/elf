@@ -4,15 +4,15 @@ Elf Day 4, Dec 4, 2026. Written by the art-direction thread for the builder on `
 
 ## 1. Concept
 
-A person walks up to 326 West 8th Street and needs to know two things: is it open, and will they help me. The site answers both on the first screen. A photograph of PCCC's own families leaving with groceries is the picture. PCCC's own sentence is the headline. A white sign hangs on the corner of the photograph and gives the days, the hours, the address and the phone number.
+A person walks up to 326 West 8th Street and needs to know two things: is it open, and will they help me. The site answers both on the first screen. A photograph of PCCC's own families leaving with groceries is the picture. PCCC's own sentence is the headline. A white sign hangs on the corner of the photograph and gives the days, the hours, the address, and the phone number.
 
-Everything else follows one rule a visitor learns once: **navy is help, aqua is giving.** The Get help button is navy in the header, the hero, the doors and the footer. The Give a gift button is aqua in the same places, and the give section is a whole field of aqua.
+Everything else follows one rule a visitor learns once: **navy is help, aqua is giving.** The Get help button is navy in the header, the hero, the doors, and the footer. The Give a gift button is aqua in the same places, and the give section is a whole field of aqua.
 
 The current site is a 2025 one-page Elementor build with no navigation, a Colorado Gives banner where the hero should be, a cookie modal, and eight equal bordered cards. The rebuild gives it a header, pages, people, and figures.
 
 ## 2. Why this belongs to PCCC
 
-- **Type.** The logo sets "Cooperative" in a heavy bold roman. Besley is a Clarendon: the same weight and warmth, but a slab, the letter of American post offices, union halls and church noticeboards. PCCC was started in 1982 by five churches and Colorado Fuel & Iron. A Clarendon fits a steel town's church basement better than a fashion serif or a tech grotesque.
+- **Type.** The logo sets "Cooperative" in a heavy bold roman. Besley is a Clarendon: the same weight and warmth, but a slab, the letter of American post offices, union halls, and church noticeboards. PCCC was started in 1982 by five churches and Colorado Fuel & Iron. A Clarendon fits a steel town's church basement better than a fashion serif or a tech grotesque.
 - **Colour.** All three colours are PCCC's, as given in the brief and matched by eye to the 2018 logo (not pixel-sampled; see section 14): navy `#155475`, teal `#2E95A6`, aqua `#02D3C9`. The current site hardly uses the aqua. Here it is the colour of giving and it fills a whole section.
 - **Layout.** The sign is the idea. PCCC is open four mornings a week. Hours are the most-needed fact and the easiest to miss, so they sit on the photograph, not in a footer.
 - **Words.** Every headline is a sentence PCCC wrote. Sources: cooperativecare.org, and the profile PCCC wrote on Colorado Gives ("Our Impact in 2025", mission, background statement).
@@ -24,7 +24,7 @@ The current site is a 2025 one-page Elementor build with no navigation, a Colora
 | --- | --- | --- |
 | `--ice` | `#E8F5F5` | Page ground. A cool tint of the brand aqua. |
 | `--white` | `#FFFFFF` | Header, cards, the sign, form fields. |
-| `--ink` | `#0C3349` | All text, all 2px rules and edges. The logo navy taken down for AAA. |
+| `--ink` | `#0C3349` | All text, all 2px rules, and edges. The logo navy taken down for AAA. |
 | `--ink-2` | `#2F5063` | Captions, fine print, sources. |
 | `--steel` | `#155475` | Help: the Get help button, links, the chosen state in help flows. The logo navy, unchanged. |
 | `--steel-deep` | `#0E3F59` | Hover and pressed for steel. |
@@ -72,7 +72,7 @@ Do not set `font-variant-numeric: tabular-nums` on Besley: its tabular zero rend
 | `--t-hero` | 62/66 Besley 700, -0.015em | 33/36 | h1, home |
 | `--t-figure` | 88/88 Besley 700 | 52/54 | impact figures |
 | `--t-h2` | 46/50 Besley 700, -0.01em | 32/35 | section headings |
-| `--t-h3` | 26/30 Besley 700 | 22/26 | door, service and sign titles |
+| `--t-h3` | 26/30 Besley 700 | 22/26 | door, service, and sign titles |
 | `--t-lede` | 21/32 Figtree 400 | 18/28 | first paragraph |
 | `--t-body` | 18/28 Figtree 400 | 18/28 | body. Never under 18. |
 | `--t-ui` | 17/17 Figtree 700 | 17 | buttons, nav 16/600 |
@@ -84,7 +84,7 @@ Headings are sentences with a full stop, set left, `text-wrap: balance`. No all-
 
 - **Grid.** 12 columns, 24px gutters, 1200px content width inside a 1248px wrap. At 390: one column, 20px side padding. Everything aligns to the grid's left edge at column 1, including the logo.
 - **Space ladder.** 4, 8, 12, 16, 24, 36, 56, 72, 96. Sections are 96 top and bottom at 1440, 56 at 390. Header to h1 is at least 72.
-- **Radius ladder.** 0 and 6. Buttons, photos, cards, the sign and form fields are 6. Full-width fields are 0. Nothing is a pill.
+- **Radius ladder.** 0 and 6. Buttons, photos, cards, the sign, and form fields are 6. Full-width fields are 0. Nothing is a pill.
 - **Edges.** 2px ink. Sections that change ground are separated by a 2px ink rule. Hairlines inside lists are 1px ink.
 - **No shadows, no gradients, no blur.**
 - Two-up and three-up layouts stack below 1000px.
@@ -111,9 +111,9 @@ PCCC's library is small. The rules are written around what exists.
 | Eight service photos | 360×180 each | Services list only, at 180×90 CSS pixels (2x sharp) or at most 360 wide. Never enlarged. |
 | Logo 2018 | 1000×278 PNG | Header at 52px tall, footer at 64. Full colour on white only. Never recoloured, never a silhouette. |
 
-- People first: the hero is always a photo with faces. No logo, banner or graphic in the hero.
+- People first: the hero is always a photo with faces. No logo, banner, or graphic in the hero.
 - No type on a face. The sign overlaps the lower left corner of the hero photo, over hands and a box, not faces. Check the crop at every breakpoint.
-- No tints, duotones, overlays or cut-outs. 6px corners.
+- No tints, duotones, overlays, or cut-outs. 6px corners.
 - Every photo has real alt text and a caption or credit: "Photo: Pueblo Cooperative Care Center".
 - **Brand tile.** Where a row needs media and PCCC has no photo (Volunteer door, a story with no image, Nutrition On Wheels if its thumbnail is unusable), use a tile: teal or kraft ground, 6px corner, and the row's own title or figure in Besley ink. No icons, no illustration.
 - **Video.** Not in the hero. PCCC's Colorado Gives profile links one YouTube video (`watch?v=rBBydHB8YYY`); this thread could not watch it. The builder watches it and the KKTV clip. If either shows people at the center and is PCCC's to share, embed it in the story block as a click-to-load poster (no YouTube script until the click). If not, the story block uses the trunk photo.
@@ -233,17 +233,17 @@ Ink ground, white text, the one dark surface on the site. Logo on a white 6px pl
 
 ## 12. AI-slop audit
 
-The 16-item check is in [concepts/README.md](art-direction/concepts/README.md); all clear. Against `BUILD_STANDARD.md`: no purple or blue gradient, no glass, no centred hero with three icon cards (the doors have media and are below a left-set, photo-led hero), no emoji or checkmark lists, no Inter, no sparkles, no stock copy, no uniform soft-shadow cards, no invented testimonial or figure, and every motion is about this page's photo, sign and figures.
+The 16-item check is in [concepts/README.md](art-direction/concepts/README.md); all clear. Against `BUILD_STANDARD.md`: no purple or blue gradient, no glass, no centred hero with three icon cards (the doors have media and are below a left-set, photo-led hero), no emoji or checkmark lists, no Inter, no sparkles, no stock copy, no uniform soft-shadow cards, no invented testimonial or figure, and every motion is about this page's photo, sign, and figures.
 
 Watch points for the design review:
 
-- White cards with a 2px ink edge can turn into a card grid if used for everything. They are for: the sign, the three doors, the give card, the hours card. Services, stories and impact are not cards.
+- White cards with a 2px ink edge can turn into a card grid if used for everything. They are for: the sign, the three doors, the give card, the hours card. Services, stories, and impact are not cards.
 - Aqua is loud. One aqua field per page, and aqua buttons. Nothing else.
 - The hero photo is low resolution. Do not enlarge it past 490 CSS pixels.
 
 ## 13. How this differs from Days 1 to 3
 
-Cool ice and aqua grounds (not paper, stucco or white). Navy and aqua (not plum and orange, crimson and green, or teal ink and gold). A Clarendon slab with Figtree (not Bricolage, Newsreader, Source Serif or their text faces). A photo with a sign hung on it (not path cards, a stucco split or a newspaper front page). A light, still impact section (not EFAA's dark count-up band). A segmented amount bar on an aqua field (not EFAA's ledger rows). No video hero.
+Cool ice and aqua grounds (not paper, stucco, or white). Navy and aqua (not plum and orange, crimson and green, or teal ink and gold). A Clarendon slab with Figtree (not Bricolage, Newsreader, Source Serif, or their text faces). A photo with a sign hung on it (not path cards, a stucco split, or a newspaper front page). A light, still impact section (not EFAA's dark count-up band). A segmented amount bar on an aqua field (not EFAA's ledger rows). No video hero.
 
 ## 14. Notes for the builder
 

@@ -1,8 +1,8 @@
 ---
 // The home hero (v7: option B from docs/hero-options.md, chosen by Haydn).
 // A short PCCC belief line with marker emphasis and a two-sentence lede; one
-// ruled row with the calls to action, the hours (with the live open/closed
-// line) and the Colorado Gives Day line in three aligned cells; then a band of
+// the calls to action under the lede (v8); a ruled row with the hours (with
+// the live open/closed line) and the Colorado Gives Day line, half each; then a band of
 // three PCCC photos with real gaps. Spacing comes from the hero tokens in
 // tokens.css. Every photo is anchored so faces stay whole; nothing sits on one.
 import { Image } from 'astro:assets';
@@ -15,15 +15,14 @@ const h = site.hours;
   <div class="wrap">
     <div class="hx__top">
       <h1 id="hx-title" class="hx__h1"><em class="mark mark--wide-only">Every day</em>, we bring <em class="mark">Pueblo</em> closer to a better tomorrow.</h1>
-      <p class="hx__lede">The largest non-profit emergency assistance program in southern Colorado. Food, clothing, showers and help since 1982.</p>
+      <p class="hx__lede">The largest non-profit emergency assistance program in southern Colorado. Food, clothing, showers, and help since 1982.</p>
+      <CtaGroup class="hx__ctas" context="home hero" items={[
+        { label: 'Get help', href: '/get-help/', role: 'help', rank: 1, size: 'lg' },
+        { label: 'Give a gift', href: '/give/', role: 'give', rank: 1, size: 'lg' },
+        { label: 'Volunteer', href: '/volunteer/', role: 'act', rank: 2, size: 'lg' },
+      ]} />
     </div>
     <div class="hx__row">
-      <div class="hx__cell">
-        <CtaGroup class="hx__ctas" context="home hero" items={[
-          { label: 'Get help', href: '/get-help/', role: 'help', rank: 1, size: 'lg' },
-          { label: 'Give a gift', href: '/give/', role: 'give', rank: 1, size: 'lg' },
-        ]} />
-      </div>
       <div class="hx__cell" data-sign data-days={h.openDays.join(',')} data-open={h.openHour} data-close={h.closeHour}>
         <p class="hx__label">Hours</p>
         <p class="hx__hours"><b>{h.days}, <span class="nowrap">{h.time}</span></b></p>

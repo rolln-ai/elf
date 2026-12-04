@@ -4,7 +4,7 @@ Dec 4, 2026. Reviewer thread (Claude Fable 5.2), separate from the builder. Revi
 
 ## Verdict
 
-**Needs fixes before Haydn sees it.** The base is sound. The slab type, PCCC's own navy and aqua, and the hours sign are specific to this org, and the site has no gradients, glass, emoji or pills. But it fails four of Haydn's Day 3 checks as built: the Colorado Gives Day angle is one line of 14px fine print, the stories index looks broken, the impact section is not big, and most cards are clickable only on their button. Items 1 to 6 below should be fixed first. None needs a redesign.
+**Needs fixes before Haydn sees it.** The base is sound. The slab type, PCCC's own navy and aqua, and the hours sign are specific to this org, and the site has no gradients, glass, emoji, or pills. But it fails four of Haydn's Day 3 checks as built: the Colorado Gives Day angle is one line of 14px fine print, the stories index looks broken, the impact section is not big, and most cards are clickable only on their button. Items 1 to 6 below should be fixed first. None needs a redesign.
 
 ## How I checked
 
@@ -12,7 +12,7 @@ Screenshots are Playwright captures of the live site in an isolated context, dev
 
 ## What holds up
 
-- First screen on desktop ([home-desktop-first.jpg](review/home-desktop-first.jpg)). People, a sentence PCCC wrote, both CTAs in the header and the hero, and the hours, address and phone without scrolling.
+- First screen on desktop ([home-desktop-first.jpg](review/home-desktop-first.jpg)). People, a sentence PCCC wrote, both CTAs in the header and the hero, and the hours, address, and phone without scrolling.
 - The give section is a full-width field of PCCC's aqua with a working amount picker ([give-desktop-first.jpg](review/give-desktop-first.jpg)). It is the one section with real weight.
 - Slop audit, measured: no gradients, no backdrop blur, no shadows, no emoji or arrow glyphs, one 6px radius, two typefaces, three weights. No eyebrows. No console errors, no horizontal overflow, every image has alt text, `noindex, nofollow` is set on all six pages.
 - The video is click-to-load on youtube-nocookie and plays at 686x384.
@@ -48,7 +48,7 @@ Fix:
 
 ### 3. Home story cards are blurry and misaligned
 
-Bottom of [home-desktop-full.jpg](review/home-desktop-full.jpg). The three source photos are 200px wide (200x150, 200x266, 200x131) and are shown at 384x256, nearly double. They are visibly soft at 1x and worse on a retina screen. The cards also do not share a baseline. The dates sit at y=7483, 7497 and 7470, and the "Read the story" buttons at 7666, 7652 and 7680. Haydn's rule is shared edges and aligned buttons.
+Bottom of [home-desktop-full.jpg](review/home-desktop-full.jpg). The three source photos are 200px wide (200x150, 200x266, 200x131) and are shown at 384x256, nearly double. They are visibly soft at 1x and worse on a retina screen. The cards also do not share a baseline. The dates sit at y=7483, 7497, and 7470, and the "Read the story" buttons at 7666, 7652, and 7680. Haydn's rule is shared edges and aligned buttons.
 
 Fix:
 - Make each card a column flex with the button pushed to the bottom (`margin-top: auto`) and the text block starting at the top. Remove whatever is centring the text block in its grid cell.
@@ -59,7 +59,7 @@ Fix:
 [home-desktop-first.jpg](review/home-desktop-first.jpg), [home-mobile-first.jpg](review/home-mobile-first.jpg). The girl on the left is cropped above her mouth. It is the first face on the site. The file is 726px wide, so it is also soft.
 
 Fix, in order of preference:
-- Crop her out. Set the frame to the right two thirds of the file so it shows the centre girl, the boy with the box and the girl in purple, all with whole heads. On desktop that means a narrower portrait frame with `object-position` near `85% 0`. On mobile, where the frame is 390x330, check that the centre girl's head still clears the top edge.
+- Crop her out. Set the frame to the right two thirds of the file so it shows the centre girl, the boy with the box, and the girl in purple, all with whole heads. On desktop that means a narrower portrait frame with `object-position` near `85% 0`. On mobile, where the frame is 390x330, check that the centre girl's head still clears the top edge.
 - If the crop leaves too little picture, swap the hero for the "Building a safer community" volunteer photo or the girl with the grocery sack, both of which have whole faces, and move this photo to a smaller slot.
 - Still ask PCCC for the original.
 
@@ -89,7 +89,7 @@ Fix:
 
 [get-help-desktop-first.jpg](review/get-help-desktop-first.jpg). The hero is text plus the hours card. Under the card is an empty area roughly 486x300. The page a person in need lands on has no face until the video, 2000px down.
 
-[give-desktop-first.jpg](review/give-desktop-first.jpg). Text, three numbers and a form. The only photo on the page is in the last section.
+[give-desktop-first.jpg](review/give-desktop-first.jpg). Text, three numbers, and a form. The only photo on the page is in the last section.
 
 Fix:
 - Get help: put the girl with the grocery sack or the waiting-room photo under the hours card in the right column, same width as the card.
@@ -135,11 +135,11 @@ Fix:
 
 - Story pages ([detail-story-page-desktop.jpg](review/detail-story-page-desktop.jpg)). "Blueprint To End Hunger" has no image, the five goals run together as one paragraph ("community.GOAL 2:"), and "EndTheHunger.org" is not a link. The right 45% of the page is empty.
 - Hygiene Essentials thumbnail is a product shot on white, on a white page, so it has no edge. Put it on an ice or kraft mat.
-- Footer links, phone links and inline links are 22px tall on phones. Give them 44px of tap height with padding.
+- Footer links, phone links, and inline links are 22px tall on phones. Give them 44px of tap height with padding.
 - "Give food, clothing or hygiene supplies" wraps to two lines inside its button at 390. Shorten to "Give food or supplies" on phones.
 - Get help body text says "We recommended that you explore...". That is PCCC's typo. Flag it for PCCC, do not silently fix.
 - On desktop the sign overlaps the hero photo and covers the left girl's hand and bag. It works, but after the crop in item 4 check it still lands on clothing and not a face.
-- The preview bar, header and footer are fine. The mobile menu is fine ([detail-mobile-menu.jpg](review/detail-mobile-menu.jpg)), 51px rows.
+- The preview bar, header, and footer are fine. The mobile menu is fine ([detail-mobile-menu.jpg](review/detail-mobile-menu.jpg)), 51px rows.
 
 ## The 16-point slop list
 
@@ -154,23 +154,23 @@ Fix:
 | One weight doing everything | No. 400, 600 and 700 across a slab and a sans. |
 | Nested containers | No. |
 | Dead columns | Yes, throughout (items 7 and 9). |
-| Generic template sections | Partly. The sign, the aqua give field and the hours block are specific. Services, stories, roles and history all share one "heading left, list below" shape. |
+| Generic template sections | Partly. The sign, the aqua give field, and the hours block are specific. Services, stories, roles, and history all share one "heading left, list below" shape. |
 
 ## Haydn's Day 3 checks
 
 | Check | Result |
 | --- | --- |
 | CTA in header and hero | Pass on first screen. Fails after scrolling because the header is not sticky (item 8). |
-| Every card clearly clickable, button and hover | Fail. Buttons exist on doors and stories, but only the button is a link, and service rows have text links (item 6). |
+| Every card clearly clickable, button, and hover | Fail. Buttons exist on doors and stories, but only the button is a link, and service rows have text links (item 6). |
 | Consistent grid alignment | Mostly pass. The left edge at 120px holds everywhere and door buttons align. Home story cards fail (item 3). |
 | Every media row has an image or branded tile | Technically pass, but the blank tiles look broken (item 2). |
 | Big, confident impact section | Fail (item 5). |
 | Purposeful motion | Pass. |
 | Video prominent | Partial (item 10). |
 | Colorado Gives Day angle | Fail (item 1). |
-| Lead with people | Pass on home, About and Volunteer. Fail on Get help and Give (item 7). |
+| Lead with people | Pass on home, About, and Volunteer. Fail on Get help and Give (item 7). |
 | Variety vs Days 1 to 3 | Not verified in this review. |
-| "Well organized non-profit I should help" | Organized, yes. The "I should help" part is weak until items 1, 5 and 10 land. |
+| "Well organized non-profit I should help" | Organized, yes. The "I should help" part is weak until items 1, 5, and 10 land. |
 
 ## Small, safe fix list
 

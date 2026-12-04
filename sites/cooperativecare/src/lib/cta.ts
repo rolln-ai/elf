@@ -1,13 +1,13 @@
 // CTA hierarchy (docs/cta-hierarchy.md). One pattern for every call to action,
 // so a page can carry two to five without them competing.
 //
-// rank:  1 primary   – filled. At most ONE per group (one group = one context:
+// rank:  1 primary:   filled. At most ONE per group (one group = one context:
 //                      the header, a hero, a section, a card, the footer).
-//        2 secondary – outlined in the role colour. Up to two per group.
-//        3 tertiary  – a bold underlined text link. Any number, after the rest.
-// role:  help  – navy. "I need help": get help, call, directions.
-//        give  – PCCC aqua. "I want to give": gift, monthly gift, goods.
-//        act   – ink. Everything else: volunteer, read, learn, contact.
+//        2 secondary: outlined in the role colour. Up to two per group.
+//        3 tertiary:  a bold underlined text link. Any number, after the rest.
+// role:  help:  navy. "I need help": get help, call, directions.
+//        give:  PCCC aqua. "I want to give": gift, monthly gift, goods.
+//        act:   ink. Everything else: volunteer, read, learn, contact.
 //
 // The role colour keeps audience paths distinct (help never looks like give);
 // the rank decides loudness. Order within a group is always primary, then

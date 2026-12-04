@@ -9,11 +9,12 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/copy-check.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "redirects": "node scripts/redirects.mjs",
-    "check:redirects": "node scripts/check-redirects.mjs"
+    "check:redirects": "node scripts/check-redirects.mjs",
+    "check:copy": "node scripts/copy-check.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",

@@ -33,7 +33,7 @@ export const nav = [
   { href: '/about/', label: 'About' },
   { href: '/contact/', label: 'Contact' },
 ];
-// Stories (2018-2019 archive) are linked from About, the footer and home, not
+// Stories (2018-2019 archive) are linked from About, the footer, and home, not
 // the top nav, so the site does not lead with seven-year-old news (v4).
 
 // The section a path belongs to, for aria-current: /stories/* sits under About.

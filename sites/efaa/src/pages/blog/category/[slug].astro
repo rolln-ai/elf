@@ -1,0 +1,11 @@
+---
+import BlogList from '../../../components/BlogList.astro';
+import { getCollection } from 'astro:content';
+import { allPosts } from '../../../lib/blog';
+export async function getStaticPaths() {
+  const [cats, posts] = await Promise.all([getCollection('categories'), allPosts()]);
+  return cats.map((c) => ({ params: { slug: c.id }, props: { name: c.data.name, posts: posts.filter((p) => p.data.categories.includes(c.id)) } }));
+}
+const { name, posts } = Astro.props;
+---
+<BlogList title={name} description={`Blog posts filed under ${name}.`} posts={posts} />

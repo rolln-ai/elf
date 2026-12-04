@@ -1,0 +1,66 @@
+---
+// A named person in their own published words, with EFAA's photo of them.
+// variant="lead": the home hero (v2): the quote as the page h1 in white on the
+//   ink band, the photo breaking out of the band, and whatever is slotted in
+//   (the give card) on the band's edge. variant="block": a later story.
+// Data: src/content/stories/<slug>.json (CMS: "Stories").
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import { photo } from '../lib/photos';
+
+interface Props { slug: string; variant?: 'lead' | 'block'; lang?: 'en' | 'es'; headingLevel?: 2 | 3 }
+const { slug, variant = 'block', lang = 'en', headingLevel = 2 } = Astro.props;
+const entry = await getEntry('stories', slug);
+if (!entry) throw new Error(`Unknown story ${slug}`);
+const s = entry.data;
+const es = lang === 'es';
+const img = photo(s.photo);
+const first = (s.quoteBy ?? s.name).replace(/[“”]/g, '').split(' ')[0];
+const long = s.quote.length > 40;
+const H = `h${headingLevel}` as 'h2' | 'h3';
+const caption = (es && s.captionEs) || s.caption || `${s.name}. Photo: EFAA.`;
+// The lead quote is broken by hand (CMS: "Quote, line by line") so it never
+// leaves a widow; without it the browser balances the lines.
+const lines = s.quoteLines?.length ? s.quoteLines : [s.quote];
+// "Telma, who moved into…": the name in bold, EFAA's description after it.
+const role = es && s.roleEs ? s.roleEs : s.role;
+const cut = role.indexOf(',');
+const whoName = cut > 0 ? role.slice(0, cut + 1) : role;
+const whoRest = cut > 0 ? role.slice(cut + 1) : '';
+// Block quotes: a line never ends on a short word ("there for / me"), so bind
+// each one to the word after it. The words themselves are unchanged.
+const bound = s.quote.replace(/\b(a|an|at|be|by|for|I|in|my|of|on|to|the)\s/gi, '$1\u00a0');
+---
+
+{variant === 'lead' ? (
+  <section class="hero" aria-labelledby={`story-${slug}`}>
+    <div class="wrap hero__in">
+      <div class="hero__words">
+        <h1 id={`story-${slug}`} class:list={['hero__quote', long && 'hero__quote--long']}>
+          <span class="hero__open">“</span>{lines.map((l, i) => <>{i > 0 && <br />}{l}</>)}”
+        </h1>
+        <p class="hero__who"><b>{whoName}</b>{whoRest}</p>
+        <p class="hero__deck">{s.summary} <a href={s.post}>{es ? `Lea la historia de ${first} (en inglés)` : `Read ${first}’s story`}</a></p>
+      </div>
+      <figure class="hero__photo">
+        <Image src={img} alt={s.photoAlt} format="avif" widths={[420, 600, 760, 1088]} sizes="(min-width: 1101px) 544px, (min-width: 861px) 384px, 100vw" loading="eager" fetchpriority="high" style={s.photoPosition ? `object-position:${s.photoPosition}` : undefined} />
+        <slot name="loop" />
+        <figcaption class="caption">{caption}</figcaption>
+      </figure>
+      <slot />
+    </div>
+  </section>
+) : (
+  <figure class="story">
+    <div>
+      <Image format="avif" src={img} alt={s.photoAlt} widths={[420, 640, 900, 1200]} sizes="(min-width: 1441px) 660px, (min-width: 861px) 46vw, 100vw" loading="lazy" style={s.photoPosition ? `object-position:${s.photoPosition}` : undefined} />
+      <p class="caption">{caption}</p>
+    </div>
+    <figcaption>
+      <H class="story__quote"><span lang="en"><span class="hang">“</span>{bound}”</span></H>
+      <p class="story__who">{s.quoteBy ? `${s.quoteBy}, of ${s.name}` : s.name}. {es && s.roleEs ? s.roleEs : s.role}</p>
+      <p>{s.summary}</p>
+      <p><a class="link-strong" href={s.post}>{es ? `Lea la historia de ${first} (en inglés)` : `Read ${first}’s story`}</a></p>
+    </figcaption>
+  </figure>
+)}

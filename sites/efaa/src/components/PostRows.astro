@@ -1,0 +1,30 @@
+---
+// Blog rows: a 3:2 frame and the title, date and one sentence, on the same
+// grid for every post. A post with no real photo gets the brand tile, so the
+// titles share one left edge down the list.
+import type { CollectionEntry } from 'astro:content';
+import BrandTile from './BrandTile.astro';
+interface Props { posts: CollectionEntry<'posts'>[]; headingLevel?: 2 | 3 }
+const { posts, headingLevel = 2 } = Astro.props;
+const H = `h${headingLevel}` as 'h2' | 'h3';
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+import { firstSentence as sentence } from '../lib/text';
+// A page of posts with no photographs at all is a plain list. Only a mixed page needs the tile to keep its rhythm.
+const has = (p: CollectionEntry<'posts'>) => Boolean(p.data.image && p.data.photo);
+const media = posts.some(has);
+---
+
+<ul class:list={['rows', media && 'rows--media']}>
+  {posts.map((p) => (
+    <li>
+      <a class:list={['row', !media && 'row--text']} href={`/blog/${p.id}/`}>
+        {media && <span class="row__media">{has(p) ? <img src={p.data.image} alt="" loading="lazy" decoding="async" width="640" height="427" /> : <BrandTile variant="mist" />}</span>}
+        <span class="row__words">
+          <H class="row__title">{p.data.title}</H>
+          <p class="row__date"><time datetime={p.data.date.toISOString().slice(0, 10)}>{fmt(p.data.date)}</time></p>
+          {p.data.description && <p>{sentence(p.data.description)}</p>}
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,22 @@
+---
+// EFAA history, 1915 to 2018 (WordPress "announcement" entries).
+import Base from '../../layouts/Base.astro';
+import BrandTile from '../../components/BrandTile.astro';
+import { getCollection } from 'astro:content';
+const items = (await getCollection('history')).sort((a, b) => a.data.year - b.data.year);
+---
+<Base title="EFAA history" description="EFAA has served Boulder County since 1918." crumbs={[['History', '/announcement/']]}>
+  <section class="lead lead--plain" aria-labelledby="page-title">
+    <div class="lead__words"><div class="mark" aria-hidden="true"></div><h1 id="page-title" class="lead__title">EFAA history</h1></div>
+  </section>
+  <div class="wrap section">
+    <ul class="rows rows--media">
+      {items.map((h) => (
+        <li><a class="row" href={`/announcement/${h.id}/`}>
+          <span class="row__media">{h.data.image ? <img src={h.data.image} alt="" loading="lazy" width="650" height="390" /> : <BrandTile variant="mist" />}</span>
+          <span class="row__words"><h2 class="row__title">{h.data.title}</h2><p class="row__date">{h.data.year}</p></span>
+        </a></li>
+      ))}
+    </ul>
+  </div>
+</Base>

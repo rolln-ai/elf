@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EFAA v2 comp B: full bleed</title>
+<link rel="stylesheet" href="comps.css">
+<style>
+/* B. One wide professional photograph edge to edge. EFAA's own headline in a
+   white panel that breaks the photo's bottom edge; the give card floats right. */
+.hero { position: relative; padding-bottom: 5rem; }
+.hero__photo { margin: 0; }
+.hero__photo img { width: 100%; height: 36rem; object-fit: cover; object-position: 30% 22%; }
+.hero__in { position: absolute; inset: auto 0 0 0; }
+.hero__in .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 23.5rem; gap: 2rem; align-items: end; }
+.panel { background: var(--white); padding: 2rem 2.5rem 0 0; margin-left: calc(-1 * var(--gutter)); padding-left: var(--gutter); max-width: 44rem; border-radius: 0 8px 0 0; }
+.panel h1 { font: 400 clamp(4rem, 1.9rem + 4.3vw, 5.75rem) / 1 var(--display); margin: 0; text-wrap: balance; }
+.panel .deck { max-width: 32em; }
+.panel .caption { margin-top: 1rem; }
+.hero .give { display: grid; gap: 0.85rem; border-top: 4px solid var(--gold); border-radius: 0 0 8px 8px; }
+.hero .give .freq { display: grid; }
+@media (max-width: 1100px) {
+  .hero__in .wrap { grid-template-columns: minmax(0, 1fr) 21rem; gap: 1.25rem; }
+  .panel { padding-right: 1.5rem; }
+}
+@media (max-width: 700px) {
+  .hero { padding-bottom: 0; }
+  .hero__photo img { height: 20rem; object-position: 38% 20%; }
+  .hero__in { position: static; margin-top: -3rem; }
+  .hero__in .wrap { display: block; position: relative; }
+  .panel { margin: 0 var(--gutter) 0 calc(-1 * var(--gutter)); padding: 1.25rem 1rem 0 var(--gutter); }
+  .panel h1 { font-size: 3.25rem; }
+  .hero .give { margin-top: 1.25rem; box-shadow: none; border: 1px solid var(--rule); border-top: 4px solid var(--gold); padding: 1rem; }
+}
+</style>
+</head>
+<body>
+<p class="demo">Volunteer-built preview. Official site: <a href="#">efaa.org</a>. <a href="#">About this preview</a></p>
+<div class="util"><div class="wrap">
+  <span class="util__open"><b>Open today</b> 9:30am – 4:30pm. Food bank 12:00 – 7:00pm</span>
+  <ul class="util__links"><li class="util__hide"><a href="#">Hours &amp; location</a></li><li class="keep"><a href="#"><b>303-442-3042</b></a></li><li class="util__hide"><a href="#">News</a></li></ul>
+  <span class="lang"><b>English</b> / <a href="#">Español</a></span>
+</div></div>
+<header class="head"><div class="wrap">
+  <a class="brand" href="#"><img src="../../../public/brand/efaa-roundel.png" alt="EFAA"><span>Emergency Family<br>Assistance Association</span></a>
+  <ul class="nav"><li><a href="#">Food bank</a></li><li><a href="#">Ways to give</a></li><li><a href="#">Volunteer</a></li><li><a href="#">About</a></li></ul>
+  <div class="actions"><a class="btn" href="#">Get help</a><a class="btn btn--fill" href="#">Donate</a></div>
+  <span class="menu">Menu</span>
+</div></header>
+
+<section class="hero">
+  <figure class="hero__photo">
+    <img src="../../../src/assets/photos/food-bank-shopping.jpg" alt="A mother and her son choose groceries from the shelves of EFAA’s food bank.">
+  </figure>
+  <div class="hero__in"><div class="wrap">
+    <div class="panel">
+      <h1>When life happens, EFAA is there.</h1>
+      <p class="deck">We ensure our community has access to food, housing, and other resources to move toward financial stability and resilience.</p>
+      <p class="caption">Shopping at EFAA’s food bank, 1575 Yarmouth Ave. Photo: EFAA.</p>
+    </div>
+    <div class="give">
+      <div><p class="give__label">Help families every month</p><div class="freq"><span class="on">Monthly</span><span>One time</span></div></div>
+      <div class="chips"><span class="chip">$25</span><span class="chip on">$50</span><span class="chip">$100</span></div>
+      <p class="give__does"><b>$50 can help feed a family for a week.</b> $600 a year.</p>
+      <a class="btn btn--fill" href="#">Give $50 monthly</a>
+      <p class="give__help">Need help? <a href="#">Get help</a> or call <a href="#">303-442-3042</a></p>
+    </div>
+  </div></div>
+</section>
+
+<div class="wrap"><ul class="doors">
+  <li><b>I need help</b><span>Food, help with rent and bills, and family housing. Call 303-442-3042 or make an appointment.</span></li>
+  <li><b>I want to give</b><span>EFAA relies on generous supporters like you to stabilize families today for a brighter future tomorrow.</span></li>
+  <li><b>I want to volunteer</b><span>Volunteer with us. See the opportunities and how to apply.</span></li>
+</ul></div>
+</body>
+</html>

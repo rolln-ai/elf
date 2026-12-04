@@ -1,0 +1,28 @@
+---
+// The three doors under the hero: I need help, I want to give, I want to
+// volunteer. Each is a card with EFAA's sentence and one button. The whole
+// card opens the button's page (the button's link is stretched over it); a
+// phone number in the sentence is its own tap-to-call link and sits above
+// that. "Give" is the filled button, the same as Donate in the header.
+import { site, tel } from '../lib/site';
+
+interface Door { key?: string; label: string; text: string; url: string; cta: string }
+interface Props { doors: Door[]; label: string; fill?: number }
+const { doors, label, fill = 1 } = Astro.props;
+const split = (text: string) => (text.includes(site.phone) ? text.split(site.phone) : [text]);
+---
+
+<nav class="doors wrap" aria-label={label}>
+  <ul>
+    {doors.map((d, i) => {
+      const parts = split(d.text);
+      return (
+        <li class="door">
+          <h2 class="door__title">{d.label}</h2>
+          <p class="door__text">{parts[0]}{parts.length > 1 && <><a href={tel(site.phone)}>{site.phone}</a>{parts[1]}</>}</p>
+          <p class="door__cta"><a class:list={['btn', i === fill && 'btn--fill', 'door__btn']} href={d.url}>{d.cta}<span class="arrow" aria-hidden="true"></span></a></p>
+        </li>
+      );
+    })}
+  </ul>
+</nav>

@@ -1,0 +1,115 @@
+---
+// Every page migrated from www.efaa.org (src/content/pages/), at its own
+// path. Home, /donate/, /get-help/ and /es/ have their own templates.
+//
+// Layout (design review 2, 8): a lead block (EFAA's photo of people when the
+// page has one, the title and one sentence), then the body in one centred
+// measure, like a blog post. No side column, no detached tile photos.
+//   help       the lead's right column carries the hours, the phone once and
+//              the page's one filled action (HelpAction). No signup, no
+//              third-party scripts.
+//   give       the page's own Blackbaud form, when it had one; give-monthly
+//              carries Johanna and Ricardo's story.
+//   volunteer  one filled "Apply to volunteer" button.
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import HelpAction from '../components/HelpAction.astro';
+import BlackbaudForm from '../components/BlackbaudForm.astro';
+import Story from '../components/Story.astro';
+import { md } from '../lib/md';
+import { photo } from '../lib/photos';
+import { PAGE_PHOTOS } from '../lib/page-photos';
+import { PAGE_EXTRAS } from '../lib/page-extras';
+import { site } from '../lib/site';
+import { sentenceCase, firstSentence } from '../lib/text';
+
+export async function getStaticPaths() {
+  const BESPOKE = new Set(['/', '/donate/', '/es/', '/get-help/']);
+  const pages = await getCollection('pages');
+  return pages
+    .filter((p) => !BESPOKE.has(p.data.path))
+    .map((p) => ({ params: { path: p.data.path.replace(/^\/|\/$/g, '') }, props: { page: p } }));
+}
+
+const { page } = Astro.props;
+const d = page.data;
+const es = d.lang === 'es';
+const lead = PAGE_PHOTOS[d.path];
+const extra = PAGE_EXTRAS[d.path];
+const food = /\/(food-bank|banco-de-comida)\/$/.test(d.path);
+const help = d.section === 'help';
+const volunteer = d.section === 'volunteer';
+const title = sentenceCase(d.title);
+const plain = (s: string) => s.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/^#+ .*$/gm, '').replace(/[*_>|]/g, '');
+const deck = (es ? '' : d.description) || firstSentence(plain(page.body ?? ''));
+// Drop the body's opening paragraph when it repeats the deck (design review 11).
+// Headings count too: /about/who-we-are/ opens with its description as a heading (v2 review 8).
+const norm = (x: string) => plain(x.replace(/^#+\s*/gm, '')).replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 36);
+const paras = (page.body ?? '').split(/\n{2,}/);
+const firstText = paras.findIndex((x) => plain(x.replace(/^#+\s*/gm, '')).trim().length > 0);
+const bodySrc = firstText >= 0 && deck && norm(paras[firstText]) === norm(deck) ? paras.filter((_, i) => i !== firstText).join('\n\n') : (page.body ?? '');
+const body = md(bodySrc, { images: 'info', shiftHeadings: true });
+const dtd = d.path === '/donate/employer-matching/' || d.path === '/donate/funds/';
+const crumbs: [string, string][] = d.path
+  .split('/')
+  .filter(Boolean)
+  .map((_, i, parts) => '/' + parts.slice(0, i + 1).join('/') + '/')
+  .map((p) => [p === d.path ? title : p.split('/').filter(Boolean).pop()!.replace(/-/g, ' '), p]);
+const twoCol = Boolean(lead) || help;
+---
+
+<Base
+  title={title}
+  description={deck}
+  donate={help || volunteer ? 'outline' : 'fill'}
+  noSignup={help}
+  scripts={d.form ? ['/js/blackbaud.js'] : dtd ? ['/js/dtd.js'] : []}
+  noindex={d.unlisted}
+  crumbs={crumbs}
+>
+  <section class:list={['lead', !twoCol && 'lead--plain', help && !lead && 'lead--help']} aria-labelledby="page-title">
+    {lead && (
+      <figure class="lead__photo">
+        <Image format="avif" src={photo(lead.photo)} alt={lead.alt} widths={[480, 640, 800, 1200]} sizes="(min-width: 861px) 600px, 100vw" loading="eager" fetchpriority="high" style={lead.position ? `object-position:${lead.position}` : undefined} />
+        <figcaption class="caption">{lead.caption}</figcaption>
+      </figure>
+    )}
+    <div class="lead__words">
+      <div class="mark" aria-hidden="true"></div>
+      <h1 id="page-title" class="lead__title">{title}</h1>
+      {deck && <p class="lead__deck">{deck}</p>}
+      {help && <HelpAction lang={d.lang} food={food} />}
+      {volunteer && (
+        <p><a class="btn btn--fill" href={site.links.volunteerApplication}>{es ? 'Solicitar ser voluntario' : 'Apply to volunteer'}</a></p>
+      )}
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="page">
+      {d.path === '/donate/give-monthly/' && <Story slug="johanna-and-ricardo" headingLevel={2} />}
+      {d.form && (
+        <div class="section">
+          <BlackbaudForm kind={d.form.kind} env={d.form.env} id={d.form.id} svc={d.form.svc} lang={d.lang} />
+        </div>
+      )}
+      {extra && (
+        <p class="page__extra">
+          {extra.map((x) => (
+            <a class:list={['btn', x.primary && !d.form && !help && !volunteer ? 'btn--fill' : '']} href={x.url}>{x.label}</a>
+          ))}
+        </p>
+      )}
+      {dtd && (
+        <section class="section dtd" aria-labelledby="dtd-title">
+          <h2 id="dtd-title" class="h3">Employer Matching</h2>
+          <div id="dd-container">
+            <a href="https://doublethedonation.com/matching-grant-resources/matching-gift-basics/">Matching Gift</a> and <a href="https://doublethedonation.com/matching-grant-resources/volunteer-grant-basics/">Volunteer Grant</a> information provided by <a href="https://doublethedonation.com">Double the Donation</a>.
+          </div>
+        </section>
+      )}
+      <article class="prose" lang={d.lang} set:html={body} />
+    </div>
+  </div>
+</Base>

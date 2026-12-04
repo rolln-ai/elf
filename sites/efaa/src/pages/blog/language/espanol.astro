@@ -1,0 +1,8 @@
+---
+// The posts WordPress listed under /blog/language/espanol/: bilingual posts
+// with a Spanish section ("Ver información en español más abajo").
+import BlogList from '../../../components/BlogList.astro';
+import { allPosts } from '../../../lib/blog';
+const posts = (await allPosts()).filter((p) => p.data.spanish);
+---
+<BlogList title="Blog en español" description="Publicaciones de EFAA con información en español." posts={posts} intro="Publicaciones de EFAA con información en español." lang="es" />

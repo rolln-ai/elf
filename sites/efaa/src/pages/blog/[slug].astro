@@ -1,0 +1,35 @@
+---
+// A blog post, migrated from www.efaa.org with its date, categories and
+// images. Ends with a link to the next story and one line to Donate.
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { allPosts } from '../../lib/blog';
+import { md } from '../../lib/md';
+
+export async function getStaticPaths() {
+  const [posts, cats] = await Promise.all([allPosts(), getCollection('categories')]);
+  const catName = Object.fromEntries(cats.map((c) => [c.id, c.data.name]));
+  return posts.map((p, i) => ({ params: { slug: p.id }, props: { post: p, next: posts[i + 1] ?? null, catName } }));
+}
+const { post, next, catName } = Astro.props;
+const d = post.data;
+const fmt = (x: Date) => x.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+// The migrated body already starts with the post's own lead image.
+const body = md(post.body ?? '');
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, datePublished: d.date.toISOString().slice(0, 10), dateModified: (d.updated ?? d.date).toISOString().slice(0, 10), author: { '@type': 'Organization', name: 'Emergency Family Assistance Association' }, ...(d.image ? { image: new URL(d.image, Astro.site).href } : {}) }];
+---
+
+<Base title={d.title} description={d.description} ogImage={d.image && !d.image.endsWith('.webp') ? d.image : undefined} crumbs={[['Blog', '/blog/'], [d.title, `/blog/${post.id}/`]]} jsonLd={jsonLd}>
+  <article class="post wrap">
+    <header class="post__head">
+      <div class="mark" aria-hidden="true"></div>
+      <h1>{d.title}</h1>
+      <p class="post__date"><time datetime={d.date.toISOString().slice(0, 10)}>{fmt(d.date)}</time>{d.categories.length > 0 && <> · {d.categories.map((c, i) => <>{i > 0 && ', '}<a href={`/blog/category/${c}/`}>{catName[c] ?? c}</a></>)}</>}</p>
+    </header>
+    <div class="prose" set:html={body} />
+    <footer class="post__end">
+      {next && <p>Next story: <a class="link-strong" href={`/blog/${next.id}/`}>{next.data.title}</a></p>}
+      <p>EFAA relies on generous supporters like you. <a class="link-strong" href="/donate/">Donate</a></p>
+    </footer>
+  </article>
+</Base>

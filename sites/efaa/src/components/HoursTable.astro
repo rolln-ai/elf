@@ -1,0 +1,30 @@
+---
+// Office or food bank hours from src/content/settings/hours.json (CMS: "Hours").
+// Food bank rows carry data-dow so public/js/site.js can mark today's row.
+import { hours } from '../lib/site';
+interface Props { which: 'office' | 'foodBank'; lang?: 'en' | 'es'; caption?: string }
+const { which, lang = 'en', caption } = Astro.props;
+const es = lang === 'es';
+// Spanish tables use EFAA's own Spanish format ("12:00pm – 4:30pm", /horario-y-ubicacion/).
+const h = (x: string) => (es ? x.replace(/\bnoon\b/g, '12:00pm') : x);
+---
+
+{which === 'office' ? (
+  <table class="hours">
+    {caption && <caption>{caption}</caption>}
+    <tbody>
+      {hours.office.map((row) => (
+        <tr><th scope="row">{es ? row.labelEs : row.label}<span class="hours__days">{es ? row.daysEs : row.days}</span></th><td>{h(row.hours)}</td></tr>
+      ))}
+    </tbody>
+  </table>
+) : (
+  <table class="hours" data-week>
+    {caption && <caption>{caption}</caption>}
+    <tbody>
+      {hours.foodBank.map((row, i) => (
+        <tr data-dow={i + 1}><th scope="row">{es ? row.dayEs : row.day}</th><td>{h(row.hours)}</td></tr>
+      ))}
+    </tbody>
+  </table>
+)}

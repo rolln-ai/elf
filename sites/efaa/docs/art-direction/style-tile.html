@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>EFAA style tile: Front page</title>
+<style>
+@font-face { font-family: "League Gothic"; src: url(concepts/fonts/league-gothic.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Libre Franklin"; src: url(concepts/fonts/libre-franklin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --white: #fff; --ink: #0e1b33; --ink-2: #44506a; --blue: #123f8c; --blue-deep: #0c2e6b;
+  --gold: #b08018; --gold-deep: #7a5600; --sky: #eaf1fb; --rule: #c9d1de;
+  --display: "League Gothic", "Arial Narrow", sans-serif; --text: "Libre Franklin", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--white); color: var(--ink); font: 400 18px/1.55 var(--text); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 2px; }
+img { display: block; max-width: 100%; }
+.page { padding: 32px 48px 72px; max-width: 1440px; margin: 0 auto; }
+.top { display: flex; align-items: center; gap: 16px; padding-bottom: 20px; border-bottom: 2px solid var(--ink); }
+.top img { width: 72px; height: 72px; }
+.top b { font-weight: 700; font-size: 16px; line-height: 1.2; color: var(--gold-deep); }
+.top span { margin-left: auto; font-size: 15px; color: var(--ink-2); text-align: right; }
+.grid { display: grid; grid-template-columns: 5fr 7fr; gap: 56px 64px; margin-top: 40px; }
+h2 { font: 650 15px/1.3 var(--text); margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+section { min-width: 0; }
+figure { margin: 0; }
+figure img { width: 100%; height: 420px; object-fit: cover; object-position: 50% 12%; }
+figcaption { font-size: 14px; color: var(--ink-2); padding-top: 8px; }
+.mark { width: 96px; height: 8px; background: var(--gold); margin-bottom: 18px; }
+.lead { font: 400 132px/0.9 var(--display); letter-spacing: -0.005em; margin: 0; text-indent: -0.36em; padding-left: 0.36em; }
+.who { font-weight: 650; font-size: 20px; margin: 20px 0 6px; }
+.deck { font-size: 20px; line-height: 1.5; margin: 0; max-width: 30em; }
+.deck a { font-weight: 650; }
+
+.swatches { display: grid; grid-template-columns: 82fr 12fr 3fr 2fr 1fr; height: 120px; border: 1px solid var(--rule); }
+.swatches div:nth-child(2) { background: var(--ink); }
+.swatches div:nth-child(3) { background: var(--blue); }
+.swatches div:nth-child(4) { background: var(--gold); }
+.swatches div:nth-child(5) { background: var(--sky); }
+.keys { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 24px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.keys i { display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -2px; border: 1px solid var(--rule); }
+
+.spec { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.spec div { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: baseline; border-bottom: 1px solid var(--rule); padding-bottom: 12px; }
+.spec small { font-size: 14px; color: var(--ink-2); line-height: 1.35; font-variant-numeric: tabular-nums; }
+.d1 { font: 400 96px/0.95 var(--display); }
+.d2 { font: 400 76px/0.95 var(--display); }
+.d3 { font: 400 46px/1 var(--display); }
+.t4 { font-weight: 650; font-size: 20px; }
+.cap { font-size: 14px; color: var(--ink-2); }
+
+.btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn { display: inline-block; font: 650 17px/1 var(--text); padding: 15px 22px; border-radius: 6px; border: 2px solid var(--ink); text-decoration: none; background: #fff; color: var(--ink); }
+.fill { background: var(--blue); border-color: var(--blue); color: #fff; }
+.hover { background: var(--blue-deep); border-color: var(--blue-deep); color: #fff; }
+.focus { outline: 3px solid var(--blue); outline-offset: 3px; }
+.note { font-size: 15px; color: var(--ink-2); margin: 12px 0 0; }
+
+.doors { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); border-bottom: 2px solid var(--ink); }
+.door { padding: 18px 20px 20px 0; text-decoration: none; }
+.door + .door { padding-left: 20px; border-left: 1px solid var(--rule); }
+.door b { display: block; font: 400 40px/1 var(--display); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.14em; text-decoration-color: var(--gold); }
+.door span { display: block; margin-top: 8px; font-size: 16px; line-height: 1.4; }
+
+.ladder { border-top: 2px solid var(--ink); }
+.row { display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: baseline; padding: 14px 16px 14px 12px; border-bottom: 1px solid var(--rule); border-left: 4px solid transparent; }
+.row.on { background: var(--sky); border-left-color: var(--blue); }
+.amt { font: 400 46px/1 var(--display); font-variant-numeric: tabular-nums lining-nums; }
+.amt small { font: 500 15px/1 var(--text); color: var(--ink-2); }
+.does { font-size: 17px; line-height: 1.4; }
+.does em { font-style: normal; font-weight: 650; }
+.rec { display: block; font-weight: 650; font-size: 14px; color: var(--blue); }
+
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; border-top: 2px solid var(--ink); }
+td { padding: 11px 12px; border-bottom: 1px solid var(--rule); }
+td:last-child { text-align: right; }
+tr.on td { background: var(--sky); }
+tr.on b { color: var(--blue); font-weight: 650; font-size: 14px; margin-left: 10px; }
+
+.rules { margin: 0; padding-left: 1.1em; }
+.rules li { margin-bottom: 6px; }
+.wide { grid-column: 1 / -1; }
+
+@media (max-width: 860px) {
+  body { font-size: 17px; }
+  .page { padding: 16px 20px 48px; }
+  .top img { width: 56px; height: 56px; }
+  .top span { display: none; }
+  .grid { grid-template-columns: 1fr; gap: 40px; margin-top: 24px; }
+  figure { margin-inline: -20px; }
+  figure img { height: 330px; }
+  figcaption { padding-inline: 20px; }
+  .mark { width: 64px; height: 6px; }
+  .lead { font-size: 72px; }
+  br.d { display: none; }
+  .who, .deck { font-size: 17px; }
+  .keys { grid-template-columns: 1fr; }
+  .spec div { grid-template-columns: 1fr; gap: 4px; }
+  .d1 { font-size: 56px; } .d2 { font-size: 52px; } .d3 { font-size: 40px; }
+  .doors { grid-template-columns: 1fr; }
+  .door, .door + .door { padding: 16px 0 18px; border-left: 0; }
+  .door + .door { border-top: 1px solid var(--rule); }
+  .row { grid-template-columns: 96px 1fr; gap: 12px; }
+  .amt { font-size: 38px; }
+  .does { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <img src="concepts/img/efaa-roundel.png" alt="EFAA" width="72" height="72">
+    <b>Emergency Family<br>Assistance Association</b>
+    <span>Style tile: Front page<br>Day 3, Dec 3, 2026</span>
+  </header>
+
+  <div class="grid">
+    <section>
+      <figure>
+        <img src="concepts/img/telma.jpg" alt="Telma hugs her daughter and her son on a sunny Boulder sidewalk. All three are smiling." width="1400" height="1867">
+        <figcaption>Telma with her two children. Photo: EFAA.</figcaption>
+      </figure>
+    </section>
+    <section>
+      <div class="mark"></div>
+      <p class="lead">“Now, I can <br class="d">sleep at night.”</p>
+      <p class="who">Telma, who moved into EFAA housing with her two children</p>
+      <p class="deck">For the first time in a long time, she had her own place to call home. <a href="#">Read Telma’s story</a></p>
+    </section>
+
+    <section>
+      <h2>Colour, by share of a view</h2>
+      <div class="swatches"><div></div><div></div><div></div><div></div><div></div></div>
+      <ul class="keys">
+        <li><i style="background:#fff"></i>White #FFFFFF, ground, 82%</li>
+        <li><i style="background:#0e1b33"></i>Ink #0E1B33, text, 17.17:1</li>
+        <li><i style="background:#123f8c"></i>Blue #123F8C, the one button, 9.93:1</li>
+        <li><i style="background:#b08018"></i>Gold #B08018, EFAA’s logo, marks only</li>
+        <li><i style="background:#eaf1fb"></i>Sky #EAF1FB, the chosen row</li>
+        <li><i style="background:#44506a"></i>Ink-2 #44506A, captions, 8.07:1</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Type</h2>
+      <div class="spec">
+        <div><small>League Gothic 400<br>96 / 56px, 0.95</small><span class="d1">Food bank</span></div>
+        <div><small>League Gothic 400<br>76 / 52px, 0.95</small><span class="d2">Help families every month.</span></div>
+        <div><small>League Gothic 400<br>46 / 40px, tabular</small><span class="d3">$1,200 a year · 303-442-3042</span></div>
+        <div><small>Libre Franklin 650<br>20px</small><span class="t4">Johanna, with Ricardo and their children</span></div>
+        <div><small>Libre Franklin 400<br>18 / 17px, 1.55</small><span>Change doesn’t happen overnight. Sustaining Partners make a difference every month by showing up for our neighbors who are working hard to make ends meet.</span></div>
+        <div><small>Libre Franklin 400<br>14px, ink-2</small><span class="cap">Shopping at EFAA’s food bank, 1575 Yarmouth Ave. Photo: EFAA.</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Buttons: one filled per view</h2>
+      <div class="btns">
+        <a class="btn fill" href="#">Donate</a>
+        <a class="btn hover" href="#">Donate</a>
+        <a class="btn fill focus" href="#">Donate</a>
+        <a class="btn" href="#">Get help</a>
+        <a href="#"><b>Read Telma’s story</b></a>
+      </div>
+      <p class="note">Filled, hover, focus, outline, text link. Radius 6px. No pills, no icons, no arrows.</p>
+
+      <h2 style="margin-top:36px">Food bank hours</h2>
+      <table>
+        <tr><td>Monday</td><td>12:00 – 4:30pm</td></tr>
+        <tr><td>Tuesday</td><td>12:00 – 4:30pm</td></tr>
+        <tr><td>Wednesday</td><td>12:00 – 4:30pm</td></tr>
+        <tr class="on"><td>Thursday <b>Today</b></td><td>12:00 – 7:00pm</td></tr>
+        <tr><td>Friday</td><td>12:00 – 4:30pm</td></tr>
+      </table>
+    </section>
+    <section>
+      <h2>Three doors, help first</h2>
+      <div class="doors">
+        <a class="door" href="#"><b>I need help</b><span>Food, help with rent and bills, and family housing.</span></a>
+        <a class="door" href="#"><b>I want to give</b><span>Stabilize families today for a brighter future tomorrow.</span></a>
+        <a class="door" href="#"><b>I want to volunteer</b><span>See the opportunities and how to apply.</span></a>
+      </div>
+
+      <h2 style="margin-top:36px">Impact ladder</h2>
+      <div class="ladder">
+        <div class="row"><span class="amt">$25 <small>/mo</small></span><span class="does"><em>$300 a year.</em> Your Colorado tax credit: $75.</span></div>
+        <div class="row on"><span class="amt">$50 <small>/mo</small></span><span class="does"><span class="rec">Recommended</span><em>$600 a year.</em> Your Colorado tax credit: $150.</span></div>
+        <div class="row"><span class="amt">$100 <small>/mo</small></span><span class="does"><em>$1,200 a year.</em> Your Colorado tax credit: $300.</span></div>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Rules</h2>
+      <ul class="rules">
+        <li>A real EFAA photograph of real people leads every page, with a caption that names them as EFAA published.</li>
+        <li>The headline is what they said. No type on a photograph, no tint, no rounded corners on photos.</li>
+        <li>White ground. Gold is the logo’s gold and is never text. Blue is only the button.</li>
+        <li>Rules and space make the groups. No cards, no shadows, no gradients, no icons, no animation.</li>
+        <li>Space on a 4px base: 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 72, 96. Radius: 0, 2, 6.</li>
+      </ul>
+    </section>
+  </div>
+</div>
+</body>
+</html>

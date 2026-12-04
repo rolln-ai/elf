@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, tel } from '../lib/site';
+---
+<Base title="Page not found" noCanonical noindex>
+  <section class="lead lead--plain" aria-labelledby="page-title">
+    <div class="lead__words">
+      <div class="mark" aria-hidden="true"></div>
+      <h1 id="page-title" class="lead__title">This page has moved or no longer exists.</h1>
+      <p class="lead__deck">If you need help, call <a href={tel(site.phone)}>{site.phone}</a> or go to <a href="/get-help/">Get help</a>. <span lang="es">Para recibir ayuda en español: <a href="/es/recibir-ayuda/">Recibir Ayuda</a>.</span></p>
+      <p><a href="/">EFAA home</a> · <a href="/blog/">Blog</a> · <a href="/donate/">Donate</a></p>
+    </div>
+  </section>
+</Base>

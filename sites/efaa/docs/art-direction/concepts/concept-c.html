@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>EFAA concept C: Give direct</title>
+<style>
+@font-face { font-family: "Schibsted Grotesk"; src: url(fonts/schibsted-grotesk.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+:root { --ink: #10233f; --ink-2: #44546c; --sky: #dce8f6; --gold: #b08018; --sun: #f2b824; --rule: #c3d0e0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--sky); color: var(--ink); font: 400 18px/1.5 "Schibsted Grotesk", Arial, sans-serif; }
+a { color: inherit; text-underline-offset: 0.18em; }
+img { display: block; max-width: 100%; }
+.head { display: flex; align-items: center; gap: 32px; padding: 14px 40px; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 700; text-decoration: none; line-height: 1.15; font-size: 15px; }
+.brand img { width: 64px; height: 64px; }
+.head nav { display: flex; gap: 28px; margin-left: auto; font-weight: 600; }
+.head nav a { text-decoration: none; }
+.help { font-weight: 700; }
+.hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; padding: 8px 40px 40px; align-items: stretch; }
+.hero figure { margin: 0; position: relative; }
+.hero figure img { width: 100%; height: 720px; object-fit: cover; border-radius: 16px; }
+.hero figcaption { font-size: 14px; color: var(--ink-2); padding-top: 8px; }
+h1 { font-weight: 800; font-size: 52px; line-height: 1.04; letter-spacing: -0.03em; margin: 12px 0 12px; }
+.sub { margin: 0 0 20px; font-size: 19px; }
+.card { background: #fff; border-radius: 16px; padding: 24px; }
+.match { font-weight: 700; margin: 0 0 16px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.freq { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.freq label, .amts label { text-align: center; padding: 13px 8px; font-weight: 700; border: 2px solid var(--rule); border-radius: 10px; cursor: pointer; }
+.freq label:has(input:checked), .amts label:has(input:checked) { border-color: var(--ink); background: var(--ink); color: #fff; }
+.amts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; font-variant-numeric: tabular-nums; }
+.amts label { font-size: 20px; }
+.does { font-size: 16px; margin: 0 0 16px; }
+.btn { display: block; width: 100%; background: var(--sun); color: var(--ink); font: 800 20px/1 inherit; font-family: inherit; padding: 19px; border: 0; border-radius: 10px; cursor: pointer; }
+.fine { font-size: 14px; color: var(--ink-2); margin: 12px 0 0; }
+.doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 0 40px 64px; }
+.doors a { display: block; background: #fff; border-radius: 16px; padding: 22px 24px; text-decoration: none; }
+.doors b { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; text-decoration: underline; }
+.doors span { display: block; margin-top: 6px; font-size: 16px; }
+@media (max-width: 860px) {
+  .head { padding: 10px 16px; gap: 12px; }
+  .head nav { display: none; }
+  .brand span { display: none; }
+  .brand img { width: 52px; height: 52px; }
+  .help { margin-left: auto; font-size: 15px; }
+  .hero { grid-template-columns: 1fr; gap: 16px; padding: 4px 16px 24px; }
+  .hero figure img { height: 250px; }
+  h1 { font-size: 34px; margin-top: 4px; }
+  .sub { font-size: 17px; margin-bottom: 14px; }
+  .card { padding: 16px; }
+  .doors { grid-template-columns: 1fr; padding: 0 16px 40px; gap: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="head">
+  <a class="brand" href="#"><img src="img/efaa-roundel.png" alt="EFAA" width="64" height="64"><span>Emergency Family<br>Assistance Association</span></a>
+  <nav aria-label="Main"><a href="#">Food bank</a><a href="#">Volunteer</a><a href="#">About</a><a href="#">Blog</a><a href="#" lang="es">Español</a></nav>
+  <a class="help" href="tel:+13034423042">Get help 303-442-3042</a>
+</header>
+<main>
+  <section class="hero">
+    <figure>
+      <img src="img/food-bank.jpg" alt="A mother and her son choose canned food from the shelves of EFAA’s food bank." width="1600" height="1067">
+      <figcaption>Shopping at EFAA’s food bank, 1575 Yarmouth Ave. Photo: EFAA.</figcaption>
+    </figure>
+    <div>
+      <h1>When life happens, EFAA is there.</h1>
+      <p class="sub">Food, housing and other resources for Boulder families. Because when families thrive, our community is stronger.</p>
+      <form class="card" action="#">
+        <p class="match">Your gift doubled through December 31st.</p>
+        <div class="freq"><label><input class="sr" type="radio" name="f" checked>Monthly</label><label><input class="sr" type="radio" name="f">One time</label></div>
+        <div class="amts">
+          <label><input class="sr" type="radio" name="a">$25</label>
+          <label><input class="sr" type="radio" name="a" checked>$50</label>
+          <label><input class="sr" type="radio" name="a">$100</label>
+          <label><input class="sr" type="radio" name="a">Other</label>
+        </div>
+        <p class="does">$600 a year for food, housing and financial assistance. Your 25% Colorado tax credit: $150.</p>
+        <button class="btn" type="submit">Give $50 monthly</button>
+        <p class="fine">Renews each month until you cancel. Questions: donations@efaa.org.</p>
+      </form>
+    </div>
+  </section>
+  <nav class="doors" aria-label="Start here">
+    <a href="#"><b>I need help</b><span>Food, help with rent and bills, and family housing.</span></a>
+    <a href="#"><b>I want to give food</b><span>Support our food bank with food and goods.</span></a>
+    <a href="#"><b>I want to volunteer</b><span>See the opportunities and how to apply.</span></a>
+  </nav>
+</main>
+</body>
+</html>

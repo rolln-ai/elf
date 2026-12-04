@@ -1,0 +1,106 @@
+---
+// /es/: EFAA's own Spanish home page (/inicio/ on www.efaa.org), in the v2
+// layout. Telma's quote has no published Spanish version, so her photo leads
+// with EFAA's own Spanish line. The card on the band's edge is help first:
+// the front desk phone and "Recibir Ayuda". The header's Donar stays filled,
+// as on every page. The 2025 figures have no Spanish version
+// from EFAA, so the proof band is left out (HANDOFF.md).
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import FoodBankHours from '../../components/FoodBankHours.astro';
+import HoursTable from '../../components/HoursTable.astro';
+import Video from '../../components/Video.astro';
+import Doors from '../../components/Doors.astro';
+import { photo } from '../../lib/photos';
+import { home, site, tel } from '../../lib/site';
+import poster from '../../assets/video/pe6B9sFN0kk.jpg';
+
+const telma = (await getEntry('stories', 'telma'))!.data;
+const doors = [
+  { label: 'Recibir Ayuda', text: 'Fijar una cita. Banco de comida, asistencia financiera y vivienda para familias.', url: '/es/recibir-ayuda/', cta: 'Pedir ayuda' },
+  { label: 'Donar', text: 'Donar comida, apoyar a nuestro banco de comida.', url: '/es/donar/', cta: 'Donar ahora' },
+  { label: 'Ser Voluntario', text: 'Únase a nuestro equipo de 500 voluntarios compasivos y dedicados.', url: '/es/ser-voluntario/', cta: 'Ver oportunidades' },
+];
+// EFAA's own Spanish page titles; photographs are EFAA's.
+const programs = [
+  { title: 'Banco de Comida', url: '/es/recibir-ayuda/banco-de-comida/', photo: 'food-bank-shopping', alt: 'Una madre y su hijo eligen comida en los estantes del banco de comida de EFAA.' },
+  { title: 'Asistencia Financiera', url: '/es/recibir-ayuda/asistencia-financiera/', photo: 'financial-assistance-desk', alt: '' },
+  { title: 'Vivienda para Familias', url: '/es/recibir-ayuda/vivienda-para-familias/', photo: 'swing', alt: '' },
+  { title: 'Citas & Horario de Atención', url: '/es/recibir-ayuda/citas-horario-de-atencion/', photo: 'resource-navigator', alt: '' },
+];
+---
+
+<Base title="Emergency Family Assistance Association (EFAA) | Boulder, Colorado" description="Cambiando vidas una familia a la vez. Más de 7,000 niños viven en la pobreza en el Condado de Boulder. Juntos, podemos lograr que nuestra comunidad sea un lugar donde todos puedan prosperar." >
+  <section class="hero" aria-labelledby="es-title">
+    <div class="wrap hero__in">
+      <div class="hero__words">
+        <h1 id="es-title" class="hero__title">Cambiando vidas una familia a la vez</h1>
+        <p class="hero__deck">Más de 7,000 niños viven en la pobreza en el Condado de Boulder. Juntos, podemos lograr que nuestra comunidad sea un lugar donde todos puedan prosperar.</p>
+      </div>
+      <figure class="hero__photo">
+        <Image src={photo(telma.photo)} alt="Telma abraza a su hija y a su hijo en una acera soleada de Boulder. Los tres sonríen." format="avif" widths={[420, 600, 760, 1088]} sizes="(min-width: 1101px) 544px, (min-width: 861px) 384px, 100vw" loading="eager" fetchpriority="high" style={`object-position:${telma.photoPosition}`} />
+        <figcaption class="caption">{telma.captionEs}</figcaption>
+      </figure>
+      <div class="hero-card hero-card--help">
+        <div class="hero-card__grid">
+          <div>
+            <p class="hero-card__label">{site.serviceAreaEs}</p>
+            <p class="hero-card__phone"><a href={tel(site.phone)}>{site.phone}</a></p>
+          </div>
+          <p><a class="btn btn--fill" href="/es/recibir-ayuda/">Recibir Ayuda</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Doors doors={doors} label="Qué lo trae a EFAA" />
+
+  <section class="section band" aria-labelledby="es-programs">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="es-programs" class="section__title">Recibir Ayuda</h2>
+      </div>
+      <ul class="cards">
+        {programs.map((p, i) => (
+          <li data-reveal style={`--i:${i}`}>
+            <article class="card">
+              <div class="card__photo"><Image format="avif" src={photo(p.photo)} alt={p.alt} widths={[360, 640]} sizes="(min-width: 1101px) 22vw, (min-width: 601px) 46vw, 100vw" loading="lazy" /></div>
+              <div class="card__body">
+                <h3 class="card__title"><a href={p.url}>{p.title}</a></h3>
+                <p class="card__cta" aria-hidden="true">Más información<span class="arrow"></span></p>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="es-watch">
+    <div class="wrap feature">
+      <div class="feature__head">
+        <h2 id="es-watch" class="section__title">{home.videoEs.title}</h2>
+        <div>
+          <p><a class="link-strong" href="/blog/curso-de-bienestar-financiero/">Curso de Bienestar Financiero</a></p>
+          <p class="figures-video"><a href="https://www.youtube.com/watch?v=QfYiINdlBvc">Vea el video de EFAA en YouTube</a></p>
+        </div>
+      </div>
+      <div data-reveal><Video id={home.videoEs.id} title={home.videoEs.title} poster={poster} lang="es" /></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <FoodBankHours lang="es" button={false} />
+    <section class="hours-block" aria-labelledby="es-office">
+      <div>
+        <h2 id="es-office">Citas &amp; Horario de Atención</h2>
+        <HoursTable which="office" lang="es" />
+      </div>
+      <div>
+        <p>{site.serviceAreaEs}</p>
+        <p><a class="link-strong" href="/es/recibir-ayuda/citas-horario-de-atencion/">Citas &amp; Horario de Atención</a></p>
+      </div>
+    </section>
+  </div>
+</Base>

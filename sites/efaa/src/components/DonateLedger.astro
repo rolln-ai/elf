@@ -1,0 +1,117 @@
+---
+// The donate block (home page and /donate/). Left: EFAA's monthly ask, the
+// facts (a live match only if verified, the Colorado tax credit) and a named
+// family. Right: the ledger. Monthly is pre-selected; One time is one tap
+// away. Each row shows EFAA's own impact line where EFAA published one, the
+// yearly total and the exact Colorado credit. The filled button states the
+// gift and opens EFAA's real Blackbaud form with that amount filled in
+// (public/js/blackbaud.js). Without JavaScript the button is a link to the
+// same Blackbaud form on Blackbaud's own host.
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import BlackbaudForm from './BlackbaudForm.astro';
+import { mdInline } from '../lib/md';
+import { donate, isCurrent, site } from '../lib/site';
+import { photo } from '../lib/photos';
+
+interface Props {
+  headingLevel?: 1 | 2;
+  /** 'form': this page loads the Blackbaud form (/donate/ only). 'handoff': the button goes to /donate/ with the choice. */
+  mode?: 'form' | 'handoff';
+}
+const { headingLevel = 2, mode = 'handoff' } = Astro.props;
+const H = `h${headingLevel}` as 'h1' | 'h2';
+const match = donate.match.enabled && isCurrent(donate.match.until) ? donate.match : null;
+const story = (await getEntry('stories', donate.monthly.story))!.data;
+const rate = donate.hctc.rate / 100;
+const money = (n: number) => '$' + (Number.isInteger(n) ? n.toLocaleString('en-US') : n.toFixed(2));
+// Monthly rows show the yearly total only: the credit depends on what a donor
+// gives inside one tax year, so a per-row credit would be wrong for a gift
+// started in December (design review 4). One-time rows show the credit for a
+// gift made in 2026, when the minimum is $100.
+const row = (amount: number, freq: 'monthly' | 'once') => {
+  const yearly = freq === 'monthly' ? amount * 12 : amount;
+  const credit = freq === 'once' && yearly >= donate.hctc.minimum ? money(yearly * rate) : null;
+  return { yearly: money(yearly), credit };
+};
+const rec = { monthly: donate.ladder.monthly.find((l) => l.recommended)!.amount, once: donate.ladder.once.find((l) => l.recommended)!.amount };
+const forms = { monthly: { id: donate.monthly.form.id, svc: donate.monthly.form.svc }, once: { id: donate.once.form.id, svc: donate.once.form.svc } };
+
+---
+
+<section class="give" id="give" aria-labelledby="give-title">
+ <div class="wrap give__in">
+  <div class="give__words">
+    {headingLevel === 1 && <div class="mark" aria-hidden="true"></div>}
+    <H id="give-title" class="give__title">{donate.headline}</H>
+    <p>{donate.intro}</p>
+    <figure class="give__photo give__aside">
+      <Image format="avif" src={photo(story.photo)} alt={story.photoAlt} widths={[420, 640, 900, 1200]} sizes="(min-width: 1441px) 580px, (min-width: 861px) 40vw, 100vw" loading="lazy" />
+      <figcaption class="caption">{story.caption} “{story.quote.replace(/[.!]$/, ",")}” said {story.quoteBy}.</figcaption>
+    </figure>
+  </div>
+
+  <form class="ledger" data-forms={JSON.stringify(forms)} action={mode === 'form' ? 'https://host.nxt.blackbaud.com/donor-form' : '/donate/'} method="get" data-ledger={mode}>
+    {mode === 'form' && (
+      <>
+        <input type="hidden" name="svcid" value={forms.monthly.svc} />
+        <input type="hidden" name="formId" value={forms.monthly.id} />
+        <input type="hidden" name="envid" value={donate.monthly.form.env} />
+        <input type="hidden" name="zone" value="usa" />
+      </>
+    )}
+    <fieldset>
+      <legend>How often</legend>
+      <div class="freq">
+        <label><input class="sr" type="radio" name="frequency" value="monthly" checked /> {donate.monthly.label}</label>
+        <label><input class="sr" type="radio" name="frequency" value="once" /> {donate.once.label}</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Your gift</legend>
+      <ul class="ladder">
+        {(['monthly', 'once'] as const).map((freq) =>
+          donate.ladder[freq].map((l) => {
+            const r = row(l.amount, freq);
+            return (
+              <li data-for={freq} hidden={freq !== 'monthly' || undefined}>
+                <label>
+                  <input class="sr" type="radio" name={freq === 'monthly' ? 'rgamt' : 'onetimeamt'} value={l.amount} checked={(freq === 'monthly' && l.recommended) || undefined} data-amount={l.amount} />
+                  <span class="amt">${l.amount}{freq === 'monthly' && <small> /mo</small>}</span>
+                  <span class="does">
+                    {l.recommended && <span class="rec">Recommended</span>}
+                    {'impact' in l && l.impact && <><b>{l.impact}.</b> </>}
+                    {freq === 'monthly' ? <><b>{r.yearly} a year.</b> </> : null}
+                    {freq === 'once' && (r.credit ? <>Colorado tax credit for a 2026 gift: {r.credit}.</> : <>Under the ${donate.hctc.minimum} tax credit minimum.</>)}
+                  </span>
+                </label>
+              </li>
+            );
+          })
+        )}
+      </ul>
+    </fieldset>
+    <p class="other">
+      <label for="other-amount">Other amount</label>
+      <input id="other-amount" name="other" data-other type="number" inputmode="numeric" min="1" step="1" placeholder="$" />
+    </p>
+    <button class="btn btn--fill btn--wide" type="submit" data-give>Give ${rec.monthly} monthly</button>
+    <p class="fine" data-freq-text="monthly">{donate.fine}</p>
+    <p class="fine" data-freq-text="once" hidden>Questions: {site.donationsEmail} or {site.donationsPhone}. EFAA is a 501(c)3, Tax ID {site.ein}.</p>
+    <p class="fine">{donate.ladderNote} {donate.hctcHow}</p>
+    {mode === 'form' && (
+      <div data-bb-slot hidden>
+        <BlackbaudForm kind="donor" env={donate.monthly.form.env} id={donate.monthly.form.id} svc={donate.monthly.form.svc} amount={rec.monthly} frequency="monthly" />
+        <p class="fine">{donate.feeNote}</p>
+      </div>
+    )}
+    <p class="fine source" set:html={mdInline(donate.ladderSource)} />
+    <span class="sr" aria-live="polite" data-give-live></span>
+  </form>
+
+  <div class="facts">
+    {match && <p data-until={match.until}><strong>{match.title}</strong> {match.text} <a href={match.url}>{match.linkLabel}</a>. {match.note}</p>}
+    <p><strong>{donate.hctc.title}.</strong> {donate.hctcLine} <a href={donate.hctc.page}>How the credit works</a>.</p>
+  </div>
+ </div>
+</section>

@@ -1,0 +1,11 @@
+---
+import BlogList from '../../../components/BlogList.astro';
+import { getCollection } from 'astro:content';
+import { allPosts } from '../../../lib/blog';
+export async function getStaticPaths() {
+  const [tags, posts] = await Promise.all([getCollection('tags'), allPosts()]);
+  return tags.map((t) => ({ params: { slug: t.id }, props: { name: t.data.name, posts: posts.filter((p) => p.data.tags.includes(t.id)) } }));
+}
+const { name, posts } = Astro.props;
+---
+<BlogList title={`Tag: ${name}`} description={`Blog posts tagged ${name}.`} posts={posts} />

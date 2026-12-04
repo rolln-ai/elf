@@ -1,0 +1,45 @@
+---
+// The one-page donate flow: EFAA's monthly ask with monthly pre-selected,
+// the ledger, and EFAA's real Blackbaud form opened under the button with the
+// chosen amount. No steps, no account. Then the other ways EFAA lists and
+// its donation F.A.Q. Header Donate is hidden on this page.
+import Base from '../../layouts/Base.astro';
+import DonateLedger from '../../components/DonateLedger.astro';
+import { donate, site } from '../../lib/site';
+import { md, mdInline } from '../../lib/md';
+import { getEntry } from 'astro:content';
+
+const funds = await getEntry('pages', 'donate/funds');
+// EFAA's donation F.A.Q., from /donate/funds/ as published.
+const faqAt = funds?.body?.indexOf('Donation F.A.Q.') ?? -1;
+const faq = funds?.body && faqAt >= 0 ? funds.body.slice(funds.body.indexOf('Donation F.A.Q.')).replace(/^.*Donation F\.A\.Q\.\s*/, '') : '';
+---
+
+<Base title="Donate to EFAA" description={donate.intro} scripts={['/js/blackbaud.js', '/js/ledger.js']} donate="none" crumbs={[['Donate', '/donate/']]}>
+  <DonateLedger mode="form" headingLevel={1} />
+
+  <div class="wrap">
+    <section class="section rule-top" aria-labelledby="ways-title">
+      <h2 id="ways-title" class="section__title">Other ways to give</h2>
+      <ul class="rows">
+        {donate.otherWays.map((w) => (
+          <li><h3>{w.url ? <a href={w.url}>{w.label}</a> : w.label}</h3><p>{w.text}</p></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="proof-title">
+      <h2 id="proof-title" class="section__title">Where your gift goes</h2>
+      <p class="deck">{donate.spending.text} <span class="source">Source: <a href={site.links.annualReport}>{donate.spending.source}</a> (PDF).</span></p>
+      <p>{donate.proof.by} rates EFAA a <a href={donate.proof.url}>{donate.proof.rating}, {donate.proof.score}</a>, based on its {donate.proof.basis}.</p>
+    </section>
+
+    {faq && (
+      <section class="section prose" aria-labelledby="faq-title">
+        <h2 id="faq-title" class="section__title">Donation F.A.Q.</h2>
+        <Fragment set:html={md(faq)} />
+      </section>
+    )}
+    <p set:html={mdInline(donate.questions.replace(site.donationsEmail, `[${site.donationsEmail}](mailto:${site.donationsEmail})`))} />
+  </div>
+</Base>

@@ -1,0 +1,4594 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^.+\\.vercel\\.app$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^efaa\\.elf\\.rolln\\.ai$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), usb=(), interest-cohort=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        }
+      ]
+    },
+    {
+      "source": "/((?!admin(?:/|$)|api/|$|es/$|donate/(?:$|give-now/|give-monthly/|give-now-paypal/|give-now-event/|give-now-giving-tree/|give-now-urgent-appeal/|healthy-food/|qr/|summer-match/|double-your-impact/|farm-to-table-tickets/|farm-to-table-tickets-2026/|friendfest-tickets/|employer-matching/|funds/)).*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://efaa.us6.list-manage.com; frame-ancestors 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+        }
+      ]
+    },
+    {
+      "source": "/(|es/)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self' https://efaa.us6.list-manage.com; frame-ancestors 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+        }
+      ]
+    },
+    {
+      "source": "/donate/(|give-now/|give-monthly/|give-now-paypal/|give-now-event/|give-now-giving-tree/|give-now-urgent-appeal/|healthy-food/|qr/|summer-match/|double-your-impact/|farm-to-table-tickets/|farm-to-table-tickets-2026/|friendfest-tickets/)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' https://sky.blackbaudcdn.net https://payments.blackbaud.com; style-src 'self' 'unsafe-inline' https://payments.blackbaud.com; img-src 'self' data: https://payments.blackbaud.com; font-src 'self'; connect-src 'self' https://payments.blackbaud.com; frame-src https://host.nxt.blackbaud.com https://payments.blackbaud.com; object-src 'none'; base-uri 'self'; form-action 'self' https://efaa.us6.list-manage.com https://host.nxt.blackbaud.com; frame-ancestors 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), usb=(), interest-cohort=(), payment=(self \"https://host.nxt.blackbaud.com\" \"https://payments.blackbaud.com\")"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/donate/(employer-matching/|funds/)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' https://doublethedonation.com; style-src 'self' 'unsafe-inline' https://doublethedonation.com https://maxcdn.bootstrapcdn.com https://cdn.jsdelivr.net; img-src 'self' data: https://doublethedonation.com; font-src 'self' https://doublethedonation.com https://maxcdn.bootstrapcdn.com https://cdn.jsdelivr.net; connect-src 'self' https://doublethedonation.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://efaa.us6.list-manage.com; frame-ancestors 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+        }
+      ]
+    },
+    {
+      "source": "/admin/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com https://*.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://api.github.com https://github.com; frame-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^elf-efaa\\.vercel\\.app$"
+        }
+      ],
+      "destination": "https://efaa.elf.rolln.ai/$1",
+      "statusCode": 301
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^elf-efaa-rolln\\.vercel\\.app$"
+        }
+      ],
+      "destination": "https://efaa.elf.rolln.ai/$1",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^10828$"
+        }
+      ],
+      "destination": "/blog/vote-yes-for-brighter-start-boulder-county-to-help-combat-the-childcare-crisis/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2943$"
+        }
+      ],
+      "destination": "/blog/collaboration-turns-revenue-sugary-drink-tax-healthy-food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2965$"
+        }
+      ],
+      "destination": "/announcement/focus-increased-housing-families-otherwise-homeless/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2977$"
+        }
+      ],
+      "destination": "/announcement/local-mining-boom/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2984$"
+        }
+      ],
+      "destination": "/announcement/1920-1930shelping-families-recover-depression/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2985$"
+        }
+      ],
+      "destination": "/announcement/1918local-mining-bust-comes-end-wwii/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2986$"
+        }
+      ],
+      "destination": "/announcement/1960swhole-family-approach-community-collaboration-meet-need/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^2991$"
+        }
+      ],
+      "destination": "/announcement/1940local-mining-bust-comes-end-wwii/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^3000$"
+        }
+      ],
+      "destination": "/announcement/1970sdramatic-increase-need-collaboration-provide-housing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^3002$"
+        }
+      ],
+      "destination": "/announcement/1990s-housing-families-wellbeing-children-continues-priority/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^3003$"
+        }
+      ],
+      "destination": "/announcement/2000sturbulent-economic-times-yet-still-new-facility-efaa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^3004$"
+        }
+      ],
+      "destination": "/announcement/2010sexpanding-services-extraordinary-time-focus-long-term-family-well/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^3005$"
+        }
+      ],
+      "destination": "/announcement/2018efaa-celebrates-100-year-anniversary/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^3148$"
+        }
+      ],
+      "destination": "/blog/neighbors-helping-neighbors-100-years/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^3250$"
+        }
+      ],
+      "destination": "/blog/empowering-families-thrive-improving-lifelong-income-potential/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^3516$"
+        }
+      ],
+      "destination": "/blog/public-charge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^3558$"
+        }
+      ],
+      "destination": "/blog/micron-technology-gives-back/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^3711$"
+        }
+      ],
+      "destination": "/blog/finding-your-own-path-out-of-poverty/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^3713$"
+        }
+      ],
+      "destination": "/blog/volunteer-spotlight-jake/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^3715$"
+        }
+      ],
+      "destination": "/blog/1-million-to-strengthen-families/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^3717$"
+        }
+      ],
+      "destination": "/blog/getting-ahead/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^3724$"
+        }
+      ],
+      "destination": "/blog/make-your-voice-heard-on-snap/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^3739$"
+        }
+      ],
+      "destination": "/blog/its-time-to-vote/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^3819$"
+        }
+      ],
+      "destination": "/blog/almasstory/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^3980$"
+        }
+      ],
+      "destination": "/blog/qa-with-efaas-nutritionist-satya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5323$"
+        }
+      ],
+      "destination": "/blog/efaa-food-pantry-gets-a-makeover-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5324$"
+        }
+      ],
+      "destination": "/blog/efaas-food-pantry-is-back/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5325$"
+        }
+      ],
+      "destination": "/blog/how-to-make-budget-friendly-soups/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5326$"
+        }
+      ],
+      "destination": "/blog/damage-cant-dampen-resolve-for-a-better-life/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5328$"
+        }
+      ],
+      "destination": "/blog/volunteer-spotlight-beth/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5330$"
+        }
+      ],
+      "destination": "/blog/efaas-participant-advisory-council-is-just-getting-started/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5331$"
+        }
+      ],
+      "destination": "/blog/three-years-later/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5332$"
+        }
+      ],
+      "destination": "/blog/public-charge-local-families/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5333$"
+        }
+      ],
+      "destination": "/blog/mountain-communities/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5334$"
+        }
+      ],
+      "destination": "/blog/coronavirus-response/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5335$"
+        }
+      ],
+      "destination": "/blog/carrying-on-a-legacy-of-kindness/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5336$"
+        }
+      ],
+      "destination": "/blog/meet-deb-the-volunteer-preventing-mobile-home-owners-from-being-forced-out-of-their-homes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5337$"
+        }
+      ],
+      "destination": "/blog/making-our-community-healthier/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5427$"
+        }
+      ],
+      "destination": "/blog/noni-and-patsy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5432$"
+        }
+      ],
+      "destination": "/blog/grantandmaxx/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5435$"
+        }
+      ],
+      "destination": "/blog/greta/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5440$"
+        }
+      ],
+      "destination": "/blog/jennifer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5469$"
+        }
+      ],
+      "destination": "/blog/manuela/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5471$"
+        }
+      ],
+      "destination": "/blog/meet-our-hunger-heroes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5533$"
+        }
+      ],
+      "destination": "/blog/one-moms-story/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5538$"
+        }
+      ],
+      "destination": "/blog/the-giving-spirit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5539$"
+        }
+      ],
+      "destination": "/blog/an-early-warning-system/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5540$"
+        }
+      ],
+      "destination": "/blog/expanding-food-access/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5619$"
+        }
+      ],
+      "destination": "/blog/honoring-the-life-of-terry-benjamin/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5623$"
+        }
+      ],
+      "destination": "/blog/trents-story/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5638$"
+        }
+      ],
+      "destination": "/blog/fires/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5642$"
+        }
+      ],
+      "destination": "/blog/meet-walter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5689$"
+        }
+      ],
+      "destination": "/blog/bedrooms-are-for-people/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5691$"
+        }
+      ],
+      "destination": "/blog/dei/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5693$"
+        }
+      ],
+      "destination": "/blog/literacy-enhancement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5697$"
+        }
+      ],
+      "destination": "/blog/ambrosia-ctc/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5767$"
+        }
+      ],
+      "destination": "/blog/johanna-and-ricardo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5773$"
+        }
+      ],
+      "destination": "/blog/meet-ana/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5777$"
+        }
+      ],
+      "destination": "/blog/ryan-volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5781$"
+        }
+      ],
+      "destination": "/blog/yes-on-119/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5795$"
+        }
+      ],
+      "destination": "/blog/gtc/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5850$"
+        }
+      ],
+      "destination": "/blog/policy-wish-list-2022/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5878$"
+        }
+      ],
+      "destination": "/blog/financial-health-course/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5884$"
+        }
+      ],
+      "destination": "/blog/tax-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5895$"
+        }
+      ],
+      "destination": "/blog/ayuda-impuestos/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5903$"
+        }
+      ],
+      "destination": "/blog/colorado-recovery-food-drive/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5906$"
+        }
+      ],
+      "destination": "/blog/matt-and-rory/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5909$"
+        }
+      ],
+      "destination": "/blog/meet-patty/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5912$"
+        }
+      ],
+      "destination": "/blog/roberts-story/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5927$"
+        }
+      ],
+      "destination": "/blog/legislative-priorities-2022/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5990$"
+        }
+      ],
+      "destination": "/blog/curso-de-bienestar-financiero/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^5997$"
+        }
+      ],
+      "destination": "/blog/voter-registration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6000$"
+        }
+      ],
+      "destination": "/blog/van-thuyne-farms/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6003$"
+        }
+      ],
+      "destination": "/blog/meet-kammi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6006$"
+        }
+      ],
+      "destination": "/blog/ryder-food-drive/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6009$"
+        }
+      ],
+      "destination": "/blog/lizzies-story/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6080$"
+        }
+      ],
+      "destination": "/blog/2022-election/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6095$"
+        }
+      ],
+      "destination": "/blog/nederland-housing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6097$"
+        }
+      ],
+      "destination": "/blog/financial-health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6098$"
+        }
+      ],
+      "destination": "/blog/cheryls-story/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6151$"
+        }
+      ],
+      "destination": "/blog/free-tax-preparation-with-efaa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6166$"
+        }
+      ],
+      "destination": "/blog/what_efaa_is_seeing_and_doing_about_food_insecurity/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6169$"
+        }
+      ],
+      "destination": "/blog/new-computer-class-at-efaa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6193$"
+        }
+      ],
+      "destination": "/blog/efaas-legislative-priorities-for-the-2023-colorado-legislative-session/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6198$"
+        }
+      ],
+      "destination": "/blog/efaas-participant-advisory-committee-pac-is-recruiting-new-members/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6228$"
+        }
+      ],
+      "destination": "/blog/join-efaa-for-the-nalc-stamp-out-hunger-food-drive/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6236$"
+        }
+      ],
+      "destination": "/blog/free-training-how-to-save-a-life-with-naxolone-narcan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6268$"
+        }
+      ],
+      "destination": "/blog/help-signing-up-for-universal-preschool/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6273$"
+        }
+      ],
+      "destination": "/blog/circle-of-parents-group-starting-soon/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6294$"
+        }
+      ],
+      "destination": "/blog/the-colorado-mortgage-assistance-program/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6306$"
+        }
+      ],
+      "destination": "/blog/new-class-sessions-starting-in-august-nuevas-clases-a-partir-de-agosto/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6323$"
+        }
+      ],
+      "destination": "/blog/circle-of-parents-group-starts-in-august-circulo-de-padres-empieza-en-agosto/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6363$"
+        }
+      ],
+      "destination": "/blog/efaa-farm-to-table-live-auction/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6402$"
+        }
+      ],
+      "destination": "/blog/boulder-county-minimum-wage-share-your-voice/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6411$"
+        }
+      ],
+      "destination": "/blog/2023-election-efaas-ballot-measure-endorsements-and-voter-registration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6494$"
+        }
+      ],
+      "destination": "/blog/its-tax-season-free-tax-preparation-helpful-tips/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6511$"
+        }
+      ],
+      "destination": "/blog/two-new-classes-starting-in-march-dos-nuevas-clases-a-partir-de-marzo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6575$"
+        }
+      ],
+      "destination": "/blog/join-efaa-for-the-nalc-stamp-out-hunger-food-drive-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6587$"
+        }
+      ],
+      "destination": "/blog/june-primaries-what-you-need-to-know-to-get-out-and-vote/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6826$"
+        }
+      ],
+      "destination": "/blog/the-2024-general-election-is-november-5-heres-what-you-need-to-know/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^6834$"
+        }
+      ],
+      "destination": "/blog/advocate-for-a-local-minimum-wage-increase/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^7377$"
+        }
+      ],
+      "destination": "/blog/its-tax-season-free-tax-preparation-helpful-tips-2024/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^7829$"
+        }
+      ],
+      "destination": "/blog/2025-stamp-out-hunger-food-drive/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "^9291$"
+        }
+      ],
+      "destination": "/blog/support-propositions-mm-ll/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^10$"
+        }
+      ],
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^10444$"
+        }
+      ],
+      "destination": "/farm-to-table-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^10447$"
+        }
+      ],
+      "destination": "/donate/farm-to-table-tickets-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^10781$"
+        }
+      ],
+      "destination": "/efaa-2026-farm-to-table-know-before-you-go/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^10788$"
+        }
+      ],
+      "destination": "/farm-to-table-2026-silent-auction-items/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^11025$"
+        }
+      ],
+      "destination": "/donate/food-goods/holiday-giving-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^3725$"
+        }
+      ],
+      "destination": "/get-help/appointments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^3731$"
+        }
+      ],
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^3806$"
+        }
+      ],
+      "destination": "/get-help/food-bank/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^3855$"
+        }
+      ],
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^3867$"
+        }
+      ],
+      "destination": "/get-help/financial-assistance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^3984$"
+        }
+      ],
+      "destination": "/get-help/resources/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^3987$"
+        }
+      ],
+      "destination": "/hours-location/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^3993$"
+        }
+      ],
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^3995$"
+        }
+      ],
+      "destination": "/donate/funds/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^3997$"
+        }
+      ],
+      "destination": "/donate/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^3999$"
+        }
+      ],
+      "destination": "/donate/give-now/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^4001$"
+        }
+      ],
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^4003$"
+        }
+      ],
+      "destination": "/volunteer/opportunities/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^4005$"
+        }
+      ],
+      "destination": "/volunteer-application/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^4007$"
+        }
+      ],
+      "destination": "/volunteer/current-volunteers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^4009$"
+        }
+      ],
+      "destination": "/about/what-we-do/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^4011$"
+        }
+      ],
+      "destination": "/about/why-it-matters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^4013$"
+        }
+      ],
+      "destination": "/get-help/family-housing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^4021$"
+        }
+      ],
+      "destination": "/employment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^4023$"
+        }
+      ],
+      "destination": "/disclosures-privacy-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^4081$"
+        }
+      ],
+      "destination": "/donate/funds/legacy-giving/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^4189$"
+        }
+      ],
+      "destination": "/about/who-we-are/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^4275$"
+        }
+      ],
+      "destination": "/es/recibir-ayuda/recursos/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^4278$"
+        }
+      ],
+      "destination": "/es/recibir-ayuda/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^4286$"
+        }
+      ],
+      "destination": "/es/recibir-ayuda/citas-horario-de-atencion/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^4290$"
+        }
+      ],
+      "destination": "/es/recibir-ayuda/banco-de-comida/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^4294$"
+        }
+      ],
+      "destination": "/es/recibir-ayuda/asistencia-financiera/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^4298$"
+        }
+      ],
+      "destination": "/es/recibir-ayuda/vivienda-para-familias/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^4304$"
+        }
+      ],
+      "destination": "/es/recibir-ayuda/programa-de-ninos/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^4366$"
+        }
+      ],
+      "destination": "/es/donar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^4368$"
+        }
+      ],
+      "destination": "/es/ser-voluntario/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^4370$"
+        }
+      ],
+      "destination": "/es/acerca-de-efaa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^4376$"
+        }
+      ],
+      "destination": "/es/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^5033$"
+        }
+      ],
+      "destination": "/efaa-whistleblower-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^5038$"
+        }
+      ],
+      "destination": "/es/declaraciones-politicas-de-privacidad/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^5045$"
+        }
+      ],
+      "destination": "/news-reports/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^5087$"
+        }
+      ],
+      "destination": "/donate/food-goods/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^5171$"
+        }
+      ],
+      "destination": "/press/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^5234$"
+        }
+      ],
+      "destination": "/es/horario-y-ubicacion/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^5374$"
+        }
+      ],
+      "destination": "/volunteer-application/thanks-for-your-interest-in-volunteering/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^5572$"
+        }
+      ],
+      "destination": "/es/recibir-ayuda/regalos-y-comida/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^5589$"
+        }
+      ],
+      "destination": "/volunteer/opportunities/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^5733$"
+        }
+      ],
+      "destination": "/get-help/family-housing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^5741$"
+        }
+      ],
+      "destination": "/donate/funds/hctc/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^5758$"
+        }
+      ],
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^5801$"
+        }
+      ],
+      "destination": "https://www.amazon.com/hz/wishlist/ls/3KFTLE1LP8I41/ref=hz_ls_biz_ex",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^5802$"
+        }
+      ],
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^5830$"
+        }
+      ],
+      "destination": "/donate/double-your-impact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^5957$"
+        }
+      ],
+      "destination": "/donate/summer-match/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^5976$"
+        }
+      ],
+      "destination": "/donate/employer-matching/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^6037$"
+        }
+      ],
+      "destination": "/efaa-in-the-news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^6068$"
+        }
+      ],
+      "destination": "/farm-to-table-silent-auction-items/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^6130$"
+        }
+      ],
+      "destination": "/donate/food-goods/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^6216$"
+        }
+      ],
+      "destination": "/volunteer/volunteer-opportunities-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^6560$"
+        }
+      ],
+      "destination": "/get-help/economic-empowerment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^6608$"
+        }
+      ],
+      "destination": "/donate/give-now-paypal/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^6622$"
+        }
+      ],
+      "destination": "/donate/qr/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^6738$"
+        }
+      ],
+      "destination": "/donate/give-now-urgent-appeal/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^6814$"
+        }
+      ],
+      "destination": "/efaa-2025-farm-to-table-know-before-you-go/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^7064$"
+        }
+      ],
+      "destination": "/donate/give-monthly/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^7081$"
+        }
+      ],
+      "destination": "/donate/healthy-food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^7469$"
+        }
+      ],
+      "destination": "/donate/farm-to-table-tickets/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^7483$"
+        }
+      ],
+      "destination": "/friendfest/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^7684$"
+        }
+      ],
+      "destination": "/donate/give-now-event/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^7762$"
+        }
+      ],
+      "destination": "/donate/give-now-giving-tree/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^7892$"
+        }
+      ],
+      "destination": "/complianz-cookie-statement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^9588$"
+        }
+      ],
+      "destination": "/donate/friendfest-tickets/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "^9673$"
+        }
+      ],
+      "destination": "/friendfest-participant-paths/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/what-we-do",
+      "destination": "/about/what-we-do/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/who-we-are",
+      "destination": "/about/who-we-are/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/why-it-matters",
+      "destination": "/about/why-it-matters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/acerca-de-efaa{/}?",
+      "destination": "/es/acerca-de-efaa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/adopt-shelf-form{/}?",
+      "destination": "/donate/food-goods/",
+      "statusCode": 301
+    },
+    {
+      "source": "/announcement",
+      "destination": "/announcement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/announcement/1918local-mining-bust-comes-end-wwii",
+      "destination": "/announcement/1918local-mining-bust-comes-end-wwii/",
+      "statusCode": 301
+    },
+    {
+      "source": "/announcement/1920-1930shelping-families-recover-depression",
+      "destination": "/announcement/1920-1930shelping-families-recover-depression/",
+      "statusCode": 301
+    },
+    {
+      "source": "/announcement/1940local-mining-bust-comes-end-wwii",
+      "destination": "/announcement/1940local-mining-bust-comes-end-wwii/",
+      "statusCode": 301
+    },
+    {
+      "source": "/announcement/1960swhole-family-approach-community-collaboration-meet-need",
+      "destination": "/announcement/1960swhole-family-approach-community-collaboration-meet-need/",
+      "statusCode": 301
+    },
+    {
+      "source": "/announcement/1970sdramatic-increase-need-collaboration-provide-housing",
+      "destination": "/announcement/1970sdramatic-increase-need-collaboration-provide-housing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/announcement/1990s-housing-families-wellbeing-children-continues-priority",
+      "destination": "/announcement/1990s-housing-families-wellbeing-children-continues-priority/",
+      "statusCode": 301
+    },
+    {
+      "source": "/announcement/2000sturbulent-economic-times-yet-still-new-facility-efaa",
+      "destination": "/announcement/2000sturbulent-economic-times-yet-still-new-facility-efaa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/announcement/2010sexpanding-services-extraordinary-time-focus-long-term-family-well",
+      "destination": "/announcement/2010sexpanding-services-extraordinary-time-focus-long-term-family-well/",
+      "statusCode": 301
+    },
+    {
+      "source": "/announcement/2018efaa-celebrates-100-year-anniversary",
+      "destination": "/announcement/2018efaa-celebrates-100-year-anniversary/",
+      "statusCode": 301
+    },
+    {
+      "source": "/announcement/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/announcement/focus-increased-housing-families-otherwise-homeless",
+      "destination": "/announcement/focus-increased-housing-families-otherwise-homeless/",
+      "statusCode": 301
+    },
+    {
+      "source": "/announcement/local-mining-boom",
+      "destination": "/announcement/local-mining-boom/",
+      "statusCode": 301
+    },
+    {
+      "source": "/announcement/page/2{/}?",
+      "destination": "/announcement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/beth-test-funraise-plugin-page{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/1-million-to-strengthen-families",
+      "destination": "/blog/1-million-to-strengthen-families/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2022-election",
+      "destination": "/blog/2022-election/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2023-election-efaas-ballot-measure-endorsements-and-voter-registration",
+      "destination": "/blog/2023-election-efaas-ballot-measure-endorsements-and-voter-registration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2025-stamp-out-hunger-food-drive",
+      "destination": "/blog/2025-stamp-out-hunger-food-drive/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/advocate-for-a-local-minimum-wage-increase",
+      "destination": "/blog/advocate-for-a-local-minimum-wage-increase/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/almasstory",
+      "destination": "/blog/almasstory/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ambrosia-ctc",
+      "destination": "/blog/ambrosia-ctc/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/an-early-warning-system",
+      "destination": "/blog/an-early-warning-system/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ayuda-impuestos",
+      "destination": "/blog/ayuda-impuestos/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/bedrooms-are-for-people",
+      "destination": "/blog/bedrooms-are-for-people/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/boulder-county-minimum-wage-share-your-voice",
+      "destination": "/blog/boulder-county-minimum-wage-share-your-voice/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/carrying-on-a-legacy-of-kindness",
+      "destination": "/blog/carrying-on-a-legacy-of-kindness/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/100-year-anniversary",
+      "destination": "/blog/category/100-year-anniversary/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/100-year-anniversary/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/affordable-housing",
+      "destination": "/blog/category/affordable-housing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/affordable-housing/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/celebration-gala",
+      "destination": "/blog/category/celebration-gala/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/celebration-gala/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/community-enrichment",
+      "destination": "/blog/category/community-enrichment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/community-enrichment/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/community-partnerships",
+      "destination": "/blog/category/community-partnerships/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/community-partnerships/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/corporate-partnership",
+      "destination": "/blog/category/corporate-partnership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/corporate-partnership/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/corporate-social-responsibility",
+      "destination": "/blog/category/corporate-social-responsibility/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/corporate-social-responsibility/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/dei",
+      "destination": "/blog/category/dei/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/dei/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/donors",
+      "destination": "/blog/category/donors/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/donors/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/efaa-news",
+      "destination": "/blog/category/efaa-news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/efaa-news/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/empowering-families",
+      "destination": "/blog/category/empowering-families/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/empowering-families/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/events",
+      "destination": "/blog/category/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/events/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/family-resources",
+      "destination": "/blog/category/family-resources/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/family-resources/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/family-resources/page/2{/}?",
+      "destination": "/blog/category/family-resources/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/family-strengthening",
+      "destination": "/blog/category/family-strengthening/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/family-strengthening/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/food-bank",
+      "destination": "/blog/category/food-bank/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/food-bank/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/food-insecurity",
+      "destination": "/blog/category/food-insecurity/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/food-insecurity/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/in-memoriam",
+      "destination": "/blog/category/in-memoriam/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/in-memoriam/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/jump",
+      "destination": "/blog/category/jump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/jump/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/mental-health",
+      "destination": "/blog/category/mental-health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/mental-health/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/mountain-communities",
+      "destination": "/blog/category/mountain-communities/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/mountain-communities/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/nutrition",
+      "destination": "/blog/category/nutrition/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/nutrition/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/participants",
+      "destination": "/blog/category/participants/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/participants/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/participants/page/2{/}?",
+      "destination": "/blog/category/participants/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/participants/page/3{/}?",
+      "destination": "/blog/category/participants/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/participants/page/4{/}?",
+      "destination": "/blog/category/participants/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/poverty-reduction",
+      "destination": "/blog/category/poverty-reduction/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/poverty-reduction/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/public-health",
+      "destination": "/blog/category/public-health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/public-health/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/public-policy",
+      "destination": "/blog/category/public-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/public-policy/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/strategic-education",
+      "destination": "/blog/category/strategic-education/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/strategic-education/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/strategic-education/page/2{/}?",
+      "destination": "/blog/category/strategic-education/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/uncategorized",
+      "destination": "/blog/category/uncategorized/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/uncategorized/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/volunteer-spotlight",
+      "destination": "/blog/category/volunteer-spotlight/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/volunteer-spotlight/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/volunteerism",
+      "destination": "/blog/category/volunteerism/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/volunteerism/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/wages-income",
+      "destination": "/blog/category/wages-income/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/wages-income/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/cheryls-story",
+      "destination": "/blog/cheryls-story/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/circle-of-parents-group-starting-soon",
+      "destination": "/blog/circle-of-parents-group-starting-soon/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/circle-of-parents-group-starts-in-august-circulo-de-padres-empieza-en-agosto",
+      "destination": "/blog/circle-of-parents-group-starts-in-august-circulo-de-padres-empieza-en-agosto/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/collaboration-turns-revenue-sugary-drink-tax-healthy-food",
+      "destination": "/blog/collaboration-turns-revenue-sugary-drink-tax-healthy-food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/colorado-recovery-food-drive",
+      "destination": "/blog/colorado-recovery-food-drive/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/coronavirus-response",
+      "destination": "/blog/coronavirus-response/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/curso-de-bienestar-financiero",
+      "destination": "/blog/curso-de-bienestar-financiero/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/damage-cant-dampen-resolve-for-a-better-life",
+      "destination": "/blog/damage-cant-dampen-resolve-for-a-better-life/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/dei",
+      "destination": "/blog/dei/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/efaa-farm-to-table-live-auction",
+      "destination": "/blog/efaa-farm-to-table-live-auction/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/efaa-food-pantry-gets-a-makeover-2",
+      "destination": "/blog/efaa-food-pantry-gets-a-makeover-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/efaas-food-pantry-is-back",
+      "destination": "/blog/efaas-food-pantry-is-back/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/efaas-legislative-priorities-for-the-2023-colorado-legislative-session",
+      "destination": "/blog/efaas-legislative-priorities-for-the-2023-colorado-legislative-session/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/efaas-participant-advisory-committee-pac-is-recruiting-new-members",
+      "destination": "/blog/efaas-participant-advisory-committee-pac-is-recruiting-new-members/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/efaas-participant-advisory-council-is-just-getting-started",
+      "destination": "/blog/efaas-participant-advisory-council-is-just-getting-started/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/empowering-families-thrive-improving-lifelong-income-potential",
+      "destination": "/blog/empowering-families-thrive-improving-lifelong-income-potential/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/expanding-food-access",
+      "destination": "/blog/expanding-food-access/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/financial-health-course",
+      "destination": "/blog/financial-health-course/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/financial-health",
+      "destination": "/blog/financial-health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/finding-your-own-path-out-of-poverty",
+      "destination": "/blog/finding-your-own-path-out-of-poverty/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/fires",
+      "destination": "/blog/fires/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/free-tax-preparation-with-efaa",
+      "destination": "/blog/free-tax-preparation-with-efaa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/free-training-how-to-save-a-life-with-naxolone-narcan",
+      "destination": "/blog/free-training-how-to-save-a-life-with-naxolone-narcan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/getting-ahead",
+      "destination": "/blog/getting-ahead/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/grantandmaxx",
+      "destination": "/blog/grantandmaxx/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/greta",
+      "destination": "/blog/greta/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/gtc",
+      "destination": "/blog/gtc/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/help-signing-up-for-universal-preschool",
+      "destination": "/blog/help-signing-up-for-universal-preschool/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/honoring-the-life-of-terry-benjamin",
+      "destination": "/blog/honoring-the-life-of-terry-benjamin/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-to-make-budget-friendly-soups",
+      "destination": "/blog/how-to-make-budget-friendly-soups/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/its-tax-season-free-tax-preparation-helpful-tips-2024",
+      "destination": "/blog/its-tax-season-free-tax-preparation-helpful-tips-2024/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/its-tax-season-free-tax-preparation-helpful-tips",
+      "destination": "/blog/its-tax-season-free-tax-preparation-helpful-tips/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/its-time-to-vote",
+      "destination": "/blog/its-time-to-vote/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/jennifer",
+      "destination": "/blog/jennifer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/johanna-and-ricardo",
+      "destination": "/blog/johanna-and-ricardo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/join-efaa-for-the-nalc-stamp-out-hunger-food-drive-2",
+      "destination": "/blog/join-efaa-for-the-nalc-stamp-out-hunger-food-drive-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/join-efaa-for-the-nalc-stamp-out-hunger-food-drive",
+      "destination": "/blog/join-efaa-for-the-nalc-stamp-out-hunger-food-drive/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/june-primaries-what-you-need-to-know-to-get-out-and-vote",
+      "destination": "/blog/june-primaries-what-you-need-to-know-to-get-out-and-vote/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/language/espanol",
+      "destination": "/blog/language/espanol/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/language/espanol/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/language/espanol/page/2{/}?",
+      "destination": "/blog/language/espanol/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/legislative-priorities-2022",
+      "destination": "/blog/legislative-priorities-2022/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/literacy-enhancement",
+      "destination": "/blog/literacy-enhancement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/lizzies-story",
+      "destination": "/blog/lizzies-story/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/make-your-voice-heard-on-snap",
+      "destination": "/blog/make-your-voice-heard-on-snap/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/making-our-community-healthier",
+      "destination": "/blog/making-our-community-healthier/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/manuela",
+      "destination": "/blog/manuela/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/matt-and-rory",
+      "destination": "/blog/matt-and-rory/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/meet-ana",
+      "destination": "/blog/meet-ana/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/meet-deb-the-volunteer-preventing-mobile-home-owners-from-being-forced-out-of-their-homes",
+      "destination": "/blog/meet-deb-the-volunteer-preventing-mobile-home-owners-from-being-forced-out-of-their-homes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/meet-kammi",
+      "destination": "/blog/meet-kammi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/meet-our-hunger-heroes",
+      "destination": "/blog/meet-our-hunger-heroes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/meet-patty",
+      "destination": "/blog/meet-patty/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/meet-walter",
+      "destination": "/blog/meet-walter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/micron-technology-gives-back",
+      "destination": "/blog/micron-technology-gives-back/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/mountain-communities",
+      "destination": "/blog/mountain-communities/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/nederland-housing",
+      "destination": "/blog/nederland-housing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/neighbors-helping-neighbors-100-years",
+      "destination": "/blog/neighbors-helping-neighbors-100-years/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/new-class-sessions-starting-in-august-nuevas-clases-a-partir-de-agosto",
+      "destination": "/blog/new-class-sessions-starting-in-august-nuevas-clases-a-partir-de-agosto/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/new-computer-class-at-efaa",
+      "destination": "/blog/new-computer-class-at-efaa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/noni-and-patsy",
+      "destination": "/blog/noni-and-patsy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/one-moms-story",
+      "destination": "/blog/one-moms-story/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/page/10",
+      "destination": "/blog/page/10/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/page/11",
+      "destination": "/blog/page/11/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/page/2",
+      "destination": "/blog/page/2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/page/3",
+      "destination": "/blog/page/3/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/page/4",
+      "destination": "/blog/page/4/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/page/5",
+      "destination": "/blog/page/5/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/page/6",
+      "destination": "/blog/page/6/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/page/7",
+      "destination": "/blog/page/7/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/page/8",
+      "destination": "/blog/page/8/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/page/9",
+      "destination": "/blog/page/9/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/policy-wish-list-2022",
+      "destination": "/blog/policy-wish-list-2022/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/public-charge-local-families",
+      "destination": "/blog/public-charge-local-families/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/public-charge",
+      "destination": "/blog/public-charge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/qa-with-efaas-nutritionist-satya",
+      "destination": "/blog/qa-with-efaas-nutritionist-satya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/roberts-story",
+      "destination": "/blog/roberts-story/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ryan-volunteer",
+      "destination": "/blog/ryan-volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ryder-food-drive",
+      "destination": "/blog/ryder-food-drive/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/support-propositions-mm-ll",
+      "destination": "/blog/support-propositions-mm-ll/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/tag/100years",
+      "destination": "/blog/tag/100years/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/tag/100years/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/tag/bobyates",
+      "destination": "/blog/tag/bobyates/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/tag/bobyates/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/tag/boulderssugarydrinktax",
+      "destination": "/blog/tag/boulderssugarydrinktax/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/tag/boulderssugarydrinktax/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/tag/bridgehouse",
+      "destination": "/blog/tag/bridgehouse/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/tag/bridgehouse/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/tag/communityfoodshare",
+      "destination": "/blog/tag/communityfoodshare/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/tag/communityfoodshare/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/tag/efaacentenial",
+      "destination": "/blog/tag/efaacentenial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/tag/efaacentenial/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/tag/nutrition",
+      "destination": "/blog/tag/nutrition/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/tag/nutrition/feed{/}?",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/tax-help",
+      "destination": "/blog/tax-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/the-2024-general-election-is-november-5-heres-what-you-need-to-know",
+      "destination": "/blog/the-2024-general-election-is-november-5-heres-what-you-need-to-know/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/the-colorado-mortgage-assistance-program",
+      "destination": "/blog/the-colorado-mortgage-assistance-program/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/the-giving-spirit",
+      "destination": "/blog/the-giving-spirit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/three-years-later",
+      "destination": "/blog/three-years-later/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/trents-story",
+      "destination": "/blog/trents-story/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/two-new-classes-starting-in-march-dos-nuevas-clases-a-partir-de-marzo",
+      "destination": "/blog/two-new-classes-starting-in-march-dos-nuevas-clases-a-partir-de-marzo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/van-thuyne-farms",
+      "destination": "/blog/van-thuyne-farms/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/volunteer-spotlight-beth",
+      "destination": "/blog/volunteer-spotlight-beth/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/volunteer-spotlight-jake",
+      "destination": "/blog/volunteer-spotlight-jake/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/vote-yes-for-brighter-start-boulder-county-to-help-combat-the-childcare-crisis",
+      "destination": "/blog/vote-yes-for-brighter-start-boulder-county-to-help-combat-the-childcare-crisis/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/voter-registration",
+      "destination": "/blog/voter-registration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/what_efaa_is_seeing_and_doing_about_food_insecurity",
+      "destination": "/blog/what_efaa_is_seeing_and_doing_about_food_insecurity/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/yes-on-119",
+      "destination": "/blog/yes-on-119/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category-sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/compensation-of-board-members{/}?",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/Compensation-of-Board-members.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/complianz-cookie-statement",
+      "destination": "/complianz-cookie-statement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/coronavirus{/}?",
+      "destination": "/blog/coronavirus-response/",
+      "statusCode": 301
+    },
+    {
+      "source": "/declaraciones-politicas-de-privacidad{/}?",
+      "destination": "/es/declaraciones-politicas-de-privacidad/",
+      "statusCode": 301
+    },
+    {
+      "source": "/disclosures-privacy-policy",
+      "destination": "/disclosures-privacy-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donar{/}?",
+      "destination": "/es/donar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/double-your-impact",
+      "destination": "/donate/double-your-impact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/employer-matching",
+      "destination": "/donate/employer-matching/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/farm-to-table-tickets-2026",
+      "destination": "/donate/farm-to-table-tickets-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/farm-to-table-tickets",
+      "destination": "/donate/farm-to-table-tickets/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/food-goods",
+      "destination": "/donate/food-goods/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/food-goods/holiday-giving-2026",
+      "destination": "/donate/food-goods/holiday-giving-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/food",
+      "destination": "/donate/food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/friendfest-tickets",
+      "destination": "/donate/friendfest-tickets/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/funds",
+      "destination": "/donate/funds/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/funds/hctc",
+      "destination": "/donate/funds/hctc/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/funds/legacy-giving",
+      "destination": "/donate/funds/legacy-giving/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/give-monthly",
+      "destination": "/donate/give-monthly/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/give-now",
+      "destination": "/donate/give-now/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/give-now-event",
+      "destination": "/donate/give-now-event/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/give-now-giving-tree",
+      "destination": "/donate/give-now-giving-tree/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/give-now-paypal",
+      "destination": "/donate/give-now-paypal/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/give-now-paypal",
+      "destination": "/donate/give-now-paypal/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/give-now-urgent-appeal",
+      "destination": "/donate/give-now-urgent-appeal/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/give-now",
+      "destination": "/donate/give-now/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/healthy-food",
+      "destination": "/donate/healthy-food/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/qr",
+      "destination": "/donate/qr/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/summer-match",
+      "destination": "/donate/summer-match/",
+      "statusCode": 301
+    },
+    {
+      "source": "/efaa-2025-farm-to-table-know-before-you-go",
+      "destination": "/efaa-2025-farm-to-table-know-before-you-go/",
+      "statusCode": 301
+    },
+    {
+      "source": "/efaa-2026-farm-to-table-know-before-you-go",
+      "destination": "/efaa-2026-farm-to-table-know-before-you-go/",
+      "statusCode": 301
+    },
+    {
+      "source": "/efaa-conflict-of-interest-policy{/}?",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/EFAA-Conflict-of-Interest-Policy.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/efaa-family-homelessness-board-approved-version-may-18-2017{/}?",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/EFAA-Family-Homelessness-Board-approved-version-May-18-2017.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/efaa-food-insecurity-paper-approved-by-board-may-18-2017{/}?",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/EFAA-Food-Insecurity-paper-approved-by-Board-May-18-2017-.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/efaa-gift-acceptance-policy-with-attachements-6-22-18{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/efaa-in-the-news",
+      "destination": "/efaa-in-the-news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/efaa-income-and-wages-white-paper-final{/}?",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/EFAA-Income-and-Wages-White-Paper-Final.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/efaa-irs-501c3-determination-letter{/}?",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/EFAA-IRS-501c3-Determination-Letter.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/efaa-whistleblower-policy",
+      "destination": "/efaa-whistleblower-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/efaa-white-paper-housing-security-final{/}?",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/EFAA-White-Paper-Housing-Security-final-.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/employment",
+      "destination": "/employment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/farm-to-table-2026-silent-auction-items",
+      "destination": "/farm-to-table-2026-silent-auction-items/",
+      "statusCode": 301
+    },
+    {
+      "source": "/farm-to-table-2026-silent-auction-items",
+      "destination": "/farm-to-table-2026-silent-auction-items/",
+      "statusCode": 301
+    },
+    {
+      "source": "/farm-to-table-2026",
+      "destination": "/farm-to-table-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/farm-to-table-silent-auction-items",
+      "destination": "/farm-to-table-silent-auction-items/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feed",
+      "destination": "/feed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/friendfest",
+      "destination": "/friendfest/",
+      "statusCode": 301
+    },
+    {
+      "source": "/friendfest-participant-paths",
+      "destination": "/friendfest-participant-paths/",
+      "statusCode": 301
+    },
+    {
+      "source": "/friendfest",
+      "destination": "/friendfest/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fundraise{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help",
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/appointments",
+      "destination": "/get-help/appointments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/economic-empowerment",
+      "destination": "/get-help/economic-empowerment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/economic-empowerment",
+      "destination": "/get-help/economic-empowerment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/family-housing-2{/}?",
+      "destination": "/get-help/family-housing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/family-housing",
+      "destination": "/get-help/family-housing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/financial-assistance",
+      "destination": "/get-help/financial-assistance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food-bank",
+      "destination": "/get-help/food-bank/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/resources",
+      "destination": "/get-help/resources/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-involved/donate/funds{/}?",
+      "destination": "/donate/funds/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-involved/volunteer-2{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/holidaygiving{/}?",
+      "destination": "/donate/funds/",
+      "statusCode": 301
+    },
+    {
+      "source": "/horario-y-ubicacion{/}?",
+      "destination": "/es/horario-y-ubicacion/",
+      "statusCode": 301
+    },
+    {
+      "source": "/hours-location",
+      "destination": "/hours-location/",
+      "statusCode": 301
+    },
+    {
+      "source": "/inicio{/}?",
+      "destination": "/es/",
+      "statusCode": 301
+    },
+    {
+      "source": "/language-sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/news-reports",
+      "destination": "/news-reports/",
+      "statusCode": 301
+    },
+    {
+      "source": "/page-sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/position-paper-on-child-poverty{/}?",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/Position-Paper-on-Child-Poverty.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/post-sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/post_tag-sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/press",
+      "destination": "/press/",
+      "statusCode": 301
+    },
+    {
+      "source": "/process-for-determining-ceo-compensation{/}?",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/Process-for-determining-CEO-compensation.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/public-charge{/}?",
+      "destination": "/blog/public-charge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/recibir-ayuda{/}?",
+      "destination": "/es/recibir-ayuda/",
+      "statusCode": 301
+    },
+    {
+      "source": "/recibir-ayuda/asistencia-financiera{/}?",
+      "destination": "/es/recibir-ayuda/asistencia-financiera/",
+      "statusCode": 301
+    },
+    {
+      "source": "/recibir-ayuda/banco-de-comida{/}?",
+      "destination": "/es/recibir-ayuda/banco-de-comida/",
+      "statusCode": 301
+    },
+    {
+      "source": "/recibir-ayuda/citas-horario-de-atencion{/}?",
+      "destination": "/es/recibir-ayuda/citas-horario-de-atencion/",
+      "statusCode": 301
+    },
+    {
+      "source": "/recibir-ayuda/programa-de-ninos{/}?",
+      "destination": "/es/recibir-ayuda/programa-de-ninos/",
+      "statusCode": 301
+    },
+    {
+      "source": "/recibir-ayuda/programa-de-regalos{/}?",
+      "destination": "/es/recibir-ayuda/regalos-y-comida/",
+      "statusCode": 301
+    },
+    {
+      "source": "/recibir-ayuda/recursos{/}?",
+      "destination": "/es/recibir-ayuda/recursos/",
+      "statusCode": 301
+    },
+    {
+      "source": "/recibir-ayuda/regalos-y-comida{/}?",
+      "destination": "/es/recibir-ayuda/regalos-y-comida/",
+      "statusCode": 301
+    },
+    {
+      "source": "/recibir-ayuda/vivienda-para-familias{/}?",
+      "destination": "/es/recibir-ayuda/vivienda-para-familias/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources{/}?",
+      "destination": "/get-help/resources/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ser-voluntario{/}?",
+      "destination": "/es/ser-voluntario/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sitemap_index.xml",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/stories/three-generations-impact{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/te_announcements-sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/trayendo-la-escuela-a-casa{/}?",
+      "destination": "/es/recibir-ayuda/programa-de-ninos/",
+      "statusCode": 301
+    },
+    {
+      "source": "/unfinished-placeholders/volunteer{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer-application",
+      "destination": "/volunteer-application/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer-application/thanks-for-your-interest-in-volunteering",
+      "destination": "/volunteer-application/thanks-for-your-interest-in-volunteering/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/current-volunteers",
+      "destination": "/volunteer/current-volunteers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/opportunities",
+      "destination": "/volunteer/opportunities/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/volunteer-opportunities-2",
+      "destination": "/volunteer/volunteer-opportunities-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/volunteer-opportunities{/}?",
+      "destination": "/volunteer/opportunities/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wishlist{/}?",
+      "destination": "https://www.amazon.com/hz/wishlist/ls/3KFTLE1LP8I41/ref=hz_ls_biz_ex",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/15-EFACO-0220-N-1.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/15-EFACO-0220-N-1.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/15-EFACO-0418-N-1.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/15-EFACO-0418-N-1.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/15-EFACO-0419-N.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/15-EFACO-0419-N.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/15-EFACO-0420-N-1.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/15-EFACO-0420-N-1.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/15-EFACO-1119-N-2.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/15-EFACO-1119-N-2.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/EFA-News-Winter-2019.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/EFA-News-Winter-2019.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/EFAA-2019-Annual-Report.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/EFAA-2019-Annual-Report.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/EFAA-FY16-Form-990-Final-signed.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/EFAA-FY16-Form-990-Final-signed.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/EFAA-FY2016-Audited-Financial-Statements-FINAL.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/EFAA-FY2016-Audited-Financial-Statements-FINAL.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/EFAA-Form-990-FY-2018-Final.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/EFAA-Form-990-FY-2018-Final.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/EFAA-Income-and-Wages-White-Paper-Final.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/EFAA-Income-and-Wages-White-Paper-Final.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/EFAA-Summer-Newsletter-2019.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/EFAA-Summer-Newsletter-2019.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/EFAA_FY18_Annual_Report.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/EFAA_FY18_Annual_Report.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/EFACO-0119-Impact-Report.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/EFACO-0119-Impact-Report.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/EFACO-0419-Impact-Report.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/EFACO-0419-Impact-Report.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/EFACO-0518-Impact-Report-1.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/EFACO-0518-Impact-Report-1.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/EFACO-0718-Impact-Report-August-2018.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/EFACO-0718-Impact-Report-August-2018.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/EFACO-18-Winter-Impact-Report_011218.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/EFACO-18-Winter-Impact-Report_011218.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/FY-2015-990-Form.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/FY-2015-990-Form.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/FY2014-990-Form.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/FY2014-990-Form.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/FY2014-Audited-Financial-Statement.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/FY2014-Audited-Financial-Statement.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/FY2015-Audited-Financial-Statements.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/FY2015-Audited-Financial-Statements.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/FY2016-Digital-Annual-Report.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/FY2016-Digital-Annual-Report.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/FY2017-Annual-Report.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/FY2017-Annual-Report.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/FY2017-EFAA-Financial-Statements.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/FY2017-EFAA-Financial-Statements.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/FY2018-Audited-Financial-Statements.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/FY2018-Audited-Financial-Statements.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/FY2019-Audited-Financial-Statements.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/FY2019-Audited-Financial-Statements.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/Form-990-EFAA-FY2017-Final.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/Form-990-EFAA-FY2017-Final.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/06/Winter-18-Newsletter.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/06/Winter-18-Newsletter.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/07/EFAA-FY19-Form-990-Final-Signed.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/07/EFAA-FY19-Form-990-Final-Signed.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/08/EFACO-0120-Impact-Report-1.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/08/EFACO-0120-Impact-Report-1.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/08/EFACO-0420-Impact-Report-2.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/08/EFACO-0420-Impact-Report-2.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/08/EFACO-0720-Impact-Report.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/08/EFACO-0720-Impact-Report.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/09/15-EFACO-0820-N-4.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/09/15-EFACO-0820-N-4.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/10/EFAA-FY20-Final-Audited-Financial-Statements.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/10/EFAA-FY20-Final-Audited-Financial-Statements.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/11/15-EFACO-1120-N-1.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/11/15-EFACO-1120-N-1.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/11/EFAA-2020-Annual-Report-for-Web.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2020/11/EFAA-2020-Annual-Report-for-Web.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2021/01/EFAA-FY20-Form-990.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2021/01/EFAA-FY20-Form-990.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2021/01/EFAA-February-2021-Impact-Report.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2021/01/EFAA-February-2021-Impact-Report.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2021/03/EFAA-Spring-Impact-Report-2021.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2021/03/EFAA-Spring-Impact-Report-2021.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2021/05/Spring-2021-Newsletter.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2021/05/Spring-2021-Newsletter.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2021/06/EFAA_StrategicPlanFY2021-2025_031320_truncated.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2021/06/EFAA_StrategicPlanFY2021-2025_031320_truncated.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2021/07/EFACO-0721-Impact-Report-1.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2021/07/EFACO-0721-Impact-Report-1.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2021/08/15-EFACO-0821-N_REV01.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2021/08/15-EFACO-0821-N_REV01.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2021/08/Five-Years-After-a-Devastating-House-Fire-in-Boulder-Family-Pays-it-Forward.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2021/08/Five-Years-After-a-Devastating-House-Fire-in-Boulder-Family-Pays-it-Forward.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2021/10/15-EFACO-1121-N.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2021/10/15-EFACO-1121-N.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2021/11/EFAA-2021-Annual-Report.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2021/11/EFAA-2021-Annual-Report.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2021/12/EFAA-2021-Gift-Room-Press-Release.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2021/12/EFAA-2021-Gift-Room-Press-Release.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/01/15-EFACO-0122-N.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2022/01/15-EFACO-0122-N.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/01/2022-Saturday-Food-Bank-Flyer-English-Spanish-3.pdf",
+      "destination": "/get-help/food-bank/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/01/EFAA-FY21-Audited-Financial-Statements.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2022/01/EFAA-FY21-Audited-Financial-Statements.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/02/EFAA-FY21-990-signed-final.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2022/02/EFAA-FY21-990-signed-final.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/03/15-EFACO-0422-IR.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2022/03/15-EFACO-0422-IR.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/03/BPL-Flyer-2022-Eng-EFAA22.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2022/03/BPL-Flyer-2022-Eng-EFAA22.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/03/BPL-Flyer-2022-Sp-EFAA22.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2022/03/BPL-Flyer-2022-Sp-EFAA22.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/03/Tax-Prep-Help-Centers-CRC-flyer.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2022/03/Tax-Prep-Help-Centers-CRC-flyer.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/04/15-EFACO-0422-N.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2022/04/15-EFACO-0422-N.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/04/FOOD-DRIVE-PAMPHLET-2022.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2022/04/FOOD-DRIVE-PAMPHLET-2022.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/06/EFAA-Style-Guide-2022.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2022/06/EFAA-Style-Guide-2022.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/06/June-2022-Food-Shortage.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2022/06/June-2022-Food-Shortage.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/07/15-EFACO-0822-N.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2022/07/15-EFACO-0822-N.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/07/EFAA-Financial-Health-Course-Flyer-English-cohort.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2022/07/EFAA-Financial-Health-Course-Flyer-English-cohort.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/07/Nederland-Housing-Press-Release.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2022/07/Nederland-Housing-Press-Release.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/09/Vehicle-Donations-Frequently-Asked-Questions-2022.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2022/09/Vehicle-Donations-Frequently-Asked-Questions-2022.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/10/15-EFACO-1122-N.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2022/10/15-EFACO-1122-N.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/10/About-EFAA-14-x-8.5-frifold-Spanish-for-website.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2022/10/About-EFAA-14-x-8.5-frifold-Spanish-for-website.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/10/About-EFAA-14-x-8.5-frifold-for-web.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2022/10/About-EFAA-14-x-8.5-frifold-for-web.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/10/Boulder-wellbeing-Spanish-infographic-8.5x11-v1.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2022/10/Boulder-wellbeing-Spanish-infographic-8.5x11-v1.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/10/Boulder-wellbeing-infographic-8.5x11-v2.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2022/10/Boulder-wellbeing-infographic-8.5x11-v2.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/10/EFAA-2022-Annual-Report-8.5x11-vfinal-for-web.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2022/10/EFAA-2022-Annual-Report-8.5x11-vfinal-for-web.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/10/EFAA-flyer-English-only.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2022/10/EFAA-flyer-English-only.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/10/EFAA-flyer-Spanish-only.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2022/10/EFAA-flyer-Spanish-only.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/11/Emergency-Family-Assistance-Association-Inc.-Financial-Statements-6.30.22.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2022/11/Emergency-Family-Assistance-Association-Inc.-Financial-Statements-6.30.22.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/03/EFAA-clases-de-computacion-Bridging-Digital-Divides-ESPANOL-Abr-May-2023.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2023/03/EFAA-clases-de-computacion-Bridging-Digital-Divides-ESPANOL-Abr-May-2023.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/03/EFAA-computer-class-Bridging-Digital-Divides-ENGLISH-Apr-Jun-2023.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2023/03/EFAA-computer-class-Bridging-Digital-Divides-ENGLISH-Apr-Jun-2023.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/03/Eviction-Protections-for-Coloradans-on-Cash-Assistance.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2023/03/Eviction-Protections-for-Coloradans-on-Cash-Assistance.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/03/PAC-recruitment-flyer-Feb-2023-ENGLISH.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2023/03/PAC-recruitment-flyer-Feb-2023-ENGLISH.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/03/PAC-recruitment-flyer-Feb-2023-SPANISH.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2023/03/PAC-recruitment-flyer-Feb-2023-SPANISH.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/03/Spring-2023-Newsletter.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2023/03/Spring-2023-Newsletter.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/05/Narcan-Training-May-15-BPL-flyer-English.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2023/05/Narcan-Training-May-15-BPL-flyer-English.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/05/Narcan-Training-May-15-BPL-flyer-Spanish.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2023/05/Narcan-Training-May-15-BPL-flyer-Spanish.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/07/COP-Informational-meeting-Spanish.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2023/07/COP-Informational-meeting-Spanish.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/07/COP-Informational-meeting-flyer-1.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2023/07/COP-Informational-meeting-flyer-1.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/07/DOLA-EMAP-Flyer-8.5x11-V2-EN.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2023/07/DOLA-EMAP-Flyer-8.5x11-V2-EN.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/07/DOLA-EMAP-Flyer-8.5x11-V2-SP.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2023/07/DOLA-EMAP-Flyer-8.5x11-V2-SP.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/08/COP-August-Meeting-English.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2023/08/COP-August-Meeting-English.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/08/COP-August-meeting-Spanish.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2023/08/COP-August-meeting-Spanish.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/08/EFAA-Minimum-Wage-Policy-Position-July-2023.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2023/08/EFAA-Minimum-Wage-Policy-Position-July-2023.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/08/Final-EFAA-Summer-2023-Newsletter-PDF-compressed.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2023/08/Final-EFAA-Summer-2023-Newsletter-PDF-compressed.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/10/2023-Boulder-County-Community-Dashboard.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2023/10/2023-Boulder-County-Community-Dashboard.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/11/2023-EFAA-Annual-Report-8.5x11-for-web-final.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2023/11/2023-EFAA-Annual-Report-8.5x11-for-web-final.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/11/2023-Spanish-Boulder-dashboard-for-web.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2023/11/2023-Spanish-Boulder-dashboard-for-web.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/11/EFAA-FY23-Audited-Financial-Statements-6.30.2023-FINAL.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2023/11/EFAA-FY23-Audited-Financial-Statements-6.30.2023-FINAL.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/11/EFAA-Participant-Newsletter-Issue-1-November-2023-English.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2023/11/EFAA-Participant-Newsletter-Issue-1-November-2023-English.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/11/EFAA-Participant-Newsletter-Issue-1-November-2023-Spanish.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2023/11/EFAA-Participant-Newsletter-Issue-1-November-2023-Spanish.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/11/EFAA_2023_Fall_Newsletter_V5-FINAL.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2023/11/EFAA_2023_Fall_Newsletter_V5-FINAL.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/11/FY23-EFAA-Form-990-FINAL-PUBLIC.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2023/11/FY23-EFAA-Form-990-FINAL-PUBLIC.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/12/DC-Gift-Room-Article-Dec-16-OPT.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2023/12/DC-Gift-Room-Article-Dec-16-OPT.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2024/02/2024-FHC-Flyer-Spanish-English.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2024/02/2024-FHC-Flyer-Spanish-English.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2024/02/Digital-Divide-Spring-2024-Flyer.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2024/02/Digital-Divide-Spring-2024-Flyer.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2024/03/EFAA-Participant-Newsletter-Issue-2-February-2024-English.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2024/03/EFAA-Participant-Newsletter-Issue-2-February-2024-English.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2024/03/EFAA-Participant-Newsletter-Issue-2-February-2024-Spanish.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2024/03/EFAA-Participant-Newsletter-Issue-2-February-2024-Spanish.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2024/03/food-bank-English-Flyer.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2024/03/food-bank-English-Flyer.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2024/03/food-bank-Spanish-Flyer.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2024/03/food-bank-Spanish-Flyer.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2024/04/13719_EFAA_Spring_Newsletter_Final-OPT.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2024/04/13719_EFAA_Spring_Newsletter_Final-OPT.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2024/04/EFAA-Participant-Newsletter-Issue-3-Eng-May-2024.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2024/04/EFAA-Participant-Newsletter-Issue-3-Eng-May-2024.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2024/04/EFAA-Participant-Newsletter-Issue-3-Sp-May-2024.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2024/04/EFAA-Participant-Newsletter-Issue-3-Sp-May-2024.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2024/08/FOOD-DRIVE-PAMPHLET-2024.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2024/08/FOOD-DRIVE-PAMPHLET-2024.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2024/09/EFAA-Gift-Acceptance-Policy-Adopted-09202024.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2024/09/EFAA-Gift-Acceptance-Policy-Adopted-09202024.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2024/09/EFAA-Participant-Newsletter-Issue-4-Sept-2024-English.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2024/09/EFAA-Participant-Newsletter-Issue-4-Sept-2024-English.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2024/09/EFAA-Participant-Newsletter-Issue-4-Sept-2024-Spanish.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2024/09/EFAA-Participant-Newsletter-Issue-4-Sept-2024-Spanish.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2024/09/Final-ReaderFormat-EFAA_Summer_Newsletter-opt.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2024/09/Final-ReaderFormat-EFAA_Summer_Newsletter-opt.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2024/10/FINAL-FAll-Newsletter-OPT.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2024/10/FINAL-FAll-Newsletter-OPT.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2024/11/2024-EFAA-Final-Annual-Report-8.5x11-for_web.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2024/11/2024-EFAA-Final-Annual-Report-8.5x11-for_web.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2024/12/2024-Final-Web-Boulder-wellbeing-infographic-8.5x11.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2024/12/2024-Final-Web-Boulder-wellbeing-infographic-8.5x11.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2024/12/2024-Spanish-Boulder-wellbeing-infographic-8.5x11-web.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2024/12/2024-Spanish-Boulder-wellbeing-infographic-8.5x11-web.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2024/12/Emergency-Family-Assistance-Association-Inc.-Financial-Statements-6.30.2024.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2024/12/Emergency-Family-Assistance-Association-Inc.-Financial-Statements-6.30.2024.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2025/02/EFAA-Participant-Newsletter-Issue-5-February-2025-English.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2025/02/EFAA-Participant-Newsletter-Issue-5-February-2025-English.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2025/02/EFAA-Participant-Newsletter-Issue-5-February-2025-Spanish.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2025/02/EFAA-Participant-Newsletter-Issue-5-February-2025-Spanish.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2025/03/Final_EFAASpring_Newsletter_2025.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2025/03/Final_EFAASpring_Newsletter_2025.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2025/04/EFAA-Strategic-Plan-FY26-28-Overview-Slides.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2025/04/EFAA-Strategic-Plan-FY26-28-Overview-Slides.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2025/05/EFAA-Participant-Newsletter-Issue-6-June-2025-English.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2025/05/EFAA-Participant-Newsletter-Issue-6-June-2025-English.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2025/05/EFAA-Participant-Newsletter-Issue-6-June-2025-Spanish.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2025/05/EFAA-Participant-Newsletter-Issue-6-June-2025-Spanish.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2025/07/2025-Farm-to-Table-Sponsor-Deck.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2025/07/2025-Farm-to-Table-Sponsor-Deck.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2025/08/15078_EFAA_Summer_Newsletter_FINAL.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2025/08/15078_EFAA_Summer_Newsletter_FINAL.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2025/10/EFAA-Food-Bank-Donation-List-1.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2025/10/EFAA-Food-Bank-Donation-List-1.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2025/10/Emergency-Family-Assistance-Association-Inc.-Financial-Statements-6.30.2025.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2025/10/Emergency-Family-Assistance-Association-Inc.-Financial-Statements-6.30.2025.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2025/10/Final_EFAA_2025_Fall_Newsletter.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2025/10/Final_EFAA_2025_Fall_Newsletter.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2025/11/2025-EFAA-Annual-Report-8.5x11-for-web.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2025/11/2025-EFAA-Annual-Report-8.5x11-for-web.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2025/11/EFAA-FY22-Form-990-FINAL.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2025/11/EFAA-FY22-Form-990-FINAL.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2025/11/EFAA-Stock-Transfer-Instructions_11-20-25.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2025/11/EFAA-Stock-Transfer-Instructions_11-20-25.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2025/11/FY24-Emergency-Family-Assistance-Association-Form-990-Public-Copy.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2025/11/FY24-Emergency-Family-Assistance-Association-Form-990-Public-Copy.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2026/02/EFAA-FY25-Form-990-Website.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2026/02/EFAA-FY25-Form-990-Website.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2026/03/2026-EFAA-Friend-Fest-Sponsorship-Deck.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2026/03/2026-EFAA-Friend-Fest-Sponsorship-Deck.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2026/04/15643_EFAA_Spring_Newsletter_Final.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2026/04/15643_EFAA_Spring_Newsletter_Final.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2026/04/Blue-Path-Detail-of-services.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2026/04/Blue-Path-Detail-of-services.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2026/04/Green-Path-Detail-of-services.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2026/04/Green-Path-Detail-of-services.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2026/04/Yellow-Path-Detail-of-services.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2026/04/Yellow-Path-Detail-of-services.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2026/08/EFAA_Summer2026_Newsletter_Final.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2026/08/EFAA_Summer2026_Newsletter_Final.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2026/09/Process-for-determining-CEO-compensation.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2026/09/Process-for-determining-CEO-compensation.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2026/10/16354_EFAA_Fall_Newsletter_Pages.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2026/10/16354_EFAA_Fall_Newsletter_Pages.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2026/10/Basic-Needs-Program-Manager-October-2026.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2026/10/Basic-Needs-Program-Manager-October-2026.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2026/11/Digital-Divide-Class-Information.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2026/11/Digital-Divide-Class-Information.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2026/11/Digital-Navigator.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2026/11/Digital-Navigator.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2026/11/FY2026-Annual-Report.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2026/11/FY2026-Annual-Report.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2026/11/Financial-Health-Course-Overview-English.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2026/11/Financial-Health-Course-Overview-English.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2026/11/Financial-Health-Course-Overview-Spanish.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2026/11/Financial-Health-Course-Overview-Spanish.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2026/11/Pathways-Resource-Navigator-November-2026-1.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2026/11/Pathways-Resource-Navigator-November-2026-1.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2026/12/Economic-Empowerment-Coordinator-December-2026.pdf",
+      "destination": "https://www.efaa.org/wp-content/uploads/2026/12/Economic-Empowerment-Coordinator-December-2026.pdf",
+      "statusCode": 301
+    }
+  ]
+}

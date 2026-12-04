@@ -25,7 +25,7 @@ Each line comes from the organization's own site, and every URL loaded (HTTP 200
 | Organization | City | Official site | What they do (from their site) |
 | --- | --- | --- | --- |
 | Bridge House | Boulder | https://boulderbridgehouse.org/ | Serves people experiencing homelessness and connects them to housing and employment (/about/). |
-| Emergency Family Assistance Association (EFAA) | Boulder | https://www.efaa.org/ | "We ensure our community has access to food, housing, and other resources to move toward financial stability and resilience" (home page). |
+| Emergency Family Assistance Association (EFAA) | Boulder | https://www.efaa.org/ | "We ensure our community has access to food, housing, and other resources to move toward financial stability and resilience" (home page). — **started Dec 3, 2026 (Day 3 restart)** |
 | *Alternate:* Meals on Wheels Boulder | Boulder | https://mowboulder.org/ | Delivers "fresh, nutritious meals and a daily well-being check to Boulder residents regardless of age or income" (home page). |
 
 ## Colorado Springs

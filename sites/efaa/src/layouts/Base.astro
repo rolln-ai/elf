@@ -1,0 +1,111 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import DemoNote from '../components/DemoNote.astro';
+import { site, fullAddress } from '../lib/site';
+import { indexable } from '../lib/indexing';
+import { langOf, t, otherLang } from '../lib/i18n';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Share image path (under public/), defaults to the home card. */
+  ogImage?: string;
+  ogAlt?: string;
+  jsonLd?: Record<string, unknown>[];
+  crumbs?: [string, string][];
+  noCanonical?: boolean;
+  noindex?: boolean;
+  bodyClass?: string;
+  /** Extra scripts for this page only (donate and ticket pages). */
+  scripts?: string[];
+  /** Header Donate button: filled (default), outline (help and volunteer pages), none (donate page). */
+  donate?: 'fill' | 'outline' | 'none';
+  /** Leave the newsletter signup out of the footer (help pages). */
+  noSignup?: boolean;
+}
+
+const { title, description = site.mission, ogImage = '/og/home.jpg', ogAlt, jsonLd = [], crumbs = [], noCanonical = false, noindex: forceNoindex = false, bodyClass, scripts = [], donate = 'fill', noSignup = false } = Astro.props;
+const path = Astro.url.pathname;
+const lang = langOf(path);
+const alt = otherLang(path);
+const canonical = new URL(path, Astro.site);
+const ogUrl = new URL(ogImage, Astro.site);
+const demo = !indexable;
+const noindex = demo || forceNoindex;
+const fullTitle = /EFAA|Emergency Family Assistance/.test(title) ? title : `${title} | EFAA`;
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  '@id': 'https://www.efaa.org/#org',
+  name: site.name,
+  alternateName: site.short,
+  url: 'https://www.efaa.org/',
+  logo: new URL('/icon-512.png', Astro.site).href,
+  description: site.mission,
+  email: site.email,
+  telephone: '+1-' + site.phone,
+  taxID: site.ein,
+  address: { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.address.city, addressRegion: site.address.region, postalCode: site.address.postalCode, addressCountry: 'US' },
+  areaServed: 'City of Boulder and the Mountain Communities of Boulder County, Colorado',
+  sameAs: Object.values(site.social),
+};
+const breadcrumbs = crumbs.length
+  ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ...crumbs].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(p, Astro.site).href })) }]
+  : [];
+const ld = [org, ...breadcrumbs, ...jsonLd];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {/* Same-origin referrers everywhere except the Blackbaud form routes, which keep the header default (security review, finding 4). */}
+    {!scripts.includes('/js/blackbaud.js') && <meta name="referrer" content="same-origin" />}
+    {!noCanonical && <link rel="canonical" href={canonical} />}
+    <link rel="alternate" hreflang={alt.lang} href={new URL(alt.href, Astro.site)} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="preload" href="/fonts/source-serif-4-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="EFAA Blog" href="/feed/" />
+    <meta name="theme-color" content="#ffffff" />
+    <slot name="head" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {!noCanonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt ?? `${title}. ${site.name}`} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_US' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@efaa_boulder" />
+
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
+  </head>
+  <body class={bodyClass}>
+    <a class="skip" href="#main">{t[lang].skip}</a>
+    {demo && <DemoNote variant="banner" lang={lang} />}
+    <Header lang={lang} path={path} donate={donate} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} address={fullAddress} noSignup={noSignup} />
+    <script src="/js/site.js" defer></script>
+    <script src="/js/motion.js" defer></script>
+    {scripts.map((s) => <script src={s} defer />)}
+  </body>
+</html>

@@ -1,0 +1,28 @@
+---
+// "Food bank hours" block: the five-day table (today marked in the browser),
+// the address with bus lines, the phone and the page's one filled button,
+// "Make a reservation". No embedded map: the address links to a maps URL.
+import HoursTable from './HoursTable.astro';
+import { site, tel, fullAddress } from '../lib/site';
+interface Props { lang?: 'en' | 'es'; button?: boolean; headingLevel?: 2 | 3 }
+const { lang = 'en', button = true, headingLevel = 2 } = Astro.props;
+const es = lang === 'es';
+const H = `h${headingLevel}` as 'h2' | 'h3';
+---
+
+<section class="hours-block" aria-labelledby={`fb-hours-${lang}`}>
+  <div>
+    <H id={`fb-hours-${lang}`}>{es ? 'Horario del Banco de Comida' : 'Food bank hours'}</H>
+    <HoursTable which="foodBank" lang={lang} />
+  </div>
+  <div>
+    <p><a href={site.address.mapUrl}>{fullAddress}</a>. {es ? site.address.directionsEs : site.address.directions}</p>
+    <p class="help-facts__phone"><a href={tel(site.phone)}>{site.phone}</a></p>
+    {button && (
+      <>
+        <p><a class="btn btn--fill" href={site.links.foodBankReservation}>{es ? 'Hacer una reservación' : 'Make a reservation'}</a></p>
+        <p>{es ? 'Las reservaciones no son obligatorias, pero se recomiendan.' : 'Reservations are not required but are highly encouraged.'}</p>
+      </>
+    )}
+  </div>
+</section>

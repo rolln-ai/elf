@@ -58,14 +58,10 @@ collections:
           - { name: url, label: "Colorado Gives donate link", widget: string }
           - { name: amounts, label: "Amounts", widget: list, field: { name: amount, label: Amount, widget: number, value_type: int } }
           - { name: suggested, label: "Suggested amount (chosen by default)", widget: number, value_type: int }
-          - name: match
-            label: "Match line"
-            widget: object
-            fields: [{ name: show, label: Show, widget: boolean }, { name: until, label: "Hide after (YYYY-MM-DD)", widget: string }, { name: text, label: Text, widget: string }]
           - name: givesDay
-            label: "Colorado Gives Day line"
+            label: "Colorado Gives Day lines (hidden after the date)"
             widget: object
-            fields: [{ name: show, label: Show, widget: boolean }, { name: until, label: "Hide after (YYYY-MM-DD)", widget: string }, { name: text, label: Text, widget: string }]
+            fields: [{ name: show, label: Show, widget: boolean }, { name: until, label: "Hide after (YYYY-MM-DD)", widget: string }, { name: day, label: "Date line", widget: string }, { name: match, label: "Match line (monthly)", widget: string }, { name: matchOnce, label: "Match line (one time selected)", widget: string }]
       - name: impact
         label: "Impact figures"
         file: ${c}/settings/impact.json
@@ -85,7 +81,7 @@ collections:
           - name: services
             label: Services
             widget: list
-            fields: [{ name: id, label: "Anchor id", widget: string }, { name: name, label: Name, widget: string }, { name: photo, label: "Photo file in src/assets/photos", widget: string }, { name: alt, label: "Photo description", widget: string }, { name: text, label: Text, widget: text }, { name: bring, label: "What to bring", widget: string, required: false }]
+            fields: [{ name: id, label: "Anchor id", widget: string }, { name: name, label: Name, widget: string }, { name: photo, label: "Photo file in src/assets/photos", widget: string }, { name: alt, label: "Photo description", widget: string }, { name: text, label: Text, widget: text }, { name: bring, label: "What to bring", widget: string, required: false }, { name: mat, label: "Product shot on white (show on a mat)", widget: boolean, required: false }]
       - name: volunteer
         label: "Volunteer roles"
         file: ${c}/settings/volunteer.json

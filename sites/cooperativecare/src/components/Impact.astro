@@ -1,12 +1,20 @@
 ---
-import { impact } from '../lib/site';
-interface Props { all?: boolean; ground?: 'white' | 'ice' }
-const { all = false, ground = 'white' } = Astro.props;
+// Impact: PCCC's 2025 figures on navy, the darkest block on the page.
+// 53,975 stands alone; three lead figures; supporting figures; PCCC's sentence
+// beside a photo of the center. Nothing counts up.
+import { Image } from 'astro:assets';
+import { impact, photo } from '../lib/site';
+interface Props { all?: boolean }
+const { all = false } = Astro.props;
 const support = all ? impact.support : impact.support.slice(0, 4);
+const total = impact.headline.match(/\d{1,3}(?:,\d{3})+/)?.[0] ?? '';
+// Keep "number—it" together so the dash never starts a line.
+const [q1, q2] = impact.closing.split('number—it');
 ---
-<section class:list={['section rule-top', ground === 'white' ? 'on-white' : 'on-ice']} aria-labelledby="impact-title">
+<section class="section on-navy rule-top impact" id="impact" aria-labelledby="impact-title">
   <div class="wrap">
-    <div class="head"><h2 id="impact-title">{impact.headline}</h2></div>
+    <h2 id="impact-title" class="impact__h">Our impact in {impact.year}.</h2>
+    <p class="impact__big"><span class="impact__total">{total}</span><span class="impact__label">services to our community in {impact.year}</span></p>
     <p class="visually-hidden">During the year we served:</p>
     <div class="impact__lead" data-rows>
       {impact.lead.map((f) => (
@@ -18,8 +26,16 @@ const support = all ? impact.support : impact.support.slice(0, 4);
         <p class="figure"><span class="figure__n">{f.value}</span><span class="figure__l"><b>{f.label}</b>{all && f.detail}</span></p>
       ))}
     </div>
-    <p class="impact__close">{impact.closing}</p>
-    {all && <p class="prose" style="margin-top:24px">{impact.faith}</p>}
-    <p class="impact__src">{impact.source}</p>
+    <div class="impact__foot">
+      <div>
+        <p class="impact__close">{q2 !== undefined ? <>{q1}<span class="nowrap">number—it</span>{q2}</> : impact.closing}</p>
+        {all && <p class="impact__faith">{impact.faith}</p>}
+        <p class="impact__src">{impact.source}</p>
+      </div>
+      <figure class="photo">
+        <Image src={photo('inside.jpg')} alt="Neighbors waiting in the bright front room of the center." widths={[600]} sizes="(min-width: 1000px) 490px, 100vw" loading="lazy" />
+        <figcaption>Inside the center at 326 West 8th Street. Photo: Pueblo Cooperative Care Center</figcaption>
+      </figure>
+    </div>
   </div>
 </section>

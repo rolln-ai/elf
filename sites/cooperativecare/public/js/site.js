@@ -39,33 +39,29 @@
     } catch (e) { /* static text stays */ }
   });
 
-  // Give card: monthly by default, $50 suggested; the button repeats the choice.
+  // Give card: monthly by default, $50 suggested. Colorado Gives does not take
+  // the amount in the link, so the summary says what to enter there.
   d.querySelectorAll('[data-give]').forEach(function (form) {
     var sum = form.querySelector('[data-sum]');
-    var go = form.querySelector('[data-give-btn]');
     var other = form.querySelector('[data-other]');
     var otherIn = other && other.querySelector('input');
+    var mMonthly = form.querySelector('[data-match-monthly]');
+    var mOnce = form.querySelector('[data-match-once]');
     var fmt = function (n) { return '$' + n.toLocaleString('en-US'); };
     function update() {
-      var f = form.querySelector('input[name="frequency"]:checked').value;
+      var monthly = form.querySelector('input[name="frequency"]:checked').value === 'monthly';
       var a = form.querySelector('input[name="amount"]:checked').value;
-      var monthly = f === 'monthly';
       if (other) other.hidden = a !== 'other';
+      if (mMonthly) { mMonthly.hidden = !monthly; mOnce.hidden = monthly; }
       var n = a === 'other' ? Math.round(Number(otherIn.value)) : Number(a);
-      if (!n || n < 1) {
-        sum.textContent = 'Enter the amount you would like to give.';
-        go.textContent = monthly ? 'Give monthly' : 'Give a gift';
-        return;
-      }
-      var suggested = n === 50;
+      if (!n || n < 1) { sum.textContent = 'Enter the amount you would like to give.'; return; }
       sum.innerHTML = monthly
-        ? '<b>' + fmt(n) + ' a month is ' + fmt(n * 12) + ' over a year.</b>' + (suggested ? ' It is the amount we suggest.' : '')
-        : '<b>A one-time gift of ' + fmt(n) + '.</b>' + (suggested ? ' It is the amount we suggest.' : '');
-      go.textContent = 'Give ' + fmt(n) + (monthly ? ' monthly' : '');
+        ? '<b>You chose ' + fmt(n) + ' monthly.</b> Enter the same on Colorado Gives. ' + fmt(n) + ' a month is ' + fmt(n * 12) + ' over a year.'
+        : '<b>You chose a one-time gift of ' + fmt(n) + '.</b> Enter the same on Colorado Gives.';
     }
     form.addEventListener('change', update);
     otherIn && otherIn.addEventListener('input', update);
-    form.addEventListener('submit', function (e) { e.preventDefault(); go.click(); });
+    form.addEventListener('submit', function (e) { e.preventDefault(); form.querySelector('[data-give-btn]').click(); });
     update();
   });
 

@@ -3,10 +3,17 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import GiveField from '../../components/GiveField.astro';
 import Impact from '../../components/Impact.astro';
+import Video from '../../components/Video.astro';
 import { site, give, photo } from '../../lib/site';
 ---
 <Base title="Give a gift" current="/give/" description="Give a gift to Pueblo Cooperative Care Center on Colorado Gives. Monthly gifts help us prevent hunger in Pueblo County all year.">
-  <GiveField headingLevel="h1" id="give" />
+  <GiveField headingLevel="h1" id="give" withPhoto />
+  <section class="section on-ice" aria-labelledby="give-video-title">
+    <div class="wrap">
+      <div class="head"><h2 id="give-video-title">Hear from a Nutrition On Wheels client.</h2></div>
+      <div class="video-wide"><Video id="zlm5OfIrEBk" title="NOW Client Testimonial" poster="video-now.jpg" alt="A Nutrition On Wheels client stands at her open refrigerator at home." /></div>
+    </div>
+  </section>
   <Impact />
   <section class="section on-ice rule-top" aria-labelledby="ways-title">
     <div class="wrap split">
@@ -22,7 +29,7 @@ import { site, give, photo } from '../../lib/site';
         <p class="small quiet" style="margin-top:16px">{site.name} is a 501(c)(3) non-profit organization. EIN {site.ein}.</p>
       </div>
       <figure class="photo">
-        <Image src={photo('sack-volunteer.jpg')} alt="A smiling girl and a volunteer with a red bag of groceries at the center." widths={[425]} sizes="(min-width: 1000px) 425px, 100vw" loading="lazy" />
+        <Image src={photo('tp-drive.jpg')} alt="A team of smiling volunteers in black shirts in front of stacks of donated toilet paper." widths={[600, 960]} sizes="(min-width: 1000px) 490px, 100vw" loading="lazy" />
         <figcaption>Photo: Pueblo Cooperative Care Center</figcaption>
       </figure>
     </div>

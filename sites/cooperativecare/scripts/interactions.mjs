@@ -28,22 +28,24 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
   check('phone links are tel:+17195437484', tels.length === 1 && tels[0] === 'tel:+17195437484', tels.join(' '));
   // Give chooser
   const btn = () => p.$eval('[data-give-btn]', (a) => [a.textContent.trim(), a.getAttribute('href')]);
-  let [label, href] = await btn();
-  check('give default is $50 monthly', label === 'Give $50 monthly' && href === 'https://www.coloradogives.org/donate/Pueblo-Cooperative-Care-Center', label);
+  const sumText = async () => (await p.textContent('[data-sum]')).trim();
+  const [label, href] = await btn();
+  check('give button continues to Colorado Gives', label === 'Continue to Colorado Gives' && href === 'https://www.coloradogives.org/donate/Pueblo-Cooperative-Care-Center', label);
+  check('give default is $50 monthly, Suggested tag on $50', (await sumText()).startsWith('You chose $50 monthly.') && (await p.textContent('.seg__tag')) === 'Suggested', await sumText());
+  const day = await p.$eval('.give__day', (e) => [e.innerText, getComputedStyle(e).fontFamily]);
+  check('Gives Day line at heading size in Besley', day[0].includes('Colorado Gives Day is Tuesday, December 8.') && day[1].includes('Besley'), day[0].replace(/\s+/g, ' '));
   await p.click('.seg--2 label:nth-child(2)');
-  [label] = await btn();
-  check('one time changes the button', label === 'Give $50', label);
+  const matchHidden = await p.$eval('[data-match-monthly]', (e) => e.hidden);
+  check('one time hides the monthly match line', matchHidden && (await sumText()).startsWith('You chose a one-time gift of $50.'), await sumText());
   await p.click('.seg--4 label:nth-child(3)');
-  [label] = await btn();
-  check('$100 changes the button', label === 'Give $100', label);
+  check('$100 updates the summary', (await sumText()).includes('$100'), await sumText());
   await p.click('.seg--4 label:nth-child(4)');
   const otherVisible = await p.isVisible('[data-other]');
   await p.fill('[data-other] input', '75');
-  [label] = await btn();
-  const sum = await p.textContent('[data-sum]');
-  check('Other opens a field and updates', otherVisible && label === 'Give $75', `${label} / ${sum.trim()}`);
+  check('Other opens a field and updates', otherVisible && (await sumText()).includes('$75'), await sumText());
   await p.click('.seg--2 label:nth-child(1)');
-  check('monthly sum is arithmetic', (await p.textContent('[data-sum]')).includes('$75 a month is $900 over a year'), (await p.textContent('[data-sum]')).trim());
+  check('monthly sum is arithmetic', (await sumText()).includes('$75 a month is $900 over a year'), await sumText());
+  check('home hero carries the Gives Day line', (await p.textContent('.hero__day')).includes('December 8'));
   // Video
   const before = await p.$$('iframe');
   await p.click('.video__play');
@@ -57,10 +59,24 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
   await p.hover('.door .btn--help'); await p.waitForTimeout(300);
   const bg1 = await p.$eval('.door .btn--help', (a) => getComputedStyle(a).backgroundColor);
   check('door button hover changes fill', bg0 !== bg1, `${bg0} -> ${bg1}`);
+  // Sticky header
+  await p.evaluate(() => scrollTo(0, 3000)); await p.waitForTimeout(200);
+  const hdTop = await p.$eval('.hd', (h) => h.getBoundingClientRect().top);
+  check('desktop header is sticky', Math.abs(hdTop) < 1, `top ${hdTop}`);
+  // Whole-card click: the door photo goes where the button goes
+  await p.goto(base + '/', { waitUntil: 'networkidle' });
+  { const el = await p.$('.door:nth-child(1) .door__media'); await el.scrollIntoViewIfNeeded(); const r = await el.boundingBox(); await Promise.all([p.waitForURL(/\/get-help\/$/, { timeout: 10000 }).catch(() => {}), p.mouse.click(r.x + r.width / 2, r.y + r.height / 2)]); }
+  check('clicking a door photo opens its page', p.url().endsWith('/get-help/'), p.url());
+  await p.goto(base + '/', { waitUntil: 'networkidle' });
+  { const el = await p.$('.scard h3'); await el.scrollIntoViewIfNeeded(); const r = await el.boundingBox(); await Promise.all([p.waitForURL(/\/stories\//, { timeout: 10000 }).catch(() => {}), p.mouse.click(r.x + 20, r.y + r.height / 2)]); }
+  check('clicking a story card title opens the story', /\/stories\/[a-z0-9-]+\/$/.test(p.url()), p.url());
+  await p.goto(base + '/', { waitUntil: 'networkidle' });
+  const svc = await p.$$eval('.services--teaser .service', (rs) => rs.map((r) => !!r.querySelector('a.btn') && !!r.querySelector('a.service__img')));
+  check('every home service row has a button and a linked thumbnail', svc.length === 8 && svc.every(Boolean), `${svc.length} rows`);
   // every story row has a button
   await p.goto(base + '/stories/', { waitUntil: 'networkidle' });
-  const rows = await p.$$eval('.row', (rs) => rs.map((r) => !!r.querySelector('.btn') && !!r.querySelector('.row__media > *')));
-  check('every story row has media and a button', rows.length > 0 && rows.every(Boolean), `${rows.length} rows`);
+  const st = await p.evaluate(() => ({ cards: [...document.querySelectorAll('.scard')].every((c) => c.querySelector('img') && c.querySelector('.btn')), nCards: document.querySelectorAll('.scard').length, rows: [...document.querySelectorAll('.slist__row')].every((r) => r.querySelector('.btn') && !r.querySelector('.tile')), nRows: document.querySelectorAll('.slist__row').length, cut: [...document.querySelectorAll('.scard p, .slist__row p')].filter((p) => !/[.!?”"…]$/.test(p.textContent.trim())).length }));
+  check('stories: photo cards on top, text list below, no tiles, excerpts end cleanly', st.cards && st.rows && st.nCards === 6 && st.cut === 0, JSON.stringify(st));
   await ctx.close();
 }
 // Phone
@@ -76,6 +92,11 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
   check('menu opens with Get help first', (await p.isVisible('#menu')) && items[0] === 'Get help', items.join(', '));
   await p.keyboard.press('Escape');
   check('Escape closes the menu', await p.isHidden('#menu'));
+  await p.evaluate(() => scrollTo(0, 4000)); await p.waitForTimeout(200);
+  const cta = await p.$eval('.hd__cta', (c) => c.getBoundingClientRect().top);
+  const logo = await p.$eval('.hd__logo', (c) => c.getBoundingClientRect().bottom);
+  check('phone: only the Get help / Give a gift row stays on screen', cta >= 0 && cta < 20 && logo <= 1, `cta top ${Math.round(cta)}, logo bottom ${Math.round(logo)}`);
+  await p.evaluate(() => scrollTo(0, 0));
   const over = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth);
   check('no horizontal scroll at 390', !over);
   const sign = await p.$eval('.sign', (s) => s.getBoundingClientRect().bottom);

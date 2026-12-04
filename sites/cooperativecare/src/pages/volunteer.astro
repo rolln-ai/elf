@@ -17,7 +17,7 @@ import { site, volunteer, photo } from '../lib/site';
       </figure>
     </div>
   </section>
-  <section class="section on-white rule-top" aria-labelledby="roles-title">
+  <section class="section on-white rule-top" id="roles" aria-labelledby="roles-title">
     <div class="wrap">
       <div class="head">
         <h2 id="roles-title">There are several ways to become involved.</h2>
@@ -25,6 +25,7 @@ import { site, volunteer, photo } from '../lib/site';
       </div>
       <ul class="roles ft__list">
         {volunteer.roles.map((r) => (<li class="role" id={r.id}><h3>{r.name}</h3><p>{r.text}</p></li>))}
+        <li class="role role--cta"><h3>Ready to help?</h3><p>Call us to take a tour or ask which roles are open now.</p><div class="acts"><a class="btn btn--help" href={site.phoneHref}>Call {site.phone}</a><a class="btn btn--plain" href={`mailto:${site.email}?subject=Volunteering`}>Email us</a></div></li>
       </ul>
     </div>
   </section>

@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Services from '../components/Services.astro';
 import Impact from '../components/Impact.astro';
-import StoryRows from '../components/StoryRows.astro';
+import StoryCards from '../components/StoryCards.astro';
 import { photo } from '../lib/site';
 const programs = (await getCollection('stories')).filter((s) => ['power-up-kidz-sacks', 'toilet-paper-challenge', 'madisons-mission'].includes(s.id));
 ---
@@ -31,11 +31,11 @@ const programs = (await getCollection('stories')).filter((s) => ['power-up-kidz-
       <Services />
     </div>
   </section>
-  <div id="impact"><Impact all ground="ice" /></div>
+  <Impact all />
   <section class="section on-white rule-top" aria-labelledby="programs-title">
     <div class="wrap">
       <div class="head"><h2 id="programs-title">Our programs reach children, families and neighbors across Pueblo County.</h2></div>
-      <StoryRows items={programs} />
+      <StoryCards items={programs} />
     </div>
   </section>
 </Base>

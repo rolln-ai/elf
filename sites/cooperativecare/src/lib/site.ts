@@ -38,3 +38,13 @@ export const nav = [
 // Indexing: the demo is noindexed on every host. PCCC sets PUBLIC_INDEXABLE=true
 // only when this build is served from cooperativecare.org.
 export const indexable = (import.meta.env.PUBLIC_INDEXABLE ?? process.env.PUBLIC_INDEXABLE) === 'true';
+
+// A one-line excerpt: whole words only, with an ellipsis when cut.
+export const excerpt = (s: string, max = 150) => {
+  const t = s.trim();
+  const whole = /[.!?”"]$/.test(t);
+  if (t.length <= max && whole) return t;
+  const cut = t.slice(0, Math.min(max, t.length)).replace(/\s+\S*$/, '').replace(/[\s,;:–—-]+$/, '');
+  return cut + '…';
+};
+export const monthYear = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' });

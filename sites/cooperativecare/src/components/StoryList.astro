@@ -1,0 +1,20 @@
+---
+// Stories without a photo: a compact text list. No blank tiles.
+import type { CollectionEntry } from 'astro:content';
+import { excerpt, monthYear } from '../lib/site';
+interface Props { items: CollectionEntry<'stories'>[]; headingLevel?: 'h2' | 'h3' }
+const { items, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+---
+<ul class="slist">
+  {items.map((s) => (
+    <li class="slist__row is-card">
+      <time datetime={s.data.date.toISOString().slice(0, 7)}>{monthYear(s.data.date)}</time>
+      <div>
+        <H>{s.data.title}</H>
+        <p>{excerpt(s.data.summary, 120)}</p>
+      </div>
+      <a class="btn btn--plain card-link" href={`/stories/${s.id}/`}>Read the story<span class="visually-hidden">: {s.data.title}</span></a>
+    </li>
+  ))}
+</ul>

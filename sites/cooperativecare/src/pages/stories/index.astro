@@ -1,19 +1,31 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import StoryRows from '../../components/StoryRows.astro';
-const stories = (await getCollection('stories')).sort((a, b) => +b.data.date - +a.data.date);
+import StoryCards from '../../components/StoryCards.astro';
+import StoryList from '../../components/StoryList.astro';
+const all = (await getCollection('stories')).sort((a, b) => +b.data.date - +a.data.date);
+const withPhoto = all.filter((s) => s.data.image);
+const rest = all.filter((s) => !s.data.image);
 ---
-<Base title="Stories" description="News and stories from Pueblo Cooperative Care Center: partners, drives, programs and the people of Pueblo County.">
+<Base title="Stories" description="Stories from Pueblo Cooperative Care Center, 2018 and 2019: partners, drives, programs and the people of Pueblo County.">
   <section class="page-hero">
     <div class="wrap">
       <div class="head">
-        <h1>Stories.</h1>
-        <p class="lede">News from the center and the churches, businesses, schools and neighbors who support it. These stories were first published on our earlier website.</p>
+        <h1>Stories from 2018 and 2019.</h1>
+        <p class="lede">News from the center and the churches, businesses, schools and neighbors who support it, first published on our earlier website.</p>
       </div>
     </div>
   </section>
-  <section class="section on-white rule-top" style="padding-top:0" aria-label="All stories">
-    <div class="wrap"><StoryRows items={stories} headingLevel="h2" /></div>
+  <section class="section on-white rule-top" aria-labelledby="photo-stories">
+    <div class="wrap">
+      <h2 class="visually-hidden" id="photo-stories">Stories with photos</h2>
+      <StoryCards items={withPhoto} />
+    </div>
+  </section>
+  <section class="section on-ice rule-top" aria-labelledby="more-stories">
+    <div class="wrap">
+      <h2 id="more-stories" class="h-sub">More stories.</h2>
+      <StoryList items={rest} />
+    </div>
   </section>
 </Base>

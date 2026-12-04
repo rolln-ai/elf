@@ -58,7 +58,7 @@ vercel deploy --prebuilt --prod --scope rolln
 
 ## Giving
 
-Gifts finish on PCCC's existing Colorado Gives page, `https://www.coloradogives.org/donate/Pueblo-Cooperative-Care-Center`, unchanged. Colorado Gives does not accept the amount or frequency in the link, so the give card works as a chooser and the button repeats the choice. The match line was confirmed live on PCCC's Colorado Gives profile on Dec 4 ("$250K Match, New Recurring Donation Match, up to $100 per each donation").
+Gifts finish on PCCC's existing Colorado Gives page, `https://www.coloradogives.org/donate/Pueblo-Cooperative-Care-Center`, unchanged. Colorado Gives does not accept the amount or frequency in the link, so the give card works as a chooser and the button repeats the choice. The Colorado Gives Day line ("Colorado Gives Day is Tuesday, December 8. New monthly gifts are matched up to $100.") appears in the give card at heading size, as the /give/ lede, and under the home hero buttons. When One time is selected, the card says "Choose monthly and your gift is matched up to $100." instead. All of these lines hide after Dec 8 (`give.json`, `givesDay.until`). The match was confirmed live on PCCC's Colorado Gives profile on Dec 4 ("$250K Match, New Recurring Donation Match, up to $100 per each donation"). The button says "Continue to Colorado Gives", and the summary line tells the visitor what to enter there.
 
 ## URLs
 
@@ -80,6 +80,13 @@ Editors with write access can then publish. Drafts open a pull request.
 
 - Do not switch cooperativecare.org before PCCC agrees in writing, and not before Colorado Gives Day (Dec 8, 2026).
 - At cutover, set `PUBLIC_INDEXABLE=true` and `SITE_URL=https://cooperativecare.org`. Then remove the two `X-Robots-Tag` header blocks for `*.vercel.app` and the demo host from `vercel.json`, set `repoUrl` in `src/lib/demo-note.json`, and redeploy. The demo note and noindex disappear when `PUBLIC_INDEXABLE=true`.
+
+## v2 fix pass (Dec 4, 2026)
+
+These changes follow the independent design review ([docs/design-review-independent.md](docs/design-review-independent.md)); what changed is listed in [docs/design-review.md](docs/design-review.md), under "v2 fix pass". Two notes for PCCC:
+
+- **"We recommended that you explore available resources..."** on /get-help/ is PCCC's own sentence. The typo ("recommended" for "recommend") is kept as written. PCCC should fix it.
+- **EndTheHunger.org**, linked from the old Blueprint to End Hunger page, is now a parked domain: it redirects to a `/lander` page. It is left as plain text, not a link.
 
 ## Before launch (PCCC to confirm)
 

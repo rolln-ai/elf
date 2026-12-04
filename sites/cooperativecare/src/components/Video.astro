@@ -8,6 +8,6 @@ const { id, title, poster, alt } = Astro.props;
 ---
 <div class="video" data-video={id} data-title={title}>
   <Image src={photo(poster)} alt={alt} widths={[640, 1280]} sizes="(min-width: 1000px) 690px, 100vw" loading="lazy" />
-  <button class="video__play" type="button" aria-label={`Play the video: ${title}`}><span>Play the video</span></button>
+  <button class="video__play" type="button" aria-label={`Play the video: ${title}`}><span class="video__btn" aria-hidden="true"></span><span class="video__label">Play the video</span></button>
 </div>
 <p class="video__note">{title}. Video: Pueblo Cooperative Care Center on YouTube. <a href={`https://www.youtube.com/watch?v=${id}`}>Watch on YouTube</a></p>

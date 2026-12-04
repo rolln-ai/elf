@@ -9,9 +9,10 @@ import Video from '../components/Video.astro';
 import Services from '../components/Services.astro';
 import GiveField from '../components/GiveField.astro';
 import StoryBlock from '../components/StoryBlock.astro';
-import StoryRows from '../components/StoryRows.astro';
+import StoryCards from '../components/StoryCards.astro';
 import Visit from '../components/Visit.astro';
-import { photo } from '../lib/site';
+import { photo, give, stillOn } from '../lib/site';
+const day = stillOn(give.givesDay);
 
 const stories = (await getCollection('stories'))
   .filter((s) => s.data.image)
@@ -23,7 +24,7 @@ const stories = (await getCollection('stories'))
     <div class="wrap grid">
       <figure class="hero__fig">
         <div class="hero__frame">
-          <Image src={photo('family.jpg')} alt="Three girls and a small boy stand outside the center laughing, holding grocery bags and a case of ramen." widths={[390, 490, 726]} sizes="(min-width: 1000px) 490px, 100vw" loading="eager" fetchpriority="high" />
+          <Image src={photo('family-right.jpg')} alt="Two girls laugh beside a small boy holding a case of ramen outside the center, with grocery bags in hand." widths={[390, 521]} sizes="(min-width: 1000px) 400px, 100vw" loading="eager" fetchpriority="high" />
         </div>
         <Sign />
         <figcaption class="hero__credit">Photo: Pueblo Cooperative Care Center</figcaption>
@@ -35,6 +36,7 @@ const stories = (await getCollection('stories'))
           <a class="btn btn--help btn--big" href="/get-help/">Get help</a>
           <a class="btn btn--give btn--big" href="/give/">Give a gift</a>
         </div>
+        {day && <p class="hero__day" data-until={give.givesDay.until}>{give.givesDay.day} {give.givesDay.match}</p>}
       </div>
     </div>
   </section>
@@ -44,18 +46,14 @@ const stories = (await getCollection('stories'))
   <Impact />
 
   <section class="section on-ice rule-top" aria-labelledby="now-title">
-    <div class="wrap split split--wide">
-      <div>
+    <div class="wrap">
+      <div class="head"><h2 id="now-title">Hear from a Nutrition On Wheels client.</h2></div>
+      <div class="video-wide">
         <Video id="zlm5OfIrEBk" title="NOW Client Testimonial" poster="video-now.jpg" alt="A Nutrition On Wheels client stands at her open refrigerator at home." />
       </div>
-      <div>
-        <h2 id="now-title">Nutrition On Wheels (NOW).</h2>
-        <p style="margin-top:16px">In alliance with the Pueblo Area Agency on Aging (PAAA) we offer the Nutrition on Wheels (NOW) program for homebound residents ages 60 and older who live in Pueblo County.</p>
-        <p style="margin-top:16px">This program is for individuals who have no consistent means of accessing community resources. Call today to see if you qualify to be enrolled in this program.</p>
-        <div class="acts" style="margin-top:24px">
-          <a class="btn btn--help" href="tel:+17195437484">Call 719-543-7484</a>
-          <a class="btn btn--plain" href="/get-help/#now">About NOW</a>
-        </div>
+      <div class="acts" style="margin-top:24px">
+        <a class="btn btn--plain" href="/get-help/#now">About Nutrition On Wheels</a>
+        <a class="btn btn--give" href="/give/">Give a gift</a>
       </div>
     </div>
   </section>
@@ -79,7 +77,7 @@ const stories = (await getCollection('stories'))
       <div class="head">
         <h2 id="stories-title">We make a difference, and you can make a difference too.</h2>
       </div>
-      <StoryRows items={stories} three />
+      <StoryCards items={stories} />
       <div class="acts" style="margin-top:36px"><a class="btn btn--plain" href="/stories/">All stories</a></div>
     </div>
   </section>

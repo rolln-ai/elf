@@ -1,0 +1,26 @@
+---
+// The eight services. On Home (links) each row has a "How to get it" button
+// and a linked thumbnail; on Get help (no links) the full text is the page.
+import { Image } from 'astro:assets';
+import { services, photo } from '../lib/site';
+interface Props { links?: boolean }
+const { links = true } = Astro.props;
+---
+<ul class:list={['services', links && 'services--teaser']}>
+  {services.map((s) => {
+    const img = <Image src={photo(s.photo)} alt={s.alt} widths={[360]} sizes="(min-width: 700px) 180px, 100vw" loading="lazy" />;
+    return (
+      <li class="service" id={links ? undefined : s.id}>
+        {links
+          ? <a class:list={['service__img', s.mat && 'service__img--mat']} href={`/get-help/#${s.id}`} tabindex="-1" aria-hidden="true">{img}</a>
+          : <div class:list={['service__img', s.mat && 'service__img--mat']}>{img}</div>}
+        <div class="service__text">
+          <h3>{s.name}</h3>
+          <p class="service__desc">{s.text}</p>
+          {s.bring && <p class="service__bring">{s.bring}</p>}
+          {links && <a class="btn btn--help btn--outline btn--sm service__btn" href={`/get-help/#${s.id}`}>How to get it<span class="visually-hidden">: {s.name}</span></a>}
+        </div>
+      </li>
+    );
+  })}
+</ul>

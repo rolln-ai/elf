@@ -1,0 +1,49 @@
+---
+// Give goods, written for donors (v4). Every "where it goes" line is PCCC's own
+// description of the service the donation feeds. PCCC has not published a
+// current wish list or what it cannot accept, so the page asks donors to call
+// first rather than guessing (HANDOFF, "Before launch").
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import CtaGroup from '../../components/CtaGroup.astro';
+import { site, photo } from '../../lib/site';
+const needs = [
+  { name: 'Food for our grocery sacks', text: 'Food donations go into the food sacks we give the homeless, small families, large families and beyond.', photo: 'sacks.jpg', alt: 'Rows of brown paper grocery sacks packed with food.' },
+  { name: 'Clothing for the whole family', text: 'Some need everyday clothing and others are looking for something for a job interview or new position. We have clothing for everyone in the family.', photo: 'clothing.jpg', alt: 'Racks of donated shirts, jackets and sweaters.' },
+  { name: 'Shampoo, soap and hygiene supplies', text: 'Personal hygiene supplies can be hard to come by when you are trying to get ahead. When we have supplies we offer shampoo, soap, and other necessary items.', photo: 'hygiene.jpg', alt: 'Soap, shampoo, toothpaste and other hygiene supplies.', mat: true },
+  { name: 'Toilet paper', text: 'It’s an uncommon request but a very common need. Toilet paper is distributed in our Health and Hygiene program.', photo: 'tp-drive.jpg', alt: 'Volunteers in black shirts in front of stacks of donated toilet paper.' },
+];
+---
+<Base title="Give food, clothing or hygiene supplies" description="Donate food, clothing, hygiene supplies and toilet paper to Pueblo Cooperative Care Center, 326 West 8th Street, Pueblo, Monday to Thursday, 9am to 1pm.">
+  <section class="page-hero">
+    <div class="wrap split">
+      <div>
+        <h1>Give food, clothing or hygiene supplies.</h1>
+        <p class="lede">Bring donations to {site.address}, Pueblo, {site.hours.days.replace('Open ', '')}, {site.hours.time}. Before you bring a large donation, call us to ask what we need most right now.</p>
+        <CtaGroup class="mt-24" context="goods hero" items={[
+          { label: `Call ${site.phone}`, href: site.phoneHref, role: 'act', rank: 1, size: 'lg' },
+          { label: 'Give a gift instead', href: '/give/', role: 'give', rank: 2, size: 'lg' },
+          { label: 'Get directions', href: site.mapUrl, role: 'act', rank: 3 },
+        ]} />
+      </div>
+      <figure class="photo">
+        <Image src={photo('trunk.jpg')} alt="A donor loads a box of food into a car trunk at the center." widths={[600, 1000]} sizes="(min-width: 1000px) 490px, 100vw" loading="eager" />
+        <figcaption>Photo: Pueblo Cooperative Care Center</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="section on-white rule-top" aria-labelledby="needs-title">
+    <div class="wrap">
+      <div class="head"><h2 id="needs-title">What your donation goes to.</h2></div>
+      <ul class="services">
+        {needs.map((n) => (
+          <li class="service">
+            <div class:list={['service__img', n.mat && 'service__img--mat']}><Image src={photo(n.photo)} alt={n.alt} widths={[180, 360]} sizes="180px" loading="lazy" /></div>
+            <div class="service__text"><h3>{n.name}</h3><p>{n.text}</p></div>
+          </li>
+        ))}
+      </ul>
+      <CtaGroup class="mt-36" context="goods list" items={[{ label: 'Read about the Toilet Paper Challenge', href: '/stories/toilet-paper-challenge/', role: 'act', rank: 3 }]} />
+    </div>
+  </section>
+</Base>

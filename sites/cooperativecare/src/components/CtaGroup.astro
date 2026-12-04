@@ -1,0 +1,26 @@
+---
+// Renders a CTA group in hierarchy order (src/lib/cta.ts). Use one group per
+// context: header, hero, section, card or footer.
+import { orderCtas, ctaClass, type Cta } from '../lib/cta';
+interface Props { items: Cta[]; context?: string; class?: string; stack?: boolean }
+const { items, context = 'group', class: cls, stack = false } = Astro.props;
+const ordered = orderCtas(items, context);
+const buttons = ordered.filter((c) => c.rank < 3);
+const links = ordered.filter((c) => c.rank === 3);
+---
+<div class:list={['cta-group', stack && 'cta-group--stack', cls]}>
+  {buttons.length > 0 && (
+    <div class="cta-group__buttons">
+      {buttons.map((c) => (
+        <a class={ctaClass(c)} href={c.href}>{c.label}{c.srLabel && <span class="visually-hidden">{c.srLabel}</span>}</a>
+      ))}
+    </div>
+  )}
+  {links.length > 0 && (
+    <p class="cta-group__links">
+      {links.map((c) => (
+        <a class={ctaClass(c)} href={c.href}>{c.label}{c.srLabel && <span class="visually-hidden">{c.srLabel}</span>}</a>
+      ))}
+    </p>
+  )}
+</div>

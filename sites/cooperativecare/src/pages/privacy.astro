@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, give } from '../lib/site';
+---
+<Base title="Privacy" description="How this website handles your information.">
+  <section class="page-hero">
+    <div class="wrap prose">
+      <h1>Privacy.</h1>
+      <p class="lede" style="margin-top:16px">This website sets no cookies, runs no analytics or advertising, and has no forms that collect your information.</p>
+      <h2>Gifts</h2>
+      <p>Gifts are made on <a href={give.url}>ColoradoGives.org</a>, which has its own privacy policy. The amount you choose on this site is not sent anywhere.</p>
+      <h2>Video</h2>
+      <p>Our videos come from YouTube. Nothing loads from YouTube until you press play; then the video plays from youtube-nocookie.com under Google’s privacy policy.</p>
+      <h2>Questions</h2>
+      <p>Call <a href={site.phoneHref}>{site.phone}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </section>
+</Base>

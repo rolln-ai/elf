@@ -1,0 +1,937 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^.+\\.vercel\\.app$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^cooperativecare\\.elf\\.rolln\\.ai$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), usb=(), interest-cohort=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        }
+      ]
+    },
+    {
+      "source": "/((?!admin(?:/|$)|api/).*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.coloradogives.org; frame-ancestors 'none'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/admin/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com https://*.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://api.github.com https://github.com; frame-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/js/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(logo-2x\\.png|og\\.jpg|apple-touch-icon\\.png|favicon\\.ico)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/2010_990.pdf{/}?",
+      "destination": "/about/#records",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011ANNUALREPORT.pdf{/}?",
+      "destination": "/about/#records",
+      "statusCode": 301
+    },
+    {
+      "source": "/2012ANNUALREPORT.pdf{/}?",
+      "destination": "/about/#records",
+      "statusCode": 301
+    },
+    {
+      "source": "/2015-990.pdf{/}?",
+      "destination": "/about/#records",
+      "statusCode": 301
+    },
+    {
+      "source": "/2016-annual-report.pdf{/}?",
+      "destination": "/about/#records",
+      "statusCode": 301
+    },
+    {
+      "source": "/258-guardian-angel-rescue-mission{/}?",
+      "destination": "/stories/guardian-angel-rescue-mission/",
+      "statusCode": 301
+    },
+    {
+      "source": "/284-federal-shutdown-page-content{/}?",
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/286-blueprint-to-end-hunger{/}?",
+      "destination": "/stories/blueprint-to-end-hunger/",
+      "statusCode": 301
+    },
+    {
+      "source": "/310-now-homebound{/}?",
+      "destination": "/get-help/#now",
+      "statusCode": 301
+    },
+    {
+      "source": "/311-mobile-showers{/}?",
+      "destination": "/get-help/#showers",
+      "statusCode": 301
+    },
+    {
+      "source": "/AUDIT-2012.pdf{/}?",
+      "destination": "/about/#records",
+      "statusCode": 301
+    },
+    {
+      "source": "/AUDIT-2015.pdf{/}?",
+      "destination": "/about/#records",
+      "statusCode": 301
+    },
+    {
+      "source": "/AUDIT_2010.pdf{/}?",
+      "destination": "/about/#records",
+      "statusCode": 301
+    },
+    {
+      "source": "/JULY2012NEWSLETTER.pdf{/}?",
+      "destination": "/about/#records",
+      "statusCode": 301
+    },
+    {
+      "source": "/Marcie-Reynolds-Bain-champion.pdf{/}?",
+      "destination": "/stories/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Prayer_Requests_new.html{/}?",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/WISHLIST-2015.pdf{/}?",
+      "destination": "/give/goods/",
+      "statusCode": 301
+    },
+    {
+      "source": "/WISHLIST-2016.pdf{/}?",
+      "destination": "/give/goods/",
+      "statusCode": 301
+    },
+    {
+      "source": "/WishList2012.pdf{/}?",
+      "destination": "/give/goods/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/177-how-it-all-started{/}?",
+      "destination": "/about/#history",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/178-are-you-ready-to-transform-your-life{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/182-improve-your-life-today{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/185-today{/}?",
+      "destination": "/about/#history",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/225-madison-s-mission{/}?",
+      "destination": "/stories/madisons-mission/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/238-2019-to-2025-strategic-plan{/}?",
+      "destination": "/about/#records",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/26-key-staff{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/26-key-staff/193-mona-montoya{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/26-key-staff/194-stephanie-walker{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/26-key-staff/195-sedro-martinez{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/26-key-staff/196-peter-maisel{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/26-key-staff/212-juree-dowd{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/26-key-staff/44-corry-higbee{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/76-board-members{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/76-board-members/186-bob-case{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/76-board-members/187-b-joe-musso{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/76-board-members/188-mark-ohlsen{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/76-board-members/189-jerry-cordova{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/76-board-members/190-harry-tournay{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/76-board-members/191-annie-ronquillo{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/76-board-members/192-sandy-romero{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/76-board-members/216-roger-ganger{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/76-board-members/217-lynne-bauer{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/76-board-members/294-tarrah-lowry{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/76-board-members/295-elizabeth-perko{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/career-opportunities{/}?",
+      "destination": "/about/#careers",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/career-opportunities/301-career-opportunities{/}?",
+      "destination": "/about/#careers",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/community-impact{/}?",
+      "destination": "/what-we-do/#impact",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/flash-alert{/}?",
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/guardian-angel{/}?",
+      "destination": "/stories/guardian-angel-rescue-mission/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/madisons-mission{/}?",
+      "destination": "/stories/madisons-mission/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events{/}?",
+      "destination": "/stories/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/214-jordan-miranda-memorial-foundation-donation{/}?",
+      "destination": "/stories/jordan-miranda-memorial-foundation-donation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/215-kidz-day{/}?",
+      "destination": "/stories/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/218-birthday-celebration-in-honor-of-lucille-wilson{/}?",
+      "destination": "/stories/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/234-feeding-the-5-000-hoping-to-do-even-more-for-puebloans{/}?",
+      "destination": "/stories/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/235-little-caesars-love-kitchen{/}?",
+      "destination": "/stories/little-caesars-love-kitchen/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/236-xcel-energy-united-way-campaign-kickof{/}?",
+      "destination": "/stories/xcel-energy-united-way-campaign-kickof/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/237-pueblo-cooperative-care-center-welcomes-rev-dr-kathleen-bishop{/}?",
+      "destination": "/stories/pueblo-cooperative-care-center-welcomes-rev-dr-kathleen-bishop/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/252-ready-for-halloween{/}?",
+      "destination": "/stories/ready-for-halloween/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/262-a-gift-to-our-community{/}?",
+      "destination": "/stories/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/263-rocky-mountain-realty{/}?",
+      "destination": "/stories/rocky-mountain-realty/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/264-encompass-health{/}?",
+      "destination": "/stories/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/265-thanksgiving-foods-donated-by-intervention-community-corrections-services-iccs{/}?",
+      "destination": "/stories/thanksgiving-foods-donated-by-intervention-community-corrections-services-iccs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/266-pueblo-cooperative-care-center-has-joined-forces-with-a-caring-pregnancy-center{/}?",
+      "destination": "/stories/pueblo-cooperative-care-center-has-joined-forces-with-a-caring-pregnancy-center/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/267-donation-of-20-backpacks-filled-with-personal-hygiene-supplies{/}?",
+      "destination": "/stories/donation-of-20-backpacks-filled-with-personal-hygiene-supplies/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/268-the-retired-math-teacher-s{/}?",
+      "destination": "/stories/the-retired-math-teacher-s/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/282-the-joys-of-christmas-in-2018{/}?",
+      "destination": "/stories/the-joys-of-christmas-in-2018/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/283-oorah-brings-hope-to-pueblo-county-children-at-christmas{/}?",
+      "destination": "/stories/oorah-brings-hope-to-pueblo-county-children-at-christmas/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/285-pueblo-cooperative-care-center-honored-by-care-and-share{/}?",
+      "destination": "/stories/pueblo-cooperative-care-center-honored-by-care-and-share/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/288-coat-drive{/}?",
+      "destination": "/stories/coat-drive/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/292-belmont-peace-ambassadors{/}?",
+      "destination": "/stories/belmont-peace-ambassadors/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/296-gracelife-church-rises-above{/}?",
+      "destination": "/stories/gracelife-church-rises-above/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/297-ride-on-shane-and-aaron{/}?",
+      "destination": "/stories/ride-on-shane-and-aaron/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/298-it-s-hard-to-stop-a-trane{/}?",
+      "destination": "/stories/its-hard-to-stop-a-trane/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/299-rocky-mountain-realty-brings-easter-blessings{/}?",
+      "destination": "/stories/rocky-mountain-realty-brings-easter-blessings/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/302-tabor-lutheran-superkids{/}?",
+      "destination": "/stories/tabor-lutheran-superkids/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/303-pueblo-biker-s-unite-with-kids{/}?",
+      "destination": "/stories/pueblo-bikers-unite-with-kids/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/307-assurance-wireless-comes-to-pccc{/}?",
+      "destination": "/stories/assurance-wireless-comes-to-pccc/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/308-girl-s-on-the-run{/}?",
+      "destination": "/stories/girls-on-the-run/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/news-events/309-power-up-for-literacy{/}?",
+      "destination": "/stories/power-up-for-literacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/nutrition-on-wheels{/}?",
+      "destination": "/get-help/#now",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/our-partners{/}?",
+      "destination": "/about/#partners",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/our-partners/epic-pueblo{/}?",
+      "destination": "/about/#partners",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/our-partners/united-way{/}?",
+      "destination": "/about/#partners",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/our-team{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/power-up-kidz-sacks{/}?",
+      "destination": "/stories/power-up-kidz-sacks/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/power-up-kidz-sacks/226-power-up-kidz-sacks{/}?",
+      "destination": "/stories/power-up-kidz-sacks/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/strategic-plan{/}?",
+      "destination": "/about/#records",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/tp-challenge{/}?",
+      "destination": "/stories/toilet-paper-challenge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/upcoming-events{/}?",
+      "destination": "/stories/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/volunteers{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/aboutus.htm{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/assistance-request-form{/}?",
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/atom.xml{/}?",
+      "destination": "/stories/",
+      "statusCode": 301
+    },
+    {
+      "source": "/board-welcome{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/boardmembers.htm{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/uncategorized{/}?",
+      "destination": "/stories/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cct.google{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/comments/feed{/}?",
+      "destination": "/stories/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact-us{/}?",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donations{/}?",
+      "destination": "/give/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donations.htm{/}?",
+      "destination": "/give/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donations/2020-us-census{/}?",
+      "destination": "/stories/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donations/2020-us-census/306-2020-us-census{/}?",
+      "destination": "/stories/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donations/blueprint-to-end-hunger{/}?",
+      "destination": "/stories/blueprint-to-end-hunger/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donations/host-an-event{/}?",
+      "destination": "/volunteer/#groups",
+      "statusCode": 301
+    },
+    {
+      "source": "/donations/mobile-showers{/}?",
+      "destination": "/get-help/#showers",
+      "statusCode": 301
+    },
+    {
+      "source": "/donations/volunteers{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donations/volunteers/110-pueblo-cooperative-care-center-is-committed-to-bridge-hunger-and-poverty-by-serving-individuals-and-families-in-pueblo-county-with-compassionate-supportive-services{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donations/volunteers/47-careers-additional-info{/}?",
+      "destination": "/volunteer/#roles",
+      "statusCode": 301
+    },
+    {
+      "source": "/donations/volunteers/47-careers-additional-info/114-food-sorter{/}?",
+      "destination": "/volunteer/#food-sorter",
+      "statusCode": 301
+    },
+    {
+      "source": "/donations/volunteers/47-careers-additional-info/115-interviewer{/}?",
+      "destination": "/volunteer/#client-interviewer",
+      "statusCode": 301
+    },
+    {
+      "source": "/donations/volunteers/47-careers-additional-info/116-intake{/}?",
+      "destination": "/volunteer/#client-intake",
+      "statusCode": 301
+    },
+    {
+      "source": "/donations/volunteers/47-careers-additional-info/197-clothing-room-sorter{/}?",
+      "destination": "/volunteer/#clothing-sorter",
+      "statusCode": 301
+    },
+    {
+      "source": "/donations/volunteers/47-careers-additional-info/198-food-pantry-server{/}?",
+      "destination": "/volunteer/#food-pantry-server",
+      "statusCode": 301
+    },
+    {
+      "source": "/donations/volunteers/47-careers-additional-info/199-food-pantry-sacker{/}?",
+      "destination": "/volunteer/#food-pantry-sacker",
+      "statusCode": 301
+    },
+    {
+      "source": "/donations/volunteers/47-careers-additional-info/200-driver-and-warehouse-support{/}?",
+      "destination": "/volunteer/#driver-and-warehouse-support",
+      "statusCode": 301
+    },
+    {
+      "source": "/donations/volunteers/47-careers-additional-info/201-warehouse-support{/}?",
+      "destination": "/volunteer/#warehouse-support",
+      "statusCode": 301
+    },
+    {
+      "source": "/donations/volunteers/47-careers-additional-info/219-olive-s-closet-clothing-room{/}?",
+      "destination": "/volunteer/#olives-closet",
+      "statusCode": 301
+    },
+    {
+      "source": "/donations/volunteers/47-careers-additional-info/220-data-entry-and-reporting{/}?",
+      "destination": "/volunteer/#data-entry-and-reporting",
+      "statusCode": 301
+    },
+    {
+      "source": "/donations/volunteers/47-careers-additional-info/221-community-service{/}?",
+      "destination": "/volunteer/#community-service",
+      "statusCode": 301
+    },
+    {
+      "source": "/donations/volunteers/47-careers-additional-info/222-senior-employment{/}?",
+      "destination": "/volunteer/#senior-employment",
+      "statusCode": 301
+    },
+    {
+      "source": "/donations/volunteers/47-careers-additional-info/223-churches-and-youth-ministries{/}?",
+      "destination": "/volunteer/#churches-and-youth-ministries",
+      "statusCode": 301
+    },
+    {
+      "source": "/donations/volunteers/47-careers-additional-info/224-school-projects{/}?",
+      "destination": "/volunteer/#churches-and-youth-ministries",
+      "statusCode": 301
+    },
+    {
+      "source": "/feed.xml{/}?",
+      "destination": "/stories/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feed{/}?",
+      "destination": "/stories/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feeds/all.atom.xml{/}?",
+      "destination": "/stories/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help",
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help//get-help/258-guardian-angel-rescue-mission{/}?",
+      "destination": "/stories/guardian-angel-rescue-mission/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/get-help/258-guardian-angel-rescue-mission{/}?",
+      "destination": "/stories/guardian-angel-rescue-mission/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/258-guardian-angel-rescue-mission{/}?",
+      "destination": "/stories/guardian-angel-rescue-mission/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/284-federal-shutdown-page-content{/}?",
+      "destination": "/get-help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/agency-resources{/}?",
+      "destination": "/get-help/#other-help",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/debt-assistance{/}?",
+      "destination": "/get-help/#other-help",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/debt-assistance/300-do-you-need-help-paying-your-bills{/}?",
+      "destination": "/get-help/#other-help",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/food-resources{/}?",
+      "destination": "/get-help/#food",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/mobile-showers{/}?",
+      "destination": "/get-help/#showers",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/now-homebound{/}?",
+      "destination": "/get-help/#now",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help/supportive-services{/}?",
+      "destination": "/get-help/#other-help",
+      "statusCode": 301
+    },
+    {
+      "source": "/hello-world{/}?",
+      "destination": "/stories/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.htm{/}?",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html{/}?",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.php{/}?",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.xml{/}?",
+      "destination": "/stories/",
+      "statusCode": 301
+    },
+    {
+      "source": "/login-form{/}?",
+      "destination": "/admin/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mission.htm{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/oursupporters.htm{/}?",
+      "destination": "/about/#partners",
+      "statusCode": 301
+    },
+    {
+      "source": "/password-reset{/}?",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pdf/2007annualreport.pdf{/}?",
+      "destination": "/about/#records",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy-policy{/}?",
+      "destination": "/privacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/programs.htm{/}?",
+      "destination": "/what-we-do/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sitemap.rss{/}?",
+      "destination": "/stories/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sitemap.xml{/}?",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/slideshow.htm{/}?",
+      "destination": "/stories/",
+      "statusCode": 301
+    },
+    {
+      "source": "/socks.pdf{/}?",
+      "destination": "/give/goods/",
+      "statusCode": 301
+    },
+    {
+      "source": "/stylesheet1{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tp-challenge-business-division{/}?",
+      "destination": "/stories/toilet-paper-challenge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tp-challenge-church-division{/}?",
+      "destination": "/stories/toilet-paper-challenge/",
+      "statusCode": 301
+    },
+    {
+      "source": "/username-reminder-request{/}?",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteering.htm{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-login.php{/}?",
+      "destination": "/admin/",
+      "statusCode": 301
+    }
+  ]
+}

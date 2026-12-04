@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaGroup from '../components/CtaGroup.astro';
+import { site } from '../lib/site';
+---
+<Base title="Page not found" description="This page could not be found.">
+  <section class="page-hero">
+    <div class="wrap head">
+      <h1>We could not find that page.</h1>
+      <p class="lede">If you need help, call <a href={site.phoneHref}>{site.phone}</a> or come to {site.address}, {site.hours.days.replace('Open ', '')}, {site.hours.time}.</p>
+      <CtaGroup class="mt-24" context="404" items={[
+        { label: 'Get help', href: '/get-help/', role: 'help', rank: 1, size: 'lg' },
+        { label: 'Give a gift', href: '/give/', role: 'give', rank: 2, size: 'lg' },
+        { label: 'Home', href: '/', role: 'act', rank: 3 },
+      ]} />
+    </div>
+  </section>
+</Base>

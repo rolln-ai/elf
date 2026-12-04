@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Impact from '../components/Impact.astro';
+import CtaGroup from '../components/CtaGroup.astro';
+import { site, impact, photo, give } from '../lib/site';
+const wb = (p: string, ts: string) => `https://web.archive.org/web/${ts}/http://cooperativecare.org${p}`;
+const records = [
+  { label: '2016 annual report', href: wb('/2016-annual-report.pdf', '20170215082908') },
+  { label: '2015 Form 990', href: wb('/2015-990.pdf', '20170215023630') },
+  { label: '2015 audit', href: wb('/AUDIT-2015.pdf', '20170215004504') },
+  { label: '2012 annual report', href: wb('/2012ANNUALREPORT.pdf', '20160423173227') },
+  { label: '2012 audit', href: wb('/AUDIT-2012.pdf', '20160423154519') },
+  { label: '2011 annual report', href: wb('/2011ANNUALREPORT.pdf', '20121030144734') },
+  { label: '2010 Form 990', href: wb('/2010_990.pdf', '20121030142757') },
+  { label: '2010 audit', href: wb('/AUDIT_2010.pdf', '20121030152417') },
+  { label: 'July 2012 newsletter', href: wb('/JULY2012NEWSLETTER.pdf', '20121030141444') },
+];
+---
+<Base title="About" current="/about/" description="Established in 1982 by five local churches and Colorado Fuel & Iron, Pueblo Cooperative Care Center is the largest emergency food resource in southern Colorado.">
+  <section class="page-hero">
+    <div class="wrap split">
+      <div>
+        <h1>Our services are provided in an atmosphere of love, hope and purpose.</h1>
+        <p class="lede">Pueblo Cooperative Care Center is a community faith-based organization with a mission to prevent hunger and improve the quality of life to citizens residing in Pueblo County.</p>
+        <CtaGroup class="mt-24" context="about hero" items={[
+          { label: 'Give a gift', href: '/give/', role: 'give', rank: 1, size: 'lg' },
+          { label: 'Get help', href: '/get-help/', role: 'help', rank: 2, size: 'lg' },
+          { label: 'Stories from 2018 and 2019', href: '/stories/', role: 'act', rank: 3 },
+        ]} />
+      </div>
+      <figure class="photo">
+        <Image src={photo('staff.jpg')} alt="Four women from the center's staff smiling together in the office." widths={[370]} sizes="(min-width: 1000px) 370px, 100vw" loading="eager" />
+        <figcaption>Center staff. Photo: Pueblo Cooperative Care Center</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section on-kraft story rule-top" id="history" aria-labelledby="history-title">
+    <div class="wrap split split--wide">
+      <div class="prose">
+        <h2 id="history-title" style="margin-top:0">Established by five local churches and Colorado Fuel &amp; Iron Corporation.</h2>
+        <p>In 1982, Pueblo Cooperative Care Center was established to provide emergency services to less fortunate individuals in the Pueblo community. The Center was founded as and remains a faith-based emergency crisis center. It was established by five local churches and Colorado Fuel &amp; Iron Corporation (CF&amp;I) as an emergency food assistance program to address the needs of over 800 families (2,000 individuals) who were devastated by a loss of employment.</p>
+        <p>CF&amp;I (later EVRAZ Rocky Mountain Steel, and since 2025 Rocky Mountain Steel) reduced their workforce by up to 1,000 employees weekly. These individuals relied heavily on CF&amp;I for employment and stability as did the Pueblo community. In addition, Colorado's statewide recession was challenging to Pueblo as the city’s lifeblood was manufacturing. Pueblo endured eight consecutive years of double digit unemployment and the community population dropped by nearly 10%.</p>
+        <p>Pueblo survived and so did Pueblo Cooperative Care Center which now has support from over 60 churches of multiple denominations, businesses, corporations, foundations, government, civic organizations and individuals.</p>
+        <p>Pueblo Cooperative Care Center is known as the central hub for individuals in crisis and is now the largest emergency food resource in southern Colorado.</p>
+      </div>
+      <figure class="photo">
+        <Image src={photo('team.jpg')} alt="A large group of Pueblo Cooperative Care Center staff, volunteers and supporters standing together outside." widths={[600, 1200]} sizes="(min-width: 1000px) 384px, 100vw" loading="lazy" />
+        <figcaption>Photo: Pueblo Cooperative Care Center</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <Impact all />
+
+  <section class="section on-ice rule-top" id="partners" aria-labelledby="partner-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="partner-title">You are invited to partner with us at any level you are comfortable.</h2>
+        <p style="margin-top:16px">Pray for our success, take a tour, volunteer, contribute, advocate for those in need and share in God's ministry of love. Everything we do is reflected in our name and we are thankful for the community trust and support we continue to receive.</p>
+        <p style="margin-top:16px">Pueblo Cooperative Care Center is proud to be a United Way of Pueblo County agency.</p>
+        <CtaGroup class="mt-24" context="partner" items={[
+          { label: 'Give a gift', href: '/give/', role: 'give', rank: 1 },
+          { label: 'Volunteer', href: '/volunteer/', role: 'act', rank: 2 },
+        ]} />
+      </div>
+      <div id="records">
+        <h2 style="font-size:1.625rem">Reports and records.</h2>
+        <p style="margin-top:12px">Estimated direct community impact in {impact.year}: {impact.estimate}.</p>
+        <ul class="ft__list list-plain" style="margin-top:12px">
+          <li><a href={give.profileUrl}>Our Colorado Gives profile</a>: mission, programs and our {impact.year} impact</li>
+          <li><a href="https://projects.propublica.org/nonprofits/organizations/840913793">IRS Form 990 filings</a> (ProPublica Nonprofit Explorer, EIN {site.ein})</li>
+        </ul>
+        <details class="archive" style="margin-top:16px">
+          <summary>Historical archive, 2010 to 2016 (Internet Archive copies)</summary>
+          <ul class="ft__list list-plain">
+            {records.map((r) => <li><a href={r.href}>{r.label}</a> (PDF)</li>)}
+          </ul>
+        </details>
+        <p id="careers" style="margin-top:24px"><b>Careers.</b> Pueblo Cooperative Care Center looks for enthusiastic and energetic individuals who are passionate about serving Pueblo County in our mission. Call <a href={site.phoneHref}>{site.phone}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a> to ask about openings.</p>
+      </div>
+    </div>
+  </section>
+</Base>

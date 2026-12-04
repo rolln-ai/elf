@@ -1,0 +1,37 @@
+---
+// A chooser: three audience paths of equal weight, so all three buttons are
+// secondary (outlined) in their role colour, and the whole card is the link.
+import { Image } from 'astro:assets';
+import { photo, site } from '../lib/site';
+---
+<section class="section on-ice rule-top" aria-labelledby="doors-title">
+  <div class="wrap">
+    <h2 class="visually-hidden" id="doors-title">Get help, give or volunteer</h2>
+    <div class="doors">
+      <article class="door is-card">
+        <div class="door__media"><Image src={photo('girl-with-sack.jpg')} class="pos-top" alt="A smiling girl holds a paper grocery sack inside the center." widths={[400, 800]} sizes="(min-width: 1000px) 384px, 100vw" /></div>
+        <div class="door__body">
+          <h3>I need help.</h3>
+          <p>Food, clothing, ID vouchers, prescriptions, bus tokens and showers. {site.hours.days}, {site.hours.time}.</p>
+          <a class="btn btn--help btn--outline btn--wide card-link" href="/get-help/">Get help</a>
+        </div>
+      </article>
+      <article class="door is-card">
+        <div class="door__media"><Image src={photo('trunk.jpg')} alt="A donor loads a box of food into a car trunk at the center." widths={[400, 800]} sizes="(min-width: 1000px) 384px, 100vw" /></div>
+        <div class="door__body">
+          <h3>I want to give.</h3>
+          <p>Your generous donation will help us fund our mission.</p>
+          <a class="btn btn--give btn--outline btn--wide card-link" href="/give/">Give a gift</a>
+        </div>
+      </article>
+      <article class="door is-card">
+        <div class="door__media"><Image src={photo('volunteers.jpg')} alt="A group of smiling volunteers in matching blue shirts at the center." widths={[400, 800]} sizes="(min-width: 1000px) 384px, 100vw" /></div>
+        <div class="door__body">
+          <h3>I want to volunteer.</h3>
+          <p>Call us to take a tour, volunteer, contribute, advocate for those in need and share in our community ministry.</p>
+          <a class="btn btn--act btn--outline btn--wide card-link" href="/volunteer/">Volunteer</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

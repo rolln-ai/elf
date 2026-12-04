@@ -14,7 +14,7 @@ const totals = await getTotals();
 const featured = await getFeatured();
 const site = Astro.site!.href.replace(/\/$/, '');
 
-const title = 'Elf Day: 31 Colorado Front Range nonprofit websites, rebuilt as gifts';
+const title = 'Elf Days: 31 Colorado Front Range nonprofit websites, rebuilt as gifts';
 const description =
   'Every day in December 2026, one Colorado Front Range nonprofit gets its website rebuilt from scratch with its own words and photos. Unwrap each day for the before and after, the demo, the open-source repo, and the AI tokens it took.';
 
@@ -23,7 +23,7 @@ const jsonLd = [
   {
     '@type': 'WebSite',
     '@id': `${site}/#website`,
-    name: 'Elf Day',
+    name: 'Elf Days',
     url: `${site}/`,
     description,
     inLanguage: 'en-US',
@@ -37,7 +37,7 @@ const jsonLd = [
   },
   {
     '@type': 'ItemList',
-    name: 'Elf Day 2026 calendar',
+    name: 'Elf Days 2026 calendar',
     numberOfItems: open.length,
     itemListElement: open.map((d, i) => ({
       '@type': 'ListItem',
@@ -64,7 +64,7 @@ const fPublished = featured?.status === 'published';
   title={title}
   description={description}
   og={homeOgPath(totals)}
-  ogAlt="Elf Day share card: the words Elf Day on a kraft shop sign, and wrapped parcels on a windowsill in front of a workshop window that looks out on the Front Range at night."
+  ogAlt="Elf Days share card: the words Elf Days on a kraft shop sign, and wrapped parcels on a windowsill in front of a workshop window that looks out on the Front Range at night."
   jsonLd={jsonLd}
 >
   <section class="hero room" id="top" aria-labelledby="hero-title">
@@ -105,7 +105,7 @@ const fPublished = featured?.status === 'published';
         <span class="twine" aria-hidden="true"></span>
         <div class="elf elf--sign"><ShelfElf /></div>
         <h1 id="hero-title">
-          <span class="h1-main">Elf Day</span><span class="visually-hidden">: </span>
+          <span class="h1-main">Elf Days</span><span class="visually-hidden">: </span>
           <span class="h1-sub">31 Front Range nonprofit websites, rebuilt as gifts</span>
         </h1>
         <p class="sign-foot">December 2026, Colorado</p>

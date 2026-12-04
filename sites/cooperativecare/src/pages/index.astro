@@ -1,34 +1,10 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Sign from '../components/Sign.astro';
-import CtaGroup from '../components/CtaGroup.astro';
+import Hero from '../components/Hero.astro';
 import HomeRest from '../components/HomeRest.astro';
-import { photo, give, stillOn, site } from '../lib/site';
-const day = stillOn(give.givesDay);
 ---
 <Base title="Home" description="Food, clothing, ID vouchers, prescriptions, bus tokens and showers for people in Pueblo County. Open Monday to Thursday, 9am to 1pm, at 326 West 8th Street.">
-  <section class="hero">
-    <div class="wrap grid">
-      <figure class="hero__fig">
-        <div class="hero__frame">
-          <Image src={photo('family-right.jpg')} alt="Two girls laugh beside a small boy holding a case of ramen outside the center, with grocery bags in hand." widths={[390, 502]} sizes="(min-width: 1000px) 400px, 100vw" loading="eager" fetchpriority="high" />
-        </div>
-        <Sign />
-        <figcaption class="hero__credit">Photo: Pueblo Cooperative Care Center</figcaption>
-      </figure>
-      <div class="hero__words">
-        <h1>We do something every day that brings people closer to a better tomorrow.</h1>
-        <p class="lede">We are a community faith-based organization with a mission to prevent hunger and improve the quality of life to citizens residing in Pueblo County. Our center is the largest non-profit emergency assistance program in southern Colorado.</p>
-        <CtaGroup class="hero__ctas" context="home hero" items={[
-          { label: 'Get help', href: '/get-help/', role: 'help', rank: 1, size: 'lg' },
-          { label: 'Give a gift', href: '/give/', role: 'give', rank: 2, size: 'lg' },
-          { label: `Call ${site.phone}`, href: site.phoneHref, role: 'help', rank: 3 },
-        ]} />
-        {day && <p class="hero__day" data-until={give.givesDay.until}>{give.givesDay.day} {give.givesDay.match}</p>}
-      </div>
-    </div>
-  </section>
+  <Hero />
 
   <HomeRest />
 </Base>

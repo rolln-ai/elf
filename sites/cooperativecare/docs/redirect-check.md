@@ -1,18 +1,18 @@
 # Redirect check
 
-Checked Dec 4, 2026, 3:08 PM (America/Denver) against https://cooperativecare.elf.rolln.ai with `node scripts/check-redirects.mjs https://cooperativecare.elf.rolln.ai`.
+Checked Dec 4, 2026, 3:22 PM (America/Denver) against https://cooperativecare.elf.rolln.ai with `node scripts/check-redirects.mjs https://cooperativecare.elf.rolln.ai`.
 
 
 ## Summary
 
-- Old paths inventoried in [url-map.csv](url-map.csv): **163**
-- Status breakdown: **2 kept**, **161 301**, **0 410**
+- Old paths inventoried in [url-map.csv](url-map.csv): **166**
+- Status breakdown: **2 kept**, **164 301**, **0 410**
 - Unmapped paths: **0**
-- Requests made: **289** (each path as published, plus its opposite trailing-slash form where that applies)
-- Passed: **287**
+- Requests made: **295** (each path as published, plus its opposite trailing-slash form where that applies)
+- Passed: **293**
 - Failed: **0**
 - Platform exceptions (Vercel collapses `//` with a 308 first, then one 301): **2** requests for /get-help//get-help/258-guardian-angel-rescue-mission
-- Redirects that land on the homepage: **3** (requests for /index.htm, /index.html, /index.php, which was itself a homepage URL)
+- Redirects that land on the homepage: **9** (requests for /hero-a/, /hero-b/, /hero-c/, /index.htm, /index.html, /index.php, which was itself a homepage URL)
 - Platform 308s (trailing-slash normalisation instead of a 301): **0**
 
 A pass means one of three outcomes:
@@ -25,7 +25,7 @@ A pass means one of three outcomes:
 
 | Source | Paths |
 | --- | ---: |
-| map | 163 |
+| map | 166 |
 
 Not inventoried on purpose (see docs/inventory.md and HANDOFF.md):
 

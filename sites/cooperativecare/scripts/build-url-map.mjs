@@ -6,6 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const paths = fs.readFileSync('docs/old-urls.txt', 'utf8').split('\n').filter(Boolean);
+// Demo-only preview routes that were retired (v6 hero options, Dec 4, 2026).
+const retired = fs.existsSync('docs/retired-preview-urls.txt') ? fs.readFileSync('docs/retired-preview-urls.txt', 'utf8').split('\n').filter(Boolean) : [];
 const live = new Map();
 if (fs.existsSync('docs/live-status.csv')) {
   for (const line of fs.readFileSync('docs/live-status.csv', 'utf8').split('\n').slice(1).filter(Boolean)) {
@@ -131,6 +133,7 @@ const exact = {
   '/stylesheet1': ['301', '/about/', 'Not a real page (an old stylesheet reference); About is the nearest general page'],
 };
 const rows = [['old_path', 'status_now', 'status', 'new_path', 'notes']];
+for (const p of retired) rows.push([p, 'demo preview', '301', '/', 'Retired hero-option preview; option B became the home hero (v7)']);
 for (const p of paths) {
   let r = exact[p];
   if (!r && stories.has(p)) r = ['301', stories.get(p), 'Story kept with its text'];

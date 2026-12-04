@@ -1,24 +1,11 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Sign from '../components/Sign.astro';
-import Doors from '../components/Doors.astro';
-import Impact from '../components/Impact.astro';
-import VideoFeature from '../components/VideoFeature.astro';
-import Services from '../components/Services.astro';
-import GiveField from '../components/GiveField.astro';
-import StoryBlock from '../components/StoryBlock.astro';
-import StoryCards from '../components/StoryCards.astro';
-import Visit from '../components/Visit.astro';
 import CtaGroup from '../components/CtaGroup.astro';
+import HomeRest from '../components/HomeRest.astro';
 import { photo, give, stillOn, site } from '../lib/site';
 const day = stillOn(give.givesDay);
-
-const stories = (await getCollection('stories'))
-  .filter((s) => s.data.image)
-  .sort((a, b) => +b.data.date - +a.data.date)
-  .slice(0, 3);
 ---
 <Base title="Home" description="Food, clothing, ID vouchers, prescriptions, bus tokens and showers for people in Pueblo County. Open Monday to Thursday, 9am to 1pm, at 326 West 8th Street.">
   <section class="hero">
@@ -43,38 +30,5 @@ const stories = (await getCollection('stories'))
     </div>
   </section>
 
-  <Doors />
-
-  <Impact />
-
-  <VideoFeature title="Hear from a Nutrition On Wheels client." ctas={[
-    { label: 'Give a gift', href: '/give/', role: 'give', rank: 1 },
-    { label: 'About Nutrition On Wheels', href: '/get-help/#now', role: 'act', rank: 3 },
-  ]} />
-
-  <section class="section on-white rule-top" aria-labelledby="services-title">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="services-title">We offer the following types of services.</h2>
-        <p class="lede">If you are in need of food assistance we are here to help.</p>
-      </div>
-      <Services />
-    </div>
-  </section>
-
-  <GiveField />
-
-  <StoryBlock />
-
-  <section class="section on-ice rule-top" aria-labelledby="stories-title">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="stories-title">We make a difference, and you can make a difference too.</h2>
-      </div>
-      <StoryCards items={stories} />
-      <CtaGroup class="mt-36" context="stories section" items={[{ label: 'All stories from 2018 and 2019', href: '/stories/', role: 'act', rank: 2 }]} />
-    </div>
-  </section>
-
-  <Visit />
+  <HomeRest />
 </Base>

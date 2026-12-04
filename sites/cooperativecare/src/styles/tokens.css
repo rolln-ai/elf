@@ -17,17 +17,18 @@
   font-style: normal;
   font-display: swap;
 }
-/* Fallbacks. The size-adjust values are starting points: measure against the real files in Chrome and correct them. */
+/* Fallbacks. size-adjust measured in Chrome on Dec 4, 2026 (canvas width of the hero copy at 100px):
+   Besley 600 / Georgia bold = 1.011, Figtree 400 / Arial = 1.009. Keeps the font swap from shifting layout. */
 @font-face {
   font-family: "Besley Fallback";
   src: local("Georgia"), local("Noto Serif"), local("Times New Roman");
   font-weight: 700;
-  size-adjust: 108%;
+  size-adjust: 101%;
 }
 @font-face {
   font-family: "Figtree Fallback";
   src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
-  size-adjust: 99%;
+  size-adjust: 101%;
 }
 
 :root {

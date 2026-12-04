@@ -166,6 +166,36 @@ for (const [w, path] of [[1440, '/'], [1280, '/'], [1024, '/'], [768, '/'], [430
   check(`play plate on ${path} at ${w}`, m.text.startsWith('Play the video') && (m.left > 0.36 || m.top > 0.56) && m.h >= 48, `${Math.round(m.w)}x${Math.round(m.h)}px at ${Math.round(m.left * 100)}% across, ${Math.round(m.top * 100)}% down`);
   await ctx.close();
 }
+// Hero options A, B, C (v6, docs/hero-options.md). For each option and size:
+// no text, button or hours element touches any photo; the family photo is
+// width-fit and anchored to the top so every face is whole (lowest face, the
+// boy's chin, at y=395 of 927); on desktop the H1, lede, both CTAs, the hours
+// and the Colorado Gives Day line are on the first screen; on phones both CTAs are.
+for (const v of ['a', 'b', 'c']) {
+  for (const [w, h] of [[1024, 700], [1440, 900], [1920, 1080], [390, 844], [320, 640]]) {
+    const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 700, hasTouch: w < 700, reducedMotion: 'reduce' });
+    const p = await ctx.newPage();
+    await p.goto(`${base}/hero-${v}/`, { waitUntil: 'networkidle' });
+    const m = await p.evaluate(() => {
+      const hx = document.querySelector('.hx');
+      const R = (e) => e.getBoundingClientRect();
+      const hit = (a, b) => !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
+      const imgs = [...hx.querySelectorAll('img')].filter((i) => R(i).width > 0);
+      const parts = [...hx.querySelectorAll('h1, .hx__lede, .hx__ctas .btn, .hx__hours, .hx__where, .hx-c__rows, .hx__day')].filter((e) => R(e).width > 0);
+      const overlaps = parts.filter((e) => imgs.some((i) => hit(R(e), R(i)))).map((e) => e.className || e.tagName);
+      const fam = imgs.find((i) => i.currentSrc.includes('family-right')); const f = R(fam);
+      const faces = f.width / f.height >= 502 / 927 && f.height >= 395 * (f.width / 502) && /\s0(px|%)$/.test(getComputedStyle(fam).objectPosition);
+      const bottom = (sel) => { const e = hx.querySelector(sel); return e && R(e).width > 0 ? R(e).bottom : null; };
+      const need = ['h1', '.hx__lede', '.hx__ctas', '.hx__hours, .hx-c__rows', '.hx__day'];
+      const below = need.filter((sel) => (bottom(sel) ?? Infinity) > innerHeight);
+      return { overlaps, faces, below, ctasBottom: bottom('.hx__ctas'), h: innerHeight };
+    });
+    const desktop = w >= 1000;
+    const firstScreen = desktop ? m.below.length === 0 : m.ctasBottom <= m.h;
+    check(`hero ${v.toUpperCase()} at ${w}x${h}: faces whole, nothing on the photo, ${desktop ? 'everything incl. Gives Day line' : 'both CTAs'} on the first screen`, m.overlaps.length === 0 && m.faces && firstScreen, JSON.stringify({ overlaps: m.overlaps, faces: m.faces, below: m.below, ctasBottom: Math.round(m.ctasBottom) }));
+    await ctx.close();
+  }
+}
 await b.close();
 writeFileSync('docs/interactions.json', JSON.stringify({ base, date: new Date().toISOString(), results }, null, 2));
 const bad = results.filter((r) => !r.ok).length;

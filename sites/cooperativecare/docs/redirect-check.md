@@ -1,6 +1,6 @@
 # Redirect check
 
-Checked Dec 4, 2026, 2:29 PM (America/Denver) against https://cooperativecare.elf.rolln.ai with `node scripts/check-redirects.mjs https://cooperativecare.elf.rolln.ai`.
+Checked Dec 4, 2026, 3:08 PM (America/Denver) against https://cooperativecare.elf.rolln.ai with `node scripts/check-redirects.mjs https://cooperativecare.elf.rolln.ai`.
 
 
 ## Summary

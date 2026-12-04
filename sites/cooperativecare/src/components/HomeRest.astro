@@ -1,0 +1,52 @@
+---
+// Everything on the home page below the hero, shared by / and the hero option
+// pages (/hero-a/, /hero-b/, /hero-c/; docs/hero-options.md).
+import { getCollection } from 'astro:content';
+import Doors from './Doors.astro';
+import Impact from './Impact.astro';
+import VideoFeature from './VideoFeature.astro';
+import Services from './Services.astro';
+import GiveField from './GiveField.astro';
+import StoryBlock from './StoryBlock.astro';
+import StoryCards from './StoryCards.astro';
+import Visit from './Visit.astro';
+import CtaGroup from './CtaGroup.astro';
+const stories = (await getCollection('stories'))
+  .filter((s) => s.data.image)
+  .sort((a, b) => +b.data.date - +a.data.date)
+  .slice(0, 3);
+---
+  <Doors />
+
+  <Impact />
+
+  <VideoFeature title="Hear from a Nutrition On Wheels client." ctas={[
+    { label: 'Give a gift', href: '/give/', role: 'give', rank: 1 },
+    { label: 'About Nutrition On Wheels', href: '/get-help/#now', role: 'act', rank: 3 },
+  ]} />
+
+  <section class="section on-white rule-top" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="services-title">We offer the following types of services.</h2>
+        <p class="lede">If you are in need of food assistance we are here to help.</p>
+      </div>
+      <Services />
+    </div>
+  </section>
+
+  <GiveField />
+
+  <StoryBlock />
+
+  <section class="section on-ice rule-top" aria-labelledby="stories-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="stories-title">We make a difference, and you can make a difference too.</h2>
+      </div>
+      <StoryCards items={stories} />
+      <CtaGroup class="mt-36" context="stories section" items={[{ label: 'All stories from 2018 and 2019', href: '/stories/', role: 'act', rank: 2 }]} />
+    </div>
+  </section>
+
+  <Visit />

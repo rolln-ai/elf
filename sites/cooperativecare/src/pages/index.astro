@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import Sign from '../components/Sign.astro';
 import Doors from '../components/Doors.astro';
 import Impact from '../components/Impact.astro';
-import Video from '../components/Video.astro';
+import VideoFeature from '../components/VideoFeature.astro';
 import Services from '../components/Services.astro';
 import GiveField from '../components/GiveField.astro';
 import StoryBlock from '../components/StoryBlock.astro';
@@ -47,18 +47,10 @@ const stories = (await getCollection('stories'))
 
   <Impact />
 
-  <section class="section on-ice rule-top" aria-labelledby="now-title">
-    <div class="wrap">
-      <div class="head"><h2 id="now-title">Hear from a Nutrition On Wheels client.</h2></div>
-      <div class="video-wide">
-        <Video id="zlm5OfIrEBk" title="NOW Client Testimonial" poster="video-now.jpg" alt="A Nutrition On Wheels client stands at her open refrigerator at home." />
-      </div>
-      <CtaGroup class="mt-24" context="video section" items={[
-        { label: 'Give a gift', href: '/give/', role: 'give', rank: 1 },
-        { label: 'About Nutrition On Wheels', href: '/get-help/#now', role: 'act', rank: 3 },
-      ]} />
-    </div>
-  </section>
+  <VideoFeature title="Hear from a Nutrition On Wheels client." ctas={[
+    { label: 'Give a gift', href: '/give/', role: 'give', rank: 1 },
+    { label: 'About Nutrition On Wheels', href: '/get-help/#now', role: 'act', rank: 3 },
+  ]} />
 
   <section class="section on-white rule-top" aria-labelledby="services-title">
     <div class="wrap">

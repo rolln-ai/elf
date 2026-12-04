@@ -119,24 +119,46 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
   check('phone sign is in the first screen', sign < 844, `${Math.round(sign)}px`);
   await ctx.close();
 }
-// Hero crop at phone widths: the asset is PCCC's photo from x=224 (every face
-// whole); the sign must sit below the lowest face (the boy's chin is at y=390 of
-// 927 in the asset), and the frame must show the asset's full width.
-for (const w of [320, 375, 390, 430]) {
-  const ctx = await b.newContext({ viewport: { width: w, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+// Hero, face-safe at every width (v5): the hours sign must not touch the photo
+// at all, and the frame must show the faces whole. The asset is PCCC's photo from
+// x=224 (502x927); the lowest face (the boy's chin) is at y=395. The frame is
+// wider than the asset (width-fit, object-position top), so the faces are whole
+// when the frame is at least 395 * scale tall.
+for (const w of [320, 375, 390, 430, 768, 900, 1024, 1100, 1280, 1366, 1440, 1920]) {
+  const ctx = await b.newContext({ viewport: { width: w, height: 900 }, isMobile: w < 700, hasTouch: w < 700, reducedMotion: 'reduce' });
   const p = await ctx.newPage();
   await p.goto(base + '/', { waitUntil: 'networkidle' });
   const m = await p.evaluate(() => {
-    const img = document.querySelector('.hero__frame img'); const r = img.getBoundingClientRect();
-    const sign = document.querySelector('.sign').getBoundingClientRect();
-    const scale = r.width / 502; // object-fit cover, width-fit at phone widths
-    return { src: img.currentSrc.includes('family-right'), fullWidth: Math.abs(r.width - innerWidth) < 1, chin: r.top + 395 * scale, sign: sign.top };
+    const img = document.querySelector('.hero__frame img'); const f = img.getBoundingClientRect();
+    const s = document.querySelector('.sign').getBoundingClientRect();
+    const overlap = !(s.right <= f.left || s.left >= f.right || s.bottom <= f.top || s.top >= f.bottom);
+    const widthFit = f.width / f.height >= 502 / 927;
+    const scale = f.width / 502;
+    return { src: img.currentSrc.includes('family-right'), overlap, widthFit, chin: 395 * scale, frameH: f.height, pos: getComputedStyle(img).objectPosition, gap: Math.round(s.top - f.bottom) };
   });
-  check(`hero at ${w}: whole faces, sign below the faces`, m.src && m.fullWidth && m.sign >= m.chin, `chin ${Math.round(m.chin)}px, sign top ${Math.round(m.sign)}px`);
+  check(`hero at ${w}: sign clear of the photo, all faces whole`, m.src && !m.overlap && m.widthFit && m.frameH >= m.chin && / 0(px|%)$/.test(m.pos), `sign ${m.gap}px below the photo; faces need ${Math.round(m.chin)}px, frame ${Math.round(m.frameH)}px`);
+  await ctx.close();
+}
+// Video section on the page grid (v5): at 1000px and up the video and the text
+// share the container (video starts at the container's left edge, text ends at
+// its right edge); below that the video is the container's full width.
+for (const w of [390, 768, 1024, 1280, 1440]) {
+  const ctx = await b.newContext({ viewport: { width: w, height: 900 }, isMobile: w < 700, hasTouch: w < 700 });
+  const p = await ctx.newPage();
+  await p.goto(base + '/', { waitUntil: 'networkidle' });
+  const m = await p.evaluate(() => {
+    const sec = document.getElementById('now-title').closest('section'); const wrap = sec.querySelector('.wrap'); const cs = getComputedStyle(wrap);
+    const c = wrap.getBoundingClientRect(); const left = c.left + parseFloat(cs.paddingLeft), right = c.right - parseFloat(cs.paddingRight);
+    const v = sec.querySelector('.video').getBoundingClientRect(); const t = sec.querySelector('.vfeature__text').getBoundingClientRect();
+    const services = document.getElementById('services-title').getBoundingClientRect();
+    return { vl: v.left - left, vr: right - v.right, tr: right - t.right, align: Math.abs(v.left - services.left), wide: innerWidth >= 1000 };
+  });
+  const ok = m.align < 1 && Math.abs(m.vl) < 1 && (m.wide ? Math.abs(m.tr) < 2 : Math.abs(m.vr) < 1);
+  check(`video section on the grid at ${w}`, ok, JSON.stringify(m));
   await ctx.close();
 }
 // Play plate: labelled, large, clear of the client's head (x 10-36%, y 0-56% of the poster)
-for (const [w, path] of [[1440, '/'], [430, '/'], [390, '/'], [375, '/'], [320, '/'], [1440, '/get-help/'], [390, '/get-help/'], [1440, '/give/'], [390, '/give/']]) {
+for (const [w, path] of [[1440, '/'], [1280, '/'], [1024, '/'], [768, '/'], [430, '/'], [390, '/'], [375, '/'], [320, '/'], [1440, '/get-help/'], [1024, '/get-help/'], [390, '/get-help/'], [1440, '/give/'], [1024, '/give/'], [390, '/give/']]) {
   const ctx = await b.newContext({ viewport: { width: w, height: 900 }, isMobile: w < 500, hasTouch: w < 500 });
   const p = await ctx.newPage();
   await p.goto(base + path, { waitUntil: 'networkidle' });

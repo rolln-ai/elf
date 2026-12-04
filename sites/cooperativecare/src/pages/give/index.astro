@@ -3,17 +3,14 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import GiveField from '../../components/GiveField.astro';
 import Impact from '../../components/Impact.astro';
-import Video from '../../components/Video.astro';
+import VideoFeature from '../../components/VideoFeature.astro';
 import { site, give, photo } from '../../lib/site';
 ---
 <Base title="Give a gift" current="/give/" description="Give a gift to Pueblo Cooperative Care Center on Colorado Gives. Monthly gifts help us prevent hunger in Pueblo County all year.">
   <GiveField headingLevel="h1" id="give" withPhoto />
-  <section class="section on-ice" aria-labelledby="give-video-title">
-    <div class="wrap">
-      <div class="head"><h2 id="give-video-title">Hear from a Nutrition On Wheels client.</h2></div>
-      <div class="video-wide"><Video id="zlm5OfIrEBk" title="NOW Client Testimonial" poster="video-now.jpg" alt="A Nutrition On Wheels client stands at her open refrigerator at home." /></div>
-    </div>
-  </section>
+<VideoFeature id="give-video" title="Hear from a Nutrition On Wheels client." ctas={[
+    { label: 'Get help with Nutrition On Wheels', href: '/get-help/#now', role: 'help', rank: 3 },
+  ]} />
   <Impact />
   <section class="section on-ice rule-top" aria-labelledby="ways-title">
     <div class="wrap split">

@@ -66,6 +66,12 @@ const days = defineCollection({
       status: z.enum(['upcoming', 'building', 'published']),
       org: z.object({
         name: plain(),
+        /**
+         * Short display name for the wall's shelf label, which is one column
+         * wide. Only for names that do not fit there in two lines; the full
+         * name stays in the label's title and the link's accessible name.
+         */
+        shortName: plain().max(18).optional(),
         url: httpsUrl(),
         /** Neighborhood or city, only if the org states it. */
         place: plain().optional(),

@@ -13,6 +13,8 @@ interface Props {
 const { door, variant = 'wall', morph = true } = Astro.props;
 const w = wrapFor(door.day);
 const name = door.entry?.org.name;
+// The shelf label is one column wide, so a long official name shows its short form there.
+const shelfName = door.entry?.org.shortName ?? name;
 const monthDay = `December ${door.day}`;
 const label =
   door.status === 'published'
@@ -56,8 +58,8 @@ const isHero = variant === 'hero';
       {!isHero && <span class="today-badge">Today</span>}
     </span>
     {name && !isHero && (
-      <span class="label" aria-hidden="true">
-        <span class="label-name">{name}</span>
+      <span class="label" aria-hidden="true" title={name}>
+        <span class="label-name">{shelfName}</span>
         <span class="label-state">{door.status === 'published' ? 'Unwrapped' : 'In the workshop'}</span>
         <span class="label-short">{door.status === 'published' ? 'Open' : 'Workshop'}</span>
       </span>
@@ -78,10 +80,12 @@ const isHero = variant === 'hero';
   .door[data-tilt='1'] { --tilt: 1.2deg; }
   .door[data-tilt='2'] { --tilt: 2.5deg; }
 
-  .door[data-shape='0'] { --pw: 62%; --ph: 50%; }
-  .door[data-shape='1'] { --pw: 48%; --ph: 64%; }
-  .door[data-shape='2'] { --pw: 76%; --ph: 40%; }
-  .door[data-shape='3'] { --pw: 58%; --ph: 56%; }
+  /* --ph is a share of the shelf, not of the row: a row can be taller than
+     its shelf to leave room for the labels hanging under the plank. */
+  .door[data-shape='0'] { --pw: 62%; --ph: 0.5; }
+  .door[data-shape='1'] { --pw: 48%; --ph: 0.64; }
+  .door[data-shape='2'] { --pw: 76%; --ph: 0.4; }
+  .door[data-shape='3'] { --pw: 58%; --ph: 0.56; }
 
 
   .door-hit {
@@ -101,7 +105,7 @@ const isHero = variant === 'hero';
     left: 50%;
     bottom: calc(var(--plank) - 1px);
     width: var(--pw);
-    height: var(--ph);
+    height: calc(var(--shelf, 100%) * var(--ph));
     translate: -50% 0;
     rotate: var(--tilt);
     transform-origin: 50% 100%;
@@ -269,9 +273,12 @@ const isHero = variant === 'hero';
     rotate: -1.5deg;
     display: grid;
     justify-items: center;
+    /* Never wider than its own column, less a gap so the tilt and the hover
+       swing stay clear of the neighbours. */
+    box-sizing: border-box;
     width: max-content;
-    max-width: calc(var(--cell) * 1.45);
-    padding: 0.25em 0.7em 0.3em;
+    max-width: calc(var(--cell) - 10px);
+    padding: 0.25em clamp(0.4em, calc(var(--cell) * 0.04), 0.7em) 0.3em;
     border-radius: 3px;
     background: linear-gradient(180deg, #fffaf0, var(--paper-2));
     color: var(--ink);
@@ -296,9 +303,14 @@ const isHero = variant === 'hero';
     box-shadow: 0 1px 1px rgb(0 0 0 / 0.5);
   }
   .label-name {
+    display: grid;
+    align-content: center;
+    /* Narrow columns wrap a name onto two lines, so every tag there keeps
+       room for two and the shelf stays even. Wide columns fit one line. */
+    min-height: 2.3em;
+    min-height: clamp(1lh, calc((var(--two-line-below, 0px) - var(--cell)) * 999), 2lh);
     font-weight: 700;
-    overflow-wrap: normal;
-    word-break: normal;
+    overflow-wrap: break-word;
     hyphens: manual;
     text-wrap: balance;
   }

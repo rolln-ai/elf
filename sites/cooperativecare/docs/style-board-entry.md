@@ -34,14 +34,14 @@ Sources: [GiveDirectly](https://www.givedirectly.org/) (the practical thing in t
 
 A small white card that overlaps one corner of the hero photograph and carries the facts a person in need came for: the days, the hours, the address, the phone number. It is real text and the phone number is a link. A short script may change the first line to "Open now until 1pm".
 
-It puts help in the first view without taking the hero away from the people in it, and without a top strip, a banner or a modal.
+It puts help in the first view without taking the hero away from the people in it, and without a top strip, a banner, or a modal.
 
 ### How to use it without slop
 
 - Facts only. No slogan, no "Welcome".
-- It covers hands, bags or a wall. Never a face. Check every breakpoint.
+- It covers hands, bags, or a wall. Never a face. Check every breakpoint.
 - One per page, in the hero. Repeat it at full size on the hours page.
-- White, a 2px edge in the text colour, the same corner radius as the buttons. No shadow, no rotation, no tape or pin graphics.
+- White, a 2px edge in the text colour, the same corner radius as the buttons. No shadow, no rotation, no tape, or pin graphics.
 - The static hours are always in the HTML. The live status only ever adds to them, and says "except holidays" unless the site has a closure calendar.
 - On a phone it sits under the photo and overlaps its foot by about 28px.
 
@@ -55,7 +55,7 @@ Source: wayfinding practice (one colour per line or per exit) applied to the two
 
 ### What it is
 
-The help action is always one colour and the giving action is always another, with the same two labels, in the header, the hero, the doors and the footer. On PCCC navy is help and aqua is giving, and the give section is a field of the giving colour.
+The help action is always one colour and the giving action is always another, with the same two labels, in the header, the hero, the doors, and the footer. On PCCC navy is help and aqua is giving, and the give section is a field of the giving colour.
 
 ### How to use it without slop
 

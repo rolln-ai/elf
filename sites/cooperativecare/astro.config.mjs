@@ -13,7 +13,7 @@ export default defineConfig({
   // Old cooperativecare.org URLs are mapped in docs/url-map.csv and written into
   // vercel.json by `pnpm redirects` (scripts/redirects.mjs).
   adapter: vercel(),
-  integrations: [sitemap({ filter: (page) => !page.includes('/admin') && !page.includes('/api/') })],
+  integrations: [sitemap({ filter: (page) => !page.includes('/admin') && !page.includes('/api/') && !/\/hero-[abc]\/$/.test(page) })],
   build: { inlineStylesheets: 'always' },
   image: { responsiveStyles: false },
   vite: { build: { assetsInlineLimit: 0 } },

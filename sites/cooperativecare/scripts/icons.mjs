@@ -1,4 +1,4 @@
-// Builds the favicon, touch icon and share image from PCCC's own logo and hero
+// Builds the favicon, touch icon, and share image from PCCC's own logo and hero
 // photo. Run: node scripts/icons.mjs
 import sharp from 'sharp';
 import fs from 'node:fs';

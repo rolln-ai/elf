@@ -4,9 +4,9 @@ A volunteer-built rebuild of https://cooperativecare.org/ for Elf Day 4 (Dec 4, 
 
 ## What changed
 
-- One page with no menu becomes a site with a header and pages: Home, Get help, What we do, Give, Give food and goods, Volunteer, About, Stories (29), Contact and Privacy.
-- The hours, address and phone sit on the hero photo as a sign, and appear again on Get help, Contact and in the footer.
-- Navy means help and aqua means giving. Get help and Give a gift appear in the header, the hero, the doors and the footer.
+- One page with no menu becomes a site with a header and pages: Home, Get help, What we do, Give, Give food and goods, Volunteer, About, Stories (29), Contact, and Privacy.
+- The hours, address, and phone sit on the hero photo as a sign, and appear again on Get help, Contact, and in the footer.
+- Navy means help and aqua means giving. Get help and Give a gift appear in the header, the hero, the doors, and the footer.
 - A give card defaults to $50 monthly and finishes on PCCC's existing Colorado Gives page, with the confirmed Colorado Gives Day match line.
 - PCCC's 2025 figures (53,975 services, 6,609 households and more) are shown large.
 - PCCC's YouTube video, "NOW Client Testimonial", plays on Home and Get help, and loads only when clicked.
@@ -30,9 +30,9 @@ Everything staff change lives in `src/content/`:
 | File | What it holds |
 | --- | --- |
 | `settings/site.json` | Hours (the sign), the closure notice, address, phone, email |
-| `settings/give.json` | Colorado Gives link, amounts, suggested amount, the match and Gives Day lines (each with an `until` date, after which it hides) |
+| `settings/give.json` | Colorado Gives link, amounts, suggested amount, the match, and Gives Day lines (each with an `until` date, after which it hides) |
 | `settings/impact.json` | The yearly figures. Never round them |
-| `settings/services.json` | The eight services, their photos and "what to bring" |
+| `settings/services.json` | The eight services, their photos, and "what to bring" |
 | `settings/volunteer.json` | Volunteer roles |
 | `stories/*.md` | Stories, newest first by `date` |
 
@@ -103,14 +103,14 @@ Every recommendation from the Neon and Fable reviews, and what happened to it, i
 | /about/, history | the cities lifeblood | the city’s lifeblood |
 | Story title | Girl's On the Run! | Girls on the Run! |
 | /what-we-do/ h1 | We do something every day that brings people closer to a better tomorrow, we make a difference! | Eight ways we help people in Pueblo County. |
-| /get-help/ h1 | If you are in need of food assistance we are here to help. (now the lede) | Food, clothing, showers and more, Monday to Thursday. |
+| /get-help/ h1 | If you are in need of food assistance we are here to help. (now the lede) | Food, clothing, showers, and more, Monday to Thursday. |
 | Colorado Gives Day match | New monthly gifts are matched up to $100. | Start a new monthly gift by then and your first month is matched up to $100 while matching funds last. Source: [coloradogives.org/p/match](https://www.coloradogives.org/p/match), checked Dec 4. |
 
 ### Not verified, so not published (PCCC to supply)
 
 - **A donor wish list,** and what PCCC cannot accept. /give/goods/ asks donors to call first.
 - **How and when to register for the Shower Program.** The site says only "Clients must register", which is what PCCC publishes.
-- **Intake requirements** (for example ID or proof of Pueblo County residency) for food, clothing and vouchers. Nothing is shown until PCCC publishes them.
+- **Intake requirements** (for example ID or proof of Pueblo County residency) for food, clothing, and vouchers. Nothing is shown until PCCC publishes them.
 - **The USDA non-discrimination statement** is linked from PCCC's Google Drive. PCCC may want it on its own site.
 
 ### The Fable review's five decision items (built in v2 at the manager's direction; Haydn to confirm)
@@ -131,6 +131,65 @@ Every recommendation from the Neon and Fable reviews, and what happened to it, i
    - Options: (a) keep; (b) "Give $50 monthly" (promises a prefill that won't happen); (c) "Give on Colorado Gives".
    - Recommendation: **(a)**. It says what happens next, and the summary line carries the amount.
 
+## Suggested edits for PCCC (serial comma and em dashes)
+
+Haydn's rules for this site are "always use Oxford commas" and "stay away from em dashes". Copy we wrote follows both (v8). PCCC's own words are left exactly as PCCC wrote them; these are the places PCCC may want to edit.
+
+### PCCC's text on the site pages (checked by eye)
+
+| Where | Edit | PCCC's sentence |
+| --- | --- | --- |
+| Services: Food (Grocery Sacks) | Add a serial comma before the last "and"/"or". | We provide food sacks for the homeless, small families, large families and beyond. |
+| Services: Voucher Program | Add a serial comma before the last "and"/"or". | If you need to get a new Colorado ID, Birth Certificate, Death Certificate or Driver's License, our staff can assist you in gathering the information you will need to apply for these important documents. |
+| Services: City Transportation | Add a serial comma before the last "and"/"or". | For clients in need of inner-city transportation (to get their food sacks home, go to a job interview, attend a funeral or other reason), we may offer a Pueblo Transit bus token. |
+| Services: Shower Program | Add a serial comma before the last "and"/"or". | Clients must register to receive services and after registering they may receive hygiene products, clean clothes, nutritional foods and other supports as available. |
+| Volunteer intro (also the Volunteer door) | Add a serial comma before the last "and"/"or". | Our success depends on the generosity of others, and your consideration of time, resources and talent are important in this mission effort. |
+| Volunteer intro (also the Volunteer door) | Add a serial comma before the last "and"/"or". | Call us to take a tour, volunteer, contribute, advocate for those in need and share in our community ministry. |
+| Volunteer role: Clothing Sorter | Add a serial comma before the last "and"/"or". | The Clothing Sorter volunteer assists in sorting through donated clothing, shoes and other items to determine what will be kept and distributed to clients in Olive’s Closet, and what is to be recycled. |
+| Volunteer role: Olive’s Closet Clothing Room | Add a serial comma before the last "and"/"or". | Every day clients search for new and gently used clothing, shoes and other items, and the clothing room, known as “Olive’s Closet” utilizes volunteers to assist clients in meeting their needs. |
+| Volunteer role: Driver and Warehouse Support | Add a serial comma: "operations, safety, and other duties". | As a Driver, responsibilities include delivery and pick-up, reporting, operations, safety and other duties as assigned. |
+| Volunteer role: Churches, youth ministries, and school projects | Add a serial comma before the last "and"/"or". | Pueblo Cooperative Care Center now has support from over 60 churches of multiple denominations, businesses, corporations, foundations, government, civic organizations and individuals. |
+| Impact: closing sentence | Replace the em dash, e.g. "more than a number. It represents …" | Each service represents more than a number—it represents a life touched with compassion, a family supported during hardship, and a neighbor reminded they are not alone. |
+| About h1 (old site) | Add a serial comma before the last "and"/"or". | Our services are provided in an atmosphere of love, hope and purpose. |
+| About: partner text | Add a serial comma before the last "and"/"or". | Pray for our success, take a tour, volunteer, contribute, advocate for those in need and share in God's ministry of love. |
+| About / Story block: background statement | Add a serial comma before the last "and"/"or". | Pueblo survived and so did Pueblo Cooperative Care Center which now has support from over 60 churches of multiple denominations, businesses, corporations, foundations, government, civic organizations and individuals. |
+| What we do: background statement | Add a serial comma before the last "and"/"or". | Direct services have expanded to include food, clothing, medical prescription assistance, personal hygiene essentials (basic needs), homeless showers, emergency transportation, voucher programs and a "Nutrition On Wheels" (NOW) food delivery program for home bound seniors ages 60 and older. |
+| Get help: other help | Add a serial comma before the last "and"/"or". | Pueblo Cooperative Care Center makes every effort to help reduce dental, vision, medical prescription and other costs to residents of Pueblo County. |
+| Volunteer: Toilet Paper Challenge | Add a serial comma before the last "and"/"or". | Churches, businesses and other organizations in Pueblo County are challenged to compete against each other in collecting as many rolls of toilet paper as they can. |
+
+### PCCC's 2018–2019 stories (found by pattern, not reviewed one by one)
+
+The 26 archived stories are PCCC's text, unchanged. A pattern scan found these possible spots; some will be phrases rather than lists.
+
+| Story | Possible missing serial commas | Em dashes |
+| --- | ---: | ---: |
+| Assurance Wireless comes to PCCC | 3 | 0 |
+| Blueprint To End Hunger | 4 | 0 |
+| Pueblo Area Chapter of Credit Unions Coat Drive | 5 | 1 |
+| Donation of 20 backpacks filled with personal hygiene supplies | 1 | 0 |
+| Girls on the Run! | 1 | 0 |
+| GraceLife Church Rises Above! | 6 | 0 |
+| Guardian Angel Rescue Mission | 5 | 0 |
+| It’s Hard to Stop a Trane | 4 | 3 |
+| Jordan Miranda Memorial Foundation Donation | 1 | 0 |
+| Little Caesars Love Kitchen | 2 | 1 |
+| Madison’s Mission | 5 | 0 |
+| “Oorah” Brings Hope to Pueblo County Children at Christmas | 4 | 1 |
+| \"Power-Up\" for Literacy | 3 | 0 |
+| Power-Up Kidz Sacks | 4 | 0 |
+| Pueblo Cooperative Care Center has joined forces with A Caring Pregnancy Center | 4 | 0 |
+| Pueblo Cooperative Care Center Honored by Care and Share | 5 | 0 |
+| Pueblo Cooperative Care Center welcomes Rev. Dr. Kathleen Bishop | 3 | 0 |
+| Ready for Halloween | 4 | 0 |
+| Ride-On Shane and Aaron! | 2 | 1 |
+| Rocky Mountain Realty Brings Easter Blessings | 2 | 0 |
+| Tabor Lutheran SuperKids | 2 | 0 |
+| Thanksgiving foods donated by Intervention Community Corrections Services (ICCS) | 1 | 0 |
+| The Joys of Christmas in 2018 | 3 | 0 |
+| The “Retired Math Teachers” Group | 7 | 0 |
+| The Toilet Paper Challenge | 4 | 1 |
+| **Total** | **85** | **8** |
+
 ## Before launch (PCCC to confirm)
 
 1. Consent for the hero photo of children, and permission to use the other recovered photos.
@@ -146,7 +205,7 @@ Every recommendation from the Neon and Fable reviews, and what happened to it, i
 
 - CSP on every page: `script-src 'self'` plus one hash for the one-line inline `js` class script; `frame-src` youtube-nocookie only; `form-action` self and coloradogives.org; `frame-ancestors 'none'`. The admin route has its own CSP.
 - HSTS, nosniff, `X-Frame-Options: DENY`, `Referrer-Policy: same-origin` and a Permissions-Policy are set. `X-Robots-Tag: noindex, nofollow` is set on both demo hosts.
-- There are no forms that post anywhere, no cookies and no analytics.
+- There are no forms that post anywhere, no cookies, and no analytics.
 - The OAuth endpoints answer 503 until configured.
 
 ## Maintenance
@@ -157,7 +216,7 @@ Every recommendation from the Neon and Fable reviews, and what happened to it, i
 
 ## Docs
 
-- [docs/inventory.md](docs/inventory.md): every form, embed and link, and what each became
+- [docs/inventory.md](docs/inventory.md): every form, embed, and link, and what each became
 - [docs/url-map.csv](docs/url-map.csv) and [docs/redirect-check.md](docs/redirect-check.md)
 - [docs/lighthouse.md](docs/lighthouse.md): Lighthouse, axe, interaction checks
 - [docs/design-review.md](docs/design-review.md): builder self-review (the design-review thread is still to run)

@@ -1,0 +1,22 @@
+---
+// PCCC's client video as a section: on desktop the heading, caption, and CTAs
+// sit in five columns beside a seven-column video, on the same 12-column grid
+// as the sections around it. On phones the video comes first, then the text.
+import Video from './Video.astro';
+import CtaGroup from './CtaGroup.astro';
+import type { Cta } from '../lib/cta';
+interface Props { id?: string; title: string; ctas?: Cta[]; ground?: 'ice' | 'white' }
+const { id = 'now', title, ctas = [], ground = 'ice' } = Astro.props;
+---
+<section class:list={['section rule-top vfeature', ground === 'white' ? 'on-white' : 'on-ice']} aria-labelledby={`${id}-title`}>
+  <div class="wrap vfeature__grid">
+    <div class="vfeature__video">
+      <Video id="zlm5OfIrEBk" title="NOW Client Testimonial" poster="video-now.jpg" alt="A Nutrition On Wheels client stands at her open refrigerator at home." note={false} />
+    </div>
+    <div class="vfeature__text">
+      <h2 id={`${id}-title`}>{title}</h2>
+      <p class="vfeature__note">NOW Client Testimonial, recorded by Pueblo Cooperative Care Center. <a href="https://www.youtube.com/watch?v=zlm5OfIrEBk">Watch on YouTube</a></p>
+      {ctas.length > 0 && <CtaGroup class="mt-24" context="video feature" items={ctas} />}
+    </div>
+  </div>
+</section>

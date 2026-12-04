@@ -29,17 +29,17 @@ public_folder: ../../assets/photos/stories
 
 collections:
   - name: settings
-    label: "Hours, contact, giving and figures"
+    label: "Hours, contact, giving, and figures"
     editor: { preview: false }
     files:
       - name: site
-        label: "Hours, address and contact"
+        label: "Hours, address, and contact"
         file: ${c}/settings/site.json
         fields:
           - { name: phone, label: "Phone", widget: string }
           - { name: email, label: "Email", widget: string }
           - { name: address, label: "Street address", widget: string }
-          - { name: city, label: "City, state and ZIP", widget: string }
+          - { name: city, label: "City, state, and ZIP", widget: string }
           - name: hours
             label: "Hours (the sign on the home page)"
             widget: object

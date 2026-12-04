@@ -1,23 +1,26 @@
 ---
-// Header CTAs follow the hierarchy (docs/cta-hierarchy.md): Give a gift is the
-// one filled (primary) button, Get help is outlined in the help colour. On a
-// phone the same pair is the sticky row; the menu does not repeat them.
+// Header CTAs match the hero (docs/cta-hierarchy.md): the audience pair (Get
+// help filled navy, Give a gift filled aqua) plus Volunteer outlined in ink.
+// From 1000px the Volunteer button replaces the Volunteer nav link. On a phone
+// the sticky row is the pair only; Volunteer is in the hero and the menu.
 import { nav, site, sectionOf } from '../lib/site';
 import { ctaClass } from '../lib/cta';
 const here = sectionOf(Astro.url.pathname);
 const cur = (href: string) => (here === href ? 'page' : undefined);
-const help = { role: 'help', rank: 2, size: 'sm' } as const;
+const help = { role: 'help', rank: 1, size: 'sm' } as const;
 const give = { role: 'give', rank: 1, size: 'sm' } as const;
+const vol = { role: 'act', rank: 2, size: 'sm' } as const;
 ---
 <header class="hd">
   <div class="wrap hd__bar">
     <a class="hd__logo" href="/"><img src="/logo-2x.png" alt="Pueblo Cooperative Care Center, home" width="187" height="52" /></a>
     <nav class="hd__nav" aria-label="Main">
-      {nav.map((n) => <a href={n.href} aria-current={cur(n.href)}>{n.label}</a>)}
+      {nav.map((n) => <a href={n.href} class={n.href === '/volunteer/' ? 'hd__nav-vol' : undefined} aria-current={cur(n.href)}>{n.label}</a>)}
     </nav>
     <div class="hd__cta">
       <a class={ctaClass(help)} href="/get-help/" aria-current={cur('/get-help/')}>Get help</a>
       <a class={ctaClass(give)} href="/give/" aria-current={cur('/give/')}>Give a gift</a>
+      <a class={ctaClass(vol) + ' hd__vol'} href="/volunteer/" aria-current={cur('/volunteer/')}>Volunteer</a>
     </div>
     <button class="btn btn--plain menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>

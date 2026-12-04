@@ -660,3 +660,202 @@ h1 { letter-spacing: -0.02em; }
   .cards3 .scard p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 12px; }
   .door__media { aspect-ratio: 16 / 9; }
 }
+
+/* ===== v5 (Haydn, live demo): the sign never covers a face; the video sits on the grid ===== */
+
+/* Hero: the sign hangs directly under the photo, never on it, at every width.
+   It stays the white "sign on the door" with its 2px ink edge. */
+.sign { position: relative; left: auto; bottom: auto; margin: 12px var(--side) 0; width: auto; }
+.hero__fig { display: flex; flex-direction: column; }
+@media (min-width: 700px) and (max-width: 999px) {
+  .hero .wrap { padding: 0 var(--side); }
+  .hero__fig { max-width: 560px; padding-top: var(--s-5); }
+  .hero__frame { border-radius: var(--r); }
+  .hero__frame img { aspect-ratio: 4 / 3.4; }
+  .sign { margin: 12px 0 0; }
+  .hero__words { padding: 0; }
+}
+@media (min-width: 1000px) {
+  .hero__fig { max-width: 400px; }
+  .hero__frame img { aspect-ratio: 4 / 4.2; }
+  .sign { position: relative; left: auto; bottom: auto; width: 100%; margin: 12px 0 0; padding: 16px 20px 14px; }
+  .sign__days, .sign__time { font-size: 1.375rem; }
+  .hero__credit { margin-top: 8px; }
+}
+@media (min-width: 1000px) and (max-width: 1199px) {
+  .hero__fig { max-width: 360px; }
+  .hero h1 { font-size: 3rem; }
+}
+
+/* Video feature: seven columns of video, five of text, on the page grid */
+.vfeature__grid { display: grid; gap: var(--s-5); }
+.vfeature__text h2 { margin: 0; }
+.vfeature__note { margin-top: var(--s-4); font-size: var(--t-small); color: var(--text-quiet); }
+@media (min-width: 1000px) {
+  .vfeature__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+  .vfeature__video { grid-column: 1 / 8; }
+  .vfeature__text { grid-column: 8 / 13; }
+}
+
+/* Play plate (700px and up): vertically centred over the right side of the
+   poster, inset by the same 5% at every width, clear of the client's face
+   (the left 36% of the poster). Phones keep the labelled bar under the poster. */
+@media (min-width: 700px) {
+  .video__plate { right: 5%; bottom: auto; top: 50%; transform: translateY(-50%); gap: 12px; padding: 10px 18px 10px 10px; }
+  .video__play:hover .video__plate { transform: translateY(calc(-50% + var(--lift))); }
+  .video__icon { width: 52px; height: 52px; }
+  .video__icon::before { border-left-width: 20px; border-top-width: 12px; border-bottom-width: 12px; margin-left: 5px; }
+  .video__text b { font-size: 1.1875rem; }
+  .video__text small { display: none; }
+}
+@media (min-width: 1280px) { .video__text small { display: block; } }
+
+/* ===== v7: the home hero (option B, docs/hero-options.md), with room to breathe ===== */
+
+/* Marker emphasis: one uneven hand-drawn stroke in PCCC aqua under the words,
+   like a marker on a notice board. Decorative only: the words are <em>, the
+   text colour does not change. Wraps cleanly across lines. */
+.mark {
+  font-style: inherit; font-weight: inherit; color: inherit;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath d='M4 15 C 52 9, 98 19, 150 13 S 246 9, 296 14' fill='none' stroke='%234fc9c1' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 92% / 100% 0.3em;
+  padding-bottom: 0.04em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+/* Every space below is a hero token (tokens.css), all steps on the space ladder. */
+.hx { padding: var(--hero-pad) 0; }
+.hx__h1 { font-size: 2rem; line-height: 1.16; letter-spacing: -0.02em; text-wrap: balance; max-width: 13.5em; }
+.hx__lede { margin-top: var(--s-4); font-size: 1.125rem; line-height: 1.55; max-width: 34em; }
+
+/* The ruled row: a 2px ink rule above, a hairline below, three cells */
+.hx__row { display: grid; margin-top: var(--hero-gap); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
+.hx__cell { padding: var(--cell-pad) 0; }
+.hx__cell + .hx__cell { border-top: 1px solid var(--line); }
+.hx__label { font-size: var(--t-small); font-weight: 700; color: var(--ink-2); margin-bottom: var(--s-1); }
+.hx__hours, .hx__where, .hx__day { font-size: 1rem; line-height: 1.5; }
+.hx__hours b { font-weight: 700; }
+.hx__where a { font-weight: 700; color: inherit; display: inline-flex; align-items: center; min-height: 44px; }
+.hx__day { font-weight: 700; }
+.hx__ctas .cta-group__buttons { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+.hx__ctas .btn { padding: 0 var(--s-3); }
+
+/* The photo band: three PCCC photos with real gaps; faces anchored */
+.hx__band { display: grid; grid-template-columns: 1fr 1fr; gap: var(--band-gap); margin-top: var(--hero-gap); }
+.hx__tile { margin: 0; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); }
+.hx__tile img { width: 100%; height: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 0; }
+.hx__tile--main { grid-column: 1 / -1; order: -1; }
+.hx__tile--main img { aspect-ratio: 7 / 6; }
+.hx__tile--c img { object-position: 50% 40%; }
+.hx__credit { margin-top: var(--s-2); font-size: var(--t-small); color: var(--text-quiet); }
+
+@media (min-width: 700px) and (max-width: 999px) {
+  .hx__h1 { font-size: 2.5rem; }
+  .hx__ctas .cta-group__buttons { display: flex; }
+  .hx__ctas .btn { padding: 0 var(--s-5); }
+  .hx__band { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hx__tile--main { grid-column: auto; order: 0; }
+  .hx__tile--main img { aspect-ratio: 1 / 1; }
+}
+@media (min-width: 1000px) {
+  .hx__top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .hx__h1 { grid-column: 1 / 11; font-size: 3rem; line-height: 1.12; }
+  .hx__lede { grid-column: 1 / 8; font-size: 1.1875rem; }
+  .hx__row { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 0; }
+  .hx__cell { padding: var(--cell-pad); }
+  .hx__cell:nth-child(1) { grid-column: 1 / 5; padding-left: 0; }
+  .hx__cell:nth-child(2) { grid-column: 5 / 9; }
+  .hx__cell:nth-child(3) { grid-column: 9 / 13; padding-right: 0; }
+  .hx__cell + .hx__cell { border-top: 0; border-left: 1px solid var(--line); }
+  .hx__ctas .cta-group__buttons { display: flex; flex-wrap: wrap; }
+  .hx__ctas .btn { padding: 0 var(--s-5); }
+  .hx__where a { min-height: 0; }
+  .hx__band { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hx__tile--main { grid-column: auto; order: 0; }
+  .hx__tile--main img, .hx__tile img { aspect-ratio: 1 / 1; }
+}
+@media (min-width: 1280px) {
+  .hx__h1 { font-size: 3.5rem; }
+  .hx__lede { font-size: 1.25rem; }
+}
+@media (max-width: 399px) { .hx__h1 { font-size: 1.75rem; } }
+.hx__h1 { max-width: 15.5em; }
+
+/* ===== v7 fixes after the Fable critique (docs/design-review-hero-b.md) ===== */
+/* 1. Hours: the live line on its own line; "9am to 1pm" never wraps */
+.hx__live { display: block; margin: 2px 0 0; font-weight: 600; font-size: 1rem; line-height: 1.5; }
+.hx__live:empty { display: none; }
+.hx__live.sign__live--closed { color: var(--ink-2); }
+/* 7. Gives Day cell: normal weight; only the date sentence is bold */
+.hx__day { font-weight: 400; }
+.hx__day b { font-weight: 700; }
+/* 5. Only "Pueblo" is marked on phones (two marks stacked at the left edge) */
+@media (max-width: 699px) { .mark--wide-only { background: none; padding-bottom: 0; } }
+
+/* 2. Phones: headline, lede, both calls to action, hours, Gives Day, then the
+   photos; spacing tightened so hours and the Gives Day line are on the first
+   screen at 390x844. */
+@media (max-width: 699px) {
+  .hx { --hero-pad: var(--s-5); --hero-gap: var(--s-5); --cell-pad: var(--s-3); }
+  .hx__lede { font-size: 1.0625rem; margin-top: var(--s-3); }
+  .hx__cell + .hx__cell { border-top: 1px solid var(--line); }
+  .hx__hours, .hx__live, .hx__where, .hx__day { font-size: 0.9375rem; }
+  .hx__where a { min-height: 44px; }
+  .hx__band { grid-template-columns: 1fr 1fr; }
+  .hx__tile--a, .hx__tile--c { display: block; }
+}
+
+/* 4 + 6. Desktop: the hero fits in 900px at 1440. Top padding and the two big
+   gaps come down one ladder step; band tiles are 4:3 with faces anchored. The
+   CTA cell is sized to its buttons; hours and Gives Day share the rest. */
+@media (min-width: 1000px) {
+  .hx { --hero-pad: var(--s-7); --hero-gap: var(--s-6); }
+  .hx__row { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  .hx__cell:nth-child(1), .hx__cell:nth-child(2), .hx__cell:nth-child(3) { grid-column: auto; }
+  .hx__cell:nth-child(1) { padding-right: var(--s-6); }
+  .hx__cell { align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+  .hx__ctas .cta-group__buttons { flex-wrap: nowrap; }
+  .hx__tile img, .hx__tile--main img { aspect-ratio: 4 / 3; }
+  .hx__tile--a img { object-position: 50% 45%; }
+  .hx__tile--main img { object-position: 50% 8%; }
+  .hx__tile--c img { object-position: 50% 35%; }
+}
+
+/* 8. Phones: the fifth impact figure spans the row instead of sitting alone */
+@media (max-width: 999px) { .impact__support .figure:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+/* ===== v8 (Haydn on v7): CTAs under the lede; Hours and Gives Day half each ===== */
+.hx__top .hx__ctas { margin-top: var(--s-5); }
+.hx__row { border-bottom: 0; }
+/* Cell titles: Besley 600, a step larger than the text under them. Not a kicker. */
+.hx__label { font-family: var(--font-display); font-weight: 600; font-size: 1.0625rem; line-height: 1.25; color: var(--ink); margin-bottom: var(--s-2); letter-spacing: 0; }
+.hx__band { margin-top: var(--hero-gap); }
+@media (max-width: 699px) {
+  .hx__top .hx__ctas .cta-group__buttons { display: grid; grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 700px) {
+  .hx__top .hx__ctas .cta-group__buttons { display: flex; flex-wrap: wrap; }
+  .hx__top .hx__ctas .btn { padding: 0 var(--s-6); }
+}
+@media (min-width: 1000px) {
+  .hx__top .hx__ctas { grid-column: 1 / 13; margin-top: var(--s-5); }
+  .hx__row { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: stretch; }
+  .hx__cell { display: block; }
+  .hx__cell:nth-child(1) { grid-column: 1 / 7; padding: var(--cell-pad) 0 0; }
+  .hx__cell:nth-child(2) { grid-column: 7 / 13; padding: var(--cell-pad) 0 0 var(--gutter); margin-left: calc(-1 * var(--gutter)); border-left: 1px solid var(--line); }
+  .hx__label { font-size: 1.1875rem; }
+}
+
+/* ===== v8: Volunteer joins the header and hero CTAs ===== */
+.hd__vol { display: none !important; }
+@media (min-width: 1000px) {
+  .hd__vol { display: inline-flex !important; }
+  .hd__nav .hd__nav-vol { display: none; }
+  .hd__nav { gap: 22px; }
+  .hd__cta { gap: 8px; }
+}
+@media (min-width: 1000px) and (max-width: 1099px) { .hd__cta .btn { padding: 0 14px; } .hd__bar { gap: 20px; } }
+/* Hero: the pair on one row, Volunteer as a full-width outlined button under it on phones */
+@media (max-width: 699px) {
+  .hx__top .hx__ctas .cta-group__buttons { grid-template-columns: 1fr 1fr; }
+  .hx__top .hx__ctas .btn--act { grid-column: 1 / -1; }
+}

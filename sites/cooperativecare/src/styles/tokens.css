@@ -17,17 +17,18 @@
   font-style: normal;
   font-display: swap;
 }
-/* Fallbacks. The size-adjust values are starting points: measure against the real files in Chrome and correct them. */
+/* Fallbacks. size-adjust measured in Chrome on Dec 4, 2026 (canvas width of the hero copy at 100px):
+   Besley 600 / Georgia bold = 1.011, Figtree 400 / Arial = 1.009. Keeps the font swap from shifting layout. */
 @font-face {
   font-family: "Besley Fallback";
   src: local("Georgia"), local("Noto Serif"), local("Times New Roman");
   font-weight: 700;
-  size-adjust: 108%;
+  size-adjust: 101%;
 }
 @font-face {
   font-family: "Figtree Fallback";
   src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
-  size-adjust: 99%;
+  size-adjust: 101%;
 }
 
 :root {
@@ -35,7 +36,7 @@
   --ice: #faf6ee;         /* page ground: warm paper (v4; was a cool #e8f5f5) */
   --paper: #faf6ee;
   --white: #ffffff;       /* header, cards, the sign, fields */
-  --ink: #0c3349;         /* all text, rules and edges. 11.87 on ice, 13.25 on white, 7.04 on aqua, 10.84 on kraft */
+  --ink: #0c3349;         /* all text, rules, and edges. 11.87 on ice, 13.25 on white, 7.04 on aqua, 10.84 on kraft */
   --ink-2: #2f5063;       /* captions, fine print. 7.68 on ice, 8.58 on white, 7.02 on kraft. Never on aqua (4.56) */
   --steel: #155475;       /* HELP: Get help button, links. Logo navy. White on it 8.21; on ice 7.36 */
   --steel-deep: #0e3f59;  /* help hover and pressed. White on it 11.21 */
@@ -98,6 +99,11 @@
   --s-8: 72px;
   --s-9: 96px;
   --section: var(--s-7);
+  /* Hero rhythm (v7): every hero space is a step on the ladder above. */
+  --hero-pad: var(--s-7);      /* top and bottom of the hero */
+  --hero-gap: var(--s-6);      /* headline to ruled row, ruled row to photo band */
+  --cell-pad: var(--s-4);      /* inside each ruled cell */
+  --band-gap: var(--s-3);      /* between band photos */
   --gutter: 24px;
   --side: 20px;
   --wrap: 1248px;         /* 1200 content + 2 x 24 */
@@ -134,6 +140,10 @@
     --t-h3: 1.625rem;     /* 26 */
     --t-lede: 1.3125rem;  /* 21 */
     --section: var(--s-9);
+    --hero-pad: var(--s-8);
+    --hero-gap: var(--s-7);
+    --cell-pad: var(--s-5);
+    --band-gap: var(--gutter);
     --side: 24px;
     --btn-h-big: 60px;
     --header-h: 84px;

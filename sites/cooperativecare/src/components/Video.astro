@@ -5,8 +5,8 @@
 // the client's face (left half of the poster).
 import { Image } from 'astro:assets';
 import { photo } from '../lib/site';
-interface Props { id: string; title: string; poster: string; alt: string }
-const { id, title, poster, alt } = Astro.props;
+interface Props { id: string; title: string; poster: string; alt: string; note?: boolean }
+const { id, title, poster, alt, note = true } = Astro.props;
 ---
 <div class="video" data-video={id} data-title={title}>
   <Image src={photo(poster)} alt={alt} widths={[640, 1280]} sizes="(min-width: 1000px) 690px, 100vw" loading="lazy" />
@@ -17,4 +17,4 @@ const { id, title, poster, alt } = Astro.props;
     </span>
   </button>
 </div>
-<p class="video__note">{title}. Video: Pueblo Cooperative Care Center on YouTube. <a href={`https://www.youtube.com/watch?v=${id}`}>Watch on YouTube</a></p>
+{note && <p class="video__note">{title}. Video: Pueblo Cooperative Care Center on YouTube. <a href={`https://www.youtube.com/watch?v=${id}`}>Watch on YouTube</a></p>}

@@ -1,26 +1,31 @@
 {
   "base": "https://cooperativecare.elf.rolln.ai",
-  "date": "2026-12-04T18:02:52.882Z",
+  "date": "2026-12-04T22:55:18.147Z",
   "results": [
     {
-      "name": "header has Get help and Give a gift",
+      "name": "header has Get help, Give a gift, and Volunteer",
       "ok": true,
-      "detail": "[[\"Get help\",\"/get-help/\",\"flex\"],[\"Give a gift\",\"/give/\",\"flex\"]]"
+      "detail": "[[\"Get help\",\"/get-help/\",\"flex\"],[\"Give a gift\",\"/give/\",\"flex\"],[\"Volunteer\",\"/volunteer/\",\"flex\"]]"
     },
     {
       "name": "nav does not repeat the header buttons",
       "ok": true,
-      "detail": "What we do, Volunteer, About, Contact"
+      "detail": "What we do, About, Contact"
     },
     {
-      "name": "hero has Get help and Give a gift",
+      "name": "header stays one row with three buttons",
       "ok": true,
-      "detail": "[[\"Get help\",\"/get-help/\"],[\"Give a gift\",\"/give/\"]]"
+      "detail": "84px"
     },
     {
-      "name": "sign is in the first screen",
+      "name": "hero has Get help, Give a gift, and Volunteer",
       "ok": true,
-      "detail": "488-733px"
+      "detail": "[[\"Get help\",\"/get-help/\"],[\"Give a gift\",\"/give/\"],[\"Volunteer\",\"/volunteer/\"]]"
+    },
+    {
+      "name": "hours are in the first screen",
+      "ok": true,
+      "detail": "584px"
     },
     {
       "name": "phone links are tel:+17195437484",
@@ -83,14 +88,24 @@
       "detail": "rgba(0, 0, 0, 0) -> rgb(21, 84, 117)"
     },
     {
-      "name": "no CTA group has more than one filled button",
+      "name": "one filled button per CTA group, except the help + give pair",
       "ok": true,
-      "detail": "1,1,1,0,0,0,1,1"
+      "detail": "[[\"help\",\"give\"],[\"help\",\"give\"],[\"give\"],[],[],[],[\"help\"],[\"give\"]]"
     },
     {
-      "name": "header primary is Give a gift, hero primary is Get help",
+      "name": "header and hero use the same emphasis: Get help navy fill, Give a gift aqua fill, Volunteer ink outline",
       "ok": true,
-      "detail": "Give a gift / Get help"
+      "detail": "[[[\"Get help\",\"rgb(21, 84, 117)\",\"rgb(255, 255, 255)\"],[\"Give a gift\",\"rgb(79, 201, 193)\",\"rgb(12, 51, 73)\"],[\"Volunteer\",\"rgba(0, 0, 0, 0)\",\"rgb(12, 51, 73)\"]],[[\"Get help\",\"rgb(21, 84, 117)\",\"rgb(255, 255, 255)\"],[\"Give a gift\",\"rgb(79, 201, 193)\",\"rgb(12, 51, 73)\"],[\"Volunteer\",\"rgba(0, 0, 0, 0)\",\"rgb(12, 51, 73)\"]]]"
+    },
+    {
+      "name": "header fits one row at 1000",
+      "ok": true,
+      "detail": "84px"
+    },
+    {
+      "name": "header fits one row at 1024",
+      "ok": true,
+      "detail": "84px"
     },
     {
       "name": "aria-current on /stories/",
@@ -120,7 +135,7 @@
     {
       "name": "aria-current on /volunteer/",
       "ok": true,
-      "detail": "Volunteer, Volunteer"
+      "detail": "Volunteer, Volunteer, Volunteer"
     },
     {
       "name": "desktop header is sticky",
@@ -183,34 +198,124 @@
       "detail": ""
     },
     {
-      "name": "phone sign is in the first screen",
+      "name": "phone (390x844): hero CTAs, hours and Gives Day line on the first screen",
       "ok": true,
-      "detail": "689px"
+      "detail": "{\"hours\":596.875,\"day\":809.625,\"ctas\":507.125}"
     },
     {
-      "name": "hero at 320: whole faces, sign below the faces",
+      "name": "phone 320: hero buttons wrap cleanly with 44px+ targets; sticky row stays two",
       "ok": true,
-      "detail": "chin 424px, sign top 440px"
+      "detail": "{\"hero\":[[\"Get help\",54,468],[\"Give a gift\",54,468],[\"Volunteer\",54,534]],\"sticky\":[\"Get help\",\"Give a gift\"]}"
     },
     {
-      "name": "hero at 375: whole faces, sign below the faces",
+      "name": "phone 390: hero buttons wrap cleanly with 44px+ targets; sticky row stays two",
       "ok": true,
-      "detail": "chin 446px, sign top 469px"
+      "detail": "{\"hero\":[[\"Get help\",54,387],[\"Give a gift\",54,387],[\"Volunteer\",54,453]],\"sticky\":[\"Get help\",\"Give a gift\"]}"
     },
     {
-      "name": "hero at 390: whole faces, sign below the faces",
+      "name": "hero at 320: every face in the band whole, nothing over a photo",
       "ok": true,
-      "detail": "chin 458px, sign top 483px"
+      "detail": "sack-volunteer-band 0-0.925; family-right 0-0.465; mother-baby 0-1"
     },
     {
-      "name": "hero at 430: whole faces, sign below the faces",
+      "name": "hero at 375: every face in the band whole, nothing over a photo",
       "ok": true,
-      "detail": "chin 489px, sign top 520px"
+      "detail": "sack-volunteer-band 0-0.921; family-right 0-0.464; mother-baby 0-1"
+    },
+    {
+      "name": "hero at 390: every face in the band whole, nothing over a photo",
+      "ok": true,
+      "detail": "sack-volunteer-band 0-0.919; family-right 0-0.464; mother-baby 0-1"
+    },
+    {
+      "name": "hero at 430: every face in the band whole, nothing over a photo",
+      "ok": true,
+      "detail": "sack-volunteer-band 0-0.923; family-right 0-0.464; mother-baby 0-1"
+    },
+    {
+      "name": "hero at 768: every face in the band whole, nothing over a photo",
+      "ok": true,
+      "detail": "sack-volunteer-band 0-0.921; family-right 0-0.542; mother-baby 0-1"
+    },
+    {
+      "name": "hero at 900: every face in the band whole, nothing over a photo",
+      "ok": true,
+      "detail": "sack-volunteer-band 0-0.924; family-right 0-0.542; mother-baby 0-1"
+    },
+    {
+      "name": "hero at 1024: every face in the band whole, nothing over a photo",
+      "ok": true,
+      "detail": "sack-volunteer-band 0.139-0.83; family-right 0.047-0.454; mother-baby 0.088-0.837"
+    },
+    {
+      "name": "hero at 1100: every face in the band whole, nothing over a photo",
+      "ok": true,
+      "detail": "sack-volunteer-band 0.139-0.83; family-right 0.047-0.454; mother-baby 0.087-0.838"
+    },
+    {
+      "name": "hero at 1280: every face in the band whole, nothing over a photo",
+      "ok": true,
+      "detail": "sack-volunteer-band 0.139-0.83; family-right 0.047-0.454; mother-baby 0.087-0.838"
+    },
+    {
+      "name": "hero at 1366: every face in the band whole, nothing over a photo",
+      "ok": true,
+      "detail": "sack-volunteer-band 0.139-0.83; family-right 0.047-0.454; mother-baby 0.087-0.838"
+    },
+    {
+      "name": "hero at 1440: every face in the band whole, nothing over a photo",
+      "ok": true,
+      "detail": "sack-volunteer-band 0.139-0.83; family-right 0.047-0.454; mother-baby 0.087-0.838"
+    },
+    {
+      "name": "hero at 1920: every face in the band whole, nothing over a photo",
+      "ok": true,
+      "detail": "sack-volunteer-band 0.139-0.83; family-right 0.047-0.454; mother-baby 0.087-0.838"
+    },
+    {
+      "name": "video section on the grid at 390",
+      "ok": true,
+      "detail": "{\"vl\":0,\"vr\":0,\"tr\":0,\"align\":0,\"wide\":false}"
+    },
+    {
+      "name": "video section on the grid at 768",
+      "ok": true,
+      "detail": "{\"vl\":0,\"vr\":0,\"tr\":0,\"align\":0,\"wide\":false}"
+    },
+    {
+      "name": "video section on the grid at 1024",
+      "ok": true,
+      "detail": "{\"vl\":0,\"vr\":416.671875,\"tr\":0.015625,\"align\":0,\"wide\":true}"
+    },
+    {
+      "name": "video section on the grid at 1280",
+      "ok": true,
+      "detail": "{\"vl\":0,\"vr\":510,\"tr\":0,\"align\":0,\"wide\":true}"
+    },
+    {
+      "name": "video section on the grid at 1440",
+      "ok": true,
+      "detail": "{\"vl\":0,\"vr\":510,\"tr\":0,\"align\":0,\"wide\":true}"
     },
     {
       "name": "play plate on / at 1440",
       "ok": true,
-      "detail": "362x92px at 60% across, 78% down"
+      "detail": "338x76px at 46% across, 40% down"
+    },
+    {
+      "name": "play plate on / at 1280",
+      "ok": true,
+      "detail": "338x76px at 46% across, 40% down"
+    },
+    {
+      "name": "play plate on / at 1024",
+      "ok": true,
+      "detail": "219x76px at 56% across, 38% down"
+    },
+    {
+      "name": "play plate on / at 768",
+      "ok": true,
+      "detail": "219x76px at 65% across, 41% down"
     },
     {
       "name": "play plate on / at 430",
@@ -235,7 +340,12 @@
     {
       "name": "play plate on /get-help/ at 1440",
       "ok": true,
-      "detail": "362x92px at 44% across, 70% down"
+      "detail": "338x76px at 46% across, 40% down"
+    },
+    {
+      "name": "play plate on /get-help/ at 1024",
+      "ok": true,
+      "detail": "219x76px at 56% across, 38% down"
     },
     {
       "name": "play plate on /get-help/ at 390",
@@ -245,12 +355,47 @@
     {
       "name": "play plate on /give/ at 1440",
       "ok": true,
-      "detail": "362x92px at 60% across, 78% down"
+      "detail": "338x76px at 46% across, 40% down"
+    },
+    {
+      "name": "play plate on /give/ at 1024",
+      "ok": true,
+      "detail": "219x76px at 56% across, 38% down"
     },
     {
       "name": "play plate on /give/ at 390",
       "ok": true,
       "detail": "348x66px at 0% across, 99% down"
+    },
+    {
+      "name": "first screen 1440x900: headline, CTAs, hours and Gives Day line visible",
+      "ok": true,
+      "detail": "{\".hx__h1\":304,\".hx__ctas\":466,\".hx__hours\":584,\".hx__day\":608}"
+    },
+    {
+      "name": "first screen 1024x700: headline, CTAs, hours and Gives Day line visible",
+      "ok": true,
+      "detail": "{\".hx__h1\":286,\".hx__ctas\":445,\".hx__hours\":563,\".hx__day\":611}"
+    },
+    {
+      "name": "/hero-a/ answers one 301 to /",
+      "ok": true,
+      "detail": "301 -> / -> 200"
+    },
+    {
+      "name": "/hero-b/ answers one 301 to /",
+      "ok": true,
+      "detail": "301 -> / -> 200"
+    },
+    {
+      "name": "/hero-c/ answers one 301 to /",
+      "ok": true,
+      "detail": "301 -> / -> 200"
+    },
+    {
+      "name": "/hero-a answers one 301 to /",
+      "ok": true,
+      "detail": "301 -> / -> 200"
     }
   ]
 }

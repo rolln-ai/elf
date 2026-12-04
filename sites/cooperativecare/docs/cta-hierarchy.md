@@ -26,9 +26,12 @@ A visitor learns two things once: navy means help and teal means giving; filled 
 
 ## Rules
 
-1. **One group per context.** A context is the header, a hero, a section, a card or the footer. `orderCtas()` throws at build time if a group has more than one primary, more than two secondaries or more than five items.
+0. **The audience pair (v7, Haydn).** Since v8 the header and the hero carry the same three calls to action in the same styles: the pair plus Volunteer, outlined in ink as the one secondary. Phones keep the sticky row to the pair; Volunteer is in the hero and the menu.
+   **The pair itself:** In the header and the hero only, Get help (filled navy) and Give a gift (filled aqua) are both primary, and they look identical in both places. Their colours tell the two audiences apart, so neither has to recede. `orderCtas()` allows this one pairing and rejects any other group with two filled buttons.
+
+1. **One group per context.** A context is the header, a hero, a section, a card, or the footer. `orderCtas()` throws at build time if a group has more than one primary, more than two secondaries, or more than five items.
 2. **Within a group the order is fixed:** primary, then secondary, then tertiary, whatever order the items were written in.
-3. **The primary matches the page's job.** The home hero and Get help lead with help. The header, /give/ and the footer lead with giving. Volunteer leads with "Call".
+3. **The primary matches the page's job.** The home hero and Get help lead with help. The header, /give/, and the footer lead with giving. Volunteer leads with "Call".
 4. **Choosers are the exception.** Where the visitor picks a path (the three doors), every option is secondary in its role colour and the whole card is the link, so no path outranks another.
 5. **Two filled buttons may share a screen only in different contexts.** On home, the header's filled button is Give a gift and the hero's is Get help: two places, two jobs, two colours. They are never a filled pair side by side.
 6. **The same words everywhere:** "Get help", "Give a gift". Specific actions name what happens: "Call 719-543-7484", "Continue to Colorado Gives".
@@ -37,9 +40,9 @@ A visitor learns two things once: navy means help and teal means giving; filled 
 
 | Context | Primary (filled) | Secondary (outline) | Tertiary (link) |
 | --- | --- | --- | --- |
-| Header, desktop | Give a gift (give) | Get help (help) | Nav: What we do, Volunteer, About, Contact |
-| Header, phone (sticky row) | Give a gift (give) | Get help (help) | The Menu drawer, which does not repeat the pair |
-| Home hero | Get help (help) | Give a gift (give) | Call 719-543-7484 |
+| Header, desktop (1000px+) | Get help (help) and Give a gift (give): the audience pair | Volunteer (act) | Nav: What we do, About, Contact (the Volunteer link becomes the button) |
+| Header, phone (sticky row) | the audience pair | | The Menu drawer, which lists Volunteer and does not repeat the pair |
+| Home hero (under the lede) | the audience pair | Volunteer (act) | |
 | Doors (chooser) | none | Get help, Give a gift, Volunteer | whole card is the link |
 | Home video | Give a gift | | About Nutrition On Wheels |
 | Give card | Continue to Colorado Gives | Give food or supplies | Volunteer |
@@ -55,7 +58,7 @@ A visitor learns two things once: navy means help and teal means giving; filled 
 
 - **Two:** a primary plus one secondary, for example Get help with Give a gift.
 - **Three:** add a tertiary link, for example "Call 719-543-7484" under the hero buttons.
-- **Four or five:** a primary, two secondaries and the rest as links. For example: Give monthly (primary, give), Give once (secondary, give), Give goods (secondary, give), Volunteer (link), Call (link).
+- **Four or five:** a primary, two secondaries, and the rest as links. For example: Give monthly (primary, give), Give once (secondary, give), Give goods (secondary, give), Volunteer (link), Call (link).
 - **More than five:** split them into two contexts, such as a section and a chooser, or move the extras to the footer. The build fails rather than shipping a sixth button.
 
 ## Using it
@@ -75,4 +78,4 @@ Classes, for places that need a single button (cards, the header): `ctaClass({ r
 
 ## Adopting it on another Elf Day site
 
-Copy the two files and map the roles to that site's tokens: `help`, `give` and `act` each need a fill colour, an outline colour and a text colour that pass AA on the site's grounds. Keep the rules as they are. This pass changes no other Elf Day site.
+Copy the two files and map the roles to that site's tokens: `help`, `give`, and `act` each need a fill colour, an outline colour, and a text colour that pass AA on the site's grounds. Keep the rules as they are. This pass changes no other Elf Day site.

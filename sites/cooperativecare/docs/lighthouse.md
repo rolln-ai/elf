@@ -31,7 +31,7 @@ axe-core 4.10.3 checked 12 pages at 390 and 1440 (`node scripts/axe.mjs`, result
 
 ## Interactions
 
-`node scripts/interactions.mjs https://cooperativecare.elf.rolln.ai` passed **41 of 41** checks after the v3 deploy `dpl_9K5ah2hUeuBFiEBsxeXbLsm51Grs` (`interactions.json`). That includes the v3 additions: the hero crop at 320, 375, 390 and 430 (the frame shows the whole asset and the sign sits below the lowest face), and the play plate on /, /get-help/ and /give/ at desktop and phone widths (labelled, at least 48px tall, and clear of the client's head):
+`node scripts/interactions.mjs https://cooperativecare.elf.rolln.ai` passed **41 of 41** checks after the v3 deploy `dpl_9K5ah2hUeuBFiEBsxeXbLsm51Grs` (`interactions.json`). That includes the v3 additions: the hero crop at 320, 375, 390, and 430 (the frame shows the whole asset and the sign sits below the lowest face), and the play plate on /, /get-help/, and /give/ at desktop and phone widths (labelled, at least 48px tall, and clear of the client's head):
 
 - **Header and hero:** both calls to action appear in the header and the hero, the nav doesn't repeat them, and the home hero shows the Colorado Gives Day line.
 - **Hours sign:** visible in the first screen at both widths.

@@ -14,30 +14,31 @@ const h = site.hours;
 <section class="hx" aria-labelledby="hx-title">
   <div class="wrap">
     <div class="hx__top">
-      <h1 id="hx-title" class="hx__h1"><em class="mark">Every day</em>, we bring <em class="mark">Pueblo</em> closer to a better tomorrow.</h1>
-      <p class="hx__lede">The <em class="mark">largest</em> non-profit emergency assistance program in southern Colorado. Food, clothing, showers and help since 1982.</p>
+      <h1 id="hx-title" class="hx__h1"><em class="mark mark--wide-only">Every day</em>, we bring <em class="mark">Pueblo</em> closer to a better tomorrow.</h1>
+      <p class="hx__lede">The largest non-profit emergency assistance program in southern Colorado. Food, clothing, showers and help since 1982.</p>
     </div>
     <div class="hx__row">
       <div class="hx__cell">
         <CtaGroup class="hx__ctas" context="home hero" items={[
           { label: 'Get help', href: '/get-help/', role: 'help', rank: 1, size: 'lg' },
-          { label: 'Give a gift', href: '/give/', role: 'give', rank: 2, size: 'lg' },
+          { label: 'Give a gift', href: '/give/', role: 'give', rank: 1, size: 'lg' },
         ]} />
       </div>
       <div class="hx__cell" data-sign data-days={h.openDays.join(',')} data-open={h.openHour} data-close={h.closeHour}>
         <p class="hx__label">Hours</p>
-        <p class="hx__hours"><b>{h.days}, {h.time}</b> <span class="sign__live" data-sign-live aria-live="polite"></span></p>
+        <p class="hx__hours"><b>{h.days}, <span class="nowrap">{h.time}</span></b></p>
+        <p class="hx__live sign__live" data-sign-live aria-live="polite"></p>
         <p class="hx__where"><a href={site.mapUrl}>{site.address}</a><span aria-hidden="true"> · </span><a href={site.phoneHref}>{site.phone}</a></p>
       </div>
       {day && (
         <div class="hx__cell" data-until={give.givesDay.until}>
           <p class="hx__label">Monthly gift match</p>
-          <p class="hx__day">{give.givesDay.day} {give.givesDay.match}</p>
+          <p class="hx__day"><b>{give.givesDay.day}</b> {give.givesDay.match}</p>
         </div>
       )}
     </div>
     <div class="hx__band">
-      <figure class="hx__tile hx__tile--a"><Image src={photo('sack-volunteer.jpg')} alt="A smiling girl and a volunteer with a red bag of groceries at the center." widths={[425]} sizes="(min-width: 1000px) 384px, 50vw" loading="eager" /></figure>
+      <figure class="hx__tile hx__tile--a"><Image src={photo('sack-volunteer-band.jpg')} alt="A smiling girl and a volunteer with a red bag of groceries at the center." widths={[392]} sizes="(min-width: 1000px) 384px, 50vw" loading="eager" /></figure>
       <figure class="hx__tile hx__tile--main"><Image src={photo('family-right.jpg')} alt="Two girls laugh beside a small boy holding a case of ramen outside the center, with grocery bags in hand." widths={[390, 502]} sizes="(min-width: 1000px) 384px, 100vw" loading="eager" fetchpriority="high" /></figure>
       <figure class="hx__tile hx__tile--c"><Image src={photo('mother-baby.jpg')} alt="A mother holds her baby beside a smiling volunteer and bags of food at the center." widths={[425]} sizes="(min-width: 1000px) 384px, 50vw" loading="eager" /></figure>
     </div>

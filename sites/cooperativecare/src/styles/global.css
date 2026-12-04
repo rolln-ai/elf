@@ -734,7 +734,6 @@ h1 { letter-spacing: -0.02em; }
 .hx__label { font-size: var(--t-small); font-weight: 700; color: var(--ink-2); margin-bottom: var(--s-1); }
 .hx__hours, .hx__where, .hx__day { font-size: 1rem; line-height: 1.5; }
 .hx__hours b { font-weight: 700; }
-.hx .sign__live { display: inline; margin: 0; font-weight: 600; font-size: inherit; }
 .hx__where a { font-weight: 700; color: inherit; display: inline-flex; align-items: center; min-height: 44px; }
 .hx__day { font-weight: 700; }
 .hx__ctas .cta-group__buttons { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
@@ -779,17 +778,47 @@ h1 { letter-spacing: -0.02em; }
   .hx__lede { font-size: 1.25rem; }
 }
 @media (max-width: 399px) { .hx__h1 { font-size: 1.75rem; } }
-/* v7 phone order: headline, lede, both calls to action, then the family photo
-   (people on the first screen), then hours and the Gives Day line. */
-@media (max-width: 699px) {
-  .hx > .wrap { display: flex; flex-direction: column; }
-  .hx__row { display: contents; }
-  .hx__top { order: 1; }
-  .hx__cell:nth-child(1) { order: 2; margin-top: var(--hero-gap); border-top: 2px solid var(--ink); }
-  .hx__band { order: 3; margin-top: var(--s-4); grid-template-columns: 1fr; }
-  .hx__tile--a, .hx__tile--c { display: none; }
-  .hx__credit { order: 4; }
-  .hx__cell:nth-child(2) { order: 5; margin-top: var(--s-4); border-top: 2px solid var(--ink); }
-  .hx__cell:nth-child(3) { order: 6; border-bottom: 1px solid var(--line); }
-}
 .hx__h1 { max-width: 15.5em; }
+
+/* ===== v7 fixes after the Fable critique (docs/design-review-hero-b.md) ===== */
+/* 1. Hours: the live line on its own line; "9am to 1pm" never wraps */
+.hx__live { display: block; margin: 2px 0 0; font-weight: 600; font-size: 1rem; line-height: 1.5; }
+.hx__live:empty { display: none; }
+.hx__live.sign__live--closed { color: var(--ink-2); }
+/* 7. Gives Day cell: normal weight; only the date sentence is bold */
+.hx__day { font-weight: 400; }
+.hx__day b { font-weight: 700; }
+/* 5. Only "Pueblo" is marked on phones (two marks stacked at the left edge) */
+@media (max-width: 699px) { .mark--wide-only { background: none; padding-bottom: 0; } }
+
+/* 2. Phones: headline, lede, both calls to action, hours, Gives Day, then the
+   photos; spacing tightened so hours and the Gives Day line are on the first
+   screen at 390x844. */
+@media (max-width: 699px) {
+  .hx { --hero-pad: var(--s-5); --hero-gap: var(--s-5); --cell-pad: var(--s-3); }
+  .hx__lede { font-size: 1.0625rem; margin-top: var(--s-3); }
+  .hx__cell + .hx__cell { border-top: 1px solid var(--line); }
+  .hx__hours, .hx__live, .hx__where, .hx__day { font-size: 0.9375rem; }
+  .hx__where a { min-height: 44px; }
+  .hx__band { grid-template-columns: 1fr 1fr; }
+  .hx__tile--a, .hx__tile--c { display: block; }
+}
+
+/* 4 + 6. Desktop: the hero fits in 900px at 1440. Top padding and the two big
+   gaps come down one ladder step; band tiles are 4:3 with faces anchored. The
+   CTA cell is sized to its buttons; hours and Gives Day share the rest. */
+@media (min-width: 1000px) {
+  .hx { --hero-pad: var(--s-7); --hero-gap: var(--s-6); }
+  .hx__row { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  .hx__cell:nth-child(1), .hx__cell:nth-child(2), .hx__cell:nth-child(3) { grid-column: auto; }
+  .hx__cell:nth-child(1) { padding-right: var(--s-6); }
+  .hx__cell { align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+  .hx__ctas .cta-group__buttons { flex-wrap: nowrap; }
+  .hx__tile img, .hx__tile--main img { aspect-ratio: 4 / 3; }
+  .hx__tile--a img { object-position: 50% 45%; }
+  .hx__tile--main img { object-position: 50% 8%; }
+  .hx__tile--c img { object-position: 50% 35%; }
+}
+
+/* 8. Phones: the fifth impact figure spans the row instead of sitting alone */
+@media (max-width: 999px) { .impact__support .figure:last-child:nth-child(odd) { grid-column: 1 / -1; } }

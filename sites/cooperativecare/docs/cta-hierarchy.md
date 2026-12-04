@@ -26,6 +26,8 @@ A visitor learns two things once: navy means help and teal means giving; filled 
 
 ## Rules
 
+0. **The audience pair (v7, Haydn).** In the header and the hero only, Get help (filled navy) and Give a gift (filled aqua) are both primary, and they look identical in both places. Their colours tell the two audiences apart, so neither has to recede. `orderCtas()` allows this one pairing and rejects any other group with two filled buttons.
+
 1. **One group per context.** A context is the header, a hero, a section, a card or the footer. `orderCtas()` throws at build time if a group has more than one primary, more than two secondaries or more than five items.
 2. **Within a group the order is fixed:** primary, then secondary, then tertiary, whatever order the items were written in.
 3. **The primary matches the page's job.** The home hero and Get help lead with help. The header, /give/ and the footer lead with giving. Volunteer leads with "Call".
@@ -37,9 +39,9 @@ A visitor learns two things once: navy means help and teal means giving; filled 
 
 | Context | Primary (filled) | Secondary (outline) | Tertiary (link) |
 | --- | --- | --- | --- |
-| Header, desktop | Give a gift (give) | Get help (help) | Nav: What we do, Volunteer, About, Contact |
-| Header, phone (sticky row) | Give a gift (give) | Get help (help) | The Menu drawer, which does not repeat the pair |
-| Home hero | Get help (help) | Give a gift (give) | Call 719-543-7484 |
+| Header, desktop | Get help (help) and Give a gift (give): the audience pair | | Nav: What we do, Volunteer, About, Contact |
+| Header, phone (sticky row) | the audience pair | | The Menu drawer, which does not repeat the pair |
+| Home hero | the audience pair | | |
 | Doors (chooser) | none | Get help, Give a gift, Volunteer | whole card is the link |
 | Home video | Give a gift | | About Nutrition On Wheels |
 | Give card | Continue to Colorado Gives | Give food or supplies | Volunteer |

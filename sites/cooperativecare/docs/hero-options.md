@@ -1,5 +1,7 @@
 # Hero options (v6)
 
+> **Decided (v7):** Haydn picked **B**, now the home hero at `/` with more room to breathe ([design-review-hero-b.md](design-review-hero-b.md)). A, C and the v5 hero are removed, and /hero-a/, /hero-b/ and /hero-c/ each answer one 301 to `/`.
+
 Dec 4, 2026, builder thread (Claude Opus 5.5) doing its own art direction. Haydn's note on v5: "The home container still feels disconnected above the fold… that's a lot of text in the header… add in some kind of focused styling to break up the text."
 
 ## What is wrong with v5

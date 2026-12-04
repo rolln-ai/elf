@@ -20,10 +20,10 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
   check('header has Get help and Give a gift', JSON.stringify(hdr.map((h) => h[0])) === '["Get help","Give a gift"]' && hdr.every((h) => h[2] !== 'none'), JSON.stringify(hdr));
   const nav = await p.$$eval('.hd__nav a', (as) => as.map((a) => a.textContent.trim()));
   check('nav does not repeat the header buttons', !nav.includes('Get help') && !nav.includes('Give'), nav.join(', '));
-  const hero = await p.$$eval('.hero .cta-group .btn', (as) => as.map((a) => [a.textContent.trim(), a.getAttribute('href')]));
+  const hero = await p.$$eval('.hx .cta-group .btn', (as) => as.map((a) => [a.textContent.trim(), a.getAttribute('href')]));
   check('hero has Get help and Give a gift', hero.length === 2 && hero[0][1] === '/get-help/' && hero[1][1] === '/give/', JSON.stringify(hero));
-  const sign = await p.$eval('.sign', (s) => { const r = s.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, opacity: getComputedStyle(s).opacity, text: s.innerText }; });
-  check('sign is in the first screen', sign.bottom < 900 && sign.top > 0 && +sign.opacity === 1, `${Math.round(sign.top)}-${Math.round(sign.bottom)}px`);
+  const hrs = await p.$eval('.hx__hours', (s) => s.getBoundingClientRect().bottom);
+  check('hours are in the first screen', hrs < 900, `${Math.round(hrs)}px`);
   const tels = await p.$$eval('a[href^="tel:"]', (as) => [...new Set(as.map((a) => a.getAttribute('href')))]);
   check('phone links are tel:+17195437484', tels.length === 1 && tels[0] === 'tel:+17195437484', tels.join(' '));
   // Give chooser
@@ -45,7 +45,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
   check('Other opens a field and updates', otherVisible && (await sumText()).includes('$75'), await sumText());
   await p.click('.seg--2 label:nth-child(1)');
   check('monthly sum is arithmetic', (await sumText()).includes('$75 a month is $900 over a year'), await sumText());
-  check('home hero carries the Gives Day line', (await p.textContent('.hero__day')).includes('December 8'));
+  check('home hero carries the Gives Day line', (await p.textContent('.hx__day')).includes('December 8'));
   // Video
   const before = await p.$$('iframe');
   await p.click('.video__play');
@@ -61,11 +61,12 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
   check('door button hover changes fill', bg0 !== bg1, `${bg0} -> ${bg1}`);
   // CTA hierarchy: at most one filled (primary) button per group, header and hero
   await p.goto(base + '/', { waitUntil: 'networkidle' });
-  const groups = await p.evaluate(() => [...document.querySelectorAll('.hd__cta, .cta-group')].map((g) => g.querySelectorAll('.btn:not(.btn--outline):not(.menu-btn)').length));
-  check('no CTA group has more than one filled button', groups.every((n) => n <= 1), groups.join(','));
-  const heroPrimary = await p.$eval('.hero .cta-group .btn:not(.btn--outline)', (a) => a.textContent.trim());
-  const hdrPrimary = await p.$eval('.hd__cta .btn:not(.btn--outline)', (a) => a.textContent.trim());
-  check('header primary is Give a gift, hero primary is Get help', hdrPrimary === 'Give a gift' && heroPrimary === 'Get help', `${hdrPrimary} / ${heroPrimary}`);
+  // One filled button per group, except the audience pair (Get help navy + Give a gift aqua) in the header and hero.
+  const groups = await p.evaluate(() => [...document.querySelectorAll('.hd__cta, .cta-group')].map((g) => [...g.querySelectorAll('.btn:not(.btn--outline):not(.menu-btn)')].map((b) => (b.classList.contains('btn--help') ? 'help' : b.classList.contains('btn--give') ? 'give' : 'act'))));
+  check('one filled button per CTA group, except the help + give pair', groups.every((g) => g.length <= 1 || (g.length === 2 && g.includes('help') && g.includes('give'))), JSON.stringify(groups));
+  const pairs = await p.evaluate(() => ['.hd__cta', '.hx .cta-group'].map((sel) => [...document.querySelectorAll(sel + ' .btn')].map((b) => { const cs = getComputedStyle(b); return [b.textContent.trim(), cs.backgroundColor, cs.color]; })));
+  const same = JSON.stringify(pairs[0].map((x) => x.slice(1))) === JSON.stringify(pairs[1].map((x) => x.slice(1)));
+  check('header and hero use the same emphasis: Get help navy fill, Give a gift aqua fill', same && pairs[0][0][0] === 'Get help' && pairs[0][0][1] === 'rgb(21, 84, 117)' && pairs[0][1][0] === 'Give a gift' && pairs[0][1][1] === 'rgb(79, 201, 193)', JSON.stringify(pairs));
   for (const [path, label] of [['/stories/', 'About'], ['/stories/madisons-mission/', 'About'], ['/get-help/', 'Get help'], ['/give/', 'Give a gift'], ['/give/goods/', 'Give a gift'], ['/volunteer/', 'Volunteer']]) {
     await p.goto(base + path, { waitUntil: 'networkidle' });
     const cur = await p.$$eval('.hd [aria-current="page"]', (as) => as.map((a) => a.textContent.trim()));
@@ -104,7 +105,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
   const items = await p.$$eval('#menu a', (as) => as.map((a) => a.textContent.trim()));
   const bullets = await p.$eval('#menu ul', (u) => getComputedStyle(u).listStyleType);
   check('menu opens, no bullets, does not repeat the sticky Get help / Give a gift row', (await p.isVisible('#menu')) && bullets === 'none' && !items.includes('Get help') && !items.includes('Give a gift'), items.join(', '));
-  const small = await p.$$eval('#menu a, .sign__where a', (as) => as.filter((a) => a.getBoundingClientRect().height < 44).map((a) => a.textContent.trim()));
+  const small = await p.$$eval('#menu a, .hx__where a', (as) => as.filter((a) => a.getBoundingClientRect().height < 44).map((a) => a.textContent.trim()));
   check('menu and sign links are at least 44px tall', small.length === 0, small.join(', '));
   await p.keyboard.press('Escape');
   check('Escape closes the menu', await p.isHidden('#menu'));
@@ -115,28 +116,36 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
   await p.evaluate(() => scrollTo(0, 0));
   const over = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth);
   check('no horizontal scroll at 390', !over);
-  const sign = await p.$eval('.sign', (s) => s.getBoundingClientRect().bottom);
-  check('phone sign is in the first screen', sign < 844, `${Math.round(sign)}px`);
+  const ph = await p.evaluate(() => ({ hours: document.querySelector('.hx__hours').getBoundingClientRect().bottom, day: document.querySelector('.hx__day').getBoundingClientRect().bottom, ctas: document.querySelector('.hx__ctas').getBoundingClientRect().bottom }));
+  check('phone (390x844): hero CTAs, hours and Gives Day line on the first screen', ph.ctas < 844 && ph.hours < 844 && ph.day < 844, JSON.stringify(ph));
   await ctx.close();
 }
-// Hero, face-safe at every width (v5): the hours sign must not touch the photo
-// at all, and the frame must show the faces whole. The asset is PCCC's photo from
-// x=224 (502x927); the lowest face (the boy's chin) is at y=395. The frame is
-// wider than the asset (width-fit, object-position top), so the faces are whole
-// when the frame is at least 395 * scale tall.
+// Hero (v7), face-safe at every width: for each band photo, compute the part of
+// the source that is visible (from the rendered size and object-position) and
+// require every face to be inside it. Face spans are fractions of each source's
+// height, from hair top to chin, measured on grids (docs/design-review-hero-b.md).
+// Nothing in the hero may overlap a photo.
+const FACES = { 'family-right': [0.065, 0.43], 'sack-volunteer-band': [0.15, 0.70], 'mother-baby': [0.10, 0.48] };
 for (const w of [320, 375, 390, 430, 768, 900, 1024, 1100, 1280, 1366, 1440, 1920]) {
   const ctx = await b.newContext({ viewport: { width: w, height: 900 }, isMobile: w < 700, hasTouch: w < 700, reducedMotion: 'reduce' });
   const p = await ctx.newPage();
   await p.goto(base + '/', { waitUntil: 'networkidle' });
-  const m = await p.evaluate(() => {
-    const img = document.querySelector('.hero__frame img'); const f = img.getBoundingClientRect();
-    const s = document.querySelector('.sign').getBoundingClientRect();
-    const overlap = !(s.right <= f.left || s.left >= f.right || s.bottom <= f.top || s.top >= f.bottom);
-    const widthFit = f.width / f.height >= 502 / 927;
-    const scale = f.width / 502;
-    return { src: img.currentSrc.includes('family-right'), overlap, widthFit, chin: 395 * scale, frameH: f.height, pos: getComputedStyle(img).objectPosition, gap: Math.round(s.top - f.bottom) };
-  });
-  check(`hero at ${w}: sign clear of the photo, all faces whole`, m.src && !m.overlap && m.widthFit && m.frameH >= m.chin && / 0(px|%)$/.test(m.pos), `sign ${m.gap}px below the photo; faces need ${Math.round(m.chin)}px, frame ${Math.round(m.frameH)}px`);
+  const m = await p.evaluate((FACES) => {
+    const R = (e) => e.getBoundingClientRect();
+    const hit = (a, b) => !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
+    const tiles = [...document.querySelectorAll('.hx__tile img')].filter((i) => R(i).width > 0);
+    const parts = [...document.querySelectorAll('.hx h1, .hx__lede, .hx__row, .hx__cell')];
+    const res = tiles.map((img) => {
+      const key = Object.keys(FACES).find((k) => img.currentSrc.includes(k));
+      const r = R(img); const scale = Math.max(r.width / img.naturalWidth, r.height / img.naturalHeight);
+      const visH = r.height / (img.naturalHeight * scale); const visW = r.width / (img.naturalWidth * scale);
+      const [, py] = getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / (v.endsWith('%') ? 100 : 1e9));
+      const top = (py || 0) * (1 - visH); const [f0, f1] = FACES[key];
+      return { key, ok: visW > 0.999 && top <= f0 + 1e-6 && top + visH >= f1 - 1e-6, win: [+top.toFixed(3), +(top + visH).toFixed(3)], covered: parts.some((e) => hit(R(e), r)) };
+    });
+    return res;
+  }, FACES);
+  check(`hero at ${w}: every face in the band whole, nothing over a photo`, m.length > 0 && m.every((t) => t.ok && !t.covered), m.map((t) => `${t.key} ${t.win.join('-')}${t.covered ? ' COVERED' : ''}`).join('; '));
   await ctx.close();
 }
 // Video section on the page grid (v5): at 1000px and up the video and the text
@@ -166,35 +175,23 @@ for (const [w, path] of [[1440, '/'], [1280, '/'], [1024, '/'], [768, '/'], [430
   check(`play plate on ${path} at ${w}`, m.text.startsWith('Play the video') && (m.left > 0.36 || m.top > 0.56) && m.h >= 48, `${Math.round(m.w)}x${Math.round(m.h)}px at ${Math.round(m.left * 100)}% across, ${Math.round(m.top * 100)}% down`);
   await ctx.close();
 }
-// Hero options A, B, C (v6, docs/hero-options.md). For each option and size:
-// no text, button or hours element touches any photo; the family photo is
-// width-fit and anchored to the top so every face is whole (lowest face, the
-// boy's chin, at y=395 of 927); on desktop the H1, lede, both CTAs, the hours
-// and the Colorado Gives Day line are on the first screen; on phones both CTAs are.
-for (const v of ['a', 'b', 'c']) {
-  for (const [w, h] of [[1024, 700], [1440, 900], [1920, 1080], [390, 844], [320, 640]]) {
-    const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 700, hasTouch: w < 700, reducedMotion: 'reduce' });
-    const p = await ctx.newPage();
-    await p.goto(`${base}/hero-${v}/`, { waitUntil: 'networkidle' });
-    const m = await p.evaluate(() => {
-      const hx = document.querySelector('.hx');
-      const R = (e) => e.getBoundingClientRect();
-      const hit = (a, b) => !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
-      const imgs = [...hx.querySelectorAll('img')].filter((i) => R(i).width > 0);
-      const parts = [...hx.querySelectorAll('h1, .hx__lede, .hx__ctas .btn, .hx__hours, .hx__where, .hx-c__rows, .hx__day')].filter((e) => R(e).width > 0);
-      const overlaps = parts.filter((e) => imgs.some((i) => hit(R(e), R(i)))).map((e) => e.className || e.tagName);
-      const fam = imgs.find((i) => i.currentSrc.includes('family-right')); const f = R(fam);
-      const faces = f.width / f.height >= 502 / 927 && f.height >= 395 * (f.width / 502) && /\s0(px|%)$/.test(getComputedStyle(fam).objectPosition);
-      const bottom = (sel) => { const e = hx.querySelector(sel); return e && R(e).width > 0 ? R(e).bottom : null; };
-      const need = ['h1', '.hx__lede', '.hx__ctas', '.hx__hours, .hx-c__rows', '.hx__day'];
-      const below = need.filter((sel) => (bottom(sel) ?? Infinity) > innerHeight);
-      return { overlaps, faces, below, ctasBottom: bottom('.hx__ctas'), h: innerHeight };
-    });
-    const desktop = w >= 1000;
-    const firstScreen = desktop ? m.below.length === 0 : m.ctasBottom <= m.h;
-    check(`hero ${v.toUpperCase()} at ${w}x${h}: faces whole, nothing on the photo, ${desktop ? 'everything incl. Gives Day line' : 'both CTAs'} on the first screen`, m.overlaps.length === 0 && m.faces && firstScreen, JSON.stringify({ overlaps: m.overlaps, faces: m.faces, below: m.below, ctasBottom: Math.round(m.ctasBottom) }));
-    await ctx.close();
-  }
+// First screen (v7): the hero's CTAs, hours and Colorado Gives Day line are on
+// the first screen at 1440x900 and 1024x700.
+for (const [w, h] of [[1440, 900], [1024, 700]]) {
+  const ctx = await b.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(base + '/', { waitUntil: 'networkidle' });
+  const m = await p.evaluate(() => Object.fromEntries(['.hx__h1', '.hx__ctas', '.hx__hours', '.hx__day'].map((s) => [s, Math.round(document.querySelector(s).getBoundingClientRect().bottom)])));
+  check(`first screen ${w}x${h}: headline, CTAs, hours and Gives Day line visible`, Object.values(m).every((v) => v <= h), JSON.stringify(m));
+  await ctx.close();
+}
+// Retired hero-option previews answer one 301 to /.
+for (const path of ['/hero-a/', '/hero-b/', '/hero-c/', '/hero-a']) {
+  const r = await fetch(base + path, { redirect: 'manual' });
+  const loc = r.headers.get('location') || '';
+  const ok = r.status === 301 && new URL(loc, base).pathname === '/';
+  const next = ok ? (await fetch(new URL(loc, base), { redirect: 'manual' })).status : 0;
+  check(`${path} answers one 301 to /`, ok && next === 200, `${r.status} -> ${loc} -> ${next}`);
 }
 await b.close();
 writeFileSync('docs/interactions.json', JSON.stringify({ base, date: new Date().toISOString(), results }, null, 2));

@@ -1,12 +1,12 @@
 ---
-// Header CTAs follow the hierarchy (docs/cta-hierarchy.md): Give a gift is the
-// one filled (primary) button, Get help is outlined in the help colour. On a
-// phone the same pair is the sticky row; the menu does not repeat them.
+// Header CTAs are the audience pair (docs/cta-hierarchy.md): Get help filled
+// navy, Give a gift filled aqua, the same as in the hero. On a phone the same
+// pair is the sticky row; the menu does not repeat them.
 import { nav, site, sectionOf } from '../lib/site';
 import { ctaClass } from '../lib/cta';
 const here = sectionOf(Astro.url.pathname);
 const cur = (href: string) => (here === href ? 'page' : undefined);
-const help = { role: 'help', rank: 2, size: 'sm' } as const;
+const help = { role: 'help', rank: 1, size: 'sm' } as const;
 const give = { role: 'give', rank: 1, size: 'sm' } as const;
 ---
 <header class="hd">

@@ -31,8 +31,12 @@ export const MAX_CTAS = 5;
 /** Validates and orders a group. Throws at build time if a group breaks the rules. */
 export function orderCtas(items: Cta[], context = 'group'): Cta[] {
   if (items.length > MAX_CTAS) throw new Error(`CTA ${context}: ${items.length} actions; the limit is ${MAX_CTAS}.`);
-  const primaries = items.filter((c) => c.rank === 1).length;
-  if (primaries > 1) throw new Error(`CTA ${context}: ${primaries} primary actions; a group has at most one.`);
+  const primaries = items.filter((c) => c.rank === 1);
+  // The one exception (v7, Haydn): the audience pair. In the header and the
+  // hero, Get help (help) and Give a gift (give) may both be filled, because
+  // the colour already tells the two audiences apart. No other pair qualifies.
+  const audiencePair = primaries.length === 2 && primaries.some((c) => c.role === 'help') && primaries.some((c) => c.role === 'give');
+  if (primaries.length > 1 && !audiencePair) throw new Error(`CTA ${context}: ${primaries.length} primary actions; a group has at most one (or the help + give audience pair).`);
   if (items.filter((c) => c.rank === 2).length > 2) throw new Error(`CTA ${context}: more than two secondary actions; demote the rest to links.`);
   return [...items].sort((a, b) => a.rank - b.rank);
 }

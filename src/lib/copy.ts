@@ -23,8 +23,8 @@ export const steps = [
 
 export const faq = [
   {
-    q: 'What is Elf Day?',
-    a: 'Elf Day is a December project from rolln: every day of the month, one Colorado Front Range nonprofit (Fort Collins and Boulder down through Denver to Colorado Springs and Pueblo) gets a custom website rebuilt from scratch, as a gift. Each rebuild is a complete project the organization can take over, with its code, reviews, and handoff guide in a public repository.',
+    q: 'What is Elf Days?',
+    a: 'Elf Days is a December project from rolln: every day of the month, one Colorado Front Range nonprofit (Fort Collins and Boulder down through Denver to Colorado Springs and Pueblo) gets a custom website rebuilt from scratch, as a gift. Each rebuild is a complete project the organization can take over, with its code, reviews, and handoff guide in a public repository.',
   },
   {
     q: 'Why are the demo sites hidden from search engines?',

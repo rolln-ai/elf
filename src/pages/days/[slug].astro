@@ -27,14 +27,14 @@ const date = longDateFor(d.day);
 const w = wrapFor(d.day);
 
 const title = published
-  ? `${d.org.name} rebuilt: Elf Day, December ${d.day}`
-  : `${d.org.name}: Elf Day, December ${d.day} (in the workshop)`;
+  ? `${d.org.name} rebuilt: Elf Days, December ${d.day}`
+  : `${d.org.name}: Elf Days, December ${d.day} (in the workshop)`;
 const description = published
-  ? `Day ${d.day} of Elf Day: ${d.org.name}'s website, rebuilt from scratch with its own content. See the before and after, the demo, the open-source repo${d.usage ? `, and the ${fmtCompact(d.usage.totalTokens)} tokens it took` : ''}.`
-  : `Day ${d.day} of Elf Day: ${d.org.name}'s website is being rebuilt from scratch with its own content. The demo, repo, and token tally post here when it ships.`;
+  ? `Day ${d.day} of Elf Days: ${d.org.name}'s website, rebuilt from scratch with its own content. See the before and after, the demo, the open-source repo${d.usage ? `, and the ${fmtCompact(d.usage.totalTokens)} tokens it took` : ''}.`
+  : `Day ${d.day} of Elf Days: ${d.org.name}'s website is being rebuilt from scratch with its own content. The demo, repo, and token tally post here when it ships.`;
 
 const crumbs = [
-  { name: 'Elf Day', url: `${site}/` },
+  { name: 'Elf Days', url: `${site}/` },
   { name: `December ${d.day}: ${d.org.name}`, url: `${site}${dayHref(d)}` },
 ];
 const jsonLd: Record<string, unknown>[] = [
@@ -83,7 +83,7 @@ const showAfter = hasPhase(captures.after);
   title={title}
   description={description}
   og={dayOgPath(d)}
-  ogAlt={`Elf Day share card for December ${d.day}: ${d.org.name} on a paper gift tag${published ? ', unwrapped' : ', in the workshop'}, ${showAfter ? 'with two phone screenshots side by side: the old site labeled Before and the rebuild labeled After' : 'with a phone screenshot of its current site'}.`}
+  ogAlt={`Elf Days share card for December ${d.day}: ${d.org.name} on a paper gift tag${published ? ', unwrapped' : ', in the workshop'}, ${showAfter ? 'with two phone screenshots side by side: the old site labeled Before and the rebuild labeled After' : 'with a phone screenshot of its current site'}.`}
   jsonLd={jsonLd}
   bodyClass="day-page"
 >

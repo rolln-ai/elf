@@ -411,8 +411,11 @@ const isHero = variant === 'hero';
   .door[data-status='published'] .glow {
     opacity: 1;
   }
+  /* An opened lid swings off to the side rather than up, so on a lower shelf
+     its bow stays clear of the labels hanging from the plank above (Day 4 on
+     the three-column phone wall was the first case; sweep-wall-labels.mjs). */
   .door[data-status='published'] .lid {
-    transform: translate(34%, -70%) rotate(24deg);
+    transform: translate(38%, -34%) rotate(24deg);
   }
 
   .door[data-today] .today-badge {
@@ -444,6 +447,20 @@ const isHero = variant === 'hero';
   .door[data-status='building'] a.door-hit:focus-visible .lid {
     animation: none;
     transform: translate(6%, -26%) rotate(9deg);
+  }
+  /* An opened gift doesn't lift or grow its bow on hover (the peek slides
+     up instead), so it never rises into the label of the shelf above. */
+  .door[data-status='published'] a.door-hit:hover .parcel,
+  .door[data-status='published'] a.door-hit:focus-visible .parcel {
+    translate: -50% 0;
+  }
+  .door[data-status='published'] a.door-hit:hover .bow,
+  .door[data-status='published'] a.door-hit:focus-visible .bow {
+    scale: none;
+  }
+  .door[data-status='published'] a.door-hit:hover .bow[data-bow='2'],
+  .door[data-status='published'] a.door-hit:focus-visible .bow[data-bow='2'] {
+    scale: 0.9;
   }
   .door[data-status='published'] a.door-hit:hover .peek,
   .door[data-status='published'] a.door-hit:focus-visible .peek {

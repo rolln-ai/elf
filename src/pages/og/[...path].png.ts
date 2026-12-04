@@ -62,7 +62,7 @@ export const GET: APIRoute<Props> = async ({ props }) => {
         frame(500, 400, h('img', { width: 472, height: 400 }, undefined, { src: windowSvg(472, 400), width: 472, height: 400 }), { right: 70, top: 56 }),
         h('img', { position: 'absolute', right: 40, top: 300, width: 560, height: 210 }, undefined, { src: shelfSvg(560, 2), width: 560, height: 210 }),
         h('div', { position: 'absolute', left: 64, top: 72, width: 560, flexDirection: 'column', background: C.kraft, color: C.ink, borderRadius: 8, padding: '30px 34px 26px', transform: 'rotate(-1.5deg)', boxShadow: '0 20px 30px rgba(0,0,0,0.6)' }, [
-          h('div', { fontFamily: 'Fraunces', fontWeight: 800, fontSize: 150, lineHeight: 0.86, letterSpacing: -4 }, 'Elf Day'),
+          h('div', { fontFamily: 'Fraunces', fontWeight: 800, fontSize: 150, lineHeight: 0.86, letterSpacing: -4 }, 'Elf Days'),
           h('div', { fontFamily: 'Fraunces', fontWeight: 600, fontSize: 40, color: C.wine, marginTop: 16, lineHeight: 1.1 }, '31 Front Range nonprofit websites, rebuilt as gifts'),
           h('div', { fontSize: 22, fontWeight: 700, color: '#4a3523', marginTop: 14 }, 'December 2026, Colorado'),
         ]),
@@ -103,7 +103,7 @@ export const GET: APIRoute<Props> = async ({ props }) => {
         : []),
       h('div', { position: 'absolute', left: 36, top: 120, width: before ? 520 : 1000, boxSizing: 'border-box', flexDirection: 'column', background: '#fffaf0', borderRadius: '0 10px 10px 0', padding: '34px 36px 36px 64px', transform: 'rotate(-1.5deg)', boxShadow: '0 24px 36px rgba(0,0,0,0.6)' }, [
         h('div', { position: 'absolute', left: 22, top: 40, width: 18, height: 18, borderRadius: 9, background: C.wall }),
-        h('div', { fontSize: 24, fontWeight: 700, color: C.inkSoft }, `Elf Day · ${longDateFor(d.day)}`),
+        h('div', { fontSize: 24, fontWeight: 700, color: C.inkSoft }, `Elf Days · ${longDateFor(d.day)}`),
         h('div', { fontFamily: 'Fraunces', fontWeight: 800, fontSize: nameSize, lineHeight: 0.98, marginTop: 18, letterSpacing: -2 }, name),
         h('div', { marginTop: 22, fontSize: 26, fontWeight: 700, color: published ? C.ink : C.cranberry }, stat),
         ...(after ? [h('div', { marginTop: 12, fontSize: 22, color: C.inkSoft }, 'Before and after, on a phone')] : []),

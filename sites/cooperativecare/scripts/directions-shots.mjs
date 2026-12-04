@@ -1,7 +1,9 @@
 // Captures for the Day 4 directions pass (docs/directions/).
 //   node scripts/directions-shots.mjs fix   <base> <before|after>   hero at 390/768/1024/1440, impact at 390/1440
 //   node scripts/directions-shots.mjs theme <base> <name>           home and /give/ full pages at 390 and 1440
-//   node scripts/directions-shots.mjs final <base>                  the chosen design: docs/directions/union-final/
+//   node scripts/directions-shots.mjs final <base> [folder]         the chosen design, to docs/directions/<folder>/
+//                                                                   (union-final by default; brand-motion for the current look).
+//                                                                   Stills are taken with reduced motion, so they show the settled page.
 // Also prints how far the hours sign overlaps the hero photo at each width.
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
@@ -10,7 +12,7 @@ import sharp from 'sharp';
 const require = createRequire(resolve(import.meta.dirname, '../../../package.json'));
 const { chromium } = require('playwright');
 const [mode, base, tag] = process.argv.slice(2);
-const dir = resolve(import.meta.dirname, '../docs/directions', mode === 'fix' ? 'fixes' : mode === 'final' ? 'union-final' : tag);
+const dir = resolve(import.meta.dirname, '../docs/directions', mode === 'fix' ? 'fixes' : mode === 'final' ? (tag || 'union-final') : tag);
 mkdirSync(dir, { recursive: true });
 const jpg = (buf, file) => sharp(buf).jpeg({ quality: 82, mozjpeg: true }).toFile(resolve(dir, file));
 const b = await chromium.launch();

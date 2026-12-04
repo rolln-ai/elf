@@ -18,13 +18,13 @@ Code: [`src/lib/cta.ts`](../src/lib/cta.ts) (the rules) and [`src/components/Cta
 
 | Role | Colour | Used for |
 | --- | --- | --- |
-| `help` | Limewash `#FDF3E7` on brick, with oxblood text when filled. Brick `#872B1C` on light cards, with limewash text when filled | Get help, call, directions, Nutrition On Wheels |
-| `give` | Sign gold `#F2B441` with oxblood text. On light cards the outline has a darker gold edge, `#A8690A` | Give a gift, give monthly, give goods |
-| `act` | Oxblood `#2E0F0A`, and brick on the oxblood bands | Volunteer, read a story, learn more, contact |
+| `help` | Logo navy `#155475` with white text when filled. On the navy hero and the footer: white, with deep navy text when filled | Get help, call, directions, Nutrition On Wheels |
+| `give` | Logo teal: `#2E95A6` for the outline, taken down to `#1F7585` when filled so white text on it is 5.3:1. On navy: aqua `#02D3C9` with deep navy text | Give a gift, give monthly, give goods |
+| `act` | Deep navy `#0C3349` | Volunteer, read a story, learn more, contact |
 
-A visitor learns two things once: gold means giving and the plain sign colour means help; filled means "start here".
+A visitor learns two things once: navy means help and teal means giving; filled means "start here".
 
-The colours changed on Dec 4, 2026, when Union Avenue became the base design. The rules did not. Each ground (brick, light, deep) sets the `--b-*` button tokens in `src/styles/tokens.css`, so a button needs no ground-specific CSS.
+The colours come from PCCC's logo file (see [directions/README.md](directions/README.md)). Each ground (light, deep) sets the `--b-*` button tokens in `src/styles/tokens.css`, so a button needs no ground-specific CSS. The rules below have not changed since v4.
 
 ## Rules
 

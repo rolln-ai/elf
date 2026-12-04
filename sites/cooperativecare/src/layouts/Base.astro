@@ -10,8 +10,9 @@ import { createHash } from 'node:crypto';
 // site.js is served with a long cache; the query string changes when it does.
 const jsv = createHash('sha256').update(readFileSync('public/js/site.js')).digest('hex').slice(0, 10);
 
-interface Props { title: string; description: string; image?: string; current?: string }
-const { title, description, image = '/og.jpg' } = Astro.props;
+// calm: help pages (Get help, Contact) skip the scroll reveals and counting figures.
+interface Props { title: string; description: string; image?: string; current?: string; calm?: boolean }
+const { title, description, image = '/og.jpg', calm = false } = Astro.props;
 const fullTitle = Astro.url.pathname === '/' ? `${site.name} | Pueblo, Colorado` : `${title} | ${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const og = new URL(image, Astro.site).href;
@@ -37,11 +38,11 @@ const ld = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {!indexable && <meta name="robots" content="noindex, nofollow" />}
-    <meta name="theme-color" content="#872b1c" />
+    <meta name="theme-color" content="#155475" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/ysabeau-office.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/besley.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
@@ -57,7 +58,7 @@ const ld = {
     <script is:inline>document.documentElement.classList.add('js')</script>
     <script src={`/js/site.js?v=${jsv}`} defer></script>
   </head>
-  <body>
+  <body data-calm={calm ? '' : undefined}>
     <a class="skip" href="#main">Skip to content</a>
     {!indexable && <DemoNote variant="banner" />}
     <Header />

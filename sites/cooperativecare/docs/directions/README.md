@@ -4,11 +4,127 @@ Written Dec 4, 2026, after Haydn's review of the merged Day 4 site. He said the 
 
 Nothing here is on the live site. The branch is `t3/day-04-ccc-directions` and the pull request is a draft. It stays unmerged until Haydn says to merge.
 
-## Decision: Union Avenue, with the hours in their own band
+The page reads newest first. The current design is the next section. Everything after it is the record of how we got there.
+
+## Where it stands: PCCC's own brand, with motion
+
+Haydn tried the Union Avenue preview live and said: "now that I play with it live I'm not sure I really like it. It feels a little bland and off brand considering their brand colors. Can we build back in their brand direction, but add really nice animation + stylign elements".
+
+So the site is back on PCCC's navy and teal, and it moves. Union Avenue is in git history only (commit `b6f821f`). The fixes Haydn approved are kept: the hours in their own band, every face clear, the impact ledger, the CTA rules.
+
+Preview: https://elf-cooperativecare-4wu008q94-rolln.vercel.app/ and https://elf-cooperativecare-4wu008q94-rolln.vercel.app/give/. A Preview deployment on `elf-cooperativecare`, noindex by header and meta tag, behind Vercel sign-in.
+
+Video: [home-motion.mp4](brand-motion/home-motion.mp4) is a 41 second scroll through the home page with hovers. [home-reduced-motion.mp4](brand-motion/home-reduced-motion.mp4) is the same route with reduced motion on.
+
+### The brand colours, and where each was checked
+
+I measured these on Dec 4, 2026. `node scripts/brand-colours.mjs` repeats the logo count.
+
+| Colour | Hex | Source |
+| --- | --- | --- |
+| Navy | `#155475` | The logo. 25,511 of the 43,086 opaque pixels in `public/logo.png`, 59.2%. Also `--e-global-color-primary` in the official site's Elementor kit |
+| Teal | `#2E95A6` | The logo, the other 17,575 pixels, 40.8%. Also `--e-global-color-secondary` and `--e-global-color-accent` in the kit |
+| Aqua | `#02D3C9` | Not in the logo. The official site uses it once, in `wp-content/uploads/elementor/css/post-9.css`, as 5px rules above and below one section |
+
+`public/logo.png` is PCCC's own file. Its SHA-256, `ddec4664bc647c9972261d70e7ba7284f398837981f1d898f0888800c6a6a905`, matches `https://cooperativecare.org/wp-content/uploads/2025/09/Pueblo-Coop-Care-2018-Logo.png`, and the file holds exactly two colours. The repo has no crawl archive for PCCC, so I read the kit colours and the aqua rule from the live official site's stylesheets.
+
+One correction to the first build. It treated the bright aqua as PCCC's giving colour and softened it to `#4FC9C1`, a colour that is in none of PCCC's files. Giving is now the logo teal.
+
+### The palette
+
+| Job | Colour | Share | Notes |
+| --- | --- | --- | --- |
+| Canvas | ice `#f1f8f9`, with white `#ffffff` for cards and reading sections | about 65% | Ice is white with 6% of the logo teal: a cool ground, where every other Elf site is warm cream |
+| Ink | logo navy `#155475` for headings and help; the same navy taken down to `#0c3349` for body text, the impact band and the footer | about 28% | Body ink is 12.3:1 on ice. Headings are 7.6:1 |
+| Accent | logo teal `#2e95a6` for edges and marks; taken down to `#1f7585` for filled buttons | about 6% | The logo teal is 3.5:1 on white, so it is never small text. White on the button teal is 5.3:1 |
+| Spark | aqua `#02d3c9` | about 1% | Rules, and the highlight on navy, where teal is too dark to read. 4.4:1 on navy, 7.0:1 on deep navy, so large type and fills only |
+
+Type is Besley for headings at weight 600 with slight negative tracking, and Figtree for text. The logo sets "Cooperative" in a heavy roman, and Besley is the closest open face to it.
+
+Help is navy and giving is teal, on every ground. On the navy hero and the footer, help is white and giving is aqua, because teal on navy is 2.3:1.
+
+### Styling elements
+
+- **A navy hero.** The first screen is PCCC's navy with the headline in white Besley. The other Elf sites open on cream.
+- **Two brackets on the photo.** Aqua corner brackets hold the hero photo from outside its top left and bottom right. They are drawn from the three Cs in PCCC's mark. They never touch the photo.
+- **The aqua rule.** A 4px aqua rule runs under the hours band and over the footer, the way the official site rules off a section.
+- **A teal rule over each section heading.** 48px wide, 4px tall.
+- **Role colours on the three doors.** A 4px bar along the top of each: navy for help, teal for giving, deep navy for volunteering.
+- **PCCC's mark as a line drawing.** Three Cs and a stem, redrawn in a thin white line, once, in the impact band from 1000px up. PCCC should approve this, since it is their mark redrawn.
+- **An open-or-closed dot.** In the hours band the dot is filled teal when the doors are open and a hollow ring when they are not.
+- **Small labels.** "Our impact in 2025", the give card's field labels and story dates are small, bold, upper case and tracked open.
+
+### Motion
+
+Every animation reports a state and runs once. Nothing loops and nothing follows the scroll position.
+
+| What | When | How |
+| --- | --- | --- |
+| Hero headline | page load, home only | The 13 words rise into place in order, 42ms apart |
+| Hero paragraph, buttons, Gives Day line | after the headline | Each rises 14px and fades in, 120ms apart |
+| Hero photo | page load | A teal curtain lifts off it while the photo settles from 106% to 100% |
+| Photo brackets | after the curtain | They close in on the two corners with one small overshoot |
+| Section headings, doors, service rows, cards, the give card, the story block | when each scrolls into view | It rises 18px and fades in. Neighbours follow 70ms apart. The teal rule over a heading draws from the left |
+| Impact figures | when each scrolls into view | It counts up to its value in 1.1 to 1.5 seconds, in tabular figures so the digits hold still |
+| PCCC's mark in the impact band | when it scrolls into view | The four strokes draw themselves |
+| Buttons | hover and press | A 2px lift with a spring and a soft shadow on filled buttons. A press sinks to 97% at once |
+| Doors and story cards | hover | The card lifts 4px, its photo comes 4.5% closer, and its button fills |
+| Service rows | hover | The thumbnail comes closer |
+| Text links with an arrow | hover | The arrow moves 4px |
+| Header links | hover, and the current page | A teal underline grows from the left |
+| Give chooser | when a choice is made | A dark thumb slides to the chosen option with a spring, and the summary line ticks |
+| Phone menu | open | It drops in 8px |
+| Open dot | when the center is open | It rings twice, then rests |
+
+### How the motion stays safe
+
+- **The final values are in the HTML.** The figures, the headline and every block are in the page as plain text. The script only adds to them.
+- **Nothing is hidden unless the script is running.** The script adds the "waiting" class only to blocks that start below the fold, and only after it has started. If it never runs, or throws, nothing is hidden. The hero entrance is CSS only, and every animation ends on the page's normal state.
+- **Reduced motion means no motion.** With `prefers-reduced-motion: reduce` the script adds nothing, the figures do not count and the hover lifts are off.
+- **Screen readers hear the real figure.** While a figure counts, the moving digits are `aria-hidden` and a hidden copy holds the final value.
+- **Help pages are calm.** /get-help/ and /contact/ have no scroll reveals and no counting. They keep the hover and press feedback.
+- **No layout shift.** Everything animates with transform, opacity or clip-path. The one shift Lighthouse found, the hero moving when the hours band gained its open-or-closed line, is fixed by holding that line's space from the first paint.
+
+### What is kept from Haydn's earlier feedback
+
+- The hours, open-or-closed line, address and phone are a white band between the header and the hero. They are not on, under or framed with the photo. On phones the headline sits between the band and the photo.
+- All three children's faces are whole at every width. The boy's chin is 395px down the 927px photo; the frame shows the top 463px on phones and 627px from 700px up.
+- The impact section keeps its spacing and its ledger.
+- `src/lib/cta.ts` and `CtaGroup.astro` are untouched.
+
+| Width | Capture | Photo shows | Band to photo |
+| --- | --- | --- | --- |
+| 375 | [hero-375.jpg](brand-motion/hero-375.jpg) | top 463px | 256px apart, headline between |
+| 390 | [hero-390.jpg](brand-motion/hero-390.jpg) | top 463px | 256px apart, headline between |
+| 768 | [hero-768.jpg](brand-motion/hero-768.jpg) | top 627px | 50px apart, different column |
+| 1024 | [hero-1024.jpg](brand-motion/hero-1024.jpg) | top 627px | 260px apart |
+| 1280 | [hero-1280.jpg](brand-motion/hero-1280.jpg) | top 628px | 166px apart |
+| 1440 | [hero-1440.jpg](brand-motion/hero-1440.jpg) | top 628px | 166px apart |
+
+Pages: [home 1440](brand-motion/home-1440.jpg), [home 390](brand-motion/home-390.jpg), [give 1440](brand-motion/give-1440.jpg), [give 390](brand-motion/give-390.jpg). Impact: [1440](brand-motion/impact-1440.jpg), [390](brand-motion/impact-390.jpg). The stills are taken with reduced motion, so they show the settled page.
+
+### Checks on this build
+
+| Check | Result |
+| --- | --- |
+| Build, with the CTA rules | pass |
+| axe, 12 pages at 390 and 1440, motion on | 0 violations ([axe-motion.json](brand-motion/checks/axe-motion.json)) |
+| axe, same 24 runs, reduced motion | 0 violations ([axe-reduced-motion.json](brand-motion/checks/axe-reduced-motion.json)) |
+| Interactions, 63 checks | 63 pass ([interactions.json](brand-motion/checks/interactions.json)) |
+| Lighthouse mobile, home | performance 98, accessibility 100, best practices 100, LCP 2.3s, CLS 0, TBT 0ms |
+| Lighthouse mobile, /give/ | performance 100, accessibility 100, best practices 100, LCP 1.9s, CLS 0, TBT 0ms |
+| Preview is noindex | `X-Robots-Tag: noindex, nofollow` and the robots meta tag, on / and /give/ |
+| Live site | unchanged: same ETag and page hash, still deployment `hdeiwx61q` |
+
+The interaction checks now cover the motion: the figures are in the HTML, they count and land on those values, nothing stays hidden after scrolling, and with reduced motion, with JavaScript off and on the two help pages nothing is hidden or animating. They still check the faces and the hours band at eight widths.
+
+Lighthouse 12.8.2 ran against a local build served without compression, because the preview is behind Vercel sign-in. SEO scores 69 for one reason, `is-crawlable`: the preview is noindex on purpose.
+
+## Earlier decision, now superseded: Union Avenue, with the hours in their own band
 
 Haydn picked Union Avenue with one change: "I like union avenue but I don't like the text card under the image since they aren't directly related to."
 
-Union Avenue is now the site's base design. A normal build is Union Avenue, and there is no theme switch any more.
+Union Avenue was the site's base design for one round, at commit `b6f821f`. The hours band and the standalone photo came from this round and are kept.
 
 ### Where the hours went
 

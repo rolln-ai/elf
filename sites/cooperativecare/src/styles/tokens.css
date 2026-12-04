@@ -1,117 +1,99 @@
 /*
- * Pueblo Cooperative Care Center design tokens. "Union Avenue": Pueblo brick
- * (docs/directions/README.md). The page is the brick wall, words are limewash
- * painted on it, and cards are painted signs.
+ * Pueblo Cooperative Care Center design tokens. PCCC's own brand, measured
+ * from PCCC's own files on Dec 4, 2026 (docs/directions/README.md):
  *
- * canvas  #872b1c  fired brick   ~62%   page ground
- * ink     #fdf3e7  limewash      ~20%   text on brick (8.0:1)
- * surface #fbf1e4  painted sign  ~14%   header, cards, long-reading sections (text #2e0f0a, 15.8:1)
- * accent  #f2b441  sign gold     ~4%    giving, and the one big number. On brick 4.8:1,
- *                                       so fills and large type only; oxblood on it 9.6:1
- * deep    #4a150d / #2e0f0a  oxblood    the hours band, the impact band, the footer, text on light
+ * navy  #155475  the logo. 59.2% of the pixels in public/logo.png, which is
+ *                byte-identical to cooperativecare.org's own logo file. Also the
+ *                "primary" colour in the official site's Elementor kit.
+ * teal  #2E95A6  the logo, the other 40.8%. "Secondary" and "accent" in the kit.
+ * aqua  #02D3C9  not in the logo. The official site uses it once, as 5px rules
+ *                above and below one section. Here it is a rule colour too, and
+ *                the highlight on navy, where teal is too dark to read.
  *
- * Three grounds, three sets of tokens: brick (:root), light (signs and reading
- * sections) and deep (hours, impact, story, footer). A component reads the same
- * token names on every ground, so it needs no ground-specific rules.
+ * Four colours, one job each:
+ * canvas  ice    #f1f8f9  ~45%  page ground: white with 6% of the logo teal
+ *         white  #ffffff  ~20%  header, cards, long-reading sections
+ * ink     navy   #155475 / #0c3349  ~28%  headings and help in the logo navy; body
+ *                               text and the deepest bands in the navy taken down
+ *                               (12.3:1 on ice, AAA)
+ * accent  teal   #2e95a6 / #1f7585  ~6%  giving. The logo teal for edges and marks
+ *                               (3.5:1, so never small text); taken down for
+ *                               filled buttons so white type on it is 5.3:1
+ * spark   aqua   #02d3c9  ~1%   rules, and the highlight on navy (4.4:1 on navy,
+ *                               7.0:1 on deep navy; large type and fills only)
  *
- * Token names are older than this palette. --steel is the HELP colour and
- * --give the GIVING colour on the current ground; --white is the sign surface;
- * --paper and --ice are the canvas; --kraft is the deep ground.
+ * Two grounds, two sets of tokens: light (the default) and deep (the home hero,
+ * impact, the footer). A component reads the same token names on both, so it
+ * needs no ground-specific rules. --steel is the HELP colour on the current
+ * ground and --give the GIVING colour; the names are older than this file.
  *
  * Fonts are self-hosted from /fonts/ (both SIL OFL 1.1, see /fonts/LICENSES.md).
  */
 
 @font-face {
-  font-family: "Instrument Serif";
-  src: url("/fonts/instrument-serif.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Besley";
+  src: url("/fonts/besley.woff2") format("woff2");
+  font-weight: 400 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Ysabeau Office";
-  src: url("/fonts/ysabeau-office.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Figtree";
+  src: url("/fonts/figtree.woff2") format("woff2");
+  font-weight: 300 900;
   font-style: normal;
   font-display: swap;
 }
-/* Fallbacks, sized to the real files: measured in Chrome over one long line,
-   Instrument Serif is 83% of Times New Roman's width and Ysabeau Office 94% of Arial's. */
+/* Fallbacks, sized close to the real files so the swap does not move the page. */
 @font-face {
-  font-family: "Instrument Serif Fallback";
-  src: local("Times New Roman"), local("Times"), local("Noto Serif");
-  size-adjust: 83%;
+  font-family: "Besley Fallback";
+  src: local("Georgia"), local("Noto Serif"), local("Times New Roman");
+  font-weight: 700;
+  size-adjust: 108%;
 }
 @font-face {
-  font-family: "Ysabeau Office Fallback";
+  font-family: "Figtree Fallback";
   src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
-  size-adjust: 94%;
+  size-adjust: 99%;
 }
 
 :root {
-  /* Brick ground. Ratios are WCAG 2.2, computed. */
-  --ice: #872b1c;         /* canvas */
-  --paper: #872b1c;
-  --white: #fbf1e4;       /* the sign surface: header, cards, fields, reading sections */
-  --kraft: #4a150d;       /* the deep ground */
-  --ink: #fdf3e7;         /* text and edges on this ground. 8.0 on brick, 13.6 on deep */
-  --ink-2: #f3dccd;       /* captions, fine print. 6.7 on brick */
-  --steel: #fdf3e7;       /* HELP on this ground: links, the help outline */
-  --steel-deep: #ffd98a;  /* link hover */
-  --give: #f2b441;        /* GIVING: sign gold. 4.8 on brick, 8.1 on deep */
-  --give-light: #f7c96b;
-  --give-edge: #f2b441;
-  --line: rgba(253, 243, 231, 0.3);         /* mortar hairlines */
-  --line-strong: rgba(253, 243, 231, 0.62);
-  /* The same on every ground */
-  --limewash: #fdf3e7;
-  --limewash-2: #f3dccd;
-  --oxblood: #2e0f0a;     /* text on light and on gold; the footer */
-  --mat: #f3e2d0;         /* quiet fill on the sign surface: hover, image mats */
-
-  /* Button roles on this ground (src/lib/cta.ts decides rank; these decide colour) */
-  --b-help-bg: #fdf3e7; --b-help-fg: #2e0f0a; --b-help-hover: #ffffff; --b-help-line: #fdf3e7;
-  --b-give-bg: #f2b441; --b-give-fg: #2e0f0a; --b-give-hover: #f7c96b; --b-give-line: #f2b441; --b-give-text: #fdf3e7;
-  --b-act-bg: #2e0f0a; --b-act-fg: #fdf3e7; --b-act-hover: #4a150d; --b-act-line: #fdf3e7;
-  --b-wash: rgba(253, 243, 231, 0.12);      /* outline hover */
-
-  /* Semantic */
-  --ground: var(--paper);
-  --text: var(--ink);
-  --text-quiet: var(--ink-2);
-  --link: var(--steel);
-  --edge: 1px solid var(--line);
-  --hairline: 1px solid var(--line-strong);
-  --focus: 3px solid var(--ink);
-  --focus-offset: 3px;
-  --impact-bg: #4a150d;
+  /* Brand constants: the same on every ground */
+  --navy: #155475;
+  --teal: #2e95a6;
+  --aqua: #02d3c9;
+  --deep: #0c3349;        /* the navy taken down: body ink, the impact band, the footer */
+  --on-dark: #ffffff;
+  --on-dark-2: #d5e6ec;   /* quiet text on navy. 6.4 on navy, 10.3 on deep */
+  --tint: #e4f2f4;        /* white with 13% teal: the give field, hovers, image mats */
+  --mat: var(--tint);
 
   /* Type */
-  --font-display: "Instrument Serif", "Instrument Serif Fallback", "Iowan Old Style", Georgia, serif;
-  --font-text: "Ysabeau Office", "Ysabeau Office Fallback", "Gill Sans", "Trebuchet MS", sans-serif;
-  --w-display: 400;
-  --w-text: 450;          /* a little heavier on brick; 400 on light */
-  --w-strong: 650;
+  --font-display: "Besley", "Besley Fallback", Georgia, serif;
+  --font-text: "Figtree", "Figtree Fallback", Arial, sans-serif;
+  --w-display: 600;
+  --w-text: 400;
+  --w-strong: 600;
   --w-ui: 700;
 
-  --t-hero: 2.875rem;     /* 46 */
-  --lh-hero: 1;
-  --t-figure: 3.75rem;    /* 60 */
-  --t-figure-2: 2.5rem;   /* 40, the ledger */
-  --t-h2: 2.5rem;         /* 40 */
-  --lh-h2: 1.02;
-  --t-h3: 1.75rem;        /* 28 */
-  --lh-h3: 1.08;
-  --t-lede: 1.25rem;      /* 20 */
-  --t-body: 1.1875rem;    /* 19 */
+  --t-hero: 2.125rem;     /* 34 */
+  --lh-hero: 1.08;
+  --t-figure: 3.25rem;    /* 52 */
+  --t-figure-2: 2rem;     /* 32, the ledger */
+  --t-h2: 2rem;           /* 32 */
+  --lh-h2: 1.1;
+  --t-h3: 1.375rem;       /* 22 */
+  --lh-h3: 1.18;
+  --t-lede: 1.125rem;     /* 18 */
+  --t-body: 1.125rem;     /* 18, never smaller */
   --lh-body: 1.55;
-  --t-ui: 1.125rem;       /* 18 */
-  --t-nav: 1.0625rem;
-  --t-small: 0.9375rem;   /* 15 */
-  --track-hero: -0.015em;
+  --t-ui: 1.0625rem;      /* 17 */
+  --t-nav: 1rem;
+  --t-small: 0.875rem;    /* 14 */
+  --track-hero: -0.02em;
   --track-h2: -0.012em;
 
-  /* Space ladder */
+  /* Space ladder, on 4px */
   --s-1: 4px;
   --s-2: 8px;
   --s-3: 12px;
@@ -127,9 +109,9 @@
   --wrap: 1248px;         /* 1200 content + 2 x 24 */
   --measure: 34em;
 
-  /* Radius: 0 and 4. Nothing is a pill. */
+  /* Radius: 0 and 8. Nothing is a pill. */
   --r-0: 0;
-  --r: 4px;
+  --r: 8px;
 
   /* Controls */
   --btn-h: 48px;
@@ -138,48 +120,92 @@
   --header-h: 68px;
   --target: 48px;
 
-  /* Motion. Once-only; all off under prefers-reduced-motion. */
+  /* Motion. Every animation runs once and reports a state: arrived, hovered,
+     pressed, chosen. All of it is off under prefers-reduced-motion. */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --d-fast: 150ms;        /* button lift and fill */
-  --d-rule: 500ms;        /* impact rules draw */
-  --d-settle: 900ms;      /* hero photo 1.04 to 1 */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);        /* reveals: fast in, long settle */
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);      /* lifts and the chooser thumb: one small overshoot */
+  --d-fast: 150ms;        /* fills */
+  --d-press: 90ms;
+  --d-lift: 260ms;        /* hover lifts */
+  --d-reveal: 700ms;      /* scroll reveals, the hero words */
+  --d-rule: 500ms;        /* rules draw */
+  --d-settle: 1100ms;     /* hero photo 1.06 to 1 */
+  --stagger: 70ms;
   --lift: -2px;
+  --rise: 18px;           /* how far a revealed block travels */
 }
 
-/* Light ground: painted signs and reading sections */
-.hd, .menu, .skip, .card, .door, .scard, .on-white, .article, .ft__plate {
-  --ink: #2e0f0a; --ink-2: #5c2a20;
-  --steel: #872b1c;       /* help is brick here. 7.9 on the sign surface */
-  --steel-deep: #6a1f13;
-  --give-edge: #a8690a;   /* the gold outline needs a darker edge on light. 4.0 */
-  --line: rgba(46, 15, 10, 0.2); --line-strong: rgba(46, 15, 10, 0.5);
-  --text: var(--ink); --text-quiet: var(--ink-2); --link: var(--steel);
-  --edge: 1px solid var(--line); --hairline: 1px solid var(--line-strong); --focus: 3px solid var(--ink);
-  --b-help-bg: #872b1c; --b-help-fg: #fdf3e7; --b-help-hover: #6a1f13; --b-help-line: #872b1c;
-  --b-give-line: #a8690a; --b-give-text: #2e0f0a;
-  --b-act-line: #2e0f0a;
-  --b-wash: rgba(135, 43, 28, 0.08);
-  --w-text: 400;
-  color: var(--ink); font-weight: var(--w-text);
+/* Light ground: the default, and any light surface that sits on a deep one */
+:root, .hd, .menu, .skip, .sign, .card, .door, .scard, .on-white, .on-ice, .on-aqua, .on-kraft, .article, .ft__plate {
+  --ice: #f1f8f9;
+  --paper: #f1f8f9;
+  --white: #ffffff;
+  --kraft: #ffffff;
+  --ink: #0c3349;         /* 12.3 on ice, 13.3 on white */
+  --ink-2: #2f5063;       /* captions, fine print. 8.0 on ice */
+  --heading: #155475;     /* headings in the logo navy. 7.6 on ice, 8.2 on white */
+  --steel: #155475;       /* HELP: links, the help button */
+  --steel-deep: #0e3f59;
+  --give: #1f7585;        /* GIVING, filled. White on it 5.3 */
+  --give-light: #18616f;
+  --give-edge: #2e95a6;   /* the logo teal, for edges. 3.5 on white, 3.3 on ice */
+  --line: rgba(12, 51, 73, 0.18);
+  --line-strong: rgba(12, 51, 73, 0.45);
+
+  /* Button roles on this ground (src/lib/cta.ts decides rank; these decide colour) */
+  --b-help-bg: #155475; --b-help-fg: #ffffff; --b-help-hover: #0e3f59; --b-help-line: #155475;
+  --b-give-bg: #1f7585; --b-give-fg: #ffffff; --b-give-hover: #18616f; --b-give-line: #2e95a6; --b-give-text: #0c3349;
+  --b-act-bg: #0c3349; --b-act-fg: #ffffff; --b-act-hover: #155475; --b-act-line: #0c3349;
+  --b-wash: rgba(21, 84, 117, 0.08);
+
+  --ground: var(--paper);
+  --text: var(--ink);
+  --text-quiet: var(--ink-2);
+  --link: var(--steel);
+  --edge: 1px solid var(--line);
+  --hairline: 1px solid var(--line-strong);
+  --focus: 3px solid var(--ink);
+  --focus-offset: 3px;
+  --impact-bg: #0c3349;
+  color: var(--ink);
 }
 
-/* Deep ground: the hours band, impact, the story block, the footer, the preview note.
-   Text tokens are the brick ground's; only the act button changes, so it shows on oxblood. */
-.sign, .on-navy, .on-kraft, .ft, .demo-note {
-  --b-act-bg: #872b1c; --b-act-hover: #a03623;
+/* Deep ground: the home hero (navy), impact and the footer (deep navy), the preview note */
+.hero, .on-navy, .ft, .demo-note {
+  --ink: #ffffff;
+  --ink-2: #d5e6ec;
+  --heading: #ffffff;
+  --steel: #ffffff;
+  --steel-deep: #9fe9e4;  /* link hover: aqua, lightened. 6.0 on navy */
+  --give: #02d3c9;
+  --give-light: #5fe6df;
+  --give-edge: #02d3c9;
+  --line: rgba(255, 255, 255, 0.26);
+  --line-strong: rgba(255, 255, 255, 0.6);
+  --b-help-bg: #ffffff; --b-help-fg: #0c3349; --b-help-hover: #e4f2f4; --b-help-line: #ffffff;
+  --b-give-bg: #02d3c9; --b-give-fg: #0c3349; --b-give-hover: #5fe6df; --b-give-line: #02d3c9; --b-give-text: #ffffff;
+  --b-act-bg: #e4f2f4; --b-act-fg: #0c3349; --b-act-hover: #ffffff; --b-act-line: #ffffff;
+  --b-wash: rgba(255, 255, 255, 0.12);
+  --text: var(--ink);
+  --text-quiet: var(--ink-2);
+  --link: var(--steel);
+  --edge: 1px solid var(--line);
+  --hairline: 1px solid var(--line-strong);
+  --focus: 3px solid var(--ink);
   color: var(--ink);
 }
 
 @media (min-width: 1000px) {
   :root {
-    --t-hero: 4.75rem;    /* 76 */
-    --lh-hero: 0.98;
-    --t-figure: 6.5rem;   /* 104 */
-    --t-figure-2: 3.25rem; /* 52 */
-    --t-h2: 3.5rem;       /* 56 */
-    --lh-h2: 1;
-    --t-h3: 2rem;         /* 32 */
-    --t-lede: 1.375rem;   /* 22 */
+    --t-hero: 3.75rem;    /* 60 */
+    --lh-hero: 1.04;
+    --t-figure: 5.5rem;   /* 88 */
+    --t-figure-2: 2.875rem; /* 46 */
+    --t-h2: 2.875rem;     /* 46 */
+    --lh-h2: 1.08;
+    --t-h3: 1.625rem;     /* 26 */
+    --t-lede: 1.3125rem;  /* 21 */
     --section: var(--s-9);
     --side: 24px;
     --btn-h-big: 60px;
@@ -190,8 +216,13 @@
 @media (prefers-reduced-motion: reduce) {
   :root {
     --d-fast: 0ms;
+    --d-press: 0ms;
+    --d-lift: 0ms;
+    --d-reveal: 0ms;
     --d-rule: 0ms;
     --d-settle: 0ms;
+    --stagger: 0ms;
     --lift: 0px;
+    --rise: 0px;
   }
 }

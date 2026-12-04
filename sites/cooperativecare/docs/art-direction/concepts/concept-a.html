@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Concept A: The sign on the door. Pueblo Cooperative Care Center</title>
+<style>
+@font-face{font-family:"Besley";src:url("fonts/besley.woff2") format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Figtree";src:url("fonts/figtree.woff2") format("woff2");font-weight:300 900;font-display:swap}
+:root{
+  --ice:#e8f5f5; --white:#fff; --ink:#0c3349; --steel:#155475; --steel-deep:#0e3f59;
+  --teal:#2e95a6; --aqua:#02d3c9; --aqua-deep:#00b9b0; --ink-2:#35576a;
+  --display:"Besley",Georgia,serif; --text:"Figtree",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{font:400 18px/1.55 var(--text);color:var(--ink);background:var(--ice);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1248px;margin:0 auto;padding:0 24px}
+/* header */
+.hd{background:var(--white);border-bottom:2px solid var(--ink)}
+.hd .wrap{display:flex;align-items:center;gap:32px;height:84px}
+.hd img{height:52px;width:auto;display:block}
+.hd nav{display:flex;gap:28px;margin-left:auto;font-weight:600;font-size:16px}
+.hd nav a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+.hd nav a:hover{border-color:var(--teal)}
+.hd .cta{display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;font:700 17px/1 var(--text);text-decoration:none;border:2px solid var(--ink);cursor:pointer;transition:transform .15s,background-color .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.help{background:var(--steel);color:#fff;border-color:var(--steel)}
+.help:hover{background:var(--steel-deep)}
+.give{background:var(--aqua);color:var(--ink)}
+.give:hover{background:var(--aqua-deep)}
+.big{min-height:60px;padding:0 30px;font-size:19px}
+.menu{display:none}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding-top:72px;padding-bottom:96px;align-items:center}
+.hero .words{grid-column:1/7}
+h1{font:700 62px/1.06 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.lede{font-size:21px;line-height:1.5;margin-top:24px;max-width:31em}
+.hero .acts{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.hero figure{grid-column:8/13;position:relative}
+.hero figure img{display:block;width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:50% 20%;border-radius:6px}
+.hero figcaption{font-size:14px;color:var(--ink-2);margin-top:10px;text-align:right}
+/* the sign: hours and address, hung on the corner of the photograph */
+.sign{position:absolute;left:-112px;bottom:56px;width:300px;background:var(--white);border:2px solid var(--ink);border-radius:6px;padding:20px 22px 18px}
+.sign b{display:block;font:700 26px/1.1 var(--display)}
+.sign .hrs{display:block;font:700 26px/1.1 var(--display);color:var(--steel)}
+.sign p{font-size:16px;line-height:1.45;margin-top:10px;padding-top:10px;border-top:2px solid var(--ink)}
+.sign a{font-weight:700}
+/* give */
+.gift{background:var(--aqua);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.gift .wrap{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding-top:88px;padding-bottom:96px;align-items:start}
+.gift .say{grid-column:1/7}
+h2{font:700 46px/1.08 var(--display);letter-spacing:-.01em;text-wrap:balance}
+.gift .say p{font-size:20px;margin-top:20px;max-width:27em}
+.fig{display:grid;grid-template-columns:auto 1fr;column-gap:20px;row-gap:6px;margin-top:36px;border-top:2px solid var(--ink);padding-top:20px;align-items:baseline}
+.fig dt{font:700 40px/1 var(--display)}
+.fig dd{font-size:18px;font-weight:600}
+.src{font-size:14px;margin-top:16px}
+.card{grid-column:8/13;background:var(--white);border:2px solid var(--ink);border-radius:6px;padding:28px}
+.freq{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.freq label{display:flex;align-items:center;justify-content:center;min-height:48px;font-weight:700;cursor:pointer}
+.freq input,.amts input{position:absolute;opacity:0}
+.freq input:checked+span{background:var(--ink);color:#fff}
+.freq span{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.amts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:16px;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.amts label{display:flex;min-height:84px;cursor:pointer;border-left:2px solid var(--ink)}
+.amts label:first-child{border-left:0}
+.amts span{display:flex;align-items:center;justify-content:center;width:100%;font:700 30px/1 var(--display)}
+.amts label:hover span{background:var(--ice)}
+.amts input:checked+span{background:var(--ink);color:#fff}
+.amts .o{font-size:21px}
+.sum{font-size:17px;line-height:1.4;margin-top:16px}
+.sum b{font-weight:700}
+.card .btn{width:100%;margin-top:20px}
+.card small{display:block;font-size:14px;line-height:1.45;margin-top:14px;color:var(--ink-2)}
+.day{font-weight:700;margin-top:28px;font-size:18px}
+@media (max-width:1000px){
+  .hd .wrap{height:68px;gap:10px}
+  .hd img{height:38px}
+  .hd nav,.hd .help{display:none}
+  .hd .cta{margin-left:auto}
+  .hd .btn{min-height:44px;padding:0 14px;font-size:16px}
+  .menu{display:inline-flex;background:var(--white);color:var(--ink)}
+  .hero .wrap{display:flex;flex-direction:column-reverse;align-items:stretch;padding:0 0 56px}
+  .hero figure{margin:0}
+  .hero figure img{aspect-ratio:390/300;border-radius:0;object-position:60% 12%}
+  .hero figcaption{display:none}
+  .sign{position:static;width:auto;margin:0 20px;transform:translateY(-28px);padding:14px 16px}
+  .sign b,.sign .hrs{font-size:20px}
+  .sign p{font-size:15px;margin-top:8px;padding-top:8px}
+  .hero .words{padding:0 20px;display:flex;flex-direction:column}
+  .hero .acts{order:2}.lede{order:3}
+  h1{font-size:33px;line-height:1.1}
+  .lede{font-size:18px;margin-top:22px}
+  .hero .acts{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .big{min-height:54px;padding:0 10px;font-size:17px}
+  .gift .wrap{display:block;padding:56px 20px 64px}
+  h2{font-size:32px}
+  .gift .say p{font-size:18px}
+  .fig dt{font-size:30px}
+  .card{margin-top:36px;padding:18px}
+  .amts label{min-height:68px}
+  .amts span{font-size:23px}.amts .o{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="hd"><div class="wrap">
+  <a href="#"><img src="img/logo.png" alt="Pueblo Cooperative Care Center"></a>
+  <nav aria-label="Main"><a href="#">Get help</a><a href="#">What we do</a><a href="#">Give</a><a href="#">Volunteer</a><a href="#">About</a></nav>
+  <div class="cta"><a class="btn help" href="#">Get help</a><a class="btn give" href="#">Give a gift</a><a class="btn menu" href="#">Menu</a></div>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div class="words">
+    <h1>We do something every day that brings people closer to a better tomorrow.</h1>
+    <p class="lede">Food, clothing, ID vouchers, prescriptions, bus tokens and showers for people in Pueblo County, from the largest non-profit emergency assistance program in southern Colorado.</p>
+    <div class="acts"><a class="btn help big" href="#">Get help</a><a class="btn give big" href="#">Give a gift</a></div>
+  </div>
+  <figure>
+    <img src="img/family.jpg" alt="Three girls and a small boy stand outside the center laughing, holding grocery bags and a case of ramen.">
+    <div class="sign">
+      <b>Open Monday to Thursday</b><span class="hrs">9am to 1pm</span>
+      <p>326 West 8th Street, Pueblo<br><a href="tel:+17195437484">719-543-7484</a></p>
+    </div>
+    <figcaption>Photo: Pueblo Cooperative Care Center</figcaption>
+  </figure>
+</div></section>
+
+<section class="gift"><div class="wrap">
+  <div class="say">
+    <h2>Your gift helps us prevent hunger in Pueblo County.</h2>
+    <p>Each service is a family supported during hardship, and a neighbor reminded they are not alone.</p>
+    <dl class="fig">
+      <dt>6,609</dt><dd>households served in 2025</dd>
+      <dt>25,382</dt><dd>food services, from Agape Food Sacks to Nutrition On Wheels</dd>
+      <dt>10,988</dt><dd>children and youth services</dd>
+    </dl>
+    <p class="src">Figures: Pueblo Cooperative Care Center, Our Impact in 2025.</p>
+  </div>
+  <form class="card" aria-label="Give a gift">
+    <div class="freq" role="radiogroup" aria-label="How often">
+      <label><input type="radio" name="f" checked><span>Monthly</span></label>
+      <label><input type="radio" name="f"><span>One time</span></label>
+    </div>
+    <div class="amts" role="radiogroup" aria-label="Amount">
+      <label><input type="radio" name="a"><span>$25</span></label>
+      <label><input type="radio" name="a" checked><span>$50</span></label>
+      <label><input type="radio" name="a"><span>$100</span></label>
+      <label><input type="radio" name="a"><span class="o">Other</span></label>
+    </div>
+    <p class="sum" aria-live="polite"><b>$50 a month is $600 over a year.</b> It is the amount we suggest.</p>
+    <a class="btn give big" href="https://www.coloradogives.org/donate/Pueblo-Cooperative-Care-Center">Give $50 monthly</a>
+    <small>You finish your gift on ColoradoGives.org. Colorado Gives Day is Tuesday, December 8.</small>
+  </form>
+</div></section>
+</main>
+</body>
+</html>

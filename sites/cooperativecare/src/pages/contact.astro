@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Visit from '../components/Visit.astro';
+import { site } from '../lib/site';
+---
+<Base title="Contact" description="Pueblo Cooperative Care Center, 326 West 8th Street, Pueblo, CO 81003. 719-543-7484. Open Monday to Thursday, 9am to 1pm.">
+  <section class="page-hero">
+    <div class="wrap head">
+      <h1>Contact information.</h1>
+      <p class="lede">Call <a href={site.phoneHref}>{site.phone}</a>, email <a href={`mailto:${site.email}`}>{site.email}</a>, or visit us at {site.address}, {site.city}. Fax {site.fax}.</p>
+      <p style="margin-top:12px">Follow us on <a href={site.facebook}>Facebook</a>.</p>
+    </div>
+  </section>
+  <Visit />
+</Base>

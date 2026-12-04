@@ -1,0 +1,56 @@
+---
+// The give field: PCCC's 2025 figures on the left, the give card on the right.
+// Monthly and $50 are chosen by default (the middle amount). Gifts finish on
+// Colorado Gives, which does not take an amount in the link, so the card says so.
+import { give, impact, stillOn } from '../lib/site';
+interface Props { headingLevel?: 'h1' | 'h2'; id?: string }
+const { headingLevel = 'h2', id = 'give' } = Astro.props;
+const H = headingLevel;
+const H2 = headingLevel === 'h1' ? 'h2' : 'h3';
+const s = give.suggested;
+const ladder = [impact.lead[0], impact.support[0], impact.support[1]];
+const showMatch = stillOn(give.match);
+const showDay = stillOn(give.givesDay);
+---
+<section class="section on-aqua give rule-top rule-bottom" id={id} aria-labelledby={`${id}-title`}>
+  <div class="wrap grid">
+    <div class="give__say">
+      <H id={`${id}-title`}>Your gift helps us prevent hunger in Pueblo County.</H>
+      <p>Your support and contributions will enable us to meet our goals and improve conditions.</p>
+      <dl class="ladder">
+        {ladder.map((f) => (<><dt>{f.value}</dt><dd>{f.label} in {impact.year}</dd></>))}
+      </dl>
+      <p class="give__src">{impact.source}</p>
+    </div>
+    <form class="card give__card" action={give.url} method="get" data-give data-url={give.url} aria-labelledby={`${id}-card`}>
+      <H2 class="visually-hidden" id={`${id}-card`}>Give a gift</H2>
+      <fieldset>
+        <legend>How often</legend>
+        <div class="seg seg--2">
+          <label><input type="radio" name="frequency" value="monthly" checked={give.defaultFrequency === 'monthly'} /><span>Monthly</span></label>
+          <label><input type="radio" name="frequency" value="once" checked={give.defaultFrequency !== 'monthly'} /><span>One time</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Amount</legend>
+        <div class="seg seg--4">
+          {give.amounts.map((a) => (
+            <label><input type="radio" name="amount" value={a} checked={a === s} /><span>${a}</span></label>
+          ))}
+          <label><input type="radio" name="amount" value="other" /><span class="seg__o">Other</span></label>
+        </div>
+      </fieldset>
+      <div class="other" data-other hidden>
+        <label for={`${id}-other`}>Your amount</label>
+        <div class="other__field"><span aria-hidden="true">$</span><input id={`${id}-other`} type="number" inputmode="numeric" min="1" step="1" placeholder="75" /></div>
+      </div>
+      <p class="sum" data-sum aria-live="polite"><b>${s} a month is ${s * 12} over a year.</b> It is the amount we suggest.</p>
+      {showMatch && <p class="match" data-until={give.match.until}>{give.match.text}</p>}
+      <a class="btn btn--give btn--big btn--wide" href={give.url} data-give-btn>Give ${s} monthly</a>
+      <p class="fine">You finish your gift on ColoradoGives.org: choose the same amount and how often there.{showDay && <> <span data-until={give.givesDay.until}>{give.givesDay.text}</span></>}</p>
+    </form>
+  </div>
+  <div class="wrap give__more">
+    <a class="btn btn--plain" href="/give/goods/">Give food, clothing or hygiene supplies</a>
+  </div>
+</section>

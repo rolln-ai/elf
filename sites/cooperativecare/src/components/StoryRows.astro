@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+interface Props { items: CollectionEntry<'stories'>[]; three?: boolean; headingLevel?: 'h2' | 'h3' }
+const { items, three = false, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+<ul class:list={['rows', three && 'stories-3']}>
+  {items.map((s) => (
+    <li class="row">
+      <div class="row__media">
+        {s.data.image
+          ? <Image src={s.data.image} alt={s.data.imageAlt ?? ''} widths={[220, 440]} sizes="(min-width: 700px) 200px, 110px" loading="lazy" />
+          : <div class:list={['tile tile--small', s.id.length % 2 ? 'tile--kraft' : '']} aria-hidden="true">{fmt(s.data.date).replace(/ \d+,/, '')}</div>}
+      </div>
+      <div>
+        <time datetime={s.data.date.toISOString().slice(0, 10)}>{fmt(s.data.date)}</time>
+        <H>{s.data.title}</H>
+        <p>{s.data.summary}</p>
+        <a class="btn btn--plain" href={`/stories/${s.id}/`}>Read the story<span class="visually-hidden">: {s.data.title}</span></a>
+      </div>
+    </li>
+  ))}
+</ul>

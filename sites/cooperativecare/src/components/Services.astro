@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import { services, photo } from '../lib/site';
+interface Props { links?: boolean; headingLevel?: 'h2' | 'h3' }
+const { links = true } = Astro.props;
+---
+<ul class="services">
+  {services.map((s) => (
+    <li class="service" id={s.id}>
+      <div class="service__img"><Image src={photo(s.photo)} alt={s.alt} widths={[180, 360]} sizes="(min-width: 700px) 180px, 120px" loading="lazy" /></div>
+      <div>
+        <h3>{s.name}</h3>
+        <p>{s.text}</p>
+        {s.bring && <p class="service__bring">{s.bring}</p>}
+        {links && <a class="more" href={`/get-help/#${s.id}`}>{s.name}: how to get it</a>}
+      </div>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,28 @@
+---
+import { nav, site } from '../lib/site';
+interface Props { current?: string }
+const { current } = Astro.props;
+---
+<header class="hd">
+  <div class="wrap hd__bar">
+    <a class="hd__logo" href="/"><img src="/logo.png" alt="Pueblo Cooperative Care Center, home" width="187" height="52" /></a>
+    <nav class="hd__nav" aria-label="Main">
+      {nav.map((n) => <a href={n.href} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a>)}
+    </nav>
+    <div class="hd__cta">
+      <a class="btn btn--help" href="/get-help/">Get help</a>
+      <a class="btn btn--give" href="/give/">Give a gift</a>
+    </div>
+    <button class="btn menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <nav class="menu" id="menu" aria-label="Menu" hidden>
+    <div class="wrap">
+      <ul>
+        <li><a href="/get-help/">Get help</a></li>
+        <li><a href="/give/">Give a gift</a></li>
+        {nav.map((n) => <li><a href={n.href} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a></li>)}
+      </ul>
+      <p class="menu__foot">{site.hours.days}, {site.hours.time}.<br />{site.address}, Pueblo. <a href={site.phoneHref}>{site.phone}</a></p>
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import StoryRows from '../../components/StoryRows.astro';
+const stories = (await getCollection('stories')).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="Stories" description="News and stories from Pueblo Cooperative Care Center: partners, drives, programs and the people of Pueblo County.">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="head">
+        <h1>Stories.</h1>
+        <p class="lede">News from the center and the churches, businesses, schools and neighbors who support it. These stories were first published on our earlier website.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section on-white rule-top" style="padding-top:0" aria-label="All stories">
+    <div class="wrap"><StoryRows items={stories} headingLevel="h2" /></div>
+  </section>
+</Base>

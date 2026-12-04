@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/site';
+---
+<Base title="Page not found" description="This page could not be found.">
+  <section class="page-hero">
+    <div class="wrap head">
+      <h1>We could not find that page.</h1>
+      <p class="lede">If you need help, call <a href={site.phoneHref}>{site.phone}</a> or come to {site.address}, {site.hours.days.replace('Open ', '')}, {site.hours.time}.</p>
+      <div class="acts"><a class="btn btn--help btn--big" href="/get-help/">Get help</a><a class="btn btn--give btn--big" href="/give/">Give a gift</a><a class="btn btn--plain btn--big" href="/">Home</a></div>
+    </div>
+  </section>
+</Base>

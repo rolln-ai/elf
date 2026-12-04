@@ -1,0 +1,46 @@
+---
+import { site, give, indexable } from '../lib/site';
+import DemoNote from './DemoNote.astro';
+const year = new Date().getFullYear();
+---
+<footer class="ft on-ink">
+  <div class="wrap">
+    <div class="ft__top">
+      <a class="ft__plate" href="/"><img src="/logo.png" alt="Pueblo Cooperative Care Center, home" width="230" height="64" loading="lazy" /></a>
+      <div class="acts">
+        <a class="btn btn--help" href="/get-help/">Get help</a>
+        <a class="btn btn--give" href="/give/">Give a gift</a>
+      </div>
+    </div>
+    <div class="ft__cols">
+      <div>
+        <h2>Get help</h2>
+        <p>{site.hours.days}, {site.hours.time}. {site.hours.closed}</p>
+        <p><a href={site.mapUrl}>{site.address}, {site.city}</a><br /><a href={site.phoneHref}>{site.phone}</a></p>
+      </div>
+      <div>
+        <h2>Give</h2>
+        <ul class="ft__list">
+          <li><a href={give.url}>Give on Colorado Gives</a></li>
+          <li><a href="/give/goods/">Give food, clothing or hygiene supplies</a></li>
+          <li><a href="/volunteer/">Volunteer</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>About</h2>
+        <ul class="ft__list">
+          <li><a href="/about/">Our story</a></li>
+          <li><a href="/stories/">Stories</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={site.facebook}>Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft__legal">
+      <p>This institution is an equal opportunity provider. <a href={site.usdaStatementUrl}>Read full USDA non-discrimination statement.</a></p>
+      <p>© {year} {site.name}. EIN {site.ein}. <a href="/privacy/">Privacy</a></p>
+    </div>
+    {!indexable && <DemoNote variant="footer" />}
+  </div>
+</footer>

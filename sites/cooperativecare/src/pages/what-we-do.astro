@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Services from '../components/Services.astro';
+import Impact from '../components/Impact.astro';
+import StoryRows from '../components/StoryRows.astro';
+import { photo } from '../lib/site';
+const programs = (await getCollection('stories')).filter((s) => ['power-up-kidz-sacks', 'toilet-paper-challenge', 'madisons-mission'].includes(s.id));
+---
+<Base title="What we do" current="/what-we-do/" description="Pueblo Cooperative Care Center is the largest non-profit emergency assistance program in southern Colorado: food, clothing, vouchers, prescriptions, transportation, hygiene, showers and Nutrition On Wheels.">
+  <section class="page-hero">
+    <div class="wrap split">
+      <div>
+        <h1>We do something every day that brings people closer to a better tomorrow, we make a difference!</h1>
+        <p class="lede">Pueblo Cooperative Care Center is known as the central hub for individuals in crisis and is now the largest emergency food resource in southern Colorado.</p>
+        <div class="acts"><a class="btn btn--help btn--big" href="/get-help/">Get help</a><a class="btn btn--give btn--big" href="/give/">Give a gift</a></div>
+      </div>
+      <figure class="photo">
+        <Image src={photo('mother-baby.jpg')} alt="A mother holds her baby beside a smiling volunteer and bags of food at the center." widths={[425]} sizes="(min-width: 1000px) 425px, 100vw" loading="eager" />
+        <figcaption>Photo: Pueblo Cooperative Care Center</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="section on-white rule-top" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="services-title">Direct services include food, clothing, medical prescription assistance and more.</h2>
+        <p>Direct services have expanded to include food, clothing, medical prescription assistance, personal hygiene essentials (basic needs), homeless showers, emergency transportation, voucher programs and a "Nutrition On Wheels" (NOW) food delivery program for home bound seniors ages 60 and older.</p>
+      </div>
+      <Services />
+    </div>
+  </section>
+  <div id="impact"><Impact all ground="ice" /></div>
+  <section class="section on-white rule-top" aria-labelledby="programs-title">
+    <div class="wrap">
+      <div class="head"><h2 id="programs-title">Our programs reach children, families and neighbors across Pueblo County.</h2></div>
+      <StoryRows items={programs} />
+    </div>
+  </section>
+</Base>

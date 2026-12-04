@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+export async function getStaticPaths() {
+  const stories = await getCollection('stories');
+  return stories.map((s) => ({ params: { slug: s.id }, props: { story: s } }));
+}
+const { story } = Astro.props;
+const { Content } = await render(story);
+const d = story.data.date;
+---
+<Base title={story.data.title} description={story.data.summary}>
+  <article class="article">
+    <div class="wrap">
+      <header>
+        <time datetime={d.toISOString().slice(0, 10)}>{d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time>
+        <h1>{story.data.title}</h1>
+      </header>
+      {story.data.image && (
+        <figure class="photo">
+          <Image src={story.data.image} alt={story.data.imageAlt ?? ''} widths={[600, 1000]} sizes="(min-width: 800px) 736px, 100vw" loading="eager" />
+          <figcaption>Photo: Pueblo Cooperative Care Center</figcaption>
+        </figure>
+      )}
+      <div class="prose"><Content /></div>
+      <div class="acts">
+        <a class="btn btn--give" href="/give/">Give a gift</a>
+        <a class="btn btn--plain" href="/stories/">All stories</a>
+      </div>
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,12 @@
+---
+// The sign on the door: days, hours, address, phone. The static text is the
+// fallback; site.js may add a live line ("Open now until 1pm, except holidays").
+import { site } from '../lib/site';
+const h = site.hours;
+---
+<div class="sign" data-sign data-days={h.openDays.join(',')} data-open={h.openHour} data-close={h.closeHour}>
+  <b class="sign__days">{h.days}</b>
+  <span class="sign__time">{h.time}</span>
+  <span class="sign__live" data-sign-live aria-live="polite"></span>
+  <p class="sign__where"><a href={site.mapUrl}>{site.address}, Pueblo</a><br /><a href={site.phoneHref}>{site.phone}</a></p>
+</div>

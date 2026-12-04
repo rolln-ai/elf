@@ -1,0 +1,25 @@
+---
+import { impact } from '../lib/site';
+interface Props { all?: boolean; ground?: 'white' | 'ice' }
+const { all = false, ground = 'white' } = Astro.props;
+const support = all ? impact.support : impact.support.slice(0, 4);
+---
+<section class:list={['section rule-top', ground === 'white' ? 'on-white' : 'on-ice']} aria-labelledby="impact-title">
+  <div class="wrap">
+    <div class="head"><h2 id="impact-title">{impact.headline}</h2></div>
+    <p class="visually-hidden">During the year we served:</p>
+    <div class="impact__lead" data-rows>
+      {impact.lead.map((f) => (
+        <p class="figure"><span class="figure__n">{f.value}</span><span class="figure__l">{f.label}</span></p>
+      ))}
+    </div>
+    <div class:list={['impact__support', all && 'impact__support--5']} data-rows>
+      {support.map((f) => (
+        <p class="figure"><span class="figure__n">{f.value}</span><span class="figure__l"><b>{f.label}</b>{all && f.detail}</span></p>
+      ))}
+    </div>
+    <p class="impact__close">{impact.closing}</p>
+    {all && <p class="prose" style="margin-top:24px">{impact.faith}</p>}
+    <p class="impact__src">{impact.source}</p>
+  </div>
+</section>

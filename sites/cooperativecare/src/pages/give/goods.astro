@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { site, photo } from '../../lib/site';
+const needs = [
+  { name: 'Food', text: 'We provide food sacks for the homeless, small families, large families and beyond.', photo: 'sacks.jpg', alt: 'Rows of brown paper grocery sacks packed with food.' },
+  { name: 'Clothing', text: 'Some need everyday clothing and others are looking for something for a job interview or new position. We have clothing for everyone in the family.', photo: 'clothing.jpg', alt: 'Racks of donated shirts, jackets and sweaters.' },
+  { name: 'Hygiene essentials', text: 'Personal hygiene supplies can be hard to come by when you are trying to get ahead. When we have supplies we offer shampoo, soap, and other necessary items.', photo: 'hygiene.jpg', alt: 'Soap, shampoo, toothpaste and other hygiene supplies.' },
+  { name: 'Toilet paper', text: 'It’s an uncommon request but a very common need. Toilet paper is distributed in our Health and Hygiene program.', photo: 'tp.jpg', alt: '' },
+];
+---
+<Base title="Give food, clothing or hygiene supplies" current="/give/" description="Give food, clothing, hygiene supplies and toilet paper to Pueblo Cooperative Care Center, 326 West 8th Street, Pueblo.">
+  <section class="page-hero">
+    <div class="wrap split">
+      <div>
+        <h1>Give food, clothing or hygiene supplies.</h1>
+        <p class="lede">Bring donations to {site.address}, Pueblo, {site.hours.days.replace('Open ', '')}, {site.hours.time}. Call <a href={site.phoneHref}>{site.phone}</a> with questions about a donation.</p>
+        <div class="acts"><a class="btn btn--help btn--big" href={site.phoneHref}>Call {site.phone}</a><a class="btn btn--give btn--big" href="/give/">Give a gift</a></div>
+      </div>
+      <figure class="photo">
+        <Image src={photo('trunk.jpg')} alt="A donor loads a box of food into a car trunk at the center." widths={[600, 1000]} sizes="(min-width: 1000px) 490px, 100vw" loading="eager" />
+        <figcaption>Photo: Pueblo Cooperative Care Center</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="section on-white rule-top" aria-labelledby="needs-title">
+    <div class="wrap">
+      <div class="head"><h2 id="needs-title">Your support and contributions will enable us to meet our goals and improve conditions.</h2></div>
+      <ul class="services">
+        {needs.map((n) => (
+          <li class="service">
+            <div class="service__img">{n.photo === 'tp.jpg' ? <div class="tile tile--small" aria-hidden="true">Toilet paper</div> : <Image src={photo(n.photo)} alt={n.alt} widths={[180, 360]} sizes="180px" loading="lazy" />}</div>
+            <div><h3>{n.name}</h3><p>{n.text}</p></div>
+          </li>
+        ))}
+      </ul>
+      <div class="acts" style="margin-top:36px"><a class="btn btn--plain" href="/stories/toilet-paper-challenge/">The Toilet Paper Challenge</a></div>
+    </div>
+  </section>
+</Base>

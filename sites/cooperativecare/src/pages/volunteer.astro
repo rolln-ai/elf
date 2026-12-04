@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { site, volunteer, photo } from '../lib/site';
+---
+<Base title="Volunteer" current="/volunteer/" description="Volunteer at Pueblo Cooperative Care Center: client intake, food sorting and sacking, Olive’s Closet, warehouse, driving, data entry and community service.">
+  <section class="page-hero">
+    <div class="wrap split">
+      <div>
+        <h1>We make a difference, and you can make a difference too!</h1>
+        <p class="lede">{volunteer.intro}</p>
+        <div class="acts"><a class="btn btn--help btn--big" href={site.phoneHref}>Call {site.phone}</a><a class="btn btn--plain btn--big" href={`mailto:${site.email}?subject=Volunteering`}>Email us</a></div>
+      </div>
+      <figure class="photo">
+        <Image src={photo('volunteers.jpg')} alt="A group of smiling volunteers in matching blue shirts at the center." widths={[600, 960]} sizes="(min-width: 1000px) 490px, 100vw" loading="eager" />
+        <figcaption>Photo: Pueblo Cooperative Care Center</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="section on-white rule-top" aria-labelledby="roles-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="roles-title">There are several ways to become involved.</h2>
+        <p>Call <a href={site.phoneHref}>{site.phone}</a> to ask which roles are open now.</p>
+      </div>
+      <ul class="roles ft__list">
+        {volunteer.roles.map((r) => (<li class="role" id={r.id}><h3>{r.name}</h3><p>{r.text}</p></li>))}
+      </ul>
+    </div>
+  </section>
+  <section class="section on-ice rule-top" id="groups" aria-labelledby="groups-title">
+    <div class="wrap split">
+      <figure class="photo">
+        <Image src={photo('tp-drive.jpg')} alt="A team of smiling volunteers in black shirts in front of stacks of donated toilet paper." widths={[600, 960]} sizes="(min-width: 1000px) 490px, 100vw" loading="lazy" />
+        <figcaption>Photo: Pueblo Cooperative Care Center</figcaption>
+      </figure>
+      <div>
+        <h2 id="groups-title">Churches, businesses and groups can host a drive.</h2>
+        <p style="margin-top:16px">Every year, for nearly four decades, Pueblo Cooperative Care Center hosts its annual Toilet Paper Challenge. Churches, businesses and other organizations in Pueblo County are challenged to compete against each other in collecting as many rolls of toilet paper as they can.</p>
+        <div class="acts" style="margin-top:24px"><a class="btn btn--plain" href="/stories/toilet-paper-challenge/">Read about the challenge</a></div>
+      </div>
+    </div>
+  </section>
+</Base>

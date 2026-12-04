@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import GiveField from '../../components/GiveField.astro';
+import Impact from '../../components/Impact.astro';
+import { site, give, photo } from '../../lib/site';
+---
+<Base title="Give a gift" current="/give/" description="Give a gift to Pueblo Cooperative Care Center on Colorado Gives. Monthly gifts help us prevent hunger in Pueblo County all year.">
+  <GiveField headingLevel="h1" id="give" />
+  <Impact />
+  <section class="section on-ice rule-top" aria-labelledby="ways-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="ways-title">Your generous donation will help us fund our mission.</h2>
+        <ul class="list-plain ft__list" style="margin-top:24px">
+          <li><b>Online:</b> <a href={give.url}>Give on Colorado Gives</a>, monthly or one time. <a href={give.profileUrl}>See our Colorado Gives profile.</a></li>
+          <li><b>By phone:</b> call <a href={site.phoneHref}>{site.phone}</a>, {site.hours.days.replace('Open ', '')}, {site.hours.time}.</li>
+          <li><b>By mail or in person:</b> {site.name}, {site.address}, {site.city}.</li>
+          <li><b>Food, clothing and supplies:</b> <a href="/give/goods/">what we need and how to bring it</a>.</li>
+          <li><b>Your time:</b> <a href="/volunteer/">volunteer with us</a>.</li>
+        </ul>
+        <p class="small quiet" style="margin-top:16px">{site.name} is a 501(c)(3) non-profit organization. EIN {site.ein}.</p>
+      </div>
+      <figure class="photo">
+        <Image src={photo('sack-volunteer.jpg')} alt="A smiling girl and a volunteer with a red bag of groceries at the center." widths={[425]} sizes="(min-width: 1000px) 425px, 100vw" loading="lazy" />
+        <figcaption>Photo: Pueblo Cooperative Care Center</figcaption>
+      </figure>
+    </div>
+  </section>
+</Base>

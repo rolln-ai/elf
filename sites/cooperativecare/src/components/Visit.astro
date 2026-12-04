@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import { site, photo } from '../lib/site';
+interface Props { headingLevel?: 'h1' | 'h2' }
+const { headingLevel = 'h2' } = Astro.props;
+const H = headingLevel;
+---
+<section class="section on-ice visit rule-top" id="hours" aria-labelledby="hours-title">
+  <div class="wrap split">
+    <div class="card">
+      <H id="hours-title">{site.hours.days}, <span class="sign__time">{site.hours.time}</span>.</H>
+      <p style="margin-top:12px">{site.hours.closed}</p>
+      <dl>
+        <dt>Address</dt><dd><a href={site.mapUrl}>{site.address}, {site.city}</a></dd>
+        <dt>Phone</dt><dd><a href={site.phoneHref}>{site.phone}</a></dd>
+        <dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+      </dl>
+      <div class="acts">
+        <a class="btn btn--help" href={site.phoneHref}>Call {site.phone}</a>
+        <a class="btn btn--plain" href={site.mapUrl}>Get directions</a>
+      </div>
+    </div>
+    <figure class="photo">
+      <Image src={photo('inside.jpg')} alt="Neighbors waiting in the bright front room of the center." widths={[600, 1000]} sizes="(min-width: 1000px) 490px, 100vw" loading="lazy" />
+      <figcaption>Inside the center at {site.address}. Photo: Pueblo Cooperative Care Center</figcaption>
+    </figure>
+  </div>
+</section>

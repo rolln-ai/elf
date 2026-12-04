@@ -100,7 +100,7 @@ const showAfter = hasPhase(captures.after);
         {d.people && (
           <figure class="polaroid">
             <Image src={d.people.src} alt={d.people.alt} widths={[280, 560]} sizes="(min-width: 52rem) 260px, 60vw" loading="eager" decoding="async" draggable="false" />
-            <figcaption>{d.org.name}{d.people.credit && <span class="visually-hidden">. {d.people.credit}</span>}</figcaption>
+            <figcaption>{d.people.caption ?? d.org.name}{d.people.credit && <span class="visually-hidden">. {d.people.credit}</span>}</figcaption>
           </figure>
         )}
         <div class="gift-tag paper-tag" data-gift={d.day}>

@@ -105,6 +105,8 @@ const days = defineCollection({
         .object({
           src: image(),
           alt: plain().min(8),
+          /** Who is in the photo, as the org published it. Falls back to the org's name. */
+          caption: plain().optional(),
           /** Whose photo it is, e.g. "Photo: WeeCycle". */
           credit: plain().optional(),
         })

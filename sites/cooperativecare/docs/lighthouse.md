@@ -14,11 +14,11 @@ SEO is 69 because of one audit, `is-crawlable`: every demo page is deliberately 
 
 ## axe-core
 
-axe-core 4.10.3 checked 12 pages at 390 and 1440 (`node scripts/axe.mjs`, results in `axe.json`). It found **0 violations** at any impact.
+axe-core 4.10.3 checked 12 pages at 390 and 1440 (`node scripts/axe.mjs`, results in `axe.json`). It found **0 violations** at any impact. Rerun after the v3 deploy.
 
 ## Interactions
 
-`node scripts/interactions.mjs https://cooperativecare.elf.rolln.ai` passed **28 of 28** checks (`interactions.json`):
+`node scripts/interactions.mjs https://cooperativecare.elf.rolln.ai` passed **41 of 41** checks after the v3 deploy `dpl_9K5ah2hUeuBFiEBsxeXbLsm51Grs` (`interactions.json`). That includes the v3 additions: the hero crop at 320, 375, 390 and 430 (the frame shows the whole asset and the sign sits below the lowest face), and the play plate on /, /get-help/ and /give/ at desktop and phone widths (labelled, at least 48px tall, and clear of the client's head):
 
 - **Header and hero:** both calls to action appear in the header and the hero, the nav doesn't repeat them, and the home hero shows the Colorado Gives Day line.
 - **Hours sign:** visible in the first screen at both widths.

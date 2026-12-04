@@ -75,6 +75,7 @@
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.allowFullscreen = true;
       f.referrerPolicy = 'strict-origin-when-cross-origin';
+      box.classList.add('is-playing');
       box.replaceChildren(f);
       f.focus();
     });

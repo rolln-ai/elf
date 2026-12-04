@@ -351,7 +351,7 @@ html { scroll-padding-top: 110px; }
 }
 
 /* 4. Hero: the right part of PCCC's photo (every face whole), portrait frame */
-.hero__frame img { aspect-ratio: 390 / 330; object-position: 50% 0; }
+.hero__frame img { aspect-ratio: 390 / 360; object-position: 50% 0; }
 .hero__day { order: 5; margin-top: 16px; font-weight: 700; font-size: 1rem; line-height: 1.45; }
 @media (min-width: 1000px) {
   .hero__fig { max-width: 400px; }
@@ -438,13 +438,25 @@ html { scroll-padding-top: 110px; }
 .js .is-in .figure:nth-child(2)::before { transition-delay: 80ms; }
 .js .is-in .figure:nth-child(3)::before { transition-delay: 160ms; }
 
-/* 9. Video: wide, centred 72px navy play control */
+/* 9. Video: wide. The whole poster is the button; a labelled navy plate
+   (icon + "Play the video") sits lower right, clear of the client's face. */
 .video-wide { max-width: 960px; }
-.video__play { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: none; border: 0; cursor: pointer; }
-.video__btn { width: 72px; height: 72px; background: var(--steel); border: 2px solid var(--white); border-radius: var(--r); display: grid; place-items: center; transition: transform var(--d-fast) var(--ease), background-color var(--d-fast); }
-.video__btn::before { content: ""; margin-left: 6px; border-left: 22px solid var(--white); border-top: 14px solid transparent; border-bottom: 14px solid transparent; }
-.video__label { background: var(--white); color: var(--ink); border: var(--edge); border-radius: var(--r); padding: 8px 14px; font: 700 1rem/1 var(--font-text); }
-.video__play:hover .video__btn { background: var(--steel-deep); transform: translateY(var(--lift)); }
+.video__play { position: absolute; inset: 0; display: block; width: 100%; padding: 0; background: none; border: 0; cursor: pointer; color: var(--white); text-align: left; }
+.video__plate { position: absolute; right: 14px; bottom: 14px; display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; background: var(--steel); border: 2px solid var(--white); border-radius: var(--r); transition: background-color var(--d-fast), transform var(--d-fast) var(--ease); }
+.video__icon { flex: none; width: 48px; height: 48px; background: var(--white); border-radius: var(--r); display: grid; place-items: center; }
+.video__icon::before { content: ""; margin-left: 5px; border-left: 18px solid var(--steel); border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
+.video__text b { display: block; font: 700 1.125rem/1.15 var(--font-text); }
+.video__text small { display: none; margin-top: 3px; font-size: 0.8125rem; line-height: 1.3; color: #e1eef3; }
+.video__play:hover .video__plate { background: var(--steel-deep); transform: translateY(var(--lift)); }
+.video__play:focus-visible { outline: 3px solid var(--white); outline-offset: -8px; }
+.video__play:focus-visible .video__plate { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media (min-width: 700px) {
+  .video__plate { right: 24px; bottom: 24px; gap: 16px; padding: 12px 24px 12px 12px; }
+  .video__icon { width: 64px; height: 64px; }
+  .video__icon::before { border-left-width: 24px; border-top-width: 15px; border-bottom-width: 15px; margin-left: 6px; }
+  .video__text b { font-size: 1.375rem; }
+  .video__text small { display: block; }
+}
 
 /* 6, 8. Services: button + linked thumbnail; on phones full-width 16:9 thumbnail and two-line description */
 .service__btn { margin-top: 12px; }
@@ -483,3 +495,17 @@ html { scroll-padding-top: 110px; }
   .sign__where { line-height: 1.2; }
 }
 @media (max-width: 999px) { .sign__where a, .visit dd a { margin: -7px 0; } .sign__where { line-height: 1.5; } }
+.split > *, .grid > * { min-width: 0; }
+@media (max-width: 999px) { .visit dd a, .ft__cols p a { display: inline; } .visit dd { line-height: 2.2; } }
+.visit dl { grid-template-columns: auto minmax(0, 1fr); } .visit dd { overflow-wrap: anywhere; }
+.service > *, .services > * { min-width: 0; }
+.service h3 { overflow-wrap: break-word; hyphens: auto; }
+/* v3: on phones the play plate is a full-width bar under the poster, so it
+   never covers the client's face; the poster and the bar are one button. */
+@media (max-width: 699px) {
+  .video:not(.is-playing) { aspect-ratio: auto; padding-bottom: 64px; background: var(--steel); }
+  .video:not(.is-playing) img { height: auto; aspect-ratio: 16 / 9; }
+  .video__plate { left: 0; right: 0; bottom: 0; border: 0; border-top: 2px solid var(--ink); border-radius: 0; padding: 8px 12px; min-height: 64px; }
+  .video__play:hover .video__plate { transform: none; }
+}
+.video.is-playing { aspect-ratio: 16 / 9; padding: 0; }

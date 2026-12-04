@@ -103,6 +103,31 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
   check('phone sign is in the first screen', sign < 844, `${Math.round(sign)}px`);
   await ctx.close();
 }
+// Hero crop at phone widths: the asset is PCCC's photo from x=224 (every face
+// whole); the sign must sit below the lowest face (the boy's chin is at y=390 of
+// 927 in the asset), and the frame must show the asset's full width.
+for (const w of [320, 375, 390, 430]) {
+  const ctx = await b.newContext({ viewport: { width: w, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(base + '/', { waitUntil: 'networkidle' });
+  const m = await p.evaluate(() => {
+    const img = document.querySelector('.hero__frame img'); const r = img.getBoundingClientRect();
+    const sign = document.querySelector('.sign').getBoundingClientRect();
+    const scale = r.width / 502; // object-fit cover, width-fit at phone widths
+    return { src: img.currentSrc.includes('family-right'), fullWidth: Math.abs(r.width - innerWidth) < 1, chin: r.top + 395 * scale, sign: sign.top };
+  });
+  check(`hero at ${w}: whole faces, sign below the faces`, m.src && m.fullWidth && m.sign >= m.chin, `chin ${Math.round(m.chin)}px, sign top ${Math.round(m.sign)}px`);
+  await ctx.close();
+}
+// Play plate: labelled, large, clear of the client's head (x 10-36%, y 0-56% of the poster)
+for (const [w, path] of [[1440, '/'], [430, '/'], [390, '/'], [375, '/'], [320, '/'], [1440, '/get-help/'], [390, '/get-help/'], [1440, '/give/'], [390, '/give/']]) {
+  const ctx = await b.newContext({ viewport: { width: w, height: 900 }, isMobile: w < 500, hasTouch: w < 500 });
+  const p = await ctx.newPage();
+  await p.goto(base + path, { waitUntil: 'networkidle' });
+  const m = await p.$eval('.video', (v) => { const im = v.querySelector('img').getBoundingClientRect(); const r = im; const pl = v.querySelector('.video__plate').getBoundingClientRect(); return { text: v.querySelector('.video__text b').textContent, left: (pl.left - r.left) / r.width, top: (pl.top - r.top) / r.height, h: pl.height, w: pl.width }; });
+  check(`play plate on ${path} at ${w}`, m.text.startsWith('Play the video') && (m.left > 0.36 || m.top > 0.56) && m.h >= 48, `${Math.round(m.w)}x${Math.round(m.h)}px at ${Math.round(m.left * 100)}% across, ${Math.round(m.top * 100)}% down`);
+  await ctx.close();
+}
 await b.close();
 writeFileSync('docs/interactions.json', JSON.stringify({ base, date: new Date().toISOString(), results }, null, 2));
 const bad = results.filter((r) => !r.ok).length;

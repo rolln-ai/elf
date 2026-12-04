@@ -78,7 +78,7 @@ Editors with write access can then publish. Drafts open a pull request.
 
 ## Domain and search (cutover)
 
-- The footer's GitHub link points at the branch until this is merged; switch `repoUrl` in `src/lib/demo-note.json` to `/tree/main/sites/cooperativecare` at merge.
+- The footer GitHub link (`repoUrl` in `src/lib/demo-note.json`) points at `/tree/main/sites/cooperativecare`; it was switched from the branch path in the merge of main (Dec 4, 2026).
 - Do not switch cooperativecare.org before PCCC agrees in writing, and not before Colorado Gives Day (Dec 8, 2026).
 - At cutover, set `PUBLIC_INDEXABLE=true` and `SITE_URL=https://cooperativecare.org`. Then remove the two `X-Robots-Tag` header blocks for `*.vercel.app` and the demo host from `vercel.json`, set `repoUrl` in `src/lib/demo-note.json`, and redeploy. The demo note and noindex disappear when `PUBLIC_INDEXABLE=true`.
 

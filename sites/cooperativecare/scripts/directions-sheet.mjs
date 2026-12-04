@@ -1,3 +1,5 @@
+// Historical: this made docs/directions/contact-sheet.jpg from the three theme
+// builds at commit b8f5714. The themes are gone now that Union Avenue is the base.
 // Contact sheet for the Day 4 directions: the live site beside the three
 // directions. Reads the captures made by directions-shots.mjs and adds an
 // impact-section crop per build.

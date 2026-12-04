@@ -92,60 +92,74 @@ b, strong, dt { font-weight: 700; }
   .menu-btn, .menu { display: none !important; }
 }
 
-/* Hero. The hours sign is a plate under the photograph: it never overlaps the
-   photo, so it cannot cover a face at any width (directions pass, Dec 4).
-   Phones: photo, sign, words. From 700px: words left, photo and sign right. */
-.hero { padding: 0 0 var(--s-7); }
-.hero .wrap { display: block; padding: 0; }
-.hero__fig { margin: 0; }
-.hero__frame { overflow: hidden; }
+/* The hours band: days, hours, open or closed, address and phone, in a
+   full-width band of their own between the header and the hero (Dec 4).
+   The hours are not about the photograph, so they do not sit on it, under it
+   or in its frame. It is a deep ground: tokens.css gives it limewash type. */
+.sign { background: var(--kraft); }
+.sign__row { display: grid; row-gap: 2px; padding-top: 14px; padding-bottom: 6px; }
+.sign__when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.sign__days { display: block; font: var(--w-display) 1.625rem/1.05 var(--font-display); }
+/* Hours are set in the sans wherever they appear: Instrument Serif's 1 reads as an l at this size. */
+.sign__time { display: block; font: 700 1.375rem/1.05 var(--font-text); letter-spacing: 0; color: var(--steel); }
+.sign .sign__time { color: var(--give); }
+.sign__live { font-weight: 600; font-size: 0.9375rem; line-height: 1.4; }
+.sign__live:empty { display: none; }
+.sign__live--closed { color: var(--ink-2); }
+.sign__where { display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 1rem; line-height: 1.3; }
+.sign__where a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--ink); }
+@media (min-width: 700px) {
+  .sign__row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "when where" "live where"; column-gap: var(--gutter); row-gap: 4px; align-items: center; padding-top: 12px; padding-bottom: 12px; }
+  .sign__when { grid-area: when; align-self: end; }
+  .sign__live { grid-area: live; align-self: start; }
+  .sign__where { grid-area: where; flex-direction: column; align-items: flex-end; }
+}
+@media (min-width: 1000px) { .sign__time { font-size: 1.5rem; } .sign__days { font-size: 1.875rem; } }
+@media (min-width: 1200px) {
+  .sign__row { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "when live where"; column-gap: var(--s-6); align-items: baseline; padding-top: 14px; padding-bottom: 14px; }
+  .sign__when, .sign__live { align-self: baseline; }
+  .sign__live { font-size: 1rem; }
+  .sign__where { flex-direction: row; align-items: baseline; gap: 0 var(--s-5); }
+  .sign__where a { min-height: 40px; }
+}
+
+/* Hero: the words and one photograph. The photograph has a limewash frame and
+   nothing on it or attached to it. Phones: headline, photo, then the rest, so
+   the headline sits between the hours band and the photo. From 700px: words
+   left, photo right. The frame is width-fit and anchored to the top of PCCC's
+   photo, so every face is whole at every width. */
+.hero { padding: var(--s-6) 0 var(--s-7); }
+.hero .wrap { display: flex; flex-direction: column; }
+.hero__fig { order: 2; margin: var(--s-5) 0 0; }
+.hero__frame { border: 8px solid var(--white); border-radius: var(--r); overflow: hidden; }
 .hero__frame img { width: 100%; aspect-ratio: 390 / 360; object-fit: cover; object-position: 50% 0; animation: settle var(--d-settle) var(--ease) both; }
 .hero__credit { display: none; }
-.sign {
-  margin: var(--s-4) var(--side) 0;
-  background: var(--white); border: 2px solid var(--ink); border-radius: var(--r); padding: 14px 16px;
-  animation: drop var(--d-sign) var(--ease) calc(var(--d-settle) * 0.6) both;
-}
-.sign__days { display: block; font: var(--w-display) 1.25rem/1.15 var(--font-display); text-wrap: balance; }
-.sign__time { display: block; font: var(--w-display) 1.25rem/1.15 var(--font-display); color: var(--steel); }
-.sign__live { display: block; font-weight: 700; font-size: 0.9375rem; margin-top: 4px; }
-.sign__live:empty { display: none; }
-.sign__where { margin-top: 8px; padding-top: 8px; border-top: var(--edge); font-size: 0.9375rem; line-height: 1.45; }
-.sign__where a { font-weight: 700; color: var(--ink); }
-.hero__words { padding: 0 var(--side); display: flex; flex-direction: column; }
-.hero h1 { margin-top: var(--s-5); }
+.hero__words { display: contents; }
+.hero h1 { order: 1; }
 .hero__words .lede { order: 3; margin-top: 22px; }
 .hero__ctas { order: 4; margin-top: 22px; }
 .hero__ctas .cta-group__buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .hero__ctas .btn { padding: 0 10px; }
-.hero__day { order: 5; margin-top: 16px; font-weight: 700; font-size: 1rem; line-height: 1.45; }
-/* The sign is always visible: it slides in but never starts transparent */
+.hero__day { order: 5; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-weight: 600; font-size: 1rem; line-height: 1.45; }
 @keyframes settle { from { transform: scale(1.04); } to { transform: scale(1); } }
-@keyframes drop { from { transform: translateY(-8px); } to { transform: none; } }
 @media (min-width: 700px) {
   .hero { padding: var(--s-6) 0 var(--s-7); }
-  .hero .wrap { display: grid; padding: 0 var(--side); align-items: start; }
-  .hero__words { grid-column: 1 / 8; grid-row: 1; padding: 0; }
-  .hero__fig { grid-column: 8 / 13; grid-row: 1; width: 100%; max-width: 400px; justify-self: end; }
-  .hero h1 { margin-top: 0; }
-  .hero__frame { border-radius: var(--r) var(--r) 0 0; }
-  .hero__frame img { aspect-ratio: 10 / 11; }
-  .sign { margin: 0; border-radius: 0 0 var(--r) var(--r); padding: 16px 18px; }
+  .hero .wrap { display: grid; align-items: start; }
+  .hero__words { display: flex; flex-direction: column; grid-column: 1 / 8; grid-row: 1; }
+  .hero__fig { grid-column: 8 / 13; grid-row: 1; width: 100%; max-width: 400px; justify-self: end; margin: 0; }
+  .hero__frame img { aspect-ratio: 4 / 5; }
   .hero__credit { display: block; margin-top: 10px; text-align: right; color: var(--text-quiet); font-size: var(--t-small); }
 }
 @media (min-width: 1000px) {
-  .hero { padding: var(--s-8) 0 var(--s-9); }
+  .hero { padding: var(--s-7) 0 var(--s-9); }
   .hero .wrap { align-items: center; }
-  .hero__words { grid-column: 1 / 7; }
-  .hero h1 { font-size: 3.5rem; line-height: 1.06; }
+  .hero h1 { order: 0; font-size: 5rem; line-height: 0.98; }
+  .hero__fig { grid-column: 9 / 13; }
   .hero__words .lede { order: 0; margin-top: var(--s-5); }
   .hero__ctas { order: 0; margin-top: var(--s-6); }
   .hero__ctas .cta-group__buttons { display: flex; gap: 14px; }
   .hero__ctas .btn { padding: 0 30px; }
   .hero__day { order: 0; margin-top: 18px; max-width: 30em; }
-  .sign { padding: 20px 22px 18px; }
-  .sign__days, .sign__time { font-size: 1.375rem; line-height: 1.15; }
-  .sign__where { font-size: 1rem; margin-top: 10px; padding-top: 10px; }
 }
 
 /* Page hero (inner pages) */
@@ -286,7 +300,7 @@ b, strong, dt { font-weight: 700; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__frame img, .sign { animation: none; }
+  .hero__frame img { animation: none; }
   .btn:hover, .is-card:hover { transform: none; }
   .js .figure::before { display: none; }
 }
@@ -473,10 +487,9 @@ html { scroll-padding-top: 110px; }
 @media (max-width: 699px) { .story__wide img { aspect-ratio: 4 / 3; object-fit: cover; } }
 .role--cta .acts { margin-top: 14px; }
 @media (max-width: 999px) {
-  .ft__list a, .ft__cols p a, .visit dd a, .sign__where a, .contact-links a { display: inline-block; padding: 11px 0; min-height: 44px; }
-  .sign__where { line-height: 1.2; }
+  .ft__list a, .ft__cols p a, .visit dd a, .contact-links a { display: inline-block; padding: 11px 0; min-height: 44px; }
 }
-@media (max-width: 999px) { .sign__where a, .visit dd a { margin: -7px 0; } .sign__where { line-height: 1.5; } }
+@media (max-width: 999px) { .visit dd a { margin: -7px 0; } }
 .split > *, .grid > * { min-width: 0; }
 @media (max-width: 999px) { .visit dd a, .ft__cols p a { display: inline; } .visit dd { line-height: 2.2; } }
 .visit dl { grid-template-columns: auto minmax(0, 1fr); } .visit dd { overflow-wrap: anywhere; }
@@ -546,8 +559,6 @@ html { scroll-padding-top: 110px; }
   .menu-btn { min-height: 44px; }
 }
 
-/* --- Sign: closed state --- */
-.sign__live--closed { color: var(--ink-2); }
 
 /* --- Give field: plan-your-gift card first on phones, trust line under the button --- */
 .give__head { grid-column: 1 / -1; }
@@ -614,32 +625,10 @@ html { scroll-padding-top: 110px; }
   .door__media { aspect-ratio: 16 / 9; }
 }
 
-/* ===== Union Avenue (directions pass, Dec 4): labels, the hours, the hero ===== */
+/* ===== Union Avenue (directions pass, Dec 4): labels ===== */
 
 /* Small labels: the sans, bold, upper case, tracked open. */
 .impact__h, .card legend, .scard time, .slist time, .article time, .seg__tag, .jump h2, .ft h2 {
   font-family: var(--font-text); font-weight: 700; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.1em;
 }
 .article { background: var(--white); }
-
-/* The hours are set in the sans: Instrument Serif's 1 reads as an l at this size. */
-.sign__days, .sign__time { font-size: 1.625rem; line-height: 1.05; }
-.sign__time { font-family: var(--font-text); font-weight: 700; font-size: 1.375rem; letter-spacing: 0; }
-
-.hero__fig { background: var(--white); padding: 8px; border-radius: var(--r); }
-.hero__frame { border-radius: 2px; }
-.sign { border: 0; margin: 0; padding: 16px 12px 10px; border-radius: 0; animation: none; }
-.hero__credit { color: #5c2a20; text-align: left; padding: 0 12px 8px; margin-top: 0; }
-.hero__day { font-weight: 600; padding-top: 14px; border-top: 1px solid var(--line); }
-@media (max-width: 699px) {
-  .hero__fig { padding: 0; border-radius: 0; }
-  .hero__frame { border-radius: 0; }
-  .sign { padding: 16px var(--side) 14px; }
-}
-@media (min-width: 1000px) {
-  .hero h1 { font-size: 5rem; line-height: 0.98; }
-  .hero__words { grid-column: 1 / 8; }
-  .hero__fig { grid-column: 9 / 13; }
-  .sign__days { font-size: 1.875rem; }
-  .sign__time { font-size: 1.5rem; }
-}

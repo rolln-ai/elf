@@ -1,5 +1,7 @@
 # Pueblo Cooperative Care Center art direction: The sign on the door
 
+> Superseded on Dec 4, 2026. Haydn picked the Union Avenue direction, which replaces this palette and type, and moved the hours out of the hero photo into their own band. The current design is in [directions/README.md](directions/README.md). This file is the record of the first design.
+
 Elf Day 4, Dec 4, 2026. Written by the art-direction thread for the builder on `t3/day-04-cooperativecare`. The picked concept tile is [concept A](art-direction/concepts/concept-a.html) ([1440](art-direction/concepts/concept-a-1440.png), [390](art-direction/concepts/concept-a-390.png)); the two rejected ones and the reasons are in [concepts/README.md](art-direction/concepts/README.md). Tokens are in [`src/styles/tokens.css`](../src/styles/tokens.css).
 
 ## 1. Concept

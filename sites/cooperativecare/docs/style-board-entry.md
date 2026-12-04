@@ -28,6 +28,8 @@ EFAA used it yesterday, and PCCC has no per-dollar facts to put on the rows. The
 
 ## 05. Proposed: the sign on the photo
 
+> Withdrawn for PCCC on Dec 4, 2026. At desktop widths the card covered the boy in the photo, and Haydn's view is that the hours are not about the photograph, so they should not sit on it, under it or in its frame. PCCC's hours are now a band of their own under the header. If another site tries this idea, treat "never a face" as a check to automate, and ask first whether the facts belong with the picture at all.
+
 Sources: [GiveDirectly](https://www.givedirectly.org/) (the practical thing in the first view, beside a person), [Second Harvest of Silicon Valley](https://www.shfb.org/) (photo doors), and the paper sign taped inside every food pantry's front door. Example: [PCCC concept A, 1440](art-direction/concepts/concept-a-1440.png) and [390](art-direction/concepts/concept-a-390.png).
 
 ### What it is

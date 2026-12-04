@@ -18,11 +18,13 @@ Code: [`src/lib/cta.ts`](../src/lib/cta.ts) (the rules) and [`src/components/Cta
 
 | Role | Colour | Used for |
 | --- | --- | --- |
-| `help` | Navy `#155475` (white text when filled) | Get help, call, directions, Nutrition On Wheels |
-| `give` | PCCC aqua, softened to `#4FC9C1` with ink text, edged in deep teal `#177F80` | Give a gift, give monthly, give goods |
-| `act` | Ink `#0C3349` | Volunteer, read a story, learn more, contact |
+| `help` | Limewash `#FDF3E7` on brick, with oxblood text when filled. Brick `#872B1C` on light cards, with limewash text when filled | Get help, call, directions, Nutrition On Wheels |
+| `give` | Sign gold `#F2B441` with oxblood text. On light cards the outline has a darker gold edge, `#A8690A` | Give a gift, give monthly, give goods |
+| `act` | Oxblood `#2E0F0A`, and brick on the oxblood bands | Volunteer, read a story, learn more, contact |
 
-A visitor learns two things once: navy means help and teal means giving; filled means "start here".
+A visitor learns two things once: gold means giving and the plain sign colour means help; filled means "start here".
+
+The colours changed on Dec 4, 2026, when Union Avenue became the base design. The rules did not. Each ground (brick, light, deep) sets the `--b-*` button tokens in `src/styles/tokens.css`, so a button needs no ground-specific CSS.
 
 ## Rules
 
@@ -75,4 +77,4 @@ Classes, for places that need a single button (cards, the header): `ctaClass({ r
 
 ## Adopting it on another Elf Day site
 
-Copy the two files and map the roles to that site's tokens: `help`, `give` and `act` each need a fill colour, an outline colour and a text colour that pass AA on the site's grounds. Keep the rules as they are. This pass changes no other Elf Day site.
+Copy the two files and map the roles to that site's tokens: `help`, `give` and `act` each need a fill colour, an outline colour and a text colour that pass AA on the site's grounds (here, the `--b-*` tokens). Keep the rules as they are. This pass changes no other Elf Day site.

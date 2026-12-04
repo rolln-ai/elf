@@ -1,6 +1,7 @@
 // Captures for the Day 4 directions pass (docs/directions/).
 //   node scripts/directions-shots.mjs fix   <base> <before|after>   hero at 390/768/1024/1440, impact at 390/1440
 //   node scripts/directions-shots.mjs theme <base> <name>           home and /give/ full pages at 390 and 1440
+//   node scripts/directions-shots.mjs final <base>                  the chosen design: docs/directions/union-final/
 // Also prints how far the hours sign overlaps the hero photo at each width.
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
@@ -9,7 +10,7 @@ import sharp from 'sharp';
 const require = createRequire(resolve(import.meta.dirname, '../../../package.json'));
 const { chromium } = require('playwright');
 const [mode, base, tag] = process.argv.slice(2);
-const dir = resolve(import.meta.dirname, '../docs/directions', mode === 'fix' ? 'fixes' : tag);
+const dir = resolve(import.meta.dirname, '../docs/directions', mode === 'fix' ? 'fixes' : mode === 'final' ? 'union-final' : tag);
 mkdirSync(dir, { recursive: true });
 const jpg = (buf, file) => sharp(buf).jpeg({ quality: 82, mozjpeg: true }).toFile(resolve(dir, file));
 const b = await chromium.launch();
@@ -38,6 +39,35 @@ if (mode === 'fix') {
     console.log(tag, w, JSON.stringify(o));
     await jpg(await p.locator('.hero').screenshot(), `${tag}-hero-${w}.jpg`);
     if (w === 390 || w === 1440) await jpg(await p.locator('#impact').screenshot(), `${tag}-impact-${w}.jpg`);
+    await ctx.close();
+  }
+} else if (mode === 'final') {
+  // The chosen design. Home and /give/ at 390 and 1440; the hours band and hero
+  // together at six widths, so the faces can be checked; the impact section.
+  for (const [w, h] of [[375, 812], [390, 844], [768, 1024], [1024, 768], [1280, 800], [1440, 900]]) {
+    const [ctx, p] = await open(w, h);
+    await p.goto(base + '/', { waitUntil: 'networkidle' });
+    await settle(p);
+    if (w === 390 || w === 1440) {
+      await jpg(await p.screenshot({ fullPage: true }), `home-${w}.jpg`);
+      await jpg(await p.screenshot(), `home-${w}-first.jpg`);
+    }
+    await p.addStyleTag({ content: '.hd{position:static!important}' });
+    const o = await p.evaluate(() => {
+      const s = document.querySelector('.sign').getBoundingClientRect(); const f = document.querySelector('.hero__fig').getBoundingClientRect(); const hero = document.querySelector('.hero').getBoundingClientRect();
+      const img = document.querySelector('.hero__frame img').getBoundingClientRect();
+      const x = Math.min(s.right, f.right) - Math.max(s.left, f.left); const y = Math.min(s.bottom, f.bottom) - Math.max(s.top, f.top);
+      return { overlap: x > 0.5 && y > 0.5 ? Math.round(x * y) : 0, bandEndsAbovePhoto: Math.round(f.top - s.bottom), photoShowsTopPx: Math.round(img.height / (img.width / 502)), clip: { x: 0, y: s.top + scrollY, width: innerWidth, height: hero.bottom - s.top }, overflow: document.documentElement.scrollWidth > innerWidth };
+    });
+    console.log(w, JSON.stringify({ ...o, clip: undefined }));
+    await jpg(await p.screenshot({ fullPage: true, clip: o.clip }), `hero-${w}.jpg`);
+    if (w === 390 || w === 1440) {
+      await jpg(await p.locator('#impact').screenshot(), `impact-${w}.jpg`);
+      await p.goto(base + '/give/', { waitUntil: 'networkidle' });
+      await settle(p);
+      await jpg(await p.screenshot({ fullPage: true }), `give-${w}.jpg`);
+      await jpg(await p.screenshot(), `give-${w}-first.jpg`);
+    }
     await ctx.close();
   }
 } else {

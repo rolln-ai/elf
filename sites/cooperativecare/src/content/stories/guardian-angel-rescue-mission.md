@@ -3,6 +3,7 @@ title: "Guardian Angel Rescue Mission"
 date: 2019-07-20
 summary: "Pueblo Cooperative Care Center offers prayers, support and assistance to Ben Perea and his rescue ministry serving the Guardian Angel Rescue Mission for poor and impoverished children in Mexico."
 image: ../../assets/photos/stories/guardian-angel-rescue-mission.jpg
+imageAlt: "A man in a white cap stands in the open door of a pickup truck."
 oldPath: /258-guardian-angel-rescue-mission
 ---
 Pueblo Cooperative Care Center offers prayers, support and assistance to Ben Perea and his rescue ministry serving the Guardian Angel Rescue Mission for poor and impoverished children in Mexico. The ministry, founded by Perea is a mission of love that serves children who live in poverty, face child abandonment, crime and depression. Perea, at age 80 is a retired contractor who made a vow to himself; and a promise to thousands of children thousands of miles away that he would do all in his power to be a beacon of hope in the seemingly insurmountable midst of heartbreak. Perea made the decision to take on this great ministry and accepted the challenge of restoring hope to children who need it the most. “It was the scariest moment of my life" Perea says and "I knew the odds were against me…but if not me, then who? There would never be a perfect time."

@@ -3,6 +3,7 @@ title: "Power-Up Kidz Sacks"
 date: 2019-08-19
 summary: "The Power-Up Kidz Sack food program is exclusive to Pueblo Cooperative Care Center and Pueblo County."
 image: ../../assets/photos/stories/power-up-kidz-sacks.jpg
+imageAlt: "Four children smile in a hallway holding their Power-Up Kidz Sacks."
 oldPath: /about-us/power-up-kidz-sacks
 ---
 The Power-Up Kidz Sack food program is exclusive to Pueblo Cooperative Care Center and Pueblo County. Good nutrition is important to all individuals and especially important in the earlier years of a child’s life. Proper nutrition helps to establish a good foundation and has implications on children including physical development, mental health and increased academic performance and achievement. Food insecurity in Pueblo County is an obstacle that can threaten a child’s foundation. In Pueblo County it is estimated that one in five children face hunger. Pueblo Cooperative Care Center reaches into over 20% of Pueblo County households, many which include families with children under the age of 18 years old. These are vulnerable populations and Pueblo Cooperative Care Center remains dedicated to the Power-Up Kidz Sack program to improve the lives of children who are challenged and struggling with hunger.

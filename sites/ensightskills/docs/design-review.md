@@ -72,7 +72,7 @@ All page text is Ensight's own, from ensightskills.org (pages, posts, and the No
 
 ## Open items for the design-review thread
 
-1. On phones the hero photo comes first and the h1 starts at about 470px. The CTAs sit at about 780px, inside the first screen on a 390×844 phone but close to its edge. Consider tightening the photo height on short phones.
+1. **Fixed Dec 5:** on a 390×844 phone, all three hero buttons now sit inside the first screen (Get services full width, then Volunteer and Donate side by side, bottom edge at 840px). The photo caption is one line, and the kicker drops "· 25 years" on phones. Shorter phones (iPhone SE, 667px tall) still need one scroll for the buttons.
 2. The Curtis Strong Center card has no photo. curtisstrongcenter.org blocked our crawler. Ask Ensight for a Greeley photo.
 3. Migrated posts keep their WordPress structure (some tiny thumbnails and old embeds). The pages are clean and accessible but plain next to the designed pages.
 4. Site search is not rebuilt (HANDOFF, open questions).

@@ -122,8 +122,18 @@ h2.section-title { font-size: var(--fs-h2); max-width: 24ch; }
   .hero__photo img { aspect-ratio: 1800 / 979; }
 }
 @media (max-width: 760px) {
+  .hero { padding-top: 20px; }
   .hero h1 { font-size: 2.6rem; }
-  .hero .ctas .btn { flex: 1 1 100%; }
+  .hero .lede { margin-top: 18px; }
+  .hero .ctas { margin-top: 24px; }
+  /* Get services takes the full row; Volunteer and Donate share the next one. */
+  .hero .ctas .btn { flex: 1 1 calc(50% - 6px); }
+  .hero .ctas .btn:first-child { flex-basis: 100%; }
+  /* Keep the photo's caption to one line on phones (the kicker says 25 years). */
+  .hero__photo figcaption span + span { display: none; }
+  .hero__photo figcaption { padding-block: 10px 12px; }
+  .hero .kicker { font-size: 0.9375rem; margin-bottom: 12px; }
+  .hide-sm { display: none; }
 }
 
 /* Page header (inner pages) */

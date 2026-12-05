@@ -12,7 +12,7 @@ A volunteer-built rebuild of https://ensightskills.org/ for Elf Days, Day 5 (Dec
   - Photos sit in a thick black frame, like a typoscope reading aid.
   - A yellow underline marks the key phrase, like a reading guide.
   - Body text is 20px. See [docs/art-direction.md](docs/art-direction.md).
-- **People first.** The home page leads with Ensight's own 2026 staff photo and the headline "Living with vision loss? We'll help you stay independent." It replaced "Ensight Skills Center can help." on Dec 5, at Haydn's request. Get services, Volunteer, and Donate sit right under the lede. Volunteer is in both the header and the hero at every width. On phones, the header's second row is Volunteer and Donate, and Get services leads the hero. See [docs/captures/](docs/captures/) for live first-view captures at 390 and 1440.
+- **People first.** The home page leads with Ensight's own 2026 staff photo and the headline "Living with vision loss? We'll help you stay independent." It replaced "Ensight Skills Center can help." on Dec 5, at Haydn's request. Get services, Volunteer, and Donate sit right under the lede. Volunteer is in both the header and the hero at every width. On phones, the header's second row is Volunteer and Donate, and Get services leads the hero. See [docs/captures/](docs/captures/) for live first-view captures at 390, 960, and 1440.
 - **Programs.** Six whole-card links on one grid, each going to its section on the programs page or to the Curtis Strong Center.
 - **Video.** Ensight's own video is large on the home page and loads YouTube (privacy-enhanced) only when someone presses Play.
 - **Impact.** Ensight's published figures from its 25th-anniversary post are shown large: 6,944 client interactions, 4,989 phone contacts, 415 service appointments, 402 support group and activity participants, 351 home visits, and 302 volunteer hours.
@@ -210,21 +210,23 @@ The independent security review ([docs/security-review.md](docs/security-review.
 
 ## Token ledger
 
-[usage.json](usage.json) is written by `elf-usage.py` at the repo root. It covers all three threads, with model names from each session's own metadata:
+[usage.json](usage.json) is written by `elf-usage.py` at the repo root. It covers all four threads, with model names from each session's own metadata:
 
 | Role | Model | Thread | USD (API list rates) |
 | --- | --- | --- | ---: |
-| Builder | Claude Opus 5.5 | `mcp:launch:bdc7f9d084c0a138f21575dfbd7609c68a156061d9b8924039741a3397852b4d` | $31.46 |
+| Builder | Claude Opus 5.5 | `mcp:launch:bdc7f9d084c0a138f21575dfbd7609c68a156061d9b8924039741a3397852b4d` | $32.51 |
 | Design review | Claude Fable 5.2 | `mcp:launch:b35ac70f5811ec816dc79289f8799c1a7d899c2e87a1a6c9ac7f2cd13ca3b457` | $4.94 |
 | Security review | Claude Opus 5.5 | `mcp:launch:d2a12a69009f6d308be3b8add92c5a2d8eed6b86cfe87222d489229f8d3e4572` | $2.94 |
+| Hub work for this day (merge, headline change, and hub publish) | Claude Opus 5.5 | `mcp:launch:46ccbf584876c58db06e79dabd92b3f62efa6a5f3bdaa8dc73e5797decd68d2e` | $3.45 |
 
-Total: 101.0M tokens, $39.34, measured Dec 5 just after the review fixes were deployed. The builder thread keeps working after that, so re-run the ledger from `sites/ensightskills` before the build is closed out:
+Total: 112.6M tokens, $43.84, measured Dec 5 at 3:20 PM MT during the hub publish. The hub thread's last few steps (the hub PR, its deploy, and the checks) come after this run. To re-run it from `sites/ensightskills`:
 
 ```sh
 python3 ../../elf-usage.py --slug ensightskills --title "Ensight Skills Center" \
   --thread-id builder=mcp:launch:bdc7f9d084c0a138f21575dfbd7609c68a156061d9b8924039741a3397852b4d \
   --thread-id design-review=mcp:launch:b35ac70f5811ec816dc79289f8799c1a7d899c2e87a1a6c9ac7f2cd13ca3b457 \
   --thread-id security-review=mcp:launch:d2a12a69009f6d308be3b8add92c5a2d8eed6b86cfe87222d489229f8d3e4572 \
+  --thread-id hub=mcp:launch:46ccbf584876c58db06e79dabd92b3f62efa6a5f3bdaa8dc73e5797decd68d2e \
   --out usage.json
 ```
 
@@ -235,6 +237,6 @@ python3 ../../elf-usage.py --slug ensightskills --title "Ensight Skills Center" 
 - [docs/design-review-independent.md](docs/design-review-independent.md): the independent design review (Claude Fable 5.2), with captures in [docs/captures/independent-review/](docs/captures/independent-review/)
 - [docs/design-review.md](docs/design-review.md): the builder's first-pass design review, and the fixes made for the independent review
 - [docs/security-review.md](docs/security-review.md): the independent security review, and the builder's fixes at the end
-- [docs/captures/](docs/captures/): live first-view captures at 390×844 and 1440×900, retaken Dec 5 after the review fixes
+- [docs/captures/](docs/captures/): live first-view captures at 390×844, 960×800, and 1440×900, retaken Dec 5 after the headline change
 - [docs/url-map.csv](docs/url-map.csv), [docs/old-urls.txt](docs/old-urls.txt), and [docs/redirect-check.md](docs/redirect-check.md)
 - [usage.json](usage.json): the token ledger for this build

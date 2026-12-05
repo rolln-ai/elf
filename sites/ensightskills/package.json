@@ -1,0 +1,29 @@
+{
+  "name": "ensightskills-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.2",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/content-check.mjs && node scripts/thumbs.mjs && astro build && node scripts/img-size.mjs && node scripts/copy-check.mjs",
+    "preview": "astro preview",
+    "redirects": "node scripts/redirects.mjs",
+    "check:redirects": "node scripts/check-redirects.mjs",
+    "check:copy": "node scripts/copy-check.mjs",
+    "check:content": "node scripts/content-check.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.6",
+    "@astrojs/vercel": "11.0.22",
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "linkedom": "0.18.12",
+    "sharp": "0.35.6",
+    "turndown": "7.2.2"
+  }
+}

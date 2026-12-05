@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import Tile from '../../components/Tile.astro';
+// Names, titles, and photos as listed on ensightskills.org/about/our-staff/ (Dec 5, 2026).
+const staff = [
+  { name: 'Melody Bettenhausen', role: 'CEO/President', img: '/wp-content/uploads/2021/06/Melody-pic-e1623091730205.jpeg', alt: 'Melody Bettenhausen' },
+  { name: 'Denny Moyer', role: 'Founder/Strategic Advisor', img: '/wp-content/uploads/2021/04/Denny_Moyer_2021-e1618846839263.jpg', alt: 'Denny Moyer', href: '/denny-moyer-ceo/' },
+  { name: 'Cori Layton', role: 'Director of Rehabilitation', img: '/wp-content/uploads/2021/04/2013-03-05-11.57.27-3.jpg', alt: 'Cori Layton, OT', href: '/cori-layton/' },
+  { name: 'Corey Bernhardt', role: 'Doctor of Optometry', img: '/wp-content/uploads/2021/05/Pic3-e1620415185653.jpg', alt: 'Dr. Corey Bernhardt', href: '/corey-bernhardt/' },
+  { name: 'Anjana Sharma', role: 'Doctor of Optometry', img: '/wp-content/uploads/2021/04/anjana-pic-e1618846767790.jpeg', alt: 'Anjana Sharma' },
+  { name: 'Ria Kulenski', role: 'Marketing and Outreach Director', img: '/wp-content/uploads/2025/02/SpectrumRetirement-4.jpg', alt: 'Ria Kulenski' },
+  { name: 'Daiva Ragas', role: 'Occupational Therapist', img: '/wp-content/uploads/2024/06/Daiva-Ragas-OT.jpeg', alt: 'Daiva Ragas, occupational therapist' },
+  { name: 'Annette Biddison', role: 'Administrative Assistant', img: '/wp-content/uploads/2024/10/IMG_4118.jpg', alt: 'Annette Biddison' },
+  { name: 'Amy Heath', role: 'Administrative Assistant and Outreach', img: '/wp-content/uploads/2021/06/Amy-pic-e1623091799247.jpeg', alt: 'Amy Heath', note: 'Amy not only is one of the ladies at the front desk, but she is out and about giving presentations and reaching out to the communities we serve!' },
+  { name: 'Melissa Workman', role: 'Occupational Therapist' },
+  { name: 'Jolene Schulte', role: 'Administrative Assistant, Curtis Strong Center' },
+  { name: 'Brianna Aheimer', role: 'Doctor of Optometry' },
+];
+---
+<Base title="Team members" description="Ensight and Curtis Strong Center team members: CEO Melody Bettenhausen, founder Denny Moyer, Director of Rehabilitation Cori Layton, optometrists, occupational therapists, and the front desk.">
+  <header class="page-hd">
+    <div class="wrap">
+      <p class="kicker">About</p>
+      <h1>Ensight and Curtis Strong Center <span class="mark mark--draw">team members</span></h1>
+      <p class="lede">Our established team of low-vision optometrists, occupational therapists, orientation and mobility instructors, and support and administrative staff are dedicated to helping you in your journey of loss and discovery.</p>
+    </div>
+  </header>
+  <section class="section" style="padding-top:clamp(32px,4vw,56px)" aria-label="Team">
+    <div class="wrap">
+      <ul class="staff">
+        {staff.map((s) => (
+          <li>
+            <div class="staff__img">{s.img ? <img src={s.img} alt={s.alt} width="400" height="500" loading="lazy" decoding="async" /> : <Tile />}</div>
+            <div class="staff__body">
+              <h2>{s.href ? <a href={s.href}>{s.name}</a> : s.name}</h2>
+              <p class="staff__role">{s.role}</p>
+              {s.note && <p class="small" style="margin-top:8px;color:var(--ink)">{s.note}</p>}
+              {s.href && <span class="staff__more" aria-hidden="true">Read bio</span>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept C: Beam</title>
+<style>
+@font-face { font-family: "Archivo"; src: url(fonts/archivo-wdth.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "Atkinson Next"; src: url(fonts/atkinson-next.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+:root { --night: #231651; --night-2: #170E38; --yellow: #FCD40C; --paper: #FFFFFF; --ink: #121019; }
+* { box-sizing: border-box; margin: 0; }
+img { max-width: 100%; height: auto; }
+body { font-family: "Atkinson Next", Verdana, sans-serif; font-size: 1.25rem; line-height: 1.55; color: var(--ink); background: var(--paper); }
+a { color: inherit; }
+:focus-visible { outline: 4px solid var(--yellow); outline-offset: 3px; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+.band { background: var(--night); color: #fff; position: relative; overflow: hidden; }
+/* grain, used once: on the band only */
+.band::before { content: ""; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"); mix-blend-mode: overlay; pointer-events: none; }
+.top .wrap { display: flex; align-items: center; gap: 28px; min-height: 92px; position: relative; }
+.logo { width: 164px; flex: none; } .logo img { width: 100%; height: auto; display: block; }
+.nav { display: flex; gap: 24px; font-weight: 600; font-size: 1.0625rem; } .nav a { text-decoration: none; }
+.acts { margin-left: auto; display: flex; gap: 10px; }
+.btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 10px; font-weight: 700; text-decoration: none; border: 2px solid currentColor; font-size: 1.0625rem; white-space: nowrap; }
+.btn.sun { background: var(--yellow); color: var(--ink); border-color: var(--yellow); } .btn.white { background: #fff; color: var(--ink); border-color: #fff; } .btn.line { background: transparent; }
+.menu { display: none; }
+.hero { position: relative; padding: 40px 0 0; }
+.hero .wrap { display: grid; grid-template-columns: 6fr 6fr; gap: 48px; align-items: end; }
+h1 { font-family: "Archivo", sans-serif; font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: clamp(2.5rem, 4.6vw, 4.5rem); line-height: .98; letter-spacing: .01em; }
+h1 em { font-style: normal; color: var(--yellow); }
+.lede { font-size: 1.375rem; margin-top: 24px; max-width: 34ch; }
+.ctas { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 56px; }
+/* the logo's yellow wedge as a beam behind the photo */
+.beam { position: relative; padding: 0 0 0 0; }
+.beam::before { content: ""; position: absolute; left: -12%; right: -30%; top: 18%; bottom: -10%; background: var(--yellow); clip-path: polygon(0 30%, 100% 0, 100% 100%, 0 70%); }
+.beam img { position: relative; display: block; width: 100%; aspect-ratio: 1800/979; object-fit: cover; border-radius: 18px 18px 0 0; }
+.svc { padding: 72px 0; }
+.svc h2 { font-family: "Archivo", sans-serif; font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: clamp(1.75rem, 3vw, 2.75rem); line-height: 1; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; }
+.cards a { display: flex; flex-direction: column; text-decoration: none; border: 3px solid var(--night); border-radius: 18px; overflow: hidden; }
+.cards a:hover { background: var(--yellow); }
+.cards img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+.cards div { padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.cards h3 { font-size: 1.5rem; }
+.cards .go { margin-top: auto; font-weight: 700; }
+@media (max-width: 1100px) { .nav { display: none; } .hero .wrap { grid-template-columns: 1fr; } .cards { grid-template-columns: 1fr; } .ctas { margin-bottom: 24px; } }
+@media (max-width: 640px) { .logo { width: 120px; } .acts .line:not(.menu), .acts .white { display: none; } .menu { display: inline-flex; } h1 { font-size: 2.2rem; } .hero { padding-top: 16px; } }
+</style>
+</head>
+<body>
+<div class="band">
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><img src="img/logo.png" alt="Ensight: Empowering Independent Living" width="1024" height="462"></a>
+  <nav class="nav" aria-label="Main"><a href="#">Get services</a><a href="#">Programs</a><a href="#">About</a><a href="#">Contact</a></nav>
+  <div class="acts"><a class="btn line" href="#">Volunteer</a><a class="btn white" href="#">Get services</a><a class="btn sun" href="#">Donate</a><a class="btn line menu" href="#">Menu</a></div>
+</div></header>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>25 years of <em>independent living</em> with low vision</h1>
+    <p class="lede">Low vision assessments, education, training, tools, and support, so you can live independently with vision loss.</p>
+    <div class="ctas"><a class="btn white" href="#">Get services</a><a class="btn line" href="#">Volunteer</a><a class="btn sun" href="#">Donate</a></div>
+  </div>
+  <div class="beam"><img src="img/team.webp" alt="Seven Ensight staff and supporters smiling outside the Fort Collins office under an Ensight banner." width="1800" height="979"></div>
+</div></section>
+</div>
+<section class="svc"><div class="wrap">
+  <h2>Services</h2>
+  <div class="cards">
+    <a href="#"><img src="img/exam.webp" alt=""><div><h3>Low Vision Assessments</h3><p>Provided by low-vision trained optometrist and occupational therapist</p><span class="go">Learn more</span></div></a>
+    <a href="#"><img src="img/magnifier.webp" alt=""><div><h3>Assistive Technology</h3><p>Low-vision devices recommended, provided with training</p><span class="go">Learn more</span></div></a>
+    <a href="#"><img src="img/front-desk.webp" alt=""><div><h3>Education and Support</h3><p>Support group meetings and one-on-one mentors</p><span class="go">Learn more</span></div></a>
+  </div>
+</div></section>
+</body>
+</html>

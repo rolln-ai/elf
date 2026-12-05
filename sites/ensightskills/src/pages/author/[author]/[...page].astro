@@ -1,0 +1,13 @@
+---
+import Archive from '../../../components/Archive.astro';
+import { allPosts, pagePaths } from '../../../lib/archive';
+import { taxonomy, authorName } from '../../../lib/site';
+export async function getStaticPaths() {
+  const posts = await allPosts();
+  return Object.keys(taxonomy.authors as Record<string, string>).flatMap((author) => pagePaths(posts.filter((p) => p.data.author === author), { author }));
+}
+const { author } = Astro.params;
+const { posts, page, pages, total } = Astro.props as any;
+const name = authorName(author!);
+---
+<Archive title={`Posts by ${name}`} kicker="Blog author" description={`Ensight Skills Center blog posts by ${name}.`} posts={posts} page={page} pages={pages} total={total} base={`/author/${author}/`} />

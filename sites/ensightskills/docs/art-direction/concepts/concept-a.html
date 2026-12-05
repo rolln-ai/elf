@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept A: Reading Window</title>
+<style>
+@font-face { font-family: "Atkinson Next"; src: url(fonts/atkinson-next.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Atkinson Mono"; src: url(fonts/atkinson-mono.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --ink: #0B0B0B; --paper: #FFFFFF; --yellow: #FCD40C; --cream: #FFF8D6; --ink-2: #2E2E2E; --rule: #0B0B0B;
+  --r: 14px;
+}
+* { box-sizing: border-box; margin: 0; }
+img { max-width: 100%; height: auto; }
+html { -webkit-text-size-adjust: 100%; }
+body { font-family: "Atkinson Next", Verdana, sans-serif; font-size: 1.25rem; line-height: 1.55; color: var(--ink); background: var(--paper); }
+a { color: inherit; }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 8px var(--yellow); }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+
+/* header */
+.top { border-bottom: 3px solid var(--ink); }
+.top .wrap { display: flex; align-items: center; gap: 28px; min-height: 92px; }
+.logo { display: block; width: 168px; flex: none; }
+.logo img { width: 100%; height: auto; display: block; }
+.nav { display: flex; gap: 26px; font-size: 1.125rem; font-weight: 600; }
+.nav a { text-decoration: none; padding: 6px 0; border-bottom: 3px solid transparent; }
+.nav a:hover { border-color: var(--ink); }
+.acts { margin-left: auto; display: flex; gap: 10px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 24px; border-radius: 999px; font-weight: 700; font-size: 1.125rem; text-decoration: none; border: 3px solid var(--ink); white-space: nowrap; transition: transform .15s ease, background .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn.ink { background: var(--ink); color: #fff; }
+.btn.sun { background: var(--yellow); }
+.btn.line { background: #fff; }
+.top .btn { min-height: 48px; padding: 0 18px; font-size: 1.0625rem; }
+.menu { display: none; }
+
+/* hero */
+.hero { padding: clamp(36px, 6vw, 72px) 0 clamp(40px, 6vw, 80px); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.kicker { font-family: "Atkinson Mono", monospace; font-size: 1rem; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; margin-bottom: 20px; }
+h1 { font-size: clamp(2.75rem, 5.6vw, 5.25rem); line-height: 1.02; letter-spacing: -0.02em; font-weight: 800; }
+.mark { position: relative; white-space: nowrap; }
+.mark::after { content: ""; position: absolute; left: -4px; right: -4px; bottom: .04em; height: .2em; background: var(--yellow); z-index: -1; transform-origin: left; animation: guide 900ms cubic-bezier(.2,.7,.2,1) 300ms both; }
+@keyframes guide { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.lede { font-size: clamp(1.25rem, 1.6vw, 1.5rem); max-width: 34ch; margin-top: 24px; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.call { margin-top: 24px; font-size: 1.125rem; }
+.call a { font-family: "Atkinson Mono", monospace; font-weight: 700; font-size: 1.375rem; }
+
+/* the typoscope: a black card with a reading window */
+.scope { background: var(--ink); border-radius: 28px; padding: 18px 18px 0; position: relative; }
+.scope img { display: block; width: 100%; aspect-ratio: 1800/979; object-fit: cover; border-radius: 14px; }
+.scope figcaption { color: #fff; font-size: 1rem; padding: 14px 6px 16px; display: flex; justify-content: space-between; gap: 16px; }
+.scope figcaption b { color: var(--yellow); font-weight: 700; }
+
+/* give block */
+.give { background: var(--ink); color: #fff; padding: clamp(48px, 7vw, 96px) 0; }
+.give .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 72px); }
+.give h2 { font-size: clamp(2.25rem, 4vw, 3.5rem); line-height: 1.05; letter-spacing: -.015em; }
+.give h2 .mark::after { z-index: 0; opacity: 1; height: .16em; }
+.give h2 .mark { z-index: 1; }
+.give p { margin-top: 20px; max-width: 38ch; color: #fff; }
+.ladder { list-style: none; padding: 0; display: grid; gap: 12px; }
+.ladder a { display: grid; grid-template-columns: 6.5ch 1fr auto; align-items: center; gap: 20px; padding: 20px 24px; border: 3px solid #fff; border-radius: var(--r); text-decoration: none; color: #fff; transition: background .15s ease, color .15s ease; }
+.ladder a:hover, .ladder a:focus-visible { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+.ladder .amt { font-family: "Atkinson Mono", monospace; font-weight: 700; font-size: 2rem; }
+.ladder .go { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.src { font-size: 1rem; margin-top: 18px; color: #E8E8E8; }
+
+@media (max-width: 1100px) {
+  .nav { display: none; }
+  .hero .wrap, .give .wrap { grid-template-columns: 1fr; }
+  .scope { order: -1; }
+}
+@media (max-width: 640px) {
+  body { font-size: 1.1875rem; }
+  .top .wrap { min-height: 72px; gap: 12px; }
+  .logo { width: 128px; }
+  .acts .btn.line:not(.menu), .acts .btn.ink { display: none; }
+  .menu { display: inline-flex; }
+  .scope { border-radius: 20px; padding: 10px 10px 0; }
+  .scope figcaption { font-size: .9375rem; flex-direction: column; gap: 2px; padding: 10px 4px 12px; }
+  h1 { font-size: 2.6rem; }
+  .ctas .btn { flex: 1 1 100%; }
+  .ladder a { grid-template-columns: 5ch 1fr; }
+  .ladder .go { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .mark::after { animation: none; } .btn:hover { transform: none; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><img src="img/logo.png" alt="Ensight: Empowering Independent Living" width="1024" height="462"></a>
+  <nav class="nav" aria-label="Main"><a href="#">Get services</a><a href="#">Programs</a><a href="#">Patients and families</a><a href="#">About</a><a href="#">Contact</a></nav>
+  <div class="acts"><a class="btn line" href="#">Volunteer</a><a class="btn ink" href="#">Get services</a><a class="btn sun" href="#">Donate</a><a class="btn line menu" href="#">Menu</a></div>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="kicker">Colorado low vision specialists · 25 years</p>
+    <h1>Living with vision loss? Ensight <span class="mark">can help.</span></h1>
+    <p class="lede">Low vision assessments, education, training, tools, and support, so you can live independently with vision loss.</p>
+    <div class="ctas"><a class="btn ink" href="#">Get services</a><a class="btn line" href="#">Volunteer</a><a class="btn sun" href="#">Donate</a></div>
+    <p class="call">Fort Collins <a href="tel:+19704079999">970-407-9999</a></p>
+  </div>
+  <figure class="scope">
+    <img src="img/team.webp" alt="Seven Ensight Skills Center staff and supporters stand shoulder to shoulder outside the Fort Collins office, smiling, most wearing sunglasses, under an Ensight and Curtis Strong Center banner." width="1800" height="979">
+    <figcaption><span><b>Ensight and Curtis Strong Center</b> staff and supporters</span><span>1101 Oakridge Drive, Fort Collins</span></figcaption>
+  </figure>
+</div></section>
+
+<section class="give"><div class="wrap">
+  <div>
+    <h2>A year-end gift <span class="mark">lets us grow.</span></h2>
+    <p>Your gift goes directly toward helping someone see their possibilities more clearly. Monthly gifts help all year.</p>
+  </div>
+  <div>
+    <ul class="ladder">
+      <li><a href="#"><span class="amt">$25</span><span>helps put a talking watch or high-contrast kitchen tools into a client’s hands</span><span class="go">Give $25</span></a></li>
+      <li><a href="#"><span class="amt">$50</span><span>supports a hands-on technology training session</span><span class="go">Give $50</span></a></li>
+      <li><a href="#"><span class="amt">$100</span><span>helps cover part of a low vision assessment</span><span class="go">Give $100</span></a></li>
+      <li><a href="#"><span class="amt">$250</span><span>helps provide an electronic magnifier that makes reading possible again</span><span class="go">Give $250</span></a></li>
+    </ul>
+    <p class="src">Amounts and what they do are Ensight’s own, from “Thank You for Seeing Us Through,” November 23, 2026.</p>
+  </div>
+</div></section>
+</main>
+</body>
+</html>

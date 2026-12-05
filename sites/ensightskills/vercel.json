@@ -1,0 +1,3305 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^.+\\.vercel\\.app$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^ensightskills\\.elf\\.rolln\\.ai$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), usb=(), browsing-topics=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        }
+      ]
+    },
+    {
+      "source": "/((?!admin(?:/|$)|api/(?:auth|callback)(?:/|$)|media/uploads/|wp-content/uploads/).*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.paypal.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/(media|wp-content)/uploads/((?!.*\\.[pP][dD][fF]$).*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox"
+        }
+      ]
+    },
+    {
+      "source": "/admin/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com https://*.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://api.github.com https://github.com; frame-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/js/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(logo\\.png|logo\\.webp|og\\.jpg|apple-touch-icon\\.png|favicon\\.ico|favicon-32\\.png|icon-512\\.png)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/2010/11/27/ensight-skills-assistive-technology-program{/}?",
+      "destination": "/ensight-skills-assistive-technology-program/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2010/12{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2010/12/29/support-group-facilitator-needed{/}?",
+      "destination": "/volunteer-opportunities-with-ensight/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011/01/03/black-ice{/}?",
+      "destination": "/black-ice/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011/01/03/it-is-what-you-make-it{/}?",
+      "destination": "/it-is-what-you-make-it/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011/01/03/lost-in-the-rain{/}?",
+      "destination": "/lost-in-the-rain/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011/01/03/my-mom-is-visually-impaired{/}?",
+      "destination": "/my-mom-is-visually-impaired/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011/02/02/do-you-know-how-to-check-to-see-if-you-might-be-suffering-from-macular-degeneration{/}?",
+      "destination": "/category/macular-degeneration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011/02/02/importance-of-good-lighting{/}?",
+      "destination": "/importance-of-good-lighting/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011/02/08/our-wonderful-supporters-lions-clubs-of-colorado{/}?",
+      "destination": "/our-wonderful-supporters-lions-clubs-of-colorado/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011/02/10/fundraising-sit-4-sight-2010{/}?",
+      "destination": "/fundraising-sit-4-sight-2010/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011/02/10/talking-to-your-doctor-about-vision-loss{/}?",
+      "destination": "/talking-to-your-doctor-about-vision-loss/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011/02/11/ensight-skills-center-celebrates-10-years{/}?",
+      "destination": "/ensight-skills-center-celebrates-10-years/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011/02/22/types-of-age-related-macular-degeneration{/}?",
+      "destination": "/types-of-age-related-macular-degeneration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011/02/22/what-can-i-do-about-it{/}?",
+      "destination": "/what-can-i-do-about-it/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011/03{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011/04{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011/05/18/victim-or-inspiration{/}?",
+      "destination": "/victim-or-inspiration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011/05/26/depression-vision-loss-and-vision-rehabilitation{/}?",
+      "destination": "/depression-vision-loss-and-vision-rehabilitation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011/05/26/how-can-occupational-therapy-assist-you{/}?",
+      "destination": "/how-can-occupational-therapy-assist-you/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011/06/13/june-is-cataracts-awareness-month{/}?",
+      "destination": "/june-is-cataracts-awareness-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011/06/21/protect-your-vision-this-summer{/}?",
+      "destination": "/protect-your-vision-this-summer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011/06/28/stargardt-disease-research{/}?",
+      "destination": "/stargardt-disease-research/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011/08/04/ensights-10th-anniversary-celebration{/}?",
+      "destination": "/ensights-10th-anniversary-celebration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011/09/07/nutrition-for-the-eyes{/}?",
+      "destination": "/nutrition-for-the-eyes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011/10/13/october-is-home-eye-safety-month{/}?",
+      "destination": "/october-is-home-eye-safety-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011/11/14/november-is-diabetic-eye-disease-awareness-month{/}?",
+      "destination": "/november-is-diabetic-eye-disease-awareness-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011/11/15/e-newsletter{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011/12{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2011/12/07/collaboration-efforts-help-to-bring-us-closer-to-our-goal{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2012/02/19/image-reading-with-macular-degeneration{/}?",
+      "destination": "/image-reading-with-macular-degeneration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2012/03/06/macular-degeneration{/}?",
+      "destination": "/macular-degeneration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2012/06{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2012/06/12/ensights-onsite-low-vision-assessments{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assessments",
+      "statusCode": 301
+    },
+    {
+      "source": "/2012/09/18/high-school-diploma-options-hadley-diploma-or-credit-transfers{/}?",
+      "destination": "/high-school-diploma-options-hadley-diploma-or-credit-transfers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2012/11{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2012/11/20/ensight-and-the-colorado-youth-chorale{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2014/07/28/halloween-eye-ball-a-night-of-eye-llusion{/}?",
+      "destination": "/halloween-eye-ball-a-night-of-eye-llusion/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2015/08/26/halloween-eye-ball{/}?",
+      "destination": "/halloween-eye-ball/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2016/07/20/visual-impairment-blindness-cases-in-u-s-expected-to-double-by-2050{/}?",
+      "destination": "/visual-impairment-blindness-cases-in-u-s-expected-to-double-by-2050/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2016/08/11/ipads-or-iphones-can-replace-many-assistive-technologies-devices{/}?",
+      "destination": "/ipads-or-iphones-can-replace-many-assistive-technologies-devices/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2016/09/05/what-is-eccentric-viewing-and-how-might-it-help-me{/}?",
+      "destination": "/what-is-eccentric-viewing-and-how-might-it-help-me/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2016/10/19/strokes-and-vision-loss{/}?",
+      "destination": "/strokes-and-vision-loss/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2016/11/18/excess-supplements-for-vision-may-cause-problems{/}?",
+      "destination": "/excess-supplements-for-vision-may-cause-problems/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2016/12/29/free-genetic-testing-for-inherited-retinal-diseases-now-available-through-spark-therapeutics{/}?",
+      "destination": "/free-genetic-testing-for-inherited-retinal-diseases-now-available-through-spark-therapeutics/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017/02/28/orcam-wearable-device-reads-documents-and-faces{/}?",
+      "destination": "/orcam-wearable-device-reads-documents-and-faces/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017/06/26/new-documentary-vision-available-pbs{/}?",
+      "destination": "/new-documentary-vision-available-pbs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017/06/28/accessible-devices-help-stay-fit{/}?",
+      "destination": "/accessible-devices-help-stay-fit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017/06/30/needed-sighted-help-get-demand-apps{/}?",
+      "destination": "/tag/app/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017/07/14/cope-with-vision-loss{/}?",
+      "destination": "/cope-with-vision-loss/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017/07/14/coping-vision-loss{/}?",
+      "destination": "/cope-with-vision-loss/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017/07/25/dogs-retinal-disease-help-researchers-find-effective-treatments{/}?",
+      "destination": "/dogs-retinal-disease-help-researchers-find-effective-treatments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017/08/02/benefits-yoga-people-vision-impairments{/}?",
+      "destination": "/benefits-yoga-people-vision-impairments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017/08/10/blindness-research-story{/}?",
+      "destination": "/blindness-research-story/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017/08/10/excess-zinc-may-detrimental-eye-health{/}?",
+      "destination": "/excess-zinc-may-detrimental-eye-health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017/08/22/research-shows-low-vision-balance-issues-directly-related{/}?",
+      "destination": "/research-shows-low-vision-balance-issues-directly-related/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017/08/29/breaking-blind-youtube-channel-provides-tos-living-low-vision{/}?",
+      "destination": "/breaking-blind-youtube-channel-provides-tos-living-low-vision/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017/09/05/senior-center-without-walls-offers-new-way-connect-others{/}?",
+      "destination": "/senior-center-without-walls-offers-new-way-connect-others/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017/09/15/nei-highlights-new-technologies-tools-people-low-vision{/}?",
+      "destination": "/nei-highlights-new-technologies-tools-people-low-vision/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017/09/25/can-new-type-blood-test-identify-macular-degeneration-much-earlier-new-research-says-yes{/}?",
+      "destination": "/can-new-type-blood-test-identify-macular-degeneration-much-earlier-new-research-says-yes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017/10/09/simon-wheatcroft-blind-since-teens-runs-ultramarathons{/}?",
+      "destination": "/simon-wheatcroft-blind-since-teens-runs-ultramarathons/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017/10/11/6073{/}?",
+      "destination": "/6073/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017/10/19/low-vision-reading-tools-techniques{/}?",
+      "destination": "/low-vision-reading-tools-techniques/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017/11/28/new-approach-managing-dry-eye-approved-fda{/}?",
+      "destination": "/new-approach-managing-dry-eye-approved-fda/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017/12/04/another-reason-exercise-protecting-sight{/}?",
+      "destination": "/another-reason-exercise-protecting-sight/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017/12/11/vision-impairment-doesnt-preclude-love-fashion{/}?",
+      "destination": "/vision-impairment-doesnt-preclude-love-fashion/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2017/12/18/new-discovery-trigger-macular-degeneration{/}?",
+      "destination": "/new-discovery-trigger-macular-degeneration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2018/03/21/addiction-treatment-programs-recognize-needs-people-low-vision{/}?",
+      "destination": "/addiction-treatment-programs-recognize-needs-people-low-vision/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2018/03/26/1touch-self-defense-class-increases-confidence-safety{/}?",
+      "destination": "/1touch-self-defense-class-increases-confidence-safety/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2018/04/05/two-blind-brothers-support-research-end-blindness{/}?",
+      "destination": "/two-blind-brothers-support-research-end-blindness/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2018/04/10/ophthotech-launching-human-study-emerging-therapy-stargardt-disease{/}?",
+      "destination": "/ophthotech-launching-human-study-emerging-therapy-stargardt-disease/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2018/05/07/6949{/}?",
+      "destination": "/6949/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2018/05/22/studies-show-mediterranean-diet-may-lower-advanced-amd-risk{/}?",
+      "destination": "/studies-show-mediterranean-diet-may-lower-advanced-amd-risk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2018/06/20/immune-cells-in-the-retina-can-spontaneously-regenerate{/}?",
+      "destination": "/immune-cells-in-the-retina-can-spontaneously-regenerate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2018/07/02/my-aching-neck-massage-for-people-with-vision-impairments{/}?",
+      "destination": "/my-aching-neck-massage-for-people-with-vision-impairments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2018/07/09/nei-funded-researchers-identify-133-genetic-variants-that-predict-glaucoma-risk{/}?",
+      "destination": "/nei-funded-researchers-identify-133-genetic-variants-that-predict-glaucoma-risk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2018/07/17/foundation-fighting-blindness-clinical-research-institute-hosted-workshop-for-progstar-largest-natural-history-study-for-stardardt-disease-ever-launched{/}?",
+      "destination": "/foundation-fighting-blindness-clinical-research-institute-hosted-workshop-for-progstar-largest-natural-history-study-for-stardardt-disease-ever-launched/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2018/08/20/ffb-funding-more-than-2-million-in-new-research-including-several-studies-on-retinal-diseases{/}?",
+      "destination": "/ffb-funding-more-than-2-million-in-new-research-including-several-studies-on-retinal-diseases/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2018/08/27/director-adam-morse-releases-new-movie-reveals-hes-blind{/}?",
+      "destination": "/director-adam-morse-releases-new-movie-reveals-hes-blind/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2020/05/26/low-vision-safety-during-covid19{/}?",
+      "destination": "/low-vision-safety-during-covid19/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2020/07/03/exercise-can-slow-macular-degeneration-eye-disease-progression{/}?",
+      "destination": "/exercise-can-slow-macular-degeneration-eye-disease-progression/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2020/08/20/podcasts-for-and-by-people-with-vision-impairments{/}?",
+      "destination": "/podcasts-for-and-by-people-with-vision-impairments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2020/08/27/find-out-about-accessible-voting-including-large-print-and-braile-ballots-as-well-as-adapted-machines{/}?",
+      "destination": "/find-out-about-accessible-voting-including-large-print-and-braile-ballots-as-well-as-adapted-machines/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2020/09/23/low-vision-education-provides-helpful-tips{/}?",
+      "destination": "/low-vision-education-provides-helpful-tips/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2020/09/28/access-low-vision-tips-from-the-blind-life-youtube-channel{/}?",
+      "destination": "/low-vision-education-provides-helpful-tips/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2020/10/20/new-assistive-technology-devices-for-people-with-vision-impairments{/}?",
+      "destination": "/category/assistive-technology/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2020/10/28/career-resources-for-people-with-vision-impairments{/}?",
+      "destination": "/career-resources-for-people-with-vision-impairments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2020/11/02/how-to-check-to-see-if-you-might-be-suffering-from-macular-degeneration{/}?",
+      "destination": "/category/macular-degeneration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2020/11/24/ensight-thanks-its-2020-eye-ball-sponsors{/}?",
+      "destination": "/halloween-eye-ball/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2020/12/01/tools-to-help-you-stay-connected-during-the-coronavirus-pandemic{/}?",
+      "destination": "/category/covid19-safety/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2020/12/10/a-shot-in-the-dark-tells-the-story-of-a-blind-wrestler{/}?",
+      "destination": "/a-shot-in-the-dark-tells-the-story-of-a-blind-wrestler/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2020/12/18/iphone-12-pro-can-tell-you-about-your-surroundings{/}?",
+      "destination": "/iphone-pro-12-can-tell-you-about-your-surroundings/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2021/01/07/ensight-instructor-on-orientation-and-mobility-training{/}?",
+      "destination": "/ensight-instructor-on-orientation-and-mobility/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2021/02/05/in-need-of-accessible-covid-information{/}?",
+      "destination": "/category/covid19-safety/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2021/03/09/digital-app-provides-help-to-those-with-glaucoma{/}?",
+      "destination": "/digital-app-provides-help-to-people-with-glaucoma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2021/03/30/starbucks-is-focusing-on-accessibility-for-blind-low-vision-customers-at-all-u-s-stores{/}?",
+      "destination": "/tag/accessible-technologies/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "sccss"
+        }
+      ],
+      "destination": "/api/gone/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "wpsc_action"
+        }
+      ],
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Conclusion.htm{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/_derived/nortbots.htm",
+      "destination": "/api/gone/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-ensight-skills{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-ensight-skills/ensights-public-financials-990{/}?",
+      "destination": "/ensight-101/ensights-public-financials-990/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-ensight-skills/our-staff{/}?",
+      "destination": "/about/our-staff/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-ensight-skills/our-supporters{/}?",
+      "destination": "/about/our-supporters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about_us.htm{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/accessibility-statement{/}?",
+      "destination": "/accessibility-statement-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles.htm{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/assistive-technology{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-2{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/page/51{/}?",
+      "destination": "/blog/page/13/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/page/52{/}?",
+      "destination": "/blog/page/13/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/page/53{/}?",
+      "destination": "/blog/page/13/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact.htm{/}?",
+      "destination": "/contact-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact{/}?",
+      "destination": "/contact-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/curtis-strong-center{/}?",
+      "destination": "/curtis-strong-center-low-vision-specialists/",
+      "statusCode": 301
+    },
+    {
+      "source": "/curtis-strong-center/chamber-logo{/}?",
+      "destination": "/curtis-strong-center-low-vision-specialists/",
+      "statusCode": 301
+    },
+    {
+      "source": "/curtis-strong-center/curtisstrongcenter-2012-300x224{/}?",
+      "destination": "/curtis-strong-center-low-vision-specialists/",
+      "statusCode": 301
+    },
+    {
+      "source": "/curtis_strong.htm{/}?",
+      "destination": "/curtis-strong-center-low-vision-specialists/",
+      "statusCode": 301
+    },
+    {
+      "source": "/daily%20living.htm{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#occupational-therapy",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/todd-and-margret{/}?",
+      "destination": "/wp-content/uploads/2011/02/Todd-and-Margret.jpg",
+      "statusCode": 301
+    },
+    {
+      "source": "/ensight-101/ensights-public-financials-990/2016-2017-annualreport{/}?",
+      "destination": "/ensight-101/ensights-public-financials-990/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ensight-101/ensights-public-financials-990/ensight-2016-2017-990-doc{/}?",
+      "destination": "/wp-content/uploads/2018/10/Ensight-2016-2017-990-doc.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/ensight-101/ensights-public-financials-990/ensightannualrpt2019-2020-ver1-0{/}?",
+      "destination": "/ensight-101/ensights-public-financials-990/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ensight-101/volunteering-with-ensight{/}?",
+      "destination": "/volunteer-opportunities-with-ensight/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ensights-2014-2015-annual-report{/}?",
+      "destination": "/ensight-101/ensights-public-financials-990/",
+      "statusCode": 301
+    },
+    {
+      "source": "/events{/}?",
+      "destination": "/halloween-eye-ball/",
+      "statusCode": 301
+    },
+    {
+      "source": "/events/ensight-skills-center-halloween-eye-ball-supports-low-vision-services-and-people-with-vision-impairments{/}?",
+      "destination": "/ensight-skills-center-halloween-eye-ball-supports-low-vision-services-and-people-with-vision-impairments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback.htm{/}?",
+      "destination": "/contact-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/follow%20up.htm{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/guarantee.htm{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/halloween-eye-ball-2015{/}?",
+      "destination": "/halloween-eye-ball/",
+      "statusCode": 301
+    },
+    {
+      "source": "/halloween-eye-ball/2019-ensight-halloween-eye-ball-sponsorships{/}?",
+      "destination": "/about/our-supporters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/halloween-eye-ball/jacksoneyecare_logoclr{/}?",
+      "destination": "/about/our-supporters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/halloween-eye-ball/loveland-tires{/}?",
+      "destination": "/about/our-supporters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/halloween-eye-ball/ltac-2{/}?",
+      "destination": "/about/our-supporters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/halloween-eye-ball/mm-logo-p9{/}?",
+      "destination": "/about/our-supporters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/halloween-eye-ball/snap-on-tools{/}?",
+      "destination": "/about/our-supporters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/history{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/history/our-staff{/}?",
+      "destination": "/about/our-staff/",
+      "statusCode": 301
+    },
+    {
+      "source": "/history/our-supporters{/}?",
+      "destination": "/about/our-supporters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/history/our-supporters/ncmcf-logo{/}?",
+      "destination": "/about/our-supporters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home{/}?",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/how-you-can-help{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/how_to_help.htm{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/how_to_reach_us.htm{/}?",
+      "destination": "/contact-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/Album/album_index.html{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/Products/album_index.html{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/Products/bar%20magnifiers.html{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/Products/big%20eye%20lamp.html{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/Products/binocular%20systems.html{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/Products/bright%20field%20magnifier.html{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/Products/cctv.html{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/Products/clocks%20and%20watches.html{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/Products/eschenbach%20handheld%20magnifiers.html{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/Products/eschenbach%20magnifiers.html{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/Products/folding%20pocket%20magnifiers.html{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/Products/illuminated%20led%20pocket.html{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/Products/kitchen%20aids.html{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/Products/large%20button%20&%20talking%20phone.html{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/Products/mediacal%20and%20health%20aids.html{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/Products/opti-visor.html{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/Products/prism%20monocular.html{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/Products/product_index.html{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/Products/schweizer%20led%20magnifiers.html{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/Products/schweizer%20stand%20magnifers.html{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/Products/spectacles.html{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/Products/sun%20shields.html{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/Products/talking%20calculator.html{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/Products/viewer.html{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.htm{/}?",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.php/our-staff{/}?",
+      "destination": "/about/our-staff/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.php/products{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.php/products/video-magnifiers{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.php/programs{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/links.htm{/}?",
+      "destination": "/low-vision-resources/",
+      "statusCode": 301
+    },
+    {
+      "source": "/low-vision-programs{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/needed-sighted-help-get-demand-apps{/}?",
+      "destination": "/tag/app/",
+      "statusCode": 301
+    },
+    {
+      "source": "/new/2016/09/05/what-is-eccentric-viewing-and-how-might-it-help-me{/}?",
+      "destination": "/what-is-eccentric-viewing-and-how-might-it-help-me/",
+      "statusCode": 301
+    },
+    {
+      "source": "/new/comprehensive-vision-rehabilitation-program-and-services{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/new/contact-us{/}?",
+      "destination": "/contact-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/new/halloween-eye-ball{/}?",
+      "destination": "/halloween-eye-ball/",
+      "statusCode": 301
+    },
+    {
+      "source": "/new/low-vision-education-for-family/types-of-eye-diseases{/}?",
+      "destination": "/low-vision-education-for-family/types-of-eye-diseases/",
+      "statusCode": 301
+    },
+    {
+      "source": "/new/low-vision-resources{/}?",
+      "destination": "/low-vision-resources/",
+      "statusCode": 301
+    },
+    {
+      "source": "/new/teaching-low-vision-skills/our-staff{/}?",
+      "destination": "/about/our-staff/",
+      "statusCode": 301
+    },
+    {
+      "source": "/new/the-curtis-strong-center{/}?",
+      "destination": "/curtis-strong-center-low-vision-specialists/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news.htm{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/painting-class{/}?",
+      "destination": "/support-and-education/",
+      "statusCode": 301
+    },
+    {
+      "source": "/patientsandfamilies{/}?",
+      "destination": "/low-vision-education-for-family/",
+      "statusCode": 301
+    },
+    {
+      "source": "/patientsandfamilies/1314-2{/}?",
+      "destination": "/low-vision-education-for-family/",
+      "statusCode": 301
+    },
+    {
+      "source": "/patientsandfamilies/types-of-eye-diseases{/}?",
+      "destination": "/low-vision-education-for-family/types-of-eye-diseases/",
+      "statusCode": 301
+    },
+    {
+      "source": "/patientsandfamilies/wc050415_0020{/}?",
+      "destination": "/low-vision-education-for-family/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pictures{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pr01.htm{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/pr02.htm{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/pr03.htm{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/prod01.htm{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/products.htm{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/programs.htm{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/qps-logo-in-blue-3{/}?",
+      "destination": "/about/our-supporters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/referals.htm{/}?",
+      "destination": "/doctors-refer-patients-to-ensight/",
+      "statusCode": 301
+    },
+    {
+      "source": "/referral-doctors{/}?",
+      "destination": "/doctors-refer-patients-to-ensight/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serv01.htm{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serv02.htm{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serv03.htm{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serv04.htm{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services.htm{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sitemap.xml{/}?",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/sponsor-thank-you-image_page_2{/}?",
+      "destination": "/about/our-supporters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sponsors.htm{/}?",
+      "destination": "/about/our-supporters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sponsors{/}?",
+      "destination": "/about/our-supporters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/staff.htm{/}?",
+      "destination": "/about/our-staff/",
+      "statusCode": 301
+    },
+    {
+      "source": "/staff_and_bod.htm{/}?",
+      "destination": "/about/our-staff/",
+      "statusCode": 301
+    },
+    {
+      "source": "/store{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/support_group.htm{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#support-and-education",
+      "statusCode": 301
+    },
+    {
+      "source": "/supporters.htm{/}?",
+      "destination": "/about/our-supporters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/accessible-apps{/}?",
+      "destination": "/tag/app/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/apps{/}?",
+      "destination": "/tag/app/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/low-vision-technology/page/2{/}?",
+      "destination": "/tag/low-vision-technology/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pandemic-tools{/}?",
+      "destination": "/category/covid19-safety/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/phone-apps{/}?",
+      "destination": "/tag/app/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/social-connection{/}?",
+      "destination": "/tag/social-support/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/web-platforms{/}?",
+      "destination": "/tag/accessible-technologies/",
+      "statusCode": 301
+    },
+    {
+      "source": "/teaching-low-vision-skills{/}?",
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/teaching-low-vision-skills/our-staff{/}?",
+      "destination": "/about/our-staff/",
+      "statusCode": 301
+    },
+    {
+      "source": "/teaching-low-vision-skills/our-supporters{/}?",
+      "destination": "/about/our-supporters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/the-curtis-strong-center{/}?",
+      "destination": "/curtis-strong-center-low-vision-specialists/",
+      "statusCode": 301
+    },
+    {
+      "source": "/toc.htm{/}?",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/upload-pictures{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteering-with-ensight{/}?",
+      "destination": "/volunteer-opportunities-with-ensight/",
+      "statusCode": 301
+    },
+    {
+      "source": "/web_resources.htm{/}?",
+      "destination": "/low-vision-resources/",
+      "statusCode": 301
+    },
+    {
+      "source": "/welcome/canvas{/}?",
+      "destination": "/about/our-supporters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/welcome/lions-logo-2{/}?",
+      "destination": "/about/our-supporters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/welcome/metric-motors-2{/}?",
+      "destination": "/about/our-supporters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/welcome/ncmcf{/}?",
+      "destination": "/about/our-supporters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/welcome/oii-40th-anniversary-logo-gmail2{/}?",
+      "destination": "/about/our-supporters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/welcome/us-bank{/}?",
+      "destination": "/about/our-supporters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/what-is-low-vision{/}?",
+      "destination": "/what-is-low-vision-and-vision-rehabilitation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/who_we_serve.htm{/}?",
+      "destination": "/get-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-sitemap-posts-page-1.xml{/}?",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-sitemap-posts-post-1.xml{/}?",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-sitemap-taxonomies-category-1.xml{/}?",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-sitemap-taxonomies-post_format-1.xml{/}?",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-sitemap-taxonomies-post_tag-1.xml{/}?",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-sitemap-users-1.xml{/}?",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-sitemap.xml{/}?",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/hello-world{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sample-page{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feed{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/comments/feed{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "s"
+        }
+      ],
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "6"
+        }
+      ],
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "26"
+        }
+      ],
+      "destination": "/about/our-supporters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "36"
+        }
+      ],
+      "destination": "/about/our-staff/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "41"
+        }
+      ],
+      "destination": "/low-vision-resources/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "47"
+        }
+      ],
+      "destination": "/what-is-low-vision-and-vision-rehabilitation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "50"
+        }
+      ],
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "54"
+        }
+      ],
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "59"
+        }
+      ],
+      "destination": "/contact-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "62"
+        }
+      ],
+      "destination": "/low-vision-education-for-family/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "64"
+        }
+      ],
+      "destination": "/doctors-refer-patients-to-ensight/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "197"
+        }
+      ],
+      "destination": "/ensight-skills-assistive-technology-program/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "270"
+        }
+      ],
+      "destination": "/my-mom-is-visually-impaired/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "276"
+        }
+      ],
+      "destination": "/black-ice/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "280"
+        }
+      ],
+      "destination": "/lost-in-the-rain/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "283"
+        }
+      ],
+      "destination": "/it-is-what-you-make-it/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "305"
+        }
+      ],
+      "destination": "/importance-of-good-lighting/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "310"
+        }
+      ],
+      "destination": "/our-wonderful-supporters-lions-clubs-of-colorado/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "335"
+        }
+      ],
+      "destination": "/talking-to-your-doctor-about-vision-loss/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "365"
+        }
+      ],
+      "destination": "/fundraising-sit-4-sight-2010/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "370"
+        }
+      ],
+      "destination": "/ensight-skills-center-celebrates-10-years/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "383"
+        }
+      ],
+      "destination": "/types-of-age-related-macular-degeneration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "393"
+        }
+      ],
+      "destination": "/what-can-i-do-about-it/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "460"
+        }
+      ],
+      "destination": "/victim-or-inspiration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "466"
+        }
+      ],
+      "destination": "/depression-vision-loss-and-vision-rehabilitation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "471"
+        }
+      ],
+      "destination": "/how-can-occupational-therapy-assist-you/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "473"
+        }
+      ],
+      "destination": "/june-is-cataracts-awareness-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "479"
+        }
+      ],
+      "destination": "/protect-your-vision-this-summer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "506"
+        }
+      ],
+      "destination": "/stargardt-disease-research/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "516"
+        }
+      ],
+      "destination": "/ensights-10th-anniversary-celebration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "535"
+        }
+      ],
+      "destination": "/nutrition-for-the-eyes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "579"
+        }
+      ],
+      "destination": "/october-is-home-eye-safety-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "611"
+        }
+      ],
+      "destination": "/november-is-diabetic-eye-disease-awareness-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "634"
+        }
+      ],
+      "destination": "/image-reading-with-macular-degeneration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "644"
+        }
+      ],
+      "destination": "/macular-degeneration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "711"
+        }
+      ],
+      "destination": "/high-school-diploma-options-hadley-diploma-or-credit-transfers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "721"
+        }
+      ],
+      "destination": "/ensight-101/ensights-public-financials-990/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "1044"
+        }
+      ],
+      "destination": "/halloween-eye-ball-a-night-of-eye-llusion/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "1314"
+        }
+      ],
+      "destination": "/low-vision-education-for-family/types-of-eye-diseases/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "1397"
+        }
+      ],
+      "destination": "/ensight-101/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "1409"
+        }
+      ],
+      "destination": "/halloween-eye-ball/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "1416"
+        }
+      ],
+      "destination": "/ensight-skills-center-halloween-eye-ball-supports-low-vision-services-and-people-with-vision-impairments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "1441"
+        }
+      ],
+      "destination": "/volunteer-opportunities-with-ensight/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "1695"
+        }
+      ],
+      "destination": "/visual-impairment-blindness-cases-in-u-s-expected-to-double-by-2050/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "1746"
+        }
+      ],
+      "destination": "/ipads-or-iphones-can-replace-many-assistive-technologies-devices/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "1826"
+        }
+      ],
+      "destination": "/what-is-eccentric-viewing-and-how-might-it-help-me/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "2113"
+        }
+      ],
+      "destination": "/strokes-and-vision-loss/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "2128"
+        }
+      ],
+      "destination": "/excess-supplements-for-vision-may-cause-problems/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "2162"
+        }
+      ],
+      "destination": "/free-genetic-testing-for-inherited-retinal-diseases-now-available-through-spark-therapeutics/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "2257"
+        }
+      ],
+      "destination": "/orcam-wearable-device-reads-documents-and-faces/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "5046"
+        }
+      ],
+      "destination": "/new-documentary-vision-available-pbs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "5068"
+        }
+      ],
+      "destination": "/accessible-devices-help-stay-fit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "5394"
+        }
+      ],
+      "destination": "/cope-with-vision-loss/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "5562"
+        }
+      ],
+      "destination": "/dogs-retinal-disease-help-researchers-find-effective-treatments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "5886"
+        }
+      ],
+      "destination": "/benefits-yoga-people-vision-impairments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "5992"
+        }
+      ],
+      "destination": "/excess-zinc-may-detrimental-eye-health/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "6000"
+        }
+      ],
+      "destination": "/blindness-research-story/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "6008"
+        }
+      ],
+      "destination": "/research-shows-low-vision-balance-issues-directly-related/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "6015"
+        }
+      ],
+      "destination": "/breaking-blind-youtube-channel-provides-tos-living-low-vision/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "6025"
+        }
+      ],
+      "destination": "/senior-center-without-walls-offers-new-way-connect-others/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "6037"
+        }
+      ],
+      "destination": "/nei-highlights-new-technologies-tools-people-low-vision/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "6057"
+        }
+      ],
+      "destination": "/can-new-type-blood-test-identify-macular-degeneration-much-earlier-new-research-says-yes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "6070"
+        }
+      ],
+      "destination": "/simon-wheatcroft-blind-since-teens-runs-ultramarathons/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "6073"
+        }
+      ],
+      "destination": "/6073/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "6080"
+        }
+      ],
+      "destination": "/low-vision-reading-tools-techniques/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "6095"
+        }
+      ],
+      "destination": "/new-approach-managing-dry-eye-approved-fda/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "6098"
+        }
+      ],
+      "destination": "/another-reason-exercise-protecting-sight/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "6104"
+        }
+      ],
+      "destination": "/vision-impairment-doesnt-preclude-love-fashion/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "6110"
+        }
+      ],
+      "destination": "/new-discovery-trigger-macular-degeneration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "6122"
+        }
+      ],
+      "destination": "/addiction-treatment-programs-recognize-needs-people-low-vision/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "6125"
+        }
+      ],
+      "destination": "/1touch-self-defense-class-increases-confidence-safety/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "6255"
+        }
+      ],
+      "destination": "/two-blind-brothers-support-research-end-blindness/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "6417"
+        }
+      ],
+      "destination": "/ophthotech-launching-human-study-emerging-therapy-stargardt-disease/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "6949"
+        }
+      ],
+      "destination": "/6949/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "7445"
+        }
+      ],
+      "destination": "/studies-show-mediterranean-diet-may-lower-advanced-amd-risk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "8096"
+        }
+      ],
+      "destination": "/immune-cells-in-the-retina-can-spontaneously-regenerate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "8114"
+        }
+      ],
+      "destination": "/my-aching-neck-massage-for-people-with-vision-impairments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "8121"
+        }
+      ],
+      "destination": "/nei-funded-researchers-identify-133-genetic-variants-that-predict-glaucoma-risk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "8177"
+        }
+      ],
+      "destination": "/foundation-fighting-blindness-clinical-research-institute-hosted-workshop-for-progstar-largest-natural-history-study-for-stardardt-disease-ever-launched/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "8640"
+        }
+      ],
+      "destination": "/ffb-funding-more-than-2-million-in-new-research-including-several-studies-on-retinal-diseases/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "8758"
+        }
+      ],
+      "destination": "/director-adam-morse-releases-new-movie-reveals-hes-blind/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "14139"
+        }
+      ],
+      "destination": "/curtis-strong-center-low-vision-specialists/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "30048"
+        }
+      ],
+      "destination": "/comprehensive-program/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "30052"
+        }
+      ],
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/#assistive-technology",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "30054"
+        }
+      ],
+      "destination": "/support-and-education/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "30122"
+        }
+      ],
+      "destination": "/comprehensive-vision-rehabilitation-program-and-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "30255"
+        }
+      ],
+      "destination": "/low-vision-safety-during-covid19/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "30666"
+        }
+      ],
+      "destination": "/exercise-can-slow-macular-degeneration-eye-disease-progression/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "30790"
+        }
+      ],
+      "destination": "/podcasts-for-and-by-people-with-vision-impairments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "30842"
+        }
+      ],
+      "destination": "/find-out-about-accessible-voting-including-large-print-and-braile-ballots-as-well-as-adapted-machines/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "30931"
+        }
+      ],
+      "destination": "/be-a-halloween-eye-ball-sponsor/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "31017"
+        }
+      ],
+      "destination": "/low-vision-education-provides-helpful-tips/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "31307"
+        }
+      ],
+      "destination": "/career-resources-for-people-with-vision-impairments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "31743"
+        }
+      ],
+      "destination": "/a-shot-in-the-dark-tells-the-story-of-a-blind-wrestler/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "32538"
+        }
+      ],
+      "destination": "/accessibility-statement-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "32992"
+        }
+      ],
+      "destination": "/denny-moyer-ceo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "33016"
+        }
+      ],
+      "destination": "/corey-bernhardt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "33019"
+        }
+      ],
+      "destination": "/cori-layton/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "33165"
+        }
+      ],
+      "destination": "/starbucks-is-focusing-on-accessibility-for-people-with-low-vision/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "33567"
+        }
+      ],
+      "destination": "/digital-app-provides-help-to-people-with-glaucoma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "33569"
+        }
+      ],
+      "destination": "/ensight-instructor-on-orientation-and-mobility/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "33571"
+        }
+      ],
+      "destination": "/iphone-pro-12-can-tell-you-about-your-surroundings/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "33684"
+        }
+      ],
+      "destination": "/the-blind-life-youtube-channel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "33790"
+        }
+      ],
+      "destination": "/talking-to-people-in-public-places/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "33799"
+        }
+      ],
+      "destination": "/sadness-and-fear-are-normal-reactions-finding-support-in-the-process-of-vision-loss/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "33814"
+        }
+      ],
+      "destination": "/making-credit-cards-low-vision-friendly/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "33818"
+        }
+      ],
+      "destination": "/new-podcast-from-our-friends-at-the-audio-information-network-of-colorado/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "33857"
+        }
+      ],
+      "destination": "/one-option-for-making-your-tv-more-accessible/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "33866"
+        }
+      ],
+      "destination": "/birding-and-low-vision/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "33877"
+        }
+      ],
+      "destination": "/curious-about-guide-dogs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "33901"
+        }
+      ],
+      "destination": "/ffb-podcast-features-michael-stone/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "33907"
+        }
+      ],
+      "destination": "/accessible-ipad-games/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "33985"
+        }
+      ],
+      "destination": "/ensight-ceo-denny-moyer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "33995"
+        }
+      ],
+      "destination": "/healthy-vision-month-5-tips-for-healthy-vision/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34018"
+        }
+      ],
+      "destination": "/donate/thank-you/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34053"
+        }
+      ],
+      "destination": "/beyond-style-the-critical-role-of-sunglasses-in-eye-care/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34072"
+        }
+      ],
+      "destination": "/top-youtube-channels-for-living-with-low-vision-a-comprehensive-guide/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34086"
+        }
+      ],
+      "destination": "/ensights-new-facilitated-learning-program-for-dvr-clients-with-an-employment-goal/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34125"
+        }
+      ],
+      "destination": "/traveling-tips-for-people-with-low-vision/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34129"
+        }
+      ],
+      "destination": "/unlocking-opportunities-navigating-the-workforce-for-people-with-low-vision/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34201"
+        }
+      ],
+      "destination": "/7-ways-to-make-the-holidays-brighter-for-loved-ones-with-low-vision/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34427"
+        }
+      ],
+      "destination": "/empowering-individuals-with-low-vision-how-our-nonprofit-is-making-a-difference/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34449"
+        }
+      ],
+      "destination": "/make-up-tips-how-to-apply-make-up-with-low-vision/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34549"
+        }
+      ],
+      "destination": "/seeing-beyond-limits-exploring-the-impact-of-low-vision-and-ensights-educational-efforts/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34615"
+        }
+      ],
+      "destination": "/celebrating-older-americans-month-a-clearer-vision-with-ensight-skills-center/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34632"
+        }
+      ],
+      "destination": "/ensight-skills-center-creating-inclusive-communities-in-northern-colorado/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34654"
+        }
+      ],
+      "destination": "/navigating-the-challenges-of-low-vision-tips-and-resources-from-ensight-skills-center/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34689"
+        }
+      ],
+      "destination": "/national-eye-exam-month-the-importance-of-eye-exams/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34706"
+        }
+      ],
+      "destination": "/maintaining-a-good-quality-of-life-with-vision-loss-with-kim-wardlow-of-aftersight-and-ensights-ceo-denny-moyer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34746"
+        }
+      ],
+      "destination": "/unlocking-independence-your-journey-to-partnering-with-a-guide-dog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34761"
+        }
+      ],
+      "destination": "/october-is-eye-injury-prevention-month-protecting-your-vision-for-life/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34780"
+        }
+      ],
+      "destination": "/ensight-skills-center-2023-2024-annual-report/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34806"
+        }
+      ],
+      "destination": "/your-generosity-can-change-lives-help-us-empower-coloradans-with-vision-challenges/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34835"
+        }
+      ],
+      "destination": "/braille-literacy-month-opening-doors-to-independence-and-opportunity/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34904"
+        }
+      ],
+      "destination": "/transforming-lives-through-technology-a-guide-to-modern-low-vision-solutions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34917"
+        }
+      ],
+      "destination": "/empowering-visionaries-women-leading-the-way-at-ensight-skills-center/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34934"
+        }
+      ],
+      "destination": "/staying-active-with-low-vision/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34949"
+        }
+      ],
+      "destination": "/tips-for-independent-living-with-vision-loss-simple-strategies-that-make-a-big-difference/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34954"
+        }
+      ],
+      "destination": "/cataract-awareness-month-protecting-your-vision-for-life/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34992"
+        }
+      ],
+      "destination": "/celebrating-independence-national-disability-independence-day-and-the-path-forward/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34996"
+        }
+      ],
+      "destination": "/cataract-awareness-month-protecting-your-vision-for-life-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "35006"
+        }
+      ],
+      "destination": "/ensights-guide-to-low-vision-resources-in-colorado/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "35029"
+        }
+      ],
+      "destination": "/signs-your-loved-one-may-need-low-vision-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "35064"
+        }
+      ],
+      "destination": "/halloween-eye-ball-tease-celebrating-the-work-of-ensight-skills-center/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "35147"
+        }
+      ],
+      "destination": "/low-vision-tech-for-holiday-gift-ideas/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "35192"
+        }
+      ],
+      "destination": "/your-gift-can-change-everything-double-your-impact-this-year/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "35233"
+        }
+      ],
+      "destination": "/did-you-know-vision-loss-facts-that-may-surprise-you/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "35249"
+        }
+      ],
+      "destination": "/privacy-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "35283"
+        }
+      ],
+      "destination": "/celebrating-vision-and-womens-achievements-this-march-at-ensight-skills-center/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "35289"
+        }
+      ],
+      "destination": "/5-ways-to-support-low-vision-awareness/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "35308"
+        }
+      ],
+      "destination": "/the-connection-between-diabetes-and-low-vision/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "35317"
+        }
+      ],
+      "destination": "/move-with-confidence-fitness-for-every-vision/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "35331"
+        }
+      ],
+      "destination": "/low-vision-technology-resources-a-guide-from-ensight-skills-center/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "35347"
+        }
+      ],
+      "destination": "/celebrating-25-years-of-impact-join-our-25-for-25-years-campaign/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "35362"
+        }
+      ],
+      "destination": "/farmers-markets-for-aging-adults/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "35403"
+        }
+      ],
+      "destination": "/low-vision-rehabilitation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "35417"
+        }
+      ],
+      "destination": "/getting-where-you-need-to-go-rideshare-resources-for-northern-colorado/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "35442"
+        }
+      ],
+      "destination": "/podcast-resources-for-people-with-low-vision/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "35453"
+        }
+      ],
+      "destination": "/thank-you-for-seeing-us-through-lets-finish-the-year-strong/",
+      "statusCode": 301
+    }
+  ]
+}

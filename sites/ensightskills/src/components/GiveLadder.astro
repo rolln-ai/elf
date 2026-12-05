@@ -1,0 +1,24 @@
+---
+// Ensight's own gift ladder (Nov 23, 2026 appeal). Every row links to
+// Ensight's existing PayPal giving campaign, unchanged. PayPal does not take
+// an amount in the link, and the campaign does not offer a monthly option
+// (its settings show recurring_selection 0 on Dec 5, 2026), so there is no
+// monthly toggle: monthly and tribute gifts go through Ensight's team, as
+// Ensight's own appeal says.
+import { give, site, tel } from '../lib/site';
+---
+<div>
+  <ul class="ladder">
+    {give.ladder.map((r) => (
+      <li class={r.amount === give.suggested ? 'is-suggested' : undefined}>
+        <a href={give.paypalUrl}>
+          <span class="ladder__amt">${r.amount}</span>
+          <span>{r.text}</span>
+          <span class="ladder__go">Give ${r.amount}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="give__note">Gifts go through Ensight’s PayPal giving page, where you enter the amount. To set up a recurring gift or a gift in honor of a loved one, reach out to our team: <a href={tel(site.phone)}>{site.phone}</a> or <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  <p class="source">Amounts and what they do are Ensight’s own, from <a href={give.ladderSourcePath}>“{give.ladderSource}”</a></p>
+</div>

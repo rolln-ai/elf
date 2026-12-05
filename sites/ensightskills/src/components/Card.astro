@@ -1,0 +1,20 @@
+---
+// A whole-card link: photo (or brand tile), title, Ensight's one line, and a
+// visible button-styled label. The title link stretches over the card.
+import { Picture } from 'astro:assets';
+import Tile from './Tile.astro';
+import { photo } from '../lib/site';
+interface Props { href: string; title: string; text: string; go: string; img?: string; alt?: string; headingLevel?: 'h2' | 'h3' }
+const { href, title, text, go, img, alt = '', headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+---
+<li class="card">
+  <div class="card__media">
+    {img ? <Picture src={photo(img)} alt={alt} widths={[400, 640, 900]} sizes="(min-width: 1100px) 400px, (min-width: 760px) 50vw, 100vw" formats={['avif', 'webp']} loading="lazy" /> : <Tile />}
+  </div>
+  <div class="card__body">
+    <H><a href={href}>{title}</a></H>
+    <p>{text}</p>
+    <p class="card__go" aria-hidden="true"><span>{go}</span></p>
+  </div>
+</li>

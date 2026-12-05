@@ -1,0 +1,13 @@
+---
+import Archive from '../../../components/Archive.astro';
+import { allPosts, pagePaths } from '../../../lib/archive';
+import { taxonomy, tagName } from '../../../lib/site';
+export async function getStaticPaths() {
+  const posts = await allPosts();
+  return Object.keys(taxonomy.tags as Record<string, string>).flatMap((tag) => pagePaths(posts.filter((p) => p.data.tags.includes(tag)), { tag }));
+}
+const { tag } = Astro.params;
+const { posts, page, pages, total } = Astro.props as any;
+const name = tagName(tag!);
+---
+<Archive title={`Posts tagged “${name}”`} kicker="Blog tag" description={`Ensight Skills Center blog posts tagged ${name}.`} posts={posts} page={page} pages={pages} total={total} base={`/tag/${tag}/`} />

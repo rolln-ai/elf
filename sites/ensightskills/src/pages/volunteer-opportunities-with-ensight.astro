@@ -1,0 +1,42 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ActionCard from '../components/ActionCard.astro';
+import Tile from '../components/Tile.astro';
+import { volunteer, site, photo, tel } from '../lib/site';
+// All five roles on one grid, each card a link that starts an email about
+// that role; the contact card fills the sixth cell.
+const roles = volunteer.groups.flatMap((g) => g.roles.map((r) => ({ ...r, group: g.name })));
+const ask = (role: string) => `mailto:${site.email}?subject=${encodeURIComponent('Volunteering: ' + role)}`;
+---
+<Base title="Volunteer opportunities" description="Volunteer with Ensight Skills Center: drivers (Lions Club members), mentors, readers, Spanish-speaking outreach and translators, and administrative help. Call 970-407-9999.">
+  <header class="page-hd page-hd--split">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Volunteer</p>
+        <h1>Interested in <span class="mark mark--draw">volunteering?</span></h1>
+        <p class="lede">{volunteer.intro}</p>
+        <div class="ctas"><a class="btn btn--ink" href={tel(volunteer.phone)}>Call {volunteer.phone}</a><a class="btn" href="#roles">Ways to help</a></div>
+      </div>
+      <figure class="frame">
+        <Picture src={photo('lions-outreach.jpg')} alt="A group of Sterling Lions Club members show off the outreach program with CEO Denny and COO Melody." widths={[480, 800]} sizes="(min-width: 1000px) 520px, 100vw" formats={['avif', 'webp']} loading="eager" />
+        <figcaption><span><b>Sterling Lions Club</b> members with Ensight</span></figcaption>
+      </figure>
+    </div>
+  </header>
+  <section class="section" id="roles" aria-labelledby="roles-title">
+    <div class="wrap">
+      <h2 id="roles-title" class="section-title">Ways to help</h2>
+      <ul class="cards cards--3" style="margin-top:28px">
+        {roles.map((r) => <ActionCard id={r.id} href={ask(r.name)} title={r.name} text={r.text} req={r.requirements} go={r.cta ?? 'Ask about this role'} label={r.group} />)}
+        <li class="card card--contact">
+          <div class="card__band"><Tile /><span>Questions</span></div>
+          <div class="card__body">
+            <h3>For more information or questions about volunteering, contact us.</h3>
+            <div class="ctas"><a class="btn btn--ink" href={tel(volunteer.phone)}>Call {volunteer.phone}</a><a class="btn" href={`mailto:${site.email}`}>Email {site.email}</a></div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>

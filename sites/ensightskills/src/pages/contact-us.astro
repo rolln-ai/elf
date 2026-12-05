@@ -1,0 +1,41 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Signs from '../components/Signs.astro';
+import { site, photo, tel } from '../lib/site';
+---
+<Base title="Contact Ensight" description="Contact Ensight Skills Center: Fort Collins 970-407-9999 (1101 Oakridge Drive Suite C), Greeley 970-353-9417 (1900 16th Street, Suite 102), Denver appointments 303-757-4500. info@ensightskills.org.">
+  <header class="page-hd">
+    <div class="wrap">
+      <p class="kicker">Contact</p>
+      <h1>Contact <span class="mark mark--draw">Ensight</span></h1>
+      <p class="lede">Please call us if you have questions or concerns related to vision loss. We are here to help!</p>
+      <div class="ctas"><a class="btn btn--ink" href={tel(site.phone)}>Call {site.phone}</a><a class="btn" href={`mailto:${site.email}`}>Email {site.email}</a></div>
+    </div>
+  </header>
+  <section class="section" aria-labelledby="offices-title">
+    <div class="wrap">
+      <h2 id="offices-title" class="sr-only">Offices and hours</h2>
+      <Signs headingLevel="h3" />
+    </div>
+  </section>
+  <section class="section stone" aria-labelledby="building-title">
+    <div class="wrap split">
+      <figure class="frame">
+        <Picture src={photo('lions-check.jpg')} alt="Lions Club members and Ensight staff hold a large check outside the Ensight office entrance at 1101 Oakridge Drive in Fort Collins." widths={[480, 800, 1100]} sizes="(min-width: 1000px) 560px, 100vw" formats={['avif', 'webp']} loading="lazy" />
+        <figcaption><span><b>1101 Oakridge Drive</b>, Fort Collins</span><span>By St. Luke’s Medical Center</span></figcaption>
+      </figure>
+      <div>
+        <h2 id="building-title" class="section-title">Stay in touch</h2>
+        <p style="margin-top:18px">To stay connected and up-to-date with the latest opportunities and success stories, sign up for our newsletter and follow Ensight on social media.</p>
+        <div class="ctas" style="margin-top:24px"><a class="btn btn--sun" href={site.newsletterUrl}>Sign up for the newsletter</a></div>
+        <ul class="jump" style="margin-top:20px">
+          <li><a href={site.social.facebook}>Facebook</a></li>
+          <li><a href={site.social.instagram}>Instagram</a></li>
+          <li><a href={site.social.linkedin}>LinkedIn</a></li>
+        </ul>
+        <p style="margin-top:24px">Fax {site.fax} · Email <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

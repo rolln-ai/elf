@@ -1,0 +1,126 @@
+---
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Video from '../components/Video.astro';
+import GiveLadder from '../components/GiveLadder.astro';
+import Signs from '../components/Signs.astro';
+import Impact from '../components/Impact.astro';
+import Quotes from '../components/Quotes.astro';
+import PostRow from '../components/PostRow.astro';
+import { site, give, programs, photo, fortCollins, tel, stillOn } from '../lib/site';
+
+const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const yearEnd = stillOn(give.yearEnd);
+const programHref = (id: string, href?: string) => href ?? `/comprehensive-vision-rehabilitation-program-and-services/#${id}`;
+---
+<Base title="Home" description="Ensight Skills Center and the Curtis Strong Center: accredited low vision assessments, occupational therapy, assistive technology, orientation and mobility, and support in Fort Collins, Greeley, and Denver.">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="kicker">Colorado low vision specialists<span class="hide-sm"> · 25 years</span></p>
+        <h1 id="hero-title">Ensight Skills Center <span class="mark mark--draw">can help.</span></h1>
+        <p class="lede">We offer the necessary education, training, tools, and support so you and your loved ones with low vision can live independently and thrive.</p>
+        <div class="ctas">
+          <a class="btn btn--ink" href="/get-services/">Get services</a>
+          <a class="btn" href="/volunteer-opportunities-with-ensight/">Volunteer</a>
+          <a class="btn btn--sun" href="/donate/">Donate</a>
+        </div>
+        <p class="hero__call">Questions? Call Fort Collins <a href={tel(fortCollins.phone)}>{fortCollins.phone}</a></p>
+      </div>
+      <figure class="frame hero__photo">
+        <Picture src={photo('team-2026.jpg')} alt="Seven Ensight Skills Center staff and supporters stand shoulder to shoulder outdoors on a sunny day, smiling at the camera, most wearing sunglasses, in front of an Ensight and Curtis Strong Center banner." widths={[480, 800, 1100, 1500]} sizes="(min-width: 1320px) 720px, (min-width: 1100px) 56vw, 100vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" />
+        <figcaption><span><b>Ensight<span class="hide-sm"> and Curtis Strong Center</span></b> staff and supporters</span><span>Celebrating 25 years</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" aria-labelledby="programs-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="programs-title" class="section-title">What is Ensight?</h2>
+        <p>Ensight Skills and the Curtis Strong Center for low-vision rehabilitation is an accredited, 501(c)3 organization. Our professionals provide specialized services that enhance the lives of people struggling with vision loss.</p>
+      </div>
+      <ul class="cards cards--3">
+        {programs.map((p) => (
+          <Card href={programHref(p.id, p.href)} title={p.name} text={p.short} go={p.id === 'curtis-strong-center' ? 'Visit the Curtis Strong Center' : `About ${p.name.toLowerCase().replace(/^low vision /, '')}`} img={p.photo || undefined} alt={p.alt} />
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section ink-section" aria-labelledby="video-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div style="max-width:40rem">
+          <p class="kicker">Watch</p>
+          <h2 id="video-title" class="section-title">Ensight Skills Center and the Curtis Strong Center</h2>
+        </div>
+        <p class="lede">{site.mission}</p>
+      </div>
+      <Video id="mnu2FkuPdCU" title="Ensight Skills Center and Curtis Strong Center Video" posterAlt="An Ensight staff member talks with an older woman in glasses who is looking at a laptop screen." />
+      <div class="ctas" style="margin-top:28px"><a class="btn btn--sun" href="/get-services/">Get services</a><a class="btn btn--line" href="/about/">About Ensight</a></div>
+    </div>
+  </section>
+
+  <Quotes />
+
+  <Impact />
+
+  <section class="section" id="give" aria-labelledby="give-title">
+    <div class="wrap give__grid">
+      <div>
+        <p class="kicker">Donate</p>
+        <h2 id="give-title">A year-end gift now does more than keep our doors open. <span class="mark">It lets us grow.</span></h2>
+        <p>Your gift goes directly toward helping someone see their possibilities more clearly. Ensight accepts Medicare and most insurance, but many clients need financial assistance to access the specialized tools and training that make independence possible.</p>
+        {yearEnd && <p class="hero__year" data-until={give.yearEnd.until}>{give.yearEnd.line}</p>}
+        <div class="callout" style="margin-top:28px">
+          <h3>{give.campaign25.title}</h3>
+          <p>{give.campaign25.line}</p>
+          <div class="ctas"><a class="btn btn--sun btn--sm" href="/donate/">Donate</a><a class="btn btn--sm" href={give.campaign25.path}>Read about the campaign</a></div>
+        </div>
+      </div>
+      <div class="ink-section" style="border-radius:var(--radius-frame);padding:clamp(18px,3vw,32px)">
+        <GiveLadder />
+      </div>
+    </div>
+  </section>
+
+  <section class="section stone" aria-labelledby="vol-title">
+    <div class="wrap split">
+      <figure class="frame">
+        <Picture src={photo('lions-outreach.jpg')} alt="A group of Sterling Lions Club members show off the outreach program with CEO Denny and COO Melody." widths={[480, 800]} sizes="(min-width: 1000px) 560px, 100vw" formats={['avif', 'webp']} loading="lazy" />
+        <figcaption><span><b>Sterling Lions Club</b> members with Ensight</span></figcaption>
+      </figure>
+      <div>
+        <p class="kicker">Volunteer</p>
+        <h2 id="vol-title" class="section-title">We love volunteers, and we have great volunteer opportunities!</h2>
+        <p style="margin-top:18px;max-width:44ch">Drivers, mentors, readers, bilingual translators, and office help. Whatever your interests and abilities, Ensight offers a way to make a difference.</p>
+        <div class="ctas" style="margin-top:28px"><a class="btn btn--ink" href="/volunteer-opportunities-with-ensight/">Ways to volunteer</a><a class="btn" href={tel(site.phone)}>Call {site.phone}</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="visit-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="visit-title" class="section-title">Visit or call</h2>
+        <p>Offices in Fort Collins and Greeley, and appointments at several Denver locations.</p>
+      </div>
+      <Signs />
+    </div>
+  </section>
+
+  <section class="section stone" aria-labelledby="blog-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="blog-title" class="section-title">From the blog</h2>
+        <a class="btn btn--sm" href="/blog/">All posts</a>
+      </div>
+      <ul class="post-list">
+        {posts.map((p) => <li><PostRow post={p} h="h3" /></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

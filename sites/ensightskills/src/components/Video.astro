@@ -1,0 +1,23 @@
+---
+// Ensight's own video, full width in a typoscope frame. The play control is a
+// labelled plate on the frame's caption bar, below the picture, so it never
+// sits on a face; it also stretches over the poster, so a click anywhere on
+// the picture plays the video. The youtube-nocookie player loads only when it
+// is pressed. Without JavaScript the plate is a link to YouTube.
+import { Picture } from 'astro:assets';
+import { photo } from '../lib/site';
+interface Props { id: string; title: string; poster?: string; posterAlt?: string }
+const { id, title, poster = 'video-poster.jpg', posterAlt = '' } = Astro.props;
+---
+<figure class="frame frame--edge video-frame" data-video={id} data-title={title}>
+  <div class="video" data-screen>
+    <Picture src={photo(poster)} alt={posterAlt} widths={[640, 960, 1280]} sizes="(min-width: 1320px) 1240px, 100vw" formats={['avif', 'webp']} loading="lazy" />
+  </div>
+  <figcaption>
+    <a class="video__play" href={`https://www.youtube.com/watch?v=${id}`} data-play>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z" fill="currentColor" /></svg>
+      Play the video<span class="sr-only">: {title}</span>
+    </a>
+    <span class="video__title"><b>{title}</b><br />Ensight Skills Center on YouTube</span>
+  </figcaption>
+</figure>

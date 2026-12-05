@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept B: 1101 Oakridge</title>
+<style>
+@font-face { font-family: "Bitter"; src: url(fonts/bitter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Atkinson Next"; src: url(fonts/atkinson-next.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+:root { --stucco: #EFE7DA; --paper: #FFFDF8; --ink: #1E1A16; --brick: #8A3B2A; --yellow: #FCD40C; --ink-2: #4A4038; }
+* { box-sizing: border-box; margin: 0; }
+img { max-width: 100%; height: auto; }
+body { font-family: "Atkinson Next", Verdana, sans-serif; font-size: 1.25rem; line-height: 1.55; color: var(--ink); background: var(--stucco); }
+a { color: inherit; }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+.top { background: var(--paper); }
+.top .wrap { display: flex; align-items: center; gap: 28px; min-height: 88px; }
+.logo { width: 156px; flex: none; } .logo img { width: 100%; height: auto; display: block; }
+.nav { display: flex; gap: 24px; font-weight: 600; font-size: 1.0625rem; } .nav a { text-decoration: none; }
+.acts { margin-left: auto; display: flex; gap: 10px; }
+.btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 6px; font-weight: 700; text-decoration: none; border: 2px solid var(--ink); font-size: 1.0625rem; white-space: nowrap; }
+.btn.ink { background: var(--ink); color: #fff; } .btn.sun { background: var(--yellow); } .btn.line { background: transparent; }
+.menu { display: none; }
+.hero { padding: 48px 0 64px; }
+.hero .wrap { display: grid; grid-template-columns: 7fr 5fr; gap: 0; }
+.photo { position: relative; }
+.photo img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: 50% 40%; border-radius: 4px 0 0 4px; }
+.sign { background: var(--ink); color: #fff; padding: clamp(28px, 4vw, 52px); border-radius: 0 4px 4px 0; display: flex; flex-direction: column; }
+.num { font-family: "Bitter", Georgia, serif; font-weight: 800; font-size: clamp(5rem, 11vw, 10rem); line-height: .85; color: var(--yellow); letter-spacing: -.02em; }
+.street { font-family: "Bitter", Georgia, serif; font-weight: 600; font-size: clamp(1.5rem, 2.4vw, 2.25rem); line-height: 1.1; margin-top: 8px; }
+.hours { margin-top: auto; padding-top: 28px; border-top: 2px solid rgba(255,255,255,.9); font-size: 1.125rem; }
+.hours b { color: var(--yellow); }
+.copy { grid-column: 1 / -1; display: grid; grid-template-columns: 7fr 5fr; gap: 48px; margin-top: 44px; align-items: end; }
+h1 { font-family: "Bitter", Georgia, serif; font-weight: 700; font-size: clamp(2.5rem, 4.8vw, 4.5rem); line-height: 1.04; letter-spacing: -.015em; }
+h1 u { text-decoration-color: var(--yellow); text-decoration-thickness: .14em; text-underline-offset: .12em; }
+.lede { font-size: 1.375rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.svc { background: var(--paper); padding: 72px 0; }
+.svc h2 { font-family: "Bitter", Georgia, serif; font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.1; max-width: 22ch; }
+.rows { margin-top: 36px; border-top: 2px solid var(--ink); }
+.rows a { display: grid; grid-template-columns: 200px 1fr auto; gap: 28px; align-items: center; padding: 20px 0; border-bottom: 2px solid var(--ink); text-decoration: none; }
+.rows a:hover h3 { text-decoration: underline; text-decoration-color: var(--brick); text-decoration-thickness: 3px; }
+.rows img { width: 200px; aspect-ratio: 3/2; object-fit: cover; border-radius: 4px; display: block; }
+.rows h3 { font-family: "Bitter", Georgia, serif; font-size: 1.75rem; }
+.rows span.go { font-weight: 700; }
+@media (max-width: 1100px) { .nav { display: none; } .hero .wrap, .copy { grid-template-columns: 1fr; } .photo img { border-radius: 4px 4px 0 0; } .sign { border-radius: 0 0 4px 4px; } }
+@media (max-width: 640px) {
+  .logo { width: 120px; } .acts .ink, .acts .line:not(.menu) { display: none; } .menu { display: inline-flex; }
+  .hero { padding-top: 16px; } .num { font-size: 4.5rem; } .sign { padding: 20px; } .hours { padding-top: 16px; font-size: 1.0625rem; }
+  .copy { margin-top: 28px; gap: 16px; } h1 { font-size: 2.4rem; }
+  .rows a { grid-template-columns: 96px 1fr; gap: 16px; } .rows img { width: 96px; } .rows .go { display: none; } .rows h3 { font-size: 1.375rem; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><img src="img/logo.png" alt="Ensight: Empowering Independent Living" width="1024" height="462"></a>
+  <nav class="nav" aria-label="Main"><a href="#">Get services</a><a href="#">Programs</a><a href="#">Locations</a><a href="#">About</a></nav>
+  <div class="acts"><a class="btn line" href="#">Volunteer</a><a class="btn ink" href="#">Get services</a><a class="btn sun" href="#">Donate</a><a class="btn line menu" href="#">Menu</a></div>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <div class="photo"><img src="img/team.webp" alt="Seven Ensight staff and supporters smiling outside the Fort Collins office under an Ensight banner." width="1800" height="979"></div>
+  <div class="sign">
+    <div class="num">1101</div>
+    <div class="street">Oakridge Drive, Suite C<br>Fort Collins</div>
+    <p style="margin-top:12px">Corner of Oakridge Drive and Lemay Ave., by St. Luke’s Medical Center</p>
+    <p class="hours"><b>Monday to Wednesday</b><br>9:00 a.m. to 3:00 p.m.<br><a href="tel:+19704079999">970-407-9999</a></p>
+  </div>
+  <div class="copy">
+    <h1>Colorado low vision specialists. Ensight <u>can help.</u></h1>
+    <div><p class="lede">Low vision assessments, education, training, tools, and support, so you can live independently with vision loss.</p>
+    <div class="ctas"><a class="btn ink" href="#">Get services</a><a class="btn line" href="#">Volunteer</a><a class="btn sun" href="#">Donate</a></div></div>
+  </div>
+</div></section>
+<section class="svc"><div class="wrap">
+  <h2>A comprehensive program of vision rehabilitation</h2>
+  <div class="rows">
+    <a href="#"><img src="img/exam.webp" alt=""><div><h3>Low Vision Assessments</h3><p>Provided by low-vision trained optometrist and occupational therapist</p></div><span class="go">Learn more</span></a>
+    <a href="#"><img src="img/magnifier.webp" alt=""><div><h3>Assistive Technology</h3><p>Low-vision devices recommended, provided with training</p></div><span class="go">Learn more</span></a>
+    <a href="#"><img src="img/cane.webp" alt=""><div><h3>Orientation and Mobility</h3><p>Certified specialists teach white cane travel and travel safety</p></div><span class="go">Learn more</span></a>
+  </div>
+</div></section>
+</main>
+</body>
+</html>

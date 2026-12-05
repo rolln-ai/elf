@@ -1,0 +1,28 @@
+---
+// Ensight's six client testimonials, as published on its home page (unnamed).
+import { Picture } from 'astro:assets';
+import { testimonials, photo } from '../lib/site';
+const [first, lead, ...rest] = testimonials.quotes;
+---
+<section class="section stone" aria-labelledby="quotes-title">
+  <div class="wrap">
+    <h2 id="quotes-title" class="section-title" style="margin-bottom:36px">In our clients’ words</h2>
+    <div class="quotes">
+      <div>
+        <figure class="frame">
+          <Picture src={photo('office-magnifier.jpg')} alt="A woman reads a printed page under a video magnifier at a desk in the Ensight office, its screen showing the page enlarged." widths={[480, 720, 960]} sizes="(min-width: 1000px) 480px, 100vw" formats={['avif', 'webp']} loading="lazy" style="aspect-ratio:4/5;object-fit:cover" />
+          <figcaption><span><b>A video magnifier</b>, also known as a CCTV</span></figcaption>
+        </figure>
+      </div>
+      <div>
+        <blockquote>
+          <p class="quote-lead">{lead.text}</p>
+          <footer class="quote-ctx">{lead.context}.</footer>
+        </blockquote>
+        <ul class="quote-list" style="margin-top:36px">
+          {[first, ...rest].map((q) => <li><blockquote><p>{q.text}</p></blockquote></li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

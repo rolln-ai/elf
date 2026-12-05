@@ -90,14 +90,23 @@ h2.section-title { font-size: var(--fs-h2); max-width: 24ch; }
 .menu__foot { padding: 0 0 24px; font-size: 1.125rem; }
 @media (max-width: 1240px) {
   .hd__nav { display: none; }
-  .menu-btn { display: inline-flex; align-items: center; }
+  .menu-btn { display: inline-flex; align-items: center; order: 5; }
 }
 @media (max-width: 760px) {
   .hd__bar { min-height: 76px; gap: 12px; }
   .hd__logo { width: 124px; }
-  .hd__cta .hd__vol, .hd__cta .hd__help { display: none; }
+  .hd__cta .hd__help { display: none; }
   .demo-note__long { display: none; }
   .demo-note__short { display: inline; }
+}
+/* Phones: logo and Menu on the first row; Volunteer and Donate share the
+   second, so both are on screen at the top of every page. */
+@media (max-width: 559px) {
+  .hd__bar { flex-wrap: wrap; row-gap: 10px; padding-block: 10px 12px; min-height: 0; }
+  .hd__logo { width: 112px; }
+  .menu-btn { margin-left: auto; order: 2; }
+  .hd__cta { order: 3; flex: 1 1 100%; margin-left: 0; }
+  .hd__cta .btn { flex: 1 1 0; justify-content: center; }
 }
 
 /* The typoscope frame: a black card with a reading window */

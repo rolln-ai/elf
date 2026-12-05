@@ -54,7 +54,8 @@ collections:
         label: "Giving"
         file: ${c}/settings/give.json
         fields:
-          - { name: paypalUrl, label: "PayPal giving campaign link", widget: string }
+          - { name: paypalUrl, label: "PayPal Donate link (buttons)", widget: string }
+          - { name: paypalEmbedUrl, label: "PayPal campaign card (embedded on Donate)", widget: string }
           - { name: ladder, label: "Gift ladder", widget: list, fields: [{ name: amount, label: Amount, widget: number, value_type: int }, { name: text, label: "What it does", widget: string }] }
           - { name: suggested, label: "Highlighted amount", widget: number, value_type: int }
           - { name: ladderSource, label: "Ladder source title", widget: string }

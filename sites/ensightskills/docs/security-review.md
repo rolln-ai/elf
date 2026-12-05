@@ -41,3 +41,7 @@ Reserved for the security-review thread. These are the builder's notes, for that
 - The CSP hash still matches after any change to `src/layouts/Base.astro`'s inline script (the CSP will block it if not).
 - Decap's vendored bundle and its SRI hash (`src/pages/admin/index.astro`) are updated together.
 - Hidden files: `vercel.json` has no `/.well-known` or debug routes.
+
+## Security-review thread
+
+Pending. The separate review thread records its findings here; the builder applies the fixes and notes each one's commit.

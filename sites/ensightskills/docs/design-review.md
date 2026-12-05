@@ -23,7 +23,7 @@ Dec 5, 2026, by the builder thread (Claude Opus 5.5) against https://ensightskil
 | Check | Result |
 | --- | --- |
 | Lead with people | Home hero: Ensight's 2026 staff and supporters photo, uncropped faces, no overlay. Program cards each have Ensight's own photo of a client or clinician (the Curtis Strong Center card uses a logo tile). Get services leads with the front desk. |
-| CTAs under the lede; Volunteer in header and hero | Hero: Get services (black), Volunteer (outline), and Donate (yellow) directly under the lede. Header on desktop: Volunteer, Get services, Donate. Phone header: Donate plus Menu, and the menu opens with all three buttons first. |
+| CTAs under the lede; Volunteer in header and hero | Hero: Get services (black), Volunteer (outline), and Donate (yellow) directly under the lede. Header on desktop and tablet: Volunteer, Get services, Donate. Phone header: logo and Menu, then Volunteer and Donate on a second row; the menu opens with all three buttons first. |
 | Whole-card clickable cards, consistent grid | Program cards and post rows use a stretched title link. The whole card is the target, hover and focus fill it with yellow, and the "About …" label is a visual button. All cards are on one 3-column grid (1 column on phones), with equal heights per row. |
 | Big impact section | Six figures on black in Atkinson Mono, 6,944 down to 302, with Ensight's closing sentence and a source link. No rounding. |
 | Own video, prominent | "Ensight Skills Center and Curtis Strong Center Video" takes half the width on a black band, right after the programs. It loads on click only. |
@@ -72,7 +72,11 @@ All page text is Ensight's own, from ensightskills.org (pages, posts, and the No
 
 ## Open items for the design-review thread
 
-1. **Fixed Dec 5:** on a 390×844 phone, all three hero buttons now sit inside the first screen (Get services full width, then Volunteer and Donate side by side, bottom edge at 840px). The photo caption is one line, and the kicker drops "· 25 years" on phones. Shorter phones (iPhone SE, 667px tall) still need one scroll for the buttons.
+1. **Fixed Dec 5 (phone CTAs):** under 560px the header has two rows. The logo and Menu sit on the first, Volunteer and Donate share the second (y 112 to 160 on a 390×844 phone), and Get services leads the hero (y 770 to 826). Volunteer is visible at the top of every page on phones. The photo caption is one line, and the kicker drops "· 25 years" on phones. See [captures/home-390-first-view.jpg](captures/home-390-first-view.jpg).
 2. The Curtis Strong Center card has no photo. curtisstrongcenter.org blocked our crawler. Ask Ensight for a Greeley photo.
 3. Migrated posts keep their WordPress structure (some tiny thumbnails and old embeds). The pages are clean and accessible but plain next to the designed pages.
 4. Site search is not rebuilt (HANDOFF, open questions).
+
+## Design-review thread
+
+Pending. The separate review thread records its findings here; the builder applies the fixes and notes each one's commit.

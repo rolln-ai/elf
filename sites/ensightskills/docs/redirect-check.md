@@ -1,6 +1,6 @@
 # Redirect check
 
-Checked Dec 5, 2026, 1:18 PM (America/Denver) against https://ensightskills.elf.rolln.ai with `node scripts/check-redirects.mjs https://ensightskills.elf.rolln.ai`.
+Checked Dec 5, 2026, 1:24 PM (America/Denver) against https://ensightskills.elf.rolln.ai with `node scripts/check-redirects.mjs https://ensightskills.elf.rolln.ai`.
 
 
 ## Summary

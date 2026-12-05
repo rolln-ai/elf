@@ -2,13 +2,17 @@
 
 A volunteer-built rebuild of https://ensightskills.org/ for Elf Days, Day 5 (Dec 5, 2026). The preview is at **https://ensightskills.elf.rolln.ai/** and is noindexed. This is a first reviewable build. The design-review and security-review threads have not run yet.
 
+- **Ensight's public contact:** info@ensightskills.org, 970-407-9999 (Fort Collins).
+- **Donate destination:** https://www.paypal.com/donate/?campaign_id=NGMQ2HTWGHUMA (unchanged; see [Giving](#giving)).
+- **Draft PR:** https://github.com/rolln-ai/elf/pull/29. Not for merge.
+
 ## What changed
 
 - **Design.** "Reading Window" (concept A in [docs/art-direction/concepts/](docs/art-direction/concepts/README.md)) uses the logo's own black, yellow, and white with Atkinson Hyperlegible Next, a typeface the Braille Institute designed for low vision readers.
   - Photos sit in a thick black frame, like a typoscope reading aid.
   - A yellow underline marks the key phrase, like a reading guide.
   - Body text is 20px. See [docs/art-direction.md](docs/art-direction.md).
-- **People first.** The home page leads with Ensight's own 2026 staff photo and "Ensight Skills Center can help." Get services, Volunteer, and Donate sit right under the lede. Volunteer is in both the header and the hero.
+- **People first.** The home page leads with Ensight's own 2026 staff photo and "Ensight Skills Center can help." Get services, Volunteer, and Donate sit right under the lede. Volunteer is in both the header and the hero at every width. On phones, the header's second row is Volunteer and Donate, and Get services leads the hero. See [docs/captures/](docs/captures/) for live first-view captures at 390 and 1440.
 - **Programs.** Six whole-card links on one grid, each going to its section on the programs page or to the Curtis Strong Center.
 - **Video.** Ensight's own video is large on the home page and loads YouTube (privacy-enhanced) only when someone presses Play.
 - **Impact.** Ensight's published figures from its 25th-anniversary post are shown large: 6,944 client interactions, 4,989 phone contacts, 415 service appointments, 402 support group and activity participants, 351 home visits, and 302 volunteer hours.
@@ -73,12 +77,12 @@ vercel deploy --prebuilt --prod --scope rolln
 
 ## Giving
 
-The destination is unchanged: Ensight's PayPal giving campaign, `https://www.paypal.com/giving/campaigns?campaign_id=NGMQ2HTWGHUMA`.
+The destinations are unchanged from ensightskills.org (`src/content/settings/give.json`):
 
-- The Donate page embeds it in the same 382×550 frame the live site uses.
-- The ladder rows link to it.
+- **Every Donate link** (the Give on PayPal button and the ladder rows) goes to `https://www.paypal.com/donate/?campaign_id=NGMQ2HTWGHUMA`, the same link as the live site's buttons.
+- **The Donate page** embeds the campaign card, `https://www.paypal.com/giving/campaigns?campaign_id=NGMQ2HTWGHUMA`, in the same 382×550 frame the live site uses.
 - PayPal does not take an amount in the link, so the ladder explains that the amount is entered on PayPal.
-- The campaign has no monthly option (its page data shows `recurring_selection: 0`), so the site offers no monthly toggle. As Ensight's own appeal says, recurring and tribute gifts go through the team: 970-407-9999 or info@ensightskills.org.
+- The campaign card's data shows no monthly option (`recurring_selection: 0`), so the site offers no monthly toggle. PayPal's `/donate/` page refused our automated check, so whether it offers monthly giving is unverified. As Ensight's own appeal says, recurring and tribute gifts go through the team: 970-407-9999 or info@ensightskills.org.
 
 ## URLs
 
@@ -193,11 +197,24 @@ Two sentences on designed pages trip the serial-comma check but contain no list.
 - **No forms on the site.** Newsletter sign-up links to Ensight's Constant Contact page, and giving goes to PayPal. There is nothing to spam.
 - **Third parties** load only on action: YouTube on Play, and PayPal's frame on the Donate page.
 
+## Token ledger
+
+[usage.json](usage.json) is written by `elf-usage.py` at the repo root. It now covers this builder thread only (role `builder`, Claude Opus 5.5, `mcp:launch:bdc7f9d084c0a138f21575dfbd7609c68a156061d9b8924039741a3397852b4d`). When the design-review and security-review threads finish, re-run it with all three, from `sites/ensightskills`:
+
+```sh
+python3 ../../elf-usage.py --slug ensightskills --title "Ensight Skills Center" \
+  --role builder --thread-id mcp:launch:bdc7f9d084c0a138f21575dfbd7609c68a156061d9b8924039741a3397852b4d \
+  --role design-review --thread-id <design-review thread id> \
+  --role security-review --thread-id <security-review thread id> \
+  --out usage.json
+```
+
 ## Docs
 
 - [docs/inventory.md](docs/inventory.md): the full content, URL, form, embed, and document inventory of the live site
 - [docs/art-direction.md](docs/art-direction.md), [docs/art-direction/concepts/](docs/art-direction/concepts/README.md), [docs/art-direction/references.md](docs/art-direction/references.md), and [docs/style-board-entry.md](docs/style-board-entry.md)
-- [docs/design-review.md](docs/design-review.md): the builder's first-pass design review
-- [docs/security-review.md](docs/security-review.md): reserved for the security review
+- [docs/design-review.md](docs/design-review.md): the builder's first-pass design review. The design-review thread's findings go in its "Design-review thread" section, and the builder applies its fixes.
+- [docs/security-review.md](docs/security-review.md): the builder's notes. The security-review thread's findings go in its "Security-review thread" section.
+- [docs/captures/](docs/captures/): live first-view captures at 390×844 and 1440×900 (Dec 5)
 - [docs/url-map.csv](docs/url-map.csv), [docs/old-urls.txt](docs/old-urls.txt), and [docs/redirect-check.md](docs/redirect-check.md)
 - [usage.json](usage.json): the token ledger for this build

@@ -113,7 +113,6 @@ const manual = {
 const gone = [
   [/^\/wpa-stats-type\//, 'WordPress analytics plugin taxonomy, not a page'],
   [/^\/wp-content\/plugins\//, 'WordPress plugin file'],
-  [/^\/wp-sitemap-/, 'WordPress sitemap part; the new sitemap is /sitemap-index.xml'],
   [/^\/(db85ea67|e636e30c)/, 'Stray WordPress id, never a page'],
   [/^\/ads\.txt$/, 'No ad sellers'],
   [/^\/_derived\//, 'FrontPage editor file'],
@@ -133,6 +132,7 @@ const findPost = (slug) => {
 const resolve = (p, status, loc) => {
   const path = decodeURIComponent(p);
   if (manual[p]) return ['301', ...manual[p]];
+  if (/^\/wp-sitemap-/.test(p)) return ['301', '/sitemap-index.xml', 'WordPress sitemap part; the new sitemap index'];
   for (const [re, note] of gone) if (re.test(p)) return ['410', '', note];
   // Live 301s: map the destination.
   if (loc) {

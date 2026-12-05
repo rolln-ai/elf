@@ -1,8 +1,11 @@
 // Writes the 301 and 410 rows of docs/url-map.csv into vercel.json.
 // 301s become "redirects" (one hop, with or without the trailing slash).
-// 410s become "rewrites" to /api/gone/, which answers 410 Gone. Old URLs that
-// differ from a served path only by a query string ("/?sccss=1", "/index.php?
-// wpsc_user_dynamic_js=...") match on the query key with `has`.
+// 410s under /wpa-stats-type/ answer 410 in place from a server route
+// (src/lib/gone.ts). The others take one 301 to /api/gone/ (410): Vercel's
+// static routing runs server routes only for slash paths, and rewrites hand
+// the function the original path.
+// Old URLs that differ from a served path only by a query string ("/?sccss=1")
+// match on the query key with `has`.
 // Run after editing the map: node scripts/redirects.mjs
 import fs from 'node:fs';
 const lines = fs.readFileSync('docs/url-map.csv', 'utf8').trim().split('\n').slice(1);
@@ -10,7 +13,6 @@ const parse = (l) => { const out = []; let f = '', q = false; for (let i = 0; i 
 // Vercel matches the decoded path, so decode %20 and escape path-to-regexp syntax.
 const esc = (p) => decodeURIComponent(p).replace(/[()[\]{}?+*:\\]/g, (m) => '\\' + m).replace(/ /g, '%20');
 const redirects = [];
-const rewrites = [];
 const queryKeys = {}; // path -> query keys that mark a retired WordPress URL
 for (const l of lines) {
   const [old, , status, target] = parse(l);
@@ -26,15 +28,11 @@ for (const l of lines) {
     const src = targetPath === base + '/' ? esc(base) : esc(base) + '{/}?';
     redirects.push({ source: src, destination: target, statusCode: 301 });
   } else if (status === '410') {
-    if (key) {
-      // "/" is a file, and rewrites run after files, so the query form of "/"
-      // takes one 301 to the gone endpoint. Any other path rewrites in place.
-      if (path === '/') redirects.push({ source: '/', has: [{ type: 'query', key }], destination: '/api/gone/', statusCode: 301 });
-      else rewrites.push({ source: esc(path), has: [{ type: 'query', key }], destination: '/api/gone/' });
-      continue;
-    }
-    const base = path.replace(/\/+$/, '');
-    rewrites.push({ source: /\.[a-z0-9]+$/i.test(base) ? esc(base) : esc(base) + '{/}?', destination: '/api/gone/' });
+    // Under /wpa-stats-type/, a server route answers 410 in place. Missing
+    // files and the rest take one 301 to /api/gone/, which answers 410.
+    if (/^\/wpa-stats-type\//.test(path)) continue;
+    const src = key ? path : esc(path.replace(/\/+$/, '')) + (/\.[a-z0-9]+$/i.test(path) ? '' : '{/}?');
+    redirects.push({ source: src, ...(key ? { has: [{ type: 'query', key }] } : {}), destination: '/api/gone/', statusCode: 301 });
   }
 }
 // A plain-path redirect must not swallow the query forms that are 410.
@@ -43,7 +41,7 @@ for (const r of redirects) {
   if (!r.has && queryKeys[p]) r.missing = [...queryKeys[p]].map((key) => ({ type: 'query', key }));
 }
 const cfg = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
-cfg.redirects = redirects;
-cfg.rewrites = rewrites;
+cfg.redirects = [...new Map(redirects.map((r) => [JSON.stringify(r), r])).values()];
+delete cfg.rewrites;
 fs.writeFileSync('vercel.json', JSON.stringify(cfg, null, 2) + '\n');
-console.log(`vercel.json: ${redirects.length} redirects, ${rewrites.length} rewrites to /api/gone/ (410)`);
+console.log(`vercel.json: ${redirects.length} redirects`);

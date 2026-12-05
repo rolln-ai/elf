@@ -111,3 +111,17 @@ These were the builder's notes, kept here for the record. The reviewer checked e
 ## For the builder
 
 Fix before the production hand-off: M-1 (upload headers, a content build check, or both) and M-2 (escape `<` in the JSON-LD). Cheap now: L-1 and I-2. Add to HANDOFF: L-2, L-3, and L-4. Record each fix's commit under its finding.
+
+## Builder fixes
+
+Applied in commit `5974a04`, deployed as `dpl_HN2V3TMNDbb7WoBNjotfDiQ5ghEx`, and checked live with paced requests on Dec 5.
+
+- **M-1, fixed (both parts).**
+  - `vercel.json` sends `Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox` on `/media/uploads/*` and `/wp-content/uploads/*`. The site CSP no longer applies there. PDFs are left out, because a sandbox CSP can stop a browser's built-in PDF viewer from opening the file. A PDF cannot run script as the site, and PDFs keep `nosniff`. Live: an uploaded JPEG answers with the sandbox CSP, and a PDF with none.
+  - `scripts/content-check.mjs` runs first in `pnpm build`. It fails on `<script>`, `<iframe>`, `<object>`, `<embed>`, `<form>`, `<style>`, `<base>`, `<meta>`, and `<link>` tags, `on…=` attributes, `javascript:` URLs, and `data:text/html` in `src/content/`. It also fails on anything in `public/media/uploads/` that is not a JPEG, PNG, GIF, WebP, AVIF, or PDF with a matching file signature, and on HTML, SVG, XML, or script files in `public/wp-content/`. It passes on today's content, and a planted test file failed it as expected.
+- **M-2, fixed.** `Base.astro` writes the JSON-LD as `JSON.stringify(…).replace(/</g, '\\u003c')`. The OAuth callback's two inline values get the same escape.
+- **L-1, fixed.** `goneResponse()` sends `X-Robots-Tag: noindex, nofollow`, a matching robots meta, and its own CSP (`default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`). The site CSP now skips only `/api/auth/` and `/api/callback/`, so other `/api/` responses get it. Live: `/wp-login.php`, `/xmlrpc.php`, `/wp-admin/`, and `/api/gone/` answer 410 with `noindex, nofollow` and that CSP.
+- **L-2, L-3, and L-4:** added to HANDOFF ("Own the CMS and auth" and the cutover steps). HSTS on the demo is unchanged.
+- **I-2, fixed.** `goneOrMissing()` catches a malformed percent-encoding and answers 404.
+- **I-4, fixed.** `browsing-topics=()` replaces `interest-cohort=()` in the Permissions-Policy.
+- **I-1, I-3, I-5, I-6, and I-7:** no change (the platform defense, Vercel's default CORS on static files, a build-time-only `tar` advisory, Office metadata Ensight already published, and outbound `http://` links).

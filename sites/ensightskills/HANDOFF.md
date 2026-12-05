@@ -38,8 +38,16 @@ A volunteer-built rebuild of https://ensightskills.org/ for Elf Days, Day 5 (Dec
 cd sites/ensightskills
 pnpm install
 pnpm dev        # http://localhost:4321
-pnpm build      # astro build, then scripts/img-size.mjs (image sizes), then scripts/copy-check.mjs
+pnpm build      # content-check, thumbs, astro build, img-size, then copy-check (see below)
 ```
+
+`pnpm build` runs, in order:
+
+1. `scripts/content-check.mjs`: fails the build if CMS content has `<script>`, `<iframe>`, `on…=` attributes, or `javascript:` links, or if `public/media/uploads/` holds anything other than real images and PDFs (security review M-1).
+2. `scripts/thumbs.mjs`: writes 360×240 thumbnails of each post's first picture to `public/thumbs/` (gitignored) for the blog lists.
+3. `astro build`.
+4. `scripts/img-size.mjs`: adds image sizes.
+5. `scripts/copy-check.mjs`: the house style check.
 
 ## Edit content
 
@@ -126,7 +134,12 @@ The demo's CMS points at the placeholder `YOUR-GITHUB-ORG/ensightskills-site` an
 2. creates a GitHub OAuth app with the callback `https://<their domain>/api/callback/`;
 3. sets `CMS_REPO`, `CMS_BRANCH`, `GITHUB_CLIENT_ID`, and `GITHUB_CLIENT_SECRET` in its Vercel project.
 
-Editors with write access can then publish. Drafts open a pull request (editorial workflow). The CMS edits the settings files, posts, and pages. New uploads go to `public/media/uploads/`.
+Editors with write access can then publish. Drafts open a pull request (editorial workflow). The CMS edits the settings files, posts, and pages. New uploads go to `public/media/uploads/`. That folder (and `/wp-content/uploads/`) is served with a sandboxed CSP, except PDFs, and the build rejects anything there other than images and PDFs.
+
+From the security review:
+
+- **Scope (L-2).** Decap's GitHub sign-in asks for `public_repo`, which reaches every public repository an editor can write to. Editors should use GitHub accounts that write only to the content repository, or Ensight can move to Decap's Git Gateway or a GitHub App later.
+- **First sign-in (L-4).** After setting the keys, do one real sign-in from `/admin/` and note the date here. The popup passes through github.com, and every page sends `Cross-Origin-Opener-Policy: same-origin-allow-popups`; if the popup ever loses its opener, sign-in fails closed (no token leaks) and editors cannot sign in.
 
 ## Domain and search (cutover)
 
@@ -135,7 +148,8 @@ Editors with write access can then publish. Drafts open a pull request (editoria
   1. set `PUBLIC_INDEXABLE=true` and `SITE_URL=https://ensightskills.org`;
   2. remove the demo host's `X-Robots-Tag` rule;
   3. update `public/robots.txt`'s sitemap line;
-  4. remove the preview banner (`src/components/DemoNote.astro`).
+  4. remove the preview banner (`src/components/DemoNote.astro`);
+  5. check HSTS first (security review L-3). `vercel.json` sends `Strict-Transport-Security: max-age=63072000; includeSubDomains`. On `ensightskills.org` that forces HTTPS on every Ensight subdomain for two years. Confirm every `*.ensightskills.org` host serves HTTPS, or launch with `max-age=300` and raise it after a week.
 - The sitemap is `/sitemap-index.xml`. It leaves out the admin, the API, and `/page/N/` archive pages. `/sitemap.xml` and the old `/wp-sitemap*.xml` files take one 301 to it. `/llms.txt` summarizes the site for AI answer engines.
 - Schema: NGO (with the three offices, phone, email, logo, and social profiles), WebSite on Home, and BlogPosting on posts.
 
@@ -190,22 +204,27 @@ Two sentences on designed pages trip the serial-comma check but contain no list.
 5. **The CEO title** on older pages (see above).
 6. **Two images** whose attachment pages still redirect on the live site could not be fetched (the live site began answering 403 to the crawler partway through). `Todd-and-Margret.jpg` was recovered from the Wayback Machine. `Painting-class.jpg` was not, so `/painting-class/` takes one 301 to Support and Education, which lists the adaptive painting classes.
 
-## Security notes (builder, before the security review)
+## Security
 
-- **Headers:** a strict CSP (`script-src 'self'` plus one hash for the inline class switch). PayPal and youtube-nocookie are the only allowed frames. HSTS, `X-Frame-Options: DENY`, nosniff, a Permissions-Policy, and COOP are also set. The admin has its own CSP.
-- **No secrets** are in the repo. The CMS OAuth keys are unset, so sign-in answers 503. `.env.local` (Vercel's OIDC token) is gitignored.
-- **No forms on the site.** Newsletter sign-up links to Ensight's Constant Contact page, and giving goes to PayPal. There is nothing to spam.
-- **Third parties** load only on action: YouTube on Play, and PayPal's frame on the Donate page.
+The independent security review ([docs/security-review.md](docs/security-review.md)) found nothing critical or high. Fixed on this branch: M-1 (upload CSP and the content check), M-2 (JSON-LD and the OAuth callback escape `<`), L-1 (410 and 404 pages send `noindex, nofollow` and a CSP, and `/api/gone/` gets one too), I-2 (malformed encodings answer 404), and I-4 (`browsing-topics` replaces `interest-cohort`). L-2, L-3, and L-4 are cutover steps (above).
 
 ## Token ledger
 
-[usage.json](usage.json) is written by `elf-usage.py` at the repo root. It now covers this builder thread only (role `builder`, Claude Opus 5.5, `mcp:launch:bdc7f9d084c0a138f21575dfbd7609c68a156061d9b8924039741a3397852b4d`). When the design-review and security-review threads finish, re-run it with all three, from `sites/ensightskills`:
+[usage.json](usage.json) is written by `elf-usage.py` at the repo root. It covers all three threads, with model names from each session's own metadata:
+
+| Role | Model | Thread | USD (API list rates) |
+| --- | --- | --- | ---: |
+| Builder | Claude Opus 5.5 | `mcp:launch:bdc7f9d084c0a138f21575dfbd7609c68a156061d9b8924039741a3397852b4d` | $31.46 |
+| Design review | Claude Fable 5.2 | `mcp:launch:b35ac70f5811ec816dc79289f8799c1a7d899c2e87a1a6c9ac7f2cd13ca3b457` | $4.94 |
+| Security review | Claude Opus 5.5 | `mcp:launch:d2a12a69009f6d308be3b8add92c5a2d8eed6b86cfe87222d489229f8d3e4572` | $2.94 |
+
+Total: 101.0M tokens, $39.34, measured Dec 5 just after the review fixes were deployed. The builder thread keeps working after that, so re-run the ledger from `sites/ensightskills` before the build is closed out:
 
 ```sh
 python3 ../../elf-usage.py --slug ensightskills --title "Ensight Skills Center" \
-  --role builder --thread-id mcp:launch:bdc7f9d084c0a138f21575dfbd7609c68a156061d9b8924039741a3397852b4d \
-  --role design-review --thread-id <design-review thread id> \
-  --role security-review --thread-id <security-review thread id> \
+  --thread-id builder=mcp:launch:bdc7f9d084c0a138f21575dfbd7609c68a156061d9b8924039741a3397852b4d \
+  --thread-id design-review=mcp:launch:b35ac70f5811ec816dc79289f8799c1a7d899c2e87a1a6c9ac7f2cd13ca3b457 \
+  --thread-id security-review=mcp:launch:d2a12a69009f6d308be3b8add92c5a2d8eed6b86cfe87222d489229f8d3e4572 \
   --out usage.json
 ```
 
@@ -213,8 +232,9 @@ python3 ../../elf-usage.py --slug ensightskills --title "Ensight Skills Center" 
 
 - [docs/inventory.md](docs/inventory.md): the full content, URL, form, embed, and document inventory of the live site
 - [docs/art-direction.md](docs/art-direction.md), [docs/art-direction/concepts/](docs/art-direction/concepts/README.md), [docs/art-direction/references.md](docs/art-direction/references.md), and [docs/style-board-entry.md](docs/style-board-entry.md)
-- [docs/design-review.md](docs/design-review.md): the builder's first-pass design review. The design-review thread's findings go in its "Design-review thread" section, and the builder applies its fixes.
-- [docs/security-review.md](docs/security-review.md): the builder's notes. The security-review thread's findings go in its "Security-review thread" section.
-- [docs/captures/](docs/captures/): live first-view captures at 390×844 and 1440×900 (Dec 5)
+- [docs/design-review-independent.md](docs/design-review-independent.md): the independent design review (Claude Fable 5.2), with captures in [docs/captures/independent-review/](docs/captures/independent-review/)
+- [docs/design-review.md](docs/design-review.md): the builder's first-pass design review, and the fixes made for the independent review
+- [docs/security-review.md](docs/security-review.md): the independent security review, and the builder's fixes at the end
+- [docs/captures/](docs/captures/): live first-view captures at 390×844 and 1440×900, retaken Dec 5 after the review fixes
 - [docs/url-map.csv](docs/url-map.csv), [docs/old-urls.txt](docs/old-urls.txt), and [docs/redirect-check.md](docs/redirect-check.md)
 - [usage.json](usage.json): the token ledger for this build

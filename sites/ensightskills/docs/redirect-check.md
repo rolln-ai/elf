@@ -1,6 +1,6 @@
 # Redirect check
 
-Checked Dec 5, 2026, 1:24 PM (America/Denver) against https://ensightskills.elf.rolln.ai with `node scripts/check-redirects.mjs https://ensightskills.elf.rolln.ai`.
+Checked Dec 5, 2026, 1:56 PM (America/Denver) against https://ensightskills.elf.rolln.ai with `node scripts/check-redirects.mjs https://ensightskills.elf.rolln.ai`.
 
 
 ## Summary
@@ -25,7 +25,7 @@ A pass means one of three outcomes:
 
 The 1184 old paths are every unique path found in ensightskills.org's WordPress sitemaps (130 posts, 30 pages, 23 categories, 232 tags, 14 analytics-plugin terms), the links inside its pages, and the Wayback Machine's index of the domain (827 paths, including the pre-2010 FrontPage site). Each was requested on the live site on Dec 5, 2026 without following redirects; the `status_now` column of url-map.csv records the answer. See docs/inventory.md.
 
-Not inventoried on purpose: WordPress system paths such as `/wp-admin/`, `/wp-login.php`, `/wp-json/`, and `/xmlrpc.php`. They are not published pages.
+WordPress system paths (`/wp-admin/`, `/wp-login.php`, `/wp-json/`, and `/xmlrpc.php`) and WordPress's default `/hello-world/` and `/sample-page/` were added by hand. They are not published pages, but they are requested often, so each is mapped (410, or one 301 to a real page).
 
 ## Failures
 

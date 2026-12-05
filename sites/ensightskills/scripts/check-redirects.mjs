@@ -147,7 +147,7 @@ for (const row of rows) {
 }
 
 const results = [];
-const CONCURRENCY = 8;
+const CONCURRENCY = Number(process.env.CHECK_CONCURRENCY) || 8;
 let i = 0;
 await Promise.all(
   Array.from({ length: CONCURRENCY }, async () => {
@@ -219,7 +219,7 @@ A pass means one of three outcomes:
 
 The ${rows.length} old paths are every unique path found in ensightskills.org's WordPress sitemaps (130 posts, 30 pages, 23 categories, 232 tags, 14 analytics-plugin terms), the links inside its pages, and the Wayback Machine's index of the domain (827 paths, including the pre-2010 FrontPage site). Each was requested on the live site on Dec 5, 2026 without following redirects; the \`status_now\` column of url-map.csv records the answer. See docs/inventory.md.
 
-Not inventoried on purpose: WordPress system paths such as \`/wp-admin/\`, \`/wp-login.php\`, \`/wp-json/\`, and \`/xmlrpc.php\`. They are not published pages.
+WordPress system paths (\`/wp-admin/\`, \`/wp-login.php\`, \`/wp-json/\`, and \`/xmlrpc.php\`) and WordPress's default \`/hello-world/\` and \`/sample-page/\` were added by hand. They are not published pages, but they are requested often, so each is mapped (410, or one 301 to a real page).
 
 ## Failures
 

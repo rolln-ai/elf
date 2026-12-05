@@ -217,9 +217,9 @@ The independent security review ([docs/security-review.md](docs/security-review.
 | Builder | Claude Opus 5.5 | `mcp:launch:bdc7f9d084c0a138f21575dfbd7609c68a156061d9b8924039741a3397852b4d` | $32.51 |
 | Design review | Claude Fable 5.2 | `mcp:launch:b35ac70f5811ec816dc79289f8799c1a7d899c2e87a1a6c9ac7f2cd13ca3b457` | $4.94 |
 | Security review | Claude Opus 5.5 | `mcp:launch:d2a12a69009f6d308be3b8add92c5a2d8eed6b86cfe87222d489229f8d3e4572` | $2.94 |
-| Hub work for this day (merge, headline change, and hub publish) | Claude Opus 5.5 | `mcp:launch:46ccbf584876c58db06e79dabd92b3f62efa6a5f3bdaa8dc73e5797decd68d2e` | $3.45 |
+| Hub work for this day (merge, two headline changes, and hub publish) | Claude Opus 5.5 | `mcp:launch:46ccbf584876c58db06e79dabd92b3f62efa6a5f3bdaa8dc73e5797decd68d2e` | $6.79 |
 
-Total: 112.6M tokens, $43.84, measured Dec 5 at 3:20 PM MT during the hub publish. The hub thread's last few steps (the hub PR, its deploy, and the checks) come after this run. To re-run it from `sites/ensightskills`:
+Total: 123.0M tokens, $47.19, measured Dec 5 at 3:32 PM MT, after the second headline change. The hub thread's last few steps (this hub PR, its deploy, and the checks) come after this run. To re-run it from `sites/ensightskills`:
 
 ```sh
 python3 ../../elf-usage.py --slug ensightskills --title "Ensight Skills Center" \

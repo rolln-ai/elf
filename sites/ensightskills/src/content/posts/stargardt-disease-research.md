@@ -10,7 +10,7 @@ image: "/wp-content/uploads/2011/06/stargardtst-disease-eye.jpg"
 imageAlt: "Learn about new research involving testing Stargardts Disease and AMD with gene therapy."
 oldPath: "/stargardt-disease-research/"
 ---
-![Learn about new research involving testing Stargardts Disease and AMD with gene therapy.](/wp-content/uploads/2011/06/stargardtst-disease-eye-300x240.jpg)Stargardt Disease runs in my family. My mother, Denny, was diagnosed with Stargardt Disease when she was 25-years-old. The research being done is fanatastic, and maybe they will know how to repair the damage from Macular Degeneration in the near-future. Below is a great article about gene therapy being used for Stargardt Disease and Age-Related Macular Deneration (AMD) from the [Foundation Fighting Blindness](http://www.blindness.org/)
+Stargardt Disease runs in my family. My mother, Denny, was diagnosed with Stargardt Disease when she was 25-years-old. The research being done is fanatastic, and maybe they will know how to repair the damage from Macular Degeneration in the near-future. Below is a great article about gene therapy being used for Stargardt Disease and Age-Related Macular Deneration (AMD) from the [Foundation Fighting Blindness](http://www.blindness.org/)
 
 ## “Gene Therapy Clinical Trials Underway for Stargardt Disease and AMD”
 

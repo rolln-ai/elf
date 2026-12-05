@@ -10,7 +10,7 @@ image: "/wp-content/uploads/2014/07/18b-Eye-Ball-940x198.jpg"
 imageAlt: "2014 Halloween Eye Ball for Ensight Skill Center"
 oldPath: "/halloween-eye-ball-a-night-of-eye-llusion/"
 ---
-![Second annual Halloween Eye Ball for Ensight Skills in 2014!](/wp-content/uploads/2014/07/18b-Eye-Ball-300x240.jpg)We hope you will join us at the second annual Halloween Eye Ball. This year’s festivities will begin the eve of October 24th. Costumes are encouraged! There will be a costume contest so please, get creative!
+We hope you will join us at the second annual Halloween Eye Ball. This year’s festivities will begin the eve of October 24th. Costumes are encouraged! There will be a costume contest so please, get creative!
 
 Official invitations will soon be released. So plan to join us *… if you dare*.
 

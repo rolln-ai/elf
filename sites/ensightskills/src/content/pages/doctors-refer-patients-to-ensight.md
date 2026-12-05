@@ -7,11 +7,11 @@ updated: "2025-07-21T18:28:31+00:00"
 ---
 ## How to Refer Patients to Ensight and Curtis Strong Center
 
-Self-Referral- Referrals can be made by calling the Ensight and Curtis Strong Center directly at970-407-9999or emailing [info@ensightskills.org](mailto:info@abvisc.org). One of our team members will reach out to get basic information, a copy of an eye exams (needs to be in the last two years), and complete the patient intake process. Doctors can also submit an eye exam report directly to Ensight and Curtis Strong via fax at [970-207-9844](tel:+18435774312)
+Self-Referral- Referrals can be made by calling the Ensight and Curtis Strong Center directly at970-407-9999or emailing [info@ensightskills.org](mailto:info@ensightskills.org). One of our team members will reach out to get basic information, a copy of an eye exams (needs to be in the last two years), and complete the patient intake process. Doctors can also submit an eye exam report directly to Ensight and Curtis Strong via fax at 970-207-9844
 
 ## Doctor Referrals
 
-Providers, please submit exam records to our team along with a referral form. Please include the patient’s name, date of birth and best contact phone number. Once finished, scan to [info@ensightskills.org](mailto:info@abvisc.org) or fax to [970-207-9844](fax:8435774312). A team member will reach out to the patient to complete the remaining part of the intake.
+Providers, please submit exam records to our team along with a referral form. Please include the patient’s name, date of birth and best contact phone number. Once finished, scan to [info@ensightskills.org](mailto:info@ensightskills.org) or fax to 970-207-9844. A team member will reach out to the patient to complete the remaining part of the intake.
 
 ### How Referring to Ensight Helps your Patients
 

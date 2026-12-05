@@ -10,7 +10,7 @@ image: "/wp-content/uploads/2011/08/10-years.png"
 imageAlt: "Ensight Skills 10 years since foundation!"
 oldPath: "/ensights-10th-anniversary-celebration/"
 ---
-![Ensight Skills 10 years since foundation!](/wp-content/uploads/2011/08/10-years-300x200.png)Ensight Skills Center celebrated 10 years of service to the low-vision community on August 21, 2011, by hosting a BBQ!
+Ensight Skills Center celebrated 10 years of service to the low-vision community on August 21, 2011, by hosting a BBQ!
 
 The mission of Ensight is to provide visually impaired clients and their families with adaptive techniques, training, support, tools and products to maintain independent lifestyles and ensure safety in their home and workplace environments.
 

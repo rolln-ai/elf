@@ -24,7 +24,7 @@ The [Web Content Accessibility Guidelines (WCAG)](https://www.w3.org/WAI/standar
 We welcome your feedback on the accessibility of ensightskills.org. Please let us know if you encounter accessibility barriers on ensightskills.org:
 
 -   Phone: 1 866 375 5693
--   E-mail: [lynda@ensightskills.org](mailto:lynda@ensightskills.orglynda@ensightskills.orglynda@ensightskills.org)
+-   E-mail: [lynda@ensightskills.org](mailto:lynda@ensightskills.org)
 -   Visitor address: 1740 South College Ave., Fort Collins, CO 80525
 
 We try to respond to feedback within 5 business days.

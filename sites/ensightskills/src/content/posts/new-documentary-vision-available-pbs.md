@@ -10,7 +10,7 @@ image: "/wp-content/uploads/2017/06/sight-ibook-125x125.png"
 imageAlt: ""
 oldPath: "/new-documentary-vision-available-pbs/"
 ---
-![Learn about Sight: The Story of Vision documentary available on PBS!](/wp-content/uploads/2017/06/sight-ibook.png)*Sight: The Story of Vision*, is a documentary on scientific, medical, technological, and human aspects of vision that premiered in October 2016 and is now available online at PBS.org. The film, narrated by Sir Elton John, tells the story of how people discovered how eyes work as well as how to improve or restore sight. It also features stories of people who have experienced vision loss.
+*Sight: The Story of Vision*, is a documentary on scientific, medical, technological, and human aspects of vision that premiered in October 2016 and is now available online at PBS.org. The film, narrated by Sir Elton John, tells the story of how people discovered how eyes work as well as how to improve or restore sight. It also features stories of people who have experienced vision loss.
 
 The movie is accessible to people with red-green color confusion, thanks to efforts by writer and director Kris Koenig, who applied color correction to the film so people with red-green color confusion could distinguish those colors better while watching. Koenig decided to apply the color correction after he tried a pair of EnChroma eyeglasses which are custom-tinted to help people with various types of colorblindness. You can watch the trailer at [StoryofSight.com](http://storyofsight.com/the-film/overview/).
 

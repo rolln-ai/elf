@@ -10,7 +10,7 @@ image: "/wp-content/uploads/2011/01/life-is-what-you-make-it.jpg"
 imageAlt: "Life is what you make of it: personal account of living legally blind."
 oldPath: "/it-is-what-you-make-it/"
 ---
-![Life is what you make of it: personal account of living legally blind.](/wp-content/uploads/2011/01/life-is-what-you-make-it-300x261.jpg)I have always used the phrase “it is what it is” meaning “that is just the way things are so deal with it” or “just accept it”. Recently, I met with a good friend who said to me after I said, “it is what it is, but it is also what you make of it”. Wow! That turned it around on me. I like this.
+I have always used the phrase “it is what it is” meaning “that is just the way things are so deal with it” or “just accept it”. Recently, I met with a good friend who said to me after I said, “it is what it is, but it is also what you make of it”. Wow! That turned it around on me. I like this.
 
 Living with vision loss has never been easy, each day brings new challenges and reconciling to this way of life is one thing, accepting it may be another. But I always have the choice to make it into something different. I guess that reminds me of the old stand-by “making lemonade out of lemons.”
 

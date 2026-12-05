@@ -2,6 +2,7 @@
 // Ensight's migrated posts and pages, each at its old WordPress path.
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { imageSize } from '../lib/image-size.mjs';
 import { designedPaths, excerpt, longDate, authorName, categoryName, categoryPath, tagName, site, tel } from '../lib/site';
 
 export async function getStaticPaths() {
@@ -16,6 +17,7 @@ export async function getStaticPaths() {
 const { kind, entry, newer, older } = Astro.props as any;
 const { Content } = await render(entry);
 const d = entry.data;
+const heroSize = kind === 'post' && d.image ? await imageSize(d.image) : null;
 const description = excerpt(d.description || d.title, 158);
 const ld = kind === 'post' ? [{
   '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, datePublished: d.date.toISOString(),
@@ -36,7 +38,7 @@ const ld = kind === 'post' ? [{
     <div class="wrap side-layout">
       <div>
         {kind === 'post' && d.image && (
-          <figure class="frame post-hero"><img src={d.image} alt={d.imageAlt ?? ''} loading="eager" decoding="async" /></figure>
+          <figure class="frame post-hero"><img src={d.image} alt={d.imageAlt ?? ''} width={heroSize?.width} height={heroSize?.height} loading="eager" decoding="async" /></figure>
         )}
         <div class="prose" data-verbatim style={kind === 'post' && d.image ? 'margin-top:32px' : undefined}>
           <Content />

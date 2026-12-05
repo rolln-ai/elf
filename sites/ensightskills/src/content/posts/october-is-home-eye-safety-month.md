@@ -10,7 +10,7 @@ image: "/wp-content/uploads/2011/10/home-eye-safety-month-statistics.png"
 imageAlt: "October is Home Eye Safety Awareness month."
 oldPath: "/october-is-home-eye-safety-month/"
 ---
-![October is Home Eye Safety Awareness month.](/wp-content/uploads/2011/10/home-eye-safety-month-statistics-300x267.png)
+
 
 ### [Home: the Most Dangerous Place for Eyes](http://www.preventblindness.org/home-most-dangerous-place-eyes-2)
 

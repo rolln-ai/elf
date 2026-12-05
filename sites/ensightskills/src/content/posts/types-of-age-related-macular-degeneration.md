@@ -12,7 +12,7 @@ oldPath: "/types-of-age-related-macular-degeneration/"
 ---
 There are two types of age-related macular degeneration (AMD). One form is known as “wet” and the other is “dry”. It is possible to experience both forms at the same time, in one or both eyes. It is not uncommon for a patient with the “dry” form to develop the “wet” form later. The onset and progression of either type do not follow any particular pattern. In its earliest stages, AMD can be difficult to diagnose. Sometimes it progresses so slowly that people do not notice a change in their vision. Years may go by before they see an ophthalmologist or eye care professional. In other cases, the deterioration is very rapid and can appear to happen overnight.
 
-![Two types of age-related macular degeneration.](/wp-content/uploads/2011/02/types-age_related_macular_degeneration.gif)
+
 
 ### Retina of an Eye with Dry AMD
 

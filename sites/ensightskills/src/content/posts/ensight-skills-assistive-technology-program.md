@@ -10,7 +10,7 @@ image: "/wp-content/uploads/2010/11/assistive-technology-program.jpg"
 imageAlt: "New assistive technology and training program available in Colorado!"
 oldPath: "/ensight-skills-assistive-technology-program/"
 ---
-![New assistive technology and training program available in Colorado!](/wp-content/uploads/2010/11/assistive-technology-program-300x200.jpg)Ensight Skills Center now offers a full service Assistive Technology program in partnership with Techy Joe’s Computer Solutions LLC. Our programs offer both technology and training assistance to anyone with a visual impairment.
+Ensight Skills Center now offers a full service Assistive Technology program in partnership with Techy Joe’s Computer Solutions LLC. Our programs offer both technology and training assistance to anyone with a visual impairment.
 
 All of our programs begin with our individualized assistive technology evaluation. This evaluation includes a demonstration of many of the assistive technology equipment, software and specialty devices that are available to persons with visual impairments.
 

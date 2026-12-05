@@ -18,7 +18,7 @@ While I’ve heard good pointers on self-advocacy and talking to the public abou
 
 (adapted from APHConnect website) Hannah Fairbairn discusses the problem with eye contact, smiling, and nodding for people with low vision. It may be confusing not knowing whether someone is responding or not, but learning self-advocacy by using a “speak up” style can help.   Learn about the need to grieve first, value oneself, and gain social confidence. Identify how to speak in a firm, positive, and specific way.
 
-# When You Can’t Believe Your Eyes: Self-Advocacy and Low Vision
+## When You Can’t Believe Your Eyes: Self-Advocacy and Low Vision
 
 <p class="yt-placeholder"><a class="yt" data-yt="bX4vNaJx8rE" href="https://www.youtube.com/watch?v=bX4vNaJx8rE">Play video: When You Can’t Believe Your Eyes: Self-Advocacy and Low Vision (APH)</a></p>
 

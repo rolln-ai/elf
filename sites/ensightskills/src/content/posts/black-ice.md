@@ -10,7 +10,7 @@ image: "/wp-content/uploads/2011/01/black-ice-vision-loss.jpg"
 imageAlt: "Personal story of person with vision loss falling on black ice."
 oldPath: "/black-ice/"
 ---
-![Personal story of person with vision loss falling on black ice.](/wp-content/uploads/2011/01/black-ice-vision-loss-300x199.jpg)As winter approaches I am reminded of a winter not long ago when I fell on the ice and separated my shoulder. Ouch! I never saw the ice and I was on the ground in a flash. Living with low vision can certainly be a challenge.
+As winter approaches I am reminded of a winter not long ago when I fell on the ice and separated my shoulder. Ouch! I never saw the ice and I was on the ground in a flash. Living with low vision can certainly be a challenge.
 
 At first, I thought my pride was the only thing hurt, but when I got to work and was sitting in a meeting I could really feel my arm and shoulder start to throb.
 

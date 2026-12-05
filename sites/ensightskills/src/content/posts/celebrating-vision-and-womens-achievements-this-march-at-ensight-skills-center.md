@@ -136,7 +136,7 @@ Ensight provides comprehensive vision rehabilitation services, working closely w
 
 You can contact Ensight Skills Center directly to learn more about available services and how to begin the intake process. Whether you are newly experiencing vision loss or have been living with visual impairment for years, the team can connect you with the right resources and support.
 
-# **Sources & References**
+## **Sources & References**
 
 The following sources were consulted in the preparation of this blog post:
 

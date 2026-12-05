@@ -46,7 +46,7 @@ Friendship has also shaped her understanding: “I have been friends with Penn f
 
 * * *
 
-# **The Hands-On Approach: Meet Melissa Workman, OTR/L**
+## **The Hands-On Approach: Meet Melissa Workman, OTR/L**
 
 Occupational therapists are the backbone of Ensight’s services, working directly with clients to improve their quality of life. Melissa Workman brings over 30 years of experience to her role, with specialized training in low-vision rehabilitation.
 
@@ -74,7 +74,7 @@ She explains, “Occupational therapists work with individuals from birth to 100
 
 * * *
 
-# **Decades of Dedication: Meet Cori Layton, OTR/L; SCLV**
+## **Decades of Dedication: Meet Cori Layton, OTR/L; SCLV**
 
 ![A Women's History Month promotional image featuring a bright yellow background with large black text reading 'Celebrating Women's History Month'. The bottom section features 'Celebrating Women's History Month: Meet Cori Layton, OTR/L, SCLV'. On the right side is a circular photo of a woman with shoulder-length gray hair and blue eyes, smiling at the camera. At the bottom of the image are three logos: ENSIGHT Skills Center Inc., an eye symbol for visual rehabilitation, and Curtis Strong Center for the visually impaired.](/wp-content/uploads/2025/03/481956730_1053855523455709_9146375096042472049_n.jpg)
 
@@ -116,7 +116,7 @@ Outside of work, Cori embodies the active, engaged lifestyle she helps her clien
 
 * * *
 
-# **Celebrating Women’s Leadership in Low-Vision Services**
+## **Celebrating Women’s Leadership in Low-Vision Services**
 
 As we continue to celebrate Women’s History Month, we’re proud to highlight the remarkable women who make Ensight Skills Center a beacon of hope and empowerment for those with visual impairments. From our visionary new ED to our dedicated occupational therapists with decades of combined experience, these women demonstrate how passion, expertise, and compassion can transform lives.
 

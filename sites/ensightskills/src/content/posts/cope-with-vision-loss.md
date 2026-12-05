@@ -10,7 +10,7 @@ image: "/wp-content/uploads/2017/07/Coping-with-Vision-Loss.png"
 imageAlt: "Learn about the support and tools available to those with low vision and vision impairment."
 oldPath: "/cope-with-vision-loss/"
 ---
-![Learn how to cope with vision loss and the available support and tools that are available.](/wp-content/uploads/2017/07/Coping-with-Vision-Loss-300x251.png)Some professionals have compared initial reactions to vision loss to the “stages of grief,” defined by Dr. Elisabeth Kubler-Ross, after the loss of a loved one—taking the person from denial to anger and depression, and finally, to acceptance. Navigating the various stages successfully begins with understanding how they affect you and those around you. With understanding comes the ability to straightforwardly address conflicts, ease your fears, and move forward.
+Some professionals have compared initial reactions to vision loss to the “stages of grief,” defined by Dr. Elisabeth Kubler-Ross, after the loss of a loved one—taking the person from denial to anger and depression, and finally, to acceptance. Navigating the various stages successfully begins with understanding how they affect you and those around you. With understanding comes the ability to straightforwardly address conflicts, ease your fears, and move forward.
 
 ## To help with this process, here are a few points for you to keep in mind:
 

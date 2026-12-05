@@ -10,7 +10,7 @@ image: "/wp-content/uploads/2011/01/lost-in-the-rain-vision.jpg"
 imageAlt: "Lost in the rain: a personal story with vision loss."
 oldPath: "/lost-in-the-rain/"
 ---
-![Lost in the rain: a personal story with vision loss.](/wp-content/uploads/2011/01/lost-in-the-rain-vision-300x169.jpg)I have worked in the field of blindness and visual impairment for the last 13 years, am the director of a visual rehabilitation center and have lived with low vision for the last 33 years, and yet, I still forget my tools and become lost! *What a day.*
+I have worked in the field of blindness and visual impairment for the last 13 years, am the director of a visual rehabilitation center and have lived with low vision for the last 33 years, and yet, I still forget my tools and become lost! *What a day.*
 
 I am on my way to an appointment and it is about 4:30, after the time change and raining. A better way of saying this is that dusk came early that day and seeing anything at that time of the day is difficult—add rain and oh boy! I asked the bus driver to drop me off at a different stop so that I would be closer to my destination; when I got off the bus, I did not recognize my location. I did know that the building I was going to was right past the stop light, so I began to walk up the road until I saw a light.
 

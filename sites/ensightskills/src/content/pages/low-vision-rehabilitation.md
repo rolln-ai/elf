@@ -7,7 +7,7 @@ updated: "2026-08-31T18:52:03+00:00"
 ---
 Low-vision rehabilitation FOR COLORADO
 
-# Help patients do more with the vision they have.
+## Help patients do more with the vision they have.
 
 Ensight partners with ophthalmologists and eye-care teams to help people keep reading, moving, working, and living independently—even when medical treatment cannot restore lost vision.
 
@@ -15,9 +15,9 @@ Ensight partners with ophthalmologists and eye-care teams to help people keep re
 
 [Denver and Boulder County Call (303) 757-4500](tel:+13037574500)
 
-[Northern Colorado Call (970) 407-9999](tel:+13037574500)
+[Northern Colorado Call (970) 407-9999](tel:+19704079999)
 
-[Weld County Call 970-353-9417](tel:+13037574500)
+[Weld County Call 970-353-9417](tel:+19703539417)
 
 Ensight complements ongoing medical eye care and communicates recommendations back to the referring practice.
 

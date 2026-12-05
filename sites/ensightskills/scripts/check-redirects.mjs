@@ -213,7 +213,7 @@ A pass means one of three outcomes:
 
 - A kept path answers 200 directly.
 - A 301 path answers exactly one 301 whose \`Location\` is the mapped page, and that page answers 200. No second redirect, and no homepage landing unless the old URL was the homepage.
-- A 410 path answers 410. Under `/wpa-stats-type/` it answers in place. Missing old files under `/wp-content/` and the few other retired URLs (the query forms of `/` and `/index.php`, `/ads.txt`, two stray ids, one FrontPage file) take one 301 to `/api/gone/`, which answers 410. Vercel runs server routes on a static site only for slash paths, so a file path cannot answer 410 in place.
+- A 410 path answers 410. Under \`/wpa-stats-type/\` it answers in place. Missing old files under \`/wp-content/\` and the few other retired URLs (the query forms of \`/\` and \`/index.php\`, \`/ads.txt\`, two stray ids, one FrontPage file) take one 301 to \`/api/gone/\`, which answers 410. Vercel runs server routes on a static site only for slash paths, so a file path cannot answer 410 in place.
 
 ## Where the paths came from
 

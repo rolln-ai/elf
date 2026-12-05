@@ -10,7 +10,7 @@ image: "/wp-content/uploads/2011/02/amd-risk-factors-prevention.jpg"
 imageAlt: "Learn how to prevent age-related macular degeneration"
 oldPath: "/what-can-i-do-about-it/"
 ---
-![Learn how to prevent age-related macular degeneration](/wp-content/uploads/2011/02/amd-risk-factors-prevention-289x300.jpg)You have control over some of the known risk factors for macular degeneration. If you have macular degeneration, a family history of AMD, or are in the “macular generation” (age 60 or above), you should be particularly attentive to these. However, it is most effective to take these steps well before you are at risk. Healthy habits, started young, will provide the most benefits.
+You have control over some of the known risk factors for macular degeneration. If you have macular degeneration, a family history of AMD, or are in the “macular generation” (age 60 or above), you should be particularly attentive to these. However, it is most effective to take these steps well before you are at risk. Healthy habits, started young, will provide the most benefits.
 
 **Stop Smoking**  
 Smoking increases your risk of developing macular degeneration two to 5 times! Tobacco appears to interfere with the absorption of [lutein](http://www.amd.org/site/PageServer?pagename=Glossary#Lutein "Glossary"), an important [antioxidant](http://www.amd.org/site/PageServer?pagename=Glossary#antioxidant "Glossary") that protects the retina. Smokers are likely to have low levels of lutein and they are at greater risk of developing macular degeneration than nonsmokers. So, if you’ve been trying to quit smoking, here’s another good reason to stop!

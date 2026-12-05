@@ -11,7 +11,7 @@ imageAlt: "10 summer safety tips on how to protect your eyes and vision."
 oldPath: "/protect-your-vision-this-summer/"
 ---
 For more than a century, New Yorkers have trusted Lighthouse International, a leading non-profit organization dedicated to fighting vision loss. Our services help people prevent—and overcome the challenges of vision impairment.  
-![10 summer safety tips on how to protect your eyes and vision.](/wp-content/uploads/2011/06/13179173_10154110418178774_2732126408237107245_n.png)
+
 
 ## Here are some important summer safety tips to protect your vision:
 

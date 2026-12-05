@@ -2,7 +2,20 @@
 import { Picture } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import GiveLadder from '../../components/GiveLadder.astro';
-import { give, photo, stillOn } from '../../lib/site';
+import ActionCard from '../../components/ActionCard.astro';
+import { give, site, photo, stillOn } from '../../lib/site';
+// Ensight's six ways to give, each with one action. One-time gifts go to the
+// PayPal campaign; the others start an email to Ensight's team, as Ensight's
+// own page asks.
+const ask = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
+const ways = [
+  { title: 'One-time donation', text: 'Make a secure one-time contribution in honor of our 25th Anniversary Campaign.', href: give.paypalUrl, go: 'Give on PayPal', label: 'Online', primary: true },
+  { title: 'Monthly giving', text: 'Become a sustaining donor and provide ongoing support throughout the year.', href: ask('Monthly giving'), go: 'Ask about monthly giving', label: 'Email our team' },
+  { title: 'Planned giving', text: 'Leave a lasting legacy through bequests in wills or trusts, retirement account beneficiary designations, life insurance policies, charitable gift annuities, or other estate-planning gifts.', href: ask('Planned giving'), go: 'Ask about planned giving', label: 'Email our team' },
+  { title: 'Corporate sponsorships and matching gifts', text: 'Businesses can partner with us through sponsorships, employee giving programs, or company matching gift opportunities.', href: ask('Corporate sponsorships and matching gifts'), go: 'Ask about sponsorships', label: 'Email our team' },
+  { title: 'In-kind donations', text: 'Support our programs with supplies, adaptive technology, equipment, services, or volunteer time.', href: ask('In-kind donations'), go: 'Ask about in-kind gifts', label: 'Email our team' },
+  { title: 'Memorial or tribute gifts', text: 'Honor a loved one or celebrate a special occasion through a meaningful gift.', href: ask('Memorial or tribute gifts'), go: 'Ask about tribute gifts', label: 'Email our team' },
+];
 const yearEnd = stillOn(give.yearEnd);
 ---
 <Base title="Donate" description="Donate to Ensight Skills Center: help people reclaim everyday life after vision loss. $25 helps put a talking watch or high-contrast kitchen tools into a client’s hands. Give through Ensight’s PayPal giving page.">
@@ -46,13 +59,8 @@ const yearEnd = stillOn(give.yearEnd);
   <section class="section" id="ways" aria-labelledby="ways-title">
     <div class="wrap">
       <h2 id="ways-title" class="section-title" style="margin-bottom:28px">Ways you can give</h2>
-      <ul class="roles">
-        <li class="role"><h3>One-time donation</h3><p>Make a secure one-time contribution in honor of our 25th Anniversary Campaign.</p></li>
-        <li class="role"><h3>Monthly giving</h3><p>Become a sustaining donor and provide ongoing support throughout the year.</p></li>
-        <li class="role"><h3>Planned giving</h3><p>Leave a lasting legacy through bequests in wills or trusts, retirement account beneficiary designations, life insurance policies, charitable gift annuities, or other estate-planning gifts.</p></li>
-        <li class="role"><h3>Corporate sponsorships and matching gifts</h3><p>Businesses can partner with us through sponsorships, employee giving programs, or company matching gift opportunities.</p></li>
-        <li class="role"><h3>In-kind donations</h3><p>Support our programs with supplies, adaptive technology, equipment, services, or volunteer time.</p></li>
-        <li class="role"><h3>Memorial or tribute gifts</h3><p>Honor a loved one or celebrate a special occasion through a meaningful gift.</p></li>
+      <ul class="cards cards--3">
+        {ways.map((w) => <ActionCard {...w} />)}
       </ul>
       <div class="callout" style="margin-top:40px">
         <h2>{give.campaign25.title}</h2>

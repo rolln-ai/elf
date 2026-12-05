@@ -14,6 +14,7 @@ body {
 }
 img, svg, video { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+a[href^="tel:"] { white-space: nowrap; }
 a:hover { text-decoration-thickness: 3px; }
 :focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 8px var(--sun); border-radius: 4px; }
 .on-ink :focus-visible, .ink-section :focus-visible { outline-color: var(--sun); box-shadow: 0 0 0 8px var(--ink); }
@@ -98,6 +99,7 @@ h2.section-title { font-size: var(--fs-h2); max-width: 24ch; }
   .hd__cta .hd__help { display: none; }
   .demo-note__long { display: none; }
   .demo-note__short { display: inline; }
+  .demo-note p { padding-block: 4px; }
 }
 /* Phones: logo and Menu on the first row; Volunteer and Donate share the
    second, so both are on screen at the top of every page. */
@@ -125,7 +127,13 @@ h2.section-title { font-size: var(--fs-h2); max-width: 24ch; }
 .hero__call a { font-family: var(--mono); font-weight: 700; font-size: 1.375rem; white-space: nowrap; }
 .hero__year { margin-top: 18px; padding: 12px 16px; border-left: 6px solid var(--sun); background: var(--sun-wash); font-size: 1.0625rem; max-width: 40ch; }
 .hero__photo img { aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 45%; }
+/* Small laptops and landscape tablets keep the side-by-side hero, so the
+   headline and buttons stay in the first view; it stacks below 900px. */
 @media (max-width: 1100px) {
+  .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+  .hero h1 { font-size: clamp(2.6rem, 4.6vw, 3.25rem); }
+}
+@media (max-width: 899px) {
   .hero__grid { grid-template-columns: 1fr; }
   .hero__photo { order: -1; }
   .hero__photo img { aspect-ratio: 1800 / 979; }
@@ -134,12 +142,14 @@ h2.section-title { font-size: var(--fs-h2); max-width: 24ch; }
   .hero { padding-top: 20px; }
   .hero h1 { font-size: 2.6rem; }
   .hero .lede { margin-top: 18px; }
-  .hero .ctas { margin-top: 24px; }
-  /* Get services takes the full row; Volunteer and Donate share the next one. */
-  .hero .ctas .btn { flex: 1 1 calc(50% - 6px); }
+  .hero .ctas { margin-top: 16px; gap: 10px; }
+  /* Get services takes the full row; Volunteer and Donate share the next one.
+     48px, like the header buttons, so all three fit the first phone screen. */
+  .hero .ctas .btn { flex: 1 1 calc(50% - 5px); min-height: var(--tap); }
   .hero .ctas .btn:first-child { flex-basis: 100%; }
   /* Keep the photo's caption to one line on phones (the kicker says 25 years). */
-  .hero__photo figcaption span + span { display: none; }
+  .hero__grid { gap: 20px; }
+  .hero__photo figcaption > span + span { display: none; }
   .hero__photo figcaption { padding-block: 10px 12px; }
   .hero .kicker { font-size: 0.9375rem; margin-bottom: 12px; }
   .hide-sm { display: none; }
@@ -192,17 +202,23 @@ h2.section-title { font-size: var(--fs-h2); max-width: 24ch; }
 .impact__label { display: block; margin-top: 10px; font-size: 1.25rem; max-width: 18ch; }
 .impact__close { margin-top: 36px; font-size: var(--fs-lede); max-width: 52ch; }
 @media (max-width: 900px) { .impact__grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 480px) { .impact__grid { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .impact__grid li { padding: 20px 12px 22px 0; } .impact__fig { font-size: 2.5rem; } .impact__label { font-size: 1.0625rem; } }
 
 /* Video */
 .video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #222; }
 .video img { width: 100%; height: 100%; object-fit: cover; }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.video__play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 28px 0 22px; border-radius: 999px; border: 3px solid var(--ink); background: var(--sun); color: var(--ink); font-weight: 800; font-size: 1.25rem; cursor: pointer; }
-.video__play svg { width: 22px; height: 22px; }
-.video__play:hover { background: #ffe14a; }
-.video-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
-@media (max-width: 1000px) { .video-grid { grid-template-columns: 1fr; } }
+/* The play control is a plate on the caption bar, never on the picture; its
+   ::after stretches over the whole frame so the picture is clickable too. */
+.video-frame { position: relative; }
+.frame--edge { border: 3px solid #fff; }
+.video-frame figcaption { align-items: center; justify-content: flex-start; gap: 12px 24px; padding: 16px 4px 18px; }
+.video__play { flex: none; display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 26px 0 20px; border-radius: 999px; border: 3px solid var(--sun); background: var(--sun); color: var(--ink); font-weight: 800; font-size: 1.1875rem; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.video__play::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-frame); }
+.video__play[hidden] { display: none; }
+.video__play svg { width: 20px; height: 20px; }
+.video-frame:hover .video__play { background: #ffe14a; }
+.video__title { font-size: 1.0625rem; line-height: 1.4; }
 
 /* Give ladder */
 .give__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
@@ -215,16 +231,17 @@ h2.section-title { font-size: var(--fs-h2); max-width: 24ch; }
 .freq input:checked + span { background: var(--sun); color: var(--ink); }
 .freq input:focus-visible + span { outline: 4px solid var(--sun); outline-offset: 3px; }
 .ladder { list-style: none; padding: 0; display: grid; gap: 12px; }
-.ladder a { display: grid; grid-template-columns: 6ch 1fr auto; align-items: center; gap: 20px; padding: 18px 22px; border: 3px solid #fff; border-radius: var(--radius); text-decoration: none; color: #fff; transition: background-color 150ms ease, color 150ms ease; }
+.ladder a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px; padding: 18px 22px; border: 3px solid #fff; border-radius: var(--radius); text-decoration: none; color: #fff; transition: background-color 150ms ease, color 150ms ease; }
 .ladder a:hover, .ladder a:focus-visible { background: var(--sun); color: var(--ink); border-color: var(--sun); }
-.ladder__amt { font-family: var(--mono); font-weight: 700; font-size: 2rem; line-height: 1; }
-.ladder__go { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+.ladder__amt { font-family: var(--mono); font-weight: 700; font-size: 2rem; line-height: 1; min-width: 4ch; white-space: nowrap; }
+.ladder__go { display: inline-flex; align-items: center; justify-self: start; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--sun); color: var(--ink); font-weight: 700; white-space: nowrap; }
+.ladder a:hover .ladder__go, .ladder a:focus-visible .ladder__go { background: var(--ink); color: #fff; }
 .ladder__per { display: block; font-family: var(--mono); font-size: 1rem; font-weight: 600; margin-top: 4px; }
 .ladder li.is-suggested a { border-color: var(--sun); }
 .ladder li.is-suggested .ladder__amt::after { content: " "; }
 .give__note { margin-top: 18px; }
 @media (max-width: 1000px) { .give__grid { grid-template-columns: 1fr; } }
-@media (max-width: 560px) { .ladder a { grid-template-columns: 5ch 1fr; } .ladder__go { grid-column: 2; } }
+@media (max-width: 560px) { .ladder a { grid-template-columns: auto 1fr; gap: 12px 16px; } .ladder__go { grid-column: 2; } }
 
 /* The 1101 sign (style-board 02) */
 .signs { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px; }
@@ -307,13 +324,17 @@ h2.section-title { font-size: var(--fs-h2); max-width: 24ch; }
 .program .prose { margin-top: 18px; }
 @media (max-width: 1000px) { .program { grid-template-columns: 1fr; } }
 
-/* Roles (volunteer) */
-.roles { list-style: none; padding: 0; display: grid; gap: 20px; }
-@media (min-width: 900px) { .roles { grid-template-columns: repeat(2, 1fr); } }
-.role { border: var(--rule); border-radius: var(--radius); padding: 24px; }
-.role h3 { font-size: var(--fs-h3); }
-.role p { margin-top: 10px; }
-.role .req { margin-top: 14px; padding: 10px 14px; background: var(--sun-wash); border-left: 6px solid var(--sun); font-size: 1.0625rem; }
+/* Action cards (volunteer roles, ways to give): a black band with the
+   brand mark and a label in place of a photo, then a whole-card link. */
+.card__band { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 18px; background: var(--ink); color: var(--sun); font-family: var(--mono); font-weight: 600; font-size: 0.9375rem; line-height: 1.25; text-transform: uppercase; letter-spacing: 0.02em; }
+.card__band .tile { flex: none; width: 30px; height: 44px; background: transparent; }
+.card__band .tile svg { width: 100%; }
+.card .req { padding: 10px 14px; background: var(--sun-wash); border-left: 6px solid var(--sun); font-size: 1.0625rem; }
+.card:hover .req, .card:focus-within .req { background: var(--paper); border-left-color: var(--ink); }
+.card__go--sun span { background: var(--sun); }
+.card--contact { background: var(--sun-wash); }
+.card--contact:hover, .card--contact:focus-within { background: var(--sun-wash); outline: none; }
+.card--contact .ctas { margin-top: auto; padding-top: 8px; }
 
 /* Staff */
 .staff { list-style: none; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }

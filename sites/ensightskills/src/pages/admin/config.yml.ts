@@ -88,7 +88,7 @@ collections:
         fields:
           - { name: intro, label: Introduction, widget: text }
           - { name: phone, label: Phone, widget: string }
-          - { name: groups, label: Groups, widget: list, fields: [{ name: name, label: Name, widget: string }, { name: roles, label: Roles, widget: list, fields: [{ name: id, label: "Anchor id", widget: string }, { name: name, label: Name, widget: string }, { name: text, label: Text, widget: text }, { name: requirements, label: Requirements, widget: text, required: false }] }] }
+          - { name: groups, label: Groups, widget: list, fields: [{ name: name, label: Name, widget: string }, { name: roles, label: Roles, widget: list, fields: [{ name: id, label: "Anchor id", widget: string }, { name: name, label: Name, widget: string }, { name: text, label: Text, widget: text }, { name: requirements, label: Requirements, widget: text, required: false }, { name: cta, label: "Button label (for example Ask about driving)", widget: string, required: false }] }] }
   - name: posts
     label: "Blog posts"
     folder: ${c}/posts

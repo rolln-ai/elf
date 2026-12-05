@@ -63,7 +63,7 @@ const graph = home ? [org, website, ...ld] : [org, ...ld];
     {image === '/og.jpg' && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@ensightskills" />
-    <script type="application/ld+json" set:html={JSON.stringify(graph.length === 1 ? graph[0] : graph)} />
+    <script type="application/ld+json" set:html={JSON.stringify(graph.length === 1 ? graph[0] : graph).replace(/</g, '\\u003c')} />
     <script is:inline>document.documentElement.classList.add('js')</script>
     <script src={`/js/site.js?v=${jsv}`} defer></script>
   </head>

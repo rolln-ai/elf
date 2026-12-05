@@ -52,7 +52,10 @@
     play && play.addEventListener('click', function (e) {
       e.preventDefault();
       var f = player(box.getAttribute('data-video'), box.getAttribute('data-title'));
-      box.replaceChildren(f);
+      // The player takes the picture's place; the plate (which also covers
+      // the picture) goes away so it cannot sit over the player.
+      (box.querySelector('[data-screen]') || box).replaceChildren(f);
+      play.hidden = true;
       f.focus();
     });
   });

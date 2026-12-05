@@ -1,0 +1,18 @@
+---
+// A whole-card link for cards without a photo (volunteer roles, ways to give):
+// a black band with the brand "i" and a small label, the title, Ensight's own
+// text, and a visible button-styled label. The title link stretches over the
+// card, like Card.astro.
+import Tile from './Tile.astro';
+interface Props { href: string; title: string; text: string; go: string; label: string; req?: string; id?: string; primary?: boolean }
+const { href, title, text, go, label, req, id, primary = false } = Astro.props;
+---
+<li class="card card--act" id={id}>
+  <div class="card__band"><Tile /><span>{label}</span></div>
+  <div class="card__body">
+    <h3><a href={href}>{title}</a></h3>
+    <p>{text}</p>
+    {req && <p class="req"><b>Requirements:</b> {req}</p>}
+    <p class:list={['card__go', { 'card__go--sun': primary }]} aria-hidden="true"><span>{go}</span></p>
+  </div>
+</li>

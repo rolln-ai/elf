@@ -1,14 +1,31 @@
 ---
+// One post in a list. The picture is the post's own photo: the frontmatter
+// image, or else a thumbnail of the first local image in the post body (made
+// by scripts/thumbs.mjs). The brand tile is the fallback for posts with no
+// picture at all.
 import type { CollectionEntry } from 'astro:content';
 import Tile from './Tile.astro';
 import { excerpt, longDate, authorName } from '../lib/site';
+import fs from 'node:fs';
+import { thumbPath, firstImageRe } from '../lib/thumb.mjs';
 interface Props { post: CollectionEntry<'posts'>; h?: 'h2' | 'h3' }
 const { post, h = 'h2' } = Astro.props;
 const H = h;
 const d = post.data;
+
+function bodyThumb(body = '') {
+  for (const m of body.matchAll(firstImageRe)) {
+    const src = m[1] ?? m[2];
+    if (!src?.startsWith('/')) continue;
+    const t = thumbPath(src);
+    if (fs.existsSync('public' + t)) return t;
+  }
+  return undefined;
+}
+const img = d.image || bodyThumb(post.body);
 ---
 <article class="post-row">
-  {d.image ? <img class="post-row__img" src={d.image} alt="" width="180" height="120" loading="lazy" decoding="async" /> : <Tile />}
+  {img ? <img class="post-row__img" src={img} alt="" width="180" height="120" loading="lazy" decoding="async" /> : <Tile />}
   <div>
     <H><a href={d.oldPath}>{d.title}</a></H>
     <p class="small"><time datetime={d.date.toISOString()}>{longDate(d.date)}</time>{d.author && <> · {authorName(d.author)}</>}</p>

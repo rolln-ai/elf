@@ -13,8 +13,8 @@ function page(status: 'success' | 'error', payload: Record<string, string>, orig
 <p>${status === 'success' ? 'Signed in. You can close this window.' : 'Sign-in failed. Close this window and try again.'}</p>
 <script nonce="${nonce}">
 (function () {
-  var origin = ${JSON.stringify(origin)};
-  var message = ${JSON.stringify(message)};
+  var origin = ${JSON.stringify(origin).replace(/</g, '\\u003c')};
+  var message = ${JSON.stringify(message).replace(/</g, '\\u003c')};
   function receive(e) {
     if (e.origin !== origin) return;
     window.removeEventListener('message', receive, false);

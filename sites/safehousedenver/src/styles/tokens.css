@@ -1,0 +1,195 @@
+/*
+ * SafeHouse Denver design tokens, v3. Elf Day 3, Dec 3, 2026.
+ * Source of truth: sites/safehousedenver/docs/v3/art-direction-v3.md
+ * ("The light is on": a dim plum ground on help pages, the house from their
+ * logo as the container, amber for calling the crisis line and nothing else).
+ * The font is self-hosted from /fonts/ (SIL OFL 1.1). No third-party requests.
+ * No gradients, shadows, blur or glow tokens exist on purpose.
+ */
+
+/* ---------- Font: Lexend, one family, made for easier reading under strain ---------- */
+@font-face {
+  font-family: "Lexend";
+  src: url("/fonts/lexend-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Lexend";
+  src: url("/fonts/lexend-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ---------- Colour: night. The default everywhere; help pages never leave it.
+ * A lit white screen in a dark room gives a reader away. `.night` re-applies
+ * these inside a day page (header, footer, strips, call bar). ---------- */
+:root,
+.night {
+  --ground: #1B0F21;        /* page ground */
+  --raised: #2A1733;        /* the house body, panels, inputs */
+  --tint: #2A1733;          /* quiet blocks */
+  --tint-strong: #3A2146;   /* hover and selected */
+  --purple: #8A4A95;        /* their brand purple: the roof, filled buttons. White on it: 6.0:1 */
+  --purple-deep: #74397F;   /* hover for purple fills */
+  --link: #DDBFE4;          /* links and labels: 10.6:1 on the ground */
+  --ink: #F7F0F9;           /* text: 16.4:1 */
+  --ink-2: #CDB9D4;         /* secondary text: 10.0:1 */
+  --brick: #F4AFA6;         /* form errors only */
+  --line: #54375F;          /* hairlines */
+  --line-strong: #9A82A3;   /* input borders: 5.3:1 */
+  --focus: #F7F0F9;
+  --focus-gap: #1B0F21;
+}
+:root {
+  color-scheme: dark;
+
+  /* Fixed colours: the same on both grounds */
+  --night: #1B0F21;
+  --night-deep: #120916;    /* the preview note */
+  --amber: #FFC759;         /* calling the crisis line, and nothing else. Plum on it: 11.6:1 */
+  --amber-deep: #F2B53F;
+  --on-amber: #1B0F21;
+  --on-purple: #FFFFFF;
+  --exit-bg: #F7F0F9;       /* quick exit: the one light object at the top of every page */
+  --exit-fg: #1B0F21;
+  --overlay-blank: #000000; /* the instant quick-exit blank */
+
+  /* ---------- Type ---------- */
+  --font: "Lexend", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+  /* Fluid from 390 to 1440. */
+  --text-display: clamp(2.125rem, 1.52rem + 2.48vw, 3.75rem);     /* 34 -> 60, the question and path headings */
+  --text-title: clamp(1.875rem, 1.46rem + 1.71vw, 3rem);          /* 30 -> 48, page h1 */
+  --text-section: clamp(1.375rem, 1.24rem + 0.57vw, 1.75rem);     /* 22 -> 28, h2 */
+  --text-heading: clamp(1.125rem, 1.08rem + 0.19vw, 1.25rem);     /* 18 -> 20, h3 */
+  --text-lead: clamp(1.125rem, 1.06rem + 0.29vw, 1.3125rem);      /* 18 -> 21 */
+  --text-choice: clamp(1.1875rem, 1.12rem + 0.29vw, 1.375rem);    /* 19 -> 22, the choices */
+  --text-body: clamp(1.0625rem, 1.04rem + 0.1vw, 1.125rem);       /* 17 -> 18 */
+  --text-label: 1rem;        /* 16 */
+  --text-small: 0.9375rem;   /* 15: nothing on the site is smaller */
+  --text-phone: clamp(2.125rem, 1.62rem + 2.1vw, 3.5rem);         /* 34 -> 56 */
+  --text-figure: clamp(2.5rem, 2.13rem + 1.52vw, 3.5rem);         /* 40 -> 56 */
+  --text-amount: clamp(1.375rem, 1.33rem + 0.19vw, 1.5rem);       /* 22 -> 24 */
+
+  --lh-display: 1.08;
+  --lh-title: 1.1;
+  --lh-section: 1.2;
+  --lh-heading: 1.3;
+  --lh-lead: 1.5;
+  --lh-body: 1.65;
+  --lh-label: 1.3;
+  --lh-small: 1.55;
+  --track-display: -0.03em;
+  --track-heading: -0.02em;
+
+  --weight-display: 700;
+  --weight-heading: 600;
+  --weight-lead: 400;
+  --weight-body: 400;
+  --weight-label: 600;
+  --weight-figure: 700;
+
+  --measure: 62ch;
+  --measure-lead: 40ch;
+
+  /* ---------- Space: 4px ladder ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  --gutter: clamp(1.25rem, 0.6rem + 2.67vw, 3rem);          /* 20 -> 48 */
+  --section: clamp(3.5rem, 2.76rem + 3.05vw, 5.5rem);       /* 56 -> 88 between sections */
+  --page-max: 75rem;                                        /* 1200 */
+  --text-col: 44rem;                                        /* reading column */
+
+  /* ---------- Corners ---------- */
+  --radius-small: 10px;   /* quick exit, inputs, small controls */
+  --radius-control: 14px; /* buttons */
+  --radius-panel: 18px;   /* the house body, panels */
+  --radius-pill: 999px;   /* the language switch only */
+
+  /* ---------- The house (their logo's mark) ---------- */
+  --roof-gap: 5px;
+  --eave: clamp(0.75rem, 0.4rem + 1.5vw, 1.375rem);      /* how far the roof overhangs the body */
+
+  /* ---------- Controls ---------- */
+  --tap: 3rem;          /* 48px minimum target */
+  --tap-large: 3.5rem;  /* 56px: Call and Donate */
+  --border: 1px;
+  --border-control: 2px;
+  --focus-width: 3px;
+  --focus-offset: 3px;
+  --callbar-height: 4.5rem;
+  --header-height: 3.5rem;
+  --header-height-wide: 4.5rem;
+
+  /* ---------- Motion: functional only ---------- */
+  --dur-press: 80ms;
+  --dur-state: 120ms;
+  --dur-page: 160ms;      /* the cross-fade between a choice and its page */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---------- Layers ---------- */
+  --z-callbar: 200;
+  --z-drawer: 300;
+  --z-exit: 2147483646;
+  --z-exit-overlay: 2147483647;
+}
+
+/* ---------- Colour: day. Community and long reading pages, only when the
+ * phone is not in dark mode. Nothing is stored and there is no toggle. ---------- */
+@media not (prefers-color-scheme: dark) {
+  body.day {
+    color-scheme: light;
+    --ground: #FAF6FB;
+    --raised: #FFFFFF;
+    --tint: #F1E7F4;
+    --tint-strong: #E3D2E8;
+    --link: #6B2C76;          /* 9.0:1 on the day ground */
+    --ink: #1B0F21;           /* 17.2:1 */
+    --ink-2: #5A4A61;         /* 7.6:1 */
+    --brick: #A32020;
+    --line: #DCCBE1;
+    --line-strong: #85748C;   /* 4.2:1 */
+    --focus: #1B0F21;
+    --focus-gap: #FAF6FB;
+  }
+  body.day .night {
+    color-scheme: dark;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-press: 0ms;
+    --dur-state: 0ms;
+    --dur-page: 0ms;
+  }
+}
+
+.figures,
+[data-figures] {
+  font-weight: var(--weight-figure);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+  box-shadow: 0 0 0 var(--focus-offset) var(--focus-gap); /* the gap colour, not a glow */
+}

@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import HelpAside from '../components/HelpAside.astro';
+import { site, page } from '../lib/data';
+import { mdInline } from '../lib/md';
+const p = page('in-kind-donations');
+const links = site.links as Record<string, string>;
+---
+
+<Base title={p.title} description={p.description} crumbs={[['In-Kind Donations', '/in-kind-donations/']]}>
+  <div class="wrap page-top reading">
+    <header class="page-head">
+      <p class="crumb">Get involved</p>
+      <h1 class="t-title">{p.headline}</h1>
+      <p class="t-voice" style="max-width:none">{p.lead}</p>
+    </header>
+    <section class="section rule-top" aria-labelledby="needs-h">
+      <h2 id="needs-h" class="t-heading">{p.needsHeading}</h2>
+      {
+        p.needs.map((n: { heading: string; text: string; items: string[] }) => (
+          <div style="margin-top:var(--space-6)">
+            <h3 style="font-size:1.1875rem">{n.heading}</h3>
+            {n.text && <p class="muted" style="margin-top:var(--space-1)">{n.text}</p>}
+            <ul style="margin-top:var(--space-2);columns:2 14rem;column-gap:var(--space-8)">{n.items.map((i) => <li>{i}</li>)}</ul>
+          </div>
+        ))
+      }
+    </section>
+    <section class="section rule-top" aria-labelledby="lists-h">
+      <h2 id="lists-h" class="t-heading">Wish lists</h2>
+      <ul class="links-list" style="margin-top:var(--space-4)">
+        {
+          p.wishlists.map((w: { label: string; key: string }) => (
+            <li>
+              <a href={links[w.key]} rel={links[w.key].startsWith('http') ? 'noopener noreferrer' : undefined}>{w.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    <section class="section rule-top" aria-labelledby="guide-h">
+      <h2 id="guide-h" class="t-heading">{p.guidelinesHeading}</h2>
+      <p style="margin-top:var(--space-2);font-weight:600">{p.guidelinesLead}</p>
+      <ul style="margin-top:var(--space-3)">{p.guidelines.map((g: string) => <li set:html={mdInline(g)} />)}</ul>
+      <p style="margin-top:var(--space-6)" set:html={mdInline(p.questions)} />
+      <p class="muted" style="margin-top:var(--space-4)">{p.thanks}</p>
+    </section>
+    <HelpAside />
+  </div>
+</Base>

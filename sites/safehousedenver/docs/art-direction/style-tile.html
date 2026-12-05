@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SafeHouse Denver style tile</title>
+<link rel="stylesheet" href="../../src/styles/tokens.css">
+<style>
+/* tokens.css points fonts at /fonts/. This static tile re-points them at the repo files. */
+@font-face{font-family:"Literata";src:url("../../public/fonts/literata-latin-wght-normal.woff2") format("woff2");font-weight:400 700;font-style:normal}
+@font-face{font-family:"Literata";src:url("../../public/fonts/literata-latin-wght-italic.woff2") format("woff2");font-weight:400 700;font-style:italic}
+@font-face{font-family:"Hanken Grotesk";src:url("../../public/fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2");font-weight:400 700;font-style:normal}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-ui);font-size:var(--text-body);line-height:var(--lh-body);font-weight:var(--weight-body)}
+a{color:var(--plum);text-underline-offset:.18em;text-decoration-thickness:1px}
+.wrap{max-width:var(--page-max);margin:0 auto;padding:0 var(--gutter)}
+.note{font-size:var(--text-small);line-height:var(--lh-small);color:var(--ink-2);margin:0}
+.kicker{font-size:var(--text-small);font-weight:600;color:var(--ink-2);margin:0 0 var(--space-4)}
+.voice{font-family:var(--font-voice)}
+h1,h2,h3{font-family:var(--font-voice);font-weight:var(--weight-voice);margin:0;text-wrap:balance}
+
+/* safety strip */
+.safety{background:var(--linen);border-bottom:1px solid var(--line)}
+.safety .wrap{display:flex;gap:var(--space-4);align-items:center;min-height:var(--space-10);padding-top:var(--space-2);padding-bottom:var(--space-2);padding-right:calc(var(--gutter) + 9.5rem)}
+.safety p{margin:0;font-size:var(--text-small);line-height:1.4}
+
+/* header */
+.head{border-bottom:1px solid var(--line)}
+.head .wrap{display:flex;align-items:center;gap:var(--space-6);min-height:var(--header-height)}
+.mark{font-family:var(--font-voice);font-weight:600;font-size:1.1875rem;letter-spacing:.01em;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+.mark span{color:var(--orchid)}
+.nav{display:flex;gap:var(--space-6);font-size:var(--text-label);font-weight:600}
+.nav a{color:var(--ink);text-decoration:none}
+.lang{display:inline-flex;border:var(--border-control) solid var(--line-strong);border-radius:var(--radius-pill);padding:2px;font-size:var(--text-small);font-weight:600}
+.lang span,.lang a{padding:var(--space-1) var(--space-3);border-radius:var(--radius-pill);text-decoration:none;color:var(--ink)}
+.lang [aria-current]{background:var(--thistle)}
+
+/* quick exit */
+.exit{position:absolute;top:var(--space-2);right:var(--gutter);z-index:5;display:inline-flex;align-items:center;gap:var(--space-2);min-height:2.75rem;padding:0 var(--space-4);background:var(--exit-bg);color:var(--exit-fg);border:0;border-radius:var(--radius-2);outline:2px solid var(--exit-ring);font:600 var(--text-label)/1 var(--font-ui)}
+.exit svg{width:14px;height:14px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-3);min-height:var(--tap);padding:0 var(--space-5);border-radius:var(--radius-3);font:600 var(--text-label)/1.2 var(--font-ui);text-decoration:none;border:var(--border-control) solid transparent}
+.btn--fill{background:var(--plum);color:var(--on-plum);min-height:var(--tap-large);padding:0 var(--space-6);font-size:1.0625rem}
+.btn--line{border-color:var(--line-strong);color:var(--ink);background:transparent}
+.btn--text{padding:0;min-height:var(--tap);color:var(--plum);text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+.btn .figures{font-size:1.125rem}
+
+/* hero */
+.hero{padding-top:var(--header-gap);padding-bottom:var(--section)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-16);align-items:end}
+.roof{display:block;width:min(100%,27rem);height:auto;margin:0 0 var(--space-6) -2px;color:var(--orchid)}
+.statement{font-size:var(--text-statement);line-height:var(--lh-statement);letter-spacing:var(--track-statement);max-width:var(--measure-statement)}
+.lede{font-family:var(--font-voice);font-size:var(--text-voice);line-height:var(--lh-voice);max-width:var(--measure-voice);margin:var(--space-6) 0 0}
+.call{border-top:1px solid var(--line);padding-top:var(--space-6)}
+.call .num{display:block;font-size:var(--text-phone);line-height:1.1;letter-spacing:-.01em;margin:var(--space-1) 0 var(--space-5);color:var(--ink);text-decoration:none}
+.call .row{display:flex;flex-wrap:wrap;gap:var(--space-3) var(--space-6);align-items:center}
+.call .note{margin-top:var(--space-5)}
+
+/* doors */
+.doors{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.door{display:block;padding:var(--space-6) var(--space-8) var(--space-8) 0;text-decoration:none;color:var(--ink)}
+.door + .door{padding-left:var(--space-8);border-left:1px solid var(--line)}
+.door h3{font-size:var(--text-heading);line-height:var(--lh-heading);letter-spacing:var(--track-heading)}
+.door p{margin:var(--space-2) 0 var(--space-4);color:var(--ink-2);font-size:var(--text-body)}
+.door .go{font-weight:600;color:var(--plum);text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+
+section.block{padding:var(--section) 0;border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--space-12) var(--space-8)}
+.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c12{grid-column:span 12}
+
+/* palette */
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-4)}
+.sw{border:1px solid var(--line);border-radius:var(--radius-3);overflow:hidden;background:var(--card)}
+.sw i{display:block;height:var(--space-16)}
+.sw div{padding:var(--space-3)}
+.sw b{display:block;font-size:var(--text-small);font-weight:600}
+.sw span{display:block;font-size:var(--text-small);color:var(--ink-2);line-height:1.4}
+.ratio{display:flex;height:var(--space-3);border-radius:var(--radius-1);overflow:hidden;margin-bottom:var(--space-5);border:1px solid var(--line)}
+
+/* type scale */
+.scale{margin:0;padding:0;list-style:none}
+.scale li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-4);align-items:baseline;padding:var(--space-4) 0;border-bottom:1px solid var(--line)}
+.scale li:first-child{border-top:1px solid var(--line)}
+.scale .meta{font-size:var(--text-small);color:var(--ink-2);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* donate panel */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-4);padding:var(--space-6)}
+.wallet{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3)}
+.wallet div{min-height:var(--tap);border:var(--border-control) dashed var(--line-strong);border-radius:var(--radius-3);display:flex;align-items:center;justify-content:center;font-size:var(--text-small);color:var(--ink-2)}
+.or{display:flex;align-items:center;gap:var(--space-3);font-size:var(--text-small);color:var(--ink-2);margin:var(--space-4) 0}
+.or:before,.or:after{content:"";flex:1;border-top:1px solid var(--line)}
+.freq{display:inline-flex;border:var(--border-control) solid var(--line-strong);border-radius:var(--radius-pill);padding:3px;margin-bottom:var(--space-4);font-weight:600;font-size:var(--text-label)}
+.freq span{padding:var(--space-2) var(--space-5);border-radius:var(--radius-pill)}
+.freq .on{background:var(--ink);color:var(--paper)}
+.ladder{display:grid;gap:var(--space-2);margin:0;padding:0;list-style:none}
+.ladder li{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:var(--space-4);align-items:center;min-height:var(--tap-large);padding:var(--space-3) var(--space-4);border:var(--border-control) solid var(--line-strong);border-radius:var(--radius-3)}
+.ladder .amt{font-size:var(--text-amount);line-height:1}
+.ladder .imp{font-size:var(--text-small);line-height:1.4;color:var(--ink-2)}
+.ladder .imp b{display:block;color:var(--ink);font-weight:600;font-size:var(--text-label)}
+.ladder .sel{background:var(--thistle);border-color:var(--plum);border-width:2px}
+.credit{margin:var(--space-4) 0;padding:var(--space-3) var(--space-4);background:var(--linen);border-radius:var(--radius-2);font-size:var(--text-small);line-height:1.5}
+.panel .btn--fill{width:100%}
+
+/* ladders */
+.steps{display:flex;align-items:flex-end;gap:var(--space-3);flex-wrap:wrap}
+.steps div{text-align:center;font-size:var(--text-small);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.steps i{display:block;background:var(--thistle);border:1px solid var(--line-strong);margin:0 auto var(--space-2)}
+.radii i{width:var(--space-16);height:var(--space-12);background:var(--card);border:var(--border-control) solid var(--plum)}
+
+/* news list */
+.news{margin:0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+.news li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:var(--space-4);padding:var(--space-4) 0;border-bottom:1px solid var(--line);align-items:baseline}
+.news time{font-size:var(--text-small);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.news a{font-family:var(--font-voice);font-size:var(--text-heading);line-height:var(--lh-heading);font-weight:500;color:var(--ink);text-decoration:none}
+
+/* night sample: the same tokens under prefers-color-scheme: dark, shown here by hand */
+.night{--paper:#1B141E;--card:#251B29;--linen:#15101A;--ink:#EFE7EC;--ink-2:#BDB0C0;--plum:#D9B3DE;--on-plum:#1B141E;--line:#3E3143;--line-strong:#8F7F93;--orchid:#B98AC2;background:var(--paper);color:var(--ink);border-radius:var(--radius-4);padding:var(--space-8) var(--space-6)}
+.night h3{font-size:var(--text-title);line-height:var(--lh-title);letter-spacing:var(--track-title);max-width:16ch}
+.night p{color:var(--ink-2);max-width:34ch}
+
+/* sticky call bar (drawn in flow on this tile) */
+.callbar{display:none}
+
+h2.t{font-size:var(--text-title);line-height:var(--lh-title);letter-spacing:var(--track-title);margin-bottom:var(--space-8)}
+h3.s{font-family:var(--font-ui);font-size:var(--text-label);font-weight:600;margin:0 0 var(--space-4)}
+.foot{background:var(--linen);border-top:1px solid var(--line);padding:var(--space-8) 0 var(--space-12)}
+.top{position:relative}
+
+@media (max-width: 860px){
+  .nav,.safety .long{display:none}
+  .safety .wrap{padding-right:calc(var(--gutter) + 10.5rem);min-height:3.75rem}
+  .hero-grid{grid-template-columns:1fr;gap:var(--space-10)}
+  .doors{grid-template-columns:1fr}
+  .door,.door + .door{padding:var(--space-5) 0;border-left:0;border-bottom:1px solid var(--line)}
+  .door p{margin-bottom:var(--space-2)}
+  .c5,.c6,.c7{grid-column:span 12}
+  .swatches{grid-template-columns:repeat(2,1fr)}
+  .scale li{grid-template-columns:1fr}
+  .scale .meta{text-align:left}
+  .news li{grid-template-columns:1fr;gap:0}
+  .call .hide-phone{display:none}
+  .callbar{display:flex;gap:var(--space-3);align-items:center;position:sticky;bottom:0;z-index:4;background:var(--paper);border-top:1px solid var(--line-strong);padding:var(--space-3) var(--gutter)}
+  .callbar .btn--fill{flex:1}
+  .callbar .btn--line{min-height:var(--tap-large)}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <button class="exit" type="button">Leave this site
+    <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+  </button>
+  <div class="safety"><div class="wrap">
+    <p><strong>Websites leave a trail.</strong> <a href="#">Browse more safely</a>.<span class="long"> In danger now? Call 911.</span></p>
+  </div></div>
+  <header class="head"><div class="wrap">
+    <a class="mark" href="#">SafeHouse <span>Denver</span></a>
+    <nav class="nav" aria-label="Sample navigation"><a href="#">Get help</a><a href="#">Services</a><a href="#">Get involved</a><a href="#">About</a><a href="#">Donate</a></nav>
+    <span class="lang" aria-label="Language"><span aria-current="true">English</span><a href="#" lang="es">Español</a></span>
+  </div></header>
+</div>
+
+<main>
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <svg class="roof" viewBox="0 0 432 60" fill="none" aria-hidden="true"><path d="M1 59 L150 2 L431 59" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></svg>
+        <h1 class="statement">You will be heard, believed and supported.</h1>
+        <p class="lede">When someone calls our Crisis Line, they speak to a SafeHouse Domestic Violence Advocate.</p>
+      </div>
+      <div class="call">
+        <p class="kicker">24-Hour Crisis Line</p>
+        <a class="num figures" href="tel:+13033189989">(303) 318-9989</a>
+        <div class="row">
+          <a class="btn btn--fill hide-phone" href="tel:+13033189989">Call 24/7</a>
+          <a class="btn btn--text" href="#">What happens when you call</a>
+        </div>
+        <p class="note">100% free of charge to survivors. If you are in immediate danger, call 911.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="doors">
+      <a class="door" href="#"><h3>I’m experiencing abuse</h3><p>Speak to an advocate, or plan for safety if you are not ready to leave.</p><span class="go">Get help</span></a>
+      <a class="door" href="#"><h3>Someone I know is experiencing abuse</h3><p>How to listen, and what to offer.</p><span class="go">Help someone</span></a>
+      <a class="door" href="#"><h3>Support SafeHouse</h3><p>Your gift of $100 covers 1 night of emergency shelter.</p><span class="go">Ways to give</span></a>
+    </div>
+  </div>
+
+  <div class="callbar">
+    <a class="btn btn--fill" href="tel:+13033189989">Call 24/7 <span class="figures">(303) 318-9989</span></a>
+  </div>
+
+  <section class="block"><div class="wrap">
+    <h2 class="t">Colour</h2>
+    <div class="ratio" aria-hidden="true"><i style="flex:70;background:var(--paper)"></i><i style="flex:8;background:var(--linen)"></i><i style="flex:14;background:var(--ink)"></i><i style="flex:5;background:var(--plum)"></i><i style="flex:2;background:var(--thistle)"></i><i style="flex:1;background:var(--orchid)"></i></div>
+    <div class="swatches">
+      <div class="sw"><i style="background:var(--paper)"></i><div><b>Paper #FAF6F1</b><span>Page ground. 70%</span></div></div>
+      <div class="sw"><i style="background:var(--ink)"></i><div><b>Ink #281A2C</b><span>Text. 15.3:1 on paper</span></div></div>
+      <div class="sw"><i style="background:var(--plum)"></i><div><b>Plum #5E2B66</b><span>The one filled action, links. 9.7:1</span></div></div>
+      <div class="sw"><i style="background:var(--orchid)"></i><div><b>Orchid #8A4A95</b><span>Their purple. Logo and the roofline only</span></div></div>
+      <div class="sw"><i style="background:var(--linen)"></i><div><b>Linen #F1EAE3</b><span>Safety strip, footer. 8%</span></div></div>
+      <div class="sw"><i style="background:var(--card)"></i><div><b>Card #FFFDFA</b><span>Forms and the donate panel</span></div></div>
+      <div class="sw"><i style="background:var(--thistle)"></i><div><b>Thistle #EDE2EE</b><span>Selected state only</span></div></div>
+      <div class="sw"><i style="background:var(--ink-2)"></i><div><b>Ink 2 #55465A</b><span>Captions. 8.1:1 on paper</span></div></div>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <h2 class="t">Type</h2>
+    <ul class="scale">
+      <li><span class="voice" style="font-size:var(--text-statement);line-height:var(--lh-statement);letter-spacing:var(--track-statement);font-weight:500">Reclaiming hope</span><span class="meta">Statement · Literata 500 · 34 to 58 · 1.1 · −0.015em</span></li>
+      <li><span class="voice" style="font-size:var(--text-title);line-height:var(--lh-title);letter-spacing:var(--track-title);font-weight:500">Speaking to an Advocate</span><span class="meta">Title · Literata 500 · 28 to 42 · 1.14</span></li>
+      <li><span class="voice" style="font-size:var(--text-heading);line-height:var(--lh-heading);font-weight:500">Safety during an explosive incident</span><span class="meta">Heading · Literata 500 · 21 to 25 · 1.25</span></li>
+      <li><span class="voice" style="font-size:var(--text-voice);line-height:var(--lh-voice)"><em>You are not alone; help is available.</em></span><span class="meta">Voice · Literata 400, italic for quotes · 19 to 22 · 1.45</span></li>
+      <li><span>Survivors can receive counseling or shelter services, housing referrals, or immediate emotional support.</span><span class="meta">Body · Hanken Grotesk 400 · 17 to 18 · 1.6</span></li>
+      <li><span style="font-weight:600;font-size:var(--text-label)">Call the Crisis Line · Línea de crisis las 24 horas</span><span class="meta">Label · Hanken Grotesk 600 · 16 · 1.3</span></li>
+      <li><span class="figures" style="font-size:var(--text-amount)">$1,000 · $2,500 · (303) 318-9989 · 7,761</span><span class="meta">Figures · Hanken Grotesk 600 · tabular, lining</span></li>
+    </ul>
+  </div></section>
+
+  <section class="block"><div class="wrap"><div class="cols">
+    <div class="c6">
+      <h2 class="t">Donate panel</h2>
+      <div class="panel">
+        <div class="wallet"><div>Apple Pay slot</div><div>Google Pay slot</div></div>
+        <div class="or">or choose an amount</div>
+        <div class="freq" role="group" aria-label="Frequency"><span class="on">One time</span><span>Monthly</span></div>
+        <ul class="ladder">
+          <li><span class="amt figures">$50</span><span class="imp"><b>Answers the call for help.</b>1 hour of support on our 24-hour Crisis &amp; Information Line.</span></li>
+          <li class="sel"><span class="amt figures">$100</span><span class="imp"><b>Opens the door to safety.</b>1 night of emergency shelter for a survivor fleeing violence.</span></li>
+          <li><span class="amt figures">$250</span><span class="imp"><b>Builds connection and healing for teens.</b>A group session for teen survivors.</span></li>
+          <li><span class="amt figures">$500</span><span class="imp"><b>Secures a week of refuge.</b>A one week stay at our Extended Stay Program.</span></li>
+        </ul>
+        <p class="credit"><strong>Get 25% of your donation back.</strong> Most monetary donations of $100 or more qualify for the Colorado Homeless Contribution Tax Credit.</p>
+        <a class="btn btn--fill" href="#">Donate <span class="figures">$100</span></a>
+      </div>
+    </div>
+    <div class="c6">
+      <h2 class="t">Controls</h2>
+      <h3 class="s">One filled button per view</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center;margin-bottom:var(--space-10)">
+        <a class="btn btn--fill" href="#">Call 24/7</a>
+        <a class="btn btn--line" href="#">Safety planning</a>
+        <a class="btn btn--text" href="#">Resources</a>
+      </div>
+      <h3 class="s">Spacing, 4px base</h3>
+      <div class="steps" style="margin-bottom:var(--space-10)">
+        <div><i style="width:4px;height:4px"></i>4</div><div><i style="width:8px;height:8px"></i>8</div><div><i style="width:12px;height:12px"></i>12</div><div><i style="width:16px;height:16px"></i>16</div><div><i style="width:24px;height:24px"></i>24</div><div><i style="width:32px;height:32px"></i>32</div><div><i style="width:48px;height:48px"></i>48</div><div><i style="width:64px;height:64px"></i>64</div><div><i style="width:96px;height:96px"></i>96</div>
+      </div>
+      <h3 class="s">Radius</h3>
+      <div class="steps radii" style="margin-bottom:var(--space-10)">
+        <div><i style="border-radius:4px"></i>4 tag</div><div><i style="border-radius:8px"></i>8 input</div><div><i style="border-radius:12px"></i>12 button</div><div><i style="border-radius:16px"></i>16 panel</div><div><i style="border-radius:999px"></i>pill toggle</div>
+      </div>
+      <h3 class="s">Night, when the phone is in dark mode</h3>
+      <div class="night">
+        <h3>You are not alone; help is available.</h3>
+        <p>For confidential support, you can contact the 24-Hour Crisis Line.</p>
+        <a class="btn btn--fill" href="#">Call 24/7 <span class="figures">(303) 318-9989</span></a>
+      </div>
+    </div>
+  </div></div></section>
+
+  <section class="block"><div class="wrap">
+    <h2 class="t">News list</h2>
+    <ul class="news">
+      <li><time>Sample date</time><a href="#">Post titles from their News/Blog sit here, one per row</a></li>
+      <li><time>Sample date</time><a href="#">No thumbnails, no cards, no excerpts on the index</a></li>
+    </ul>
+  </div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p class="note">Style tile for the Elf Day 3 art direction, Dec 3, 2026. Sentences are SafeHouse Denver’s own, from safehouse-denver.org. Literata and Hanken Grotesk, both SIL OFL, served from this repo. The wordmark above is set in type as a stand-in; the build uses their logo file.</p>
+</div></footer>
+
+</body>
+</html>

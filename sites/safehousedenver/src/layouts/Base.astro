@@ -1,0 +1,113 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Notice from '../components/Notice.astro';
+import FixedTools from '../components/FixedTools.astro';
+import CallBar from '../components/CallBar.astro';
+import { site, safety } from '../lib/data';
+import { indexable } from '../lib/indexing';
+import exitScript from '../scripts/quick-exit.inline.js?raw';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: 'en' | 'es';
+  /** The same page in the other language, when one exists. */
+  altHref?: string;
+  jsonLd?: Record<string, unknown>[];
+  crumbs?: [string, string][];
+  noCanonical?: boolean;
+  noindex?: boolean;
+  /** Pages whose own submit/donate button leads: the call bar button is an outline there. */
+  quietCallbar?: boolean;
+  /** 'night': the dim plum ground of the help pages, whatever the phone's setting. 'day': community and reading pages (pale lilac unless the phone is in dark mode). */
+  ground?: 'night' | 'day';
+}
+
+const { title, description, lang = 'en', altHref, jsonLd = [], crumbs = [], noCanonical = false, noindex: forceNoindex = false, quietCallbar = false, ground = 'day' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogUrl = new URL('/og/home.png', Astro.site);
+const demo = !indexable;
+const noindex = demo || forceNoindex;
+const fullTitle = title.includes('SafeHouse Denver') ? title : `${title} | SafeHouse Denver`;
+const es = lang === 'es';
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  '@id': 'https://www.safehouse-denver.org/#org',
+  name: site.name,
+  url: 'https://www.safehouse-denver.org/',
+  logo: new URL('/icon-512.png', Astro.site).href,
+  description: site.summary,
+  foundingDate: '1977',
+  telephone: site.infoLine.tel,
+  contactPoint: [
+    { '@type': 'ContactPoint', contactType: 'crisis line', telephone: site.crisisLine.tel, hoursAvailable: 'Mo-Su 00:00-23:59', availableLanguage: ['English', 'Spanish'] },
+    { '@type': 'ContactPoint', contactType: 'customer support', telephone: site.infoLine.tel },
+  ],
+  areaServed: { '@type': 'City', name: 'Denver, Colorado' },
+  sameAs: Object.values(site.social),
+};
+const breadcrumbs = crumbs.length
+  ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ...crumbs].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(path, Astro.site).href })) }]
+  : [];
+const ld = [org, ...breadcrumbs, ...jsonLd];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="referrer" content="no-referrer" />
+    {!noCanonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="preload" href="/fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+    <meta name="theme-color" content="#1B0F21" />
+    <meta name="color-scheme" content={ground === 'night' ? 'dark' : 'dark light'} />
+    <link rel="alternate" type="application/rss+xml" title="SafeHouse Denver News" href="/news/rss.xml" />
+    {altHref && <link rel="alternate" hreflang={es ? 'en' : 'es'} href={new URL(altHref, Astro.site)} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SafeHouse Denver" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {!noCanonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="You will be heard, believed and supported. SafeHouse Denver, 24-hour crisis line (303) 318-9989." />
+    <meta property="og:locale" content={es ? 'es_US' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogUrl} />
+    <script is:inline set:html={exitScript} />
+    {/* The one moving thing: a short cross-fade between help pages (choice to path and back). Both pages must opt in, so it never runs into or out of the community side. Off with reduced motion. */}
+    {ground === 'night' && <style is:inline>{`@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}`}</style>}
+    {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
+  </head>
+  <body class={`has-callbar ${ground}`}>
+    <nav class="skip-links" aria-label={es ? 'Atajos' : 'Skip links'}>
+      <a class="skip-exit" href={safety.exitUrl} rel="nofollow noreferrer" data-quick-exit>{es ? 'Salir del sitio ahora (Escape dos veces)' : 'Quick exit: leave this site now (press Escape twice)'}</a>
+      <a class="skip" href={`tel:${site.crisisLine.tel}`}>{es ? 'Llamar a la línea de crisis' : 'Call the crisis line'} <span class="tnum">{site.crisisLine.display}</span></a>
+      <a class="skip" href="#main">{es ? 'Ir al contenido' : 'Skip to content'}</a>
+    </nav>
+    <div class="exit-overlay" aria-hidden="true"></div>
+    <FixedTools lang={lang} />
+    <Notice lang={lang} demo={demo} />
+    <Header lang={lang} altHref={altHref} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <CallBar lang={lang} quiet={quietCallbar} />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

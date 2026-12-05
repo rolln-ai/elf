@@ -1,0 +1,72 @@
+/* Concept A, "The light is on": a dim plum app, the logo's house as the container, one amber window = call. */
+@font-face { font-family: Lexend; src: url("../../../public/fonts/lexend-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; }
+:root { --g: #1B0F21; --panel: #2A1733; --row: #3A2146; --line: #54375F; --ink: #F7F0F9; --ink2: #CDB9D4; --purple: #8A4A95; --lilac: #DDBFE4; --lamp: #FFC759; }
+html { font-family: Lexend, sans-serif; background: var(--g); color: var(--ink); -webkit-font-smoothing: antialiased; }
+body { min-height: 100vh; padding-bottom: 88px; }
+a { color: inherit; text-decoration: none; }
+.demo { background: #120916; color: var(--ink2); font-size: 13px; padding: 7px 20px; }
+.demo u { color: var(--ink); }
+.safety { font-size: 14px; line-height: 1.45; color: var(--ink2); padding: 10px 150px 10px 20px; border-bottom: 1px solid var(--line); }
+.safety b { color: var(--ink); font-weight: 600; }
+.safety u { color: var(--lilac); }
+.exit { position: fixed; top: 8px; right: 12px; background: #F7F0F9; color: #1B0F21; font-weight: 700; font-size: 15px; padding: 12px 14px; border-radius: 10px; z-index: 9; }
+.bar { display: flex; align-items: center; gap: 16px; padding: 14px 20px; }
+.bar img { height: 34px; filter: brightness(0) invert(1); }
+.bar .sp { flex: 1; }
+.bar .lang { font-size: 14px; color: var(--ink2); border: 1px solid var(--line); border-radius: 99px; padding: 6px 12px; }
+.bar .lang b { color: var(--ink); font-weight: 600; }
+.bar .menu { font-size: 15px; font-weight: 600; }
+.bar nav { display: none; gap: 28px; font-size: 15px; color: var(--ink2); }
+.wrap { padding: 12px 20px 0; max-width: 1200px; margin: 0 auto; }
+h1 { font-size: 34px; line-height: 1.08; font-weight: 700; letter-spacing: -0.03em; text-wrap: balance; }
+.house { margin-top: 22px; }
+.roof { height: 44px; background: var(--purple); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.rooms { margin: 5px 12px 0; background: var(--panel); border-radius: 0 0 18px 18px; overflow: hidden; }
+.rooms a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 62px; padding: 12px 18px; font-size: 19px; font-weight: 500; letter-spacing: -0.01em; border-top: 1px solid var(--line); }
+.rooms a:first-child { border-top: 0; }
+.rooms a i { font-style: normal; color: var(--lilac); font-size: 20px; }
+.rooms a.give { color: var(--ink2); }
+.under { margin: 18px 12px 0; font-size: 15px; line-height: 1.5; color: var(--ink2); }
+.under u { color: var(--lilac); }
+.callbar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px 16px; background: var(--g); border-top: 1px solid var(--line); }
+.call { display: flex; justify-content: center; align-items: center; gap: 10px; min-height: 56px; background: var(--lamp); color: #1B0F21; font-weight: 700; font-size: 18px; border-radius: 14px; }
+.side { display: none; }
+/* path screen */
+.back { display: inline-block; font-size: 15px; color: var(--lilac); padding: 10px 0; }
+.kicker { font-size: 14px; color: var(--lilac); font-weight: 600; margin-bottom: 8px; }
+.lead { font-size: 18px; line-height: 1.5; color: var(--ink2); margin-top: 14px; max-width: 34em; }
+.rooms.pad { padding: 20px 18px 22px; }
+.rooms .num { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; display: block; }
+.rooms .small { font-size: 15px; color: var(--ink2); line-height: 1.5; margin-top: 4px; }
+.rooms .call { margin-top: 16px; }
+h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 34px 0 6px; }
+ol { list-style: none; padding: 0; counter-reset: s; }
+ol li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); font-size: 17px; line-height: 1.55; color: var(--ink); }
+ol li::before { content: counter(s); width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--purple); color: var(--lilac); display: grid; place-items: center; font-weight: 600; font-size: 15px; }
+@media (min-width: 900px) {
+  body { padding-bottom: 0; }
+  .callbar { display: none; }
+  .demo, .safety { padding-left: 48px; }
+  .safety { padding-right: 420px; }
+  .exit { right: 24px; }
+  .bar { padding: 22px 48px; }
+  .bar img { height: 46px; }
+  .bar nav { display: flex; }
+  .bar .menu { display: none; }
+  .wrap { padding: 28px 48px 0; display: grid; grid-template-columns: minmax(0, 620px) 1fr; gap: 96px; align-items: start; }
+  h1 { font-size: 60px; }
+  .roof { height: 76px; }
+  .rooms { margin: 6px 22px 0; }
+  .rooms a { min-height: 70px; font-size: 22px; padding: 14px 26px; }
+  .under { margin-left: 22px; }
+  .side { display: block; padding-top: 110px; }
+  .side .k { font-size: 15px; color: var(--lilac); font-weight: 600; }
+  .side .n { font-size: 56px; font-weight: 700; letter-spacing: -0.03em; margin-top: 6px; display: block; }
+  .side .call { display: inline-flex; padding: 0 28px; margin-top: 20px; }
+  .side p { font-size: 17px; line-height: 1.55; color: var(--ink2); margin-top: 22px; max-width: 26em; }
+  .side .voice { font-size: 24px; line-height: 1.3; color: var(--ink); font-weight: 500; letter-spacing: -0.015em; }
+  .rooms .num { font-size: 48px; }
+  .rooms.pad { padding: 28px 26px 30px; }
+  .rooms.pad .call { display: inline-flex; padding: 0 28px; }
+}

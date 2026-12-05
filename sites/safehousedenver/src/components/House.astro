@@ -1,0 +1,33 @@
+---
+// The house from SafeHouse Denver's logo, as flat geometry: a triangle roof at
+// the logo's pitch (a quarter as tall as it is wide) floating over a body.
+// Whatever it holds (the choices, a path's first step, a section's pages), its
+// last row is the amber call: the lit window. call="911" lights it for 911,
+// call="none" leaves it out (the donate panel has its own door).
+import { site } from '../lib/data';
+interface Props {
+  call?: 'crisis' | '911' | 'none';
+  lang?: 'en' | 'es';
+  class?: string;
+}
+const { call = 'crisis', lang = 'en', class: cls } = Astro.props;
+const es = lang === 'es';
+---
+
+<div class:list={['house', cls]}>
+  <div class="house__roof" aria-hidden="true"></div>
+  <div class="house__body">
+    <slot />
+    {
+      call === 'crisis' ? (
+        <a class="house__call" href={`tel:${site.crisisLine.tel}`}>
+          <span>{es ? 'Llamar 24/7' : 'Call 24/7'}</span> <strong class="tnum">{site.crisisLine.display}</strong>
+        </a>
+      ) : call === '911' ? (
+        <a class="house__call" href="tel:911">
+          <span>{es ? 'Llamar al' : 'Call'}</span> <strong class="tnum">911</strong>
+        </a>
+      ) : null
+    }
+  </div>
+</div>

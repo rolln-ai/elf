@@ -1,0 +1,143 @@
+---
+// One-page donate flow (playbook Top-10 #5–8). Payment stays on SafeHouse
+// Denver's own DonorPerfect forms: this page helps people choose, then hands
+// them to the right form (one-time or Sustainers of Hope monthly). SafeHouse's
+// DonorPerfect forms take cards; Apple Pay and Google Pay are not switched on
+// there, so the page says so instead of showing wallet buttons
+// (docs/research-notes.md, item 7).
+import Base from '../layouts/Base.astro';
+import { site, donate as d, money } from '../lib/data';
+import { md, mdInline } from '../lib/md';
+const open = d.ladder.filter((l) => l.amount <= 500);
+const more = d.ladder.filter((l) => l.amount > 500);
+const o = d.other;
+// The panel is the house (roof above it); "Continue to give" is its door.
+// The panel comes after the page head in the DOM (heading order); CSS puts it
+// in the right-hand column at desktop width.
+---
+
+<Base title="Donate" description={d.description} crumbs={[['Donate', '/donate/']]} quietCallbar>
+  <div class="wrap page-top donate-layout">
+    <header class="page-head donate-head">
+      <h1 class="t-title">{d.title}</h1>
+      <p class="donate-head__lead">Gifts of any amount are appreciated and impactful.</p>
+    </header>
+
+    <div class="house house--panel">
+    <div class="house__roof" aria-hidden="true"></div>
+    <section class="panel house__body" data-donate data-default={d.defaultAmount} data-pct={d.hctc.percent} data-min={d.hctc.minimum} data-once={site.links.donate} data-monthly={site.links.monthly} aria-label="Make a gift">
+      <fieldset>
+        <legend class="sr-only">How often</legend>
+        <div class="freq">
+          <label><input type="radio" name="frequency" value="once" checked /><span>One time</span></label>
+          <label><input type="radio" name="frequency" value="monthly" /><span>Monthly</span></label>
+        </div>
+        <p class="freq-note" data-freq-note hidden><strong>Become a Sustainer of Hope.</strong> <span data-every>Every month until you cancel.</span></p>
+      </fieldset>
+      <fieldset class="panel__amounts">
+        <legend>Choose an amount</legend>
+        <ul class="ladder">
+          {
+            open.map((l) => (
+              <li>
+                <button type="button" class="amount" data-amount={l.amount} aria-pressed={l.amount === d.defaultAmount ? 'true' : 'false'}>
+                  <span class="amount__value figures">{money(l.amount)}</span>
+                  <span class="amount__line">{l.headline}</span>
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+        <details class="more-amounts">
+          <summary>More amounts</summary>
+          <ul class="ladder">
+            {
+              more.map((l) => (
+                <li>
+                  <button type="button" class="amount" data-amount={l.amount} aria-pressed="false">
+                    <span class="amount__value figures">{money(l.amount)}</span>
+                    <span class="amount__line">{l.headline}</span>
+                  </button>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="field">
+            <label for="other-amount">Other amount</label>
+            <div class="money-input"><span aria-hidden="true">$</span><input id="other-amount" class="tnum" inputmode="decimal" autocomplete="off" /></div>
+          </div>
+        </details>
+      </fieldset>
+      <a class="btn btn--primary btn--block panel__go" data-go href={site.links.donate} rel="noopener noreferrer"><span data-go-label>Continue to give {money(d.defaultAmount)}</span></a>
+      <p class="tax-note"><strong>{d.hctc.lead}.</strong> <span data-tax class="tnum">{money(d.hctc.minimum * d.hctc.percent / 100)} back on {money(d.hctc.minimum)}, if your gift qualifies.</span> <a href="#hctc">How it works</a></p>
+      <p class="panel__fine">Next: SafeHouse Denver’s secure DonorPerfect form, where you confirm the amount and pay by card (Apple Pay and Google Pay aren’t available on it yet). No account needed. Services are 100% free of charge to survivors.</p>
+    </section>
+    </div>
+
+    <div class="donate-body">
+      <p style="margin-bottom:var(--space-4)"><a href={site.links.donate} rel="noopener noreferrer">Go straight to the donation form</a> · <a href={site.links.monthly} rel="noopener noreferrer">Monthly giving form</a></p>
+      <section class="rule-top" id="impact" aria-labelledby="impact-h">
+        <h2 id="impact-h" class="t-heading">What Your Gift Supports</h2>
+        <div class="t-voice" style="max-width:40ch;margin-top:var(--space-4)" set:html={md(d.intro)} />
+        <div class="table-wrap" style="margin-top:var(--space-6)">
+          <table>
+            <thead><tr><th scope="col">Your gift of</th><th scope="col">What it does</th></tr></thead>
+            <tbody>
+              {
+                d.ladder.map((l) => (
+                  <tr>
+                    <td class="figures">{money(l.amount)}</td>
+                    <td><strong>{l.headline}</strong> {l.text}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section rule-top" id="monthly" aria-labelledby="monthly-h">
+        <h2 id="monthly-h" class="t-heading">{d.monthly.heading}</h2>
+        <p style="margin-top:var(--space-3);font-weight:600">{d.monthly.lead}</p>
+        <p style="margin-top:var(--space-3)">{d.monthly.text}</p>
+        <p style="margin-top:var(--space-3)"><a class="link-action" href={site.links.monthly} rel="noopener noreferrer">{d.monthly.button}</a></p>
+      </section>
+
+      <section class="section rule-top" id="hctc" aria-labelledby="hctc-h">
+        <h2 id="hctc-h" class="t-heading">{d.hctc.heading}</h2>
+        <p style="margin-top:var(--space-3);font-weight:600">{d.hctc.lead}</p>
+        <div class="prose" style="margin-top:var(--space-3)" set:html={md(d.hctc.text)} />
+        <div class="table-wrap" style="margin-top:var(--space-4)">
+          <table>
+            <thead><tr><th scope="col">Contribution</th><th scope="col">HCTC</th><th scope="col">After tax cost of giving</th></tr></thead>
+            <tbody>{d.hctc.table.map((r) => <tr><td class="figures">{money(r.contribution)}</td><td class="tnum">{money(r.credit)}</td><td class="figures">{money(r.after)}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <details class="disclose" style="margin-top:var(--space-6)">
+          <summary>An example: Jane Donor’s five gifts</summary>
+          <div class="disclose__body prose tnum" set:html={md(d.hctc.example)} />
+        </details>
+        <p style="margin-top:var(--space-4)"><a href={d.hctc.learnMore}>Learn more<span class="sr-only"> (Word document)</span></a> · <a href={d.hctc.article}>The Colorado Homeless Contribution Tax Credit—Explained!</a> · <a href="https://doh.colorado.gov/hctc" rel="noopener noreferrer">The state’s HCTC programme page</a></p>
+      </section>
+
+      <section class="section rule-top" id="other" aria-labelledby="other-h">
+        <h2 id="other-h" class="t-heading">{o.heading}</h2>
+        <p style="margin-top:var(--space-3)">{o.intro}</p>
+        <h3 style="font-size:1.1875rem;margin-top:var(--space-8)" id="matching">{o.matching.heading}</h3>
+        <p style="font-weight:600;margin-top:var(--space-2)">{o.matching.lead}</p>
+        <p style="margin-top:var(--space-2)">{o.matching.text}</p>
+        <h3 style="font-size:1.1875rem;margin-top:var(--space-8)" id="workplace">{o.workplace.heading}</h3>
+        <p style="font-weight:600;margin-top:var(--space-2)">{o.workplace.lead}</p>
+        <p style="margin-top:var(--space-2)">{o.workplace.text}</p>
+        <ul class="rows" style="margin-top:var(--space-4)">
+          {o.workplace.campaigns.map((c) => <li><a href={c.url} rel="noopener noreferrer">{c.name}</a><p class="tnum">{c.code}</p></li>)}
+        </ul>
+        <h3 style="font-size:1.1875rem;margin-top:var(--space-8)" id="planned">{o.planned.heading}</h3>
+        <p style="font-weight:600;margin-top:var(--space-2)">{o.planned.lead}</p>
+        <p style="margin-top:var(--space-2)">{o.planned.text}</p>
+        <ul style="margin-top:var(--space-3)">{o.planned.options.map((x) => <li>{x}</li>)}</ul>
+        <p style="margin-top:var(--space-6)" set:html={mdInline('Questions about giving? Call the General Information Line at [(303) 318-9959](tel:+13033189959). Also see [In-Kind Donations](/in-kind-donations/) and the [End of Year Appeal](/eoy-appeal/).')} />
+      </section>
+    </div>
+  </div>
+</Base>

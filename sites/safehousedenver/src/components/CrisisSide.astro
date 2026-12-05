@@ -1,0 +1,48 @@
+---
+// The quiet column beside the choices and the help paths.
+// show="voice": SafeHouse Denver's promise about its own crisis line, with
+// who answers. show="911": only the emergency number and their own emergency
+// sentence. The promise is never placed under 911.
+import { site, page, telify } from '../lib/data';
+interface Props {
+  lang?: 'en' | 'es';
+  show?: 'voice' | '911';
+  /** Show the crisis number too (on a page whose house calls 911). */
+  number?: boolean;
+}
+const { lang = 'en', show = 'voice', number = false } = Astro.props;
+const es = lang === 'es';
+const hp = page('help-paths');
+---
+
+<div class="crisis">
+  {
+    show === '911' ? (
+      <>
+        <p class="t-kicker">{es ? 'Peligro inmediato' : 'Immediate danger'}</p>
+        <p>
+          <a class="t-phone" href="tel:911">
+            {es ? 'Llame al 911' : 'Call 911'}
+          </a>
+        </p>
+        <p class="crisis__text" set:html={telify(es ? 'Si está en peligro inmediato, busque ayuda de inmediato. Llame al 911 o a los servicios de emergencia de su zona.' : site.emergency)} />
+      </>
+    ) : es ? (
+      <>
+        <p class="t-kicker">Línea de crisis 24 horas</p>
+        {number && <p><a class="t-phone" href={`tel:${site.crisisLine.tel}`}>{site.crisisLine.display}</a></p>}
+        <p class="crisis__voice">Le escucharemos, le creeremos y le apoyaremos.</p>
+        <p class="crisis__text">Cuando alguien llama a nuestra Línea de Crisis, habla con una Defensora de Violencia Doméstica de SafeHouse. Los servicios están disponibles en inglés y en español.</p>
+        <p class="crisis__text" set:html={telify('Si está en peligro inmediato, llame al 911.')} />
+      </>
+    ) : (
+      <>
+        <p class="t-kicker">{site.crisisLine.label}</p>
+        {number && <p><a class="t-phone" href={`tel:${site.crisisLine.tel}`}>{site.crisisLine.display}</a></p>}
+        <p class="crisis__voice">{hp.voice}</p>
+        <p class="crisis__text">{hp.voiceText}</p>
+        <p class="crisis__text" set:html={telify('If you are in immediate danger, call 911.')} />
+      </>
+    )
+  }
+</div>

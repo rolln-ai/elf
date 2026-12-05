@@ -1,0 +1,94 @@
+---
+// Home: one question and five plain choices inside the house from SafeHouse
+// Denver's logo. Each choice opens a short page with the number to call, what
+// happens next and one next step. Donors and the community get their own list
+// below the first screen; it never sits above the choices.
+import Base from '../layouts/Base.astro';
+import House from '../components/House.astro';
+import CrisisSide from '../components/CrisisSide.astro';
+import { figures, page } from '../lib/data';
+import { allNews, fmtDate, isoDate } from '../lib/news';
+
+const hp = page('help-paths');
+const news = (await allNews()).slice(0, 3);
+---
+
+<Base title="SafeHouse Denver" description={hp.description} altHref="/es/" ground="night" quietCallbar>
+  <div class="wrap triage">
+    <div class="triage__main">
+      <h1 class="t-display" id="question">{hp.question}</h1>
+      <nav aria-labelledby="question">
+        <House>
+          <ul class="choices">
+            <li><a href="/help/in-danger/" data-replace>{hp.danger.label}</a></li>
+            <li><a href="/help/safe-place/" data-replace>{hp.safePlace.label}</a></li>
+            <li><a href="/im-experiencing-abuse/" data-replace>{hp.talk.label}</a></li>
+            <li><a href="/someone-i-know-is-experiencing-abuse/" data-replace>{hp.someone.label}</a></li>
+            <li class="choice--quiet"><a href="/donate/">{hp.give.label}</a></li>
+          </ul>
+        </House>
+      </nav>
+    </div>
+    <div class="triage__side">
+      <CrisisSide />
+      <p class="triage__note">{hp.note} <a href="/es/" lang="es" hreflang="es">Ayuda en español</a></p>
+    </div>
+  </div>
+
+  <section class="wrap section" aria-labelledby="community">
+    <div class="split">
+      <div>
+        <h2 id="community" class="t-section">{hp.community.heading}</h2>
+        <House call="none" class="house--list">
+          <ul class="choices choices--text">
+            {
+              hp.community.rows.map((r: { label: string; url: string; text: string }) => (
+                <li>
+                  <a href={r.url}>
+                    <span>
+                      {r.label}
+                      {r.text && <small>{r.text}</small>}
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </House>
+      </div>
+      <div class="split__side">
+        <h2 class="t-section">In {figures.year}</h2>
+        <div class="figures-col">
+          {
+            figures.items.map((f) => (
+              <p class="figure">
+                <span class="figure__value figures">{f.value}</span>
+                <span class="figure__label">{f.label}</span>
+              </p>
+            ))
+          }
+          <p class="figures-source">Source: SafeHouse Denver, {figures.year} figures, as published on safehouse-denver.org.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="latest-news">
+    <div class="section-head section-head--row">
+      <h2 id="latest-news" class="t-section">From the News/Blog</h2>
+      <a class="link-action" href="/news/">All news</a>
+    </div>
+    <ul class="plain-rows">
+      {
+        news.map((n) => (
+          <li>
+            <time class="tnum" datetime={isoDate(n.data.date)}>{fmtDate(n.data.date)}</time>
+            <h3>
+              <a href={`/news/${n.id}/`}>{n.data.title}</a>
+            </h3>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>

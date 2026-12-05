@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import HelpAside from '../../components/HelpAside.astro';
+import { page } from '../../lib/data';
+import { allNews, fmtDate, isoDate } from '../../lib/news';
+const p = page('news');
+const posts = await allNews();
+---
+
+<Base title={p.title} description={p.description} crumbs={[['News', '/news/']]}>
+  <div class="wrap page-top reading">
+    <header class="page-head">
+      <p class="crumb">About</p>
+      <h1 class="t-title">{p.headline}</h1>
+      <p class="t-voice">{p.lead}</p>
+    </header>
+    <ul class="plain-rows">
+      {
+        posts.map((n) => (
+          <li>
+            <time class="tnum" datetime={isoDate(n.data.date)}>{fmtDate(n.data.date)}</time>
+            <h2>
+              <a href={`/news/${n.id}/`}>{n.data.title}</a>
+            </h2>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="muted" style="margin-top:var(--space-4)">{p.body} <a href="/news/rss.xml">RSS feed</a>.</p>
+    <HelpAside />
+  </div>
+</Base>

@@ -1,0 +1,69 @@
+---
+// "I want to talk to someone": SafeHouse Denver's "I'm experiencing abuse"
+// page as a help path, at its original URL and in their words: the crisis
+// line, who answers and how an Advocate can help, their safety planning lists,
+// then other ways to reach help. SafeHouse Denver has no text or chat line of
+// its own; the text number listed is the National Domestic Violence Hotline's,
+// and says so.
+import Base from '../layouts/Base.astro';
+import HelpPath from '../components/HelpPath.astro';
+import CrisisSide from '../components/CrisisSide.astro';
+import SafetyPlan from '../components/SafetyPlan.astro';
+import NationalLines from '../components/NationalLines.astro';
+import { page } from '../lib/data';
+import { md } from '../lib/md';
+const hp = page('help-paths');
+const t = hp.talk;
+const p = page('im-experiencing-abuse');
+const services = page('services');
+---
+
+<Base title={t.label} description={p.description} crumbs={[[t.label, '/im-experiencing-abuse/']]} altHref="/es/hablar/" ground="night" quietCallbar>
+  <HelpPath kicker={t.kicker} title={t.label} lead={p.lead} small={services.callText}>
+    <section class="path__block" id="advocate" aria-labelledby="advocate-h">
+      <p class="t-kicker">{p.advocate.eyebrow}</p>
+      <h2 id="advocate-h">{p.advocate.heading}</h2>
+      <ol class="steps">
+        {
+          p.advocate.qa.map((q: { q: string; a: string }) => (
+            <li>
+              <div>
+                <h3>{q.q}</h3>
+                <p>{q.a}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="prose" style="margin-top:var(--space-6)" set:html={md(p.body)} />
+    </section>
+    <section class="path__block" id="safety" aria-labelledby="safety-h">
+      <h2 id="safety-h">Safety Planning</h2>
+      <SafetyPlan variant="help" />
+    </section>
+    <section class="path__block" id="services" aria-labelledby="services-h">
+      <h2 id="services-h">{p.servicesHeading}</h2>
+      <ul class="links-list">
+        {
+          p.services.map((s: { label: string; url: string }) => (
+            <li>
+              <a href={s.url}>{s.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    <section class="path__block" id="other-help" aria-labelledby="other-h">
+      <h2 id="other-h">{t.otherHeading}</h2>
+      <NationalLines />
+    </section>
+    <section class="path__block" aria-label="From a survivor">
+      <blockquote class="quote">
+        <p>“{p.quote.text}”</p>
+        <footer>{p.quote.by}</footer>
+      </blockquote>
+      <p style="margin-top:var(--space-8)"><a href="/browse-safely/">Browse more safely</a></p>
+    </section>
+    <CrisisSide slot="side" show="911" />
+  </HelpPath>
+</Base>

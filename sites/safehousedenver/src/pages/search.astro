@@ -1,0 +1,46 @@
+---
+// The old Squarespace /search page. A plain index of every page instead of a
+// search box: no search service, nothing sent anywhere.
+import Base from '../layouts/Base.astro';
+import HelpAside from '../components/HelpAside.astro';
+import { nav } from '../lib/data';
+import { allNews } from '../lib/news';
+const news = await allNews();
+---
+
+<Base title="Find a page" description="Every page on the SafeHouse Denver website." crumbs={[['Find a page', '/search/']]}>
+  <div class="wrap page-top reading">
+    <header class="page-head">
+      <h1 class="t-title">Find a page</h1>
+      <p class="t-voice">Every page on this site. For help now, call the 24-Hour Crisis Line at <a class="tnum" href="tel:+13033189989">(303) 318-9989</a>.</p>
+    </header>
+    {
+      nav.map((item) => (
+        <section class="section rule-top">
+          <h2 class="t-heading">{item.label}</h2>
+          <ul style="margin-top:var(--space-3)">
+            {item.children.map((c) => (
+              <li>
+                <a href={c.href}>{c.label}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+    <section class="section rule-top">
+      <h2 class="t-heading">More</h2>
+      <ul style="margin-top:var(--space-3)">
+        <li><a href="/">Home</a></li>
+        <li><a href="/what-is-dv/">What is DV?</a></li>
+        <li><a href="/eoy-appeal/">End of Year Appeal</a></li>
+        <li><a href="/es/" lang="es">Ayuda en español</a></li>
+      </ul>
+    </section>
+    <section class="section rule-top">
+      <h2 class="t-heading">News</h2>
+      <ul style="margin-top:var(--space-3)">{news.map((n) => <li><a href={`/news/${n.id}/`}>{n.data.title}</a></li>)}</ul>
+    </section>
+    <HelpAside />
+  </div>
+</Base>

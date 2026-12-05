@@ -12,7 +12,7 @@ A volunteer-built rebuild of https://ensightskills.org/ for Elf Days, Day 5 (Dec
   - Photos sit in a thick black frame, like a typoscope reading aid.
   - A yellow underline marks the key phrase, like a reading guide.
   - Body text is 20px. See [docs/art-direction.md](docs/art-direction.md).
-- **People first.** The home page leads with Ensight's own 2026 staff photo and "Ensight Skills Center can help." Get services, Volunteer, and Donate sit right under the lede. Volunteer is in both the header and the hero at every width. On phones, the header's second row is Volunteer and Donate, and Get services leads the hero. See [docs/captures/](docs/captures/) for live first-view captures at 390 and 1440.
+- **People first.** The home page leads with Ensight's own 2026 staff photo and the headline "Living with vision loss? We'll help you stay independent." It replaced "Ensight Skills Center can help." on Dec 5, at Haydn's request. Get services, Volunteer, and Donate sit right under the lede. Volunteer is in both the header and the hero at every width. On phones, the header's second row is Volunteer and Donate, and Get services leads the hero. See [docs/captures/](docs/captures/) for live first-view captures at 390 and 1440.
 - **Programs.** Six whole-card links on one grid, each going to its section on the programs page or to the Curtis Strong Center.
 - **Video.** Ensight's own video is large on the home page and loads YouTube (privacy-enhanced) only when someone presses Play.
 - **Impact.** Ensight's published figures from its 25th-anniversary post are shown large: 6,944 client interactions, 4,989 phone contacts, 415 service appointments, 402 support group and activity participants, 351 home visits, and 302 volunteer hours.

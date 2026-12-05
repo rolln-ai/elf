@@ -1,0 +1,23 @@
+---
+// /category/<path>/ and /category/<path>/page/N/. A parent category lists its
+// children's posts too, as WordPress did.
+import Archive from '../../components/Archive.astro';
+import { allPosts, PAGE_SIZE } from '../../lib/archive';
+import { taxonomy, categoryName } from '../../lib/site';
+export async function getStaticPaths() {
+  const posts = await allPosts();
+  const tree = taxonomy.categoryTree as Record<string, { path: string }>;
+  const out = [];
+  for (const [slug, t] of Object.entries(tree)) {
+    const inCat = posts.filter((p) => p.data.categories.some((c) => c.split('/').includes(slug) || (tree[c.split('/').at(-1)!]?.path ?? '').split('/').includes(slug)));
+    const pages = Math.max(1, Math.ceil(inCat.length / PAGE_SIZE));
+    for (let i = 0; i < pages; i++) {
+      out.push({ params: { path: i === 0 ? t.path : `${t.path}/page/${i + 1}` }, props: { slug, base: `/category/${t.path}/`, posts: inCat.slice(i * PAGE_SIZE, (i + 1) * PAGE_SIZE), page: i + 1, pages, total: inCat.length } });
+    }
+  }
+  return out;
+}
+const { slug, base, posts, page, pages, total } = Astro.props as any;
+const name = categoryName(slug);
+---
+<Archive title={name} kicker="Blog category" description={`Ensight Skills Center blog posts in ${name}.`} posts={posts} page={page} pages={pages} total={total} base={base} />

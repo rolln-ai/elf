@@ -1,0 +1,71 @@
+---
+// Ensight's migrated posts and pages, each at its old WordPress path.
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { designedPaths, excerpt, longDate, authorName, categoryName, categoryPath, tagName, site, tel } from '../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', (p) => !p.data.draft);
+  const pages = await getCollection('pages', (p) => !designedPaths.has(p.data.path));
+  const sorted = posts.sort((a, b) => +b.data.date - +a.data.date);
+  return [
+    ...sorted.map((entry, i) => ({ params: { slug: entry.data.oldPath.replace(/^\/|\/$/g, '') }, props: { kind: 'post' as const, entry, newer: sorted[i - 1], older: sorted[i + 1] } })),
+    ...pages.map((entry) => ({ params: { slug: entry.data.path.replace(/^\/|\/$/g, '') }, props: { kind: 'page' as const, entry } })),
+  ];
+}
+const { kind, entry, newer, older } = Astro.props as any;
+const { Content } = await render(entry);
+const d = entry.data;
+const description = excerpt(d.description || d.title, 158);
+const ld = kind === 'post' ? [{
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, datePublished: d.date.toISOString(),
+  dateModified: (d.updated ?? d.date).toISOString(), author: { '@type': 'Person', name: authorName(d.author) },
+  publisher: { '@id': new URL('/#org', Astro.site).href }, mainEntityOfPage: new URL(d.oldPath, Astro.site).href,
+  ...(d.image ? { image: new URL(d.image, Astro.site).href } : {}),
+}] : [];
+---
+<Base title={d.title} description={description} image={kind === 'post' && d.image ? d.image : undefined} imageAlt={d.imageAlt || undefined} type={kind === 'post' ? 'article' : 'website'} ld={ld}>
+  <header class="page-hd">
+    <div class="wrap">
+      {kind === 'post' ? <p class="kicker"><a href="/blog/">Blog</a>{d.categories[0] && <> · <a href={categoryPath(d.categories[0])}>{categoryName(d.categories[0])}</a></>}</p> : null}
+      <h1>{d.title}</h1>
+      {kind === 'post' && <p class="post-meta"><time datetime={d.date.toISOString()}>{longDate(d.date)}</time>{d.author && <a href={`/author/${d.author}/`}>By {authorName(d.author)}</a>}</p>}
+    </div>
+  </header>
+  <div class="section" style="padding-top:clamp(32px,4vw,56px)">
+    <div class="wrap side-layout">
+      <div>
+        {kind === 'post' && d.image && (
+          <figure class="frame post-hero"><img src={d.image} alt={d.imageAlt ?? ''} loading="eager" decoding="async" /></figure>
+        )}
+        <div class="prose" data-verbatim style={kind === 'post' && d.image ? 'margin-top:32px' : undefined}>
+          <Content />
+        </div>
+        {kind === 'post' && (d.categories.length > 0 || d.tags.length > 0) && (
+          <div class="taxo">
+            {d.categories.length > 0 && <><p><b>Categories</b></p><ul>{d.categories.map((c: string) => <li><a href={categoryPath(c)}>{categoryName(c)}</a></li>)}</ul></>}
+            {d.tags.length > 0 && <><p style="margin-top:16px"><b>Tags</b></p><ul>{d.tags.map((t: string) => <li><a href={`/tag/${t}/`}>{tagName(t)}</a></li>)}</ul></>}
+          </div>
+        )}
+        {kind === 'post' && (
+          <nav class="pager" aria-label="More posts">
+            {newer && <a href={newer.data.oldPath}>Newer: {newer.data.title}</a>}
+            {older && <a href={older.data.oldPath}>Older: {older.data.title}</a>}
+          </nav>
+        )}
+      </div>
+      <aside>
+        <div class="side-box">
+          <h2>We are here to help</h2>
+          <p>Call Fort Collins <a href={tel(site.phone)}>{site.phone}</a>, Greeley <a href="tel:+19703539417">970-353-9417</a>, or Denver <a href="tel:+13037574500">303-757-4500</a>.</p>
+          <div class="ctas" style="margin-top:16px"><a class="btn btn--ink btn--sm" href="/get-services/">Get services</a><a class="btn btn--sun btn--sm" href="/donate/">Donate</a></div>
+        </div>
+        <div class="side-box">
+          <h2>Newsletter</h2>
+          <p>Stories, assistive technology, and events from Ensight.</p>
+          <p style="margin-top:12px"><a class="btn btn--sm" href={site.newsletterUrl}>Sign up</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>

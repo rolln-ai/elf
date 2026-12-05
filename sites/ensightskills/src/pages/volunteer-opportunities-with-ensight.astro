@@ -1,0 +1,44 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { volunteer, photo, tel } from '../lib/site';
+---
+<Base title="Volunteer opportunities" description="Volunteer with Ensight Skills Center: drivers (Lions Club members), mentors, readers, Spanish-speaking outreach and translators, and administrative help. Call 970-407-9999.">
+  <header class="page-hd page-hd--split">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Volunteer</p>
+        <h1>Interested in <span class="mark mark--draw">volunteering?</span></h1>
+        <p class="lede">{volunteer.intro}</p>
+        <div class="ctas"><a class="btn btn--ink" href={tel(volunteer.phone)}>Call {volunteer.phone}</a><a class="btn" href="#roles">Ways to help</a></div>
+      </div>
+      <figure class="frame">
+        <Picture src={photo('lions-outreach.jpg')} alt="A group of Sterling Lions Club members show off the outreach program with CEO Denny and COO Melody." widths={[480, 800]} sizes="(min-width: 1000px) 520px, 100vw" formats={['avif', 'webp']} loading="eager" />
+        <figcaption><span><b>Sterling Lions Club</b> members with Ensight</span></figcaption>
+      </figure>
+    </div>
+  </header>
+  <section class="section" id="roles" aria-labelledby="roles-title">
+    <div class="wrap">
+      <h2 id="roles-title" class="section-title">Ways to help</h2>
+      {volunteer.groups.map((g) => (
+        <>
+          <h3 class="kicker" style="margin-top:40px">{g.name}</h3>
+          <ul class="roles">
+            {g.roles.map((r) => (
+              <li class="role" id={r.id}>
+                <h3>{r.name}</h3>
+                <p>{r.text}</p>
+                <p class="req"><b>Requirements:</b> {r.requirements}</p>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
+      <div class="callout" style="margin-top:44px">
+        <h2>For more information or questions about volunteering, contact us.</h2>
+        <div class="ctas"><a class="btn btn--ink" href={tel(volunteer.phone)}>Call {volunteer.phone}</a><a class="btn" href="mailto:info@ensightskills.org">Email info@ensightskills.org</a></div>
+      </div>
+    </div>
+  </section>
+</Base>

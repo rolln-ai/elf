@@ -1,0 +1,53 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import Impact from '../../components/Impact.astro';
+import { site, photo } from '../../lib/site';
+---
+<Base title="About" description="Ensight Skills Center opened in 2001 through a partnership between the Fort Collins Lions Club and founder Denny Moyer. Its mission: to provide people with low vision the services and resources that empower independent and productive living.">
+  <header class="page-hd page-hd--split">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Our mission</p>
+        <h1>Serving and supporting people with <span class="mark mark--draw">low vision</span></h1>
+        <p class="lede">Ensight’s mission is to provide people with low vision the services and resources that empower independent and productive living.</p>
+      </div>
+      <figure class="frame">
+        <Picture src={photo('group-2016.jpg')} alt="Staff and clientele standing in the Ensight office." widths={[480, 800, 1024]} sizes="(min-width: 1000px) 520px, 100vw" formats={['avif', 'webp']} loading="eager" />
+        <figcaption><span><b>Staff and clientele</b> in the Ensight office</span></figcaption>
+      </figure>
+    </div>
+  </header>
+  <section class="section" aria-label="Our story">
+    <div class="wrap narrow prose">
+      <p>The Ensight Skills Center provides vision rehabilitation services to anyone having difficulty with activities of daily living related to vision loss. Opened in 2001 through a partnership between <a href="https://fortcollinslions.org/">The Fort Collins Lions Club</a> and <a href="/denny-moyer-ceo/">Ensight’s founder and past CEO Denny Moyer</a>, our low vision center employs a team of low vision specialists that help you use your remaining vision and teach you skills so you can remain independent and active.</p>
+      <p>Ensight’s services benefit those living with visual impairments that are not correctable through medical intervention. While there are many causes of vision loss, from degenerative eye diseases like macular degeneration, glaucoma, and diabetic retinopathy to neurological events such as a stroke or head injury, or injury to the eye, in most cases there are no medical treatments that will bring vision back. Yet no matter what the cause or nature of vision loss, visual rehabilitation services can help optimize the use of remaining vision through training and adaptive aids.</p>
+      <h2>Core values</h2>
+      <ul>
+        <li>We provide the highest quality low vision care possible.</li>
+        <li>We provide this care in accordance with high ethical standards, compassion, and respect for all.</li>
+        <li>We protect the dignity, autonomy, and integrity of all our clients.</li>
+        <li>We manage the resources at our disposal with wisdom, efficiency, and fairness.</li>
+      </ul>
+      <h2>Our partners</h2>
+      <p>Ensight’s Comprehensive Program is funded by the <a href="https://dvr.colorado.gov/dvr-programs-and-services/blind-and-low-vision/older-individuals-who-are-blind-program">Older Individuals who are Blind</a> federal program as well as the <a href="https://www.larimer.gov/humanservices/aging/ooa">Larimer County Office on Aging</a>, the Weld County Area Agency on Aging, and the <a href="https://www.bouldercounty.org/departments/community-services/area-agency-aging/">Boulder County Area Office on Aging</a>. These organizations help individuals access services and needed equipment.</p>
+      <h2>Accredited by AER</h2>
+      <p>Ensight is proud to be accredited by AER, the Association for Education and Rehabilitation of the Blind and Visually Impaired.</p>
+    </div>
+  </section>
+  <section class="section stone" aria-labelledby="more-title">
+    <div class="wrap">
+      <h2 id="more-title" class="section-title" style="margin-bottom:32px">More about Ensight</h2>
+      <ul class="cards cards--3">
+        <Card href="/about/our-staff/" title="Team members" text="Ensight and Curtis Strong Center team members, from optometrists and occupational therapists to the front desk." go="Meet the team" img="team-2026.jpg" alt="Seven Ensight staff and supporters smiling outside the Fort Collins office." />
+        <Card href="/about/our-supporters/" title="Supporters" text="Ensight obtains funding grants from the Lions, foundations, eye care practices, and many other generous supporters." go="See our supporters" img="lions-check.jpg" alt="Lions Club members present a check outside the Ensight office at 1101 Oakridge Drive." />
+        <Card href="/ensight-101/ensights-public-financials-990/" title="Public financials" text="Form 990, Return of Organization Exempt from Income Tax, and the Annual Report." go="Read the 990s" />
+        <Card href="/curtis-strong-center-low-vision-specialists/" title="Curtis Strong Center" text="Ensight’s branch office in Greeley and the main hub of low vision services for the Eastern Colorado area." go="Visit the Curtis Strong Center" />
+        <Card href="/accessibility-statement-2/" title="Accessibility statement" text="Ensight Skills Center is committed to ensuring digital accessibility for people with disabilities." go="Read the statement" />
+        <Card href="/ensight-skills-center-creating-inclusive-communities-in-northern-colorado/" title="Creating inclusive communities" text="Through a combination of personalized training, community engagement, and advocacy, Ensight is fostering inclusive communities where everyone has the opportunity to thrive." go="Read more" />
+      </ul>
+    </div>
+  </section>
+  <Impact />
+</Base>

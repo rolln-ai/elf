@@ -1,0 +1,19 @@
+---
+// Ensight's own video. A poster and a play button; the youtube-nocookie player
+// loads only when the button is pressed. Without JavaScript the button is a
+// link to YouTube.
+import { Picture } from 'astro:assets';
+import { photo } from '../lib/site';
+interface Props { id: string; title: string; poster?: string; posterAlt?: string }
+const { id, title, poster = 'video-poster.jpg', posterAlt = '' } = Astro.props;
+---
+<figure class="frame">
+  <div class="video" data-video={id} data-title={title}>
+    <Picture src={photo(poster)} alt={posterAlt} widths={[640, 960, 1280]} sizes="(min-width: 1000px) 720px, 100vw" formats={['avif', 'webp']} loading="lazy" />
+    <a class="video__play" href={`https://www.youtube.com/watch?v=${id}`} data-play>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z" fill="currentColor" /></svg>
+      Play the video<span class="sr-only">: {title}</span>
+    </a>
+  </div>
+  <figcaption><span><b>{title}</b></span><span>Ensight Skills Center on YouTube</span></figcaption>
+</figure>

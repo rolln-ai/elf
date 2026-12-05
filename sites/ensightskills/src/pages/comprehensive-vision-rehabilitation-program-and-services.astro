@@ -1,0 +1,55 @@
+---
+// Programs and services. Ensight's text from this page (2020, updated 2025),
+// one section per program, at the same URL as before.
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Tile from '../components/Tile.astro';
+import { site, programs, photo, tel } from '../lib/site';
+---
+<Base title="Programs and services" description="Ensight’s comprehensive low vision program: low vision assessments, occupational therapy, assistive technology, orientation and mobility, education and support, and the Curtis Strong Center in Greeley.">
+  <header class="page-hd">
+    <div class="wrap">
+      <p class="kicker">Services: comprehensive low vision program</p>
+      <h1>A comprehensive program of <span class="mark mark--draw">vision rehabilitation</span></h1>
+      <p class="lede">The full range of visual rehabilitation services includes assessments, recommendations for optical and assistive devices, and training. In addition, we provide support and education as well as low vision assistive devices.</p>
+      <div class="ctas"><a class="btn btn--ink" href="/get-services/">Get services</a><a class="btn" href={tel(site.phone)}>Call {site.phone}</a></div>
+    </div>
+  </header>
+  <section class="section" style="padding-top:clamp(32px,4vw,56px)" aria-label="About the team">
+    <div class="wrap narrow prose">
+      <p><a href="/about/our-staff/">Ensight’s dedicated, professional staff</a> of low-vision specialists have over 24 years of experience successfully working with thousands of individuals who are struggling with vision loss.</p>
+      <p>One of our founders, Denny Moyer, has low vision due to Stargardt’s disease, and she began Ensight offering occupational therapy services herself. Today, our established team of low-vision optometrists, occupational therapists, orientation and mobility instructors, and support and administrative staff are dedicated to helping you in your journey of loss and discovery.</p>
+    </div>
+  </section>
+  <nav class="wrap" aria-label="Programs on this page">
+    <ul class="jump">
+      {programs.map((p) => <li><a href={`#${p.id}`}>{p.name}</a></li>)}
+    </ul>
+  </nav>
+  <div class="wrap">
+    {programs.map((p) => (
+      <section class="program" id={p.id} aria-labelledby={`${p.id}-title`}>
+        <figure class="frame">
+          {p.photo ? <Picture src={photo(p.photo)} alt={p.alt} widths={[480, 720, 960]} sizes="(min-width: 1000px) 520px, 100vw" formats={['avif', 'webp']} loading="lazy" style="aspect-ratio:4/3;object-fit:cover" /> : <div class="frame__media"><Tile label="Ensight" /></div>}
+          <figcaption><span><b>{p.name}</b></span></figcaption>
+        </figure>
+        <div>
+          <h2 id={`${p.id}-title`}>{p.name}</h2>
+          <p class="lede" style="margin-top:14px">{p.short}</p>
+          <div class="prose">{p.body.map((t) => <p>{t}</p>)}</div>
+          {p.href && <p style="margin-top:22px"><a class="btn btn--sm" href={p.href}>About the Curtis Strong Center</a></p>}
+          {p.id === 'support-and-education' && <p style="margin-top:22px"><a class="btn btn--sm" href="/low-vision-education-for-family/">For patients and families</a></p>}
+        </div>
+      </section>
+    ))}
+  </div>
+  <section class="section stone" aria-labelledby="stories-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="stories-title" class="section-title">Stories and support: our blog and social media</h2>
+        <p style="margin-top:18px">Our newsletter and blog cover the stories of our clients and others who have experienced vision loss as well as information about assistive technology, eye disease research, and many other low-vision topics.</p>
+      </div>
+      <div class="ctas"><a class="btn btn--ink" href="/blog/">Read the blog</a><a class="btn btn--sun" href={site.newsletterUrl}>Sign up for the newsletter</a></div>
+    </div>
+  </section>
+</Base>

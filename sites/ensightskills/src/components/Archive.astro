@@ -1,0 +1,47 @@
+---
+// A list of posts with WordPress-style pagination (/page/2/), so old archive
+// URLs keep working.
+import type { CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PostRow from './PostRow.astro';
+import { site, taxonomy, categoryName, categoryPath } from '../lib/site';
+interface Props { title: string; kicker: string; lede?: string; description: string; posts: CollectionEntry<'posts'>[]; page: number; pages: number; base: string; total: number }
+const { title, kicker, lede, description, posts, page, pages, base, total } = Astro.props;
+const href = (n: number) => (n === 1 ? base : `${base}page/${n}/`);
+const cats = Object.keys(taxonomy.categoryTree as Record<string, unknown>);
+---
+<Base title={page > 1 ? `${title} (page ${page})` : title} description={description}>
+  <header class="page-hd">
+    <div class="wrap">
+      <p class="kicker">{kicker}</p>
+      <h1>{title}</h1>
+      {lede && <p class="lede">{lede}</p>}
+    </div>
+  </header>
+  <div class="section" style="padding-top:clamp(28px,4vw,48px)">
+    <div class="wrap side-layout">
+      <div>
+        <p class="small" style="margin-bottom:16px">{total} posts{pages > 1 && <>, page {page} of {pages}</>}</p>
+        <ul class="post-list">{posts.map((p) => <li><PostRow post={p} /></li>)}</ul>
+        {pages > 1 && (
+          <nav class="pager" aria-label="Pages">
+            {page > 1 && <a href={href(page - 1)} rel="prev">Newer posts</a>}
+            {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (n === page ? <span aria-current="page">{n}</span> : <a href={href(n)}>{n}<span class="sr-only"> (page)</span></a>))}
+            {page < pages && <a href={href(page + 1)} rel="next">Older posts</a>}
+          </nav>
+        )}
+      </div>
+      <aside>
+        <div class="side-box">
+          <h2>Categories</h2>
+          <ul>{cats.map((c) => <li><a href={categoryPath(c)}>{categoryName(c)}</a></li>)}</ul>
+        </div>
+        <div class="side-box">
+          <h2>Newsletter</h2>
+          <p>Our newsletter and blog cover the stories of our clients and others who have experienced vision loss.</p>
+          <p style="margin-top:12px"><a class="btn btn--sm" href={site.newsletterUrl}>Sign up</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>

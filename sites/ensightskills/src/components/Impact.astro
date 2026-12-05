@@ -1,0 +1,15 @@
+---
+import { impact } from '../lib/site';
+---
+<section class="section ink-section" aria-labelledby="impact-title">
+  <div class="wrap">
+    <p class="kicker">Celebrating 25 years</p>
+    <h2 id="impact-title" class="section-title">{impact.heading}</h2>
+    <p class="lede" style="margin:16px 0 36px">{impact.intro}</p>
+    <ul class="impact__grid">
+      {impact.figures.map((f) => <li><span class="impact__fig">{f.value}</span><span class="impact__label">{f.label}</span></li>)}
+    </ul>
+    <p class="impact__close">{impact.closing}</p>
+    <p class="source" style="margin-top:16px">Source: <a href={impact.sourcePath}>“{impact.source}”</a></p>
+  </div>
+</section>

@@ -1,0 +1,66 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import GiveLadder from '../../components/GiveLadder.astro';
+import { give, photo, stillOn } from '../../lib/site';
+const yearEnd = stillOn(give.yearEnd);
+---
+<Base title="Donate" description="Donate to Ensight Skills Center: help people reclaim everyday life after vision loss. $25 helps put a talking watch or high-contrast kitchen tools into a client’s hands. Give through Ensight’s PayPal giving page.">
+  <header class="page-hd page-hd--split">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Donate today</p>
+        <h1>Help people reclaim everyday life after <span class="mark mark--draw">vision loss.</span></h1>
+        <p class="lede">Your donation directly provides magnifiers, talking devices, high-contrast cooking aids, and expert rehabilitation services to people who thought their active lives were over.</p>
+        {yearEnd && <p class="hero__year" data-until={give.yearEnd.until}>{give.yearEnd.line}</p>}
+        <div class="ctas"><a class="btn btn--sun" href={give.paypalUrl}>Give on PayPal</a><a class="btn" href="#ways">Other ways to give</a></div>
+      </div>
+      <figure class="frame">
+        <Picture src={photo('handheld-device.jpg')} alt="A woman in a pastel scarf and glasses looks down at a handheld electronic magnifier in the Ensight office." widths={[480, 800]} sizes="(min-width: 1000px) 480px, 100vw" formats={['avif', 'webp']} loading="eager" style="aspect-ratio:4/3;object-fit:cover;object-position:50% 30%" />
+        <figcaption><span><b>A handheld electronic magnifier</b></span></figcaption>
+      </figure>
+    </div>
+  </header>
+  <section class="section" aria-labelledby="ladder-title">
+    <div class="wrap give__grid">
+      <div>
+        <h2 id="ladder-title">What your gift does</h2>
+        <p>Right here in Northern Colorado, your neighbors are losing their independence, not because they lack determination, but because vision loss has stolen their ability to read a prescription bottle, cook a meal, or navigate their own home safely. At Ensight Skills Center, we’re changing that story every day.</p>
+        <p>We accept Medicare and most insurance, but many clients need financial assistance to access the specialized tools and training that make independence possible.</p>
+      </div>
+      <div class="ink-section" style="border-radius:var(--radius-frame);padding:clamp(18px,3vw,32px)">
+        <GiveLadder />
+      </div>
+    </div>
+  </section>
+  <section class="section stone" aria-labelledby="paypal-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="paypal-title" class="section-title">Give on this page</h2>
+        <p style="margin-top:18px;max-width:42ch">This is Ensight’s PayPal giving campaign, the same one on ensightskills.org. “Every gift, big or small, makes a lasting difference.”</p>
+        <p class="small" style="margin-top:14px">If the form does not load, <a href={give.paypalUrl}>open the PayPal giving page</a>. <a href="/wp-content/uploads/2025/04/Privacy-Policy-for-Donors-1.docx">Donor privacy policy (Word document)</a>.</p>
+      </div>
+      <div class="paypal"><iframe title="PayPal donate campaign card for Ensight Skills Center" src={give.paypalUrl} width="382" height="550" loading="lazy"></iframe></div>
+    </div>
+  </section>
+  <section class="section" id="ways" aria-labelledby="ways-title">
+    <div class="wrap">
+      <h2 id="ways-title" class="section-title" style="margin-bottom:28px">Ways you can give</h2>
+      <ul class="roles">
+        <li class="role"><h3>One-time donation</h3><p>Make a secure one-time contribution in honor of our 25th Anniversary Campaign.</p></li>
+        <li class="role"><h3>Monthly giving</h3><p>Become a sustaining donor and provide ongoing support throughout the year.</p></li>
+        <li class="role"><h3>Planned giving</h3><p>Leave a lasting legacy through bequests in wills or trusts, retirement account beneficiary designations, life insurance policies, charitable gift annuities, or other estate-planning gifts.</p></li>
+        <li class="role"><h3>Corporate sponsorships and matching gifts</h3><p>Businesses can partner with us through sponsorships, employee giving programs, or company matching gift opportunities.</p></li>
+        <li class="role"><h3>In-kind donations</h3><p>Support our programs with supplies, adaptive technology, equipment, services, or volunteer time.</p></li>
+        <li class="role"><h3>Memorial or tribute gifts</h3><p>Honor a loved one or celebrate a special occasion through a meaningful gift.</p></li>
+      </ul>
+      <div class="callout" style="margin-top:40px">
+        <h2>{give.campaign25.title}</h2>
+        <p>{give.campaign25.line}</p>
+        <p>For monthly, planned, tribute, or in-kind gifts, reach out to our team at <a href="tel:+19704079999">970-407-9999</a> or <a href="mailto:info@ensightskills.org">info@ensightskills.org</a>.</p>
+        <div class="ctas"><a class="btn btn--sm" href={give.campaign25.path}>Read about 25 for 25 years</a></div>
+      </div>
+      <p class="small" style="margin-top:28px">Ensight is a 501(c)3 organization. Tax exempt number 84-1598698.</p>
+    </div>
+  </section>
+</Base>

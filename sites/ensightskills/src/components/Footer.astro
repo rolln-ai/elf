@@ -1,0 +1,61 @@
+---
+import DemoNote from './DemoNote.astro';
+import { site, fortCollins, greeley, denver, tel, indexable } from '../lib/site';
+---
+<footer class="ft on-ink">
+  <div class="wrap">
+    <div class="ft__grid">
+      <div>
+        <a href="/"><img class="ft__logo" src="/logo.png" alt="Ensight, Empowering Independent Living: home" width="168" height="76" loading="lazy" /></a>
+        <p class="ft__mission">{site.mission}</p>
+        <p class="ft__news"><a class="btn btn--sun btn--sm" href={site.newsletterUrl}>Sign up for the newsletter</a></p>
+      </div>
+      <div>
+        <h2>Visit or call</h2>
+        {[fortCollins, greeley].map((l) => (
+          <p class="ft__loc"><b>{l.name}</b>{l.address}<br />{l.city}<br /><a href={tel(l.phone)}>{l.phone}</a></p>
+        ))}
+        <p class="ft__loc"><b>{denver.name}</b>Appointments: <a href={tel(denver.phone)}>{denver.phone}</a></p>
+        <p class="ft__loc">Fax {site.fax}<br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="/get-services/">Get services</a></li>
+          <li><a href="/comprehensive-vision-rehabilitation-program-and-services/">Programs and services</a></li>
+          <li><a href="/low-vision-education-for-family/">Patients and families</a></li>
+          <li><a href="/what-is-low-vision-and-vision-rehabilitation/">What is low vision?</a></li>
+          <li><a href="/low-vision-education-for-family/types-of-eye-diseases/">Eye diseases</a></li>
+          <li><a href="/low-vision-resources/">Resources</a></li>
+          <li><a href="/low-vision-rehabilitation/">For eye care teams</a></li>
+          <li><a href="/curtis-strong-center-low-vision-specialists/">Curtis Strong Center</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Ensight</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/about/our-staff/">Team members</a></li>
+          <li><a href="/about/our-supporters/">Supporters</a></li>
+          <li><a href="/ensight-101/ensights-public-financials-990/">Financials (Form 990)</a></li>
+          <li><a href="/volunteer-opportunities-with-ensight/">Volunteer</a></li>
+          <li><a href="/donate/">Donate</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/contact-us/">Contact</a></li>
+        </ul>
+        <h2 style="margin-top:24px">Follow</h2>
+        <ul>
+          <li><a href={site.social.facebook}>Facebook</a></li>
+          <li><a href={site.social.instagram}>Instagram</a></li>
+          <li><a href={site.social.linkedin}>LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft__legal">
+      <p class="eoe">Ensight Skills Center is an equal opportunity employer/program. Auxiliary aids and services are available upon request to individuals with disabilities.</p>
+      <p>Proud to be accredited by AER, the Association for Education and Rehabilitation of the Blind and Visually Impaired. Ensight is a 501(c)3 organization, tax exempt number {site.taxId}.</p>
+      <p><a href="/accessibility-statement-2/">Accessibility statement</a> · <a href="/privacy-policy/">Privacy policy</a></p>
+    </div>
+    {!indexable && <DemoNote variant="footer" />}
+  </div>
+</footer>

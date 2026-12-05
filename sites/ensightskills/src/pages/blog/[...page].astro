@@ -1,0 +1,7 @@
+---
+import Archive from '../../components/Archive.astro';
+import { allPosts, pagePaths } from '../../lib/archive';
+export async function getStaticPaths() { return pagePaths(await allPosts(), {}); }
+const { posts, page, pages, total } = Astro.props as any;
+---
+<Archive title="Blog" kicker="Stories and support" lede="Our newsletter and blog cover the stories of our clients and others who have experienced vision loss as well as information about assistive technology, eye disease research, and many other low-vision topics." description="Stories of Ensight’s clients and others who have experienced vision loss, plus assistive technology, eye disease research, and other low-vision topics." posts={posts} page={page} pages={pages} total={total} base="/blog/" />

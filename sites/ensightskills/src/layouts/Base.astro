@@ -1,0 +1,79 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import DemoNote from '../components/DemoNote.astro';
+import { site, indexable, fortCollins, greeley } from '../lib/site';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+// site.js is served with a long cache; the query string changes when it does.
+const jsv = createHash('sha256').update(readFileSync('public/js/site.js')).digest('hex').slice(0, 10);
+
+interface Props { title: string; description: string; image?: string; imageAlt?: string; type?: 'website' | 'article'; ld?: Record<string, unknown>[] }
+const { title, description, image = '/og.jpg', imageAlt = 'Seven Ensight Skills Center staff and supporters smiling outdoors, beside the words “Ensight Skills Center can help.”', type = 'website', ld = [] } = Astro.props;
+const home = Astro.url.pathname === '/';
+const fullTitle = home ? `${site.name} | Low vision rehabilitation in Colorado` : `${title} | ${site.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = new URL(image, Astro.site).href;
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  '@id': new URL('/#org', Astro.site).href,
+  name: site.name,
+  alternateName: 'Ensight',
+  url: Astro.site?.href,
+  logo: new URL('/icon-512.png', Astro.site).href,
+  email: site.email,
+  telephone: '+1-' + site.phone,
+  foundingDate: String(site.founded),
+  description: site.mission,
+  location: [fortCollins, greeley].map((l) => ({
+    '@type': 'Place',
+    name: l.label,
+    telephone: '+1-' + l.phone,
+    address: { '@type': 'PostalAddress', streetAddress: l.address, addressLocality: l.city.split(',')[0], addressRegion: 'CO', postalCode: l.city.split(' ').at(-1), addressCountry: 'US' },
+  })),
+  sameAs: [site.social.facebook, site.social.instagram, site.social.linkedin, site.social.x],
+};
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: Astro.site?.href, publisher: { '@id': org['@id'] } };
+const graph = home ? [org, website, ...ld] : [org, ...ld];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {!indexable && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#0b0b0b" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/atkinson-hyperlegible-mono.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:alt" content={imageAlt} />
+    {image === '/og.jpg' && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ensightskills" />
+    <script type="application/ld+json" set:html={JSON.stringify(graph.length === 1 ? graph[0] : graph)} />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script src={`/js/site.js?v=${jsv}`} defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {!indexable && <DemoNote variant="banner" />}
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

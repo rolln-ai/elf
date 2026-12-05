@@ -1,0 +1,89 @@
+---
+// New page: how to start, assembled from Ensight's own words on How to Refer,
+// About, Donate, Education, and Contact.
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Signs from '../components/Signs.astro';
+import Card from '../components/Card.astro';
+import { site, programs, photo, tel } from '../lib/site';
+---
+<Base title="Get services" description="How to start low vision rehabilitation with Ensight Skills Center and the Curtis Strong Center: call 970-407-9999 or email info@ensightskills.org. Medicare and most insurance accepted.">
+  <header class="page-hd page-hd--split">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Get services</p>
+        <h1>We are <span class="mark mark--draw">here to help!</span></h1>
+        <p class="lede">Ensight provides vision rehabilitation services to anyone having difficulty with activities of daily living related to vision loss.</p>
+        <div class="ctas">
+          <a class="btn btn--ink" href={tel(site.phone)}>Call {site.phone}</a>
+          <a class="btn" href={`mailto:${site.email}`}>Email {site.email}</a>
+        </div>
+      </div>
+      <figure class="frame">
+        <Picture src={photo('front-desk.jpg')} alt="A smiling receptionist with glasses talks on a desk phone at the Ensight reception counter." widths={[480, 800, 1000]} sizes="(min-width: 1000px) 520px, 100vw" formats={['avif', 'webp']} loading="eager" />
+        <figcaption><span><b>The front desk</b> at Ensight</span></figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="steps-title">
+    <div class="wrap">
+      <h2 id="steps-title" class="section-title" style="margin-bottom:36px">How to start</h2>
+      <ol class="steps">
+        <li>
+          <h3>Call or email us</h3>
+          <p>Referrals can be made by calling the Ensight and Curtis Strong Center directly at <a href={tel(site.phone)}>{site.phone}</a> or emailing <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+        </li>
+        <li>
+          <h3>Complete the intake</h3>
+          <p>One of our team members will reach out to get basic information, a copy of an eye exam (it needs to be from the last two years), and complete the patient intake process.</p>
+        </li>
+        <li>
+          <h3>Your low vision assessment</h3>
+          <p>The optometrist and occupational therapist work together to assess the remaining vision and ways you can use it for everyday tasks.</p>
+        </li>
+      </ol>
+      <div class="callout" style="margin-top:44px">
+        <h2>Are you a doctor or eye care team?</h2>
+        <p>Please submit exam records to our team along with a referral form. Fax them to {site.fax}, or email them to {site.email}. Doctors can also use VisionRefer.</p>
+        <div class="ctas"><a class="btn btn--ink btn--sm" href="/low-vision-rehabilitation/">Refer a patient</a><a class="btn btn--sm" href={site.referralFormUrl}>Download the fax referral form (PDF)</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section stone" aria-labelledby="who-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="who-title" class="section-title">Who we serve</h2>
+        <div class="prose" style="margin-top:20px">
+          <p>Ensight’s services benefit those living with visual impairments that are not correctable through medical intervention. While there are many causes of vision loss, from degenerative eye diseases like macular degeneration, glaucoma, and diabetic retinopathy to neurological events such as a stroke or head injury, or injury to the eye, in most cases there are no medical treatments that will bring vision back. Yet no matter what the cause or nature of vision loss, visual rehabilitation services can help optimize the use of remaining vision through training and adaptive aids.</p>
+          <p>Ensight Skills Center and Curtis Strong Center serve individuals of all ages.</p>
+        </div>
+      </div>
+      <div>
+        <h2 class="section-title">Costs and insurance</h2>
+        <div class="prose" style="margin-top:20px">
+          <p>We accept Medicare and most insurance. Many clients need financial assistance to access the specialized tools and training that make independence possible, and grants, foundations, and private donations help us provide affordable evaluation and prescription of devices.</p>
+          <p>We are always happy to answer questions and walk you through our low vision rehabilitation program, including billing questions and the costs of devices and services.</p>
+          <p>If you are 60 or older, check your county Office on Aging to learn about resources regarding vision loss.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="loc-title">
+    <div class="wrap">
+      <h2 id="loc-title" class="section-title" style="margin-bottom:36px">Where we see clients</h2>
+      <Signs />
+    </div>
+  </section>
+
+  <section class="section stone" aria-labelledby="prog-title">
+    <div class="wrap">
+      <h2 id="prog-title" class="section-title" style="margin-bottom:36px">Our programs</h2>
+      <ul class="cards cards--3">
+        {programs.map((p) => <Card href={p.href ?? `/comprehensive-vision-rehabilitation-program-and-services/#${p.id}`} title={p.name} text={p.short} go={p.id === 'curtis-strong-center' ? 'Visit the Curtis Strong Center' : 'Learn more'} img={p.photo || undefined} alt={p.alt} />)}
+      </ul>
+    </div>
+  </section>
+</Base>

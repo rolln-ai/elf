@@ -1,0 +1,34 @@
+---
+// The 1101 sign (style-board 02): the Fort Collins street number set large,
+// with the hours and phone. Greeley and Denver get the small sign.
+import { fortCollins, greeley, denver, tel } from '../lib/site';
+interface Props { headingLevel?: 'h2' | 'h3' }
+const { headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+---
+<div class="signs">
+  <div class="sign" data-sign data-days={fortCollins.openDays.join(',')}>
+    <H class="sign__name">{fortCollins.label}</H>
+    <p class="sign__num" aria-hidden="true">{fortCollins.number}</p>
+    <p class="sign__street"><span class="sr-only">{fortCollins.number} </span>{fortCollins.street}<br />{fortCollins.city}</p>
+    <p class="sign__dir">{fortCollins.directions}</p>
+    <p class="sign__hours"><b>{fortCollins.days}</b>, {fortCollins.time}<br />{fortCollins.note}<span class="sign__live" data-sign-live></span></p>
+    <p class="sign__hours">Phone <a class="sign__phone" href={tel(fortCollins.phone)}>{fortCollins.phone}</a><br />Fax {fortCollins.fax}</p>
+    <p class="sign__dir"><a href={fortCollins.map}>Map and directions</a></p>
+  </div>
+  <div class="signs__side">
+    <div class="sign sign--sm" data-sign data-days={greeley.openDays.join(',')}>
+      <H class="sign__name">{greeley.label}</H>
+      <p class="sign__num" aria-hidden="true">{greeley.number}</p>
+      <p class="sign__street"><span class="sr-only">{greeley.number} </span>{greeley.street}<br />{greeley.city}</p>
+      <p class="sign__hours"><b>{greeley.days}</b>, {greeley.time}<br />{greeley.note}<span class="sign__live" data-sign-live></span></p>
+      <p class="sign__hours">Phone <a class="sign__phone" href={tel(greeley.phone)}>{greeley.phone}</a></p>
+      <p class="sign__dir"><a href={greeley.map}>Map and directions</a></p>
+    </div>
+    <div class="sign sign--sm">
+      <H class="sign__name">{denver.label}</H>
+      <p class="sign__street">{denver.directions}</p>
+      <p class="sign__hours">For more information, call <a class="sign__phone" href={tel(denver.phone)}>{denver.phone}</a></p>
+    </div>
+  </div>
+</div>

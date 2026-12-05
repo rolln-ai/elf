@@ -1,0 +1,37 @@
+---
+// Header: logo, main nav, and the three actions (Volunteer, Get services,
+// Donate). Under 1240px the nav moves into the menu. Under 760px the header
+// keeps the logo, Donate, and Menu; Get services and Volunteer are in the hero
+// and at the top of the menu.
+import { nav, sectionOf, fortCollins, tel } from '../lib/site';
+const here = sectionOf(Astro.url.pathname);
+const path = Astro.url.pathname;
+const cur = (href: string) => (here === href || path === href ? 'page' : undefined);
+---
+<header class="hd">
+  <div class="wrap hd__bar">
+    <a class="hd__logo" href="/"><img src="/logo.png" alt="Ensight, Empowering Independent Living: home" width="168" height="76" /></a>
+    <nav class="hd__nav" aria-label="Main">
+      {nav.map((n) => <a href={n.href} aria-current={cur(n.href)}>{n.label}</a>)}
+    </nav>
+    <div class="hd__cta">
+      <a class="btn btn--sm hd__vol" href="/volunteer-opportunities-with-ensight/" aria-current={cur('/volunteer-opportunities-with-ensight/')}>Volunteer</a>
+      <a class="btn btn--sm btn--ink hd__help" href="/get-services/" aria-current={cur('/get-services/')}>Get services</a>
+      <a class="btn btn--sm btn--sun" href="/donate/" aria-current={cur('/donate/')}>Donate</a>
+    </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <nav class="menu" id="menu" aria-label="Menu" hidden>
+    <div class="wrap">
+      <div class="ctas">
+        <a class="btn btn--ink" href="/get-services/">Get services</a>
+        <a class="btn" href="/volunteer-opportunities-with-ensight/">Volunteer</a>
+        <a class="btn btn--sun" href="/donate/">Donate</a>
+      </div>
+      <ul>
+        {nav.map((n) => <li><a href={n.href} aria-current={cur(n.href)}>{n.label}</a></li>)}
+      </ul>
+      <p class="menu__foot">Fort Collins: <a href={tel(fortCollins.phone)}>{fortCollins.phone}</a></p>
+    </div>
+  </nav>
+</header>

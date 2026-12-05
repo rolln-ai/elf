@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Tile from './Tile.astro';
+import { excerpt, longDate, authorName } from '../lib/site';
+interface Props { post: CollectionEntry<'posts'>; h?: 'h2' | 'h3' }
+const { post, h = 'h2' } = Astro.props;
+const H = h;
+const d = post.data;
+---
+<article class="post-row">
+  {d.image ? <img class="post-row__img" src={d.image} alt="" width="180" height="120" loading="lazy" decoding="async" /> : <Tile />}
+  <div>
+    <H><a href={d.oldPath}>{d.title}</a></H>
+    <p class="small"><time datetime={d.date.toISOString()}>{longDate(d.date)}</time>{d.author && <> · {authorName(d.author)}</>}</p>
+    {d.description && <p>{excerpt(d.description, 180)}</p>}
+  </div>
+</article>

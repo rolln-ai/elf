@@ -1,0 +1,31 @@
+---
+// WordPress date archives (/2011/02/ and /2017/07/14/), kept at their old URLs
+// for every month and day that has posts.
+import Archive from '../../../components/Archive.astro';
+import { allPosts, pagePaths } from '../../../lib/archive';
+export async function getStaticPaths() {
+  const posts = await allPosts();
+  const fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Denver', year: 'numeric', month: '2-digit', day: '2-digit' });
+  const ymd = (d: Date) => fmt.format(d).split('-');
+  const months = new Map<string, typeof posts>();
+  const days = new Map<string, typeof posts>();
+  for (const p of posts) {
+    const [y, m, d] = ymd(p.data.date);
+    (months.get(`${y}/${m}`) ?? months.set(`${y}/${m}`, []).get(`${y}/${m}`)!).push(p);
+    (days.get(`${y}/${m}/${d}`) ?? days.set(`${y}/${m}/${d}`, []).get(`${y}/${m}/${d}`)!).push(p);
+  }
+  const label = (y: string, m: string, d?: string) => new Date(Date.UTC(+y, +m - 1, d ? +d : 1, 12)).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', year: 'numeric', ...(d ? { day: 'numeric' } : {}) });
+  const out = [];
+  for (const [k, list] of months) {
+    const [year, month] = k.split('/');
+    out.push(...pagePaths(list, { year, month }, { title: label(year, month), base: `/${year}/${month}/` }, 'rest'));
+  }
+  for (const [k, list] of days) {
+    const [year, month, day] = k.split('/');
+    out.push(...pagePaths(list, { year, month }, { title: label(year, month, day), base: `/${year}/${month}/${day}/` }, 'rest').map((r) => ({ ...r, params: { ...r.params, rest: r.params.rest ? `${day}/${r.params.rest}` : day } })));
+  }
+  return out;
+}
+const { posts, page, pages, total, title, base } = Astro.props as any;
+---
+<Archive title={`Posts from ${title}`} kicker="Blog archive" description={`Ensight Skills Center blog posts from ${title}.`} posts={posts} page={page} pages={pages} total={total} base={base} />

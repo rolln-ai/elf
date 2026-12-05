@@ -120,9 +120,10 @@ h2.section-title { font-size: var(--fs-h2); max-width: 24ch; }
 /* Home hero */
 .hero { padding-block: clamp(32px, 5vw, 72px) clamp(48px, 6vw, 88px); }
 .hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
-/* The question always ends its own line(s); "stay independent." never splits. */
-.hero h1 { font-size: clamp(2.6rem, 3.9vw, 3.5rem); line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
-.hero__q { display: block; text-wrap: balance; }
+/* Lines break only between "Helping people", "with low vision", and the marked
+   "live independently." (each nowrap), balanced. */
+.hero h1 { font-size: clamp(2.6rem, 3.9vw, 3.25rem); line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+.hero h1 .nw { white-space: nowrap; }
 .hero .lede { margin-top: 24px; }
 .hero .ctas { margin-top: 32px; }
 .hero__call { margin-top: 24px; font-size: 1.125rem; }

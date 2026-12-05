@@ -1,5 +1,6 @@
 // Old paths that answer 410 Gone (docs/url-map.csv, status 410), served by the
-// catch-all server route under /wpa-stats-type/ and by /api/gone/.
+// server routes in src/pages/ (wpa-stats-type, wp-content uploads by
+// extension, and the retired WordPress files) and by /api/gone/.
 import csv from '../../docs/url-map.csv?raw';
 
 const gone = new Set(

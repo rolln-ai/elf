@@ -18,7 +18,7 @@ A volunteer-built rebuild of https://ensightskills.org/ for Elf Days, Day 5 (Dec
 - **Offices.** The address signs: "1101" for Fort Collins (Ensight's street number, set in yellow), plus Greeley and Denver. Each sign shows its days, hours, phone, map link, and whether it is open today (Denver time, worked out in the browser).
 - **New Get services page.** It is assembled only from Ensight's own words on How to Refer, About, Donate, and Education: three steps, who is served, costs and insurance, and where.
 - **All of Ensight's content is kept.** That covers all 129 blog posts and 29 pages at their old addresses, every category, tag, author, and date archive with WordPress-style `/page/N/` pages, and every file under `/wp-content/uploads/` at its old path. Images were recompressed, from 103 MB to 45 MB.
-- **URLs.** 1,017 old URLs are checked: 701 kept, 244 with one 301, and 72 answering 410. There are 0 failures and 0 chains. See [URLs](#urls).
+- **URLs.** 1,184 old URLs are checked: 701 kept, 407 with one 301, and 76 answering 410. There are 0 failures, 0 404s, and 0 chains. See [URLs](#urls).
 - **Dropped:**
   - the WP Accessibility contrast toggle (the site is high contrast by default)
   - GTranslate
@@ -82,11 +82,12 @@ The destination is unchanged: Ensight's PayPal giving campaign, `https://www.pay
 
 ## URLs
 
-- **The map.** [docs/url-map.csv](docs/url-map.csv) lists all 1,017 old paths, with the status on the live site on Dec 5 and the new status.
+- **The map.** [docs/url-map.csv](docs/url-map.csv) lists all 1,184 old paths, with the status on the live site on Dec 5 and the new status.
   - Old paths came from the WordPress sitemaps, the links inside pages, and the Wayback Machine (including the pre-2010 FrontPage site). See [docs/inventory.md](docs/inventory.md).
+  - Also included: standard WordPress URLs (`/hello-world/`, `/wp-login.php`, `/wp-admin/`, `/xmlrpc.php`, `/wp-json/`, `/feed/`, `/?s=`) and the `?p=` shortlink of all 158 crawled pages ([docs/shortlinks.json](docs/shortlinks.json)).
   - Rebuild the map with `node scripts/build-url-map.mjs` after `pnpm build`.
   - `node scripts/redirects.mjs` writes the map into `vercel.json`.
-- **Check.** Run `node scripts/check-redirects.mjs https://ensightskills.elf.rolln.ai`. Results are in [docs/redirect-check.md](docs/redirect-check.md): 1,654 requests (each path, plus its other trailing-slash form), 0 failures, and 0 chains.
+- **Check.** Run `node scripts/check-redirects.mjs https://ensightskills.elf.rolln.ai`. Results are in [docs/redirect-check.md](docs/redirect-check.md): 1,827 requests (each path, plus its other trailing-slash form), 0 failures, 0 404s, and 0 chains.
   - Four 301s land on the home page. Each is an old home page (`/home/`, `/index.htm`, `/toc.htm`, and the bare `/`).
 - **Kept:** every post, page, and archive, plus all live uploads at their old paths.
 - **301s:**
@@ -97,14 +98,18 @@ The destination is unchanged: Ensight's PayPal giving campaign, `https://www.pay
   - Removed posts go to the closest topic: a category, tag, or post.
   - `/new/the-curtis-strong-center/`, a 404 that the live home page still links to, goes to the Curtis Strong Center page.
   - `/assistive-technology/`, an empty page on the live site, goes to the Assistive Technology section.
+  - `/?p=123` shortlinks go to their page. `/hello-world/` (WordPress's sample post), `/feed/`, and searches (`/?s=`) go to the blog. `/index.php` goes to the home page.
 - **410s:**
-  - Images that were already missing on the live site (43, plus thumbnails)
+  - Images and PDFs that were already missing on the live site (43, plus thumbnails)
   - The analytics plugin's `/wpa-stats-type/*` pages
-  - Plugin stylesheet and script URLs (`/?sccss=1`, `/index.php?wpsc_user_dynamic_js=...`)
-  - Two stray WordPress ids
-  - `ads.txt`
+  - WordPress's own paths: `/wp-login.php`, `/wp-admin/`, `/xmlrpc.php`, and `/wp-json/`. This site is not WordPress, and its editor is `/admin/`.
+  - Plugin script URLs (`/index.php?wpsc_user_dynamic_js=...`), `ads.txt`, and two stray WordPress ids
 
-  `/wpa-stats-type/*` answers 410 in place. The others take one 301 to `/api/gone/`, which answers 410. Vercel runs server routes on a static site only for slash paths, and a rewrite hands the function the original path.
+  These answer 410 in place, from small server routes in `src/pages/` (`src/lib/gone.ts` holds the list). A missing upload that is not in the map still answers 404. Two cases take one 301 to `/api/gone/`, which answers 410:
+  - the query forms of `/` (`/?sccss=1`, an old custom-CSS URL), because `/` is a static file;
+  - `/_derived/nortbots.htm`, because Astro skips folders that start with `_`.
+
+  A `vercel.json` rewrite cannot do this: it hands the function the original path, and Astro answers 404.
 - After a cutover to ensightskills.org, re-run the check against that domain.
 
 ## Own the CMS and auth

@@ -8,6 +8,13 @@
 import fs from 'node:fs';
 
 const rows = fs.readFileSync('.crawl/live-status.csv', 'utf8').trim().split('\n').slice(1).map((l) => l.split(','));
+// Paths not in the crawl: standard WordPress URLs (probed on the demo by the
+// manager or expected on any WordPress site) and the ?p= shortlink of every
+// crawled page (docs/shortlinks.json, from each page's rel=shortlink).
+const EXTRA = ['/hello-world/', '/sample-page/', '/wp-login.php', '/wp-admin/', '/xmlrpc.php', '/wp-json/', '/feed/', '/comments/feed/', '/?s=low+vision'];
+const shortlinks = JSON.parse(fs.readFileSync('docs/shortlinks.json', 'utf8'));
+for (const p of EXTRA) if (!rows.some((r) => r[0] === p)) rows.push([p, 'not crawled', '']);
+for (const id of Object.keys(shortlinks).sort((a, b) => a - b)) rows.push([`/?p=${id}`, 'not crawled', '']);
 const built = new Set();
 const walk = (d, rel) => { for (const f of fs.readdirSync(d)) { const p = `${d}/${f}`; const r = `${rel}/${f}`; if (fs.statSync(p).isDirectory()) walk(p, r); else built.add(f === 'index.html' ? `${rel}/` : r); } };
 walk('dist/client', '');
@@ -90,6 +97,11 @@ const manual = {
   '/sitemap.xml': ['/sitemap-index.xml', 'Sitemap'],
   '/wp-sitemap.xml': ['/sitemap-index.xml', 'WordPress sitemap'],
   '/?wpsc_action=rss': ['/blog/', 'Old store news feed'],
+  '/hello-world/': ['/blog/', 'WordPress sample post'],
+  '/sample-page/': ['/about/', 'WordPress sample page'],
+  '/feed/': ['/blog/', 'WordPress news feed; the blog lists the same posts'],
+  '/comments/feed/': ['/blog/', 'WordPress comments feed; comments are not carried over'],
+  '/?s=low+vision': ['/blog/', 'WordPress search (any ?s= query); search is not rebuilt, the blog has categories and tags'],
   '/painting-class/': ['/support-and-education/', 'Photo attachment page (the file is gone); the page that lists adaptive painting classes'],
   '/new/low-vision-education-for-family/types-of-eye-diseases/': ['/low-vision-education-for-family/types-of-eye-diseases/', 'Same page, old /new/ prefix'],
   // Posts that are gone from the live site: the closest topic.
@@ -117,10 +129,15 @@ const gone = [
   [/^\/ads\.txt$/, 'No ad sellers'],
   [/^\/_derived\//, 'FrontPage editor file'],
   [/^\/index\.php\?wpsc_user_dynamic/, 'WordPress store plugin script'],
+  [/^\/wp-login\.php$/, 'WordPress sign-in; this site is not WordPress (its editor is /admin/)'],
+  [/^\/wp-admin\//, 'WordPress admin; this site is not WordPress (its editor is /admin/)'],
+  [/^\/xmlrpc\.php$/, 'WordPress remote API'],
+  [/^\/wp-json\//, 'WordPress REST API'],
   [/^\/\?sccss=/, 'WordPress custom CSS file'],
 ];
 
 const out = [];
+const finalOf = {}; // filled after the first pass, for shortlinks to pages that moved
 const findPost = (slug) => {
   if (postSlugs.has(slug)) return `/${slug}/`;
   // Same post, slug changed slightly (for example "iphone-12-pro" and "iphone-pro-12").
@@ -132,6 +149,8 @@ const findPost = (slug) => {
 const resolve = (p, status, loc) => {
   const path = decodeURIComponent(p);
   if (manual[p]) return ['301', ...manual[p]];
+  const sl = p.match(/^\/\?p=(\d+)$/);
+  if (sl) { const t = shortlinks[sl[1]]; return ['301', serves(t) ? t : (finalOf[t] ?? t), 'WordPress shortlink of this page']; }
   if (/^\/wp-sitemap-/.test(p)) return ['301', '/sitemap-index.xml', 'WordPress sitemap part; the new sitemap index'];
   for (const [re, note] of gone) if (re.test(p)) return ['410', '', note];
   // Live 301s: map the destination.
@@ -187,6 +206,7 @@ for (const [p, status, loc] of rows) {
   }
   if (!r) { unresolved.push([p, now]); continue; }
   out.push([p, now, ...r]);
+  if (r[0] === '301') finalOf[p] = r[1];
 }
 if (unresolved.length) { console.log('Unresolved:'); for (const u of unresolved) console.log(u.join('  ')); }
 const q = (s) => (/[",]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);

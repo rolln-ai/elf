@@ -15,7 +15,7 @@ Crawled Dec 5, 2026, from about 12:15 to 1:00 PM MT, with curl and Playwright (`
 | Wayback Machine CDX (every capture with status 200) | 827 paths |
 | **Unique old paths after removing admin, feeds, and trackbacks** | **1,017** |
 
-Live status of those 1,017 paths today: 730 answer 200, 47 answer 301, 1 answers 302, and 239 already answer 404. The full table is in [`old-urls.txt`](old-urls.txt) and [`url-map.csv`](url-map.csv).
+Live status of those 1,017 paths today: 730 answer 200, 47 answer 301, 1 answers 302, and 239 already answer 404. The full table is in [`old-urls.txt`](old-urls.txt) and [`url-map.csv`](url-map.csv). The map adds 167 paths that are not in the crawl: nine standard WordPress URLs (`/wp-login.php`, `/hello-world/`, and others) and the `?p=` shortlink of each of the 158 crawled pages, for 1,184 in all.
 
 ## Navigation (header menu, Dec 5)
 

@@ -34,7 +34,7 @@ Reserved for the security-review thread. These are the builder's notes, for that
 ## Server code
 
 - **`/api/auth/` and `/api/callback/`:** the CMS sign-in, as above.
-- **`/api/gone/` and `/wpa-stats-type/*`:** each returns a static 410 page. These take no input other than the path, matched against a fixed list.
+- **The 410 routes:** `/api/gone/`, `/wpa-stats-type/*`, `/wp-content/**/*.{jpg,jpeg,png,pdf}` (only when no file exists), `/wp-admin/*`, `/wp-json/*`, `/wp-login.php`, `/xmlrpc.php`, `/index.php`, `/ads.txt`, and two stray ids. Each returns a static 410 page (or a 404, or `/index.php`'s 301 to `/`). They read only the path and query keys, matched against a fixed list, and echo nothing back.
 
 ## To check
 

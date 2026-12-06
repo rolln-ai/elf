@@ -5,7 +5,7 @@ A volunteer-built rebuild of https://www.lakewoodarts.org/ for Elf Days, Day 6 (
 - **LAC's public contact:** lac@lakewoodarts.org, 303-980-0625, 6501 West Colfax Avenue, Lakewood, CO 80214.
 - **Donate destination:** https://square.link/u/3ncaRKSH. This is LAC's own Square link, unchanged.
 - **Become a member:** https://square.link/u/q9TbTUfs. This is also unchanged.
-- **Draft PR:** see the PR linked from this branch, `t3/day-06-lakewoodarts`. It is not for merge.
+- **Draft PR:** https://github.com/rolln-ai/elf/pull/34 (draft, not for merge)
 
 ## What changed
 

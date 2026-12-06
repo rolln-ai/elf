@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Duo from '../components/Duo.astro';
+import { site } from '../lib/site';
+---
+<Base title="Volunteer and get involved" description="Volunteer with Lakewood Arts Council. Fill out the volunteer interests survey, join the co-op, or exhibit your art or books on the Community Walls.">
+  <div class="wrap page-head page-head--split">
+    <div class="stack">
+      <h1 class="h1">Get involved</h1>
+      <p class="lede">We are a volunteer organization. All artist members share the job of keeping our space by working shifts in the gallery, contributing to social media, scheduling the exhibits, managing the gallery, accounting for our funds.</p>
+      <div class="btns">
+        <a class="btn btn--fill btn--big" href={`${site.liveSite}/get-involved`} rel="noopener">Fill out the volunteer interests survey</a>
+      </div>
+      <p>This volunteer interests survey will allow the LAC to determine the interests and skills of the volunteers and create a pool of volunteers to call on to assist with events that match their interests. The survey is on LAC’s current site.</p>
+    </div>
+    <Duo name="group" eager ghost="sky" alt="Nine volunteers in matching blue race crew shirts pose together at an event table, several flashing peace signs." caption="LAC volunteers at an event." />
+  </div>
+
+  <section class="wrap sheet" aria-labelledby="h-ways">
+    <h2 class="h2" id="h-ways">Three ways in.</h2>
+    <ul class="doors" role="list" style="margin-top:clamp(22px,3vw,34px)">
+      <li><a class="door door--sun" href={site.coopAgreementUrl} rel="noopener"><b>LAC Co-Op membership application</b><span>Fill out an online co-op agreement and share the job of keeping our space.</span></a></li>
+      <li><a class="door" href="/calls-for-art#wall-rental"><b>Want to exhibit your art or books?</b><span>Got a group of friends to share a space? Ready for your own solo show? Spaces are rented first-come, first-served.</span></a></li>
+      <li><a class="door door--sky" href="/membership"><b>Become a member</b><span>Memberships start at $25 a year for students.</span></a></li>
+    </ul>
+  </section>
+
+  <section class="wrap sheet" aria-labelledby="h-who">
+    <h2 class="h2 h2--sky" id="h-who">The people who keep the doors open.</h2>
+    <div class="classes">
+      <Duo name="kitchen" alt="Two women stand arm in arm in the gallery kitchen behind a table of vegetable trays and snacks." caption="In the LAC kitchen before a reception." />
+      <div class="stack">
+        <p class="lede">Questions about volunteering? Call <a href={`tel:+1${site.phone.replace(/-/g, '')}`}>{site.phone}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+        <p>For gallery shifts and exhibit scheduling, email the gallery manager at <a href={`mailto:${site.galleryManagerEmail}`}>{site.galleryManagerEmail}</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>

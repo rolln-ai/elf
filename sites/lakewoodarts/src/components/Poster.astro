@@ -1,0 +1,15 @@
+---
+// A show poster: two flat ink shapes that overprint, and the show's own words.
+interface Props { show: { title: string; where: string; dates: string; end: string; text: string; href: string; art: string; paper: string }; level?: 'h2' | 'h3' }
+const { show, level = 'h3' } = Astro.props;
+const H = level;
+---
+<li data-end={show.end || undefined}>
+  <a class={`poster poster--${show.paper}`} href={show.href}>
+    <span class="mono">{show.where}</span>
+    <span class={`poster__art art--${show.art}`} aria-hidden="true"><i></i><i></i></span>
+    <H>{show.title}</H>
+    <p>{show.dates && <>{show.dates}. </>}{show.text}</p>
+    <span class="poster__go">See the show</span>
+  </a>
+</li>

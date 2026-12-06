@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept B: Salon Hang (static comp) | Lakewood Arts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&family=Schibsted+Grotesk:wght@400;500;700&family=Shantell+Sans:wght@400;600&display=block" rel="stylesheet">
+<style>
+:root{
+  --wall:#335661;      /* the site teal, used as wall paint */
+  --wall-dk:#274651;
+  --cream:#F7F1E3;     /* vinyl lettering and mats */
+  --ink:#16252B;
+  --sky:#3FBFEF;
+  --dot:#E8541E;       /* the gallery's red dot */
+  --dot-fill:#F0703C;  /* lighter mix of the same paint, for walls and prints that carry small text */
+  --mustard:#E9B949;
+  --blush:#F3C4AE;
+  --wood:#C4935A;
+  --floor:#CEC6B8;
+  --pencil:rgba(247,241,227,.62);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{font-family:"Schibsted Grotesk",system-ui,sans-serif;color:var(--cream);background:var(--wall);font-size:18px;line-height:1.45}
+a{color:inherit}
+.vinyl{font-family:"Fraunces",Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:800;letter-spacing:-.015em}
+.hand{font-family:"Shantell Sans",cursive;color:var(--pencil);font-size:16px;line-height:1.25}
+.room{position:relative;overflow-x:clip;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* picture rail: the nav sits above it, wires drop from it */
+header{display:flex;align-items:center;gap:30px;padding:14px 56px 12px;position:relative;z-index:3}
+.plaque{background:#fff;padding:7px 12px 6px;display:block;box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.plaque img{display:block;width:132px}
+header ul{display:flex;gap:28px;list-style:none;font-weight:500;font-size:16px;margin-left:6px}
+header ul a{text-decoration:none}
+.cta{margin-left:auto;display:flex;gap:10px;align-items:center}
+.btn{font-weight:700;font-size:16px;text-decoration:none;padding:11px 20px;border:2px solid var(--cream);border-radius:999px;display:inline-flex;align-items:center;gap:9px;line-height:1.1}
+.btn.fill{background:var(--cream);color:var(--ink)}
+.reddot{width:13px;height:13px;border-radius:50%;background:var(--dot);display:inline-block;flex:none}
+.rail{height:12px;background:var(--cream);box-shadow:0 3px 0 rgba(0,0,0,.25);position:relative;z-index:2}
+
+.wall{position:relative;height:760px}
+.words{position:absolute;left:56px;top:54px;width:560px}
+h1{font-size:59px;line-height:1.02}
+h1 .mark{position:relative;display:inline}
+h1 .ul{background:linear-gradient(transparent 0,transparent 100%);text-decoration:underline;text-decoration-color:var(--sky);text-decoration-thickness:6px;text-underline-offset:9px;text-decoration-skip-ink:none}
+.sub{font-size:19px;margin-top:28px;max-width:500px}
+.tools{display:flex;gap:10px;margin-top:24px;align-items:center}
+.tool{font-size:14px;font-weight:700;border:1.5px dashed var(--pencil);border-radius:999px;padding:8px 15px;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.note1{position:absolute;left:336px;top:420px;transform:rotate(-4deg);width:250px}
+.walltext{position:absolute;left:56px;bottom:26px;font-size:14.5px;line-height:1.5;max-width:420px;opacity:.95}
+.walltext b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+
+/* frames */
+.fr{position:absolute;text-decoration:none;display:block}
+.fr .wire{position:absolute;left:50%;bottom:100%;width:0;border-left:1px solid rgba(247,241,227,.5)}
+.fr .f{display:block;box-shadow:0 10px 18px -6px rgba(0,0,0,.45),0 2px 0 rgba(0,0,0,.25);position:relative}
+.fr img{display:block;width:100%;height:100%;object-fit:cover}
+.f.wood{border:12px solid var(--wood);background:var(--cream);padding:14px}
+.f.black{border:9px solid #14181A;background:var(--cream);padding:12px}
+.f.white{border:10px solid #FBF9F4;background:#FBF9F4;padding:0}
+.f.gold{border:8px solid var(--mustard);background:var(--cream);padding:12px}
+.f.type{display:flex;flex-direction:column;justify-content:space-between;padding:16px 16px 14px;color:var(--ink)}
+.f.type b{font-family:"Fraunces";font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:800;font-size:34px;line-height:.98;font-style:italic}
+.f.type span{font-size:14px;line-height:1.3;font-weight:500}
+.f.empty{border:2.5px dashed var(--pencil);background:transparent;box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;color:var(--cream)}
+.f.empty b{font-family:"Fraunces";font-variation-settings:"SOFT" 100,"WONK" 1;font-style:italic;font-weight:700;font-size:25px;line-height:1.05}
+.label{display:block;position:absolute;background:#FBF9F4;color:var(--ink);padding:8px 10px 9px;font-size:12.5px;line-height:1.32;width:168px;box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.label b{display:block;font-size:14px;line-height:1.2;margin-bottom:2px}
+.label i{font-style:normal;display:block;color:#3B4C53}
+.label u{text-underline-offset:2px;font-weight:700;display:inline-block;margin-top:3px}
+.label .reddot{position:absolute;right:-20px;top:6px;width:12px;height:12px}
+.x{position:absolute;color:var(--pencil);font-family:"Shantell Sans";font-size:13px}
+
+.floor{height:64px;background:var(--floor);border-top:10px solid #EDE7DA;box-shadow:inset 0 6px 8px -4px rgba(0,0,0,.25);color:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 56px;font-size:14.5px;font-weight:500}
+
+/* room 2: Acorn Gallery, sky wall */
+.r2{background-color:var(--sky);color:var(--ink);padding:74px 56px 84px}
+.roomsign{display:inline-block;background:#FBF9F4;color:var(--ink);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;box-shadow:0 1px 0 rgba(0,0,0,.3)}
+h2{font-size:58px;line-height:1.0;margin-top:16px;max-width:820px}
+.hang{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:38px;margin-top:44px;align-items:end}
+.piece .f{box-shadow:0 12px 20px -8px rgba(0,0,0,.4),0 2px 0 rgba(0,0,0,.2)}
+.piece .f.type{min-height:250px}
+.piece .label{position:relative;margin-top:16px;width:auto;max-width:230px}
+.piece:nth-child(2){transform:translateY(-34px)} .piece:nth-child(4){transform:translateY(-18px)}
+
+/* room 3: the classroom, cream wall with taped-up sheets */
+.r3{background-color:var(--cream);color:var(--ink);padding:74px 56px 90px}
+.r3 .roomsign{background:var(--ink);color:var(--cream)}
+.class{display:grid;grid-template-columns:520px 1fr;gap:70px;margin-top:44px;align-items:start}
+.taped{position:relative;transform:rotate(-1.6deg);background:#fff;padding:12px 12px 14px;box-shadow:0 10px 18px -8px rgba(0,0,0,.35)}
+.taped:before,.taped:after{content:"";position:absolute;width:96px;height:26px;background:rgba(233,185,73,.85);top:-13px}
+.taped:before{left:-24px;transform:rotate(-32deg)} .taped:after{right:-24px;transform:rotate(30deg)}
+.taped p{font-family:"Shantell Sans";font-size:15px;margin-top:9px;color:#3B4C53}
+.sheets{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
+.sheet{padding:18px 16px 16px;min-height:270px;display:flex;flex-direction:column;position:relative;text-decoration:none;box-shadow:0 8px 14px -8px rgba(0,0,0,.35)}
+.sheet:before{content:"";position:absolute;left:50%;top:-11px;width:74px;height:22px;margin-left:-37px;background:rgba(63,191,239,.75);transform:rotate(-3deg)}
+.sheet small{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.sheet b{font-family:"Fraunces";font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:800;font-size:29px;line-height:1.0;margin:12px 0 10px}
+.sheet p{font-size:15px;line-height:1.35}
+.sheet em{font-style:normal;font-weight:700;margin-top:auto;padding-top:12px;font-size:15px}
+.s1{background:var(--mustard);transform:rotate(1.2deg)} .s2{background:var(--blush);transform:rotate(-1deg) translateY(16px)} .s3{background:#fff;border:2px solid var(--ink);transform:rotate(.8deg)}
+
+/* closing wall */
+.r4{background-color:var(--dot-fill);color:var(--ink);padding:70px 56px 78px;display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center}
+.r4 blockquote{font-size:42px;line-height:1.06}
+.r4 cite{font-style:normal;font-size:15px;font-weight:700;display:block;margin-top:18px}
+.plates{display:grid;gap:12px}
+.plate{background:#FBF9F4;padding:14px 18px;display:flex;justify-content:space-between;gap:20px;align-items:center;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.plate b{font-family:"Fraunces";font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:800;font-size:24px;white-space:nowrap}
+.plate span{font-size:14.5px;line-height:1.3;text-align:right;max-width:300px}
+
+@media (max-width:600px){
+  body{font-size:16px}
+  header{padding:10px 16px 10px;gap:8px}
+  header ul{display:none}
+  .plaque{padding:5px 8px}.plaque img{width:92px}
+  .btn{font-size:15px;padding:10px 13px}
+  .rail{height:9px}
+  .wall{height:auto;padding:26px 16px 30px}
+  .words{position:static;width:auto}
+  h1{font-size:38px;line-height:1.02}
+  h1 .ul{text-decoration-thickness:4px;text-underline-offset:6px}
+  .sub{font-size:16.5px;margin-top:16px}
+  .tools,.note1,.x,.fr .wire{display:none}
+  .salon{display:grid;grid-template-columns:1fr 1fr;gap:20px 14px;margin-top:26px;align-items:start}
+  .fr{position:relative;left:auto!important;top:auto!important;width:auto!important;transform:none!important}
+  .fr .f{height:auto!important;width:auto!important}
+  .fr.wide{grid-column:1/-1}
+  .fr .f.type,.fr .f.empty{min-height:150px}
+  .f.type b{font-size:27px}
+  .label{position:relative;left:auto!important;top:auto!important;margin-top:10px;width:auto;max-width:92%}
+  .walltext{position:static;margin-top:26px}
+  .floor{padding:0 16px;font-size:13px;height:auto;min-height:56px;gap:10px}
+  .floor span:last-child{display:none}
+  .r2,.r3{padding:52px 16px 60px}
+  h2{font-size:34px}
+  .hang{grid-template-columns:1fr 1fr;gap:26px 14px}
+  .piece{transform:none!important}
+  .class{grid-template-columns:1fr;gap:40px}
+  .sheets{grid-template-columns:1fr;gap:26px}
+  .sheet{min-height:0}
+  .r4{grid-template-columns:1fr;padding:48px 16px;gap:30px}
+  .r4 blockquote{font-size:28px}
+  .plate{flex-direction:column;align-items:flex-start;gap:4px}.plate span{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<div class="room">
+<header>
+  <a class="plaque" href="#"><img src="assets/lac-logo.png" alt="LAC, Lakewood Arts Gallery. Lakewood Arts Council, established 1988."></a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#">Shows</a></li>
+    <li><a href="#">Classes</a></li>
+    <li><a href="#">Co-op artists</a></li>
+    <li><a href="#">Calls for art</a></li>
+    <li><a href="#">Membership</a></li>
+  </ul></nav>
+  <div class="cta">
+    <a class="btn" href="#">Volunteer</a>
+    <a class="btn fill" href="#"><i class="reddot"></i>Donate</a>
+  </div>
+</header>
+<div class="rail" aria-hidden="true"></div>
+
+<main>
+<div class="wall">
+  <div class="words">
+    <h1 class="vinyl">Lakewood&rsquo;s artists hang here. <span class="ul">Anyone who makes something</span> can, too.</h1>
+    <p class="sub">Lakewood Arts is a non-profit, co-operative gallery and arts council on West Colfax, cultivating and celebrating community arts since 1988.</p>
+    <div class="tools">
+      <a class="tool" href="#">Rehang the wall</a>
+      <a class="tool" href="#">Straighten</a>
+    </div>
+  </div>
+  <p class="hand note1" aria-hidden="true">every frame on this wall is a door &rarr;</p>
+
+  <div class="salon">
+    <!-- 1. Barb, Open Studio: the anchor piece -->
+    <a class="fr wide" href="#" style="left:660px;top:60px;width:346px;transform:rotate(-1.1deg)">
+      <i class="wire" style="height:60px" aria-hidden="true"></i>
+      <span class="f wood" style="height:270px"><img src="assets/barb.jpg" alt="Barb Tobiska, a founder of Lakewood Arts, smiles and holds up a landscape painting at Friday Open Studio."></span>
+      <span class="label" style="left:8px;top:284px;width:262px"><b>Friday Open Studio</b><i>Barb Tobiska, our founder, at Friday Open Studio.</i>Every Friday, 12 to 3 pm. Drop-ins welcome.<br><u>Take a class</u></span>
+    </a>
+    <!-- 2. See a show -->
+    <a class="fr" href="#" style="left:1046px;top:40px;width:174px;transform:rotate(1.2deg)">
+      <i class="wire" style="height:40px" aria-hidden="true"></i>
+      <span class="f type" style="height:216px;background:var(--sky);border:9px solid #14181A"><b>See a show</b><span>Handmade Gift Market, through January 22</span></span>
+    </a>
+    <!-- 3. Two visitors: membership -->
+    <a class="fr" href="#" style="left:1250px;top:78px;width:140px;transform:rotate(-.6deg)">
+      <i class="wire" style="height:78px" aria-hidden="true"></i>
+      <span class="f gold" style="height:196px"><img src="assets/two.jpg" alt="Two women in winter coats stand arm in arm in the gallery, smiling." style="object-position:50% 30%"></span>
+      <span class="label" style="left:-24px;top:208px;width:160px"><b>Become a member</b>From $25 a year.<i class="reddot"></i></span>
+    </a>
+    <!-- 4. empty frame: calls for art -->
+    <a class="fr" href="#" style="left:1040px;top:322px;width:190px;transform:rotate(-1.4deg)">
+      <span class="f empty" style="height:150px"><b>Your work here</b><span style="font-size:13.5px;font-weight:500">Calls for art, open to<br>all Colorado artists</span></span>
+    </a>
+    <!-- 5. class photo -->
+    <a class="fr" href="#" style="left:640px;top:490px;width:164px;transform:rotate(1deg)">
+      <span class="f black" style="height:204px"><img src="assets/printer.jpg" alt="A man inks a cherry blossom branch at a class table while a classmate holds up her finished print." style="object-position:30% 20%"></span>
+    </a>
+    <!-- 6. Volunteer -->
+    <a class="fr" href="#" style="left:836px;top:508px;width:206px;transform:rotate(-.8deg)">
+      <span class="f white" style="height:150px"><img src="assets/kitchen.jpg" alt="Becki and Linda stand together behind a table of food in the gallery kitchen." style="object-position:50% 25%"></span>
+      <span class="label" style="left:6px;top:162px;width:196px"><b>Volunteer</b>We are a volunteer organization.</span>
+    </a>
+    <!-- 7. Donate print -->
+    <a class="fr" href="#" style="left:1072px;top:510px;width:166px;transform:rotate(1.6deg)">
+      <span class="f type" style="height:186px;background:var(--mustard);border:9px solid var(--cream)"><b style="font-size:30px">Donate</b><span>&ldquo;A little from you makes a world of difference for us.&rdquo;</span></span>
+      <span class="reddot" style="position:absolute;right:-22px;bottom:6px;width:15px;height:15px"></span>
+    </a>
+    <!-- 8. easel artist -->
+    <a class="fr" href="#" style="left:1272px;top:396px;width:124px;transform:rotate(.7deg)">
+      <span class="f wood" style="height:204px;border-width:8px;padding:9px"><img src="assets/easel.jpg" alt="An artist draws a pastel portrait at an easel." style="object-position:50% 18%"></span>
+      <span class="label" style="left:-36px;top:216px;width:160px"><b>Co-op artists</b>Over 30 artists, all under one roof.</span>
+    </a>
+  </div>
+
+  <span class="x" style="left:1040px;top:292px" aria-hidden="true">+ 57 in. to center</span>
+  <span class="x" style="left:846px;top:470px;transform:rotate(-3deg)" aria-hidden="true">&larr; level &rarr;</span>
+
+  <p class="walltext"><b>Wall text</b>6501 West Colfax Ave, Lakewood. Open Thursday to Sunday from 12 pm, Fridays until 9. Photos: Lakewood Arts.</p>
+</div>
+<div class="floor"><span>You are in: <b>The Front Wall</b> &nbsp;&rarr;&nbsp; Acorn Gallery &nbsp;&rarr;&nbsp; Community Walls &nbsp;&rarr;&nbsp; The Classroom</span><span>303-980-0625 &middot; lac@lakewoodarts.org</span></div>
+</div>
+
+<section class="room r2">
+  <span class="roomsign">Room 2 &middot; On the walls now</span>
+  <h2 class="vinyl">Four shows are up. Look closely.</h2>
+  <div class="hang">
+    <div class="piece"><span class="f black" style="display:block;height:300px"><img src="assets/community-walls.jpg" alt="A corner of the gallery hung salon style with small framed works on gray panel walls." style="width:100%;height:100%;object-fit:cover"></span>
+      <span class="label"><b>Community Walls</b><i>Aaron Edward Bradley and Gene Barber</i>Monthly exhibit spaces, first-come, first-served.</span></div>
+    <div class="piece"><span class="f type" style="background:var(--mustard);border:9px solid #FBF9F4"><b>Search and Find</b><span>Hidden objects, symbols, characters, or visual surprises within each artwork.</span></span>
+      <span class="label"><b>Acorn Gallery</b>An interactive exhibition that challenges viewers to look closely.</span></div>
+    <div class="piece"><span class="f type" style="background:var(--dot-fill);border:9px solid #14181A"><b>Handmade Gift Market</b><span>Fine art and gift-worthy items.</span></span>
+      <span class="label"><b>Lakewood Arts Gallery</b>November 21, 2026 through January 22, 2027.</span></div>
+    <div class="piece"><span class="f type" style="background:var(--cream);border:12px solid var(--wood)"><b>Artist&rsquo;s Choice</b><span>At the Lakewood Cultural Center.</span></span>
+      <span class="label"><b>470 S Allison Pkwy</b>September 12, 2026 through January 2, 2027.</span></div>
+  </div>
+</section>
+
+<section class="room r3">
+  <span class="roomsign">Room 3 &middot; The classroom</span>
+  <h2 class="vinyl">Taped to the classroom wall this month.</h2>
+  <div class="class">
+    <div class="taped"><img src="assets/family.jpg" alt="A family paints cherry blossom branches together at a classroom table at Lakewood Arts." style="display:block;width:100%"><p>A family class in the LAC classroom.</p></div>
+    <div class="sheets">
+      <a class="sheet s1" href="#"><small>Every Friday, 12 to 3 pm</small><b>Friday Open Studio</b><p>A group of artists get together in the LAC classroom to work on art.</p><em>$3 members, $5 non-members</em></a>
+      <a class="sheet s2" href="#"><small>Sat, Dec 12, 1 to 3 pm</small><b>Crafts and Cocoa</b><p>Family friendly crafting. General craft supplies will be provided.</p><em>Free</em></a>
+      <a class="sheet s3" href="#"><small>Sun, Dec 27, 6 to 8 pm</small><b>Social Coloring with Jo Davis</b><p>Come hang out, chat, and get your coloring on.</p><em>$15 per night</em></a>
+    </div>
+  </div>
+</section>
+
+<section class="room r4">
+  <div>
+    <blockquote class="vinyl">&ldquo;Great space, great people. I&rsquo;m proud to associate and work with this fun and supportive group.&rdquo;</blockquote>
+    <cite>Robyn Cochran Ragland, Co-Op Artist Member</cite>
+  </div>
+  <div class="plates">
+    <a class="plate" href="#"><b>Donate</b><span>&ldquo;A little from you makes a world of difference for us.&rdquo;</span></a>
+    <a class="plate" href="#"><b>Volunteer</b><span>All artist members share the job of keeping our space.</span></a>
+    <a class="plate" href="#"><b>Become a member</b><span>Student $25, Individual $40, Family and Groups $60.</span></a>
+  </div>
+</section>
+</main>
+<div class="floor"><span>Lakewood Arts Council &amp; Gallery &middot; 6501 West Colfax Ave, Lakewood, CO 80214</span><span>Static concept comp. Not the built site.</span></div>
+</body>
+</html>

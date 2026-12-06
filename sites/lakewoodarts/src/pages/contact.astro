@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Duo from '../components/Duo.astro';
+import { site } from '../lib/site';
+const tel = `tel:+1${site.phone.replace(/-/g, '')}`;
+---
+<Base title="Visit and contact" description="Visit Lakewood Arts Gallery at 6501 West Colfax Avenue, Lakewood, CO 80214. Open Wednesday to Sunday from 12 pm, Fridays until 9. Call 303-980-0625.">
+  <div class="wrap page-head page-head--split">
+    <div class="stack">
+      <h1 class="h1">Visit and contact</h1>
+      <p class="lede">Here is how to contact us. We like to hear your comments and questions.</p>
+      <address style="font-style:normal" class="lede">
+        <strong>{site.name}</strong><br />
+        {site.street}<br />{site.city}, {site.region} {site.zip}
+      </address>
+      <div class="btns">
+        <a class="btn btn--sky btn--big" href={site.mapUrl} rel="noopener">Get directions</a>
+        <a class="btn btn--big" href={tel}>Call {site.phone}</a>
+      </div>
+    </div>
+    <Duo name="exterior" eager ghost="sky" alt="The entrance to Lakewood Arts Gallery, with the LAC sign above the doorway and visitors browsing inside." caption="The gallery entrance at 6501 West Colfax." />
+  </div>
+
+  <div class="wrap body cols">
+    <div>
+      <div class="prose"><h2 id="hours">Gallery hours</h2></div>
+      <dl class="hours">
+        {site.hours.map((h) => <div><dt>{h.days}</dt><dd>{h.time}</dd></div>)}
+        <div><dt>Monday and Tuesday</dt><dd>Closed</dd></div>
+      </dl>
+      <div class="prose">
+        <p>Or by appointment: email <a href={`mailto:${site.galleryManagerEmail}`}>{site.galleryManagerEmail}</a>.</p>
+        <h2 id="write">Write to us</h2>
+        <p>General questions: <a href={`mailto:${site.email}`}>{site.email}</a><br />
+          Gallery manager: <a href={`mailto:${site.galleryManagerEmail}`}>{site.galleryManagerEmail}</a><br />
+          Education and Adopt-a-School: <a href={`mailto:${site.educationEmail}`}>{site.educationEmail}</a></p>
+        <p>This preview does not collect form entries. The contact form is on LAC’s current site.</p>
+        <p><a class="btn btn--sun" href={`${site.liveSite}/contact`} rel="noopener">Open the contact form on lakewoodarts.org</a></p>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="aside aside--sky">
+        <h2>While you are here</h2>
+        <p>We are part of the 40 West Arts District. On the First Friday of every month (excluding January) all of our galleries and creative businesses are open to the public.</p>
+        <p><a href="/sponsors#h-40w">The 40 West Arts District</a></p>
+      </div>
+      <div class="aside">
+        <h2>Follow LAC</h2>
+        <p><a href={site.social.instagram} rel="noopener">Instagram</a><br /><a href={site.social.facebook} rel="noopener">Facebook</a><br /><a href={site.social.youtube} rel="noopener">YouTube</a></p>
+      </div>
+    </div>
+  </div>
+</Base>

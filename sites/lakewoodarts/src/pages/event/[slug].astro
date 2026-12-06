@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { site, fmtRange, fixBody, mediaInfo, buildTime } from '../../lib/site';
+export async function getStaticPaths() {
+  return (await getCollection('events')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const e = entry.data;
+const past = e.end < buildTime;
+const when = fmtRange(e.start, e.end);
+const img = e.image ? mediaInfo(e.image) : null;
+const body = fixBody(entry.rendered?.html ?? '', { dropFirstImage: e.image });
+const text = body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const description = `${e.title} at Lakewood Arts. ${when}.${text ? ' ' + text.slice(0, 110).replace(/\s\S*$/, '') + '.' : ''}`.replace(/\.\.$/, '.');
+const address = (e.address ?? '').replace(', Denver,', ', Lakewood,');
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'Event', name: e.title,
+  startDate: e.start.toISOString(), endDate: e.end.toISOString(),
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: { '@type': 'Place', name: e.place ?? site.gallery, address: address || `${site.street}, ${site.city}, ${site.region} ${site.zip}` },
+  organizer: { '@id': new URL('/#org', Astro.site).href },
+  ...(e.image ? { image: new URL(e.image, Astro.site).href } : {}),
+}];
+---
+<Base title={e.title} description={description} sheet="Event" type="article" ld={ld}>
+  <div class="wrap page-head">
+    <p class="crumbs"><a href={past ? '/shows/past' : '/shows'}>{past ? 'Past shows and events' : 'Shows and events'}</a></p>
+    <h1 class="h1">{e.title}</h1>
+    <p class="lede"><strong>{when}</strong>{e.place && <><br />{e.place}{address && `, ${address}`}</>}</p>
+    {past && <p class="note">This event is over. See <a href="/shows">what is on now</a>.</p>}
+  </div>
+  <div class="wrap body cols">
+    <div class="prose" set:html={body || '<p>Details for this event were not posted.</p>'} />
+    <div>
+      {img && <figure class="fig fig--flyer"><img src={img.src} srcset={img.srcset} sizes={img.srcset ? '(max-width: 760px) 92vw, 440px' : undefined} width={e.imageW} height={e.imageH} alt={`Flyer or photo for ${e.title}`} /></figure>}
+      {!past && (
+        <div class="aside aside--sky" style={img ? 'margin-top:24px' : ''}>
+          <h2>Questions?</h2>
+          <p>Call <a href={`tel:+1${site.phone.replace(/-/g, '')}`}>{site.phone}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+          <p><a href="/classes">Classes and registration</a></p>
+        </div>
+      )}
+    </div>
+  </div>
+</Base>

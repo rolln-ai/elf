@@ -1,0 +1,9 @@
+---
+// A trim strip between sheets: color bars and a registration mark. Decoration only.
+interface Props { label?: string }
+const { label } = Astro.props;
+---
+<div class="trim mono" aria-hidden="true">
+  {label && <span>{label}</span>}
+  <span class="slug__inks"><i class="sw sw--sky"></i><i class="sw sw--verm"></i><i class="sw sw--sun"></i><i class="sw sw--teal"></i><i class="reg"></i></span>
+</div>

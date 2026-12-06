@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Blocks from '../components/Blocks.astro';
+import { page, wallPages } from '../lib/pages';
+export function getStaticPaths() {
+  return Object.keys(wallPages).map((wall) => ({ params: { wall } }));
+}
+const { wall } = Astro.params;
+const meta = wallPages[wall!];
+const p = page(wall!);
+---
+<Base title={meta.title} description={meta.description}>
+  <PageHead title={meta.title} crumb={{ href: '/shows', label: 'Shows and events' }} />
+  <div class="wrap body">
+    <Blocks blocks={p.blocks} oldPath={p.oldPath} skipTitle={meta.title} />
+    <p class="pager"><a href="/shows">All shows and events</a><a href="/calls-for-art">Show your work here</a></p>
+  </div>
+</Base>

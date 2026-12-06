@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { site, mediaInfo } from '../../lib/site';
+const artists = (await getCollection('artists')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Co-op artists" description="Meet the co-op artists of Lakewood Arts Gallery: painters, photographers, sculptors, glass artists, printmakers, and jewelers in Lakewood, Colorado.">
+  <PageHead title="Co-op artists" lede="LAC features over 30 skilled artists showcasing their masterpieces, with an array of styles and a fusion of media, all under one roof." />
+  <div class="wrap body">
+    <ul class="people people--big" role="list">
+      {artists.map((a) => {
+        const m = a.data.portrait ? mediaInfo(a.data.portrait) : null;
+        return (
+          <li><a class="person" href={`/artists/${a.id}`}>
+            {m ? <span class="person__img"><img src={m.w && m.w > 440 ? a.data.portrait!.replace(/\.webp$/, '-440.webp') : a.data.portrait} width={a.data.portraitW} height={a.data.portraitH} alt="" loading="lazy" decoding="async" /></span>
+               : <span class="person__img person__img--none" aria-hidden="true">{a.data.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>}
+            <b>{a.data.name}</b>
+          </a></li>
+        );
+      })}
+    </ul>
+    <div class="cols" style="margin-top:clamp(40px,6vw,72px)">
+      <div class="prose">
+        <h2>Join the co-op</h2>
+        <p>We are a volunteer organization. All artist members share the job of keeping our space by working shifts in the gallery, contributing to social media, scheduling the exhibits, managing the gallery, accounting for our funds.</p>
+        <p><a class="btn btn--fill" href={site.coopAgreementUrl} rel="noopener">Fill out an online co-op agreement</a></p>
+      </div>
+      <div class="aside aside--sky">
+        <h2>Show without joining</h2>
+        <p>Community Walls, the Spotlight Wall, and the Acorn Gallery are open to artists, schools, and groups.</p>
+        <p><a href="/calls-for-art#wall-rental">Wall rental</a></p>
+      </div>
+    </div>
+  </div>
+</Base>

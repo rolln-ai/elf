@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import Duo from '../components/Duo.astro';
+import { site, home } from '../lib/site';
+---
+<Base title="About" description="The Lakewood Arts Council, founded in 1988, is Lakewood’s oldest art organization. Our vision: cultivating and celebrating community arts.">
+  <div class="wrap page-head page-head--split">
+    <div class="stack">
+      <h1 class="h1">About us</h1>
+      <p class="lede">The Lakewood Arts Council, founded in 1988, is Lakewood’s oldest art organization. We supports all the arts and ask you to join us in continuing our mission by supporting our vision: cultivating and celebrating community arts.</p>
+    </div>
+    <Duo name="gallery2" eager ghost="sky" alt="A corner of Lakewood Arts Gallery hung salon style with small framed paintings on gray panels." caption="A corner of the gallery." />
+  </div>
+
+  <div class="wrap body cols">
+    <div class="prose">
+      <p>That simple statement encompasses so much. We want to see Lakewood grow into a vibrant art district, encourage creativity, beautify the area and hold events that draw attention to that beauty by:</p>
+      <ul>
+        <li>Increasing awareness to all of the arts in Lakewood and the surrounding community</li>
+        <li>Supporting and performing Outreach Programs</li>
+        <li>Making available an art space for all to work in</li>
+        <li>Having an available space for recitals, works of music, poetry and movement</li>
+        <li>Having affordable classes taught by our Co-Op Artists</li>
+        <li>Showcasing artists in the gallery</li>
+        <li>Supporting those in their passion for the creation of art</li>
+      </ul>
+      <p>As Lakewood expands, like all of Colorado, keeping the oldest art organization in Lakewood, The Lakewood Arts Council, viable is our goal. We ask that you join us in supporting the community by bringing the creation of art to those that need an outlet. Silent voices that are heard with the eyes or music that transcends the notes that are played. We are here and want to enrich community life with the power that is in all of us.</p>
+    </div>
+    <div class="stack">
+      <figure class="fig"><img src="/media/95fb41ca-founderslores.webp" width="200" height="200" alt="The founders of Lakewood Arts Council, in an early group photo." loading="lazy" decoding="async" style="width:200px" /><figcaption>LAC Founders!</figcaption></figure>
+      <div class="aside">
+        <h2>See what is on</h2>
+        <p><a href="/virtual-gallery">Virtual gallery</a><br /><a href="/shows">Shows and events</a><br /><a href="/classes">Art workshops and classes are offered at LAC!</a></p>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap sheet" id="barb" aria-labelledby="h-barb">
+    <h2 class="h2" id="h-barb">Barbara Lorraine Tobiska</h2>
+    <div class="classes">
+      <Duo name="barb" ghost="verm" alt="Barb Tobiska, in her wheelchair at Friday Open Studio, smiles and holds up a small painting." caption="Barb Tobiska, our founder, at Friday Open Studio." />
+      <div class="prose">
+        <p class="lede">Barb was a founding member of Lakewood Arts Council and Gallery, a committed lifelong artist. An amazing woman who joined us at LAC every Friday possible for Open Studio to paint, talk and be a sharing artist. The artist and members of LAC will miss her presence and inspiration.</p>
+        <p><strong>March 2, 1923 ~ May 11, 2023 (age 100)</strong></p>
+        <p>Barbara Lorraine Tobiska, 100, of Lakewood, passed away May 11, 2023. She is preceded in death by her husband Aron Joseph Tobiska.</p>
+        <p><a href="/open-studio">Friday Open Studio still meets every Friday</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sheet" aria-labelledby="h-video">
+    <h2 class="h2 h2--sky" id="h-video">LAC on video.</h2>
+    <div class="video" style="margin-top:clamp(22px,3vw,34px)"><iframe src="https://www.youtube-nocookie.com/embed/AGKeoVTgv7Q" title="Video from Lakewood Arts on YouTube" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <p style="margin-top:14px">See all our videos on <a href={site.social.youtube} rel="noopener">YouTube</a>.</p>
+  </section>
+
+  <section class="wrap sheet" aria-labelledby="h-grant">
+    <div class="cols">
+      <div class="prose">
+        <h2 id="h-grant">Community First Foundation</h2>
+        <p>Community First Foundation awards LAC a grant in Jan. 2023!</p>
+        <p><a href="/sponsors">Partners and sponsors</a></p>
+      </div>
+      <figure class="fig" style="max-width:300px"><img src="/media/277dc0bb-commfirst-square-440.webp" width="1000" height="1000" alt="Community First Foundation grant announcement." loading="lazy" decoding="async" /></figure>
+    </div>
+  </section>
+
+  <div class="close on-teal">
+    <div class="wrap close__in">
+      <blockquote><p>“{home.quote}”</p><footer class="mono">{home.quoteBy}</footer></blockquote>
+      <ul class="acts" role="list">
+        {home.acts.map((a) => <li><a class={`act act--${a.tone}`} href={a.href}><b>{a.title}</b><span>{a.text}</span></a></li>)}
+      </ul>
+    </div>
+  </div>
+</Base>

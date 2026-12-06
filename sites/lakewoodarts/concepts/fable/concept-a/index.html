@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept A: Pull a Print (static comp) | Lakewood Arts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;1,400&family=Space+Mono:wght@400;700&display=block" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3EDE0; --paper-2:#EAE2D0;
+  --teal:#12303A;      /* key ink, deepened from the site teal #335661 */
+  --teal-logo:#335661;
+  --sky:#2FB4EE;       /* the LAC letters */
+  --verm:#E8541E;      /* the site's orange-red */
+  --verm-fill:#F0703C; /* lighter pull of the same ink, for fills that carry small text */
+  --sun:#F6C445;       /* supporting ink */
+  --over:#7A3A1B;      /* sky x vermilion overprint */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);overflow-x:clip}
+main{overflow-x:clip}
+body{font-family:"Hanken Grotesk",system-ui,sans-serif;color:var(--teal);background:var(--paper);font-size:18px;line-height:1.45;overflow-x:hidden;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .07  0 0 0 0 .19  0 0 0 0 .23  0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+.mono{font-family:"Space Mono",ui-monospace,monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.display{font-family:"Dela Gothic One","Hanken Grotesk",sans-serif;font-weight:400;letter-spacing:-.01em}
+
+/* slug line: the strip a printer trims off */
+.slug{display:flex;justify-content:space-between;align-items:center;height:34px;padding:0 56px;border-bottom:1.5px solid var(--teal)}
+.slug .inks{display:flex;gap:6px;align-items:center}
+.sw{width:22px;height:12px;display:inline-block}
+.reg{width:18px;height:18px;border:1.5px solid var(--teal);border-radius:50%;position:relative;display:inline-block}
+.reg:before,.reg:after{content:"";position:absolute;background:var(--teal)}
+.reg:before{left:50%;top:-5px;bottom:-5px;width:1.5px;margin-left:-.75px}
+.reg:after{top:50%;left:-5px;right:-5px;height:1.5px;margin-top:-.75px}
+
+nav{display:flex;align-items:center;gap:34px;padding:14px 56px 0}
+nav .logo img{display:block;width:156px;mix-blend-mode:multiply}
+nav ul{display:flex;gap:28px;list-style:none;font-weight:700;font-size:16px;margin-left:10px}
+nav ul a{text-decoration:none}
+nav .cta{margin-left:auto;display:flex;gap:10px}
+.btn{font-family:"Hanken Grotesk";font-weight:700;font-size:16px;text-decoration:none;padding:11px 20px;border:2px solid var(--teal);display:inline-block;line-height:1.1}
+.btn.fill{background:var(--verm-fill);box-shadow:4px 4px 0 var(--teal)}
+.btn.line{background:var(--paper)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 500px;gap:56px;padding:22px 56px 0;align-items:start;position:relative}
+.kicker{display:inline-flex;gap:10px;align-items:center;margin-bottom:16px}
+.kicker i{width:10px;height:10px;border-radius:50%;background:var(--verm);display:inline-block}
+h1{font-size:68px;line-height:1.02;text-shadow:5px 4px 0 var(--sky);max-width:800px}
+h1 .mark{position:relative;white-space:nowrap;display:inline-block}
+h1 .mark svg{position:absolute;left:-2%;bottom:-13px;width:104%;height:20px;overflow:visible}
+.sub{font-size:20px;max-width:600px;margin-top:26px}
+.paths{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px;max-width:800px}
+.path{border:2px solid var(--teal);padding:11px 13px 12px;text-decoration:none;display:block;position:relative;min-height:102px}
+.path b{font-family:"Dela Gothic One";font-weight:400;font-size:18px;line-height:1.1;display:block;margin:6px 0 5px}
+.path span{font-size:14px;line-height:1.3;display:block}
+.path .mono{font-size:10.5px}
+.path:after{content:"\2192";position:absolute;right:11px;top:7px;font-weight:700}
+.p1{background:var(--sky)} .p2{background:var(--sun)} .p3{background:var(--paper)} .p4{background:var(--verm-fill)}
+
+/* the print */
+.print{position:relative;height:640px;margin-top:6px}
+.disc{position:absolute;width:330px;height:330px;border-radius:50%;background:var(--verm);right:-92px;top:-34px}
+.bar{position:absolute;left:-40px;bottom:66px;width:230px;height:150px;background:var(--sun)}
+.dots{position:absolute;right:-56px;bottom:20px;width:210px;height:210px;background-image:radial-gradient(var(--teal) 34%,transparent 36%);background-size:14px 14px;border-radius:50%}
+.photo{position:absolute;left:0;top:26px;width:456px;height:560px;border:2px solid var(--teal);overflow:hidden;background:var(--paper)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
+.ghost{position:absolute;left:9px;top:33px;width:456px;height:560px;background:var(--sky)}
+.squeegee{position:absolute;left:-14px;top:2px;width:486px;height:30px;background:#D7A35C;border:2px solid var(--teal);border-radius:5px;display:flex;align-items:center;justify-content:center}
+.squeegee:after{content:"";position:absolute;left:10px;right:10px;bottom:-9px;height:8px;background:var(--teal)}
+.squeegee span{font-size:10.5px}
+.pull{position:absolute;right:-38px;bottom:92px;width:142px;height:142px;border-radius:50%;background:var(--paper);border:2px solid var(--teal);box-shadow:5px 5px 0 var(--teal);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-9deg);text-decoration:none}
+.pull b{font-family:"Dela Gothic One";font-weight:400;font-size:19px;line-height:1.05}
+.pull .mono{font-size:10px;margin-top:6px}
+.cap{position:absolute;left:0;bottom:8px;font-size:10.5px;max-width:330px;line-height:1.5}
+
+.now{display:flex;align-items:stretch;border-top:2px solid var(--teal);border-bottom:2px solid var(--teal);margin-top:22px}
+.now h2{font-family:"Space Mono";font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--teal);color:var(--paper);padding:0 20px 0 56px;display:flex;align-items:center;white-space:nowrap}
+.now ul{display:flex;list-style:none;flex:1}
+.now li{padding:11px 22px;border-right:1.5px solid var(--teal);font-size:15px;line-height:1.3;flex:1}
+.now li:last-child{border-right:0;padding-right:56px}
+.now li b{display:block}
+
+/* sheet 2: on the walls */
+section{padding:84px 56px 0;position:relative}
+.sheetno{display:flex;justify-content:space-between;border-bottom:1.5px solid var(--teal);padding-bottom:8px;margin-bottom:30px}
+h2.big{font-family:"Dela Gothic One";font-weight:400;font-size:56px;line-height:1.02;text-shadow:4px 3px 0 var(--sun);max-width:900px}
+.posters{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:38px}
+.poster{border:2px solid var(--teal);aspect-ratio:3/4.1;position:relative;overflow:hidden;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none}
+.poster h3{font-family:"Dela Gothic One";font-weight:400;font-size:27px;line-height:1.04;position:relative}
+.poster p{font-size:15px;line-height:1.35;margin-top:9px;position:relative}
+.poster .mono{position:absolute;left:18px;top:14px;z-index:2}
+.poster .art{position:absolute;inset:0}
+.poster .art i{position:absolute;mix-blend-mode:multiply;display:block}
+.po1{background:var(--paper)} .po2{background:var(--sun)} .po3{background:var(--paper)} .po4{background:var(--sky)}
+
+.classes{display:grid;grid-template-columns:620px 1fr;gap:64px;margin-top:40px;align-items:start}
+.classphoto{position:relative;height:440px}
+.classphoto .ghost2{position:absolute;left:10px;top:10px;right:-10px;bottom:-10px;background:var(--sun)}
+.classphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:2px solid var(--teal)}
+.classphoto .cap2{position:absolute;left:0;bottom:-36px;font-size:10.5px}
+.clist{list-style:none;border-top:2px solid var(--teal)}
+.clist li{display:grid;grid-template-columns:150px 1fr auto;gap:18px;padding:18px 0;border-bottom:2px solid var(--teal);align-items:baseline}
+.clist b{font-family:"Dela Gothic One";font-weight:400;font-size:23px;line-height:1.1;display:block}
+.clist p{font-size:16px;margin-top:5px}
+.tag{font-family:"Space Mono";font-size:12px;border:1.5px solid var(--teal);padding:3px 8px;white-space:nowrap;background:var(--paper)}
+
+.close{margin-top:104px;background:var(--teal);color:var(--paper);padding:60px 56px 56px;display:grid;grid-template-columns:1.1fr 1fr;gap:64px;position:relative;overflow:hidden}
+.close blockquote{font-family:"Dela Gothic One";font-size:34px;line-height:1.12;text-shadow:3px 3px 0 #1d6f93}
+.close cite{display:block;font-style:normal;margin-top:18px}
+.close .acts{display:grid;gap:12px;align-content:start}
+.act{display:flex;justify-content:space-between;align-items:center;border:2px solid var(--paper);padding:15px 18px;text-decoration:none;gap:16px}
+.act b{font-family:"Dela Gothic One";font-weight:400;font-size:21px}
+.act span{font-size:15px;text-align:right;max-width:290px;line-height:1.3}
+.act.hot{background:var(--verm-fill);color:var(--teal);border-color:var(--verm-fill)}
+.act.sun{background:var(--sun);color:var(--teal);border-color:var(--sun)}
+footer{padding:20px 56px 26px;display:flex;justify-content:space-between;gap:30px}
+
+@media (max-width:600px){
+  body{font-size:16px}
+  .slug{padding:0 16px;height:26px}
+  .slug .mid,.slug .inks .mono{display:none}
+  .mono{font-size:10px}
+  nav{padding:10px 16px 0;gap:10px}
+  nav ul{display:none}
+  nav .logo img{width:112px}
+  .btn{font-size:15px;padding:10px 13px}
+  .btn.fill{box-shadow:3px 3px 0 var(--teal)}
+  .hero{grid-template-columns:1fr;gap:18px;padding:16px 16px 0}
+  .kicker{display:none}
+  h1{font-size:33px;line-height:1.05;text-shadow:3px 2.5px 0 var(--sky)}
+  h1 .mark svg{bottom:-9px;height:13px}
+  .sub{font-size:16.5px;margin-top:16px}
+  .paths{grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+  .path{min-height:0;padding:8px 10px 9px}
+  .path b{font-size:15.5px;margin:3px 0 0}
+  .path span{display:none}
+  .hero .print{order:3;height:430px;margin:8px 0 0}
+  .photo{width:300px;height:372px;left:0;top:22px}
+  .ghost{width:300px;height:372px;left:6px;top:27px}
+  .squeegee{width:322px;left:-10px;height:24px;top:2px}
+  .disc{width:190px;height:190px;right:-40px;top:-10px}
+  .bar{display:none}
+  .dots{width:120px;height:120px;right:-30px;bottom:30px}
+  .pull{width:108px;height:108px;right:-4px;bottom:70px}
+  .pull b{font-size:15px}
+  .cap{bottom:0;max-width:240px}
+  .now{flex-direction:column}
+  .now h2{padding:8px 16px}
+  .now ul{flex-direction:column}
+  .now li{border-right:0;border-bottom:1.5px solid var(--teal);padding:10px 16px}
+  section{padding:56px 16px 0}
+  h2.big{font-size:32px;text-shadow:3px 2px 0 var(--sun)}
+  .posters{grid-template-columns:1fr 1fr;gap:10px}
+  .poster{padding:12px}.poster h3{font-size:18px}.poster p{font-size:13px}
+  .classes{grid-template-columns:1fr;gap:56px}
+  .classphoto{height:250px}
+  .clist li{grid-template-columns:1fr}
+  .close{grid-template-columns:1fr;padding:40px 16px;gap:30px;margin-top:64px}
+  .close blockquote{font-size:24px}
+  footer{flex-direction:column;padding:16px}
+}
+</style>
+</head>
+<body>
+
+<div class="slug mono" aria-hidden="true">
+  <span>Lakewood Arts Council &middot; Est. 1988</span>
+  <span class="mid">Sheet 1 of 4 &middot; Home</span>
+  <span class="inks"><span class="mono">3 inks</span> <i class="sw" style="background:var(--sky)"></i><i class="sw" style="background:var(--verm)"></i><i class="sw" style="background:var(--teal)"></i> <i class="reg" style="margin-left:10px"></i></span>
+</div>
+
+<nav aria-label="Main">
+  <a class="logo" href="#"><img src="assets/lac-logo.png" alt="LAC, Lakewood Arts Gallery. Lakewood Arts Council, established 1988."></a>
+  <ul>
+    <li><a href="#">Shows</a></li>
+    <li><a href="#">Classes</a></li>
+    <li><a href="#">Co-op artists</a></li>
+    <li><a href="#">Calls for art</a></li>
+    <li><a href="#">Membership</a></li>
+  </ul>
+  <div class="cta">
+    <a class="btn line" href="#">Volunteer</a>
+    <a class="btn fill" href="#">Donate</a>
+  </div>
+</nav>
+
+<main>
+<div class="hero">
+  <div>
+    <p class="kicker mono"><i></i> A non-profit, co-operative gallery on West Colfax</p>
+    <h1 class="display">A home for Lakewood&rsquo;s artists, and anyone who wants to <span class="mark">make something.<svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 60 3, 110 17, 170 9 S 290 4, 397 11" fill="none" stroke="#E8541E" stroke-width="7" stroke-linecap="round"/></svg></span></h1>
+    <p class="sub">Over 30 co-op artists show here. Neighbors come for classes, Friday Open Studio, and a wall of their own. Cultivating and celebrating community arts since 1988.</p>
+    <div class="paths">
+      <a class="path p1" href="#"><span class="mono">01</span><b>See a show</b><span>Handmade Gift Market, on now</span></a>
+      <a class="path p2" href="#"><span class="mono">02</span><b>Take a class</b><span>Open Studio, every Friday</span></a>
+      <a class="path p3" href="#"><span class="mono">03</span><b>Become a member</b><span>From $25 a year</span></a>
+      <a class="path p4" href="#"><span class="mono">04</span><b>Calls for art</b><span>Open to all Colorado artists</span></a>
+    </div>
+  </div>
+
+  <div class="print">
+    <div class="disc"></div>
+    <div class="bar"></div>
+    <div class="dots"></div>
+    <div class="ghost"></div>
+    <div class="photo"><img src="assets/easel-duo.jpg" alt="An artist with a long ponytail draws a pastel portrait at an easel inside Lakewood Arts."></div>
+    <div class="squeegee"><span class="mono">Drag the squeegee to pull a print</span></div>
+    <a class="pull" href="#"><b>Pull a<br>print</b><span class="mono">No. 0047</span></a>
+    <p class="cap mono">An artist at the easel at Lakewood Arts. Photo: LAC.</p>
+  </div>
+</div>
+
+<div class="now">
+  <h2>On the press now</h2>
+  <ul>
+    <li><b>Handmade Gift Market</b>Through Friday, January 22, 2027</li>
+    <li><b>Crafts and Cocoa</b>Saturday, December 12, 1 to 3 pm. Free.</li>
+    <li><b>Social Coloring with Jo Davis</b>Sunday, December 27, 6 to 8 pm. $15.</li>
+    <li><b>Open four days a week</b>Thursday to Sunday, from 12 pm. Fridays until 9.</li>
+  </ul>
+</div>
+
+<section>
+  <div class="sheetno mono"><span>Sheet 2 of 4 &middot; Shows</span><span>Sky + Sun + Vermilion</span></div>
+  <h2 class="big">On the walls this month.</h2>
+  <div class="posters">
+    <a class="poster po1" href="#"><span class="mono">Gift market</span>
+      <div class="art"><i style="width:210px;height:210px;border-radius:50%;background:var(--sky);left:-30px;top:20px"></i><i style="width:210px;height:210px;border-radius:50%;background:var(--verm);left:90px;top:60px"></i></div>
+      <h3>Handmade Gift Market</h3><p>Fine art and gift-worthy items, November 21, 2026 through January 22, 2027.</p></a>
+    <a class="poster po2" href="#"><span class="mono">Acorn Gallery</span>
+      <div class="art"><i style="width:150px;height:150px;border:34px solid var(--verm);border-radius:50%;left:36px;top:54px"></i><i style="width:70px;height:210px;background:var(--sky);left:190px;top:40px;transform:rotate(38deg)"></i></div>
+      <h3>Search and Find</h3><p>An interactive exhibition that challenges viewers to look closely.</p></a>
+    <a class="poster po3" href="#"><span class="mono">Community Walls</span>
+      <div class="art"><i style="width:130px;height:190px;background:var(--sun);left:36px;top:50px"></i><i style="width:130px;height:190px;background:var(--sky);left:110px;top:86px"></i></div>
+      <h3>Aaron Edward Bradley and Gene Barber</h3><p>On the Community Walls.</p></a>
+    <a class="poster po4" href="#"><span class="mono">Lakewood Cultural Center</span>
+      <div class="art"><i style="width:260px;height:130px;border-radius:260px 260px 0 0;background:var(--sun);left:22px;top:60px"></i><i style="width:260px;height:130px;border-radius:0 0 260px 260px;background:var(--verm);left:52px;top:150px"></i></div>
+      <h3>Artist&rsquo;s Choice</h3><p>September 12, 2026 through January 2, 2027. 470 S Allison Pkwy.</p></a>
+  </div>
+</section>
+
+<section>
+  <div class="sheetno mono"><span>Sheet 3 of 4 &middot; Classes and workshops</span><span>Vermilion + Sun</span></div>
+  <h2 class="big" style="text-shadow:4px 3px 0 var(--sky)">Pull up a chair. Supplies are on the table.</h2>
+  <div class="classes">
+    <div class="classphoto"><div class="ghost2"></div><img src="assets/family-duo.jpg" alt="A family paints cherry blossom branches together at a classroom table at Lakewood Arts."><p class="cap2 mono">A family class in the LAC classroom. Photo: LAC.</p></div>
+    <ul class="clist">
+      <li><span class="mono">Every Friday<br>12 to 3 pm</span><div><b>Friday Open Studio</b><p>A group of artists get together in the LAC classroom to work on art. Drop-ins welcome.</p></div><span class="tag">$3 members, $5 non-members</span></li>
+      <li><span class="mono">Sat, Dec 12<br>1 to 3 pm</span><div><b>Crafts and Cocoa</b><p>Family friendly crafting. General craft supplies will be provided.</p></div><span class="tag">Free</span></li>
+      <li><span class="mono">Sun, Dec 27<br>6 to 8 pm</span><div><b>Social Coloring with Jo Davis</b><p>Come hang out, chat, and get your coloring on.</p></div><span class="tag">$15 per night</span></li>
+    </ul>
+  </div>
+</section>
+
+<div class="close">
+  <div>
+    <blockquote>&ldquo;Great space, great people. I&rsquo;m proud to associate and work with this fun and supportive group.&rdquo;</blockquote>
+    <cite class="mono">Robyn Cochran Ragland, Co-Op Artist Member</cite>
+  </div>
+  <div class="acts">
+    <a class="act hot" href="#"><b>Donate</b><span>&ldquo;A little from you makes a world of difference for us.&rdquo;</span></a>
+    <a class="act sun" href="#"><b>Volunteer</b><span>We are a volunteer organization. All artist members share the job.</span></a>
+    <a class="act" href="#"><b>Become a member</b><span>Student $25, Individual $40, Family and Groups $60.</span></a>
+  </div>
+</div>
+</main>
+
+<footer class="mono">
+  <span>Lakewood Arts Council &amp; Gallery &middot; 6501 West Colfax Ave, Lakewood, CO 80214 &middot; 303-980-0625 &middot; lac@lakewoodarts.org</span>
+  <span>Static concept comp. Not the built site.</span>
+</footer>
+</body>
+</html>

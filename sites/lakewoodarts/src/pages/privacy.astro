@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site } from '../lib/site';
+---
+<Base title="Privacy" description="How this Lakewood Arts Council website handles your information.">
+  <PageHead title="Privacy" />
+  <div class="wrap body prose">
+    <p>This site is a set of static pages. It sets no cookies and runs no analytics. Fonts and images load from this site only.</p>
+    <h2>Links that leave this site</h2>
+    <p>Donations, memberships, and class registrations are handled by Square. Some forms are Google Forms, and others are on LAC’s current site at lakewoodarts.org. Videos play from YouTube’s privacy-enhanced player, which sets no cookies until you press play. Each of those services has its own privacy policy.</p>
+    <h2>Email and phone</h2>
+    <p>If you email or call LAC, your message is used to answer you.</p>
+    <h2>Questions</h2>
+    <p>Email <a href={`mailto:${site.email}`}>{site.email}</a> or call <a href={`tel:+1${site.phone.replace(/-/g, '')}`}>{site.phone}</a>.</p>
+  </div>
+</Base>

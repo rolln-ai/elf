@@ -1,0 +1,135 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Duo from '../components/Duo.astro';
+import Poster from '../components/Poster.astro';
+import Trim from '../components/Trim.astro';
+import ClassList from '../components/ClassList.astro';
+import { site, home, shows, classes, upcoming, mediaInfo } from '../lib/site';
+
+const liveShows = upcoming(shows);
+const next = upcoming(classes).slice(0, 2);
+const artists = (await getCollection('artists')).filter((a) => a.data.portrait).sort((a, b) => a.data.order - b.data.order).slice(0, 8);
+const first = home.prints[0];
+const fullSet = (ext: string) => `/print/${first.id}-full-456.${ext} 456w, /print/${first.id}-full-912.${ext} 912w`;
+const sizes = '(max-width: 760px) 330px, (max-width: 1000px) 346px, 406px';
+---
+<Base title="Home" sheet="Home" description={site.description} preload={fullSet('avif')}>
+  <div class="wrap hero">
+    <div class="hero__copy">
+      <div class="hero__top">
+        <h1 class="h1">{home.headline} <span class="mark">{home.headlineMark}<svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 60 3, 110 17, 170 9 S 290 4, 397 11" fill="none" stroke="#E8541E" stroke-width="7" stroke-linecap="round" /></svg></span></h1>
+        <p class="lede">{home.intro}</p>
+        <div class="btns">
+          <a class="btn btn--fill btn--big" href="/donate">Donate</a>
+          <a class="btn btn--big" href="/get-involved">Volunteer</a>
+        </div>
+      </div>
+      <ul class="paths hero__paths" role="list">
+        <li><a class="path path--sky" href="/shows"><b>See a show</b><span>Handmade Gift Market, on now</span></a></li>
+        <li><a class="path path--sun" href="/classes"><b>Take a class</b><span>Open Studio, every Friday</span></a></li>
+        <li><a class="path path--paper" href="/membership"><b>Become a member</b><span>From $25 a year</span></a></li>
+        <li><a class="path path--verm" href="/calls-for-art"><b>Calls for art</b><span>Open to all Colorado artists</span></a></li>
+      </ul>
+    </div>
+
+    <div class="press" data-press data-prints={JSON.stringify(home.prints)}>
+      <div class="press__disc" aria-hidden="true"></div>
+      <div class="press__bar" aria-hidden="true"></div>
+      <div class="press__dots" aria-hidden="true"></div>
+      <div class="press__ghost" aria-hidden="true"></div>
+      <div class="press__sheet">
+        <picture>
+          <source type="image/avif" srcset={fullSet('avif')} sizes={sizes} />
+          <img src={`/print/${first.id}-full-912.webp`} srcset={fullSet('webp')} sizes={sizes} width="912" height="1120" alt={first.alt} fetchpriority="high" decoding="async" />
+        </picture>
+      </div>
+      <div class="press__squeegee mono" aria-hidden="true"><span class="m">Drag the squeegee to pull a print</span><span class="t">Tap to pull a print</span></div>
+      <button class="press__pull" type="button"><b>Pull a print</b><span class="mono">No. <span data-edition>0001</span></span></button>
+      <p class="press__cap mono" aria-live="polite"><span data-cap>{first.caption}</span> Photo: LAC.</p>
+    </div>
+  </div>
+
+  <div class="now">
+    <h2>On the press now</h2>
+    <ul role="list">
+      {liveShows.slice(0, 1).map((s) => <li data-end={s.end}><a href={s.href}><b>{s.title}</b>Through Friday, January 22, 2027</a></li>)}
+      {next.map((c) => <li data-end={c.end}><a href={c.href}><b>{c.title}</b>{c.day}, {c.time}. {c.price}.</a></li>)}
+      <li><a href="/contact"><b>Open five days a week</b>{site.hoursShort}</a></li>
+    </ul>
+  </div>
+
+  <section class="wrap sheet" aria-labelledby="h-shows">
+    <div class="sheet__head">
+      <h2 class="h2" id="h-shows">{home.showsHeading}</h2>
+      <p><a class="more" href="/shows">All shows and events</a></p>
+    </div>
+    <ul class="posters" role="list">
+      {liveShows.map((s) => <Poster show={s} />)}
+    </ul>
+  </section>
+
+  <Trim label="Classes and workshops" />
+
+  <section class="wrap sheet" style="padding-top:clamp(36px,5vw,64px)" aria-labelledby="h-classes">
+    <div class="sheet__head">
+      <h2 class="h2 h2--sky" id="h-classes">{home.classesHeading}</h2>
+      <p><a class="more" href="/classes">All classes and workshops</a></p>
+    </div>
+    <div class="classes">
+      <Duo name="family" alt="A family paints cherry blossom branches together at a classroom table at Lakewood Arts." caption="A family class in the LAC classroom." />
+      <ClassList />
+    </div>
+  </section>
+
+  <section class="wrap sheet" aria-labelledby="h-figures">
+    <h2 class="h2" id="h-figures">{home.figuresHeading}</h2>
+    <ul class="figures" role="list">
+      {home.figures.map((f) => (
+        <li class="figure"><span class="figure__big">{f.big}</span><p>{f.text}</p><a href={f.href}>{f.link}</a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap sheet" aria-labelledby="h-artists">
+    <div class="sheet__head">
+      <h2 class="h2 h2--sky" id="h-artists">The co-op artists.</h2>
+      <p><a class="more" href="/artists">All co-op artists</a></p>
+    </div>
+    <ul class="people people--home" role="list">
+      {artists.map((a) => {
+        const m = mediaInfo(a.data.portrait!);
+        return <li><a class="person" href={`/artists/${a.id}`}><span class="person__img"><img src={a.data.portrait!.replace(/\.webp$/, m.w && m.w > 440 ? '-440.webp' : '.webp')} width={a.data.portraitW} height={a.data.portraitH} alt="" loading="lazy" decoding="async" /></span><b>{a.data.name}</b></a></li>;
+      })}
+    </ul>
+  </section>
+
+  <section class="wrap sheet" aria-labelledby="h-visit">
+    <h2 class="h2" id="h-visit">Come by the gallery.</h2>
+    <div class="visit">
+      <div class="stack">
+        <p class="lede">{site.street}, {site.city}, {site.region} {site.zip}. We are part of the 40 West Arts District, a state certified Creative District located along historic Colfax Avenue.</p>
+        <dl class="hours">
+          {site.hours.map((h) => <div><dt>{h.days}</dt><dd>{h.time}</dd></div>)}
+        </dl>
+        <div class="btns">
+          <a class="btn btn--sky" href={site.mapUrl} rel="noopener">Get directions</a>
+          <a class="btn" href="/contact">Visit and contact</a>
+        </div>
+      </div>
+      <Duo name="exterior" ghost="sky" alt="The entrance to Lakewood Arts Gallery, with the LAC sign above the doorway and visitors browsing inside." caption="The gallery entrance at 6501 West Colfax." />
+    </div>
+  </section>
+
+  <div class="close on-teal">
+    <div class="wrap close__in">
+      <blockquote>
+        <p>“{home.quote}”</p>
+        <footer class="mono">{home.quoteBy}</footer>
+      </blockquote>
+      <ul class="acts" role="list">
+        {home.acts.map((a) => <li><a class={`act act--${a.tone}`} href={a.href}><b>{a.title}</b><span>{a.text}</span></a></li>)}
+      </ul>
+    </div>
+  </div>
+</Base>

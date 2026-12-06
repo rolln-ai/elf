@@ -1,0 +1,10 @@
+---
+interface Props { title: string; lede?: string; crumb?: { href: string; label: string } }
+const { title, lede, crumb } = Astro.props;
+---
+<div class="wrap page-head">
+  {crumb && <p class="crumbs"><a href={crumb.href}>{crumb.label}</a></p>}
+  <h1 class="h1">{title}</h1>
+  {lede && <p class="lede">{lede}</p>}
+  <slot />
+</div>

@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { site } from '../../lib/site';
+import { hiddenShop } from '../../lib/pages';
+const items = (await getCollection('shop')).filter((i) => !hiddenShop.includes(i.id)).sort((a, b) => a.data.order - b.data.order);
+const art = items.filter((i) => i.data.images.length);
+const fees = items.filter((i) => !i.data.images.length);
+const thumb = (s: string) => s.replace(/\.webp$/, '-440.webp');
+---
+<Base title="Shop" description="The Lakewood Arts shop. One-of-a-kind masks by local artists from the Masks Fundraiser. Class registrations and show entry fees are here too.">
+  <PageHead title="Shop" lede="If purchasing online, we will hold the masks for you once payment is received. Pickup in gallery only.">
+    <p class="note">This preview does not take payments. Each item links to checkout on LAC’s current site.</p>
+  </PageHead>
+  <section class="wrap sheet" style="padding-top:clamp(30px,4vw,54px)" aria-labelledby="h-masks">
+    <div class="sheet__head">
+      <h2 class="h2" id="h-masks">Masks by local artists.</h2>
+      <p><a class="more" href="/masks">About the Masks Fundraiser</a></p>
+    </div>
+    <ul class="cards" role="list" style="margin-top:clamp(22px,3vw,34px)">
+      {art.map((i) => (
+        <li><a class="card" href={`/store/${i.id}`}>
+          <span class="card__img"><img src={thumb(i.data.images[0])} width={i.data.imageW} height={i.data.imageH} alt="" loading="lazy" decoding="async" /></span>
+          <b>{i.data.title}</b><span>${i.data.price}</span>
+        </a></li>
+      ))}
+    </ul>
+  </section>
+  <section class="wrap sheet" aria-labelledby="h-fees">
+    <h2 class="h2 h2--sky" id="h-fees">Registrations and fees.</h2>
+    <ul class="years" role="list" style="margin-top:clamp(22px,3vw,34px)">
+      {fees.map((i) => <li><a href={`/store/${i.id}`}>{i.data.title}</a><span class="mono">From ${i.data.price}</span></li>)}
+    </ul>
+    <p style="margin-top:22px">Questions about an order? Call <a href={`tel:+1${site.phone.replace(/-/g, '')}`}>{site.phone}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  </section>
+</Base>

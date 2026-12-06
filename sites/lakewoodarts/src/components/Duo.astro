@@ -1,0 +1,26 @@
+---
+// A two-ink print of one of LAC's photos. The full-color original is one
+// press away: hover, or the "Original" button for touch and keyboard.
+import { prints } from '../lib/site';
+interface Props { name: string; alt: string; caption?: string; ghost?: 'sun' | 'sky' | 'verm'; sizes?: string; eager?: boolean; ratio?: string }
+const { name, alt, caption, ghost = 'sun', sizes = '(max-width: 760px) 92vw, 600px', eager = false, ratio } = Astro.props;
+const p = (prints as Record<string, { w: number; h: number }>)[`${name}-duo`];
+const half = Math.round(p.w / 2);
+const set = (kind: string, ext: string) => `/print/${name}-${kind}-${half}.${ext} ${half}w, /print/${name}-${kind}-${p.w}.${ext} ${p.w}w`;
+---
+<figure class={`duo duo--${ghost}`} data-duo>
+  <div class="duo__print">
+  <div class="duo__ghost" aria-hidden="true"></div>
+  <div class="duo__frame" style={`aspect-ratio:${ratio ?? `${p.w}/${p.h}`}`}>
+    <picture>
+      <source type="image/avif" srcset={set('duo', 'avif')} sizes={sizes} />
+      <img src={`/print/${name}-duo-${p.w}.webp`} srcset={set('duo', 'webp')} sizes={sizes} width={p.w} height={p.h} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    </picture>
+    <img class="duo__color" alt="" width={p.w} height={p.h} data-srcset={set('color', 'webp')} sizes={sizes} decoding="async" />
+  </div>
+  </div>
+  <figcaption>
+    <span class="mono">{caption} Photo: LAC.</span>
+    <button class="duo__toggle" type="button" aria-pressed="false">Original</button>
+  </figcaption>
+</figure>

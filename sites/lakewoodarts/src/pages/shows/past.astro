@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { buildTime, fmtShort } from '../../lib/site';
+const events = (await getCollection('events')).filter((e) => e.data.end <= buildTime).sort((a, b) => +b.data.start - +a.data.start);
+const year = (d: Date) => d.toLocaleDateString('en-US', { timeZone: 'America/Denver', year: 'numeric' });
+const years = [...new Set(events.map((e) => year(e.data.start)))];
+// Friday Open Studio repeats weekly. One line per year keeps the archive readable.
+const rows = (y: string) => {
+  const seen = new Set<string>();
+  return events.filter((e) => year(e.data.start) === y).filter((e) => {
+    if (e.data.title !== 'Friday Open Studio') return true;
+    if (seen.has(y)) return false;
+    seen.add(y);
+    return true;
+  });
+};
+---
+<Base title="Past shows and events" description="An archive of past shows, classes, and events at Lakewood Arts Council, by year.">
+  <PageHead title="Past shows and events" crumb={{ href: '/shows', label: 'Shows and events' }}>
+    <ul class="yearnav" role="list">{years.map((y) => <li><a href={`#y${y}`}>{y}</a></li>)}</ul>
+  </PageHead>
+  <div class="wrap body prose prose--wide">
+    {years.map((y) => (
+      <section aria-labelledby={`y${y}`}>
+        <h2 id={`y${y}`}>{y}</h2>
+        <ul class="years" role="list" style="margin-top:16px">
+          {rows(y).map((e) => <li><span class="mono">{fmtShort(e.data.start)}</span><a href={`/event/${e.id}`}>{e.data.title}</a>{e.data.title === 'Friday Open Studio' && ', every Friday'}</li>)}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

@@ -1,0 +1,81 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import DemoNote from '../components/DemoNote.astro';
+import Slug from '../components/Slug.astro';
+import { site, indexable } from '../lib/site';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+// site.js is served with a long cache; the query string changes when it does.
+const jsv = createHash('sha256').update(readFileSync('public/js/site.js')).digest('hex').slice(0, 10);
+
+interface Props { title: string; description: string; sheet?: string; image?: string; imageAlt?: string; type?: 'website' | 'article'; ld?: Record<string, unknown>[]; preload?: string }
+const { title, description, sheet, image = '/og.jpg', imageAlt = 'An artist draws at an easel at Lakewood Arts, printed in four inks, beside the words “A home for Lakewood’s artists, and anyone who wants to make something.”', type = 'website', ld = [], preload } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
+const home = path === '/';
+const fullTitle = home ? `${site.name} and Gallery | Shows, classes, and co-op artists in Lakewood, Colorado` : `${title} | ${site.name}`;
+const canonical = new URL(path, Astro.site).href;
+const og = new URL(image, Astro.site).href;
+const org = {
+  '@context': 'https://schema.org',
+  '@type': ['ArtGallery', 'NGO'],
+  '@id': new URL('/#org', Astro.site).href,
+  name: site.name,
+  alternateName: [site.gallery, site.short],
+  url: Astro.site?.href,
+  logo: new URL('/icon-512.png', Astro.site).href,
+  image: new URL('/og.jpg', Astro.site).href,
+  email: site.email,
+  telephone: '+1-' + site.phone,
+  foundingDate: String(site.founded),
+  description: site.description,
+  slogan: site.vision,
+  nonprofitStatus: 'Nonprofit501c3',
+  taxID: site.ein,
+  address: { '@type': 'PostalAddress', streetAddress: site.street, addressLocality: site.city, addressRegion: site.region, postalCode: site.zip, addressCountry: 'US' },
+  openingHoursSpecification: site.hours.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.schema, opens: h.opens, closes: h.closes })),
+  sameAs: Object.values(site.social),
+};
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: Astro.site?.href, publisher: { '@id': org['@id'] } };
+const graph = home ? [org, website, ...ld] : [org, ...ld];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {!indexable && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#F3EDE0" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/dela-gothic-one-normal-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/familjen-grotesk-normal-400-700.woff2" as="font" type="font/woff2" crossorigin />
+    {preload && <link rel="preload" as="image" type="image/avif" imagesrcset={preload} imagesizes="(max-width: 760px) 330px, (max-width: 1000px) 346px, 406px" fetchpriority="high" />}
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:alt" content={imageAlt} />
+    {image === '/og.jpg' && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(graph.length === 1 ? graph[0] : graph).replace(/</g, '\\u003c')} />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script src={`/js/site.js?v=${jsv}`} defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {!indexable && <DemoNote variant="banner" />}
+    <Slug sheet={sheet ?? title} />
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

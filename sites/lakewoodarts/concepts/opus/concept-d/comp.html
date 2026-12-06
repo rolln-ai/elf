@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept D: Open Studio (rough comp)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14161A; --cyan:#15A8DE; --orange:#E64D19; --yellow:#FFD93B; --teal:#335661;
+  --sheet:#FFFFFF; --table:#E8E1D2; --line:#D9E6EC;
+  --display:"Shrikhand",Georgia,serif; --text:"Hanken Grotesk",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--table);color:var(--ink);font:400 18px/1.5 var(--text)}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+.top{display:flex;align-items:center;gap:22px;height:80px;padding:0 32px}
+.logo{height:58px;mix-blend-mode:multiply}
+.nav{display:flex;gap:6px;margin-left:10px}
+.nav a{font:700 16px/1 var(--text);text-decoration:none;padding:10px 14px;border-radius:8px}
+.nav a:hover{background:#fff}
+.cta{margin-left:auto;display:flex;gap:10px}
+.key{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 18px;border-radius:12px;font:800 18px/1 var(--text);text-decoration:none;border:2px solid var(--ink);background:#F6F2EA;box-shadow:inset 0 -5px 0 rgba(20,22,26,.18),0 3px 0 var(--ink)}
+.key kbd{font:700 12px/1 var(--text);border:1.5px solid currentColor;border-radius:5px;padding:3px 6px;opacity:.75}
+.key.donate{background:var(--orange)}
+.key.vol{background:var(--yellow)}
+.burger{display:none}
+
+/* sheet */
+.sheet{position:relative;margin:0 24px;height:796px;background:var(--sheet);border-radius:6px;overflow:hidden;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;
+  box-shadow:0 1px 0 rgba(0,0,0,.08),0 18px 40px -24px rgba(20,22,26,.45)}
+.paint{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.paint path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.copy{position:absolute;left:56px;top:50px;width:640px;z-index:2}
+.eyebrow{font:800 15px/1 var(--text);letter-spacing:.06em;text-transform:uppercase}
+h1{font:400 62px/1.04 var(--display);letter-spacing:-.005em;margin:16px 0 18px}
+h1 .u{background:linear-gradient(transparent 78%,rgba(255,217,59,.95) 78%,rgba(255,217,59,.95) 92%,transparent 92%)}
+.lede{font-size:20px;max-width:540px}
+.how{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font:700 16px/1.3 var(--text);background:var(--ink);color:#fff;padding:10px 14px 10px 10px;border-radius:10px}
+.how i{width:28px;height:28px;border-radius:50%;background:var(--cyan);display:inline-block;border:2px solid #fff}
+
+.photo{position:absolute;background:#fff;padding:10px 10px 0;box-shadow:0 10px 24px -10px rgba(20,22,26,.5);z-index:2}
+.photo img{object-fit:cover}
+.photo figcaption{font:700 14px/1.25 var(--text);padding:9px 2px 11px;max-width:100%}
+.tape{position:absolute;width:86px;height:26px;background:rgba(255,217,59,.75);top:-12px;left:50%;transform:translateX(-50%) rotate(-4deg)}
+.cursor{position:absolute;z-index:3;display:flex;align-items:flex-start;gap:4px}
+.cursor b{font:700 13px/1 var(--text);background:var(--orange);color:var(--ink);padding:5px 8px;border-radius:6px;margin-top:16px}
+
+/* dock */
+.dock{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:10px;background:var(--ink);padding:10px;border-radius:20px;box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
+.tool{width:54px;height:54px;border-radius:12px;background:#2A2D33;display:grid;place-items:center;color:#fff;border:2px solid transparent}
+.tool.on{border-color:var(--yellow);background:#3a3e46}
+.sw{width:34px;height:34px;border-radius:50%;border:3px solid #fff}
+.sep{width:2px;height:40px;background:#444851;margin:0 4px}
+.path{white-space:nowrap;height:54px;display:flex;flex-direction:column;justify-content:center;padding:0 16px;border-radius:12px;background:#F6F2EA;font:800 16px/1.1 var(--text);text-decoration:none;box-shadow:inset 0 -4px 0 rgba(20,22,26,.2)}
+.path small{font:500 12px/1.2 var(--text);opacity:.8}
+.path.c{background:var(--cyan)} .path.y{background:var(--yellow)} .path.o{background:var(--orange)}
+
+/* section 2: modules */
+.studio{margin:40px 24px 0;display:grid;grid-template-columns:1.05fr 1fr;gap:24px}
+.fri{background:var(--teal);color:#fff;border-radius:6px;padding:44px;display:grid;grid-template-columns:260px 1fr;gap:34px;align-items:start}
+.fri img{border-radius:4px;aspect-ratio:500/646;object-fit:cover;width:100%}
+.fri .cap{font-size:14px;margin-top:8px;opacity:.9}
+.fri h2{font:400 52px/1.02 var(--display)}
+.fri p{margin-top:18px;font-size:19px}
+.fri .key{margin-top:24px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mod{text-decoration:none;position:relative;background:#fff;border-radius:6px;padding:18px;min-height:178px;display:flex;flex-direction:column;justify-content:space-between;border:2px solid transparent}
+.mod .num{font:700 13px/1 var(--text);opacity:.6}
+.mod h3{font:400 26px/1.05 var(--display)}
+.mod p{font-size:14.5px;line-height:1.35}
+.mod.c{background:var(--cyan)} .mod.y{background:var(--yellow)} .mod.o{background:var(--orange)} .mod.k{background:var(--ink);color:#fff}
+.glyph{position:absolute;right:16px;top:14px}
+.foot{margin:24px 24px 40px;background:#fff;border-radius:6px;padding:28px 34px;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:17px}
+.foot b{font:400 30px/1 var(--display)}
+
+@media (max-width:600px){
+  .top{height:64px;padding:0 12px;gap:6px}
+  .logo{height:38px}
+  .nav{display:none}
+  .cta{gap:6px}
+  .key{height:42px;padding:0 12px;font-size:15px;border-radius:10px}
+  .key kbd{display:none}
+  .burger{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;border:2px solid var(--ink);background:#F6F2EA;font:800 18px/1 var(--text)}
+  .sheet{margin:0 8px;height:770px}
+  .copy{left:18px;top:24px;width:auto;right:18px}
+  .eyebrow{font-size:12px}
+  h1{font-size:38px;line-height:1.06;margin:12px 0 12px}
+  .lede{font-size:16.5px}
+  .how{display:none}
+  .photo.p2,.photo.p3,.cursor.lg,.paint.lg{display:none}
+  .photo.p1{left:auto!important;right:18px!important;top:470px!important;width:150px!important;transform:rotate(3deg)!important}
+  .photo.p1 img{height:150px!important;width:130px!important}
+  .paint.sm{display:block!important}
+  .cursor.sm{display:flex!important}
+  .dock{left:8px;right:8px;transform:none;bottom:10px;flex-wrap:wrap;gap:6px;padding:8px;border-radius:16px;justify-content:center}
+  .tool{width:42px;height:42px}
+  .sw{width:28px;height:28px}
+  .sep{display:none}
+  .path{height:44px;padding:0 10px;font-size:14px;flex:1 1 40%}
+  .path small{display:none}
+}
+.paint.sm,.cursor.sm{display:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <img class="logo" src="../assets/logo.jpg" alt="Lakewood Arts Gallery, Lakewood Arts Council, established 1988">
+  <nav class="nav"><a href="#">Shows</a><a href="#">Classes</a><a href="#">Calls for art</a><a href="#">Membership</a><a href="#">Visit</a></nav>
+  <div class="cta"><a class="key vol" href="#">Volunteer <kbd>V</kbd></a><a class="key donate" href="#">Donate <kbd>D</kbd></a><span class="burger">≡</span></div>
+</header>
+
+<main>
+<section class="sheet" aria-label="Open studio sheet. Draw anywhere.">
+  <!-- desktop paint marks (visitors' strokes), kept clear of every face -->
+  <svg class="paint lg" viewBox="0 0 1392 796" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M70,690 C150,630 230,700 320,660" stroke="#15A8DE" stroke-width="24" opacity=".92"/>
+    <path d="M690,700 C730,670 780,730 840,690" stroke="#E64D19" stroke-width="14"/>
+    <path d="M790,70 C820,40 860,90 830,120 C800,150 850,180 890,150" stroke="#14161A" stroke-width="6"/>
+    <path d="M1310,560 C1350,600 1300,650 1340,700 C1360,730 1330,760 1300,770" stroke="#FFD93B" stroke-width="22"/>
+    <path d="M740,460 l18,-40 l18,40 l-42,-26 h48 z" stroke="#E64D19" stroke-width="6"/>
+    <circle cx="700" cy="560" r="20" fill="#FFD93B"/>
+    <path d="M1040,52 C1080,30 1130,46 1150,30" stroke="#15A8DE" stroke-width="10"/>
+  </svg>
+  <!-- mobile marks -->
+  <svg class="paint sm" viewBox="0 0 374 770" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">
+    <path d="M18,520 C60,470 110,560 160,500" stroke="#15A8DE" stroke-width="18" fill="none" stroke-linecap="round"/>
+    <path d="M24,600 C70,640 120,580 170,630" stroke="#E64D19" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <circle cx="60" cy="460" r="12" fill="#FFD93B"/>
+  </svg>
+
+  <div class="copy">
+    <p class="eyebrow">Lakewood Arts Council · since 1988</p>
+    <h1>A home for Lakewood’s artists, and anyone who wants to <span class="u">make something.</span></h1>
+    <p class="lede">Our co-op gallery, classes, and Friday open studio are run by member artists. Grab a brush: this page is a sheet of paper, too.</p>
+    <span class="how"><i></i>Draw anywhere with a mouse, finger, or arrow keys. Press Esc to stop.</span>
+  </div>
+
+  <figure class="photo p1" style="left:850px;top:60px;width:250px;transform:rotate(3deg)"><span class="tape"></span><img src="../assets/robyn-easel.jpg" alt="Robyn Cochran-Ragland painting at an easel in the LAC studio" style="width:230px;height:300px;object-position:center 30%"><figcaption>Robyn Cochran-Ragland, co-op artist</figcaption></figure>
+  <figure class="photo p2" style="left:1140px;top:150px;width:214px;transform:rotate(-4deg)"><span class="tape"></span><img src="../assets/BarbTobiska2.jpg" alt="Barb Tobiska, LAC founding member, painting at a studio table" style="width:194px;height:240px;object-position:center 20%"><figcaption>Barb Tobiska, founding member</figcaption></figure>
+  <figure class="photo p3" style="left:880px;top:458px;width:300px;transform:rotate(-1.5deg)"><span class="tape"></span><img src="../assets/MardiGras3.jpg" alt="Two kids crafting at the Kids Creation Station" style="width:280px;height:178px"><figcaption>Kids Creation Station</figcaption></figure>
+
+  <div class="cursor lg" style="left:316px;top:640px"><svg width="26" height="30" viewBox="0 0 26 30"><path d="M2 2 L22 16 L13 17 L18 28 L14 29 L9 18 L2 24 Z" fill="#14161A" stroke="#fff" stroke-width="2"/></svg><b>You</b></div>
+  <div class="cursor sm" style="left:150px;top:500px"><svg width="22" height="26" viewBox="0 0 26 30"><path d="M2 2 L22 16 L13 17 L18 28 L14 29 L9 18 L2 24 Z" fill="#14161A" stroke="#fff" stroke-width="2"/></svg><b>You</b></div>
+
+  <nav class="dock" aria-label="Studio tools and paths">
+    <span class="tool on" title="Brush"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M14 4l6 6-9 9H5v-6z"/></svg></span>
+    <span class="tool" title="Eraser"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M3 15l9-9 7 7-6 6H7z M9 9l7 7"/></svg></span>
+    <span class="sw" style="background:#15A8DE"></span><span class="sw" style="background:#E64D19"></span><span class="sw" style="background:#FFD93B"></span>
+    <span class="sep"></span>
+    <a class="path c" href="#">See a show<small>Gallery and Cultural Center</small></a>
+    <a class="path y" href="#">Take a class<small>Coloring, crafts, open studio</small></a>
+    <a class="path o" href="#">Calls for art<small>Open to Colorado artists</small></a>
+    <a class="path" href="#">Become a member<small>From $25</small></a>
+  </nav>
+</section>
+
+<section class="studio">
+  <div class="fri">
+    <div><img src="../assets/BarbTobiska.jpg" alt="Barb Tobiska with one of her landscape paintings"><p class="cap">Barb Tobiska (1923 to 2023), founding member and Friday regular</p></div>
+    <div>
+      <h2>Every Friday, 12 to 3.</h2>
+      <p>“A group of artists get together in the LAC classroom to work on art surrounded by a supportive and knowledgeable group. Feel free to join us!”</p>
+      <p>$3 for members and $5 for non-members. Drop-ins welcome.</p>
+      <a class="key vol" href="#">Plan a Friday visit</a>
+    </div>
+  </div>
+  <div class="grid">
+    <a class="mod c" href="#"><span class="num">01</span><svg class="glyph" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#14161A" stroke-width="3"><rect x="5" y="7" width="30" height="26"/><rect x="11" y="13" width="18" height="14"/></svg><div><h3>Artist’s Choice</h3><p>Lakewood Cultural Center, through January 2</p></div></a>
+    <a class="mod" href="#"><span class="num">02</span><div><h3>Gift Market</h3><p>Handmade gifts in the gallery, through January 22</p></div></a>
+    <a class="mod y" href="#"><span class="num">03</span><svg class="glyph" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#14161A" stroke-width="3"><path d="M8 30 C14 10 26 10 32 30"/><circle cx="20" cy="12" r="4"/></svg><div><h3>Crafts and Cocoa</h3><p>Free family crafting, Saturday, December 12</p></div></a>
+    <a class="mod k" href="#"><span class="num">04</span><div><h3>Social Coloring</h3><p>With Jo Davis, Sunday, December 27, $15</p></div></a>
+    <a class="mod o" href="#"><span class="num">05</span><div><h3>Calls for Art</h3><p>Up to three works, any 2-D or 3-D media</p></div></a>
+    <a class="mod" href="#"><span class="num">06</span><div><h3>Adopt-a-School</h3><p>Space, supplies, and guest artists for local classrooms</p></div></a>
+  </div>
+</section>
+<div class="foot"><b>Join the co-op.</b><span>Student $25 · Individual $40 · Family and groups $60 · Patron $100</span><a class="key donate" href="#">Become a member</a></div>
+</main>
+</body>
+</html>

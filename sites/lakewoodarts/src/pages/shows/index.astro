@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Poster from '../../components/Poster.astro';
+import Duo from '../../components/Duo.astro';
+import { shows, upcoming, buildTime, fmtRange, dayKey } from '../../lib/site';
+const liveShows = upcoming(shows);
+const events = (await getCollection('events')).filter((e) => e.data.end > buildTime).sort((a, b) => +a.data.start - +b.data.start);
+const tiles = ['sun', 'sky', 'verm', 'paper'];
+const mon = (d: Date) => d.toLocaleDateString('en-US', { timeZone: 'America/Denver', month: 'short' });
+const day = (d: Date) => d.toLocaleDateString('en-US', { timeZone: 'America/Denver', day: 'numeric' });
+---
+<Base title="Shows and events" description="What is on at Lakewood Arts Gallery: current shows, openings, classes, and events at 6501 West Colfax Avenue in Lakewood, Colorado.">
+  <section class="wrap page-head page-head--row" aria-labelledby="h-now">
+    <h1 class="h1">Shows and events</h1>
+    <p class="lede">So much is happening at LAC! Check out the calendar for events, openings, calls and classes.</p>
+    <h2 class="vh" id="h-now">On the walls now</h2>
+    <ul class="posters posters--lead" role="list">{liveShows.map((s) => <Poster show={s} />)}</ul>
+  </section>
+
+  <section class="wrap sheet" aria-labelledby="h-cal">
+    <h2 class="h2 h2--sky" id="h-cal">Coming up.</h2>
+    <ul class="rows" role="list" data-list="cal" style="margin-top:clamp(22px,3vw,34px)">
+      {events.map((e, i) => (
+        <li data-end={e.data.end.toISOString()}>
+          <a class="row" href={`/event/${e.id}`}>
+            <span class={`row__img tile--${tiles[i % 4]}`}><span class="row__tile">{day(e.data.start)}<small>{mon(e.data.start)}</small></span></span>
+            <span><h3>{e.data.title}</h3><p>{fmtRange(e.data.start, e.data.end)}</p></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p data-empty-for="cal" hidden={events.length > 0}>Nothing is on the calendar right now. Friday Open Studio meets every Friday from 12 pm to 3 pm.</p>
+  </section>
+
+  <section class="wrap sheet" aria-labelledby="h-walls">
+    <h2 class="h2" id="h-walls">The walls.</h2>
+    <div class="classes">
+      <Duo name="panels" ghost="sky" alt="Gray display panels at Lakewood Arts hung with small framed works, one with a blue ribbon." caption="Panels in the gallery." />
+      <ul class="doors" role="list" style="grid-template-columns:1fr">
+        <li><a class="door" href="/virtual-gallery"><b>Virtual gallery</b><span>See the current exhibitions online, with titles, media, sizes, and prices.</span></a></li>
+        <li><a class="door door--sun" href="/acorn"><b>Acorn Gallery</b><span>59.25 linear feet for art groups: 11 double-sided panels and 1 wall.</span></a></li>
+        <li><a class="door" href="/community"><b>Community Walls</b><span>5.5 ft x 5.5 ft of prime wall space for individual artists.</span></a></li>
+        <li><a class="door" href="/calls-for-art#wall-rental"><b>Spotlight Wall</b><span>Free exhibit space for schools and nonprofit groups. It measures 10 ft x 5 ft.</span></a></li>
+        <li><a class="door door--sky" href="/calls-for-art#wall-rental"><b>Show your work here</b><span>Monthly exhibit spaces are rented first-come, first-served.</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap sheet">
+    <p class="lede"><a class="more" href="/shows/past">Past shows and events, 2019 to today</a></p>
+  </div>
+</Base>

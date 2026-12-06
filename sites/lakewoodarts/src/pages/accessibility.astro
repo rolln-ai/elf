@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site } from '../lib/site';
+---
+<Base title="Accessibility" description="Accessibility at Lakewood Arts Council’s website: what we built, what we tested, and how to tell us about a problem.">
+  <PageHead title="Accessibility" lede="This site is built to meet WCAG 2.2, level AA." />
+  <div class="wrap body prose">
+    <h2>What that means here</h2>
+    <ul>
+      <li>Every page works with a keyboard, and the focused item always shows a clear outline.</li>
+      <li>Text meets AA contrast against its background, including text on the colored blocks.</li>
+      <li>The page reflows down to phone width and text can be enlarged to 200 percent.</li>
+      <li>The print press on the home page has a real “Pull a print” button. If your device asks for reduced motion, the print changes in one step with no wipe.</li>
+      <li>Photos printed in two inks have an “Original” button that shows the full-color photo.</li>
+      <li>Nothing moves on its own, and nothing changes how the page scrolls.</li>
+    </ul>
+    <h2>Known gaps</h2>
+    <ul>
+      <li>Flyers and prospectuses from LAC’s past shows are images of posters. The key dates are also in the page text where LAC published them.</li>
+      <li>Many artworks in the galleries carry the artist’s caption but no longer description.</li>
+      <li>Education articles are PDF and Word files as LAC published them.</li>
+    </ul>
+    <h2>Tell us about a problem</h2>
+    <p>Email <a href={`mailto:${site.email}`}>{site.email}</a> or call <a href={`tel:+1${site.phone.replace(/-/g, '')}`}>{site.phone}</a>.</p>
+  </div>
+</Base>

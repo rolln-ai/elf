@@ -1,0 +1,58 @@
+---
+import DemoNote from './DemoNote.astro';
+import { site, indexable } from '../lib/site';
+---
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="foot__grid">
+      <div>
+        <img class="foot__logo" src="/logo.png" alt="" width="259" height="122" loading="lazy" />
+        <address>
+          {site.name} and Gallery<br />
+          <a href={site.mapUrl} rel="noopener">{site.street}, {site.city}, {site.region} {site.zip}</a><br />
+          <a href={`tel:+1${site.phone.replace(/-/g, '')}`}>{site.phone}</a><br />
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </address>
+        <p style="margin-top:10px">{site.hoursShort}</p>
+      </div>
+      <nav aria-label="See and make">
+        <h2>See and make</h2>
+        <ul>
+          <li><a href="/shows">Shows and events</a></li>
+          <li><a href="/classes">Classes and workshops</a></li>
+          <li><a href="/open-studio">Friday Open Studio</a></li>
+          <li><a href="/artists">Co-op artists</a></li>
+          <li><a href="/calls-for-art">Calls for art</a></li>
+          <li><a href="/store">Shop</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Support">
+        <h2>Support</h2>
+        <ul>
+          <li><a href="/membership">Membership</a></li>
+          <li><a href="/donate">Donate</a></li>
+          <li><a href="/get-involved">Volunteer</a></li>
+          <li><a href="/sponsors">Partners and sponsors</a></li>
+          <li><a href="/garden-tour">Garden Tour</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="About">
+        <h2>About</h2>
+        <ul>
+          <li><a href="/about">About LAC</a></li>
+          <li><a href="/education">Education articles</a></li>
+          <li><a href="/press">Press</a></li>
+          <li><a href="/contact">Visit and contact</a></li>
+          <li><a href={site.social.instagram} rel="noopener">Instagram</a></li>
+          <li><a href={site.social.facebook} rel="noopener">Facebook</a></li>
+          <li><a href={site.social.youtube} rel="noopener">YouTube</a></li>
+        </ul>
+      </nav>
+    </div>
+    {!indexable && <DemoNote variant="footer" />}
+    <div class="foot__base mono">
+      <span>Lakewood Arts is a 501(c)(3) non-profit. EIN {site.ein}.</span>
+      <span><a href="/privacy">Privacy</a> · <a href="/accessibility">Accessibility</a></span>
+    </div>
+  </div>
+</footer>

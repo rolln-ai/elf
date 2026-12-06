@@ -1,0 +1,10 @@
+---
+// The slug line a printer trims off: who, which sheet, which inks, and a registration mark.
+interface Props { sheet: string }
+const { sheet } = Astro.props;
+---
+<div class="slug mono" aria-hidden="true">
+  <span>Lakewood Arts Council<span class="slug__est"> · Est. 1988</span></span>
+  <span class="slug__mid">Sheet: {sheet}</span>
+  <span class="slug__inks"><span class="mono">4 inks</span><i class="sw sw--sky"></i><i class="sw sw--verm"></i><i class="sw sw--sun"></i><i class="sw sw--teal"></i><i class="reg"></i></span>
+</div>

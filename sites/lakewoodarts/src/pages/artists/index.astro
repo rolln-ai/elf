@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { site, mediaInfo } from '../../lib/site';
+const artists = (await getCollection('artists')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Co-op artists" description="Meet the co-op artists of Lakewood Arts Gallery: painters, photographers, sculptors, glass artists, printmakers, and jewelers in Lakewood, Colorado.">
+  <div class="wrap page-head page-head--row">
+    <h1 class="h1">Co-op artists</h1>
+    <p class="lede">LAC features over 30 skilled artists showcasing their masterpieces, with an array of styles and a fusion of media, all under one roof.</p>
+    <ul class="people people--big people--lead" role="list">
+      {artists.map((a, i) => {
+        const m = a.data.portrait ? mediaInfo(a.data.portrait) : null;
+        const src = m ? (m.w && m.w > 440 ? a.data.portrait!.replace(/\.webp$/, '-440.webp') : a.data.portrait) : (a.data.cover ?? a.data.works[0]?.thumb);
+        return (
+          <li><a class="person" href={`/artists/${a.id}`}>
+            <span class={`person__img${m ? '' : ' person__img--work'}`}>{src && <img src={src} alt="" loading={i < 8 ? 'eager' : 'lazy'} decoding="async" />}</span>
+            <b>{a.data.name}</b>
+          </a></li>
+        );
+      })}
+    </ul>
+  </div>
+  <div class="wrap body">
+    <div class="cols" style="margin-top:clamp(40px,6vw,72px)">
+      <div class="prose">
+        <h2>Join the co-op</h2>
+        <p>We are a volunteer organization. All artist members share the job of keeping our space by working shifts in the gallery, contributing to social media, scheduling the exhibits, managing the gallery, accounting for our funds.</p>
+        <p><a class="btn btn--fill" href={site.coopAgreementUrl} rel="noopener">Fill out an online co-op agreement</a></p>
+      </div>
+      <div class="aside aside--sky">
+        <h2>Show without joining</h2>
+        <p>Community Walls, the Spotlight Wall, and the Acorn Gallery are open to artists, schools, and groups.</p>
+        <p><a href="/calls-for-art#wall-rental">Wall rental</a></p>
+      </div>
+    </div>
+  </div>
+</Base>

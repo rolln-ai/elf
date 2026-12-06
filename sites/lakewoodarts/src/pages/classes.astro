@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Duo from '../components/Duo.astro';
+import ClassList from '../components/ClassList.astro';
+import { site, openStudio } from '../lib/site';
+---
+<Base title="Classes and workshops" description="Classes and workshops at Lakewood Arts: Friday Open Studio, family crafting, social coloring, journaling, and the Adopt-a-School program.">
+  <div class="wrap page-head page-head--split">
+    <div class="stack">
+      <h1 class="h1">Classes and workshops</h1>
+      <p class="lede">Affordable classes taught by our Co-Op Artists, in the LAC classroom at {site.street}.</p>
+    </div>
+    <Duo name="printer" eager ratio="4/3.4" alt="A man draws with a marker at a classroom table while a girl in a knit hat holds up her cherry blossom painting." caption="A class in the LAC classroom." />
+  </div>
+
+  <section class="wrap sheet" aria-labelledby="h-up">
+    <h2 class="h2" id="h-up">On the table next.</h2>
+    <div style="margin-top:clamp(22px,3vw,34px)"><ClassList level="h3" register /></div>
+    <p class="note" style="margin-top:22px">Registration and payment run on LAC’s current site and Square. Questions? Call <a href={`tel:+1${site.phone.replace(/-/g, '')}`}>{site.phone}</a>.</p>
+  </section>
+
+  <section class="wrap sheet" aria-labelledby="h-os">
+    <h2 class="h2 h2--sky" id="h-os">Friday Open Studio at LAC.</h2>
+    <div class="classes">
+      <Duo name="barb" ghost="verm" alt="Barb Tobiska, in her wheelchair at Friday Open Studio, smiles and holds up a small painting." caption="Barb Tobiska, our founder, at Friday Open Studio." />
+      <div class="stack">
+        <p class="lede">{openStudio.text}</p>
+        <p><strong>Fee: {openStudio.price}</strong></p>
+        <p><a class="btn btn--sun" href="/open-studio">About Friday Open Studio</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sheet" aria-labelledby="h-adopt">
+    <h2 class="h2" id="h-adopt">Adopt-a-School program.</h2>
+    <div class="cols" style="margin-top:clamp(22px,3vw,34px)">
+      <div class="prose">
+        <p>We’re looking for a schools to “adopt” for the coming year. Please refer any school you know of that needs assistance. In addition to providing space for teachers to exhibit student artwork, we may also assist with art supplies, special events, or may be able to assist your class with a “guest artist teacher.”</p>
+        <p>If you are a teacher interested in participating in our “Adopt-a-School” program, please contact us at <a href={`mailto:${site.educationEmail}`}>{site.educationEmail}</a>.</p>
+        <figure class="fig fig--flyer"><img src="/media/4f207a48-adopt-teacher-letter-26.webp" srcset="/media/4f207a48-adopt-teacher-letter-26-440.webp 440w, /media/4f207a48-adopt-teacher-letter-26.webp 1000w" sizes="(max-width: 760px) 92vw, 460px" width="1000" height="1389" alt="LAC’s Adopt-a-School letter to teachers." loading="lazy" decoding="async" /></figure>
+      </div>
+      <div class="aside">
+        <h3>Prior Adopt-a-School recipients</h3>
+        <p>Read the education articles, school by school.</p>
+        <ul class="yearnav" role="list">
+          <li><a href="/education#y2026">2026</a></li><li><a href="/education#y2025">2025</a></li><li><a href="/education#y2024">2024</a></li><li><a href="/education#y2023">2023</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

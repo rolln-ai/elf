@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Blocks from '../components/Blocks.astro';
+import { page } from '../lib/pages';
+const p = page('masks');
+const masks = (await getCollection('shop')).filter((i) => /mask/i.test(i.data.sku ?? '') && i.data.images.length).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Masks Fundraiser" description="Lakewood Arts Gallery’s Masks Fundraiser: one-of-a-kind mask artworks by local artists. Full masks are $50 and half masks are $25.">
+  <PageHead title="Masks Fundraiser" crumb={{ href: '/store', label: 'Shop' }} />
+  <div class="wrap body">
+    <Blocks blocks={p.blocks} oldPath={p.oldPath} />
+  </div>
+  <section class="wrap sheet" aria-labelledby="h-m">
+    <h2 class="h2" id="h-m">The masks.</h2>
+    <ul class="cards" role="list" style="margin-top:clamp(22px,3vw,34px)">
+      {masks.map((i) => (
+        <li><a class="card" href={`/store/${i.id}`}>
+          <span class="card__img"><img src={i.data.images[0].replace(/\.webp$/, '-440.webp')} width={i.data.imageW} height={i.data.imageH} alt="" loading="lazy" decoding="async" /></span>
+          <b>{i.data.title}</b><span>${i.data.price}</span>
+        </a></li>
+      ))}
+    </ul>
+  </section>
+</Base>

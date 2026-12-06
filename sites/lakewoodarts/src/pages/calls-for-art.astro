@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Blocks from '../components/Blocks.astro';
+import { page } from '../lib/pages';
+const p = page('calls-for-art');
+---
+<Base title="Calls for art" description="Calls for art at Lakewood Arts: guidelines, fees, current calls, and wall rental for Colorado artists, schools, and nonprofit groups.">
+  <PageHead title="Calls for art" lede="Open to all Colorado artists. Read the guidelines, see the current calls, or rent a wall for a show of your own.">
+    <div class="btns">
+      <a class="btn btn--fill" href="#current-calls">Current calls for art</a>
+      <a class="btn" href="#wall-rental">Wall rental</a>
+    </div>
+  </PageHead>
+  <div class="wrap body">
+    <Blocks blocks={p.blocks} oldPath={p.oldPath} dropLabels={['Link to New Calls']} />
+  </div>
+</Base>

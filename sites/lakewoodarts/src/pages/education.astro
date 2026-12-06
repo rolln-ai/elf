@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Blocks from '../components/Blocks.astro';
+import { page } from '../lib/pages';
+import { site } from '../lib/site';
+const years = [['2026', '2026-educational-articles'], ['2025', '2025-educational-articles'], ['2024', '2024-education-articles'], ['2023', '2023-educational-articles']] as const;
+---
+<Base title="Education articles" description="Education articles from Lakewood Arts Council’s Adopt-a-School program, 2023 to 2026: school visits, student shows, and classroom projects in Lakewood and Jefferson County.">
+  <PageHead title="Education articles" lede="Stories from our Adopt-a-School program, school by school.">
+    <ul class="yearnav" role="list">{years.map(([y]) => <li><a href={`#y${y}`}>{y}</a></li>)}</ul>
+  </PageHead>
+  <div class="wrap body">
+    {years.map(([y, slug]) => {
+      const p = page(slug);
+      return (
+        <section aria-labelledby={`y${y}`} style="margin-bottom:clamp(36px,5vw,60px)">
+          <div class="prose"><h2 id={`y${y}`}>{y} educational articles</h2></div>
+          <div style="margin-top:16px"><Blocks blocks={p.blocks.map((b) => (b.type === 'text' ? { ...b, html: b.html.replace(/^\s*<h3>[\s\S]*?<\/h3>/, '') } : b))} oldPath={p.oldPath} /></div>
+        </section>
+      );
+    })}
+    <div class="aside" style="max-width:44em">
+      <h2>Adopt-a-School</h2>
+      <p>If you are a teacher interested in participating in our “Adopt-a-School” program, please contact us at <a href={`mailto:${site.educationEmail}`}>{site.educationEmail}</a>.</p>
+      <p><a href="/classes#h-adopt">About the program</a></p>
+    </div>
+  </div>
+</Base>

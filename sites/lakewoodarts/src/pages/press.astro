@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Blocks from '../components/Blocks.astro';
+import { page } from '../lib/pages';
+import { site } from '../lib/site';
+const p = page('press');
+---
+<Base title="Press" description="Press and news from Lakewood Arts Council: the LAC cookbook, videos, and First Friday in the 40 West Arts District.">
+  <PageHead title="Press" lede={`For press questions, call ${site.phone} or email ${site.email}.`} />
+  <div class="wrap body">
+    <Blocks blocks={p.blocks} oldPath={p.oldPath} dropLabels={['Pay for blah blah blah']} />
+  </div>
+</Base>

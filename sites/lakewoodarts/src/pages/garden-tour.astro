@@ -1,0 +1,28 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site, fmtDay, fixBody } from '../lib/site';
+const tours = (await getCollection('events')).filter((e) => /garden (tour|gate)/i.test(e.data.title)).sort((a, b) => +b.data.start - +a.data.start);
+const story = await getEntry('events', 'garden-tour');
+const body = fixBody(story?.rendered?.html ?? '').replace(/<a href="\/calls-for-art">[\s\S]*?<\/a>/, '');
+---
+<Base title="Garden Tour" description="The Lakewood Arts Garden Tour, a self-guided tour of local gardens each June and LAC’s biggest fundraiser of the year.">
+  <PageHead title="Garden Tour" lede="Our biggest fundraiser of the year: garden visits at your own pace, in any order." />
+  <div class="wrap body cols">
+    <div class="prose">
+      <h2>From the 2019 tour</h2>
+      <Fragment set:html={body} />
+    </div>
+    <div class="stack">
+      <div class="aside">
+        <h2>Past tours</h2>
+        <ul role="list">{tours.map((e) => <li><a href={`/event/${e.id}`}>{e.data.title}</a><br /><span class="when">{fmtDay(e.data.start)}</span></li>)}</ul>
+      </div>
+      <div class="aside aside--sky">
+        <h2>This year’s tour</h2>
+        <p>No Garden Tour is on the calendar right now. For dates and tickets, call <a href={`tel:+1${site.phone.replace(/-/g, '')}`}>{site.phone}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      </div>
+    </div>
+  </div>
+</Base>

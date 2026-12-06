@@ -1,0 +1,375 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^.+\\.vercel\\.app$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^lakewoodarts\\.elf\\.rolln\\.ai$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), usb=(), browsing-topics=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        }
+      ]
+    },
+    {
+      "source": "/((?!admin(?:/|$)|api/(?:auth|callback)(?:/|$)|media/uploads/).*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/media/uploads/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox"
+        }
+      ]
+    },
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com https://*.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://api.github.com https://github.com; frame-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/js/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(print|media)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/(logo\\.png|og\\.jpg|apple-touch-icon\\.png|favicon-32\\.png|icon-512\\.png)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/about-use{/}?",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/event{/}?",
+      "destination": "/shows",
+      "statusCode": 301
+    },
+    {
+      "source": "/membership-give{/}?",
+      "destination": "/membership",
+      "statusCode": 301
+    },
+    {
+      "source": "/home-impact{/}?",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate-index-impact{/}?",
+      "destination": "/donate",
+      "statusCode": 301
+    },
+    {
+      "source": "/coop-member-pages{/}?",
+      "destination": "/artists",
+      "statusCode": 301
+    },
+    {
+      "source": "/partners{/}?",
+      "destination": "/artists",
+      "statusCode": 301
+    },
+    {
+      "source": "/show-form{/}?",
+      "destination": "/calls-for-art",
+      "statusCode": 301
+    },
+    {
+      "source": "/classes-workshops-1{/}?",
+      "destination": "/classes",
+      "statusCode": 301
+    },
+    {
+      "source": "/calls-for-art-1{/}?",
+      "destination": "/calls-for-art",
+      "statusCode": 301
+    },
+    {
+      "source": "/classes-workshop-copy{/}?",
+      "destination": "/classes",
+      "statusCode": 301
+    },
+    {
+      "source": "/artist-choice-prospectus{/}?",
+      "destination": "/artist-choice",
+      "statusCode": 301
+    },
+    {
+      "source": "/2023-educational-articles{/}?",
+      "destination": "/education#y2023",
+      "statusCode": 301
+    },
+    {
+      "source": "/2024-education-articles{/}?",
+      "destination": "/education#y2024",
+      "statusCode": 301
+    },
+    {
+      "source": "/2025-educational-articles{/}?",
+      "destination": "/education#y2025",
+      "statusCode": 301
+    },
+    {
+      "source": "/donation-test{/}?",
+      "destination": "/donate",
+      "statusCode": 301
+    },
+    {
+      "source": "/new-page-77{/}?",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/2026-educational-articles{/}?",
+      "destination": "/education#y2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/website-form{/}?",
+      "destination": "/calls-for-art",
+      "statusCode": 301
+    },
+    {
+      "source": "/thank-you-page{/}?",
+      "destination": "/donate",
+      "statusCode": 301
+    },
+    {
+      "source": "/membership-thank-you-page{/}?",
+      "destination": "/membership",
+      "statusCode": 301
+    },
+    {
+      "source": "/registration-thank-you{/}?",
+      "destination": "/classes",
+      "statusCode": 301
+    },
+    {
+      "source": "/website-form-2{/}?",
+      "destination": "/classes",
+      "statusCode": 301
+    },
+    {
+      "source": "/website-form-3{/}?",
+      "destination": "/classes",
+      "statusCode": 301
+    },
+    {
+      "source": "/store/test-2{/}?",
+      "destination": "/store",
+      "statusCode": 301
+    },
+    {
+      "source": "/store/test-1{/}?",
+      "destination": "/store",
+      "statusCode": 301
+    },
+    {
+      "source": "/store/emi-test{/}?",
+      "destination": "/store",
+      "statusCode": 301
+    },
+    {
+      "source": "/store/test{/}?",
+      "destination": "/store",
+      "statusCode": 301
+    },
+    {
+      "source": "/Calendar/2002_Calendar/calendar.html",
+      "destination": "/shows",
+      "statusCode": 301
+    },
+    {
+      "source": "/Calendar/calendar.html",
+      "destination": "/shows",
+      "statusCode": 301
+    },
+    {
+      "source": "/Calendar/calendar1-3.html",
+      "destination": "/shows",
+      "statusCode": 301
+    },
+    {
+      "source": "/artists.html",
+      "destination": "/artists",
+      "statusCode": 301
+    },
+    {
+      "source": "/cart{/}?",
+      "destination": "/store",
+      "statusCode": 301
+    },
+    {
+      "source": "/classes-workshops{/}?",
+      "destination": "/classes",
+      "statusCode": 301
+    },
+    {
+      "source": "/events.html",
+      "destination": "/shows",
+      "statusCode": 301
+    },
+    {
+      "source": "/home.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/new-page-2{/}?",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/press-1{/}?",
+      "destination": "/press",
+      "statusCode": 301
+    },
+    {
+      "source": "/search{/}?",
+      "destination": "/shows",
+      "statusCode": 301
+    },
+    {
+      "source": "/showform2{/}?",
+      "destination": "/calls-for-art",
+      "statusCode": 301
+    },
+    {
+      "source": "/visionsabstract{/}?",
+      "destination": "/shows/past",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer{/}?",
+      "destination": "/get-involved",
+      "statusCode": 301
+    },
+    {
+      "source": "/home{/}?",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/events{/}?",
+      "destination": "/shows",
+      "statusCode": 301
+    },
+    {
+      "source": "/calendar{/}?",
+      "destination": "/shows",
+      "statusCode": 301
+    },
+    {
+      "source": "/shop{/}?",
+      "destination": "/store",
+      "statusCode": 301
+    }
+  ]
+}

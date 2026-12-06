@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import Duo from '../components/Duo.astro';
+import { site } from '../lib/site';
+---
+<Base title="Donate" description="Donate to Lakewood Arts Council, a 501(c)(3) non-profit. Donations are tax-deductible. EIN 74-2505392.">
+  <div class="wrap page-head give">
+    <h1 class="h1">Your support matters</h1>
+    <div class="give__row">
+      <blockquote class="give__quote"><p>“A little from you makes a world of difference for us.”</p></blockquote>
+      <div class="give__act stack">
+        <p><a class="btn btn--fill btn--big" href={site.donateUrl} rel="noopener">Make a donation</a></p>
+        <p>We are a 501(c)(3) charitable organization and depend on membership dues, fundraising, grants and donations. We appreciate all donations!</p>
+        <p>Lakewood Arts is a 501(c)(3) non-profit. Donations are tax-deductible. Our EIN# is {site.ein}.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap sheet" aria-labelledby="h-ways">
+    <h2 class="h2" id="h-ways">Ways to give and support us.</h2>
+    <ul class="doors" role="list" style="margin-top:clamp(22px,3vw,34px)">
+      <li><a class="door door--verm" href={site.donateUrl} rel="noopener"><b>Make a donation</b><span>Click the donate button to support the LAC and our continuing mission to expand arts in Lakewood.</span></a></li>
+      <li><a class="door door--sun" href="/membership"><b>Membership</b><span>Student $25, Individual $40, Family and Groups $60, Patron $100, and Benefactor $500.</span></a></li>
+      <li><a class="door" href="/get-involved"><b>Volunteer opportunities</b><span>We are a volunteer organization. All artist members share the job of keeping our space.</span></a></li>
+    </ul>
+  </section>
+
+  <section class="wrap sheet" aria-labelledby="h-patron">
+    <div class="cols">
+      <div class="prose">
+        <h2 id="h-patron">The Patron wall</h2>
+        <p>If you donate $100 or more, we will post your name on our Patron wall in our new gallery!</p>
+        <h2 id="king-soopers">King Soopers members can support us for free</h2>
+        <p>Steps to enroll:</p>
+        <ol>
+          <li>Log into your King Soopers account online or in the app</li>
+          <li>Go to the “Account” tab</li>
+          <li>Under account scroll down to “Payments and Services”</li>
+          <li>Click on “Community Rewards”</li>
+          <li>Search “Lakewood Arts Council”</li>
+          <li>Select “Lakewood Arts Council, Inc”</li>
+          <li>You’re enrolled!</li>
+        </ol>
+        <p>Once enrolled, a percentage of your purchase at King Soopers will benefit our nonprofit. This doesn’t affect what you pay at all!</p>
+      </div>
+      <div class="stack">
+      <Duo name="hardhats" alt="Four people in white hard hats raise their fists and cheer outside a building with a bright mural." caption="Hard hats on, fists up." />
+      <div class="aside aside--sky">
+        <h2>Give by mail or in person</h2>
+        <p>{site.name}<br />{site.street}<br />{site.city}, {site.region} {site.zip}</p>
+        <p><a href={`tel:+1${site.phone.replace(/-/g, '')}`}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+      </div>
+    </div>
+  </section>
+</Base>

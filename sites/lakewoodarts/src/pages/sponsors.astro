@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Duo from '../components/Duo.astro';
+const logos = [
+  ['/media/53f2cf80-scfd-horiz-jpg.webp', 1000, 445, 'Scientific and Cultural Facilities District'],
+  ['/media/7f9c67d8-westcolfaxbus.webp', 720, 795, 'West Colfax Business Improvement District'],
+  ['/media/b134a705-colorado-oedit-logo.webp', 1000, 455, 'Colorado Office of Economic Development and International Trade'],
+  ['/media/43b923c4-wcca.webp', 1000, 281, 'West Colfax Community Association'],
+  ['/media/98825ee7-40west.webp', 1000, 957, '40 West Arts'],
+  ['/media/7cf5cddb-coloradogivesfoundation.webp', 456, 110, 'Colorado Gives Foundation'],
+  ['/media/a887c410-blue-nest-full-logo-dark-blue.webp', 1000, 588, 'Blue Nest'],
+  ['/media/68007354-torchy-s-tacos.webp', 333, 117, 'Torchy’s Tacos'],
+] as const;
+---
+<Base title="Partners and sponsors" description="The partners and sponsors of Lakewood Arts Council, and our neighbors in the 40 West Arts District on historic West Colfax Avenue.">
+  <PageHead title="Big thanks to our sponsors!" lede="As a non-profit, co-operative arts council and gallery, we depend upon donations, endowments, grants and our landlords to help bring arts and culture to: Scientific & Cultural Facilities District, Colorado Creative Industries, ColoradoGives.org, West Colfax Business Improvement District, 40 West Arts Creative District and WCCA West Colfax. Thanks so much!" />
+  <div class="wrap body">
+    <ul class="logos" role="list">
+      {logos.map(([src, w, h, alt]) => <li><img src={w > 440 ? src.replace(/\.webp$/, '-440.webp') : src} width={w} height={h} alt={alt} loading="lazy" decoding="async" /></li>)}
+    </ul>
+  </div>
+  <section class="wrap sheet" aria-labelledby="h-40w">
+    <h2 class="h2" id="h-40w">40 West Arts District.</h2>
+    <div class="classes">
+      <Duo name="gallery1" ghost="sky" alt="Inside Lakewood Arts Gallery: glass cases of small works in front of walls hung with framed paintings." caption="Inside the gallery." />
+      <div class="stack">
+        <p class="lede">A state certified Creative District located along historic Colfax Avenue in Northeast Lakewood, Colorado. We work to support and promote Lakewood West Colfax as a vibrant cultural and economic destination through community arts spaces and events, and by supporting creative activities and endeavors.</p>
+        <ul class="doors" role="list" style="grid-template-columns:1fr">
+          <li><a class="door" href="https://40westarts.org" rel="noopener"><b>40W Arts District</b><span>The district’s map and calendar.</span></a></li>
+          <li><a class="door door--sun" href="https://40westarts.org/galleries" rel="noopener"><b>40W art galleries and First Fridays</b><span>On the First Friday of every month (excluding January) all of our galleries and creative businesses are open to the public. Things kick off at 5:00 pm.</span></a></li>
+          <li><a class="door" href="https://40westarts.org/art-guide" rel="noopener"><b>Public art</b><span>See the many public art pieces in Lakewood.</span></a></li>
+          <li><a class="door door--sky" href="https://www.40westartline.org/" rel="noopener"><b>40 West ArtLine</b><span>A walking and biking art experience along historic West Colfax Avenue and the W Line light rail.</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

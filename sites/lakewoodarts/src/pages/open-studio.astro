@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Duo from '../components/Duo.astro';
+import { site, openStudio, buildTime, fmtDay } from '../lib/site';
+const next = (await getCollection('events')).filter((e) => e.data.title === 'Friday Open Studio' && e.data.end > buildTime).sort((a, b) => +a.data.start - +b.data.start).slice(0, 4);
+---
+<Base title="Friday Open Studio" description="Friday Open Studio at Lakewood Arts: every Friday from 12 pm to 3 pm in the LAC classroom. $3 for members and $5 for non-members. Drop-ins welcome.">
+  <div class="wrap page-head page-head--split">
+    <div class="stack">
+      <p class="crumbs"><a href="/classes">Classes and workshops</a></p>
+      <h1 class="h1">Friday Open Studio</h1>
+      <p class="lede">{openStudio.text}</p>
+      <p><strong>Fee: {openStudio.price}</strong></p>
+    </div>
+    <Duo name="barb" eager ghost="verm" alt="Barb Tobiska, in her wheelchair at Friday Open Studio, smiles and holds up a small painting." caption="Barb Tobiska, our founder, at Friday Open Studio." />
+  </div>
+  <div class="wrap body cols">
+    <div class="prose">
+      <h2>When and where</h2>
+      <p>Every Friday, 12 pm to 3 pm, in the LAC classroom at {site.street}, {site.city}, {site.region} {site.zip}.</p>
+      <ul data-list="os">
+        {next.map((e) => <li data-end={e.data.end.toISOString()}><a href={`/event/${e.id}`}>{fmtDay(e.data.start)}</a></li>)}
+      </ul>
+      <h2>Barb Tobiska</h2>
+      <p>Barb was a founding member of Lakewood Arts Council and Gallery, a committed lifelong artist. An amazing woman who joined us at LAC every Friday possible for Open Studio to paint, talk and be a sharing artist.</p>
+      <p><a href="/about#barb">Read more about Barb</a></p>
+    </div>
+    <div class="aside">
+      <h2>Not a member yet?</h2>
+      <p>Members pay $3 at Open Studio and get discounts on classes and workshops. Memberships start at $25 for students.</p>
+      <p><a class="btn btn--sun" href="/membership">Become a member</a></p>
+    </div>
+  </div>
+</Base>

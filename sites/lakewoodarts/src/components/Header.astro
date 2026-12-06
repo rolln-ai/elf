@@ -1,0 +1,35 @@
+---
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const links = [
+  { href: '/shows', label: 'Shows' },
+  { href: '/classes', label: 'Classes' },
+  { href: '/artists', label: 'Artists' },
+  { href: '/calls-for-art', label: 'Calls for art' },
+  { href: '/membership', label: 'Membership' },
+  { href: '/store', label: 'Shop' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Visit' },
+];
+// Shown in the small-screen menu only. On wide screens these live in the footer.
+const more = [
+  { href: '/open-studio', label: 'Friday Open Studio' },
+  { href: '/education', label: 'Education' },
+  { href: '/garden-tour', label: 'Garden Tour' },
+  { href: '/sponsors', label: 'Partners' },
+];
+const cur = (href: string) => (path === href || path.startsWith(href + '/') ? 'page' : undefined);
+---
+<header class="head">
+  <a class="head__logo" href="/" aria-label="Lakewood Arts Council, home"><img src="/logo.png" alt="LAC, Lakewood Arts Gallery. Lakewood Arts Council, established 1988." width="259" height="122" /></a>
+  <nav class="head__nav" id="nav" aria-label="Main">
+    <ul>
+      {links.map((l) => <li><a href={l.href} aria-current={cur(l.href)}>{l.label}</a></li>)}
+      {more.map((l) => <li class="more"><a href={l.href} aria-current={cur(l.href)}>{l.label}</a></li>)}
+    </ul>
+  </nav>
+  <div class="head__cta">
+    <a class="btn" href="/get-involved">Volunteer</a>
+    <a class="btn btn--fill" href="/donate">Donate</a>
+    <button class="btn head__menu" type="button" aria-expanded="false" aria-controls="nav" data-menu>Menu</button>
+  </div>
+</header>

@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { site, fixBody, mediaInfo } from '../../lib/site';
+import { hiddenShop } from '../../lib/pages';
+export async function getStaticPaths() {
+  return (await getCollection('shop')).filter((i) => !hiddenShop.includes(i.id)).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const i = entry.data;
+const body = fixBody(entry.rendered?.html ?? '');
+const live = `${site.liveSite}${i.oldPath ?? `/store/${entry.id}`}`;
+const ld = [{ '@context': 'https://schema.org', '@type': 'Product', name: i.title, sku: i.sku, ...(i.images[0] ? { image: new URL(i.images[0], Astro.site).href } : {}), offers: { '@type': 'Offer', price: i.price, priceCurrency: 'USD', url: live, availability: i.available ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut' } }];
+---
+<Base title={i.title} sheet="Shop" description={`${i.title}, $${i.price}, from the Lakewood Arts shop. Pickup in gallery only.`} ld={ld}>
+  <div class="wrap page-head">
+    <p class="crumbs"><a href="/store">Shop</a></p>
+    <h1 class="h1">{i.title}</h1>
+  </div>
+  <div class="wrap body artist">
+    {i.images.length > 0 ? (
+      <div class="stack">
+        {i.images.map((src, n) => { const m = mediaInfo(src); return <img class={n === 0 ? 'artist__portrait' : ''} style={n ? 'border:var(--rule)' : ''} src={src} srcset={m.srcset} sizes={m.srcset ? '(max-width: 760px) 300px, 340px' : undefined} width={m.w} height={m.h} alt={n === 0 ? i.title : `${i.title}, view ${n + 1}`} />; })}
+      </div>
+    ) : <div class="row__img tile--sun" style="width:100%;height:auto;aspect-ratio:1;max-width:340px" aria-hidden="true"><span class="row__tile" style="font-size:3rem">${i.price}</span></div>}
+    <div class="prose">
+      <p class="lede"><strong>${i.price}</strong>{!i.available && ' · Sold'}</p>
+      <Fragment set:html={body} />
+      <p><a class="btn btn--fill btn--big" href={live} rel="noopener">{i.available ? 'Buy on lakewoodarts.org' : 'See it on lakewoodarts.org'}</a></p>
+      <p class="note">This preview does not take payments. Checkout is on LAC’s current site.</p>
+    </div>
+  </div>
+</Base>

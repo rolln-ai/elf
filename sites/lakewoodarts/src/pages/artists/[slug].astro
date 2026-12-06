@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { fixBody, mediaInfo } from '../../lib/site';
+export async function getStaticPaths() {
+  const all = (await getCollection('artists')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, prev: all[i - 1] ?? all.at(-1), next: all[i + 1] ?? all[0] } }));
+}
+const { entry, prev, next } = Astro.props;
+const a = entry.data;
+const body = fixBody(entry.rendered?.html ?? '');
+const text = body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const m = a.portrait ? mediaInfo(a.portrait) : null;
+const ld = [{ '@context': 'https://schema.org', '@type': 'Person', name: a.name, jobTitle: 'Artist', memberOf: { '@id': new URL('/#org', Astro.site).href }, ...(a.portrait ? { image: new URL(a.portrait, Astro.site).href } : {}) }];
+---
+<Base title={`${a.name}, co-op artist`} sheet="Co-op artist" description={`${a.name}, co-op artist at Lakewood Arts Gallery. ${text.slice(0, 120).replace(/\s\S*$/, '')}.`.replace(/\.\.$/, '.')} ld={ld}>
+  <div class="wrap page-head">
+    <p class="crumbs"><a href="/artists">Co-op artists</a></p>
+    <h1 class="h1">{a.name}</h1>
+  </div>
+  <div class="wrap body artist">
+    {m && <img class="artist__portrait" src={m.src} srcset={m.srcset} sizes={m.srcset ? '(max-width: 760px) 300px, 340px' : undefined} width={a.portraitW} height={a.portraitH} alt={`${a.name}, with examples of the artist’s work.`} />}
+    <div class="prose" set:html={body} />
+  </div>
+  {a.works.length > 0 && (
+    <section class="wrap sheet" aria-labelledby="h-work">
+      <h2 class="h2" id="h-work">The work.</h2>
+      <ul class="wall" role="list" style="margin-top:clamp(22px,3vw,34px)">
+        {a.works.map((w, i) => (
+          <li><figure>
+            <a href={w.src} aria-label={`Open the full image: ${w.caption || `work ${i + 1} by ${a.name}`}`}><img src={w.w > 440 ? w.thumb : w.src} width={w.w} height={w.h} alt={w.caption || `Artwork ${i + 1} by ${a.name}`} loading="lazy" decoding="async" /></a>
+            {w.caption && <figcaption>{w.caption}</figcaption>}
+          </figure></li>
+        ))}
+      </ul>
+    </section>
+  )}
+  <div class="wrap"><p class="pager"><a href={`/artists/${prev.id}`}>Previous: {prev.data.name}</a><a href={`/artists/${next.id}`}>Next: {next.data.name}</a></p></div>
+</Base>

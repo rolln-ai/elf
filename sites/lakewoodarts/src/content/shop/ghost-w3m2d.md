@@ -1,5 +1,5 @@
 ---
-title: "Cute Ghost Acrylic Painting - LAC Member"
+title: "Cute Ghost Acrylic Painting (LAC Member)"
 price: 25
 sku: "SQ6276043"
 available: true

@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/PageHead.astro';
 import Poster from '../../components/Poster.astro';
 import Duo from '../../components/Duo.astro';
 import { shows, upcoming, buildTime, fmtRange, dayKey } from '../../lib/site';
@@ -12,10 +11,11 @@ const mon = (d: Date) => d.toLocaleDateString('en-US', { timeZone: 'America/Denv
 const day = (d: Date) => d.toLocaleDateString('en-US', { timeZone: 'America/Denver', day: 'numeric' });
 ---
 <Base title="Shows and events" description="What is on at Lakewood Arts Gallery: current shows, openings, classes, and events at 6501 West Colfax Avenue in Lakewood, Colorado.">
-  <PageHead title="Shows and events" lede="So much is happening at LAC! Check out the calendar for events, openings, calls and classes." />
-  <section class="wrap sheet" style="padding-top:clamp(30px,4vw,54px)" aria-labelledby="h-now">
-    <h2 class="h2" id="h-now">On the walls now.</h2>
-    <ul class="posters" role="list">{liveShows.map((s) => <Poster show={s} />)}</ul>
+  <section class="wrap page-head page-head--row" aria-labelledby="h-now">
+    <h1 class="h1">Shows and events</h1>
+    <p class="lede">So much is happening at LAC! Check out the calendar for events, openings, calls and classes.</p>
+    <h2 class="vh" id="h-now">On the walls now</h2>
+    <ul class="posters posters--lead" role="list">{liveShows.map((s) => <Poster show={s} />)}</ul>
   </section>
 
   <section class="wrap sheet" aria-labelledby="h-cal">
@@ -41,6 +41,7 @@ const day = (d: Date) => d.toLocaleDateString('en-US', { timeZone: 'America/Denv
         <li><a class="door" href="/virtual-gallery"><b>Virtual gallery</b><span>See the current exhibitions online, with titles, media, sizes, and prices.</span></a></li>
         <li><a class="door door--sun" href="/acorn"><b>Acorn Gallery</b><span>59.25 linear feet for art groups: 11 double-sided panels and 1 wall.</span></a></li>
         <li><a class="door" href="/community"><b>Community Walls</b><span>5.5 ft x 5.5 ft of prime wall space for individual artists.</span></a></li>
+        <li><a class="door" href="/calls-for-art#wall-rental"><b>Spotlight Wall</b><span>Free exhibit space for schools and nonprofit groups. It measures 10 ft x 5 ft.</span></a></li>
         <li><a class="door door--sky" href="/calls-for-art#wall-rental"><b>Show your work here</b><span>Monthly exhibit spaces are rented first-come, first-served.</span></a></li>
       </ul>
     </div>

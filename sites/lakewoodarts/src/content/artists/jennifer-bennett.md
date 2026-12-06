@@ -1,6 +1,7 @@
 ---
 name: "Jennifer Bennett"
 order: 119
+cover: "/media/44a8bec7-3-440.webp"
 works:
   - { src: "/media/f1721493-4.webp", thumb: "/media/f1721493-4-440.webp", w: 1000, h: 1000, caption: "" }
   - { src: "/media/34cdc714-img-2103.webp", thumb: "/media/34cdc714-img-2103-440.webp", w: 960, h: 853, caption: "" }

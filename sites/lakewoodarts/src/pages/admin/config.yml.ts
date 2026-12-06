@@ -57,6 +57,7 @@ collections:
       - { name: portrait, label: "Portrait", widget: image, required: false }
       - { name: portraitW, label: "Portrait width in pixels", widget: number, value_type: int, required: false }
       - { name: portraitH, label: "Portrait height in pixels", widget: number, value_type: int, required: false }
+      - { name: cover, label: "Grid tile if there is no portrait: one of the artist’s works", widget: image, required: false }
       - { name: order, label: "Order on the artists page (low numbers first)", widget: number, value_type: int, default: 100 }
       - name: works
         label: "Work"
@@ -88,7 +89,7 @@ collections:
               - { name: text, label: "One or two sentences", widget: text }
               - { name: href, label: "Link", widget: string }
               - { name: image, label: "Flyer", widget: image, required: false }
-              - { name: art, label: "Poster shapes", widget: select, options: [rings, lens, frames, halves] }
+              - { name: art, label: "Poster art key from scripts/posters.mjs. Leave empty for a type-only poster.", widget: string, required: false }
               - { name: paper, label: "Poster color", widget: select, options: [paper, sun, sky] }
       - name: classes
         label: "Classes and Friday Open Studio"
@@ -141,8 +142,6 @@ collections:
           - { name: prints, label: "Press prints (made by scripts/prints.mjs)", widget: list, fields: [{ name: id, label: Id, widget: string }, { name: alt, label: "Photo description", widget: string }, { name: caption, label: Caption, widget: string }] }
           - { name: showsHeading, label: "Shows heading", widget: string }
           - { name: classesHeading, label: "Classes heading", widget: string }
-          - { name: figuresHeading, label: "Figures heading", widget: string }
-          - { name: figures, label: "Figures", widget: list, fields: [{ name: big, label: "Big figure", widget: string }, { name: text, label: Text, widget: text }, { name: href, label: Link, widget: string }, { name: link, label: "Link text", widget: string }] }
           - { name: quote, label: "Quote", widget: text }
           - { name: quoteBy, label: "Quote by", widget: string }
           - { name: acts, label: "Closing actions", widget: list, fields: [{ name: title, label: Title, widget: string }, { name: text, label: Text, widget: string }, { name: href, label: Link, widget: string }, { name: tone, label: Color, widget: select, options: [verm, sun, line] }] }

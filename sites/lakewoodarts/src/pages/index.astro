@@ -11,16 +11,21 @@ const liveShows = upcoming(shows);
 const next = upcoming(classes).slice(0, 2);
 const artists = (await getCollection('artists')).filter((a) => a.data.portrait).sort((a, b) => a.data.order - b.data.order).slice(0, 8);
 const first = home.prints[0];
+// The headline breaks as two phrases on mid-width screens: after "Lakewood’s artists,".
+const cut = home.headline.indexOf(',') + 1;
+const head1 = cut ? home.headline.slice(0, cut) : '';
+const head2 = cut ? home.headline.slice(cut).trim() : home.headline;
 const fullSet = (ext: string) => `/print/${first.id}-full-456.${ext} 456w, /print/${first.id}-full-912.${ext} 912w`;
-const sizes = '(max-width: 760px) 330px, (max-width: 1000px) 346px, 406px';
+// From about 400 CSS pixels up, the press takes the 912px print even at 1x, so faces stay sharp.
+const sizes = '(max-width: 760px) 330px, 912px';
 ---
 <Base title="Home" sheet="Home" description={site.description} preload={fullSet('avif')}>
   <div class="wrap hero">
     <div class="hero__copy">
       <div class="hero__top">
-        <h1 class="h1">{home.headline} <span class="mark">{home.headlineMark}<svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 60 3, 110 17, 170 9 S 290 4, 397 11" fill="none" stroke="#E8541E" stroke-width="7" stroke-linecap="round" /></svg></span></h1>
+        <h1 class="h1 h1--reg"><span class="h1__l">{head1}</span> <span class="h1__l">{head2} <span class="mark">{home.headlineMark}<svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 60 3, 110 17, 170 9 S 290 4, 397 11" fill="none" stroke="#E8541E" stroke-width="7" stroke-linecap="round" /></svg></span></span></h1>
         <p class="lede">{home.intro}</p>
-        <div class="btns">
+        <div class="btns hero__btns">
           <a class="btn btn--fill btn--big" href="/donate">Donate</a>
           <a class="btn btn--big" href="/get-involved">Volunteer</a>
         </div>
@@ -46,14 +51,14 @@ const sizes = '(max-width: 760px) 330px, (max-width: 1000px) 346px, 406px';
       </div>
       <div class="press__squeegee mono" aria-hidden="true"><span class="m">Drag the squeegee to pull a print</span><span class="t">Tap to pull a print</span></div>
       <button class="press__pull" type="button"><b>Pull a print</b><span class="mono">No. <span data-edition>0001</span></span></button>
-      <p class="press__cap mono" aria-live="polite"><span data-cap>{first.caption}</span> Photo: LAC.</p>
+      <p class="press__cap" aria-live="polite"><span data-cap>{first.caption}</span> Photo: LAC.</p>
     </div>
   </div>
 
   <div class="now">
     <h2>On the press now</h2>
     <ul role="list">
-      {liveShows.slice(0, 1).map((s) => <li data-end={s.end}><a href={s.href}><b>{s.title}</b>Through Friday, January 22, 2027</a></li>)}
+      {liveShows.slice(0, 1).map((s) => <li data-end={s.end}><a href={s.href}><b>{s.title}</b>{s.dates || s.where}</a></li>)}
       {next.map((c) => <li data-end={c.end}><a href={c.href}><b>{c.title}</b>{c.day}, {c.time}. {c.price}.</a></li>)}
       <li><a href="/contact"><b>Open five days a week</b>{site.hoursShort}</a></li>
     </ul>
@@ -67,6 +72,7 @@ const sizes = '(max-width: 760px) 330px, (max-width: 1000px) 346px, 406px';
     <ul class="posters" role="list">
       {liveShows.map((s) => <Poster show={s} />)}
     </ul>
+    <p class="wallnote"><b>Free for schools and nonprofits.</b> The Spotlight Wall is free exhibit space for schools and nonprofit groups. It measures 10 ft x 5 ft. <a href="/calls-for-art#wall-rental">Wall rental</a></p>
   </section>
 
   <Trim label="Classes and workshops" />
@@ -80,15 +86,6 @@ const sizes = '(max-width: 760px) 330px, (max-width: 1000px) 346px, 406px';
       <Duo name="family" alt="A family paints cherry blossom branches together at a classroom table at Lakewood Arts." caption="A family class in the LAC classroom." />
       <ClassList />
     </div>
-  </section>
-
-  <section class="wrap sheet" aria-labelledby="h-figures">
-    <h2 class="h2" id="h-figures">{home.figuresHeading}</h2>
-    <ul class="figures" role="list">
-      {home.figures.map((f) => (
-        <li class="figure"><span class="figure__big">{f.big}</span><p>{f.text}</p><a href={f.href}>{f.link}</a></li>
-      ))}
-    </ul>
   </section>
 
   <section class="wrap sheet" aria-labelledby="h-artists">
@@ -125,7 +122,7 @@ const sizes = '(max-width: 760px) 330px, (max-width: 1000px) 346px, 406px';
     <div class="wrap close__in">
       <blockquote>
         <p>“{home.quote}”</p>
-        <footer class="mono">{home.quoteBy}</footer>
+        <footer>{home.quoteBy}</footer>
       </blockquote>
       <ul class="acts" role="list">
         {home.acts.map((a) => <li><a class={`act act--${a.tone}`} href={a.href}><b>{a.title}</b><span>{a.text}</span></a></li>)}

@@ -1,5 +1,5 @@
 ---
-title: "Budding Artists - a Kids Create Art Class - cancelled"
+title: "Budding Artists: a Kids Create Art Class, cancelled"
 start: "2022-09-24T11:00:00-06:00"
 end: "2022-09-24T12:00:00-06:00"
 place: "Lakewood Arts Council & Gallery"

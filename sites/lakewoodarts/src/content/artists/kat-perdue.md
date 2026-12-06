@@ -1,6 +1,7 @@
 ---
 name: "Kat Perdue"
 order: 112
+cover: "/media/178373e6-img-2670-440.webp"
 works:
   - { src: "/media/7c08b5ad-img-0061.webp", thumb: "/media/7c08b5ad-img-0061-440.webp", w: 1000, h: 1341, caption: "" }
   - { src: "/media/0ed9fc63-img-1782.webp", thumb: "/media/0ed9fc63-img-1782-440.webp", w: 1000, h: 792, caption: "" }

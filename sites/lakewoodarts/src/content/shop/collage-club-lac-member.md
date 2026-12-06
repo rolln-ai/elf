@@ -1,5 +1,5 @@
 ---
-title: "Collage Club - LAC Member"
+title: "Collage Club (LAC Member)"
 price: 20
 sku: "SQ9940074"
 available: true

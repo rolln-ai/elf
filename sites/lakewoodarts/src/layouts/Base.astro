@@ -11,7 +11,7 @@ import { createHash } from 'node:crypto';
 const jsv = createHash('sha256').update(readFileSync('public/js/site.js')).digest('hex').slice(0, 10);
 
 interface Props { title: string; description: string; sheet?: string; image?: string; imageAlt?: string; type?: 'website' | 'article'; ld?: Record<string, unknown>[]; preload?: string }
-const { title, description, sheet, image = '/og.jpg', imageAlt = 'An artist draws at an easel at Lakewood Arts, printed in four inks, beside the words “A home for Lakewood’s artists, and anyone who wants to make something.”', type = 'website', ld = [], preload } = Astro.props;
+const { title, description, sheet, image = '/og.jpg', imageAlt = 'Robyn Cochran-Ragland draws at an easel at Lakewood Arts, printed in four inks, beside the words “A home for Lakewood’s artists, and anyone who wants to make something.”', type = 'website', ld = [], preload } = Astro.props;
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
 const home = path === '/';
 const fullTitle = home ? `${site.name} and Gallery | Shows, classes, and co-op artists in Lakewood, Colorado` : `${title} | ${site.name}`;
@@ -54,7 +54,7 @@ const graph = home ? [org, website, ...ld] : [org, ...ld];
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/dela-gothic-one-normal-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/familjen-grotesk-normal-400-700.woff2" as="font" type="font/woff2" crossorigin />
-    {preload && <link rel="preload" as="image" type="image/avif" imagesrcset={preload} imagesizes="(max-width: 760px) 330px, (max-width: 1000px) 346px, 406px" fetchpriority="high" />}
+    {preload && <link rel="preload" as="image" type="image/avif" imagesrcset={preload} imagesizes="(max-width: 760px) 330px, 912px" fetchpriority="high" />}
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />

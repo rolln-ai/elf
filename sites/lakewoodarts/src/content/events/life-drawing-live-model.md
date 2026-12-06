@@ -1,5 +1,5 @@
 ---
-title: "Life Drawing - Live Model"
+title: "Life Drawing: Live Model"
 start: "2019-06-16T15:00:00-06:00"
 end: "2019-06-16T17:00:00-06:00"
 oldPath: "/event/life-drawing-live-model"

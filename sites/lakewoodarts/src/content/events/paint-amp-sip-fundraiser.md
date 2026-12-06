@@ -27,4 +27,4 @@ Every ticket purchased helps support the Lakewood Arts Council's mission to fost
 
 Bring your friends, enjoy a relaxing evening of painting, and make a meaningful impact through the arts. Together, we can continue building a stronger, more creative community.
 
-**Space is limited—reserve your seat today by registering online at** [https://lakewoodarts.org/](/)
+**Space is limited. Reserve your seat today by registering online at** [https://lakewoodarts.org/](/)

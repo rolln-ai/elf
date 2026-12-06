@@ -1,5 +1,5 @@
 ---
-title: "Kids Create - Van Gogh Starry Night"
+title: "Kids Create: Van Gogh Starry Night"
 start: "2019-07-20T22:00:00-06:00"
 end: "2019-07-20T23:30:00-06:00"
 image: "/media/4aaa3537-vangogh.webp"

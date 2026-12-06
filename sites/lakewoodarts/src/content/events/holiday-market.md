@@ -1,7 +1,7 @@
 ---
-title: "Holiday Market"
+title: "Handmade Gift Market"
 start: "2026-11-21T12:00:00-07:00"
-end: "2027-01-23T21:00:00-07:00"
+end: "2027-01-22T21:00:00-07:00"
 place: "Lakewood Arts Council & Gallery"
 address: "6501 West Colfax Avenue, Denver, CO, 80214"
 image: "/media/f62e306c-market-flyer.webp"

@@ -1,5 +1,5 @@
 ---
-title: "Kids Create - Blob Painting"
+title: "Kids Create: Blob Painting"
 start: "2020-02-01T11:00:00-07:00"
 end: "2020-02-01T12:00:00-07:00"
 image: "/media/1f6de919-blobpainting-lessom.webp"

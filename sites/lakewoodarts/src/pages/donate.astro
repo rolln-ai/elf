@@ -4,14 +4,16 @@ import Duo from '../components/Duo.astro';
 import { site } from '../lib/site';
 ---
 <Base title="Donate" description="Donate to Lakewood Arts Council, a 501(c)(3) non-profit. Donations are tax-deductible. EIN 74-2505392.">
-  <div class="wrap page-head page-head--split">
-    <div class="stack">
-      <h1 class="h1">Your support matters</h1>
-      <p class="lede">We are a 501(c)(3) charitable organization and depend on membership dues, fundraising, grants and donations. We appreciate all donations!</p>
-      <div class="btns"><a class="btn btn--fill btn--big" href={site.donateUrl} rel="noopener">Make a donation</a></div>
-      <p>Lakewood Arts is a 501(c)(3) non-profit. Donations are tax-deductible. Our EIN# is {site.ein}.</p>
+  <div class="wrap page-head give">
+    <h1 class="h1">Your support matters</h1>
+    <div class="give__row">
+      <blockquote class="give__quote"><p>“A little from you makes a world of difference for us.”</p></blockquote>
+      <div class="give__act stack">
+        <p><a class="btn btn--fill btn--big" href={site.donateUrl} rel="noopener">Make a donation</a></p>
+        <p>We are a 501(c)(3) charitable organization and depend on membership dues, fundraising, grants and donations. We appreciate all donations!</p>
+        <p>Lakewood Arts is a 501(c)(3) non-profit. Donations are tax-deductible. Our EIN# is {site.ein}.</p>
+      </div>
     </div>
-    <Duo name="hardhats" eager alt="Four people in white hard hats raise their fists and cheer outside a building with a bright mural." caption="Hard hats on, fists up." />
   </div>
 
   <section class="wrap sheet" aria-labelledby="h-ways">
@@ -41,10 +43,13 @@ import { site } from '../lib/site';
         </ol>
         <p>Once enrolled, a percentage of your purchase at King Soopers will benefit our nonprofit. This doesn’t affect what you pay at all!</p>
       </div>
+      <div class="stack">
+      <Duo name="hardhats" alt="Four people in white hard hats raise their fists and cheer outside a building with a bright mural." caption="Hard hats on, fists up." />
       <div class="aside aside--sky">
         <h2>Give by mail or in person</h2>
         <p>{site.name}<br />{site.street}<br />{site.city}, {site.region} {site.zip}</p>
         <p><a href={`tel:+1${site.phone.replace(/-/g, '')}`}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
       </div>
     </div>
   </section>

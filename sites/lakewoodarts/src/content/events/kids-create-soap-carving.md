@@ -1,5 +1,5 @@
 ---
-title: "Kids Create - Soap Carving"
+title: "Kids Create: Soap Carving"
 start: "2020-03-07T11:00:00-07:00"
 end: "2020-03-07T12:00:00-07:00"
 image: "/media/bca136fa-soapcarving-sapp.webp"

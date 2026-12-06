@@ -17,7 +17,7 @@ const body = fixBody(story?.rendered?.html ?? '').replace(/<a href="\/calls-for-
     <div class="stack">
       <div class="aside">
         <h2>Past tours</h2>
-        <ul role="list">{tours.map((e) => <li><a href={`/event/${e.id}`}>{e.data.title}</a><br /><span class="mono">{fmtDay(e.data.start)}</span></li>)}</ul>
+        <ul role="list">{tours.map((e) => <li><a href={`/event/${e.id}`}>{e.data.title}</a><br /><span class="when">{fmtDay(e.data.start)}</span></li>)}</ul>
       </div>
       <div class="aside aside--sky">
         <h2>This year’s tour</h2>

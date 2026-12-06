@@ -1,5 +1,5 @@
 ---
-title: "Crafts and Cocoa - Family Friendly Crafting"
+title: "Crafts and Cocoa: Family Friendly Crafting"
 start: "2026-12-12T13:00:00-07:00"
 end: "2026-12-12T15:00:00-07:00"
 place: "Lakewood Arts Council & Gallery"

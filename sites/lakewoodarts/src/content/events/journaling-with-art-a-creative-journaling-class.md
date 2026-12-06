@@ -1,5 +1,5 @@
 ---
-title: "Journaling with Art - A Creative Journaling Class"
+title: "Journaling with Art: A Creative Journaling Class"
 start: "2027-01-06T12:00:00-07:00"
 end: "2027-01-06T14:00:00-07:00"
 place: "Lakewood Arts Council & Gallery"

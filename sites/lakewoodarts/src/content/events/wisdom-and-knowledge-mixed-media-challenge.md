@@ -1,5 +1,5 @@
 ---
-title: "Wisdom and Knowledge Exhibit - Mixed Media Challenge"
+title: "Wisdom and Knowledge Exhibit: Mixed Media Challenge"
 start: "2023-12-30T00:30:00-07:00"
 end: "2024-01-26T01:30:00-07:00"
 place: "Lakewood Arts Council & Gallery"

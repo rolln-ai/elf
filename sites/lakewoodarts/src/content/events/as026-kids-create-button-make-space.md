@@ -1,5 +1,5 @@
 ---
-title: "AS026 Kids Create - Button Make Space"
+title: "AS026 Kids Create: Button Make Space"
 start: "2019-11-02T11:00:00-06:00"
 end: "2019-11-02T13:00:00-06:00"
 image: "/media/63d72eb6-kidscreatebuttons.webp"

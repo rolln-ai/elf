@@ -1,5 +1,5 @@
 ---
-title: "Registration Deadline - Wisdom and Knowledge"
+title: "Registration Deadline: Wisdom and Knowledge"
 start: "2023-12-16T00:30:00-07:00"
 end: "2023-12-16T01:30:00-07:00"
 place: "Lakewood Arts Council & Gallery"

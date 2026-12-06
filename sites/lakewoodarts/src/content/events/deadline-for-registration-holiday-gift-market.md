@@ -1,5 +1,5 @@
 ---
-title: "Deadline for Registration - Holiday Gift Market"
+title: "Deadline for Registration: Holiday Gift Market"
 start: "2023-11-15T23:59:00-07:00"
 end: "2023-11-15T23:59:00-07:00"
 place: "Lakewood Arts Council & Gallery"

@@ -40,6 +40,8 @@ const artists = defineCollection({
     portrait: z.string().optional(),
     portraitW: z.number().optional(),
     portraitH: z.number().optional(),
+    // grid tile for an artist with no portrait: one of their own works
+    cover: z.string().optional(),
     order: z.number().default(0),
     works: z.array(work).default([]),
   }),

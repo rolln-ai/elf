@@ -69,7 +69,8 @@
   var index = 0, count = 1, busy = false, queued = null, drag = null;
   var current = sheet.querySelector('picture');
 
-  var size = function () { return sheet.clientWidth * (window.devicePixelRatio || 1) > 520 ? 912 : 456; };
+  // 912px plates from about 400 CSS pixels wide, or any 2x screen, so faces stay sharp.
+  var size = function () { return sheet.clientWidth * (window.devicePixelRatio || 1) >= 380 ? 912 : 456; };
   var rand = function (min, max) { var v = min + Math.random() * (max - min); return Math.random() < 0.5 ? -v : v; };
   var pad = function (n) { return ('000' + n).slice(-4); };
 

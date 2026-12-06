@@ -26,7 +26,7 @@ const rows = (y: string) => {
       <section aria-labelledby={`y${y}`}>
         <h2 id={`y${y}`}>{y}</h2>
         <ul class="years" role="list" style="margin-top:16px">
-          {rows(y).map((e) => <li><span class="mono">{fmtShort(e.data.start)}</span><a href={`/event/${e.id}`}>{e.data.title}</a>{e.data.title === 'Friday Open Studio' && ', every Friday'}</li>)}
+          {rows(y).map((e) => <li><span class="when">{fmtShort(e.data.start)}</span><a href={`/event/${e.id}`}>{e.data.title}</a>{e.data.title === 'Friday Open Studio' && ', every Friday'}</li>)}
         </ul>
       </section>
     ))}

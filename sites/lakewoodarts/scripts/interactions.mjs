@@ -5,6 +5,7 @@
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import { writeFileSync } from 'node:fs';
+import sharp from 'sharp';
 
 const require = createRequire(resolve(import.meta.dirname, '../../../package.json'));
 const { chromium } = require('playwright');
@@ -55,6 +56,32 @@ for (const [w, h] of [[1440, 900], [960, 900], [390, 844]]) {
   }
   const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   check(`no sideways scroll at ${w}`, over <= 0, `${over}px`);
+  await ctx.close();
+}
+
+// The photo stays visible through every pull, the first one included: film the
+// sheet while it prints and count the bare-paper pixels in each frame. A blank
+// frame is nearly all paper; a print in progress is not.
+async function paperShare(page) {
+  const box = await page.locator('.press__sheet').boundingBox();
+  const shot = await page.screenshot({ clip: { x: box.x + 2, y: box.y + 2, width: box.width - 4, height: box.height - 4 } });
+  const { data, info } = await sharp(shot).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  let bare = 0;
+  for (let i = 0; i < data.length; i += 3) if (Math.abs(data[i] - 243) + Math.abs(data[i + 1] - 237) + Math.abs(data[i + 2] - 224) < 24) bare++;
+  return bare / (info.width * info.height);
+}
+{
+  const { ctx, page } = await open();
+  for (const n of [1, 2]) {
+    const before = await paperShare(page);
+    await page.getByRole('button', { name: /pull a print/i }).click();
+    const frames = [];
+    const t0 = Date.now();
+    while (Date.now() - t0 < 1900) frames.push(await paperShare(page));
+    const worst = Math.max(...frames);
+    check(`photo visible in every frame of pull ${n}`, worst < 0.2, `${frames.length} frames, most bare paper ${(worst * 100).toFixed(1)}% (still print ${(before * 100).toFixed(1)}%)`);
+    await page.waitForTimeout(500);
+  }
   await ctx.close();
 }
 

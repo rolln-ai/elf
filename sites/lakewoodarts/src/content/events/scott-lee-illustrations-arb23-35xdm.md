@@ -1,5 +1,5 @@
 ---
-title: "Georgia Keller - \"Botanical Impressions: Cyanotypes and Eco-Prints\""
+title: "Georgia Keller: \"Botanical Impressions: Cyanotypes and Eco-Prints\""
 start: "2023-10-28T11:30:00-06:00"
 end: "2023-11-24T11:30:00-07:00"
 place: "Lakewood Arts Council & Gallery"

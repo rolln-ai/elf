@@ -1,15 +1,27 @@
 ---
-// A show poster: two flat ink shapes that overprint, and the show's own words.
+// A show poster. The art is a two-ink print cut from the show's own flyer or
+// artwork (scripts/posters.mjs). A show without art prints as type only: its
+// title set large in wood type.
 interface Props { show: { title: string; where: string; dates: string; end: string; text: string; href: string; art: string; paper: string }; level?: 'h2' | 'h3' }
 const { show, level = 'h3' } = Astro.props;
 const H = level;
+const set = (ext: string) => `/print/poster-${show.art}-320.${ext} 320w, /print/poster-${show.art}-640.${ext} 640w`;
+const sizes = '(max-width: 760px) 44vw, 320px';
 ---
 <li data-end={show.end || undefined}>
-  <a class={`poster poster--${show.paper}`} href={show.href}>
-    <span class="mono">{show.where}</span>
-    <span class={`poster__art art--${show.art}`} aria-hidden="true"><i></i><i></i></span>
-    <H>{show.title}</H>
-    <p>{show.dates && <>{show.dates}. </>}{show.text}</p>
+  <a class={`poster poster--${show.paper}${show.art ? '' : ' poster--type'}`} href={show.href}>
+    <span class="poster__where">{show.where}</span>
+    {show.art && (
+      <span class="poster__art">
+        <picture>
+          <source type="image/avif" srcset={set('avif')} sizes={sizes} />
+          <img src={`/print/poster-${show.art}-640.webp`} srcset={set('webp')} sizes={sizes} width="640" height="480" alt="" loading="lazy" decoding="async" />
+        </picture>
+      </span>
+    )}
+    <H class="poster__title">{show.title}</H>
+    {show.dates && <p class="poster__when">{show.dates}</p>}
+    <p>{show.text}</p>
     <span class="poster__go">See the show</span>
   </a>
 </li>

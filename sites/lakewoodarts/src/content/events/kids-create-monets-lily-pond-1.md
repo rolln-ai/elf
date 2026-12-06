@@ -1,5 +1,5 @@
 ---
-title: "Kids Create - Monet's Lily Pond"
+title: "Kids Create: Monet's Lily Pond"
 start: "2019-08-31T11:00:00-06:00"
 end: "2019-08-31T12:30:00-06:00"
 image: "/media/bdb03db7-monetclass2crop.webp"

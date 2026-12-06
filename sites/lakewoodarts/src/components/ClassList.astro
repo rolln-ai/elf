@@ -7,13 +7,13 @@ const list = upcoming(classes);
 ---
 <ul class="clist" role="list">
   <li>
-    <span class="mono">Every Friday<br />12 to 3 pm</span>
+    <span class="when">Every Friday<br />12 to 3 pm</span>
     <div><H><a href="/open-studio">{openStudio.title}</a></H><p>A group of artists get together in the LAC classroom to work on art. Drop-ins welcome.</p></div>
     <span class="tag">$3 members, $5 non-members</span>
   </li>
   {list.map((c) => (
     <li data-end={c.end}>
-      <span class="mono">{c.day}<br />{c.time}</span>
+      <span class="when">{c.day}<br />{c.time}</span>
       <div>
         <H><a href={c.href}>{c.title}</a></H>
         <p>{c.text}</p>

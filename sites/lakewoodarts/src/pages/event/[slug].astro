@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { site, fmtRange, fixBody, mediaInfo, buildTime } from '../../lib/site';
+import { site, fmtRange, fixBody, mediaInfo, buildTime, stripEventRepeats } from '../../lib/site';
 export async function getStaticPaths() {
   return (await getCollection('events')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
@@ -10,7 +10,7 @@ const e = entry.data;
 const past = e.end < buildTime;
 const when = fmtRange(e.start, e.end);
 const img = e.image ? mediaInfo(e.image) : null;
-const body = fixBody(entry.rendered?.html ?? '', { dropFirstImage: e.image });
+const body = stripEventRepeats(fixBody(entry.rendered?.html ?? '', { dropFirstImage: e.image }), e.title, e.place);
 const text = body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const description = `${e.title} at Lakewood Arts. ${when}.${text ? ' ' + text.slice(0, 110).replace(/\s\S*$/, '') + '.' : ''}`.replace(/\.\.$/, '.');
 const address = (e.address ?? '').replace(', Denver,', ', Lakewood,');
@@ -30,12 +30,12 @@ const ld = [{
     <p class="lede"><strong>{when}</strong>{e.place && <><br />{e.place}{address && `, ${address}`}</>}</p>
     {past && <p class="note">This event is over. See <a href="/shows">what is on now</a>.</p>}
   </div>
-  <div class="wrap body cols">
-    <div class="prose" set:html={body || '<p>Details for this event were not posted.</p>'} />
-    <div>
-      {img && <figure class="fig fig--flyer"><img src={img.src} srcset={img.srcset} sizes={img.srcset ? '(max-width: 760px) 92vw, 440px' : undefined} width={e.imageW} height={e.imageH} alt={`Flyer or photo for ${e.title}`} /></figure>}
+  <div class={`wrap body${img ? ' event' : ''}`}>
+    {img && <figure class="fig event__flyer"><img src={img.src} srcset={img.srcset} sizes={img.srcset ? '(max-width: 760px) 92vw, 560px' : undefined} width={e.imageW} height={e.imageH} alt={`Flyer or photo for ${e.title}`} /></figure>}
+    <div class="stack event__text">
+      <div class="prose" set:html={body || '<p>Details for this event were not posted.</p>'} />
       {!past && (
-        <div class="aside aside--sky" style={img ? 'margin-top:24px' : ''}>
+        <div class="aside aside--sky">
           <h2>Questions?</h2>
           <p>Call <a href={`tel:+1${site.phone.replace(/-/g, '')}`}>{site.phone}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
           <p><a href="/classes">Classes and registration</a></p>

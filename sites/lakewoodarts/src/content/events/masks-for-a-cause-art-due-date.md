@@ -1,5 +1,5 @@
 ---
-title: "Masks for a Cause - Art Due Date"
+title: "Masks for a Cause: Art Due Date"
 start: "2026-09-26T12:00:00-06:00"
 end: "2026-09-26T13:00:00-06:00"
 place: "Lakewood Arts Council & Gallery"

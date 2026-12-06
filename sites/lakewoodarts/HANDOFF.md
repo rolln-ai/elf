@@ -1,6 +1,6 @@
 # Lakewood Arts Council: handoff
 
-A volunteer-built rebuild of https://www.lakewoodarts.org/ for Elf Days, Day 6 (Dec 6, 2026). The preview is at **https://lakewoodarts.elf.rolln.ai/** and is noindexed. Until DNS for that host is live, the same deploy answers at https://elf-lakewoodarts.vercel.app/. This is a first reviewable build. The design review and security review have not run yet.
+A volunteer-built rebuild of https://www.lakewoodarts.org/ for Elf Days, Day 6 (Dec 6, 2026). The preview is at **https://lakewoodarts.elf.rolln.ai/** and is noindexed. This build answers round 1 of the Opus design review (all 15 findings fixed, see [docs/design-review.md](docs/design-review.md)). The security review has not run yet.
 
 - **LAC's public contact:** lac@lakewoodarts.org, 303-980-0625, 6501 West Colfax Avenue, Lakewood, CO 80214.
 - **Donate destination:** https://square.link/u/3ncaRKSH. This is LAC's own Square link, unchanged.
@@ -9,11 +9,13 @@ A volunteer-built rebuild of https://www.lakewoodarts.org/ for Elf Days, Day 6 (
 
 ## What changed
 
-- **Design: "Pull a Print"** (concept A in [concepts/fable/concept-a/](concepts/fable/concept-a/README.md)). The site is a riso press sheet. It uses cream paper and four inks from LAC's logo and site: sky, vermilion, deep teal, and sun yellow. Section heads print slightly out of register, and slug lines carry a sheet name, the inks, and a registration mark. Each show gets its own two-ink poster. See [docs/art-direction.md](docs/art-direction.md).
-- **People first.** The home page opens with LAC's own photo of an artist drawing at her easel, printed in four inks, beside the plain headline. Volunteer and Donate sit in the header at every width, including 390, and again under the lede.
+- **Design: "Pull a Print"** (concept A in [concepts/fable/concept-a/](concepts/fable/concept-a/README.md)). The site is a riso press sheet. It uses cream paper and four inks from LAC's logo and site: sky, vermilion, deep teal, and sun yellow. The home and 404 headlines print slightly out of register. Every other heading is flat teal. Slug lines carry a sheet name, the inks, and a registration mark. Each show gets a poster printed from its own flyer or artwork. See [docs/art-direction.md](docs/art-direction.md).
+- **People first.** The home page opens with LAC's own photo of Robyn Cochran-Ragland drawing at her easel, printed in four inks, beside the plain headline. Volunteer and Donate sit in the header at every width, including 390. On wider screens they appear again under the lede. At 390 the four paths (shows, classes, membership, and calls for art) sit in a 2x2 grid between the lede and the press.
 - **The press.** Press "Pull a print", drag the squeegee with a mouse, or tap it on a phone. The next photo prints in passes, a few pixels out of register, and the edition number counts up. It is a real `<button>`, so Enter and Space work. A swipe on a phone still scrolls the page. With reduced motion on, the next print swaps in one step. The photo is never blank during a pull, and no ink shape crosses a face. See [docs/interactions.json](docs/interactions.json).
 - **Two-ink photos, with the original one press away.** Section photos are vermilion and teal duotones. Hovering shows the full-color photo, and an "Original" button does the same for touch and keyboard.
-- **What happens here.** LAC's own figures are set large: founded in 1988, over 30 co-op artists, $3 Friday Open Studio for members, and the free Spotlight Wall for schools and nonprofits.
+- **Show posters.** Each current show prints as a poster cut from its own material: the dot and vase tiles from LAC's Handmade Gift Market flyer, Aaron Edward Bradley's boardwalk beside Gene Barber's heron for the Community Walls, and the poured-paint artwork from LAC's Artist's Choice banner. Search and Find has no published image, so its poster is type only. `node scripts/posters.mjs` makes the art. A show with no `art` key in `shows.json` prints as type.
+- **LAC's figures, in context.** 1988 is in the slug line and the About text. The $3 Open Studio price is in the class list. The free Spotlight Wall sits under the show posters and on Shows.
+- **Membership is a rate card.** One ruled row per level, with the price, the benefits as text, and a join link. Student and Family and Groups link to the mailed form, because LAC sells those only by mail.
 - **All of LAC's content is kept.** That covers all 381 events at their old `/event/...` paths, all 54 real shop items at `/store/...`, 21 co-op artists with their own pages, the show galleries, the four years of education articles, and the 28 PDF and Word files at their old `/s/...` paths.
 - **Past events hide themselves.** Past events drop off Shows and the home page at build time, and the browser hides anything that ends after the last build. Every past event stays in [/shows/past](https://lakewoodarts.elf.rolln.ai/shows/past), sorted by year.
 - **New pages built from LAC's own words:** Friday Open Studio, Volunteer (Get involved), Partners and sponsors, Garden Tour, Privacy, and Accessibility. The About page has real text in place of Squarespace's placeholder captions.
@@ -37,12 +39,12 @@ Decap CMS is at `/admin`. Until LAC connects its own repository (see [Own the CM
 | File | What it holds |
 | --- | --- |
 | `src/content/settings/site.json` | Name, contact, EIN, address, hours (for people and for search engines), Donate and membership links, and social links |
-| `src/content/settings/home.json` | Headline, intro, the four press prints, section headings, the figures, the quote, and the closing actions |
-| `src/content/settings/shows.json` | Current shows. Each one becomes a poster. A poster comes down the day after its `end` date |
+| `src/content/settings/home.json` | Headline, intro, the four press prints, section headings, the quote, and the closing actions |
+| `src/content/settings/shows.json` | Current shows. Each one becomes a poster. A poster comes down after its `end` time. `art` names a two-ink print from `scripts/posters.mjs`; leave it empty for a type-only poster |
 | `src/content/settings/classes.json` | Friday Open Studio and upcoming classes, with registration links. A class drops off after its `end` time |
 | `src/content/settings/membership.json` | The five membership levels and their benefits, word for word from LAC's page |
 | `src/content/events/*.md` | Every event, one file each, at `/event/<file name>` |
-| `src/content/artists/*.md` | Co-op artists: portrait, work, and the artist's own statement |
+| `src/content/artists/*.md` | Co-op artists: portrait, work, and the artist's own statement. `cover` picks one of their works for the grid when there is no portrait |
 | `src/content/shop/*.md` | Shop items (masks and registrations) |
 | `src/content/pages/*.json` | Migrated Squarespace pages, rendered as-is: show galleries, calls for art, press, education, and masks |
 
@@ -113,6 +115,15 @@ At cutover, LAC can move each Squarespace form to a Google Form or a form servic
 - Links to old paths inside migrated text point at the new pages, so they make no extra hop.
 - A stray "Pay for blah blah blah" button on the press page and the "Link to New Calls" button on the calls page are not shown.
 - The Garden Tour "Buy ticket here" link pointed at the calls page and is removed.
+- **Light edits for the writing rules (design review round 1).** Each keeps LAC's meaning:
+  - Calls for art: "Christmas Themed Items are NOT Recommended — THINK GIFT ITEMS." now reads "Not recommended: Christmas-themed items. Think gift items."
+  - Calls for art: "We have monthly exhibit spaces available — now booking for 2026." now reads "We have monthly exhibit spaces available. Now booking for 2026."
+  - Calls for art: "Art teachers — showcase your students' work!" and "Nonprofits — sell art to raise funds for your cause." now use a colon.
+  - Paint and Sip: "Space is limited—reserve your seat today" now reads "Space is limited. Reserve your seat today".
+  - Masks: "one-of-a-kind mask artworks by local artists—and we'd love to feature yours!" now uses a comma.
+  - 32 event titles used a spaced hyphen ("Crafts and Cocoa - Family Friendly Crafting"). The first now reads as a colon ("Crafts and Cocoa: Family Friendly Crafting"), any second one as a comma, and a date range reads "to". Seven shop items ("Collage Club - LAC Member") now put the price group in parentheses ("Collage Club (LAC Member)").
+  - The current market event was titled "Holiday Market" while LAC's page and flyer say "Handmade Gift Market". It now uses "Handmade Gift Market" everywhere, through Friday, January 22, 2027, as LAC's page says. Saturday, January 23 is artist pick-up.
+- Event pages drop imported lines that only repeat the date or the title already printed in the header.
 
 ## Suggested edits for LAC
 
@@ -129,9 +140,10 @@ The series writing rules ask for serial commas and no em dashes. LAC's own words
 - **Hours.** The site's schema says Wednesday and Thursday 12 to 6, Friday 12 to 9, and Saturday and Sunday 12 to 5, and this build uses that. One footer block says Thursday 12 to 5. The Masks page says Wednesday to Saturday 12 to 5, open late until 9 on the first and third Fridays. Which is right?
 - **Founding year.** The brief said 1986. The logo and About page say 1988, and this build says 1988.
 - **Search and Find, and the Community Walls show.** Their end dates are not published. Gene Barber's flyer says he is showing "through November". Both posters stay up until someone sets an end date in `shows.json`.
+- **Robyn Cochran-Ragland at the easel.** The home photo is LAC's `_NIK0154.JPG`. On LAC's About page it sits in the block titled "Robyn Cochran-Ragland", beside her quote, so the caption names her. Please confirm it is her.
 - **Barb Tobiska.** LAC still captions her photo "Barb Tobiska, our founder, at Friday Open Studio", and this build reuses that caption on Classes, Friday Open Studio, About, and in the press. Is LAC comfortable with that?
 - **Garden Tour.** Is there a 2027 tour? The page shows past tours and a contact line until there is.
-- **Artists without portraits.** Jennifer Bennett and Kat Perdue have no portrait on the old site, so they show initials.
+- **Artists without portraits.** Jennifer Bennett and Kat Perdue have no portrait on the old site, so the grid shows one of their own works from their LAC page. A portrait can replace it any time.
 - **`/volunteer`.** The old site linked to it, but it was never built. It now redirects to Volunteer (Get involved).
 
 ## Checks
@@ -140,13 +152,13 @@ The series writing rules ask for serial commas and no em dashes. LAC's own words
 | --- | --- |
 | Copy check | `pnpm build`: 489 pages, 0 findings |
 | Redirects | 533 of 533, 0 failures ([docs/redirect-check.md](docs/redirect-check.md)) |
-| axe-core 4.10.3 | 0 violations at any impact on 24 pages at 390 and 1440 ([docs/axe.json](docs/axe.json)) |
-| Lighthouse 12.8.2, mobile | 100 performance, 100 accessibility, and 100 best practices on five pages. SEO is 69 only because of `is-crawlable`: the demo is noindexed on purpose ([docs/lighthouse.md](docs/lighthouse.md)) |
-| Interactions | 39 of 39 ([docs/interactions.json](docs/interactions.json)) |
+| axe-core 4.14.1 | 0 violations at any impact on 24 pages at 390 and 1440 ([docs/axe.json](docs/axe.json)) |
+| Lighthouse 12.8.2, mobile | 100 performance, 100 accessibility, and 100 best practices on seven pages. SEO is 69 only because of `is-crawlable`: the demo is noindexed on purpose ([docs/lighthouse.md](docs/lighthouse.md)) |
+| Interactions | 41 of 41, including a frame-by-frame check that the photo stays visible through every pull ([docs/interactions.json](docs/interactions.json)) |
 
 ## Files
 
 - [docs/art-direction.md](docs/art-direction.md): the press sheet, type, inks, contrast, and motion.
-- [docs/design-review.md](docs/design-review.md): the builder's self-review, the science-led check, and the slop audit.
+- [docs/design-review.md](docs/design-review.md): the Opus review findings and fixes, the builder's self-review, the science-led check, and the slop audit.
 - [docs/captures/](docs/captures/): before captures (lakewoodarts.org) and after captures (the preview) at 1440, 960, and 390.
 - [usage.json](usage.json): the token ledger. The Fable concept pitch and this build ran in the same T3 thread and session, so its builder row includes the concept work (about $5.56 in run 1). The Opus concept thread is the art-direction row. The build thread was still running when the ledger was written, so re-run `elf-usage.py` with the same arguments at the end to top it up.

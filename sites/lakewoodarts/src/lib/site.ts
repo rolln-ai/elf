@@ -106,3 +106,25 @@ export function fixBody(html: string, opts: { dropFirstImage?: string } = {}) {
   });
   return levelHeadings(fixHtml(out));
 }
+
+// An event page already prints its title, date, and place in the header. Drop
+// the imported lines that only repeat them: a heading that restates the title,
+// and a short paragraph that is only a date, a time, or the place.
+const MONTH = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d/i;
+const WEEKDAY = /^(mon|tues|wednes|thurs|fri|satur|sun)day\b/i;
+const squash = (s: string) => s.toLowerCase().replace(/&[a-z#0-9]+;/gi, ' ').replace(/\b(19|20)\d\d\b/g, '').replace(/[^a-z0-9]+/g, '');
+export function stripEventRepeats(html: string, title: string, place = '') {
+  const t = squash(title);
+  return html
+    .replace(/<h[2-6]\b[^>]*>([\s\S]*?)<\/h[2-6]>/g, (m, inner: string) => {
+      const s = squash(strip(inner));
+      return s && (t.includes(s) || s.includes(t)) ? '' : m;
+    })
+    .replace(/<p>([\s\S]*?)<\/p>/g, (m, inner: string) => {
+      const text = strip(inner).replace(/\s+/g, ' ');
+      if (!text || text.length > 90) return m;
+      const dateOnly = (WEEKDAY.test(text) || MONTH.test(text)) && !/[.!?]\s+\S/.test(text) && !/\$|register|tickets?|free\b/i.test(text) && !/^[^:]{2,30}:/.test(text);
+      const placeOnly = place && squash(text) === squash(place);
+      return dateOnly || placeOnly ? '' : m;
+    });
+}

@@ -1,5 +1,5 @@
 ---
-title: "Kids Create - Dot Mandala"
+title: "Kids Create: Dot Mandala"
 start: "2019-06-08T13:00:00-06:00"
 end: "2019-06-08T16:00:00-06:00"
 image: "/media/004b62f2-dotmandala.webp"

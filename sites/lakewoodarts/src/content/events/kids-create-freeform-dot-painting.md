@@ -1,5 +1,5 @@
 ---
-title: "Kids Create - Freeform Dot Painting"
+title: "Kids Create: Freeform Dot Painting"
 start: "2019-08-18T13:00:00-06:00"
 end: "2019-08-18T15:00:00-06:00"
 image: "/media/3367bbc7-dotmandala.webp"

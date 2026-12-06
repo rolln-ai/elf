@@ -1,5 +1,5 @@
 ---
-title: "Wooden Ornament Acrylic Painting - Non-LAC Member"
+title: "Wooden Ornament Acrylic Painting (Non-LAC Member)"
 price: 30
 sku: "SQ3693505"
 available: true

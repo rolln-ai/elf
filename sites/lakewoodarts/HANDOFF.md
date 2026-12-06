@@ -5,7 +5,8 @@ A volunteer-built rebuild of https://www.lakewoodarts.org/ for Elf Days, Day 6 (
 - **LAC's public contact:** lac@lakewoodarts.org, 303-980-0625, 6501 West Colfax Avenue, Lakewood, CO 80214.
 - **Donate destination:** https://square.link/u/3ncaRKSH. This is LAC's own Square link, unchanged.
 - **Become a member:** https://square.link/u/q9TbTUfs. This is also unchanged.
-- **Draft PR:** https://github.com/rolln-ai/elf/pull/34 (draft, not for merge)
+- **Shipped:** approved by Haydn on Dec 6, 2026 at 4:51 PM MT. [PR #34](https://github.com/rolln-ai/elf/pull/34) merged into `main` as `e781701` (branch `t3/day-06-lakewoodarts` kept). The demo was redeployed from `main` as `dpl_F92NPnFHoeQai9HyBDvhYL3ePj23`. The rollback target is the previous production deploy, `dpl_8MvPr3MYYNbJBKTchDEaspBAEKiJ`.
+- **Hub:** Day 6 is published at https://elf.rolln.ai/days/lakewoodarts/.
 
 ## What changed
 
@@ -161,4 +162,4 @@ The series writing rules ask for serial commas and no em dashes. LAC's own words
 - [docs/art-direction.md](docs/art-direction.md): the press sheet, type, inks, contrast, and motion.
 - [docs/design-review.md](docs/design-review.md): the Opus review findings and fixes, the builder's self-review, the science-led check, and the slop audit.
 - [docs/captures/](docs/captures/): before captures (lakewoodarts.org) and after captures (the preview) at 1440, 960, and 390.
-- [usage.json](usage.json): the token ledger, rerun on Dec 6, 2026 at 4:46 PM MT over both Day 6 threads: 94,079,461 tokens and $53.01 at list rates. The builder thread (all runs) holds the Fable concept pitch and first build ($25.75) and the Opus build, fixes, and ship work ($18.87). The Opus thread (all four runs) is the design-review row ($8.39): its concept pitch in runs 1 and 2, and review rounds 1 and 2 in runs 3 and 4. The script assigns one role per session file, so that thread cannot be split by run. This builder thread was still running when the ledger was written.
+- [usage.json](usage.json): the token ledger, frozen on Dec 6, 2026 at 4:58 PM MT over both Day 6 threads, all runs: 106,281,384 tokens and $56.53 at list rates. The builder thread holds the Fable concept pitch and first build ($25.75) and the Opus build, review fixes, merge, redeploy, and hub publish work ($22.39). The Opus thread (all four runs) is the design-review row ($8.39): its concept pitch in runs 1 and 2, and review rounds 1 and 2 in runs 3 and 4. The script assigns one role per session file, so that thread cannot be split by run. The figure was frozen before the hub PR was committed, so the last few minutes of hub deploy and live checks are not counted.

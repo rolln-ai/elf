@@ -91,3 +91,7 @@ The independent Opus slop review (thread `mcp:launch:29c34cff…`) looked at com
 
 - **Two-ink section photos.** Each one is warm, but several on one page may be too many. Some pages could use the full-color original by default.
 - **Membership opening.** The rate card is now distinct, but the page still opens with a title and a two-ink photo, like About, Classes, and Get involved.
+
+## Opus review, round 2
+
+The same Opus review thread (`mcp:launch:29c34cff…`, run 4) checked commit `e028985` on the live demo, deploy `dpl_8MvPr3MYYNbJBKTchDEaspBAEKiJ`, and returned **CLEAN**. All 15 round-1 findings were verified fixed. It found no blockers, no majors, and no regressions. The two items above, the number of two-ink photos and the Membership opening, were not raised as findings. No site code changed after this verdict.

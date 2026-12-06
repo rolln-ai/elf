@@ -1,6 +1,6 @@
 # Lakewood Arts Council: handoff
 
-A volunteer-built rebuild of https://www.lakewoodarts.org/ for Elf Days, Day 6 (Dec 6, 2026). The preview is at **https://lakewoodarts.elf.rolln.ai/** and is noindexed. This build answers round 1 of the Opus design review (all 15 findings fixed, see [docs/design-review.md](docs/design-review.md)). The security review has not run yet.
+A volunteer-built rebuild of https://www.lakewoodarts.org/ for Elf Days, Day 6 (Dec 6, 2026). The preview is at **https://lakewoodarts.elf.rolln.ai/** and is noindexed. This build answers round 1 of the Opus design review (all 15 findings fixed), and round 2 came back clean (see [docs/design-review.md](docs/design-review.md)). The security review has not run yet.
 
 - **LAC's public contact:** lac@lakewoodarts.org, 303-980-0625, 6501 West Colfax Avenue, Lakewood, CO 80214.
 - **Donate destination:** https://square.link/u/3ncaRKSH. This is LAC's own Square link, unchanged.
@@ -161,4 +161,4 @@ The series writing rules ask for serial commas and no em dashes. LAC's own words
 - [docs/art-direction.md](docs/art-direction.md): the press sheet, type, inks, contrast, and motion.
 - [docs/design-review.md](docs/design-review.md): the Opus review findings and fixes, the builder's self-review, the science-led check, and the slop audit.
 - [docs/captures/](docs/captures/): before captures (lakewoodarts.org) and after captures (the preview) at 1440, 960, and 390.
-- [usage.json](usage.json): the token ledger. The Fable concept pitch and this build ran in the same T3 thread and session, so its builder row includes the concept work (about $5.56 in run 1). The Opus concept thread is the art-direction row. The build thread was still running when the ledger was written, so re-run `elf-usage.py` with the same arguments at the end to top it up.
+- [usage.json](usage.json): the token ledger, rerun on Dec 6, 2026 at 4:46 PM MT over both Day 6 threads: 94,079,461 tokens and $53.01 at list rates. The builder thread (all runs) holds the Fable concept pitch and first build ($25.75) and the Opus build, fixes, and ship work ($18.87). The Opus thread (all four runs) is the design-review row ($8.39): its concept pitch in runs 1 and 2, and review rounds 1 and 2 in runs 3 and 4. The script assigns one role per session file, so that thread cannot be split by run. This builder thread was still running when the ledger was written.

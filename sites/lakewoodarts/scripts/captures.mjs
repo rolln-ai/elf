@@ -6,11 +6,19 @@ import { mkdirSync } from 'node:fs';
 const [phase, url, label = 'home'] = process.argv.slice(2);
 const out = `sites/lakewoodarts/docs/captures/${phase}`;
 mkdirSync(out, { recursive: true });
-const browser = await chromium.launch();
+// HOST_RULES (optional) pins a host to an IP while new DNS settles, e.g.
+// HOST_RULES='MAP lakewoodarts.elf.rolln.ai 216.150.1.193'
+const browser = await chromium.launch(process.env.HOST_RULES ? { args: [`--host-resolver-rules=${process.env.HOST_RULES}`] } : {});
 for (const [w, h] of [[1440, 900], [960, 800], [390, 844]]) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: w < 500, hasTouch: w < 500 });
   const page = await ctx.newPage();
-  await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  // Squarespace rate-limits; wait and retry rather than capture a 429 page.
+  for (let i = 0; i < 6; i++) {
+    const r = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    if (r && r.status() < 400) break;
+    if (i === 5) throw new Error(`${url} answered ${r?.status()}`);
+    await page.waitForTimeout(20000 * (i + 1));
+  }
   await page.waitForTimeout(4000);
   const first = await page.screenshot({ type: 'png' });
   await sharp(first).webp({ quality: 82 }).toFile(`${out}/${label}-${w}-first.webp`);

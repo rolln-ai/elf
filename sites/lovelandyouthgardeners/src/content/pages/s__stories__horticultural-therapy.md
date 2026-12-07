@@ -16,6 +16,6 @@ oldPath: "/s/stories/horticultural-therapy"
 **How does one become a Horticultural Therapist?** You can take two different paths. There is a certificate in Horticultural Therapy. To obtain that you must complete a certificate program at any of the 7 university affiliated programs in the US. Both our Executive Director and Program Director attended [Horticultural Therapy Institute](https://www.htinstitute.org/) to obtain their certificates. In order to be eligible for a professional registration, you must have a bachelor's degree with a concentration in horticultural therapy OR a bachelor's degree with the additional coursework that meets the academic requirements as noted in AHTA's Professional Registration Policies and Procedures.
 In addition you must successfully complete the required 480-hour supervised internship in horticultural therapy or the equivalent work experience. We are exited to report that our Program Director will be submitting her paperwork for her professional registration this May!
 
-**Want to learn more about Horticultural Therapy?** To learn more about American Horticultural Therapy Association: [https://www.ahta.org/](https://www.ahta.org/)
+**Want to learn more about Horticultural Therapy?** To learn more, visit the [American Horticultural Therapy Association](https://www.ahta.org/).
 
 **Want to learn more about horticultural therapy at Loveland Youth Gardeners?** Reach out to [Jessica Morgan](mailto:director@lovelandyouthgardeners.org) or Erica Wharton to learn more.

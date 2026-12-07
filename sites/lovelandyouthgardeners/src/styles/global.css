@@ -55,7 +55,8 @@ button { font: inherit; color: inherit; }
 .display { --hc: 1; --fit: var(--em, 8); font-family: var(--display); font-weight: 900; text-transform: uppercase; line-height: 1.06; letter-spacing: -0.01em; text-wrap: balance; overflow-wrap: normal; word-break: normal; hyphens: manual;
   font-size: min(var(--size, 72px), calc((100vw - 2 * var(--gutter)) / (var(--fit) * var(--hc)))); }
 @media (min-width: 821px) { .display { --hc: var(--cols, 1); } }
-@media (max-width: 600px) { .h1-long { --fit: var(--eml); text-transform: none; font-weight: 700; letter-spacing: -0.025em; } }
+/* Phones: every display H1 is mixed case at weight 700 (one rule, not per title). */
+@media (max-width: 600px) { h1.display { --fit: var(--eml, var(--em)); text-transform: none; font-weight: 700; letter-spacing: -0.025em; } }
 .h-xl { --size: 92px; }
 .h-l { --size: 72px; }
 .h-m { --size: 48px; }
@@ -258,6 +259,7 @@ h2.h-m { --size: 36px; }
 .prose .feature > * + * { margin-top: .8em; }
 @media (max-width: 640px) {
   .prose .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .prose .photo-grid > p:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .prose .feature, .prose .pair { grid-template-columns: minmax(0, 1fr); }
   .prose .feature > p:first-child { grid-row: auto; }
   .prose .feature > p:first-child img { aspect-ratio: 16 / 9; }

@@ -31,9 +31,9 @@ const date = isStory ? storyDates[slug]?.label : undefined;
 // target's first photo, else a brand tile, so every card in the row has the same media slot.
 const confByPath = Object.fromEntries(Object.entries(pageConf).map(([k, v]) => ['/' + k, v]));
 const allPages = await getCollection('pages');
-// A photo already on this page (its head photo) or on an earlier card is skipped for the
+// A photo already on this page (its head photo or any body photo) or on an earlier card is skipped for the
 // target's next photo, or the brand tile.
-const seen = new Set([conf.photo].filter(Boolean));
+const seen = new Set([conf.photo, ...[...(entry.body || '').matchAll(/assets\/lyg\/([^)]+)\)/g)].map((m) => m[1])].filter(Boolean));
 const next = (conf.next || []).map((href) => {
   const cc = cardCopy[href];
   const c = confByPath[href];
@@ -81,7 +81,7 @@ const schema = isStory ? [{ '@context': 'https://schema.org', '@type': 'BlogPost
     <section class="sec on-peach rule-top" aria-labelledby="next-h">
       <div class="wrap">
         <Heading text={isStory ? 'More from the garden.' : 'Keep going.'} id="next-h" size="m" />
-        <ul class="cards" style={`--cols:${Math.min(isStory ? 3 : next.length, 4)};margin-top:28px`}>
+        <ul class="cards" style={`--cols:${isStory ? 3 : Math.min(Math.max(next.length, 3), 4)};margin-top:28px`}>
           {isStory
             ? more.map((s) => <Card href={s.href} meta={s.date} title={s.title} text={s.excerpt} cta="Read the story" photo={s.photo} alt={s.alt} tileLabel="Farm notes" />)
             : next.map((n) => <Card href={n.href} title={n.title} text={n.text} cta={n.cta} photo={n.photo} pos={n.pos} alt={n.alt} tileLabel={n.tag || 'LYG'} />)}

@@ -4,7 +4,7 @@ description: "Loveland Youth Gardeners Internship positions descriptions help us
 oldPath: "/internship"
 ---
 
-<p class="btn-row"><a class="btn" href="/internship#EuvdeY">Click here to read what our interns are saying <span aria-hidden="true">→</span></a></p>
+<p class="btn-row"><a class="btn" href="/internship#EuvdeY">Read what our interns are saying <span aria-hidden="true">→</span></a></p>
 
 
 There are no current internship opportunities for the summer season. Please check back in the fall for any postings.

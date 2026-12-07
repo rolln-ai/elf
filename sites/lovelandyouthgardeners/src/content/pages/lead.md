@@ -28,20 +28,22 @@ In this stage, our students will learn how to be responsible for themself and th
 Registration will open on March 30th, each year.
 
 **Forms for New Students:**
-LEAD Registration for New Students:  [https://forms.gle/aZiQFYVotHMhXXAR8](https://forms.gle/aZiQFYVotHMhXXAR8)
-LEAD New Student/Guardian Form:  [https://forms.gle/K616bDoh6ryaAXrFA](https://forms.gle/K616bDoh6ryaAXrFA)
-LEAD Student Reference Form:  [https://forms.gle/LMKJVE7ndZdpjDA76](https://forms.gle/LMKJVE7ndZdpjDA76)
+
+- [New student registration](https://forms.gle/aZiQFYVotHMhXXAR8)
+- [New student guardian form](https://forms.gle/K616bDoh6ryaAXrFA)
+- [Student reference form](https://forms.gle/LMKJVE7ndZdpjDA76)
 
 **Forms for Returning Students:**
-LEAD Registration for Returning Students:  [https://forms.gle/pmVYgHtPWeCc4eZB6](https://forms.gle/pmVYgHtPWeCc4eZB6)
-LEAD Returning Student/Guardian Form:  [https://forms.gle/dCLwrW4sgFy5k29z8](https://forms.gle/dCLwrW4sgFy5k29z8)
-LEAD Student Reference Form:  [https://forms.gle/LMKJVE7ndZdpjDA76](https://forms.gle/LMKJVE7ndZdpjDA76)
+
+- [Returning student registration](https://forms.gle/pmVYgHtPWeCc4eZB6)
+- [Returning student guardian form](https://forms.gle/dCLwrW4sgFy5k29z8)
+- [Student reference form](https://forms.gle/LMKJVE7ndZdpjDA76)
 
 LEAD 2027 programming runs June 1st through September 25
 
 We meet Tuesdays, Wednesdays, and Thursdays from 8 AM to 11:30 AM. Teams will meet on Mondays. To learn more about our teams, check out our [teams](/uploads/b/79b52550-4778-11eb-a36d-cde89ab725c8/2025%20LEAD%20Team%20Information.pdf) page.
 
-**Questions?** Please email our Program Director, or click on the email link below.
+**Questions?** Please email our Program Director, or use the email link below.
 <p class="btn-row"><a class="btn" href="mailto:fpm@lovelandyouthgardeners.org">fpm@lovelandyouthgardeners.org <span aria-hidden="true">→</span></a></p>
 
 ![A boy holding a jar of red and orange flowers.](../../assets/lyg/2025-06-17-14-50-27-1750193441.jpg)
@@ -50,4 +52,4 @@ We meet Tuesdays, Wednesdays, and Thursdays from 8 AM to 11:30 AM. Teams will me
 
 Our LEAD youth programming harvests flowers to create bouquets for "flower bombing" individuals, surprising them with a bouquet and a written card. Use this [form](https://docs.google.com/forms/d/e/1FAIpQLSfZ57W6cHURhvfak5IGXgufKD31L-o3DjBhC3D7jb2Oo15XHQ/viewform?usp=sharing&ouid=115967088288602034455) is intended to collect recommendations of individuals in Loveland, CO who you would like us to flower bomb on your behalf.
 
-<p class="btn-row"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfZ57W6cHURhvfak5IGXgufKD31L-o3DjBhC3D7jb2Oo15XHQ/viewform?usp=sharing&ouid=115967088288602034455">Click here to Flower Bomb <span aria-hidden="true">→</span></a></p>
+<p class="btn-row"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfZ57W6cHURhvfak5IGXgufKD31L-o3DjBhC3D7jb2Oo15XHQ/viewform?usp=sharing&ouid=115967088288602034455">Flower Bomb <span aria-hidden="true">→</span></a></p>

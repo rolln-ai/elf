@@ -4,8 +4,8 @@
 // word with a hand-drawn stroke; the word keeps its color.
 import { nb } from '../lib/nb';
 import { capsEm, lowerEm } from '../lib/fit';
-interface Props { text: string; level?: 1 | 2 | 3; size?: 'xl' | 'l' | 'm' | 's'; mark?: string; markColor?: string; class?: string; id?: string; cols?: number; box?: number }
-const { text: raw, level = 2, size = 'l', mark, markColor, class: cls = '', id, cols = 1, box = 288 } = Astro.props;
+interface Props { text: string; level?: 1 | 2 | 3; size?: 'xl' | 'l' | 'm' | 's'; mark?: string; markColor?: string; class?: string; id?: string; cols?: number }
+const { text: raw, level = 2, size = 'l', mark, markColor, class: cls = '', id, cols = 1 } = Astro.props;
 const Tag = `h${level}` as 'h1' | 'h2' | 'h3';
 // Size by the longest WORD, never the whole title: --em is that word's width in em
 // (src/lib/fit.ts). The last two words are tied only when the pair is no wider than
@@ -15,16 +15,14 @@ const words = raw.split(/\s+/);
 const pair = words.slice(-2).join(' ');
 const text = words.length > 2 && capsEm(pair.replace(' ', '\u00a0')) <= Math.max(capsEm(raw), 9.4) ? (nb(raw) as string) : raw;
 const em = capsEm(text);
-// An H1 whose longest word would set under 31px on a 320px phone (`box` is its column
-// there) switches to sentence case at weight 700 on phones, which is about 20% narrower,
-// so it stays large without breaking the word.
-const long = level === 1 && box / em < 31;
-const eml = long ? lowerEm(text) : 0;
+// On phones (600px and narrower) every display H1 is set in mixed case at weight 700,
+// sized from its widest word in that case; on wider screens all stay 900 caps.
+const eml = level === 1 ? lowerEm(text) : 0;
 const parts = mark && text.includes(mark) ? text.split(mark) : null;
 // A word tied to the marked word stays on its line with it.
 const tie = parts?.[0].match(/(\S+\u00a0)$/)?.[1] || '';
 if (parts && tie) parts[0] = parts[0].slice(0, -tie.length);
 ---
-<Tag class={`display h-${size} ${long ? 'h1-long' : ''} ${cls}`} id={id} style={`--em:${em.toFixed(2)};${long ? `--eml:${eml.toFixed(2)};` : ''}--cols:${cols};${markColor ? `--mark:${markColor}` : ''}`}>
+<Tag class={`display h-${size} ${cls}`} id={id} style={`--em:${em.toFixed(2)};${eml ? `--eml:${eml.toFixed(2)};` : ''}--cols:${cols};${markColor ? `--mark:${markColor}` : ''}`}>
   {parts ? <Fragment>{parts[0]}<span class="nobr">{tie}<span class="mark">{mark}<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 4, 120 3, 197 9 M 20 17 C 80 11, 140 12, 186 15" /></svg></span></span>{parts[1]}</Fragment> : text}
 </Tag>

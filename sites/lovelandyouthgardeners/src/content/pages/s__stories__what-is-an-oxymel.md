@@ -18,8 +18,7 @@ A commonly used oxymel is called Fire Cider, you may have seen some pre-made ver
 
 Keep in mind that this is a folk remedy, which allows for a lot of playing around with ingredients. The idea is to keep in full of fire, from there, include what you like or have and omit what you don’t want!
 
-Speedy Fire Cider Recipe with Dry Ingredients
-https://blog.mountainroseherbs.com/speedy-fire-cider
+[Speedy Fire Cider Recipe with Dry Ingredients](https://blog.mountainroseherbs.com/speedy-fire-cider) (Mountain Rose Herbs)
 _Makes about 1 quart._
 
 **Ingredients**

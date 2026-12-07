@@ -4,7 +4,7 @@ description: "Loveland Youth Gardeners FAQs volunteer bloom'n heart projects lea
 oldPath: "/faqs"
 ---
 
-## FAQs for the The Bloom'n Hearts Project
+## FAQs for the Bloom'n Hearts Project
 
 **What ages do you accept for this program?**
 Ages 13 and older are welcome to join us. If you are younger than 13, please reach out to Christopher, our Farm Programs Manager for approval prior to signing up for a date.
@@ -24,4 +24,4 @@ We suggest that you arrive everyday with a hat (if you want one), water bottle, 
 <p class="btn-row"><a class="btn" href="/community-programs">Back to page <span aria-hidden="true">→</span></a></p>
 
 ## L.E.A.D. FAQs are being updated.
-Check back or reach out to office@loveland youth gardeners.org
+Check back or reach out to [office@lovelandyouthgardeners.org](mailto:office@lovelandyouthgardeners.org).

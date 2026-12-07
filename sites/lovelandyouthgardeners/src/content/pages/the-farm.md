@@ -72,11 +72,8 @@ Culinary Garden
 ![A curved stone wall beside the garden beds.](../../assets/lyg/20230818-102830-1692559933.jpg)
 Curved Garden
 
-![The chicken coop and run.](../../assets/lyg/20230818-102151-1692559975.jpg)
-The Omelette
-
 ![Chickens in the run beside the coop.](../../assets/lyg/20230818-102235-1692560101.jpg)
-The Chickens
+The Omelette and the chickens
 
 ![Honeybees on a comb.](../../assets/lyg/img-20230706-134429-1692569021.jpg)
 Honey Bees

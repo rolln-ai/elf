@@ -226,3 +226,14 @@ Five pages open with a designed head built from LYG's own facts. The scraped bod
 | /buy-lyg-produce | "Can't make those times? Email the Farm Programs Manager at fpm@lovelandyouthgardeners.org." (shown after the 2026 season) | "Questions about 2027? Email the Farm Programs Manager at fpm@lovelandyouthgardeners.org." The old line returns while a season is running. |
 | Every page, phones | Series bar: "Preview of LYG's site. About" | "Volunteer preview. Official site →", linking lovelandyouthgardeners.org. The About link stays on wider screens and in the footer. |
 
+## Design review round 4
+
+| Page | Before | After |
+| --- | --- | --- |
+| /lead | Six lines of LYG's form labels, each followed by a raw forms.gle URL | Two lists of named links: New student registration, New student guardian form, and Student reference form; Returning student registration, Returning student guardian form, and Student reference form |
+| /lead | "Click here to Flower Bomb" and "or click on the email link below" | "Flower Bomb" and "or use the email link below" |
+| /internship | "Click here to read what our interns are saying" | "Read what our interns are saying" |
+| /s/stories/horticultural-therapy | "To learn more about American Horticultural Therapy Association: https://www.ahta.org/" | "To learn more, visit the American Horticultural Therapy Association." (linked) |
+| /s/stories/what-is-an-oxymel | The recipe title, then the raw URL on its own line | The recipe title as the link, then "(Mountain Rose Herbs)" |
+| /the-farm | Two photo tiles: "The Omelette" (the coop) and "The Chickens" (the run beside the coop) | One tile, "The Omelette and the chickens", with the run photo, so the grid is 15 photos (5 rows of 3) |
+| /faqs | "FAQs for the The Bloom'n Hearts Project" and "reach out to office@loveland youth gardeners.org" | "FAQs for the Bloom'n Hearts Project" and a working mailto link to office@lovelandyouthgardeners.org |

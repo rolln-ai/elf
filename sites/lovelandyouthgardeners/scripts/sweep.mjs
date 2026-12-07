@@ -1,5 +1,5 @@
 // Visual sweep: every built page at six widths. Flags horizontal overflow and
-// any heading wider than its box, H1s under 30px on phones or not larger than every H2, sentence headings, pages over 12,000px at 1440, words broken across two lines, and one-word orphans on headings and ledes, and saves first-screen shots of chosen pages.
+// any heading wider than its box, H1s under 30px on phones or not larger than every H2, sentence headings, pages over 12,000px at 1440, cards over 700px wide (not .wide) at 768 and up, raw URL or "click here" link text, words broken across two lines, and one-word orphans on headings and ledes, and saves first-screen shots of chosen pages.
 //   node scripts/sweep.mjs <base> <outdir> [/shot/path ...]
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
@@ -10,6 +10,8 @@ const [base, outdir, ...shots] = process.argv.slice(2);
 const pages = [];
 const walk = (d, pre) => { for (const f of fs.readdirSync(d)) { const p = `${d}/${f}`; if (f === '_astro' || f === 'uploads') continue; if (fs.statSync(p).isDirectory()) walk(p, `${pre}/${f}`); else if (f.endsWith('.html')) pages.push(f === 'index.html' ? (pre || '/') : `${pre}/${f.replace(/\.html$/, '')}`); } };
 walk('.vercel/output/static', '');
+// SITEMAP=1 adds every old sitemap URL from docs/url-map.csv (redirects are followed).
+if (process.env.SITEMAP) for (const row of fs.readFileSync('docs/url-map.csv', 'utf8').trim().split('\n').slice(1)) { const [old, source] = row.split(','); if (source === 'sitemap' && !pages.includes(old)) pages.push(old); }
 const b = await chromium.launch();
 let bad = 0;
 const widths = (process.env.WIDTHS || '320,390,768,1024,1440,1920').split(',').map(Number);
@@ -18,6 +20,8 @@ for (const w of widths) {
   const pg = await ctx.newPage();
   for (const p of pages) {
     await pg.goto(base + p, { waitUntil: 'load' });
+    // Load lazy media too, so card and grid sizes are final.
+    await pg.evaluate(async () => { for (const i of document.images) i.loading = 'eager'; await Promise.race([Promise.all([...document.images].map((i) => (i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; })))), new Promise((r) => setTimeout(r, 4000))]); });
     const r = await pg.evaluate(() => {
       const out = [];
       if (document.documentElement.scrollWidth > innerWidth) out.push(`page scrolls sideways (${document.documentElement.scrollWidth}px)`);
@@ -75,6 +79,17 @@ for (const w of widths) {
       for (const h of document.querySelectorAll('main h2, main h3')) {
         const t = h.textContent.trim();
         if (t.length > 70 || /!$/.test(t)) out.push(`sentence heading "${t.slice(0, 50)}"`);
+      }
+      // Cards: none wider than 700px unless it is a deliberate .wide row card.
+      if (innerWidth >= 768) for (const li of document.querySelectorAll('.cards > li:not(.wide)')) {
+        if (!li.offsetParent || li.closest('[hidden]')) continue;
+        const w = li.getBoundingClientRect().width;
+        if (w > 700) out.push(`card ${Math.round(w)}px wide "${li.textContent.trim().slice(0, 30)}"`);
+      }
+      // Link text that is a raw URL or "click here".
+      for (const a of document.querySelectorAll('main a, footer a')) {
+        const t = a.textContent.trim();
+        if (/^(https?:\/\/|www\.)\S+$/.test(t) || /click here/i.test(t)) out.push(`link text "${t.slice(0, 40)}"`);
       }
       if (innerWidth === 1440 && document.documentElement.scrollHeight > 12000) out.push(`page is ${document.documentElement.scrollHeight}px tall`);
       return out;

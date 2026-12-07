@@ -30,19 +30,6 @@ const givesOn = Date.now() < Date.parse(site.givesDay.until);
     </nav>
   </section>
 
-  <section class="pick-band" aria-label="Pick a farm job">
-    <div class="wrap picker" data-picker>
-      <p class="picker-label" id="pick-l">Pick a farm job</p>
-      <div class="tag">
-        <div class="tag-head"><strong>HELLO</strong><span>my job on the farm is</span></div>
-        <div class="tag-body"><span class="tag-word" data-job-word aria-live="polite">{jobs[0].name}</span><a href="#jobs" class="tag-link">See where it leads <span aria-hidden="true">↓</span></a></div>
-      </div>
-      <div class="chips" data-chips aria-labelledby="pick-l">
-        {jobs.map((j) => <a class="chip" href={`#job-${j.id}`} data-job={j.id} data-name={j.name} data-on={j.id === 'grow' ? '' : undefined}><small aria-hidden="true">{j.num}</small>{j.name}</a>)}
-      </div>
-    </div>
-  </section>
-
   <section class="sec" id="jobs" aria-labelledby="jobs-h">
     <div class="wrap">
       <div class="sec-head">
@@ -54,22 +41,17 @@ const givesOn = Date.now() < Date.parse(site.givesDay.until);
       </ul>
       {jobs.map((j) => (
         <section class="job-panel on-ink" id={`job-${j.id}`} data-panel={j.id} aria-labelledby={`job-${j.id}-h`}>
-          <div class="tag" aria-hidden="true">
-            <div class="tag-head"><strong>HELLO</strong><span>my job on the farm is</span></div>
-            <div class="tag-body"><span class="tag-word">{j.name}</span></div>
-          </div>
-          <div>
-            <h3 class="job-panel-h" id={`job-${j.id}-h`}>Where {j.name} leads</h3>
-            <ul class="paths">
-              {j.paths.map((p) => (
-                <li>
-                  <span class="who">{p.who}</span>
-                  <div><b>{p.title}</b><p>{p.text}</p></div>
-                  <a class="btn" href={p.href}>{p.cta} <span aria-hidden="true">→</span></a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <h3 class="job-panel-h" id={`job-${j.id}-h`}>Where <span>{j.name}</span> leads</h3>
+          <ul class="paths">
+            {j.paths.map((p) => (
+              <li>
+                <span class="who">{p.who}</span>
+                <b>{p.title}</b>
+                <p>{p.text}</p>
+                <a class="btn" href={p.href}>{p.cta} <span aria-hidden="true">→</span></a>
+              </li>
+            ))}
+          </ul>
         </section>
       ))}
     </div>
@@ -183,22 +165,9 @@ const givesOn = Date.now() < Date.parse(site.givesDay.until);
   .hero-photo { position: relative; overflow: hidden; background: var(--peach); min-height: 420px; }
   .hero-photo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .hero-paths { display: none; }
-  /* "Pick a farm job" sits in its own band under the hero, so the hero keeps one message. */
-  .pick-band { padding: clamp(28px, 3.6vw, 48px) 0; border-bottom: 3px solid var(--ink); }
-  .picker { display: grid; grid-template-columns: 236px minmax(0, 1fr); grid-template-rows: 1fr 1fr; grid-template-areas: "tag label" "tag chips"; gap: 14px clamp(28px, 4vw, 56px); }
-  .picker .tag { grid-area: tag; }
-  .picker-label { grid-area: label; align-self: end; font: 700 13px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
-  .chips { grid-area: chips; align-self: start; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
-  .chip { display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 10px; min-width: 0; border: 2px solid var(--ink); border-radius: 10px; background: var(--tag); font: 800 15px/1 var(--text); text-decoration: none; color: var(--ink); }
-  .chip small { font: 700 11px/1 var(--display); opacity: .75; }
-  .chip:hover { background: var(--peach); }
-  .chip[data-on], .chip[aria-checked="true"] { background: var(--ink); color: var(--tag); }
-  .chip[data-on] small, .chip[aria-checked="true"] small { opacity: 1; color: var(--sprout); }
-  .chip:focus-visible { outline-color: var(--ink); outline-offset: 2px; box-shadow: 0 0 0 6px var(--tag); }
   @media (max-width: 1100px) {
     .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     :global(:root) { --hero: min(52px, calc((50vw - 72px) / 7.4)); }
-    .chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (max-width: 820px) {
     .hero { display: flex; flex-direction: column; min-height: 0; }
@@ -209,11 +178,10 @@ const givesOn = Date.now() < Date.parse(site.givesDay.until);
     .hero-copy { border-right: 0; padding: 20px var(--gutter) 24px; }
     :global(:root) { --hero: min(52px, calc((100vw - 2 * var(--gutter)) / 7.4)); }
     .hero-h { line-height: 1.2; margin: 12px 0 10px; }
-    .pick-band { padding: 22px 0 28px; }
-    .picker { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "label" "chips" "tag"; gap: 12px; }
-    .picker .tag { width: 236px; justify-self: center; margin-top: 10px; }
-    .chips { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .chip { min-height: 46px; padding: 0 10px; font-size: 16px; justify-content: center; }
+  }
+  /* The same phone rule as every other display H1: mixed case at 700. */
+  @media (max-width: 600px) {
+    .hero-h { text-transform: none; font-weight: 700; letter-spacing: -.025em; }
   }
   /* On small phones the caption sits under the photo, clear of every face. */
   @media (max-width: 420px) {
@@ -222,22 +190,27 @@ const givesOn = Date.now() < Date.parse(site.givesDay.until);
     .hero-photo .cap { position: static; display: block; max-width: none; border-radius: 0; padding: 8px var(--gutter); }
   }
 
-  .job-panel { margin-top: 24px; border-radius: 20px; display: grid; grid-template-columns: 280px 1fr; gap: clamp(28px, 4vw, 56px); padding: clamp(24px, 3.4vw, 44px) clamp(18px, 3.6vw, 52px); align-items: center; }
+  /* The open job: three paths side by side, each ending on its button. */
+  .job-panel { margin-top: clamp(20px, 2.4vw, 28px); border-radius: 20px; padding: clamp(24px, 3.4vw, 44px) clamp(20px, 3.4vw, 44px) clamp(28px, 3.6vw, 48px); }
   .job-panel:focus { outline: none; }
-  .job-panel .tag { box-shadow: 6px 6px 0 var(--tee); }
-  .job-panel-h { font: 700 15px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--sprout); margin-bottom: 10px; }
-  .paths { list-style: none; }
-  .paths li { display: grid; grid-template-columns: 150px 1fr auto; gap: 8px 24px; align-items: center; padding: 18px 0; border-top: 2px solid rgba(255, 251, 244, .3); }
-  .paths li:last-child { border-bottom: 2px solid rgba(255, 251, 244, .3); }
-  .who { font: 800 13px/1.25 var(--text); letter-spacing: .06em; text-transform: uppercase; }
-  .paths b { display: block; font: 900 clamp(19px, 1.8vw, 24px)/1.1 var(--display); margin-bottom: 4px; }
-  .paths p { font-size: 16px; line-height: 1.42; }
-  .paths .btn { min-width: 190px; }
+  .job-panel:focus-visible { outline: 3px solid var(--cone); outline-offset: 4px; }
+  .job-panel-h { font: 900 clamp(24px, 2.4vw, 34px)/1.1 var(--display); text-transform: uppercase; color: var(--tag); margin-bottom: clamp(20px, 2.4vw, 32px); }
+  .job-panel-h span { font: 400 1.25em/1 var(--hand); text-transform: none; color: var(--sprout); }
+  .paths { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .paths li { display: flex; flex-direction: column; gap: 10px; padding: 0 clamp(18px, 2.4vw, 32px); }
+  .paths li:first-child { padding-left: 0; }
+  .paths li:last-child { padding-right: 0; }
+  .paths li + li { border-left: 2px solid rgba(255, 251, 244, .25); }
+  .who { font: 800 13px/1.25 var(--text); letter-spacing: .06em; text-transform: uppercase; color: var(--sprout); }
+  .paths b { display: block; font: 900 clamp(19px, 1.7vw, 23px)/1.15 var(--display); text-wrap: balance; }
+  .paths p { font-size: 16px; line-height: 1.5; flex: 1; }
+  .paths .btn { align-self: flex-start; margin-top: 8px; }
   @media (max-width: 900px) {
-    .job-panel { grid-template-columns: minmax(0, 1fr); }
-    .job-panel .tag { width: 236px; margin: 0 auto; }
-    .paths li { grid-template-columns: minmax(0, 1fr); }
-    .paths .btn { width: 100%; margin-top: 8px; }
+    .paths { grid-template-columns: minmax(0, 1fr); }
+    .paths li, .paths li:first-child, .paths li:last-child { padding: 20px 0; }
+    .paths li:first-child { padding-top: 0; }
+    .paths li:last-child { padding-bottom: 0; }
+    .paths li + li { border-left: 0; border-top: 2px solid rgba(255, 251, 244, .25); }
   }
 
   .portrait { position: relative; margin: 0; }
@@ -262,5 +235,4 @@ const givesOn = Date.now() < Date.parse(site.givesDay.until);
   .give-btns { display: grid; gap: 12px; }
   .give-btns .btn { justify-content: space-between; }
   @media (max-width: 860px) { .give { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 400px) { .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>

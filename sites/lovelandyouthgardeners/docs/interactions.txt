@@ -1,23 +1,14 @@
-PASS  picker is a labelled radiogroup of 6 radios  ({"group":"radiogroup","radios":6,"live":"polite","label":"pick-l"})
-PASS  name tag word is an aria-live region
-PASS  Grow is selected on load, one tab stop  ({"checked":["grow"],"tabbable":["grow"],"visible":["grow"],"word":"Grow"})
-PASS  ArrowRight selects and focuses Build  ({"checked":["build"],"tabbable":["build"],"focused":"build","visible":["build"],"word":"Build"})
-PASS  ArrowDown selects Cook
-PASS  End selects Chickens
-PASS  ArrowRight wraps to Grow
-PASS  ArrowLeft wraps to Chickens
-PASS  Home selects Grow
-PASS  focused chip shows a visible outline
-PASS  Tab leaves the group in one step  (A)
-PASS  clicking Bees selects it and shows its panel
+PASS  six job cards, six panels, and no second picker  ({"tiles":6,"panels":6,"picker":false})
+PASS  Grow is current on load and only its panel shows  ({"current":["grow"],"on":["grow"],"visible":["grow"]})
+PASS  clicking Bees shows its panel and focuses it  ({"current":["bees"],"on":["bees"],"visible":["bees"],"focused":"bees"})
 PASS  URL hash is not changed by a click
-PASS  name tag writes the new word with motion allowed
-PASS  every chip is at least 44px tall at 1440  (48,48,48,48,48,48)
-PASS  a job tile picks its job and goes to its panel
-PASS  /#job-sell opens with Sell selected
-PASS  every chip is at least 44 by 44 at 320  ([[46,140],[46,140],[46,140],[46,140],[46,140],[46,140]])
-PASS  reduced motion: the word swaps in one step  ({"writing":false,"anim":"none"})
-PASS  no JS: chips are links to #job-* and all six panels show  ({"hrefs":["#job-grow","#job-build","#job-cook","#job-sell","#job-bees","#job-chickens"],"roles":0,"visible":6})
+PASS  the cards stay in view after a click  ({"cardTop":180,"panelTop":555})
+PASS  Enter on the Sell card opens Sell  ({"current":["sell"],"on":["sell"],"visible":["sell"],"focused":"sell"})
+PASS  the focused panel shows a visible outline
+PASS  the open panel lays its three paths side by side at 1440  (3)
+PASS  /#job-sell opens with Sell current  ({"current":["sell"],"on":["sell"],"visible":["sell"]})
+PASS  panel buttons are at least 44px tall at 320  (48,48,48)
+PASS  no JS: cards link to #job-* and all six panels show  ({"hrefs":["#job-grow","#job-build","#job-cook","#job-sell","#job-bees","#job-chickens"],"visible":6})
 PASS  no JS: tapping Chickens jumps to its panel
 PASS  no JS: Menu is a link to the footer site map  (#site-map)
 PASS  menu is a button, collapsed on load  ({"role":"button","exp":"false","ctl":"menu-panel"})
@@ -47,4 +38,4 @@ PASS  Gives strip arrow has a space before it at 390  ({"links":[44,44],"series"
 PASS  top bar links are at least 44px tall at 390  ({"links":[44,44],"series":"Volunteer preview. Official site →","official":["https://www.lovelandyouthgardeners.org/"],"arrowGap":true,"bars":[30,44]})
 PASS  series bar and Gives strip are one line each at 390  ([30,44])
 PASS  farm stand board says the 2026 market is over  (The 2026 market ran June 2 to August 11. 2027 dates are coming.)
-interactions: 49 of 49 passed
+interactions: 40 of 40 passed

@@ -1,4 +1,4 @@
-// Interaction tests for the two scripted parts of the site, "Pick a farm job"
+// Interaction tests for the two scripted parts of the site, the home job cards
 // and the menu, plus the header buttons and the dated Colorado Gives note.
 //   node scripts/interactions.mjs <base-url>
 import { createRequire } from 'node:module';
@@ -10,75 +10,53 @@ const b = await chromium.launch(process.env.HOST_RULES ? { args: [`--host-resolv
 const results = [];
 const check = (name, ok, detail = '') => { results.push([name, ok]); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? `  (${detail})` : ''}`); };
 const state = (pg) => pg.evaluate(() => ({
-  checked: [...document.querySelectorAll('[data-job]')].filter((c) => c.getAttribute('aria-checked') === 'true').map((c) => c.dataset.job),
-  tabbable: [...document.querySelectorAll('[data-job]')].filter((c) => c.tabIndex === 0).map((c) => c.dataset.job),
-  focused: document.activeElement?.dataset?.job,
+  current: [...document.querySelectorAll('[data-tile]')].filter((t) => t.getAttribute('aria-current') === 'true').map((t) => t.dataset.tile),
+  on: [...document.querySelectorAll('.card.on [data-tile]')].map((t) => t.dataset.tile),
   visible: [...document.querySelectorAll('[data-panel]')].filter((p) => getComputedStyle(p).display !== 'none').map((p) => p.dataset.panel),
-  word: document.querySelector('[data-job-word]').textContent.trim(),
+  focused: document.activeElement?.dataset?.panel,
 }));
 
-// Picker with a keyboard.
+// The job cards pick the panel.
 {
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
   const pg = await ctx.newPage();
   await pg.goto(base + '/');
-  const roles = await pg.evaluate(() => ({ group: document.querySelector('[data-chips]').getAttribute('role'), radios: document.querySelectorAll('[data-job][role="radio"]').length, live: document.querySelector('[data-job-word]').getAttribute('aria-live'), label: document.querySelector('[data-chips]').getAttribute('aria-labelledby') }));
-  check('picker is a labelled radiogroup of 6 radios', roles.group === 'radiogroup' && roles.radios === 6 && !!roles.label, JSON.stringify(roles));
-  check('name tag word is an aria-live region', roles.live === 'polite');
+  const r = await pg.evaluate(() => ({ tiles: document.querySelectorAll('[data-tile]').length, panels: document.querySelectorAll('[data-panel]').length, picker: !!document.querySelector('[data-picker], [data-chips]') }));
+  check('six job cards, six panels, and no second picker', r.tiles === 6 && r.panels === 6 && !r.picker, JSON.stringify(r));
   let s = await state(pg);
-  check('Grow is selected on load, one tab stop', s.checked.join() === 'grow' && s.tabbable.join() === 'grow' && s.visible.join() === 'grow', JSON.stringify(s));
-  await pg.focus('[data-job="grow"]');
-  await pg.keyboard.press('ArrowRight'); s = await state(pg);
-  check('ArrowRight selects and focuses Build', s.checked.join() === 'build' && s.focused === 'build' && s.visible.join() === 'build' && s.word === 'Build', JSON.stringify(s));
-  await pg.keyboard.press('ArrowDown'); s = await state(pg);
-  check('ArrowDown selects Cook', s.checked.join() === 'cook' && s.focused === 'cook');
-  await pg.keyboard.press('End'); s = await state(pg);
-  check('End selects Chickens', s.checked.join() === 'chickens' && s.focused === 'chickens' && s.word === 'Chickens');
-  await pg.keyboard.press('ArrowRight'); s = await state(pg);
-  check('ArrowRight wraps to Grow', s.checked.join() === 'grow' && s.focused === 'grow');
-  await pg.keyboard.press('ArrowLeft'); s = await state(pg);
-  check('ArrowLeft wraps to Chickens', s.checked.join() === 'chickens');
-  await pg.keyboard.press('Home'); s = await state(pg);
-  check('Home selects Grow', s.checked.join() === 'grow' && s.focused === 'grow');
-  const ring = await pg.evaluate(() => { const st = getComputedStyle(document.activeElement); return st.outlineStyle !== 'none' && parseFloat(st.outlineWidth) >= 2; });
-  check('focused chip shows a visible outline', ring);
-  await pg.keyboard.press('Tab');
-  const after = await pg.evaluate(() => document.activeElement?.dataset?.job || document.activeElement?.tagName);
-  check('Tab leaves the group in one step', after !== 'build', String(after));
-  await pg.click('[data-job="bees"]'); s = await state(pg);
-  check('clicking Bees selects it and shows its panel', s.checked.join() === 'bees' && s.visible.join() === 'bees' && s.word === 'Bees');
+  check('Grow is current on load and only its panel shows', s.current.join() === 'grow' && s.on.join() === 'grow' && s.visible.join() === 'grow', JSON.stringify(s));
+  await pg.click('[data-tile="bees"]'); await pg.waitForTimeout(500); s = await state(pg);
+  check('clicking Bees shows its panel and focuses it', s.current.join() === 'bees' && s.visible.join() === 'bees' && s.focused === 'bees', JSON.stringify(s));
   check('URL hash is not changed by a click', !(await pg.evaluate(() => location.hash)));
-  const anim = await pg.evaluate(() => document.querySelector('[data-job-word]').classList.contains('writing'));
-  check('name tag writes the new word with motion allowed', anim);
-  const sizes = await pg.evaluate(() => [...document.querySelectorAll('[data-job]')].map((c) => Math.round(c.getBoundingClientRect().height)));
-  check('every chip is at least 44px tall at 1440', sizes.every((h) => h >= 44), sizes.join(','));
-  await pg.click('[data-tile="sell"]'); await pg.waitForTimeout(300); s = await state(pg);
-  check('a job tile picks its job and goes to its panel', s.checked.join() === 'sell' && s.visible.join() === 'sell');
+  const view = await pg.evaluate(() => { const c = document.querySelector('[data-tile="bees"]').closest('.card').getBoundingClientRect(); const p = document.getElementById('job-bees').getBoundingClientRect(); return { cardTop: Math.round(c.top), panelTop: Math.round(p.top) }; });
+  check('the cards stay in view after a click', view.cardTop > -400 && view.panelTop < 900, JSON.stringify(view));
+  await pg.focus('[data-tile="sell"]'); await pg.keyboard.press('Enter'); await pg.waitForTimeout(300); s = await state(pg);
+  check('Enter on the Sell card opens Sell', s.current.join() === 'sell' && s.visible.join() === 'sell' && s.focused === 'sell', JSON.stringify(s));
+  const ring = await pg.evaluate(() => { const st = getComputedStyle(document.activeElement); return st.outlineStyle !== 'none' && parseFloat(st.outlineWidth) >= 2; });
+  check('the focused panel shows a visible outline', ring);
+  const cols = await pg.evaluate(() => getComputedStyle(document.querySelector('#job-sell .paths')).gridTemplateColumns.split(' ').length);
+  check('the open panel lays its three paths side by side at 1440', cols === 3, String(cols));
   await ctx.close();
 }
-// Picker sizes on a small phone, reduced motion, and a deep link.
+// A deep link on a small phone.
 {
   const ctx = await b.newContext({ viewport: { width: 320, height: 700 }, reducedMotion: 'reduce' });
   const pg = await ctx.newPage();
   await pg.goto(base + '/#job-sell');
   let s = await state(pg);
-  check('/#job-sell opens with Sell selected', s.checked.join() === 'sell' && s.visible.join() === 'sell');
-  const sizes = await pg.evaluate(() => [...document.querySelectorAll('[data-job]')].map((c) => { const r = c.getBoundingClientRect(); return [Math.round(r.height), Math.round(r.width)]; }));
-  check('every chip is at least 44 by 44 at 320', sizes.every(([h, w]) => h >= 44 && w >= 44), JSON.stringify(sizes));
-  await pg.focus('[data-job="sell"]');
-  await pg.keyboard.press('ArrowRight'); s = await state(pg);
-  const anim = await pg.evaluate(() => ({ writing: document.querySelector('[data-job-word]').classList.contains('writing'), anim: getComputedStyle(document.querySelector('[data-job-word]')).animationName }));
-  check('reduced motion: the word swaps in one step', s.word === 'Bees' && !anim.writing, JSON.stringify(anim));
+  check('/#job-sell opens with Sell current', s.current.join() === 'sell' && s.visible.join() === 'sell', JSON.stringify(s));
+  const sizes = await pg.evaluate(() => [...document.querySelectorAll('#job-sell .btn')].map((a) => Math.round(a.getBoundingClientRect().height)));
+  check('panel buttons are at least 44px tall at 320', sizes.every((h) => h >= 44), sizes.join(','));
   await ctx.close();
 }
-// Without JavaScript every job is a plain link to its own panel.
+// Without JavaScript every job card is a plain link to its own panel.
 {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
   const pg = await ctx.newPage();
   await pg.goto(base + '/');
-  const r = await pg.evaluate(() => ({ hrefs: [...document.querySelectorAll('[data-job]')].map((c) => c.getAttribute('href')), roles: document.querySelectorAll('[role="radio"]').length, visible: [...document.querySelectorAll('[data-panel]')].filter((p) => !p.hidden).length }));
-  check('no JS: chips are links to #job-* and all six panels show', r.hrefs.every((h) => /^#job-/.test(h)) && r.roles === 0 && r.visible === 6, JSON.stringify(r));
-  await pg.click('[data-job="chickens"]');
+  const r = await pg.evaluate(() => ({ hrefs: [...document.querySelectorAll('[data-tile]')].map((c) => c.getAttribute('href')), visible: [...document.querySelectorAll('[data-panel]')].filter((p) => !p.hidden).length }));
+  check('no JS: cards link to #job-* and all six panels show', r.hrefs.length === 6 && r.hrefs.every((h) => /^#job-/.test(h)) && r.visible === 6, JSON.stringify(r));
+  await pg.click('[data-tile="chickens"]');
   check('no JS: tapping Chickens jumps to its panel', (await pg.evaluate(() => location.hash)) === '#job-chickens');
   const menu = await pg.evaluate(() => document.getElementById('menu-btn')?.getAttribute('href'));
   check('no JS: Menu is a link to the footer site map', menu === '#site-map', String(menu));

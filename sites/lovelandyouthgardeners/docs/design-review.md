@@ -139,14 +139,15 @@ The manager ran an AI-slop and design review on the first full preview (deploy `
 - LYG's horticultural therapy story used a cartoon from another artist, and the phytonutrients story used an iStock photo. Both images are removed from the site.
 - Inline `--cols` on card grids beat the phone breakpoints. Grids now cap columns through `--c`.
 
-## Round 6: a calmer home hero
+## Round 6: a calmer home page
 
-The home hero read as busy: the H1 and lede competed with the name tag and six job chips, with an empty band between them, and the pennant, kicker flag, swoosh, and caption all sat on top.
+Haydn found the home hero busy, then found the "Pick a farm job" band did nothing visible (its panel sat below the six job cards) and repeated those cards, and the "Where Sell leads" panel looked cramped.
 
-- "Pick a farm job" (name tag and chips) moved out of the hero into its own band directly below. The radiogroup, keyboard behavior, deep links, and no-JS links are unchanged.
-- The "LYG CREW SINCE 1996" pennant on the hero photo is gone. The caption stays.
-- The kicker flag is gone from the home hero. The swoosh under RUN stays as the H1's one ornament.
-- The hero copy centers vertically, and the hero is at most 700px tall (it was 780px).
-- No copy was added or changed.
+- The hero carries one message: kicker, H1 with the swoosh under RUN, lede, and the crew photo with its caption. The "LYG CREW SINCE 1996" pennant and the kicker flag are gone, the copy centers vertically, and the hero is at most 700px tall (it was 780px).
+- The "Pick a farm job" picker (name tag and six chips) is gone. The six job cards under "Every job leads somewhere." are the only picker. A card click shows its panel right under the row, moves focus to it, and scrolls only as far as needed. A deep link scrolls to its panel without a focus ring. The URL hash is unchanged, `/#job-sell` still opens Sell, and without JavaScript each card links to its own panel and all six panels show.
+- The job panel drops its name tag and empty left column. "Where Grow leads" is a real heading with the job in marker, and the three paths sit side by side with who it is for, the title, the line, and the button at the bottom. Titles wrap balanced. Phones stack them with rules between.
+- Known minor (d) is fixed: on phones the home H1 is mixed case at 700, like every other display H1.
+- No copy was added. Removed: the pennant text, "Pick a farm job", "HELLO my job on the farm is" on the home page, and "See where it leads".
+- The interaction test now covers the cards instead of the chips.
 
-Deploy `dpl_5Z7KWQpBvjrUreQus8bwzRUKmnRw`. Captures: `docs/captures/before/round6-home-hero-{1440,390}.png` and `docs/captures/after/round6-home-hero-{1440,390}.png`. Live checks: interactions 49 of 49, axe on / at 390 and 1440 with 0 violations. The sweep found 3 items at 1024 on pages this round did not touch (/plan-your-visit H1 width, two mid-word breaks in /the-farm-garden H2s); they are not caused by this change and are left for a later round.
+Deploy `dpl_6V9kRxEwDf3qxfLAPtNAG9fQ6tNi`. Captures: `docs/captures/before/round6-home-{hero-1440,hero-390,jobs-1440}.png` and `docs/captures/after/round6-home-{hero,jobs}-{1440,390}.png`. Live checks: interactions 40 of 40, axe on / at 390 and 1440 with 0 violations, and the sweep clean on /. The sweep still finds 3 items at 1024 on pages this round did not touch (the /plan-your-visit H1 width, and two mid-word breaks in /the-farm-garden H2s). They come from before this round and are left for a later one.

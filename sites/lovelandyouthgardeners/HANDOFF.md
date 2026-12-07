@@ -1,6 +1,6 @@
 # Loveland Youth Gardeners: handoff
 
-A volunteer-built rebuild of https://www.lovelandyouthgardeners.org/ for Elf Days, Day 7 (Dec 7, 2026). The preview is at **https://lyg.elf.rolln.ai/** and is noindexed. Status: **review rounds 1 to 5 closed (round 5 CLEAN); round 6 home page cleanup at Haydn's request.** See [docs/design-review.md](docs/design-review.md).
+A volunteer-built rebuild of https://www.lovelandyouthgardeners.org/ for Elf Days, Day 7 (Dec 7, 2026). The preview is at **https://lyg.elf.rolln.ai/** and is noindexed. Status: **merged to `main` and published on the hub at https://elf.rolln.ai/ on Dec 7, 2026.** Review rounds 1 to 5 closed (round 5 CLEAN), and round 6 cleaned up the home page at Haydn's request; see [docs/design-review.md](docs/design-review.md). The handoff email draft is `handoff/lovelandyouthgardeners-email.md`. Haydn sends it and the X post.
 
 - **LYG's public contact:** director@lovelandyouthgardeners.org, 970 235 0021, LYG Good Enough Farm, 2500 East 1st Street, Loveland, CO 80537. Mail: PO Box 1004, Loveland, CO 80539.
 - **Donate:** LYG's own destinations, unchanged: [Colorado Gives](https://www.coloradogives.org/donate/lovelandyouthgardeners), [PayPal](https://www.paypal.com/ncp/payment/JVNBX6QZU7E92), [RoundUp](https://www.roundup.org/nonprofits/loveland-youth-gardeners-co-loveland-g30m7g6), [Square](https://square.link/u/vazVvSNX), and [Bloom Boosters on Square](https://square.link/u/gIDKL1pi).

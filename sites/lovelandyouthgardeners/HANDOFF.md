@@ -1,11 +1,11 @@
 # Loveland Youth Gardeners: handoff
 
-A volunteer-built rebuild of https://www.lovelandyouthgardeners.org/ for Elf Days, Day 7 (Dec 7, 2026). The preview is at **https://lyg.elf.rolln.ai/** and is noindexed. Status: **design review round 1 fixed, waiting on round 2.** Not merged, not published on the hub.
+A volunteer-built rebuild of https://www.lovelandyouthgardeners.org/ for Elf Days, Day 7 (Dec 7, 2026). The preview is at **https://lyg.elf.rolln.ai/** and is noindexed. Status: **design review round 2 fixed, waiting on the next review.** Not merged, not published on the hub.
 
 - **LYG's public contact:** director@lovelandyouthgardeners.org, 970 235 0021, LYG Good Enough Farm, 2500 East 1st Street, Loveland, CO 80537. Mail: PO Box 1004, Loveland, CO 80539.
 - **Donate:** LYG's own destinations, unchanged: [Colorado Gives](https://www.coloradogives.org/donate/lovelandyouthgardeners), [PayPal](https://www.paypal.com/ncp/payment/JVNBX6QZU7E92), [RoundUp](https://www.roundup.org/nonprofits/loveland-youth-gardeners-co-loveland-g30m7g6), [Square](https://square.link/u/vazVvSNX), and [Bloom Boosters on Square](https://square.link/u/gIDKL1pi).
 - **Volunteer:** [youth programs sign-up](https://bttr.im/0skou) and [general sign-up](https://bttr.im/qm486) on Better Impact. Questions go to office@lovelandyouthgardeners.org.
-- **Vercel:** project `elf-lovelandyouthgardeners` (team rolln), Git-disconnected. Current deploy `dpl_FH1pVvf2eyJZU7XXQpT96hC2U34V` (round 1 fixes). DNS: `CNAME lyg.elf → 78c7f6360dca2f14.vercel-dns-016.com` in Cloudflare, DNS only.
+- **Vercel:** project `elf-lovelandyouthgardeners` (team rolln), Git-disconnected. Current deploy `dpl_9a46JDtu8i31rfJgwbHPh3Y52yNc` (round 2 fixes). DNS: `CNAME lyg.elf → 78c7f6360dca2f14.vercel-dns-016.com` in Cloudflare, DNS only.
 
 ## What changed
 
@@ -15,11 +15,11 @@ A volunteer-built rebuild of https://www.lovelandyouthgardeners.org/ for Elf Day
 - **Pick a farm job.** Grow, Build, Cook, Sell, Bees, or Chickens. Each job shows three real paths (a program, a shift, or a way to buy) with who it is for. It is a radiogroup with arrow keys, and each job is also a plain link that works without JavaScript.
 - **Volunteer and Donate in the header at every width.** On phones they sit in their own row under the logo.
 - **Newsletter inline,** in a band above the footer on every page. LYG's pop-up modal is gone. The band links to LYG's Constant Contact sign-up page and current issue. Nothing on this site collects an email address.
-- **Colorado Gives Day note** uses only LYG's own claim (a recurring gift made Dec 8 has its first month matched). Every Gives element (header strip, home calendar card, home giving sentence, donate section, events row) is left out of any build after Dec 8, 2026, and the browser removes it after Dec 8 if an old build is still up; the Fall Harvest Festival card takes its calendar slot.
+- **Colorado Gives Day note** uses only LYG's own claim (a recurring gift made Dec 8 has its first month matched). Every Gives element (header strip, home calendar card, home giving sentence, donate section, events row) is left out of any build after Dec 8, 2026, and the browser removes it after Dec 8 if an old build is still up; the Fall Harvest Festival card takes its calendar slot. **Visitors without JavaScript** keep seeing the Gives content from the current build until the site is rebuilt. Any rebuild and redeploy on or after Dec 9, 2026 (`vercel build --prod`, `node scripts/finalize-output.mjs`, `vercel deploy --prebuilt --prod`) drops it at build time. Nothing is scheduled.
 - **No stat strip.** One figure sits in a sentence beside the farm motto ("More than 2,000 young people have grown with LYG since the first seeds went in, in May 1996."), with a link to the 2025 impact report, which is now a readable page.
-- **Pages that do a job open differently.** Programs is a job board, Plan your visit is route steps beside LYG's parking map, Farm stand is a market-day board, Events is a dated list, and Volunteer is the crew sign-up sheet.
+- **Pages that do a job open differently.** Programs is a job board, Plan your visit is route steps beside LYG's parking map, Farm stand is a market-day board (showing the finished 2026 season as last season's), Events is a dated list, and Volunteer is the crew sign-up sheet. Below each opening, only the parts of LYG's page it does not already cover remain.
 - **Series top bar** like Days 1 to 6: "Volunteer-built preview. Official site: lovelandyouthgardeners.org. About this preview".
-- **All of LYG's content is kept.** All of LYG's pages with content at their old paths, including all 15 stories, a stories index, the shop page, donate, contact, plus new Privacy and Accessibility pages. LYG's linked PDFs (including the 2021, 2022, and 2025 impact reports) are served at their old `/uploads/...` paths.
+- **All of LYG's content is kept.** All of LYG's pages with content at their old paths, including all 15 stories, a stories index, the shop page, donate, contact, plus new Privacy and Accessibility pages. LYG's linked PDFs (including the 2021, 2022, and 2025 impact reports) are served at their old `/uploads/...` paths. The 2022 report is compressed from 15 MB to 2.3 MB.
 - **Shop.** [/s/shop](https://lyg.elf.rolln.ai/s/shop) lists LYG's seven Square items. Each button opens the live product page on lovelandyouthgardeners.org. There is no checkout here.
 
 ## Fixes to LYG's site
@@ -51,11 +51,11 @@ At cutover, the seven Square product URLs redirect to the matching program pages
 | Check | Result |
 | --- | --- |
 | copy-check (serial commas, em dashes, spaced hyphens, banned words, raw markdown) | 62 pages, 0 findings |
-| Redirect check, 199 old URLs | 65 at 200, 134 one-hop 301s, 0 404s, 0 chains, 199 of 199 noindex |
-| axe-core 4.10.3, 30 pages at 390 and 1440 | 60 runs, 0 violations |
-| Interactions (picker, menu, header buttons, Gives dates including a Dec 10 clock) | 40 of 40 |
-| Lighthouse mobile: /, /programs-1, /donate | 99 / 100 / 99 performance, 100 accessibility |
-| Layout sweep, 62 pages at 320, 390, 768, 1440, 1920 (overflow and orphans) | 0 findings |
+| Redirect check, 199 old URLs including all 67 sitemap URLs | 65 at 200, 134 one-hop 301s, 0 404s, 0 chains, 199 of 199 noindex |
+| axe-core 4.10.3, all 61 built pages plus the 404, at 390 and 1440 | 124 runs, 0 violations |
+| Interactions (picker, menu, header buttons, Gives dates including a Dec 10 clock, top bar tap targets, past market season) | 45 of 45 |
+| Lighthouse mobile: /, /programs-1, /donate | 98 / 100 / 100 performance, 100 accessibility |
+| Layout sweep, 62 pages at 320, 390, 768, 1440, 1920 (overflow, mid-word breaks, orphans) | 0 findings |
 
 Details: [docs/lighthouse.md](docs/lighthouse.md). Captures: [docs/captures/before](docs/captures/before) (LYG's site with its newsletter modal) and [docs/captures/after](docs/captures/after).
 

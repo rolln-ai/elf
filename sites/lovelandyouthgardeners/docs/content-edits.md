@@ -187,3 +187,26 @@ LYG builds four pages with Square widgets that the scrape could not read. A brow
 | /internship | heading "Work Study & Internships" | repeats the page title |
 | /the-farm | heading "LYG Good Enough Farm" | repeats the page title |
 | /volunteer-position-descriptions | heading "Volunteer Position Descriptions" | repeats the page title |
+
+## Bodies under the new openings (design review round 2)
+
+Five pages open with a designed head built from LYG's own facts. The scraped body below each one now keeps only what the head does not already say. LYG's full original text stays in `docs/crawl/pages/`.
+
+| Page | Kept from LYG's page | Removed (already in the opening, or a repeat) |
+| --- | --- | --- |
+| /programs-1 | the beekeeping photo, and "In 2024, we served 200 youth throughout all the programs we offer. We also offered 383 program hours." | the "How we support youth" intro and the four program sections (the job board lists all four), and the sidebar |
+| /events | nothing (the opening's lede links the calendar) | the calendar sentence and every event section (the dated list covers each one) |
+| /volunteer-opportunities | "Volunteers are a vital part of the LYG team…" and the photo of a teen and a volunteer planting | the thank-you line (now the opening's lede), the two sign-up buttons, the six role write-ups (the sign-up sheet covers each one, with the background check note), and the sidebar |
+| /plan-your-visit | the farm description and its photo, Tours & Trips, and Community Programs | the "LYG Good Enough Farm" heading, Parking and Farm Access (the route steps), the Events, Programs, and Buy LYG Produce sections, and both sidebar boxes |
+| /buy-lyg-produce | the zinnia photo, the "proud to share the bounty" paragraph, and the products sentence | the 2026 dates, the JAX address, and the email line (all on the market board), and the sidebar |
+
+## Other round 2 edits
+
+| Page | Before | After | Why |
+| --- | --- | --- | --- |
+| /buy-lyg-produce | "2026 season" board | "Last season, 2026", with "The 2026 market ran June 2 to August 11. 2027 dates are coming." | LYG's page gives the June 2 to August 11 dates; the board showed a finished season as current |
+| /plan-your-visit | step 1 "Head for Good Enough Farm" with the address | "Allow extra time: Construction is underway nearby." | the address is printed right above |
+| cards linking /internship | Work study and internships | Internships and work study | the old title left "internships" alone on its last line |
+| cards linking /repair-to-grow-programs | Repair to Grow programs | Partner programs | the old title left "programs" alone on its last line |
+| /previous-impact-report | 2022 report PDF, 15 MB | the same 9 pages, compressed with Ghostscript to 2.3 MB (images at 150 dpi, text kept) | page weight |
+| /impact-report | lists in one narrow column | the same lists in two columns under a harvest photo from LYG's own photos | layout only; no wording change |

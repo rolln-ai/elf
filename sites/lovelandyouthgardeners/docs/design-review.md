@@ -1,5 +1,26 @@
 # Design review
 
+## Round 2
+
+The manager's round 2 review (on deploy `dpl_FH1pVvf2eyJZU7XXQpT96hC2U34V`) found 21 of 22 round 1 fixes holding, and 1 blocker, 3 majors, and 10 minors. All are fixed in commit `8caf28c`, deploy `dpl_9a46JDtu8i31rfJgwbHPh3Y52yNc`.
+
+| # | Finding | Fix | Check it |
+| --- | --- | --- | --- |
+| Blocker 1 | Card and calendar titles broke inside words ("CAMP REGISTRA/TION", "HORTICULTURAL THER/APY"), because the tie of the last two words was wider than the card. | Card titles size to the card with a container query: each title carries the em width of its longest word (`src/lib/fit.ts`, measured in Chrome for Unbounded 900 caps), so that word always fits. The last two words are tied only when the pair is at most 1.4 times the longest word, and the size then counts the pair. Card titles use `overflow-wrap: normal; word-break: normal; hyphens: manual`. Display headings tie only when the pair is at most 1.7 times the longest word. The sweep now fails when any word's text covers two lines, on every page at 320, 390, 768, 1440, and 1920. | [/](https://lyg.elf.rolln.ai/), [/s/stories](https://lyg.elf.rolln.ai/s/stories), [/events](https://lyg.elf.rolln.ai/events) |
+| Major 2 | The five new openings repeated the scraped body two or three times. | Each body keeps only what its opening does not cover (listed in [content-edits.md](content-edits.md)). The sidebars on these pages are gone. "Keep going." links only pages the opening and body do not already link. | [/programs-1](https://lyg.elf.rolln.ai/programs-1), [/events](https://lyg.elf.rolln.ai/events), [/volunteer-opportunities](https://lyg.elf.rolln.ai/volunteer-opportunities), [/plan-your-visit](https://lyg.elf.rolln.ai/plan-your-visit), [/buy-lyg-produce](https://lyg.elf.rolln.ai/buy-lyg-produce) |
+| Major 3 | The Plan your visit H1 was 14px at 320. | It sizes to the full width with a 40px floor: 54px at 320 and 68px at 390. | [/plan-your-visit](https://lyg.elf.rolln.ai/plan-your-visit) at 320 |
+| Major 4 | The Farm stand board showed the finished 2026 season as current. | `site.json` holds the season end (Aug 12, 2026). After it the board reads "Last season, 2026", says "The 2026 market ran June 2 to August 11. 2027 dates are coming.", and labels the market day as last season's. Checked in interactions. | [/buy-lyg-produce](https://lyg.elf.rolln.ai/buy-lyg-produce) |
+| Minor 1 | H1 and H2 echoes on /the-farm, /plan-your-visit, /internship, and /volunteer-position-descriptions. | `dedupe-heads.mjs` now matches near-matches (ignores "LYG", reads "&" as "and", and "position descriptions" as "roles"). It removed 4 more headings, including "LYG Events Calendar"; the headings below moved up one level. | [/the-farm](https://lyg.elf.rolln.ai/the-farm) |
+| Minor 2 | The /internship photo repeated. | /internship now has a photo head, and the body copy of that photo is removed. | [/internship](https://lyg.elf.rolln.ai/internship) |
+| Minor 3 | Story photos left an empty band; the Garden Tour poster had a white mat. | The `<picture>` in each card is a full-height block, so photos cover the slot. Plans, drawings, and posters show whole on a sprout-green ground. | [/s/stories](https://lyg.elf.rolln.ai/s/stories) |
+| Minor 4 | Top bar links under 44px at 390. | Series bar links have 44px tap areas, and the phone Gives strip is one 44px link. Checked in interactions at 320 and 390. | [/](https://lyg.elf.rolln.ai/) at 390 |
+| Minor 5 | The phone header stack was tall at 320. | One line per bar: "Preview of LYG's site. About" and "Gives Day, Dec 8: first month matched →". | [/](https://lyg.elf.rolln.ai/) at 320 |
+| Minor 6 | The shop's last card sat alone. | Donation is a full-width row with a magenta "Give on Square" band. | [/s/shop](https://lyg.elf.rolln.ai/s/shop) |
+| Minor 7 | The impact report was a narrow text dump. | A harvest photo from LYG's photos, then two columns: Highlights and Harvest, then Programs, Events, and Volunteers and sponsors. Numbers stay in sentences. | [/impact-report](https://lyg.elf.rolln.ai/impact-report) |
+| Minor 8 | Step 1 repeated the address. | "Allow extra time: Construction is underway nearby." | [/plan-your-visit](https://lyg.elf.rolln.ai/plan-your-visit) |
+| Minor 9 | The 15 MB 2022 report PDF. | Compressed to 2.3 MB (9 pages, text kept), and the link label says so. The 15 MB copy remains in this branch's history from earlier commits. | [/previous-impact-report](https://lyg.elf.rolln.ai/previous-impact-report) |
+| Minor 10 | Visitors without JavaScript still see Gives Day content after Dec 8. | Documented in HANDOFF.md: every Gives element is also gated at build time, so any rebuild on or after Dec 9 drops it for everyone. No rebuild is scheduled. | HANDOFF.md |
+
 ## Round 1
 
 The manager ran an AI-slop and design review on the first full preview (deploy `dpl_DTYSewpHxJnN2wewigHsHeXyEgxx`). The fixes went out in commit `14879cf`, deploy `dpl_FH1pVvf2eyJZU7XXQpT96hC2U34V`, at https://lyg.elf.rolln.ai/. Round 2 is next.

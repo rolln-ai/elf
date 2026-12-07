@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Card from '../../components/Card.astro';
+import site from '../../data/site.json';
+const o = site.oldSite;
+// Payments stay on LYG's Square Online store. Each item opens its live product page.
+const items = [
+  { title: 'L.E.A.D. registration', text: 'Registration is $100 per youth. Add one for each youth and fill in their name.', href: `${o}/product/l-e-a-d-registration-cost/28`, more: '/lead', moreLabel: 'L.E.A.D.' },
+  { title: 'Green Adventures Day Camps', text: 'Pick the date of the day camp you would like. Each date is added to the cart separately.', href: `${o}/product/green-adventures-day-camps/31`, more: '/day-camps', moreLabel: 'Day camps' },
+  { title: 'Green Adventures My Little & Me', text: "Pick the date of the group you would like to join and fill in your child's name.", href: `${o}/product/green-adventures-my-little-me/32`, more: '/my-little-and-me', moreLabel: 'My Little & Me' },
+  { title: 'Program fees', text: 'Select the program for your student.', href: `${o}/product/program-fees/NZFSV4AFU5FRSR3ZHZ4FXVN6`, more: '/programs-1', moreLabel: 'Programs' },
+  { title: 'Loveland Garden Tour and Art Show', text: 'Tickets for the Garden Tour and Art Show.', href: `${o}/product/loveland-garden-tour-and-art-show/C55BZV7GWRKVZJNZBK3V6IEH`, more: '/garden-and-art-tour', moreLabel: 'Garden Tour' },
+  { title: 'Harvest Festival vendor fee', text: 'The vendor fee for the Fall Harvest Festival.', href: `${o}/product/harvest-festival-vendor-fee/J5CJE63YDYA746UM27JL4FZQ`, more: '/harvest-fall-fest', moreLabel: 'Harvest Festival' },
+  { title: 'Donation', text: 'Give any amount by card through Square.', href: site.donate.square, more: '/donate', moreLabel: 'Donate' },
+];
+---
+<Base title="Shop and payments" description="Pay for L.E.A.D. registration, day camps, My Little & Me, program fees, the Garden Tour, and vendor fees on LYG's Square store.">
+  <PageHead head="poster" title="Shop and payments." kicker="Farm stand" color="var(--carrot)" lede="Registrations, program fees, and tickets are paid on LYG's Square store. Each button opens that item's page there." />
+  <section class="sec">
+    <div class="wrap">
+      <ul class="cards" style="--cols:3">
+        {items.map((i) => <Card href={i.href} band="Pay on Square" bandColor="var(--carrot)" title={i.title} text={i.text} cta="Open on Square" level={2} />)}
+      </ul>
+      <p class="small" style="margin-top:28px">Fresh produce, eggs, honey, and flowers are sold in person: see <a href="/buy-lyg-produce">Buy LYG produce</a> and <a href="/csa-shares">CSA Farm Share</a>.</p>
+    </div>
+  </section>
+</Base>

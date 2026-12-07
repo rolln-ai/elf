@@ -1,0 +1,20 @@
+---
+// One CTA card. The whole card is the link (the heading link stretches over it),
+// with a visible label and arrow along the bottom.
+import Photo from './Photo.astro';
+interface Props { href: string; title: string; text?: string; cta?: string; meta?: string; band?: string; bandColor?: string; photo?: string; alt?: string; pos?: string; sizes?: string; tile?: string; num?: string; level?: 2 | 3 }
+const { href, title, text, cta = 'Learn more', meta, band, bandColor = 'var(--tee)', photo, alt = '', pos, sizes = '(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw', tile, num, level = 3 } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
+---
+<li>
+  <article class="card">
+    {band && <p class="card-band" style={`background:${bandColor}`}>{band}</p>}
+    {photo && <div class="card-media"><Photo name={photo} alt={alt} pos={pos} sizes={sizes} widths={[300, 460, 640, 900]} /></div>}
+    <div class="card-body">
+      {(meta || num) && <p class="card-meta">{num && <span>{num}</span>}{num && meta ? ' ' : ''}{meta}</p>}
+      <H><a href={href} data-tile={tile}>{title}</a></H>
+      {text && <p>{text}</p>}
+      <p class="go" aria-hidden="true"><span>{cta}</span><span>→</span></p>
+    </div>
+  </article>
+</li>

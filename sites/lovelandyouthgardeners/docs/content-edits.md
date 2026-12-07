@@ -1,0 +1,102 @@
+# Light edits to LYG's own words
+
+The series writing rules ban em dashes. Where LYG's migrated text used one, it now uses a colon (after a bold label) or a comma. Each change is listed here.
+
+| Page | Before | After |
+| --- | --- | --- |
+| /my-little-and-me | -   **June 5 - Tiny seeds, big dreams** — Meet seeds of every shape and size, then plant your own pot to take home. | -   **June 5 - Tiny seeds, big dreams**: Meet seeds of every shape and size, then plant your own pot to take home. |
+| /my-little-and-me | -   **July 17 - Soil is alive** — Hands in three kinds of soil, a face-to-face meeting with a worm, and soil painting. | -   **July 17 - Soil is alive**: Hands in three kinds of soil, a face-to-face meeting with a worm, and soil painting. |
+| /my-little-and-me | -   **July 31 - Roots, stems, leaves, and you** — Find every part of a plant, then taste a root, a stem, a leaf, and a flower. | -   **July 31 - Roots, stems, leaves, and you**: Find every part of a plant, then taste a root, a stem, a leaf, and a flower. |
+| /my-little-and-me | -   **August 14 -** **Buzz, flutter, sip** — Watch real pollinators at work and become bees ourselves with a pollen-carrying game. | -   **August 14 -** **Buzz, flutter, sip**: Watch real pollinators at work and become bees ourselves with a pollen-carrying game. |
+| /my-little-and-me | -   **August 28 -** **Splash — water and thirsty plants** — See water travel up a stem, practice gentle watering, and honor our precious Colorado rain. | -   **August 28 -** **Splash, water and thirsty plants**: See water travel up a stem, practice gentle watering, and honor our precious Colorado rain. |
+| /my-little-and-me | -   **September 11 -** **Cluck, peck, scratch** — Meet LYG's chickens with your grown-up, toss them their favorite treats, touch a real feather and a real egg, and take home your own handprint chicken. | -   **September 11 -** **Cluck, peck, scratch**: Meet LYG's chickens with your grown-up, toss them their favorite treats, touch a real feather and a real egg, and take home your own handprint chicken. |
+| /my-little-and-me | -   **September 25 - Harvest and taste** — Pick fresh food together, make a garden salad or salsa, and share a snack with your grown-up. | -   **September 25 - Harvest and taste**: Pick fresh food together, make a garden salad or salsa, and share a snack with your grown-up. |
+| /day-camps | -   **June 12 -** **Field naturalist** — Learn the skills real naturalists use: slow walking, sit-spots, and nature sketching. | -   **June 12 -** **Field naturalist**: Learn the skills real naturalists use: slow walking, sit-spots, and nature sketching. |
+| /day-camps | -   **June 26 -** **The underground world** — Dig a soil pit, meet the decomposers, and build a soil profile of your own | -   **June 26 -** **The underground world**: Dig a soil pit, meet the decomposers, and build a soil profile of your own |
+| /day-camps | -   **July 10 -** **Plant detectives** — Dissect real plants, race through a plant-part scavenger hunt, and make leaf rubbings | -   **July 10 -** **Plant detectives**: Dissect real plants, race through a plant-part scavenger hunt, and make leaf rubbings |
+| /day-camps | -   **July 24 - Pollinator power** — Count pollinators like a scientist on a timed transect, then build a native-bee hotel to take home. | -   **July 24 - Pollinator power**: Count pollinators like a scientist on a timed transect, then build a native-bee hotel to take home. |
+| /day-camps | -   **August 7 -** **Meet the flock** — Visit LYG's chickens, collect eggs and learn what's inside one, feed the flock their favorite treats, and learn to paint eggs. | -   **August 7 -** **Meet the flock**: Visit LYG's chickens, collect eggs and learn what's inside one, feed the flock their favorite treats, and learn to paint eggs. |
+| /day-camps | -   **August 21 -**  **Bug safari** — Catch, observe, and release arthropods while learning to tell an insect from a spider. | -   **August 21 -**  **Bug safari**: Catch, observe, and release arthropods while learning to tell an insect from a spider. |
+| /day-camps | -   **September 4 - Water-wise on the Colorado plains** — Trace water from the mountain snowpack to our garden, then shape your own mini landscape with hills, berms, and swales and see if it can catch the rain. | -   **September 4 - Water-wise on the Colorado plains**: Trace water from the mountain snowpack to our garden, then shape your own mini landscape with hills, berms, and swales and see if it can catch the rain. |
+| /day-camps | -   **September 18 -** **Farm to plate** — Harvest ingredients, make fresh salsa together, and take home tomato seeds for next year's garden. | -   **September 18 -** **Farm to plate**: Harvest ingredients, make fresh salsa together, and take home tomato seeds for next year's garden. |
+| /s/stories/what-is-an-oxymel | A commonly used oxymel is called Fire Cider – you may have seen some pre-made versions on store shelves. Traditionally, fire cider is made with fresh ingredients left to ferment/extract herbal goodness over 1 month. Here is another fun recipe we found for a quicker version! | A commonly used oxymel is called Fire Cider, you may have seen some pre-made versions on store shelves. Traditionally, fire cider is made with fresh ingredients left to ferment/extract herbal goodness over 1 month. Here is another fun recipe we found for a quicker version! |
+| /s/stories/what-is-an-oxymel | Keep in mind that this is a folk remedy, which allows for a lot of playing around with ingredients. The idea is to keep in full of fire – from there, include what you like or have and omit what you don’t want! | Keep in mind that this is a folk remedy, which allows for a lot of playing around with ingredients. The idea is to keep in full of fire, from there, include what you like or have and omit what you don’t want! |
+| /s/stories/what-is-an-oxymel | •   1/4 cup [organic horseradish root powder](https://www.mountainroseherbs.com/products/horseradish-root-powder/profile) \*\*\*(some sources mention that this can slow down thyroid activity – so be aware of your own body’s needs!) | •   1/4 cup [organic horseradish root powder](https://www.mountainroseherbs.com/products/horseradish-root-powder/profile) \*\*\*(some sources mention that this can slow down thyroid activity, so be aware of your own body’s needs!) |
+| /s/stories/what-is-an-oxymel | •   4 [organic star anise pods](https://www.mountainroseherbs.com/products/anise-star-pods/profile) \*\*\*(black licorice flavor – omit if you don’t like that) | •   4 [organic star anise pods](https://www.mountainroseherbs.com/products/anise-star-pods/profile) \*\*\*(black licorice flavor, omit if you don’t like that) |
+| /s/stories/what-is-an-oxymel | •   4 [organic whole bird’s eye chilis](https://www.mountainroseherbs.com/products/birds-eye-chili-whole/profile) \*\*\*(any pepper will do – cayenne is commonly used!) | •   4 [organic whole bird’s eye chilis](https://www.mountainroseherbs.com/products/birds-eye-chili-whole/profile) \*\*\*(any pepper will do, cayenne is commonly used!) |
+| /s/stories/what-is-an-oxymel | •   Optional: ¼ cup+ raw honey \*\*\*(this is not kid-friendly for littles under 1 when using honey – if you have a small person that likes spice!) | •   Optional: ¼ cup+ raw honey \*\*\*(this is not kid-friendly for littles under 1 when using honey, if you have a small person that likes spice!) |
+| /s/stories/what-is-an-oxymel | •     Any of these ingredients can be fresh as well – it’s OK to mix/match fresh and dried. You may want to increase the fermentation time when including fresh ingredients. | •     Any of these ingredients can be fresh as well, it’s OK to mix/match fresh and dried. You may want to increase the fermentation time when including fresh ingredients. |
+
+## Punctuation and typos
+
+Serial commas, ranges written with "to", dashes replaced with a colon, and plain typos.
+
+| Page | Before | After | Why |
+| --- | --- | --- | --- |
+| /community-programs | Jeanie Phillips or click | Jeanie Phillips, or click | serial comma |
+| /community-programs | fresh produce, products and flowers | fresh produce, products, and flowers | serial comma |
+| /contact-us | AM - 5:00 PM | AM to 5:00 PM | range |
+| /contact-us | Saturday - Sunday | Saturday and Sunday | range |
+| /contact-us | mailto:director@lovlenadyouthgardeners.org | mailto:director@lovelandyouthgardeners.org | typo in the email link |
+| /csa-shares | seeds, plants and any other | seeds, plants, and any other | serial comma |
+| /cultivating-community | Stay tuned - more details | Stay tuned: more details | dash |
+| /day-camps | **June 12 -** **Field naturalist**: | **June 12: Field naturalist.** | dash |
+| /day-camps | **June 26 -** **The underground world**: | **June 26: The underground world.** | dash |
+| /day-camps | **July 10 -** **Plant detectives**: | **July 10: Plant detectives.** | dash |
+| /day-camps | **July 24 - Pollinator power**: | **July 24: Pollinator power.** | dash |
+| /day-camps | **August 7 -** **Meet the flock**: | **August 7: Meet the flock.** | dash |
+| /day-camps | **September 4 - Water-wise on the Colorado plains**: | **September 4: Water-wise on the Colorado plains.** | dash |
+| /day-camps | **September 18 -** **Farm to plate**: | **September 18: Farm to plate.** | dash |
+| /day-camps | ages 6 - 10 | ages 6 to 10 | range |
+| /events | gardener, artist or volunteer | gardener, artist, or volunteer | serial comma |
+| /harvest-fall-fest | fall games - face painting | fall games: face painting | dash |
+| /harvest-fall-fest | Picosa Ink and more | Picosa Ink, and more | serial comma |
+| /history | a farm stand and more! | a farm stand, and more! | serial comma |
+| /internship | mentoring, counseling and clinical-type client work and advocacy | mentoring, counseling, clinical-type client work, and advocacy | serial comma |
+| /laurens-community-garden | fruit, vegetables and flowers | fruit, vegetables, and flowers | serial comma |
+| /lead | LEAD - Leadership | LEAD: Leadership | dash |
+| /lead | Stage 1 - Radicle | Stage 1: Radicle | dash |
+| /lead | Stage 2 - Shoot | Stage 2: Shoot | dash |
+| /lead | Stage 3 - Taproot | Stage 3: Taproot | dash |
+| /lead | 8 AM - 11:30 AM | 8 AM to 11:30 AM | range |
+| /my-little-and-me | **June 5 - Tiny seeds, big dreams**: | **June 5: Tiny seeds, big dreams.** | dash |
+| /my-little-and-me | **July 17 - Soil is alive**: | **July 17: Soil is alive.** | dash |
+| /my-little-and-me | **July 31 - Roots, stems, leaves, and you**: | **July 31: Roots, stems, leaves, and you.** | dash |
+| /my-little-and-me | **August 14 -** **Buzz, flutter, sip**: | **August 14: Buzz, flutter, sip.** | dash |
+| /my-little-and-me | **August 28 -** **Splash, water and thirsty plants**: | **August 28: Splash, water and thirsty plants.** | dash |
+| /my-little-and-me | **September 11 -** **Cluck, peck, scratch**: | **September 11: Cluck, peck, scratch.** | dash |
+| /my-little-and-me | **September 25 - Harvest and taste**: | **September 25: Harvest and taste.** | dash |
+| /my-little-and-me | 9:30 AM - 11:00 AM | 9:30 AM to 11:00 AM | range |
+| /my-little-and-me | Splash, water and thirsty plants | Splash, water, and thirsty plants | serial comma |
+| /participant-testimonies | **–Student Gardener** | **Student Gardener** | leading dash on a name |
+| /participant-testimonies | **–Karen Collins, Volunteer** | **Karen Collins, Volunteer** | leading dash on a name |
+| /participant-testimonies | _–_**Allison Aue | **Allison Aue | leading dash on a name |
+| /repair-to-grow-programs | ages 18 - 21 | ages 18 to 21 | range |
+| /repair-to-grow-programs | art therapy and group counseling | art therapy, and group counseling | serial comma |
+| /repair-to-grow-programs | gardening and planting techniques and social-emotional | gardening and planting techniques, and social-emotional | serial comma |
+| /repair-to-grow-programs | social-emotional learning and overall growth | social-emotional learning, and overall growth | serial comma |
+| /repair-to-grow-programs | developing business ideas and engaging | developing business ideas, and engaging | serial comma |
+| /s/stories/baseline-engineering | Site Development Application and navigating | Site Development Application, and navigating | serial comma |
+| /s/stories/golden-poppy | books and more | books, and more | serial comma |
+| /s/stories/golden-poppy | botany and herb walks | botany, and herb walks | serial comma |
+| /s/stories/horticultural-therapy | physical and / or psychological | physical, and/or psychological | serial comma |
+| /s/stories/horticultural-therapy | special education and vocational | special education, and vocational | serial comma |
+| /s/stories/phytonutrients | bones, skin and blood | bones, skin, and blood | serial comma |
+| /s/stories/phytonutrients | folate and fiber | folate, and fiber | serial comma |
+| /s/stories/phytonutrients | onions and garlic | onions, and garlic | serial comma |
+| /s/stories/raised-beds | Mac, Polly and | Mac, Polly, and | serial comma |
+| /s/stories/saying-goodbye | patient and someone | patient, and someone | serial comma |
+| /s/stories/scraping-the-site-6 | to City of Loveland - Public works division | to the City of Loveland Public Works Division | dash |
+| /s/stories/the-history | tools, seeds and plants and the County | tools, seeds, and plants, and the County | serial comma |
+| /s/stories/the-history | a bit of money, school credit and learned | a bit of money and school credit, and learned | serial comma |
+| /s/stories/winter-sowing | large snack containers or any | large snack containers, or any | serial comma |
+| /sponsorship-opportunities | and more - you can | and more: you can | dash |
+| /the-farm-garden | reduce, reuse and recycle | reduce, reuse, and recycle | serial comma |
+| /the-farm | Loveland Youth Gardeners A the proud | Loveland Youth Gardeners are the proud | typo |
+| /the-farm | a farm stand and more! | a farm stand, and more! | serial comma |
+| /wish-list | Medium, Large and Extra Large | Medium, Large, and Extra Large | serial comma |
+| /day-camps | **August 21 -**  **Bug safari**: | **August 21: Bug safari.** | dash |
+| /s/stories/phytonutrients | fruits, vegetables and the herbs | fruits, vegetables, and the herbs | serial comma |
+| /s/stories/phytonutrients | fruits, vegetables and the herbs | fruits, vegetables, and the herbs | serial comma |
+| /lead | https://sandbox.square.online/app/website/editor-frame/lead | mailto:fpm@lovelandyouthgardeners.org | link went to a Square editor sandbox |
+| /garden-and-art-tour | LYG logo image at the top of the page | removed | the logo is already in the header; the image was hot-linked from the old CDN |

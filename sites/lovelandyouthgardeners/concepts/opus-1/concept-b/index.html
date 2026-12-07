@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept B: The Stand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Figtree:wght@400;600;800&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --beet:#7E1430;
+  --beet-dk:#5E0E23;
+  --cone:#F45BAA;
+  --carrot:#F47A1F;
+  --leaf:#1E7A3A;
+  --kraft:#E9C9A0;
+  --cream:#FFF4E2;
+  --ink:#2A1212;
+  --chalk:#1F2A26;
+  --focus:#1E7A3A;
+}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--cream);color:var(--ink)}
+body{font:400 17px/1.5 "Figtree",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.hand{font-family:"Kalam",cursive;font-weight:700}
+.disp{font-family:"Shrikhand",serif;font-weight:400}
+
+.promo{display:flex;justify-content:center;align-items:center;gap:10px;height:40px;background:var(--carrot);color:var(--ink);font-weight:800;font-size:15px;text-decoration:none}
+.promo span{text-decoration:underline;text-underline-offset:3px}
+.promo b{font-weight:800}
+.bar{display:flex;align-items:center;gap:28px;height:76px;padding:0 40px;background:var(--cream);border-bottom:2.5px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:46px}
+.brand b{font:400 22px/1 "Shrikhand";color:var(--beet);max-width:220px}
+.nav{display:flex;gap:26px;margin-left:12px}
+.nav a{text-decoration:none;font-weight:800;font-size:16px}
+.cta{margin-left:auto;display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:10px;font:800 16px/1 "Figtree";text-decoration:none;border:2.5px solid var(--ink)}
+.btn.vol{background:var(--cream)}
+.btn.don{background:var(--beet);color:var(--cream);border-color:var(--beet)}
+.menu{display:none}
+
+.hero{display:grid;grid-template-columns:1fr 600px;height:calc(900px - 116px);border-bottom:2.5px solid var(--ink)}
+.field{position:relative;background:var(--beet);color:var(--cream);padding:44px 56px 40px;display:flex;flex-direction:column}
+.eyebrow{font-size:20px;color:var(--kraft)}
+h1{font:400 74px/1.06 "Shrikhand";letter-spacing:-.005em;margin:10px 0 24px}
+h1 .u{display:inline-block;line-height:.86;padding-bottom:.12em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C 40 5, 90 4, 130 9 S 185 15, 197 7' fill='none' stroke='%23F45BAA' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") left bottom/100% .26em no-repeat}
+.lede{font-size:20px;line-height:1.5;max-width:560px;color:#FBE7E0}
+.crates{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:auto}
+.crate{position:relative;display:flex;flex-direction:column-reverse;justify-content:center;height:96px;padding:12px 70px 12px 20px;background:var(--kraft);color:var(--ink);border:2.5px solid var(--ink);border-radius:8px;text-decoration:none;transition:transform .15s}
+.crate::before{content:"";position:absolute;top:10px;bottom:10px;right:62px;border-left:2px dashed rgba(42,18,18,.35)}
+.crate:hover{transform:translateY(-4px) rotate(-1deg)}
+.crate small{font:700 15px "Kalam";margin-top:2px;color:#5a3a2a}
+.crate b{font:400 27px/1.05 "Shrikhand"}
+.crate .go{position:absolute;right:14px;top:50%;margin-top:-17px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--cream);font-weight:800}
+
+.hero{position:relative}
+.photo{position:relative;overflow:hidden;background:var(--kraft)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.tag{position:absolute;right:30px;bottom:34px;width:190px;padding:16px 16px 14px 30px;background:var(--cream);border:2.5px solid var(--ink);border-radius:6px 22px 22px 6px;transform:rotate(-5deg);box-shadow:4px 4px 0 var(--ink)}
+.tag::before{content:"";position:absolute;left:10px;top:50%;width:11px;height:11px;margin-top:-6px;border:2.5px solid var(--ink);border-radius:50%;background:var(--kraft)}
+.tag b{display:block;font:400 20px/1.05 "Shrikhand";color:var(--beet)}
+.tag span{display:block;font:700 15px/1.25 "Kalam";margin-top:6px}
+
+.token{position:absolute;left:calc(100% - 600px - 74px);top:430px;width:148px;height:148px;z-index:2;transform:rotate(-14deg)}
+.token circle.o{fill:var(--cone);stroke:var(--ink);stroke-width:3}
+.token circle.i{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:3 4}
+.token text{font:800 12.5px "Figtree";letter-spacing:.16em;fill:var(--ink)}
+.token .big{font:400 30px "Shrikhand";letter-spacing:0;fill:var(--ink)}
+@media (prefers-reduced-motion:no-preference){
+  .token{animation:spin 30s linear infinite}
+  @keyframes spin{from{transform:rotate(-14deg)}to{transform:rotate(346deg)}}
+  .token:hover{animation-play-state:paused}
+}
+
+section{padding:96px 40px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:32px}
+h2{font:400 64px/1 "Shrikhand";color:var(--beet)}
+.head p{max-width:440px;font-size:18px}
+.shelf{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.item{display:flex;flex-direction:column;background:#fff;border:2.5px solid var(--ink);border-radius:10px;overflow:hidden;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.item:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--ink)}
+.item img,.item .ph{width:100%;aspect-ratio:1;object-fit:cover;border-bottom:2.5px solid var(--ink)}
+.item .ph{display:grid;place-items:center;text-align:center;padding:16px;background:repeating-linear-gradient(-45deg,#F3E6D1 0 12px,#EBDCC3 12px 24px);font:800 14px "Figtree";color:#6a4a3a}
+.item .lbl{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.item b{font:400 22px/1 "Shrikhand"}
+.item span{font:700 15px/1.25 "Kalam";color:#5a3a2a}
+.item .go{margin-top:auto;padding-top:8px;font-weight:800;font-size:15px}
+
+.board{display:grid;grid-template-columns:1.1fr .9fr;gap:0;border:2.5px solid var(--ink);border-radius:14px;overflow:hidden}
+.chalk{background:var(--chalk);color:#F4F1E8;padding:44px 48px}
+.chalk h2{color:#F4F1E8;font-size:54px}
+.chalk ul{list-style:none;padding:0;margin-top:24px}
+.chalk li{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:16px 0;border-top:2px dashed rgba(244,241,232,.35)}
+.chalk li:last-child{border-bottom:2px dashed rgba(244,241,232,.35)}
+.chalk .when{font:700 24px/1.2 "Kalam";color:#FFC79E}
+.chalk .what{font-size:17px}
+.chalk .what b{display:block;font-size:19px;font-weight:800}
+.board .pic{position:relative;min-height:520px}
+.board .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.note{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;margin-top:24px;padding:22px 28px;background:var(--cone);border:2.5px solid var(--ink);border-radius:14px}
+.note .disp{font-size:30px;line-height:1.05}
+.btn.ink{background:var(--ink);color:var(--cream)}
+footer{margin-top:96px;padding:28px 40px 40px;border-top:2.5px solid var(--ink);display:flex;justify-content:space-between;font-size:14px}
+
+@media (max-width:600px){
+  body{font-size:16px}
+  .promo{height:34px;font-size:13.5px}
+  .bar{height:64px;padding:0 14px;gap:8px}
+  .brand img{height:38px}
+  .brand b,.nav{display:none}
+  .cta{gap:6px}
+  .btn{min-height:44px;padding:0 15px;font-size:15px}
+  .menu{display:inline-grid;place-items:center;width:44px;height:44px;border:2.5px solid var(--ink);border-radius:10px;background:var(--cream);font:800 18px/1 "Figtree"}
+  .hero{display:flex;flex-direction:column;height:auto}
+  .field{padding:18px 16px 16px}
+  .eyebrow{font-size:16px}
+  h1{font-size:38px;line-height:1.04;margin:4px 0 10px}
+  .lede{font-size:16px}
+  .lede .long{display:none}
+  .mphoto{position:relative;display:block;height:280px;margin:14px 0 14px;border:2.5px solid var(--cream);border-radius:12px;overflow:hidden}
+  .mphoto img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+  .mphoto .tag{right:10px;bottom:10px;width:132px;padding:10px 10px 10px 24px;box-shadow:3px 3px 0 var(--ink)}
+  .mphoto .tag b{font-size:15px}.mphoto .tag span{font-size:12.5px}
+  .mphoto .tag::before{left:7px;width:9px;height:9px}
+  .photo,.token{display:none}
+  .crates{grid-template-columns:1fr 1fr;gap:10px;margin-top:0}
+  .crate{height:66px;padding:8px 46px 8px 12px}
+  .crate::before{right:40px}
+  .crate small{display:none}
+  .crate b{font-size:19px}
+  .crate .go{width:28px;height:28px;right:7px;margin-top:-14px}
+  section{padding:64px 16px 0}
+  .head{display:block}
+  h2{font-size:40px;margin-bottom:10px}
+  .shelf{grid-template-columns:1fr 1fr;gap:12px}
+  .board{grid-template-columns:1fr}
+  .chalk{padding:28px 20px}
+  .chalk h2{font-size:38px}
+  .chalk li{grid-template-columns:1fr;gap:4px}
+  .board .pic{min-height:280px}
+  .note{grid-template-columns:1fr;gap:12px}
+  footer{flex-direction:column;gap:8px;padding:24px 16px}
+}
+@media (min-width:601px){ .mphoto,.promo .m{display:none} }
+@media (max-width:600px){ .promo .d{display:none} }
+</style>
+</head>
+<body>
+<a class="promo" href="#"><b class="d">Colorado Gives Day is December 8.</b><b class="m">Colorado Gives Day, Dec 8:</b> <span class="d">Start a monthly gift and your first month is matched.</span><span class="m">first month matched</span></a>
+<header class="bar">
+  <a class="brand" href="#"><img src="assets/mark.png" alt="Loveland Youth Gardeners logo: four hands holding a carrot, a coneflower, greens, and a beet"><b>Loveland Youth Gardeners</b></a>
+  <nav class="nav" aria-label="Main"><a href="#">Farm Stand</a><a href="#">Programs</a><a href="#">Visit the Farm</a><a href="#">Events</a><a href="#">About</a></nav>
+  <div class="cta"><a class="btn vol" href="#">Volunteer</a><a class="btn don" href="#">Donate</a><button class="menu" aria-label="Menu">&#9776;</button></div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="field">
+    <p class="eyebrow hand">Since 1996 &middot; Loveland, Colorado</p>
+    <h1>Grown by Loveland <span class="u">teens.</span> Sold by them, too.</h1>
+    <p class="lede">Loveland Youth Gardeners is a youth-led farm for kids and teens in Loveland and Larimer County. <span class="long">They plant it, pick it, and run the stand.</span></p>
+    <a class="mphoto" href="#"><img src="assets/bouquet-m.jpg" alt="A smiling young man in a yellow tee holds a jar of sunflowers and amaranth at the farm">
+      <span class="tag"><b>Fresh cut flowers</b><span>from the Good Enough Farm</span></span></a>
+    <div class="crates">
+      <a class="crate" href="#"><small>Honey, eggs, veggies</small><b>Farm Stand</b><span class="go" aria-hidden="true">&rarr;</span></a>
+      <a class="crate" href="#"><small>Farm work days</small><b>Volunteer</b><span class="go" aria-hidden="true">&rarr;</span></a>
+      <a class="crate" href="#"><small>L.E.A.D. and camps</small><b>Programs</b><span class="go" aria-hidden="true">&rarr;</span></a>
+      <a class="crate" href="#"><small>Tours and directions</small><b>Visit the Farm</b><span class="go" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+  <div class="photo">
+    <img src="assets/bouquet.jpg" alt="A smiling young man in a yellow tee holds a jar of sunflowers and amaranth at the farm">
+    <div class="tag"><b>Fresh cut flowers</b><span>from the Good Enough Farm</span></div>
+  </div>
+    <svg class="token" viewBox="0 0 160 160" role="img" aria-label="Farm token">
+      <defs><path id="ring" d="M80 80 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0"/></defs>
+      <circle class="o" cx="80" cy="80" r="76"/><circle class="i" cx="80" cy="80" r="46"/>
+      <text><textPath href="#ring">FARM TOKEN &#183; GOOD ENOUGH FARM &#183; LYG &#183;</textPath></text>
+      <text class="big" x="80" y="92" text-anchor="middle">LYG</text>
+    </svg>
+</div>
+
+<section>
+  <div class="head">
+    <h2>On the stand.</h2>
+    <p><span class="hand" style="font-size:22px">Tokens! Tokens! Tokens!</span><br>Cash in your farm tokens, or just stop by. Everything here was grown by our youth.</p>
+  </div>
+  <div class="shelf">
+    <a class="item" href="#"><img src="assets/honey.jpg" alt="Honeybees on a comb frame from the farm hives"><div class="lbl"><b>Honey</b><span>from our own hives</span><span class="go">See stand days &rarr;</span></div></a>
+    <a class="item" href="#"><img src="assets/eggs.jpg" alt="Two smiling kids each hold a red hen from the farm flock"><div class="lbl"><b>Eggs</b><span>from the farm flock</span><span class="go">See stand days &rarr;</span></div></a>
+    <a class="item" href="#"><img src="assets/veg.jpg" alt="Bags of peppers, tomatoes, and greens from the harvest"><div class="lbl"><b>Vegetables</b><span>picked that week</span><span class="go">See stand days &rarr;</span></div></a>
+    <a class="item" href="#"><img src="assets/flowers.jpg" alt="Sunflowers and zinnias in jars on a table"><div class="lbl"><b>Cut flowers</b><span>bouquets by the jar</span><span class="go">See stand days &rarr;</span></div></a>
+    <a class="item" href="#"><div class="ph" role="img" aria-label="Photo needed">PHOTO NEEDED<br>Herbs at the stand</div><div class="lbl"><b>Herbs</b><span>culinary and medicinal</span><span class="go">See stand days &rarr;</span></div></a>
+    <a class="item" href="#"><img src="assets/carrots.jpg" alt="A bunch of rainbow carrots held over a row"><div class="lbl"><b>CSA shares</b><span>coming soon, get on the list</span><span class="go">Join the list &rarr;</span></div></a>
+  </div>
+</section>
+
+<section>
+  <div class="board">
+    <div class="chalk">
+      <h2>Find us.</h2>
+      <ul>
+        <li><span class="when">Tuesdays<br>9 am to 1 pm</span><span class="what"><b>Farmers Market at JAX</b>2665 W Eisenhower Blvd, Loveland. Or until we run out of produce.</span></li>
+        <li><span class="when">Wednesdays and Thursdays</span><span class="what"><b>Farm stand at the farm</b>2500 E. 1st Street. Summer, starting after the first June harvest.</span></li>
+        <li><span class="when">Sept 26</span><span class="what"><b>Fall Harvest Festival</b>Save the date. Details on the events page.</span></li>
+        <li><span class="when">June 2027</span><span class="what"><b>Garden Tour &amp; Art Show</b>The 23rd annual Loveland Garden Tour &amp; Art Show.</span></li>
+      </ul>
+    </div>
+    <div class="pic"><img src="assets/market.jpg" alt="The youth crew smiles behind their farmers market table under a blue tent"></div>
+  </div>
+  <div class="note">
+    <span class="disp">Buy a CSA share, pay a student.</span>
+    <span>CSA money helps pay L.E.A.D. students' stipends, seeds, and plants for the farm.</span>
+    <a class="btn ink" href="#">Get CSA news &rarr;</a>
+  </div>
+</section>
+</main>
+<footer><span>Loveland Youth Gardeners &middot; 2500 E. 1st Street, Loveland, CO &middot; 970-235-0021</span><span>Concept B comp, not the built site</span></footer>
+</body>
+</html>

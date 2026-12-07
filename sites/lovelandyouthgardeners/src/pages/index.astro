@@ -1,0 +1,269 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Heading from '../components/Heading.astro';
+import Card from '../components/Card.astro';
+import Flag from '../components/Flag.astro';
+import jobs from '../data/jobs.json';
+import site from '../data/site.json';
+import { stories } from '../data/stories';
+const latest = (await stories()).slice(0, 3);
+const givesOn = Date.now() < Date.parse(site.givesDay.until);
+---
+<Base title={site.name}>
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero-copy">
+      <p class="kicker"><Flag /> Good Enough Farm, Loveland, Colorado</p>
+      <h1 class="hero-h" id="hero-h">Loveland youth <span class="mark">run<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 4, 120 3, 197 9 M 20 17 C 80 11, 140 12, 186 15" /></svg></span> this farm.</h1>
+      <p class="lede">Kids and teens from Loveland and Larimer County grow food, keep bees, raise chickens, and learn job skills on a youth-led farm.</p>
+      <div class="picker" data-picker>
+        <p class="picker-label" id="pick-l">Pick a farm job</p>
+        <div class="tag">
+          <div class="tag-head"><strong>HELLO</strong><span>my job on the farm is</span></div>
+          <div class="tag-body"><span class="tag-word" data-job-word aria-live="polite">{jobs[0].name}</span><a href="#jobs">See where it leads <span aria-hidden="true">↓</span></a></div>
+        </div>
+        <div class="chips" data-chips aria-labelledby="pick-l">
+          {jobs.map((j) => <a class="chip" href={`#job-${j.id}`} data-job={j.id} data-name={j.name} data-on={j.id === 'grow' ? '' : undefined}><small aria-hidden="true">{j.num}</small>{j.name}</a>)}
+        </div>
+      </div>
+    </div>
+    <figure class="hero-photo">
+      <Photo name="20220810-105356-1669231896.jpg" alt="A crew of LYG youth and staff in teal shirts, holding flowers under the orange shade sails at the farm." pos="50% 42%" eager sizes="(max-width: 820px) 100vw, 58vw" widths={[420, 640, 900, 1200, 1400]} />
+      <svg class="hero-pennant" viewBox="0 0 214 92" aria-hidden="true"><path d="M2 2 H212 L184 46 L212 90 H2 Z" fill="#C8137E" stroke="#0C2B33" stroke-width="3" stroke-linejoin="round"/><text x="16" y="42" fill="#FFFBF4" font-family="Unbounded, sans-serif" font-weight="900" font-size="22">LYG CREW</text><text x="16" y="68" fill="#FFFBF4" font-family="Figtree, sans-serif" font-weight="800" font-size="14" letter-spacing="1.5">SINCE 1996</text></svg>
+      <figcaption class="cap">The crew under the shade sails, Good Enough Farm</figcaption>
+    </figure>
+    <nav class="hero-paths" aria-label="Quick links">
+      <a href="/programs-1">Programs <span aria-hidden="true">→</span></a>
+      <a href="/plan-your-visit">Visit the farm <span aria-hidden="true">→</span></a>
+      <a href="/buy-lyg-produce">Farm stand <span aria-hidden="true">→</span></a>
+    </nav>
+  </section>
+
+  <section class="sec" id="jobs" aria-labelledby="jobs-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <Heading text="Every job leads somewhere." mark="somewhere" markColor="var(--tee)" id="jobs-h" size="l" />
+        <p>Pick a job and see where it starts: a program for kids or teens, a shift for grown-ups, or a way to buy what the crew grows.</p>
+      </div>
+      <ul class="cards cards-6">
+        {jobs.map((j) => <Card href={`#job-${j.id}`} tile={j.id} num={j.num} title={j.name} text={j.line} cta="See paths" photo={j.photo} alt={j.alt} pos={j.pos} sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 16vw" />)}
+      </ul>
+      {jobs.map((j) => (
+        <section class="job-panel on-ink" id={`job-${j.id}`} data-panel={j.id} aria-labelledby={`job-${j.id}-h`}>
+          <div class="tag" aria-hidden="true">
+            <div class="tag-head"><strong>HELLO</strong><span>my job on the farm is</span></div>
+            <div class="tag-body"><span class="tag-word">{j.name}</span></div>
+          </div>
+          <div>
+            <h3 class="job-panel-h" id={`job-${j.id}-h`}>Where {j.name} leads</h3>
+            <ul class="paths">
+              {j.paths.map((p) => (
+                <li>
+                  <span class="who">{p.who}</span>
+                  <div><b>{p.title}</b><p>{p.text}</p></div>
+                  <a class="btn" href={p.href}>{p.cta} <span aria-hidden="true">→</span></a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="motto-h">
+    <figure class="portrait rule-top">
+      <Photo name="2023-02-08-09-00-12-1675872032.jpg" alt="A big group of young adults and staff, some in costumes, holding seedlings in front of the hoop house." pos="50% 42%" sizes="100vw" widths={[480, 800, 1100, 1400]} />
+      <figcaption class="cap">Community Connections, a Repair to Grow program, at the hoop house</figcaption>
+    </figure>
+    <div class="sec on-carrot rule-top">
+      <div class="wrap">
+        <div class="motto">
+          <Heading text="It doesn't have to be perfect. It just has to be good enough." mark="enough." markColor="var(--tag)" id="motto-h" size="xl" />
+          <div class="motto-aside">
+            <p class="kicker">The farm motto</p>
+            <p>In 2021, an old, abandoned BMX track became a 0.6 acre, wheelchair accessible teaching farm, built bit by bit. Now LYG reminds its youth that on this farm, they are good enough, just as they are.</p>
+          </div>
+        </div>
+        <ul class="cards" style="--cols:3;margin-top:clamp(32px,5vw,64px)">
+          <Card href="/plan-your-visit" title="Visit the farm" text="2500 East 1st Street. Park at the Boys & Girls Club and walk south." cta="Plan your visit" photo="pxl-20260307-185532811-1780518844.jpg" alt="Volunteers and families in front of the new greenhouse." pos="40% 50%" />
+          <Card href="/buy-lyg-produce" title="Farm stand" text="Honey, eggs, vegetables, fruit, herbs, and fresh cut flowers." cta="Buy LYG produce" photo="2023-11-30-15-08-18-1701382115.jpg" alt="A curly-haired teen in a teal LYG shirt giving a thumbs up in the garden." pos="50% 25%" />
+          <Card href="/community-programs" title="Tours and field trips" text="Meet the chickens and bees, hold worms, and taste what's in season." cta="Book a visit" photo="2025-02-05-12-23-07-1738783414.jpg" alt="Two beekeepers working at a hive." pos="30% 50%" />
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec on-ink" aria-labelledby="season-h">
+    <div class="wrap season">
+      <div>
+        <p class="kicker"><Flag /> The season sheet</p>
+        <Heading text="What happens here." id="season-h" size="l" cols={2.5} />
+        <p class="lede" style="margin-top:18px">LYG runs a youth-led urban farm where young people learn new skills, form healthy connections, and spend restorative time in nature. Programs use therapeutic horticulture to build life skills, teamwork, and a habit of giving back.</p>
+        <p style="margin-top:22px"><a class="btn" href="/impact-report">Read the impact report <span aria-hidden="true">→</span></a></p>
+      </div>
+      <ul class="roster">
+        <li><b>550</b><span>young people in 2025, across programs, tours, and outreach.</span></li>
+        <li><b>2,000+</b><span>young people since the first seeds went in, May 1996.</span></li>
+        <li><b>383</b><span>program hours in 2024, for 200 youth across all programs.</span></li>
+        <li><b>~100</b><span>Nearly 100 volunteers at the farm this year, from five organizations and on their own.</span></li>
+        <li><b>85%</b><span>of the youth's summer produce goes to the community, with CSU's Grow & Give program.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="crew-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <Heading text="Join a crew." id="crew-h" size="l" />
+        <p>Four ways in, from first-time campers to teens getting ready for work, plus a place for every grown-up who wants to help.</p>
+      </div>
+      <ul class="cards cards-4">
+        <Card href="/lead" band="Teens" title="L.E.A.D." meta="Ages 14 to 21, summer" text="Leadership exploration and development: grow your own bed, lead a team, and build job skills." cta="See L.E.A.D." photo="2023-11-30-14-56-32-1701381406.jpg" alt="A young man in a yellow tee holding a bouquet of sunflowers and amaranth." pos="50% 30%" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+        <Card href="/green-adventures" band="Kids" bandColor="var(--sprout)" title="Green Adventures" meta="Ages 3 to 10" text="Day camps for ages 6 to 10, and My Little & Me for ages 3 to 5 with a grown-up." cta="See Green Adventures" photo="2025-02-05-15-12-23-1738793555.jpg" alt="A boy in a tie-dye shirt smiling and holding a paper craft." pos="50% 30%" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+        <Card href="/repair-to-grow" band="Partners" bandColor="var(--carrot)" title="Repair to Grow" meta="Larimer County agencies" text="Small horticultural therapy programs, made for the youth each partner serves." cta="See Repair to Grow" photo="2025-04-09-10-45-24-1744217169.jpg" alt="A group in the hoop house with seed trays." sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+        <Card href="/volunteer-opportunities" band="Grown-ups" bandColor="var(--cone);color:var(--tag)" title="Volunteer" meta="Volunteers, groups, experts" text="Mentor youth, join a farm work day, bring your team, or teach a skill." cta="Sign up" photo="20220811-102700-1675876655.jpg" alt="Two smiling volunteers in green LYG shirts at the farm." pos="50% 35%" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+      </ul>
+      <p class="note">Registration for 2027 Day Camps and My Little & Me starts Jan 1. L.E.A.D. registration opens March 30.</p>
+    </div>
+  </section>
+
+  <section class="sec on-peach rule-top" aria-labelledby="dates-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <Heading text="On the calendar." id="dates-h" size="l" />
+        <p>Dates and details can change. Check the day before you come, or email the office.</p>
+      </div>
+      <ul class="cards cards-4">
+        {givesOn && <Card href="/donate" meta="Dec 8, 2026" title="Colorado Gives Day" text="Make a recurring gift on Dec 8 and Colorado Gives will match your first month." cta="Give" />}
+        <Card href="/day-camps" meta="From Jan 1, 2027" title="Camp registration" text="Registration opens for 2027 Green Adventures Day Camps and My Little & Me." cta="See camps" />
+        <Card href="/lead" meta="March 30, 2027" title="L.E.A.D. registration" text="Registration for L.E.A.D. opens on March 30, each year." cta="See L.E.A.D." />
+        <Card href="/garden-and-art-tour" meta="June 2027" title="Garden Tour & Art Show" text="The 23rd annual tour. Details are coming soon." cta="See the tour" />
+        {!givesOn && <Card href="/harvest-fall-fest" meta="Fall 2027" title="Fall Harvest Festival" text="Information for 2027 will be announced." cta="See the festival" />}
+      </ul>
+      <p class="note"><a href="/events">All events and the calendar <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <section class="sec quote-sec rule-top" aria-labelledby="quote-h">
+    <div class="wrap">
+      <h2 class="sr-only" id="quote-h">In a student's words</h2>
+      <figure class="big-quote">
+        <blockquote>
+          <p>“I came here with a charcoal black thumb… I come away with a tank full of self esteem, a bag filled with smiles, a brain bursting full of ideas, an eye for nature's beauty, a lush green thumb, and a bundle of friends.”</p>
+        </blockquote>
+        <figcaption>A student gardener, from <a href="/participant-testimonies">LYG's participant testimonials</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec on-tee rule-top" aria-labelledby="stories-h" style="padding-bottom:clamp(56px,8vw,104px)">
+    <div class="wrap">
+      <div class="sec-head">
+        <Heading text="News from the garden." mark="garden." markColor="var(--tag)" id="stories-h" size="l" />
+        <p><a href="/s/stories">All stories <span aria-hidden="true">→</span></a></p>
+      </div>
+      <ul class="cards">
+        {latest.map((s) => <Card href={s.href} meta={s.date} title={s.title} text={s.excerpt} cta="Read the story" photo={s.photo} alt={s.alt} />)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec on-beet rule-top" aria-labelledby="give-h">
+    <div class="wrap give">
+      <div>
+        <Heading text="Back the crew." id="give-h" size="xl" />
+        <p class="lede" style="margin-top:16px">At LYG, they say they "grow kids by growing plants." Donors make it possible for all interested youth to take part.{givesOn && <Fragment> Colorado Gives Day is Dec 8: a recurring gift made that day gets its first month matched.</Fragment>}</p>
+      </div>
+      <div class="give-btns">
+        <a class="btn" href={site.donate.coloradoGives}>Give on Colorado Gives <span aria-hidden="true">→</span></a>
+        <a class="btn" href={site.donate.paypal}>Give with PayPal <span aria-hidden="true">→</span></a>
+        <a class="btn" href={site.donate.roundup}>Round up your change <span aria-hidden="true">→</span></a>
+        <a class="btn" href="/bloom-boosters">Give monthly: Bloom Boosters <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 604px) minmax(0, 1fr); grid-template-rows: 1fr auto; max-width: 1920px; margin: 0 auto; border-bottom: 3px solid var(--ink); min-height: min(780px, calc(100svh - 124px)); }
+  .hero-copy { grid-row: 1 / 3; background: var(--tee); padding: clamp(28px, 3.4vw, 48px) clamp(20px, 3.8vw, 56px) clamp(28px, 3vw, 40px); display: flex; flex-direction: column; border-right: 3px solid var(--ink); }
+  .hero-h { font: 900 min(62px, calc((min(100vw, 1440px) * 0.42 - 112px) / 7.9))/1.13 var(--display); text-transform: uppercase; letter-spacing: -.01em; margin: 20px 0; --mark: var(--tag); }
+  .hero-photo { position: relative; overflow: hidden; background: var(--peach); min-height: 420px; }
+  .hero-photo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-pennant { position: absolute; top: 22px; right: 26px; width: clamp(150px, 15vw, 214px); }
+  .hero-paths { display: none; }
+  .picker { margin-top: auto; padding-top: 24px; display: grid; grid-template-columns: minmax(200px, 236px) 1fr; gap: 18px 22px; align-items: end; }
+  .picker-label { grid-column: 1 / -1; font: 700 13px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; margin-bottom: -6px; }
+  .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .chip { display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 11px; min-width: 0; border: 2px solid var(--ink); border-radius: 10px; background: var(--tag); font: 800 16px/1 var(--text); text-decoration: none; color: var(--ink); }
+  .chip small { font: 700 11px/1 var(--display); opacity: .75; }
+  .chip:hover { background: var(--peach); }
+  .chip[data-on], .chip[aria-checked="true"] { background: var(--ink); color: var(--tag); }
+  .chip[data-on] small, .chip[aria-checked="true"] small { opacity: 1; color: var(--sprout); }
+  .chip:focus-visible { outline-color: var(--ink); outline-offset: 2px; box-shadow: 0 0 0 6px var(--tag); }
+  @media (max-width: 1100px) {
+    .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .hero-h { font-size: min(52px, calc((50vw - 72px) / 7.9)); }
+    .picker { grid-template-columns: minmax(0, 1fr); }
+    .picker .tag { width: 236px; }
+  }
+  @media (max-width: 820px) {
+    .hero { display: flex; flex-direction: column; min-height: 0; }
+    .hero-photo { order: -2; min-height: 0; aspect-ratio: 3 / 2; max-height: 62vh; border-bottom: 3px solid var(--ink); }
+    .hero-paths { order: -1; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 3px solid var(--ink); background: var(--tag); }
+    .hero-paths a { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 4px; font: 800 14px/1.15 var(--text); text-decoration: none; text-align: center; padding: 4px; }
+    .hero-paths a + a { border-left: 2px solid var(--ink); }
+    .hero-copy { border-right: 0; padding: 20px var(--gutter) 24px; }
+    .hero-h { font-size: min(52px, calc((100vw - 2 * var(--gutter)) / 7.9)); line-height: 1.1; margin: 12px 0 10px; }
+    .hero-pennant { display: none; }
+    .picker { margin-top: 18px; padding-top: 0; gap: 12px; }
+    .picker .tag { order: 3; margin: 10px auto 0; }
+    .chips { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .chip { min-height: 46px; padding: 0 10px; font-size: 16px; justify-content: center; }
+  }
+  @media (max-width: 420px) { .hero-photo { aspect-ratio: 390 / 250; } }
+
+  .job-panel { margin-top: 24px; border-radius: 20px; display: grid; grid-template-columns: 280px 1fr; gap: clamp(28px, 4vw, 56px); padding: clamp(24px, 3.4vw, 44px) clamp(18px, 3.6vw, 52px); align-items: center; }
+  .job-panel:focus { outline: none; }
+  .job-panel .tag { box-shadow: 6px 6px 0 var(--tee); }
+  .job-panel-h { font: 700 15px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--sprout); margin-bottom: 10px; }
+  .paths { list-style: none; }
+  .paths li { display: grid; grid-template-columns: 150px 1fr auto; gap: 8px 24px; align-items: center; padding: 18px 0; border-top: 2px solid rgba(255, 251, 244, .3); }
+  .paths li:last-child { border-bottom: 2px solid rgba(255, 251, 244, .3); }
+  .who { font: 800 13px/1.25 var(--text); letter-spacing: .06em; text-transform: uppercase; }
+  .paths b { display: block; font: 900 clamp(19px, 1.8vw, 24px)/1.1 var(--display); margin-bottom: 4px; }
+  .paths p { font-size: 16px; line-height: 1.42; }
+  .paths .btn { min-width: 190px; }
+  @media (max-width: 900px) {
+    .job-panel { grid-template-columns: minmax(0, 1fr); }
+    .job-panel .tag { width: 236px; margin: 0 auto; }
+    .paths li { grid-template-columns: minmax(0, 1fr); }
+    .paths .btn { width: 100%; margin-top: 8px; }
+  }
+
+  .portrait { position: relative; margin: 0; }
+  .portrait :global(img) { width: 100%; height: clamp(300px, 48vw, 720px); object-fit: cover; }
+  .motto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 380px); gap: 28px 56px; align-items: end; }
+  .motto :global(h2) { --size: 100px; font-size: min(100px, calc((min(100vw, 1440px) - 2 * var(--gutter) - 436px) / 9)); }
+  .motto-aside { font-size: clamp(17px, 1.5vw, 19px); }
+  .motto-aside .kicker { margin-bottom: 10px; }
+  @media (max-width: 960px) {
+    .motto { grid-template-columns: minmax(0, 1fr); }
+    .motto :global(h2) { font-size: min(64px, calc((100vw - 2 * var(--gutter)) / 9.5)); }
+  }
+
+  .season { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 40px clamp(32px, 6vw, 96px); align-items: start; }
+  .season .roster b { color: var(--sprout); }
+  @media (max-width: 960px) { .season { grid-template-columns: minmax(0, 1fr); } }
+
+  .note { margin-top: 22px; font: 600 16px/1.45 var(--text); }
+  .quote-sec { background: var(--tag); }
+  .big-quote blockquote p { font: 800 clamp(24px, 3.2vw, 44px)/1.22 var(--text); max-width: 28em; text-wrap: pretty; }
+  .big-quote figcaption { margin-top: 18px; font: 600 16px/1.4 var(--text); }
+  .give { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 380px); gap: 32px 56px; align-items: center; }
+  .give-btns { display: grid; gap: 12px; }
+  .give-btns .btn { justify-content: space-between; }
+  @media (max-width: 860px) { .give { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 400px) { .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

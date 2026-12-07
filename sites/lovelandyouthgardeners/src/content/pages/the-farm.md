@@ -1,0 +1,128 @@
+---
+title: "The Farm"
+description: "Loveland Youth Gardeners Good Enough Farm wheelchair teaching chickens bees medicinal culinary gardens student raised beds stand"
+oldPath: "/the-farm"
+video: "https://www.youtube.com/embed/q4bcoU96hTY?controls=0&start=0&autoplay=0&modestbranding=1"
+---
+
+![](../../assets/lyg/2023-05-08-11-06-52-1683565627.jpg)
+
+<p class="btn-row"><a class="btn" href="/the-farm#TEQDmK">Watch How Our Farm Was Built Here <span aria-hidden="true">→</span></a></p>
+
+## LYG Good Enough Farm
+
+**Welcome to our youth-led farm!** Loveland Youth Gardeners are the proud stewards of a 0.6 acre piece of land that neighbors the Loveland Boys & Girls Club and City of Loveland’s Willow Bend Park. In 2021, we took an old, abandoned BMX track and turned it into a beautiful wheelchair accessible teaching farm that hosts chickens, bees, medicinal and culinary gardens, production rows, student raised beds, a farm stand, and more!
+
+Stop By and Say Hi! The farm is located at 2500 E. 1st Street in Loveland, Colorado. Park at the Boys and Girls Club and walk south to our farm.
+
+<p class="btn-row"><a class="btn" href="/contact-us">See our map <span aria-hidden="true">→</span></a></p>
+
+<p class="btn-row"><a class="btn" href="/plan-your-visit">Visit us <span aria-hidden="true">→</span></a></p>
+
+### This year, we have had nearly 100 volunteers from Five different organizations and individually at the farm!!
+
+![](../../assets/lyg/img-8217-1780515923.jpg)
+
+![](../../assets/lyg/2026-06-03-13-53-38-1780516427.jpg)
+
+![](../../assets/lyg/img-8204-1780515863.jpg)
+
+![](../../assets/lyg/2026-06-03-13-52-01-1780516331.jpg)
+
+![](../../assets/lyg/2026-06-03-13-51-43-1780516312.jpg)
+
+![](../../assets/lyg/2026-06-03-13-51-27-1780516299.jpg)
+
+![](../../assets/lyg/2026-06-03-13-51-14-1780516283.jpg)
+
+![](../../assets/lyg/img-8277-1780516047.jpg)
+
+![](../../assets/lyg/2026-06-03-13-50-57-1780516268.jpg)
+
+![](../../assets/lyg/pxl-20260404-175208877-1780517478.jpg)
+
+![](../../assets/lyg/img-20260501-104826-1-1780516650.jpg)
+
+![](../../assets/lyg/pxl-20260508-175013541-1-1780516679.jpg)
+
+![](../../assets/lyg/2026-06-03-14-23-54-1780518247.jpg)
+
+![](../../assets/lyg/pxl-20260404-173702598-1-1780517875.jpg)
+
+![](../../assets/lyg/img-20260603-142525-5-1780518528.jpg)
+
+![](../../assets/lyg/img-20260603-142525-13-1780518528.jpg)
+
+![](../../assets/lyg/img-20260603-142525-6-1780518528.jpg)
+
+![](../../assets/lyg/pxl-20260307-185532811-1780518844.jpg)
+
+![](../../assets/lyg/2026-06-03-14-34-29-1780518879.jpg)
+
+![](../../assets/lyg/2026-06-03-14-34-43-1780518892.jpg)
+
+![](../../assets/lyg/20230818-103041-1692559659.jpg)
+
+### Program beds
+
+![](../../assets/lyg/20230818-103314-1692560933.jpg)
+
+### Production Garden
+
+![](../../assets/lyg/20230818-104840-1692559861.jpg)
+
+### Wheelchair Accessible Beds
+
+![](../../assets/lyg/20230818-105117-1692560839.jpg)
+
+### Medicinal Garden
+
+![](../../assets/lyg/20230818-105209-1-1692560574.jpg)
+
+### Culinary Garden
+
+![](../../assets/lyg/20230818-102830-1692559933.jpg)
+
+### Curved Garden
+
+![](../../assets/lyg/20230818-102151-1692559975.jpg)
+
+### The Omelete
+
+![](../../assets/lyg/20230818-102235-1692560101.jpg)
+
+### The Chickens
+
+![](../../assets/lyg/img-20230706-134429-1692569021.jpg)
+
+### Honey Bees
+
+![](../../assets/lyg/20230818-103527-1692560188.jpg)
+
+### Compost Station
+
+![](../../assets/lyg/20230818-103738-1692559966.jpg)
+
+### Vermicompost
+
+![](../../assets/lyg/20230818-103954-1692560004.jpg)
+
+### Leaf Mold
+
+![](../../assets/lyg/20230818-102936-1692560148.jpg)
+
+### Education Circle
+
+![](../../assets/lyg/20230818-104213-1-1692560681.jpg)
+
+### Lauren's Community Garden
+
+![](../../assets/lyg/screen-shot-2021-07-30-at-12-47-19-pm-1643920569.jpg)
+
+### Farm Stand
+
+![](../../assets/lyg/20230818-105321-1692560557.jpg)
+
+### Native Plants Demonstration
+
+### Good Enough Farm

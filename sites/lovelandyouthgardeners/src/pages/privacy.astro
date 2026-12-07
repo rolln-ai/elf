@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import site from '../data/site.json';
+---
+<Base title="Privacy" description="How the Loveland Youth Gardeners website handles your information.">
+  <PageHead head="plain" title="Privacy" />
+  <section class="sec page-body"><div class="wrap prose">
+    <p>This site is a set of static pages. It sets no cookies and runs no analytics. Fonts and images load from this site only.</p>
+    <h2>Links that leave this site</h2>
+    <p>Donations go through Colorado Gives, PayPal, RoundUp, or Square. Registrations and program fees are paid on LYG's Square store. Volunteer sign-ups are on Better Impact, and the newsletter sign-up is on Constant Contact. The farm-build video plays from YouTube's privacy-enhanced player, which sets no cookies until you press play. Each of those services has its own privacy policy.</p>
+    <h2>Email and phone</h2>
+    <p>If you email or call LYG, your message is used to answer you.</p>
+    <h2>Questions</h2>
+    <p>Email <a href={`mailto:${site.emails.director}`}>{site.emails.director}</a> or call <a href={site.phoneHref}>{site.phone}</a>.</p>
+  </div></section>
+</Base>
+<style>.page-body { padding-top: clamp(28px, 4vw, 56px); }</style>

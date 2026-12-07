@@ -1,0 +1,16 @@
+---
+// Poster heading in Unbounded caps. The size is capped so the longest word always
+// fits the column at any width (see .display in global.css). `mark` underlines one
+// word with a hand-drawn stroke; the word keeps its color.
+interface Props { text: string; level?: 1 | 2 | 3; size?: 'xl' | 'l' | 'm' | 's'; mark?: string; markColor?: string; class?: string; id?: string; cols?: number }
+const { text, level = 2, size = 'l', mark, markColor, class: cls = '', id, cols = 1 } = Astro.props;
+const Tag = `h${level}` as 'h1' | 'h2' | 'h3';
+const longest = Math.max(...text.split(/\s+/).map((w) => w.replace(/[^A-Za-z0-9'.&]/g, '').length));
+// Wide letters (M, W) run wider than the average; count them a little extra.
+const wide = (w: string) => w.length + (w.match(/[MW]/gi)?.length || 0) * 0.35;
+const chars = Math.max(longest, ...text.split(/\s+/).map(wide));
+const parts = mark && text.includes(mark) ? text.split(mark) : null;
+---
+<Tag class={`display h-${size} ${cls}`} id={id} style={`--chars:${(chars * cols).toFixed(2)};${markColor ? `--mark:${markColor}` : ''}`}>
+  {parts ? <Fragment>{parts[0]}<span class="mark">{mark}<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 4, 120 3, 197 9 M 20 17 C 80 11, 140 12, 186 15" /></svg></span>{parts[1]}</Fragment> : text}
+</Tag>

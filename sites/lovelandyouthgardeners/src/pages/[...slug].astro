@@ -1,0 +1,89 @@
+---
+// Every migrated LYG page at its old path (same URL, 200), inside the crew design.
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Card from '../components/Card.astro';
+import Heading from '../components/Heading.astro';
+import { pageConf, storyConf, type PageConf } from '../data/pages';
+import { stories, storyDates } from '../data/stories';
+
+// Pages built by hand elsewhere in src/pages.
+const handBuilt = new Set(['home', 's__stories', 'donate', 'contact-us']);
+
+export async function getStaticPaths() {
+  const all = await getCollection('pages', (e) => !['home', 's__stories', 'donate', 'contact-us'].includes(e.id));
+  return all.map((entry) => ({ params: { slug: entry.id.replace(/__/g, '/') }, props: { entry } }));
+}
+const { entry } = Astro.props;
+void handBuilt;
+const isStory = entry.id.startsWith('s__stories__');
+const slug = entry.id.replace('s__stories__', '');
+const conf: PageConf = isStory ? storyConf : (pageConf[entry.id] || { head: 'plain' });
+const title = conf.h1 || entry.data.title;
+const { Content } = await render(entry);
+const date = isStory ? storyDates[slug]?.label : undefined;
+
+// Cards for the "Keep going" row: hand-built pages first, then any page with settings.
+const extra: Record<string, { title: string; text: string; photo?: string; pos?: string; alt?: string }> = {
+  '/donate': { title: 'Donate', text: 'Colorado Gives, PayPal, RoundUp, or monthly as a Bloom Booster.', photo: '2023-11-30-15-08-18-1701382115.jpg', pos: '50% 25%', alt: 'A teen in a teal LYG shirt giving a thumbs up.' },
+  '/contact-us': { title: 'Contact', text: 'Call 970 235 0021 or email the office.', photo: 'parking-map-1748988325.jpg', alt: 'Map of the farm, parking, and entrance.' },
+  '/s/stories': { title: 'Stories', text: 'News from the garden, from the farm build to herbal how-tos.' },
+  '/s/shop': { title: 'Shop and payments', text: 'Program fees, registrations, and the Garden Tour.' },
+};
+const confByPath = Object.fromEntries(Object.entries(pageConf).map(([k, v]) => ['/' + k, v]));
+const allPages = await getCollection('pages');
+const next = (conf.next || []).map((href) => {
+  if (extra[href]) return { href, ...extra[href] };
+  const c = confByPath[href];
+  const e = allPages.find((p) => '/' + p.id.replace(/__/g, '/') === href);
+  return { href, title: c?.h1 || e?.data.title || href, text: c?.lede || e?.data.description || '', photo: c?.photo, pos: c?.pos, alt: c?.alt || '' };
+});
+const more = isStory ? (await stories()).filter((s) => s.slug !== slug).slice(0, 3) : [];
+const desc = conf.lede || entry.data.description || undefined;
+const schema = isStory ? [{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, ...(storyDates[slug] ? { datePublished: storyDates[slug].iso } : {}), publisher: { '@type': 'NGO', name: 'Loveland Youth Gardeners' } }] : [];
+---
+<Base title={title} description={desc} schema={schema}>
+  <PageHead head={conf.head} title={title} kicker={conf.kicker} lede={conf.lede} color={conf.color} photo={conf.photo} pos={conf.pos} alt={conf.alt} caption={conf.caption} mark={conf.mark} date={date}
+    crumbs={isStory ? [{ label: 'Stories', href: '/s/stories' }] : []} />
+  <div class="sec page-body">
+    <div class={`wrap ${conf.aside?.length ? 'split' : ''}`}>
+      <article class="prose" data-verbatim="lyg">
+        {entry.data.video && (
+          <figure class="video">
+            <iframe src={entry.data.video.replace('https://www.youtube.com/embed/', 'https://www.youtube-nocookie.com/embed/').replace(/\?.*$/, '')} title="LYG video: how the farm was built" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </figure>
+        )}
+        <Content />
+      </article>
+      {conf.aside?.length ? (
+        <div class="aside" role="group" aria-label="Next steps">
+          {conf.aside.map((a, i) => (
+            <section class={`box ${i === 0 ? 'on-tee' : ''}`}>
+              <h2>{a.title}</h2>
+              {a.text && <p>{a.text}</p>}
+              <ul>{a.links.map((l) => <li><a class={`btn ${l.primary ? 'btn-ink' : ''}`} href={l.href}>{l.label} <span aria-hidden="true">→</span></a></li>)}</ul>
+            </section>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  </div>
+  {(next.length > 0 || more.length > 0) && (
+    <section class="sec on-peach rule-top" aria-labelledby="next-h">
+      <div class="wrap">
+        <Heading text={isStory ? 'More from the garden.' : 'Keep going.'} id="next-h" size="m" />
+        <ul class="cards" style={`--cols:${Math.min(isStory ? 3 : next.length, 4)};margin-top:28px`}>
+          {isStory
+            ? more.map((s) => <Card href={s.href} meta={s.date} title={s.title} text={s.excerpt} cta="Read the story" photo={s.photo} alt={s.alt} />)
+            : next.map((n) => <Card href={n.href} title={n.title} text={n.text} cta="Go" photo={n.photo} pos={n.pos} alt={n.alt || ''} />)}
+        </ul>
+      </div>
+    </section>
+  )}
+</Base>
+<style>
+  .page-body { padding-top: clamp(36px, 5vw, 72px); }
+  .video { position: relative; aspect-ratio: 16 / 9; border: 2px solid var(--ink); border-radius: var(--radius); overflow: hidden; margin-bottom: 1.4em; background: var(--ink); }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>

@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import site from '../data/site.json';
+---
+<Base title="Accessibility" description="Accessibility on the Loveland Youth Gardeners website: what was built, what was tested, and how to report a problem.">
+  <PageHead head="plain" title="Accessibility" lede="This site is built to meet WCAG 2.2, level AA." />
+  <section class="sec page-body"><div class="wrap prose">
+    <h2>What that means here</h2>
+    <ul>
+      <li>Every page works with a keyboard, and the focused item always shows a clear outline.</li>
+      <li>Text meets AA contrast on every colored block, including the teal, magenta, and carrot ones.</li>
+      <li>Buttons and links you tap are at least 44 pixels tall.</li>
+      <li>Pages reflow down to a 320 pixel wide phone, and text can be enlarged to 200 percent.</li>
+      <li>"Pick a farm job" on the home page is a set of radio buttons: use the arrow keys to move between jobs. Without JavaScript, each job is a plain link to its own section.</li>
+      <li>If your device asks for reduced motion, the name tag changes in one step with no writing effect.</li>
+      <li>Nothing moves on its own, and nothing changes how the page scrolls.</li>
+    </ul>
+    <h2>Known gaps</h2>
+    <ul>
+      <li>Some flyers and graphics from LYG's site are images with text in them. Their key details are also in the page text where LYG published them.</li>
+      <li>The L.E.A.D. handbook and impact reports are documents as LYG published them.</li>
+    </ul>
+    <h2>Tell us about a problem</h2>
+    <p>Email <a href={`mailto:${site.emails.director}`}>{site.emails.director}</a> or call <a href={site.phoneHref}>{site.phone}</a>.</p>
+  </div></section>
+</Base>
+<style>.page-body { padding-top: clamp(28px, 4vw, 56px); }</style>

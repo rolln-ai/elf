@@ -149,16 +149,31 @@ Serial commas, ranges written with "to", dashes replaced with a colon, and plain
 | /the-farm | opening photo | the page head already shows it |
 | /volunteer-opportunities | heading "Volunteer Opportunities" | repeats the page title |
 | /wish-list | heading "Wish List" | repeats the page title |
-
-## Openings (design review round 1)
-
-| Page | Removed | Why |
-| --- | --- | --- |
 | /cultivating-community | the page head photo, repeated in the body | the page head already shows it |
 | /get-involved | the page head photo, repeated in the body | the page head already shows it |
 | /harvest-fall-fest | the page head photo, repeated in the body | the page head already shows it |
 | /laurens-community-garden | the page head photo, repeated in the body | the page head already shows it |
-| /laurens-community-garden | the page head photo, repeated in the body | the page head already shows it |
 | /lead | the page head photo, repeated in the body | the page head already shows it |
 | /repair-to-grow-programs | the page head photo, repeated in the body | the page head already shows it |
 | /repair-to-grow | the page head photo, repeated in the body | the page head already shows it |
+| /plan-your-visit | the parking map image | the new route-and-map opening shows it |
+| /history | "### The Development Timeline" | "## The Development Timeline" | the heading above it was removed, so the level moved up |
+
+## Small fixes (design review round 1)
+
+| Page | Before | After | Why |
+| --- | --- | --- | --- |
+| /events | Information for 2027 to be annouced! | Information for 2027 to be announced! | typo |
+| /volunteer-position-descriptions | \*\*Thos\*\*e skilled | Those skilled | stray bold inside a word |
+| /about-us | Learn More (Deanna Dow award button) | About the award | the button now says where it goes |
+
+## Pages that were empty after the scrape (design review round 1)
+
+LYG builds four pages with Square widgets that the scrape could not read. A browser render of LYG's live pages showed:
+
+| Page | On LYG's site | Here |
+| --- | --- | --- |
+| /impact-report | a PDF link only | LYG's 2025 impact report as page text, taken from LYG's own 2-page PDF, with the PDF self-hosted at its old `/uploads/...` path. Edits: "&" in the donations list became "and", with a serial comma; "~32" became "about 32"; "&gt;" became "more than"; the artist earnings note was reworded from "between 9/10 artists (1 artist did not submit earnings/commission)" to "9 of the 10 artists reported". |
+| /previous-impact-report | two PDF links (2022, 2021) | the same two PDFs, self-hosted at their old paths, with their page counts and sizes. The page title is "Earlier impact reports". |
+| /deanna-dow | an empty page with a form widget | the Deanna Dow Spirit of Service Award text and photo from LYG's About page, word for word |
+| /joanna-rago-innovation-award | an empty page | not rebuilt. It takes one 301 to /history, which names Joanna Rago as LYG's founding director. It is out of the menu. |

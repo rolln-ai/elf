@@ -1,11 +1,11 @@
 # Loveland Youth Gardeners: handoff
 
-A volunteer-built rebuild of https://www.lovelandyouthgardeners.org/ for Elf Days, Day 7 (Dec 7, 2026). The preview is at **https://lyg.elf.rolln.ai/** and is noindexed. Status: **first full preview, waiting on the design review.** Not merged, not published on the hub.
+A volunteer-built rebuild of https://www.lovelandyouthgardeners.org/ for Elf Days, Day 7 (Dec 7, 2026). The preview is at **https://lyg.elf.rolln.ai/** and is noindexed. Status: **design review round 1 fixed, waiting on round 2.** Not merged, not published on the hub.
 
 - **LYG's public contact:** director@lovelandyouthgardeners.org, 970 235 0021, LYG Good Enough Farm, 2500 East 1st Street, Loveland, CO 80537. Mail: PO Box 1004, Loveland, CO 80539.
 - **Donate:** LYG's own destinations, unchanged: [Colorado Gives](https://www.coloradogives.org/donate/lovelandyouthgardeners), [PayPal](https://www.paypal.com/ncp/payment/JVNBX6QZU7E92), [RoundUp](https://www.roundup.org/nonprofits/loveland-youth-gardeners-co-loveland-g30m7g6), [Square](https://square.link/u/vazVvSNX), and [Bloom Boosters on Square](https://square.link/u/gIDKL1pi).
 - **Volunteer:** [youth programs sign-up](https://bttr.im/0skou) and [general sign-up](https://bttr.im/qm486) on Better Impact. Questions go to office@lovelandyouthgardeners.org.
-- **Vercel:** project `elf-lovelandyouthgardeners` (team rolln), Git-disconnected. Current deploy `dpl_DTYSewpHxJnN2wewigHsHeXyEgxx`. DNS: `CNAME lyg.elf → 78c7f6360dca2f14.vercel-dns-016.com` in Cloudflare, DNS only.
+- **Vercel:** project `elf-lovelandyouthgardeners` (team rolln), Git-disconnected. Current deploy `dpl_FH1pVvf2eyJZU7XXQpT96hC2U34V` (round 1 fixes). DNS: `CNAME lyg.elf → 78c7f6360dca2f14.vercel-dns-016.com` in Cloudflare, DNS only.
 
 ## What changed
 
@@ -15,9 +15,11 @@ A volunteer-built rebuild of https://www.lovelandyouthgardeners.org/ for Elf Day
 - **Pick a farm job.** Grow, Build, Cook, Sell, Bees, or Chickens. Each job shows three real paths (a program, a shift, or a way to buy) with who it is for. It is a radiogroup with arrow keys, and each job is also a plain link that works without JavaScript.
 - **Volunteer and Donate in the header at every width.** On phones they sit in their own row under the logo.
 - **Newsletter inline,** in a band above the footer on every page. LYG's pop-up modal is gone. The band links to LYG's Constant Contact sign-up page and current issue. Nothing on this site collects an email address.
-- **Colorado Gives Day note** uses only LYG's own claim (a recurring gift made Dec 8 has its first month matched). It is left out of any build after Dec 8, 2026, and the browser removes it on Dec 9 if an old build is still up.
-- **Impact in the crew's words.** "What happens here" lists LYG's own figures (550 young people in 2025, 2,000+ since 1996, 383 program hours, nearly 100 volunteers, 85% of summer produce given away) with a sentence each, not a stat strip.
-- **All of LYG's content is kept.** All 59 of LYG's pages at their old paths, including all 15 stories, a stories index, the shop page, donate, contact, plus new Privacy and Accessibility pages. LYG's four linked PDFs are served at their old `/uploads/...` paths.
+- **Colorado Gives Day note** uses only LYG's own claim (a recurring gift made Dec 8 has its first month matched). Every Gives element (header strip, home calendar card, home giving sentence, donate section, events row) is left out of any build after Dec 8, 2026, and the browser removes it after Dec 8 if an old build is still up; the Fall Harvest Festival card takes its calendar slot.
+- **No stat strip.** One figure sits in a sentence beside the farm motto ("More than 2,000 young people have grown with LYG since the first seeds went in, in May 1996."), with a link to the 2025 impact report, which is now a readable page.
+- **Pages that do a job open differently.** Programs is a job board, Plan your visit is route steps beside LYG's parking map, Farm stand is a market-day board, Events is a dated list, and Volunteer is the crew sign-up sheet.
+- **Series top bar** like Days 1 to 6: "Volunteer-built preview. Official site: lovelandyouthgardeners.org. About this preview".
+- **All of LYG's content is kept.** All of LYG's pages with content at their old paths, including all 15 stories, a stories index, the shop page, donate, contact, plus new Privacy and Accessibility pages. LYG's linked PDFs (including the 2021, 2022, and 2025 impact reports) are served at their old `/uploads/...` paths.
 - **Shop.** [/s/shop](https://lyg.elf.rolln.ai/s/shop) lists LYG's seven Square items. Each button opens the live product page on lovelandyouthgardeners.org. There is no checkout here.
 
 ## Fixes to LYG's site
@@ -30,6 +32,9 @@ A volunteer-built rebuild of https://www.lovelandyouthgardeners.org/ for Elf Day
 - Testimony names started with a stray en dash. Removed.
 - LYG's horticultural therapy story uses another artist's cartoon, and the phytonutrients story uses an iStock photo. Both are left out here.
 - Headings started at h3, h4, or h6 under the page title, and three were empty. Levels are normalized.
+- Raw markdown and Square widget leftovers (broken links, stray `**`, "DevelopmentTimeline") are cleaned; see [docs/content-edits.md](docs/content-edits.md).
+- Four pages show nothing readable without Square's scripts. The 2025 impact report is now page text from LYG's own PDF, the earlier reports link their PDFs, the Deanna Dow award page uses the award text from LYG's About page, and the empty Joanna Rago Innovation Award page redirects to /history (LYG may want to write that page).
+- 132 content photos had no alt text. Each now has a short description.
 
 ## Edits to LYG's words
 
@@ -37,7 +42,7 @@ The series writing rules require serial commas and ban em dashes and spaced hyph
 
 ## URLs
 
-199 old URLs are checked against the live demo: the 67 sitemap URLs, Wayback Machine paths that once answered 200, likely typed paths, and LYG's linked PDFs. **66 answer 200 at the same path and 133 take exactly one 301** to the most relevant page. 0 404s, 0 chains, and every response, redirects included, carries `X-Robots-Tag: noindex, nofollow`. Only `/index.html` lands on the home page. See [docs/redirect-check.md](docs/redirect-check.md) and [docs/url-map.csv](docs/url-map.csv).
+199 old URLs are checked against the live demo: the 67 sitemap URLs, Wayback Machine paths that once answered 200, likely typed paths, and LYG's linked PDFs. **65 answer 200 at the same path and 134 take exactly one 301** to the most relevant page. 0 404s, 0 chains, and every response, redirects included, carries `X-Robots-Tag: noindex, nofollow`. Only `/index.html` lands on the home page. See [docs/redirect-check.md](docs/redirect-check.md) and [docs/url-map.csv](docs/url-map.csv).
 
 At cutover, the seven Square product URLs redirect to the matching program pages. If LYG keeps selling on Square Online, the shop page's links need a new Square domain (or the product redirects need to come out).
 
@@ -45,11 +50,12 @@ At cutover, the seven Square product URLs redirect to the matching program pages
 
 | Check | Result |
 | --- | --- |
-| copy-check (serial commas, em dashes, spaced hyphens, banned words) | 63 pages, 0 findings |
-| axe-core 4.10.3, 28 pages at 390 and 1440 | 0 violations |
-| Interactions (picker, menu, header buttons, Gives date) | 34 of 34 |
-| Lighthouse mobile: /, /lead, /donate | 100 / 100 / 100 performance, 100 accessibility |
-| Layout sweep, 63 pages at 320, 390, 768, 1024, 1440, 1920 | 0 findings |
+| copy-check (serial commas, em dashes, spaced hyphens, banned words, raw markdown) | 62 pages, 0 findings |
+| Redirect check, 199 old URLs | 65 at 200, 134 one-hop 301s, 0 404s, 0 chains, 199 of 199 noindex |
+| axe-core 4.10.3, 30 pages at 390 and 1440 | 60 runs, 0 violations |
+| Interactions (picker, menu, header buttons, Gives dates including a Dec 10 clock) | 40 of 40 |
+| Lighthouse mobile: /, /programs-1, /donate | 99 / 100 / 99 performance, 100 accessibility |
+| Layout sweep, 62 pages at 320, 390, 768, 1440, 1920 (overflow and orphans) | 0 findings |
 
 Details: [docs/lighthouse.md](docs/lighthouse.md). Captures: [docs/captures/before](docs/captures/before) (LYG's site with its newsletter modal) and [docs/captures/after](docs/captures/after).
 
@@ -63,4 +69,4 @@ Details: [docs/lighthouse.md](docs/lighthouse.md). Captures: [docs/captures/befo
 ## Open questions for LYG
 
 - Do you want to keep Square Online for registrations and program fees, or move them?
-- Are the 2026 figures in the season sheet the ones you want to lead with, or is there a 2026 impact report coming?
+- Would you like a Joanna Rago Innovation Award page? Your current page is empty, so this preview sends it to Our roots.

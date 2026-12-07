@@ -5,8 +5,8 @@ Checked 2026-12-07 against https://lyg.elf.rolln.ai. Source: `docs/url-map.csv`,
 | Measure | Count |
 | --- | --- |
 | Old URLs checked | 199 |
-| Answer 200 at the same path | 66 |
-| One 301 to a page that answers 200 | 133 |
+| Answer 200 at the same path | 65 |
+| One 301 to a page that answers 200 | 134 |
 | 404 | 0 |
 | Redirect chains | 0 |
 | Redirects that land on the home page | 1 |

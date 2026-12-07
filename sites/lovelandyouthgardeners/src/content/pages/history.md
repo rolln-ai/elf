@@ -4,9 +4,8 @@ description: "Loveland Youth Gardeners The beginning how we started and why we s
 oldPath: "/history"
 ---
 
-![](../../assets/lyg/2023-05-03-22-53-57-1683176058.jpg)
+![A boy in a vest smiling in the garden among tall plants.](../../assets/lyg/2023-05-03-22-53-57-1683176058.jpg)
 
-## Our Roots
 
 Loveland Youth Gardeners (LYG) grew from a simple but powerful idea: that working in a garden can help young people grow in every sense of the word. Founder Joanna first imagined the program in 1995 while working as a child and family therapist. She saw that many youth needed hands‑on experiences that built confidence and connection, not just traditional talk‑based support. At the same time, she was learning organic farming practices and was inspired by Cathrine Sneed’s groundbreaking jail‑garden program in San Francisco. These three influences came together to form the seed of LYG.
 
@@ -18,7 +17,7 @@ Since its founding, LYG has served more than 2,000 young people, many of whom de
 
 <p class="btn-row"><a class="btn" href="/history#stuxme">Learn more <span aria-hidden="true">→</span></a></p>
 
-### The DevelopmentTimeline of Loveland Youth Gardeners
+## The Development Timeline of Loveland Youth Gardeners
 
 **May 1996:**
 

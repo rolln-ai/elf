@@ -7,7 +7,10 @@ import Flag from '../components/Flag.astro';
 import jobs from '../data/jobs.json';
 import site from '../data/site.json';
 import { stories } from '../data/stories';
-const latest = (await stories()).slice(0, 3);
+// Archive notes for the home row: LYG's posts are from 2021 and 2022, so the row
+// is labeled as an archive and leads with the farm's own story, never the memorial.
+const all = await stories();
+const latest = ['the-history', 'winter-sowing', 'what-is-an-oxymel'].map((slug) => all.find((s) => s.slug === slug)!).filter(Boolean);
 const givesOn = Date.now() < Date.parse(site.givesDay.until);
 ---
 <Base title={site.name}>
@@ -20,7 +23,7 @@ const givesOn = Date.now() < Date.parse(site.givesDay.until);
         <p class="picker-label" id="pick-l">Pick a farm job</p>
         <div class="tag">
           <div class="tag-head"><strong>HELLO</strong><span>my job on the farm is</span></div>
-          <div class="tag-body"><span class="tag-word" data-job-word aria-live="polite">{jobs[0].name}</span><a href="#jobs">See where it leads <span aria-hidden="true">↓</span></a></div>
+          <div class="tag-body"><span class="tag-word" data-job-word aria-live="polite">{jobs[0].name}</span><a href="#jobs" class="tag-link">See where it leads <span aria-hidden="true">↓</span></a></div>
         </div>
         <div class="chips" data-chips aria-labelledby="pick-l">
           {jobs.map((j) => <a class="chip" href={`#job-${j.id}`} data-job={j.id} data-name={j.name} data-on={j.id === 'grow' ? '' : undefined}><small aria-hidden="true">{j.num}</small>{j.name}</a>)}
@@ -83,6 +86,8 @@ const givesOn = Date.now() < Date.parse(site.givesDay.until);
           <div class="motto-aside">
             <p class="kicker">The farm motto</p>
             <p>In 2021, an old, abandoned BMX track became a 0.6 acre, wheelchair accessible teaching farm, built bit by bit. Now LYG reminds its youth that on this farm, they are good enough, just as they are.</p>
+            <p>More than 2,000 young people have grown with LYG since the first seeds went in, in May 1996.</p>
+            <p><a class="text-link" href="/impact-report">Read the 2025 impact report <span aria-hidden="true">→</span></a></p>
           </div>
         </div>
         <ul class="cards" style="--cols:3;margin-top:clamp(32px,5vw,64px)">
@@ -91,24 +96,6 @@ const givesOn = Date.now() < Date.parse(site.givesDay.until);
           <Card href="/community-programs" title="Tours and field trips" text="Meet the chickens and bees, hold worms, and taste what's in season." cta="Book a visit" photo="2025-02-05-12-23-07-1738783414.jpg" alt="Two beekeepers working at a hive." pos="30% 50%" />
         </ul>
       </div>
-    </div>
-  </section>
-
-  <section class="sec on-ink" aria-labelledby="season-h">
-    <div class="wrap season">
-      <div>
-        <p class="kicker"><Flag /> The season sheet</p>
-        <Heading text="What happens here." id="season-h" size="l" cols={2.5} />
-        <p class="lede" style="margin-top:18px">LYG runs a youth-led urban farm where young people learn new skills, form healthy connections, and spend restorative time in nature. Programs use therapeutic horticulture to build life skills, teamwork, and a habit of giving back.</p>
-        <p style="margin-top:22px"><a class="btn" href="/impact-report">Read the impact report <span aria-hidden="true">→</span></a></p>
-      </div>
-      <ul class="roster">
-        <li><b>550</b><span>young people in 2025, across programs, tours, and outreach.</span></li>
-        <li><b>2,000+</b><span>young people since the first seeds went in, May 1996.</span></li>
-        <li><b>383</b><span>program hours in 2024, for 200 youth across all programs.</span></li>
-        <li><b>~100</b><span>Nearly 100 volunteers at the farm this year, from five organizations and on their own.</span></li>
-        <li><b>85%</b><span>of the youth's summer produce goes to the community, with CSU's Grow & Give program.</span></li>
-      </ul>
     </div>
   </section>
 
@@ -135,11 +122,11 @@ const givesOn = Date.now() < Date.parse(site.givesDay.until);
         <p>Dates and details can change. Check the day before you come, or email the office.</p>
       </div>
       <ul class="cards cards-4">
-        {givesOn && <Card href="/donate" meta="Dec 8, 2026" title="Colorado Gives Day" text="Make a recurring gift on Dec 8 and Colorado Gives will match your first month." cta="Give" />}
+        {givesOn && <Card href="/donate" meta="Dec 8, 2026" title="Colorado Gives Day" text="Make a recurring gift on Dec 8 and Colorado Gives will match your first month." cta="Give on Gives Day" until={site.givesDay.until} />}
         <Card href="/day-camps" meta="From Jan 1, 2027" title="Camp registration" text="Registration opens for 2027 Green Adventures Day Camps and My Little & Me." cta="See camps" />
         <Card href="/lead" meta="March 30, 2027" title="L.E.A.D. registration" text="Registration for L.E.A.D. opens on March 30, each year." cta="See L.E.A.D." />
         <Card href="/garden-and-art-tour" meta="June 2027" title="Garden Tour & Art Show" text="The 23rd annual tour. Details are coming soon." cta="See the tour" />
-        {!givesOn && <Card href="/harvest-fall-fest" meta="Fall 2027" title="Fall Harvest Festival" text="Information for 2027 will be announced." cta="See the festival" />}
+        <Card href="/harvest-fall-fest" meta="Fall 2027" title="Fall Harvest Festival" text="Information for 2027 will be announced." cta="See the festival" from={givesOn ? site.givesDay.until : undefined} />
       </ul>
       <p class="note"><a href="/events">All events and the calendar <span aria-hidden="true">→</span></a></p>
     </div>
@@ -160,11 +147,11 @@ const givesOn = Date.now() < Date.parse(site.givesDay.until);
   <section class="sec on-tee rule-top" aria-labelledby="stories-h" style="padding-bottom:clamp(56px,8vw,104px)">
     <div class="wrap">
       <div class="sec-head">
-        <Heading text="News from the garden." mark="garden." markColor="var(--tag)" id="stories-h" size="l" />
-        <p><a href="/s/stories">All stories <span aria-hidden="true">→</span></a></p>
+        <Heading text="Farm notes from the archive." mark="archive." markColor="var(--tag)" id="stories-h" size="l" />
+        <p>How the farm began, winter sowing, and an herbal how-to, from LYG's stories. <a href="/s/stories">All stories <span aria-hidden="true">→</span></a></p>
       </div>
       <ul class="cards">
-        {latest.map((s) => <Card href={s.href} meta={s.date} title={s.title} text={s.excerpt} cta="Read the story" photo={s.photo} alt={s.alt} />)}
+        {latest.map((s) => <Card href={s.href} meta={s.date} title={s.title} text={s.excerpt} cta="Read the story" photo={s.photo} alt={s.alt} tileLabel="Farm notes" />)}
       </ul>
     </div>
   </section>
@@ -173,7 +160,7 @@ const givesOn = Date.now() < Date.parse(site.givesDay.until);
     <div class="wrap give">
       <div>
         <Heading text="Back the crew." id="give-h" size="xl" />
-        <p class="lede" style="margin-top:16px">At LYG, they say they "grow kids by growing plants." Donors make it possible for all interested youth to take part.{givesOn && <Fragment> Colorado Gives Day is Dec 8: a recurring gift made that day gets its first month matched.</Fragment>}</p>
+        <p class="lede" style="margin-top:16px">At LYG, they say they "grow kids by growing plants." Donors make it possible for all interested youth to take part.{givesOn && <span data-until={site.givesDay.until}> Colorado Gives Day is Dec 8: a recurring gift made that day gets its first month matched.</span>}</p>
       </div>
       <div class="give-btns">
         <a class="btn" href={site.donate.coloradoGives}>Give on Colorado Gives <span aria-hidden="true">→</span></a>
@@ -186,9 +173,9 @@ const givesOn = Date.now() < Date.parse(site.givesDay.until);
 </Base>
 
 <style>
-  .hero { display: grid; grid-template-columns: minmax(0, 604px) minmax(0, 1fr); grid-template-rows: 1fr auto; max-width: 1920px; margin: 0 auto; border-bottom: 3px solid var(--ink); min-height: min(780px, calc(100svh - 124px)); }
-  .hero-copy { grid-row: 1 / 3; background: var(--tee); padding: clamp(28px, 3.4vw, 48px) clamp(20px, 3.8vw, 56px) clamp(28px, 3vw, 40px); display: flex; flex-direction: column; border-right: 3px solid var(--ink); }
-  .hero-h { font: 900 min(62px, calc((min(100vw, 1440px) * 0.42 - 112px) / 7.9))/1.13 var(--display); text-transform: uppercase; letter-spacing: -.01em; margin: 20px 0; --mark: var(--tag); }
+  .hero { --bleed: max(0px, (100vw - var(--max)) / 2); display: grid; grid-template-columns: minmax(0, calc(604px + var(--bleed))) minmax(0, 1fr); grid-template-rows: 1fr auto; border-bottom: 3px solid var(--ink); min-height: min(780px, calc(100svh - 124px)); }
+  .hero-copy { grid-row: 1 / 3; background: var(--tee); padding: clamp(28px, 3.4vw, 48px) clamp(20px, 3.8vw, 56px) clamp(28px, 3vw, 40px) calc(var(--bleed) + var(--gutter)); display: flex; flex-direction: column; border-right: 3px solid var(--ink); }
+  .hero-h { font: 900 min(62px, calc((min(100vw, 1440px) * 0.42 - 112px) / 7.9))/1.2 var(--display); text-transform: uppercase; letter-spacing: -.01em; margin: 20px 0; --mark: var(--tag); }
   .hero-photo { position: relative; overflow: hidden; background: var(--peach); min-height: 420px; }
   .hero-photo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .hero-pennant { position: absolute; top: 22px; right: 26px; width: clamp(150px, 15vw, 214px); }
@@ -196,7 +183,7 @@ const givesOn = Date.now() < Date.parse(site.givesDay.until);
   .picker { margin-top: auto; padding-top: 24px; display: grid; grid-template-columns: minmax(200px, 236px) 1fr; gap: 18px 22px; align-items: end; }
   .picker-label { grid-column: 1 / -1; font: 700 13px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; margin-bottom: -6px; }
   .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .chip { display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 11px; min-width: 0; border: 2px solid var(--ink); border-radius: 10px; background: var(--tag); font: 800 16px/1 var(--text); text-decoration: none; color: var(--ink); }
+  .chip { display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 10px; min-width: 0; border: 2px solid var(--ink); border-radius: 10px; background: var(--tag); font: 800 15px/1 var(--text); text-decoration: none; color: var(--ink); }
   .chip small { font: 700 11px/1 var(--display); opacity: .75; }
   .chip:hover { background: var(--peach); }
   .chip[data-on], .chip[aria-checked="true"] { background: var(--ink); color: var(--tag); }
@@ -215,14 +202,19 @@ const givesOn = Date.now() < Date.parse(site.givesDay.until);
     .hero-paths a { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 4px; font: 800 14px/1.15 var(--text); text-decoration: none; text-align: center; padding: 4px; }
     .hero-paths a + a { border-left: 2px solid var(--ink); }
     .hero-copy { border-right: 0; padding: 20px var(--gutter) 24px; }
-    .hero-h { font-size: min(52px, calc((100vw - 2 * var(--gutter)) / 7.9)); line-height: 1.1; margin: 12px 0 10px; }
+    .hero-h { font-size: min(52px, calc((100vw - 2 * var(--gutter)) / 7.9)); line-height: 1.2; margin: 12px 0 10px; }
     .hero-pennant { display: none; }
     .picker { margin-top: 18px; padding-top: 0; gap: 12px; }
     .picker .tag { order: 3; margin: 10px auto 0; }
     .chips { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .chip { min-height: 46px; padding: 0 10px; font-size: 16px; justify-content: center; }
   }
-  @media (max-width: 420px) { .hero-photo { aspect-ratio: 390 / 250; } }
+  /* On small phones the caption sits under the photo, clear of every face. */
+  @media (max-width: 420px) {
+    .hero-photo { aspect-ratio: auto; max-height: none; }
+    .hero-photo :global(img) { position: static; aspect-ratio: 390 / 250; height: auto; }
+    .hero-photo .cap { position: static; display: block; max-width: none; border-radius: 0; padding: 8px var(--gutter); }
+  }
 
   .job-panel { margin-top: 24px; border-radius: 20px; display: grid; grid-template-columns: 280px 1fr; gap: clamp(28px, 4vw, 56px); padding: clamp(24px, 3.4vw, 44px) clamp(18px, 3.6vw, 52px); align-items: center; }
   .job-panel:focus { outline: none; }
@@ -245,17 +237,16 @@ const givesOn = Date.now() < Date.parse(site.givesDay.until);
   .portrait { position: relative; margin: 0; }
   .portrait :global(img) { width: 100%; height: clamp(300px, 48vw, 720px); object-fit: cover; }
   .motto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 380px); gap: 28px 56px; align-items: end; }
-  .motto :global(h2) { --size: 100px; font-size: min(100px, calc((min(100vw, 1440px) - 2 * var(--gutter) - 436px) / 9)); }
+  .motto :global(h2) { --size: 100px; font-size: min(100px, calc((min(100vw, 1440px) - 2 * var(--gutter) - 436px) / 10.6)); }
   .motto-aside { font-size: clamp(17px, 1.5vw, 19px); }
   .motto-aside .kicker { margin-bottom: 10px; }
+  .motto-aside p + p { margin-top: 12px; }
+  .text-link { font-weight: 800; display: inline-flex; min-height: 44px; align-items: center; }
   @media (max-width: 960px) {
     .motto { grid-template-columns: minmax(0, 1fr); }
-    .motto :global(h2) { font-size: min(64px, calc((100vw - 2 * var(--gutter)) / 9.5)); }
+    .motto :global(h2) { font-size: min(64px, calc((100vw - 2 * var(--gutter)) / 10.6)); }
   }
 
-  .season { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 40px clamp(32px, 6vw, 96px); align-items: start; }
-  .season .roster b { color: var(--sprout); }
-  @media (max-width: 960px) { .season { grid-template-columns: minmax(0, 1fr); } }
 
   .note { margin-top: 22px; font: 600 16px/1.45 var(--text); }
   .quote-sec { background: var(--tag); }

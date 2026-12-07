@@ -4,11 +4,8 @@ description: "Loveland Youth Gardeners Field Trips After School Clubs Grow & Giv
 oldPath: "/cultivating-community"
 ---
 
-## Cultivating Community
-
 We believe building community is very important to the youth we serve. Strong communities are critical because they often are an important source of social connection and help create a sense of belonging. Here are a few ways that we give back to the community that has been supporting us for over 25 years.
 
-![](../../assets/lyg/rjkids-1645733289.jpg)
 
 ## Youth Service Days
 
@@ -16,7 +13,7 @@ We have set aside days throughout the growing season for our youth who need a pl
 
 <p class="btn-row"><a class="btn" href="/community-programs#eRDWrY">Learn more <span aria-hidden="true">→</span></a></p>
 
-![](../../assets/lyg/screen-shot-2021-08-04-at-9-33-53-am-1628203447.jpg)
+![Two teens in teal LYG shirts holding onions, zucchini, and squash.](../../assets/lyg/screen-shot-2021-08-04-at-9-33-53-am-1628203447.jpg)
 
 ## Grow & Give Program
 
@@ -24,7 +21,7 @@ LYG is proud to partner with Colorado State University's statewide gardening pro
 
 <p class="btn-row"><a class="btn" href="/community-programs#aWbRSB">Learn more <span aria-hidden="true">→</span></a></p>
 
-![](../../assets/lyg/033-1645627929.jpg)
+![Kids looking closely at a sprouted seed.](../../assets/lyg/033-1645627929.jpg)
 
 ## Field Trips & Events
 
@@ -32,7 +29,7 @@ We offer tours to our small urban farm. We will go on a tour, taste veggies that
 
 <p class="btn-row"><a class="btn" href="/community-programs#rmbhfU">Learn more <span aria-hidden="true">→</span></a></p>
 
-![](../../assets/lyg/029-1645627812.jpg)
+![Campers around a picnic table doing a craft under a tree.](../../assets/lyg/029-1645627812.jpg)
 
 ## After School Clubs
 
@@ -40,7 +37,7 @@ We help out with schools interested in running a garden club and we also offer t
 
 <p class="btn-row"><a class="btn" href="/community-programs#dBGajO">Learn more <span aria-hidden="true">→</span></a></p>
 
-![](../../assets/lyg/web-page-pic-1-1682696578.jpg)
+![Sunflowers and marigolds in jars on a table, with eggplants in front.](../../assets/lyg/web-page-pic-1-1682696578.jpg)
 
 ## Farm Tours & Events
 

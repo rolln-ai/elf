@@ -4,7 +4,7 @@ description: "Now that our site is scrapped we needed to address the compaction 
 oldPath: "/s/stories/ripping-disking"
 ---
 
-![](../../assets/lyg/tractorcropped-1610665067.jpg)
+![A tractor disking the ground at the farm site.](../../assets/lyg/tractorcropped-1610665067.jpg)
 
 Now that our site is scrapped we needed to address the compaction issues we had. The ground was so hard that we decided we needed to have the site disked and ripped. Our friend Karen Ramsey, a local construction consultant, contact Dobbs Excavating, Inc to come in and break up the ground for us. One step closer!
 

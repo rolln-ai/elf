@@ -4,7 +4,7 @@ description: "Loveland Youth Gardeners Community Programs Bloom'n Hearts Project
 oldPath: "/community-programs"
 ---
 
-![](../../assets/lyg/2023-05-03-22-22-36-1683174202.jpg)
+![Volunteers with shovels and a yellow wheelbarrow on a sand pile at the farm site.](../../assets/lyg/2023-05-03-22-22-36-1683174202.jpg)
 
 ## Youth Service Days
 
@@ -12,7 +12,7 @@ We have set aside days throughout the growing season just for our youth who need
 
 During our time together, youth will work with staff and volunteers on a variety of farm tasks. Youth must wear closed toe shoes and appropriate clothing for the weather. Youth are encouraged to bring a water bottle and a hat.
 
-**2026 DATES -**
+**2026 DATES:**
 
 Friday, April 24th, from 10am-2pm
 
@@ -22,7 +22,7 @@ More TBD
 
 <p class="btn-row"><a class="btn" href="https://forms.monday.com/forms/21a02d5906ac99507f1c06767a25a8b5?r=use1">Sign up here <span aria-hidden="true">→</span></a></p>
 
-![](../../assets/lyg/2023-05-03-22-23-43-1683174236.jpg)
+![A box of fresh squash, carrots, and tomatoes beside a raised bed.](../../assets/lyg/2023-05-03-22-23-43-1683174236.jpg)
 
 ## Grow & Give Program
 
@@ -32,7 +32,7 @@ During the summer, our youth donate 85% of their produce to our community. To da
 
 For more information on the Grow & Give Program click on this link [Colorado State University's Grow & Give Program](https://growgive.extension.colostate.edu/)
 
-![](../../assets/lyg/2023-05-03-22-26-31-1683174401.jpg)
+![Kids with their arms up in a green field, with a camp leader behind them.](../../assets/lyg/2023-05-03-22-26-31-1683174401.jpg)
 
 ## Field Trips & Community Events
 
@@ -55,7 +55,7 @@ For information on our pricing plans for these, click on this link [Field Trips 
 
 <p class="btn-row"><a class="btn" href="mailto:director@lovelandyouthgardeners.org">director@lovelandyouthgardeners.org <span aria-hidden="true">→</span></a></p>
 
-![](../../assets/lyg/2023-05-03-22-27-15-1683174470.jpg)
+![A young man in a camouflage shirt pouring soil into a plastic bottle planter at a table.](../../assets/lyg/2023-05-03-22-27-15-1683174470.jpg)
 
 ## After School Clubs
 
@@ -72,7 +72,7 @@ We help out with schools interested in running a garden club and we also offer t
 
 [director](mailto:director@lovelandyouthgardeners.org)[@lovelandyouthgardeners.org](mailto:director@lovelandyouthgardeners.org)
 
-![](../../assets/lyg/2023-05-03-22-29-41-1683174596.jpg)
+![Sunflowers and marigolds in jars on a table, with eggplants in front.](../../assets/lyg/2023-05-03-22-29-41-1683174596.jpg)
 
 ## Farm Tours & Events
 
@@ -84,7 +84,7 @@ Our farm is also available for field trips, or as an event space for your next g
 
 <p class="btn-row"><a class="btn" href="mailto:director@lovelandyouthgardeners.org">director@lovelandyouthgardeners.org <span aria-hidden="true">→</span></a></p>
 
-![](../../assets/lyg/2023-05-08-11-53-54-1683568455.jpg)
+![The youth crew in teal shirts at the pink farm stand, with a Welcome sign.](../../assets/lyg/2023-05-08-11-53-54-1683568455.jpg)
 
 ## Farmer's Market
 

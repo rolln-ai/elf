@@ -10,7 +10,7 @@ Loveland Garden Tour & Art Show
 
 **Interested in being a part of our 2027 LGTAS?** Fill out [**this form**](https://docs.google.com/forms/d/e/1FAIpQLSdak3FchPMjGweloZKsv0NlnxsWshIfbqW-AwpQSRMxqY1Zrw/viewform) and let us know! We are always looking for garden hosts, featured artists, event committee members, day of volunteers, and sponsors! 
 
-![](../../assets/lyg/our-presenting-sponsor-for-the-loveland-garden-tour-and-art-.jpg)
+![Logos of the Garden Tour and Art Show sponsors, with Fort Collins Nursery as presenting sponsor.](../../assets/lyg/our-presenting-sponsor-for-the-loveland-garden-tour-and-art-.jpg)
 
 ## A huge
 Thank You!!

@@ -3,6 +3,7 @@
 import Photo from './Photo.astro';
 import Heading from './Heading.astro';
 import Flag from './Flag.astro';
+import { nb } from '../lib/nb';
 interface Props { head?: 'photo' | 'tag' | 'poster' | 'plain'; title: string; kicker?: string; lede?: string; color?: string; photo?: string; pos?: string; alt?: string; caption?: string; crumbs?: { label: string; href: string }[]; mark?: string; date?: string }
 const { head = 'poster', title, kicker, lede, color = 'var(--tee)', photo, pos, alt = '', caption, crumbs = [], mark, date } = Astro.props;
 const onDark = color === 'var(--cone)' || color === 'var(--beet)';
@@ -17,7 +18,7 @@ const markC = onDark ? 'var(--tag)' : markColor;
         {crumbs.length > 0 && <nav class="crumbs" aria-label="Breadcrumb">{crumbs.map((c) => <Fragment><a href={c.href}>{c.label}</a><span aria-hidden="true">/</span></Fragment>)}</nav>}
         {kicker && <p class="kicker"><Flag /> {kicker}</p>}
         <Heading text={title} level={1} size="l" cols={2} mark={mark} markColor={markC} />
-        {lede && <p class="lede">{lede}</p>}
+        {lede && <p class="lede">{nb(lede)}</p>}
       </div>
       <figure class="ph-photo">
         <Photo name={photo} alt={alt} pos={pos} eager sizes="(max-width: 820px) 100vw, 50vw" />
@@ -33,10 +34,10 @@ const markC = onDark ? 'var(--tag)' : markColor;
         {crumbs.length > 0 && <nav class="crumbs" aria-label="Breadcrumb">{crumbs.map((c) => <Fragment><a href={c.href}>{c.label}</a><span aria-hidden="true">/</span></Fragment>)}</nav>}
         {kicker && <p class="kicker"><Flag /> {kicker}</p>}
         <div class="tag ph-nametag">
-          <div class="tag-head"><strong>HELLO</strong><span>we are</span></div>
+          <div class="tag-head"><strong>HELLO</strong></div>
           <div class="tag-body"><Heading text={title} level={1} size="m" class="ph-tag-title" /></div>
         </div>
-        {lede && <p class="lede">{lede}</p>}
+        {lede && <p class="lede">{nb(lede)}</p>}
       </div>
       {photo && <figure class="ph-tag-photo"><Photo name={photo} alt={alt} pos={pos} eager sizes="(max-width: 820px) 100vw, 46vw" />{caption && <figcaption class="cap">{caption}</figcaption>}</figure>}
     </div>
@@ -51,7 +52,7 @@ const markC = onDark ? 'var(--tag)' : markColor;
         {kicker && <p class="sr-only">{kicker}</p>}
       </div>
       <Heading text={title} level={1} size="xl" mark={mark} markColor={markC} />
-      {lede && <p class="lede">{lede}</p>}
+      {lede && <p class="lede">{nb(lede)}</p>}
     </div>
   </header>
 )}
@@ -62,7 +63,7 @@ const markC = onDark ? 'var(--tag)' : markColor;
       {kicker && <p class="kicker"><Flag /> {kicker}</p>}
       <Heading text={title} level={1} size="l" mark={mark} markColor="var(--tee)" />
       {date && <p class="ph-date"><time datetime={date}>{date}</time></p>}
-      {lede && <p class="lede">{lede}</p>}
+      {lede && <p class="lede">{nb(lede)}</p>}
     </div>
   </header>
 )}

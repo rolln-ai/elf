@@ -4,10 +4,6 @@ description: "Loveland Youth Gardeners CSA opportunity for supporters in our com
 oldPath: "/csa-shares"
 ---
 
-![](../../assets/lyg/2023-05-03-22-51-40-1683175913.jpg)
-
-## CSA Farm Share
-
 A CSA is an opportunity for supporters in our community to buy shares of our **youth-led farm's** harvest in advance. These funds help pay for our L.E.A.D. students' stipends, seeds, plants, and any other inputs we might need for our farm. This model of production and marketing will help our students implement the vocational skills they will be learning.
 
 One share will consist of enough veggies to feed a family of 4 every week. We are currently finalizing details on cost and the length of our season.

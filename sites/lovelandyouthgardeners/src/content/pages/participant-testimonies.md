@@ -8,25 +8,25 @@ oldPath: "/participant-testimonies"
 
 Nobody explains the importance of our work better than our youth! Please read the incredible things our youth participants, their loved ones, and our community have to say about LYG.
 
-![](../../assets/lyg/2022-01-28-20-50-42-1643428251.jpg)
+![A young man in a vest picking flowers in the garden.](../../assets/lyg/2022-01-28-20-50-42-1643428251.jpg)
 
 “This has been one of the greatest experiences I have ever had. You really opened up a whole new world to me. I came here with a charcoal black thumb…I come away with a tank full of self esteem, a bag filled with smiles, a brain bursting full of ideas, an eye for nature’s beauty, a lush green thumb, and a bundle of friends. Thank you so much.” 
 
 **Student Gardener**
 
-![](../../assets/lyg/screen-shot-2021-01-03-at-1-53-29-pm-1609707227.jpg)
+![Youth in vests weeding a row of greens.](../../assets/lyg/screen-shot-2021-01-03-at-1-53-29-pm-1609707227.jpg)
 
 “LYG has given my son a place where he belongs and thrives. Justin is 14 yrs old and due to his special needs and behavior problems, he was never able to attend school, maintain friendships, or succeed in a program. LYG gave him an opportunity to attend and provided him the support he needed to be successful. Because of this program, he gained the necessary skills to now attend 8th grade at school part time and make friends. LYG gave my son a place to belong, when he didn’t feel like he belonged anywhere.”
 
 **\- Lisa Roberts, LEAD Parent**
 
-![](../../assets/lyg/2023-02-08-10-41-56-1675878122.jpg)
+![Two people hugging at the farm.](../../assets/lyg/2023-02-08-10-41-56-1675878122.jpg)
 
 "Volunteering has always been second nature to me and I give my time to a variety of organizations. This summer I signed up for a one day opportunity helping plant with the Loveland Youth Gardeners. Instantly I knew this was a group I needed to be more involved with. LYG brings two of my passions together, inclusion and horticulture. What I thought would be a chance to share my gardening knowledge turned into so much more. Through the course of the season the students learn not only to grow fresh produce but skills such as teamwork, patience, marketing, and organization. It is magical to witness each person walk through the gates into the garden and shed the stress and pressures of the outside world and just be with no judgements. I loved watching a quiet shy teen transform into someone confidently giving out hugs with promises of phone calls and hang out time. I’m a believer in teaching life skills and reconnecting our children to their food source and Loveland Youth Gardeners does both of these. But ultimately I’m a believer that laugher can heal and at Good Enough Farm the laughter was as abundant as the tomatoes."
 
 **Karen Collins, Volunteer**
 
-![](../../assets/lyg/lyg1-1609805696.jpg)
+![A boy in a vest holding up a huge sunflower head.](../../assets/lyg/lyg1-1609805696.jpg)
 
 “We are inspired by the Loveland Youth Gardener’s programming. It’s unique system of cultivating community and purpose combine to promote individual growth in youth who have not been able to follow the typical path of development or success. We support the ways that this program empowers young people to believe in themselves and to believe that they can be of value in their community.
  
@@ -36,13 +36,13 @@ Instilling a sense of value and community in youth, benefits all of us. We find 
 
 **\-Shelley & Scott Johnson, Donor**
 
-![](../../assets/lyg/2023-02-08-10-37-25-1675877857.jpg)
+![A group, some in costumes, holding seedlings in front of the hoop house.](../../assets/lyg/2023-02-08-10-37-25-1675877857.jpg)
 
 "We at Community Connections find our time partnering with Loveland Youth Gardeners beyond rewarding. The students have authentic instruction in not only gardening, but life skills and work experiences that foster future independence. The students participate in hands-on work at the garden and classroom based instruction regarding sales, general knowledge, and purposeful growing. The instruction meets the needs of all of our diverse student population and the team at LYG is always going above and beyond to make sure the time spent together is useful to everyone. We cannot express our gratitude for them enough!"
 
 **Allison Aue, Community Connections Program**
 
-![](../../assets/lyg/306450984-453146450188089-5158196689461380622-n-1675877564.jpg)
+![The youth crew at a market table under a blue tent.](../../assets/lyg/306450984-453146450188089-5158196689461380622-n-1675877564.jpg)
 
 "The Loveland Youth Gardeners organization is a critical partner in making Downtown Loveland a welcoming place for visitors and locals alike. The work they do for our “Bloom’n Hearts of Loveland” program brings a professional level of service to the maintenance, watering, and pruning of 30+ planters throughout downtown, which is quite hard to do in our harsh and dry environment. Most importantly, it shows our community commitment to the revitalization of the Loveland Downtown District by having local kids in the community learn and complete this beautification work."
 

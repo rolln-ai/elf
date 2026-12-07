@@ -4,23 +4,20 @@ description: "Loveland Youth Gardeners supportive nurturing vocational horticult
 oldPath: "/lead"
 ---
 
-## LEAD: Leadership Exploration And Development
-
 LEAD is our vocational therapeutic horticulture program that serves teens ages 14 to 21. Youth that are facing barriers (special needs, at-risk for not graduating, behavioral/emotional challenges, living in poverty, single parent homes, and many more obstacles) to success in their lives in a supportive and nurturing environment. Participants grow their own gardens and are taught a gardening curriculum which emphasizes sustainable horticulture practices. In addition, they develop job and life skills such as responsibility, teamwork, communication, problem solving, and leadership. Those who successfully complete the program earn a monetary achievement award.
 
-![](../../assets/lyg/2023-05-08-10-55-57-1683564974.jpg)
+![Two people looking at a potted pepper plant.](../../assets/lyg/2023-05-08-10-55-57-1683564974.jpg)
 
 ## Stage 1: Radicle
 
 All new students start at this level. In this stage, they will learn how to be responsible for themselves and their actions. They will learn basic horticulture skills and how to build a community for themself.
 
-![](../../assets/lyg/2023-11-30-14-56-32-1701381406.jpg)
 
 ## Stage 2: Shoot
 
 In this stage, our students will learn a bit more about themself. They will have the opportunities to successfully lead small groups. They will start to learn about farm management. They will help mentor new students. They will start to learn about interviewing skills and resume building.
 
-![](../../assets/lyg/2023-11-30-14-57-16-1701381457.jpg)
+![A young woman holding a rooster in the garden.](../../assets/lyg/2023-11-30-14-57-16-1701381457.jpg)
 
 ## Stage 3: Taproot
 
@@ -45,7 +42,7 @@ We meet Tuesdays, Wednesdays, and Thursdays from 8 AM to 11:30 AM. Teams will me
 **Questions?** Please email our Program Director, or click on the email link below.
 <p class="btn-row"><a class="btn" href="mailto:fpm@lovelandyouthgardeners.org">fpm@lovelandyouthgardeners.org <span aria-hidden="true">→</span></a></p>
 
-![](../../assets/lyg/2025-06-17-14-50-27-1750193441.jpg)
+![A boy holding a jar of red and orange flowers.](../../assets/lyg/2025-06-17-14-50-27-1750193441.jpg)
 
 ## Flowers of Joy
 

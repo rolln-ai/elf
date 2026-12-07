@@ -4,55 +4,7 @@ description: ""
 oldPath: "/plan-your-visit"
 ---
 
-[
-
-![](../../assets/lyg/10-1643918374.jpg)
-
-GOOD ENOUGH FARM
-
-](/plan-your-visit#KVrkNB)
-
-[
-
-![](../../assets/lyg/2024-05-24-15-30-24-1716586240.jpg)
-
-EVENTS
-
-](/plan-your-visit#pVnWhC)
-
-[
-
-![](../../assets/lyg/20220810-105356-1669231896.jpg)
-
-PROGRAMS
-
-](/plan-your-visit#EDJPFZ)
-
-[
-
-![](../../assets/lyg/5877473734385018193-1675100638.jpg)
-
-TOURS & TRIPS
-
-](/plan-your-visit#AHeBXj)
-
-[
-
-![](../../assets/lyg/2023-05-19-09-25-06-1684509923.jpg)
-
-COMMUNITY PROGRAMS
-
-](/plan-your-visit#dgtJZQ)
-
-[
-
-![](../../assets/lyg/flowers-1684869378.jpg)
-
-Buy LYG Produce
-
-](/plan-your-visit#Judohw)
-
-![](../../assets/lyg/2024-05-24-15-28-54-1716586162.jpg)
+![Raised beds of peppers and squash under arched trellises.](../../assets/lyg/2024-05-24-15-28-54-1716586162.jpg)
 
 ## **LYG Good Enough Farm**
 
@@ -64,7 +16,6 @@ Take a moment to learn how our farm was created. See our amazing accomplishments
 
 <p class="btn-row"><a class="btn" href="/the-farm">Learn more <span aria-hidden="true">→</span></a></p>
 
-![](../../assets/lyg/2025-06-03-16-06-08-1748988393.jpg)
 
 ## Parking and Farm Access
 
@@ -76,7 +27,7 @@ Although most guests will need to walk across the field to the farm after parkin
 
 Thank you all for your patience and cooperation during this time. We are grateful for our LYG community!
 
-![](../../assets/lyg/loveland-youth-gardeners-garden-tour-and-art-show-1777127595.jpg)
+![LYG's Garden Tour and Art Show poster: a statue among lilies and butterflies.](../../assets/lyg/loveland-youth-gardeners-garden-tour-and-art-show-1777127595.jpg)
 
 ## Events
 
@@ -84,7 +35,7 @@ From an inspiring garden tour and art show to camps that connect with nature, we
 
 <p class="btn-row"><a class="btn" href="/events">Learn more <span aria-hidden="true">→</span></a></p>
 
-![](../../assets/lyg/2023-05-15-10-16-22-1684167403.jpg)
+![The crew in teal shirts holding flowers under the orange shade sails.](../../assets/lyg/2023-05-15-10-16-22-1684167403.jpg)
 
 ## Programs
 
@@ -92,7 +43,7 @@ Our programs are meant to help young people develop life skills and connect with
 
 <p class="btn-row"><a class="btn" href="/programs-1">Learn more <span aria-hidden="true">→</span></a></p>
 
-![](../../assets/lyg/5877473734385018193-1675100638.jpg)
+![A stock-tank bed full of petunias and zinnias.](../../assets/lyg/5877473734385018193-1675100638.jpg)
 
 ## Tours & Trips
 
@@ -102,7 +53,7 @@ Come see our chickens, play in the dirt, and learn how our farm operates from da
 
 <p class="btn-row"><a class="btn" href="/community-programs#noxzhQ">Tours <span aria-hidden="true">→</span></a></p>
 
-![](../../assets/lyg/2023-05-15-10-34-45-1684168495.jpg)
+![A box of fresh squash, carrots, and tomatoes beside a raised bed.](../../assets/lyg/2023-05-15-10-34-45-1684168495.jpg)
 
 ## Community Programs
 
@@ -114,7 +65,7 @@ To read more about this and the other ways that we help our community, click bel
 
 <p class="btn-row"><a class="btn" href="/cultivating-community">Learn more <span aria-hidden="true">→</span></a></p>
 
-![](../../assets/lyg/flowers-1684869378.jpg)
+![A muddy hand holding a bunch of pink and white zinnias.](../../assets/lyg/flowers-1684869378.jpg)
 
 ## Buy LYG Produce
 

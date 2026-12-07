@@ -61,7 +61,7 @@ button { font: inherit; color: inherit; }
 .kicker svg { flex: none; }
 .lede { font-size: clamp(17px, 1.6vw, 21px); line-height: 1.5; max-width: 38em; }
 .mark { position: relative; white-space: nowrap; display: inline-block; }
-.mark > svg { position: absolute; left: -3%; bottom: -0.12em; width: 106%; height: 0.24em; overflow: visible; pointer-events: none; }
+.mark > svg { position: absolute; left: -3%; bottom: -0.08em; width: 106%; height: 0.18em; overflow: visible; pointer-events: none; }
 .mark > svg path { fill: none; stroke: var(--mark, var(--tag)); stroke-width: 5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 
 /* ---------- buttons ---------- */
@@ -80,9 +80,13 @@ button { font: inherit; color: inherit; }
 /* ---------- header ---------- */
 .strip { background: var(--beet); color: var(--tag); font: 600 15px/1.35 var(--text); padding: 9px var(--gutter); text-align: center; }
 .strip a { font-weight: 800; white-space: nowrap; }
+.series-bar { background: var(--ink); color: var(--tag); font: 500 14px/1.35 var(--text); padding: 7px var(--gutter); text-align: center; }
+.series-bar a { color: var(--tag); font-weight: 700; display: inline-block; padding: 6px 0; margin: -6px 0; }
+.series-bar .short, .strip .short { display: none; }
+@media (max-width: 620px) { .series-bar .long, .strip .long { display: none; } .series-bar .short, .strip .short { display: inline; } .strip .short a { display: inline-block; padding: 8px 0; margin: -6px 0; white-space: normal; } }
 .site-head { background: var(--tag); border-bottom: 3px solid var(--ink); position: relative; z-index: 20; }
 .head-row { display: flex; align-items: center; gap: 24px; min-height: 84px; }
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; flex: none; }
+.brand { min-height: 44px; display: flex; align-items: center; gap: 12px; text-decoration: none; flex: none; }
 .brand img { width: 86px; height: auto; }
 .brand b { font: 700 15px/1.12 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }
 .nav { display: flex; gap: 22px; margin-left: auto; font: 600 16px/1 var(--text); }
@@ -116,7 +120,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 359px) {
   .brand b { font-size: 10px; }
   .brand img { width: 52px; }
-  .menu-btn .label { display: none; }
+  .menu-btn .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
 /* ---------- name tag ---------- */
@@ -130,7 +134,7 @@ button { font: inherit; color: inherit; }
 @keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 .tag.wobble { animation: wobble 320ms ease-out; }
 @keyframes wobble { 0% { transform: rotate(-3deg); } 40% { transform: rotate(1deg); } 100% { transform: rotate(-3deg); } }
-.tag-body a { display: block; margin-top: 8px; font: 800 14px/1.2 var(--text); }
+.tag-body a { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 4px; font: 800 14px/1.2 var(--text); }
 
 /* ---------- pennant ---------- */
 .pennant { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 46px 8px 16px; background: var(--cone); color: var(--tag); font: 900 15px/1.1 var(--display); text-transform: uppercase; letter-spacing: .02em; clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 50%, 100% 100%, 0 100%); }
@@ -155,18 +159,24 @@ button { font: inherit; color: inherit; }
 .rule-bottom { border-bottom: 3px solid var(--ink); }
 
 /* ---------- card grid: one grid, equal cards, whole card is the link ---------- */
+.cards > li { display: flex; flex-direction: column; }
+.cards > li > .card { flex: 1; }
 .cards { --c: var(--cols, 3); display: grid; grid-template-columns: repeat(var(--c), minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 20px); list-style: none; }
 .card { position: relative; display: flex; flex-direction: column; height: 100%; background: var(--tag); color: var(--ink); border: var(--line); border-bottom-width: 6px; border-radius: var(--radius); overflow: hidden; transition: transform .15s ease; }
 .card:hover { transform: translateY(-4px); }
 .card:focus-within { outline: 3px solid var(--cone); outline-offset: 3px; }
 .card-media { aspect-ratio: 4 / 3; border-bottom: var(--line); overflow: hidden; background: var(--peach); }
 .card-media img { width: 100%; height: 100%; object-fit: cover; }
-.card-band { padding: 11px 16px; font: 900 14px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; border-bottom: var(--line); }
+.card-tile { display: grid; place-items: center; }
+.mini-tag { display: block; width: min(64%, 220px); background: var(--tag); border: var(--line); border-radius: 12px; overflow: hidden; transform: rotate(-3deg); box-shadow: 4px 4px 0 var(--ink); text-align: center; }
+.mini-tag b { display: block; background: var(--cone); color: var(--tag); font: 900 clamp(15px, 1.4vw, 19px)/1 var(--display); letter-spacing: .04em; padding: 8px 6px 7px; }
+.mini-tag span { display: block; font: 400 clamp(19px, 1.9vw, 25px)/1.15 var(--hand); padding: 10px 8px 12px; color: var(--ink); }
+.card .card-band { flex: none; display: flex; align-items: center; height: 40px; padding: 0 16px; font: 900 14px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; border-bottom: var(--line); }
 .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .card-meta { font: 800 13px/1.3 var(--text); letter-spacing: .05em; text-transform: uppercase; }
-.card h3 { font: 900 clamp(20px, 1.9vw, 26px)/1.08 var(--display); text-transform: uppercase; overflow-wrap: anywhere; hyphens: none; }
-.card h3 a { text-decoration: none; }
-.card h3 a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.card :is(h2, h3) { font: 900 clamp(20px, 1.9vw, 26px)/1.08 var(--display); text-transform: uppercase; overflow-wrap: anywhere; hyphens: none; }
+.card :is(h2, h3) a { text-decoration: none; }
+.card :is(h2, h3) a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
 .card p { font-size: 16px; line-height: 1.45; flex: 1; }
 .card .go { display: flex; justify-content: space-between; align-items: center; border-top: var(--line); padding-top: 11px; margin-top: 4px; font: 800 15px/1.2 var(--text); }
 .card .go span:last-child { transition: transform .15s; }
@@ -182,7 +192,7 @@ button { font: inherit; color: inherit; }
 /* ---------- page head (inner pages have several openings) ---------- */
 .ph { border-bottom: 3px solid var(--ink); }
 .ph-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); min-height: clamp(380px, 46vw, 600px); }
-.ph-copy { padding: clamp(28px, 4.4vw, 64px) var(--gutter); display: flex; flex-direction: column; gap: 18px; justify-content: center; }
+.ph-copy { padding: clamp(28px, 4.4vw, 64px) var(--gutter); padding-left: calc(max(0px, (100vw - var(--max)) / 2) + var(--gutter)); display: flex; flex-direction: column; gap: 18px; justify-content: center; }
 .ph-photo { position: relative; border-left: 3px solid var(--ink); overflow: hidden; background: var(--peach); min-height: 260px; }
 .ph-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .ph-photo figcaption, .cap { position: absolute; right: 14px; bottom: 14px; background: var(--ink); color: var(--tag); font: 600 13px/1.25 var(--text); padding: 7px 11px; border-radius: 8px; max-width: calc(100% - 28px); }
@@ -225,13 +235,6 @@ button { font: inherit; color: inherit; }
 .box.on-tee { background: var(--tee); }
 .box.on-peach { background: var(--peach); }
 
-/* ---------- roster (figures in the crew's own language) ---------- */
-.roster { list-style: none; border-top: 3px solid currentColor; }
-.roster li { display: grid; grid-template-columns: minmax(120px, 260px) 1fr; gap: 8px 32px; align-items: baseline; padding: 18px 0; border-bottom: 2px solid currentColor; }
-.roster b { font: 900 clamp(34px, 4.6vw, 64px)/1 var(--display); letter-spacing: -.01em; }
-.roster span { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.4; }
-.roster small { display: block; font: 800 12px/1.3 var(--text); letter-spacing: .08em; text-transform: uppercase; opacity: .85; margin-top: 4px; }
-@media (max-width: 600px) { .roster li { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- footer ---------- */
 .newsletter { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: center; }
@@ -240,8 +243,10 @@ button { font: inherit; color: inherit; }
 .foot-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 32px; }
 .foot-grid h2 { font: 700 13px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px; color: var(--sprout); }
 .foot-grid ul { list-style: none; display: grid; gap: 6px; }
-.foot-grid a { text-decoration: none; display: inline-block; padding: 3px 0; }
-.foot-grid a:hover { text-decoration: underline; }
+@media (max-width: 600px) { .foot-grid ul { gap: 0; } }
+.foot-grid a:not(.btn) { text-decoration: none; display: inline-block; padding: 3px 0; }
+@media (max-width: 600px) { .foot-grid a:not(.btn) { min-height: 44px; display: inline-flex; align-items: center; padding: 0; } }
+.foot-grid a:not(.btn):hover { text-decoration: underline; }
 .foot-crest { width: 128px; background: var(--tag); border-radius: 12px; padding: 8px; margin-bottom: 14px; }
 .demo-note { margin-top: 40px; border-top: 2px solid rgba(255, 251, 244, .3); padding-top: 22px; display: grid; grid-template-columns: auto 1fr; gap: 16px 24px; align-items: start; font-size: 14.5px; }
 .demo-note b { font: 700 13px/1.3 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--sprout); }
@@ -254,9 +259,14 @@ button { font: inherit; color: inherit; }
   .card:hover { transform: none; }
 }
 .small { font-size: .95rem; }
-.display:has(.mark) { line-height: 1.14; }
+.display:has(.mark) { line-height: 1.24; }
 /* The hidden attribute always wins over a component's display value. */
 [hidden] { display: none !important; }
 /* Six job tiles in one row: the longest name, CHICKENS, stays on one line. */
 .cards-6 .card h3 { font-size: clamp(15px, 1.25vw, 19px); overflow-wrap: normal; }
 @media (max-width: 400px) { .cards-6 .card h3 { font-size: 14px; } }
+.ph-copy .display { font-size: min(var(--size, 72px), calc((min(100vw, var(--max)) - 2 * var(--gutter)) / var(--chars, 10))); }
+
+.card :is(h2, h3), .posting h2, .dated h2, .sheet h2 { text-wrap: balance; }
+.lede, .card p, .prose p { text-wrap: pretty; }
+.nobr { white-space: nowrap; }

@@ -4,7 +4,7 @@ description: "Loveland Youth Gardeners horticultural therapy program youth garde
 oldPath: "/repair-to-grow-programs"
 ---
 
-![](../../assets/lyg/2023-05-03-22-06-36-1683173209.png)
+![A young man with blue hair in a vest holding up a carrot.](../../assets/lyg/2023-05-03-22-06-36-1683173209.png)
 
 ## Restorative Justice
 
@@ -14,7 +14,6 @@ Participants are referred from [Fort Collins Restorative Justice Services](https
 
 **Questions?** Please email our Director, [Jeanie.](mailto:director@lovelandyouthgardeners.org)
 
-![](../../assets/lyg/cc-1-1683175045.jpg)
 
 ## Community Connections
 
@@ -28,7 +27,7 @@ Check out our [Events Page](/sponsorship-opportunities)
 
 **Questions?** Please email our Director, [Jeanie](mailto:director@lovelandyouthgardeners.org).
 
-![](../../assets/lyg/2025-04-09-10-51-58-1744217553.jpg)
+![A group in the hoop house beside cold frames.](../../assets/lyg/2025-04-09-10-51-58-1744217553.jpg)
 
 ## Roots of Change
 

@@ -4,7 +4,7 @@ description: "These are simple preparations made with vinegar (mostly apple cide
 oldPath: "/s/stories/what-is-an-oxymel"
 ---
 
-![](../../assets/lyg/oxymel-1642687156.jpg)
+![Honey in jars with lemons, ginger, and garlic.](../../assets/lyg/oxymel-1642687156.jpg)
 
 These are simple preparations made with vinegar (mostly apple cider vinegar), honey, and herbs. Fun fact: The word comes from the Greek _oxymeli_, meaning “acid and honey”. They have been used over the course of history as remedies for immune support and respiratory issues such as coughs, phlegm, breathing issues, etc.
 
@@ -23,7 +23,7 @@ https://blog.mountainroseherbs.com/speedy-fire-cider
 _Makes about 1 quart._
 
 **Ingredients**
-•   1/4 cup [organic horseradish root powder](https://www.mountainroseherbs.com/products/horseradish-root-powder/profile) \*\*\*(some sources mention that this can slow down thyroid activity, so be aware of your own body’s needs!)
+•   1/4 cup [organic horseradish root powder](https://www.mountainroseherbs.com/products/horseradish-root-powder/profile) (some sources mention that this can slow down thyroid activity, so be aware of your own body’s needs!)
 •   1/4 cup [organic ginger root powder](https://www.mountainroseherbs.com/products/ginger-root-powder/profile)
 •   1/4 cup dried [organic minced onion](https://www.mountainroseherbs.com/products/onion-minced/profile)
 •   2 Tbsp. dried [organic rosemary leaf](https://www.mountainroseherbs.com/products/rosemary-leaf/profile)
@@ -32,10 +32,10 @@ _Makes about 1 quart._
 •   2 tsp. [organic black peppercorns](https://www.mountainroseherbs.com/products/peppercorn-black/profile)
 •   2 tsp. [organic astragalus root powder](https://www.mountainroseherbs.com/products/astragalus-root-powder/profile) (or a few [astragalus root slices](https://www.mountainroseherbs.com/products/astragalus-root-slices/profile))
 •   1 tsp. dried [organic orange peel](https://www.mountainroseherbs.com/products/orange-peel/profile)
-•   4 [organic star anise pods](https://www.mountainroseherbs.com/products/anise-star-pods/profile) \*\*\*(black licorice flavor, omit if you don’t like that)
-•   4 [organic whole bird’s eye chilis](https://www.mountainroseherbs.com/products/birds-eye-chili-whole/profile) \*\*\*(any pepper will do, cayenne is commonly used!)
+•   4 [organic star anise pods](https://www.mountainroseherbs.com/products/anise-star-pods/profile) (black licorice flavor, omit if you don’t like that)
+•   4 [organic whole bird’s eye chilis](https://www.mountainroseherbs.com/products/birds-eye-chili-whole/profile) (any pepper will do, cayenne is commonly used!)
 •   About 4 cups raw apple cider vinegar
-•   Optional: ¼ cup+ raw honey \*\*\*(this is not kid-friendly for littles under 1 when using honey, if you have a small person that likes spice!)
+•   Optional: ¼ cup+ raw honey (this is not kid-friendly for littles under 1 when using honey, if you have a small person that likes spice!)
 
 **Directions**
 1.   Place all herbs in a quart-sized glass jar.

@@ -2,7 +2,9 @@
 // alt, title, aria-label, and meta/share text. It flags
 //   - em dashes, and spaced hyphens or en dashes used as dashes,
 //   - list endings without a serial comma (", X and Y" / ", X or Y"),
-//   - the banned marketing words (empower, unlock, seamless, elevate, transform, journey).
+//   - the banned marketing words (empower, unlock, seamless, elevate, transform, journey),
+//   - raw markdown left over from the scrape: "](", a line that is only "[" or "]",
+//     "**", "__", or a line that starts with "#" and a space.
 // LYG's own migrated text (marked data-verbatim) is held to the punctuation rules,
 // since those edits are listed in HANDOFF.md, but may keep LYG's own word choices.
 //   node scripts/copy-check.mjs            (exit 1 on any finding)
@@ -34,6 +36,13 @@ const notLists = fs.readFileSync('docs/copy-allow.txt', 'utf8').split('\n').filt
 const problems = [];
 for (const f of files) {
   const html = fs.readFileSync(f, 'utf8');
+  // Markdown artifacts, checked on every rendered text line, LYG's own text included.
+  const lines = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/g, ' ')
+    .replace(/<(br|p|\/p|li|\/li|h\d|\/h\d|div|\/div|td|\/td|th|\/th|figcaption|\/figcaption|a|\/a)\b[^>]*>/g, '\n').replace(/<[^>]+>/g, '')
+    .split('\n').map((t) => norm(ent(t))).filter(Boolean);
+  for (const l of lines) {
+    if (/\]\(|\*\*|(^|\s)__\w|\w__(\s|$)/.test(l) || /^[\[\]]$/.test(l) || /^#{1,6} /.test(l)) problems.push([f, 'markdown artifact', l]);
+  }
   const { document } = parseHTML(html);
   const verb = [...document.querySelectorAll('[data-verbatim]')].map((n) => n.outerHTML).join('\n');
   document.querySelectorAll('[data-verbatim]').forEach((n) => n.remove());

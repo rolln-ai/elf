@@ -95,6 +95,8 @@ const state = (pg) => pg.evaluate(() => ({
   await pg.focus(btn); await pg.keyboard.press('Enter');
   let open = await pg.evaluate(() => ({ exp: document.getElementById('menu-btn').getAttribute('aria-expanded'), vis: getComputedStyle(document.getElementById('menu-panel')).display !== 'none' }));
   check('Enter opens the menu', open.exp === 'true' && open.vis);
+  const lbl = await pg.evaluate(() => document.querySelector('#menu-btn .label').textContent);
+  check('the open menu button says Close', lbl === 'Close', lbl);
   const links = await pg.evaluate(() => document.querySelectorAll('#menu-panel a').length);
   check('the open menu lists the site map', links >= 30, `${links} links`);
   await pg.keyboard.press('Escape');
@@ -121,6 +123,25 @@ for (const w of [320, 390, 768, 1024, 1440, 1920]) {
   await pg.goto(base + '/donate');
   const n = await pg.evaluate(() => document.querySelectorAll('[data-until]').length);
   check('Colorado Gives notes are gone on Dec 9', n === 0, `${n} left`);
+  await ctx.close();
+}
+for (const path of ['/', '/donate', '/events']) {
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+  const pg = await ctx.newPage();
+  await pg.clock.setFixedTime(new Date('2026-12-10T09:00:00-07:00'));
+  await pg.goto(base + path);
+  const r = await pg.evaluate(() => ({ gives: /Colorado Gives Day/i.test(document.body.innerText), fest: !!document.querySelector('[data-from]:not([hidden])') }));
+  check(`Dec 10: no "Colorado Gives Day" text on ${path}`, !r.gives, JSON.stringify(r));
+  if (path === '/') check('Dec 10: the festival card takes the Gives card\'s place on /', r.fest);
+  await ctx.close();
+}
+{
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+  const pg = await ctx.newPage();
+  await pg.clock.setFixedTime(new Date('2026-12-07T09:00:00-07:00'));
+  await pg.goto(base + '/');
+  const r = await pg.evaluate(() => ({ gives: !!document.querySelector('li[data-until]'), fest: !!document.querySelector('[data-from]:not([hidden])') }));
+  check('Dec 7: the Gives card shows on / and the festival card waits', r.gives && !r.fest, JSON.stringify(r));
   await ctx.close();
 }
 await b.close();

@@ -4,8 +4,6 @@ description: ""
 oldPath: "/bloom-boosters"
 ---
 
-![](../../assets/lyg/bloom-boosters-basic-cropped-1707258239.jpg)
-
 ## Become a Sustaining Donor
 
 Making a regular, scheduled monthly contribution is a great way to provide additional stability for the nonprofits you love. Our monthly donors are our "Bloom Boosters," and they help cultivate us all year round!

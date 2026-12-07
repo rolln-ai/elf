@@ -4,9 +4,8 @@ description: "Loveland Youth Gardeners why we do what we do and what we hope to 
 oldPath: "/mission"
 ---
 
-![](../../assets/lyg/kids-tattoos-zoomed-in-1796342125.jpg)
+![Arms with butterfly face-paint and temporary tattoos.](../../assets/lyg/kids-tattoos-zoomed-in-1796342125.jpg)
 
-## Mission & Vision
 
 **Mission**: Loveland Youth Gardeners empowers Colorado youth, including those facing challenges, to cultivate life/work skills, environmental stewardship, and a spirit of community service. In supportive and collaborative spaces we foster respect, commitment, and compassion for self and others_._
 

@@ -4,9 +4,8 @@ description: "Loveland Youth Gardeners summer day camps ages 6-10 focused learni
 oldPath: "/day-camps"
 ---
 
-![](../../assets/lyg/2025-02-05-15-12-23-1738793555.jpg)
+![A boy in a tie-dye shirt holding up a paper craft at a garden table.](../../assets/lyg/2025-02-05-15-12-23-1738793555.jpg)
 
-## Green Adventures Day Camps @ Good Enough Farm
 
 **WHO:** Youth ages 6 to 10
 (If you have a child that is up to 12 that would like to participate, we would like to talk to you. Contact: office@lovelandyouthgardeners.org)

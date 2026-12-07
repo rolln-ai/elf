@@ -15,7 +15,7 @@ As a parent of six children who have faced challenges such as low income, divorc
 
 These experiences have instilled a leadership style grounded in resilience, empathy, and equity. As Executive Director, Jeanie is committed to strengthening programs, supporting staff and volunteers, and building partnerships that help communities thrive.
 
-![](../../assets/lyg/83bc4a9f-a6e3-46bd-9d9c-fb6acd33abc8-2-1771428462.jpg)
+![A smiling woman with glasses and shoulder-length hair.](../../assets/lyg/83bc4a9f-a6e3-46bd-9d9c-fb6acd33abc8-2-1771428462.jpg)
 
 ## Emma Carroll
 Farm Programs Manager
@@ -24,7 +24,7 @@ Hi, I’m Emma! I’ve lived in Colorado my whole life and have always been draw
 
 Welcome Emma! We are looking forward to working with you this season!
 
-![](../../assets/lyg/2026-10-06-14-15-57-1791317755.jpg)
+![A smiling young woman, close up, outdoors.](../../assets/lyg/2026-10-06-14-15-57-1791317755.jpg)
 
 ## Board of Directors
 

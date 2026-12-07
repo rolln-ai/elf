@@ -1,0 +1,225 @@
+---
+// Distinct openings for the five pages people come to do something on:
+// Programs (a job board), Plan your visit (route and map), Farm stand (a market-day
+// board), Events (a dated list), and Volunteer (the crew sign-up sheet).
+// Every fact here comes from LYG's own pages (see docs/content-edits.md).
+import Photo from './Photo.astro';
+import Heading from './Heading.astro';
+import Flag from './Flag.astro';
+import site from '../data/site.json';
+interface Props { kind: 'programs' | 'visit' | 'market' | 'events' | 'volunteer'; title: string; kicker?: string }
+const { kind, title, kicker } = Astro.props;
+const givesOn = Date.now() < Date.parse(site.givesDay.until);
+const a = site.farmAddress;
+
+const postings = [
+  { who: 'Teens 14 to 21', when: 'Summer', title: 'L.E.A.D.', text: 'An in-depth summer program that helps each student find the skills and tools for the job they want.', href: '/lead', cta: 'See L.E.A.D.', color: 'var(--tee)' },
+  { who: 'Ages 3 to 10', when: 'Camps and clubs', title: 'Green Adventures', text: 'Summer camps, field trips, and afterschool garden clubs for younger youth.', href: '/green-adventures', cta: 'See Green Adventures', color: 'var(--sprout)' },
+  { who: 'Partner agencies', when: 'Larimer County', title: 'Repair to Grow', text: 'Horticulture programs tailored for the youth each partner serves.', href: '/repair-to-grow', cta: 'See Repair to Grow', color: 'var(--carrot)' },
+  { who: 'On the road', when: 'Around Loveland', title: 'Cultivating Community', text: 'LYG brings its programs on the road to meet kids where they are.', href: '/cultivating-community', cta: 'See Cultivating Community', color: 'var(--peach)' },
+];
+const route = [
+  { h: 'Head for Good Enough Farm', t: `${a.street}, ${a.city}. Construction is underway nearby, so please allow extra time.` },
+  { h: 'Park at the Boys & Girls Club', t: 'Follow the traffic flow on the map. The road on the west side is both an entry and an exit.' },
+  { h: 'Walk south', t: 'Most guests walk across the field to the farm after parking.' },
+  { h: 'Need to drive up?', t: 'There is a drive-up entry for deliveries and ADA access. Contact LYG ahead of time to set it up.' },
+];
+const dates = [
+  ...(givesOn ? [{ when: 'Dec 8, 2026', iso: '2026-12-08', title: 'Colorado Gives Day', text: 'Make a recurring gift on Dec 8 and Colorado Gives will match your first month.', href: '/donate', cta: 'Give on Gives Day', until: site.givesDay.until }] : []),
+  { when: 'Jan 1, 2027', iso: '2027-01-01', title: 'Camp registration opens', text: '2027 Green Adventures Day Camps and My Little & Me.', href: '/day-camps', cta: 'See camps' },
+  { when: 'Mar 30, 2027', iso: '2027-03-30', title: 'L.E.A.D. registration opens', text: 'Registration for the summer leadership program for teens.', href: '/lead', cta: 'See L.E.A.D.' },
+  { when: 'June 2027', iso: '2027-06', title: '23rd Annual Garden Tour & Art Show', text: 'Details are coming soon. Gardeners, artists, and volunteers can say they are interested now.', href: '/garden-and-art-tour', cta: 'See the tour' },
+  { when: 'Fall 2027', iso: '2027', title: 'Fall Harvest Festival', text: 'Information for 2027 will be announced.', href: '/harvest-fall-fest', cta: 'See the festival' },
+  { when: 'All season', title: 'Community Farm Work Days and Youth Service Days', text: 'Work on the farm, or earn service hours for school or work.', href: '/farm-work-days', cta: 'See work days' },
+  { when: 'By request', title: 'Farm tours and private events', text: 'Tours and event space for community organizations and partners.', href: '/community-programs', cta: 'Ask about a tour' },
+];
+const sheet = [
+  { job: 'Mentor youth', what: 'Spring through fall, build relationships with youth ages 13 to 18 at the farm.', href: site.volunteer.youth, cta: 'Sign up: youth programs', note: true },
+  { job: 'Early education in the garden', what: 'Help run child-centered activities for My Little & Me and Green Adventures.', href: site.volunteer.youth, cta: 'Sign up: youth programs', note: true },
+  { job: 'Farm maintenance', what: 'Seeding, planting, watering, weeding, caring for the chickens, and more.', href: site.volunteer.general, cta: 'Sign up: general' },
+  { job: 'Special occasions', what: 'A few hours at the Garden & Art Tour or the Fall Harvest Festival, or a skill like photography or design.', href: site.volunteer.general, cta: 'Sign up: general' },
+  { job: 'Volunteer groups', what: 'Bring your team out for a one-day project. LYG can take many group sizes.', href: `mailto:${site.emails.office}?subject=Volunteer%20group`, cta: 'Email the office' },
+  { job: 'Teach our youth', what: 'Share a skill, from nutrition to tree pruning, entomology to construction.', href: `mailto:${site.emails.office}?subject=Teach%20our%20youth`, cta: 'Email the office' },
+];
+---
+<header class={`op op-${kind}`}>
+  <div class="wrap">
+    {kicker && <p class="kicker"><Flag /> {kicker}</p>}
+
+    {kind === 'programs' && (
+      <Fragment>
+        <div class="op-top">
+          <Heading text={title} level={1} size="xl" />
+          <p class="lede">For over 30 years, LYG's programs have used therapeutic horticulture to build life skills, time in nature, teamwork, and giving back. In 2024 they served 200 youth.</p>
+        </div>
+        <ul class="board" aria-label="Programs">
+          {postings.map((p, i) => (
+            <li class="posting" style={`--tab:${p.color};--tilt:${[-1.2, .8, -.6, 1.1][i]}deg`}>
+              <p class="posting-who"><span>{p.who}</span><span>{p.when}</span></p>
+              <h2><a href={p.href}>{p.title}</a></h2>
+              <p>{p.text}</p>
+              <p class="posting-go" aria-hidden="true">{p.cta} →</p>
+            </li>
+          ))}
+        </ul>
+      </Fragment>
+    )}
+
+    {kind === 'visit' && (
+      <div class="route-grid">
+        <div>
+          <Heading text={title} level={1} size="l" cols={2} />
+          <p class="route-addr">{a.street}<br />{a.city}, {a.region} {a.postal}</p>
+          <ol class="route">
+            {route.map((r) => <li><b>{r.h}</b><span>{r.t}</span></li>)}
+          </ol>
+          <p class="btn-row"><a class="btn btn-ink" href={site.directions}>Get directions <span aria-hidden="true">→</span></a> <a class="btn" href="/contact-us">Contact LYG</a></p>
+        </div>
+        <figure class="route-map">
+          <Photo name="2025-06-03-16-06-08-1748988393.jpg" alt="LYG's parking map: the office, the parking lot, the traffic flow, and the walking path south to the farm at 2500 East 1st Street." eager sizes="(max-width: 900px) 100vw, 52vw" />
+          <figcaption>LYG's parking and access map.</figcaption>
+        </figure>
+      </div>
+    )}
+
+    {kind === 'market' && (
+      <div class="market-grid">
+        <div class="market-board">
+          <p class="market-season">2026 season</p>
+          <Heading text={title} level={1} size="l" cols={2} />
+          <dl>
+            <div><dt>Market day</dt><dd>Tuesdays, 9 AM to 1 PM, or until the produce runs out</dd></div>
+            <div><dt>Where</dt><dd>The JAX parking lot, 2665 W Eisenhower Blvd, Loveland, and the farm stand at Good Enough Farm</dd></div>
+            <div><dt>On the table</dt><dd>Honey, eggs, vegetables, fruit, herbs, and fresh cut flowers</dd></div>
+            <div><dt>Farm tokens</dt><dd>Cash them in on market days</dd></div>
+          </dl>
+          <p class="market-note">Can't make those times? Email the Farm Programs Manager at <a href={`mailto:${site.emails.farm}`}>{site.emails.farm}</a>.</p>
+        </div>
+        <figure class="market-photo">
+          <Photo name="2023-05-08-11-53-54-1683568455.jpg" alt="The youth crew in teal LYG shirts at the pink farm stand booth." pos="50% 35%" eager sizes="(max-width: 900px) 100vw, 44vw" />
+        </figure>
+      </div>
+    )}
+
+    {kind === 'events' && (
+      <Fragment>
+        <div class="op-top">
+          <Heading text={title} level={1} size="xl" />
+          <p class="lede">Events and schedules can change. Please check the details the day before you come, or see <a href="/events-calendar">the calendar</a>.</p>
+        </div>
+        <ol class="dated">
+          {dates.map((d) => (
+            <li data-until={d.until}>
+              <p class="dated-when">{d.iso ? <time datetime={d.iso}>{d.when}</time> : d.when}</p>
+              <div><h2>{d.title}</h2><p>{d.text}</p></div>
+              <a class="btn" href={d.href}>{d.cta} <span aria-hidden="true">→</span></a>
+            </li>
+          ))}
+        </ol>
+      </Fragment>
+    )}
+
+    {kind === 'volunteer' && (
+      <div class="sheet-wrap">
+        <div class="op-top">
+          <Heading text={title} level={1} size="xl" />
+          <p class="lede">Volunteers help maintain and improve the farm. They also engage with and teach the young people in LYG's programs. Pick a line and sign up.</p>
+        </div>
+        <div class="sheet">
+          <p class="sheet-head" aria-hidden="true"><span>Crew sign-up sheet</span><span>Good Enough Farm</span></p>
+          <ul>
+            {sheet.map((s) => (
+              <li>
+                <h2>{s.job}{s.note && <sup aria-hidden="true">*</sup>}</h2>
+                <p>{s.what}</p>
+                <a href={s.href}>{s.cta} <span aria-hidden="true">→</span></a>
+              </li>
+            ))}
+          </ul>
+          <p class="sheet-foot"><span aria-hidden="true">* </span>Youth roles: you must be 18 or older and able to pass a background check. Volunteers under 18 may be approved conditionally. Questions? Email <a href={`mailto:${site.emails.office}`}>{site.emails.office}</a>.</p>
+        </div>
+      </div>
+    )}
+  </div>
+</header>
+
+<style>
+  .op { border-bottom: 3px solid var(--ink); padding: clamp(32px, 5vw, 72px) 0; }
+  .op .wrap { display: flex; flex-direction: column; gap: clamp(20px, 2.6vw, 32px); }
+  .op-top { display: flex; flex-direction: column; gap: 16px; }
+  .op-top .lede { max-width: 44em; }
+  .op-top .lede a { font-weight: 800; }
+
+  /* Programs: a job board with pinned postings. */
+  .op-programs { background: var(--tee); }
+  .board { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
+  .posting { position: relative; background: var(--tag); border: var(--line); border-radius: 6px; box-shadow: 5px 5px 0 var(--ink); padding: 0 18px 18px; transform: rotate(var(--tilt)); display: flex; flex-direction: column; gap: 10px; }
+  .posting::before { content: ''; position: absolute; top: -9px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--cone); border: 2px solid var(--ink); }
+  .posting-who { display: flex; flex-direction: column; gap: 4px; margin: 0 -18px; padding: 14px 18px 10px; background: var(--tab); border-bottom: var(--line); font: 800 12px/1.3 var(--text); letter-spacing: .06em; text-transform: uppercase; }
+  .posting h2 { font: 900 clamp(20px, 1.8vw, 26px)/1.1 var(--display); text-transform: uppercase; }
+  .posting h2 a { text-decoration: none; }
+  .posting h2 a::after { content: ''; position: absolute; inset: 0; }
+  .posting p { font-size: 16px; line-height: 1.45; }
+  .posting > p:nth-of-type(2) { flex: 1; }
+  .posting-go { font-weight: 800; border-top: var(--line); padding-top: 10px; }
+  .posting:focus-within { outline: 3px solid var(--cone); outline-offset: 4px; }
+  @media (max-width: 1100px) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .board { grid-template-columns: minmax(0, 1fr); } .posting { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .posting { transform: none; } }
+
+  /* Plan your visit: route steps beside LYG's own map. */
+  .op-visit { background: var(--peach); }
+  .route-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .route-addr { font: 900 clamp(20px, 2vw, 26px)/1.25 var(--display); text-transform: uppercase; margin: 16px 0 8px; }
+  .route { list-style: none; counter-reset: step; display: grid; gap: 0; margin: 12px 0 20px; border-top: var(--line); }
+  .route li { counter-increment: step; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 14px; padding: 14px 0; border-bottom: var(--line); }
+  .route li::before { content: counter(step); grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--tag); display: grid; place-items: center; font: 900 17px/1 var(--display); }
+  .route b { font: 800 17px/1.3 var(--text); }
+  .route span { font-size: 16px; line-height: 1.45; }
+  .route-map { border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; background: var(--tag); }
+  .route-map :global(img) { width: 100%; height: auto; display: block; }
+  .route-map figcaption { font: 700 14px/1.3 var(--text); padding: 10px 14px; border-top: var(--line); }
+  @media (max-width: 900px) { .route-grid { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Farm stand: a market-day chalkboard. */
+  .op-market { background: var(--cone); }
+  .op-market .kicker { color: var(--tag); }
+  .market-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(20px, 3vw, 40px); align-items: stretch; }
+  .market-board { background: var(--ink); color: var(--tag); border: 3px solid var(--ink); border-radius: 16px; padding: clamp(22px, 3vw, 40px); box-shadow: 8px 8px 0 rgba(12, 43, 51, .35); }
+  .market-board :global(.display) { color: var(--tag); }
+  .market-season { font: 400 22px/1 var(--hand); color: var(--sprout); margin-bottom: 10px; }
+  .market-board dl { display: grid; gap: 0; margin-top: 20px; border-top: 2px dashed rgba(255, 251, 244, .45); }
+  .market-board dl > div { display: grid; grid-template-columns: minmax(110px, 160px) minmax(0, 1fr); gap: 4px 20px; padding: 14px 0; border-bottom: 2px dashed rgba(255, 251, 244, .45); }
+  .market-board dt { font: 700 13px/1.4 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--sprout); }
+  .market-board dd { font-size: 17px; line-height: 1.45; }
+  .market-note { margin-top: 18px; font-size: 15px; }
+  .market-note a { color: var(--tag); font-weight: 700; overflow-wrap: anywhere; }
+  .market-photo { border: 3px solid var(--ink); border-radius: 16px; overflow: hidden; min-height: 260px; background: var(--peach); }
+  .market-photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 900px) { .market-grid { grid-template-columns: minmax(0, 1fr); } .market-photo { aspect-ratio: 4 / 3; min-height: 0; order: -1; } }
+  @media (max-width: 520px) { .market-board dl > div { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Events: a dated list. */
+  .op-events { background: var(--sprout); }
+  .dated { list-style: none; border-top: 3px solid var(--ink); }
+  .dated li { display: grid; grid-template-columns: minmax(130px, 200px) minmax(0, 1fr) auto; gap: 8px 28px; align-items: center; padding: 18px 0; border-bottom: 2px solid var(--ink); }
+  .dated-when { font: 900 clamp(17px, 1.6vw, 21px)/1.15 var(--display); text-transform: uppercase; }
+  .dated h2 { font: 800 clamp(18px, 1.6vw, 21px)/1.25 var(--text); }
+  .dated li p:not(.dated-when) { font-size: 16px; line-height: 1.45; }
+  .dated .btn { white-space: nowrap; }
+  @media (max-width: 760px) { .dated li { grid-template-columns: minmax(0, 1fr); } .dated .btn { justify-self: start; white-space: normal; } }
+
+  /* Volunteer: the crew sign-up sheet. */
+  .op-volunteer { background: var(--tee); }
+  .sheet { background: var(--tag); border: 3px solid var(--ink); border-radius: 10px; box-shadow: 8px 8px 0 var(--ink); overflow: hidden; }
+  .sheet-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--ink); color: var(--tag); padding: 14px clamp(16px, 2.4vw, 28px); font: 700 13px/1.3 var(--display); letter-spacing: .08em; text-transform: uppercase; }
+  .sheet ul { list-style: none; }
+  .sheet li { display: grid; grid-template-columns: minmax(160px, 260px) minmax(0, 1fr) minmax(170px, auto); gap: 6px 24px; align-items: center; padding: 16px clamp(16px, 2.4vw, 28px); border-bottom: 2px solid rgba(12, 43, 51, .25); }
+  .sheet h2 { font: 900 clamp(17px, 1.5vw, 20px)/1.15 var(--display); text-transform: uppercase; }
+  .sheet h2 sup { font-size: .7em; color: var(--cone); }
+  .sheet li p { font-size: 16px; line-height: 1.45; }
+  .sheet li a { font: 800 16px/1.2 var(--text); display: inline-flex; gap: 6px; align-items: center; min-height: 44px; border-bottom: 3px solid var(--tee); justify-self: start; }
+  .sheet-foot { padding: 14px clamp(16px, 2.4vw, 28px) 18px; font-size: 14.5px; line-height: 1.45; }
+  .sheet-foot a { font-weight: 700; overflow-wrap: anywhere; }
+  @media (max-width: 820px) { .sheet li { grid-template-columns: minmax(0, 1fr); } }
+</style>

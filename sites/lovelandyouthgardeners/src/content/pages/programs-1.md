@@ -10,7 +10,7 @@ For over 30 years we have been supporting youth in our community through many pr
 
 **In 2024, we served 200 youth throughout all the programs we offer. We also offered 383 program hours**.
 
-![](../../assets/lyg/2023-02-08-08-59-37-1675872007.jpg)
+![Three beekeepers in suits holding a hive frame and a smoker.](../../assets/lyg/2023-02-08-08-59-37-1675872007.jpg)
 
 ## L.E.A.D.
 
@@ -18,7 +18,7 @@ L.E.A.D. is our leadership exploration and development program. This in-depth su
 
 <p class="btn-row"><a class="btn" href="/lead">Learn more <span aria-hidden="true">→</span></a></p>
 
-![](../../assets/lyg/2023-02-08-09-00-12-1675872032.jpg)
+![A group, some in costumes, holding seedlings in front of the hoop house.](../../assets/lyg/2023-02-08-09-00-12-1675872032.jpg)
 
 ## Repair to Grow
 
@@ -26,7 +26,7 @@ Repair to Grow programs support a variety of youth in the greater Larimer County
 
 <p class="btn-row"><a class="btn" href="/repair-to-grow">Learn more <span aria-hidden="true">→</span></a></p>
 
-![](../../assets/lyg/lovelandyouthgardeners-sfbrrg1photo4-1701380599.jpg)
+![Two kids holding red hens inside the coop.](../../assets/lyg/lovelandyouthgardeners-sfbrrg1photo4-1701380599.jpg)
 
 ## Green Adventures
 
@@ -34,7 +34,7 @@ Green Adventure programs are geared to younger youth. Through summer camps, fiel
 
 <p class="btn-row"><a class="btn" href="/green-adventures">Learn more <span aria-hidden="true">→</span></a></p>
 
-![](../../assets/lyg/2023-02-08-09-00-51-1675872067.jpg)
+![A young woman holding two big butternut squash.](../../assets/lyg/2023-02-08-09-00-51-1675872067.jpg)
 
 ## Cultivating Community
 

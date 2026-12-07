@@ -3,10 +3,12 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import Opening from '../components/Opening.astro';
 import Card from '../components/Card.astro';
 import Heading from '../components/Heading.astro';
 import { pageConf, storyConf, type PageConf } from '../data/pages';
-import { stories, storyDates } from '../data/stories';
+import { stories, storyDates, firstImageMatch } from '../data/stories';
+import { cardCopy } from '../data/cards';
 
 // Pages built by hand elsewhere in src/pages.
 const handBuilt = new Set(['home', 's__stories', 'donate', 'contact-us']);
@@ -24,28 +26,29 @@ const title = conf.h1 || entry.data.title;
 const { Content } = await render(entry);
 const date = isStory ? storyDates[slug]?.label : undefined;
 
-// Cards for the "Keep going" row: hand-built pages first, then any page with settings.
-const extra: Record<string, { title: string; text: string; photo?: string; pos?: string; alt?: string }> = {
-  '/donate': { title: 'Donate', text: 'Colorado Gives, PayPal, RoundUp, or monthly as a Bloom Booster.', photo: '2023-11-30-15-08-18-1701382115.jpg', pos: '50% 25%', alt: 'A teen in a teal LYG shirt giving a thumbs up.' },
-  '/contact-us': { title: 'Contact', text: 'Call 970 235 0021 or email the office.', photo: 'parking-map-1748988325.jpg', alt: 'Map of the farm, parking, and entrance.' },
-  '/s/stories': { title: 'Stories', text: 'News from the garden, from the farm build to herbal how-tos.' },
-  '/s/shop': { title: 'Shop and payments', text: 'Program fees, registrations, and the Garden Tour.' },
-};
+// Cards for the "Keep going" row: a plain sentence and a specific call to action from
+// src/data/cards.ts. The photo is the card's own, else the target's head photo, else the
+// target's first photo, else a brand tile, so every card in the row has the same media slot.
 const confByPath = Object.fromEntries(Object.entries(pageConf).map(([k, v]) => ['/' + k, v]));
 const allPages = await getCollection('pages');
 const next = (conf.next || []).map((href) => {
-  if (extra[href]) return { href, ...extra[href] };
+  const cc = cardCopy[href];
   const c = confByPath[href];
   const e = allPages.find((p) => '/' + p.id.replace(/__/g, '/') === href);
-  return { href, title: c?.h1 || e?.data.title || href, text: c?.lede || e?.data.description || '', photo: c?.photo, pos: c?.pos, alt: c?.alt || '' };
+  const m = firstImageMatch(e?.body);
+  const photo = cc?.photo || c?.photo || m?.[2];
+  const alt = cc?.photo ? cc.alt : c?.photo ? c.alt : m?.[1];
+  const t = cc?.title || c?.h1 || e?.data.title || href;
+  const tag = cc?.tag || (t.length <= 15 ? t : t.split(' ').reduce((o, w) => (o + ' ' + w).trim().length <= 14 ? (o + ' ' + w).trim() : o, ''));
+  return { href, tag, title: cc?.title || c?.h1 || e?.data.title || href, text: cc?.text || c?.lede || '', cta: cc?.cta || 'Read more', photo, pos: cc?.photo ? cc.pos : c?.pos, alt: alt || '' };
 });
 const more = isStory ? (await stories()).filter((s) => s.slug !== slug).slice(0, 3) : [];
 const desc = conf.lede || entry.data.description || undefined;
 const schema = isStory ? [{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, ...(storyDates[slug] ? { datePublished: storyDates[slug].iso } : {}), publisher: { '@type': 'NGO', name: 'Loveland Youth Gardeners' } }] : [];
 ---
 <Base title={title} description={desc} schema={schema}>
-  <PageHead head={conf.head} title={title} kicker={conf.kicker} lede={conf.lede} color={conf.color} photo={conf.photo} pos={conf.pos} alt={conf.alt} caption={conf.caption} mark={conf.mark} date={date}
-    crumbs={isStory ? [{ label: 'Stories', href: '/s/stories' }] : []} />
+  {conf.opening ? <Opening kind={conf.opening} title={title} kicker={conf.kicker} /> : <PageHead head={conf.head} title={title} kicker={conf.kicker} lede={conf.lede} color={conf.color} photo={conf.photo} pos={conf.pos} alt={conf.alt} caption={conf.caption} mark={conf.mark} date={date}
+    crumbs={isStory ? [{ label: 'Stories', href: '/s/stories' }] : []} />}
   <div class="sec page-body">
     <div class={`wrap ${conf.aside?.length ? 'split' : ''}`}>
       <article class="prose" data-verbatim="lyg">
@@ -75,8 +78,8 @@ const schema = isStory ? [{ '@context': 'https://schema.org', '@type': 'BlogPost
         <Heading text={isStory ? 'More from the garden.' : 'Keep going.'} id="next-h" size="m" />
         <ul class="cards" style={`--cols:${Math.min(isStory ? 3 : next.length, 4)};margin-top:28px`}>
           {isStory
-            ? more.map((s) => <Card href={s.href} meta={s.date} title={s.title} text={s.excerpt} cta="Read the story" photo={s.photo} alt={s.alt} />)
-            : next.map((n) => <Card href={n.href} title={n.title} text={n.text} cta="Go" photo={n.photo} pos={n.pos} alt={n.alt || ''} />)}
+            ? more.map((s) => <Card href={s.href} meta={s.date} title={s.title} text={s.excerpt} cta="Read the story" photo={s.photo} alt={s.alt} tileLabel="Farm notes" />)
+            : next.map((n) => <Card href={n.href} title={n.title} text={n.text} cta={n.cta} photo={n.photo} pos={n.pos} alt={n.alt} tileLabel={n.tag || 'LYG'} />)}
         </ul>
       </div>
     </section>

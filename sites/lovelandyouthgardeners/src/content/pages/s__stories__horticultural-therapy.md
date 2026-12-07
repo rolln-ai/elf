@@ -18,4 +18,4 @@ In addition you must successfully complete the required 480-hour supervised inte
 
 **Want to learn more about Horticultural Therapy?** To learn more about American Horticultural Therapy Association: [https://www.ahta.org/](https://www.ahta.org/)
 
-**Want to learn more about horticultural therapy at Loveland Youth Gardeners?** Reach out to [Jessica Morgan](mailto:director@lovelandyouthgardeners.org) or [Erica Wharton](mailto:programdirector@lovelandyouthgardeners.org) to learn more.
+**Want to learn more about horticultural therapy at Loveland Youth Gardeners?** Reach out to [Jessica Morgan](mailto:director@lovelandyouthgardeners.org) or Erica Wharton to learn more.

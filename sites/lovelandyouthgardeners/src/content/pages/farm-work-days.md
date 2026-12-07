@@ -4,9 +4,8 @@ description: "Loveland Youth Gardeners Community Farm Work Days LYG Good Enough 
 oldPath: "/farm-work-days"
 ---
 
-![](../../assets/lyg/2023-05-03-22-32-19-1683174763.jpg)
+![A boy in a vest holding up a huge sunflower head.](../../assets/lyg/2023-05-03-22-32-19-1683174763.jpg)
 
-## Community Farm Work Days
 
 We are excited to have our Farm Work Days coming up! These are great opportunities for both individuals and groups to jump in for special projects and farm maintenance.  
 

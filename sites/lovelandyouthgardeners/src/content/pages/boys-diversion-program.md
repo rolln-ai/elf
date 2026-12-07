@@ -4,9 +4,8 @@ description: "Loveland Youth Gardeners Horticultural therapy program 8 week clos
 oldPath: "/boys-diversion-program"
 ---
 
-![](../../assets/lyg/2023-04-25-12-46-55-1682448438.jpg)
+![Two young men in teal LYG shirts and lanyards in the garden.](../../assets/lyg/2023-04-25-12-46-55-1682448438.jpg)
 
-## Diversion Program
 
 **What are Diversion Programs?**
 The District Attorney’s Office has been offering Diversion for Juvenile cases for the past 16 years. Diversion Coordinators, along with the assistance of Deputy District Attorneys in Juvenile Court, assess appropriate cases to be screened for Diversion, based on criminal history, nature of the offense, victim/community input, and accountability of the Juvenile and their family. All Diversion programs within the District Attorney’s Office are voluntary, so the Juvenile and their family must be interested and on board with the program being offered. Juvenile’s must be willing to accept responsibility for their role in the incident which resulted in a citation or investigation with Law Enforcement. The Juvenile’s Parent/Guardian must also be supportive of their child’s participation in the program. Program requirements are determined after meeting with the Juvenile and their family, and completing a screening, to get to know them and their situation better. 

@@ -94,10 +94,10 @@ Coming June 2027
 
 ### Our 2026 Sponsors
 
-![](../../assets/lyg/2026-06-26-12-43-01-1782499390.jpg)
+![Loveland Garden Center and Nursery logo.](../../assets/lyg/2026-06-26-12-43-01-1782499390.jpg)
 
 ### Loveland Garden Center and Nursery
 
-![](../../assets/lyg/wsf-logo-4-x-3-in-1782499346.jpg)
+![Westside Feed logo: livestock, pet, and wild bird.](../../assets/lyg/wsf-logo-4-x-3-in-1782499346.jpg)
 
 ### Westside Feed and Mercantile

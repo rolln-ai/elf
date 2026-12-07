@@ -4,9 +4,14 @@
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  // Colorado Gives Day note: hide it once the date has passed.
+  // Colorado Gives Day: [data-until] goes once the date has passed, and [data-from]
+  // (built hidden) takes its place.
+  const now = Date.now();
   document.querySelectorAll('[data-until]').forEach((el) => {
-    if (Date.now() >= Date.parse(el.dataset.until)) el.remove();
+    if (now >= Date.parse(el.dataset.until)) el.remove();
+  });
+  document.querySelectorAll('[data-from]').forEach((el) => {
+    if (now >= Date.parse(el.dataset.from)) el.hidden = false; else el.remove();
   });
 
   // Menu: a disclosure button that opens the full site map under the header.
@@ -17,9 +22,11 @@
     btn.setAttribute('aria-expanded', 'false');
     btn.removeAttribute('href');
     btn.tabIndex = 0;
+    const label = btn.querySelector('.label');
     const set = (open) => {
       panel.classList.toggle('open', open);
       btn.setAttribute('aria-expanded', String(open));
+      if (label) label.textContent = open ? 'Close' : 'Menu';
     };
     const toggle = () => set(btn.getAttribute('aria-expanded') !== 'true');
     btn.addEventListener('click', toggle);

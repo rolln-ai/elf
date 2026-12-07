@@ -48,6 +48,7 @@ const map = {
   '/2019-impact-report': R('/previous-impact-report', 'past impact report'), '/2021-impact-report': R('/previous-impact-report', 'past impact report'),
   '/2022-impact-report': R('/previous-impact-report', 'past impact report'),
   // About.
+  '/joanna-rago-innovation-award': R('/history', 'page is empty on LYG\'s site; history names the founder, Joanna Rago'),
   '/our-history': R('/history', 'earlier history page'), '/lyg_06_history.html': R('/history', 'history page of a 2006 site'),
   '/25th-anniversary-and-ribbon-cutting': R('/history', 'past anniversary event'),
   '/awards': R('/history', 'LYG recognition'), '/recognition': R('/history', 'LYG recognition'), '/lyg_06_recognition.html': R('/history', 'recognition page of a 2006 site'),

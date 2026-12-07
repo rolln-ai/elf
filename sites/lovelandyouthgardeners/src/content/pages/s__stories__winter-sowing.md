@@ -4,7 +4,7 @@ description: "No access to a greenhouse? Then winter sowing might be a great way
 oldPath: "/s/stories/winter-sowing"
 ---
 
-![](../../assets/lyg/2022-03-31-09-25-41-1648740362.jpg)
+![A young man in a camouflage shirt pouring soil into a plastic bottle planter at a table.](../../assets/lyg/2022-03-31-09-25-41-1648740362.jpg)
 
 **No access to a greenhouse? Then winter sowing might be a great way to grow your own seedlings.**
 

@@ -14,7 +14,8 @@ export const storyDates: Record<string, { label: string; iso: string }> = {
   'the-new-lyg-landscape-design': { label: 'January 15, 2021', iso: '2021-01-15' },
 };
 
-const firstImage = (body = '') => body.match(/!\[[^\]]*\]\(\.\.\/\.\.\/assets\/lyg\/([^)]+)\)/)?.[1];
+export const firstImageMatch = (body = '') => body.match(/!\[([^\]]*)\]\(\.\.\/\.\.\/assets\/lyg\/([^)]+)\)/);
+const firstImage = (body = '') => firstImageMatch(body)?.[2];
 const plain = (body = '') => body.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/^\s*[-•]\s+/gm, '').replace(/[#*_>`]/g, '').replace(/\s+/g, ' ').trim();
 
 export type Story = { slug: string; href: string; title: string; date?: string; iso?: string; excerpt: string; photo?: string; alt: string; entry: CollectionEntry<'pages'> };
@@ -28,7 +29,7 @@ export async function stories(): Promise<Story[]> {
     return {
       slug, href: `/s/stories/${slug}`, title: e.data.title, date: d?.label, iso: d?.iso,
       excerpt: text.length > 150 ? text.slice(0, 150).replace(/\s+\S*$/, '') + '…' : text,
-      photo: firstImage(e.body), alt: `Photo from LYG's story "${e.data.title}"`, entry: e,
+      photo: firstImage(e.body), alt: firstImageMatch(e.body)?.[1] || '', entry: e,
     };
   });
   return list.sort((a, b) => (b.iso || '0').localeCompare(a.iso || '0') || a.title.localeCompare(b.title));

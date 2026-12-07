@@ -4,8 +4,6 @@ description: "Loveland Youth Gardeners Volunteer opportunities descriptions help
 oldPath: "/volunteer-opportunities"
 ---
 
-## Volunteer Opportunities
-
 Thank you for your interest in volunteering with Loveland Youth Gardeners!
 
 Volunteers are a vital part of the LYG team. From helping us maintain and improve our farm, to engaging with and teaching young people enrolled in our programs, volunteers provide a tremendous amount of essential support for our organization and the young people that we serve. We have a variety of opportunities for all skills and interests. We hope you will consider contributing your time as a LYG volunteer!
@@ -18,7 +16,7 @@ Sign up to volunteer:
 
 **Questions?** Please email [office@lovelandyouthgardeners.org](mailto:office@lovelandyouthgardeners.org)
 
-![](../../assets/lyg/20240529-092627-1738783354.jpg)
+![A teen and a volunteer planting in a raised bed.](../../assets/lyg/20240529-092627-1738783354.jpg)
 
 ## Volunteer with youth
 
@@ -32,7 +30,7 @@ Our My Little and Me and Green Adventures programs focus on nature education pro
 
 _Must be 18+ and able to pass a background check for these opportunities. Volunteers under 18 may be approved conditionally._
 
-![](../../assets/lyg/august-archway-1-1738783371.jpg)
+![Raised beds and a long arched trellis covered in vines.](../../assets/lyg/august-archway-1-1738783371.jpg)
 
 ## Volunteer at the Farm
 
@@ -44,7 +42,7 @@ Looking for a team building activity? We are always welcoming groups to come out
 **Farm Maintenance**
 Help us maintain the Good Enough Farm by pitching in with various needs throughout the year such as seeding and planting, watering, weeding, caring for our chickens, and more!
 
-![](../../assets/lyg/2025-02-05-12-23-07-1738783414.jpg)
+![Two beekeepers in suits lifting a frame from a hive.](../../assets/lyg/2025-02-05-12-23-07-1738783414.jpg)
 
 ## Other Opportunities
 

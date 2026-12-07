@@ -11,7 +11,7 @@ oldPath: "/contact-us"
 Office phone number: [+1 970 235 0021](tel:970-235-0021)
 Office email: [director@lovelandyouthgardeners.org](mailto:director@lovelandyouthgardeners.org)
 
-![](../../assets/lyg/parking-map-1748988325.jpg)
+![Map of the farm: the LYG office, parking, and the walking path to the farm at 2500 East 1st Street.](../../assets/lyg/parking-map-1748988325.jpg)
 
 #### Hours & Location
 
@@ -38,7 +38,7 @@ Loveland, Colorado 80537
 
 We are located behind the Boys and Girls Club building in Loveland. Park at the club and take a short walk over to our site.
 
-![](../../assets/lyg/untitled-4-x-3-in-1782703291.jpg)
+![The LYG market tent with produce and plants on a red checked table.](../../assets/lyg/untitled-4-x-3-in-1782703291.jpg)
 
 #### Staff Contacts
 

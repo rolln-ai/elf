@@ -4,7 +4,7 @@ description: "It is with great sadness that our long time volunteer and supporte
 oldPath: "/s/stories/saying-goodbye"
 ---
 
-![](../../assets/lyg/deanna-dow-1667358532.jpg)
+![A smiling older woman in a striped sweater, wearing a name tag.](../../assets/lyg/deanna-dow-1667358532.jpg)
 
 It is with great sadness that our long time volunteer and supporter Deanna Dow passed away in October. Deanna started volunteering with us in 1999 as one of our first Larimer County Master Gardeners. During her time with us she positively influenced hundreds of our youth. She was the mom you always wanted. She was warm, kind, funny, patient, and someone you could call your friend. Many of our youth described her as "MOM" and later "Grandma". You always knew you were loved when she was onsite. Deanna not only volunteered weekly with our summer programs but as a lifelong teacher, she helped create a lot of curriculum that is still used today. I am so sad Deanna is no longer with us. I feel very lucky to be apart of her LYG family. You can read Deanna's full obituary [here](https://viegutfuneralhome.com/tribute/details/298385/Deanna-Dow/obituary.html#tribute-start). 
 

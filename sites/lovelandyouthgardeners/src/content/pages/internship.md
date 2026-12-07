@@ -4,7 +4,7 @@ description: "Loveland Youth Gardeners Internship positions descriptions help us
 oldPath: "/internship"
 ---
 
-![](../../assets/lyg/2025-02-18-09-27-12-1739896043.jpg)
+![A young gardener in a teal shirt and a volunteer in a purple VOLUNTEER shirt.](../../assets/lyg/2025-02-18-09-27-12-1739896043.jpg)
 
 <p class="btn-row"><a class="btn" href="/internship#EuvdeY">Click here to read what our interns are saying <span aria-hidden="true">→</span></a></p>
 

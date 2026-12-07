@@ -4,8 +4,6 @@ description: "Loveland Youth Gardeners Good Enough Farm Fall Celebration fundrai
 oldPath: "/harvest-fall-fest"
 ---
 
-## Fall Harvest Festival
-
 Join Loveland Youth Gardeners at our [Good Enough Farm](https://goo.gl/maps/aMjJc9RELJSeADBc7) for the Harvest Fall Festival and Open House.
 
 **Mark your calendar for our 2026 event!**
@@ -32,4 +30,3 @@ If you are interested in participating in the chili cook-off (we will need a min
 
 If you are interested in sponsoring or vending at our event, reach out to [Jeanie](mailto:director@lovelandyouthgardeners.org)
 
-![](../../assets/lyg/lyg-photo-2-1701282795.jpg)

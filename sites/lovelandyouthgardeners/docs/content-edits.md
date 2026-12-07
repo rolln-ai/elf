@@ -100,3 +100,65 @@ Serial commas, ranges written with "to", dashes replaced with a colon, and plain
 | /s/stories/phytonutrients | fruits, vegetables and the herbs | fruits, vegetables, and the herbs | serial comma |
 | /lead | https://sandbox.square.online/app/website/editor-frame/lead | mailto:fpm@lovelandyouthgardeners.org | link went to a Square editor sandbox |
 | /garden-and-art-tour | LYG logo image at the top of the page | removed | the logo is already in the header; the image was hot-linked from the old CDN |
+
+## Scraped artifacts (design review round 1)
+
+| Page | Before | After | Why |
+| --- | --- | --- | --- |
+| /plan-your-visit | Square tile markup | (removed) | removed six Square image-link tiles that jumped within the page |
+| /events | Square tile markup | (removed) | removed an empty Square image-link tile |
+| /volunteer-position-descriptions | [Click here to see our volunteer opportunities](http://<a href=) ">**Farm volu** [Click here to see our volunteer opportunities](http://<a href=) ">**nteers** | **Farm volunteers** | broken link and split label |
+| /volunteer-position-descriptions | [Click here to see our volunteer opportunities](http://<a href=) "> | (removed) | broken link (the URL was a fragment of HTML) |
+| /volunteer-position-descriptions | Click on the title of each description to be directed to the volunteer activity you are interested in. | [See the volunteer opportunities and sign up](/volunteer-opportunities). | the titles linked nowhere; one working link instead |
+| /repair-to-grow | **.** | . | empty bold |
+| /donate | **.** | . | empty bold |
+| /s/stories/what-is-an-oxymel | \*\*\*( | ( | stray footnote stars |
+| /community-programs | **2026 DATES -** | **2026 DATES:** | dash |
+| /history | DevelopmentTimeline | Development Timeline | missing space |
+| /s/stories/horticultural-therapy | [Erica Wharton](mailto:programdirector@lovelandyouthgardeners.org) | Erica Wharton | retired address; the story is archived |
+| /s/stories/volunteer-spotlight-january-2021 | [Erica Wharton](mailto:programdirector@lovelandyouthgardeners.org) for more information!. | Erica Wharton for more information! | retired address; the story is archived |
+
+## Openings (design review round 1)
+
+| Page | Removed | Why |
+| --- | --- | --- |
+| /about-us | opening photo | the page head already shows it |
+| /bloom-boosters | opening photo | the page head already shows it |
+| /boys-diversion-program | heading "Diversion Program" | repeats the page title |
+| /buy-lyg-produce | heading "Buy LYG Produce" | repeats the page title |
+| /csa-shares | opening photo | the page head already shows it |
+| /csa-shares | heading "CSA Farm Share" | repeats the page title |
+| /cultivating-community | heading "Cultivating Community" | repeats the page title |
+| /day-camps | heading "Green Adventures Day Camps @ Good Enough Farm" | repeats the page title |
+| /events | heading "Events" | repeats the page title |
+| /farm-work-days | heading "Community Farm Work Days" | repeats the page title |
+| /get-involved | heading "Get Involved" | repeats the page title |
+| /green-adventures | heading "Green Adventures" | repeats the page title |
+| /harvest-fall-fest | heading "Fall Harvest Festival" | repeats the page title |
+| /history | heading "Our Roots" | repeats the page title |
+| /impact-report | heading "2025 Impact Report" | repeats the page title |
+| /laurens-community-garden | heading "Lauren's Community Garden" | repeats the page title |
+| /lead | heading "LEAD: Leadership Exploration And Development" | repeats the page title |
+| /mission | heading "Mission & Vision" | repeats the page title |
+| /my-little-and-me | opening photo | the page head already shows it |
+| /my-little-and-me | heading "My Little & Me @ Good Enough Farm" | repeats the page title |
+| /previous-impact-report | heading "2022 Impact Report" | repeats the page title |
+| /repair-to-grow | heading "Repair to Grow" | repeats the page title |
+| /sponsorship-opportunities | opening photo | the page head already shows it |
+| /sponsorship-opportunities | heading "Sponsorship Opportunities" | repeats the page title |
+| /the-farm | opening photo | the page head already shows it |
+| /volunteer-opportunities | heading "Volunteer Opportunities" | repeats the page title |
+| /wish-list | heading "Wish List" | repeats the page title |
+
+## Openings (design review round 1)
+
+| Page | Removed | Why |
+| --- | --- | --- |
+| /cultivating-community | the page head photo, repeated in the body | the page head already shows it |
+| /get-involved | the page head photo, repeated in the body | the page head already shows it |
+| /harvest-fall-fest | the page head photo, repeated in the body | the page head already shows it |
+| /laurens-community-garden | the page head photo, repeated in the body | the page head already shows it |
+| /laurens-community-garden | the page head photo, repeated in the body | the page head already shows it |
+| /lead | the page head photo, repeated in the body | the page head already shows it |
+| /repair-to-grow-programs | the page head photo, repeated in the body | the page head already shows it |
+| /repair-to-grow | the page head photo, repeated in the body | the page head already shows it |

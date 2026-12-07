@@ -1,5 +1,5 @@
 // Visual sweep: every built page at six widths. Flags horizontal overflow and
-// any heading wider than its box, and saves first-screen shots of chosen pages.
+// any heading wider than its box, and one-word orphans on headings and ledes, and saves first-screen shots of chosen pages.
 //   node scripts/sweep.mjs <base> <outdir> [/shot/path ...]
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
@@ -26,6 +26,23 @@ for (const w of widths) {
         if (h.scrollWidth > h.clientWidth + 1 && getComputedStyle(h).overflow !== 'hidden') out.push(`${h.tagName.toLowerCase()}.${h.className.split(' ')[0]} "${h.textContent.trim().slice(0, 40)}" ${h.scrollWidth}>${h.clientWidth}`);
         const rect = h.getBoundingClientRect();
         if (rect.right > innerWidth + 1) out.push(`${h.tagName.toLowerCase()} past the edge "${h.textContent.trim().slice(0, 40)}"`);
+      }
+      // Orphans: a display heading or lede whose last line holds one short word.
+      for (const el of document.querySelectorAll('.display, .lede, .card :is(h2, h3)')) {
+        if (!el.offsetParent || el.closest('[hidden]')) continue;
+        const words = [];
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let n; (n = walker.nextNode());) for (const m of n.data.matchAll(/\S+/g)) words.push([n, m.index, m[0]]);
+        if (words.length < 3) continue;
+        const top = ([n, i, t]) => { const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + t.length); return r.getBoundingClientRect().top; };
+        // An orphan is one word alone on the last line under a line of 3 or more words.
+        const tops = words.map(top);
+        const lastTop = tops.at(-1);
+        const onLast = tops.filter((t) => Math.abs(t - lastTop) < 4).length;
+        const prevTop = tops.filter((t) => t < lastTop - 4).at(-1);
+        const onPrev = tops.filter((t) => Math.abs(t - prevTop) < 4).length;
+        const last = words.at(-1);
+        if (onLast === 1 && onPrev >= 3 && last[2].length <= 20) out.push(`orphan "${last[2]}" in ${el.tagName.toLowerCase()} "${el.textContent.trim().slice(0, 40)}"`);
       }
       return out;
     });

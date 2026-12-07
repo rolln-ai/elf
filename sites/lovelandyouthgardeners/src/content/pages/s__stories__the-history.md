@@ -4,7 +4,7 @@ description: "May 1996: The first seeds were planted at the Loveland Youth Garde
 oldPath: "/s/stories/the-history"
 ---
 
-![](../../assets/lyg/dsc-1789-1615911055.jpg)
+![Three people talking in the garden behind pink cosmos.](../../assets/lyg/dsc-1789-1615911055.jpg)
 
 **May 1996:**
 

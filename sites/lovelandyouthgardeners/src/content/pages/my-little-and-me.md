@@ -4,10 +4,6 @@ description: "Loveland Youth Gardeners Green Adventures social group LYG Good En
 oldPath: "/my-little-and-me"
 ---
 
-![](../../assets/lyg/2025-02-05-14-55-59-1738792590.jpg)
-
-## My Little & Me @ Good Enough Farm
-
 **WHO:** Children between the ages of 3 and 5 years old & their guardian(s)
 
 **2026 DATES**

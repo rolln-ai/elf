@@ -4,10 +4,6 @@ description: "Loveland Youth Gardeners Sponsorship Opportunities Events Camps No
 oldPath: "/sponsorship-opportunities"
 ---
 
-![](../../assets/lyg/sponsor-package-cover-1738349126.jpg)
-
-## Sponsorship Opportunities
-
 Loveland Youth Gardeners has been serving Northern Colorado Youth for more than 25 years. We invite you to be part of this legacy by becoming a sponsor.
 
 New in 2025, we have a wider variety of ways that you can get involved our work. From annual organizational support to event sponsorship, in-kind donations, and more: you can make a difference for LYG and the young people that we serve.

@@ -2,15 +2,23 @@
 // Poster heading in Unbounded caps. The size is capped so the longest word always
 // fits the column at any width (see .display in global.css). `mark` underlines one
 // word with a hand-drawn stroke; the word keeps its color.
+import { nb } from '../lib/nb';
 interface Props { text: string; level?: 1 | 2 | 3; size?: 'xl' | 'l' | 'm' | 's'; mark?: string; markColor?: string; class?: string; id?: string; cols?: number }
-const { text, level = 2, size = 'l', mark, markColor, class: cls = '', id, cols = 1 } = Astro.props;
+const { text: raw, level = 2, size = 'l', mark, markColor, class: cls = '', id, cols = 1 } = Astro.props;
 const Tag = `h${level}` as 'h1' | 'h2' | 'h3';
-const longest = Math.max(...text.split(/\s+/).map((w) => w.replace(/[^A-Za-z0-9'.&]/g, '').length));
+const rawLongest = Math.max(...raw.split(/\s+/).map((w) => w.replace(/[^A-Za-z0-9'.&]/g, '').length));
+// Tie the last two words only when the pair is no longer than the longest word (or 12), so sizing holds.
+const pair = raw.split(/\s+/).slice(-2).join(' ');
+const text = raw.split(/\s+/).length > 2 && pair.length <= Math.max(rawLongest, 12) ? (nb(raw) as string) : raw;
+const longest = Math.max(...text.split(/ +/).map((w) => w.replace(/[^A-Za-z0-9'.&\u00a0]/g, '').length + 0.3));
 // Wide letters (M, W) run wider than the average; count them a little extra.
 const wide = (w: string) => w.length + (w.match(/[MW]/gi)?.length || 0) * 0.35;
-const chars = Math.max(longest, ...text.split(/\s+/).map(wide));
+const chars = Math.max(longest, ...text.split(/ +/).map(wide));
 const parts = mark && text.includes(mark) ? text.split(mark) : null;
+// A word tied to the marked word stays on its line with it.
+const tie = parts?.[0].match(/(\S+\u00a0)$/)?.[1] || '';
+if (parts && tie) parts[0] = parts[0].slice(0, -tie.length);
 ---
 <Tag class={`display h-${size} ${cls}`} id={id} style={`--chars:${(chars * cols).toFixed(2)};${markColor ? `--mark:${markColor}` : ''}`}>
-  {parts ? <Fragment>{parts[0]}<span class="mark">{mark}<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 4, 120 3, 197 9 M 20 17 C 80 11, 140 12, 186 15" /></svg></span>{parts[1]}</Fragment> : text}
+  {parts ? <Fragment>{parts[0]}<span class="nobr">{tie}<span class="mark">{mark}<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 4, 120 3, 197 9 M 20 17 C 80 11, 140 12, 186 15" /></svg></span></span>{parts[1]}</Fragment> : text}
 </Tag>

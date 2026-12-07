@@ -4,9 +4,8 @@ description: "Loveland Youth Gardeners Good Enough Farm Wish list things we need
 oldPath: "/wish-list"
 ---
 
-![](../../assets/lyg/august-archway-1-1738783371.jpg)
+![Raised beds and a long arched trellis covered in vines.](../../assets/lyg/august-archway-1-1738783371.jpg)
 
-## Wish List
 
 We are always in need of items to help us provide an excellent experience for our youth. Here are some of the items we are looking for:
 

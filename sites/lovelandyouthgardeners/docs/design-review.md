@@ -1,5 +1,34 @@
 # Design review
 
+## Round 4
+
+The manager's round 4 review (on deploy `dpl_8kc4SfMBCuETknmV6Qji4UKAjZUC`) verified every round 3 fix and found 0 blockers, 1 major, and 6 minors. All are fixed in commit `2eb67e4`, deploy `dpl_ALqY7tpGYz3YqoP2AhU3md2q8UAV`.
+
+| # | Finding | Fix | Check it |
+| --- | --- | --- | --- |
+| Major 1 | On 6 pages the "Keep going." row had one card stretched across the container (1344 by 1149px at 1440). | Each of the 6 pages now has three targets: /volunteer-position-descriptions, /previous-impact-report, /faqs, /harvest-fall-fest, /events-calendar, and /lead-handbook. The row also keeps at least 3 columns, so a short row can never stretch. The sweep now loads all lazy media and fails on any card over 700px wide that is not `.wide`, at 768 and up. It runs over every built page plus all 67 sitemap URLs (70 URLs) at 320, 390, 768, 1440, and 1920. | [/faqs](https://lyg.elf.rolln.ai/faqs), [/harvest-fall-fest](https://lyg.elf.rolln.ai/harvest-fall-fest) at 1440 |
+| Minor 1 | /lead printed raw Google Forms URLs. | Named links: New student registration, New student guardian form, Student reference form, Returning student registration, Returning student guardian form, and Student reference form. The sweep fails on any link whose text is a raw URL; it found and fixed two more, in /s/stories/horticultural-therapy and /s/stories/what-is-an-oxymel. | [/lead](https://lyg.elf.rolln.ai/lead) |
+| Minor 2 | "Click here" button on /internship. | "Read what our interns are saying". /lead's "Click here to Flower Bomb" is now "Flower Bomb". The sweep fails on "click here" link text. | [/internship](https://lyg.elf.rolln.ai/internship) |
+| Minor 3 | Two /the-farm cards repeated grid photos. | The card photo dedupe set now includes every photo in the page body, as well as the head photo and earlier cards. | [/the-farm](https://lyg.elf.rolln.ai/the-farm) |
+| Minor 4 | One lone tile ended "Around the farm in photos". | "The Omelette" and "The Chickens" share one tile ("The Omelette and the chickens", the run photo), so the grid is 15 photos, 5 rows of 3. On phones (2 across), an odd last tile spans the row. | [/the-farm](https://lyg.elf.rolln.ai/the-farm) at 1440 |
+| Minor 5 | No-JS Gives content after Dec 8. | Unchanged in HANDOFF.md and the PR: a redeploy on or after Dec 9, 2026 (Mountain Time) removes it for everyone. Nothing is scheduled. | HANDOFF.md |
+| Minor 6 | The phone H1 case depended on word length. | One rule: at 600px and narrower, every display H1 is mixed case at weight 700, sized from its widest word in that case. Wider screens keep 900 caps. The 30px floor and the H1-over-H2 check still pass, with 0 word breaks at all five widths. | [/internship](https://lyg.elf.rolln.ai/internship) at 320 |
+
+Also fixed on /faqs: "FAQs for the The Bloom'n Hearts Project" and an email address with spaces (see content-edits.md).
+
+H1 size in px (and the largest visible H2), local build:
+
+| Page | 320 | 390 | 768 | 1440 |
+| --- | --- | --- | --- | --- |
+| / | 38.9 (H2 max 33) | 48.4 (H2 max 42) | 52.0 (H2 max 45) | 66.6 (H2 max 57) |
+| /internship | 40.3 (H2 max 26) | 50.1 (H2 max 26) | 72.0 (H2 max 36) | 69.6 (H2 max 36) |
+| /donate | 43.3 (H2 max 26) | 53.8 (H2 max 26) | 72.0 (H2 max 36) | 72.0 (H2 max 36) |
+| /the-farm | 61.7 (H2 max 26) | 72.0 (H2 max 26) | 72.0 (H2 max 36) | 72.0 (H2 max 36) |
+| /s/stories/phytonutrients | 30.0 (H2 max 26) | 37.3 (H2 max 26) | 57.5 (H2 max 36) | 72.0 (H2 max 36) |
+| /green-adventures | 34.8 (H2 max 26) | 44.0 (H2 max 26) | 44.0 (H2 max 36) | 44.0 (H2 max 36) |
+| /plan-your-visit | 48.6 (H2 max 26) | 60.5 (H2 max 26) | 72.0 (H2 max 36) | 72.0 (H2 max 36) |
+| /lead | 44.0 (H2 max 26) | 44.0 (H2 max 26) | 44.0 (H2 max 36) | 44.0 (H2 max 36) |
+
 ## Round 3
 
 The manager's round 3 review (on deploy `dpl_9a46JDtu8i31rfJgwbHPh3Y52yNc`) found 1 blocker, 2 majors, and 6 minors. All are fixed in commit `a2f711b`, deploy `dpl_8kc4SfMBCuETknmV6Qji4UKAjZUC`.

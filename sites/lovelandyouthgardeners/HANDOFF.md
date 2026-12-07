@@ -54,8 +54,8 @@ At cutover, the seven Square product URLs redirect to the matching program pages
 | Redirect check, 199 old URLs including all 67 sitemap URLs | 65 at 200, 134 one-hop 301s, 0 404s, 0 chains, 199 of 199 noindex |
 | axe-core 4.10.3, all 61 built pages plus the 404, at 390 and 1440 | 124 runs, 0 violations |
 | Interactions (picker, menu, header buttons, Gives dates including a Dec 10 clock, top bar tap targets and phone series bar, past market season) | 49 of 49 |
-| Lighthouse mobile: /, /programs-1, /donate | 99 / 100 / 100 performance, 100 accessibility |
-| Layout sweep, 62 pages at 320, 390, 768, 1440, 1920 (overflow, mid-word breaks, orphans, H1 at least 30px on phones and larger than every H2, sentence headings, pages over 12,000px) | 0 findings |
+| Lighthouse mobile: /, /programs-1, /donate | 100 / 100 / 100 performance, 100 accessibility |
+| Layout sweep, 62 built pages plus all 67 sitemap URLs (70 URLs) at 320, 390, 768, 1440, 1920 (overflow, mid-word breaks, orphans, H1 at least 30px on phones and larger than every H2, sentence headings, pages over 12,000px, cards over 700px wide, raw URL or "click here" link text) | 0 findings |
 
 Details: [docs/lighthouse.md](docs/lighthouse.md). Captures: [docs/captures/before](docs/captures/before) (LYG's site with its newsletter modal) and [docs/captures/after](docs/captures/after).
 

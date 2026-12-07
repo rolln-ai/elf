@@ -1,14 +1,14 @@
 # Lighthouse, axe, and interactions
 
-## Lighthouse 12.8.2, mobile preset (Dec 7, 2026, after design review round 3)
+## Lighthouse 12.8.2, mobile preset (Dec 7, 2026, after design review round 4)
 
-Run against https://lyg.elf.rolln.ai (deploy `dpl_8kc4SfMBCuETknmV6Qji4UKAjZUC`). Raw reports are in `lighthouse/*.json`.
+Run against https://lyg.elf.rolln.ai (deploy `dpl_ALqY7tpGYz3YqoP2AhU3md2q8UAV`). Raw reports are in `lighthouse/*.json`.
 
 | Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
 | --- | ---: | ---: | ---: | ---: | --- | --- | --- |
-| [/](https://lyg.elf.rolln.ai/) | 99 | 100 | 100 | 69 | 2.1 s | 0 | 0 ms |
+| [/](https://lyg.elf.rolln.ai/) | 100 | 100 | 100 | 69 | 1.5 s | 0 | 0 ms |
 | [/programs-1](https://lyg.elf.rolln.ai/programs-1) | 100 | 100 | 100 | 69 | 1.1 s | 0 | 0 ms |
-| [/donate](https://lyg.elf.rolln.ai/donate) | 100 | 100 | 100 | 69 | 1.7 s | 0 | 0 ms |
+| [/donate](https://lyg.elf.rolln.ai/donate) | 100 | 100 | 100 | 69 | 1.7 s | 0.002 | 0 ms |
 
 SEO is 69 because of one audit, `is-crawlable`: every demo page is deliberately noindexed. Every other SEO audit passes.
 
@@ -22,4 +22,4 @@ All 61 built pages plus the 404 at 390 and 1440, 124 runs: **0 violations** at a
 
 ## Layout sweep
 
-`WIDTHS=320,390,768,1440,1920 node scripts/sweep.mjs https://lyg.elf.rolln.ai <dir>`: all 62 pages at 320, 390, 768, 1440, and 1920. 0 findings (no sideways scroll, no heading, button, chip, or tag wider than its box, no word whose text covers two lines anywhere in the header, main, or footer, no one-word orphan on a display heading, card title, or lede, no H1 under 30px at 400px or narrower, no H2 as large as the H1, no H2 or H3 over 70 characters or ending in "!", and no page over 12,000px at 1440).
+`SITEMAP=1 WIDTHS=320,390,768,1440,1920 node scripts/sweep.mjs https://lyg.elf.rolln.ai <dir>`: all 62 built pages plus the old sitemap URLs (70 URLs, all 67 sitemap URLs covered), with lazy media loaded, at 320, 390, 768, 1440, and 1920. 0 findings (no sideways scroll, no heading, button, chip, or tag wider than its box, no word whose text covers two lines anywhere in the header, main, or footer, no one-word orphan on a display heading, card title, or lede, no H1 under 30px at 400px or narrower, no H2 as large as the H1, no H2 or H3 over 70 characters or ending in "!", no page over 12,000px at 1440, no card over 700px wide that is not `.wide` at 768 and up, and no link whose text is a raw URL or "click here").

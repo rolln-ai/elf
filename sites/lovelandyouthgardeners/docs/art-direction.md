@@ -33,7 +33,8 @@ No gradients. No stock icons: the only glyphs are the pennant and the hand-drawn
 - **Pick a farm job.** Six chips (Grow, Build, Cook, Sell, Bees, Chickens). Each job opens three real paths: who it is for, the program or shift, and a link. Without JavaScript each chip is a link to its own panel.
 - **Pennant** kicker on section and page heads.
 - **Season sheet.** LYG's real figures as ruled rows with a sentence each, not a stat strip.
-- **Group portraits** full width, positioned so no caption, pennant, or button covers a face at any width. The hero pennant is hidden on phones.
+- **Group portraits** full width, positioned so no caption or button covers a face at any width.
+- **Home hero, round 6.** One message: kicker, H1 with the marker swoosh, lede, and the crew photo with its caption. The "LYG CREW SINCE 1996" pennant and the kicker flag are gone from the home hero, and "Pick a farm job" sits in its own band directly below it.
 
 ## Photos
 

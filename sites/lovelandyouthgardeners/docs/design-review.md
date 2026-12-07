@@ -138,3 +138,15 @@ The manager ran an AI-slop and design review on the first full preview (deploy `
 - "CHICKENS" broke onto two lines in the six-tile row. The tile title size now fits it at 320 and 1440.
 - LYG's horticultural therapy story used a cartoon from another artist, and the phytonutrients story used an iStock photo. Both images are removed from the site.
 - Inline `--cols` on card grids beat the phone breakpoints. Grids now cap columns through `--c`.
+
+## Round 6: a calmer home hero
+
+The home hero read as busy: the H1 and lede competed with the name tag and six job chips, with an empty band between them, and the pennant, kicker flag, swoosh, and caption all sat on top.
+
+- "Pick a farm job" (name tag and chips) moved out of the hero into its own band directly below. The radiogroup, keyboard behavior, deep links, and no-JS links are unchanged.
+- The "LYG CREW SINCE 1996" pennant on the hero photo is gone. The caption stays.
+- The kicker flag is gone from the home hero. The swoosh under RUN stays as the H1's one ornament.
+- The hero copy centers vertically, and the hero is at most 700px tall (it was 780px).
+- No copy was added or changed.
+
+Deploy `dpl_5Z7KWQpBvjrUreQus8bwzRUKmnRw`. Captures: `docs/captures/before/round6-home-hero-{1440,390}.png` and `docs/captures/after/round6-home-hero-{1440,390}.png`. Live checks: interactions 49 of 49, axe on / at 390 and 1440 with 0 violations. The sweep found 3 items at 1024 on pages this round did not touch (/plan-your-visit H1 width, two mid-word breaks in /the-farm-garden H2s); they are not caused by this change and are left for a later round.

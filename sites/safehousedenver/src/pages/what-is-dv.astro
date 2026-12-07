@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import HelpAside from '../components/HelpAside.astro';
+import { page } from '../lib/data';
+const p = page('what-is-dv');
+---
+
+<Base title={p.title} description={p.description} crumbs={[['What is DV?', '/what-is-dv/']]}>
+  <div class="wrap page-top help-layout">
+    <div>
+      <header class="page-head">
+        <p class="crumb">Prevention &amp; Education</p>
+        <h1 class="t-title">{p.headline}</h1>
+        <p class="t-voice">{p.lead}</p>
+      </header>
+      <section class="help-block" style="margin-top:var(--space-12)" id="definition" aria-labelledby="def-h">
+        <h2 id="def-h">Understanding Domestic Violence</h2>
+        <p>{p.definitionIntro}</p>
+        <p class="t-voice" style="margin-top:var(--space-4);max-width:none">“{p.definition}”</p>
+        <p style="margin-top:var(--space-4)">{p.definitionAfter}</p>
+        <h3 class="t-heading" style="margin-top:var(--space-8)">{p.factorsHeading}</h3>
+        <ul class="rows" style="margin-top:var(--space-4)">
+          {
+            p.factors.map((f: { heading: string; text: string }) => (
+              <li>
+                <h3 style="font-size:1.1875rem">{f.heading}</h3>
+                <p style="color:var(--ink)">{f.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+      <section class="help-block" id="forms" aria-labelledby="forms-h">
+        <h2 id="forms-h">{p.formsHeading}</h2>
+        <p>{p.formsLead}</p>
+        <dl class="def-list" style="margin-top:var(--space-4)">
+          {
+            p.forms.map((f: { term: string; text: string }) => (
+              <>
+                <dt>{f.term}</dt>
+                <dd>{f.text}</dd>
+              </>
+            ))
+          }
+        </dl>
+      </section>
+      <section class="help-block" id="who" aria-labelledby="who-h">
+        <h2 id="who-h">{p.whoHeading}</h2>
+        <p class="t-voice" style="max-width:none">{p.whoLead}</p>
+        <p style="margin-top:var(--space-4)">{p.whoText}</p>
+        <p class="t-heading" style="margin-top:var(--space-6);font-family:var(--font-voice)">{p.statHeading}</p>
+        <p class="muted" style="margin-top:var(--space-2)">Source: <a href={p.statSource.url} rel="noopener noreferrer">{p.statSource.label}</a>.</p>
+        <p style="margin-top:var(--space-4)">{p.statText}</p>
+      </section>
+    </div>
+    <HelpAside toc={[['Understanding DV', '#definition'], ['Forms of abuse', '#forms'], ['Who DV affects', '#who']]} />
+  </div>
+</Base>

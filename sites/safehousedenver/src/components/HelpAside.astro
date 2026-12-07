@@ -1,0 +1,42 @@
+---
+// The house beside every reading page. Its rows are the rooms the reader can
+// go to from here: the sections of this page (toc), or the other pages of this
+// part of the site (found from the navigation in src/lib/data.ts). Its last
+// row is the amber call. On wide screens it stands across the edge between the
+// plum page head and the page; `first` puts it straight under the page head on
+// phones (Services), otherwise it comes after the content.
+import House from './House.astro';
+import { nav } from '../lib/data';
+interface Props {
+  toc?: [string, string][];
+  lang?: 'en' | 'es';
+  first?: boolean;
+  label?: string;
+}
+const { toc = [], lang = 'en', first = false, label } = Astro.props;
+const es = lang === 'es';
+const path = Astro.url.pathname;
+const group = nav.find((g) => g.children.some((c) => c.href === path || (c.href === '/news/' && path.startsWith('/news/')))) ?? nav[0];
+const rows: [string, string][] = toc.length ? toc : group.children.map((c) => [c.label, c.href]);
+const heading = label ?? (toc.length ? (es ? 'En esta página' : 'On this page') : group.label);
+const current = (h: string) => (!toc.length && (h === path || (h === '/news/' && path.startsWith('/news/'))) ? 'page' : undefined);
+---
+
+<aside class:list={['help-aside', { 'help-aside--first': first }]}>
+  <nav aria-label={heading}>
+    <House lang={lang}>
+      <p class="house__label">{heading}</p>
+      <ul class="choices choices--small">
+        {
+          rows.map(([l, h]) => (
+            <li>
+              <a href={h} aria-current={current(h)}>
+                {l}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </House>
+  </nav>
+</aside>

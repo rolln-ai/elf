@@ -1,0 +1,52 @@
+---
+import { site, telify, nav } from '../lib/data';
+import DemoNote from './DemoNote.astro';
+import { indexable } from '../lib/indexing';
+interface Props {
+  lang?: 'en' | 'es';
+}
+const { lang = 'en' } = Astro.props;
+const es = lang === 'es';
+const year = new Date().getFullYear();
+// The same groups, names and order as the menu (src/lib/data.ts).
+const cols = nav.map((g) => ({ h: g.label, links: g.children.map((c) => [c.label, c.href]) }));
+cols[0].links.push(['Español', '/es/']);
+---
+
+<footer class="site-footer night">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div>
+        <p class="t-kicker">{es ? 'Línea de crisis 24 horas' : site.crisisLine.label}</p>
+        <a class="site-footer__num t-phone" href={`tel:${site.crisisLine.tel}`}>{site.crisisLine.display}</a>
+        <p><a class="btn btn--call-outline" href={`tel:${site.crisisLine.tel}`}>{es ? 'Llamar 24/7' : 'Call 24/7'}</a></p>
+        <p class="muted" style="margin-top:var(--space-4)" set:html={telify(es ? 'Si está en peligro inmediato, llame al 911.' : site.emergency)} />
+        <p class="muted" style="margin-top:var(--space-2)">{site.infoLine.label}: <a class="tnum site-footer__info" href={`tel:${site.infoLine.tel}`}>{site.infoLine.display}</a></p>
+      </div>
+      <nav class="site-footer__cols" aria-label="Footer" lang="en">
+        {
+          cols.map((c) => (
+            <div>
+              <h2>{c.h}</h2>
+              <ul>
+                {c.links.map(([l, h]) => (
+                  <li>
+                    <a href={h} lang={h === '/es/' ? 'es' : undefined}>{l}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </div>
+    <div class="site-footer__meta" lang="en">
+      <p>{site.footerSupport}</p>
+      <p>
+        SafeHouse Denver on <a href={site.social.facebook} rel="noopener noreferrer">Facebook</a>, <a href={site.social.instagram} rel="noopener noreferrer">Instagram</a> and <a href={site.social.linkedin} rel="noopener noreferrer">LinkedIn</a>.
+      </p>
+      <p>© SafeHouse Denver {year}. This site sets no cookies and loads nothing from other websites. <a href="/browse-safely/">Browse more safely</a>.</p>
+      {!indexable && <DemoNote variant="footer" />}
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import HelpAside from '../components/HelpAside.astro';
+import { site, page, figures } from '../lib/data';
+const p = page('about');
+---
+
+<Base title={p.title} description={p.description} crumbs={[['About Us', '/about/']]}>
+  <div class="wrap page-top reading">
+    <header class="page-head">
+      <h1 class="t-title">{p.headline}</h1>
+      <p class="t-voice">{p.lead}</p>
+    </header>
+    <section class="section rule-top" aria-labelledby="mission-h">
+      <h2 id="mission-h" class="t-heading">{p.missionHeading}</h2>
+      <p class="t-voice" style="margin-top:var(--space-3);max-width:none">{site.mission}</p>
+    </section>
+    <section class="section rule-top" aria-labelledby="history-h">
+      <h2 id="history-h" class="t-heading">{p.historyHeading}</h2>
+      <p class="prose" style="margin-top:var(--space-3)">{p.history}</p>
+      <h3 class="t-heading" style="margin-top:var(--space-8)">{p.strivesHeading}</h3>
+      <dl class="def-list" style="margin-top:var(--space-4)">
+        {
+          p.strives.map((s: { term: string; text: string }) => (
+            <>
+              <dt>{s.term}</dt>
+              <dd>{s.text}</dd>
+            </>
+          ))
+        }
+      </dl>
+      <h3 class="t-heading" style="margin-top:var(--space-8)">{p.worksHeading}</h3>
+      <ul style="margin-top:var(--space-4)">{p.works.map((w: string) => <li>{w}</li>)}</ul>
+    </section>
+    <section class="section rule-top" aria-labelledby="fig-h">
+      <h2 id="fig-h" class="t-heading">In {figures.year}</h2>
+      <ul class="rows" style="margin-top:var(--space-4);border-top:0">
+        {
+          figures.items.map((f) => (
+            <li>
+              <p style="color:var(--ink)"><span class="figures" style="font-size:var(--text-amount)">{f.value}</span> {f.label.toLowerCase()}</p>
+              <p>{f.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="muted" style="margin-top:var(--space-3)">Source: SafeHouse Denver, {figures.year} figures, as published on safehouse-denver.org.</p>
+    </section>
+    <p class="section"><a href="/news/">News</a> · <a href="/careers/">Careers</a> · <a href="/contact-us/">Contact Us</a></p>
+    <HelpAside />
+  </div>
+</Base>

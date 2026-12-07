@@ -1,0 +1,331 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^.+\\.vercel\\.app$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:[a-vx-z0-9-][a-z0-9-]*|w(?:[a-vx-z0-9-][a-z0-9-]*)?|ww(?:[a-vx-z0-9-][a-z0-9-]*)?|www[a-z0-9-]+)\\.elf\\.rolln\\.ai$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=(), browsing-topics=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/((?!admin(?:/|$)|api/).*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-QqUkpvLQILbCErpfYoxNqHTEmjMHJuV3lAXFsM0KjO0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/admin/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com https://*.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://api.github.com https://github.com; frame-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "unsafe-none"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^elf-safehousedenver\\.vercel\\.app$"
+        }
+      ],
+      "destination": "https://safehousedenver.elf.rolln.ai/$1",
+      "statusCode": 301
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^elf-safehousedenver-rolln\\.vercel\\.app$"
+        }
+      ],
+      "destination": "https://safehousedenver.elf.rolln.ai/$1",
+      "statusCode": 301
+    },
+    {
+      "source": "/news{/}?",
+      "has": [
+        {
+          "type": "query",
+          "key": "format",
+          "value": "^rss$"
+        }
+      ],
+      "destination": "/news/rss.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/about",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/careers",
+      "destination": "/careers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/community-events-and-initiatives",
+      "destination": "/community-events-and-initiatives/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/eoy-appeal",
+      "destination": "/eoy-appeal/",
+      "statusCode": 301
+    },
+    {
+      "source": "/im-experiencing-abuse",
+      "destination": "/im-experiencing-abuse/",
+      "statusCode": 301
+    },
+    {
+      "source": "/in-kind-donations",
+      "destination": "/in-kind-donations/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news",
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/domestic-violence-awareness-month-amplifying-survivor-voices-to-inspire-change",
+      "destination": "/news/domestic-violence-awareness-month-amplifying-survivor-voices-to-inspire-change/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/in-service-to-hope-introducing-safehouse-ceo-sarah-marx-poulain",
+      "destination": "/news/in-service-to-hope-introducing-safehouse-ceo-sarah-marx-poulain/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/love-is-respect-2026-teen-dating-violence-awareness-month",
+      "destination": "/news/love-is-respect-2026-teen-dating-violence-awareness-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/raising-our-voices-for-hope-safehouse-denvers-annual-fundraising-event",
+      "destination": "/news/raising-our-voices-for-hope-safehouse-denvers-annual-fundraising-event/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/safehouse-denver-enters-a-new-chapter-with-strength-stability-and-energy",
+      "destination": "/news/safehouse-denver-enters-a-new-chapter-with-strength-stability-and-energy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/steady-survivor-support-at-safehouse-denver",
+      "destination": "/news/steady-survivor-support-at-safehouse-denver/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/the-colorado-homeless-contribution-tax-creditexplained",
+      "destination": "/news/the-colorado-homeless-contribution-tax-creditexplained/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/the-power-of-purple-glows-bright-at-safehouse-denvers-hope-gala",
+      "destination": "/news/the-power-of-purple-glows-bright-at-safehouse-denvers-hope-gala/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/to-celebrate-women-is-to-serve-survivors",
+      "destination": "/news/to-celebrate-women-is-to-serve-survivors/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/word-of-thanks",
+      "destination": "/news/word-of-thanks/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/you-can-bring-hope-to-survivors-of-domestic-violence-this-season",
+      "destination": "/news/you-can-bring-hope-to-survivors-of-domestic-violence-this-season/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources",
+      "destination": "/resources/",
+      "statusCode": 301
+    },
+    {
+      "source": "/search",
+      "destination": "/search/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services",
+      "destination": "/services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/someone-i-know-is-experiencing-abuse",
+      "destination": "/someone-i-know-is-experiencing-abuse/",
+      "statusCode": 301
+    },
+    {
+      "source": "/what-is-dv",
+      "destination": "/what-is-dv/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-1{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cart{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact-us-1{/}?",
+      "destination": "/contact-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-help{/}?",
+      "destination": "/im-experiencing-abuse/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-involved{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home{/}?",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/prevention-education{/}?",
+      "destination": "/what-is-dv/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services-folder{/}?",
+      "destination": "/services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/crisis-line.html",
+      "destination": "/services/#crisis-line",
+      "statusCode": 301
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/test{/}?",
+      "destination": "/in-kind-donations/",
+      "statusCode": 301
+    }
+  ]
+}

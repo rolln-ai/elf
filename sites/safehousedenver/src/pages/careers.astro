@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import HelpAside from '../components/HelpAside.astro';
+import { page } from '../lib/data';
+import { mdInline } from '../lib/md';
+const p = page('careers');
+---
+
+<Base title={p.title} description={p.description} crumbs={[['Careers', '/careers/']]}>
+  <div class="wrap page-top reading">
+    <header class="page-head">
+      <h1 class="t-title">{p.headline}</h1>
+      <p class="t-voice" style="max-width:none">{p.lead}</p>
+    </header>
+    <section class="section rule-top" aria-labelledby="pos-h">
+      <h2 id="pos-h" class="t-heading">{p.positionsHeading}</h2>
+      <p style="margin-top:var(--space-3)" set:html={mdInline(p.empty)} />
+    </section>
+    <HelpAside />
+  </div>
+</Base>

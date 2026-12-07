@@ -49,3 +49,12 @@ What day one (WeeCycle, December 1, 2026) taught us, written as rules for the ne
 
 - **Every day page shows a per-role, per-model token ledger:** art direction, builder, design review, security review, and hub work for that day. It comes from `usage.json` (`elf-usage.py`, then `pnpm days:sync <slug>`). Model names come from session metadata and are never guessed.
 - **Pass every thread with its role, including relaunched and earlier ones.** Day one had three art-direction passes, two builder thread ids, and four design reviews. Hub turns count toward a day only when they were for that day's content. See `token-tracking.md`, "Attributing hub work to a day".
+
+## Day 3 (SafeHouse Denver, December 3, 2026)
+
+- **Rate-limit every form before email is switched on.** Day 2 and Day 3 both shipped a contact form with no rate limit (security finding W2 / Day 3 #1). Build it into the template: the form endpoint refuses requests without a same-origin `Origin` header, keeps a best-effort per-IP limit in the function, and HANDOFF says not to set an email provider key until a Vercel Firewall rule exists (path `/api/forms/`, `POST`, 5 per 10 minutes per IP, deny 429).
+- **Turn off provider tracking on form mail.** SendGrid adds open and click tracking unless each request disables it (`tracking_settings`). For any form a person in crisis might use, disable it and tell the organization the provider holds message bodies.
+- **Clean metadata on mirrored files.** Re-hosted .docx and .pdf files can carry staff names in their author fields. Check and clean them when copying files from the old site.
+- **`rel="noopener noreferrer"` on every outbound link, including Markdown.** Astro's Markdown renderer adds no `rel`; a small rehype step in `astro.config.mjs` does it.
+- **New Vercel variables can be forced "sensitive"** on the rolln team, which pull back as placeholders and break `vercel build`. Put safe defaults (like `SITE_URL`) in code instead of a project variable.
+- **Fresh hostnames and local Chromium.** Right after DNS is added, headless Chromium on the build machine can still resolve the new host as missing. Map it with `--host-resolver-rules` for tests; curl and public DNS already see it.

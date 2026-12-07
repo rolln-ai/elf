@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import { site, page } from '../lib/data';
+import { md, mdInline } from '../lib/md';
+import art from '../assets/photos/unnamed.png';
+const p = page('eoy-appeal');
+const links = site.links as Record<string, string>;
+---
+
+<Base title={p.title} description={p.description} crumbs={[['End of Year Appeal', '/eoy-appeal/']]} quietCallbar>
+  <div class="wrap page-top reading two-col">
+    <header class="page-head">
+      <p class="crumb">Colorado Gives Day, Tuesday, December 8</p>
+      <h1 class="t-title">{p.headline}</h1>
+      <p class="t-voice" style="max-width:none">{p.lead}</p>
+      <p style="margin-top:var(--space-4);font-weight:600">{p.lead2}</p>
+    </header>
+    <p style="margin-top:var(--space-6)"><a class="btn btn--primary" href={links.coloradoGives} rel="noopener noreferrer">Donate on Colorado Gives</a></p>
+    <section class="section rule-top" aria-labelledby="story-h">
+      <h2 id="story-h" class="t-heading">{p.storyHeading}</h2>
+      <div class="prose" style="margin-top:var(--space-4)" set:html={md(p.story)} />
+    </section>
+    <section class="two-col__side house" aria-labelledby="gift-h">
+      <div class="house__roof" aria-hidden="true"></div>
+      <div class="house__body house__body--pad">
+      <h2 id="gift-h" class="t-heading">{p.giftHeading}</h2>
+      <p style="margin-top:var(--space-3)" set:html={mdInline(p.giftText)} />
+      <ul class="links-list" style="margin-top:var(--space-4)">
+        <li><a href={links.coloradoGivesForm} rel="noopener noreferrer">Open the Colorado Gives donation form</a></li>
+        <li><a href="/donate/">Other ways to give, including the Colorado tax credit</a></li>
+      </ul>
+      <Image class="photo" style="margin-top:var(--space-8)" src={art} widths={[400, 672, 1000]} sizes="(min-width: 760px) 672px, 100vw" alt="SafeHouse Denver's Colorado Gives Day card: “I’m a survivor.” with coloradogives.org/SafeHouseDenver." />
+      </div>
+    </section>
+  </div>
+</Base>

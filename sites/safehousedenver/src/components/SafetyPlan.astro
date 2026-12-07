@@ -1,0 +1,63 @@
+---
+// SafeHouse Denver's safety-planning lists and leaving checklist, each list a
+// native disclosure. Shared by "I'm experiencing abuse" and Services.
+import { safetyPlan } from '../lib/data';
+import { md, mdInline } from '../lib/md';
+interface Props {
+  variant?: 'help' | 'services';
+  checklist?: boolean;
+}
+const { variant = 'help', checklist = true } = Astro.props;
+const p = safetyPlan;
+---
+
+{variant === 'help' ? <p class="t-voice">{p.lead}</p> : <p class="t-voice" style="max-width:none">{p.servicesLead}</p>}
+<p style="margin-top:var(--space-4)" class="prose">{variant === 'help' ? p.intro : p.servicesText}</p>
+<div style="margin-top:var(--space-6)">
+  {
+    p.groups.map((g) => (
+      <details class="disclose">
+        <summary>{g.heading}</summary>
+        <div class="disclose__body">
+          <ul>
+            {g.items.map((i) => (
+              <li set:html={mdInline(i)} />
+            ))}
+          </ul>
+        </div>
+      </details>
+    ))
+  }
+</div>
+{
+  checklist && (
+    <div style="margin-top:var(--space-10)">
+      <h3 class="t-heading">{p.checklist.heading}: {p.checklist.lead}</h3>
+      <p style="margin-top:var(--space-3)" class="prose">{p.checklist.intro}</p>
+      <ul class="links-list" style="margin-top:var(--space-4)">
+        {p.checklist.files.map((f) => (
+          <li>
+            <a href={f.url}>
+              {f.label}
+              <span class="muted">&nbsp;(PDF, on this site)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div style="margin-top:var(--space-4)">
+        {p.checklist.groups.map((g) => (
+          <details class="disclose">
+            <summary>{g.heading}</summary>
+            <div class="disclose__body">
+              <ul>
+                {g.items.map((i) => (
+                  <li set:html={mdInline(i)} />
+                ))}
+              </ul>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  )
+}

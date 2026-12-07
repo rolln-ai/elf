@@ -30,7 +30,7 @@ Checklist:
 - [x] 4–6 sentences (6).
 - [x] Says there's no pressure, that Haydn isn't selling anything, and that it's a small way to give back.
 - [x] The preview URL is the `*.elf.rolln.ai` host and returns 200.
-- [ ] The GitHub link is the folder on `main`. It returns 200 only after PR #37 merges.
+- [x] The GitHub link is the folder on `main` and returns 200 (PR #37 merged Dec 7, 2026, `5c1dd9f`).
 - [x] The before/after image is attached, current, and under 1 MB: `handoff/lovelandyouthgardeners-before-after.png`, 1600×568, 613 KB, captured Dec 7, 2026 after the round 6 home page changes.
 - [x] Signed "Haydn". Nothing sent from a thread.
 

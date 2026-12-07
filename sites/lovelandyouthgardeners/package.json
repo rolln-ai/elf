@@ -1,0 +1,31 @@
+{
+  "name": "lovelandyouthgardeners-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.2",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/copy-check.mjs",
+    "preview": "astro preview",
+    "redirects": "node scripts/redirects.mjs",
+    "check:redirects": "node scripts/check-redirects.mjs",
+    "check:copy": "node scripts/copy-check.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.6",
+    "@astrojs/vercel": "11.0.22",
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "@fontsource/figtree": "5.3.1",
+    "@fontsource/permanent-marker": "5.3.1",
+    "@fontsource/unbounded": "5.3.1",
+    "linkedom": "0.18.12",
+    "sharp": "0.35.6",
+    "turndown": "7.2.2"
+  }
+}

@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Heading from '../components/Heading.astro';
+import Card from '../components/Card.astro';
+import site from '../data/site.json';
+const givesOn = Date.now() < Date.parse(site.givesDay.until);
+const d = site.donate;
+---
+<Base title="Donate" description="Give to Loveland Youth Gardeners on Colorado Gives, PayPal, or RoundUp, or join the Bloom Boosters as a monthly donor.">
+  <PageHead head="photo" title="Help us plant seeds for the future." kicker="Donate" mark="seeds" color="var(--beet)"
+    lede="Your donation gives local youth access to LYG's programs. Donors like you make it possible for all interested youth to take part."
+    photo="2023-05-04-00-16-03-1683180985.jpg" pos="50% 35%" alt="A gardener in a sun hat watering the farm beds with a green watering can." />
+  {givesOn && (
+    <section class="sec on-cone gives" data-until={site.givesDay.until} aria-labelledby="gives-h">
+      <div class="wrap gives-row">
+        <h2 id="gives-h" class="gives-h">Colorado Gives Day is Dec 8.</h2>
+        <p>There is a match for early giving, and a recurring donation made on Dec 8 gets its first month matched by Colorado Gives.</p>
+        <a class="btn btn-ink" href={d.coloradoGives}>Give on Colorado Gives <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  )}
+  <section class="sec" aria-labelledby="ways-h">
+    <div class="wrap">
+      <Heading text="Four ways to give." id="ways-h" size="m" />
+      <ul class="cards" style="--cols:4;margin-top:28px">
+        <Card href={d.coloradoGives} band="One time or monthly" bandColor="var(--tee)" title="Colorado Gives" text="Give once, or pick a monthly gift. This is LYG's main donation page." cta="Give on Colorado Gives" />
+        <Card href={d.paypal} band="One time" bandColor="var(--carrot)" title="PayPal" text="Give with a PayPal account or a card through PayPal." cta="Give with PayPal" />
+        <Card href={d.roundup} band="Spare change" bandColor="var(--sprout)" title="RoundUp" text="An easy way to make a difference with your spare change." cta="Set up RoundUp" />
+        <Card href={d.square} band="One time" bandColor="var(--peach)" title="Square" text="Give by card on LYG's Square donation page." cta="Give with Square" />
+      </ul>
+    </div>
+  </section>
+  <section class="sec on-peach rule-top" aria-labelledby="bloom-h">
+    <div class="wrap split">
+      <div class="prose" data-verbatim="lyg">
+        <Heading text="Become a Bloom Booster." id="bloom-h" size="m" mark="Bloom" markColor="var(--cone)" />
+        <p>Bloom Boosters are LYG's monthly donors. Monthly gifts of any size count, and they give LYG steady support through the year. Each year, Bloom Boosters receive:</p>
+        <ul>
+          <li>One free ticket to a workshop or yoga class of your choosing on the farm</li>
+          <li>Four farm tokens, each good for a carton of eggs, honey, a bouquet of flowers, a bundle of herbs, or a bag of veggies</li>
+          <li>An LYG sticker sheet and logo sticker</li>
+          <li>A private farm tour for a group of up to 10 (optional)</li>
+        </ul>
+        <p>To join, choose "Monthly Donation" on LYG's Colorado Gives page. LYG can also take recurring gifts through donor advised funds, foundations, personal check, EFT, PayPal, or Square: email <a href={`mailto:${site.emails.director}`}>{site.emails.director}</a>.</p>
+      </div>
+      <div class="aside" role="group" aria-label="Join the Bloom Boosters">
+        <section class="box on-tee">
+          <h2>Give monthly</h2>
+          <ul>
+            <li><a class="btn btn-ink" href={d.coloradoGivesOrg}>Start on Colorado Gives <span aria-hidden="true">→</span></a></li>
+            <li><a class="btn" href={d.bloomBoosters}>Bloom Boosters on Square <span aria-hidden="true">→</span></a></li>
+            <li><a class="btn" href="/bloom-boosters">More about Bloom Boosters <span aria-hidden="true">→</span></a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </section>
+  <section class="sec rule-top" aria-labelledby="more-h">
+    <div class="wrap">
+      <Heading text="Other ways to back the crew." id="more-h" size="m" />
+      <ul class="cards" style="--cols:3;margin-top:28px">
+        <Card href="/wish-list" title="Wish list" text="If you would rather give items, LYG keeps a list of what the farm needs." cta="See the wish list" photo="20220810-105356-1669231896.jpg" alt="LYG youth at work in the farm beds." pos="50% 40%" />
+        <Card href="/sponsorship-opportunities" title="Sponsorships" text="Businesses can sponsor LYG's events and programs." cta="See sponsorships" photo="sponsor-package-cover-1738349126.jpg" alt="Cover of LYG's sponsor package." />
+        <Card href="/volunteer-opportunities" title="Volunteer" text="Give time instead: work days, groups, and teaching LYG's youth." cta="See volunteer roles" photo="img-8217-1780515923.jpg" alt="Volunteers building a shed at the farm." pos="50% 60%" />
+      </ul>
+      <p class="small" style="margin-top:28px">Loveland Youth Gardeners is a {site.nonprofit}. Questions about a gift: <a href={`mailto:${site.emails.director}`}>{site.emails.director}</a> or <a href={site.phoneHref}>{site.phone}</a>.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .gives-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px 32px; align-items: center; }
+  .gives-h { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(1.05rem, 2.2vw, 1.5rem); line-height: 1.15; margin: 0; }
+  .gives p { margin: 0; }
+  @media (max-width: 900px) { .gives-row { grid-template-columns: minmax(0, 1fr); } }
+</style>

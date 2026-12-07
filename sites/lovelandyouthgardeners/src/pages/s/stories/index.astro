@@ -1,0 +1,17 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Card from '../../../components/Card.astro';
+import { stories } from '../../../data/stories';
+const list = await stories();
+---
+<Base title="News From The Garden" description="Stories from Loveland Youth Gardeners: building the farm, herbal how-tos, volunteer spotlights, and LYG's history.">
+  <PageHead head="poster" title="News from the garden." kicker="Stories" mark="garden." color="var(--sprout)" lede="Building Good Enough Farm, herbal how-tos, volunteer spotlights, and LYG's history, as LYG posted them." />
+  <section class="sec">
+    <div class="wrap">
+      <ul class="cards" style="--cols:3">
+        {list.map((s) => <Card href={s.href} meta={s.date || 'Building the farm'} title={s.title} text={s.excerpt} cta="Read the story" photo={s.photo} alt={s.alt} level={2} tileLabel="Farm notes" />)}
+      </ul>
+    </div>
+  </section>
+</Base>

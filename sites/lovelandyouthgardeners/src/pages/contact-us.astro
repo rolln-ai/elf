@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Photo from '../components/Photo.astro';
+import site from '../data/site.json';
+const a = site.farmAddress, m = site.mailAddress;
+---
+<Base title="Contact Us" description="Call or email the LYG office, find the farm at 2500 East 1st Street in Loveland, and reach LYG's staff.">
+  <PageHead head="poster" title="Come find the crew." kicker="Contact" mark="crew." color="var(--tee)"
+    lede={`Call the office at ${site.phone} or email ${site.emails.director}.`} />
+  <section class="sec">
+    <div class="wrap contact">
+      <div class="c-col">
+        <section class="box on-peach">
+          <h2>Office</h2>
+          <p><a href={site.phoneHref}>{site.phone}</a><br /><a href={`mailto:${site.emails.director}`}>{site.emails.director}</a></p>
+          <p>Monday to Friday, 8:00 AM to 5:00 PM. Closed Saturday, Sunday, and major federal holidays.</p>
+        </section>
+        <section class="box">
+          <h2>The farm</h2>
+          <p>{site.farm}<br />{a.street}<br />{a.city}, Colorado {a.postal}</p>
+          <p>The farm is behind the Boys and Girls Club building in Loveland. Park at the club and take a short walk over.</p>
+          <p><a class="btn btn-ink" href={site.directions}>Get directions <span aria-hidden="true">→</span></a></p>
+        </section>
+        <section class="box">
+          <h2>Mail</h2>
+          <p>Loveland Youth Gardeners<br />{m.street}<br />{m.city}, CO {m.postal}</p>
+        </section>
+      </div>
+      <figure class="c-map">
+        <Photo name="parking-map-1748988325.jpg" alt="Map of the farm entrance and parking behind the Boys and Girls Club on East 1st Street." sizes="(max-width: 900px) 100vw, 55vw" />
+        <figcaption>Parking and the walk to the farm.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="sec on-peach rule-top" aria-labelledby="staff-h">
+    <div class="wrap">
+      <h2 id="staff-h" class="sr-only">Staff</h2>
+      <ul class="staff">
+        {site.staff.map((s) => (
+          <li class="nametag">
+            <p class="nt-hello" aria-hidden="true">Hello, my name is</p>
+            <p class="nt-name">{s.name}</p>
+            <p class="nt-role">{s.role}</p>
+            <p><a href={`mailto:${s.email}`}>{s.email}</a><br /><a href={s.phoneHref}>{s.phone}</a></p>
+          </li>
+        ))}
+      </ul>
+      <p class="small" style="margin-top:24px">Volunteer questions: <a href={`mailto:${site.emails.office}`}>{site.emails.office}</a>. See the whole team on <a href="/our-team">Our team</a>.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; align-items: start; }
+  .c-col { display: grid; gap: 20px; min-width: 0; overflow-wrap: anywhere; }
+  .c-col h2 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 1.05rem; margin: 0 0 10px; }
+  .c-col p { margin: 0 0 10px; }
+  .c-map { margin: 0; border: 2px solid var(--ink); border-radius: var(--radius); overflow: hidden; background: var(--tag); }
+  .c-map figcaption { padding: 10px 14px; font-size: .95rem; border-top: 2px solid var(--ink); }
+  .staff { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+  .nametag { background: var(--tag); border: 2px solid var(--ink); border-radius: var(--radius); overflow: hidden; }
+  .nametag > p { margin: 0; padding: 0 18px 12px; }
+  .nt-hello { background: var(--cone); color: var(--tag); padding: 12px 18px !important; margin-bottom: 14px !important; font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: .9rem; letter-spacing: .04em; }
+  .nt-name { font-family: var(--marker); font-size: clamp(1.6rem, 4vw, 2.1rem); line-height: 1.1; }
+  .nt-role { font-weight: 700; }
+  @media (max-width: 900px) { .contact { grid-template-columns: minmax(0, 1fr); } }
+</style>

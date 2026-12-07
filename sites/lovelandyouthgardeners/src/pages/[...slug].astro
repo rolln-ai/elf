@@ -1,0 +1,97 @@
+---
+// Every migrated LYG page at its old path (same URL, 200), inside the crew design.
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Opening from '../components/Opening.astro';
+import Card from '../components/Card.astro';
+import Heading from '../components/Heading.astro';
+import { pageConf, storyConf, type PageConf } from '../data/pages';
+import { stories, storyDates } from '../data/stories';
+import { cardCopy } from '../data/cards';
+
+// Pages built by hand elsewhere in src/pages.
+const handBuilt = new Set(['home', 's__stories', 'donate', 'contact-us']);
+
+export async function getStaticPaths() {
+  const all = await getCollection('pages', (e) => !['home', 's__stories', 'donate', 'contact-us'].includes(e.id));
+  return all.map((entry) => ({ params: { slug: entry.id.replace(/__/g, '/') }, props: { entry } }));
+}
+const { entry } = Astro.props;
+void handBuilt;
+const isStory = entry.id.startsWith('s__stories__');
+const slug = entry.id.replace('s__stories__', '');
+const conf: PageConf = isStory ? storyConf : (pageConf[entry.id] || { head: 'plain' });
+const title = conf.h1 || entry.data.title;
+const { Content } = await render(entry);
+const date = isStory ? storyDates[slug]?.label : undefined;
+
+// Cards for the "Keep going" row: a plain sentence and a specific call to action from
+// src/data/cards.ts. The photo is the card's own, else the target's head photo, else the
+// target's first photo, else a brand tile, so every card in the row has the same media slot.
+const confByPath = Object.fromEntries(Object.entries(pageConf).map(([k, v]) => ['/' + k, v]));
+const allPages = await getCollection('pages');
+// A photo already on this page (its head photo or any body photo) or on an earlier card is skipped for the
+// target's next photo, or the brand tile.
+const seen = new Set([conf.photo, ...[...(entry.body || '').matchAll(/assets\/lyg\/([^)]+)\)/g)].map((m) => m[1])].filter(Boolean));
+const next = (conf.next || []).map((href) => {
+  const cc = cardCopy[href];
+  const c = confByPath[href];
+  const e = allPages.find((p) => '/' + p.id.replace(/__/g, '/') === href);
+  const body = [...(e?.body || '').matchAll(/!\[([^\]]*)\]\(\.\.\/\.\.\/assets\/lyg\/([^)]+)\)/g)].map((m) => ({ photo: m[2], alt: m[1], pos: undefined }));
+  const pick = [cc?.photo && { photo: cc.photo, alt: cc.alt, pos: cc.pos }, c?.photo && { photo: c.photo, alt: c.alt, pos: c.pos }, ...body].filter(Boolean).find((x) => !seen.has(x.photo));
+  if (pick) seen.add(pick.photo);
+  const photo = pick?.photo;
+  const alt = pick?.alt;
+  const t = cc?.title || c?.h1 || e?.data.title || href;
+  const tag = cc?.tag || (t.length <= 15 ? t : t.split(' ').reduce((o, w) => (o + ' ' + w).trim().length <= 14 ? (o + ' ' + w).trim() : o, ''));
+  return { href, tag, title: cc?.title || c?.h1 || e?.data.title || href, text: cc?.text || c?.lede || '', cta: cc?.cta || 'Read more', photo, pos: pick?.pos, alt: alt || '' };
+});
+const more = isStory ? (await stories()).filter((s) => s.slug !== slug).slice(0, 3) : [];
+const desc = conf.lede || entry.data.description || undefined;
+const schema = isStory ? [{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, ...(storyDates[slug] ? { datePublished: storyDates[slug].iso } : {}), publisher: { '@type': 'NGO', name: 'Loveland Youth Gardeners' } }] : [];
+---
+<Base title={title} description={desc} schema={schema}>
+  {conf.opening ? <Opening kind={conf.opening} title={title} kicker={conf.kicker} /> : <PageHead head={conf.head} title={title} kicker={conf.kicker} lede={conf.lede} color={conf.color} photo={conf.photo} pos={conf.pos} alt={conf.alt} caption={conf.caption} mark={conf.mark} date={date}
+    crumbs={isStory ? [{ label: 'Stories', href: '/s/stories' }] : []} />}
+  {(entry.body?.trim() || entry.data.video || conf.aside?.length) ? <div class="sec page-body">
+    <div class={`wrap ${conf.aside?.length ? 'split' : ''}`}>
+      <article class="prose" data-verbatim="lyg">
+        {entry.data.video && (
+          <figure class="video">
+            <iframe src={entry.data.video.replace('https://www.youtube.com/embed/', 'https://www.youtube-nocookie.com/embed/').replace(/\?.*$/, '')} title="LYG video: how the farm was built" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </figure>
+        )}
+        <Content />
+      </article>
+      {conf.aside?.length ? (
+        <div class="aside" role="group" aria-label="Next steps">
+          {conf.aside.map((a, i) => (
+            <section class={`box ${i === 0 ? 'on-tee' : ''}`}>
+              <h2>{a.title}</h2>
+              {a.text && <p>{a.text}</p>}
+              <ul>{a.links.map((l) => <li><a class={`btn ${l.primary ? 'btn-ink' : ''}`} href={l.href}>{l.label} <span aria-hidden="true">→</span></a></li>)}</ul>
+            </section>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  </div> : null}
+  {(next.length > 0 || more.length > 0) && (
+    <section class="sec on-peach rule-top" aria-labelledby="next-h">
+      <div class="wrap">
+        <Heading text={isStory ? 'More from the garden.' : 'Keep going.'} id="next-h" size="m" />
+        <ul class="cards" style={`--cols:${isStory ? 3 : Math.min(Math.max(next.length, 3), 4)};margin-top:28px`}>
+          {isStory
+            ? more.map((s) => <Card href={s.href} meta={s.date} title={s.title} text={s.excerpt} cta="Read the story" photo={s.photo} alt={s.alt} tileLabel="Farm notes" />)
+            : next.map((n) => <Card href={n.href} title={n.title} text={n.text} cta={n.cta} photo={n.photo} pos={n.pos} alt={n.alt} tileLabel={n.tag || 'LYG'} />)}
+        </ul>
+      </div>
+    </section>
+  )}
+</Base>
+<style>
+  .page-body { padding-top: clamp(36px, 5vw, 72px); }
+  .video { position: relative; aspect-ratio: 16 / 9; border: 2px solid var(--ink); border-radius: var(--radius); overflow: hidden; margin-bottom: 1.4em; background: var(--ink); }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>

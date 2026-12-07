@@ -1,0 +1,26 @@
+---
+// One CTA card. The whole card is the link (the heading link stretches over it),
+// with a visible label and arrow along the bottom. Every card in a row gets the
+// same media slot: a real LYG photo, or (with tileLabel) a brand tile, a small
+// name tag on a crew color. until/from gate date-bound cards (see /js/site.js).
+import Photo from './Photo.astro';
+import { titleEm, tieIfFits } from '../lib/fit';
+interface Props { href: string; title: string; text?: string; cta?: string; meta?: string; band?: string; bandColor?: string; photo?: string; alt?: string; pos?: string; sizes?: string; tile?: string; num?: string; level?: 2 | 3; tileLabel?: string; tileColor?: string; until?: string; from?: string; wide?: boolean }
+const { href, title, text, cta = 'Learn more', meta, band, bandColor = 'var(--tee)', photo, alt = '', pos, sizes = '(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw', tile, num, level = 3, tileLabel, tileColor = 'var(--tee)', until, from, wide = false } = Astro.props;
+// Drawings, plans, and posters show whole, on a crew-color ground, instead of cropped.
+const art = !!photo && /siteplan|designlyg|garden-tour-and-art|presenting-sponsor/.test(photo);
+const H = `h${level}` as 'h2' | 'h3';
+---
+<li class={wide ? 'wide' : undefined} data-until={until} data-from={from} hidden={from ? true : undefined}>
+  <article class="card">
+    {band && <p class="card-band" style={`background:${bandColor}`}>{band}</p>}
+    {photo && <div class={`card-media${art ? ' card-art' : ''}`}><Photo name={photo} alt={alt} pos={pos} sizes={sizes} widths={[300, 460, 640, 900]} /></div>}
+    {!photo && tileLabel && <div class="card-media card-tile" style={`background:${tileColor}`} aria-hidden="true"><span class="mini-tag"><b>HELLO</b><span>{tileLabel}</span></span></div>}
+    <div class="card-body">
+      {(meta || num) && <p class="card-meta">{num && <span>{num}</span>}{num && meta ? ' ' : ''}{meta}</p>}
+      <H style={`--em:${titleEm(title).toFixed(2)}`}><a href={href} data-tile={tile}>{tieIfFits(title)}</a></H>
+      {text && <p>{text}</p>}
+      <p class="go" aria-hidden="true"><span>{cta}</span><span>→</span></p>
+    </div>
+  </article>
+</li>

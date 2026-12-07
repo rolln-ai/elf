@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import site from '../data/site.json';
+interface Props { title: string; description?: string; image?: string; hideNewsletter?: boolean; schema?: object[] }
+const { title, description = 'Kids and teens from Loveland and Larimer County grow food, keep bees, raise chickens, and learn job skills at LYG Good Enough Farm, a youth-led farm.', image = '/og.jpg', hideNewsletter = false, schema = [] } = Astro.props;
+// Demos stay out of search engines until LYG takes the site (INDEXABLE=1 at cutover).
+const indexable = process.env.INDEXABLE === '1';
+const full = title === site.name ? `${site.name}: a youth-led farm in Loveland, Colorado` : `${title} | ${site.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  name: site.name,
+  url: Astro.site?.href,
+  logo: new URL('/icon-512.png', Astro.site).href,
+  description: 'Loveland Youth Gardeners runs a youth-led urban farm in Loveland, Colorado, where young people learn new skills, form healthy connections, and spend restorative time in nature.',
+  foundingDate: '1996',
+  email: site.emails.director,
+  telephone: '+1-970-235-0021',
+  address: { '@type': 'PostalAddress', streetAddress: site.mailAddress.street, addressLocality: 'Loveland', addressRegion: 'CO', postalCode: site.mailAddress.postal, addressCountry: 'US' },
+  location: { '@type': 'Place', name: site.farm, address: { '@type': 'PostalAddress', streetAddress: site.farmAddress.street, addressLocality: 'Loveland', addressRegion: 'CO', postalCode: site.farmAddress.postal, addressCountry: 'US' } },
+  sameAs: [site.social.facebook, site.social.instagram],
+};
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{full}</title>
+  <meta name="description" content={description} />
+  {!indexable && <meta name="robots" content="noindex, nofollow" />}
+  <link rel="canonical" href={canonical} />
+  <link rel="preload" href="/fonts/unbounded-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#1DA8C9" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:title" content={full} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL(image, Astro.site).href} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The LYG crew in teal shirts holding flowers under the shade sails at Good Enough Farm" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={JSON.stringify([org, ...schema])} />
+  <script src="/js/site.js" defer is:inline></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <Header />
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
+  <Footer hideNewsletter={hideNewsletter} />
+</body>
+</html>

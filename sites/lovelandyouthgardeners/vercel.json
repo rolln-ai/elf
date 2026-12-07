@@ -1,0 +1,779 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^.+\\.vercel\\.app$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^lyg\\.elf\\.rolln\\.ai$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), usb=(), browsing-topics=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/js/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/(og\\.jpg|apple-touch-icon\\.png|favicon-32\\.png|icon-512\\.png)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/joanna-rago-innovation-award{/}?",
+      "destination": "/history",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/donation/ULX42RPQYQYHFD3YQTPJKDJC{/}?",
+      "destination": "/donate",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/green-adventures-day-camps/31{/}?",
+      "destination": "/day-camps",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/green-adventures-my-little-me/32{/}?",
+      "destination": "/my-little-and-me",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/harvest-festival-vendor-fee/J5CJE63YDYA746UM27JL4FZQ{/}?",
+      "destination": "/harvest-fall-fest",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/l-e-a-d-registration-cost/28{/}?",
+      "destination": "/lead",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/loveland-garden-tour-and-art-show/C55BZV7GWRKVZJNZBK3V6IEH{/}?",
+      "destination": "/garden-and-art-tour",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/program-fees/NZFSV4AFU5FRSR3ZHZ4FXVN6{/}?",
+      "destination": "/s/shop",
+      "statusCode": 301
+    },
+    {
+      "source": "/2012-annual-report{/}?",
+      "destination": "/previous-impact-report",
+      "statusCode": 301
+    },
+    {
+      "source": "/2019-impact-report{/}?",
+      "destination": "/previous-impact-report",
+      "statusCode": 301
+    },
+    {
+      "source": "/2021-impact-report{/}?",
+      "destination": "/previous-impact-report",
+      "statusCode": 301
+    },
+    {
+      "source": "/2021-important-program-dates{/}?",
+      "destination": "/programs-1",
+      "statusCode": 301
+    },
+    {
+      "source": "/2021-programming{/}?",
+      "destination": "/programs-1",
+      "statusCode": 301
+    },
+    {
+      "source": "/2021-unpaid-internship-job-description{/}?",
+      "destination": "/internship",
+      "statusCode": 301
+    },
+    {
+      "source": "/2022-impact-report{/}?",
+      "destination": "/previous-impact-report",
+      "statusCode": 301
+    },
+    {
+      "source": "/2022-important-dates{/}?",
+      "destination": "/programs-1",
+      "statusCode": 301
+    },
+    {
+      "source": "/2022-silent-auction{/}?",
+      "destination": "/events",
+      "statusCode": 301
+    },
+    {
+      "source": "/2022-unpaid-internship-job-description{/}?",
+      "destination": "/internship",
+      "statusCode": 301
+    },
+    {
+      "source": "/2022-volunteer-training-packet{/}?",
+      "destination": "/volunteer-position-descriptions",
+      "statusCode": 301
+    },
+    {
+      "source": "/2022-volunteer-waiver{/}?",
+      "destination": "/volunteer-position-descriptions",
+      "statusCode": 301
+    },
+    {
+      "source": "/25th-anniversary-and-ribbon-cutting{/}?",
+      "destination": "/history",
+      "statusCode": 301
+    },
+    {
+      "source": "/annual-report{/}?",
+      "destination": "/previous-impact-report",
+      "statusCode": 301
+    },
+    {
+      "source": "/awards{/}?",
+      "destination": "/history",
+      "statusCode": 301
+    },
+    {
+      "source": "/be-leaf-in-yourself-yoga-and-kids-camp{/}?",
+      "destination": "/day-camps",
+      "statusCode": 301
+    },
+    {
+      "source": "/beekeeping-series{/}?",
+      "destination": "/community-programs",
+      "statusCode": 301
+    },
+    {
+      "source": "/bloomn-hearts-project{/}?",
+      "destination": "/community-programs",
+      "statusCode": 301
+    },
+    {
+      "source": "/board-of-directors-application-2{/}?",
+      "destination": "/our-team",
+      "statusCode": 301
+    },
+    {
+      "source": "/calendar-of-events{/}?",
+      "destination": "/events-calendar",
+      "statusCode": 301
+    },
+    {
+      "source": "/carlisle-school{/}?",
+      "destination": "/community-programs",
+      "statusCode": 301
+    },
+    {
+      "source": "/chick-naming-auction-2022{/}?",
+      "destination": "/events",
+      "statusCode": 301
+    },
+    {
+      "source": "/community-connections{/}?",
+      "destination": "/community-programs",
+      "statusCode": 301
+    },
+    {
+      "source": "/community-outreach.html",
+      "destination": "/community-programs",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate-your-vehicle{/}?",
+      "destination": "/donate",
+      "statusCode": 301
+    },
+    {
+      "source": "/ed-job-description{/}?",
+      "destination": "/employment-opportunities",
+      "statusCode": 301
+    },
+    {
+      "source": "/farm-stand-fridays{/}?",
+      "destination": "/buy-lyg-produce",
+      "statusCode": 301
+    },
+    {
+      "source": "/field-trips{/}?",
+      "destination": "/community-programs",
+      "statusCode": 301
+    },
+    {
+      "source": "/friends{/}?",
+      "destination": "/donate",
+      "statusCode": 301
+    },
+    {
+      "source": "/give-the-gift-of-support{/}?",
+      "destination": "/donate",
+      "statusCode": 301
+    },
+    {
+      "source": "/growing-dreams-giving-circle{/}?",
+      "destination": "/donate",
+      "statusCode": 301
+    },
+    {
+      "source": "/hannah-blane{/}?",
+      "destination": "/our-team",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/internship-job-description{/}?",
+      "destination": "/internship",
+      "statusCode": 301
+    },
+    {
+      "source": "/internships{/}?",
+      "destination": "/internship",
+      "statusCode": 301
+    },
+    {
+      "source": "/job-opportunities{/}?",
+      "destination": "/employment-opportunities",
+      "statusCode": 301
+    },
+    {
+      "source": "/leaf-out-program{/}?",
+      "destination": "/lead",
+      "statusCode": 301
+    },
+    {
+      "source": "/lgtas-booklet{/}?",
+      "destination": "/garden-and-art-tour",
+      "statusCode": 301
+    },
+    {
+      "source": "/life-is-gourd-fall-fest{/}?",
+      "destination": "/harvest-fall-fest",
+      "statusCode": 301
+    },
+    {
+      "source": "/loveland-garden-and-art-tour-volunteers{/}?",
+      "destination": "/garden-and-art-tour",
+      "statusCode": 301
+    },
+    {
+      "source": "/loveland-garden-tour{/}?",
+      "destination": "/garden-and-art-tour",
+      "statusCode": 301
+    },
+    {
+      "source": "/loveland-plant-a-row-for-the-hungry{/}?",
+      "destination": "/community-programs",
+      "statusCode": 301
+    },
+    {
+      "source": "/loveland-youth-gardeners-endowment-fund{/}?",
+      "destination": "/donate",
+      "statusCode": 301
+    },
+    {
+      "source": "/lyg_06_contribute.html",
+      "destination": "/donate",
+      "statusCode": 301
+    },
+    {
+      "source": "/lyg_06_history.html",
+      "destination": "/history",
+      "statusCode": 301
+    },
+    {
+      "source": "/lyg_06_newsletter.html",
+      "destination": "/s/stories",
+      "statusCode": 301
+    },
+    {
+      "source": "/lyg_06_programs.html",
+      "destination": "/programs-1",
+      "statusCode": 301
+    },
+    {
+      "source": "/lyg_06_recognition.html",
+      "destination": "/history",
+      "statusCode": 301
+    },
+    {
+      "source": "/lyg_06_service.html",
+      "destination": "/volunteer-opportunities",
+      "statusCode": 301
+    },
+    {
+      "source": "/lyg_06_simply_said.html",
+      "destination": "/mission",
+      "statusCode": 301
+    },
+    {
+      "source": "/lyg_06_special_events.html",
+      "destination": "/events",
+      "statusCode": 301
+    },
+    {
+      "source": "/lyg_06_supporters.html",
+      "destination": "/sponsorship-opportunities",
+      "statusCode": 301
+    },
+    {
+      "source": "/lyg_06_valentine.html",
+      "destination": "/events",
+      "statusCode": 301
+    },
+    {
+      "source": "/lyg_07_program-guide.html",
+      "destination": "/programs-1",
+      "statusCode": 301
+    },
+    {
+      "source": "/meet-our-board-of-directors{/}?",
+      "destination": "/our-team",
+      "statusCode": 301
+    },
+    {
+      "source": "/noco-homesteading{/}?",
+      "destination": "/garden-and-art-tour",
+      "statusCode": 301
+    },
+    {
+      "source": "/noco-urban-homestead-tour{/}?",
+      "destination": "/garden-and-art-tour",
+      "statusCode": 301
+    },
+    {
+      "source": "/nourishing-stewardship-lecture-series{/}?",
+      "destination": "/community-programs",
+      "statusCode": 301
+    },
+    {
+      "source": "/our-history{/}?",
+      "destination": "/history",
+      "statusCode": 301
+    },
+    {
+      "source": "/our-mission{/}?",
+      "destination": "/mission",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/2-person-produce-box/24{/}?",
+      "destination": "/csa-shares",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/2nd-plymouth-rock-chick/16{/}?",
+      "destination": "/buy-lyg-produce",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/2nd-rhode-island-red-chick/20{/}?",
+      "destination": "/buy-lyg-produce",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/4-person-produce-box/25{/}?",
+      "destination": "/csa-shares",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/blue-splash-maran/19{/}?",
+      "destination": "/buy-lyg-produce",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/buff-brahma-chick/22{/}?",
+      "destination": "/buy-lyg-produce",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/chicken-naming-auction/12{/}?",
+      "destination": "/events",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/handcrafted-bench-designed-by-artist-charlotte-zink/27{/}?",
+      "destination": "/events",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/handcrafted-bench-designed-by-artist-sierra-lammers/26{/}?",
+      "destination": "/events",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/lavender-orpington-chick/17{/}?",
+      "destination": "/buy-lyg-produce",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/loveland-garden-tour-art-show/2{/}?",
+      "destination": "/garden-and-art-tour",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/loveland-garden-tour-art-show/3{/}?",
+      "destination": "/garden-and-art-tour",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/loveland-laser-tag-family-4-pass/23{/}?",
+      "destination": "/events",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/noco-urban-homestead-tour/4{/}?",
+      "destination": "/garden-and-art-tour",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/plymouth-rock-chick/14{/}?",
+      "destination": "/buy-lyg-produce",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/prairie-bluebell-egger-chick/15{/}?",
+      "destination": "/buy-lyg-produce",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/rhode-island-red-chick/18{/}?",
+      "destination": "/buy-lyg-produce",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/starlight-green-egger-chick/21{/}?",
+      "destination": "/buy-lyg-produce",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/welsummer-chick/13{/}?",
+      "destination": "/buy-lyg-produce",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/where-will-your-donation-go-/11{/}?",
+      "destination": "/donate",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/your-donation-makes-a-difference-/1{/}?",
+      "destination": "/donate",
+      "statusCode": 301
+    },
+    {
+      "source": "/program-frequently-asked-questions{/}?",
+      "destination": "/faqs",
+      "statusCode": 301
+    },
+    {
+      "source": "/programs{/}?",
+      "destination": "/programs-1",
+      "statusCode": 301
+    },
+    {
+      "source": "/recognition{/}?",
+      "destination": "/history",
+      "statusCode": 301
+    },
+    {
+      "source": "/restorative-justice{/}?",
+      "destination": "/boys-diversion-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/s/cart{/}?",
+      "destination": "/s/shop",
+      "statusCode": 301
+    },
+    {
+      "source": "/s/order{/}?",
+      "destination": "/s/shop",
+      "statusCode": 301
+    },
+    {
+      "source": "/s/search{/}?",
+      "destination": "/programs-1",
+      "statusCode": 301
+    },
+    {
+      "source": "/s/stories/happy-thanksgiving{/}?",
+      "destination": "/s/stories",
+      "statusCode": 301
+    },
+    {
+      "source": "/s/stories/help-us-name-our-farm{/}?",
+      "destination": "/s/stories/our-new-farm",
+      "statusCode": 301
+    },
+    {
+      "source": "/s/stories/just-a-little-bit-of-compost{/}?",
+      "destination": "/s/stories/a-little-bit-of-compost",
+      "statusCode": 301
+    },
+    {
+      "source": "/s/stories/our-initial-landscape-design{/}?",
+      "destination": "/s/stories/the-new-lyg-landscape-design",
+      "statusCode": 301
+    },
+    {
+      "source": "/s/stories/story-titl{/}?",
+      "destination": "/s/stories",
+      "statusCode": 301
+    },
+    {
+      "source": "/s/stories/story-title{/}?",
+      "destination": "/s/stories",
+      "statusCode": 301
+    },
+    {
+      "source": "/s/stories/the-history-of-loveland-youth-gardeners{/}?",
+      "destination": "/s/stories/the-history",
+      "statusCode": 301
+    },
+    {
+      "source": "/s/stories/who-wants-to-play-in-the-soil-2{/}?",
+      "destination": "/s/stories",
+      "statusCode": 301
+    },
+    {
+      "source": "/shop{/}?",
+      "destination": "/s/shop",
+      "statusCode": 301
+    },
+    {
+      "source": "/shop/job-opertunities/2{/}?",
+      "destination": "/employment-opportunities",
+      "statusCode": 301
+    },
+    {
+      "source": "/shop/produce-boxes/3{/}?",
+      "destination": "/csa-shares",
+      "statusCode": 301
+    },
+    {
+      "source": "/simply-said{/}?",
+      "destination": "/mission",
+      "statusCode": 301
+    },
+    {
+      "source": "/social-enterprise-program-2{/}?",
+      "destination": "/lead",
+      "statusCode": 301
+    },
+    {
+      "source": "/special-events{/}?",
+      "destination": "/events",
+      "statusCode": 301
+    },
+    {
+      "source": "/spotlight{/}?",
+      "destination": "/s/stories/volunteer-spotlight-january-2021",
+      "statusCode": 301
+    },
+    {
+      "source": "/spring-plant-sale{/}?",
+      "destination": "/buy-lyg-produce",
+      "statusCode": 301
+    },
+    {
+      "source": "/store/checkout{/}?",
+      "destination": "/s/shop",
+      "statusCode": 301
+    },
+    {
+      "source": "/store/status{/}?",
+      "destination": "/s/shop",
+      "statusCode": 301
+    },
+    {
+      "source": "/summer-camps{/}?",
+      "destination": "/day-camps",
+      "statusCode": 301
+    },
+    {
+      "source": "/summer-program-volunteer-needs{/}?",
+      "destination": "/volunteer-opportunities",
+      "statusCode": 301
+    },
+    {
+      "source": "/uht{/}?",
+      "destination": "/garden-and-art-tour",
+      "statusCode": 301
+    },
+    {
+      "source": "/urban-homestead-tour-volunteer-needs{/}?",
+      "destination": "/garden-and-art-tour",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer-coordinator-job-description{/}?",
+      "destination": "/employment-opportunities",
+      "statusCode": 301
+    },
+    {
+      "source": "/ygp-volunteer-schedule{/}?",
+      "destination": "/volunteer-opportunities",
+      "statusCode": 301
+    },
+    {
+      "source": "/youth-community-service-days{/}?",
+      "destination": "/volunteer-opportunities",
+      "statusCode": 301
+    },
+    {
+      "source": "/youth-educational-outreach{/}?",
+      "destination": "/community-programs",
+      "statusCode": 301
+    },
+    {
+      "source": "/youth-gardening-program{/}?",
+      "destination": "/lead",
+      "statusCode": 301
+    },
+    {
+      "source": "/youth-programs.html",
+      "destination": "/programs-1",
+      "statusCode": 301
+    },
+    {
+      "source": "/youth-programs{/}?",
+      "destination": "/programs-1",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer{/}?",
+      "destination": "/volunteer-opportunities",
+      "statusCode": 301
+    },
+    {
+      "source": "/farm{/}?",
+      "destination": "/the-farm",
+      "statusCode": 301
+    },
+    {
+      "source": "/the-farm-stand{/}?",
+      "destination": "/buy-lyg-produce",
+      "statusCode": 301
+    },
+    {
+      "source": "/farm-stand{/}?",
+      "destination": "/buy-lyg-produce",
+      "statusCode": 301
+    },
+    {
+      "source": "/stories{/}?",
+      "destination": "/s/stories",
+      "statusCode": 301
+    },
+    {
+      "source": "/about{/}?",
+      "destination": "/about-us",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact{/}?",
+      "destination": "/contact-us",
+      "statusCode": 301
+    },
+    {
+      "source": "/team{/}?",
+      "destination": "/our-team",
+      "statusCode": 301
+    },
+    {
+      "source": "/newsletter{/}?",
+      "destination": "/get-involved",
+      "statusCode": 301
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import crest from '../assets/brand/lyg-crest.png';
+import site from '../data/site.json';
+import nav from '../data/nav.json';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const current = (href: string) => (path === href || (href !== '/' && path.startsWith(href + '/')) ? 'page' : undefined);
+// The Colorado Gives Day note shows only through Dec 8, 2026 (Mountain Time). It is left out of
+// builds after that date, and /js/site.js hides it in the browser once the date has passed.
+const givesOn = Date.now() < Date.parse(site.givesDay.until);
+---
+<section class="series-bar" aria-label="Preview notice"><p class="long">Volunteer-built preview. Official site: <a href="https://www.lovelandyouthgardeners.org/">lovelandyouthgardeners.org</a>. <a href="#about-preview">About this preview</a></p><p class="short">Volunteer preview. <a href="https://www.lovelandyouthgardeners.org/">Official site&nbsp;<span aria-hidden="true">→</span></a></p></section>
+{givesOn && (
+  <section class="strip" data-until={site.givesDay.until} aria-label="Colorado Gives Day"><p>
+    <span class="long">Colorado Gives Day is Dec 8. Make a recurring gift on Dec 8 and Colorado Gives will match your first month. <a href={site.donate.coloradoGives}>Give on Colorado Gives <span aria-hidden="true">→</span></a></span>
+    <a class="short" href={site.donate.coloradoGives}><span class="wide-only">Colorado </span>Gives Day, Dec 8: first month matched&nbsp;<span aria-hidden="true">→</span></a>
+  </p></section>
+)}
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/" aria-label="Loveland Youth Gardeners, home">
+      <Image src={crest} alt="" widths={[120, 172]} sizes="86px" loading="eager" />
+      <b>Loveland Youth<br />Gardeners</b>
+    </a>
+    <nav class="nav" aria-label="Main">
+      {nav.top.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+    </nav>
+    <div class="head-actions">
+      <a class="btn btn-vol" href="/volunteer-opportunities">Volunteer</a>
+      <a class="btn btn-give" href="/donate">Donate</a>
+    </div>
+    <a class="menu-btn" href="#site-map" id="menu-btn" aria-controls="menu-panel"><span class="bars" aria-hidden="true"></span><span class="label">Menu</span></a>
+  </div>
+  <div class="wrap m-actions">
+    <a class="btn btn-vol" href="/volunteer-opportunities">Volunteer</a>
+    <a class="btn btn-give" href="/donate">Donate</a>
+  </div>
+  <nav class="menu-panel" id="menu-panel" aria-label="Site menu">
+    <div class="wrap">
+      <ul>
+        {nav.groups.map((g) => (
+          <Fragment>
+            <li class="menu-group" aria-hidden="true">{g.label}</li>
+            {g.links.map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.label}<span aria-hidden="true">→</span></a></li>)}
+          </Fragment>
+        ))}
+      </ul>
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,238 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Heading from '../components/Heading.astro';
+import Card from '../components/Card.astro';
+import jobs from '../data/jobs.json';
+import site from '../data/site.json';
+import { stories } from '../data/stories';
+// Archive notes for the home row: LYG's posts are from 2021 and 2022, so the row
+// is labeled as an archive and leads with the farm's own story, never the memorial.
+const all = await stories();
+const latest = ['the-history', 'winter-sowing', 'what-is-an-oxymel'].map((slug) => all.find((s) => s.slug === slug)!).filter(Boolean);
+const givesOn = Date.now() < Date.parse(site.givesDay.until);
+---
+<Base title={site.name}>
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero-copy">
+      <p class="kicker">Good Enough Farm, Loveland, Colorado</p>
+      <h1 class="hero-h" id="hero-h">Loveland youth <span class="mark">run<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 4, 120 3, 197 9 M 20 17 C 80 11, 140 12, 186 15" /></svg></span> this farm.</h1>
+      <p class="lede">Kids and teens from Loveland and Larimer County grow food, keep bees, raise chickens, and learn job skills on a youth-led farm.</p>
+    </div>
+    <figure class="hero-photo">
+      <Photo name="20220810-105356-1669231896.jpg" alt="A crew of LYG youth and staff in teal shirts, holding flowers under the orange shade sails at the farm." pos="50% 42%" eager sizes="(max-width: 820px) 100vw, 58vw" widths={[420, 640, 900, 1200, 1400]} />
+      <figcaption class="cap">The crew under the shade sails, Good Enough Farm</figcaption>
+    </figure>
+    <nav class="hero-paths" aria-label="Quick links">
+      <a href="/programs-1">Programs <span aria-hidden="true">→</span></a>
+      <a href="/plan-your-visit">Visit the farm <span aria-hidden="true">→</span></a>
+      <a href="/buy-lyg-produce">Farm stand <span aria-hidden="true">→</span></a>
+    </nav>
+  </section>
+
+  <section class="sec" id="jobs" aria-labelledby="jobs-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <Heading text="Every job leads somewhere." mark="somewhere" markColor="var(--tee)" id="jobs-h" size="l" />
+        <p>Pick a job and see where it starts: a program for kids or teens, a shift for grown-ups, or a way to buy what the crew grows.</p>
+      </div>
+      <ul class="cards cards-6">
+        {jobs.map((j) => <Card href={`#job-${j.id}`} tile={j.id} num={j.num} title={j.name} text={j.line} cta="See paths" photo={j.photo} alt={j.alt} pos={j.pos} sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 16vw" />)}
+      </ul>
+      {jobs.map((j) => (
+        <section class="job-panel on-ink" id={`job-${j.id}`} data-panel={j.id} aria-labelledby={`job-${j.id}-h`}>
+          <h3 class="job-panel-h" id={`job-${j.id}-h`}>Where <span>{j.name}</span> leads</h3>
+          <ul class="paths">
+            {j.paths.map((p) => (
+              <li>
+                <span class="who">{p.who}</span>
+                <b>{p.title}</b>
+                <p>{p.text}</p>
+                <a class="btn" href={p.href}>{p.cta} <span aria-hidden="true">→</span></a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="motto-h">
+    <figure class="portrait rule-top">
+      <Photo name="2023-02-08-09-00-12-1675872032.jpg" alt="A big group of young adults and staff, some in costumes, holding seedlings in front of the hoop house." pos="50% 42%" sizes="100vw" widths={[480, 800, 1100, 1400]} />
+      <figcaption class="cap">Community Connections, a Repair to Grow program, at the hoop house</figcaption>
+    </figure>
+    <div class="sec on-carrot rule-top">
+      <div class="wrap">
+        <div class="motto">
+          <Heading text="It doesn't have to be perfect. It just has to be good enough." mark="enough." markColor="var(--tag)" id="motto-h" size="xl" />
+          <div class="motto-aside">
+            <p class="kicker">The farm motto</p>
+            <p>In 2021, an old, abandoned BMX track became a 0.6 acre, wheelchair accessible teaching farm, built bit by bit. Now LYG reminds its youth that on this farm, they are good enough, just as they are.</p>
+            <p>More than 2,000 young people have grown with LYG since the first seeds went in, in May 1996.</p>
+            <p><a class="text-link" href="/impact-report">Read the 2025 impact report <span aria-hidden="true">→</span></a></p>
+          </div>
+        </div>
+        <ul class="cards" style="--cols:3;margin-top:clamp(32px,5vw,64px)">
+          <Card href="/plan-your-visit" title="Visit the farm" text="2500 East 1st Street. Park at the Boys & Girls Club and walk south." cta="Plan your visit" photo="pxl-20260307-185532811-1780518844.jpg" alt="Volunteers and families in front of the new greenhouse." pos="40% 50%" />
+          <Card href="/buy-lyg-produce" title="Farm stand" text="Honey, eggs, vegetables, fruit, herbs, and fresh cut flowers." cta="Buy LYG produce" photo="2023-11-30-15-08-18-1701382115.jpg" alt="A curly-haired teen in a teal LYG shirt giving a thumbs up in the garden." pos="50% 25%" />
+          <Card href="/community-programs" title="Tours and field trips" text="Meet the chickens and bees, hold worms, and taste what's in season." cta="Book a visit" photo="2025-02-05-12-23-07-1738783414.jpg" alt="Two beekeepers working at a hive." pos="30% 50%" />
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="crew-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <Heading text="Join a crew." id="crew-h" size="l" />
+        <p>Four ways in, from first-time campers to teens getting ready for work, plus a place for every grown-up who wants to help.</p>
+      </div>
+      <ul class="cards cards-4">
+        <Card href="/lead" band="Teens" title="L.E.A.D." meta="Ages 14 to 21, summer" text="Leadership exploration and development: grow your own bed, lead a team, and build job skills." cta="See L.E.A.D." photo="2023-11-30-14-56-32-1701381406.jpg" alt="A young man in a yellow tee holding a bouquet of sunflowers and amaranth." pos="50% 30%" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+        <Card href="/green-adventures" band="Kids" bandColor="var(--sprout)" title="Green Adventures" meta="Ages 3 to 10" text="Day camps for ages 6 to 10, and My Little & Me for ages 3 to 5 with a grown-up." cta="See Green Adventures" photo="2025-02-05-15-12-23-1738793555.jpg" alt="A boy in a tie-dye shirt smiling and holding a paper craft." pos="50% 30%" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+        <Card href="/repair-to-grow" band="Partners" bandColor="var(--carrot)" title="Repair to Grow" meta="Larimer County agencies" text="Small horticultural therapy programs, made for the youth each partner serves." cta="See Repair to Grow" photo="2025-04-09-10-45-24-1744217169.jpg" alt="A group in the hoop house with seed trays." sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+        <Card href="/volunteer-opportunities" band="Grown-ups" bandColor="var(--cone);color:var(--tag)" title="Volunteer" meta="Volunteers, groups, experts" text="Mentor youth, join a farm work day, bring your team, or teach a skill." cta="Sign up" photo="20220811-102700-1675876655.jpg" alt="Two smiling volunteers in green LYG shirts at the farm." pos="50% 35%" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+      </ul>
+      <p class="note">Registration for 2027 Day Camps and My Little & Me starts Jan 1. L.E.A.D. registration opens March 30.</p>
+    </div>
+  </section>
+
+  <section class="sec on-peach rule-top" aria-labelledby="dates-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <Heading text="On the calendar." id="dates-h" size="l" />
+        <p>Dates and details can change. Check the day before you come, or email the office.</p>
+      </div>
+      <ul class="cards cards-4">
+        {givesOn && <Card href="/donate" meta="Dec 8, 2026" title="Colorado Gives Day" text="Make a recurring gift on Dec 8 and Colorado Gives will match your first month." cta="Give on Gives Day" until={site.givesDay.until} />}
+        <Card href="/day-camps" meta="From Jan 1, 2027" title="Camp registration" text="Registration opens for 2027 Green Adventures Day Camps and My Little & Me." cta="See camps" />
+        <Card href="/lead" meta="March 30, 2027" title="L.E.A.D. registration" text="Registration for L.E.A.D. opens on March 30, each year." cta="See L.E.A.D." />
+        <Card href="/garden-and-art-tour" meta="June 2027" title="Garden Tour & Art Show" text="The 23rd annual tour. Details are coming soon." cta="See the tour" />
+        <Card href="/harvest-fall-fest" meta="Fall 2027" title="Fall Harvest Festival" text="Information for 2027 will be announced." cta="See the festival" from={givesOn ? site.givesDay.until : undefined} />
+      </ul>
+      <p class="note"><a href="/events">All events and the calendar <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <section class="sec quote-sec rule-top" aria-labelledby="quote-h">
+    <div class="wrap">
+      <h2 class="sr-only" id="quote-h">In a student's words</h2>
+      <figure class="big-quote">
+        <blockquote>
+          <p>“I came here with a charcoal black thumb… I come away with a tank full of self esteem, a bag filled with smiles, a brain bursting full of ideas, an eye for nature's beauty, a lush green thumb, and a bundle of friends.”</p>
+        </blockquote>
+        <figcaption>A student gardener, from <a href="/participant-testimonies">LYG's participant testimonials</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec on-tee rule-top" aria-labelledby="stories-h" style="padding-bottom:clamp(56px,8vw,104px)">
+    <div class="wrap">
+      <div class="sec-head">
+        <Heading text="Farm notes from the archive." mark="archive." markColor="var(--tag)" id="stories-h" size="l" />
+        <p>How the farm began, winter sowing, and an herbal how-to, from LYG's stories. <a href="/s/stories">All stories <span aria-hidden="true">→</span></a></p>
+      </div>
+      <ul class="cards">
+        {latest.map((s) => <Card href={s.href} meta={s.date} title={s.title} text={s.excerpt} cta="Read the story" photo={s.photo} alt={s.alt} tileLabel="Farm notes" />)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec on-beet rule-top" aria-labelledby="give-h">
+    <div class="wrap give">
+      <div>
+        <Heading text="Back the crew." id="give-h" size="xl" />
+        <p class="lede" style="margin-top:16px">At LYG, they say they "grow kids by growing plants." Donors make it possible for all interested youth to take part.{givesOn && <span data-until={site.givesDay.until}> Colorado Gives Day is Dec 8: a recurring gift made that day gets its first month matched.</span>}</p>
+      </div>
+      <div class="give-btns">
+        <a class="btn" href={site.donate.coloradoGives}>Give on Colorado Gives <span aria-hidden="true">→</span></a>
+        <a class="btn" href={site.donate.paypal}>Give with PayPal <span aria-hidden="true">→</span></a>
+        <a class="btn" href={site.donate.roundup}>Round up your change <span aria-hidden="true">→</span></a>
+        <a class="btn" href="/bloom-boosters">Give monthly: Bloom Boosters <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { --bleed: max(0px, (100vw - var(--max)) / 2); display: grid; grid-template-columns: minmax(0, calc(604px + var(--bleed))) minmax(0, 1fr); grid-template-rows: 1fr auto; border-bottom: 3px solid var(--ink); min-height: min(700px, calc(100svh - 124px)); }
+  .hero-copy { grid-row: 1 / 3; background: var(--tee); padding: clamp(28px, 3.4vw, 48px) clamp(20px, 3.8vw, 56px) clamp(28px, 3vw, 40px) calc(var(--bleed) + var(--gutter)); display: flex; flex-direction: column; justify-content: center; border-right: 3px solid var(--ink); }
+  :global(:root) { --hero: min(72px, calc((min(100vw, 1440px) * 0.42 - 112px) / 7.4)); }
+  /* Every section heading on the home page stays below the H1. */
+  :global(main h2.display) { --size: calc(var(--hero) * 0.86); }
+  .hero-h { font: 900 var(--hero)/1.2 var(--display); text-transform: uppercase; letter-spacing: -.01em; margin: 20px 0; --mark: var(--tag); }
+  .hero-photo { position: relative; overflow: hidden; background: var(--peach); min-height: 420px; }
+  .hero-photo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-paths { display: none; }
+  @media (max-width: 1100px) {
+    .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    :global(:root) { --hero: min(52px, calc((50vw - 72px) / 7.4)); }
+  }
+  @media (max-width: 820px) {
+    .hero { display: flex; flex-direction: column; min-height: 0; }
+    .hero-photo { order: -2; min-height: 0; aspect-ratio: 3 / 2; max-height: 62vh; border-bottom: 3px solid var(--ink); }
+    .hero-paths { order: -1; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 3px solid var(--ink); background: var(--tag); }
+    .hero-paths a { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 4px; font: 800 14px/1.15 var(--text); text-decoration: none; text-align: center; padding: 4px; }
+    .hero-paths a + a { border-left: 2px solid var(--ink); }
+    .hero-copy { border-right: 0; padding: 20px var(--gutter) 24px; }
+    :global(:root) { --hero: min(52px, calc((100vw - 2 * var(--gutter)) / 7.4)); }
+    .hero-h { line-height: 1.2; margin: 12px 0 10px; }
+  }
+  /* The same phone rule as every other display H1: mixed case at 700. */
+  @media (max-width: 600px) {
+    .hero-h { text-transform: none; font-weight: 700; letter-spacing: -.025em; }
+  }
+  /* On small phones the caption sits under the photo, clear of every face. */
+  @media (max-width: 420px) {
+    .hero-photo { aspect-ratio: auto; max-height: none; }
+    .hero-photo :global(img) { position: static; aspect-ratio: 390 / 250; height: auto; }
+    .hero-photo .cap { position: static; display: block; max-width: none; border-radius: 0; padding: 8px var(--gutter); }
+  }
+
+  /* The open job: three paths side by side, each ending on its button. */
+  .job-panel { margin-top: clamp(20px, 2.4vw, 28px); border-radius: 20px; padding: clamp(24px, 3.4vw, 44px) clamp(20px, 3.4vw, 44px) clamp(28px, 3.6vw, 48px); }
+  .job-panel:focus { outline: none; }
+  .job-panel:focus-visible { outline: 3px solid var(--cone); outline-offset: 4px; }
+  .job-panel-h { font: 900 clamp(24px, 2.4vw, 34px)/1.1 var(--display); text-transform: uppercase; color: var(--tag); margin-bottom: clamp(20px, 2.4vw, 32px); }
+  .job-panel-h span { font: 400 1.25em/1 var(--hand); text-transform: none; color: var(--sprout); }
+  .paths { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .paths li { display: flex; flex-direction: column; gap: 10px; padding: 0 clamp(18px, 2.4vw, 32px); }
+  .paths li:first-child { padding-left: 0; }
+  .paths li:last-child { padding-right: 0; }
+  .paths li + li { border-left: 2px solid rgba(255, 251, 244, .25); }
+  .who { font: 800 13px/1.25 var(--text); letter-spacing: .06em; text-transform: uppercase; color: var(--sprout); }
+  .paths b { display: block; font: 900 clamp(19px, 1.7vw, 23px)/1.15 var(--display); text-wrap: balance; }
+  .paths p { font-size: 16px; line-height: 1.5; flex: 1; }
+  .paths .btn { align-self: flex-start; margin-top: 8px; }
+  @media (max-width: 900px) {
+    .paths { grid-template-columns: minmax(0, 1fr); }
+    .paths li, .paths li:first-child, .paths li:last-child { padding: 20px 0; }
+    .paths li:first-child { padding-top: 0; }
+    .paths li:last-child { padding-bottom: 0; }
+    .paths li + li { border-left: 0; border-top: 2px solid rgba(255, 251, 244, .25); }
+  }
+
+  .portrait { position: relative; margin: 0; }
+  .portrait :global(img) { width: 100%; height: clamp(300px, 48vw, 720px); object-fit: cover; }
+  .motto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 380px); gap: 28px 56px; align-items: end; }
+  .motto :global(h2) { font-size: min(calc(var(--hero) * 0.86), calc((min(100vw, 1440px) - 2 * var(--gutter) - 436px) / 10.6)); }
+  .motto-aside { font-size: clamp(17px, 1.5vw, 19px); }
+  .motto-aside .kicker { margin-bottom: 10px; }
+  .motto-aside p + p { margin-top: 12px; }
+  .text-link { font-weight: 800; display: inline-flex; min-height: 44px; align-items: center; }
+  @media (max-width: 960px) {
+    .motto { grid-template-columns: minmax(0, 1fr); }
+    .motto :global(h2) { font-size: min(calc(var(--hero) * 0.86), calc((100vw - 2 * var(--gutter)) / 10.6)); }
+  }
+
+
+  .note { margin-top: 22px; font: 600 16px/1.45 var(--text); }
+  .quote-sec { background: var(--tag); }
+  .big-quote blockquote p { font: 800 clamp(24px, 3.2vw, 44px)/1.22 var(--text); max-width: 28em; text-wrap: pretty; }
+  .big-quote figcaption { margin-top: 18px; font: 600 16px/1.4 var(--text); }
+  .give { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 380px); gap: 32px 56px; align-items: center; }
+  .give-btns { display: grid; gap: 12px; }
+  .give-btns .btn { justify-content: space-between; }
+  @media (max-width: 860px) { .give { grid-template-columns: minmax(0, 1fr); } }
+</style>

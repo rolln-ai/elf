@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import crest from '../assets/brand/lyg-crest.png';
+import site from '../data/site.json';
+import nav from '../data/nav.json';
+import Heading from './Heading.astro';
+const { hideNewsletter = false } = Astro.props;
+---
+{!hideNewsletter && (
+  <section class="sec on-tee rule-top" aria-labelledby="news-h">
+    <div class="wrap newsletter">
+      <div>
+        <Heading text="Get the crew news." level={2} size="m" id="news-h" />
+        <p class="lede" style="margin-top:12px">LYG's newsletter has farm news, camp dates, and harvest days. Sign up on LYG's newsletter page (it opens Constant Contact), or read the current issue first.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-ink" href={site.newsletter.signup}>Sign up for the newsletter <span aria-hidden="true">→</span></a>
+        <a class="btn" href={site.newsletter.current}>Read the current issue</a>
+      </div>
+    </div>
+  </section>
+)}
+<footer class="site-foot" id="site-map">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <Image class="foot-crest" src={crest} alt="Loveland Youth Gardeners logo: four hands holding a carrot, a coneflower, greens, and beets" widths={[256]} sizes="128px" />
+        <p>Loveland Youth Gardeners runs a youth-led urban farm in Loveland, Colorado. First seeds planted May 1996. A {site.nonprofit}.</p>
+        <p style="margin-top:14px" class="btn-row"><a class="btn btn-vol" href="/volunteer-opportunities">Volunteer</a> <a class="btn btn-give" href="/donate">Donate</a></p>
+      </div>
+      <div>
+        <h2>The farm</h2>
+        <p>{site.farm}<br />{site.farmAddress.street}<br />{site.farmAddress.city}, {site.farmAddress.region} {site.farmAddress.postal}</p>
+        <p style="margin-top:8px">{site.parking}</p>
+        <p style="margin-top:8px"><a href={site.directions}>Get directions <span aria-hidden="true">→</span></a></p>
+      </div>
+      <div>
+        <h2>Office</h2>
+        <ul>
+          <li><a href={site.phoneHref}>{site.phone}</a></li>
+          <li><a href={`mailto:${site.emails.director}`}>{site.emails.director}</a></li>
+          <li>Mail: {site.mailAddress.street}, {site.mailAddress.city}, {site.mailAddress.region} {site.mailAddress.postal}</li>
+          <li>Monday to Friday, 8 AM to 5 PM</li>
+        </ul>
+        <h2 style="margin-top:22px">Follow</h2>
+        <ul>
+          <li><a href={site.social.facebook}>Facebook</a></li>
+          <li><a href={site.social.instagram}>Instagram</a></li>
+        </ul>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Find it</h2>
+        <ul>
+          {nav.groups.map((g) => <li><a href={g.links[0].href}>{g.label}</a></li>)}
+          <li><a href="/s/stories">Stories</a></li>
+          <li><a href="/contact-us">Contact</a></li>
+          <li><a href="/faqs">FAQs</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/accessibility">Accessibility</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="demo-note" id="about-preview" role="note" aria-label="About this preview">
+      <b>About this preview</b>
+      <p>This is a volunteer-built preview of a new website for Loveland Youth Gardeners, made for Elf Days, a series of Colorado Front Range nonprofit sites. It is not LYG's official site, which is still at <a href={site.oldSite}>lovelandyouthgardeners.org</a>. The code is open on <a href={site.repo}>GitHub</a>. If it helps, I am glad to help refine it: <a href="mailto:haydn@rolln.ai">haydn@rolln.ai</a>. <a href={site.hub}>See the other Colorado Front Range nonprofit sites in this series.</a></p>
+    </div>
+  </div>
+</footer>

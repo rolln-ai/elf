@@ -1,0 +1,20 @@
+---
+title: "Employment Opportunities"
+description: ""
+oldPath: "/employment-opportunities"
+---
+
+## Current Employment Opportunities
+
+Unfortunately we do not have any employment opportunities available at this time.
+Please check back, or subscribe to our newsletter.
+
+## Internships & Work Study
+
+Interested in an internship for next summer?
+
+On the farm or with programming, contact
+Emma (fpm@lovelandyouthgardeners.org)
+
+For the clerical or administrative positions, contact
+Jeanie (director@lovelandyouthgardeners.org)

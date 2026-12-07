@@ -175,7 +175,10 @@ const givesOn = Date.now() < Date.parse(site.givesDay.until);
 <style>
   .hero { --bleed: max(0px, (100vw - var(--max)) / 2); display: grid; grid-template-columns: minmax(0, calc(604px + var(--bleed))) minmax(0, 1fr); grid-template-rows: 1fr auto; border-bottom: 3px solid var(--ink); min-height: min(780px, calc(100svh - 124px)); }
   .hero-copy { grid-row: 1 / 3; background: var(--tee); padding: clamp(28px, 3.4vw, 48px) clamp(20px, 3.8vw, 56px) clamp(28px, 3vw, 40px) calc(var(--bleed) + var(--gutter)); display: flex; flex-direction: column; border-right: 3px solid var(--ink); }
-  .hero-h { font: 900 min(62px, calc((min(100vw, 1440px) * 0.42 - 112px) / 7.9))/1.2 var(--display); text-transform: uppercase; letter-spacing: -.01em; margin: 20px 0; --mark: var(--tag); }
+  :global(:root) { --hero: min(72px, calc((min(100vw, 1440px) * 0.42 - 112px) / 7.4)); }
+  /* Every section heading on the home page stays below the H1. */
+  :global(main h2.display) { --size: calc(var(--hero) * 0.86); }
+  .hero-h { font: 900 var(--hero)/1.2 var(--display); text-transform: uppercase; letter-spacing: -.01em; margin: 20px 0; --mark: var(--tag); }
   .hero-photo { position: relative; overflow: hidden; background: var(--peach); min-height: 420px; }
   .hero-photo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .hero-pennant { position: absolute; top: 22px; right: 26px; width: clamp(150px, 15vw, 214px); }
@@ -191,7 +194,7 @@ const givesOn = Date.now() < Date.parse(site.givesDay.until);
   .chip:focus-visible { outline-color: var(--ink); outline-offset: 2px; box-shadow: 0 0 0 6px var(--tag); }
   @media (max-width: 1100px) {
     .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .hero-h { font-size: min(52px, calc((50vw - 72px) / 7.9)); }
+    :global(:root) { --hero: min(52px, calc((50vw - 72px) / 7.4)); }
     .picker { grid-template-columns: minmax(0, 1fr); }
     .picker .tag { width: 236px; }
   }
@@ -202,7 +205,8 @@ const givesOn = Date.now() < Date.parse(site.givesDay.until);
     .hero-paths a { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 4px; font: 800 14px/1.15 var(--text); text-decoration: none; text-align: center; padding: 4px; }
     .hero-paths a + a { border-left: 2px solid var(--ink); }
     .hero-copy { border-right: 0; padding: 20px var(--gutter) 24px; }
-    .hero-h { font-size: min(52px, calc((100vw - 2 * var(--gutter)) / 7.9)); line-height: 1.2; margin: 12px 0 10px; }
+    :global(:root) { --hero: min(52px, calc((100vw - 2 * var(--gutter)) / 7.4)); }
+    .hero-h { line-height: 1.2; margin: 12px 0 10px; }
     .hero-pennant { display: none; }
     .picker { margin-top: 18px; padding-top: 0; gap: 12px; }
     .picker .tag { order: 3; margin: 10px auto 0; }
@@ -237,14 +241,14 @@ const givesOn = Date.now() < Date.parse(site.givesDay.until);
   .portrait { position: relative; margin: 0; }
   .portrait :global(img) { width: 100%; height: clamp(300px, 48vw, 720px); object-fit: cover; }
   .motto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 380px); gap: 28px 56px; align-items: end; }
-  .motto :global(h2) { --size: 100px; font-size: min(100px, calc((min(100vw, 1440px) - 2 * var(--gutter) - 436px) / 10.6)); }
+  .motto :global(h2) { font-size: min(calc(var(--hero) * 0.86), calc((min(100vw, 1440px) - 2 * var(--gutter) - 436px) / 10.6)); }
   .motto-aside { font-size: clamp(17px, 1.5vw, 19px); }
   .motto-aside .kicker { margin-bottom: 10px; }
   .motto-aside p + p { margin-top: 12px; }
   .text-link { font-weight: 800; display: inline-flex; min-height: 44px; align-items: center; }
   @media (max-width: 960px) {
     .motto { grid-template-columns: minmax(0, 1fr); }
-    .motto :global(h2) { font-size: min(64px, calc((100vw - 2 * var(--gutter)) / 10.6)); }
+    .motto :global(h2) { font-size: min(calc(var(--hero) * 0.86), calc((100vw - 2 * var(--gutter)) / 10.6)); }
   }
 
 

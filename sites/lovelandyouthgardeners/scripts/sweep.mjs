@@ -1,5 +1,5 @@
 // Visual sweep: every built page at six widths. Flags horizontal overflow and
-// any heading wider than its box, words broken across two lines, and one-word orphans on headings and ledes, and saves first-screen shots of chosen pages.
+// any heading wider than its box, H1s under 30px on phones or not larger than every H2, sentence headings, pages over 12,000px at 1440, words broken across two lines, and one-word orphans on headings and ledes, and saves first-screen shots of chosen pages.
 //   node scripts/sweep.mjs <base> <outdir> [/shot/path ...]
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
@@ -59,6 +59,24 @@ for (const w of widths) {
         const last = words.at(-1);
         if (onLast === 1 && onPrev >= 3 && last[2].length <= 20) out.push(`orphan "${last[2]}" in ${el.tagName.toLowerCase()} "${el.textContent.trim().slice(0, 40)}"`);
       }
+      // H1 size: never under 30px on a phone, and larger than every visible H2 on the page.
+      const h1 = [...document.querySelectorAll('h1')].find((h) => h.offsetParent && !h.closest('[hidden]'));
+      if (!h1) out.push('no visible h1');
+      else {
+        const f = parseFloat(getComputedStyle(h1).fontSize);
+        if (innerWidth <= 400 && f < 30) out.push(`h1 ${f.toFixed(1)}px under 30px "${h1.textContent.trim().slice(0, 40)}"`);
+        for (const h2 of document.querySelectorAll('h2')) {
+          if (!h2.offsetParent || h2.closest('[hidden]')) continue;
+          const f2 = parseFloat(getComputedStyle(h2).fontSize);
+          if (f2 >= f) out.push(`h2 ${f2.toFixed(1)}px not smaller than h1 ${f.toFixed(1)}px "${h2.textContent.trim().slice(0, 40)}"`);
+        }
+      }
+      // Section headings that are really sentences: over 70 characters or ending in "!".
+      for (const h of document.querySelectorAll('main h2, main h3')) {
+        const t = h.textContent.trim();
+        if (t.length > 70 || /!$/.test(t)) out.push(`sentence heading "${t.slice(0, 50)}"`);
+      }
+      if (innerWidth === 1440 && document.documentElement.scrollHeight > 12000) out.push(`page is ${document.documentElement.scrollHeight}px tall`);
       return out;
     });
     if (r.length) { bad += r.length; console.log(`${p} @${w}: ${[...new Set(r)].slice(0, 6).join(' | ')}`); }

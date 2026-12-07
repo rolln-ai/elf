@@ -4,4 +4,4 @@ description: "Handbook for horticultural therapy L.E.A.D. program for youths age
 oldPath: "/lead-handbook"
 ---
 
-## The 2026 L.E.A.D. Student Handbook will be available soon!
+The 2026 L.E.A.D. Student Handbook will be available soon.

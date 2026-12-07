@@ -6,8 +6,8 @@ oldPath: "/employment-opportunities"
 
 ## Current Employment Opportunities
 
-### Unfortunately we do not have any employment opportunities available at this time.
-Please, check back or subscribe to or newsletter.
+Unfortunately we do not have any employment opportunities available at this time.
+Please check back, or subscribe to our newsletter.
 
 ## Internships & Work Study
 

@@ -89,7 +89,7 @@ const sheet = [
       <div class="market-grid">
         <div class="market-board">
           <p class="market-season">{seasonOver ? `Last season, ${mk.season}` : `${mk.season} season`}</p>
-          <Heading text={title} level={1} size="l" cols={1.25} />
+          <Heading text={title} level={1} size="l" box={232} />
           {seasonOver && <p class="market-status">The {mk.season} market ran {mk.firstDay} to {mk.lastDay}. {Number(mk.season) + 1} dates are coming.</p>}
           <dl>
             <div><dt>{seasonOver ? 'Market day last season' : 'Market day'}</dt><dd>Tuesdays, 9 AM to 1 PM, or until the produce runs out</dd></div>
@@ -97,7 +97,7 @@ const sheet = [
             <div><dt>On the table</dt><dd>Honey, eggs, vegetables, fruit, herbs, and fresh cut flowers</dd></div>
             <div><dt>Farm tokens</dt><dd>Cash them in on market days</dd></div>
           </dl>
-          <p class="market-note">Can't make those times? Email the Farm Programs Manager at <a href={`mailto:${site.emails.farm}`}>{site.emails.farm}</a>.</p>
+          <p class="market-note">{seasonOver ? `Questions about ${Number(mk.season) + 1}?` : "Can't make those times?"} Email the Farm Programs Manager at <a href={`mailto:${site.emails.farm}`}>{site.emails.farm}</a>.</p>
         </div>
         <figure class="market-photo">
           <Photo name="2023-05-08-11-53-54-1683568455.jpg" alt="The youth crew in teal LYG shirts at the pink farm stand booth." pos="50% 35%" eager sizes="(max-width: 900px) 100vw, 44vw" />
@@ -174,7 +174,7 @@ const sheet = [
   /* Plan your visit: route steps beside LYG's own map. */
   .op-visit { background: var(--peach); }
   .route-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
-  .op-visit :global(h1.display) { font-size: max(40px, min(var(--size, 72px), calc((100vw - 2 * var(--gutter)) / var(--chars, 10)))); }
+  .op-visit :global(h1.display) { font-size: min(var(--size, 72px), calc((100vw - 2 * var(--gutter)) / var(--fit))); }
   .route-addr { font: 900 clamp(20px, 2vw, 26px)/1.25 var(--display); text-transform: uppercase; margin: 16px 0 8px; }
   .route { list-style: none; counter-reset: step; display: grid; gap: 0; margin: 12px 0 20px; border-top: var(--line); }
   .route li { counter-increment: step; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 14px; padding: 14px 0; border-bottom: var(--line); }
@@ -192,6 +192,9 @@ const sheet = [
   .market-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(20px, 3vw, 40px); align-items: stretch; }
   .market-board { background: var(--ink); color: var(--tag); border: 3px solid var(--ink); border-radius: 16px; padding: clamp(22px, 3vw, 40px); box-shadow: 8px 8px 0 rgba(12, 43, 51, .35); }
   .market-board :global(.display) { color: var(--tag); }
+  /* The board's padding and border come out of the heading's column. */
+  .market-board :global(h1.display) { font-size: min(var(--size, 72px), calc((100vw - 2 * var(--gutter) - 2 * clamp(22px, 3vw, 40px) - 6px) / var(--fit))); }
+  @media (min-width: 901px) { .market-board :global(h1.display) { font-size: min(var(--size, 72px), calc(((min(100vw, var(--max)) - 2 * var(--gutter)) * 0.55 - 2 * clamp(22px, 3vw, 40px) - 6px) / var(--fit))); } }
   .market-season { font: 400 22px/1 var(--hand); color: var(--sprout); margin-bottom: 10px; }
   .market-status { font: 800 clamp(17px, 1.5vw, 20px)/1.35 var(--text); color: var(--tag); background: rgba(255, 251, 244, .12); border-left: 6px solid var(--sprout); padding: 10px 14px; margin-top: 14px; }
   .market-board dl { display: grid; gap: 0; margin-top: 20px; border-top: 2px dashed rgba(255, 251, 244, .45); }

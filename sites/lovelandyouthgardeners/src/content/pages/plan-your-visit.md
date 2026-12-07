@@ -4,6 +4,8 @@ description: ""
 oldPath: "/plan-your-visit"
 ---
 
+<div class="feature">
+
 ![Raised beds of peppers and squash under arched trellises.](../../assets/lyg/2024-05-24-15-28-54-1716586162.jpg)
 
 
@@ -15,6 +17,11 @@ Take a moment to learn how our farm was created. See our amazing accomplishments
 
 <p class="btn-row"><a class="btn" href="/the-farm">Learn more <span aria-hidden="true">→</span></a></p>
 
+</div>
+
+<div class="pair">
+
+<div>
 
 ## Tours & Trips
 
@@ -24,7 +31,9 @@ Come see our chickens, play in the dirt, and learn how our farm operates from da
 
 <p class="btn-row"><a class="btn" href="/community-programs#noxzhQ">Tours <span aria-hidden="true">→</span></a></p>
 
-![A box of fresh squash, carrots, and tomatoes beside a raised bed.](../../assets/lyg/2023-05-15-10-34-45-1684168495.jpg)
+</div>
+
+<div>
 
 ## Community Programs
 
@@ -36,5 +45,8 @@ To read more about this and the other ways that we help our community, click bel
 
 <p class="btn-row"><a class="btn" href="/cultivating-community">Learn more <span aria-hidden="true">→</span></a></p>
 
-![A muddy hand holding a bunch of pink and white zinnias.](../../assets/lyg/flowers-1684869378.jpg)
+![A box of fresh squash, carrots, and tomatoes beside a raised bed.](../../assets/lyg/2023-05-15-10-34-45-1684168495.jpg)
 
+</div>
+
+</div>

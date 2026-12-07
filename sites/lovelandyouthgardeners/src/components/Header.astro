@@ -9,11 +9,11 @@ const current = (href: string) => (path === href || (href !== '/' && path.starts
 // builds after that date, and /js/site.js hides it in the browser once the date has passed.
 const givesOn = Date.now() < Date.parse(site.givesDay.until);
 ---
-<section class="series-bar" aria-label="Preview notice"><p><span class="long">Volunteer-built preview. Official site: </span><span class="short">Preview of </span><a href="https://www.lovelandyouthgardeners.org/"><span class="long">lovelandyouthgardeners.org</span><span class="short">LYG's site</span></a>. <a href="#about-preview">About<span class="long"> this preview</span></a></p></section>
+<section class="series-bar" aria-label="Preview notice"><p class="long">Volunteer-built preview. Official site: <a href="https://www.lovelandyouthgardeners.org/">lovelandyouthgardeners.org</a>. <a href="#about-preview">About this preview</a></p><p class="short">Volunteer preview. <a href="https://www.lovelandyouthgardeners.org/">Official site&nbsp;<span aria-hidden="true">→</span></a></p></section>
 {givesOn && (
   <section class="strip" data-until={site.givesDay.until} aria-label="Colorado Gives Day"><p>
     <span class="long">Colorado Gives Day is Dec 8. Make a recurring gift on Dec 8 and Colorado Gives will match your first month. <a href={site.donate.coloradoGives}>Give on Colorado Gives <span aria-hidden="true">→</span></a></span>
-    <a class="short" href={site.donate.coloradoGives}><span class="wide-only">Colorado </span>Gives Day, Dec 8: first month matched <span aria-hidden="true">→</span></a>
+    <a class="short" href={site.donate.coloradoGives}><span class="wide-only">Colorado </span>Gives Day, Dec 8: first month matched&nbsp;<span aria-hidden="true">→</span></a>
   </p></section>
 )}
 <header class="site-head">

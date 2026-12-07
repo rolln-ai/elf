@@ -23,7 +23,9 @@ In this stage, our students will learn a bit more about themself. They will have
 
 In this stage, our students will learn how to be responsible for themself and their feelings. They will manage a vital piece of the farm and have multiple opportunities to represent LYG in the community. They will teach horticulture skills to their peers as well as mentor them. They will reach out to community connections to secure an internship or employment. 
 
-## Registration will open on March 30th, each year!
+## Registration
+
+Registration will open on March 30th, each year.
 
 **Forms for New Students:**
 LEAD Registration for New Students:  [https://forms.gle/aZiQFYVotHMhXXAR8](https://forms.gle/aZiQFYVotHMhXXAR8)

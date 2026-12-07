@@ -7,7 +7,7 @@ import Opening from '../components/Opening.astro';
 import Card from '../components/Card.astro';
 import Heading from '../components/Heading.astro';
 import { pageConf, storyConf, type PageConf } from '../data/pages';
-import { stories, storyDates, firstImageMatch } from '../data/stories';
+import { stories, storyDates } from '../data/stories';
 import { cardCopy } from '../data/cards';
 
 // Pages built by hand elsewhere in src/pages.
@@ -31,16 +31,21 @@ const date = isStory ? storyDates[slug]?.label : undefined;
 // target's first photo, else a brand tile, so every card in the row has the same media slot.
 const confByPath = Object.fromEntries(Object.entries(pageConf).map(([k, v]) => ['/' + k, v]));
 const allPages = await getCollection('pages');
+// A photo already on this page (its head photo) or on an earlier card is skipped for the
+// target's next photo, or the brand tile.
+const seen = new Set([conf.photo].filter(Boolean));
 const next = (conf.next || []).map((href) => {
   const cc = cardCopy[href];
   const c = confByPath[href];
   const e = allPages.find((p) => '/' + p.id.replace(/__/g, '/') === href);
-  const m = firstImageMatch(e?.body);
-  const photo = cc?.photo || c?.photo || m?.[2];
-  const alt = cc?.photo ? cc.alt : c?.photo ? c.alt : m?.[1];
+  const body = [...(e?.body || '').matchAll(/!\[([^\]]*)\]\(\.\.\/\.\.\/assets\/lyg\/([^)]+)\)/g)].map((m) => ({ photo: m[2], alt: m[1], pos: undefined }));
+  const pick = [cc?.photo && { photo: cc.photo, alt: cc.alt, pos: cc.pos }, c?.photo && { photo: c.photo, alt: c.alt, pos: c.pos }, ...body].filter(Boolean).find((x) => !seen.has(x.photo));
+  if (pick) seen.add(pick.photo);
+  const photo = pick?.photo;
+  const alt = pick?.alt;
   const t = cc?.title || c?.h1 || e?.data.title || href;
   const tag = cc?.tag || (t.length <= 15 ? t : t.split(' ').reduce((o, w) => (o + ' ' + w).trim().length <= 14 ? (o + ' ' + w).trim() : o, ''));
-  return { href, tag, title: cc?.title || c?.h1 || e?.data.title || href, text: cc?.text || c?.lede || '', cta: cc?.cta || 'Read more', photo, pos: cc?.photo ? cc.pos : c?.pos, alt: alt || '' };
+  return { href, tag, title: cc?.title || c?.h1 || e?.data.title || href, text: cc?.text || c?.lede || '', cta: cc?.cta || 'Read more', photo, pos: pick?.pos, alt: alt || '' };
 });
 const more = isStory ? (await stories()).filter((s) => s.slug !== slug).slice(0, 3) : [];
 const desc = conf.lede || entry.data.description || undefined;

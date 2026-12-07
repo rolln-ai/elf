@@ -3,23 +3,28 @@
 // fits the column at any width (see .display in global.css). `mark` underlines one
 // word with a hand-drawn stroke; the word keeps its color.
 import { nb } from '../lib/nb';
-interface Props { text: string; level?: 1 | 2 | 3; size?: 'xl' | 'l' | 'm' | 's'; mark?: string; markColor?: string; class?: string; id?: string; cols?: number }
-const { text: raw, level = 2, size = 'l', mark, markColor, class: cls = '', id, cols = 1 } = Astro.props;
+import { capsEm, lowerEm } from '../lib/fit';
+interface Props { text: string; level?: 1 | 2 | 3; size?: 'xl' | 'l' | 'm' | 's'; mark?: string; markColor?: string; class?: string; id?: string; cols?: number; box?: number }
+const { text: raw, level = 2, size = 'l', mark, markColor, class: cls = '', id, cols = 1, box = 288 } = Astro.props;
 const Tag = `h${level}` as 'h1' | 'h2' | 'h3';
-const rawLongest = Math.max(...raw.split(/\s+/).map((w) => w.replace(/[^A-Za-z0-9'.&]/g, '').length));
-// Tie the last two words only when the pair is at most 1.7 times the longest word (or holds the marked
-// word, whose size is set by its page), so a tie never shrinks a heading much. Sizing counts the tied pair.
-const pair = raw.split(/\s+/).slice(-2).join(' ');
-const text = raw.split(/\s+/).length > 2 && (pair.length <= rawLongest * 1.7 || (mark && pair.endsWith(mark))) ? (nb(raw) as string) : raw;
-const longest = Math.max(...text.split(/ +/).map((w) => w.replace(/[^A-Za-z0-9'.&\u00a0]/g, '').length + 0.3));
-// Wide letters (M, W) run wider than the average; count them a little extra.
-const wide = (w: string) => w.length + (w.match(/[MW]/gi)?.length || 0) * 0.35;
-const chars = Math.max(longest, ...text.split(/ +/).map(wide));
+// Size by the longest WORD, never the whole title: --em is that word's width in em
+// (src/lib/fit.ts). The last two words are tied only when the pair is no wider than
+// the longest word, or narrow enough to set at 30px or more on a 320px phone, so a tie never
+// makes a title small. `cols` applies only above 820px, where the title shares its row.
+const words = raw.split(/\s+/);
+const pair = words.slice(-2).join(' ');
+const text = words.length > 2 && capsEm(pair.replace(' ', '\u00a0')) <= Math.max(capsEm(raw), 9.4) ? (nb(raw) as string) : raw;
+const em = capsEm(text);
+// An H1 whose longest word would set under 31px on a 320px phone (`box` is its column
+// there) switches to sentence case at weight 700 on phones, which is about 20% narrower,
+// so it stays large without breaking the word.
+const long = level === 1 && box / em < 31;
+const eml = long ? lowerEm(text) : 0;
 const parts = mark && text.includes(mark) ? text.split(mark) : null;
 // A word tied to the marked word stays on its line with it.
 const tie = parts?.[0].match(/(\S+\u00a0)$/)?.[1] || '';
 if (parts && tie) parts[0] = parts[0].slice(0, -tie.length);
 ---
-<Tag class={`display h-${size} ${cls}`} id={id} style={`--chars:${(chars * cols).toFixed(2)};${markColor ? `--mark:${markColor}` : ''}`}>
+<Tag class={`display h-${size} ${long ? 'h1-long' : ''} ${cls}`} id={id} style={`--em:${em.toFixed(2)};${long ? `--eml:${eml.toFixed(2)};` : ''}--cols:${cols};${markColor ? `--mark:${markColor}` : ''}`}>
   {parts ? <Fragment>{parts[0]}<span class="nobr">{tie}<span class="mark">{mark}<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 4, 120 3, 197 9 M 20 17 C 80 11, 140 12, 186 15" /></svg></span></span>{parts[1]}</Fragment> : text}
 </Tag>

@@ -151,9 +151,14 @@ for (const w of [320, 390]) {
   await pg.goto(base + '/');
   const r = await pg.evaluate(() => ({
     links: [...document.querySelectorAll('.series-bar a, .strip a')].filter((a) => a.offsetParent).map((a) => Math.round(a.getBoundingClientRect().height)),
+    series: document.querySelector('.series-bar .short')?.innerText.trim(),
+    official: [...document.querySelectorAll('.series-bar a')].filter((a) => a.offsetParent).map((a) => a.href),
+    arrowGap: /matched\u00a0/.test(document.querySelector('.strip a.short')?.textContent || ''),
     bars: [...document.querySelectorAll('.series-bar, .strip')].map((e) => Math.round(e.getBoundingClientRect().height)),
   }));
-  check(`top bar links are at least 44px tall at ${w}`, r.links.length >= 3 && r.links.every((h) => h >= 44), JSON.stringify(r));
+  check(`series bar reads "Volunteer preview. Official site →" and links the official site at ${w}`, r.series === 'Volunteer preview. Official site\u00a0→' && r.official.length === 1 && r.official[0] === 'https://www.lovelandyouthgardeners.org/', JSON.stringify(r));
+  check(`Gives strip arrow has a space before it at ${w}`, r.arrowGap, JSON.stringify(r));
+  check(`top bar links are at least 44px tall at ${w}`, r.links.length >= 2 && r.links.every((h) => h >= 44), JSON.stringify(r));
   check(`series bar and Gives strip are one line each at ${w}`, r.bars[0] <= 34 && r.bars[1] <= 46, JSON.stringify(r.bars));
   await ctx.close();
 }

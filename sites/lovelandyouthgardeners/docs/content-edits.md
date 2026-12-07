@@ -210,3 +210,19 @@ Five pages open with a designed head built from LYG's own facts. The scraped bod
 | cards linking /repair-to-grow-programs | Repair to Grow programs | Partner programs | the old title left "programs" alone on its last line |
 | /previous-impact-report | 2022 report PDF, 15 MB | the same 9 pages, compressed with Ghostscript to 2.3 MB (images at 150 dpi, text kept) | page weight |
 | /impact-report | lists in one narrow column | the same lists in two columns under a harvest photo from LYG's own photos | layout only; no wording change |
+
+## Design review round 3
+
+| Page | Before | After |
+| --- | --- | --- |
+| /the-farm | A section heading: "This year, we have had nearly 100 volunteers from Five different organizations and individually at the farm!!" | Heading "Volunteers at the farm", then the paragraph "Nearly 100 volunteers, from five different organizations and on their own, have worked at the farm." LYG gives no year, so none is added. |
+| /the-farm | 21 volunteer photos in one column | 12 of them in a photo grid, then "More volunteer photos are on LYG's farm page." linking to LYG's /the-farm |
+| /the-farm | 16 photos, each followed by a heading ("Program beds", "The Omelete", and so on), and two empty headings at the end | Heading "Around the farm in photos", then a captioned photo grid using LYG's 16 labels as captions ("The Omelete" spelled "The Omelette", as on /the-farm-garden), and a link to /the-farm-garden. The two empty headings are gone. |
+| /the-farm-garden | Each photo above its section, full width | Each photo beside its section's heading and text. No words changed. |
+| /employment-opportunities | An H3: "Unfortunately we do not have any employment opportunities available at this time." then "Please, check back or subscribe to or newsletter." | A paragraph: "Unfortunately we do not have any employment opportunities available at this time. Please check back, or subscribe to our newsletter." |
+| /lead | A heading: "Registration will open on March 30th, each year!" | Heading "Registration", then the paragraph "Registration will open on March 30th, each year." |
+| /lead-handbook | A heading: "The 2026 L.E.A.D. Student Handbook will be available soon!" | The same sentence as a paragraph, ending in a period |
+| /plan-your-visit | The trailing zinnia photo (the same photo heads /buy-lyg-produce) | Removed; Tours & Trips and Community Programs sit side by side |
+| /buy-lyg-produce | "Can't make those times? Email the Farm Programs Manager at fpm@lovelandyouthgardeners.org." (shown after the 2026 season) | "Questions about 2027? Email the Farm Programs Manager at fpm@lovelandyouthgardeners.org." The old line returns while a season is running. |
+| Every page, phones | Series bar: "Preview of LYG's site. About" | "Volunteer preview. Official site →", linking lovelandyouthgardeners.org. The About link stays on wider screens and in the footer. |
+

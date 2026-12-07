@@ -49,7 +49,7 @@ const schema = isStory ? [{ '@context': 'https://schema.org', '@type': 'BlogPost
 <Base title={title} description={desc} schema={schema}>
   {conf.opening ? <Opening kind={conf.opening} title={title} kicker={conf.kicker} /> : <PageHead head={conf.head} title={title} kicker={conf.kicker} lede={conf.lede} color={conf.color} photo={conf.photo} pos={conf.pos} alt={conf.alt} caption={conf.caption} mark={conf.mark} date={date}
     crumbs={isStory ? [{ label: 'Stories', href: '/s/stories' }] : []} />}
-  <div class="sec page-body">
+  {(entry.body?.trim() || entry.data.video || conf.aside?.length) ? <div class="sec page-body">
     <div class={`wrap ${conf.aside?.length ? 'split' : ''}`}>
       <article class="prose" data-verbatim="lyg">
         {entry.data.video && (
@@ -71,7 +71,7 @@ const schema = isStory ? [{ '@context': 'https://schema.org', '@type': 'BlogPost
         </div>
       ) : null}
     </div>
-  </div>
+  </div> : null}
   {(next.length > 0 || more.length > 0) && (
     <section class="sec on-peach rule-top" aria-labelledby="next-h">
       <div class="wrap">

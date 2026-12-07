@@ -81,9 +81,15 @@ button { font: inherit; color: inherit; }
 .strip { background: var(--beet); color: var(--tag); font: 600 15px/1.35 var(--text); padding: 9px var(--gutter); text-align: center; }
 .strip a { font-weight: 800; white-space: nowrap; }
 .series-bar { background: var(--ink); color: var(--tag); font: 500 14px/1.35 var(--text); padding: 7px var(--gutter); text-align: center; }
-.series-bar a { color: var(--tag); font-weight: 700; display: inline-block; padding: 6px 0; margin: -6px 0; }
+.series-bar a { color: var(--tag); font-weight: 700; display: inline-block; padding: 13px 0; margin: -13px 0; }
 .series-bar .short, .strip .short { display: none; }
-@media (max-width: 620px) { .series-bar .long, .strip .long { display: none; } .series-bar .short, .strip .short { display: inline; } .strip .short a { display: inline-block; padding: 8px 0; margin: -6px 0; white-space: normal; } }
+@media (max-width: 640px) {
+  .series-bar .long, .strip .long { display: none; } .series-bar .short { display: inline; }
+  .series-bar { font-size: 13px; padding: 6px 12px; }
+  .strip { padding: 0 12px; }
+  .strip a.short { display: flex; align-items: center; justify-content: center; min-height: 44px; white-space: normal; font-size: 13.5px; }
+}
+@media (max-width: 400px) { .strip .wide-only { display: none; } }
 .site-head { background: var(--tag); border-bottom: 3px solid var(--ink); position: relative; z-index: 20; }
 .head-row { display: flex; align-items: center; gap: 24px; min-height: 84px; }
 .brand { min-height: 44px; display: flex; align-items: center; gap: 12px; text-decoration: none; flex: none; }
@@ -115,7 +121,7 @@ button { font: inherit; color: inherit; }
   .menu-btn { margin-left: auto; min-height: 44px; padding: 0 12px; border-bottom-width: 4px; }
   .m-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-bottom: 12px; }
   .m-actions .btn { min-height: 46px; padding: 0 10px; font-size: 16px; }
-  .strip { font-size: 13.5px; padding: 8px 16px; }
+  .strip { font-size: 13.5px; padding: 0 12px; }
 }
 @media (max-width: 359px) {
   .brand b { font-size: 10px; }
@@ -161,20 +167,28 @@ button { font: inherit; color: inherit; }
 /* ---------- card grid: one grid, equal cards, whole card is the link ---------- */
 .cards > li { display: flex; flex-direction: column; }
 .cards > li > .card { flex: 1; }
+.cards > li.wide { grid-column: 1 / -1; }
+@media (min-width: 601px) {
+  .cards > li.wide .card { display: grid; grid-template-columns: minmax(180px, 26%) minmax(0, 1fr); }
+  .cards > li.wide .card-band { height: auto; justify-content: center; border-bottom: 0; border-right: var(--line); font-size: 16px; }
+}
 .cards { --c: var(--cols, 3); display: grid; grid-template-columns: repeat(var(--c), minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 20px); list-style: none; }
 .card { position: relative; display: flex; flex-direction: column; height: 100%; background: var(--tag); color: var(--ink); border: var(--line); border-bottom-width: 6px; border-radius: var(--radius); overflow: hidden; transition: transform .15s ease; }
 .card:hover { transform: translateY(-4px); }
 .card:focus-within { outline: 3px solid var(--cone); outline-offset: 3px; }
 .card-media { aspect-ratio: 4 / 3; border-bottom: var(--line); overflow: hidden; background: var(--peach); }
-.card-media img { width: 100%; height: 100%; object-fit: cover; }
+.card-media picture { display: block; width: 100%; height: 100%; }
+.card-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.card-art { background: var(--sprout); padding: 12px; }
+.card-art img { object-fit: contain; }
 .card-tile { display: grid; place-items: center; }
 .mini-tag { display: block; width: min(64%, 220px); background: var(--tag); border: var(--line); border-radius: 12px; overflow: hidden; transform: rotate(-3deg); box-shadow: 4px 4px 0 var(--ink); text-align: center; }
 .mini-tag b { display: block; background: var(--cone); color: var(--tag); font: 900 clamp(15px, 1.4vw, 19px)/1 var(--display); letter-spacing: .04em; padding: 8px 6px 7px; }
 .mini-tag span { display: block; font: 400 clamp(19px, 1.9vw, 25px)/1.15 var(--hand); padding: 10px 8px 12px; color: var(--ink); }
 .card .card-band { flex: none; display: flex; align-items: center; height: 40px; padding: 0 16px; font: 900 14px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; border-bottom: var(--line); }
-.card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card-body { container-type: inline-size; padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .card-meta { font: 800 13px/1.3 var(--text); letter-spacing: .05em; text-transform: uppercase; }
-.card :is(h2, h3) { font: 900 clamp(20px, 1.9vw, 26px)/1.08 var(--display); text-transform: uppercase; overflow-wrap: anywhere; hyphens: none; }
+.card :is(h2, h3) { font: 900 clamp(20px, 1.9vw, 26px)/1.08 var(--display); font-size: min(clamp(20px, 1.9vw, 26px), calc(100cqi / var(--em, 10))); text-transform: uppercase; overflow-wrap: normal; word-break: normal; hyphens: manual; }
 .card :is(h2, h3) a { text-decoration: none; }
 .card :is(h2, h3) a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
 .card p { font-size: 16px; line-height: 1.45; flex: 1; }
@@ -263,10 +277,17 @@ button { font: inherit; color: inherit; }
 /* The hidden attribute always wins over a component's display value. */
 [hidden] { display: none !important; }
 /* Six job tiles in one row: the longest name, CHICKENS, stays on one line. */
-.cards-6 .card h3 { font-size: clamp(15px, 1.25vw, 19px); overflow-wrap: normal; }
-@media (max-width: 400px) { .cards-6 .card h3 { font-size: 14px; } }
+.cards-6 .card h3 { font-size: min(clamp(15px, 1.25vw, 19px), calc(100cqi / var(--em, 10))); }
+
 .ph-copy .display { font-size: min(var(--size, 72px), calc((min(100vw, var(--max)) - 2 * var(--gutter)) / var(--chars, 10))); }
 
 .card :is(h2, h3), .posting h2, .dated h2, .sheet h2 { text-wrap: balance; }
 .lede, .card p, .prose p { text-wrap: pretty; }
 .nobr { white-space: nowrap; }
+/* The 2025 impact report: a harvest photo, then two columns of lists. */
+.prose:has(.report-grid) { max-width: none; }
+.prose:has(.report-grid) > p:first-child img { width: 100%; max-height: 440px; object-fit: cover; object-position: 50% 60%; }
+.report-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px clamp(28px, 4vw, 64px); }
+.report-grid section > * + * { margin-top: 1em; }
+.report-grid h2:not(:first-child) { margin-top: 1.6em; }
+@media (max-width: 820px) { .report-grid { grid-template-columns: minmax(0, 1fr); } }

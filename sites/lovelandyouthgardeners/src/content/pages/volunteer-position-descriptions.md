@@ -4,11 +4,9 @@ description: "Loveland Youth Gardeners Volunteer Position LYG Good Enough Farm L
 oldPath: "/volunteer-position-descriptions"
 ---
 
-## Volunteer Position Descriptions
-
 Loveland Youth Gardeners offers various volunteer opportunities, with most of them taking place at our farm. With only a few people on staff, we cannot do what we do without the help of volunteers. We are a small farm in east Loveland, where we grow food, tend to a flock of chickens, and manage bees. We donate what we produce to the community via various food pantries and other partners. Most importantly, the farm is a means towards the end of providing youth programming.
 
-### **VOLUNTEER OPPORTUNITIES WORKING WITH YOUTH**
+## **VOLUNTEER OPPORTUNITIES WORKING WITH YOUTH**
 
 
 Volunteers can join us at the farm to support our Program Director with our farm-based youth programs. [See the volunteer opportunities and sign up](/volunteer-opportunities).
@@ -46,7 +44,7 @@ Important Details:
 -   Volunteers must attend an orientation training session in May, prior to the program start.
 -   This program runs on a working farm, so there will be some physical work and hot days during the summer. We strive to meet volunteers where they are in terms of physical limitations, so please inquire if you are interested regardless of physical ability.
 
-### VOLUNTEERS AT THE LYG GOOD ENOUGH FARM
+## VOLUNTEERS AT THE LYG GOOD ENOUGH FARM
 
 
 Volunteers who want to support what we do, but would prefer to contribute their efforts to keeping the farm running smoothly, can join us at the farm to help the Farm Manager with various tasks.
@@ -67,7 +65,7 @@ Important details:
 -   There is no time commitment required, but the Farm Manager must be onsite during your volunteer time.
 -   This opportunity is open to volunteers of all ages, however any volunteer under 13 must be accompanied by an adult who can supervise them at all times when on the farm.
 
-### **SPECIAL VOLUNTEER OPPORTUNITIES**
+## **SPECIAL VOLUNTEER OPPORTUNITIES**
 
 
 [**Teach a skil**](https://bttr.im/0skou)[**l to our youth**](https://bttr.im/0skou)

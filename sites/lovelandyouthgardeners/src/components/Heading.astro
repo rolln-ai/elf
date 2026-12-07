@@ -7,9 +7,10 @@ interface Props { text: string; level?: 1 | 2 | 3; size?: 'xl' | 'l' | 'm' | 's'
 const { text: raw, level = 2, size = 'l', mark, markColor, class: cls = '', id, cols = 1 } = Astro.props;
 const Tag = `h${level}` as 'h1' | 'h2' | 'h3';
 const rawLongest = Math.max(...raw.split(/\s+/).map((w) => w.replace(/[^A-Za-z0-9'.&]/g, '').length));
-// Tie the last two words only when the pair is no longer than the longest word (or 12), so sizing holds.
+// Tie the last two words only when the pair is at most 1.7 times the longest word (or holds the marked
+// word, whose size is set by its page), so a tie never shrinks a heading much. Sizing counts the tied pair.
 const pair = raw.split(/\s+/).slice(-2).join(' ');
-const text = raw.split(/\s+/).length > 2 && pair.length <= Math.max(rawLongest, 12) ? (nb(raw) as string) : raw;
+const text = raw.split(/\s+/).length > 2 && (pair.length <= rawLongest * 1.7 || (mark && pair.endsWith(mark))) ? (nb(raw) as string) : raw;
 const longest = Math.max(...text.split(/ +/).map((w) => w.replace(/[^A-Za-z0-9'.&\u00a0]/g, '').length + 0.3));
 // Wide letters (M, W) run wider than the average; count them a little extra.
 const wide = (w: string) => w.length + (w.match(/[MW]/gi)?.length || 0) * 0.35;

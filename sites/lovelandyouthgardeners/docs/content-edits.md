@@ -177,3 +177,13 @@ LYG builds four pages with Square widgets that the scrape could not read. A brow
 | /previous-impact-report | two PDF links (2022, 2021) | the same two PDFs, self-hosted at their old paths, with their page counts and sizes. The page title is "Earlier impact reports". |
 | /deanna-dow | an empty page with a form widget | the Deanna Dow Spirit of Service Award text and photo from LYG's About page, word for word |
 | /joanna-rago-innovation-award | an empty page | not rebuilt. It takes one 301 to /history, which names Joanna Rago as LYG's founding director. It is out of the menu. |
+
+## Openings (design review round 2)
+
+| Page | Removed | Why |
+| --- | --- | --- |
+| /events-calendar | heading "LYG Events Calendar" | repeats the page title |
+| /internship | the page head photo, repeated in the body | the page head already shows it |
+| /internship | heading "Work Study & Internships" | repeats the page title |
+| /the-farm | heading "LYG Good Enough Farm" | repeats the page title |
+| /volunteer-position-descriptions | heading "Volunteer Position Descriptions" | repeats the page title |

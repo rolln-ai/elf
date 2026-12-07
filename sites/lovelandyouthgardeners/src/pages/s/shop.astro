@@ -20,7 +20,7 @@ const items = [
   <section class="sec">
     <div class="wrap">
       <ul class="cards" style="--cols:3">
-        {items.map((i) => <Card href={i.href} band="Pay on Square" bandColor="var(--carrot)" title={i.title} text={i.text} cta="Open on Square" level={2} />)}
+        {items.map((i) => <Card href={i.href} band={i.title === 'Donation' ? 'Give on Square' : 'Pay on Square'} bandColor={i.title === 'Donation' ? 'var(--cone);color:var(--tag)' : 'var(--carrot)'} title={i.title} text={i.text} cta="Open on Square" level={2} wide={i.title === 'Donation'} />)}
       </ul>
       <p class="small" style="margin-top:28px">Fresh produce, eggs, honey, and flowers are sold in person: see <a href="/buy-lyg-produce">Buy LYG produce</a> and <a href="/csa-shares">CSA Farm Share</a>.</p>
     </div>

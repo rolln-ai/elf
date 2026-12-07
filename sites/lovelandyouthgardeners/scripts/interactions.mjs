@@ -144,6 +144,27 @@ for (const path of ['/', '/donate', '/events']) {
   check('Dec 7: the Gives card shows on / and the festival card waits', r.gives && !r.fest, JSON.stringify(r));
   await ctx.close();
 }
+for (const w of [320, 390]) {
+  const ctx = await b.newContext({ viewport: { width: w, height: 800 } });
+  const pg = await ctx.newPage();
+  await pg.clock.setFixedTime(new Date('2026-12-07T09:00:00-07:00'));
+  await pg.goto(base + '/');
+  const r = await pg.evaluate(() => ({
+    links: [...document.querySelectorAll('.series-bar a, .strip a')].filter((a) => a.offsetParent).map((a) => Math.round(a.getBoundingClientRect().height)),
+    bars: [...document.querySelectorAll('.series-bar, .strip')].map((e) => Math.round(e.getBoundingClientRect().height)),
+  }));
+  check(`top bar links are at least 44px tall at ${w}`, r.links.length >= 3 && r.links.every((h) => h >= 44), JSON.stringify(r));
+  check(`series bar and Gives strip are one line each at ${w}`, r.bars[0] <= 34 && r.bars[1] <= 46, JSON.stringify(r.bars));
+  await ctx.close();
+}
+{
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+  const pg = await ctx.newPage();
+  await pg.goto(base + '/buy-lyg-produce');
+  const t = await pg.evaluate(() => document.querySelector('.market-status')?.textContent || '');
+  check('farm stand board says the 2026 market is over', /The 2026 market ran June 2 to August 11\. 2027 dates are coming\./.test(t), t);
+  await ctx.close();
+}
 await b.close();
 const fails = results.filter((r) => !r[1]).length;
 console.log(`interactions: ${results.length - fails} of ${results.length} passed`);

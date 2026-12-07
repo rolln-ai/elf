@@ -6,7 +6,9 @@
 import fs from 'node:fs';
 import { pageConf } from '../../src/data/pages.ts';
 const dir = 'src/content/pages';
-const norm = (t) => t.replace(/[*_#]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+// Near-matches count too: "LYG" is ignored, "&" reads as "and", and LYG's
+// "position descriptions" is the same as this site's "roles".
+const norm = (t) => t.replace(/[*_#]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/\blyg\b/g, '').replace(/position descriptions/g, 'roles').replace(/[^a-z0-9]/g, '');
 const rows = [];
 for (const f of fs.readdirSync(dir)) {
   const slug = f.replace(/\.md$/, '');
@@ -34,6 +36,6 @@ for (const f of fs.readdirSync(dir)) {
   }
   if (drop.size) fs.writeFileSync(file, fm + lines.filter((_, n) => !drop.has(n)).join('\n').replace(/^\n+/, '\n'));
 }
-if (rows.length) fs.appendFileSync('docs/content-edits.md', '\n## Openings (design review round 1)\n\n| Page | Removed | Why |\n| --- | --- | --- |\n' + rows.map(([p, a, w]) => `| /${p} | ${a.replace(/\|/g, '\\|')} | ${w} |`).join('\n') + '\n');
+if (rows.length) fs.appendFileSync('docs/content-edits.md', '\n## Openings (design review round 2)\n\n| Page | Removed | Why |\n| --- | --- | --- |\n' + rows.map(([p, a, w]) => `| /${p} | ${a.replace(/\|/g, '\\|')} | ${w} |`).join('\n') + '\n');
 for (const r of rows) console.log(r.join('  |  '));
 console.log(`dedupe: ${rows.length} removal(s)`);

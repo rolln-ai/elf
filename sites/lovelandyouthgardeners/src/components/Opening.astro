@@ -11,6 +11,9 @@ interface Props { kind: 'programs' | 'visit' | 'market' | 'events' | 'volunteer'
 const { kind, title, kicker } = Astro.props;
 const givesOn = Date.now() < Date.parse(site.givesDay.until);
 const a = site.farmAddress;
+const mk = site.market;
+// The farm stand board turns into last season's board once the season has ended.
+const seasonOver = Date.now() >= Date.parse(mk.seasonEnd);
 
 const postings = [
   { who: 'Teens 14 to 21', when: 'Summer', title: 'L.E.A.D.', text: 'An in-depth summer program that helps each student find the skills and tools for the job they want.', href: '/lead', cta: 'See L.E.A.D.', color: 'var(--tee)' },
@@ -19,7 +22,7 @@ const postings = [
   { who: 'On the road', when: 'Around Loveland', title: 'Cultivating Community', text: 'LYG brings its programs on the road to meet kids where they are.', href: '/cultivating-community', cta: 'See Cultivating Community', color: 'var(--peach)' },
 ];
 const route = [
-  { h: 'Head for Good Enough Farm', t: `${a.street}, ${a.city}. Construction is underway nearby, so please allow extra time.` },
+  { h: 'Allow extra time', t: 'Construction is underway nearby.' },
   { h: 'Park at the Boys & Girls Club', t: 'Follow the traffic flow on the map. The road on the west side is both an entry and an exit.' },
   { h: 'Walk south', t: 'Most guests walk across the field to the farm after parking.' },
   { h: 'Need to drive up?', t: 'There is a drive-up entry for deliveries and ADA access. Contact LYG ahead of time to set it up.' },
@@ -50,7 +53,7 @@ const sheet = [
       <Fragment>
         <div class="op-top">
           <Heading text={title} level={1} size="xl" />
-          <p class="lede">For over 30 years, LYG's programs have used therapeutic horticulture to build life skills, time in nature, teamwork, and giving back. In 2024 they served 200 youth.</p>
+          <p class="lede">For over 30 years, LYG's programs have used therapeutic horticulture to build life skills, time in nature, teamwork, and giving back.</p>
         </div>
         <ul class="board" aria-label="Programs">
           {postings.map((p, i) => (
@@ -68,7 +71,7 @@ const sheet = [
     {kind === 'visit' && (
       <div class="route-grid">
         <div>
-          <Heading text={title} level={1} size="l" cols={2} />
+          <Heading text={title} level={1} size="l" />
           <p class="route-addr">{a.street}<br />{a.city}, {a.region} {a.postal}</p>
           <ol class="route">
             {route.map((r) => <li><b>{r.h}</b><span>{r.t}</span></li>)}
@@ -85,10 +88,11 @@ const sheet = [
     {kind === 'market' && (
       <div class="market-grid">
         <div class="market-board">
-          <p class="market-season">2026 season</p>
-          <Heading text={title} level={1} size="l" cols={2} />
+          <p class="market-season">{seasonOver ? `Last season, ${mk.season}` : `${mk.season} season`}</p>
+          <Heading text={title} level={1} size="l" cols={1.25} />
+          {seasonOver && <p class="market-status">The {mk.season} market ran {mk.firstDay} to {mk.lastDay}. {Number(mk.season) + 1} dates are coming.</p>}
           <dl>
-            <div><dt>Market day</dt><dd>Tuesdays, 9 AM to 1 PM, or until the produce runs out</dd></div>
+            <div><dt>{seasonOver ? 'Market day last season' : 'Market day'}</dt><dd>Tuesdays, 9 AM to 1 PM, or until the produce runs out</dd></div>
             <div><dt>Where</dt><dd>The JAX parking lot, 2665 W Eisenhower Blvd, Loveland, and the farm stand at Good Enough Farm</dd></div>
             <div><dt>On the table</dt><dd>Honey, eggs, vegetables, fruit, herbs, and fresh cut flowers</dd></div>
             <div><dt>Farm tokens</dt><dd>Cash them in on market days</dd></div>
@@ -123,7 +127,7 @@ const sheet = [
       <div class="sheet-wrap">
         <div class="op-top">
           <Heading text={title} level={1} size="xl" />
-          <p class="lede">Volunteers help maintain and improve the farm. They also engage with and teach the young people in LYG's programs. Pick a line and sign up.</p>
+          <p class="lede">Thank you for your interest in volunteering with LYG. Pick a line on the sheet and sign up.</p>
         </div>
         <div class="sheet">
           <p class="sheet-head" aria-hidden="true"><span>Crew sign-up sheet</span><span>Good Enough Farm</span></p>
@@ -170,6 +174,7 @@ const sheet = [
   /* Plan your visit: route steps beside LYG's own map. */
   .op-visit { background: var(--peach); }
   .route-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .op-visit :global(h1.display) { font-size: max(40px, min(var(--size, 72px), calc((100vw - 2 * var(--gutter)) / var(--chars, 10)))); }
   .route-addr { font: 900 clamp(20px, 2vw, 26px)/1.25 var(--display); text-transform: uppercase; margin: 16px 0 8px; }
   .route { list-style: none; counter-reset: step; display: grid; gap: 0; margin: 12px 0 20px; border-top: var(--line); }
   .route li { counter-increment: step; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 14px; padding: 14px 0; border-bottom: var(--line); }
@@ -188,6 +193,7 @@ const sheet = [
   .market-board { background: var(--ink); color: var(--tag); border: 3px solid var(--ink); border-radius: 16px; padding: clamp(22px, 3vw, 40px); box-shadow: 8px 8px 0 rgba(12, 43, 51, .35); }
   .market-board :global(.display) { color: var(--tag); }
   .market-season { font: 400 22px/1 var(--hand); color: var(--sprout); margin-bottom: 10px; }
+  .market-status { font: 800 clamp(17px, 1.5vw, 20px)/1.35 var(--text); color: var(--tag); background: rgba(255, 251, 244, .12); border-left: 6px solid var(--sprout); padding: 10px 14px; margin-top: 14px; }
   .market-board dl { display: grid; gap: 0; margin-top: 20px; border-top: 2px dashed rgba(255, 251, 244, .45); }
   .market-board dl > div { display: grid; grid-template-columns: minmax(110px, 160px) minmax(0, 1fr); gap: 4px 20px; padding: 14px 0; border-bottom: 2px dashed rgba(255, 251, 244, .45); }
   .market-board dt { font: 700 13px/1.4 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--sprout); }

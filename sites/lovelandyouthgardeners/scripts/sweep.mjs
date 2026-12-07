@@ -1,5 +1,5 @@
 // Visual sweep: every built page at six widths. Flags horizontal overflow and
-// any heading wider than its box, and one-word orphans on headings and ledes, and saves first-screen shots of chosen pages.
+// any heading wider than its box, words broken across two lines, and one-word orphans on headings and ledes, and saves first-screen shots of chosen pages.
 //   node scripts/sweep.mjs <base> <outdir> [/shot/path ...]
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
@@ -27,6 +27,21 @@ for (const w of widths) {
         const rect = h.getBoundingClientRect();
         if (rect.right > innerWidth + 1) out.push(`${h.tagName.toLowerCase()} past the edge "${h.textContent.trim().slice(0, 40)}"`);
       }
+      // Mid-word breaks: any word in a heading, button, card, or label whose text
+      // range covers two lines. URLs and email addresses may wrap and are skipped.
+      for (const el of document.querySelectorAll('main h1, main h2, main h3, main h4, main p, main li, main dt, main dd, main a, main figcaption, header, footer, .strip, .series-bar')) {
+        if (!el.offsetParent || el.closest('[hidden]')) continue;
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let n; (n = walker.nextNode());) {
+          if (n.parentElement.closest('[hidden], script, style')) continue;
+          for (const m of n.data.matchAll(/[^\s\u00a0\u2010-]+/g)) {
+            if (/@|https?:|www\.|\.org|\.com|\//.test(m[0]) || m[0].length < 4) continue;
+            const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+            const tops = [...r.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top));
+            if (new Set(tops.map((t) => Math.round(t / 4))).size > 1 && Math.max(...tops) - Math.min(...tops) > 6) { out.push(`mid-word break "${m[0]}" in ${el.tagName.toLowerCase()}`); }
+          }
+        }
+      }
       // Orphans: a display heading or lede whose last line holds one short word.
       for (const el of document.querySelectorAll('.display, .lede, .card :is(h2, h3)')) {
         if (!el.offsetParent || el.closest('[hidden]')) continue;
@@ -46,7 +61,7 @@ for (const w of widths) {
       }
       return out;
     });
-    if (r.length) { bad += r.length; console.log(`${p} @${w}: ${r.slice(0, 4).join(' | ')}`); }
+    if (r.length) { bad += r.length; console.log(`${p} @${w}: ${[...new Set(r)].slice(0, 6).join(' | ')}`); }
     if (shots.includes(p)) await pg.screenshot({ path: `${outdir}/${(p.replace(/\//g, '_') || '_home')}-${w}.png` });
   }
   await ctx.close();

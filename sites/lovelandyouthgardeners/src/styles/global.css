@@ -63,6 +63,8 @@ button { font: inherit; color: inherit; }
 .h-s { --size: 30px; }
 /* Section headings stay below the page's H1: 36px at most, 26px on phones. */
 h2.h-m { --size: 36px; }
+/* Just above 820px a long H1 in a half column can drop near 32px, so section headings scale down with it. */
+@media (min-width: 821px) and (max-width: 960px) { h2.h-m { --size: min(36px, 3.8vw); } }
 @media (max-width: 600px) { h2.display { --size: 26px; } }
 .kicker { font: 800 13px/1.3 var(--text); letter-spacing: 0.12em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
 .kicker svg { flex: none; }
@@ -256,6 +258,12 @@ h2.h-m { --size: 36px; }
 .prose .feature > p:first-child img { aspect-ratio: 4 / 3; height: auto; margin: 0; }
 .prose .feature > :not(:first-child) { grid-column: 2; }
 .prose .feature > h2 { margin-top: 0; }
+/* The heading column is 60% of the feature, less the gap; the longest feature-heading word is
+   under 12em in caps, so this keeps every word whole at every width above 640px. */
+@media (min-width: 641px) {
+  .prose .feature { container-type: inline-size; }
+  .prose .feature > h2 { font-size: min(clamp(24px, 2.6vw, 34px), calc((100cqi - 28px) * 0.6 / 12)); }
+}
 .prose .feature > * + * { margin-top: .8em; }
 @media (max-width: 640px) {
   .prose .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -284,7 +292,7 @@ h2.h-m { --size: 36px; }
 
 /* ---------- footer ---------- */
 .newsletter { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: center; }
-@media (max-width: 860px) { .newsletter { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1020px) { .newsletter { grid-template-columns: minmax(0, 1fr); } }
 .site-foot { background: var(--ink); color: var(--tag); padding: clamp(40px, 6vw, 72px) 0 28px; font-size: 15px; }
 .foot-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 32px; }
 .foot-grid h2 { font: 700 13px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px; color: var(--sprout); }

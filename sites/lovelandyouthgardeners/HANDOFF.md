@@ -1,18 +1,18 @@
 # Loveland Youth Gardeners: handoff
 
-A volunteer-built rebuild of https://www.lovelandyouthgardeners.org/ for Elf Days, Day 7 (Dec 7, 2026). The preview is at **https://lyg.elf.rolln.ai/** and is noindexed. Status: **design review round 2 fixed, waiting on the next review.** Not merged, not published on the hub.
+A volunteer-built rebuild of https://www.lovelandyouthgardeners.org/ for Elf Days, Day 7 (Dec 7, 2026). The preview is at **https://lyg.elf.rolln.ai/** and is noindexed. Status: **review rounds 1 to 5 closed (round 5 CLEAN); round 6 home page cleanup at Haydn's request.** See [docs/design-review.md](docs/design-review.md).
 
 - **LYG's public contact:** director@lovelandyouthgardeners.org, 970 235 0021, LYG Good Enough Farm, 2500 East 1st Street, Loveland, CO 80537. Mail: PO Box 1004, Loveland, CO 80539.
 - **Donate:** LYG's own destinations, unchanged: [Colorado Gives](https://www.coloradogives.org/donate/lovelandyouthgardeners), [PayPal](https://www.paypal.com/ncp/payment/JVNBX6QZU7E92), [RoundUp](https://www.roundup.org/nonprofits/loveland-youth-gardeners-co-loveland-g30m7g6), [Square](https://square.link/u/vazVvSNX), and [Bloom Boosters on Square](https://square.link/u/gIDKL1pi).
 - **Volunteer:** [youth programs sign-up](https://bttr.im/0skou) and [general sign-up](https://bttr.im/qm486) on Better Impact. Questions go to office@lovelandyouthgardeners.org.
-- **Vercel:** project `elf-lovelandyouthgardeners` (team rolln), Git-disconnected. Current deploy `dpl_9a46JDtu8i31rfJgwbHPh3Y52yNc` (round 2 fixes). DNS: `CNAME lyg.elf → 78c7f6360dca2f14.vercel-dns-016.com` in Cloudflare, DNS only.
+- **Vercel:** project `elf-lovelandyouthgardeners` (team rolln), Git-disconnected. Current deploy `dpl_ARFKeDUYBLZfwwJk5PWabHVFsd9j` (round 6). DNS: `CNAME lyg.elf → 78c7f6360dca2f14.vercel-dns-016.com` in Cloudflare, DNS only.
 
 ## What changed
 
-- **Design: "The Crew"** (concept C, [concepts/opus-2/concept-c](concepts/opus-2/concept-c/README.md)). Teal crew tee, magenta name tag, pennants, and Unbounded poster type. See [docs/art-direction.md](docs/art-direction.md).
+- **Design: "The Crew"** (concept C, [concepts/opus-2/concept-c](concepts/opus-2/concept-c/README.md)). Teal crew tee, magenta name tag on inner pages, pennant kickers, and Unbounded poster type. See [docs/art-direction.md](docs/art-direction.md).
 - **The headline says who LYG helps:** "Loveland youth run this farm." The lede names kids and teens from Loveland and Larimer County and what they do.
-- **People lead.** A full-width group portrait opens the home page and most inner pages. No caption, pennant, or button covers a face at any width from 320 to 1920.
-- **Pick a farm job.** Grow, Build, Cook, Sell, Bees, or Chickens. Each job shows three real paths (a program, a shift, or a way to buy) with who it is for. It is a radiogroup with arrow keys, and each job is also a plain link that works without JavaScript.
+- **People lead.** A full-width group portrait opens the home page and most inner pages. No caption or button covers a face at any width from 320 to 1920.
+- **Every job leads somewhere.** Six job cards (Grow, Build, Cook, Sell, Bees, Chickens) under the hero. A card opens its panel with three real paths (a program, a shift, or a way to buy), each with who it is for and a button. Each card is also a plain link that works without JavaScript.
 - **Volunteer and Donate in the header at every width.** On phones they sit in their own row under the logo.
 - **Newsletter inline,** in a band above the footer on every page. LYG's pop-up modal is gone. The band links to LYG's Constant Contact sign-up page and current issue. Nothing on this site collects an email address.
 - **Colorado Gives Day note** uses only LYG's own claim (a recurring gift made Dec 8 has its first month matched). Every Gives element (header strip, home calendar card, home giving sentence, donate section, events row) is left out of any build after Dec 8, 2026, and the browser removes it after Dec 8 if an old build is still up; the Fall Harvest Festival card takes its calendar slot. **Visitors without JavaScript** keep seeing the Gives content from the current build until the site is rebuilt. A redeploy on or after Dec 9, 2026 (Mountain Time) removes it for everyone: `vercel build --prod`, `node scripts/finalize-output.mjs`, `vercel deploy --prebuilt --prod` from this folder. Nothing is scheduled; someone has to run that redeploy.
@@ -53,9 +53,9 @@ At cutover, the seven Square product URLs redirect to the matching program pages
 | copy-check (serial commas, em dashes, spaced hyphens, banned words, raw markdown) | 62 pages, 0 findings |
 | Redirect check, 199 old URLs including all 67 sitemap URLs | 65 at 200, 134 one-hop 301s, 0 404s, 0 chains, 199 of 199 noindex |
 | axe-core 4.10.3, all 61 built pages plus the 404, at 390 and 1440 | 124 runs, 0 violations |
-| Interactions (picker, menu, header buttons, Gives dates including a Dec 10 clock, top bar tap targets and phone series bar, past market season) | 49 of 49 |
+| Interactions (home job cards and panels, menu, header buttons, Gives dates including a Dec 10 clock, top bar tap targets and phone series bar, past market season) | 40 of 40 |
 | Lighthouse mobile: /, /programs-1, /donate | 100 / 100 / 100 performance, 100 accessibility |
-| Layout sweep, 62 built pages plus all 67 sitemap URLs (70 URLs) at 320, 390, 768, 1440, 1920 (overflow, mid-word breaks, orphans, H1 at least 30px on phones and larger than every H2, sentence headings, pages over 12,000px, cards over 700px wide, raw URL or "click here" link text) | 0 findings |
+| Layout sweep, 62 built pages plus all 67 sitemap URLs (70 URLs) at 320, 390, 768, 821, 901, 1024, 1440, 1920 (overflow, mid-word breaks, orphans, H1 at least 30px on phones and larger than every H2, sentence headings, pages over 12,000px, cards over 700px wide, raw URL or "click here" link text) | 0 findings |
 
 Details: [docs/lighthouse.md](docs/lighthouse.md). Captures: [docs/captures/before](docs/captures/before) (LYG's site with its newsletter modal) and [docs/captures/after](docs/captures/after).
 

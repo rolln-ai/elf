@@ -1,4 +1,4 @@
-// Visual sweep: every built page at six widths. Flags horizontal overflow and
+// Visual sweep: every built page at eight widths. Flags horizontal overflow and
 // any heading wider than its box, H1s under 30px on phones or not larger than every H2, sentence headings, pages over 12,000px at 1440, cards over 700px wide (not .wide) at 768 and up, raw URL or "click here" link text, words broken across two lines, and one-word orphans on headings and ledes, and saves first-screen shots of chosen pages.
 //   node scripts/sweep.mjs <base> <outdir> [/shot/path ...]
 import { createRequire } from 'node:module';
@@ -14,7 +14,7 @@ walk('.vercel/output/static', '');
 if (process.env.SITEMAP) for (const row of fs.readFileSync('docs/url-map.csv', 'utf8').trim().split('\n').slice(1)) { const [old, source] = row.split(','); if (source === 'sitemap' && !pages.includes(old)) pages.push(old); }
 const b = await chromium.launch();
 let bad = 0;
-const widths = (process.env.WIDTHS || '320,390,768,1024,1440,1920').split(',').map(Number);
+const widths = (process.env.WIDTHS || '320,390,768,821,901,1024,1440,1920').split(',').map(Number);
 for (const w of widths) {
   const ctx = await b.newContext({ viewport: { width: w, height: w < 800 ? 844 : 900 } });
   const pg = await ctx.newPage();

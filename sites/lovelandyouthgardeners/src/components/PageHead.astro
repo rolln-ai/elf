@@ -75,6 +75,8 @@ const markC = onDark ? 'var(--tag)' : markColor;
   .ph-nametag { width: min(100%, 460px); }
   .ph-nametag .tag-body { padding: 18px 12px 22px; }
   .ph-nametag :global(.ph-tag-title) { --size: 44px; font-size: min(44px, calc((min(100vw - 2 * var(--gutter), 460px) - 30px) / var(--fit))); text-align: center; }
+  /* Two columns above 820px: the tag sits in the 1fr column (1 / 1.9 of the row less the gap). */
+  @media (min-width: 821px) { .ph-nametag :global(.ph-tag-title) { font-size: min(44px, calc((min((min(100vw, var(--max)) - 2 * var(--gutter) - clamp(24px, 4vw, 64px)) / 1.9, 460px) - 36px) / var(--fit))); } }
   .ph-tag-photo { position: relative; border: 3px solid var(--ink); border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--peach); }
   .ph-tag-photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .ph-poster { padding: clamp(40px, 6vw, 96px) 0 clamp(32px, 5vw, 72px); border-bottom: 3px solid var(--ink); }

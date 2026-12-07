@@ -175,6 +175,8 @@ const sheet = [
   .op-visit { background: var(--peach); }
   .route-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
   .op-visit :global(h1.display) { font-size: min(var(--size, 72px), calc((100vw - 2 * var(--gutter)) / var(--fit))); }
+  /* Two columns from 901px: the heading gets the .9fr column, 45% of the row less the gap. */
+  @media (min-width: 901px) { .op-visit :global(h1.display) { font-size: min(var(--size, 72px), calc((min(100vw, var(--max)) - 2 * var(--gutter) - clamp(24px, 4vw, 56px)) * 0.45 / var(--fit))); } }
   .route-addr { font: 900 clamp(20px, 2vw, 26px)/1.25 var(--display); text-transform: uppercase; margin: 16px 0 8px; }
   .route { list-style: none; counter-reset: step; display: grid; gap: 0; margin: 12px 0 20px; border-top: var(--line); }
   .route li { counter-increment: step; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 14px; padding: 14px 0; border-bottom: var(--line); }

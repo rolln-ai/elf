@@ -1,5 +1,40 @@
 # Design review
 
+## Round 3
+
+The manager's round 3 review (on deploy `dpl_9a46JDtu8i31rfJgwbHPh3Y52yNc`) found 1 blocker, 2 majors, and 6 minors. All are fixed in commit `a2f711b`, deploy `dpl_8kc4SfMBCuETknmV6Qji4UKAjZUC`.
+
+| # | Finding | Fix | Check it |
+| --- | --- | --- | --- |
+| Blocker 1 | H1s shrank to 9 to 22px on phones (/internship 9.4px at 320). Two causes: the photo head's two-column factor applied on phones, where the head is one column, and tied last words counted as one long word. | Every display heading now sizes from the width of its longest word (or its tied last pair) in em, using measured Unbounded 900 glyph widths (`src/lib/fit.ts`, plus 3%). The column factor applies only above 820px. A tie is made only when the pair is no wider than the longest word, or still sets at 30px or more at 320. An H1 whose longest word would set under 31px at 320 (Phytonutrients, Horticultural, Sponsorships, Accessibility, Adventures in the name tag) switches to sentence case at weight 700 on phones, about 20% narrower, so no word breaks. Section H2s are capped at 36px (26px on phones), and home H2s at 86% of the home H1. `scripts/sweep.mjs` now fails on an H1 under 30px at 400px or narrower, or any visible H2 as large as the H1. | [/internship](https://lyg.elf.rolln.ai/internship) at 320 (32px) |
+| Major 2 | /the-farm had a sentence as a heading ("This year, we have had nearly 100 volunteers ... FARM!!"). | Heading "Volunteers at the farm", then the paragraph "Nearly 100 volunteers, from five different organizations and on their own, have worked at the farm." No year added (LYG gives none). The same scan found three more, now paragraphs: /employment-opportunities, /lead ("Registration" heading, then the sentence), and /lead-handbook. The sweep fails on any H2 or H3 over 70 characters or ending in "!". | [/the-farm](https://lyg.elf.rolln.ai/the-farm), [/lead](https://lyg.elf.rolln.ai/lead) |
+| Major 3 | Photo walls: /the-farm 27,967px with 40 photos in one column, /the-farm-garden 15,468px. | /the-farm: 12 volunteer photos in a 4:3 grid (3 across, 2 on phones) with a link to LYG's page for the rest, then "Around the farm in photos", LYG's 16 labeled farm photos as a captioned grid, and a link to /the-farm-garden. /the-farm-garden: each photo sits beside its section. Alt text and lazy loading kept; crops sit at 50% 35% so faces stay in frame. Now 6,087px and 8,193px at 1440. The tallest page is /community-programs at 9,733px; none is over 12,000, and the sweep flags any that is. | [/the-farm](https://lyg.elf.rolln.ai/the-farm), [/the-farm-garden](https://lyg.elf.rolln.ai/the-farm-garden) at 1440 |
+| Minor 1 | Empty right 40% at 1440 on four opening pages. | Photo and text side by side on /volunteer-opportunities, /programs-1, /buy-lyg-produce, and /plan-your-visit. On /plan-your-visit, Tours & Trips and Community Programs sit side by side. One column on phones. | [/plan-your-visit](https://lyg.elf.rolln.ai/plan-your-visit) at 1440 |
+| Minor 2 | Phone series bar. | At 640px and under: "Volunteer preview. Official site →", one line at 320, with the link to lovelandyouthgardeners.org. Checked in interactions. | [/](https://lyg.elf.rolln.ai/) at 320 |
+| Minor 3 | No gap before the strip arrow. | A non-breaking space before the arrow. | [/](https://lyg.elf.rolln.ai/) at 390 |
+| Minor 4 | A "Keep going" card repeated the page's head photo (/internship). | A card skips any photo already used by the page head or an earlier card and takes the target's next photo, else the brand tile. | [/internship](https://lyg.elf.rolln.ai/internship) |
+| Minor 5 | No-JS Gives note. | HANDOFF.md and the PR now say plainly: a redeploy on or after Dec 9, 2026 (Mountain Time) removes the Gives content for everyone. Nothing is scheduled. | HANDOFF.md |
+| Minor 6 | Farm stand line after the season. | "Questions about 2027? Email the Farm Programs Manager at fpm@lovelandyouthgardeners.org." While a season runs, the old line returns. | [/buy-lyg-produce](https://lyg.elf.rolln.ai/buy-lyg-produce) |
+
+H1 size in px (and the largest visible H2) on the pages the review measured, from the local build:
+
+| Page | 320 | 390 | 768 | 1440 |
+| --- | --- | --- | --- | --- |
+| / | 38.9 (H2 max 33) | 48.4 (H2 max 42) | 52.0 (H2 max 45) | 66.6 (H2 max 57) |
+| /internship | 32.1 (H2 max 26) | 40.0 (H2 max 26) | 72.0 (H2 max 36) | 69.6 (H2 max 36) |
+| /donate | 34.0 (H2 max 26) | 42.2 (H2 max 26) | 72.0 (H2 max 36) | 72.0 (H2 max 36) |
+| /cultivating-community | 31.5 (H2 max 26) | 39.1 (H2 max 26) | 72.0 (H2 max 36) | 68.2 (H2 max 36) |
+| /farm-work-days | 33.1 (H2 max 26) | 41.1 (H2 max 26) | 72.0 (H2 max 36) | 71.7 (H2 max 36) |
+| /garden-and-art-tour | 39.2 (H2 max 26) | 48.7 (H2 max 26) | 72.0 (H2 max 36) | 72.0 (H2 max 36) |
+| /get-involved | 41.4 (H2 max 26) | 51.5 (H2 max 26) | 72.0 (H2 max 36) | 72.0 (H2 max 36) |
+| /s/shop | 35.8 (H2 max 26) | 44.5 (H2 max 26) | 87.8 (H2 max 36) | 92.0 (H2 max 36) |
+| /the-farm | 50.4 (H2 max 26) | 62.7 (H2 max 26) | 72.0 (H2 max 36) | 72.0 (H2 max 36) |
+| /my-little-and-me | 64.0 (H2 max 26) | 72.0 (H2 max 26) | 72.0 (H2 max 36) | 72.0 (H2 max 36) |
+| /s/stories/phytonutrients | 30.0 (H2 max 26) | 37.3 (H2 max 26) | 57.5 (H2 max 36) | 72.0 (H2 max 36) |
+| /green-adventures | 34.8 (H2 max 26) | 44.0 (H2 max 26) | 44.0 (H2 max 36) | 44.0 (H2 max 36) |
+| /sponsorship-opportunities | 33.3 (H2 max 26) | 41.3 (H2 max 26) | 67.3 (H2 max 36) | 59.4 (H2 max 36) |
+| /buy-lyg-produce | 50.3 (H2 max 26) | 65.1 (H2 max 26) | 72.0 (H2 max 36) | 72.0 (H2 max 36) |
+
 ## Round 2
 
 The manager's round 2 review (on deploy `dpl_FH1pVvf2eyJZU7XXQpT96hC2U34V`) found 21 of 22 round 1 fixes holding, and 1 blocker, 3 majors, and 10 minors. All are fixed in commit `8caf28c`, deploy `dpl_9a46JDtu8i31rfJgwbHPh3Y52yNc`.

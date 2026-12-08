@@ -19,7 +19,8 @@ related:
 relatedTitle: More for mentors
 ---
 
-## Am I qualified?
+<details class="prose-fold">
+<summary>Am I qualified?</summary>
 
 - Must be at least 18 years of age.
 - Must have passed all agency background checks.
@@ -27,11 +28,16 @@ relatedTitle: More for mentors
 - Possess warmth, openness, patience and a willingness to listen.
 - Show an ability to set limits and respond to supervision needs of the mentee.
 
-## What it takes
+</details>
+
+<details class="prose-fold">
+<summary>What it takes</summary>
 
 - Commit to being a mentor for at least one year.
 - Meet with youth at least 4-6 hours per month.
 - Establish and maintain weekly contact with youth.
 - Participate in at least one mentor training per year.
+
+</details>
 
 Match pairs spend about 1 hour per week together. Read more [about the Mentoring Program](/mentors).

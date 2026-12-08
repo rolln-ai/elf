@@ -33,7 +33,8 @@ Full Circle Mentoring staff recruits and trains adult volunteers to become Mento
 - **Positive Influence.** Foster confidence, self-worth, and passion in Lake County youth through positive relationships.
 - **Build Community.** Provide both youth and adult participants with a stronger connection to the Leadville community.
 
-## Am I qualified?
+<details class="prose-fold">
+<summary>Am I qualified?</summary>
 
 - Must be at least 18 years of age.
 - Must have passed all agency background checks.
@@ -41,7 +42,10 @@ Full Circle Mentoring staff recruits and trains adult volunteers to become Mento
 - Possess warmth, openness, patience and a willingness to listen.
 - Show an ability to set limits and respond to supervision needs of the mentee.
 
-## Responsibilities
+</details>
+
+<details class="prose-fold">
+<summary>Responsibilities</summary>
 
 - Serve as a friend, coach, advocate and listener for youth.
 - Commit to being a mentor for at least one year.
@@ -51,12 +55,17 @@ Full Circle Mentoring staff recruits and trains adult volunteers to become Mento
 - Participate in monthly mentor-youth activities as often as practicle.
 - Maintain regular contact with Mentoring Program Coordinator.
 
-## What we provide
+</details>
+
+<details class="prose-fold">
+<summary>What we provide</summary>
 
 - Support (Orientation, training, monthly communication with staff, and mentor support meetings).
 - Monthly planned activities for Mentors & Mentees planned by mentoring staff.
 - Specials for Mentors & Mentees at participating establishments.
 - Free equipment use for Mentors & Mentees thanks to partnering organizations.
+
+</details>
 
 ## Program Elements
 

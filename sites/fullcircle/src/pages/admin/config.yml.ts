@@ -143,25 +143,15 @@ collections:
         label: "Home page"
         file: ${c}/settings/home.json
         fields:
-          - { name: kicker, label: "Line above the headline", widget: string }
           - { name: headline, label: Headline, widget: text }
-          - { name: headlineEs, label: "Headline in Spanish", widget: text }
-          - { name: lede, label: "Intro (wide screens)", widget: text }
+          - { name: lede, label: "Vision line (lights up on scroll)", widget: text }
           - { name: heroPhoto, label: "Top photo", widget: select, options: [${photoOptions}] }
           - { name: helpQuote, label: "Get help promise", widget: text }
-          - { name: helpLede, label: "Get help intro", widget: text }
-          - { name: helpCallAhead, label: "Call ahead note", widget: text }
-          - { name: frcServices, label: "Family Resource Center services", widget: list }
-          - { name: immigrantServices, label: "Immigrant Services", widget: list }
           - { name: youthIntro, label: "Youth programs intro", widget: text }
-          - { name: youthAnswersQuestion, label: "Youth focus group question", widget: text }
-          - { name: youthAnswers, label: "Youth answers (the circles)", widget: list }
-          - { name: mentorLede, label: "Mentoring intro", widget: text }
-          - { name: story, label: "The free-throw story", widget: object, fields: [{ name: before, label: Before, widget: text }, { name: steps, label: "The steps (large)", widget: string }, { name: after, label: After, widget: text }] }
+          - { name: mentorLine, label: "Mentoring card line", widget: text }
           - { name: staffLede, label: "Staff intro", widget: text }
-          - { name: giveHeadline, label: "Donate headline", widget: string }
+          - { name: giveHeadline, label: "Give card heading (screen readers)", widget: string }
           - { name: giveQuote, label: "Donate quote (large)", widget: string }
-          - { name: giveQuoteMore, label: "Donate quote, the rest", widget: text }
           - { name: giveQuoteBy, label: "Quote by", widget: string }
       - name: staff
         label: "Staff"

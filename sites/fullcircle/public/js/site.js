@@ -6,10 +6,10 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var canVT = typeof document.startViewTransition === 'function';
 
-  /* ---------- menu: a Menu button below 1400px, and one disclosure per group ---------- */
+  /* ---------- menu: a Menu button below 1120px, and one disclosure per group ---------- */
   var menuBtn = document.querySelector('.menu-btn');
   var nav = document.getElementById('site-nav');
-  var wide = window.matchMedia('(min-width: 1400px)');
+  var wide = window.matchMedia('(min-width: 1120px)');
   var toggles = Array.prototype.slice.call(document.querySelectorAll('.nav-toggle'));
   function closeGroups(except) {
     toggles.forEach(function (t) { if (t !== except) t.setAttribute('aria-expanded', 'false'); });

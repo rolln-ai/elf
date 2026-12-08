@@ -50,16 +50,21 @@ const calendarSrc = `https://calendar.google.com/calendar/embed?src=${encodeURIC
         {d.form && <div style="margin-top: 56px"><Form id={d.form} title={d.formTitle} intro={d.formIntro} /></div>}
 
         {d.related.length > 0 && (
-          <section style="margin-top: 64px" aria-labelledby="related-title">
-            <h2 id="related-title" style="font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); margin-bottom: 20px">{d.relatedTitle ?? 'Related'}</h2>
-            <div class="card-grid">
+          <section class="related-block" aria-labelledby="related-title">
+            <h2 id="related-title" class="related-heading">{d.relatedTitle ?? 'Related'}</h2>
+            <ul class="related-rows">
               {d.related.map((r) => (
-                <a class="card card-link" href={r.href} rel={/^https?:/.test(r.href) ? 'noopener' : undefined} lang={r.lang} hreflang={r.lang}>
-                  <h3>{r.title}</h3>
-                  {r.text && <p>{r.text}</p>}
-                </a>
+                <li>
+                  <a class="related-row" href={r.href} rel={/^https?:/.test(r.href) ? 'noopener' : undefined} lang={r.lang} hreflang={r.lang}>
+                    <div>
+                      <h3>{r.title}</h3>
+                      {r.text && <p>{r.text}</p>}
+                    </div>
+                    <span class="related-arrow" aria-hidden="true">→</span>
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
         )}
       </div>

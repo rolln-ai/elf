@@ -8,8 +8,8 @@ A volunteer-built rebuild of https://www.fullcircleleadville.org/ for Elf Days, 
 
 ## What changed
 
-- **Design: the calm Opus concept** ([concepts/opus-2030/](concepts/opus-2030/)). Warm paper, Full Circle's own seal and colors, their photos of youth, mentors, and families, and quiet motion that respects reduced-motion settings. The home headline is their vision ("We envision an inclusive community where youth and families thrive."), with the Spanish vision under it.
-- **People first.** First screens lead with Full Circle's own photos of people: kids on their bikes on the home page, Stacy Contreras on the Family Resource Center page, Adriana Rodriguez for partner agencies, and staff in front of their mural. Get help, Mentor, and Donate sit in the header at every width, and again in a dock on phones.
+- **Design: image-led, with the purpose up front.** The home page opens on Full Circle's aspens photo with what they do as the headline ("Youth development, family supports, and immigrant services."), and one Get help button. Their vision line ("We envision an inclusive community where youth and families thrive.") follows and brightens as you scroll. Four photo and color cards (Get help, Youth programs, Become a mentor, Give) stick and stack as you scroll, each with one button. Then come program photos that drift with the scroll, the staff portraits, and the 7th Street building. Type is Young Serif and Atkinson Hyperlegible Next, self-hosted. All motion is CSS scroll-driven animation and switches off for anyone who sets reduced motion; browsers without it get the same page, still. Design notes and the reference scan are in [docs/references/](docs/references/README.md).
+- **People first.** First screens lead with Full Circle's own photos of people: kids on their bikes on the home page, Stacy Contreras on the Family Resource Center page, Adriana Rodriguez for partner agencies, and staff in front of their mural. Get help and Donate sit in the header at every width, and again in a small dock once you scroll. Become a mentor is in the menu and on the home page.
 - **Bilingual.** The Spanish pages (`/nuestros-valores`, `/desarollo-juvenil`, `/apoyo-de-familias-e-imigrantes`) are kept at their old paths, linked from an Español link in the header (it reads English on the Spanish pages), and marked `lang="es"`.
 - **Open now.** The header says whether the office is open, from the hours in `site.json` (Mountain Time).
 - **Colorado Gives Day.** A Gives Day note shows on the home and Donate pages only on the date in `site.json` (`givesDay`, Dec 8, 2026), in Mountain Time. It hides itself afterward, so nothing needs a redeploy.
@@ -36,7 +36,7 @@ Decap CMS is at `/admin`. Until Full Circle connects its own repository (see [Ow
 | File | What it holds |
 | --- | --- |
 | `src/content/settings/site.json` | Name, contact, address, hours (for people and for search engines), vision and mission in both languages, language access text, Donate and Colorado Gives links, Refer a Youth, board application, mentor hours, audit links, the Google Calendar id, the Gives Day date, and social links |
-| `src/content/settings/home.json` | Home page headline, intro, program cards, numbers, and closing actions |
+| `src/content/settings/home.json` | Home page headline, vision line, top photo, and the lines on the four cards |
 | `src/content/settings/nav.json` | The five menu groups and their links |
 | `src/content/settings/staff.json` | Staff: name, team, role, email, photo, languages, and bio |
 | `src/content/settings/news.json` | In the News items and their links |
@@ -142,6 +142,6 @@ Full Circle's own words are kept as written, including these. Each is a one-line
 
 ## Files
 
-- [concepts/](concepts/): the five morning concepts (Opus, GPT-6.2 Sol, Gemini 4 Neon, Muse, and Fable, which hit its usage limit). This build is the calm revision of the Opus concept.
+- [concepts/](concepts/): the five morning concepts (Opus, GPT-6.2 Sol, Gemini 4 Neon, Muse, and Fable, which hit its usage limit). This build started from the calm revision of the Opus concept. Later on Dec 8 the home page was redesigned: Gemini 4 Neon did a structure pass, and the final version is image-led (see [docs/references/](docs/references/README.md)).
 - [docs/brief.md](docs/brief.md): the day's brief. [docs/crawl/](docs/crawl/): the old site's text. [docs/photos/](docs/photos/): the old site's photos.
 - [usage.json](usage.json): the token ledger for this build.

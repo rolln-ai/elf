@@ -21,16 +21,21 @@ const href = (id: string) => (id === 'by-the-numbers' ? '/blog' : `/blog/${id}`)
       <div>
         {post.data.photo && <Photo name={post.data.photo} frame="wide" sizes="(max-width: 1100px) 92vw, 700px" class="post-photo" />}
         <article class="prose" style={post.data.photo ? 'margin-top: 40px' : undefined}><Content /></article>
-        <section style="margin-top: 72px" aria-labelledby="more-posts">
-          <h2 id="more-posts" style="font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); margin-bottom: 20px">More from the blog</h2>
-          <div class="card-grid three">
+        <section class="related-block" aria-labelledby="more-posts">
+          <h2 id="more-posts" class="related-heading">More from the blog</h2>
+          <ul class="related-rows">
             {others.map((p) => (
-              <a class="card card-link" href={href(p.id)}>
-                <h3>{p.data.title}</h3>
-                {p.data.description && <p>{p.data.description}</p>}
-              </a>
+              <li>
+                <a class="related-row" href={href(p.id)}>
+                  <div>
+                    <h3>{p.data.title}</h3>
+                    {p.data.description && <p>{p.data.description}</p>}
+                  </div>
+                  <span class="related-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       </div>
       <aside class="aside-stack" aria-label="Ways to help"><Asides items={['mentor', 'give']} /></aside>

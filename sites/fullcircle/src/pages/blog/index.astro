@@ -19,16 +19,21 @@ const posts = (await getCollection('posts')).filter((p) => p.id !== 'by-the-numb
     <div class="wrap page-grid has-aside">
       <div>
         <article class="prose"><Content /></article>
-        <section style="margin-top: 72px" aria-labelledby="more-posts">
-          <h2 id="more-posts" style="font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); margin-bottom: 20px">More from the blog</h2>
-          <div class="card-grid three">
+        <section class="related-block" aria-labelledby="more-posts">
+          <h2 id="more-posts" class="related-heading">More from the blog</h2>
+          <ul class="related-rows">
             {posts.map((p) => (
-              <a class="card card-link" href={`/blog/${p.id}`}>
-                <h3>{p.data.title}</h3>
-                {p.data.description && <p>{p.data.description}</p>}
-              </a>
+              <li>
+                <a class="related-row" href={`/blog/${p.id}`}>
+                  <div>
+                    <h3>{p.data.title}</h3>
+                    {p.data.description && <p>{p.data.description}</p>}
+                  </div>
+                  <span class="related-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       </div>
       <aside class="aside-stack" aria-label="Ways to help"><Asides items={['give', 'mentor']} /></aside>

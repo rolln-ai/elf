@@ -6,10 +6,10 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var canVT = typeof document.startViewTransition === 'function';
 
-  /* ---------- menu: a Menu button below 1400px, and one disclosure per group ---------- */
+  /* ---------- menu: a Menu button below 1120px, and one disclosure per group ---------- */
   var menuBtn = document.querySelector('.menu-btn');
   var nav = document.getElementById('site-nav');
-  var wide = window.matchMedia('(min-width: 1400px)');
+  var wide = window.matchMedia('(min-width: 1120px)');
   var toggles = Array.prototype.slice.call(document.querySelectorAll('.nav-toggle'));
   function closeGroups(except) {
     toggles.forEach(function (t) { if (t !== except) t.setAttribute('aria-expanded', 'false'); });
@@ -81,7 +81,7 @@
   function applyTheme(t) {
     doc.dataset.theme = t;
     if (themeBtn) themeBtn.setAttribute('aria-pressed', String(t === 'night'));
-    themeMeta.forEach(function (m) { m.setAttribute('content', t === 'night' ? '#16172B' : '#FBF8F2'); });
+    themeMeta.forEach(function (m) { m.setAttribute('content', t === 'night' ? '#12111D' : '#FAF8F4'); });
   }
   applyTheme(doc.dataset.theme || (osDark.matches ? 'night' : 'day'));
   osDark.addEventListener('change', function (e) { if (!saved()) applyTheme(e.matches ? 'night' : 'day'); });

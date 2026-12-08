@@ -30,9 +30,9 @@ Checklist:
 - [x] 4–6 sentences (6).
 - [x] Says there's no pressure, that Haydn isn't selling anything, and that it's a small way to give back.
 - [x] Offers to host the site for a year for free, at no cost to them.
-- [ ] The preview URL is the `*.elf.rolln.ai` host and returns 200. **Needs the Cloudflare CNAME first:** `fullcircle.elf` → `732b5afdc5391b67.vercel-dns-016.com`, DNS only. Until then the same site is at https://elf-fullcircle-site.vercel.app/.
-- [ ] The GitHub link is the folder on `main` and returns 200.
-- [x] The before/after image is current and under 1 MB: `handoff/fullcircle-before-after.png`, 1600×568, 244 KB, captured Dec 8, 2026 after the design fix round. Its After label reads `elf-fullcircle-site.vercel.app` because `fullcircle.elf.rolln.ai` had no DNS yet; recapture (`pnpm capture fullcircle after https://fullcircle.elf.rolln.ai/ && pnpm capture fullcircle compare`) once the CNAME is in if the label matters.
+- [x] The preview URL is the `*.elf.rolln.ai` host and returns 200 (CNAME `fullcircle.elf` added Dec 8, 2026, DNS only; certificate issued).
+- [x] The GitHub link is the folder on `main` and returns 200 (PR #39 merged as `3de5faf`).
+- [x] The before/after image is attached, current, and under 1 MB: `handoff/fullcircle-before-after.png`, 1600×568, captured Dec 8, 2026 from https://fullcircle.elf.rolln.ai/ after the last deploy.
 - [x] Signed "Haydn". Nothing sent from a thread.
 
-**X post:** drafted in chat only, per BUILD_STANDARD. Posted only after Haydn approves the exact text.
+**X post:** drafted in chat only, per BUILD_STANDARD. Posted only after Haydn approves the exact text. Cards: `handoff/fullcircle-x-before.png` and `handoff/fullcircle-x-after.png` (1600×1600, the Day 7 format in Full Circle's night purple, trim orange, gold, and Young Serif). Full Circle's site links its Twitter icon to twitter.com itself, not an account, so there is no one to tag.

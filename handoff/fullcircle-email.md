@@ -32,7 +32,7 @@ Checklist:
 - [x] Offers to host the site for a year for free, at no cost to them.
 - [ ] The preview URL is the `*.elf.rolln.ai` host and returns 200. **Needs the Cloudflare CNAME first:** `fullcircle.elf` → `732b5afdc5391b67.vercel-dns-016.com`, DNS only. Until then the same site is at https://elf-fullcircle-site.vercel.app/.
 - [ ] The GitHub link is the folder on `main` and returns 200.
-- [ ] The before/after image is attached, current, and under 1 MB: `handoff/fullcircle-before-after.png`.
+- [x] The before/after image is current and under 1 MB: `handoff/fullcircle-before-after.png`, 1600×568, 244 KB, captured Dec 8, 2026 after the design fix round. Its After label reads `elf-fullcircle-site.vercel.app` because `fullcircle.elf.rolln.ai` had no DNS yet; recapture (`pnpm capture fullcircle after https://fullcircle.elf.rolln.ai/ && pnpm capture fullcircle compare`) once the CNAME is in if the label matters.
 - [x] Signed "Haydn". Nothing sent from a thread.
 
 **X post:** drafted in chat only, per BUILD_STANDARD. Posted only after Haydn approves the exact text.

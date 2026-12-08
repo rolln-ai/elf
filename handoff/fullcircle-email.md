@@ -17,7 +17,7 @@ There's no pressure to use any of it. I'm not selling anything; I just wanted to
 
 Haydn
 
-*[Attached: fullcircle-before-after.png. Your current homepage on the left, the rebuild on the right]*
+*[Attached, at Haydn's request: the two X cards as JPEGs, fullcircle-x-before.png and fullcircle-x-after.png, named "Full Circle website, before.jpg" and "Full Circle website, after.jpg". The side-by-side fullcircle-before-after.png is kept as a spare.]*
 
 ---
 
@@ -32,7 +32,7 @@ Checklist:
 - [x] Offers to host the site for a year for free, at no cost to them.
 - [x] The preview URL is the `*.elf.rolln.ai` host and returns 200 (CNAME `fullcircle.elf` added Dec 8, 2026, DNS only; certificate issued).
 - [x] The GitHub link is the folder on `main` and returns 200 (the image-led redesign, PR #41, merged as `5d07458` and deployed Dec 8, 2026).
-- [x] The before/after image is attached, current, and under 1 MB: `handoff/fullcircle-before-after.png`, 1600×568, 349 KB, recaptured Dec 8, 2026 from https://fullcircle.elf.rolln.ai/ after the redesign deploy.
-- [x] Signed "Haydn". Nothing sent from a thread.
+- [x] Before and after images attached, current, and under 1 MB each: the X cards as JPEGs (1600×1600, about 500 KB and 770 KB), both made Dec 8, 2026; the After card is from https://fullcircle.elf.rolln.ai/ after the redesign deploy.
+- [x] Signed "Haydn". Nothing sent from a thread: no send tool is authorized here, so it was handed to Haydn as an unsent Mail draft (.eml) to send himself.
 
 **X post:** drafted in chat only, per BUILD_STANDARD. Posted only after Haydn approves the exact text. Cards: `handoff/fullcircle-x-before.png` and `handoff/fullcircle-x-after.png` (1600×1600, the Day 7 format in Full Circle's night purple, trim orange, gold, and Young Serif). Full Circle's site links its Twitter icon to twitter.com itself, not an account, so there is no one to tag.

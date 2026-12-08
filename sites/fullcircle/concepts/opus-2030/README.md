@@ -16,7 +16,7 @@ Copy, photos, and facts are unchanged and all come from Full Circle. Short UI la
 - the long paragraphs set inside circles, which were hard to read.
 
 **Simplified**
-- **Hero:** the name, one line about what Full Circle does, and Get help with the phone number, next to one framed photo.
+- **Hero:** the headline is their vision, in their words ("We envision an inclusive community where youth and families thrive."), with the Spanish vision under it. The name sits above it as a small label and in the header, so it isn't repeated as the headline. Then one line about what Full Circle does and Get help with the phone number, next to one framed photo. The vision moved up from the footer, so it appears once.
 - **Mission:** its own quiet band, in English and Spanish side by side.
 - **Get help:** a plain card.
 - **Free-throw story:** a pull quote.

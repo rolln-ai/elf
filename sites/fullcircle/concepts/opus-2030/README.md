@@ -1,51 +1,78 @@
-# Signs on 7th Street, 2030
+# Signs on 7th Street, calm
 
-A motion and interaction pass on the Opus concept ([`../opus/`](../opus/)) by Claude Opus 5.5, Dec 8, 2026, at Haydn's request: "pull on the latest design and animation libraries and make this site feel like it's from 2030." The copy, photos, palette, and layout are the same as the Opus concept, and every word is still Full Circle's own. Short UI labels (Night, Open now, Mentor, Close) are mine.
+A revision of the Opus concept ([`../opus/`](../opus/)) by Claude Opus 5.5, Dec 8, 2026.
 
-## Libraries
+Round one was a "2030" motion pass using GSAP, Lenis, and scroll effects. Haydn found it busy and slop-adjacent and asked for clean, usable design, so this version keeps only what helps someone use the page. The busy version is in git history at commit `3508d26`.
 
-| Library | Version | Used for | License |
-| --- | --- | --- | --- |
-| [GSAP](https://gsap.com) core, ScrollTrigger, SplitText | 3.15.1 (Nov 4, 2026; 4.0 is still in beta) | hero letters, scrubbed rims, the free-throw sequence, the swing | GSAP Standard "no charge" license, which covers commercial use |
-| [Lenis](https://lenis.dev) | 1.3.30 (Dec 1, 2026) | smooth scrolling, synced to GSAP's ticker | MIT |
-| CSS scroll-driven animations | native | windows, trim bands, the reading ring | |
-| View Transitions API | native | the night reveal and photos opening out of their window | |
-| `text-wrap: balance / pretty`, `@supports`, individual `rotate` / `scale` | native | type and composable transforms | |
+Copy, photos, and facts are unchanged and all come from Full Circle. Short UI labels (Night, Open now, Mentor, Close) are mine.
 
-All of it is vendored in `vendor/` (about 150 KB unzipped, about 55 KB over the wire), loaded with `defer`, and never blocks first paint. There are no CDN or third-party requests. I left out Motion 15.0.2 because it came out today, and WebGL or three.js because nothing on this page needs a 3D scene.
+## What changed from the Opus concept
 
-## What moves, and why it belongs to Full Circle
+**Removed**
+- the clapboard siding texture;
+- the trim bands between sections and the window sills;
+- tilted signs;
+- the six-color rims;
+- the long paragraphs set inside circles, which were hard to read.
 
-- **The name rolls into place.** The letters of "Full Circle of Lake County" swing up along an arc, as if around a wheel, then settle (SplitText, about 1.2 s, once).
-- **The window shade lifts.** The hero photo is revealed from the bottom up, like a roller shade in the front window.
-- **Rims close as you arrive.** Every round sign, portrait, and youth-answer plaque has a painted rim. It is now tied to scroll position, so it completes as the sign reaches the middle of the screen and opens again if you scroll back up.
-- **bend, breathe, bounce, shoot.** When the mentor story comes into view, each word acts itself out: "bend" squats, "breathe" swells and settles, "bounce" bounces, "shoot" arcs up, and then the plum rim swishes closed, like the ball through the net.
-- **One breath.** In the diaper quote, "breathe" in "Because of you, I could breathe again" takes one slow breath.
-- **Signs swing on their nails.** The plaques and the Get help and story signs hang from their top edge and swing a few degrees with the speed of your scroll, then settle with a damped spring.
-- **Windows have depth.** Each photo sits slightly behind its frame and drifts as you scroll past (CSS `animation-timeline: view()`). The red-orange trim bands paint across as they come into view.
-- **Look through a window.** Click any window photo and it morphs out of its frame into a larger view (a View Transition into a `<dialog>`). Escape, Close, or a click outside morphs it back, and focus returns to the photo.
-- **Night on 7th Street.** A Night switch in the top bar, which also follows the device's dark mode until someone picks. The clapboard turns the mural's mountain-night blue, the windows glow with warm lamplight, and the round signs stay lit like painted signs under a porch lamp. The change spreads from the switch as a widening circle.
-- **A reading ring that closes the circle.** Once the header scrolls away, a dock rises from the bottom with the logo, Get help, Mentor, and Donate. A purple ring around the logo fills as you read down the page. At the end it closes into a full circle and the mark turns one step, so the next of the eight figures is on top.
-- **Open now.** The top bar shows whether the office is open, in Leadville time, from the footer hours (Monday to Thursday, 8 to 4, closed Friday). It updates every minute.
+**Simplified**
+- **Hero:** the name, one line about what Full Circle does, and Get help with the phone number, next to one framed photo.
+- **Mission:** its own quiet band, in English and Spanish side by side.
+- **Get help:** a plain card.
+- **Free-throw story:** a pull quote.
+- **Youth answers:** five equal circles with no tilt.
+- **Families:** a 2 by 2 set of cards.
+- **Styling:**
+  - borders are hairlines instead of shadows;
+  - sections alternate between two quiet backgrounds;
+  - one rim color: purple, gold on the purple Donate section.
 
-## Accessibility and fallbacks
+**Kept from the building**
+- the red-orange trim, now as a thin frame around each photo;
+- the arched windows for youth programs;
+- the round staff portraits.
 
-- With `prefers-reduced-motion: reduce`, nothing animates. There's no Lenis or GSAP motion, the rims are drawn complete, signs don't swing, and the theme and photo changes are instant. The reading ring still tracks scroll because it is a position indicator, not decoration. Turning reduced motion on during a visit stops everything in place.
-- If GSAP doesn't load, the page reverts to the static concept: the `motion` class is dropped and every rim is complete.
-- Without scroll-driven CSS (Firefox today), the windows and trim are static, and the reading ring is driven by a small scroll listener instead.
-- Without View Transitions, the theme and photo changes are instant.
-- In-page links scroll with Lenis and then move focus to the target section. The dock is `inert` while it's hidden. The photo viewer is a native modal `<dialog>`.
-- Night palette contrast (WCAG 2.x): text `#F3EEF7` on the wall `#1C1E36` is 14.3:1, links `#D9C2F2` 10.1:1, and secondary text `#C9C2D8` 9.5:1. On the staff section `#241F39`, text is 13.8:1 and links 9.7:1. In the header `#15162B`, text is 15.6:1 and links 11.0:1. Cream signs keep their day ink.
+## Motion: only what earns its place
 
-## Checked
+No animation libraries. Each item below is something a person can use, or a single small moment:
 
-`screens/shoot.mjs` serves the folder over local HTTP. Fonts fail from `file://`, which also means the original concept's screenshots were taken with fallback fonts. It shoots day and night first screens, then full pages with reduced motion so every rim is complete in one still image, and checks every width from 320 to 1600 px. Result: no horizontal scroll and no script errors. An interaction pass in Chrome at 1440 and 390 confirmed:
-- the dock appears and its ring completes at the bottom;
-- the story rim closes;
-- the photo viewer opens, closes on Escape, and returns focus;
-- the night switch runs its circular reveal.
+- **Day and night.** A switch in the top bar, which also follows the device's dark mode. The new theme spreads from the switch in a short circle (View Transitions, 450 ms).
+- **Quick actions dock.** Once the header scrolls away, Get help, Mentor, and Donate ride at the bottom of the screen, within thumb reach on a phone. A thin ring around the logo shows how far down the page you are (CSS scroll-driven animation, with a script fallback).
+- **Photos open larger.** Click a framed photo and it grows into a full view (a View Transition into a `<dialog>`). Escape, Close, or a click outside returns it, and focus goes back to the photo.
+- **Portrait rims close once.** Each staff portrait's thin purple rim draws a full circle the first time it comes into view, then stays still.
+- **Open now.** A line in the top bar says whether the office is open, in Leadville time.
+
+Everything else is gone:
+- smooth-scroll hijacking;
+- letter animations;
+- swinging signs;
+- the free-throw words acting themselves out;
+- photo drift;
+- the shade reveal.
+
+With `prefers-reduced-motion`, the rims are drawn complete and the theme and photo changes are instant.
+
+## Checks
+
+`screens/shoot.mjs` serves the folder over local HTTP. It takes day and night first screens and full pages, and checks every width from 320 to 1600 px: no horizontal scroll and no script errors. An interaction pass in Chrome at 1440 and 390 confirmed:
+- the dock shows and its ring completes at the end of the page;
+- photos open and close, and focus returns to the photo;
+- the night switch works;
+- the portrait rims draw.
+
+The full desktop nav shows from 1400 px up; below that it's behind a Menu button.
+
+Night contrast (WCAG 2.x):
+
+| Text | Background | Ratio |
+| --- | --- | --- |
+| text `#F3EEF7` | page `#16172B` | 15.4:1 |
+| links `#D9C2F2` | page `#16172B` | 10.9:1 |
+| secondary text `#C9C2D8` | page `#16172B` | 10.2:1 |
+| text | alternate sections `#1C1E36` | 14.3:1 |
+| secondary text | cards `#24223D` | 8.9:1 |
 
 ## Open questions
 
-- Hours: the live site lists three sets. "Open now" uses the footer's and should wait for Full Circle to confirm.
-- GSAP's license is free but not open source. If Full Circle needs an OSS-only stack, Motion (MIT) can do everything here except SplitText, and native CSS covers the rest.
+- **Hours:** "Open now" uses the footer hours (Monday to Thursday, 8 to 4, closed Friday). The live site lists three sets, so Full Circle should confirm one.
+- **Sledding photo:** it sits with 4th and 5th grade for layout only.

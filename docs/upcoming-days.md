@@ -43,6 +43,12 @@ Each line comes from the organization's own site, and every URL loaded (HTTP 200
 | Pueblo Cooperative Care Center | Pueblo | https://cooperativecare.org/ | "A community faith-based organization with a mission to prevent hunger and improve the quality of life to citizens residing in Pueblo County" (home page). |
 | Posada | Pueblo | https://www.posadapueblo.org/ | Supports young adults and families experiencing homelessness or housing instability in Pueblo (home page). |
 
+## Mountains
+
+| Organization | City | Official site | What they do (from their site) |
+| --- | --- | --- | --- |
+| Full Circle of Lake County | Leadville | https://www.fullcircleleadville.org/ | "Full Circle of Lake County empowers our community through youth development, family supports, immigrant services, and resource connection" (home page). **Started Dec 8, 2026 (Day 8)** |
+
 ## Picking the next day
 
 - Check that the site still loads, then capture the before set first (`pnpm capture <slug> before <url>`), before any research. See BUILD_STANDARD, "Before-and-after captures".

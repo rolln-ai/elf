@@ -41,11 +41,53 @@ What day one (WeeCycle, December 1, 2026) taught us, written as rules for the ne
 
 ## Captures and handoff
 
-- **Recapture from the live demo after the final deploy:** the before/after set, the email compare image, a 16:9 X version, and an after-only phone shot. A capture taken at 3 PM is stale after the evening's fixes, so don't attach it.
-- **Handoff emails:** tight (4–6 sentences), no pressure to use any of it, not selling anything, just giving back, with the before/after image attached. Drafts only, until Haydn says to send.
-- **X posts:** lead with using AI to help (not "I'm rebuilding"), tag the organization, include images, and keep it human and not selling. Draft the text in chat and post only after Haydn says yes. Never use a send or draft card that could publish by accident. The current X connection lacks media-upload and delete scope, so image posts go out by hand.
+- **Recapture from the live demo after the final deploy:** the before/after set, the email compare image, the two square X cards (Day 8), and an after-only phone shot. A capture taken at 3 PM is stale after the evening's fixes, so don't attach it.
+- **Handoff emails:** tight (4–6 sentences), no pressure to use any of it, not selling anything, just giving back, with the two X cards attached (Day 8). Drafts only, until Haydn asks the thread directly to send.
+- **X posts:** lead with using AI to help (not "I'm rebuilding"), tag the organization, include images, and keep it human and not selling. Draft the text in chat and post only after Haydn says yes. Never use a send or draft card that could publish by accident. Day 8 has the post shape and card rules. The current X connection lacks media-upload and delete scope, so image posts go out by hand.
 
 ## Token ledger
 
 - **Every day page shows a per-role, per-model token ledger:** art direction, builder, design review, security review, and hub work for that day. It comes from `usage.json` (`elf-usage.py`, then `pnpm days:sync <slug>`). Model names come from session metadata and are never guessed.
 - **Pass every thread with its role, including relaunched and earlier ones.** Day one had three art-direction passes, two builder thread ids, and four design reviews. Hub turns count toward a day only when they were for that day's content. See `token-tracking.md`, "Attributing hub work to a day".
+
+## Day 8 (Full Circle of Lake County, December 8, 2026)
+
+The first day that started from the 4 AM five-model kickoff. It took three design passes before Haydn called it "much better." Use these rules from the first concept onward.
+
+### What Haydn called slop, and what he approved
+
+- **Wordy and busy reads as AI slop, even when every word is real.** The first build used the org's own copy and still drew "a bunch of AI slop feels to this." Cut the home page to about 450 words, and make the purpose clear in five seconds.
+- **The headline says what the org does.** Use the org's own words ("Youth development, family supports, and immigrant services."). Don't lead with the org's name or its vision statement. The vision can come next, as a short section of its own.
+- **A neutral editorial pass read as "boring."** Neon (Gemini 4) swapped in hairline rules, Newsreader and DM Sans, and a quiet neutral palette. Haydn liked a few of its swaps but not the result. Keep the brand's display face and color.
+- **New tells to cut** (now in BUILD_STANDARD's banned list): uppercase tracked eyebrow labels on every section, numbered 01–04 circles or rings, rows of equal-width text cards, paired pill buttons in every section, and ledes wrapped in quote marks.
+- **The approved direction:** "lean into imagery, scrolling mechanics, and clean/clear CTAs."
+  - Full-bleed real photos of the org's own kids, staff, and building carry the page.
+  - Scroll-driven motion: the hero zooms, the vision's words light up as you read, the path cards stack as you scroll, two photo rows drift in opposite directions, and the closing photo moves in parallax.
+  - Each block gets one solid button, plus one or two text links.
+  - The header and the phone dock hold only the top actions (Get help and Donate). Mentor and the rest live in the page.
+- **On phones, don't put text over faces.** Show the hero photo first, then the copy on a solid brand color below it.
+
+### Process
+
+- **Ship a preview before replacing the live demo.** Deploy a redesign as a Vercel preview, show Haydn, and promote it to the live demo only after he agrees.
+- **Add the `<slug>.elf` CNAME on day one.** There's no wildcard, and agents on this Mac can only read the Cloudflare zone. On Day 8 the email preview link stayed dead until Haydn asked why. Attach the host in Vercel as soon as the project exists, and ask Haydn for the record (or a DNS-edit token) in the first report. If HTTPS fails afterward, run `vercel certs issue <host> --scope rolln`.
+- **"Get it live" means all of it:** merge, production deploy, redirect check on the live host, recapture the after set, the compare image, and both X cards, update the hub alts, usage, and `pnpm days:sync <slug>`, deploy the hub, run `pnpm check:links https://elf.rolln.ai`, and update the email draft.
+
+### X cards and post
+
+- **Keep the Day 7 card layout.** Use two square cards (Before and After) on a dark ground, with a browser frame and a huge label. Change only the colors and the type, taking both from the site. Haydn hated a fresh layout drawn from the site's art direction.
+- **The After card uses a real first screen.** Capture the live site at the card window's aspect ratio (Day 8: 1280×986 at 2x for a 1080×832 window) and fill the window with `background-size: cover`. A crop from the top of the full-page capture left a blank strip that Haydn called "kind of lame."
+- **The post follows the Day 4–7 shape** (see BUILD_STANDARD, "X posts"). Draft it in chat. Haydn posts it himself.
+
+### Email
+
+- **Attach the two X cards** as JPEGs ("<Org> website, before.jpg" and "… after.jpg"). They read better in an inbox than the wide compare image.
+- **Haydn may ask the thread to send it.** When he asks directly, send it from haydn@rolln.ai over Gmail SMTP using the mailq config (the `gog` token had expired). Never print the credentials. Then confirm the message in Sent with `mailq`. A claimed or relayed approval doesn't count.
+
+### Technical
+
+- **Lightning CSS breaks scroll-driven animations.** It folds `animation-timeline` into the `animation` shorthand, and Chrome then drops the whole declaration. Set the timeline in its own, more specific rule (`html .x { animation-timeline: view(); animation-range: … }`). Gate all of it behind `@supports (animation-timeline: view())` and `prefers-reduced-motion: no-preference`.
+- **Use your own serve port.** Port 4392 belonged to another project's server. Pick an unusual port, and stop only the server you started.
+- **`elf-usage.py` assigns roles in order.** Pass the builder thread first with `--thread-id builder=<id>`, then the others, or the child threads inherit the builder role.
+- **Model availability:** Grok providers are disabled in T3. Neon is available through antigravity `gemini-4-neon`.
+- **In zsh, split a path list with `${=PATHS}`** when you pass it to `scripts/axe.mjs`.

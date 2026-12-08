@@ -143,16 +143,14 @@ collections:
         label: "Home page"
         file: ${c}/settings/home.json
         fields:
-          - { name: kicker, label: "Line above the headline", widget: string }
           - { name: headline, label: Headline, widget: text }
-          - { name: headlineEs, label: "Vision in Spanish", widget: text }
-          - { name: lede, label: "Vision line", widget: text }
+          - { name: lede, label: "Vision line (lights up on scroll)", widget: text }
           - { name: heroPhoto, label: "Top photo", widget: select, options: [${photoOptions}] }
           - { name: helpQuote, label: "Get help promise", widget: text }
           - { name: youthIntro, label: "Youth programs intro", widget: text }
-          - { name: mentorLede, label: "Mentoring intro", widget: text }
+          - { name: mentorLine, label: "Mentoring card line", widget: text }
           - { name: staffLede, label: "Staff intro", widget: text }
-          - { name: giveHeadline, label: "Donate headline", widget: string }
+          - { name: giveHeadline, label: "Give card heading (screen readers)", widget: string }
           - { name: giveQuote, label: "Donate quote (large)", widget: string }
           - { name: giveQuoteBy, label: "Quote by", widget: string }
       - name: staff

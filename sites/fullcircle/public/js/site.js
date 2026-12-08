@@ -190,7 +190,7 @@
   onScroll();
 
   /* ---------- each portrait's rim closes once, when it comes into view ---------- */
-  var rims = document.querySelectorAll('.portrait, .path-ring');
+  var rims = document.querySelectorAll('.portrait');
   if (!doc.classList.contains('motion') || !('IntersectionObserver' in window)) {
     doc.classList.remove('motion');
     document.querySelectorAll('.rim circle').forEach(function (c) { c.classList.add('is-done'); });

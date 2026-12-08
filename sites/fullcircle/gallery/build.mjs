@@ -26,7 +26,7 @@ const ROSTER = [
   { key: 'gemini', model: 'Gemini 4 Neon' },
   { key: 'muse', model: 'Muse Wonder Full 1.0' },
 ];
-const MISSING = JSON.parse(process.env.MISSING_NOTES || '{}');
+const MISSING = existsSync(join(HERE, 'missing.json')) ? JSON.parse(await readFile(join(HERE, 'missing.json'), 'utf8')) : {};
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 

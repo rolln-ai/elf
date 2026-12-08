@@ -195,7 +195,7 @@ export const FORMS: Record<string, FormDef> = {
     id: 'newsletter',
     title: 'Subscribe to Our Newsletter',
     kind: 'email',
-    page: '/jointhecommunity',
+    page: '/immigrant-services',
     submit: 'Sign Up',
     groups: [{ fields: [{ name: 'email', label: 'Email Address', type: 'email', required: true, maxLength: 120, autocomplete: 'email' }] }],
   },

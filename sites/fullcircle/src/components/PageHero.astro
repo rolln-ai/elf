@@ -1,0 +1,24 @@
+---
+import Photo from './Photo.astro';
+interface Action { label: string; href: string; style: 'help' | 'mentor' | 'give' | 'plain' }
+interface Props { title: string; crumb?: { label: string; href?: string }; lede?: string; ledeEs?: string; photo?: string; photoAlt?: string; photoFrame?: 'wide' | 'arch'; actions?: Action[] }
+const { title, crumb, lede, ledeEs, photo, photoAlt, photoFrame = 'wide', actions = [] } = Astro.props;
+const cls = { help: 'btn-help', mentor: 'btn-mentor', give: 'btn-give', plain: 'btn-plain' };
+---
+<section class="page-hero">
+  <div class:list={['wrap', 'page-hero-grid', { 'has-photo': photo }]}>
+    <div>
+      {crumb && <p class="crumb">{crumb.href ? <a href={crumb.href}>{crumb.label}</a> : crumb.label}</p>}
+      <h1>{title}</h1>
+      {lede && <p class="lede" set:html={lede} />}
+      {ledeEs && <p class="page-hero-es" lang="es" set:html={ledeEs} />}
+      <slot />
+      {actions.length > 0 && (
+        <div class="btn-row">
+          {actions.map((a) => <a class:list={['btn', cls[a.style]]} href={a.href} rel={/^https?:/.test(a.href) ? 'noopener' : undefined}>{a.label}</a>)}
+        </div>
+      )}
+    </div>
+    {photo && <Photo name={photo} alt={photoAlt} frame={photoFrame} priority sizes="(max-width: 1000px) 92vw, 560px" />}
+  </div>
+</section>

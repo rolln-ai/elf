@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../lib/site';
+---
+<Base title="Accessibility" description="How the Full Circle of Lake County website works with keyboards, screen readers, zoom, and reduced motion, and how to tell us about a problem.">
+  <PageHero title="Accessibility" crumb={{ label: 'About Us' }} />
+  <div class="page-body">
+    <div class="wrap prose">
+      <p>This site is built so everyone can use it, in English and Spanish.</p>
+      <ul>
+        <li>Every page works with a keyboard. A “Skip to content” link comes first, and the focus outline is always visible.</li>
+        <li>Text and buttons meet WCAG AA contrast in both the day and night colors.</li>
+        <li>Headings, labels, and photo descriptions are written for screen readers.</li>
+        <li>Pages zoom to 200% without losing anything.</li>
+        <li>If your device asks for reduced motion, the site turns its small animations off.</li>
+        <li>Full Circle has staff available to provide all services in both English and Spanish, and can set up interpretation for other languages.</li>
+      </ul>
+      <h2>Tell us about a problem</h2>
+      <p>If something on this site is hard to use, call <a class="phone" href={`tel:${site.tel}`}>{site.phone}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>. Tell us the page and what happened, and we will help you another way while we fix it.</p>
+    </div>
+  </div>
+</Base>

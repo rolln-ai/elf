@@ -1,0 +1,69 @@
+---
+// Every page in src/content/pages/<old-path>.md, served at its old Squarespace path.
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import Form from '../components/Form.astro';
+import Asides from '../components/Asides.astro';
+import { site } from '../lib/site';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages.map((page) => ({ params: { slug: page.id }, props: { page } }));
+}
+const { page } = Astro.props;
+const d = page.data;
+const { Content } = await render(page);
+const calendarSrc = `https://calendar.google.com/calendar/embed?src=${encodeURIComponent(site.calendarId)}&ctz=America%2FDenver`;
+---
+<Base title={d.metaTitle ?? d.title} description={d.description} lang={d.lang}>
+  <PageHero title={d.title} crumb={d.crumb} lede={d.lede} ledeEs={d.ledeEs} photo={d.photo} photoAlt={d.photoAlt} photoFrame={d.photoFrame} actions={d.actions}>
+    {d.alternate && <p class="lang-switch"><a href={d.alternate} hreflang={d.lang === 'es' ? 'en' : 'es'} lang={d.lang === 'es' ? 'en' : 'es'}>{d.lang === 'es' ? 'English' : 'Español'}</a></p>}
+  </PageHero>
+
+  <div class="page-body">
+    <div class:list={['wrap', 'page-grid', { 'has-aside': d.aside.length > 0 }]}>
+      <div>
+        <div class="prose"><Content /></div>
+
+        {d.photos.length > 0 && (
+          <div class="photo-row" style="margin-top: 48px">
+            {d.photos.map((p) => <Photo name={p} frame="plain" sizes="(max-width: 760px) 46vw, 300px" />)}
+          </div>
+        )}
+
+        {d.embed === 'calendar' && (
+          <div style="margin-top: 32px">
+            <iframe class="embed embed-cal" src={calendarSrc} title="Full Circle of Lake County Calendar of Events (Google Calendar)" loading="lazy"></iframe>
+            <p class="form-note">If the calendar doesn’t load, <a href={calendarSrc} rel="noopener">open it in Google Calendar</a>.</p>
+          </div>
+        )}
+
+        {d.embed === 'board-form' && (
+          <div style="margin-top: 32px">
+            <iframe class="embed embed-form" src={site.boardEmbedUrl} title="Board interest form (Google Forms)" loading="lazy"></iframe>
+            <p class="form-note">If the form doesn’t load, <a href={site.boardEmbedUrl.replace('?embedded=true', '')} rel="noopener">open it in Google Forms</a>.</p>
+          </div>
+        )}
+
+        {d.form && <div style="margin-top: 56px"><Form id={d.form} title={d.formTitle} intro={d.formIntro} /></div>}
+
+        {d.related.length > 0 && (
+          <section style="margin-top: 64px" aria-labelledby="related-title">
+            <h2 id="related-title" style="font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); margin-bottom: 20px">{d.relatedTitle ?? 'Related'}</h2>
+            <div class="card-grid">
+              {d.related.map((r) => (
+                <a class="card card-link" href={r.href} rel={/^https?:/.test(r.href) ? 'noopener' : undefined}>
+                  <h3>{r.title}</h3>
+                  {r.text && <p>{r.text}</p>}
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+      {d.aside.length > 0 && <aside class="aside-stack" aria-label="Contact and next steps"><Asides items={d.aside} /></aside>}
+    </div>
+  </div>
+</Base>

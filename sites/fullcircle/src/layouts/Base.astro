@@ -1,0 +1,95 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import DemoNote from '../components/DemoNote.astro';
+import { site, indexable, openHours } from '../lib/site';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+// site.js is served with a long cache; the query string changes when it does.
+const jsv = createHash('sha256').update(readFileSync('public/js/site.js')).digest('hex').slice(0, 10);
+
+interface Props { title: string; description: string; image?: string; imageAlt?: string; type?: 'website' | 'article'; ld?: Record<string, unknown>[]; lang?: string; preload?: string }
+const { title, description, image = '/og.jpg', imageAlt = 'Young people with their mountain bikes in the gold aspens, beside the Full Circle of Lake County seal and the words “We envision an inclusive community where youth and families thrive.”', type = 'website', ld = [], lang = 'en' } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
+const home = path === '/';
+const fullTitle = home ? `${site.name} | Youth and family services in Leadville, Colorado` : `${title} | ${site.name}`;
+const canonical = new URL(path, Astro.site).href;
+const og = new URL(image, Astro.site).href;
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  '@id': new URL('/#org', Astro.site).href,
+  name: site.name,
+  alternateName: site.short,
+  url: Astro.site?.href,
+  logo: new URL('/icon-512.png', Astro.site).href,
+  image: new URL('/og.jpg', Astro.site).href,
+  email: site.email,
+  telephone: '+1-719-486-2400',
+  foundingDate: site.foundingYear,
+  description: site.mission,
+  slogan: site.vision,
+  nonprofitStatus: 'Nonprofit501c3',
+  knowsLanguage: ['en', 'es'],
+  address: { '@type': 'PostalAddress', streetAddress: site.street, addressLocality: site.city, addressRegion: site.region, postalCode: site.zip, addressCountry: 'US' },
+  openingHoursSpecification: site.hours.filter((h) => h.opens).map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.schema, opens: h.opens, closes: h.closes })),
+  sameAs: Object.values(site.social),
+};
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: Astro.site?.href, inLanguage: ['en', 'es'], publisher: { '@id': org['@id'] } };
+const graph = home ? [org, website, ...ld] : [org, ...ld];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {!indexable && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#FBF8F2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16172B" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/young-serif-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:alt" content={imageAlt} />
+    {image === '/og.jpg' && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(graph.length === 1 ? graph[0] : graph).replace(/</g, '\\u003c')} />
+    <script is:inline>(function(d){d.classList.add('js');try{var t=localStorage.getItem('fc-theme');if(t==='night'||t==='day')d.dataset.theme=t}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion')})(document.documentElement)</script>
+    <script src={`/js/site.js?v=${jsv}`} defer></script>
+  </head>
+  <body data-hours={JSON.stringify(openHours)} data-gives-day={site.givesDay}>
+    <a class="skip" href="#main">Skip to content</a>
+    {!indexable && <DemoNote variant="banner" />}
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+
+    <nav class="dock" aria-label="Quick actions" inert>
+      <a class="dock-home" href="/" aria-label={`${site.name}, home`}>
+        <svg class="dock-ring" viewBox="0 0 50 50" aria-hidden="true"><circle class="dock-track" cx="25" cy="25" r="22" /><circle class="dock-fill" cx="25" cy="25" r="22" pathLength="1" /></svg>
+        <img src="/logo-mark.webp" alt="" width="30" height="30" />
+      </a>
+      <a class="dock-btn dock-help" href="/family-resource-center">Get help</a>
+      <a class="dock-btn dock-mentor" href="/mentor-match">Mentor</a>
+      <a class="dock-btn dock-give" href="/donate-here">Donate</a>
+    </nav>
+
+    <dialog class="viewer" aria-label="Photo">
+      <figure><img class="viewer-img" alt="" /><figcaption class="viewer-cap"></figcaption></figure>
+      <form method="dialog"><button class="viewer-close" type="submit">Close</button></form>
+    </dialog>
+  </body>
+</html>

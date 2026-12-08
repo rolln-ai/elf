@@ -1,0 +1,75 @@
+---
+// Renders one of Full Circle's forms from src/lib/forms.ts.
+import { FORMS, salesforceAction } from '../lib/forms';
+import { site, formsLive } from '../lib/site';
+interface Props { id: string; title?: string; intro?: string }
+const { id, title, intro } = Astro.props;
+const def = FORMS[id];
+if (!def) throw new Error(`Unknown form ${id}`);
+const sf = def.kind === 'salesforce';
+// Salesforce sends people back to this site's thank-you page, on whatever host it runs.
+const hidden = Object.entries(def.hidden ?? {}).map(([k, v]) => [k, k === 'retURL' ? new URL(v, Astro.site).href : v]);
+const off = sf && !formsLive;
+const fid = (n: string) => `${def.id}-${n}`;
+// Pair up consecutive "half" fields so they share a row on wide screens.
+type F = (typeof def.groups)[number]['fields'][number];
+const rows = (fields: F[]) => {
+  const out: F[][] = [];
+  for (const f of fields) {
+    const last = out[out.length - 1];
+    if (f.half && last && last.length === 1 && last[0].half) last.push(f);
+    else out.push([f]);
+  }
+  return out;
+};
+---
+<section class="form-wrap" id={def.id} aria-labelledby={`${def.id}-title`}>
+  <h2 id={`${def.id}-title`}>{title ?? def.title}</h2>
+  {intro && <p class="lede" style="margin-top: 10px; max-width: 62ch" set:html={intro} />}
+  {off && (
+    <div class="form-off" role="note">
+      <p><strong>This preview doesn’t send forms.</strong> The form below is Full Circle’s real {def.title}, rebuilt with the same questions. On the preview it’s switched off so test entries never reach Full Circle.</p>
+      <p>To reach Full Circle now, call <a class="phone" href={`tel:${site.tel}`}>{site.phone}</a>, email <a href={`mailto:${site.email}`}>{site.email}</a>, or use the form on <a href={new URL(def.page.replace(/^\//, ''), site.officialUrl).href}>fullcircleleadville.org</a>.</p>
+    </div>
+  )}
+  <form class="form" action={sf ? salesforceAction : `/api/forms/${def.id}`} method="POST" accept-charset="UTF-8" style="margin-top: 22px">
+    {hidden.map(([k, v]) => <input type="hidden" name={k} value={v} />)}
+    {!sf && <div class="hp" aria-hidden="true"><label for={fid('website')}>Leave this empty</label><input id={fid('website')} type="text" name="website" tabindex="-1" autocomplete="off" /></div>}
+    <fieldset disabled={off}>
+      {def.groups.map((g) => (
+        <fieldset>
+          {g.legend && <legend>{g.legend}</legend>}
+          {g.checks ? (
+            <div class="checks">
+              {g.fields.map((f) => <label class="check"><input type="checkbox" name={f.name} value="1" /> <span>{f.label}</span></label>)}
+            </div>
+          ) : (
+            rows(g.fields).map((row) => (
+              <div class={row.length > 1 ? 'field-row' : undefined}>
+                {row.map((f) =>
+                  f.type === 'checkbox' ? (
+                    <label class="check"><input type="checkbox" name={f.name} value="1" /> <span>{f.label}</span></label>
+                  ) : (
+                    <div class="field">
+                      <label for={fid(f.name)}>{f.label}{f.required && <span class="hint"> (required)</span>}</label>
+                      {f.type === 'textarea' ? (
+                        <textarea id={fid(f.name)} name={f.name} rows={f.rows ?? 3} maxlength={f.maxLength} required={f.required} autocomplete={f.autocomplete}></textarea>
+                      ) : f.type === 'select' ? (
+                        <select id={fid(f.name)} name={f.name} required={f.required}>
+                          {f.options!.map((o) => <option value={o.value}>{o.label}</option>)}
+                        </select>
+                      ) : (
+                        <input id={fid(f.name)} type={f.type} name={f.name} maxlength={f.maxLength} required={f.required} autocomplete={f.autocomplete} inputmode={f.type === 'tel' ? 'tel' : undefined} />
+                      )}
+                    </div>
+                  ),
+                )}
+              </div>
+            ))
+          )}
+        </fieldset>
+      ))}
+      <button class="btn btn-help" type="submit">{def.submit}</button>
+    </fieldset>
+  </form>
+</section>

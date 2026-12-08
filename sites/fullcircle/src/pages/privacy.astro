@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../lib/site';
+---
+<Base title="Privacy" description="What the Full Circle of Lake County website collects: no cookies or analytics, forms that go to Full Circle, and gifts handled by Colorado Gives.">
+  <PageHero title="Privacy" crumb={{ label: 'About Us' }} />
+  <div class="page-body">
+    <div class="wrap prose">
+      <ul>
+        <li><strong>No cookies or analytics.</strong> This site doesn’t track your visits.</li>
+        <li><strong>Referral and mentor forms.</strong> The Self Referral Form, the Partner Agency Staff Referral Form, and the Become a Mentor form send what you type to Full Circle’s Salesforce account, where only Full Circle staff can see it.</li>
+        <li><strong>Newsletter and General Interest forms.</strong> These send your name and email to Full Circle by email.</li>
+        <li><strong>Donations.</strong> Gifts are made on Colorado Gives, which handles your payment details under its own privacy policy. This site never sees them.</li>
+        <li><strong>Google.</strong> The Calendar of Events and the board interest form are Google Calendar and Google Forms. They load from Google, under Google’s privacy policy.</li>
+        <li><strong>Day and night colors.</strong> If you pick the day or night look, that choice is saved only in your own browser.</li>
+      </ul>
+      <p>Questions? Call <a class="phone" href={`tel:${site.tel}`}>{site.phone}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </div>
+</Base>

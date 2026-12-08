@@ -1,0 +1,54 @@
+---
+import { site, nav, isExternal } from '../lib/site';
+const here = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
+const inGroup = (g: (typeof nav.groups)[number]) => g.links.some((l) => l.href === here);
+---
+<header class="site-header">
+  <div class="utility">
+    <div class="wrap utility-row">
+      <p><span class="lbl">Get help: </span><a href={`tel:${site.tel}`}>{site.phone}</a></p>
+      <div class="utility-tools">
+        <p class="open-now" hidden><span class="open-dot" aria-hidden="true"></span><span class="open-text"></span></p>
+        <button class="theme-btn" type="button" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 0 0 18z" /></svg>
+          <span class="theme-label">Night</span>
+        </button>
+        <a class="lang" href="/nuestros-valores" lang="es" hreflang="es">Español</a>
+      </div>
+    </div>
+  </div>
+  <div class="header-row wrap">
+    <a class="brand" href="/" aria-label={`${site.name}, home`}>
+      <img class="brand-mark" src="/logo-mark.webp" alt="" width="50" height="50" />
+      <span class="brand-name"><span>Full Circle</span> <span>of Lake County</span></span>
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul class="nav-groups">
+        {nav.groups.map((g, i) => (
+          <li class:list={['nav-group', { 'is-here': inGroup(g) }]}>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls={`nav-${i}`}>{g.label}<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" /></svg></button>
+            <div class="nav-panel" id={`nav-${i}`}>
+              <p class="nav-title">{g.title}</p>
+              <ul>
+                {g.links.map((l) => (
+                  <li><a href={l.href} aria-current={l.href === here ? 'page' : undefined} rel={isExternal(l.href) ? 'noopener' : undefined}>{l.label}</a></li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header-tools">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+
+    <div class="actions" role="group" aria-label="Main actions">
+      <a class="btn btn-help" href="/family-resource-center">Get help</a>
+      <a class="btn btn-mentor" href="/mentor-match">Become a mentor</a>
+      <a class="btn btn-give" href="/donate-here">Donate</a>
+    </div>
+  </div>
+</header>

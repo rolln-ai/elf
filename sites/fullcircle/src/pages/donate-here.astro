@@ -1,0 +1,77 @@
+---
+// Donate, rebuilt from fullcircleleadville.org/donate-here. Every gift goes
+// through Full Circle's existing Colorado Gives pages (links in site.json).
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import { site } from '../lib/site';
+---
+<Base title="Donate" description="Donate to Full Circle of Lake County through Colorado Gives: a one-time gift or a monthly gift for diapers, trusted adults for local youth, and warm, welcoming spaces in Leadville.">
+  <PageHero
+    title="You make hope possible in Lake County"
+    crumb={{ label: 'Donate' }}
+    lede="When you donate through Colorado Gives, your gift goes even further — helping Full Circle earn a share of the statewide incentive fund."
+    photo="boy-skating-with-trainer"
+    actions={[{ label: 'Donate', href: site.donateUrl, style: 'give' }, { label: 'Become a Monthly Supporter', href: site.givesUrl, style: 'plain' }]}
+  >
+    <p class="gives-day donate-gives" hidden>Today is Colorado Gives Day. <a href={site.givesUrl} rel="noopener">Schedule My Colorado Gives Gift</a></p>
+  </PageHero>
+
+  <section class="page-body" aria-labelledby="monthly-title">
+    <div class="wrap page-grid has-aside">
+      <div class="prose">
+        <h2 id="monthly-title" style="margin-top: 0">The most powerful way to help, all year long</h2>
+        <p>Your steady support creates the kind of stability families count on — diapers when money is tight, trusted adults for local youth, and warm, welcoming spaces that feel like home.</p>
+        <p><strong>Why monthly matters:</strong></p>
+        <ul>
+          <li>Your first monthly donation qualifies for Colorado Gives Day’s incentive fund</li>
+          <li>You spread kindness across every month of the year</li>
+          <li>Families and youth can rely on consistent support — because of you</li>
+        </ul>
+        <p>Even a small monthly gift adds up to big change over time. You’re building a stronger Lake County one month at a time.</p>
+        <p><a class="btn btn-give" href={site.givesUrl} rel="noopener">Become a Monthly Supporter</a></p>
+        <p class="small">Your gift is processed safely through the Colorado Gives platform, and you’ll receive a tax receipt right away.</p>
+      </div>
+      <Photo name="boy-holding-kitten" frame="arch" sizes="(max-width: 1100px) 80vw, 340px" class="donate-kitten" />
+    </div>
+  </section>
+
+  <section class="section give" aria-labelledby="story-title">
+    <div class="wrap give-grid give-single">
+      <div class="give-body">
+        <h2 id="story-title" class="sr">A story from the diaper program</h2>
+        <blockquote class="give-quote" style="margin-top: 0">
+          <p class="big">“Because of you, I could breathe again.”</p>
+          <p>“I’m forever grateful you helped my baby with diapers when she was just 3 months old. Thank you for keeping this program going through the hardest times.”</p>
+          <footer>Lake County parent, speaking about Full Circle’s diaper program</footer>
+        </blockquote>
+        <p>At first, things felt impossible. A young mom came to us worried about how she would afford diapers, with every penny already stretched thin.</p>
+        <p>Then your kindness showed up — through Full Circle’s diaper program. Each bundle you help provide is more than a basic need; it’s a deep breath, a little bit of relief, and a reminder that this community stands together.</p>
+        <p>Every time a parent finds support or a child finds their voice, you are right there in that moment of relief.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="how-title">
+    <div class="wrap page-grid has-aside">
+      <div class="prose">
+        <h2 id="how-title" style="margin-top: 0">How Colorado Gives Day Works</h2>
+        <p>Giving through Colorado Gives stretches your generosity even further.</p>
+        <ol>
+          <li>You schedule your donation on the Colorado Gives platform.</li>
+          <li>Your gift processes automatically on Colorado Gives Day.</li>
+          <li>Full Circle receives your support plus a share of the statewide incentive fund.</li>
+          <li>Your generosity helps youth and families right here in Lake County.</li>
+        </ol>
+        <p>Full Circle of Lake County, Inc. is a registered 501(c)(3). Your contribution is tax-deductible and directly supports youth, families, and neighbors.</p>
+        <p><strong>Thank you for helping keep hope close to home.</strong></p>
+      </div>
+      <div class="card">
+        <h2>Make a donation.</h2>
+        <p>Without your support, many of our community needs would go unmet. So we and the community we serve thank you for directly impacting our effort to empower the youth, families, and immigrants of Lake County, Colorado.</p>
+        <div class="btn-row"><a class="btn btn-give" href={site.donateUrl} rel="noopener">Donate</a></div>
+        <p class="small" style="margin-top: 14px">Other ways to help: <a href="/mentor-match">become a mentor</a> or read <a href="/blog">By the Numbers</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>

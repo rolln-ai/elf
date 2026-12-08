@@ -1,0 +1,42 @@
+---
+import { site, nav, indexable, isExternal } from '../lib/site';
+import DemoNote from './DemoNote.astro';
+---
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <img src="/logo-seal.webp" width="260" height="266" alt="Full Circle of Lake County, Youth and Family Services seal: eight figures holding hands in a circle around a spiral." loading="lazy" />
+    </div>
+    <div class="footer-contact">
+      <p class="footer-mission">{site.mission}</p>
+      <address>
+        {site.street}, {site.city}, {site.region} {site.zip}<br />
+        Mail: {site.mailing}<br />
+        <a class="phone" href={`tel:${site.tel}`}>{site.phone}</a> · <a href={`mailto:${site.email}`}>{site.email}</a>
+      </address>
+      <p class="footer-hours"><strong>Hours</strong><br />{site.hours.map((h) => <>{h.days}: {h.time}<br /></>)}</p>
+      <p class="small">{site.languageAccess.split(site.email)[0]}<a href={`mailto:${site.email}`}>{site.email}</a>{site.languageAccess.split(site.email)[1]}</p>
+      <p class="footer-social"><a href={site.social.instagram} rel="noopener">Instagram</a> <a href={site.social.facebook} rel="noopener">Facebook</a></p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      {nav.groups.map((g) => (
+        <div>
+          <p class="footer-nav-title">{g.title}</p>
+          <ul>{g.links.map((l) => <li><a href={l.href} rel={isExternal(l.href) ? 'noopener' : undefined}>{l.label}</a></li>)}</ul>
+        </div>
+      ))}
+      <div>
+        <p class="footer-nav-title">Give</p>
+        <ul>
+          <li><a href="/donate-here">Donate</a></li>
+          <li><a href="/mentor-match">Become a mentor</a></li>
+          <li><a href="/nuestros-valores" lang="es" hreflang="es">Español</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap footer-end">
+    {!indexable && <DemoNote variant="footer" />}
+    <p class="small">© {site.legalName}. A registered 501(c)(3). <a href="/accessibility">Accessibility</a> · <a href="/privacy">Privacy</a></p>
+  </div>
+</footer>

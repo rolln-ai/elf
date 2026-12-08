@@ -21,6 +21,7 @@ const BRANCH = process.env.DAY_BRANCH || 't3/day-08-fullcircle';
 // Display order and the models asked for, including any that did not deliver.
 const ROSTER = [
   { key: 'opus', model: 'Claude Opus 5.5' },
+  { key: 'opus-2030', model: 'Claude Opus 5.5, 2030 motion pass' },
   { key: 'fable', model: 'Claude Fable 5.2' },
   { key: 'gpt', model: 'GPT-6.2 Sol' },
   { key: 'gemini', model: 'Gemini 4 Neon' },

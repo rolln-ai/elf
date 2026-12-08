@@ -35,4 +35,4 @@ Checklist:
 - [x] The before/after image is attached, current, and under 1 MB: `handoff/fullcircle-before-after.png`, 1600×568, captured Dec 8, 2026 from https://fullcircle.elf.rolln.ai/ after the last deploy.
 - [x] Signed "Haydn". Nothing sent from a thread.
 
-**X post:** drafted in chat only, per BUILD_STANDARD. Posted only after Haydn approves the exact text. Cards: `handoff/fullcircle-x-before.png` and `handoff/fullcircle-x-after.png` (1600×900), drawn from the building: grey-blue clapboard, the red-orange window trim, and a round sign like the ones on the façade. Full Circle's site links its Twitter icon to twitter.com itself, not an account, so there is no one to tag.
+**X post:** drafted in chat only, per BUILD_STANDARD. Posted only after Haydn approves the exact text. Cards: `handoff/fullcircle-x-before.png` and `handoff/fullcircle-x-after.png` (1600×1600, the Day 7 format in Full Circle's night purple, trim orange, gold, and Young Serif). Full Circle's site links its Twitter icon to twitter.com itself, not an account, so there is no one to tag.

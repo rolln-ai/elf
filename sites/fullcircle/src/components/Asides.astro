@@ -1,0 +1,55 @@
+---
+// Side cards used on inner pages. Every line is Full Circle's own or a plain label.
+import { site } from '../lib/site';
+interface Props { items: string[] }
+const { items } = Astro.props;
+---
+{items.map((k) => (
+  k === 'help' ? (
+    <div class="card card-help">
+      <h2>Get help</h2>
+      <p class="help-sub">Family Resource Center</p>
+      <a class="help-phone" href={`tel:${site.tel}`}>{site.phone}</a>
+      <p><a class="help-mail" href={`mailto:${site.email}`}>{site.email}</a></p>
+      <p class="small">“A member of our Family Resource Center Team will contact you within two business days to begin next steps.”</p>
+      <div class="btn-row"><a class="btn btn-help" href="/family-resource-center#self-referral">Self Referral Form</a></div>
+    </div>
+  ) : k === 'mentor' ? (
+    <div class="card">
+      <h2>Become a mentor</h2>
+      <p>Match pairs “spend about 1 hour per week together.”</p>
+      <div class="btn-row"><a class="btn btn-mentor-solid" href="/mentor-match">Become a mentor</a></div>
+    </div>
+  ) : k === 'give' ? (
+    <div class="card">
+      <h2>Donate</h2>
+      <p>“Your gift is processed safely through the Colorado Gives platform, and you’ll receive a tax receipt right away.”</p>
+      <div class="btn-row"><a class="btn btn-give" href="/donate-here">Donate</a></div>
+    </div>
+  ) : k === 'refer-youth' ? (
+    <div class="card">
+      <h2>Refer a youth</h2>
+      <p>The 4th and 5th Grade Adventure Groups are open to youth “referred by a teacher or a social or health care professional.”</p>
+      <div class="btn-row"><a class="btn btn-plain" href={site.referYouthUrl} rel="noopener">Refer a Youth to Mentor Program</a></div>
+    </div>
+  ) : k === 'partner' ? (
+    <div class="card">
+      <h2>For partner agencies</h2>
+      <p>Refer a client to the Family Resource Center.</p>
+      <div class="btn-row"><a class="btn btn-plain" href="/for-frc-partner-agencies">Partner Agency Staff Referral Form</a></div>
+    </div>
+  ) : k === 'spanish' ? (
+    <div class="card" lang="es">
+      <h2>En español</h2>
+      <p>{site.missionEs}</p>
+      <div class="btn-row"><a class="btn btn-plain" href="/nuestros-valores" hreflang="es">Español</a></div>
+    </div>
+  ) : k === 'visit' ? (
+    <div class="card">
+      <h2>Visit us</h2>
+      <address class="small" style="font-style: normal">{site.name}<br />{site.street}, {site.city}, {site.region} {site.zip}<br />Mail: {site.mailing}</address>
+      <p><a class="phone" href={`tel:${site.tel}`}>{site.phone}</a></p>
+      <p class="small"><strong>Hours</strong><br />{site.hours.map((h) => <>{h.days}: {h.time}<br /></>)}</p>
+    </div>
+  ) : null
+))}

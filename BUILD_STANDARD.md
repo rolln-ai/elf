@@ -102,7 +102,8 @@ On the hub, `src/components/OpenSourceNote.astro` renders this from the day's `r
 ### Handoff emails
 
 - **Length:** tight and concise, 4–6 sentences at most.
-- **Content:** the only points are that we reimagined their site, they can use any of it if they want, here is the preview URL, the code is on GitHub and we're happy to help refine it, and the other sites are at elf.rolln.ai.
+- **Content:** the only points are that we reimagined their site, they can use any of it if they want, here is the preview URL, the code is on GitHub and we're happy to help refine it, we'll host it for them for a year for free (at no cost to them), and the other sites are at elf.rolln.ai.
+- **Free hosting offer (every email, from Dec 8, 2026):** offer to host the site for a year for free, at no cost to them. Haydn asked for this on Day 8 so a nonprofit can swap the rebuild in without a hosting bill.
 - **No pressure, every time:** every email says plainly that there's no pressure to use the site. Haydn isn't selling anything; he just wanted to do a little something to give back. This goes in every email, within the 4–6 sentences.
 - **The picture:** always attach or include the desktop first-screen before/after image from `pnpm capture <slug> compare` (`handoff/<slug>-before-after.png`).
 - **Sign-off:** "Haydn."

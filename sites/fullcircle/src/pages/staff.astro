@@ -1,0 +1,53 @@
+---
+// Staff, grouped by team, from src/content/settings/staff.json (their own bios).
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Portrait from '../components/Portrait.astro';
+import staff from '../content/settings/staff.json';
+import { home } from '../lib/site';
+type Person = (typeof staff.people)[number] & { photo?: string };
+const teams = staff.teams.map((t) => ({ name: t, people: (staff.people as Person[]).filter((p) => p.team === t) }));
+const initials = (n: string) => n.split(' ').map((w) => w[0]).join('').slice(0, 2);
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+---
+<Base title="Staff" description="Meet Full Circle of Lake County’s staff: the admin team, the Family Resource Center team, and the youth programs team, most of them bilingual and from Leadville.">
+  <PageHero title={staff.heading} crumb={{ label: 'About Us' }} lede={`“${home.staffLede}”`} photo="staff-cotton-candy-mural" />
+
+  <div class="page-body">
+    <div class="wrap">
+      {teams.map((t) => (
+        <section class="team" aria-labelledby={`team-${slug(t.name)}`}>
+          <h2 id={`team-${slug(t.name)}`}>{t.name}</h2>
+          <ul class="people">
+            {t.people.map((p) => (
+              <li class="person">
+                {p.photo ? (
+                  <Portrait name={p.photo} />
+                ) : (
+                  <div class="portrait portrait-initials" aria-hidden="true"><span>{initials(p.name)}</span></div>
+                )}
+                <h3>{p.name}</h3>
+                <p class="role">{p.role}</p>
+                <p class="contact"><a href={`mailto:${p.email}`}>{p.email}</a></p>
+                {p.about.length > 0 && <p class="role about-lines">{p.about.map((a, i) => <>{i > 0 && <br />}{a}</>)}</p>}
+                {p.bio.length > 0 && (
+                  <details class="bio">
+                    <summary>Read more<span class="sr"> about {p.name}</span></summary>
+                    {p.bio.map((b) => <p>{b}</p>)}
+                  </details>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      <section class="team" aria-labelledby="join-team">
+        <div class="card join-card">
+          <h2 id="join-team">Join the Team!</h2>
+          <div class="btn-row"><a class="btn btn-plain" href="/join-our-team">Job Openings</a> <a class="btn btn-plain" href="/bod">Board of Directors</a></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</Base>

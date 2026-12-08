@@ -1,0 +1,24 @@
+---
+// Where the email forms land after a post: sent, unavailable (no email provider yet), or invalid.
+import Base from '../../../layouts/Base.astro';
+import { FORMS } from '../../../lib/forms';
+import { site } from '../../../lib/site';
+export function getStaticPaths() {
+  return Object.values(FORMS).filter((f) => f.kind === 'email').flatMap((f) => ['sent', 'unavailable', 'invalid'].map((status) => ({ params: { form: f.id, status }, props: { id: f.id, status } })));
+}
+const { id, status } = Astro.props as { id: string; status: string };
+const def = FORMS[id];
+const head = status === 'sent' ? 'Thank you!' : status === 'invalid' ? 'Please check the form' : 'This form isn’t sending yet';
+---
+<Base title={def.title} description={def.title}>
+  <section class="wrap status-page">
+    <p class="crumb">{def.title}</p>
+    <h1 style="font-size: clamp(2rem, 1.4rem + 2vw, 3rem); margin-top: 10px">{head}</h1>
+    <div class="prose">
+      {status === 'sent' && <p>Your entry reached Full Circle.</p>}
+      {status === 'invalid' && <p>Something was missing or didn’t look like an email address. <a href={`${def.page}#${def.id}`}>Go back to the form</a>.</p>}
+      {status === 'unavailable' && <p>Please email <a href={`mailto:${site.email}`}>{site.email}</a> or call <a class="phone" href={`tel:${site.tel}`}>{site.phone}</a> instead.</p>}
+      <p><a href="/">Back to the home page</a></p>
+    </div>
+  </section>
+</Base>

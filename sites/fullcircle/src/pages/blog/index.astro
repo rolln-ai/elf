@@ -1,0 +1,37 @@
+---
+// /blog: Full Circle's "By the Numbers" impact report, with the older posts listed under it.
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Asides from '../../components/Asides.astro';
+const report = (await getEntry('posts', 'by-the-numbers'))!;
+const { Content } = await render(report);
+const posts = (await getCollection('posts')).filter((p) => p.id !== 'by-the-numbers').sort((a, b) => a.data.order - b.data.order);
+---
+<Base title={report.data.title} description={report.data.description} type="article">
+  <PageHero
+    title={report.data.title}
+    crumb={{ label: 'News and events' }}
+    photo={report.data.photo}
+    actions={[{ label: 'Give Monthly', href: '/donate-here', style: 'give' }, { label: 'Become a mentor', href: '/mentor-match', style: 'mentor' }]}
+  />
+  <div class="page-body">
+    <div class="wrap page-grid has-aside">
+      <div>
+        <article class="prose"><Content /></article>
+        <section style="margin-top: 72px" aria-labelledby="more-posts">
+          <h2 id="more-posts" style="font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); margin-bottom: 20px">More from the blog</h2>
+          <div class="card-grid three">
+            {posts.map((p) => (
+              <a class="card card-link" href={`/blog/${p.id}`}>
+                <h3>{p.data.title}</h3>
+                {p.data.description && <p>{p.data.description}</p>}
+              </a>
+            ))}
+          </div>
+        </section>
+      </div>
+      <aside class="aside-stack" aria-label="Ways to help"><Asides items={['give', 'mentor']} /></aside>
+    </div>
+  </div>
+</Base>

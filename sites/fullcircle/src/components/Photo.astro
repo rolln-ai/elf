@@ -1,0 +1,21 @@
+---
+// One of Full Circle's own photos, as AVIF and WebP at responsive sizes.
+// frame: "wide" (4:3 in the red-orange trim), "arch" (3:4 arched window),
+// "plain" (rounded, no frame). Framed photos open larger on click (site.js).
+import { Picture } from 'astro:assets';
+import { photos, alts } from '../lib/photos';
+interface Props { name: string; alt?: string; frame?: 'wide' | 'arch' | 'plain'; sizes?: string; priority?: boolean; class?: string; caption?: string; position?: string }
+const { name, alt, frame = 'wide', sizes = '(max-width: 760px) 92vw, 600px', priority = false, class: cls = '', caption, position } = Astro.props;
+const src = photos[name];
+if (!src) throw new Error(`Photo not found: ${name}`);
+const widths = [400, 640, 900, 1280, 1600].filter((w) => w <= src.width);
+const p = {
+  src, alt: alt ?? alts[name] ?? '', formats: ['avif', 'webp'] as ('avif' | 'webp')[], widths, sizes, quality: 72,
+  loading: priority ? ('eager' as const) : ('lazy' as const), fetchpriority: priority ? ('high' as const) : undefined, decoding: 'async' as const,
+  style: position ? `object-position: ${position}` : undefined,
+};
+---
+<figure class:list={frame === 'plain' ? ['photo', cls] : ['window', `window-${frame}`, cls]}>
+  {frame === 'plain' ? <Picture {...p} /> : <div class="window-frame"><Picture {...p} /></div>}
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

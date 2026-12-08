@@ -1,0 +1,13 @@
+---
+// A round portrait whose rim closes once when it scrolls into view (site.js).
+import { Picture } from 'astro:assets';
+import { photos, alts } from '../lib/photos';
+interface Props { name: string; alt?: string; large?: boolean; position?: string }
+const { name, alt, large = false, position } = Astro.props;
+const src = photos[name];
+if (!src) throw new Error(`Photo not found: ${name}`);
+---
+<div class:list={['portrait', { 'portrait-lg': large }]}>
+  <svg class="rim" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r={large ? 47 : 46.5} pathLength="1" /></svg>
+  <Picture src={src} alt={alt ?? alts[name] ?? ''} formats={['avif', 'webp']} widths={large ? [400, 800] : [240, 480]} sizes={large ? '400px' : '180px'} quality={72} loading="lazy" decoding="async" style={position ? `object-position: ${position}` : undefined} />
+</div>

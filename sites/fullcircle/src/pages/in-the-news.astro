@@ -1,0 +1,24 @@
+---
+// In the News, from src/content/settings/news.json.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import news from '../content/settings/news.json';
+type Item = (typeof news.items)[number] & { author?: string; note?: string };
+---
+<Base title="In the News" description="Full Circle of Lake County in the news: the Leadville Herald Democrat, Colorado Public Radio, the Urban Institute, and the Caring for Colorado Foundation.">
+  <PageHero title="In the News" crumb={{ label: 'News and events' }} lede={news.intro} />
+  <div class="page-body">
+    <div class="wrap">
+      <h2 class="news-head">Full Circle of Lake County in the news</h2>
+      <ul class="list-rows news-list">
+        {(news.items as Item[]).map((n) => (
+          <li>
+            <p class="meta">{n.date} · {n.source}{n.author && <> · {n.author}</>}</p>
+            <h3><a href={n.href} rel="noopener">{n.title}</a></h3>
+            {n.note && <p class="meta">{n.note}</p>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</Base>

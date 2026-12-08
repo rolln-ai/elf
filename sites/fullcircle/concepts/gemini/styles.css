@@ -1,0 +1,1855 @@
+/* Full Circle of Lake County: "The Circle on Seventh"
+   Custom stylesheet for Elf Days Day 8 (Gemini concept) */
+
+:root {
+  /* Surfaces */
+  --snow: #FAF7F2;
+  --snow-bright: #FFFFFF;
+  --clapboard: #EAEDF1;
+  --lilac-wash: #F3EDF7;
+  --dusk: #1F112B;
+
+  /* Ink & rules */
+  --ink: #21132B;
+  --ink-muted: #4E3E59;
+  --ink-soft: #645570;
+  --rule: #D3CADB;
+  --rule-strong: #21132B;
+  --dusk-text: #FAF7F2;
+  --dusk-muted: #D6CBE0;
+
+  /* Brand & building colors */
+  --plum: #5C2774;
+  --plum-deep: #431A56;
+  --vermilion: #B53516;
+  --vermilion-deep: #8F270E;
+  --teal: #165E64;
+  --teal-deep: #0F474C;
+  --gold: #F2C249;
+  --gold-hover: #F7D16B;
+  --gold-deep: #875900;
+
+  /* Mural ribbon flat swatches (decorative only) */
+  --mural-coral: #D84D2C;
+  --mural-gold: #EBB63A;
+  --mural-teal: #2B9298;
+  --mural-lilac: #9A78C8;
+  --mural-plum: #5C2774;
+
+  /* Type */
+  --font-display: "Young Serif", Georgia, "Times New Roman", serif;
+  --font-body: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Geometry */
+  --max-w: 1320px;
+  --gutter: clamp(18px, 4vw, 48px);
+  --r-pill: 999px;
+  --r-frame: 24px;
+  --r-card: 20px;
+  --r-sm: 12px;
+
+  /* Motion */
+  --ease-turn: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background-color: var(--snow);
+  color: var(--ink);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: var(--snow);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--plum);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1.5px;
+}
+
+a:hover {
+  color: var(--plum-deep);
+}
+
+:focus-visible {
+  outline: 3px solid var(--plum);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.section-dusk :focus-visible {
+  outline-color: var(--gold);
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  padding: 12px 18px;
+  background: var(--ink);
+  color: var(--snow-bright);
+  border-radius: var(--r-pill);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 14px;
+}
+
+/* Layout container */
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Typography helpers */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+
+h1 {
+  font-size: clamp(2.15rem, 3.85vw, 3.55rem);
+  line-height: 1.08;
+}
+
+h2 {
+  font-size: clamp(1.85rem, 3vw, 2.75rem);
+  line-height: 1.13;
+}
+
+h3 {
+  font-size: clamp(1.3rem, 1.8vw, 1.55rem);
+  line-height: 1.24;
+}
+
+p {
+  margin: 0;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 14px;
+}
+
+.eyebrow-plum {
+  color: var(--plum);
+}
+
+.eyebrow-vermilion {
+  color: var(--vermilion);
+}
+
+.eyebrow-teal {
+  color: var(--teal);
+}
+
+.eyebrow-gold {
+  color: var(--gold);
+}
+
+.section-intro {
+  font-size: 1.125rem;
+  line-height: 1.62;
+  color: var(--ink-muted);
+  max-width: 58ch;
+  margin-top: 16px;
+}
+
+/* Buttons (rounded per science-led rule 9, flat solid ink borders, zero blurry shadows) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: var(--r-pill);
+  border: 2px solid transparent;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-sm {
+  padding: 9px 16px;
+  font-size: 0.9375rem;
+}
+
+.btn-plum {
+  background-color: var(--plum);
+  color: var(--snow-bright);
+  border-color: var(--plum);
+}
+
+.btn-plum:hover {
+  background-color: var(--plum-deep);
+  border-color: var(--plum-deep);
+  color: var(--snow-bright);
+}
+
+.btn-vermilion {
+  background-color: var(--vermilion);
+  color: var(--snow-bright);
+  border-color: var(--vermilion);
+}
+
+.btn-vermilion:hover {
+  background-color: var(--vermilion-deep);
+  border-color: var(--vermilion-deep);
+  color: var(--snow-bright);
+}
+
+.btn-teal {
+  background-color: var(--teal);
+  color: var(--snow-bright);
+  border-color: var(--teal);
+}
+
+.btn-teal:hover {
+  background-color: var(--teal-deep);
+  border-color: var(--teal-deep);
+  color: var(--snow-bright);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--plum);
+  border-color: var(--plum);
+}
+
+.btn-outline:hover {
+  background-color: var(--plum);
+  color: var(--snow-bright);
+}
+
+.btn-ink-outline {
+  background-color: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.btn-ink-outline:hover {
+  background-color: var(--ink);
+  color: var(--snow-bright);
+}
+
+.btn-gold {
+  background-color: var(--gold);
+  color: var(--ink);
+  border-color: var(--gold);
+}
+
+.btn-gold:hover {
+  background-color: var(--gold-hover);
+  border-color: var(--gold-hover);
+  color: var(--ink);
+}
+
+.btn-dusk-outline {
+  background-color: transparent;
+  color: var(--dusk-text);
+  border-color: var(--dusk-muted);
+}
+
+.btn-dusk-outline:hover {
+  background-color: var(--dusk-text);
+  border-color: var(--dusk-text);
+  color: var(--dusk);
+}
+
+.text-link {
+  font-weight: 700;
+  color: var(--plum);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.text-link:hover {
+  color: var(--plum-deep);
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--snow);
+  border-bottom: 2px solid var(--ink);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 76px;
+  padding-block: 10px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  transition: transform 280ms var(--ease-turn);
+}
+
+.brand:hover .brand-mark {
+  transform: rotate(22deg);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.primary-nav a {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  padding-block: 6px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.primary-nav a:hover {
+  color: var(--plum);
+  border-bottom-color: var(--plum);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.lang-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 13px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--teal);
+  color: var(--teal);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.lang-link:hover {
+  background-color: var(--teal);
+  color: var(--snow-bright);
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border-radius: var(--r-pill);
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.menu-toggle-lines {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  border-top: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+}
+
+.mobile-drawer {
+  border-top: 1px solid var(--rule);
+  background-color: var(--snow-bright);
+}
+
+.mobile-drawer-inner {
+  padding-block: 20px 26px;
+  display: grid;
+  gap: 18px;
+}
+
+.mobile-nav {
+  display: grid;
+  gap: 6px;
+}
+
+.mobile-nav a {
+  display: block;
+  padding: 10px 4px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+}
+
+.mobile-drawer-meta {
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+  display: grid;
+  gap: 4px;
+}
+
+/* =========================================
+   SECTION 1: HERO
+   ========================================= */
+.hero {
+  padding-block: clamp(44px, 5.2vw, 72px) clamp(52px, 6vw, 88px);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5.3fr) minmax(0, 6.7fr);
+  gap: clamp(32px, 4.5vw, 64px);
+  align-items: center;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero-lede {
+  font-size: clamp(1.0625rem, 1.3vw, 1.2rem);
+  line-height: 1.56;
+  color: var(--ink);
+  max-width: 48ch;
+  margin-top: 20px;
+}
+
+.hero-es {
+  margin-top: 14px;
+  padding-left: 14px;
+  border-left: 3px solid var(--teal);
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--teal);
+  font-weight: 500;
+  max-width: 44ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.hero-contact {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.inline-tel {
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.sep {
+  color: var(--vermilion);
+  font-weight: 700;
+}
+
+/* Hero visual composition: rounded aspen frame + bottom-right painted circular medallion */
+.hero-stage {
+  margin: 0;
+}
+
+.hero-media-wrap {
+  position: relative;
+}
+
+.hero-main-frame {
+  border-radius: var(--r-frame);
+  overflow: hidden;
+  border: 2.5px solid var(--ink);
+  background-color: var(--clapboard);
+  aspect-ratio: 4 / 3;
+}
+
+.hero-main-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.hero-medallion {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: clamp(118px, 13.5vw, 182px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid var(--snow);
+  box-shadow: 0 0 0 2.5px var(--plum);
+  background-color: var(--plum);
+}
+
+.hero-medallion img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.hero-caption {
+  margin-top: 12px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  max-width: 58ch;
+}
+
+/* =========================================
+   SECTION 2: CLAPBOARD FRONT DOOR (GET HELP)
+   ========================================= */
+.section-clapboard {
+  position: relative;
+  background-color: var(--clapboard);
+  padding-block: clamp(56px, 6.5vw, 96px);
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+
+/* Echo of 115 E 7th St.'s painted red-orange roof trim */
+.clapboard-trim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background-color: var(--vermilion);
+}
+
+.help-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.help-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.desk-ledger {
+  margin: 32px 0 0;
+  padding: 20px 22px;
+  background-color: var(--snow);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-card);
+  display: grid;
+  gap: 14px;
+}
+
+.desk-row {
+  display: grid;
+  gap: 2px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.desk-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.desk-row dt {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.desk-row dd {
+  margin: 0;
+  font-size: 0.975rem;
+  color: var(--ink);
+}
+
+.help-paths {
+  background-color: var(--snow);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-frame);
+  padding: clamp(24px, 3vw, 40px);
+  display: grid;
+  gap: 0;
+}
+
+.path-item {
+  padding-block: 24px;
+  border-bottom: 1.5px solid var(--rule);
+}
+
+.path-item:first-child {
+  padding-top: 0;
+}
+
+.path-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.path-dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2px solid var(--ink);
+}
+
+.path-dot-vermilion {
+  background-color: var(--vermilion);
+}
+
+.path-dot-teal {
+  background-color: var(--teal);
+}
+
+.path-dot-plum {
+  background-color: var(--plum);
+}
+
+.path-dot-gold {
+  background-color: var(--gold);
+}
+
+.path-item p {
+  color: var(--ink);
+  font-size: 1.02rem;
+}
+
+.path-proof,
+.path-detail {
+  margin-top: 10px;
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+}
+
+.partner-strip {
+  padding-top: 22px;
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+}
+
+.partner-strip strong {
+  color: var(--ink);
+}
+
+/* =========================================
+   SECTION 3: AROUND THE CIRCLE (MEDALLION DIAL)
+   ========================================= */
+.section-circle {
+  padding-block: clamp(64px, 7vw, 108px);
+  background-color: var(--snow);
+}
+
+.circle-intro {
+  max-width: 720px;
+}
+
+.circle-workbench {
+  margin-top: clamp(32px, 4vw, 52px);
+  display: grid;
+  grid-template-columns: minmax(380px, 464px) minmax(0, 1fr);
+  gap: clamp(32px, 4.5vw, 64px);
+  align-items: center;
+}
+
+.dial-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dial-board {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 1 / 1;
+}
+
+.dial-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.dial-track {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 6;
+}
+
+.dial-track-inner {
+  fill: var(--snow-bright);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.dial-pointer {
+  transform-origin: 230px 230px;
+  transform: rotate(0deg);
+  transition: transform 520ms var(--ease-turn);
+}
+
+.dial-arc {
+  fill: none;
+  stroke: var(--plum);
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke 260ms ease;
+}
+
+.dial-pointer-dot {
+  fill: var(--plum);
+  stroke: var(--snow);
+  stroke-width: 2.5;
+  transition: fill 260ms ease;
+}
+
+.dial-board[data-active="middle"] .dial-arc {
+  stroke: var(--teal);
+}
+.dial-board[data-active="middle"] .dial-pointer-dot {
+  fill: var(--teal);
+}
+
+.dial-board[data-active="high"] .dial-arc {
+  stroke: var(--vermilion);
+}
+.dial-board[data-active="high"] .dial-pointer-dot {
+  fill: var(--vermilion);
+}
+
+.dial-board[data-active="mentors"] .dial-arc {
+  stroke: var(--gold-deep);
+}
+.dial-board[data-active="mentors"] .dial-pointer-dot {
+  fill: var(--gold-deep);
+}
+
+.dial-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  pointer-events: none;
+}
+
+.dial-center-logo {
+  width: 52px;
+  height: 52px;
+  transition: transform 520ms var(--ease-turn);
+}
+
+.dial-center-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* Medallion buttons arranged around the ring on desktop */
+.dial-tabs {
+  position: absolute;
+  inset: 0;
+}
+
+.medallion-btn {
+  position: absolute;
+  width: 124px;
+  height: 124px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: transform 220ms var(--ease-turn);
+}
+
+.medallion-btn.pos-top {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.medallion-btn.pos-top:hover {
+  transform: translateX(-50%) translateY(-3px);
+}
+
+.medallion-btn.pos-right {
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+}
+.medallion-btn.pos-right:hover {
+  transform: translateY(-50%) translateX(3px);
+}
+
+.medallion-btn.pos-bottom {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.medallion-btn.pos-bottom:hover {
+  transform: translateX(-50%) translateY(3px);
+}
+
+.medallion-btn.pos-left {
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+.medallion-btn.pos-left:hover {
+  transform: translateY(-50%) translateX(-3px);
+}
+
+.medallion-ring {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: var(--snow-bright);
+  border: 6px solid var(--plum);
+  box-shadow: 0 0 0 2px var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.ring-plum {
+  border-color: var(--plum);
+}
+.ring-teal {
+  border-color: var(--teal);
+}
+.ring-vermilion {
+  border-color: var(--vermilion);
+}
+.ring-gold {
+  border-color: var(--gold);
+}
+
+.medallion-step {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.medallion-title {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-top: 3px;
+}
+
+.medallion-sub {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-top: 3px;
+}
+
+/* Active painted medallion states (all WCAG AAA) */
+.medallion-btn.is-active .ring-plum {
+  background-color: var(--plum);
+}
+.medallion-btn.is-active .ring-teal {
+  background-color: var(--teal);
+}
+.medallion-btn.is-active .ring-vermilion {
+  background-color: var(--vermilion);
+}
+.medallion-btn.is-active .ring-gold {
+  background-color: var(--gold);
+}
+
+.medallion-btn.is-active .ring-plum .medallion-step,
+.medallion-btn.is-active .ring-plum .medallion-title,
+.medallion-btn.is-active .ring-plum .medallion-sub,
+.medallion-btn.is-active .ring-teal .medallion-step,
+.medallion-btn.is-active .ring-teal .medallion-title,
+.medallion-btn.is-active .ring-teal .medallion-sub,
+.medallion-btn.is-active .ring-vermilion .medallion-step,
+.medallion-btn.is-active .ring-vermilion .medallion-title,
+.medallion-btn.is-active .ring-vermilion .medallion-sub {
+  color: var(--snow-bright);
+}
+
+.medallion-btn.is-active .ring-gold .medallion-step,
+.medallion-btn.is-active .ring-gold .medallion-title,
+.medallion-btn.is-active .ring-gold .medallion-sub {
+  color: var(--ink);
+}
+
+.dial-hint {
+  margin-top: 18px;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  text-align: center;
+  max-width: 34ch;
+}
+
+/* Stage panel */
+.stage-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background-color: var(--snow-bright);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-frame);
+  overflow: hidden;
+}
+
+.stage-panel[hidden] {
+  display: none;
+}
+
+.stage-photo {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 2px solid var(--ink);
+  background-color: var(--clapboard);
+}
+
+.stage-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+.stage-body {
+  padding: clamp(22px, 3vw, 34px);
+  display: grid;
+  gap: 14px;
+}
+
+.stage-badge {
+  display: inline-block;
+  justify-self: start;
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.badge-plum {
+  background-color: var(--lilac-wash);
+  color: var(--plum);
+  border: 1.5px solid var(--plum);
+}
+
+.badge-teal {
+  background-color: #E3F2F3;
+  color: var(--teal);
+  border: 1.5px solid var(--teal);
+}
+
+.badge-vermilion {
+  background-color: #FCEBE7;
+  color: var(--vermilion);
+  border: 1.5px solid var(--vermilion);
+}
+
+.badge-gold {
+  background-color: #FBF0CE;
+  color: var(--ink);
+  border: 1.5px solid var(--gold-deep);
+}
+
+.stage-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin-top: 6px;
+}
+
+/* Youth voices bar */
+.youth-voices {
+  margin-top: clamp(32px, 4vw, 48px);
+  padding: 22px 26px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  background-color: var(--snow-bright);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 24px;
+}
+
+.voices-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.voices-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.voices-list li {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  color: var(--plum);
+}
+
+/* =========================================
+   SECTION 4: MENTORING & FREE-THROW STORY
+   ========================================= */
+.section-lilac {
+  background-color: var(--lilac-wash);
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  padding-block: clamp(60px, 6.5vw, 98px);
+}
+
+.mentoring-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 4.5vw, 64px);
+  align-items: start;
+}
+
+.mentor-facts {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding-top: 22px;
+  border-top: 1.5px solid var(--rule);
+}
+
+.mentor-fact-block h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.mentor-fact-block p {
+  font-size: 0.975rem;
+  color: var(--ink-muted);
+}
+
+.mentoring-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.mentor-hours-note {
+  margin-top: 14px;
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+}
+
+.story-card {
+  background-color: var(--snow-bright);
+  border: 2px solid var(--ink);
+  border-top: 8px solid var(--plum);
+  border-radius: var(--r-frame);
+  padding: clamp(24px, 3vw, 38px);
+}
+
+.story-quote {
+  margin: 0;
+}
+
+.story-quote p {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.story-context {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1.5px solid var(--rule);
+  font-size: 0.95rem;
+  line-height: 1.58;
+  color: var(--ink-muted);
+}
+
+/* =========================================
+   SECTION 5: THE PEOPLE BEHIND THE MURAL
+   ========================================= */
+.section-mural {
+  background-color: var(--snow);
+  padding-block: clamp(64px, 7vw, 108px);
+}
+
+.team-header {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 24px 48px;
+  align-items: end;
+}
+
+.team-intro {
+  font-size: 1.0625rem;
+  color: var(--ink-muted);
+  max-width: 46ch;
+}
+
+.mural-grid {
+  margin-top: clamp(30px, 4vw, 48px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.staff-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.staff-frame {
+  border-radius: var(--r-card);
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  aspect-ratio: 3 / 4;
+  background-color: var(--clapboard);
+  transition: transform 200ms var(--ease-turn);
+}
+
+.staff-card:hover .staff-frame {
+  transform: translateY(-3px);
+}
+
+.staff-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.staff-card-place .staff-frame img {
+  object-position: center center;
+}
+
+.staff-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.35;
+}
+
+.staff-card figcaption strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.08rem;
+  color: var(--ink);
+}
+
+.staff-card figcaption span {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.team-footnote {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1.5px solid var(--rule);
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+  max-width: 78ch;
+}
+
+/* =========================================
+   SECTION 6: DEEP MOUNTAIN DUSK (DONATE)
+   ========================================= */
+.section-dusk {
+  position: relative;
+  background-color: var(--dusk);
+  color: var(--dusk-text);
+  padding-block: clamp(68px, 7.5vw, 112px);
+}
+
+/* Flat 5-band mural stripe (solid swatches, never a gradient) */
+.mural-stripe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.mural-stripe span:nth-child(1) { background-color: var(--mural-coral); }
+.mural-stripe span:nth-child(2) { background-color: var(--mural-gold); }
+.mural-stripe span:nth-child(3) { background-color: var(--mural-teal); }
+.mural-stripe span:nth-child(4) { background-color: var(--mural-lilac); }
+.mural-stripe span:nth-child(5) { background-color: var(--mural-plum); }
+
+.dusk-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5.5fr) minmax(0, 6.5fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.section-dusk h2 {
+  color: var(--dusk-text);
+}
+
+.parent-quote {
+  margin: 0;
+  padding: clamp(24px, 3vw, 36px);
+  border: 2px solid #533B66;
+  border-radius: var(--r-frame);
+  background-color: #291838;
+}
+
+.parent-quote-lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.3vw, 2.05rem);
+  line-height: 1.2;
+  color: var(--gold);
+}
+
+.parent-quote-body {
+  margin-top: 16px;
+  font-size: 1.08rem;
+  line-height: 1.62;
+  color: var(--dusk-text);
+}
+
+.parent-quote footer {
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--dusk-muted);
+}
+
+.dusk-body {
+  margin-top: 18px;
+  font-size: 1.08rem;
+  line-height: 1.62;
+  color: var(--dusk-text);
+  max-width: 56ch;
+}
+
+.dusk-body strong {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.dusk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.dusk-legal {
+  margin-top: 18px;
+  font-size: 0.875rem;
+  color: var(--dusk-muted);
+  max-width: 54ch;
+}
+
+/* =========================================
+   SECTION 7: BILINGUAL ACCESS, VALUES & FUNDERS
+   ========================================= */
+.section-values {
+  background-color: var(--snow);
+  padding-block: clamp(64px, 7vw, 104px);
+}
+
+.bilingual-plaque {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 2px solid var(--ink);
+  border-radius: var(--r-frame);
+  background-color: var(--snow-bright);
+  overflow: hidden;
+}
+
+.plaque-col {
+  padding: clamp(24px, 3.2vw, 42px);
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.plaque-es {
+  background-color: #F4F9F9;
+  border-left: 2px solid var(--ink);
+}
+
+.es-statement {
+  font-size: 1.05rem;
+  line-height: 1.58;
+  color: var(--ink);
+}
+
+.es-contact {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--teal);
+  margin-top: 6px;
+}
+
+.values-block {
+  margin-top: clamp(44px, 5vw, 68px);
+}
+
+.values-title {
+  margin-bottom: 24px;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 40px;
+  border-top: 2px solid var(--ink);
+  padding-top: 26px;
+}
+
+.value-item h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.value-item p {
+  font-size: 0.98rem;
+  color: var(--ink-muted);
+}
+
+.funders-block {
+  margin-top: clamp(44px, 5vw, 64px);
+  padding-top: 28px;
+  border-top: 1.5px solid var(--rule);
+}
+
+.funders-list {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--ink);
+  max-width: 88ch;
+}
+
+.equal-opp {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+.site-footer {
+  position: relative;
+  background-color: var(--clapboard);
+  border-top: 2px solid var(--ink);
+  padding-block: clamp(48px, 5.5vw, 76px) 32px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: clamp(32px, 4.5vw, 64px);
+  align-items: start;
+}
+
+.footer-place {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+}
+
+.footer-building {
+  border-radius: var(--r-card);
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  aspect-ratio: 4 / 3;
+}
+
+.footer-building img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.footer-brand strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.15rem;
+}
+
+.footer-address p {
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+  margin-top: 5px;
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.footer-links h3 {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.footer-links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+
+.footer-links a {
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--plum);
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  margin-top: 38px;
+  padding-top: 20px;
+  border-top: 1.5px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+/* =========================================
+   SCROLL REVEAL (safe fallback if JS absent)
+   ========================================= */
+.js-enabled .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms var(--ease-turn), transform 420ms var(--ease-turn);
+}
+
+.js-enabled .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================
+   RESPONSIVE BREAKPOINTS
+   ========================================= */
+@media (max-width: 1120px) {
+  .primary-nav,
+  .header-help,
+  .header-mentor {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .hero-grid,
+  .help-grid,
+  .mentoring-grid,
+  .dusk-grid,
+  .team-header,
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .circle-workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mural-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bilingual-plaque {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .plaque-es {
+    border-left: 0;
+    border-top: 2px solid var(--ink);
+  }
+}
+
+@media (max-width: 720px) {
+  .site-header .container {
+    padding-inline: 14px;
+  }
+
+  .header-inner {
+    min-height: 58px;
+    gap: 8px;
+    padding-block: 8px;
+  }
+
+  .brand {
+    gap: 7px;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+  }
+
+  .brand-name {
+    font-size: 0.98rem;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .lang-link {
+    padding: 5px 9px;
+    font-size: 0.78rem;
+  }
+
+  .header-donate {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+
+  .menu-toggle {
+    padding: 5px 9px;
+    font-size: 0.78rem;
+    gap: 0;
+  }
+
+  .menu-toggle-lines {
+    display: none;
+  }
+
+  .hero {
+    padding-block: 18px 40px;
+  }
+
+  .hero-grid {
+    gap: 18px;
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-size: 1.85rem;
+    line-height: 1.08;
+  }
+
+  .hero-lede {
+    font-size: 0.94rem;
+    line-height: 1.48;
+    margin-top: 10px;
+  }
+
+  .hero-es {
+    font-size: 0.86rem;
+    line-height: 1.42;
+    margin-top: 8px;
+  }
+
+  .hero-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .hero-actions .btn {
+    padding: 10px 10px;
+    font-size: 0.89rem;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .hero-actions .btn:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .hero-contact {
+    margin-top: 11px;
+    font-size: 0.75rem;
+    gap: 4px 8px;
+  }
+
+  .sep-wrap {
+    display: none;
+  }
+
+  .contact-addr {
+    flex-basis: 100%;
+  }
+
+  .hero-main-frame {
+    border-radius: 18px;
+    aspect-ratio: 16 / 11;
+  }
+
+  .hero-medallion {
+    width: 88px;
+    right: 10px;
+    bottom: 10px;
+    border-width: 3.5px;
+  }
+
+  /* On phone, medallions become a crisp 2x2 painted plaque grid */
+  .dial-board {
+    aspect-ratio: auto;
+    max-width: 100%;
+  }
+
+  .dial-ring-svg,
+  .dial-center {
+    display: none;
+  }
+
+  .dial-tabs {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .medallion-btn,
+  .medallion-btn.pos-top,
+  .medallion-btn.pos-right,
+  .medallion-btn.pos-bottom,
+  .medallion-btn.pos-left {
+    position: static;
+    transform: none;
+    width: 100%;
+    height: auto;
+    border-radius: var(--r-card);
+  }
+
+  .medallion-btn:hover {
+    transform: none;
+  }
+
+  .medallion-ring {
+    border-radius: var(--r-card);
+    padding: 14px 10px;
+    min-height: 92px;
+  }
+
+  .mentor-facts,
+  .values-grid,
+  .footer-place,
+  .footer-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .help-buttons,
+  .mentoring-actions,
+  .dusk-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .help-buttons .btn,
+  .mentoring-actions .btn,
+  .dusk-actions .btn {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .mural-grid {
+    gap: 14px;
+  }
+}
+
+/* =========================================
+   PREFERS REDUCED MOTION
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .js-enabled .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .brand:hover .brand-mark,
+  .btn:hover,
+  .staff-card:hover .staff-frame {
+    transform: none;
+  }
+}

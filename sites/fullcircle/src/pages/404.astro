@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/site';
+---
+<Base title="Page not found" description="This page isn’t here." noCanonical>
+  <section class="wrap status-page">
+    <p class="crumb">Page not found</p>
+    <h1 style="font-size: clamp(2rem, 1.4rem + 2vw, 3rem); margin-top: 10px">This page isn’t here.</h1>
+    <div class="prose">
+      <p>Try the <a href="/">home page</a>, or one of these:</p>
+      <ul>
+        <li><a href="/family-resource-center">Get help: the Family Resource Center</a></li>
+        <li><a href="/mentor-match">Become a mentor</a></li>
+        <li><a href="/donate-here">Donate</a></li>
+        <li><a href="/staff">Staff</a></li>
+      </ul>
+      <p>Or call <a class="phone" href={`tel:${site.tel}`}>{site.phone}</a>.</p>
+    </div>
+  </section>
+</Base>

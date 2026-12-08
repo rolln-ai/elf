@@ -1,0 +1,39 @@
+---
+// /blog/<slug>: Full Circle's older blog posts, at their old Squarespace paths.
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Photo from '../../components/Photo.astro';
+import Asides from '../../components/Asides.astro';
+export async function getStaticPaths() {
+  const posts = (await getCollection('posts')).filter((p) => p.id !== 'by-the-numbers');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const others = (await getCollection('posts')).filter((p) => p.id !== post.id).sort((a, b) => a.data.order - b.data.order);
+const href = (id: string) => (id === 'by-the-numbers' ? '/blog' : `/blog/${id}`);
+---
+<Base title={post.data.title} description={post.data.description} type="article">
+  <PageHero title={post.data.title} crumb={{ label: 'Blog', href: '/blog' }} lede={post.data.author ? `By ${post.data.author}` : undefined} />
+  <div class="page-body">
+    <div class="wrap page-grid has-aside">
+      <div>
+        {post.data.photo && <Photo name={post.data.photo} frame="wide" sizes="(max-width: 1100px) 92vw, 700px" class="post-photo" />}
+        <article class="prose" style={post.data.photo ? 'margin-top: 40px' : undefined}><Content /></article>
+        <section style="margin-top: 72px" aria-labelledby="more-posts">
+          <h2 id="more-posts" style="font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); margin-bottom: 20px">More from the blog</h2>
+          <div class="card-grid three">
+            {others.map((p) => (
+              <a class="card card-link" href={href(p.id)}>
+                <h3>{p.data.title}</h3>
+                {p.data.description && <p>{p.data.description}</p>}
+              </a>
+            ))}
+          </div>
+        </section>
+      </div>
+      <aside class="aside-stack" aria-label="Ways to help"><Asides items={['mentor', 'give']} /></aside>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,251 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Portrait from '../components/Portrait.astro';
+import { site, home } from '../lib/site';
+import staff from '../content/settings/staff.json';
+const people = staff.people.filter((p) => p.photo);
+const byName = (n: string) => staff.people.find((p) => p.name === n)!;
+const frc = ['Stacy Contreras', 'Adriana Rodriguez'].map(byName);
+const zulay = byName('Zulay Castrillon');
+const others = staff.people.filter((p) => !p.photo);
+---
+<Base title={site.name} description={site.description}>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="kicker">{home.kicker}</p>
+        <h1 id="hero-title" class="hero-title">{home.headline}</h1>
+        <p class="hero-es" lang="es">{home.headlineEs}</p>
+        <p class="hero-lede">{home.lede}</p>
+        <div class="hero-help">
+          <p class="hero-help-title">Get help</p>
+          <p>Call <a class="phone" href={`tel:${site.tel}`}>{site.phone}</a> or fill out the <a href="/family-resource-center#self-referral">Self Referral Form</a>. “{home.helpQuote}”</p>
+        </div>
+      </div>
+      <Photo name={home.heroPhoto} frame="wide" priority class="hero-window" sizes="(max-width: 1000px) 92vw, 640px" />
+    </div>
+  </section>
+
+  <section class="mission" aria-label="Our mission">
+    <div class="wrap mission-grid">
+      <div lang="en">
+        <p class="mission-label">Our Mission</p>
+        <p>{site.mission}</p>
+      </div>
+      <div lang="es">
+        <p class="mission-label">Nuestra Misión</p>
+        <p>{site.missionEs}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section help" id="help" aria-labelledby="help-title">
+    <div class="wrap help-grid">
+      <div class="help-card">
+        <h2 id="help-title">Get help</h2>
+        <p class="help-sub">Family Resource Center</p>
+        <a class="help-phone" href={`tel:${site.tel}`}>{site.phone}</a>
+        <a class="help-mail" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+
+      <div class="help-body">
+        <p class="lede">“{home.helpLede}”</p>
+        <p style="margin-top: 14px">“{home.helpCallAhead}”</p>
+        <div class="btn-row">
+          <a class="btn btn-help" href="/family-resource-center#self-referral">Fill out the Self Referral Form</a>
+          <a class="btn btn-plain" href={`tel:${site.tel}`}>Call {site.phone}</a>
+        </div>
+
+        <div class="two-lists">
+          <div>
+            <h3><a href="/family-resource-center">Family Resource Center</a></h3>
+            <ul class="dots">{home.frcServices.map((s) => <li>{s}</li>)}</ul>
+          </div>
+          <div>
+            <h3><a href="/immigrant-services">Immigrant Services</a></h3>
+            <ul class="dots">{home.immigrantServices.map((s) => <li>{s}</li>)}</ul>
+          </div>
+        </div>
+
+        <p class="note">“Full Circle of Lake County has staff available to provide all services in both English and Spanish to anyone who requests it.” For another language, write to <a href={`mailto:${site.email}`}>{site.email}</a> and they will set up interpretation.</p>
+        <p class="note">Partner agency staff can <a href="/for-frc-partner-agencies">refer a client to the Family Resource Center</a>.</p>
+      </div>
+
+      <ul class="faces" aria-label="Family Resource Center and Immigrant Services staff">
+        {frc.map((p) => (
+          <li class="face"><Portrait name={p.photo!} /><p><strong>{p.name}</strong> {p.role}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section youth" id="youth" aria-labelledby="youth-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="youth-title">Youth programs</h2>
+        <p>{home.youthIntro}</p>
+      </div>
+
+      <div class="windows">
+        <article class="bay">
+          <Photo name="youth-sledding-tubes" frame="arch" sizes="(max-width: 760px) 92vw, 380px" />
+          <h3>4th and 5th Grade SEL Adventure Groups</h3>
+          <p>Weekly after school and on some Fridays. Transportation and snacks provided. Open to 4th and 5th graders in Lake County referred by a teacher or a social or health care professional, and eligible for Mentor Match.</p>
+          <a class="text-link" href="/mentoring">4th &amp; 5th Grade groups</a>
+          <a class="text-link" href={site.referYouthUrl} rel="noopener">Refer a youth to the mentor program</a>
+        </article>
+
+        <article class="bay bay-low">
+          <Photo name="girls-laughing-on-ice" frame="arch" sizes="(max-width: 760px) 92vw, 380px" />
+          <h3>Middle School Adventure Groups</h3>
+          <p>6th grade, and 7th and 8th grade. Indoor and outdoor recreation, arts and crafts, movie nights, Random Acts of Kindness lessons, kindness projects, and community service. Open to any Lake County student in those grades. Transportation and snacks provided.</p>
+          <a class="text-link" href="/middle-school">Middle school groups</a>
+        </article>
+
+        <article class="bay">
+          <Photo name="youth-group-circle-indoors" frame="arch" sizes="(max-width: 760px) 92vw, 380px" />
+          <h3>High school</h3>
+          <p><strong>W(rec)k-Less</strong>, with activities “from swimming to outdoor sports, from arts &amp; crafts to movie nights.” <strong>Youth Action Squad</strong>, which surveys the community on health and safety and shares findings with school leadership, local government, and law enforcement. <strong>Be Awesome</strong>, a weekly lunchtime leadership group. Open to any Lake County high school student.</p>
+          <a class="text-link" href="/high-school">High school groups</a>
+        </article>
+      </div>
+
+      <div class="answers">
+        <h3 class="answers-q">{home.youthAnswersQuestion}</h3>
+        <ul class="plaques">{home.youthAnswers.map((a) => <li class="plaque">{a}</li>)}</ul>
+        <p class="source">From a youth focus group, in <a href="/blog/program-highlight-youth-development-programs">Program Highlight: Youth Development Programs</a>. <a href="/our-approach">Our approach</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section mentor" id="mentor" aria-labelledby="mentor-title">
+    <div class="wrap mentor-grid">
+      <div class="mentor-intro">
+        <h2 id="mentor-title">Become a mentor</h2>
+        <p class="lede">“{home.mentorLede}”</p>
+        <p>Mentors are matched with 4th and 5th graders from the Adventure Groups. Match pairs “spend about 1 hour per week together.” This year, 30 active mentors showed up week after week, and the first goal in <a href="/blog">Where We’re Going Next</a> is to “Expand mentor training and recruitment to reduce the youth waitlist.”</p>
+        <div class="btn-row">
+          <a class="btn btn-mentor-solid" href="/mentor-match">Become a mentor</a>
+          <a class="btn btn-plain" href="/mentors">The Mentoring Program</a>
+          <a class="btn btn-plain" href="/mentor-hours">Report mentor hours</a>
+        </div>
+      </div>
+
+      <Photo name="youth-hike-summit-rocks" frame="wide" class="mentor-window" sizes="(max-width: 1100px) 92vw, 560px" />
+
+      <div class="story-col">
+        <blockquote class="story" cite="/blog">
+        <p>“{home.story.before}</p>
+        <p class="big">{home.story.steps}</p>
+        <p>{home.story.after}”</p>
+        <footer>From the impact report, <a href="/blog">By the Numbers</a></footer>
+      </blockquote>
+        <div class="face face-inline">
+          <Portrait name={zulay.photo!} />
+          <p><strong>{zulay.name}</strong> {zulay.role}</p>
+        </div>
+      </div>
+
+      <div class="mentor-lists">
+        <div>
+          <h3>What it takes</h3>
+          <ul class="dots">
+            <li>Be at least 18 years of age and pass all agency background checks.</li>
+            <li>“Possess warmth, openness, patience and a willingness to listen.”</li>
+            <li>Commit to being a mentor for at least one year.</li>
+            <li>Meet with youth at least 4–6 hours per month, and keep weekly contact.</li>
+            <li>Take part in at least one mentor training per year.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What Full Circle provides</h3>
+          <ul class="dots">
+            <li>Orientation and training</li>
+            <li>Monthly communication with staff, and mentor support meetings</li>
+            <li>Monthly planned activities</li>
+            <li>Specials at participating establishments</li>
+            <li>Free equipment use from partners</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section families" id="families" aria-labelledby="families-title">
+    <div class="wrap families-grid">
+      <h2 id="families-title">Parenting and family supports</h2>
+      <ol class="board">
+        <li>
+          <h3>Active Parenting Classes</h3>
+          <p>In English and Spanish. Six weeks, usually 5:30–8pm. “Dinner and childcare are provided.”</p>
+        </li>
+        <li>
+          <h3>1:1 Parent Coaching</h3>
+          <p>For parents who have finished a class series.</p>
+        </li>
+        <li>
+          <h3>Growing Great Kids Home Visiting</h3>
+          <p>For families of children from birth to 36 months.</p>
+        </li>
+        <li>
+          <h3>Diaper program</h3>
+          <p>Diapers and baby essentials for Lake County families.</p>
+        </li>
+      </ol>
+      <p class="board-link"><a class="text-link" href="/family-services">Parenting Education</a></p>
+    </div>
+  </section>
+
+  <section class="section staff" id="staff" aria-labelledby="staff-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="staff-title">Our staff</h2>
+        <p class="lede">“{home.staffLede}”</p>
+      </div>
+      <ul class="staff-row">
+        {people.map((p) => <li class="face"><Portrait name={p.photo!} /><p><strong>{p.name}</strong> {p.role}</p></li>)}
+      </ul>
+      {others.length > 0 && <p class="staff-more">Also on the team: {others.map((p, i) => <>{i > 0 && (i === others.length - 1 ? ', and ' : ', ')}{p.name}, {p.role}</>)}.</p>}
+      <p class="staff-links"><a class="text-link" href="/staff">Meet the staff</a> <a class="text-link" href="/join-our-team">Work at Full Circle</a> <a class="text-link" href="/bod">Board of directors</a></p>
+    </div>
+  </section>
+
+  <section class="section give" id="give" aria-labelledby="give-title">
+    <div class="wrap give-grid">
+      <div class="give-body">
+        <h2 id="give-title">{home.giveHeadline}</h2>
+        <blockquote class="give-quote" cite="/donate-here">
+          <p class="big">“{home.giveQuote}”</p>
+          <p>“{home.giveQuoteMore}”</p>
+          <footer>{home.giveQuoteBy}</footer>
+        </blockquote>
+        <p>“Your steady support creates the kind of stability families count on”: diapers when money is tight, trusted adults for local youth, and warm, welcoming spaces that feel like home. This year that meant 57,668 diapers distributed to Lake County families (<a href="/blog">By the Numbers</a>).</p>
+        <p class="gives-day" hidden>Today is Colorado Gives Day. <a href={site.givesUrl} rel="noopener">Schedule My Colorado Gives Gift</a></p>
+        <div class="btn-row">
+          <a class="btn btn-give-light" href="/donate-here">Give a gift</a>
+          <a class="btn btn-outline-light" href={site.givesUrl} rel="noopener">Become a Monthly Supporter</a>
+        </div>
+        <p class="small">“Your gift is processed safely through the Colorado Gives platform, and you’ll receive a tax receipt right away.” Full Circle of Lake County is a registered 501(c)(3).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section visit" id="visit" aria-labelledby="visit-title">
+    <div class="wrap visit-grid">
+      <Photo name="building-front-winter" frame="wide" class="visit-window" sizes="(max-width: 1100px) 92vw, 680px" />
+      <div class="visit-body">
+        <h2 id="visit-title">Visit us</h2>
+        <address>
+          {site.name}<br />
+          {site.street}, {site.city}, {site.region} {site.zip}<br />
+          Mail: {site.mailing}
+        </address>
+        <p><a class="phone" href={`tel:${site.tel}`}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p><strong>Hours</strong><br />{site.hours.map((h) => <>{h.days}: {h.time}<br /></>)}</p>
+        <p><a class="text-link" href={site.mapUrl} rel="noopener">Directions</a> <a class="text-link" href="/calendar-of-events">Calendar of Events</a></p>
+        <Photo name="building-signs-migratory-species" frame="plain" class="signs-photo" caption="The round signs on the front of the building, in English and Spanish." sizes="420px" />
+      </div>
+    </div>
+  </section>
+</Base>

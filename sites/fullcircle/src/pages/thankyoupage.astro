@@ -1,0 +1,16 @@
+---
+// Where Full Circle's Salesforce referral and mentor forms send people after they submit.
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/site';
+---
+<Base title="Thank You!" description="Your form reached Full Circle of Lake County. The Family Resource Center team follows up within two business days.">
+  <section class="wrap status-page">
+    <p class="crumb">Family Resource Center</p>
+    <h1 style="font-size: clamp(2rem, 1.4rem + 2vw, 3rem); margin-top: 10px">Thank You!</h1>
+    <div class="prose">
+      <p>If you submitted either a Self Referral Form or a Partner Agency Staff Referral Form through our Family Resource Center page, it has been received and our team will follow up with you and/or the referred client within two business days.</p>
+      <p>Questions? Call <a class="phone" href={`tel:${site.tel}`}>{site.phone}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      <p><a href="/family-resource-center">Family Resource Center</a> · <a href="/">Home</a></p>
+    </div>
+  </section>
+</Base>

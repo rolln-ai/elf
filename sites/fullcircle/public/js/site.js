@@ -81,7 +81,7 @@
   function applyTheme(t) {
     doc.dataset.theme = t;
     if (themeBtn) themeBtn.setAttribute('aria-pressed', String(t === 'night'));
-    themeMeta.forEach(function (m) { m.setAttribute('content', t === 'night' ? '#12111D' : '#FAF8F4'); });
+    themeMeta.forEach(function (m) { m.setAttribute('content', t === 'night' ? '#16172B' : '#FBF8F2'); });
   }
   applyTheme(doc.dataset.theme || (osDark.matches ? 'night' : 'day'));
   osDark.addEventListener('change', function (e) { if (!saved()) applyTheme(e.matches ? 'night' : 'day'); });
@@ -190,7 +190,7 @@
   onScroll();
 
   /* ---------- each portrait's rim closes once, when it comes into view ---------- */
-  var rims = document.querySelectorAll('.portrait');
+  var rims = document.querySelectorAll('.portrait, .path-ring');
   if (!doc.classList.contains('motion') || !('IntersectionObserver' in window)) {
     doc.classList.remove('motion');
     document.querySelectorAll('.rim circle').forEach(function (c) { c.classList.add('is-done'); });

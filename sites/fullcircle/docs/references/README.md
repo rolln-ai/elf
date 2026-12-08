@@ -41,3 +41,11 @@ Before redesigning, we measured the current build at 1440px:
 5. **Four unmistakable pathways right after the hero (Feeding America, BBBS, WCK):** Present Full Circle's four core paths cleanly in an editorial ruled index or 4-up pathway band: **Get help** (Family Resource Center and Immigrant Services), **Youth programs** (4th grade through high school), **Become a mentor** (mentoring since 1991), and **Give** (Colorado Gives).
 6. **Photography without heavy picture frames (Pentagram, WCK, charity: water):** Drop the chunky 10px orange borders around every photo. Let Full Circle's own vibrant mountain photography (gold aspens, blue ice, rainbow mural portraits) carry the warmth on warm gallery paper (`#FAF8F4`), using the building's red-orange (`#B83B1A`) and logo purple (`#5C2774`) with studio discipline for actions, hairlines, and one rich deep-plum giving band.
 7. **Calm, scannable inner pages (AREA 17, Pentagram, Work & Co):** Apply the same refined typography, generous margins, clean page heroes, hairline-ruled related links (instead of generic boxed card grids), and collapsible long sections (such as staff bios or long reference lists) so inner pages feel just as composed and unhurried.
+
+## What shipped (hybrid)
+
+Haydn reviewed the first pass and found it clear but plain. The final build keeps patterns 1, 2, 4, 5, and 7. It reverses 3 and 6:
+
+- **Type:** Young Serif and Atkinson Hyperlegible Next stay. Young Serif gives the site a local, hand-painted warmth that the editorial serifs lost, and Atkinson is built for legibility.
+- **Photos:** The red-orange window trim from the 7th Street building is back on hero, youth, mentor, and visit photos. The hero sits on the building's grey-blue wall.
+- **New:** The four paths sit in a panel on the hero's lower edge. Each one has a numbered ring in its own color that draws closed as it scrolls into view, the same motion as the staff portraits.

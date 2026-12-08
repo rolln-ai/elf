@@ -4,7 +4,7 @@ metaTitle: Partner Agency Staff Referral Form
 description: Partner agency staff can refer a Lake County client to Full Circle's Family Resource Center with the Partner Agency Staff Referral Form.
 crumb: { label: Family & Immigrant Services }
 lede: Hello, Partner Agency Staff! Thank you for helping clients get connected to Full Circle of Lake County’s Family Resource Center.
-photo: staff-stacy-contreras
+photo: staff-adriana-rodriguez
 photoFrame: arch
 actions:
   - { label: Partner Agency Staff Referral Form, href: "#partner-referral", style: help }

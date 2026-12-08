@@ -9,8 +9,8 @@ import { createHash } from 'node:crypto';
 // site.js is served with a long cache; the query string changes when it does.
 const jsv = createHash('sha256').update(readFileSync('public/js/site.js')).digest('hex').slice(0, 10);
 
-interface Props { title: string; description: string; image?: string; imageAlt?: string; type?: 'website' | 'article'; ld?: Record<string, unknown>[]; lang?: string; preload?: string }
-const { title, description, image = '/og.jpg', imageAlt = 'Young people with their mountain bikes in the gold aspens, beside the Full Circle of Lake County seal and the words “We envision an inclusive community where youth and families thrive.”', type = 'website', ld = [], lang = 'en' } = Astro.props;
+interface Props { title: string; description: string; noCanonical?: boolean; image?: string; imageAlt?: string; type?: 'website' | 'article'; ld?: Record<string, unknown>[]; lang?: string; preload?: string }
+const { title, description, image = '/og.jpg', imageAlt = 'Young people with their mountain bikes in the gold aspens, beside the Full Circle of Lake County seal and the words “We envision an inclusive community where youth and families thrive.”', type = 'website', ld = [], lang = 'en', noCanonical = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
 const home = path === '/';
 const fullTitle = home ? `${site.name} | Youth and family services in Leadville, Colorado` : `${title} | ${site.name}`;
@@ -46,7 +46,7 @@ const graph = home ? [org, website, ...ld] : [org, ...ld];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {!noCanonical && <link rel="canonical" href={canonical} />}
     {!indexable && <meta name="robots" content="noindex, nofollow" />}
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#FBF8F2" media="(prefers-color-scheme: light)" />
@@ -71,7 +71,7 @@ const graph = home ? [org, website, ...ld] : [org, ...ld];
   <body data-hours={JSON.stringify(openHours)} data-gives-day={site.givesDay}>
     <a class="skip" href="#main">Skip to content</a>
     {!indexable && <DemoNote variant="banner" />}
-    <Header />
+    <Header lang={lang} />
     <main id="main" tabindex="-1">
       <slot />
     </main>

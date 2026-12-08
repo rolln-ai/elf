@@ -134,12 +134,18 @@ const others = staff.people.filter((p) => !p.photo);
 
       <Photo name="youth-hike-summit-rocks" frame="wide" class="mentor-window" sizes="(max-width: 1100px) 92vw, 560px" />
 
-      <blockquote class="story" cite="/blog">
+      <div class="story-col">
+        <blockquote class="story" cite="/blog">
         <p>“{home.story.before}</p>
         <p class="big">{home.story.steps}</p>
         <p>{home.story.after}”</p>
         <footer>From the impact report, <a href="/blog">By the Numbers</a></footer>
       </blockquote>
+        <div class="face face-inline">
+          <Portrait name={zulay.photo!} />
+          <p><strong>{zulay.name}</strong> {zulay.role}</p>
+        </div>
+      </div>
 
       <div class="mentor-lists">
         <div>
@@ -161,10 +167,6 @@ const others = staff.people.filter((p) => !p.photo);
             <li>Specials at participating establishments</li>
             <li>Free equipment use from partners</li>
           </ul>
-        </div>
-        <div class="face face-inline">
-          <Portrait name={zulay.photo!} />
-          <p><strong>{zulay.name}</strong> {zulay.role}</p>
         </div>
       </div>
     </div>
@@ -211,7 +213,6 @@ const others = staff.people.filter((p) => !p.photo);
 
   <section class="section give" id="give" aria-labelledby="give-title">
     <div class="wrap give-grid">
-      <div class="give-photo"><Portrait name={home.givePhoto} large /></div>
       <div class="give-body">
         <h2 id="give-title">{home.giveHeadline}</h2>
         <blockquote class="give-quote" cite="/donate-here">
@@ -222,7 +223,7 @@ const others = staff.people.filter((p) => !p.photo);
         <p>“Your steady support creates the kind of stability families count on”: diapers when money is tight, trusted adults for local youth, and warm, welcoming spaces that feel like home. This year that meant 57,668 diapers distributed to Lake County families (<a href="/blog">By the Numbers</a>).</p>
         <p class="gives-day" hidden>Today is Colorado Gives Day. <a href={site.givesUrl} rel="noopener">Schedule My Colorado Gives Gift</a></p>
         <div class="btn-row">
-          <a class="btn btn-give-light" href="/donate-here">Donate</a>
+          <a class="btn btn-give-light" href="/donate-here">Give a gift</a>
           <a class="btn btn-outline-light" href={site.givesUrl} rel="noopener">Become a Monthly Supporter</a>
         </div>
         <p class="small">“Your gift is processed safely through the Colorado Gives platform, and you’ll receive a tax receipt right away.” Full Circle of Lake County is a registered 501(c)(3).</p>

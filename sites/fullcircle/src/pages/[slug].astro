@@ -54,7 +54,7 @@ const calendarSrc = `https://calendar.google.com/calendar/embed?src=${encodeURIC
             <h2 id="related-title" style="font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); margin-bottom: 20px">{d.relatedTitle ?? 'Related'}</h2>
             <div class="card-grid">
               {d.related.map((r) => (
-                <a class="card card-link" href={r.href} rel={/^https?:/.test(r.href) ? 'noopener' : undefined}>
+                <a class="card card-link" href={r.href} rel={/^https?:/.test(r.href) ? 'noopener' : undefined} lang={r.lang} hreflang={r.lang}>
                   <h3>{r.title}</h3>
                   {r.text && <p>{r.text}</p>}
                 </a>

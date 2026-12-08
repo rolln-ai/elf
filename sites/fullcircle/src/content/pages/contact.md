@@ -1,6 +1,6 @@
 ---
 title: Contact
-metaTitle: Contact Full Circle of Lake County
+metaTitle: Contact us
 description: "Call (719) 486-2400, email frc@fullcircleleadville.org, or visit 115 E 7th St., Leadville. Services in English and Spanish."
 crumb: { label: About Us }
 lede: Full Circle of Lake County has staff available to provide all services in both English and Spanish to anyone who requests it.

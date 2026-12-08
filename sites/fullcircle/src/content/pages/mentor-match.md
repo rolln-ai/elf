@@ -7,7 +7,7 @@ lede: When making a match, the Mentor Coordinator considers the interests, perso
 photo: two-boys-thumbs-up
 photoFrame: arch
 actions:
-  - { label: Fill out the form, href: "#mentor-application", style: mentor }
+  - { label: Fill out the form, href: "#mentor-application", style: give }
   - { label: About the Mentoring Program, href: /mentors, style: plain }
 aside: [visit, give]
 form: mentor-application

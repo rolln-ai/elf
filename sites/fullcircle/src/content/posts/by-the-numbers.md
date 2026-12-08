@@ -1,7 +1,7 @@
 ---
 title: By the Numbers
 description: "Full Circle of Lake County’s impact report, by the numbers: youth and mentoring, out-of-school time, the Family Resource Center, parenting education, and where we’re going next."
-photo: youth-hike-summit-rocks
+photo: boy-skating-with-trainer
 order: 0
 ---
 

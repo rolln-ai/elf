@@ -1,11 +1,11 @@
 ---
 title: Full Circle of Lake County en español
-metaTitle: En español
+metaTitle: Nuestra misión, visión y valores
 description: Imaginamos una comunidad inclusiva donde los jóvenes y las familias prosperen. Full Circle of Lake County, Leadville, Colorado.
 lang: es
 crumb: { label: Español }
 lede: Imaginamos una comunidad inclusiva donde los jóvenes y las familias prosperen.
-photo: youth-hike-summit-rocks
+photo: youth-bikes-aspens
 actions:
   - { label: "Llame al (719) 486-2400", href: "tel:+17194862400", style: help }
 aside: [visit]
@@ -13,8 +13,8 @@ alternate: /
 related:
   - { title: Desarrollo juvenil, text: "Grupos Aventura y programas de High School.", href: /desarollo-juvenil }
   - { title: Apoyo de familias e inmigrantes, text: "Servicios de familias y servicios para inmigrantes.", href: /apoyo-de-familias-e-imigrantes }
-  - { title: Family Resource Center, text: "Self Referral Form", href: /family-resource-center }
-  - { title: Immigrant Services, text: "Immigrant Services", href: /immigrant-services }
+  - { title: Family Resource Center, text: "Self Referral Form", href: /family-resource-center, lang: en }
+  - { title: Immigrant Services, text: "Immigrant Services", href: /immigrant-services, lang: en }
 relatedTitle: Programas
 ---
 

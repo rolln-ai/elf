@@ -4,7 +4,8 @@ metaTitle: Family Resource Center and Self Referral Form
 description: Family Goal Planning, Resource Support, Resource Connections, and Financial Assistance in Leadville. Fill out the Self Referral Form or call (719) 486-2400.
 crumb: { label: Family & Immigrant Services }
 lede: The Family Resource Center is Full Circle’s newest addition.
-photo: building-front-winter
+photo: staff-stacy-contreras
+photoFrame: arch
 actions:
   - { label: Fill out the Self Referral Form, href: "#self-referral", style: help }
   - { label: "Call (719) 486-2400", href: "tel:+17194862400", style: plain }

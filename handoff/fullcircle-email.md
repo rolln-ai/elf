@@ -9,7 +9,7 @@ Draft only. Haydn sends it. Written from `templates/handoff-email.md` on Dec 8, 
 
 Hi Full Circle team,
 
-We reimagined Full Circle of Lake County's website as part of a December project for Colorado Front Range nonprofits, using your own words and photos: https://fullcircle.elf.rolln.ai/
+We reimagined Full Circle of Lake County's website as part of a December project for Colorado nonprofits, using your own words and photos: https://fullcircle.elf.rolln.ai/
 
 It opens with your vision in English and Spanish, keeps every page and old link working, rebuilds your referral and mentor forms with the same Salesforce fields so they can drop straight in, and puts Get help, Mentor, and Donate at the top of every page.
 

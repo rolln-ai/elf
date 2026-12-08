@@ -163,7 +163,6 @@ collections:
           - { name: giveQuote, label: "Donate quote (large)", widget: string }
           - { name: giveQuoteMore, label: "Donate quote, the rest", widget: text }
           - { name: giveQuoteBy, label: "Quote by", widget: string }
-          - { name: givePhoto, label: "Donate photo", widget: select, options: [${photoOptions}] }
       - name: staff
         label: "Staff"
         file: ${c}/settings/staff.json

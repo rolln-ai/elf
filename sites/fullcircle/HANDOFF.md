@@ -9,8 +9,8 @@ A volunteer-built rebuild of https://www.fullcircleleadville.org/ for Elf Days, 
 ## What changed
 
 - **Design: the calm Opus concept** ([concepts/opus-2030/](concepts/opus-2030/)). Warm paper, Full Circle's own seal and colors, their photos of youth, mentors, and families, and quiet motion that respects reduced-motion settings. The home headline is their vision ("We envision an inclusive community where youth and families thrive."), with the Spanish vision under it.
-- **People first.** Every first screen leads with Full Circle's own photos of people. Get help, Mentor, and Donate sit in the header at every width, and again in a dock on phones.
-- **Bilingual.** The Spanish pages (`/nuestros-valores`, `/desarollo-juvenil`, `/apoyo-de-familias-e-imigrantes`) are kept at their old paths, linked from an Español link in the header, and marked `lang="es"`.
+- **People first.** First screens lead with Full Circle's own photos of people: kids on their bikes on the home page, Stacy Contreras on the Family Resource Center page, Adriana Rodriguez for partner agencies, and staff in front of their mural. Get help, Mentor, and Donate sit in the header at every width, and again in a dock on phones.
+- **Bilingual.** The Spanish pages (`/nuestros-valores`, `/desarollo-juvenil`, `/apoyo-de-familias-e-imigrantes`) are kept at their old paths, linked from an Español link in the header (it reads English on the Spanish pages), and marked `lang="es"`.
 - **Open now.** The header says whether the office is open, from the hours in `site.json` (Mountain Time).
 - **Colorado Gives Day.** A Gives Day note shows on the home and Donate pages only on the date in `site.json` (`givesDay`, Dec 8, 2026), in Mountain Time. It hides itself afterward, so nothing needs a redeploy.
 - **All of Full Circle's content is kept**, in their words: 20 program and about pages, the staff page with all nine bios, the board, the financial audit, the four blog posts, In the News, Donate, Join the Community, and the thank-you page.
@@ -126,6 +126,7 @@ Full Circle's own words are kept as written, including these. Each is a one-line
 - **Hours.** The footer and the header's open-now status use the site-wide hours: Monday to Thursday 8:00am to 4:00pm, Friday closed. The Family Resource Center pages list different hours (Monday, Tuesday, and Thursday 8 to 4, Wednesday 11 to 4, Friday 8 to 2), and those pages keep them. Which is current?
 - **Email forms.** Where should newsletter sign-ups and General Interest entries go: an inbox, Mailchimp, or Salesforce?
 - **News PDFs.** If Full Circle still has the six PDFs, they can go back under `public/s/` at their old paths and the redirects can come out.
+- **Spanish labels.** On the Spanish pages, the header buttons (Get help, Become a mentor, Donate), Menu, and the open-now note are still in English. What wording would Full Circle's bilingual staff use? We didn't want to machine-translate them.
 - **Staff without photos.** Linda Leal and Maira Martinez have no photo on the old site, so their cards show initials.
 
 ## Checks
@@ -136,8 +137,8 @@ Full Circle's own words are kept as written, including these. Each is a one-line
 | Redirects | 53 of 53, 0 failures ([docs/redirect-check.md](docs/redirect-check.md)) |
 | Links | Every internal link resolves; every external link answers (CPR's article is behind a Cloudflare bot check, fine in a browser) |
 | axe-core 4.11.0 | 0 violations at any impact on 31 pages at 390 and 1440 ([docs/axe.json](docs/axe.json)) |
-| Design review | [docs/design-review.md](docs/design-review.md) |
-| Security review | [docs/security-review.md](docs/security-review.md) |
+| Design review | 2 high, 6 medium, 8 low; all fixed except D6 (waits on DNS) and D7's Spanish labels (waits on Full Circle). [docs/design-review.md](docs/design-review.md) |
+| Security review | 0 high, 1 medium, 7 low, 3 info; all fixed or accepted. [docs/security-review.md](docs/security-review.md) |
 
 ## Files
 

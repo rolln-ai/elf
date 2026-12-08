@@ -2,7 +2,7 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 const link = z.object({ label: z.string(), href: z.string(), style: z.enum(['help', 'mentor', 'give', 'plain']).default('plain') });
-const card = z.object({ title: z.string(), text: z.string().optional(), href: z.string() });
+const card = z.object({ title: z.string(), text: z.string().optional(), href: z.string(), lang: z.enum(['en', 'es']).optional() });
 
 // One Markdown file per page at its old Squarespace path: src/content/pages/<path>.md
 const pages = defineCollection({

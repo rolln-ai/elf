@@ -112,6 +112,7 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
 .theme-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
 .theme-btn path { fill: currentColor; stroke: none; }
 .theme-btn:hover .theme-label { text-decoration: underline; text-underline-offset: 3px; }
+.theme-btn[aria-pressed="true"] .theme-label::after { content: " on"; }
 
 @media (max-width: 559px) {
   .utility-row > p:first-child .lbl, .open-more { display: none; }
@@ -143,10 +144,13 @@ html:not(.js) .nav { display: block; }
 /* Below 1400px the menu is one long list: every group open, its button a plain heading. */
 .nav-groups { display: grid; }
 .nav-group { border-bottom: 1px solid var(--line); padding-block: 12px; }
+.nav-heading {
+  margin: 0 0 4px; color: var(--ink-soft); font: 700 0.8125rem/1.4 var(--sans);
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
 .nav-toggle {
-  display: flex; align-items: center; gap: 8px; width: 100%; padding: 0; margin: 0 0 4px;
-  background: none; border: 0; color: var(--ink-soft); font: 700 0.8125rem/1.4 var(--sans);
-  letter-spacing: 0.1em; text-transform: uppercase; cursor: default; pointer-events: none;
+  display: none; align-items: center; gap: 8px; padding: 0; margin: 0;
+  background: none; border: 0; font: 700 1rem/1.4 var(--sans);
 }
 .nav-toggle svg { display: none; width: 12px; height: 8px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 .nav-title { display: none; }
@@ -190,9 +194,10 @@ html:not(.js) .nav { display: block; }
   .nav, .nav.is-open { display: block; padding: 0; justify-self: center; }
   .nav-groups { display: flex; gap: 6px; }
   .nav-group { position: relative; border: 0; padding: 0; }
+  .nav-heading { display: none; }
   .nav-toggle {
-    width: auto; margin: 0; padding: 10px 10px; border-radius: 999px; pointer-events: auto; cursor: pointer;
-    color: var(--ink); font-size: 1rem; letter-spacing: 0; text-transform: none; white-space: nowrap;
+    display: flex; padding: 10px 10px; border-radius: 999px; cursor: pointer;
+    color: var(--ink); white-space: nowrap;
   }
   .nav-toggle svg { display: block; transition: rotate 0.2s ease; }
   .nav-toggle:hover, .nav-group.is-here .nav-toggle { color: var(--link); }
@@ -245,7 +250,18 @@ html:not(.js) .nav { display: block; }
 .hero-help { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); max-width: 48ch; }
 .hero-help-title { font-family: var(--serif); font-size: 1.4rem; line-height: 1.1; margin-bottom: 6px; }
 .phone { font-weight: 700; white-space: nowrap; }
-@media (max-width: 759px) { .hero-lede { display: none; } }
+/* Phones: the headline, then the kids, then how to get help. The header already names Full Circle. */
+@media (max-width: 759px) {
+  .hero { padding-block: 22px 36px; }
+  .hero-grid { gap: 0; }
+  .hero-text { display: contents; }
+  .hero .kicker, .hero-lede { display: none; }
+  .hero-title { order: 1; margin-top: 0; }
+  .hero-es { order: 2; }
+  .hero-window { order: 3; margin-top: 18px; }
+  .hero-window .window-frame img { aspect-ratio: 16 / 10; }
+  .hero-help { order: 4; }
+}
 @media (min-width: 1000px) {
   .hero { padding-block: 64px 72px; }
   .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 64px; }
@@ -295,6 +311,8 @@ h3 { font-size: 1.35rem; }
 @media (min-width: 760px) { .two-lists { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1100px) {
   .help-grid { grid-template-columns: 320px minmax(0, 1fr) 180px; column-gap: 56px; align-items: start; }
+  /* The phone and email stay in view while the reader scans the services beside them. */
+  .help-card { position: sticky; top: 24px; }
   .faces { grid-template-columns: 1fr; gap: 28px; }
 }
 
@@ -334,24 +352,30 @@ h3 { font-size: 1.35rem; }
 .face-inline { display: flex; align-items: center; gap: 18px; text-align: left; }
 .face-inline .portrait { width: 112px; flex: none; margin: 0; }
 .face-inline p { margin: 0; }
-@media (min-width: 760px) { .mentor-lists { grid-template-columns: 1fr 1fr; } .face-inline { grid-column: 1 / -1; } }
+@media (min-width: 760px) { .mentor-lists { grid-template-columns: 1fr 1fr; } }
+.story-col { display: grid; gap: 32px; align-self: start; }
 @media (min-width: 1100px) {
   .mentor-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "intro window" "story lists"; column-gap: 64px; row-gap: 56px; align-items: start; }
   .mentor-intro { grid-area: intro; }
   .mentor-window { grid-area: window; }
-  .story { grid-area: story; }
+  .story-col { grid-area: story; }
   .mentor-lists { grid-area: lists; }
 }
 
 /* ---------- families ---------- */
 
 .families-grid { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
-.board { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
-.board li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; }
-.board h3 { font-size: 1.25rem; }
-.board p { margin-top: 6px; color: var(--ink-soft); }
+/* Four programs as ruled rows, each numbered in a small round plaque like the signs on the building. */
+.board { display: grid; column-gap: 40px; grid-template-columns: minmax(0, 1fr); counter-reset: program; border-top: 1px solid var(--line); }
+.board li { counter-increment: program; display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 16px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.board li::before {
+  content: counter(program); grid-row: span 2; width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center; border: 2px solid var(--trim); color: var(--ink); font: 700 1rem/1 var(--serif);
+}
+.board h3 { font-size: 1.25rem; align-self: center; }
+.board p { margin-top: 4px; color: var(--ink-soft); grid-column: 2; }
 .board-link .text-link { margin-top: 0; }
-@media (min-width: 760px) { .board { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 760px) { .board { grid-template-columns: 1fr 1fr; } .board li:nth-child(2) { border-top: 0; } }
 @media (min-width: 1100px) {
   .families-grid { grid-template-columns: 320px minmax(0, 1fr); column-gap: 56px; align-items: start; }
   .board-link { grid-column: 2; }
@@ -375,7 +399,6 @@ h3 { font-size: 1.35rem; }
 .give :focus-visible { outline-color: var(--gold); }
 .give-grid { display: grid; gap: 36px; grid-template-columns: minmax(0, 1fr); }
 .give h2 { color: #FBF7EF; }
-.give-photo .portrait-lg { max-width: 400px; width: 100%; }
 .give .rim circle { stroke: var(--gold); }
 .give-quote { margin-top: 26px; padding-left: 22px; border-left: 3px solid var(--gold); }
 .give-quote .big { font-family: var(--serif); font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.4rem); line-height: 1.12; color: var(--gold); }
@@ -384,7 +407,8 @@ h3 { font-size: 1.35rem; }
 .give-body > p { margin-top: 22px; max-width: 62ch; }
 .gives-day { font-weight: 700; }
 .give .small { margin-top: 18px; color: #E9DFF0; }
-@media (min-width: 1100px) { .give-grid { grid-template-columns: 400px minmax(0, 1fr); column-gap: 72px; align-items: center; } }
+/* The parent's words stand on their own: no photo beside them, so no face is read as the speaker. */
+.give-body { max-width: 760px; margin-inline: auto; }
 
 /* ---------- visit ---------- */
 
@@ -499,6 +523,7 @@ main:focus { outline: none; }
 .page-hero .lede { margin-top: 16px; max-width: 56ch; }
 .page-hero .btn-row { margin-top: 22px; }
 .page-hero .window { max-width: 560px; }
+.page-hero .window-frame img { max-height: min(70vh, 620px); }
 .page-hero-es { margin-top: 10px; font-family: var(--serif); font-size: 1.15rem; color: var(--ink-soft); }
 @media (min-width: 1000px) {
   .page-hero { padding-block: 56px 64px; }
@@ -533,6 +558,15 @@ main:focus { outline: none; }
 .prose strong { font-weight: 700; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 0.9688rem; }
 .prose th, .prose td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.prose td a { overflow-wrap: anywhere; }
+/* Narrow screens and high zoom: each row becomes a short stacked card (name, role, email). */
+@media (max-width: 699px) {
+  .prose table, .prose tbody, .prose tr, .prose td { display: block; }
+  .prose thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .prose tr { padding-block: 10px; border-bottom: 1px solid var(--line); }
+  .prose td { padding: 2px 0; border: 0; }
+  .prose td:first-child { font-weight: 700; }
+}
 
 /* Cards: hairline, no shadow. */
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 26px; }

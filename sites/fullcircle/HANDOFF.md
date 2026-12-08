@@ -61,8 +61,9 @@ Every form on the old site is rebuilt here. The three Salesforce forms keep **th
 | Mentor Hours & Activities | [/mentor-hours](https://fullcircle.elf.rolln.ai/mentor-hours) | Full Circle's Salesforce site | Live link |
 | Donate | [/donate-here](https://fullcircle.elf.rolln.ai/donate-here) | Colorado Gives | Live links |
 
-- **Why the Salesforce forms are off on the preview:** so no test entry from a demo ever reaches Full Circle's Salesforce. Each form shows a short note with Full Circle's phone, email, and a link to the same form on fullcircleleadville.org. Set `FORMS_LIVE=1` at cutover to switch them on. After a submission, Salesforce sends people to `/thankyoupage` on whatever `SITE_URL` is.
+- **Why the Salesforce forms are off on the preview:** so no test entry from a demo ever reaches Full Circle's Salesforce. While off, the page has no Salesforce address or org id at all, and each form shows a short note with Full Circle's phone, email, and a link to the same form on fullcircleleadville.org. Set `FORMS_LIVE=1` at cutover to switch them on. After a submission, Salesforce sends people to `/thankyoupage` on whatever `SITE_URL` is, so the build refuses `FORMS_LIVE=1` unless `SITE_URL` is Full Circle's own domain. These forms carry sensitive answers and go straight to Salesforce, never through this site. Salesforce's Web-to-Lead spam filter or reCAPTCHA is worth turning on.
 - **The two email forms** need an email service, because Squarespace handled them before. Set `RESEND_API_KEY` (or `SENDGRID_API_KEY`), `FORMS_FROM` (a sender on a domain verified with that service), and optionally `FORMS_TO` (defaults to frc@fullcircleleadville.org). Without a key, a submission lands on a page that gives Full Circle's email and phone instead. Both forms have a hidden honeypot field for spam bots.
+- **Spam protection on the email forms:** the Vercel project has a firewall rule, "Rate limit form posts", that allows 5 posts to `/api/forms/` per 10 minutes from one IP address and refuses the rest. **Don't set an email key on any project that lacks this rule.** If the site moves to another Vercel project, add the same rule there first. Anyone can type any address into the newsletter form, and it only emails staff, so confirm with a new subscriber (or use the list tool's double opt-in) before adding them.
 - If Full Circle uses Mailchimp or Constant Contact for the newsletter, the newsletter form can post there instead. Tell whoever maintains the site.
 
 ## Deploy
@@ -95,12 +96,12 @@ vercel deploy --prebuilt --prod --scope rolln
 
 ## Own the CMS and auth
 
-`src/pages/admin/config.yml.ts` reads `CMS_REPO`, `CMS_BRANCH`, and `CMS_PATH_PREFIX`. `src/pages/api/auth.ts` and `src/pages/api/callback.ts` run GitHub OAuth for Decap. Full Circle needs its own GitHub repository (copy this folder into it) and a GitHub OAuth app whose callback is `https://<domain>/api/callback`, with `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` set in Vercel. Anyone with write access to that repository can publish. The demo is deliberately not pointed at the shared Elf Days repository.
+`src/pages/admin/config.yml.ts` reads `CMS_REPO`, `CMS_BRANCH`, and `CMS_PATH_PREFIX`. `src/pages/api/auth.ts` and `src/pages/api/callback.ts` run GitHub OAuth for Decap. Full Circle needs its own GitHub repository (copy this folder into it; its `.gitignore` keeps `.vercel/` and `.env` files out) and a GitHub OAuth app whose callback is `https://<domain>/api/callback`, with `CMS_REPO`, `GITHUB_CLIENT_ID`, and `GITHUB_CLIENT_SECRET` set in Vercel. Sign-in stays off until all three are set. [.env.example](.env.example) lists every setting by name. Only images and PDFs may go in `public/media/uploads/`; the build stops on anything else. Anyone with write access to that repository can publish. The demo is deliberately not pointed at the shared Elf Days repository.
 
 ## Cutover
 
-1. Point `fullcircleleadville.org` and `www` at the Vercel project.
-2. Set `SITE_URL=https://www.fullcircleleadville.org`, `INDEXABLE=1`, and `FORMS_LIVE=1`, plus the email form keys above, and rebuild. That removes the robots meta, the demo banner, and the About this preview note, and switches the Salesforce forms on.
+1. Point `fullcircleleadville.org` and `www` at the Vercel project. The site sends HSTS with `includeSubDomains`, so before pointing the bare domain here, check that every fullcircleleadville.org subdomain serves HTTPS.
+2. Set `SITE_URL=https://www.fullcircleleadville.org`, `INDEXABLE=1`, and `FORMS_LIVE=1`, plus the email form keys above (after the firewall rule is in place), and rebuild. That removes the robots meta, the demo banner, and the About this preview note, and switches the Salesforce forms on.
 3. Remove the two `X-Robots-Tag` header rules in `vercel.json` (they match only the demo hosts, so this is tidying). `robots.txt` and the sitemap follow `SITE_URL` on their own.
 4. Submit one test entry on each form and check it arrives.
 5. Submit `/sitemap-index.xml` in Google Search Console.
@@ -133,6 +134,8 @@ Full Circle's own words are kept as written, including these. Each is a one-line
 | --- | --- |
 | Copy check | `pnpm build`: 0 findings |
 | Redirects | 53 of 53, 0 failures ([docs/redirect-check.md](docs/redirect-check.md)) |
+| Links | Every internal link resolves; every external link answers (CPR's article is behind a Cloudflare bot check, fine in a browser) |
+| axe-core 4.11.0 | 0 violations at any impact on 31 pages at 390 and 1440 ([docs/axe.json](docs/axe.json)) |
 | Design review | [docs/design-review.md](docs/design-review.md) |
 | Security review | [docs/security-review.md](docs/security-review.md) |
 

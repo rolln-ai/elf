@@ -1,6 +1,6 @@
 // Receives the two forms that Squarespace used to handle (newsletter sign-up
 // and General Interest) and emails them to Full Circle. The Salesforce forms
-// never come here: they post straight to Salesforce. See docs/forms-inventory.md.
+// never come here: they post straight to Salesforce. See HANDOFF.md, "Forms and embeds".
 //
 // Environment (set in the Vercel project, never in the repo):
 //   RESEND_API_KEY    or SENDGRID_API_KEY: the email provider key.
@@ -14,8 +14,12 @@ import { FORMS, allFields } from '../../../lib/forms';
 export const prerender = false;
 
 const env = (k: string) => (process.env[k] ?? (import.meta.env as Record<string, string | undefined>)[k] ?? '').trim();
-const oneLine = (s: string) => s.replace(/[\r\n]+/g, ' ').trim();
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// One line of plain text: control characters (C0, DEL, C1) and Unicode line
+// and paragraph separators become spaces.
+const oneLine = (s: string) => s.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ').trim();
+// A single plain address (no lists, display names, or brackets), at most 254 characters.
+const EMAIL = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
+const isEmail = (s: string) => s.length <= 254 && EMAIL.test(s);
 
 function back(form: string, status: 'sent' | 'unavailable' | 'invalid') {
   return new Response(null, { status: 303, headers: { Location: `/forms/${form}/${status}`, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
@@ -78,10 +82,13 @@ export const POST: APIRoute = async ({ params, request }) => {
   if (String(data.get('website') ?? '').trim()) return back(def.id, 'sent');
 
   const lines: string[] = [];
+  let replyTo: string | undefined;
   for (const f of allFields(def)) {
-    const v = oneLine(String(data.get(f.name) ?? '')).slice(0, f.maxLength ?? 500);
+    const raw = oneLine(String(data.get(f.name) ?? ''));
+    if (f.type === 'email' && raw && !isEmail(raw)) return back(def.id, 'invalid');
+    const v = raw.slice(0, f.maxLength ?? 500);
     if (f.required && !v) return back(def.id, 'invalid');
-    if (f.type === 'email' && v && !EMAIL.test(v)) return back(def.id, 'invalid');
+    if (f.type === 'email' && v && !replyTo) replyTo = v;
     if (v) lines.push(`${f.label}: ${v}`);
   }
 
@@ -89,8 +96,6 @@ export const POST: APIRoute = async ({ params, request }) => {
   const to = env('FORMS_TO') || 'frc@fullcircleleadville.org';
   if (!from || !(env('RESEND_API_KEY') || env('SENDGRID_API_KEY'))) return back(def.id, 'unavailable');
 
-  const submitter = oneLine(String(data.get('email') ?? ''));
-  const replyTo = EMAIL.test(submitter) ? submitter : undefined;
   const ok = await send({ to, from, replyTo, subject: `Website: ${def.title}`, text: `${def.title}\n\n${lines.join('\n')}\n` });
   return back(def.id, ok ? 'sent' : 'unavailable');
 };

@@ -10,8 +10,8 @@ const cls = { help: 'btn-help', mentor: 'btn-mentor', give: 'btn-give', plain: '
     <div>
       {crumb && <p class="crumb">{crumb.href ? <a href={crumb.href}>{crumb.label}</a> : crumb.label}</p>}
       <h1>{title}</h1>
-      {lede && <p class="lede" set:html={lede} />}
-      {ledeEs && <p class="page-hero-es" lang="es" set:html={ledeEs} />}
+      {lede && <p class="lede">{lede}</p>}
+      {ledeEs && <p class="page-hero-es" lang="es">{ledeEs}</p>}
       <slot />
       {actions.length > 0 && (
         <div class="btn-row">

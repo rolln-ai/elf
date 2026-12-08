@@ -54,6 +54,7 @@ export const GET: APIRoute = async ({ url, request }) => {
   try {
     const res = await fetch('https://github.com/login/oauth/access_token', {
       method: 'POST',
+      signal: AbortSignal.timeout(10_000),
       headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
       body: JSON.stringify({
         client_id: clientId,

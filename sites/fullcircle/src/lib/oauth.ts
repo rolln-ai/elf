@@ -12,7 +12,10 @@ export function oauthConfig() {
   // repository is private: that token can then reach every private repo the
   // editor can, and Decap keeps it in the browser's localStorage.
   const scope = env('GITHUB_OAUTH_SCOPE') || 'public_repo';
-  return { clientId, clientSecret, scope, configured: Boolean(clientId && clientSecret) };
+  // Sign-in stays off until CMS_REPO names Full Circle's own repository, so an
+  // OAuth app can never be pointed at the placeholder repository by mistake.
+  const repo = env('CMS_REPO');
+  return { clientId, clientSecret, scope, configured: Boolean(clientId && clientSecret && repo) };
 }
 
 export function randomState(): string {
@@ -32,7 +35,13 @@ export function readCookie(header: string | null, name: string): string {
   if (!header) return '';
   for (const part of header.split(';')) {
     const [k, ...v] = part.trim().split('=');
-    if (k === name) return decodeURIComponent(v.join('='));
+    if (k === name) {
+      try {
+        return decodeURIComponent(v.join('='));
+      } catch {
+        return '';
+      }
+    }
   }
   return '';
 }

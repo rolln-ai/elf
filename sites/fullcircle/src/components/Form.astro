@@ -25,15 +25,16 @@ const rows = (fields: F[]) => {
 ---
 <section class="form-wrap" id={def.id} aria-labelledby={`${def.id}-title`}>
   <h2 id={`${def.id}-title`}>{title ?? def.title}</h2>
-  {intro && <p class="lede" style="margin-top: 10px; max-width: 62ch" set:html={intro} />}
+  {intro && <p class="lede" style="margin-top: 10px; max-width: 62ch">{intro}</p>}
   {off && (
     <div class="form-off" role="note">
       <p><strong>This preview doesn’t send forms.</strong> The form below is Full Circle’s real {def.title}, rebuilt with the same questions. On the preview it’s switched off so test entries never reach Full Circle.</p>
       <p>To reach Full Circle now, call <a class="phone" href={`tel:${site.tel}`}>{site.phone}</a>, email <a href={`mailto:${site.email}`}>{site.email}</a>, or use the form on <a href={new URL(def.page.replace(/^\//, ''), site.officialUrl).href}>fullcircleleadville.org</a>.</p>
     </div>
   )}
-  <form class="form" action={sf ? salesforceAction : `/api/forms/${def.id}`} method="POST" accept-charset="UTF-8" style="margin-top: 22px">
-    {hidden.map(([k, v]) => <input type="hidden" name={k} value={v} />)}
+  {/* Switched off: no Salesforce action and no org id in the page, so nothing can post a lead from the preview. */}
+  <form class="form" action={off ? undefined : sf ? salesforceAction : `/api/forms/${def.id}`} method={off ? undefined : 'POST'} accept-charset="UTF-8" style="margin-top: 22px">
+    {!off && hidden.map(([k, v]) => <input type="hidden" name={k} value={v} />)}
     {!sf && <div class="hp" aria-hidden="true"><label for={fid('website')}>Leave this empty</label><input id={fid('website')} type="text" name="website" tabindex="-1" autocomplete="off" /></div>}
     <fieldset disabled={off}>
       {def.groups.map((g) => (

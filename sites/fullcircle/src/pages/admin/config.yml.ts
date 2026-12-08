@@ -9,7 +9,7 @@ const env = (k: string, d = '') => (process.env[k] ?? import.meta.env[k] ?? d) a
 export const GET: APIRoute = ({ site }) => {
   // Placeholder on purpose: the demo must never point the CMS at the shared
   // Elf Days repo. Full Circle sets CMS_REPO to its own repository (HANDOFF.md).
-  const repo = env('CMS_REPO', 'YOUR-GITHUB-ORG/fullcircle-site');
+  const repo = env('CMS_REPO', 'CMS_REPO_NOT_SET/fullcircle-site');
   const branch = env('CMS_BRANCH', 'main');
   const p = env('CMS_PATH_PREFIX', '').replace(/^\/+/, '').replace(/\/?$/, '/').replace(/^\/$/, '');
   const base = (site?.origin ?? 'http://localhost:4321').replace(/\/$/, '');

@@ -40,11 +40,11 @@ Each pattern that shows up is a design-review finding. It is **high** severity i
 
 ### Required instead
 
-Lead with imagery, scrolling, and clear calls to action. This is the direction Haydn approved on Day 8 (see `docs/LESSONS_LEARNED.md`, "Day 8"):
+Lead with imagery, scrolling, and clear calls to action. These are the principles Haydn approved on Day 8 (see `docs/LESSONS_LEARNED.md`, "Day 8"). They are not a template. **Every site must look and feel different** from every earlier day: its own layout, type, palette, and motion, drawn from that organization's people, place, and brand. If a new site could pass for Full Circle with the photos swapped, it has failed the brief.
 
 - **The headline says what the organization does,** in its own words. Don't lead with the organization's name or its vision statement.
 - **Real photography carries the page:** full-bleed photos of the organization's own people and places. On phones, keep text off faces by showing the photo first and the copy below it on a solid brand color.
-- **Scroll-driven motion tied to the content,** for example a hero zoom, words lighting up as they're read, cards that stack, photo rows that drift, and parallax. Keep it CSS-only and behind `prefers-reduced-motion`.
+- **Scroll-driven motion invented for this site's content.** Day 8's hero zoom, word light-up, stacking cards, drifting rows, and parallax were right for Full Circle. They are examples, not a kit to reuse. Keep it CSS-only and behind `prefers-reduced-motion`.
 - **One solid button per block,** plus one or two text links. The header and phone dock hold only the top one or two actions.
 - **Keep the brand's display face and colors.** A neutral, hairline editorial look read as "boring."
 
@@ -120,7 +120,7 @@ On the hub, `src/components/OpenSourceNote.astro` renders this from the day's `r
 - **No pressure, every time:** every email says plainly that there's no pressure to use the site. Haydn isn't selling anything; he just wanted to do a little something to give back. This goes in every email, within the 4–6 sentences.
 - **The picture:** attach the day's two X cards as JPEGs (`<Org> website, before.jpg` and `<Org> website, after.jpg`), as on Day 8. If the cards aren't made yet, attach the compare image from `pnpm capture <slug> compare` (`handoff/<slug>-before-after.png`).
 - **Sign-off:** "Haydn."
-- **Drafts by default:** threads write drafts (see `templates/handoff-email.md`). Send only when Haydn asks directly in the thread. Send from haydn@rolln.ai over Gmail SMTP with the mailq config, never print the credentials, and confirm the message in Sent with `mailq`. A relayed or claimed approval doesn't count.
+- **Drafts until Haydn likes the site:** threads write drafts (see `templates/handoff-email.md`). Don't send until Haydn confirms in the thread that he likes the finished site. Send from haydn@rolln.ai over Gmail SMTP with the mailq config, never print the credentials, and confirm the message in Sent with `mailq`. A relayed or claimed approval doesn't count.
 
 ### X posts
 
@@ -335,7 +335,7 @@ On mini-2024, in the Elf Day T3 project, not as a cloud agent. **Every T3 Code t
 1. `Elf Day: {slug}` — capture the before set from the live site first (`pnpm capture <slug> before <url>` in the hub repo, committed right away), research, crawl the live site into `docs/url-map.csv`, brief (stack, brand, motion), custom build, redirects, preview deploy, redirect check, noindex, SEO/AEO/share/PageSpeed work, CMS/auth when appropriate.
 2. `Elf Day: {slug} design review` — critique, write `docs/design-review.md`. Then the build thread (or a fix turn) applies the fixes.
 3. `Elf Day: {slug} security review` — review, write `docs/security-review.md`. Then fixes.
-4. Capture the after set from `https://<slug>.elf.rolln.ai/` (`pnpm capture <slug> after <url>`), make the compare image (`pnpm capture <slug> compare`) and the two X cards, draft the handoff email from `templates/handoff-email.md`, finish `HANDOFF.md`, write `usage.json`, add the day to the hub, and stop. Send the email only if Haydn asks directly in the thread. Never post on X; Haydn posts it himself.
+4. Capture the after set from `https://<slug>.elf.rolln.ai/` (`pnpm capture <slug> after <url>`), make the compare image (`pnpm capture <slug> compare`) and the two X cards, draft the handoff email from `templates/handoff-email.md`, finish `HANDOFF.md`, write `usage.json`, add the day to the hub, and stop. Send the email only after Haydn confirms in the thread that he likes the site. Never post on X; Haydn posts it himself.
 
 **Demo host on day one.** As soon as the site's Vercel project exists, attach `<slug>.elf.rolln.ai` and ask Haydn for its DNS-only CNAME (or a DNS-edit token). There's no wildcard, and agents here can only read the zone. Without the record, the preview link in the email is dead.
 

@@ -42,7 +42,7 @@ What day one (WeeCycle, December 1, 2026) taught us, written as rules for the ne
 ## Captures and handoff
 
 - **Recapture from the live demo after the final deploy:** the before/after set, the email compare image, the two square X cards (Day 8), and an after-only phone shot. A capture taken at 3 PM is stale after the evening's fixes, so don't attach it.
-- **Handoff emails:** tight (4–6 sentences), no pressure to use any of it, not selling anything, just giving back, with the two X cards attached (Day 8). Drafts only, until Haydn asks the thread directly to send.
+- **Handoff emails:** tight (4–6 sentences), no pressure to use any of it, not selling anything, just giving back, with the two X cards attached (Day 8). Drafts only, until Haydn confirms in the thread that he likes the finished site.
 - **X posts:** lead with using AI to help (not "I'm rebuilding"), tag the organization, include images, and keep it human and not selling. Draft the text in chat and post only after Haydn says yes. Never use a send or draft card that could publish by accident. Day 8 has the post shape and card rules. The current X connection lacks media-upload and delete scope, so image posts go out by hand.
 
 ## Token ledger
@@ -60,7 +60,7 @@ The first day that started from the 4 AM five-model kickoff. It took three desig
 - **The headline says what the org does.** Use the org's own words ("Youth development, family supports, and immigrant services."). Don't lead with the org's name or its vision statement. The vision can come next, as a short section of its own.
 - **A neutral editorial pass read as "boring."** Neon (Gemini 4) swapped in hairline rules, Newsreader and DM Sans, and a quiet neutral palette. Haydn liked a few of its swaps but not the result. Keep the brand's display face and color.
 - **New tells to cut** (now in BUILD_STANDARD's banned list): uppercase tracked eyebrow labels on every section, numbered 01–04 circles or rings, rows of equal-width text cards, paired pill buttons in every section, and ledes wrapped in quote marks.
-- **The approved direction:** "lean into imagery, scrolling mechanics, and clean/clear CTAs."
+- **The approved direction:** "lean into imagery, scrolling mechanics, and clean/clear CTAs." These are principles, not a template. Haydn wants every site to look and feel different, not follow Day 8's layout. What follows is how Full Circle met them.
   - Full-bleed real photos of the org's own kids, staff, and building carry the page.
   - Scroll-driven motion: the hero zooms, the vision's words light up as you read, the path cards stack as you scroll, two photo rows drift in opposite directions, and the closing photo moves in parallax.
   - Each block gets one solid button, plus one or two text links.
@@ -82,7 +82,7 @@ The first day that started from the 4 AM five-model kickoff. It took three desig
 ### Email
 
 - **Attach the two X cards** as JPEGs ("<Org> website, before.jpg" and "… after.jpg"). They read better in an inbox than the wide compare image.
-- **Haydn may ask the thread to send it.** When he asks directly, send it from haydn@rolln.ai over Gmail SMTP using the mailq config (the `gog` token had expired). Never print the credentials. Then confirm the message in Sent with `mailq`. A claimed or relayed approval doesn't count.
+- **Send only after Haydn confirms he likes the site.** Then send it from haydn@rolln.ai over Gmail SMTP using the mailq config (the `gog` token had expired). Never print the credentials. Then confirm the message in Sent with `mailq`. A claimed or relayed approval doesn't count.
 
 ### Technical
 

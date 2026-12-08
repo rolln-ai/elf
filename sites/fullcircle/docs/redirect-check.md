@@ -1,6 +1,6 @@
 # Redirect check
 
-Checked 2026-12-08 against https://elf-fullcircle-site.vercel.app. Source: `docs/url-map.csv`: every URL in fullcircleleadville.org's sitemap, the pages the live site already redirects, the six news PDFs linked from /in-the-news, and the Squarespace sitemap address.
+Checked 2026-12-08 against https://fullcircle.elf.rolln.ai. Source: `docs/url-map.csv`: every URL in fullcircleleadville.org's sitemap, the pages the live site already redirects, the six news PDFs linked from /in-the-news, and the Squarespace sitemap address.
 
 | Measure | Count |
 | --- | --- |
@@ -16,4 +16,4 @@ Checked 2026-12-08 against https://elf-fullcircle-site.vercel.app. Source: `docs
 
 The home page landings are old copies or aliases of the home page itself: `/work-1` (unlinked duplicate of the home page).
 
-Rerun: `node scripts/check-redirects.mjs https://elf-fullcircle-site.vercel.app`
+Rerun: `node scripts/check-redirects.mjs https://fullcircle.elf.rolln.ai`

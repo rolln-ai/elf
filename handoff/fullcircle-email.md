@@ -1,6 +1,6 @@
 # Handoff email: Full Circle of Lake County
 
-Draft only. Haydn sends it. Written from `templates/handoff-email.md` on Dec 8, 2026 (America/Denver). Not sent.
+Draft only. Haydn sends it. Written from `templates/handoff-email.md` on Dec 8, 2026 (America/Denver), updated the same day for the image-led redesign. Not sent.
 
 **From:** haydn@rolln.ai. The preview's "About this preview" note offers help at this address.
 **To:** frc@fullcircleleadville.org. This is the contact address on Full Circle's own Contact page and footer; see `sites/fullcircle/HANDOFF.md`.
@@ -11,7 +11,7 @@ Hi Full Circle team,
 
 We reimagined Full Circle of Lake County's website as part of a December project for Colorado nonprofits, using your own words and photos: https://fullcircle.elf.rolln.ai/
 
-It opens with your vision in English and Spanish, keeps every page and old link working, rebuilds your referral and mentor forms with the same Salesforce fields so they can drop straight in, and puts Get help, Mentor, and Donate at the top of every page.
+It opens with what you do over your own photo of the kids in the aspens, keeps every page and old link working, rebuilds your referral and mentor forms with the same Salesforce fields so they can drop straight in, and keeps Get help and Donate one tap away on every page.
 
 There's no pressure to use any of it. I'm not selling anything; I just wanted to do a little something to give back. If any of it is useful, the code is open source on GitHub (https://github.com/rolln-ai/elf/tree/main/sites/fullcircle), and I'm happy to help refine it, or to host it for you for a year for free, at no cost to you. The other sites in the series are at https://elf.rolln.ai/.
 
@@ -31,8 +31,8 @@ Checklist:
 - [x] Says there's no pressure, that Haydn isn't selling anything, and that it's a small way to give back.
 - [x] Offers to host the site for a year for free, at no cost to them.
 - [x] The preview URL is the `*.elf.rolln.ai` host and returns 200 (CNAME `fullcircle.elf` added Dec 8, 2026, DNS only; certificate issued).
-- [x] The GitHub link is the folder on `main` and returns 200 (PR #39 merged as `3de5faf`).
-- [x] The before/after image is attached, current, and under 1 MB: `handoff/fullcircle-before-after.png`, 1600×568, captured Dec 8, 2026 from https://fullcircle.elf.rolln.ai/ after the last deploy.
+- [x] The GitHub link is the folder on `main` and returns 200 (the image-led redesign, PR #41, merged as `5d07458` and deployed Dec 8, 2026).
+- [x] The before/after image is attached, current, and under 1 MB: `handoff/fullcircle-before-after.png`, 1600×568, 349 KB, recaptured Dec 8, 2026 from https://fullcircle.elf.rolln.ai/ after the redesign deploy.
 - [x] Signed "Haydn". Nothing sent from a thread.
 
 **X post:** drafted in chat only, per BUILD_STANDARD. Posted only after Haydn approves the exact text. Cards: `handoff/fullcircle-x-before.png` and `handoff/fullcircle-x-after.png` (1600×1600, the Day 7 format in Full Circle's night purple, trim orange, gold, and Young Serif). Full Circle's site links its Twitter icon to twitter.com itself, not an account, so there is no one to tag.

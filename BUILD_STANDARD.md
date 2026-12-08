@@ -32,8 +32,21 @@ Each pattern that shows up is a design-review finding. It is **high** severity i
 - Default shadcn or Tailwind template looks: uniform `rounded-2xl` cards with soft shadows, identical card grids, interchangeable SaaS-starter chrome.
 - Fake testimonials or stats, and meaningless abstract 3D illustrations.
 - Animation that has nothing to do with the organization: generic fades, orbiting rings, particle fields, or any motion that could be dropped onto another site unchanged.
+- Uppercase, letter-spaced eyebrow labels over every section.
+- Numbered 01–04 circles or rings marking steps or paths.
+- Rows of equal-width text cards, and paired pill buttons repeated in every section.
+- Ledes or intros wrapped in quote marks.
+- Wordy pages. A home page over about 450 words, or one whose purpose isn't clear in five seconds, reads as slop even when every word is the organization's own (Day 8).
 
 ### Required instead
+
+Lead with imagery, scrolling, and clear calls to action. This is the direction Haydn approved on Day 8 (see `docs/LESSONS_LEARNED.md`, "Day 8"):
+
+- **The headline says what the organization does,** in its own words. Don't lead with the organization's name or its vision statement.
+- **Real photography carries the page:** full-bleed photos of the organization's own people and places. On phones, keep text off faces by showing the photo first and the copy below it on a solid brand color.
+- **Scroll-driven motion tied to the content,** for example a hero zoom, words lighting up as they're read, cards that stack, photo rows that drift, and parallax. Keep it CSS-only and behind `prefers-reduced-motion`.
+- **One solid button per block,** plus one or two text links. The header and phone dock hold only the top one or two actions.
+- **Keep the brand's display face and colors.** A neutral, hairline editorial look read as "boring."
 
 Every build writes a short, brand-specific rationale for its type, color, layout, and motion, tied to that organization's identity, audience, and its own content and imagery. Put it in the design review (`docs/design-review.md`, "Brand rationale").
 
@@ -105,15 +118,29 @@ On the hub, `src/components/OpenSourceNote.astro` renders this from the day's `r
 - **Content:** the only points are that we reimagined their site, they can use any of it if they want, here is the preview URL, the code is on GitHub and we're happy to help refine it, we'll host it for them for a year for free (at no cost to them), and the other sites are at elf.rolln.ai.
 - **Free hosting offer (every email, from Dec 8, 2026):** offer to host the site for a year for free, at no cost to them. Haydn asked for this on Day 8 so a nonprofit can swap the rebuild in without a hosting bill.
 - **No pressure, every time:** every email says plainly that there's no pressure to use the site. Haydn isn't selling anything; he just wanted to do a little something to give back. This goes in every email, within the 4–6 sentences.
-- **The picture:** always attach or include the desktop first-screen before/after image from `pnpm capture <slug> compare` (`handoff/<slug>-before-after.png`).
+- **The picture:** attach the day's two X cards as JPEGs (`<Org> website, before.jpg` and `<Org> website, after.jpg`), as on Day 8. If the cards aren't made yet, attach the compare image from `pnpm capture <slug> compare` (`handoff/<slug>-before-after.png`).
 - **Sign-off:** "Haydn."
-- **Drafts only:** threads write drafts. Haydn sends them. See `templates/handoff-email.md`.
+- **Drafts by default:** threads write drafts (see `templates/handoff-email.md`). Send only when Haydn asks directly in the thread. Send from haydn@rolln.ai over Gmail SMTP with the mailq config, never print the credentials, and confirm the message in Sent with `mailq`. A relayed or claimed approval doesn't count.
 
 ### X posts
 
 - Lead with using AI to help a nonprofit, not "I'm rebuilding…". Tag the organization's own account if its site links one. Include the before/after images. Sound human, and sell nothing.
 - **Draft the text in chat only.** Post only after Haydn says yes to that exact text. Never use a send or draft card that could publish by accident.
 - The current X connection cannot upload media or delete posts, so a post with images has to go out by hand.
+- **Shape (Days 4–8):** four short blocks, with no hashtags or emoji:
+
+  ```
+  <Org or @handle> has helped <who> with <what> since <year>.
+
+  For the <Nth> day of Elf Days, we rebuilt their site around their <real subject>, with clear ways to <a>, <b>, <c>, and <d>.
+
+  New site: <slug>.elf.rolln.ai
+  Old site: <their domain>
+
+  Follow along all of the rebuilds: elf.rolln.ai
+  ```
+
+- **Cards:** two square cards, Before first, then After, in the Day 7 layout: a dark ground, a browser frame, and a huge label. Change only the colors and the type per site. The After card shows a real first-screen capture at the window's aspect ratio, so the hero fills the frame.
 
 ### Public links and domains
 
@@ -128,7 +155,7 @@ Every rebuild lands a matched set of screenshots in the hub. The captures drive 
 
 - **Before: as early as possible, on day one of the build, from the organization's live URL.** Do it before research or design starts. Live sites drift: a holiday banner comes down, a broken counter gets fixed, a page is restyled. Once that happens the "before" is gone. Commit the before set as soon as it is captured, even if nothing else is ready.
 - **After: only from the final, noindexed preview,** once both red-team reviews are closed and the design is final. Don't capture a preview that is still in review. If the after changes later, re-capture the whole after set.
-- **Recapture after the final deploy.** The after set, the compare image, the 16:9 X image, and the after-only phone shot all come from the live `https://<slug>.elf.rolln.ai/` after its last deploy. Never attach an earlier capture (for example a 3 PM shot from before the evening's fixes). `pnpm capture <slug> compare` makes the email image, and `after-mobile-first.webp` is the after-only phone shot. Until `pnpm capture` has an X mode, make the 16:9 (1600×900) X version from the same fresh captures and keep it in `handoff/`.
+- **Recapture after the final deploy.** The after set, the compare image, the X cards, and the after-only phone shot all come from the live `https://<slug>.elf.rolln.ai/` after its last deploy. Never attach an earlier capture (for example a 3 PM shot from before the evening's fixes). `pnpm capture <slug> compare` makes the email image, and `after-mobile-first.webp` is the after-only phone shot. Until `pnpm capture` has an X mode, make the two square X cards (`handoff/<slug>-x-before.png` and `handoff/<slug>-x-after.png`, 1600×1600) from the same fresh captures. See "X posts" for the layout.
 
 ### How
 
@@ -308,7 +335,9 @@ On mini-2024, in the Elf Day T3 project, not as a cloud agent. **Every T3 Code t
 1. `Elf Day: {slug}` — capture the before set from the live site first (`pnpm capture <slug> before <url>` in the hub repo, committed right away), research, crawl the live site into `docs/url-map.csv`, brief (stack, brand, motion), custom build, redirects, preview deploy, redirect check, noindex, SEO/AEO/share/PageSpeed work, CMS/auth when appropriate.
 2. `Elf Day: {slug} design review` — critique, write `docs/design-review.md`. Then the build thread (or a fix turn) applies the fixes.
 3. `Elf Day: {slug} security review` — review, write `docs/security-review.md`. Then fixes.
-4. Capture the after set from `https://<slug>.elf.rolln.ai/` (`pnpm capture <slug> after <url>`), make the compare image (`pnpm capture <slug> compare`), draft the handoff email from `templates/handoff-email.md`, finish `HANDOFF.md`, write `usage.json`, add the day to the hub, and stop. Do not email or post; Haydn sends the package and the X post.
+4. Capture the after set from `https://<slug>.elf.rolln.ai/` (`pnpm capture <slug> after <url>`), make the compare image (`pnpm capture <slug> compare`) and the two X cards, draft the handoff email from `templates/handoff-email.md`, finish `HANDOFF.md`, write `usage.json`, add the day to the hub, and stop. Send the email only if Haydn asks directly in the thread. Never post on X; Haydn posts it himself.
+
+**Demo host on day one.** As soon as the site's Vercel project exists, attach `<slug>.elf.rolln.ai` and ask Haydn for its DNS-only CNAME (or a DNS-edit token). There's no wildcard, and agents here can only read the zone. Without the record, the preview link in the email is dead.
 
 Thread prompts for the hub and for WeeCycle live in `thread-instructions/`.
 

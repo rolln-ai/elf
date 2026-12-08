@@ -1,233 +1,142 @@
 ---
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
-import Portrait from '../components/Portrait.astro';
 import { site, home } from '../lib/site';
 import staff from '../content/settings/staff.json';
 
-const byName = (n: string) => staff.people.find((p) => p.name === n)!;
-const frc = ['Stacy Contreras', 'Adriana Rodriguez'].map(byName);
-const teamPreview = ['Eudelia Contreras', 'Stacy Contreras', 'Adriana Rodriguez', 'Angel Martinez', 'Zulay Castrillon'].map(byName);
+const team = staff.people.filter((p) => p.photo);
+const visionWords = home.lede.split(' ');
+
+// Two rows of Full Circle's own photos that drift apart as the page scrolls.
+const reelA = ['youth-hike-summit-rocks', 'youth-sledding-tubes', 'boy-holding-kitten', 'ice-rink-wide', 'youth-group-circle-indoors'];
+const reelB = ['two-boys-thumbs-up', 'ice-skating-huck-finn-rink', 'building-signs-migratory-species', 'girls-laughing-on-ice', 'youth-bikes-aspens'];
 ---
 <Base title={site.name} description={site.description}>
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow hero-eyebrow">{home.kicker}</p>
-        <h1 id="hero-title" class="hero-title">{home.headline}</h1>
-        <p class="hero-lede">{home.lede}</p>
-        <p class="hero-lang">
-          <span>Services in English and Spanish</span>
-          <span class="sep" aria-hidden="true">·</span>
-          <a href="/nuestros-valores" lang="es" hreflang="es">En español</a>
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-help" href="/family-resource-center">Get help</a>
-          <a class="btn btn-plain" href={`tel:${site.tel}`}>Call {site.phone}</a>
-        </div>
+    <Photo name={home.heroPhoto} frame="plain" priority class="hero-photo" sizes="(max-width: 760px) 200vw, 100vw" position="50% 55%" />
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="wrap hero-copy">
+      <p class="hero-place">{site.name} · {site.city}, Colorado</p>
+      <h1 id="hero-title">{home.headline}</h1>
+      <div class="hero-cta">
+        <a class="btn btn-solid-light" href="/family-resource-center">Get help <span aria-hidden="true">→</span></a>
+        <a class="cta-link cta-link-light" href={`tel:${site.tel}`}>Call {site.phone}</a>
+        <a class="cta-link cta-link-light" href="/nuestros-valores" lang="es" hreflang="es">En español</a>
       </div>
-      <Photo name={home.heroPhoto} frame="wide" priority class="hero-media" sizes="(max-width: 1000px) 92vw, 680px" />
     </div>
   </section>
 
-  <section class="section paths" aria-labelledby="paths-title">
+  <section class="vision" aria-label="Our vision">
     <div class="wrap">
-      <div class="paths-panel">
-      <div class="paths-head">
-        <p id="paths-title" class="eyebrow">How we can help</p>
-      </div>
-      <ol class="path-grid">
-        <li class="path-item path-help">
-          <a class="path-card" href="/family-resource-center">
-            <span class="path-ring" aria-hidden="true"><svg class="rim" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" pathLength="1" /></svg>01</span>
-            <h2>Get help</h2>
-            <p>Family Goal Planning, basic needs, financial assistance, and immigrant services.</p>
-            <span class="path-action">Self Referral Form <span aria-hidden="true">→</span></span>
+      <p class="vision-text">{visionWords.map((w) => <span class="w">{w} </span>)}</p>
+    </div>
+  </section>
+
+  <section class="paths" aria-label="Ways Full Circle can help">
+    <ol class="stack wrap">
+      <li class="stack-card card-help" style="--i: 0">
+        <div class="card-media">
+          <Photo name="staff-stacy-contreras" frame="plain" sizes="(max-width: 900px) 100vw, 640px" position="50% 30%" />
+          <p class="card-caption">Stacy Contreras, Family Resource Center Manager</p>
+        </div>
+        <div class="card-body">
+          <h2>Get help</h2>
+          <p>“{home.helpQuote}”</p>
+          <div class="card-cta">
+            <a class="btn btn-solid-light" href="/family-resource-center#self-referral">Fill out the Self Referral Form <span aria-hidden="true">→</span></a>
+            <a class="cta-link cta-link-light" href={`tel:${site.tel}`}>Call {site.phone}</a>
+          </div>
+        </div>
+      </li>
+      <li class="stack-card card-youth" style="--i: 1">
+        <div class="card-media">
+          <Photo name="girls-laughing-on-ice" frame="plain" sizes="(max-width: 900px) 100vw, 640px" position="50% 40%" />
+        </div>
+        <div class="card-body">
+          <h2>Youth programs</h2>
+          <p>{home.youthIntro}</p>
+          <div class="card-cta">
+            <a class="btn btn-solid-light" href="/our-approach">Explore youth programs <span aria-hidden="true">→</span></a>
+            <a class="cta-link cta-link-light" href={site.referYouthUrl} rel="noopener">Refer a youth</a>
+          </div>
+        </div>
+      </li>
+      <li class="stack-card card-mentor" style="--i: 2">
+        <div class="card-media">
+          <Photo name="boy-skating-with-trainer" frame="plain" sizes="(max-width: 900px) 100vw, 640px" position="45% 50%" />
+        </div>
+        <div class="card-body">
+          <h2>Become a mentor</h2>
+          <p>Volunteer mentors paired with 4th and 5th graders for about one hour per week.</p>
+          <div class="card-cta">
+            <a class="btn btn-solid-light" href="/mentor-match">Apply to mentor <span aria-hidden="true">→</span></a>
+            <a class="cta-link cta-link-light" href="/mentors">How mentoring works</a>
+          </div>
+        </div>
+      </li>
+      <li class="stack-card card-give" style="--i: 3" id="give">
+        <div class="card-media">
+          <Photo name="boys-in-pine-forest" frame="plain" sizes="(max-width: 900px) 100vw, 640px" position="60% 40%" />
+        </div>
+        <div class="card-body">
+          <h2 class="sr">{home.giveHeadline}</h2>
+          <blockquote cite="/donate-here">
+            <p class="card-quote">“{home.giveQuote}”</p>
+            <footer>{home.giveQuoteBy}</footer>
+          </blockquote>
+          <p class="gives-day" hidden>Today is Colorado Gives Day. <a href={site.givesUrl} rel="noopener">Schedule My Colorado Gives Gift</a></p>
+          <div class="card-cta">
+            <a class="btn btn-solid-dark" href="/donate-here">Give a gift <span aria-hidden="true">→</span></a>
+            <a class="cta-link" href={site.givesUrl} rel="noopener">Become a Monthly Supporter</a>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="reel" aria-label="Photos from Full Circle programs">
+    <div class="reel-row reel-a">
+      {reelA.map((n) => <Photo name={n} frame="plain" sizes="(max-width: 760px) 70vw, 420px" />)}
+    </div>
+    <div class="reel-row reel-b">
+      {reelB.map((n) => <Photo name={n} frame="plain" sizes="(max-width: 760px) 70vw, 420px" />)}
+    </div>
+  </section>
+
+  <section class="team" aria-labelledby="team-title">
+    <div class="wrap team-head">
+      <h2 id="team-title">Meet our staff</h2>
+      <p>“{home.staffLede}”</p>
+      <a class="cta-link" href="/staff">Meet the staff <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="team-row">
+      {team.map((p) => (
+        <li>
+          <a href="/staff" class="team-card">
+            <Photo name={p.photo!} frame="plain" sizes="(max-width: 760px) 62vw, 300px" position="50% 25%" />
+            <span class="team-name">{p.name}</span>
+            <span class="team-role">{p.role}</span>
           </a>
         </li>
-        <li class="path-item path-youth">
-          <a class="path-card" href="/our-approach">
-            <span class="path-ring" aria-hidden="true"><svg class="rim" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" pathLength="1" /></svg>02</span>
-            <h2>Youth programs</h2>
-            <p>{home.youthIntro}</p>
-            <span class="path-action">Explore youth groups <span aria-hidden="true">→</span></span>
-          </a>
-        </li>
-        <li class="path-item path-mentor">
-          <a class="path-card" href="/mentor-match">
-            <span class="path-ring" aria-hidden="true"><svg class="rim" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" pathLength="1" /></svg>03</span>
-            <h2>Become a mentor</h2>
-            <p>Volunteer mentors paired with 4th and 5th graders for about one hour per week.</p>
-            <span class="path-action">Apply to mentor <span aria-hidden="true">→</span></span>
-          </a>
-        </li>
-        <li class="path-item path-give">
-          <a class="path-card" href="/donate-here">
-            <span class="path-ring" aria-hidden="true"><svg class="rim" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" pathLength="1" /></svg>04</span>
-            <h2>Give</h2>
-            <p>Diapers when money is tight, trusted adults for youth, and welcoming spaces.</p>
-            <span class="path-action">Give a gift <span aria-hidden="true">→</span></span>
-          </a>
-        </li>
-      </ol>
-      </div>
-    </div>
+      ))}
+    </ul>
   </section>
 
-  <section class="section feature-help" id="help" aria-labelledby="help-title">
-    <div class="wrap split-help">
-      <div class="help-copy">
-        <p class="eyebrow">Family Resource Center</p>
-        <h2 id="help-title">Get help for your family.</h2>
-        <p class="lede">“{home.helpQuote}”</p>
-        <p class="muted">Call <a class="phone" href={`tel:${site.tel}`}>{site.phone}</a>, email <a href={`mailto:${site.email}`}>{site.email}</a>, or start online. Staff are available in English and Spanish.</p>
-        <div class="btn-row">
-          <a class="btn btn-help" href="/family-resource-center#self-referral">Fill out the Self Referral Form</a>
-          <a class="btn btn-plain" href="/immigrant-services">Immigrant services</a>
+  <section class="visit" id="visit" aria-labelledby="visit-title">
+    <Photo name="building-front-winter" frame="plain" class="visit-photo" sizes="(max-width: 760px) 240vw, 100vw" position="50% 55%" />
+    <div class="wrap visit-inner">
+      <div class="visit-card">
+        <h2 id="visit-title">{site.street}, {site.city}</h2>
+        <address>
+          {site.street}, {site.city}, {site.region} {site.zip}<br />
+          Mail: {site.mailing}
+        </address>
+        <p class="visit-hours">{site.hours.map((h) => <>{h.days}: {h.time}<br /></>)}</p>
+        <div class="card-cta">
+          <a class="btn btn-solid-dark" href={site.mapUrl} rel="noopener">Get directions <span aria-hidden="true">→</span></a>
+          <a class="cta-link" href={`tel:${site.tel}`}>{site.phone}</a>
         </div>
-        <p class="sub-links">
-          <a class="link-quiet" href="/family-services">Parenting education</a>
-          <a class="link-quiet" href="/for-frc-partner-agencies">Partner agency referrals</a>
-        </p>
-      </div>
-
-      <ul class="coordinator-pair" aria-label="Family Resource Center and Immigrant Services staff">
-        {frc.map((p) => (
-          <li class="face">
-            <Portrait name={p.photo!} />
-            <p><strong>{p.name}</strong> {p.role}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section feature-youth" id="youth" aria-labelledby="youth-title">
-    <div class="wrap">
-      <div class="section-bar">
-        <div>
-          <p class="eyebrow">Youth Development</p>
-          <h2 id="youth-title">Groups for 4th grade through high school.</h2>
-        </div>
-        <a class="link-quiet section-bar-link" href="/our-approach">Our SEL approach <span aria-hidden="true">→</span></a>
-      </div>
-
-      <div class="youth-grid">
-        <article class="youth-tile">
-          <Photo name="youth-sledding-tubes" frame="arch" sizes="(max-width: 760px) 92vw, 390px" />
-          <h3><a href="/mentoring">4th &amp; 5th Grade</a></h3>
-          <p>Weekly Adventure Groups and Mentor Match for referred students.</p>
-          <p class="tile-links">
-            <a class="link-quiet" href="/mentoring">Program details</a>
-            <a class="link-quiet" href={site.referYouthUrl} rel="noopener">Refer a youth</a>
-          </p>
-        </article>
-
-        <article class="youth-tile">
-          <Photo name="girls-laughing-on-ice" frame="arch" sizes="(max-width: 760px) 92vw, 390px" />
-          <h3><a href="/middle-school">Middle School</a></h3>
-          <p>Recreation, arts, kindness projects, and community service for grades 6 to 8.</p>
-          <p class="tile-links">
-            <a class="link-quiet" href="/middle-school">Program details</a>
-          </p>
-        </article>
-
-        <article class="youth-tile">
-          <Photo name="youth-group-circle-indoors" frame="arch" sizes="(max-width: 760px) 92vw, 390px" />
-          <h3><a href="/high-school">High School</a></h3>
-          <p>W(rec)k-Less, Youth Action Squad, and Be Awesome for Lake County students.</p>
-          <p class="tile-links">
-            <a class="link-quiet" href="/high-school">Program details</a>
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section feature-mentor" id="mentor" aria-labelledby="mentor-title">
-    <div class="wrap split-mentor">
-      <div class="mentor-copy">
-        <p class="eyebrow">Mentoring since 1991</p>
-        <h2 id="mentor-title">Become a mentor.</h2>
-        <p class="lede">Match pairs “spend about 1 hour per week together.”</p>
-        <p class="muted">This year, 30 active mentors showed up week after week, and Full Circle’s next goal is to “Expand mentor training and recruitment to reduce the youth waitlist.” (<a href="/blog">By the Numbers</a>)</p>
-        <div class="btn-row">
-          <a class="btn btn-mentor-solid" href="/mentor-match">Apply to mentor</a>
-          <a class="btn btn-plain" href="/mentors">How mentoring works</a>
-        </div>
-        <p class="sub-links">
-          <a class="link-quiet" href="/mentor-hours">Report mentor hours</a>
-        </p>
-      </div>
-      <Photo name="boy-skating-with-trainer" frame="wide" class="mentor-photo" sizes="(max-width: 1000px) 92vw, 560px" />
-    </div>
-  </section>
-
-  <section class="section give" id="give" aria-labelledby="give-title">
-    <div class="wrap give-inner">
-      <p class="eyebrow give-eyebrow">Give</p>
-      <h2 id="give-title" class="sr">{home.giveHeadline}</h2>
-      <blockquote class="give-quote" cite="/donate-here">
-        <p class="give-big">“{home.giveQuote}”</p>
-        <footer>{home.giveQuoteBy}</footer>
-      </blockquote>
-      <p class="give-impact">This year, steady community support meant 57,668 diapers distributed to Lake County families (<a href="/blog">By the Numbers</a>).</p>
-      <p class="gives-day" hidden>Today is Colorado Gives Day. <a href={site.givesUrl} rel="noopener">Schedule My Colorado Gives Gift</a></p>
-      <div class="btn-row give-actions">
-        <a class="btn btn-give-light" href="/donate-here">Give a gift</a>
-        <a class="btn btn-outline-light" href={site.givesUrl} rel="noopener">Become a Monthly Supporter</a>
-      </div>
-      <p class="small give-trust">Processed safely through Colorado Gives. Full Circle of Lake County is a registered 501(c)(3).</p>
-    </div>
-  </section>
-
-  <section class="section closing" id="visit" aria-labelledby="visit-title">
-    <div class="wrap">
-      <div class="team-strip" aria-labelledby="staff-title">
-        <div class="team-copy">
-          <p class="eyebrow">Our team</p>
-          <h2 id="staff-title">Meet our staff.</h2>
-          <p class="muted">“{home.staffLede}”</p>
-          <p class="sub-links">
-            <a class="link-quiet" href="/staff">Meet the staff <span aria-hidden="true">→</span></a>
-            <a class="link-quiet" href="/join-our-team">Join our team</a>
-            <a class="link-quiet" href="/bod">Board of directors</a>
-          </p>
-        </div>
-        <ul class="team-portraits" aria-label="Full Circle staff">
-          {teamPreview.map((p) => (
-            <li>
-              <a class="team-mini" href="/staff" aria-label={`${p.name}, ${p.role}`}>
-                <Portrait name={p.photo!} />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div class="visit-grid">
-        <Photo name="building-front-winter" frame="wide" class="visit-photo" sizes="(max-width: 1000px) 92vw, 640px" />
-        <div class="visit-body">
-          <p class="eyebrow">Visit us</p>
-          <h2 id="visit-title">{site.street}, {site.city}</h2>
-          <address>
-            {site.name}<br />
-            {site.street}, {site.city}, {site.region} {site.zip}<br />
-            Mail: {site.mailing}
-          </address>
-          <p class="visit-contact">
-            <a class="phone" href={`tel:${site.tel}`}>{site.phone}</a><br />
-            <a href={`mailto:${site.email}`}>{site.email}</a>
-          </p>
-          <p class="visit-hours">
-            <span class="label-sm">Hours</span><br />
-            {site.hours.map((h) => <>{h.days}: {h.time}<br /></>)}
-          </p>
-          <p class="sub-links">
-            <a class="link-quiet" href={site.mapUrl} rel="noopener">Directions <span aria-hidden="true">→</span></a>
-            <a class="link-quiet" href="/calendar-of-events">Calendar of Events</a>
-          </p>
-        </div>
+        <p class="visit-more"><a href={`mailto:${site.email}`}>{site.email}</a> · <a href="/calendar-of-events">Calendar of Events</a></p>
       </div>
     </div>
   </section>

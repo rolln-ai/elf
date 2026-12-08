@@ -42,10 +42,16 @@ Before redesigning, we measured the current build at 1440px:
 6. **Photography without heavy picture frames (Pentagram, WCK, charity: water):** Drop the chunky 10px orange borders around every photo. Let Full Circle's own vibrant mountain photography (gold aspens, blue ice, rainbow mural portraits) carry the warmth on warm gallery paper (`#FAF8F4`), using the building's red-orange (`#B83B1A`) and logo purple (`#5C2774`) with studio discipline for actions, hairlines, and one rich deep-plum giving band.
 7. **Calm, scannable inner pages (AREA 17, Pentagram, Work & Co):** Apply the same refined typography, generous margins, clean page heroes, hairline-ruled related links (instead of generic boxed card grids), and collapsible long sections (such as staff bios or long reference lists) so inner pages feel just as composed and unhurried.
 
-## What shipped (hybrid)
+## What shipped
 
-Haydn reviewed the first pass and found it clear but plain. The final build keeps patterns 1, 2, 4, 5, and 7. It reverses 3 and 6:
+Haydn reviewed two passes. The first, editorial pass was clear but plain. The second, which brought back the trim frames, still read as template parts: uppercase labels on every section, numbered circles, equal text cards, and paired pill buttons. The final home page drops all of those:
 
-- **Type:** Young Serif and Atkinson Hyperlegible Next stay. Young Serif gives the site a local, hand-painted warmth that the editorial serifs lost, and Atkinson is built for legibility.
-- **Photos:** The red-orange window trim from the 7th Street building is back on hero, youth, mentor, and visit photos. The hero sits on the building's grey-blue wall.
-- **New:** The four paths sit in a panel on the hero's lower edge. Each one has a numbered ring in its own color that draws closed as it scrolls into view, the same motion as the staff portraits.
+- **Imagery first:** the aspens photo fills the first screen with the headline set on it. Each path is a large photo beside a color block. Two rows of program photos follow, then the staff portraits in a scrolling row and the 7th Street building full width.
+- **Scroll mechanics:** these are CSS scroll-driven animations, progressive and off under reduced motion.
+  - The hero photo eases closer as you scroll.
+  - The vision line brightens line by line.
+  - The four path cards stick and stack, and each photo settles from a slight zoom.
+  - The photo rows drift in opposite directions.
+  - The building moves in parallax.
+- **One action per block:** a single solid button, with any second option as a plain text link. The header and the floating bar carry only Get help and Donate.
+- **Kept from the reference scan:** the five-second purpose headline, the four paths right after the hero, the cut word count, and hairline related rows on inner pages. Young Serif and Atkinson Hyperlegible Next stay as the type.

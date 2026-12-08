@@ -1,6 +1,6 @@
 # Handoff email: Full Circle of Lake County
 
-Draft only. Haydn sends it. Written from `templates/handoff-email.md` on Dec 8, 2026 (America/Denver), updated the same day for the image-led redesign. Not sent.
+Sent Dec 8, 2026 at Haydn's request (see checklist). Written from `templates/handoff-email.md` on Dec 8, 2026 (America/Denver), updated the same day for the image-led redesign. Not sent.
 
 **From:** haydn@rolln.ai. The preview's "About this preview" note offers help at this address.
 **To:** frc@fullcircleleadville.org. This is the contact address on Full Circle's own Contact page and footer; see `sites/fullcircle/HANDOFF.md`.
@@ -33,6 +33,6 @@ Checklist:
 - [x] The preview URL is the `*.elf.rolln.ai` host and returns 200 (CNAME `fullcircle.elf` added Dec 8, 2026, DNS only; certificate issued).
 - [x] The GitHub link is the folder on `main` and returns 200 (the image-led redesign, PR #41, merged as `5d07458` and deployed Dec 8, 2026).
 - [x] Before and after images attached, current, and under 1 MB each: the X cards as JPEGs (1600×1600, about 500 KB and 770 KB), both made Dec 8, 2026; the After card is from https://fullcircle.elf.rolln.ai/ after the redesign deploy.
-- [x] Signed "Haydn". Nothing sent from a thread: no send tool is authorized here, so it was handed to Haydn as an unsent Mail draft (.eml) to send himself.
+- [x] Signed "Haydn". Sent Dec 8, 2026 from haydn@rolln.ai at Haydn's direct request in the build thread, over Gmail SMTP. Confirmed in Sent with both attachments. No P.S.
 
 **X post:** drafted in chat only, per BUILD_STANDARD. Posted only after Haydn approves the exact text. Cards: `handoff/fullcircle-x-before.png` and `handoff/fullcircle-x-after.png` (1600×1600, the Day 7 format in Full Circle's night purple, trim orange, gold, and Young Serif). Full Circle's site links its Twitter icon to twitter.com itself, not an account, so there is no one to tag.

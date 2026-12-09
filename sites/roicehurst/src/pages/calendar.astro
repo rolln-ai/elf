@@ -1,0 +1,37 @@
+---
+// Events. Each event is a file in src/content/events (CMS: "Events"); see
+// EventList.astro for how past events drop off.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Meet from '../components/Meet.astro';
+import Rows from '../components/Rows.astro';
+import EventList from '../components/EventList.astro';
+const series = [
+  { title: 'Pet Talks Lecture Series', text: 'A monthly community lecture series designed to explore timely and impactful topics in animal welfare.', href: '/pettalks/' },
+  { title: 'Shelter Pet Yoga', text: 'This donation-based, all-levels class gives a whole new meaning to downward dog!', href: '/yoga/' },
+  { title: 'Animal Welfare Kids Camp', text: 'A three-day-long, hands-on educational experience designed for children who are passionate about animals but aren’t quite old enough to volunteer at Roice-Hurst Humane Society.', href: '/furryfriends/' },
+  { title: 'Pet Loss Grief Group', text: 'If you are mourning or anticipating the loss of an animal companion, we invite you to join Roice-Hurst Humane Society and Tara L. Skubella, a certified death doula, for a free Pet Loss Grief Group.', href: '/griefgroup/' },
+  { title: 'Wine & Whiskers Benefit', text: 'A vibrant evening of creativity, community, and compassion in support of shelter pets!', href: '/benefit/' },
+];
+---
+<Base title="Events" description="Upcoming events at Roice-Hurst Humane Society in Grand Junction, Colorado: Pop-Up Pack Walks, Pet Talks, kids camp, Sábados en Español, and more.">
+  <PageHead title="Events" lede="Join us at an upcoming event! We host several annual events: the Wine & Whiskers Gala, Stray Grass for Stray Pets benefit concert, and Howl-o-ween 5K! We also hold adoption events and specials, low-cost vaccination clinics, and so much more."
+    actions={[{ label: 'Event sponsorship opportunities', href: '/support/corporate/' }]} />
+  <section class="section" aria-labelledby="upcoming-title">
+    <div class="wrap">
+      <h2 class="vh" id="upcoming-title">Upcoming events</h2>
+      <EventList />
+    </div>
+  </section>
+  <section class="section section--sand">
+    <Meet
+      a={{ title: 'Every Monday at noon', text: ['Walk with shelter dogs on your lunch break every Monday! Meet us at the location of the week to enjoy the company of shelter pets and meet like-minded friends.'], link: { label: 'Pop-Up Pack Walks', href: '/packwalk/' } }}
+      b={{ title: 'Every third Saturday', text: ['Un intérprete de español estará presente en Roice-Hurst. Cada tercer sábado de cada mes, de 12 a 4 p.m.'], textLang: 'es', link: { label: 'Sábados en Español', href: '/spanishsaturdays/' } }} />
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <h2>More events</h2>
+      <Rows rows={series} />
+    </div>
+  </section>
+</Base>

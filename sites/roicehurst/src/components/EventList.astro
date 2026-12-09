@@ -1,0 +1,43 @@
+---
+// Upcoming events from src/content/events (CMS: "Events"). An event is left
+// out of the build once it has passed, and /js/site.js hides it on the day
+// after even if the site has not been rebuilt since. `match` keeps only the
+// events whose title contains that text (the Pack Walks page lists its walks).
+import { getCollection } from 'astro:content';
+import { dayDate, monthYear } from '../lib/dates';
+import { site } from '../lib/site';
+interface Props { match?: string; months?: boolean; level?: 'h3' | 'h4' }
+const { match, months: byMonth = true, level: H = 'h4' } = Astro.props;
+const today = new Date().toISOString().slice(0, 10);
+const upcoming = (await getCollection('events'))
+  .filter((e) => (e.data.end ?? e.data.start).slice(0, 10) >= today)
+  .filter((e) => !match || e.data.title.toLowerCase().includes(match.toLowerCase()))
+  .sort((a, b) => a.data.start.localeCompare(b.data.start));
+const groups = byMonth ? [...new Set(upcoming.map((e) => monthYear(e.data.start)))] : [''];
+const time = (iso: string) => {
+  const [h, m] = iso.slice(11, 16).split(':').map(Number);
+  if (Number.isNaN(h)) return '';
+  return `${((h + 11) % 12) + 1}${m ? `:${String(m).padStart(2, '0')}` : ''} ${h < 12 ? 'a.m.' : 'p.m.'}`;
+};
+const here = Astro.url.pathname;
+---
+{groups.map((m) => (
+  <div class="month">
+    {m && <h3 class="year">{m}</h3>}
+    <ul class="events">
+      {upcoming.filter((e) => !m || monthYear(e.data.start) === m).map((e) => (
+        <li data-until={(e.data.end ?? e.data.start).slice(0, 10)}>
+          <div class="event">
+            <p class="event__when">{e.data.when ?? dayDate(e.data.start)}{!e.data.when && time(e.data.start) && <small>{time(e.data.start)}{e.data.end && ` to ${time(e.data.end)}`}</small>}</p>
+            <div>
+              <H lang={e.data.lang === 'es' ? 'es' : undefined}>{e.data.link && e.data.link.href !== here ? <a href={e.data.link.href}>{e.data.title}</a> : e.data.title}</H>
+              {e.data.where && <p class="event__where">{e.data.where}</p>}
+              {e.data.summary && <p lang={e.data.lang === 'es' ? 'es' : undefined}>{e.data.summary}</p>}
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+))}
+<p class="events-none" hidden={upcoming.length > 0}>No events are listed right now. Call <a href={`tel:${site.tel}`}>{site.phone}</a> to ask what is coming up.</p>

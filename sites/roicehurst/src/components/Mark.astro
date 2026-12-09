@@ -1,0 +1,10 @@
+---
+// The face mark as two halves: the gray r with a cat's whiskers and the red h
+// with a dog's freckles. Scrolling slides them together (global.css).
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<div class:list={['mark', cls]} role="img" aria-label="The Roice-Hurst face mark: a lowercase r and h that share one face, half cat and half dog.">
+  <div class="mark__half mark__half--a"><img src="/logo-face.webp" width="360" height="360" loading="lazy" alt="" /></div>
+  <div class="mark__half mark__half--b"><img src="/logo-face.webp" width="360" height="360" loading="lazy" alt="" /></div>
+</div>

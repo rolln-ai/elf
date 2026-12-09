@@ -1,0 +1,8 @@
+---
+// A plain list of linked rows: a title, one line, an arrow.
+interface Props { rows: { title: string; text?: string; href: string; tag?: string }[]; class?: string }
+const { rows, class: cls = '' } = Astro.props;
+---
+<ul class:list={['rows', cls]}>
+  {rows.map((r) => <li><a class="note" href={r.href}><strong>{r.title}{r.tag && <><span class="vh">, </span><span class="paused">{r.tag}</span></>}</strong>{r.text && <span>{r.text}</span>}</a></li>)}
+</ul>

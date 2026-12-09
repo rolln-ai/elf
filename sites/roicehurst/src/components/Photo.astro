@@ -1,0 +1,17 @@
+---
+// One of Roice-Hurst's own photos (docs/photos), as AVIF and WebP at responsive sizes.
+import { Picture } from 'astro:assets';
+import { photos, pairs, alts } from '../lib/photos';
+interface Props { name: string; alt?: string; sizes?: string; priority?: boolean; class?: string; caption?: string; position?: string; ratio?: string }
+const { name, alt, sizes = '(max-width: 760px) 92vw, 600px', priority = false, class: cls = '', caption, position, ratio } = Astro.props;
+const src = photos[name] ?? pairs[name];
+if (!src) throw new Error(`Photo not found: ${name}`);
+const widths = [400, 640, 900, 1280, 1700, 2200].filter((w) => w <= src.width);
+if (!widths.length) widths.push(src.width);
+const style = [position && `object-position: ${position}`, ratio && `aspect-ratio: ${ratio}`].filter(Boolean).join('; ') || undefined;
+---
+<figure class:list={['photo', cls]}>
+  <Picture src={src} alt={alt ?? alts[name] ?? ''} formats={['avif', 'webp']} widths={widths} sizes={sizes} quality={62}
+    loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" style={style} />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

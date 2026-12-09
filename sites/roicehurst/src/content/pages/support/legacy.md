@@ -19,6 +19,7 @@ related:
   href: /support/corporate/
 - title: Ways to Support
   href: /support/
+sidePhoto: legacy-mia-tuxedo-cat-on-blanket
 ---
 
 Join the Legacy Circle by naming Roice-Hurst Humane Society as a beneficiary in your will, trust, life insurance policy, or other final giving plans, and [let us know](/letusknow/).

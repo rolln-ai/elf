@@ -3,18 +3,20 @@
 // halves start apart and scroll joins them (global.css, "the bond closes").
 // The static page, with every photo whole, is the designed default.
 import { getImage } from 'astro:assets';
-import { pairs, alts } from '../lib/photos';
+import { pairs, alts, wholePairs } from '../lib/photos';
 interface Props { name: string; a?: string; b?: string; role?: string; alt?: string; variant?: 'hero' | 'card' | 'wide' | 'inner'; sizes?: string; priority?: boolean; tags?: 'top' | 'bottom'; class?: string }
 const { name, a, b, role, alt, variant = 'card', sizes = '(max-width: 700px) 100vw, 580px', priority = false, tags = 'bottom', class: cls = '' } = Astro.props;
 const src = pairs[name];
 if (!src) throw new Error(`Pair photo not found: ${name}`);
+// Photos where the person and the pet overlap are shown whole (see src/lib/photos.ts).
+const whole = wholePairs.has(name);
 const widths = [480, 760, 1100, 1500, 2200].filter((w) => w <= src.width);
 if (!widths.length || widths[widths.length - 1] < Math.min(src.width, 1100)) widths.push(src.width);
 const [avif, webp] = await Promise.all((['avif', 'webp'] as const).map((format) => getImage({ src, format, widths, quality: format === 'avif' ? 55 : 72 })));
 const fallback = await getImage({ src, format: 'webp', width: widths[Math.min(1, widths.length - 1)], quality: 72 });
 const img = { src: fallback.src, width: src.width, height: src.height, sizes, loading: priority ? 'eager' : 'lazy', decoding: 'async', fetchpriority: priority ? 'high' : undefined } as const;
 ---
-<figure class:list={['pair', `pair--${variant}`, `pair--tags-${tags}`, cls]} style={`--ar: ${src.width} / ${src.height}`}>
+<figure class:list={['pair', `pair--${variant}`, `pair--tags-${tags}`, whole && 'pair--whole', cls]} style={`--ar: ${src.width} / ${src.height}`}>
   <span class="pair__stem" aria-hidden="true"></span>
   <div class="pair__half pair__half--a">
     <picture>
@@ -26,11 +28,13 @@ const img = { src: fallback.src, width: src.width, height: src.height, sizes, lo
   </div>
   <span class="pair__amp" aria-hidden={a && b ? undefined : 'true'}>&amp;</span>
   <div class="pair__half pair__half--b">
-    <picture aria-hidden="true">
-      <source type="image/avif" srcset={avif.srcSet.attribute} sizes={sizes} />
-      <source type="image/webp" srcset={webp.srcSet.attribute} sizes={sizes} />
-      <img {...img} alt="" />
-    </picture>
+    {!whole && (
+      <picture aria-hidden="true">
+        <source type="image/avif" srcset={avif.srcSet.attribute} sizes={sizes} />
+        <source type="image/webp" srcset={webp.srcSet.attribute} sizes={sizes} />
+        <img {...img} alt="" />
+      </picture>
+    )}
     {b && <span class="pair__tag">{b}</span>}
   </div>
   {role && <figcaption class="pair__role">{role}</figcaption>}

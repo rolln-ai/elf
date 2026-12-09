@@ -3,15 +3,26 @@
 const env = (k: string) => (process.env[k] ?? (import.meta.env as Record<string, string | undefined>)[k] ?? '').trim();
 
 export const STATE_COOKIE = '__Host-decap_oauth_state';
+export const OAUTH_SCOPE = 'public_repo';
+
+/** True when the scopes GitHub granted stay inside what this site asks for.
+ *  A GitHub App token reports no scopes at all, which is the narrowest case. */
+export function scopeAllowed(granted: string | undefined): boolean {
+  return (granted ?? '').split(/[\s,]+/).filter(Boolean).every((s) => s === OAUTH_SCOPE);
+}
 
 export function oauthConfig() {
   const clientId = env('GITHUB_CLIENT_ID');
   const clientSecret = env('GITHUB_CLIENT_SECRET');
-  // "public_repo" limits the editor's token to public repositories, which is all
-  // a public content repo needs. Set GITHUB_OAUTH_SCOPE=repo only if the content
-  // repository is private: that token can then reach every private repo the
-  // editor can, and Decap keeps it in the browser's localStorage.
-  const scope = env('GITHUB_OAUTH_SCOPE') || 'public_repo';
+  // The scope is fixed, not a setting. "public_repo" is the least an OAuth app
+  // can ask for and still let Decap save to a public content repository. The
+  // wider "repo" scope (every private repository the editor can reach) is never
+  // requested, and callback.ts refuses a token that carries it. Decap keeps the
+  // token in the browser's localStorage, so it must be worth as little as possible.
+  // To hold the token to this one repository, sign in through a GitHub App
+  // installed on that repository alone (HANDOFF.md, "Own the CMS and auth"):
+  // GitHub ignores the scope for an App and limits the token to the install.
+  const scope = OAUTH_SCOPE;
   // Sign-in stays off until CMS_REPO names Roice-Hurst's own repository, so an
   // OAuth app can never be pointed at the placeholder repository by mistake.
   const repo = env('CMS_REPO');

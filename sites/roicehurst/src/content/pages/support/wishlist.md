@@ -22,6 +22,7 @@ meet:
     title: 'Delta Satellite Facility Address:'
     text:
     - 740 W. 4th Street, Delta, CO 81416
+sidePhoto: wishlist-black-white-dog-on-lawn
 ---
 
 All pet food or supplies not used to care for shelter pets are added to our [Pet Pantry](/programs/petpantry/) for pet owners in need, or donated to other local nonprofits to distribute further to the community.

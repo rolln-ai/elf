@@ -1,18 +1,25 @@
 ---
-// The email list sign-up. It posts straight to Roice-Hurst's Mailchimp list,
-// the same list and fields as the form on the old site.
-import { site } from '../lib/site';
+// The email list sign-up. When it is live it posts straight to Roice-Hurst's
+// Mailchimp list, the same list and fields as the form on the old site.
+// It is live only when NEWSLETTER_LIVE=1 (set at cutover). Everywhere else,
+// this demo included, there is no form at all, so a preview can never write to
+// the real list. HANDOFF.md, "Cutover", lists the two switches.
+import { site, newsletterLive } from '../lib/site';
 interface Props { title?: string }
 const { title = 'Join Our Mailing List' } = Astro.props;
 ---
 <section class="section section--pale" aria-labelledby="signup-title">
   <div class="wrap">
     <h2 id="signup-title">{title}</h2>
-    <form class="signup" action={site.links.newsletter} method="post" target="_blank">
-      <label>Email Address <input type="email" name="EMAIL" autocomplete="email" required /></label>
-      <label>First Name <input type="text" name="FNAME" autocomplete="given-name" /></label>
-      <div class="hp" aria-hidden="true"><input type="text" name="b_3ce21665018424f99f59218d0_9219583663" tabindex="-1" value="" /></div>
-      <button class="btn btn--navy" type="submit" name="subscribe">Subscribe</button>
-    </form>
+    {newsletterLive ? (
+      <form class="signup" action={site.links.newsletter} method="post" target="_blank">
+        <label>Email Address <input type="email" name="EMAIL" autocomplete="email" required /></label>
+        <label>First Name <input type="text" name="FNAME" autocomplete="given-name" /></label>
+        <div class="hp" aria-hidden="true"><input type="text" name="b_3ce21665018424f99f59218d0_9219583663" tabindex="-1" value="" /></div>
+        <button class="btn btn--navy" type="submit" name="subscribe">Subscribe</button>
+      </form>
+    ) : (
+      <p class="signup-off">The sign-up form is switched off on this preview, so nothing here can reach Roice-Hurst’s real mailing list. It switches on at launch.</p>
+    )}
   </div>
 </section>

@@ -4,12 +4,13 @@ description: Roice-Hurst Humane Society offers behavior counseling to troublesho
 crumb:
   label: Get help
   href: /programs/
+pair:
+  name: behavior-dog-and-cat
 lede: When your pet’s behavior strains your bond with them, Roice-Hurst Humane Society offers behavior counseling to troubleshoot a variety of behavior challenges in dogs and cats.
 meet:
   place: after
   a:
     title: Dog Behavior Challenges
-    photo: behavior-studio-shih-tzu-calendar-portrait
     list:
     - House training
     - Crate training
@@ -23,7 +24,6 @@ meet:
     - Other behavior challenges
   b:
     title: Cat Behavior Challenges
-    photo: behavior-studio-orange-fold-cat-calendar-portrait
     list:
     - Litter box issues
     - Conflicts between cats in the home

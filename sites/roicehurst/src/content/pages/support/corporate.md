@@ -13,6 +13,7 @@ related:
   href: /support/legacy/
 - title: Ways to Support
   href: /support/
+sidePhoto: corporate-vineyard-adoption-event-booth
 ---
 
 One thing we know for sure about the people of western Colorado is that they care deeply about pets. We see it at our annual events, on our social channels, and every single day at our shelter. When you choose to include Roice-Hurst Humane Society in your corporate giving plans, you tap into an inspiring, passionate community that strives to make a difference for pets and people who need it most. Incorporate Roice-Hurst Humane Society into your company’s culture to help your employees and customers feel purposeful and enriched every day. (Psst, hiring an office cat can help with this, too!)

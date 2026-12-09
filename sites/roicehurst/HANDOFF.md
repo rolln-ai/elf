@@ -9,20 +9,22 @@ A volunteer-built rebuild of https://rhhumanesociety.org/ for Elf Days, Day 9 (D
 
 ## What changed
 
-- **One idea, carried through: the "&".** Roice-Hurst's mission is "Promoting bonds between pets and their people," and their staff page lists every person with a pet. So each photo of a person and a pet is split at a red seam that closes as you scroll, with a red "&" clasp where the halves meet and both names on a tag. The home page opens with the mission in white on navy and Killian Odom & Cypher full width below it. Their own line, "Not only find loving homes for pets, but keep them there.", arrives as two halves. The team is a roll of "Name & Pet" lines.
+- **One idea, carried through: the "&".** Roice-Hurst's mission is "Promoting bonds between pets and their people," and their staff page lists every person with a pet. So each photo of a person and a pet is split at a red seam that closes as you scroll, with a red "&" clasp where the halves meet and both names on a tag. A photo with no gap between the two (Aubrey Romero & Andy) is never cut: it stays whole and only the two names come together. The home page opens with the mission in white on navy and Killian Odom & Cypher full width below it. Their own line, "Not only find loving homes for pets, but keep them there.", arrives as two halves. The team is a roll of "Name & Pet" lines. On the home page each block has its own layout: Help hangs its programs from a photo on the center line, Adopt is one big photo that runs off the left edge, Volunteer is half photo and half teal, and Give sets its sentence across the whole band with the photo running off the right edge.
+- **Meet The Team** opens with the six person and pet photos, then lists everyone as "Name & Pet". Each bio opens from its name, and `/about/staff/#<id>` opens that person's bio.
+- **Inner pages use the space beside the text** on wide screens: the page's form box, a second photo, the page's own buttons on a long page, or its related links. A page with none of these is one centered column under its photo.
 - **Help for pet owners comes first.** The five support programs hang on one red leash down the center of the home page, each with a line from Roice-Hurst's own description. Get help is in the header on every page.
 - **Two buttons in the header and the phone dock:** Donate and Adopt. Everything else is in the menu.
 - **Every page is kept, in their words:** Adopt, the seven Get help programs, Rehoming, Lost and Found, Volunteer, Foster, Donate and the five giving pages, Events, 88 news posts and stories, About, Staff, Board, Careers, Animal Care Campus, Contact, Delta, the event series pages, and the utility pages (surveys, the front desk tablet page, the direct mail gift page).
 - **Events are a list in the CMS.** An event drops off the site the day after it ends, without anyone editing or redeploying. The Pop-Up Pack Walks and Pet Talks pages show their own upcoming dates from the same list.
 - **Homeward Hounds is shown as "Currently unavailable"**, as their own page says, on its page and wherever it is listed.
 - **Motion** runs only in browsers that support CSS scroll-driven animation, and only when the visitor has not asked for reduced motion. Everyone else gets whole photos and still text. That still page is the designed default.
-- **The site sets no cookies and runs no analytics.** The only script is a short file (`public/js/site.js`, 27 lines) that hides past events and closes the menu.
+- **The site sets no cookies and runs no analytics.** The only script is a short file (`public/js/site.js`, 36 lines) that hides past events, opens a staff bio linked by name, and closes the menu.
 
 ## Run it
 
 ```sh
 cd sites/roicehurst
-fnm use            # Node 24
+fnm use            # Node 24 (.node-version; package.json engines, the Vercel project, and the sign-in function all use 24)
 pnpm install       # pnpm 10.28.2
 pnpm dev           # http://localhost:4321
 pnpm build         # checks uploads, runs astro build, then scripts/copy-check.mjs
@@ -56,17 +58,17 @@ Nothing was dropped. [docs/import/forms-and-embeds.md](docs/import/forms-and-emb
 
 | Old site | Here | At cutover |
 | --- | --- | --- |
-| Shelterluv adoptable pets (`/adopt/`) | The same Shelterluv frame, with a link to open it on its own | Nothing to do |
-| Neon donation form (`/donate/`) | A "Make Your Gift" button to the same Neon form | Neon only lets rhhumanesociety.org frame its forms. Once the site is on that domain, set `embedDonateForm` to `true` in `site.json` and the form shows inside the Donate page |
+| Shelterluv adoptable pets (`/adopt/`) | The same Shelterluv frame, sandboxed so it cannot move this page, with a link to open it on its own | Nothing to do |
+| Neon donation form (`/donate/`) | A "Make Your Gift" button to the same Neon form | Neon only lets rhhumanesociety.org frame its forms. Once the site is on that domain, set `embedDonateForm` to `true` in `site.json` and the form shows inside the Donate page. The frame is sandboxed and could not be tested from the demo domain, so **make one real test gift** before relying on it. If Neon needs more than the sandbox allows, loosen the `sandbox` list on the frame in `src/layouts/Page.astro` |
 | Neon forms on `/campus/`, `/give/`, `/holiday/`, `/snap/`, `/kittenseason/`, and the tablet page | Buttons to the same Neon forms | Nothing to do |
-| Mailchimp newsletter sign-up | A real form on the news page and the publications page that posts to the same Mailchimp list | Send one test sign-up |
+| Mailchimp newsletter sign-up | **Switched off on the preview.** The news page and the publications page show the "Join Our Mailing List" heading and a one-line note. There is no form in the page, and the CSP lets forms post only to this site, so the preview cannot write to Roice-Hurst's real list | **Switch on at cutover:** set `NEWSLETTER_LIVE=1` in Vercel, and add `https://rhhumanesociety.us17.list-manage.com` after `'self'` in `form-action` in `vercel.json`. Rebuild, then send one test sign-up. The form posts to the same list and fields as the old site |
 | Gravity Forms: Pet Pantry, Crisis Pet Care, Spay/Neuter Assistance, Behavior Counseling Questionnaire, Dog and Cat Rehome Forms, Foster-care interest, Happy Tail Submission, Pop-Up Pack Walks Waiver, Contact, Court-Ordered Community Service, Legacy "Let Us Know", Third-Party Event Application, Animal Resource Center survey, Board of Directors application | A box with the form's own title and one button that opens that form on rhhumanesociety.org | **These 15 forms need a new home before the old WordPress site is switched off.** They cannot stay on a site that no longer exists. See [Open questions](#open-questions-for-roice-hurst) |
 | Better Impact: volunteer, group, and foster applications and portals | Buttons to the same Better Impact links | Nothing to do |
 | ClinicHQ vaccine clinic booking | A button to the same booking page | Nothing to do |
 | Zeffy ticket forms (2027 Calendar, Pet Talks, Shelter Pet Yoga, Kids Camp) | A button to the same Zeffy page. Zeffy turned away an automated check of whether it allows framing, so these are links | Optional: frame them after checking in a browser, and add `https://www.zeffy.com` to `frame-src` in `vercel.json` |
 | Google Forms (Animal Welfare Survey, contact update, Kitten Care Kiosk forms, GPS collar application) | Buttons and links to the same forms | Nothing to do |
 | Rehome by Adopt-a-Pet list (`/communitypets/`) | A button to the same list | Nothing to do |
-| YouTube videos (Kitten Season, Careers, Planning For Your Pets, the publications page, and one post) | The same videos from `youtube-nocookie.com`, loaded only when scrolled near, each with its real title | Nothing to do |
+| YouTube videos (Kitten Season, Careers, Planning For Your Pets, the publications page, and one post) | The same videos from `youtube-nocookie.com`, loaded only when scrolled near, each with its real title, in a sandboxed frame | Nothing to do |
 | PDFs and newsletters under `/wp-content/uploads/` | Linked where they are on rhhumanesociety.org | **Copy these files before the old site is switched off**, put them in `public/media/uploads/`, and update the links. `grep -rho "https://rhhumanesociety.org/wp-content/[^)\"]*" src/content` lists them |
 | Countdown timer on `/benefit/` | Removed. The event has passed and the page says "Sold out" | Nothing to do |
 
@@ -85,7 +87,18 @@ vercel deploy --prebuilt --prod --scope rolln
 
 `finalize-output.mjs` matters. Without it, a 301 goes out without `X-Robots-Tag` or the security headers, and the 121 retired paths answer 404 instead of 410.
 
-- **Headers:** `vercel.json` sets `X-Robots-Tag: noindex, nofollow` on `*.vercel.app`, on `roicehurst.elf.rolln.ai`, and on any host that is not rhhumanesociety.org. It also sets HSTS, `nosniff`, frame denial, a referrer policy, a permissions policy, and a CSP. Scripts come from this site only. Frames come only from Shelterluv, YouTube (no-cookie), and Neon. Forms may post only to this site and to the Mailchimp list.
+**Deploy only from a clean, pushed commit.** `git status --short` must print nothing before `vercel build`, so the commit Vercel records is the code it serves. Write the commit and the deployment down together, here:
+
+| Deployed | Commit | Deployment |
+| --- | --- | --- |
+| (filled in after each deploy) | | |
+
+Commits after that one change only `docs/`, this file, and the README.
+
+- **Headers:** `vercel.json` sets `X-Robots-Tag: noindex, nofollow` on `*.vercel.app`, on `roicehurst.elf.rolln.ai`, and on any host that is not rhhumanesociety.org. It also sets HSTS, `nosniff`, frame denial, a referrer policy, a permissions policy, and a CSP. Scripts come from this site only. Frames come only from Shelterluv, YouTube (no-cookie), and Neon. Forms may post only to this site (the Mailchimp host is added back at cutover; see [Forms and embeds](#forms-and-embeds)).
+- **Three answers come from Vercel's edge before these headers apply,** so they carry no `X-Robots-Tag`: the redirect from `http://` to `https://` (308), the 403 Vercel gives for blocked file names such as `*.map`, and the sign-in redirect (302) on the team's private `*-rolln.vercel.app` addresses. None has a page body to index, and each lands on an answer that does carry the header. This is recorded here so nobody goes looking for a missing rule.
+- **Pinned links.** The Shelterluv, Neon, Colorado Gives, Better Impact, ClinicHQ, and Mailchimp addresses in `site.json` must stay on their own hosts (`src/lib/site.ts`). An edit that points one elsewhere stops the build. Every link field in the CMS must start with `https://`, `http://`, `mailto:`, `tel:`, or `/`.
+- **Page text is cleaned** before it is published (`src/lib/clean.ts`): scripts, frames, forms, and unsafe links typed into the CMS are dropped. The CSP is the second guard.
 - **Only images and PDFs may go in `public/media/uploads/`.** The build stops on anything else.
 
 ## URLs
@@ -95,23 +108,29 @@ vercel deploy --prebuilt --prod --scope rolln
 - **Kept:** every page and every blog post, at the same path.
 - **301:** tag listings go to the page for their subject or to the post the tag was about. Past event pages go to their series page (Pack Walks, Pet Talks, Shelter Pet Yoga, Sábados en Español, and so on). Blog and event categories go to News or Events. Three old campaign pages (`/givetokittens/`, `/hito/`, `/lea/`) go to Donate. Only `/home1/`, an old copy of the home page, goes to the home page.
 - **410 Gone:** tags that only named a past event, a place, or a sponsor; one-time past events; and WordPress utility pages that never held content (`/checkout/`, `/dashboard/`, `/portal/`, `/mega-menu/`, `/rh-header/`, `/breakfast/`). The reason for each is in the map.
-- Rebuild after changing the map: `node scripts/url-map.mjs && node scripts/redirects.mjs`. Check a deploy with `node scripts/check-redirects.mjs <base-url>`. Check internal links in a build with `node scripts/check-links.mjs`.
+- Rebuild after changing the map: `node scripts/url-map.mjs && node scripts/redirects.mjs`. Check a deploy with `node scripts/check-redirects.mjs <base-url>`. Check internal links in a build with `node scripts/check-links.mjs`. Check that nothing is cut off sideways, at 320, 390, and 1440 px, with `node scripts/check-overflow.mjs <base-url> <paths.txt>`. It also finds content hidden inside a clipped container, which a sideways-scroll check cannot see.
 
 ## Own the CMS and auth
 
-`src/pages/admin/config.yml.ts` reads `CMS_REPO`, `CMS_BRANCH`, and `CMS_PATH_PREFIX`. `src/pages/api/auth.ts` and `src/pages/api/callback.ts` run GitHub OAuth for Decap. Roice-Hurst needs its own GitHub repository (copy this folder into it; its `.gitignore` keeps `.vercel/` and `.env` files out) and a GitHub OAuth app whose callback is `https://<domain>/api/callback/`, with `CMS_REPO`, `GITHUB_CLIENT_ID`, and `GITHUB_CLIENT_SECRET` set in Vercel. Sign-in stays off until all three are set. [.env.example](.env.example) lists every setting by name.
+`src/pages/admin/config.yml.ts` reads `CMS_REPO`, `CMS_BRANCH`, and `CMS_PATH_PREFIX`. `src/pages/api/auth.ts` and `src/pages/api/callback.ts` run the GitHub sign-in for Decap. Roice-Hurst needs its own GitHub repository (copy this folder into it; its `.gitignore` keeps `.vercel/` and `.env` files out), with `CMS_REPO`, `GITHUB_CLIENT_ID`, and `GITHUB_CLIENT_SECRET` set in Vercel. Sign-in stays off until all three are set, and it is off on the demo. [.env.example](.env.example) lists every setting by name.
 
-Anyone with write access to that repository can publish, so the list of editors is the list of people on the repository. To add or remove an editor, add or remove them there. To rotate the sign-in secret, make a new client secret in the GitHub OAuth app and replace `GITHUB_CLIENT_SECRET` in Vercel. Decap, Astro, and the content are open source and plain files, so the site can move to any host without a license. The demo is deliberately not pointed at the shared Elf Days repository.
+**How far the editor's token reaches.** Decap keeps the GitHub token in the browser, so it should be able to do as little as possible. There are two ways to set sign-in up, and the first is the one to use:
+
+1. **A GitHub App installed on the content repository only (recommended).** In the organization's settings, make a GitHub App with these repository permissions and nothing else: Contents, read and write; Pull requests, read and write (the CMS saves drafts as pull requests); Metadata, read. Set its callback URL to `https://<domain>/api/callback/` and install it on the one content repository. Put the App's client ID and a client secret in `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`. The token an editor gets can then touch that one repository and nothing else, whatever other repositories the editor can reach. No code change is needed: the same two endpoints serve a GitHub App, and GitHub ignores the scope for one. Sign-in is off on the demo, so this path has not been run end to end here. Save one test edit before relying on it; option 2 is the setup Decap documents.
+2. **A classic OAuth app.** Callback `https://<domain>/api/callback/`. This site asks for the `public_repo` scope and nothing wider. That scope is fixed in `src/lib/oauth.ts`, it is not a setting, and `callback.ts` refuses any token that comes back with more (such as `repo`). GitHub cannot narrow an OAuth app's token to one repository: `public_repo` lets it write to any public repository the editor can write to. So with this option, give each editor a GitHub account that has write access to this repository only. The content repository must be public for this option.
+
+Anyone with write access to the repository can publish, so the list of editors is the list of people on the repository. To add or remove an editor, add or remove them there. To rotate the sign-in secret, make a new client secret in the GitHub App (or OAuth app) and replace `GITHUB_CLIENT_SECRET` in Vercel. Decap, Astro, and the content are open source and plain files, so the site can move to any host without a license. The demo is deliberately not pointed at the shared Elf Days repository.
 
 ## Cutover
 
 1. Move the 15 Gravity Forms and the uploaded PDFs (see [Forms and embeds](#forms-and-embeds)). This is the one piece of real work, and it comes first.
 2. Point `rhhumanesociety.org` and `www` at the Vercel project. The site sends HSTS with `includeSubDomains`, so first check that every rhhumanesociety.org subdomain serves HTTPS.
 3. Set `SITE_URL=https://rhhumanesociety.org` and `INDEXABLE=1`, then rebuild. That removes the robots meta and the About this preview note, and moves the canonical links and sitemap to the real domain.
-4. Set `embedDonateForm` to `true` in `site.json` so the Neon form shows inside the Donate page.
-5. Change `links.oldSite` and the form links that still point at rhhumanesociety.org pages to their new homes.
-6. Run `node scripts/check-redirects.mjs https://rhhumanesociety.org` and send one test entry through each form.
-7. Submit `/sitemap-index.xml` in Google Search Console.
+4. Set `embedDonateForm` to `true` in `site.json` so the Neon form shows inside the Donate page, and make one test gift.
+5. Switch the newsletter form on: set `NEWSLETTER_LIVE=1`, add the Mailchimp host back to `form-action` in `vercel.json` (see [Forms and embeds](#forms-and-embeds)), rebuild, and send one test sign-up.
+6. Change `links.oldSite` and the form links that still point at rhhumanesociety.org pages to their new homes.
+7. Run `node scripts/check-redirects.mjs https://rhhumanesociety.org` and send one test entry through each form.
+8. Submit `/sitemap-index.xml` in Google Search Console.
 
 ## Fixed
 
@@ -169,8 +188,10 @@ These are in their words and were left as written.
 
 ## Files
 
-- `src/pages/index.astro`, `src/components/Pair.astro`: the home page and the split photo.
+- `src/pages/index.astro`, `src/components/Pair.astro`: the home page and the split photo. `src/lib/photos.ts` lists the photos that are shown whole (`wholePairs`).
+- `src/pages/about/staff.astro`: the photo wall and the roll of names.
+- `src/lib/inline.ts`, `src/lib/clean.ts`, `src/lib/site.ts`, `src/lib/oauth.ts`: safe links, cleaned page text, pinned links, and the sign-in scope.
 - `src/layouts/Page.astro`, `src/components/`: the inner page blocks (page head, the two-sided "&" block, form box, event list, videos, rows).
 - `src/styles/global.css`: all styles. The scroll-driven motion is the last block.
-- `scripts/`: import (`import-content.mjs`, `import-people.mjs`), photos (`pairs.mjs`, `brand.mjs`, `og.mjs`), URLs (`url-map.mjs`, `redirects.mjs`, `finalize-output.mjs`, `check-redirects.mjs`, `check-links.mjs`), and checks (`copy-check.mjs`, `check-uploads.mjs`, `axe.mjs`).
-- `docs/`: the brief, the build task, the crawl, the photos, the URL map, the redirect check, the import logs, the design review, and evidence.
+- `scripts/`: import (`import-content.mjs`, `import-people.mjs`), photos (`pairs.mjs`, `brand.mjs`, `og.mjs`), URLs (`url-map.mjs`, `redirects.mjs`, `finalize-output.mjs`, `check-redirects.mjs`, `check-links.mjs`), and checks (`copy-check.mjs`, `check-uploads.mjs`, `check-overflow.mjs`, `axe.mjs`).
+- `docs/`: the brief, the build task, the crawl, the photos, the URL map, the redirect check, the import logs, the design review, the security review, and evidence.

@@ -1,38 +1,51 @@
 ---
-// Meet the Team: a wall of pairs. Each staff member is shown with the pet
-// they name on the old staff page. People and bios: src/content/settings/staff.json.
+// Meet the Team. First a wall of the pair photos, sized by their own shapes.
+// Then everyone, in the old page's order, as a roll of "Name & Pet"; each bio
+// sits behind its name. People and bios: src/content/settings/staff.json.
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Pair from '../../components/Pair.astro';
 import { staff } from '../../lib/site';
-import { pairs } from '../../lib/photos';
+import { pairs, wholePairs } from '../../lib/photos';
+const short = (name: string) => name.replace(/^Dr\. /, '').replace(/, RVT$/, '');
+const shown = staff.people.filter((p) => p.photo && pairs[p.photo]);
 ---
 <Base title="Meet The Team" description="The staff of Roice-Hurst Humane Society in Grand Junction, Colorado, each with the pet they share their life with.">
   <PageHead title="Meet The Team" crumb={{ label: 'About', href: '/about/' }} actions={[{ label: 'Board of Directors', href: '/about/board/' }, { label: 'Careers', href: '/about/careers/' }]} />
-  <section class="section">
+  <section class="section" aria-label="Staff photos">
     <div class="wrap">
       <ul class="wall">
-        {staff.people.map((p) => {
-          const short = p.name.replace(/^Dr\. /, '').replace(/, RVT$/, '');
-          const first = p.petFirst ? p.pet : short;
-          const second = p.petFirst ? short : p.pet;
+        {shown.map((p) => {
+          // The names sit under who they name. A whole photo has no left and right, so the person comes first.
+          const petFirst = p.petFirst && !wholePairs.has(p.photo!);
+          const src = pairs[p.photo!];
           return (
-            <li class="duo-card" id={p.id}>
-              {p.photo && pairs[p.photo]
-                ? <Pair name={p.photo} a={first} b={second} sizes="(max-width: 700px) 100vw, 400px" />
-                : (
-                  <div class:list={['duo-names', !p.pet && 'duo-names--solo']} aria-hidden="true">
-                    <span class="who">{short}</span>
-                    {p.pet && <span class="pair__amp">&amp;</span>}
-                    {p.pet && <span class="pet">{p.pet}</span>}
-                  </div>
-                )}
-              <h2 class="duo-card__name">{p.name}{p.pet && <> <span class="amp">&amp;</span> {p.pet}</>}</h2>
-              <p class="duo-card__role">{p.role}</p>
-              {p.bio.map((b) => <p class="duo-card__bio">{b}</p>)}
+            <li style={`--ar: ${(src.width / src.height).toFixed(3)}`}>
+              <Pair name={p.photo!} a={petFirst ? p.pet : short(p.name)} b={petFirst ? short(p.name) : p.pet} role={p.role} sizes="(max-width: 700px) 100vw, 440px" />
             </li>
           );
         })}
+      </ul>
+    </div>
+  </section>
+  <section class="section section--sand" aria-label="Everyone on the team">
+    <div class="wrap">
+      <ul class="roll roll--people">
+        {staff.people.map((p) => (
+          <li id={p.id}>
+            <details class="person">
+              <summary>
+                <h2 class:list={['tp', !p.pet && 'tp--solo']}>
+                  <span class="who">{p.name}</span>
+                  {p.pet && <span class="amp">&amp;</span>}
+                  {p.pet && <span class="pet">{p.pet}</span>}
+                </h2>
+                <span class="person__role">{p.role}</span>
+              </summary>
+              <div class="person__bio">{p.bio.map((b) => <p>{b}</p>)}</div>
+            </details>
+          </li>
+        ))}
       </ul>
     </div>
   </section>

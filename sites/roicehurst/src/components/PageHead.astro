@@ -8,14 +8,17 @@ interface Props {
   title: string; crumb?: { label: string; href?: string }; lede?: string; status?: string; byline?: string;
   pair?: { name: string; a?: string; b?: string; role?: string }; photo?: string; photoAlt?: string; photoPosition?: string;
   actions?: Action[]; lang?: string;
+  /** A page with nothing beside its text: the head lines up with the centered text column. */
+  solo?: boolean;
 }
-const { title, crumb, lede, status, byline, pair, photo, photoAlt, photoPosition, actions = [], lang } = Astro.props;
+const { title, crumb, lede, status, byline, pair, photo, photoAlt, photoPosition, actions = [], lang, solo = false } = Astro.props;
 const media = Boolean(pair || photo);
 ---
-<header class:list={['phead', media && 'phead--photo']}>
+<header class:list={['phead', media && 'phead--photo', solo && 'phead--solo']}>
   <div class="wrap">
     {crumb && <p class="crumb">{crumb.href ? <a href={crumb.href}>{crumb.label}</a> : crumb.label}</p>}
-    <h1 lang={lang}>{title}{status && <span class="paused">{status}</span>}</h1>
+    <h1 lang={lang}>{title}</h1>
+    {status && <p class="phead__status"><span class="paused">{status}</span></p>}
     {byline && <p class="phead__by">{byline}</p>}
     {lede && <p class="phead__lede">{lede}</p>}
     {actions.length > 0 && (

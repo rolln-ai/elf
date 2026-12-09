@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { oauthConfig, readCookie, safeEqual, STATE_COOKIE, noStore } from '../../lib/oauth';
+import { oauthConfig, readCookie, safeEqual, scopeAllowed, STATE_COOKIE, noStore } from '../../lib/oauth';
 
 export const prerender = false;
 
@@ -63,9 +63,13 @@ export const GET: APIRoute = async ({ url, request }) => {
         redirect_uri: new URL('/api/callback/', origin).href,
       }),
     });
-    const data = (await res.json()) as { access_token?: string; error?: string };
+    const data = (await res.json()) as { access_token?: string; scope?: string; error?: string };
     if (!res.ok || !data.access_token) {
       return respond('error', { message: 'GitHub did not approve the sign-in.' }, origin, 401);
+    }
+    // Never hand the browser a token that reaches further than this site asked for.
+    if (!scopeAllowed(data.scope)) {
+      return respond('error', { message: 'GitHub granted wider access than this site allows. Sign-in was stopped.' }, origin, 403);
     }
     return respond('success', { token: data.access_token, provider: 'github' }, origin);
   } catch {

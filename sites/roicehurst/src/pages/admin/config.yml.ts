@@ -53,6 +53,7 @@ export const GET: APIRoute = ({ site }) => {
       - { name: photo, label: "Or one whole photo", widget: select, required: false, options: [${photoOptions}] }
       - { name: photoAlt, label: "Photo description (leave empty to use the standard one)", widget: string, required: false }
       - { name: photoPosition, label: "Photo focus (for example: 50% 30%)", widget: string, required: false }
+      - { name: sidePhoto, label: "Photo beside the text on wide screens (pages without a form box)", widget: select, required: false, options: [${anyPhoto}] }
       - name: actions
         label: "Buttons under the intro (one solid at most)"
         widget: list

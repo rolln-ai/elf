@@ -1,6 +1,7 @@
-// Roice-Hurst Humane Society. The site works without this file. It does two small things:
+// Roice-Hurst Humane Society. The site works without this file. It does three small things:
 // 1. Events that have passed are hidden, even if the site has not been rebuilt since.
-// 2. The menu closes on Escape or a click outside it.
+// 2. A link to a person on the staff page (/about/staff/#their-name) opens that person's bio.
+// 3. The menu closes on Escape or a click outside it.
 // Served from /js/ so the Content-Security-Policy can be script-src 'self'.
 (function () {
   var d = new Date();
@@ -15,6 +16,14 @@
   });
   var none = document.querySelector('.events-none');
   if (none && items.length && !shown) none.hidden = false;
+
+  function openTarget() {
+    var el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    var bio = el && el.querySelector('details');
+    if (bio) bio.open = true;
+  }
+  openTarget();
+  window.addEventListener('hashchange', openTarget);
 
   var menu = document.querySelector('.menu');
   if (!menu) return;

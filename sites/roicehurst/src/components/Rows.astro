@@ -4,5 +4,5 @@ interface Props { rows: { title: string; text?: string; href: string; tag?: stri
 const { rows, class: cls = '' } = Astro.props;
 ---
 <ul class:list={['rows', cls]}>
-  {rows.map((r) => <li><a class="note" href={r.href}><strong>{r.title}{r.tag && <span class="paused">{r.tag}</span>}</strong>{r.text && <span>{r.text}</span>}</a></li>)}
+  {rows.map((r) => <li><a class="note" href={r.href}><strong>{r.title}{r.tag && <><span class="vh">, </span><span class="paused">{r.tag}</span></>}</strong>{r.text && <span>{r.text}</span>}</a></li>)}
 </ul>

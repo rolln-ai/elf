@@ -11,20 +11,31 @@ import Videos from '../components/Videos.astro';
 import Rows from '../components/Rows.astro';
 import Newsletter from '../components/Newsletter.astro';
 import EventList from '../components/EventList.astro';
+import Pair from '../components/Pair.astro';
+import Photo from '../components/Photo.astro';
 import { site } from '../lib/site';
+import { pairs } from '../lib/photos';
 interface Props { entry: CollectionEntry<'pages'> }
 const { entry } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
-const hasBody = (entry.body ?? '').replace(/<!--[\s\S]*?-->/g, '').trim().length > 0;
+const body = (entry.body ?? '').replace(/<!--[\s\S]*?-->/g, '').trim();
+const hasBody = body.length > 0;
+// On wide screens something sits beside the text, and what it is depends on the
+// page: its form box (the page's key action), a second photo, the head's
+// actions again on a long page (so they stay in reach), or its related links.
+// A page with none of these gets one centered column under its head photo.
+const long = body.split(/\s+/).length >= 300;
+const side = !hasBody ? null : d.form ? 'form' : d.sidePhoto ? 'photo' : d.actions.length > 0 && long ? 'actions' : d.related.length > 0 ? 'related' : null;
+const solo = hasBody && !side;
 ---
 <Base title={d.metaTitle ?? d.title} description={d.description} lang={d.lang} noindex={d.noindex}>
-  <PageHead title={d.title} crumb={d.crumb} lede={d.lede} status={d.status} pair={d.pair} photo={d.photo} photoAlt={d.photoAlt} photoPosition={d.photoPosition} actions={d.actions} />
+  <PageHead solo={solo} title={d.title} crumb={d.crumb} lede={d.lede} status={d.status} pair={d.pair} photo={d.photo} photoAlt={d.photoAlt} photoPosition={d.photoPosition} actions={d.actions} />
   {d.pets && (
     <section class="section" aria-labelledby="pets-title">
       <div class="wrap">
         <h2 id="pets-title">Adoptable pets</h2>
-        <div class="embed"><iframe src={`${site.links.shelterluv}?columns=1`} title="Adoptable dogs and cats at Roice-Hurst, listed by Shelterluv" loading="lazy" height="1500"></iframe></div>
+        <div class="embed"><iframe src={`${site.links.shelterluv}?columns=1`} title="Adoptable dogs and cats at Roice-Hurst, listed by Shelterluv" loading="lazy" height="1500" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms" allow="" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
         <p class="embed__alt"><a class="link" href={site.links.shelterluv}>Open the list of adoptable pets in its own page</a></p>
       </div>
     </section>
@@ -32,16 +43,38 @@ const hasBody = (entry.body ?? '').replace(/<!--[\s\S]*?-->/g, '').trim().length
   {d.donateForm && site.embedDonateForm && (
     <section class="section section--sand" aria-labelledby="give-form-title">
       <div class="wrap">
-        <div class="embed"><iframe src={`${site.links.donate}?hideTheme=1&from=iframe&sharingType=formEmbed`} title="Donation form" loading="lazy" height="1700"></iframe></div>
+        <div class="embed"><iframe src={`${site.links.donate}?hideTheme=1&from=iframe&sharingType=formEmbed`} title="Donation form" loading="lazy" height="1700" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation" allow="payment" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
       </div>
     </section>
   )}
   {d.meet && d.meet.place === 'before' && <section class="section section--sand"><Meet a={d.meet.a} b={d.meet.b} /></section>}
   {(hasBody || d.form) && (
     <section class="section">
-      <div class="wrap">
+      <div class:list={['wrap', side && 'body', solo && 'body--solo']}>
         {hasBody && <Prose><Content /></Prose>}
-        {d.form && <OutForm title={d.form.title} text={d.form.text} label={d.form.label} href={d.form.href} />}
+        {d.form && !side && <OutForm title={d.form.title} text={d.form.text} label={d.form.label} href={d.form.href} />}
+        {side === 'form' && d.form && <div class="body__side"><OutForm title={d.form.title} text={d.form.text} label={d.form.label} href={d.form.href} /></div>}
+        {side === 'photo' && d.sidePhoto && (
+          <div class="body__side">
+            {pairs[d.sidePhoto] ? <Pair name={d.sidePhoto} sizes="(max-width: 1099px) 92vw, 380px" /> : <Photo name={d.sidePhoto} sizes="(max-width: 1099px) 92vw, 380px" />}
+          </div>
+        )}
+        {side === 'actions' && (
+          <div class="body__side body__side--wide">
+            <div class="outform">
+              <p class="outform__title">{d.title}</p>
+              <div class="actions">
+                {d.actions.map((a, i) => <a class={i === 0 ? 'btn btn--red' : 'link'} href={a.href}>{a.label}</a>)}
+              </div>
+            </div>
+          </div>
+        )}
+        {side === 'related' && (
+          <div class="body__side">
+            {d.relatedTitle && <h2 class="body__side-title">{d.relatedTitle}</h2>}
+            <Rows rows={d.related} />
+          </div>
+        )}
       </div>
     </section>
   )}
@@ -55,7 +88,7 @@ const hasBody = (entry.body ?? '').replace(/<!--[\s\S]*?-->/g, '').trim().length
   )}
   {d.videos.length > 0 && <section class="section section--navy"><div class="wrap videos"><Videos videos={d.videos} /></div></section>}
   {d.meet && d.meet.place === 'after' && <section class="section section--sand"><Meet a={d.meet.a} b={d.meet.b} /></section>}
-  {d.related.length > 0 && (
+  {d.related.length > 0 && side !== 'related' && (
     <section class="section section--pale">
       <div class="wrap">
         {d.relatedTitle && <h2>{d.relatedTitle}</h2>}

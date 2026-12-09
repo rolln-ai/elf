@@ -4,17 +4,14 @@
 import Base from '../layouts/Base.astro';
 import Pair from '../components/Pair.astro';
 import Photo from '../components/Photo.astro';
-import { getImage } from 'astro:assets';
 import { home, site, staff } from '../lib/site';
-import { pairs } from '../lib/photos';
 const h = home;
 const byId = Object.fromEntries(staff.people.map((p) => [p.id, p]));
-const roll = await Promise.all(h.team.roll.map(async (id) => {
+const roll = h.team.roll.map((id) => {
   const p = byId[id];
   if (!p) throw new Error(`home.json team roll: no staff member "${id}"`);
-  const pill = p.photo && pairs[p.photo] ? await getImage({ src: pairs[p.photo], format: 'webp', width: 240, height: 132, fit: 'cover', position: 'top', quality: 70 }) : null;
-  return { ...p, pill };
-}));
+  return p;
+});
 ---
 <Base title={site.name} description="Roice-Hurst Humane Society is a nonprofit animal shelter and adoption center in Grand Junction, Colorado. Adopt a dog or cat, get help with your pet, volunteer, foster, or donate." bodyClass="home">
   <section class="hero" aria-labelledby="hero-title">
@@ -47,35 +44,35 @@ const roll = await Promise.all(h.team.roll.map(async (id) => {
   </section>
 
   <section class="band adopt" id="adopt" aria-labelledby="adopt-title">
-    <div class="trio trio--flip">
-      <div class="trio__main">
+    <div class="adopt__grid">
+      <Pair class="adopt__photo" name="aubrey-and-andy" a="Aubrey Romero" b="Andy" role="Adoption & Behavior Counselor" sizes="(max-width: 700px) 100vw, 57vw" />
+      <div class="adopt__copy">
         <h2 id="adopt-title">{h.adopt.title}</h2>
         <p>{h.adopt.text}</p>
         <div class="actions">
           <a class="btn btn--navy" href={h.adopt.button.href}>{h.adopt.button.label}</a>
           <a class="link" href={`tel:${site.tel}`}>Call {site.phone}</a>
         </div>
-      </div>
-      <Pair class="trio__photo" name="aubrey-and-andy" a="Andy" b="Aubrey Romero" role="Adoption & Behavior Counselor" />
-      <div class="trio__aside tail">
-        <Photo class="tail__photo" name="happytails-pancake-and-adopter" sizes="220px" position="50% 70%" />
-        <p>{h.adopt.tail}</p>
-        <a class="link" href={h.adopt.tailLink.href}>{h.adopt.tailLink.label}</a>
+        <div class="tail">
+          <Photo class="tail__photo" name="happytails-pancake-and-adopter" sizes="96px" position="50% 70%" />
+          <p>{h.adopt.tail}</p>
+          <a class="link" href={h.adopt.tailLink.href}>{h.adopt.tailLink.label}</a>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="band band--teal volunteer" id="volunteer" aria-labelledby="vol-title">
-    <div class="trio">
-      <div class="trio__main">
+    <div class="half">
+      <div class="half__copy">
         <h2 id="vol-title">{h.volunteer.title}</h2>
         <p>{h.volunteer.text}</p>
         <div class="actions"><a class="btn btn--navy" href={h.volunteer.button.href}>{h.volunteer.button.label}</a></div>
+        <div class="half__notes">
+          {h.volunteer.notes.map((n) => <a class="note" href={n.href}><strong>{n.title}</strong><span>{n.text}</span></a>)}
+        </div>
       </div>
-      <Pair class="trio__photo" name="volunteer-and-dog" tags="top" />
-      <div class="trio__aside">
-        {h.volunteer.notes.map((n) => <a class="note" href={n.href}><strong>{n.title}</strong><span>{n.text}</span></a>)}
-      </div>
+      <Pair class="half__photo" name="volunteer-and-dog" tags="top" sizes="(max-width: 1023px) 100vw, 41vw" />
     </div>
   </section>
 
@@ -84,7 +81,7 @@ const roll = await Promise.all(h.team.roll.map(async (id) => {
       <h2 id="team-title">{h.team.title}</h2>
       <ul class="roll">
         {roll.map((p) => (
-          <li class="tp"><span class="who">{p.name.replace(', RVT', '')}</span><span class="amp">&amp;</span><span class="pet">{p.pet}{p.pill && <img class="pill" src={p.pill.src} width="120" height="66" loading="lazy" alt="" />}</span></li>
+          <li class="tp"><span class="who">{p.name.replace(', RVT', '')}</span><span class="amp">&amp;</span><span class="pet">{p.pet}</span></li>
         ))}
       </ul>
       <div class="actions"><a class="btn btn--navy" href={h.team.button.href}>{h.team.button.label}</a></div>
@@ -92,17 +89,15 @@ const roll = await Promise.all(h.team.roll.map(async (id) => {
   </section>
 
   <section class="band band--red give" id="give" aria-labelledby="give-title">
-    <div class="trio trio--wide">
-      <div class="trio__main">
-        <h2 id="give-title">{h.give.titleStart} <span class="join">{h.give.titleJoin}</span> {h.give.titleEnd}</h2>
+    <h2 class="give__title" id="give-title">{h.give.titleStart} <span class="join">{h.give.titleJoin}</span> {h.give.titleEnd}</h2>
+    <div class="give__grid">
+      <Pair class="give__photo" name="leigh-and-rune" variant="wide" tags="top" a="Leigh Ashman" b="Rune" sizes="(max-width: 700px) 100vw, 52vw" />
+      <div class="give__copy">
         <p>{h.give.text}</p>
         <div class="actions">
           <a class="btn btn--white" href={h.give.button.href}>{h.give.button.label}</a>
           <a class="link" href={h.give.link.href}>{h.give.link.label}</a>
         </div>
-      </div>
-      <Pair class="trio__photo" name="leigh-and-rune" variant="wide" tags="top" a="Leigh Ashman" b="Rune" role="Resource Advancement Officer" sizes="(max-width: 700px) 100vw, 660px" />
-      <div class="trio__aside">
         <a class="note" href={h.give.note.href}><strong>{h.give.note.title}</strong><span>{h.give.note.text}</span></a>
       </div>
     </div>

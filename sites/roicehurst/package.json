@@ -5,7 +5,7 @@
   "type": "module",
   "packageManager": "pnpm@10.28.2",
   "engines": {
-    "node": ">=22"
+    "node": "24.x"
   },
   "scripts": {
     "dev": "astro dev",
@@ -19,15 +19,16 @@
     "check:redirects": "node scripts/check-redirects.mjs",
     "check:copy": "node scripts/copy-check.mjs",
     "check:links": "node scripts/check-links.mjs",
-    "og": "node scripts/og.mjs"
+    "og": "node scripts/og.mjs",
+    "check:overflow": "node scripts/check-overflow.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",
     "@astrojs/vercel": "11.0.22",
-    "astro": "7.4.13"
+    "astro": "7.4.13",
+    "linkedom": "0.18.12"
   },
   "devDependencies": {
-    "linkedom": "0.18.12",
     "sharp": "0.35.6",
     "turndown": "7.2.2"
   }

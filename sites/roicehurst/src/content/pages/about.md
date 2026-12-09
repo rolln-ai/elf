@@ -35,6 +35,7 @@ related:
   href: /about/stories/
 - title: Contact Us
   href: /about/contact/
+sidePhoto: about-smiling-pit-mix-on-leash
 ---
 
 - **Location:** 362 28 Road, Grand Junction, CO 81501

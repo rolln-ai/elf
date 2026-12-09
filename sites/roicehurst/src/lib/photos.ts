@@ -8,6 +8,9 @@ const byName = (files: Record<string, { default: ImageMetadata }>) =>
   Object.fromEntries(Object.entries(files).map(([p, m]) => [p.split('/').pop()!.replace(/\.(jpe?g|png)$/, ''), m.default]));
 export const photos: Record<string, ImageMetadata> = byName(whole);
 export const pairs: Record<string, ImageMetadata> = byName(cropped);
+// Pair photos with no clean gap between the person and the pet. A seam would
+// run through someone, so these are shown whole, with the two names joined.
+export const wholePairs = new Set(['aubrey-and-andy']);
 
 export const alts: Record<string, string> = {
   // pairs
@@ -18,6 +21,7 @@ export const alts: Record<string, string> = {
   'leigh-and-rune': 'Leigh Ashman, the resource advancement officer, beams in a denim jacket as she crouches with both hands on Rune, a gray-muzzled senior dog who gazes up at her.',
   'caitlyn-and-spoinkey': 'Caitlyn Murphy, the veterinary services manager, in navy scrubs, holds up Spoinkey, a tabby cat with wide yellow eyes.',
   'zebulon-and-juniper': 'Zebulon Miracle, the chief executive officer, in a blue shirt, crouches in a grassy yard and hugs Juniper, a white and brown dog.',
+  'behavior-dog-and-cat': 'Two studio portraits side by side: a small shaggy dog, mouth open, beside a leopard-print ball, and an orange tabby cat lying down with the tip of its tongue out. Photos by James Lout Photography.',
   'leonard-and-jack': 'A volunteer in a blue jacket and cap stands with a cream shepherd on a red leash beside the outdoor kennels.',
   // whole photos
   'campus-shelter-front-entrance': 'The front of the shelter at 362 28 Road: a pale green building with a green awning, a red Roice-Hurst Humane Society sign, a bistro table, and a red bench in winter sun.',

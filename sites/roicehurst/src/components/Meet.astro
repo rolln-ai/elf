@@ -1,8 +1,10 @@
 ---
 import Photo from './Photo.astro';
+import { inline } from '../lib/inline';
 // Two related things facing each other across the center line, joined by the
 // "&" clasp: dog fees & cat fees, lost & found, volunteering & fostering.
-interface Side { title: string; photo?: string; list?: string[]; text?: string[]; rows?: { label: string; value: string }[]; note?: string; link?: { label: string; href: string } }
+// "text" may carry links and nothing else (src/lib/inline.ts). "textLang" marks text in another language.
+interface Side { title: string; photo?: string; list?: string[]; text?: string[]; textLang?: string; rows?: { label: string; value: string }[]; note?: string; link?: { label: string; href: string } }
 interface Props { a: Side; b: Side; level?: 'h2' | 'h3'; class?: string }
 const { a, b, level: H = 'h2', class: cls = '' } = Astro.props;
 ---
@@ -13,10 +15,12 @@ const { a, b, level: H = 'h2', class: cls = '' } = Astro.props;
       <div class:list={['meet__side', i === 0 ? 'meet__side--a' : 'meet__side--b']}>
         {s.photo && <Photo class="meet__photo" name={s.photo} sizes="180px" />}
         <H>{s.title}</H>
-        {(s.text ?? []).map((t) => <p set:html={t} />)}
+        {(s.text ?? []).map((t) => <p lang={s.textLang} set:html={inline(t)} />)}
         {s.list && s.list.length > 0 && <ul class="meet__list">{s.list.map((t) => <li>{t}</li>)}</ul>}
-        {s.rows && s.rows.length > 0 && (
-          <table class="fees"><tbody>{s.rows.map((r) => <tr><th scope="row">{r.label}</th><td>{r.value}</td></tr>)}</tbody></table>
+        {/* Short values (prices) are a table. Long ones (an address, an email, opening hours) are a list of facts that stacks on a phone, so nothing is ever cut off. */}
+        {s.rows && s.rows.length > 0 && (s.rows.some((r) => r.value.length > 14)
+          ? <dl class="facts">{s.rows.map((r) => <div><dt>{r.label}</dt><dd>{r.value}</dd></div>)}</dl>
+          : <table class="fees"><tbody>{s.rows.map((r) => <tr><th scope="row">{r.label}</th><td>{r.value}</td></tr>)}</tbody></table>
         )}
         {s.note && <p class="fine">{s.note}</p>}
         {s.link && <a class="link" href={s.link.href}>{s.link.label}</a>}

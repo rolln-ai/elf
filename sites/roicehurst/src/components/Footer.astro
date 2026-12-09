@@ -2,14 +2,12 @@
 // Footer: the face mark (its cat half and dog half slide together), contact
 // lines, a short link row, and the "About this preview" note on the demo.
 import DemoNote from './DemoNote.astro';
+import Mark from './Mark.astro';
 import { site, indexable } from '../lib/site';
 ---
 <footer class="foot">
   <div class="foot__inner">
-    <div class="mark" role="img" aria-label="The Roice-Hurst face mark: a lowercase r and h that share one face, half cat and half dog.">
-      <div class="mark__half mark__half--a"><img src="/logo-face.webp" width="360" height="360" loading="lazy" alt="" /></div>
-      <div class="mark__half mark__half--b"><img src="/logo-face.webp" width="360" height="360" loading="lazy" alt="" /></div>
-    </div>
+    <Mark />
     <div class="foot__text">
       <p class="foot__name">{site.name}</p>
       <p><a href={`tel:${site.tel}`}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>

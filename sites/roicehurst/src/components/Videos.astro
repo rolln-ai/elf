@@ -1,10 +1,13 @@
 ---
 // YouTube videos, loaded only when scrolled near, from the no-cookie host.
+// The frame is sandboxed: it can run the player and open youtube.com in a new
+// tab, and it cannot move this page. "compute-pressure" stays in the allow list
+// because the player logs a console error on every load without it.
 interface Props { videos: { id: string; title: string }[] }
 const { videos } = Astro.props;
 ---
 {videos.map((v) => (
   <div class="embed video">
-    <iframe src={`https://www.youtube-nocookie.com/embed/${v.id}`} title={v.title} loading="lazy" allow="accelerometer; compute-pressure; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <iframe src={`https://www.youtube-nocookie.com/embed/${v.id}`} title={v.title} loading="lazy" sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox" allow="compute-pressure; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
 ))}

@@ -1,9 +1,10 @@
 ---
 // Wraps rendered Markdown. A paragraph that is only a link was a button on
-// the old site, so it gets the button look here too.
-const html = (await Astro.slots.render('default')).replace(
-  /<p>\s*<a (href="[^"]*")>([^<]*)<\/a>\s*<\/p>/g,
-  (_m, href, label) => `<p class="cta-row"><a class="cta" ${href}>${label}</a></p>`,
-);
+// the old site, so it gets the button look here too. Three or more in a row
+// read better as a plain list of links.
+const one = /<p>\s*<a (href="[^"]*")>([^<]*)<\/a>\s*<\/p>/g;
+const html = (await Astro.slots.render('default'))
+  .replace(/(?:<p>\s*<a href="[^"]*">[^<]*<\/a>\s*<\/p>\s*){3,}/g, (run) => `<ul class="links">${run.replace(one, (_m, href, label) => `<li><a ${href}>${label}</a></li>`)}</ul>`)
+  .replace(one, (_m, href, label) => `<p class="cta-row"><a class="cta" ${href}>${label}</a></p>`);
 ---
 <div class="prose" set:html={html} />

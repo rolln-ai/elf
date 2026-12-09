@@ -1,15 +1,23 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+// The CMS saves an optional group that was left empty as an object of blanks.
+// Treat those as "not set" so a half-filled form cannot break the build.
+const blank = (v: unknown): boolean => v == null || v === '' || (Array.isArray(v) ? v.length === 0 : typeof v === 'object' && Object.values(v as object).every(blank));
+const opt = <T extends z.ZodTypeAny>(s: T) => z.preprocess((v) => (blank(v) ? undefined : v), s.optional());
+const text = z.preprocess((v) => (v === '' || v === null ? undefined : v), z.string().optional());
+
 const link = z.object({ label: z.string(), href: z.string(), style: z.enum(['solid', 'link']).default('link') });
-const row = z.object({ title: z.string(), text: z.string().optional(), href: z.string(), tag: z.string().optional() });
+const row = z.object({ title: z.string(), text: text, href: z.string(), tag: text });
 // One side of a "this & that" block: two related things facing each other across the center line.
 const side = z.object({
   title: z.string(),
+  photo: text,
   text: z.array(z.string()).default([]),
+  list: z.array(z.string()).default([]),
   rows: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
-  note: z.string().optional(),
-  link: z.object({ label: z.string(), href: z.string() }).optional(),
+  note: text,
+  link: opt(z.object({ label: z.string(), href: z.string() })),
 });
 
 // One Markdown file per page at its old path: src/content/pages/<path>.md
@@ -17,24 +25,25 @@ const pages = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
   schema: z.object({
     title: z.string(),
-    metaTitle: z.string().optional(),
+    metaTitle: text,
     description: z.string(),
     lang: z.enum(['en', 'es']).default('en'),
-    crumb: z.object({ label: z.string(), href: z.string().optional() }).optional(),
-    status: z.string().optional(),
-    lede: z.string().optional(),
-    pair: z.object({ name: z.string(), a: z.string().optional(), b: z.string().optional(), role: z.string().optional() }).optional(),
-    photo: z.string().optional(),
-    photoAlt: z.string().optional(),
-    photoPosition: z.string().optional(),
+    crumb: opt(z.object({ label: z.string(), href: text })),
+    status: text,
+    lede: text,
+    pair: opt(z.object({ name: z.string(), a: text, b: text, role: text })),
+    photo: text,
+    photoAlt: text,
+    photoPosition: text,
     actions: z.array(link).default([]),
     pets: z.boolean().default(false),
     donateForm: z.boolean().default(false),
-    meet: z.object({ place: z.enum(['before', 'after']).default('after'), a: side, b: side }).optional(),
-    form: z.object({ title: z.string(), text: z.string().optional(), label: z.string(), href: z.string() }).optional(),
+    meet: z.preprocess((v: any) => (v?.a?.title && v?.b?.title ? v : undefined), z.object({ place: z.enum(['before', 'after']).default('after'), a: side, b: side }).optional()),
+    form: opt(z.object({ title: z.string(), text: text, label: z.string(), href: z.string() })),
     videos: z.array(z.object({ id: z.string(), title: z.string() })).default([]),
     related: z.array(row).default([]),
-    relatedTitle: z.string().optional(),
+    relatedTitle: text,
+    events: opt(z.object({ title: z.string(), match: text })),
     newsletter: z.boolean().default(false),
     noindex: z.boolean().default(false),
   }),
@@ -47,7 +56,7 @@ const posts = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.string(),
-    author: z.string().optional(),
+    author: text,
     category: z.string().default('Blog'),
   }),
 });
@@ -58,12 +67,12 @@ const events = defineCollection({
   schema: z.object({
     title: z.string(),
     start: z.string(),
-    end: z.string().optional(),
-    when: z.string().optional(),
-    where: z.string().optional(),
-    summary: z.string().optional(),
+    end: text,
+    when: text,
+    where: text,
+    summary: text,
     lang: z.enum(['en', 'es']).default('en'),
-    link: z.object({ label: z.string(), href: z.string() }).optional(),
+    link: opt(z.object({ label: z.string(), href: z.string() })),
   }),
 });
 

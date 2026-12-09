@@ -1,7 +1,8 @@
 ---
+import Photo from './Photo.astro';
 // Two related things facing each other across the center line, joined by the
 // "&" clasp: dog fees & cat fees, lost & found, volunteering & fostering.
-interface Side { title: string; text?: string[]; rows?: { label: string; value: string }[]; note?: string; link?: { label: string; href: string } }
+interface Side { title: string; photo?: string; list?: string[]; text?: string[]; rows?: { label: string; value: string }[]; note?: string; link?: { label: string; href: string } }
 interface Props { a: Side; b: Side; level?: 'h2' | 'h3'; class?: string }
 const { a, b, level: H = 'h2', class: cls = '' } = Astro.props;
 ---
@@ -10,8 +11,10 @@ const { a, b, level: H = 'h2', class: cls = '' } = Astro.props;
     <>
       {i === 1 && <span class="meet__amp" aria-hidden="true">&amp;</span>}
       <div class:list={['meet__side', i === 0 ? 'meet__side--a' : 'meet__side--b']}>
+        {s.photo && <Photo class="meet__photo" name={s.photo} sizes="180px" />}
         <H>{s.title}</H>
         {(s.text ?? []).map((t) => <p set:html={t} />)}
+        {s.list && s.list.length > 0 && <ul class="meet__list">{s.list.map((t) => <li>{t}</li>)}</ul>}
         {s.rows && s.rows.length > 0 && (
           <table class="fees"><tbody>{s.rows.map((r) => <tr><th scope="row">{r.label}</th><td>{r.value}</td></tr>)}</tbody></table>
         )}

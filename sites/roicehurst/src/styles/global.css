@@ -393,6 +393,11 @@ h2 {
 .meet h2, .meet h3 { font-size: clamp(1.625rem, 2.5vw, 2.25rem); font-weight: 800; line-height: 1.06; letter-spacing: -.022em; color: var(--navy); max-width: 17ch; text-wrap: balance; }
 .meet p { margin-top: 16px; max-width: 38ch; }
 .meet .link { display: inline-block; margin-top: 14px; color: var(--navy); }
+.meet__photo { width: 148px; margin-bottom: 20px; }
+.meet__photo img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+.meet__list { list-style: none; margin-top: 16px; max-width: 38ch; }
+.meet__list li { padding: 9px 0; border-top: 1px solid var(--rule); }
+.meet__list li:last-child { border-bottom: 1px solid var(--rule); }
 .meet .actions { margin-top: 26px; }
 .meet .actions .link { margin-top: 0; }
 .meet__side--a .actions { justify-content: flex-end; }
@@ -477,6 +482,12 @@ h2 {
 .prose img { border-radius: 22px; }
 .prose hr { border: 0; border-top: 1px solid var(--rule); margin-block: 2em; }
 .prose .btn { text-decoration: none; }
+.prose ul.links { list-style: none; padding-left: 0; border-top: 1px solid var(--rule); }
+.prose ul.links li { margin-top: 0; border-bottom: 1px solid var(--rule); }
+.prose ul.links a { display: block; padding: 13px 0; text-decoration: none; }
+.prose ul.links a::after { content: " \2192"; color: var(--red); }
+.prose ul.links a:hover { color: var(--red); }
+.prose + .outform, .outform + .prose { margin-top: clamp(40px, 5vw, 64px); }
 .big { font-size: clamp(1.1875rem, 1.55vw, 1.4375rem); font-weight: 600; line-height: 1.42; color: var(--head, var(--navy)); }
 
 .rows { list-style: none; max-width: 52rem; }
@@ -584,6 +595,9 @@ details.fold .prose { padding-bottom: 24px; }
 .event h3 a, .event h4 a { text-decoration-color: var(--teal); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 .event p { margin-top: 6px; }
 .event__where { font-size: .9375rem; color: var(--soft); }
+.month:first-child .year { margin-top: 0; }
+.events-none { max-width: 46rem; font-weight: 600; }
+.events-none a { font-weight: 800; text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .posts { list-style: none; max-width: 56rem; }
 .posts li { border-top: 1px solid var(--rule); }
 .posts li:last-child { border-bottom: 1px solid var(--rule); }
@@ -688,6 +702,7 @@ details.fold .prose { padding-bottom: 24px; }
   .give .pair { --r: 0px; }
   .team .wrap { padding-inline: 10px; }
   .roll { line-height: 1.6; letter-spacing: -.03em; }
+  .tp { grid-template-columns: auto auto auto; justify-content: center; white-space: nowrap; }
   .pill { display: none; }
   .trio__main p.lead { max-width: none; }
 

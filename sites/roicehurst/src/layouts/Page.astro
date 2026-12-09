@@ -10,6 +10,7 @@ import OutForm from '../components/OutForm.astro';
 import Videos from '../components/Videos.astro';
 import Rows from '../components/Rows.astro';
 import Newsletter from '../components/Newsletter.astro';
+import EventList from '../components/EventList.astro';
 import { site } from '../lib/site';
 interface Props { entry: CollectionEntry<'pages'> }
 const { entry } = Astro.props;
@@ -28,21 +29,27 @@ const hasBody = (entry.body ?? '').replace(/<!--[\s\S]*?-->/g, '').trim().length
       </div>
     </section>
   )}
-  {d.donateForm && (
+  {d.donateForm && site.embedDonateForm && (
     <section class="section section--sand" aria-labelledby="give-form-title">
       <div class="wrap">
-        {site.embedDonateForm
-          ? <div class="embed"><iframe src={`${site.links.donate}?hideTheme=1&from=iframe&sharingType=formEmbed`} title="Donation form" loading="lazy" height="1700"></iframe></div>
-          : <OutForm title="Donate Now" label="Give online" href={site.links.donate} />}
+        <div class="embed"><iframe src={`${site.links.donate}?hideTheme=1&from=iframe&sharingType=formEmbed`} title="Donation form" loading="lazy" height="1700"></iframe></div>
       </div>
     </section>
   )}
   {d.meet && d.meet.place === 'before' && <section class="section section--sand"><Meet a={d.meet.a} b={d.meet.b} /></section>}
   {(hasBody || d.form) && (
     <section class="section">
-      <div class:list={['wrap', d.form && hasBody && 'split']}>
+      <div class="wrap">
         {hasBody && <Prose><Content /></Prose>}
-        {d.form && <div class="sticky"><OutForm title={d.form.title} text={d.form.text} label={d.form.label} href={d.form.href} /></div>}
+        {d.form && <OutForm title={d.form.title} text={d.form.text} label={d.form.label} href={d.form.href} />}
+      </div>
+    </section>
+  )}
+  {d.events && (
+    <section class="section section--sand" aria-labelledby="page-events-title">
+      <div class="wrap">
+        <h2 id="page-events-title">{d.events.title}</h2>
+        <EventList match={d.events.match} months={false} level="h3" />
       </div>
     </section>
   )}

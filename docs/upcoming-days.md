@@ -49,6 +49,20 @@ Each line comes from the organization's own site, and every URL loaded (HTTP 200
 | --- | --- | --- | --- |
 | Full Circle of Lake County | Leadville | https://www.fullcircleleadville.org/ | "Full Circle of Lake County empowers our community through youth development, family supports, immigrant services, and resource connection" (home page). **Started Dec 8, 2026 (Day 8)** |
 
+## Western Slope
+
+| Organization | City | Official site | What they do (from their site) |
+| --- | --- | --- | --- |
+| Roice-Hurst Humane Society | Grand Junction | https://rhhumanesociety.org/ | Its mission: "Promoting bonds between pets and their people" (/about/). **Started Dec 9, 2026 (Day 9)** |
+| *Alternate:* HomewardBound of the Grand Valley | Grand Junction | https://homewardboundgv.org/ | "Provides emergency shelter and supportive services that move individuals and families toward stable housing and renewed independence" (home page). |
+| *Alternate:* Manna | Durango | https://www.mannasoupkitchen.org/ | Provides "nutritious food and meals, supportive services, and employment readiness" in Durango (home page). |
+
+## San Luis Valley
+
+| Organization | City | Official site | What they do (from their site) |
+| --- | --- | --- | --- |
+| *Alternate:* La Puente | Alamosa | https://www.lapuentehome.org/ | Meets families "with shelter, food, and the support that rebuilds lives" in the San Luis Valley (home page). |
+
 ## Picking the next day
 
 - Check that the site still loads, then capture the before set first (`pnpm capture <slug> before <url>`), before any research. See BUILD_STANDARD, "Before-and-after captures".

@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Rows from '../components/Rows.astro';
+import Mark from '../components/Mark.astro';
+import { site } from '../lib/site';
+const rows = [
+  { title: 'Adopt', text: 'Browse our adoptable dogs and cats.', href: '/adopt/' },
+  { title: 'Get help with my pet', text: 'Pet Pantry, Crisis Boarding, low-cost vaccines, and more.', href: '/programs/' },
+  { title: 'Lost or found a pet', href: '/resources/lost/' },
+  { title: 'Donate', href: '/donate/' },
+];
+---
+<Base title="Page not found" description="This page isn’t here." noCanonical noindex>
+  <section class="wrap status-page">
+    <div class="status-page__top">
+      <div>
+        <h1>This page isn’t here.</h1>
+    <p class="big">Try one of these, or call <a href={`tel:${site.tel}`}>{site.phone}</a>.</p>
+      </div>
+      <Mark />
+    </div>
+    <Rows rows={rows} />
+  </section>
+</Base>

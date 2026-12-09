@@ -1,0 +1,16 @@
+---
+// A form that still lives on the old site (or with an outside service). The
+// page keeps the form's own title and sends people to it. HANDOFF.md lists
+// every one, with what to do at cutover.
+import { site } from '../lib/site';
+interface Props { title: string; text?: string; label: string; href: string; level?: 'h2' | 'h3' }
+const { title, text, label, href, level: H = 'h2' } = Astro.props;
+---
+<div class="outform">
+  <H>{title}</H>
+  {text && <p>{text}</p>}
+  <div class="actions">
+    <a class="btn btn--red" href={href}>{label}</a>
+    <a class="link" href={`tel:${site.tel}`}>{site.phone}</a>
+  </div>
+</div>

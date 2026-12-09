@@ -1,0 +1,35 @@
+{
+  "name": "roicehurst-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.2",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/check-uploads.mjs && astro build && node scripts/copy-check.mjs",
+    "preview": "astro preview",
+    "serve": "node scripts/serve.mjs",
+    "pairs": "node scripts/pairs.mjs",
+    "brand": "node scripts/brand.mjs",
+    "url-map": "node scripts/url-map.mjs",
+    "redirects": "node scripts/redirects.mjs",
+    "check:redirects": "node scripts/check-redirects.mjs",
+    "check:copy": "node scripts/copy-check.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "og": "node scripts/og.mjs",
+    "check:overflow": "node scripts/check-overflow.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.6",
+    "@astrojs/vercel": "11.0.22",
+    "astro": "7.4.13",
+    "linkedom": "0.18.12"
+  },
+  "devDependencies": {
+    "sharp": "0.35.6",
+    "turndown": "7.2.2"
+  }
+}

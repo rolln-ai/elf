@@ -1,0 +1,16 @@
+---
+// Wraps rendered Markdown. The page text is cleaned first (src/lib/clean.ts):
+// only plain text markup survives, so nothing typed into the CMS can add a
+// script, a frame, a form, or a link to an unsafe address.
+// A paragraph that is only a link was a button on the old site, so it gets the
+// button look here too. Two in a row are one button and one text link (one
+// solid button per block). Three or more read better as a plain list of links.
+import { clean } from '../lib/clean';
+const one = /<p>\s*<a (href="[^"]*")>([^<]*)<\/a>\s*<\/p>/g;
+const two = /<p>\s*<a (href="[^"]*")>([^<]*)<\/a>\s*<\/p>\s*<p>\s*<a (href="[^"]*")>([^<]*)<\/a>\s*<\/p>/g;
+const html = clean(await Astro.slots.render('default'))
+  .replace(/(?:<p>\s*<a href="[^"]*">[^<]*<\/a>\s*<\/p>\s*){3,}/g, (run) => `<ul class="links">${run.replace(one, (_m, href, label) => `<li><a ${href}>${label}</a></li>`)}</ul>`)
+  .replace(two, (_m, href, label, href2, label2) => `<p class="cta-row"><a class="cta" ${href}>${label}</a> <a ${href2}>${label2}</a></p>`)
+  .replace(one, (_m, href, label) => `<p class="cta-row"><a class="cta" ${href}>${label}</a></p>`);
+---
+<div class="prose" set:html={html} />

@@ -1,0 +1,24 @@
+---
+// Board of Directors. People and bios: src/content/settings/board.json.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import OutForm from '../../components/OutForm.astro';
+import { board, oldSite } from '../../lib/site';
+---
+<Base title="Board of Directors" description="The volunteer Board of Directors of Roice-Hurst Humane Society in Grand Junction, Colorado.">
+  <PageHead title="Board of Directors" crumb={{ label: 'About', href: '/about/' }} actions={[{ label: 'Meet The Team', href: '/about/staff/' }]} />
+  <section class="section">
+    <div class="wrap split">
+      <ul class="board">
+        {board.people.map((p) => (
+          <li id={p.id}>
+            <h2>{p.name}</h2>
+            <p class="board__role">{p.role}</p>
+            {p.bio.map((b) => <p>{b}</p>)}
+          </li>
+        ))}
+      </ul>
+      <div class="sticky"><OutForm title="Now accepting applications for new directors!" label="Click to Apply" href={oldSite('/about/board/#bod-app')} /></div>
+    </div>
+  </section>
+</Base>

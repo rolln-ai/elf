@@ -91,12 +91,12 @@ vercel deploy --prebuilt --prod --scope rolln
 
 | Deployed | Commit | Deployment |
 | --- | --- | --- |
-| (filled in after each deploy) | | |
+| 2026-12-09 | [`f65809f`](https://github.com/rolln-ai/elf/commit/f65809ffbce21248072bcc25298c0d132faf607b) | [elf-roicehurst-fbyb8tiru-rolln.vercel.app](https://elf-roicehurst-fbyb8tiru-rolln.vercel.app/) (production; serves https://roicehurst.elf.rolln.ai/ and https://elf-roicehurst.vercel.app/) |
 
 Commits after that one change only `docs/`, this file, and the README.
 
 - **Headers:** `vercel.json` sets `X-Robots-Tag: noindex, nofollow` on `*.vercel.app`, on `roicehurst.elf.rolln.ai`, and on any host that is not rhhumanesociety.org. It also sets HSTS, `nosniff`, frame denial, a referrer policy, a permissions policy, and a CSP. Scripts come from this site only. Frames come only from Shelterluv, YouTube (no-cookie), and Neon. Forms may post only to this site (the Mailchimp host is added back at cutover; see [Forms and embeds](#forms-and-embeds)).
-- **Three answers come from Vercel's edge before these headers apply,** so they carry no `X-Robots-Tag`: the redirect from `http://` to `https://` (308), the 403 Vercel gives for blocked file names such as `*.map`, and the sign-in redirect (302) on the team's private `*-rolln.vercel.app` addresses. None has a page body to index, and each lands on an answer that does carry the header. This is recorded here so nobody goes looking for a missing rule.
+- **Three answers come from Vercel's edge before these headers apply,** so they lack the full `X-Robots-Tag`. The redirect from `http://` to `https://` (308) carries none. The 403 Vercel gives for blocked file names such as `*.map`, and the sign-in redirect (302) on the team's private `*-rolln.vercel.app` addresses, carry `noindex` without `nofollow`. None has a page body to index, and each lands on an answer that does carry the full header. This is recorded here so nobody goes looking for a missing rule.
 - **Pinned links.** The Shelterluv, Neon, Colorado Gives, Better Impact, ClinicHQ, and Mailchimp addresses in `site.json` must stay on their own hosts (`src/lib/site.ts`). An edit that points one elsewhere stops the build. Every link field in the CMS must start with `https://`, `http://`, `mailto:`, `tel:`, or `/`.
 - **Page text is cleaned** before it is published (`src/lib/clean.ts`): scripts, frames, forms, and unsafe links typed into the CMS are dropped. The CSP is the second guard.
 - **Only images and PDFs may go in `public/media/uploads/`.** The build stops on anything else.
@@ -178,13 +178,16 @@ These are in their words and were left as written.
 ## Checks
 
 - `pnpm build`: 153 pages; copy check 0 findings.
-- `node scripts/check-links.mjs`: 7,993 internal links, 0 problems.
-- `node scripts/check-redirects.mjs https://elf-roicehurst.vercel.app`: 890 old URLs, 0 failures ([docs/redirect-check.md](docs/redirect-check.md)).
+- `node scripts/check-links.mjs`: 8,001 internal links, 0 problems.
+- `node scripts/check-redirects.mjs https://roicehurst.elf.rolln.ai`: 890 old URLs, 0 failures, 0 chains ([docs/redirect-check.md](docs/redirect-check.md)).
 - All 151 pages answer 200 on the deployed site without sign-in, with `X-Robots-Tag: noindex, nofollow` and the robots meta tag.
 - axe-core 4.10.3 on all 152 pages at 390 and 1440 px: 0 violations at any impact level ([docs/evidence/axe.json](docs/evidence/axe.json)).
+- `node scripts/check-overflow.mjs https://roicehurst.elf.rolln.ai <paths.txt>`: all 152 pages at 320, 390, and 1440 px, nothing cut off, including inside clipped containers.
 - Every page at 390 and 1440 px, with motion on: no console errors and no sideways scroll. The Shelterluv frame on Adopt sometimes logs an error of its own (a blocked call to its error tracker), which is inside their frame.
-- Lighthouse 12.8.2, mobile, on the deployed home page (three runs, same result): performance 100, accessibility 100, best practices 100, SEO 69. The only failed SEO audit is "is-crawlable", because the preview is noindexed on purpose. LCP 1.5 s, total blocking time 0 ms, CLS 0.003 ([docs/evidence/lighthouse-mobile-home.json](docs/evidence/lighthouse-mobile-home.json)).
-- Home page: 450 visible words at 1440 px, 448 at 390 px, header, footer, and preview note included.
+- Lighthouse 12.8.2, mobile, on the deployed home page (three runs): performance 100, accessibility 100, best practices 100, SEO 69 in all three. The only failed SEO audit is "is-crawlable", because the preview is noindexed on purpose. LCP 1.5 s (1.6 s in one run), total blocking time 0 ms, CLS 0 ([docs/evidence/lighthouse-mobile-home.json](docs/evidence/lighthouse-mobile-home.json)).
+- Home page: 447 visible words at 1440 px, 445 at 390 px, header, footer, and preview note included.
+- Home hero, motion on: the name pills meet after 198 px of scroll at 1440 x 900, 152 px below the sticky header ([docs/evidence/home-1440-hero-joined-motion-on.jpg](docs/evidence/home-1440-hero-joined-motion-on.jpg)).
+- `pnpm audit`: no known vulnerabilities.
 
 ## Files
 

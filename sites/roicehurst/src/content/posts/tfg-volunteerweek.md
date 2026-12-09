@@ -8,7 +8,7 @@ description: "Volunteer Opportunities at Roice-Hurst Humane Society It's Thanks 
 
 Volunteer Opportunities at Roice-Hurst Humane Society
 
-It’s Thanks for Giving Week at Roice-Hurst Humane Society, and this week we are thankful for our volunteers who give their time to benefit the animals at our shelter! There are many ways you can give your time as a Roice-Hurst volunteer, both at the shelter, or from home.
+It’s Thanks for Giving Week at Roice-Hurst Humane Society, and this week we are thankful for our volunteers who give their time to benefit the animals at our shelter! There are many ways you can give your time as a Roice-Hurst volunteer, both at the shelter or from home.
 
 Volunteer On-Site
 
@@ -26,7 +26,7 @@ You don’t need to spend a ton of time at the shelter to make an impact! Here a
 
 Becoming a Volunteer
 
-If you’re interested in becoming a volunteer for Roice-Hurst Humane Society, please submit a Volunteer Application at [rhhumanesociety.org/volunteerprogram](/volunteerprogram/). If you have any questions, please contact Foster & Volunteer Coordinator Jenna Kretschman at [jenna@rhhumanesociety.org](mailto:jenna@rhhumanesociety.org) or 970-434-7337 ext. 108.
+If you’re interested in becoming a volunteer for Roice-Hurst Humane Society, please submit a Volunteer Application at [rhhumanesociety.org/volunteerprogram](/volunteer/). If you have any questions, please contact Foster & Volunteer Coordinator Jenna Kretschman at [jenna@rhhumanesociety.org](mailto:jenna@rhhumanesociety.org) or 970-434-7337 ext. 108.
 
 Volunteer Opportunities in Our Community
 
@@ -43,4 +43,4 @@ Giving Your Time to Others
 
 THANK YOU, VOLUNTEERS!
 
-Regardless of how you volunteer, with us, or out in the community, please know you are making a huge difference. We could not do the work we do without the support of our amazing volunteers. Whether we see your smiling face at the shelter regularly or you work your magic behind the scenes, we are immensely grateful for you and the hard work you do for this organization. We are so lucky to have you on our team and in our community!
+Regardless of how you volunteer, with us or out in the community, please know you are making a huge difference. We could not do the work we do without the support of our amazing volunteers. Whether we see your smiling face at the shelter regularly or you work your magic behind the scenes, we are immensely grateful for you and the hard work you do for this organization. We are so lucky to have you on our team and in our community!

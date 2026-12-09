@@ -8,7 +8,7 @@ description: "On Friday, January 5, a stray puppy that was found and brought to 
 
 On Friday, January 5, a stray puppy that was found and brought to our shelter tested positive for parvovirus. Since then, two presumed siblings have also tested positive, and we need your help.
 
-To protect the rest of our pets from illness, we are implementing changes to the shelter this week. All new intakes and on-site adoption showings will be postponed through Tuesday, January 16. We are working to move all of our healthy, adoptable pets into foster homes, so if you’re looking to adopt this week, you can still adopt a pet from foster care! Browse adoptable pets at [rhhumanesociety.org/adopt](/adopt/). All other walk-in services, like our Pet Pantry, and other Animal Resource Center programs, will be unchanged.
+To protect the rest of our pets from illness, we are implementing changes to the shelter this week. All new intakes and on-site adoption showings will be postponed through Tuesday, January 16. We are working to move all of our healthy, adoptable pets into foster homes, so if you’re looking to adopt this week, you can still adopt a pet from foster care! Browse adoptable pets at [rhhumanesociety.org/adopt](/adopt/). All other walk-in services, like our Pet Pantry and other Animal Resource Center programs, will be unchanged.
 
 Here’s what we are asking of our supportive community:
 

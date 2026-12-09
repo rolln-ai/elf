@@ -1,10 +1,14 @@
 ---
-title: "Third-Party Event Application"
-description: ""
+title: Third-Party Event Application
+description: Apply to host an off-site adoption event or fundraising event to benefit the pets at Roice-Hurst Humane Society.
+crumb:
+  label: Corporate Support
+  href: /support/corporate/
+lede: Host an off-site adoption event or fundraising event to benefit the pets at Roice-Hurst!
+form:
+  title: Third-Party Event Application
+  label: Start the application
+  href: https://rhhumanesociety.org/third-party-event-application/
 ---
 
-<!-- from the old page, to place by hand:
-[FORM] action=/third-party-event-application/ fields=input_3.3,input_3.6,input_4,input_5,input_6.1,input_6.2,input_6.3,input_6.4,input_6.5,input_6.6,input_7,input_8
--->
-
-## Third-Party Event Application
+First, [click here to read our guidelines for hosting an event](https://rhhumanesociety.org/wp-content/uploads/2023/10/3rd-Party-Event-Guidelines-_-2023.pdf).

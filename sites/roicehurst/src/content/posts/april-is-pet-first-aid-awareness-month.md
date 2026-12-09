@@ -22,7 +22,7 @@ What are the basic steps?
 
 - Contact a veterinarian or the animal poison control hotline
 - Follow their instructions to stabilize your pet
-- If your pet has interacted with or consumed a harmful product, have the package, or container available for reference. Know how much and how long it has been since they were exposed.
+- If your pet has interacted with or consumed a harmful product, have the package or container available for reference. Know how much and how long it has been since they were exposed.
 - If your pet has eaten a food, try to find out how much the pet ate, how long it has been since eating it.
 - Tell your veterinarian the symptoms your pet is experiencing
 - Take any materials that your pet may have consumed with you to the vet.

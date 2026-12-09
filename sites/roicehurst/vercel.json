@@ -1,0 +1,3241 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^.+\\.vercel\\.app$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^roicehurst\\.elf\\.rolln\\.ai$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "missing": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?rhhumanesociety\\.org$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), usb=(), browsing-topics=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        }
+      ]
+    },
+    {
+      "source": "/((?!admin(?:/|$)|api/(?:auth|callback)(?:/|$)|media/uploads/).*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://new.shelterluv.com https://www.youtube-nocookie.com https://rhhumanesociety.app.neoncrm.com; object-src 'none'; base-uri 'self'; form-action 'self' https://rhhumanesociety.us17.list-manage.com; frame-ancestors 'none'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/media/uploads/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox"
+        }
+      ]
+    },
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com https://*.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://api.github.com https://github.com; frame-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/js/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(logo-wordmark\\.webp|logo-face\\.webp|og\\.jpg|apple-touch-icon\\.png|favicon-32\\.png|icon-512\\.png)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/petpoint-2{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/givetokittens{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/hito{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lea{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home1{/}?",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/luncheon{/}?",
+      "destination": "/support/legacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/events{/}?",
+      "destination": "/calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/kidscamp{/}?",
+      "destination": "/furryfriends/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pet-talks-lecture-series-4{/}?",
+      "destination": "/pettalks/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/howl-o-ween{/}?",
+      "destination": "/calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/shelter-pet-yoga-7{/}?",
+      "destination": "/yoga/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/shelter-pet-yoga-8{/}?",
+      "destination": "/yoga/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/chip-or-treat-pet-microchip-clinic{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/20-pet-vaccination-clinic{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners-28{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners-27{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners-26{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners-25{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners-24{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners-23{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners-21{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners-20{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners-19{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners-18{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners-17{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners-16{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pet-loss-grief-group-5{/}?",
+      "destination": "/griefgroup/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/sabados-en-espanol-spanish-saturdays-8{/}?",
+      "destination": "/spanishsaturdays/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/sabados-en-espanol-spanish-saturdays-7{/}?",
+      "destination": "/spanishsaturdays/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/sabados-en-espanol-spanish-saturdays-6{/}?",
+      "destination": "/spanishsaturdays/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/sabados-en-espanol-spanish-saturdays-4{/}?",
+      "destination": "/spanishsaturdays/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pet-talks-lecture-series{/}?",
+      "destination": "/pettalks/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/lecture{/}?",
+      "destination": "/pettalks/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners-11{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners-12{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners-13{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners-14{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners-15{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners-22{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pet-loss-grief-group-4{/}?",
+      "destination": "/griefgroup/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/straygrass{/}?",
+      "destination": "/grande-river-vineyards-to-host-stray-grass-for-stray-pets-concert-benefiting-roice-hurst-humane-society-on-friday-october-11/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/shelter-pet-yoga-6{/}?",
+      "destination": "/yoga/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/shelter-pet-yoga-5{/}?",
+      "destination": "/yoga/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/shelter-pet-yoga-4{/}?",
+      "destination": "/yoga/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pet-loss-grief-group-3{/}?",
+      "destination": "/griefgroup/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/oldww2025{/}?",
+      "destination": "/benefit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/sabados-en-espanol-spanish-saturdays-5{/}?",
+      "destination": "/spanishsaturdays/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/adoption-event-tractor-supply-8{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/adoption-event-tractor-supply-7{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/wine-whiskers-benefit{/}?",
+      "destination": "/benefit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners-10{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners-9{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners-8{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners-7{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners-6{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners-5{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners-4{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/kitten-shower-supply-drive{/}?",
+      "destination": "/kittenseason/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pet-talks-lecture-series-planting-with-pets-in-mind{/}?",
+      "destination": "/pettalks/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/adoption-event-tractor-supply-6{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pet-talks-lecture-series-spay-neuter{/}?",
+      "destination": "/pettalks/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners-3{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners-2{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pop-up-pack-walk-presented-by-primary-care-partners{/}?",
+      "destination": "/packwalk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/sabados-en-espanol-spanish-saturdays-3{/}?",
+      "destination": "/spanishsaturdays/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/sabados-en-espanol-spanish-saturdays{/}?",
+      "destination": "/spanishsaturdays/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/sabados-en-espanol-spanish-saturdays-2{/}?",
+      "destination": "/spanishsaturdays/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/shelter-pet-yoga-3{/}?",
+      "destination": "/yoga/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/shelter-pet-yoga-2{/}?",
+      "destination": "/yoga/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/shelter-pet-yoga{/}?",
+      "destination": "/yoga/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/free-pet-vaccines{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/black-friday-20-adoption-fees{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/5k{/}?",
+      "destination": "/calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/adoption-event-tractor-supply-5{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/adoption-event-tractor-supply-4{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/adoption-event-cross-orchards-farmers-market-3{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/hw2023{/}?",
+      "destination": "/calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/hw2024{/}?",
+      "destination": "/calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/adoption-event-tractor-supply-3{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/adoption-event-tractor-supply-2{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/adoption-event-cross-orchards-farmers-market-2{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/adoption-event-cross-orchards-farmers-market{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/adoption-event-tractor-supply{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/adoption-event-angels-in-the-making-anniversary-celebration{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/low-cost-pet-vaccination-clinic-19{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pet-loss-grief-group-2{/}?",
+      "destination": "/griefgroup/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/low-cost-pet-vaccination-clinic-8{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/free-spay-neuter-in-delta{/}?",
+      "destination": "/programs/spayneuter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/low-cost-vaccination-clinic{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/black-friday-20-pet-adoptions{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/low-cost-pet-vaccine-clinic-2{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/low-cost-pet-vaccination-clinic-11{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/low-cost-pet-vaccination-clinic-15{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/clear-the-shelters-finale-50-adoption-fees{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/2023stray{/}?",
+      "destination": "/grande-river-vineyards-to-host-stray-grass-for-stray-pets-concert-benefiting-roice-hurst-humane-society-on-friday-october-11/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/pet-loss-grief-group{/}?",
+      "destination": "/griefgroup/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/low-cost-pet-vaccination-clinic-9{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/low-cost-pet-vaccination-clinic-13{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/low-cost-pet-vaccination-clinic-17{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/low-cost-pet-vaccination-clinic-14{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/clear-the-shelters-50-off-adoptions{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/low-cost-pet-vaccination-clinic-18{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/kidscampsession2{/}?",
+      "destination": "/furryfriends/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/kittenlady{/}?",
+      "destination": "/press-release-roice-hurst-humane-society-to-host-saving-kittens-workshop-series-with-kitten-lady-well-known-rescuer-and-educator-on-may-14/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/kittenshower{/}?",
+      "destination": "/kittenseason/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/kittenshower2023{/}?",
+      "destination": "/kittenseason/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/adoption-event-jm-aquatics{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/st-pawtricks-day-pet-adoption-special{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/low-cost-pet-vaccination-clinic-16{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/delta-low-cost-pet-vaccination-clinic{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/meet-your-match-50-off-pet-adoption-special{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/low-cost-pet-vaccination-clinic-12{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/colorado-gives-day-open-house{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/low-cost-pet-vaccination-clinic-7{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/low-cost-pet-vaccine-clinic{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/low-cost-pet-vaccination-clinic-10{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/extended-60-black-friday-home-for-the-holidays-adoption-special{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/discovery-auto-group-pet-adoption-event{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/clear-the-shelters-50-adoptions{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/low-cost-pet-vaccination-clinic-6{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/low-cost-pet-vaccination-clinic-5{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/low-cost-pet-vaccination-clinic-4{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/restoration-vineyards-adoption-event{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/foster-fair-mesa-county-foster-pet-challenge{/}?",
+      "destination": "/foster/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/60years{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/kitten-clearance-25-adoption-special{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/low-cost-pet-vaccination-clinic-3{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/50-adoptions-bissell-pet-foundation-empty-the-shelters-adoption-special{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/low-cost-pet-vaccination-clinic-2{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/low-cost-pet-vaccination-clinic{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/name-your-price-adoption-special{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/donuts-and-dogs-pet-vaccination-clinic-adoption-event{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/vax-04-16-2023{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/stpawtricksday2023{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/vax-3-26{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/vax-03-15{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/meetyourmatch2023{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/stray-grass-for-stray-pets-concert{/}?",
+      "destination": "/grande-river-vineyards-to-host-stray-grass-for-stray-pets-concert-benefiting-roice-hurst-humane-society-on-friday-october-11/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/wine-whiskers-gala{/}?",
+      "destination": "/benefit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/furry-friends-kids-camp-2022{/}?",
+      "destination": "/furryfriends/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/meet-your-match-adoption-special{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/home-for-the-holidays-black-friday-adoption-special{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/furry-friends-kids-camp{/}?",
+      "destination": "/furryfriends/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/uncategorized{/}?",
+      "destination": "/resources/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/blog{/}?",
+      "destination": "/resources/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/special-needs-pets{/}?",
+      "destination": "/resources/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/cats-of-roice-hurst{/}?",
+      "destination": "/resources/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/featured-pets{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/happy-tails{/}?",
+      "destination": "/happytails/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/pet-ucation{/}?",
+      "destination": "/resources/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/words-from-the-ed{/}?",
+      "destination": "/resources/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/rhhs-staff{/}?",
+      "destination": "/about/staff/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/active-lifestyles{/}?",
+      "destination": "/take-a-hike-how-hiking-benefits-you-your-pet-and-roice-hurst/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/dog-friendly-hikes{/}?",
+      "destination": "/take-a-hike-how-hiking-benefits-you-your-pet-and-roice-hurst/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/news{/}?",
+      "destination": "/resources/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/press-release{/}?",
+      "destination": "/resources/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/clinic{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/veterinary{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/low-cost{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/vaccines{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/shelter-pets{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/grand-junction{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/low-cost-vaccines{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/cats{/}?",
+      "destination": "/introducing-cats-to-cats/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/kittens{/}?",
+      "destination": "/press-release-roice-hurst-humane-society-to-host-saving-kittens-workshop-series-with-kitten-lady-well-known-rescuer-and-educator-on-may-14/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/kids{/}?",
+      "destination": "/calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/socialization{/}?",
+      "destination": "/programs/behavior/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/feline{/}?",
+      "destination": "/resources/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/shelter{/}?",
+      "destination": "/homeward-hounds-roice-hurst-humane-society-and-homewardbound-partner-to-provide-shelter-for-people-experiencing-homelessness-with-pets/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/cat{/}?",
+      "destination": "/introducing-cats-to-cats/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/education{/}?",
+      "destination": "/resources/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/behavior{/}?",
+      "destination": "/primal-dog-behaviors-your-dog-still-has-from-his-ancestors/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/dog{/}?",
+      "destination": "/primal-dog-behaviors-your-dog-still-has-from-his-ancestors/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/dogs{/}?",
+      "destination": "/what-is-the-difference-between-service-dogs-and-emotional-support-dogs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/dog-classes{/}?",
+      "destination": "/programs/behavior/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/canine{/}?",
+      "destination": "/resources/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/training{/}?",
+      "destination": "/clicker-training/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/classes{/}?",
+      "destination": "/january-is-national-train-your-dog-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/toys{/}?",
+      "destination": "/resources/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/exercise{/}?",
+      "destination": "/resources/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/activities{/}?",
+      "destination": "/10-activities-to-help-your-dog-spring-into-fitness/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/kitten{/}?",
+      "destination": "/press-release-roice-hurst-humane-society-to-host-saving-kittens-workshop-series-with-kitten-lady-well-known-rescuer-and-educator-on-may-14/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/bottle-babies{/}?",
+      "destination": "/kittenseason/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/tnr{/}?",
+      "destination": "/the-sad-truth-about-kitten-season/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/trap{/}?",
+      "destination": "/national-kitten-day-4-ways-you-can-help-kittens/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/neuter{/}?",
+      "destination": "/programs/spayneuter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/spay{/}?",
+      "destination": "/programs/spayneuter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/release{/}?",
+      "destination": "/press-release-roice-hurst-humane-society-to-host-saving-kittens-workshop-series-with-kitten-lady-well-known-rescuer-and-educator-on-may-14/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/feral{/}?",
+      "destination": "/programs/spayneuter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/stray{/}?",
+      "destination": "/grande-river-vineyards-to-host-stray-grass-for-stray-pets-concert-benefiting-roice-hurst-humane-society-on-friday-october-11/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/community-cats{/}?",
+      "destination": "/national-kitten-day-4-ways-you-can-help-kittens/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/puppies{/}?",
+      "destination": "/springtime-means-kittens-and-puppies-galore/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pets{/}?",
+      "destination": "/grande-river-vineyards-to-host-stray-grass-for-stray-pets-concert-benefiting-roice-hurst-humane-society-on-friday-october-11/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/safety{/}?",
+      "destination": "/4th-of-july-prepare-for-your-pets-safety/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pet-ownership{/}?",
+      "destination": "/5-tips-to-celebrate-responsible-dog-ownership-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/summer-camp{/}?",
+      "destination": "/furryfriends/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/humane-society{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/dog-training{/}?",
+      "destination": "/january-is-national-train-your-dog-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/clicker-training{/}?",
+      "destination": "/clicker-training/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/volunteer{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/event{/}?",
+      "destination": "/upcoming-events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/fundraiser{/}?",
+      "destination": "/october-is-adopt-a-shelter-dog-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/gala{/}?",
+      "destination": "/benefit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/kitten-kindergarten{/}?",
+      "destination": "/programs/behavior/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/hiking{/}?",
+      "destination": "/take-a-hike-how-hiking-benefits-you-your-pet-and-roice-hurst/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/hikes{/}?",
+      "destination": "/take-a-hike-how-hiking-benefits-you-your-pet-and-roice-hurst/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/national-conservation-lands{/}?",
+      "destination": "/national-wildlife-day-hiking-with-your-pet/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/responsible-pet-ownership{/}?",
+      "destination": "/5-tips-to-celebrate-responsible-dog-ownership-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/hiking-etiquette{/}?",
+      "destination": "/dog-friendly-hikes-devils-canyon/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/off-leash{/}?",
+      "destination": "/dog-friendly-hikes-devils-canyon/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/fruita{/}?",
+      "destination": "/dog-friendly-hikes-devils-canyon/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/grand-valley{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/devils-canyon{/}?",
+      "destination": "/dog-friendly-hikes-devils-canyon/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/active-lifestyle{/}?",
+      "destination": "/10-activities-to-help-your-dog-spring-into-fitness/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/active-dogs{/}?",
+      "destination": "/dog-friendly-hikes-devils-canyon/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/trails{/}?",
+      "destination": "/national-wildlife-day-hiking-with-your-pet/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/dog-friendly{/}?",
+      "destination": "/dog-friendly-hikes-devils-canyon/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/wecare{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/western-colorado{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/conference{/}?",
+      "destination": "/calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/western-colorado-animal-resources{/}?",
+      "destination": "/programs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/animal-resources{/}?",
+      "destination": "/programs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/animal-welfare{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/kitten-season{/}?",
+      "destination": "/kittenseason/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/kitten-shower{/}?",
+      "destination": "/kittenseason/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/wish-list{/}?",
+      "destination": "/support/wishlist/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/foster{/}?",
+      "destination": "/foster/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/bottle-baby{/}?",
+      "destination": "/kittenseason/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/supplies{/}?",
+      "destination": "/support/wishlist/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/kits{/}?",
+      "destination": "/kittenseason/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/orientation{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/dog-handling{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/volunteer-appreciation-week{/}?",
+      "destination": "/volunteer-appreciation-week/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/volunteers{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/board-of-directors{/}?",
+      "destination": "/about/board/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/volunteer-of-the-year{/}?",
+      "destination": "/volunteer-appreciation-week/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/volunteer-appreciation-dinner{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/botanical-gardens{/}?",
+      "destination": "/upcoming-events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/eugene{/}?",
+      "destination": "/eugene-hiking-the-colorado-national-monument-with-a-cat/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/colorado-national-monument{/}?",
+      "destination": "/eugene-hiking-the-colorado-national-monument-with-a-cat/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/leash-walking{/}?",
+      "destination": "/eugene-hiking-the-colorado-national-monument-with-a-cat/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/shelter-cats{/}?",
+      "destination": "/june-is-adopt-a-shelter-cat-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/bucket-list{/}?",
+      "destination": "/eugene-hiking-the-colorado-national-monument-with-a-cat/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/final-wishes{/}?",
+      "destination": "/support/legacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/rainbow-bridge{/}?",
+      "destination": "/eugene-hiking-the-colorado-national-monument-with-a-cat/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/adventure{/}?",
+      "destination": "/national-wildlife-day-hiking-with-your-pet/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/roice-hurst{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/roice-hurst-humane-society{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/serpents-trail{/}?",
+      "destination": "/national-wildlife-day-hiking-with-your-pet/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/hiking-trail{/}?",
+      "destination": "/national-wildlife-day-hiking-with-your-pet/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/target{/}?",
+      "destination": "/to-vaccinate-or-not-to-vaccinate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/open-house{/}?",
+      "destination": "/calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/dog-days{/}?",
+      "destination": "/upcoming-events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/kids-camp{/}?",
+      "destination": "/furryfriends/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/furry-friends{/}?",
+      "destination": "/furryfriends/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/animal-planet{/}?",
+      "destination": "/press-release-roice-hurst-humane-society-to-host-saving-kittens-workshop-series-with-kitten-lady-well-known-rescuer-and-educator-on-may-14/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/cat-prey-drive{/}?",
+      "destination": "/does-your-cat-have-a-prey-preference/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/cat-prey-preference{/}?",
+      "destination": "/does-your-cat-have-a-prey-preference/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/cat-play{/}?",
+      "destination": "/does-your-cat-have-a-prey-preference/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pet-grief-group{/}?",
+      "destination": "/griefgroup/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/petsmart-adoptions{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/roice-hurst-humane-society-humane-society{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/farm{/}?",
+      "destination": "/october-29-is-national-pit-bull-day/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/ranch-adoptions{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/adoptions{/}?",
+      "destination": "/roice-hurst-humane-society-closed-to-new-intakes-and-adoption-showings-until-tuesday-january-16/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/family-friendly{/}?",
+      "destination": "/upcoming-events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/adoptable-dogs{/}?",
+      "destination": "/6-types-of-pets-you-can-foster-through-roice-hurst-humane-society/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/wine-and-whiskers{/}?",
+      "destination": "/benefit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/annual-fundraiser{/}?",
+      "destination": "/benefit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/music-festival{/}?",
+      "destination": "/calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/fundraisers{/}?",
+      "destination": "/7-ways-to-celebrate-national-animal-shelter-appreciation-week/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/petco{/}?",
+      "destination": "/tfg-volunteerweek/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/family-fun{/}?",
+      "destination": "/calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/dogs-in-hot-cars{/}?",
+      "destination": "/7-summertime-safety-tips-for-dogs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/sunscreen{/}?",
+      "destination": "/7-summertime-safety-tips-for-dogs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/walking-your-dog{/}?",
+      "destination": "/january-is-walk-your-dog-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/biking-with-your-dog{/}?",
+      "destination": "/tips-for-your-dogs-and-warm-weather/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/kafm{/}?",
+      "destination": "/grande-river-vineyards-to-host-stray-grass-for-stray-pets-concert-benefiting-roice-hurst-humane-society-on-friday-october-11/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/adoptable-dog{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/kitten-yoga{/}?",
+      "destination": "/yoga/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/animal-resources-center{/}?",
+      "destination": "/programs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/community-health{/}?",
+      "destination": "/zebulon/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pet-microchip{/}?",
+      "destination": "/june-is-national-microchip-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/national-lost-pet-prevention-month{/}?",
+      "destination": "/national-lost-pet-prevention-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/stray-grass{/}?",
+      "destination": "/grande-river-vineyards-to-host-stray-grass-for-stray-pets-concert-benefiting-roice-hurst-humane-society-on-friday-october-11/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/benefit-tournament{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/vaccination{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/adopt-a-senior-pet{/}?",
+      "destination": "/november-is-adopt-a-senior-pet-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/senior-pets{/}?",
+      "destination": "/november-is-adopt-a-senior-pet-month-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/community{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/cat-lovers-month{/}?",
+      "destination": "/december-is-cat-lovers-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/cat-lovers{/}?",
+      "destination": "/december-is-cat-lovers-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/adopting-a-cat{/}?",
+      "destination": "/june-is-adopt-a-shelter-cat-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/wooftrax{/}?",
+      "destination": "/support/smartgiving/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/walk-your-dog{/}?",
+      "destination": "/january-is-walk-your-dog-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/planning{/}?",
+      "destination": "/support/legacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/write-a-will-month{/}?",
+      "destination": "/support/legacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pet-dental-month{/}?",
+      "destination": "/february-is-national-pet-dental-health-month-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/adoptable-cats{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/heartworm{/}?",
+      "destination": "/april-is-heartworm-awareness-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/heartworm-medication{/}?",
+      "destination": "/april-is-heartworm-awareness-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/cat-training{/}?",
+      "destination": "/training-tips-for-your-cat/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/cat-target-training{/}?",
+      "destination": "/programs/behavior/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/national-pet-month{/}?",
+      "destination": "/may-is-national-pet-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/adopt-a-shelter-pet{/}?",
+      "destination": "/7-ways-to-celebrate-national-animal-shelter-appreciation-week/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/play-with-your-cat{/}?",
+      "destination": "/celebrate-happy-healthy-cat-month-in-september/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/animal-shelter{/}?",
+      "destination": "/animal-shelter-and-rescue-appreciation-week/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/givingtuesdaynow{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/givingtuesday{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/giving-tuesday-now{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/giving-tuesday{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/colorado-gives-day{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/colorado-gives{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/non-profit{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/donations{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/donate{/}?",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/cat-behavior{/}?",
+      "destination": "/the-sad-truth-about-kitten-season/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/microchip{/}?",
+      "destination": "/june-is-national-microchip-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/mesa-county-license{/}?",
+      "destination": "/docupet/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pet-vaccination{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/virtual-adoption{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/zoom-adoption{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/cat-scratchers{/}?",
+      "destination": "/cat-scratching-preferences/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/cat-scratches{/}?",
+      "destination": "/cat-scratching-preferences/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/cat-scratching{/}?",
+      "destination": "/cat-scratching-preferences/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/grand-valley-cat-project{/}?",
+      "destination": "/springtime-means-kittens-and-puppies-galore/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/gvcp{/}?",
+      "destination": "/programs/spayneuter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/trap-neuter-return{/}?",
+      "destination": "/national-kitten-day-4-ways-you-can-help-kittens/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pet-poison-prevention{/}?",
+      "destination": "/march-is-pet-poison-prevention-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/adoptable-pets{/}?",
+      "destination": "/roice-hurst-humane-society-closed-to-new-intakes-and-adoption-showings-until-tuesday-january-16/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/poison-prevention{/}?",
+      "destination": "/march-is-pet-poison-prevention-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pet-education{/}?",
+      "destination": "/resources/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/dog-shots{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/cat-shots{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/microchips{/}?",
+      "destination": "/june-is-national-microchip-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/rabies-vaccine{/}?",
+      "destination": "/protect-pet-rabies/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pet-health-prevention{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pet-check-up{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pet-loss{/}?",
+      "destination": "/griefgroup/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/micro-chip{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pet-microchips{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pet-micro-chips{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/cat-microchip{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/cat-micro-chip{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/dog-microchip{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/dog-micro-chip{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/national-microchip-month{/}?",
+      "destination": "/june-is-national-microchip-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/zoom{/}?",
+      "destination": "/dog-friendly-hikes-devils-canyon/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/collaboration{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/lost-pet-prevention-month{/}?",
+      "destination": "/july-is-lost-pet-prevention-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/missing-pets{/}?",
+      "destination": "/july-is-lost-pet-prevention-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/microchip-your-pet{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/fireworks{/}?",
+      "destination": "/fireworks-and-pets/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/scared-pets{/}?",
+      "destination": "/4th-of-july-prepare-for-your-pets-safety/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/microchip-your-dog{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/puppy-socialization{/}?",
+      "destination": "/january-is-national-train-your-dog-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/heat-stroke{/}?",
+      "destination": "/7-summertime-safety-tips-for-dogs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pet-heat-stroke{/}?",
+      "destination": "/7-summertime-safety-tips-for-dogs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/avoiding-heat-stroke{/}?",
+      "destination": "/7-summertime-safety-tips-for-dogs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/cat-heat-stroke{/}?",
+      "destination": "/7-summertime-safety-tips-for-dogs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/dog-heat-stroke{/}?",
+      "destination": "/7-summertime-safety-tips-for-dogs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/happy-healthy-cat-month{/}?",
+      "destination": "/celebrate-happy-healthy-cat-month-in-september/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/animal-shelter-and-rescue-appreciation-week{/}?",
+      "destination": "/animal-shelter-and-rescue-appreciation-week/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/holidays{/}?",
+      "destination": "/happytail-unexpectedly-pregnant-senior-dog-finds-home-for-the-holidays/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/new-years-resolutions{/}?",
+      "destination": "/10-pet-friendly-new-years-resolutions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/cat-health-month{/}?",
+      "destination": "/february-is-national-cat-health-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/roice-hurst-humane-society-delta{/}?",
+      "destination": "/delta/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/dog-behavior{/}?",
+      "destination": "/primal-dog-behaviors-your-dog-still-has-from-his-ancestors/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pacfa{/}?",
+      "destination": "/do-your-research-before-you-adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/responsible-shelter{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pet-first-aid{/}?",
+      "destination": "/april-is-pet-first-aid-awareness-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pet-first-aid-awareness{/}?",
+      "destination": "/april-is-pet-first-aid-awareness-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/kid-friendly{/}?",
+      "destination": "/calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/petsmart-charities{/}?",
+      "destination": "/homeward-hounds-roice-hurst-humane-society-and-homewardbound-partner-to-provide-shelter-for-people-experiencing-homelessness-with-pets/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/foster-shelter-pets{/}?",
+      "destination": "/foster/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/foster-kittens{/}?",
+      "destination": "/foster/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/foster-puppies{/}?",
+      "destination": "/foster/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/shelter-dogs{/}?",
+      "destination": "/october-is-adopt-a-shelter-dog-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pet-appreciation-week{/}?",
+      "destination": "/pet-appreciation-week/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pet-treats{/}?",
+      "destination": "/diy-halloween-treats-for-your-pets/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pet-pool-time{/}?",
+      "destination": "/7-summertime-safety-tips-for-dogs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/summer-safety{/}?",
+      "destination": "/7-summertime-safety-tips-for-dogs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/dog-dehydration{/}?",
+      "destination": "/7-summertime-safety-tips-for-dogs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/dog-sunscreen{/}?",
+      "destination": "/7-summertime-safety-tips-for-dogs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/hot-dogs{/}?",
+      "destination": "/7-summertime-safety-tips-for-dogs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/shade-for-dogs{/}?",
+      "destination": "/7-summertime-safety-tips-for-dogs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/water-for-dogs{/}?",
+      "destination": "/7-summertime-safety-tips-for-dogs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/dog-water-fun{/}?",
+      "destination": "/7-summertime-safety-tips-for-dogs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/4th-of-july{/}?",
+      "destination": "/4th-of-july-prepare-for-your-pets-safety/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/summer-and-pets{/}?",
+      "destination": "/summer-fun-with-pets/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/thunder-shirt{/}?",
+      "destination": "/4th-of-july-prepare-for-your-pets-safety/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/thunder-coat{/}?",
+      "destination": "/summer-fun-with-pets/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/toxic-foods{/}?",
+      "destination": "/march-is-pet-poison-prevention-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/microchipping{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/dog-tags{/}?",
+      "destination": "/resources/lost/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/lost-pets{/}?",
+      "destination": "/gpscollardocupet/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/core-vaccines{/}?",
+      "destination": "/to-vaccinate-or-not-to-vaccinate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/rabies{/}?",
+      "destination": "/protect-pet-rabies/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/canine-parvovirus{/}?",
+      "destination": "/to-vaccinate-or-not-to-vaccinate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/parvovirus{/}?",
+      "destination": "/rocket-happy-tail/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/international-homeless-animals-day{/}?",
+      "destination": "/international-homeless-animals-day-be-a-part-of-the-solution/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/dog-ownership{/}?",
+      "destination": "/5-tips-to-celebrate-responsible-dog-ownership-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/veterinarian{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/tags{/}?",
+      "destination": "/resources/lost/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/collar{/}?",
+      "destination": "/gpscollardocupet/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/wine-and-whiskers-gala{/}?",
+      "destination": "/benefit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/silent-auction{/}?",
+      "destination": "/benefit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/wine{/}?",
+      "destination": "/grande-river-vineyards-to-host-stray-grass-for-stray-pets-concert-benefiting-roice-hurst-humane-society-on-friday-october-11/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/colorado{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/service-dog{/}?",
+      "destination": "/what-is-the-difference-between-service-dogs-and-emotional-support-dogs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/emotional-support-dog{/}?",
+      "destination": "/what-is-the-difference-between-service-dogs-and-emotional-support-dogs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/esa{/}?",
+      "destination": "/what-is-the-difference-between-service-dogs-and-emotional-support-dogs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/therapy-dog{/}?",
+      "destination": "/what-is-the-difference-between-service-dogs-and-emotional-support-dogs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/service-dog-certification{/}?",
+      "destination": "/what-is-the-difference-between-service-dogs-and-emotional-support-dogs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/esa-certification{/}?",
+      "destination": "/what-is-the-difference-between-service-dogs-and-emotional-support-dogs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/ada{/}?",
+      "destination": "/what-is-the-difference-between-service-dogs-and-emotional-support-dogs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/laws{/}?",
+      "destination": "/what-is-the-difference-between-service-dogs-and-emotional-support-dogs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pet-obesity{/}?",
+      "destination": "/pet-obesity-prevention/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/health{/}?",
+      "destination": "/february-is-national-pet-dental-health-month-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pet-obesity-prevention{/}?",
+      "destination": "/pet-obesity-prevention/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/food{/}?",
+      "destination": "/resources/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/feeding{/}?",
+      "destination": "/resources/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pet-food{/}?",
+      "destination": "/tfg-volunteerweek/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/treats{/}?",
+      "destination": "/diy-halloween-treats-for-your-pets/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/health-tips{/}?",
+      "destination": "/resources/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/halloween{/}?",
+      "destination": "/diy-halloween-treats-for-your-pets/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/diy{/}?",
+      "destination": "/diy-halloween-treats-for-your-pets/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/nutrition{/}?",
+      "destination": "/national-peanut-butter-day/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/cat-treats{/}?",
+      "destination": "/diy-halloween-treats-for-your-pets/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/dog-treats{/}?",
+      "destination": "/diy-halloween-treats-for-your-pets/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/homemade-treats{/}?",
+      "destination": "/diy-halloween-treats-for-your-pets/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/homemade-pet-treats{/}?",
+      "destination": "/diy-halloween-treats-for-your-pets/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/national-animal-shelter-appreciation-week{/}?",
+      "destination": "/7-ways-to-celebrate-national-animal-shelter-appreciation-week/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/appreciation{/}?",
+      "destination": "/may-14-is-international-chihuahua-appreciation-day/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/thank-you{/}?",
+      "destination": "/thank-pomona-elementary-school-student-council/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/gratitude{/}?",
+      "destination": "/7-ways-to-celebrate-national-animal-shelter-appreciation-week/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/delta{/}?",
+      "destination": "/delta/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pet-adoption{/}?",
+      "destination": "/spanishsaturdays/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/hike{/}?",
+      "destination": "/take-a-hike-how-hiking-benefits-you-your-pet-and-roice-hurst/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/hiking-with-dogs{/}?",
+      "destination": "/national-wildlife-day-hiking-with-your-pet/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/outdoors{/}?",
+      "destination": "/national-wildlife-day-hiking-with-your-pet/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/mesa-county{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/adoption-special{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/black-friday{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/home-for-the-holidays{/}?",
+      "destination": "/happytail-unexpectedly-pregnant-senior-dog-finds-home-for-the-holidays/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/homeward-hounds{/}?",
+      "destination": "/programs/homewardhounds/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/petsmart{/}?",
+      "destination": "/homeward-hounds-roice-hurst-humane-society-and-homewardbound-partner-to-provide-shelter-for-people-experiencing-homelessness-with-pets/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/homewardbound{/}?",
+      "destination": "/programs/homewardhounds/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/homewardbound-of-the-grand-valley{/}?",
+      "destination": "/programs/homewardhounds/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/homelessness{/}?",
+      "destination": "/programs/homewardhounds/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pet-pantry{/}?",
+      "destination": "/programs/petpantry/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/veterinary-services{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/western-slope{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/holiday-gifts{/}?",
+      "destination": "/holiday-gifts-indoor-enrichment-for-your-four-legged-friends/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/christmas{/}?",
+      "destination": "/holiday-gifts-indoor-enrichment-for-your-four-legged-friends/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/enrichment{/}?",
+      "destination": "/holiday-gifts-indoor-enrichment-for-your-four-legged-friends/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/national-train-your-dog-month{/}?",
+      "destination": "/january-is-national-train-your-dog-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/train-your-dog{/}?",
+      "destination": "/january-is-national-train-your-dog-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/tricks{/}?",
+      "destination": "/programs/behavior/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/sit{/}?",
+      "destination": "/clicker-training/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/stay{/}?",
+      "destination": "/clicker-training/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/leave-it{/}?",
+      "destination": "/clicker-training/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/come{/}?",
+      "destination": "/clicker-training/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/clicker{/}?",
+      "destination": "/clicker-training/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/behavior-modification{/}?",
+      "destination": "/6-types-of-pets-you-can-foster-through-roice-hurst-humane-society/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/peanut-butter{/}?",
+      "destination": "/national-peanut-butter-day/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/national-peanut-butter-day{/}?",
+      "destination": "/national-peanut-butter-day/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/xylitol{/}?",
+      "destination": "/march-is-pet-poison-prevention-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/meet-your-match{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/may-14{/}?",
+      "destination": "/press-release-roice-hurst-humane-society-to-host-saving-kittens-workshop-series-with-kitten-lady-well-known-rescuer-and-educator-on-may-14/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/vip{/}?",
+      "destination": "/grande-river-vineyards-to-host-stray-grass-for-stray-pets-concert-benefiting-roice-hurst-humane-society-on-friday-october-11/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/dental{/}?",
+      "destination": "/february-is-national-pet-dental-health-month-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/dental-health{/}?",
+      "destination": "/february-is-national-pet-dental-health-month-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pet-dental-health{/}?",
+      "destination": "/february-is-national-pet-dental-health-month-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/national-pet-dental-health-month{/}?",
+      "destination": "/february-is-national-pet-dental-health-month-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/february-dental-health-month{/}?",
+      "destination": "/february-is-national-pet-dental-health-month-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/february{/}?",
+      "destination": "/february-is-national-pet-dental-health-month-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/dental-cleaning{/}?",
+      "destination": "/february-is-national-pet-dental-health-month-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/vet{/}?",
+      "destination": "/k9-veterans/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/exam{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/chew-toys{/}?",
+      "destination": "/february-is-national-pet-dental-health-month-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/teeth{/}?",
+      "destination": "/february-is-national-pet-dental-health-month-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/brushing-teeth{/}?",
+      "destination": "/february-is-national-pet-dental-health-month-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/toothbrushing{/}?",
+      "destination": "/february-is-national-pet-dental-health-month-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/ticks{/}?",
+      "destination": "/national-wildlife-day-hiking-with-your-pet/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/dog-friendly-hikes{/}?",
+      "destination": "/dog-friendly-hikes-devils-canyon/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/hiking-with-cats{/}?",
+      "destination": "/national-wildlife-day-hiking-with-your-pet/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/adventure-cats{/}?",
+      "destination": "/national-wildlife-day-hiking-with-your-pet/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/hiking-dogs{/}?",
+      "destination": "/national-wildlife-day-hiking-with-your-pet/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/adventure-dog{/}?",
+      "destination": "/national-wildlife-day-hiking-with-your-pet/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/wildlife{/}?",
+      "destination": "/national-wildlife-day-hiking-with-your-pet/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/wild-animal{/}?",
+      "destination": "/protect-pet-rabies/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/trail{/}?",
+      "destination": "/national-wildlife-day-hiking-with-your-pet/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/leave-no-trace{/}?",
+      "destination": "/national-wildlife-day-hiking-with-your-pet/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/adopt{/}?",
+      "destination": "/roice-hurst-humane-society-closed-to-new-intakes-and-adoption-showings-until-tuesday-january-16/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/k9{/}?",
+      "destination": "/k9-veterans/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/veteran{/}?",
+      "destination": "/k9-veterans/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/military{/}?",
+      "destination": "/k9-veterans/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/history{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/united-states{/}?",
+      "destination": "/international-homeless-animals-day-be-a-part-of-the-solution/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/veterans-day{/}?",
+      "destination": "/k9-veterans/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/k9-veterans-day{/}?",
+      "destination": "/k9-veterans/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/sergeant-stubby{/}?",
+      "destination": "/k9-veterans/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/poison{/}?",
+      "destination": "/march-is-pet-poison-prevention-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/toxic{/}?",
+      "destination": "/march-is-pet-poison-prevention-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/cleaning-supplies{/}?",
+      "destination": "/march-is-pet-poison-prevention-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/medications{/}?",
+      "destination": "/march-is-pet-poison-prevention-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pet-poison-prevention-month{/}?",
+      "destination": "/march-is-pet-poison-prevention-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/primal{/}?",
+      "destination": "/primal-dog-behaviors-your-dog-still-has-from-his-ancestors/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/ancestor{/}?",
+      "destination": "/primal-dog-behaviors-your-dog-still-has-from-his-ancestors/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/wolves{/}?",
+      "destination": "/primal-dog-behaviors-your-dog-still-has-from-his-ancestors/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/evolution{/}?",
+      "destination": "/primal-dog-behaviors-your-dog-still-has-from-his-ancestors/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/rolling{/}?",
+      "destination": "/primal-dog-behaviors-your-dog-still-has-from-his-ancestors/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/tail-wagging{/}?",
+      "destination": "/primal-dog-behaviors-your-dog-still-has-from-his-ancestors/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/spinning{/}?",
+      "destination": "/primal-dog-behaviors-your-dog-still-has-from-his-ancestors/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/innate{/}?",
+      "destination": "/primal-dog-behaviors-your-dog-still-has-from-his-ancestors/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/canine-fitness-month{/}?",
+      "destination": "/10-activities-to-help-your-dog-spring-into-fitness/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/fitness{/}?",
+      "destination": "/10-activities-to-help-your-dog-spring-into-fitness/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/walks{/}?",
+      "destination": "/january-is-walk-your-dog-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/obedience{/}?",
+      "destination": "/programs/behavior/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/petucation{/}?",
+      "destination": "/resources/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/therapy-animal{/}?",
+      "destination": "/april-30-is-national-therapy-animal-day/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/animal-assisted-therapy{/}?",
+      "destination": "/april-30-is-national-therapy-animal-day/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/mental-health{/}?",
+      "destination": "/april-30-is-national-therapy-animal-day/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/service-animal{/}?",
+      "destination": "/what-is-the-difference-between-service-dogs-and-emotional-support-dogs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/emotional-support-animal{/}?",
+      "destination": "/april-30-is-national-therapy-animal-day/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/therapy-animal-day{/}?",
+      "destination": "/april-30-is-national-therapy-animal-day/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/chihuahua{/}?",
+      "destination": "/may-14-is-international-chihuahua-appreciation-day/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/feral-dog{/}?",
+      "destination": "/programs/spayneuter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/heat-exhaustion{/}?",
+      "destination": "/national-heat-awareness-day-how-to-protect-your-pet-this-summer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/summer{/}?",
+      "destination": "/national-heat-awareness-day-how-to-protect-your-pet-this-summer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/biking{/}?",
+      "destination": "/national-heat-awareness-day-how-to-protect-your-pet-this-summer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/trail-dog{/}?",
+      "destination": "/national-wildlife-day-hiking-with-your-pet/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/brachycephalic{/}?",
+      "destination": "/national-heat-awareness-day-how-to-protect-your-pet-this-summer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/heat{/}?",
+      "destination": "/national-heat-awareness-day-how-to-protect-your-pet-this-summer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/july{/}?",
+      "destination": "/4th-of-july-prepare-for-your-pets-safety/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/june{/}?",
+      "destination": "/june-is-national-microchip-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/may{/}?",
+      "destination": "/press-release-roice-hurst-humane-society-to-host-saving-kittens-workshop-series-with-kitten-lady-well-known-rescuer-and-educator-on-may-14/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/august{/}?",
+      "destination": "/august-26-is-national-dog-day/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/weather{/}?",
+      "destination": "/tips-for-your-dogs-and-warm-weather/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/hot-car{/}?",
+      "destination": "/heatstroke-in-pets/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/anxiety{/}?",
+      "destination": "/4th-of-july-prepare-for-your-pets-safety/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/lost-dog{/}?",
+      "destination": "/resources/lost/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/independence-day{/}?",
+      "destination": "/fireworks-and-pets/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pet-safety{/}?",
+      "destination": "/4th-of-july-prepare-for-your-pets-safety/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/national-kitten-day{/}?",
+      "destination": "/national-kitten-day-4-ways-you-can-help-kittens/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/spay-neuter{/}?",
+      "destination": "/programs/spayneuter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/adoption{/}?",
+      "destination": "/roice-hurst-humane-society-closed-to-new-intakes-and-adoption-showings-until-tuesday-january-16/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/mesa-county-foster-pet-challenge{/}?",
+      "destination": "/foster/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/job{/}?",
+      "destination": "/caring-for-your-dog-as-a-full-time-worker/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/work{/}?",
+      "destination": "/press-release-roice-hurst-humane-society-to-host-saving-kittens-workshop-series-with-kitten-lady-well-known-rescuer-and-educator-on-may-14/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/home{/}?",
+      "destination": "/homeward-hounds-roice-hurst-humane-society-and-homewardbound-partner-to-provide-shelter-for-people-experiencing-homelessness-with-pets/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/daycare{/}?",
+      "destination": "/caring-for-your-dog-as-a-full-time-worker/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/doggie-daycare{/}?",
+      "destination": "/caring-for-your-dog-as-a-full-time-worker/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/dogsitter{/}?",
+      "destination": "/caring-for-your-dog-as-a-full-time-worker/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/dog-walker{/}?",
+      "destination": "/caring-for-your-dog-as-a-full-time-worker/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/walk{/}?",
+      "destination": "/january-is-walk-your-dog-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/crate-training{/}?",
+      "destination": "/programs/behavior/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/adopt-a-dog{/}?",
+      "destination": "/october-is-adopt-a-shelter-dog-month/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/shelter-pet{/}?",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/national-dog-day{/}?",
+      "destination": "/august-26-is-national-dog-day/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/dog-day{/}?",
+      "destination": "/august-26-is-national-dog-day/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/puppy{/}?",
+      "destination": "/resources/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/concert{/}?",
+      "destination": "/grande-river-vineyards-to-host-stray-grass-for-stray-pets-concert-benefiting-roice-hurst-humane-society-on-friday-october-11/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/stray-grass-for-stray-pets{/}?",
+      "destination": "/grande-river-vineyards-to-host-stray-grass-for-stray-pets-concert-benefiting-roice-hurst-humane-society-on-friday-october-11/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/western-colorado-botanical-gardens{/}?",
+      "destination": "/upcoming-events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/family-event{/}?",
+      "destination": "/calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/howl-o-ween{/}?",
+      "destination": "/diy-halloween-treats-for-your-pets/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/5k{/}?",
+      "destination": "/calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/costume-contest{/}?",
+      "destination": "/calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/run{/}?",
+      "destination": "/calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/race{/}?",
+      "destination": "/calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pit-bull{/}?",
+      "destination": "/october-29-is-national-pit-bull-day/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/national-pit-bull-day{/}?",
+      "destination": "/october-29-is-national-pit-bull-day/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/pitbull{/}?",
+      "destination": "/october-29-is-national-pit-bull-day/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/housing{/}?",
+      "destination": "/homeward-hounds-roice-hurst-humane-society-and-homewardbound-partner-to-provide-shelter-for-people-experiencing-homelessness-with-pets/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/breed-specific-legislation{/}?",
+      "destination": "/october-29-is-national-pit-bull-day/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/kitten-lady{/}?",
+      "destination": "/press-release-roice-hurst-humane-society-to-host-saving-kittens-workshop-series-with-kitten-lady-well-known-rescuer-and-educator-on-may-14/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/foster-kitten{/}?",
+      "destination": "/foster/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/workshop{/}?",
+      "destination": "/press-release-roice-hurst-humane-society-to-host-saving-kittens-workshop-series-with-kitten-lady-well-known-rescuer-and-educator-on-may-14/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/found-kittens{/}?",
+      "destination": "/kittenseason/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/ceo{/}?",
+      "destination": "/zebulon/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/leadership{/}?",
+      "destination": "/new-leadership-ahead/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/zebulon-miracle{/}?",
+      "destination": "/zebulon/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/anna-stout{/}?",
+      "destination": "/new-leadership-ahead/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/press-release{/}?",
+      "destination": "/resources/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/fun-run{/}?",
+      "destination": "/calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/2k{/}?",
+      "destination": "/calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/grief-group{/}?",
+      "destination": "/griefgroup/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/howloween{/}?",
+      "destination": "/calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/yoga{/}?",
+      "destination": "/yoga/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/espanol{/}?",
+      "destination": "/spanishsaturdays/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/docupet{/}?",
+      "destination": "/docupet/",
+      "statusCode": 301
+    },
+    {
+      "source": "/calendar/category/roice-hurst-events{/}?",
+      "destination": "/calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/calendar/category/adoption-event{/}?",
+      "destination": "/adopt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/calendar/category/clinic{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/calendar/category/community-resources{/}?",
+      "destination": "/programs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/calendar/category/kid-friendly{/}?",
+      "destination": "/furryfriends/",
+      "statusCode": 301
+    },
+    {
+      "source": "/calendar/category/community-event{/}?",
+      "destination": "/calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/calendar/category/cat-classes{/}?",
+      "destination": "/programs/behavior/",
+      "statusCode": 301
+    },
+    {
+      "source": "/calendar/category/dog-classes{/}?",
+      "destination": "/programs/behavior/",
+      "statusCode": 301
+    },
+    {
+      "source": "/calendar/category/free-event{/}?",
+      "destination": "/calendar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/calendar/category/volunteer{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/calendar/category/donation-drive{/}?",
+      "destination": "/support/wishlist/",
+      "statusCode": 301
+    },
+    {
+      "source": "/calendar/category/delta{/}?",
+      "destination": "/delta/",
+      "statusCode": 301
+    },
+    {
+      "source": "/calendar/category/pet-loss-grief-group{/}?",
+      "destination": "/griefgroup/",
+      "statusCode": 301
+    },
+    {
+      "source": "/petpantry{/}?",
+      "destination": "/programs/petpantry/",
+      "statusCode": 301
+    },
+    {
+      "source": "/spayneuter{/}?",
+      "destination": "/programs/spayneuter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/boarding{/}?",
+      "destination": "/programs/crisis/",
+      "statusCode": 301
+    },
+    {
+      "source": "/clinic{/}?",
+      "destination": "/programs/low-cost-vaccination-clinic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/homewardhounds{/}?",
+      "destination": "/programs/homewardhounds/",
+      "statusCode": 301
+    },
+    {
+      "source": "/behaviorcounseling{/}?",
+      "destination": "/programs/behavior/",
+      "statusCode": 301
+    },
+    {
+      "source": "/behavior{/}?",
+      "destination": "/programs/behavior/",
+      "statusCode": 301
+    },
+    {
+      "source": "/smartgiving{/}?",
+      "destination": "/support/smartgiving/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wishlist{/}?",
+      "destination": "/support/wishlist/",
+      "statusCode": 301
+    },
+    {
+      "source": "/corporate{/}?",
+      "destination": "/support/corporate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/legacy{/}?",
+      "destination": "/support/legacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/veterinaryresources{/}?",
+      "destination": "/resources/veterinaryresources/",
+      "statusCode": 301
+    }
+  ]
+}

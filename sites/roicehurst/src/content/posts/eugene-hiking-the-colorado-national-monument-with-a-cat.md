@@ -16,6 +16,6 @@ Determined to have a good time, we decided to hike below where it was drier and 
 
 He was exhausted towards the end and appreciated being carried to the car. On our way back he took a nap in the car and was purring. Back at the shelter, he didn’t want to come out of his carrier until he found his dinner was waiting for him. I paired it with the remaining Pinot Meow and he licked his bowl clean. For Eugene, I know this day was very memorable, and it was for me, too.
 
-On any given day you may find Eugene going from room to room, greeting, and eating lunch with everyone, especially if they have cheese. Having fulfilled his wish to hike, Eugene is ready for the next adventure on his bucket list!
+On any given day you may find Eugene going from room to room, greeting and eating lunch with everyone, especially if they have cheese. Having fulfilled his wish to hike, Eugene is ready for the next adventure on his bucket list!
 
 By Brenda Kalisek, RHHS Adoption Counselor

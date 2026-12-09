@@ -14,7 +14,7 @@ One employee, Ren, and I immediately formed a special bond. His cherished cat, L
 
 That’s when I moved in with my awesome foster mom who cared for me around the clock, feeding me bottles, cleaning me up, and keeping me warm. In return, all she asked for was cuddles and cuteness, an easy bargain!
 
-Just as I was growing big and strong, I suddenly took a turn for the worse. When my foster mom came to feed me in the middle of the night, she was shocked to find me unresponsive, cold, and limp. I was rushed to the hospital, where they poked, and prodded me, attaching me to strange tubes and lights.
+Just as I was growing big and strong, I suddenly took a turn for the worse. When my foster mom came to feed me in the middle of the night, she was shocked to find me unresponsive, cold, and limp. I was rushed to the hospital, where they poked and prodded me, attaching me to strange tubes and lights.
 
 After two days of tube feeding, fluids, and intensive care from Roice-Hurst’s incredible Vet Services Manager, I miraculously pulled through! When I returned to my foster home, you’d never guess I’d already used up two of my nine lives. Don’t worry, I’m saving the rest for later!
 

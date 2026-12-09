@@ -22,4 +22,4 @@ Schedule a checkup. Love your pet? See your vet! Taking care of your pet’s hea
 
 Exercise with your pet. In the US, over 50% of dogs and cats are overweight or obese. Getting regular exercise with your pet increases their cardiovascular health as well as promotes good mental health. Plus, the more time you spend with your pet, the stronger the bond!
 
-No matter how you choose to celebrate National Pet Month, stop, and give your best friend some extra love. Spend extra time with your furry-friend by giving them cuddles, belly rubs, chin scratches, and bringing out their favorite toys. Your pet is your best friend for life, make the most of your time together!
+No matter how you choose to celebrate National Pet Month, stop and give your best friend some extra love. Spend extra time with your furry-friend by giving them cuddles, belly rubs, chin scratches, and bringing out their favorite toys. Your pet is your best friend for life, make the most of your time together!

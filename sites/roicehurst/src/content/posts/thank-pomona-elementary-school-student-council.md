@@ -2,7 +2,7 @@
 title: "Thank you Pomona Elementary School Student Council"
 date: "2017-04-27"
 author: "Sandy Higgins"
-category: "Blog | 0 comments"
+category: "Blog"
 description: "Thank you to the Pomona Elementary School Student Council for choosing Roice-Hurst Humane Society as your charitable organization for the year. Your…"
 ---
 

@@ -6,9 +6,9 @@ category: "Blog"
 description: "This winter, five nearly-identical small dogs were rescued from unsanitary living conditions by Delta authorities. Six-year-old Merlin was in the worst…"
 ---
 
-This winter, five nearly-identical small dogs were rescued from unsanitary living conditions by Delta authorities. Six-year-old Merlin was in the worst shape of them all, unable to stand or walk, incontinent, and covered in mats, and waste.
+This winter, five nearly-identical small dogs were rescued from unsanitary living conditions by Delta authorities. Six-year-old Merlin was in the worst shape of them all, unable to stand or walk, incontinent, and covered in mats and waste.
 
-At first, Merlin was so weak, and immobile that he needed to be flipped from one side to the other every few hours to prevent sores.
+At first, Merlin was so weak and immobile that he needed to be flipped from one side to the other every few hours to prevent sores.
 
 After a vet exam, a thorough cleaning and grooming, a delicious meal, and a fateful move into the most loving foster home, Merlin’s spirits lifted. What he lacked in physical ability, he made up for in sweetness and charisma.
 

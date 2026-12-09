@@ -3,12 +3,12 @@ title: "June is Adopt a Shelter Cat Month"
 date: "2020-05-28"
 author: "Sandy Higgins"
 category: "Blog"
-description: "Adopt a Shelter Cat Month June is Adopt a Shelter Cat Month. As we head into the warmer months (known fondly as kitten season), more, and more cats are…"
+description: "Adopt a Shelter Cat Month June is Adopt a Shelter Cat Month. As we head into the warmer months (known fondly as kitten season), more and more cats are…"
 ---
 
 Adopt a Shelter Cat Month
 
-June is Adopt a Shelter Cat Month. As we head into the warmer months (known fondly as kitten season), more, and more cats are looking for their forever homes. If you’ve been thinking about adding a new feline friend to your home, now is the purr-fect time to adopt! Not sure adoption is the best option? Here are several reasons that will change your mind!
+June is Adopt a Shelter Cat Month. As we head into the warmer months (known fondly as kitten season), more and more cats are looking for their forever homes. If you’ve been thinking about adding a new feline friend to your home, now is the purr-fect time to adopt! Not sure adoption is the best option? Here are several reasons that will change your mind!
 
 Wide Variety! There are all types of cats to be found in the shelter. Cats in shelters come in many sizes, colors, fur length, and personality. From young kittens to senior cats, there is a companion for everyone just waiting to find their homes.
 

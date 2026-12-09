@@ -2,7 +2,7 @@
 title: "Too Long Tale"
 date: "2017-05-05"
 author: "Sandy Higgins"
-category: "Blog | 0 comments"
+category: "Blog"
 description: "Too Long Tale At Roice-Hurst we work hard to find Forever Homes for all of our animals. However, some animals have special needs and it takes a little…"
 ---
 

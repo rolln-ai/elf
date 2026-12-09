@@ -14,10 +14,10 @@ Microchips are not tracking devices and cannot be turned on to locate your pet. 
 
 Each microchip has its own unique ID number that is used to retrieve the pet owner’s contact information. The contact information is stored by the manufacturer. Each manufacturer has their own security procedures to ensure that owner information is stored safely.
 
-Once a pet has been scanned, the unique ID number will appear on the scanner. There is not a central database that all microchips are registered to, however, the American Animal Hospital Association has launched a Universal Pet Microchip Lookup Tool: www.petmicrochiplookup.org. This provides a listing of manufacturers that the microchip’s code is associated with.
+Once a pet has been scanned, the unique ID number will appear on the scanner. There is not a central database that all microchips are registered to, however, the American Animal Hospital Association has launched a Universal Pet Microchip Lookup Tool: [www.petmicrochiplookup.org](http://www.petmicrochiplookup.org). This provides a listing of manufacturers that the microchip’s code is associated with.
 
 Microchips have been shown to increase the likelihood of pets being reunited with their owners. In a recent study of 7,700 stray animals, microchipped dogs were returned to their owners 52.2% of the time (compared to 21.9% of non microchipped dogs) and microchipped cats were returned 38.5% of the time (compared to 1.8% of non microchipped cats).
 
 Once your pet has been microchipped, it is important to register the microchip and keep your contact information up-to-date with the manufacturer. You should also ask your veterinarian to scan your pet’s microchip yearly to ensure that it is functioning and can be detected.
 
-All animals that are adopted from Roice-Hurst Humane Society are microchipped prior to adoption. Or if you are interested in microchipping your pet, make an appointment at our next Low-cost Clinic. Just make sure to keep your contact information up-to-date!
+All animals that are adopted from Roice-Hurst Humane Society are microchipped prior to adoption. Or if you are interested in microchipping your pet, make an appointment at our next [Low-cost Clinic.](/programs/low-cost-vaccination-clinic/) Just make sure to keep your contact information up-to-date!

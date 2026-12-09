@@ -10,7 +10,7 @@ We love our pets! Adopting and bringing a new companion into our lives is one of
 
 Spring (and spring cleaning) is the perfect time to evaluate your home and make sure it is safe for your pets. The ASPCA released a list of the top 10 most common pet toxins found around the house. Take time to review this list and store any potential toxins out of your pet’s reach.
 
-10) Garden Products, Items such as fertilizers, and composts should be kept away from pets. As nice as it is to have them with you when you garden, make sure you’re keeping them safe too!
+10) Garden Products, Items such as fertilizers and composts should be kept away from pets. As nice as it is to have them with you when you garden, make sure you’re keeping them safe too!
 
 9) Plants, Plants like azaleas, daffodils, lilies, and tulips can be a threat to your pets. Make sure you look up any plant you may have to make sure they are pet friendly.
 

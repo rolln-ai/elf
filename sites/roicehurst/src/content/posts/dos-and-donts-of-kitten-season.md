@@ -17,4 +17,4 @@ How you can help –
 
 - Spay/neuter your pets, there is help available if you are unable to afford the procedure. Mesa County Animal Services and Grand Valley Pets Alive offer subsidy coupons to help offset the cost. Animal Birth Control is a local veterinary clinic that specializes in low cost spays and neuters.
 - Donate, This could be money, supplies, or even your time. All rescue organizations rely on donations and volunteers, we can’t do it without them.
-- Be a foster, The more foster homes available the more kittens we can save. It is easier than you might think and will be a rewarding experience for the whole family. Please visit our website for an application and more information about our Foster Care Program.
+- Be a foster, The more foster homes available the more kittens we can save. It is easier than you might think and will be a rewarding experience for the whole family. Please visit our website for an application and more information about our [Foster Care Program](/foster/).

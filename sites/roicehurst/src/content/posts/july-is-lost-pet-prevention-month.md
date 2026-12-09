@@ -3,10 +3,10 @@ title: "July is Lost Pet Prevention Month"
 date: "2020-06-28"
 author: "Sandy Higgins"
 category: "Blog"
-description: "July is Lost Pet Prevention Month. As we see fireworks become more common, spend more time outside, have more visitors, and leave windows, and doors…"
+description: "July is Lost Pet Prevention Month. As we see fireworks become more common, spend more time outside, have more visitors, and leave windows and doors cracked…"
 ---
 
-July is Lost Pet Prevention Month. As we see fireworks become more common, spend more time outside, have more visitors, and leave windows, and doors cracked open, it is important to consider our furry companion’s well-being. It is estimated that over 10 million dogs and cats are lost every year and that 1 in 3 pets will go missing in their lifetime. According to studies, once dogs enter a shelter only 22% of them find their way home and less than 2% of cats are reunited with their owners. Luckily, there are many steps you can take to prevent your pets from becoming lost.
+July is Lost Pet Prevention Month. As we see fireworks become more common, spend more time outside, have more visitors, and leave windows and doors cracked open, it is important to consider our furry companion’s well-being. It is estimated that over 10 million dogs and cats are lost every year and that 1 in 3 pets will go missing in their lifetime. According to studies, once dogs enter a shelter only 22% of them find their way home and less than 2% of cats are reunited with their owners. Luckily, there are many steps you can take to prevent your pets from becoming lost.
 
 Dogs should always wear a collar with ID tags as well as have a microchip. Cats should be kept indoors as much as possible. Your cat should also be microchipped. If you choose to put a collar with ID tags on your cat, breakaway collars are the only safe option for cats. Be sure to regularly test the collar to make sure it is functioning properly. Make sure all ID tags and microchips have your current contact information.
 

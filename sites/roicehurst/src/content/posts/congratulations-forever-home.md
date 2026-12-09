@@ -2,7 +2,7 @@
 title: "Congratulations on your Forever Home!"
 date: "2017-04-26"
 author: "Sandy Higgins"
-category: "Blog | 0 comments"
+category: "Blog"
 description: "Forever Homes found five of our animals last week. Adopted dogs - Princess Rocky Adopted cats, Pearl Kittylicious Toulouse We wish these new families all…"
 ---
 

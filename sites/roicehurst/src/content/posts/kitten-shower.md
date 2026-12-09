@@ -6,7 +6,7 @@ category: "Blog"
 description: "It's kitten season and we are in need of supplies to care for the new arrivals. Please join us for a Kitten Shower Saturday, March 23 from 11:00-4:00. We…"
 ---
 
-It’s kitten season and we are in need of supplies to care for the new arrivals. Please join us for a Kitten Shower Saturday, March 23 from 11:00-4:00. We will have refreshments and tours of the shelter (minimum 6 per tour). Can’t make it? Please consider ordering from our Kitten Shower list on SmileAmazon.com.
+It’s kitten season and we are in need of supplies to care for the new arrivals. Please join us for a Kitten Shower Saturday, March 23 from 11:00-4:00. We will have refreshments and tours of the shelter (minimum 6 per tour). Can’t make it? Please consider ordering from our Kitten Shower list on [SmileAmazon.com](https://smile.amazon.com/hz/wishlist/ls/32K2ET8HK4O29?&sort=default).
 
 We need:
 

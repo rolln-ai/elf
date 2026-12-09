@@ -1,10 +1,14 @@
 ---
-title: "Donate, Appeal"
-description: ""
+title: Donate
+description: Make a gift to Roice-Hurst Humane Society.
+noindex: true
+form:
+  title: Donate Now
+  label: Give online
+  href: https://rhhumanesociety.app.neoncrm.com/forms/directmail
+related:
+- title: More ways to give
+  href: /donate/
 ---
-
-<!-- from the old page, to place by hand:
-[EMBED] https://rhhumanesociety.app.neoncrm.com/forms/directmail?hideTheme=0&from=iframe&sharingType=formEmbed&embedIframeDomainUrl=https%3A%2F%2Frhhumanesociety.org%2Fgive%2F&embedIframeId=neon-form-embed-46&embedToken=&utm_source=embed
--->
 
 

@@ -6,7 +6,7 @@ category: "Blog"
 description: "As we continue to see high temperatures, heatstroke becomes an increasing concern for our furry friends. While humans have lots of sweat glands to help…"
 ---
 
-As we continue to see high temperatures, heatstroke becomes an increasing concern for our furry friends. While humans have lots of sweat glands to help regulate their body temperature, dogs, and cats only have a few in their paws and around their noses. Since they don’t sweat like us, they rely on panting, and outside cooling sources to regulate their body temperature. Because pets are more susceptible to heatstroke, it is important to know what heatstroke is, what the signs are, and how to prevent it
+As we continue to see high temperatures, heatstroke becomes an increasing concern for our furry friends. While humans have lots of sweat glands to help regulate their body temperature, dogs and cats only have a few in their paws and around their noses. Since they don’t sweat like us, they rely on panting and outside cooling sources to regulate their body temperature. Because pets are more susceptible to heatstroke, it is important to know what heatstroke is, what the signs are, and how to prevent it
 
 What is heatstroke?
 

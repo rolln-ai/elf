@@ -14,7 +14,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { parseHTML } from 'linkedom';
 import { fixDashes, fixSerial } from './lib/text.mjs';
-import { internalPath } from './lib/aliases.mjs';
+import { internalPath, ALIASES } from './lib/aliases.mjs';
+import { urlMap } from './lib/csv.mjs';
 
 const args = process.argv.slice(2);
 const force = args.includes('--force');
@@ -34,10 +35,20 @@ const linkLog = [];
 const yaml = (v) => JSON.stringify(v);
 const clean = (s, where) => fixSerial(fixDashes(s.replace(/ /g, ' ').replace(/[ \t]+/g, ' ').trim()), where ? serialLog[where] ??= [] : null);
 
-function link(url) {
-  const u = url.trim();
+// Where each old address lives now (docs/url-map.csv), so body links go straight there.
+const map = new Map(urlMap().map((r) => [r.old.endsWith('/') ? r.old : `${r.old}/`, r]));
+const deadLinks = [];
+const ALIASED = new Set(Object.values(ALIASES));
+// A link as it should be written on this site, or null when the old page it pointed at is gone.
+function link(url, where = '') {
+  let u = url.trim();
+  if (/^www\./.test(u)) u = `https://${u}`;
   const p = internalPath(u);
-  return p ?? u;
+  if (p == null) return u;
+  const [path, hash] = p.split('#');
+  const row = map.get(path) ?? (ALIASED.has(path) ? { status: 'kept' } : undefined);
+  if (!row || row.status === '410') { deadLinks.push(`${where}  ${url}`); return null; }
+  return (row.status === '301' ? row.target : path) + (hash ? `#${hash}` : '');
 }
 
 // Inline links from an archived copy: [{ text, href }] for links inside the page's own content.
@@ -76,13 +87,13 @@ function convert(x) {
     if ((m = l.match(/^by (.+?) \| ([A-Z][a-z]{2}) (\d+), (\d{4}) \| (.+)$/))) {
       post.author = m[1].trim();
       post.date = `${m[4]}-${String(MONTHS[m[2]]).padStart(2, '0')}-${m[3].padStart(2, '0')}`;
-      post.category = m[5].split(',')[0].trim();
+      post.category = m[5].split(',')[0].split('|')[0].trim();
       continue;
     }
     if (l.startsWith('[IMG]') || l.startsWith('[BG]')) continue;
     if (l.startsWith('[FORM]')) { if (!/fields=s,searchsubmit/.test(l)) flags.push(l); continue; }
     if (l.startsWith('[EMBED]')) { flags.push(l); continue; }
-    if ((m = l.match(/^\[BUTTON\] (.+?) -> (\S+)$/))) { out.push(`[${clean(m[1])}](${link(m[2])})`); continue; }
+    if ((m = l.match(/^\[BUTTON\] (.+?) -> (\S+)$/))) { const to = link(m[2], path); if (to) out.push(`[${clean(m[1])}](${to})`); continue; }
     if ((m = l.match(/^(#{1,6}) (.+)$/))) {
       if (m[1].length === 1 && !h1) { h1 = m[2].trim(); continue; }
       out.push({ h: m[1].length, text: clean(m[2], path) });
@@ -109,18 +120,23 @@ function convert(x) {
   }
   let text = md.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 
-  // Restore inline links where the anchor text appears exactly once.
+  // Restore inline links. Links come in page order, so each one is matched
+  // to the next unlinked occurrence of its text.
+  let cursor = 0;
   for (const { text: t, href } of archivedLinks(x.file)) {
     const needle = clean(t);
-    if (!needle || /^(click )?here\.?$/i.test(needle) && false) continue;
-    const first = text.indexOf(needle);
-    if (first < 0) continue;
-    if (text.indexOf(needle, first + 1) >= 0) { linkLog.push(`${path}  "${needle}" appears more than once, link not restored: ${href}`); continue; }
-    const before = text.slice(0, first);
-    if (/\[[^\]]*$/.test(before.slice(before.lastIndexOf('\n') + 1))) continue; // already inside a link
-    const lineStart = before.lastIndexOf('\n') + 1;
-    if (text.slice(lineStart).startsWith('#')) continue;
-    text = `${before}[${needle}](${link(href)})${text.slice(first + needle.length)}`;
+    if (!needle) continue;
+    const to = link(href, path);
+    if (!to) continue;
+    const linked = (i) => /\[[^\]]*$/.test(text.slice(text.lastIndexOf('\n', i) + 1, i)) || text.slice(i + needle.length, i + needle.length + 2) === '](';
+    const heading = (i) => text.slice(text.lastIndexOf('\n', i) + 1).startsWith('#');
+    let at = text.indexOf(needle, cursor);
+    while (at >= 0 && (linked(at) || heading(at))) at = text.indexOf(needle, at + 1);
+    if (at < 0) { at = text.indexOf(needle); while (at >= 0 && (linked(at) || heading(at))) at = text.indexOf(needle, at + 1); }
+    if (at < 0) { if (!text.includes(`](${to})`)) linkLog.push(`${path}  "${needle}" -> ${to}`); continue; }
+    const md = `[${needle}](${to})`;
+    text = text.slice(0, at) + md + text.slice(at + needle.length);
+    cursor = at + md.length;
   }
   return { path, title: h1 ? clean(h1) : clean(title0), metaTitle: clean(title0), meta: clean(meta), text, post, flags };
 }
@@ -144,7 +160,9 @@ for (const x of index) {
     file = join('src/content/pages', path.replace(/^\/|\/$/g, '') + '.md');
     fm = { title: c.title, description };
     nPages++;
-    if (existsSync(file) && !force) { kept++; continue; }
+    // A page someone has worked on (anything beyond a title and description in its front matter) is never overwritten.
+    const edited = existsSync(file) && /^(?!title:|description:)[a-zA-Z]+:/m.test(readFileSync(file, 'utf8').split('---')[1] ?? '');
+    if (existsSync(file) && (!force || edited)) { kept++; continue; }
   }
   if (c.flags.length) flagged.push(`${path}\n  ${c.flags.join('\n  ')}`);
   mkdirSync(dirname(file), { recursive: true });
@@ -153,7 +171,7 @@ for (const x of index) {
   writeFileSync(file, `---\n${head}\n---\n${note}\n${c.text}\n`);
 }
 mkdirSync('docs/import', { recursive: true });
-writeFileSync('docs/import/serial-commas.md', `# Serial commas added\n\nEach line is a list as it reads after the comma was added before "and" or "or".\n\n${Object.entries(serialLog).map(([p, a]) => `## ${p}\n\n${[...new Set(a)].map((s) => `- ${s}`).join('\n')}`).join('\n\n')}\n`);
+writeFileSync('docs/import/serial-commas.md', `# Serial commas added\n\nEach line is the start of a list in Roice-Hurst's own copy that was missing the comma before "and" or "or". The comma was added; no word changed. The approved lists are in scripts/lib/serial-ok.mjs.\n\n${Object.entries(serialLog).map(([p, a]) => `## ${p}\n\n${[...new Set(a)].map((s) => `- ${s}`).join('\n')}`).join('\n\n')}\n`);
 writeFileSync('docs/import/forms-and-embeds.md', `# Forms and embeds found by the crawl\n\n${flagged.map((f) => '```\n' + f + '\n```').join('\n\n')}\n`);
-writeFileSync('docs/import/links-not-restored.md', `# Inline links not restored automatically\n\n${linkLog.map((l) => `- ${l}`).join('\n')}\n`);
-console.log(`import-content: ${nPosts} posts, ${nPages} pages (${kept} existing pages left alone), ${Object.values(serialLog).flat().length} serial commas, ${linkLog.length} links not restored`);
+writeFileSync('docs/import/links-not-restored.md', `# Inline links to check\n\n## The link text was not found in the page text\n\n${linkLog.map((l) => `- ${l}`).join('\n')}\n\n## The old page the link pointed at no longer exists (the link was left out, the words stay)\n\n${[...new Set(deadLinks)].map((l) => `- ${l}`).join('\n')}\n`);
+console.log(`import-content: ${nPosts} posts, ${nPages} pages (${kept} existing pages left alone), ${Object.values(serialLog).flat().length} serial commas, ${linkLog.length} links not placed, ${new Set(deadLinks).size} links to pages that no longer exist`);

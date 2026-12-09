@@ -1,52 +1,62 @@
 ---
-title: "Donate"
-description: "Log In: Manage Your Donations"
+title: Donate
+description: Donate to Roice-Hurst Humane Society, a local nonprofit animal shelter in Grand Junction, Colorado. Give online, by check, or with supplies.
+pair:
+  name: leigh-and-rune
+  a: Leigh Ashman
+  b: Rune
+  role: Resource Advancement Officer
+lede: As a local nonprofit, we rely on generous donations from animal lovers like you to fuel the programs that help pets and people in our community.
+actions:
+- label: Make Your Gift
+  href: https://rhhumanesociety.app.neoncrm.com/forms/donate
+  style: solid
+- label: 'Log In: Manage Your Donations'
+  href: https://rhhumanesociety.app.neoncrm.com/constituent/dashboard
+donateForm: true
+meet:
+  place: before
+  a:
+    title: Set a Recurring Donation
+    text:
+    - Set it and forget it! A recurring monthly or quarterly donation is the most convenient way to support Roice-Hurst all year long.
+    link:
+      label: Set Up Donation
+      href: https://rhhumanesociety.app.neoncrm.com/forms/donate
+  b:
+    title: Donate Supplies
+    text:
+    - We greatly appreciate your in-kind donations of everything from pet food to kitten baby bottles to cleaning supplies and more! Ship directly to the shelter or drop off items in our shed.
+    link:
+      label: Wish List
+      href: /support/wishlist/
+relatedTitle: More ways to give
+related:
+- title: Non-Cash Gifts
+  text: Giving non-cash assets offers a variety of tax benefits! Learn more about giving stocks, cryptocurrency, IRA distributions, and gifts from donor-advised funds.
+  href: /support/smartgiving/
+- title: Corporate Support
+  text: Support shelter pets and give back to the community through your business! Become a sponsor or corporate foster, offer a matching gift, or adopt an office cat!
+  href: /support/corporate/
+- title: Legacy Circle
+  text: Become a member of the Legacy Circle by remembering Roice-Hurst in your will or trust. Legacy gifts ensure that help will be available for pets beyond your lifetime.
+  href: /support/legacy/
+- title: 2027 Calendar
+  href: /2027calendar/
+- title: Ways to Support
+  href: /support/
 ---
 
-<!-- from the old page, to place by hand:
-[EMBED] https://rhhumanesociety.app.neoncrm.com/forms/donate?hideTheme=1&from=iframe&sharingType=formEmbed&embedIframeDomainUrl=https%3A%2F%2Frhhumanesociety.org%2Fdonate%2F&embedIframeId=neon-form-embed-5&embedToken=&utm_source=embed
--->
+## Prefer to donate by check?
 
-Log In: Manage Your Donations
+Please make payable to Roice-Hurst Humane Society at PO Box 4040, Grand Junction, CO 81502.
 
-Prefer to donate by check? Please make payable to Roice-Hurst Humane Society at PO Box 4040, Grand Junction, CO 81502.
-
-## Non-Cash Gifts
-
-Giving non-cash assets offers a variety of tax benefits! Learn more about giving stocks, cryptocurrency, IRA distributions, and gifts from donor-advised funds.
-
-[Learn More](/support/smartgiving/)
-
-## Donate Supplies
-
-We greatly appreciate your in-kind donations of everything from pet food to kitten baby bottles to cleaning supplies and more! Ship directly to the shelter or drop off items in our shed.
-
-[Wish List](/support/wishlist/)
-
-## Corporate Support
-
-Support shelter pets and give back to the community through your business! Become a sponsor or corporate foster, offer a matching gift, or adopt an office cat!
-
-[Learn More](/support/corporate/)
-
-## Legacy Circle
-
-Become a member of the Legacy Circle by remembering Roice-Hurst in your will or trust. Legacy gifts ensure that help will be available for pets beyond your lifetime.
-
-[Learn More](/support/legacy/)
-
-[Give to Jake's Fund](https://www.coloradogives.org/organization/RHHumaneSociety)
+## Jake’s Fund
 
 Jake’s Fund is a fund specifically set aside to pay for extraordinary veterinary costs for sick and injured shelter pets.
 
-In 2011, a 10-year-old lab mix named Jake arrived at Roice-Hurst Humane Society after spending six months at a local boarding kennel, waiting for a family who never came back. When a routine test showed that Jake had an advanced case of heartworm, permanently damaging his heart, we feared that finding a home for a senior dog with a life-threatening condition might be an insurmountable challenge.
+In 2011, a 10-year-old lab mix named Jake arrived at Roice-Hurst Humane Society after spending six months at a local boarding kennel, waiting for a family who never came back. [Read Jake’s story](/about/jakesfund/).
 
-However, one of our wonderful volunteers, Linda Bailey, met Jake, and heard his story. She vowed that Jake would spend the rest of his life at home with her, no matter the financial, or emotional cost. Linda couldn’t have known that, instead of giving her boy a loving home for a few more years, she would only have him for a few more weeks.
+All donations made to [Roice-Hurst Humane Society’s Colorado Gives Day platform](https://www.coloradogives.org/organization/RHHumaneSociety) are set aside specifically for Jake’s Fund.
 
-Jake’s heart gave out at the end of November of 2011. He would never know how much his sweet face and inspiring story moved donors to give so generously and helped find great families for other pets who needed extra care.
-
-Rather than asking for help from our community each and every time a sick or injured pet comes through our doors (which is often!), we decided to honor Jake’s memory by establishing Jake’s Fund, a fund specifically set aside to help with the costs of the next major surgery, rehabilitation, costly medication, or other critical need.
-
-Jake, wherever you are over the Rainbow Bridge, know that we love you, we thank you, and you’re in our hearts forever. Your legacy has helped hundreds of pets with serious medical problems over the past decade.
-
-Thank you for continuing Jake’s legacy by making a gift to Jake’s Fund. All donations made to Roice-Hurst Humane Society’s Colorado Gives Day platform are set aside specifically for Jake’s Fund.
+[Give to Jake's Fund](https://www.coloradogives.org/organization/RHHumaneSociety)

@@ -1,6 +1,23 @@
 ---
-title: "DocuPet"
-description: "Do you have a dog and live in Mesa County? We have an exciting opportunity for you! Roice-Hurst Humane Society is partnering with DocuPet, an international…"
+title: DocuPet
+description: Roice-Hurst Humane Society has partnered with DocuPet to bring the National Pet Registry and a GPS collar pilot program to Mesa County.
+crumb:
+  label: Get help
+  href: /programs/
+photo: about-smiling-pit-mix-on-leash
+photoPosition: 50% 30%
+lede: Roice-Hurst Humane Society has partnered with DocuPet to bring the National Pet Registry to the Grand Valley!
+actions:
+- label: Register Your Pet
+  href: https://us.docupet.com/en_US/
+  style: solid
+- label: Apply to Participate
+  href: https://forms.gle/Ljp35Rrk98TRULsb6
+related:
+- title: Lost Pets
+  href: /resources/lost/
+- title: Found Pets
+  href: /resources/found/
 ---
 
 ## Mesa County Dog GPS Collar Pilot Program

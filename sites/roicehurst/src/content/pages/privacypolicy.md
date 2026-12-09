@@ -3,7 +3,7 @@ title: "Privacy Policy"
 description: "Roice-Hurst Humane Society (“we,” “us,” or “our”) respects your privacy and is committed to protecting your personal information. This Privacy Policy…"
 ---
 
-Roice-Hurst Humane Society (“we,” “us,” or “our”) respects your privacy and is committed to protecting your personal information. This Privacy Policy explains how we collect, use, store, and protect the information you share with us online through our website at rhhumanesociety.org.
+Roice-Hurst Humane Society (“we,” “us,” or “our”) respects your privacy and is committed to protecting your personal information. This Privacy Policy explains how we collect, use, store, and protect the information you share with us online through our website at [rhhumanesociety.org](/).
 
 ## What Information We Collect
 
@@ -47,7 +47,7 @@ We use trusted third-party platforms to securely manage different types of infor
 - Mailchimp, for email communications
 - NeonCRM, for donation management
 - Zeffy, for event registration
-- QuickBooks, for financial, and accounting records
+- QuickBooks, for financial and accounting records
 - Google Workspace (Gmail, Google Drive, etc.), for application and form responses
 
 Only authorized staff members, select volunteers, and certain board members have access to this data.

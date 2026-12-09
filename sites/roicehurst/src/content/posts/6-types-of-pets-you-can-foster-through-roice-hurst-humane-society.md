@@ -20,4 +20,4 @@ May is National Foster Care Month, which means that now is a better time than ev
 
 6. Adoptable adult dogs! Want a dog at home but aren’t ready for the commitment of adoption? All of our adoptable dogs are also eligible to move into foster care while they wait for their forever home! They would much rather hang out on your couch than in a kennel.
 
-Ready to take home your first foster pet? Sign up at [rhhumanesociety.org/foster](/foster/)! For more information, please contact our Foster & Volunteer Coordinator Jenna Kretschman at jenna@rhhumanesociety.org. / Can’t foster but still want to support the foster pets at Roice-Hurst? Donate from our [wish list](/wish-list/) to provide supplies to the shelter and our fosters.
+Ready to take home your first foster pet? Sign up at [rhhumanesociety.org/foster](/foster/)! For more information, please contact our Foster & Volunteer Coordinator Jenna Kretschman at jenna@rhhumanesociety.org. / Can’t foster but still want to support the foster pets at Roice-Hurst? Donate from our [wish list](/support/wishlist/) to provide supplies to the shelter and our fosters.

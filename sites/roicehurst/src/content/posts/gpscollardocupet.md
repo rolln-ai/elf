@@ -16,7 +16,7 @@ Ultimately, data collected during this pilot program will be used to examine the
 
 “We are very excited to partner with Roice-Hurst Humane Society to help lost pets get home quickly and reduce the number of pets entering shelters. DocuPet is honored to bring our pet reunification solutions to Mesa County and support the amazing work of the local shelters.” said Jackie Rose, Chief Strategy Officer for DocuPet.
 
-GPS collar attachments are wearable devices that use satellite and cellular connectivity to track a pet’s real-time location through a smartphone app. The tracker provides location updates, movement history, and customizable alerts if a pet leaves designated safe zones. At the same time, built-in sensors, and AI-powered analytics continuously monitor key health indicators such as heart rate and respiratory rate, helping detect unusual changes early. The device also tracks daily activity, sleep patterns, and overall behavior, delivering easy-to-understand reports through the mobile app.
+GPS collar attachments are wearable devices that use satellite and cellular connectivity to track a pet’s real-time location through a smartphone app. The tracker provides location updates, movement history, and customizable alerts if a pet leaves designated safe zones. At the same time, built-in sensors and AI-powered analytics continuously monitor key health indicators such as heart rate and respiratory rate, helping detect unusual changes early. The device also tracks daily activity, sleep patterns, and overall behavior, delivering easy-to-understand reports through the mobile app.
 
 A common misconception among pet owners is that a microchip can track a lost pet’s location, but this is not the case. A microchip is a small, implanted device that carries a unique identification number, which can be read by a scanner at a veterinary clinic or animal shelter. That number is then used to retrieve the owner’s contact information from a registry. While microchips are a vital form of permanent identification, they do not provide real-time location tracking like the devices used in this pilot program with GPS technology.
 
@@ -24,7 +24,7 @@ Those interested in participating in the pilot are asked to submit an applicatio
 
 About Roice-Hurst Humane Society
 
-Roice-Hurst Humane Society’s mission is to promote bonds between pets and their people. The nonprofit animal shelter is based in Grand Junction, Colorado, and provides individualized care, and adoption services for dogs and cats, as well as innovative support programs for owned pets. The organization was founded in 1963 and is the oldest pet welfare organization in the Grand Valley. Roice-Hurst is a socially-conscious animal shelter that works diligently to match animals to loving homes, however long that may take. Learn more at RHhumanesociety.org.
+Roice-Hurst Humane Society’s mission is to promote bonds between pets and their people. The nonprofit animal shelter is based in Grand Junction, Colorado, and provides individualized care and adoption services for dogs and cats, as well as innovative support programs for owned pets. The organization was founded in 1963 and is the oldest pet welfare organization in the Grand Valley. Roice-Hurst is a socially-conscious animal shelter that works diligently to match animals to loving homes, however long that may take. Learn more at [RHhumanesociety.org](/).
 
 About DocuPet
 

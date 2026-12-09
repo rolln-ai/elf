@@ -32,6 +32,6 @@ Checklist:
 - [x] Says there's no pressure, that Haydn isn't selling anything, and that it's a small way to give back.
 - [x] Offers to host the site for a year for free, at no cost to them.
 - [x] The preview URL is the `*.elf.rolln.ai` host and returns 200 (CNAME `roicehurst.elf` added Dec 9, 2026, DNS only; certificate issued).
-- [ ] The GitHub link is the folder on `main` and returns 200 (after the merge).
+- [x] The GitHub link is the folder on `main` and returns 200 (PR #48 merged as `a79c310`, Dec 9, 2026).
 - [x] Before and after images attached, current, and under 1 MB each: the X cards as JPEGs, made Dec 9, 2026 from the final deploy.
 - [ ] Signed "Haydn". Not sent.

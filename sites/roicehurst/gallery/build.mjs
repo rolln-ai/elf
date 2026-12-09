@@ -25,6 +25,9 @@ const ROSTER = [
   { key: 'gpt', model: 'GPT-6.2 Sol' },
   { key: 'gemini', model: 'Gemini 4 Neon' },
   { key: 'muse', model: 'Muse Wonder Full 1.0' },
+  // Second concepts, asked for after the first five converged on one hero. Shown only if they arrived.
+  { key: 'gpt-alt', model: 'GPT-6.2 Sol, second concept', optional: true },
+  { key: 'gemini-alt', model: 'Gemini 4 Neon, second concept', optional: true },
 ];
 const MISSING = existsSync(join(HERE, 'missing.json')) ? JSON.parse(await readFile(join(HERE, 'missing.json'), 'utf8')) : {};
 
@@ -42,10 +45,11 @@ async function webp(src, dest, width) {
 }
 
 const cards = [];
-for (const { key, model } of ROSTER) {
+for (const { key, model, optional } of ROSTER) {
   const dir = join(SITE, 'concepts', key);
   const metaPath = join(dir, 'concept.json');
   if (!existsSync(join(dir, 'index.html')) || !existsSync(metaPath)) {
+    if (optional && !MISSING[key]) continue;
     cards.push({ key, model, missing: MISSING[key] || 'No concept arrived.' });
     continue;
   }

@@ -57,7 +57,8 @@ if (phase === 'compare') {
   const H = PAD + CAP + imgH + PAD;
   const manifest = existsSync(join(OUT, 'captures.json')) ? JSON.parse(await readFile(join(OUT, 'captures.json'), 'utf8')) : {};
   const host = (p) => {
-    const u = manifest.files?.[`${p}-desktop-first.webp`]?.url;
+    const f = manifest.files?.[`${p}-desktop-first.webp`];
+    const u = f?.displayUrl ?? f?.url; // displayUrl: the site an archive copy shows
     return u ? new URL(u).host.replace(/^www\./, '') : '';
   };
   const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);

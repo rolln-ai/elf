@@ -33,5 +33,5 @@ Checklist:
 - [x] Offers to host the site for a year for free, at no cost to them.
 - [x] The preview URL is the `*.elf.rolln.ai` host and returns 200 (CNAME `roicehurst.elf` added Dec 9, 2026, DNS only; certificate issued).
 - [x] The GitHub link is the folder on `main` and returns 200 (PR #48 merged as `a79c310`, Dec 9, 2026).
-- [x] Before and after images attached, current, and under 1 MB each: the X cards as JPEGs, made Dec 9, 2026 from the final deploy.
+- [x] Before and after images attached, current, and under 1 MB each: the X cards as JPEGs. The After card is from the final deploy on Dec 9, 2026. The Before card is from the Oct 23, 2026 Wayback Machine copy of their homepage (their everyday slider, not the Colorado Gives Day campaign), because the live site was down and Haydn asked for a non-Gives Day before.
 - [ ] Signed "Haydn". Not sent.

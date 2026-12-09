@@ -13,6 +13,8 @@ export interface CaptureMeta {
   device: Device;
   frame: Frame;
   url: string;
+  /** The site the capture shows, when `url` is an archive copy (e.g. a Wayback Machine snapshot). Labels use it. */
+  displayUrl?: string;
   capturedAt: string;
   width: number;
   height: number;
@@ -65,4 +67,7 @@ export const capturePath = (slug: string, phase: Phase, device: Device, frame: F
 
 const dateFmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/Denver' });
 export const captureDate = (s?: Shot) => (s?.meta?.capturedAt ? dateFmt.format(new Date(s.meta.capturedAt)) : undefined);
-export const captureHost = (s?: Shot) => (s?.meta?.url ? new URL(s.meta.url).host.replace(/^www\./, '') : undefined);
+export const captureHost = (s?: Shot) => {
+  const u = s?.meta?.displayUrl ?? s?.meta?.url;
+  return u ? new URL(u).host.replace(/^www\./, '') : undefined;
+};

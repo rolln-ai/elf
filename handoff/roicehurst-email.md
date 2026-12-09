@@ -1,6 +1,6 @@
 # Handoff email: Roice-Hurst Humane Society
 
-Draft, written Dec 9, 2026 (America/Denver) from `templates/handoff-email.md`. **Not sent.** It goes out only after Haydn confirms in the build thread that he likes the finished site.
+Sent Dec 9, 2026 at Haydn's direct request in the build thread ("send the email"). Written the same day from `templates/handoff-email.md`.
 
 **From:** haydn@rolln.ai. The preview's "About this preview" note offers help at this address.
 **To:** info@rhhumanesociety.org. This is the contact address in Roice-Hurst's own site header, footer, and Contact page.
@@ -34,4 +34,4 @@ Checklist:
 - [x] The preview URL is the `*.elf.rolln.ai` host and returns 200 (CNAME `roicehurst.elf` added Dec 9, 2026, DNS only; certificate issued).
 - [x] The GitHub link is the folder on `main` and returns 200 (PR #48 merged as `a79c310`, Dec 9, 2026).
 - [x] Before and after images attached, current, and under 1 MB each: the X cards as JPEGs. The After card is from the final deploy on Dec 9, 2026. The Before card is from the Oct 23, 2026 Wayback Machine copy of their homepage (their everyday slider, not the Colorado Gives Day campaign), because the live site was down and Haydn asked for a non-Gives Day before.
-- [ ] Signed "Haydn". Not sent.
+- [x] Signed "Haydn". Sent Dec 9, 2026 from haydn@rolln.ai to info@rhhumanesociety.org over Gmail SMTP, at Haydn's direct request. Confirmed in Sent with both JPEG attachments. No P.S. about the site being down.

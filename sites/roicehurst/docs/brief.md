@@ -7,6 +7,7 @@ Prepared Dec 9, 2026 (America/Denver) from a crawl of https://rhhumanesociety.or
 - **Status:** a "local non-profit organization" whose gifts are "tax-deductible" (https://rhhumanesociety.org/ and https://rhhumanesociety.org/support/wishlist/). Colorado charity registration number 20023003687 (https://rhhumanesociety.org/support/). Don't print either number on a page.
 - **Slug and preview host:** `roicehurst`, `https://roicehurst.elf.rolln.ai/` (or `elf-roicehurst.vercel.app` until that host is attached).
 - **Before captures:** `src/content/days/roicehurst/captures/` (taken at about 4:10 AM, Dec 9, 2026). The desktop first screen shows the cookie banner over a Colorado Gives Day slide for Dec 8.
+- **Don't load the live site while designing.** rhhumanesociety.org stopped answering (TCP timeouts from here and from an outside fetcher) at about 4:20 AM, soon after our crawl and photo downloads. It's a small WordPress host, so treat it gently: everything you need is in this folder, and the photos were finished from the Wayback Machine.
 - **Crawl:** one Markdown file per page in [`crawl/`](crawl/), named after the path (`about__staff.md` is `/about/staff/`). Headings, paragraphs, list items, buttons, forms, embeds, and images are kept in page order. `[IMG]` and `[BG]` lines give each image URL. `crawl/_images.json` lists every image with the pages it appears on, and `crawl/_links.txt` lists every link.
 
 ## Why Roice-Hurst
@@ -120,11 +121,12 @@ There are no published adopter or donor testimonials on the site. Don't invent a
 
 ## 5. Brand assets
 
+- **Logo files:** `docs/photos/brand/rh-face-logo-1080.png` (the face mark, best quality), `logo-wordmark-transparent-400.png` (the header wordmark), `favicon-rh-face-192.png`. No SVG exists; a concept may redraw the mark as SVG only by tracing it faithfully.
 - **Logo:** a face mark built from a lowercase "r" and "h" (the "h" forms ears and a head, with eyes, a nose, and whiskers), in navy and deep red, next to the "Roice-Hurst Humane Society" wordmark in navy. Files are in `docs/photos/brand/` (see `photos.md`). The face mark alone appears as `RH-Face-Logo.png` (https://rhhumanesociety.org/wp-content/uploads/2024/03/RH-Face-Logo.png).
 - **Colors** (from the site's theme CSS):
   - navy `#0f3580` (headings, header bar, the Donate button)
   - a second navy `#253b7b`
-  - deep red `#a02f36` (the "r" and "h" in the mark, the Jake's Fund button)
+  - deep red `#a02f36` in the theme CSS (the Jake's Fund button); the logo PNG's red is `#9B1B1F` and its navy `#253B7B`, with a gray `#939598`
   - soft teal `#82c0c7` (used in their Colorado Gives graphics)
   - white
   - Divi's default link blue `#2ea3f2` is a theme leftover, not brand.
@@ -134,6 +136,18 @@ There are no published adopter or donor testimonials on the site. Don't invent a
 ## 6. Photo inventory
 
 See [`photos.md`](photos.md) for every downloaded photo (in `docs/photos/`), with size, source, an alt note, and a full-bleed verdict. Its "Strongest full-bleed candidates" section is the short list for heroes and full-width bands.
+
+The photos were finished from the Wayback Machine (the live site went down mid-download), so a few are the cropped sizes the site served, not the originals. The short list for heroes and full-width bands, in `docs/photos/`:
+
+- `campus-shelter-front-entrance.jpg`: the shelter's front entrance with its red sign, in daylight
+- `corporate-vineyard-adoption-event-booth.jpg`: an adoption booth under red shade sails with vines, mesas, and the branded van (a very Grand Valley picture)
+- `staff-killian-odom-and-cypher.jpg`, `staff-leigh-ashman-and-rune-2400.jpg`, `staff-amber-dawson-and-big-rufus.jpg`, `staff-caitlyn-murphy-and-spoinkey.jpg`, and `staff-zebulon-miracle-and-juniper.png` (1000 px): staff with their pets, the staff page's own pairing
+- `volunteer-girl-and-dog-at-kiddie-pool.jpg`: a young volunteer with a dog standing in a blue pool
+- `happytails-pancake-and-adopter.jpg` and `happytails-billie-jude-adventure-cat-with-owner.jpg`: adopters with their Roice-Hurst alumni (named on /happytails/)
+- `corporate-concert-crowd-with-border-collie.jpeg`: a benefit concert at golden hour
+- `legacy-white-dog-at-sunset-pond.jpg` and `donate-newborn-kitten-in-gloved-hands.jpg`: quieter images for giving
+
+Note: the old home page hero (`Copy-of-Website-Main-Scroll-1`) is a stock cutout and `1-2.jpg` is a pet-food product shot. Neither is theirs, so neither is in `photos/`.
 
 Rules for photos:
 

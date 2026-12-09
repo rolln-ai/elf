@@ -1,6 +1,6 @@
 # Redirect check
 
-Checked 2026-12-09 against https://elf-roicehurst.vercel.app. Source: `docs/url-map.csv`, which lists every URL in rhhumanesociety.org's sitemaps (pages, posts, tags, categories, events, and event categories) and the short links its menus used.
+Checked 2026-12-09 against https://roicehurst.elf.rolln.ai. Source: `docs/url-map.csv`, which lists every URL in rhhumanesociety.org's sitemaps (pages, posts, tags, categories, events, and event categories) and the short links its menus used.
 
 | Measure | Count |
 | --- | --- |
@@ -20,4 +20,4 @@ The only home page landing is an old copy of the home page itself: `/home1/` (an
 
 A tag goes to the page for its subject or to the post it was about. A tag that only named a past event, a place, or a sponsor answers 410, and so does a one-time past event. The reason for each is in the notes column of the map.
 
-Rerun: `node scripts/check-redirects.mjs https://elf-roicehurst.vercel.app`
+Rerun: `node scripts/check-redirects.mjs https://roicehurst.elf.rolln.ai`

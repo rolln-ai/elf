@@ -10,7 +10,8 @@ export const photos: Record<string, ImageMetadata> = byName(whole);
 export const pairs: Record<string, ImageMetadata> = byName(cropped);
 // Pair photos with no clean gap between the person and the pet. A seam would
 // run through someone, so these are shown whole, with the two names joined.
-export const wholePairs = new Set(['aubrey-and-andy']);
+// Aubrey crouches right behind Andy, and Zebulon is hugging Juniper.
+export const wholePairs = new Set(['aubrey-and-andy', 'zebulon-and-juniper']);
 
 export const alts: Record<string, string> = {
   // pairs

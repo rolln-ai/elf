@@ -58,6 +58,7 @@ const posts = defineCollection({
     date: z.string(),
     author: text,
     category: z.string().default('Blog'),
+    videos: z.array(z.object({ id: z.string(), title: z.string() })).default([]),
   }),
 });
 

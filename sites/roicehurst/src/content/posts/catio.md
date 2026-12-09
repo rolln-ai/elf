@@ -12,7 +12,7 @@ Do you ever notice your cat staring out the window or trying to dart outside at 
 
 Catios, or cat patios, offer a fantastic way for your feline friend to enjoy the outdoors safely. In this blog, we’ll explore the concept of catios, their benefits, and how you can create the perfect outdoor haven for your pet.
 
-### What is a Catio?
+## What is a Catio?
 
 Maybe this is the first time you have ever heard the word “catio” or maybe you’re a seasoned catio connoisseur and want to learn more.
 

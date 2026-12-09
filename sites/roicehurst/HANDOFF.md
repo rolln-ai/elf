@@ -1,0 +1,175 @@
+# Roice-Hurst Humane Society: handoff
+
+A volunteer-built rebuild of https://rhhumanesociety.org/ for Elf Days, Day 9 (Dec 9, 2026). The preview is at **https://elf-roicehurst.vercel.app/** (and at https://roicehurst.elf.rolln.ai/ once its DNS record is added) and is noindexed. It is built to drop in: every page, form, embed, and link on the old site has a home here, and every old URL answers.
+
+- **Roice-Hurst's public contact:** info@rhhumanesociety.org, 970-434-7337, 362 28 Road, Grand Junction, CO 81501 (mail to PO Box 4040, Grand Junction, CO 81502).
+- **Donate destination:** Roice-Hurst's own Neon CRM form, unchanged (`links.donate` in `site.json`). Jake's Fund goes to their Colorado Gives page, unchanged.
+- **Adoptable pets:** their own Shelterluv list, framed on the Adopt page as it is on the old site.
+- **Hosting offer:** Haydn has offered to host this site for Roice-Hurst for a year, free, at no cost to them. If they accept, the cutover steps below happen on this Vercel project and only the domain moves.
+
+## What changed
+
+- **One idea, carried through: the "&".** Roice-Hurst's mission is "Promoting bonds between pets and their people," and their staff page lists every person with a pet. So each photo of a person and a pet is split at a red seam that closes as you scroll, with a red "&" clasp where the halves meet and both names on a tag. The home page opens with the mission in white on navy and Killian Odom & Cypher full width below it. Their own line, "Not only find loving homes for pets, but keep them there.", arrives as two halves. The team is a roll of "Name & Pet" lines.
+- **Help for pet owners comes first.** The five support programs hang on one red leash down the center of the home page, each with a line from Roice-Hurst's own description. Get help is in the header on every page.
+- **Two buttons in the header and the phone dock:** Donate and Adopt. Everything else is in the menu.
+- **Every page is kept, in their words:** Adopt, the seven Get help programs, Rehoming, Lost and Found, Volunteer, Foster, Donate and the five giving pages, Events, 88 news posts and stories, About, Staff, Board, Careers, Animal Care Campus, Contact, Delta, the event series pages, and the utility pages (surveys, the front desk tablet page, the direct mail gift page).
+- **Events are a list in the CMS.** An event drops off the site the day after it ends, without anyone editing or redeploying. The Pop-Up Pack Walks and Pet Talks pages show their own upcoming dates from the same list.
+- **Homeward Hounds is shown as "Currently unavailable"**, as their own page says, on its page and wherever it is listed.
+- **Motion** runs only in browsers that support CSS scroll-driven animation, and only when the visitor has not asked for reduced motion. Everyone else gets whole photos and still text. That still page is the designed default.
+- **The site sets no cookies and runs no analytics.** The only script is a short file (`public/js/site.js`, 27 lines) that hides past events and closes the menu.
+
+## Run it
+
+```sh
+cd sites/roicehurst
+fnm use            # Node 24
+pnpm install       # pnpm 10.28.2
+pnpm dev           # http://localhost:4321
+pnpm build         # checks uploads, runs astro build, then scripts/copy-check.mjs
+node scripts/serve.mjs   # serves the build at http://localhost:47391
+```
+
+`scripts/copy-check.mjs` fails the build on an em dash anywhere, or on a list written for this site that skips the serial comma. Roice-Hurst's own sentences (from `docs/crawl/`) pass as written. Reviewed exceptions are in [docs/copy-check-ok.txt](docs/copy-check-ok.txt).
+
+## Edit content
+
+Decap CMS is at `/admin/`. Until Roice-Hurst connects its own repository (see [Own the CMS and auth](#own-the-cms-and-auth)), it opens with a placeholder repository and cannot save.
+
+| In the CMS | File | What it holds |
+| --- | --- | --- |
+| Events | `src/content/events/*.md` | One file per event: title, start, end, place, a sentence or two, and a link. Past events hide themselves |
+| News and stories | `src/content/posts/*.md` | Blog posts, press releases, and happy tails, each at its old address (`/<file name>/`) |
+| Pages (six groups) | `src/content/pages/**/*.md` | Every other page, at its old address. The front matter sets the title, intro, photo or person and pet pair, buttons, the two-sided "&" block, the form box, videos, and related links. The body is the page text |
+| Home page | `src/content/settings/home.json` | Every line and link on the home page, and who is in the team roll |
+| Staff | `src/content/settings/staff.json` | Name, pet, role, bio, and photo |
+| Board of Directors | `src/content/settings/board.json` | Name, role, and bio |
+| Menus | `src/content/settings/nav.json` | Header links, the Donate button, and the menu groups |
+| Contact, hours, and links | `src/content/settings/site.json` | Address, phone, hours, social links, and the address of every outside service (Shelterluv, Neon, Better Impact, ClinicHQ, Mailchimp, wish lists) |
+
+Photos are Roice-Hurst's own, in `docs/photos/` (see [docs/photos.md](docs/photos.md) for where each came from). The person and pet crops are made by `node scripts/pairs.mjs`, which places the gap between the two at exactly half the width so the seam falls between them. Astro serves every photo as AVIF and WebP at the right size.
+
+**Naming rule:** a pet is named only where Roice-Hurst's own site names that animal in that photo. The staff page is the source for each person and pet pair.
+
+## Forms and embeds
+
+Nothing was dropped. [docs/import/forms-and-embeds.md](docs/import/forms-and-embeds.md) lists every form and embed the crawl found. Here is what each became.
+
+| Old site | Here | At cutover |
+| --- | --- | --- |
+| Shelterluv adoptable pets (`/adopt/`) | The same Shelterluv frame, with a link to open it on its own | Nothing to do |
+| Neon donation form (`/donate/`) | A "Make Your Gift" button to the same Neon form | Neon only lets rhhumanesociety.org frame its forms. Once the site is on that domain, set `embedDonateForm` to `true` in `site.json` and the form shows inside the Donate page |
+| Neon forms on `/campus/`, `/give/`, `/holiday/`, `/snap/`, `/kittenseason/`, and the tablet page | Buttons to the same Neon forms | Nothing to do |
+| Mailchimp newsletter sign-up | A real form on the news page and the publications page that posts to the same Mailchimp list | Send one test sign-up |
+| Gravity Forms: Pet Pantry, Crisis Pet Care, Spay/Neuter Assistance, Behavior Counseling Questionnaire, Dog and Cat Rehome Forms, Foster-care interest, Happy Tail Submission, Pop-Up Pack Walks Waiver, Contact, Court-Ordered Community Service, Legacy "Let Us Know", Third-Party Event Application, Animal Resource Center survey, Board of Directors application | A box with the form's own title and one button that opens that form on rhhumanesociety.org | **These 15 forms need a new home before the old WordPress site is switched off.** They cannot stay on a site that no longer exists. See [Open questions](#open-questions-for-roice-hurst) |
+| Better Impact: volunteer, group, and foster applications and portals | Buttons to the same Better Impact links | Nothing to do |
+| ClinicHQ vaccine clinic booking | A button to the same booking page | Nothing to do |
+| Zeffy ticket forms (2027 Calendar, Pet Talks, Shelter Pet Yoga, Kids Camp) | A button to the same Zeffy page. Zeffy turned away an automated check of whether it allows framing, so these are links | Optional: frame them after checking in a browser, and add `https://www.zeffy.com` to `frame-src` in `vercel.json` |
+| Google Forms (Animal Welfare Survey, contact update, Kitten Care Kiosk forms, GPS collar application) | Buttons and links to the same forms | Nothing to do |
+| Rehome by Adopt-a-Pet list (`/communitypets/`) | A button to the same list | Nothing to do |
+| YouTube videos (Kitten Season, Careers, Planning For Your Pets, the publications page, and one post) | The same videos from `youtube-nocookie.com`, loaded only when scrolled near, each with its real title | Nothing to do |
+| PDFs and newsletters under `/wp-content/uploads/` | Linked where they are on rhhumanesociety.org | **Copy these files before the old site is switched off**, put them in `public/media/uploads/`, and update the links. `grep -rho "https://rhhumanesociety.org/wp-content/[^)\"]*" src/content` lists them |
+| Countdown timer on `/benefit/` | Removed. The event has passed and the page says "Sold out" | Nothing to do |
+
+## Deploy
+
+The Vercel project is `elf-roicehurst` (team rolln). It is Git-disconnected and deployed by hand:
+
+```sh
+cd sites/roicehurst
+vercel link --yes --project elf-roicehurst --scope rolln
+vercel pull --yes --environment production --scope rolln   # then delete any .env* file it writes
+vercel build --prod
+node scripts/finalize-output.mjs        # header routes first, then the 410s, then the redirects
+vercel deploy --prebuilt --prod --scope rolln
+```
+
+`finalize-output.mjs` matters. Without it, a 301 goes out without `X-Robots-Tag` or the security headers, and the 121 retired paths answer 404 instead of 410.
+
+- **Headers:** `vercel.json` sets `X-Robots-Tag: noindex, nofollow` on `*.vercel.app`, on `roicehurst.elf.rolln.ai`, and on any host that is not rhhumanesociety.org. It also sets HSTS, `nosniff`, frame denial, a referrer policy, a permissions policy, and a CSP. Scripts come from this site only. Frames come only from Shelterluv, YouTube (no-cookie), and Neon. Forms may post only to this site and to the Mailchimp list.
+- **Only images and PDFs may go in `public/media/uploads/`.** The build stops on anything else.
+
+## URLs
+
+- [docs/url-map.csv](docs/url-map.csv): all 890 old URLs (every address in the old sitemaps, plus the short links its menus used), each with its status, its new path, and why. 151 are kept at the same address, 618 take one 301 to a specific page, and 121 answer 410.
+- [docs/redirect-check.md](docs/redirect-check.md): the live check. 890 checked, 0 failures, 0 chains, 0 that return 404, and 890 of 890 carry noindex.
+- **Kept:** every page and every blog post, at the same path.
+- **301:** tag listings go to the page for their subject or to the post the tag was about. Past event pages go to their series page (Pack Walks, Pet Talks, Shelter Pet Yoga, Sábados en Español, and so on). Blog and event categories go to News or Events. Three old campaign pages (`/givetokittens/`, `/hito/`, `/lea/`) go to Donate. Only `/home1/`, an old copy of the home page, goes to the home page.
+- **410 Gone:** tags that only named a past event, a place, or a sponsor; one-time past events; and WordPress utility pages that never held content (`/checkout/`, `/dashboard/`, `/portal/`, `/mega-menu/`, `/rh-header/`, `/breakfast/`). The reason for each is in the map.
+- Rebuild after changing the map: `node scripts/url-map.mjs && node scripts/redirects.mjs`. Check a deploy with `node scripts/check-redirects.mjs <base-url>`. Check internal links in a build with `node scripts/check-links.mjs`.
+
+## Own the CMS and auth
+
+`src/pages/admin/config.yml.ts` reads `CMS_REPO`, `CMS_BRANCH`, and `CMS_PATH_PREFIX`. `src/pages/api/auth.ts` and `src/pages/api/callback.ts` run GitHub OAuth for Decap. Roice-Hurst needs its own GitHub repository (copy this folder into it; its `.gitignore` keeps `.vercel/` and `.env` files out) and a GitHub OAuth app whose callback is `https://<domain>/api/callback`, with `CMS_REPO`, `GITHUB_CLIENT_ID`, and `GITHUB_CLIENT_SECRET` set in Vercel. Sign-in stays off until all three are set. [.env.example](.env.example) lists every setting by name.
+
+Anyone with write access to that repository can publish, so the list of editors is the list of people on the repository. To add or remove an editor, add or remove them there. To rotate the sign-in secret, make a new client secret in the GitHub OAuth app and replace `GITHUB_CLIENT_SECRET` in Vercel. Decap, Astro, and the content are open source and plain files, so the site can move to any host without a license. The demo is deliberately not pointed at the shared Elf Days repository.
+
+## Cutover
+
+1. Move the 15 Gravity Forms and the uploaded PDFs (see [Forms and embeds](#forms-and-embeds)). This is the one piece of real work, and it comes first.
+2. Point `rhhumanesociety.org` and `www` at the Vercel project. The site sends HSTS with `includeSubDomains`, so first check that every rhhumanesociety.org subdomain serves HTTPS.
+3. Set `SITE_URL=https://rhhumanesociety.org` and `INDEXABLE=1`, then rebuild. That removes the robots meta and the About this preview note, and moves the canonical links and sitemap to the real domain.
+4. Set `embedDonateForm` to `true` in `site.json` so the Neon form shows inside the Donate page.
+5. Change `links.oldSite` and the form links that still point at rhhumanesociety.org pages to their new homes.
+6. Run `node scripts/check-redirects.mjs https://rhhumanesociety.org` and send one test entry through each form.
+7. Submit `/sitemap-index.xml` in Google Search Console.
+
+## Fixed
+
+- **Pet Behavior button.** The old home page button went to a 404. Pet Behavior Counseling now links to `/programs/behavior/` everywhere.
+- **"Non-Cash Gifts" on Ways to Support** linked to wooftrax.com. It now goes to Smart Giving (`/support/smartgiving/`).
+- **Hours.** The home page, Contact, and About all give the same hours: Tuesday to Sunday, 12 to 4, closed Mondays. The old mega-menu block that said "by appointment only" is gone.
+- **Alt text.** Every photo has a description (a split photo carries it once, on its first half). The old site's images mostly had none.
+- **One H1 per page.** The old home page had several.
+- **AmazonSmile links.** Amazon ended AmazonSmile, so the two `smile.amazon.com` wish list links now go to the same list on amazon.com.
+- **Squarespace staging links.** The Veterinary Expense Resources page linked to `grasshopper-gold-e4h4.squarespace.com` for the vaccine clinic and spay/neuter pages. Both now link to those pages here.
+- **Broken link text.** Five PACFA report links covered only "2020 P" of "2020 PACFA Report". Each link now covers the whole title.
+- **Legacy Circle.** One sentence was two links to the same page. It is one link now.
+- **Stray characters.** Two stray slashes in the Kitten Season age guide ("Their / eyes", "are / difficult") are gone.
+- **Headings.** Imported posts had empty headings and skipped levels. Each page now has one H1 and steps down one level at a time.
+- **Em dashes** in Roice-Hurst's copy became commas, and 41 lists gained a serial comma. No word changed. [docs/import/serial-commas.md](docs/import/serial-commas.md) lists each one.
+- **Pop-Up Pack Walks schedule.** The page listed walks that had already happened. It now shows only upcoming walks, from the Events list.
+
+## Suggested edits for Roice-Hurst
+
+These are in their words and were left as written.
+
+- **Volunteer, Step 4:** "Feel free to come into the shelter at your convenience between 8am-5pm any day." The shelter's posted hours are Tuesday to Sunday, 12 to 4. Which is right for volunteers?
+- **Pet Talks** says "every third Wednesday of each month" and lists Wednesday, January 27, which is the fourth Wednesday. The talk's topic is missing after the date.
+- **Volunteer:** "before are old enough to volunteer" is missing "they". "people who share similar interests can forge lifelong friendships" is missing "and". The page also mentions the "Furry Friends Kids Summer Camp", while the camp page calls it the Animal Welfare Kids Camp.
+- **About:** "initatives" (twice), "approprate", and "services.These" (missing space). The strategic initiatives are dated 2021 to 2025.
+- **Low-Cost Vaccine Clinic:** "check back at later".
+- **Lost Pets:** "neighboorhood".
+- **Ways to Support:** "Memorial Plaque" had no working link. It goes to Contact for now.
+- **Careers:** the page says "We are hiring! Adoption & Behavior Counselor" but the crawl did not capture a link to the posting. The box links to the Careers page on the old site.
+- **Kids Camp:** "please download this release form" had no link in the crawl. The sentence is kept, and the email address is now a mailto link.
+- **Animal Care Campus** says "We anticipate a full opening in early summer 2026." That date has passed.
+- **Supporting Pet Families Facing Food Insecurity (`/snap/`)** opens with "Beginning November 1" with no year, and `/holiday/` is the 2024 appeal. Both are kept. Retire or update them when ready.
+- **Shelter Pet Yoga** lists two 2026 dates, both past.
+- **Adopt:** "Please click here to complete an interest form" opened a pop-up. Here it reads "Please complete the interest form below", the one place a sentence of theirs was changed to match the page.
+
+## Open questions (for Roice-Hurst)
+
+1. **Where should the 15 Gravity Forms live?** They can be rebuilt as Google Forms or in Neon CRM (both already in use), or kept on a small WordPress install at a subdomain. Each form box on this site takes one link.
+2. **Blog post photos were not carried over.** The 88 posts are text only. The photo addresses are in `docs/crawl/_images.json`. One post, "#HappyTail: Rocket survives parvovirus!", was mostly photos and is one sentence here.
+3. **Two 2020 newsletters** on the publications page link to attachment pages on the old site that are not in its sitemap. Export them as PDFs before the old site goes away.
+4. **Links that could not be placed** are in [docs/import/links-not-restored.md](docs/import/links-not-restored.md): mostly Pack Walk route maps for past walks, and links in old posts to pages that no longer exist (`/KittenLady`, `/straygrass`, `/kids-and-pets/`, `/grandvalleycatproject/`). The words stay and the dead link is left out.
+5. **Sponsor logos** on the old home page are not here. If sponsors are owed a place, send the current list and it becomes a section on Corporate Support.
+6. **Is `/tablet/` still used at the front desk?** It is kept, with its three buttons.
+
+## Checks
+
+- `pnpm build`: 153 pages; copy check 0 findings.
+- `node scripts/check-links.mjs`: 7,993 internal links, 0 problems.
+- `node scripts/check-redirects.mjs https://elf-roicehurst.vercel.app`: 890 old URLs, 0 failures ([docs/redirect-check.md](docs/redirect-check.md)).
+- Every page answers 200 on the deployed site without sign-in, with `X-Robots-Tag: noindex, nofollow` and the robots meta tag.
+- axe-core at 390 and 1440 px: see [docs/evidence/axe.json](docs/evidence/axe.json).
+- Lighthouse 12.8.2, mobile, on the deployed home page (three runs, same result): performance 100, accessibility 100, best practices 100, SEO 69. The only failed SEO audit is "is-crawlable", because the preview is noindexed on purpose. LCP 1.5 s, total blocking time 0 ms, CLS 0.003 ([docs/evidence/lighthouse-mobile-home.json](docs/evidence/lighthouse-mobile-home.json)).
+- Home page: 450 visible words at 1440 px, 448 at 390 px, header, footer, and preview note included.
+
+## Files
+
+- `src/pages/index.astro`, `src/components/Pair.astro`: the home page and the split photo.
+- `src/layouts/Page.astro`, `src/components/`: the inner page blocks (page head, the two-sided "&" block, form box, event list, videos, rows).
+- `src/styles/global.css`: all styles. The scroll-driven motion is the last block.
+- `scripts/`: import (`import-content.mjs`, `import-people.mjs`), photos (`pairs.mjs`, `brand.mjs`, `og.mjs`), URLs (`url-map.mjs`, `redirects.mjs`, `finalize-output.mjs`, `check-redirects.mjs`, `check-links.mjs`), and checks (`copy-check.mjs`, `check-uploads.mjs`, `axe.mjs`).
+- `docs/`: the brief, the build task, the crawl, the photos, the URL map, the redirect check, the import logs, the design review, and evidence.

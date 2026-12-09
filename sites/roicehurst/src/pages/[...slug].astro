@@ -5,6 +5,7 @@ import Page from '../layouts/Page.astro';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Prose from '../components/Prose.astro';
+import Videos from '../components/Videos.astro';
 import { longDate } from '../lib/dates';
 export async function getStaticPaths() {
   const pages = await getCollection('pages');
@@ -26,6 +27,7 @@ const Content = post ? (await render(post)).Content : null;
     <article class="section">
       <div class="wrap">
         <Prose><Content /></Prose>
+        {post.data.videos.length > 0 && <div class="videos videos--post"><Videos videos={post.data.videos} /></div>}
         <p class="more"><a class="link" href="/resources/blog/">More news and stories</a></p>
       </div>
     </article>

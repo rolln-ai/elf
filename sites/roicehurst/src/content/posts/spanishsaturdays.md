@@ -24,4 +24,3 @@ About Best Friends Animal Society / Best Friends Animal Society is a leading ani
 
 For more information, contact: / Jenna Kretschman / Communications Coordinator / Roice-Hurst Humane Society / 970-434-7337 ext. 108 / jenna@rhhumanesociety.org
 
-###

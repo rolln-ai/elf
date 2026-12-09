@@ -4,6 +4,9 @@ date: "2023-06-26"
 author: "Jenna Kretschman"
 category: "Blog"
 description: "This winter, five nearly-identical small dogs were rescued from unsanitary living conditions by Delta authorities. Six-year-old Merlin was in the worst…"
+videos:
+  - id: "aMVNcvjN6Qs"
+    title: "Happy Tail: Paralyzed dog receives custom wheelchair from engineering students!"
 ---
 
 This winter, five nearly-identical small dogs were rescued from unsanitary living conditions by Delta authorities. Six-year-old Merlin was in the worst shape of them all, unable to stand or walk, incontinent, and covered in mats and waste.

@@ -164,6 +164,7 @@ collections:
       - { name: date, label: Date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: false }
       - { name: author, label: Author, widget: string, required: false }
       - { name: category, label: Category, widget: string, default: Blog }
+      - { name: videos, label: "YouTube videos", widget: list, required: false, fields: [{ name: id, label: "Video id (the part after v=)", widget: string }, { name: title, label: "Video title", widget: string }] }
       - { name: body, label: Text, widget: markdown }${pages('pages', 'Pages', '', '/')}${pages('pages_programs', 'Pages: Get help', '/programs', '/programs/')}${pages('pages_rehome', 'Pages: Rehoming', '/rehome', '/rehome/')}${pages('pages_resources', 'Pages: Resources', '/resources', '/resources/')}${pages('pages_support', 'Pages: Ways to give', '/support', '/support/')}${pages('pages_about', 'Pages: About', '/about', '/about/')}
   - name: settings
     label: "Home, team, menus, and contact"

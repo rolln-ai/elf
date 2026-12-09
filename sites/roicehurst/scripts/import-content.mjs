@@ -17,6 +17,8 @@ import { fixDashes, fixSerial } from './lib/text.mjs';
 import { internalPath, ALIASES } from './lib/aliases.mjs';
 import { urlMap } from './lib/csv.mjs';
 
+// The videos' own titles on YouTube, for the frame's accessible name.
+const VIDEO_TITLES = { aMVNcvjN6Qs: 'Happy Tail: Paralyzed dog receives custom wheelchair from engineering students!' };
 const args = process.argv.slice(2);
 const force = args.includes('--force');
 const wbDir = args.includes('--wb') ? args[args.indexOf('--wb') + 1] : null;
@@ -40,6 +42,19 @@ const map = new Map(urlMap().map((r) => [r.old.endsWith('/') ? r.old : `${r.old}
 const deadLinks = [];
 const ALIASED = new Set(Object.values(ALIASES));
 // A link as it should be written on this site, or null when the old page it pointed at is gone.
+// The page title is the only H1. Empty headings go, and no heading skips a
+// level on the way down (an H4 right after the title becomes an H2).
+function fixHeadings(md) {
+  let prev = 1;
+  return md.split('\n').filter((l) => !/^#{1,6}\s*$/.test(l)).map((l) => {
+    const m = l.match(/^(#{1,6}) (.*)$/);
+    if (!m) return l;
+    if (/^#+$/.test(m[2])) return m[2].replace(/#/g, '\\#'); // a press release's closing "###" is text, not a heading
+    prev = Math.max(2, Math.min(m[1].length, prev + 1));
+    return `${'#'.repeat(prev)} ${m[2]}`;
+  }).join('\n').replace(/\n{3,}/g, '\n\n');
+}
+
 function link(url, where = '') {
   let u = url.trim();
   if (/^www\./.test(u)) u = `https://${u}`;
@@ -162,16 +177,23 @@ for (const x of index) {
     nPages++;
     // A page someone has worked on (anything beyond a title and description in its front matter) is never overwritten.
     const edited = existsSync(file) && /^(?!title:|description:)[a-zA-Z]+:/m.test(readFileSync(file, 'utf8').split('---')[1] ?? '');
-    if (existsSync(file) && (!force || edited)) { kept++; continue; }
+    if (existsSync(file) && (!force || edited)) { if (c.flags.length) flagged.push(`${path}\n  ${c.flags.join('\n  ')}`); kept++; continue; }
+  }
+  // A post's YouTube embeds become its "videos" (shown under the text).
+  let videos = '';
+  if (isPost) {
+    const ids = c.flags.map((f) => f.match(/youtube\.com\/embed\/([\w-]{11})/)?.[1]).filter(Boolean);
+    if (ids.length) videos = `\nvideos:\n${ids.map((id) => `  - id: "${id}"\n    title: ${JSON.stringify(VIDEO_TITLES[id] ?? c.title)}`).join('\n')}`;
+    c.flags = c.flags.filter((f) => !/youtube\.com\/embed\//.test(f));
   }
   if (c.flags.length) flagged.push(`${path}\n  ${c.flags.join('\n  ')}`);
   mkdirSync(dirname(file), { recursive: true });
-  const head = Object.entries(fm).map(([k, v]) => `${k}: ${yaml(v)}`).join('\n');
+  const head = Object.entries(fm).map(([k, v]) => `${k}: ${yaml(v)}`).join('\n') + videos;
   const note = c.flags.length && !isPost ? `\n<!-- from the old page, to place by hand:\n${c.flags.join('\n')}\n-->\n` : '';
-  writeFileSync(file, `---\n${head}\n---\n${note}\n${c.text}\n`);
+  writeFileSync(file, `---\n${head}\n---\n${note}\n${fixHeadings(c.text)}\n`);
 }
 mkdirSync('docs/import', { recursive: true });
 writeFileSync('docs/import/serial-commas.md', `# Serial commas added\n\nEach line is the start of a list in Roice-Hurst's own copy that was missing the comma before "and" or "or". The comma was added; no word changed. The approved lists are in scripts/lib/serial-ok.mjs.\n\n${Object.entries(serialLog).map(([p, a]) => `## ${p}\n\n${[...new Set(a)].map((s) => `- ${s}`).join('\n')}`).join('\n\n')}\n`);
-writeFileSync('docs/import/forms-and-embeds.md', `# Forms and embeds found by the crawl\n\n${flagged.map((f) => '```\n' + f + '\n```').join('\n\n')}\n`);
+writeFileSync('docs/import/forms-and-embeds.md', `# Forms and embeds found by the crawl\n\nEvery form and embed on the old pages. HANDOFF.md ("Forms and embeds") says what each one became.\n\n${flagged.map((f) => '```\n' + f + '\n```').join('\n\n')}\n`);
 writeFileSync('docs/import/links-not-restored.md', `# Inline links to check\n\n## The link text was not found in the page text\n\n${linkLog.map((l) => `- ${l}`).join('\n')}\n\n## The old page the link pointed at no longer exists (the link was left out, the words stay)\n\n${[...new Set(deadLinks)].map((l) => `- ${l}`).join('\n')}\n`);
 console.log(`import-content: ${nPosts} posts, ${nPages} pages (${kept} existing pages left alone), ${Object.values(serialLog).flat().length} serial commas, ${linkLog.length} links not placed, ${new Set(deadLinks).size} links to pages that no longer exist`);

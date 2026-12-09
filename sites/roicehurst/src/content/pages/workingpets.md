@@ -16,7 +16,7 @@ actions:
 
 Based on their breed and behavior observed within our shelter, the pets listed below are eligible to become working companions. While many pets are on-site at our facility, some pets are located off-site in foster homes. First, please click on the specific pet you are interested in to find their location and follow the instructions below.
 
-If the pet you are interested in meeting is at…
+## If the pet you are interested in meeting is at…
 
 ### Our Grand Junction Facility
 

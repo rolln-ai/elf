@@ -10,7 +10,7 @@ Training your cat to sit, high-five, and other fun activities is possible with t
 
 ## Learn how to strengthen the bond with your feline friend and provide them mental enrichment through training.
 
-#### For more quick tips subscribe to our YouTube Channel and watch our training videos.
+### For more quick tips subscribe to our YouTube Channel and watch our training videos.
 
 #### Clicker Training Your Cat
 

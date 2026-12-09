@@ -1,0 +1,18 @@
+---
+// The email list sign-up. It posts straight to Roice-Hurst's Mailchimp list,
+// the same list and fields as the form on the old site.
+import { site } from '../lib/site';
+interface Props { title?: string }
+const { title = 'Join Our Mailing List' } = Astro.props;
+---
+<section class="section section--pale" aria-labelledby="signup-title">
+  <div class="wrap">
+    <h2 id="signup-title">{title}</h2>
+    <form class="signup" action={site.links.newsletter} method="post" target="_blank">
+      <label>Email Address <input type="email" name="EMAIL" autocomplete="email" required /></label>
+      <label>First Name <input type="text" name="FNAME" autocomplete="given-name" /></label>
+      <div class="hp" aria-hidden="true"><input type="text" name="b_3ce21665018424f99f59218d0_9219583663" tabindex="-1" value="" /></div>
+      <button class="btn btn--navy" type="submit" name="subscribe">Subscribe</button>
+    </form>
+  </div>
+</section>

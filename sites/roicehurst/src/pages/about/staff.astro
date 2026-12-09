@@ -1,0 +1,39 @@
+---
+// Meet the Team: a wall of pairs. Each staff member is shown with the pet
+// they name on the old staff page. People and bios: src/content/settings/staff.json.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Pair from '../../components/Pair.astro';
+import { staff } from '../../lib/site';
+import { pairs } from '../../lib/photos';
+---
+<Base title="Meet The Team" description="The staff of Roice-Hurst Humane Society in Grand Junction, Colorado, each with the pet they share their life with.">
+  <PageHead title="Meet The Team" crumb={{ label: 'About', href: '/about/' }} actions={[{ label: 'Board of Directors', href: '/about/board/' }, { label: 'Careers', href: '/about/careers/' }]} />
+  <section class="section">
+    <div class="wrap">
+      <ul class="wall">
+        {staff.people.map((p) => {
+          const short = p.name.replace(/^Dr\. /, '').replace(/, RVT$/, '');
+          const first = p.petFirst ? p.pet : short;
+          const second = p.petFirst ? short : p.pet;
+          return (
+            <li class="duo-card" id={p.id}>
+              {p.photo && pairs[p.photo]
+                ? <Pair name={p.photo} a={first} b={second} sizes="(max-width: 700px) 100vw, 400px" />
+                : (
+                  <div class:list={['duo-names', !p.pet && 'duo-names--solo']} aria-hidden="true">
+                    <span class="who">{short}</span>
+                    {p.pet && <span class="pair__amp">&amp;</span>}
+                    {p.pet && <span class="pet">{p.pet}</span>}
+                  </div>
+                )}
+              <h2 class="duo-card__name">{p.name}{p.pet && <> <span class="amp">&amp;</span> {p.pet}</>}</h2>
+              <p class="duo-card__role">{p.role}</p>
+              {p.bio.map((b) => <p class="duo-card__bio">{b}</p>)}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+</Base>

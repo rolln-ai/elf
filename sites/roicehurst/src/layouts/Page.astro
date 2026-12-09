@@ -1,0 +1,60 @@
+---
+// Renders one Markdown page (src/content/pages). The front matter decides
+// which blocks appear; the body is the page's own words.
+import { render, type CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Prose from '../components/Prose.astro';
+import Meet from '../components/Meet.astro';
+import OutForm from '../components/OutForm.astro';
+import Videos from '../components/Videos.astro';
+import Rows from '../components/Rows.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { site } from '../lib/site';
+interface Props { entry: CollectionEntry<'pages'> }
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const hasBody = (entry.body ?? '').replace(/<!--[\s\S]*?-->/g, '').trim().length > 0;
+---
+<Base title={d.metaTitle ?? d.title} description={d.description} lang={d.lang} noindex={d.noindex}>
+  <PageHead title={d.title} crumb={d.crumb} lede={d.lede} status={d.status} pair={d.pair} photo={d.photo} photoAlt={d.photoAlt} photoPosition={d.photoPosition} actions={d.actions} />
+  {d.pets && (
+    <section class="section" aria-labelledby="pets-title">
+      <div class="wrap">
+        <h2 id="pets-title">Adoptable pets</h2>
+        <div class="embed"><iframe src={`${site.links.shelterluv}?columns=1`} title="Adoptable dogs and cats at Roice-Hurst, listed by Shelterluv" loading="lazy" height="1500"></iframe></div>
+        <p class="embed__alt"><a class="link" href={site.links.shelterluv}>Open the list of adoptable pets in its own page</a></p>
+      </div>
+    </section>
+  )}
+  {d.donateForm && (
+    <section class="section section--sand" aria-labelledby="give-form-title">
+      <div class="wrap">
+        {site.embedDonateForm
+          ? <div class="embed"><iframe src={`${site.links.donate}?hideTheme=1&from=iframe&sharingType=formEmbed`} title="Donation form" loading="lazy" height="1700"></iframe></div>
+          : <OutForm title="Donate Now" label="Give online" href={site.links.donate} />}
+      </div>
+    </section>
+  )}
+  {d.meet && d.meet.place === 'before' && <section class="section section--sand"><Meet a={d.meet.a} b={d.meet.b} /></section>}
+  {(hasBody || d.form) && (
+    <section class="section">
+      <div class:list={['wrap', d.form && hasBody && 'split']}>
+        {hasBody && <Prose><Content /></Prose>}
+        {d.form && <div class="sticky"><OutForm title={d.form.title} text={d.form.text} label={d.form.label} href={d.form.href} /></div>}
+      </div>
+    </section>
+  )}
+  {d.videos.length > 0 && <section class="section section--navy"><div class="wrap videos"><Videos videos={d.videos} /></div></section>}
+  {d.meet && d.meet.place === 'after' && <section class="section section--sand"><Meet a={d.meet.a} b={d.meet.b} /></section>}
+  {d.related.length > 0 && (
+    <section class="section section--pale">
+      <div class="wrap">
+        {d.relatedTitle && <h2>{d.relatedTitle}</h2>}
+        <Rows rows={d.related} />
+      </div>
+    </section>
+  )}
+  {d.newsletter && <Newsletter />}
+</Base>

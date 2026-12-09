@@ -1,0 +1,130 @@
+---
+// The home page. Copy lives in src/content/settings/home.json (CMS: "Home page").
+// Every word is Roice-Hurst's own; see HANDOFF.md, "Suggested edits".
+import Base from '../layouts/Base.astro';
+import Pair from '../components/Pair.astro';
+import Photo from '../components/Photo.astro';
+import { getImage } from 'astro:assets';
+import { home, site, staff } from '../lib/site';
+import { pairs } from '../lib/photos';
+const h = home;
+const byId = Object.fromEntries(staff.people.map((p) => [p.id, p]));
+const roll = await Promise.all(h.team.roll.map(async (id) => {
+  const p = byId[id];
+  if (!p) throw new Error(`home.json team roll: no staff member "${id}"`);
+  const pill = p.photo && pairs[p.photo] ? await getImage({ src: pairs[p.photo], format: 'webp', width: 240, height: 132, fit: 'cover', position: 'top', quality: 70 }) : null;
+  return { ...p, pill };
+}));
+---
+<Base title={site.name} description="Roice-Hurst Humane Society is a nonprofit animal shelter and adoption center in Grand Junction, Colorado. Adopt a dog or cat, get help with your pet, volunteer, foster, or donate." bodyClass="home">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__copy">
+      <h1 id="hero-title">{h.hero.titleStart} <span class="join">{h.hero.titleJoin}</span> {h.hero.titleEnd}</h1>
+      <div class="hero__row">
+        <p class="hero__sub">{h.hero.sub}</p>
+        <div class="actions">
+          <a class="btn btn--white" href={h.hero.button.href}>{h.hero.button.label}</a>
+          {h.hero.links.map((l) => <a class="link" href={l.href}>{l.label}</a>)}
+        </div>
+      </div>
+    </div>
+    <Pair name="killian-and-cypher" variant="hero" tags="top" a="Killian Odom" b="Cypher" sizes="100vw" priority />
+  </section>
+
+  <section class="band band--sand help" id="help" aria-labelledby="help-title">
+    <h2 class="keep" id="help-title"><span class="keep__1">{h.help.line1}</span> <span class="keep__2">{h.help.line2}</span></h2>
+    <div class="trio">
+      <div class="trio__main"><p class="lead">{h.help.intro}</p></div>
+      <Pair class="trio__photo" name="amber-and-big-rufus" a="Big Rufus" b="Amber Dawson" role="Shelter Manager" />
+      <div class="trio__aside">
+        {h.help.links.map((l) => <a class="link" href={l.href}>{l.label}</a>)}
+      </div>
+    </div>
+    <ol class="leash">
+      {h.help.programs.map((p) => <li><h3><a href={p.href}>{p.title}</a></h3><p>{p.text}</p></li>)}
+    </ol>
+    <div class="leash__end"><a class="btn btn--navy" href={h.help.button.href}>{h.help.button.label}</a></div>
+  </section>
+
+  <section class="band adopt" id="adopt" aria-labelledby="adopt-title">
+    <div class="trio trio--flip">
+      <div class="trio__main">
+        <h2 id="adopt-title">{h.adopt.title}</h2>
+        <p>{h.adopt.text}</p>
+        <div class="actions">
+          <a class="btn btn--navy" href={h.adopt.button.href}>{h.adopt.button.label}</a>
+          <a class="link" href={`tel:${site.tel}`}>Call {site.phone}</a>
+        </div>
+      </div>
+      <Pair class="trio__photo" name="aubrey-and-andy" a="Andy" b="Aubrey Romero" role="Adoption & Behavior Counselor" />
+      <aside class="trio__aside tail">
+        <Photo class="tail__photo" name="happytails-pancake-and-adopter" sizes="220px" position="50% 70%" />
+        <p>{h.adopt.tail}</p>
+        <a class="link" href={h.adopt.tailLink.href}>{h.adopt.tailLink.label}</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band band--teal volunteer" id="volunteer" aria-labelledby="vol-title">
+    <div class="trio">
+      <div class="trio__main">
+        <h2 id="vol-title">{h.volunteer.title}</h2>
+        <p>{h.volunteer.text}</p>
+        <div class="actions"><a class="btn btn--navy" href={h.volunteer.button.href}>{h.volunteer.button.label}</a></div>
+      </div>
+      <Pair class="trio__photo" name="volunteer-and-dog" tags="top" />
+      <aside class="trio__aside">
+        {h.volunteer.notes.map((n) => <a class="note" href={n.href}><strong>{n.title}</strong><span>{n.text}</span></a>)}
+      </aside>
+    </div>
+  </section>
+
+  <section class="band band--sand team" aria-labelledby="team-title">
+    <div class="wrap">
+      <h2 id="team-title">{h.team.title}</h2>
+      <ul class="roll">
+        {roll.map((p) => (
+          <li class="tp"><span class="who">{p.name.replace(', RVT', '')}</span><span class="amp">&amp;</span><span class="pet">{p.pet}{p.pill && <img class="pill" src={p.pill.src} width="120" height="66" loading="lazy" alt="" />}</span></li>
+        ))}
+      </ul>
+      <div class="actions"><a class="btn btn--navy" href={h.team.button.href}>{h.team.button.label}</a></div>
+    </div>
+  </section>
+
+  <section class="band band--red give" id="give" aria-labelledby="give-title">
+    <div class="trio trio--wide">
+      <div class="trio__main">
+        <h2 id="give-title">{h.give.titleStart} <span class="join">{h.give.titleJoin}</span> {h.give.titleEnd}</h2>
+        <p>{h.give.text}</p>
+        <div class="actions">
+          <a class="btn btn--white" href={h.give.button.href}>{h.give.button.label}</a>
+          <a class="link" href={h.give.link.href}>{h.give.link.label}</a>
+        </div>
+      </div>
+      <Pair class="trio__photo" name="leigh-and-rune" variant="wide" tags="top" a="Leigh Ashman" b="Rune" role="Resource Advancement Officer" sizes="(max-width: 700px) 100vw, 660px" />
+      <aside class="trio__aside">
+        <a class="note" href={h.give.note.href}><strong>{h.give.note.title}</strong><span>{h.give.note.text}</span></a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="visit" id="visit" aria-label="Visit the shelter">
+    <Photo class="visit__photo" name="campus-shelter-front-entrance" sizes="100vw" />
+    <div class="meet">
+      <div class="meet__side meet__side--a">
+        <h2>{h.visit.historyTitle}</h2>
+        <p>{h.visit.historyText}</p>
+        <a class="link" href={h.visit.historyLink.href}>{h.visit.historyLink.label}</a>
+      </div>
+      <span class="meet__amp" aria-hidden="true">&amp;</span>
+      <div class="meet__side meet__side--b">
+        <h2>{site.hoursLine}</h2>
+        <p>{site.street}, {site.city}. {site.closedLine} <a href="/spanishsaturdays/"><span lang="es">Sábados en Español</span></a>, {h.visit.espanol}</p>
+        <div class="actions">
+          <a class="btn btn--navy" href={h.visit.button.href}>{h.visit.button.label}</a>
+          <a class="link" href={site.map}>Get directions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

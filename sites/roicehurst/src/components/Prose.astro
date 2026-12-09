@@ -1,0 +1,9 @@
+---
+// Wraps rendered Markdown. A paragraph that is only a link was a button on
+// the old site, so it gets the button look here too.
+const html = (await Astro.slots.render('default')).replace(
+  /<p>\s*<a (href="[^"]*")>([^<]*)<\/a>\s*<\/p>/g,
+  (_m, href, label) => `<p class="cta-row"><a class="cta" ${href}>${label}</a></p>`,
+);
+---
+<div class="prose" set:html={html} />

@@ -1,0 +1,33 @@
+---
+// Every Markdown page and blog post, each at the address it had on the old site.
+import { getCollection, render } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Prose from '../components/Prose.astro';
+import { longDate } from '../lib/dates';
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  const posts = await getCollection('posts');
+  return [
+    ...pages.map((entry) => ({ params: { slug: entry.id }, props: { kind: 'page' as const, entry } })),
+    ...posts.map((entry) => ({ params: { slug: entry.id }, props: { kind: 'post' as const, entry } })),
+  ];
+}
+const { kind, entry } = Astro.props;
+const post = kind === 'post' ? entry : null;
+const Content = post ? (await render(post)).Content : null;
+---
+{kind === 'page' && <Page entry={entry} />}
+{post && Content && (
+  <Base title={post.data.title} description={post.data.description} type="article" published={post.data.date} author={post.data.author}>
+    <PageHead title={post.data.title} crumb={{ label: post.data.category === 'Press Release' ? 'News: press release' : 'News', href: '/resources/blog/' }}
+      byline={[post.data.author && `by ${post.data.author}`, longDate(post.data.date)].filter(Boolean).join(', ')} />
+    <article class="section">
+      <div class="wrap">
+        <Prose><Content /></Prose>
+        <p class="more"><a class="link" href="/resources/blog/">More news and stories</a></p>
+      </div>
+    </article>
+  </Base>
+)}

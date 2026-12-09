@@ -1,0 +1,29 @@
+---
+// The top of every inner page: where you are, the title, one or two actions,
+// and (when the page has one) a person and pet photo that closes as you scroll.
+import Pair from './Pair.astro';
+import Photo from './Photo.astro';
+interface Action { label: string; href: string; style?: 'solid' | 'link' }
+interface Props {
+  title: string; crumb?: { label: string; href?: string }; lede?: string; status?: string; byline?: string;
+  pair?: { name: string; a?: string; b?: string; role?: string }; photo?: string; photoAlt?: string; photoPosition?: string;
+  actions?: Action[]; lang?: string;
+}
+const { title, crumb, lede, status, byline, pair, photo, photoAlt, photoPosition, actions = [], lang } = Astro.props;
+const media = Boolean(pair || photo);
+---
+<header class:list={['phead', media && 'phead--photo']}>
+  <div class="wrap">
+    {crumb && <p class="crumb">{crumb.href ? <a href={crumb.href}>{crumb.label}</a> : crumb.label}</p>}
+    <h1 lang={lang}>{title}{status && <span class="paused">{status}</span>}</h1>
+    {byline && <p class="phead__by">{byline}</p>}
+    {lede && <p class="phead__lede">{lede}</p>}
+    {actions.length > 0 && (
+      <div class="actions">
+        {actions.map((a) => <a class={a.style === 'solid' ? 'btn btn--white' : 'link'} href={a.href}>{a.label}</a>)}
+      </div>
+    )}
+  </div>
+  {pair && <Pair name={pair.name} a={pair.a} b={pair.b} role={pair.role} variant="inner" sizes="(max-width: 700px) 100vw, 760px" priority />}
+  {!pair && photo && <Photo name={photo} alt={photoAlt} position={photoPosition} sizes="(max-width: 700px) 100vw, 760px" priority />}
+</header>

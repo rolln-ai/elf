@@ -1,0 +1,27 @@
+# Inline links not restored automatically
+
+- /gpscollardocupet/  "RHhumanesociety.org" appears more than once, link not restored: http://rhhumanesociety.org
+- /catio/  "Cat Topia" appears more than once, link not restored: https://www.thecattopia.com/
+- /catio/  "catio" appears more than once, link not restored: https://www.thecattopia.com
+- /press-release-roice-hurst-humane-society-to-host-saving-kittens-workshop-series-with-kitten-lady-well-known-rescuer-and-educator-on-may-14/  "RHhumanesociety.org" appears more than once, link not restored: https://rhhumanesociety.org/
+- /grande-river-vineyards-to-host-stray-grass-for-stray-pets-concert-benefiting-roice-hurst-humane-society-on-friday-october-11/  "RHhumanesociety.org/straygrass" appears more than once, link not restored: http://www.rhhumanesociety.org/straygrass
+- /grande-river-vineyards-to-host-stray-grass-for-stray-pets-concert-benefiting-roice-hurst-humane-society-on-friday-october-11/  "RHhumanesociety.org/straygrass" appears more than once, link not restored: http://www.rhhumanesociety.org/straygrass
+- /august-26-is-national-dog-day/  "National Dog Day" appears more than once, link not restored: https://www.nationaldogday.com/ways-to-celebrate
+- /national-heat-awareness-day-how-to-protect-your-pet-this-summer/  "Heat exhaustion" appears more than once, link not restored: https://jeffersonanimalhospitals.com/4-tips-for-heat-awareness-day/
+- /april-30-is-national-therapy-animal-day/  "service animal" appears more than once, link not restored: https://adata.org/service-animal-resource-hub/differences
+- /april-30-is-national-therapy-animal-day/  "emotional support animal" appears more than once, link not restored: https://www.avma.org/resources-tools/animal-health-and-welfare/service-emotional-support-and-therapy-animals
+- /national-wildlife-day-hiking-with-your-pet/  "Grand Mesa" appears more than once, link not restored: https://www.visitgrandjunction.com/guide-grand-mesa-largest-flat-top-mountain-world
+- /national-wildlife-day-hiking-with-your-pet/  "Click here" appears more than once, link not restored: https://www.gopetfriendly.com/blog/hiking-safety/
+- /national-wildlife-day-hiking-with-your-pet/  "Click here" appears more than once, link not restored: https://health.mesacounty.us/its-tick-season-what-types-of-ticks-are-in-colorado-and-what-diseases-do-they-carry/
+- /homeward-hounds-roice-hurst-humane-society-and-homewardbound-partner-to-provide-shelter-for-people-experiencing-homelessness-with-pets/  "Roice-Hurst Humane Society" appears more than once, link not restored: https://rhhumanesociety.org
+- /homeward-hounds-roice-hurst-humane-society-and-homewardbound-partner-to-provide-shelter-for-people-experiencing-homelessness-with-pets/  "HomewardBound of the Grand Valley" appears more than once, link not restored: http://homewardboundgv.org
+- /homeward-hounds-roice-hurst-humane-society-and-homewardbound-partner-to-provide-shelter-for-people-experiencing-homelessness-with-pets/  "PetSmart Charities" appears more than once, link not restored: http://petsmartcharities.org
+- /homeward-hounds-roice-hurst-humane-society-and-homewardbound-partner-to-provide-shelter-for-people-experiencing-homelessness-with-pets/  "Pallet shelters" appears more than once, link not restored: http://palletshelter.com
+- /take-a-hike-how-hiking-benefits-you-your-pet-and-roice-hurst/  "CO Trex" appears more than once, link not restored: https://trails.colorado.gov/
+- /take-a-hike-how-hiking-benefits-you-your-pet-and-roice-hurst/  "WoofTrax ©" appears more than once, link not restored: https://www.wooftrax.com/
+- /7-ways-to-celebrate-national-animal-shelter-appreciation-week/  "Volunteer" appears more than once, link not restored: https://rhhumanesociety.org/volunteerprogram/
+- /pet-obesity-prevention/  "Association for Pet Obesity Prevention" appears more than once, link not restored: https://petobesityprevention.org/
+- /international-homeless-animals-day-be-a-part-of-the-solution/  "here" appears more than once, link not restored: https://rhhumanesociety.org/foster/
+- /pet-appreciation-week/  "Facebook" appears more than once, link not restored: https://www.facebook.com/RoiceHurst
+- /pet-appreciation-week/  "Facebook" appears more than once, link not restored: https://www.facebook.com/RoiceHurst
+- /pet-appreciation-week/  "Instagram" appears more than once, link not restored: https://www.instagram.com/roicehursthumanesociety/

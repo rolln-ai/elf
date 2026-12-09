@@ -1,0 +1,18 @@
+---
+// Served with status 410 for old addresses that were retired on purpose:
+// past events and tag pages with nothing to point at (docs/url-map.csv).
+import Base from '../layouts/Base.astro';
+import Rows from '../components/Rows.astro';
+const rows = [
+  { title: 'Events', text: 'What is coming up at Roice-Hurst.', href: '/calendar/' },
+  { title: 'Blog', text: 'News, happy tails, and pet care advice.', href: '/resources/blog/' },
+  { title: 'Home', href: '/' },
+];
+---
+<Base title="This page is gone" description="This page was removed." noCanonical noindex>
+  <section class="wrap status-page">
+    <h1>This page is gone.</h1>
+    <p class="big">It was a past event or an old listing page, and it was removed.</p>
+    <Rows rows={rows} />
+  </section>
+</Base>

@@ -1,0 +1,27 @@
+---
+// Header: the wordmark, four text links, one solid Donate, and a Menu for the
+// rest (a plain <details>, no JavaScript). On phones the dock holds Adopt and Donate.
+import { nav, site } from '../lib/site';
+const path = Astro.url.pathname;
+const here = (href: string) => (path === href || (href !== '/' && path.startsWith(href)) ? 'page' : undefined);
+---
+<header class="top">
+  <a class="top__logo" href="/" aria-label={`${site.name}, home`}>
+    <img src="/logo-wordmark.webp" alt={site.name} width="400" height="108" />
+  </a>
+  <nav class="top__nav" aria-label="Main">
+    {nav.main.map((l) => <a href={l.href} aria-current={here(l.href)}>{l.label}</a>)}
+  </nav>
+  <a class="btn btn--red top__donate" href={nav.donate.href}>{nav.donate.label}</a>
+  <details class="menu">
+    <summary>Menu</summary>
+    <nav class="menu__panel" aria-label="All pages">
+      {nav.menu.map((g) => (
+        <div class="menu__group">
+          <p class="menu__title">{g.title}</p>
+          <ul>{g.links.map((l) => <li><a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a></li>)}</ul>
+        </div>
+      ))}
+    </nav>
+  </details>
+</header>

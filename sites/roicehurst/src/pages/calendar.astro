@@ -1,0 +1,67 @@
+---
+// Events. Each event is a file in src/content/events (CMS: "Events"). An
+// event is left out of the build once it has passed, and /js/site.js hides it
+// on the day after even if the site has not been rebuilt since.
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Meet from '../components/Meet.astro';
+import Rows from '../components/Rows.astro';
+import { dayDate, monthYear } from '../lib/dates';
+const today = new Date().toISOString().slice(0, 10);
+const all = (await getCollection('events')).sort((a, b) => a.data.start.localeCompare(b.data.start));
+const upcoming = all.filter((e) => (e.data.end ?? e.data.start).slice(0, 10) >= today);
+const months = [...new Set(upcoming.map((e) => monthYear(e.data.start)))];
+const time = (iso: string) => {
+  const [h, m] = iso.slice(11, 16).split(':').map(Number);
+  if (Number.isNaN(h)) return '';
+  return `${((h + 11) % 12) + 1}${m ? `:${String(m).padStart(2, '0')}` : ''} ${h < 12 ? 'a.m.' : 'p.m.'}`;
+};
+const series = [
+  { title: 'Pet Talks Lecture Series', text: 'A monthly community lecture series designed to explore timely and impactful topics in animal welfare.', href: '/pettalks/' },
+  { title: 'Shelter Pet Yoga', text: 'This donation-based, all-levels class gives a whole new meaning to downward dog!', href: '/yoga/' },
+  { title: 'Animal Welfare Kids Camp', text: 'A three-day-long, hands-on educational experience for children ages 8-12.', href: '/furryfriends/' },
+  { title: 'Pet Loss Grief Group', text: 'A free group for anyone mourning or anticipating the loss of an animal companion.', href: '/griefgroup/' },
+  { title: 'Wine & Whiskers', text: 'Our annual benefit.', href: '/benefit/' },
+];
+---
+<Base title="Events" description="Upcoming events at Roice-Hurst Humane Society in Grand Junction, Colorado: Pop-Up Pack Walks, Pet Talks, kids camp, Sábados en Español, and more.">
+  <PageHead title="Events" lede="Join us at an upcoming event! We host several annual events: the Wine & Whiskers Gala, Stray Grass for Stray Pets benefit concert, and Howl-o-ween 5K! We also hold adoption events and specials, low-cost vaccination clinics, and so much more."
+    actions={[{ label: 'Event sponsorship opportunities', href: '/support/corporate/' }]} />
+  <section class="section" aria-labelledby="upcoming-title">
+    <div class="wrap">
+      <h2 class="vh" id="upcoming-title">Upcoming events</h2>
+      {months.map((m) => (
+        <div class="month">
+          <h3 class="year">{m}</h3>
+          <ul class="events">
+            {upcoming.filter((e) => monthYear(e.data.start) === m).map((e) => (
+              <li data-until={(e.data.end ?? e.data.start).slice(0, 10)}>
+                <div class="event">
+                  <p class="event__when">{e.data.when ?? dayDate(e.data.start)}{!e.data.when && time(e.data.start) && <small>{time(e.data.start)}{e.data.end && ` to ${time(e.data.end)}`}</small>}</p>
+                  <div>
+                    <h4 lang={e.data.lang === 'es' ? 'es' : undefined}>{e.data.link ? <a href={e.data.link.href}>{e.data.title}</a> : e.data.title}</h4>
+                    {e.data.where && <p class="event__where">{e.data.where}</p>}
+                    {e.data.summary && <p lang={e.data.lang === 'es' ? 'es' : undefined}>{e.data.summary}</p>}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <p class="events-none" hidden={upcoming.length > 0}>No events are listed right now. Call <a href="tel:+19704347337">970-434-7337</a> to ask what is coming up.</p>
+    </div>
+  </section>
+  <section class="section section--sand">
+    <Meet
+      a={{ title: 'Every Monday at noon', text: ['Walk with shelter dogs on your lunch break every Monday! Meet us at the location of the week to enjoy the company of shelter pets and meet like-minded friends.'], link: { label: 'Pop-Up Pack Walks', href: '/packwalk/' } }}
+      b={{ title: 'Every third Saturday', text: ['<span lang="es">Un intérprete de español estará presente en Roice-Hurst. Cada tercer sábado de cada mes, de 12 a 4 p.m.</span>'], link: { label: 'Sábados en Español', href: '/spanishsaturdays/' } }} />
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <h2>More events</h2>
+      <Rows rows={series} />
+    </div>
+  </section>
+</Base>

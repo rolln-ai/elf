@@ -99,7 +99,7 @@ vercel deploy --prebuilt --prod --scope rolln
 
 ## Own the CMS and auth
 
-`src/pages/admin/config.yml.ts` reads `CMS_REPO`, `CMS_BRANCH`, and `CMS_PATH_PREFIX`. `src/pages/api/auth.ts` and `src/pages/api/callback.ts` run GitHub OAuth for Decap. Roice-Hurst needs its own GitHub repository (copy this folder into it; its `.gitignore` keeps `.vercel/` and `.env` files out) and a GitHub OAuth app whose callback is `https://<domain>/api/callback`, with `CMS_REPO`, `GITHUB_CLIENT_ID`, and `GITHUB_CLIENT_SECRET` set in Vercel. Sign-in stays off until all three are set. [.env.example](.env.example) lists every setting by name.
+`src/pages/admin/config.yml.ts` reads `CMS_REPO`, `CMS_BRANCH`, and `CMS_PATH_PREFIX`. `src/pages/api/auth.ts` and `src/pages/api/callback.ts` run GitHub OAuth for Decap. Roice-Hurst needs its own GitHub repository (copy this folder into it; its `.gitignore` keeps `.vercel/` and `.env` files out) and a GitHub OAuth app whose callback is `https://<domain>/api/callback/`, with `CMS_REPO`, `GITHUB_CLIENT_ID`, and `GITHUB_CLIENT_SECRET` set in Vercel. Sign-in stays off until all three are set. [.env.example](.env.example) lists every setting by name.
 
 Anyone with write access to that repository can publish, so the list of editors is the list of people on the repository. To add or remove an editor, add or remove them there. To rotate the sign-in secret, make a new client secret in the GitHub OAuth app and replace `GITHUB_CLIENT_SECRET` in Vercel. Decap, Astro, and the content are open source and plain files, so the site can move to any host without a license. The demo is deliberately not pointed at the shared Elf Days repository.
 
@@ -161,8 +161,9 @@ These are in their words and were left as written.
 - `pnpm build`: 153 pages; copy check 0 findings.
 - `node scripts/check-links.mjs`: 7,993 internal links, 0 problems.
 - `node scripts/check-redirects.mjs https://elf-roicehurst.vercel.app`: 890 old URLs, 0 failures ([docs/redirect-check.md](docs/redirect-check.md)).
-- Every page answers 200 on the deployed site without sign-in, with `X-Robots-Tag: noindex, nofollow` and the robots meta tag.
-- axe-core at 390 and 1440 px: see [docs/evidence/axe.json](docs/evidence/axe.json).
+- All 151 pages answer 200 on the deployed site without sign-in, with `X-Robots-Tag: noindex, nofollow` and the robots meta tag.
+- axe-core 4.10.3 on all 152 pages at 390 and 1440 px: 0 violations at any impact level ([docs/evidence/axe.json](docs/evidence/axe.json)).
+- Every page at 390 and 1440 px, with motion on: no console errors and no sideways scroll. The Shelterluv frame on Adopt sometimes logs an error of its own (a blocked call to its error tracker), which is inside their frame.
 - Lighthouse 12.8.2, mobile, on the deployed home page (three runs, same result): performance 100, accessibility 100, best practices 100, SEO 69. The only failed SEO audit is "is-crawlable", because the preview is noindexed on purpose. LCP 1.5 s, total blocking time 0 ms, CLS 0.003 ([docs/evidence/lighthouse-mobile-home.json](docs/evidence/lighthouse-mobile-home.json)).
 - Home page: 450 visible words at 1440 px, 448 at 390 px, header, footer, and preview note included.
 

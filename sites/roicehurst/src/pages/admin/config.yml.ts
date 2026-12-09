@@ -119,7 +119,7 @@ backend:
   repo: ${repo}
   branch: ${branch}
   base_url: ${base}
-  auth_endpoint: api/auth
+  auth_endpoint: api/auth/
 publish_mode: editorial_workflow
 ${process.env.VERCEL ? '' : 'local_backend: true\n'}site_url: ${base}
 display_url: ${base}

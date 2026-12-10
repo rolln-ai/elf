@@ -1,0 +1,701 @@
+/*
+  Concrete Couch, "Set by hand".
+  The site is a tiled wall. Charcoal is the grout, the brand colors are the
+  tiles, photos are tiles too (square corners, set in with the same grout), and
+  every display letter is a tile from Concrete Couch's own hand-cut face.
+
+  One grid for everything: a container (.wrap) with twelve columns (.grid).
+  --g is the grout: the column gap, and the gap between any two tiles.
+  Steps between sections are one size and land on the column lines at one
+  third and two thirds of the grid (see .step).
+*/
+
+@font-face {
+  font-family: "Concrete Couch";
+  src: url("/fonts/concrete-couch.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  font-weight: 300 800;
+  font-stretch: 100%;
+  font-display: swap;
+}
+
+:root {
+  --pink: #FF89C2;
+  --lime: #BADA55;
+  --cream: #FFF9F2;
+  --butter: #FFF1CC;
+  --char: #403E3D;
+  --ink: #111010;
+  --max: 1320px;
+  --gutter: clamp(16px, 4vw, 56px);
+  --g: clamp(10px, 1.7vw, 24px);
+  --step: clamp(24px, 3.4vw, 48px);
+  --pad: clamp(48px, 7vw, 104px);
+  --top: 0px;
+  --dock: 68px;
+  --focus: var(--ink);
+  /* The display face draws each letter as a block. In a line one em tall, the
+     blocks start .155em down and stop .225em short of the bottom. */
+  --tile-top: .155;
+  --tile-bot: .225;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--top) + 16px); }
+/* a long email address or URL breaks instead of running off a phone */
+p, li, dd, dt, a, h1, h2, h3 { overflow-wrap: anywhere; }
+body {
+  margin: 0;
+  font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--ink);
+  overflow-x: clip;
+  padding-bottom: var(--dock);
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+[hidden] { display: none !important; } /* a class that sets display must never bring a hidden row back */
+address { font-style: normal; }
+main { display: block; background: var(--cream); }
+main > section { overflow-x: clip; } /* loose tiles may tilt past the edge; clip keeps sticky working */
+.nowrap { white-space: nowrap; }
+.vh {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+.skip {
+  position: absolute; left: 12px; top: -80px; z-index: 100;
+  background: var(--cream); color: var(--ink); padding: .7rem 1rem; font-weight: 700;
+}
+.skip:focus { top: 12px; }
+
+/* ---------- the grid ---------- */
+.wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); }
+.grid > * { grid-column: 1 / -1; }
+
+/* grounds */
+.on-char { background: var(--char); color: var(--cream); --focus: var(--cream); --btn: var(--pink); --btn-ink: var(--ink); }
+.on-ink { background: var(--ink); color: var(--cream); --focus: var(--cream); --btn: var(--pink); --btn-ink: var(--ink); }
+.on-pink { background: var(--pink); color: var(--ink); --focus: var(--ink); --btn: var(--ink); --btn-ink: var(--cream); }
+.on-lime { background: var(--lime); color: var(--ink); --focus: var(--ink); --btn: var(--ink); --btn-ink: var(--cream); }
+.on-cream { background: var(--cream); color: var(--ink); --focus: var(--ink); --btn: var(--ink); --btn-ink: var(--cream); }
+.on-butter { background: var(--butter); color: var(--ink); --focus: var(--ink); --btn: var(--ink); --btn-ink: var(--cream); }
+
+/* ---------- one step between sections ----------
+   The section's color climbs one step into the section above, from the edge of
+   the screen to the column line a third of the way in (.step) or from the line
+   two thirds of the way in to the other edge (.step--r). */
+.step { position: relative; }
+.step::before {
+  --W: min(100% - 2 * var(--gutter), var(--max));
+  content: ""; position: absolute; left: 0; bottom: calc(100% - 1px); height: var(--step);
+  width: calc((100% - var(--W)) / 2 + (var(--W) - 11 * var(--g)) / 3 + 3 * var(--g));
+  background: inherit; pointer-events: none;
+}
+.step--r::before { left: auto; right: 0; }
+
+/* ---------- display type: letter tiles ---------- */
+.tiles {
+  font-family: "Concrete Couch", "Bricolage Grotesque", sans-serif;
+  font-weight: 400;
+  text-transform: lowercase; /* a capital C in this face draws the winged couch */
+  line-height: 1;
+  letter-spacing: .012em;
+}
+.tiles .w { display: inline-block; white-space: nowrap; }
+.tiles .t { display: inline-block; rotate: var(--r, 0deg); translate: 0 var(--y, 0); }
+
+/* ---------- text ---------- */
+.h {
+  font-size: clamp(2rem, 4.2vw, 3.75rem); line-height: 1.02; font-weight: 800;
+  letter-spacing: -.02em; text-wrap: balance;
+}
+.h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); line-height: 1.1; font-weight: 800; letter-spacing: -.015em; }
+.lede { font-size: clamp(1.2rem, 1.7vw, 1.5rem); line-height: 1.3; font-weight: 500; text-wrap: pretty; }
+.fine { font-size: 1rem; }
+.copy > * + * { margin-top: 1rem; }
+.copy > * + .h3 { margin-top: 1.75rem; }
+.band__grid > div > .lede + p, .band__grid > div > .lede + .chips, .band__grid > div > .h + .chips { margin-top: 1rem; }
+.copy { max-width: 40rem; }
+.copy a, .fine a, figcaption a { font-weight: 700; text-underline-offset: .2em; text-decoration-thickness: .1em; }
+.copy a:hover, .fine a:hover, figcaption a:hover { text-decoration-thickness: .2em; }
+.copy ul { list-style: square; padding-left: 1.2em; }
+.copy li + li { margin-top: .35rem; }
+
+/* ---------- actions: one solid button per block, then text links ---------- */
+.actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem 1.5rem; margin-top: 1.75rem; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: .7rem 1.5rem;
+  background: var(--btn, var(--ink)); color: var(--btn-ink, var(--cream));
+  font-weight: 800; font-size: 1.125rem; line-height: 1.1; text-decoration: none;
+  border-radius: 12px;
+}
+.btn.btn--pink { background: var(--pink); color: var(--ink); }
+.btn--small { min-height: 44px; padding: .5rem 1.15rem; font-size: 1rem; }
+.link {
+  font-weight: 700; text-decoration: underline; text-decoration-thickness: .12em; text-underline-offset: .22em;
+  padding: .55rem 0; display: inline-block;
+}
+.link:hover, .foot a:hover, .dock__link:hover { text-decoration-thickness: .22em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: rotate .18s ease, translate .18s ease, scale .1s ease; }
+  .btn:hover { rotate: -1.6deg; translate: 0 -2px; }   /* a loose tile */
+  .btn:active { rotate: 0deg; translate: 0 0; scale: .96; } /* pressed into the mortar */
+}
+
+/* ---------- photos are tiles ---------- */
+.photo { position: relative; --ar: 4 / 3; }
+.photo picture { display: block; position: relative; aspect-ratio: var(--ar); overflow: hidden; background: var(--char); }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* where the grid sets the height, the photo fills its cell */
+.photo--fill picture { position: absolute; inset: 0; aspect-ratio: auto; }
+.photo figcaption { font-size: 1rem; line-height: 1.4; padding-top: .7rem; }
+.photo .credit { display: block; font-size: .9375rem; }
+
+/* date chips: small tiles, each set a little askew */
+.chip {
+  display: inline-block; background: var(--ink); color: var(--cream);
+  font-weight: 800; font-size: 1.05rem; line-height: 1.15; padding: .45rem .7rem; white-space: nowrap; rotate: -1.5deg;
+}
+.chip--pink { background: var(--pink); color: var(--ink); rotate: 1.5deg; }
+.chip--lime { background: var(--lime); color: var(--ink); rotate: -1deg; }
+.chip--cream { background: var(--cream); color: var(--ink); rotate: 1deg; }
+.chips { display: flex; flex-wrap: wrap; gap: .6rem .7rem; }
+.chips .chip { white-space: normal; } /* a long day line wraps on a narrow phone; date chips in rows never do */
+
+/* ---------- header ---------- */
+.top { position: relative; z-index: 60; background: var(--char); color: var(--cream); --focus: var(--cream); }
+.top__in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 60px; }
+.brand { display: flex; align-items: center; gap: .7rem; color: inherit; text-decoration: none; margin-left: -4px; }
+.brand img { width: 54px; height: 40px; filter: invert(1); }
+.brand__name { font-size: clamp(1.15rem, 5.4vw, 1.5rem); padding-top: .1em; white-space: nowrap; }
+.nav { display: flex; align-items: center; gap: clamp(.9rem, 1.9vw, 1.75rem); }
+.nav__link { font-weight: 600; text-decoration: none; padding: .7rem 0; display: none; white-space: nowrap; }
+.nav__link:hover, .nav__link[aria-current] { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: .12em; }
+.nav .btn { display: none; }
+.menu { position: relative; }
+.menu summary {
+  list-style: none; cursor: pointer; font-weight: 700; padding: .7rem 0; white-space: nowrap;
+  text-decoration: underline; text-decoration-thickness: .12em; text-underline-offset: .3em;
+}
+.menu summary::-webkit-details-marker { display: none; }
+.menu__wide { display: none; }
+.menu__panel {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 80;
+  width: min(21rem, calc(100vw - 2 * var(--gutter)));
+  background: var(--cream); color: var(--ink); --focus: var(--ink);
+  padding: .75rem 1.25rem 1rem; box-shadow: 0 0 0 var(--g) var(--char);
+}
+.menu__panel a { display: block; padding: .6rem 0; font-weight: 700; text-decoration: none; }
+.menu__panel a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.menu__panel li + li { border-top: 2px solid var(--ink); }
+
+/* ---------- phone dock ---------- */
+.dock {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+  height: var(--dock); padding: 0 var(--gutter);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  background: var(--char); color: var(--cream);
+  border-top: 3px solid var(--ink);
+  --focus: var(--cream);
+}
+.dock .btn { min-height: 46px; padding: .5rem clamp(1rem, 6vw, 1.6rem); }
+.dock__link { white-space: nowrap; font-size: clamp(.95rem, 4.4vw, 1.125rem); font-weight: 700; text-underline-offset: .25em; text-decoration-thickness: .12em; padding: .8rem .2rem; }
+
+/* ---------- 1. hero wall ---------- */
+.hero { padding: var(--g) 0 calc(var(--g) + var(--step)); }
+.hero .wrap { container-type: inline-size; }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--g); --fs1: 16cqw; --fs2: 11.6cqw; }
+.hero__photo { --ar: 4 / 3; }
+.hero__h { padding: calc(var(--g) * .5) 0 calc(var(--g) * .25); }
+.hero__l1, .hero__l2 { display: block; }
+.hero__l1 { font-size: var(--fs1); }
+.hero__l2 { font-size: var(--fs2); margin-top: .16em; }
+.hero__patch { padding: clamp(20px, 2.2vw, 30px); }
+.hero__mission { font-size: clamp(1.2rem, 1.62vw, 1.5rem); line-height: 1.28; font-weight: 500; text-wrap: pretty; }
+.hero__patch .actions { display: none; } /* on phones the dock holds these three */
+.hero__since { background: var(--lime); color: var(--ink); font-weight: 700; font-size: 1rem; line-height: 1.25; padding: .9rem clamp(20px, 2.2vw, 30px); text-wrap: balance; }
+
+/* ---------- 2. junk ---------- */
+.junk { padding: var(--pad) 0 calc(var(--pad) + var(--step)); }
+.junk__stage { row-gap: clamp(28px, 4vw, 48px); align-items: start; }
+.junk__h .tiles { font-size: 1.22em; letter-spacing: .012em; margin-right: .08em; }
+.junk__text p { max-width: 34rem; margin-top: 1rem; }
+.junk__text .lede { margin-top: 1.25rem; }
+.pile { position: relative; aspect-ratio: 1511 / 728; width: 100%; }
+/* The whole photo lies under the eighteen pieces, so the finished couch has no cracks. */
+.pile::before { content: ""; position: absolute; inset: 0; background: var(--couch) center / 100% 100% no-repeat; }
+.shard { position: absolute; inset: 0; background: var(--couch) center / 100% 100% no-repeat; }
+
+/* ---------- 3. ways ---------- */
+.ways { padding: var(--pad) 0 calc(var(--pad) + var(--step)); }
+.ways__head .h { max-width: 14em; }
+.ways__head .lede { margin-top: 1rem; }
+.ways__body { display: flex; flex-direction: column; margin-top: clamp(28px, 4vw, 48px); }
+.ways__stage { display: contents; }
+.ways__photos { order: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--g); }
+.ways__photos .photo { --ar: 4 / 3; }
+.ways__photos .photo:first-child { grid-column: 1 / -1; }
+.ways__list {
+  order: 2; columns: 2; column-gap: var(--g); margin-top: clamp(24px, 3vw, 40px);
+  font-size: clamp(1.3rem, 2.9vw, 2.3rem); font-weight: 800; line-height: 1.12; letter-spacing: -.015em;
+}
+.ways__list li { padding: .22em 0; break-inside: avoid; }
+.ways__us { order: 3; font-size: clamp(3.4rem, 13vw, 8rem); margin-top: 1.25rem; }
+
+/* ---------- 4. park ---------- */
+.park { padding: var(--pad) 0 calc(var(--pad) + var(--step)); }
+.park__photo { overflow: hidden; }
+.park__grid { row-gap: var(--g); margin-top: clamp(24px, 3vw, 40px); align-items: start; }
+.park__h { font-size: clamp(1.5rem, 2.6vw, 2.25rem); line-height: 1.05; font-weight: 800; letter-spacing: -.01em; }
+.park__h .tiles { display: block; font-size: clamp(2.5rem, 10.4vw, 5.6rem); letter-spacing: .012em; margin-bottom: .18em; }
+.park__text p, .park__more p { max-width: 36rem; margin-top: 1rem; }
+.park__more .actions { margin-top: 1.5rem; }
+.park__sign { --ar: 16 / 9; margin-top: var(--g); }
+
+/* ---------- 5. what's on ---------- */
+.whatson { padding: var(--pad) 0 calc(var(--pad) + var(--step)); }
+.whatson__grid { row-gap: clamp(28px, 5vw, 48px); align-items: start; }
+.whatson__text { container-type: inline-size; }
+.whatson__h { font-size: min(19.5cqw, 8rem); white-space: nowrap; }
+.whatson__text p { max-width: 26rem; margin-top: 1.1rem; }
+
+/* event rows: the chip has its own column, so every title starts on one line */
+.rows li { display: grid; grid-template-columns: 7.4rem minmax(0, 1fr); column-gap: clamp(.9rem, 1.6vw, 1.5rem); align-items: center; padding: .9rem 0; }
+.rows li + li { border-top: 3px solid var(--ink); }
+/* A list can carry more dates than it shows. Rows marked "later" wait until an
+   earlier date has passed (/js/site.js moves the mark), so a list is never empty. */
+.rows li.later { display: none; }
+.rows li.first { border-top: 0; }
+.rows__none { font-weight: 700; }
+.rows__none a { text-underline-offset: .2em; }
+.rows .chip { text-align: center; padding-inline: .3rem; }
+.on-char .rows li + li { border-color: var(--cream); }
+.on-char .rows li:nth-child(4n+1) .chip, .on-char .rows li:nth-child(4n+4) .chip { background: var(--cream); color: var(--ink); }
+.rows__name { font-size: clamp(1.25rem, 2.3vw, 1.9rem); font-weight: 800; letter-spacing: -.015em; line-height: 1.1; text-wrap: balance; }
+.rows__name a { text-decoration: none; }
+.rows__name a:hover { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: .1em; }
+.rows__meta { display: block; font-size: 1rem; font-weight: 500; letter-spacing: 0; line-height: 1.35; margin-top: .25rem; }
+.rows__name .rows__meta a { text-decoration: underline; text-underline-offset: .2em; font-weight: 700; }
+.rows__sum { grid-column: 2; font-size: 1rem; margin-top: .4rem; max-width: 38rem; }
+.rows li:nth-child(4n+2) .chip { background: var(--pink); color: var(--ink); rotate: 1.5deg; }
+.rows li:nth-child(4n+3) .chip { background: var(--lime); color: var(--ink); rotate: -1deg; }
+.rows li:nth-child(4n+4) .chip { rotate: 2deg; }
+.on-pink .rows li:nth-child(4n+2) .chip { background: var(--cream); }
+.on-lime .rows li:nth-child(4n+3) .chip { background: var(--cream); }
+
+/* ---------- 6. close ---------- */
+.close { padding: var(--pad) 0; }
+.close .wrap { container-type: inline-size; }
+.close__h { font-size: 11.6cqw; }
+.close__grid { row-gap: var(--g); margin-top: clamp(20px, 2.6vw, 36px); align-items: stretch; }
+.close__photo { --ar: 4 / 3; }
+.close__patch { padding: clamp(20px, 2.6vw, 36px); container-type: inline-size; }
+.close__patch .lede { font-weight: 800; font-size: clamp(1.9rem, 13.2cqi, 4rem); line-height: 1; letter-spacing: -.025em; text-wrap: balance; }
+.close__patch p + p { margin-top: 1rem; }
+.close__patch .actions { margin-top: 1.5rem; }
+.close__cap { font-size: 1.0625rem; max-width: 40rem; margin-top: .25rem; }
+
+/* ---------- footer ---------- */
+.foot { padding: clamp(36px, 5vw, 64px) 0 28px; font-size: 1rem; }
+.foot__grid { row-gap: 2rem; }
+.foot__brand img { width: 98px; height: 73px; filter: invert(1); margin-bottom: 1rem; }
+.foot address { line-height: 1.7; }
+.foot a { text-underline-offset: .22em; display: inline-block; padding: .3rem 0; }
+.foot__links { columns: 2; column-gap: var(--g); font-weight: 600; }
+.foot__links li { break-inside: avoid; }
+.foot__legal { margin-top: 2.25rem; max-width: 46rem; }
+.foot__note { margin-top: 1.25rem; padding-top: 1.1rem; border-top: 1px solid var(--char); font-size: .9375rem; color: #d9d3cc; max-width: none; }
+.foot__note strong { color: var(--cream); }
+
+/* ================= inner pages ================= */
+
+/* The top of a page: the title in tiles on that page's wall color, with one photo set in. */
+.wall { padding: clamp(28px, 4vw, 56px) 0 calc(clamp(28px, 4vw, 56px) + var(--step)); }
+.wall .wrap { container-type: inline-size; }
+.wall__grid { row-gap: var(--g); align-items: start; }
+.wall__crumb { font-weight: 700; font-size: 1rem; }
+.wall__crumb a { text-underline-offset: .22em; }
+.wall__h { font-size: clamp(2.6rem, 11.5cqw, 7.2rem); margin-top: .1em; text-wrap: balance; }
+.wall__h--long { font-size: clamp(2.2rem, 8.6cqw, 5.4rem); }
+.wall__sub { font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.1; font-weight: 800; letter-spacing: -.015em; margin-top: .5rem; }
+.wall__text { margin-top: clamp(16px, 2vw, 28px); }
+.wall__text .lede { max-width: 38rem; }
+.wall__text > p { max-width: 38rem; }
+.wall__text > * + * { margin-top: 1rem; }
+.wall__text > .actions { margin-top: 1.5rem; }
+.wall__text .chips { margin-top: 1.25rem; }
+.wall__photo { --ar: 4 / 3; margin-top: var(--g); }
+.wall__status { display: inline-block; background: var(--ink); color: var(--cream); font-weight: 700; padding: .6rem .9rem; margin-top: 1.25rem; max-width: 34rem; }
+
+.band { padding: var(--pad) 0 calc(var(--pad) + var(--step)); }
+.band--last { padding-bottom: var(--pad); }
+.band__grid { row-gap: clamp(28px, 4vw, 48px); align-items: start; }
+.band .h + .index, .band .h + .work, .band .h + .progs { margin-top: clamp(20px, 3vw, 36px); }
+.band .h + .lede, .band .h + .copy, .band .h3 + .copy, .band .h + .rows, .band .h + .weeks { margin-top: 1.1rem; }
+.band .h + .lede + .copy { margin-top: 1rem; }
+.patch { padding: clamp(20px, 2.6vw, 36px); }
+.patch .h3 + p, .patch .h3 + .copy { margin-top: .7rem; }
+.patch .chips { margin-bottom: 1.1rem; }
+
+/* facts: label and value, on a rule */
+.facts > div { display: grid; grid-template-columns: 7.4rem minmax(0, 1fr); column-gap: clamp(.9rem, 1.6vw, 1.5rem); padding: .8rem 0; }
+.facts > div + div { border-top: 3px solid currentColor; }
+/* on a narrow phone the label sits over its answer, so an email address stays whole */
+@media (max-width: 479px) { .facts > div { grid-template-columns: minmax(0, 1fr); row-gap: .15rem; } }
+.facts dt { font-weight: 800; }
+.facts a { font-weight: 700; text-underline-offset: .2em; }
+
+/* a plain list on rules, for lineups and long lists */
+.lines li { padding: .65rem 0; }
+.lines li + li { border-top: 3px solid currentColor; }
+.lines--two { columns: 2; column-gap: var(--g); }
+.lines--two li { break-inside: avoid; border-top: 3px solid currentColor; }
+.lines b { font-weight: 800; }
+
+/* programs index: the fifteen lines, then a wall of program patches */
+.index { font-size: clamp(1.3rem, 2.5vw, 2.1rem); font-weight: 800; line-height: 1.12; letter-spacing: -.015em; columns: 2; column-gap: var(--g); }
+.index li { break-inside: avoid; padding: .22em 0; }
+.index a { text-decoration: none; }
+.index a:hover { text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: .1em; }
+.index small { font-family: "Concrete Couch", sans-serif; font-weight: 400; font-size: .8em; text-transform: lowercase; letter-spacing: .012em; white-space: nowrap; }
+/* on a phone the two columns are too narrow for the tiles to sit beside each line */
+@media (max-width: 639px) { .index small { display: none; } }
+.progs { row-gap: var(--g); }
+.prog { display: grid; grid-template-rows: auto; align-content: start; background: var(--bg, var(--cream)); color: var(--ink); --focus: var(--ink); scroll-margin-top: calc(var(--top) + 16px); }
+/* In a row of two patches the words end where they end, and the shorter
+   patch's photo grows to take up the difference. No patch is left half empty. */
+.prog--photo { grid-template-rows: 1fr auto; align-content: stretch; }
+.prog .photo { --pt: 62.5%; align-self: stretch; }
+.prog .photo::before { content: ""; display: block; padding-top: var(--pt); }
+.prog .photo picture { position: absolute; inset: 0; aspect-ratio: auto; }
+.prog__text { padding: clamp(18px, 2.2vw, 30px); }
+.prog__text p { margin-top: .6rem; }
+.prog__text .chips { margin-top: 1rem; }
+.prog__text .actions { margin-top: 1rem; }
+.prog h2 a { text-decoration: none; }
+.prog h2 a:hover { text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: .1em; }
+
+/* a wall of past work: photo tiles of different sizes on the same grid */
+.work { row-gap: var(--g); }
+.work .photo { --ar: 4 / 3; }
+.work figcaption { padding-bottom: .5rem; }
+
+/* the calendar, grouped by week */
+.weeks > div + div { margin-top: clamp(28px, 4vw, 48px); }
+.weeks h3 { font-size: 1.125rem; font-weight: 800; margin-bottom: .2rem; }
+.filter { border: 0; padding: 0; margin: 0 0 clamp(20px, 3vw, 32px); display: flex; flex-wrap: wrap; gap: .6rem .7rem; align-items: center; }
+.filter legend { float: left; font-weight: 700; margin-right: .9rem; padding: .45rem 0; }
+.filter label { display: inline-flex; align-items: center; min-height: 44px; padding: .4rem .9rem; border: 3px solid var(--ink); font-weight: 800; cursor: pointer; }
+.filter input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.filter label:has(input:checked) { background: var(--ink); color: var(--cream); }
+.filter label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+.cal:has(#f-park:checked) li:not([data-park]),
+.cal:has(#f-open:checked) li:not([data-open]) { display: none; }
+.cal:has(#f-park:checked) .weeks > div:not(:has(li[data-park]:not([hidden]))),
+.cal:has(#f-open:checked) .weeks > div:not(:has(li[data-open]:not([hidden]))) { display: none; }
+
+/* small pieces of inner pages */
+.band__grid--after { margin-top: clamp(24px, 3vw, 40px); }
+.panorama { --ar: 2200 / 1042; }
+.portrait { width: min(240px, 60%); --ar: 320 / 375; margin-top: 1.25rem; }
+.sign { --ar: 16 / 9; margin-top: 1.25rem; }
+.band__grid > .photo { --ar: 4 / 3; }
+.col-left > .photo { --ar: 4 / 3; margin-top: 1.5rem; }
+.col-head > .lede, .col-head > p { max-width: 40rem; }
+.work__more { margin-top: clamp(20px, 3vw, 32px); }
+.lines h3 + p { margin-top: .3rem; }
+.lines a, .facts a, .faq a, .prog__text > p a { font-weight: 700; text-underline-offset: .2em; }
+.h a, .h3 a { text-underline-offset: .14em; text-decoration-thickness: .08em; }
+.days { row-gap: var(--g); align-items: stretch; }
+.days .patch { display: flex; flex-direction: column; }
+.days .patch > p:not(.chips):not(.actions) { margin-top: .9rem; }
+.days .patch .rows { margin-top: 1rem; }
+.days .patch .actions { margin-top: auto; padding-top: 1.75rem; }
+/* A patch with fewer words than its neighbor takes a photo, which grows to fill the row. */
+.days .patch .photo { flex: 1 1 auto; margin-top: 1.25rem; }
+.days .patch .photo::before { content: ""; display: block; padding-top: 50%; }
+.days .patch .photo picture { position: absolute; inset: 0; aspect-ratio: auto; }
+.beliefs li { display: grid; grid-template-columns: 7.4rem minmax(0, 1fr); column-gap: clamp(.9rem, 1.6vw, 1.5rem); align-items: start; }
+.beliefs__n { font-size: 1.7rem; padding-top: .1em; }
+.beliefs li { padding: .9rem 0; }
+@media (max-width: 479px) { .beliefs li { grid-template-columns: minmax(0, 1fr); row-gap: .35rem; } }
+.retro__numbers { margin: 1rem 0 clamp(24px, 3vw, 40px); max-width: 46rem; }
+.retro__lede { margin-top: 1rem; max-width: 46rem; }
+.lineup { margin-top: 1.25rem; }
+.faq dt { font-weight: 800; font-size: 1.25rem; line-height: 1.2; padding-top: .9rem; }
+.faq dt + dd { margin-top: .3rem; padding-bottom: .9rem; }
+.faq > div + div { border-top: 3px solid currentColor; }
+.cal__more { margin-top: clamp(24px, 3vw, 40px); }
+.work + .fine { margin-top: 1.25rem; }
+.h + .fine { margin-top: 1rem; max-width: 30rem; }
+
+/* status pages */
+.status { padding: var(--pad) 0; }
+
+/* ================= wider than a phone ================= */
+@media (min-width: 640px) {
+  .hero__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); --fs1: 10.4cqw; --fs2: 7.5cqw; }
+  .hero__grid > * { grid-column: 1 / -1; }
+  .hero__photo { --ar: 16 / 10; }
+  .hero__grid > .hero__patch { grid-column: 1 / 9; }
+  .hero__grid > .hero__since { grid-column: 9 / -1; display: flex; align-items: center; }
+  .ways__photos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ways__photos .photo:first-child { grid-column: 1 / 3; grid-row: 1 / 3; }
+  .ways__photos .photo:first-child picture { position: absolute; inset: 0; aspect-ratio: auto; }
+  .ways__list { columns: 3; }
+  .index { columns: 3; }
+  .prog { grid-column: span 6; }
+  .work .photo { grid-column: span 6; }
+  .foot__grid > .foot__brand { grid-column: 1 / 6; }
+  .foot__grid > nav { grid-column: 7 / -1; }
+}
+
+@media (min-width: 900px) {
+  .junk__stage > .junk__text { grid-column: 1 / 7; }
+  .junk__stage > .pile { grid-column: 7 / -1; }
+
+  .park__photo { height: min(72vh, 50vw); }
+  .park__photo picture { position: absolute; inset: 0; aspect-ratio: auto; }
+  .park__grid { margin-top: 0; }
+  .park__grid > .park__text { grid-column: 1 / 8; grid-row: 1 / 3; padding-top: clamp(24px, 3vw, 40px); }
+  .park__grid > .park__more { grid-column: 8 / -1; grid-row: 2; }
+  .park__more p:first-child { margin-top: 0; }
+  .park__h .tiles { font-size: clamp(3rem, 7.2vw, 6.4rem); }
+  .park__text .lede { font-size: clamp(1.4rem, 2.3vw, 2rem); max-width: 34rem; margin-top: 1.25rem; }
+  /* the real tile sign is set into the corner of the photo, with the same grout */
+  .park__grid > .park__sign { grid-column: 8 / -1; grid-row: 1; margin-top: calc(-2 * var(--step)); position: relative; z-index: 1; box-shadow: 0 0 0 var(--g) var(--lime); }
+
+  .whatson__grid > .whatson__text { grid-column: 1 / 6; }
+  .whatson__grid > .whatson__list { grid-column: 7 / -1; }
+
+  .close__h { font-size: min(6.55cqw, 5.4rem); white-space: nowrap; }
+  /* the patch sets the height and the photo fills to match, so neither has a gap */
+  .close__grid > .close__photo { grid-column: 1 / 8; align-self: stretch; }
+  /* The photo is never shorter than this; the patch beside it sets the row when its words run taller. */
+  .close__photo::before { content: ""; display: block; padding-top: 52%; }
+  .close__photo picture { position: absolute; inset: 0; aspect-ratio: auto; }
+  .close__grid > .close__patch { grid-column: 8 / -1; }
+  .close__grid > .close__cap { grid-column: 1 / 8; }
+
+  /* the photo starts on the column 9 line, which is where a step from the next band starts */
+  .wall__grid { align-items: stretch; }
+  .wall__grid > .wall__head { grid-column: 1 / 9; }
+  /* The head photo is square at least, and as tall as the head copy when that runs longer. */
+  .wall__grid > .wall__photo { grid-column: 9 / -1; grid-row: 1; margin-top: 0; aspect-ratio: auto; align-self: stretch; }
+  .wall__photo::before { content: ""; display: block; padding-top: 100%; }
+  .wall__photo picture { position: absolute; inset: 0; aspect-ratio: auto; }
+  .wall--nophoto .wall__grid > .wall__head { grid-column: 1 / 11; }
+  .band__grid > .col-a { grid-column: 1 / 8; }
+  .band__grid > .col-b { grid-column: 8 / -1; }
+  .band__grid > .col-half { grid-column: span 6; }
+  .band__grid > .col-third { grid-column: span 4; }
+  .band__grid > .col-left { grid-column: 1 / 6; }
+  .band__grid > .col-right { grid-column: 7 / -1; }
+  /* a heading block over its list, and the list in two columns on the grid's middle line */
+  .band__grid > .col-head { grid-column: 1 / 9; }
+  .band__grid > .col-l4 { grid-column: 1 / 5; }
+  .band__grid > .col-r8 { grid-column: 5 / -1; }
+  .cols-2 { columns: 2; column-gap: var(--g); }
+  .cols-2 > * { break-inside: avoid; }
+  .lines.cols-2 > li, .faq.cols-2 > div { border-top: 3px solid currentColor; }
+  .facts.cols-2 > div { border-top: 3px solid currentColor; }
+  /* the shorter column of a band travels with the taller one */
+  .band__grid > :is(.col-left, .col-right, .col-a, .col-b, .col-l4, .col-r8) { position: sticky; top: calc(var(--top) + var(--g)); }
+  .prog--wide { grid-column: span 8; }
+  .prog--narrow { grid-column: span 4; }
+  .prog--half { grid-column: span 6; }
+  .prog--wide .photo { --pt: 42.86%; }
+  .prog--wide .prog__text > p:not(.chips) { max-width: 40rem; }
+  .work .photo { grid-column: span 4; }
+  .work .photo--wide { grid-column: span 8; }
+  .work .photo--wide { --ar: 8.24 / 3; } /* as tall as the 4:3 tiles beside it */
+}
+
+@media (min-width: 1200px) {
+  .junk__stage > .junk__text { grid-column: 1 / 6; }
+  .junk__stage > .pile { grid-column: 6 / -1; }
+}
+/* in the narrow patch the button takes its own line and the links sit under it */
+@media (min-width: 1000px) and (max-width: 1359px) {
+  .hero__patch .actions { gap: .35rem 1.25rem; }
+  .hero__patch .btn { margin-right: 40%; }
+}
+
+/* the full first screen: headline, mission patch, and photo locked together */
+@media (min-width: 1000px) {
+  :root { --top: 64px; --dock: 0px; }
+  .dock { display: none; }
+  .top { position: sticky; top: 0; }
+  .top__in { min-height: var(--top); }
+  .nav__link, .nav .btn { display: inline-flex; }
+  .menu__narrow { display: none; }
+  .menu__wide { display: inline; }
+  .menu__panel .in-bar { display: none; }
+
+  .hero__grid {
+    --fs1: 7.18cqw; --fs2: 5.18cqw;
+    /* The first row is exactly as tall as the headline's two lines of tiles,
+       so the top of the first tile is the top of the pink patch, the bottom of
+       the last is one grout line above the photo, and the patch's extra
+       height all goes to the second row. */
+    grid-template-rows: calc(var(--fs1) * (1 - var(--tile-top)) + var(--fs2) * (1.16 - var(--tile-bot))) auto minmax(clamp(150px, 24vh, 320px), 1fr);
+    min-height: min(100svh - var(--top) - 2 * var(--g), 860px);
+  }
+  .hero__h { grid-column: 1 / 9; grid-row: 1; padding: 0; white-space: nowrap; margin-top: calc(var(--fs1) * var(--tile-top) * -1); }
+  .hero__grid > .hero__photo { grid-column: 1 / -1; grid-row: 2 / 4; min-height: 0; }
+  .hero__photo picture { position: absolute; inset: 0; aspect-ratio: auto; } /* the grid sets the height, not the file */
+  .hero__photo img { object-position: 50% 30%; }
+  /* the pink patch and the lime tile are set into the photo's corners; the spread shadow is the grout */
+  .hero__grid > .hero__patch {
+    grid-column: 9 / -1; grid-row: 1 / 3; z-index: 1;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;
+    box-shadow: 0 0 0 var(--g) var(--char);
+  }
+  .hero__patch .actions { display: flex; margin-top: 0; }
+  .hero__grid > .hero__since {
+    grid-column: 1 / 5; grid-row: 3; align-self: end; z-index: 1; min-height: 64px;
+    box-shadow: 0 0 0 var(--g) var(--char);
+  }
+
+  .ways__photos { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .ways__photos .photo { grid-column: span 3; }
+  .ways__photos .photo:first-child { grid-column: 1 / 7; }
+}
+
+/* ================= scroll-driven motion =================
+   Everything below is extra. Without it (older browsers, or reduced motion)
+   the page above is complete: tiles set, couch whole, lists in columns. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (timeline-scope: --x)) {
+
+    /* A. Pressed tiles: display letters arrive loose and lifted, then get pressed flat. */
+    @keyframes press {
+      from { rotate: var(--r0, 12deg); translate: var(--x0, 0) var(--y0, -.4em); scale: 1.28; filter: drop-shadow(0 .16em 0 rgb(0 0 0 / .28)); }
+      to   { rotate: var(--r, 0deg); translate: 0 var(--y, 0); scale: 1; filter: drop-shadow(0 0 0 rgb(0 0 0 / 0)); }
+    }
+    .press .t { animation: press cubic-bezier(.2, .7, .2, 1) both; }
+    html .press .t { animation-timeline: view(); animation-range: cover calc(3% + var(--d, 0%)) cover calc(24% + var(--d, 0%)); }
+
+    @keyframes press-chip {
+      from { rotate: 9deg; translate: -.3em -.5em; scale: 1.2; filter: drop-shadow(0 .3em 0 rgb(0 0 0 / .25)); }
+    }
+    .press-chips .chip { animation: press-chip cubic-bezier(.2, .7, .2, 1) both; }
+    html .press-chips .chip { animation-timeline: view(); animation-range: cover 4% cover 26%; }
+
+    /* B. The pile becomes the couch. The section pins while the tiles find their places. */
+    @keyframes assemble {
+      from { translate: var(--dx) var(--dy); rotate: var(--dr); }
+      to   { translate: 0 0; rotate: 0deg; }
+    }
+    .junk__track { height: calc(100vh + 85vh); view-timeline: --junk block; }
+    .junk__stage { position: sticky; top: var(--top); min-height: calc(100vh - var(--top) - var(--dock)); align-content: center; }
+    .junk { padding-top: 0; padding-bottom: var(--step); }
+    .shard { animation: assemble cubic-bezier(.3, .1, .2, 1) both; }
+    html .shard { animation-timeline: --junk; animation-range: contain calc(0% + var(--d)) contain calc(68% + var(--d)); }
+    /* once the last piece has landed, the joints close and the couch is whole */
+    @keyframes whole { from { opacity: 0; } to { opacity: 1; } }
+    .pile::before { animation: whole linear both; }
+    html .pile::before { animation-timeline: --junk; animation-range: contain 84% contain 97%; }
+
+    /* C. Fifteen ways. Each line slides over and straightens beside "with us!",
+          and the photo changes so words and picture agree (a tile laid over the last, no crossfade). */
+    .ways { timeline-scope: --w2, --w3, --w4, --w5; }
+    .ways__stage {
+      display: block; position: sticky; top: 0; z-index: 2;
+      background: var(--pink); padding: 10px 0 8px;
+    }
+    .ways__photos { display: grid; grid-template-columns: 1fr; overflow: hidden; }
+    .ways__photos .photo, .ways__photos .photo:first-child { grid-area: 1 / 1; --ar: 16 / 10; }
+    .ways__photos .photo:first-child picture { position: relative; inset: auto; aspect-ratio: var(--ar); }
+    .ways__us { font-size: 14.5vw; margin-top: 10px; }
+    .ways__list { columns: auto; margin-top: 0; padding: 18px 0 30vh; font-size: 1.9rem; }
+    .ways__list li { padding: .3em 0; transform-origin: 0 50%; }
+
+    @keyframes dock-line {
+      0%   { translate: 1.1em 0; rotate: 2.5deg; font-weight: 500; }
+      40%, 60% { translate: 0 0; rotate: 0deg; font-weight: 800; }
+      100% { translate: 1.1em 0; rotate: -2.5deg; font-weight: 500; }
+    }
+    .ways__list li { font-weight: 500; animation: dock-line linear both; }
+    html .ways__list li {
+      animation-timeline: view(block 77vw calc(100% - 77vw - 90px));
+      animation-range: cover 0% cover 100%;
+    }
+    /* the photo changes at Perform, Explore nature, Cook, and Fundraise */
+    .ways__list li:nth-child(4)  { view-timeline: --w2 block; }
+    .ways__list li:nth-child(8)  { view-timeline: --w3 block; }
+    .ways__list li:nth-child(10) { view-timeline: --w4 block; }
+    .ways__list li:nth-child(13) { view-timeline: --w5 block; }
+    .ways__list li:is(:nth-child(4), :nth-child(8), :nth-child(10), :nth-child(13)) { view-timeline-inset: 77vw calc(100% - 77vw - 90px); }
+
+    @keyframes lay-over { from { translate: 0 101%; } to { translate: 0 0; } }
+    .ways__photos .photo:nth-child(n+2) { animation: lay-over linear both; }
+    html .ways__photos .photo:nth-child(2) { animation-timeline: --w2; animation-range: cover 0% cover 50%; }
+    html .ways__photos .photo:nth-child(3) { animation-timeline: --w3; animation-range: cover 0% cover 50%; }
+    html .ways__photos .photo:nth-child(4) { animation-timeline: --w4; animation-range: cover 0% cover 50%; }
+    html .ways__photos .photo:nth-child(5) { animation-timeline: --w5; animation-range: cover 0% cover 50%; }
+
+    /* D. Dawn to dusk: the park photo is lit pink as it arrives and amber as it leaves. */
+    @keyframes daylight {
+      0%   { background-color: rgb(255 137 194 / .62); }
+      36%, 62% { background-color: rgb(255 190 120 / 0); }
+      100% { background-color: rgb(238 120 60 / .6); }
+    }
+    .daylight::after { content: ""; position: absolute; inset: 0; mix-blend-mode: multiply; pointer-events: none; animation: daylight linear both; }
+    html .daylight::after { animation-timeline: view(); animation-range: cover 0% cover 100%; }
+
+    @media (min-width: 1000px) {
+      /* list, "with us!", and photo each take a third of the grid */
+      .ways__body {
+        --ph: min(30vw, 52vh);
+        display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); align-items: start;
+      }
+      .ways__stage { display: contents; }
+      .ways__photos {
+        grid-column: 8 / -1; grid-row: 1; order: 0;
+        position: sticky; top: calc(50vh + var(--top) / 2 - var(--ph) / 2); height: var(--ph);
+      }
+      .ways__photos .photo, .ways__photos .photo:first-child { height: var(--ph); }
+      .ways__photos .photo picture { position: absolute; inset: 0; aspect-ratio: auto; }
+      .ways__us {
+        grid-column: 5 / 8; grid-row: 1; order: 0; margin: 0; white-space: nowrap;
+        font-size: clamp(2.6rem, 4.55vw, 4.2rem);
+        position: sticky; top: calc(50vh + var(--top) / 2 - .5em);
+      }
+      .ways__list {
+        grid-column: 1 / 5; grid-row: 1; order: 0; text-align: right;
+        font-size: clamp(1.45rem, 3vw, 2.75rem);
+        padding: calc(var(--ph) / 2 - .7em) 0 calc(var(--ph) / 2);
+      }
+      .ways__list li { transform-origin: 100% 50%; padding: .24em 0; }
+      @keyframes dock-line {
+        0%   { translate: -1.2em 0; rotate: -2.5deg; font-weight: 500; }
+        40%, 60% { translate: 0 0; rotate: 0deg; font-weight: 800; }
+        100% { translate: -1.2em 0; rotate: 2.5deg; font-weight: 500; }
+      }
+      html .ways__list li { animation-timeline: view(block calc(50% + var(--top) / 2 - 3.2rem) calc(50% - var(--top) / 2 - 3.2rem)); }
+      .ways__list li:is(:nth-child(4), :nth-child(8), :nth-child(10), :nth-child(13)) { view-timeline-inset: calc(50% + var(--top) / 2 - 3.2rem) calc(50% - var(--top) / 2 - 3.2rem); }
+      /* The band is taller than one line, so the next line enters it while this one is
+         still docked. Wait until the line itself is nearly docked before laying its photo over. */
+      html .ways__photos .photo:nth-child(n+2) { animation-range: cover 34% cover 50%; }
+    }
+  }
+}
+
+@media print {
+  .top, .dock, .skip { display: none; }
+  body { padding: 0; }
+}

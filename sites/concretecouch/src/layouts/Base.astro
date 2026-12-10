@@ -1,0 +1,82 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site, nav, indexable } from '../lib/site';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+// site.js is served with a long cache; the query string changes when the file does.
+const jsv = createHash('sha256').update(readFileSync('public/js/site.js')).digest('hex').slice(0, 10);
+
+interface Props { title: string; description: string; noCanonical?: boolean; noindex?: boolean; image?: string; imageAlt?: string; ld?: Record<string, unknown>[] }
+const {
+  title, description, noCanonical = false, noindex = false, image = '/og.jpg', ld = [],
+  imageAlt = 'Kids sort stones and tiles for a mosaic at Concrete Coyote, beside the words "We build community through creative projects." set as letter tiles.',
+} = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
+const home = path === '/';
+const fullTitle = home ? `${site.name} | Community art and Concrete Coyote Community Park, Colorado Springs` : `${title} | ${site.name}`;
+const canonical = new URL(path, Astro.site).href;
+const og = new URL(image, Astro.site).href;
+// Everything here is also on the page: the mission (home and About), and the
+// address, phone, email, and social links in the footer.
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  '@id': new URL('/#org', Astro.site).href,
+  name: site.name,
+  url: Astro.site?.href,
+  logo: new URL('/icon-512.png', Astro.site).href,
+  image: new URL('/og.jpg', Astro.site).href,
+  email: site.email,
+  telephone: site.tel,
+  description: site.mission,
+  slogan: site.what,
+  nonprofitStatus: 'Nonprofit501c3',
+  areaServed: 'Pikes Peak Region, Colorado',
+  address: { '@type': 'PostalAddress', streetAddress: site.street, addressLocality: site.city, addressRegion: site.region, postalCode: site.zip, addressCountry: 'US' },
+  sameAs: Object.values(site.social),
+};
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: Astro.site?.href, inLanguage: 'en', publisher: { '@id': org['@id'] } };
+const graph = home ? [org, website, ...ld] : [org, ...ld];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {!noCanonical && <link rel="canonical" href={canonical} />}
+    {(!indexable || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#403E3D" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/concrete-couch.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:alt" content={imageAlt} />
+    {image === '/og.jpg' && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
+    <meta name="twitter:card" content="summary_large_image" />
+    <script src={`/js/site.js?v=${jsv}`} defer></script>
+    <script type="application/ld+json" set:html={JSON.stringify(graph.length === 1 ? graph[0] : graph).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the main content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <nav class="dock" aria-label="Quick actions">
+      <a class="btn btn--pink" href={nav.donate.href}>{nav.donate.label}</a>
+      <a class="dock__link" href="/volunteer">Volunteer</a>
+      <a class="dock__link" href="/calendar">What's on</a>
+    </nav>
+  </body>
+</html>

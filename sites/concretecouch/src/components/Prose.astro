@@ -1,0 +1,8 @@
+---
+// Rendered Markdown from the CMS. It is cleaned first (src/lib/clean.ts): only
+// plain text markup survives, so nothing typed into the CMS can add a script,
+// a frame, a form, an event handler, or a link to an unsafe address.
+import { clean } from '../lib/clean';
+const html = clean(await Astro.slots.render('default'));
+---
+<Fragment set:html={html} />

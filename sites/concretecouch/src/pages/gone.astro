@@ -1,0 +1,17 @@
+---
+// Answered with 410 Gone for old addresses that were never Concrete Couch's
+// own content (template pages, a placeholder store) or are finished for good.
+// The list is docs/url-map.csv; scripts/finalize-output.mjs wires it up.
+import Base from '../layouts/Base.astro';
+import Tiles from '../components/Tiles.astro';
+import Actions from '../components/Actions.astro';
+---
+<Base title="This page is gone" description="This page was removed from the Concrete Couch site." noCanonical noindex>
+  <section class="status on-butter">
+    <div class="wrap">
+      <Tiles as="h1" class="wall__h" text="This page is gone." />
+      <p class="lede">It was removed when the site was rebuilt.</p>
+      <Actions button={{ label: "See what's on", href: '/calendar' }} links={[{ label: 'Programs', href: '/programs' }, { label: 'Projects', href: '/projects' }, { label: 'Home', href: '/' }]} />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Wall from '../components/Wall.astro';
+import Photo from '../components/Photo.astro';
+import Actions from '../components/Actions.astro';
+import { oldSite } from '../lib/site';
+---
+<Base title="The Sam Dunlap Wall of Inspiration" description="Five years in the making, the Sam Dunlap Wall of Inspiration is a community-built mosaic in Southeast Colorado Springs that honors Sam Dunlap and the neighborhood's leaders and youth." image="/og.jpg">
+  <Wall title="Sam Dunlap Wall of Inspiration" color="char" colors="pink pink cream cream lime" photo="volunteers-on-scaffold-at-wall" crumb={{ label: 'Projects', href: '/projects' }} lede="Five years in the making, the Sam Dunlap Wall of Inspiration is a community-built mosaic in Colorado Springs.">
+    <p>Below the Highway 24 Martin Luther King Jr Bypass, near the intersection of Circle Dr and Fountain Blvd, across from Amy's Donuts.</p>
+    <Actions pink button={{ label: 'Read about Sam Dunlap', href: '#sam' }} links={[{ label: 'News and the documentary, on the current site', href: oldSite('/sam-dunlap-wall-of-inspiration') }]} />
+  </Wall>
+
+  <section class="band on-cream step step--r">
+    <div class="wrap">
+      <Photo class="panorama" name="wall-of-inspiration-wide" sizes="(min-width: 1432px) 1320px, 92vw" />
+      <div class="grid band__grid band__grid--after">
+        <p class="lede col-left">This mosaic is a direct reflection of the people of Southeast Colorado Springs: capturing its leaders and youth, their values and insights to who they are at this time on a monumental scale.</p>
+        <div class="col-right copy">
+          <p>Thank you to the many, many volunteers who contributed time to this project!</p>
+          <p>This project was funded by John Adams Elementary School, community funding, and the State of Colorado in honor of Colorado's 150th anniversary as a state.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band on-butter step" id="sam" aria-labelledby="sam-h">
+    <div class="wrap grid band__grid">
+      <div class="col-left">
+        <h2 class="h" id="sam-h">Honoring Sam Dunlap</h2>
+        <Photo class="portrait" name="sam-dunlap-portrait" sizes="240px" />
+      </div>
+      <div class="col-right copy">
+        <p class="lede">This project commemorates the life and legacy of Sam Dunlap (1933 to 2019), a lifelong Colorado Springs resident whose service and leadership shaped generations.</p>
+        <p>Born on September 8, 1933, Sam overcame racial adversity to become a trailblazer in public service. In 1968, he became the area's first community liaison and later the first federal juvenile probation officer, dedicating his career to supporting and advocating for youth.</p>
+        <p>His impact extended beyond his profession. Sam fostered many children and adopted the first three he welcomed into his home. He co-founded Black Adults for Youth, served on local youth boards, and led the Samida House Group Center for Abused and Neglected Boys, providing mentorship, structure, and care to countless young people.</p>
+        <p>Sam was also a proud member of the Brown Bombers, the city's first all-Black championship semi-professional baseball team, where he earned the nickname "Youngster." He later coached multiple sports, including an all-girls drill team he described as both his most challenging and most rewarding experience. In 2014, the Brown Bombers were inducted into the Colorado Springs Sports Hall of Fame, one of his proudest moments.</p>
+        <p>His honors include "Outstanding Service to Youth" and the Col. F. Don Miller Sports Service Award. Above all, he was a devoted husband to his wife, Norma, and a loving father to their three sons. His legacy continues through the many lives he uplifted.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band on-pink step step--r" aria-labelledby="over-h">
+    <div class="wrap grid band__grid">
+      <div class="col-half copy">
+        <h2 class="h" id="over-h">Project Overview</h2>
+        <p>Developed over several years and launched in 2021, the project reflects a vision of art as a tool for connection, storytelling, and social impact. Inspired by Julie Keefe's Hello Neighbor Project, it centers youth voices while building relationships across generations.</p>
+        <p>The Wall of Inspiration expands on Sam Dunlap's legacy by highlighting both his story and the voices of present-day community leaders, primarily BIPOC individuals, who are making a lasting impact in Southeast Colorado Springs.</p>
+        <p>In partnership with local organizations, the project primarily served students at John Adams Elementary School. Through hands-on programming, youth learned clay and mosaic techniques while interviewing community leaders about their experiences, resilience, and contributions.</p>
+        <p>These interviews were transformed into photo tiles with selected quotes and installed on the wall, turning personal stories into a permanent, public celebration of community strength. By engaging with these stories, students begin to see themselves as future leaders and contributors.</p>
+      </div>
+      <div class="col-half copy">
+        <h2 class="h">Community Impact</h2>
+        <p>This project directly served Southeast Colorado Springs, an area facing systemic inequities, including limited access to arts education and youth programming. By providing free, sustained, arts-based learning led by professional teaching artists, the Wall of Inspiration fills a critical gap.</p>
+        <p>The project also fostered broader community involvement. Families, neighbors, and local leaders actively participated, sharing stories, supporting installation, and celebrating youth contributions. These moments build pride, strengthen identity, and deepen community connection.</p>
+        <p>In partnership with organizations like OneBodyENT, students engaged directly with mentors and role models, ensuring that the spirit of service embodied by Sam Dunlap continues to inspire future generations.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--last on-char step" aria-label="Photos of the wall being made">
+    <div class="wrap grid work">
+      <Photo class="photo--wide" name="community-group-at-wall-unveiling" sizes="(min-width: 900px) 880px, 92vw">Neighbors, kids, and families in front of the finished wall.</Photo>
+      <Photo name="miss-june-portrait-tile" position="50% 30%" sizes="(min-width: 900px) 430px, 92vw">Miss June's portrait tile, with her own words.</Photo>
+      <Photo name="installer-and-child-at-wall" position="50% 35%" sizes="(min-width: 900px) 430px, 92vw">Placing a tile.</Photo>
+      <Photo name="classroom-kids-with-portraits" sizes="(min-width: 900px) 430px, 92vw">Students with portrait panels.</Photo>
+      <Photo name="wall-of-inspiration-tiles-closeup" sizes="(min-width: 900px) 430px, 92vw">Portrait tiles, clouds, and color.</Photo>
+    </div>
+  </section>
+</Base>

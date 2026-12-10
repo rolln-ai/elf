@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Wall from '../components/Wall.astro';
+import Actions from '../components/Actions.astro';
+import { site } from '../lib/site';
+---
+<Base title="Ivywild Bear Sculpture" description="The Ivywild Bear Sculpture: a mosaic of Phil the bear, the Ivywild neighborhood mascot, made for and with the neighborhood at Ivywild Park in Colorado Springs.">
+  <Wall title="Ivywild Bear Sculpture" color="butter" photo="clay-tiles-couch-word" crumb={{ label: 'Projects', href: '/projects' }} lede="The Ivywild Bear Sculpture will be a piece of public art created for and with the neighborhood of Ivywild and contributes to the larger public art initiative in Colorado Springs.">
+    <Actions button={{ label: 'Email to get involved or sponsor', href: `mailto:${site.email}?subject=Ivywild%20Bear%20Sculpture` }} />
+  </Wall>
+  <section class="band band--last on-cream step step--r">
+    <div class="wrap grid band__grid">
+      <div class="col-a copy">
+        <p class="lede">The mosaic sculpture will be representative of Phil the bear, Ivywild's neighborhood mascot, reflecting the unique character and spirit of the Ivywild neighborhood.</p>
+        <p>The Ivywild Improvement Society (IIS) has been conceptualizing Ivywild as a designated Art District within Colorado Springs and implementing public art in Ivywild since approximately 2020. In 2020 IIS successfully completed the Ivywild Gateway Mural on Cheyenne Road and S. Cascade Avenue. In 2021, IIS successfully completed the Ivywild Park Gazebo mural. These mural projects were completed and designed by the residents of Ivywild.</p>
+        <p>IIS partnered with garden enthusiast Rob Lucey to develop the Ivywild Garden Art Toure (IGATE) with the goal that all donations and any fundraising for IGATE would be used to build or purchase a piece of public art for Ivywild. Ivywild is home to many types of artists and creative individuals. It is one of the original Colorado Springs neighborhoods with interesting history.</p>
+      </div>
+      <dl class="col-b facts">
+        <div><dt>Location</dt><dd>Ivywild Park<br />1660 Dorchester Dr<br />Colorado Springs, CO 80905</dd></div>
+        <div><dt>Support!</dt><dd>Email <a href={`mailto:${site.email}`}>{site.email}</a> for ways to get involved or sponsor!</dd></div>
+      </dl>
+    </div>
+  </section>
+</Base>

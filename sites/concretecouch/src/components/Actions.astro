@@ -1,0 +1,12 @@
+---
+// One solid button, then text links. Every block uses this, so buttons and
+// links share one height, one gap, and one baseline across the site.
+import { isExternal } from '../lib/site';
+interface Link { label: string; href: string }
+interface Props { button?: Link; links?: Link[]; pink?: boolean; class?: string }
+const { button, links = [], pink = false, class: cls = '' } = Astro.props;
+---
+<p class:list={['actions', cls]}>
+  {button && <a class:list={['btn', pink && 'btn--pink']} href={button.href}>{button.label}</a>}
+  {links.map((l) => <a class="link" href={l.href} rel={isExternal(l.href) && l.href.startsWith('http') ? 'noopener' : undefined}>{l.label}</a>)}
+</p>

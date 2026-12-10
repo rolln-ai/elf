@@ -1,0 +1,96 @@
+---
+// Projects: the pitch first, then how Concrete Couch works, what is in
+// progress, and a captioned wall of past work.
+import Base from '../layouts/Base.astro';
+import Wall from '../components/Wall.astro';
+import Photo from '../components/Photo.astro';
+import Actions from '../components/Actions.astro';
+import { site } from '../lib/site';
+const pdf = '/_files/ugd/1d3d49_a26ba91ecdbb48558304ee57b3f41f4e.pdf';
+// Past work from the current home page gallery. Captions say only what the photo shows.
+const past: [string, string, boolean?][] = [
+  ['mosaic-couch-sculpture', 'The mosaic couch.', true],
+  ['goose-mosaic-sculpture-in-park', 'A mosaic goose on a tiled plinth.'],
+  ['mosaic-dome-kiosk-plaza', 'A mosaic kiosk with a blue dome.'],
+  ['mosaic-serpent-bench-park', 'A serpent bench set with tiles.'],
+  ['sun-sculpture-lake-mountains', 'A sun sculpture on a lakeside path.', true],
+  ['norwood-mosaic-man-and-boy', 'A mosaic sign for Norwood.'],
+  ['clay-tile-curved-wall', 'A curved wall of hand-pressed clay tiles.'],
+  ['painted-plank-shed-carrot', 'A garden shed of painted planks.'],
+  ['kid-on-clay-wall-sculpture', 'A sculpted clay wall at a schoolyard.'],
+];
+const activities = [
+  ['Wood Construction', 'Using nails, hammers, and drills, create unique wood constructions and paint with tempera paint'],
+  ['Fast Dry Clay Creatures', 'Using Sculpe clay make creatures and paint with tempera'],
+  ['Collage Creations', 'Using glue, paint, scissors and cardboard and collage materials make a unique art piece'],
+  ['Adventure Ninja', 'Traverse the stumps, balance beams, teeter totters and ropes to survive the adventure! (BEST WITH TREES TO SET UP BY)'],
+  ['Food Fun', 'Learn food prep basics, like cleanliness and knife use, and make easy afterschool snack foods (roll ups, PBJ, salsa and chips, quesadillas)'],
+  ['The Clay Way', 'Make clay tiles for the Sam Dunlap Wall of Inspiration Project'],
+  ['Painting Pro', 'Using watercolors on special paper, create and learn new techniques'],
+  ['Wire Wonders', 'Make creatures using wire and pliers and other hand tools'],
+  ['Mobile Madness', 'Help make a group mobile using a variety of tools. Mobile will live at Concrete Coyote Community Park.'],
+  ['Sculpture Party', 'Help make a large scale group sculpture using a variety of tools. Sculpture will live at Concrete Coyote Community Park.'],
+];
+---
+<Base title="Projects" description="Pitch Concrete Couch a project: murals, mosaics, sculptures, garden beds, playgrounds, and benches built with your community. The first planning meeting is free.">
+  <Wall title="Projects" sub="Pitch us a Project!" color="cream" photo="installers-setting-tiles" lede="Concrete Couch is always looking for new projects! Be it murals, mosaics, sculptures, garden beds, playgrounds, benches, pretty much anything creative that can help build community.">
+    <p>We offer a FREE initial planning meeting. Interested in working with us? Please fill out our project planning sheet and we'll be in touch!</p>
+    <Actions button={{ label: 'Project planning sheet', href: '/project-planning-sheet' }} links={[{ label: 'PDF version', href: pdf }]} />
+  </Wall>
+
+  <section class="band on-pink step step--r" aria-labelledby="work-h">
+    <div class="wrap grid band__grid">
+      <div class="col-a copy">
+        <h2 class="h" id="work-h">How We Build Projects with Community Groups</h2>
+        <p class="lede">We work in a community; connect with a group of people; help connect them with others in their community; and do something amazing for a local park, school or public space.</p>
+        <p>On the way, people learn new skills, work with tools they've never used before and experience collaboration with others. And the result is something wonderful for the community to enjoy and for our participants to be proud of because they designed and built it.</p>
+      </div>
+      <div class="col-b copy">
+        <h3 class="h3">Who We Work With</h3>
+        <p>We work with all kinds of schools, all kinds of people, and all kinds of community groups. We also work with military families, sports teams, and garden/cooking/environmental/other clubs. We work with juvenile offenders, senior citizens, differently-abled adults, and people fulfilling community service hours.</p>
+        <h3 class="h3">Our Process</h3>
+        <p>When schools, neighborhood groups, organizations, agencies, or individuals need help, they come to us. We help coordinate, brainstorm, plan, educate and execute. With over twenty years' experience in transforming fanciful ideas into reality, and doing it in a fun, exciting, educational way, we can help.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band on-butter step" id="in-progress" aria-labelledby="prog-h">
+    <div class="wrap grid band__grid">
+      <div class="col-left">
+        <h2 class="h" id="prog-h">Projects in Progress &amp; Proposed Projects</h2>
+        <p class="lede">Projects that need help getting off the ground! Or into the ground?</p>
+      </div>
+      <ul class="col-right lines">
+        <li><h3 class="h3"><a href="/creative-builders-academy">Bus Roof Raise for Food to Power</a></h3><p>Since 2026, with the Creative Builders Academy.</p></li>
+        <li><h3 class="h3"><a href="/ivywild-bear">Ivywild Bear Sculpture</a></h3><p>A mosaic sculpture of Phil the bear, Ivywild's neighborhood mascot.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band on-char step step--r" id="past" aria-labelledby="past-h">
+    <div class="wrap">
+      <h2 class="h" id="past-h">Past Projects</h2>
+      <div class="grid work">
+        <Photo class="photo--wide" name="wall-of-inspiration-wide" sizes="(min-width: 900px) 880px, 92vw"><a href="/sam-dunlap-wall-of-inspiration">Sam Dunlap Wall of Inspiration</a>, 2021 to 2026.</Photo>
+        <Photo name="creek-tunnel-mural-panels" sizes="(min-width: 900px) 430px, 92vw"><a href="/focus-on-the-creek">Focus on the Creek</a>, 2025 to 2026.</Photo>
+        {past.map(([name, caption]) => <Photo name={name} sizes="(min-width: 900px) 430px, (min-width: 640px) 46vw, 92vw">{caption}</Photo>)}
+      </div>
+      <p class="lede work__more">Many many more not yet listed...</p>
+      <Actions pink button={{ label: 'Explore Past Projects', href: site.links.archive }} />
+    </div>
+  </section>
+
+  <section class="band band--last on-lime step" id="your-event" aria-labelledby="event-h">
+    <div class="wrap grid band__grid">
+      <div class="col-l4">
+        <h2 class="h" id="event-h">Bring Concrete Couch to your event!</h2>
+        <p class="lede">Bring Concrete Couch to your event for indoor or outdoor activities fun and educational for all ages!</p>
+        <p class="chips"><span class="chip">Half Day, $500</span><span class="chip chip--cream">Full Day, $1000</span></p>
+        <Actions button={{ label: 'Email us about your event', href: `mailto:${site.email}?subject=Bring%20Concrete%20Couch%20to%20our%20event` }} />
+      </div>
+      <ul class="col-r8 lines cols-2">
+        {activities.map(([name, text]) => <li><b>{name}.</b> {text}</li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

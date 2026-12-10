@@ -1,0 +1,64 @@
+---
+// About: the mission, the seven beliefs, and the history, in Concrete Couch's own sentences.
+import Base from '../layouts/Base.astro';
+import Wall from '../components/Wall.astro';
+import Tiles from '../components/Tiles.astro';
+import Actions from '../components/Actions.astro';
+import { site } from '../lib/site';
+import team from '../lib/team.json';
+const beliefs = [
+  ['Community matters', "It's what holds us together, but the places where community happens are disappearing. We want to create new ones and strengthen old places."],
+  ['Making things is fun work', "Creativity is a fundamental human force that connects us to who we are. When we make things, we're being our best selves."],
+  ['Junk is just raw material waiting for an idea', "You'd be amazed what we can do with a pile of stuff that's headed for the landfill."],
+  ['Every community has strengths, assets, and resources', 'We love discovering these resources and creating a venue for the sharing of skills, knowledge, tools, and ideas. Projects move forward and our communities grow stronger.'],
+  ['Sharing things with others makes people happier', "Sharing food, music, tools, materials and knowledge makes us all feel better about ourselves and our world. We're never happier than when we're sharing our gifts."],
+  ['People who feel valued contribute more', "We love watching what happens when a person is given a welder, an engaging project, new friends, and enthusiastic support. This is sheer magic, and it's what gets us out of bed in the morning."],
+  ['Getting dirty is liberating', 'Most of our best times involved dirt, dust, paint, glue and some kind of unidentified gunk (respirators where appropriate). We make a mess to make things functional and beautiful.'],
+];
+const num = ['one', 'two', 'three', 'four', 'five', 'six', 'seven'];
+---
+<Base title="About" description="Concrete Couch is a Colorado Springs nonprofit that has worked with kids and community groups since 2003 to create public art and build community. Its mission, seven core beliefs, and team.">
+  <Wall title="About" sub="We Build Community Through Creative Projects!" color="cream" photo="citizen-science-group-benches" lede={site.mission}>
+    <p>{site.legalLine}</p>
+  </Wall>
+
+  <section class="band on-pink step step--r" aria-labelledby="beliefs-h">
+    <div class="wrap grid band__grid">
+      <div class="col-head">
+        <h2 class="h" id="beliefs-h">Our 7 Core Beliefs</h2>
+        <p class="lede">We are what we believe in!</p>
+      </div>
+      <ol class="lines beliefs cols-2">
+        {beliefs.map(([name, text], i) => <li><Tiles class="beliefs__n" text={num[i]} /><div><h3 class="h3">{name}</h3><p>{text}</p></div></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band on-butter step" aria-labelledby="history-h">
+    <div class="wrap grid band__grid">
+      <div class="col-a">
+        <h2 class="h" id="history-h">Since 2003</h2>
+        <p class="lede">Concrete Couch is a 20+ year old nonprofit that has been working with kids and community groups to create and install many of Colorado's favorite public art sculptures and murals with the mission of building community, creating places, and sharing skills in order to facilitate positive human connection with each other and the physical world around us.</p>
+      </div>
+      <div class="col-b copy">
+        <p>For the last 20 + years we've been leading all sorts of creative builds all over the city, state, country, and world. From the giant mosaic pumpkin sculpture, to a permitted house and a commercial office to welded art fences to playgrounds and everything in between.</p>
+        <p>Concrete Couch owns Concrete Coyote Community Park, an almost 8 acre open space park and performance venue just SE of Downtown Colorado Springs.</p>
+        <Actions button={{ label: 'See past projects', href: '/projects#past' }} links={[{ label: 'Visit the park', href: '/concrete-coyote' }]} />
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--last on-char step step--r" aria-labelledby="team-h">
+    <div class="wrap grid band__grid">
+      <div class="col-l4">
+        <h2 class="h" id="team-h">Team</h2>
+        <p class="lede">And we're here because you believe in us.</p>
+        <p>And thank you to all of our supporting sponsors, donors, grantors, benefactors, matching employers, volunteers, community groups, employees, board members, fans, families, and FRIENDS, past, present and future! Without you none of this would be possible.</p>
+        <Actions pink button={{ label: 'Contact us', href: '/contact' }} />
+      </div>
+      <ul class="col-r8 lines cols-2">
+        {team.map((t) => <li><b>{t.name}.</b> {t.role}</li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

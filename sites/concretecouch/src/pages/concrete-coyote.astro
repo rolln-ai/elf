@@ -7,7 +7,7 @@ import Actions from '../components/Actions.astro';
 import EventRows from '../components/EventRows.astro';
 import { site } from '../lib/site';
 import { upcoming } from '../lib/events';
-const atPark = (await upcoming()).filter((e) => /concrete coyote/i.test(e.data.where)).slice(0, 5);
+const atPark = (await upcoming()).filter((e) => /concrete coyote/i.test(e.data.where));
 ---
 <Base title="Concrete Coyote Community Park" description="Concrete Coyote Community Park, 1100 S. Royer St., Colorado Springs: an almost 8 acre open-space park on Shooks Run with the Rocky Top Main Stage. Open dawn to dusk.">
   <Wall title="Concrete Coyote" sub="Community Park" color="lime" photo="kid-wheelbarrow-coyote-lot" daylight lede="Located at the edge of downtown Colorado Springs, the almost 8 acre Coyote Park is a unique natural open-space park.">
@@ -75,8 +75,12 @@ const atPark = (await upcoming()).filter((e) => /concrete coyote/i.test(e.data.w
       <div class="col-left">
         <h2 class="h" id="next-h">Next at the park</h2>
         <Actions button={{ label: 'See the full calendar', href: '/calendar' }} />
+        <Photo name="rocky-top-stage-band-daytime" sizes="(min-width: 900px) 540px, 92vw" />
       </div>
-      <div class="col-right"><EventRows events={atPark} /></div>
+      <div class="col-right">
+        <EventRows events={atPark} show={5} id="park-rows" />
+        <p class="rows__none" data-none="park-rows" hidden>New dates are on the <a href={site.links.calendar}>current Concrete Couch calendar</a>.</p>
+      </div>
     </div>
   </section>
 </Base>

@@ -8,7 +8,8 @@ import Photo from '../components/Photo.astro';
 import Actions from '../components/Actions.astro';
 import { site, oldSite } from '../lib/site';
 const credit = 'Photo: Captain Spacedog Productions';
-const stats = ['29 performances', '3 Days and nights', '$8000+ raised', '25 Causes supported', '40 Staff + Volunteers', '194 3 day passes', '140 Single day Tix', '7 Visual Installations', '8 Artisan vendors'];
+// Concrete Couch's own 2026 figures, in their order, set as one sentence (never as a row of big numbers).
+const numbers = '29 performances over 3 days and nights, $8000+ raised, 25 causes supported, 40 staff and volunteers, 194 3 day passes, 140 single day tix, 7 visual installations, and 8 artisan vendors.';
 const days: [string, string[]][] = [
   ['Friday, October 2', ['Chris Beasley', 'Ryedriego + The Nina Live', 'A-Mac and the Height', 'Kardiuh', 'Gio Chamba', 'luckydust']],
   ['Saturday, October 3', ['Yoga for Every Body, led by Kat Tudor', "Kids' Talent Show", 'Laura Goldhamer and the Rainbow Show', 'Couch Jam Band', 'KO Kelly + School of Rap', 'Pioneer Mother', 'Evie Valentine', 'Calico Moon', 'Allison Lorenzen', 'Sclerotia', 'Chrome Drones Electrofunk Superjam']],
@@ -24,11 +25,11 @@ const days: [string, string[]][] = [
 
   <section class="band on-pink step step--r" id="get-involved" aria-labelledby="in-h">
     <div class="wrap grid band__grid">
-      <div class="col-left">
+      <div class="col-head">
         <h2 class="h" id="in-h">Help shape Couchella 2027</h2>
         <p class="lede">Each form opens on the current Concrete Couch site.</p>
       </div>
-      <ul class="col-right lines">
+      <ul class="lines cols-2">
         <li id="volunteers"><h3 class="h3"><a href={oldSite('/couchella-volunteers')}>Volunteer Sign-up</a></h3><p>Volunteers will receive free entry to Couchella for all three days and a food voucher! Dates to be announced soon!</p></li>
         <li id="vendors"><h3 class="h3"><a href={oldSite('/couchella-vendors')}>Vendor Applications</a></h3><p>We have a number of vendor spots available and welcome a variety of mediums. Due to limited supplies we are asking vendors to provide their own tables and tents. Most booth spaces are roughly 10' x 10'. Vendor fees are $50 to participate. Concrete Couch is open to vendors of all ages!</p></li>
         <li id="performers"><h3 class="h3"><a href={oldSite('/couchella-performers')}>Perform with Us!</a></h3><p>The Performer Interest Form.</p></li>
@@ -43,7 +44,7 @@ const days: [string, string[]][] = [
     <div class="wrap">
       <h2 class="h" id="retro-h">Concrete Couchella 2026: Retrospective</h2>
       <p class="lede retro__lede">Thank you to all the bands, artists, vendors, volunteers, sponsors, and community members who made COUCHELLA such a success!</p>
-      <ul class="chips stats">{stats.map((s, i) => <li class:list={['chip', ['chip--pink', 'chip--lime', 'chip--cream'][i % 3]]}>{s}</li>)}</ul>
+      <p class="retro__numbers">{numbers}</p>
       <div class="grid work">
         <Photo class="photo--wide" name="couchella-band-painted-stage" sizes="(min-width: 900px) 880px, 92vw" credit={credit}>Patchwork Jack on the painted stage.</Photo>
         <Photo name="couchella-fire-performer" sizes="(min-width: 900px) 430px, 92vw" credit={credit} />
@@ -71,20 +72,20 @@ const days: [string, string[]][] = [
 
   <section class="band band--last on-cream step" aria-labelledby="faq-h">
     <div class="wrap grid band__grid">
-      <div class="col-left">
+      <div class="col-l4">
         <h2 class="h" id="faq-h">FAQ</h2>
         <p class="lede">From the 2026 festival.</p>
         <Actions button={{ label: 'Send feedback on 2026', href: oldSite('/couchella') }} />
       </div>
-      <dl class="col-right faq">
-        <dt>Is this an All Ages Event?</dt>
-        <dd>Absolutely! And, kids entry is free! There will be many kids activities including face painting, lantern making, park playing, dancing, talent show and more!</dd>
-        <dt>Are dogs allowed?</dt>
-        <dd>Dogs are allowed if they are well-behaved in a social setting with lots of people and perhaps some other dogs. Dogs need to stay leashed.</dd>
-        <dt>Will there be food at the festival?</dt>
-        <dd>Yes, there will be food trucks! Also feel free to bring a picnic and snacks!</dd>
-        <dt>Will there be drinks?</dt>
-        <dd>Yes, there will be drinks, kid-friendly, non-alcoholic, and alcoholic. Find the bar at Jeffy's Tea House near the stage.</dd>
+      <dl class="col-r8 faq cols-2">
+        <div><dt>Is this an All Ages Event?</dt>
+        <dd>Absolutely! And, kids entry is free! There will be many kids activities including face painting, lantern making, park playing, dancing, talent show and more!</dd></div>
+        <div><dt>Are dogs allowed?</dt>
+        <dd>Dogs are allowed if they are well-behaved in a social setting with lots of people and perhaps some other dogs. Dogs need to stay leashed.</dd></div>
+        <div><dt>Will there be food at the festival?</dt>
+        <dd>Yes, there will be food trucks! Also feel free to bring a picnic and snacks!</dd></div>
+        <div><dt>Will there be drinks?</dt>
+        <dd>Yes, there will be drinks, kid-friendly, non-alcoholic, and alcoholic. Find the bar at Jeffy's Tea House near the stage.</dd></div>
       </dl>
     </div>
   </section>

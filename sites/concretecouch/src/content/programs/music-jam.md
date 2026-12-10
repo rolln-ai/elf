@@ -3,7 +3,7 @@ title: "Music Jam"
 path: /programs/music-jam
 order: 9
 days: "Tuesdays"
-time: "5:30 PM to 7:00 PM"
+time: "5:30 to 7 PM"
 where: "Concrete Coyote"
 address: "1100 S. Royer St., Colorado Springs, CO 80903"
 summary: "Come make music, dance, and jam with us during our music jam!"

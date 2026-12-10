@@ -3,7 +3,7 @@ title: "First Saturday Citizen Science"
 path: /programs/citizen-science
 order: 5
 days: "First Saturdays"
-time: "10:00 A.M. to 1:00 P.M."
+time: "10 AM to 1 PM"
 where: "Concrete Coyote"
 address: "1100 S. Royer St., Colorado Springs, CO 80903"
 summary: "There is a scientist in all of us! Let's explore the world together!"

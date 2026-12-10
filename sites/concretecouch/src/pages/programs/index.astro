@@ -46,7 +46,7 @@ for (let i = 0; i < programs.length; i += 2) {
     <div class="wrap grid progs">
       {programs.map((p) => (
         <article class:list={['prog', wide.has(p.id) ? 'prog--wide' : half.has(p.id) ? 'prog--half' : 'prog--narrow', p.data.photo && 'prog--photo']} id={p.id} style={`--bg: var(--${p.data.color})`}>
-          {p.data.photo && <Photo name={p.data.photo} position={p.data.photoPosition} sizes="(min-width: 900px) 440px, 92vw" />}
+          {p.data.photo && <Photo name={p.data.photo} position={p.data.photoPosition} sizes={wide.has(p.id) ? '(min-width: 1432px) 880px, (min-width: 900px) 62vw, 92vw' : '(min-width: 900px) 440px, (min-width: 640px) 46vw, 92vw'} />}
           <div class="prog__text">
             <h2 class="h3"><a href={p.data.path}>{p.data.title}</a></h2>
             <p>{p.data.summary}</p>

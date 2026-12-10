@@ -3,7 +3,7 @@ title: "Build the Coyote"
 path: /programs/build-the-coyote
 order: 2
 days: "Tuesdays and Thursdays"
-time: "9:00 AM to 12:00 PM"
+time: "9 AM to 12 PM"
 where: "Concrete Coyote"
 address: "1100 S. Royer St., Colorado Springs, CO 80903"
 summary: "Help build our buildings at The Coyote."

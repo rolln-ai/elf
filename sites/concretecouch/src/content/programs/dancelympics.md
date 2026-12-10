@@ -3,7 +3,7 @@ title: "Dancelympics"
 path: /programs/dancelympics
 order: 12
 days: "Thursdays"
-time: "5:00 PM to 6:00 PM"
+time: "5 to 6 PM"
 where: "Concrete Coyote"
 address: "1100 S. Royer St., Colorado Springs, CO 80903"
 summary: "Dancelympics is where fitness meets fun!"

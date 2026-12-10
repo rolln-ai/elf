@@ -16,7 +16,7 @@ export async function getStaticPaths() {
 const { p } = Astro.props;
 const d = p.data;
 const { Content } = await render(p);
-const dates = (await upcoming(p.id)).slice(0, 8);
+const dates = await upcoming(p.id);
 const next = { pink: 'butter', lime: 'cream', butter: 'pink', cream: 'lime' }[d.color];
 ---
 <Base title={d.title} description={`${d.summary} ${d.days}${d.time ? `, ${d.time}` : ''}, ${d.where}.`}>
@@ -49,7 +49,8 @@ const next = { pink: 'butter', lime: 'cream', butter: 'pink', cream: 'lime' }[d.
         <Actions button={{ label: 'See the full calendar', href: '/calendar' }} />
       </div>
       <div class="col-right">
-        {dates.length > 0 && <EventRows events={dates} rsvp here={d.path} />}
+        {dates.length > 0 && <EventRows events={dates} rsvp here={d.path} show={8} id="dates-rows" />}
+        {dates.length > 0 && <p class="rows__none" data-none="dates-rows" hidden>New dates are on the <a href={site.links.calendar}>current Concrete Couch calendar</a>.</p>}
       </div>
     </div>
   </section>

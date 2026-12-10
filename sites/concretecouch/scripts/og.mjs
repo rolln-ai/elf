@@ -9,7 +9,9 @@ import fs from 'node:fs';
 const require = createRequire(new URL('../../../package.json', import.meta.url));
 const { chromium } = require('playwright');
 const base = process.argv[2] || 'http://localhost:41100';
-const photo = 'data:image/jpeg;base64,' + (await sharp('docs/photos/kids-tile-mosaic-under-tent-coyote.jpg').resize(1072, 330, { fit: 'cover', position: 'centre' }).jpeg({ quality: 88 }).toBuffer()).toString('base64');
+// The frame runs from just above the young woman's hair to below the children's
+// hands, at the photo's full width, so every face in it is whole.
+const photo = 'data:image/jpeg;base64,' + (await sharp('docs/photos/kids-tile-mosaic-under-tent-coyote.jpg').extract({ left: 0, top: 184, width: 2200, height: 862 }).resize(1072, 420).jpeg({ quality: 88 }).toBuffer()).toString('base64');
 const couch = 'data:image/svg+xml;base64,' + Buffer.from(fs.readFileSync('docs/photos/brand/flying-couch.svg', 'utf8').replace('<g>', '<g fill="#FFF9F2">')).toString('base64');
 let seed = 1100;
 const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
@@ -19,14 +21,14 @@ const html = `<!doctype html><meta charset="utf-8"><style>
 @font-face{font-family:B;src:url(${base}/fonts/bricolage-grotesque-latin.woff2);font-weight:300 800}
 *{margin:0;box-sizing:border-box}
 body{width:1200px;height:630px;background:#403E3D;color:#FFF9F2;position:relative;overflow:hidden;font-family:B}
-.mark{position:absolute;left:64px;top:30px;width:62px;height:46px}
-.name{position:absolute;left:140px;top:44px;font:400 26px/1 C;letter-spacing:.012em}
-h1{position:absolute;left:64px;top:104px;font:400 72px/1 C;letter-spacing:.012em;white-space:nowrap}
+.mark{position:absolute;right:64px;top:28px;width:62px;height:46px}
+.name{position:absolute;right:140px;top:42px;font:400 26px/1 C;letter-spacing:.012em}
+h1{position:absolute;left:64px;top:30px;font:400 72px/1 C;letter-spacing:.012em;white-space:nowrap}
 h1 span.l2{display:block;font-size:52px;margin-top:.1em}
 .w,.w i{display:inline-block;font-style:normal}
-.photo{position:absolute;left:64px;top:264px;width:1072px;height:330px;display:block}
-.patch{position:absolute;right:64px;top:240px;width:330px;background:#FF89C2;color:#111010;padding:20px 22px;font:500 21px/1.25 B;box-shadow:0 0 0 14px #403E3D}
-.since{position:absolute;left:64px;bottom:36px;background:#BADA55;color:#111010;padding:12px 20px;font:700 19px/1.2 B;box-shadow:0 0 0 14px #403E3D}
+.photo{position:absolute;left:64px;top:180px;width:1072px;height:420px;display:block}
+.patch{position:absolute;right:64px;top:156px;width:330px;background:#FF89C2;color:#111010;padding:20px 22px;font:500 21px/1.25 B;box-shadow:0 0 0 14px #403E3D}
+.since{position:absolute;left:64px;bottom:30px;background:#BADA55;color:#111010;padding:12px 20px;font:700 19px/1.2 B;box-shadow:0 0 0 14px #403E3D}
 </style><img class="mark" src="${couch}"><div class="name">concrete couch</div>
 <h1>${tiles([['we', '#FFF9F2'], ['build', '#FFF9F2'], ['community', '#FF89C2']])}<span class="l2">${tiles([['through', '#FFF9F2'], ['creative', '#BADA55'], ['projects.', '#FFF1CC']])}</span></h1>
 <img class="photo" src="${photo}">

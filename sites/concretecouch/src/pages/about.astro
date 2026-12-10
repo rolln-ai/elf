@@ -24,11 +24,11 @@ const num = ['one', 'two', 'three', 'four', 'five', 'six', 'seven'];
 
   <section class="band on-pink step step--r" aria-labelledby="beliefs-h">
     <div class="wrap grid band__grid">
-      <div class="col-left">
+      <div class="col-head">
         <h2 class="h" id="beliefs-h">Our 7 Core Beliefs</h2>
         <p class="lede">We are what we believe in!</p>
       </div>
-      <ol class="col-right lines beliefs">
+      <ol class="lines beliefs cols-2">
         {beliefs.map(([name, text], i) => <li><Tiles class="beliefs__n" text={num[i]} /><div><h3 class="h3">{name}</h3><p>{text}</p></div></li>)}
       </ol>
     </div>
@@ -36,11 +36,11 @@ const num = ['one', 'two', 'three', 'four', 'five', 'six', 'seven'];
 
   <section class="band on-butter step" aria-labelledby="history-h">
     <div class="wrap grid band__grid">
-      <div class="col-left">
+      <div class="col-a">
         <h2 class="h" id="history-h">Since 2003</h2>
-      </div>
-      <div class="col-right copy">
         <p class="lede">Concrete Couch is a 20+ year old nonprofit that has been working with kids and community groups to create and install many of Colorado's favorite public art sculptures and murals with the mission of building community, creating places, and sharing skills in order to facilitate positive human connection with each other and the physical world around us.</p>
+      </div>
+      <div class="col-b copy">
         <p>For the last 20 + years we've been leading all sorts of creative builds all over the city, state, country, and world. From the giant mosaic pumpkin sculpture, to a permitted house and a commercial office to welded art fences to playgrounds and everything in between.</p>
         <p>Concrete Couch owns Concrete Coyote Community Park, an almost 8 acre open space park and performance venue just SE of Downtown Colorado Springs.</p>
         <Actions button={{ label: 'See past projects', href: '/projects#past' }} links={[{ label: 'Visit the park', href: '/concrete-coyote' }]} />
@@ -50,13 +50,13 @@ const num = ['one', 'two', 'three', 'four', 'five', 'six', 'seven'];
 
   <section class="band band--last on-char step step--r" aria-labelledby="team-h">
     <div class="wrap grid band__grid">
-      <div class="col-left">
+      <div class="col-l4">
         <h2 class="h" id="team-h">Team</h2>
         <p class="lede">And we're here because you believe in us.</p>
         <p>And thank you to all of our supporting sponsors, donors, grantors, benefactors, matching employers, volunteers, community groups, employees, board members, fans, families, and FRIENDS, past, present and future! Without you none of this would be possible.</p>
         <Actions pink button={{ label: 'Contact us', href: '/contact' }} />
       </div>
-      <ul class="col-right lines">
+      <ul class="col-r8 lines cols-2">
         {team.map((t) => <li><b>{t.name}.</b> {t.role}</li>)}
       </ul>
     </div>

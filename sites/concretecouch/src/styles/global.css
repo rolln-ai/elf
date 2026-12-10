@@ -62,6 +62,7 @@ img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; }
+[hidden] { display: none !important; } /* a class that sets display must never bring a hidden row back */
 address { font-style: normal; }
 main { display: block; background: var(--cream); }
 main > section { overflow-x: clip; } /* loose tiles may tilt past the edge; clip keeps sticky working */
@@ -234,6 +235,8 @@ main > section { overflow-x: clip; } /* loose tiles may tilt past the edge; clip
 .junk__text p { max-width: 34rem; margin-top: 1rem; }
 .junk__text .lede { margin-top: 1.25rem; }
 .pile { position: relative; aspect-ratio: 1511 / 728; width: 100%; }
+/* The whole photo lies under the eighteen pieces, so the finished couch has no cracks. */
+.pile::before { content: ""; position: absolute; inset: 0; background: var(--couch) center / 100% 100% no-repeat; }
 .shard { position: absolute; inset: 0; background: var(--couch) center / 100% 100% no-repeat; }
 
 /* ---------- 3. ways ---------- */
@@ -258,7 +261,8 @@ main > section { overflow-x: clip; } /* loose tiles may tilt past the edge; clip
 .park__grid { row-gap: var(--g); margin-top: clamp(24px, 3vw, 40px); align-items: start; }
 .park__h { font-size: clamp(1.5rem, 2.6vw, 2.25rem); line-height: 1.05; font-weight: 800; letter-spacing: -.01em; }
 .park__h .tiles { display: block; font-size: clamp(2.5rem, 10.4vw, 5.6rem); letter-spacing: .012em; margin-bottom: .18em; }
-.park__text p { max-width: 36rem; margin-top: 1rem; }
+.park__text p, .park__more p { max-width: 36rem; margin-top: 1rem; }
+.park__more .actions { margin-top: 1.5rem; }
 .park__sign { --ar: 16 / 9; margin-top: var(--g); }
 
 /* ---------- 5. what's on ---------- */
@@ -271,6 +275,12 @@ main > section { overflow-x: clip; } /* loose tiles may tilt past the edge; clip
 /* event rows: the chip has its own column, so every title starts on one line */
 .rows li { display: grid; grid-template-columns: 7.4rem minmax(0, 1fr); column-gap: clamp(.9rem, 1.6vw, 1.5rem); align-items: center; padding: .9rem 0; }
 .rows li + li { border-top: 3px solid var(--ink); }
+/* A list can carry more dates than it shows. Rows marked "later" wait until an
+   earlier date has passed (/js/site.js moves the mark), so a list is never empty. */
+.rows li.later { display: none; }
+.rows li.first { border-top: 0; }
+.rows__none { font-weight: 700; }
+.rows__none a { text-underline-offset: .2em; }
 .rows .chip { text-align: center; padding-inline: .3rem; }
 .on-char .rows li + li { border-color: var(--cream); }
 .on-char .rows li:nth-child(4n+1) .chip, .on-char .rows li:nth-child(4n+4) .chip { background: var(--cream); color: var(--ink); }
@@ -292,10 +302,10 @@ main > section { overflow-x: clip; } /* loose tiles may tilt past the edge; clip
 .close__h { font-size: 11.6cqw; }
 .close__grid { row-gap: var(--g); margin-top: clamp(20px, 2.6vw, 36px); align-items: stretch; }
 .close__photo { --ar: 4 / 3; }
-.close__patch { padding: clamp(20px, 2.6vw, 36px); display: flex; flex-direction: column; }
-.close__patch .lede { font-weight: 800; font-size: clamp(1.6rem, 2.7vw, 2.4rem); line-height: 1.06; letter-spacing: -.02em; }
+.close__patch { padding: clamp(20px, 2.6vw, 36px); container-type: inline-size; }
+.close__patch .lede { font-weight: 800; font-size: clamp(1.9rem, 13.2cqi, 4rem); line-height: 1; letter-spacing: -.025em; text-wrap: balance; }
 .close__patch p + p { margin-top: 1rem; }
-.close__patch .actions { margin-top: auto; padding-top: 1.75rem; }
+.close__patch .actions { margin-top: 1.5rem; }
 .close__cap { font-size: 1.0625rem; max-width: 40rem; margin-top: .25rem; }
 
 /* ---------- footer ---------- */
@@ -364,12 +374,17 @@ main > section { overflow-x: clip; } /* loose tiles may tilt past the edge; clip
 /* on a phone the two columns are too narrow for the tiles to sit beside each line */
 @media (max-width: 639px) { .index small { display: none; } }
 .progs { row-gap: var(--g); }
-.prog { display: grid; grid-template-rows: auto 1fr; background: var(--bg, var(--cream)); color: var(--ink); --focus: var(--ink); scroll-margin-top: calc(var(--top) + 16px); }
-.prog .photo { --ar: 16 / 10; }
-.prog__text { padding: clamp(18px, 2.2vw, 30px); display: flex; flex-direction: column; }
+.prog { display: grid; grid-template-rows: auto; align-content: start; background: var(--bg, var(--cream)); color: var(--ink); --focus: var(--ink); scroll-margin-top: calc(var(--top) + 16px); }
+/* In a row of two patches the words end where they end, and the shorter
+   patch's photo grows to take up the difference. No patch is left half empty. */
+.prog--photo { grid-template-rows: 1fr auto; align-content: stretch; }
+.prog .photo { --pt: 62.5%; align-self: stretch; }
+.prog .photo::before { content: ""; display: block; padding-top: var(--pt); }
+.prog .photo picture { position: absolute; inset: 0; aspect-ratio: auto; }
+.prog__text { padding: clamp(18px, 2.2vw, 30px); }
 .prog__text p { margin-top: .6rem; }
 .prog__text .chips { margin-top: 1rem; }
-.prog__text .actions { margin-top: auto; padding-top: 1.25rem; }
+.prog__text .actions { margin-top: 1rem; }
 .prog h2 a { text-decoration: none; }
 .prog h2 a:hover { text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: .1em; }
 
@@ -398,6 +413,8 @@ main > section { overflow-x: clip; } /* loose tiles may tilt past the edge; clip
 .portrait { width: min(240px, 60%); --ar: 320 / 375; margin-top: 1.25rem; }
 .sign { --ar: 16 / 9; margin-top: 1.25rem; }
 .band__grid > .photo { --ar: 4 / 3; }
+.col-left > .photo { --ar: 4 / 3; margin-top: 1.5rem; }
+.col-head > .lede, .col-head > p { max-width: 40rem; }
 .work__more { margin-top: clamp(20px, 3vw, 32px); }
 .lines h3 + p { margin-top: .3rem; }
 .lines a, .facts a, .faq a, .prog__text > p a { font-weight: 700; text-underline-offset: .2em; }
@@ -407,16 +424,23 @@ main > section { overflow-x: clip; } /* loose tiles may tilt past the edge; clip
 .days .patch > p:not(.chips):not(.actions) { margin-top: .9rem; }
 .days .patch .rows { margin-top: 1rem; }
 .days .patch .actions { margin-top: auto; padding-top: 1.75rem; }
+/* A patch with fewer words than its neighbor takes a photo, which grows to fill the row. */
+.days .patch .photo { flex: 1 1 auto; margin-top: 1.25rem; }
+.days .patch .photo::before { content: ""; display: block; padding-top: 50%; }
+.days .patch .photo picture { position: absolute; inset: 0; aspect-ratio: auto; }
 .beliefs li { display: grid; grid-template-columns: 7.4rem minmax(0, 1fr); column-gap: clamp(.9rem, 1.6vw, 1.5rem); align-items: start; }
 .beliefs__n { font-size: 1.7rem; padding-top: .1em; }
-.stats { margin: 1.5rem 0 clamp(24px, 3vw, 40px); }
+.beliefs li { padding: .9rem 0; }
+@media (max-width: 479px) { .beliefs li { grid-template-columns: minmax(0, 1fr); row-gap: .35rem; } }
+.retro__numbers { margin: 1rem 0 clamp(24px, 3vw, 40px); max-width: 46rem; }
 .retro__lede { margin-top: 1rem; max-width: 46rem; }
 .lineup { margin-top: 1.25rem; }
 .faq dt { font-weight: 800; font-size: 1.25rem; line-height: 1.2; padding-top: .9rem; }
 .faq dt + dd { margin-top: .3rem; padding-bottom: .9rem; }
-.faq dd + dt { border-top: 3px solid currentColor; }
+.faq > div + div { border-top: 3px solid currentColor; }
 .cal__more { margin-top: clamp(24px, 3vw, 40px); }
 .work + .fine { margin-top: 1.25rem; }
+.h + .fine { margin-top: 1rem; max-width: 30rem; }
 
 /* status pages */
 .status { padding: var(--pad) 0; }
@@ -446,7 +470,11 @@ main > section { overflow-x: clip; } /* loose tiles may tilt past the edge; clip
   .park__photo { height: min(72vh, 50vw); }
   .park__photo picture { position: absolute; inset: 0; aspect-ratio: auto; }
   .park__grid { margin-top: 0; }
-  .park__grid > .park__text { grid-column: 1 / 7; grid-row: 1; padding-top: clamp(24px, 3vw, 40px); }
+  .park__grid > .park__text { grid-column: 1 / 8; grid-row: 1 / 3; padding-top: clamp(24px, 3vw, 40px); }
+  .park__grid > .park__more { grid-column: 8 / -1; grid-row: 2; }
+  .park__more p:first-child { margin-top: 0; }
+  .park__h .tiles { font-size: clamp(3rem, 7.2vw, 6.4rem); }
+  .park__text .lede { font-size: clamp(1.4rem, 2.3vw, 2rem); max-width: 34rem; margin-top: 1.25rem; }
   /* the real tile sign is set into the corner of the photo, with the same grout */
   .park__grid > .park__sign { grid-column: 8 / -1; grid-row: 1; margin-top: calc(-2 * var(--step)); position: relative; z-index: 1; box-shadow: 0 0 0 var(--g) var(--lime); }
 
@@ -454,12 +482,20 @@ main > section { overflow-x: clip; } /* loose tiles may tilt past the edge; clip
   .whatson__grid > .whatson__list { grid-column: 7 / -1; }
 
   .close__h { font-size: min(6.55cqw, 5.4rem); white-space: nowrap; }
-  .close__grid > .close__photo { grid-column: 1 / 8; }
+  /* the patch sets the height and the photo fills to match, so neither has a gap */
+  .close__grid > .close__photo { grid-column: 1 / 8; align-self: stretch; }
+  .close__photo::before { content: ""; display: block; padding-top: 62.5%; }
+  .close__photo picture { position: absolute; inset: 0; aspect-ratio: auto; }
   .close__grid > .close__patch { grid-column: 8 / -1; }
   .close__grid > .close__cap { grid-column: 1 / 8; }
 
-  .wall__grid > .wall__head { grid-column: 1 / 8; }
-  .wall__grid > .wall__photo { grid-column: 8 / -1; grid-row: 1; margin-top: 0; }
+  /* the photo starts on the column 9 line, which is where a step from the next band starts */
+  .wall__grid { align-items: stretch; }
+  .wall__grid > .wall__head { grid-column: 1 / 9; }
+  /* The head photo is square at least, and as tall as the head copy when that runs longer. */
+  .wall__grid > .wall__photo { grid-column: 9 / -1; grid-row: 1; margin-top: 0; aspect-ratio: auto; align-self: stretch; }
+  .wall__photo::before { content: ""; display: block; padding-top: 100%; }
+  .wall__photo picture { position: absolute; inset: 0; aspect-ratio: auto; }
   .wall--nophoto .wall__grid > .wall__head { grid-column: 1 / 11; }
   .band__grid > .col-a { grid-column: 1 / 8; }
   .band__grid > .col-b { grid-column: 8 / -1; }
@@ -467,11 +503,21 @@ main > section { overflow-x: clip; } /* loose tiles may tilt past the edge; clip
   .band__grid > .col-third { grid-column: span 4; }
   .band__grid > .col-left { grid-column: 1 / 6; }
   .band__grid > .col-right { grid-column: 7 / -1; }
+  /* a heading block over its list, and the list in two columns on the grid's middle line */
+  .band__grid > .col-head { grid-column: 1 / 9; }
+  .band__grid > .col-l4 { grid-column: 1 / 5; }
+  .band__grid > .col-r8 { grid-column: 5 / -1; }
+  .cols-2 { columns: 2; column-gap: var(--g); }
+  .cols-2 > * { break-inside: avoid; }
+  .lines.cols-2 > li, .faq.cols-2 > div { border-top: 3px solid currentColor; }
+  .facts.cols-2 > div { border-top: 3px solid currentColor; }
+  /* the shorter column of a band travels with the taller one */
+  .band__grid > :is(.col-left, .col-right, .col-a, .col-b, .col-l4, .col-r8) { position: sticky; top: calc(var(--top) + var(--g)); }
   .prog--wide { grid-column: span 8; }
   .prog--narrow { grid-column: span 4; }
   .prog--half { grid-column: span 6; }
-  .prog--wide.prog--photo { grid-template-rows: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 0; }
-  .prog--wide.prog--photo .photo picture { position: absolute; inset: 0; aspect-ratio: auto; }
+  .prog--wide .photo { --pt: 42.86%; }
+  .prog--wide .prog__text > p:not(.chips) { max-width: 40rem; }
   .work .photo { grid-column: span 4; }
   .work .photo--wide { grid-column: span 8; }
   .work .photo--wide { --ar: 8.24 / 3; } /* as tall as the 4:3 tiles beside it */
@@ -558,6 +604,10 @@ main > section { overflow-x: clip; } /* loose tiles may tilt past the edge; clip
     .junk { padding-top: 0; padding-bottom: var(--step); }
     .shard { animation: assemble cubic-bezier(.3, .1, .2, 1) both; }
     html .shard { animation-timeline: --junk; animation-range: contain calc(0% + var(--d)) contain calc(68% + var(--d)); }
+    /* once the last piece has landed, the joints close and the couch is whole */
+    @keyframes whole { from { opacity: 0; } to { opacity: 1; } }
+    .pile::before { animation: whole linear both; }
+    html .pile::before { animation-timeline: --junk; animation-range: contain 84% contain 97%; }
 
     /* C. Fifteen ways. Each line slides over and straightens beside "with us!",
           and the photo changes so words and picture agree (a tile laid over the last, no crossfade). */
@@ -637,6 +687,9 @@ main > section { overflow-x: clip; } /* loose tiles may tilt past the edge; clip
       }
       html .ways__list li { animation-timeline: view(block calc(50% + var(--top) / 2 - 3.2rem) calc(50% - var(--top) / 2 - 3.2rem)); }
       .ways__list li:is(:nth-child(4), :nth-child(8), :nth-child(10), :nth-child(13)) { view-timeline-inset: calc(50% + var(--top) / 2 - 3.2rem) calc(50% - var(--top) / 2 - 3.2rem); }
+      /* The band is taller than one line, so the next line enters it while this one is
+         still docked. Wait until the line itself is nearly docked before laying its photo over. */
+      html .ways__photos .photo:nth-child(n+2) { animation-range: cover 34% cover 50%; }
     }
   }
 }

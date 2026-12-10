@@ -5,18 +5,21 @@
 // /js/site.js hides a row the day after, even if the site has not been rebuilt.
 import { getCollection } from 'astro:content';
 import { chipDate, timeRange } from '../lib/dates';
-interface Props { events: any[]; rsvp?: boolean; summary?: boolean; here?: string }
-const { events, rsvp = false, summary = false, here = '' } = Astro.props;
+// `show` is how many rows are on screen at once. The list can hold more: the
+// rest wait (class "later") and move up as earlier dates pass, so a list that
+// shows four never runs dry between builds. `id` lets an empty-state line find the list.
+interface Props { events: any[]; rsvp?: boolean; summary?: boolean; here?: string; show?: number; id?: string }
+const { events, rsvp = false, summary = false, here = '', show, id } = Astro.props;
 const paths = new Map((await getCollection('programs')).map((p) => [p.id, p.data.path]));
 ---
-<ul class="rows press-chips">
-  {events.map((e) => {
+<ul class="rows press-chips" id={id} data-show={show}>
+  {events.map((e, i) => {
     const page = e.data.program && paths.get(e.data.program);
     const meta = [timeRange(e.data.start, e.data.end), e.data.where].filter(Boolean).join(', ');
     const own = page && page === here; // on a program's own page the date is what matters, not the name again
     const link = rsvp && e.data.rsvp && <a href={e.data.rsvp}>{e.data.tickets ? 'Buy tickets' : 'RSVP'}<span class="vh"> for {e.data.title}, {chipDate(e.data.start)}</span></a>;
     return (
-      <li data-until={(e.data.end ?? e.data.start).slice(0, 10)} data-park={/concrete coyote/i.test(e.data.where) ? '' : undefined} data-open={e.data.tickets ? undefined : ''}>
+      <li class={show && i >= show ? 'later' : undefined} data-until={(e.data.end ?? e.data.start).slice(0, 10)} data-park={/concrete coyote/i.test(e.data.where) ? '' : undefined} data-open={e.data.tickets ? undefined : ''}>
         <span class="chip">{chipDate(e.data.start)}</span>
         {own ? (
           <p class="rows__name rows__name--own">{meta || e.data.title}{link && <span class="rows__meta">{link}</span>}</p>

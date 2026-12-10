@@ -4,12 +4,13 @@ import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Wall from '../components/Wall.astro';
 import Actions from '../components/Actions.astro';
+import Photo from '../components/Photo.astro';
 import EventRows from '../components/EventRows.astro';
 import { site, oldSite } from '../lib/site';
 import { upcoming } from '../lib/events';
 const vol = (await getEntry('programs', 'voluntopia'))!.data;
 const build = (await getEntry('programs', 'build-the-coyote'))!.data;
-const volDates = (await upcoming('voluntopia')).slice(0, 3);
+const volDates = await upcoming('voluntopia');
 ---
 <Base title="Volunteer" description="Volunteer with Concrete Couch in Colorado Springs: Voluntopia on Saturdays, Build the Coyote on Tuesdays and Thursdays, community service hours, internships, and Couchella.">
   <Wall title="Volunteer" color="pink" photo="raising-a-wall-frame" lede="We always have projects and activities for volunteers to work on at Concrete Coyote. This is also an opportunity to earn community service hours.">
@@ -23,13 +24,15 @@ const volDates = (await upcoming('voluntopia')).slice(0, 3);
         <p class="chips"><span class="chip">{vol.days}</span></p>
         <h2 class="h"><a href={vol.path}>{vol.title}</a></h2>
         <p>{vol.description}</p>
-        {volDates.length > 0 && <EventRows events={volDates} rsvp here={vol.path} />}
+        {volDates.length > 0 && <EventRows events={volDates} rsvp here={vol.path} show={3} id="voluntopia-rows" />}
+        {volDates.length > 0 && <p class="rows__none" data-none="voluntopia-rows" hidden>New dates are on the <a href={site.links.calendar}>current Concrete Couch calendar</a>.</p>}
         <Actions button={{ label: 'Voluntopia details', href: vol.path }} />
       </article>
       <article class="col-half patch on-butter" id="build-the-coyote">
         <p class="chips"><span class="chip">{build.days}</span><span class="chip chip--pink">{build.time}</span></p>
         <h2 class="h"><a href={build.path}>{build.title}</a></h2>
         <p>{build.description}</p>
+        <Photo name="two-builders-jigsaw-outdoors" sizes="(min-width: 900px) 560px, 88vw" />
         <Actions button={{ label: 'Build the Coyote details', href: build.path }} />
       </article>
     </div>
@@ -37,11 +40,11 @@ const volDates = (await upcoming('voluntopia')).slice(0, 3);
 
   <section class="band band--last on-cream step" aria-labelledby="more-h">
     <div class="wrap grid band__grid">
-      <div class="col-left">
+      <div class="col-head">
         <h2 class="h" id="more-h">More ways to help</h2>
         <p class="lede">There are many ways to get involved with Concrete Couch!</p>
       </div>
-      <ul class="col-right lines">
+      <ul class="lines cols-2">
         <li id="service-hours"><h3 class="h3">Community service hours</h3><p>Volunteering at Concrete Coyote is also an opportunity to earn community service hours. Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p></li>
         <li><h3 class="h3">At the park</h3><p><a href="/programs/environmental-restoration-program">Environmental Restoration Program</a> and <a href="/programs/trail-building">Trail Building</a>.</p></li>
         <li id="internships"><h3 class="h3">Summer Camp Internships</h3><p>Our summer camp interns are ages 16 and older, and over the course of our camps they learn skills in: teaching, organization, communication, basic construction, clay, masonry, and more! Concrete Couch hosts around 10-15 interns each year. First-year interns are unpaid and returning interns earn a stipend over the summer. Email <a href="mailto:caitlin@concretecouch.org">caitlin@concretecouch.org</a> for more information.</p></li>

@@ -1,6 +1,6 @@
 # Redirect check
 
-Checked 2026-12-10 against https://elf-concretecouch.vercel.app. Source: `docs/url-map.csv`, which lists every URL in concretecouch.org's sitemaps (pages, Wix Events registration pages, store products and categories, blog posts, and member profiles) and the three PDFs its pages link to.
+Checked 2026-12-10 against https://concretecouch.elf.rolln.ai. Source: `docs/url-map.csv`, which lists every URL in concretecouch.org's sitemaps (pages, Wix Events registration pages, store products and categories, blog posts, and member profiles) and the three PDFs its pages link to.
 
 | Measure | Count |
 | --- | --- |
@@ -20,4 +20,4 @@ No redirect lands on the home page.
 
 An event registration page goes to the page for its program, project, or festival, where upcoming dates are listed. A one-off event that is over and has no page to carry it answers 410, and so do the Wix template pages, the placeholder store, the three generic blog posts, and member profiles. The reason for each is in the notes column of the map.
 
-Rerun: `node scripts/check-redirects.mjs https://elf-concretecouch.vercel.app`
+Rerun: `node scripts/check-redirects.mjs https://concretecouch.elf.rolln.ai`

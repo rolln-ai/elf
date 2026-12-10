@@ -109,7 +109,7 @@ vercel deploy --prebuilt --prod --scope rolln
 
 | Deployed | Commit | Deployment |
 | --- | --- | --- |
-| DEPLOY_ROW |
+| 2026-12-10 | [`446bacb`](https://github.com/rolln-ai/elf/commit/446bacb1f0590b3dfb0c9eff84a3d343b6ec4fc7) | [elf-concretecouch-d9wxhlkhd-rolln.vercel.app](https://vercel.com/rolln/elf-concretecouch/6sxtNWfZDFJb4uAhCwnf57RUfrbh) (production, `dpl_6sxtNWfZDFJb4uAhCwnf57RUfrbh`; serves https://concretecouch.elf.rolln.ai/ and https://elf-concretecouch.vercel.app/). Vercel records the commit with no dirty flag, and the 30 live pages match the build from that commit byte for byte |
 
 Commits after that one change only `docs/`, this file, and the README.
 
@@ -198,7 +198,7 @@ Each of these answers 410 (gone) unless a redirect is named. The reason for each
 ## Fixed
 
 - The phone's first screen is a photo, the headline, and the mission. It was a GIVE! logo and about 100 words.
-- The home page is about 6,800 px tall on desktop. It was about 13,000 px.
+- The home page is about 6,600 px tall on desktop. It was about 13,000 px.
 - Volunteer is in the menu. The header and phone dock hold Donate, Volunteer, and What's on.
 - The two donate paths are explained side by side.
 - Past dates no longer show as upcoming, even if the site is not rebuilt for weeks (`pnpm check:dates` tests it with the browser clock moved forward).
@@ -243,7 +243,7 @@ These are Concrete Couch's to decide. None was fixed inside a quote.
 
 ## Before and after
 
-The before and after captures for the hub are made by the orchestrator thread (`pnpm capture concretecouch before|after <url>`) and live in the hub's `src/content/days/concretecouch/captures/`. This build's own evidence is in [docs/evidence/](docs/evidence/): the home page at 1440 and 390, first screen and full page with reduced motion, and seven screens mid-scroll with motion on.
+The before and after captures for the hub are made by the orchestrator thread (`pnpm capture concretecouch before|after <url>`) and live in the hub's `src/content/days/concretecouch/captures/`. This build's own evidence is in [docs/evidence/](docs/evidence/): the home page at 1440 and 390, first screen and full page with reduced motion, and seven screens mid-scroll with motion on. The captures taken after the review fixes, one or more per finding, are in [docs/evidence/fixes/](docs/evidence/fixes/).
 
 ## Domain and search (cutover)
 
@@ -256,17 +256,23 @@ The before and after captures for the hub are made by the orchestrator thread (`
 
 ## Checks
 
+Run on Dec 10, 2026 against https://concretecouch.elf.rolln.ai/, on the deployment recorded under [Deploy](#deploy).
+
 | Check | Result |
 | --- | --- |
-| Copy check and link check | `pnpm build`: 32 pages, 0 findings, 1,687 internal links, 0 problems |
-| Redirects | 694 of 694, 0 failures ([docs/redirect-check.md](docs/redirect-check.md)) |
+| Guards, copy check, and link check | `pnpm build`: the hostile-input test of the cleaner, the link rules, and the sign-in locks passes; 32 pages, 0 copy findings; 1,785 internal links and 564 outside addresses, 0 problems |
+| Dependencies | `pnpm audit`: no known vulnerabilities |
+| Redirects | 694 of 694, 0 failures, 0 chains, and 694 of 694 with `X-Robots-Tag` ([docs/redirect-check.md](docs/redirect-check.md)) |
+| Past dates | With the browser clock at Dec 14 and at Jan 3, no past row shows and every list is full, on the home page, Concrete Coyote, Volunteer, two program pages, and the Calendar (`pnpm check:dates`) |
 | axe-core 4.11.1 | 0 violations at any impact on 31 pages at 390 and 1440 ([docs/evidence/axe.json](docs/evidence/axe.json)) |
 | Lighthouse 12.8.2, mobile, home | 100 performance, 100 accessibility, and 100 best practices on three runs. SEO is 69 only because of `is-crawlable`: the demo is noindexed on purpose ([docs/evidence/lighthouse-mobile-home.json](docs/evidence/lighthouse-mobile-home.json)) |
-| Sideways scroll and cut-off text | None on 30 pages at 320, 390, 768, 1024, and 1440 (`pnpm check:overflow`) |
+| Sideways scroll and cut-off text | None on 30 pages at 320, 390, 768, 1024, and 1440, clipped containers included (`pnpm check:overflow`) |
 | Console errors and failed requests | None on 31 pages at 390 and 1440 |
-| Status and noindex | All 30 pages and `/admin` answer 200 without sign-in, with the robots meta tag and the `X-Robots-Tag` header |
+| Status and noindex | All 30 pages and `/admin` answer 200 without sign-in, with the robots meta tag and `X-Robots-Tag: noindex, nofollow`, on both `concretecouch.elf.rolln.ai` and `elf-concretecouch.vercel.app`. The 404, the 410s, the 301s, and the two sign-in routes (503) carry the header too |
 | Home page words | 432 (`pnpm words`) |
 
 ## Design and security reviews
 
-See [docs/design-review.md](docs/design-review.md). The brand rationale and the builder's own checks are filled in. The separate design review and the security review (`docs/security-review.md`) had not run when this was written.
+- [docs/design-review.md](docs/design-review.md): the brand rationale, the builder's passes, and the separate design review. Its 13 findings are answered one by one in the Resolution column: 12 fixed, and one (the code link) resolved by merging this branch to main before the preview link goes out.
+- [docs/security-review.md](docs/security-review.md): the security review. Its 9 findings each have a fix status. The one to act on before turning CMS sign-in on is CC-01: use a GitHub App installed on the content repository only (see [Own the CMS and auth](#own-the-cms-and-auth)).
+- Still open after both: the map key that was in the old site's pages is redacted in `docs/crawl/` but remains in this branch's earlier commits (CC-09).

@@ -1,0 +1,55 @@
+---
+// What's on: every upcoming event, grouped by week. Events come from
+// src/content/events (CMS: "Events"). A passed event is left out of the build,
+// and /js/site.js hides it the day after even if the site was not rebuilt.
+// The filter is CSS only (:has), so it works without JavaScript.
+import Base from '../layouts/Base.astro';
+import Wall from '../components/Wall.astro';
+import Actions from '../components/Actions.astro';
+import EventRows from '../components/EventRows.astro';
+import { site } from '../lib/site';
+import { upcoming } from '../lib/events';
+import { weekOf } from '../lib/dates';
+const events = await upcoming();
+const weeks = [...new Map(events.map((e) => [weekOf(e.data.start).key, weekOf(e.data.start).label])).entries()];
+---
+<Base title="What's on" description="Upcoming Concrete Couch events and programs in Colorado Springs, week by week: volunteer days, classes, music, poetry, and skill shares at Concrete Coyote Community Park and beyond.">
+  <Wall title="What's on" sub="Find Yourself at an Upcoming Couch Event" color="butter" photo="rocky-top-stage-band-daytime" lede="Most listings are free, all-ages, and don't require any sort of reservation.">
+    <p>Our mission is to build community through creative projects, and we can't do that without your participation.</p>
+  </Wall>
+
+  <section class="band on-cream step step--r cal" aria-labelledby="cal-h">
+    <div class="wrap">
+      <h2 class="vh" id="cal-h">Upcoming events</h2>
+      <fieldset class="filter">
+        <legend>Show</legend>
+        <label><input type="radio" name="f" id="f-all" checked /> Everything</label>
+        <label><input type="radio" name="f" id="f-park" /> At Concrete Coyote</label>
+        <label><input type="radio" name="f" id="f-open" /> No ticket needed</label>
+      </fieldset>
+      <div class="weeks" id="weeks">
+        {weeks.map(([key, label]) => (
+          <div data-group>
+            <h3>{label}</h3>
+            <EventRows events={events.filter((e) => weekOf(e.data.start).key === key)} rsvp summary />
+          </div>
+        ))}
+      </div>
+      <p class="lede" data-none="weeks" hidden={events.length > 0}>No events are listed right now. Call <a href={`tel:${site.tel}`}>{site.phone}</a> to ask what is coming up.</p>
+      <p class="fine cal__more">RSVP and ticket links open the current Concrete Couch calendar, which also lists later dates. <a href={site.links.calendar}>Open the current calendar</a></p>
+    </div>
+  </section>
+
+  <section class="band band--last on-pink step" aria-labelledby="book-h">
+    <div class="wrap grid band__grid">
+      <div class="col-left">
+        <h2 class="h" id="book-h">Want to book Coyote Park for your own program or event?</h2>
+        <p class="lede">We'd love to help.</p>
+        <Actions button={{ label: 'Email us', href: `mailto:${site.email}?subject=Booking%20Coyote%20Park` }} links={[{ label: 'About the park', href: '/concrete-coyote#book' }]} />
+      </div>
+      <div class="col-right copy">
+        <p>Need a class or workshop for your group? We do that, too! Our place or yours. Just email <a href={`mailto:${site.email}`}>{site.email}</a> with your hopes and/or dreams.</p>
+      </div>
+    </div>
+  </section>
+</Base>

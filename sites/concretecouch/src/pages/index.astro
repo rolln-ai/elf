@@ -1,0 +1,120 @@
+---
+// Home: "Set by hand". Six blocks on one twelve-column grid (global.css).
+// The words come from src/content/settings/home.json (CMS: "Home page").
+import '../styles/shards.css';
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Tiles from '../components/Tiles.astro';
+import Photo from '../components/Photo.astro';
+import Actions from '../components/Actions.astro';
+import EventRows from '../components/EventRows.astro';
+import { site, home } from '../lib/site';
+import { photos, alts } from '../lib/photos';
+import { upcoming } from '../lib/events';
+
+const couch = await getImage({ src: photos['mosaic-couch-sculpture'], width: 1511, format: 'webp', quality: 70 });
+const next = (await upcoming()).slice(0, home.whatson.count);
+// The photo beside the fifteen lines changes as the lines pass (see global.css, "Fifteen ways").
+const ways = ['teacher-and-kids-at-mosaic-wall', 'rocky-top-stage-band-daytime', 'field-trip-kids-backpacks-coyote', 'skill-share-table', 'two-builders-jigsaw-outdoors'];
+const full = '(min-width: 1432px) 1320px, 92vw';
+---
+<Base title={site.name} description="Concrete Couch works with kids and community groups in Colorado Springs to create public art, build community, and look after Concrete Coyote Community Park. Volunteer, pitch a project, or see what's on.">
+
+  <section class="hero on-char" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero__grid">
+        <Photo class="hero__photo" name={home.hero.photo} priority sizes={full} />
+        <h1 class="hero__h" id="hero-h">
+          <Tiles class="hero__l1" text={home.hero.line1} colors="cream cream pink" />
+          <Tiles class="hero__l2" text={home.hero.line2} colors="cream lime butter" />
+        </h1>
+        <div class="hero__patch on-pink">
+          <p class="hero__mission">{site.mission}</p>
+          <Actions button={home.hero.button} links={home.hero.links} />
+        </div>
+        <p class="hero__since">{site.since}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="junk on-cream step step--r" id="projects" aria-labelledby="junk-h">
+    <div class="junk__track">
+      <div class="wrap grid junk__stage">
+        <div class="junk__text">
+          <h2 class="h junk__h" id="junk-h"><Tiles text={home.junk.tile} press /> {home.junk.rest}</h2>
+          <p class="lede">{home.junk.lede}</p>
+          <p>{home.junk.text}</p>
+          <Actions button={home.junk.button} links={home.junk.links} />
+        </div>
+        <div class="pile" role="img" aria-label={alts['mosaic-couch-sculpture']} style={`--couch: url(${couch.src})`}>
+          {Array.from({ length: 18 }, () => <span class="shard" />)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ways on-pink step" id="ways" aria-labelledby="ways-h">
+    <div class="wrap">
+      <div class="ways__head">
+        <h2 class="h" id="ways-h">{home.ways.title}</h2>
+        <p class="lede">{home.ways.lede}</p>
+      </div>
+      <div class="ways__body">
+        <div class="ways__stage">
+          <div class="ways__photos">
+            {ways.map((name, i) => <Photo name={name} sizes={i ? '(min-width: 1000px) 330px, 46vw' : '(min-width: 1000px) 660px, 92vw'} position={name.startsWith('field-trip') ? '50% 20%' : undefined} />)}
+          </div>
+          <Tiles as="p" class="ways__us" text={home.ways.us} />
+        </div>
+        <ul class="ways__list">
+          {home.ways.lines.map((line) => <li>{line}</li>)}
+        </ul>
+      </div>
+      <Actions button={home.ways.button} />
+    </div>
+  </section>
+
+  <section class="park on-lime step step--r" id="park" aria-labelledby="park-h">
+    <div class="wrap">
+      <Photo class="park__photo daylight" name="kid-wheelbarrow-coyote-lot" sizes={full} />
+      <div class="grid park__grid">
+        <Photo class="park__sign" name="concrete-coyote-mosaic-sign-hoops" sizes="(min-width: 900px) 540px, 92vw" />
+        <div class="park__text">
+          <h2 class="park__h" id="park-h"><Tiles text={home.park.tile} press /> {home.park.rest}</h2>
+          <p class="lede">{home.park.lede}</p>
+          <p>{site.hours} <a class="nowrap" href={site.map}>{site.street}</a></p>
+          <p>{home.park.volunteer}</p>
+          <Actions button={home.park.button} links={home.park.links} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="whatson on-butter step" id="whats-on" aria-labelledby="on-h">
+    <div class="wrap grid whatson__grid">
+      <div class="whatson__text">
+        <Tiles as="h2" class="whatson__h" id="on-h" text={home.whatson.title} press />
+        <p>{home.whatson.text}</p>
+        <Actions button={home.whatson.button} />
+      </div>
+      <div class="whatson__list">
+        <EventRows events={next} />
+      </div>
+    </div>
+  </section>
+
+  <section class="close on-char step step--r" id="donate" aria-labelledby="close-h">
+    <div class="wrap">
+      <Tiles as="h2" class="close__h" id="close-h" text={home.close.title} colors="pink cream lime" press />
+      <div class="grid close__grid">
+        <Photo class="close__photo" name="volunteers-and-dog-at-mosaic-wall" sizes="(min-width: 900px) 760px, 92vw" />
+        <div class="close__patch on-pink">
+          <p class="lede">{home.close.lede}</p>
+          <p>{home.close.text}</p>
+          <Actions button={home.close.button} links={home.close.links} />
+        </div>
+        <p class="close__cap">{home.close.caption} <a href={home.close.captionLink.href}>{home.close.captionLink.label}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

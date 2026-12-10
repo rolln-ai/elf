@@ -1,0 +1,82 @@
+---
+// The park: where it is, when it is open, the stage, the creek, and how to book it.
+import Base from '../layouts/Base.astro';
+import Wall from '../components/Wall.astro';
+import Photo from '../components/Photo.astro';
+import Actions from '../components/Actions.astro';
+import EventRows from '../components/EventRows.astro';
+import { site } from '../lib/site';
+import { upcoming } from '../lib/events';
+const atPark = (await upcoming()).filter((e) => /concrete coyote/i.test(e.data.where)).slice(0, 5);
+---
+<Base title="Concrete Coyote Community Park" description="Concrete Coyote Community Park, 1100 S. Royer St., Colorado Springs: an almost 8 acre open-space park on Shooks Run with the Rocky Top Main Stage. Open dawn to dusk.">
+  <Wall title="Concrete Coyote" sub="Community Park" color="lime" photo="kid-wheelbarrow-coyote-lot" daylight lede="Located at the edge of downtown Colorado Springs, the almost 8 acre Coyote Park is a unique natural open-space park.">
+    <p>{site.hours}</p>
+    <Actions button={{ label: 'Open the map', href: site.map }} links={[{ label: 'Volunteer at the park', href: '/volunteer' }]} />
+  </Wall>
+
+  <section class="band on-cream step step--r" aria-labelledby="find-h">
+    <div class="wrap grid band__grid">
+      <div class="col-left">
+        <h2 class="h" id="find-h">Find the park</h2>
+        <Photo class="sign" name="concrete-coyote-mosaic-sign-hoops" sizes="(min-width: 900px) 520px, 92vw" />
+      </div>
+      <dl class="col-right facts">
+        <div><dt>Address</dt><dd><a href={site.map}>{site.street}, {site.city}, {site.region} {site.zip}</a><br />Near Downtown off S Royer St between Fountain Blvd and Las Vegas St.</dd></div>
+        <div><dt>Open</dt><dd>{site.hours}</dd></div>
+        <div><dt>Phone</dt><dd><a href={`tel:${site.tel}`}>{site.phone}</a> ({site.phoneWord})</dd></div>
+        <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band on-pink step" id="stage" aria-labelledby="stage-h">
+    <div class="wrap grid band__grid">
+      <Photo class="col-a" name="rocky-top-stage-orchestra-shade-sails" sizes="(min-width: 900px) 760px, 92vw" />
+      <div class="col-b copy">
+        <h2 class="h" id="stage-h">Rocky Top Main Stage</h2>
+        <p class="lede">Come jam, listen, or perform at Rocky Top Main Stage.</p>
+        <p>We host a range of events from weekly jam sessions, to concerts, to multi-day music festivals.</p>
+        <p>To request a private rental or to propose a performance or event, email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+        <Actions links={[{ label: 'Music Jam', href: '/programs/music-jam' }, { label: 'Concrete Couchella', href: '/couchella' }]} />
+      </div>
+    </div>
+  </section>
+
+  <section class="band on-butter step step--r" id="shooks-run" aria-labelledby="creek-h">
+    <div class="wrap grid band__grid">
+      <div class="col-left copy">
+        <h2 class="h" id="creek-h">Shooks Run</h2>
+        <p class="lede">The park has access to riparian ecosystem via Shooks Run.</p>
+        <p>Focus on the Creek put ten mural panels under the historic stone bridge, along with a science kiosk.</p>
+        <Actions links={[{ label: 'Environmental Restoration Program', href: '/programs/environmental-restoration-program' }, { label: 'Trail Building', href: '/programs/trail-building' }, { label: 'Focus on the Creek', href: '/focus-on-the-creek' }]} />
+      </div>
+      <Photo class="col-right" name="shooks-run-creek-stone-bridge" sizes="(min-width: 900px) 650px, 92vw" />
+    </div>
+  </section>
+
+  <section class="band on-char step" id="book" aria-labelledby="book-h">
+    <div class="wrap grid band__grid">
+      <div class="col-left">
+        <h2 class="h" id="book-h">Want to book Coyote Park for your own program or event?</h2>
+        <p class="lede">We'd love to help.</p>
+        <Actions pink button={{ label: 'Email us to book the park', href: `mailto:${site.email}?subject=Booking%20Coyote%20Park` }} />
+      </div>
+      <ul class="col-right lines">
+        <li><b>Classes and workshops.</b> Need a class or workshop for your group? We do that, too! Our place or yours.</li>
+        <li><b>Team-Building.</b> Join us at Concrete Coyote for a variety of team building activities for your company or group.</li>
+        <li><b>Private rentals and performances.</b> To request a private rental or to propose a performance or event, email us.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--last on-lime step step--r" aria-labelledby="next-h">
+    <div class="wrap grid band__grid">
+      <div class="col-left">
+        <h2 class="h" id="next-h">Next at the park</h2>
+        <Actions button={{ label: 'See the full calendar', href: '/calendar' }} />
+      </div>
+      <div class="col-right"><EventRows events={atPark} /></div>
+    </div>
+  </section>
+</Base>

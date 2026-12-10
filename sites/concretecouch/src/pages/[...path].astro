@@ -1,0 +1,56 @@
+---
+// One page per program (src/content/programs, CMS: "Programs"). Each keeps the
+// address it has on the current site. Dates come from the events collection,
+// so a date that has passed is never shown.
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Wall from '../components/Wall.astro';
+import Actions from '../components/Actions.astro';
+import EventRows from '../components/EventRows.astro';
+import { site } from '../lib/site';
+import { upcoming } from '../lib/events';
+
+export async function getStaticPaths() {
+  return (await getCollection('programs')).map((p) => ({ params: { path: p.data.path.slice(1) }, props: { p } }));
+}
+const { p } = Astro.props;
+const d = p.data;
+const { Content } = await render(p);
+const dates = (await upcoming(p.id)).slice(0, 8);
+const next = { pink: 'butter', lime: 'cream', butter: 'pink', cream: 'lime' }[d.color];
+---
+<Base title={d.title} description={`${d.summary} ${d.days}${d.time ? `, ${d.time}` : ''}, ${d.where}.`}>
+  <Wall title={d.title} color={d.color} photo={d.photo} position={d.photoPosition} lede={d.summary} crumb={{ label: 'Programs', href: '/programs' }}>
+    <p class="chips"><span class="chip">{d.days}</span>{d.time && <span class="chip chip--cream">{d.time}</span>}</p>
+    {d.status && <p class="wall__status">{d.status}</p>}
+    <Actions button={d.button ?? (dates.length ? { label: 'See upcoming dates', href: '#dates' } : { label: "See what's on", href: '/calendar' })} />
+  </Wall>
+
+  <section class:list={['band', `on-${next}`, 'step', 'step--r']}>
+    <div class="wrap grid band__grid">
+      <div class="col-a copy">
+        <p class="lede">{d.description}</p>
+        <Content />
+        {d.funder && <p class="fine">{d.funder}</p>}
+      </div>
+      <dl class="col-b facts">
+        <div><dt>When</dt><dd>{d.days}{d.time && `, ${d.time}`}</dd></div>
+        <div><dt>Where</dt><dd>{d.where}{d.address && <><br />{d.map ? <a href={d.map}>{d.address}</a> : d.address === `${site.street}, ${site.city}, ${site.region} ${site.zip}` ? <a href={site.map}>{d.address}</a> : d.address}</>}</dd></div>
+        <div><dt>Questions</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band band--last on-char step" id="dates" aria-labelledby="dates-h">
+    <div class="wrap grid band__grid">
+      <div class="col-left">
+        <h2 class="h" id="dates-h">Upcoming dates</h2>
+        <p class="lede">{dates.length ? 'Each RSVP link opens that date on the current Concrete Couch calendar.' : 'No dates are listed right now.'}</p>
+        <Actions button={{ label: 'See the full calendar', href: '/calendar' }} />
+      </div>
+      <div class="col-right">
+        {dates.length > 0 && <EventRows events={dates} rsvp here={d.path} />}
+      </div>
+    </div>
+  </section>
+</Base>

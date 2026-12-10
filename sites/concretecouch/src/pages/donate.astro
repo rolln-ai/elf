@@ -1,0 +1,44 @@
+---
+// Donate: the two ways to give, one sentence each. Both open where the money
+// is handled today (HANDOFF.md, "Forms and embeds").
+import Base from '../layouts/Base.astro';
+import Wall from '../components/Wall.astro';
+import Actions from '../components/Actions.astro';
+import { site } from '../lib/site';
+---
+<Base title="Donate" description="Give to Concrete Couch, a Colorado Springs 501(c)3: a one time, monthly, or yearly gift on the donation form, or a gift through the GIVE! campaign.">
+  <Wall title="Donate" sub="Now is ALWAYS the best time to make a donation!" color="pink" photo="volunteers-and-dog-at-mosaic-wall" lede="Your gifts help us pay all the expenses that go into planning and administering our classes, workshops, camps, activities and other programs.">
+    <p>Whether you use our services directly or just want to help us provide them for free to those in need, we appreciate your generous gifts.</p>
+  </Wall>
+
+  <section class="band on-char step step--r" aria-label="Two ways to give">
+    <div class="wrap grid band__grid days">
+      <article class="col-half patch on-cream">
+        <p class="chips"><span class="chip">One time</span><span class="chip chip--pink">Monthly</span><span class="chip chip--lime">Yearly</span></p>
+        <h2 class="h">Give on the donation form</h2>
+        <p class="lede">Choose $50, $100, $200, $1,000, or another amount, once or on a schedule, on Concrete Couch's own form.</p>
+        <Actions button={{ label: 'Open the donation form', href: site.links.donateForm }} />
+      </article>
+      <article class="col-half patch on-lime">
+        <p class="chips"><span class="chip">GIVE!</span></p>
+        <h2 class="h">Give through the GIVE! campaign</h2>
+        <p class="lede">Every donor helps! Every donation counts! Give on Concrete Couch's page in the GIVE! campaign.</p>
+        <Actions button={{ label: 'Open the GIVE! campaign page', href: site.links.give }} />
+      </article>
+    </div>
+  </section>
+
+  <section class="band band--last on-butter step" aria-labelledby="other-h">
+    <div class="wrap grid band__grid">
+      <div class="col-left">
+        <h2 class="h" id="other-h">Other ways to give</h2>
+      </div>
+      <ul class="col-right lines">
+        <li><b>Materials Donations and Sponsorship.</b> Email <a href={`mailto:${site.email}`}>{site.email}</a>.</li>
+        <li><b>Couchella.</b> Help us pack this next year with awesome free Concrete Couch programs, events, and public art builds. <a href={site.links.zeffy}>Give on the Couchella Zeffy page</a>.</li>
+        <li><b>Your time.</b> <a href="/volunteer">Volunteer with us</a>.</li>
+      </ul>
+      <p class="col-left fine">{site.legalLine}</p>
+    </div>
+  </section>
+</Base>

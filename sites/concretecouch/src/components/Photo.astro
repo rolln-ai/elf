@@ -1,0 +1,30 @@
+---
+// One of Concrete Couch's own photos (docs/photos), as AVIF and WebP at
+// responsive sizes with one JPEG for old browsers. Photos are tiles in the
+// wall, so their corners are square.
+import { getImage } from 'astro:assets';
+import { photos, alts } from '../lib/photos';
+interface Props { name: string; alt?: string; sizes?: string; priority?: boolean; class?: any; position?: string; credit?: string }
+const { name, alt, sizes = '(min-width: 900px) 640px, 92vw', priority = false, class: cls = '', position, credit } = Astro.props;
+const src = photos[name];
+if (!src) throw new Error(`Photo not found: ${name}`);
+const text = alt ?? alts[name];
+if (text === undefined) throw new Error(`Photo has no description in src/lib/photos.ts: ${name}`);
+const widths = [480, 720, 1000, 1400, 2000].filter((w) => w <= src.width);
+if (!widths.length) widths.push(src.width);
+const set = async (format: 'avif' | 'webp', quality: number) =>
+  (await Promise.all(widths.map(async (w) => `${(await getImage({ src, width: w, format, quality })).src} ${w}w`))).join(', ');
+const avif = await set('avif', 50);
+const webp = await set('webp', 62);
+const fallback = await getImage({ src, width: Math.min(1000, src.width), format: 'jpg', quality: 70 });
+---
+<figure class:list={['photo', cls]}>
+  <picture>
+    <source type="image/avif" srcset={avif} sizes={sizes} />
+    <source type="image/webp" srcset={webp} sizes={sizes} />
+    <img src={fallback.src} alt={text} width={src.width} height={src.height}
+      loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async"
+      style={position ? `object-position: ${position}` : undefined} />
+  </picture>
+  {(Astro.slots.has('default') || credit) && <figcaption><slot />{credit && <span class="credit">{credit}</span>}</figcaption>}
+</figure>

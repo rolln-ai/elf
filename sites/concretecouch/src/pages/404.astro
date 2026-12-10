@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Tiles from '../components/Tiles.astro';
+import Actions from '../components/Actions.astro';
+---
+<Base title="Page not found" description="That page is not on the Concrete Couch site." noCanonical noindex>
+  <section class="status on-pink">
+    <div class="wrap">
+      <Tiles as="h1" class="wall__h" text="Nothing here yet!" />
+      <p class="lede">We couldn't find that page. It may have moved when the site was rebuilt.</p>
+      <Actions button={{ label: "See what's on", href: '/calendar' }} links={[{ label: 'Programs', href: '/programs' }, { label: 'Projects', href: '/projects' }, { label: 'Home', href: '/' }]} />
+    </div>
+  </section>
+</Base>

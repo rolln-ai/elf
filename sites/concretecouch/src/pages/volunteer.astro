@@ -1,0 +1,55 @@
+---
+// Volunteer: the two regular volunteer days side by side, then the other ways.
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Wall from '../components/Wall.astro';
+import Actions from '../components/Actions.astro';
+import EventRows from '../components/EventRows.astro';
+import { site, oldSite } from '../lib/site';
+import { upcoming } from '../lib/events';
+const vol = (await getEntry('programs', 'voluntopia'))!.data;
+const build = (await getEntry('programs', 'build-the-coyote'))!.data;
+const volDates = (await upcoming('voluntopia')).slice(0, 3);
+---
+<Base title="Volunteer" description="Volunteer with Concrete Couch in Colorado Springs: Voluntopia on Saturdays, Build the Coyote on Tuesdays and Thursdays, community service hours, internships, and Couchella.">
+  <Wall title="Volunteer" color="pink" photo="raising-a-wall-frame" lede="We always have projects and activities for volunteers to work on at Concrete Coyote. This is also an opportunity to earn community service hours.">
+    <p>If you're interested in volunteering with Concrete Couch, individually or with a group, please contact: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+    <Actions button={{ label: 'Email us about volunteering', href: `mailto:${site.email}?subject=Volunteering` }} />
+  </Wall>
+
+  <section class="band on-char step step--r" aria-label="Regular volunteer days">
+    <div class="wrap grid band__grid days">
+      <article class="col-half patch on-lime" id="voluntopia">
+        <p class="chips"><span class="chip">{vol.days}</span></p>
+        <h2 class="h"><a href={vol.path}>{vol.title}</a></h2>
+        <p>{vol.description}</p>
+        {volDates.length > 0 && <EventRows events={volDates} rsvp here={vol.path} />}
+        <Actions button={{ label: 'Voluntopia details', href: vol.path }} />
+      </article>
+      <article class="col-half patch on-butter" id="build-the-coyote">
+        <p class="chips"><span class="chip">{build.days}</span><span class="chip chip--pink">{build.time}</span></p>
+        <h2 class="h"><a href={build.path}>{build.title}</a></h2>
+        <p>{build.description}</p>
+        <Actions button={{ label: 'Build the Coyote details', href: build.path }} />
+      </article>
+    </div>
+  </section>
+
+  <section class="band band--last on-cream step" aria-labelledby="more-h">
+    <div class="wrap grid band__grid">
+      <div class="col-left">
+        <h2 class="h" id="more-h">More ways to help</h2>
+        <p class="lede">There are many ways to get involved with Concrete Couch!</p>
+      </div>
+      <ul class="col-right lines">
+        <li id="service-hours"><h3 class="h3">Community service hours</h3><p>Volunteering at Concrete Coyote is also an opportunity to earn community service hours. Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p></li>
+        <li><h3 class="h3">At the park</h3><p><a href="/programs/environmental-restoration-program">Environmental Restoration Program</a> and <a href="/programs/trail-building">Trail Building</a>.</p></li>
+        <li id="internships"><h3 class="h3">Summer Camp Internships</h3><p>Our summer camp interns are ages 16 and older, and over the course of our camps they learn skills in: teaching, organization, communication, basic construction, clay, masonry, and more! Concrete Couch hosts around 10-15 interns each year. First-year interns are unpaid and returning interns earn a stipend over the summer. Email <a href="mailto:caitlin@concretecouch.org">caitlin@concretecouch.org</a> for more information.</p></li>
+        <li id="artists"><h3 class="h3">Artist in Residency</h3><p>We bring artists in for 1-2 week stints working and staying at Concrete Couch. We host four Artists in Residence per year. Artists earn a stipend of $500 for one week or $1000 for two weeks. Projects should have a community element. Interested in applying? Email <a href="mailto:info@concretecouch.org">info@concretecouch.org</a>.</p></li>
+        <li id="couchella"><h3 class="h3">Couchella</h3><p>Couchella 2027. Volunteers will receive free entry to Couchella for all three days and a food voucher! Dates to be announced soon! <a href={oldSite('/couchella-volunteers')}>Volunteer sign-up, on the current site</a>.</p></li>
+        <li id="opportunities"><h3 class="h3">Opportunities</h3><p>Help teach a skill share activity, summer internships, artist residencies, instructors, jobs. <a href="/second-saturday-skill-share">Sustainability Skill Share</a>.</p></li>
+        <li><h3 class="h3">Before you come</h3><p>Read the <a href="/waiver">Concrete Couch liability waiver</a>.</p></li>
+      </ul>
+    </div>
+  </section>
+</Base>

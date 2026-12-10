@@ -1,0 +1,30 @@
+---
+// Header: the flying couch and the name in letter tiles, five text links, one
+// solid Donate, and a menu for the rest (a plain <details>, no JavaScript
+// needed). On phones the links move into the menu, and the dock at the bottom
+// of the screen holds Donate, Volunteer, and What's on.
+import Tiles from './Tiles.astro';
+import { nav, site } from '../lib/site';
+const path = Astro.url.pathname.replace(/\.html$/, '');
+const here = (href: string) => (path === href || path.startsWith(href + '/') ? 'page' : undefined);
+---
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="/" aria-label={`${site.name}, home`}>
+      <img src="/flying-couch.svg" alt="" width="54" height="40" />
+      <span class="brand__name tiles" aria-hidden="true" set:html={site.name.toLowerCase()} />
+    </a>
+    <nav class="nav" aria-label="Main">
+      {nav.main.map((l) => <a class="nav__link" href={l.href} aria-current={here(l.href)}>{l.label}</a>)}
+      <a class="btn btn--pink btn--small" href={nav.donate.href}>{nav.donate.label}</a>
+      <details class="menu">
+        <summary><span class="menu__narrow">Menu</span><span class="menu__wide">More</span></summary>
+        <ul class="menu__panel">
+          {nav.main.map((l) => <li class="in-bar"><a href={l.href} aria-current={here(l.href)}>{l.label}</a></li>)}
+          <li class="in-bar"><a href={nav.donate.href} aria-current={here(nav.donate.href)}>{nav.donate.label}</a></li>
+          {nav.more.map((l) => <li><a href={l.href} aria-current={here(l.href)}>{l.label}</a></li>)}
+        </ul>
+      </details>
+    </nav>
+  </div>
+</header>

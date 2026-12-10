@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Wall from '../components/Wall.astro';
+import Photo from '../components/Photo.astro';
+import Actions from '../components/Actions.astro';
+import { oldSite } from '../lib/site';
+const panels = [
+  ['Wildlife at Coyote', 'Sarah Bedell and Steve Wood'], ['Visions from Nova', 'Kai Gaynor and Tashina Three Sticks'], ['Love', 'Jantzen Peake'],
+  ['Hillside Neighborhood', 'Hillside Advisory Team and Community'], ['RISE Southeast', 'RISE Southeast YAC and Community'], ['Creek Life', 'Fountain Creek Watershed District'],
+  ['Echoes of Conejos', 'Juan Morales'], ['Constellations of Self', 'Inside Out Youth Services'], ['Our Fantasy Dream Park', 'John Adams Elementary and Community'], ['Seed Poem', 'B-side, Colorado College'],
+];
+---
+<Base title="Focus on the Creek" description="Focus on the Creek: ten mural panels under the historic stone bridge at Concrete Coyote Community Park, with creek restoration, a science kiosk, and a youth summer camp.">
+  <Wall title="Focus on the Creek" color="lime" photo="creek-tunnel-mural-panels" crumb={{ label: 'Projects', href: '/projects' }} lede={`The "Focus on the Creek" project at Concrete Coyote Community Park aimed to enhance Lower Shooks Run Creek's ecological health, improve safety along the Legacy Loop Trail, and foster community pride through mural, educational programs, a science kiosk, a youth summer camp, and volunteer opportunities.`}>
+    <Actions button={{ label: 'Event overview document (PDF)', href: '/_files/ugd/1d3d49_2220db62cf904d44a1c3fe3da90568fc.pdf' }} links={[{ label: 'News and the video, on the current site', href: oldSite('/focus-on-the-creek') }]} />
+  </Wall>
+
+  <section class="band on-cream step step--r" aria-labelledby="panels-h">
+    <div class="wrap grid band__grid">
+      <div class="col-left copy">
+        <h2 class="h" id="panels-h">Mural Panels</h2>
+        <p>The mural is a compilation of 10 sign board panels, each painted by a different artist/group of artists and installed under the historic stone bridge. These panels illustrate various aspects of the local community, highlighting whatever is important to that artist/group of artists and inviting in diverse perspectives and stories. Combined, they tell an illustrative and bright collective story of the multitudes of Colorado Springs.</p>
+        <p>The art-making was both the entry-point for participants, a chance for creative self-expression and collaboration, a point of pride and success as a publicly installed mural, an homage to the local history and ecology, and a reason to return and care for the area into the future. This project combined the arts with nature and science to benefit both our community and ecosystem for the better.</p>
+        <p class="fine">This project was funded by Arts in Society Colorado Art Grant and Draper Commons. Video by David Chavez, Maxxed Out Films.</p>
+      </div>
+      <ul class="col-right lines">
+        {panels.map(([name, by]) => <li><b>"{name}"</b> by {by}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--last on-char step" aria-label="Photos of Focus on the Creek">
+    <div class="wrap grid work">
+      <Photo class="photo--wide" name="shooks-run-creek-stone-bridge" sizes="(min-width: 900px) 880px, 92vw">Shooks Run and the historic stone bridge.</Photo>
+      <Photo name="painting-mural-panel-under-bridge" sizes="(min-width: 900px) 430px, 92vw">Painting a panel under the bridge.</Photo>
+      <Photo name="rise-southeast-panel-artists" sizes="(min-width: 900px) 430px, 92vw">The "RISE Southeast" panel.</Photo>
+      <Photo name="science-kiosk-coyote" sizes="(min-width: 900px) 430px, 92vw">The science kiosk.</Photo>
+      <Photo name="group-in-front-of-creek-mural" sizes="(min-width: 900px) 430px, 92vw">A finished panel.</Photo>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,3266 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^.+\\.vercel\\.app$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^concretecouch\\.elf\\.rolln\\.ai$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "missing": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?concretecouch\\.org$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), usb=(), browsing-topics=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        }
+      ]
+    },
+    {
+      "source": "/((?!admin(?:/|$)|api/(?:auth|callback)(?:/|$)|media/uploads/).*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/media/uploads/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox"
+        }
+      ]
+    },
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com https://*.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://api.github.com https://github.com; frame-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/js/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(flying-couch\\.svg|og\\.jpg|apple-touch-icon\\.png|favicon-32\\.png|icon-512\\.png)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-02-06-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-at-concrete-coyote-2026-09-27-18-00{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/construction-camp{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-06-30-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/sustainability-skill-share-2027-05-08-19-00{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-06-21-09-00{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-06-16-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-04-04-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-05-23-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/after-camp-july-6th-to-july-9th-performance{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-09-05-10-00-1{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-04-17-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-08-16-09-00-1{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/bus-roof-raise-for-food-to-power-free-2026-07-23-15-30{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-09-22-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-08-20-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/trail-building-2026-07-22-15-00{/}?",
+      "destination": "/programs/trail-building",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-06-13-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-07-20-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-thursdays-2026-06-11-12-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-1-2027-01-27-15-30{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-07-22-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/fab-lab-7{/}?",
+      "destination": "/programs/fab-lab",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/build-the-coyote-2026-05-28-09-00{/}?",
+      "destination": "/programs/build-the-coyote",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/3-day-pass-concrete-couchella-music-and-arts-fest-2026{/}?",
+      "destination": "/couchella",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/trail-building{/}?",
+      "destination": "/programs/trail-building",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-10-03-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-06-20-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-11-26-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-at-concrete-coyote-3{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-09-26-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/mosaic-camp{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-06-27-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-every-saturday-from-9-am-12-pm-4{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-2026-07-18-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-2026-06-20-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/request-to-share-a-skill-our-sustainability-skill-shares-2026-09-12-20-30{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-10-03-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-07-04-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-04-18-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/creative-builders-academy-welding-metalwork-carpentry-bus-renovation-for-food-to-power-10{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-06-29-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/mosaic-installation-session-free-volunteers-wanted-6{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/sustainability-skill-share-2026-06-13-09-00{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-every-saturday-from-9-am-12-pm-7{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/build-the-coyote-2026-07-21-09-00{/}?",
+      "destination": "/programs/build-the-coyote",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/trail-building-2026-07-29-15-00{/}?",
+      "destination": "/programs/trail-building",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/sam-dunlap-wall-of-inspiration-final-few-sessions-mosaic-tiling-and-grouting-session-free-volunteers-wanted-1{/}?",
+      "destination": "/sam-dunlap-wall-of-inspiration",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-04-16-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/1st-saturday-citizen-science-2{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/fab-lab-2026-06-24-15-30{/}?",
+      "destination": "/programs/fab-lab",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2027-01-07-17-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/fab-lab-2{/}?",
+      "destination": "/programs/fab-lab",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/mosaic-installation-on-site-2026-05-12-13-00{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-11-13-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-1-2027-01-06-15-30{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-2026-09-05-18-00{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-7{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-07-11-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/bus-roof-raise-for-food-to-power-free{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-5{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-at-concrete-coyote-2026-11-22-18-00{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-06-25-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-06-23-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-08-30-09-00-1{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-07-18-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-12-26-17-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-05-09-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-07-18-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/mosaic-installation-session-free-volunteers-wanted-13{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-1-2027-01-13-15-30{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-07-25-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/mosaic-installation-session-free-volunteers-wanted-3{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-at-concrete-coyote-2026-09-20-18-00{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/creative-builders-sponsorship-inquiry-form-2026-09-19-09-00{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-03-06-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-erp-2026-06-03-15-00{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-05-16-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/fab-lab-2026-07-01-15-30{/}?",
+      "destination": "/programs/fab-lab",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/trail-building-2026-08-05-15-00{/}?",
+      "destination": "/programs/trail-building",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-05-26-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/sustainability-skill-share-2026-12-12-19-00{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-06-06-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-10-27-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-11-20-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-2026-05-24-18-00{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-09-10-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-thursdays-2026-07-02-12-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/build-the-coyote-2026-07-09-09-00{/}?",
+      "destination": "/programs/build-the-coyote",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/creative-builders-sponsorship-inquiry-form{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-03-27-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-1-2027-02-10-15-30{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-05-09-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-erp-2026-06-10-15-00{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-03-07-10-00-1{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-12-01-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/the-nina-live-open-platform-song-workshopping-7{/}?",
+      "destination": "/calendar",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/1st-saturday-citizen-science-3{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-tuesdays-2026-07-28-12-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/trail-building-5{/}?",
+      "destination": "/programs/trail-building",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/trail-building-6{/}?",
+      "destination": "/programs/trail-building",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/fab-lab-2026-06-10-15-30{/}?",
+      "destination": "/programs/fab-lab",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/creative-builders-academy-welding-metalwork-carpentry-bus-renovation-for-food-to-power-7{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-07-23-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-09-13-09-00-2{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-10-10-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-09-19-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-07-17-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-04-02-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-05-15-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-08-30-09-00{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/bus-roof-raise-for-food-to-power-free-2026-08-22-09-00{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/trail-building-3{/}?",
+      "destination": "/programs/trail-building",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-at-concrete-coyote-2026-10-18-18-00{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-mondays-2026-06-22-12-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-10-08-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-05-08-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-11-21-13-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyote-pups-camp-campamento-coyotito-ages-5-9-con-espanol-2026-06-15-09-00{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-2026-06-21-18-00{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/mosaic-installation-session-free-volunteers-wanted-10{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-5{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-at-concrete-coyote-7{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-06-16-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-07-09-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-06-08-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/wait-list-for-camps{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/build-the-coyote-2026-07-23-09-00{/}?",
+      "destination": "/programs/build-the-coyote",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-3{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-2026-07-12-18-00{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/bus-roof-raise-for-food-to-power-free-2026-08-06-15-30{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-thursdays-2026-07-09-12-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/build-the-coyote-2026-06-11-09-00{/}?",
+      "destination": "/programs/build-the-coyote",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-07-02-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-every-saturday-from-10am-1pm{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/bus-roof-raise-for-food-to-power-free-2026-07-18-09-00{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-erp-2026-07-15-15-00{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-2026-09-12-18-00{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-11-19-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/fab-lab-14{/}?",
+      "destination": "/programs/fab-lab",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-06-25-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/fab-lab-8{/}?",
+      "destination": "/programs/fab-lab",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-at-concrete-coyote-2026-12-06-18-00{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-mondays-2026-07-20-12-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-at-concrete-coyote-2026-11-29-18-00{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyote-pups-camp-campamento-coyotito-ages-5-9-con-espanol-2026-06-08-09-00{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-mondays-2026-06-15-12-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/fab-lab-2026-07-15-15-30{/}?",
+      "destination": "/programs/fab-lab",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-at-concrete-coyote-5{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-01-30-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/fab-lab-11{/}?",
+      "destination": "/programs/fab-lab",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-07-19-09-00-1{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-11-07-10-00-1{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-04-09-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-10-06-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/mosaic-installation-session-free-volunteers-wanted-2026-05-26-13-00{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-06-04-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-07-29-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/mosaic-installation-session-free-volunteers-wanted{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-11-27-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-07-30-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/trail-building-4{/}?",
+      "destination": "/programs/trail-building",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-2026-07-19-18-00{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-01-09-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-2026-09-19-18-00-1{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/build-the-coyote-2026-07-30-09-00{/}?",
+      "destination": "/programs/build-the-coyote",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-08-02-09-00{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-1-2026-12-30-15-30{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-8{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/creative-builders-sponsorship-inquiry-form-2026-09-26-09-00{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-09-05-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/after-camp-june-15th-to-june-18th-story-telling{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/the-nina-live-open-platform-song-workshopping-3{/}?",
+      "destination": "/calendar",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-09-15-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-09-01-17-30-2{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-10-23-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-08-29-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-1-2026-12-23-15-30{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-07-03-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-12-17-17-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/fab-lab-13{/}?",
+      "destination": "/programs/fab-lab",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-08-29-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2027-03-06-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-12-05-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/sustainability-skill-share-2026-10-10-19-00{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-08-02-09-00-1{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/request-to-share-a-skill-our-sustainability-skill-shares-2026-08-08-20-30{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/fab-lab-2026-07-22-15-30{/}?",
+      "destination": "/programs/fab-lab",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/second-saturday-skill-share{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-09-08-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-07-01-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2027-05-01-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/mosaic-installation-session-free-volunteers-wanted-12{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-07-21-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-04-10-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-at-concrete-coyote-2026-11-01-18-00{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-07-19-09-00{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-08-07-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-04-30-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-05-21-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-thursdays-2026-07-23-12-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-10-31-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-07-09-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-03-21-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-2026-06-13-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-07-16-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-tuesdays-2026-07-21-12-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-06-24-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/after-camp-july-27th-to-july-30th{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-thursdays-2026-06-25-12-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/build-the-coyote-2026-07-07-09-00{/}?",
+      "destination": "/programs/build-the-coyote",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/fab-lab-15{/}?",
+      "destination": "/programs/fab-lab",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/trail-building-2026-09-01-14-00{/}?",
+      "destination": "/programs/trail-building",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/build-the-coyote-2026-06-23-09-00{/}?",
+      "destination": "/programs/build-the-coyote",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-06-07-09-00{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-2026-07-11-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-08-01-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-09-26-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-06-26-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-11-07-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-05-28-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-12-19-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2027-02-06-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-08-01-10-00-1{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-12-05-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-02-13-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/trail-building-2026-06-24-14-00{/}?",
+      "destination": "/programs/trail-building",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-04-11-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/las-posadas-at-concrete-coyote{/}?",
+      "destination": "/calendar",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-08-22-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/bus-roof-raise-for-food-to-power-free-2026-08-08-13-00{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-09-25-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2027-02-04-17-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-01-02-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-07-25-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyote-pups-camp-campamento-coyotito-ages-5-9-con-espanol-2026-07-20-09-00{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-04-24-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-05-30-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-09-05-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/trail-building-2026-07-07-15-00{/}?",
+      "destination": "/programs/trail-building",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/mosaic-installation-session-free-volunteers-wanted-9{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-2026-07-26-18-00{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-05-16-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-09-03-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-every-saturday-from-9-am-12-pm{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-12-08-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyote-pups-camp-campamento-coyotito-ages-5-9-con-espanol-2026-07-06-09-00{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-2026-06-28-18-00{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-10-29-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/fab-lab-2026-08-05-15-30{/}?",
+      "destination": "/programs/fab-lab",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-2026-06-07-18-00{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-6{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-1-2027-02-03-15-30{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/sustainability-skill-share-2027-01-09-09-00{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-09-01-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-08-28-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/fab-lab-2026-06-17-15-30{/}?",
+      "destination": "/programs/fab-lab",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-tuesdays-2026-06-30-12-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/build-the-coyote-2026-06-09-09-00{/}?",
+      "destination": "/programs/build-the-coyote",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/second-saturday-sustainability-skill-share-give-campaign-at-the-flying-pig-farm{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-erp-2026-07-08-15-00{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2027-02-11-17-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-09-12-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-05-01-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-4{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/tile-making-interviewing-at-kinship-landing{/}?",
+      "destination": "/sam-dunlap-wall-of-inspiration",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/bus-roof-raise-for-food-to-power-free-2026-08-29-09-00{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/trail-building-2026-06-17-14-00{/}?",
+      "destination": "/programs/trail-building",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-10{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/fab-lab-2026-06-03-15-30{/}?",
+      "destination": "/programs/fab-lab",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/build-the-coyote-2026-06-04-09-00{/}?",
+      "destination": "/programs/build-the-coyote",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/after-camp-july-13th-to-july-16th{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/trail-building-2026-10-06-14-00{/}?",
+      "destination": "/programs/trail-building",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/creative-builders-sponsorship-inquiry-form-2026-09-24-15-30{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-05-29-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/mosaic-installation-session-free-volunteers-wanted-15{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-at-concrete-coyote-6{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-10-15-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2027-04-03-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-11-05-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/request-to-share-a-skill-our-sustainability-skill-shares-2027-02-13-20-30{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/build-the-coyote-2026-06-16-09-00{/}?",
+      "destination": "/programs/build-the-coyote",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-thursdays-2026-07-30-12-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-07-21-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-09-11-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-2026-06-27-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-09-20-09-00-1{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-06-18-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-10-17-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/creative-builders-academy-welding-metalwork-carpentry-bus-renovation-for-food-to-power-6{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/the-nina-live-open-platform-song-workshopping{/}?",
+      "destination": "/calendar",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/mosaic-installation-session-free-volunteers-wanted-2026-05-30-13-00{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-2026-07-25-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/build-the-coyote-2026-08-13-09-00{/}?",
+      "destination": "/programs/build-the-coyote",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/sustainability-skill-share-2026-07-11-19-00{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-10-04-09-00{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-11-03-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-01-16-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-11-24-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-07-04-10-00-1{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-erp-2026-08-12-15-00{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-wednesdays{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-11-12-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2027-01-14-17-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-11-10-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-09-04-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/1st-saturday-citizen-science{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-11-17-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/request-to-share-a-skill-our-sustainability-skill-shares-2027-04-10-20-30{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/request-to-share-a-skill-our-sustainability-skill-shares-2026-10-10-20-30{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-2026-08-08-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-06-11-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-07-07-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/build-the-coyote-2026-07-14-09-00{/}?",
+      "destination": "/programs/build-the-coyote",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-tuesdays-2026-06-23-12-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-10-22-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-10-16-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/after-camp-june-29-to-july-2nd{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-08-08-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-1-2026-12-09-15-30{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/trail-building-2026-08-12-15-00{/}?",
+      "destination": "/programs/trail-building",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-12-29-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/trail-building-2026-06-10-14-00{/}?",
+      "destination": "/programs/trail-building",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-10-25-09-00{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/creative-builders-academy-welding-metalwork-carpentry-bus-renovation-for-food-to-power-4{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/build-the-coyote-2026-08-11-09-00{/}?",
+      "destination": "/programs/build-the-coyote",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-10-09-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-07-05-09-00-1{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/fab-lab-2026-07-29-15-30{/}?",
+      "destination": "/programs/fab-lab",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-05-02-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-11-07-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-06-09-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-02-27-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-02-20-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/mosaic-installation-session-free-volunteers-wanted-14{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-tuesdays-2026-06-09-12-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-10-03-10-00-1{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-09-13-09-00{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/fab-lab-4{/}?",
+      "destination": "/programs/fab-lab",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-erp-2026-07-22-15-00{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-10-01-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-2026-05-23-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/fab-lab-2026-05-27-15-30{/}?",
+      "destination": "/programs/fab-lab",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/mosaic-installation-session-free-volunteers-wanted-7{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-at-concrete-coyote-4{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/fab-lab-9{/}?",
+      "destination": "/programs/fab-lab",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-04-18-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyote-pups-camp-campamento-coyotito-ages-5-9-con-espanol-2026-06-29-09-00{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-erp-2026-07-29-15-00{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/build-the-coyote-2026-06-02-09-00{/}?",
+      "destination": "/programs/build-the-coyote",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/fab-lab-5{/}?",
+      "destination": "/programs/fab-lab",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2027-01-02-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-06-15-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-2026-05-30-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/creative-builders-academy-welding-metalwork-carpentry-bus-renovation-for-food-to-power-9{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-06-06-10-00-1{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/mosaic-installation-session-free-volunteers-wanted-11{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-erp-2026-06-17-15-00{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-1-2027-01-20-15-30{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-2026-07-04-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/bus-roof-raise-for-food-to-power-free-2026-09-05-09-00{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-08-11-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/creative-builders-academy-welding-metalwork-carpentry-bus-renovation-for-food-to-power-11{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-10-24-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/request-to-share-a-skill-our-sustainability-skill-shares-2027-03-13-20-30{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-01-23-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-10-02-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-07-27-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-08-04-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-07-06-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-12-18-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-07-04-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-04-23-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/fab-lab-10{/}?",
+      "destination": "/programs/fab-lab",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-06-13-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-at-concrete-coyote-2026-10-25-18-00{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-06-10-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-2026-08-02-18-00{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/request-to-share-a-skill-our-sustainability-skill-shares-2027-01-09-20-30{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-2026-08-01-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/creative-builders-academy-welding-metalwork-carpentry-bus-renovation-for-food-to-power-2{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/bus-roof-raise-for-food-to-power-free-2026-09-03-15-30{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-10-11-09-00{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-3{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-06-02-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-06-06-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/build-the-coyote-2026-06-25-09-00{/}?",
+      "destination": "/programs/build-the-coyote",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-06-21-09-00-1{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/ground-and-gather-outdoor-community-yoga{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-09-18-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-09-24-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-08-15-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-04-25-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-08-21-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/couchella-saturday-ft-kids-talent-show-chrome-drones-electrofunk-superjam-allison-lorenzen{/}?",
+      "destination": "/couchella",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-06-12-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyote-pups-camp-campamento-coyotito-ages-5-9-con-espanol-2026-07-27-09-00{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/after-camp-june-22nd-to-june-25th-1{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-10-31-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-09-20-09-00{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-06-09-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-07-10-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/fab-lab-6{/}?",
+      "destination": "/programs/fab-lab",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-12-03-17-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/summer-camp-science{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-08-14-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-10-24-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyote-pups-camp-campamento-coyotito-ages-5-9-con-espanol{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-03-14-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-erp-2026-08-19-15-00{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-2026-08-09-18-00{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/claymation-camp{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-06-05-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-11-28-13-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/no-pups-camp-this-week-coyote-pups-camp-campamento-coyotito-ages-5-9-con-espanol-2026-07-13-09-00{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/second-saturday-skill-share-2{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-11-06-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-every-saturday-from-9-am-12-pm-8{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-12-17-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/art-camp-2-weeks{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-12-10-17-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-tuesdays-2026-06-16-12-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-at-concrete-coyote{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-2026-06-14-18-00{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-04-04-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/no-class-today-come-boogie-instead-bus-roof-raise-for-food-to-power-free-2026-07-25-09-00{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/creative-builders-academy-welding-metalwork-carpentry-bus-renovation-for-food-to-power-5{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-tuesdays-2026-07-14-12-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-12-26-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/build-the-coyote-2026-06-30-09-00{/}?",
+      "destination": "/programs/build-the-coyote",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-at-concrete-coyote-2026-11-15-18-00{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-08-01-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/bus-roof-raise-for-food-to-power-free-2026-08-15-09-00{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-03-20-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-12-03-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-06-17-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-12-11-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-thursdays-2026-07-16-12-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-07-24-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-at-concrete-coyote-2026-10-11-18-00{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/build-the-coyote-2026-07-28-09-00{/}?",
+      "destination": "/programs/build-the-coyote",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-10-04-09-00-1{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/made-new-thrifted-and-found-object-fashion-workshop-by-brittney-smith{/}?",
+      "destination": "/calendar",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/santacon-sleigh-ride{/}?",
+      "destination": "/calendar",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/bus-roof-raise-for-food-to-power-free-2026-07-16-15-30{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-12-22-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/the-nina-live-open-platform-song-workshopping-5{/}?",
+      "destination": "/calendar",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-07-08-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/mosaic-installation-session-free-volunteers-wanted-2026-05-23-13-00{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-06-11-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-06-19-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-05-02-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-11-21-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-07-31-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/the-nina-live-open-platform-song-workshopping-8{/}?",
+      "destination": "/calendar",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-erp-2026-07-01-15-00{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-09-27-09-00{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-mondays-2026-06-08-12-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-09-29-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-05-14-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/mosaic-installation-session-free-volunteers-wanted-17{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2027-01-28-17-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-03-28-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2027-01-21-17-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-09-27-09-00-2{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-09-12-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-06-22-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-1-2027-02-17-15-30{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-4{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-08-25-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/creative-builders-academy-welding-metalwork-carpentry-bus-renovation-for-food-to-power-1{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/bus-roof-raise-for-food-to-power-free-2026-08-13-15-30{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-06-27-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-04-11-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-03-13-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-07-28-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/the-nina-live-open-platform-song-workshopping-4{/}?",
+      "destination": "/calendar",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-erp-2026-06-24-15-00{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-thursdays-2026-06-18-12-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-mondays-2026-07-06-12-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-12-15-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-08-15-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-1-2026-12-16-15-30{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-05-22-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/mosaic-installation-on-site-2026-05-16-13-00{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-2026-06-06-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-tuesdays-2026-07-07-12-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/creative-builders-academy-welding-metalwork-carpentry-bus-renovation-for-food-to-power{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-07-11-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/the-nina-live-open-platform-song-workshopping-2{/}?",
+      "destination": "/calendar",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-08-16-09-00{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2027-01-02-17-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-04-25-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-07-02-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-09-27-09-00-1{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-5{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/trail-building-2026-07-15-15-00{/}?",
+      "destination": "/programs/trail-building",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-08-08-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/request-to-share-a-skill-our-sustainability-skill-shares-2027-05-08-20-30{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-07-28-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/clay-camp{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/focus-on-the-creek-community-celebration-mural-unveiling{/}?",
+      "destination": "/focus-on-the-creek",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-08-22-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/build-the-coyote-2026-06-18-09-00{/}?",
+      "destination": "/programs/build-the-coyote",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/build-the-coyote-2026-08-04-09-00{/}?",
+      "destination": "/programs/build-the-coyote",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/bus-roof-raise-for-food-to-power-free-2026-08-27-15-30{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/after-camp-june-8th-to-june-11th{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-08-06-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/couchella-friday-ft-a-mac-the-height-gio-chamba-ryedriego-tnl-kardiuh-chris-beasley-luckydust{/}?",
+      "destination": "/couchella",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-11-08-09-00{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-08-27-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/bus-roof-raise-for-food-to-power-free-2026-08-20-15-30{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/mosaic-installation-session-free-volunteers-wanted-8{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-11{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/fab-lab{/}?",
+      "destination": "/programs/fab-lab",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyote-pups-camp-campamento-coyotito-ages-5-9-con-espanol-2026-06-22-09-00{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-mondays-2026-07-27-12-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/request-to-share-a-skill-our-sustainability-skill-shares-2026-11-14-20-30{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/trail-building-7{/}?",
+      "destination": "/programs/trail-building",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-12-12-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-10-10-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/mosaic-installation-session-free-volunteers-wanted-4{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/fab-lab-2026-07-08-15-30{/}?",
+      "destination": "/programs/fab-lab",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-07-05-09-00{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/the-nina-live-open-platform-song-workshopping-6{/}?",
+      "destination": "/calendar",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2026-06-23-12-30{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-at-concrete-coyote-2026-11-08-18-00{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/sustainability-skill-share-2027-02-13-19-00{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-09-06-09-00{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-mondays-2026-07-13-12-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-at-concrete-coyote-2026-10-04-18-00{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/after-camp-july-20th-to-july-23rd{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/bus-roof-raise-for-food-to-power-free-2026-08-01-09-00{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-2{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-every-saturday-from-9-am-12-pm-3{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-07-23-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-10-17-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-05-07-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-07-30-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/stem-earth-science-camp{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/build-the-coyote-2026-08-06-09-00{/}?",
+      "destination": "/programs/build-the-coyote",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/sam-dunlap-wall-of-inspiration-final-few-sessions-mosaic-tiling-and-grouting-session-free-volunteers-wanted-2{/}?",
+      "destination": "/sam-dunlap-wall-of-inspiration",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/request-to-share-a-skill-our-sustainability-skill-shares-2026-06-13-20-30{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/creative-builders-sponsorship-inquiry-form-2026-09-17-15-30{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dino-science-camp-1-1{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-04-03-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-07-07-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-07-14-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/sustainability-skill-share-2026-09-12-19-00{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-10-20-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-every-saturday-from-10am-1pm-2{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/second-saturday-sustainability-skill-share-give-campaign-at-the-flying-pig-farm-2{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/trail-building-2{/}?",
+      "destination": "/programs/trail-building",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-10-13-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/creative-builders-academy-welding-metalwork-carpentry-bus-renovation-for-food-to-power-8{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-05-23-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-erp-2026-08-05-15-00{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-08-13-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-06-18-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/film-camp-ages-15-18{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/request-to-share-a-skill-our-sustainability-skill-shares-2026-12-12-20-30{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/creative-builders-sponsorship-inquiry-form-2026-09-12-09-00{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/fab-lab-12{/}?",
+      "destination": "/programs/fab-lab",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-12-10-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-2026-07-05-18-00{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-11-28-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-06-20-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/first-saturday-citizen-science-2026-05-30-10-00{/}?",
+      "destination": "/programs/citizen-science",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-12-04-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/fab-lab-2026-08-12-15-30{/}?",
+      "destination": "/programs/fab-lab",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/mosaic-installation-session-free-volunteers-wanted-5{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-06-07-09-00-1{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/sustainability-skill-share-2026-08-08-19-00{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/sustainability-skill-share-2026-11-14-19-00{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/mosaic-installation-session-free-volunteers-wanted-16{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-08-18-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/sustainability-skill-share-2027-04-10-19-00{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-9{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/build-the-coyote-2026-07-16-09-00{/}?",
+      "destination": "/programs/build-the-coyote",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/community-create-sessions-with-gratitude-to-the-t-mobile-community-thursdays-at-coyote-park-2026-09-17-15-30{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/couchella-sunday-ft-dear-rabbit-patchwork-jack-pillowfight-roma-ransom-edith-makes-a-paper-chain-more{/}?",
+      "destination": "/couchella",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-11-14-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2027-10-30-10-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-every-saturday-from-10am-1pm-1{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/request-to-share-a-skill-our-sustainability-skill-shares-2026-07-11-20-30{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/mosaic-installation-session-free-volunteers-wanted-2{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/sustainability-skill-share-2027-03-13-19-00{/}?",
+      "destination": "/second-saturday-skill-share",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/build-the-coyote-2026-05-26-09-00{/}?",
+      "destination": "/programs/build-the-coyote",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-mondays-2026-06-29-12-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/yoga-ground-gather-outdoor-community-yoga-2026-09-13-09-00-1{/}?",
+      "destination": "/programs/yoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/environmental-restoration-program-1-2027-02-24-15-30{/}?",
+      "destination": "/programs/environmental-restoration-program",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/bus-roof-raise-for-food-to-power-free-2026-07-30-15-30{/}?",
+      "destination": "/creative-builders-academy",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/trail-building-2026-07-01-14-00{/}?",
+      "destination": "/programs/trail-building",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/coyoetry-2026-05-31-18-00{/}?",
+      "destination": "/programs/coyoetry",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/music-jam-2026-06-30-17-30{/}?",
+      "destination": "/programs/music-jam",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/build-the-coyote-2026-07-02-09-00{/}?",
+      "destination": "/programs/build-the-coyote",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/dancelympics-2027-02-18-17-00{/}?",
+      "destination": "/programs/dancelympics",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/cooking-camp-chinook-center-materials-fee-added-y-en-espanol{/}?",
+      "destination": "/summercamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/fab-lab-3{/}?",
+      "destination": "/programs/fab-lab",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-details-registration/voluntopia-saturdays-at-coyote-park-2026-09-19-09-00{/}?",
+      "destination": "/programs/voluntopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/general-7{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/couchella-talent-show{/}?",
+      "destination": "/couchella#talent-show",
+      "statusCode": 301
+    },
+    {
+      "source": "/events{/}?",
+      "destination": "/calendar",
+      "statusCode": 301
+    },
+    {
+      "source": "/couchella-artists{/}?",
+      "destination": "/couchella#artists",
+      "statusCode": 301
+    },
+    {
+      "source": "/t-mobile{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/copy-of-couchella-2026-1{/}?",
+      "destination": "/couchella",
+      "statusCode": 301
+    },
+    {
+      "source": "/copy-of-projects{/}?",
+      "destination": "/projects#your-event",
+      "statusCode": 301
+    },
+    {
+      "source": "/couchella-vendors{/}?",
+      "destination": "/couchella#vendors",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-sponsors{/}?",
+      "destination": "/couchella#sponsors",
+      "statusCode": 301
+    },
+    {
+      "source": "/copy-of-couchella-2026{/}?",
+      "destination": "/couchella",
+      "statusCode": 301
+    },
+    {
+      "source": "/copy-of-volunteer{/}?",
+      "destination": "/volunteer#internships",
+      "statusCode": 301
+    },
+    {
+      "source": "/copy-of-couchella{/}?",
+      "destination": "/couchella",
+      "statusCode": 301
+    },
+    {
+      "source": "/sdwi-volunteer{/}?",
+      "destination": "/sam-dunlap-wall-of-inspiration",
+      "statusCode": 301
+    },
+    {
+      "source": "/couchella-volunteers{/}?",
+      "destination": "/couchella#volunteers",
+      "statusCode": 301
+    },
+    {
+      "source": "/levitt{/}?",
+      "destination": "/concrete-coyote#stage",
+      "statusCode": 301
+    },
+    {
+      "source": "/live-music{/}?",
+      "destination": "/concrete-coyote#stage",
+      "statusCode": 301
+    },
+    {
+      "source": "/couchella-sponsors{/}?",
+      "destination": "/couchella#sponsors",
+      "statusCode": 301
+    },
+    {
+      "source": "/couchella-performers{/}?",
+      "destination": "/couchella#performers",
+      "statusCode": 301
+    }
+  ]
+}

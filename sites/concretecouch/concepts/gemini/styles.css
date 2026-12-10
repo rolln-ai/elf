@@ -1,0 +1,1300 @@
+@font-face {
+  font-family: "Concrete Couch";
+  src:
+    url("fonts/display-font.woff2") format("woff2"),
+    url("fonts/display-font.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --pink: #ff89c2;
+  --lime: #bada55;
+  --cream: #fff9f2;
+  --butter: #fff1cc;
+  --charcoal: #403e3d;
+  --mortar: #1c1a19;
+  --ink: #141312;
+
+  --font-stamp: "Concrete Couch", "Bricolage Grotesque", sans-serif;
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-body: "Jost", system-ui, -apple-system, sans-serif;
+
+  --seam: 14px;
+  --radius-tile: 22px;
+  --radius-inner: 16px;
+  --radius-pill: 999px;
+  --max-width: 1320px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--mortar);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--cream);
+  color: var(--ink);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure,
+blockquote {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.site-footer :focus-visible,
+.mortar-wall :focus-visible {
+  outline-color: var(--lime);
+}
+
+.tile-caption :focus-visible,
+.mosaic-intro-slab :focus-visible {
+  outline-color: var(--ink);
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  background: var(--ink);
+  color: var(--cream);
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.container {
+  width: min(var(--max-width), 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+/* =========================================================
+   HEADER & NAVIGATION
+   ========================================================= */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--cream);
+  border-bottom: 3px solid var(--ink);
+}
+
+.header-inner {
+  width: min(1400px, 100% - 2.25rem);
+  margin-inline: auto;
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 42px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.brand-wordmark {
+  font-family: var(--font-stamp);
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  padding-top: 2px;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.65rem;
+}
+
+.site-nav a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.35rem 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 160ms ease;
+}
+
+.site-nav a:hover {
+  border-bottom-color: var(--ink);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-shrink: 0;
+}
+
+.nav-text-action {
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.nav-text-action:hover {
+  text-decoration-thickness: 3px;
+}
+
+.menu-toggle {
+  display: none;
+  appearance: none;
+  background: var(--cream);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-pill);
+  padding: 0.45rem 1rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.mobile-menu {
+  background: var(--cream);
+  border-top: 2px solid var(--ink);
+  padding: 1rem 1.25rem 1.5rem;
+}
+
+.mobile-menu ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.mobile-menu a {
+  display: block;
+  padding: 0.65rem 0.25rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-decoration: none;
+  border-bottom: 1.5px solid rgba(20, 19, 18, 0.16);
+}
+
+.mobile-menu a.mobile-menu-cta {
+  margin-top: 0.75rem;
+  background: var(--ink);
+  color: var(--cream);
+  text-align: center;
+  border-radius: var(--radius-pill);
+  border-bottom: none;
+  padding: 0.85rem 1.25rem;
+}
+
+.scroll-grout {
+  position: relative;
+  height: 4px;
+  background: transparent;
+  overflow: hidden;
+}
+
+.scroll-grout-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--lime);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* =========================================================
+   SHARED TYPOGRAPHY & CONTROLS
+   ========================================================= */
+
+.cut-stamp {
+  font-family: var(--font-stamp);
+  font-size: clamp(1.32rem, 1.95vw, 1.8rem);
+  line-height: 1.15;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.65rem;
+  border-radius: var(--radius-pill);
+  border: 2.5px solid var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.02rem;
+  line-height: 1.1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.btn-ink {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.btn-ink:hover {
+  background: var(--lime);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.45rem;
+}
+
+.text-link {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: text-decoration-thickness 140ms ease;
+}
+
+.text-link:hover {
+  text-decoration-thickness: 3.5px;
+}
+
+/* =========================================================
+   HERO: MORTAR-FRAMED SPLIT SLABS
+   ========================================================= */
+
+.hero-bed {
+  background: var(--mortar);
+  padding: var(--seam);
+}
+
+.hero-mosaic {
+  max-width: 1440px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.26fr) minmax(0, 0.94fr);
+  gap: var(--seam);
+  min-height: min(780px, calc(100svh - 106px));
+}
+
+.hero-photo-tile {
+  border-radius: var(--radius-tile);
+  overflow: hidden;
+  background: var(--charcoal);
+  min-height: 460px;
+}
+
+.hero-photo-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 6% 42%;
+}
+
+.hero-copy-tile {
+  background: var(--pink);
+  color: var(--ink);
+  border-radius: var(--radius-tile);
+  padding: clamp(2.25rem, 4.2vw, 4rem) clamp(1.75rem, 3.6vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.35rem;
+}
+
+.hero-copy-tile h1 {
+  font-size: clamp(2.45rem, 3.85vw, 3.7rem);
+  font-weight: 800;
+  line-height: 1.02;
+}
+
+.hero-lede {
+  font-size: clamp(1.06rem, 1.25vw, 1.2rem);
+  line-height: 1.48;
+  font-weight: 500;
+  max-width: 39ch;
+}
+
+.hero-copy-tile .action-row {
+  margin-top: 0.4rem;
+}
+
+/* =========================================================
+   BANDS
+   ========================================================= */
+
+.band {
+  padding-block: clamp(3.75rem, 6.2vw, 5.75rem);
+}
+
+.band-cream {
+  background: var(--cream);
+}
+
+.band-butter {
+  background: var(--butter);
+}
+
+/* =========================================================
+   SECTION 2: WHAT'S ON
+   ========================================================= */
+
+.whats-on-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(2.25rem, 4.5vw, 4.75rem);
+  align-items: center;
+}
+
+.whats-on-intro {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.whats-on-intro h2 {
+  font-size: clamp(2rem, 3.1vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.07;
+}
+
+.lead-copy {
+  font-size: 1.1rem;
+  font-weight: 500;
+  max-width: 40ch;
+}
+
+.stage-frame {
+  margin-top: 0.25rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.stage-frame img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--radius-inner);
+  border: 3px solid var(--ink);
+}
+
+.stage-frame figcaption {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--charcoal);
+}
+
+.schedule-board {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.schedule-date-note {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+.schedule-list {
+  list-style: none;
+  padding: 0;
+  border-top: 3px solid var(--ink);
+}
+
+.schedule-row {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr) auto;
+  gap: 0.9rem 1.25rem;
+  align-items: start;
+  padding-block: 1.35rem;
+  border-bottom: 3px solid var(--ink);
+}
+
+.event-date {
+  display: inline-block;
+  padding: 0.38rem 0.7rem;
+  border-radius: 10px;
+  border: 2px solid var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.94rem;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--ink);
+}
+
+.event-date-lime {
+  background: var(--lime);
+}
+
+.event-date-butter {
+  background: var(--butter);
+}
+
+.event-date-pink {
+  background: var(--pink);
+}
+
+.event-body h3 {
+  font-size: 1.24rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.3rem;
+}
+
+.event-body p {
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: var(--charcoal);
+}
+
+.row-link {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  padding-top: 0.25rem;
+  white-space: nowrap;
+}
+
+.row-link:hover {
+  text-decoration-thickness: 3.5px;
+}
+
+/* =========================================================
+   SECTION 3: OUR WORK (INTERLOCKING MOSAIC WALL)
+   ========================================================= */
+
+.mortar-wall {
+  background: var(--mortar);
+  padding: var(--seam);
+  display: grid;
+  gap: var(--seam);
+}
+
+.mosaic-intro-slab,
+.mosaic-row {
+  width: min(1412px, 100%);
+  margin-inline: auto;
+}
+
+.mosaic-intro-slab {
+  background: var(--butter);
+  border-radius: var(--radius-tile);
+  padding: clamp(1.85rem, 3.2vw, 2.85rem) clamp(1.5rem, 3.4vw, 3.25rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 1.25rem 2.5rem;
+  align-items: end;
+}
+
+.mosaic-intro-slab h2 {
+  margin-top: 0.55rem;
+  font-size: clamp(2rem, 3.4vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.mosaic-intro-copy {
+  font-size: 1.08rem;
+  font-weight: 500;
+  line-height: 1.5;
+  max-width: 42ch;
+}
+
+.mosaic-row {
+  display: grid;
+  gap: var(--seam);
+}
+
+.mosaic-row-top {
+  grid-template-columns: minmax(0, 1.42fr) minmax(0, 0.88fr);
+}
+
+.mosaic-row-bottom {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.38fr);
+}
+
+.mosaic-tile {
+  border-radius: var(--radius-tile);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--butter);
+}
+
+.tile-pitch {
+  background: var(--lime);
+}
+
+.tile-media {
+  overflow: hidden;
+  background: var(--charcoal);
+  flex: 1 1 auto;
+}
+
+.tile-media img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.tile-media-portrait img {
+  aspect-ratio: 4 / 4.2;
+  object-position: center 22%;
+}
+
+.tile-media-wide img {
+  aspect-ratio: 16 / 10;
+  object-position: center 35%;
+}
+
+.tile-caption {
+  padding: clamp(1.35rem, 2.2vw, 1.95rem);
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+}
+
+.tile-butter {
+  background: var(--butter);
+}
+
+.tile-cream {
+  background: var(--cream);
+}
+
+.tile-lime {
+  background: var(--lime);
+}
+
+.tile-caption h3 {
+  font-size: clamp(1.35rem, 1.9vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+.tile-caption p {
+  font-size: 1rem;
+  line-height: 1.48;
+  max-width: 52ch;
+}
+
+.tile-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.7vw, 1.52rem);
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--ink);
+}
+
+.tile-credit {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--charcoal);
+}
+
+.tile-caption .action-row {
+  margin-top: 0.35rem;
+}
+
+/* =========================================================
+   SECTION 4: CONCRETE COYOTE COMMUNITY PARK
+   ========================================================= */
+
+.park-bed {
+  background: var(--mortar);
+  padding: 0 var(--seam) var(--seam);
+}
+
+.park-mosaic {
+  width: min(1412px, 100%);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.14fr);
+  gap: var(--seam);
+}
+
+.park-copy-slab {
+  background: var(--lime);
+  border-radius: var(--radius-tile);
+  padding: clamp(2.25rem, 4vw, 3.5rem) clamp(1.65rem, 3.4vw, 3.25rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.2rem;
+}
+
+.park-copy-slab h2 {
+  font-size: clamp(2.1rem, 3.3vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.grout-rule {
+  height: 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(20, 19, 18, 0.18);
+  overflow: hidden;
+  max-width: 240px;
+}
+
+.grout-rule-wipe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--ink);
+  border-radius: var(--radius-pill);
+  transform-origin: left center;
+}
+
+.park-description {
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  max-width: 42ch;
+}
+
+.park-address {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.08rem;
+  padding-top: 0.2rem;
+}
+
+.park-diptych {
+  display: grid;
+  gap: var(--seam);
+  grid-template-rows: 1.15fr 0.85fr;
+}
+
+.park-photo-top,
+.park-photo-bottom {
+  border-radius: var(--radius-tile);
+  overflow: hidden;
+  background: var(--charcoal);
+}
+
+.park-photo-top img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+.park-photo-bottom img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* =========================================================
+   SECTION 5: BELIEFS & PATHWAYS
+   ========================================================= */
+
+.couch-frieze {
+  border-radius: var(--radius-tile);
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+.couch-frieze img {
+  width: 100%;
+  height: clamp(190px, 23vw, 290px);
+  object-fit: cover;
+  object-position: center 48%;
+}
+
+.beliefs-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(2.25rem, 4.5vw, 4.75rem);
+  align-items: center;
+}
+
+.beliefs-copy {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.beliefs-copy h2 {
+  font-size: clamp(2.1rem, 3.3vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.belief-subhead {
+  font-size: clamp(1.55rem, 2.2vw, 2rem);
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+.belief-body {
+  font-size: 1.12rem;
+  line-height: 1.52;
+  max-width: 44ch;
+}
+
+.belief-divider {
+  height: 3px;
+  background: var(--ink);
+  width: 100%;
+  margin-block: 0.75rem;
+}
+
+.beliefs-side {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.scaffold-frame img {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  object-position: center 35%;
+  border-radius: var(--radius-inner);
+  border: 3px solid var(--ink);
+}
+
+.pathway-list {
+  list-style: none;
+  padding: 0;
+  border-top: 3px solid var(--ink);
+}
+
+.pathway-list li {
+  border-bottom: 3px solid var(--ink);
+}
+
+.pathway-list a {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  padding-block: 0.95rem;
+  text-decoration: none;
+}
+
+.pathway-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.12rem;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.pathway-list a:hover .pathway-title {
+  text-decoration-thickness: 3.5px;
+}
+
+.pathway-note {
+  font-size: 0.95rem;
+  color: var(--charcoal);
+}
+
+/* =========================================================
+   SECTION 6: GIVING BAND + FLYING COUCH RAIL
+   ========================================================= */
+
+.give-section {
+  background: var(--cream);
+  border-top: 3px solid var(--ink);
+}
+
+.couch-rail {
+  width: min(1412px, 100% - 2rem);
+  margin-inline: auto;
+  padding-block: 0.9rem 0.65rem;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.couch-glider {
+  width: 74px;
+  height: auto;
+  margin-left: clamp(0.5rem, 3vw, 2rem);
+}
+
+.give-bed {
+  background: var(--mortar);
+  padding: var(--seam);
+}
+
+.give-mosaic {
+  width: min(1412px, 100%);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: var(--seam);
+}
+
+.give-copy-slab {
+  background: var(--pink);
+  border-radius: var(--radius-tile);
+  padding: clamp(2.25rem, 4.2vw, 3.75rem) clamp(1.65rem, 3.6vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.2rem;
+}
+
+.give-copy-slab h2 {
+  font-size: clamp(2.15rem, 3.4vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.give-body {
+  font-size: 1.12rem;
+  font-weight: 500;
+  line-height: 1.5;
+  max-width: 44ch;
+}
+
+.give-note {
+  font-size: 0.95rem;
+  font-weight: 500;
+  max-width: 46ch;
+  padding-top: 0.2rem;
+}
+
+.give-photo-tile {
+  border-radius: var(--radius-tile);
+  overflow: hidden;
+  background: var(--charcoal);
+}
+
+.give-photo-tile img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.site-footer {
+  background: var(--mortar);
+  color: var(--cream);
+  padding-block: clamp(2.75rem, 5vw, 4.25rem) clamp(2rem, 4vw, 2.75rem);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 2.25rem 3rem;
+  padding-bottom: 2.25rem;
+  border-bottom: 1.5px solid rgba(255, 249, 242, 0.2);
+}
+
+.footer-name {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--lime);
+  margin-bottom: 0.55rem;
+}
+
+.footer-status,
+.footer-place {
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--cream);
+  max-width: 38ch;
+}
+
+.footer-place {
+  margin-top: 0.75rem;
+}
+
+.footer-heading {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--pink);
+  margin-bottom: 0.8rem;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.footer-links a {
+  color: var(--cream);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 249, 242, 0.45);
+  text-underline-offset: 4px;
+  font-size: 0.98rem;
+}
+
+.footer-links a:hover {
+  color: var(--lime);
+  text-decoration-color: var(--lime);
+}
+
+.preview-note {
+  padding-top: 1.35rem;
+  font-size: 0.9rem;
+  color: rgba(255, 249, 242, 0.82);
+}
+
+.preview-note a {
+  color: var(--lime);
+  text-underline-offset: 3px;
+}
+
+/* =========================================================
+   MOBILE STICKY DOCK
+   ========================================================= */
+
+.mobile-dock {
+  display: none;
+}
+
+/* =========================================================
+   SCROLL-DRIVEN MOTION (CSS-ONLY, PROGRESSIVE ENHANCEMENT)
+   animation-timeline is declared after animation shorthand.
+   Every element stays opacity: 1 and geometrically flush
+   even at rest or without scroll-timeline support.
+   ========================================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes grout-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    @keyframes tile-press-seat {
+      from {
+        transform: scale(0.98);
+      }
+      to {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes tile-photo-settle {
+      from {
+        transform: scale(1.06);
+      }
+      to {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes trowel-wipe {
+      from {
+        transform: scaleX(0.14);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    @keyframes stamp-press {
+      from {
+        transform: translateY(8px) scale(0.97);
+      }
+      to {
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes couch-glide {
+      from {
+        transform: translateX(0) rotate(-3deg);
+      }
+      to {
+        transform: translateX(min(56vw, 720px)) rotate(2deg);
+      }
+    }
+
+    html .scroll-grout-fill {
+      animation: grout-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    html .tile-settle {
+      animation: tile-press-seat linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+
+    html .tile-settle-delayed {
+      animation: tile-press-seat linear both;
+      animation-timeline: view();
+      animation-range: entry 6% cover 38%;
+    }
+
+    html .tile-settle .tile-media img {
+      animation: tile-photo-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+
+    html .grout-rule-wipe {
+      animation: trowel-wipe linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 46%;
+    }
+
+    html .stamp-set {
+      animation: stamp-press linear both;
+      animation-timeline: view();
+      animation-range: entry 4% cover 26%;
+    }
+
+    html .couch-glider {
+      animation: couch-glide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 90%;
+    }
+  }
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .whats-on-grid,
+  .mosaic-intro-slab,
+  .mosaic-row-top,
+  .mosaic-row-bottom,
+  .park-mosaic,
+  .beliefs-grid,
+  .give-mosaic {
+    grid-template-columns: 1fr;
+  }
+
+  .park-diptych {
+    grid-template-rows: auto auto;
+  }
+
+  .tile-media-portrait img {
+    aspect-ratio: 4 / 3.4;
+  }
+}
+
+@media (max-width: 959px) {
+  :root {
+    --seam: 10px;
+    --radius-tile: 18px;
+  }
+
+  .header-inner {
+    width: calc(100% - 1.5rem);
+    min-height: 62px;
+  }
+
+  .brand-mark {
+    width: 34px;
+  }
+
+  .brand-wordmark {
+    font-size: 1.08rem;
+  }
+
+  .site-nav,
+  .header-actions {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-mosaic {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .hero-photo-tile {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero-photo-tile img {
+    object-position: 12% 40%;
+  }
+
+  .hero-copy-tile {
+    padding: 1.5rem 1.25rem 1.75rem;
+    gap: 0.95rem;
+  }
+
+  #whats-on {
+    padding-top: 5.75rem;
+  }
+
+  .hero-copy-tile h1 {
+    font-size: 2rem;
+    line-height: 1.06;
+  }
+
+  .hero-lede {
+    font-size: 1rem;
+  }
+
+  .schedule-row {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+  }
+
+  .event-date {
+    justify-self: start;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .site-footer {
+    padding-bottom: 2.5rem;
+  }
+
+  .mobile-dock {
+    position: sticky;
+    bottom: 0;
+    z-index: 70;
+    background: var(--cream);
+    border-top: 3px solid var(--ink);
+    padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .dock-link {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    padding: 0.45rem 0.25rem;
+  }
+
+  .dock-btn {
+    padding: 0.72rem 1.65rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: calc(100% - 1.5rem);
+  }
+
+  .band {
+    padding-block: 3rem;
+  }
+
+  .cut-stamp {
+    font-size: 1.15rem;
+  }
+
+  .action-row {
+    gap: 0.85rem 1.15rem;
+  }
+}

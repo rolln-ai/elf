@@ -155,7 +155,9 @@ try {
   for (const [device, opts] of Object.entries(DEVICES)) {
     for (const frame of ['first', 'full']) {
       const dpr = frame === 'first' ? 2 : 1;
-      const context = await browser.newContext({ ...opts, deviceScaleFactor: dpr, colorScheme: 'light', locale: 'en-US', timezoneId: 'America/Denver' });
+      // Whole-page frames use reduced motion: scroll-pinned sections would otherwise
+      // leave screen-tall blank stretches in one tall screenshot.
+      const context = await browser.newContext({ ...opts, deviceScaleFactor: dpr, colorScheme: 'light', ...(frame === 'full' ? { reducedMotion: 'reduce' } : {}), locale: 'en-US', timezoneId: 'America/Denver' });
       const page = await context.newPage();
       console.log(`${phase} ${device} ${frame}: ${url}`);
       await page.goto(url, { waitUntil: 'load', timeout: 60_000 });

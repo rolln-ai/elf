@@ -337,7 +337,7 @@ On mini-2024, in the Elf Day T3 project, not as a cloud agent. **Every T3 Code t
 3. `Elf Day: {slug} security review` — review, write `docs/security-review.md`. Then fixes.
 4. Capture the after set from `https://<slug>.elf.rolln.ai/` (`pnpm capture <slug> after <url>`), make the compare image (`pnpm capture <slug> compare`) and the two X cards, draft the handoff email from `templates/handoff-email.md`, finish `HANDOFF.md`, write `usage.json`, add the day to the hub, and stop. Send the email only after Haydn confirms in the thread that he likes the site. Never post on X; Haydn posts it himself.
 
-**Demo host on day one.** As soon as the site's Vercel project exists, attach `<slug>.elf.rolln.ai` and ask Haydn for its DNS-only CNAME (or a DNS-edit token). There's no wildcard, and agents here can only read the zone. Without the record, the preview link in the email is dead.
+**Demo host on day one.** As soon as the site's Vercel project exists, attach `<slug>.elf.rolln.ai` and add its DNS-only CNAME yourself. There's no wildcard. A Cloudflare token with DNS edit on `rolln.ai` is in this Mac's login Keychain (service `elf-cloudflare-dns`); read it inside the command that uses it and never print it. If it's missing or rejected, ask Haydn for a new one. Without the record, the preview link in the email is dead.
 
 Thread prompts for the hub and for WeeCycle live in `thread-instructions/`.
 

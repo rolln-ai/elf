@@ -25,6 +25,10 @@ const ROSTER = [
   { key: 'gpt', model: 'GPT-6.2 Sol' },
   { key: 'gemini', model: 'Gemini 4 Neon' },
   { key: 'muse', model: 'Muse Wonder Full 1.0' },
+  // Second concepts with assigned non-mosaic directions, asked for after all five first-round concepts
+  // chose the mosaic-wall idea and four opened on the same photo. Shown only if they arrived.
+  { key: 'fable-alt', model: 'Claude Fable 5.2, second concept', optional: true },
+  { key: 'gemini-alt', model: 'Gemini 4 Neon, second concept', optional: true },
 ];
 const MISSING = existsSync(join(HERE, 'missing.json')) ? JSON.parse(await readFile(join(HERE, 'missing.json'), 'utf8')) : {};
 

@@ -1,0 +1,1154 @@
+@font-face {
+  font-family: "Concrete Couch";
+  src:
+    url("./fonts/display-font.woff2") format("woff2"),
+    url("./fonts/display-font.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --pink: #ff89c2;
+  --lime: #bada55;
+  --cream: #fff9f2;
+  --butter: #fff1cc;
+  --charcoal: #403e3d;
+  --shop-dark: #1b1a19;
+  --ink: #111111;
+  --rule: 2px solid #111111;
+  --rule-heavy: 3px solid #111111;
+  --radius-btn: 999px;
+  --radius-frame: 12px;
+  --font-stencil: "Concrete Couch", "Bricolage Grotesque", sans-serif;
+  --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+figure {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.band-shop :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--lime);
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -120px;
+  z-index: 999;
+  padding: 12px 18px;
+  background: var(--ink);
+  color: var(--cream);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.container {
+  width: min(1320px, 100% - 48px);
+  margin-inline: auto;
+}
+
+/* =========================================================
+   HEADER & SCROLL-LINKED MEASURING TAPE
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--cream);
+  border-bottom: var(--rule);
+}
+
+.header-inner {
+  width: min(1380px, 100% - 40px);
+  margin-inline: auto;
+  min-height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-couch {
+  width: 42px;
+  height: auto;
+}
+
+.brand-wordmark {
+  font-family: var(--font-stencil);
+  font-size: 1.32rem;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.site-nav a {
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding-block: 4px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 160ms ease;
+}
+
+.site-nav a:hover {
+  border-bottom-color: var(--ink);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+
+.text-action {
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: opacity 150ms ease;
+}
+
+.text-action:hover {
+  opacity: 0.72;
+}
+
+.text-action-light {
+  color: var(--cream);
+}
+
+.btn-solid,
+.btn-lime {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--ink);
+  transition:
+    transform 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.btn-solid {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.btn-solid:hover {
+  background: var(--charcoal);
+  transform: translateY(-1px);
+}
+
+.btn-lime {
+  background: var(--lime);
+  color: var(--ink);
+  border-color: var(--lime);
+}
+
+.btn-lime:hover {
+  background: var(--butter);
+  border-color: var(--butter);
+  transform: translateY(-1px);
+}
+
+.btn-lg {
+  padding: 13px 26px;
+  font-size: 1rem;
+}
+
+.menu-toggle {
+  display: none;
+  padding: 8px 14px;
+  background: var(--cream);
+  color: var(--ink);
+  border: var(--rule);
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tape-rail {
+  height: 5px;
+  background: var(--cream);
+  border-top: 1px solid rgba(17, 17, 17, 0.16);
+  overflow: hidden;
+}
+
+.tape-measure {
+  height: 100%;
+  width: 100%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(17, 17, 17, 0.45) 0 1px,
+      transparent 1px 18px
+    ),
+    var(--lime);
+  transform-origin: left center;
+  transform: scaleX(0.08);
+}
+
+.mobile-drawer {
+  border-top: var(--rule);
+  background: var(--cream);
+  padding: 14px 20px 20px;
+}
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mobile-nav a {
+  padding: 10px 4px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.16);
+}
+
+.mobile-nav a:last-child {
+  border-bottom: none;
+}
+
+/* =========================================================
+   SECTION 1: WORKSHOP HERO (PHOTO BAY + LIME BENCH)
+   ========================================================= */
+.hero-workbench {
+  display: grid;
+  grid-template-columns: 56fr 44fr;
+  grid-template-rows: clamp(360px, 50vh, 465px) auto;
+  border-bottom: var(--rule-heavy);
+  background: var(--ink);
+}
+
+.hero-photo {
+  overflow: hidden;
+  background: var(--shop-dark);
+}
+
+.hero-photo-jigsaw {
+  grid-column: 1;
+  grid-row: 1;
+  border-right: var(--rule-heavy);
+}
+
+.hero-photo-scaffold {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-photo-jigsaw img {
+  object-position: center 45%;
+}
+
+.hero-photo-scaffold img {
+  object-position: center 32%;
+}
+
+.hero-bench {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  background: var(--lime);
+  color: var(--ink);
+  border-top: var(--rule-heavy);
+  padding: 36px 0 40px;
+}
+
+.hero-bench-inner {
+  width: min(1320px, 100% - 48px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.9fr);
+  gap: 40px;
+  align-items: end;
+}
+
+.hero-copy h1 {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 3.65vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.028em;
+  max-width: 19ch;
+}
+
+.hero-sub {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.5;
+  max-width: 56ch;
+  color: var(--ink);
+}
+
+.hero-rail {
+  border-left: var(--rule);
+  padding-left: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.shop-coord {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.action-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 22px;
+}
+
+.secondary-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+/* =========================================================
+   SHARED BANDS & TYPOGRAPHY
+   ========================================================= */
+.band {
+  padding: clamp(56px, 6.5vw, 92px) 0;
+  border-bottom: var(--rule-heavy);
+}
+
+.band-cream {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.band-butter {
+  background: var(--butter);
+  color: var(--ink);
+}
+
+.band-shop {
+  background: var(--shop-dark);
+  color: var(--cream);
+}
+
+.band-pink {
+  background: var(--pink);
+  color: var(--ink);
+}
+
+.stencil-poster {
+  margin: 0 0 14px;
+  font-family: var(--font-stencil);
+  font-size: clamp(1.9rem, 3vw, 2.65rem);
+  line-height: 1;
+  color: var(--ink);
+}
+
+.stencil-lime {
+  color: var(--lime);
+}
+
+h2 {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.1vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.07;
+  letter-spacing: -0.025em;
+}
+
+h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.section-lead {
+  margin: 0 0 22px;
+  font-size: 1.06rem;
+  line-height: 1.55;
+  max-width: 52ch;
+}
+
+/* =========================================================
+   SECTION 2: SHOP JOB BOARD
+   ========================================================= */
+.job-board-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.42fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.snapshot-note {
+  margin: -10px 0 24px;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--charcoal);
+}
+
+.job-board-list {
+  position: relative;
+  border-top: var(--rule-heavy);
+}
+
+.board-ruler {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--lime);
+  transform-origin: left center;
+}
+
+.job-ticket {
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr) auto;
+  gap: 20px 26px;
+  align-items: center;
+  padding: 22px 14px 22px 0;
+  border-bottom: var(--rule);
+  transition: background-color 160ms ease;
+}
+
+.job-ticket:hover {
+  background: var(--butter);
+}
+
+.ticket-when {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border: var(--rule);
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  line-height: 1.3;
+}
+
+.ticket-when-lime {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.ticket-when-butter {
+  background: var(--butter);
+  color: var(--ink);
+}
+
+.ticket-when-pink {
+  background: var(--pink);
+  color: var(--ink);
+}
+
+.ticket-when-dark {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.ticket-date {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ticket-meta {
+  font-size: 0.76rem;
+  opacity: 0.9;
+}
+
+.ticket-body p {
+  margin: 0;
+  font-size: 0.97rem;
+  color: var(--charcoal);
+  max-width: 50ch;
+}
+
+.ticket-link {
+  font-weight: 700;
+  font-size: 0.96rem;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ticket-link span {
+  display: inline-block;
+  transition: transform 150ms ease;
+}
+
+.job-ticket:hover .ticket-link span {
+  transform: translateX(4px);
+}
+
+/* =========================================================
+   SECTION 3: WORKSHOP FLOOR (RAW MATERIAL)
+   ========================================================= */
+.shop-header {
+  max-width: 720px;
+  margin-bottom: 36px;
+}
+
+.shop-lead {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--butter);
+}
+
+.shop-bay {
+  display: grid;
+  grid-template-columns: 62fr 38fr;
+  gap: 28px;
+  align-items: stretch;
+  margin-bottom: 44px;
+}
+
+.shop-frame {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--cream);
+  border-radius: var(--radius-frame);
+  overflow: hidden;
+  background: #252322;
+}
+
+.shop-frame .photo-crop {
+  flex: 1 1 auto;
+  overflow: hidden;
+  min-height: 320px;
+}
+
+.shop-frame-bus .photo-crop {
+  aspect-ratio: 16 / 10;
+}
+
+.shop-frame-wall .photo-crop {
+  aspect-ratio: 4 / 4.4;
+}
+
+.shop-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.shop-frame-wall img {
+  object-position: center 22%;
+  filter: brightness(1.07) contrast(1.05);
+}
+
+.spec-bar {
+  background: var(--butter);
+  color: var(--ink);
+  padding: 20px 24px;
+  border-top: var(--rule-heavy);
+}
+
+.spec-bar p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.dark-caption {
+  padding: 18px 22px;
+  border-top: 2px solid var(--cream);
+  color: var(--cream);
+}
+
+.dark-caption p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--butter);
+}
+
+.shop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 26px;
+}
+
+/* =========================================================
+   SECTION 4: PITCH US A PROJECT & SPECIMEN LEDGER
+   ========================================================= */
+.pitch-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.96fr);
+  gap: 48px;
+  align-items: center;
+  margin-bottom: 52px;
+}
+
+.pitch-feature-photo {
+  border: var(--rule-heavy);
+  border-radius: var(--radius-frame);
+  overflow: hidden;
+  aspect-ratio: 4 / 3.4;
+  background: var(--ink);
+}
+
+.pitch-feature-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  filter: brightness(1.07) contrast(1.04);
+}
+
+.specimen-ledger {
+  display: grid;
+  grid-template-columns: 58fr 42fr;
+  gap: 32px;
+  padding-top: 40px;
+  border-top: var(--rule);
+}
+
+.specimen-img {
+  border: var(--rule);
+  border-radius: var(--radius-frame);
+  overflow: hidden;
+  height: 360px;
+  margin-bottom: 14px;
+  background: var(--ink);
+}
+
+.specimen-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.specimen-wide .specimen-img img {
+  object-position: center 30%;
+}
+
+.specimen figcaption p {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--charcoal);
+  max-width: 54ch;
+}
+
+.specimen figcaption a {
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* =========================================================
+   SECTION 5: CONCRETE COYOTE COMMUNITY PARK
+   ========================================================= */
+.park-panorama {
+  border: var(--rule-heavy);
+  border-radius: var(--radius-frame);
+  overflow: hidden;
+  aspect-ratio: 21 / 9;
+  margin-bottom: 36px;
+  background: var(--ink);
+}
+
+.park-panorama img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.park-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.park-copy .section-lead {
+  margin-bottom: 0;
+}
+
+.park-details {
+  border-left: var(--rule);
+  padding-left: 36px;
+}
+
+.spec-list {
+  margin: 0 0 24px;
+}
+
+.spec-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.25);
+}
+
+.spec-row:first-child {
+  padding-top: 0;
+}
+
+.spec-row dt {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+.spec-row dd {
+  margin: 0;
+  font-size: 0.97rem;
+  font-weight: 500;
+}
+
+/* =========================================================
+   SECTION 6: SUPPORT THE SHOP (HOT PINK BAND)
+   ========================================================= */
+.support-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.support-photo {
+  border: var(--rule-heavy);
+  border-radius: var(--radius-frame);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--ink);
+}
+
+.support-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* =========================================================
+   FOOTER & PHONE DOCK
+   ========================================================= */
+.site-footer {
+  background: var(--charcoal);
+  color: var(--cream);
+  padding: 52px 0 36px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 48px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid rgba(255, 249, 242, 0.24);
+}
+
+.footer-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.footer-org {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.footer-summary,
+.footer-contact {
+  margin: 0 0 14px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  max-width: 44ch;
+}
+
+.footer-contact a,
+.footer-links a,
+.footer-note a {
+  text-underline-offset: 3px;
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.footer-heading {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--butter);
+}
+
+.footer-links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-links a {
+  font-size: 0.94rem;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.footer-note {
+  padding-top: 22px;
+  font-size: 0.88rem;
+  color: var(--butter);
+}
+
+.footer-note p {
+  margin: 0;
+}
+
+.phone-dock {
+  display: none;
+}
+
+/* =========================================================
+   CSS-ONLY SCROLL-DRIVEN WORKSHOP MOTION
+   Always visible at rest; animation-timeline set separately
+   after animation shorthand and gated behind @supports.
+   ========================================================= */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes pull-tape {
+      from {
+        transform: scaleX(0.08);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    html .tape-measure {
+      animation: pull-tape linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @keyframes draw-chalk-rule {
+      from {
+        transform: scaleX(0.18);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    @keyframes align-ticket-tag {
+      from {
+        transform: translateX(-10px);
+      }
+      to {
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes raise-wall {
+      from {
+        transform: perspective(1200px) rotateX(4deg) translateY(8px);
+      }
+      to {
+        transform: perspective(1200px) rotateX(0deg) translateY(0);
+      }
+    }
+
+    @keyframes settle-stage {
+      from {
+        transform: scale(1.05);
+      }
+      to {
+        transform: scale(1);
+      }
+    }
+
+    html .board-ruler {
+      animation: draw-chalk-rule linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+
+    html .ticket-when {
+      animation: align-ticket-tag linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+
+    html .shop-frame {
+      animation: raise-wall linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+
+    html .park-panorama img {
+      animation: settle-stage linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+  }
+}
+
+/* =========================================================
+   TABLET & MOBILE BREAKPOINTS
+   ========================================================= */
+@media (max-width: 1080px) {
+  .site-nav {
+    display: none;
+  }
+
+  .header-actions {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .hero-bench-inner,
+  .job-board-grid,
+  .shop-bay,
+  .pitch-top,
+  .specimen-ledger,
+  .park-strip,
+  .support-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .hero-rail,
+  .park-details {
+    border-left: none;
+    padding-left: 0;
+    border-top: var(--rule);
+    padding-top: 20px;
+  }
+
+  .specimen-img {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .phone-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: var(--cream);
+    border-top: var(--rule-heavy);
+  }
+
+  .dock-link {
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .dock-btn {
+    padding: 10px 26px;
+  }
+
+  .site-footer {
+    padding-bottom: 96px;
+  }
+}
+
+@media (max-width: 720px) {
+  .container,
+  .hero-bench-inner {
+    width: calc(100% - 36px);
+  }
+
+  .header-inner {
+    width: calc(100% - 32px);
+    min-height: 58px;
+  }
+
+  .brand-couch {
+    width: 34px;
+  }
+
+  .brand-wordmark {
+    font-size: 1.1rem;
+  }
+
+  /* Photo first (smiling scaffold crew, zero text over faces), lime bench below, jigsaw photo cleanly below the fold */
+  .hero-workbench {
+    grid-template-columns: 1fr;
+    grid-template-rows: 312px auto 235px;
+  }
+
+  .hero-photo-scaffold {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .hero-bench {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 32px 0 44px;
+    border-bottom: var(--rule-heavy);
+  }
+
+  .hero-photo-jigsaw {
+    grid-column: 1;
+    grid-row: 3;
+    border-right: none;
+  }
+
+  .hero-copy h1 {
+    font-size: 1.88rem;
+    line-height: 1.08;
+    margin-bottom: 10px;
+  }
+
+  .hero-sub {
+    font-size: 0.96rem;
+    line-height: 1.45;
+  }
+
+  .hero-rail {
+    gap: 12px;
+    padding-top: 14px;
+  }
+
+  .shop-coord {
+    font-size: 0.78rem;
+  }
+
+  .job-ticket {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 18px 0;
+  }
+
+  .ticket-when {
+    width: fit-content;
+  }
+
+  .park-panorama {
+    aspect-ratio: 4 / 3;
+    margin-bottom: 24px;
+  }
+
+  .spec-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .footer-links {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}

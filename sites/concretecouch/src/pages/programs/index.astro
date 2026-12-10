@@ -1,0 +1,60 @@
+---
+// Programs: Concrete Couch's fifteen "with us!" lines are the index, then a
+// wall of program patches, each in one brand color with its day and time.
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Wall from '../../components/Wall.astro';
+import Tiles from '../../components/Tiles.astro';
+import Photo from '../../components/Photo.astro';
+import Actions from '../../components/Actions.astro';
+import { home } from '../../lib/site';
+
+const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
+// Where each of the fifteen lines leads.
+const to: Record<string, string> = {
+  'Make sculptures': '/projects', 'Take classes': '#creative-builders-academy', 'Build the park': '#build-the-coyote', Perform: '#music-jam',
+  Party: '/couchella', Teach: '/volunteer#opportunities', Dance: '#dancelympics', 'Explore nature': '#citizen-science', Volunteer: '/volunteer',
+  Cook: '/calendar', Eat: '/calendar', 'Share skills': '#sustainability-skill-share', Fundraise: '/donate', 'Build buildings': '#build-the-coyote', 'Create trails': '#trail-building',
+};
+// Patches are laid in pairs, one wide and one narrow, swapping sides each row.
+// A program with no photo takes the narrow place.
+const wide = new Set<string>();
+const half = new Set<string>();
+for (let i = 0; i < programs.length; i += 2) {
+  const [a, b] = [programs[i], programs[i + 1]];
+  const first = (i / 2) % 2 === 0;
+  const pick = !b ? a : !a.data.photo ? b : !b.data.photo ? a : first ? a : b;
+  if (pick.data.photo) wide.add(pick.id);
+  else if (b) { half.add(a.id); half.add(b.id); } // neither has a photo: split the row
+}
+---
+<Base title="Programs" description="Regular Concrete Couch programs in Colorado Springs: Voluntopia, Build the Coyote, Creative Builders Academy, Citizen Science, Skill Shares, Music Jam, Coyoetry, and more, with days and times.">
+  <Wall title="Programs" color="pink" photo="teacher-and-kids-at-mosaic-wall" lede="These are some of our regularly recurring activities offered to the community in support of our mission.">
+    <Actions button={{ label: "See what's on", href: '/calendar' }} />
+  </Wall>
+
+  <section class="band on-cream step step--r" aria-labelledby="ways-h">
+    <div class="wrap">
+      <h2 class="h" id="ways-h">{home.ways.title}</h2>
+      <ul class="index">
+        {home.ways.lines.map((line) => <li><a href={to[line] ?? '/calendar'}>{line}</a> <small aria-hidden="true">{home.ways.us}</small><span class="vh"> {home.ways.us}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--last on-char step">
+    <div class="wrap grid progs">
+      {programs.map((p) => (
+        <article class:list={['prog', wide.has(p.id) ? 'prog--wide' : half.has(p.id) ? 'prog--half' : 'prog--narrow', p.data.photo && 'prog--photo']} id={p.id} style={`--bg: var(--${p.data.color})`}>
+          {p.data.photo && <Photo name={p.data.photo} position={p.data.photoPosition} sizes={wide.has(p.id) ? '(min-width: 1432px) 880px, (min-width: 900px) 62vw, 92vw' : '(min-width: 900px) 440px, (min-width: 640px) 46vw, 92vw'} />}
+          <div class="prog__text">
+            <h2 class="h3"><a href={p.data.path}>{p.data.title}</a></h2>
+            <p>{p.data.summary}</p>
+            <p class="chips"><span class="chip">{p.data.days}</span>{p.data.time && <span class="chip chip--cream">{p.data.time}</span>}</p>
+            <Actions links={[{ label: `${p.data.title}: details and dates`, href: p.data.path }]} />
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>

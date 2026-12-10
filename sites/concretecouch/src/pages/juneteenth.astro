@@ -1,0 +1,45 @@
+---
+// Juneteenth is yearly. The 2026 festival has passed, so nothing here is
+// listed as an upcoming date; the next one will appear on the calendar.
+import Base from '../layouts/Base.astro';
+import Wall from '../components/Wall.astro';
+import Actions from '../components/Actions.astro';
+import { site } from '../lib/site';
+const partners = ['Unity Project', 'RISE Southeast', 'Soul2Soul Sisters', 'Food To Power', 'Mobile Arts Truck', 'AAHGS (African American Historical Genealogical Society)', 'Brave Irenes', 'Blackpackers'];
+---
+<Base title="Juneteenth" description="Concrete Couch's Juneteenth Celebration Festival at Concrete Coyote Community Park: live local performances, the Knowledge is Power passport, and the Juneteenth Freedom Walk.">
+  <Wall title="Juneteenth" sub="Juneteenth Celebration Festival at Coyote Park" color="lime" photo="rocky-top-stage-orchestra-shade-sails" lede="Each June 19th, Concrete Couch celebrates Juneteenth at Concrete Coyote Park with family friendly activities, live local performances, and great food and drink.">
+    <Actions button={{ label: "See what's on now", href: '/calendar' }} links={[{ label: 'Email about sponsoring', href: `mailto:${site.email}?subject=Juneteenth` }]} />
+  </Wall>
+
+  <section class="band on-cream step step--r" aria-labelledby="what-h">
+    <div class="wrap grid band__grid">
+      <div class="col-half copy">
+        <h2 class="h" id="what-h">What is Juneteenth?</h2>
+        <p>Juneteenth is a American Independence holiday celebrated as the mark of freedom from slavery by African Americans. The National Park Service describes Juneteenth origins as such: "Freedom was granted through the Emancipation Proclamation signed on January 1, 1863, by President Abraham Lincoln. Texas was the farthest of the Confederate states, and slaveholders there made no attempt to free the enslaved African Americans they held in bondage. This meant that President Lincoln's proclamation was unenforceable without military intervention, which eventually came nearly 2.5 years later."</p>
+        <p>We are proud to spotlight this American holiday.</p>
+      </div>
+      <div class="col-half copy">
+        <h2 class="h">Our why: Our community park celebrates freedom in many ways!</h2>
+        <p>Creative freedom is achieved through our many creative projects that are held both at our park and around the city providing an avenue for self expression to a number of multigenerational and diverse communities. Freedom for the waterways and land is achieved through our environmental programming and land stewardship of the 8 acre park that connects with Shooks Run Creek. These are just some of the main ways in which we hope to empower our neighbors to take action and feel connected in the community. We believe in supporting diverse voices in this city and believe that Juneteenth is a great way to do that.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--last on-pink step" aria-labelledby="walk-h">
+    <div class="wrap grid band__grid">
+      <div class="col-left copy">
+        <h2 class="h" id="walk-h">The Juneteenth Freedom Walk</h2>
+        <p>Our "Freedom Walk" is inspired by Dr. Opal Lee's "Walk to Freedom" which is a 2.5 mile walk that calls attention to the 2.5 years it took to free the remaining enslaved Africans from the shackles of American slavery. Our walk will be approximately .5 miles around the back half of our park and will have historical facts and activities along the trail for you to enjoy.</p>
+        <h3 class="h3">The "Knowledge is Power" Passport</h3>
+        <p>This event is a "passport style" meaning participants (you) will stop by each non-profits tent, do an activity with them that tells the story of how they achieve themes of "freedom" within their organization and after get a stamp for learning.</p>
+        <h3 class="h3">Music</h3>
+        <p>We are extremely grateful for our ongoing musical partnership with the Pikes Peak Chamber Orchestra lead by Jeremy Von Hoy. They are an incredible group of musicians that are passionate about showcasing the work of Black classical musicians over the decades.</p>
+      </div>
+      <div class="col-right">
+        <h3 class="h3">Our Non-Profit Partners</h3>
+        <ul class="lines">{partners.map((p) => <li>{p}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+</Base>

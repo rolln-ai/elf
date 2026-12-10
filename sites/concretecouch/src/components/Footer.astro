@@ -1,0 +1,31 @@
+---
+// Footer: the flying couch, where to find Concrete Couch, and every page.
+// The "About this preview" note shows only on the noindexed demo.
+import DemoNote from './DemoNote.astro';
+import { site, nav, oldSite, indexable } from '../lib/site';
+const pages = [...nav.main, nav.donate, ...nav.more];
+---
+<footer class="foot on-ink">
+  <div class="wrap">
+    <div class="grid foot__grid">
+      <div class="foot__brand">
+        <img src="/flying-couch.svg" alt="" width="98" height="73" loading="lazy" />
+        <address>
+          {site.park}<br />
+          <a href={site.map}>{site.street}, {site.city}, {site.region} {site.zip}</a><br />
+          <a href={`tel:${site.tel}`}>{site.phone}</a><br />
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </address>
+      </div>
+      <nav aria-label="All pages">
+        <ul class="foot__links">
+          {pages.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          <li><a href={oldSite('/contact')}>Join our mailing list</a></li>
+          {Object.entries(site.social).map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+    <p class="foot__legal">{site.legalLine}</p>
+    {!indexable && <DemoNote />}
+  </div>
+</footer>

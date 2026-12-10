@@ -13,7 +13,7 @@ How sessions are found:
      and so does every run attempt (a relaunch or resume can change it).
      Child threads T3 recorded as subagents are followed too.
   2. Those ids are found on disk: ~/.claude/projects/*/<id>.jsonl plus any
-     <id>/**/*.jsonl (subagent sidechains), and ~/.codex/sessions/**/*<id>*.jsonl.
+     <id>/**/*.jsonl (subagent sidechains), and ~/.codex/sessions/**/*<id>*.jsonl (or ~/.codex/archived_sessions/).
   3. Every usage record in a matched session file is counted. Matching is per
      session file, never per log line: assistant usage lines do not carry the
      thread id, so a per-line filter undercounts.
@@ -383,8 +383,11 @@ def locate_native_logs(driver: str, native: str, claude_root: Path, codex_root: 
     if "claude" in driver.lower() and claude_root.exists():
         files += sorted(claude_root.glob(f"*/{native}.jsonl"))
         files += sorted(claude_root.glob(f"*/{native}/**/*.jsonl"))
-    if "codex" in driver.lower() and codex_root.exists():
-        files += sorted(codex_root.rglob(f"*{native}*.jsonl"))
+    if "codex" in driver.lower():
+        # Codex moves finished rollouts from sessions/ to archived_sessions/.
+        for root in (codex_root, codex_root.parent / "archived_sessions"):
+            if root.exists():
+                files += sorted(root.rglob(f"*{native}*.jsonl"))
     return files
 
 

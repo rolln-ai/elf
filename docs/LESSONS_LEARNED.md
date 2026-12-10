@@ -70,7 +70,7 @@ The first day that started from the 4 AM five-model kickoff. It took three desig
 ### Process
 
 - **Ship a preview before replacing the live demo.** Deploy a redesign as a Vercel preview, show Haydn, and promote it to the live demo only after he agrees.
-- **Add the `<slug>.elf` CNAME on day one.** There's no wildcard, and agents on this Mac can only read the Cloudflare zone. On Day 8 the email preview link stayed dead until Haydn asked why. Attach the host in Vercel as soon as the project exists, and ask Haydn for the record (or a DNS-edit token) in the first report. If HTTPS fails afterward, run `vercel certs issue <host> --scope rolln`.
+- **Add the `<slug>.elf` CNAME on day one.** There's no wildcard. On Day 8 the email preview link stayed dead until Haydn asked why. Attach the host in Vercel as soon as the project exists and add the record (since Day 10, with the DNS-edit token in the Keychain; see Day 10). If HTTPS fails afterward, run `vercel certs issue <host> --scope rolln`.
 - **"Get it live" means all of it:** merge, production deploy, redirect check on the live host, recapture the after set, the compare image, and both X cards, update the hub alts, usage, and `pnpm days:sync <slug>`, deploy the hub, run `pnpm check:links https://elf.rolln.ai`, and update the email draft.
 
 ### X cards and post
@@ -91,3 +91,14 @@ The first day that started from the 4 AM five-model kickoff. It took three desig
 - **`elf-usage.py` assigns roles in order.** Pass the builder thread first with `--thread-id builder=<id>`, then the others, or the child threads inherit the builder role.
 - **Model availability:** Grok providers are disabled in T3. Neon is available through antigravity `gemini-4-neon`.
 - **In zsh, split a path list with `${=PATHS}`** when you pass it to `scripts/axe.mjs`.
+
+## Day 10 (Concrete Couch, December 10, 2026)
+
+Haydn picked Fable's "Set by hand" concept and said "some of the alignment stuff is weird."
+
+- **Collage is not composition.** The concept's patches, photo, and tiles each sat on their own inset (16, 24, and 60 px), with stair-step edges at arbitrary x positions and a slim dark gap where the pink patch met the photo. The fix was one container and one twelve-column grid for every section, one step size that lands on a column line, and checking edges at 1440, 1280, 1024, 768, and 390. The kickoff now asks every concept for this.
+- **Aligned boxes can still look wrong when half empty.** After the grid fix, the design review's main finding was patches and columns with 270 to 1,000 px of blank color. Size a patch to its content, and don't pair a short heading column with a tall list.
+- **`hidden` loses to `display: grid`.** Past event rows stayed visible because a component rule overrode the attribute. Add `[hidden] { display: none !important; }` and test date hiding with the browser clock moved forward.
+- **Whole-page captures use reduced motion.** Scroll-pinned sections leave screen-tall blank stretches in a single full-page screenshot, so `pnpm capture` now sets `reducedMotion: 'reduce'` for the `full` frames. The first-screen frames keep motion.
+- **The DNS token lives in the Keychain.** Haydn asked for the Cloudflare token to be remembered. It's in the login Keychain as service `elf-cloudflare-dns`, account `rolln.ai`: `T=$(security find-generic-password -s elf-cloudflare-dns -a rolln.ai -w)` inside the command that calls the Cloudflare API. Never print it, write it to a file, or hand it to a child.
+- **Codex archives finished rollouts.** `elf-usage.py` now also looks in `~/.codex/archived_sessions/`, so GPT concept and review rows count without `--session`.

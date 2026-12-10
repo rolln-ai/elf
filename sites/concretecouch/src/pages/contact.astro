@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Wall from '../components/Wall.astro';
+import Actions from '../components/Actions.astro';
+import { site } from '../lib/site';
+import team from '../lib/team.json';
+---
+<Base title="Contact" description="Contact Concrete Couch in Colorado Springs: community@concretecouch.org, (855) 452-6824, and Concrete Coyote Community Park at 1100 S. Royer St.">
+  <Wall title="Contact" sub="What's on your mind?" color="butter" photo="selfie-three-friends-blue-sky" lede="Volunteering, Community Groups, Scheduling, Tours, Materials Donations, Sponsorship, Teaching, Development, Partnerships, Construction Projects, Landscaping, Playground Builds, Grants, General Info, etc.">
+    <Actions button={{ label: `Email ${site.email}`, href: `mailto:${site.email}` }} links={[{ label: 'Send a message on the current site', href: site.links.contactForm }]} />
+  </Wall>
+
+  <section class="band on-cream step step--r" aria-labelledby="reach-h">
+    <div class="wrap grid band__grid">
+      <h2 class="h" id="reach-h">Reach us</h2>
+      <dl class="facts cols-2">
+        <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        <div><dt>Phone</dt><dd>{site.phoneWord} = <a href={`tel:${site.tel}`}>{site.phone}</a></dd></div>
+        <div><dt>Visit</dt><dd>Visit Concrete Couch's Concrete Coyote Community Park any time between Dawn and Dusk.<br /><a href={site.map}>{site.street}, {site.city}, {site.region} {site.zip}</a></dd></div>
+        <div><dt>Follow</dt><dd>{Object.entries(site.social).map(([label, href], i) => <>{i > 0 && ', '}<a href={href}>{label}</a></>)}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band on-pink step" id="mailing-list" aria-labelledby="list-h">
+    <div class="wrap grid band__grid">
+      <div class="col-a">
+        <h2 class="h" id="list-h">Join our mailing list!</h2>
+        <p class="lede">Stay up on all our amazing activities, happenings, projects, opportunities, and news!</p>
+        <Actions button={{ label: 'Join the mailing list', href: site.links.contactForm }} />
+        <p class="fine">The sign-up form is on the current Concrete Couch site.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--last on-char step step--r" aria-labelledby="team-h">
+    <div class="wrap grid band__grid">
+      <h2 class="h" id="team-h">Team</h2>
+      <ul class="lines cols-2">
+        {team.map((t) => <li><b>{t.name}.</b> {t.role}</li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

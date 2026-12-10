@@ -1,0 +1,10 @@
+---
+// A display line in Concrete Couch's own hand-cut face, set letter by letter
+// as tiles (src/lib/tiles.ts). `colors` gives one brand color name per word.
+// `press` makes the tiles arrive loose and get pressed flat on scroll.
+// Keep to letters and . , ! ? ' (the face has no digits).
+import { tiles } from '../lib/tiles';
+interface Props { text: string; as?: string; colors?: string; press?: boolean; class?: any; id?: string }
+const { text, as: Tag = 'span', colors = '', press = false, class: cls = '', id } = Astro.props;
+---
+<Tag class:list={['tiles', press && 'press', cls]} id={id} set:html={tiles(text, colors.split(' ').filter(Boolean), press)} />

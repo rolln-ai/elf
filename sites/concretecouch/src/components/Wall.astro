@@ -1,0 +1,25 @@
+---
+// The top of an inner page: the page title in letter tiles on that page's wall
+// color, the opening words, and one photo set in on the right.
+// The display face has letters and . , ! ? ' only, so titles avoid digits.
+import Tiles from './Tiles.astro';
+import Photo from './Photo.astro';
+interface Props { title: string; sub?: string; color?: 'pink' | 'lime' | 'butter' | 'cream' | 'char'; colors?: string; photo?: string; position?: string; lede?: string; crumb?: { label: string; href: string }; daylight?: boolean }
+const { title, sub, color = 'pink', colors = '', photo, position, lede, crumb, daylight = false } = Astro.props;
+---
+<section class:list={['wall', `on-${color}`, !photo && 'wall--nophoto']} aria-labelledby="page-h">
+  <div class="wrap">
+    <div class="grid wall__grid">
+      <div class="wall__head">
+        {crumb && <p class="wall__crumb"><a href={crumb.href}>{crumb.label}</a></p>}
+        <Tiles as="h1" id="page-h" class={title.length > 17 ? 'wall__h wall__h--long' : 'wall__h'} text={title} colors={colors} />
+        {sub && <p class="wall__sub">{sub}</p>}
+        <div class="wall__text">
+          {lede && <p class="lede">{lede}</p>}
+          <slot />
+        </div>
+      </div>
+      {photo && <Photo class={daylight ? 'wall__photo daylight' : 'wall__photo'} name={photo} position={position} priority sizes="(min-width: 1432px) 540px, (min-width: 900px) 40vw, 92vw" />}
+    </div>
+  </div>
+</section>

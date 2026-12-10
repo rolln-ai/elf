@@ -1,0 +1,92 @@
+---
+// Concrete Couchella: next year's sign-ups first, then the 2026 festival as it
+// happened. The sign-up forms and the Zeffy page stay where they are (HANDOFF.md).
+// The 2026 photos are by Captain Spacedog Productions and are credited.
+import Base from '../layouts/Base.astro';
+import Wall from '../components/Wall.astro';
+import Photo from '../components/Photo.astro';
+import Actions from '../components/Actions.astro';
+import { site, oldSite } from '../lib/site';
+const credit = 'Photo: Captain Spacedog Productions';
+// Concrete Couch's own 2026 figures, in their order, set as one sentence (never as a row of big numbers).
+const numbers = '29 performances over 3 days and nights, $8000+ raised, 25 causes supported, 40 staff and volunteers, 194 3 day passes, 140 single day tix, 7 visual installations, and 8 artisan vendors.';
+const days: [string, string[]][] = [
+  ['Friday, October 2', ['Chris Beasley', 'Ryedriego + The Nina Live', 'A-Mac and the Height', 'Kardiuh', 'Gio Chamba', 'luckydust']],
+  ['Saturday, October 3', ['Yoga for Every Body, led by Kat Tudor', "Kids' Talent Show", 'Laura Goldhamer and the Rainbow Show', 'Couch Jam Band', 'KO Kelly + School of Rap', 'Pioneer Mother', 'Evie Valentine', 'Calico Moon', 'Allison Lorenzen', 'Sclerotia', 'Chrome Drones Electrofunk Superjam']],
+  ['Sunday, October 4', ['Smokebrush Players ft. Kat Tudor + Becca Loewy', 'Sara Van Hecke', 'John Mueller', 'Bathtub Mary (Laura Goldhamer + Alex Ammons)', 'Qori', 'Stoney Bertz', 'Edith Makes a Paper Chain', 'Roma Ransom', 'Patchwork Jack', 'pillowfight!', 'Blank Slate', 'Ken Arkind', 'Dear Rabbit']],
+];
+---
+<Base title="Concrete Couchella" description="Concrete Couchella, Concrete Couch's three-day music and arts festival at Concrete Coyote Community Park in Colorado Springs. Sign up to vend, volunteer, perform, or show art in 2027.">
+  <Wall title="Concrete Couchella" color="char" colors="pink lime" photo="couchella-night-crowd-stage" lede="Concrete Couchella 2027: Announcing Soon.">
+    <p>Sign up here to help shape it!</p>
+    <Actions pink button={{ label: 'Sign up to take part', href: '#get-involved' }} links={[{ label: 'Give on the Couchella Zeffy page', href: site.links.zeffy }]} />
+    <p class="fine">{credit}</p>
+  </Wall>
+
+  <section class="band on-pink step step--r" id="get-involved" aria-labelledby="in-h">
+    <div class="wrap grid band__grid">
+      <div class="col-head">
+        <h2 class="h" id="in-h">Help shape Couchella 2027</h2>
+        <p class="lede">Each form opens on the current Concrete Couch site.</p>
+      </div>
+      <ul class="lines cols-2">
+        <li id="volunteers"><h3 class="h3"><a href={oldSite('/couchella-volunteers')}>Volunteer Sign-up</a></h3><p>Volunteers will receive free entry to Couchella for all three days and a food voucher! Dates to be announced soon!</p></li>
+        <li id="vendors"><h3 class="h3"><a href={oldSite('/couchella-vendors')}>Vendor Applications</a></h3><p>We have a number of vendor spots available and welcome a variety of mediums. Due to limited supplies we are asking vendors to provide their own tables and tents. Most booth spaces are roughly 10' x 10'. Vendor fees are $50 to participate. Concrete Couch is open to vendors of all ages!</p></li>
+        <li id="performers"><h3 class="h3"><a href={oldSite('/couchella-performers')}>Perform with Us!</a></h3><p>The Performer Interest Form.</p></li>
+        <li id="artists"><h3 class="h3"><a href={oldSite('/couchella-artists')}>Visual Artist Applications</a></h3><p>The Visual Artist Interest Form.</p></li>
+        <li id="sponsors"><h3 class="h3">Sponsor Interest</h3><p>Interest Form Coming Soon! In the meantime, please email <a href={`mailto:${site.email}?subject=Couchella%20sponsorship`}>{site.email}</a> to express your interest.</p></li>
+        <li id="talent-show"><h3 class="h3">Kids' Talent Show</h3><p>Sign-up for the 2026 show is closed.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band on-char step" id="retrospective" aria-labelledby="retro-h">
+    <div class="wrap">
+      <h2 class="h" id="retro-h">Concrete Couchella 2026: Retrospective</h2>
+      <p class="lede retro__lede">Thank you to all the bands, artists, vendors, volunteers, sponsors, and community members who made COUCHELLA such a success!</p>
+      <p class="retro__numbers">{numbers}</p>
+      <div class="grid work">
+        <Photo class="photo--wide" name="couchella-band-painted-stage" sizes="(min-width: 900px) 880px, 92vw" credit={credit}>Patchwork Jack on the painted stage.</Photo>
+        <Photo name="couchella-fire-performer" sizes="(min-width: 900px) 430px, 92vw" credit={credit} />
+        <Photo name="couchella-upright-bass" sizes="(min-width: 900px) 430px, 92vw" credit={credit} />
+        <Photo name="couchella-band-mural-backdrop" sizes="(min-width: 900px) 430px, 92vw" credit={credit} />
+        <Photo name="couchella-crowd-red-lights" sizes="(min-width: 900px) 430px, 92vw" credit={credit} />
+      </div>
+      <p class="fine">Thanks to Brandon from Captain Spacedog Productions for capturing photos! Full-size images and photography bookings available @capt._spacedog (instagram).</p>
+    </div>
+  </section>
+
+  <section class="band on-butter step step--r" aria-labelledby="lineup-h">
+    <div class="wrap">
+      <h2 class="h" id="lineup-h">Who played in 2026</h2>
+      <div class="grid band__grid lineup">
+        {days.map(([day, acts]) => (
+          <div class="col-third">
+            <h3 class="h3">{day}</h3>
+            <ul class="lines">{acts.map((a) => <li>{a}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--last on-cream step" aria-labelledby="faq-h">
+    <div class="wrap grid band__grid">
+      <div class="col-l4">
+        <h2 class="h" id="faq-h">FAQ</h2>
+        <p class="lede">From the 2026 festival.</p>
+        <Actions button={{ label: 'Send feedback on 2026', href: oldSite('/couchella') }} />
+      </div>
+      <dl class="col-r8 faq cols-2">
+        <div><dt>Is this an All Ages Event?</dt>
+        <dd>Absolutely! And, kids entry is free! There will be many kids activities including face painting, lantern making, park playing, dancing, talent show and more!</dd></div>
+        <div><dt>Are dogs allowed?</dt>
+        <dd>Dogs are allowed if they are well-behaved in a social setting with lots of people and perhaps some other dogs. Dogs need to stay leashed.</dd></div>
+        <div><dt>Will there be food at the festival?</dt>
+        <dd>Yes, there will be food trucks! Also feel free to bring a picnic and snacks!</dd></div>
+        <div><dt>Will there be drinks?</dt>
+        <dd>Yes, there will be drinks, kid-friendly, non-alcoholic, and alcoholic. Find the bar at Jeffy's Tea House near the stage.</dd></div>
+      </dl>
+    </div>
+  </section>
+</Base>

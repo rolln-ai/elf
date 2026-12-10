@@ -1,0 +1,413 @@
+/*
+  Concrete Couch, concept "Set by hand" (fable).
+  The page is a tiled wall. Grout is charcoal, patches interlock with stepped
+  edges like the Sam Dunlap Wall of Inspiration, and every display letter is a
+  tile from the org's own hand-cut face.
+*/
+
+@font-face {
+  font-family: "Concrete Couch";
+  src: url("fonts/concrete-couch.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  font-weight: 300 800;
+  font-stretch: 100%;
+  font-display: swap;
+}
+
+:root {
+  --pink: #FF89C2;
+  --lime: #BADA55;
+  --cream: #FFF9F2;
+  --butter: #FFF1CC;
+  --char: #403E3D;
+  --ink: #111010;
+  --grout: 10px;
+  --wall: clamp(10px, 1.1vw, 16px);
+  --pad: clamp(18px, 4.4vw, 64px);
+  --step: clamp(28px, 4.4vw, 60px);
+  --top: 0px;
+  --dock: 68px;
+  --focus: var(--ink);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--top); }
+body {
+  margin: 0;
+  font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--cream);
+  overflow-x: clip;
+  padding-bottom: var(--dock);
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, p, ul, figure { margin: 0; }
+main > section { overflow-x: clip; } /* loose tiles may tilt past the edge; clip keeps sticky working */
+ul { padding: 0; list-style: none; }
+a { color: inherit; }
+.nowrap { white-space: nowrap; }
+.vh {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+.skip {
+  position: absolute; left: 12px; top: -80px; z-index: 100;
+  background: var(--cream); color: var(--ink); padding: .7rem 1rem; font-weight: 700;
+}
+.skip:focus { top: 12px; }
+
+/* ---------- display type: letter tiles ---------- */
+.tiles {
+  font-family: "Concrete Couch", "Bricolage Grotesque", sans-serif;
+  font-weight: 400;
+  text-transform: lowercase; /* a capital C in this face draws the winged couch */
+  line-height: 1;
+  letter-spacing: .012em;
+}
+.tiles .w { display: inline-block; white-space: nowrap; }
+.tiles .t { display: inline-block; rotate: var(--r, 0deg); translate: 0 var(--y, 0); }
+
+/* ---------- actions ---------- */
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.5rem; margin-top: 1.5rem; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: .7rem 1.5rem;
+  background: var(--ink); color: var(--cream);
+  font-weight: 800; font-size: 1.125rem; line-height: 1.1; text-decoration: none;
+  border-radius: 12px;
+}
+.btn--pink { background: var(--pink); color: var(--ink); }
+.btn--small { min-height: 44px; padding: .5rem 1.15rem; font-size: 1rem; }
+.link {
+  font-weight: 700; text-decoration: underline; text-decoration-thickness: .12em; text-underline-offset: .22em;
+  padding: .55rem 0; display: inline-block;
+}
+.link:hover, .nav a:hover, .foot a:hover, .dock__link:hover { text-decoration-thickness: .22em; }
+.lede { font-size: clamp(1.2rem, 1.7vw, 1.5rem); line-height: 1.3; font-weight: 500; }
+.fine { font-size: 1rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: rotate .18s ease, translate .18s ease, scale .1s ease; }
+  .btn:hover { rotate: -1.6deg; translate: 0 -2px; }   /* a loose tile */
+  .btn:active { rotate: 0deg; translate: 0 0; scale: .96; } /* pressed into the mortar */
+}
+
+/* ---------- header ---------- */
+.top {
+  position: relative; z-index: 60;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  min-height: 60px; padding: .5rem calc(var(--wall) + 6px);
+  background: var(--char); color: var(--cream);
+  --focus: var(--cream);
+}
+.brand { display: flex; align-items: center; gap: .7rem; color: inherit; text-decoration: none; }
+.brand img { width: 54px; height: 40px; filter: invert(1); }
+.brand__name { font-size: clamp(1.15rem, 5.6vw, 1.55rem); padding-top: .1em; white-space: nowrap; }
+.nav ul { display: flex; align-items: center; gap: clamp(1rem, 2.2vw, 2rem); }
+.nav a:not(.btn) { font-weight: 600; text-decoration: none; padding: .7rem 0; display: inline-block; }
+.nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: .25em; }
+.nav a.nav__cta { text-decoration: underline; text-decoration-thickness: .12em; text-underline-offset: .25em; font-weight: 700; }
+.nav__wide { display: none; }
+
+/* ---------- phone dock ---------- */
+.dock {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+  height: var(--dock); padding: 0 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  background: var(--char); color: var(--cream);
+  border-top: 3px solid var(--ink);
+  --focus: var(--cream);
+}
+.dock .btn { min-height: 46px; padding: .5rem clamp(1rem, 6vw, 1.6rem); }
+.dock__link { white-space: nowrap; font-size: clamp(.95rem, 4.4vw, 1.125rem); font-weight: 700; text-underline-offset: .25em; text-decoration-thickness: .12em; padding: .8rem .2rem; }
+
+/* ---------- stepped edges between patches ---------- */
+.stepped { position: relative; }
+.stepped::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: var(--step);
+  background: inherit; pointer-events: none;
+  clip-path: polygon(0 0, 17% 0, 17% 50%, 39% 50%, 39% 100%, 0 100%);
+}
+.stepped--r::before { clip-path: polygon(100% 0, 78% 0, 78% 50%, 58% 50%, 58% 100%, 100% 100%); }
+
+/* ---------- 1. hero wall ---------- */
+.hero {
+  background: var(--char); color: var(--cream); --focus: var(--cream);
+  padding: 0 var(--wall) calc(var(--wall) + var(--step));
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--grout);
+}
+.hero__photo { order: -1; }
+.hero__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.hero__h { container-type: inline-size; padding: 14px 4px 10px; }
+.hero__l1, .hero__l2 { display: block; font-size: 12.2cqw; }
+.hero__l2 { margin-top: .1em; }
+.hero__patch { background: var(--pink); color: var(--ink); --focus: var(--ink); padding: 22px 20px 24px; }
+.hero__mission { font-size: 1.2rem; line-height: 1.32; font-weight: 500; }
+.hero__since {
+  background: var(--lime); color: var(--ink); font-weight: 700; font-size: 1rem;
+  padding: .8rem 20px; justify-self: start;
+}
+
+/* ---------- 2. junk ---------- */
+.junk { background: var(--cream); padding: clamp(40px, 7vw, 96px) var(--pad) calc(clamp(40px, 7vw, 96px) + var(--step)); }
+.junk__stage { display: grid; gap: clamp(28px, 4vw, 56px); align-content: center; }
+.junk__h { font-size: clamp(2.1rem, 4.5vw, 4rem); line-height: 1.02; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
+.junk__h .tiles { font-size: 1.22em; letter-spacing: .012em; margin-right: .08em; }
+.junk__text p { max-width: 34rem; margin-top: 1rem; }
+.junk__text .lede { margin-top: 1.25rem; }
+.pile { position: relative; aspect-ratio: 1511 / 728; width: 100%; }
+.shard {
+  position: absolute; inset: 0;
+  background: url("assets/mosaic-couch.webp") center / 100% 100% no-repeat;
+}
+
+/* ---------- 3. ways ---------- */
+.ways { background: var(--pink); padding: clamp(40px, 7vw, 96px) var(--pad) calc(clamp(40px, 7vw, 96px) + var(--step)); }
+.ways__head h2 { font-size: clamp(2.1rem, 4.5vw, 4rem); line-height: 1.02; font-weight: 800; letter-spacing: -.02em; max-width: 14em; text-wrap: balance; }
+.ways__head .lede { margin-top: 1rem; }
+.ways__body { display: flex; flex-direction: column; margin-top: clamp(28px, 4vw, 56px); }
+.ways__stage { display: contents; }
+.ways__photos { order: 1; display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--grout); }
+.ways__photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; grid-column: span 2; }
+.ways__photos img:nth-child(-n+2) { grid-column: span 3; }
+.ways__list { order: 2; columns: 2; column-gap: 1.5rem; margin-top: 1.75rem; font-size: clamp(1.35rem, 3vw, 2.4rem); font-weight: 800; line-height: 1.12; letter-spacing: -.015em; }
+.ways__list li { padding: .22em 0; break-inside: avoid; }
+.ways__us { order: 3; font-size: clamp(3.4rem, 15vw, 9rem); margin-top: 1.25rem; }
+.ways__actions { margin-top: 2rem; }
+
+/* ---------- 4. park ---------- */
+.park { background: var(--lime); }
+.park__photo { position: relative; }
+.park__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.park__grid { display: grid; gap: clamp(24px, 4vw, 56px); padding: clamp(32px, 5vw, 64px) var(--pad) calc(clamp(40px, 7vw, 96px) + var(--step)); }
+.park__h { font-size: clamp(1.5rem, 2.6vw, 2.25rem); line-height: 1.05; font-weight: 800; letter-spacing: -.01em; }
+.park__h .tiles { display: block; font-size: clamp(2.6rem, 10.6vw, 6.4rem); letter-spacing: .012em; margin-bottom: .18em; }
+.park__text p { max-width: 36rem; margin-top: 1rem; }
+.park__sign img { width: 100%; }
+
+/* ---------- 5. what's on ---------- */
+.whatson { background: var(--butter); display: grid; gap: clamp(28px, 5vw, 72px); padding: clamp(40px, 7vw, 96px) var(--pad) calc(clamp(40px, 7vw, 96px) + var(--step)); }
+.whatson__h { font-size: clamp(3.2rem, 13vw, 8rem); }
+.whatson__text p { max-width: 26rem; margin-top: 1.1rem; }
+.events li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.1rem; padding: .85rem 0; }
+.events li + li { border-top: 3px solid var(--ink); }
+.events__date {
+  display: inline-block; background: var(--ink); color: var(--cream);
+  font-weight: 800; font-size: 1.05rem; padding: .45rem .8rem; white-space: nowrap; rotate: -2deg;
+}
+.events li:nth-child(2) .events__date { background: var(--pink); color: var(--ink); rotate: 1.5deg; }
+.events li:nth-child(3) .events__date { background: var(--lime); color: var(--ink); rotate: -1deg; }
+.events li:nth-child(4) .events__date { rotate: 2deg; }
+.events__name { font-size: clamp(1.4rem, 2.6vw, 2.1rem); font-weight: 800; letter-spacing: -.015em; line-height: 1.1; }
+.whatson .fine { margin-top: 1rem; }
+
+/* ---------- 6. close ---------- */
+.close {
+  background: var(--char); color: var(--cream); --focus: var(--cream);
+  display: grid; gap: clamp(28px, 4vw, 56px);
+  padding: clamp(40px, 6vw, 80px) var(--wall) clamp(40px, 6vw, 80px);
+}
+.close__photo img { width: 100%; }
+.close__photo figcaption { padding: 1rem 8px 0; max-width: 40rem; font-size: 1.0625rem; }
+.close__ask { padding: 0 8px; }
+.close__h { font-size: clamp(3rem, 13.5vw, 7.2rem); }
+.close__patch { background: var(--pink); color: var(--ink); --focus: var(--ink); padding: 22px 20px 24px; margin-top: 1.5rem; }
+.close__patch .lede { font-weight: 800; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.1; letter-spacing: -.015em; }
+
+/* ---------- footer ---------- */
+.foot { background: var(--ink); color: var(--cream); --focus: var(--cream); padding: clamp(36px, 5vw, 64px) var(--pad) 28px; font-size: 1rem; }
+.foot__grid { display: grid; gap: 2rem; }
+.foot__brand img { width: 98px; height: 73px; filter: invert(1); margin-bottom: 1rem; }
+.foot address { font-style: normal; line-height: 1.7; }
+.foot a { text-underline-offset: .22em; display: inline-block; padding: .3rem 0; }
+.foot__links { columns: 2; column-gap: 2rem; font-weight: 600; }
+.foot__links li { break-inside: avoid; }
+.foot__note { margin-top: 2.25rem; padding-top: 1.1rem; border-top: 1px solid var(--char); font-size: .9375rem; color: #d9d3cc; }
+.foot__note strong { color: var(--cream); }
+
+/* ---------- wider than a phone ---------- */
+@media (min-width: 820px) {
+  :root { --top: 64px; --dock: 0px; }
+  .dock { display: none; }
+  .nav__wide { display: block; }
+  .nav__narrow { display: none; }
+  .top { position: sticky; top: 0; min-height: var(--top); }
+
+  .hero {
+    --pw: clamp(320px, 29vw, 430px);
+    --h2: clamp(150px, 22vh, 230px);
+    --h3: clamp(250px, 41vh, 470px);
+    --nw: clamp(300px, 27vw, 400px);
+    --nh: 58px;
+    grid-template-columns: minmax(0, 1fr) var(--pw);
+    grid-template-rows: auto var(--h2) var(--h3);
+  }
+  .hero__h { grid-column: 1; grid-row: 1; padding: 10px 6px 12px; }
+  .hero__l1 { font-size: 10.3cqw; }
+  .hero__l2 { font-size: 7.55cqw; margin-top: .14em; }
+  .hero__photo {
+    order: 0; grid-column: 1 / -1; grid-row: 2 / 4;
+    /* an L-shaped patch: the pink patch sits in the top right notch, the lime tile in the bottom left */
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--pw) - var(--grout)) 0,
+      calc(100% - var(--pw) - var(--grout)) calc(var(--h2) + var(--grout)),
+      100% calc(var(--h2) + var(--grout)),
+      100% 100%,
+      calc(var(--nw) + var(--grout)) 100%,
+      calc(var(--nw) + var(--grout)) calc(100% - var(--nh) - var(--grout)),
+      0 calc(100% - var(--nh) - var(--grout))
+    );
+  }
+  .hero__photo img { height: 100%; aspect-ratio: auto; object-position: 50% 30%; }
+  .hero__patch {
+    grid-column: 2; grid-row: 1 / 3; margin-top: var(--grout);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: clamp(20px, 2.2vw, 34px);
+  }
+  .hero__mission { font-size: clamp(1.1rem, min(1.78vw, 2.85vh), 1.7rem); line-height: 1.26; }
+  .hero__since {
+    grid-column: 1; grid-row: 3; align-self: end; z-index: 1;
+    width: var(--nw); height: var(--nh); padding: 0 1rem;
+    display: flex; align-items: center;
+    font-size: clamp(.9rem, 1.15vw, 1.05rem);
+  }
+
+  .junk__stage { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
+
+  .ways__list { columns: 3; }
+
+  .park__photo img { aspect-ratio: auto; height: min(76vh, 56vw); object-position: 50% 45%; }
+  .park__photo { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--step) * 2), 54% calc(100% - var(--step) * 2), 54% 100%, 0 100%); }
+  .park__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: start; }
+  .park__sign { margin-top: calc(-1 * (clamp(32px, 5vw, 64px) + var(--step) * 2) + var(--grout)); position: relative; z-index: 1; }
+  .park__h .tiles { font-size: clamp(2.6rem, 5.6vw, 5.4rem); }
+
+  .whatson { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
+  .whatson__h { font-size: clamp(3.2rem, 8.4vw, 8rem); }
+
+  .close { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; padding-left: var(--pad); padding-right: var(--pad); }
+  .close__h { font-size: clamp(3rem, 6.3vw, 6.2rem); }
+  .close__ask { padding: 0; }
+  .close__photo figcaption { padding-left: 0; }
+
+  .foot__grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- scroll-driven motion ----------
+   Everything below is extra. Without it (older browsers, or reduced motion)
+   the page above is complete: tiles set, couch whole, lists in columns. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (timeline-scope: --x)) {
+
+    /* A. Pressed tiles: display letters arrive loose and lifted, then get pressed flat. */
+    @keyframes press {
+      from { rotate: var(--r0, 12deg); translate: var(--x0, 0) var(--y0, -.4em); scale: 1.28; filter: drop-shadow(0 .16em 0 rgb(0 0 0 / .28)); }
+      to   { rotate: var(--r, 0deg); translate: 0 var(--y, 0); scale: 1; filter: drop-shadow(0 0 0 rgb(0 0 0 / 0)); }
+    }
+    .press .t { animation: press cubic-bezier(.2, .7, .2, 1) both; }
+    html .press .t { animation-timeline: view(); animation-range: cover calc(3% + var(--d, 0%)) cover calc(24% + var(--d, 0%)); }
+
+    @keyframes press-chip {
+      from { rotate: 9deg; translate: -.3em -.5em; scale: 1.2; filter: drop-shadow(0 .3em 0 rgb(0 0 0 / .25)); }
+    }
+    .press-chip { animation: press-chip cubic-bezier(.2, .7, .2, 1) both; }
+    html .press-chip { animation-timeline: view(); animation-range: cover 4% cover 26%; }
+
+    /* B. The pile becomes the couch. The section pins while the tiles find their places. */
+    @keyframes assemble {
+      from { translate: var(--dx) var(--dy); rotate: var(--dr); }
+      to   { translate: 0 0; rotate: 0deg; }
+    }
+    .junk__track { height: calc(100vh + 85vh); view-timeline: --junk block; }
+    .junk__stage { position: sticky; top: var(--top); min-height: calc(100vh - var(--top) - var(--dock)); }
+    .junk { padding-top: 0; padding-bottom: var(--step); }
+    .shard { animation: assemble cubic-bezier(.3, .1, .2, 1) both; }
+    html .shard { animation-timeline: --junk; animation-range: contain calc(0% + var(--d)) contain calc(68% + var(--d)); }
+
+    /* C. Fifteen ways. Each line slides over and straightens beside "with us!",
+          and the photo changes with every third line (a tile laid over the last, no crossfade). */
+    .ways { timeline-scope: --w2, --w3, --w4, --w5; }
+    .ways__stage {
+      display: block; position: sticky; top: 0; z-index: 2;
+      background: var(--pink); padding: 10px 0 8px; margin: 0 calc(-1 * var(--pad)); padding-inline: var(--pad);
+    }
+    .ways__photos { display: grid; grid-template-columns: 1fr; overflow: hidden; }
+    .ways__photos img, .ways__photos img:nth-child(-n+2) { grid-area: 1 / 1; aspect-ratio: 16 / 10; }
+    .ways__us { font-size: 14.5vw; margin-top: 10px; }
+    .ways__list { columns: auto; margin-top: 0; padding: 18px 0 30vh; font-size: 1.9rem; }
+    .ways__list li { padding: .3em 0; transform-origin: 0 50%; }
+
+    @keyframes dock-line {
+      0%   { translate: 1.1em 0; rotate: 2.5deg; font-weight: 500; }
+      40%, 60% { translate: 0 0; rotate: 0deg; font-weight: 800; }
+      100% { translate: 1.1em 0; rotate: -2.5deg; font-weight: 500; }
+    }
+    .ways__list li { font-weight: 500; animation: dock-line linear both; }
+    html .ways__list li {
+      animation-timeline: view(block 77vw calc(100% - 77vw - 90px));
+      animation-range: cover 0% cover 100%;
+    }
+    /* photo changes at Perform, Explore nature, Cook, and Fundraise, so words and picture agree */
+    .ways__list li:nth-child(4)  { view-timeline: --w2 block; }
+    .ways__list li:nth-child(8)  { view-timeline: --w3 block; }
+    .ways__list li:nth-child(10) { view-timeline: --w4 block; }
+    .ways__list li:nth-child(13) { view-timeline: --w5 block; }
+    .ways__list li:is(:nth-child(4), :nth-child(8), :nth-child(10), :nth-child(13)) { view-timeline-inset: 77vw calc(100% - 77vw - 90px); }
+
+    @keyframes lay-over { from { translate: 0 101%; } to { translate: 0 0; } }
+    .ways__photos img:nth-child(n+2) { animation: lay-over linear both; }
+    html .ways__photos img:nth-child(2) { animation-timeline: --w2; animation-range: cover 0% cover 50%; }
+    html .ways__photos img:nth-child(3) { animation-timeline: --w3; animation-range: cover 0% cover 50%; }
+    html .ways__photos img:nth-child(4) { animation-timeline: --w4; animation-range: cover 0% cover 50%; }
+    html .ways__photos img:nth-child(5) { animation-timeline: --w5; animation-range: cover 0% cover 50%; }
+
+    /* D. Dawn to dusk: the park photo is lit pink as it arrives and amber as it leaves. */
+    @keyframes daylight {
+      0%   { background-color: rgb(255 137 194 / .62); }
+      36%, 62% { background-color: rgb(255 190 120 / 0); }
+      100% { background-color: rgb(238 120 60 / .6); }
+    }
+    .park__photo::after { content: ""; position: absolute; inset: 0; mix-blend-mode: multiply; pointer-events: none; animation: daylight linear both; }
+    html .park__photo::after { animation-timeline: view(); animation-range: cover 0% cover 100%; }
+
+    @media (min-width: 820px) {
+      .ways__body {
+        --ph: min(30vw, 54vh);
+        display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, calc(var(--ph) * 4 / 3));
+        column-gap: clamp(16px, 2vw, 32px); align-items: start;
+      }
+      .ways__stage { display: contents; }
+      .ways__photos {
+        grid-column: 3; grid-row: 1; order: 0;
+        position: sticky; top: calc(50vh + var(--top) / 2 - var(--ph) / 2); height: var(--ph);
+      }
+      .ways__photos img, .ways__photos img:nth-child(-n+2) { aspect-ratio: auto; height: var(--ph); }
+      .ways__us {
+        grid-column: 2; grid-row: 1; order: 0; margin: 0;
+        font-size: clamp(3rem, 5.6vw, 5.4rem);
+        position: sticky; top: calc(50vh + var(--top) / 2 - .5em);
+      }
+      .ways__list {
+        grid-column: 1; grid-row: 1; order: 0; text-align: right;
+        font-size: clamp(1.45rem, 3.3vw, 3.1rem);
+        padding: calc(var(--ph) / 2 - .7em) 0 calc(var(--ph) / 2);
+      }
+      .ways__list li { transform-origin: 100% 50%; padding: .24em 0; }
+      @keyframes dock-line {
+        0%   { translate: -1.2em 0; rotate: -2.5deg; font-weight: 500; }
+        40%, 60% { translate: 0 0; rotate: 0deg; font-weight: 800; }
+        100% { translate: -1.2em 0; rotate: 2.5deg; font-weight: 500; }
+      }
+      html .ways__list li { animation-timeline: view(block calc(50% + var(--top) / 2 - 3.2rem) calc(50% - var(--top) / 2 - 3.2rem)); }
+      .ways__list li:is(:nth-child(4), :nth-child(8), :nth-child(10), :nth-child(13)) { view-timeline-inset: calc(50% + var(--top) / 2 - 3.2rem) calc(50% - var(--top) / 2 - 3.2rem); }
+    }
+  }
+}

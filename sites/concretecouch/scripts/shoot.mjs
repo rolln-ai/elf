@@ -28,8 +28,11 @@ for (const w of widths) {
   let page = await still.newPage();
   await page.goto(base + page0);
   await settle(page);
-  await page.screenshot({ path: `${out}/${name}-${w}-first.png` });
-  await page.screenshot({ path: `${out}/${name}-${w}-full.png`, fullPage: true });
+  await page.screenshot({ path: `${out}/${name}-${w}-first.jpg`, quality: 82 });
+  // The phone dock is fixed to the bottom of the screen, so a full-page capture
+  // would paint it once across the middle of the page. It is in the first-screen shot.
+  await page.addStyleTag({ content: '.dock { display: none !important; }' });
+  await page.screenshot({ path: `${out}/${name}-${w}-full.jpg`, quality: 78, fullPage: true });
   await still.close();
   if (page0 !== '/' || process.env.NO_MOTION) continue;
   const moving = await browser.newContext({ viewport: { width: w, height }, reducedMotion: 'no-preference', deviceScaleFactor: 1 });

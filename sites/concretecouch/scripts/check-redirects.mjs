@@ -64,7 +64,7 @@ Checked ${new Date().toISOString().slice(0, 10)} against ${base}. Source: \`docs
 | Failures | ${stats.fail.length} |
 | Responses with \`X-Robots-Tag: noindex\` | ${stats.noindex} of ${stats.total} |
 
-By kind: pages, ${split(other)}. Event registration pages (`/event-details-registration/`), ${split(by('/event-details-registration/'))}. Store products and categories, ${split(rows.filter((r) => /^\/(product-page|category)\//.test(r.old)))}. Blog posts, ${split(by('/post/'))}. Member profiles, ${split(by('/profile/'))}. PDFs, ${split(by('/_files/'))}.
+By kind: pages, ${split(other)}. Event registration pages (\`/event-details-registration/\`), ${split(by('/event-details-registration/'))}. Store products and categories, ${split(rows.filter((r) => /^\/(product-page|category)\//.test(r.old)))}. Blog posts, ${split(by('/post/'))}. Member profiles, ${split(by('/profile/'))}. PDFs, ${split(by('/_files/'))}.
 
 ${stats.home ? `Home page landings: ${homeRows.join(', ')}.` : 'No redirect lands on the home page.'}
 

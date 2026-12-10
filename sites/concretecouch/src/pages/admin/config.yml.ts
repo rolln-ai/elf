@@ -26,7 +26,7 @@ backend:
 publish_mode: editorial_workflow
 ${process.env.VERCEL ? '' : 'local_backend: true\n'}site_url: ${base}
 display_url: ${base}
-logo_url: ${base}/icon-512.png
+logo_url: /icon-512.png
 media_folder: ${p}public/media/uploads
 public_folder: /media/uploads
 

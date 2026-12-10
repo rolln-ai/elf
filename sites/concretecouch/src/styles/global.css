@@ -46,6 +46,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--top) + 16px); }
+/* a long email address or URL breaks instead of running off a phone */
+p, li, dd, dt, a, h1, h2, h3 { overflow-wrap: anywhere; }
 body {
   margin: 0;
   font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
@@ -170,6 +172,7 @@ main > section { overflow-x: clip; } /* loose tiles may tilt past the edge; clip
 .chip--lime { background: var(--lime); color: var(--ink); rotate: -1deg; }
 .chip--cream { background: var(--cream); color: var(--ink); rotate: 1deg; }
 .chips { display: flex; flex-wrap: wrap; gap: .6rem .7rem; }
+.chips .chip { white-space: normal; } /* a long day line wraps on a narrow phone; date chips in rows never do */
 
 /* ---------- header ---------- */
 .top { position: relative; z-index: 60; background: var(--char); color: var(--cream); --focus: var(--cream); }
@@ -275,6 +278,7 @@ main > section { overflow-x: clip; } /* loose tiles may tilt past the edge; clip
 .rows__name a { text-decoration: none; }
 .rows__name a:hover { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: .1em; }
 .rows__meta { display: block; font-size: 1rem; font-weight: 500; letter-spacing: 0; line-height: 1.35; margin-top: .25rem; }
+.rows__name .rows__meta a { text-decoration: underline; text-underline-offset: .2em; font-weight: 700; }
 .rows__sum { grid-column: 2; font-size: 1rem; margin-top: .4rem; max-width: 38rem; }
 .rows li:nth-child(4n+2) .chip { background: var(--pink); color: var(--ink); rotate: 1.5deg; }
 .rows li:nth-child(4n+3) .chip { background: var(--lime); color: var(--ink); rotate: -1deg; }
@@ -339,6 +343,8 @@ main > section { overflow-x: clip; } /* loose tiles may tilt past the edge; clip
 /* facts: label and value, on a rule */
 .facts > div { display: grid; grid-template-columns: 7.4rem minmax(0, 1fr); column-gap: clamp(.9rem, 1.6vw, 1.5rem); padding: .8rem 0; }
 .facts > div + div { border-top: 3px solid currentColor; }
+/* on a narrow phone the label sits over its answer, so an email address stays whole */
+@media (max-width: 479px) { .facts > div { grid-template-columns: minmax(0, 1fr); row-gap: .15rem; } }
 .facts dt { font-weight: 800; }
 .facts a { font-weight: 700; text-underline-offset: .2em; }
 
@@ -355,6 +361,8 @@ main > section { overflow-x: clip; } /* loose tiles may tilt past the edge; clip
 .index a { text-decoration: none; }
 .index a:hover { text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: .1em; }
 .index small { font-family: "Concrete Couch", sans-serif; font-weight: 400; font-size: .8em; text-transform: lowercase; letter-spacing: .012em; white-space: nowrap; }
+/* on a phone the two columns are too narrow for the tiles to sit beside each line */
+@media (max-width: 639px) { .index small { display: none; } }
 .progs { row-gap: var(--g); }
 .prog { display: grid; grid-template-rows: auto 1fr; background: var(--bg, var(--cream)); color: var(--ink); --focus: var(--ink); scroll-margin-top: calc(var(--top) + 16px); }
 .prog .photo { --ar: 16 / 10; }
@@ -432,8 +440,8 @@ main > section { overflow-x: clip; } /* loose tiles may tilt past the edge; clip
 }
 
 @media (min-width: 900px) {
-  .junk__stage > .junk__text { grid-column: 1 / 6; }
-  .junk__stage > .pile { grid-column: 6 / -1; }
+  .junk__stage > .junk__text { grid-column: 1 / 7; }
+  .junk__stage > .pile { grid-column: 7 / -1; }
 
   .park__photo { height: min(72vh, 50vw); }
   .park__photo picture { position: absolute; inset: 0; aspect-ratio: auto; }
@@ -469,6 +477,16 @@ main > section { overflow-x: clip; } /* loose tiles may tilt past the edge; clip
   .work .photo--wide { --ar: 8.24 / 3; } /* as tall as the 4:3 tiles beside it */
 }
 
+@media (min-width: 1200px) {
+  .junk__stage > .junk__text { grid-column: 1 / 6; }
+  .junk__stage > .pile { grid-column: 6 / -1; }
+}
+/* in the narrow patch the button takes its own line and the links sit under it */
+@media (min-width: 1000px) and (max-width: 1359px) {
+  .hero__patch .actions { gap: .35rem 1.25rem; }
+  .hero__patch .btn { margin-right: 40%; }
+}
+
 /* the full first screen: headline, mission patch, and photo locked together */
 @media (min-width: 1000px) {
   :root { --top: 64px; --dock: 0px; }
@@ -491,7 +509,7 @@ main > section { overflow-x: clip; } /* loose tiles may tilt past the edge; clip
   }
   .hero__h { grid-column: 1 / 9; grid-row: 1; padding: 0; white-space: nowrap; margin-top: calc(var(--fs1) * var(--tile-top) * -1); }
   .hero__grid > .hero__photo { grid-column: 1 / -1; grid-row: 2 / 4; min-height: 0; }
-  .hero__photo picture { position: absolute; inset: 0; } /* the grid sets the height, not the file */
+  .hero__photo picture { position: absolute; inset: 0; aspect-ratio: auto; } /* the grid sets the height, not the file */
   .hero__photo img { object-position: 50% 30%; }
   /* the pink patch and the lime tile are set into the photo's corners; the spread shadow is the grout */
   .hero__grid > .hero__patch {

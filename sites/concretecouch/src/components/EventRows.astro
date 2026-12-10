@@ -19,7 +19,7 @@ const paths = new Map((await getCollection('programs')).map((p) => [p.id, p.data
       <li data-until={(e.data.end ?? e.data.start).slice(0, 10)} data-park={/concrete coyote/i.test(e.data.where) ? '' : undefined} data-open={e.data.tickets ? undefined : ''}>
         <span class="chip">{chipDate(e.data.start)}</span>
         {own ? (
-          <p class="rows__name rows__name--own">{timeRange(e.data.start, e.data.end) || e.data.title}<span class="rows__meta">{e.data.where}{link && <>. {link}</>}</span></p>
+          <p class="rows__name rows__name--own">{meta || e.data.title}{link && <span class="rows__meta">{link}</span>}</p>
         ) : (
           <p class="rows__name">
             {page ? <a href={page}>{e.data.title}</a> : e.data.title}

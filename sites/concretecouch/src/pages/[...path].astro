@@ -7,6 +7,7 @@ import Base from '../layouts/Base.astro';
 import Wall from '../components/Wall.astro';
 import Actions from '../components/Actions.astro';
 import EventRows from '../components/EventRows.astro';
+import Prose from '../components/Prose.astro';
 import { site } from '../lib/site';
 import { upcoming } from '../lib/events';
 
@@ -30,7 +31,7 @@ const next = { pink: 'butter', lime: 'cream', butter: 'pink', cream: 'lime' }[d.
     <div class="wrap grid band__grid">
       <div class="col-a copy">
         <p class="lede">{d.description}</p>
-        <Content />
+        <Prose><Content /></Prose>
         {d.funder && <p class="fine">{d.funder}</p>}
       </div>
       <dl class="col-b facts">

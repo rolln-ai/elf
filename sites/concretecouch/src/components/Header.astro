@@ -12,7 +12,7 @@ const here = (href: string) => (path === href || path.startsWith(href + '/') ? '
   <div class="wrap top__in">
     <a class="brand" href="/" aria-label={`${site.name}, home`}>
       <img src="/flying-couch.svg" alt="" width="54" height="40" />
-      <span class="brand__name tiles" aria-hidden="true" set:html={site.name.toLowerCase()} />
+      <span class="brand__name tiles" aria-hidden="true">{site.name.toLowerCase()}</span>
     </a>
     <nav class="nav" aria-label="Main">
       {nav.main.map((l) => <a class="nav__link" href={l.href} aria-current={here(l.href)}>{l.label}</a>)}

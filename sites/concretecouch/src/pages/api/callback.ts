@@ -41,8 +41,8 @@ function respond(status: 'success' | 'error', payload: Record<string, string>, o
 
 export const GET: APIRoute = async ({ url, request }) => {
   const origin = url.origin;
-  const { clientId, clientSecret, configured } = oauthConfig();
-  if (!configured) return respond('error', { message: 'CMS sign-in is not configured.' }, origin, 503);
+  const { clientId, clientSecret, configured } = oauthConfig(url.hostname);
+  if (!configured) return respond('error', { message: 'CMS sign-in is switched off on this deployment.' }, origin, 503);
 
   const code = url.searchParams.get('code') || '';
   const state = url.searchParams.get('state') || '';

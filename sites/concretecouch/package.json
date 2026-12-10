@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/check-uploads.mjs && astro build && node scripts/copy-check.mjs && node scripts/check-links.mjs",
+    "build": "node scripts/check-uploads.mjs && node scripts/check-clean.mjs && astro build && node scripts/copy-check.mjs && node scripts/check-links.mjs",
     "preview": "astro preview",
     "serve": "node scripts/serve.mjs",
     "events": "node scripts/import-events.mjs",
@@ -19,6 +19,7 @@
     "check:redirects": "node scripts/check-redirects.mjs",
     "check:copy": "node scripts/copy-check.mjs",
     "check:links": "node scripts/check-links.mjs",
+    "check:clean": "node scripts/check-clean.mjs",
     "check:overflow": "node scripts/check-overflow.mjs",
     "check:dates": "node scripts/check-dates.mjs",
     "words": "node scripts/words.mjs",
@@ -27,7 +28,8 @@
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",
     "@astrojs/vercel": "11.0.22",
-    "astro": "7.4.13"
+    "astro": "7.4.13",
+    "linkedom": "0.18.12"
   },
   "devDependencies": {
     "sharp": "0.35.6"

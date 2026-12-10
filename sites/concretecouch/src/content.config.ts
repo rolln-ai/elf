@@ -1,11 +1,13 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { safeHref } from './lib/inline';
+import { rules, say } from './lib/links';
 
 const text = z.preprocess((v) => (v === '' || v === null ? undefined : v), z.string().optional());
-// Every link an editor can set must go somewhere safe: a web address, an email, a phone number, or a page on this site.
-const href = z.string().refine(safeHref, { message: 'A link must start with https://, http://, mailto:, tel:, or /' });
-const optHref = z.preprocess((v) => (v === '' || v === null ? undefined : v), href.optional());
+// Every link an editor can set is parsed as a URL and held to a rule
+// (src/lib/links.ts): a page on this site, an email to the organization, or an
+// https address on an approved host. Anything else stops the build.
+const link = (rule: keyof typeof rules) => z.string().refine(rules[rule], { message: `This link ${say[rule]}.` });
+const opt = (rule: keyof typeof rules) => z.preprocess((v) => (v === '' || v === null ? undefined : v), link(rule).optional());
 
 // Events on /calendar. An event leaves the site once its day has passed.
 const events = defineCollection({
@@ -18,7 +20,7 @@ const events = defineCollection({
     program: text,
     tickets: z.boolean().default(false),
     summary: text,
-    rsvp: optHref,
+    rsvp: opt('rsvp'),
   }),
 });
 
@@ -33,14 +35,14 @@ const programs = defineCollection({
     time: text,
     where: z.string(),
     address: text,
-    map: optHref,
+    map: opt('map'),
     summary: z.string(),
     description: z.string(),
     status: text,
     photo: text,
     photoPosition: text,
     color: z.enum(['pink', 'lime', 'butter', 'cream']).default('pink'),
-    button: z.object({ label: z.string(), href }).optional(),
+    button: z.object({ label: z.string(), href: link('action') }).optional(),
     funder: text,
   }),
 });

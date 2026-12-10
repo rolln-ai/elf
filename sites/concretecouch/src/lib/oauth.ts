@@ -1,6 +1,6 @@
 // GitHub OAuth for Decap CMS, served by this site (no third-party auth service).
 // Editors sign in with GitHub; GitHub decides who may write to the repo.
-const env = (k: string) => (process.env[k] ?? (import.meta.env as Record<string, string | undefined>)[k] ?? '').trim();
+const env = (k: string) => (process.env[k] ?? (import.meta.env as Record<string, string | undefined> | undefined)?.[k] ?? '').trim();
 
 export const STATE_COOKIE = '__Host-decap_oauth_state';
 export const OAUTH_SCOPE = 'public_repo';
@@ -11,7 +11,10 @@ export function scopeAllowed(granted: string | undefined): boolean {
   return (granted ?? '').split(/[\s,]+/).filter(Boolean).every((s) => s === OAUTH_SCOPE);
 }
 
-export function oauthConfig() {
+/** The preview hosts. Sign-in is refused on them whatever the settings say. */
+export const isDemoHost = (host: string): boolean => /(^|\.)elf\.rolln\.ai$|\.vercel\.app$/i.test(host.trim().replace(/:\d+$/, ''));
+
+export function oauthConfig(host = '') {
   const clientId = env('GITHUB_CLIENT_ID');
   const clientSecret = env('GITHUB_CLIENT_SECRET');
   // The scope is fixed, not a setting. "public_repo" is the least an OAuth app
@@ -26,7 +29,10 @@ export function oauthConfig() {
   // Sign-in stays off until CMS_REPO names Concrete Couch's own repository, so an
   // OAuth app can never be pointed at the placeholder repository by mistake.
   const repo = env('CMS_REPO');
-  return { clientId, clientSecret, scope, configured: Boolean(clientId && clientSecret && repo) };
+  // Two more locks, so credentials alone can never switch sign-in on:
+  // CMS_SIGN_IN must be set to 1, and the request must not be for a preview host.
+  const on = env('CMS_SIGN_IN') === '1' && !isDemoHost(host);
+  return { clientId, clientSecret, scope, configured: Boolean(on && clientId && clientSecret && repo) };
 }
 
 export function randomState(): string {

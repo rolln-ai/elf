@@ -4,9 +4,9 @@ import { oauthConfig, randomState, STATE_COOKIE, noStore } from '../../lib/oauth
 export const prerender = false;
 
 export const GET: APIRoute = ({ url }) => {
-  const { clientId, scope, configured } = oauthConfig();
+  const { clientId, scope, configured } = oauthConfig(url.hostname);
   if (!configured) {
-    return new Response('CMS sign-in is not configured on this deployment. See HANDOFF.md, “Own the CMS and auth”.', {
+    return new Response('CMS sign-in is switched off on this deployment. See HANDOFF.md, “Own the CMS and auth”.', {
       status: 503,
       headers: { ...noStore, 'Content-Type': 'text/plain; charset=utf-8' },
     });

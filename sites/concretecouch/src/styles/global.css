@@ -484,7 +484,8 @@ main > section { overflow-x: clip; } /* loose tiles may tilt past the edge; clip
   .close__h { font-size: min(6.55cqw, 5.4rem); white-space: nowrap; }
   /* the patch sets the height and the photo fills to match, so neither has a gap */
   .close__grid > .close__photo { grid-column: 1 / 8; align-self: stretch; }
-  .close__photo::before { content: ""; display: block; padding-top: 62.5%; }
+  /* The photo is never shorter than this; the patch beside it sets the row when its words run taller. */
+  .close__photo::before { content: ""; display: block; padding-top: 52%; }
   .close__photo picture { position: absolute; inset: 0; aspect-ratio: auto; }
   .close__grid > .close__patch { grid-column: 8 / -1; }
   .close__grid > .close__cap { grid-column: 1 / 8; }

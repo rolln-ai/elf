@@ -1,0 +1,34 @@
+{
+  "name": "concretecouch-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.2",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/check-uploads.mjs && astro build && node scripts/copy-check.mjs && node scripts/check-links.mjs",
+    "preview": "astro preview",
+    "serve": "node scripts/serve.mjs",
+    "events": "node scripts/import-events.mjs",
+    "shards": "node scripts/shards.mjs",
+    "url-map": "node scripts/url-map.mjs",
+    "redirects": "node scripts/redirects.mjs",
+    "check:redirects": "node scripts/check-redirects.mjs",
+    "check:copy": "node scripts/copy-check.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "check:overflow": "node scripts/check-overflow.mjs",
+    "words": "node scripts/words.mjs",
+    "og": "node scripts/og.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.6",
+    "@astrojs/vercel": "11.0.22",
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "sharp": "0.35.6"
+  }
+}

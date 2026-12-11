@@ -144,6 +144,7 @@ const html = `<!doctype html>
   <p class="kicker">Elf Days, Day 11, December 11, 2026</p>
   <h1>St. Francis Center: homepage concepts</h1>
   <p>Each concept was designed by a different AI model from the same brief, using only St. Francis Center's own words, facts, and photos. They are working prototypes of the homepage only. Pick one and it becomes the full site.</p>
+  <p>The first five all opened on the same awning portrait in a green split hero, so the last concepts on the page are second concepts with an assigned direction: a different photo, headline, and palette.</p>
   <p>Live site today: <a href="https://www.sfcdenver.org/">sfcdenver.org</a>. Brief: <a href="https://github.com/rolln-ai/elf/blob/${BRANCH}/sites/stfrancis/docs/brief.md">sites/stfrancis/docs/brief.md</a>.</p>
   <div class="before">
     <img class="d" src="shots/before-desktop-first.webp" width="1440" height="900" alt="The current sfcdenver.org homepage at desktop width: a dark header with the tree seal and menu, then a full-width slider image of a hand holding a green key fob beside a framed photo labeled Housing Solutions, then four icon cards">

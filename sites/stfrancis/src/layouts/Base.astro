@@ -4,6 +4,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site, indexable, hoursData, earliest, tel } from '../lib/site';
+import share from '../lib/share.json';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 // site.js is served with a long cache; the query string changes when the file does.
@@ -15,7 +16,11 @@ const path = Astro.url.pathname;
 const home = path === '/';
 const fullTitle = home ? `${site.name} | Denver, Colorado` : `${title} | ${site.name}`;
 const canonical = new URL(path, Astro.site).href;
-const og = new URL('/og.jpg', Astro.site).href;
+// The share image: Get help, Donate, and Volunteer have their own card, with
+// a person and the page's name. Every other page uses the home page's.
+const cards = share.cards as Record<string, { file: string; alt: string }>;
+const card = cards[(share.pages as Record<string, string>)[path] ?? 'default'];
+const og = new URL(`/${card.file}`, Astro.site).href;
 // Everything here is also on the page: the mission, and the address, phone,
 // email, and social links in the footer.
 const org = {
@@ -62,7 +67,7 @@ const graph = home ? [org, website, ...ld] : [org, ...ld];
     <meta property="og:image" content={og} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="A hand turns a key in an apartment door, a green house-shaped St. Francis Center key fob hanging from the ring, beside the words: Helping people meet their basic needs to transition out of homelessness." />
+    <meta property="og:image:alt" content={card.alt} />
     <meta name="twitter:card" content="summary_large_image" />
     <script src={`/js/site.js?v=${jsv}`} defer></script>
     <script type="application/ld+json" set:html={JSON.stringify(graph.length === 1 ? graph[0] : graph).replace(/</g, '\\u003c')} />

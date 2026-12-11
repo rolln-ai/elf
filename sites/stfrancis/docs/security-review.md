@@ -70,7 +70,9 @@ The builder's fixes, after the review:
 | [`0d78fa9`](https://github.com/rolln-ai/elf/commit/0d78fa9) | HANDOFF.md: sign-in setup (S1), the public demo editor (S4), draft privacy and approval (S5), the map key (S8), the edge responses (S10), and the vendored editor (S11) |
 | [`d2fda71`](https://github.com/rolln-ai/elf/commit/d2fda71) | A fix to the release script |
 
-Checked after the fixes, signed out, on both demo hosts: `/api/auth/` and `/api/callback/` answer 503, `/admin/` answers 200, the news page has no `<form>`, the CSP holds `form-action 'self'`, and all 36 pages carry `X-Robots-Tag: noindex, nofollow`. `pnpm audit` was not the source of any finding and the lockfile is unchanged.
+Checked after the fixes, signed out, on both demo hosts: `/api/auth/` and `/api/callback/` answer 503, `/admin/` answers 200, the news page has no `<form>`, the CSP holds `form-action 'self'`, and all 36 pages carry `X-Robots-Tag: noindex, nofollow`. `pnpm audit` still reports no known vulnerabilities, and the lockfile is unchanged.
+
+**Closing deployment.** [`dpl_EnMwkqg7hBgqLbgHkyq8FedzHvgy`](https://vercel.com/rolln/elf-stfrancis/EnMwkqg7hBgqLbgHkyq8FedzHvgy), production, built by `pnpm release` from commit [`4831abc`](https://github.com/rolln-ai/elf/commit/4831abc81f30f3ce22d51137d022c63b50710bc1). Its record shows that commit, no dirty mark, project Node 24.x, and function runtime `nodejs24.x`. It serves https://stfrancis.elf.rolln.ai/ and https://elf-stfrancis.vercel.app/. Commits after it on the branch change files under `docs/` only, which are not served. Every check above was rerun against it.
 
 ## Remaining or deferred
 

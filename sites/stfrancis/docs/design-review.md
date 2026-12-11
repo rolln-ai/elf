@@ -195,7 +195,7 @@ Screenshots: `docs/evidence/home-forced-colors-1440-full.jpg`, `home-forced-colo
 | Headings | One h1 per page, no skipped levels (axe) |
 | axe-core 4.14.1, 35 pages at 390 and 1440, on both deployed hosts | 0 violations (`docs/axe.json`) |
 | Lighthouse 12.8.2, mobile, home | Performance 100, accessibility 100, best practices 100. SEO 69, and the only failed audit is the noindex tag, which is deliberate |
-| Lighthouse 12.8.2, mobile, Get help | Performance 100, accessibility 100, best practices 100 |
+| Lighthouse 12.8.2, mobile, Get help | Performance 100, accessibility 100, best practices 100. SEO 69, for the same deliberate noindex |
 | Console errors and failed requests, 34 pages at 390 and 1440 | 0 (`check-console.mjs`) |
 | A day in the closures list | The sign, the visit panel, and the phone bar say "Closed today" with the reason, and the day before the phone bar says "Closed tomorrow" (`check-dates.mjs`, with a test date written into the loaded page only) |
 | Home page words | 444 at desktop widths, header, footer, and preview note included |
@@ -247,6 +247,10 @@ Visuals and brand fit, UX (including mobile), calls to action, accessibility, mo
 ## Fixes made
 
 Fourteen findings are fixed, in two commits plus this file: [`d8f3a99`](https://github.com/rolln-ai/elf/commit/d8f3a99) (D1, D3 to D9, and D11 to D14), [`b87494f`](https://github.com/rolln-ai/elf/commit/b87494f) (D15), and the docs commit that carries this text (D16). The table under "Resolutions" lists each one with its evidence. The site was redeployed from a clean, pushed commit and every check was rerun against both hosts.
+
+**Closing deployment.** [`dpl_EnMwkqg7hBgqLbgHkyq8FedzHvgy`](https://vercel.com/rolln/elf-stfrancis/EnMwkqg7hBgqLbgHkyq8FedzHvgy), production, built by `pnpm release` from commit [`4831abc`](https://github.com/rolln-ai/elf/commit/4831abc81f30f3ce22d51137d022c63b50710bc1). Its record shows that commit, no dirty mark, project Node 24.x, and function runtime `nodejs24.x`. It serves https://stfrancis.elf.rolln.ai/ and https://elf-stfrancis.vercel.app/. Commits after it on the branch change files under `docs/` only, which are not served.
+
+Checks against that deployment: 36 pages answer 200 with the noindex header on both hosts, redirect check 64 old addresses with 0 failures, axe 70 runs with 0 violations on each host, motion 32 checks pass on each host, date, closure, menu, and phone bar checks pass, overflow clean at 320, 390, and 1440 with and without text spacing, focus 1,948 stops with 0 problems, console 68 loads with 0 errors on each host, and Lighthouse mobile 100, 100, and 100 on the home page (LCP 1.9 s) and on Get help (LCP 1.7 s), with SEO at 69 for the deliberate noindex alone.
 
 ## Remaining / deferred
 

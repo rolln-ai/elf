@@ -46,7 +46,8 @@ if (runtime !== engines) stop(`the sign-in function was built for Node ${runtime
 if (run('git', ['status', '--porcelain'])) stop('the build changed tracked files. Commit them and run again.');
 
 const out = run('vercel', ['deploy', '--prebuilt', '--prod', '--scope', SCOPE]);
-const url = out.split('\n').filter((l) => /^https:\/\//.test(l)).pop();
+// The CLI prints the address alone, or inside a JSON report when an agent runs it.
+const url = out.match(/https:\/\/[a-z0-9-]+\.vercel\.app/g)?.pop();
 if (!url) stop(`could not read the deployment address from:\n${out}`);
 // read the record back
 const rec = JSON.parse(run('vercel', ['api', `/v13/deployments/${new URL(url).hostname}`, '--scope', SCOPE]));

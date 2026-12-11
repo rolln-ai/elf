@@ -10,7 +10,7 @@ Each line comes from the organization's own site, and every URL loaded (HTTP 200
 | --- | --- | --- | --- |
 | Servicios de La Raza | Denver | https://serviciosdelaraza.org/ | Provides and advocates for "culturally responsive, essential human services and opportunities" (home page). |
 | People House | Denver | https://peoplehouse.org/ | Offers "affordable, low-cost mental health counseling" to people who might otherwise go without, plus classes (home page). |
-| St. Francis Center | Denver | https://www.sfcdenver.org/ | Offers "refuge and peace" to people experiencing homelessness and helps them move into housing (home page). |
+| St. Francis Center | Denver | https://www.sfcdenver.org/ | Offers "refuge and peace" to people experiencing homelessness and helps them move into housing (home page). **Started Dec 11, 2026 (Day 11)** |
 
 ## Fort Collins
 

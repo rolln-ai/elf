@@ -27,7 +27,7 @@
   --space: clamp(4rem, 9vw, 8.5rem);
   --space-s: clamp(2.25rem, 4.5vw, 4rem);
   --dock-height: 4.5rem;
-  --read: 34em; /* about 68 characters of body text */
+  --read: 32em; /* about 64 characters of body text, never more than 70 */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -49,7 +49,7 @@ h1 { font-size: clamp(2.3rem, 1.2rem + 3.6vw, 4.4rem); line-height: 1.04; letter
 h2 { font-size: clamp(1.9rem, 1.3rem + 1.9vw, 2.9rem); line-height: 1.08; letter-spacing: -.03em; }
 h3 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.02em; font-weight: 600; }
 h4 { font: 700 1.125rem / 1.35 var(--sans); }
-.lead { font-size: clamp(1.2rem, 1.05rem + .5vw, 1.45rem); line-height: 1.42; text-wrap: pretty; }
+.lead { font-size: clamp(1.2rem, 1.05rem + .5vw, 1.45rem); line-height: 1.45; text-wrap: pretty; }
 strong, b { font-weight: 700; }
 
 a { color: inherit; text-decoration-line: underline; text-decoration-thickness: .08em; text-underline-offset: .22em; }
@@ -101,7 +101,7 @@ a:hover { text-decoration-thickness: .16em; }
   min-block-size: 48px;
   font: 700 1.1875rem / 1.15 var(--sans);
 }
-.text-link { gap: .35em; min-block-size: 44px; font-size: 1.125rem; }
+.text-link { gap: .35em; min-block-size: 44px; font-size: 1.125rem; line-height: 1.4; }
 .arrow { line-height: 1; }
 /* One solid button per ground. On light grounds it is green. */
 .button {
@@ -171,10 +171,10 @@ a:hover { text-decoration-thickness: .16em; }
 .visit { padding-inline-start: clamp(.9rem, 1.5vw, 1.35rem); border-inline-start: 4px solid var(--light); }
 .visit h2 { font: 700 1.125rem / 1.3 var(--sans); letter-spacing: 0; }
 .today { margin-block: .5rem .4rem; }
-.today-label { display: block; font-size: 1rem; }
+.today-label { display: block; }
 .today strong { display: block; font: 600 clamp(1.7rem, 2.45vw, 2.25rem) / 1.16 var(--serif); letter-spacing: -.03em; }
-.visit address { line-height: 1.4; }
-.visit address a { display: inline-block; padding-block: .3rem; }
+.visit address { line-height: 1.5; }
+.visit address a { display: inline-block; padding-block: .55rem; } /* 44 px tall with one line of text */
 .visit-links { display: flex; gap: 0 1.5rem; flex-wrap: wrap; margin-block-start: .25rem; }
 
 /* a line of light at the threshold, cut like light under a door */
@@ -218,15 +218,15 @@ a:hover { text-decoration-thickness: .16em; }
 
 .sign { padding: clamp(1.4rem, 2.4vw, 2rem); border-block-start: 6px solid var(--marker); }
 .sign h2, .sign h3 { font: 600 1.6rem / 1.2 var(--serif); letter-spacing: -.02em; }
-.sign table { width: 100%; margin-block-start: .9rem; border-collapse: collapse; line-height: 1.35; }
+.sign table { width: 100%; margin-block-start: .9rem; border-collapse: collapse; line-height: 1.45; }
 .sign th, .sign td { padding: .75rem .6rem; border-block-start: 1px solid var(--rule-on-light); vertical-align: top; text-align: left; font-weight: 400; }
 .sign td { text-align: right; white-space: nowrap; font-weight: 700; }
-.sign small { display: block; font-size: 1rem; }
+.sign small { display: block; font-size: 1.125rem; }
 .sign-today { display: block; font-weight: 700; }
 .sign tr.is-today th, .sign tr.is-today td { background: var(--marker); color: var(--marker-text); border-color: var(--marker); }
 .sign-where { margin-block-start: 1rem; padding-block-start: 1rem; border-block-start: 1px solid var(--rule-on-light); display: flex; flex-wrap: wrap; gap: 0 1.5rem; font-weight: 700; }
 .sign-where a { display: inline-flex; align-items: center; min-block-size: 44px; }
-.sign-note { margin-block-start: .5rem; font-size: 1rem; }
+.sign-note { margin-block-start: .5rem; }
 .sign-after { margin-block-start: 1rem; }
 
 /* doorways: two of St. Francis Center's doors open as they come up the page */
@@ -353,7 +353,7 @@ a:hover { text-decoration-thickness: .16em; }
 .facts a { display: inline-block; padding-block: .1rem; }
 
 /* hours and other two-column tables */
-.hours { width: 100%; max-width: var(--read); border-collapse: collapse; line-height: 1.35; }
+.hours { width: 100%; max-width: var(--read); border-collapse: collapse; line-height: 1.45; }
 .hours caption { text-align: left; font-weight: 700; padding-block-end: .5rem; }
 .hours th, .hours td { padding: .7rem 0; border-block-start: 1px solid var(--rule-on-light); vertical-align: top; text-align: left; font-weight: 400; }
 .hours tr:last-child :is(th, td) { border-block-end: 1px solid var(--rule-on-light); }
@@ -381,7 +381,7 @@ a:hover { text-decoration-thickness: .16em; }
 
 /* photos inside a page */
 .frame img { width: 100%; object-fit: cover; aspect-ratio: var(--ratio, 3 / 2); object-position: var(--look, 50% 40%); }
-.frame figcaption, .credit { margin-block-start: .5rem; font-size: 1rem; }
+.frame figcaption, .credit { margin-block-start: .5rem; }
 .row-photo { grid-column: 1 / 13; }
 .row-photo img { --ratio: 9 / 4; }
 .split-photo { grid-column: 8 / 13; }
@@ -419,9 +419,9 @@ a:hover { text-decoration-thickness: .16em; }
 .footer-links { grid-column: 5 / 9; list-style: none; columns: 2; column-gap: var(--gap); }
 .preview-note { grid-column: 9 / 13; }
 .preview-note h2 { font: 700 1.125rem / 1.35 var(--sans); letter-spacing: 0; }
-.preview-note p { margin-block-start: .4rem; font-size: 1rem; }
+.preview-note p { margin-block-start: .4rem; }
 .footer :is(.contact, .footer-links) a { display: inline-flex; align-items: center; min-block-size: 44px; }
-.footer-credit { grid-column: 1 / 13; padding-block-start: 1.5rem; border-block-start: 1px solid var(--rule-on-dark); font-size: 1rem; }
+.footer-credit { grid-column: 1 / 13; padding-block-start: 1.5rem; border-block-start: 1px solid var(--rule-on-dark); }
 
 .dock { display: none; }
 
@@ -503,7 +503,7 @@ a:hover { text-decoration-thickness: .16em; }
   .dock-grid { min-block-size: calc(var(--dock-height) - 1px); align-items: center; padding-block: .4rem; }
   .dock-help { grid-column: 1 / 8; justify-self: start; display: flex; flex-direction: column; justify-content: center; min-block-size: 48px; text-decoration: none; line-height: 1.25; }
   .dock-help span { font-weight: 700; text-decoration: underline; text-underline-offset: .22em; }
-  .dock-help small { font-size: 1rem; }
+  .dock-help small { font-size: 1.125rem; }
   .dock .button { grid-column: 8 / -1; }
 }
 
@@ -545,6 +545,8 @@ a:hover { text-decoration-thickness: .16em; }
 @media (forced-colors: active) {
   .button { border-color: ButtonText; }
   .leaf, .daybreak { display: none; }
+  /* The goal's underlines are drawn with a gradient, which forced colors removes.
+     The four phrases are links, so they get a plain link underline instead. */
   .mark { background: none; text-decoration: underline; animation: none; }
   .visit { border-inline-start-color: CanvasText; }
   .sign { border: 1px solid CanvasText; border-block-start-width: 6px; }
@@ -552,6 +554,15 @@ a:hover { text-decoration-thickness: .16em; }
   .own-quote { border: 1px solid CanvasText; }
   .note { border: 1px solid CanvasText; border-inline-start-width: 6px; }
   :focus-visible { outline-color: Highlight; box-shadow: none; }
+  /* The seal is light artwork with a clear ground: keep a dark disc behind it,
+     or it disappears on a light contrast theme. */
+  .lockup img, .give-seal { forced-color-adjust: none; background: var(--ground-night); border-radius: 50%; }
+  /* The middle bar of the menu icon is a gradient, which forced colors removes. */
+  .menu > summary::before { box-sizing: content-box; background: none; block-size: 3px; border-block-start: 6px double currentColor; border-block-end: 2px solid currentColor; }
+  /* Bands lose their grounds, so the header, the phone bar, and the footer get an edge. */
+  .masthead { border-block-end: 1px solid CanvasText; }
+  .dock, .footer { border-block-start: 1px solid CanvasText; }
+  .pull { border: 1px solid CanvasText; }
 }
 
 /* ---------- more contrast: the token set changes; a few edges get heavier ---------- */

@@ -13,7 +13,8 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 const SCOPE = 'rolln';
-const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], ...opts }).trim();
+// With stdio: 'inherit' the command's output goes straight to the terminal and nothing comes back.
+const run = (cmd, args, opts = {}) => (execFileSync(cmd, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], ...opts }) ?? '').trim();
 const stop = (m) => { console.error('release: ' + m); process.exit(1); };
 if (!fs.existsSync('astro.config.mjs') || !fs.existsSync('.vercel/project.json')) stop('run this from sites/stfrancis/, with .vercel/project.json in place (docs/build-task.md, section 5).');
 

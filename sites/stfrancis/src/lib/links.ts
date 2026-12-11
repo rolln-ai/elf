@@ -7,6 +7,9 @@
 import hosts from './link-hosts.json' with { type: 'json' };
 
 type Group = 'site' | 'giving' | 'volunteer' | 'jobs' | 'maps' | 'social' | 'partners';
+/** The two addresses that take money or an application: exact, not just the host. */
+export const pinned = { giving: hosts.pinned.donate, volunteer: hosts.pinned.volunteerApplication } as const;
+const exactly = (href: unknown, want: string) => typeof href === 'string' && href.trim() === want && approvedUrl(want, ['giving', 'volunteer']);
 const list = (groups: Group[]) => groups.flatMap((g) => hosts[g]);
 const BASE = 'https://local.invalid';
 
@@ -34,10 +37,10 @@ export function approvedUrl(href: string, groups: Group[]): boolean {
 
 // The rule for each kind of link field.
 export const rules = {
-  /** The Donate button. */
-  giving: (h: string) => approvedUrl(h, ['giving']),
-  /** The volunteer application. */
-  volunteer: (h: string) => approvedUrl(h, ['volunteer']),
+  /** The Donate button: St. Francis Center's own donation page, exactly. */
+  giving: (h: string) => exactly(h, pinned.giving),
+  /** The volunteer application: St. Francis Center's own form, exactly. */
+  volunteer: (h: string) => exactly(h, pinned.volunteer),
   /** Tour and event registration: a page here, or the organization's own site. */
   register: (h: string) => localPath(h) || approvedUrl(h, ['site', 'giving']),
   /** A job posting. */
@@ -57,11 +60,13 @@ const hostsFor: Record<keyof typeof rules, Group[]> = {
 };
 export type Rule = keyof typeof rules;
 export const say = (rule: Rule) =>
+  rule === 'giving' || rule === 'volunteer' ? `must be exactly ${pinned[rule]}` :
   `must be an https address on ${list(hostsFor[rule]).join(', ')}${rule === 'register' ? ', or a page on this site starting with /' : ''}`;
 
 /** Stops the build with a plain message when a link breaks its rule. */
 export function mustBe(rule: Rule, href: unknown, where: string): void {
   if (typeof href !== 'string' || !rules[rule](href)) {
-    throw new Error(`${where} ${say(rule)}. It is ${JSON.stringify(href)}. To allow a new host, add it to src/lib/link-hosts.json.`);
+    const how = rule === 'giving' || rule === 'volunteer' ? 'That address is pinned. To change it, change "pinned" in src/lib/link-hosts.json in the same reviewed commit.' : 'To allow a new host, add it to src/lib/link-hosts.json.';
+    throw new Error(`${where} ${say(rule)}. It is ${JSON.stringify(href)}. ${how}`);
   }
 }

@@ -2,6 +2,7 @@
 // folder can change per deployment. Collections match src/content.config.ts
 // and the settings files in src/content/settings/.
 import type { APIRoute } from 'astro';
+import { pinned } from '../../lib/links';
 
 const env = (k: string, d = '') => (process.env[k] ?? import.meta.env[k] ?? d) as string;
 
@@ -15,6 +16,9 @@ export const GET: APIRoute = ({ site }) => {
   const c = `${p}src/content`;
   const when = 'widget: datetime, format: "YYYY-MM-DDTHH:mm", date_format: "YYYY-MM-DD", time_format: "HH:mm", picker_utc: false';
   const clock = `pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Use 24-hour time, like 07:00 or 15:00']`;
+  // The Donate and volunteer application links are pinned (src/lib/link-hosts.json).
+  // The editor says so at once, before a save could stop the build.
+  const exact = (url: string) => `pattern: ['^${url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$', 'This link is pinned to ${url}. A change needs a code review (src/lib/link-hosts.json).']`;
   const rows = (name: string, label: string) => `          - name: ${name}
             label: "${label}"
             widget: list
@@ -161,8 +165,8 @@ ${rows('donationStation', 'Donation Station hours')}
             label: "Outside links"
             widget: object
             fields:
-              - { name: donate, label: "Donate (eTransfer)", widget: string }
-              - { name: volunteerApplication, label: "Volunteer application (Volgistics)", widget: string }
+              - { name: donate, label: "Donate (eTransfer). Pinned: a change needs a code review.", widget: string, ${exact(pinned.giving)} }
+              - { name: volunteerApplication, label: "Volunteer application (Volgistics). Pinned: a change needs a code review.", widget: string, ${exact(pinned.volunteer)} }
               - { name: taxCredit, label: "Homeless Contribution Tax Credit page", widget: string }
               - { name: vehicles, label: "Vehicles for Charity", widget: string }
               - { name: documents, label: "Where PDFs are served from (https://www.sfcdenver.org)", widget: string }

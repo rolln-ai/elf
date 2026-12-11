@@ -3,8 +3,12 @@ import Page from '../../layouts/Page.astro';
 import Band from '../../components/Band.astro';
 import Row from '../../components/Row.astro';
 import Photo from '../../components/Photo.astro';
-import { doc } from '../../lib/site';
+import { doc, onOwnDomain, site } from '../../lib/site';
+// The signup posts to St. Francis Center's real Mailchimp audience, so the form
+// exists only in a build for sfcdenver.org (SITE_URL). On a preview the row
+// links to the signup on their live site and sends nothing.
 const mailchimp = 'https://sfcdenver.us6.list-manage.com/subscribe/post?u=62decc2bcdb733506edccb754&id=7cf8157213';
+const liveSignup = `${site.links.documents}/who-we-are/news-publications/`;
 ---
 <Page title="News and publications" crumb={{ href: '/who-we-are/', label: 'Who we are' }}
   description="St. Francis Center's impact reports, Form 990s, annual updates, newsletters, press releases, and news coverage, with the email newsletter signup."
@@ -12,6 +16,7 @@ const mailchimp = 'https://sfcdenver.us6.list-manage.com/subscribe/post?u=62decc
   <Band ground="morning">
     <Row title="Email updates" id="subscribe">
       <p>Subscribe to receive email updates from St. Francis Center:</p>
+      {onOwnDomain ? (
       <form class="form" action={mailchimp} method="post">
         <div><label for="mce-EMAIL">Email address</label><input type="email" name="EMAIL" id="mce-EMAIL" autocomplete="email" required /></div>
         <div><label for="mce-FNAME">First name <span class="hint">(optional)</span></label><input type="text" name="FNAME" id="mce-FNAME" autocomplete="given-name" /></div>
@@ -19,6 +24,12 @@ const mailchimp = 'https://sfcdenver.us6.list-manage.com/subscribe/post?u=62decc
         <div class="trap" aria-hidden="true"><input type="text" name="b_62decc2bcdb733506edccb754_7cf8157213" tabindex="-1" value="" autocomplete="off" /></div>
         <button class="button" type="submit" name="subscribe">Subscribe</button>
       </form>
+      ) : (
+        <Fragment>
+          <p><a class="button" href={liveSignup}>Subscribe on sfcdenver.org</a></p>
+          <p>The signup form is switched off on this preview, so nothing is sent to St. Francis Center's mailing list from here.</p>
+        </Fragment>
+      )}
     </Row>
   </Band>
   <Band ground="paper">

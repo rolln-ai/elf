@@ -5,6 +5,10 @@ import needs from '../content/settings/needs.json';
 import { mustBe } from './links';
 export { site, hours, home, needs };
 
+import linkHosts from './link-hosts.json';
+// True only for a build made for St. Francis Center's own domain (SITE_URL).
+// A preview build never carries a form that posts to the real mailing list.
+export const onOwnDomain = linkHosts.site.includes(new URL(import.meta.env.SITE ?? 'https://preview.invalid').hostname);
 // The demo host is noindexed. Set INDEXABLE=1 at cutover (HANDOFF.md).
 export const indexable = process.env.INDEXABLE === '1';
 

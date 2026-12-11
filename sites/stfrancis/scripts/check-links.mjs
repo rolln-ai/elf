@@ -62,6 +62,15 @@ for (const f of files) {
     }
   }
 }
+// A form may post to an outside service (the newsletter posts to Mailchimp)
+// only in a build made for St. Francis Center's own domain. A preview build
+// must never send a visitor's details to the real mailing list.
+const own = /^(www\.)?sfcdenver\.org$/.test(new URL(process.env.SITE_URL || 'https://stfrancis.elf.rolln.ai').hostname);
+for (const f of files) {
+  for (const m of fs.readFileSync(path.join(root, f), 'utf8').matchAll(/<form\b[^>]*\saction="(https?:[^"]*)"/g)) {
+    if (!own) bad.push(`a form posts to an outside service in a preview build: ${unent(m[1]).split('?')[0]}  (in /${f.replace(/index\.html$/, '')})`);
+  }
+}
 // redirect targets on this site must be real pages
 for (const r of cfg.redirects) {
   if (/^https:/.test(r.destination)) continue;

@@ -1,0 +1,26 @@
+---
+// One of St. Francis Center's own photos (docs/photos), as AVIF and WebP at
+// responsive sizes with one JPEG for old browsers. The class goes on the
+// <picture>, which the stylesheet sizes.
+import { getImage } from 'astro:assets';
+import { photos, alts } from '../lib/photos';
+interface Props { name: string; alt?: string; sizes?: string; priority?: boolean; class?: string; look?: string }
+const { name, alt, sizes = '(min-width: 860px) 50vw, 100vw', priority = false, class: cls, look } = Astro.props;
+const src = photos[name];
+if (!src) throw new Error(`Photo not found in docs/photos: ${name}`);
+const text = alt ?? alts[name];
+if (text === undefined) throw new Error(`Photo has no description in src/lib/photos.ts: ${name}`);
+const widths = [480, 800, 1200, 1600, 2000].filter((w) => w < src.width);
+widths.push(Math.min(src.width, 2000));
+const set = async (format: 'avif' | 'webp', quality: number) =>
+  (await Promise.all(widths.map(async (w) => `${(await getImage({ src, width: w, format, quality })).src} ${w}w`))).join(', ');
+const avif = await set('avif', 50);
+const webp = await set('webp', 64);
+const fallback = await getImage({ src, width: Math.min(1200, src.width), format: 'jpg', quality: 72 });
+---
+<picture class={cls} style={look ? `--look: ${look}` : undefined}>
+  <source type="image/avif" srcset={avif} sizes={sizes} />
+  <source type="image/webp" srcset={webp} sizes={sizes} />
+  <img src={fallback.src} alt={text} width={src.width} height={src.height}
+    loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" />
+</picture>

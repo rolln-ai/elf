@@ -1,0 +1,32 @@
+---
+import { site, tel, mail, earliest, indexable } from '../lib/site';
+import note from '../lib/demo-note.json';
+---
+<footer class="footer g-night">
+  <div class="grid footer-grid">
+    <address class="contact">
+      <span class="contact-name">{site.name}</span>
+      <a href={site.map}>{site.street}, {site.city}, {site.region} {site.zip}</a><br />
+      <a href={tel(site.phone)}>{site.phone}</a><br />
+      <a href={mail(site.email)}>{site.email}</a><br />
+      <a href="/need-help/#hours"><span><span data-today-label>Open seven days a week</span>: <span data-today-hours>opens at {earliest}</span></span></a>
+    </address>
+    <ul class="footer-links">
+      <li><a href="/need-help/">Get help</a></li>
+      <li><a href="/programs-services/">Programs and services</a></li>
+      <li><a href="/who-we-are/">Who we are</a></li>
+      <li><a href="/who-we-are/contact/">Contact</a></li>
+      <li><a href="/volunteer/">Volunteer</a></li>
+      <li><a href="/events/">Tours and events</a></li>
+      <li><a href={site.social.facebook}>Facebook</a></li>
+      <li><a href={site.social.youtube}>YouTube</a></li>
+    </ul>
+    {!indexable && (
+      <div class="preview-note" id="about-preview">
+        <h2>About this preview</h2>
+        <p>A volunteer-built preview of <a href={note.officialUrl}>{note.officialLabel}</a> for <a href={note.seriesUrl}>{note.seriesLabel}</a>, not the official site. The code is on <a href={note.repoUrl}>GitHub</a>. If {note.org} would like help with it, I'm glad to: <a href={mail(note.helpEmail)}>{note.helpEmail}</a>.</p>
+      </div>
+    )}
+    <p class="footer-credit">Key, Day Center desk, and Employment Services photos by Marc Piscotty, © 2025.</p>
+  </div>
+</footer>

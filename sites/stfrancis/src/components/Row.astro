@@ -1,0 +1,15 @@
+---
+// One row of a band: its heading on the first four columns, its content on
+// the other eight.
+interface Props { title: string; id?: string; wide?: boolean }
+const { title, id, wide = false } = Astro.props;
+---
+<div class="grid row" id={id} tabindex={id ? -1 : undefined}>
+  <div class="row-head">
+    <h2>{title}</h2>
+    <slot name="aside" />
+  </div>
+  <div class:list={['row-body', 'prose', { 'prose-wide': wide }]}>
+    <slot />
+  </div>
+</div>

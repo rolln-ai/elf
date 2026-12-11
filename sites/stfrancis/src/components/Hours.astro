@@ -1,0 +1,11 @@
+---
+// A plain two-column hours table: days or a service on the left, hours on the right.
+interface Props { rows: { days?: string; service?: string; hours: string }[]; caption: string; hideCaption?: boolean }
+const { rows, caption, hideCaption = false } = Astro.props;
+---
+<table class="hours">
+  <caption class:list={[{ 'visually-hidden': hideCaption }]}>{caption}</caption>
+  <tbody>
+    {rows.map((r) => <tr><th scope="row">{r.days ?? r.service}</th><td>{r.hours}</td></tr>)}
+  </tbody>
+</table>

@@ -1,0 +1,28 @@
+---
+// Upcoming tours and events. Past entries are left out when the site is
+// built, and the script hides any that have ended since (data-until).
+import { getCollection } from 'astro:content';
+import { denverNow, longDate, shortDate, timeSpan, timeOf, until } from '../lib/dates';
+interface Props { kind?: 'tour' | 'event'; at?: 'am' | 'pm'; links?: boolean }
+const { kind, at, links = true } = Astro.props;
+const now = denverNow();
+const all = (await getCollection('events')).map((e) => e.data).sort((a, b) => a.start.localeCompare(b.start));
+const list = all
+  .filter((e) => until(e.start, e.end) > now)
+  .filter((e) => !kind || e.kind === kind)
+  .filter((e) => !at || (at === 'am' ? e.start.slice(11) < '12:00' : e.start.slice(11) >= '12:00'));
+---
+<div data-dates>
+  <ul class="dates">
+    {list.map((e) => (
+      <li data-until={until(e.start, e.end)}>
+        <span class="when">{longDate(e.start)}</span>
+        <span>{e.title}, {timeSpan(e.start, e.end)}{e.kind === 'event' && <>, {e.where}</>}</span>
+        {links && e.register && (
+          <a class="text-link" href={e.register}>{e.registerLabel}<span class="visually-hidden"> for the {timeOf(e.start)} {e.kind} on {shortDate(e.start)}</span></a>
+        )}
+      </li>
+    ))}
+  </ul>
+  <p class="dates-none" data-dates-none hidden={list.length > 0}><slot name="none">No dates are listed right now.</slot></p>
+</div>

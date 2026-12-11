@@ -1,0 +1,25 @@
+---
+// The Day Center hours sign. Rows come from src/content/settings/hours.json.
+// The script marks today's row with the word "Today" and a green band.
+import { site, hours, span, tel, address } from '../lib/site';
+interface Props { level?: 'h2' | 'h3'; class?: string }
+const { level: H = 'h3', class: cls } = Astro.props;
+---
+<div class:list={['sign', 'g-paper', cls]} id="hours" tabindex="-1">
+  <H>Day Center hours</H>
+  <table>
+    <tbody>
+      {hours.dayCenter.map((row) => (
+        <tr data-days={row.days.join(' ')}>
+          <th scope="row"><span class="sign-today" data-today-flag hidden>Today<span class="visually-hidden">: </span></span>{row.label}{row.note && <small>{row.note}</small>}</th>
+          <td>{span(row)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="sign-where">
+    <a href={site.map}>{address}</a>
+    <a href={tel(site.phone)}>{site.phone}</a>
+  </p>
+  <p class="sign-note">{hours.note}</p>
+</div>

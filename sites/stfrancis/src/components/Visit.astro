@@ -1,0 +1,27 @@
+---
+// Today's hours, the address, and the phone. The script fills in today;
+// without it the panel still says the Day Center is open seven days a week.
+import { site, earliest, tel } from '../lib/site';
+interface Props { heading?: string; links?: boolean; tty?: boolean }
+const { heading = 'Visit the Day Center', links = true, tty = false } = Astro.props;
+---
+<section class="visit" id="visit" aria-labelledby="visit-heading">
+  <h2 id="visit-heading">{heading}</h2>
+  <p class="today">
+    <span class="today-label" data-today-label>Open seven days a week</span>
+    <strong data-today-hours>Opens at {earliest}</strong>
+  </p>
+  <address>
+    <a href={site.map}>{site.street}<br />{site.city}, {site.region} {site.zip}</a><br />
+    <a href={tel(site.phone)}>{site.phone}</a>
+    {tty && <><br />TTY/TDD: <a href={tel(site.tty)}>{site.tty}</a></>}
+  </address>
+  {links && (
+    <div class="visit-links">
+      <slot>
+        <a class="text-link" href="/need-help/">Get help <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="text-link" href="#hours">Weekly hours <span class="arrow" aria-hidden="true">↓</span></a>
+      </slot>
+    </div>
+  )}
+</section>

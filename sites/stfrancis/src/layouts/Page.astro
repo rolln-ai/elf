@@ -1,0 +1,30 @@
+---
+// An inner page. It opens at dusk (the title band on the awning maroon),
+// crosses the light under the door, and reads in daylight.
+import Base from './Base.astro';
+import Photo from '../components/Photo.astro';
+import Visit from '../components/Visit.astro';
+interface Props {
+  title: string; heading?: string; description: string; lede?: string;
+  crumb?: { href: string; label: string };
+  photo?: string; look?: string; visit?: boolean; tty?: boolean; first?: 'morning' | 'paper';
+  noindex?: boolean; noCanonical?: boolean; ld?: Record<string, unknown>[];
+}
+const { title, heading = title, description, lede, crumb, photo, look, visit = false, tty = false, first = 'morning', noindex, noCanonical, ld } = Astro.props;
+---
+<Base title={title} description={description} noindex={noindex} noCanonical={noCanonical} ld={ld}>
+  <div class="page-head g-awning">
+    {photo && <Photo name={photo} class="page-photo" sizes="100vw" priority look={look} />}
+    <div class="grid page-head-grid">
+      <div class="page-title">
+        {crumb && <a class="crumb" href={crumb.href}><span aria-hidden="true">← </span>{crumb.label}</a>}
+        <h1>{heading}</h1>
+        {lede && <p class="lead">{lede}</p>}
+        {Astro.slots.has('actions') && <div class="actions"><slot name="actions" /></div>}
+      </div>
+      {visit && <Visit tty={tty}><slot name="visit-links"><a class="text-link" href="#hours">Weekly hours <span class="arrow" aria-hidden="true">↓</span></a></slot></Visit>}
+    </div>
+    <div class:list={['daybreak', { 'to-paper': first === 'paper' }]} aria-hidden="true"></div>
+  </div>
+  <slot />
+</Base>

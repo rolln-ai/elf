@@ -1,6 +1,6 @@
 # Redirect check
 
-Checked 2026-12-11 against https://elf-stfrancis.vercel.app. Source: `docs/url-map.csv`, which lists every URL in sfcdenver.org's sitemaps (pages, the tour pages of its events plugin, and that plugin's form and category pages), the two PDFs the brief names, and eight more old addresses that the crawled pages link to.
+Checked 2026-12-11 against https://stfrancis.elf.rolln.ai. Source: `docs/url-map.csv`, which lists every URL in sfcdenver.org's sitemaps (pages, the tour pages of its events plugin, and that plugin's form and category pages), the two PDFs the brief names, and eight more old addresses that the crawled pages link to.
 
 | Measure | Count |
 | --- | --- |
@@ -24,4 +24,4 @@ No redirect lands on the home page. Every old path ends in a slash, as WordPress
 
 The reason for each row is in the notes column of the map.
 
-Rerun: `node scripts/check-redirects.mjs https://elf-stfrancis.vercel.app`
+Rerun: `node scripts/check-redirects.mjs https://stfrancis.elf.rolln.ai`

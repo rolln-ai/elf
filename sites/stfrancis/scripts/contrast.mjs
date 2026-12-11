@@ -58,7 +58,7 @@ const PAIRS = [
   ['--action-text', '--action-hover', 'text', 'The same button on hover'],
   ['--action-light-text', '--action-light', 'text', 'Button label on light grounds'],
   ['--action-light-text', '--action-light-hover', 'text', 'The same button on hover'],
-  ['--marker-text', '--marker', 'text', "Today's row in the hours sign"],
+  ['--marker-text', '--marker', 'text', "Today's row and the Closed today line in the hours sign"],
   // non-text marks (WCAG 1.4.11)
   ['--action', '--ground-night', 'ui', 'Button edge on the masthead, dock, and menu'],
   ['--action', '--ground-awning', 'ui', 'Button edge on the title bands'],

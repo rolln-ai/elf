@@ -3,9 +3,9 @@
 - Reviewer thread: `Elf Day: stfrancis design review`
 - Preview URL: https://stfrancis.elf.rolln.ai/
 - Reviewed at: (America/Denver)
-- Status: open
+- Status: review round closed by the builder on 2026-12-11. 14 findings fixed, 1 decided and kept with its reason (D10), and 1 deferred to Haydn (D2). See "Resolutions" under the review.
 
-The builder wrote three parts of this file: Brand rationale, Color and contrast, and Science-led check. The reviewer fills in Findings and the AI-slop audit.
+The builder wrote three parts of this file: Brand rationale, Color and contrast, and Science-led check. The reviewer's findings, AI-slop audit, and swap test are under "Design review (Claude Opus 5.5)". The builder's answer to each finding is in "Resolutions" right after the findings table.
 
 ## Brand rationale
 
@@ -13,15 +13,17 @@ The site is built from the blend concept in `concepts/blend/`. Haydn chose the h
 
 **Type.** Body text is Atkinson Hyperlegible Next. The Braille Institute commissioned it for low-vision readers, and its letterforms are drawn to be told apart: the capital I, lowercase l, and numeral 1 differ, and the zero carries a slash. Many guests read this site on an old or cracked phone, in sun or at night, so the body face was picked for them first. Body text is 18 px on every screen, with a line height of 1.5 and lines of about 64 characters. No text on the site is smaller than 18 px. Display type is Source Serif 4, a sturdy text serif that stays readable at the sizes of the headline and the hours. Nothing is set in capitals. Both fonts are served from this site.
 
-**Color.** Every color comes from St. Francis Center's own material. The green is the bottle green of the house-shaped key fob each new resident receives. The orange and teal are the two colors of the 2025 housing campaign. The darkest ground is Curtis Street at night, and the maroon-brown under it is the awning over the Day Center door. The page starts dark at the door, turns to a warm morning tint, and reads on a daylight paper for the long sections.
+**Color.** Every color comes from St. Francis Center's own material. The green is the bottle green of the house-shaped key fob that appears in three of the 2025 photos and on the current home page. The orange and teal are the two colors of the 2025 campaign graphics. The darkest ground is Curtis Street at night, and the maroon-brown under it is the awning over the Day Center door. The page starts dark at the door, turns to a warm morning tint, and reads on a daylight paper for the long sections.
+
+Orange is both the action color on dark grounds and the ground of the Housing block (D10). I kept it, for three reasons. First, it is one idea, not two: on this site orange is the light. It is the lit button on the dark grounds, the line of light under the door, the lit edge of the visit panel, and then, in Housing, the whole room, because that block is about a door of one's own. Second, it is the organization's own code: in the 2025 campaign orange is the housing color (the "Housing Solutions" label and the frames around the housing photos). Third, the button rule still holds for a visitor. A button is never orange on orange: on the Housing block it is green with paper text, the same button every light ground uses, and it reads at 3.86:1 against the orange (3.07:1 at worst in the color-vision simulations). The block appears once, on the home page only. If Haydn would rather keep orange for actions alone, the change is one class on the section: `g-housing` to `g-morning`, with the contrast pairs already in the table.
 
 Teal earned one job and lost the rest. It is the ground behind David's quote on the home page and the Impact Report page, with dark text, as the 2025 Impact Report sets it. It is never text, never a button, and never a marker.
 
 **Layout.** One 12-column grid at every width. The first screen is the Day Center door at dusk with people arriving, then St. Francis Center's own mission sentence, with today's hours, the address, and the phone number beside it. Inner pages repeat that title band and the visit panel where a guest would want it. The hours sign is a table drawn like the sign on a door, with a green top edge, and it marks today's row in words.
 
-**Motion.** Three motions, all tied to scroll and all about a door. A line of light spreads under the door as the first screen leaves. The four links in the goal sentence underline as they come into view. The Day Center doors and the Employment Services doors swing open over their photos. Nothing moves on load. With reduced motion, or in a browser without scroll-driven animations, the doors rest open and nothing is hidden.
+**Motion.** Three motions, all tied to scroll and all about a door. A line of light spreads under the door as the first screen leaves. The four links in the goal sentence always carry a thin underline, and a green mark grows over it as they come into view. The Day Center doors and the Employment Services doors swing open over their photos. Nothing moves on load. With reduced motion, or in a browser without scroll-driven animations, the doors rest open and nothing is hidden.
 
-**Imagery.** Photos are St. Francis Center's own. Four are by Marc Piscotty and are credited in the footer. No stock photos and no AI images. Nobody is named, because the source never names anyone in a photo. No text sits on a photo. On phones the photo comes first and the copy follows on a solid color.
+**Imagery.** Photos are St. Francis Center's own. Four are by Marc Piscotty and are credited in the footer. The Donate page opens on a guest smiling and holding up a peace sign in the Day Center hall, Get help ends on a guest's smile, and each of the four share images has a person in it. No stock photos and no AI images. Nobody is named, because the source never names anyone in a photo. No text sits on a photo. On phones the photo comes first and the copy follows on a solid color.
 
 **Style-board idea.** The task asks which style-board idea this borrows. There is no `style-board/` folder in this branch, so I could not cite an entry. The ideas this site carries came from the two concepts in `concepts/gpt-alt/` and `concepts/fable/`: the dusk-to-morning ground sequence and the door that opens onto a photo.
 
@@ -38,7 +40,7 @@ One token list in `src/styles/tokens.css`, in two tiers. The first tier names th
 - White is never set on the orange or the teal. Text on both is the night color.
 - Orange and teal are never text on a light ground.
 - Links in running text are underlined. Hover thickens the underline, and focus draws the ring.
-- Nothing is told by color alone. Today's row in the hours sign carries the word "Today" as well as the green band.
+- Nothing is told by color alone. Today's row in the hours sign carries the word "Today" as well as the green band, and a closed day says "Closed today" in words.
 
 ### Tokens and their roles
 
@@ -50,7 +52,7 @@ One token list in `src/styles/tokens.css`, in two tiers. The first tier names th
 | `--ground-morning` | `--morning` #efd4b9 | the goal and the Day Center on the home page; the first band of an inner page |
 | `--ground-paper` | `--paper` #fff8ed | the default page ground, the hours sign, form fields |
 | `--ground-green` | `--green` #014534 | Outreach, the closing ask to give, and one band per inner page at most |
-| `--ground-housing` | `--orange` #e37e4a | the Housing block; large text only |
+| `--ground-housing` | `--orange` #e37e4a | the Housing block, in the campaign's own housing color; large text only |
 | `--ground-quote` | `--teal` #38a9a3 | the resident's quote, as the 2025 Impact Report sets it; large text only |
 | `--text-on-dark` | `--cream` #fbefdf | all text on night, awning, and green |
 | `--text-on-light` | `--ink` #28221e | body text on morning and paper |
@@ -62,8 +64,8 @@ One token list in `src/styles/tokens.css`, in two tiers. The first tier names th
 | `--action-light` | `--green` #014534 | button fill on morning, paper, orange, and teal |
 | `--action-light-text` | `--paper` #fff8ed | its label |
 | `--action-light-hover` | `--green-deep` #062e24 | its fill on hover |
-| `--marker` | `--green` #014534 | today's row in the hours sign, and the sign's top edge |
-| `--marker-text` | `--paper` #fff8ed | text in today's row |
+| `--marker` | `--green` #014534 | today's row and the Closed today line in the hours sign, and the sign's top edge |
+| `--marker-text` | `--paper` #fff8ed | text in today's row and in the Closed today line |
 | `--mark` | `--green` #014534 | the underline under the goal sentence's four links |
 | `--field-border` | `--ink` #28221e | form field edges |
 | `--rule-on-light` | `--stone` #7f7264 | table and list lines on morning and paper |
@@ -94,7 +96,7 @@ Thresholds are WCAG 2.2: 4.5:1 for text, 3:1 for large text, and 3:1 for non-tex
 | `--action-text` #21171a | `--action-hover` #f6ab7d | text | 9.18:1 | AAA | 11.04:1 | The same button on hover |
 | `--action-light-text` #fff8ed | `--action-light` #014534 | text | 10.46:1 | AAA | 15.52:1 | Button label on light grounds |
 | `--action-light-text` #fff8ed | `--action-light-hover` #062e24 | text | 13.98:1 | AAA | 21.00:1 | The same button on hover |
-| `--marker-text` #fff8ed | `--marker` #014534 | text | 10.46:1 | AAA | 15.52:1 | Today's row in the hours sign |
+| `--marker-text` #fff8ed | `--marker` #014534 | text | 10.46:1 | AAA | 15.52:1 | Today's row and the Closed today line in the hours sign |
 | `--action` #e37e4a | `--ground-night` #21171a | non-text | 6.11:1 | pass | 7.35:1 | Button edge on the masthead, dock, and menu |
 | `--action` #e37e4a | `--ground-awning` #332126 | non-text | 5.30:1 | pass | 7.35:1 | Button edge on the title bands |
 | `--action` #e37e4a | `--ground-green` #014534 | non-text | 3.86:1 | pass | 5.43:1 | Button edge on the Give band |
@@ -131,7 +133,7 @@ Lowest ratios: text 6.11:1 (`--action-text` on `--action`), large text 6.11:1 (`
 
 Three bands: a 2 px light band, a 3 px dark outline, and a 2 px light band outside it. One of the two tones clears 3:1 on every ground, so the ring shows on night, awning, green, morning, paper, orange, and teal without a per-section override. The table above lists each pair.
 
-`scripts/check-focus.mjs` tabs through all 34 pages at 390 and 1440. It checks that each stop draws the outline and the halo, sits on screen, is not covered by the header or the phone bar, and is at least 24 by 24 px. Last run: 1,952 stops, 0 problems.
+`scripts/check-focus.mjs` tabs through all 34 pages at 390 and 1440. It checks that each stop draws the outline and the halo, sits on screen, is not covered by the header or the phone bar, and is at least 24 by 24 px. Last run, after the review fixes: 1,948 stops, 0 problems. `scripts/check-dates.mjs` also opens the phone menu and tabs past its last link: the menu closes, so focus never goes under the open panel (D8).
 
 ### Color-vision check
 
@@ -164,7 +166,7 @@ Screenshots: `docs/evidence/home-deuteranopia-1440-full.jpg`, `home-protanopia-1
 - The middle bar of the menu icon was a gradient, which forced colors removes. In this mode the icon is drawn with borders.
 - Buttons keep a visible border. The header, the phone bar, and the footer get an edge, since their grounds go away.
 - The doors and the light under the door are hidden. The goal sentence's four links lose their drawn underline and get a plain link underline.
-- Today's row in the hours sign gets a heavy rule above and below, and keeps the word "Today".
+- Today's row in the hours sign gets a heavy rule above and below, and keeps the word "Today". The "Closed today" line gets the same heavy border.
 - The quote patch and the dated note keep a border.
 
 Screenshots: `docs/evidence/home-forced-colors-1440-full.jpg`, `home-forced-colors-390-first.jpg`, and `need-help-forced-colors-1440-full.jpg`.
@@ -173,7 +175,9 @@ Screenshots: `docs/evidence/home-forced-colors-1440-full.jpg`, `home-forced-colo
 
 **Color scheme.** The page declares `color-scheme: light` in CSS and in a meta tag, so form controls and scrollbars stay light and nothing inverts when the OS is dark. There is no dark mode.
 
-**Reduced motion.** All motion sits inside `prefers-reduced-motion: no-preference` and `@supports (animation-timeline: view())`. Without both, the doors rest open.
+**Reduced motion.** All motion sits inside `prefers-reduced-motion: no-preference` and `@supports (animation-timeline: view())`. Without both, the doors rest open and the light under the door is drawn whole.
+
+**Motion that follows the scroll.** `scripts/check-motion.mjs` runs Chrome with motion on, scrolls each animated element from below the screen to above it, and reads the animation's progress on the way. It fails if the progress never changes or never reaches its end, which is how the frozen light (D1) would have been caught. Last run against the deployed site: 32 checks pass at 390 and 1440 on the home page, Get help, Donate, and Day Center Services, including the reduced-motion state.
 
 ### Clarity checks
 
@@ -184,15 +188,17 @@ Screenshots: `docs/evidence/home-forced-colors-1440-full.jpg`, `home-forced-colo
 | Reflow at 320 px, which is also 1280 px at 400% zoom | Nothing cut off on 34 pages (`check-overflow.mjs`) |
 | WCAG 1.4.12 text spacing at 320, 390, and 1440 | Nothing cut off on 34 pages (`check-overflow.mjs --spacing`) |
 | Primary targets: buttons, the phone bar, the menu, and the visit panel's address and phone | At least 44 px tall |
+| Short screens (320 by 200, which is 1280 by 800 at 400% zoom) | The phone bar is not fixed. It sits at the end of the page, so the whole screen is for reading (`check-dates.mjs`) |
 | Any focusable target | At least 24 by 24 px |
 | Address, today's hours, and phone | The footer of every page has all three. The phone bar says whether the Day Center is open and until when. The visit panel on the home page, Get help, Day Center Services, and Contact has all three at the top |
 | Phone numbers and address | `tel:` links and a map search link |
 | Headings | One h1 per page, no skipped levels (axe) |
-| axe-core 4.14.1, 35 pages at 390 and 1440 | 0 violations (`docs/axe.json`) |
+| axe-core 4.14.1, 35 pages at 390 and 1440, on both deployed hosts | 0 violations (`docs/axe.json`) |
 | Lighthouse 12.8.2, mobile, home | Performance 100, accessibility 100, best practices 100. SEO 69, and the only failed audit is the noindex tag, which is deliberate |
 | Lighthouse 12.8.2, mobile, Get help | Performance 100, accessibility 100, best practices 100 |
 | Console errors and failed requests, 34 pages at 390 and 1440 | 0 (`check-console.mjs`) |
-| Home page words | 416 at desktop widths, header, footer, and preview note included |
+| A day in the closures list | The sign, the visit panel, and the phone bar say "Closed today" with the reason, and the day before the phone bar says "Closed tomorrow" (`check-dates.mjs`, with a test date written into the loaded page only) |
+| Home page words | 444 at desktop widths, header, footer, and preview note included |
 
 ## Science-led check
 
@@ -200,7 +206,7 @@ Against `docs/science-led-design.md`. No number or story was invented to meet a 
 
 | Rule | Status | Where | Note |
 | --- | --- | --- | --- |
-| 1. Lead with real people and genuine smiles | Met | Home, first screen and Day Center | The first photo is people arriving at the door. The second is two men laughing at the information desk. |
+| 1. Lead with real people and genuine smiles | Partly met | Home, first screen and Day Center | The first photo is real people arriving at the door at dusk, blurred with motion, and no face can be read. The first clear smiles are the two men laughing at the information desk, about two screens down. Haydn approved this hero, so the choice is deferred to him (D2). |
 | 2. Concrete impact of one gift | Not met | Donate | The source gives no per-gift figure, so none is shown. The one concrete gift fact is the 25% state tax credit for gifts of $250 or more. |
 | 3. "Gift," not "Donate" | Partly met | Header, Give band | The task names the header action "Donate". The Give band's sentence says "Gifts of $250 or more". |
 | 5. Precise numbers | Met | Home, Housing, Day Center Services | 595 individuals, a 96% retention rate, and 496 guests a day, each as St. Francis Center reports it for 2025. |
@@ -221,7 +227,7 @@ Visuals and brand fit, UX (including mobile), calls to action, accessibility, mo
 
 | ID | Severity (high/med/low) | Area | Finding | Recommendation | Resolution |
 | --- | --- | --- | --- | --- | --- |
-| D1 |  |  |  |  | fixed / deferred (why) |
+| D1 to D16 | | | See "Design review (Claude Opus 5.5)" below for each finding and its evidence | | See "Resolutions" below |
 
 ## AI-slop audit
 
@@ -240,7 +246,14 @@ Visuals and brand fit, UX (including mobile), calls to action, accessibility, mo
 
 ## Fixes made
 
+Fourteen findings are fixed, in two commits plus this file: [`d8f3a99`](https://github.com/rolln-ai/elf/commit/d8f3a99) (D1, D3 to D9, and D11 to D14), [`b87494f`](https://github.com/rolln-ai/elf/commit/b87494f) (D15), and the docs commit that carries this text (D16). The table under "Resolutions" lists each one with its evidence. The site was redeployed from a clean, pushed commit and every check was rerun against both hosts.
+
 ## Remaining / deferred
+
+- **D2, deferred to Haydn.** The dusk hero stays, because Haydn approved it in the blend. His options are in the Resolutions table.
+- **D10, decided: the Housing block keeps its orange ground.** The reason is in "Brand rationale", under Color. It is a one-class change if Haydn prefers otherwise.
+- **Closure dates.** The closures list is empty. The crawl says the Day Center closes "all day twice annually for staff retreats" and names no date, so none was added. HANDOFF.md asks St. Francis Center for them.
+- **Forced colors on Windows.** Still tested with Chrome's emulation only, not on Windows with a real contrast theme.
 
 ## Design review (Claude Opus 5.5)
 
@@ -272,6 +285,29 @@ Visuals and brand fit, UX (including mobile), calls to action, accessibility, mo
 | D14 | low | Layout | **The Donate title band is half empty.** At 1440 the copy and button fill columns 1 to 6, and the rest is about 700 by 340 px of empty dark ground. Other title bands hold the visit panel there. | https://stfrancis.elf.rolln.ai/donate/ at 1440: `donate-1440-full.jpg` | Put the giving facts there (online, by phone at 303-244-0745, and by mail), which also puts phone giving on the first screen. |
 | D15 | low | Share imagery | **Every page shares one image**, a hand and key with no face. It's well made (1200 by 630, a real photo, brand type, and alt text), but Get help, Donate, and Volunteer would share better with their own title, and rule 1 favors a face. | https://stfrancis.elf.rolln.ai/og.jpg: `og-as-served.jpg` | Optional: page cards for those three, using `scripts/og.mjs`. |
 | D16 | low | Docs | **The rationale and the science-led table claim a little more than the source.** The rationale says the key fob is given to "each new resident"; the crawl and the brief only show the fob in the 2025 photos. Rule 1 is marked "Met" (see D2). | this file, "Brand rationale" and "Science-led check" | Reword to what the source shows, and update rule 1's status. |
+
+### Resolutions
+
+Written by the builder on 2026-12-11, after the fix round. The reviewer's text above is unchanged. "Before" screenshots are the reviewer's, in `docs/design-review-evidence/`. "After" screenshots were taken from the deployed site and are in `docs/evidence/`.
+
+| ID | Resolution | What was done | Commit | Evidence, after |
+| --- | --- | --- | --- | --- |
+| D1 | Fixed | `.daybreak` now uses `overflow: clip`, so the light's `view()` timeline is the page again. Checked in Chrome with motion on, against the deployed site: on the home page and Donate the light goes from 0% to 100% as the title band leaves, at 390 and 1440. On Get help, where the title band is short, it is already partway (33% at 390 and 66% at 1440) when the page opens and finishes on the first scroll. With reduced motion nothing animates and the light is drawn whole. `scripts/check-motion.mjs` is the check the reviewer asked for. Run against the old deployment it failed with "stuck at 77.3% at every scroll position". | [`d8f3a99`](https://github.com/rolln-ai/elf/commit/d8f3a99) | `fix-d1-light-1440-1.jpg` to `-3.jpg`, `fix-d1-light-390-1.jpg` to `-3.jpg`, `need-help-1440-motion-light.jpg`, `need-help-390-motion-light.jpg` |
+| D2 | Deferred to Haydn | The dusk hero is unchanged: Haydn approved it in the blend. His options: (a) swap the hero for `portrait-under-awning.jpg`, a guest smiling under the St. Francis Center awning, which keeps the dusk, the door, and Curtis Street; (b) keep the hero and accept rule 1 as "Partly met"; or (c) keep the hero and move the information-desk doors up, between the goal sentence and the Day Center copy, so the first clear smiles come about one screen sooner. Until he chooses, (b) is what the site does, and the builder's science-led table now says "Partly met". Clear faces were added where that changed no approved layout: the Donate hero (D9), the Get help photo (D13), and all four share images (D15). | none (docs only) | `home-1440-first.jpg`, `home-390-first.jpg` |
+| D3 | Fixed | One phrase everywhere, from their own "closes at 12pm on the 3rd Wednesday of each month": the sign's Wednesday row says "Closes at noon on the third Wednesday", and the intake table and the Donation Station hours say "(closes at noon on the third Wednesday of the month)". Under the sign, on every page that shows it, is their sentence "Day Center services close at noon on the third Wednesday of each month for staff meetings, and close all day twice annually for staff retreats." | [`d8f3a99`](https://github.com/rolln-ai/elf/commit/d8f3a99) | `need-help-1440-full.jpg`, `home-1440-full.jpg` |
+| D4 | Fixed | `closures` in `src/content/settings/hours.json` is a list of dates, each with an optional reason in the organization's own words, editable in Decap under Hours. On a listed day the sign shows "Closed today" and the reason on the green band and marks no row, the visit panel says "Closed today" with the reason under it, and the phone bar and footer say "Closed today". The day before, the phone bar says "Closed tomorrow" after closing time. Later closures are listed under the sign until they pass. The list is empty: the crawl names no specific closing date, so none was invented, and HANDOFF.md asks for them. `check-dates.mjs` tests all of this with a date written into the loaded page only. | [`d8f3a99`](https://github.com/rolln-ai/elf/commit/d8f3a99) | `fix-d4-closed-today-test-390.jpg`, `fix-d4-closed-today-test-1440.jpg`, `fix-d4-closed-today-test-sign-1440.jpg` (a test reason, not a real closure) |
+| D5 | Fixed | Get help keeps the first visit, intake hours, and the Day Center sign, and links to "the hours for each service" on Day Center Services. The page is now 531 words with header and footer (`scripts/words.mjs`), down from the reviewer's count of 680. On Day Center Services the third-Wednesday times are out of the cells and in one sentence under the Wednesday table, with their numbers. Table values are regular weight and row labels are bold. | [`d8f3a99`](https://github.com/rolln-ai/elf/commit/d8f3a99) | `need-help-1440-full.jpg`, `need-help-390-full.jpg`, `programs-services-day-services-1440-full.jpg` |
+| D6 | Fixed | The heading column of every row is `position: sticky`, 24 px from the top, at 860 px and wider, so a short heading rides beside tall content. Below 860 px the heading sits above its content as before. | [`d8f3a99`](https://github.com/rolln-ai/elf/commit/d8f3a99) | `fix-d6-sticky-heading-1440.jpg` |
+| D7 | Fixed | On screens 420 px tall or less (and 736 px wide or less) the phone bar is `position: static` at the end of the page, and the body padding that made room for it is gone. At 320 by 200 the whole screen is for reading. This also covers a phone held sideways. | [`d8f3a99`](https://github.com/rolln-ai/elf/commit/d8f3a99) | `fix-d7-zoom-400-320x200.jpg` |
+| D8 | Fixed | The menu closes when keyboard focus leaves it, so focus can no longer go to links under the open panel. Its control reads "Close" while it is open and "Menu" when closed. Escape still closes it and returns focus to the control. | [`d8f3a99`](https://github.com/rolln-ai/elf/commit/d8f3a99) | `fix-d8-menu-open-390.jpg` |
+| D9 | Fixed | The Donate hero is now `peace-sign.jpg`: a guest smiling and holding up a peace sign in the Day Center hall. `photos.md` calls it joyful, and nobody in the frame looks worse off. The two women hugging are no longer used, because no crop of that file at every width kept the man asleep at the table out of the frame. | [`d8f3a99`](https://github.com/rolln-ai/elf/commit/d8f3a99) | `donate-1440-first.jpg`, `donate-390-first.jpg` |
+| D10 | Decided: kept | The Housing block keeps the orange ground. The reason is written in "Brand rationale", under Color: on this site orange is the light, it is the campaign's own housing color, and a button is never orange on orange. `scripts/contrast.mjs` still passes all 42 pairs, including the green button's edge on the orange at 3.86:1. | none (docs only) | `home-1440-full.jpg` |
+| D11 | Fixed | The four links in the goal sentence keep a thin underline at all times, and the green mark grows over it. They read as links before any motion, and in forced colors they keep the plain underline. | [`d8f3a99`](https://github.com/rolln-ai/elf/commit/d8f3a99) | `home-1440-motion-goal.jpg`, `home-390-motion-goal.jpg` |
+| D12 | Fixed | Each door leaf carries its own smaller seal, set 30% in from the hinge, instead of two large seals meeting at the middle. As the doors swing, the seals travel to the sides of the photo and never cross the faces at its center. | [`d8f3a99`](https://github.com/rolln-ai/elf/commit/d8f3a99) | `home-1440-motion-day-doors.jpg`, `home-390-motion-day-doors.jpg` |
+| D13 | Fixed | The Get help contact photo is now `portrait-glasses.jpg`: a guest smiling softly inside the Day Center, shown whole at the file's own 9 to 5 shape, so nobody is cut by the frame. | [`d8f3a99`](https://github.com/rolln-ai/elf/commit/d8f3a99) | `need-help-1440-full.jpg`, `need-help-390-full.jpg` |
+| D14 | Fixed | The Donate title band now holds "Ways to give" on columns 10 to 12, where other title bands hold the visit panel: online, by phone at 303-244-0745, and by mail. Phone giving is on the first screen at 1440. The row below it keeps the tax credit. | [`d8f3a99`](https://github.com/rolln-ai/elf/commit/d8f3a99) | `donate-1440-first.jpg`, `donate-1440-full.jpg` |
+| D15 | Fixed | Four share images, each with a person: the home page and every page without its own (the woman holding her keys and the fob), Get help (a guest smiling under the awning, "Everyone is welcome."), Donate (the peace sign), and Volunteer (a smiling volunteer). Each has its own alt text. No words sit on a face and nobody is named. `scripts/og.mjs` draws them from `src/lib/share.json`. | [`b87494f`](https://github.com/rolln-ai/elf/commit/b87494f) | https://stfrancis.elf.rolln.ai/og.jpg, https://stfrancis.elf.rolln.ai/og-get-help.jpg, https://stfrancis.elf.rolln.ai/og-donate.jpg, https://stfrancis.elf.rolln.ai/og-volunteer.jpg |
+| D16 | Fixed | The rationale now says the key fob "appears in three of the 2025 photos and on the current home page", which is what the brief records. Rule 1 in the builder's science-led table is "Partly met", with the reason. | this docs commit | this file |
 
 ### What I verified and found sound
 

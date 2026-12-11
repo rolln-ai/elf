@@ -32,7 +32,7 @@ const settle = async (page) => {
 };
 for (const w of widths) {
   const height = w < 700 ? 844 : w < 1100 ? 1024 : 900;
-  const still = await browser.newContext({ viewport: { width: w, height }, reducedMotion: 'reduce', deviceScaleFactor: w < 700 ? 2 : 1, forcedColors: forced ? 'active' : 'none', contrast: more ? 'more' : 'no-preference', timezoneId: 'America/Denver' });
+  const still = await browser.newContext({ viewport: { width: w, height }, reducedMotion: 'reduce', deviceScaleFactor: w < 700 && !forced ? 2 : 1, timezoneId: 'America/Denver', ...(forced ? { forcedColors: 'active' } : {}), ...(more ? { contrast: 'more' } : {}) });
   let page = await still.newPage();
   await page.goto(base + page0);
   await settle(page);
@@ -40,7 +40,14 @@ for (const w of widths) {
   // The phone dock is fixed to the bottom of the screen, so a full-page capture
   // would paint it across the middle of the page. It is in the first-screen shot.
   await page.addStyleTag({ content: '.dock { display: none !important; }' });
-  await page.screenshot({ path: `${out}/${name}-${w}-full.jpg`, quality: 76, fullPage: true });
+  if (forced) {
+    // Chrome drops forced-colors painting in a beyond-the-viewport capture, so
+    // make the window as tall as the page and capture the window instead.
+    const tall = await page.evaluate(() => document.documentElement.scrollHeight);
+    await page.setViewportSize({ width: w, height: Math.min(tall, 16000) });
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: `${out}/${name}-${w}-full.jpg`, quality: 76 });
+  } else await page.screenshot({ path: `${out}/${name}-${w}-full.jpg`, quality: 76, fullPage: true });
   await still.close();
   if (!motion) continue;
   const moving = await browser.newContext({ viewport: { width: w, height }, reducedMotion: 'no-preference', deviceScaleFactor: 1, timezoneId: 'America/Denver' });

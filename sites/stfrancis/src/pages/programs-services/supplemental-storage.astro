@@ -1,0 +1,43 @@
+---
+import Page from '../../layouts/Page.astro';
+import Band from '../../components/Band.astro';
+import Row from '../../components/Row.astro';
+import Hours from '../../components/Hours.astro';
+import Photo from '../../components/Photo.astro';
+import { hours, doc } from '../../lib/site';
+---
+<Page title="Off-Site Storage" crumb={{ href: '/programs-services/', label: 'Programs and services' }}
+  description="St. Francis Center's Off-Site Storage Office at 2314 North Broadway, Denver: hours, phone, and what to know before you come."
+  lede="For individuals looking for storage who do not already have access to a storage space at the Day Center, there are additional spaces available at St. Francis Center's Off-Site Storage Office.">
+  <Band ground="morning">
+    <Row title="Where and when">
+      <p class="lead">Spaces will be offered on a first come first serve basis.</p>
+      <dl class="facts">
+        <dt>Location</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=2314+North+Broadway%2C+Denver%2C+CO+80205">2314 North Broadway, Denver, CO 80205</a></dd>
+        <dt>Phone</dt><dd><a href="tel:+17209572665">720-957-2665</a></dd>
+      </dl>
+      <Hours rows={hours.offsiteStorage} caption="Off-Site Storage hours" />
+      <p>Storage access is not yet available on weekends and major holidays.</p>
+      <p>Last entrance daily is 3:50 pm to allow for adequate time.</p>
+    </Row>
+  </Band>
+  <Band ground="paper">
+    <Row title="Important to know">
+      <ul>
+        <li>The only door in use is on Broadway Street.</li>
+        <li>All storage is locked.</li>
+        <li>All guests will be accompanied by staff while in building.</li>
+        <li>Ten minute time limit by locker.</li>
+        <li>Nothing hazardous to public health.</li>
+        <li>Everything must fit completely in closed bag and inside locker.</li>
+        <li>Must update every 30 days.</li>
+        <li>No loitering in or around building.</li>
+      </ul>
+      <p><a href={doc('2021/03/OS_Storage_Flyer_21.pdf')}>Storage flyer (PDF)</a></p>
+      <p>You may only have a storage space at one location. <a href="/programs-services/day-services/">Storage at the Day Center</a></p>
+      <figure class="frame">
+        <Photo name="storage-bag" sizes="(min-width: 860px) 60vw, 100vw" look="50% 50%" />
+      </figure>
+    </Row>
+  </Band>
+</Page>

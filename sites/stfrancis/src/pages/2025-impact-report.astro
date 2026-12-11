@@ -1,0 +1,62 @@
+---
+// The 2025 Impact Report as text. On the old site most of it was images of
+// numbers; here every figure the report gives in words is on the page, and the
+// designed report is one link away as a PDF.
+import Page from '../layouts/Page.astro';
+import Band from '../components/Band.astro';
+import Row from '../components/Row.astro';
+import Ask from '../components/Ask.astro';
+import { site, doc } from '../lib/site';
+---
+<Page title="2025 Impact Report" crumb={{ href: '/who-we-are/news-publications/', label: 'News and publications' }}
+  photo="key-ok-sign" look="50% 22%"
+  description="St. Francis Center's 2025 Impact Report: 595 housing placements, a 96% housing retention rate, 489 full-time job placements, and a letter from the CEO and Board Chair."
+  lede="Refuge and Peace">
+  <a slot="actions" class="button" href={doc('2026/07/SFC_Impact-Report_LoRes.pdf')}>Read the report (PDF)</a>
+  <Band ground="morning">
+    <Row title="Dear Friends and Supporters,">
+      <p>Wow, thank you! With your incredible support, St. Francis Center has completed its 42nd year of serving with and for our community.</p>
+      <p>Over the years, our mission has grown. We offer dignity, refuge, and peace to our community members experiencing homelessness while helping them meet their basic needs and transition into stable housing. This two-pronged mission reflects how our services both embrace our most vulnerable neighbors and provide the resources they need on their journey toward housing and long-term stability.</p>
+    </Row>
+    <Row title="Dignity and Safety While Unhoused">
+      <p>In 2025, our team assisted more than 9,000 people through our Day Center, while our Street Outreach team conducted more than 10,000 encounters with individuals experiencing homelessness. Building on the success of our non-congregate shelter at the Comfort Inn, St. Francis Center committed to operating the Stone Creek community, a 182-unit hotel that will provide emergency shelter beginning in 2026. These critical programs offer safety, dignity, and the resources people need to return to housing and rebuild community connections.</p>
+    </Row>
+    <Row title="Transition Out of Homelessness">
+      <p>Our team also brings deep expertise in helping people become and remain housed. Our permanent supportive housing maintained a 96% retention rate, reflecting the stability and ongoing support our residents experience. Through employment programs and strong referrals to community housing partners, we continue to help individuals achieve long-term stability. We witness transformation every day as people regain a sense of belonging in housing, something beautifully reflected in the opening of St. Francis Apartments West in 2025, where community meals, activities, and laughter fill the shared spaces.</p>
+      <p>Now well into our fifth decade, we remain committed to walking alongside our community members on their paths to connection, housing, and stability. We are also proud to be part of a broader community effort to strengthen Denver, working alongside partners to improve the landscape of our city and create a place where everyone has the opportunity to thrive.</p>
+      <p>With gratitude,<br />Nancy Burke, CEO<br />and Christie Doherty, Board of Directors Chair</p>
+    </Row>
+  </Band>
+  <Band ground="paper">
+    <Row title="2025 in numbers">
+      <ul class="figures">
+        <li><b>496</b> <span>Different guests served each day, on average</span></li>
+        <li><b>11,548</b> <span>Different individuals served over the course of the year</span></li>
+        <li><b>208</b> <span>Apartments owned/supported by SFC</span></li>
+        <li><b>595</b> <span>Housing placements</span></li>
+        <li><b>63</b> <span>Community Connections to Housing</span></li>
+        <li><b>132</b> <span>Outreach Services</span></li>
+        <li><b>233</b> <span>Employment Services</span></li>
+        <li><b>167</b> <span>Individuals Reunited with Families</span></li>
+        <li><b>489</b> <span>Full-time job placements</span></li>
+      </ul>
+    </Row>
+    <Row title="Support and Revenue">
+      <p>St. Francis Center maintained strong financial health, with total revenue of $9,817,049. In the most recent fiscal year, 82% of expenses were dedicated to direct program services, reflecting our commitment to mission-driving impact.</p>
+    </Row>
+    <Row title="A SFC Success Story">
+      <p class="lead">David has been stably housed for three years.</p>
+      <p>Before gaining housing, David moved between shelters and his car, relying on St. Francis Center as a safe place to shower and feel supported. Through the Day Center and Housing Solutions Program, he transitioned into his own apartment, a turning point that reshaped how he sees himself and his future. Today, David is healthier, focused on his mental well-being, exploring education, and building long-term goals with renewed confidence.</p>
+      <blockquote class="pull g-quote">
+        <p>“Home is a safe place to go, where I belong, and is my own.”</p>
+        <footer>David</footer>
+      </blockquote>
+    </Row>
+    <Row title="Our Mission">
+      <p>{site.mission}</p>
+    </Row>
+  </Band>
+  <Ask heading="Help St. Francis Center continue to be a point of transformation for people who are homeless.">
+    <a class="button" href={site.links.donate}>Donate</a>
+  </Ask>
+</Page>

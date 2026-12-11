@@ -1,0 +1,51 @@
+---
+import Page from '../../layouts/Page.astro';
+import Band from '../../components/Band.astro';
+import Row from '../../components/Row.astro';
+import Sign from '../../components/Sign.astro';
+import Hours from '../../components/Hours.astro';
+import { site, hours, tel, mail, address } from '../../lib/site';
+---
+<Page title="Contact" crumb={{ href: '/who-we-are/', label: 'Who we are' }} visit
+  description="Phone numbers, email, addresses, and hours for St. Francis Center, 2323 Curtis Street, Denver, CO 80205."
+  lede="2323 Curtis Street, Denver, CO 80205">
+  <Band ground="morning">
+    <div class="grid split">
+      <div class="prose">
+        <h2>General information</h2>
+        <dl class="facts">
+          <dt>Main number</dt><dd><a href={tel(site.phone)}>{site.phone}</a></dd>
+          <dt>TTY/TDD for hearing impaired</dt><dd><a href={tel(site.tty)}>{site.tty}</a></dd>
+          <dt>Fax number</dt><dd>{site.fax}</dd>
+          <dt>Email</dt><dd><a href={mail(site.email)}>{site.email}</a></dd>
+          <dt>Address</dt><dd><a href={site.map}>{address}</a></dd>
+        </dl>
+      </div>
+      <Sign level="h2" />
+    </div>
+  </Band>
+  <Band ground="paper">
+    <Row title="Employment Services">
+      <dl class="facts">
+        <dt>Address</dt><dd><a href={site.map}>{address}</a></dd>
+        <dt>Phone</dt><dd><a href="tel:+13032440763">303-244-0763</a></dd>
+      </dl>
+      <Hours rows={hours.employment} caption="Employment Services hours" />
+      <p>Orientations are on Tuesdays and Thursdays at 9 am. <a href="/programs-services/employment-services/">About Employment Services</a></p>
+    </Row>
+    <Row title="Off-Site Storage">
+      <dl class="facts">
+        <dt>Address</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=2314+North+Broadway%2C+Denver%2C+CO+80205">2314 North Broadway, Denver, CO 80205</a></dd>
+        <dt>Phone</dt><dd><a href="tel:+17209572665">720-957-2665</a></dd>
+      </dl>
+      <p><a href="/programs-services/supplemental-storage/">Off-Site Storage hours</a></p>
+    </Row>
+    <Row title="Donations, volunteers, and tours">
+      <dl class="facts">
+        <dt>Donations</dt><dd><a href={tel(site.donationsPhone)}>{site.donationsPhone}</a></dd>
+        <dt>Volunteers and tours</dt><dd>Sarah Taylor, <a href={mail('saraht@sfcdenver.org')}>saraht@sfcdenver.org</a></dd>
+      </dl>
+      <p><a href="/events/sfc-tour/">Day Center tours</a></p>
+    </Row>
+  </Band>
+</Page>

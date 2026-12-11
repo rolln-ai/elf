@@ -1,0 +1,33 @@
+---
+import Page from '../../../layouts/Page.astro';
+import Band from '../../../components/Band.astro';
+import Row from '../../../components/Row.astro';
+import Photo from '../../../components/Photo.astro';
+import { site, mail } from '../../../lib/site';
+---
+<Page title="Staff" crumb={{ href: '/who-we-are/', label: 'Who we are' }}
+  description="St. Francis Center's leadership, its staff of 90+, and how to ask about internships and job openings."
+  lede="In addition to approximately 300 annual volunteers, St. Francis Center has a dedicated staff of 90+ who professionally and compassionately work to carry out the mission of SFC, providing vital services to the guests who rely on the organization.">
+  <Band ground="morning">
+    <Row title="Leadership">
+      <dl class="facts">
+        <dt>Chief Executive Officer</dt><dd>Nancy Burke</dd>
+        <dt>Chief Operating Officer</dt><dd>Ben Kapnik</dd>
+        <dt>Chief Development Officer</dt><dd>Andrew Spinks</dd>
+        <dt>Director of Volunteers and Community Engagement</dt><dd>Sarah Taylor</dd>
+      </dl>
+      <figure class="frame">
+        <Photo name="staff-group" sizes="(min-width: 860px) 60vw, 100vw" look="50% 40%" />
+      </figure>
+    </Row>
+  </Band>
+  <Band ground="paper">
+    <Row title="Interns">
+      <p>Each year SFC welcomes full-time interns from a variety of programs including Ignatian Volunteer Corps, University of Denver, and Metropolitan State University of Denver. We are grateful for their partnership. If you are an intern candidate and would like more information, please email Sarah Taylor at <a href={mail('saraht@sfcdenver.org')}>saraht@sfcdenver.org</a>.</p>
+    </Row>
+    <Row title="Job openings and questions">
+      <p><a href="/who-we-are/staff/job-openings/">Current job openings</a></p>
+      <p>General inquiries can be made by email to <a href={mail(site.email)}>{site.email}</a>.</p>
+    </Row>
+  </Band>
+</Page>

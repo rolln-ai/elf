@@ -1,0 +1,32 @@
+---
+// Upcoming events come from the CMS ("Tours and events", kind: Event). An
+// event leaves this page when it ends, so a past gala is never shown as upcoming.
+import Page from '../../layouts/Page.astro';
+import Band from '../../components/Band.astro';
+import Row from '../../components/Row.astro';
+import Dates from '../../components/Dates.astro';
+import Ask from '../../components/Ask.astro';
+import { site, tel, mail } from '../../lib/site';
+---
+<Page title="Special events" crumb={{ href: '/donate/', label: 'Donate' }}
+  description="St. Francis Center hosts two annual events, a gala in the Fall and a lunch in the Spring, and welcomes event sponsors."
+  lede="St. Francis Center hosts two annual events, a gala in the Fall and a lunch in the Spring.">
+  <Band ground="morning">
+    <Row title="Upcoming events">
+      <p>Our special events help raise integral dollars to support our mission, and are a great way to engage with our greater community of support.</p>
+      <Dates kind="event"><Fragment slot="none">No special events are listed right now.</Fragment></Dates>
+      <p><a href="/events/sfc-tour/">Day Center tours</a> are on the first Friday of every month.</p>
+    </Row>
+  </Band>
+  <Band ground="paper">
+    <Row title="Sponsorships">
+      <p>If you or your company is interested in being a sponsor of one of St. Francis Center's annual events, please contact the Development Department: <a href={tel(site.donationsPhone)}>{site.donationsPhone}</a>, or Andrew Spinks at <a href={mail('andrew@sfcdenver.org')}>andrew@sfcdenver.org</a>.</p>
+    </Row>
+    <Row title="Tax credits">
+      <p>St. Francis Center is a Homeless Contribution Tax Credit designee. Annual donors of $250 or more are automatically eligible to receive a Homeless Contribution Tax Credit. Cash contributions up to $100,000 per year can receive a 25% State Credit. <a href="/donate/financial/#tax-credit">How the tax credit works</a></p>
+    </Row>
+  </Band>
+  <Ask heading="Help St. Francis Center continue to be a point of transformation for people who are homeless.">
+    <a class="button" href={site.links.donate}>Donate</a>
+  </Ask>
+</Page>

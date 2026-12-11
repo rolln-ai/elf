@@ -1,0 +1,44 @@
+---
+import Page from '../../layouts/Page.astro';
+import Band from '../../components/Band.astro';
+import Row from '../../components/Row.astro';
+import Ask from '../../components/Ask.astro';
+import { site, doc } from '../../lib/site';
+---
+<Page title="Who we are" photo="portrait-under-awning" look="30% 30%"
+  description={site.mission}
+  lede="The mission of St. Francis Center is to offer refuge and peace for our community members who experience homelessness, helping them meet their basic needs and transition out of homelessness.">
+  <Band ground="morning">
+    <Row title="A place of refuge">
+      <p>St. Francis Center is a not-for-profit organization with its roots in the Episcopal Church. St. Francis Center's focus has always been to offer a place of refuge for people who are homeless and to provide services with dignity and respect. We continue that tradition today, welcoming all who come whatever their religious or political affiliation.</p>
+    </Row>
+    <Row title="In 2025, St. Francis Center:">
+      <ul class="figures">
+        <li><b>496</b> <span>Served an average of 496 different guests each day</span></li>
+        <li><b>11,548</b> <span>Served 11,548 different individuals over the course of the year</span></li>
+        <li><b>96%</b> <span>Retained housing for our residents at a 96% rate</span></li>
+        <li><b>595</b> <span>Provided support that led to 595 individuals transitioning to permanent, supportive housing</span></li>
+        <li><b>489</b> <span>Facilitated 489 full-time job placements</span></li>
+      </ul>
+      <p>Take a look at our <a href="/2025-impact-report/">2025 Impact Report</a> for more detailed information, or open the <a href={doc('2026/07/SFC_Impact-Report_LoRes.pdf')}>report as a PDF</a>.</p>
+    </Row>
+  </Band>
+  <Band ground="paper">
+    <Row title="Statement of Justice, Equity, Diversity, and Inclusion">
+      <p>St. Francis Center (SFC) strives to create a more just, diverse, equitable, and inclusive society for our community members who experience homelessness and turn to us for refuge. This begins with how we serve our guests and residents as well as how staff, volunteers, and board members treat each other. SFC acknowledges that, as a community, we can always do better by learning from the past and by celebrating and including all voices. SFC commits to learning and growing as we consistently strive for a more equitable and inclusive society.</p>
+    </Row>
+    <Row title="More about us">
+      <ul class="index">
+        <li><div class="index-grid"><h3><a href="/who-we-are/history/">History</a></h3><p>Established by Fr. Bert Womack in June 1983.</p></div></li>
+        <li><div class="index-grid"><h3><a href="/who-we-are/staff/">Staff</a></h3><p>A dedicated staff of 90+, and approximately 300 annual volunteers.</p></div></li>
+        <li><div class="index-grid"><h3><a href="/st-francis-center-core-values/">Core values</a></h3><p>Guiding principles that we strive for as we live out our mission.</p></div></li>
+        <li><div class="index-grid"><h3><a href="/who-we-are/news-publications/">News and publications</a></h3><p>Impact reports, financials, newsletters, and press releases.</p></div></li>
+        <li><div class="index-grid"><h3><a href="/who-we-are/contact/">Contact</a></h3><p>Phone numbers, email, addresses, and hours.</p></div></li>
+      </ul>
+    </Row>
+  </Band>
+  <Ask heading="Help St. Francis Center continue to be a point of transformation for people who are homeless.">
+    <a class="button" href={site.links.donate}>Donate</a>
+    <a class="text-link" href="/volunteer/">Volunteer</a>
+  </Ask>
+</Page>

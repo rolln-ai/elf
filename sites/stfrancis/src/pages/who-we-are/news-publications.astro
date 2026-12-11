@@ -1,0 +1,90 @@
+---
+import Page from '../../layouts/Page.astro';
+import Band from '../../components/Band.astro';
+import Row from '../../components/Row.astro';
+import Photo from '../../components/Photo.astro';
+import { doc } from '../../lib/site';
+const mailchimp = 'https://sfcdenver.us6.list-manage.com/subscribe/post?u=62decc2bcdb733506edccb754&id=7cf8157213';
+---
+<Page title="News and publications" crumb={{ href: '/who-we-are/', label: 'Who we are' }}
+  description="St. Francis Center's impact reports, Form 990s, annual updates, newsletters, press releases, and news coverage, with the email newsletter signup."
+  lede="Stay up to date on the latest news and updates from St. Francis Center.">
+  <Band ground="morning">
+    <Row title="Email updates" id="subscribe">
+      <p>Subscribe to receive email updates from St. Francis Center:</p>
+      <form class="form" action={mailchimp} method="post">
+        <div><label for="mce-EMAIL">Email address</label><input type="email" name="EMAIL" id="mce-EMAIL" autocomplete="email" required /></div>
+        <div><label for="mce-FNAME">First name <span class="hint">(optional)</span></label><input type="text" name="FNAME" id="mce-FNAME" autocomplete="given-name" /></div>
+        <div><label for="mce-LNAME">Last name <span class="hint">(optional)</span></label><input type="text" name="LNAME" id="mce-LNAME" autocomplete="family-name" /></div>
+        <div class="trap" aria-hidden="true"><input type="text" name="b_62decc2bcdb733506edccb754_7cf8157213" tabindex="-1" value="" autocomplete="off" /></div>
+        <button class="button" type="submit" name="subscribe">Subscribe</button>
+      </form>
+    </Row>
+  </Band>
+  <Band ground="paper">
+    <Row title="Press releases">
+      <ul class="plain">
+        <li><a href={doc('2026/11/NOV26-Stone-Creek-NCS-Closing.pdf')}>Stone Creek NCS Closure (PDF)</a></li>
+        <li><a href={doc('2025/01/SFaptsWest-RibbonCutting-Press-Release.pdf')}>Saint Francis Apartments West Ribbon Cutting (PDF)</a></li>
+        <li><a href={doc('2023/10/SFaptsWest-Groundbreaking-Press-Release.pdf')}>Saint Francis Apartments West Groundbreaking (PDF)</a></li>
+        <li><a href={doc('2025/01/SFaptsWest-Fact-Sheet-2025-1.pdf')}>Saint Francis Apartments West Fact Sheet (PDF)</a></li>
+      </ul>
+      <figure class="frame">
+        <Photo name="apartments-west" sizes="(min-width: 860px) 50vw, 100vw" look="50% 50%" />
+      </figure>
+    </Row>
+    <Row title="Impact reports">
+      <ul class="plain">
+        <li><a href="/2025-impact-report/">SFC 2025 Impact Report</a></li>
+        <li><a href={doc('2026/07/SFC_Impact-Report_LoRes.pdf')}>PDF of 2025 Impact Report</a></li>
+        <li><a href={doc('2025/09/25-SFC-2024-Impact-Report_finalRev.pdf')}>SFC 2024 Impact Report (PDF)</a></li>
+      </ul>
+    </Row>
+    <Row title="Recently released financials">
+      <ul class="plain">
+        <li><a href={doc('2026/10/2025-SFC-990-Public-Copy.pdf')}>2025 SFC 990 Public Copy (PDF)</a></li>
+        <li><a href={doc('2026/11/ST-FRANCIS-CENTER-2024-SFC-PUBLIC-COPY-990.pdf')}>2024 SFC 990 Public Copy (PDF)</a></li>
+        <li><a href={doc('2025/07/2023-SFC-990-Public-Copy.pdf')}>2023 SFC 990 Public Copy (PDF)</a></li>
+      </ul>
+    </Row>
+    <Row title="Annual updates">
+      <ul class="plain cols">
+        <li><a href={doc('2025/01/21-22_SFCAnnUpdt_lores.pdf')}>2021 to 2022 (PDF)</a></li>
+        <li><a href={doc('2021/08/1920SFCAnnUpdt_online.pdf')}>2019 to 2020 (PDF)</a></li>
+        <li><a href={doc('2017/08/1819SFCAnnUpdt_online.pdf')}>2018 (PDF)</a></li>
+        <li><a href={doc('2017/08/1718SFCAnnUpdtADSfinal.pdf')}>2017 (PDF)</a></li>
+        <li><a href={doc('2017/08/1617SFCAnnUpdt.pdf')}>2016 (PDF)</a></li>
+        <li><a href={doc('2017/08/2015-16-highlights-update2.pdf')}>2015 (PDF)</a></li>
+      </ul>
+    </Row>
+    <Row title="Newsletters">
+      <ul class="plain cols">
+        <li><a href="https://mailchi.mp/sfcdenver.org/st-francis-center-august-volunteer-newsletter-10909550">January 2025, Part 2</a></li>
+        <li><a href="https://mailchi.mp/sfcdenver.org/st-francis-center-august-volunteer-newsletter-10909373">January 2025, Part 1</a></li>
+        <li><a href={doc('2022/04/WinterSpring22.pdf')}>Winter/Spring 2022 (PDF)</a></li>
+        <li><a href={doc('2017/08/Winter17.pdf')}>Winter 2017 (PDF)</a></li>
+        <li><a href={doc('2017/08/Summer17Newsletter.pdf')}>Summer 2017 (PDF)</a></li>
+      </ul>
+    </Row>
+    <Row title="St. Francis Center in the media">
+      <ul class="plain">
+        <li><a href="https://coloradosun.com/2025/01/23/denver-homeless-new-apartment-st-francis-ronnie-hoover/">A 62-year-old Denver man's journey from home, to homeless, to a new apartment</a> (The Colorado Sun)</li>
+        <li><a href="https://kdvr.com/news/local/st-francis-center-apartments-west-federal-blvd/">St. Francis Apartments West on Federal Boulevard</a> (KDVR)</li>
+        <li><a href="https://kdvr.com/news/local/safe-outdoor-space-denver-2nd-federal/">Safe Outdoor Space</a> (KDVR)</li>
+        <li><a href="https://www.cbsnews.com/colorado/news/homeless-residents-moving-into-new-safe-outdoor-space-with-hopes-to-move-out/">Homeless residents moving into new Safe Outdoor Space with hopes to move out</a> (CBS News Colorado)</li>
+        <li><a href="https://www.newsy.com/stories/houses-of-worship-become-houses-of-hope-for-low-income-folks/">Houses of worship become houses of hope for low-income folks</a> (Newsy)</li>
+        <li><a href="https://www.youtube.com/channel/UCth-RxfRxzgD618PLdc39dw">SFC YouTube channel</a></li>
+      </ul>
+    </Row>
+    <Row title="From the archive">
+      <ul class="plain">
+        <li><a href="https://us6.campaign-archive.com/?u=62decc2bcdb733506edccb754&id=518493cfc6">Burt Womack, founder of St. Francis Center: rest in peace</a></li>
+        <li><a href="/for-further-education-and-advocacy/">For further education and advocacy</a></li>
+        <li><a href="/safe-outdoor-space/">Safe Outdoor Space (2021)</a></li>
+        <li><a href="/construction-updates/">Warren Residences construction updates (2021)</a></li>
+        <li><a href="/help-resident-move-in-at-saint-francis-warren-residences/">Help Resident Move-In at Saint Francis Warren Residences (2021)</a></li>
+        <li><a href="/initiative-300/">Initiative 300 statement (2019)</a></li>
+      </ul>
+    </Row>
+  </Band>
+</Page>

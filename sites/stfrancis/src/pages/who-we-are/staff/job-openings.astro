@@ -1,0 +1,32 @@
+---
+// Job openings come from the CMS ("Job openings"). Each links to its posting.
+import { getCollection } from 'astro:content';
+import Page from '../../../layouts/Page.astro';
+import Band from '../../../components/Band.astro';
+import Row from '../../../components/Row.astro';
+const jobs = (await getCollection('jobs')).map((j) => j.data).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+---
+<Page title="Job openings" crumb={{ href: '/who-we-are/staff/', label: 'Staff' }}
+  description="Open positions at St. Francis Center in Denver, with a link to apply for each."
+  lede="St. Francis Center is an Equal Opportunity Employer.">
+  <Band ground="morning">
+    <Row title="Open positions">
+      {jobs.length > 0 ? (
+        <ul class="dates">
+          {jobs.map((j) => (
+            <li>
+              <span class="when">{j.title}</span>
+              <span>{j.location}</span>
+              <a class="text-link" href={j.href}>Apply<span class="visually-hidden"> for {j.title}</span> <span class="arrow" aria-hidden="true">↗</span></a>
+            </li>
+          ))}
+        </ul>
+      ) : <p class="dates-none">No positions are open right now.</p>}
+    </Row>
+  </Band>
+  <Band ground="paper">
+    <Row title="Equal opportunity">
+      <p>St. Francis Center is an Equal Opportunity Employer and is committed to providing an environment that is free from discrimination and harassment based on race, age, creed, color, religion, national origin or ancestry, sex, gender, disability, veteran status, genetic information, sexual orientation, gender identity or expression, or pregnancy. Saint Francis Center is also fully committed to achieving a diverse workforce and complies with all Federal and Colorado State laws, regulations, and executive orders regarding non-discrimination and affirmative action.</p>
+    </Row>
+  </Band>
+</Page>

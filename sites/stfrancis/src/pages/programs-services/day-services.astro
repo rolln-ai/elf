@@ -1,0 +1,83 @@
+---
+import Page from '../../layouts/Page.astro';
+import Band from '../../components/Band.astro';
+import Row from '../../components/Row.astro';
+import Sign from '../../components/Sign.astro';
+import Hours from '../../components/Hours.astro';
+import Photo from '../../components/Photo.astro';
+import Ask from '../../components/Ask.astro';
+import { hours } from '../../lib/site';
+---
+<Page title="Day Center Services" crumb={{ href: '/programs-services/', label: 'Programs and services' }} visit tty
+  photo="day-center-computer-help" look="50% 35%"
+  description="Showers, phones, mail, storage, clothing, and more at the St. Francis Center Day Center, 2323 Curtis Street, Denver, with the hours for each service."
+  lede="Day shelter services that meet immediate, basic needs.">
+  <Band ground="morning">
+    <div class="grid split">
+      <div class="prose">
+        <h2>Core services</h2>
+        <p>In 2025, St. Francis Center served an average of 496 different guests each day. Services offered include:</p>
+        <ul class="plain">
+          <li><b>Showers:</b> soap, shampoo, towels, and other items are provided.</li>
+          <li><b>Phones:</b> phones are available for guests to make local calls, and our phone number can be used for guests to receive calls. We will take messages, which will be held for 7 days.</li>
+          <li><b>Mail:</b> anyone may receive mail at SFC. A government-issued photo ID is required to pick up mail. Mail is kept for 7 days, after which time it is returned to its sender.</li>
+          <li><b>Storage:</b> SFC provides storage for 550 people, and is available for guests as long as needed, but must be renewed every 30 days. Storage is limited to personal belongings that will fit into a 30-gallon plastic bag. New storage spaces are given out on a first-come, first-served basis daily.</li>
+          <li><b>Off-site storage:</b> you may only have a storage space at one location. Size, limitations, and distribution are the same as our main storage, however the hours are slightly different. Come in person to update your storage. <a href="/programs-services/supplemental-storage/">Off-Site Storage hours and address</a></li>
+          <li><b>Clothing:</b> access to the clothing room is offered in exchange for performing a cleaning task. Cleaning tasks are assigned and performed at specific times each morning and afternoon.</li>
+          <li><b>Cell phone charging:</b> guests may charge a cell phone at SFC. Phones are checked in and out, and kept secure.</li>
+          <li><b>Notary:</b> notary services are available at SFC. A government-issued photo ID is required. Available on a limited basis.</li>
+          <li><b>Other:</b> SFC has clothing irons, shoe polish, games, hair dryers and curling irons, books, and magazines for guests to use and enjoy.</li>
+        </ul>
+      </div>
+      <div>
+        <Sign level="h2" />
+        <p class="sign-after">Day Center services close at noon on the third Wednesday of each month for staff meetings, and close all day twice annually for staff retreats.</p>
+      </div>
+    </div>
+  </Band>
+  <Band ground="paper">
+    <Row title="Core services hours" id="core-hours">
+      <p>{hours.coreNote}.</p>
+      <div class="hours-groups">
+        {hours.core.map((g) => <Hours rows={g.rows} caption={g.days} />)}
+      </div>
+    </Row>
+    <Row title="Other assistance">
+      <ul>
+        <li>Securing bus fare to get to a medical appointment (located in the Intake Office, Monday to Friday, 7 am to 11 am)</li>
+        <li>Assistance in procuring IDs and birth certificates (located in the Intake Office, Monday to Friday, 7 am to 11 am)</li>
+        <li>Family Reunification: Day Center staff help men and women locate family members, and provide funds for transportation when family members offer to provide housing (located in the Intake Office, Monday to Friday, 7 am to 11 am)</li>
+        <li>To be considered for our housing opportunities, individuals must go through the OneHome (Coordinate Entry) process to determine potential eligibility for our housing properties.</li>
+      </ul>
+    </Row>
+    <Row title="Wellness">
+      <Hours rows={hours.wellness} caption="Wellness hours" hideCaption />
+      <p>The Wellness Office has dedicated staff who provide coordinated physical and mental healthcare options to SFC guests through partnerships with and referrals to local health networks. Services provided include:</p>
+      <p><b>Mental health and substance abuse:</b> crisis intervention, and referrals for substance treatment programs. Peer recovery specialists are on site weekly to offer resources for substance treatment.</p>
+    </Row>
+    <Row title="On-site partners">
+      <p>St. Francis Center collaborates on-site with the following partners to provide our guests with additional services:</p>
+      <ul class="cols">
+        <li>Denver Human Services</li>
+        <li>Veterans Administration</li>
+        <li>Well Power (formerly Mental Health Center of Denver)</li>
+        <li>DMV2Go</li>
+        <li>PuraVidaWay</li>
+        <li>PNC Bank</li>
+      </ul>
+      <p>In addition, St. Francis Center works with many other community partners to provide services, including:</p>
+      <ul class="cols">
+        <li>Colorado Coalition for the Homeless</li>
+        <li>Downtown Denver Partnership</li>
+        <li>Metro Denver Homeless Initiative</li>
+        <li>Mile High United Way</li>
+      </ul>
+      <figure class="frame">
+        <Photo name="mail-sorting" sizes="(min-width: 860px) 60vw, 100vw" look="50% 50%" />
+      </figure>
+    </Row>
+  </Band>
+  <Ask heading="Everyone is welcome.">
+    <a class="button" href="/need-help/">Plan your first visit</a>
+  </Ask>
+</Page>

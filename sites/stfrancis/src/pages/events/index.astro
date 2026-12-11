@@ -1,0 +1,26 @@
+---
+// Every upcoming tour and event, from the CMS ("Tours and events").
+import Page from '../../layouts/Page.astro';
+import Band from '../../components/Band.astro';
+import Row from '../../components/Row.astro';
+import Dates from '../../components/Dates.astro';
+import { mail } from '../../lib/site';
+---
+<Page title="Tours and events"
+  description="Upcoming Day Center tours and events at St. Francis Center, 2323 Curtis Street, Denver. Tours are on the first Friday of every month."
+  lede="St. Francis Center provides tours of our Day Center on the first Friday of every month. The Day Center is located at 2323 Curtis Street in Denver.">
+  <Band ground="morning">
+    <Row title="Upcoming dates">
+      <Dates />
+      <p>For groups larger than 10 or to schedule a tour for a date that is not listed, please reach out to <a href={mail('saraht@sfcdenver.org')}>saraht@sfcdenver.org</a> directly.</p>
+    </Row>
+  </Band>
+  <Band ground="paper">
+    <Row title="More">
+      <ul class="index">
+        <li><div class="index-grid"><h3><a href="/events/sfc-tour/">Day Center tours</a></h3><p>During this 30-minute tour, you will have the opportunity to learn about what we do at St. Francis Center.</p></div></li>
+        <li><div class="index-grid"><h3><a href="/donate/special-events/">Special events</a></h3><p>St. Francis Center hosts two annual events, a gala in the Fall and a lunch in the Spring.</p></div></li>
+      </ul>
+    </Row>
+  </Band>
+</Page>

@@ -41,9 +41,14 @@ for (const [i, row] of hours.dayCenter.entries()) {
 const covered = hours.dayCenter.flatMap((r) => r.days);
 if (new Set(covered).size !== covered.length) throw new Error('hours.json: a weekday appears in two Day Center rows.');
 if (hours.thirdWednesdayClose && !clock.test(hours.thirdWednesdayClose)) throw new Error('hours.json: thirdWednesdayClose must be a time in the form 12:00, or empty.');
-for (const [i, c] of (hours.closures as { date: string }[]).entries()) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(c.date)) throw new Error(`hours.json: closures[${i}].date must be a date in the form 2027-03-17.`);
+// Days the Day Center is closed all day. The list is empty unless St. Francis
+// Center adds a date, with its own reason. Nothing here is ever guessed.
+export type Closure = { date: string; note?: string };
+export const closures = (hours.closures as Closure[]).map((c) => ({ date: c.date, note: (c.note ?? '').trim() }));
+for (const [i, c] of closures.entries()) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(c.date) || Number.isNaN(Date.parse(`${c.date}T00:00:00Z`))) throw new Error(`hours.json: closures[${i}].date must be a date in the form 2027-03-17.`);
 }
+if (new Set(closures.map((c) => c.date)).size !== closures.length) throw new Error('hours.json: a date appears twice in closures.');
 
 /** "07:00" becomes "7 am", "14:30" becomes "2:30 pm", and "12:00" becomes "noon". */
 export function clockText(t: string): string {
@@ -57,7 +62,7 @@ export const span = (row: { open: string; close: string }) => `${clockText(row.o
 export const hoursData = JSON.stringify({
   rows: hours.dayCenter.map((r) => ({ days: r.days, open: r.open, close: r.close })),
   third: hours.thirdWednesdayClose || null,
-  closed: (hours.closures as { date: string }[]).map((c) => c.date),
+  closed: closures,
 });
 export const earliest = clockText(hours.dayCenter.map((r) => r.open).sort()[0]);
 

@@ -33,9 +33,16 @@
       if (el.textContent !== value) el.textContent = value;
     });
   }
+  // A day in the closures list (hours.json), or null. Each has a date and,
+  // when St. Francis Center gave one, a reason in its own words.
+  function closureOn(d) {
+    var list = data.closed || [];
+    for (var i = 0; i < list.length; i++) if (list[i].date === d.date) return list[i];
+    return null;
+  }
   // The Day Center's hours on one Denver day, or null when it is closed.
   function hoursOn(d) {
-    if (data.closed.indexOf(d.date) !== -1) return null;
+    if (closureOn(d)) return null;
     for (var i = 0; i < data.rows.length; i++) {
       var row = data.rows[i];
       if (row.days.indexOf(d.weekday) === -1) continue;
@@ -61,8 +68,27 @@
     set('[data-today-short]', !open ? 'Closed today' : today.clock < open.open ? 'Opens today at ' + text(open.open)
       : today.clock < open.close ? 'Open until ' + text(open.close) : later);
 
+    // A closed day says so in words, with the reason, wherever today's hours show.
+    var shut = closureOn(today);
+    var why = shut && shut.note ? shut.note : '';
+    document.querySelectorAll('[data-today-note]').forEach(function (el) {
+      if (el.textContent !== why) el.textContent = why;
+      el.hidden = !why;
+    });
+    document.querySelectorAll('[data-closed-today]').forEach(function (el) {
+      set('[data-closed-note]', why ? ': ' + why : '');
+      el.hidden = !shut;
+    });
+    document.querySelectorAll('[data-closure]').forEach(function (el) {
+      var date = el.getAttribute('data-closure');
+      el.hidden = date <= today.date; // today's is said above the table; past ones go
+    });
+    document.querySelectorAll('[data-closures]').forEach(function (list) {
+      list.hidden = !list.querySelector('[data-closure]:not([hidden])');
+    });
+
     document.querySelectorAll('tr[data-days]').forEach(function (row) {
-      var is = row.getAttribute('data-days').split(' ').indexOf(String(today.weekday)) !== -1;
+      var is = !shut && row.getAttribute('data-days').split(' ').indexOf(String(today.weekday)) !== -1;
       row.classList.toggle('is-today', is);
       var flag = row.querySelector('[data-today-flag]');
       if (flag) flag.hidden = !is;
@@ -89,7 +115,8 @@
   setInterval(update, 60000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) update(); });
 
-  // The menu closes on Escape, on a press outside it, and when a link in it is followed.
+  // The menu closes on Escape, on a press outside it, and when the keyboard
+  // leaves it, so focus never goes to a link hidden under the open panel.
   var menu = document.querySelector('[data-menu]');
   if (menu) {
     var summary = menu.querySelector('summary');
@@ -98,6 +125,9 @@
     });
     document.addEventListener('click', function (e) {
       if (menu.open && !menu.contains(e.target)) menu.open = false;
+    });
+    menu.addEventListener('focusout', function (e) {
+      if (menu.open && e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false;
     });
   }
 })();

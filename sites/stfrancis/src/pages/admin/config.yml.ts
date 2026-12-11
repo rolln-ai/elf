@@ -94,12 +94,14 @@ collections:
               - { name: note, label: "Small note under the days (optional)", widget: string, required: false }
           - { name: thirdWednesdayClose, label: "Closing time on the third Wednesday of the month (24-hour time; leave empty for none)", widget: string, required: false }
           - name: closures
-            label: "Days the Day Center is closed all day (staff retreats, for example)"
+            label: "Days the Day Center is closed all day (staff retreats, for example). On that day the hours sign, the top of each page, and the phone bar say Closed today."
             widget: list
-            summary: "{{date}}"
+            summary: "{{date}} {{note}}"
             fields:
               - { name: date, label: "Date", widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: false }
+              - { name: note, label: "Reason, in your own words (optional). It shows after Closed today.", widget: string, required: false }
           - { name: note, label: "Line under the hours sign", widget: string }
+          - { name: closing, label: "Second line under the hours sign (early closings and closed days)", widget: string }
 ${rows('intake', 'Intake hours')}
           - { name: coreNote, label: "Line above the core services hours", widget: string }
           - name: core
@@ -115,6 +117,7 @@ ${rows('intake', 'Intake hours')}
                 fields:
                   - { name: service, label: "Service", widget: string }
                   - { name: hours, label: "Hours", widget: string }
+              - { name: note, label: "Line under this table (optional), such as the third Wednesday times", widget: text, required: false }
 ${rows('wellness', 'Wellness Office and OneHome hours')}
 ${rows('employment', 'Employment Services hours')}
 ${rows('offsiteStorage', 'Off-Site Storage hours')}

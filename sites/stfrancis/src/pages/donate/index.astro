@@ -5,19 +5,22 @@ import Row from '../../components/Row.astro';
 import Ask from '../../components/Ask.astro';
 import { site, tel, doc } from '../../lib/site';
 ---
-<Page title="Donate" photo="two-women-hug" look="30% 30%"
+<Page title="Donate" photo="peace-sign" look="64% 18%"
   description="Give to St. Francis Center online, by phone, or by mail. Gifts of at least $250 a year are eligible for a 25% Colorado Homeless Contribution Tax Credit."
   lede="Your support of St. Francis Center will help us continue our 40-year history of providing a point of transformation for people who are homeless.">
   <a slot="actions" class="button" href={site.links.donate}>Donate online</a>
   <a slot="actions" class="text-link" href="/donate/in-kind/">In-kind donations <span class="arrow" aria-hidden="true">→</span></a>
+  <section slot="aside" class="visit ways" aria-labelledby="ways-heading">
+    <h2 id="ways-heading">Ways to give</h2>
+    <dl>
+      <dt>Online</dt><dd><a href={site.links.donate}>Donate online</a></dd>
+      <dt>By phone</dt><dd><a href={tel(site.donationsPhone)}>{site.donationsPhone}</a></dd>
+      <dt>By mail</dt><dd>A check made out to St. Francis Center, Attn: Andrew Spinks, {site.street}, {site.city}, {site.region} {site.zip}</dd>
+    </dl>
+  </section>
   <Band ground="morning">
-    <Row title="Ways to give">
-      <dl class="facts">
-        <dt>Online</dt><dd><a href={site.links.donate}>Donate online</a></dd>
-        <dt>By phone</dt><dd>Donate over the phone by calling <a href={tel(site.donationsPhone)}>{site.donationsPhone}</a>.</dd>
-        <dt>By mail</dt><dd>Mail a check made out to St. Francis Center to: St. Francis Center, Attn: Andrew Spinks, {site.street}, {site.city}, {site.region} {site.zip}.</dd>
-        <dt>Tax credit</dt><dd>All contributions to St. Francis Center of at least $250 per year are eligible for a 25% Colorado HCTC income tax credit. <a href="/donate/financial/#tax-credit">How the tax credit works</a></dd>
-      </dl>
+    <Row title="Tax credit">
+      <p>All contributions to St. Francis Center of at least $250 per year are eligible for a 25% Colorado HCTC income tax credit. <a href="/donate/financial/#tax-credit">How the tax credit works</a></p>
     </Row>
   </Band>
   <Band ground="paper">

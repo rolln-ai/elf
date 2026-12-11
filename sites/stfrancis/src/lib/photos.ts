@@ -32,6 +32,8 @@ export const alts: Record<string, string> = {
   'storage-shelves': "Rows of metal shelves hold guests' belongings in tied plastic bags.",
   'storage-bag': 'A hand carries a tied bag with a numbered tag out of the storage room.',
   'outreach-handshake': 'A close view of a handshake. One man wears an Outreach shirt, and the other holds a cardboard sign.',
+  'portrait-glasses': 'An older man with glasses smiles softly inside the Day Center.',
+  'peace-sign': 'An older man in glasses and a white T-shirt smiles and holds up a peace sign in the busy Day Center hall.',
   'portrait-under-awning': 'A young man in a maroon cap smiles under the St. Francis Center awning.',
   'st-francis-chapel': 'An older photo of the building, with a sign over the door that reads St. Francis Chapel, 2323 Curtis.',
   'staff-group': 'The St. Francis Center staff sit and stand together for a group photo.',

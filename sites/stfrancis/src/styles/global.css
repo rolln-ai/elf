@@ -150,6 +150,9 @@ a:hover { text-decoration-thickness: .16em; }
   background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
 }
 .menu[open] > summary { text-decoration: underline; text-underline-offset: .22em; }
+/* the control says what it will do: Menu when closed, Close when open */
+.menu-close, .menu[open] .menu-word { display: none; }
+.menu[open] .menu-close { display: inline; }
 .menu-panel {
   position: absolute; inset: 100% 0 auto; z-index: 5;
   background: var(--ground-night); color: var(--text-on-dark);
@@ -173,12 +176,15 @@ a:hover { text-decoration-thickness: .16em; }
 .today { margin-block: .5rem .4rem; }
 .today-label { display: block; }
 .today strong { display: block; font: 600 clamp(1.7rem, 2.45vw, 2.25rem) / 1.16 var(--serif); letter-spacing: -.03em; }
+.today-note { display: block; margin-block-start: .25rem; font-weight: 700; }
 .visit address { line-height: 1.5; }
 .visit address a { display: inline-block; padding-block: .55rem; } /* 44 px tall with one line of text */
 .visit-links { display: flex; gap: 0 1.5rem; flex-wrap: wrap; margin-block-start: .25rem; }
 
 /* a line of light at the threshold, cut like light under a door */
-.daybreak { position: relative; height: clamp(.75rem, 2vw, 1.75rem); overflow: hidden; }
+/* clip, not hidden: a hidden box is a scroll container, and it would become
+   the timeline of its own light, which then never moves */
+.daybreak { position: relative; height: clamp(.75rem, 2vw, 1.75rem); overflow: clip; }
 .daybreak::before, .daybreak::after { content: ""; position: absolute; inset: 0; }
 .daybreak::before { background: var(--to, var(--ground-morning)); clip-path: polygon(0 100%, 100% 25%, 100% 100%); }
 .daybreak::after { background: var(--light); clip-path: polygon(0 100%, 100% 0, 100% 25%); transform-origin: left bottom; }
@@ -203,10 +209,12 @@ a:hover { text-decoration-thickness: .16em; }
 }
 /* the four links of the goal: an underline in one color, never a recolor of the type */
 .mark {
-  text-decoration: none;
+  /* a thin underline is always there, so the four phrases read as links
+     before the green mark has grown over it */
+  text-decoration-thickness: .04em; text-underline-offset: .16em;
   background: linear-gradient(var(--mark), var(--mark)) 0 96% / 100% .12em no-repeat;
 }
-.mark:hover, .mark:focus-visible { background-size: 100% .26em; }
+.mark:hover, .mark:focus-visible { background-size: 100% .26em; text-decoration-thickness: .04em; }
 
 /* Day Center */
 .day { padding-block-end: var(--space); }
@@ -227,7 +235,10 @@ a:hover { text-decoration-thickness: .16em; }
 .sign-where { margin-block-start: 1rem; padding-block-start: 1rem; border-block-start: 1px solid var(--rule-on-light); display: flex; flex-wrap: wrap; gap: 0 1.5rem; font-weight: 700; }
 .sign-where a { display: inline-flex; align-items: center; min-block-size: 44px; }
 .sign-note { margin-block-start: .5rem; }
-.sign-after { margin-block-start: 1rem; }
+/* a day the Day Center is closed all day: said in words, on the marker band */
+.sign-closed { margin-block-start: .9rem; padding: .75rem .6rem; background: var(--marker); color: var(--marker-text); font-weight: 700; }
+.sign-closures { list-style: none; margin-block-start: .5rem; font-weight: 700; }
+.sign-closures li + li { margin-block-start: .25rem; }
 
 /* doorways: two of St. Francis Center's doors open as they come up the page */
 .doorway { position: relative; container-type: inline-size; background: var(--ground-night); }
@@ -249,11 +260,13 @@ a:hover { text-decoration-thickness: .16em; }
 .leaf::before { content: ""; position: absolute; inset: 3.2cqw; border: 2px solid color-mix(in srgb, var(--marker-text) 30%, transparent); }
 .leaf-seal {
   position: absolute; top: 50%;
-  width: 26cqw; aspect-ratio: 1;
+  width: 17cqw; aspect-ratio: 1;
   background: url("/img/seal-white.webp") center / contain no-repeat;
 }
-.leaf-l .leaf-seal { right: 0; transform: translate(50%, -50%); }
-.leaf-r .leaf-seal { left: 0; transform: translate(-50%, -50%); }
+/* Each seal sits on its own leaf, toward the hinge, so a half-open door
+   carries it to the side of the photo and never across a face. */
+.leaf-l .leaf-seal { left: 30%; transform: translate(-50%, -50%); }
+.leaf-r .leaf-seal { right: 30%; transform: translate(50%, -50%); }
 .doorway-photo .leaf::before { content: none; }
 .doorway-photo .leaf-l { background-image: url("/img/employment-door-left.webp"); }
 .doorway-photo .leaf-r { background-image: url("/img/employment-door-right.webp"); }
@@ -318,6 +331,9 @@ a:hover { text-decoration-thickness: .16em; }
 .page-title .lead { margin-block-start: 1.1rem; max-width: 30em; }
 .page-title .actions { margin-block-start: 1.4rem; }
 .page-head .visit { grid-column: 10 / -1; align-self: end; }
+.ways dl { margin-block-start: .5rem; }
+.ways dt { font-weight: 700; margin-block-start: .6rem; }
+.ways dd a { display: inline-block; padding-block: .55rem; }
 .page-photo img { width: 100%; height: clamp(14rem, 30vw, 30rem); object-fit: cover; object-position: var(--look, 50% 40%); }
 
 /* a band of the page; rows inside it share one split: heading on the first
@@ -328,7 +344,8 @@ a:hover { text-decoration-thickness: .16em; }
 .row { padding-block: clamp(1.75rem, 3.5vw, 3rem); border-block-start: 1px solid var(--rule-on-light); row-gap: 1rem; align-items: start; }
 .row:first-child { border-block-start: 0; padding-block-start: 0; }
 .row:last-child { padding-block-end: 0; }
-.row-head { grid-column: 1 / 5; }
+/* the heading rides beside its content, so a tall row never leaves it behind */
+.row-head { grid-column: 1 / 5; position: sticky; inset-block-start: 1.5rem; }
 .row-head p { margin-block-start: .6rem; }
 .row-body { grid-column: 5 / 13; }
 .row-wide { grid-column: 1 / 13; }
@@ -357,8 +374,8 @@ a:hover { text-decoration-thickness: .16em; }
 .hours caption { text-align: left; font-weight: 700; padding-block-end: .5rem; }
 .hours th, .hours td { padding: .7rem 0; border-block-start: 1px solid var(--rule-on-light); vertical-align: top; text-align: left; font-weight: 400; }
 .hours tr:last-child :is(th, td) { border-block-end: 1px solid var(--rule-on-light); }
-.hours th { padding-inline-end: 1rem; }
-.hours td { font-weight: 700; }
+.hours th { padding-inline-end: 1rem; font-weight: 700; }
+.hours-after { margin-block-start: .75rem; max-width: var(--read); }
 .hours-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem var(--gap); }
 .hours-groups .hours caption { font: 600 1.35rem / 1.2 var(--serif); letter-spacing: -.02em; color: var(--heading-on-light); }
 
@@ -445,8 +462,9 @@ a:hover { text-decoration-thickness: .16em; }
   .give-ask,
   .row-head, .row-body, .split-photo, .split-copy,
   .ask-grid h2, .ask-grid .actions, .status-grid > * { grid-column: 1 / -1; }
+  .row-head { position: static; }
   .day-door { aspect-ratio: 3 / 2; margin-inline: calc(-1 * var(--edge)); --look: 74% 50%; }
-  .day-door .leaf-seal { width: 40cqw; }
+  .day-door .leaf-seal { width: 24cqw; }
   .street-photo img { aspect-ratio: 4 / 3; object-position: 30% 30%; }
   .street-copy { margin-block-start: 1rem; }
   .work-grid { row-gap: 2.5rem; }
@@ -507,6 +525,14 @@ a:hover { text-decoration-thickness: .16em; }
   .dock .button { grid-column: 8 / -1; }
 }
 
+/* Short screens (a library computer at 400% zoom, a phone on its side): the
+   bar would take a third of the screen, so it sits at the end of the page. */
+@media (max-width: 736px) and (max-height: 420px) {
+  body { padding-block-end: 0; }
+  html { scroll-padding-block-end: 0; }
+  .dock { position: static; }
+}
+
 /* very narrow screens and high zoom: the hours stack */
 @media (max-width: 380px) {
   .sign th, .sign td, .hours th, .hours td { display: block; text-align: left; white-space: normal; }
@@ -547,10 +573,11 @@ a:hover { text-decoration-thickness: .16em; }
   .leaf, .daybreak { display: none; }
   /* The goal's underlines are drawn with a gradient, which forced colors removes.
      The four phrases are links, so they get a plain link underline instead. */
-  .mark { background: none; text-decoration: underline; animation: none; }
+  .mark { background: none; text-decoration-thickness: .08em; animation: none; }
   .visit { border-inline-start-color: CanvasText; }
   .sign { border: 1px solid CanvasText; border-block-start-width: 6px; }
   .sign tr.is-today th, .sign tr.is-today td { border-block: 3px solid CanvasText; }
+  .sign-closed { border: 3px solid CanvasText; }
   .own-quote { border: 1px solid CanvasText; }
   .note { border: 1px solid CanvasText; border-inline-start-width: 6px; }
   :focus-visible { outline-color: Highlight; box-shadow: none; }

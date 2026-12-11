@@ -1,11 +1,15 @@
 ---
 // A plain two-column hours table: days or a service on the left, hours on the right.
-interface Props { rows: { days?: string; service?: string; hours: string }[]; caption: string; hideCaption?: boolean }
-const { rows, caption, hideCaption = false } = Astro.props;
+// A note, when there is one, is a line of plain text under the table.
+interface Props { rows: { days?: string; service?: string; hours: string }[]; caption: string; hideCaption?: boolean; note?: string }
+const { rows, caption, hideCaption = false, note } = Astro.props;
 ---
+<div>
 <table class="hours">
   <caption class:list={[{ 'visually-hidden': hideCaption }]}>{caption}</caption>
   <tbody>
     {rows.map((r) => <tr><th scope="row">{r.days ?? r.service}</th><td>{r.hours}</td></tr>)}
   </tbody>
 </table>
+{note && <p class="hours-after">{note}</p>}
+</div>

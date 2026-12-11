@@ -116,7 +116,7 @@ The footer credits Marc Piscotty. No one in a photo is named. No AI image or the
 - **The non-congregate shelter is not on the homepage.** It closes in May 2027, so it belongs on Programs.
 - **No phone menu yet.** The phone header holds the logo and Donate, the dock holds Get help, and the footer holds the page links. The build should add a menu.
 - **The header seal has empty alt text** because its link is already labeled "Saint Francis Center, home." Every other image has descriptive alt text.
-- **Full-page screenshots** grow the browser window to the page's height, so the sticky phone dock rests under the footer instead of being stamped across the middle.
+- **Full-page screenshots** grow the browser window to the page's height, so the sticky phone dock rests under the footer instead of being stamped across the middle. They are saved as 256-color PNGs to keep the folder small (4.3 MB in all). The two first-screen captures are saved exactly as captured.
 
 ## Suggested edits for St. Francis Center
 

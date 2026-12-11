@@ -1,6 +1,7 @@
 // Screenshots for the "fable" St. Francis Center concept.
 // Run from the repo root: node sites/stfrancis/concepts/fable/screens/shoot.mjs
 import { chromium } from 'playwright';
+import sharp from 'sharp';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -58,7 +59,14 @@ for (const s of shots) {
     const settled = await page.evaluate(() => document.documentElement.scrollHeight);
     if (settled !== height) { await page.setViewportSize({ width: s.width, height: settled }); await page.waitForTimeout(300); }
   }
-  await page.screenshot({ path: path.join(here, `${s.name}.png`), fullPage: s.full });
+  const shot = await page.screenshot({ fullPage: s.full });
+  const file = path.join(here, `${s.name}.png`);
+  if (s.full) {
+    // Whole-page captures are overviews: reduce them to a 256-color PNG so the folder stays small.
+    await sharp(shot).png({ palette: true, colours: 256, dither: 1, effort: 10 }).toFile(file);
+  } else {
+    fs.writeFileSync(file, shot); // first screens are kept exactly as captured
+  }
   await context.close();
 }
 await browser.close();

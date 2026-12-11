@@ -102,3 +102,13 @@ Haydn picked Fable's "Set by hand" concept and said "some of the alignment stuff
 - **Whole-page captures use reduced motion.** Scroll-pinned sections leave screen-tall blank stretches in a single full-page screenshot, so `pnpm capture` now sets `reducedMotion: 'reduce'` for the `full` frames. The first-screen frames keep motion.
 - **The DNS token lives in the Keychain.** Haydn asked for the Cloudflare token to be remembered. It's in the login Keychain as service `elf-cloudflare-dns`, account `rolln.ai`: `T=$(security find-generic-password -s elf-cloudflare-dns -a rolln.ai -w)` inside the command that calls the Cloudflare API. Never print it, write it to a file, or hand it to a child.
 - **Codex archives finished rollouts.** `elf-usage.py` now also looks in `~/.codex/archived_sessions/`, so GPT concept and review rows count without `--session`.
+
+## Day 11 (St. Francis Center, December 11, 2026)
+
+Haydn liked two concepts and asked for a blend: one concept's header, the other's content and animations, "cleaned up and deslopped." Then he asked that "the color palette follows best design practice and we're making it as clean and clear as possible for all users."
+
+- **Blends work.** Take the first screen from one concept and the content and motion from the other. Keep only the motion that means something: here, the doors that are real St. Francis Center doors, the light under the door, and the underlines. Write down which part came from which concept.
+- **Make "clear for all users" something the build checks.** Give the palette a short list of role tokens, so one color has one job. Declare every text and UI pair the CSS uses, and let `scripts/contrast.mjs` fail the build below 4.5:1 for text or 3:1 for UI. Also check simulated color vision, forced colors, and `prefers-contrast`. Brand orange and teal both fail under white text (about 2.9:1), so they carry dark text or sit behind large type.
+- **`overflow: hidden` steals a scroll timeline.** An element with `overflow: hidden` becomes a scroll container, so a `view()` animation inside it freezes partway. Use `overflow: clip`. Day 11's `scripts/check-motion.mjs` catches it by sampling the animation's progress while scrolling.
+- **Demo forms must not reach real lists.** A newsletter form on the preview posted to the org's real Mailchimp audience. On preview hosts, link out to the org's own signup page, and keep the real form for the org's domain.
+- **An approved hero can stay.** The dusk hero's people are motion-blurred, so "lead with people" is only partly met. Haydn kept it. Clear faces went into the Donate hero, the Get help photo, and every share image instead.

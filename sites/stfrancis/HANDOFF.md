@@ -7,7 +7,7 @@ This rebuild was made as a gift for St. Francis Center in Denver. It uses the wo
 - Demo: https://stfrancis.elf.rolln.ai/ and the same build at https://elf-stfrancis.vercel.app/
 - Repo: https://github.com/rolln-ai/elf/tree/main/sites/stfrancis once the day's branch merges. Until then the code is on the branch `t3/day-11-stfrancis`.
 - CMS: Decap CMS 3.18.0 at `/admin/`. It edits JSON files in the repo, so there is no database and no monthly fee.
-- Auth: GitHub sign-in for editors, through two small functions at `/api/auth/` and `/api/callback/`. Sign-in is switched off on the demo hosts. You turn it on with your own GitHub app on your own domain.
+- Auth: GitHub sign-in for editors, through two small functions at `/api/auth/` and `/api/callback/`. Sign-in is switched off on the demo hosts. You turn it on with your own GitHub App on your own domain.
 
 The site is Astro 7.4.13, built to static pages, hosted on Vercel. Every dependency is pinned to an exact version in `package.json` and `pnpm-lock.yaml`.
 
@@ -21,7 +21,7 @@ pnpm dev               # http://localhost:4321
 pnpm build             # the checks, then the site
 ```
 
-`pnpm build` stops if any of these fail: the contrast check, the upload check, the link rules, the CMS config check, the copy check, or the link check. That is on purpose. A pale color pair or a broken editor config fails the build before anyone sees it.
+`pnpm build` stops if any of these fail: the contrast check, the upload check, the link and sign-in rules, the check of the editor's own files, the CMS config check, the copy check, or the link check. That is on purpose. A pale color pair or a broken editor config fails the build before anyone sees it.
 
 ## Edit content
 
@@ -31,23 +31,31 @@ Go to `/admin/` and sign in with GitHub. Each save opens a draft. Press Publish 
 | --- | --- |
 | Tours and events | Day Center tour dates and special events. An entry leaves the site by itself when its end time passes in Denver, with no rebuild. With no end time, it leaves at the end of its day. |
 | Job openings | The list on Job openings. Each entry links to its BambooHR posting. |
-| Hours | One file, `src/content/settings/hours.json`. The Day Center rows drive the hours sign, today's hours at the top of every page, the footer line, and the phone bar. The noon close on the third Wednesday is one field. A list of all-day closures covers staff retreats. Intake, core services, Wellness, OneHome, Employment Services, Off-Site Storage, and Donation Station hours are in the same file. |
+| Hours | One file, `src/content/settings/hours.json`. The Day Center rows drive the hours sign, today's hours at the top of every page, the footer line, and the phone bar. The noon close on the third Wednesday is one field. "Days the Day Center is closed all day" is a list of dates, each with an optional reason in your own words. On a listed day the sign, the top of the page, and the phone bar all say "Closed today" with your reason, and the day before the phone bar says "Closed tomorrow". The list is empty now: add your staff retreat days and any holidays you close. Intake, core services, Wellness, OneHome, Employment Services, Off-Site Storage, and Donation Station hours are in the same file. |
 | In-kind needs | The urgent and ongoing lists on In-kind donations. |
 | Home page | The headline, the goal line's lead-in, and the copy for each block. |
-| Contact details and links | Address, phone numbers, email, social links, the donation link, the volunteer application link, and where PDFs are served from. |
+| Contact details and links | Address, phone numbers, email, social links, and where PDFs are served from. The donation link and the volunteer application link show here too, and they are pinned: see below. |
 
 Page text that is not in that table lives in the `.astro` files under `src/pages/`. Each file is plain HTML with a short header. Change the words, commit, and the site rebuilds.
 
-Links an editor can set are checked at build time (`src/lib/links.ts`). A donation link must go to eTransfer, a job link to BambooHR, and so on. A link to anywhere else stops the build with a sentence that says why.
+Links an editor can set are checked at build time (`src/lib/links.ts`). A job link must go to BambooHR, a map link to Google Maps, and so on. A link to anywhere else stops the build with a sentence that says why.
+
+Two links are pinned to one exact address each, because they take money and applications: the Donate button (`https://secure.etransfer.com/StFrancisCenter/donate.cfm`) and the volunteer application (`https://www.volgistics.com/appform/2145380031`). The editor refuses any other value. To change one, change `pinned` in `src/lib/link-hosts.json` and the link in `src/content/settings/site.json` in the same commit, and have a second person review it.
 
 Photos are in `docs/photos/`, and `docs/photos.md` says where each one came from. `src/lib/photos.ts` holds each photo's description. A photo without a description cannot be used. Nobody is named in any description, because sfcdenver.org never captions a photo with a name.
 
 ## Deploy
 
-The demo is the Vercel project `elf-stfrancis`. It has no Git connection. It is deployed by hand from `sites/stfrancis/`:
+The demo is the Vercel project `elf-stfrancis`. It has no Git connection. It is deployed by hand from `sites/stfrancis/`, with one command:
 
 ```
-vercel pull --yes --environment production --scope rolln   # then delete the .env file it writes
+node scripts/release.mjs
+```
+
+The script deploys only from a clean tree whose commit is already pushed, so the deployment record always names the source it was built from. It refuses to start if any file is changed or untracked, if the commit is not on the remote branch, or if the Node version in `package.json`, the one running, and the Vercel project setting disagree (all three are Node 24). Then it runs these steps and reads the deployment record back to confirm the commit and that it is not marked dirty:
+
+```
+vercel pull --yes --environment production --scope rolln   # then it deletes the .env file this writes
 vercel build --prod --scope rolln
 node scripts/finalize-output.mjs
 vercel deploy --prebuilt --prod --scope rolln
@@ -65,19 +73,29 @@ Environment variables, all optional (`.env.example`):
 | `INDEXABLE` | Set to `1` only on your own domain. It removes the noindex tag. |
 | `CMS_REPO`, `CMS_BRANCH`, `CMS_PATH_PREFIX` | The GitHub repository, branch, and folder the editor writes to. |
 | `CMS_SIGN_IN` | Set to `1` to turn editor sign-in on. |
-| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | Your GitHub app's values. Set them in Vercel, never in the repo. |
+| `CMS_OAUTH_SCOPE` | Leave empty for a GitHub App, which is the recommended setup. Set to `public_repo` only for a classic OAuth app on a public repository. Any other value keeps sign-in off. |
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | Your GitHub App's values. Set them in Vercel, never in the repo. |
 
 ## Own the CMS and auth
 
 Nothing here belongs to rolln or to Elf Days once you take it.
 
-1. Copy this folder into a GitHub repository that St. Francis Center owns.
-2. Create a GitHub App in your organization with read and write access to that one repository's contents and pull requests. Set its callback URL to `https://your-domain/api/callback/`.
-3. In Vercel, set `CMS_REPO` to `your-org/your-repo`, `CMS_SIGN_IN=1`, and the app's client id and secret.
-4. Who can edit is decided by who has write access to the repository. Add or remove a person in GitHub and their editor access follows.
-5. To rotate the secret, make a new client secret in the GitHub App settings, replace it in Vercel, and redeploy.
+The recommended setup keeps an editor's sign-in worth as little as possible. The editor keeps its GitHub token in the browser, so the token should reach this site's repository and nothing else.
 
-Sign-in refuses to run on `*.elf.rolln.ai` and `*.vercel.app`, and the editor config on the demo points at a repository name that does not exist. The demo editor can be opened and looked at, and it cannot write anywhere.
+1. **A GitHub organization of your own.** Create one for St. Francis Center, or use the one you have, and copy this folder into a repository in it. Use a private repository if drafts should stay private: every unpublished edit is a pull request, and on a public repository anyone can read it.
+2. **A GitHub App owned by that organization.** In the organization's settings, under Developer settings, create a GitHub App. Give it repository permissions for Contents (read and write) and Pull requests (read and write), and nothing else. Set its callback URL to `https://your-domain/api/callback/`. Under "Where can this GitHub App be installed?" choose "Only on this account".
+3. **Install it on one repository.** Install the App on your organization and choose "Only select repositories", then the site's repository. Sign-in checks this every time: if the App can reach any other repository, on any account, the site refuses the sign-in.
+4. **Settings in Vercel.** Set `CMS_REPO` to `your-org/your-repo`, `CMS_SIGN_IN=1`, and the App's client id and a client secret. Leave `CMS_OAUTH_SCOPE` empty.
+5. **Who can edit** is decided by who has write access to the repository. Add or remove a person in GitHub and their editor access follows. Ask every editor to turn on two-factor sign-in in GitHub.
+6. **Protect the publish branch.** In the repository's settings, add a branch protection rule for `main` that requires a pull request and one approval from a second person. Then one editor writes and another publishes. Check it once with an editor account and a read-only account before you rely on it.
+7. **Keep previews private.** In Vercel, turn on Deployment Protection for preview deployments, so a draft's preview is not public.
+8. **To rotate the secret,** make a new client secret in the GitHub App settings, replace it in Vercel, and redeploy. If the App's user tokens are set to expire, editors sign in again every eight hours. That is the safer setting.
+
+If you cannot use a GitHub App, a classic OAuth app works for a public repository with `CMS_OAUTH_SCOPE=public_repo`. That token is wider: it can write to every public repository the signed-in account can write to. In that case give each editor a dedicated GitHub account that belongs only to your organization and has write access only to the site's repository. The wider `repo` scope is never requested and never accepted, so a private repository needs the GitHub App.
+
+What the sign-in does to protect you: it runs only with every setting above in place, it sends GitHub a one-time state value and a PKCE challenge (S256) and checks both on the way back, it refuses a token that carries more access than was asked for, and it hands the token only to the editor page on your own domain.
+
+Sign-in refuses to run on `*.elf.rolln.ai` and `*.vercel.app`, and the editor config on the demo points at a repository name that does not exist. The demo editor can be opened and looked at, and it cannot write anywhere. The editor page and its settings file are public on the demo on purpose, so you can see what your staff would use. They hold nothing secret: the editor is open-source Decap, and the settings are in this repository. On your own domain you can put `/admin/` behind Vercel's Deployment Protection or a firewall rule if you would like it hidden from visitors.
 
 Decap, Astro, and the fonts are open source. The site can move to any static host. Only the two sign-in functions need a host that runs Node.
 
@@ -87,7 +105,7 @@ These must happen before sfcdenver.org points at this site.
 
 1. **Copy the PDFs.** 24 documents are still served from `https://www.sfcdenver.org/wp-content/uploads/…`: annual updates, impact reports, 990s, newsletters, the volunteer handbook, and press releases. Copy each into `public/wp-content/uploads/` at the same path, then change the two PDF rows in `docs/url-map.csv` to `kept` and run `pnpm redirects`. If you skip this, those links and the two redirects will point back at this site and loop.
 2. **Replace tour registration.** Each Register link goes to the booking form on the live site at `https://www.sfcdenver.org/sfc-events/sfc-tour-9am/` or `/sfc-tour-2pm/`. After cutover those addresses are pages on this site, so the links would circle. Pick a form tool, put its link in each tour entry, or change the link to an email to the Director of Community Engagement and Volunteers.
-3. **Set `SITE_URL` and `INDEXABLE=1`,** and remove nothing else. The `X-Robots-Tag` header already switches itself off on `sfcdenver.org` and `www.sfcdenver.org`.
+3. **Set `SITE_URL` to `https://www.sfcdenver.org` and `INDEXABLE=1`,** and remove nothing else. The `X-Robots-Tag` header already switches itself off on `sfcdenver.org` and `www.sfcdenver.org`. `SITE_URL` also switches the newsletter form on: see "Forms and outside links".
 4. **Run the redirect check against the real domain:** `node scripts/check-redirects.mjs https://www.sfcdenver.org`.
 5. **Resubmit the sitemap** at `/sitemap-index.xml` in Google Search Console.
 
@@ -95,7 +113,7 @@ These must happen before sfcdenver.org points at this site.
 
 One form, never test-submitted:
 
-- Newsletter signup on News and publications posts to your Mailchimp list at `sfcdenver.us6.list-manage.com`. Mailchimp handles spam and confirmation.
+- Newsletter signup on News and publications posts to your Mailchimp list at `sfcdenver.us6.list-manage.com`. The form is only in a build made for your own domain (`SITE_URL` set to sfcdenver.org). On the demo the page shows a "Subscribe on sfcdenver.org" link to your live signup and sends nothing, and the demo's security header does not allow a form to post to Mailchimp at all. Before cutover, check three things in your Mailchimp audience settings: double opt-in is on, reCAPTCHA is on for signup forms, and the signup form's required fields match the three fields here (email, first name, and last name).
 
 Outside links the site depends on:
 
@@ -119,7 +137,8 @@ Outside links the site depends on:
 
 - Hours are the thing to keep right. Change them in one place and every page follows.
 - Add tour dates twice a year. Old ones remove themselves.
-- Run `pnpm outdated` every few months. Versions are exact, so nothing changes until you choose.
+- Run `pnpm outdated` and `pnpm audit` every few months. Versions are exact, so nothing changes until you choose.
+- The editor (Decap CMS 3.18.0) is copied into `public/admin/decap/`, so `pnpm audit` does not cover it. Watch the Decap releases page for security fixes. `scripts/check-vendor.mjs` runs in every build and stops it if any of the 98 copied files differs from the release they were checked against. After an upgrade, compare the new files with `npm pack decap-cms@<version>` and run it with `--write`.
 - The content is in Git. Every edit is a commit you can undo.
 - There is no analytics script of any kind, no cookies, and no tracking.
 
@@ -133,7 +152,7 @@ Structural problems on the old site that this rebuild corrects.
 - The tour list hides past dates by itself.
 - Five closed job postings redirect to Job openings, which lists the two current ones.
 - Five COVID-19 update pages redirect to News and publications.
-- A Google Maps browser key was in the old site's page source. It is gone from the crawl copy in this repo. You may want to restrict or rotate that key in Google Cloud.
+- A Google Maps browser key is in your live site's page source. It is your own public browser key, so it was never secret, but the copy of your pages in this repo now has it removed, and the build stops if it comes back. One early commit on the working branch still holds the pages as they were crawled. In Google Cloud, check that the key is restricted to your website's addresses and to the Maps APIs you use, and replace it if it is not.
 - One image on Financial donations was AI-generated. It is not used.
 - Typos corrected: "a least", a stray "six", "in to", "is it returned", "tranformation".
 - Photo descriptions for screen readers on every photo.
@@ -145,7 +164,8 @@ Places where your sources disagree or the copy looks out of date. I picked the m
 - **Guests per day.** Day Center Services says "approximately 600". The 2025 Impact Report says an average of 496. The site uses 496.
 - **Main phone number.** 303-297-1577 in most places, 303.297.1576 in one. The site uses 1577.
 - **Employment Services number.** The old page shows 303-244-0763 and its link dials 303-813-0005. The site shows and dials 0763.
-- **Core services hours.** Day Center Services and Get help list different times. The site uses the Day Center Services table.
+- **Core services hours.** Day Center Services and Get help list different times. The site uses the Day Center Services table, in one place: Get help links to it.
+- **Days you are closed.** Day Center Services says you "close all day twice annually for staff retreats", and no page gives the dates or any holiday closings. The site cannot say "Closed today" on a day it does not know about. Add the dates under Hours in the editor.
 - **Off-site storage hours.** The storage page and Day Center Services disagree. The site uses the storage page.
 - **Unit counts.** Cathedral Square is 49 units in one place and 50 in another. Warren Residences is 50 residents in one and 49 studios in another. The site leaves both counts out.
 - **Cents of every dollar.** Financial donations says 86 cents, In-kind says 91%, and the 2025 Impact Report says 82%. Only the report's own figure appears, on the Impact Report page.
@@ -192,7 +212,9 @@ Every public address on sfcdenver.org was mapped before launch. The map is `docs
 
 The demo is noindexed two ways: a `noindex, nofollow` meta tag on every page and an `X-Robots-Tag: noindex, nofollow` header on every response from `*.vercel.app`, `stfrancis.elf.rolln.ai`, and any host that is not sfcdenver.org. On your own domain the header stops by itself, and `INDEXABLE=1` removes the meta tag.
 
-Each page has its own title and description, a canonical link, and an Organization entry in JSON-LD. The share image is `public/og.jpg`, made by `scripts/og.mjs`.
+Three kinds of response come from Vercel itself, before the site's own rules run, and carry less than the full header. None of them serves any page content: the plain `http://` address answers with a redirect to `https://` and no robots header, the sign-in wall on Vercel's team-only addresses answers with `noindex` alone, and a request Vercel blocks outright (the editor's source map) answers 403 with `noindex` alone. Every page, file, redirect, 404, and 410 the site itself serves carries `noindex, nofollow`.
+
+Each page has its own title and description, a canonical link, and an Organization entry in JSON-LD. There are four share images, each with one of your photos of a person: `public/og.jpg` for the home page and most pages, and one each for Get help, Donate, and Volunteer. `scripts/og.mjs` draws them from `src/lib/share.json`.
 
 ## Design and security reviews
 

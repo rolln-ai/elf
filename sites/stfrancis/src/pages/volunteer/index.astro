@@ -1,0 +1,50 @@
+---
+import Page from '../../layouts/Page.astro';
+import Band from '../../components/Band.astro';
+import Row from '../../components/Row.astro';
+import Photo from '../../components/Photo.astro';
+import Ask from '../../components/Ask.astro';
+import { site, mail } from '../../lib/site';
+---
+<Page title="Volunteer" photo="volunteer-message-board" look="50% 30%"
+  description="Volunteer at St. Francis Center in Denver. Volunteers who work with guests must be 18 or older, and are asked to commit to at least 3 months. Apply online."
+  lede="St. Francis Center is a seven days a week, year-round operation and we could not exist without the support of our volunteers.">
+  <a slot="actions" class="button" href={site.links.volunteerApplication}>Volunteer application</a>
+  <Band ground="morning">
+    <Row title="Who can volunteer">
+      <p>We offer a hospitable, safe, and accepting environment to more than 300 different volunteers who work with us annually. There are many ways for volunteers to serve and SFC is able to accommodate a variety of schedules and circumstances.</p>
+      <p>Individual volunteers must be 18 years of age or older in order to volunteer in positions with direct contact with guests. Children under 18 years of age are welcome to volunteer with a legal guardian, although the child will not serve in areas with direct guest interaction.</p>
+      <p>Volunteers are asked to commit to volunteering for at least 3 months, although longer commitments are more beneficial.</p>
+      <p>In addition to regularly-scheduled volunteers we will also accept as volunteers those participating in student community service activities, student intern projects, corporate volunteer programs, and other referrals as available.</p>
+    </Row>
+    <Row title="Volunteer application process" id="apply">
+      <p>Volunteers are placed into assignments based on their interests, skills, and the needs of SFC. Interests and skills are assessed through the completion of a volunteer application, background screening, and personal interview. To ensure the best possible match between the interests and skills of potential volunteers and the needs of SFC, all volunteers must complete the application process, which includes an application, tour and interview, and training.</p>
+      <p>To become a volunteer, please complete the online volunteer application and we will contact you with next steps. The application also lists current volunteer opportunities.</p>
+      <p><a class="button" href={site.links.volunteerApplication}>Volunteer application</a></p>
+    </Row>
+  </Band>
+  <Band ground="paper">
+    <Row title="Other opportunities">
+      <p>Volunteers are also used to provide vehicle maintenance, technical support services, work on the SFC Events Committee, and speak locally about issues that affect homelessness and the work that we do at St. Francis. The possibilities for volunteering are as many and varied as the volunteers who donate their time and skill. Please contact us with your ideas.</p>
+      <figure class="frame">
+        <Photo name="volunteer-folding-clothes" sizes="(min-width: 860px) 60vw, 100vw" look="50% 40%" />
+      </figure>
+    </Row>
+    <Row title="For more information">
+      <p>For more information on volunteering with St. Francis Center, please contact:</p>
+      <dl class="facts">
+        <dt>Sarah Taylor</dt><dd>Director of Community Engagement and Volunteers</dd>
+        <dt>Email</dt><dd><a href={mail('saraht@sfcdenver.org')}>saraht@sfcdenver.org</a></dd>
+        <dt>Phone</dt><dd><a href="tel:+17205103007">720-510-3007</a> and press zero. Ask the receptionist for Sarah.</dd>
+      </dl>
+      <ul class="plain">
+        <li><a href="/volunteer-handbook/">Volunteer Handbook</a></li>
+        <li><a href="/volunteer-safety-protocol/">Volunteer Safety Protocol</a></li>
+        <li><a href="/events/sfc-tour/">Day Center tours</a></li>
+      </ul>
+    </Row>
+  </Band>
+  <Ask heading="In-kind contributions are greatly needed and appreciated at St. Francis Center.">
+    <a class="button" href="/donate/in-kind/">In-kind donations</a>
+  </Ask>
+</Page>

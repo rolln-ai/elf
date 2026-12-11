@@ -1,0 +1,361 @@
+/* St. Francis Center, "Door to Door" concept (Elf Days, Day 11, opus) */
+
+:root {
+  --green: #014534;      /* key-fob green */
+  --fob: #0F5F45;        /* the fob in daylight */
+  --night: #0B1F19;      /* footer and dock */
+  --teal: #38A9A3;       /* 2025 campaign teal: fills only, dark text on it */
+  --teal-ink: #1F6E69;   /* teal darkened for text on cream */
+  --orange: #E37E4A;     /* housing orange: fills only, dark text on it */
+  --mint: #A1D4AA;       /* the old heading rule, light text on green */
+  --olive: #514E25;      /* the seal's ring */
+  --cream: #F6F1E6;
+  --ink: #14201C;
+  --ink-teal: #06231C;
+
+  --pad: clamp(20px, 4.4vw, 64px);
+  --gap: clamp(14px, 2vw, 28px);
+  --wrap: min(1240px, 100% - 2 * var(--pad));
+  --block: clamp(64px, 8vw, 120px);
+
+  --display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --sign: "Cinzel", "Trajan Pro", Georgia, serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+
+  --focus: #FFD873;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; }
+body {
+  margin: 0;
+  font-family: var(--body);
+  font-size: clamp(17px, 1.05vw + 12px, 19px);
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--night);
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; height: auto; }
+figure { margin: 0; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 600; line-height: 1.04; letter-spacing: -0.005em; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+.defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+.today, .path, .serve, .home-band { --focus: var(--green); }
+.today :focus-visible, .home-band :focus-visible { outline-color: var(--ink-teal); }
+
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 50;
+  background: var(--cream); color: var(--green); padding: 10px 16px; border-radius: 6px; font-weight: 700;
+}
+.skip:focus { top: 12px; }
+
+/* One container, one 12-column grid, for every section */
+.wrap { width: var(--wrap); margin-inline: auto; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+
+/* Buttons and links: one solid button per block */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 26px;
+  border-radius: 8px;
+  font: 700 17px/1 var(--body); letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: transform .15s ease, background-color .15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-warm { background: var(--orange); color: #1B1A17; }
+.btn-warm:hover { background: #EC9465; }
+.btn-dark { background: var(--green); color: #fff; }
+.btn-dark:hover { background: var(--fob); }
+.text-link {
+  font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+.text-link:hover { text-decoration-color: currentColor; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 32px; }
+
+/* Header */
+.site-head { background: var(--green); color: var(--cream); position: sticky; top: 0; z-index: 20; border-bottom: 1px solid rgba(161, 212, 170, .18); }
+.head-row { display: flex; align-items: center; gap: 28px; min-height: 76px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; }
+.brand img { width: 48px; height: 48px; }
+.brand-name { font: 600 15px/1.08 var(--sign); text-transform: uppercase; letter-spacing: .07em; }
+.head-nav { display: flex; gap: 26px; }
+.head-nav a, .head-help { text-decoration: none; font-weight: 700; font-size: 16px; }
+.head-nav a:hover, .head-help:hover { text-decoration: underline; text-underline-offset: 6px; }
+.head-help { color: var(--mint); }
+.head-donate { min-height: 44px; padding: 0 22px; }
+
+/* Hero: the door on Curtis Street, framed as the key fob */
+.hero { background: var(--green); color: var(--cream); padding-block: clamp(40px, 5.5vw, 84px) var(--block); --focus: #FFD873; }
+.hero .grid { align-items: center; }
+.hero-copy { grid-column: 1 / 6; grid-row: 1; }
+.hero-photo { grid-column: 6 / 13; grid-row: 1; }
+.hero h1 { font-size: clamp(42px, 4.5vw, 70px); color: #fff; }
+.hero-sub { margin-top: 22px; font: italic 600 clamp(23px, 1.8vw, 29px)/1.2 var(--display); color: var(--mint); }
+
+.fob-frame { position: relative; isolation: isolate; }
+.fob-frame img {
+  width: 100%; aspect-ratio: 7 / 6; object-fit: cover;
+  clip-path: polygon(50% 0, 100% 23%, 100% 100%, 0 100%, 0 23%);
+  border-radius: 0 0 14px 14px;
+}
+.fob-hole {
+  position: absolute; left: 50%; top: 9%; width: 7%; aspect-ratio: 1; translate: -50% 0;
+  border-radius: 50%; background: var(--green);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, .35);
+}
+/* the split ring through the hole */
+.fob-hole::after {
+  content: ""; position: absolute; left: 50%; bottom: 18%; width: 260%; aspect-ratio: 1; translate: -50% 0;
+  border-radius: 50%; border: 4px solid #D3D9D6; border-bottom-color: transparent; rotate: 18deg;
+}
+.hero-photo img { object-position: 12% 50%; }
+
+/* Today: the hours plate at 2323 Curtis Street */
+.today { background: var(--teal); color: var(--ink-teal); padding-block: var(--block); }
+.today .grid { align-items: start; }
+.today-copy { grid-column: 1 / 7; }
+.today h2 { font-size: clamp(32px, 3vw, 46px); }
+.today-now { margin-top: 26px; display: grid; gap: 4px; }
+.now-lead { font-weight: 700; font-size: 18px; }
+.now-hours { font: 700 clamp(48px, 5.6vw, 84px)/0.95 var(--display); letter-spacing: -0.01em; }
+.today-welcome { margin-top: 26px; max-width: 34em; }
+
+.plate {
+  grid-column: 8 / 13;
+  background: var(--green); color: var(--cream);
+  border-radius: 10px; padding: 30px 32px 28px;
+  position: relative;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 18px 40px -24px rgba(1, 40, 30, .8);
+}
+/* the four screws of a door plate */
+.plate::before {
+  content: ""; position: absolute; inset: 12px; pointer-events: none;
+  background:
+    radial-gradient(circle at 4px 4px, #7FA597 2.4px, transparent 3px) top left / 8px 8px no-repeat,
+    radial-gradient(circle at 4px 4px, #7FA597 2.4px, transparent 3px) top right / 8px 8px no-repeat,
+    radial-gradient(circle at 4px 4px, #7FA597 2.4px, transparent 3px) bottom left / 8px 8px no-repeat,
+    radial-gradient(circle at 4px 4px, #7FA597 2.4px, transparent 3px) bottom right / 8px 8px no-repeat;
+}
+.plate-h { font: 600 17px/1.2 var(--sign); text-transform: uppercase; letter-spacing: .08em; text-align: center; color: var(--mint); }
+.week { margin: 18px 0 0; }
+.week > div {
+  display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: baseline;
+  padding: 9px 12px; border-top: 1px solid rgba(161, 212, 170, .22);
+}
+.week > div:last-child { border-bottom: 1px solid rgba(161, 212, 170, .22); }
+.week dt { font-weight: 700; }
+.week dd { margin: 0; text-align: right; }
+.week small { display: block; font-size: 14px; color: #B9D3C8; }
+.week .is-today { background: var(--orange); color: #1B1A17; border-radius: 6px; border-color: transparent; }
+.week .is-today + div { border-top-color: transparent; }
+.week .is-today small { color: #1B1A17; }
+.plate-note { margin-top: 18px; font-size: 16px; color: #D9E6DF; }
+
+/* The path: from the street to a home, with the fob on the rail */
+.path, .serve { background: var(--cream); }
+.path { padding-block: var(--block) calc(var(--block) * .9); }
+.path-h { grid-column: 1 / 10; font-size: clamp(36px, 4vw, 60px); color: var(--green); margin-bottom: clamp(48px, 6vw, 88px); }
+.path-grid { row-gap: clamp(64px, 8vw, 120px); align-items: center; }
+.rail { grid-column: 7; grid-row: 1 / span 3; align-self: stretch; position: relative; }
+.rail-line, .rail-fill { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; translate: -50% 0; border-radius: 2px; }
+.rail-line { background: repeating-linear-gradient(to bottom, rgba(81, 78, 37, .45) 0 10px, transparent 10px 20px); }
+.rail-fill { background: var(--green); transform-origin: top; scale: 1 0; }
+.rail-fob {
+  position: sticky; top: calc(50vh - 28px);
+  display: block; width: 44px; height: 52px; margin-inline: auto;
+  fill: var(--fob); filter: drop-shadow(0 6px 8px rgba(1, 40, 30, .35));
+  transform-origin: 50% 8px;
+}
+.step-photo { grid-column: 1 / 7; }
+.step-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; }
+.step-copy { grid-column: 8 / 13; }
+.s1 { grid-row: 1; } .s2 { grid-row: 2; } .s3 { grid-row: 3; }
+.step-copy h3 { font-size: clamp(32px, 2.8vw, 42px); color: var(--green); }
+.step-copy p { margin: 16px 0 20px; }
+.step-copy .text-link { color: var(--teal-ink); }
+.s1 img { object-position: 45% 40%; }
+
+/* Home: the fob-shaped window opens onto the key in the door */
+.home { background: var(--orange); }
+.door { position: relative; background: var(--orange); }
+.door img { width: 100%; height: min(92vh, 66.6vw); min-height: 420px; object-fit: cover; object-position: 50% 55%; }
+.home-band { color: #1B1A17; padding-block: clamp(48px, 6vw, 88px) var(--block); }
+.home-band .grid { align-items: start; }
+.home-copy { grid-column: 1 / 6; }
+.home-copy h2 { font-size: clamp(40px, 4vw, 60px); }
+.home-copy p { margin-top: 18px; }
+.home-copy .homes { font-size: 16px; }
+.home-copy .text-link { display: inline-block; margin-top: 22px; }
+.home-quote { grid-column: 7 / 13; }
+.home-quote blockquote { margin: 0; }
+.home-quote blockquote p { font: italic 600 clamp(34px, 3.7vw, 58px)/1.06 var(--display); }
+@media (min-width: 900px) { .home-quote blockquote p { text-indent: -0.4em; } }
+.home-quote blockquote p::before { content: "\201C"; }
+.home-quote blockquote p::after { content: "\201D"; }
+.home-quote figcaption { margin-top: 20px; font-size: 16px; }
+
+/* Serve: volunteers */
+.serve { padding-block: var(--block); }
+.serve .grid { align-items: center; }
+.serve-copy { grid-column: 1 / 6; grid-row: 1; }
+.serve-photo { grid-column: 7 / 13; grid-row: 1; }
+.serve-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; object-position: 70% 40%; }
+.serve h2 { font-size: clamp(36px, 3.6vw, 54px); color: var(--green); }
+.serve-copy p { margin-top: 20px; }
+.serve .text-link { color: var(--teal-ink); }
+
+/* Give */
+.give { background: var(--green); color: var(--cream); padding-block: var(--block); --focus: #FFD873; }
+.give .grid { align-items: center; }
+.give-photo { grid-column: 1 / 6; grid-row: 1; }
+.give-photo img { aspect-ratio: 1 / 1; object-position: 58% 50%; }
+.give-copy { grid-column: 7 / 13; grid-row: 1; }
+.give h2 { font-size: clamp(34px, 3.4vw, 52px); color: #fff; }
+.give-copy p { margin-top: 20px; color: #DCE9E2; }
+
+/* Footer */
+.site-foot { background: var(--night); color: var(--cream); padding-block: clamp(56px, 6vw, 88px) 40px; font-size: 16px; --focus: #FFD873; }
+.site-foot .grid { row-gap: 32px; align-items: start; }
+.foot-seal { grid-column: 1 / 3; }
+.foot-seal img { width: 100%; max-width: 150px; border-radius: 50%; }
+.foot-contact { grid-column: 3 / 7; line-height: 1.7; }
+.foot-contact a { white-space: nowrap; }
+.foot-name { font: 600 19px/1.2 var(--sign); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 8px; }
+.foot-links { grid-column: 7 / 13; display: flex; flex-wrap: wrap; gap: 10px 26px; align-content: start; padding-top: 4px; }
+.foot-links a { font-weight: 700; text-decoration: none; }
+.foot-links a:hover { text-decoration: underline; }
+.foot-note { grid-column: 3 / 13; font-size: 14px; color: #9FB8AD; border-top: 1px solid rgba(161, 212, 170, .18); padding-top: 22px; }
+.foot-note a { color: #C9D8CF; }
+
+/* Phone dock */
+.dock { display: none; }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1100px) {
+  .head-nav { display: none; }
+  .hero-copy { grid-column: 1 / 7; }
+  .hero-photo { grid-column: 7 / 13; }
+  .today-copy { grid-column: 1 / 13; }
+  .plate { grid-column: 1 / 9; margin-top: 40px; }
+  .home-copy { grid-column: 1 / 7; }
+  .home-quote { grid-column: 7 / 13; }
+}
+
+/* ---------- Phone and small tablet ---------- */
+@media (max-width: 899px) {
+  .head-row { min-height: 64px; gap: 16px; }
+  .brand img { width: 40px; height: 40px; }
+  .brand-name { font-size: 13px; }
+  .head-donate, .today-short { display: none; }
+  .site-head { position: static; }
+  html { scroll-padding-top: 16px; }
+
+  .hero { padding-top: 28px; }
+  .hero-photo, .hero-copy { grid-column: 1 / -1; }
+  .hero-photo { grid-row: 1; }
+  .hero-copy { grid-row: 2; }
+  .hero-photo img { aspect-ratio: 6 / 5; object-position: 14% 50%; }
+  .hero h1 { font-size: clamp(35px, 9.2vw, 56px); }
+  .hero-copy { margin-top: 28px; }
+
+  .plate { grid-column: 1 / -1; padding: 24px 18px 22px; }
+  .week > div { padding: 9px 10px; }
+
+  .path-h { grid-column: 1 / -1; }
+  .path-grid { grid-template-columns: 36px minmax(0, 1fr); row-gap: 0; }
+  .rail { grid-column: 1; grid-row: 1 / span 6; }
+  .rail-fob { width: 30px; height: 35px; top: calc(50vh - 18px); }
+  .step-photo, .step-copy { grid-column: 2; }
+  .step-photo.s1 { grid-row: 1; } .step-copy.s1 { grid-row: 2; }
+  .step-photo.s2 { grid-row: 3; } .step-copy.s2 { grid-row: 4; }
+  .step-photo.s3 { grid-row: 5; } .step-copy.s3 { grid-row: 6; }
+  .step-copy { margin: 22px 0 64px; }
+  .step-copy.s3 { margin-bottom: 0; }
+
+  .door img { height: auto; min-height: 0; aspect-ratio: 4 / 5; object-position: 62% 50%; }
+  .home-copy, .home-quote { grid-column: 1 / -1; }
+  .home-quote { margin-top: 48px; }
+
+  .serve-photo { grid-column: 1 / -1; grid-row: 1; }
+  .serve-copy { grid-column: 1 / -1; grid-row: 2; margin-top: 32px; }
+
+  .give-photo { grid-column: 1 / -1; grid-row: 1; }
+  .give-copy { grid-column: 1 / -1; grid-row: 2; margin-top: 36px; }
+
+  .foot-seal { grid-column: 1 / -1; }
+  .foot-seal img { max-width: 96px; }
+  .foot-contact { grid-column: 1 / -1; }
+  .foot-links, .foot-note { grid-column: 1 / -1; }
+
+  body { padding-bottom: 76px; }
+  .dock {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    padding: 10px var(--pad) calc(10px + env(safe-area-inset-bottom));
+    background: var(--night); color: var(--cream);
+    border-top: 1px solid rgba(161, 212, 170, .25);
+    --focus: #FFD873;
+  }
+  .dock-help { display: grid; text-decoration: none; font-weight: 700; color: #fff; line-height: 1.25; }
+  .dock-help span { font-weight: 400; font-size: 14px; color: var(--mint); }
+  .dock .btn { background: var(--orange); color: #1B1A17; min-height: 48px; }
+}
+
+@media (max-width: 380px) {
+  .brand-name { font-size: 12px; }
+}
+
+/* ---------- Scroll-driven motion, only where supported and wanted ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+
+    /* The rail fills behind the fob as it walks from the street to the door. */
+    .path-grid { view-timeline-name: --path; }
+    .rail-fill { animation: rail-fill linear both; }
+    .rail-fob { animation: fob-swing linear both; }
+    html .rail-fill, html .rail-fob {
+      animation-timeline: --path;
+      animation-range: cover 50vh cover calc(100% - 50vh);
+    }
+    @keyframes rail-fill { from { scale: 1 0; } to { scale: 1 1; } }
+    @keyframes fob-swing {
+      0% { rotate: -10deg; } 20% { rotate: 9deg; } 40% { rotate: -7deg; }
+      60% { rotate: 8deg; } 80% { rotate: -5deg; } 100% { rotate: 0deg; }
+    }
+
+    /* The door: a fob-shaped window opens into the whole photo. */
+    .door { height: 190vh; view-timeline-name: --door; }
+    .door-pin { position: sticky; top: 76px; height: calc(100vh - 76px); overflow: hidden; display: grid; align-items: center; }
+    .door img { height: 100%; min-height: 0; aspect-ratio: auto; animation: door-open linear both; }
+    html .door img { animation-timeline: --door; animation-range: contain 0% contain 85%; }
+    .door {
+      --from: polygon(55% 40%, 70% 53%, 70% 94%, 40% 94%, 40% 53%);
+      --to: polygon(55% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%);
+    }
+    @keyframes door-open {
+      from { clip-path: var(--from); }
+      to { clip-path: var(--to); }
+    }
+    @media (max-width: 899px) {
+      .door {
+        height: 170vh;
+        --from: polygon(60% 38%, 92% 55%, 92% 96%, 28% 96%, 28% 55%);
+        --to: polygon(60% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%);
+      }
+      .door-pin { top: 0; height: 100vh; }
+      .door img { height: auto; aspect-ratio: 4 / 5; object-position: 62% 50%; }
+    }
+  }
+}
+
+/* Small tablets: keep the square fob photo from filling the screen */
+@media (min-width: 600px) and (max-width: 899px) {
+  .give-photo { grid-column: 1 / 9; }
+}

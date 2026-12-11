@@ -1,0 +1,87 @@
+/* St. Francis Center color tokens.
+   Two tiers. The first block holds the brand's own colors. The second gives
+   each color a job. Components (global.css) use only the jobs, never a raw
+   hex and never a brand name, so one meaning stays with one token.
+   scripts/contrast.mjs reads this file and fails the build if a pair that the
+   CSS uses falls under its WCAG threshold. Keep one declaration per line. */
+
+:root {
+  /* brand colors (never used directly in components) */
+  --night: #21171a;      /* Curtis Street after dark */
+  --awning: #332126;     /* the maroon awning over the Day Center door */
+  --cream: #fbefdf;      /* lamplit type */
+  --morning: #efd4b9;    /* first light */
+  --paper: #fff8ed;      /* daylight */
+  --ink: #28221e;        /* reading text */
+  --stone: #7f7264;      /* lines on light grounds */
+  --dusk-line: #a48d7e;  /* lines on dark grounds */
+  --green: #014534;      /* the bottle green of the house-shaped key fob in the 2025 photos */
+  --green-deep: #062e24; /* the same green, pressed */
+  --orange: #e37e4a;     /* the housing orange of the 2025 campaign */
+  --lamp: #f6ab7d;       /* the same orange, lit */
+  --teal: #38a9a3;       /* the 2025 campaign teal */
+
+  /* grounds: what a section sits on */
+  --ground-night: var(--night);        /* masthead, menu, phone dock, footer */
+  --ground-awning: var(--awning);      /* the arrival copy on the home page and every inner page's title band */
+  --ground-morning: var(--morning);    /* the goal and the Day Center on the home page; the first band of an inner page */
+  --ground-paper: var(--paper);        /* the default page ground, the hours sign, form fields */
+  --ground-green: var(--green);        /* Outreach, the closing ask to give, and one band per inner page at most */
+  --ground-housing: var(--orange);     /* the Housing block, in the campaign's own housing color; large text only */
+  --ground-quote: var(--teal);         /* the resident's quote, as the 2025 Impact Report sets it; large text only */
+
+  /* text */
+  --text-on-dark: var(--cream);        /* all text on night, awning, and green */
+  --text-on-light: var(--ink);         /* body text on morning and paper */
+  --text-on-color: var(--night);       /* text on the orange and the teal */
+  --heading-on-light: var(--green);    /* display headings on morning and paper */
+
+  /* the solid button: one look per ground */
+  --action: var(--orange);             /* button fill on night, awning, and green */
+  --action-text: var(--night);         /* its label */
+  --action-hover: var(--lamp);         /* its fill on hover */
+  --action-light: var(--green);        /* button fill on morning, paper, orange, and teal */
+  --action-light-text: var(--paper);   /* its label */
+  --action-light-hover: var(--green-deep); /* its fill on hover */
+
+  /* non-text marks */
+  --marker: var(--green);              /* today's row and the Closed today line in the hours sign, and the sign's top edge */
+  --marker-text: var(--paper);         /* text in today's row and in the Closed today line */
+  --mark: var(--green);                /* the underline under the goal sentence's four links */
+  --field-border: var(--ink);          /* form field edges */
+  --rule-on-light: var(--stone);       /* table and list lines on morning and paper */
+  --rule-on-dark: var(--dusk-line);    /* lines on night and awning */
+  --light: var(--orange);              /* the light under the door, and the edge of the visit panel */
+  --door: var(--green);                /* the Day Center door leaves (decoration) */
+  --focus-dark: var(--night);          /* focus ring, middle band */
+  --focus-light: var(--paper);         /* focus ring, inner and outer bands */
+}
+
+/* More contrast: grounds deepen, the pale tint goes, lines become solid.
+   The brand hues stay, with black or white type on them. */
+@media (prefers-contrast: more) {
+  :root {
+    --ground-night: #000000;
+    --ground-awning: #000000;
+    --ground-morning: #ffffff;
+    --ground-paper: #ffffff;
+    --ground-green: #012a20;
+    --text-on-dark: #ffffff;
+    --text-on-light: #000000;
+    --text-on-color: #000000;
+    --heading-on-light: #012a20;
+    --action-text: #000000;
+    --action-light: #012a20;
+    --action-light-text: #ffffff;
+    --action-light-hover: #000000;
+    --marker: #012a20;
+    --marker-text: #ffffff;
+    --mark: #012a20;
+    --field-border: #000000;
+    --rule-on-light: #000000;
+    --rule-on-dark: #ffffff;
+    --door: #012a20;
+    --focus-dark: #000000;
+    --focus-light: #ffffff;
+  }
+}

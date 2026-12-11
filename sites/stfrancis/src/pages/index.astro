@@ -1,0 +1,131 @@
+---
+// The home page: the approved blend. Dusk on Curtis Street, the light under
+// the door, then the goal, the Day Center, Outreach, Employment Services,
+// Housing, volunteering, and giving, in daylight.
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Visit from '../components/Visit.astro';
+import Sign from '../components/Sign.astro';
+import { site, home } from '../lib/site';
+---
+<Base title={site.name} description="St. Francis Center helps people meet their basic needs to transition out of homelessness. The Day Center at 2323 Curtis Street, Denver, is open seven days a week.">
+  <section class="arrival g-awning" aria-labelledby="mission">
+    <Photo name="evening-arrivals" class="arrival-photo" sizes="100vw" priority />
+    <div class="grid arrival-grid">
+      <div class="mission">
+        <h1 id="mission">{home.mission}</h1>
+      </div>
+      <Visit />
+    </div>
+    <div class="daybreak" aria-hidden="true"></div>
+  </section>
+
+  <section class="goal g-morning" aria-label="Our goal">
+    <div class="grid">
+      <p class="goal-since">{home.since}</p>
+      <!-- The goal is one sentence of St. Francis Center's, with a link on each of its four parts. -->
+      <p class="goal-line">Our goal is to provide <a href="#outreach" class="mark">everyone we meet</a>, or who comes <a href="#day-center" class="mark">through our doors</a> with the tools needed to achieve <a href="#housing" class="mark">stable housing</a> and <a href="#employment" class="mark">economic security</a>.</p>
+    </div>
+  </section>
+
+  <section class="day g-morning" id="day-center" tabindex="-1" aria-labelledby="day-heading">
+    <div class="grid day-grid">
+      <div class="day-copy">
+        <h2 id="day-heading">{home.day.heading}</h2>
+        <p class="lead">{home.day.lead}</p>
+        <p>{home.day.body}</p>
+        <div class="actions">
+          <a class="button" href="/need-help/">{home.day.button}</a>
+        </div>
+      </div>
+      <Sign />
+      <figure class="doorway day-door">
+        <div class="doorway-stage">
+          <Photo name="information-desk" class="doorway-room" sizes="(min-width: 1440px) 1296px, 100vw" />
+          <span class="leaf leaf-l" aria-hidden="true"><span class="leaf-seal"></span></span>
+          <span class="leaf leaf-r" aria-hidden="true"><span class="leaf-seal"></span></span>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="street g-green" id="outreach" tabindex="-1" aria-labelledby="outreach-heading">
+    <Photo name="outreach-on-the-street" class="street-photo" sizes="100vw" />
+    <div class="grid street-grid">
+      <h2 id="outreach-heading">Outreach</h2>
+      <div class="street-copy">
+        <p class="lead">{home.outreach.lead}</p>
+        <a class="text-link" href="/programs-services/outreach/">About Outreach <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="work g-paper" id="employment" tabindex="-1" aria-labelledby="work-heading">
+    <div class="grid work-grid">
+      <figure class="doorway doorway-photo work-door">
+        <div class="doorway-stage">
+          <Photo name="employment-desk" class="doorway-room" sizes="(min-width: 860px) 46vw, 100vw" />
+          <span class="leaf leaf-l" aria-hidden="true"></span>
+          <span class="leaf leaf-r" aria-hidden="true"></span>
+        </div>
+      </figure>
+      <div class="work-copy">
+        <h2 id="work-heading">Employment Services</h2>
+        <p class="lead">{home.employment.lead}</p>
+        <p>{home.employment.note}</p>
+        <a class="text-link" href="/programs-services/employment-services/">About Employment Services <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="home g-housing" id="housing" tabindex="-1" aria-labelledby="housing-heading">
+    <div class="grid home-grid">
+      <div class="home-copy">
+        <h2 id="housing-heading">Housing</h2>
+        <p class="lead">{home.housing.lead}</p>
+        <p class="home-stat">{home.housing.stat}</p>
+        <div class="actions">
+          <a class="button" href="/programs-services/housing/">How housing works</a>
+        </div>
+      </div>
+      <Photo name="key-held-up" class="home-photo" sizes="(min-width: 860px) 50vw, 100vw" />
+    </div>
+    <figure class="own">
+      <Photo name="key-in-door" class="own-photo" sizes="100vw" />
+      <div class="grid own-grid">
+        <blockquote class="own-quote g-quote">
+          <p>“{home.housing.quote}”</p>
+          <footer>{home.housing.quoteBy}</footer>
+        </blockquote>
+      </div>
+    </figure>
+  </section>
+
+  <section class="vol g-paper" id="volunteer" aria-labelledby="vol-heading">
+    <div class="grid vol-grid">
+      <Photo name="volunteer-laundry" class="vol-photo" sizes="(min-width: 860px) 56vw, 100vw" />
+      <div class="vol-copy">
+        <h2 id="vol-heading">Volunteer</h2>
+        <p class="lead">{home.volunteer.lead}</p>
+        <div class="actions">
+          <a class="button" href="/volunteer/">How to volunteer</a>
+          <a class="text-link" href="/donate/in-kind/">In-kind donations <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="give g-green" id="give" aria-labelledby="give-heading">
+    <div class="grid give-grid">
+      <div class="give-ask">
+        <h2 id="give-heading">{home.give.heading}</h2>
+        <p>{home.give.body}</p>
+        <div class="actions">
+          <a class="button" href={site.links.donate}>Donate</a>
+          <a class="text-link" href="/events/sfc-tour/">Take a tour <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <img class="give-seal" src="/img/seal-white.webp" width="480" height="480" loading="lazy" decoding="async" alt="The St. Francis Center seal: a tree with two doves, ringed by the words St. Francis Center, A Place of Peace." />
+    </div>
+  </section>
+</Base>

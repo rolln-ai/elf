@@ -1,0 +1,46 @@
+---
+import Page from '../../layouts/Page.astro';
+import Band from '../../components/Band.astro';
+import Row from '../../components/Row.astro';
+import Ask from '../../components/Ask.astro';
+import { site, tel, doc } from '../../lib/site';
+---
+<Page title="Financial donations" heading="Make a financial donation" crumb={{ href: '/donate/', label: 'Donate' }}
+  description="Give to St. Francis Center online, by phone, or by check, and learn about workplace giving, vehicle donations, tribute gifts, and the Colorado Homeless Contribution Tax Credit."
+  lede="Your financial gift, regardless of the amount, will enable St. Francis Center to continue to provide vital resources to those in our community who are homeless, leading to personal transformation and ultimately to self-sufficiency.">
+  <a slot="actions" class="button" href={site.links.donate}>Donate online</a>
+  <Band ground="morning">
+    <Row title="Ways to donate financially">
+      <ul>
+        <li><a href={site.links.donate}>Donate online</a>.</li>
+        <li>Donate over the phone by calling <a href={tel(site.donationsPhone)}>{site.donationsPhone}</a>.</li>
+        <li>Mail a check made out to St. Francis Center to:
+          <address>St. Francis Center<br />Attn: Andrew Spinks<br />{site.street}<br />{site.city}, {site.region} {site.zip}</address>
+        </li>
+      </ul>
+      <p>All gifts to SFC are tax-deductible to the extent provided by law.</p>
+      <p>Recently released financials: <a href={doc('2026/10/2025-SFC-990-Public-Copy.pdf')}>2025 SFC 990 Public Copy (PDF)</a></p>
+    </Row>
+  </Band>
+  <Band ground="paper">
+    <Row title="Other ways to contribute">
+      <h3>Workplace giving</h3>
+      <p>Many companies match their employees' donations dollar-for-dollar. Make your donation to SFC go further by checking with your human resources department to see if your company will match your donation. If they will, please be sure to let us both know about your donation to St. Francis Center.</p>
+      <h3>Donate your car</h3>
+      <p>SFC is a partner with Vehicles for Charity, a nonprofit organization that manages all aspects of vehicle donations, and returns part of the proceeds back to SFC. The process is quite simple and can usually be completed within five to ten days. <a href={site.links.vehicles}>Learn more at Vehicles for Charity</a> (and be sure to designate St. Francis Center as your designated beneficiary!)</p>
+      <h3>Memorial and tribute donations</h3>
+      <p>Make a financial donation to St. Francis Center in memory of a loved one, as a thank you to someone, or in commemoration of a special occasion such as a birthday, anniversary, or graduation. When making a memorial or tribute gift, please provide their information when making your donation online, and we will be happy to send a note acknowledging your gift.</p>
+      <h3>Sponsor an event</h3>
+      <p>If you or your company is interested in being a sponsor of one of St. Francis Center's annual events, please contact the Development Department: <a href={tel(site.donationsPhone)}>{site.donationsPhone}</a>. <a href="/donate/special-events/">Special events</a></p>
+    </Row>
+    <Row title="The Homeless Contribution Tax Credit (HCTC)" id="tax-credit">
+      <p class="lead">Did you know all contributions to St. Francis Center of at least $250 per year are eligible for a 25% Colorado HCTC income tax credit?</p>
+      <p>For example, a contribution of $250 amounts to a $62.50 tax credit, which is deducted from your total amount of annual state tax. The HCTC tax credit, which replaced the Enterprise Zone tax credit in January 2023, applies to contributions up to $100,000.</p>
+      <p>If you would like an HCTC tax credit for your contribution, please let us know. Please provide the last four digits of your Social Security number or Federal Employer Identification Number (FEIN) as required for verification with the State of Colorado and the Division of Housing in the Department of Local Affairs (DOLA). Once the submitted application is approved you will receive a certificate via email to file with your income taxes.</p>
+      <p>Colorado's HCTC tax credit is a win-win opportunity. It encourages contributions to organizations like ours and it helps generous contributors make the most of their hard-earned dollars. We are more than happy to process HCTC requests. To learn more about HCTC, please visit the <a href={site.links.taxCredit}>HCTC website</a>.</p>
+    </Row>
+  </Band>
+  <Ask heading="Help St. Francis Center continue to be a point of transformation for people who are homeless.">
+    <a class="button" href={site.links.donate}>Donate online</a>
+  </Ask>
+</Page>

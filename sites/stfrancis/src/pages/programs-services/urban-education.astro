@@ -1,0 +1,21 @@
+---
+// Kept at its address, left out of the menu. The program's own booking site
+// did not answer when this was built, so the page ends with the general email.
+import Page from '../../layouts/Page.astro';
+import Band from '../../components/Band.astro';
+import Row from '../../components/Row.astro';
+import { site, mail } from '../../lib/site';
+---
+<Page title="Urban Education Program" crumb={{ href: '/programs-services/', label: 'Programs and services' }}
+  description="St. Francis Center's Urban Education program offers week, half week, and weekend long trips for groups to learn, serve, and create hope in Denver."
+  lede="Flexible week, half week, and weekend long trips that allow groups to learn, serve, and create hope in the vibrantly multicultural and urban community of Denver.">
+  <Band ground="morning">
+    <Row title="Street Smarts Changing Hearts">
+      <p>Previously administered by Denver Urban Matters, the Urban Education program seeks to offer flexible week, half week, and weekend long trips that allow groups to learn, serve, and create hope in the vibrantly multicultural and urban community of Denver.</p>
+      <p>Each experience can be fully customized to meet the needs of your group, and is appropriate for people of all ages. Whether working with us for a day, weekend, half-week, or full week, all participants will receive an educated and realistic perspective on how to combat poverty.</p>
+      <p>Our flexible program allows for groups to serve in areas where they feel compelled and to learn about topics that interest them. All Urban Education experience allow for groups to dig deep, to inspire conversations about what poverty looks like, to change attitudes and understandings, and most importantly to love and serve the community of Denver.</p>
+      <p>Transform your life by becoming an advocate for compassion and justice through spending a week in Denver so that you will be able to better serve your own community. We hope that this will be a starting point in your mission to inspire hope, transform lives, and work to end poverty.</p>
+      <p>General inquiries can be made by email to <a href={mail(site.email)}>{site.email}</a>.</p>
+    </Row>
+  </Band>
+</Page>

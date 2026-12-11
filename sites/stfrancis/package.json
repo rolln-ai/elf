@@ -1,0 +1,42 @@
+{
+  "name": "stfrancis-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.2",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/contrast.mjs && node scripts/check-uploads.mjs && node scripts/check-guards.mjs && node scripts/check-vendor.mjs && astro build && node scripts/check-cms.mjs && node scripts/copy-check.mjs && node scripts/check-links.mjs",
+    "preview": "astro preview",
+    "serve": "node scripts/serve.mjs",
+    "contrast": "node scripts/contrast.mjs",
+    "url-map": "node scripts/url-map.mjs",
+    "redirects": "node scripts/redirects.mjs",
+    "check:redirects": "node scripts/check-redirects.mjs",
+    "check:copy": "node scripts/copy-check.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "check:guards": "node scripts/check-guards.mjs",
+    "check:cms": "node scripts/check-cms.mjs",
+    "check:overflow": "node scripts/check-overflow.mjs",
+    "check:dates": "node scripts/check-dates.mjs",
+    "check:focus": "node scripts/check-focus.mjs",
+    "check:motion": "node scripts/check-motion.mjs",
+    "check:vendor": "node scripts/check-vendor.mjs",
+    "release": "node scripts/release.mjs",
+    "words": "node scripts/words.mjs",
+    "og": "node scripts/og.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.6",
+    "@astrojs/vercel": "11.0.22",
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "sharp": "0.35.6",
+    "yaml": "2.9.1"
+  }
+}

@@ -1,0 +1,51 @@
+---
+import Page from '../../layouts/Page.astro';
+import Band from '../../components/Band.astro';
+import Row from '../../components/Row.astro';
+import Ask from '../../components/Ask.astro';
+import { site, tel, doc } from '../../lib/site';
+---
+<Page title="Donate" photo="peace-sign" look="64% 18%"
+  description="Give to St. Francis Center online, by phone, or by mail. Gifts of at least $250 a year are eligible for a 25% Colorado Homeless Contribution Tax Credit."
+  lede="Your support of St. Francis Center will help us continue our 40-year history of providing a point of transformation for people who are homeless.">
+  <a slot="actions" class="button" href={site.links.donate}>Donate online</a>
+  <a slot="actions" class="text-link" href="/donate/in-kind/">In-kind donations <span class="arrow" aria-hidden="true">→</span></a>
+  <section slot="aside" class="visit ways" aria-labelledby="ways-heading">
+    <h2 id="ways-heading">Ways to give</h2>
+    <dl>
+      <dt>Online</dt><dd><a href={site.links.donate}>Donate online</a></dd>
+      <dt>By phone</dt><dd><a href={tel(site.donationsPhone)}>{site.donationsPhone}</a></dd>
+      <dt>By mail</dt><dd>A check made out to St. Francis Center, Attn: Andrew Spinks, {site.street}, {site.city}, {site.region} {site.zip}</dd>
+    </dl>
+  </section>
+  <Band ground="morning">
+    <Row title="Tax credit">
+      <p>All contributions to St. Francis Center of at least $250 per year are eligible for a 25% Colorado HCTC income tax credit. <a href="/donate/financial/#tax-credit">How the tax credit works</a></p>
+    </Row>
+  </Band>
+  <Band ground="paper">
+    <Row title="What your gift does">
+      <p>Your contributions help ensure that St. Francis Center can:</p>
+      <ul>
+        <li>Connect hundreds of individuals each year with meaningful employment.</li>
+        <li>Offer effective support to help people find and remain in dignified housing.</li>
+        <li>Address immediate needs of safety for those living on the streets by providing crisis intervention and connecting them with community resources.</li>
+        <li>Offer the basics of life: shower, clothing, shelter from the weather, and a place to be with other individuals.</li>
+        <li>Assist in connecting guests with family and/or friends via case managers, phone service, and the ability to use the SFC address for mail and packages.</li>
+      </ul>
+      <p>Your generosity allows us to make a difference in the lives of the thousands of individuals we serve each year. Thank you!</p>
+      <p>Recently released financials: <a href={doc('2026/10/2025-SFC-990-Public-Copy.pdf')}>2025 SFC 990 Public Copy (PDF)</a></p>
+    </Row>
+    <Row title="More ways to help">
+      <ul class="index">
+        <li><div class="index-grid"><h3><a href="/donate/financial/">Financial donations</a></h3><p>Workplace giving, vehicle donations, memorial and tribute gifts, and the Homeless Contribution Tax Credit.</p></div></li>
+        <li><div class="index-grid"><h3><a href="/donate/in-kind/">In-kind donations</a></h3><p>Urgent and ongoing needs, and where to bring them.</p></div></li>
+        <li><div class="index-grid"><h3><a href="/donate/special-events/">Special events</a></h3><p>A gala in the Fall and a lunch in the Spring.</p></div></li>
+        <li><div class="index-grid"><h3><a href="/volunteer/">Volunteer</a></h3><p>We could not exist without the support of our volunteers.</p></div></li>
+      </ul>
+    </Row>
+  </Band>
+  <Ask heading="Help St. Francis Center continue to be a point of transformation for people who are homeless.">
+    <a class="button" href={site.links.donate}>Donate online</a>
+  </Ask>
+</Page>

@@ -1,0 +1,37 @@
+---
+// The Day Center hours sign. Rows come from src/content/settings/hours.json.
+// The script marks today's row with the word "Today" and a green band.
+// A day in the closures list shows as "Closed today" with the organization's
+// own reason, and later ones are listed under the table until they pass.
+import { site, hours, closures, span, tel, address } from '../lib/site';
+import { longDate, denverNow } from '../lib/dates';
+const today = denverNow().slice(0, 10);
+const ahead = closures.filter((c) => c.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+interface Props { level?: 'h2' | 'h3'; class?: string }
+const { level: H = 'h3', class: cls } = Astro.props;
+---
+<div class:list={['sign', 'g-paper', cls]} id="hours" tabindex="-1">
+  <H>Day Center hours</H>
+  <p class="sign-closed" data-closed-today hidden>Closed today<span data-closed-note></span></p>
+  <table>
+    <tbody>
+      {hours.dayCenter.map((row) => (
+        <tr data-days={row.days.join(' ')}>
+          <th scope="row"><span class="sign-today" data-today-flag hidden>Today<span class="visually-hidden">: </span></span>{row.label}{row.note && <small>{row.note}</small>}</th>
+          <td>{span(row)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="sign-where">
+    <a href={site.map}>{address}</a>
+    <a href={tel(site.phone)}>{site.phone}</a>
+  </p>
+  {ahead.length > 0 && (
+    <ul class="sign-closures" data-closures>
+      {ahead.map((c) => <li data-closure={c.date}>Closed all day {longDate(c.date)}{c.note && `: ${c.note}`}</li>)}
+    </ul>
+  )}
+  <p class="sign-note">{hours.note}</p>
+  <p class="sign-note">{hours.closing}</p>
+</div>

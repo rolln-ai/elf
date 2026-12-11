@@ -1,0 +1,40 @@
+---
+// The two tour pages the old site's events plugin made, one per time of day.
+// Registration still goes to St. Francis Center's own form until a new one is
+// chosen (HANDOFF.md, "Before cutover").
+import Page from '../../layouts/Page.astro';
+import Band from '../../components/Band.astro';
+import Row from '../../components/Row.astro';
+import Dates from '../../components/Dates.astro';
+import { site, mail, address } from '../../lib/site';
+
+export function getStaticPaths() {
+  return [
+    { params: { slot: 'sfc-tour-9am' }, props: { time: '9 am', span: '9 am to 9:30 am', at: 'am' } },
+    { params: { slot: 'sfc-tour-2pm' }, props: { time: '2 pm', span: '2 pm to 2:30 pm', at: 'pm' } },
+  ];
+}
+const { time, span, at } = Astro.props as { time: string; span: string; at: 'am' | 'pm' };
+const { slot } = Astro.params;
+const register = `https://www.sfcdenver.org/sfc-events/${slot}/`;
+---
+<Page title={`Day Center Tour, ${time}`} crumb={{ href: '/events/sfc-tour/', label: 'Day Center tours' }}
+  description={`The ${time} Day Center tour at St. Francis Center, 2323 Curtis Street, Denver: ${span} on the first Friday of every month.`}
+  lede="During this 30-minute tour, you will have the opportunity to learn about what we do at St. Francis Center.">
+  <a slot="actions" class="button" href={register}>Register</a>
+  <Band ground="morning">
+    <Row title="When and where">
+      <dl class="facts">
+        <dt>Time</dt><dd>{span}</dd>
+        <dt>Place</dt><dd>St. Francis Center Day Center, <a href={site.map}>{address}</a></dd>
+      </dl>
+      <Dates kind="tour" at={at} links={false}><Fragment slot="none">No tour dates are listed right now.</Fragment></Dates>
+      <p>Group size is limited to 10 people per group. For groups larger than 10 or to schedule a tour for a date that is not listed, please reach out to <a href={mail('saraht@sfcdenver.org')}>saraht@sfcdenver.org</a> directly.</p>
+    </Row>
+  </Band>
+  <Band ground="paper">
+    <Row title="When you arrive">
+      <p>When you arrive at the SFC Day Center, you can park in the free lot on Curtis Street across the street from the main entrance of the Day Center. Your tour guide will meet you at the front doors to begin your tour. SFC guests will be entering the front doors as well, so please stand to the side of the doors to allow a clear path for our guests. Thank you and we look forward to seeing you!</p>
+    </Row>
+  </Band>
+</Page>

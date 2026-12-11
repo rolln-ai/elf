@@ -1,0 +1,16 @@
+---
+import Page from '../layouts/Page.astro';
+import Band from '../components/Band.astro';
+import Row from '../components/Row.astro';
+import { doc } from '../lib/site';
+---
+<Page title="Volunteer Handbook" crumb={{ href: '/volunteer/', label: 'Volunteer' }}
+  description="The St. Francis Center Volunteer Handbook, updated October 7, 2020, as a PDF."
+  lede="Updated October 7, 2020.">
+  <Band ground="morning">
+    <Row title="Read the handbook">
+      <p><a class="button" href={doc('2020/09/Volunteer-Handbook-updated-9.16.20.pdf')}>Volunteer Handbook (PDF)</a></p>
+      <p><a href="/volunteer-safety-protocol/">Volunteer Safety Protocol</a></p>
+    </Row>
+  </Band>
+</Page>

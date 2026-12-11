@@ -1,0 +1,398 @@
+/* St. Francis Center, "Dusk to morning, through our doors" (Elf Days, Day 11, blend)
+   The header and hero from "Dusk to morning on Curtis Street" (gpt-alt), then the content and doors
+   of "Through our doors" (fable). One twelve-column grid. The page moves from night to daylight. */
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("./assets/source-serif-4-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Next";
+  src: url("./assets/atkinson-next-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "Atkinson Next", Arial, sans-serif;
+  --night: #21171a;
+  --awning: #332126;
+  --cream: #fbefdf;
+  --soft-cream: #e9d0bd;
+  --orange: #e37e4a;
+  --lamp: #f6ab7d;
+  --morning: #efd4b9;
+  --sand: #f5e4d2;
+  --paper: #fff8ed;
+  --green: #014534;
+  --teal: #38a9a3;
+  --ink: #28221e;
+  --rule: rgb(40 34 30 / .2);
+  --edge: clamp(18px, 5vw, 72px);
+  --gap: clamp(12px, 1.7vw, 24px);
+  --measure: 1296px;
+  --dock-height: 4.25rem;
+  --space: clamp(4rem, 9vw, 8.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-block-start: 1rem; }
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--ink);
+  font: 400 1.125rem / 1.5 var(--sans);
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; height: auto; }
+p, h1, h2, h3, figure, blockquote, ul, table, address { margin: 0; padding: 0; }
+ul { list-style: none; }
+address { font-style: normal; }
+h1, h2, h3 { font-family: var(--serif); text-wrap: balance; }
+h2 {
+  font-weight: 550;
+  font-size: clamp(2.5rem, 4.4vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: -.05em;
+}
+.lead { font-size: clamp(1.2rem, 1.05rem + .5vw, 1.45rem); line-height: 1.42; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: .12em; }
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 3px var(--cushion, var(--paper));
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.skip-link {
+  position: fixed; z-index: 5; inset: .75rem auto auto var(--edge);
+  transform: translateY(-170%);
+  background: var(--paper); color: var(--green); padding: .75rem 1rem;
+}
+.skip-link:focus { transform: none; }
+
+/* the one grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  width: min(var(--measure), 100% - var(--edge) * 2);
+  margin-inline: auto;
+}
+
+/* buttons and links */
+.button, .text-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-block-size: 44px;
+  font: 700 1rem / 1.15 var(--sans);
+}
+.text-link { gap: .35em; text-decoration-thickness: 1px; }
+.text-link:hover { text-decoration-thickness: 2px; }
+.arrow { font-size: .95em; line-height: 1; }
+.button {
+  padding: .65rem 1.25rem;
+  border-radius: 5px;
+  text-align: center;
+  text-decoration: none;
+}
+.button:hover { text-decoration: underline; }
+.button-lamplight { background: var(--orange); color: var(--night); }
+.button-lamplight:hover { background: var(--lamp); }
+.button-green { background: var(--green); color: var(--paper); }
+.button-green:hover { background: #062e24; }
+.button-teal { background: var(--teal); color: #112723; }
+.button-teal:hover { background: #60bcb5; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; margin-block-start: 1.6rem; }
+
+/* ---------- Curtis Street, after dark ---------- */
+.masthead, .arrival, .dock, .street, .give, .footer { --cushion: var(--night); }
+.masthead { background: var(--night); color: var(--cream); }
+.masthead-grid { min-height: 5rem; align-items: center; }
+.lockup {
+  grid-column: 1 / 6; justify-self: start;
+  display: flex; align-items: center; gap: .75rem;
+  padding-block: .35rem;
+  font: 600 clamp(1.25rem, 2vw, 1.75rem) / 1.05 var(--serif);
+  letter-spacing: -.03em;
+  text-decoration: none;
+}
+.lockup img { width: clamp(2.25rem, 4.3vw, 3.3rem); flex: none; }
+.head-actions {
+  grid-column: 6 / -1;
+  display: flex; justify-content: flex-end; align-items: center;
+  gap: clamp(.75rem, 2.3vw, 2rem);
+}
+.head-actions .text-link { text-decoration: none; }
+.head-actions .text-link:hover { text-decoration: underline; }
+
+.arrival { background: var(--awning); color: var(--cream); }
+.arrival-photo { height: clamp(16.5rem, 33vw, 34rem); background: var(--night); }
+.arrival-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 44%; }
+.arrival-grid { padding-block: clamp(1.75rem, 4vw, 3.6rem); align-items: center; }
+.mission { grid-column: 1 / 9; }
+h1 {
+  font-size: clamp(2.6rem, 5vw, 4.6rem);
+  font-weight: 550;
+  line-height: .99;
+  letter-spacing: -.048em;
+}
+.visit {
+  grid-column: 10 / -1;
+  padding-inline-start: clamp(.8rem, 1.5vw, 1.35rem);
+  border-inline-start: 3px solid var(--orange);
+}
+.visit:focus-visible { outline-offset: 6px; }
+.visit h2 { color: var(--lamp); font: 700 1.06rem / 1.25 var(--sans); letter-spacing: 0; }
+.today { margin-block: .6rem .3rem; }
+.today-label { display: block; font-size: .94rem; color: var(--soft-cream); }
+.today strong { display: block; font: 600 clamp(1.5rem, 2.45vw, 2.25rem) / 1.16 var(--serif); letter-spacing: -.04em; }
+.visit address { font-size: 1rem; line-height: 1.34; }
+.visit-links { display: flex; gap: 0 1.05rem; flex-wrap: wrap; margin-block-end: -.6rem; }
+.visit-links .text-link { font-size: .94rem; }
+
+/* a line of light at the threshold, cut like light under a door */
+.daybreak { position: relative; height: clamp(.75rem, 2vw, 1.75rem); overflow: hidden; }
+.daybreak::before, .daybreak::after { content: ""; position: absolute; inset: 0; }
+.daybreak::before { background: var(--morning); clip-path: polygon(0 100%, 100% 25%, 100% 100%); }
+.daybreak::after { background: var(--orange); clip-path: polygon(0 100%, 100% 0, 100% 25%); transform-origin: left bottom; }
+
+/* ---------- the goal, which is also the way in ---------- */
+.goal { background: var(--morning); padding-block: var(--space) clamp(3rem, 6vw, 5.5rem); }
+.goal-since { grid-column: 1 / 7; margin-block-end: 1.5rem; font-weight: 700; color: var(--green); }
+.goal-line {
+  grid-column: 1 / 12;
+  font: 400 clamp(1.65rem, .9rem + 2.9vw, 3.3rem) / 1.2 var(--serif);
+  letter-spacing: -.02em;
+  text-wrap: pretty;
+}
+.mark {
+  text-decoration: none;
+  background: linear-gradient(var(--u), var(--u)) 0 96% / 100% .14em no-repeat;
+  transition: background-size .2s ease;
+}
+.mark:hover, .mark:focus-visible { background-size: 100% .3em; }
+.mark-olive { --u: #8a7d3c; }
+.mark-teal { --u: var(--teal); }
+.mark-orange { --u: #c8612d; }
+.mark-green { --u: var(--green); }
+
+/* ---------- Day Center ---------- */
+.day { background: var(--morning); padding-block-end: var(--space); }
+.day-grid { row-gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+.day-copy { grid-column: 1 / 7; }
+.day-copy h2 { color: var(--green); }
+.day-copy .lead { margin-block-start: 1.5rem; max-width: 26em; font-weight: 700; }
+.day-copy p:not(.lead) { margin-block-start: 1rem; max-width: 32em; }
+.sign {
+  grid-column: 8 / 13;
+  background: var(--paper);
+  padding: clamp(1.4rem, 2.4vw, 2rem);
+  border-block-start: 5px solid var(--green);
+}
+.sign:focus-visible { outline-offset: 6px; }
+.sign h3 { font: 600 1.6rem / 1.2 var(--serif); letter-spacing: -.03em; }
+.sign table { width: 100%; margin-block-start: .9rem; border-collapse: collapse; font-size: 1rem; line-height: 1.35; }
+.sign th, .sign td { padding: .7rem .6rem; border-block-start: 1px solid var(--rule); vertical-align: top; text-align: left; font-weight: 400; }
+.sign td { text-align: right; white-space: nowrap; font-weight: 700; }
+.sign small { display: block; font-size: .85rem; }
+.sign tr.is-today th, .sign tr.is-today td { background: var(--green); color: var(--paper); border-color: var(--green); }
+.sign tr.is-today th::before { content: "Today"; display: block; font-size: .85rem; font-weight: 700; }
+.sign-where { margin-block-start: 1rem; padding-block-start: 1rem; border-block-start: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-weight: 700; }
+.sign-where a { padding-block: .35rem; }
+.sign-note { margin-block-start: .5rem; font-size: .95rem; }
+
+/* ---------- doorways: two of St. Francis Center's doors open as they come up the page ---------- */
+.doorway { position: relative; container-type: inline-size; background: var(--night); }
+.doorway-stage {
+  position: absolute; inset: 0;
+  overflow: clip; /* clip, not hidden: a hidden box would become the doors' scroll timeline */
+  perspective: 220cqw;
+}
+.doorway-room { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--look, 50% 50%); }
+.leaf {
+  position: absolute; top: 0; bottom: 0; width: 50%;
+  background: var(--green) center / cover no-repeat;
+  opacity: 0;
+}
+/* at rest the doors are open and gone, so nothing covers the photo */
+.leaf-l { left: 0; transform-origin: 0 50%; transform: rotateY(90deg); }
+.leaf-r { right: 0; transform-origin: 100% 50%; transform: rotateY(-90deg); }
+.leaf::before { content: ""; position: absolute; inset: 3.2cqw; border: 2px solid rgb(255 255 255 / .3); }
+.leaf-seal {
+  position: absolute; top: 50%;
+  width: 26cqw; aspect-ratio: 1;
+  background: url("./assets/seal-white.webp") center / contain no-repeat;
+}
+.leaf-l .leaf-seal { right: 0; transform: translate(50%, -50%); }
+.leaf-r .leaf-seal { left: 0; transform: translate(-50%, -50%); }
+.doorway-photo .leaf::before { content: none; }
+.doorway-photo .leaf-l { background-image: url("./assets/employment-door-left.webp"); }
+.doorway-photo .leaf-r { background-image: url("./assets/employment-door-right.webp"); }
+.doorway figcaption { position: absolute; left: 0; top: calc(100% + .6rem); font-size: .85rem; line-height: 1.4; }
+
+.day-door { grid-column: 1 / 13; aspect-ratio: 1798 / 816; }
+
+/* ---------- Outreach: no door, the street ---------- */
+.street { background: var(--green); color: var(--paper); }
+.street-photo { width: 100%; aspect-ratio: 9 / 4; max-height: 82vh; object-fit: cover; object-position: 50% 30%; }
+.street-grid { padding-block: clamp(2.5rem, 5vw, 4.5rem); align-items: start; }
+.street-grid h2 { grid-column: 1 / 6; }
+.street-copy { grid-column: 7 / 13; }
+.street-copy .text-link { margin-block-start: .75rem; }
+
+/* ---------- Employment Services ---------- */
+.work { background: var(--paper); padding-block: var(--space); }
+.work-grid { align-items: center; }
+.work-door { grid-column: 1 / 7; aspect-ratio: 568 / 638; --look: 72% 50%; }
+.work-copy { grid-column: 8 / 13; }
+.work-copy h2 { color: var(--green); }
+.work-copy .lead { margin-block-start: 1.5rem; }
+.work-copy p + p { margin-block-start: .9rem; }
+.work-copy .text-link { margin-block-start: .75rem; }
+
+/* ---------- Housing ---------- */
+.home { background: var(--orange); }
+.home-grid { align-items: center; padding-block: var(--space); }
+.home-copy { grid-column: 1 / 6; }
+.home-copy h2 { color: var(--night); }
+.home-copy .lead { margin-block-start: 1.5rem; font-weight: 700; }
+.home-copy p + p { margin-block-start: .9rem; }
+.home-photo { grid-column: 7 / 13; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 58% 50%; }
+
+.own { position: relative; background: var(--paper); }
+.own-photo { width: 100%; height: clamp(440px, 58vw, 800px); object-fit: cover; object-position: 50% 42%; }
+.own-grid { position: absolute; inset: 0; align-items: end; }
+.own-quote {
+  grid-column: 1 / 6; position: relative;
+  background: var(--paper);
+  padding: clamp(1.75rem, 3.2vw, 3rem) clamp(1.5rem, 3vw, 2.75rem) clamp(1.75rem, 3.2vw, 3rem) 0;
+}
+.own-quote::before { content: ""; position: absolute; right: 100%; top: 0; bottom: 0; width: 50vw; background: var(--paper); }
+.own-quote p { font: italic 500 clamp(1.5rem, 1rem + 1.7vw, 2.5rem) / 1.2 var(--serif); letter-spacing: -.02em; color: var(--green); }
+.own-quote footer { margin-block-start: 1rem; font-size: .95rem; font-weight: 700; }
+
+/* ---------- Volunteer and give ---------- */
+.vol { background: var(--paper); padding-block: clamp(1rem, 3vw, 2rem) var(--space); }
+.vol-grid { align-items: center; }
+.vol-photo { grid-column: 1 / 8; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.vol-copy { grid-column: 9 / 13; }
+.vol-copy h2 { color: var(--green); }
+.vol-copy .lead { margin-block-start: 1.25rem; }
+
+.give { background: var(--green); color: var(--paper); padding-block: var(--space); }
+.give-grid { align-items: center; }
+.give-ask { grid-column: 1 / 10; }
+.give-ask h2 { font-size: clamp(1.9rem, 1.1rem + 2.9vw, 3.5rem); line-height: 1.08; letter-spacing: -.04em; }
+.give-ask p { margin-block-start: 1.4rem; max-width: 34em; }
+.give-seal { grid-column: 10 / 13; width: 100%; }
+.give .button-lamplight:focus-visible { outline-color: var(--cream); }
+
+/* ---------- footer: back to dark ---------- */
+.footer { background: var(--night); color: var(--cream); font-size: .95rem; padding-block: clamp(2.5rem, 5vw, 4rem); }
+.footer-grid { row-gap: 2rem; align-items: start; }
+.contact { grid-column: 1 / 5; line-height: 1.7; }
+.contact-name { display: block; font: 600 1.45rem / 1.2 var(--serif); letter-spacing: -.03em; margin-block-end: .4rem; }
+.footer-links { grid-column: 5 / 8; line-height: 1.7; }
+.preview-note { grid-column: 9 / 13; color: var(--soft-cream); }
+.preview-note h2 { font: 700 1rem / 1.35 var(--sans); letter-spacing: 0; color: var(--cream); }
+.preview-note p { margin-block-start: .3rem; }
+.footer a { padding-block: .2rem; }
+
+.dock { display: none; }
+
+/* ---------- tablet ---------- */
+@media (max-width: 1024px) {
+  .mission { grid-column-end: 9; }
+  .visit { grid-column-start: 9; }
+  .sign { grid-column: 7 / 13; }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 859px) {
+  .day-copy, .sign, .day-door,
+  .street-grid h2, .street-copy,
+  .work-door, .work-copy,
+  .home-copy, .home-photo,
+  .vol-photo, .vol-copy,
+  .give-ask { grid-column: 1 / -1; }
+  .day-door { aspect-ratio: 3 / 2; margin-inline: calc(-1 * var(--edge)); --look: 74% 50%; }
+  .day-door .leaf-seal { width: 40cqw; }
+  .street-photo { aspect-ratio: 4 / 3; object-position: 30% 30%; }
+  .street-copy { margin-block-start: 1rem; }
+  .work-grid { row-gap: 5rem; }
+  .home-grid { row-gap: 2.5rem; }
+  .home-photo { margin-inline: calc(-1 * var(--edge)); width: calc(100% + 2 * var(--edge)); max-width: none; aspect-ratio: 1; }
+  .own-photo { height: auto; aspect-ratio: 4 / 3; object-position: 62% 50%; }
+  .own-grid { position: static; }
+  .own-quote { grid-column: 1 / -1; padding-right: 0; }
+  .vol-grid { row-gap: 1.75rem; }
+  .vol-photo { margin-inline: calc(-1 * var(--edge)); width: calc(100% + 2 * var(--edge)); max-width: none; }
+  .give-seal { display: none; }
+  .contact { grid-column: 1 / 7; }
+  .footer-links { grid-column: 7 / -1; }
+  .preview-note { grid-column: 1 / -1; }
+}
+
+@media (max-width: 736px) {
+  :root { --edge: 18px; }
+  body { padding-block-end: calc(var(--dock-height) + env(safe-area-inset-bottom)); font-size: 1.065rem; }
+  html { scroll-padding-block-end: var(--dock-height); }
+  .masthead-grid { min-height: 4.5rem; column-gap: 0; }
+  .lockup { grid-column: 1 / 7; gap: .45rem; }
+  .lockup-name span { display: block; white-space: nowrap; }
+  .head-volunteer { display: none; }
+  .head-actions { grid-column: 7 / -1; gap: clamp(.5rem, 3.2vw, 1rem); }
+  .head-actions .text-link { white-space: nowrap; }
+  .head-actions .button-lamplight { padding-inline: .9rem; }
+
+  .arrival-photo { height: auto; aspect-ratio: 1.52; }
+  .arrival-grid { padding-block: 1.55rem 1.65rem; }
+  .mission, .visit { grid-column: 1 / -1; }
+  h1 { font-size: clamp(2.14rem, 9.65vw, 3.9rem); line-height: 1.015; text-wrap: pretty; }
+  .visit { margin-block-start: 1.25rem; }
+  .today strong { font-size: 1.8rem; }
+  .goal-since, .goal-line { grid-column: 1 / -1; }
+  .contact, .footer-links { grid-column: 1 / -1; }
+
+  .dock {
+    display: block; position: fixed; z-index: 3; inset: auto 0 0;
+    background: var(--night); color: var(--cream);
+    border-block-start: 1px solid #795b51;
+    padding-block-end: env(safe-area-inset-bottom);
+  }
+  .dock-grid { min-block-size: calc(var(--dock-height) - 1px); align-items: center; }
+  .dock-help { grid-column: 1 / 8; justify-self: start; display: flex; flex-direction: column; text-decoration: none; line-height: 1.25; padding-block: .3rem; }
+  .dock-help span { font-weight: 700; text-decoration: underline; text-underline-offset: .22em; }
+  .dock-help small { font-size: .85rem; color: var(--soft-cream); margin-block-start: .15rem; }
+  .dock .button { grid-column: 8 / -1; }
+}
+
+/* ---------- motion: three things, all tied to scroll, none on load ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* the light under the door spreads as the hero leaves */
+    .daybreak::after { animation: spill linear both; animation-timeline: view(); animation-range: entry 5% cover 64%; }
+
+    /* the four phrases of the goal are underlined as you read them */
+    .goal .mark { animation: underline linear both; animation-timeline: view(); animation-range: entry 80% cover 42%; }
+    .goal .mark:hover, .goal .mark:focus-visible { animation: none; }
+
+    /* the two doors start closed and swing open as they come up the page */
+    .leaf-l { animation: open-l linear both; }
+    .leaf-r { animation: open-r linear both; }
+    .leaf { animation-timeline: view(); animation-range: entry 35% cover 40%; }
+  }
+}
+@keyframes spill { from { transform: scaleX(.16); } to { transform: scaleX(1); } }
+@keyframes underline { from { background-size: 0% .14em; } to { background-size: 100% .14em; } }
+@keyframes open-l { from { transform: rotateY(0deg); opacity: 1; } 85% { opacity: 1; } to { transform: rotateY(90deg); opacity: 0; } }
+@keyframes open-r { from { transform: rotateY(0deg); opacity: 1; } 85% { opacity: 1; } to { transform: rotateY(-90deg); opacity: 0; } }

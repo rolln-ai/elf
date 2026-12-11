@@ -1,0 +1,8 @@
+---
+// A band of a page on one ground. Rows inside share the page's twelve columns.
+interface Props { ground?: 'morning' | 'paper' | 'green'; id?: string; label?: string }
+const { ground = 'paper', id, label } = Astro.props;
+---
+<section class:list={['band', `g-${ground}`]} id={id} aria-label={label}>
+  <slot />
+</section>

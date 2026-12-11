@@ -1,0 +1,26 @@
+---
+import Page from '../../layouts/Page.astro';
+import Band from '../../components/Band.astro';
+import Row from '../../components/Row.astro';
+import Dates from '../../components/Dates.astro';
+import { mail } from '../../lib/site';
+---
+<Page title="Day Center tours" heading="St. Francis Center Day Center Tour" crumb={{ href: '/events/', label: 'Tours and events' }}
+  photo="curtis-street-building" look="50% 55%"
+  description="Take a 30-minute tour of the St. Francis Center Day Center, 2323 Curtis Street, Denver, on the first Friday of every month at 9 am or 2 pm."
+  lede="St. Francis Center provides tours of our Day Center on the first Friday of every month, at 9 am and 2 pm.">
+  <Band ground="morning">
+    <Row title="Pick a date" id="dates">
+      <p>Please select a date and time below to register and our Director of Community Engagement and Volunteers, Sarah Taylor, will be in touch with you soon to confirm. Thank you!</p>
+      <Dates kind="tour"><Fragment slot="none">No tour dates are listed right now. Please reach out to saraht@sfcdenver.org.</Fragment></Dates>
+    </Row>
+  </Band>
+  <Band ground="paper">
+    <Row title="When you arrive">
+      <p>During this 30-minute tour, you will have the opportunity to learn about what we do at St. Francis Center. When you arrive at the SFC Day Center, you can park in the free lot on Curtis Street across the street from the main entrance of the Day Center. Your tour guide will meet you at the front doors to begin your tour. SFC guests will be entering the front doors as well, so please stand to the side of the doors to allow a clear path for our guests. Thank you and we look forward to seeing you!</p>
+    </Row>
+    <Row title="Groups and other dates">
+      <p>Group size is limited to 10 people per group. For groups larger than 10 or to schedule a tour for a date that is not listed, please reach out to <a href={mail('saraht@sfcdenver.org')}>saraht@sfcdenver.org</a> directly. Under special circumstances, other tour dates and times, and group sizes may be arranged. This is determined on a case by case basis.</p>
+    </Row>
+  </Band>
+</Page>

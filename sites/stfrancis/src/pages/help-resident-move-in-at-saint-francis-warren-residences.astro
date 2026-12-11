@@ -1,0 +1,20 @@
+---
+// A 2021 page, kept at its address and linked only from News and publications.
+import Page from '../layouts/Page.astro';
+import Band from '../components/Band.astro';
+import Row from '../components/Row.astro';
+import { doc } from '../lib/site';
+---
+<Page title="Help Resident Move-In at Saint Francis Warren Residences" crumb={{ href: '/who-we-are/news-publications/', label: 'News and publications' }}
+  description="From 2021: two ways St. Francis Center asked supporters to help residents move in at Saint Francis Warren Residences."
+  lede="Saint Francis Warren Residences, 2021">
+  <Band ground="morning">
+    <div class="grid"><p class="note row-wide">This page is from 2021 and is shown as it was written.</p></div>
+    <Row title="Two ways to help">
+      <ul class="plain">
+        <li><a href={doc('2021/08/Sponsor-A-Room-at-SFWR.pdf')}>Sponsor a Room (PDF)</a></li>
+        <li><a href={doc('2021/08/GiftRegistryforSFWR.pdf')}>Make a Room a Home: Gift Registry (PDF)</a></li>
+      </ul>
+    </Row>
+  </Band>
+</Page>

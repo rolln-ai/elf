@@ -1,0 +1,351 @@
+/* St. Francis Center, "Hands and keys" concept (opus-alt).
+   One container, one 12-column grid. Light paper ground, fob-green ink, teal and orange fills. */
+
+@font-face {
+  font-family: "Gloock";
+  src: url("fonts/gloock-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #F5EFE3;      /* the cream of the apartment door */
+  --manila: #EAD9B0;     /* paper storage and luggage tags */
+  --ink: #16201C;
+  --green: #014534;      /* the house-shaped key fob */
+  --teal: #38A9A3;       /* 2025 campaign teal, fills only */
+  --teal-deep: #1E6E69;  /* teal for text and links on paper (5.26:1) */
+  --orange: #E37E4A;     /* 2025 housing orange, fills only */
+  --orange-deep: #A8481B;/* orange for text on paper (5.08:1) */
+  --olive: #5E5A2B;      /* the seal's olive */
+  --mint: #A1D4AA;
+
+  --display: "Gloock", "Georgia", serif;
+  --body: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+
+  --pad: clamp(20px, 4.45vw, 64px);
+  --gap: clamp(16px, 1.67vw, 24px);
+  --max: 1312px;
+  --header: 84px;
+  --space: clamp(72px, 9vw, 136px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header) + 16px); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: clamp(17px, 1.25vw, 19px);
+  line-height: 1.55;
+  overflow-x: clip;
+}
+main { overflow-x: clip; } /* a tag mid-swing never widens the page */
+img { display: block; max-width: 100%; height: auto; }
+figure { margin: 0; }
+h1, h2, h3, p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1.5px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 6px var(--paper); border-radius: 2px; }
+
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 50;
+  background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 4px;
+}
+.skip:focus { top: 12px; }
+
+.wrap { width: min(100% - 2 * var(--pad), var(--max)); margin-inline: auto; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+.grid > * { grid-column: 1 / -1; min-width: 0; }
+
+.small { font-size: 0.9em; }
+
+/* Buttons: one solid button per block. Rounded like the fob's corners, never a pill. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 26px;
+  font: 700 1.05rem/1 var(--body); letter-spacing: 0.01em;
+  text-decoration: none; border-radius: 10px;
+  transition: transform .15s ease, background-color .15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-green { background: var(--green); color: var(--paper); }
+.btn-green:hover { background: #00301f; }
+.btn-orange { background: var(--orange); color: var(--ink); }
+.btn-orange:hover { background: #ec8d5c; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 28px; font-weight: 700; }
+.links a, .text-link { color: var(--teal-deep); font-weight: 700; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--paper);
+  border-bottom: 1px solid rgba(1, 69, 52, .14);
+}
+.header-row { display: flex; align-items: center; justify-content: space-between; height: var(--header); gap: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--green); }
+.brand img { width: 52px; height: 52px; }
+.brand-name {
+  font-family: var(--display); font-size: 17px; line-height: 1.05;
+  text-transform: uppercase; letter-spacing: 0.09em;
+}
+.header-nav { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 36px); }
+.nav-link { font-weight: 700; color: var(--green); text-decoration: none; }
+.nav-link:hover { text-decoration: underline; }
+
+/* ---------- Hero: the key in the door, the headline across it ---------- */
+.hero { position: relative; isolation: isolate; }
+.hero-photo { width: 100%; object-fit: cover; }
+.h1-a, .h1-b { display: block; font-family: var(--display); font-weight: 400; color: var(--green); }
+
+@media (min-width: 700px) {
+  .hero {
+    height: min(calc(100svh - var(--header)), 66.66vw);
+    min-height: 460px;
+    overflow: hidden;
+  }
+  .hero-photo { position: absolute; inset: 0; height: 100%; object-position: 50% 45%; z-index: -2; }
+  /* Light scrims only where type sits: a band across the top, a corner at the bottom left. */
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(245, 239, 227, .86) 0%, rgba(245, 239, 227, .62) 15%, rgba(245, 239, 227, 0) 27%),
+      radial-gradient(110% 85% at 0% 100%, rgba(245, 239, 227, .92) 0%, rgba(245, 239, 227, .8) 30%, rgba(245, 239, 227, 0) 56%);
+  }
+  .hero-inner { position: relative; height: 100%; }
+  .hero h1 {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: clamp(14px, 1.8vw, 28px) 0 clamp(28px, 3.4vw, 52px);
+    pointer-events: none;
+  }
+  .h1-a {
+    font-size: min(8.65vw, 124px);
+    line-height: 0.95; letter-spacing: -0.02em; white-space: nowrap;
+  }
+  .h1-b {
+    /* five of twelve columns */
+    max-width: calc((min(100vw - 2 * var(--pad), var(--max)) - 11 * var(--gap)) / 12 * 5 + 4 * var(--gap));
+    font-size: clamp(24px, 2.75vw, 40px); line-height: 1.12;
+  }
+  .hero .hero-tag {
+    position: absolute; right: 0; bottom: clamp(28px, 3.4vw, 52px);
+    width: max-content;
+  }
+}
+
+@media (max-width: 899.98px) {
+  .hero .hero-tag { display: none; } /* below 900 px the Today block, or the phone dock, is on the first screen */
+}
+@media (max-width: 699.98px) {
+  .hero-photo { aspect-ratio: 4 / 3.8; object-position: 64% 55%; }
+  .hero-inner { padding-top: 28px; }
+  .h1-a { font-size: clamp(40px, 11.6vw, 64px); line-height: 1; letter-spacing: -0.015em; }
+  .h1-b { margin-top: 10px; font-size: clamp(22px, 6vw, 30px); line-height: 1.18; }
+}
+
+/* ---------- Tags: the paper tags on storage bags, the badges on hooks ---------- */
+.tag {
+  --hole: 22px;
+  position: relative; display: block;
+  background: var(--manila); color: var(--ink);
+  padding: 16px 22px 18px 46px;
+  text-decoration: none;
+  clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+  /* a punched hole with a paper reinforcing ring, as on a storage tag */
+  background-image: radial-gradient(circle 12px at var(--hole) 50%, #CDB57E 0 99%, transparent 100%);
+  -webkit-mask: radial-gradient(circle 6px at var(--hole) 50%, transparent 97%, #000 100%);
+          mask: radial-gradient(circle 6px at var(--hole) 50%, transparent 97%, #000 100%);
+  transform-origin: var(--hole) 50%;
+}
+.tag h3, .tag-big { display: block; font-family: var(--display); font-weight: 400; color: var(--green); }
+.tag h3 { font-size: clamp(22px, 1.9vw, 28px); line-height: 1.1; margin-bottom: 4px; }
+.tag p { font-size: 0.95em; line-height: 1.4; }
+.tag-small { display: block; font-size: 15px; font-weight: 700; }
+.tag-big { font-size: clamp(28px, 2.6vw, 38px); line-height: 1.05; margin: 2px 0 4px; }
+a.tag:hover .tag-big { text-decoration: underline; text-decoration-thickness: 2px; }
+
+/* ---------- Today ---------- */
+.today { padding: var(--space) 0 calc(var(--space) * .9); }
+.today-when { grid-column: 1 / span 7; }
+.today-welcome { grid-column: 9 / span 4; align-self: end; display: grid; gap: 20px; justify-items: start; }
+.today-h { font-family: var(--body); font-weight: 700; font-size: 1.05rem; color: var(--olive); }
+.today-hours {
+  font-family: var(--display); color: var(--green);
+  font-size: clamp(56px, 8.4vw, 120px); line-height: 0.95; letter-spacing: -0.02em;
+  margin-top: 8px;
+}
+.today-where { font-family: var(--display); font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; color: var(--green); margin-top: 14px; }
+.week { margin-top: 28px; border-top: 2px solid var(--green); max-width: 640px; }
+.week li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgba(1, 69, 52, .22); }
+.week li span:last-child { text-align: right; font-weight: 700; }
+.week small { font-weight: 400; font-size: .85em; }
+.lede { font-family: var(--display); font-size: clamp(24px, 2.2vw, 31px); line-height: 1.22; color: var(--green); }
+
+/* ---------- Day services, told through hands ---------- */
+.hands { padding: var(--space) 0; background: var(--green); color: var(--paper); }
+.section-h { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 4.2vw, 60px); line-height: 1.04; letter-spacing: -0.01em; }
+.hands-h { grid-column: 1 / span 8; color: var(--paper); }
+.hands-intro { grid-column: 1 / span 6; margin-top: 22px; color: #E4EEE7; }
+.obj { position: relative; margin-top: clamp(40px, 5vw, 72px); }
+.obj img { width: 100%; object-fit: cover; border-radius: 4px; }
+.obj .tag { margin-top: -34px; margin-left: 0; width: max-content; max-width: min(100%, 420px); }
+.obj-mail { grid-column: 1 / -1; }
+.obj-mail img { aspect-ratio: 9 / 4; object-position: 50% 50%; }
+.obj-storage { grid-column: 1 / span 7; }
+.obj-outreach { grid-column: 8 / span 5; }
+.obj-storage img, .obj-outreach img { height: clamp(320px, 34vw, 500px); }
+.obj-outreach img { object-position: 30% 50%; }
+.hands-more { grid-column: 1 / -1; margin-top: clamp(36px, 4vw, 56px); font-weight: 700; }
+.hands-more a { color: var(--mint); }
+
+/* ---------- Volunteer ---------- */
+.volunteer { padding: var(--space) 0; }
+.vol-text { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 22px; }
+.vol-text .section-h { color: var(--green); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.vol-badges { margin-top: auto; padding-top: 18px; transform-origin: 50% 0; }
+.vol-badges img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 30% 40%; border-radius: 4px; }
+.vol-photo { grid-column: 6 / span 7; }
+.vol-photo img { width: 100%; height: 100%; min-height: 420px; object-fit: cover; object-position: 60% 40%; border-radius: 4px; }
+
+/* ---------- Housing: the fob's house shape opens into a photo ---------- */
+.housing { padding: 0 0 var(--space); }
+.housing-h { grid-column: 1 / span 7; color: var(--green); }
+.housing-text { grid-column: 9 / span 4; align-self: end; display: grid; gap: 18px; justify-items: start; }
+.housing-photo { margin-top: clamp(40px, 5vw, 64px); }
+.house-frame { border-radius: 4px; overflow: hidden; background: var(--teal); }
+.house-frame img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; object-position: 50% 40%; }
+
+/* ---------- Give ---------- */
+.give { background: var(--orange); padding: var(--space) 0; }
+.give-quote { grid-column: 1 / span 7; }
+.fob { width: 54px; height: auto; color: var(--green); fill: currentColor; display: block; margin-bottom: 22px; }
+.fob-hole { fill: var(--orange); }
+.fob-seal { fill: none; stroke: var(--orange); stroke-width: 1.6; }
+.give-quote blockquote { margin: 0; }
+.give-quote blockquote p { font-family: var(--display); font-size: clamp(36px, 4.7vw, 68px); line-height: 1.04; letter-spacing: -0.01em; color: var(--ink); text-indent: -0.4em; }
+.give-quote figcaption { margin-top: 20px; font-weight: 700; }
+.give-ask { grid-column: 9 / span 4; align-self: end; display: grid; gap: 18px; justify-items: start; }
+.give-ask h2 { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 2.1vw, 30px); line-height: 1.18; }
+.give .links a { color: var(--ink); }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--green); color: var(--paper); padding: clamp(56px, 6vw, 88px) 0 40px; font-size: 16px; }
+.site-footer a { color: var(--paper); }
+.foot-brand { grid-column: 1 / span 4; display: grid; gap: 12px; align-content: start; }
+.foot-brand img { width: 88px; height: 88px; }
+.foot-motto { font-family: var(--display); font-size: 30px; line-height: 1.1; }
+.foot-contact { grid-column: 6 / span 2; display: grid; gap: 12px; align-content: start; }
+.foot-nav:nth-of-type(1) { grid-column: 8 / span 2; }
+.foot-nav:nth-of-type(2) { grid-column: 10 / span 3; }
+.foot-h { font-family: var(--body); font-size: 15px; font-weight: 700; color: var(--mint); margin-bottom: 10px; }
+.foot-nav li + li { margin-top: 6px; }
+.preview-note { grid-column: 1 / -1; margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(245, 239, 227, .25); font-size: 14px; color: #D9E5DD; display: flex; flex-wrap: wrap; gap: 4px 32px; }
+.preview-note a { color: #D9E5DD; }
+
+/* ---------- Phone dock ---------- */
+.dock { display: none; }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1099.98px) {
+  .today-when { grid-column: 1 / span 12; }
+  .today-welcome { grid-column: 1 / span 8; margin-top: 40px; }
+  .hands-h { grid-column: 1 / span 10; }
+  .hands-intro { grid-column: 1 / span 9; }
+  .vol-text { grid-column: 1 / span 6; }
+  .vol-photo { grid-column: 7 / span 6; }
+  .housing-h { grid-column: 1 / span 10; }
+  .housing-text { grid-column: 1 / span 8; margin-top: 24px; }
+  .give-quote { grid-column: 1 / span 10; }
+  .give-ask { grid-column: 1 / span 8; margin-top: 48px; }
+  .foot-brand { grid-column: 1 / span 12; }
+  .foot-contact { grid-column: 1 / span 4; margin-top: 36px; }
+  .foot-nav:nth-of-type(1) { grid-column: 5 / span 4; margin-top: 36px; }
+  .foot-nav:nth-of-type(2) { grid-column: 9 / span 4; margin-top: 36px; }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 699.98px) {
+  :root { --header: 68px; }
+  .brand img { width: 42px; height: 42px; }
+  .brand-name { font-size: 14px; }
+  .nav-help, .header-donate { display: none; }
+  .header-nav { gap: 0; }
+  .today { padding-top: 40px; }
+  .today-welcome { grid-column: 1 / -1; }
+  .week li { flex-direction: column; gap: 0; }
+  .week li span:last-child { text-align: left; }
+  .hands-h, .hands-intro, .vol-text, .housing-h, .housing-text, .give-quote, .give-ask { grid-column: 1 / -1; }
+  .obj-storage, .obj-outreach { grid-column: 1 / -1; }
+  .obj-mail img { aspect-ratio: 4 / 3; object-position: 62% 50%; }
+  .obj-storage img, .obj-outreach img { height: auto; aspect-ratio: 4 / 3.4; }
+  .obj .tag { max-width: calc(100% - 24px); }
+  .vol-photo { grid-column: 1 / -1; order: -1; margin-bottom: 36px; }
+  .vol-photo img { min-height: 0; aspect-ratio: 4 / 3.4; }
+  .house-frame img { aspect-ratio: 4 / 4.2; object-position: 40% 40%; }
+  .foot-contact, .foot-nav:nth-of-type(1), .foot-nav:nth-of-type(2) { grid-column: 1 / -1; }
+  .site-footer { padding-bottom: 120px; }
+  .dock {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    padding: 10px var(--pad) calc(10px + env(safe-area-inset-bottom));
+    background: var(--paper); border-top: 1px solid rgba(1, 69, 52, .2);
+  }
+  .dock-help { display: flex; flex-direction: column; line-height: 1.2; color: var(--green); font-weight: 700; text-decoration: none; }
+  .dock-help span:first-child { text-decoration: underline; text-underline-offset: .2em; }
+  .dock-hours { font-weight: 400; font-size: 14px; color: var(--ink); }
+  .dock .btn { min-height: 48px; padding: 0 30px; }
+}
+
+/* ---------- Scroll-driven motion, invented for this content ----------
+   1. Things that hang settle: the tags, like the storage tags and the key fob, swing on their
+      punched hole and come to rest as they scroll into view.
+   2. The house opens: the housing photo appears through the fob's house shape, which widens
+      into the full frame as you scroll.
+   Without support, or with reduced motion, everything sits still and whole. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes settle {
+      0% { rotate: -9deg; }
+      55% { rotate: 3deg; }
+      80% { rotate: -1deg; }
+      100% { rotate: 0deg; }
+    }
+    @keyframes open-house {
+      0% { clip-path: polygon(50% 14%, 58% 21.5%, 58% 16%, 63% 16%, 63% 26%, 72% 34%, 72% 86%, 28% 86%, 28% 34%); }
+      100% { clip-path: polygon(50% 0%, 58% 0%, 58% 0%, 63% 0%, 63% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%); }
+    }
+    @keyframes house-zoom {
+      0% { scale: 1.18; }
+      100% { scale: 1; }
+    }
+    .swing {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+    .house-frame {
+      animation: open-house linear both;
+      animation-timeline: view();
+      animation-range: cover 28% cover 55%;
+    }
+    .house-frame img {
+      animation: house-zoom linear both;
+      animation-timeline: view();
+      animation-range: cover 28% cover 55%;
+    }
+  }
+}

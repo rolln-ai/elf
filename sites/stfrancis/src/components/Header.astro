@@ -1,0 +1,34 @@
+---
+// The masthead. On a phone it holds the name and the menu only; the dock at
+// the bottom of the screen holds Get help and Donate, so each appears once.
+import { site, nav } from '../lib/site';
+const here = Astro.url.pathname;
+---
+<header class="masthead g-night">
+  <div class="grid masthead-grid">
+    <a class="lockup" href="/" aria-label="St. Francis Center home">
+      <img src="/img/seal.webp" width="180" height="180" alt="" />
+      <span>St. Francis Center</span>
+    </a>
+    <nav class="head-actions" aria-label="Main">
+      <a class="text-link" href="/volunteer/" aria-current={here === '/volunteer/' ? 'page' : undefined}>Volunteer</a>
+      <a class="text-link" href="/need-help/" aria-current={here === '/need-help/' ? 'page' : undefined}>Get help</a>
+      <a class="button" href={site.links.donate}>Donate</a>
+      <details class="menu" data-menu>
+        <summary><span class="menu-word">Menu</span><span class="menu-close">Close</span></summary>
+        <div class="menu-panel">
+          <div class="grid menu-grid">
+            {nav.map((group) => (
+              <div class="menu-group">
+                <p class="menu-title"><a href={group.href} aria-current={here === group.href ? 'page' : undefined}>{group.label}</a></p>
+                <ul>
+                  {group.pages.map((p) => <li><a href={p.href} aria-current={here === p.href ? 'page' : undefined}>{p.label}</a></li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>

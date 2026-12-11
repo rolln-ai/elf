@@ -1,0 +1,427 @@
+/* St. Francis Center, "Through our doors" (Elf Days, Day 11, concept: fable)
+   One container, one twelve-column grid. Every photo of a room sits in a doorway,
+   and the doors swing open as you scroll. */
+
+:root {
+  --green: #014534;   /* the key fob */
+  --ink: #06281f;     /* text on light grounds */
+  --teal: #38a9a3;    /* 2025 campaign teal: fills behind dark text only */
+  --orange: #e37e4a;  /* housing orange: fills behind dark text only */
+  --paper: #f6f1e6;
+  --olive: #544c24;   /* the seal's ring */
+  --white: #fff;
+
+  --pad: clamp(20px, 5vw, 72px);
+  --gap: clamp(12px, 1.7vw, 24px);
+  --maxw: 1296px;
+  --top: 76px;
+
+  --display: "Castoro", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --titling: "Castoro Titling", "Castoro", Georgia, serif;
+  --text: "Lexend", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--top) + 16px); }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--text);
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, figure, blockquote, ul, table { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; }
+
+h1, h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.05rem, 0.9rem + 3.3vw, 3.55rem); line-height: 1.07; }
+h2 { font-size: clamp(2.2rem, 1.3rem + 3.2vw, 4rem); line-height: 1.05; }
+.lead { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); line-height: 1.5; text-wrap: pretty; }
+
+:focus-visible { outline: 3px solid var(--focus, var(--ink)); outline-offset: 3px; border-radius: 4px; }
+
+.skip {
+  position: absolute; left: 12px; top: -80px; z-index: 50;
+  padding: 12px 16px; background: var(--ink); color: var(--white); border-radius: 8px;
+}
+.skip:focus { top: 12px; }
+
+/* ---------- the one grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  width: min(100% - 2 * var(--pad), var(--maxw));
+  margin-inline: auto;
+}
+
+/* ---------- buttons and links ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 50px; padding: 12px 24px;
+  border-radius: 12px;
+  font: 600 1rem/1.2 var(--text);
+  text-decoration: none;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn--give { background: var(--orange); color: var(--ink); }
+.btn--give:hover { background: #ee8f5f; }
+.btn--light { background: var(--paper); color: var(--ink); }
+.btn--light:hover { background: var(--white); }
+.btn--dark { background: var(--ink); color: var(--white); }
+.btn--dark:hover { background: var(--green); }
+
+.link {
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  padding-block: 12px;
+}
+.link:hover { text-decoration-thickness: 4px; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 28px; }
+
+/* ---------- header ---------- */
+.top { position: sticky; top: 0; z-index: 20; background: var(--paper); }
+.top__grid { align-items: center; min-height: var(--top); }
+.brand {
+  grid-column: 1 / 6;
+  display: inline-flex; align-items: center; gap: 12px;
+  text-decoration: none; justify-self: start;
+}
+.brand img { width: 48px; height: 48px; }
+.brand__name {
+  font: 400 1.02rem/1.15 var(--titling);
+  letter-spacing: 0.06em;
+}
+.top__nav {
+  grid-column: 6 / 13;
+  display: flex; justify-content: flex-end; align-items: center; gap: clamp(16px, 2.4vw, 36px);
+  font-weight: 500; font-size: 1rem;
+}
+.top__nav a:not(.btn) { text-decoration: none; padding-block: 12px; }
+.top__nav a:not(.btn):hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+.top__nav .top__help { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+.top__nav .btn { min-height: 44px; padding: 10px 22px; }
+
+/* ---------- doorways ---------- */
+.doorway {
+  position: relative;
+  container-type: inline-size;
+  background: var(--ink);
+}
+.doorway__stage {
+  position: absolute; inset: 0;
+  overflow: clip; /* clip, not hidden: a hidden box would become the doors' scroll timeline */
+  perspective: var(--depth, 210cqw);
+  perspective-origin: 50% 50%;
+}
+.doorway__room {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: var(--look, 50% 50%);
+}
+.leaf {
+  position: absolute; top: 0; bottom: 0;
+  width: 50%;
+  background: var(--leaf, var(--green)) center / cover no-repeat;
+  overflow: clip;
+  will-change: transform;
+}
+.doorway--single .leaf { width: 100%; }
+.leaf--l { left: 0; transform-origin: 0 50%; transform: rotateY(var(--open, 96deg)); box-shadow: inset -2px 0 0 rgb(0 0 0 / 0.28); }
+.leaf--r { right: 0; transform-origin: 100% 50%; transform: rotateY(calc(-1 * var(--open, 96deg))); box-shadow: inset 2px 0 0 rgb(0 0 0 / 0.28); }
+
+/* a plain inset panel, so a leaf reads as a door and not a color block */
+.leaf::before {
+  content: "";
+  position: absolute; inset: 5cqw;
+  border: 2px solid rgb(255 255 255 / 0.3);
+}
+/* the light falls off as a door swings in */
+.leaf::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(var(--fall, 90deg), rgb(0 0 0 / 0), rgb(0 0 0 / 0.34));
+}
+.leaf--r::after { --fall: 270deg; }
+
+/* the seal, white on color as on the green key fob; on double doors it spans both leaves */
+.leaf__seal {
+  position: absolute; top: 50%;
+  width: var(--seal, 30cqw); aspect-ratio: 1;
+  background: url("assets/seal-white.webp") center / contain no-repeat;
+}
+.doorway--double .leaf--l .leaf__seal { right: 0; transform: translate(50%, -50%); }
+.doorway--double .leaf--r .leaf__seal { left: 0; transform: translate(-50%, -50%); }
+.doorway--single .leaf__seal { left: 50%; transform: translate(-50%, -50%); --seal: 48cqw; }
+
+.doorway--photo .leaf::before { content: none; }
+.doorway--photo .leaf--l { background-image: url("assets/employment-door-left.webp"); }
+.doorway--photo .leaf--r { background-image: url("assets/employment-door-right.webp"); }
+
+.doorway__note {
+  position: absolute; left: 0; top: calc(100% + 10px);
+  font-size: 0.8125rem; line-height: 1.4; opacity: 0.85;
+}
+
+/* ---------- hero: the door on Curtis Street ---------- */
+.hero { background: var(--green); color: var(--white); --focus: var(--white); }
+.hero__grid { align-items: center; }
+.hero__copy { grid-column: 1 / 6; grid-row: 1; padding-block: 40px; }
+.hero__sub { margin-top: 24px; max-width: 30em; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem); line-height: 1.5; }
+.hero__door {
+  grid-column: 6 / 13; grid-row: 1;
+  margin-top: 44px;
+  height: clamp(460px, 100svh - var(--top) - 64px - 44px, 760px);
+  --leaf: var(--teal);
+  --look: 5% 50%;
+  --open: 63deg; /* the first door rests ajar, so its seal stays readable */
+}
+
+.sill { display: block; background: var(--teal); color: var(--ink); text-decoration: none; --focus: var(--ink); }
+.sill:focus-visible { outline-offset: -5px; }
+.sill__grid { align-items: center; min-height: 64px; padding-block: 12px; row-gap: 2px; }
+.sill__now { grid-column: 1 / 6; font-weight: 600; font-size: 1.125rem; }
+.sill__where { grid-column: 6 / 11; }
+.sill__go { grid-column: 11 / 13; justify-self: end; font-weight: 500; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; white-space: nowrap; }
+.sill:hover .sill__go { text-decoration-thickness: 4px; }
+
+/* ---------- the goal, which is also the way in ---------- */
+.goal { padding-block: clamp(72px, 11vw, 168px); }
+.goal__since { grid-column: 1 / 7; margin-bottom: 28px; font-weight: 500; }
+.goal__line {
+  grid-column: 1 / 12;
+  font: 400 clamp(1.65rem, 0.9rem + 2.9vw, 3.3rem)/1.2 var(--display);
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.k {
+  text-decoration: none;
+  background: linear-gradient(var(--u), var(--u)) 0 96% / 100% 0.14em no-repeat;
+  padding-bottom: 0.04em;
+  transition: background-size 0.2s ease;
+}
+.k:hover, .k:focus-visible { background-size: 100% 0.3em; }
+.k--olive { --u: #a39a5a; }
+.k--teal { --u: var(--teal); }
+.k--orange { --u: var(--orange); }
+.k--green { --u: var(--green); }
+
+/* ---------- Day Center: get help ---------- */
+.day { background: var(--teal); padding-block: clamp(64px, 8vw, 120px) clamp(56px, 7vw, 104px); }
+.day__grid { row-gap: clamp(40px, 6vw, 80px); align-items: start; }
+.day__copy { grid-column: 1 / 7; }
+.day__copy .lead { margin-top: 24px; max-width: 26em; font-weight: 500; }
+.day__list { margin-top: 16px; max-width: 30em; }
+.sign {
+  grid-column: 8 / 13;
+  background: var(--paper);
+  padding: clamp(22px, 2.4vw, 32px);
+}
+.sign__title { font: 400 1.5rem/1.2 var(--display); }
+.sign__hours { width: 100%; margin-top: 14px; border-collapse: collapse; font-size: 1rem; line-height: 1.35; }
+.sign__hours th, .sign__hours td { padding: 11px 10px; border-top: 1px solid rgb(6 40 31 / 0.22); vertical-align: top; text-align: left; font-weight: 400; }
+.sign__hours td { text-align: right; white-space: nowrap; font-weight: 600; }
+.sign__hours small { display: block; font-size: 0.8125rem; opacity: 0.85; }
+.sign__hours tr.is-today th, .sign__hours tr.is-today td { background: var(--green); color: var(--white); border-top-color: var(--green); }
+.sign__today { display: block; font-size: 0.8125rem; font-weight: 600; }
+.sign__where { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgb(6 40 31 / 0.22); display: flex; flex-wrap: wrap; gap: 4px 20px; font-weight: 600; }
+.sign__where a { text-decoration-thickness: 2px; text-underline-offset: 0.25em; padding-block: 6px; }
+.sign__note { margin-top: 8px; font-size: 0.9375rem; }
+.day__door { grid-column: 1 / 13; aspect-ratio: 1798 / 816; --open: 95deg; --seal: 26cqw; }
+.day__door .leaf::before { inset: 3.2cqw; }
+
+/* ---------- Outreach: no door, the street ---------- */
+.street { background: var(--green); color: var(--white); --focus: var(--white); }
+.street__photo { width: 100%; aspect-ratio: 9 / 4; max-height: 82vh; object-fit: cover; object-position: 50% 30%; }
+.street__grid { padding-block: clamp(40px, 5vw, 72px); align-items: start; }
+.street__grid h2 { grid-column: 1 / 6; }
+.street__copy { grid-column: 7 / 13; }
+.street__copy .actions { margin-top: 12px; }
+
+/* ---------- Employment Services ---------- */
+.work { padding-block: clamp(72px, 10vw, 152px); }
+.work__grid { align-items: center; }
+.work__door { grid-column: 1 / 7; aspect-ratio: 568 / 638; --look: 72% 50%; --open: 92deg; --depth: 220cqw; }
+.work__copy { grid-column: 8 / 13; }
+.work__copy .lead { margin-top: 24px; }
+.work__copy p + p { margin-top: 14px; }
+.work__copy .actions { margin-top: 14px; }
+
+/* ---------- Housing ---------- */
+.home { background: var(--orange); }
+.home__grid { align-items: center; padding-block: clamp(64px, 8vw, 120px); }
+.home__copy { grid-column: 1 / 6; }
+.home__copy .lead { margin-top: 24px; font-weight: 500; }
+.home__copy p + p { margin-top: 14px; }
+.home__door { grid-column: 6 / 13; aspect-ratio: 16 / 15; --look: 58% 50%; --open: 94deg; --depth: 260cqw; --seal: 44cqw; }
+
+.own { position: relative; overflow: hidden; background: var(--paper); }
+.own__photo { width: 100%; height: clamp(440px, 58vw, 800px); object-fit: cover; object-position: 50% 42%; }
+.own__grid { position: absolute; inset: 0; align-items: end; }
+.own__quote {
+  grid-column: 1 / 6;
+  position: relative;
+  background: var(--paper);
+  padding: clamp(28px, 3.2vw, 48px) clamp(24px, 3vw, 44px) clamp(28px, 3.2vw, 48px) 0;
+}
+.own__quote::before { content: ""; position: absolute; right: 100%; top: 0; bottom: 0; width: 50vw; background: var(--paper); }
+.own__quote p { font: italic 400 clamp(1.5rem, 1rem + 1.7vw, 2.5rem)/1.2 var(--display); text-wrap: balance; }
+.own__quote footer { margin-top: 16px; font-size: 0.9375rem; font-weight: 500; }
+
+/* ---------- Volunteer and give ---------- */
+.vol { padding-block: clamp(72px, 10vw, 152px); }
+.vol__grid { align-items: center; }
+.vol__photo { grid-column: 1 / 8; }
+.vol__photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.vol__copy { grid-column: 9 / 13; }
+.vol__copy .lead { margin-top: 20px; }
+
+.give { background: var(--green); color: var(--white); --focus: var(--white); padding-block: clamp(64px, 9vw, 136px); }
+.give__grid { align-items: center; }
+.give__ask { grid-column: 1 / 10; }
+.give__seal { grid-column: 10 / 13; width: 100%; height: auto; }
+.give__ask h2 { font-size: clamp(1.9rem, 1.1rem + 2.9vw, 3.5rem); line-height: 1.1; }
+.give__ask p:not(.actions) { margin-top: 22px; max-width: 34em; }
+
+/* ---------- footer ---------- */
+.foot { background: var(--ink); color: var(--white); --focus: var(--white); padding-block: clamp(48px, 6vw, 80px); font-size: 0.9375rem; }
+.foot__grid { row-gap: 32px; align-items: start; }
+.foot__brand { grid-column: 1 / 3; }
+.foot__brand img { width: clamp(88px, 9vw, 120px); height: auto; }
+.foot__reach { grid-column: 3 / 6; font-style: normal; line-height: 1.75; }
+.foot__links { grid-column: 6 / 9; line-height: 1.75; }
+.foot__note { grid-column: 9 / 13; color: rgb(255 255 255 / 0.85); }
+.foot__note p + p { margin-top: 10px; }
+.foot a { text-underline-offset: 0.25em; padding-block: 4px; }
+.foot a:hover { text-decoration-thickness: 2px; }
+
+/* ---------- phone dock ---------- */
+.dock { display: none; }
+
+/* ---------- tablet and phone ---------- */
+@media (max-width: 859px) {
+  :root { --top: 64px; }
+  .top { position: static; }
+  .brand { grid-column: 1 / 9; }
+  .brand img { width: 40px; height: 40px; }
+  .brand__name { font-size: 0.9rem; }
+  .brand__name span { display: block; }
+  .top__nav { grid-column: 9 / 13; }
+  .top__more, .top__help { display: none; }
+  .top__nav .btn { padding-inline: 18px; }
+
+  .hero__door, .hero__copy { grid-column: 1 / 13; grid-row: auto; }
+  .hero__door { margin: 0 calc(-1 * var(--pad)); height: min(80vw, 62svh); --look: 12% 40%; }
+  .hero__copy { padding-block: 28px 32px; }
+  .hero__sub { margin-top: 16px; }
+  .actions { margin-top: 22px; }
+  .sill__grid { padding-block: 14px; }
+  .sill__now, .sill__where { grid-column: 1 / 13; }
+  .sill__go { display: none; }
+
+  .goal__since { grid-column: 1 / 13; }
+  .goal__line { grid-column: 1 / 13; }
+
+  .day__copy, .sign, .day__door { grid-column: 1 / 13; }
+  .day__door { aspect-ratio: 3 / 2; margin-inline: calc(-1 * var(--pad)); --look: 74% 50%; --open: 97deg; --seal: 40cqw; }
+
+  .street__photo { aspect-ratio: 4 / 3; object-position: 30% 30%; }
+  .street__grid h2, .street__copy { grid-column: 1 / 13; }
+  .street__copy { margin-top: 16px; }
+
+  .work__grid { row-gap: 84px; }
+  .work__door, .work__copy { grid-column: 1 / 13; }
+
+  .home__grid { row-gap: 40px; }
+  .home__copy, .home__door { grid-column: 1 / 13; }
+  .home__door { margin-inline: calc(-1 * var(--pad)); aspect-ratio: 1; }
+
+  /* photo first, the words below on a solid ground */
+  .own__photo { height: auto; aspect-ratio: 4 / 3; object-position: 62% 50%; }
+  .own__grid { position: static; }
+  .own__quote { grid-column: 1 / 13; padding-right: 0; }
+
+  .vol__grid { row-gap: 28px; }
+  .vol__photo, .vol__copy { grid-column: 1 / 13; }
+  .vol__photo { margin-inline: calc(-1 * var(--pad)); }
+  .vol { padding-top: 0; padding-bottom: 56px; }
+  .give__ask { grid-column: 1 / 13; }
+  .give__seal { display: none; }
+
+  .foot__brand { grid-column: 1 / 13; }
+  .foot__reach { grid-column: 1 / 7; }
+  .foot__links { grid-column: 7 / 13; }
+  .foot__note { grid-column: 1 / 13; }
+
+  /* sticky at the end of the page: it rides the bottom of the screen, and rests under the footer */
+  .dock {
+    position: sticky; bottom: 0; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 10px var(--pad) calc(10px + env(safe-area-inset-bottom));
+    background: var(--paper);
+    box-shadow: 0 -1px 0 rgb(6 40 31 / 0.18);
+  }
+  .dock__help { display: flex; flex-direction: column; text-decoration: none; padding-block: 4px; line-height: 1.25; }
+  .dock__help span { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  .dock__help small { font-size: 0.8125rem; margin-top: 3px; }
+  .dock .btn { min-height: 48px; padding-inline: 28px; }
+}
+
+@media (min-width: 860px) and (max-width: 1099px) {
+  .hero__copy { grid-column: 1 / 7; }
+  .hero__door { grid-column: 7 / 13; --open: 69deg; }
+  .sill__now { grid-column: 1 / 7; }
+  .sill__where { grid-column: 7 / 13; }
+  .sill__go { display: none; }
+  .foot__brand { grid-column: 1 / 3; }
+  .foot__reach { grid-column: 3 / 7; }
+  .foot__links { grid-column: 7 / 13; }
+  .foot__note { grid-column: 3 / 13; }
+}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* the door on Curtis Street opens once, as you arrive */
+  .doorway--arrive .leaf { animation: swing-r 1.5s cubic-bezier(0.3, 0.6, 0.2, 1) 0.35s both; }
+  .doorway--arrive .leaf::after { animation: shade 1.5s cubic-bezier(0.3, 0.6, 0.2, 1) 0.35s both; }
+}
+
+@keyframes swing-l { from { transform: rotateY(0deg); } to { transform: rotateY(var(--open, 96deg)); } }
+@keyframes swing-r { from { transform: rotateY(0deg); } to { transform: rotateY(calc(-1 * var(--open, 96deg))); } }
+@keyframes shade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes underline { from { background-size: 0% 0.14em; } to { background-size: 100% 0.14em; } }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* every other door swings open as it comes up the page */
+    .doorway--scroll .leaf--l { animation: swing-l linear both; }
+    .doorway--scroll .leaf--r { animation: swing-r linear both; }
+    .doorway--scroll .leaf::after { animation: shade linear both; }
+    .doorway--scroll .leaf,
+    .doorway--scroll .leaf::after {
+      animation-timeline: view();
+      animation-range: entry 55% cover 52%;
+    }
+
+    /* the four phrases of the goal are underlined as you read them */
+    .goal .k { animation: underline linear both; }
+    .goal .k { animation-timeline: view(); animation-range: entry 80% cover 42%; }
+    .goal .k:hover, .goal .k:focus-visible { animation: none; }
+  }
+}

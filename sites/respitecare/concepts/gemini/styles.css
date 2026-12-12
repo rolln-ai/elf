@@ -1,0 +1,1336 @@
+/* ==========================================================================
+   Respite Care: "One Story, Every Hour" (Concept: Gemini 4 Neon)
+   Shared 12-column grid, strict role tokens, WCAG AA+, CSS-only scroll motion
+   ========================================================================== */
+
+:root {
+  /* Palette role tokens: one color, one job */
+  --surface-paper: #F7F5F0;
+  --surface-white: #FFFFFF;
+  --surface-mint: #D1E6D5;
+  --surface-navy: #1D495B;
+  --surface-navy-deep: #143542;
+
+  --ink-primary: #1D495B;
+  --ink-body: #3A4546;
+  --ink-on-mint: #283739;
+  --ink-on-navy: #FFFFFF;
+  --ink-on-navy-soft: #D1E6D5;
+
+  --action-crimson: #AA384C;
+  --action-crimson-hover: #8C2B3C;
+  --link-crimson-on-mint: #962E40;
+
+  --accent-slate: #7B92AC;
+
+  --rule-on-light: rgba(29, 73, 91, 0.18);
+  --rule-on-mint: rgba(29, 73, 91, 0.22);
+  --rule-on-navy: rgba(209, 230, 213, 0.28);
+
+  /* Typography */
+  --font-display: "Montserrat", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+  /* Shared grid & rhythm */
+  --shell-max: 1320px;
+  --shell-pad: 60px;
+  --gutter: 24px;
+
+  /* Radii (rounded frames and buttons) */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+}
+
+@media (max-width: 1180px) {
+  :root {
+    --shell-pad: 32px;
+    --gutter: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --shell-pad: 16px;
+    --gutter: 16px;
+  }
+}
+
+/* Base reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background: var(--surface-navy-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  color: var(--ink-body);
+  background: var(--surface-paper);
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1.5px;
+}
+
+/* Accessible focus ring everywhere */
+:focus-visible {
+  outline: 3px solid var(--action-crimson);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.band-navy :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--surface-mint);
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 200;
+  padding: 12px 18px;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ink-on-navy);
+  background: var(--surface-navy);
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ==========================================================================
+   Shared container and 12-column grid (used by header, every band, footer)
+   ========================================================================== */
+.shell {
+  width: min(calc(100% - var(--shell-pad) * 2), var(--shell-max));
+  margin-inline: auto;
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: start;
+}
+
+/* Typography helpers */
+.h-display {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.h-display strong {
+  font-weight: 700;
+}
+
+.h-section {
+  font-size: clamp(1.85rem, 3.1vw, 2.75rem);
+}
+
+.h-sub {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.1875rem, 1.5vw, 1.375rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+/* Buttons and text links (one solid button per block, rounded) */
+.btn-primary,
+.btn-navy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 26px;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  transition: background-color 160ms ease, transform 160ms ease;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--action-crimson);
+  color: var(--ink-on-navy);
+}
+
+.btn-primary:hover {
+  background: var(--action-crimson-hover);
+}
+
+.btn-navy {
+  background: var(--surface-navy);
+  color: var(--ink-on-navy);
+}
+
+.btn-navy:hover {
+  background: var(--surface-navy-deep);
+}
+
+.btn-primary:active,
+.btn-navy:active {
+  transform: translateY(1px);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--action-crimson);
+  text-underline-offset: 0.28em;
+  text-decoration-thickness: 2px;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+.text-link:hover {
+  color: var(--action-crimson);
+}
+
+.text-link--on-mint {
+  color: var(--ink-primary);
+  text-decoration-color: var(--link-crimson-on-mint);
+}
+
+.text-link--on-mint:hover {
+  color: var(--link-crimson-on-mint);
+}
+
+.text-link--on-navy {
+  color: var(--ink-on-navy);
+  text-decoration-color: var(--ink-on-navy-soft);
+}
+
+.text-link--on-navy:hover {
+  color: var(--ink-on-navy-soft);
+}
+
+.actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+/* ==========================================================================
+   Sticky Header (Donate solid button + For families text link on all widths)
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--surface-white);
+  border-bottom: 1px solid var(--rule-on-light);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 76px;
+  padding-block: 10px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.brand-logo {
+  height: 38px;
+  width: auto;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.header-nav a {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  text-decoration: none;
+  padding-block: 6px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+.header-nav a:hover {
+  color: var(--action-crimson);
+  border-bottom-color: var(--action-crimson);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+.header-family-link {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--action-crimson);
+  text-underline-offset: 0.26em;
+  text-decoration-thickness: 2px;
+  padding-block: 8px;
+  white-space: nowrap;
+}
+
+.header-family-link:hover {
+  color: var(--action-crimson);
+}
+
+.header-donate {
+  min-height: 44px;
+  padding: 10px 22px;
+}
+
+@media (max-width: 1023px) {
+  .header-nav {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .header-inner {
+    min-height: 64px;
+    gap: 10px;
+  }
+
+  .brand-logo {
+    height: 28px;
+  }
+
+  .header-actions {
+    gap: 12px;
+  }
+
+  .header-family-link {
+    font-size: 0.84375rem;
+  }
+
+  .header-donate {
+    min-height: 40px;
+    padding: 8px 15px;
+    font-size: 0.875rem;
+  }
+}
+
+/* ==========================================================================
+   Section 1: Hero (Teal-Navy ground + Timnath Arch Portrait)
+   ========================================================================== */
+.band-navy {
+  background: var(--surface-navy);
+  color: var(--ink-on-navy);
+}
+
+.band-paper {
+  background: var(--surface-paper);
+  color: var(--ink-body);
+}
+
+.band-mint {
+  background: var(--surface-mint);
+  color: var(--ink-on-mint);
+}
+
+.hero {
+  padding-block: 44px 56px;
+}
+
+.hero-grid {
+  align-items: center;
+  row-gap: 32px;
+}
+
+.hero-copy {
+  grid-column: 1 / span 6;
+  padding-right: 16px;
+}
+
+.hero-title {
+  font-size: clamp(2.125rem, 4vw, 3.625rem);
+  color: var(--ink-on-navy);
+  line-height: 1.09;
+}
+
+.hero-title strong {
+  color: var(--ink-on-navy-soft);
+}
+
+.hero-lead {
+  margin: 22px 0 30px;
+  max-width: 38ch;
+  font-size: clamp(1.125rem, 1.55vw, 1.3125rem);
+  line-height: 1.55;
+  color: var(--ink-on-navy);
+}
+
+.hero-meta-links {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+
+.hero-media {
+  grid-column: 7 / span 6;
+}
+
+.arch-frame {
+  position: relative;
+  margin: 0;
+  padding: 10px;
+  border: 2px solid var(--accent-slate);
+  border-radius: 999px 999px 32px 32px;
+}
+
+.arch-frame img {
+  width: 100%;
+  aspect-ratio: 6 / 6.1;
+  max-height: 620px;
+  object-fit: cover;
+  object-position: 50% 44%;
+  border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+}
+
+@media (max-width: 1023px) {
+  .hero {
+    padding-block: 36px 48px;
+  }
+
+  .hero-copy {
+    grid-column: 1 / span 7;
+    padding-right: 8px;
+  }
+
+  .hero-media {
+    grid-column: 8 / span 5;
+  }
+
+  .arch-frame img {
+    aspect-ratio: 4 / 5;
+    max-height: 500px;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Mobile rule: photo FIRST, zero text over faces, copy below on solid teal-navy */
+  .hero {
+    padding-block: 16px 36px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    row-gap: 22px;
+  }
+
+  .hero-media {
+    grid-column: 1;
+    order: 1;
+  }
+
+  .hero-copy {
+    grid-column: 1;
+    order: 2;
+    padding-right: 0;
+  }
+
+  .arch-frame {
+    padding: 8px;
+    border-radius: 180px 180px 26px 26px;
+  }
+
+  .arch-frame img {
+    aspect-ratio: 4 / 3.4;
+    max-height: 300px;
+    object-position: 50% 42%;
+    border-radius: 172px 172px var(--radius-md) var(--radius-md);
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+    line-height: 1.15;
+  }
+
+  .hero-lead {
+    margin: 12px 0 20px;
+    font-size: 1.03125rem;
+    line-height: 1.5;
+  }
+
+  .hero-meta-links {
+    margin-top: 10px;
+    gap: 4px 20px;
+  }
+}
+
+/* ==========================================================================
+   Section 2: Care Around the Clock (Panoramic Photo + 24/7 Care Ledger)
+   ========================================================================== */
+.band-care {
+  padding-block: 64px 80px;
+}
+
+.panoramic-wrap {
+  grid-column: 1 / -1;
+  margin: 0 0 56px;
+  overflow: clip;
+  border-radius: var(--radius-lg);
+}
+
+.panoramic-wrap img {
+  width: 100%;
+  aspect-ratio: 21 / 9.8;
+  object-fit: cover;
+  object-position: 50% 48%;
+  border-radius: var(--radius-lg);
+}
+
+.care-intro {
+  grid-column: 1 / span 5;
+}
+
+.care-intro h2 {
+  color: var(--ink-primary);
+}
+
+.care-philosophy {
+  margin: 20px 0 26px;
+  font-size: clamp(1.1875rem, 1.55vw, 1.375rem);
+  line-height: 1.52;
+  color: var(--ink-primary);
+  font-style: italic;
+}
+
+.care-ledger {
+  grid-column: 7 / span 6;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule-on-light);
+}
+
+.care-ledger-item {
+  padding-block: 20px;
+  border-bottom: 1px solid var(--rule-on-light);
+}
+
+.care-ledger-item:first-child {
+  padding-top: 18px;
+}
+
+.care-ledger-item h3 {
+  color: var(--ink-primary);
+  margin-bottom: 6px;
+}
+
+.care-ledger-item p {
+  margin: 0;
+  color: var(--ink-body);
+}
+
+@media (max-width: 1023px) {
+  .band-care {
+    padding-block: 52px 64px;
+  }
+
+  .panoramic-wrap {
+    margin-bottom: 40px;
+  }
+
+  .care-intro {
+    grid-column: 1 / span 5;
+  }
+
+  .care-ledger {
+    grid-column: 6 / span 7;
+  }
+}
+
+@media (max-width: 767px) {
+  .band-care {
+    padding-block: 36px 52px;
+  }
+
+  .panoramic-wrap {
+    margin-bottom: 32px;
+    border-radius: var(--radius-md);
+  }
+
+  .panoramic-wrap img {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-md);
+  }
+
+  .care-intro,
+  .care-ledger {
+    grid-column: 1 / -1;
+  }
+
+  .care-intro {
+    margin-bottom: 28px;
+  }
+}
+
+/* ==========================================================================
+   Section 3: Pebbles, Rocks, and Boulders (Brand Mint Ground)
+   ========================================================================== */
+.band-ages {
+  padding-block: 76px 84px;
+}
+
+.section-head-row {
+  align-items: end;
+  margin-bottom: 40px;
+}
+
+.section-head-title {
+  grid-column: 1 / span 8;
+  color: var(--ink-primary);
+}
+
+.section-head-action {
+  grid-column: 9 / span 4;
+  justify-self: end;
+}
+
+.age-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.age-row {
+  padding-block: 36px;
+  border-top: 1px solid var(--rule-on-mint);
+  align-items: center;
+  row-gap: 24px;
+}
+
+.age-row:last-child {
+  padding-bottom: 0;
+}
+
+.age-copy {
+  grid-column: 1 / span 5;
+}
+
+.age-title-line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.stone-mark {
+  flex-shrink: 0;
+  display: block;
+}
+
+.age-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink-primary);
+}
+
+.age-range {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--link-crimson-on-mint);
+}
+
+.age-desc {
+  margin: 0;
+  color: var(--ink-on-mint);
+  max-width: 44ch;
+}
+
+.age-photo {
+  grid-column: 7 / span 6;
+  margin: 0;
+  overflow: clip;
+  border-radius: var(--radius-lg);
+}
+
+.age-photo img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
+.age-photo--garden img {
+  object-position: 50% 18%;
+}
+
+.age-photo--rocks img {
+  object-position: 50% 24%;
+}
+
+.age-photo--boulders img {
+  object-position: 50% 30%;
+}
+
+@media (max-width: 1023px) {
+  .band-ages {
+    padding-block: 60px 68px;
+  }
+
+  .age-copy {
+    grid-column: 1 / span 6;
+  }
+
+  .age-photo {
+    grid-column: 7 / span 6;
+  }
+}
+
+@media (max-width: 767px) {
+  .band-ages {
+    padding-block: 48px 56px;
+  }
+
+  .section-head-row {
+    margin-bottom: 24px;
+    row-gap: 8px;
+  }
+
+  .section-head-title,
+  .section-head-action {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .age-row {
+    padding-block: 28px;
+    grid-template-columns: 1fr;
+    row-gap: 18px;
+  }
+
+  .age-photo {
+    grid-column: 1;
+    order: 1;
+    border-radius: var(--radius-md);
+  }
+
+  .age-photo img {
+    border-radius: var(--radius-md);
+  }
+
+  .age-copy {
+    grid-column: 1;
+    order: 2;
+  }
+}
+
+/* ==========================================================================
+   Section 4: Enrichment & Camps (Asymmetric Editorial Diptych)
+   ========================================================================== */
+.band-enrichment {
+  padding-block: 80px;
+}
+
+.enrichment-grid {
+  align-items: stretch;
+  row-gap: 28px;
+}
+
+.enrichment-primary {
+  grid-column: 1 / span 7;
+  margin: 0;
+  display: flex;
+}
+
+.enrichment-primary img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 50% 22%;
+  border-radius: var(--radius-lg);
+}
+
+.enrichment-side {
+  grid-column: 8 / span 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.enrichment-copy h2 {
+  color: var(--ink-primary);
+}
+
+.enrichment-copy p {
+  margin: 16px 0 18px;
+  color: var(--ink-body);
+}
+
+.enrichment-secondary {
+  margin: 0;
+}
+
+.enrichment-secondary img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 50% 42%;
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 1023px) {
+  .band-enrichment {
+    padding-block: 64px;
+  }
+
+  .enrichment-primary {
+    grid-column: 1 / span 6;
+  }
+
+  .enrichment-side {
+    grid-column: 7 / span 6;
+  }
+}
+
+@media (max-width: 767px) {
+  .band-enrichment {
+    padding-block: 48px;
+  }
+
+  .enrichment-primary,
+  .enrichment-side {
+    grid-column: 1 / -1;
+  }
+
+  .enrichment-primary img {
+    border-radius: var(--radius-md);
+  }
+}
+
+/* ==========================================================================
+   Section 5: New Timnath Home (2026) + Parent Voice (Deep Teal-Navy Ground)
+   ========================================================================== */
+.band-home {
+  padding-block: 84px;
+}
+
+.home-top {
+  align-items: center;
+  row-gap: 28px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--rule-on-navy);
+}
+
+.home-copy {
+  grid-column: 1 / span 5;
+}
+
+.home-copy h2 {
+  color: var(--ink-on-navy);
+}
+
+.home-copy h2 strong {
+  color: var(--ink-on-navy-soft);
+}
+
+.home-copy p {
+  margin: 18px 0 28px;
+  color: var(--ink-on-navy);
+}
+
+.home-aerial {
+  grid-column: 6 / span 7;
+  margin: 0;
+}
+
+.home-aerial img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 50% 34%;
+  border-radius: var(--radius-lg);
+}
+
+.home-voice {
+  padding-top: 56px;
+  align-items: center;
+  row-gap: 28px;
+}
+
+.home-lobby {
+  grid-column: 1 / span 5;
+  margin: 0;
+}
+
+.home-lobby img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: 50% 45%;
+  border-radius: var(--radius-md);
+}
+
+.parent-quote-wrap {
+  grid-column: 6 / span 7;
+  padding-left: 16px;
+}
+
+.parent-quote {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(1.3125rem, 2.15vw, 1.75rem);
+  line-height: 1.44;
+  color: var(--ink-on-navy);
+  font-style: italic;
+}
+
+.parent-attribution {
+  margin: 16px 0 0;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ink-on-navy-soft);
+}
+
+.impact-line {
+  margin: 22px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule-on-navy);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink-on-navy-soft);
+}
+
+@media (max-width: 1023px) {
+  .band-home {
+    padding-block: 64px;
+  }
+
+  .home-copy {
+    grid-column: 1 / span 6;
+  }
+
+  .home-aerial {
+    grid-column: 7 / span 6;
+  }
+
+  .home-lobby {
+    grid-column: 1 / span 5;
+  }
+
+  .parent-quote-wrap {
+    grid-column: 6 / span 7;
+    padding-left: 8px;
+  }
+}
+
+@media (max-width: 767px) {
+  .band-home {
+    padding-block: 52px;
+  }
+
+  .home-top {
+    padding-bottom: 40px;
+  }
+
+  .home-voice {
+    padding-top: 40px;
+  }
+
+  .home-copy,
+  .home-aerial,
+  .home-lobby,
+  .parent-quote-wrap {
+    grid-column: 1 / -1;
+    padding-left: 0;
+  }
+
+  .home-aerial img {
+    border-radius: var(--radius-md);
+  }
+}
+
+/* ==========================================================================
+   Section 6 & 7: Volunteer (Brand Mint) + Give a Gift (Warm Paper)
+   ========================================================================== */
+.band-split {
+  padding-block: 72px;
+}
+
+.split-grid {
+  align-items: center;
+  row-gap: 28px;
+}
+
+.split-photo-left {
+  grid-column: 1 / span 6;
+  margin: 0;
+}
+
+.split-copy-right {
+  grid-column: 7 / span 6;
+  padding-left: 16px;
+}
+
+.split-copy-left {
+  grid-column: 1 / span 6;
+  padding-right: 16px;
+}
+
+.split-photo-right {
+  grid-column: 7 / span 6;
+  margin: 0;
+}
+
+.split-photo-left img,
+.split-photo-right img {
+  width: 100%;
+  aspect-ratio: 16 / 10.5;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
+.split-photo-left img {
+  object-position: 50% 35%;
+}
+
+.split-photo-right img {
+  object-position: 50% 12%;
+}
+
+.split-copy-right h2,
+.split-copy-left h2 {
+  color: var(--ink-primary);
+}
+
+.split-copy-right p,
+.split-copy-left p {
+  margin: 16px 0 26px;
+  max-width: 46ch;
+}
+
+.band-mint .split-copy-right p {
+  color: var(--ink-on-mint);
+}
+
+@media (max-width: 1023px) {
+  .band-split {
+    padding-block: 56px;
+  }
+
+  .split-copy-right {
+    padding-left: 8px;
+  }
+
+  .split-copy-left {
+    padding-right: 8px;
+  }
+}
+
+@media (max-width: 767px) {
+  .band-split {
+    padding-block: 48px;
+  }
+
+  .split-grid {
+    grid-template-columns: 1fr;
+    row-gap: 22px;
+  }
+
+  .split-photo-left,
+  .split-copy-right,
+  .split-copy-left,
+  .split-photo-right {
+    grid-column: 1;
+    padding: 0;
+  }
+
+  .split-photo-right {
+    order: 1;
+  }
+
+  .split-copy-left {
+    order: 2;
+  }
+
+  .split-photo-left img,
+  .split-photo-right img {
+    border-radius: var(--radius-md);
+  }
+}
+
+/* ==========================================================================
+   Footer (Deep Teal-Navy, aligned to the same 12-column grid)
+   ========================================================================== */
+.site-footer {
+  background: var(--surface-navy-deep);
+  color: var(--ink-on-navy);
+  padding-block: 64px 36px;
+}
+
+.footer-grid {
+  row-gap: 36px;
+  padding-bottom: 44px;
+  border-bottom: 1px solid var(--rule-on-navy);
+}
+
+.footer-brand {
+  grid-column: 1 / span 5;
+}
+
+.footer-logo {
+  width: 136px;
+  height: auto;
+  margin-bottom: 18px;
+}
+
+.footer-address {
+  margin: 0;
+  font-style: normal;
+  font-size: 0.96875rem;
+  line-height: 1.65;
+  color: var(--ink-on-navy);
+}
+
+.footer-address a {
+  color: var(--ink-on-navy-soft);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+
+.footer-tax {
+  margin: 12px 0 0;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  color: var(--ink-on-navy-soft);
+}
+
+.footer-col-families {
+  grid-column: 7 / span 3;
+}
+
+.footer-col-involved {
+  grid-column: 10 / span 3;
+}
+
+.footer-heading {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ink-on-navy-soft);
+}
+
+.footer-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink-on-navy);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--ink-on-navy-soft);
+  text-decoration: underline;
+}
+
+.footer-note {
+  padding-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-family: var(--font-display);
+  font-size: 0.84375rem;
+  color: var(--ink-on-navy-soft);
+}
+
+.footer-note p {
+  margin: 0;
+}
+
+.footer-note a {
+  color: var(--ink-on-navy);
+  font-weight: 600;
+}
+
+@media (max-width: 1023px) {
+  .footer-brand {
+    grid-column: 1 / span 6;
+  }
+
+  .footer-col-families {
+    grid-column: 7 / span 3;
+  }
+
+  .footer-col-involved {
+    grid-column: 10 / span 3;
+  }
+}
+
+@media (max-width: 767px) {
+  .site-footer {
+    padding-block: 48px 32px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-col-families {
+    grid-column: 1 / span 6;
+  }
+
+  .footer-col-involved {
+    grid-column: 7 / span 6;
+  }
+}
+
+/* ==========================================================================
+   CSS-Only Scroll-Driven Motion (Gated behind @supports & reduced-motion)
+   1) Room to Breathe: panoramic play photo opens wide as it enters view
+   2) Growing in Stride: Pebbles, Rocks, and Boulders photos settle into place
+   Note: animation-timeline is declared in its own rule after animation.
+   All ancestors use overflow: clip, never overflow: hidden.
+   ========================================================================== */
+@keyframes room-open {
+  from {
+    clip-path: inset(0 4% 0 4% round 28px);
+  }
+  to {
+    clip-path: inset(0 0% 0 0% round 24px);
+  }
+}
+
+@keyframes room-settle {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes stone-rise {
+  from {
+    transform: translateY(24px) scale(0.985);
+    opacity: 0.55;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .panoramic-wrap {
+      animation: room-open linear both;
+    }
+
+    html .panoramic-wrap {
+      animation-timeline: view();
+      animation-range: entry 8% cover 42%;
+    }
+
+    .panoramic-wrap img {
+      animation: room-settle linear both;
+    }
+
+    html .panoramic-wrap img {
+      animation-timeline: view();
+      animation-range: entry 8% cover 45%;
+    }
+
+    .age-photo {
+      animation: stone-rise linear both;
+    }
+
+    html .age-photo {
+      animation-timeline: view();
+      animation-range: entry 4% entry 48%;
+    }
+  }
+}

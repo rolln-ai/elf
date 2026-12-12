@@ -1,0 +1,336 @@
+/* Respite Care, "Pebbles, Rocks, and Boulders" (opus concept)
+   One container, one twelve-column grid for every section.
+   Every photo is cut as a river stone; stones rest on a mint riverbank. */
+
+:root {
+  /* Role tokens: one color, one job */
+  --ink: #1D495B;        /* headings and text on light grounds; the deep ground */
+  --text: #5C615E;       /* body copy on white and mint */
+  --paper: #FFFFFF;      /* main ground; text on ink and heart */
+  --meadow: #D1E6D5;     /* hero and riverbank ground; text and buttons on ink */
+  --heart: #AA384C;      /* giving only: the Donate button and the Give ground */
+  --stone: #7B92AC;      /* non-text only: ground lines and empty stone fill */
+
+  --display: "Montserrat", "Avenir Next", "Segoe UI", sans-serif;
+  --roman: "Sorts Mill Goudy", "Goudy Old Style", Georgia, serif;
+  --body: "Mulish", "Avenir Next", "Segoe UI", sans-serif;
+
+  --margin: clamp(20px, 4.45vw, 64px);
+  --gutter: clamp(16px, 1.7vw, 24px);
+  --max: 1312px;
+  --section: clamp(64px, 8vw, 120px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 var(--body);
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; height: auto; }
+figure, blockquote { margin: 0; }
+h1, h2, h3, p { margin: 0; }
+main > section { isolation: isolate; }
+a { color: inherit; }
+
+/* Focus: dark ring on light grounds, white ring on dark grounds */
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.volunteer :focus-visible, .camps-band :focus-visible, .give :focus-visible, .site-footer :focus-visible { outline-color: var(--paper); }
+
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 50;
+  background: var(--ink); color: var(--paper); padding: 10px 16px; font: 700 0.95rem var(--display);
+}
+.skip:focus { top: 12px; }
+
+/* The one grid */
+.wrap { width: min(100% - 2 * var(--margin), var(--max)); margin-inline: auto; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+.grid > * { grid-column: 1 / -1; }
+
+/* Type: the brand's light-and-bold caps play */
+h1, h2 { font-family: var(--display); color: var(--ink); letter-spacing: -0.01em; text-wrap: balance; }
+h1 .light, h2 .light, h1 strong, h2 strong { text-wrap: balance; }
+h1 .light, h2 .light { font-weight: 300; }
+h1 strong, h2 strong { font-weight: 800; text-transform: uppercase; letter-spacing: 0.01em; }
+h1 { font-size: clamp(1.9rem, 1rem + 2.6vw, 3.4rem); line-height: 1.08; }
+h2 { font-size: clamp(1.55rem, 1rem + 1.7vw, 2.55rem); line-height: 1.12; }
+h1 .light, h2 .light { display: block; margin-bottom: 0.12em; }
+p + p { margin-top: 0.9em; }
+
+/* Stones: every photo is a river stone */
+.rest { position: relative; }
+.stone { position: relative; overflow: clip; background: var(--stone); }
+.stone img { width: 100%; height: 100%; object-fit: cover; }
+.s-hero-boulder { border-radius: 46% 54% 48% 52% / 41% 44% 56% 59%; aspect-ratio: 4 / 5; }
+.s-hero-pebble  { border-radius: 55% 45% 52% 48% / 52% 58% 42% 48%; aspect-ratio: 6 / 5; }
+.s-rock-a       { border-radius: 44% 56% 58% 42% / 47% 41% 59% 53%; aspect-ratio: 1 / 1.08; }
+.s-rock-b       { border-radius: 57% 43% 45% 55% / 45% 52% 48% 55%; aspect-ratio: 1 / 1.05; }
+.s-pebble       { border-radius: 58% 42% 52% 48% / 58% 62% 38% 42%; aspect-ratio: 6 / 5; }
+.s-rock         { border-radius: 42% 58% 61% 39% / 56% 54% 46% 44%; aspect-ratio: 7 / 6; }
+.s-boulder      { border-radius: 48% 52% 44% 56% / 62% 55% 45% 38%; aspect-ratio: 11 / 10; }
+.s-wide         { border-radius: 26% 32% 24% 30% / 52% 46% 54% 48%; aspect-ratio: 2.3 / 1; }
+
+/* A soft contact shadow where a stone meets the ground */
+.rest::after {
+  content: ""; position: absolute; z-index: -1;
+  left: 12%; right: 12%; bottom: -14px; height: 28px;
+  background: radial-gradient(closest-side, rgba(29, 73, 91, 0.28), rgba(29, 73, 91, 0));
+}
+
+/* Buttons: one solid button per block, shaped like a smooth pebble */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 12px 26px;
+  border-radius: 22px 28px 24px 30px / 26px 22px 30px 24px;
+  font: 700 1rem/1.2 var(--display); letter-spacing: 0.01em; text-decoration: none;
+  border: 2px solid transparent;
+}
+.btn-give  { background: var(--heart); color: var(--paper); }
+.btn-ink   { background: var(--ink); color: var(--paper); }
+.btn-mint  { background: var(--meadow); color: var(--ink); }
+.btn-white { background: var(--paper); color: var(--heart); }
+.btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.text-link { font: 600 1rem/1.3 var(--display); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: currentColor; }
+.text-link:hover { text-decoration-thickness: 3px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 28px; }
+
+/* Header */
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--paper);
+  border-bottom: 1px solid rgba(29, 73, 91, 0.12);
+}
+.header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
+.brand img { height: 56px; width: auto; }
+.top-actions { display: flex; align-items: center; gap: 22px; }
+.top-actions a:not(.btn) { font: 600 0.98rem/1.2 var(--display); color: var(--ink); text-underline-offset: 4px; }
+.families-link { text-decoration: underline; text-decoration-thickness: 2px; }
+.phone-link { text-decoration: none; }
+.phone-link:hover { text-decoration: underline; }
+.top-actions .btn { min-height: 44px; padding: 10px 22px; }
+
+/* Hero: a boulder and a pebble on mint */
+.hero { background: var(--meadow); padding-block: clamp(28px, 4vw, 64px) clamp(48px, 5vw, 72px); }
+.hero .grid { align-items: center; row-gap: 28px; }
+.hero-stones { position: relative; aspect-ratio: 1 / 0.92; }
+.rest-hero-boulder { position: absolute; right: 0; top: 0; width: 66%; }
+.rest-hero-pebble { position: absolute; left: 0; bottom: 4%; width: 44%; }
+.rest-hero-pebble .stone { outline: 6px solid var(--meadow); }
+.s-hero-boulder img { object-position: 50% 30%; }
+.s-hero-pebble img { object-position: 50% 32%; }
+.hero .text-link { color: var(--ink); }
+.lede { font-size: 1.15rem; color: var(--ink); margin-top: 18px; max-width: 34ch; }
+
+/* The gift of time */
+.time { padding-block: var(--section); }
+.time .grid { align-items: center; row-gap: 40px; }
+.time-stone .stone img { object-position: 50% 22%; }
+.time-copy p { max-width: 52ch; }
+.time-copy h2 { margin-bottom: 20px; }
+
+/* Volunteer on ink */
+.volunteer { background: var(--ink); color: var(--paper); padding-block: var(--section); }
+.volunteer h2 { color: var(--paper); margin-bottom: 20px; }
+.volunteer .grid { align-items: center; row-gap: 40px; }
+.vol-copy p { max-width: 50ch; }
+.vol-stone .stone { background: #2c5a6c; }
+.vol-stone .stone img { object-position: 50% 40%; }
+.volunteer .rest::after { background: radial-gradient(closest-side, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0)); }
+
+/* Pebbles, Rocks, and Boulders */
+.bank { padding-top: var(--section); overflow-x: clip; }
+.bank-head { row-gap: 36px; margin-bottom: clamp(40px, 5vw, 72px); }
+.belief {
+  font: 400 clamp(1.7rem, 1rem + 2.3vw, 3.1rem)/1.16 var(--roman);
+  color: var(--ink); letter-spacing: -0.005em;
+}
+.bank-title { font-size: clamp(1.35rem, 1rem + 1.1vw, 2rem); }
+.bank-title .light { display: inline; }
+.bank-grid { position: relative; isolation: isolate; row-gap: 0; }
+.ground { display: none; }
+.bank-stone { margin-bottom: 0; }
+.bank-stone::before { /* the ground line each stone rests on, phone layout */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; background: var(--stone); border-radius: 2px;
+}
+.s-pebble img { object-position: 50% 38%; }
+.s-rock img { object-position: 50% 30%; }
+.s-boulder img { object-position: 45% 40%; }
+.group { padding-top: 28px; padding-bottom: 48px; }
+.group h3 { font: 400 clamp(1.9rem, 1.4rem + 1vw, 2.4rem)/1 var(--roman); color: var(--ink); }
+.group .ages { font: 700 1rem/1.3 var(--display); color: var(--ink); margin-top: 10px; }
+.group .ages + p { margin-top: 8px; }
+.bank-actions { padding-bottom: var(--section); }
+
+/* Enrichment */
+.camps-photo { height: clamp(300px, 46vw, 680px); overflow: clip; }
+.camps-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 26%; }
+.camps-band { background: var(--ink); color: var(--paper); padding-block: clamp(48px, 6vw, 88px); }
+.camps-band h2 { color: var(--paper); }
+.camps-band .grid { row-gap: 20px; align-items: start; }
+.camps-copy p { max-width: 48ch; }
+.camps-copy .actions { margin-top: 24px; }
+
+/* Our home */
+.home { padding-block: var(--section); }
+.home .grid { row-gap: 24px; }
+.home-stone { margin-bottom: clamp(24px, 3vw, 40px); }
+.s-wide img { object-position: 50% 55%; }
+.home-copy p { max-width: 52ch; }
+
+/* Give */
+.give { background: var(--heart); color: var(--paper); padding-block: var(--section); }
+.give h2 { color: var(--paper); margin-bottom: 20px; }
+.give h2 .light:last-child { display: inline; }
+.give .grid { row-gap: 48px; align-items: center; }
+.give-copy p { max-width: 50ch; }
+.give-quote blockquote p { font: italic 400 clamp(1.45rem, 1rem + 1.2vw, 2.1rem)/1.28 var(--roman); color: var(--paper); }
+.give-quote figcaption { margin-top: 16px; font: 600 1rem/1.3 var(--display); }
+
+/* Footer */
+.site-footer { background: var(--ink); color: var(--paper); padding-block: 64px 40px; }
+.site-footer .grid { row-gap: 32px; align-items: start; }
+.foot-brand img { width: 150px; }
+.foot-contact p + p { margin-top: 12px; }
+.site-footer a { color: var(--meadow); text-underline-offset: 3px; }
+.foot-links ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.foot-links a { font: 600 1rem/1.3 var(--display); }
+.preview-note { font-size: 0.9rem; color: var(--meadow); border-top: 1px solid rgba(209, 230, 213, 0.3); padding-top: 20px; }
+
+/* Phone header: logo, For families, Donate */
+@media (max-width: 899px) {
+  .phone-link { display: none; }
+}
+@media (max-width: 479px) {
+  .header-row { min-height: 64px; gap: 10px; }
+  .brand img { height: 40px; }
+  .top-actions { gap: 14px; }
+  .top-actions a:not(.btn) { font-size: 0.92rem; }
+  .top-actions .btn { padding: 9px 16px; min-height: 44px; }
+}
+
+/* Phone layout: photos first, copy below on a solid ground */
+@media (max-width: 767px) {
+  .hero-stones { aspect-ratio: 1 / 0.86; }
+  .rest-hero-boulder { width: 64%; }
+  .rest-hero-pebble { width: 46%; bottom: 2%; }
+  .time-stone { grid-column: 1 / 11; }
+  .vol-stone { grid-column: 3 / -1; order: -1; }
+  .bank-stone.pebble { grid-column: 1 / 8; }
+  .bank-stone.rock { grid-column: 1 / 10; }
+  .bank-stone.boulder { grid-column: 1 / -1; }
+  .home-stone .stone { aspect-ratio: 1.45 / 1; }
+  .camps-photo { height: auto; aspect-ratio: 5 / 4; }
+}
+
+/* Tablet: 768 to 1023, still twelve columns */
+@media (min-width: 768px) {
+  .time-stone { grid-column: 1 / 6; }
+  .time-copy { grid-column: 7 / -1; }
+  .vol-copy { grid-column: 1 / 7; }
+  .vol-stone { grid-column: 8 / -1; }
+  .camps-band h2 { grid-column: 1 / 6; }
+  .camps-copy { grid-column: 7 / -1; }
+  .home h2 { grid-column: 1 / 6; }
+  .home-copy { grid-column: 7 / -1; }
+  .give-copy { grid-column: 1 / 8; }
+  .give-quote { grid-column: 8 / -1; }
+  .foot-brand { grid-column: 1 / 4; }
+  .foot-contact { grid-column: 4 / 8; }
+  .foot-links { grid-column: 8 / -1; }
+  .belief { grid-column: 1 / 11; }
+  .bank-title { grid-column: 1 / -1; }
+
+  /* Stones sit side by side on one mint riverbank, growing pebble to boulder */
+  .bank-grid { align-items: end; }
+  .ground {
+    display: block; grid-column: 1 / -1; grid-row: 2 / 4; align-self: stretch; z-index: -1;
+    background: var(--meadow);
+    box-shadow: 0 0 0 100vmax var(--meadow);
+    clip-path: inset(0 -100vmax);
+  }
+  .bank-stone::before { display: none; }
+  .bank-stone.pebble { grid-column: 1 / 4; grid-row: 1; }
+  .bank-stone.rock { grid-column: 4 / 8; grid-row: 1; }
+  .bank-stone.boulder { grid-column: 8 / -1; grid-row: 1; }
+  .group { grid-row: 2; align-self: start; }
+  .group.pebble { grid-column: 1 / 4; }
+  .group.rock { grid-column: 4 / 8; }
+  .group.boulder { grid-column: 8 / -1; }
+  .bank-actions { grid-row: 3; }
+  .group { padding-top: 36px; padding-bottom: 36px; }
+  .group p:last-child { max-width: 36ch; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero .grid { align-items: end; }
+  .hero-stones { grid-column: 3 / -1; }
+  .hero-copy { grid-column: 1 / -1; }
+  .group h3 { font-size: 1.75rem; }
+  .group p { font-size: 1rem; }
+}
+@media (min-width: 1024px) {
+  .hero-copy { grid-column: 1 / 7; grid-row: 1; }
+  .hero-stones { grid-column: 7 / -1; grid-row: 1; }
+  .time-stone { grid-column: 1 / 6; }
+  .time-copy { grid-column: 7 / 12; }
+  .foot-contact { grid-column: 4 / 7; }
+  .foot-links { grid-column: 7 / 10; }
+  .preview-note { grid-column: 10 / -1; border-top: 0; padding-top: 0; }
+  .belief { grid-column: 1 / 10; }
+}
+
+/* Motion: the stones roll in and come to rest on the riverbank.
+   The stone's outline turns as it rolls; the photo inside turns back,
+   so every face stays upright. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bank-stone { view-timeline-name: --stone; view-timeline-axis: block; }
+    .bank-stone .stone {
+      animation: stone-roll linear both;
+      animation-timeline: --stone;
+      animation-range: entry 5% cover 50%;
+    }
+    .bank-stone .stone img {
+      animation: photo-upright linear both;
+      animation-timeline: --stone;
+      animation-range: entry 5% cover 50%;
+    }
+    .bank-stone::after {
+      animation: shadow-settle linear both;
+      animation-timeline: --stone;
+      animation-range: entry 5% cover 50%;
+    }
+    /* Side by side, the three stones share one timeline and roll in together */
+    @media (min-width: 768px) {
+      .bank-grid { view-timeline-name: --bank; view-timeline-axis: block; }
+      .bank-stone .stone,
+      .bank-stone .stone img,
+      .bank-stone::after {
+        animation-timeline: --bank;
+        animation-range: entry 10% cover 40%;
+      }
+    }
+  }
+}
+@keyframes stone-roll {
+  from { translate: 122% 0; rotate: 140deg; }
+  to   { translate: 0 0; rotate: 0deg; }
+}
+@keyframes photo-upright {
+  0%   { rotate: -140deg; scale: 1.42; }
+  75%  { scale: 1.42; }
+  100% { rotate: 0deg; scale: 1; }
+}
+@keyframes shadow-settle {
+  0%   { opacity: 0; translate: 122% 0; }
+  100% { opacity: 1; translate: 0 0; }
+}
+
+@media (forced-colors: active) {
+  .btn { border-color: ButtonText; }
+  .stone { outline: 2px solid CanvasText; }
+}

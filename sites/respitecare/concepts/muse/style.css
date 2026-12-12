@@ -1,0 +1,261 @@
+/* Respite Care, concept "Pebbles to Boulders" (muse)
+   Role tokens: one color, one job.
+   --ink    headings and body text on light grounds, dark ground
+   --heart  the one solid action per block, the heart accent
+   --mint   garden ground behind dark text
+   --slate  decoration only: pebble rings, rules, large shapes
+   --paper  page ground, text on dark grounds
+   --body   secondary text on paper only */
+:root{
+  --ink:#1D495B;
+  --heart:#AA384C;
+  --heart-hover:#8F2C3E;
+  --mint:#D1E6D5;
+  --slate:#7B92AC;
+  --paper:#FFFFFF;
+  --body:#3E4A4D;
+  --radius-btn:999px;
+  --wrap:1240px;
+  --gutter:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--body);
+  font-family:"Montserrat",system-ui,sans-serif;
+  font-size:17px;line-height:1.55;font-weight:500;
+  overflow-x:clip;
+}
+img{display:block;max-width:100%;height:auto}
+figure{margin:0}
+h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:var(--ink);margin:0;text-wrap:balance}
+h1,h2{font-weight:300;text-transform:uppercase;letter-spacing:.01em;line-height:1.08}
+h1 strong,h2 strong{font-weight:800}
+h1{font-size:clamp(2.1rem,4.6vw,3.7rem)}
+h2{font-size:clamp(1.65rem,3.2vw,2.5rem)}
+h3{font-size:1.05rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+p{margin:0}
+a{color:var(--ink)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--heart);outline-offset:3px;border-radius:4px}
+.on-dark a:focus-visible{outline-color:var(--mint)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:.7rem 1.1rem;z-index:60;border-radius:0 0 12px 0}
+.skip:focus{left:0}
+
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);align-items:center}
+.section{padding-block:clamp(3.5rem,7vw,6rem);overflow:clip}
+.ground-mint{background:var(--mint);color:var(--ink)}
+.ground-navy{background:var(--ink);color:var(--paper)}
+.ground-navy h2,.ground-navy h3{color:var(--paper)}
+
+/* header */
+.site-head{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:3px solid var(--mint)}
+.head-in{display:flex;align-items:center;gap:1.5rem;padding-block:.7rem}
+.brand{flex:0 0 auto}
+.brand img{height:52px;width:auto}
+.head-nav{display:flex;gap:1.4rem;margin-inline:auto}
+.head-nav a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--ink)}
+.head-nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.head-actions{display:flex;align-items:center;gap:1.1rem;margin-left:auto}
+.head-family{font-weight:600;font-size:.95rem;color:var(--ink)}
+.btn{
+  display:inline-block;background:var(--heart);color:var(--paper);
+  font-weight:800;font-size:.98rem;text-decoration:none;
+  padding:.72rem 1.5rem;border-radius:var(--radius-btn);line-height:1.2;text-align:center;
+}
+.btn:hover{background:var(--heart-hover)}
+.btn-lg{padding:.9rem 1.9rem;font-size:1.05rem}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem;margin-top:1.6rem}
+.action-links{display:inline-flex;flex-wrap:wrap;gap:.4rem 1.3rem}
+.action-links a{font-weight:600;text-underline-offset:4px}
+.on-dark a{color:var(--paper)}
+
+/* pebbles: smooth stone photo frames */
+.pebble{position:relative}
+.pebble-frame{
+  display:block;overflow:clip;background:var(--mint);
+  border-radius:52% 48% 44% 56% / 60% 58% 40% 42%;
+  aspect-ratio:4/5;
+}
+.pebble-frame.frame-wide{aspect-ratio:5/4;border-radius:52% 48% 45% 55% / 58% 45% 55% 42%}
+.pebble-frame img{width:100%;height:100%;object-fit:cover}
+
+/* hero */
+.hero{padding-block:clamp(2.2rem,5vw,4.5rem) clamp(3rem,6vw,5rem);overflow:clip}
+.hero-copy{grid-column:1/8}
+.hero-place{
+  font-family:"Noto Serif",Georgia,serif;font-style:italic;font-size:1.15rem;color:var(--ink);margin-bottom:1rem;
+}
+.hero-place::before{content:"";display:inline-block;width:2.2rem;height:3px;background:var(--heart);border-radius:2px;vertical-align:middle;margin-right:.7rem}
+.hero-sub{font-size:clamp(1.05rem,1.6vw,1.25rem);max-width:34rem;margin-top:1.2rem;color:var(--ink)}
+.hero-pebble{grid-column:8/13}
+.hero-pebble .pebble-frame{box-shadow:0 0 0 10px var(--paper),0 0 0 13px var(--slate)}
+.hero-pebble .pebble-frame img{object-position:50% 22%}
+
+/* child first */
+.hug-pebble{grid-column:1/6}
+.hug-pebble .pebble-frame{aspect-ratio:4/5}
+.hug-pebble img{object-position:50% 68%}
+.child-first{grid-column:6/13}
+.belief{
+  font-family:"Noto Serif",Georgia,serif;font-style:italic;font-size:clamp(1.3rem,2.2vw,1.7rem);
+  line-height:1.4;color:var(--ink);margin:1.2rem 0;
+}
+.copy-block p{max-width:38rem}
+.ground-mint .copy-block p{color:var(--ink)}
+
+/* stepping stones: one baseline, growing sizes */
+.stones-head{grid-column:1/10}
+.stones-head p{margin-top:.9rem;color:var(--ink)}
+.stones{
+  grid-column:1/13;display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);
+  align-items:end;margin-top:1rem;
+}
+.stone{text-align:left}
+.stone-s{grid-column:1/4}
+.stone-m{grid-column:4/8}
+.stone-l{grid-column:8/13}
+.stone .pebble-frame{aspect-ratio:4/5}
+.stone-s .pebble-frame img{object-position:50% 30%}
+.stone-m .pebble-frame img{object-position:50% 25%}
+.stone-l .pebble-frame img{object-position:50% 18%}
+.stone-m .pebble-frame{border-radius:46% 54% 52% 48% / 58% 60% 42% 40%}
+.stone-l .pebble-frame{border-radius:55% 45% 48% 52% / 62% 56% 38% 44%}
+.stone h3{margin-top:1rem;color:var(--heart)}
+.stone p{margin-top:.35rem;font-size:.98rem;max-width:22rem;min-height:4.4rem}
+.stones-more{grid-column:1/13;margin-top:.5rem}
+.stones-more a{font-weight:700;text-underline-offset:4px}
+
+/* full-bleed band, copy below the photo */
+.band-sec{overflow:clip}
+.band{overflow:clip}
+.band img{width:100%;height:clamp(320px,52vw,640px);object-fit:cover;object-position:38% 42%}
+.band-strip{padding-block:2.2rem}
+.band-h{grid-column:1/8;font-size:clamp(1.4rem,2.6vw,2rem)}
+.band-p{grid-column:8/13;color:var(--paper)}
+
+/* camps */
+.camps-copy{grid-column:1/7}
+.camps-copy p{margin-top:1.1rem}
+.camps-copy strong{color:var(--ink)}
+.horse-pebble{grid-column:7/13}
+.horse-pebble img{object-position:50% 30%}
+
+/* new home */
+.home-copy{grid-column:1/6}
+.home-copy p{margin-top:1.1rem;color:var(--paper)}
+.home-photo{grid-column:6/13;overflow:clip;border-radius:200px 28px 200px 28px}
+.home-photo img{width:100%;height:100%;min-height:300px;object-fit:cover}
+
+/* parent quote, no photo beside it */
+.parent-quote{grid-column:3/11;text-align:center}
+.quote-mark{width:34px;height:auto;margin:0 auto 1.2rem;display:block}
+.parent-quote blockquote{
+  font-family:"Noto Serif",Georgia,serif;font-style:italic;
+  font-size:clamp(1.45rem,2.8vw,2.1rem);line-height:1.45;color:var(--ink);margin:0;text-wrap:balance;
+}
+.parent-quote figcaption{margin-top:1.1rem;font-weight:700;color:var(--heart)}
+
+/* help */
+.help-copy{grid-column:1/7}
+.help-copy p{margin-top:1.1rem}
+.help-pebble{grid-column:7/13}
+.help-pebble img{object-position:50% 35%}
+
+/* footer */
+.site-foot{padding-block:3rem 2.2rem}
+.foot-in{align-items:start}
+.foot-brand{grid-column:1/5}
+.foot-brand img{height:132px;width:auto}
+.foot-tag{font-family:"Noto Serif",Georgia,serif;font-style:italic;margin-top:.9rem;color:var(--paper)}
+.foot-contact{grid-column:5/9;color:var(--paper)}
+.foot-contact p+p{margin-top:.8rem}
+.foot-contact a{color:var(--paper);font-weight:700}
+.foot-links{grid-column:9/13;display:flex;flex-direction:column;gap:.55rem}
+.foot-links a{text-underline-offset:4px}
+.preview-note{grid-column:1/13;margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid var(--slate);font-size:.9rem;color:var(--paper)}
+.preview-note a{color:var(--paper)}
+
+.phone-dock{display:none}
+
+/* scroll motion: pebbles settle into place, and the wide band opens out.
+   Motion timelines sit in their own declarations after the shorthand. */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    .pebble .pebble-frame img{
+      animation:pebble-settle linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 75%;
+    }
+    .band{
+      animation:band-open linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 80%;
+    }
+  }
+}
+@keyframes pebble-settle{from{transform:scale(1.09)}to{transform:scale(1)}}
+@keyframes band-open{from{clip-path:inset(7% 5% 7% 5% round 90px)}to{clip-path:inset(0 0 0 0 round 0)}}
+
+/* tablet */
+@media (max-width:1024px){
+  .head-nav{display:none}
+  .hero-copy{grid-column:1/8}
+  .hero-pebble{grid-column:8/13}
+  .child-first{grid-column:6/13}
+  .home-copy{grid-column:1/6}
+  .parent-quote{grid-column:2/12}
+}
+/* small tablet */
+@media (max-width:768px){
+  .hero-copy{grid-column:1/13;order:1}
+  .hero-pebble{grid-column:3/11;order:2;margin-top:.5rem}
+  .hug-pebble{grid-column:3/11}
+  .child-first{grid-column:1/13}
+  .stones-head{grid-column:1/13}
+  .stone-s{grid-column:1/5}
+  .stone-m{grid-column:5/9}
+  .stone-l{grid-column:9/13}
+  .band-h{grid-column:1/13}
+  .band-p{grid-column:1/13;margin-top:.4rem}
+  .camps-copy{grid-column:1/13}
+  .horse-pebble{grid-column:2/12}
+  .home-copy{grid-column:1/13}
+  .home-photo{grid-column:1/13;border-radius:120px 24px 120px 24px}
+  .parent-quote{grid-column:1/13}
+  .help-copy{grid-column:1/13}
+  .help-pebble{grid-column:2/12}
+  .foot-brand{grid-column:1/7}
+  .foot-contact{grid-column:7/13}
+  .foot-links{grid-column:1/13;flex-direction:row;flex-wrap:wrap;gap:.5rem 1.4rem;margin-top:.6rem}
+}
+/* phone */
+@media (max-width:520px){
+  :root{--gutter:18px}
+  body{padding-bottom:72px}
+  .brand img{height:42px}
+  .head-family{display:none}
+  .head-actions .btn{padding:.62rem 1.15rem}
+  .hero-pebble{grid-column:2/12}
+  .hug-pebble{grid-column:2/12}
+  .stones{align-items:start}
+  .stone-s{grid-column:1/8}
+  .stone-m{grid-column:3/11}
+  .stone-l{grid-column:2/13}
+  .stone-m,.stone-l{margin-top:1.2rem}
+  .stone p{min-height:0}
+  .horse-pebble{grid-column:1/13}
+  .help-pebble{grid-column:1/13}
+  .foot-brand{grid-column:1/13}
+  .foot-contact{grid-column:1/13;margin-top:.4rem}
+  .phone-dock{
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;
+    background:var(--ink);align-items:center;justify-content:space-around;
+    padding:.55rem .6rem calc(.55rem + env(safe-area-inset-bottom));
+  }
+  .phone-dock a{font-weight:700;font-size:.95rem;text-decoration:none;padding:.45rem .6rem}
+  .phone-dock .dock-donate{background:var(--heart);border-radius:var(--radius-btn);padding:.55rem 1.3rem}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+}

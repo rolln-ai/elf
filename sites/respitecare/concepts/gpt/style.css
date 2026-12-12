@@ -1,0 +1,322 @@
+@font-face {
+  font-family: Montserrat;
+  src: url(assets/montserrat-latin.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url(assets/fraunces-latin-standard-italic.woff2) format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --ink: #1d495b;
+  --heart: #aa384c;
+  --fold: #cf5362;
+  --paper: #fff;
+  --mint: #d1e6d5;
+  --slate: #7b92ac;
+  --col: min(100vw / 14, 120px);
+  font-family: Montserrat, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box }
+body, h1, h2, p { margin: 0 }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(14,minmax(0,1fr));
+  align-items: center;
+  max-width: 1680px;
+  margin-inline: auto;
+}
+img { display: block; width: 100%; height: auto; object-fit: cover }
+svg { flex-shrink: 0 }
+.definitions { position: absolute }
+.sr, .skip:not(:focus) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: clip }
+.skip:focus { position: absolute; top: 1rem; left: 1rem; padding: 1rem; z-index: 10; background: var(--paper) }
+a { color: inherit; text-decoration: none }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px }
+a:hover, summary:hover { text-decoration: underline; text-underline-offset: .3em }
+h1, h2 {
+  font-size: min(4.56vw, 76.6px);
+  line-height: 1.045;
+  letter-spacing: -.044em;
+  font-weight: 625;
+}
+h1 strong { font-weight: 720 }
+.home h2 { font-weight: 420; font-size: min(3.9vw,65px) }
+.home strong { font-weight: 735; text-transform: uppercase; font-size: 1.08em }
+h2 { font-size: min(4.05vw, 68px); line-height: 1.05 }
+em {
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 520;
+  letter-spacing: -.044em;
+  font-size: 1.17em;
+  line-height: .85;
+}
+p {
+  font-weight: 480;
+  letter-spacing: -.012em;
+  text-wrap: pretty;
+  font-size: clamp(1rem,1.33vw,1.35rem);
+  line-height: 1.6;
+  margin-top: .95em;
+  max-width: 42ch;
+}
+.actions, .priority, .button, .more, .call { display: flex; align-items: center }
+.actions {
+  flex-wrap: wrap;
+  gap: 12px min(2.3vw,36px);
+  margin-top: clamp(24px,2.2vw,38px);
+  font-size: clamp(.94rem,1.15vw,1.125rem);
+  font-weight: 690;
+}
+.button, .more, .call { gap: .65em; min-height: 44px; width: fit-content }
+.button {
+  min-height: 3.45em;
+  padding: .8em 1.52em;
+  justify-content: center;
+  font-weight: 720;
+  border-radius: 100px;
+  color: var(--paper);
+  background: var(--ink);
+}
+.button svg, .more svg, .call svg { width: 1.34em; height: 1.34em }
+.donate { background: var(--heart); gap: .55em }
+.button:hover { text-decoration: none; box-shadow: inset 0 0 0 3px currentColor, 0 0 0 2px var(--ink) }
+.donate:hover { box-shadow: inset 0 0 0 3px currentColor, 0 0 0 2px var(--heart) }
+.more { gap: .4em }
+.call { font-variant-numeric: tabular-nums; gap: .55em }
+
+/* Header */
+header {
+  position: relative;
+  z-index: 2;
+  font-weight: 660;
+  letter-spacing: -.02em;
+  font-size: clamp(.875rem,1.1vw,1.125rem);
+}
+header .grid { min-height: clamp(92px,7.8vw,130px) }
+.logo { grid-column: 2 / 5; width: 2.15em; font-size: var(--col); display: flex; align-items: center; min-height: 44px }
+.logo img { width: 107.6%; flex-shrink: 0; margin-left: -3.5% }
+header nav {
+  grid-column: 5 / 11;
+  display: flex;
+  align-items: center;
+  gap: min(2.25vw,40px);
+}
+.priority { grid-column: 11 / -2; justify-self: end; gap: min(2.25vw,40px) }
+header a:not(.button,.logo), summary { display: flex; align-items: center; min-height: 44px }
+header details { position: relative }
+summary { cursor: pointer; list-style: none }
+summary::-webkit-details-marker { display: none }
+summary svg { width: .9em; height: .7em; margin-left: .22em }
+[open] summary svg { transform: rotate(180deg) }
+.links {
+  position: absolute;
+  left: -1.25em;
+  top: calc(100% + 6px);
+  padding: .6em 1.25em;
+  width: 15em;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 5px 5px 0 var(--mint);
+}
+header .small, header .links .small { display: none }
+header .button { min-height: 3.2em }
+@media (min-width: 991px) and (max-width: 1170px) {
+  .priority, header nav { gap: 1.7vw }
+  header .button { padding-inline: 1.25em }
+}
+
+/* Paper heart, one piece either side of a center crease. */
+.fold {
+  width: 19%;
+  aspect-ratio: 1.05;
+  position: absolute;
+  display: flex;
+  perspective: 600px;
+  transform: rotate(16deg);
+  color: var(--heart);
+}
+.fold span {
+  width: 50.5%;
+  background: currentColor;
+  transform-origin: right center;
+  clip-path: url(#half);
+}
+.fold span + span {
+  margin-left: -1%;
+  transform-origin: left center;
+  transform: scaleX(-1) translateX(-100%);
+  color: var(--fold);
+}
+.portrait, .tunnel, .craft { position: relative; grid-column: 8 / -2 }
+.hero {
+  padding-block: calc(.42 * var(--col)) calc(.65 * var(--col));
+}
+.portrait { aspect-ratio: 1.085; grid-row: 1 }
+.portrait img, .portrait::before {
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  clip-path: url(#cut);
+  object-position: center 20%;
+}
+.portrait::before {
+  content: "";
+  background: var(--mint);
+  transform: rotate(-11deg) translate(-2%,2%);
+}
+.laugh { position: absolute; width: 15%; height: 15%; top: .25%; right: -6%; transform: rotate(13deg); color: var(--ink) }
+.portrait .fold { bottom: 5%; right: 3%; transform: rotate(19deg) }
+.intro { grid-column: 2 / 8; grid-row: 1 }
+.intro em { color: var(--heart); font-size: 1.16em }
+.intro p { margin-top: 1.3em; font-size: clamp(1.05rem,1.49vw,1.5rem); line-height: 1.52; max-width: 39ch }
+
+/* Care */
+.care { background: var(--mint); position: relative; margin-top: calc(.66 * var(--col)) }
+.edge { fill: var(--mint); position: absolute; width: 100%; height: calc(var(--col)*.8); bottom: calc(100% - 1px) }
+.care .grid { padding-block: calc(.55 * var(--col)) calc(.95 * var(--col)) }
+.tunnel, .craft { grid-column: 2 / 7 }
+.tunnel img { aspect-ratio: 1.08; border-radius: 52% 48% 38% 62% / 52% 58% 42% 48%; object-position: center 60% }
+.tunnel .fold { bottom: 3%; left: 0; transform: rotate(-21deg) }
+.info { grid-column: 8 / -2 }
+
+/* Summer album */
+.camp, footer { background: var(--ink); color: var(--paper) }
+.album { max-width: none }
+.album img { height: min(30vw,520px); grid-column: span 5 }
+.album img:nth-child(2) { grid-column: span 4; object-position: center top }
+.strip { padding-block: calc(.63 * var(--col)) }
+.strip h2 { font-size: min(3.35vw,56px); grid-column: 2 / 11; text-wrap: pretty }
+.strip em { display: block }
+.strip .button { background: var(--paper); color: var(--ink); grid-column: 11 / -2; justify-self: end }
+.strip .button:hover, .strip .button:focus-visible, footer :focus-visible { outline: 3px solid var(--paper); outline-offset: 5px }
+
+/* Visit and giving */
+.home { padding-block: var(--col) }
+.home img { grid-column: 8 / -2; grid-row: 1; aspect-ratio: 1.55; border-radius: 52% 48% 0 0 / 52% 52% 0 0 }
+.home .info { grid-column: 2 / 7; grid-row: 1 }
+.giving { background: var(--mint) }
+.giving .grid { padding-block: calc(.75 * var(--col)) }
+.craft img { aspect-ratio: 1.1; object-position: center 34%; border-radius: 42% 58% 46% 54% / 43% 45% 55% 57% }
+.craft .fold { right: -6%; bottom: 3%; width: 27% }
+
+footer { padding-block: max(45px,calc(.65 * var(--col))); font-size: clamp(.9rem,1.1vw,1.15rem) }
+footer .grid { align-items: start }
+address { grid-column: 2 / 5; line-height: 1.75; font-style: normal }
+footer nav { grid-column: span 3; display: grid; justify-items: start; font-weight: 630 }
+footer a { display: inline-block; line-height: 1.75; padding-bottom: 10px }
+.note { grid-column: 11 / -2; margin: 0; font-size: .92em }
+.note a { font-weight: 700; text-decoration: underline; text-underline-offset: 4px }
+
+/* Let the two paper halves open as the craft comes into view. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes open-fold {
+      from { rotate: y var(--angle, 77deg) }
+      to { rotate: y 0deg }
+    }
+    .fold span + span { --angle: -77deg }
+    .care .fold span, .giving .fold span { animation: open-fold linear both }
+    html :is(.care,.giving) .fold span { animation-timeline: view(); animation-range: entry 0% cover 29% }
+  }
+}
+
+@media (max-width: 990px) {
+  header .grid { min-height: 84px }
+  .logo { width: 182px; grid-row: 1 }
+  header nav { grid-column: 13 / -2; grid-row: 1; justify-self: end }
+  .priority { grid-column: 6 / 13; grid-row: 1 }
+  header .wide, header a.wide:not(.button,.logo) { display: none }
+  header .small, header .links .small { display: flex }
+  summary { justify-content: center; width: 44px; margin-right: -10px }
+  summary i { width: 24px; height: 2px; background: currentColor; box-shadow: 0 -7px, 0 7px }
+  [open] summary i { box-shadow: none; transform: rotate(45deg) }
+  [open] summary i::before { content: ""; display: block; height: 2px; background: currentColor; transform: rotate(90deg) }
+  .links { left: auto; right: -10px; font-size: 1rem }
+  .intro p { max-width: 95% }
+  .button { padding-inline: 1.25em }
+  .hero { padding-top: calc(.65 * var(--col)) }
+  .care .grid { padding-block: var(--col) }
+  .tunnel img, .craft img { aspect-ratio: .86 }
+  .home img { aspect-ratio: 1.22 }
+  .home .info { grid-column-end: 8; padding-right: 1rem }
+}
+@media (min-width: 721px) and (max-width: 900px) {
+  .portrait { aspect-ratio: .96 }
+  .actions { gap: 8px 14px; font-size: .875rem }
+  .actions .button { padding-inline: 1.1em; gap: .4em }
+  .call, .more { gap: .3em }
+  .intro p { font-size: 1rem }
+  .strip .button { font-size: .9rem }
+  .home img { aspect-ratio: 1.05 }
+  .tunnel img, .craft img { aspect-ratio: .74 }
+  footer nav { grid-column: 6 / 8 }
+  footer nav + nav { grid-column: 9 / 11 }
+  address { grid-column: 2 / 6 }
+}
+@media (max-width: 720px) {
+  header { font-size: clamp(.8rem,3.4vw,.96rem) }
+  header .grid { min-height: max(76px,13vw) }
+  .logo { width: min(29vw,177px); grid-column: 2 / 7 }
+  .priority { gap: 2.75vw; grid-column: 5 / 13; margin-right: 3vw }
+  .priority .button { padding-inline: 1.1em; min-height: 42px }
+  .priority svg { display: none }
+  .links { right: 0 }
+  summary { margin-right: -11px }
+  .hero { padding-block: .9rem 2.55rem; row-gap: 1.9rem }
+  .portrait, .intro, .tunnel, .craft, .info, .home .info, .home img, .strip h2, .strip .button {
+    grid-column: 2 / -2;
+    grid-row: auto;
+  }
+  .portrait { aspect-ratio: 1.15; width: min(100%,440px); justify-self: center }
+  .intro { text-align: center }
+  h1 { font-size: min(9.95vw,3.6rem); line-height: 1.075 }
+  h2, .home h2 { font-size: min(9.3vw,3.4rem) }
+  p { max-width: none; line-height: 1.53 }
+  .intro p { margin: 1.05em auto 0; max-width: 38ch; font-size: clamp(1rem,3.4vw,1.15rem) }
+  .actions { font-size: clamp(.9rem,3.5vw,1rem); gap: 10px 5vw; margin-top: 1.35rem }
+  .intro .actions { justify-content: center }
+  .button { gap: .5em }
+  .call { gap: .4em }
+  .care .grid, .home, .giving .grid { padding-block: 2.6rem; row-gap: 2rem }
+  .care .grid { padding-top: 1.65rem }
+  .tunnel img, .craft img { aspect-ratio: 1.21 }
+  .craft .fold { right: -1% }
+  .album img { grid-column: span 7; height: 43vw }
+  .album img:first-child { grid-column: 1 / -1; height: 67vw; object-position: 50% 24% }
+  .album img:nth-child(2) { grid-column: span 7 }
+  .strip { gap: 1.35rem; padding-block: 2rem 2.6rem }
+  .strip h2 { font-size: min(7.7vw,3.1rem); line-height: 1.13 }
+  .strip em { font-size: 1.1em }
+  .strip .button { justify-self: start; font-size: .94rem }
+  .home img { aspect-ratio: 1.48 }
+  .home .info { padding-right: 0 }
+  footer .grid { row-gap: 1.25rem }
+  address { grid-column: 2 / -2 }
+  footer nav { grid-column: 2 / 8 }
+  footer nav + nav { grid-column: 8 / -2 }
+  .note { grid-column: 2 / -2; border-top: 1px solid var(--slate); padding-top: 1.3rem }
+}
+@media (max-width: 370px) {
+  .logo { width: 26vw }
+  .priority { font-size: .75rem; gap: 2.35vw; margin-right: 4vw }
+  .priority .button { padding-inline: .75em }
+  .actions { font-size: .86rem; column-gap: 3vw }
+  .button { padding-inline: 1em }
+}
+@media (forced-colors: active) {
+  .button, .links { border: 2px solid currentColor }
+  summary i, [open] summary i::before { forced-color-adjust: none; color: ButtonText }
+}
+@media (prefers-contrast: more) {
+  a:not(.button,.logo), summary { text-decoration: underline; text-underline-offset: .22em }
+  p { font-weight: 550 }
+}

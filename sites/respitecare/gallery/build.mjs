@@ -25,6 +25,10 @@ const ROSTER = [
   { key: 'gpt', model: 'GPT-6.3 Astra' },
   { key: 'gemini', model: 'Gemini 4 Neon' },
   { key: 'muse', model: 'Muse Wonder Full 1.0' },
+  // Second concepts with assigned directions, asked for after the first five opened on the same headline in a
+  // split hero with a shaped photo, three of them the same Pebbles, Rocks, and Boulders stone idea. Shown only if they arrived.
+  { key: 'opus-alt', model: 'Claude Opus 5.5, second concept', optional: true },
+  { key: 'gpt-alt', model: 'GPT-6.3 Astra, second concept', optional: true },
 ];
 const MISSING = existsSync(join(HERE, 'missing.json')) ? JSON.parse(await readFile(join(HERE, 'missing.json'), 'utf8')) : {};
 
@@ -140,6 +144,7 @@ const html = `<!doctype html>
   <p class="kicker">Elf Days, Day 12, December 12, 2026</p>
   <h1>Respite Care: homepage concepts</h1>
   <p>Each concept was designed by a different AI model from the same brief, using only Respite Care's own words, facts, and photos. They are working prototypes of the homepage only. Pick one and it becomes the full site.</p>
+  <p>The first five all opened on the same headline in a split hero with a shaped photo, and three of them (Opus, Fable, and Muse) found the same Pebbles, Rocks, and Boulders stone idea. The last concepts on the page are second concepts with an assigned direction and no split hero.</p>
   <p>Live site today: <a href="https://respitecareinc.org/">respitecareinc.org</a>. Brief: <a href="https://github.com/rolln-ai/elf/blob/${BRANCH}/sites/respitecare/docs/brief.md">sites/respitecare/docs/brief.md</a>.</p>
   <div class="before">
     <img class="d" src="shots/before-desktop-first.webp" width="1440" height="900" alt="The current respitecareinc.org homepage at desktop width: the logo, a menu, and a Donate Now button above a carousel slide of a smiling girl with the words Providing PEACE OF MIND across the photo, and a cookie banner along the bottom">

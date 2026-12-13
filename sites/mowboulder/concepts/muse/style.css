@@ -1,0 +1,151 @@
+:root{
+  --paper:#EEEBE9; --cream:#FFF9F2; --ink:#262222; --taupe:#6B5D5D;
+  --orange:#CB4828; --amber:#E1941E; --green:#27A12A; --stone:#D6D3CE;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{overflow-x:clip}
+body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;font-size:20px;line-height:1.55;color:var(--ink);background:var(--cream);overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+figure{margin:0}
+h1,h2,h3{font-family:"Nunito",sans-serif;line-height:1.08;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4vw,3.1rem);font-weight:900}
+h3{font-size:1.7rem;font-weight:900}
+p{margin:0 0 1em}
+a{color:#9E3319;text-underline-offset:3px}
+a:focus-visible,.btn:focus-visible{outline:4px solid var(--ink);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:28px;align-items:center}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:absolute;left:16px;top:-60px;background:var(--ink);color:#fff;padding:12px 18px;z-index:99;border-radius:0 0 12px 12px}
+.skip:focus{top:0;color:#fff}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:14px 28px;border-radius:999px;font-family:"Nunito",sans-serif;font-weight:900;font-size:1.15rem;text-decoration:none}
+.btn-donate,.btn-orange{background:var(--orange);color:#fff}
+.btn-light{background:#fff;color:#9E3319}
+.btn-dark{background:var(--ink);color:#fff}
+.btn:hover{filter:brightness(1.06)}
+.text-link{font-weight:700;font-size:1.1rem}
+.text-link.strong{font-size:1.2rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:center;margin-top:1.2em}
+
+/* header */
+.site-head{background:#fff;border-bottom:4px solid var(--orange);position:sticky;top:0;z-index:50}
+.head-in{display:flex;align-items:center;gap:24px;padding-block:10px}
+.brand{flex:0 0 auto}
+.brand img{width:165px;height:auto}
+.main-nav{display:flex;flex-wrap:wrap;gap:6px 20px;margin-inline:auto}
+.main-nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:1.05rem;padding:10px 2px}
+.main-nav a:hover{text-decoration:underline}
+.head-actions{display:flex;align-items:center;gap:18px;margin-left:auto}
+.call-bar{background:var(--ink);color:#fff}
+.call-in{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-block:10px;font-size:1.1rem}
+.call-in a{color:#FFC978;font-family:"Nunito",sans-serif;font-weight:900;font-size:1.35rem}
+.call-hours{color:#E8DEDE}
+
+/* hero */
+.hero-photo{background:var(--paper)}
+.hero-photo img{width:100%;height:min(38vh,380px);object-fit:cover;object-position:center 48%}
+.hero-copy{background:var(--orange);color:#fff;padding:38px 0 46px}
+.hero-text{grid-column:1/8}
+.hero-text h1{font-size:clamp(2.2rem,4.2vw,3.5rem);font-weight:900}
+.lede{font-size:1.45rem;line-height:1.45;max-width:32em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin-top:1.4em}
+.hero-call{color:#fff;font-weight:800;font-size:1.25rem}
+.hero-links a{color:#fff;font-weight:700}
+.today-card{grid-column:8/13;background:var(--cream);color:var(--ink);border-radius:var(--radius);padding:28px 30px;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.today-title{font-size:1.6rem}
+.tray-list{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.tray-list li{display:flex;align-items:baseline;gap:10px;font-size:1.12rem}
+.tray-list li span:first-child{font-family:"Nunito",sans-serif;font-weight:900}
+.dots{flex:1;border-bottom:3px dotted var(--taupe);transform:translateY(-4px)}
+.tray{display:grid;grid-template-columns:1.4fr 1fr 1fr .8fr;gap:6px;height:22px;margin-bottom:16px}
+.tray-cell{border-radius:6px;background:var(--stone)}
+.tray-cell.c1{background:var(--orange)} .tray-cell.c2{background:var(--green)} .tray-cell.c3{background:var(--amber)} .tray-cell.c4{background:var(--taupe)}
+.today-note{font-size:1.05rem;margin:0}
+
+/* sections */
+.section{padding:80px 0}
+.menu-sec{background:var(--cream)}
+.door-sec{background:var(--paper)}
+.vol-sec{background:var(--cream)}
+.eat-sec{background:#fff}
+.col-text{grid-column:span 6}
+.col-photo{grid-column:span 6}
+.col-photo img{border-radius:var(--radius);width:100%;height:100%;object-fit:cover}
+.photo-stack{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.photo-stack img:first-child{grid-column:1/3;aspect-ratio:16/10}
+.photo-stack .stack-small{grid-column:1/3;aspect-ratio:16/7}
+.big-call a{font-family:"Nunito",sans-serif;font-weight:900;font-size:2rem;color:#9E3319}
+.homecoming{background:var(--amber);color:var(--ink);padding:64px 0}
+.homecoming .col-wide{grid-column:1/9}
+.homecoming .col-narrow{grid-column:9/13}
+.homecoming .col-narrow img{border-radius:var(--radius);aspect-ratio:4/5;object-fit:cover;width:100%}
+.on-amber{color:var(--ink)}
+.eat-head{margin-bottom:36px}
+.eat-grid{align-items:start}
+.eat-main{grid-column:1/8}
+.eat-side{grid-column:8/13;margin-top:64px}
+.eat-main img,.eat-side img{border-radius:var(--radius);width:100%;object-fit:cover}
+.eat-main img{aspect-ratio:16/11}
+.eat-side img{aspect-ratio:16/9}
+.eat-main h3,.eat-side h3{margin-top:22px}
+.give-sec{background:var(--paper);padding:80px 0 90px}
+blockquote{margin:0 0 1em;padding:22px 26px;background:#fff;border-left:10px solid var(--green);border-radius:0 var(--radius) var(--radius) 0;font-size:1.25rem}
+blockquote p{margin-bottom:.4em}
+blockquote footer{font-weight:700;color:var(--taupe)}
+
+/* footer */
+.site-foot{background:var(--ink);color:#fff;padding:56px 0 110px}
+.site-foot a{color:#FFC978}
+.foot-grid{align-items:start}
+.foot-main{grid-column:1/8}
+.foot-name{font-family:"Nunito",sans-serif;font-weight:900;font-size:1.6rem}
+.foot-main address{font-style:normal;margin-bottom:1em;line-height:1.6}
+.foot-nav{grid-column:8/13;display:grid;gap:8px}
+.foot-nav a{font-size:1.15rem;padding:8px 0}
+.preview-note{margin-top:40px;border-top:1px solid #5A5252;padding-top:20px;font-size:1rem;color:#E8DEDE}
+.phone-dock{display:none}
+
+/* scroll motion: the tray fills as the menu card passes */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    .tray-cell{transform-origin:left;animation:trayfill linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+    .tray-cell.c2{animation-range:entry 10% entry 95%}
+    .tray-cell.c3{animation-range:entry 20% entry 100%}
+    .tray-cell.c4{animation-range:entry 30% entry 105%}
+    @keyframes trayfill{from{transform:scaleX(.15);opacity:.35}to{transform:scaleX(1);opacity:1}}
+    .hero-photo img{animation:herozoom linear both;animation-timeline:scroll();animation-range:0 600px}
+    @keyframes herozoom{from{transform:scale(1)}to{transform:scale(1.04)}}
+  }
+}
+
+@media (max-width:1024px){
+  .main-nav{display:none}
+  .hero-text{grid-column:1/13}
+  .today-card{grid-column:1/13}
+  .col-text,.col-photo{grid-column:span 12}
+  .homecoming .col-wide{grid-column:1/8}.homecoming .col-narrow{grid-column:8/13}
+  .eat-main{grid-column:1/8}.eat-side{grid-column:8/13;margin-top:40px}
+}
+@media (max-width:768px){
+  body{font-size:18px}
+  .section,.give-sec{padding:52px 0}
+  .brand img{width:150px}
+  .head-meals{display:none}
+  .btn-donate{min-height:52px;padding:10px 20px}
+  .call-in{font-size:1rem}.call-hours{display:none}
+  .hero-photo img{height:32vh;min-height:240px}
+  .hero-text h1{font-size:2.15rem}
+  .hero-copy{padding:38px 0 46px}
+  .today-card{box-shadow:5px 5px 0 var(--ink);padding:22px}
+  .homecoming .col-wide,.homecoming .col-narrow{grid-column:1/13}
+  .homecoming .col-narrow img{aspect-ratio:16/10}
+  .eat-main,.eat-side{grid-column:1/13;margin-top:0}
+  .eat-side{margin-top:36px}
+  .foot-main,.foot-nav{grid-column:1/13}
+  .site-foot{padding-bottom:130px}
+  .phone-dock{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:3px solid var(--ink);z-index:60}
+  .phone-dock a{display:flex;align-items:center;justify-content:center;min-height:60px;font-family:"Nunito",sans-serif;font-weight:900;font-size:1.1rem;color:var(--ink);text-decoration:none;padding:10px 4px}
+  .phone-dock a + a{border-left:1px solid var(--stone)}
+  .phone-dock .dock-donate{background:var(--orange);color:#fff}
+}

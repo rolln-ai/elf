@@ -1,12 +1,14 @@
 // Moves the browser's clock and checks what the date-driven parts show.
 //   node scripts/check-dates.mjs [base-url]
-// 1. The home page's "On the menu" week follows Denver's day: a weekday shows
-//    that week with today marked, a weekend shows the next week, and a week
-//    with nothing on the menu shows a plain link to Menus instead.
-// 2. Menus marks today in the month, and nothing on a day with no meal.
-// 3. Events move from Coming up to Past once they end, without a rebuild, and
-//    the "nothing coming up" line shows once none are left.
-// 4. The page menu closes when the keyboard leaves it, and on Escape.
+// 1. Events on /donate move from Coming up to Past once they end, without a
+//    rebuild, and the "nothing on the calendar" line shows once none are left.
+// 2. The home page's Coming up slot (in the Donate band) shows only while an
+//    event is still ahead, and hides itself when none is.
+// 3. Colorado Gives Day: the "give on the day" words show until the day
+//    ends, Denver time, and the thank-you words show after.
+// 4. ?date= moves the clock on the preview hosts only, never on
+//    respitecareinc.org.
+// 5. The page menu closes when the keyboard leaves it, and on Escape.
 // Exits 1 if anything is wrong.
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
@@ -15,6 +17,7 @@ const require = createRequire(resolve(import.meta.dirname, '../../../package.jso
 const { chromium } = require('playwright');
 const base = (process.argv[2] || 'http://localhost:41130').replace(/\/$/, '');
 const events = fs.readdirSync('src/content/events').filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(`src/content/events/${f}`, 'utf8')));
+const cgd = /const DAY = '(\d{4}-\d{2}-\d{2})'/.exec(fs.readFileSync('src/pages/colorado-gives-day.astro', 'utf8'))[1];
 const browser = await chromium.launch({ channel: 'chrome' });
 let bad = 0;
 const check = (ok, text) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${text}`); if (!ok) bad++; };
@@ -28,69 +31,67 @@ const at = async (iso, path, fn, { width = 1280, height = 900 } = {}) => {
   await ctx.close();
   return got;
 };
-const seen = (el) => !!el && !el.hidden && getComputedStyle(el).display !== 'none';
+const seen = (el) => !!el && !el.closest('[hidden]') && getComputedStyle(el).display !== 'none';
 
-// 1. the home week
-const week = (page) => page.evaluate((seenSrc) => {
-  const seen = new Function('return ' + seenSrc)();
-  const box = document.querySelector('[data-week]');
-  const list = box.querySelector('[data-week-list]');
-  return {
-    label: seen(box.querySelector('[data-week-label]')) ? box.querySelector('[data-week-label]').textContent.trim() : '',
-    days: seen(list) ? [...list.querySelectorAll('li')].map((li) => li.querySelector('.day').textContent.replace(/\s+/g, ' ').trim()) : [],
-    today: [...box.querySelectorAll('li.is-today .day b')].map((b) => b.textContent),
-    none: seen(box.querySelector('[data-week-none]')),
-  };
-}, seen.toString());
-let w = await at('2026-12-15T09:00:00-07:00', '/', week);
-check(w.label === 'Week of December 14' && w.days.length === 5 && w.today.join() === '15' && !w.none, `Tuesday, December 15, 2026: "${w.label}", ${w.days.length} days, today marked on the ${w.today.join()}th`);
-w = await at('2026-12-12T09:00:00-07:00', '/', week);
-check(w.label === 'Week of December 14' && w.days.length === 5 && w.today.length === 0, `Saturday, December 12, 2026: shows the next week, "${w.label}", nothing marked today`);
-w = await at('2026-12-31T23:30:00-07:00', '/', week);
-check(w.label === 'Week of December 28' && w.days.length === 4 && w.today.join() === '31', `Thursday, December 31, 11:30 p.m. in Denver (January 1 in UTC): "${w.label}", ${w.days.length} days, today the ${w.today.join()}st`);
-w = await at('2027-01-06T09:00:00-07:00', '/', week);
-check(w.none && !w.label && w.days.length === 0, `Wednesday, January 6, 2027, with no menu entered for that week: the plain link to Menus ${w.none ? 'shows' : 'is missing'}`);
-
-// 2. today on Menus
-const marked = (page) => page.evaluate(() => [...document.querySelectorAll('[data-day].is-today')].map((li) => li.getAttribute('data-day')));
-let m = await at('2026-12-16T09:00:00-07:00', '/meals-menus/menus/', marked);
-check(m.join() === '2026-12-16', `Menus on December 16, 2026: marked ${m.join() || 'nothing'}`);
-m = await at('2026-12-19T09:00:00-07:00', '/meals-menus/menus/', marked);
-check(m.length === 0, `Menus on Saturday, December 19, 2026: nothing marked (${m.join() || 'none'})`);
-// A day with no delivery (Christmas) is never marked Today, on Menus or at home.
-m = await at('2026-12-25T09:00:00-07:00', '/meals-menus/menus/', marked);
-check(m.length === 0, `Menus on Friday, December 25, 2026 (no home delivery): nothing marked (${m.join() || 'none'})`);
-w = await at('2026-12-25T09:00:00-07:00', '/', week);
-check(w.label === 'Week of December 21' && w.today.length === 0, `Home on Friday, December 25, 2026 (no home delivery): "${w.label}", nothing marked today (${w.today.join() || 'none'})`);
-// ?date= moves the clock only on preview hosts, never on the organization's domain.
-{
-  const src = fs.readFileSync('public/js/site.js', 'utf8');
-  const lit = /var PREVIEW = (\/.+\/i)\.test\(location\.hostname\)/.exec(src);
-  const re = lit && new Function(`return ${lit[1]}`)();
-  const ok = re && ['mowboulder.elf.rolln.ai', 'elf-mowboulder.vercel.app', 'localhost'].every((h) => re.test(h)) && ['mowboulder.org', 'www.mowboulder.org', 'mowboulder.org.evil.example', 'elf.rolln.ai.example.com'].every((h) => !re.test(h));
-  check(!!ok, `?date= works on preview hosts only: ${ok ? 'refused on mowboulder.org and www.mowboulder.org' : 'the PREVIEW test is missing or too wide'}`);
-  const day = await at('2026-12-16T09:00:00-07:00', '/meals-menus/menus/?date=2026-12-25', marked);
-  check(day.length === 0, `Menus on a preview host with ?date=2026-12-25: nothing marked (${day.join() || 'none'})`);
-}
-
-// 3. events
+// 1. events on /donate
 const lists = (page) => page.evaluate((seenSrc) => {
   const seen = new Function('return ' + seenSrc)();
-  return [...document.querySelectorAll('[data-events]')].map((g) => ({
-    title: g.querySelector('h2')?.textContent.trim(),
-    shown: [...g.querySelectorAll('li[data-until]')].filter(seen).map((li) => li.querySelector('h3, h2')?.textContent.trim()),
+  return [...document.querySelectorAll('main [data-events]')].map((g) => ({
+    title: g.querySelector('h3')?.textContent.trim(),
+    shown: [...g.querySelectorAll('li[data-until]')].filter(seen).map((li) => li.querySelector('.event-title')?.textContent.trim()),
     none: seen(g.querySelector('[data-events-none]')),
   }));
 }, seen.toString());
 const ends = (e) => (e.end || e.start).length === 10 ? `${e.end || e.start}T23:59` : e.end || e.start;
-const count = (stamp) => events.filter((e) => ends(e) >= stamp).length;
-for (const [iso, stamp, what] of [['2026-12-13T10:00:00-07:00', '2026-12-13T10:00', 'December 13, 2026'], ['2027-01-02T10:00:00-07:00', '2027-01-02T10:00', 'January 2, 2027, after the Annual Appeal ends'], ['2027-01-04T20:00:00-07:00', '2027-01-04T20:00', 'January 4, 2027, 8 p.m., while Share the Love runs'], ['2027-02-01T10:00:00-07:00', '2027-02-01T10:00', 'February 1, 2027, after every listed event']]) {
-  const [up, past] = await at(iso, '/events/', lists);
-  const want = count(stamp);
-  check(up.shown.length === want && past.shown.length === events.length - want && up.none === (want === 0), `${what}: ${up.shown.length} coming up (expected ${want}), ${past.shown.length} past; the "nothing coming up" line is ${up.none ? 'shown' : 'hidden'}`);
+const ahead = (stamp) => events.filter((e) => ends(e) >= stamp);
+const moments = [
+  ['2026-04-01T10:00:00-06:00', '2026-04-01T10:00', 'April 1, 2026, before every listed event'],
+  ['2026-11-14T21:00:00-07:00', '2026-11-14T21:00', 'November 14, 2026, 9 p.m., the night of the Holiday Ball'],
+  ['2026-11-15T09:00:00-07:00', '2026-11-15T09:00', 'November 15, 2026, the morning after the Ball'],
+  ['2026-12-13T10:00:00-07:00', '2026-12-13T10:00', 'December 13, 2026, after every listed event'],
+];
+for (const [iso, stamp, what] of moments) {
+  const [up, past] = await at(iso, '/donate', lists);
+  const want = ahead(stamp).length;
+  check(up.title === 'Coming up' && past.title === 'Past events' && up.shown.length === want && past.shown.length === events.length - want && up.none === (want === 0) && !past.none === (events.length - want > 0),
+    `/donate on ${what}: ${up.shown.length} coming up (expected ${want}), ${past.shown.length} past; the "nothing on the calendar" line is ${up.none ? 'shown' : 'hidden'}`);
 }
 
-// 4. the page menu
+// 2. the home page's Coming up slot
+const slot = (page) => page.evaluate((seenSrc) => {
+  const seen = new Function('return ' + seenSrc)();
+  const g = document.querySelector('.home-events [data-events]');
+  return { shown: seen(g), items: g ? [...g.querySelectorAll('li[data-until]')].filter(seen).map((li) => li.querySelector('.event-title').textContent.trim()) : [] };
+}, seen.toString());
+for (const [iso, stamp, what] of [moments[2], moments[3]]) {
+  const s = await at(iso, '/', slot);
+  const want = ahead(stamp).map((e) => e.title);
+  check(s.shown === want.length > 0 && s.items.join('|') === want.join('|'), `home on ${what}: the Coming up slot is ${s.shown ? `shown with ${s.items.join(', ')}` : 'hidden'}`);
+}
+
+// 3. Colorado Gives Day before and after the day
+const gives = (page) => page.evaluate((seenSrc) => {
+  const seen = new Function('return ' + seenSrc)();
+  return { before: seen(document.querySelector('main [data-show-until]')), after: seen(document.querySelector('main [data-show-from]')) };
+}, seen.toString());
+let g = await at(`${cgd}T22:30:00-07:00`, '/colorado-gives-day', gives);
+check(g.before && !g.after, `/colorado-gives-day at 10:30 p.m. on ${cgd}: the give-today words ${g.before ? 'show' : 'are missing'}, the thank-you words ${g.after ? 'show too' : 'wait'}`);
+const next = new Date(`${cgd}T12:00:00Z`); next.setUTCDate(next.getUTCDate() + 1);
+g = await at(`${next.toISOString().slice(0, 10)}T00:30:00-07:00`, '/colorado-gives-day', gives);
+check(!g.before && g.after, `/colorado-gives-day at 12:30 a.m. the day after: the thank-you words ${g.after ? 'show' : 'are missing'}, the give-today words ${g.before ? 'still show' : 'are gone'}`);
+
+// 4. ?date= on preview hosts only
+{
+  const src = fs.readFileSync('public/js/site.js', 'utf8');
+  const lit = /var PREVIEW = (\/.+\/i)\.test\(location\.hostname\)/.exec(src);
+  const re = lit && new Function(`return ${lit[1]}`)();
+  const ok = re && ['respitecare.elf.rolln.ai', 'elf-respitecare.vercel.app', 'localhost'].every((h) => re.test(h)) && ['respitecareinc.org', 'www.respitecareinc.org', 'respitecareinc.org.evil.example', 'elf.rolln.ai.example.com'].every((h) => !re.test(h));
+  check(!!ok, `?date= works on preview hosts only: ${ok ? 'refused on respitecareinc.org and www.respitecareinc.org' : 'the PREVIEW test is missing or too wide'}`);
+  const [up] = await at('2026-12-13T10:00:00-07:00', '/donate?date=2026-04-01', lists);
+  check(up.shown.length === events.length, `/donate on a preview host with ?date=2026-04-01: ${up.shown.length} of ${events.length} events coming up`);
+}
+
+// 5. the page menu
 const nav = await at('2026-12-15T09:00:00-07:00', '/', async (page) => {
   await page.locator('[data-nav] summary').focus();
   await page.keyboard.press('Enter');

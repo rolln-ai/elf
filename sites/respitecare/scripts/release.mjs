@@ -2,12 +2,12 @@
 // tree, so the deployment record names the exact source it was built from.
 //   node scripts/release.mjs            check, build, deploy, and verify
 //   node scripts/release.mjs --check    the checks only (nothing is built or deployed)
-// Run from sites/mowboulder/. It stops before building if:
+// Run from sites/respitecare/. It stops before building if:
 //   1. any file in the repository is changed or untracked (git status),
 //   2. the commit is not on the remote branch (nobody else could rebuild it), or
 //   3. the Node version in package.json "engines", the one running now, and
 //      the Vercel project setting disagree.
-// Then it runs the steps in docs/build-task.md section 5, checks that the
+// Then it runs the steps in the Deploy section of docs/build-task.md, checks that the
 // function was built for the same Node version, deploys, and reads the
 // deployment record back: it must name this commit and must not be marked dirty.
 import { execFileSync } from 'node:child_process';
@@ -16,7 +16,7 @@ const SCOPE = 'rolln';
 // With stdio: 'inherit' the command's output goes straight to the terminal and nothing comes back.
 const run = (cmd, args, opts = {}) => (execFileSync(cmd, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], ...opts }) ?? '').trim();
 const stop = (m) => { console.error('release: ' + m); process.exit(1); };
-if (!fs.existsSync('astro.config.mjs') || !fs.existsSync('.vercel/project.json')) stop('run this from sites/mowboulder/, with .vercel/project.json in place (docs/build-task.md, section 5).');
+if (!fs.existsSync('astro.config.mjs') || !fs.existsSync('.vercel/project.json')) stop('run this from sites/respitecare/, with .vercel/project.json in place (docs/build-task.md, "Deploy").');
 
 // 1. a clean tree, in the whole repository: Vercel marks the record dirty otherwise
 const dirty = run('git', ['status', '--porcelain']);

@@ -1,8 +1,8 @@
-// Checks the one grid on every page at 1440, 1280, 1024, 768, and 390:
-//   1. every .grid on the page starts its ten columns at the same x, and the
-//      logo sits on that edge, so headings, text, and photos share one left
-//      edge from the header down;
-//   2. every item placed on a .grid, or on a subgrid inside one, starts on a
+// Checks the one grid on every page at 1440, 1280, 1024, 768, 390, and 320:
+//   1. every .wrap (the one container, twelve columns) starts its columns at
+//      the same x, and the logo sits on that edge, so headings, text, and
+//      photos share one left edge from the header down;
+//   2. every item placed on a .wrap, or on a subgrid inside one, starts on a
 //      column line, and ends on one (or on the page edge, for a full-bleed
 //      band), so nothing sits a few pixels off the columns. Text given a
 //      reading measure (a max-width in ch or em: headings, running text, the
@@ -17,7 +17,7 @@ const require = createRequire(resolve(import.meta.dirname, '../../../package.jso
 const { chromium } = require('playwright');
 const args = process.argv.slice(2);
 const wi = args.indexOf('--widths');
-const widths = wi >= 0 ? args.splice(wi, 2)[1].split(',').map(Number) : [1440, 1280, 1024, 768, 390];
+const widths = wi >= 0 ? args.splice(wi, 2)[1].split(',').map(Number) : [1440, 1280, 1024, 768, 390, 320];
 const [base = 'http://localhost:41130', ...rest] = args;
 const paths = rest.length === 1 && existsSync(rest[0]) ? readFileSync(rest[0], 'utf8').split('\n').filter(Boolean) : rest.length ? rest : ['/'];
 
@@ -34,7 +34,7 @@ for (const w of widths) {
       const name = (el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : '');
       const where = (el) => { const parts = []; for (let e = el; e && e !== document.body && parts.length < 3; e = e.parentElement) parts.unshift(name(e)); return parts.join(' > '); };
       const shown = (el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
-      const grids = [...document.querySelectorAll('.grid')].filter((g) => shown(g) && !g.closest('.menu-toggle:not([open])') && !g.parentElement.closest('.grid'));
+      const grids = [...document.querySelectorAll('.wrap')].filter((g) => shown(g) && !g.closest('details.menu:not([open])') && !g.parentElement.closest('.wrap'));
       const starts = new Set();
       let n = 0;
       for (const g of grids) {
@@ -45,8 +45,8 @@ for (const w of widths) {
         let x = r.left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth);
         const lineStarts = [], lineEnds = [];
         tracks.forEach((t, i) => { lineStarts.push(x); x += t; lineEnds.push(x); x += i < tracks.length - 1 ? gap : 0; });
-        if (tracks.length !== 12) { out.push(`${where(g)} has ${tracks.length} columns, not 12 (edge, ten, edge)`); continue; }
-        const contentStart = lineStarts[1];
+        if (tracks.length !== 12) { out.push(`${where(g)} has ${tracks.length} columns, not 12`); continue; }
+        const contentStart = lineStarts[0];
         starts.add(Math.round(contentStart));
         lineStarts.push(r.left); lineEnds.push(r.right);
         // the grid's items, and the items of any subgrid inside it
@@ -54,7 +54,7 @@ for (const w of widths) {
         const take = (parent) => { for (const c of parent.children) { const s = getComputedStyle(c); if (s.position === 'absolute' || s.position === 'fixed' || !shown(c)) continue; items.push(c); if (s.display.includes('grid') && /subgrid/.test(c.style.gridTemplateColumns || s.gridTemplateColumns) ) take(c); } };
         take(g);
         for (const it of items) {
-          if (it.closest('.menu-toggle:not([open])')) continue;
+          if (it.closest('details.menu:not([open])')) continue;
           const b = it.getBoundingClientRect();
           if (!b.width) continue;
           n++;
@@ -64,8 +64,8 @@ for (const w of widths) {
         }
       }
       // Lists inside a row's words (names, links, numbers) start on the words' own edge.
-      for (const list of document.querySelectorAll('.row-body > ul, .row-body > ol')) {
-        if (!shown(list) || list.closest('.menu-toggle:not([open])')) continue;
+      for (const list of document.querySelectorAll('.sec-body > ul, .sec-body > ol')) {
+        if (!shown(list) || list.closest('details.menu:not([open])')) continue;
         const body = list.parentElement.getBoundingClientRect(), b = list.getBoundingClientRect();
         const indented = getComputedStyle(list).listStyleType !== 'none';
         n++;

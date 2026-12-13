@@ -2,24 +2,25 @@
 // motion on. A view() timeline quietly attaches to the nearest scroll
 // container, so one "overflow: hidden" on a parent freezes an animation at
 // whatever progress it had on load, and a still screenshot never shows it.
-//   node scripts/check-motion.mjs <base-url> [/path/ ...] [--widths 390,1440]
-// The site has one motion: on a plate clock marked .sweep, the fork
-// (.dial-hand) sweeps the delivery window and the green arc (.dial-window)
-// fills behind it. For each, it scrolls the page from the top to just past the
-// clock and reads the animation's progress on the way. It fails if the
-// progress never changes, or never reaches its end.
-// With reduced motion it checks that nothing animates, so the clock stands
-// still with the whole window drawn.
+//   node scripts/check-motion.mjs <base-url> [paths.txt | /path ...] [--widths 390,1440]
+// The site has one motion: a painted edge marked .edge--draw paints itself
+// across the page in one brush pass as it scrolls into view. For each one,
+// it scrolls the page from just above the edge to just past it and reads the
+// animation's progress on the way. It fails if the progress never changes,
+// or never reaches its end. Pages without a drawn edge are skipped.
+// With reduced motion it checks that nothing animates and every edge is
+// painted whole, with no mask.
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
+import { readFileSync, existsSync } from 'node:fs';
 const require = createRequire(resolve(import.meta.dirname, '../../../package.json'));
 const { chromium } = require('playwright');
 const args = process.argv.slice(2);
 const wi = args.indexOf('--widths');
 const widths = wi >= 0 ? args.splice(wi, 2)[1].split(',').map(Number) : [390, 1440];
 const [base = 'http://localhost:41130', ...rest] = args;
-const paths = rest.length ? rest : ['/', '/meals-menus/meal-delivery/'];
-const TARGETS = [['.sweep .dial-hand', null, 'the clock fork'], ['.sweep .dial-window', null, 'the clock window']];
+const paths = rest.length === 1 && existsSync(rest[0]) ? readFileSync(rest[0], 'utf8').split('\n').filter(Boolean) : rest.length ? rest : ['/'];
+const TARGETS = [['.edge--draw', null, 'the drawn edge']];
 
 const browser = await chromium.launch({ channel: 'chrome' });
 let bad = 0, n = 0;
@@ -67,12 +68,13 @@ for (const w of widths) {
     await sp.goto(base.replace(/\/$/, '') + p, { waitUntil: 'load' });
     const r = await sp.evaluate(() => ({
       running: document.getAnimations().length,
-      hands: [...document.querySelectorAll('.sweep .dial-hand')].map((el) => getComputedStyle(el).transform),
+      masks: [...document.querySelectorAll('.edge--draw')].map((el) => getComputedStyle(el).maskImage || getComputedStyle(el).webkitMaskImage),
     }));
+    if (!r.masks.length && !r.running) continue;
     n++;
     if (r.running) fail(`${p} @${w}, reduced motion: ${r.running} animation(s) still run`);
-    else if (r.hands.some((t) => t !== 'none')) fail(`${p} @${w}, reduced motion: the fork is turned (${r.hands.join(', ')})`);
-    else console.log(`ok   ${p} @${w}, reduced motion: nothing animates, and the clock stands at noon with its window whole`);
+    else if (r.masks.some((m) => m && m !== 'none')) fail(`${p} @${w}, reduced motion: an edge is still masked (${r.masks.join(', ')})`);
+    else console.log(`ok   ${p} @${w}, reduced motion: nothing animates, and ${r.masks.length} edge(s) stand painted whole`);
   }
   await still.close();
 }

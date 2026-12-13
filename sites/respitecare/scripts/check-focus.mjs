@@ -1,8 +1,8 @@
 // Tabs through every page at 390 and 1440 and checks each stop:
 //   1. the focused element shows the ring (a solid outline at least 3px wide;
 //      scripts/contrast.mjs checks its color on every ground),
-//   2. it is on screen and not covered by the header or the phone call bar, and
-//   3. its target is at least 48 CSS px tall and wide enough to press (links
+//   2. it is on screen and not covered by the sticky header, and
+//   3. its target is at least 48 CSS px tall and 48 wide (links
 //      inside a sentence are exempt, as WCAG 2.5.8 allows).
 // It also counts stops, so a page that traps or drops focus shows up.
 //   node scripts/check-focus.mjs <base-url> <paths.txt | /path/ ...> [--widths 390,1440]
@@ -27,7 +27,7 @@ for (const w of widths) {
   for (const p of paths) {
     await page.goto(base + p, { waitUntil: 'load' });
     const want = await page.evaluate(() => [...document.querySelectorAll('a[href], button, input:not([type=hidden]), select, textarea, summary, [tabindex]:not([tabindex="-1"])')]
-      .filter((el) => { const cs = getComputedStyle(el); return !el.disabled && el.tabIndex >= 0 && cs.visibility !== 'hidden' && el.getClientRects().length > 0 && !el.closest('details:not([open]) > :not(summary)') && !el.closest('.trap'); }).length);
+      .filter((el) => { const cs = getComputedStyle(el); return !el.disabled && el.tabIndex >= 0 && cs.visibility !== 'hidden' && el.getClientRects().length > 0 && !el.closest('details:not([open]) > :not(summary)'); }).length);
     const found = [];
     let n = 0;
     for (; n < want + 5; n++) {
@@ -55,7 +55,7 @@ for (const w of widths) {
       if (s.outline !== 'solid' || s.ow < 3) why.push(`no 3px outline (${s.outline} ${s.ow}px)`);
       if (!s.on) why.push('off screen');
       else if (s.covered) why.push('covered by another element');
-      if (!s.inline && (s.w < 44 || s.h < 47.5)) why.push(`target ${Math.round(s.w)} by ${Math.round(s.h)}`);
+      if (!s.inline && (s.w < 47.5 || s.h < 47.5)) why.push(`target ${Math.round(s.w)} by ${Math.round(s.h)}`);
       if (why.length) found.push(`${s.name}: ${why.join(', ')}`);
     }
     if (n < want) found.push(`focus stopped after ${n} of ${want} stops`);

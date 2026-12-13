@@ -1,0 +1,33 @@
+---
+// An inner page: an optional photo (shorter than the home hero), then the
+// title on the noon band, or on the give band for giving pages. The aside
+// shares the title's top edge. Everything below is rows on the same grid.
+import Base from './Base.astro';
+import Photo from '../components/Photo.astro';
+interface Props {
+  title: string; heading?: string; description: string; lede?: string;
+  crumb?: { href: string; label: string };
+  photo?: string; pos?: string; band?: 'noon' | 'give';
+  noindex?: boolean; noCanonical?: boolean; ld?: Record<string, unknown>[];
+}
+const { title, heading = title, description, lede, crumb, photo, pos, band = 'noon', noindex, noCanonical, ld } = Astro.props;
+const hasAside = Astro.slots.has('aside');
+---
+<Base title={title} description={description} noindex={noindex} noCanonical={noCanonical} ld={ld}>
+  <div class="page-head">
+    {photo && <Photo name={photo} class="page-photo" sizes="100vw" priority pos={pos} />}
+    <div class:list={['page-band', band === 'give' ? 'g-give' : 'g-noon', { 'no-photo': !photo }]}>
+      <div class="grid">
+        <div class="page-title">
+          {crumb && <a class="crumb" href={crumb.href}>{crumb.label}</a>}
+          <h1>{heading}</h1>
+          {lede && <p class="lede">{lede}</p>}
+          <slot name="lede" />
+          {Astro.slots.has('actions') && <div class="actions"><slot name="actions" /></div>}
+        </div>
+        {hasAside && <slot name="aside" />}
+      </div>
+    </div>
+  </div>
+  <slot />
+</Base>

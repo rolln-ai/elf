@@ -1,0 +1,13 @@
+---
+// One band of the page, with the one section rhythm.
+interface Props { title?: string; id?: string; ground?: 'white' | 'paper' | 'noon' | 'night'; wide?: boolean; rows?: boolean; lede?: string }
+const { title, id, ground = 'white', wide = false, rows = true, lede } = Astro.props;
+const hid = id ? `${id}-title` : undefined;
+---
+<section class:list={['section', `g-${ground}`]} id={id} aria-labelledby={title ? hid : undefined}>
+  <div class="grid">
+    {title && <h2 id={hid} class:list={['section-title', { wide }]}>{title}</h2>}
+    {lede && <p class="section-lede">{lede}</p>}
+    {rows ? <ol class="rows" role="list"><slot /></ol> : <slot />}
+  </div>
+</section>

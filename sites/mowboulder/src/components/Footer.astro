@@ -1,0 +1,55 @@
+---
+import { site, tel, mail, say, indexable } from '../lib/site';
+import note from '../lib/demo-note.json';
+const year = new Date().getFullYear();
+---
+<footer class="site-foot g-night">
+  <div class="grid">
+    <div class="foot-contact">
+      <p class="foot-name">{site.name}</p>
+      <p><a href={site.map}>{site.street}<br />{site.city}, {site.region} {site.zip}</a></p>
+      <p><a href={tel(site.phone)}>{say(site.phone).replace(' ', ' ')}</a><br /><a href={mail(site.email)}>{site.email}</a></p>
+      <p>Delivering meals in Boulder since {site.founded}.</p>
+    </div>
+    <nav class="foot-links" aria-label="Meals">
+      <h2>Meals and menus</h2>
+      <a href="/meals-menus/meal-delivery/">Meal delivery</a>
+      <a href="/meals-menus/menus/">Menus</a>
+      <a href="/meals-menus/project-homecoming/">Project Homecoming</a>
+      <a href="/eat-well-cafe-boulder-lunch/">Eat Well Café</a>
+      <a href="/boulder-corner-niche-market/">The Niche Market</a>
+    </nav>
+    <nav class="foot-links" aria-label="Give and get involved">
+      <h2>Give and get involved</h2>
+      <a href={site.links.donate}>Donate</a>
+      <a href="/give/">Ways to give</a>
+      <a href="/give/build-meals-on-wheels/">Build Meals on Wheels of Boulder</a>
+      <a href="/volunteer/">Volunteer</a>
+      <a href={site.links.volunteerLogin}>Volunteer login</a>
+      <a href="/events/">Events</a>
+    </nav>
+    <nav class="foot-links" aria-label="About">
+      <h2>About</h2>
+      <a href="/about-us/">About us</a>
+      <a href="/blog/">Blog</a>
+      <a href="/press/">Press</a>
+      <a href="/join-our-team/">Join our team</a>
+      <a href="/contact/">Contact us</a>
+      <a href={site.links.newsletter}>Join our newsletter on mowboulder.org</a>
+    </nav>
+    <p class="foot-social">
+      <a href={site.social.facebook}>Facebook</a>
+      <a href={site.social.instagram}>Instagram</a>
+      <a href={site.social.twitter}>X (Twitter)</a>
+      <a href={site.social.linkedin}>LinkedIn</a>
+    </p>
+    <p class="foot-small">{site.street}, {site.city}, {site.region} {site.zip} · Tax ID: {site.taxId} · © {year} {site.shortName}</p>
+    {!indexable && (
+      <div class="preview-note" id="about-preview">
+        <h2>About this preview</h2>
+        <p>This is a volunteer-built concept for {note.org}, not their official site. The official site is <a href={note.officialUrl}>{note.officialLabel}</a>. The code is on <a href={note.repoUrl}>GitHub</a>. If {note.org} would like help with it, I'd be glad to: <a href={mail(note.helpEmail)}>{note.helpEmail}</a>.</p>
+        <p><a href={note.seriesUrl}>{note.seriesText}</a></p>
+      </div>
+    )}
+  </div>
+</footer>

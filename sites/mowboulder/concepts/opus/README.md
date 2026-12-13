@@ -115,3 +115,14 @@ No stock or unverified photos, no one is named, no text sits over any face, and 
 - **Suggested edits for the org:** `/meals-menus/` reads "Good nutrition and a daily well check ... help maintain health and fosters continued independent living" ("fosters" should be "foster"). The `/give/donate/` page still says the online form has "technical difficulties"; every Donate link here goes straight to Qgiv. `/volunteer/apply-to-volunteer/` still has placeholder Latin.
 - **Newsletter:** left out of this prototype (Day 11 lesson); the build should link out to their Constant Contact signup.
 - **Not done:** the About video and sponsor logos are left for inner pages; the home page stays under the word budget without them.
+
+## Revision after review (Dec 13)
+
+Haydn liked the header but found everything below it compact and sloppy. The header and hero are unchanged. Below them:
+
+- **Type and rhythm.** Body text is 19 px on phones and 22 px on desktop, section titles go up to 68 px, and every section uses the same, larger vertical spacing.
+- **The morning is a timetable.** The zig-zag of photos and floating text is gone. Each hour is one row under a heavy rule: the time in large numerals (columns 1 to 3), the words (4 to 6), and the photo (7 to 10), all sharing a top edge. The 10:45 to 12:45 row's rule is amber, tying it to the clock.
+- **The story** is one left-aligned column on the night band, with the officer's words set one sentence per line.
+- **Regardless of age or income.** The photo and the words now share a top edge.
+- **The menu** has bigger dish names and more room in each weekday.
+- **Café and market** are a five-and-five split, each led by its own photo. The market uses the org's own storefront photo (`niche-market-storefront.jpg` from the shared inventory).

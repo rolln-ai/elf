@@ -57,6 +57,21 @@ let m = await at('2026-12-16T09:00:00-07:00', '/meals-menus/menus/', marked);
 check(m.join() === '2026-12-16', `Menus on December 16, 2026: marked ${m.join() || 'nothing'}`);
 m = await at('2026-12-19T09:00:00-07:00', '/meals-menus/menus/', marked);
 check(m.length === 0, `Menus on Saturday, December 19, 2026: nothing marked (${m.join() || 'none'})`);
+// A day with no delivery (Christmas) is never marked Today, on Menus or at home.
+m = await at('2026-12-25T09:00:00-07:00', '/meals-menus/menus/', marked);
+check(m.length === 0, `Menus on Friday, December 25, 2026 (no home delivery): nothing marked (${m.join() || 'none'})`);
+w = await at('2026-12-25T09:00:00-07:00', '/', week);
+check(w.label === 'Week of December 21' && w.today.length === 0, `Home on Friday, December 25, 2026 (no home delivery): "${w.label}", nothing marked today (${w.today.join() || 'none'})`);
+// ?date= moves the clock only on preview hosts, never on the organization's domain.
+{
+  const src = fs.readFileSync('public/js/site.js', 'utf8');
+  const lit = /var PREVIEW = (\/.+\/i)\.test\(location\.hostname\)/.exec(src);
+  const re = lit && new Function(`return ${lit[1]}`)();
+  const ok = re && ['mowboulder.elf.rolln.ai', 'elf-mowboulder.vercel.app', 'localhost'].every((h) => re.test(h)) && ['mowboulder.org', 'www.mowboulder.org', 'mowboulder.org.evil.example', 'elf.rolln.ai.example.com'].every((h) => !re.test(h));
+  check(!!ok, `?date= works on preview hosts only: ${ok ? 'refused on mowboulder.org and www.mowboulder.org' : 'the PREVIEW test is missing or too wide'}`);
+  const day = await at('2026-12-16T09:00:00-07:00', '/meals-menus/menus/?date=2026-12-25', marked);
+  check(day.length === 0, `Menus on a preview host with ?date=2026-12-25: nothing marked (${day.join() || 'none'})`);
+}
 
 // 3. events
 const lists = (page) => page.evaluate((seenSrc) => {

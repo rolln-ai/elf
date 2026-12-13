@@ -168,6 +168,14 @@ main .btn { white-space: normal; text-align: center; line-height: 1.15; max-widt
 .site-head .btn { min-height: 48px; padding: 8px 16px; font-size: 1.125rem; }
 /* The smallest phones (and 400% zoom): the call bar right above already
    starts meals, so the header keeps the logo, Donate, and the menu, and fits. */
+/* At 320 (a 1280 screen at 400% zoom) with the reader's own text spacing,
+   an email address or a long word can be wider than the column. Let words
+   break there, and only there, rather than run off the screen. */
+@media (max-width: 359px) {
+  main, .site-foot { overflow-wrap: anywhere; }
+  .call-inner { grid-template-columns: minmax(0, 1fr); }
+  .call-inner .call-number { white-space: normal; }
+}
 @media (max-width: 359px) {
   .head-meals { display: none; }
   .brand img { height: 36px; }

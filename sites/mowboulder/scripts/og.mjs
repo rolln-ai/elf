@@ -1,6 +1,7 @@
 // Renders the share images (1200x630): public/og.jpg for the home page and
-// every page without its own, and one each for Meal delivery, Give, and
-// Volunteer. Each is one of Meals on Wheels of Boulder's own photos with a
+// every page without its own, and one each for Meal delivery, Give,
+// Volunteer, the Eat Well Café, The Niche Market, and the blog (which every
+// post and the Stories page share). Each is one of Meals on Wheels of Boulder's own photos with a
 // person in it, beside the logo and the page's name in the display face on
 // white, over the amber noon band with the phone number. No words sit on a
 // face, and nobody is named (docs/photos.md). The cards and their descriptions

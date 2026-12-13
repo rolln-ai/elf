@@ -7,15 +7,18 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { rules } from '../src/lib/links.ts';
 
+const D = 'https://secure.qgiv.com/for/mealsonwheelsofboulder';
+const V = 'https://www.volgistics.com/appform/1380644485';
 const cases = {
-  giving: { ok: ['https://secure.etransfer.com/StFrancisCenter/donate.cfm'], no: ['https://secure.etransfer.com/AnotherOrg/donate.cfm', 'https://secure.etransfer.com/StFrancisCenter/donate.cfm?to=elsewhere', 'https://secure.etransfer.com/StFrancisCenter/donate.cfm#x', 'http://secure.etransfer.com/StFrancisCenter/donate.cfm', 'https://secure.etransfer.com.evil.example/x', 'https://evil.example/secure.etransfer.com', 'https://secure.etransfer.com@evil.example/', 'https://secure.etransfer.com:8443/x', 'javascript:alert(1)', 'data:text/html,x', '/donate/', ''] },
-  volunteer: { ok: ['https://www.volgistics.com/appform/2145380031'], no: ['https://www.volgistics.com/appform/1111111111', 'https://www.volgistics.com/appform/2145380031/x', 'https://volgistics.evil.example/appform', 'https://www.sfcdenver.org/'] },
-  register: { ok: ['https://www.sfcdenver.org/sfc-events/sfc-tour-9am/', '/events/sfc-tour/', '/sfc-events/sfc-tour-2pm/#register', 'https://secure.etransfer.com/StFrancisCenter/gala.cfm'], no: ['//evil.example', '/\\evil.example', 'https://tickets.evil.example/x', 'http://www.sfcdenver.org/x', 'https://www.google.com/x', 'events', 'javascript:alert(1)'] },
-  job: { ok: ['https://stfranciscenter.bamboohr.com/careers/133'], no: ['https://bamboohr.com.evil.example/careers/133', 'https://evil.bamboohr.com/careers/133'] },
-  map: { ok: ['https://www.google.com/maps/search/?api=1&query=2323+Curtis+Street%2C+Denver%2C+CO+80205'], no: ['https://maps.evil.example/', 'https://www.sfcdenver.org/'] },
-  social: { ok: ['https://www.facebook.com/StFrancisCenter/', 'https://twitter.com/StFrancisCenter'], no: ['https://facebook.com.evil.example/x', 'https://www.sfcdenver.org/'] },
-  partner: { ok: ['https://cdola.colorado.gov/hctc'], no: ['http://cdola.colorado.gov/hctc', 'https://colorado.gov.evil.example/'] },
-  site: { ok: ['https://www.sfcdenver.org'], no: ['https://www.sfcdenver.org.evil.example', 'http://www.sfcdenver.org'] },
+  giving: { ok: [D], no: ['https://secure.qgiv.com/for/anotherorg', `${D}?to=elsewhere`, `${D}#x`, `${D}/`, D.replace('https:', 'http:'), 'https://secure.qgiv.com.evil.example/for/mealsonwheelsofboulder', 'https://evil.example/secure.qgiv.com', 'https://secure.qgiv.com@evil.example/', 'https://secure.qgiv.com:8443/for/mealsonwheelsofboulder', 'javascript:alert(1)', 'data:text/html,x', '/give/', ''] },
+  volunteer: { ok: [V], no: ['https://www.volgistics.com/appform/1111111111', `${V}/x`, 'https://volgistics.evil.example/appform', 'https://mowboulder.org/volunteer/'] },
+  register: { ok: ['https://mowboulder.org/events/', '/events/', '/2026/11/subaru-share-the-love-event/#top', 'https://secure.qgiv.com/for/foodforthoughttrivianight/event/mowobpp2/', 'https://kingsooperscitymarket.2givelocal.com/'], no: ['//evil.example', '/\\evil.example', 'https://tickets.evil.example/x', 'http://mowboulder.org/x', 'https://www.google.com/x', 'events', 'javascript:alert(1)'] },
+  qgiv: { ok: ['https://secure.qgiv.com/for/recurringdonorformealsonwheelsofboulder'], no: ['https://qgiv.com.evil.example/x', 'http://secure.qgiv.com/for/x', 'https://mowboulder.org/'] },
+  volgistics: { ok: ['https://www.volgistics.com/vicnet/373365'], no: ['https://volgistics.com.evil.example/', 'https://evil.volgistics.com/x'] },
+  map: { ok: ['https://www.google.com/maps/search/?api=1&query=3701+Canfield+St.%2C+Boulder%2C+CO+80301'], no: ['https://maps.evil.example/', 'https://mowboulder.org/'] },
+  social: { ok: ['https://www.facebook.com/MOWBoulder/', 'https://www.instagram.com/mealsonwheelsboulder/'], no: ['https://facebook.com.evil.example/x', 'https://mowboulder.org/'] },
+  partner: { ok: ['https://careasy.org/mealsonwheelsofboulderinc'], no: ['http://careasy.org/x', 'https://careasy.org.evil.example/'] },
+  site: { ok: ['https://mowboulder.org'], no: ['https://mowboulder.org.evil.example', 'http://mowboulder.org'] },
 };
 let n = 0;
 for (const [rule, { ok, no }] of Object.entries(cases)) {
@@ -29,23 +32,23 @@ const { oauthConfig, oauthScope, scopeAllowed, isDemoHost, SCOPES, pkceVerifier,
 const keep = { ...process.env };
 const set = (o) => { for (const k of ['CMS_SIGN_IN', 'CMS_REPO', 'CMS_OAUTH_SCOPE', 'GITHUB_CLIENT_ID', 'GITHUB_CLIENT_SECRET']) delete process.env[k]; Object.assign(process.env, o); };
 const all = { CMS_SIGN_IN: '1', CMS_REPO: 'example/site', GITHUB_CLIENT_ID: 'id', GITHUB_CLIENT_SECRET: 'secret' };
-set({}); assert.equal(oauthConfig('www.sfcdenver.org').configured, false, 'sign-in must be off with nothing set');
-set({ ...all, CMS_SIGN_IN: '' }); assert.equal(oauthConfig('www.sfcdenver.org').configured, false, 'credentials alone must not switch sign-in on');
-set({ ...all, CMS_REPO: '' }); assert.equal(oauthConfig('www.sfcdenver.org').configured, false, 'sign-in must be off without CMS_REPO');
+set({}); assert.equal(oauthConfig('mowboulder.org').configured, false, 'sign-in must be off with nothing set');
+set({ ...all, CMS_SIGN_IN: '' }); assert.equal(oauthConfig('mowboulder.org').configured, false, 'credentials alone must not switch sign-in on');
+set({ ...all, CMS_REPO: '' }); assert.equal(oauthConfig('mowboulder.org').configured, false, 'sign-in must be off without CMS_REPO');
 set(all);
-for (const h of ['stfrancis.elf.rolln.ai', 'elf-stfrancis.vercel.app', 'elf-stfrancis-abc123-rolln.vercel.app', 'STFRANCIS.ELF.ROLLN.AI']) {
+for (const h of ['mowboulder.elf.rolln.ai', 'elf-mowboulder.vercel.app', 'elf-mowboulder-abc123-rolln.vercel.app', 'MOWBOULDER.ELF.ROLLN.AI']) {
   assert.equal(isDemoHost(h), true); assert.equal(oauthConfig(h).configured, false, `sign-in must stay off on ${h}`);
 }
-assert.equal(oauthConfig('www.sfcdenver.org').configured, true, 'sign-in turns on only with every setting, off the preview hosts');
+assert.equal(oauthConfig('mowboulder.org').configured, true, 'sign-in turns on only with every setting, off the preview hosts');
 // The scope: nothing (a GitHub App, the default) or public_repo. Never "repo".
 assert.deepEqual([...SCOPES], ['', 'public_repo']);
 assert.equal(oauthScope(), '', 'with no setting the scope is empty: a GitHub App');
-assert.equal(oauthConfig('www.sfcdenver.org').scope, '');
-set({ ...all, CMS_OAUTH_SCOPE: 'public_repo' }); assert.equal(oauthConfig('www.sfcdenver.org').scope, 'public_repo'); assert.equal(oauthConfig('www.sfcdenver.org').configured, true);
+assert.equal(oauthConfig('mowboulder.org').scope, '');
+set({ ...all, CMS_OAUTH_SCOPE: 'public_repo' }); assert.equal(oauthConfig('mowboulder.org').scope, 'public_repo'); assert.equal(oauthConfig('mowboulder.org').configured, true);
 for (const wide of ['repo', 'public_repo repo', 'admin:org', 'user', 'workflow']) {
-  set({ ...all, CMS_OAUTH_SCOPE: wide }); assert.equal(oauthConfig('www.sfcdenver.org').configured, false, `sign-in must stay off when CMS_OAUTH_SCOPE is "${wide}"`);
+  set({ ...all, CMS_OAUTH_SCOPE: wide }); assert.equal(oauthConfig('mowboulder.org').configured, false, `sign-in must stay off when CMS_OAUTH_SCOPE is "${wide}"`);
 }
-set({ ...all, CMS_REPO: 'not a repository' }); assert.equal(oauthConfig('www.sfcdenver.org').configured, false, 'CMS_REPO must be owner/name');
+set({ ...all, CMS_REPO: 'not a repository' }); assert.equal(oauthConfig('mowboulder.org').configured, false, 'CMS_REPO must be owner/name');
 for (const sc of ['repo', 'public_repo,repo', 'public_repo workflow', 'admin:org', 'user']) for (const asked of SCOPES) assert.equal(scopeAllowed(sc, asked), false, `a token with scope "${sc}" must be refused`);
 assert.equal(scopeAllowed('public_repo', ''), false, 'a GitHub App sign-in must not accept a token that carries a classic scope');
 for (const sc of ['', undefined]) assert.equal(scopeAllowed(sc, ''), true);

@@ -1,11 +1,11 @@
 // Copy check (runs after `astro build`) on the text visitors see: page text,
 // alt, title, and meta/share text.
-//   1. No em dashes or spaced en dashes anywhere, including in St. Francis
-//      Center's own words (they are set with commas or "to").
+//   1. No em dashes or spaced en dashes anywhere, including in the org's
+//      own words (they are set with commas or "to").
 //   2. No run of three or more words in capitals (the old site shouts a few
 //      lines; here they are sentence case).
 //   3. List endings without a serial comma (", X and Y") in anything written
-//      for this site. St. Francis Center's own sentences are skipped: any
+//      for this site. Meals on Wheels of Boulder's own sentences are skipped: any
 //      sentence that appears in the crawl of their site (docs/crawl) stays as
 //      they wrote it. docs/copy-check-ok.txt holds hand-checked sentences that
 //      only look like a list.

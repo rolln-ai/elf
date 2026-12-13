@@ -3,11 +3,13 @@
 // container, so one "overflow: hidden" on a parent freezes an animation at
 // whatever progress it had on load, and a still screenshot never shows it.
 //   node scripts/check-motion.mjs <base-url> [/path/ ...] [--widths 390,1440]
-// For the light under the door (.daybreak::after), each goal underline
-// (.mark), and each door leaf (.leaf), it scrolls the element from just below
-// the screen to just above it and reads the animation's progress on the way.
-// It fails if the progress never changes, or never reaches its end.
-// With reduced motion it checks that nothing animates and the light is whole.
+// The site has one motion: on a plate clock marked .sweep, the fork
+// (.dial-hand) sweeps the delivery window and the green arc (.dial-window)
+// fills behind it. For each, it scrolls the page from the top to just past the
+// clock and reads the animation's progress on the way. It fails if the
+// progress never changes, or never reaches its end.
+// With reduced motion it checks that nothing animates, so the clock stands
+// still with the whole window drawn.
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 const require = createRequire(resolve(import.meta.dirname, '../../../package.json'));
@@ -15,9 +17,9 @@ const { chromium } = require('playwright');
 const args = process.argv.slice(2);
 const wi = args.indexOf('--widths');
 const widths = wi >= 0 ? args.splice(wi, 2)[1].split(',').map(Number) : [390, 1440];
-const [base = 'http://localhost:41110', ...rest] = args;
-const paths = rest.length ? rest : ['/', '/need-help/', '/donate/', '/programs-services/day-services/'];
-const TARGETS = [['.daybreak', '::after', 'the light under the door'], ['.mark', null, 'a goal underline'], ['.leaf', null, 'a door leaf']];
+const [base = 'http://localhost:41130', ...rest] = args;
+const paths = rest.length ? rest : ['/', '/meals-menus/meal-delivery/'];
+const TARGETS = [['.sweep .dial-hand', null, 'the clock fork'], ['.sweep .dial-window', null, 'the clock window']];
 
 const browser = await chromium.launch({ channel: 'chrome' });
 let bad = 0, n = 0;
@@ -65,14 +67,12 @@ for (const w of widths) {
     await sp.goto(base.replace(/\/$/, '') + p, { waitUntil: 'load' });
     const r = await sp.evaluate(() => ({
       running: document.getAnimations().length,
-      light: [...document.querySelectorAll('.daybreak')].map((el) => getComputedStyle(el, '::after').transform),
-      leaves: [...document.querySelectorAll('.leaf')].map((el) => getComputedStyle(el).opacity),
+      hands: [...document.querySelectorAll('.sweep .dial-hand')].map((el) => getComputedStyle(el).transform),
     }));
     n++;
     if (r.running) fail(`${p} @${w}, reduced motion: ${r.running} animation(s) still run`);
-    else if (r.light.some((t) => t !== 'none')) fail(`${p} @${w}, reduced motion: the light is not whole (${r.light.join(', ')})`);
-    else if (r.leaves.some((o) => o !== '0')) fail(`${p} @${w}, reduced motion: a door covers its photo`);
-    else console.log(`ok   ${p} @${w}, reduced motion: nothing animates, the light is whole, and the doors rest open`);
+    else if (r.hands.some((t) => t !== 'none')) fail(`${p} @${w}, reduced motion: the fork is turned (${r.hands.join(', ')})`);
+    else console.log(`ok   ${p} @${w}, reduced motion: nothing animates, and the clock stands at noon with its window whole`);
   }
   await still.close();
 }

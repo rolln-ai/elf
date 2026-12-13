@@ -1,8 +1,8 @@
 // Counts the words a visitor can see on a built page (default: the home page),
 // header, footer, and preview note included. Visually hidden text, alt text,
 // the skip link, the closed menu, and lines that stay hidden are not counted.
-// The phone dock repeats the header's two actions, so it is reported apart:
-// a visitor sees the header's or the dock's, never both.
+// The phone call bar repeats the header's phone number, so it is reported
+// apart: a visitor sees the header's number or the bar, never both.
 //   node scripts/words.mjs [path]
 import fs from 'node:fs';
 const root = '.vercel/output/static';
@@ -17,6 +17,6 @@ const part = (re) => (html.match(re)?.[0] ?? '');
 const count = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/g, ' ').split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
 const total = count(html);
 const header = count(part(/<header[\s\S]*?<\/header>/));
-const footer = count(part(/<footer class="footer[\s\S]*?<\/footer>/));
-const dock = count(part(/<nav class="dock[\s\S]*?<\/nav>/));
-console.log(`words on ${p}: ${total - dock} at desktop widths (header ${header}, main ${total - header - footer - dock}, footer with the preview note ${footer}); the phone dock adds ${dock} and replaces ${header - 4} of the header's`);
+const footer = count(part(/<footer[\s\S]*?<\/footer>/));
+const dock = count(part(/<aside class="callbar-wrap[\s\S]*?<\/aside>/));
+console.log(`words on ${p}: ${total - dock} at desktop widths (header ${header}, main ${total - header - footer - dock}, footer with the preview note ${footer}); the phone call bar adds ${dock} on phones, where the header's number is hidden`);

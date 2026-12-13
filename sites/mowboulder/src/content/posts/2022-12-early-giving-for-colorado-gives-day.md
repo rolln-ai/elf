@@ -6,7 +6,7 @@ description: ""
 
 We can’t thank you, our awesome donors, enough! What a day! The donations were coming in fast all day long. We ended up with:
 
-##### $103,000+ from 518 donors plus $2,600+ from the First Bank Incentive Fund
+## $103,000+ from 518 donors plus $2,600+ from the First Bank Incentive Fund
 
 Thank you to all who participated on this amazing Colorado giving day!
 

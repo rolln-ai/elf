@@ -7,7 +7,8 @@ import fs from 'node:fs';
 import { urlMap } from './lib/csv.mjs';
 // Vercel matches the decoded path, so escape path-to-regexp syntax.
 const esc = (p) => decodeURIComponent(p).replace(/[()[\]{}?+*:\\]/g, (m) => '\\' + m).replace(/ /g, '%20');
-const redirects = urlMap().filter((r) => r.status === '301').map((r) => ({ source: esc(r.old.replace(/\/$/, '')) + '{/}?', destination: r.target, statusCode: 301 }));
+// Rows for a whole address (the www host) are handled by the domain settings at cutover, not here.
+const redirects = urlMap().filter((r) => r.status === '301' && r.old.startsWith('/')).map((r) => ({ source: esc(r.old.replace(/\/$/, '')) + '{/}?', destination: r.target, statusCode: 301 }));
 const cfg = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
 cfg.redirects = redirects;
 fs.writeFileSync('vercel.json', JSON.stringify(cfg, null, 2) + '\n');

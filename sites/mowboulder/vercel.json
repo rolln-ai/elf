@@ -1,0 +1,498 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "trailingSlash": true,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^.+\\.vercel\\.app$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^mowboulder\\.elf\\.rolln\\.ai$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "missing": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?mowboulder\\.org$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), usb=(), browsing-topics=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        }
+      ]
+    },
+    {
+      "source": "/((?!admin(?:/|$)|api/(?:auth|callback)(?:/|$)|media/uploads/).*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        }
+      ],
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?mowboulder\\.org$"
+        }
+      ]
+    },
+    {
+      "source": "/((?!admin(?:/|$)|api/(?:auth|callback)(?:/|$)|media/uploads/).*)",
+      "missing": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?mowboulder\\.org$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/media/uploads/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox"
+        }
+      ]
+    },
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com https://*.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://api.github.com https://github.com; frame-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/js/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(img/.*|og(?:-[a-z-]+)?\\.jpg|apple-touch-icon\\.png|favicon-32\\.png|icon-512\\.png)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/get-involved{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer/apply-to-volunteer{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/meals-menus/enroll{/}?",
+      "destination": "/meals-menus/enroll/enroll-general/",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-to-march{/}?",
+      "destination": "/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/newexperience{/}?",
+      "destination": "/give/",
+      "statusCode": 301
+    },
+    {
+      "source": "/marchformeals2023{/}?",
+      "destination": "/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cornedbeefcabbage{/}?",
+      "destination": "/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/musicformeals{/}?",
+      "destination": "/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/give-today{/}?",
+      "destination": "/give/",
+      "statusCode": 301
+    },
+    {
+      "source": "/give/donate{/}?",
+      "destination": "/give/",
+      "statusCode": 301
+    },
+    {
+      "source": "/luckys-friday-grill-night-fundraiser{/}?",
+      "destination": "/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/picnicwithapurpose{/}?",
+      "destination": "/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/trivianight{/}?",
+      "destination": "/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/dealsformealscasinonight{/}?",
+      "destination": "/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/pamela-proto{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/lucy-guercio{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/gail-hogsett{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/ari-rubin{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/tom-wilson{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/todd-fidler{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/lehshel-pond{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/janean-ziska{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/associate-volunteer-coordinator{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/kirk-salzer{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/mike-walters{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/tom-wilke{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/tom-moore{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/caroline-quine-2{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/sara-steinman{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/leah-kim-brown{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/alex-merlo{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/kelley-forrester{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/cynthia-francis{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/francea-phillips{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/sondra-wroblewski-2{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/christy-vaughan{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/isaac-halvorson{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/tiffany-merlo{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/mary-thavanthana{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/annette-wright{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/jean-hall{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/kim-decker{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/shoshana-fanizza{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/gina-muller{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/willaye-coopman{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/uncategorized{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/author/mowboulder{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/author/shoshana{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about{/}?",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate{/}?",
+      "destination": "/give/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2024/12/qualified-charitable-distribution-qcd{/}?",
+      "destination": "/2025/10/qualified-charitable-distribution-qcd/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2025/02/join-the-nourishing-neighbors-network{/}?",
+      "destination": "/2026/04/join-the-nourishing-neighbors-network/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/page/2{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/page/3{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/page/4{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/page/2{/}?",
+      "destination": "/team-members/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/page/3{/}?",
+      "destination": "/team-members/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team-members/page/4{/}?",
+      "destination": "/team-members/",
+      "statusCode": 301
+    },
+    {
+      "source": "/eat-well-cafe{/}?",
+      "destination": "/eat-well-cafe-boulder-lunch/",
+      "statusCode": 301
+    },
+    {
+      "source": "/the-niche-market{/}?",
+      "destination": "/boulder-corner-niche-market/",
+      "statusCode": 301
+    },
+    {
+      "source": "/the-niche-market/fruit-pies{/}?",
+      "destination": "/boulder-corner-niche-market/fruit-pies/",
+      "statusCode": 301
+    },
+    {
+      "source": "/the-niche-market/quiche{/}?",
+      "destination": "/boulder-corner-niche-market/quiche/",
+      "statusCode": 301
+    },
+    {
+      "source": "/the-niche-market/soup{/}?",
+      "destination": "/boulder-corner-niche-market/soup/",
+      "statusCode": 301
+    },
+    {
+      "source": "/marchformeals2022{/}?",
+      "destination": "/2021/12/march-for-meals-2022/",
+      "statusCode": 301
+    },
+    {
+      "source": "/thanksgivingfeast{/}?",
+      "destination": "/2024/10/thanksgiving-meal-ordering-is-now-open/",
+      "statusCode": 301
+    }
+  ]
+}

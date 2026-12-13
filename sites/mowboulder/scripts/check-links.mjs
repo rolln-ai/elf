@@ -56,16 +56,16 @@ for (const f of files) {
       try { u = new URL(v); } catch { /* reported below */ }
       if (!u) bad.push(`not a usable address: ${m[1]}="${raw}"  ${where}`);
       else if (u.protocol === 'https:') { if (u.username || u.port) bad.push(`odd address: ${v}  ${where}`); else if (m[1] !== 'href' && m[1] !== 'action') bad.push(`outside file loaded by the page: ${v}  ${where}`); else hosts.set(u.hostname, (hosts.get(u.hostname) || 0) + 1); }
-      else if (u.protocol === 'mailto:') { if (!/^[A-Za-z0-9._%+-]+@(sfcdenver\.org|rolln\.ai)$/.test(u.pathname)) bad.push(`email outside the approved domains: ${v}  ${where}`); }
+      else if (u.protocol === 'mailto:') { if (!/^[A-Za-z0-9._%+-]+@(mowboulder\.org|rolln\.ai)$/.test(u.pathname)) bad.push(`email outside the approved domains: ${v}  ${where}`); }
       else if (u.protocol === 'tel:') { if (!/^\+1[0-9]{10}$/.test(u.pathname)) bad.push(`not a plain phone number: ${v}  ${where}`); }
       else bad.push(`address scheme not allowed: ${v}  ${where}`);
     }
   }
 }
-// A form may post to an outside service (the newsletter posts to Mailchimp)
-// only in a build made for St. Francis Center's own domain. A preview build
+// A form may post to an outside service only in a build made for Meals on
+// Wheels of Boulder's own domain. A preview build
 // must never send a visitor's details to the real mailing list.
-const own = /^(www\.)?sfcdenver\.org$/.test(new URL(process.env.SITE_URL || 'https://stfrancis.elf.rolln.ai').hostname);
+const own = /^(www\.)?mowboulder\.org$/.test(new URL(process.env.SITE_URL || 'https://mowboulder.elf.rolln.ai').hostname);
 for (const f of files) {
   for (const m of fs.readFileSync(path.join(root, f), 'utf8').matchAll(/<form\b[^>]*\saction="(https?:[^"]*)"/g)) {
     if (!own) bad.push(`a form posts to an outside service in a preview build: ${unent(m[1]).split('?')[0]}  (in /${f.replace(/index\.html$/, '')})`);

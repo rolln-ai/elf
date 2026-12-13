@@ -4,7 +4,7 @@ month: "2022-01"
 description: "Meals on Wheels of Boulder has three new ways to give!"
 ---
 
-##### Here are three ways to give to Meals on Wheels of Boulder you may not have known about!
+## Here are three ways to give to Meals on Wheels of Boulder you may not have known about!
 
 Sponsor a Route!
 
@@ -14,7 +14,7 @@ Sponsor our Emergency Meals Program
 
 From time to time there is a family or individual that could use an extra helping hand. We provide emergency meals for as long as needed. Your sponsorship will fund this important program which takes care of our neighbors during emergency situations.
 
-[Sponsorship Opportunities](https://secure.qgiv.com/for/sponsorformealsonwheelsofboulder)
+<p class="link-line"><a href="https://secure.qgiv.com/for/sponsorformealsonwheelsofboulder">Sponsorship Opportunities</a></p>
 
 Please contact [shoshana@mowboulder.org](mailto:shoshana@mowboulder.org) for more information.
 

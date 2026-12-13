@@ -48,6 +48,7 @@ body {
   font-family: var(--body);
   font-size: var(--step-body);
   line-height: 1.55;
+  overflow-wrap: break-word;
   overflow-x: clip;
 }
 img { display: block; max-width: 100%; height: auto; }
@@ -109,9 +110,11 @@ main:focus { outline: none; }
 /* On the give band the hover stays charcoal (the softer charcoal would fall under 3:1 on orange) and underlines instead. */
 .g-give .btn-ink:hover { background: var(--action); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
 .btn-tel { font-size: 1.35rem; }
+/* In the page, a long button label wraps instead of running off a narrow screen. */
+main .btn { white-space: normal; text-align: center; line-height: 1.15; max-width: 100%; }
 
 .text-link {
-  display: inline-flex; align-items: center; min-height: 48px;
+  display: inline-flex; align-items: center; min-height: 48px; min-width: 48px;
   font-weight: 700; color: inherit;
   text-decoration: underline; text-decoration-color: var(--mark);
   text-decoration-thickness: 3px; text-underline-offset: 6px;
@@ -351,13 +354,10 @@ main:focus { outline: none; }
 .anyone h2 { font-size: var(--step-h2); max-width: 13ch; }
 .anyone-text > p:first-of-type { margin-top: 22px; max-width: 30em; }
 .hours { margin-top: 8px; color: var(--text-quiet); }
-.homecoming { margin-top: 48px; padding-top: 32px; border-top: 4px solid var(--rule); }
-.homecoming h3 { font-size: var(--step-h3); }
-.homecoming p { margin-top: 12px; max-width: 30em; }
 @media (min-width: 960px) {
   .anyone .grid { align-items: start; }
   .anyone-photo { grid-column: 2 / 6; }
-  .anyone-photo img { max-height: none; }
+  .anyone-photo img { max-height: none; aspect-ratio: 1 / 1; object-position: 50% 25%; }
   .anyone-text { grid-column: 7 / 12; margin-top: 0; }
 }
 
@@ -409,7 +409,7 @@ main:focus { outline: none; }
 .month-week h3 { font-size: 1.5rem; margin-bottom: 4px; }
 .month .week { margin-top: 0; }
 .month .week li.blank { visibility: hidden; }
-@media (max-width: 959px) { .month .week li.blank { display: none; } }
+@media (max-width: 959px) { .month .week li.blank { display: none; } .month .week li:last-child { border-bottom: 0; } }
 .month-week .week li { min-height: 0; }
 
 /* Home 6. Café and market: two places on a five-and-five split */
@@ -446,7 +446,7 @@ main:focus { outline: none; }
 .page-band h1 { font-size: var(--step-h1); max-width: 20ch; }
 .page-band .lede { margin-top: 18px; font-size: var(--step-lead); line-height: 1.45; max-width: 34em; }
 .page-band .actions { margin-top: 24px; }
-.crumb { display: inline-flex; align-items: center; min-height: 48px; margin-bottom: 4px; font-weight: 700; text-decoration: underline; text-decoration-color: var(--mark-on-noon); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.crumb { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; margin-bottom: 4px; font-weight: 700; text-decoration: underline; text-decoration-color: var(--mark-on-noon); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .g-give .crumb { text-decoration-color: var(--text-on-dark); }
 .page-aside { margin-top: 32px; padding-top: 28px; border-top: 3px solid var(--rule); }
 .g-give .page-aside { border-top-color: var(--text-on-dark); }
@@ -456,6 +456,8 @@ main:focus { outline: none; }
 .aside-big { display: inline-flex; align-items: center; min-height: 48px; font-family: var(--display); font-weight: 800; font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.375rem); line-height: 1.1; white-space: nowrap; text-decoration: underline; text-decoration-color: var(--mark-on-noon); text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .g-give .aside-big { text-decoration-color: var(--text-on-dark); }
 .aside-small { margin-top: 6px; }
+/* A link that stands alone on its line gets a full-size target (48px tall). */
+.aside-small a, .link-line > a, :is(h2, h3, h4) > a:only-child { display: inline-flex; align-items: center; min-height: 48px; }
 @media (min-width: 600px) and (max-width: 959px) { .page-aside.has-clock { grid-template-columns: 168px 1fr; } }
 @media (min-width: 960px) {
   .page-photo img { aspect-ratio: auto; height: clamp(260px, 36vh, 420px); }
@@ -473,11 +475,13 @@ main:focus { outline: none; }
 
 /* Running text: one measure, on the content columns 2 to 9 */
 .flow > * + * { margin-top: 18px; }
-.flow h2 { font-size: var(--step-h3); margin-top: 48px; }
+.flow h2 { font-size: 1.6rem; line-height: 1.2; margin-top: 40px; }
 .flow h3 { font-size: 1.6rem; margin-top: 36px; }
 .flow h4, .flow h5, .flow h6 { font-family: var(--display); font-weight: 800; font-size: 1.4rem; line-height: 1.2; margin-top: 32px; }
 .flow h2 + *, .flow h3 + *, .flow h4 + *, .flow h5 + *, .flow h6 + * { margin-top: 12px; }
 .flow ul, .flow ol, .row-body ul, .row-body ol { padding-left: 1.25em; }
+.flow .link-list, .row-body .link-list, .flow .news, .row-body .news { padding-left: 0; }
+.row-body .link-list li + li, .flow .link-list li + li { margin-top: 0; }
 .flow li + li, .row-body li + li { margin-top: 8px; }
 .flow { max-width: 36em; }
 .flow blockquote, .row-body blockquote { padding-left: 20px; border-left: 4px solid var(--mark); font-size: var(--step-lead); line-height: 1.45; }
@@ -488,7 +492,7 @@ main:focus { outline: none; }
 /* Lists of links in two columns, each a 48px target */
 .link-list { list-style: none; padding: 0; columns: 1; }
 .link-list li { break-inside: avoid; }
-.link-list a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; }
+.link-list a { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; font-weight: 700; }
 @media (min-width: 760px) { .link-list.two { columns: 2; column-gap: var(--gap); } }
 
 /* Quotes: big, on the content measure */
@@ -640,7 +644,7 @@ main:focus { outline: none; }
 .flavors li { padding-block: 10px; border-top: 2px solid var(--rule); margin: 0 !important; }
 .flavors li:last-child { border-bottom: 2px solid var(--rule); }
 .news { list-style: none; padding: 0 !important; }
-.news li { padding-block: 12px; border-top: 2px solid var(--rule); margin: 0 !important; }
+.news li { padding-block: 4px 12px; border-top: 2px solid var(--rule); margin: 0 !important; }
 .news li:last-child { border-bottom: 2px solid var(--rule); }
-.news a { display: inline; font-weight: 700; line-height: 1.35; }
+.news a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; line-height: 1.35; }
 .news span { display: block; margin-top: 4px; color: var(--text-quiet); }

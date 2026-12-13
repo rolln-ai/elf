@@ -3,7 +3,7 @@
 // so a table that is too wide is cut off without the page ever getting a
 // sideways scrollbar.
 // For every element this checks two things, with motion reduced so the
-// doors rest open:
+// clock at rest:
 //   1. its box ends inside the viewport,
 //   2. its own text fits its own box, and
 //   3. its content fits its box (scrollWidth) when it clips or scrolls.
@@ -31,7 +31,7 @@ const paths = rest.length === 1 && existsSync(rest[0]) ? readFileSync(rest[0], '
 if (!base || !paths.length) { console.error('usage: node scripts/check-overflow.mjs <base-url> <paths.txt | /path/ ...> [--widths 320,390,1440]'); process.exit(2); }
 
 // Things that sit outside the viewport on purpose.
-const SKIP = '.skip-link, .visually-hidden, .trap, .trap *, [aria-hidden="true"], [aria-hidden="true"] *, .menu:not([open]) .menu-panel, .menu:not([open]) .menu-panel *';
+const SKIP = '.skip-link, .visually-hidden, .trap, .trap *, [aria-hidden="true"], [aria-hidden="true"] *, .menu-toggle:not([open]) .menu-panel, .menu-toggle:not([open]) .menu-panel *';
 
 const browser = await chromium.launch({ channel: 'chrome' });
 let bad = 0;

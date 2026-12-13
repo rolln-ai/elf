@@ -1,120 +1,99 @@
 // Moves the browser's clock and checks what the date-driven parts show.
 //   node scripts/check-dates.mjs [base-url]
-// 1. Tour dates that have ended hide themselves without a rebuild, and the
-//    "no dates" line shows once none are left.
-// 2. The Day Center hours follow Denver's day: an ordinary Friday, the third
-//    Wednesday of the month (noon close), and a Sunday.
-// 3. A day in the closures list says "Closed today" with its reason on the
-//    sign, in the visit panel, and in the phone bar, and no row is marked.
-//    The list in hours.json is empty unless St. Francis Center fills it, so
-//    the check writes a test date into the page it loads, not into the site.
-// 4. The menu: its control says Close while it is open, and it closes when
-//    the keyboard leaves it. On a short screen the phone bar is not fixed.
+// 1. The home page's "On the menu" week follows Denver's day: a weekday shows
+//    that week with today marked, a weekend shows the next week, and a week
+//    with nothing on the menu shows a plain link to Menus instead.
+// 2. Menus marks today in the month, and nothing on a day with no meal.
+// 3. Events move from Coming up to Past once they end, without a rebuild, and
+//    the "nothing coming up" line shows once none are left.
+// 4. The page menu closes when the keyboard leaves it, and on Escape.
 // Exits 1 if anything is wrong.
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
+import fs from 'node:fs';
 const require = createRequire(resolve(import.meta.dirname, '../../../package.json'));
 const { chromium } = require('playwright');
-const base = (process.argv[2] || 'http://localhost:41110').replace(/\/$/, '');
+const base = (process.argv[2] || 'http://localhost:41130').replace(/\/$/, '');
+const events = fs.readdirSync('src/content/events').filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(`src/content/events/${f}`, 'utf8')));
 const browser = await chromium.launch({ channel: 'chrome' });
 let bad = 0;
 const check = (ok, text) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${text}`); if (!ok) bad++; };
-const at = async (iso, path, fn, { closed, width = 1280, height = 900 } = {}) => {
+const at = async (iso, path, fn, { width = 1280, height = 900 } = {}) => {
   const ctx = await browser.newContext({ viewport: { width, height }, timezoneId: 'America/Denver', reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   await page.clock.install({ time: new Date(iso) });
-  // a test closure, written into the served page's hours data
-  if (closed) await page.route(base + path, async (route) => {
-    const res = await route.fetch();
-    const html = (await res.text()).replace('&quot;closed&quot;:[]', `&quot;closed&quot;:${JSON.stringify(closed).replace(/"/g, '&quot;')}`);
-    await route.fulfill({ response: res, body: html });
-  });
   await page.goto(base + path, { waitUntil: 'load' });
   await page.waitForTimeout(150);
   const got = await fn(page);
   await ctx.close();
   return got;
 };
-const tours = (page) => page.evaluate(() => {
-  const box = document.querySelector('[data-dates]');
-  const shown = [...box.querySelectorAll('li[data-until]')].filter((li) => !li.hidden && getComputedStyle(li).display !== 'none');
-  const none = box.querySelector('[data-dates-none]');
-  return { built: box.querySelectorAll('li[data-until]').length, shown: shown.length, first: shown[0]?.querySelector('.when')?.textContent.trim() || '', none: !none.hidden && getComputedStyle(none).display !== 'none' };
-});
-const today = (page) => page.evaluate(() => ({
-  label: document.querySelector('[data-today-label]')?.textContent.trim(),
-  hours: document.querySelector('[data-today-hours]')?.textContent.trim(),
-  flagged: [...document.querySelectorAll('.sign tr.is-today')].map((tr) => tr.querySelector('th')?.textContent.replace(/\s+/g, ' ').trim()),
-}));
+const seen = (el) => !!el && !el.hidden && getComputedStyle(el).display !== 'none';
 
-// 1. tours
-let t = await at('2026-12-11T10:00:00-07:00', '/events/sfc-tour/', tours);
-check(t.built > 0 && t.shown === t.built && !t.none, `today: all ${t.built} built tour dates show, first is ${t.first}`);
-const built = t.built;
-t = await at('2027-01-02T08:00:00-07:00', '/events/sfc-tour/', tours);
-check(t.shown === built - 2 && /February 5, 2027/.test(t.first) && !t.none, `January 2, 2027: the two January 1 tours are hidden, ${t.shown} left, first is ${t.first}`);
-t = await at('2027-01-01T09:10:00-07:00', '/events/sfc-tour/', tours);
-check(t.shown === built && /January 1, 2027/.test(t.first), `January 1, 2027, 9:10 am: the 9 am tour still shows while it runs (${t.shown} shown)`);
-t = await at('2027-07-01T08:00:00-06:00', '/events/sfc-tour/', tours);
-check(t.shown === 0 && t.none, `July 1, 2027: no tour dates show (${t.shown}) and the "no dates" line is ${t.none ? 'shown' : 'hidden'}`);
-t = await at('2027-07-01T08:00:00-06:00', '/events/', tours);
-check(t.shown === 0 && t.none, `July 1, 2027, /events/: no dates show and the "no dates" line is ${t.none ? 'shown' : 'hidden'}`);
-
-// 2. hours
-let h = await at('2026-12-11T10:00:00-07:00', '/', today);
-check(/Friday/.test(h.label) && h.hours === '7 am to 3 pm' && h.flagged.length === 1 && /Friday/.test(h.flagged[0]), `Friday, December 11, 2026: "${h.label}", ${h.hours}; marked row: ${h.flagged.join(' | ')}`);
-h = await at('2026-12-16T10:00:00-07:00', '/', today);
-check(/Wednesday/.test(h.label) && h.hours === '7 am to noon' && h.flagged.length === 1 && /Wednesday/.test(h.flagged[0]), `third Wednesday, December 16, 2026: "${h.label}", ${h.hours}; marked row: ${h.flagged.join(' | ')}`);
-h = await at('2026-12-09T10:00:00-07:00', '/', today);
-check(/Wednesday/.test(h.label) && h.hours === '7 am to 1 pm', `second Wednesday, December 9, 2026: "${h.label}", ${h.hours}`);
-h = await at('2026-12-13T10:00:00-07:00', '/', today);
-check(/Sunday/.test(h.label) && h.hours === '7 am to 2 pm' && /Sunday/.test(h.flagged[0] || ''), `Sunday, December 13, 2026: "${h.label}", ${h.hours}; marked row: ${h.flagged.join(' | ')}`);
-// 11:30 pm Thursday in Denver is already Friday in UTC: the page must still say Thursday.
-h = await at('2026-12-10T23:30:00-07:00', '/', today);
-check(/Thursday/.test(h.label), `Thursday 11:30 pm in Denver (Friday in UTC): "${h.label}"`);
-
-// 3. closures
-const shut = (page) => page.evaluate(() => {
-  const seen = (el) => !!el && !el.hidden && getComputedStyle(el).display !== 'none';
-  const banner = document.querySelector('[data-closed-today]'), note = document.querySelector('[data-today-note]');
+// 1. the home week
+const week = (page) => page.evaluate((seenSrc) => {
+  const seen = new Function('return ' + seenSrc)();
+  const box = document.querySelector('[data-week]');
+  const list = box.querySelector('[data-week-list]');
   return {
-    hours: document.querySelector('[data-today-hours]')?.textContent.trim(),
-    note: seen(note) ? note.textContent.trim() : '',
-    banner: seen(banner) ? banner.textContent.replace(/\s+/g, ' ').trim() : '',
-    dock: document.querySelector('[data-today-short]')?.textContent.trim(),
-    flagged: document.querySelectorAll('.sign tr.is-today').length,
+    label: seen(box.querySelector('[data-week-label]')) ? box.querySelector('[data-week-label]').textContent.trim() : '',
+    days: seen(list) ? [...list.querySelectorAll('li')].map((li) => li.querySelector('.day').textContent.replace(/\s+/g, ' ').trim()) : [],
+    today: [...box.querySelectorAll('li.is-today .day b')].map((b) => b.textContent),
+    none: seen(box.querySelector('[data-week-none]')),
   };
-});
-const test = [{ date: '2026-12-25', note: 'Test reason' }];
-let c = await at('2026-12-25T10:00:00-07:00', '/', shut, { closed: test });
-check(c.hours === 'Closed today' && c.note === 'Test reason' && c.banner === 'Closed today: Test reason' && c.dock === 'Closed today' && c.flagged === 0, `a listed closure, at 10 am: panel "${c.hours}" with "${c.note}", sign "${c.banner}", phone bar "${c.dock}", ${c.flagged} row marked`);
-c = await at('2026-12-25T10:00:00-07:00', '/', shut, { closed: [{ date: '2026-12-25', note: '' }] });
-check(c.hours === 'Closed today' && c.note === '' && c.banner === 'Closed today', `a listed closure with no reason: panel "${c.hours}", sign "${c.banner}"`);
-c = await at('2026-12-24T16:00:00-07:00', '/', shut, { closed: test });
-check(c.hours === '7 am to 3 pm' && c.banner === '' && c.dock === 'Closed tomorrow' && c.flagged === 1, `the afternoon before: panel "${c.hours}", phone bar "${c.dock}", no closed line on the sign`);
-c = await at('2026-12-25T10:00:00-07:00', '/', shut);
-check(c.hours === '7 am to 3 pm' && c.banner === '' && c.note === '', `the same day with no closure listed: "${c.hours}" (the list is empty unless St. Francis Center fills it)`);
+}, seen.toString());
+let w = await at('2026-12-15T09:00:00-07:00', '/', week);
+check(w.label === 'Week of December 14' && w.days.length === 5 && w.today.join() === '15' && !w.none, `Tuesday, December 15, 2026: "${w.label}", ${w.days.length} days, today marked on the ${w.today.join()}th`);
+w = await at('2026-12-12T09:00:00-07:00', '/', week);
+check(w.label === 'Week of December 14' && w.days.length === 5 && w.today.length === 0, `Saturday, December 12, 2026: shows the next week, "${w.label}", nothing marked today`);
+w = await at('2026-12-31T23:30:00-07:00', '/', week);
+check(w.label === 'Week of December 28' && w.days.length === 4 && w.today.join() === '31', `Thursday, December 31, 11:30 p.m. in Denver (January 1 in UTC): "${w.label}", ${w.days.length} days, today the ${w.today.join()}st`);
+w = await at('2027-01-06T09:00:00-07:00', '/', week);
+check(w.none && !w.label && w.days.length === 0, `Wednesday, January 6, 2027, with no menu entered for that week: the plain link to Menus ${w.none ? 'shows' : 'is missing'}`);
 
-// 4. the menu and the phone bar
-const menu = await at('2026-12-11T10:00:00-07:00', '/', async (page) => {
-  const word = () => page.evaluate(() => [...document.querySelectorAll('.menu summary span')].filter((s) => getComputedStyle(s).display !== 'none').map((s) => s.textContent).join('|'));
-  const closedWord = await word();
-  await page.locator('.menu summary').focus();
+// 2. today on Menus
+const marked = (page) => page.evaluate(() => [...document.querySelectorAll('[data-day].is-today')].map((li) => li.getAttribute('data-day')));
+let m = await at('2026-12-16T09:00:00-07:00', '/meals-menus/menus/', marked);
+check(m.join() === '2026-12-16', `Menus on December 16, 2026: marked ${m.join() || 'nothing'}`);
+m = await at('2026-12-19T09:00:00-07:00', '/meals-menus/menus/', marked);
+check(m.length === 0, `Menus on Saturday, December 19, 2026: nothing marked (${m.join() || 'none'})`);
+
+// 3. events
+const lists = (page) => page.evaluate((seenSrc) => {
+  const seen = new Function('return ' + seenSrc)();
+  return [...document.querySelectorAll('[data-events]')].map((g) => ({
+    title: g.querySelector('h2')?.textContent.trim(),
+    shown: [...g.querySelectorAll('li[data-until]')].filter(seen).map((li) => li.querySelector('h3, h2')?.textContent.trim()),
+    none: seen(g.querySelector('[data-events-none]')),
+  }));
+}, seen.toString());
+const ends = (e) => (e.end || e.start).length === 10 ? `${e.end || e.start}T23:59` : e.end || e.start;
+const count = (stamp) => events.filter((e) => ends(e) >= stamp).length;
+for (const [iso, stamp, what] of [['2026-12-13T10:00:00-07:00', '2026-12-13T10:00', 'December 13, 2026'], ['2027-01-02T10:00:00-07:00', '2027-01-02T10:00', 'January 2, 2027, after the Annual Appeal ends'], ['2027-01-04T20:00:00-07:00', '2027-01-04T20:00', 'January 4, 2027, 8 p.m., while Share the Love runs'], ['2027-02-01T10:00:00-07:00', '2027-02-01T10:00', 'February 1, 2027, after every listed event']]) {
+  const [up, past] = await at(iso, '/events/', lists);
+  const want = count(stamp);
+  check(up.shown.length === want && past.shown.length === events.length - want && up.none === (want === 0), `${what}: ${up.shown.length} coming up (expected ${want}), ${past.shown.length} past; the "nothing coming up" line is ${up.none ? 'shown' : 'hidden'}`);
+}
+
+// 4. the page menu
+const nav = await at('2026-12-15T09:00:00-07:00', '/', async (page) => {
+  await page.locator('[data-nav] summary').focus();
   await page.keyboard.press('Enter');
-  const openWord = await word();
-  const links = await page.locator('.menu-panel a').count();
+  const opened = await page.evaluate(() => document.querySelector('[data-nav]').open);
+  const links = await page.locator('[data-nav] .menu-panel a').count();
   for (let i = 0; i < links; i++) await page.keyboard.press('Tab');
-  const inside = await page.evaluate(() => ({ open: document.querySelector('.menu').open, in: !!document.activeElement.closest('.menu-panel') }));
+  const inside = await page.evaluate(() => ({ open: document.querySelector('[data-nav]').open, in: !!document.activeElement.closest('.menu-panel') }));
   await page.keyboard.press('Tab');
-  const after = await page.evaluate(() => ({ open: document.querySelector('.menu').open, in: !!document.activeElement.closest('.menu'), at: document.activeElement.textContent.trim().slice(0, 30) }));
-  return { closedWord, openWord, inside, after };
+  const after = await page.evaluate(() => ({ open: document.querySelector('[data-nav]').open, at: document.activeElement.textContent.trim().slice(0, 30) }));
+  await page.locator('[data-nav] summary').focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Escape');
+  const esc = await page.evaluate(() => ({ open: document.querySelector('[data-nav]').open, focus: !!document.activeElement.closest('summary') }));
+  return { opened, links, inside, after, esc };
 }, { width: 390, height: 844 });
-check(menu.closedWord === 'Menu' && menu.openWord === 'Close', `the menu control says "${menu.closedWord}" when closed and "${menu.openWord}" when open`);
-check(menu.inside.open && menu.inside.in && !menu.after.open && !menu.after.in, `tabbing past the last menu link closes the menu (open: ${menu.after.open}); focus is on "${menu.after.at}"`);
-const dock = await at('2026-12-11T10:00:00-07:00', '/', (page) => page.evaluate(() => { const d = document.querySelector('.dock'); return { pos: getComputedStyle(d).position, pad: getComputedStyle(document.body).paddingBottom }; }), { width: 320, height: 200 });
-check(dock.pos === 'static' && dock.pad === '0px', `at 320 by 200 (1280 by 800 at 400% zoom) the phone bar is ${dock.pos}, at the end of the page`);
-const dock2 = await at('2026-12-11T10:00:00-07:00', '/', (page) => page.evaluate(() => getComputedStyle(document.querySelector('.dock')).position), { width: 390, height: 844 });
-check(dock2 === 'fixed', `at 390 by 844 the phone bar stays ${dock2}`);
+check(nav.opened && nav.links > 20, `at 390 the menu opens from the keyboard with ${nav.links} links`);
+check(nav.inside.open && nav.inside.in && !nav.after.open, `tabbing past the last menu link closes the menu; focus moves to "${nav.after.at}"`);
+check(!nav.esc.open && nav.esc.focus, 'Escape closes the menu and puts focus back on its control');
 
 await browser.close();
 console.log(bad ? `${bad} date check(s) failed` : 'date checks pass');

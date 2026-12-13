@@ -4,13 +4,15 @@
 // mapped address, and that address answers 200. Each old path is also asked
 // for without its trailing slash, which must still reach the same place in
 // one hop (a kept page may answer 308 to the address with the slash).
-//   node scripts/check-redirects.mjs https://elf-stfrancis.vercel.app
-// The two PDF rows point to files on www.sfcdenver.org. Each is asked for
-// once, with a HEAD request.
+//   node scripts/check-redirects.mjs https://mowboulder.elf.rolln.ai
+// The one row that is a whole address (www.mowboulder.org to mowboulder.org)
+// is about the org's own domain, so it is listed in the report and not asked for.
 import fs from 'node:fs';
 import { urlMap } from './lib/csv.mjs';
-const base = (process.argv[2] || 'https://elf-stfrancis.vercel.app').replace(/\/$/, '');
-const rows = urlMap();
+const base = (process.argv[2] || 'https://mowboulder.elf.rolln.ai').replace(/\/$/, '');
+const all = urlMap();
+const rows = all.filter((r) => r.old.startsWith('/'));
+const skipped = all.filter((r) => !r.old.startsWith('/'));
 const get = async (url, method = 'GET') => {
   for (let i = 0; i < 4; i++) {
     try { const r = await fetch(url, { redirect: 'manual', method }); await r.arrayBuffer(); if (r.status !== 429 && r.status < 500) return r; } catch {}
@@ -55,7 +57,7 @@ const by = (re) => rows.filter((r) => re.test(r.old));
 const split = (set) => `${set.filter((r) => r.status === 'kept').length} kept, ${set.filter((r) => r.status === '301').length} redirected, ${set.filter((r) => r.status === '410').length} gone`;
 const md = `# Redirect check
 
-Checked ${new Date().toISOString().slice(0, 10)} against ${base}. Source: \`docs/url-map.csv\`, which lists every URL in sfcdenver.org's sitemaps (pages, the tour pages of its events plugin, and that plugin's form and category pages), the two PDFs the brief names, and eight more old addresses that the crawled pages link to.
+Checked ${new Date().toISOString().slice(0, 10)} against ${base}. Source: \`docs/url-map.csv\`, which lists every URL in mowboulder.org's sitemaps, the WordPress admin address, and the older addresses that the crawled pages still link to.
 
 | Measure | Count |
 | --- | --- |
@@ -71,11 +73,11 @@ Checked ${new Date().toISOString().slice(0, 10)} against ${base}. Source: \`docs
 | Old paths asked for again without the trailing slash | ${stats.slashless} |
 | Of those, the ones that reach the same place in one hop | ${stats.slashlessOk} |
 
-By kind: pages, ${split(by(/^\/(?!wp-content|sfc-events|mec-|img_)/))}. Tour pages and events-plugin pages (\`/sfc-events/\`, \`/mec-form/\`, \`/mec-category/\`), ${split(by(/^\/(sfc-events|mec-)/))}. Photo attachment pages (\`/img_.../\`), ${split(by(/^\/img_/))}. PDFs, ${split(by(/^\/wp-content/))}.
+By kind: pages, ${split(by(/^\/(?!team-members\/.|20\d\d\/|blog\/page)/))}. Blog posts (\`/YYYY/MM/slug/\`), ${split(by(/^\/20\d\d\//))}. Staff and board profile pages and paged lists (\`/team-members/...\`, \`/blog/page/N/\`), ${split(by(/^\/(team-members\/.|blog\/page)/))}.
 
 No redirect lands on the home page. Every old path ends in a slash, as WordPress wrote them, and answers at that address with no bounce. Asked for without the slash, a kept page answers 308 to the address with it, and a moved page still answers one 301 straight to its new page.
 
-${stats.outside} redirects go to a file on www.sfcdenver.org: the two PDFs, which are not in the crawl. Each was checked with one HEAD request. At cutover those files must be copied into \`public/wp-content/uploads/\` at the same paths and the two rows changed to \`kept\`, or the redirects would point back at this site (HANDOFF.md, "Before cutover").
+Not asked for: ${skipped.map((r) => `\`${r.old}\` to \`${r.target}\``).join(', ') || 'none'}. That row is about the org's own domain, which this preview does not serve; at cutover it becomes a domain redirect in Vercel (HANDOFF.md, "Removing noindex at cutover").
 
 The reason for each row is in the notes column of the map.
 

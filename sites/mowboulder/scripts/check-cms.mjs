@@ -56,6 +56,12 @@ for (const c of cfg.collections || []) {
     const dir = local(c.folder);
     if (!existsSync(dir)) { say(`${c.name}: folder ${c.folder} does not exist`); continue; }
     for (const f of readdirSync(dir).filter((x) => x.endsWith('.json'))) { files++; walk(JSON.parse(readFileSync(join(dir, f), 'utf8')), c.fields, `${c.name}/${f}`); }
+    // Markdown entries: the front matter against every field but the body.
+    for (const f of readdirSync(dir).filter((x) => x.endsWith('.md'))) {
+      const m = readFileSync(join(dir, f), 'utf8').match(/^---\n([\s\S]*?)\n---\n/);
+      if (!m) { say(`${c.name}/${f}: no front matter`); continue; }
+      files++; walk(parse(m[1]) ?? {}, c.fields.filter((x) => x.name !== 'body'), `${c.name}/${f}`);
+    }
   } else if (Array.isArray(c.files)) {
     for (const f of c.files) {
       if (!f.name || !f.label || !f.file || !Array.isArray(f.fields)) { say(`${c.name}: the entry "${f.name || '?'}" needs name, label, file, and fields`); continue; }
@@ -71,7 +77,7 @@ if (bi > 0) {
   const { createRequire } = await import('node:module');
   const require = createRequire(resolve(root, '../../package.json'));
   const { chromium } = require('playwright');
-  const base = (process.argv[bi + 1] || 'http://localhost:41110').replace(/\/$/, '');
+  const base = (process.argv[bi + 1] || 'http://localhost:41130').replace(/\/$/, '');
   const browser = await chromium.launch({ channel: 'chrome' });
   const page = await browser.newPage();
   const errors = [];

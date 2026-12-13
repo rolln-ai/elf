@@ -131,8 +131,6 @@ collections:
           - { name: storyQuote, label: "Story quote (one or two lines)", widget: list, field: { name: line, label: "Line", widget: string } }
           - ${text('anyoneTitle', 'Who it is for: heading')}
           - ${text('anyoneText', 'Who it is for: text', true)}
-          - ${text('homecomingTitle', 'Project Homecoming heading')}
-          - ${text('homecomingText', 'Project Homecoming text', true)}
           - ${text('menuTitle', 'Menu heading')}
           - ${text('localTitle', 'Café and market heading')}
           - ${text('cafeText', 'Eat Well Café line', true)}

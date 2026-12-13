@@ -4,7 +4,7 @@
 - Reviewed [commit `b821380c5af81def02f23329e5020fcad8d8f09d`](https://github.com/rolln-ai/elf/commit/b821380c5af81def02f23329e5020fcad8d8f09d) on `t3/day-12-respitecare` ([site source](https://github.com/rolln-ai/elf/tree/b821380c5af81def02f23329e5020fcad8d8f09d/sites/respitecare))
 - Demo hosts [respitecare.elf.rolln.ai](https://respitecare.elf.rolln.ai/) and [elf-respitecare.vercel.app](https://elf-respitecare.vercel.app/)
 - Reviewed December 13, 2026, at 3:51 p.m. MST (America/Denver)
-- Status **open**. Zero high, one medium, five low, and one informational finding.
+- Status **fixed**. Zero high, one medium, five low, and one informational finding: S1, S2, S3, S5, S6, and S7 are fixed, and S4 is decided. Released in deployment [`dpl_29R4A56ifGzWtSPUVGHWkNpCc1vd`](https://elf-respitecare-m4o64iznz-rolln.vercel.app) (READY, built from [`dec7e28`](https://github.com/rolln-ai/elf/commit/dec7e28817102a48633464c6d52521c3f46a5aec), clean, Node 24), live at https://respitecare.elf.rolln.ai/ and https://elf-respitecare.vercel.app/.
 
 ## Scope
 
@@ -70,6 +70,31 @@ Use first-hop responses with redirects disabled. On each host, 39 mapped paths r
 
 None. This review changes only this report.
 
+Builder's fixes, on branch [`t3/day-12-respitecare-fixes`](https://github.com/rolln-ai/elf/tree/t3/day-12-respitecare-fixes/sites/respitecare):
+
+- [`3013c66`](https://github.com/rolln-ai/elf/commit/3013c66): S1 (18 exact pins, in the build and the editor, with 557 guard cases), S2 (the Venmo handle is derived from the pin), S3 (the board page is out of the sitemap and noindexed on every host), S5 (slashless OAuth paths), and S6 (finalizer message, `VERCEL_SCOPE`).
+- [`dec7e28`](https://github.com/rolln-ai/elf/commit/dec7e28): HANDOFF.md for S3, S5, S6, and S7.
+
+Closing deployment: [`dpl_29R4A56ifGzWtSPUVGHWkNpCc1vd`](https://elf-respitecare-m4o64iznz-rolln.vercel.app) (READY, built from [`dec7e28`](https://github.com/rolln-ai/elf/commit/dec7e28817102a48633464c6d52521c3f46a5aec), clean, Node 24), live at https://respitecare.elf.rolln.ai/ and https://elf-respitecare.vercel.app/. Signed-out first responses on both hosts after the release:
+
+| Check | Result on [respitecare.elf.rolln.ai](https://respitecare.elf.rolln.ai/) and [elf-respitecare.vercel.app](https://elf-respitecare.vercel.app/) |
+| --- | --- |
+| [Home](https://respitecare.elf.rolln.ai/), [Donate](https://respitecare.elf.rolln.ai/donate) | 200, `X-Robots-Tag: noindex, nofollow` |
+| [Board page](https://respitecare.elf.rolln.ai/boardofdirectors) | 200, `noindex, nofollow` header and meta tag. Not in [the sitemap](https://respitecare.elf.rolln.ai/sitemap-0.xml). |
+| [Registration](https://respitecare.elf.rolln.ai/ball-registration) | 301 to `/respiteball` with `noindex, nofollow`, CSP, and the referrer policy |
+| [Retired form](https://respitecare.elf.rolln.ai/winacar) | 410 with the same headers |
+| [Callback](https://respitecare.elf.rolln.ai/api/callback), [start](https://respitecare.elf.rolln.ai/api/auth) | 503 on the first response, `no-store` and `no-referrer`, with no redirect first |
+| [Editor config](https://respitecare.elf.rolln.ai/admin/config.yml) | `auth_endpoint: api/auth` |
+| [Donate now](https://respitecare.elf.rolln.ai/donatenow#give) | Venmo @RespiteCareInc, from the pinned link |
+| [HTTP root](http://respitecare.elf.rolln.ai/), [map](https://respitecare.elf.rolln.ai/admin/decap/decap-cms.js.map), [team alias](https://elf-respitecare-rolln.vercel.app/) | 308, 403 with `noindex`, and 302 to SSO with `noindex`, as HANDOFF.md now documents (S7) |
+
+The [redirect check](redirect-check.md) passed again: 69 of 69, 0 failures.
+
+During the release I found that my first `vercel pull --yes` in this fresh worktree had created a stray Vercel project, `respitecare`, Git-connected to rolln-ai/elf. Its one deployment came from this branch's push, and it had no custom domain and no environment variables. I deleted it and relinked the folder to `elf-respitecare`. The `elf-respitecare` project still has no Git connection.
+
 ## Remaining / deferred
 
 The builder owns the Resolution column. The organization's GitHub App, repository permissions, protected previews, board sharing settings, payment account ownership, and provider spam controls require verification with their owners before cutover.
+
+Builder: no finding is open. S4 is decided (see its Resolution). These stay with the organization: confirming Venmo account ownership (S2), protecting the board documents in Google Drive and Adobe Sign (S3), registering the slashless callback (S5), and testing editor access on its own domain (S4).
+

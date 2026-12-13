@@ -3,7 +3,7 @@
 - Reviewer thread: `Elf Day: respitecare design review`
 - Preview URL: https://respitecare.elf.rolln.ai/ (same build at https://elf-respitecare.vercel.app/)
 - Reviewed at: 2026-12-13, 3:58 PM MST (America/Denver)
-- Status: open
+- Status: fixed. All 17 findings are resolved (16 fixed, and D12 fixed with four repeats decided). Released in deployment [`dpl_29R4A56ifGzWtSPUVGHWkNpCc1vd`](https://elf-respitecare-m4o64iznz-rolln.vercel.app) (READY, built from [`dec7e28`](https://github.com/rolln-ai/elf/commit/dec7e28817102a48633464c6d52521c3f46a5aec), clean, Node 24), live at https://respitecare.elf.rolln.ai/ and https://elf-respitecare.vercel.app/.
 
 The reviewer wrote everything in this file except the "Brand rationale" bullets, which are the builder's, copied from `HANDOFF.md`. The Resolution column is the builder's to fill in.
 
@@ -170,6 +170,17 @@ Nothing else moves: no transitions, no load animation, no hover motion beyond a 
 
 None by the reviewer. This thread reviews and doesn't change the site.
 
+Builder's fixes, on branch [`t3/day-12-respitecare-fixes`](https://github.com/rolln-ai/elf/tree/t3/day-12-respitecare-fixes/sites/respitecare):
+
+- [`4bf9fd3`](https://github.com/rolln-ai/elf/commit/4bf9fd3): faces stay clear of paint and crops (D1, D3, D8, D12, D16 share images, and D17). This adds the face map, `check-faces.mjs`, and the retouched photos.
+- [`1a7214c`](https://github.com/rolln-ai/elf/commit/1a7214c): headings, sections, the phone header, and small type (D2, D4, D5, D6, D7, D9, D10, D11, D13, D14, D15, and D16 descriptions). This adds `check-words.mjs`.
+- [`3013c66`](https://github.com/rolln-ai/elf/commit/3013c66): the security fixes, plus the Donate and Donate now descriptions (D16).
+- [`dec7e28`](https://github.com/rolln-ai/elf/commit/dec7e28): resolutions and HANDOFF.md.
+
+Closing deployment: [`dpl_29R4A56ifGzWtSPUVGHWkNpCc1vd`](https://elf-respitecare-m4o64iznz-rolln.vercel.app) (READY, built from [`dec7e28`](https://github.com/rolln-ai/elf/commit/dec7e28817102a48633464c6d52521c3f46a5aec), clean, Node 24), live at https://respitecare.elf.rolln.ai/ and https://elf-respitecare.vercel.app/. On that build, `pnpm build` passed every check. On a local copy of the same build, overflow (1440, 1280, 1024, 768, 390, and 320), edges, focus, axe, motion, dates, faces (564 photo views at 12 sizes, 0 problems), and words (22,092 words at 14 widths, 0 broken) all passed.
+
 ## Remaining / deferred
 
 All 17 findings are open: 2 high, 7 medium, and 8 low. Don't ship with D1 or D2 open.
+
+Builder: none are open. Two items stay as decided trade-offs. On D10, the title band's button sits below the first screen on laptops because the faces won. On D12, four photos repeat on two pages each.

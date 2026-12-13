@@ -1,0 +1,15 @@
+---
+import Page from '../layouts/Page.astro';
+import Section from '../components/Section.astro';
+import { site, tel, say, mail } from '../lib/site';
+---
+<Page title="Thank you for touring" lead="Thank you for" bold="joining a tour" description="Thank you for attending a Respite Care Virtual Tour. Share your questions or ideas with us by email or phone." tone="relief"
+  lede="Thank you for attending a Respite Care Virtual Tour!">
+  <Section id="contact" tone="paper" lead="Let’s" title="keep talking">
+    <p>Please share your contact information so we may contact you to discuss any questions or ideas you may have.</p>
+    <div class="note">
+      <p>Email Abbi Lockner at <a href={mail(site.emails.tours)}>{site.emails.tours}</a>, or call <a href={tel(site.phone)}>{say(site.phone)}</a>.</p>
+    </div>
+    <div class="actions"><a class="btn" href="/volunteer">Ways to get involved</a><a class="text-link" href="/donate">Ways to give</a></div>
+  </Section>
+</Page>

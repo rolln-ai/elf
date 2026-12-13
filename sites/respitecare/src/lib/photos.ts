@@ -44,7 +44,9 @@ export const alts: Record<string, string> = {
   'staff-hug-boy': 'A staff member hugs a grinning boy from behind, cheek to cheek.',
   'katies-garden-group': 'Kids, two of them in wheelchairs, and staff gather under the Katie’s Garden arch.',
   'volunteers-pool': 'Volunteers and kids in goggles in a swimming pool together.',
+  'football-volunteer-chalk': 'A college football player crouches on a sidewalk with a toddler, a football, cones, and chalk drawings around them.',
   'toddler-yellow-tunnel': 'A toddler cheers with both arms up inside a yellow play tunnel.',
+  'wilderness-camp-trail-wheelchair': 'At Wilderness Camp, a staff member guides a boy in a wheelchair along a trail through aspens and wildflowers.',
 };
 
 // Where the focal point sits, so crops keep faces in frame and above the painted edges.
@@ -79,4 +81,7 @@ export const focus: Record<string, string> = {
   'beam-signing': '50% 40%',
   'camp-bench-staff-kids': '50% 45%',
   'volunteers-pool': '50% 55%',
+  'football-volunteer-chalk': '50% 45%',
+  'wilderness-camp-trail-wheelchair': '50% 30%',
+  'toddler-yellow-tunnel': '50% 30%',
 };

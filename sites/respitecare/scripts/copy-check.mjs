@@ -5,7 +5,7 @@
 //   2. No run of three or more words in capitals (the old site shouts a few
 //      lines; here they are sentence case).
 //   3. List endings without a serial comma (", X and Y") in anything written
-//      for this site. Meals on Wheels of Boulder's own sentences are skipped: any
+//      for this site. Respite Care's own sentences are skipped: any
 //      sentence that appears in the crawl of their site (docs/crawl) stays as
 //      they wrote it. docs/copy-check-ok.txt holds hand-checked sentences that
 //      only look like a list.

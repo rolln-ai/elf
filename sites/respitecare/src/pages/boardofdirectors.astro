@@ -1,0 +1,17 @@
+---
+import Page from '../layouts/Page.astro';
+import Section from '../components/Section.astro';
+import { site, mail } from '../lib/site';
+---
+<Page title="For board members" lead="Thank you for being a member of the" bold="Board of Directors" description="For Respite Care board members: sign the Board Policies, open the 26/27 board packet, and email to schedule your annual tour."
+  photo="grand-opening-ribbon-cutting" pos="50% 30%" tone="ink" lede="Sign our Board Policies, view our current documents, and email us to schedule your annual tour!">
+  <Section id="documents" tone="paper" lead="Board" title="documents">
+    <ul class="items">
+      <li><h3><a href="https://na4.documents.adobe.com/public/esignWidget?wid=CBFCIBAA3AAABLblqZhDvBgAw8Ss1m7JHD2upwmn98UGsQEKdWuCI2bkMP9qnrQC6hr22an0k1fmxiFUU6mg*">Board Policies</a></h3><p class="meta">Respite Care’s form on Adobe Acrobat Sign</p></li>
+      <li><h3><a href="https://drive.google.com/drive/folders/1BtssORFdb743gappRHblYsepIwI7CRY2?usp=sharing">26/27 Board Packet</a></h3><p class="meta">Google Drive folder</p></li>
+      <li><h3><a href={mail(site.emails.giving)}>Schedule a tour</a></h3><p class="meta">Email {site.emails.giving}</p></li>
+    </ul>
+    <blockquote class="quote"><p>“We make a living by what we get, but we make a life by what we give.”</p><footer>Winston Churchill</footer></blockquote>
+    <p><a class="text-link" href="/our-team">The full board</a></p>
+  </Section>
+</Page>

@@ -1,0 +1,28 @@
+---
+import Page from '../layouts/Page.astro';
+import Section from '../components/Section.astro';
+import PhotoBand from '../components/PhotoBand.astro';
+import { site, home, activities } from '../lib/site';
+// Each activity is a full-bleed photo over a navy band (the concept's sketch),
+// with a white band where an activity has no photo.
+const secs = activities.sections;
+const tone = (s: (typeof secs)[number]) => (s.photo ? 'ink' : 'paper');
+---
+<Page title="Activities" lead="Opening doors for" bold="enrichment" description="Enrichment at Respite Care: Summer Day Camp with 1:1 volunteers, Horse Camp, a week of Wilderness Camp, field trips, therapy dogs, arts and crafts, and the Respite garden."
+  photo="wilderness-camp-rock-climbing" pos="50% 45%" tone="ink"
+  lede="Children who attend Respite Care have access to milestone programs like Wilderness Camp, Horse Camp, and Summer Day Camp.">
+  {secs.map((s, i) => (
+    <>
+      {s.photo && <PhotoBand name={s.photo} above={i === 0 ? 'ink' : tone(secs[i - 1])} />}
+      <Section id={s.id} tone={tone(s)} title={s.title} draw={!!s.photo}>
+        {s.text.map((p, j) => <p class:list={{ lede: j === 0 && s.text.length > 1 }}>{p}</p>)}
+        {s.id === 'day-camp' && <p><a class="text-link" href="/volunteer">Volunteer at Day Camp</a></p>}
+      </Section>
+    </>
+  ))}
+  <Section id="help" tone="relief" lead={home.volunteerLead} title={home.volunteerBold}>
+    <p class="lede">{home.volunteerLede}</p>
+    <p>{home.volunteerText}</p>
+    <div class="actions"><a class="btn" href="/volunteer">Volunteer</a><a class="text-link" href={site.links.donate}>Donate</a></div>
+  </Section>
+</Page>

@@ -1,0 +1,47 @@
+---
+import Page from '../layouts/Page.astro';
+import Section from '../components/Section.astro';
+import PhotoBand from '../components/PhotoBand.astro';
+import { site } from '../lib/site';
+const allows = [
+  ['Expanded access', 'Expand access to specialized care and enrichment programs'],
+  ['New opportunities', 'Increase opportunities for connection, inclusion, and community impact'],
+  ['Dedicated spaces', 'Create dedicated spaces for learning, indoor and outdoor play, and sensory-friendly activities'],
+  ['Everyone together', 'Bring our staff and operations together under one roof'],
+  ['Better support', 'Better support children with a wide range of developmental and medical needs'],
+  ['One level', 'Our home is built on one story to allow better access for children with mobility needs'],
+];
+---
+<Page title="Our new home" lead="A space built for extraordinary kids:" bold="our new home" description="Respite Care’s new home in Timnath: designed by Neenan Archistruction, built on land donated by the Connell Family, one story, and made possible by our community."
+  photo="timnath-building-aerial" pos="50% 40%" tone="paper" lede="Thanks to the incredible generosity of our community, we are officially home.">
+  <Fragment slot="intro"><p>This new space thoughtfully designed by Neenan Archistruction and built on land donated by the Connell Family, was created to support every aspect of Respite Care’s mission, creating an environment where children can feel safe, supported, engaged, and celebrated while their caregivers receive peace of mind.</p></Fragment>
+  <Fragment slot="actions"><a class="btn" href={site.links.tours}>Join us on tour</a><a class="text-link" href="https://www.youtube.com/watch?v=DWKEQ7gN5_8&t=4s">Watch the video on YouTube</a></Fragment>
+
+  <Section id="built" tone="relief" lead="Built for" title="today and tomorrow">
+    <p>As Respite Care continued to grow, so did the need for a larger, purpose-built facility that could better serve children and families across Northern Colorado. Every room was designed with intention, helping us provide the highest level of care while creating meaningful experiences for the children and families we serve.</p>
+    <h3>Our new home allows us to:</h3>
+    <dl class="facts">{allows.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+  </Section>
+
+  <PhotoBand name="beam-signing" above="relief" />
+
+  <Section id="community" tone="paint" lead="A community" title="effort" draw>
+    <p>This project became reality because of the overwhelming support of donors, sponsors, volunteers, community partners, and advocates who believed in our vision. From campaign leadership and major gifts to community fundraising and in-kind support, every contribution helped build a place where extraordinary children can thrive.</p>
+    <p>We are deeply grateful to everyone who helped make this dream possible.</p>
+    <div class="actions"><a class="btn" href="https://respitecareinc.org/?brizy_attachment=feb14fe5b83b95029417d9c6d099b918">View our Capital Campaign supporters</a><a class="text-link" href="/campaign">With Care, We Grow</a><a class="text-link" href="/seedsofgratitude">Seeds of Gratitude</a></div>
+  </Section>
+
+  <Section id="more" tone="paper" lead="More than" title="just a building">
+    <p class="lede">Our new home is already making an impact.</p>
+    <p>Children are exploring new opportunities for creativity, learning, recreation, and connection in spaces designed specifically for their needs. Families have greater confidence knowing their children are cared for in a safe, welcoming, and accessible environment. Staff members have the resources and space needed to continue providing exceptional care.</p>
+    <p>We would love to share our new home with you. Whether you are a longtime supporter or learning about Respite Care for the first time, we invite you to experience the impact of this space firsthand. Join us on tour to see our new space in action!</p>
+    <div class="actions"><a class="btn" href="/tour">Join us on tour</a></div>
+  </Section>
+
+  <PhotoBand name="grand-opening-tour-lobby" above="paper" />
+
+  <Section id="thanks" tone="relief" lead="To our community," title="thank you" draw>
+    <p class="lede">Because of this community, extraordinary children and their families have a place designed just for them.</p>
+    <p>Thank you for helping us build a brighter future.</p>
+  </Section>
+</Page>

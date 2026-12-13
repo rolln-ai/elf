@@ -1,0 +1,40 @@
+---
+import Page from '../layouts/Page.astro';
+import Section from '../components/Section.astro';
+import PhotoBand from '../components/PhotoBand.astro';
+import { site, tel, say } from '../lib/site';
+---
+<Page title="Specialized care" lead="A home away from home:" bold="specialized care" description="Respite Care is a home away from home for children with developmental disabilities: open 24 hours, 7 days a week, with overnight care, a 3:1 staffing goal, and a sliding fee scale."
+  photo="staff-holding-girl-gym" pos="50% 52%" tone="paper"
+  lede="Respite Care is a home away from home for children with developmental disabilities that allows parents the opportunity to rest and rejuvenate. Our staff is trained to meet the specialized needs of each child at Respite Care, as well as provide an environment of love and acceptance the minute they walk through the door.">
+  <Fragment slot="actions"><a class="btn" href="/new-families">Start as a new family</a><a class="text-link" href={site.links.tours}>Take a tour</a></Fragment>
+
+  <Section id="child-care" tone="relief" lead="Open 24 hours," title="child care">
+    <p class="lede">We provide short-term childcare before and after school, on evenings, and weekends. We also provide overnight care for up to 14 days for vacations. By giving parents the opportunity to take care of themselves and their other children, Respite Care enhances the quality of life for the entire family.</p>
+    <p>{site.careHours} Families submit requests for schedule blocks in advance.</p>
+    <p>For weather and emergency situations that fall on a Monday through Friday, we close with Poudre School District and/or Thompson School District. Emergency closures on days that school is out of session are the decision of either our Executive Director, or the weekend on-call Admin Team Lead. For these decisions, we follow recommendations of the local authorities and the Department of Transportation.</p>
+    <p><a class="text-link" href="/programs">Pebbles, Rocks, and Boulders: our age groups</a></p>
+  </Section>
+
+  <Section id="overnight" tone="paper" lead="A home away from home:" title="overnight care">
+    <p>Our “home away from home” features six bedrooms and specially designed bathrooms in our back wing which allows us to provide overnight care. We are currently servicing overnights on Fridays and Saturdays every weekend. We are able to provide week night overnight care as staffing allows.</p>
+    <p>This overnight care gives our parents the opportunity to find respite, take the weekend vacation they have been putting off, or have the time and energy to spend with siblings that often must take a back burner.</p>
+  </Section>
+
+  <PhotoBand name="football-volunteer-chalk" above="paper" />
+
+  <Section id="ratio" tone="ink" lead="Peace of mind:" title="staffing ratio" draw>
+    <p>Providing peace of mind to parents is important to us. While our goal is to maintain a 3:1 staffing ratio, we carefully assess each child and their unique needs and carefully schedule with staff to ensure each child receives the undivided attention and highest level of care possible.</p>
+  </Section>
+
+  <Section id="training" tone="paper" lead="Highly" title="specialized training">
+    <p>All of our Childcare Specialists go through many different levels of highly specialized training. In addition to first aid and basic health and precautions, we are overseen by a Registered Nurse who conducts training sessions for staff in medication administration, seizure management, and gastrostomy tube feedings.</p>
+    <p><a class="text-link" href="/apply">Join our team</a></p>
+  </Section>
+
+  <Section id="rates" tone="relief" lead="On a sliding fee scale:" title="affordable rates">
+    <p>It is important to us to be able to provide quality care to our families at an affordable rate. Parents pay on a sliding fee scale according to their income, with an average hourly rate of only $5.00 per hour per child.</p>
+    <p>Our cost to provide this care is significantly higher. With the help of the local community support in the form of individual contributions, grants, in-kind donations, our <a href="/respite-giving-society">Respite Giving Society</a>, and fundraising events, we are able to subsidize this cost and keep the rates as low as possible.</p>
+    <div class="actions"><a class="btn" href="/new-families">Start as a new family</a><a class="text-link" href={tel(site.phone, site.familyExt)}>Call {say(site.phone)}</a></div>
+  </Section>
+</Page>

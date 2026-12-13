@@ -1,0 +1,42 @@
+---
+import Page from '../layouts/Page.astro';
+import Section from '../components/Section.astro';
+import { doc } from '../lib/site';
+type R = [string, string?];
+const groups: { id: string; title: string; lead: string; tone: 'paper' | 'relief'; items: R[]; sub?: { title: string; items: R[] }[] }[] = [
+  { id: 'advocacy', lead: 'General and', title: 'advocacy', tone: 'paper', items: [['The Arc', 'https://thearc.org/'], ['United Way', 'https://www.unitedway.org/'], ['Laradon', 'https://laradon.org/'], ['Respite Care’s Program Index', 'https://docs.google.com/document/d/1IhqnBNXvo-qN4M8loa0Nty8FfNVSnsez/edit?usp=sharing&ouid=106605005176126259184&rtpof=true&sd=true'], ['Peacewolf Advocacy', 'https://peacewolfadvocacy.com/']] },
+  { id: 'health', lead: 'Health and', title: 'medical', tone: 'paper', items: [['Pediatric Behavioral Therapies Provider List', 'https://hcpf.colorado.gov/pediatric-behavioral-therapies-provider-list'], ['Foothills Gateway', 'https://www.foothillsgateway.org/how-to-get-help/children/'], ['Women, Infants, and Children (WIC)', 'https://www.coloradowic.gov/homepage'], ['Health First Colorado (Medicaid)', 'https://www.healthfirstcolorado.com/'], ['Integrated Pediatric Therapy Associates', 'https://www.integratedpedstherapy.com/'], ['Tender Care Pediatric Services'], ['Early Intervention Information', 'https://www.foothillsgateway.org/programsservices/early-intervention/'], ['Findhelp.org', 'https://www.findhelp.org/care/daytime-care--fort-collins-co?postal=80525']] },
+  { id: 'opportunities', lead: 'Opportunities', title: 'for children', tone: 'relief', items: [['City of Fort Collins Adaptive Recreation Opportunities (ARO)', 'https://www.fcgov.com/aro/'], ['Foundation Music School', 'https://www.foundationmusicschool.org/']], sub: [{ title: 'Activities', items: [['Rainy Day Scavenger Hunt (PDF)', doc('2024/04/Rainy-Day-Scavenger-Hunt.pdf')]] }] },
+  { id: 'education', lead: 'School and', title: 'education', tone: 'paper', items: [], sub: [
+    { title: 'Classroom setting', items: [['Poudre School District ILS website', 'https://www.psdschools.org/programs-services/integrated-services'], ['Thompson School District website', 'https://www.tsd.org/departments/learning-services']] },
+    { title: 'Educational supports', items: [['IEP and Section 504 Plans and Eligibility', 'https://www.understood.org/articles/the-difference-between-ieps-and-504-plans'], ['FAPE', 'https://www2.ed.gov/about/offices/list/ocr/docs/edlite-FAPE504.html'], ['Paraprofessional', 'https://www.cde.state.co.us/fedprograms/tii/a_hqp']] },
+  ] },
+];
+---
+<Page title="Family resources" lead="Help beyond our doors:" bold="family resources" description="Resources for families of children with developmental disabilities in Northern Colorado: advocacy, help paying for care (FSSP, respite vouchers, CCCAP), health, school, and activities."
+  photo="boy-gait-trainer-playground" pos="50% 30%" tone="relief"
+  lede="The resources on this page have been collected by our staff and members of our community. These resources are all third parties and not endorsed by Respite Care Inc.">
+
+  <Section id="tuition" tone="paper" lead="Help paying for care:" title="tuition assistance">
+    <p class="lede">Here are resources that are available to you to help pay for Respite Care. Signing up for these programs benefits all of us! It reduces the costs at home for you and allows Respite timely and consistent payment.</p>
+    <h3>Foothills Gateway</h3>
+    <p>Foothills Gateway is a nonprofit organization in Fort Collins that has lots of services for adults with disabilities, but also helps cover costs related to caring for a child with a disability (including respite!) through their Family Support Services Program (FSSP). There is no income limit to this program.</p>
+    <p><a class="text-link" href="https://www.foothillsgateway.org/how-to-get-help/children/">Get in touch with Foothills Gateway</a></p>
+    <h3>Colorado Respite Coalition</h3>
+    <p>EasterSeals of Colorado has a program called the Colorado Respite Coalition. This program gives out Family Vouchers that help pay for respite! The application is short and easy. Learn more about the program and sign up for their mailing list for the announcement of the next voucher cycle.</p>
+    <h3>Colorado Child Care Assistance Program (CCCAP)</h3>
+    <p>Lastly, a resource that is vital to many in our community is the Colorado Child Care Assistance Program (CCCAP). This is a state funded program that pays for child care hours for families based on income. Please review the income limits. You may be surprised to find that you may qualify as they have increased the thresholds due to cost of living. Please reach out to the county with questions:</p>
+    <p>Benefits and Community Support Division<br />Human Services Department<br />1501 Blue Spruce Drive, Fort Collins, CO 80524<br />Phone: <a href="tel:+19704986300">970-498-6300</a>, option 4</p>
+    <ul class="link-list">
+      <li><a class="text-link" href="https://www.larimer.gov/humanservices/public-benefits/ccap">Learn more about CCCAP</a></li>
+      <li><a class="text-link" href="https://cdec.colorado.gov/colorado-child-care-assistance-program-for-families">CCCAP for families, from the state</a></li>
+    </ul>
+  </Section>
+
+  {groups.map((g) => (
+    <Section id={g.id} tone={g.tone} lead={g.lead} title={g.title}>
+      {g.items.length > 0 && <ul class="link-list">{g.items.map(([t, h]) => <li>{h ? <a class="text-link" href={h}>{t}</a> : <span class="text-link">{t}</span>}</li>)}</ul>}
+      {g.sub?.map((s) => (<><h3>{s.title}</h3><ul class="link-list">{s.items.map(([t, h]) => <li>{h ? <a class="text-link" href={h}>{t}</a> : <span class="text-link">{t}</span>}</li>)}</ul></>))}
+    </Section>
+  ))}
+</Page>

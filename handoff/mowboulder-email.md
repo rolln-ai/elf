@@ -1,6 +1,6 @@
 # Handoff email: Meals on Wheels of Boulder
 
-Draft, Dec 13, 2026, from `templates/handoff-email.md`. Not sent. It waits until Haydn confirms in the thread that he likes the finished site.
+Draft, Dec 13, 2026, from `templates/handoff-email.md`. Not sent. On Dec 13 Haydn asked to queue it, so it sits in haydn@rolln.ai's Gmail Drafts with both cards attached. It goes out only after Haydn confirms in the thread that he likes the finished site, or sends it himself.
 
 **From:** haydn@rolln.ai. The preview's "About this preview" note offers help at this address.
 **To:** info@mowboulder.org. This is the general email on the Contact page of Meals on Wheels of Boulder's own site.
@@ -33,5 +33,21 @@ Checklist:
 - [x] Offers to host the site for a year for free, at no cost to them.
 - [x] The preview URL is the `*.elf.rolln.ai` host and returns 200.
 - [x] The GitHub link is the branch tree URL while the site isn't on `main`, and returns 200.
-- [x] Before and after images attached, current, and under 1 MB each: the X cards as JPEGs (312 KB and 274 KB). The After card is from the final deploy on Dec 13, 2026.
+- [x] Before and after images attached, current, and under 1 MB each: the X cards as JPEGs (312 KB and 325 KB). The After card is from the final deploy on Dec 13, 2026.
+- [x] Queued in Gmail Drafts, Dec 13, 2026.
 - [ ] Sent, only after Haydn confirms he likes the finished site.
+
+X post (draft, not posted; Haydn posts it by hand with the two cards, Before first):
+
+```
+@BoulderMOW has brought fresh meals and a daily well-being check to Boulder neighbors since 1969, regardless of age or income.
+
+For the 13th day of Elf Days, we used AI to help rebuild their site around the noon delivery window, with clear ways to get meals, see the menu, volunteer, and give.
+
+New site: mowboulder.elf.rolln.ai
+Old site: mowboulder.org
+
+Follow along all of the rebuilds: elf.rolln.ai
+```
+
+@BoulderMOW is the X account mowboulder.org links (crawl: `sites/mowboulder/docs/crawl/`).

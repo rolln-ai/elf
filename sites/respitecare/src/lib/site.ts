@@ -2,7 +2,7 @@ import site from '../content/settings/site.json';
 import home from '../content/settings/home.json';
 import programs from '../content/settings/programs.json';
 import activities from '../content/settings/activities.json';
-import { mustBe, type Rule } from './links';
+import { mustBe, venmoHandle, type Rule } from './links';
 import linkHosts from './link-hosts.json';
 export { site, home, programs, activities };
 
@@ -22,14 +22,16 @@ const checks: [Rule, string, string][] = [
   ['childPilot', L.childPilot, 'links.childPilot'], ['myProCare', L.myProCare, 'links.myProCare'],
   ['newFamiliesForm', L.newFamiliesForm, 'links.newFamiliesForm'], ['volunteerForm', L.volunteerForm, 'links.volunteerForm'],
   ['tours', L.tours, 'links.tours'],
-  ['volunteer', L.dayCampSignUp, 'links.dayCampSignUp'], ['volunteer', L.fieldTripSignUp, 'links.fieldTripSignUp'], ['volunteer', L.gardenSignUp, 'links.gardenSignUp'],
-  ['form', L.testimonialForm, 'links.testimonialForm'], ['form', L.familyTestimonialForm, 'links.familyTestimonialForm'],
-  ['form', L.feedbackForm, 'links.feedbackForm'], ['form', L.hugmanForm, 'links.hugmanForm'],
+  ['dayCampSignUp', L.dayCampSignUp, 'links.dayCampSignUp'], ['fieldTripSignUp', L.fieldTripSignUp, 'links.fieldTripSignUp'], ['gardenSignUp', L.gardenSignUp, 'links.gardenSignUp'],
+  ['testimonialForm', L.testimonialForm, 'links.testimonialForm'], ['familyTestimonialForm', L.familyTestimonialForm, 'links.familyTestimonialForm'],
+  ['feedbackForm', L.feedbackForm, 'links.feedbackForm'], ['hugmanForm', L.hugmanForm, 'links.hugmanForm'],
   ['site', L.contactForm, 'links.contactForm'], ['site', L.newsletter, 'links.newsletter'], ['site', L.documents, 'links.documents'],
   ['map', site.map, 'map'],
 ];
 for (const [rule, href, where] of checks) mustBe(rule, href, `site.json: ${where}`);
 for (const [name, href] of Object.entries(site.social)) mustBe('social', href, `site.json: social.${name}`);
+/** The Venmo handle, read from the pinned Venmo link: there is no separate field to drift from it. */
+export const venmo = venmoHandle(L.venmo);
 
 const phone = /^[0-9]{3}-[0-9]{3}-[0-9]{4}$/;
 if (!phone.test(site.phone)) throw new Error(`site.json: phone must be a phone number in the form 970-207-9435. It is "${site.phone}".`);

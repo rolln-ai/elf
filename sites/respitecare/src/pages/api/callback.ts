@@ -61,7 +61,7 @@ export const GET: APIRoute = async ({ url, request }) => {
         client_secret: clientSecret,
         code,
         code_verifier: verifier,
-        redirect_uri: new URL('/api/callback/', origin).href,
+        redirect_uri: new URL('/api/callback', origin).href,
       }),
     });
     const data = (await res.json()) as { access_token?: string; scope?: string; error?: string };

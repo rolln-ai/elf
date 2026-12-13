@@ -3,14 +3,14 @@ import Page from '../layouts/Page.astro';
 import Section from '../components/Section.astro';
 import PhotoBand from '../components/PhotoBand.astro';
 import Events from '../components/Events.astro';
-import { site, tel, say, mail, doc } from '../lib/site';
+import { site, tel, say, mail, doc, venmo } from '../lib/site';
 const ext = site.donationsExt;
 ---
-<Page title="Donate" lead="Will you help us provide" bold="this important care?" description="It takes more than $3 million to run Respite Care each year, and more than 80% comes from donors. Give online, by check, by phone, on Venmo, or with in-kind gifts."
+<Page title="Donate" lead="Will you help us provide" bold="this important care?" description="It takes more than $3 million a year to run Respite Care, and more than 80% comes from donors. Give online, by check, by phone, on Venmo, or in kind."
   photo="toddler-yellow-tunnel" pos="50% 57%" tone="paint"
   lede="It takes more than $3 Million to run Respite Care each year. More than 80% of our annual budget comes from our generous donors and community.">
   <Fragment slot="intro"><p>Financial donations to Respite Care qualify for the 50% <a href="/tax-credit">Colorado Child Care Contribution Tax Credit</a>. Federal Tax ID: {site.taxId}</p></Fragment>
-  <Fragment slot="actions"><a class="btn" href={site.links.donate}>Donate now</a><a class="text-link" href={site.links.venmo}>Venmo {site.venmo}</a></Fragment>
+  <Fragment slot="actions"><a class="btn" href={site.links.donate}>Donate now</a><a class="text-link" href={site.links.venmo}>Venmo {venmo}</a></Fragment>
 
   <Section id="impact" tone="paper" lead="Thanks to generous donors," title="our impact">
     <dl class="figures">
@@ -23,7 +23,7 @@ const ext = site.donationsExt;
   </Section>
 
   <Section id="ways" tone="relief" lead="How to" title="give">
-    <p>You can make a donation online through our secure donation form, by mailing a check to Respite Care Inc at {site.street} {site.city}, {site.region} {site.zip}, by calling our office at <a href={tel(site.phone, ext)}>{say(site.phone)}, extension {ext}</a>, or through our Venmo {site.venmo}. For stocks and securities contact Kaitlin at <a href={mail(site.emails.giving)}>{site.emails.giving}</a>.</p>
+    <p>You can make a donation online through our secure donation form, by mailing a check to Respite Care Inc at {site.street} {site.city}, {site.region} {site.zip}, by calling our office at <a href={tel(site.phone, ext)}>{say(site.phone)}, extension {ext}</a>, or through our Venmo {venmo}. For stocks and securities contact Kaitlin at <a href={mail(site.emails.giving)}>{site.emails.giving}</a>.</p>
     <div class="actions"><a class="btn" href={site.links.donate}>Donate now</a><a class="text-link" href={site.links.venmo}>Give on Venmo</a><a class="text-link" href={site.links.coloradoGives}>Colorado Gives</a></div>
     <h3>More ways to give</h3>
     <ul class="link-list">
@@ -56,16 +56,16 @@ const ext = site.donationsExt;
     <Events />
   </Section>
 
-  <Section id="questions" tone="relief" lead="Questions about" title="giving">
+  <Section id="questions" tone="relief" lead="Questions about" title="giving" stack>
     <ul class="items">
-      <li><h3>Is my donation tax-deductible?</h3><p>Yes, donations to Respite Care Inc are tax-deductible and qualify for the Colorado Child Care Contribution Tax Credit. When you donate to Respite Care, you will receive 50% of your donation back in the form of a tax credit when you file your Colorado State Income taxes, up to a $200,000 donation. Our tax ID number is {site.taxId}. <a href="/tax-credit">More about the tax credit</a>.</p></li>
-      <li><h3>Do you accept gifts of items or services?</h3><p>Yes, Respite Care gratefully accepts donations of items or services that align with our needs. However, all such donations must adhere to our <a href={doc('2024/01/RC-Gift-Acceptance-Policy-9.25.23.pdf')}>Gift Acceptance Policy</a> and receive approval from our Executive Committee on a case-by-case basis. Please <a href="/contact-us">contact us</a> if you’re considering an in-kind donation, and we’ll guide you through the process.</p></li>
-      <li><h3>How is my gift used?</h3><p>Contributions help fund our programs, support our skilled staff, and maintain our facilities. Additionally, donations make possible special projects that enhance the quality of care we offer. For a detailed breakdown of how your contributions make a difference, please refer to our <a href={doc('2026/09/24-25-Impact-Report.pdf')}>Impact Report</a>.</p></li>
-      <li><h3>What is planned giving?</h3><p>Planned Giving is a way to make a lasting impact by including Respite Care in your financial or estate plans. Planned gifts can include bequests, trusts, or other financial instruments that align with your philanthropic interests. <a href="/legacy-circle">Read about the Legacy Circle</a>.</p></li>
-      <li><h3>Can I give stock or securities?</h3><p>Yes, you can donate appreciated stock or securities to Respite Care, which can be a tax-efficient way to support our mission. Donating these assets may allow you to avoid capital gains taxes and receive a charitable deduction for the full market value. However, donations of stock or securities do not qualify for the Colorado Child Care Contribution Tax Credit. Please consult with your financial advisor.</p></li>
-      <li><h3>Will my information be shared?</h3><p>No, your personal information will not be shared. Respite Care is committed to protecting your privacy and ensuring that your details remain confidential. Please review our <a href="/donor-privacy-policy">Donor Privacy Policy</a>.</p></li>
-      <li><h3>Can I visit?</h3><p>Yes, we welcome you to visit Respite Care and see firsthand the impact of your support. To schedule a visit, please <a href={site.links.tours}>sign up for a tour</a> or email our Development Manager, Abbi Lockner, at <a href={mail(site.emails.tours)}>{site.emails.tours}</a>.</p></li>
-      <li><h3>What is the Respite Giving Society?</h3><p>The Respite Giving Society is an exclusive group of dedicated donors who pledge to contribute at least $1,000 per year for a minimum of five years. Members enjoy special perks, including an Insider Newsletter, invitations to social Insider Events, and more. <a href="/respite-giving-society">Join the Giving Society</a>.</p></li>
+      <li><h3>Tax deductions</h3><p>Yes, donations to Respite Care Inc are tax-deductible and qualify for the Colorado Child Care Contribution Tax Credit. When you donate to Respite Care, you will receive 50% of your donation back in the form of a tax credit when you file your Colorado State Income taxes, up to a $200,000 donation. Our tax ID number is {site.taxId}. <a href="/tax-credit">More about the tax credit</a>.</p></li>
+      <li><h3>Gifts of items or services</h3><p>Yes, Respite Care gratefully accepts donations of items or services that align with our needs. However, all such donations must adhere to our <a href={doc('2024/01/RC-Gift-Acceptance-Policy-9.25.23.pdf')}>Gift Acceptance Policy</a> and receive approval from our Executive Committee on a case-by-case basis. Please <a href="/contact-us">contact us</a> if you’re considering an in-kind donation, and we’ll guide you through the process.</p></li>
+      <li><h3>How your gift is used</h3><p>Contributions help fund our programs, support our skilled staff, and maintain our facilities. Additionally, donations make possible special projects that enhance the quality of care we offer. For a detailed breakdown of how your contributions make a difference, please refer to our <a href={doc('2026/09/24-25-Impact-Report.pdf')}>Impact Report</a>.</p></li>
+      <li><h3>Planned giving</h3><p>Planned Giving is a way to make a lasting impact by including Respite Care in your financial or estate plans. Planned gifts can include bequests, trusts, or other financial instruments that align with your philanthropic interests. <a href="/legacy-circle">Read about the Legacy Circle</a>.</p></li>
+      <li><h3>Gifts of stock or securities</h3><p>Yes, you can donate appreciated stock or securities to Respite Care, which can be a tax-efficient way to support our mission. Donating these assets may allow you to avoid capital gains taxes and receive a charitable deduction for the full market value. However, donations of stock or securities do not qualify for the Colorado Child Care Contribution Tax Credit. Please consult with your financial advisor.</p></li>
+      <li><h3>Your information stays private</h3><p>No, your personal information will not be shared. Respite Care is committed to protecting your privacy and ensuring that your details remain confidential. Please review our <a href="/donor-privacy-policy">Donor Privacy Policy</a>.</p></li>
+      <li><h3>Visiting Respite Care</h3><p>Yes, we welcome you to visit Respite Care and see firsthand the impact of your support. To schedule a visit, please <a href={site.links.tours}>sign up for a tour</a> or email our Development Manager, Abbi Lockner, at <a href={mail(site.emails.tours)}>{site.emails.tours}</a>.</p></li>
+      <li><h3>The Respite Giving Society</h3><p>The Respite Giving Society is an exclusive group of dedicated donors who pledge to contribute at least $1,000 per year for a minimum of five years. Members enjoy special perks, including an Insider Newsletter, invitations to social Insider Events, and more. <a href="/respite-giving-society">Join the Giving Society</a>.</p></li>
     </ul>
   </Section>
 </Page>

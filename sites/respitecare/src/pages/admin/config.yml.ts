@@ -30,7 +30,7 @@ backend:
   repo: ${repo}
   branch: ${branch}
   base_url: ${base}
-  auth_endpoint: api/auth/
+  auth_endpoint: api/auth
 publish_mode: editorial_workflow
 ${process.env.VERCEL ? '' : 'local_backend: true\n'}site_url: ${base}
 display_url: ${base}
@@ -57,7 +57,7 @@ collections:
       - { name: end, label: "Ends (the event moves to Past at this time; with no end, at the end of its start day)", ${when}, required: false, default: "" }
       - { name: where, label: "Where (optional)", widget: string, required: false }
       - { name: summary, label: "One or two sentences (optional)", widget: text, required: false }
-      - { name: link, label: "Details or tickets link (optional; a page here like /respiteball, respitecareinc.org, a listed partner, or a pinned giving page)", widget: string, required: false }
+      - { name: link, label: "Details or tickets link (optional; a page here like /respiteball, respitecareinc.org, a listed partner, or a pinned address)", widget: string, required: false }
       - { name: linkLabel, label: "Words on that link (optional)", widget: string, required: false }
   - name: notices
     label: "Announcements"
@@ -162,7 +162,6 @@ collections:
           - ${text('officeShort', 'Office hours, short (footer)')}
           - ${text('ages', 'Who we serve, in a sentence', true)}
           - ${text('taxId', 'Tax ID')}
-          - ${text('venmo', 'Venmo handle')}
           - ${text('founded', 'Year founded')}
           - name: emails
             label: "Email addresses (all at respitecareinc.org)"
@@ -183,21 +182,21 @@ collections:
               - { name: donate, label: "Donate (the live donation page). Pinned: a change needs a code review.", widget: string, ${exact(pinned.donate)} }
               - { name: coloradoGives, label: "Colorado Gives. Pinned.", widget: string, ${exact(pinned.coloradoGives)} }
               - { name: seeds, label: "Seeds of Gratitude (Qgiv). Pinned.", widget: string, ${exact(pinned.seeds)} }
-              - { name: venmo, label: "Venmo. Pinned.", widget: string, ${exact(pinned.venmo)} }
+              - { name: venmo, label: "Venmo. Pinned. The site prints the handle from this address.", widget: string, ${exact(pinned.venmo)} }
               - { name: jobs, label: "Job application (Gusto). Pinned.", widget: string, ${exact(pinned.jobs)} }
               - { name: volunteerPortal, label: "Volunteer portal (Bloomerang). Pinned.", widget: string, ${exact(pinned.volunteerPortal)} }
               - { name: childPilot, label: "ChildPilot. Pinned.", widget: string, ${exact(pinned.childPilot)} }
               - { name: myProCare, label: "MyProCare. Pinned.", widget: string, ${exact(pinned.myProCare)} }
               - { name: newFamiliesForm, label: "New families form (Google Forms). Pinned.", widget: string, ${exact(pinned.newFamiliesForm)} }
               - { name: volunteerForm, label: "Volunteer interest form (Google Forms). Pinned.", widget: string, ${exact(pinned.volunteerForm)} }
-              - ${text('tours', 'Tour sign-up (Calendly)')}
-              - ${text('dayCampSignUp', 'Day Camp volunteer sign-up (Bloomerang)')}
-              - ${text('fieldTripSignUp', 'Field trip volunteer sign-up (Bloomerang)')}
-              - ${text('gardenSignUp', 'Garden volunteer sign-up (Bloomerang)')}
-              - ${text('testimonialForm', 'Testimonial form (Google Forms)')}
-              - ${text('familyTestimonialForm', 'Family testimonial form (Google Forms)')}
-              - ${text('feedbackForm', 'Feedback form (Google Forms)')}
-              - ${text('hugmanForm', 'Hugman Award nomination form (Google Forms)')}
+              - { name: tours, label: "Tour sign-up (Calendly). Pinned.", widget: string, ${exact(pinned.tours)} }
+              - { name: dayCampSignUp, label: "Day Camp volunteer sign-up (Bloomerang). Pinned.", widget: string, ${exact(pinned.dayCampSignUp)} }
+              - { name: fieldTripSignUp, label: "Field trip volunteer sign-up (Bloomerang). Pinned.", widget: string, ${exact(pinned.fieldTripSignUp)} }
+              - { name: gardenSignUp, label: "Garden volunteer sign-up (Bloomerang). Pinned.", widget: string, ${exact(pinned.gardenSignUp)} }
+              - { name: testimonialForm, label: "Testimonial form (Google Forms). Pinned.", widget: string, ${exact(pinned.testimonialForm)} }
+              - { name: familyTestimonialForm, label: "Family testimonial form (Google Forms). Pinned.", widget: string, ${exact(pinned.familyTestimonialForm)} }
+              - { name: feedbackForm, label: "Feedback form (Google Forms). Pinned.", widget: string, ${exact(pinned.feedbackForm)} }
+              - { name: hugmanForm, label: "Hugman Award nomination form (Google Forms). Pinned.", widget: string, ${exact(pinned.hugmanForm)} }
               - ${text('contactForm', 'Contact form page (on respitecareinc.org)')}
               - ${text('newsletter', 'Newsletter sign-up page (on respitecareinc.org)')}
               - ${text('documents', 'Where PDFs are served from (https://respitecareinc.org)')}

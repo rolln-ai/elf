@@ -14,7 +14,9 @@ export default defineConfig({
   trailingSlash: 'never',
   output: 'static',
   adapter: vercel(),
-  integrations: [sitemap({ filter: (page) => !/\/(admin|api|gone)(\/|$)/.test(page) })],
+  // /boardofdirectors is for board members: out of the sitemap, and noindexed
+  // on every host, after cutover too (its page and vercel.json).
+  integrations: [sitemap({ filter: (page) => !/\/(admin|api|gone|boardofdirectors)(\/|$)/.test(page) })],
   build: { inlineStylesheets: 'always', format: 'file' },
   vite: { build: { assetsInlineLimit: 0 } },
 });

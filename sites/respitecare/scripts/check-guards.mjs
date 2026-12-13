@@ -5,12 +5,19 @@
 //   node scripts/check-guards.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { rules } from '../src/lib/links.ts';
+import { rules, venmoHandle } from '../src/lib/links.ts';
 import hosts from '../src/lib/link-hosts.json' with { type: 'json' };
 const P = hosts.pinned;
 const D = P.donate, Q = P.seeds, G = P.coloradoGives, V = P.venmo, J = P.jobs, B = P.volunteerPortal, C = P.childPilot, M = P.myProCare, F = P.newFamiliesForm, W = P.volunteerForm;
 const hostile = (u) => [`${u}?to=elsewhere`, `${u}#x`, u.replace('https:', 'http:'), u.replace('://', '://evil.example/'), u.replace(/^https:\/\/([^/]+)/, 'https://$1.evil.example'), u.replace(/^https:\/\/([^/]+)/, 'https://$1@evil.example'), u.replace(/^https:\/\/([^/]+)/, 'https://$1:8443')];
-const pins = [D, Q, G, V, J, B, C, M, F, W];
+const T = P.tours, DC = P.dayCampSignUp, FT = P.fieldTripSignUp, GS = P.gardenSignUp, TF = P.testimonialForm, FTF = P.familyTestimonialForm, FB = P.feedbackForm, H = P.hugmanForm;
+const pins = Object.entries(P).filter(([k]) => k !== '_about').map(([, v]) => v);
+assert.equal(pins.length, 18, 'eighteen pinned addresses');
+assert.equal(new Set(pins).size, pins.length, 'no two pins may share an address');
+// A same-provider swap, a changed identifier, and an added or changed query string, for each sign-up and form pin.
+const idSwap = (u) => { const url = new URL(u); const seg = url.pathname.split('/').reduce((a, b) => (b.length > a.length ? b : a), ''); url.pathname = url.pathname.replace(seg, seg.slice(0, -1) + (seg.endsWith('x') ? 'y' : 'x')); const out = url.href; assert.notEqual(out, u); return out; };
+const query = (u) => (u.includes('?') ? [u.replace(/\?.*$/, ''), u.replace(/\?.*$/, '?usp=pp_url&entry.1=x'), `${u}&entry.1=x`] : [`${u}?usp=pp_url`, `${u}?a=1`]);
+const tight = (u, ...extra) => ({ ok: [u], no: [...hostile(u), idSwap(u), ...query(u), ...extra, ...pins.filter((x) => x !== u)] });
 const cases = {
   donate: { ok: [D], no: [...hostile(D), 'https://respitecareinc.org/donate', 'javascript:alert(1)', 'data:text/html,x', '/donatenow', '', ...pins.filter((x) => x !== D)] },
   seeds: { ok: [Q], no: [...hostile(Q), 'https://secure.qgiv.com/for/anotherorg/', ...pins.filter((x) => x !== Q)] },
@@ -22,11 +29,16 @@ const cases = {
   myProCare: { ok: [M], no: [...hostile(M), 'http://www.myprocare.com/', ...pins.filter((x) => x !== M)] },
   newFamiliesForm: { ok: [F], no: [...hostile(F), 'https://docs.google.com/forms/d/e/somebody-else/viewform', ...pins.filter((x) => x !== F)] },
   volunteerForm: { ok: [W], no: [...hostile(W), ...pins.filter((x) => x !== W)] },
-  // An event or notice may link to a page here, respitecareinc.org, a listed partner, or a pinned giving page. Never to an unreviewed payment form.
-  register: { ok: ['/respiteball', '/our-home#top', 'https://respitecareinc.org/luncheon', 'https://www.kingsoopers.com/i/community/community-rewards', D, G, Q], no: ['//evil.example', '/\\evil.example', 'https://tickets.evil.example/x', 'http://respitecareinc.org/x', 'events', 'javascript:alert(1)', 'https://secure.qgiv.com/for/anotherorg/', 'https://venmo.com/u/SomeoneElse', 'https://www.google.com/x'] },
-  form: { ok: ['https://docs.google.com/forms/d/e/1FAIpQLSee/viewform'], no: ['https://docs.google.com/document/d/x', 'https://docs.google.com.evil.example/forms/x', 'http://docs.google.com/forms/x'] },
-  volunteer: { ok: ['https://volunteer.bloomerang.co/JE/8gqrufrw4y4yvz'], no: ['https://volunteer.bloomerang.co.evil.example/', 'https://evil.bloomerang.co/x'] },
-  tours: { ok: ['https://calendly.com/respitecareinc/tours'], no: ['https://calendly.com.evil.example/x', 'http://calendly.com/x'] },
+  tours: tight(T, 'https://calendly.com/someone-else/tours', 'https://calendly.com/respitecareinc/other', 'https://calendly.com/respitecareinc'),
+  dayCampSignUp: tight(DC, 'https://volunteer.bloomerang.co/JE/abcdefghijklmn'),
+  fieldTripSignUp: tight(FT, 'https://volunteer.bloomerang.co/JE/abcdefghijklmn'),
+  gardenSignUp: tight(GS, 'https://volunteer.bloomerang.co/JE/abcdefghijklmn'),
+  testimonialForm: tight(TF, 'https://docs.google.com/forms/d/e/somebody-else/viewform'),
+  familyTestimonialForm: tight(FTF, 'https://docs.google.com/forms/d/e/somebody-else/viewform'),
+  feedbackForm: tight(FB, 'https://docs.google.com/forms/d/e/somebody-else/viewform'),
+  hugmanForm: tight(H, 'https://docs.google.com/forms/d/e/somebody-else/viewform'),
+  // An event or notice may link to a page here, respitecareinc.org, a listed partner, or a pinned address. Never to an unpinned payment, sign-up, form, or signing page.
+  register: { ok: ['/respiteball', '/our-home#top', 'https://respitecareinc.org/luncheon', 'https://www.kingsoopers.com/i/community/community-rewards', ...pins], no: ['//evil.example', '/\\evil.example', 'https://tickets.evil.example/x', 'http://respitecareinc.org/x', 'events', 'javascript:alert(1)', 'https://secure.qgiv.com/for/anotherorg/', 'https://venmo.com/u/SomeoneElse', 'https://www.google.com/x', 'https://calendly.com/someone-else/tours', 'https://volunteer.bloomerang.co/JE/abcdefghijklmn', 'https://docs.google.com/forms/d/e/somebody-else/viewform', 'https://app.hellosign.com/s/abc', 'https://na4.documents.adobe.com/public/esignWidget?wid=x', `${T}?x=1`, `${TF}&entry.1=x`] },
   map: { ok: ['https://www.google.com/maps/search/?api=1&query=5000+Vista+Del+Pico+Dr.'], no: ['https://maps.evil.example/', 'https://respitecareinc.org/'] },
   social: { ok: ['https://www.facebook.com/RespiteCareInc/', 'https://www.instagram.com/respitecare/'], no: ['https://facebook.com.evil.example/x', 'https://respitecareinc.org/'] },
   partner: { ok: ['https://thearc.org/'], no: ['http://thearc.org/', 'https://thearc.org.evil.example/'] },
@@ -34,9 +46,14 @@ const cases = {
 };
 let n = 0;
 for (const [rule, { ok, no }] of Object.entries(cases)) {
+  assert.ok(rules[rule], `no rule named ${rule}`);
   for (const h of ok) { assert.equal(rules[rule](h), true, `${rule} should allow ${h}`); n++; }
   for (const h of no) { assert.equal(rules[rule](h), false, `${rule} should refuse ${h}`); n++; }
 }
+
+// The Venmo handle is read from the pinned address, never typed separately.
+assert.equal(venmoHandle(V), '@' + V.split('/u/')[1]); n++;
+for (const bad of ['https://venmo.com/u/SomeoneElse', `${V}?txn=pay`, V.replace('https:', 'http:'), '', 'https://venmo.com/RespiteCareInc']) { assert.throws(() => venmoHandle(bad), undefined, `venmoHandle must refuse ${bad}`); n++; }
 
 // CMS sign-in: off unless the switch, the repository, and both GitHub values are
 // set, never on a preview host, and only with one of the two narrow scopes.
@@ -90,4 +107,4 @@ Object.assign(process.env, keep);
 const keyed = fs.readdirSync('docs/crawl', { recursive: true }).filter((f) => fs.statSync(`docs/crawl/${f}`).isFile())
   .filter((f) => /AIza[0-9A-Za-z_-]{30,}/.test(fs.readFileSync(`docs/crawl/${f}`, 'utf8')));
 assert.deepEqual(keyed, [], `docs/crawl still holds a map key. Replace its value with REDACTED in: ${keyed.join(', ')}`);
-console.log(`check-guards: ${n} link cases passed, the ten money, application, form, and sign-in links are pinned and can't be swapped, CMS sign-in stays off on every preview host and takes only a narrow scope with PKCE, and the crawl holds no map key`);
+console.log(`check-guards: ${n} link cases passed, the eighteen money, application, sign-up, form, and sign-in links are pinned and can't be swapped, the Venmo handle comes from the pinned link, CMS sign-in stays off on every preview host and takes only a narrow scope with PKCE, and the crawl holds no map key`);

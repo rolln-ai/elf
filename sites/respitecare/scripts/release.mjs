@@ -12,7 +12,8 @@
 // deployment record back: it must name this commit and must not be marked dirty.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
-const SCOPE = 'rolln';
+// The Vercel team. Set VERCEL_SCOPE to release from your own account.
+const SCOPE = process.env.VERCEL_SCOPE || 'rolln';
 // With stdio: 'inherit' the command's output goes straight to the terminal and nothing comes back.
 const run = (cmd, args, opts = {}) => (execFileSync(cmd, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], ...opts }) ?? '').trim();
 const stop = (m) => { console.error('release: ' + m); process.exit(1); };

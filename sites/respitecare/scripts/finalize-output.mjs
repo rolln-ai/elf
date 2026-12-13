@@ -34,7 +34,7 @@ const gonePaths = paths.filter((r) => r.status === '410').map((r) => r.old.repla
 const gone = gonePaths.length ? [{ src: `^/(?:${gonePaths.map(esc).join('|')})/?$`, dest: '/gone/index.html', status: 410, headers: { 'Cache-Control': 'public, max-age=3600' } }] : [];
 if (!fs.existsSync('.vercel/output/static/gone/index.html')) throw new Error('finalize-output: the /gone/ page was not built');
 if (mapped.length !== paths.filter((r) => r.status === '301').length) {
-  throw new Error(`finalize-output: found ${mapped.length} redirect routes for ${paths.filter((r) => r.status === '301').length} redirect rows. Run node scripts/redirects.mjs before the build.`);
+  throw new Error(`finalize-output: found ${mapped.length} redirect routes for ${paths.filter((r) => r.status === '301').length} redirect rows. Run this after "vercel build", never after "pnpm build" alone: only "vercel build" adds the vercel.json redirects. If vercel.json is out of date, run node scripts/redirects.mjs first.`);
 }
 cfg.routes = [...head, ...gone, ...mapped, ...rest];
 fs.writeFileSync(file, JSON.stringify(cfg, null, '\t'));

@@ -4,7 +4,7 @@
 - Reviewed [`5565ae91fc95cb6ad8da4505a5aa24b3f7535f8b`](https://github.com/rolln-ai/elf/commit/5565ae91fc95cb6ad8da4505a5aa24b3f7535f8b) on `t3/day-13-mowboulder`. [Site source](https://github.com/rolln-ai/elf/tree/5565ae91fc95cb6ad8da4505a5aa24b3f7535f8b/sites/mowboulder)
 - Preview hosts: [mowboulder.elf.rolln.ai](https://mowboulder.elf.rolln.ai/) and [elf-mowboulder.vercel.app](https://elf-mowboulder.vercel.app/)
 - Reviewed December 13, 2026, at 1:28 p.m. MST (America/Denver)
-- Status: open. Zero high, one medium, five low, and one informational finding.
+- Status: closed. Zero high, one medium, five low, and one informational finding. Five fixed (S1, S2, S3, S4, S6), S5 decided (accepted for the demo, as on Day 11), and S7 accepted and documented. Released in deployment `dpl_5LqsZTCDpcrxvxksWW8QXo2AwNSd` from commit `6db3fd8`.
 
 ## Scope
 
@@ -54,8 +54,18 @@ Use first-hop responses with redirects off. The application rows below carried t
 
 ## Fixes made
 
-Review only. The builder owns the resolution column.
+- [`bcd70b8`](https://github.com/rolln-ai/elf/commit/bcd70b8): the post sanitizer and the post-link check (S1), four more pinned links, the Donate switch, and exact ticket pages (S2), `?date=` limited to preview hosts and no Today on a no-delivery day (S3), the exact `public_repo` grant (S4), and release cleanup that removes only the files `vercel pull` created (S6).
+- [`619ab3c`](https://github.com/rolln-ai/elf/commit/619ab3c): `check-dates.mjs` cases for December 25 and the preview-host test (S3).
+- [`6db3fd8`](https://github.com/rolln-ai/elf/commit/6db3fd8): HANDOFF.md, with the classic-scope account warning (S4), the public editor (S5), the release cleanup (S6), and the edge exceptions (S7).
+
+Released from [`6db3fd8`](https://github.com/rolln-ai/elf/commit/6db3fd8) on branch `t3/day-13-mowboulder-fixes` with `node scripts/release.mjs` as deployment `dpl_5LqsZTCDpcrxvxksWW8QXo2AwNSd` ([elf-mowboulder-a0ihnvy6e-rolln.vercel.app](https://elf-mowboulder-a0ihnvy6e-rolln.vercel.app), aliased to [mowboulder.elf.rolln.ai](https://mowboulder.elf.rolln.ai/)). The deployment record names that commit and a clean tree. Both [mowboulder.elf.rolln.ai](https://mowboulder.elf.rolln.ai/) and [elf-mowboulder.vercel.app](https://elf-mowboulder.vercel.app/) answer 200 with `X-Robots-Tag: noindex, nofollow`. The redirect check against the live host found 136 rows, 0 failures, and `noindex` on 136 of 136 (`docs/redirect-check.md`, unchanged from the build's run).
+
+The S6 cleanup was tested on that release: a harmless `.env.local` placed before the run was still there, byte for byte, afterward, and no `.env` file was left in `.vercel/`.
+
+`pnpm build` passes (contrast 37 pairs, check-guards 87 link cases plus the sanitizer and scope tests, check-cms 50 files, copy-check 68 pages, check-links 68 pages with 39 post links held to the host list, 0 problems). Against the local build: `check-overflow` at 320, 390, 768, 1024, and 1440 and with `--spacing` at 320, 390, 768, and 1440, nothing cut off; `check-edges` 5,857 grid items on 66 pages on the column lines; `check-focus` 4,920 stops; axe 0 violations at 390 and 1440 on all 66 pages; `check-motion` 12 checks; `check-dates` all pass, December 25 included.
 
 ## Remaining / deferred
 
-All seven findings are open. The owner's GitHub App, publishing permissions, protected previews, and provider controls remain unverified until cutover.
+Builder's note: no finding is open. S5 stays an accepted exception for the demo. As the reviewer says, the owner's GitHub App, publishing permissions, protected previews, and provider controls can only be verified at cutover; HANDOFF.md gives the steps.
+
+Reviewer, at review time: All seven findings are open. The owner's GitHub App, publishing permissions, protected previews, and provider controls remain unverified until cutover.

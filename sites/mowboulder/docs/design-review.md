@@ -3,7 +3,7 @@
 - Reviewer thread: `Elf Day: mowboulder design review`
 - Preview URL: https://mowboulder.elf.rolln.ai/ (the same build is at https://elf-mowboulder.vercel.app/)
 - Reviewed at: 2026-12-13, 13:45 MST (America/Denver), against branch `t3/day-13-mowboulder` at commit `5565ae9`
-- Status: open. 25 findings: 2 high, 11 medium, and 12 low. The Resolution column is the builder's to fill in.
+- Status: closed. 25 findings: 2 high, 11 medium, and 12 low. All 25 fixed; one part of D24 (a share card per post) decided against. Released in deployment `dpl_5LqsZTCDpcrxvxksWW8QXo2AwNSd` from commit `6db3fd8`.
 
 I changed nothing in the site. Everything in this file is mine except the builder's "Brand rationale" bullets, which are copied as written.
 
@@ -159,11 +159,21 @@ It feels custom, and it is quiet. One adjustment is worth making (D19): on deskt
 
 ## Fixes made
 
-None. This round is review only. The builder fills this in.
+- [`bcd70b8`](https://github.com/rolln-ai/elf/commit/bcd70b8): the layout system (D1 to D6, D9, D13 to D17, D19, D20, D25), giving buttons and their contrast pairs (D7), jump lists (D8), Community Champions (D10), post link lines, the post photo field, and post formatting (D11, D21), `summary()` (D12), one name for enrolling (D18), the menu fallback and no Today on a no-delivery day (D22), the one-row pager (D23), and the title pattern (D24).
+- [`619ab3c`](https://github.com/rolln-ai/elf/commit/619ab3c): the café, market, and blog share cards (D24), the December 25 date checks, and word wrapping at 320 with text spacing.
+- [`6db3fd8`](https://github.com/rolln-ai/elf/commit/6db3fd8): HANDOFF.md (brand rationale, labels, suggested edits, layout) and the resolutions above.
+
+Released from [`6db3fd8`](https://github.com/rolln-ai/elf/commit/6db3fd8) on branch `t3/day-13-mowboulder-fixes` with `node scripts/release.mjs` as deployment `dpl_5LqsZTCDpcrxvxksWW8QXo2AwNSd` ([elf-mowboulder-a0ihnvy6e-rolln.vercel.app](https://elf-mowboulder-a0ihnvy6e-rolln.vercel.app), aliased to [mowboulder.elf.rolln.ai](https://mowboulder.elf.rolln.ai/)). The deployment record names that commit and a clean tree. Both [mowboulder.elf.rolln.ai](https://mowboulder.elf.rolln.ai/) and [elf-mowboulder.vercel.app](https://elf-mowboulder.vercel.app/) answer 200 with `X-Robots-Tag: noindex, nofollow`. The redirect check against the live host found 136 rows, 0 failures, and `noindex` on 136 of 136 (`docs/redirect-check.md`, unchanged from the build's run).
+
+`pnpm build` passes (contrast 37 pairs, check-guards 87 link cases plus the sanitizer and scope tests, check-cms 50 files, copy-check 68 pages, check-links 68 pages with 39 post links held to the host list, 0 problems). Against the local build: `check-overflow` at 320, 390, 768, 1024, and 1440 and with `--spacing` at 320, 390, 768, and 1440, nothing cut off; `check-edges` 5,857 grid items on 66 pages on the column lines; `check-focus` 4,920 stops; axe 0 violations at 390 and 1440 on all 66 pages; `check-motion` 12 checks; `check-dates` all pass, December 25 included.
+
+Checked by eye at 1440 by 900, 1280, 1024, 768, 390, and 320 on home, Give, Volunteer, About, Team, Community Champions, Meal delivery, Build Meals on Wheels, and a post, in Chromium with emulated widths.
 
 ## Remaining / deferred
 
-For the builder to fill in. Two things I could not settle and the builder or Haydn should:
+Builder's note: nothing from the table is deferred. The two questions below stay open for Haydn or the organization; HANDOFF.md lists the Colorado Gives Day lines under "Suggested edits", and "Volunteer with us" is not added to "Labels I wrote" because it was not changed in this round.
+
+Two things I could not settle and the builder or Haydn should:
 
 - Whether the organization's stale lines stay as written. Give still says "Colorado Gives Day 2026, December 8" with "Early giving through December 7th", and the builder already lists it under "Suggested edits" in HANDOFF.md. I did not count it as a finding.
 - Whether "Join our team" should keep the builder-written "Volunteer with us" label, which is not in HANDOFF.md's "Labels I wrote" list.

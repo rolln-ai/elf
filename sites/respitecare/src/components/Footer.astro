@@ -1,0 +1,65 @@
+---
+import Edge from './Edge.astro';
+import { site, tel, mail, say, indexable } from '../lib/site';
+import note from '../lib/demo-note.json';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <Edge name="home-footer" />
+  <div class="wrap">
+    <div class="foot-brand"><img src="/img/logo-white.png" width="300" height="300" alt="Respite Care" loading="lazy" /></div>
+    <address class="foot-contact">
+      <p><a href={site.map}>{site.street}<br />{site.city}, {site.region} {site.zip}</a></p>
+      <p><a class="foot-tel" href={tel(site.phone)}>{say(site.phone)}</a><br />Donations: extension {site.donationsExt}</p>
+      <p>{site.hoursShort}<br />{site.officeShort}</p>
+    </address>
+    <div class="foot-links">
+      <nav aria-label="For families">
+        <h2>For families</h2>
+        <ul>
+          <li><a href="/new-families">New families</a></li>
+          <li><a href="/f-a-q">FAQ</a></li>
+          <li><a href="/tour">Take a tour</a></li>
+          <li><a href="/family-portal">Family portal</a></li>
+          <li><a href="/family-resources">Family resources</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="About us">
+        <h2>About us</h2>
+        <ul>
+          <li><a href="/our-mission">Our mission</a></li>
+          <li><a href="/our-team">Our team</a></li>
+          <li><a href="/our-financials">Our impact</a></li>
+          <li><a href="/apply">Join our team</a></li>
+          <li><a href="/contact-us">Contact us</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Give and help">
+        <h2>Give and help</h2>
+        <ul>
+          <li><a href="/donate">Ways to give</a></li>
+          <li><a href="/volunteer">Volunteer</a></li>
+          <li><a href="/tax-credit">Tax credit</a></li>
+          <li><a href="/rc-newsletter">Newsletter</a></li>
+        </ul>
+      </nav>
+    </div>
+    <ul class="foot-social" aria-label="Respite Care on social media">
+      <li><a href={site.social.facebook}>Facebook</a></li>
+      <li><a href={site.social.instagram}>Instagram</a></li>
+      <li><a href={site.social.youtube}>YouTube</a></li>
+      <li><a href={site.social.linkedin}>LinkedIn</a></li>
+      <li><a href={site.social.twitter}>X (Twitter)</a></li>
+    </ul>
+    {!indexable && (
+      <div class="preview-note" id="about-preview">
+        <h2>About this preview</h2>
+        <div>
+          <p>A volunteer-built concept for {note.org}, not their official site, which is <a href={note.officialUrl}>{note.officialLabel}</a>. <a href={note.repoUrl}>The code is on GitHub</a>. If you’d like help with it, write to me at <a href={mail(note.helpEmail)}>{note.helpEmail}</a>.</p>
+          <p><a href={note.seriesUrl}>{note.seriesText}</a></p>
+        </div>
+      </div>
+    )}
+    <p class="foot-legal">{site.legalName} is a 501(c)(3) nonprofit. Tax ID {site.taxId}. <a href="/donor-privacy-policy">Donor privacy policy</a>. © {year}</p>
+  </div>
+</footer>

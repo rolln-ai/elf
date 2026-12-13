@@ -1,0 +1,40 @@
+---
+// An inner page. It opens on its own photo, full bleed, with the title in
+// light-and-bold caps on a band of the page's color, the band's painted edge
+// reaching up into the photo. Without a photo the band starts under the
+// header. Everything below is Sections and PhotoBands on the same grid.
+import Base from './Base.astro';
+import Photo from '../components/Photo.astro';
+import Edge from '../components/Edge.astro';
+import { photos } from '../lib/photos';
+import { pick } from '../lib/pick';
+interface Props {
+  title: string; lead?: string; bold?: string; description: string; lede?: string;
+  photo?: string; pos?: string; tone?: 'paper' | 'relief' | 'paint' | 'ink'; edge?: string;
+  noindex?: boolean; noCanonical?: boolean; ld?: Record<string, unknown>[];
+}
+const { title, lead, bold = title, description, lede, photo, pos, tone = 'paint', edge, noindex, noCanonical, ld } = Astro.props;
+// The title photo runs the full width of the screen, so a small photo would be
+// stretched and soft. Use one at least 1300px wide, or leave it out.
+if (photo && photos[photo] && photos[photo].width < 1300) throw new Error(`${Astro.url.pathname}: the title photo ${photo} is ${photos[photo].width}px wide. A title photo must be at least 1300px wide.`);
+const shape = edge ?? pick('title', 6, Astro.url.pathname);
+---
+<Base title={title} description={description} noindex={noindex} noCanonical={noCanonical} ld={ld}>
+  <div class="page-head">
+    {photo && <figure class="photo page-photo"><Photo name={photo} priority pos={pos} /></figure>}
+    <div class:list={['band', `band--${tone}`, 'page-band', { 'no-photo': !photo }]}>
+      {photo && <Edge name={shape} />}
+      <div class="wrap">
+        <h1>{lead && <span class="lt">{lead}</span>} <span class="bd">{bold}</span></h1>
+        {(lede || Astro.slots.has('intro') || Astro.slots.has('actions')) && (
+          <div class="page-intro">
+            {lede && <p class="lede">{lede}</p>}
+            <slot name="intro" />
+            {Astro.slots.has('actions') && <div class="actions"><slot name="actions" /></div>}
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+  <slot />
+</Base>

@@ -112,3 +112,12 @@ Haydn liked two concepts and asked for a blend: one concept's header, the other'
 - **`overflow: hidden` steals a scroll timeline.** An element with `overflow: hidden` becomes a scroll container, so a `view()` animation inside it freezes partway. Use `overflow: clip`. Day 11's `scripts/check-motion.mjs` catches it by sampling the animation's progress while scrolling.
 - **Demo forms must not reach real lists.** A newsletter form on the preview posted to the org's real Mailchimp audience. On preview hosts, link out to the org's own signup page, and keep the real form for the org's domain.
 - **An approved hero can stay.** The dusk hero's people are motion-blurred, so "lead with people" is only partly met. Haydn kept it. Clear faces went into the Donate hero, the Get help photo, and every share image instead.
+
+## Day 13 (Meals on Wheels of Boulder, December 13, 2026)
+
+Haydn liked the Opus concept's header but said "as you scroll down it feels compact and sloppy," then picked it for the full build.
+
+- **A strong first screen doesn't carry the rest of the page.** Below the hero, the concept had small type, tight sections, and photos dropped wherever they fit. The fix was a bigger type scale (body 19 to 22 px, section heads up to 4.25rem), section spacing up to 10rem, and a column subgrid shared by the timetable rows, so the time, text, and photo line up from row to row. Every brief after that asked for inner pages held to the same scale and grid as the home page.
+- **Wide pages can still have narrow text.** The design review's top finding was text squeezed into a few hundred pixels beside an empty column, for example on Volunteer. Give each layout one measure for body text (about 60 to 75 characters), and check it on the longest inner pages at 1440 as well as on the home page.
+- **Write the brief for each pass before starting it.** The build, both reviews, and the fix round each got a task file in `sites/<slug>/docs/` saying what was in scope, what was fixed, and what counted as done. Every finding came back as fixed, decided, or accepted, with a reason.
+- **X cards come from a fresh first-screen shot.** Cropping a full-page capture to the card's 1440×1110 frame cut the next section's heading in half. A live shot with a 1440×1110 viewport shows the first screen the way a visitor sees it. Load the card HTML from a file with `page.goto`, because `setContent` won't load `file://` images.

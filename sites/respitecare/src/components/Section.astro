@@ -1,19 +1,24 @@
 ---
 // One inner-page section: a band of one color whose painted edge reaches up
-// into the band or photo above. The heading takes the first four columns and
-// the text the other eight (one measure everywhere); below 1100px the heading
-// sits on top. draw: set when a photo is directly above.
+// into the band or photo above. From 1320px the heading takes the first five
+// columns and stays in view while the text beside it (the other seven) scrolls
+// past, so no heading sits alone beside a tall column. Below 1320px, and for
+// long lists (stack), the heading sits on top and the text below it at one
+// reading measure. The heading's bold words shrink only as far as its longest
+// word needs to fit the column (--longest), so no word breaks across lines.
+// draw: set when a photo is directly above.
 import Edge from './Edge.astro';
 import { pick } from '../lib/pick';
-interface Props { id: string; tone?: 'paper' | 'relief' | 'paint' | 'ink'; lead?: string; title: string; draw?: boolean; edge?: string; wide?: boolean; class?: string }
-const { id, tone = 'paper', lead, title, draw = false, edge, wide = false, class: cls } = Astro.props;
+import { longest, keepWhole } from '../lib/longest';
+interface Props { id: string; tone?: 'paper' | 'relief' | 'paint' | 'ink'; lead?: string; title: string; draw?: boolean; edge?: string; stack?: boolean; class?: string }
+const { id, tone = 'paper', lead, title, draw = false, edge, stack = false, class: cls } = Astro.props;
 const shape = edge ?? pick('band', 12, Astro.url.pathname + id);
 ---
-<section class:list={['band', `band--${tone}`, 'sec', cls]} id={id} aria-labelledby={`${id}-h`}>
+<section class:list={['band', `band--${tone}`, 'sec', { 'sec--stack': stack }, cls]} id={id} aria-labelledby={`${id}-h`}>
   <Edge name={shape} draw={draw} />
   <div class="wrap">
-    <h2 class="sec-h" id={`${id}-h`}>{lead && <span class="lt">{lead}</span>} <span class="bd">{title}</span></h2>
-    <div class:list={['sec-body', { 'sec-body--wide': wide }]}>
+    <h2 class="sec-h" id={`${id}-h`} style={`--longest: ${longest(title)}`}>{lead && <span class="lt">{lead}</span>} <span class="bd">{keepWhole(title).map((w) => (w.whole ? <span class="nw">{w.text}</span> : w.text))}</span></h2>
+    <div class="sec-body">
       <slot />
     </div>
   </div>

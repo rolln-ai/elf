@@ -8,6 +8,7 @@ import { site, tel, say, mail } from '../lib/site';
 <Page title="New families" lead="Welcome," bold="new families" description="New to Respite Care? Fill out the Prospective Families form, talk with our Child Care Manager about an intake, and take a tour of our home in Timnath."
   photo="staff-hug-girl-tablet" pos="50% 52%" tone="paint" lede="If you would like more information about Respite Care, Inc. and the services that we provide, fill out a Prospective Families form. We look forward to hearing from you.">
   <Fragment slot="actions"><a class="btn" href={site.links.newFamiliesForm}>Fill out the form</a><a class="text-link" href={tel(site.phone, site.familyExt)}>Call {say(site.phone)}, extension {site.familyExt}</a></Fragment>
+  <Fragment slot="after"><p class="enrolled">Already enrolled? <a class="text-link" href="/family-portal">Family portal</a> <a class="text-link" href="/scheduling">Scheduling</a></p></Fragment>
 
   <Section id="who" tone="paper" lead="First," title="Who we serve">
     <p class="lede">{site.ages}</p>
@@ -35,7 +36,7 @@ import { site, tel, say, mail } from '../lib/site';
     <div class="actions"><a class="btn" href={site.links.tours}>Sign up for a tour</a><a class="text-link" href="/our-home">Our home</a></div>
   </Section>
 
-  <Section id="questions" tone="paper" lead="Still have" title="Questions?">
+  <Section id="questions" tone="paper" lead="Questions" title="and answers">
     <p>Read the answers to the questions families ask most: ages, cost, hours, Medicaid, and how to enroll.</p>
     <div class="actions"><a class="btn btn--ink" href="/f-a-q">Read the FAQ</a><a class="text-link" href="/programs">Age groups</a></div>
   </Section>

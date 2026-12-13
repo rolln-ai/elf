@@ -49,6 +49,8 @@ for (const w of widths) {
         if (el.matches(skip)) continue;
         const cs = getComputedStyle(el);
         if (cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed') continue;
+        // Visually hidden on purpose (clipped to nothing, still read aloud).
+        if (cs.position === 'absolute' && /rect\(0(px)?,? 0(px)?,? 0(px)?,? 0(px)?\)/.test(cs.clip)) continue;
         const r = el.getBoundingClientRect();
         if (r.width === 0 || r.height === 0) continue;
         const text = (el.textContent || '').trim();

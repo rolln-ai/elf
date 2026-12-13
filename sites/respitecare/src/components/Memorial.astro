@@ -10,7 +10,7 @@ const { name, dates, description } = Astro.props;
 <Page title={`Remembering ${name}`} lead="Remembering" bold={name} description={description} tone="ink" lede={dates}>
   <Fragment slot="actions"><a class="btn" href={site.links.donate}>Donate in memory of {name}</a></Fragment>
   {Astro.slots.has('default') && (
-    <Section id="words" tone="paper" lead="In loving" title="memory">
+    <Section id="words" tone="paper" lead="In loving" title="memory" stack>
       <slot />
     </Section>
   )}

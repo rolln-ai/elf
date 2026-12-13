@@ -8,6 +8,7 @@ import Photo from '../components/Photo.astro';
 import Edge from '../components/Edge.astro';
 import { photos } from '../lib/photos';
 import { pick } from '../lib/pick';
+import { longest, keepWhole } from '../lib/longest';
 interface Props {
   title: string; lead?: string; bold?: string; description: string; lede?: string;
   photo?: string; pos?: string; posPhone?: string; tone?: 'paper' | 'relief' | 'paint' | 'ink'; edge?: string;
@@ -25,12 +26,13 @@ const shape = edge ?? pick('title', 6, Astro.url.pathname);
     <div class:list={['band', `band--${tone}`, 'page-band', { 'no-photo': !photo }]}>
       {photo && <Edge name={shape} />}
       <div class="wrap">
-        <h1>{lead && <span class="lt">{lead}</span>} <span class="bd">{bold}</span></h1>
-        {(lede || Astro.slots.has('intro') || Astro.slots.has('actions')) && (
+        <h1 style={`--longest: ${longest(bold)}`}>{lead && <span class="lt">{lead}</span>} <span class="bd">{keepWhole(bold).map((w) => (w.whole ? <span class="nw">{w.text}</span> : w.text))}</span></h1>
+        {(lede || Astro.slots.has('intro') || Astro.slots.has('actions') || Astro.slots.has('after')) && (
           <div class="page-intro">
             {lede && <p class="lede">{lede}</p>}
             <slot name="intro" />
             {Astro.slots.has('actions') && <div class="actions"><slot name="actions" /></div>}
+            <slot name="after" />
           </div>
         )}
       </div>

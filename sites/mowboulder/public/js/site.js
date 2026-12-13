@@ -12,9 +12,12 @@
     hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
   });
 
-  // ?date=2027-01-06 shows another day, for checking the menu and events.
+  // On the preview hosts only, ?date=2027-01-06 shows another day, for
+  // checking the menu and events. On any other host (mowboulder.org above
+  // all) the address can never change what counts as today.
+  var PREVIEW = /(^|\.)elf\.rolln\.ai$|\.vercel\.app$|^localhost$|^127\.0\.0\.1$/i.test(location.hostname);
   function now() {
-    var q = /[?&]date=(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?/.exec(location.search);
+    var q = PREVIEW && /[?&]date=(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?/.exec(location.search);
     if (q) return { date: q[1], stamp: q[1] + 'T' + (q[2] || '12:00') };
     var p = {};
     format.formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
@@ -41,15 +44,17 @@
       var list = box.querySelector('[data-week-list]');
       var label = box.querySelector('[data-week-label]');
       var none = box.querySelector('[data-week-none]');
+      var foot = box.querySelector('[data-week-foot]');
       if (!list || !label || !none) return;
       var key = monday + ':' + today.date;
       if (box.getAttribute('data-shown') === key) return;
       box.setAttribute('data-shown', key);
-      if (!items.length) { list.hidden = true; label.hidden = true; none.hidden = false; return; }
+      if (!items.length) { list.hidden = true; label.hidden = true; none.hidden = false; if (foot) foot.hidden = true; return; }
       list.textContent = '';
       items.forEach(function (it) {
         var li = el('li');
-        var isToday = it.date === today.date;
+        // A day with no delivery (a holiday) is never marked as today.
+        var isToday = it.date === today.date && it.delivery !== false;
         if (isToday) { li.className = 'is-today'; li.setAttribute('aria-current', 'date'); }
         var day = el('span', 'day', SHORT[utc(it.date).getUTCDay()] + ' ');
         day.appendChild(el('b', null, String(Number(it.date.slice(8)))));
@@ -62,14 +67,14 @@
       });
       var m = Number(monday.slice(5, 7)) - 1;
       label.textContent = 'Week of ' + MONTHS[m] + ' ' + Number(monday.slice(8));
-      list.hidden = false; label.hidden = false; none.hidden = true;
+      list.hidden = false; label.hidden = false; none.hidden = true; if (foot) foot.hidden = false;
     });
   }
 
-  // Menus: mark today in the month.
+  // Menus: mark today in the month, unless meals don't go out that day.
   function updateToday(today) {
     document.querySelectorAll('[data-day]').forEach(function (li) {
-      var is = li.getAttribute('data-day') === today.date;
+      var is = li.getAttribute('data-day') === today.date && !li.hasAttribute('data-no-delivery');
       li.classList.toggle('is-today', is);
       if (is) li.setAttribute('aria-current', 'date'); else li.removeAttribute('aria-current');
       var tag = li.querySelector('.today-tag');

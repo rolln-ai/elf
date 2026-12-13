@@ -31,10 +31,12 @@ export function oauthScope(): Scope | null {
 }
 
 /** True when GitHub granted exactly what was asked for, and no more.
- *  A GitHub App token reports no scopes at all. */
+ *  A GitHub App token reports no scopes at all. A classic token must report
+ *  the one scope asked for, once: a missing or blank grant is refused, since
+ *  then nobody can say what the token reaches. */
 export function scopeAllowed(granted: string | undefined, asked: Scope): boolean {
   const got = (granted ?? '').split(/[\s,]+/).filter(Boolean);
-  return asked === '' ? got.length === 0 : got.every((s) => s === asked);
+  return asked === '' ? got.length === 0 : got.length === 1 && got[0] === asked;
 }
 
 /** The preview hosts. Sign-in is refused on them whatever the settings say. */

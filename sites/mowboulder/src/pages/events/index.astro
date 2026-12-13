@@ -2,6 +2,7 @@
 import Page from '../../layouts/Page.astro';
 import { getCollection } from 'astro:content';
 import { denverNow, until, when } from '../../lib/dates';
+import { site } from '../../lib/site';
 // Every event is printed twice: once under Coming up and once under Past.
 // public/js/site.js shows each in the right list by its end, in Denver time,
 // so an event leaves Coming up the minute it ends, with no rebuild. The build
@@ -12,7 +13,7 @@ const upcoming = [...events].sort((a, b) => a.ends.localeCompare(b.ends));
 const past = [...events].sort((a, b) => b.ends.localeCompare(a.ends));
 type E = (typeof events)[number];
 ---
-<Page title="Events" heading="Events 2026!" description="Events and campaigns that benefit Meals on Wheels of Boulder, coming up and past." photo="summer-concert-patio" pos="50% 50%"
+<Page title="Events" heading="Events 2026!" description="Events and campaigns that benefit Meals on Wheels of Boulder, coming up and past." photo="building-check-presentation" pos="50% 88%"
   lede="Come back often to check for our upcoming events.">
   {[
     { key: 'upcoming', title: 'Coming up', list: upcoming, isPast: false, none: 'No events are scheduled right now. Come back often to check for our upcoming events.', ground: 'white' },
@@ -31,8 +32,9 @@ type E = (typeof events)[number];
                   <p class="event-when">{when(e.start, e.end)}</p>
                   {e.where && <p>{e.where}</p>}
                   {e.summary && <p>{e.summary}</p>}
-                  {(e.link || e.post) && (
+                  {(e.donate || e.link || e.post) && (
                     <div class="actions">
+                      {e.donate && <a class="btn btn-give" href={site.links.donate}>{e.linkLabel || 'Donate'}</a>}
                       {e.link && <a class="btn btn-ink" href={e.link}>{e.linkLabel || 'Find out more'}</a>}
                       {e.post && <a class="text-link" href={e.post}>Find out more here!</a>}
                     </div>

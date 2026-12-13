@@ -16,10 +16,10 @@ export const indexable = process.env.INDEXABLE === '1';
 // publishing it. To move a service, change the host in link-hosts.json.
 mustBe('giving', site.links.donate, 'site.json: links.donate');
 mustBe('volunteer', site.links.volunteerSignUp, 'site.json: links.volunteerSignUp');
-mustBe('qgiv', site.links.recurring, 'site.json: links.recurring');
-mustBe('qgiv', site.links.sponsor, 'site.json: links.sponsor');
-mustBe('volgistics', site.links.volunteerLogin, 'site.json: links.volunteerLogin');
-mustBe('volgistics', site.links.courtOrdered, 'site.json: links.courtOrdered');
+mustBe('recurring', site.links.recurring, 'site.json: links.recurring');
+mustBe('sponsor', site.links.sponsor, 'site.json: links.sponsor');
+mustBe('volunteerLogin', site.links.volunteerLogin, 'site.json: links.volunteerLogin');
+mustBe('courtOrdered', site.links.courtOrdered, 'site.json: links.courtOrdered');
 mustBe('site', site.links.enrollForm, 'site.json: links.enrollForm');
 mustBe('site', site.links.homecomingForm, 'site.json: links.homecomingForm');
 mustBe('site', site.links.newsletter, 'site.json: links.newsletter');
@@ -77,7 +77,7 @@ export const nav = [
     { label: 'Meals and menus', href: '/meals-menus/' },
     { label: 'Meal delivery', href: '/meals-menus/meal-delivery/' },
     { label: 'Menus', href: '/meals-menus/menus/' },
-    { label: 'Enroll', href: '/meals-menus/enroll/enroll-general/' },
+    { label: 'Get meals', href: '/meals-menus/enroll/enroll-general/' },
     { label: 'Project Homecoming', href: '/meals-menus/project-homecoming/' },
   ] },
   { label: 'Give and get involved', pages: [

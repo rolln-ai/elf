@@ -3,6 +3,7 @@
 // and the settings files in src/content/settings/.
 import type { APIRoute } from 'astro';
 import { pinned } from '../../lib/links';
+import { photos } from '../../lib/photos';
 
 const env = (k: string, d = '') => (process.env[k] ?? import.meta.env[k] ?? d) as string;
 
@@ -18,7 +19,7 @@ export const GET: APIRoute = ({ site }) => {
   const day = 'widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: false';
   const clock = `pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Use 24-hour time, like 09:00 or 18:00']`;
   const phone = `pattern: ['^[0-9]{3}-[0-9]{3}-[0-9]{4}$', 'Write it like 720-780-3380']`;
-  // The Donate and volunteer application links are pinned (src/lib/link-hosts.json).
+  // The links that take money, an application, or a sign-in are pinned (src/lib/link-hosts.json).
   // The editor says so at once, before a save could stop the build.
   const exact = (url: string) => `pattern: ['^${url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$', 'This link is pinned to ${url}. A change needs a code review (src/lib/link-hosts.json).']`;
   const text = (name: string, label: string, big = false) => `{ name: ${name}, label: "${label}", widget: ${big ? 'text' : 'string'} }`;
@@ -86,7 +87,8 @@ collections:
       - { name: end, label: "Ends (the event moves to Past at this time; with no end, at the end of its start day)", ${when}, required: false, default: "" }
       - { name: where, label: "Where (optional)", widget: string, required: false }
       - { name: summary, label: "One or two sentences (optional)", widget: text, required: false }
-      - { name: link, label: "Ticket, donation, or details link (optional)", widget: string, required: false }
+      - { name: donate, label: "Donate button (on: the button goes to the Donate form, and the link below is left empty)", widget: boolean, required: false, default: false }
+      - { name: link, label: "Ticket or details link (optional; a page here, mowboulder.org, a listed partner, or a reviewed ticket page)", widget: string, required: false }
       - { name: linkLabel, label: "Words on that link (optional)", widget: string, required: false }
       - { name: post, label: "Blog post about it (optional, like /2026/11/subaru-share-the-love-event/)", widget: string, required: false }
   - name: posts
@@ -104,6 +106,7 @@ collections:
       - { name: title, label: "Title", widget: string }
       - { name: month, label: "Month (2027-01). The address will be /2027/01/the-title/", widget: string, pattern: ['^\\d{4}-\\d{2}$', 'Write the month like 2027-01'] }
       - { name: description, label: "One-line summary for search engines (optional)", widget: string, required: false }
+      - { name: photo, label: "Photo above the title (optional; one of the organization's photos, at least 1300px wide)", widget: select, required: false, options: [${Object.entries(photos).filter(([, m]) => m.width >= 1300).map(([k]) => `"${k}"`).sort().join(', ')}] }
       - { name: body, label: "Post", widget: markdown }
   - name: settings
     label: "Home page, places, and contact details"
@@ -205,10 +208,10 @@ collections:
             fields:
               - { name: donate, label: "Donate (Qgiv). Pinned: a change needs a code review.", widget: string, ${exact(pinned.giving)} }
               - { name: volunteerSignUp, label: "Volunteer application (Volgistics). Pinned: a change needs a code review.", widget: string, ${exact(pinned.volunteer)} }
-              - ${text('recurring', 'Recurring gifts (Qgiv)')}
-              - ${text('sponsor', 'Sponsorship payments (Qgiv)')}
-              - ${text('volunteerLogin', 'Volunteer login (Volgistics)')}
-              - ${text('courtOrdered', 'Court-ordered service sign-up (Volgistics)')}
+              - { name: recurring, label: "Recurring gifts (Qgiv). Pinned: a change needs a code review.", widget: string, ${exact(pinned.recurring)} }
+              - { name: sponsor, label: "Sponsorship payments (Qgiv). Pinned: a change needs a code review.", widget: string, ${exact(pinned.sponsor)} }
+              - { name: volunteerLogin, label: "Volunteer login (Volgistics). Pinned: a change needs a code review.", widget: string, ${exact(pinned.volunteerLogin)} }
+              - { name: courtOrdered, label: "Court-ordered service sign-up (Volgistics). Pinned: a change needs a code review.", widget: string, ${exact(pinned.courtOrdered)} }
               - ${text('enrollForm', 'Enrollment form (on mowboulder.org)')}
               - ${text('homecomingForm', 'Project Homecoming enrollment form (on mowboulder.org)')}
               - ${text('newsletter', 'Newsletter sign-up page')}

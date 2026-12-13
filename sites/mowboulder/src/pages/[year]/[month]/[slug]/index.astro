@@ -1,7 +1,7 @@
 ---
 import Page from '../../../../layouts/Page.astro';
-import { render } from 'astro:content';
 import { allPosts, slugOf, hrefOf, summary, when } from '../../../../lib/posts';
+import { sanitizePost } from '../../../../lib/sanitize.mjs';
 export async function getStaticPaths() {
   const posts = await allPosts();
   return posts.map((post, i) => ({
@@ -10,23 +10,26 @@ export async function getStaticPaths() {
   }));
 }
 const { post, newer, older } = Astro.props;
-const { Content } = await render(post);
+// The body is the editor's Markdown, rendered, then rebuilt from an allowlist
+// (src/lib/sanitize.mjs): no scripts, forms, embeds, or unlisted links.
+const body = sanitizePost(post.rendered?.html ?? '', `The post ${hrefOf(post)} (src/content/posts/${post.id}.md)`);
 const ld = [{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.data.title, datePublished: post.data.month, url: new URL(hrefOf(post), Astro.site).href, publisher: { '@id': new URL('/#org', Astro.site).href } }];
 ---
-<Page title={post.data.title} description={summary(post)} crumb={{ href: '/blog/', label: 'Blog' }} ld={ld}>
+<Page title={post.data.title} description={summary(post)} crumb={{ href: '/blog/', label: 'Blog' }} ld={ld} photo={post.data.photo}>
   <p class="post-meta" slot="lede">{when(post)}</p>
   <section class="section">
     <div class="grid flow-wrap">
-      <div class="flow"><Content /></div>
+      <div class="flow" set:html={body} />
     </div>
   </section>
-  <nav class="section g-paper" aria-label="More posts">
-    <div class="grid">
-      <ul class="rows" role="list">
-        {older && <li class="row"><p class="row-label">Older</p><div class="row-body"><a class="text-link" href={hrefOf(older)}>{older.data.title}</a></div></li>}
-        {newer && <li class="row"><p class="row-label">Newer</p><div class="row-body"><a class="text-link" href={hrefOf(newer)}>{newer.data.title}</a></div></li>}
-        <li class="row"><p class="row-label">All posts</p><div class="row-body"><a class="text-link" href="/blog/">Blog</a></div></li>
-      </ul>
-    </div>
-  </nav>
+  {(older || newer) && (
+    <nav class="section g-paper pager-band" aria-label="More posts">
+      <div class="grid">
+        <ul class="pager" role="list">
+          {older && <li class="pager-older"><span class="pager-dir">Older</span><a class="text-link" href={hrefOf(older)}>{older.data.title}</a></li>}
+          {newer && <li class="pager-newer"><span class="pager-dir">Newer</span><a class="text-link" href={hrefOf(newer)}>{newer.data.title}</a></li>}
+        </ul>
+      </div>
+    </nav>
+  )}
 </Page>

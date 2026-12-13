@@ -20,4 +20,6 @@ It is what we do. We, our donors, volunteers, staff, and board, are the support 
 
 And now, drumroll please, here are the numbers for 2025!
 
+[See the numbers in our 2025 impact report graphic on mowboulder.org](https://mowboulder.org/wp-content/uploads/2026/01/2025-Impact-Report.png)
+
 Thank you, everyone, for making 2025 a year to remember!

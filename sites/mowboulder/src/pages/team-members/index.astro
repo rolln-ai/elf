@@ -4,6 +4,8 @@ import Row from '../../components/Row.astro';
 import Section from '../../components/Section.astro';
 import { board, staff } from '../../lib/people';
 // The team archive on mowboulder.org, page 1, in its order. Roles come from About Us.
+// People with a biography get a row of their own; everyone else is listed by
+// name and role in one row, so no row is a lone heading.
 const roleOf = Object.fromEntries([...staff, ...board.map(([n, r]) => [n, r ? `Board of Directors, ${r}` : 'Board of Directors'])]);
 const team = [
   ['Willaye Coopman', ''],
@@ -15,13 +17,14 @@ const team = [
 <Page title="Team" heading="Team Members" description="Meet the Meals on Wheels of Boulder team: staff, board members, and the people behind the meals."
   crumb={{ href: '/about-us/', label: 'About us' }}>
   <Section>
-    {team.map(([n, bio]) => (
+    {team.filter(([, bio]) => bio).map(([n, bio]) => (
       <Row label={n}>
         {roleOf[n] && <p><b>{roleOf[n]}</b></p>}
-        {bio && <p>{bio}</p>}
+        <p>{bio}</p>
       </Row>
     ))}
-    <Row label="Everyone on the team">
+    <Row label="Also on the team">
+      <ul class="people">{team.filter(([, bio]) => !bio).map(([n]) => <li><b>{n}</b>{roleOf[n] && <span>{roleOf[n]}</span>}</li>)}</ul>
       <p>The full board, advisory council, and staff are listed on <a href="/about-us/#staff">About Us</a>.</p>
     </Row>
   </Section>

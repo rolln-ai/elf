@@ -4,6 +4,7 @@
 // shares the title's top edge. Everything below is rows on the same grid.
 import Base from './Base.astro';
 import Photo from '../components/Photo.astro';
+import { photos } from '../lib/photos';
 interface Props {
   title: string; heading?: string; description: string; lede?: string;
   crumb?: { href: string; label: string };
@@ -12,6 +13,10 @@ interface Props {
 }
 const { title, heading = title, description, lede, crumb, photo, pos, band = 'noon', noindex, noCanonical, ld } = Astro.props;
 const hasAside = Astro.slots.has('aside');
+// The title photo runs the full width of the screen, so a small photo would be
+// stretched and soft. Use one at least 1300px wide, with faces near the top
+// third (pos), or leave the band without a photo.
+if (photo && photos[photo] && photos[photo].width < 1300) throw new Error(`${Astro.url.pathname}: the title photo ${photo} is ${photos[photo].width}px wide. A title photo must be at least 1300px wide; use it in a row instead.`);
 ---
 <Base title={title} description={description} noindex={noindex} noCanonical={noCanonical} ld={ld}>
   <div class="page-head">

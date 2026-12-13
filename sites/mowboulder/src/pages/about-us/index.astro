@@ -12,13 +12,9 @@ const stats = [['2.9 million', 'Meals prepared and delivered or served since 196
     <Row label="Our mission" photo="staff-trio-kitchen">
       <p>{site.mission} Founded in 1969, Meals on Wheels of Boulder is a 501(c)3 non-profit organization, located in Boulder, Colorado.</p>
       <p>We provide healthy and high-quality meals to people who truly need them. We serve the lonely, isolated, often invisible members of our community who are not able to shop for or prepare their own meals. Our clients are able to maintain health longer, age in place in their own homes and enjoy improved quality of life, independence and dignity.</p>
+      <ul class="stat-list">{stats.map(([n, l]) => <li><b>{n}</b> {l}</li>)}</ul>
       <p><a href="https://www.youtube.com/watch?v=cMfHyBeLieQ">Watch our About Us video on YouTube</a>. Thank you to Chris Alstrin for creating this video for us!</p>
     </Row>
-  </Section>
-  <Section rows={false} ground="paper">
-    <ul class="stats">{stats.map(([n, l]) => <li><b>{n}</b> <span>{l}</span></li>)}</ul>
-  </Section>
-  <Section>
     <Row label="Flyers">
       <p>Feel free to share our informational flyers about our meal delivery service and Project Homecoming. To sign up for meal delivery or Project Homecoming, please see our <a href="/meals-menus/enroll/enroll-general/">sign up page</a> or call <a href={tel(site.phone)}>{say(site.phone)}</a> (9 a.m. to 2 p.m.).</p>
       <ul class="link-list">

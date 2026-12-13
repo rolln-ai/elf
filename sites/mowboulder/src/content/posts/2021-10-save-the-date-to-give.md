@@ -12,6 +12,6 @@ description: "Save the date to give to Meals on Wheels of Boulder on Colorado Gi
 
 If you missed out on the fun, please consider donating today.
 
-<p class="link-line"><a href="https://mowboulder.org/wp-content/uploads/2021/11/COGivesDayVideo.mp4">Colorado Gives Day video</a></p>
+[Colorado Gives Day video](https://mowboulder.org/wp-content/uploads/2021/11/COGivesDayVideo.mp4)
 
 Thank you for participating on this important Colorado Giving Day!

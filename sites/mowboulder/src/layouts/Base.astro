@@ -14,10 +14,15 @@ interface Props { title: string; description: string; noindex?: boolean; noCanon
 const { title, description, noindex = false, noCanonical = false, ld = [] } = Astro.props;
 const path = Astro.url.pathname;
 const home = path === '/';
-const fullTitle = home ? `${site.name} | Meals delivered in Boulder, Colorado` : `${title} | ${site.name}`;
+// Search results show about 60 characters. Add the full name when it fits,
+// the short name when that fits, and otherwise the page's own title alone.
+const fit = (t: string) => t.length <= 60;
+const fullTitle = home ? `${site.name} | Meals delivered in Boulder, Colorado`
+  : [`${title} | ${site.name}`, `${title} | Meals on Wheels Boulder`].find(fit) ?? title;
 const canonical = new URL(path, Astro.site).href;
 const cards = share.cards as Record<string, { file: string; alt: string }>;
-const card = cards[(share.pages as Record<string, string>)[path] ?? 'default'];
+// Blog posts (/2026/11/a-post/) share the blog's card.
+const card = cards[(share.pages as Record<string, string>)[path] ?? (/^\/\d{4}\/\d{2}\/[^/]+\/$/.test(path) ? 'blog' : 'default')];
 const og = new URL(`/${card.file}`, Astro.site).href;
 // Everything here is also on the page: the mission, and the address, phone,
 // email, founding year, and social links in the footer.

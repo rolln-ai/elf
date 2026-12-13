@@ -35,9 +35,17 @@ if (local !== engines) stop(`this is Node ${local}, and package.json asks for ${
 console.log(`release: clean tree at ${head.slice(0, 7)} on ${branch}, pushed. Node ${local}.`);
 if (process.argv.includes('--check')) process.exit(0);
 
+// "vercel pull" writes the project's settings and its environment values. The
+// values are not needed here (the build reads them on Vercel), so the .env
+// files it creates are removed at once. Only the files it created: an .env
+// file that was already here is someone's, and is left exactly as it was.
+const envFiles = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.startsWith('.env')).map((f) => `${dir}/${f}`) : []);
+const before = new Map([...envFiles('.vercel'), ...envFiles('.')].map((f) => [f, fs.statSync(f).mtimeMs]));
 run('vercel', ['pull', '--yes', '--environment', 'production', '--scope', SCOPE], { stdio: 'inherit' });
-for (const f of fs.readdirSync('.vercel')) if (f.startsWith('.env')) fs.rmSync(`.vercel/${f}`);
-for (const f of fs.readdirSync('.')) if (f.startsWith('.env') && f !== '.env.example') fs.rmSync(f);
+for (const f of [...envFiles('.vercel'), ...envFiles('.')]) {
+  if (!before.has(f)) fs.rmSync(f);
+  else if (fs.statSync(f).mtimeMs !== before.get(f)) console.log(`release: vercel pull rewrote ${f}, which was already here. Check it; it may now hold the project's values.`);
+}
 if (project() !== engines) stop(`the Vercel project builds with Node ${project()}, and package.json asks for ${engines}. Set the project's Node.js version to ${engines}.x.`);
 run('vercel', ['build', '--prod', '--scope', SCOPE], { stdio: 'inherit' });
 run('node', ['scripts/finalize-output.mjs'], { stdio: 'inherit' });

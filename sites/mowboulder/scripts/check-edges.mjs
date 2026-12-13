@@ -63,6 +63,20 @@ for (const w of widths) {
           if (!okL || !okR) out.push(`${where(it)}: ${!okL ? `left ${b.left.toFixed(1)}` : ''}${!okL && !okR ? ', ' : ''}${!okR ? `right ${b.right.toFixed(1)}` : ''} is off the column lines`);
         }
       }
+      // Lists inside a row's words (names, links, numbers) start on the words' own edge.
+      for (const list of document.querySelectorAll('.row-body > ul, .row-body > ol')) {
+        if (!shown(list) || list.closest('.menu-toggle:not([open])')) continue;
+        const body = list.parentElement.getBoundingClientRect(), b = list.getBoundingClientRect();
+        const indented = getComputedStyle(list).listStyleType !== 'none';
+        n++;
+        if (!indented && !near(b.left, body.left)) out.push(`${where(list)}: starts at ${b.left.toFixed(1)}, not on the row's edge at ${body.left.toFixed(1)}`);
+        const items = [...list.children].filter(shown);
+        if (getComputedStyle(list).display.includes('grid') && items.length > 1) {
+          const tops = new Map();
+          for (const li of items) { const r = li.getBoundingClientRect(); const row = [...tops.keys()].find((t) => Math.abs(t - r.top) < 12); if (row === undefined) tops.set(r.top, [li]); else tops.get(row).push(li); }
+          for (const [, lis] of tops) { const ts = lis.map((li) => li.getBoundingClientRect().top); if (Math.max(...ts) - Math.min(...ts) > 1.01) out.push(`${where(list)}: names in one line of the list sit ${(Math.max(...ts) - Math.min(...ts)).toFixed(1)}px apart`); }
+        }
+      }
       if (starts.size > 1) out.push(`the grids start their columns at ${[...starts].join(', ')}, not one edge`);
       const logo = document.querySelector('.brand img');
       if (logo && starts.size && !near(logo.getBoundingClientRect().left, [...starts][0])) out.push(`the logo is at ${logo.getBoundingClientRect().left.toFixed(1)}, not on the edge at ${[...starts][0]}`);

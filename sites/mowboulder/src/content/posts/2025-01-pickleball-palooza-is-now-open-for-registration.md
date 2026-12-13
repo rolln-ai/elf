@@ -26,6 +26,6 @@ Classic Sponsors
 
 Pickled Sponsors
 
-<p class="link-line"><a href="https://secure.qgiv.com/for/pickleballpalooza2025/event/mealsonwheelsofboulderpickleballpalooza2025/">View Event and Register</a></p>
+[View Event and Register](https://secure.qgiv.com/for/pickleballpalooza2025/event/mealsonwheelsofboulderpickleballpalooza2025/)
 
 We are adding a mini-silent auction to our Pickleball Palooza at the event only. A special Pickleball Basket will be available as well as items from Club Pilates, The NOW Massage Boulder, Fisher Honda Acura, and more TBA.

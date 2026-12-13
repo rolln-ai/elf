@@ -7,9 +7,17 @@
 import hosts from './link-hosts.json' with { type: 'json' };
 
 type Group = 'site' | 'giving' | 'volunteer' | 'maps' | 'social' | 'partners';
-/** The two addresses that take money or an application: exact, not just the host. */
-export const pinned = { giving: hosts.pinned.donate, volunteer: hosts.pinned.volunteerApplication } as const;
+/** The addresses that take money, an application, or a sign-in: exact, not just the host. */
+export const pinned = {
+  giving: hosts.pinned.donate, volunteer: hosts.pinned.volunteerApplication,
+  recurring: hosts.pinned.recurring, sponsor: hosts.pinned.sponsor,
+  volunteerLogin: hosts.pinned.volunteerLogin, courtOrdered: hosts.pinned.courtOrdered,
+} as const;
+type Pin = keyof typeof pinned;
+const isPin = (rule: string): rule is Pin => rule in pinned;
 const exactly = (href: unknown, want: string) => typeof href === 'string' && href.trim() === want && approvedUrl(want, ['giving', 'volunteer']);
+/** Ticket and payment pages an event may link to, each reviewed by its exact address. */
+const eventPayments: string[] = hosts.paymentPages.allowed;
 const list = (groups: Group[]) => groups.flatMap((g) => hosts[g]);
 const BASE = 'https://local.invalid';
 
@@ -41,12 +49,18 @@ export const rules = {
   giving: (h: string) => exactly(h, pinned.giving),
   /** The volunteer application: Meals on Wheels of Boulder's own Volgistics form, exactly. */
   volunteer: (h: string) => exactly(h, pinned.volunteer),
-  /** An event's link: a page here, the organization's own site, its Qgiv forms, or a named partner. */
-  register: (h: string) => localPath(h) || approvedUrl(h, ['site', 'giving', 'partners']),
-  /** Other Qgiv forms (recurring gifts, sponsorships). */
-  qgiv: (h: string) => approvedUrl(h, ['giving']),
-  /** Other Volgistics pages (volunteer login, court-ordered service form). */
-  volgistics: (h: string) => approvedUrl(h, ['volunteer']),
+  /** An event's link: a page here, the organization's own site, a named partner, or a
+   *  ticket page listed by its exact address. Never another payment form: an event that
+   *  asks for a gift uses the Donate address through its "donate" switch. */
+  register: (h: string) => localPath(h) || approvedUrl(h, ['site', 'partners']) || (typeof h === 'string' && eventPayments.includes(h.trim()) && approvedUrl(h, ['giving'])),
+  /** Recurring gifts: Meals on Wheels of Boulder's own Qgiv form, exactly. */
+  recurring: (h: string) => exactly(h, pinned.recurring),
+  /** Sponsorship payments: its own Qgiv form, exactly. */
+  sponsor: (h: string) => exactly(h, pinned.sponsor),
+  /** The volunteer login: its own Volgistics account, exactly. */
+  volunteerLogin: (h: string) => exactly(h, pinned.volunteerLogin),
+  /** The court-ordered service form: its own Volgistics form, exactly. */
+  courtOrdered: (h: string) => exactly(h, pinned.courtOrdered),
   /** Map links. */
   map: (h: string) => approvedUrl(h, ['maps']),
   /** Social profiles. */
@@ -57,18 +71,18 @@ export const rules = {
   site: (h: string) => approvedUrl(h, ['site']),
 };
 const hostsFor: Record<keyof typeof rules, Group[]> = {
-  giving: ['giving'], volunteer: ['volunteer'], register: ['site', 'giving', 'partners'], qgiv: ['giving'], volgistics: ['volunteer'],
+  giving: ['giving'], volunteer: ['volunteer'], register: ['site', 'partners'], recurring: ['giving'], sponsor: ['giving'], volunteerLogin: ['volunteer'], courtOrdered: ['volunteer'],
   map: ['maps'], social: ['social'], partner: ['partners'], site: ['site'],
 };
 export type Rule = keyof typeof rules;
 export const say = (rule: Rule) =>
-  rule === 'giving' || rule === 'volunteer' ? `must be exactly ${pinned[rule]}` :
-  `must be an https address on ${list(hostsFor[rule]).join(', ')}${rule === 'register' ? ', or a page on this site starting with /' : ''}`;
+  isPin(rule) ? `must be exactly ${pinned[rule]}` :
+  `must be an https address on ${list(hostsFor[rule]).join(', ')}${rule === 'register' ? ', a page on this site starting with /, or a ticket page listed in paymentPages in src/lib/link-hosts.json' : ''}`;
 
 /** Stops the build with a plain message when a link breaks its rule. */
 export function mustBe(rule: Rule, href: unknown, where: string): void {
   if (typeof href !== 'string' || !rules[rule](href)) {
-    const how = rule === 'giving' || rule === 'volunteer' ? 'That address is pinned. To change it, change "pinned" in src/lib/link-hosts.json in the same reviewed commit.' : 'To allow a new host, add it to src/lib/link-hosts.json.';
+    const how = isPin(rule) ? 'That address is pinned. To change it, change "pinned" in src/lib/link-hosts.json in the same reviewed commit.' : 'To allow a new host, add it to src/lib/link-hosts.json.';
     throw new Error(`${where} ${say(rule)}. It is ${JSON.stringify(href)}. ${how}`);
   }
 }

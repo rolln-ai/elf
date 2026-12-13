@@ -21,10 +21,12 @@ const events = defineCollection({
     end: z.preprocess(blank, stamp.optional()),
     where: text,
     summary: text,
+    donate: z.boolean().default(false),
     link: z.preprocess(blank, link('register').optional()),
     linkLabel: text,
     post: z.preprocess(blank, z.string().regex(/^\/\d{4}\/\d{2}\/[a-z0-9-]+\/$/, 'Use a blog post address like /2026/11/subaru-share-the-love-event/').optional()),
-  }).refine((e) => e.start || e.end, { message: 'An event needs a start date, an end date, or both.' }),
+  }).refine((e) => e.start || e.end, { message: 'An event needs a start date, an end date, or both.' })
+    .refine((e) => !(e.donate && e.link), { message: 'An event with the Donate button switched on goes to the Donate form. Leave its link empty.' }),
 });
 
 // The home-delivered menu, one file per month. Home shows this week's
@@ -60,6 +62,8 @@ const posts = defineCollection({
     title: z.string(),
     month: z.string().regex(/^\d{4}-\d{2}$/, 'Use a month like 2026-12'),
     description: text,
+    // Optional: one of the organization's photos (docs/photos), shown above the title.
+    photo: z.string().optional(),
   }),
 });
 

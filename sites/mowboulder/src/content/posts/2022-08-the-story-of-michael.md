@@ -4,7 +4,6 @@ month: "2022-08"
 description: ""
 ---
 
-Photo note: Actual client not pictured to protect privacy.
 
 We have a new client, Michael. His sister, “Cher” (from out of state) recently learned about Michael’s situation. He contacted her to say he was okay after having been released from the hospital. He had collapsed and was taken to the ER due to walking over a mile and a half in the extreme heat to buy more day-old white bread and rice and beans for his rice and bean sandwiches. Michael had been eating these sandwiches as his main diet for most of 2022. He did not complain to Cher, but she pushed to get more information.
 

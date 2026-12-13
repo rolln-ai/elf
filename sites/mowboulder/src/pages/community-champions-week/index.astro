@@ -2,27 +2,29 @@
 import Page from '../../layouts/Page.astro';
 import Row from '../../components/Row.astro';
 import Section from '../../components/Section.astro';
+import Photo from '../../components/Photo.astro';
+// Photos from this page's own galleries (docs/photos.md lists their source as
+// /community-champions-week/). The galleries do not say which photographer
+// took which, so no photo carries a credit.
+const gallery = ['delivery-snow-three-laughing', 'visit-living-room', 'drivers-picking-up-meals', 'delivery-snow-porch-greeting', 'delivery-snow-conversation', 'delivery-porch-steps-dog', 'driver-car-meal-bag'];
 ---
 <Page title="Community Champions Week" description="Community champions rode along on Meals on Wheels of Boulder delivery routes in March 2023 to help spread the word about its mission."
-  photo="delivery-snow-conversation" pos="50% 35%" crumb={{ href: '/stories-showcase/', label: 'Stories' }}
+  photo="client-smiling-on-porch" pos="50% 27%" crumb={{ href: '/stories-showcase/', label: 'Stories' }}
   lede="Thank you to our community champions for riding along on a delivery route and helping to spread the word about the important mission at Meals on Wheels of Boulder!">
   <Section title="2023" id="champions">
-    <Row level="h3" num="March 20" label="Jan Berg All around Community Champion">
-      <p><b>Tiffany Merlo Photographer</b></p>
+    <Row level="h3" num="March 20" label="Jan Berg" note="All around Community Champion">
       <p>Jan has been retired from the corporate world for a number of years after a long career in Sponsorship and Event Marketing but she has stayed connected with the business community.</p>
       <p>She strongly believes in supporting non-profit organizations and has dedicated her time and efforts to Cultivate, whose mission is to help seniors flourish in every community. She served on their board for many years and as their Chair led them through some very challenging times.</p>
       <p>Jan is the proud recipient of the award, Women Who Light the Community which was presented to her in 2018 by the Boulder Chamber. She believes that helping others is what we’re meant to do while we are here and that one should find their passion, get involved and commit. Her mantra is “you will be remembered by the tracks you leave behind”.</p>
       <blockquote><p>“I was given the opportunity to ride with an assigned volunteer driver for Meals on Wheels of Boulder on Monday during their Community Champions week and got to meet a number of the grateful recipients. They all were so appreciative of the service of getting prepared meals. Many have been receiving the delivery for a number of years and have built a strong relationship with their driver who feels the same way about them. Amazing camaraderie! We had some great conversations, learned a little of their history and some even enjoyed having their pictures taken with us. A truly special experience.”</p></blockquote>
     </Row>
-    <Row level="h3" num="March 21" label="Rachel Friend Boulder City Council Member">
-      <p><b>Mikaela Brown Photographer</b></p>
+    <Row level="h3" num="March 21" label="Rachel Friend" note="Boulder City Council Member">
       <p>Rachel Friend is a mother to 3 kids, 2 dogs, and 1 cat, and has been married for over 20 years. She firmly believes that lifting each other up serves us better than tearing each other down. Rachel stepped into public service from a deep commitment to activism, and a drive to leave this world a better place than we found it. For more specifics on Rachel’s professional background, feel free to visit her <a href="https://www.linkedin.com/in/rachelfriend/">LinkedIn page</a>.</p>
       <p>Briefly, Rachel earned her undergraduate degree in Psychology from Stanford University in 1995, and her law degree, magna cum laude, from Notre Dame Law School in 2000. After law school, Rachel clerked for a federal judge in the Eleventh Circuit Court of Appeals, and then started off her legal career in the Labor and Employment field. She has spent the bulk of her career advocating for vulnerable populations, including individuals with disabilities, survivors of domestic violence, abused children, elderly persons, and asylum seekers.</p>
       <p>Rachel is also an educator and has spent the past several years teaching college courses at Front Range Community College. Finally, as an activist, Rachel has worked in such areas as gun violence prevention, flood mitigation protections, climate crisis resiliency, immigrants’ rights, Boulder County Democrats, and helping to elect leaders committed to progressive values. In her spare time Rachel enjoys writing fiction novels, hiking, and meditation.</p>
       <blockquote><p>“I was blown away by the dedication and community-building I observed during my ride along with Meals on Wheels of Boulder. The volunteer I tagged along with clearly goes above and beyond, every week, to ensure that some of our most vulnerable community members are OK. And these community members are better than OK; several clients I had the pleasure of meeting are thriving as they live independently well into their 90s, thanks in part to the nourishment and community that Meals on Wheels of Boulder provides. I am so grateful for the steady, crucial work Meals on Wheels of Boulder does to support Boulder residents.”</p></blockquote>
     </Row>
-    <Row level="h3" num="March 22" label="Ginger Havlat Longtime KBCO Radio Host">
-      <p><b>Olivia Laney Edwards Photographer</b></p>
+    <Row level="h3" num="March 22" label="Ginger Havlat" note="Longtime KBCO Radio Host">
       <p>Ginger Havlat moved to Boulder in 1981. She recently retired after a 37 year career as an air personality at 97.3 KBCO. Ginger’s hobbies include taking long walks with an eventual goal of walking every street in Boulder, traveling (only 5 more states to go), wine tasting, movies and literature. She has two cats, Willow and Pipurr, that she adopted from the Humane Society of Boulder Valley. Her motto for cats is the same as for margaritas: “no more than two, no less than two!” Ginger also has been a volunteer at Meals on Wheels of Boulder’s Niche Market.</p>
       <p>Olivia was a staff photographer for the Denver Post, 1969-71, back in the days of film cameras. Combining photography and abstraction, she transitioned to shooting, manipulating and exhibiting Polaroid SX-70 images in the Denver/Boulder area until Polaroid closed its doors. Currently, she is mostly retired, but she enjoys looking at the world with digital photography.</p>
     </Row>
@@ -31,6 +33,9 @@ import Section from '../../components/Section.astro';
     <Row label="Photo galleries">
       <p>Community Champions Week Photo Gallery 2023! Thank you to our photographers: Tiffany Merlo, Mikaela Brown, and Olivia Edwards.</p>
       <p>Community Champions Week Photo Gallery 2022! Thank you to our photographers: Robert Campbell, Olivia Edwards, Tiffany Merlo, Carol Knight, Richard Wagner (of Cherry Creek Mortgage).</p>
+      <ul class="gallery" role="list">
+        {gallery.map((name) => <li><Photo name={name} class="gallery-photo" sizes="(min-width: 960px) 260px, 50vw" /></li>)}
+      </ul>
     </Row>
   </Section>
 </Page>

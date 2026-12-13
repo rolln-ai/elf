@@ -2,6 +2,7 @@
 title: "Zuffengruppe Colorado Interklassik 10.4.26"
 month: "2026-09"
 description: ""
+photo: "building-check-presentation"
 ---
 
 Update: We had such a great time at this event. Mike came in to present a check for $500, and we raised an additional $275 while we were there.

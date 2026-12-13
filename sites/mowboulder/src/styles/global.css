@@ -166,6 +166,14 @@ main .btn { white-space: normal; text-align: center; line-height: 1.15; max-widt
   text-decoration-thickness: 3px; text-underline-offset: 6px;
 }
 .site-head .btn { min-height: 48px; padding: 8px 16px; font-size: 1.125rem; }
+/* The smallest phones (and 400% zoom): the call bar right above already
+   starts meals, so the header keeps the logo, Donate, and the menu, and fits. */
+@media (max-width: 359px) {
+  .head-meals { display: none; }
+  .brand img { height: 36px; }
+  .head-inner, .head-actions { gap: 8px; }
+  .site-head .btn { padding: 8px 14px; }
+}
 @media (min-width: 420px) {
   .brand img { height: 46px; }
   .head-inner, .head-actions { gap: 14px; }
@@ -265,7 +273,9 @@ main .btn { white-space: normal; text-align: center; line-height: 1.15; max-widt
 .clock-caption { font-family: var(--display); font-weight: 600; font-size: 1.3rem; line-height: 1.25; }
 .clock-caption strong { font-weight: 800; }
 @media (min-width: 960px) {
-  .hero-photo img { aspect-ratio: auto; height: clamp(340px, 49vh, 580px); object-position: 50% 39%; }
+  /* The photo gives up height on a short screen so the headline and its
+     button stay on the first screen (1440 by 900 and up). */
+  .hero-photo img { aspect-ratio: auto; height: clamp(300px, calc(100svh - 520px), 580px); object-position: 50% 39%; }
   .hero-band { padding-block: 44px 64px; }
   .hero-copy { grid-column: 2 / 9; }
   .hero-clock {
@@ -295,13 +305,13 @@ main .btn { white-space: normal; text-align: center; line-height: 1.15; max-widt
 
 /* Home 2. The morning timetable, and every row on inner pages.
    Each row: label | words | photo, all top-aligned on one heavy rule. */
-.timetable, .rows { list-style: none; margin: 0; padding: 0; }
+.timetable, .rows { list-style: none; margin: 0; padding: 0; display: grid; row-gap: var(--row-space); }
+.timetable > *, .rows > * { min-width: 0; }
 .step, .row {
   display: grid; gap: 20px;
   padding-top: 28px;
   border-top: 4px solid var(--rule);
 }
-.step + .step, .row + .row { margin-top: var(--row-space); }
 .step-window { border-top-color: var(--ground-noon); }
 .time, .row-label {
   font-family: var(--display); font-weight: 800; line-height: 1; letter-spacing: -0.01em;
@@ -309,17 +319,29 @@ main .btn { white-space: normal; text-align: center; line-height: 1.15; max-widt
 .time { font-size: var(--step-time); }
 .time span { display: inline-block; }
 .row-label { font-size: var(--step-h3); line-height: 1.1; }
+.row-label .row-note { display: block; margin-top: 8px; font-family: var(--body); font-weight: 700; font-size: var(--step-body); line-height: 1.35; letter-spacing: 0; }
 .row-label .num { display: block; font-size: var(--step-time); line-height: 1; margin-bottom: 8px; }
 .step h3, .row-body h3 { font-size: var(--step-h3); }
 .row-body h3 + p, .row-body h4 + p { margin-top: 12px; }
 .step-text > p { margin-top: 14px; max-width: 30em; }
 .row-body > * + * { margin-top: 18px; }
 .row-body > .actions { margin-top: 24px; }
+.row-body > :first-child, .call-body > :first-child { margin-top: 0; }
+/* A row that opens with links, a button, or a list of names: line its first
+   words up with the label's, not its 48px tap box or its own rule. */
+.row-body > .actions:first-child, .row-body > .link-list:first-child, .row-body > .link-line:first-child { margin-top: -8px; }
+.row-body > .people:first-child, .row-body > .news:first-child, .row-body > .flavors:first-child, .row-body > .menu-list:first-child { margin-top: -2px; }
 .row-body { max-width: 36em; }
 .row-body h4 { font-family: var(--display); font-weight: 800; font-size: 1.5rem; line-height: 1.15; }
 .row-body h4:not(:first-child) { margin-top: 32px; }
-.step-photo img, .row-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+.step-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+/* A row's photo follows its words at the words' width, never wider than the
+   photo itself (--natural, set by Photo.astro), so nothing is stretched. */
+.row-media { max-width: min(100%, var(--natural, 100%)); margin-top: 8px; }
+.row-media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; }
+.row-media.tall { max-width: min(100%, 26rem, var(--natural, 100%)); }
 .row-media.tall img { aspect-ratio: 4 / 5; }
+.row-media.wide img { aspect-ratio: 5 / 2; }
 .row-media figcaption { margin-top: 10px; font-size: 1.125rem; color: var(--text-quiet); }
 .step:nth-child(1) .step-photo img { object-position: 50% 45%; }
 .step:nth-child(3) .step-photo img { object-position: 50% 30%; }
@@ -329,9 +351,10 @@ main .btn { white-space: normal; text-align: center; line-height: 1.15; max-widt
   .time, .row-label { grid-column: 1 / 4; }
   .time span { display: block; }
   .step-text { grid-column: 4 / 7; padding-top: 6px; }
-  .step-photo, .row-media { grid-column: 7 / 11; }
+  .step-photo { grid-column: 7 / 11; }
   .row-body { grid-column: 4 / 10; padding-top: 4px; }
-  .row.has-media .row-body { grid-column: 4 / 7; }
+  .row-media { grid-column: 4 / 10; margin-top: 12px; }
+  .row-media.tall { grid-column: 4 / 7; max-width: min(100%, var(--natural, 100%)); }
   .row-label { padding-top: 2px; }
 }
 
@@ -383,10 +406,11 @@ main .btn { white-space: normal; text-align: center; line-height: 1.15; max-widt
 .today-tag {
   display: inline-block; margin-left: .5em; padding: 2px 10px; border-radius: 999px;
   background: var(--now); color: var(--text);
-  font-family: var(--body); font-size: 1rem; font-weight: 700; vertical-align: middle;
+  font-family: var(--body); font-size: 1.125rem; font-weight: 700; vertical-align: middle;
 }
 .menu-foot { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
-.menu-none { margin-top: 28px; font-size: var(--step-lead); }
+.menu-none { margin-top: 28px; font-size: var(--step-lead); max-width: 36em; }
+.menu-none > * + * { margin-top: 8px; }
 @media (min-width: 960px) {
   .week { display: grid; grid-template-columns: repeat(5, 1fr); column-gap: var(--gap); border-bottom: 4px solid var(--rule); }
   .week li {
@@ -460,7 +484,9 @@ main .btn { white-space: normal; text-align: center; line-height: 1.15; max-widt
 .aside-small a, .link-line > a, :is(h2, h3, h4) > a:only-child { display: inline-flex; align-items: center; min-height: 48px; }
 @media (min-width: 600px) and (max-width: 959px) { .page-aside.has-clock { grid-template-columns: 168px 1fr; } }
 @media (min-width: 960px) {
-  .page-photo img { aspect-ratio: auto; height: clamp(260px, 36vh, 420px); }
+  /* 3:1 at most, like the home hero's proportions, and never shorter than a
+     third of the width up to 480px, so a face is never cut at the eyes. */
+  .page-photo img { aspect-ratio: auto; height: min(33.34vw, 480px); }
   .page-band { padding-block: 48px 64px; }
   .page-band .grid { align-items: start; }
   .page-title { grid-column: 2 / 9; }
@@ -481,7 +507,8 @@ main .btn { white-space: normal; text-align: center; line-height: 1.15; max-widt
 .flow h2 + *, .flow h3 + *, .flow h4 + *, .flow h5 + *, .flow h6 + * { margin-top: 12px; }
 .flow ul, .flow ol, .row-body ul, .row-body ol { padding-left: 1.25em; }
 .flow .link-list, .row-body .link-list, .flow .news, .row-body .news { padding-left: 0; }
-.row-body .link-list li + li, .flow .link-list li + li { margin-top: 0; }
+.row-body .link-list li + li, .flow .link-list li + li, .link-list li + li { margin-top: 12px; }
+.link-list a { line-height: 1.3; padding-block: 4px; }
 .flow li + li, .row-body li + li { margin-top: 8px; }
 .flow { max-width: 36em; }
 .flow blockquote, .row-body blockquote { padding-left: 20px; border-left: 4px solid var(--mark); font-size: var(--step-lead); line-height: 1.45; }
@@ -493,18 +520,29 @@ main .btn { white-space: normal; text-align: center; line-height: 1.15; max-widt
 .link-list { list-style: none; padding: 0; columns: 1; }
 .link-list li { break-inside: avoid; }
 .link-list a { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; font-weight: 700; }
-@media (min-width: 760px) { .link-list.two { columns: 2; column-gap: var(--gap); } }
+@media (min-width: 760px) { .link-list.two { columns: 2; column-gap: calc(var(--gap) * 2); } }
+.link-list.two li { padding-bottom: 12px; }
+.link-list.two li + li { margin-top: 0; }
 
-/* Quotes: big, on the content measure */
-.quotes { list-style: none; padding: 0; }
-.quote { padding-top: 28px; border-top: 4px solid var(--rule); }
-.quote + .quote { margin-top: var(--row-space); }
-.quote blockquote p { font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem); line-height: 1.25; max-width: 30ch; }
+/* Quotes, in the row shape: the speaker in columns 1 to 3, the words in
+   columns 4 to 9 at the body measure. Short quotes in the display face, long
+   ones in the body face. */
+.quotes { list-style: none; padding: 0; display: grid; row-gap: var(--row-space); }
+.quote { padding-top: 28px; border-top: 4px solid var(--rule); min-width: 0; }
+.quote figure { display: grid; gap: 14px; }
+.quote blockquote { max-width: 36em; }
+.quote blockquote p { font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem); line-height: 1.25; max-width: 24em; }
+.quote-long blockquote p { font-family: var(--body); font-weight: 400; font-size: var(--step-lead); line-height: 1.5; max-width: none; }
 .quote blockquote p + p { margin-top: 12px; }
-.quote figcaption { margin-top: 14px; font-weight: 700; }
+.quote figcaption { font-family: var(--display); font-weight: 800; font-size: 1.4rem; line-height: 1.2; }
+.quotes + .actions { margin-top: 32px; }
 @media (min-width: 960px) {
-  .quotes { display: grid; grid-template-columns: subgrid; grid-column: content; }
-  .quote { grid-column: 2 / 10; }
+  .quotes { grid-template-columns: subgrid; grid-column: content; }
+  .quote { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; padding-top: 32px; }
+  .quote figure { grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: var(--gap); align-items: start; }
+  .quote figcaption { grid-column: 1 / 4; grid-row: 1; padding-top: 6px; }
+  .quote blockquote { grid-column: 4 / 10; grid-row: 1; }
+  .quotes + .actions { grid-column: 4 / 10; }
 }
 
 /* The call band: the big phone number on every meals page */
@@ -513,6 +551,7 @@ main .btn { white-space: normal; text-align: center; line-height: 1.15; max-widt
 .call h2 { font-size: var(--step-h3); }
 .call-number { display: inline-flex; align-items: center; min-height: 56px; font-family: var(--display); font-weight: 800; font-size: clamp(2.25rem, 1.5rem + 3vw, 4.25rem); line-height: 1; text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 4px; text-underline-offset: 8px; white-space: nowrap; }
 .call-hours { color: var(--text-quiet); }
+.call-body > * + * { margin-top: 0.75em; }
 @media (min-width: 960px) {
   .call-inner { grid-template-columns: subgrid; grid-column: content; column-gap: var(--gap); align-items: start; }
   .call-inner > h2 { grid-column: 1 / 4; }
@@ -531,6 +570,16 @@ main .btn { white-space: normal; text-align: center; line-height: 1.15; max-widt
 .post-list a { display: inline-flex; align-items: center; min-height: 48px; font-family: var(--display); font-weight: 800; font-size: 1.5rem; line-height: 1.2; text-decoration-color: var(--mark); text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .post-list p { color: var(--text-quiet); }
 .post-meta { margin-top: 14px; font-weight: 700; }
+/* The post pager: one band, Older on the left edge, Newer on the right. */
+.pager-band { padding-block: 32px; }
+.pager { list-style: none; padding: 0; display: grid; gap: 20px; }
+.pager li { display: flex; flex-direction: column; gap: 4px; max-width: 30em; }
+.pager-dir { font-weight: 700; font-size: 0.875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-quiet); }
+.pager .text-link { font-family: var(--display); font-weight: 800; font-size: 1.25rem; line-height: 1.25; padding-block: 4px; }
+@media (min-width: 760px) {
+  .pager { grid-template-columns: 1fr 1fr; column-gap: var(--gap); }
+  .pager-newer { grid-column: 2; justify-self: end; text-align: right; align-items: flex-end; }
+}
 .year { margin-top: var(--row-space); }
 .year:first-child { margin-top: 0; }
 .year h2 { font-size: var(--step-h3); margin-bottom: 16px; }
@@ -539,11 +588,18 @@ main .btn { white-space: normal; text-align: center; line-height: 1.15; max-widt
 }
 
 /* People lists (staff, board) */
-.people { list-style: none; padding: 0; display: grid; gap: 14px var(--gap); }
+.people, .row-body .people, .flow .people { list-style: none; padding: 0; display: grid; gap: 14px var(--gap); }
+.row-body .people li + li { margin-top: 0; }
 .people li { padding-top: 12px; border-top: 2px solid var(--rule); }
 .people b { display: block; font-family: var(--display); font-weight: 800; font-size: 1.35rem; line-height: 1.2; }
 .people span { display: block; }
 @media (min-width: 600px) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* A page's own photo gallery: an even grid, every photo cropped the same */
+.gallery { list-style: none; padding: 0 !important; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin-top: 28px !important; }
+.gallery li { margin: 0 !important; }
+.gallery-photo img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 30%; border-radius: 6px; }
+@media (min-width: 760px) { .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* Notes on preview pages (forms that stay on the live site) */
 .note { padding: 24px 28px; border-radius: 6px; background: var(--ground-alt); max-width: 36em; }
@@ -595,11 +651,12 @@ main .btn { white-space: normal; text-align: center; line-height: 1.15; max-widt
     }
     .sweep.dial { view-timeline-name: --plate; }
   }
-  /* Desktop: the plate is on the first screen, so the sweep follows the first 440px of page scroll. */
+  /* Desktop: the plate is on the first screen, so the sweep follows the first
+     200px of page scroll and ends while the whole plate is still in view. */
   @media (prefers-reduced-motion: no-preference) and (min-width: 960px) {
     html .sweep .dial-hand, html .sweep .dial-window {
       animation-timeline: scroll(root);
-      animation-range: 0px 440px;
+      animation-range: 0px 200px;
     }
   }
 }
@@ -623,15 +680,15 @@ main .btn { white-space: normal; text-align: center; line-height: 1.15; max-widt
   .callbar-wrap, .site-head, .site-foot, .give { display: none; }
 }
 
-/* Numbers in a row of four, each on its own rule */
-.stats { list-style: none; padding: 0; display: grid; gap: 28px var(--gap); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.stats li { padding-top: 16px; border-top: 4px solid var(--rule); }
-.stats b { display: block; font-family: var(--display); font-weight: 800; font-size: var(--step-time); line-height: 1; }
-.stats span { display: block; margin-top: 8px; font-weight: 700; }
-.stats + .quotes { margin-top: var(--row-space); }
-@media (min-width: 960px) {
-  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
+/* The organization's numbers: a plain list inside a row, one number per
+   line, the figure in the display face. Never a strip of equal cards. */
+.stat-list, .row-body .stat-list { list-style: none; padding: 0; }
+.stat-list li { padding-block: 10px 12px; border-top: 2px solid var(--rule); margin: 0 !important; }
+.stat-list li:last-child { border-bottom: 2px solid var(--rule); }
+.stat-list b { font-family: var(--display); font-weight: 800; font-size: var(--step-h3); line-height: 1.1; margin-right: 0.3em; }
+.row-quote { margin-top: 36px !important; padding-left: 20px; border-left: 4px solid var(--mark); }
+.row-quote blockquote { padding: 0; border: 0; font-size: var(--step-lead); line-height: 1.45; }
+.row-quote figcaption { margin-top: 10px; font-weight: 700; }
 .aside-gap { margin-top: 20px; }
 .names li { padding-block: 6px; }
 

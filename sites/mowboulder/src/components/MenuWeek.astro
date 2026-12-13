@@ -2,7 +2,7 @@
 // This week's entrées on the weekday grid. Printed at build time for the
 // build's week; public/js/site.js swaps in the current week in Denver time.
 // With nothing on the menu that week, a plain link to Menus.
-import { allDays, weekOf, short } from '../lib/menu';
+import { allDays, weekOf, short, menuMonths } from '../lib/menu';
 import { monthName } from '../lib/dates';
 import { denverNow } from '../lib/dates';
 interface Props { title: string }
@@ -11,7 +11,11 @@ const days = await allDays();
 const today = denverNow().slice(0, 10);
 const { monday, items } = weekOf(days, today);
 const label = `Week of ${monthName(monday.slice(0, 7)).split(' ')[0]} ${Number(monday.slice(8))}`;
-const data = JSON.stringify(days.map(({ date, dish, dishEs, note }) => ({ date, dish, dishEs, note })));
+const data = JSON.stringify(days.map(({ date, dish, dishEs, note, delivery }) => ({ date, dish, dishEs, note, delivery })));
+// A day with no delivery (a holiday) is never marked as today.
+const isToday = (it: { date: string; delivery: boolean }) => it.date === today && it.delivery;
+// With no week on file: one link, and the organization's own line about who to call.
+const questions = (await menuMonths()).map((m) => m.questions).filter(Boolean).pop();
 ---
 <section class="menu section g-noon" aria-labelledby="menu-title">
   <div class="grid" data-week={data}>
@@ -21,13 +25,16 @@ const data = JSON.stringify(days.map(({ date, dish, dishEs, note }) => ({ date, 
     </div>
     <ol class="week" data-week-list hidden={!items.length}>
       {items.map((it) => (
-        <li class:list={{ 'is-today': it.date === today }} aria-current={it.date === today ? 'date' : undefined}>
-          <span class="day">{short(it.date)} <b>{Number(it.date.slice(8))}</b>{it.date === today && <span class="today-tag">Today</span>}</span>
+        <li class:list={{ 'is-today': isToday(it) }} aria-current={isToday(it) ? 'date' : undefined}>
+          <span class="day">{short(it.date)} <b>{Number(it.date.slice(8))}</b>{isToday(it) && <span class="today-tag">Today</span>}</span>
           <span class="dish">{it.dish}{it.dishEs && <span class="dish-es" lang="es">{it.dishEs}</span>}{it.note && <span class="dish-note">{it.note}</span>}</span>
         </li>
       ))}
     </ol>
-    <p class="menu-none" data-week-none hidden={items.length > 0}><a class="text-link" href="/meals-menus/menus/">See the menus</a></p>
-    <p class="menu-foot" data-week-foot><a class="text-link" href="/meals-menus/menus/">The full month’s menu in English and Spanish</a></p>
+    <div class="menu-none" data-week-none hidden={items.length > 0}>
+      {questions && <p>{questions}</p>}
+      <p class="link-line"><a class="text-link" href="/meals-menus/menus/">See the menus</a></p>
+    </div>
+    <p class="menu-foot" data-week-foot hidden={!items.length}><a class="text-link" href="/meals-menus/menus/">The full month’s menu in English and Spanish</a></p>
   </div>
 </section>

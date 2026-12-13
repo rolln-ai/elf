@@ -5,6 +5,7 @@
 //   node scripts/check-links.mjs           (exit 1 on any broken link)
 import fs from 'node:fs';
 import path from 'node:path';
+import { postHrefOk } from '../src/lib/sanitize.mjs';
 const root = fs.existsSync('.vercel/output/static') ? '.vercel/output/static' : 'dist/client';
 const cfg = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
 const redirects = new Set(cfg.redirects.map((r) => r.source.replace('{/}?', '') + '/'));
@@ -71,6 +72,32 @@ for (const f of files) {
     if (!own) bad.push(`a form posts to an outside service in a preview build: ${unent(m[1]).split('?')[0]}  (in /${f.replace(/index\.html$/, '')})`);
   }
 }
+// Blog post bodies are the editor's Markdown. The build rebuilds each from an
+// allowlist (src/lib/sanitize.mjs); this checks the result as published: only
+// the allowed elements, and every link held to src/lib/link-hosts.json.
+const POST_TAGS = new Set(['p', 'br', 'hr', 'strong', 'b', 'em', 'i', 's', 'del', 'sup', 'sub', 'code', 'pre', 'blockquote', 'ul', 'ol', 'li', 'h2', 'h3', 'h4', 'h5', 'h6', 'a']);
+let postLinks = 0, posts = 0;
+for (const f of files.filter((x) => /^\d{4}[\\/]\d{2}[\\/][^\\/]+[\\/]index\.html$/.test(x))) {
+  const html = fs.readFileSync(path.join(root, f), 'utf8');
+  const where = `(in /${f.replace(/index\.html$/, '')})`;
+  const start = html.indexOf('<div class="flow">');
+  if (start < 0) { bad.push(`post body not found  ${where}`); continue; }
+  posts++;
+  const body = html.slice(start + 18, html.indexOf('</div>', start));
+  for (const m of body.matchAll(/<\/?([A-Za-z][A-Za-z0-9-]*)([^>]*)>/g)) {
+    const name = m[1].toLowerCase();
+    if (!POST_TAGS.has(name)) bad.push(`post body holds a <${name}>  ${where}`);
+    for (const a of m[2].matchAll(/\s([^\s=]+)(?:="([^"]*)")?/g)) {
+      const ok = (name === 'a' && a[1] === 'href') || (/^h[2-6]$/.test(name) && a[1] === 'id') || (name === 'p' && a[1] === 'class' && a[2] === 'link-line');
+      if (!ok) bad.push(`post body has ${a[1]} on a <${name}>  ${where}`);
+    }
+    if (name === 'a' && !m[0].startsWith('</')) {
+      const href = /\shref="([^"]*)"/.exec(m[2]);
+      postLinks++;
+      if (!href || !postHrefOk(unent(href[1]))) bad.push(`post links outside src/lib/link-hosts.json: ${href ? unent(href[1]) : '(no href)'}  ${where}`);
+    }
+  }
+}
 // redirect targets on this site must be real pages
 for (const r of cfg.redirects) {
   if (/^https:/.test(r.destination)) continue;
@@ -80,5 +107,5 @@ for (const r of cfg.redirects) {
 }
 for (const b of [...new Set(bad)]) console.log('check-links: ' + b);
 if (process.argv.includes('--hosts')) for (const [h, c] of [...hosts].sort()) console.log(`  ${h}: ${c}`);
-console.log(`check-links: ${files.length} pages, ${n} internal links, ${ext} outside addresses on ${hosts.size} hosts, ${new Set(bad).size} problem(s)`);
+console.log(`check-links: ${files.length} pages, ${n} internal links, ${ext} outside addresses on ${hosts.size} hosts, ${postLinks} links in ${posts} post bodies held to the approved hosts, ${new Set(bad).size} problem(s)`);
 process.exit(bad.length ? 1 : 0);

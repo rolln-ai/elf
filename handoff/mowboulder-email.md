@@ -1,6 +1,6 @@
 # Handoff email: Meals on Wheels of Boulder
 
-Draft, Dec 13, 2026, from `templates/handoff-email.md`. Not sent. On Dec 13 Haydn asked to queue it, so it sits in haydn@rolln.ai's Gmail Drafts with both cards attached. It goes out only after Haydn confirms in the thread that he likes the finished site, or sends it himself.
+Drafted Dec 13, 2026, from `templates/handoff-email.md`. **Sent Dec 13, 2026** from haydn@rolln.ai at Haydn's request in the thread, with both cards attached. The queued Gmail draft was deleted after sending. The GitHub link in the sent email is the `t3/day-13-mowboulder` branch, so don't delete that branch after the merge.
 
 **From:** haydn@rolln.ai. The preview's "About this preview" note offers help at this address.
 **To:** info@mowboulder.org. This is the general email on the Contact page of Meals on Wheels of Boulder's own site.
@@ -35,7 +35,7 @@ Checklist:
 - [x] The GitHub link is the branch tree URL while the site isn't on `main`, and returns 200.
 - [x] Before and after images attached, current, and under 1 MB each: the X cards as JPEGs (312 KB and 325 KB). The After card is from the final deploy on Dec 13, 2026.
 - [x] Queued in Gmail Drafts, Dec 13, 2026.
-- [ ] Sent, only after Haydn confirms he likes the finished site.
+- [x] Sent Dec 13, 2026, at Haydn's request.
 
 X post (draft, not posted; Haydn posts it by hand with the two cards, Before first):
 

@@ -1,0 +1,357 @@
+@font-face {
+  font-family: "Bricolage";
+  src: url("assets/bricolage.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson";
+  src: url("assets/atkinson.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --ink: #262222;
+  --quiet: #6b5d5d;
+  --action: #cb4828;
+  --pressed: #a33d3d;
+  --gold: #e1941e;
+  --leaf: #27a12a;
+  --paper: #fff6e2;
+  --tape: #ffda89;
+  --rule: #d6d3ce;
+  --gutter: max(5vw, (100vw - 84rem) / 2);
+  --space: clamp(3.25rem, 6vw, 6.5rem);
+  --title: "Bricolage", "Trebuchet MS", sans-serif;
+}
+* { box-sizing: border-box }
+body, p, h1, h2, h3 { margin: 0 }
+body {
+  color: var(--ink);
+  background: white;
+  font: 430 clamp(1.1875rem, 1rem + .28vw, 1.3125rem)/1.48 "Atkinson", Arial, sans-serif;
+}
+[hidden] { display: none !important }
+.wrap { width: calc(100% - 2 * var(--gutter)); margin-inline: auto }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center }
+.block { padding-block: var(--space) }
+img { display: block; width: 100%; height: auto }
+a, button {
+  color: inherit;
+  text-decoration: none;
+  font: inherit;
+  font-weight: 680;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  min-height: 48px;
+  line-height: 1.2;
+}
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px white;
+}
+a:not(.brand,.button):hover, .link { text-decoration: underline; text-underline-offset: .19em; text-decoration-thickness: .08em }
+a:not(.brand,.button):hover { color: var(--pressed) }
+.button {
+  justify-content: center;
+  min-height: 58px;
+  border-radius: .7em;
+  padding: .7em 1.18em;
+  background: var(--action);
+  color: white;
+  font-size: 1.08em;
+  font-weight: 740;
+}
+.button:hover { background: var(--pressed) }
+.skip { position: fixed; left: 1rem; top: -10rem; z-index: 10 }
+.skip:focus { top: 1rem }
+.symbols { position: absolute; width: 0; height: 0 }
+.icon, .marker, .love svg {
+  width: 1.14em;
+  height: 1.14em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.marker { pointer-events: none; height: auto; stroke-width: 7; color: var(--action) }
+h1, h2, h3 { font-family: var(--title); font-weight: 770; font-variation-settings: "opsz" 36; line-height: 1.02; letter-spacing: -.023em; text-wrap: balance }
+h2 { font-size: clamp(2.75rem, 4.6vw, 4.375rem) }
+h3 { font-size: clamp(1.875rem, 2.6vw, 2.625rem) }
+strong { font-weight: 740 }
+.copy p { margin-top: .95em }
+.choices { display: flex; align-items: center; flex-wrap: wrap; gap: .45em 1.35em; margin-top: 1.45em }
+.phone { font-size: 1.13em; font-weight: 740; white-space: nowrap }
+.phone .icon { color: var(--action); width: 1em }
+
+/* The mark stays on the white of the original art. */
+.bar, .main-links, .actions { display: flex; align-items: center; justify-content: space-between }
+.bar { padding-block: 1rem; font-size: clamp(1.125rem, 1.36vw, 1.25rem) }
+.brand { width: clamp(9rem, 12.4vw, 12rem) }
+.main-links { gap: clamp(1.25rem, 2.45vw, 2.625rem) }
+.actions { gap: clamp(1.25rem, 2vw, 2.5rem) }
+.actions .button { min-height: 54px }
+.toggle, .quick, #menu { display: none }
+.toggle { padding: 0; border: 0; background: transparent; width: 48px; justify-content: center }
+
+/* The two loose prints sit outside the six columns of type. */
+.paper { background: var(--paper) url("assets/grain.svg"); position: relative; overflow: clip }
+.paper::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 12px;
+  background: url("assets/edge.svg") repeat-x center bottom;
+}
+.hero .grid { padding-block: clamp(4.75rem, 6.15vw, 6.5rem) clamp(5.25rem, 6.85vw, 7rem) }
+.print {
+  grid-row: 1;
+  position: relative;
+  background: white;
+  padding: clamp(7px, .8vw, 14px);
+  box-shadow: 0 3px 5px #4229101c, 0 12px 22px #56310f1a;
+  aspect-ratio: .98;
+  width: calc(100% + min(6.3vw, 7.5rem));
+  max-width: 32rem;
+}
+.print img { height: 100%; object-fit: cover }
+.handoff {
+  grid-column: 1 / 4;
+  justify-self: end;
+  transform: rotate(-6deg);
+}
+.arrival { grid-column: 10 / -1; transform: rotate(6deg) }
+.print::before {
+  position: absolute;
+  content: "";
+  left: 29%;
+  top: -5%;
+  width: 43%;
+  height: 11%;
+  transform: rotate(2deg);
+  background: #ffce68db url("assets/grain.svg");
+  clip-path: polygon(0 0,99% 1%,98% 16%,100% 28%,98% 43%,99% 61%,98% 79%,100% 100%,1% 99%,2% 88%,0 73%,1% 58%,0 42%,2% 29%,1% 18%);
+}
+.arrival::before { transform: rotate(-3deg) }
+.print .marker, .house, .love svg { filter: url("#felt") }
+.print .marker, .stamp, .thanks { position: absolute }
+.rays { top: -13%; right: -13%; width: 19%; stroke-width: 10; color: var(--gold) }
+.flower { right: -5%; bottom: -15%; width: 29%; transform: rotate(22deg); fill: var(--paper) }
+.leaves { color: var(--leaf); stroke-width: 8 }
+.pollen { fill: var(--gold); stroke: var(--gold) }
+.hearts { bottom: -10%; left: -4%; width: 29%; stroke-width: 9; transform: rotate(-19deg); fill: var(--paper) }
+.note { grid-row: 1; grid-column: 4 / 10; text-align: center }
+h1 { font-size: min(5vw, 4.7rem); line-height: 1.04 }
+h1 > span, .giving h2 span { color: var(--action) }
+.love { position: relative; display: inline-block }
+.love svg { position: absolute; width: 114%; height: .3em; bottom: -.18em; left: -6%; color: var(--gold); stroke-width: 7 }
+.note p { width: 82%; margin: 1.62em auto 0; font-size: 1.12em; line-height: 1.42; text-wrap: balance }
+.note .choices { justify-content: center; margin-top: 1.6em; gap: .5em 1.5em }
+.note .button { padding-inline: 1.35em; min-height: 62px }
+
+/* Practical details and the actual decorated sacks. */
+.delivery .copy, .giving .copy { grid-column: 1 / 6 }
+.delivery { padding-top: clamp(3.25rem, 4.6vw, 5rem) }
+.delivery .copy { align-self: start }
+.sacks img { object-fit: cover }
+@media (min-width: 56.01rem) and (max-width: 80rem) {
+  .sacks img { aspect-ratio: 1.1; object-position: 56% center }
+}
+.call-hours { display: flex; flex-wrap: wrap; gap: 0 1em; align-items: center; margin-top: .6em }
+.call-hours span { color: var(--quiet) }
+.giving h2 { font-size: clamp(2.5rem, 4vw, 4rem) }
+.sacks, .crew { position: relative; grid-column: 7 / -1 }
+.sacks img, .crew img, .places img { border-radius: clamp(.75rem, 1.5vw, 1.5rem) }
+.stamp, .thanks {
+  background: var(--tape);
+  border-radius: 50%;
+  padding: 1.5%;
+  width: 19%;
+  bottom: -7%;
+  left: -8%;
+  color: var(--ink);
+  stroke-width: 6;
+  transform: rotate(-12deg);
+}
+.homecoming {
+  grid-column: 1 / -1;
+  margin-top: var(--space);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: subgrid;
+  align-items: center;
+  padding-block: 2.25rem;
+  background: var(--paper);
+  border-radius: 1.25rem;
+}
+.house { width: 52%; grid-column: 1 / 3; justify-self: center; stroke-width: 6 }
+.house use { stroke-width: 13 }
+.homecoming div { grid-column: 3 / 10 }
+.homecoming p { margin-top: .45em }
+.homecoming a { grid-column: 10 / -1; justify-self: center; padding-inline: 1em; text-wrap: balance }
+
+/* A single delivery photo runs out to the left edge. */
+.volunteer { background: var(--tape); overflow: clip }
+.volunteer .copy { grid-column: 8 / -1; padding-block: calc(var(--space) * .85) }
+.snow {
+  grid-column: 1 / 7;
+  align-self: stretch;
+  position: relative;
+  margin-left: calc(-1 * var(--gutter));
+  min-height: min(33.2vw, 40rem);
+}
+.snow img { position: absolute; height: 100%; object-fit: cover; object-position: 18% 32% }
+.places .grid { row-gap: 1.25rem }
+.places .grid + .grid { border-top: 2px solid var(--rule); padding-top: 2rem; margin-top: 2rem }
+.places img { grid-column: 1 / 4; aspect-ratio: 1.65; object-fit: cover }
+.places .grid div { grid-column: 5 / -1 }
+.places h2 { font-size: clamp(2rem, 3.3vw, 3.25rem); margin-bottom: .25em }
+.places h2 a { display: flex; justify-content: space-between; font-weight: inherit; line-height: 1.05 }
+.places .icon { color: var(--action); width: .92em; height: .92em }
+.giving::after { top: -1px; bottom: auto; transform: rotate(180deg) }
+.crew img { aspect-ratio: 1.55; object-fit: cover; object-position: center 40% }
+.thanks { color: var(--action); background: white; padding: 2.5%; stroke-width: 9; bottom: auto; top: -10% }
+footer .grid { padding-block: 3rem }
+.contact { grid-column: 1 / 7 }
+address { margin-top: .75rem; font-style: normal }
+footer nav { display: grid; justify-items: start; grid-column: span 3 }
+.preview { border-top: 2px solid var(--rule); color: var(--quiet); padding-block: 1.25rem 2rem; font-size: 1.125rem }
+.preview a { margin-right: 1em }
+
+@media (min-width: 46.01rem) and (max-width: 75rem) {
+  .hearts { left: 3% }
+  .flower { right: 0% }
+  .note .choices { gap: .7em }
+  .note .button { padding-inline: 1em; min-height: 54px }
+  .note .phone { font-size: 1.03em }
+}
+@media (max-width: 74rem) {
+  .delivery .copy, .giving .copy { grid-column-end: 7; padding-right: var(--gutter) }
+  .volunteer .copy { grid-column-start: 7; padding-left: var(--gutter) }
+  .choices { gap: .5rem 1rem }
+  .button { font-size: 1em; padding-inline: 1em }
+  .note p { width: 89%; font-size: 1.04em }
+  .homecoming div { grid-column-end: 9 }
+  .homecoming a { grid-column-start: 9 }
+}
+@media (max-width: 64rem) {
+  .bar { flex-wrap: wrap; padding-block: .75rem }
+  .main-links a:nth-child(n+4) { display: none }
+  .main-links { gap: 1.1rem; font-size: 1.0625rem }
+  .bar .brand { width: min(16vw, 9rem) }
+  .actions { gap: 1rem }
+  .actions .button { padding-inline: .9em }
+  .toggle { display: inline-flex; margin-right: -.5rem }
+  .toggle .icon { width: 1.5em; height: 1.5em }
+  .toggle[aria-expanded=true] path { d: path("M4 4L20 20M4 20L20 4") }
+  #menu { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: .25em 1em; margin-top: 1rem }
+  #menu a { border-top: 1px solid var(--rule); padding-block: .5em }
+  .note p { margin-top: 1.35em }
+  .homecoming { padding-block: 1.75rem }
+  .homecoming div { grid-column-end: 12 }
+  .homecoming a { grid-column: 3 / 12; justify-self: start; padding: 0; margin-top: .25em }
+  .places img { grid-column-end: 5; aspect-ratio: 1.4 }
+  .places .grid div { padding-left: var(--gutter) }
+}
+@media (max-width: 56rem) {
+  .hero .grid { padding-block: 4rem 4.5rem }
+  .actions .button .icon { display: none }
+  .note p { font-size: 1em }
+  .note .choices { flex-direction: column; margin-top: 1em; gap: .25em }
+  .note .button { padding-inline: 2em }
+  .delivery .copy, .giving .copy, .volunteer .copy { grid-column: 1 / -1; padding: 0 }
+  .sacks, .crew, .snow { grid-column: 1 / -1 }
+  .sacks, .crew { margin-top: 2.25rem }
+  .sacks img, .crew img { aspect-ratio: 1.65 }
+  .stamp, .thanks { left: -3%; width: 16% }
+  .thanks { top: auto; bottom: -6% }
+  .snow { margin-inline: calc(-1 * var(--gutter)) }
+  .snow img { position: static; height: auto }
+  .volunteer .copy { padding-block: 2.75rem }
+  .contact { grid-column-end: 6 }
+  footer nav:first-of-type { grid-column: 6 / 10 }
+}
+@media (max-width: 46rem) {
+  body { font-size: 1.125rem }
+  .brand { width: clamp(7rem, 25vw, 9rem) }
+  .bar { padding-block: .7rem 0 }
+  .bar .brand { width: min(28%, 9rem) }
+  .main-links { display: none }
+  .quick {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    margin-top: .625rem;
+    border-top: 1px solid var(--rule);
+  }
+  .actions { gap: clamp(.625rem, 2.55vw, 1.25rem) }
+  .actions .button { min-height: 48px; padding: .6em .7em }
+  .hero .grid { padding-block: 2.75rem 3.25rem; row-gap: 2.5rem }
+  .print { width: 97%; padding: 6px; aspect-ratio: .98 }
+  .handoff { grid-column: 1 / 7; justify-self: start; transform: rotate(-5deg) }
+  .arrival { grid-column: 7 / -1; justify-self: end; transform: rotate(5deg) }
+  .flower { width: 27%; left: -4%; bottom: -11%; transform: rotate(-11deg) }
+  .rays { top: -16%; right: -12%; width: 19% }
+  .hearts { width: 29%; left: auto; right: -5%; bottom: -9%; transform: rotate(7deg) }
+  .note { grid-column: 1 / -1; grid-row: 2 }
+  h1 { font-size: clamp(2.125rem, 10.65vw, 4.2rem); line-height: 1.03 }
+  .note p { width: 100%; max-width: 27rem; font-size: 1.05em; margin-top: 1.45em }
+  .note .choices { flex-direction: row; margin-top: 1.2em; gap: .25em 1em }
+  .note .button { padding-inline: .9em }
+  .phone, .note .phone { font-size: 1.05em; gap: .35em }
+  h2 { font-size: clamp(2.375rem, 10vw, 3rem) }
+  h3 { font-size: 1.8rem }
+  .choices { margin-top: 1.25em }
+  .delivery .choices, .volunteer .choices { gap: .5rem 1.25rem }
+  .homecoming { padding-block: 1.75rem 1.25rem }
+  .house { grid-column: 2 / 5; width: min(70px, 100%); justify-self: start; margin-bottom: 1rem }
+  .homecoming div, .homecoming a { grid-column: 2 / 12 }
+  .homecoming p { margin-top: .75em }
+  .homecoming a { margin-top: .75em }
+  .sacks img, .crew img { aspect-ratio: 4/3 }
+  .stamp, .thanks { width: 23%; padding: 2%; left: -3.5% }
+  .thanks { padding: 3% }
+  .places img, .places .grid div { grid-column: 1 / -1; padding: 0 }
+  .places img { aspect-ratio: 1.8 }
+  .places h2 { font-size: clamp(1.65rem, 7.8vw, 2.25rem) }
+  .places p + p { margin-top: .4em }
+  footer .grid { padding-block: 2rem; row-gap: 1rem }
+  .contact { grid-column: 1 / -1 }
+  footer nav:first-of-type, footer nav { grid-column: span 6 }
+  .preview a { display: flex; width: fit-content }
+}
+@media (max-width: 23.5rem) {
+  .bar .brand { width: 25.5% }
+  .quick { font-size: 1rem }
+  .actions { gap: .5rem; font-size: 1rem }
+  .actions .button { padding-inline: .65em }
+  .note .choices { flex-direction: column }
+  .note .button { padding-inline: 1.5em }
+  #menu { grid-template-columns: auto }
+}
+@media (prefers-contrast: more) {
+  :root { --quiet: var(--ink); --action: #9b3017; --rule: var(--ink) }
+}
+@media (forced-colors: active) {
+  .button { border: 2px solid ButtonText }
+  .marker, .love svg, .paper::after, .print::before { display: none }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes decorate {
+      from { stroke-dashoffset: 1 }
+      to { stroke-dashoffset: 0 }
+    }
+    .stamp, .thanks {
+      stroke-dasharray: 1;
+      animation: decorate linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+  }
+}

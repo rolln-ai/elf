@@ -192,8 +192,12 @@ a:hover { text-decoration-thickness: 3px; }
 
 /* ---------- Photos: full bleed, never cut into shapes ---------- */
 .photo { position: relative; margin: 0; overflow: clip; background: var(--ground-ink); }
-.photo img { width: 100%; height: clamp(280px, 44vw, 640px); object-fit: cover; }
-.page-photo img { height: clamp(260px, min(38vw, calc(100svh - 400px)), 540px); }
+.photo img { width: 100%; height: auto; aspect-ratio: 25 / 11; min-height: 280px; object-fit: cover; object-position: var(--pos, 50% 50%); }
+/* Photos keep one shape at every width (a band 25:11, a title photo 12:5,
+   never under 420px tall), so a crop doesn't change with the window's height.
+   Each photo's pos sets its faces above the painted edges' reach
+   (scripts/check-faces.mjs proves it). */
+.page-photo img { aspect-ratio: 12 / 5; min-height: 420px; }
 
 /* ---------- Color bands ---------- */
 .band { position: relative; z-index: 2; }
@@ -231,7 +235,7 @@ h1 .bd { font-size: var(--step-h1-bd); margin: 0.06em 0 0.08em; }
 .lede { font-size: var(--step-lede); line-height: 1.5; }
 
 /* ---------- Home: hero ---------- */
-.hero .photo img { height: clamp(300px, min(39vw, calc(100svh - 410px)), 580px); object-position: 50% 40%; }
+.hero .photo img { height: clamp(300px, min(39vw, calc(100svh - 410px)), 580px); }
 .hero h1 { grid-column: 1 / span 8; grid-row: 1; }
 .hero h1 .lt { font-size: clamp(1.625rem, 3.1vw, 2.75rem); }
 .hero h1 .bd { font-size: clamp(3rem, 6vw, 5.375rem); margin: 0.08em 0 0.1em; line-height: 0.94; }
@@ -273,9 +277,8 @@ h1 .bd { font-size: var(--step-h1-bd); margin: 0.06em 0 0.08em; }
 .home-events h3 { margin-bottom: 0.6em; }
 
 /* the photo bands on the home page keep the concept's crops */
-.photo--horse img { height: auto; aspect-ratio: 2000 / 1150; object-position: 50% 0%; }
+.photo--horse img { height: auto; aspect-ratio: 2000 / 1250; }
 .photo--tractor img { height: auto; aspect-ratio: 2000 / 972; }
-.photo--wild img { object-position: 55% 18%; }
 
 /* ---------- Inner pages: the title band ---------- */
 .page-band h1 { grid-column: 1 / span 9; }
@@ -297,6 +300,11 @@ h1 .bd { font-size: var(--step-h1-bd); margin: 0.06em 0 0.08em; }
 .sec-body li { margin-bottom: 0.4em; }
 .sec-body li::marker { color: var(--underline); }
 .sec-body .lede:first-child { margin-top: -0.2em; }
+
+/* a photo in the reading column: whole, never cropped, no paint */
+.col-photo { margin: 0 0 1.4em; }
+.col-photo img { width: 100%; height: auto; border-radius: 4px 12px 6px 14px / 14px 5px 12px 4px; }
+.col-photo--portrait { max-width: 26rem; }
 
 /* lists set in type with rules, not cards */
 .items { list-style: none; padding: 0; margin: 0 0 1em; }
@@ -428,15 +436,13 @@ ul.tags:not(.two-col) li { border-top: 0; padding: 4px 0; }
   .volunteer h2, .volunteer-copy, .enrichment h2, .enrichment-copy,
   .donate-copy, .home-note, .page-band h1, .page-intro, .sec-h, .sec-body,
   .foot-brand, .foot-contact, .foot-links, .preview-note h2, .preview-note div { grid-column: 1 / -1; }
-  .photo img, .photo--horse img, .photo--tractor img { height: auto; aspect-ratio: 4 / 3; }
-  .hero .photo img { aspect-ratio: 3 / 2; height: auto; object-position: 18% 50%; }
-  .page-photo img { aspect-ratio: 3 / 2; height: auto; }
+  .photo img, .photo--horse img, .photo--tractor img { height: auto; aspect-ratio: 4 / 3; min-height: 0; }
+  .photo img { object-position: var(--pos-phone, var(--pos, 50% 50%)); }
+  .hero .photo img { aspect-ratio: 3 / 2; height: auto; }
+  .page-photo img { aspect-ratio: 3 / 2; min-height: 0; }
   .hero h1 .bd span { display: block; }
   .hero-copy { margin-top: 16px; }
   .care-quote { margin-top: 36px; }
-  .photo--horse img { object-position: 47% 0%; }
-  .photo--wild img { object-position: 56% 12%; }
-  .photo--tractor img { object-position: 44% 40%; }
   .btn { width: 100%; }
   .site-header .btn { width: auto; }
   .actions { gap: 8px 24px; }

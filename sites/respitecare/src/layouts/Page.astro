@@ -10,10 +10,10 @@ import { photos } from '../lib/photos';
 import { pick } from '../lib/pick';
 interface Props {
   title: string; lead?: string; bold?: string; description: string; lede?: string;
-  photo?: string; pos?: string; tone?: 'paper' | 'relief' | 'paint' | 'ink'; edge?: string;
+  photo?: string; pos?: string; posPhone?: string; tone?: 'paper' | 'relief' | 'paint' | 'ink'; edge?: string;
   noindex?: boolean; noCanonical?: boolean; ld?: Record<string, unknown>[];
 }
-const { title, lead, bold = title, description, lede, photo, pos, tone = 'paint', edge, noindex, noCanonical, ld } = Astro.props;
+const { title, lead, bold = title, description, lede, photo, pos, posPhone, tone = 'paint', edge, noindex, noCanonical, ld } = Astro.props;
 // The title photo runs the full width of the screen, so a small photo would be
 // stretched and soft. Use one at least 1300px wide, or leave it out.
 if (photo && photos[photo] && photos[photo].width < 1300) throw new Error(`${Astro.url.pathname}: the title photo ${photo} is ${photos[photo].width}px wide. A title photo must be at least 1300px wide.`);
@@ -21,7 +21,7 @@ const shape = edge ?? pick('title', 6, Astro.url.pathname);
 ---
 <Base title={title} description={description} noindex={noindex} noCanonical={noCanonical} ld={ld}>
   <div class="page-head">
-    {photo && <figure class="photo page-photo"><Photo name={photo} priority pos={pos} /></figure>}
+    {photo && <figure class="photo page-photo"><Photo name={photo} priority pos={pos} posPhone={posPhone} /></figure>}
     <div class:list={['band', `band--${tone}`, 'page-band', { 'no-photo': !photo }]}>
       {photo && <Edge name={shape} />}
       <div class="wrap">

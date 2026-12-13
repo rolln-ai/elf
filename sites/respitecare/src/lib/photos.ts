@@ -4,9 +4,12 @@
 // file name on the live site is not permission, and these are children.
 import type { ImageMetadata } from 'astro';
 const files = import.meta.glob<{ default: ImageMetadata }>('../../docs/photos/*.jpg', { eager: true });
-export const photos: Record<string, ImageMetadata> = Object.fromEntries(
-  Object.entries(files).map(([p, m]) => [p.split('/').pop()!.replace(/\.jpg$/, ''), m.default]),
-);
+// A retouched copy replaces the original on the site. Only one so far: the
+// Horse Camp photo with the volunteer's name badge blurred (docs/photos.md).
+const retouched = import.meta.glob<{ default: ImageMetadata }>('../assets/retouched/*.jpg', { eager: true });
+const byName = (g: Record<string, { default: ImageMetadata }>) =>
+  Object.entries(g).map(([p, m]) => [p.split('/').pop()!.replace(/\.jpg$/, ''), m.default] as const);
+export const photos: Record<string, ImageMetadata> = Object.fromEntries([...byName(files), ...byName(retouched)]);
 
 export const alts: Record<string, string> = {
   'boy-bowling-pins': 'A boy lies on the gym floor laughing, arms flung wide, surrounded by bright plastic bowling pins and cones.',
@@ -47,9 +50,22 @@ export const alts: Record<string, string> = {
   'football-volunteer-chalk': 'A college football player crouches on a sidewalk with a toddler, a football, cones, and chalk drawings around them.',
   'toddler-yellow-tunnel': 'A toddler cheers with both arms up inside a yellow play tunnel.',
   'wilderness-camp-trail-wheelchair': 'At Wilderness Camp, a staff member guides a boy in a wheelchair along a trail through aspens and wildflowers.',
+  'petting-a-horse': 'A teen leans over a wooden fence to rest his head on a pony’s neck.',
+  'dress-up-butterfly': 'A girl in a pink dress and a tiara is held by a staff member in butterfly face paint and wings.',
+  'football-volunteer-bench': 'A college football player and a teen sit side by side on a bench, talking.',
+  'football-volunteer-bubbles': 'A college football player blows bubbles with a toddler girl on a sidewalk.',
+  'boy-garden-harvest': 'A boy in the Respite garden holds up a squash in one hand and a toy sword in the other.',
+  'volunteer-tricycle': 'A volunteer in a Rams shirt bends to guide a toddler in a pink helmet on a tricycle.',
+  'police-dog-visit': 'A police officer visits with his black dog, and a girl in striped leggings reaches out to pet it.',
+  'hike-wheelchair-staff': 'A boy in a wheelchair and two staff members smile on a forest trail.',
+  'timnath-lawn-carrot': 'On the lawn of the new building, an older woman helps a boy hold a carrot.',
+  'grand-opening-sticker': 'A hand holds up a Respite Care Grand Opening sticker in front of the new building.',
+  'prom-pink-dress': 'A young woman in a pink gown stands as a man pins on her corsage at a dance.',
+  'day-camp-hug': 'A girl and a volunteer hug and laugh together at Day Camp.',
 };
 
-// Where the focal point sits, so crops keep faces in frame and above the painted edges.
+// The default focal point when a page gives no pos. Faces must stay whole and
+// above the painted edges at every size (scripts/check-faces.mjs).
 export const focus: Record<string, string> = {
   'boy-bowling-pins': '50% 40%',
   'girl-smiling-hands': '62% 30%',
@@ -59,10 +75,10 @@ export const focus: Record<string, string> = {
   'toddler-glasses-tunnel': '50% 36%',
   'boy-beanbag-laughing': '50% 26%',
   'teens-shaving-cream': '50% 40%',
-  'wilderness-camp-rock-climbing': '50% 50%',
-  'horse-camp-boy-helmet': '50% 28%',
+  'wilderness-camp-rock-climbing': '50% 12%',
+  'horse-camp-boy-helmet': '50% 10%',
   'wilderness-camp-group': '50% 30%',
-  'therapy-dog-boy': '50% 42%',
+  'therapy-dog-boy': '50% 35%',
   'timnath-building-aerial': '50% 45%',
   'grand-opening-tour-lobby': '50% 45%',
   'grand-opening-ribbon-cutting': '50% 30%',
@@ -73,7 +89,7 @@ export const focus: Record<string, string> = {
   'boy-laughing-bounce-house': '50% 30%',
   'staff-group': '50% 50%',
   'staff-boy-medal': '50% 30%',
-  'teen-girl-on-lawn': '50% 25%',
+  'teen-girl-on-lawn': '50% 22%',
   'toddler-laughing-floor': '50% 35%',
   'boy-gait-trainer-playground': '50% 30%',
   'swing-with-staff': '50% 35%',

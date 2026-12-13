@@ -19,6 +19,16 @@ All 1,160 library items are listed in `crawl/_media-library.json`; `crawl/_image
 
 **Dignity:** these are children with developmental disabilities and the people who care for them. Show them as the org does: joy, play, friendship, and trusted hands. Never crop to make a child look less capable, never put words in a child's or parent's mouth, and never set text over a face. Wheelchairs, gait trainers, ear defenders, and feeding tubes appear in the org's own photos as ordinary parts of a day. Keep them in frame; don't crop them out and don't make them the subject.
 
+## Retouched on the site
+
+The site uses its own copy of four photos, in `src/assets/retouched/`. The originals here stay as downloaded.
+
+- `horse-camp-girl-on-horse.jpg`: the volunteer's name badge is blurred (no name badges in frame).
+- `police-dog-visit.jpg` and `grand-opening-ribbon-cutting.jpg`: staff ID badges are blurred.
+- `beam-signing.jpg`: cropped from the left so the frame holds the supporter signing the beam, not a bystander's legs.
+
+`src/lib/faces.json` records where the faces are in each photo the site uses, so a build check can prove no painted edge or crop covers a face (`scripts/faces.mjs` writes it, `scripts/check-faces.mjs` checks it).
+
 ## Strongest full-bleed candidates
 
 - **`girl-smiling-hands.jpg`** (2000x1334, landscape): a girl with braids smiling straight at the camera, hands under her chin, a warm room soft behind her. The professional photo the org leads with today. On phones show it whole, then the copy below.

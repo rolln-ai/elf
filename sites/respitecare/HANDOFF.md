@@ -5,9 +5,9 @@ This rebuild of respitecareinc.org is a gift to Respite Care, Inc. Every word, n
 ## What you received
 
 - Demo: https://respitecare.elf.rolln.ai/, served by the Vercel project `elf-respitecare`, which also answers at https://elf-respitecare.vercel.app/.
-- Code: https://github.com/rolln-ai/elf/tree/t3/day-12-respitecare-build/sites/respitecare. The preview note on every page links the day's main branch, `t3/day-12-respitecare`, where this build lands once it is merged.
+- Code: https://github.com/rolln-ai/elf/tree/t3/day-12-respitecare-fixes/sites/respitecare, the build plus the fixes from the design and security reviews (`docs/design-review.md`, `docs/security-review.md`). The preview note on every page links the day's main branch, `t3/day-12-respitecare`, where this build lands once it is merged.
 - CMS: Decap CMS 3.18.0 at `/admin/`. It edits files in the repository, so there's no database and no monthly fee.
-- Auth: editors sign in with GitHub through two small functions, `/api/auth/` and `/api/callback/`. Sign-in is off on the demo hosts. You turn it on with your own GitHub App on your own domain.
+- Auth: editors sign in with GitHub through two small functions, `/api/auth` and `/api/callback`. Sign-in is off on the demo hosts. You turn it on with your own GitHub App on your own domain.
 
 The site is Astro 7.4.13, built to static pages and hosted on Vercel. `package.json` and `pnpm-lock.yaml` pin every dependency to an exact version. The site has no analytics, no cookies, and no tracking of any kind.
 
@@ -27,7 +27,7 @@ pnpm build             # the checks, then the site
 | --- | --- |
 | `scripts/contrast.mjs` | 29 text and UI color pairs the CSS uses, in the normal palette and with "more contrast" on: 4.5:1 for text and 3:1 for lines, rings, and button edges. `--tokens` prints the table. |
 | `scripts/check-uploads.mjs` | Files editors upload. |
-| `scripts/check-guards.mjs` | 221 cases. The ten pinned links stay pinned, editor links go only to allowed hosts, CMS sign-in stays off on every preview host, and the classic `public_repo` mode accepts only that exact grant. |
+| `scripts/check-guards.mjs` | 557 cases. The eighteen pinned links stay pinned and can't be swapped for each other, for a changed identifier, or for an added query string; editor links go only to allowed hosts; the Venmo handle comes from the pinned Venmo link; CMS sign-in stays off on every preview host, and the classic `public_repo` mode accepts only that exact grant. |
 | `scripts/check-vendor.mjs` | The 98 copied Decap files match the 3.18.0 release. |
 | `scripts/check-map.mjs` | `docs/url-map.csv` and the site agree. Every kept row has a page and every page is a kept row. Every 301 goes to a kept page in one hop and never to the home page. `vercel.json` holds exactly the map's redirects. |
 | `astro build` | The pages. |
@@ -45,9 +45,13 @@ The browser checks run against a local copy of the built site (`pnpm serve`, por
 | `node scripts/check-motion.mjs http://localhost:41130 paths.txt` | Each drawn edge follows the scroll from 0% to 100%. With reduced motion, nothing animates and every edge is painted whole. |
 | `node scripts/check-dates.mjs` | At set Denver times: events moving from Coming up to Past on Donate, the home page's Coming up slot, the Colorado Gives Day words before and after the day, `?date=` working only on preview hosts, and the menu closing on Escape and on tabbing out. |
 | `node scripts/axe.mjs http://localhost:41130 path/to/axe.min.js out.json /path ...` | axe-core at 390 and 1440. |
+| `node scripts/check-faces.mjs http://localhost:41130 paths.txt` | Every photo on every page at twelve screen sizes, from 1920 by 1080 down to 320 by 568: no painted edge covers a face, the top and bottom of the frame cut no face, and each photo shows at least one whole face. `--ranges` prints the focal points that would pass. |
+| `node scripts/check-words.mjs http://localhost:41130 paths.txt` | No heading or button breaks a word across two lines or runs past its box, at fourteen widths from 1920 to 320. |
 | `node scripts/words.mjs` | Visible words on the home page, as a browser shows it. |
 
 `node scripts/paths.mjs > paths.txt` lists every page.
+
+The faces those checks use are in `src/lib/faces.json`, written by `node scripts/faces.mjs`. It runs the macOS Vision face detector on every photo, pads each box to cover hair and chin, and adds the few faces Vision misses (listed in the script). Run it on a Mac after adding or retouching a photo.
 
 ## Edit content
 
@@ -64,11 +68,15 @@ Go to `/admin/` and sign in with GitHub. Each save opens a draft. Press Publish 
 
 Page text that isn't in that table lives in the `.astro` files under `src/pages/`. Each file is plain HTML with a short header. Change the words, commit, and the site rebuilds.
 
-Links an editor can set are checked at build time (`src/lib/links.ts`, with the allowed hosts in `src/lib/link-hosts.json`). A giving link must go to Qgiv, Colorado Gives, or Venmo, a tour link to Calendly, a form to Google Forms, and so on. A link anywhere else stops the build with a sentence saying why. An email address must end in `@respitecareinc.org`.
+Links an editor can set are checked at build time (`src/lib/links.ts`, with the allowed hosts in `src/lib/link-hosts.json`). A link anywhere else stops the build with a sentence saying why. An email address must end in `@respitecareinc.org`.
 
-Ten links are pinned to one exact address each, because they take money, applications, or a sign-in: Donate (`https://respitecareinc.org/donatenow`), Colorado Gives, Seeds of Gratitude on Qgiv, Venmo, the Gusto job posting, the Bloomerang volunteer portal, ChildPilot, MyProCare, the Prospective Families form, and the volunteer interest form. The editor refuses any other value. To change one, change `pinned` in `src/lib/link-hosts.json` and the link in `src/content/settings/site.json` in the same commit, and have a second person review it.
+Eighteen links are pinned to one exact address each, because they take money, an application, a sign-up, a sign-in, or a family's information: Donate (`https://respitecareinc.org/donatenow`), Colorado Gives, Seeds of Gratitude on Qgiv, Venmo, the Gusto job posting, the Bloomerang volunteer portal, ChildPilot, MyProCare, the Calendly tour sign-up, the Day Camp, Field Trip, and Garden volunteer sign-ups, and the six Google Forms (Prospective Families, volunteer interest, testimonial, family testimonial, feedback, and Hugman Award nominations). The editor refuses any other value, and so does the build. To change one, change `pinned` in `src/lib/link-hosts.json` and the link in `src/content/settings/site.json` in the same commit, and have a second person review it. The Venmo handle the site prints (@RespiteCareInc) is read from the pinned Venmo address, so the handle and the link always name the same account.
 
-Photos are in `docs/photos/`, and `docs/photos.md` says where each came from. `src/lib/photos.ts` holds each photo's description for screen readers and where its faces sit. A photo without a description can't be used, and no description names anyone.
+An event's or a notice's link may go to a page here, to respitecareinc.org, to a listed partner, or to one of the pinned addresses, never to any other sign-up, form, payment, or signing page.
+
+Photos are in `docs/photos/`, and `docs/photos.md` says where each came from. `src/lib/photos.ts` holds each photo's description for screen readers and its focal point. A photo without a description can't be used, and no description names anyone. Four photos have a retouched copy in `src/assets/retouched/` that the site uses in place of the original: three with a name badge blurred, and one cropped to the person signing the beam (`docs/photos.md`, "Retouched on the site").
+
+Each photo on a page has a focal point (`pos`, and `posPhone` under 768px) chosen so `check-faces.mjs` passes at every size. If you change a photo or its focal point, run that check.
 
 ## Deploy
 
@@ -94,12 +102,14 @@ vercel deploy --prebuilt --prod --scope rolln
 - puts the map's redirects ahead of the trailing-slash redirect, so `/lunch/` still reaches `/luncheon` in one hop,
 - removes photo files no page uses.
 
-On your own Vercel account, import the repository, set the root directory to this folder, set the framework to Astro, and run `node scripts/finalize-output.mjs` after `pnpm build` in the build command.
+On your own Vercel account, release the same way, from your own computer or a CI job, with the same four commands in the same order: `vercel build` first, then `finalize-output.mjs`, then `vercel deploy --prebuilt`. `finalize-output.mjs` must run on the output of `vercel build`, because only `vercel build` adds the redirects and headers from `vercel.json`. Run after `pnpm build` alone, it stops with "found 0 redirect routes for 22 redirect rows", and nothing is deployed. To use the release script, run `vercel link` in this folder once, then `VERCEL_SCOPE=your-team node scripts/release.mjs`. Don't connect the Vercel project to Git: a Git build runs only `pnpm build`, so its redirects would go out without the robots and security headers and the eight 410s would be missing.
 
 After each deploy:
 
 ```
 curl -sI https://respitecare.elf.rolln.ai/ | grep -i x-robots-tag
+curl -sI https://respitecare.elf.rolln.ai/ball-registration   # 301 to /respiteball, with X-Robots-Tag and the security headers
+curl -sI https://respitecare.elf.rolln.ai/winacar             # 410, with the same headers
 node scripts/check-redirects.mjs https://respitecare.elf.rolln.ai
 ```
 
@@ -121,7 +131,7 @@ Environment variables, all optional (`.env.example`):
 Nothing here belongs to rolln or to Elf Days once you take it. The editor keeps its GitHub token in the browser, so that token should reach this site's repository and nothing else.
 
 1. **A GitHub organization of your own.** Create one for Respite Care, or use one you already have, and copy this folder into a repository there. Make the repository private if drafts should stay private: every unpublished edit is a pull request, and anyone can read pull requests on a public repository.
-2. **A GitHub App owned by that organization.** Under the organization's Developer settings, create a GitHub App. Give it repository permissions for Contents (read and write) and Pull requests (read and write), and nothing else. Set its callback URL to `https://respitecareinc.org/api/callback/`, and choose "Only on this account" for where it can be installed.
+2. **A GitHub App owned by that organization.** Under the organization's Developer settings, create a GitHub App. Give it repository permissions for Contents (read and write) and Pull requests (read and write), and nothing else. Set its callback URL to `https://respitecareinc.org/api/callback`, with no slash at the end, so GitHub returns straight to the handler and its no-store and no-referrer headers apply on the first response, and choose "Only on this account" for where it can be installed.
 3. **Install it on one repository.** Choose "Only select repositories", then the site's repository. Sign-in checks this every time and refuses if the App can reach any other repository.
 4. **Settings in Vercel.** Set `CMS_REPO` to `your-org/your-repo`, set `CMS_SIGN_IN=1`, and add the App's client id and a client secret. Leave `CMS_OAUTH_SCOPE` empty.
 5. **Who can edit** follows write access to the repository. Add or remove a person in GitHub and their editor access changes with it. Ask every editor to turn on two-factor sign-in.
@@ -146,7 +156,7 @@ How the sign-in protects you:
 - **Events.** Add each event as it's announced. Past events move to Past by themselves. Ended events stay listed under Past until you delete them.
 - **Colorado Gives Day.** Each autumn, change `DAY` at the top of `src/pages/colorado-gives-day.astro` to the new date and add the event in the editor. Until that date ends, the page invites people to give on the day. After it, the page thanks donors and points to the Colorado Gives page. Both switches happen in the visitor's browser, in Denver time, with no rebuild.
 - **Notices.** Give a notice an end date so it retires itself.
-- **Share images.** `node scripts/og.mjs` redraws the seven 1200 by 630 images in `public/` from `src/lib/share.json`. Its `fy` value says where the faces sit, so the crop keeps them above the painted edge.
+- **Share images.** `node scripts/og.mjs` redraws the seven 1200 by 630 images in `public/` from `src/lib/share.json`. It places each crop from the faces in `src/lib/faces.json`: every face in the photo must be whole in the frame and at least 30px above the painted edge, or the script stops and says which photo to change.
 - **Favicons and logos.** `node scripts/icons.mjs` redraws the favicons from the heart in your logo and writes the header and footer logos from `docs/photos/brand/`.
 - **Painted edges.** `node scripts/edges.mjs` regenerates the brush edges in `src/lib/edges.json`. Each band picks its edge from the page address, so a regenerated set changes every edge at once.
 - **Dependencies.** Run `pnpm outdated` and `pnpm audit` every few months. Versions are exact, so nothing changes until you choose.
@@ -212,12 +222,16 @@ The demo is noindexed in two ways:
 
 Every page also carries the "About this preview" note.
 
+Three kinds of response come from Vercel itself, before the site's own rules run, and carry less than the full header. None of them serves any page content: the plain `http://` address answers with a 308 redirect to `https://` and no robots header, the sign-in wall on Vercel's team-only addresses (`elf-respitecare-rolln.vercel.app` and each deployment's own address) answers 302 with `noindex` alone, and a request Vercel blocks outright (the editor's source map, `/admin/decap/decap-cms.js.map`) answers 403 with `noindex` alone. Every page, file, redirect, 404, and 410 the site itself serves carries `noindex, nofollow`. After each release, check both words on a page, a 301, and a 410 (the commands under Deploy).
+
+**The board page.** `/boardofdirectors` is for board members. It stays at its old address, as the map asks, but it is left out of the sitemap and carries its own `noindex, nofollow` (a meta tag on the page and a header in `vercel.json` for that path) on every host, after cutover too. Its links go to the board policies on Adobe Acrobat Sign and the board packet in a Google Drive folder. Those documents are yours to protect: anyone with the links can open them, so limit who can see the Drive folder and the signing form in Google and Adobe, not on this site.
+
 Search and sharing:
 
-- **Titles and canonicals.** Each page has its own title (60 characters at most), description, and canonical link.
-- **Sitemap.** `/sitemap-index.xml`, listed in `/robots.txt`.
+- **Titles and canonicals.** Each page has its own title (60 characters at most), description (155 characters at most, the main fact first), and canonical link.
+- **Sitemap.** `/sitemap-index.xml`, listed in `/robots.txt`. It leaves out the editor, the sign-in functions, the 410 page, and the board page.
 - **Structured data.** Every page carries NGO data: name, address, phone, tax ID, and logo.
-- **Share images.** Seven 1200 by 630 images, each with one of your photos of real people above a crimson band:
+- **Share images.** Seven 1200 by 630 images, each with one of your photos of real people above a crimson band, every face whole and at least 30px clear of the paint:
   - home and default: "Respite Care gives the gift of time to families."
   - family pages: "For families, start here"
   - care pages: specialized care
@@ -237,13 +251,14 @@ Search and sharing:
   - White is ground and text on color.
   - The slate blue `#7B92AC` isn't used, because white on it is only 3.2:1.
   - With "more contrast" on, crimson and navy deepen. Forced-colors mode hides the painted edges and gives buttons a border. Meaning never rests on color alone: links are underlined and buttons are labeled.
-- **Layout.** One container and one 12-column grid on every page. Photos run full bleed, never cut into shapes, and nothing is laid over a photo. Each band joins the next with a hand-painted brush edge in the band's own color, reaching into the photo above it only across floor, grass, or sky, never a face. Inner pages use one row shape: a light-and-bold heading in the first four columns and the words in the next eight, at one reading measure.
+- **Layout.** One container and one 12-column grid on every page. Photos run full bleed, never cut into shapes, and nothing is laid over a photo. Each band joins the next with a hand-painted brush edge in the band's own color, reaching into the photo above it only across floor, grass, or sky, never a face. Inner pages use one row shape. From 1320px wide, the light-and-bold heading takes the first five columns and stays in view (sticky) while its words scroll past in the other seven; below that, the heading sits above its words. Long lists (the FAQ, the Donate questions, the history, the memorial letter, and the block schedule) always put the heading above, at one reading measure, so no heading sits alone beside a tall list. Headings never break a word: each bold heading shrinks to fit its longest word in its column.
+- **Photos.** Every photo frame has a fixed shape (a wide 25:11 band, a 12:5 title photo, 3:2 or 4:3 on phones) with a minimum height, and each photo has its own focal point, so faces never sit in a strip the paint can reach. `check-faces.mjs` proves it at twelve screen sizes.
 - **Motion.** One: an edge marked to draw paints itself across the page in a single brush pass as it scrolls into view. It runs on the home page and nine inner pages. It's CSS only, on a registered `--pass` property and a `view()` timeline. It runs only where the browser supports scroll timelines and the visitor hasn't asked for less motion. Otherwise every edge is simply painted.
 - **Style board.** No idea is borrowed from the shared board. The brush edge is Respite Care's own: the current site already joins its sections with white brush strokes, and this build gives them the brand's colors. I considered "two colours, two jobs" and didn't use it. Crimson leads both the family path and giving on your site, and splitting them would have put a fifth color on the page.
 
 ## Fixed (brief section 8)
 
-- **The hero.** The home page opens on a photo with the words below it, never on it. Donate and the phone number are on the first screen of every page, phone included: the phone header puts the number and Donate on a second row.
+- **The hero.** The home page opens on a photo with the words below it, never on it. Donate and the phone number are on the first screen of every page, phone included: the phone header puts the number and Donate on a second row, and that row stays at the top of the screen as you scroll (the logo row scrolls away). Both are 48px tall, and the header keeps clear of a phone's notch.
 - **Our Team** is a real page, with staff and board from the 2024 to 2025 Impact Report.
 - **Events.** Past events show as past. Events move to Past by themselves, the menu names the Holiday Ball, Luncheon, and Colorado Gives Day pages without dates, and Colorado Gives Day switches its words after December 8.
 - **Numbers.** Where your pages disagree, the site uses one figure with its source and year. Children served is 163, from the 2024 to 2025 Impact Report, on Donate and Our financials, with 58,032 hours of child care, 5,692 volunteer hours, and 201 overnight stays. The conflicts are under Suggested edits.
@@ -285,26 +300,32 @@ Places where your pages disagree, read oddly, or look out of date. Your words st
 
 Plain labels I added, none of them facts. Change any of them.
 
-- **Heading pairs.** The light-and-bold heading pairs on inner pages that aren't your own phrases, such as "Thanks to generous donors, / OUR IMPACT", "Gifts of things: / IN-KIND DONATIONS", "Giving together: / EVENTS", "Questions about / GIVING", "Our / STAFF", "Every age, / EVERY DAY", "Built for / TODAY AND TOMORROW", "A community / EFFORT", "More than / JUST A BUILDING", and "To our community, / THANK YOU".
-- **New families steps.** "First, / Who we serve", "Then, / Fill out the form", "Next, / Talk with us", "Come and / See our home", and "Still have / Questions?".
-- **Donate FAQ questions.** "Is my donation tax-deductible?", "Do you accept gifts of items or services?", "How is my gift used?", "What is planned giving?", "Can I give stock or securities?", "Will my information be shared?", "Can I visit?", and "What is the Respite Giving Society?". The answers are your words.
+- **Heading pairs.** The light-and-bold heading pairs on inner pages that aren't your own phrases, such as "Thanks to generous donors, / OUR IMPACT", "Gifts of things: / IN-KIND DONATIONS", "Giving together: / EVENTS", "Questions about / GIVING", "Our / STAFF", "Every age, / EVERY DAY", "Built for / TODAY AND TOMORROW", "A community / EFFORT", "More than / JUST A BUILDING", and "To our community, / THANK YOU". After the design review, every heading I wrote is a statement, not a question: "Questions / AND ANSWERS" on New families (was "Still have / Questions?"), "Start as a / NEW FAMILY" on the FAQ (was "Ready to / START?"), "More ways / TO HELP" on the Lopez Luncheon page (was "Want to / DO MORE?"), "What we call a / THIRD-PARTY EVENT" on Host a fundraiser, and "See if Respite Care is / A GOOD FIT" on Contact us. Question headings that are your own words stay as you wrote them: "Have a Story to Tell?", "What is the Legacy Circle?", "Who can I invite?", and "Weren't able to join us?".
+- **New families steps.** "First, / Who we serve", "Then, / Fill out the form", "Next, / Talk with us", "Come and / See our home", and "Questions / and answers". Under the title, "Already enrolled?" with links to Family portal and Scheduling.
+- **Donate questions.** Each answer's heading is a short statement: "Tax deductions", "Gifts of items or services", "How your gift is used", "Planned giving", "Gifts of stock or securities", "Your information stays private", "Visiting Respite Care", and "The Respite Giving Society". The answers are your words.
 - **Footer and events.** The footer's "Open 24 hours, 7 days a week" and "Office: weekdays, 9:00AM to 5:00PM", shortened from your hours. Also the events lines "Coming up", "Past events", and "Nothing is on the calendar right now. Join the newsletter to hear about the next event."
 - **Colorado Gives Day after-text.** "Colorado Gives Day 2026 was December 8. Thank you to everyone who gave! You can still give through our Colorado Gives page any day of the year."
 - **Preview notes** on Donate now, Newsletter sign-up, and Contact us, and the line under every form button naming its host.
+- **Footer.** "Scheduling" added to the For families list, so enrolled families reach it from every page.
+- **Photo descriptions.** The screen-reader descriptions of the photos new to the site after the design review, such as "A girl and a volunteer hug and laugh together at Day Camp." None names anyone.
 - **Links and cards.** Link labels such as "Watch the video on YouTube", "How our care works", "Other ways to give", and "See activities", and the share-image lines.
 
 ## Judgment calls
 
 - **Home page length.** 425 visible words with the header, footer, and preview note (290 in the page itself), under the 450 limit. To get there, the second Enrichment paragraph (the Wilderness Camp week) left the home page. It's on Activities.
-- **Header.** Four links (Our care, Activities, Volunteer, Our home), the Menu for every other page, For families, the phone number, and Donate. Below 1280px the four links fold into the Menu. Below 768px the phone number and Donate get their own row, so both are on the first screen.
+- **Header.** Four links (Our care, Activities, Volunteer, Our home), the Menu for every other page, For families, the phone number, and Donate. Below 1280px the four links fold into the Menu. Below 768px the phone number and Donate get their own row, which stays at the top of the screen while the logo row scrolls away, so a parent can call or give from anywhere on a long page. Below 360px the logo shrinks and the word "Menu" is hidden (screen readers still hear it), so the header keeps two rows.
+- **Enrolled families.** "For families" still opens New families, the page for families who are new. Its title band now has an "Already enrolled?" line with Family portal and Scheduling, one tap from the header.
 - **Donate goes to `/donatenow` on respitecareinc.org,** the page with the live Bloomerang form, not straight to Bloomerang. That's the address your own buttons use, and the crawl has no Bloomerang form URL.
 - **PDFs redirect.** The three PDFs in the map aren't in the crawl, so they redirect to their pages instead of serving a file I don't have.
-- **Group photos.** Group photos stay out of full-width bands where the painted edges would cross a row of faces. The Wilderness Camp group photo was swapped for the wheelchair trail photo on Activities and for the building aerial on New families. Every title photo's crop was checked at 1440, 1024, and 390 so the paint stays below the faces.
+- **Faces first.** Paint never covers a face and no crop cuts one, at any screen size (`check-faces.mjs`, twelve sizes from 1920 by 1080 to 320 by 568). Where a photo couldn't pass at every size, it moved: close-ups became photos in the reading column, shown whole, and wider photos took the title and band spots. The five donor pages (Respite Ball, Luncheon, Giving Society, Tax credit, and Legacy Circle) each gained one photo in the column.
+- **Faces over the laptop fold.** The design review asked for the title band's button near 700px on a 1366 by 768 laptop, and also for title photos tall enough that no face is cut or painted over. Those two pull against each other, and the faces won. The title photo keeps a 12:5 frame at least 420px tall, so on inner pages the button sits below the first screen of a laptop (about 930 to 1180px down at 1280 by 720 and 1366 by 768). The band's top padding is tighter and the lede runs nine columns wide, so the band is as short as it can be. The header's For families, phone number, and Donate stay on screen at all times, and on the home page the button is on the first screen (689px at 1280 by 720).
+- **Repeated photos.** Most pages now have their own title photo. A few photos still appear on two pages because each fits only a few spots: the building aerial (Our home and Tour), the grand opening lobby tour (Seeds of Gratitude and New families), the garden shed volunteers (Host a fundraiser and Volunteer), and the Wilderness Camp wheelchair photo (the home page and Donate).
 - **Events.** The three 2026 events (Luncheon, Holiday Ball, Colorado Gives Day) are in the editor, and all three are past as of December 13, 2026, so Donate shows them under Past and the home page's Coming up slot is hidden.
 - **Our Team** names people and roles only. The Impact Report has no photos or bios.
 - **Campaign page** is kept, as the map asks, as a thank-you. Its donate links to the closed campaign forms are gone.
 - **Forms on your own domain** become "call or email" until you connect a form service, rather than a form that posts to a service nobody has set up.
 - **YouTube** is linked, not embedded, to keep third-party scripts off the site.
 - **Tap targets** are at least 48 by 48px everywhere, including links that stand alone in a list or a contact line. Links inside a sentence are exempt, as WCAG allows.
-- **Long email addresses** wrap at any character on narrow screens so they never run off the page.
+- **Long email addresses** wrap at any character on narrow screens so they never run off the page. Headings and buttons never do: their words stay whole.
+- **Small text.** Content text is at least 18px: staff roles, figure labels, source lines, notes, and the footer's address, hours, and preview note. Montserrat Light (300) is used only at display sizes, about 28px and up. Below that, the lead-in of a heading is 400.
 - **The framework setting** on the Vercel project was "Other". I set it to Astro, matching the earlier Elf Days projects, so `vercel build` reads the adapter's output.

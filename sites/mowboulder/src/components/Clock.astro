@@ -1,0 +1,31 @@
+---
+// The plate clock: a plate drawn as a clock face, its window marked in green.
+// With sweep, the fork moves through the window as the page scrolls (CSS
+// only, global.css). Without it, or with reduced motion, it stands at noon.
+interface Props { open?: string; close?: string; sweep?: boolean; title: string; id: string }
+const { open = '10:45', close = '12:45', sweep = false, title, id } = Astro.props;
+const hours = (t: string) => { const [h, m] = t.split(':').map(Number); return (h % 12) + m / 60; };
+const start = hours(open);
+let length = hours(close) - start;
+if (length <= 0) length += 12;
+const rotate = start * 30 - 90;
+const arc = `${length * 30} ${360 - length * 30}`;
+const ticks = Array.from({ length: 12 }, (_, i) => i * 30);
+---
+<svg class:list={['dial', { sweep }]} viewBox="0 0 400 400" role="img" aria-labelledby={id}>
+  <title id={id}>{title}</title>
+  <circle cx="200" cy="200" r="197" class="dial-plate" />
+  <circle cx="200" cy="200" r="186" class="dial-ring" />
+  <circle cx="200" cy="200" r="173" class="dial-ring" />
+  <circle cx="200" cy="200" r="160" class="dial-ring" />
+  <circle cx="200" cy="200" r="134" class="dial-track" pathLength="360" stroke-dasharray={arc} transform={`rotate(${rotate} 200 200)`} />
+  <circle cx="200" cy="200" r="134" class="dial-window" pathLength="360" stroke-dasharray={arc} transform={`rotate(${rotate} 200 200)`} />
+  <g class="dial-ticks">
+    {ticks.map((r) => <line x1="200" y1="88" x2="200" y2="110" transform={r ? `rotate(${r} 200 200)` : undefined} />)}
+  </g>
+  <g class="dial-hand">
+    <path transform="translate(0 22)" d="M184 64a2.5 2.5 0 0 1 5 0V92h4V64a2.5 2.5 0 0 1 5 0V92h4V64a2.5 2.5 0 0 1 5 0V92h4V64a2.5 2.5 0 0 1 5 0V100C216 110 206 114 206 124V196a6 6 0 0 1-12 0V124C194 114 184 110 184 100Z" />
+    <circle cx="200" cy="200" r="13" />
+  </g>
+  <circle cx="200" cy="200" r="4.5" class="dial-pin" />
+</svg>

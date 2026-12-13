@@ -1,0 +1,60 @@
+---
+import Page from '../../layouts/Page.astro';
+import Row from '../../components/Row.astro';
+import Section from '../../components/Section.astro';
+import Clock from '../../components/Clock.astro';
+import { site, places, tel, mail, say, span } from '../../lib/site';
+const { cafe } = places;
+const review = 'https://boulderweekly.com/food/boulders-best-lunch-deal-eat-well-cafe-7-99-special/';
+---
+<Page title="Boulder lunch at the Eat Well Café" heading="The Eat Well Café is open for lunch!" description="Open to the public in Boulder for lunch, menu includes daily entrees, sandwiches, wraps, soups, salads, and desserts. Benefits Meals on Wheels of Boulder."
+  photo="cafe-mural-room" pos="50% 50%"
+  lede={`Featuring delicious food at great prices, the Eat Well Café is located at ${cafe.where}. Open ${cafe.days}, ${span(cafe)}.`}>
+  <Fragment slot="actions"><a class="btn btn-ink" href={cafe.monthMenu}>{cafe.monthMenuLabel}</a><a class="text-link" href={cafe.dailyMenu}>Daily Menu</a></Fragment>
+  <div class="page-aside has-clock" slot="aside">
+    <Clock open={cafe.open} close={cafe.close} id="dial-cafe" title={`A clock drawn as a plate, with lunch from ${span(cafe)} marked in green.`} />
+    <p class="clock-caption">Lunch <strong>{span(cafe).replace(/ /g, ' ').replace(' to ', ' to ')}</strong>, {cafe.days}, at <a href={cafe.map}>{cafe.street}</a></p>
+  </div>
+  <Section>
+    <Row label="Nutritious, Delicious, and Affordable!" photo="cafe-group-lunch">
+      <h3>All ages and appetites are welcome.</h3>
+      <p>Meals on Wheels of Boulder’s café, home of the full meal deal.</p>
+      <p>For {cafe.price} you can enjoy:</p>
+      <ul><li>{cafe.deal}</li></ul>
+      <p>We also have:</p>
+      <ul>
+        <li>Custom paninis and sandwiches are available.</li>
+        <li>Entrée Salads: create your own salads!</li>
+        <li>Side salads, soups, and wonderful desserts.</li>
+      </ul>
+    </Row>
+    <Row label="The menu" photo="cafe-diner-with-lunch" tall>
+      <p>You can see the Eat Well Café’s <a href={cafe.dailyMenu}>full menu here</a>, but please note that this menu might change as the café develops! Lunch is served and is open to the public from {span(cafe)}.</p>
+      <p>New! You can also purchase our Think Goodness Foods <a href="/boulder-corner-niche-market/quiche/">Quiches</a>, <a href="/boulder-corner-niche-market/fruit-pies/">Pies</a> and <a href="/boulder-corner-niche-market/soup/">Soups</a> at the Café!</p>
+      <ul class="link-list">
+        <li><a href={cafe.monthMenu}>{cafe.monthMenuLabel} (PDF)</a></li>
+        <li><a href={cafe.dailyMenu}>Daily Menu (PDF)</a></li>
+      </ul>
+    </Row>
+    <Row label="Write-In Winner: Best Business Lunch 2025">
+      <p class="link-line"><a href={review}>Read our review by John Lehndorff, food critic of the Boulder Weekly.</a></p>
+    </Row>
+  </Section>
+  <section class="section g-paper" aria-label="What a customer says">
+    <div class="grid">
+      <ul class="quotes"><li class="quote"><figure><blockquote><p>“This café is the best-kept secret in Boulder!”</p></blockquote></figure></li></ul>
+    </div>
+  </section>
+  <Section>
+    <Row label={`Meet the Manager: ${cafe.manager}`}>
+      <p>Sara’s family moved to Boulder in 2013. She has a degree in Zoology and has done behavior studies and zookeeping work at the Dallas Zoo for many years. She took time off to care for parents and to raise her son. Sara has done a lot of volunteer work, including holding the presidency of a women’s organization (Hadassah) and has worked at EFAA as a volunteer for 5 year. When the pandemic hit, EFAA asked her to be a temporary essential worker in the food bank. She did this work for over a year, until they went back to a volunteer format. Sara discovered how much she missed working and wanted to find a good, charitable organization to work for. She brings her many years of working with volunteers at the Dallas Zoo, Hadassah and EFAA to her position as the Café Manager at the Eat Well Café, and she is enjoying the work immensely.</p>
+      <p>Contact: <a href={mail(cafe.managerEmail)}>{cafe.managerEmail}</a>, <a href={tel(cafe.phone)}>{cafe.phone}</a></p>
+    </Row>
+    <Row label="Meet the Chef: Gina Muller">
+      <p>Gina is happy to be at the Eat Well Café creating creative meals for the community.</p>
+    </Row>
+    <Row label="Interested in volunteering at the Eat Well Café?" photo="cafe-volunteers">
+      <p>We are looking for volunteers to help in the Eat Well Café! If you are interested in volunteering, please see the positions listed on the <a href="/volunteer/#opportunities">volunteer page</a>. Questions about volunteering at the Eat Well Café? Contact Kelley at <a href={mail(site.volunteerEmail)}>{site.volunteerEmail}</a> or call <a href={tel(site.volunteerPhone)}>{say(site.volunteerPhone)}</a>.</p>
+    </Row>
+  </Section>
+</Page>

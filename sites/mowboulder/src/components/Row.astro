@@ -1,0 +1,14 @@
+---
+// One row on the ten-column grid: a heavy rule, the label in columns 1 to 3,
+// the words beside it, and an optional photo in columns 7 to 10, all sharing
+// one top edge.
+import Photo from './Photo.astro';
+interface Props { label?: string; num?: string; id?: string; photo?: string; pos?: string; tall?: boolean; as?: 'li' | 'div'; level?: 'h2' | 'h3' }
+const { label, num, id, photo, pos, tall = false, as: Tag = 'li', level = 'h2' } = Astro.props;
+const Heading = level;
+---
+<Tag class:list={['row', { 'has-media': photo }]} id={id}>
+  {(label || num) && <Heading class="row-label">{num && <span class="num">{num}</span>}{label}</Heading>}
+  <div class="row-body"><slot /></div>
+  {photo && <Photo name={photo} class:list={['row-media', { tall }]} pos={pos} />}
+</Tag>

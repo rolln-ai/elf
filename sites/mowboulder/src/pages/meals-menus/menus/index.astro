@@ -1,0 +1,81 @@
+---
+import Page from '../../../layouts/Page.astro';
+import Row from '../../../components/Row.astro';
+import Section from '../../../components/Section.astro';
+import CallBand from '../../../components/CallBand.astro';
+import { menuMonths, weeksOf, short } from '../../../lib/menu';
+import { denverNow, monthName } from '../../../lib/dates';
+import { site, tel, say } from '../../../lib/site';
+// The current month and anything after it; the most recent month if every one has passed.
+const months = await menuMonths();
+const thisMonth = denverNow().slice(0, 7);
+const ahead = months.filter((m) => m.month >= thisMonth);
+const shown = ahead.length ? ahead : months.slice(-1);
+const today = denverNow().slice(0, 10);
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const mes = (ym: string) => { const m = MESES[Number(ym.slice(5, 7)) - 1]; return m[0].toUpperCase() + m.slice(1); };
+---
+<Page title="Menus" description="This month’s home-delivered meal menu from Meals on Wheels of Boulder, day by day, with the menus in English and Spanish."
+  lede="Meals on Wheels of Boulder crafts every meal to be healthy and well-balanced, using premium, fresh ingredients." photo="meal-tray-bowtie-pasta" pos="50% 50%">
+  {shown.map((m) => (
+    <section class="section g-noon menu" aria-labelledby={`m-${m.month}`}>
+      <div class="grid">
+        <div class="menu-head">
+          <h2 id={`m-${m.month}`}>{m.title || monthName(m.month)}</h2>
+          <p class="menu-week">Home delivered meals</p>
+        </div>
+        <ol class="month">
+          {weeksOf(m.month, m.days).map((w) => (
+            <li class="month-week">
+              <h3 class="visually-hidden">Week of {monthName(w.monday.slice(0, 7)).split(' ')[0]} {Number(w.monday.slice(8))}</h3>
+              <ol class="week">
+                {w.slots.map((s) => 'blank' in s ? <li class="blank" aria-hidden="true"></li> : (
+                  <li data-day={s.date} class:list={{ 'is-today': s.date === today }} aria-current={s.date === today ? 'date' : undefined}>
+                    <span class="day">{short(s.date)} <b>{Number(s.date.slice(8))}</b> <span class="today-tag" hidden={s.date !== today}>Today</span></span>
+                    <span class="dish">{s.dish}{s.dishEs && <span class="dish-es" lang="es">{s.dishEs}</span>}{s.note && <span class="dish-note">{s.note}</span>}</span>
+                  </li>
+                ))}
+              </ol>
+            </li>
+          ))}
+        </ol>
+        {m.questions && <p class="menu-foot">{m.questions}</p>}
+      </div>
+    </section>
+  ))}
+  <Section>
+    {shown.map((m) => (
+      <Row label="Daily Menus in English" id="english">
+        <h3>{monthName(m.month).split(' ')[0]}</h3>
+        <ul class="link-list">
+          {m.pdfEn && <li><a href={m.pdfEn}>Home delivered meals (PDF)</a></li>}
+          {m.tidbitsEn && <li><a href={m.tidbitsEn}>Tasty Tidbits (PDF)</a></li>}
+        </ul>
+        <p>For more information on the Eat Well Café, please see our <a href="/eat-well-cafe-boulder-lunch/">Café page</a>.</p>
+      </Row>
+    ))}
+    {shown.map((m) => (
+      <Row label="Menús Diarios en Español" id="espanol">
+        <div lang="es">
+          <h3>{mes(m.month)}</h3>
+          <ul class="link-list">
+            {m.pdfEs && <li><a href={m.pdfEs}>Comidas entregadas a casa (PDF)</a></li>}
+            {m.tidbitsEs && <li><a href={m.tidbitsEs}>Tasty Tidbits: Cositas Sabrosas (PDF)</a></li>}
+          </ul>
+        </div>
+      </Row>
+    ))}
+  </Section>
+  <Section ground="paper">
+    <Row label="Prioritizing Healthy Meals and Quality Ingredients" photo="meal-tray-chicken">
+      <p>Meals on Wheels of Boulder crafts every meal to be healthy and well-balanced, using premium, fresh ingredients. Each meal has protein, vegetables, and carbohydrates, usually featured in an entrée, vegetable, salad, and dessert. Every meal is nutritionally balanced to provide a strong foundation for meeting the day’s caloric and nutritional needs.</p>
+    </Row>
+    <Row label="Offering Frozen Options for Weekends and Holidays">
+      <p>Weekday deliveries aren’t enough support for many of our clients. Because of this, we offer frozen meals for the weekend, which are delivered with the final weekday meal. Just like our fresh meals, our frozen meals are made with premium ingredients and are nutritionally balanced. Meals on Wheels of Boulder will also deliver an extra, frozen meal to anyone who needs one on the few holidays for which we are closed.</p>
+    </Row>
+    <Row label="Catering to Custom Diets and Serving Varied Food" photo="chefs-cooking">
+      <p>Not only are our meals made from high-quality ingredients, but we pride ourselves on featuring a wide variety of dishes from many different cuisines and culinary traditions. In addition, our professionally-trained chefs can easily customize meals to fit dietary restrictions including low-gluten, vegetarian, low-fat, low-sodium, and more. If you have a question about your particular dietary restriction, please call <a href={tel(site.phone)}>{say(site.phone)}</a>.</p>
+    </Row>
+  </Section>
+  <CallBand />
+</Page>

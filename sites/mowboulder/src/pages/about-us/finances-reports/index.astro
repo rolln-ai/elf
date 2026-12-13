@@ -1,0 +1,17 @@
+---
+import Page from '../../../layouts/Page.astro';
+import Row from '../../../components/Row.astro';
+import Section from '../../../components/Section.astro';
+import { doc } from '../../../lib/site';
+const reports = [['2025', '2026/06/Annual-Report-2025-Final-3.pdf'], ['2024', '2025/06/Annual-Report-2024-Final-2.pdf'], ['2023', '2024/08/Annual-Report-2023-Final-2.pdf'], ['2022', '2023/06/Annual-Report-2022-LowRes.pdf'], ['2021', '2022/06/Annual-Report-2021.pdf']];
+---
+<Page title="Finances and reports" heading="Finances & Reports" description="Annual reports from Meals on Wheels of Boulder, 2021 to 2025, as PDFs."
+  crumb={{ href: '/about-us/', label: 'About us' }}>
+  <Section>
+    <Row label="Annual Reports" photo="kitchen-loading-hot-meals">
+      <ul class="link-list">
+        {reports.map(([y, f]) => <li><a href={doc(f)}>See a PDF of our {y} Annual Report.</a></li>)}
+      </ul>
+    </Row>
+  </Section>
+</Page>

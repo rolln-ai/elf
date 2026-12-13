@@ -1,0 +1,73 @@
+---
+import Page from '../../layouts/Page.astro';
+import Row from '../../components/Row.astro';
+import Section from '../../components/Section.astro';
+import { mail, doc } from '../../lib/site';
+const francea = 'Francea@mowboulder.org';
+const faq = [
+  ['Isn’t a legacy gift something I should consider doing later in life?', 'It is never too early to establish a legacy. More and more people are taking action much earlier to ensure their assets are distributed according to their values.'],
+  ['What if my circumstances change?', 'You may change or revoke your gift at any time as circumstances change. We do ask that you keep us informed of these changes.'],
+  ['Are there any tax benefits from making a legacy gift?', 'You will need to consult an advisor for full information. Most of the time if your estate is subject to estate tax, a legacy gift to Meals on Wheels of Boulder may entitle your estate to an estate tax charitable deduction for the amount donated and reduces the amount of tax your estate must pay. There may also be tax benefits if your legacy gift is from your retirement plan or IRA. Please consult with your advisor on these various options.'],
+];
+const members = 'Dorothy M. Cruthers, Judith S. Gillen, James B. Gould, Gracia Hibbard, Bernice B. Holic, Betty Janule, Dr. David M. Kerns, Robert A. Kerson, Harold Lang, J.P. LaSalle, Gerald D. Mordhorst, Althea M. Partch, Janice M. Richardson, Sally C. Sandoe, Nancy Jane Blewett Tyler, Helen Bernice Udick'.split(', ');
+---
+<Page title="Legacy Society" heading="Meals on Wheels of Boulder Legacy Society" description="Leave your legacy by joining the Meals on Wheels of Boulder Legacy Society: gifts in a will or trust, beneficiary designations, real estate, stock, and more." band="give"
+  lede="Leave your legacy by joining the Meals on Wheels of Boulder Legacy Society." crumb={{ href: '/give/', label: 'Give' }}>
+  <div class="page-aside" slot="aside">
+    <p class="aside-label">Questions about legacy giving?</p>
+    <p class="aside-small">Please contact Francea Phillips: <a href={mail(francea)}>{francea}</a></p>
+  </div>
+  <Section>
+    <Row label="Your legacy gift" photo="volunteer-client-selfie-garden">
+      <p>Your legacy gift is a donation made to Meals on Wheels of Boulder to ensure our mission will continue long into the future and beyond.</p>
+      <p>Legacy gifts can have the potential to supply Meals on Wheels of Boulder with meaningful funds for years to come while honoring you and your legacy, a gift you are bestowing to our community.</p>
+      <p>Find out more about how to get started on your Free Will.</p>
+    </Row>
+    <Row label="How do I participate?">
+      <p>There are many ways you can leave a legacy gift to Meals on Wheels of Boulder:</p>
+      <ul>
+        <li>Make a gift in your will or trust.</li>
+        <li>Designate Meals on Wheels of Boulder as a beneficiary by a specific amount or percentage of your retirement account, life insurance policy, annuity or pension.</li>
+        <li>Make a gift through a charitable trust or family foundation.</li>
+        <li>Donate real estate or appreciated stock to Meals on Wheels of Boulder.</li>
+        <li>Gift Meals on Wheels of Boulder through a Charitable Gift Annuity or Remainder Trust.</li>
+      </ul>
+    </Row>
+    <Row label="What steps do I take?">
+      <ol>
+        <li>Decide on how you would like to leave your legacy gift.</li>
+        <li>Complete the <a href={doc('2023/03/Legacy-Gift-Letter-of-Intent.pdf')}>Intent Form</a>.</li>
+        <li>Make an appointment with your attorney, estate planner, financial advisor, or other allied professional to discuss options.</li>
+        <li><a href={mail(francea, 'Legacy gift')}>Contact us</a> to discuss the finalization of your gift.</li>
+        <li>Join our Legacy Society to be recognized for your legacy gift.</li>
+      </ol>
+    </Row>
+    <Row label="What difference will I make?">
+      <p>A legacy lasts forever and will:</p>
+      <ul>
+        <li>Ensure Meals on Wheels of Boulder’s mission continues for future generations.</li>
+        <li>Bring future support to the Boulder community, a value which you cherish.</li>
+        <li>Convey your commitment to helping your neighbors and your community.</li>
+        <li>Serve as an example to others to also leave a legacy.</li>
+      </ul>
+    </Row>
+  </Section>
+  <Section title="Frequently Asked Questions" id="faq" ground="paper">
+    {faq.map(([q, a]) => <Row label={q} level="h3"><p>{a}</p></Row>)}
+  </Section>
+  <Section>
+    <Row label="For your information">
+      <ul class="link-list">
+        <li><a href={doc('2023/03/Legacy-Society-Bi-Fold-Brochure.pdf')}>Legacy Society Brochure (PDF)</a></li>
+        <li><a href={doc('2023/03/MOW-SAMPLE-BEQUEST-LANGUAGE.pdf')}>Sample Bequest Language (PDF)</a></li>
+        <li><a href={doc('2023/03/Legacy-Gift-Letter-of-Intent.pdf')}>Legacy Gift Letter of Intent (PDF)</a></li>
+        <li><a href="https://www.freewill.com/learn/3-reasons-to-make-a-will-this-make-a-will-month">Three Reasons Why for Creating Your Free Will (and How)</a></li>
+      </ul>
+    </Row>
+    <Row label="Please Join These Legacy Society Members">
+      <ul class="link-list two names">
+        {members.map((m) => <li>{m}</li>)}
+      </ul>
+    </Row>
+  </Section>
+</Page>

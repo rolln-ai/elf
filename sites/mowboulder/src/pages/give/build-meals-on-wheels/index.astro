@@ -1,0 +1,33 @@
+---
+import Page from '../../../layouts/Page.astro';
+import Row from '../../../components/Row.astro';
+import Section from '../../../components/Section.astro';
+import { site, tel, say } from '../../../lib/site';
+const mortgage = 'https://mowboulder.salsalabs.org/Debtcancellationcampaign';
+---
+<Page title="Build Meals on Wheels of Boulder" description="Help Meals on Wheels of Boulder pay off the mortgage on its home at 3701 Canfield St., or order a commemorative patio brick." band="give" photo="building-exterior" pos="50% 45%"
+  heading="Help Us Build for the Future!" lede="On May 1, 2020, we moved into our new home!" crumb={{ href: '/give/', label: 'Give' }}>
+  <Fragment slot="actions"><a class="btn btn-ink" href={mortgage}>Donate Today</a></Fragment>
+  <div class="page-aside" slot="aside">
+    <p class="aside-label">Our address is:</p>
+    <p class="aside-small">{site.street}<br />{site.city}, {site.region} {site.zip}</p>
+    <p class="aside-label aside-gap">Our phone number is:</p>
+    <a class="aside-big" href={tel(site.phone)}>{say(site.phone)}</a>
+  </div>
+  <Section>
+    <Row label="Build Meals on Wheels of Boulder" photo="ice-cream-social">
+      <p>Our new home serves the nutrition and well-being needs of a growing number of aging adults and those with chronic illnesses, severe disabilities, and injuries well into the future.</p>
+      <p>Although we are in our new building, we are still fundraising for paying off our mortgage.</p>
+      <p>Please consider making a donation in any amount towards our mortgage cancellation campaign.</p>
+      <div class="actions"><a class="btn btn-ink" href={mortgage}>Donate Today</a></div>
+    </Row>
+    <Row label="Join us in our Patio Brick Campaign!" photo="patio-brick">
+      <p>We are inviting our supporters to purchase a commemorative brick, a great tribute to those you choose to honor.</p>
+      <p>These personalized, engraved bricks will be placed in a design around the patio space outside our building. Your brick will become a permanent part of our new home.</p>
+      <div class="actions"><a class="btn btn-ink" href="https://www.bricksrus.com/donorsite/mowboulder">Order a brick now!</a></div>
+    </Row>
+    <Row label="Please help us reach our goal.">
+      <div class="actions"><a class="btn btn-ink" href={`${mortgage}/index.html`}>Donate Any Amount Here</a></div>
+    </Row>
+  </Section>
+</Page>

@@ -1,0 +1,22 @@
+---
+import Page from '../../layouts/Page.astro';
+import Row from '../../components/Row.astro';
+import Section from '../../components/Section.astro';
+import { mail } from '../../lib/site';
+import press from '../../lib/press.json';
+---
+<Page title="Press" description="Press releases and news coverage of Meals on Wheels of Boulder. For press inquiries, contact Shoshana Fanizza at 720-780-3382." crumb={{ href: '/about-us/', label: 'About us' }}>
+  <div class="page-aside" slot="aside">
+    <p class="aside-label">For Press Inquiries, contact Shoshana Fanizza</p>
+    <a class="aside-big" href="tel:+17207803382">720-780-3382</a>
+    <p class="aside-small"><a href={mail('shoshana@mowboulder.org')}>shoshana@mowboulder.org</a></p>
+  </div>
+  <Section>
+    <Row label="Press Releases">
+      <ul class="link-list">{press.releases.map((r) => <li><a href={r.href}>{r.title} (PDF)</a></li>)}</ul>
+    </Row>
+    <Row label="News">
+      <ul class="news">{press.news.map((n) => <li><a href={n.href}>{n.title}</a> <span>{n.outlet}</span></li>)}</ul>
+    </Row>
+  </Section>
+</Page>

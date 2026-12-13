@@ -140,6 +140,7 @@ const html = `<!doctype html>
   <p class="kicker">Elf Days, Day 13, December 13, 2026</p>
   <h1>Meals on Wheels Boulder: homepage concepts</h1>
   <p>Each concept was designed by a different AI model from the same brief, using only Meals on Wheels Boulder's own words, facts, and photos. They are working prototypes of the homepage only. Pick one and it becomes the full site.</p>
+  <p>The ideas differ, but four of the five open on the same mission headline, and three (Opus, Gemini, and Muse) lead with the same snowy doorstep photo. GPT is the only one with a different first screen.</p>
   <p>Live site today: <a href="https://mowboulder.org/">mowboulder.org</a>. Brief: <a href="https://github.com/rolln-ai/elf/blob/${BRANCH}/sites/mowboulder/docs/brief.md">sites/mowboulder/docs/brief.md</a>.</p>
   <div class="before">
     <img class="d" src="shots/before-desktop-first.webp" width="1440" height="900" alt="The current mowboulder.org homepage at desktop width: the logo, an all-caps menu, and a Donate Now button above a carousel of plated pasta, salad, and soup, with the headline Bringing Health and Humanity to the Table in a white box over the food, four colored buttons below, and a cookie banner along the bottom">

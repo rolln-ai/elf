@@ -1,0 +1,27 @@
+---
+import Page from '../../../layouts/Page.astro';
+import Row from '../../../components/Row.astro';
+import Section from '../../../components/Section.astro';
+import MarketVisit from '../../../components/MarketVisit.astro';
+import { places } from '../../../lib/site';
+const flavors = ['Apple & Dutch Apple', 'Cherry', 'Seasonal Peach Pie (August)', 'Signature Pie: Cherry Almond Crumble', 'Blueberry', 'Strawberry-rhubarb', 'Seasonal Pumpkin Pie (November)'];
+---
+<Page title="Fruit pies" description="Think Goodness Foods fruit pies from The Niche Market at Meals on Wheels of Boulder, ready to bake at home. 100% of the proceeds benefit Meals on Wheels of Boulder." photo="fruit-pie" pos="50% 50%"
+  crumb={{ href: '/boulder-corner-niche-market/', label: 'The Niche Market' }} lede="Delicious pies ready to be baked and enjoyed at home.">
+  <MarketVisit slot="aside" />
+  <Section>
+    <Row label="Think Goodness pies" photo="pie-volunteers" tall>
+      <p>From the kitchen of Meals on Wheels of Boulder, our social mission venture Think Goodness Foods is proud to present: fruit pies!</p>
+      <p>There are several varieties to choose from, so you can be sure to find a favorite.</p>
+      <p>With each Think Goodness pie sold, 100% of the proceeds benefit Meals on Wheels of Boulder.</p>
+    </Row>
+    <Row label="Flavors">
+      <ul class="flavors">{flavors.map((f) => <li>{f}</li>)}</ul>
+      <p>Pick up our pies by visiting The Niche Market today! Think Goodness Foods products are available year-round. Meals on Wheels of Boulder, 3701 Canfield St., Boulder, CO 80301. Cost is just {places.market.piePrice}.</p>
+    </Row>
+    <Row label="Pie Heating Instructions" id="heating">
+      <p>For a full-sized pie: Preheat oven to 400 degrees F. Place FROZEN pie on foil lined cookie sheet to catch any run over from juice. Cook at 400 degrees for 30 minutes and then reduce heat to 350 degrees for approximately 35 to 45 minutes. Continue to check crust to be sure it doesn’t become too dark.</p>
+      <p>For a 6 inch pie: Preheat oven to 350 degrees F. Place FROZEN 6” pie on baking sheet. Bake 40 to 45 minutes.</p>
+    </Row>
+  </Section>
+</Page>

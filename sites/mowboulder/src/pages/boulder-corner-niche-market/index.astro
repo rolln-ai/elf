@@ -1,0 +1,36 @@
+---
+import Page from '../../layouts/Page.astro';
+import Row from '../../components/Row.astro';
+import Section from '../../components/Section.astro';
+import MarketVisit from '../../components/MarketVisit.astro';
+import { places, mail } from '../../lib/site';
+const { market } = places;
+---
+<Page title="The Niche Market, your Boulder corner market" heading="The Niche Market: Your Boulder Corner Market" description="A Boulder corner market at Meals on Wheels of Boulder focusing on local favorites. All proceeds support our mission. Shop for good!"
+  photo="niche-market-storefront" pos="50% 55%"
+  lede="Open to the public! A social venture: 100% of proceeds benefit Meals on Wheels of Boulder. The Niche Market is located at 3701 Canfield St.">
+  <MarketVisit slot="aside" />
+  <Section>
+    <Row label="Focusing on convenience with style!" photo="niche-market-cashier" tall>
+      <p>The Niche Market is your Boulder neighborhood corner market!</p>
+      <p>This little corner grocery is located on {market.where}. More inventory and items are added daily.</p>
+      <p>The Niche Market offers many convenience items, Grab & Go fare for breakfast, lunch, and dinner, as well as our delicious Think Goodness Foods™ <a href="quiche/">quiches</a>, homemade <a href="soup/">soups</a>, <a href="fruit-pies/">fruit pies</a>, and more! The focus is on convenience to make your life easier with a variety of quick, easy, and tasty food choices. We pride ourselves on carrying some of the best local favorites too.</p>
+      <p>The Niche Market is a social venture for Meals on Wheels of Boulder. This means 100% of proceeds benefit Meals on Wheels of Boulder, so you know your purchases are making a difference. Shop for good.</p>
+      <p>Visit today! Please reach out to our team at <a href={mail(market.email)}>{market.email}</a> with any questions.</p>
+    </Row>
+    <Row label="Think Goodness Foods" photo="quiche-salad-plate" tall>
+      <ul class="link-list">
+        <li><a href="/boulder-corner-niche-market/quiche/">Quiche</a></li>
+        <li><a href="/boulder-corner-niche-market/soup/">Soup</a></li>
+        <li><a href="/boulder-corner-niche-market/fruit-pies/">Fruit pies</a></li>
+      </ul>
+    </Row>
+    <Row label="Special Promotions">
+      <p>Find out about new featured products and grab & go items, special events and promotions, and special discounts.</p>
+    </Row>
+    <Row label="The Niche Market has gift cards!">
+      <p>Give your loved ones a Niche Market gift card for special occasions and for this holiday season. You can give the gift of delicious food and do good at the same time! The Niche Market has a variety of snacks, Grab & Go, and convenience items, as well as our delicious Think Goodness Foods pies, soups, and quiches. All proceeds go to Meals on Wheels of Boulder, so you know that every purchase is helping feed your neighbors in need.</p>
+      <p>Come pick up your gift cards in The Niche Market today! Questions? Please reach out: <a href={mail(market.email)}>{market.email}</a>.</p>
+    </Row>
+  </Section>
+</Page>

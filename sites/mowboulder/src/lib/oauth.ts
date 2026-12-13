@@ -44,7 +44,7 @@ export function oauthConfig(host = '') {
   const clientId = env('GITHUB_CLIENT_ID');
   const clientSecret = env('GITHUB_CLIENT_SECRET');
   const scope = oauthScope();
-  // Sign-in stays off until CMS_REPO names St. Francis Center's own repository, so an
+  // Sign-in stays off until CMS_REPO names Meals on Wheels of Boulder's own repository, so an
   // app can never be pointed at the placeholder repository by mistake.
   const repo = env('CMS_REPO');
   // More locks, so credentials alone can never switch sign-in on: CMS_SIGN_IN
@@ -105,7 +105,7 @@ export async function tokenReach(token: string, fetcher: typeof fetch = fetch): 
   const get = async (path: string) => {
     const res = await fetcher(`https://api.github.com${path}`, {
       signal: AbortSignal.timeout(10_000),
-      headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'stfrancis-cms-sign-in' },
+      headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'mowboulder-cms-sign-in' },
     });
     if (!res.ok) throw new Error(`GitHub answered ${res.status} for ${path.split('?')[0]}`);
     return res.json() as Promise<Record<string, unknown>>;

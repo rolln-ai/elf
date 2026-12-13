@@ -1,0 +1,24 @@
+---
+import Page from '../../layouts/Page.astro';
+import { allPosts, hrefOf, summary, when } from '../../lib/posts';
+const posts = await allPosts();
+const years = [...new Set(posts.map((p) => p.data.month.slice(0, 4)))];
+---
+<Page title="Blog" description="News, stories, and events from Meals on Wheels of Boulder." photo="morning-prep-line" pos="50% 40%">
+  <section class="section">
+    <div class="grid">
+      <div class="years">
+        {years.map((y) => (
+          <section class="year" aria-labelledby={`y${y}`}>
+            <h2 id={`y${y}`}>{y}</h2>
+            <ul class="post-list">
+              {posts.filter((p) => p.data.month.startsWith(y)).map((p) => (
+                <li><a href={hrefOf(p)}>{p.data.title}</a><p>{when(p)}. {summary(p, 140)}</p></li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+</Page>

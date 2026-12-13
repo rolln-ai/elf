@@ -1,0 +1,32 @@
+---
+import Page from '../../layouts/Page.astro';
+import Row from '../../components/Row.astro';
+import Section from '../../components/Section.astro';
+import { site, places, tel, mail, say } from '../../lib/site';
+---
+<Page title="Contact us" heading="Contact Us" description={`Call ${say(site.phone)} or email ${site.email} with any questions. Meals on Wheels of Boulder, ${site.street}, Boulder, CO ${site.zip}.`}
+  photo="building-exterior" pos="50% 45%">
+  <div class="page-aside" slot="aside">
+    <p class="aside-label">Phone</p>
+    <a class="aside-big" href={tel(site.phone)}>{say(site.phone)}</a>
+    <p class="aside-small">{site.phoneHours}</p>
+  </div>
+  <Section>
+    <Row label="Meals on Wheels of Boulder">
+      <p><a href={site.map}>{site.street}, {site.city}, {site.region} {site.zip} United States</a></p>
+      <p>Phone: <a href={tel(site.phone)}>{say(site.phone)}</a><br />Fax: {say(site.fax)}<br />Email: <a href={mail(site.email)}>{site.email}</a></p>
+    </Row>
+    <Row label="Volunteers">
+      <p>Questions? Contact Kelley at <a href={mail(site.volunteerEmail)}>{site.volunteerEmail}</a> or <a href={tel(site.volunteerPhone)}>{say(site.volunteerPhone)}</a>.</p>
+    </Row>
+    <Row label="Press">
+      <p>For Press Inquiries, contact Shoshana Fanizza at <a href="tel:+17207803382">720-780-3382</a> or <a href={mail('shoshana@mowboulder.org')}>shoshana@mowboulder.org</a></p>
+    </Row>
+    <Row label={places.cafe.name}>
+      <p><a href={places.cafe.map}>{places.cafe.street}</a>, inside the West Age Well Center. <a href={mail(places.cafe.managerEmail)}>{places.cafe.managerEmail}</a>, <a href={tel(places.cafe.phone)}>{places.cafe.phone}</a></p>
+    </Row>
+    <Row label={places.market.name}>
+      <p>{site.street}, {site.city}, {site.region} {site.zip}. <a href={tel(places.market.phone)}>{say(places.market.phone)}</a>, <a href={mail(places.market.email)}>{places.market.email}</a></p>
+    </Row>
+  </Section>
+</Page>

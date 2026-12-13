@@ -1,0 +1,28 @@
+---
+import Page from '../../layouts/Page.astro';
+import Row from '../../components/Row.astro';
+import Section from '../../components/Section.astro';
+import { board, staff } from '../../lib/people';
+// The team archive on mowboulder.org, page 1, in its order. Roles come from About Us.
+const roleOf = Object.fromEntries([...staff, ...board.map(([n, r]) => [n, r ? `Board of Directors, ${r}` : 'Board of Directors'])]);
+const team = [
+  ['Willaye Coopman', ''],
+  ['Kim Decker', 'Kim brings her love of nature and humanity to Meals on Wheels of Boulder. She enjoys walks with friends, photographing flowers she grows in her garden and playing pickleball.'],
+  ['Jean Hall', ''], ['Annette Wright', ''], ['Mary Thavanthana', ''], ['Tiffany Merlo', ''], ['Gina Muller', ''], ['Isaac Halvorson', ''], ['Sondra Wroblewski', ''],
+  ['Kelley Forrester', 'Kelley has been working in volunteer management for over 15 years. She comes to us from a long career in animal welfare, serving pets and people. She has been an active volunteer herself since the age of 16.'],
+];
+---
+<Page title="Team" heading="Team Members" description="Meet the Meals on Wheels of Boulder team: staff, board members, and the people behind the meals."
+  crumb={{ href: '/about-us/', label: 'About us' }}>
+  <Section>
+    {team.map(([n, bio]) => (
+      <Row label={n}>
+        {roleOf[n] && <p><b>{roleOf[n]}</b></p>}
+        {bio && <p>{bio}</p>}
+      </Row>
+    ))}
+    <Row label="Everyone on the team">
+      <p>The full board, advisory council, and staff are listed on <a href="/about-us/#staff">About Us</a>.</p>
+    </Row>
+  </Section>
+</Page>

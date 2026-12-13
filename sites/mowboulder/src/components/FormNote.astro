@@ -1,0 +1,19 @@
+---
+// Where an online form would be. The preview never posts anywhere: it sends
+// people to call, or to the live form on mowboulder.org. On the
+// organization's own domain the page asks them to call until a form is
+// connected (HANDOFF.md, Forms and embeds).
+import { site, tel, mail, say, onOwnDomain } from '../lib/site';
+interface Props { what: string; live: string }
+const { what, live } = Astro.props;
+---
+<div class="note">
+  {onOwnDomain ? (
+    <p>To {what}, call <a href={tel(site.phone)}>{say(site.phone)}</a> ({site.phoneHours.toLowerCase()}) or email <a href={mail(site.email)}>{site.email}</a>.</p>
+  ) : (
+    <>
+      <h3>This preview doesn’t take forms</h3>
+      <p>To {what}, call <a href={tel(site.phone)}>{say(site.phone)}</a>, or use the form on <a href={live}>mowboulder.org</a>. Nothing typed on this preview is sent anywhere.</p>
+    </>
+  )}
+</div>

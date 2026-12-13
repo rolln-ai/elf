@@ -1,0 +1,50 @@
+---
+import Page from '../../../layouts/Page.astro';
+import Row from '../../../components/Row.astro';
+import Section from '../../../components/Section.astro';
+import CallBand from '../../../components/CallBand.astro';
+import { site, tel, say } from '../../../lib/site';
+const qa = [
+  ['What does the meal consist of?', 'Each meal is nutritionally balanced and includes an entrée, freshly made salad with dressing and dessert.'],
+  ['What if I have special dietary requirements?', 'We can accommodate most special dietary needs.'],
+  ['When is it delivered?', 'Meals are delivered between 10:45 a.m. and 12:45 p.m., Monday through Friday. Frozen meals for the weekend can be delivered on Fridays.'],
+  ['What happens if I need to extend beyond 5 days?', 'If you need meals for longer than 5 days, we can switch you to our regular program. We use a sliding scale determined by your income, which we discuss with you during enrollment.'],
+];
+---
+<Page title="Project Homecoming" description="Just released from hospital or rehabilitation facility? You are eligible for 5 free meals, delivered right to your home." photo="client-smiling-on-porch" pos="50% 35%"
+  lede="If you have just been discharged from a hospital or rehabilitation facility, you are eligible to receive 5 free meals, delivered right to your home. The service is free, with no strings attached! We can support your recovery with delicious meals … so you can focus on getting better.">
+  <Fragment slot="actions"><a class="btn btn-ink" href="/meals-menus/project-homecoming/enroll-ph/">Enroll</a><a class="text-link" href={tel(site.phone)}>Or call {say(site.phone)}</a></Fragment>
+  <Section>
+    <Row label="When is Project Homecoming right for you?">
+      <p>Meals on Wheels of Boulder is committed to your full recovery. Project Homecoming will provide you 5 free meals when you or someone you care about is transitioning from hospital to home …</p>
+      <ul>
+        <li>after a surgery or accident</li>
+        <li>following the birth of a baby</li>
+        <li>or during long term treatments, such as radiation or chemotherapy or intensive physical therapy</li>
+      </ul>
+    </Row>
+  </Section>
+  <section class="section g-paper" aria-label="What people say">
+    <div class="grid">
+      <ul class="quotes">
+        <li class="quote"><figure><blockquote><p>“So grateful to the service. It helped me cope in the transition from rehab to home. Great service!”</p></blockquote></figure></li>
+      </ul>
+    </div>
+  </section>
+  <Section title="Good nutrition helps you get well when you’ve been in the hospital." wide id="questions">
+    {qa.map(([q, a]) => <Row label={q} level="h3"><p>{a}</p></Row>)}
+  </Section>
+  <section class="section g-paper" aria-label="What people say">
+    <div class="grid">
+      <ul class="quotes">
+        <li class="quote"><figure><blockquote><p>“Thank you so much for the healthy meals you deliver to my door. It is assisting in my recovery. My girlfriend doesn’t have to worry about me or my needs when she is at work. Your drivers are ALL very friendly and the meals are hot. Thank you again.”</p></blockquote></figure></li>
+      </ul>
+    </div>
+  </section>
+  <Section>
+    <Row label="Need transportation?">
+      <p>Need transportation during your injury or long term treatments? Our Nonprofit Partner <a href="https://viacolorado.org/services/get-started/">Via</a> has resources.</p>
+    </Row>
+  </Section>
+  <CallBand title="To start Project Homecoming, call us" />
+</Page>

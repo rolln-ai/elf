@@ -618,3 +618,29 @@ main:focus { outline: none; }
 @media print {
   .callbar-wrap, .site-head, .site-foot, .give { display: none; }
 }
+
+/* Numbers in a row of four, each on its own rule */
+.stats { list-style: none; padding: 0; display: grid; gap: 28px var(--gap); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stats li { padding-top: 16px; border-top: 4px solid var(--rule); }
+.stats b { display: block; font-family: var(--display); font-weight: 800; font-size: var(--step-time); line-height: 1; }
+.stats span { display: block; margin-top: 8px; font-weight: 700; }
+.stats + .quotes { margin-top: var(--row-space); }
+@media (min-width: 960px) {
+  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.aside-gap { margin-top: 20px; }
+.names li { padding-block: 6px; }
+
+/* Flavors and dishes: a name on its own line, big enough to scan */
+.menu-list > div { padding-block: 12px; border-top: 2px solid var(--rule); }
+.menu-list > div:last-child { border-bottom: 2px solid var(--rule); }
+.menu-list dt, .flavors li { font-family: var(--display); font-weight: 800; font-size: 1.4rem; line-height: 1.2; }
+.menu-list dd { margin: 4px 0 0; }
+.flavors { list-style: none; padding: 0 !important; }
+.flavors li { padding-block: 10px; border-top: 2px solid var(--rule); margin: 0 !important; }
+.flavors li:last-child { border-bottom: 2px solid var(--rule); }
+.news { list-style: none; padding: 0 !important; }
+.news li { padding-block: 12px; border-top: 2px solid var(--rule); margin: 0 !important; }
+.news li:last-child { border-bottom: 2px solid var(--rule); }
+.news a { display: inline; font-weight: 700; line-height: 1.35; }
+.news span { display: block; margin-top: 4px; color: var(--text-quiet); }

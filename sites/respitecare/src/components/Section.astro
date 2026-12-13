@@ -1,0 +1,20 @@
+---
+// One inner-page section: a band of one color whose painted edge reaches up
+// into the band or photo above. The heading takes the first four columns and
+// the text the other eight (one measure everywhere); below 1100px the heading
+// sits on top. draw: set when a photo is directly above.
+import Edge from './Edge.astro';
+import { pick } from '../lib/pick';
+interface Props { id: string; tone?: 'paper' | 'relief' | 'paint' | 'ink'; lead?: string; title: string; draw?: boolean; edge?: string; wide?: boolean; class?: string }
+const { id, tone = 'paper', lead, title, draw = false, edge, wide = false, class: cls } = Astro.props;
+const shape = edge ?? pick('band', 12, Astro.url.pathname + id);
+---
+<section class:list={['band', `band--${tone}`, 'sec', cls]} id={id} aria-labelledby={`${id}-h`}>
+  <Edge name={shape} draw={draw} />
+  <div class="wrap">
+    <h2 class="sec-h" id={`${id}-h`}>{lead && <span class="lt">{lead}</span>} <span class="bd">{title}</span></h2>
+    <div class:list={['sec-body', { 'sec-body--wide': wide }]}>
+      <slot />
+    </div>
+  </div>
+</section>

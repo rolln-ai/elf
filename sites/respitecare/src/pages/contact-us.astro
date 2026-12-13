@@ -1,0 +1,47 @@
+---
+import Page from '../layouts/Page.astro';
+import Section from '../components/Section.astro';
+import OrgForm from '../components/OrgForm.astro';
+import { site, tel, say, mail, onOwnDomain } from '../lib/site';
+---
+<Page title="Contact us" lead="Connect" bold="with us" description="Contact Respite Care at 5000 Vista Del Pico Dr., Timnath, CO 80547, or call (970) 207-9435. Who to email for tours, giving, volunteering, scheduling, and billing."
+  photo="teen-girl-on-lawn" pos="50% 24%" tone="relief">
+  <Fragment slot="intro">
+    <p class="lede">{site.legalName}<br /><a href={site.map}>{site.street}<br />{site.city}, {site.region} {site.zip}</a></p>
+    <p>{site.adminHours}</p>
+  </Fragment>
+  <Fragment slot="actions"><a class="btn" href={tel(site.phone)}>Call {say(site.phone)}</a></Fragment>
+
+  <Section id="families" tone="paper" lead="Is Respite Care" title="a good fit?">
+    <p>{site.ages}</p>
+    <OrgForm href={site.links.newFamiliesForm} label="Prospective Family form" ext={site.familyExt}>
+      <p>Interested in seeing if Respite Care is a good fit for you and your child? Complete our Prospective Family form.</p>
+    </OrgForm>
+  </Section>
+
+  <Section id="who" tone="relief" lead="Who to" title="contact">
+    <dl class="facts">
+      <div><dt>Main number</dt><dd><a href={tel(site.phone)}>{say(site.phone)}</a>; extension {site.familyExt} for families, {site.donationsExt} for donations</dd></div>
+      <div><dt>Tours</dt><dd><a href={mail(site.emails.tours)}>{site.emails.tours}</a></dd></div>
+      <div><dt>Giving and the Giving Society</dt><dd><a href={mail(site.emails.giving)}>{site.emails.giving}</a></dd></div>
+      <div><dt>Fundraisers</dt><dd><a href={mail(site.emails.fundraisers)}>{site.emails.fundraisers}</a></dd></div>
+      <div><dt>Enrolled families: scheduling</dt><dd><a href={mail(site.emails.scheduling)}>{site.emails.scheduling}</a></dd></div>
+      <div><dt>Enrolled families: billing</dt><dd><a href={mail(site.emails.billing)}>{site.emails.billing}</a></dd></div>
+    </dl>
+    {onOwnDomain ? (
+      <div class="note"><h3>Send a message</h3><p>Call <a href={tel(site.phone)}>{say(site.phone)}</a>, or email the person above who can help.</p></div>
+    ) : (
+      <div class="note">
+        <h3>Send a message</h3>
+        <p>The message form is on Respite Care’s own site. This preview doesn’t take messages, so nothing is sent from here.</p>
+        <div class="actions"><a class="btn" href={site.links.contactForm}>Message form on respitecareinc.org</a></div>
+      </div>
+    )}
+  </Section>
+
+  <Section id="story" tone="paper" lead="Have a story" title="to tell?">
+    <OrgForm href={site.links.testimonialForm} label="Testimonial form">
+      <p>We want to hear your Respite Care story! Tell us how you have been impacted by having Respite Care in our community.</p>
+    </OrgForm>
+  </Section>
+</Page>

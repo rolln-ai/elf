@@ -1,0 +1,42 @@
+---
+// The concept's header: the logo, the four links, For families, the phone
+// number, and Donate. Menu opens every other page. On phones the header is two
+// rows, so the phone number and Donate are on the first screen of every page.
+import { site, top, nav, tel, say } from '../lib/site';
+const here = Astro.url.pathname;
+const current = (href: string) => (here === href ? 'page' : undefined);
+---
+<header class="site-header">
+  <div class="wrap">
+    <div class="head-row">
+      <a class="brand" href="/"><img src="/img/logo.png" alt="Respite Care, home" width="480" height="170" /></a>
+      <nav class="head-links" aria-label="Main">
+        {top.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+      </nav>
+      <details class="menu" data-nav>
+        <summary><span class="menu-icon" aria-hidden="true"></span><span class="menu-word">Menu</span></summary>
+        <div class="menu-panel">
+          <div class="wrap">
+            <nav aria-label="All pages">
+              <div class="menu-groups">
+                {nav.map((group) => (
+                  <div class="menu-group">
+                    <h2>{group.label}</h2>
+                    <ul>
+                      {group.pages.map((p) => <li><a href={p.href} aria-current={current(p.href)}>{p.label}</a></li>)}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </nav>
+          </div>
+        </div>
+      </details>
+      <a class="head-families" href="/new-families" aria-current={current('/new-families')}>For families</a>
+      <div class="head-call">
+        <a class="head-tel" href={tel(site.phone)}><span class="visually-hidden">Call </span>{say(site.phone)}</a>
+        <a class="btn" href={site.links.donate}>Donate</a>
+      </div>
+    </div>
+  </div>
+</header>

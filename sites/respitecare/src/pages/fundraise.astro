@@ -1,0 +1,15 @@
+---
+import Page from '../layouts/Page.astro';
+import Section from '../components/Section.astro';
+import { site, mail } from '../lib/site';
+---
+<Page title="Host a fundraiser" lead="Interested in hosting a" bold="fundraiser?" description="Host a third-party fundraising event for Respite Care. Contact Amanda, our Marketing and Communications Manager, to discuss your idea."
+  photo="garden-shed-volunteers" pos="50% 35%" tone="relief"
+  lede="On behalf of the families we serve, Respite Care would like to thank you for your support. Thank you for choosing our organization to benefit from your event!">
+  <Fragment slot="actions"><a class="btn" href={mail(site.emails.fundraisers)}>Email Amanda</a></Fragment>
+  <Section id="third-party" tone="paper" lead="What is a" title="third-party event?">
+    <p>We define a “Third Party Event” as a non-affiliated individual or group, non-commercial and non-profit entities, who raises funds to benefit our organization.</p>
+    <p>Contact our Marketing and Communications Manager, Amanda, at <a href={mail(site.emails.fundraisers)}>{site.emails.fundraisers}</a> to discuss your idea for supporting Respite Care.</p>
+    <div class="actions"><a class="btn" href={mail(site.emails.fundraisers)}>Email Amanda</a><a class="text-link" href="/donate">Other ways to give</a></div>
+  </Section>
+</Page>

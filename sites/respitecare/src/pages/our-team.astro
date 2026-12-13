@@ -1,0 +1,30 @@
+---
+import Page from '../layouts/Page.astro';
+import Section from '../components/Section.astro';
+import { doc } from '../lib/site';
+// Names and roles from Respite Care's 2024-25 Impact Report (docs/crawl/
+// impact-report-2024-25.txt), the only staff list in the crawl. The old
+// /our-team page returned 403. No headshots: the crawl's staff portraits are
+// not in docs/photos, and they would need each person's say-so.
+const staff = [
+  ['Kristi Briles', 'Executive Director'], ['Tabitha Johnson', 'Director of Operations'], ['Kaitlin Bjork', 'Development Director'],
+  ['Marissa Turner', 'Director of Staff Development'], ['Maddy Neubauer', 'Child Care Manager'], ['Abbi Lockner', 'Development Manager'],
+  ['Amanda May', 'Marketing & Communications Manager'], ['Quincy Bowles', 'Early Childhood Program Coordinator'], ['Emma Grimm', 'Early Childhood Program Assistant'],
+  ['Morgan Comstock', 'School Age Program Coordinator'], ['Lauren Musick', 'School Age Program Coordinator'], ['Hannah Straubing', 'Program Administrator'],
+  ['Lani Wood', 'Scheduling Coordinator'], ['Sarah Meumann', 'Office and Billing Coordinator'],
+];
+const officers = [['Mike Radcliff', 'President'], ['Renée Ostergren', 'Vice President'], ['Wendy Banks', 'Treasurer'], ['Monica Witt', 'Secretary']];
+const members = ['Michael Bergerson', 'Julie Braungart-Rieker', 'Larry Brazil', 'Aaron Eide', 'Amy Hoback', 'Angela Kelton', 'Kelly Martin', 'Terry McNeal', 'Ciara Monfort', 'Clay Olson', 'Ross Thompson'];
+---
+<Page title="Our team" lead="The people behind the care:" bold="our team" description="Meet Respite Care’s staff and Board of Directors, from the 2024-25 Impact Report: our leadership, program coordinators, and a group of 50+ Child Care Specialists."
+  photo="staff-group" pos="50% 62%" tone="paint" lede="And a group of 50+ amazing Child Care Specialists!">
+  <Fragment slot="actions"><a class="btn" href="/apply">Join our team</a></Fragment>
+  <Section id="staff" tone="paper" lead="Our" title="staff">
+    <ul class="people">{staff.map(([n, r]) => <li><b>{n}</b><span>{r}</span></li>)}</ul>
+    <p>And a group of 50+ amazing Child Care Specialists, trained in first aid and CPR, Safety-Care, medication administration, seizure management, and more.</p>
+  </Section>
+  <Section id="board" tone="relief" lead="Our" title="Board of Directors">
+    <ul class="people">{officers.map(([n, r]) => <li><b>{n}</b><span>{r}</span></li>)}{members.map((n) => <li><b>{n}</b><span>Board member</span></li>)}</ul>
+    <p class="source">Staff and board as listed in Respite Care’s <a href={doc('2026/09/24-25-Impact-Report.pdf')}>2024-25 Impact Report</a>. The list may have changed since.</p>
+  </Section>
+</Page>

@@ -1,0 +1,71 @@
+---
+import Page from '../layouts/Page.astro';
+import Section from '../components/Section.astro';
+import PhotoBand from '../components/PhotoBand.astro';
+import Events from '../components/Events.astro';
+import { site, tel, say, mail, doc } from '../lib/site';
+const ext = site.donationsExt;
+---
+<Page title="Donate" lead="Will you help us provide" bold="this important care?" description="It takes more than $3 million to run Respite Care each year, and more than 80% comes from donors. Give online, by check, by phone, on Venmo, or with in-kind gifts."
+  photo="girl-smiling-hands" pos="62% 44%" tone="paint"
+  lede="It takes more than $3 Million to run Respite Care each year. More than 80% of our annual budget comes from our generous donors and community.">
+  <Fragment slot="intro"><p>Financial donations to Respite Care qualify for the 50% <a href="/tax-credit">Colorado Child Care Contribution Tax Credit</a>. Federal Tax ID: {site.taxId}</p></Fragment>
+  <Fragment slot="actions"><a class="btn" href={site.links.donate}>Donate now</a><a class="text-link" href={site.links.venmo}>Venmo {site.venmo}</a></Fragment>
+
+  <Section id="impact" tone="paper" lead="Thanks to generous donors," title="our impact">
+    <dl class="figures">
+      <div><dt>163</dt><dd>children served</dd></div>
+      <div><dt>58,032</dt><dd>hours of child care</dd></div>
+      <div><dt>5,692</dt><dd>volunteer hours</dd></div>
+      <div><dt>201</dt><dd>overnight stays</dd></div>
+    </dl>
+    <p class="source">From Respite Care’s <a href={doc('2026/09/24-25-Impact-Report.pdf')}>2024-25 Impact Report</a> (the 2024 to 2025 fiscal year).</p>
+  </Section>
+
+  <Section id="ways" tone="relief" lead="How to" title="give">
+    <p>You can make a donation online through our secure donation form, by mailing a check to Respite Care Inc at {site.street} {site.city}, {site.region} {site.zip}, by calling our office at <a href={tel(site.phone, ext)}>{say(site.phone)}, extension {ext}</a>, or through our Venmo {site.venmo}. For stocks and securities contact Kaitlin at <a href={mail(site.emails.giving)}>{site.emails.giving}</a>.</p>
+    <div class="actions"><a class="btn" href={site.links.donate}>Donate now</a><a class="text-link" href={site.links.venmo}>Give on Venmo</a><a class="text-link" href={site.links.coloradoGives}>Colorado Gives</a></div>
+    <h3>More ways to give</h3>
+    <ul class="link-list">
+      <li><a class="text-link" href="/respite-giving-society">Join the Respite Giving Society</a></li>
+      <li><a class="text-link" href="/legacy-circle">Leave a legacy gift</a></li>
+      <li><a class="text-link" href="/seedsofgratitude">Buy a Seed of Gratitude</a></li>
+      <li><a class="text-link" href="/fundraise">Host a fundraiser</a></li>
+    </ul>
+  </Section>
+
+  <Section id="in-kind" tone="paper" lead="Gifts of things:" title="in-kind donations">
+    <p>Thank you for considering Respite Care for a donation of materials for our program! To ensure that we are meeting state child care licensing requirements, we can only accept new items. Any toys should be sturdy and free of parts that pinch. If you have other ideas than the items listed here, please call us and we are happy to discuss Respite Care’s needs and how you can help!</p>
+    <h3>We love to accept and always need</h3>
+    <p>Crib sheets, markers (non-toxic), paint (non-toxic, washable), paint brushes, bubbles, chalk, Play-Doh, batteries, Fisher Price play sets, Spot It, Jenga, Don’t Break the Ice, Elefun, and Gone Fishing. We also love to accept soccer, volleyball, and basketballs. Lastly we are looking for bicycle helmets of all sizes, fidget toys, books (coloring, board books, picture books, no chapter books please), and ball pit balls. Our office is always in need of laminator sheets, sharpies, masking tape, dry-erase markers, and Kleenex.</p>
+    <h3>We are unable to accept</h3>
+    <p>Used items (including car seats and cribs), food items, stuffed animals, items with small parts (such as beads), and items with violent themes (such as toy weapons and violent video games).</p>
+    <h3>Wish lists</h3>
+    <p>Respite Care has a personalized wish list for items for our building, for programming, and for other needs for our staff and kiddos. Call our Office Manager at <a href={tel(site.phone)}>{say(site.phone)}</a> with any questions about the list! If you give from our Amazon Wishlist, please send us a note so we know who to thank.</p>
+    <div class="actions"><a class="btn btn--ink" href="https://www.amazon.com/hz/wishlist/ls/I6IX2M6IGRC2?ref_=wl_share">Amazon wish list</a><a class="text-link" href="https://docs.google.com/document/d/1k12h7ErJuACqRrMN7Xwusrq3KrDJqW_s3rZYzmc7dIU/edit?usp=sharing">Program wish list</a><a class="text-link" href="/contact-us">Contact us</a></div>
+  </Section>
+
+  <PhotoBand name="garden-shed-volunteers" above="paper" />
+
+  <Section id="groceries" tone="ink" lead="As you shop:" title="King Soopers and City Market" draw>
+    <p>Do you want to support Respite Care as you grocery shop? Log into your King Soopers or City Market account and search for Respite Care Inc (or use the code FY860) under the “Community Rewards” tab, and click “enroll.” Then, every time you grocery shop with your loyalty card, King Soopers or City Market donates a portion of the sales to Respite Care!</p>
+    <div class="actions"><a class="btn" href="https://www.kingsoopers.com/i/community/community-rewards">Link my shopping card</a></div>
+  </Section>
+
+  <Section id="events" tone="paper" lead="Giving together:" title="events">
+    <Events />
+  </Section>
+
+  <Section id="questions" tone="relief" lead="Questions about" title="giving">
+    <ul class="items">
+      <li><h3>Is my donation tax-deductible?</h3><p>Yes, donations to Respite Care Inc are tax-deductible and qualify for the Colorado Child Care Contribution Tax Credit. When you donate to Respite Care, you will receive 50% of your donation back in the form of a tax credit when you file your Colorado State Income taxes, up to a $200,000 donation. Our tax ID number is {site.taxId}. <a href="/tax-credit">More about the tax credit</a>.</p></li>
+      <li><h3>Do you accept gifts of items or services?</h3><p>Yes, Respite Care gratefully accepts donations of items or services that align with our needs. However, all such donations must adhere to our <a href={doc('2024/01/RC-Gift-Acceptance-Policy-9.25.23.pdf')}>Gift Acceptance Policy</a> and receive approval from our Executive Committee on a case-by-case basis. Please <a href="/contact-us">contact us</a> if you’re considering an in-kind donation, and we’ll guide you through the process.</p></li>
+      <li><h3>How is my gift used?</h3><p>Contributions help fund our programs, support our skilled staff, and maintain our facilities. Additionally, donations make possible special projects that enhance the quality of care we offer. For a detailed breakdown of how your contributions make a difference, please refer to our <a href={doc('2026/09/24-25-Impact-Report.pdf')}>Impact Report</a>.</p></li>
+      <li><h3>What is planned giving?</h3><p>Planned Giving is a way to make a lasting impact by including Respite Care in your financial or estate plans. Planned gifts can include bequests, trusts, or other financial instruments that align with your philanthropic interests. <a href="/legacy-circle">Read about the Legacy Circle</a>.</p></li>
+      <li><h3>Can I give stock or securities?</h3><p>Yes, you can donate appreciated stock or securities to Respite Care, which can be a tax-efficient way to support our mission. Donating these assets may allow you to avoid capital gains taxes and receive a charitable deduction for the full market value. However, donations of stock or securities do not qualify for the Colorado Child Care Contribution Tax Credit. Please consult with your financial advisor.</p></li>
+      <li><h3>Will my information be shared?</h3><p>No, your personal information will not be shared. Respite Care is committed to protecting your privacy and ensuring that your details remain confidential. Please review our <a href="/donor-privacy-policy">Donor Privacy Policy</a>.</p></li>
+      <li><h3>Can I visit?</h3><p>Yes, we welcome you to visit Respite Care and see firsthand the impact of your support. To schedule a visit, please <a href={site.links.tours}>sign up for a tour</a> or email our Development Manager, Abbi Lockner, at <a href={mail(site.emails.tours)}>{site.emails.tours}</a>.</p></li>
+      <li><h3>What is the Respite Giving Society?</h3><p>The Respite Giving Society is an exclusive group of dedicated donors who pledge to contribute at least $1,000 per year for a minimum of five years. Members enjoy special perks, including an Insider Newsletter, invitations to social Insider Events, and more. <a href="/respite-giving-society">Join the Giving Society</a>.</p></li>
+    </ul>
+  </Section>
+</Page>

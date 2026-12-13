@@ -1,0 +1,19 @@
+---
+import Page from '../layouts/Page.astro';
+import Section from '../components/Section.astro';
+import { site, tel, say, onOwnDomain } from '../lib/site';
+---
+<Page title="Newsletter sign-up" lead="Stay in touch:" bold="newsletter sign-up" description="Sign up for Respite Care’s newsletter for news, events, and stories from our home in Timnath." tone="relief">
+  <Section id="sign-up" tone="paper" lead="Join" title="our list">
+    {onOwnDomain ? (
+      <div class="note"><p>The newsletter sign-up form goes here (HANDOFF.md, “Forms and embeds”). Until then, call <a href={tel(site.phone)}>{say(site.phone)}</a> to join.</p></div>
+    ) : (
+      <div class="note">
+        <h3>Sign up on Respite Care’s own site</h3>
+        <p>This preview doesn’t take sign-ups, so nothing is sent from here. The button opens the newsletter form on respitecareinc.org.</p>
+        <div class="actions"><a class="btn" href={site.links.newsletter}>Newsletter sign-up on respitecareinc.org</a></div>
+      </div>
+    )}
+    <p><a class="text-link" href="/rc-newsletter">Read the newsletter</a></p>
+  </Section>
+</Page>

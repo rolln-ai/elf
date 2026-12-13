@@ -1,0 +1,41 @@
+---
+// Events from the CMS (src/content/events). Each event is printed in both
+// lists; public/js/site.js shows it under Coming up until it ends (Denver
+// time) and under Past after, with no rebuild. The build starts each in the
+// right list for the moment it was built.
+import { getCollection } from 'astro:content';
+import { denverNow, until, when } from '../lib/dates';
+interface Props { only?: 'upcoming'; heading?: 'h3' }
+const { only } = Astro.props;
+const now = denverNow();
+const events = (await getCollection('events')).map((e) => ({ ...e.data, id: e.id, ends: until(e.data.start, e.data.end) }));
+const upcoming = [...events].sort((a, b) => a.ends.localeCompare(b.ends));
+const past = [...events].sort((a, b) => b.ends.localeCompare(a.ends));
+const groups = [
+  { key: 'upcoming', title: 'Coming up', list: upcoming, isPast: false, none: 'Nothing is on the calendar right now. Join the newsletter to hear about the next event.' },
+  ...(only ? [] : [{ key: 'past', title: 'Past events', list: past, isPast: true, none: 'No past events yet.' }]),
+];
+type E = (typeof events)[number];
+---
+{groups.map((group) => (
+  <div class="events-group" data-events data-hide-empty={only ? '' : undefined} hidden={only ? !group.list.some((e: E) => e.ends >= now) : undefined}>
+    <h3>{group.title}</h3>
+    <ol class="events" role="list">
+      {group.list.map((e: E) => {
+        const ended = e.ends < now;
+        return (
+          <li data-until={e.ends} data-past={group.isPast ? '' : undefined} hidden={group.isPast ? !ended : ended}>
+            <time datetime={e.start}>{when(e.start, e.end)}</time>
+            <div>
+              <h4 class="event-title">{e.title}</h4>
+              {e.where && <p class="where">{e.where}</p>}
+              {e.summary && <p>{e.summary}</p>}
+              {e.link && <a class="text-link" href={e.link}>{e.linkLabel || 'Find out more'}</a>}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+    {!only && <p class="events-none" data-events-none hidden={group.list.some((e: E) => (group.isPast ? e.ends < now : e.ends >= now))}>{group.none}</p>}
+  </div>
+))}

@@ -1,0 +1,40 @@
+---
+import Page from '../layouts/Page.astro';
+import Section from '../components/Section.astro';
+import { site, tel, say, mail } from '../lib/site';
+type B = [string, string, string];
+const base: B[] = [['Morning II', '9:00 AM to 12:00 PM', '3 hours'], ['Early Afternoon', '12:00 PM to 3:00 PM', '3 hours'], ['Afternoon', '3:00 PM to 5:00 PM', '2 hours'], ['Afternoon + Dinner', '3:00 PM to 7:00 PM', '4 hours']];
+const weekdayMorning: B[] = [['Early Morning', '6:30 AM to 7:30 AM', '1 hour'], ['Morning I', '7:30 AM to 9:00 AM', '1.5 hours']];
+const days = [
+  { name: 'Monday to Thursday', blocks: [...weekdayMorning, ...base, ['Evening', '7:00 PM to 9:00 PM', '2 hours'], ['Overnight', '9:00 PM to 6:30 AM', '9.5 hours']] as B[], note: 'On weekdays, we are open until 9:00 PM.' },
+  { name: 'Friday', blocks: [...weekdayMorning, ...base, ['Evening', '7:00 PM to 10:00 PM', '3 hours'], ['Overnight', '9:00 PM to 6:30 AM', '9.5 hours']] as B[], note: 'On Fridays, we are open until 10:00 PM.' },
+  { name: 'Saturday', blocks: [['Morning I', '7:00 AM to 9:00 AM', '2 hours'], ...base, ['Evening', '7:00 PM to 10:00 PM', '3 hours'], ['Overnight', '9:00 PM to 7:00 AM', '10 hours']] as B[], note: 'On Saturdays, we are open until 10:00 PM.' },
+  { name: 'Sunday', blocks: [['Morning I', '7:00 AM to 9:00 AM', '2 hours'], ...base, ['Evening', '7:00 PM to 9:00 PM', '2 hours'], ['Overnight', '9:00 PM to 7:00 AM', '10 hours']] as B[], note: 'On Sundays, we are open until 9:00 PM.' },
+];
+---
+<Page title="Scheduling" lead="For enrolled families," bold="scheduling" description="How enrolled families schedule care at Respite Care: block schedule options for every day of the week, when MyProCare requests open, and how to change a schedule."
+  photo="swing-with-staff" pos="50% 30%" tone="paint" lede="Weekday scheduling is done through MyProCare. Requests through MyProCare open the 1st through the 5th of each month for care the following month.">
+  <Fragment slot="actions"><a class="btn" href={site.links.myProCare}>Open MyProCare</a><a class="text-link" href={mail(site.emails.scheduling)}>{site.emails.scheduling}</a></Fragment>
+
+  <Section id="changes" tone="paper" lead="With less than a month’s notice:" title="changes">
+    <ul>
+      <li>If you need to make a change to your schedule after submitting your calendar, please email <a href={mail(site.emails.scheduling)}>{site.emails.scheduling}</a> and your child’s Coordinator: for Pebbles, <a href="mailto:Quincy@respitecareinc.org">Quincy@respitecareinc.org</a>; for Rocks or Boulders, <a href="mailto:LaurenM@respitecareinc.org">LaurenM@respitecareinc.org</a> and <a href="mailto:Morgan@respitecareinc.org">Morgan@respitecareinc.org</a>.</li>
+      <li>If it is a “day of” change, please call Respite Care at <a href={tel(site.phone)}>{say(site.phone)}</a>.</li>
+      <li>If your scheduling needs do not allow you to submit scheduling requests with one month’s notice, please call Maddy Neubauer at Respite Care.</li>
+    </ul>
+  </Section>
+
+  <Section id="blocks" tone="relief" lead="Block schedule" title="options" wide>
+    <div class="two-col">
+      {days.map((d) => (
+        <div class="day-blocks">
+          <h3>{d.name}</h3>
+          <dl class="facts facts--blocks">
+            {d.blocks.map(([n, h, l]) => <div><dt>{n}</dt><dd>{h}, {l}</dd></div>)}
+          </dl>
+          <p>{d.note}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+</Page>

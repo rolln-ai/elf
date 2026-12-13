@@ -1,0 +1,28 @@
+---
+import Page from '../layouts/Page.astro';
+import Section from '../components/Section.astro';
+import { site, tel, say, onOwnDomain } from '../lib/site';
+const ext = site.donationsExt;
+---
+<Page title="Donate now" lead="The gift of" bold="respite" description="Give to Respite Care online, on Venmo @RespiteCareInc, by phone, or by mail. Federal Tax ID 84-0840653. Gifts qualify for the 50% Colorado Child Care Contribution Tax Credit."
+  photo="boy-laughing-bounce-house" pos="50% 44%" tone="paint" lede={`Give with our secure donation form, or via Venmo ${site.venmo}. Thank you!`}>
+  <Fragment slot="intro"><p>Federal Tax ID: {site.taxId}</p></Fragment>
+  <Section id="give" tone="paper" lead="Ways to" title="give today">
+    {onOwnDomain ? (
+      <div class="note"><p>The secure donation form goes here (HANDOFF.md, “Forms and embeds”). Until then, give by phone at <a href={tel(site.phone, ext)}>{say(site.phone)}, extension {ext}</a>.</p></div>
+    ) : (
+      <div class="note">
+        <h3>Give with Respite Care’s secure donation form</h3>
+        <p>This preview doesn’t take gifts. The button opens the donation form on Respite Care’s own site, respitecareinc.org.</p>
+        <div class="actions"><a class="btn" href={site.links.donate}>Give on respitecareinc.org</a></div>
+      </div>
+    )}
+    <dl class="facts">
+      <div><dt>Venmo</dt><dd><a href={site.links.venmo}>{site.venmo}</a></dd></div>
+      <div><dt>By phone</dt><dd><a href={tel(site.phone, ext)}>{say(site.phone)}, extension {ext}</a></dd></div>
+      <div><dt>By mail</dt><dd>A check to Respite Care Inc, {site.street}, {site.city}, {site.region} {site.zip}</dd></div>
+      <div><dt>Colorado Gives</dt><dd><a href={site.links.coloradoGives}>Respite Care on Colorado Gives</a></dd></div>
+    </dl>
+    <p>Financial donations to Respite Care qualify for the 50% <a href="/tax-credit">Colorado Child Care Contribution Tax Credit</a>.</p>
+  </Section>
+</Page>

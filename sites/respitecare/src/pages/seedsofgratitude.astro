@@ -1,0 +1,25 @@
+---
+import Page from '../layouts/Page.astro';
+import Section from '../components/Section.astro';
+import { site } from '../lib/site';
+---
+<Page title="Seeds of Gratitude" lead="Leave your legacy on our" bold="Seeds of Gratitude wall" description="Buy a $1,000 dandelion seed on Respite Care’s Seeds of Gratitude donor wall, shown as you enter the new building. Seeds qualify for the Child Care Contribution Tax Credit."
+  photo="grand-opening-tour-lobby" pos="50% 40%" tone="paint"
+  lede="Support Respite Care’s next chapter by purchasing a dandelion seed on our Seeds of Gratitude donor wall. Each seed represents a generous gift of $1,000 and is displayed prominently in our new building as a lasting symbol of your impact and belief in our mission.">
+  <Fragment slot="actions"><a class="btn" href={site.links.seeds}>Purchase a seed today</a></Fragment>
+  <Section id="seeds" tone="paper" lead="About" title="the seeds">
+    <dl class="facts">
+      <div><dt>$1,000 per seed</dt><dd>Prominently featured as you enter our new building</dd></div>
+      <div><dt>Size</dt><dd>Seeds are 4" circles that are displayed as you enter the building</dd></div>
+      <div><dt>Your name</dt><dd>Choose how you would like your name displayed</dd></div>
+      <div><dt>Tax credit</dt><dd>Seeds purchased qualify for the Child Care Contribution Tax Credit</dd></div>
+    </dl>
+    <p>This is more than just a donation; it’s your chance to help us bloom.</p>
+    <div class="actions"><a class="btn" href={site.links.seeds}>Purchase a seed today</a><a class="text-link" href="/our-home">See our new home</a></div>
+    <p class="form-host">Seeds are sold through Respite Care’s own page on Qgiv.</p>
+  </Section>
+  <Section id="tax" tone="relief" lead="Colorado Child Care" title="Contribution Tax Credit">
+    <p>When you purchase a Seed of Gratitude, you can receive a 50% Colorado state income tax credit through the Child Care Contribution Credit, meaning your gift goes further to support children with developmental disabilities while costing you less.</p>
+    <p><a class="text-link" href="/tax-credit">How the tax credit works</a></p>
+  </Section>
+</Page>

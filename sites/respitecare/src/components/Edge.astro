@@ -1,0 +1,13 @@
+---
+// A hand-painted brush edge (src/lib/edges.json, drawn by scripts/edges.mjs).
+// "up" sits on top of a band and reaches into whatever is above it, in the
+// band's own color. "down" hangs from the top of a photo in the color of the
+// band above it. "draw" paints it left to right as it scrolls into view: the
+// site's one motion, used only where a band meets the photo above it.
+import data from '../lib/edges.json';
+interface Props { name: string; dir?: 'up' | 'down'; draw?: boolean; color?: 'paper' | 'relief' | 'paint' | 'ink' }
+const { name, dir = 'up', draw = false, color } = Astro.props;
+const edge = (data.edges as Record<string, { d: string }>)[name];
+if (!edge) throw new Error(`No painted edge called ${name} in src/lib/edges.json`);
+---
+<svg class:list={['edge', `edge--${dir}`, { 'edge--draw': draw }, color && `c-${color}`]} viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d={edge.d} /></svg>

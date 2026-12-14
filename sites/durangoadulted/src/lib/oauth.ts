@@ -101,7 +101,10 @@ export function readCookie(header: string | null, name: string): string {
 }
 
 /** Every repository a GitHub App sign-in token can reach, as owner/name in
- *  lower case. Throws when GitHub will not say (a classic OAuth token cannot
+ *  lower case. This is what the signed-in editor can reach through the App
+ *  (GitHub's user access token endpoints), not the App's whole installation:
+ *  an editor with access to this site alone passes even where the App is
+ *  installed more widely, so an owner checks the installation itself. Throws when GitHub will not say (a classic OAuth token cannot
  *  ask), which callback.ts treats as a refusal. */
 export async function tokenReach(token: string, fetcher: typeof fetch = fetch): Promise<string[]> {
   const get = async (path: string) => {

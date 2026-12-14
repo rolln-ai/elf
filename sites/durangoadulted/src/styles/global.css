@@ -542,7 +542,6 @@ ul.bare, ol.bare { list-style: none; padding-left: 0 !important; }
   .pair { grid-template-columns: 1fr; row-gap: 1.75rem; }
   .pair > :first-child { padding-right: 0; }
   .chapter.solo.wide .rows > div { grid-template-columns: 1fr; }
-  .chapter.solo.wide .events > li { grid-template-columns: 1fr; }
   .phones { gap: 1rem 0; }
   .phones > div { grid-column: 1 / -1; }
   .phones a, .phones a:first-of-type { grid-column: span 6; }
@@ -593,15 +592,19 @@ ul.bare, ol.bare { list-style: none; padding-left: 0 !important; }
     aspect-ratio: 1.57;
   }
   .portrait { width: 60%; left: 20%; }
-  .offer, .choices { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .offer { grid-template-columns: 1fr 1fr; }
+  .choices { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .offer { font-size: min(7vw, 2.9rem); line-height: 1.04; padding-top: 1.25rem; }
   .offer span, .choices > * { grid-column: auto; }
   .offer span { display: flex; flex-direction: column; justify-content: flex-end; padding-inline: .3em; }
   .offer small { margin-bottom: auto; padding-bottom: .45em; }
   .offer .right { border-left: 1px solid var(--rule-on-dark); }
   .offer em { font-size: 1.3em; }
-  .choices { padding-top: .55em; align-items: start; }
-  .choices .right { gap: .15em; }
+  .choices { padding-top: .55em; align-items: start; row-gap: .15em; }
+  /* The citizenship link gets its own row under the English side, so a long
+     line (or wider letter spacing) has the page's width to fit on. */
+  .choices .right { display: contents; }
+  .choices .minor { grid-column: 2; justify-self: center; }
   .phones {
     border-top: 1px solid var(--rule-on-dark);
     padding-block: 1.1rem 2rem;
@@ -623,7 +626,10 @@ ul.bare, ol.bare { list-style: none; padding-left: 0 !important; }
   .track img { margin-left: 18%; }
   .visit { padding-bottom: 30vw; background-size: 100% 23vw; }
   .page-photo.arch { grid-column: 3 / 11; }
-  .title-phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .75rem; }
+  /* Side by side where both fit; one under the other where they don't
+     (a 320px screen with wider letter spacing). */
+  .title-phones, .title-phones.always { display: flex; flex-wrap: wrap; gap: .1rem 1.75rem; }
+  .title-phones p { flex-basis: 100%; }
   .title-phones a { font-size: 1.05em; gap: 0 .3em; }
   .people, .chapter.solo.wide .people { grid-template-columns: 1fr; }
   .chapter.solo .names, .names { columns: 1; }
@@ -634,6 +640,8 @@ ul.bare, ol.bare { list-style: none; padding-left: 0 !important; }
 }
 @media (max-width: 36rem) {
   .navigation { column-gap: 0; }
+  /* One line, ending at the page edge, with its arrow beside the last word. */
+  .choices .minor { justify-self: end; }
   .navigation .register { gap: .45em; padding: .75em; }
   .navigation .register .icon { display: none; }
   .brand { font-size: 1rem; }
@@ -656,10 +664,8 @@ ul.bare, ol.bare { list-style: none; padding-left: 0 !important; }
   .brand img { width: 2.9em; }
   .brand { font-size: .92rem; }
   .navigation { font-size: 1rem; }
-  .choices { gap: 4vw; }
+  .choices { column-gap: 4vw; }
   .choices a { gap: .3em; }
-  /* One line, ending at the page edge, with its arrow beside the last word. */
-  .choices .minor { align-self: flex-end; }
   .navigation .register { padding-inline: .65em; }
   .visit .grid > div:first-child { display: block; }
   .visit .link { margin-top: .5rem; }
@@ -670,7 +676,7 @@ ul.bare, ol.bare { list-style: none; padding-left: 0 !important; }
   .choices .icon, .extra { display: none; }
   .choices .minor .icon { display: block; }
   .navigation .register { padding-inline: 1em; }
-  .choices { gap: 7vw; }
+  .choices { column-gap: 3vw; }
 }
 @media (min-width: 67rem) and (max-height: 50rem) {
   .navigation { padding-block: 1rem; }
@@ -709,6 +715,9 @@ ul.bare, ol.bare { list-style: none; padding-left: 0 !important; }
 .events .what h2, .events .what h3 { font-size: clamp(1.75rem, 2.5vw, 2.5rem); line-height: 1.1; margin-top: .2em; }
 .events + [data-events-none] { margin-top: 0; }
 .chapter.solo.wide .events { max-width: none; }
-.chapter.solo.wide .events > li { display: grid; grid-template-columns: 4fr 8fr; align-items: baseline; }
-.chapter.solo.wide .events .when { padding-right: 1.5rem; font-size: 1.12em; }
-.chapter.solo.wide .events .what h2 { margin-top: 0; }
+/* Wide screens only: the date beside the details. Stacked below that. */
+@media (min-width: 58.01rem) {
+  .chapter.solo.wide .events > li { display: grid; grid-template-columns: 4fr 8fr; align-items: baseline; }
+  .chapter.solo.wide .events .when { padding-right: 1.5rem; font-size: 1.12em; }
+  .chapter.solo.wide .events .what h2 { margin-top: 0; }
+}

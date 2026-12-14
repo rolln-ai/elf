@@ -23,7 +23,7 @@ mustBe('site', site.links.newsletter, 'site.json: links.newsletter');
 mustBe('site', site.links.spellebrationForm, 'site.json: links.spellebrationForm');
 mustBe('site', site.links.communityEducation, 'site.json: links.communityEducation');
 mustBe('site', site.links.calendarImage, 'site.json: links.calendarImage');
-mustBe('form', site.links.tutorTimeSheet, 'site.json: links.tutorTimeSheet');
+mustBe('timeSheet', site.links.tutorTimeSheet, 'site.json: links.tutorTimeSheet');
 mustBe('map', site.durango.map, 'site.json: durango.map');
 for (const [name, href] of Object.entries(site.social)) mustBe('social', href, `site.json: social.${name}`);
 

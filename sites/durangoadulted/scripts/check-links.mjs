@@ -80,6 +80,18 @@ for (const f of files) {
 const POST_TAGS = new Set(['p', 'br', 'hr', 'strong', 'b', 'em', 'i', 's', 'del', 'sup', 'sub', 'code', 'pre', 'blockquote', 'ul', 'ol', 'li', 'h2', 'h3', 'h4', 'h5', 'h6', 'a']);
 let postLinks = 0, posts = 0;
 const storyIds = new Set(fs.readdirSync('src/content/posts').filter((x) => x.endsWith('.md')).map((x) => x.slice(0, -3)));
+// The home page's featured story: its one link must be the address of a story this build made.
+{
+  const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const at = home.indexOf('<section class="story"');
+  const links = at < 0 ? [] : [...home.slice(at, home.indexOf('</section>', at)).matchAll(/<a\b[^>]*\shref="([^"]*)"/g)].map((m) => unent(m[1]));
+  const picked = JSON.parse(fs.readFileSync('src/content/settings/home.json', 'utf8')).story;
+  if (links.length !== 1) bad.push(`the home page's story band must hold exactly one link; it holds ${links.length}`);
+  for (const href of links) {
+    const id = /^\/([a-z0-9-]+)\/$/.exec(href)?.[1];
+    if (!id || !storyIds.has(id) || !page(href) || id !== picked) bad.push(`the home page's featured story links to ${href}, which is not the published story picked in home.json`);
+  }
+}
 for (const f of files.filter((x) => storyIds.has(x.replace(/[\\/]index\.html$/, '')))) {
   const html = fs.readFileSync(path.join(root, f), 'utf8');
   const where = `(in /${f.replace(/index\.html$/, '')})`;

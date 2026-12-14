@@ -8,8 +8,12 @@ import Photo from '../components/Photo.astro';
 import Phones from '../components/Phones.astro';
 import Visit from '../components/Visit.astro';
 import { home, donate } from '../lib/site';
+import { allPosts } from '../lib/posts';
+import { storyPath } from '../lib/links';
 const gift = donate.amounts.find((a) => a.amount === home.giftAmount) ?? donate.amounts[0];
 const helps = gift.helps.charAt(0).toLowerCase() + gift.helps.slice(1);
+// The featured story is picked from the published stories; its address is made here, never typed.
+const storyHref = storyPath(home.story, (await allPosts()).map((p) => p.id));
 ---
 <Base title="Free GED and English classes" description="Free GED and English classes for adults in Durango and Cortez. Call or stop by to make an appointment to register.">
   <section class="poster band" aria-labelledby="headline">
@@ -73,7 +77,7 @@ const helps = gift.helps.charAt(0).toLowerCase() + gift.helps.slice(1);
           <blockquote>“{home.storyQuote}”</blockquote>
           <figcaption><strong>{home.storyName}</strong><br />{home.storyRole}</figcaption>
         </figure>
-        <a class="link" href={home.storyLink}>{home.storyLinkLabel}<Icon name="arrow" /></a>
+        <a class="link" href={storyHref}>{home.storyLinkLabel}<Icon name="arrow" /></a>
       </div>
     </div>
     <div class="track" aria-hidden="true">

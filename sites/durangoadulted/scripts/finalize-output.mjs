@@ -16,13 +16,14 @@
 // 4. Astro copies every source photo in docs/photos into the output next to
 //    the resized ones. Only files a page refers to are kept.
 import fs from 'node:fs';
-import { urlMap } from './lib/csv.mjs';
+import { urlMap, isBare, isFile } from './lib/csv.mjs';
 const file = '.vercel/output/config.json';
 const cfg = JSON.parse(fs.readFileSync(file, 'utf8'));
 const map = urlMap();
 const isHeader = (r) => r.continue === true && r.headers && !r.status && !r.dest && !r.handle;
 const paths = map.filter((r) => r.old.startsWith('/'));
-const targets = new Set(paths.filter((r) => r.status === '301').map((r) => r.target));
+const moved = paths.filter((r) => r.status === '301' && !isBare(r));
+const targets = new Set(moved.map((r) => r.target));
 const isMapped = (r) => r.status === 301 && targets.has(r.headers?.Location) && !/\$\d/.test(r.headers.Location);
 const head = cfg.routes.filter(isHeader);
 const mapped = cfg.routes.filter(isMapped);
@@ -31,10 +32,12 @@ const rest = cfg.routes.filter((r) => !isHeader(r) && !isMapped(r) && !isGone(r)
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const gonePaths = paths.filter((r) => r.status === '410').map((r) => r.old.replace(/^\/|\/$/g, ''));
-const gone = gonePaths.length ? [{ src: `^/(?:${gonePaths.map(esc).join('|')})/?$`, dest: '/gone/index.html', status: 410, headers: { 'Cache-Control': 'public, max-age=3600' } }] : [];
+// A gone page answers with or without its slash; a gone document only at its exact address.
+const goneSrc = gonePaths.map((p) => (isFile(p) ? esc(p) : `${esc(p)}/?`));
+const gone = gonePaths.length ? [{ src: `^/(?:${goneSrc.join('|')})$`, dest: '/gone/index.html', status: 410, headers: { 'Cache-Control': 'public, max-age=3600' } }] : [];
 if (!fs.existsSync('.vercel/output/static/gone/index.html')) throw new Error('finalize-output: the /gone/ page was not built');
-if (mapped.length !== paths.filter((r) => r.status === '301').length) {
-  throw new Error(`finalize-output: found ${mapped.length} redirect routes for ${paths.filter((r) => r.status === '301').length} redirect rows. Run node scripts/redirects.mjs before the build.`);
+if (mapped.length !== moved.length) {
+  throw new Error(`finalize-output: found ${mapped.length} redirect routes for ${moved.length} redirect rows. Run node scripts/redirects.mjs before the build.`);
 }
 cfg.routes = [...head, ...gone, ...mapped, ...rest];
 fs.writeFileSync(file, JSON.stringify(cfg, null, '\t'));

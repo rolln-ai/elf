@@ -6,7 +6,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 const root = new URL('../.vercel/output/static/', import.meta.url).pathname;
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.avif': 'image/avif', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain', '.pdf': 'application/pdf', '.yml': 'text/yaml' };
-const port = Number(process.argv[2] || 41130);
+const port = Number(process.argv[2] || 41141);
 const isFile = async (f) => { try { return (await stat(f)).isFile(); } catch { return false; } };
 createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');

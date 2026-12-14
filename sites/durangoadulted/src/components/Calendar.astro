@@ -15,7 +15,7 @@ type Session = { name: string; start: string; end: string; campus?: string };
 const sessions = (schedules.sessions as Session[]).filter((s) => !s.campus || s.campus === 'Both' || s.campus === campus);
 const other = campus === 'Durango' ? { href: '/cortez-calendar/', label: 'Cortez Academic Calendar' } : { href: '/durango-calendar/', label: 'Durango Academic Calendar' };
 ---
-<Page title={`${campus} Academic Calendar`} description={`The ${campus} campus academic calendar for the current school year, for our GED and ESL classes.`}>
+<Page title={`${campus} Academic Calendar`} description={`The ${campus} campus academic calendar for the current school year. It covers our GED and ESL classes.`}>
   <Chapter title="Academic Calendar">
     <p>Please view our <a href="/ged-preparation-durango/">GED</a>, <a href="/esl-durango/">ESL</a> and <a href="/community-education/">Community Education</a> pages for specific class details.</p>
     {sessions.length > 0 && (

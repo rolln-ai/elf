@@ -18,7 +18,7 @@ const { chromium } = require('playwright');
 const args = process.argv.slice(2);
 const wi = args.indexOf('--widths');
 const widths = wi >= 0 ? args.splice(wi, 2)[1].split(',').map(Number) : [1440, 1280, 1024, 768, 390];
-const [base = 'http://localhost:41130', ...rest] = args;
+const [base = 'http://localhost:41141', ...rest] = args;
 const paths = rest.length === 1 && existsSync(rest[0]) ? readFileSync(rest[0], 'utf8').split('\n').filter(Boolean) : rest.length ? rest : ['/'];
 
 const browser = await chromium.launch({ channel: 'chrome' });

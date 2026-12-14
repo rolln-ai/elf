@@ -8,7 +8,7 @@ import path from 'node:path';
 import { postHrefOk } from '../src/lib/sanitize.mjs';
 const root = fs.existsSync('.vercel/output/static') ? '.vercel/output/static' : 'dist/client';
 const cfg = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
-const redirects = new Set(cfg.redirects.map((r) => r.source.replace('{/}?', '') + '/'));
+const redirects = new Set(cfg.redirects.map((r) => (r.source.endsWith('{/}?') ? r.source.replace('{/}?', '') + '/' : r.source)));
 const files = fs.readdirSync(root, { recursive: true }).filter((f) => f.endsWith('.html') && !f.startsWith('admin'));
 const isFile = (f) => fs.existsSync(f) && fs.statSync(f).isFile();
 const page = (clean) => isFile(path.join(root, clean, 'index.html'));
@@ -42,6 +42,8 @@ for (const f of files) {
 // plain phone number. No javascript:, data:, or http: address can reach a
 // visitor. Links an editor can set are held to named hosts before the build
 // (src/lib/links.ts); the rest are written in the page files and reviewed there.
+// Email: the center's own domains (src/lib/link-hosts.json) and the volunteer's, in the preview note.
+const MAIL = new RegExp(`^[A-Za-z0-9._%+-]+@(${[...JSON.parse(fs.readFileSync('src/lib/link-hosts.json', 'utf8')).mail, 'rolln.ai'].map((h) => h.replace(/\./g, '\\.')).join('|')})$`, 'i');
 const unent = (v) => v.replace(/&amp;/g, '&').replace(/&#38;/g, '&').replace(/&#x26;/gi, '&');
 const hosts = new Map();
 let ext = 0;
@@ -57,38 +59,40 @@ for (const f of files) {
       try { u = new URL(v); } catch { /* reported below */ }
       if (!u) bad.push(`not a usable address: ${m[1]}="${raw}"  ${where}`);
       else if (u.protocol === 'https:') { if (u.username || u.port) bad.push(`odd address: ${v}  ${where}`); else if (m[1] !== 'href' && m[1] !== 'action') bad.push(`outside file loaded by the page: ${v}  ${where}`); else hosts.set(u.hostname, (hosts.get(u.hostname) || 0) + 1); }
-      else if (u.protocol === 'mailto:') { if (!/^[A-Za-z0-9._%+-]+@(mowboulder\.org|rolln\.ai)$/.test(u.pathname)) bad.push(`email outside the approved domains: ${v}  ${where}`); }
+      else if (u.protocol === 'mailto:') { if (!MAIL.test(u.pathname)) bad.push(`email outside the approved domains: ${v}  ${where}`); }
       else if (u.protocol === 'tel:') { if (!/^\+1[0-9]{10}$/.test(u.pathname)) bad.push(`not a plain phone number: ${v}  ${where}`); }
       else bad.push(`address scheme not allowed: ${v}  ${where}`);
     }
   }
 }
-// A form may post to an outside service only in a build made for Meals on
-// Wheels of Boulder's own domain. A preview build
-// must never send a visitor's details to the real mailing list.
-const own = /^(www\.)?mowboulder\.org$/.test(new URL(process.env.SITE_URL || 'https://mowboulder.elf.rolln.ai').hostname);
+// A form may post to an outside service only in a build made for the
+// center's own domain. A preview build must never send a visitor's details
+// to the real mailing list.
+const own = /^(www\.)?durangoadulted\.org$/.test(new URL(process.env.SITE_URL || 'https://durangoadulted.elf.rolln.ai').hostname);
 for (const f of files) {
   for (const m of fs.readFileSync(path.join(root, f), 'utf8').matchAll(/<form\b[^>]*\saction="(https?:[^"]*)"/g)) {
     if (!own) bad.push(`a form posts to an outside service in a preview build: ${unent(m[1]).split('?')[0]}  (in /${f.replace(/index\.html$/, '')})`);
   }
 }
-// Blog post bodies are the editor's Markdown. The build rebuilds each from an
+// Story bodies are the editor's Markdown. The build rebuilds each from an
 // allowlist (src/lib/sanitize.mjs); this checks the result as published: only
 // the allowed elements, and every link held to src/lib/link-hosts.json.
 const POST_TAGS = new Set(['p', 'br', 'hr', 'strong', 'b', 'em', 'i', 's', 'del', 'sup', 'sub', 'code', 'pre', 'blockquote', 'ul', 'ol', 'li', 'h2', 'h3', 'h4', 'h5', 'h6', 'a']);
 let postLinks = 0, posts = 0;
-for (const f of files.filter((x) => /^\d{4}[\\/]\d{2}[\\/][^\\/]+[\\/]index\.html$/.test(x))) {
+const storyIds = new Set(fs.readdirSync('src/content/posts').filter((x) => x.endsWith('.md')).map((x) => x.slice(0, -3)));
+for (const f of files.filter((x) => storyIds.has(x.replace(/[\\/]index\.html$/, '')))) {
   const html = fs.readFileSync(path.join(root, f), 'utf8');
   const where = `(in /${f.replace(/index\.html$/, '')})`;
-  const start = html.indexOf('<div class="flow">');
+  const open = '<div class="post-body flow prose">';
+  const start = html.indexOf(open);
   if (start < 0) { bad.push(`post body not found  ${where}`); continue; }
   posts++;
-  const body = html.slice(start + 18, html.indexOf('</div>', start));
+  const body = html.slice(start + open.length, html.indexOf('</div>', start));
   for (const m of body.matchAll(/<\/?([A-Za-z][A-Za-z0-9-]*)([^>]*)>/g)) {
     const name = m[1].toLowerCase();
     if (!POST_TAGS.has(name)) bad.push(`post body holds a <${name}>  ${where}`);
     for (const a of m[2].matchAll(/\s([^\s=]+)(?:="([^"]*)")?/g)) {
-      const ok = (name === 'a' && a[1] === 'href') || (/^h[2-6]$/.test(name) && a[1] === 'id') || (name === 'p' && a[1] === 'class' && a[2] === 'link-line');
+      const ok = (name === 'a' && a[1] === 'href') || (/^h[2-6]$/.test(name) && a[1] === 'id') || (name === 'p' && a[1] === 'class' && a[2] === 'line');
       if (!ok) bad.push(`post body has ${a[1]} on a <${name}>  ${where}`);
     }
     if (name === 'a' && !m[0].startsWith('</')) {

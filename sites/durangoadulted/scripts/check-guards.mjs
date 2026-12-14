@@ -8,23 +8,18 @@ import fs from 'node:fs';
 import { rules } from '../src/lib/links.ts';
 import { sanitizePost, postHrefOk } from '../src/lib/sanitize.mjs';
 
-const D = 'https://secure.qgiv.com/for/mealsonwheelsofboulder';
-const V = 'https://www.volgistics.com/appform/1380644485';
-const R = 'https://secure.qgiv.com/for/recurringdonorformealsonwheelsofboulder', S = 'https://secure.qgiv.com/for/sponsorformealsonwheelsofboulder';
-const L = 'https://www.volgistics.com/vicnet/373365', C = 'https://www.volgistics.com/appform/1409470401';
+const D = 'https://www.paypal.com/donate/?hosted_button_id=8DGWJ5NL47JX2';
+const G = 'https://www.coloradogives.org/organization/DurangoAdultEducationCenter';
 const cases = {
-  giving: { ok: [D], no: ['https://secure.qgiv.com/for/anotherorg', `${D}?to=elsewhere`, `${D}#x`, `${D}/`, D.replace('https:', 'http:'), 'https://secure.qgiv.com.evil.example/for/mealsonwheelsofboulder', 'https://evil.example/secure.qgiv.com', 'https://secure.qgiv.com@evil.example/', 'https://secure.qgiv.com:8443/for/mealsonwheelsofboulder', 'javascript:alert(1)', 'data:text/html,x', '/give/', ''] },
-  volunteer: { ok: [V], no: ['https://www.volgistics.com/appform/1111111111', `${V}/x`, 'https://volgistics.evil.example/appform', 'https://mowboulder.org/volunteer/'] },
-  // An event may not link to a payment form that nobody reviewed, even on Qgiv: it uses the Donate switch.
-  register: { ok: ['https://mowboulder.org/events/', '/events/', '/2026/11/subaru-share-the-love-event/#top', 'https://kingsooperscitymarket.2givelocal.com/'], no: ['//evil.example', '/\\evil.example', 'https://tickets.evil.example/x', 'http://mowboulder.org/x', 'https://www.google.com/x', 'events', 'javascript:alert(1)', D, 'https://secure.qgiv.com/for/foodforthoughttrivianight/event/mowobpp2/', 'https://secure.qgiv.com/for/anotherorg'] },
-  recurring: { ok: [R], no: [D, S, 'https://secure.qgiv.com/for/anotherorg', 'https://qgiv.com.evil.example/x', R.replace('https:', 'http:'), `${R}?x=1`] },
-  sponsor: { ok: [S], no: [D, R, 'https://secure.qgiv.com/for/anotherorg', `${S}/`] },
-  volunteerLogin: { ok: [L], no: [V, C, 'https://www.volgistics.com/vicnet/111111', 'https://evil.volgistics.com/x'] },
-  courtOrdered: { ok: [C], no: [V, L, 'https://www.volgistics.com/appform/1111111111', 'https://volgistics.com.evil.example/'] },
-  map: { ok: ['https://www.google.com/maps/search/?api=1&query=3701+Canfield+St.%2C+Boulder%2C+CO+80301'], no: ['https://maps.evil.example/', 'https://mowboulder.org/'] },
-  social: { ok: ['https://www.facebook.com/MOWBoulder/', 'https://www.instagram.com/mealsonwheelsboulder/'], no: ['https://facebook.com.evil.example/x', 'https://mowboulder.org/'] },
-  partner: { ok: ['https://careasy.org/mealsonwheelsofboulderinc'], no: ['http://careasy.org/x', 'https://careasy.org.evil.example/'] },
-  site: { ok: ['https://mowboulder.org'], no: ['https://mowboulder.org.evil.example', 'http://mowboulder.org'] },
+  giving: { ok: [D], no: [G, 'https://www.paypal.com/donate/?hosted_button_id=AAAAAAAAAAAAA', `${D}&to=elsewhere`, `${D}#x`, D.replace('https:', 'http:'), 'https://www.paypal.com.evil.example/donate/?hosted_button_id=8DGWJ5NL47JX2', 'https://evil.example/www.paypal.com', 'https://www.paypal.com@evil.example/', 'https://www.paypal.com:8443/donate/?hosted_button_id=8DGWJ5NL47JX2', 'https://quickclick.com/r/ma6fy', 'javascript:alert(1)', 'data:text/html,x', '/donate-now/', ''] },
+  coloradoGives: { ok: [G], no: [D, 'https://www.coloradogives.org/organization/AnotherOrg', `${G}/`, `${G}?x=1`, 'https://coloradogives.org.evil.example/x'] },
+  // An event or class may not link to a cart or payment form that nobody reviewed.
+  register: { ok: ['https://durangoadulted.org/spellebration-2027-entry-form/', '/spellebration-2027-entry-form/', '/events/#top', 'https://forms.office.com/r/abc', 'https://home.pearsonvue.com/Test-takers.aspx'], no: ['//evil.example', '/\\evil.example', 'https://tickets.evil.example/x', 'http://durangoadulted.org/x', 'https://www.google.com/x', 'events', 'javascript:alert(1)', D, G, 'https://quickclick.com/r/czrg0', 'https://www.paypal.com/donate/?hosted_button_id=AAAAAAAAAAAAA', 'https://form.jotform.com/221426442225144'] },
+  map: { ok: ['https://www.google.com/maps/search/?api=1&query=701+Camino+del+Rio+Suite+301+Durango+CO+81301'], no: ['https://maps.evil.example/', 'https://durangoadulted.org/'] },
+  social: { ok: ['https://www.facebook.com/adultedcenter', 'https://www.instagram.com/adultedcentersw/'], no: ['https://facebook.com.evil.example/x', 'https://durangoadulted.org/'] },
+  partner: { ok: ['https://home.pearsonvue.com/Test-takers.aspx', 'https://www.ps-s.org/'], no: ['http://www.ps-s.org/', 'https://ps-s.org.evil.example/'] },
+  form: { ok: ['https://forms.office.com/Pages/ResponsePage.aspx?id=abc'], no: ['https://forms.office.com.evil.example/x', 'https://form.jotform.com/221426442225144', 'https://quickclick.com/r/ma6fy'] },
+  site: { ok: ['https://durangoadulted.org'], no: ['https://durangoadulted.org.evil.example', 'http://durangoadulted.org'] },
 };
 let n = 0;
 for (const [rule, { ok, no }] of Object.entries(cases)) {
@@ -38,23 +33,23 @@ const { oauthConfig, oauthScope, scopeAllowed, isDemoHost, SCOPES, pkceVerifier,
 const keep = { ...process.env };
 const set = (o) => { for (const k of ['CMS_SIGN_IN', 'CMS_REPO', 'CMS_OAUTH_SCOPE', 'GITHUB_CLIENT_ID', 'GITHUB_CLIENT_SECRET']) delete process.env[k]; Object.assign(process.env, o); };
 const all = { CMS_SIGN_IN: '1', CMS_REPO: 'example/site', GITHUB_CLIENT_ID: 'id', GITHUB_CLIENT_SECRET: 'secret' };
-set({}); assert.equal(oauthConfig('mowboulder.org').configured, false, 'sign-in must be off with nothing set');
-set({ ...all, CMS_SIGN_IN: '' }); assert.equal(oauthConfig('mowboulder.org').configured, false, 'credentials alone must not switch sign-in on');
-set({ ...all, CMS_REPO: '' }); assert.equal(oauthConfig('mowboulder.org').configured, false, 'sign-in must be off without CMS_REPO');
+set({}); assert.equal(oauthConfig('durangoadulted.org').configured, false, 'sign-in must be off with nothing set');
+set({ ...all, CMS_SIGN_IN: '' }); assert.equal(oauthConfig('durangoadulted.org').configured, false, 'credentials alone must not switch sign-in on');
+set({ ...all, CMS_REPO: '' }); assert.equal(oauthConfig('durangoadulted.org').configured, false, 'sign-in must be off without CMS_REPO');
 set(all);
-for (const h of ['mowboulder.elf.rolln.ai', 'elf-mowboulder.vercel.app', 'elf-mowboulder-abc123-rolln.vercel.app', 'MOWBOULDER.ELF.ROLLN.AI']) {
+for (const h of ['durangoadulted.elf.rolln.ai', 'elf-durangoadulted.vercel.app', 'elf-durangoadulted-abc123-rolln.vercel.app', 'DURANGOADULTED.ELF.ROLLN.AI']) {
   assert.equal(isDemoHost(h), true); assert.equal(oauthConfig(h).configured, false, `sign-in must stay off on ${h}`);
 }
-assert.equal(oauthConfig('mowboulder.org').configured, true, 'sign-in turns on only with every setting, off the preview hosts');
+assert.equal(oauthConfig('durangoadulted.org').configured, true, 'sign-in turns on only with every setting, off the preview hosts');
 // The scope: nothing (a GitHub App, the default) or public_repo. Never "repo".
 assert.deepEqual([...SCOPES], ['', 'public_repo']);
 assert.equal(oauthScope(), '', 'with no setting the scope is empty: a GitHub App');
-assert.equal(oauthConfig('mowboulder.org').scope, '');
-set({ ...all, CMS_OAUTH_SCOPE: 'public_repo' }); assert.equal(oauthConfig('mowboulder.org').scope, 'public_repo'); assert.equal(oauthConfig('mowboulder.org').configured, true);
+assert.equal(oauthConfig('durangoadulted.org').scope, '');
+set({ ...all, CMS_OAUTH_SCOPE: 'public_repo' }); assert.equal(oauthConfig('durangoadulted.org').scope, 'public_repo'); assert.equal(oauthConfig('durangoadulted.org').configured, true);
 for (const wide of ['repo', 'public_repo repo', 'admin:org', 'user', 'workflow']) {
-  set({ ...all, CMS_OAUTH_SCOPE: wide }); assert.equal(oauthConfig('mowboulder.org').configured, false, `sign-in must stay off when CMS_OAUTH_SCOPE is "${wide}"`);
+  set({ ...all, CMS_OAUTH_SCOPE: wide }); assert.equal(oauthConfig('durangoadulted.org').configured, false, `sign-in must stay off when CMS_OAUTH_SCOPE is "${wide}"`);
 }
-set({ ...all, CMS_REPO: 'not a repository' }); assert.equal(oauthConfig('mowboulder.org').configured, false, 'CMS_REPO must be owner/name');
+set({ ...all, CMS_REPO: 'not a repository' }); assert.equal(oauthConfig('durangoadulted.org').configured, false, 'CMS_REPO must be owner/name');
 for (const sc of ['repo', 'public_repo,repo', 'public_repo workflow', 'admin:org', 'user']) for (const asked of SCOPES) assert.equal(scopeAllowed(sc, asked), false, `a token with scope "${sc}" must be refused`);
 assert.equal(scopeAllowed('public_repo', ''), false, 'a GitHub App sign-in must not accept a token that carries a classic scope');
 for (const sc of ['', undefined]) assert.equal(scopeAllowed(sc, ''), true);
@@ -79,21 +74,23 @@ await assert.rejects(tokenReach('t', async () => new Response('{}', { status: 40
 for (const k of [...Object.keys(all), 'CMS_OAUTH_SCOPE']) delete process.env[k];
 Object.assign(process.env, keep);
 
-// Blog post bodies: raw HTML in an editor's Markdown can't run, embed, collect,
+// Story bodies: raw HTML in an editor's Markdown can't run, embed, collect,
 // or link anywhere the CMS's own link fields couldn't.
 {
-  const clean = sanitizePost('<p onclick="x()">Hi <script>alert(1)</script><b style="color:red">there</b></p><form action="https://evil.example"><input name="card"><button>Pay</button></form><iframe src="https://evil.example"></iframe><img src=x onerror=alert(1)><svg><a href="https://evil.example">x</a></svg><style>p{}</style><!-- note --><p><a href="https://www.krfcfm.org/news">KRFC</a> and <a href="/give/">give</a></p><h2 id="a" class="x">Head</h2><details open><summary>More</summary>kept</details>', 'test');
+  const clean = sanitizePost('<p onclick="x()">Hi <script>alert(1)</script><b style="color:red">there</b></p><form action="https://evil.example"><input name="card"><button>Pay</button></form><iframe src="https://evil.example"></iframe><img src=x onerror=alert(1)><svg><a href="https://evil.example">x</a></svg><style>p{}</style><!-- note --><p><a href="https://www.pbs.org/newshour/">PBS</a> and <a href="/donate-now/">give</a></p><h2 id="a" class="x">Head</h2><details open><summary>More</summary>kept</details>', 'test');
   assert.doesNotMatch(clean, /script|onclick|onerror|style|form|input|button|iframe|img|svg|evil|<!--|details|summary|class="x"/i, `the sanitizer let something through: ${clean}`);
   assert.match(clean, /<p>Hi <b>there<\/b><\/p>/);
-  assert.match(clean, /<a href="https:\/\/www\.krfcfm\.org\/news">KRFC<\/a>/, 'a listed news host is kept');
+  assert.match(clean, /<a href="https:\/\/www\.pbs\.org\/newshour\/">PBS<\/a>/, 'a cited host is kept');
   assert.match(clean, /<h2 id="a">Head<\/h2>/);
   assert.match(clean, /More/);
-  for (const href of ['javascript:alert(1)', 'JaVaScRiPt:alert(1)', 'java&#x09;script:alert(1)', 'data:text/html,x', 'http://mowboulder.org/', 'https://evil.example/', 'https://secure.qgiv.com/for/anotherorg', 'https://mowboulder.org.evil.example/', '//evil.example/', '/\\evil.example', 'mailto:someone@evil.example', 'https://user@mowboulder.org/']) {
+  for (const href of ['javascript:alert(1)', 'JaVaScRiPt:alert(1)', 'java&#x09;script:alert(1)', 'data:text/html,x', 'http://evil.example/', 'https://evil.example/', 'https://www.paypal.com/donate/?hosted_button_id=AAAAAAAAAAAAA', 'https://quickclick.com/r/ma6fy', 'https://durangoadulted.org.evil.example/', 'http://durangoadulted.org.evil.example/', '//evil.example/', '/\\evil.example', 'mailto:someone@evil.example', 'https://user@durangoadulted.org/']) {
     n++;
-    assert.throws(() => sanitizePost(`<p><a href="${href}">x</a></p>`, 'test'), undefined, `a post link to ${href} must stop the build`);
+    assert.throws(() => sanitizePost(`<p><a href="${href}">x</a></p>`, 'test'), undefined, `a story link to ${href} must stop the build`);
   }
-  for (const href of ['/give/', '#top', 'https://mowboulder.org/x/', 'mailto:info@mowboulder.org', 'tel:+13034413908', D, 'https://secure.qgiv.com/for/pickleballpalooza2025/event/mealsonwheelsofboulderpickleballpalooza2025/']) { n++; assert.equal(postHrefOk(href), true, `${href} should be allowed in a post`); }
-  assert.equal(sanitizePost('<p><a href="/give/">Give</a></p>'), '<p class="link-line"><a href="/give/">Give</a></p>');
+  for (const href of ['/donate-now/', '#top', 'https://durangoadulted.org/x/', 'mailto:info@durangoadulted.org', 'tel:+19703854354', D, G]) { n++; assert.equal(postHrefOk(href), true, `${href} should be allowed in a story`); }
+  assert.equal(sanitizePost('<p><a href="/donate-now/">Give</a></p>'), '<p class="line"><a href="/donate-now/">Give</a></p>');
+  // Markdown turns a bare www.durangoadulted.org into an http link; the center's own host is upgraded, nothing else is.
+  assert.match(sanitizePost('<p><a href="http://www.durangoadulted.org">www.durangoadulted.org</a></p>'), /href="https:\/\/www\.durangoadulted\.org"/);
 }
 
 // The crawl of the old site is kept for reference. It must not republish the
@@ -101,4 +98,4 @@ Object.assign(process.env, keep);
 const keyed = fs.readdirSync('docs/crawl', { recursive: true }).filter((f) => fs.statSync(`docs/crawl/${f}`).isFile())
   .filter((f) => /AIza[0-9A-Za-z_-]{30,}/.test(fs.readFileSync(`docs/crawl/${f}`, 'utf8')));
 assert.deepEqual(keyed, [], `docs/crawl still holds a map key. Replace its value with REDACTED in: ${keyed.join(', ')}`);
-console.log(`check-guards: ${n} link cases passed, the six money, application, and sign-in links are pinned and can't be swapped, post bodies are rebuilt from an allowlist and their links held to the approved hosts, CMS sign-in stays off on every preview host and takes only a narrow scope with PKCE, and the crawl holds no map key`);
+console.log(`check-guards: ${n} link cases passed, the two links that take money are pinned and can't be swapped, story bodies are rebuilt from an allowlist and their links held to the approved hosts, CMS sign-in stays off on every preview host and takes only a narrow scope with PKCE, and the crawl holds no map key`);

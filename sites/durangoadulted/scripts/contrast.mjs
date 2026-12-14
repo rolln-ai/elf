@@ -44,44 +44,27 @@ const T = { text: 4.5, large: 3, ui: 3 };
 const AIM = { text: 7, large: 4.5, ui: 3 };
 const PAIRS = [
   // text
-  ['--text', '--ground', 'text', 'Body text and headings on white'],
-  ['--text', '--ground-alt', 'text', 'Body text on paper bands'],
-  ['--text', '--ground-noon', 'text', 'The hero band, title bands, and the menu (charcoal on amber only)'],
-  ['--text', '--now', 'text', 'The Today tag on the menu (charcoal on green only)'],
-  ['--text-quiet', '--ground', 'text', 'Small notes on white'],
-  ['--text-quiet', '--ground-alt', 'text', 'Small notes on paper'],
-  ['--text-on-dark', '--ground-night', 'text', 'The story band and the footer'],
-  ['--text-on-dark', '--ground-give', 'text', 'The give band: heading and lead (20 px and up)'],
-  ['--accent-on-dark', '--ground-night', 'text', 'Story and footer headings in amber'],
-  ['--action-text', '--action', 'text', 'Label on the charcoal buttons'],
-  ['--action-text', '--action-hover', 'text', 'The same button on hover'],
-  ['--gift-text', '--gift', 'text', 'Label on the giving buttons'],
-  ['--gift-text', '--gift-hover', 'text', 'A giving button on hover'],
+  ['--text', '--ground', 'text', 'Body text, headings, and links on paper'],
+  ['--text', '--ground-menu', 'text', 'The menu panel, the skip link, and the play button on a video'],
+  ['--text', '--ground-warm', 'text', 'The student story band, the citizenship band, and notes'],
+  ['--text-on-dark', '--ground-dark', 'text', 'The phone band and the footer'],
+  ['--label-on-dark', '--ground-dark', 'text', 'The town names over the phone numbers (lime on plum only)'],
+  ['--action-text', '--action', 'text', 'Label on the solid buttons'],
+  ['--action-text', '--action-hover', 'text', 'The same button on hover (deepened teal, so white is never on the logo teal)'],
   // non-text marks (WCAG 1.4.11)
-  ['--action', '--ground', 'ui', 'Charcoal button edge on white'],
-  ['--action', '--ground-alt', 'ui', 'Charcoal button edge on paper'],
-  ['--action', '--ground-noon', 'ui', 'Charcoal button edge on amber'],
-  ['--action', '--ground-give', 'ui', 'Charcoal button edge on the give band'],
-  ['--action-hover', '--ground-noon', 'ui', 'Hovered charcoal button on amber'],
-  ['--gift', '--ground', 'ui', 'Donate button edge on the white header'],
-  ['--gift-hover', '--ground', 'ui', 'Hovered Donate button on white'],
-  ['--gift', '--ground-alt', 'ui', 'Giving buttons in rows on paper'],
-  ['--gift-hover', '--ground-alt', 'ui', 'Hovered giving button on paper'],
-  ['--mark', '--ground', 'ui', 'Link underlines and plate rings on white'],
-  ['--mark', '--ground-alt', 'ui', 'Link underlines on paper'],
-  ['--mark-on-noon', '--ground-noon', 'ui', 'Link underlines on amber'],
-  ['--accent-on-dark', '--ground-night', 'ui', 'Link underlines on the night band and footer'],
-  ['--now', '--ground', 'ui', 'The window arc on the white plate'],
-  ['--rule', '--ground', 'ui', 'Heavy rules on white'],
-  ['--rule', '--ground-alt', 'ui', 'Heavy rules on paper'],
-  ['--rule', '--ground-noon', 'ui', 'Heavy rules on amber'],
-  ['--rule-on-noon', '--ground-noon', 'ui', 'Lines between weekdays on the amber menu'],
-  ['--rule-on-dark', '--ground-night', 'ui', 'Lines on the night band and footer'],
-  ['--focus', '--ground', 'ui', 'Focus ring on white'],
-  ['--focus', '--ground-alt', 'ui', 'Focus ring on paper'],
-  ['--focus', '--ground-noon', 'ui', 'Focus ring on amber'],
-  ['--focus', '--ground-give', 'ui', 'Focus ring on the give band'],
-  ['--focus-on-dark', '--ground-night', 'ui', 'Focus ring on the night band and footer'],
+  ['--action', '--ground', 'ui', 'Button edge on paper'],
+  ['--action', '--ground-warm', 'ui', 'Button edge on the warm bands'],
+  ['--action-hover', '--ground', 'ui', 'Hovered button on paper'],
+  ['--action-hover', '--ground-warm', 'ui', 'Hovered button on the warm bands'],
+  ['--ground-menu', '--ground-dark', 'ui', 'The play button on a video box'],
+  ['--ground-warm', '--ground-dark', 'ui', 'That play button on hover'],
+  ['--rule', '--ground', 'ui', 'Lines between sections, questions, and rows on paper'],
+  ['--rule', '--ground-warm', 'ui', 'Lines on the warm bands'],
+  ['--rule-on-dark', '--ground-dark', 'ui', 'Lines on the phone band and the footer'],
+  ['--focus', '--ground', 'ui', 'Focus ring on paper'],
+  ['--focus', '--ground-menu', 'ui', 'Focus ring in the menu'],
+  ['--focus', '--ground-warm', 'ui', 'Focus ring on the warm bands'],
+  ['--focus-on-dark', '--ground-dark', 'ui', 'Focus ring on the phone band, the footer, and a video box'],
 ];
 
 const problems = [];
@@ -101,7 +84,7 @@ const raw = global.match(/#[0-9a-f]{3,8}\b|\brgba?\(|\bhsla?\(|\boklch\(/gi);
 if (raw) problems.push(`global.css uses raw colors (${[...new Set(raw)].join(', ')}). Use a role from tokens.css.`);
 for (const b of brand) if (new RegExp(`var\\(${b}\\)`).test(global)) problems.push(`global.css uses the brand color ${b} directly. Use a role from tokens.css.`);
 const paired = new Set(PAIRS.flatMap((p) => [p[0], p[1]]));
-const decorative = new Set(['--hairline']); // the line under the header separates nothing a visitor must see
+const decorative = new Set(['--sun']); // the orange disc behind a portrait: a fill that never carries text or meaning
 for (const r of roleNames) {
   if (!paired.has(r) && !decorative.has(r)) problems.push(`${r} is in tokens.css but in no pair in scripts/contrast.mjs`);
   if (!new RegExp(`var\\(${r}\\)`).test(global)) problems.push(`${r} is in tokens.css but global.css never uses it`);
@@ -116,6 +99,12 @@ const table = [
 ].join('\n');
 const low = (kinds) => rows.filter((r) => kinds.includes(r.kind)).sort((x, y) => x.a - y.a)[0];
 const lt = low(['text']), ll = low(['large']), lu = low(['ui']);
+// Orange and lime may only ever sit under or beside plum or near-black, never white.
+for (const [fg, bg, , where] of PAIRS) for (const set of [base, high]) {
+  const f = resolve(set, fg), g = resolve(set, bg);
+  const warm = [resolve(base, '--orange'), resolve(base, '--lime')], white = resolve(base, '--white');
+  if ((warm.includes(f) && g === white) || (warm.includes(g) && f === white)) problems.push(`${fg} on ${bg} puts white with orange or lime (${where})`);
+}
 const summary = `Lowest ratios: text ${lt.a.toFixed(2)}:1 (\`${lt.fg}\` on \`${lt.bg}\`), ${ll ? `large text ${ll.a.toFixed(2)}:1 (\`${ll.fg}\` on \`${ll.bg}\`), and ` : 'and '}non-text ${lu.a.toFixed(2)}:1 (\`${lu.fg}\` on \`${lu.bg}\`). ${rows.filter((r) => r.kind === 'text' && r.a >= 7).length} of ${rows.filter((r) => r.kind === 'text').length} text pairs reach AAA (7:1).`;
 const tokenTable = [
   '| Token | Value | Role |',

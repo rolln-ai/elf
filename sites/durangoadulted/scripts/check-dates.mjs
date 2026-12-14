@@ -13,7 +13,7 @@ import { resolve } from 'node:path';
 import fs from 'node:fs';
 const require = createRequire(resolve(import.meta.dirname, '../../../package.json'));
 const { chromium } = require('playwright');
-const base = (process.argv[2] || 'http://localhost:41130').replace(/\/$/, '');
+const base = (process.argv[2] || 'http://localhost:41141').replace(/\/$/, '');
 const events = fs.readdirSync('src/content/events').filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(`src/content/events/${f}`, 'utf8')));
 const browser = await chromium.launch({ channel: 'chrome' });
 let bad = 0;

@@ -12,7 +12,7 @@ Beepity-beep!
 
 A text message jangled the phone in his pocket. Craig extracted the device and tapped the screen.
 
-YOU’RE GOING TO PASS!
+You’re going to pass!
 
 The message came from Mary Handrick, his tutor at the Durango Adult Education Center. A grin flipped Craig’s tense scowl before he could stop it. This was so like her. Always a cheerleader.
 

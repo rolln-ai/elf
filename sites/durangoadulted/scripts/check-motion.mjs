@@ -17,7 +17,7 @@ const { chromium } = require('playwright');
 const args = process.argv.slice(2);
 const wi = args.indexOf('--widths');
 const widths = wi >= 0 ? args.splice(wi, 2)[1].split(',').map(Number) : [390, 1440];
-const [base = 'http://localhost:41130', ...rest] = args;
+const [base = 'http://localhost:41141', ...rest] = args;
 const paths = rest.length ? rest : ['/', '/meals-menus/meal-delivery/'];
 const TARGETS = [['.sweep .dial-hand', null, 'the clock fork'], ['.sweep .dial-window', null, 'the clock window']];
 

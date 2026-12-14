@@ -4,7 +4,7 @@
 - Reviewed [`d59e1c9a96cedf1044488ea82d107610b1304bda`](https://github.com/rolln-ai/elf/commit/d59e1c9a96cedf1044488ea82d107610b1304bda) on `t3/day-14-durangoadulted-build` in the [Elf repository](https://github.com/rolln-ai/elf/tree/d59e1c9a96cedf1044488ea82d107610b1304bda/sites/durangoadulted)
 - Preview hosts [durangoadulted.elf.rolln.ai](https://durangoadulted.elf.rolln.ai/) and [elf-durangoadulted.vercel.app](https://elf-durangoadulted.vercel.app/)
 - Reviewed December 14, 2026, at 9:05 a.m. MST (America/Denver)
-- Status **open** with zero high, two medium, three low, and one informational finding
+- Status **closed** with zero high, two medium, three low, and one informational finding. Five fixed (S1, S2, S3, S4, and S6) and S5 decided (accepted for the demo, as on Days 11 and 13). Git history still holds the S1 address; rewriting it is Haydn's decision. Released in deployment `dpl_E2tetVvnDHGyhxJ2FoHERtu4qutC` from commit `e3c7d82`
 
 ## Scope
 
@@ -57,6 +57,20 @@ Check the first response with redirects disabled. The first seven rows carried `
 
 This review changes only this report.
 
+Builder's fixes:
+
+- [`eaee927`](https://github.com/rolln-ai/elf/commit/eaee927): the auto-login address removed from the crawl, `check-secrets.mjs` in the build, and the note to the center in HANDOFF.md (S1).
+- [`64d6423`](https://github.com/rolln-ai/elf/commit/64d6423): the featured story as a relation with build and output checks (S2), the pinned time sheet and the reviewed event form list (S3), the sign-in wording in HANDOFF.md and the callback (S4), the demo editor decision (S5), and both robots directives in `check-redirects.mjs` with the edge exceptions in HANDOFF.md (S6).
+- [`e3c7d82`](https://github.com/rolln-ai/elf/commit/e3c7d82): the resolutions above.
+
+Released from [`e3c7d82`](https://github.com/rolln-ai/elf/commit/e3c7d82) on branch `t3/day-14-durangoadulted-fixes` with `node scripts/release.mjs` as deployment `dpl_E2tetVvnDHGyhxJ2FoHERtu4qutC` ([elf-durangoadulted-qca30gahl-rolln.vercel.app](https://elf-durangoadulted-qca30gahl-rolln.vercel.app), aliased to [durangoadulted.elf.rolln.ai](https://durangoadulted.elf.rolln.ai/)). The deployment record names that commit and a clean tree. Both [durangoadulted.elf.rolln.ai](https://durangoadulted.elf.rolln.ai/) and [elf-durangoadulted.vercel.app](https://elf-durangoadulted.vercel.app/) answer 200 with `X-Robots-Tag: noindex, nofollow`. The [redirect check](redirect-check.md) against the live host passes: 198 old URLs, 0 failures, 0 chains, and both `noindex` and `nofollow` on 374 of 374 answers. The commit after the release changes only these review files, the redirect report, and one line of the redirect checker's report text.
+
+After the release, signed out: the [HTTP root](http://durangoadulted.elf.rolln.ai/) answers 308 with no robots header, the [Decap map](https://durangoadulted.elf.rolln.ai/admin/decap/decap-cms.js.map) answers 403 with `noindex` alone, the deployment's own address answers 302 to Vercel's sign-in with `noindex` alone, and a [made-up address](https://durangoadulted.elf.rolln.ai/no-such-page/) answers 404 with both directives. These match S6 and the handoff.
+
+`pnpm build` passes: check-secrets (2,245 addresses in 217 files), contrast, check-uploads, check-guards (105 link cases plus the sanitizer, sign-in, time sheet, event form, and featured story tests), check-vendor (98 files), check-map (198 rows), check-cms (61 files), copy-check (71 pages, 0 findings), and check-links (71 pages, 3,245 internal links, 0 problems). Against the local build, on all 69 pages, each run in the foreground: `check-headings` at 1440, 1280, 1024, 768, 390, and 320 (456 sections, 1,683 scroll positions); `check-overflow` at 320, 390, 768, 1024, 1280, and 1440 and with `--spacing` at 320, 390, 768, 1024, and 1440, nothing cut off; `check-edges` 6,276 containers and grid items on the column lines at five widths; `check-focus` 5,472 stops at 390 and 1440; axe 0 violations in 138 runs at 390 and 1440; `check-motion` 4 checks; `check-dates`; and `check-cms --browser`, where Decap accepts the config. Against the live host: `check-headings` on Privacy, the four video pages, Sponsorship, Board, ESL, ECTS, Pearson VUE, the home page, the Spanish page, and Register at the same six widths (204 sections, 856 scroll positions), and `check-overflow` on the same pages at 320, 390, 768, and 1440.
+
 ## Remaining / deferred
+
+Builder's note: nothing from the table is deferred. Two things stay open and are not the builder's to close. The S1 address is still in the commits before `eaee927`, on this branch and on `t3/day-14-durangoadulted-build`; whether to rewrite that history is Haydn's decision. And only the center can confirm what the Apricot link grants and replace it. The reviewer's note follows as written.
 
 All six findings await the builder’s response. Verify the Apricot permissions through the account owner. Live editor roles, draft privacy, branch protection, and the first GitHub exchange remain cutover checks.

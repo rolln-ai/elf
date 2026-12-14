@@ -3,7 +3,7 @@
 - Reviewer thread: `Elf Day: durangoadulted design review`
 - Preview URL: https://durangoadulted.elf.rolln.ai/ (the same build is at https://elf-durangoadulted.vercel.app/)
 - Reviewed at: 2026-12-14, 09:11 MST (America/Denver), against branch `t3/day-14-durangoadulted-build` at commit `d59e1c9`
-- Status: open. 16 findings: 2 high, 5 medium, and 9 low.
+- Status: closed. 16 findings: 2 high, 5 medium, and 9 low. All 16 fixed; one part of D14 (a share card drawn from each story's own photo) decided against. Released in deployment `dpl_E2tetVvnDHGyhxJ2FoHERtu4qutC` from commit `e3c7d82`.
 
 I changed nothing in the site. Everything in this file is mine except the builder's "Brand rationale" bullets, which are copied as written.
 
@@ -153,8 +153,16 @@ The site feels made for this place without being busy: the valley under the firs
 
 ## Fixes made
 
-None yet. This section is for the builder.
+- [`b38d681`](https://github.com/rolln-ai/elf/commit/b38d681): the caption with no order (D1), the sticky heading rule and `check-headings.mjs` (D2), phone numbers under each title on phones (D3), the Spanish line, numbers, and `lang="en"` (D4), the sponsor list and its build check (D5), board names and offices (D6), repeated and invented headings and sentence case (D7), the hero's citizenship link at phone and tablet widths (D8, D9), the Citizenship section (D10), Register's closing block (D11), "Over the past 36 years," (D12), the long label column (D13), new first-screen photos and larger sources (D14), the phone header (D15), and the footer sizes (D16).
+- [`64d6423`](https://github.com/rolln-ai/elf/commit/64d6423): the Spanish share card (D4), the default card for stories (D14), the citizenship link's own row on phones and the title numbers wrapping under text spacing (D3, D8), the events list stacked below 58rem, and HANDOFF.md (suggested edits, labels, layout, judgment calls).
+- [`e3c7d82`](https://github.com/rolln-ai/elf/commit/e3c7d82): the resolutions above.
+
+Released from [`e3c7d82`](https://github.com/rolln-ai/elf/commit/e3c7d82) on branch `t3/day-14-durangoadulted-fixes` with `node scripts/release.mjs` as deployment `dpl_E2tetVvnDHGyhxJ2FoHERtu4qutC` ([elf-durangoadulted-qca30gahl-rolln.vercel.app](https://elf-durangoadulted-qca30gahl-rolln.vercel.app), aliased to [durangoadulted.elf.rolln.ai](https://durangoadulted.elf.rolln.ai/)). The deployment record names that commit and a clean tree. Both [durangoadulted.elf.rolln.ai](https://durangoadulted.elf.rolln.ai/) and [elf-durangoadulted.vercel.app](https://elf-durangoadulted.vercel.app/) answer 200 with `X-Robots-Tag: noindex, nofollow`. The [redirect check](redirect-check.md) against the live host passes: 198 old URLs, 0 failures, 0 chains, and both `noindex` and `nofollow` on 374 of 374 answers. The commit after the release changes only these review files, the redirect report, and one line of the redirect checker's report text.
+
+`pnpm build` passes: check-secrets (2,245 addresses in 217 files), contrast, check-uploads, check-guards (105 link cases plus the sanitizer, sign-in, time sheet, event form, and featured story tests), check-vendor (98 files), check-map (198 rows), check-cms (61 files), copy-check (71 pages, 0 findings), and check-links (71 pages, 3,245 internal links, 0 problems). Against the local build, on all 69 pages, each run in the foreground: `check-headings` at 1440, 1280, 1024, 768, 390, and 320 (456 sections, 1,683 scroll positions); `check-overflow` at 320, 390, 768, 1024, 1280, and 1440 and with `--spacing` at 320, 390, 768, 1024, and 1440, nothing cut off; `check-edges` 6,276 containers and grid items on the column lines at five widths; `check-focus` 5,472 stops at 390 and 1440; axe 0 violations in 138 runs at 390 and 1440; `check-motion` 4 checks; `check-dates`; and `check-cms --browser`, where Decap accepts the config. Against the live host: `check-headings` on Privacy, the four video pages, Sponsorship, Board, ESL, ECTS, Pearson VUE, the home page, the Spanish page, and Register at the same six widths (204 sections, 856 scroll positions), and `check-overflow` on the same pages at 320, 390, 768, and 1440.
+
+Checked by eye in Chromium with emulated widths: the home page at 320, 390, 600, 768, 834, and 1024, GED at 320 and 390, the Spanish page at 390 and 1440, and ESL, Board, Events, the Durango calendar, Spellebration, Privacy, Sponsorship, Staff, Community education, Register, Donate, Get involved, and Pearson VUE at 1440. No physical phone was used.
 
 ## Remaining / deferred
 
-None yet. This section is for the builder.
+Builder's note: nothing from the table is deferred. Three things stay open for Haydn or the center, all listed in HANDOFF.md under "Suggested edits": the right number of years for Our Mission (D12), whether the crime figures and the stray heading belong anywhere (D5), and the heading case and moved paragraphs (D7). On a phone the two numbers now show under the title and again in the plum band a screen below; I kept both: the fix brief asked for the numbers in each title block, and the band is the same on every page.

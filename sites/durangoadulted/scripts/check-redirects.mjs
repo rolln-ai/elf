@@ -117,7 +117,7 @@ ${stats.home ? `${stats.home} redirect(s) land on the home page.` : 'No redirect
 
 Documents are not in this repository. Each old document address redirects to the section of the page that lists it, and that page links the center's own copy until the files are copied in at cutover (HANDOFF.md, "Removing noindex at cutover").
 
-${demo ? 'This is a preview host, so an answer from the site without both `noindex` and `nofollow` counts as a failure.' : 'This is the center\'s own domain, where the header is taken off at cutover, so a missing `noindex` or `nofollow` is counted and not failed.'} Three answers come from Vercel before the site's own rules and are outside this check: the plain \`http://\` address, the sign-in wall on Vercel's team-only addresses, and a blocked source map (HANDOFF.md, "Removing noindex at cutover").
+${demo ? 'This is a preview host, so an answer from the site without both `noindex` and `nofollow` counts as a failure.' : 'This is the center\'s own domain, where the header is taken off at cutover, so a missing `noindex` or `nofollow` is counted and not failed.'} Three answers come from Vercel before the site's own rules and are outside this check: the plain \`http://\` address, the sign-in wall on Vercel's team-only addresses, and a blocked source map (HANDOFF.md, "Domain and search").
 
 The reason for each row is in the notes column of the map.
 

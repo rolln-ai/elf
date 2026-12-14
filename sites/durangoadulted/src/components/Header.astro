@@ -1,7 +1,7 @@
 ---
 // The concept's header: the Classes menu, About, Volunteer, the language
-// link, Donate, and one solid button. On phones the second row keeps
-// Volunteer, Donate, and Register in reach on every page.
+// link, Donate, and one solid button. On phones the second row keeps Donate
+// and Register in reach on every page, and Volunteer moves into the menu.
 import Icon from './Icon.astro';
 import { classesMenu } from '../lib/site';
 interface Props { es?: boolean }
@@ -20,6 +20,7 @@ const here = (href: string) => (href === path ? 'page' : undefined);
       </summary>
       <div class="links">
         {classesMenu.map((l) => <a href={l.href} class={l.sub ? 'sub' : undefined} aria-current={here(l.href)}>{l.label}</a>)}
+        <a class="phone" href="/volunteer/" aria-current={here('/volunteer/')}>Volunteer</a>
         <a class="compact" href="/our-mission/" aria-current={here('/our-mission/')}>About</a>
         <a class="compact" href="/blog/" aria-current={here('/blog/')}>Stories</a>
         <a class="compact" href="/contact/" aria-current={here('/contact/')}>Contact</a>

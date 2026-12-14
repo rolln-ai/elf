@@ -4,17 +4,17 @@ import Chapter from '../../components/Chapter.astro';
 import { getCollection } from 'astro:content';
 const staff = (await getCollection('staff')).sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name));
 ---
-<Page title="Our Caring Staff" description="Our staff personally invests in the success of every student at the Durango & Cortez Adult Education Center."
+<Page title="Our caring staff" description="Our staff personally invests in the success of every student at the Durango & Cortez Adult Education Center."
   lede="There’s a reason the Durango & Cortez Adult Education Center is known as “a caring learning environment.” It’s because our staff personally invests in the success of every student."
   photo="staff-team-2025-outdoors" plain>
 
-  <Chapter title="Our staff" solo>
+  <Chapter wide class="first">
     <ul class="people">
       {staff.map((p) => <li><b>{p.data.name}</b>{p.data.role}</li>)}
     </ul>
   </Chapter>
 
-  <Chapter title="Some Facts About Our Staff">
+  <Chapter title="Some facts about our staff">
     <p>Our strong culture of excellence and rich diversity offers our students a sense of belonging. Small learning environments also allow us to adapt our programs to the individual needs of our students, fulfilling accomplishments and creating long-lasting relationships.</p>
     <p>Our staff has a strong desire to help students take the next steps in achieving personal success. They give every student individualized attention, adapting to the needs of each learner. They are committed, culturally competent and qualified. They also are service-minded, understanding fully that a better education and increased language skills can enhance a person’s quality of life. If you’re interested in getting to know us before enrolling, please pay us a visit. We’re located in The Commons building next to Albertsons.</p>
   </Chapter>

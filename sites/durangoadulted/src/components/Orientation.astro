@@ -8,8 +8,8 @@ import Icon from './Icon.astro';
 interface Props { title: string; heading: string; description: string; video: string; videoTitle: string; program: 'ged' | 'esl'; notes?: boolean }
 const { title, heading, description, video, videoTitle, program, notes = false } = Astro.props;
 const back = program === 'ged'
-  ? { href: '/ged-preparation-durango/', label: 'High School Equivalency (GED)' }
-  : { href: '/esl-durango/', label: 'English as a Second Language (ESL)' };
+  ? { href: '/ged-preparation-durango/', label: 'High school equivalency (GED)' }
+  : { href: '/esl-durango/', label: 'English as a second language (ESL)' };
 const translations: [string, string, string, string?][] = [
   ['es', 'Spanish', 'Para traducir, haz clic en el botón CC en la parte inferior de la pantalla del video. A continuación, haz clic en el símbolo del engranaje y selecciona Subtítulos/CC. Después, selecciona Traducir automáticamente y selecciona tu idioma de la lista.'],
   ['pt', 'Portugues', 'Para tradução, clique no botão CC na parte inferior da tela do vídeo. Em seguida, clique no símbolo de engrenagem e selecione Legendas/CC, depois selecione Tradução Automática e selecione seu idioma na lista.'],
@@ -27,7 +27,7 @@ const translations: [string, string, string, string?][] = [
 <Page title={title} heading={heading} description={description} crumb={back}>
   <Chapter solo class="first">
     <Video id={video} title={videoTitle} />
-    <p class="line"><a class="link" href="/register/">How to Register<Icon name="arrow" /></a></p>
+    <p class="line"><a class="link" href="/register/">How to register<Icon name="arrow" /></a></p>
   </Chapter>
 
   {(notes || program === 'esl') && (

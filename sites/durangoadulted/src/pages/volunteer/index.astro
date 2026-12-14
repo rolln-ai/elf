@@ -6,13 +6,13 @@ import Icon from '../../components/Icon.astro';
 import { site, mail } from '../../lib/site';
 const libby = site.contacts.volunteer;
 ---
-<Page title="Volunteer" heading="Make a Difference by Volunteering in Education"
+<Page title="Volunteer" heading="Make a difference by volunteering in education"
   description="Tutors work one-on-one or with small groups of students. Every year more than 50 people volunteer in our programs."
   lede="Volunteer at the DAEC/CAEC and help create a better life for someone through an enhanced education or improved language skills."
   photo="volunteer-tutor-and-student-library" pos="50% 40%">
   <Fragment slot="actions"><a class="button" href={mail(libby.email, 'Volunteering')}>Email {libby.name}<Icon name="arrow" /></a></Fragment>
 
-  <Chapter title="Volunteer">
+  <Chapter solo class="first">
     <p>Every year more than 50 people volunteer in our programs and assist with our special events. DAEC/CAEC’s volunteers receive training and support. Tutors work one-on-one or with small groups of students. Tutoring supplements class work for individuals needing extra help or for those who cannot attend class regularly. Our tutors make a big difference in student success. If you’re looking to serve your community in a caring environment with teaching styles that support the individual needs of each student, <a href="/contact/">contact us today</a>.</p>
     <p>We are currently looking for experienced teachers to tutor students. Please email <a href={mail(libby.email, 'Volunteering')}>{libby.name}</a> if you are interested in helping a student achieve their educational goals.</p>
   </Chapter>
@@ -27,11 +27,11 @@ const libby = site.contacts.volunteer;
     </div>
   </section>
 
-  <Chapter title="Some Facts About Volunteering" class="first">
+  <Chapter title="Some facts about volunteering" class="first">
     <p>Did you know that volunteering can help reduce stress? Experts report that when we are focused on something other than ourselves it interrupts tension-producing patterns. Positive moods and emotions also strengthen our immune system. Additionally, volunteering is a great way to test out potential career paths and discover hidden talents within ourselves, fostering greater self-worth.</p>
   </Chapter>
 
-  <Chapter title="Tutor Time Sheet" id="time-sheet">
+  <Chapter title="Tutor time sheet" id="time-sheet">
     <p>We encourage all current tutors at our Durango and Cortez sites to please track the hours you spend tutoring and preparing to tutor. Accurately tracking this data helps our Center secure future funding. Click or tap the button below to submit your time after each tutoring session.</p>
     <p class="line"><a class="link" href={site.links.tutorTimeSheet}>Track Volunteer Times<Icon name="arrow" /></a></p>
   </Chapter>

@@ -72,6 +72,16 @@ for (const c of cfg.collections || []) {
   } else say(`${c.name}: needs a folder or a list of files`);
 }
 
+// 4. The sponsor lists hold names and nothing else. A pasted heading, a
+//    sentence, or a line of Markdown would be set as a supporter's name.
+{
+  const sponsors = JSON.parse(readFileSync(join(root, 'src/content/settings/sponsors.json'), 'utf8'));
+  for (const g of sponsors.groups) for (const m of g.members) {
+    const words = m.trim().split(/\s+/).length;
+    if (/[#;*_<>]/.test(m) || (/[.!?:]$/.test(m.trim()) && words > 5) || words > 9) say(`sponsors/${g.name}: "${m.slice(0, 60)}" does not look like a name (a #, a semicolon, a sentence, or more than nine words). A sentence or a heading belongs on the page, not in the list.`);
+  }
+}
+
 const bi = process.argv.indexOf('--browser');
 if (bi > 0) {
   const { createRequire } = await import('node:module');

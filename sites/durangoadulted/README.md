@@ -18,7 +18,7 @@ GED and English are two separate choices everywhere they appear together, each u
 | `src/styles/global.css` | The rest of the styles. It uses the jobs, never a raw hex |
 | `public/js/site.js` | Events, early prices, and test days leaving the page in Denver time, the Classes menu, and videos that load only when asked |
 | `src/lib/link-hosts.json`, `src/lib/links.ts` | Where a link may go. The PayPal and Colorado Gives links are pinned |
-| `src/lib/share.json`, `scripts/og.mjs` | The six share images and their alt text |
+| `src/lib/share.json`, `scripts/og.mjs` | The seven share images and their alt text |
 | `docs/url-map.csv` | Every old address and where it goes |
 | `docs/crawl/`, `docs/photos/` | The source: a crawl of durangoadulted.org from December 14, 2026, and its photos |
 | `concepts/`, `gallery/` | The homepage concepts and their gallery, kept as they were |

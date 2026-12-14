@@ -1,6 +1,6 @@
 # Handoff email: Durango Adult Education Center
 
-Drafted Dec 14, 2026, from `templates/handoff-email.md`. **Not sent.** It waits until Haydn says in the thread that he likes the finished site.
+Drafted Dec 14, 2026, from `templates/handoff-email.md`. **Sent Dec 14, 2026** from haydn@rolln.ai at Haydn's request in the thread, with both cards attached.
 
 **From:** haydn@rolln.ai. The preview's "About this preview" note offers help at this address.
 **To:** info@durangoadulted.org. This is the email in the header of the center's own site.
@@ -34,7 +34,7 @@ Checklist:
 - [x] The preview URL is the `*.elf.rolln.ai` host and returns 200.
 - [x] The GitHub link is the `main` tree URL (the site merged to `main` on Dec 14, 2026).
 - [x] Before and after images attached, current, and under 1 MB each: the X cards as JPEGs (about 175 KB each), shot from the live sites after the final deploy on Dec 14, 2026.
-- [ ] Sent, after Haydn confirms he likes the site.
+- [x] Sent Dec 14, 2026, at Haydn's request, and confirmed in Sent with both attachments.
 
 X post (draft, not posted; Haydn posts it by hand with the two cards, Before first):
 

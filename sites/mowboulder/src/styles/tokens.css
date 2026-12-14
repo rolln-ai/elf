@@ -1,0 +1,54 @@
+/* Meals on Wheels of Boulder: color tokens.
+   Brand colors come from the org's own theme stylesheet. Components use only
+   the role tokens below them, one color, one job. scripts/contrast.mjs reads
+   this file, checks every pair the CSS uses, and fails the build below 4.5:1
+   for text or 3:1 for marks. The comment on each role line is its job. */
+:root {
+  --orange: #CB4828;
+  --orange-deep: #B23E21;
+  --orange-night: #9C3219;
+  --amber: #E1941E;
+  --green: #27A12A;
+  --charcoal: #262222;
+  --charcoal-soft: #3A3434;
+  --taupe: #6B5D5D;
+  --paper: #EEEBE9;
+  --white: #FFFFFF;
+  --smoke: #726F6F;
+
+  --text: var(--charcoal); /* all body text and headings on light and warm grounds */
+  --text-quiet: var(--taupe); /* small notes, on white or paper only */
+  --text-on-dark: var(--white); /* text on the night band, the footer, and the give band */
+  --accent-on-dark: var(--amber); /* headings and link underlines on the night band and footer */
+  --ground: var(--white); /* the default page ground */
+  --ground-alt: var(--paper); /* quiet bands: who it is for, how to start, contact */
+  --ground-noon: var(--amber); /* the delivery window: the hero, title bands, and the menu, always with charcoal text */
+  --ground-give: var(--orange); /* giving only: the give band and its title band */
+  --ground-night: var(--charcoal); /* the story band and the footer */
+  --now: var(--green); /* now and today: the window arc on the clock and the Today tag */
+  --action: var(--charcoal); /* every solid button that is not a gift */
+  --action-hover: var(--charcoal-soft); /* that button on hover */
+  --action-text: var(--white); /* the label on that button */
+  --gift: var(--orange); /* buttons that give money (Donate, monthly, memorial, brick) on white and paper; on the give band they are charcoal */
+  --gift-hover: var(--orange-deep); /* those buttons on hover */
+  --gift-text: var(--white); /* the label on those buttons */
+  --mark: var(--orange); /* link underlines and the plate rings on white and paper */
+  --mark-on-noon: var(--charcoal); /* link underlines on amber, where orange would vanish */
+  --rule: var(--charcoal); /* the heavy rules over each row and the menu */
+  --rule-on-noon: var(--charcoal-soft); /* the lines between weekdays on the amber menu */
+  --rule-on-dark: var(--smoke); /* lines on the night band and footer */
+  --focus: var(--charcoal); /* the focus ring on light and warm grounds */
+  --focus-on-dark: var(--amber); /* the focus ring on the night band, footer, and give band */
+  --hairline: var(--paper); /* the line under the white header (decorative) */
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --text-quiet: var(--charcoal);
+    --gift: var(--orange-night);
+    --gift-hover: var(--charcoal);
+    --rule-on-noon: var(--charcoal);
+    --rule-on-dark: var(--white);
+    --mark: var(--charcoal);
+  }
+}

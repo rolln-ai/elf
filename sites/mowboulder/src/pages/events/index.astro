@@ -1,0 +1,51 @@
+---
+import Page from '../../layouts/Page.astro';
+import { getCollection } from 'astro:content';
+import { denverNow, until, when } from '../../lib/dates';
+import { site } from '../../lib/site';
+// Every event is printed twice: once under Coming up and once under Past.
+// public/js/site.js shows each in the right list by its end, in Denver time,
+// so an event leaves Coming up the minute it ends, with no rebuild. The build
+// starts each in the right list for the moment it was built.
+const now = denverNow();
+const events = (await getCollection('events')).map((e) => ({ ...e.data, id: e.id, ends: until(e.data.start, e.data.end) }));
+const upcoming = [...events].sort((a, b) => a.ends.localeCompare(b.ends));
+const past = [...events].sort((a, b) => b.ends.localeCompare(a.ends));
+type E = (typeof events)[number];
+---
+<Page title="Events" heading="Events 2026!" description="Events and campaigns that benefit Meals on Wheels of Boulder, coming up and past." photo="building-check-presentation" pos="50% 88%"
+  lede="Come back often to check for our upcoming events.">
+  {[
+    { key: 'upcoming', title: 'Coming up', list: upcoming, isPast: false, none: 'No events are scheduled right now. Come back often to check for our upcoming events.', ground: 'white' },
+    { key: 'past', title: 'Past Events', list: past, isPast: true, none: 'No past events yet.', ground: 'paper' },
+  ].map((group) => (
+    <section class:list={['section', `g-${group.ground}`]} aria-labelledby={`${group.key}-title`} data-events>
+      <div class="grid">
+        <h2 id={`${group.key}-title`} class="section-title">{group.title}</h2>
+        <ol class="rows events" role="list">
+          {group.list.map((e: E) => {
+            const ended = e.ends < now;
+            return (
+              <li class="row" data-until={e.ends} data-past={group.isPast ? '' : undefined} hidden={group.isPast ? !ended : ended}>
+                <h3 class="row-label">{e.title}</h3>
+                <div class="row-body">
+                  <p class="event-when">{when(e.start, e.end)}</p>
+                  {e.where && <p>{e.where}</p>}
+                  {e.summary && <p>{e.summary}</p>}
+                  {(e.donate || e.link || e.post) && (
+                    <div class="actions">
+                      {e.donate && <a class="btn btn-give" href={site.links.donate}>{e.linkLabel || 'Donate'}</a>}
+                      {e.link && <a class="btn btn-ink" href={e.link}>{e.linkLabel || 'Find out more'}</a>}
+                      {e.post && <a class="text-link" href={e.post}>Find out more here!</a>}
+                    </div>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+        <p class="events-none" data-events-none hidden={group.list.some((e: E) => (group.isPast ? e.ends < now : e.ends >= now))}>{group.none}</p>
+      </div>
+    </section>
+  ))}
+</Page>

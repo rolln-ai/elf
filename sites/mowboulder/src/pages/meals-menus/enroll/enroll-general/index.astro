@@ -1,0 +1,28 @@
+---
+import Page from '../../../../layouts/Page.astro';
+import Row from '../../../../components/Row.astro';
+import Section from '../../../../components/Section.astro';
+import CallBand from '../../../../components/CallBand.astro';
+import FormNote from '../../../../components/FormNote.astro';
+import { site, tel, mail, say } from '../../../../lib/site';
+---
+<Page title="New client enrollment" heading="New Client Enrollment" description="New client enrollment for Meals on Wheels of Boulder. Call (720) 780-3380 to enroll." photo="delivery-door-tray-trio" pos="50% 21%"
+  lede="Enroll today to start receiving delicious and nutritious meals delivered right to your door.">
+  <div class="page-aside" slot="aside">
+    <p class="aside-label">To start meals, call</p>
+    <a class="aside-big" href={tel(site.phone)}>{say(site.phone)}</a>
+    <p class="aside-small">{site.phoneHours}</p>
+  </div>
+  <Section>
+    <Row label="How to enroll" photo="client-at-door-with-meal" tall>
+      <p>We use a sliding scale based on an individual’s monthly income. Please call us to enroll so that we can discuss this with you personally.</p>
+      <FormNote what="enroll" live={site.links.enrollForm} />
+      <p>Questions: Call us at <a href={tel(site.phone)}>{say(site.phone)}</a> or email <a href={mail(site.email)}>{site.email}</a></p>
+    </Row>
+    <Row label="Home from the hospital?">
+      <p>Project Homecoming will provide you 5 free meals following a recent stay in the hospital or rehabilitation facility. No strings attached!</p>
+      <div class="actions"><a class="text-link" href="/meals-menus/project-homecoming/enroll-ph/">Project Homecoming Enrollment</a></div>
+    </Row>
+  </Section>
+  <CallBand />
+</Page>

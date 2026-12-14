@@ -1,0 +1,83 @@
+---
+import Page from '../../layouts/Page.astro';
+import Row from '../../components/Row.astro';
+import Section from '../../components/Section.astro';
+import { site, tel, mail, say } from '../../lib/site';
+const kitchen = 'Note: You must be 18 or over to volunteer in the kitchen or market.';
+// The roles in the order of the morning, each under the time it starts.
+const roles = [
+  { time: '7:30 a.m.', name: 'Early Morning Food Preparation', text: `Assemble individual “sides” (salad, dessert, fruit, etc.) and sacks for 1 1/2 to 2 hours once a week, 7:30 a.m. to 9:30 a.m. in our kitchen. ${kitchen} A 6-month minimum commitment is required for this position.`, photo: 'morning-crew-packing' },
+  { time: '8:00 a.m.', name: 'Dishwasher', text: 'Assist our kitchen staff by washing dishes, trays, mixers, and bowls and returning to assigned areas. Shifts are available one morning per week, 8:00 a.m. to 10:00 a.m. Note: You must be 18 or over and able to lift 40 lbs. to volunteer for this position. A 6-month minimum commitment is required for this position.' },
+  { time: '8:45 a.m.', name: 'Eat Well Café Morning Kitchen Assistant', text: `Help set up morning coffee, prepare side dishes and desserts, and set up the kitchen for lunchtime service from 8:45 a.m. to 10:30 a.m. ${kitchen}` },
+  { time: '9:30 a.m.', name: 'Mid-Morning Packers', text: `Place the pre-assembled bags and hot meals into “route sacks” for about 2 hours one morning a week, 9:30 a.m. to 11:30 a.m. ${kitchen} A 6-month minimum commitment is required for this position.`, photo: 'kitchen-loading-hot-meals' },
+  { time: '10:00 a.m.', name: 'Market Prep', text: 'Assist with preparing/stocking grab and go items in the market, including frozen Think Goodness brand (pies, quiches, soups). Work closely with market managers to identify and fulfill other needs. Shifts are Monday or Thursday from 10:00 to 12:00 PM. You must be 18 or older and able to lift up to 20 lbs. A minimum 6 month commitment is required for this position.' },
+  { time: '10:30 a.m.', name: 'Route Drivers and Substitute Drivers', text: 'Deliver a nutritious, delicious meal and a warm “hello” to those who are unable to leave their homes. Each route is an average of 8 stops and takes about 1.5 to 2 hours (10:30 a.m. to 12:30 p.m.). Substitutes are on a call list for any of the routes when a regular driver is unavailable. Substitute drivers should drive a minimum of once per month. Note: You must be 21 or over to be a delivery driver. A 6-month minimum commitment is required for route drivers.', photo: 'driver-car-meal-bag', tall: true },
+  { time: '10:30 a.m.', name: 'Meal Runners', text: 'Monday through Friday 10:30 to 11:30 AM. Are you organized, efficient, and work well under pressure? If so, meal running may be for you. This is the interface position between our drivers and our mid-morning packers.' },
+  { time: '10:45 a.m.', name: 'Eat Well Café Lunch Cashier', text: `Manage cash registers lunch service, close down cash register at end of shift from 10:45 a.m. to 1 p.m. Good cash handling skills needed. ${kitchen} All Café volunteers must be fully vaccinated.` },
+  { time: '10:45 a.m.', name: 'Eat Well Café Lunch Line Servers', text: `Serve entrée and hot sides to patrons as they move through the line and press paninis from 10:45 a.m. to 1 p.m. Assist with bussing tables and washing dishes. ${kitchen} All Café volunteers must be fully vaccinated.`, photo: 'cafe-volunteers' },
+  { time: 'Market hours', name: 'Niche Market Cashier', text: `Cashier in our little market. Good cash handling skills needed. ${kitchen}`, photo: 'niche-market-cashier', tall: true },
+  { time: 'Any time', name: 'Office Volunteers', text: 'Assist with lunch sack preparation, help with mailings, make phone calls and more, depending on interest and skills.', photo: 'volunteers-with-sacks' },
+];
+const idOf = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const stats = [['393', 'Volunteers'], ['18,503+', 'Volunteer Hours Donated'], ['96K+', 'Meals Served and Delivered'], ['2.9 Million', 'Meals since 1969']];
+---
+<Page title="Volunteer" description="Volunteer with Meals on Wheels of Boulder: drivers, substitute drivers, kitchen, market, and Eat Well Café shifts. Whether you can give two hours or ten hours a week, we need you."
+  lede="Join our family of volunteers preparing, serving and delivering nutritious meals to our vulnerable Boulder neighbors." photo="drivers-picking-up-meals" pos="50% 30%">
+  <Fragment slot="actions"><a class="btn btn-ink" href={site.links.volunteerSignUp}>Sign Up</a><a class="text-link" href={site.links.volunteerLogin}>Volunteer login</a></Fragment>
+  <div class="page-aside" slot="aside">
+    <p class="aside-label">Questions? Contact Kelley</p>
+    <a class="aside-big" href={tel(site.volunteerPhone)}>{say(site.volunteerPhone)}</a>
+    <p class="aside-small"><a href={mail(site.volunteerEmail)}>{site.volunteerEmail}</a></p>
+  </div>
+  <Section>
+    <Row label="Make a difference and change the world, right here at home." photo="volunteers-aprons-kitchen" tall pos="50% 30%">
+      <p>Meals on Wheels of Boulder has been delivering meals to our Boulder neighbors since 1969. We are a local non-profit that makes life a little easier for people who want to live independently but have trouble preparing their own meals.</p>
+      <p>We have many volunteer opportunities! Whether you can give two hours or ten hours a week, we need you!</p>
+      <p>Join our team, volunteer today, and help keep the wheels turning!</p>
+      <p>Currently we really need drivers, subdrivers, and Eat Well Café volunteers (server, cashier, dishwasher).</p>
+      <p>Note: You must be at least 18 years old to volunteer in the kitchen or market and 21 or over to be a delivery driver.</p>
+      <div class="actions"><a class="btn btn-ink" href={site.links.volunteerSignUp}>Sign Up</a></div>
+    </Row>
+  </Section>
+  <Section title="Volunteer Opportunities" id="opportunities" ground="white">
+    <Row label="Roles by start time" level="h3" id="roles">
+      <ul class="link-list two jump">
+        {roles.map((r) => <li><a href={`#${idOf(r.name)}`}>{r.time}: {r.name}</a></li>)}
+      </ul>
+    </Row>
+    {roles.map((r) => (
+      <Row num={r.time} label={r.name} level="h3" id={idOf(r.name)} photo={r.photo} tall={r.tall}>
+        <p>{r.text}</p>
+      </Row>
+    ))}
+  </Section>
+  <Section title="Corporate and Group Volunteers" id="groups" ground="paper" wide>
+    <Row label="Team building" level="h3" photo="valentine-cards">
+      <p>We have several team building opportunities for corporate teams or groups:</p>
+      <ul>
+        <li><b>Become a route driver or sub driver.</b> Whether it be one person from the company taking on a route or sharing the route with a group of people from your team, you can make a difference by delivering hot, nutritious meals and a friendly check-in to Boulder neighbors in need.</li>
+        <li><b>Card Creation.</b> Gather your team together to create cheerful cards for our clients. These cards brighten their days.</li>
+        <li><b>Gift Creation.</b> Is your group craftsy? Create small gifts for our clients!</li>
+        <li><b>Special Events.</b> From time to time we may have special events planned which will need groups of volunteers. Check back here for more information.</li>
+        <li><b>Social Media Ambassadors.</b> Is your team great with social media? Help spread the word about Meals on Wheels of Boulder by liking, commenting on, and sharing posts.</li>
+        <li><b>Fundraise for us!</b> There are many creative ideas for hosting a fundraiser for Meals on Wheels of Boulder. Or, to make it simple, we can set up an online fundraising page for your members to donate. For more information, check out our <a href="https://mowboulder.org/wp-content/uploads/2024/01/Fundraise-for-us-1.pdf">Fundraise for Us Guide</a>.</li>
+      </ul>
+    </Row>
+    <Row label="Court-ordered community service" level="h3" id="court-ordered">
+      <p>Click the button below if you are looking to volunteer to fulfill court-ordered community service hours.</p>
+      <p>Please note that we do not accept any felony charges.</p>
+      <div class="actions"><a class="btn btn-ink" href={site.links.courtOrdered}>Sign up</a></div>
+    </Row>
+  </Section>
+  <Section>
+    <Row label="Our Volunteers are Awesome! 2025 Stats" id="stats">
+      <ul class="stat-list">
+        {stats.map(([n, l]) => <li><b>{n}</b> {l}</li>)}
+      </ul>
+      <figure class="row-quote">
+        <blockquote><p>“There are no words adequate enough to express my gratitude. You (MOW) saved me & fed me when I couldn’t afford it. I couldn’t have gotten through this past year without you!”</p></blockquote>
+        <figcaption>Marilyn</figcaption>
+      </figure>
+    </Row>
+  </Section>
+</Page>

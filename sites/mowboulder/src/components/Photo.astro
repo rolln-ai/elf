@@ -1,0 +1,28 @@
+---
+// One of Meals on Wheels of Boulder's own photos (docs/photos), as AVIF and
+// WebP at responsive sizes with one JPEG for old browsers. The class goes on
+// the <picture>, which the stylesheet sizes, and --natural tells it the
+// photo's own width so a row never stretches it. pos keeps faces in the crop.
+import { getImage } from 'astro:assets';
+import { photos, alts, focus } from '../lib/photos';
+interface Props { name: string; alt?: string; sizes?: string; priority?: boolean; class?: string; pos?: string }
+const { name, alt, sizes = '(min-width: 960px) 40vw, 100vw', priority = false, class: cls, pos } = Astro.props;
+const src = photos[name];
+if (!src) throw new Error(`Photo not found in docs/photos: ${name}`);
+const text = alt ?? alts[name];
+if (text === undefined) throw new Error(`Photo has no description in src/lib/photos.ts: ${name}`);
+const widths = [480, 800, 1200, 1600, 2000].filter((w) => w < src.width);
+widths.push(Math.min(src.width, 2000));
+const set = async (format: 'avif' | 'webp', quality: number) =>
+  (await Promise.all(widths.map(async (w) => `${(await getImage({ src, width: w, format, quality })).src} ${w}w`))).join(', ');
+const avif = await set('avif', 50);
+const webp = await set('webp', 64);
+const fallback = await getImage({ src, width: Math.min(1200, src.width), format: 'jpg', quality: 72 });
+const position = pos ?? focus[name];
+---
+<picture class={cls} style={`--natural: ${src.width}px`}>
+  <source type="image/avif" srcset={avif} sizes={sizes} />
+  <source type="image/webp" srcset={webp} sizes={sizes} />
+  <img src={fallback.src} alt={text} width={src.width} height={src.height} style={position ? `object-position: ${position}` : undefined}
+    loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" />
+</picture>

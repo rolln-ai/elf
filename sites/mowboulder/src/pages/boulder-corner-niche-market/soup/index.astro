@@ -1,0 +1,23 @@
+---
+import Page from '../../../layouts/Page.astro';
+import Row from '../../../components/Row.astro';
+import Section from '../../../components/Section.astro';
+import MarketVisit from '../../../components/MarketVisit.astro';
+import { places } from '../../../lib/site';
+const flavors = ['NEW RECIPE! New England-Style Clam Chowder', 'NEW! Garden Vegetable', 'NEW! Chef Todd’s Beef & Beans Chili', 'NEW RECIPE! Rocky Mountain Beef Barley', 'NEW! Chef Todd’s Creamy Chicken & Rice', 'NEW! Chef Todd’s Tuscan White Bean', 'Colorado Green Chili Stew'];
+---
+<Page title="Soup" description="Delicious soup sold in the Niche Market: Think Goodness Foods soups from the Meals on Wheels of Boulder kitchen, $5 per pint or $10 per quart." photo="veggie-soup" pos="50% 50%"
+  crumb={{ href: '/boulder-corner-niche-market/', label: 'The Niche Market' }} lede="Delicious soup ready to be warmed up and enjoyed at home.">
+  <MarketVisit slot="aside" />
+  <Section>
+    <Row label="Think Goodness Foods™ soups">
+      <p>From the kitchen of Meals on Wheels of Boulder, our social mission venture Think Goodness Foods™ is proud to present our hearty soups!</p>
+      <p>With each Think Goodness Foods™ quart of soup sold, 100% of the proceeds benefit Meals on Wheels of Boulder.</p>
+    </Row>
+    <Row label="Flavors" photo="chefs-cooking">
+      <ul class="flavors">{flavors.map((f) => <li>{f}</li>)}</ul>
+      <p>Look for our Seasonal Flavors!</p>
+      <p>Pick up our soup by visiting The Niche Market today! Think Goodness Foods products are available year-round. Meals on Wheels of Boulder, 3701 Canfield St., Boulder, CO 80301. Cost is just {places.market.soupPrice}.</p>
+    </Row>
+  </Section>
+</Page>

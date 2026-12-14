@@ -1,0 +1,9 @@
+---
+import Page from '../layouts/Page.astro';
+import { site, tel, say } from '../lib/site';
+// Served with status 410 for addresses the old site had and this one retired
+// on purpose (docs/url-map.csv). vercel.json sends them here.
+---
+<Page title="This page was removed" description="This page was removed from the site." noindex noCanonical lede="This page was removed from the site.">
+  <Fragment slot="actions"><a class="btn btn-ink" href="/">Home</a><a class="text-link" href="/meals-menus/">Meals and menus</a><a class="text-link" href={tel(site.phone)}>Call {say(site.phone)}</a></Fragment>
+</Page>

@@ -1,0 +1,11 @@
+---
+import { site, places, tel, mail, say, span } from '../lib/site';
+const { market } = places;
+---
+<div class="page-aside">
+  <p class="aside-label">Hours</p>
+  <p class="aside-small">{market.days}, {span(market)}<br />{market.closed}</p>
+  <p class="aside-label aside-gap">{site.street}, {site.city}, {site.region} {site.zip}</p>
+  <a class="aside-big" href={tel(market.phone)}>{say(market.phone)}</a>
+  <p class="aside-small"><a href={mail(market.email)}>{market.email}</a></p>
+</div>

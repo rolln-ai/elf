@@ -1,0 +1,44 @@
+---
+// The concept's header, kept as it was: the logo, four links, the phone
+// number, Get meals, and Donate. One more control opens every other page:
+// Menu below 1200px, More beside the four links at 1200px and up.
+import { site, top, nav, tel, say } from '../lib/site';
+const here = Astro.url.pathname;
+const current = (href: string) => (here === href ? 'page' : undefined);
+---
+<aside class="callbar-wrap" aria-label="Start meals by phone"><a class="callbar" href={tel(site.phone)}>To start meals, call <strong>{say(site.phone).replace(' ', ' ')}</strong></a></aside>
+<header class="site-head">
+  <div class="grid">
+    <div class="head-inner">
+      <a class="brand" href="/"><img src="/img/logo-mowboulder.webp" alt="Meals on Wheels Boulder, home" width="480" height="214" /></a>
+      <nav class="nav" aria-label="Main">
+        {top.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+      </nav>
+      <details class="menu-toggle" data-nav>
+        <summary><span class="menu-icon" aria-hidden="true"></span><span class="menu-sr visually-hidden">Menu</span><span class="menu-word">More</span></summary>
+        <div class="menu-panel">
+          <div class="grid">
+            <nav aria-label="All pages">
+              <div class="menu-groups">
+                {nav.map((group) => (
+                  <div class="menu-group">
+                    <h2>{group.label}</h2>
+                    <ul>
+                      {group.pages.map((p) => <li><a href={p.href} aria-current={current(p.href)}>{p.label}</a></li>)}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+              <p class="menu-tel">To start meals, call <a href={tel(site.phone)}>{say(site.phone)}</a></p>
+            </nav>
+          </div>
+        </div>
+      </details>
+      <div class="head-actions">
+        <a class="head-tel" href={tel(site.phone)}><span class="head-tel-label">Start meals</span> {say(site.phone).replace(' ', ' ')}</a>
+        <a class="head-meals" href="/meals-menus/enroll/enroll-general/" aria-current={current('/meals-menus/enroll/enroll-general/')}>Get meals</a>
+        <a class="btn btn-give" href={site.links.donate}>Donate</a>
+      </div>
+    </div>
+  </div>
+</header>

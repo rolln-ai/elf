@@ -1,0 +1,17 @@
+---
+// One row on the ten-column grid: a heavy rule, the label in columns 1 to 3,
+// and the words in columns 4 to 9, all sharing one top edge. Every row reads
+// at the same width. A photo follows the words at their width (tall: half
+// that, for portraits; wide: a 5:2 strip), so a long text never runs down a
+// narrow column beside a picture.
+import Photo from './Photo.astro';
+interface Props { label?: string; note?: string; num?: string; id?: string; photo?: string; pos?: string; tall?: boolean; wide?: boolean; as?: 'li' | 'div'; level?: 'h2' | 'h3' }
+const { label, note, num, id, photo, pos, tall = false, wide = false, as: Tag = 'li', level = 'h2' } = Astro.props;
+const Heading = level;
+const sizes = tall ? '(min-width: 960px) 26rem, 100vw' : '(min-width: 1440px) 782px, (min-width: 960px) 55vw, 100vw';
+---
+<Tag class:list={['row', { 'has-media': photo }]} id={id}>
+  {(label || num) && <Heading class="row-label">{num && <span class="num">{num}</span>}{label}{note && <span class="row-note">{note}</span>}</Heading>}
+  <div class="row-body"><slot /></div>
+  {photo && <Photo name={photo} class:list={['row-media', { tall, wide }]} pos={pos} sizes={sizes} />}
+</Tag>

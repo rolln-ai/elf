@@ -1,0 +1,44 @@
+---
+import Page from '../../layouts/Page.astro';
+import Row from '../../components/Row.astro';
+import Section from '../../components/Section.astro';
+import { site, tel, say, doc } from '../../lib/site';
+import { board, advisory, staff } from '../../lib/people';
+const stats = [['2.9 million', 'Meals prepared and delivered or served since 1969'], ['90%', 'of our home delivery clients are 60 years old or older.'], ['26%', 'of our home delivery clients contribute $1.50 or less/meal'], ['393', 'active volunteers helped pack and deliver 300+ hot meals five days a week']];
+---
+<Page title="About us" heading="About Us" description="Meals on Wheels of Boulder provides nutritious meals and a daily check-in for the Boulder community. Learn more about us and our work!"
+  photo="visit-living-room" pos="50% 30%" lede="Bringing health and humanity to the table">
+  <Section>
+    <Row label="Our mission" photo="staff-trio-kitchen">
+      <p>{site.mission} Founded in 1969, Meals on Wheels of Boulder is a 501(c)3 non-profit organization, located in Boulder, Colorado.</p>
+      <p>We provide healthy and high-quality meals to people who truly need them. We serve the lonely, isolated, often invisible members of our community who are not able to shop for or prepare their own meals. Our clients are able to maintain health longer, age in place in their own homes and enjoy improved quality of life, independence and dignity.</p>
+      <ul class="stat-list">{stats.map(([n, l]) => <li><b>{n}</b> {l}</li>)}</ul>
+      <p><a href="https://www.youtube.com/watch?v=cMfHyBeLieQ">Watch our About Us video on YouTube</a>. Thank you to Chris Alstrin for creating this video for us!</p>
+    </Row>
+    <Row label="Flyers">
+      <p>Feel free to share our informational flyers about our meal delivery service and Project Homecoming. To sign up for meal delivery or Project Homecoming, please see our <a href="/meals-menus/enroll/enroll-general/">sign up page</a> or call <a href={tel(site.phone)}>{say(site.phone)}</a> (9 a.m. to 2 p.m.).</p>
+      <ul class="link-list">
+        <li><a href={doc('2023/01/Nutritious-Delicious-Meals-Flyer-1.pdf.pdf')}>Nutritious, delicious meals flyer (PDF)</a></li>
+        <li><a href={doc('2023/01/Get-5-free-meals-with-Project-Homecoming-1.pdf.pdf')}>Get 5 free meals with Project Homecoming flyer (PDF)</a></li>
+      </ul>
+    </Row>
+    <Row label="Board of Directors" id="board">
+      <ul class="people">{board.map(([n, r]) => <li><b>{n}</b>{r && <span>{r}</span>}</li>)}</ul>
+    </Row>
+    <Row label="Advisory Council" id="advisory">
+      <ul class="people">{advisory.map((n) => <li><b>{n}</b></li>)}</ul>
+    </Row>
+    <Row label="Staff" id="staff">
+      <ul class="people">{staff.map(([n, r]) => <li><b>{n}</b><span>{r}</span></li>)}</ul>
+      <div class="actions"><a class="text-link" href="/team-members/">Meet the team</a><a class="text-link" href="/join-our-team/">Join our team</a></div>
+    </Row>
+    <Row label="More about us">
+      <ul class="link-list">
+        <li><a href="/about-us/finances-reports/">Finances and reports</a></li>
+        <li><a href="/about-us/partners-and-resources-links/">Partners and resources</a></li>
+        <li><a href="/press/">Press</a></li>
+        <li><a href="/contact/">Contact us</a></li>
+      </ul>
+    </Row>
+  </Section>
+</Page>

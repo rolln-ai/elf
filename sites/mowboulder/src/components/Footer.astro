@@ -1,0 +1,49 @@
+---
+import { site, tel, mail, say, indexable } from '../lib/site';
+import note from '../lib/demo-note.json';
+const year = new Date().getFullYear();
+---
+<footer class="site-foot g-night">
+  <div class="grid">
+    <div class="foot-contact">
+      <p class="foot-name">{site.name}</p>
+      <p><a href={site.map}>{site.street}<br />{site.city}, {site.region} {site.zip}</a></p>
+      <p><a href={tel(site.phone)}>{say(site.phone).replace(' ', ' ')}</a><br /><a href={mail(site.email)}>{site.email}</a></p>
+      <p>Delivering meals in Boulder since {site.founded}.</p>
+    </div>
+    <nav class="foot-links" aria-label="Meals">
+      <h2>Meals</h2>
+      <a href="/meals-menus/meal-delivery/">Meal delivery</a>
+      <a href="/meals-menus/menus/">Menus</a>
+      <a href="/meals-menus/project-homecoming/">Project Homecoming</a>
+    </nav>
+    <nav class="foot-links" aria-label="Get involved">
+      <h2>Get involved</h2>
+      <a href="/give/">Ways to give</a>
+      <a href="/volunteer/">Volunteer</a>
+      <a href="/events/">Events</a>
+      <a href={site.links.newsletter}>Join our newsletter on mowboulder.org</a>
+    </nav>
+    <nav class="foot-links" aria-label="About">
+      <h2>About</h2>
+      <a href="/about-us/">About us</a>
+      <a href="/eat-well-cafe-boulder-lunch/">Eat Well Café</a>
+      <a href="/boulder-corner-niche-market/">The Niche Market</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <p class="foot-social">
+      <a href={site.social.facebook}>Facebook</a>
+      <a href={site.social.instagram}>Instagram</a>
+      <a href={site.social.twitter}>X (Twitter)</a>
+      <a href={site.social.linkedin}>LinkedIn</a>
+    </p>
+    <p class="foot-small">Tax ID: {site.taxId} · © {year} {site.shortName}</p>
+    {!indexable && (
+      <div class="preview-note" id="about-preview">
+        <h2>About this preview</h2>
+        <p>A volunteer-built concept for {note.org}, not their official site, which is <a href={note.officialUrl}>{note.officialLabel}</a>. <a href={note.repoUrl}>The code is on GitHub</a>. If you’d like help with it, write to me at <a href={mail(note.helpEmail)}>{note.helpEmail}</a>.</p>
+        <p class="link-line"><a href={note.seriesUrl}>{note.seriesText}</a></p>
+      </div>
+    )}
+  </div>
+</footer>

@@ -1,0 +1,24 @@
+---
+import Page from '../../../../layouts/Page.astro';
+import Row from '../../../../components/Row.astro';
+import Section from '../../../../components/Section.astro';
+import CallBand from '../../../../components/CallBand.astro';
+import FormNote from '../../../../components/FormNote.astro';
+import { site, tel, mail, say } from '../../../../lib/site';
+---
+<Page title="Project Homecoming enrollment" heading="Project Homecoming Enrollment" description="Project Homecoming enrollment for Meals on Wheels of Boulder: 5 free meals after a hospital or rehabilitation stay. Call (720) 780-3380."
+  crumb={{ href: '/meals-menus/project-homecoming/', label: 'Project Homecoming' }}
+  lede="Project Homecoming will provide you 5 free meals following a recent stay in the hospital or rehabilitation facility. No strings attached!">
+  <div class="page-aside" slot="aside">
+    <p class="aside-label">To enroll, call</p>
+    <a class="aside-big" href={tel(site.phone)}>{say(site.phone)}</a>
+    <p class="aside-small">{site.phoneHours}</p>
+  </div>
+  <Section>
+    <Row label="How to enroll" photo="delivery-snow-porch-greeting" pos="50% 40%">
+      <FormNote what="enroll in Project Homecoming" live={site.links.homecomingForm} />
+      <p>Questions: Call us at <a href={tel(site.phone)}>{say(site.phone)}</a> or email <a href={mail(site.email)}>{site.email}</a></p>
+    </Row>
+  </Section>
+  <CallBand title="To start Project Homecoming, call us" />
+</Page>

@@ -1,0 +1,66 @@
+---
+// Registration is in person, so this page has no form. It gives the center's
+// own words, both phones and the hours, and the orientation videos.
+import Page from '../../layouts/Page.astro';
+import Chapter from '../../components/Chapter.astro';
+import Icon from '../../components/Icon.astro';
+import { site, tel } from '../../lib/site';
+import { mustBe } from '../../lib/links';
+const pv = 'https://home.pearsonvue.com/Test-takers.aspx';
+const onvue = 'https://home.pearsonvue.com/Test-takers/OnVUE-online-proctoring.aspx';
+mustBe('partner', pv, 'register: Pearson VUE');
+mustBe('partner', onvue, 'register: OnVUE');
+---
+<Page title="How to Register" description="Registering for our GED (HSE) and ESL programs must be done in person. Call or stop by to make an appointment."
+  photo="graduates-2024-blue-gowns-line" pos="38% 30%">
+  <Fragment slot="lede">
+    <p class="lede">Registering for our GED (HSE) and ESL programs must be done in person. This is so that students can attend an orientation session prior to beginning classes.</p>
+  </Fragment>
+
+  <Chapter title="GED and ESL Classes">
+    <p><a href="/contact/">Contact us today</a> to talk with someone about getting registered. Or, come visit us at either of our locations. We’d love to get to know you in person and answer all your questions.</p>
+    <div class="times">
+      <div>
+        <h3>{site.durango.name}</h3>
+        <p class="line"><a class="number" href={tel(site.durango.phone)}><Icon name="call" />{site.durango.phone}</a></p>
+        <p class="days">{site.durango.days}</p>
+        <ul><li>{site.durango.hours}</li></ul>
+        <p>{site.durango.street}. It’s the 3rd Floor of The Commons building. We’re across from the Durango Transit Center and next to Albertsons grocery store.</p>
+      </div>
+      <div>
+        <h3>{site.cortez.name}</h3>
+        <p class="line"><a class="number" href={tel(site.cortez.phone)}><Icon name="call" />{site.cortez.phone}</a></p>
+        <p class="days">{site.cortez.days}</p>
+        <ul><li>{site.cortez.hours}</li></ul>
+      </div>
+    </div>
+  </Chapter>
+
+  <Chapter title="Orientation" id="orientation">
+    <div class="times">
+      <div>
+        <h3>No high school diploma?</h3>
+        <ul class="bare">
+          <li class="line"><a class="link" href="/hsevideo/">Durango HSE Orientation Video<Icon name="arrow" /></a></li>
+          <li class="line"><a class="link" href="/hsecortez/">HSE Cortez<Icon name="arrow" /></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Learning English?</h3>
+        <ul class="bare">
+          <li class="line"><a class="link" href="/eslvideo/">Durango ESL Orientation Video<Icon name="arrow" /></a></li>
+          <li class="line"><a class="link" href="/eslcortez/">Cortez ESL Orientation Video<Icon name="arrow" /></a></li>
+        </ul>
+      </div>
+    </div>
+  </Chapter>
+
+  <Chapter title="Community Education Classes">
+    <p>We offer a variety of community education classes throughout the year. For availability and registration, visit our <a href="/community-education/">Community Education Program page</a>.</p>
+  </Chapter>
+
+  <Chapter title="Tests with Pearson VUE">
+    <p>The Durango Adult Education Center is an authorized Pearson VUE testing site! Sign up directly at <a href={pv}>pearsonvue.com</a> to register for the online tests. Test slots fill quickly so register in advance to get your preferred date and time. <a href="/pearson-vue-testing-center/">Learn more about how to register for Pearson VUE exams and what to expect on test day, here!</a></p>
+    <p>Many Pearson VUE exams are now offered remotely. <a href={onvue}>Visit this link to find out if you are able to take your Pearson Vue exam from home.</a></p>
+  </Chapter>
+</Page>

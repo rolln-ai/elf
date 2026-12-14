@@ -1,0 +1,24 @@
+---
+// Stories: every post from the old blog, newest first, each at its old address.
+import Page from '../../layouts/Page.astro';
+import Photo from '../../components/Photo.astro';
+import { allPosts, hrefOf, summary, when } from '../../lib/posts';
+const posts = await allPosts();
+---
+<Page title="Stories" description="Stories of the students, teachers, and volunteers of the Durango Adult Education Center."
+  ld={[{ '@context': 'https://schema.org', '@type': 'Blog', name: 'Stories', url: new URL('/blog/', Astro.site).href }]}>
+  <section class="wrap chapter first">
+    <ul class="stories">
+      {posts.map((p) => (
+        <li>
+          <p class="when">{when(p)}</p>
+          <div class="what">
+            <h2><a href={hrefOf(p)}>{p.data.title}</a></h2>
+            <p>{p.data.subtitle ?? summary(p)}</p>
+          </div>
+          {p.data.photo && <Photo name={p.data.photo} alt="" class="thumb" sizes="(min-width: 48rem) 22vw, 20rem" />}
+        </li>
+      ))}
+    </ul>
+  </section>
+</Page>

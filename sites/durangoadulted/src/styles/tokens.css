@@ -1,0 +1,48 @@
+/* Durango Adult Education Center: color tokens.
+   Brand colors come from the center's logo and its theme stylesheet
+   (docs/brief.md, section 6). Components use only the role tokens below them,
+   one color, one job. scripts/contrast.mjs reads this file, checks every pair
+   the CSS uses, and fails the build below 4.5:1 for text or 3:1 for marks.
+   The comment on each role line is its job. */
+:root {
+  --plum: #4A2048;
+  --paper: #FFF9ED;
+  --orange: #EE7C29;
+  --wheat: #F9E0BF;
+  --lime: #A0CE4E;
+  --teal: #00819C;
+  --teal-deep: #006A80;
+  --white: #FFFFFF;
+  --black: #1B0A1A;
+  --mauve: #8D6F8A;
+  --orchid: #B79DB5;
+
+  --text: var(--plum); /* all text, links, and icons on paper, white, and the warm story band */
+  --text-on-dark: var(--white); /* text on the plum band and the footer */
+  --label-on-dark: var(--lime); /* the town names over the phone numbers on plum */
+  --ground: var(--paper); /* the sky and the main reading surface */
+  --ground-menu: var(--white); /* the menu panel and the skip link */
+  --ground-warm: var(--wheat); /* the student story band and the notes */
+  --ground-dark: var(--plum); /* the phone band and the footer */
+  --sun: var(--orange); /* the sun behind a portrait: a fill that never carries text */
+  --action: var(--plum); /* every solid button */
+  --action-hover: var(--teal-deep); /* that button on hover: the logo teal, deepened so white reads at 6:1 */
+  --action-text: var(--white); /* the label on that button */
+  --rule: var(--mauve); /* the lines between sections, questions, and rows on paper and wheat */
+  --rule-on-dark: var(--orchid); /* the lines on the plum band and the footer */
+  --focus: var(--plum); /* the focus ring on paper, white, and wheat */
+  --focus-on-dark: var(--white); /* the focus ring on plum */
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --text: var(--black);
+    --rule: var(--black);
+    --rule-on-dark: var(--white);
+    --action: var(--black);
+    --action-hover: var(--plum);
+    --ground-dark: var(--black);
+    --focus: var(--black);
+    --label-on-dark: var(--white);
+  }
+}

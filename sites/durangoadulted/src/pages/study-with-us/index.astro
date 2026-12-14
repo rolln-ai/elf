@@ -1,0 +1,64 @@
+---
+import Page from '../../layouts/Page.astro';
+import Chapter from '../../components/Chapter.astro';
+import { doc } from '../../lib/site';
+const policies = [
+  ['Federal Grant Procedures', '2018/05/6.7.1-Federal-Grant-Procedures.pdf'],
+  ['Conflict of Interest Policy', '2018/05/6.11-Conflict-of-Interest-Policy.pdf'],
+  ['Record Retention Schedule', '2018/05/A.1-Record-Retention-Schedule.pdf'],
+  ['Program Income Policy', '2018/05/DAEC-Program-Income-Policy-1-4-18-FINAL.pdf'],
+];
+---
+<Page title="Why Study With Us" heading="Why Study With DAEC/CAEC"
+  description="Our caring learning environment is a place that moves people forward, instilling hope and possibility."
+  lede="Our caring learning environment is a place that moves people forward, instilling hope and possibility."
+  photo="esl-teacher-at-table-with-students" pos="35% 50%">
+
+  <Chapter title="Our Learning Center">
+    <p>Our small learning environments allow us to adapt our programs to the individual needs of our students. We also have a strong culture of excellence that offers students a sense of belonging, free of judgment. Join our family today by <a href="/contact/">contacting us</a> for more details about our educational programs.</p>
+  </Chapter>
+
+  <Chapter title="How We Overcome Obstacles to Learning">
+    <p>We understand there are challenges associated with trying to gain a better education. That’s why we provide the following:</p>
+    <ul>
+      <li>Evening childcare on the premises while parents are attending class</li>
+      <li>The ability to adapt to the needs of our individual learners</li>
+      <li>An easy location with transportation access</li>
+      <li>Post-secondary scholarships</li>
+      <li>Snacks to our enrolled students</li>
+      <li>Registration and testing</li>
+      <li>Scholarships for enrolled students who meet certain criteria</li>
+      <li>Career advising through the <a href="/boost-career-transitions/">BOOST program</a></li>
+    </ul>
+  </Chapter>
+
+  <Chapter title="We are a values-driven organization.">
+    <p>At the DAEC/CAEC we believe that:</p>
+    <ul>
+      <li>All people have inherent worth</li>
+      <li>A sense of belonging is a building block for a stronger community</li>
+      <li>All people have the potential to create positive change</li>
+      <li>Education empowers the individual to achieve positive character attributes, social and economic mobility and self-sufficiency</li>
+      <li>Literacy and cultural competency are essential to thrive in this interconnected world</li>
+      <li>Family and culture impact the development of each individual</li>
+      <li>Having and making choices is basic to freedom and is the right of every person</li>
+      <li>Each individual has unique learning capabilities</li>
+      <li>The entire community benefits from an educated populace</li>
+      <li>A top priority of humanity is to create a better, more compassionate world</li>
+    </ul>
+  </Chapter>
+
+  <Chapter title="The Benefits of Getting an Education">
+    <p>Adults with a diploma and secondary education make more money than those without. And, we recognize that contributing to your family and your community provides you with a sense of purpose and accomplishment, it’s that way for all of us. At DAEC/CAEC, we care about your next steps in life and offer resources to help you get there. Call us today for more information on how we can help you achieve your educational goals.</p>
+  </Chapter>
+
+  <Chapter title="Some Facts About Our Team">
+    <p>Our team at the DAEC/CAEC understands that education can transform a person’s life, which is why together we are committed to our students’ success. We set the bar high for ourselves and take pride in our work. We also like to have fun. This translates to positive experiences and a supportive environment for staff and students alike. Additionally, our twice-yearly staff retreats help us improve how we do things and bond us in our common goal of making education a priority in our community.</p>
+  </Chapter>
+
+  <Chapter title="Policies" id="policies">
+    <ul class="bare">
+      {policies.map(([label, path]) => <li class="line"><a class="link" href={doc(path)}>{label} (PDF)</a></li>)}
+    </ul>
+  </Chapter>
+</Page>

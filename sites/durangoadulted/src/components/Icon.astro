@@ -1,0 +1,6 @@
+---
+// One of the four line icons in the sprite (src/layouts/Base.astro).
+interface Props { name: 'arrow' | 'call' | 'globe' | 'menu'; class?: string }
+const { name, class: cls } = Astro.props;
+---
+<svg class:list={['icon', cls]} aria-hidden="true"><use href={`#${name}`}/></svg>

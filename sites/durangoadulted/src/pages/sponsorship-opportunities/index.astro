@@ -1,0 +1,26 @@
+---
+import Page from '../../layouts/Page.astro';
+import Chapter from '../../components/Chapter.astro';
+import { site, mail } from '../../lib/site';
+import sponsors from '../../content/settings/sponsors.json';
+const cathy = site.contacts.sponsors;
+---
+<Page title="Sponsorship Opportunities" heading="Become a Business Sponsor"
+  description="Partner with the Durango Adult Education Center. Sponsorship benefits, and the people and businesses who support adult education."
+  lede="We can expand our educational outreach and the ability to positively influence La Plata County’s workforce, employment rate and overall economy when you partner with us.">
+
+  <Chapter title="Benefits of Sponsorship">
+    <p>We also have a track record for longevity and successful program outcomes. Our supporters have strong community ties including our board of directors. Align with our reputable and financially secure education center today.</p>
+    <ul>
+      <li>$1,000 + sponsorships = logo and a business link on the DAEC website</li>
+      <li>Fully tax-deductible</li>
+      <li>Additional benefits if you would like to sponsor a particular event/fundraiser. For details, please contact {cathy.name} at <a href={mail(cathy.email)}>{cathy.email}</a>.</li>
+    </ul>
+  </Chapter>
+
+  {sponsors.groups.map((g) => (
+    <Chapter title={g.name}>
+      <ul class="names">{g.members.map((m) => <li>{m}</li>)}</ul>
+    </Chapter>
+  ))}
+</Page>

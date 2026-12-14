@@ -1,0 +1,99 @@
+---
+// Home. The two programs stand side by side on either side of the pair, each
+// under its own question, and never read as one path. Every word comes from
+// the center's own pages; the copy lives in src/content/settings/home.json.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import Phones from '../components/Phones.astro';
+import Visit from '../components/Visit.astro';
+import { home, donate } from '../lib/site';
+const gift = donate.amounts.find((a) => a.amount === home.giftAmount) ?? donate.amounts[0];
+const helps = gift.helps.charAt(0).toLowerCase() + gift.helps.slice(1);
+---
+<Base title="Free GED and English classes" description="Free GED and English classes for adults in Durango and Cortez. Call or stop by to make an appointment to register.">
+  <section class="poster band" aria-labelledby="headline">
+    <div class="sky">
+      <div class="wrap grid scene">
+        <div class="vista">
+          <div class="portrait">
+            <Photo name="graduate-in-cap-with-tutor" sizes="(min-width: 48rem) 40vw, 66vw" priority />
+          </div>
+        </div>
+        <h1 id="headline" class="visually-hidden">{home.title}</h1>
+        <p class="offer"><span class="left"><small>{home.gedLabel}</small> {home.gedLine} <em>{home.gedWord}</em></span> <span class="right"><small>{home.eslLabel}</small> {home.eslLine} <em>{home.eslWord}</em></span></p>
+        <div class="choices">
+          <a class="link left" href="/ged-preparation-durango/">{home.gedLink}<Icon name="arrow" /></a>
+          <div class="right">
+            <a class="link" href="/esl-durango/">{home.eslLink}<Icon name="arrow" /></a>
+            <a class="link minor" href="/esl-durango/#citizenship">{home.citizenshipLink}<Icon name="arrow" /></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <Phones />
+  </section>
+
+  <section class="wrap grid feature classes" id="classes">
+    <Photo name="tutor-and-student-at-laptop" class="print" sizes="(min-width: 58rem) 45vw, 90vw" />
+    <div class="copy">
+      <h2>{home.classesHeading}</h2>
+      <p>{home.classesText}</p>
+      <div class="questions">
+        <details name="class">
+          <summary>{home.gedQuestion}</summary>
+          <p>{home.gedAnswer}</p>
+          <p>{home.gedAnswerMore}</p>
+          <a class="link" href="/ged-preparation-durango/">GED class times<Icon name="arrow" /></a>
+        </details>
+        <details name="class">
+          <summary>{home.eslQuestion}</summary>
+          <p>{home.eslAnswer}</p>
+          <div class="actions">
+            <a class="link" href="/esl-durango/">English class times<Icon name="arrow" /></a>
+            <a class="link" lang="es" hreflang="es" href="/esl-programa-espanol-durango/">En español</a>
+          </div>
+        </details>
+        <details name="class">
+          <summary>{home.supportQuestion}</summary>
+          <p>{home.supportAnswer}</p>
+          <a class="link" href="/study-with-us/">Why study with us<Icon name="arrow" /></a>
+        </details>
+      </div>
+      <a class="button" href="/register/">How to register<Icon name="arrow" /></a>
+    </div>
+  </section>
+
+  <section class="story" aria-labelledby="returning">
+    <div class="wrap grid feature">
+      <Photo name="graduate-with-durango-silverton-train" class="print" alt={`${home.storyName} in front of a Durango & Silverton steam train in the snow.`} sizes="(min-width: 48rem) 38vw, 75vw" />
+      <div class="copy">
+        <h2 id="returning">{home.storyHeading}</h2>
+        <figure>
+          <blockquote>“{home.storyQuote}”</blockquote>
+          <figcaption><strong>{home.storyName}</strong><br />{home.storyRole}</figcaption>
+        </figure>
+        <a class="link" href={home.storyLink}>{home.storyLinkLabel}<Icon name="arrow" /></a>
+      </div>
+    </div>
+    <div class="track" aria-hidden="true">
+      <img src="/img/railroad.svg" alt="" width="442" height="98" loading="lazy" />
+    </div>
+  </section>
+
+  <section class="wrap grid feature support">
+    <Photo name="esl-students-outdoors-cheering" class="print" sizes="(min-width: 58rem) 52vw, 90vw" />
+    <div class="copy">
+      <h2>{home.supportHeading}</h2>
+      <p>{home.supportText}</p>
+      <a class="button" href="/volunteer/">Volunteer<Icon name="arrow" /></a>
+      <p><strong>{gift.amount}</strong> {helps}</p>
+      <div class="actions">
+        <a class="link" href="/donate-now/">Donate<Icon name="arrow" /></a>
+        <a class="link" href="/sponsorship-opportunities/">Sponsor<Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <Visit />
+</Base>

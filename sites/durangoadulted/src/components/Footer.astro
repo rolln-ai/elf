@@ -1,0 +1,22 @@
+---
+import { site, footerLinks, mail, indexable } from '../lib/site';
+import note from '../lib/demo-note.json';
+interface Props { es?: boolean }
+const { es = false } = Astro.props;
+---
+<footer lang={es ? 'en' : undefined}>
+  <div class="wrap">
+    <nav aria-label="More information">
+      {footerLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+      <a href={site.social.facebook}>Facebook</a>
+      <a href={site.social.instagram}>Instagram</a>
+    </nav>
+    {!indexable && (
+      <div class="preview" id="about-preview">
+        <h2>About this preview</h2>
+        <p>A volunteer-built concept for {note.org}, not their official site, which is <a href={note.officialUrl}>{note.officialLabel}</a>. <a href={note.repoUrl}>The code is on GitHub</a>. If you’d like help with it, write to me at <a href={mail(note.helpEmail)}>{note.helpEmail}</a>.</p>
+        <p class="line"><a href={note.seriesUrl}>{note.seriesText}</a></p>
+      </div>
+    )}
+  </div>
+</footer>

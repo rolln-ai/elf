@@ -1,0 +1,13 @@
+---
+// Events and Community Education classes from the CMS, soonest first. Each
+// one leaves the page by itself once it has ended.
+import Page from '../../layouts/Page.astro';
+import Chapter from '../../components/Chapter.astro';
+import Events from '../../components/Events.astro';
+import { schedules } from '../../lib/site';
+---
+<Page title="Events" description="Events and Community Education classes at the Durango Adult Education Center.">
+  <Chapter title="Events" solo class="events-page">
+    <Events none={schedules.community.note} level="h2" />
+  </Chapter>
+</Page>

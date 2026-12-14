@@ -1,0 +1,90 @@
+---
+import Page from '../../layouts/Page.astro';
+import Chapter from '../../components/Chapter.astro';
+import Times from '../../components/Times.astro';
+import Closures from '../../components/Closures.astro';
+import Reach from '../../components/Reach.astro';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import { schedules, site, donate, mail } from '../../lib/site';
+import { mustBe } from '../../lib/links';
+const e = schedules.esl;
+// The citizenship gift, from the Donate page's amounts in the CMS.
+const gift = donate.amounts.find((a) => /citizenship/i.test(a.helps));
+if (!gift) throw new Error('donate.json: the Citizenship section on /esl-durango/ shows the gift amount whose words mention citizenship. None does.');
+const libby = site.contacts.volunteer;
+mustBe('register', '/the-sandcastle-citizen/', 'esl-durango');
+---
+<Page title="English classes (ESL)" heading="Enroll in Classes for English as a Second Language (ESL)"
+  description="ESL classes are free. We have classes for all levels in Durango and Cortez, with evening childcare and one-on-one tutors."
+  lede="Improve your English language skills at DAEC/CAEC. Our caring teachers and small classes will help you feel more confident about learning English and communicating with others."
+  photo="esl-students-writing-at-table" pos="45% 40%">
+  <Fragment slot="actions">
+    <a class="button" href="/register/">How to register<Icon name="arrow" /></a>
+    <a class="link" lang="es" hreflang="es" href="/esl-programa-espanol-durango/">Haz un click aquí para información sobre clases de inglés</a>
+  </Fragment>
+
+  <Chapter title="Class times" id="class-times">
+    <p>{e.note}</p>
+    <Times runs={[{ name: 'Durango', ...e.durango }, { name: 'Cortez', ...e.cortez }]} />
+  </Chapter>
+
+  <Chapter title="English as a Second Language (ESL)">
+    <p>ESL is for non-native English speakers who aim to enhance their lives and increase job possibilities through improved English skills and community involvement. Our classes are designed to meet the individual needs of each student. We serve all levels of education and English speaking skills.</p>
+    <h3>Building Classes Around Your Schedule</h3>
+    <p>We understand it’s not always easy to take time away from work and family; therefore, one of the things we offer is evening childcare. For students who cannot attend regularly scheduled classes, volunteer tutors provide one-on-one assistance with English reading, writing, conversational skills, citizenship study and basic literacy.</p>
+    <h3>Our ESL Teachers</h3>
+    <p>Patient and certified instructors teach our ESL classes. Our unique class environment creates a community where everyone belongs, supporting new immigrants as they navigate Durango and our surrounding communities. Our ESL program is designed to support students at varying levels of learning English, instilling a greater sense of confidence in all who attend.</p>
+    <div class="questions">
+      <details name="esl">
+        <summary>Who can enroll in the ESL program?</summary>
+        <p>Non-native English speakers. Classes are designed for people who do not speak English at all to those who have advanced skills. If you are over 17 years old and want to understand, read, write and speak English, enroll in our ESL program today.</p>
+      </details>
+      <details name="esl">
+        <summary>How much does it cost?</summary>
+        <p>ESL classes are free.</p>
+      </details>
+      <details name="esl">
+        <summary>How do I sign up?</summary>
+        <p>Call or stop by to make an appointment to register.</p>
+        <Reach />
+      </details>
+      <details name="esl">
+        <summary>What classes are offered?</summary>
+        <p>We have classes for all levels. ESL 1 is a mix of beginner and intermediate students. ESL 2 is a mix of intermediate and advanced students. Each class builds skills in listening, reading, pronunciation, speaking and writing while focusing on life and work in the United States. Advanced students can enroll in our English for Retail skills certificate program. Students in this class will earn a certificate from the National Retail Foundation that will help them get a job or move to a managerial role. In addition students can work one-on-one with a trained volunteer tutor to focus on a specific area of English acquisition.</p>
+      </details>
+      <details name="esl">
+        <summary>What do I need to bring with me?</summary>
+        <p>You will be given a classroom book and notebook. If you have a bilingual dictionary or translator, feel free to use it in class.</p>
+      </details>
+    </div>
+  </Chapter>
+
+  <section class="tint" id="citizenship">
+    <div class="wrap grid feature flip">
+      <Photo name="new-citizens-with-certificates" class="print" sizes="(min-width: 58rem) 38vw, 90vw" />
+      <div class="copy">
+        <h2>Citizenship tutoring</h2>
+        <p>For students who cannot attend regularly scheduled classes, volunteer tutors provide one-on-one assistance with English reading, writing, conversational skills, citizenship study and basic literacy.</p>
+        <p>Inquire about our citizenship program with {libby.name} at <a href={mail(libby.email)}>{libby.email}</a>.</p>
+        <p><strong>{gift.amount}</strong> {gift.helps} <a href="/donate-now/">Donate</a></p>
+        <ul class="bare">
+          <li class="line"><a class="link" href="/the-sandcastle-citizen/">The Sandcastle Citizen<Icon name="arrow" /></a></li>
+          <li class="line"><a class="link" href="/two-suitcases/">Two Suitcases<Icon name="arrow" /></a></li>
+          <li class="line"><a class="link" href="/leap-to-freedom/">Leap to Freedom<Icon name="arrow" /></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Chapter title="Working With Local Businesses" class="first">
+    <p>Building partnerships in the community is a goal of DAEC/CAEC. If you are a business with a large non-English speaking workforce and would like to design an ESL program specific to your industry, <a href="/contact/">contact us today</a> to see how we might be able to help.</p>
+  </Chapter>
+
+  <Closures />
+
+  <Chapter title="Meet an ESL Student">
+    <p>Pedro Gonzalez-Navichoc moved to Durango last September to reunite with his fiancée, Ashley. He and Ashley met at Odim-Guatemala, a clinic providing health and education services to the indigenous population around Lake Atitlán. Ashely was managing the clinic and Pedro was completing his medical degree and clinical rotation as its General Practioner. They worked together for 14 months before Ashley moved home to Durango, and when it became clear to the couple that they wanted to spend their lives together, Pedro moved to Durango as well.</p>
+    <p>Just one month after Pedro’s arrival, he started English classes at the Durango Adult Education Center and attends classes 4 days a week. In addition to English classes, Pedro attends GED classes for math and writing. “I want to continue to work in the medical field and possibly change my specialty to OB/GYN or public health. I need better English skills to take some tests to transfer my Guatemalan medical degree and get accredited in the U.S. The more classes I take at the Center, the more English I will learn.” In the meantime, Pedro has a very full schedule with adjusting to life in the U.S., improving his English, and preparing for his upcoming wedding at Blue Lake Ranch this summer.</p>
+  </Chapter>
+</Page>

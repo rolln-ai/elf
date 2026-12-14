@@ -1,0 +1,25 @@
+---
+import Page from '../../layouts/Page.astro';
+import Chapter from '../../components/Chapter.astro';
+import { board } from '../../lib/site';
+---
+<Page title="Our Board of Directors" heading="Our Dedicated Board of Directors"
+  description="Our board members have diverse skills and strong ties to the community."
+  lede="Our board members have diverse skills and strong ties to the community. Their commitment to the DAEC/CAEC lends itself to the quality of our programs.">
+
+  <Chapter title="Board of Directors">
+    <dl class="rows board">
+      {board.members.map((m) => (
+        <div>
+          <dt>{m.name}{m.office && <span>{m.office}</span>}</dt>
+          <dd>{m.about}</dd>
+        </div>
+      ))}
+    </dl>
+  </Chapter>
+
+  <Chapter title="Some Facts About Our Board of Directors">
+    <p>We are a financially secure and reputable adult education center in part due to the support and knowledge of our board of directors. Our students’ learning experience is enriched by their dedication.</p>
+    <p>Our diverse and well-established board members are passionate about education and equity. Each is a financial contributor to the DAEC/CAEC. We meet monthly with the exception of November. We also hold a yearly retreat to set goals and evaluate the effectiveness of previous objectives. In the spirit of working hard while having fun, every year the board generously hosts a holiday party for the staff to celebrate educational accomplishments.</p>
+  </Chapter>
+</Page>

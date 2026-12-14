@@ -1,0 +1,24 @@
+---
+// Community Education. Classes come from the CMS and leave the page once they
+// have ended. The old site's sign-up for a class was a payment cart; this
+// preview links to the center's own page instead (HANDOFF.md).
+import Page from '../../layouts/Page.astro';
+import Chapter from '../../components/Chapter.astro';
+import Events from '../../components/Events.astro';
+import Icon from '../../components/Icon.astro';
+import { site, schedules, tel } from '../../lib/site';
+---
+<Page title="Community Education" heading="Enroll in a Community Education Class"
+  description="Non-credit enrichment classes for the general public, from Spanish to computer skills, at the Durango Adult Education Center."
+  lede="Whether your interests lie in foreign language or computers, our community education programs offer non-credit enrichment classes to the general public.">
+
+  <Chapter title="Community Education">
+    <p>Our participants select classes based on a desire for personal development either through learning Spanish or enhancing job opportunities with new or improved computer skills. We even offer customized trainings for businesses. Learn and socialize with other community members in a fun and stimulating environment. Call us today to hear more about our upcoming community education classes.</p>
+    <p class="line"><a class="number" href={tel(site.durango.phone)}><Icon name="call" />{site.durango.phone}</a></p>
+  </Chapter>
+
+  <Chapter title="Class times" id="class-times">
+    <Events kind="class" none={schedules.community.note} />
+    <p class="line"><a class="link" href={site.links.communityEducation}>Community Education on durangoadulted.org<Icon name="arrow" /></a></p>
+  </Chapter>
+</Page>

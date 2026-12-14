@@ -1,0 +1,35 @@
+---
+// An inner page. The title stands on the paper sky; a photo, when the page
+// has one, rises under an arch over the orange sun, as the pair does on the
+// home page. The plum band with both phone numbers follows on every page,
+// then the page's sections, then where to find both centers.
+import Base from './Base.astro';
+import Photo from '../components/Photo.astro';
+import Phones from '../components/Phones.astro';
+import Visit from '../components/Visit.astro';
+interface Props {
+  title: string; heading?: string; description: string; lede?: string; lang?: 'en' | 'es';
+  crumb?: { href: string; label: string };
+  photo?: string; alt?: string; pos?: string; plain?: boolean;
+  noindex?: boolean; noCanonical?: boolean; ld?: Record<string, unknown>[]; org?: Record<string, unknown>;
+  visit?: boolean;
+}
+const { title, heading = title, description, lede, lang, crumb, photo, alt, pos, plain = false, noindex, noCanonical, ld, org, visit = true } = Astro.props;
+---
+<Base title={title} description={description} lang={lang} noindex={noindex} noCanonical={noCanonical} ld={ld} org={org}>
+  <div class="page-sky">
+    <div class:list={['wrap', 'grid', 'page-head', { wide: !photo }]}>
+      <div class="page-title">
+        {crumb && <p class="crumb line"><a class="link" href={crumb.href}>{crumb.label}</a></p>}
+        <h1>{heading}</h1>
+        {lede && <p class="lede">{lede}</p>}
+        <slot name="lede" />
+        {Astro.slots.has('actions') && <div class="actions"><slot name="actions" /></div>}
+      </div>
+      {photo && <Photo name={photo} alt={alt} pos={pos} class={`page-photo ${plain ? 'plain' : 'arch'}`} sizes="(min-width: 58rem) 30vw, 70vw" priority />}
+    </div>
+  </div>
+  <div class="band slim" lang={lang === 'es' ? 'en' : undefined}><Phones slim /></div>
+  <slot />
+  {visit && <div lang={lang === 'es' ? 'en' : undefined}><Visit /></div>}
+</Base>

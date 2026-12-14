@@ -1,0 +1,68 @@
+---
+import Page from '../../layouts/Page.astro';
+import Chapter from '../../components/Chapter.astro';
+import Times from '../../components/Times.astro';
+import Closures from '../../components/Closures.astro';
+import Reach from '../../components/Reach.astro';
+import Icon from '../../components/Icon.astro';
+import { schedules, site, tel } from '../../lib/site';
+const g = schedules.ged;
+---
+<Page title="High School Equivalency (GED) classes" heading="Enroll in Our High School Equivalency Program"
+  description="Free GED classes in Durango and Cortez. Classes include all the instruction and materials necessary to complete the GED tests."
+  lede="Earn your high equivalency diploma by enrolling in our comprehensive GED program! Our program is designed for success."
+  photo="graduate-trevor-diploma" pos="50% 20%">
+  <Fragment slot="actions"><a class="button" href="/register/">How to register<Icon name="arrow" /></a></Fragment>
+
+  <Chapter title="Class times" id="class-times">
+    <p>{g.note}</p>
+    <Times runs={[{ name: 'Durango', ...g.durango }, { name: 'Cortez', ...g.cortez }]} />
+  </Chapter>
+
+  <Chapter title="High School Equivalency (GED) Program Overview">
+    <p>At the DAEC, students master one or two subjects at a time before moving on to others. This focused learning yields higher test scores and quicker completion.</p>
+    <p>The GED is a nationally recognized high school equivalency diploma. You must pass the following four subject computer-based tests in order to obtain your Colorado High School Equivalency Diploma: mathematical reasoning, reasoning through language arts, science and social studies.</p>
+    <p>We care about your next steps in life and our GED classes will help you get there. Our courses are designed to meet the needs of each individual student, so call us now and we’ll get you enrolled!</p>
+    <div class="questions">
+      <details name="ged">
+        <summary>Who can enroll in High School Equivalency (HSE) classes?</summary>
+        <p>Students who don’t have a high school diploma can begin studying for the GED test. Students must be at least 17 years or older to enroll in the HSE program.</p>
+      </details>
+      <details name="ged">
+        <summary>How do I sign up for the HSE classes?</summary>
+        <p>New students will need to register for the HSE program in person. You will attend an orientation and take two assessments, one in math and one in reading. Contact us either by calling or stopping by our physical location to make an appointment for the orientation.</p>
+        <Reach />
+      </details>
+      <details name="ged">
+        <summary>How much does the HSE program cost?</summary>
+        <p>Classes are free and include all the instruction and materials necessary to complete the GED tests. Each of the four GED exams cost $43.50. GED exams can be taken one at a time or in various combinations. Official GED practice tests are $6.99 each. Scholarships to cover testing fees are available for currently enrolled students.</p>
+      </details>
+      <details name="ged">
+        <summary>Can I go to college with an HSE?</summary>
+        <p>Yes! More than ninety-five percent of colleges accept a High School Equivalency. All High School Equivalencies are eligible for financial aid.</p>
+      </details>
+      <details name="ged">
+        <summary>Are the GED exams computer-based or paper and pencil?</summary>
+        <p>All four GED exams are computer-based.</p>
+      </details>
+    </div>
+  </Chapter>
+
+  <Chapter title="Special Note on GED Exams">
+    <p>Students who previously tested between 145 and 150 with a non-pass on a GED exam are now officially considered passers in that subject! GED Testing Service lowered the passing score from 150 to 145 in all 4 subjects, and these new lower pass scores are retroactive, starting January 1, 2014.</p>
+    <p>Please call us at <a href={tel(site.durango.phone)}>970.385.4354</a> for more information!</p>
+  </Chapter>
+
+  <Chapter title="Testing Schedule for GED Exams (Pearson Vue Test Center)" id="testing">
+    <p>GED exams can be taken in our Pearson Vue computer testing room. You must register for exams at least 24 hours in advance. Testing is offered on select Fridays of each month.</p>
+    <p class="line"><a class="link" href="/pearson-vue-testing-center/#schedule">GED testing schedule<Icon name="arrow" /></a></p>
+    <h3>Testing Fees</h3>
+    <dl class="rows">
+      <div><dt>GED Ready Practice Test</dt><dd>$6.99</dd></div>
+      <div><dt>GED Exam</dt><dd>$43.50/exam</dd></div>
+      <div><dt>Exam Retake</dt><dd>$17.50/exam</dd></div>
+    </dl>
+  </Chapter>
+
+  <Closures />
+</Page>

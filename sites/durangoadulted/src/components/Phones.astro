@@ -1,0 +1,15 @@
+---
+// Both phone numbers, large and tappable, on plum. Home sets the heading
+// ("Classes are free."); every other page gets the slim band with one sentence.
+import Icon from './Icon.astro';
+import { site, home, tel } from '../lib/site';
+interface Props { slim?: boolean }
+const { slim = false } = Astro.props;
+---
+<div class="wrap grid phones">
+  <div>
+    {slim ? <p><span class="band-free">{home.bandHeading}</span> {home.bandText}</p> : <><h2>{home.bandHeading}</h2><p>{home.bandText}</p></>}
+  </div>
+  <a href={tel(site.durango.phone)}><span>{site.durango.name}</span><Icon name="call" />{site.durango.phone}</a>
+  <a href={tel(site.cortez.phone)}><span>{site.cortez.name}</span><Icon name="call" />{site.cortez.phone}</a>
+</div>

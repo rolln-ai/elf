@@ -1,0 +1,102 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site, indexable, tel } from '../lib/site';
+import share from '../lib/share.json';
+import { getCollection } from 'astro:content';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+// site.js is served with a day's cache; the query string changes when the file does.
+const jsv = createHash('sha256').update(readFileSync('public/js/site.js')).digest('hex').slice(0, 10);
+
+interface Props {
+  title: string; description: string; lang?: 'en' | 'es'; noindex?: boolean; noCanonical?: boolean;
+  /** Extra structured data for this page. */
+  ld?: Record<string, unknown>[];
+  /** Facts about the center this page shows beyond the ones on every page (the email on Contact, the mission on Our mission). */
+  org?: Record<string, unknown>;
+}
+const { title, description, lang = 'en', noindex = false, noCanonical = false, ld = [], org: more = {} } = Astro.props;
+const path = Astro.url.pathname;
+const home = path === '/';
+// Search results show about 60 characters. Add the full name when it fits,
+// a shorter one when that fits, and otherwise the page's own title alone.
+const fit = (t: string) => t.length <= 60;
+const fullTitle = home ? `${title} | ${site.shortName}`
+  : [`${title} | ${site.name}`, `${title} | Durango Adult Education`].find(fit) ?? title;
+const canonical = new URL(path, Astro.site).href;
+const cards = share.cards as Record<string, { file: string; alt: string }>;
+const stories = new Set((await getCollection('posts')).map((p) => `/${p.id}/`));
+// Every story shares the Stories card.
+const card = cards[(share.pages as Record<string, string>)[path] ?? (stories.has(path) ? 'stories' : 'default')];
+const og = new URL(`/${card.file}`, Astro.site).href;
+// Everything here is also on the page: the name in the header, the Durango
+// phone, address, and hours in the block that ends every page, and the social
+// links in the footer.
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'EducationalOrganization',
+  '@id': new URL('/#org', Astro.site).href,
+  name: site.name,
+  url: Astro.site?.href,
+  logo: new URL('/icon-512.png', Astro.site).href,
+  image: og,
+  telephone: tel(site.durango.phone).slice(4),
+  address: { '@type': 'PostalAddress', streetAddress: site.durango.street, addressLocality: site.durango.city, addressRegion: site.durango.region, postalCode: site.durango.zip, addressCountry: 'US' },
+  sameAs: Object.values(site.social),
+  ...more,
+};
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: Astro.site?.href, inLanguage: 'en', publisher: { '@id': org['@id'] } };
+const graph = home ? [org, website, ...ld] : [org, ...ld];
+const es = lang === 'es';
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {!noCanonical && <link rel="canonical" href={canonical} />}
+    {(!indexable || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#FFF9ED" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={card.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script src={`/js/site.js?v=${jsv}`} defer></script>
+    <script type="application/ld+json" set:html={JSON.stringify(graph.length === 1 ? graph[0] : graph).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <a class="skip" href="#main" lang={es ? 'en' : undefined}>Skip to content</a>
+    <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- The outline of the pair on the home page, traced on the 900 by 1200 portrait and normalized to the photo box. -->
+      <clipPath id="pair" clipPathUnits="objectBoundingBox">
+        <path transform="scale(.001111111111 .000833333333)" d="M0 718 Q20 694 43 691 Q50 681 86 672 L83 661 Q82 651 108 646 Q139 638 136 617 C115 595 98 574 110 551 Q111 524 130 498 Q123 434 169 403 Q174 383 193 365 L128 281 L358 257 Q365 257 368 265 L447 400 Q456 428 449 461 L379 460 Q373 480 379 514 C384 544 395 565 385 606 Q414 621 410 658 Q437 676 458 694 L468 687 Q471 648 508 634 Q517 628 571 615 Q536 588 529 524 Q521 510 523 480 Q514 429 533 394 Q545 380 551 366 Q591 327 625 327 Q652 327 675 346 Q714 370 722 410 L728 448 Q744 479 735 506 Q731 543 713 543 L700 584 Q710 591 733 596 L751 604 Q752 609 766 612 Q799 627 817 631 L847 645 Q877 653 900 673 V1200 H0Z"/>
+      </clipPath>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12H21M13 4l8 8-8 8"/></symbol>
+      <symbol id="call" viewBox="0 0 24 24"><path d="M4.1 2.8 7 2.3q1-.2 1.5.9l2 4.4q.4.9-.3 1.6L8.7 11a15 15 0 0 0 4.5 4.6l1.8-1.7q.8-.7 1.7-.3l4.3 2q1 .4.9 1.7l-.6 2.8q-.4 1.6-2.7 1.6C10.6 21.7 2.3 13.5 2.3 5.4q0-2.3 1.8-2.6Z"/></symbol>
+      <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol>
+      <symbol id="menu" viewBox="0 0 24 24"><path d="M2 5H22M2 12H22M2 19H22"/></symbol>
+    </svg>
+    <Header es={es} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer es={es} />
+  </body>
+</html>

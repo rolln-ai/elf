@@ -1,0 +1,15 @@
+---
+// A list of events or classes from the CMS, soonest first, with the line to
+// show when none is coming up.
+import { getCollection } from 'astro:content';
+import EventItem from './EventItem.astro';
+interface Props { kind?: 'event' | 'class'; none: string; level?: 'h2' | 'h3' }
+const { kind, none, level } = Astro.props;
+const list = (await getCollection('events')).filter((e) => !kind || e.data.kind === kind).sort((a, b) => a.data.start.localeCompare(b.data.start));
+---
+<div data-events>
+  <ul class="events">
+    {list.map((event) => <EventItem event={event} level={level} />)}
+  </ul>
+  <p data-events-none hidden={list.length > 0 ? true : undefined}>{none}</p>
+</div>

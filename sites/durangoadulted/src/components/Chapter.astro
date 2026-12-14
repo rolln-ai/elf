@@ -1,0 +1,15 @@
+---
+// One section of an inner page: the heading on five columns, the words on
+// seven, on the same twelve-column grid as everything else.
+interface Props { title?: string; id?: string; solo?: boolean; class?: string; lang?: string }
+const { title, id, solo = false, class: cls, lang } = Astro.props;
+---
+<section class:list={['wrap', 'grid', 'chapter', { solo }, cls]} id={id} lang={lang}>
+  {(title || Astro.slots.has('head')) && (
+    <div class="chapter-head">
+      {title && <h2>{title}</h2>}
+      <slot name="head" />
+    </div>
+  )}
+  <div class="chapter-body"><slot /></div>
+</section>

@@ -6,7 +6,7 @@ description: "Math is more than just manipulating numbers. Our GED students lear
 photo: "math-teacher-in-classroom"
 ---
 
-#### Classroom Problems
+## Classroom Problems
 
 Ben has taken nine tests. His scores so far have been: 98, 92, 97, 90, 86, 95, 82, 92, and 85. He will take one more test. To earn a scholarship, Ben must average a score of 90 on his tests. What must Ben score on the tenth test to receive the scholarship?
 
@@ -28,7 +28,7 @@ The students stare at their worksheets. Pencils tap tabletops as they think.
 
 “That’s okay,” Mike soothes her. “Math is like any skill. Take baking, I can’t bake well most of the time, but I do okay when I practice. Math needs practice, too.”
 
-#### Real World Problems
+## Real World Problems
 
 Before coming to the Adult Education Center in Durango, Mike taught math to junior high students for 20 years. He knows math is hard not just because multiplication, addition, balancing equations, or factoring are skills that need to be practiced. It is hard because it forces a brain to practice critical thinking skills.
 
@@ -40,7 +40,7 @@ Mike knows this is absolutely not the case. The critical thinking gained from st
 
 Mike Sneed (right) knows the problems Maddy (left) is solving only seem trivial in the classroom. Problem-solving is valuable asset in any career field.
 
-#### Calculated Efforts
+## Calculated Efforts
 
 Inside the classroom, the students help each other find the solution to Ben’s scholarship dilemma.
 
@@ -76,7 +76,7 @@ Some findings suggest that people with strong critical thinking skills are more 
 
 The students review small charts of data. They identify the median, or middle point, of the many figures. Now they have a sense of scale. They can tell whether the information they are looking at is broad or narrow. The mean and the mode help them see patterns and important outliers. Suddenly, the numbers begin to tell a story.
 
-#### Plusses and Minuses
+## Plusses and Minuses
 
 “What is critical thinking?” Mike mulls the question over while the students take a bathroom break. “It’s weighing options. It’s good decision-making. If I eat a cookie, what are the advantages and disadvantages? Should I vote for the candidate who is a really good speaker, or the one with the background as an accountant?”
 

@@ -1,13 +1,14 @@
-// Checks the one grid on every page at 1440, 1280, 1024, 768, and 390:
-//   1. every .grid on the page starts its ten columns at the same x, and the
-//      logo sits on that edge, so headings, text, and photos share one left
-//      edge from the header down;
-//   2. every item placed on a .grid, or on a subgrid inside one, starts on a
-//      column line, and ends on one (or on the page edge, for a full-bleed
-//      band), so nothing sits a few pixels off the columns. Text given a
-//      reading measure (a max-width in ch or em: headings, running text, the
-//      preview note) keeps its left edge on the line and ends where its
-//      measure ends, ragged right.
+// Checks the one container and the one grid on every page at 1440, 1280,
+// 1024, 768, and 390:
+//   1. every .wrap on the page shares one left edge and one right edge, and
+//      the logo sits on that left edge, so headings, text, and photos line up
+//      from the header down;
+//   2. every .grid has twelve columns and starts on the container's edge;
+//   3. every item placed on a .grid (or on a twelve-column list inside one)
+//      starts on a column line and ends on one. Text given a reading measure
+//      (a max-width: running text, the preview note) keeps its left edge on
+//      the line and ends where its measure ends, ragged right. So does a
+//      phone number, which is as wide as its digits.
 //   node scripts/check-edges.mjs <base-url> <paths.txt | /path/ ...> [--widths 1440,1280,1024,768,390]
 // Exits 1 on any finding.
 import { createRequire } from 'node:module';
@@ -34,52 +35,41 @@ for (const w of widths) {
       const name = (el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : '');
       const where = (el) => { const parts = []; for (let e = el; e && e !== document.body && parts.length < 3; e = e.parentElement) parts.unshift(name(e)); return parts.join(' > '); };
       const shown = (el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
-      const grids = [...document.querySelectorAll('.grid')].filter((g) => shown(g) && !g.closest('.menu-toggle:not([open])') && !g.parentElement.closest('.grid'));
-      const starts = new Set();
+      const inner = (el) => { const cs = getComputedStyle(el), r = el.getBoundingClientRect(); return { left: r.left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth), right: r.right - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth) }; };
       let n = 0;
-      for (const g of grids) {
+      // 1. one container
+      const wraps = [...document.querySelectorAll('.wrap')].filter(shown);
+      const edge = wraps.length ? inner(wraps[0]) : null;
+      for (const el of wraps) { n++; const b = inner(el); if (!near(b.left, edge.left) || !near(b.right, edge.right)) out.push(`${where(el)}: the container runs ${b.left.toFixed(1)} to ${b.right.toFixed(1)}, not ${edge.left.toFixed(1)} to ${edge.right.toFixed(1)}`); }
+      const logo = document.querySelector('.brand img');
+      if (logo && edge && !near(logo.getBoundingClientRect().left, edge.left)) out.push(`the logo is at ${logo.getBoundingClientRect().left.toFixed(1)}, not on the edge at ${edge.left.toFixed(1)}`);
+      // 2 and 3. one grid
+      const twelve = (el) => { const cs = getComputedStyle(el); return cs.display === 'grid' && cs.gridTemplateColumns.split(/\s+/).filter((x) => !Number.isNaN(parseFloat(x))).length === 12; };
+      for (const g of [...document.querySelectorAll('.grid')].filter(shown)) {
         const cs = getComputedStyle(g);
         const tracks = cs.gridTemplateColumns.split(/\s+/).map(parseFloat).filter((x) => !Number.isNaN(x));
+        // On phones the first screen stacks in one column; its picture runs to both page edges.
+        if (tracks.length !== 12 && !(tracks.length === 1 && innerWidth < 768)) { out.push(`${where(g)} has ${tracks.length} columns, not 12`); continue; }
+        const box = inner(g);
+        if (edge && !g.parentElement.closest('.grid') && (!near(box.left, edge.left) || !near(box.right, edge.right))) out.push(`${where(g)}: the grid runs ${box.left.toFixed(1)} to ${box.right.toFixed(1)}, not on the container's edges`);
         const gap = parseFloat(cs.columnGap) || 0;
-        const r = g.getBoundingClientRect();
-        let x = r.left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth);
-        const lineStarts = [], lineEnds = [];
-        tracks.forEach((t, i) => { lineStarts.push(x); x += t; lineEnds.push(x); x += i < tracks.length - 1 ? gap : 0; });
-        if (tracks.length !== 12) { out.push(`${where(g)} has ${tracks.length} columns, not 12 (edge, ten, edge)`); continue; }
-        const contentStart = lineStarts[1];
-        starts.add(Math.round(contentStart));
-        lineStarts.push(r.left); lineEnds.push(r.right);
-        // the grid's items, and the items of any subgrid inside it
+        const starts = [], ends = [];
+        let x = box.left;
+        tracks.forEach((t, i) => { starts.push(x); x += t; ends.push(x); x += i < tracks.length - 1 ? gap : 0; });
+        starts.push(box.left, 0); ends.push(box.right, document.documentElement.clientWidth); // the container's own edges, and a full-bleed band
         const items = [];
-        const take = (parent) => { for (const c of parent.children) { const s = getComputedStyle(c); if (s.position === 'absolute' || s.position === 'fixed' || !shown(c)) continue; items.push(c); if (s.display.includes('grid') && /subgrid/.test(c.style.gridTemplateColumns || s.gridTemplateColumns) ) take(c); } };
+        const take = (parent) => { for (const c of parent.children) { const s = getComputedStyle(c); if (s.position === 'absolute' || s.position === 'fixed' || !shown(c)) continue; items.push(c); if (!c.classList.contains('grid') && (twelve(c) || /subgrid/.test(s.gridTemplateColumns))) take(c); } };
         take(g);
         for (const it of items) {
-          if (it.closest('.menu-toggle:not([open])')) continue;
           const b = it.getBoundingClientRect();
           if (!b.width) continue;
           n++;
-          const measured = getComputedStyle(it).maxWidth !== 'none' && b.width < (it.parentElement.getBoundingClientRect().width - 1);
-          const okL = lineStarts.some((l) => near(l, b.left)), okR = measured || lineEnds.some((l) => near(l, b.right));
+          const cs2 = getComputedStyle(it);
+          const measured = (cs2.maxWidth !== 'none' || it.matches('.phones a')) && b.width < (it.parentElement.getBoundingClientRect().width - 1);
+          const okL = starts.some((l) => near(l, b.left)), okR = measured || ends.some((l) => near(l, b.right));
           if (!okL || !okR) out.push(`${where(it)}: ${!okL ? `left ${b.left.toFixed(1)}` : ''}${!okL && !okR ? ', ' : ''}${!okR ? `right ${b.right.toFixed(1)}` : ''} is off the column lines`);
         }
       }
-      // Lists inside a row's words (names, links, numbers) start on the words' own edge.
-      for (const list of document.querySelectorAll('.row-body > ul, .row-body > ol')) {
-        if (!shown(list) || list.closest('.menu-toggle:not([open])')) continue;
-        const body = list.parentElement.getBoundingClientRect(), b = list.getBoundingClientRect();
-        const indented = getComputedStyle(list).listStyleType !== 'none';
-        n++;
-        if (!indented && !near(b.left, body.left)) out.push(`${where(list)}: starts at ${b.left.toFixed(1)}, not on the row's edge at ${body.left.toFixed(1)}`);
-        const items = [...list.children].filter(shown);
-        if (getComputedStyle(list).display.includes('grid') && items.length > 1) {
-          const tops = new Map();
-          for (const li of items) { const r = li.getBoundingClientRect(); const row = [...tops.keys()].find((t) => Math.abs(t - r.top) < 12); if (row === undefined) tops.set(r.top, [li]); else tops.get(row).push(li); }
-          for (const [, lis] of tops) { const ts = lis.map((li) => li.getBoundingClientRect().top); if (Math.max(...ts) - Math.min(...ts) > 1.01) out.push(`${where(list)}: names in one line of the list sit ${(Math.max(...ts) - Math.min(...ts)).toFixed(1)}px apart`); }
-        }
-      }
-      if (starts.size > 1) out.push(`the grids start their columns at ${[...starts].join(', ')}, not one edge`);
-      const logo = document.querySelector('.brand img');
-      if (logo && starts.size && !near(logo.getBoundingClientRect().left, [...starts][0])) out.push(`the logo is at ${logo.getBoundingClientRect().left.toFixed(1)}, not on the edge at ${[...starts][0]}`);
       return { out, n };
     });
     checked += found.n;
@@ -88,5 +78,5 @@ for (const w of widths) {
   await ctx.close();
 }
 await browser.close();
-console.log(bad ? `check-edges: ${bad} problem(s)` : `check-edges: ${checked} grid items on ${paths.length} page(s) at ${widths.join(', ')} all sit on the column lines, one edge per page`);
+console.log(bad ? `check-edges: ${bad} problem(s)` : `check-edges: ${checked} containers and grid items on ${paths.length} page(s) at ${widths.join(', ')} all share one edge and sit on the column lines`);
 process.exit(bad ? 1 : 0);

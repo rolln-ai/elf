@@ -23,7 +23,7 @@ const dates = [...schedules.testing.dates].sort();
       <ul class="rows">
         {dates.map((d) => <li data-event data-until={`${d}T23:59`} hidden={`${d}T23:59` < now}><b>{longDate(d)}</b><span>{schedules.testing.hours}</span></li>)}
       </ul>
-      <p data-events-none hidden>Please call us for the next test dates.</p>
+      <p data-events-none hidden={dates.some((d) => `${d}T23:59` >= now)}>Please call us for the next test dates.</p>
     </div>
   </Chapter>
 

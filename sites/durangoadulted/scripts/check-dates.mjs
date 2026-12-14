@@ -1,12 +1,12 @@
 // Moves the browser's clock and checks what the date-driven parts show.
 //   node scripts/check-dates.mjs [base-url]
-// 1. The home page's "On the menu" week follows Denver's day: a weekday shows
-//    that week with today marked, a weekend shows the next week, and a week
-//    with nothing on the menu shows a plain link to Menus instead.
-// 2. Menus marks today in the month, and nothing on a day with no meal.
-// 3. Events move from Coming up to Past once they end, without a rebuild, and
-//    the "nothing coming up" line shows once none are left.
-// 4. The page menu closes when the keyboard leaves it, and on Escape.
+// 1. Events and classes leave the page once they end (Denver time), without a
+//    rebuild, and the "nothing scheduled" line shows once none are left.
+// 2. An early price leaves after its last day, on Events and on the
+//    Spellebration page.
+// 3. Past Pearson VUE test dates leave the schedule.
+// 4. ?date= moves the clock on preview hosts only.
+// 5. The Classes menu closes when the keyboard leaves it, and on Escape.
 // Exits 1 if anything is wrong.
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
@@ -30,85 +30,77 @@ const at = async (iso, path, fn, { width = 1280, height = 900 } = {}) => {
 };
 const seen = (el) => !!el && !el.hidden && getComputedStyle(el).display !== 'none';
 
-// 1. the home week
-const week = (page) => page.evaluate((seenSrc) => {
+const shown = (page) => page.evaluate((seenSrc) => {
   const seen = new Function('return ' + seenSrc)();
-  const box = document.querySelector('[data-week]');
-  const list = box.querySelector('[data-week-list]');
-  return {
-    label: seen(box.querySelector('[data-week-label]')) ? box.querySelector('[data-week-label]').textContent.trim() : '',
-    days: seen(list) ? [...list.querySelectorAll('li')].map((li) => li.querySelector('.day').textContent.replace(/\s+/g, ' ').trim()) : [],
-    today: [...box.querySelectorAll('li.is-today .day b')].map((b) => b.textContent),
-    none: seen(box.querySelector('[data-week-none]')),
-  };
+  return [...document.querySelectorAll('[data-events]')].map((g) => ({
+    items: [...g.querySelectorAll('[data-event]')].filter(seen).map((li) => (li.querySelector('h2, h3, b')?.textContent || '').trim()),
+    early: [...g.querySelectorAll('[data-event] p[data-until]')].filter((p) => seen(p) && seen(p.closest('[data-event]'))).length,
+    none: seen(g.querySelector('[data-events-none]')),
+  }));
 }, seen.toString());
-let w = await at('2026-12-15T09:00:00-07:00', '/', week);
-check(w.label === 'Week of December 14' && w.days.length === 5 && w.today.join() === '15' && !w.none, `Tuesday, December 15, 2026: "${w.label}", ${w.days.length} days, today marked on the ${w.today.join()}th`);
-w = await at('2026-12-12T09:00:00-07:00', '/', week);
-check(w.label === 'Week of December 14' && w.days.length === 5 && w.today.length === 0, `Saturday, December 12, 2026: shows the next week, "${w.label}", nothing marked today`);
-w = await at('2026-12-31T23:30:00-07:00', '/', week);
-check(w.label === 'Week of December 28' && w.days.length === 4 && w.today.join() === '31', `Thursday, December 31, 11:30 p.m. in Denver (January 1 in UTC): "${w.label}", ${w.days.length} days, today the ${w.today.join()}st`);
-w = await at('2027-01-06T09:00:00-07:00', '/', week);
-check(w.none && !w.label && w.days.length === 0, `Wednesday, January 6, 2027, with no menu entered for that week: the plain link to Menus ${w.none ? 'shows' : 'is missing'}`);
+const ends = (e) => (e.end ? (/T/.test(e.end) ? e.end : `${e.end}T23:59`) : `${e.start.slice(0, 10)}T23:59`);
+const left = (stamp, kind) => events.filter((e) => (!kind || e.kind === kind) && ends(e) >= stamp);
+const early = (stamp, list) => list.filter((e) => e.early && e.earlyUntil && `${e.earlyUntil}T23:59` >= stamp).length;
 
-// 2. today on Menus
-const marked = (page) => page.evaluate(() => [...document.querySelectorAll('[data-day].is-today')].map((li) => li.getAttribute('data-day')));
-let m = await at('2026-12-16T09:00:00-07:00', '/meals-menus/menus/', marked);
-check(m.join() === '2026-12-16', `Menus on December 16, 2026: marked ${m.join() || 'nothing'}`);
-m = await at('2026-12-19T09:00:00-07:00', '/meals-menus/menus/', marked);
-check(m.length === 0, `Menus on Saturday, December 19, 2026: nothing marked (${m.join() || 'none'})`);
-// A day with no delivery (Christmas) is never marked Today, on Menus or at home.
-m = await at('2026-12-25T09:00:00-07:00', '/meals-menus/menus/', marked);
-check(m.length === 0, `Menus on Friday, December 25, 2026 (no home delivery): nothing marked (${m.join() || 'none'})`);
-w = await at('2026-12-25T09:00:00-07:00', '/', week);
-check(w.label === 'Week of December 21' && w.today.length === 0, `Home on Friday, December 25, 2026 (no home delivery): "${w.label}", nothing marked today (${w.today.join() || 'none'})`);
-// ?date= moves the clock only on preview hosts, never on the organization's domain.
+// 1 and 2. events, classes, and early prices
+for (const [iso, stamp, what] of [
+  ['2026-03-01T10:00:00-07:00', '2026-03-01T10:00', 'March 1, 2026, before the AI class starts'],
+  ['2026-12-14T10:00:00-07:00', '2026-12-14T10:00', 'December 14, 2026'],
+  ['2026-12-17T23:30:00-07:00', '2026-12-17T23:30', 'December 17, 2026, 11:30 p.m. in Denver (December 18 in UTC)'],
+  ['2026-12-18T00:30:00-07:00', '2026-12-18T00:30', 'December 18, 2026, after the Spellebration early price ends'],
+  ['2027-01-29T20:00:00-07:00', '2027-01-29T20:00', 'January 29, 2027, the evening of Spellebration'],
+  ['2027-01-30T08:00:00-07:00', '2027-01-30T08:00', 'January 30, 2027, after every listed event'],
+]) {
+  for (const [path, kind] of [['/events/', null], ['/community-education/', 'class']]) {
+    const [g] = await at(iso, path, shown);
+    const want = left(stamp, kind);
+    check(g.items.length === want.length && g.early === early(stamp, want) && g.none === (want.length === 0), `${path} on ${what}: ${g.items.length} listed (expected ${want.length}), ${g.early} early price line(s) (expected ${early(stamp, want)}); the "nothing scheduled" line is ${g.none ? 'shown' : 'hidden'}`);
+  }
+}
+const spell = (page) => page.evaluate((seenSrc) => { const seen = new Function('return ' + seenSrc)(); return [...document.querySelectorAll('main p[data-until]')].filter(seen).length; }, seen.toString());
+check(await at('2026-12-17T12:00:00-07:00', '/spellebration-2027-entry-form/', spell) === 1, 'Spellebration page on December 17, 2026: the early price shows');
+check(await at('2026-12-18T12:00:00-07:00', '/spellebration-2027-entry-form/', spell) === 0, 'Spellebration page on December 18, 2026: the early price is gone');
+
+// 3. Pearson VUE test dates
+const testing = JSON.parse(fs.readFileSync('src/content/settings/schedules.json', 'utf8')).testing.dates;
+for (const [iso, day, what] of [['2026-12-14T10:00:00-07:00', '2026-12-14', 'December 14, 2026'], ['2027-01-08T15:00:00-07:00', '2027-01-08', 'January 8, 2027, a test day'], ['2027-07-01T10:00:00-06:00', '2027-07-01', 'July 1, 2027, after the last listed date']]) {
+  const [g] = await at(iso, '/pearson-vue-testing-center/', shown);
+  const want = testing.filter((d) => d >= day).length;
+  check(g.items.length === want && g.none === (want === 0), `Test schedule on ${what}: ${g.items.length} dates listed (expected ${want}); the "call us" line is ${g.none ? 'shown' : 'hidden'}`);
+}
+
+// 4. ?date= moves the clock only on preview hosts, never on the organization's domain.
 {
   const src = fs.readFileSync('public/js/site.js', 'utf8');
   const lit = /var PREVIEW = (\/.+\/i)\.test\(location\.hostname\)/.exec(src);
   const re = lit && new Function(`return ${lit[1]}`)();
-  const ok = re && ['mowboulder.elf.rolln.ai', 'elf-mowboulder.vercel.app', 'localhost'].every((h) => re.test(h)) && ['mowboulder.org', 'www.mowboulder.org', 'mowboulder.org.evil.example', 'elf.rolln.ai.example.com'].every((h) => !re.test(h));
-  check(!!ok, `?date= works on preview hosts only: ${ok ? 'refused on mowboulder.org and www.mowboulder.org' : 'the PREVIEW test is missing or too wide'}`);
-  const day = await at('2026-12-16T09:00:00-07:00', '/meals-menus/menus/?date=2026-12-25', marked);
-  check(day.length === 0, `Menus on a preview host with ?date=2026-12-25: nothing marked (${day.join() || 'none'})`);
+  const ok = re && ['durangoadulted.elf.rolln.ai', 'elf-durangoadulted.vercel.app', 'localhost'].every((h) => re.test(h)) && ['durangoadulted.org', 'www.durangoadulted.org', 'durangoadulted.org.evil.example', 'elf.rolln.ai.example.com'].every((h) => !re.test(h));
+  check(!!ok, `?date= works on preview hosts only: ${ok ? 'refused on durangoadulted.org and www.durangoadulted.org' : 'the PREVIEW test is missing or too wide'}`);
+  const [g] = await at('2026-12-14T09:00:00-07:00', '/events/?date=2027-01-30', shown);
+  check(g.items.length === 0 && g.none, `Events on a preview host with ?date=2027-01-30: ${g.items.length} listed, the "nothing scheduled" line is ${g.none ? 'shown' : 'hidden'}`);
 }
 
-// 3. events
-const lists = (page) => page.evaluate((seenSrc) => {
-  const seen = new Function('return ' + seenSrc)();
-  return [...document.querySelectorAll('[data-events]')].map((g) => ({
-    title: g.querySelector('h2')?.textContent.trim(),
-    shown: [...g.querySelectorAll('li[data-until]')].filter(seen).map((li) => li.querySelector('h3, h2')?.textContent.trim()),
-    none: seen(g.querySelector('[data-events-none]')),
-  }));
-}, seen.toString());
-const ends = (e) => (e.end || e.start).length === 10 ? `${e.end || e.start}T23:59` : e.end || e.start;
-const count = (stamp) => events.filter((e) => ends(e) >= stamp).length;
-for (const [iso, stamp, what] of [['2026-12-13T10:00:00-07:00', '2026-12-13T10:00', 'December 13, 2026'], ['2027-01-02T10:00:00-07:00', '2027-01-02T10:00', 'January 2, 2027, after the Annual Appeal ends'], ['2027-01-04T20:00:00-07:00', '2027-01-04T20:00', 'January 4, 2027, 8 p.m., while Share the Love runs'], ['2027-02-01T10:00:00-07:00', '2027-02-01T10:00', 'February 1, 2027, after every listed event']]) {
-  const [up, past] = await at(iso, '/events/', lists);
-  const want = count(stamp);
-  check(up.shown.length === want && past.shown.length === events.length - want && up.none === (want === 0), `${what}: ${up.shown.length} coming up (expected ${want}), ${past.shown.length} past; the "nothing coming up" line is ${up.none ? 'shown' : 'hidden'}`);
+// 5. the Classes menu
+for (const [width, height] of [[390, 844], [1280, 900]]) {
+  const nav = await at('2026-12-15T09:00:00-07:00', '/', async (page) => {
+    await page.locator('.directory summary').focus();
+    await page.keyboard.press('Enter');
+    const opened = await page.evaluate(() => document.querySelector('.directory').open);
+    const links = await page.evaluate(() => [...document.querySelectorAll('.directory .links a')].filter((a) => a.getClientRects().length).length);
+    for (let i = 0; i < links; i++) await page.keyboard.press('Tab');
+    const inside = await page.evaluate(() => ({ open: document.querySelector('.directory').open, in: !!document.activeElement.closest('.links') }));
+    await page.keyboard.press('Tab');
+    const after = await page.evaluate(() => ({ open: document.querySelector('.directory').open, at: document.activeElement.textContent.trim().slice(0, 30) }));
+    await page.locator('.directory summary').focus();
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Escape');
+    const esc = await page.evaluate(() => ({ open: document.querySelector('.directory').open, focus: !!document.activeElement.closest('summary') }));
+    return { opened, links, inside, after, esc };
+  }, { width, height });
+  check(nav.opened && nav.links >= 6, `at ${width} the menu opens from the keyboard with ${nav.links} links`);
+  check(nav.inside.open && nav.inside.in && !nav.after.open, `at ${width} tabbing past the last menu link closes the menu; focus moves to "${nav.after.at}"`);
+  check(!nav.esc.open && nav.esc.focus, `at ${width} Escape closes the menu and puts focus back on its control`);
 }
-
-// 4. the page menu
-const nav = await at('2026-12-15T09:00:00-07:00', '/', async (page) => {
-  await page.locator('[data-nav] summary').focus();
-  await page.keyboard.press('Enter');
-  const opened = await page.evaluate(() => document.querySelector('[data-nav]').open);
-  const links = await page.locator('[data-nav] .menu-panel a').count();
-  for (let i = 0; i < links; i++) await page.keyboard.press('Tab');
-  const inside = await page.evaluate(() => ({ open: document.querySelector('[data-nav]').open, in: !!document.activeElement.closest('.menu-panel') }));
-  await page.keyboard.press('Tab');
-  const after = await page.evaluate(() => ({ open: document.querySelector('[data-nav]').open, at: document.activeElement.textContent.trim().slice(0, 30) }));
-  await page.locator('[data-nav] summary').focus();
-  await page.keyboard.press('Enter');
-  await page.keyboard.press('Escape');
-  const esc = await page.evaluate(() => ({ open: document.querySelector('[data-nav]').open, focus: !!document.activeElement.closest('summary') }));
-  return { opened, links, inside, after, esc };
-}, { width: 390, height: 844 });
-check(nav.opened && nav.links > 20, `at 390 the menu opens from the keyboard with ${nav.links} links`);
-check(nav.inside.open && nav.inside.in && !nav.after.open, `tabbing past the last menu link closes the menu; focus moves to "${nav.after.at}"`);
-check(!nav.esc.open && nav.esc.focus, 'Escape closes the menu and puts focus back on its control');
 
 await browser.close();
 console.log(bad ? `${bad} date check(s) failed` : 'date checks pass');

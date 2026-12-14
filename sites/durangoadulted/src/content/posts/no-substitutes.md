@@ -6,7 +6,7 @@ description: "A substitute ESL teacher unlocks a hidden passion while helping fo
 photo: "esl-classroom-flags-teacher"
 ---
 
-#### Mysterious Markings
+## Mysterious Markings
 
 The large sheet of paper is fine. Delicate. It is richly decorated. The students study it closely. They recognize numbers scattered about. Is there a pattern? Are they ascending or descending? Or, are they randomly scattered amidst a jumble of meaningless hieroglyphs?
 
@@ -20,7 +20,7 @@ Remi has a keen eye for even more subtle forms of “language” embedded in the
 
 “Having knowledge of media, how it works, how to navigate it, that’s a huge aid to the students and how they live in the world,” Remi says.
 
-#### Language Skills Are Life Skills
+## Language Skills Are Life Skills
 
 ESL students at the AEC arrive from diverse countries around the world. China, Ukraine, Columbia, Nepal. Sometimes, as many as twenty countries are represented in the Center’s Durango and Cortez classrooms over the academic year. Whether they know some English, or none; whether they have been in the U.S. for several years or just a few weeks, they learn the new language together.
 
@@ -30,7 +30,7 @@ As the lesson continues, students examine the side notes, footnotes, and fine pr
 
 After class, Remi delves into the essential components of an ESL lesson. “It’s not just teaching them English,” he notes. “There are some who don’t even have formal schooling. Or they only completed a few grades. So they only learned so much. Maybe they don’t have basic math skills. Not only do I teach them English, but sometimes I have to teach them other basics, other life skills because they didn’t get that [earlier on].”
 
-#### A Career on the Rocks
+## A Career on the Rocks
 
 Remi ensures students have a clear understanding before moving on.
 
@@ -44,7 +44,7 @@ In a stroke of serendipity, he met Michelle Hall, the DAEC’s lead ESL teacher.
 
 “Remi is so professional,” says Michelle Hall. “He always makes himself available. He always ups his game to teach better and learn new skills.”
 
-#### With a Twist, Please
+## With a Twist, Please
 
 More recently, something happened he did not anticipate.
 

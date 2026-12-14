@@ -5,7 +5,7 @@ description: "Marie Roessler volunteers her time at the Education Center helping
 photo: "volunteer-tutor-and-student-library"
 ---
 
-#### A Love So Moving
+## A Love So Moving
 
 Siti Maesaroh had two suitcases. She could not fit in them the entirety of her home in Indonesia with its soft, humid heat and its spicy sweet foods.  Nor could she pack her aunt who’d raised her. And she couldn’t pack her beloved cat. Moving across the globe for love to a strange place called Durango was going to be the hardest challenge she’d ever faced.
 
@@ -15,7 +15,7 @@ Once in Colorado, Siti married the American who had come to her country to teach
 
 “I never wanted to go outside,” Siti laughs.
 
-#### A Bone to Pick with Hope
+## A Bone to Pick with Hope
 
 Day by day, her homesickness ebbed. She enrolled in the ESL program at the Durango Adult Education Center. She secured janitorial work at Mercy Regional Medical Center. It was a definite step up from her previous job as a chef/nanny for a large Korean corporation. During her shifts, Siti realized bones fascinated her.
 
@@ -27,7 +27,7 @@ If she was forced to return to Indonesia, her new dreams and big plans would not
 
 Siti summoned the courage needed to make one more major sacrifice.
 
-#### A Child’s Debt
+## A Child’s Debt
 
 Marie Roessler immigrated to the U.S. from Euorpe.  It was 1953. She was only six and smack-dab in a bizarre country full of hot rods, Red Scares, Dean Martin, and I Love Lucy. She couldn’t speak the language and felt totally isolated at school.
 
@@ -37,7 +37,7 @@ Luckily, a local organization sponsored her family, connecting them not only to 
 
 When she retired in 2010, Marie readily enlisted as a volunteer for the DAEC’s Citizenship program.
 
-#### In a Surprise Twist
+## In a Surprise Twist
 
 Today, citizenship candidates face an arduous and expensive challenge. First, they must prepare for the Naturalization test, which includes reading and writing tests, as well as an oral civics test. Candidates must study 100 questions centered around the U.S. government’s history and design. Out of this pile of information, they’ll be tested on ten random items, six of which must be answered correctly. Next, they must complete an interview with an immigration officer where they showcase their English comprehension and communication skills. Add to all this the steep application fees and travel costs to and from the U.S. Immigration and Citizenship Services offices.
 
@@ -55,7 +55,7 @@ Together, Siti and Marie poured through the test questions. They discussed the p
 
 Then, in a twist that surprised both women, word arrived that Siti’s exam date was set for early January. The normally long process truncated into two and half months.
 
-#### Her Place in the World
+## Her Place in the World
 
 On the appointed day, Siti drove to Denver. Her heart hammered as she answered the 10 questions. The immigration officer conducting her interview was friendly, even jokey, but Siti was too nervous to joke back. Then the official clacked all the paperwork like a deck of cards and told Siti she had passed.
 
@@ -65,6 +65,6 @@ And now Siti was miraculously immune from the increasingly erratic national depo
 
 Siti attending GED classes at the Center.
 
-#### Thank you for your support
+## Thank you for your support
 
 Your donation helps learners like Siti. Please consider making your tax-deductible gift today! To volunteer for the Citizenship program, contact Libby Baumchen at lbaumchen@durangoadulted.org or call 970.385.4354.

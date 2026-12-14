@@ -16,7 +16,7 @@ You’re going to pass!
 
 The message came from Mary Handrick, his tutor at the Durango Adult Education Center. A grin flipped Craig’s tense scowl before he could stop it. This was so like her. Always a cheerleader.
 
-#### Rah-Rah Relationships
+## Rah-Rah Relationships
 
 Mary does not reject the cheerleader label, probably because it’s in her nature as a retired PE teacher to rah-rah students through struggles and challenges. “I was a teacher for 35 years, middle school. I taught health education and physical education,” she says.
 
@@ -28,7 +28,7 @@ After Mary and her husband retired in Durango, they both sought different volunt
 
 “I’ve always volunteered all my life in lots of different political or community activities, saving park or fighting city hall.” The Red Cross, Humane Society, Indivisible, Great Old Broads for the Wilderness, Mary has served or is serving at these and other organizations. Roughly twelve years ago, she saw an ad in the paper calling for GED tutors at the AEC. She replied to the ad and was soon matched with a student. After that first tutoring session, Mary felt right at home.
 
-#### The Playbook for Learning
+## The Playbook for Learning
 
 Mary typically tutors her students about once a week. They’ll meet more often ahead of an actual GED subject test. The AEC provides tutoring for free to all of its students. There is no cap on sessions. Some students arrive to the High School Equivalency (HSE) program without any knowledge of history or civics, so Mary creates timelines to help them organize information into useful bundles or recognize trends over time. If English is their second language, she focuses on the vocabulary they’ll encounter on the test.
 
@@ -40,7 +40,7 @@ In Craig’s case, a tutor was not needed for his GED preparation; however, the 
 
 Before long, another HSE student needed help securing a driver’s license. Mary explains, “He had passed his GED but had no self-confidence. He’s super bright, but he doesn’t have any confidence that he can do anything. So, I was a cheerleader for him.” She quizzed him on the test questions and with each correct answer, Mary reassured him, “See? You knew it! You can do this! You’re gonna pass this test!”
 
-#### No Finish Lines
+## No Finish Lines
 
 While some encounters with students are brief, others stretch out over years. Mary fondly recalls working with an older woman from Argentina who needed a GED in order to obtain the certificates and licensures needed to work in childcare. “It took us a long time to get her through,” she says. “Not that she wasn’t brilliant. It was testing on the computer and the second language that were huge hurdles.” Mary developed a close friendship with the student and hosted a celebratory graduation dinner for her.
 
@@ -50,7 +50,7 @@ Mary worked with Grace until she had successfully passed all four GED subject te
 
 “I’m still her cheerleader and check in on her,” Mary confesses. “She passed all her [PCC] tests just before Christmas! Grace is still working full-time and going to school full-time.”
 
-#### High Fives
+## High Fives
 
 Inspirational, that is how Mary describes all the students at the AEC. She observes how many of them are tackling so much in life on top of their commitment to get an education. While Mary derives joy and connection through her volunteering, she points out that student and the community come away with so much more.
 

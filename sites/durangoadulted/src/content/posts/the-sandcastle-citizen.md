@@ -20,7 +20,7 @@ Catalina’s patience developed at home, where she was initially one among three
 
 Recalling her formative years in Venezuela lights up Catalina’s whole being. “I live all my life in the city, in Caracas, the capitol. It is a big, beautiful city. Here is country. It’s different,” she says, referring to Durango, her home for the last three years.
 
-#### A Hampered Homeland
+## A Hampered Homeland
 
 Her nostalgia for Venezuela is overcast with a bit of gloom. In 2011, global oil prices plummeted effectively knee-capping the nation’s primary export. Venezuela slid into a deep recession that was so grossly mismanaged by national leaders, the country teetered on the brink of collapse. To date, over 7 million Venezuelans have fled from their country, seeking relief from extreme poverty or refuge from political persecution. Although narrowly elected to the Venezuelan presidency in 2011, Nicólas Maduro has since cemented an authoritarian grip on power using military might, corruption, and fraudulent election results according to global analysts at watchdog agencies. Critics of the government are routinely disappeared.[1]
 
@@ -32,7 +32,7 @@ Although Catalina held a Green Card granting her legal status as a permanent res
 
 To make matters worse, Catalina’s marriage ended in divorce. Her best friend, who was living in Pagosa Springs, convinced Catalina that what she needed was a life reboot out in the West, breathing in nothing but fresh mountain air. So, Catalina relocated from Florida to Durango. She did not regret her decision. She notes, “The people are very sweet. It’s very quiet. It’s very nice.”
 
-#### Inspired to Speak
+## Inspired to Speak
 
 Nice though it is, small-town life has its inconveniences. Dissolving a marriage that existed across several international borders involved complex legal proceedings. With no local translation services to tap, Catalina had to pay for remote agencies to translate documents. In the end, she felt inspired to polish her English language skills. Maybe she could reignite her legal career by opening a translation business that served the remote Four Corners region?
 
@@ -56,7 +56,7 @@ She slides the passport out of the envelope and displays it with pride. She beam
 
 But the joy fades almost as quickly as it blossomed. She says, “Still I am scared. I can see on TikTok, they say Trump signed an order to revoke all citizenship of Latinos. And I go: What?!” Most days, she dives down internet rabbit holes trying to corroborate the truth or debunk false information sloshing around online. She and so many others ride this emotional rollercoaster daily.
 
-#### A Blessing or a Curse
+## A Blessing or a Curse
 
 The fears are warranted as the White House carries out aggressive citizenship revocation and mass deportation agendas. The U.S. Supreme Court has agreed to hear arguments on the legitimacy of birthright citizenship.[2] Meanwhile, hasty dragnets removed hundreds of immigrants to detention centers across the South, or in some cases, to notorious prisons in foreign countries like El Salvador, despite many having legal or protected status.[3]
 

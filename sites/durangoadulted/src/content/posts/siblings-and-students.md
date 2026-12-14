@@ -14,7 +14,7 @@ He has every reason to believe his test was a success. He scored well on the GED
 
 “I don’t like math but I’m good at it,” Daniel confesses. He cannot linger. His sister, Michelle, is waiting for him in the car downstairs. She drove him all the way from Cortez to the testing center at the Durango campus. Daniel also cannot dawdle because he and Michelle need to prepare for their Social Studies tests coming up in a couple of days. Their oldest brother, Reynaldo (or Omar, as he is called at home), is also a GED student at the Adult Education Center’s Cortez campus.
 
-#### Nature vs Nurture
+## Nature vs Nurture
 
 Siblings develop unique relationships across the animal kingdom. Some become ruthless competitors, while others are fierce comrades. For instance, cattle egrets are known to drag their siblings out of the nest to ensure they get larger servings at mealtime. Meanwhile, otter siblings may team together and live as a cooperative unit their whole lives.
 
@@ -26,7 +26,7 @@ Daniel, Michelle, and Omar, ages 19, 21, and 23–exhibit a similar support syst
 
 Daniel, Omar, and Michelle are very close siblings.
 
-#### Commitment vs Competition
+## Commitment vs Competition
 
 “The Aguirres are here every day,” notes CAEC instructor and Career Advisor Paul Reagan. “They’re committed to their education.”
 
@@ -44,7 +44,7 @@ When he and his siblings relocated to Cortez with their mother, Daniel undertook
 
 Even though GED exams can be administered entirely in Spanish, the Aguirres chose to take the English versions instead. Daniel notes that the added pressure to test in English spurs them to learn the language even faster.
 
-#### Mr. Motivated
+## Mr. Motivated
 
 The Aguirre family with mom, second from left.
 

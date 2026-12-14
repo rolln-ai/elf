@@ -6,7 +6,7 @@ description: "| Two men thank retiring math teacher who guided them beyond past 
 photo: "teacher-with-award"
 ---
 
-#### Everything to Lose
+## Everything to Lose
 
 Isaiah Balenti gunned the engine. The sirens on his police cruiser wailed. The emergency lights flickered and pulsed. Moments ago, he’d been filling out the usual paperwork, evidence logs, arrest and incident reports, for his New Zealand-based precinct. Now he was a comet, careening across the dark city towards danger.
 
@@ -16,7 +16,7 @@ His heart jittered like a woodpecker’s head as it bores holes into trees. What
 
 He’d gleaned it from his math teacher, an unusual woman whose face appeared incapable of shaping its muscles into anything but a pleasant grin.
 
-#### Losing Everything
+## Losing Everything
 
 The nights when a friend offered Ernesto Leguen a couch to sleep on were the best. On those nights, the teenage boy would be warm. He might be offered a meal. Maybe he’d sleep deeply enough to dream. But those nights were rare. Most people did not want a drug addict in their home.
 
@@ -30,7 +30,7 @@ Language barriers caused him to struggle in school from a young age. Navajo was 
 
 Detecting a resurgence of these bitter memories, Ernesto quit coming to classes. The next time he saw that quirky math teacher, he was inside a jail cell.
 
-#### Everything Changes
+## Everything Changes
 
 Mary Mullen loved her job at the Los Alamos National Laboratory. Whereas decades ago, scientists at the lab had labored over how to crack open subatomic particles, Mary labored over how to crack open complex, numerical sets of data in order to make scientific statistical forecasts and predictions with a reliable likelihood.
 
@@ -48,7 +48,7 @@ Maybe she could teach. At the age of 10, Mary was already tutoring classmates fr
 
 Later, as a teen, she taught tennis to adults. Throughout her careers, her favorite part of every job was training her fellow co-workers. Maybe she should teach.
 
-#### Changing the Perspective
+## Changing the Perspective
 
 Isaiah did not feel comfortable starting classes at the DAEC. He’d only ever been home schooled, a phrase he puts in air quotes. Then he got a job at age 14. Sitting in an actual classroom was tantamount to a nightmare.
 
@@ -70,7 +70,7 @@ He went on to pass the GED math test and soon left Colorado to live with his bro
 
 His gratitude towards Mary extends beyond math skills. He notes, “She set me up for a life that I love! It’s meant a lot to me and my family.” Additionally, Isaiah is grateful he found the DAEC. “I never had the chance to go to school and be like a normal kid, but the Education Center gave me a chance to get the same qualifications and do it on my terms. I definitely wouldn’t be where I am now or have had any of the adventures in life that I have had without getting an education.”
 
-#### Hindsight Is Everything
+## Hindsight Is Everything
 
 “When I was in La Plata County Jail, I had Mary always coming to study for my GEDs and stuff,
 
@@ -92,7 +92,7 @@ Ernesto agrees with this stance, saying, “I still have to be the one to do it,
 
 And although he only studied at the DAEC briefly, he wholeheartedly recommends the school to anyone struggling to finish their education and make the leap to the next chapter of their life. “They’re very helpful. They’re very kind. You can work at your own pace.”
 
-#### Everything Adds Up
+## Everything Adds Up
 
 Mary’s decision to move to Durango and become a teacher proved to be a crucial one. Over the span of two and a half decades, Mary has likely helped hundreds of students overcome their fears of pi, n, and exponents, or fed their innate passion for sine, cosine, and tangent. At least, that is how she would characterize her work.
 

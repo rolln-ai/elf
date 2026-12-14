@@ -1,7 +1,7 @@
 // Tabs through every page at 390 and 1440 and checks each stop:
 //   1. the focused element shows the ring (a solid outline at least 3px wide;
 //      scripts/contrast.mjs checks its color on every ground),
-//   2. it is on screen and not covered by the header or the phone call bar, and
+//   2. it is on screen and not covered by anything, and
 //   3. its target is at least 48 CSS px tall and wide enough to press (links
 //      inside a sentence are exempt, as WCAG 2.5.8 allows).
 // It also counts stops, so a page that traps or drops focus shows up.

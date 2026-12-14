@@ -51,6 +51,7 @@ The browser checks use the Playwright install at the repo root and want a runnin
 | `node scripts/words.mjs` | The home page word count |
 | `node scripts/check-map.mjs` | Runs in the build: the URL map against the pages and `vercel.json` |
 | `node scripts/check-guards.mjs` | Runs in the build: the link rules, the story sanitizer, and the sign-in rules |
+| `node scripts/check-secrets.mjs` | Runs in the build: no auto-login link and no session or sign-in token in `docs/` or `src/` |
 | `node scripts/check-vendor.mjs` | Runs in the build: the copied Decap files match the release they were checked against |
 
 `node scripts/paths.mjs > paths.txt` lists the built pages for the checks that take a list.

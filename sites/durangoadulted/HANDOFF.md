@@ -27,6 +27,7 @@ pnpm build             # the checks, then the site
 
 | Check | What it guards |
 | --- | --- |
+| `scripts/check-secrets.mjs` | No file in `docs/` or `src/` holds an auto-login link or an address that carries a session or sign-in token. |
 | `scripts/contrast.mjs` | Every text and UI color pair the CSS uses, in the normal palette and with "more contrast" on: 4.5:1 for text, 3:1 for lines, rings, and buttons. It also refuses white beside orange or lime. `node scripts/contrast.mjs --tokens` prints the table. |
 | `scripts/check-uploads.mjs` | Files editors upload: images and PDFs only. |
 | `scripts/check-guards.mjs` | The two links that take money stay pinned, editor links go only to allowed hosts, a story's raw HTML and unlisted links are stripped or refused, and CMS sign-in stays off on every preview host. |
@@ -175,7 +176,7 @@ Nothing on the demo posts anywhere, and no form was test-submitted to the live s
 | Past newsletters (22 PDFs) | PDFs in uploads | Listed on Our Mission, linking your copies. | Copy the files (cutover item 1). |
 | Spellebration 2027 team form | A form on the page | The page's own words, date, place, and prices from the editor, then a link to your page. It is never offered as class registration. | Connect a form service you control and replace the link, or keep the page on a form host and link it from the event. |
 | Community Education sign-up | A form on the page | The class from the editor and a link to your page. `/community-education-registration-form-2020/` answers 410. | Same choice as Spellebration. |
-| ECTS registration and application forms | Google and Microsoft forms, and a public Apricot auto-login link | The page's own words and a link to your ECTS page. The Apricot auto-login address is not republished, because it signs a visitor straight into a case system. The crawl did not say which form address went with which label. | Add each form's address to the ECTS page once you confirm which is which. |
+| ECTS registration and application forms | Google and Microsoft forms, and a public Apricot auto-login link | The page's own words and a link to your ECTS page. The Apricot auto-login address is not republished, because it signs a visitor straight into a case system. It is also removed from the crawl in `docs/crawl/`, where `[auto-login link removed]` stands in its place. The crawl did not say which form address went with which label. | Add each form's address to the ECTS page once you confirm which is which. See "Please check your Apricot link" below. |
 | Tutor Time Sheet | Microsoft Forms | The same Microsoft Form, linked from Volunteer. | Same. |
 | Orientation videos (four, on YouTube) | Embedded players | A plum box with a "Play video" button on each video page. YouTube loads only after the press, from `youtube-nocookie.com`, and the CSP allows frames from that host alone. A "Watch on YouTube" link sits under the button. | Same. |
 | Academic calendar | An image | Durango and Cortez calendar pages link to your image. The dates are not typed out, because the image was not in the crawl and I did not fetch your site. | Cutover item 3. |
@@ -187,6 +188,12 @@ Nothing on the demo posts anywhere, and no form was test-submitted to the live s
 | Facebook and Instagram | Footer links | Footer links. No embeds or share widgets. | Same. |
 
 `node scripts/check-links.mjs --hosts` prints every outside host and how many links go to it.
+
+### Please check your Apricot link
+
+Your ECTS page publishes a link to Apricot that signs whoever opens it into your account there, with no password. I never opened it, so I can't tell you what it shows. Please confirm with whoever manages Apricot what that link grants. If it signs into anything private (client records, case notes, or staff screens), replace it with a new link or a plain intake form and switch the old one off, because the old address has been public on your site.
+
+The first copy of this repository's crawl held that address. It is removed from every file now, and `pnpm build` fails if an auto-login link or a session token comes back (`scripts/check-secrets.mjs`). The address is still in this repository's earlier commits, and that history has not been rewritten. Replacing the link on your side is what makes the old copies harmless.
 
 ## Old links and redirects
 

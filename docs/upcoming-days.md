@@ -56,6 +56,7 @@ Each line comes from the organization's own site, and every URL loaded (HTTP 200
 | Roice-Hurst Humane Society | Grand Junction | https://rhhumanesociety.org/ | Its mission: "Promoting bonds between pets and their people" (/about/). **Started Dec 9, 2026 (Day 9)** |
 | *Alternate:* HomewardBound of the Grand Valley | Grand Junction | https://homewardboundgv.org/ | "Provides emergency shelter and supportive services that move individuals and families toward stable housing and renewed independence" (home page). |
 | *Alternate:* Manna | Durango | https://www.mannasoupkitchen.org/ | Provides "nutritious food and meals, supportive services, and employment readiness" in Durango (home page). |
+| Durango Adult Education Center | Durango and Cortez | https://durangoadulted.org/ | "A caring learning community" that fills "educational gaps by providing the skills and knowledge necessary for livable wage careers, post-secondary education and social and economic mobility," with free high school equivalency and English classes (/our-mission/). **Started Dec 14, 2026 (Day 14)** |
 
 ## San Luis Valley
 

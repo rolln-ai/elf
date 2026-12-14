@@ -37,7 +37,7 @@ body {
 }
 .wrap { width: min(90%, 90rem); margin-inline: auto; }
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
-h1, h2, h3, blockquote {
+h1, h2, h3, blockquote, .offer {
   font-family: var(--display);
   font-weight: 650;
   font-variation-settings: 'SOFT' 40, 'WONK' 1, 'opsz' 85;
@@ -179,19 +179,27 @@ summary::-webkit-details-marker { display: none; }
   clip-path: url(#pair);
 }
 /* The center photo is five columns wide, leaving three and a half on either side. */
-h1, .choices { display: grid; grid-column: 1 / -1; grid-template-columns: 3.5fr 5fr 3.5fr; }
-h1 {
+.offer, .choices { display: grid; grid-column: 1 / -1; grid-template-columns: 3.5fr 5fr 3.5fr; }
+.offer {
   font-size: min(4.15vw, 4.15rem);
   text-align: center;
   line-height: 1.02;
 }
 .left { grid-column: 1; }
 .right { grid-column: 3; }
-h1 em {
+.offer em {
   display: block;
   font-size: 1.44em;
   font-weight: 680;
   letter-spacing: -.018em;
+}
+/* Each side names who it is for, so the two programs read as two choices, not two steps. */
+.offer small {
+  display: block;
+  margin-bottom: .45em;
+  font: 600 clamp(1.0625rem, 1.5vw, 1.4rem)/1.25 Atkinson, sans-serif;
+  letter-spacing: 0;
+  color: var(--plum);
 }
 .choices {
   align-self: start;
@@ -384,10 +392,15 @@ footer nav { font-size: 1.125rem; justify-content: space-between; }
     aspect-ratio: 1.57;
   }
   .portrait { width: 60%; left: 20%; }
-  h1 { display: block; font-size: min(8.6vw, 3.35rem); line-height: 1.16; padding-top: 1.65rem; }
-  h1 span { display: block; }
-  h1 em { display: inline; font-size: inherit; letter-spacing: inherit; }
-  .choices { display: flex; justify-content: center; gap: 7vw; padding-top: .55em; }
+  .offer, .choices { grid-template-columns: 1fr 1fr; }
+  .offer { font-size: min(7vw, 2.9rem); line-height: 1.08; padding-top: 1.65rem; }
+  .offer span, .choices a { grid-column: auto; }
+  .offer span { display: flex; flex-direction: column; justify-content: flex-end; padding-inline: .3em; }
+  .offer small { margin-bottom: auto; padding-bottom: .45em; }
+  .offer .right { border-left: 1px solid #ffffff5e; }
+  .offer em { font-size: 1.3em; }
+  .offer small { color: white; }
+  .choices { padding-top: .7em; }
   .phones {
     border-top: 1px solid #ffffff5e;
     padding-block: 1.45rem 2rem;

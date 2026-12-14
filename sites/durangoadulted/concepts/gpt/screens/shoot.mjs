@@ -70,7 +70,9 @@ async function shoot(width, height, scale, name) {
   assert.equal(new Set(metrics.edges).size, 1);
   assert.ok(metrics.words <= 450);
   assert.equal(await page.locator('h1').count(), 1);
-  assert.ok(await page.getByRole('heading', { level: 1, name: /Earn your diploma.*Improve your English/ }).isVisible());
+  assert.ok(await page.getByRole('heading', { level: 1, name: /GED and English classes/ }).count());
+  assert.ok(await page.locator('.offer .left', { hasText: 'No high school diploma?' }).isVisible());
+  assert.ok(await page.locator('.offer .right', { hasText: 'Learning English?' }).isVisible());
   assert.equal(await page.locator('img:not([alt])').count(), 0);
   const targets = await page.locator('a:visible:not(.skip), summary:visible').evaluateAll(items =>
     items.filter(item => {

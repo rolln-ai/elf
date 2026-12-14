@@ -59,7 +59,7 @@ collections:
       - { name: early, label: "Early price, in words (optional)", widget: string, required: false }
       - { name: earlyUntil, label: "Last day of the early price (it comes off the site after this day)", ${day}, required: false, default: "" }
       - { name: cost, label: "Cost, in words (optional)", widget: string, required: false }
-      - { name: link, label: "Registration or details link (optional; a page here, durangoadulted.org, a listed form, or a reviewed cart)", widget: string, required: false }
+      - { name: link, label: "Registration or details link (optional; a page here like /events/, durangoadulted.org, a named partner, or a sign-up form or cart already reviewed and listed in code)", widget: string, required: false }
       - { name: linkLabel, label: "Words on that link", widget: string, required: false }
   - name: posts
     label: "Stories (blog posts)"
@@ -173,7 +173,7 @@ collections:
           - ${text('storyQuote', "Story quote (the student's own words, with no quote marks)", true)}
           - ${text('storyName', 'Who said it')}
           - ${text('storyRole', 'Their program and town')}
-          - ${text('storyLink', 'Their story (an address here, like /adults-seek-a-complete-education/)')}
+          - { name: story, label: "Their story (pick one of the published stories; the link is made from it)", widget: relation, collection: posts, value_field: "{{slug}}", search_fields: [title], display_fields: [title], pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Pick a story from the list.'] }
           - ${text('storyLinkLabel', 'Words on that link')}
           - ${text('supportHeading', 'Support heading')}
           - ${text('supportText', 'Support text', true)}
@@ -247,7 +247,7 @@ collections:
               - ${text('spellebrationForm', 'Spellebration team form')}
               - ${text('communityEducation', 'Community Education sign-up page')}
               - ${text('calendarImage', 'Academic calendar picture')}
-              - ${text('tutorTimeSheet', 'Tutor time sheet (Microsoft Forms)')}
+              - { name: tutorTimeSheet, label: "Tutor time sheet (Microsoft Forms). Pinned: a change needs a code review.", widget: string, ${exact(pinned.timeSheet)} }
           - { name: social, label: "Social links", widget: object, fields: [${text('facebook', 'Facebook')}, ${text('instagram', 'Instagram')}] }
       - name: board
         label: "Board of directors"

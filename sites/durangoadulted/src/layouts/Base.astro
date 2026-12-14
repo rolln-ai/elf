@@ -5,7 +5,6 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site, indexable, tel } from '../lib/site';
 import share from '../lib/share.json';
-import { getCollection } from 'astro:content';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 // site.js is served with a day's cache; the query string changes when the file does.
@@ -28,9 +27,10 @@ const fullTitle = home ? `${title} | ${site.shortName}`
   : [`${title} | ${site.name}`, `${title} | Durango Adult Education`].find(fit) ?? title;
 const canonical = new URL(path, Astro.site).href;
 const cards = share.cards as Record<string, { file: string; alt: string }>;
-const stories = new Set((await getCollection('posts')).map((p) => `/${p.id}/`));
-// Every story shares the Stories card.
-const card = cards[(share.pages as Record<string, string>)[path] ?? (stories.has(path) ? 'stories' : 'default')];
+// A page with no card of its own, and every story, uses the default card. The
+// Stories card (new citizens) is for the list alone, so a GED story is never
+// shared under a citizenship photo.
+const card = cards[(share.pages as Record<string, string>)[path] ?? 'default'];
 const og = new URL(`/${card.file}`, Astro.site).href;
 // Everything here is also on the page: the name in the header, the Durango
 // phone, address, and hours in the block that ends every page, and the social

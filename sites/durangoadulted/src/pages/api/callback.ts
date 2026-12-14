@@ -73,11 +73,14 @@ export const GET: APIRoute = async ({ url, request }) => {
       return respond('error', { message: 'GitHub granted wider access than this site allows. Sign-in was stopped.' }, origin, 403);
     }
     // A GitHub App token: it must reach this site's repository and no other.
+    // GitHub answers with what this editor's token can reach through the App,
+    // not with every repository the App is installed on. An organization owner
+    // checks the App's full installation separately (HANDOFF.md, step 3).
     if (scope === '') {
       let reach: string[] = [];
       try { reach = await tokenReach(data.access_token); } catch { reach = []; }
       if (!reachesOnly(reach, repo)) {
-        return respond('error', { message: 'Sign-in was stopped. The GitHub App must be installed on this site’s repository and no other.' }, origin, 403);
+        return respond('error', { message: 'Sign-in was stopped. Through the GitHub App, your account must reach this site’s repository and no other. Ask an organization owner to check which repositories the App is installed on.' }, origin, 403);
       }
     }
     return respond('success', { token: data.access_token, provider: 'github' }, origin);

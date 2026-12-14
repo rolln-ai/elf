@@ -13,18 +13,24 @@ interface Props { campus: 'Durango' | 'Cortez' }
 const { campus } = Astro.props;
 type Session = { name: string; start: string; end: string; campus?: string };
 const sessions = (schedules.sessions as Session[]).filter((s) => !s.campus || s.campus === 'Both' || s.campus === campus);
-const other = campus === 'Durango' ? { href: '/cortez-calendar/', label: 'Cortez Academic Calendar' } : { href: '/durango-calendar/', label: 'Durango Academic Calendar' };
+const other = campus === 'Durango' ? { href: '/cortez-calendar/', label: 'Cortez academic calendar' } : { href: '/durango-calendar/', label: 'Durango academic calendar' };
 ---
-<Page title={`${campus} Academic Calendar`} description={`The ${campus} campus academic calendar for the current school year. It covers our GED and ESL classes.`}>
-  <Chapter title="Academic Calendar">
-    <p>Please view our <a href="/ged-preparation-durango/">GED</a>, <a href="/esl-durango/">ESL</a> and <a href="/community-education/">Community Education</a> pages for specific class details.</p>
-    {sessions.length > 0 && (
-      <ul class="rows">
-        {sessions.map((s) => <li><b>{s.name}</b><span>{when(s.start, s.end)}</span></li>)}
+<Page title={`${campus} academic calendar`} description={`The ${campus} campus academic calendar for the current school year. It covers our GED and ESL classes.`}>
+  <Chapter wide class="first">
+    <div class="pair">
+      <div>
+        <p class="lead">Please view our <a href="/ged-preparation-durango/">GED</a>, <a href="/esl-durango/">ESL</a> and <a href="/community-education/">Community Education</a> pages for specific class details.</p>
+        {sessions.length > 0 && (
+          <ul class="rows long">
+            {sessions.map((s) => <li><b>{s.name}</b><span>{when(s.start, s.end)}</span></li>)}
+          </ul>
+        )}
+      </div>
+      <ul class="bare">
+        <li class="line"><a class="link" href={site.links.calendarImage}>2026-2027 academic calendar on durangoadulted.org<Icon name="arrow" /></a></li>
+        <li class="line"><a class="link" href="/pearson-vue-testing-center/#schedule">Test schedule<Icon name="arrow" /></a></li>
+        <li class="line"><a class="link" href={other.href}>{other.label}<Icon name="arrow" /></a></li>
       </ul>
-    )}
-    <p class="line"><a class="link" href={site.links.calendarImage}>2026-2027 Academic Calendar on durangoadulted.org<Icon name="arrow" /></a></p>
-    <p class="line"><a class="link" href="/pearson-vue-testing-center/#schedule">Test Schedule<Icon name="arrow" /></a></p>
-    <p class="line"><a class="link" href={other.href}>{other.label}<Icon name="arrow" /></a></p>
+    </div>
   </Chapter>
 </Page>

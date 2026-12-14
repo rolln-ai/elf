@@ -23,7 +23,7 @@ mustBe('site', site.links.newsletter, 'site.json: links.newsletter');
 mustBe('site', site.links.spellebrationForm, 'site.json: links.spellebrationForm');
 mustBe('site', site.links.communityEducation, 'site.json: links.communityEducation');
 mustBe('site', site.links.calendarImage, 'site.json: links.calendarImage');
-mustBe('form', site.links.tutorTimeSheet, 'site.json: links.tutorTimeSheet');
+mustBe('timeSheet', site.links.tutorTimeSheet, 'site.json: links.tutorTimeSheet');
 mustBe('map', site.durango.map, 'site.json: durango.map');
 for (const [name, href] of Object.entries(site.social)) mustBe('social', href, `site.json: social.${name}`);
 
@@ -62,7 +62,7 @@ export const classesMenu = [
   { label: 'English classes (ESL)', href: '/esl-durango/' },
   { label: 'Citizenship tutoring', href: '/esl-durango/#citizenship', sub: true },
   { label: 'BOOST career advising', href: '/boost-career-transitions/' },
-  { label: 'Community Education', href: '/community-education/' },
+  { label: 'Community education', href: '/community-education/' },
   { label: 'Pearson VUE testing', href: '/pearson-vue-testing-center/' },
   { label: 'Why study with us', href: '/study-with-us/' },
   { label: 'Academic calendar', href: '/durango-calendar/' },
@@ -74,7 +74,7 @@ export const footerLinks = [
   { label: 'Stories', href: '/blog/' },
   { label: 'Why study with us', href: '/study-with-us/' },
   { label: 'BOOST', href: '/boost-career-transitions/' },
-  { label: 'Community Education', href: '/community-education/' },
+  { label: 'Community education', href: '/community-education/' },
   { label: 'Pearson VUE testing', href: '/pearson-vue-testing-center/' },
   { label: 'Events', href: '/events/' },
   { label: 'Spellebration', href: '/spellebration-2027-entry-form/' },

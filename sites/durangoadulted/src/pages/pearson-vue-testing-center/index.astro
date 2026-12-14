@@ -14,30 +14,30 @@ for (const [k, v] of Object.entries(pv)) mustBe('partner', v, `pearson-vue: ${k}
 const now = denverNow();
 const dates = [...schedules.testing.dates].sort();
 ---
-<Page title="Pearson VUE Testing Center" heading="Let Us Proctor Your Next Exam!"
+<Page title="Pearson VUE testing center" heading="Let us proctor your next exam!"
   description="The Durango Adult Education Center is an authorized Pearson VUE testing site. How to register, what to bring, and the test schedule."
   lede="Durango Adult Education Center is an Authorized Pearson VUE Testing Site!">
 
-  <Chapter title="Test Schedule" id="schedule">
+  <Chapter title="Test schedule" id="schedule">
     <div data-events>
-      <ul class="rows">
+      <ul class="rows long">
         {dates.map((d) => <li data-event data-until={`${d}T23:59`} hidden={`${d}T23:59` < now}><b>{longDate(d)}</b><span>{schedules.testing.hours}</span></li>)}
       </ul>
       <p data-events-none hidden={dates.some((d) => `${d}T23:59` >= now)}>Please call us for the next test dates.</p>
     </div>
   </Chapter>
 
-  <Chapter title="Authorized Pearson VUE Testing Site">
+  <Chapter title="Authorized Pearson VUE testing site">
     <p>Pearson VUE delivers high-stakes tests for licensure, certification, academic admissions, regulatory, and government testing. Pearson VUE testing sites are created specifically for high-stakes testing and offer a carefully controlled, consistent testing environment. Our center meets Pearson VUE’s strict criteria for facilities, equipment, security, and minimization of distractions.</p>
   </Chapter>
 
-  <Chapter title="Register for Your Test">
+  <Chapter title="Register for your test">
     <p>To schedule an exam with Pearson VUE, visit their <a href={pv.home}>test-taker homepage</a> and use the search bar to find the name of the certifying organization who manages your exam. Or you can select it from an <a href={pv.list}>alphabetical list</a>. The certifying organization is the organization who develops and owns the exam you’re taking. For example, if you’re taking the exam to become an Emergency Medical Technician (EMT), the testing organization is the National Registry of Emergency Medical Technicians (NREMT).</p>
     <p>Once you locate the certifying organization, click on it to learn details about the exam as well as instructions on how to schedule it. You will need to create a Pearson VUE account in order to schedule your exam (you will see a “Create Account” button on the right hand panel). When prompted to choose a testing location, be sure to select the Durango Adult Education Center as your testing site. Be aware that not all Pearson VUE exams are available at our testing site. Please see the the next section, below, for further information. Upon confirming the booking, you will receive a confirmation email from Pearson VUE which will contain information such as the time, date and location of your test, including directions to the test center.</p>
     <p>Check out Pearson VUE’s <a href={pv.tips}>helpful resources and tips</a> for prepping and taking your exam!</p>
   </Chapter>
 
-  <Chapter title="Test Availability">
+  <Chapter title="Test availability">
     <p>If you need to complete your exam by a specific timeframe or date, it is best to schedule it in advance. This is for several reasons:</p>
     <ul>
       <li>Our testing center is only open two Friday’s per month and drops down to one Friday per month during the summer (June to August).</li>
@@ -47,7 +47,7 @@ const dates = [...schedules.testing.dates].sort();
     <p>It should be noted that not all Pearson VUE exams are available at all testing sites. It is up to each certifying organization to decide which test centers to use, and, unfortunately, there is not a way for us to request that an exam be available. Even Pearson VUE, themselves, has no authority behind this; the decision of exam locations relies solely upon each certifying organization. If you do not see our testing site listed for your exam, then we do not have access to it and it cannot be administered by us. In this instance, simply select the nearest testing location for your exam site. We apologize for this inconvenience.</p>
   </Chapter>
 
-  <Chapter title="FAQ’s For Exam Day">
+  <Chapter title="FAQ’s for exam day">
     <div class="questions">
       <details name="exam">
         <summary>What do I need to take with me to the test center?</summary>

@@ -14,20 +14,25 @@ const e = entry.data;
 const now = denverNow();
 const earlyEnds = e.earlyUntil ? `${e.earlyUntil}T23:59` : '';
 ---
-<Page title="Spellebration 2027 Team Registration" description="Register your team for Spellebration 2027, Friday, January 29, 2027 at The Durango Collective."
+<Page title="Spellebration 2027 team registration" description="Register your team for Spellebration 2027, Friday, January 29, 2027 at The Durango Collective."
   lede={e.summary}>
 
-  <Chapter title={e.title}>
-    <p class="lead">{longDate(e.start)}</p>
-    <p>{e.where}</p>
-    {e.early && <p data-until={earlyEnds} hidden={earlyEnds < now}>{e.early}</p>}
-    <p>{e.cost}</p>
+  <Chapter wide class="first">
+    <div class="pair">
+      <div>
+        <p class="lead">{longDate(e.start)}</p>
+        <p>{e.where}</p>
+        {e.early && <p data-until={earlyEnds} hidden={earlyEnds < now}>{e.early}</p>}
+        <p>{e.cost}</p>
+      </div>
+      <div id="register">
+        <p>Use this form to register your team for Spellebration 2027!</p>
+        <p class="line"><a class="button" href={site.links.spellebrationForm}>Spellebration 2027 team registration on durangoadulted.org<Icon name="arrow" /></a></p>
+      </div>
+    </div>
   </Chapter>
 
-  <Chapter title="Team Registration" id="register">
-    <p>Use this form to register your team for Spellebration 2027!</p>
-    <p class="line"><a class="button" href={site.links.spellebrationForm}>Spellebration 2027 Team Registration on durangoadulted.org<Icon name="arrow" /></a></p>
-    <h3>Competition Terms and Conditions</h3>
+  <Chapter title="Competition terms and conditions">
     <p>I understand if we are not one of the first 5 teams to register before December 18, 2026, we will pay a registration fee of $250 per team prior to Spellebration on January 29, 2027.</p>
   </Chapter>
 </Page>

@@ -5,26 +5,52 @@
 //   node scripts/check-guards.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { rules } from '../src/lib/links.ts';
+import { rules, storyPath, pinned } from '../src/lib/links.ts';
 import { sanitizePost, postHrefOk } from '../src/lib/sanitize.mjs';
 
 const D = 'https://www.paypal.com/donate/?hosted_button_id=8DGWJ5NL47JX2';
 const G = 'https://www.coloradogives.org/organization/DurangoAdultEducationCenter';
+const T = pinned.timeSheet;
 const cases = {
   giving: { ok: [D], no: [G, 'https://www.paypal.com/donate/?hosted_button_id=AAAAAAAAAAAAA', `${D}&to=elsewhere`, `${D}#x`, D.replace('https:', 'http:'), 'https://www.paypal.com.evil.example/donate/?hosted_button_id=8DGWJ5NL47JX2', 'https://evil.example/www.paypal.com', 'https://www.paypal.com@evil.example/', 'https://www.paypal.com:8443/donate/?hosted_button_id=8DGWJ5NL47JX2', 'https://quickclick.com/r/ma6fy', 'javascript:alert(1)', 'data:text/html,x', '/donate-now/', ''] },
   coloradoGives: { ok: [G], no: [D, 'https://www.coloradogives.org/organization/AnotherOrg', `${G}/`, `${G}?x=1`, 'https://coloradogives.org.evil.example/x'] },
   // An event or class may not link to a cart or payment form that nobody reviewed.
-  register: { ok: ['https://durangoadulted.org/spellebration-2027-entry-form/', '/spellebration-2027-entry-form/', '/events/#top', 'https://forms.office.com/r/abc', 'https://home.pearsonvue.com/Test-takers.aspx'], no: ['//evil.example', '/\\evil.example', 'https://tickets.evil.example/x', 'http://durangoadulted.org/x', 'https://www.google.com/x', 'events', 'javascript:alert(1)', D, G, 'https://quickclick.com/r/czrg0', 'https://www.paypal.com/donate/?hosted_button_id=AAAAAAAAAAAAA', 'https://form.jotform.com/221426442225144'] },
+  register: { ok: ['https://durangoadulted.org/spellebration-2027-entry-form/', '/spellebration-2027-entry-form/', '/events/#top', 'https://home.pearsonvue.com/Test-takers.aspx'], no: ['https://forms.office.com/r/abc', 'https://forms.office.com/', 'https://forms.gle/abc', T, '//evil.example', '/\\evil.example', 'https://tickets.evil.example/x', 'http://durangoadulted.org/x', 'https://www.google.com/x', 'events', 'javascript:alert(1)', D, G, 'https://quickclick.com/r/czrg0', 'https://www.paypal.com/donate/?hosted_button_id=AAAAAAAAAAAAA', 'https://form.jotform.com/221426442225144'] },
   map: { ok: ['https://www.google.com/maps/search/?api=1&query=701+Camino+del+Rio+Suite+301+Durango+CO+81301'], no: ['https://maps.evil.example/', 'https://durangoadulted.org/'] },
   social: { ok: ['https://www.facebook.com/adultedcenter', 'https://www.instagram.com/adultedcentersw/'], no: ['https://facebook.com.evil.example/x', 'https://durangoadulted.org/'] },
   partner: { ok: ['https://home.pearsonvue.com/Test-takers.aspx', 'https://www.ps-s.org/'], no: ['http://www.ps-s.org/', 'https://ps-s.org.evil.example/'] },
-  form: { ok: ['https://forms.office.com/Pages/ResponsePage.aspx?id=abc'], no: ['https://forms.office.com.evil.example/x', 'https://form.jotform.com/221426442225144', 'https://quickclick.com/r/ma6fy'] },
+  // The time sheet is one form, not a host: another form there, or the host's front page, is refused.
+  timeSheet: { ok: [T], no: ['https://forms.office.com/', 'https://forms.office.com/Pages/ResponsePage.aspx?id=abc', 'https://forms.office.com/r/abc', `${T}&x=1`, `${T}#x`, T.replace('https:', 'http:'), T.replace('forms.office.com', 'forms.office.com.evil.example'), 'https://forms.gle/abc', 'https://form.jotform.com/221426442225144', 'https://quickclick.com/r/ma6fy', '/volunteer/', ''] },
   site: { ok: ['https://durangoadulted.org'], no: ['https://durangoadulted.org.evil.example', 'http://durangoadulted.org'] },
 };
 let n = 0;
 for (const [rule, { ok, no }] of Object.entries(cases)) {
   for (const h of ok) { assert.equal(rules[rule](h), true, `${rule} should allow ${h}`); n++; }
   for (const h of no) { assert.equal(rules[rule](h), false, `${rule} should refuse ${h}`); n++; }
+}
+// The reviewed lists are separate: no listed event form is the time sheet, a cart, or a pinned address.
+{
+  const hosts = JSON.parse(fs.readFileSync('src/lib/link-hosts.json', 'utf8'));
+  assert.ok(T && /^https:\/\/forms\.office\.com\/Pages\/ResponsePage\.aspx\?id=[A-Za-z0-9_.-]{20,}$/.test(T), 'the time sheet must be pinned to one full form address');
+  for (const h of hosts.eventForms.allowed) {
+    n++;
+    assert.notEqual(h, T, 'the time sheet must not be listed as an event form');
+    assert.ok(!Object.values(hosts.pinned).includes(h) && !hosts.paymentPages.allowed.includes(h), `${h} is listed as both a form and a payment page`);
+    assert.equal(rules.register(h), true, `the listed event form ${h} must be on one of the form hosts`);
+    assert.equal(rules.timeSheet(h), false, 'an event form must not pass as the time sheet');
+  }
+}
+
+// The home page's featured story: a published story by its file name, and nothing else.
+{
+  const stories = fs.readdirSync('src/content/posts').filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3));
+  const picked = JSON.parse(fs.readFileSync('src/content/settings/home.json', 'utf8')).story;
+  assert.equal(storyPath(picked, stories), `/${picked}/`, 'the story picked today must be a published story'); n++;
+  assert.equal(storyPath('adults-seek-a-complete-education', ['adults-seek-a-complete-education']), '/adults-seek-a-complete-education/'); n++;
+  for (const bad of ['https://evil.example/story/', 'https://durangoadulted.org/adults-seek-a-complete-education/', '//evil.example', '/adults-seek-a-complete-education/', 'a-story-that-was-never-written', 'donate-now', '../admin', 'adults-seek-a-complete-education/../donate-now', 'Adults-Seek-A-Complete-Education', 'javascript:alert(1)', '', null, undefined, 7]) {
+    n++;
+    assert.throws(() => storyPath(bad, stories), /must name one published story/, `the featured story must refuse ${JSON.stringify(bad)}`);
+  }
 }
 
 // CMS sign-in: off unless the switch, the repository, and both GitHub values are
@@ -98,4 +124,4 @@ Object.assign(process.env, keep);
 const keyed = fs.readdirSync('docs/crawl', { recursive: true }).filter((f) => fs.statSync(`docs/crawl/${f}`).isFile())
   .filter((f) => /AIza[0-9A-Za-z_-]{30,}/.test(fs.readFileSync(`docs/crawl/${f}`, 'utf8')));
 assert.deepEqual(keyed, [], `docs/crawl still holds a map key. Replace its value with REDACTED in: ${keyed.join(', ')}`);
-console.log(`check-guards: ${n} link cases passed, the two links that take money are pinned and can't be swapped, story bodies are rebuilt from an allowlist and their links held to the approved hosts, CMS sign-in stays off on every preview host and takes only a narrow scope with PKCE, and the crawl holds no map key`);
+console.log(`check-guards: ${n} link cases passed, the two links that take money and the volunteers' time sheet are pinned and can't be swapped, an event links only to a form or cart listed by its exact address, the home page's featured story must be a published story, story bodies are rebuilt from an allowlist and their links held to the approved hosts, CMS sign-in stays off on every preview host and takes only a narrow scope with PKCE, and the crawl holds no map key`);

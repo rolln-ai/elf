@@ -1,18 +1,23 @@
 // Renders the share images (1200x630): public/og.jpg for the home page and
-// every page without its own, and one each for GED, English, Volunteer,
-// Donate, and Stories (which every story shares). Each is one of the center's
+// every page without its own (stories included), and one each for GED,
+// English, the Spanish page (in the center's own Spanish, with no English
+// sentence), Volunteer, Donate, and the Stories list. Each is one of the center's
 // own photos with a person in it, beside the logo's three figures and the
 // page's name in the display face on paper, over the plum band with both
 // phone numbers. No words sit on a face, and nobody is named (docs/photos.md).
 // The cards and their descriptions are in src/lib/share.json, which the page
 // head reads too. Nothing is fetched: fonts and photos are read from the repo.
-//   node scripts/og.mjs
+//   node scripts/og.mjs            (every card)
+//   node scripts/og.mjs es ged     (only the cards named)
 import { createRequire } from 'node:module';
 import sharp from 'sharp';
 import fs from 'node:fs';
 const require = createRequire(new URL('../../../package.json', import.meta.url));
 const { chromium } = require('playwright');
-const cards = JSON.parse(fs.readFileSync('src/lib/share.json', 'utf8')).cards;
+const every = JSON.parse(fs.readFileSync('src/lib/share.json', 'utf8')).cards;
+const only = process.argv.slice(2);
+for (const k of only) if (!every[k]) { console.error(`og: no card named "${k}" in src/lib/share.json`); process.exit(2); }
+const cards = only.length ? Object.fromEntries(only.map((k) => [k, every[k]])) : every;
 const site = JSON.parse(fs.readFileSync('src/content/settings/site.json', 'utf8'));
 const b64 = (f) => fs.readFileSync(f).toString('base64');
 const mark = 'data:image/svg+xml;base64,' + b64('public/img/mark.svg');

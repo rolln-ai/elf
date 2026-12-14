@@ -6,6 +6,6 @@ interface Props { es?: boolean }
 const { es = false } = Astro.props;
 ---
 <ul class="bare">
-  <li><b>{site.durango.name}:</b> <a href={tel(site.durango.phone)}>{site.durango.phone}</a>. {es ? 'Lunes a Jueves' : `Office hours: ${site.durango.days}`} from 9:00 a.m. to 4:00 p.m.</li>
+  <li><b>{site.durango.name}:</b> <a href={tel(site.durango.phone)}>{site.durango.phone}</a>. {es ? <>Lunes a Jueves <span lang="en">from 9:00 a.m. to 4:00 p.m.</span></> : `Office hours: ${site.durango.days} from 9:00 a.m. to 4:00 p.m.`}</li>
   <li><b>{site.cortez.name}:</b> <a href={tel(site.cortez.phone)}>{site.cortez.phone}</a>. {es ? 'Lunes a Jueves solo con cita previa' : `Office hours: ${site.cortez.days} by appointment only`}.</li>
 </ul>

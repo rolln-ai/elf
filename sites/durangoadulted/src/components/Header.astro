@@ -1,0 +1,37 @@
+---
+// The concept's header: the Classes menu, About, Volunteer, the language
+// link, Donate, and one solid button. On phones the second row keeps Donate
+// and Register in reach on every page, and Volunteer moves into the menu.
+import Icon from './Icon.astro';
+import { classesMenu } from '../lib/site';
+interface Props { es?: boolean }
+const { es = false } = Astro.props;
+const path = Astro.url.pathname;
+const here = (href: string) => (href === path ? 'page' : undefined);
+---
+<header class="wrap" lang={es ? 'en' : undefined}>
+  <nav aria-label="Main" class="navigation">
+    <a href="/" class="brand" aria-current={here('/')}><img width="312" height="82" src="/img/mark.svg" alt="" />Durango Adult<br />Education Center</a>
+    <details class="directory">
+      <summary>
+        <span class="wide">Classes</span>
+        <Icon name="menu" class="compact" />
+        <span class="visually-hidden compact">Menu</span>
+      </summary>
+      <div class="links">
+        {classesMenu.map((l) => <a href={l.href} class={l.sub ? 'sub' : undefined} aria-current={here(l.href)}>{l.label}</a>)}
+        <a class="phone" href="/volunteer/" aria-current={here('/volunteer/')}>Volunteer</a>
+        <a class="compact" href="/our-mission/" aria-current={here('/our-mission/')}>About</a>
+        <a class="compact" href="/blog/" aria-current={here('/blog/')}>Stories</a>
+        <a class="compact" href="/contact/" aria-current={here('/contact/')}>Contact</a>
+      </div>
+    </details>
+    <a class="wide" href="/our-mission/" aria-current={here('/our-mission/')}>About</a>
+    <a class="volunteer" href="/volunteer/" aria-current={here('/volunteer/')}>Volunteer</a>
+    {es
+      ? <a class="spanish" href="/esl-durango/" hreflang="en"><Icon name="globe" />In English</a>
+      : <a class="spanish" href="/esl-programa-espanol-durango/" hreflang="es" lang="es"><Icon name="globe" />En español</a>}
+    <a class="donate" href="/donate-now/" aria-current={here('/donate-now/')}>Donate</a>
+    <a class="button register" href="/register/" aria-current={here('/register/')}><span>Register<span class="extra"> for classes</span></span><Icon name="arrow" /></a>
+  </nav>
+</header>

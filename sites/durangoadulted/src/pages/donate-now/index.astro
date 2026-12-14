@@ -1,0 +1,51 @@
+---
+// Donate. One solid button goes to the center's own PayPal hosted button
+// (pinned in src/lib/link-hosts.json), and Colorado Gives is a text link.
+// Every other Donate link on the site comes here.
+import Page from '../../layouts/Page.astro';
+import Chapter from '../../components/Chapter.astro';
+import Icon from '../../components/Icon.astro';
+import { site, donate, mail } from '../../lib/site';
+const cathy = site.contacts.sponsors;
+---
+<Page title="Donate now" heading={donate.heading} description="Donate to support basic education, GED preparation, GED testing, ESL and more."
+  lede={donate.intro} photo="esl-student-at-laptop" pos="72% 40%">
+  <Fragment slot="actions">
+    <a class="button" href={site.links.donate}>Donate Now<Icon name="arrow" /></a>
+    <a class="link" href={site.links.coloradoGives}>ColoradoGives.org</a>
+  </Fragment>
+
+  <Chapter title="How your support helps" id="amounts">
+    <ul class="rows">
+      {donate.amounts.map((a) => (
+        <li>
+          <span class="figure">{a.amount}</span>
+          <div class="what"><p>{a.helps}</p>{a.note && <p>{a.note}</p>}</div>
+        </li>
+      ))}
+    </ul>
+  </Chapter>
+
+  <Chapter title="Ways to give">
+    <p>There are many ways to support the DAEC/CAEC and assist with filling the educational gaps of basic education in our community. See below:</p>
+    <h3>Make a financial contribution</h3>
+    <p>You can make a tax-deductible contribution by mail or <a href={site.links.donate}>donate online</a> to change a life and enhance the overall health of our community. If donating by mail, please make checks payable to:</p>
+    <p>{site.name},<br />{site.durango.street},<br />{site.durango.city}, {site.durango.region}, {site.durango.zip}</p>
+    <h3>Become a business sponsor</h3>
+    <p>Join the many other community members who support education (<a href="/sponsorship-opportunities/">View Our Business Sponsors</a>)</p>
+    <ul>
+      <li>With a $1,000 donation plus sponsorships we will place your logo and a business link on our website.</li>
+      <li>Fully tax-deductible</li>
+      <li>Event sponsors receive additional benefits. For details, please contact {cathy.name} at <a href={mail(cathy.email)}>{cathy.email}</a>.</li>
+    </ul>
+  </Chapter>
+
+  <Chapter title="Did you know?">
+    <ul>
+      <li>Approximately 2,500 adults in La Plata County do not have a high school diploma</li>
+      <li>Communities can strengthen their economies through a better educated populace</li>
+      <li>Communities can grow and attract high-wage employers by investing in education</li>
+      <li>Education is good for government budgets, higher incomes contribute to greater tax dollars</li>
+    </ul>
+  </Chapter>
+</Page>

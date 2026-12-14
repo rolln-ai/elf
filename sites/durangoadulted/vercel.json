@@ -1,0 +1,793 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "trailingSlash": true,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^.+\\.vercel\\.app$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^durangoadulted\\.elf\\.rolln\\.ai$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "missing": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?durangoadulted\\.org$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), usb=(), browsing-topics=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        }
+      ]
+    },
+    {
+      "source": "/((?!admin(?:/|$)|api/(?:auth|callback)(?:/|$)|media/uploads/).*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        }
+      ],
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?durangoadulted\\.org$"
+        }
+      ]
+    },
+    {
+      "source": "/((?!admin(?:/|$)|api/(?:auth|callback)(?:/|$)|media/uploads/).*)",
+      "missing": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?durangoadulted\\.org$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/media/uploads/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox"
+        }
+      ]
+    },
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com https://*.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://api.github.com https://github.com; frame-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/js/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(img/.*|og(?:-[a-z-]+)?\\.jpg|apple-touch-icon\\.png|favicon-32\\.png|favicon\\.svg|icon-512\\.png)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/donation-form{/}?",
+      "destination": "/donate-now/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fun-run-payments{/}?",
+      "destination": "/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/hse-student-registration{/}?",
+      "destination": "/register/",
+      "statusCode": 301
+    },
+    {
+      "source": "/password-page-redirect{/}?",
+      "destination": "/board-of-directors/",
+      "statusCode": 301
+    },
+    {
+      "source": "/author/durangoedcenter{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/author/jenmichelle-mason{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/author/mmitchell{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/page/2{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/boardportal{/}?",
+      "destination": "/board-of-directors/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/community{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/daec-news{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/education{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/impact{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact/info@durangoadulted.org",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/course/esl-durango{/}?",
+      "destination": "/esl-durango/",
+      "statusCode": 301
+    },
+    {
+      "source": "/course/ged-preparation-durango{/}?",
+      "destination": "/ged-preparation-durango/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate-now/cmewmaw@durangoadulted.org",
+      "destination": "/donate-now/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate{/}?",
+      "destination": "/donate-now/",
+      "statusCode": 301
+    },
+    {
+      "source": "/graduation2020{/}?",
+      "destination": "/a-graduation-tale/",
+      "statusCode": 301
+    },
+    {
+      "source": "/page/2{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/why-study-with-us/our-mission{/}?",
+      "destination": "/our-mission/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2015/12/May-2015-Newsletter.pdf",
+      "destination": "/our-mission/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2015/12/fall-2014-newsletter.pdf",
+      "destination": "/our-mission/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2015/12/may-2014newsletter-website.pdf",
+      "destination": "/our-mission/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2016/01/Strategic-Plan-Summary-2014-2015-with-new-logo.pdf",
+      "destination": "/our-mission/#support",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2016/03/fall-2015-newsletter.pdf",
+      "destination": "/our-mission/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2016/06/DAEC-may16.pdf",
+      "destination": "/our-mission/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2016/10/Oct-16-newsletter-final-1.pdf",
+      "destination": "/our-mission/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2017/05/Spring-2017-newsletter.pdf",
+      "destination": "/our-mission/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2017/05/Strategic-plan-517.pdf",
+      "destination": "/our-mission/#support",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2017/11/Fall-2017-final-newsletter.pdf",
+      "destination": "/our-mission/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2018/05/2018-DAEC-Spring-Newsletter-Web.pdf",
+      "destination": "/our-mission/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2018/05/6.11-Conflict-of-Interest-Policy.pdf",
+      "destination": "/study-with-us/#policies",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2018/05/6.7.1-Federal-Grant-Procedures.pdf",
+      "destination": "/study-with-us/#policies",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2018/05/A.1-Record-Retention-Schedule.pdf",
+      "destination": "/study-with-us/#policies",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2018/05/DAEC-Program-Income-Policy-1-4-18-FINAL.pdf",
+      "destination": "/study-with-us/#policies",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2018/10/Fall-2018-Newsletter.pdf",
+      "destination": "/our-mission/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2019/05/2019-spring-newsletter-website-posting.pdf",
+      "destination": "/our-mission/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2019/10/Newsletter-website.pdf",
+      "destination": "/our-mission/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/10/2020-Spring-Newsletter.pdf",
+      "destination": "/our-mission/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2020/12/Winter-2020-Newsletter-for-website.pdf",
+      "destination": "/our-mission/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2021/05/Spring2021_newsletter_forwebsite.pdf",
+      "destination": "/our-mission/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2021/11/Fall2021-newsletter_forweb.pdf",
+      "destination": "/our-mission/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/01/EMPLOYMENT-poster-anti-discrimination.pdf",
+      "destination": "/employment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/04/Spring2022_website-copy.pdf",
+      "destination": "/our-mission/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/06/Cohort-FAQ.pdf",
+      "destination": "/boost-career-transitions/ects/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/06/Fall-2022-ECE-course-offerings.pdf",
+      "destination": "/boost-career-transitions/ects/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/06/SW-Colorado-ECE-Teacher-Certificate-Cohort.pdf",
+      "destination": "/boost-career-transitions/ects/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2022/10/AEC-Fall2022-newsletter-website.pdf",
+      "destination": "/our-mission/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/06/Spring2023_NL-forweb-2.pdf",
+      "destination": "/our-mission/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2023/11/Fall2023-NL-for-website.pdf",
+      "destination": "/our-mission/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2024/11/FallNewsltterCombined.pdf",
+      "destination": "/our-mission/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2025/04/2025-PVUE-Schedule-.docx",
+      "destination": "/pearson-vue-testing-center/#schedule",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2025/06/V2-SPRINGNEWSLETTER-2025-1-1.pdf",
+      "destination": "/our-mission/#newsletters",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2026/10/Childcare-Provider-Part-time-2026-27.pdf",
+      "destination": "/employment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2026/10/SIEC-2026-RFP-for-Audits-2026-2028.pdf",
+      "destination": "/employment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feed{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/uncategorized{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/accessible-learning{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/activism{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/adult-education{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/back-to-school{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/career{/}?",
+      "destination": "/boost-career-transitions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/career-advisement{/}?",
+      "destination": "/boost-career-transitions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/career-coaching{/}?",
+      "destination": "/boost-career-transitions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/career-training{/}?",
+      "destination": "/boost-career-transitions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/celebration{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/citizenship{/}?",
+      "destination": "/esl-durango/#citizenship",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/college-pahtways{/}?",
+      "destination": "/boost-career-transitions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/college-pathways{/}?",
+      "destination": "/boost-career-transitions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/colorado-gives-day{/}?",
+      "destination": "/donate-now/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/community-assistance{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/continuing-education{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/cortez-adult-education-center{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/critical-thinking{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/daec{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/donations{/}?",
+      "destination": "/donate-now/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/durango{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/durango-adult-education-center{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/early-childhood-education{/}?",
+      "destination": "/boost-career-transitions/ects/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/economic-opportunity{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/education{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/english-as-second-language{/}?",
+      "destination": "/esl-durango/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/equal-opportunity{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/esl{/}?",
+      "destination": "/esl-durango/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/free-tutoring{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/fundraising{/}?",
+      "destination": "/donate-now/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/ged{/}?",
+      "destination": "/ged-preparation-durango/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/gender-equality{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/give-where-you-live{/}?",
+      "destination": "/donate-now/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/global-communication{/}?",
+      "destination": "/esl-durango/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/graduation{/}?",
+      "destination": "/ged-preparation-durango/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/high-school-equivalency{/}?",
+      "destination": "/ged-preparation-durango/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/hunger{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/idioms{/}?",
+      "destination": "/esl-durango/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/immigration{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/inspiration{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/inspriation{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/job-hiring{/}?",
+      "destination": "/boost-career-transitions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/jobs{/}?",
+      "destination": "/boost-career-transitions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/knowledge{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/la-plata-county{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/learn-english{/}?",
+      "destination": "/esl-durango/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/learners-with-disabilities{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/learning-needs{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/lifelong-learning{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/literacy{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/living-wage{/}?",
+      "destination": "/boost-career-transitions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/mancos{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/montezuma-county{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/remove-term-adult-education-adult-educationremove-term-daec-daecremove-term-ged-gedremove-term-graduation-graduationremove-term-high-school-equivalency-high-school-equivalency{/}?",
+      "destination": "/ged-preparation-durango/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/scholarships{/}?",
+      "destination": "/boost-career-transitions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/social-anxiety{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/social-mobility{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/teaching-esl{/}?",
+      "destination": "/esl-durango/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/training{/}?",
+      "destination": "/boost-career-transitions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/transgender{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/us-citizenship{/}?",
+      "destination": "/esl-durango/#citizenship",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/volunteers{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/women{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/workforce{/}?",
+      "destination": "/boost-career-transitions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/element_category/columns{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/element_category/elements{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/element_category/sections{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    }
+  ]
+}

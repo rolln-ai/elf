@@ -1,0 +1,11 @@
+---
+// Both centers in two short lines, for answers to "How do I sign up?".
+// Cortez shows no street address (HANDOFF.md, Suggested edits).
+import { site, tel } from '../lib/site';
+interface Props { es?: boolean }
+const { es = false } = Astro.props;
+---
+<ul class="bare">
+  <li><b>{site.durango.name}:</b> <a href={tel(site.durango.phone)}>{site.durango.phone}</a>. {es ? <>Lunes a Jueves <span lang="en">from 9:00 a.m. to 4:00 p.m.</span></> : `Office hours: ${site.durango.days} from 9:00 a.m. to 4:00 p.m.`}</li>
+  <li><b>{site.cortez.name}:</b> <a href={tel(site.cortez.phone)}>{site.cortez.phone}</a>. {es ? 'Lunes a Jueves solo con cita previa' : `Office hours: ${site.cortez.days} by appointment only`}.</li>
+</ul>

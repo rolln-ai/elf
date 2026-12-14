@@ -1,0 +1,25 @@
+---
+// One event or class from the CMS. It leaves the page by itself once it has
+// ended (Denver time), and its early price leaves after its last day
+// (public/js/site.js). Entries already over when the site was built start hidden.
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { when, until, denverNow } from '../lib/dates';
+interface Props { event: CollectionEntry<'events'>; level?: 'h2' | 'h3' }
+const { event, level: H = 'h3' } = Astro.props;
+const e = event.data;
+const now = denverNow();
+const ends = until(e.start, e.end);
+const earlyEnds = e.earlyUntil ? `${e.earlyUntil}T23:59` : undefined;
+---
+<li data-event data-until={ends} hidden={ends < now}>
+  <p class="when">{when(e.start, e.end)}</p>
+  <div class="what">
+    <H>{e.title}</H>
+    {e.where && <p>{e.where}</p>}
+    {e.summary && <p>{e.summary}</p>}
+    {e.early && earlyEnds && <p data-until={earlyEnds} hidden={earlyEnds < now}>{e.early}</p>}
+    {e.cost && <p>{e.cost}</p>}
+    {e.link && e.linkLabel && <p class="line"><a class="link" href={e.link}>{e.linkLabel}<Icon name="arrow" /></a></p>}
+  </div>
+</li>

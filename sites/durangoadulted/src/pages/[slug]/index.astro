@@ -1,0 +1,50 @@
+---
+// One story, at its old address (/the-sandcastle-citizen/). The body is
+// rebuilt from an allowlist before it reaches the page (src/lib/sanitize.mjs).
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import Photo from '../../components/Photo.astro';
+import Icon from '../../components/Icon.astro';
+import { allPosts, hrefOf, summary, when } from '../../lib/posts';
+import { sanitizePost } from '../../lib/sanitize.mjs';
+import { site } from '../../lib/site';
+export const getStaticPaths = (async () => {
+  const posts = await allPosts();
+  return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, newer: posts[i - 1], older: posts[i + 1] } }));
+}) satisfies GetStaticPaths;
+const { post, newer, older } = Astro.props;
+await render(post);
+const html = sanitizePost(post.rendered?.html ?? '', `The story src/content/posts/${post.id}.md`);
+const description = summary(post);
+const url = new URL(hrefOf(post), Astro.site).href;
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.data.title, datePublished: post.data.date,
+  description, url, mainEntityOfPage: url, author: { '@type': 'Person', name: 'Jennifer Mason' },
+  publisher: { '@id': new URL('/#org', Astro.site).href }, inLanguage: 'en',
+}];
+---
+<Page title={post.data.title} description={description} crumb={{ href: '/blog/', label: 'Stories' }} ld={ld}>
+  <Fragment slot="lede">
+    {post.data.subtitle && <p class="lede">{post.data.subtitle}</p>}
+    <p>{when(post)}, by Jennifer Mason</p>
+  </Fragment>
+  <article class="wrap grid post">
+    <div class="post-body flow prose" set:html={html} />
+    <aside class="post-side">
+      {post.data.photo && <Photo name={post.data.photo} class="print" sizes="(min-width: 58rem) 30vw, 90vw" />}
+      <div>
+        <h2>{site.name}</h2>
+        <ul>
+          <li><a class="link" href="/register/">How to register<Icon name="arrow" /></a></li>
+          <li><a class="link" href="/volunteer/">Volunteer<Icon name="arrow" /></a></li>
+          <li><a class="link" href="/donate-now/">Donate<Icon name="arrow" /></a></li>
+        </ul>
+      </div>
+    </aside>
+  </article>
+  <nav class="wrap pager" aria-label="More stories">
+    {older ? <a class="link" href={hrefOf(older)}>{older.data.title}<Icon name="arrow" /></a> : <span></span>}
+    {newer ? <a class="link" href={hrefOf(newer)}>{newer.data.title}<Icon name="arrow" /></a> : <span></span>}
+  </nav>
+</Page>

@@ -1,0 +1,107 @@
+---
+import Page from '../../layouts/Page.astro';
+import Chapter from '../../components/Chapter.astro';
+import { schedules } from '../../lib/site';
+import { longDate, denverNow } from '../../lib/dates';
+import { mustBe } from '../../lib/links';
+const pv = {
+  home: 'https://home.pearsonvue.com/Test-takers.aspx',
+  list: 'https://home.pearsonvue.com/Test-takers/A-to-Z-program-list.aspx',
+  tips: 'https://home.pearsonvue.com/Test-takers/Resources.aspx',
+  programs: 'https://www.pearsonvue.com/programs',
+};
+for (const [k, v] of Object.entries(pv)) mustBe('partner', v, `pearson-vue: ${k}`);
+const now = denverNow();
+const dates = [...schedules.testing.dates].sort();
+---
+<Page title="Pearson VUE testing center" heading="Let us proctor your next exam!"
+  description="The Durango Adult Education Center is an authorized Pearson VUE testing site. How to register, what to bring, and the test schedule."
+  lede="Durango Adult Education Center is an Authorized Pearson VUE Testing Site!">
+
+  <Chapter title="Test schedule" id="schedule">
+    <div data-events>
+      <ul class="rows long">
+        {dates.map((d) => <li data-event data-until={`${d}T23:59`} hidden={`${d}T23:59` < now}><b>{longDate(d)}</b><span>{schedules.testing.hours}</span></li>)}
+      </ul>
+      <p data-events-none hidden={dates.some((d) => `${d}T23:59` >= now)}>Please call us for the next test dates.</p>
+    </div>
+  </Chapter>
+
+  <Chapter title="Authorized Pearson VUE testing site">
+    <p>Pearson VUE delivers high-stakes tests for licensure, certification, academic admissions, regulatory, and government testing. Pearson VUE testing sites are created specifically for high-stakes testing and offer a carefully controlled, consistent testing environment. Our center meets Pearson VUE’s strict criteria for facilities, equipment, security, and minimization of distractions.</p>
+  </Chapter>
+
+  <Chapter title="Register for your test">
+    <p>To schedule an exam with Pearson VUE, visit their <a href={pv.home}>test-taker homepage</a> and use the search bar to find the name of the certifying organization who manages your exam. Or you can select it from an <a href={pv.list}>alphabetical list</a>. The certifying organization is the organization who develops and owns the exam you’re taking. For example, if you’re taking the exam to become an Emergency Medical Technician (EMT), the testing organization is the National Registry of Emergency Medical Technicians (NREMT).</p>
+    <p>Once you locate the certifying organization, click on it to learn details about the exam as well as instructions on how to schedule it. You will need to create a Pearson VUE account in order to schedule your exam (you will see a “Create Account” button on the right hand panel). When prompted to choose a testing location, be sure to select the Durango Adult Education Center as your testing site. Be aware that not all Pearson VUE exams are available at our testing site. Please see the the next section, below, for further information. Upon confirming the booking, you will receive a confirmation email from Pearson VUE which will contain information such as the time, date and location of your test, including directions to the test center.</p>
+    <p>Check out Pearson VUE’s <a href={pv.tips}>helpful resources and tips</a> for prepping and taking your exam!</p>
+  </Chapter>
+
+  <Chapter title="Test availability">
+    <p>If you need to complete your exam by a specific timeframe or date, it is best to schedule it in advance. This is for several reasons:</p>
+    <ul>
+      <li>Our testing center is only open two Friday’s per month and drops down to one Friday per month during the summer (June to August).</li>
+      <li>We book our testing slots on a first come, first serve basis. If you do not see your desired day on Pearson VUE, it means that our testing slots have all been booked and that day is no longer available.</li>
+      <li>If your exam is several hours long, our center may not have an extended time slot available if you attempt to schedule it too late.</li>
+    </ul>
+    <p>It should be noted that not all Pearson VUE exams are available at all testing sites. It is up to each certifying organization to decide which test centers to use, and, unfortunately, there is not a way for us to request that an exam be available. Even Pearson VUE, themselves, has no authority behind this; the decision of exam locations relies solely upon each certifying organization. If you do not see our testing site listed for your exam, then we do not have access to it and it cannot be administered by us. In this instance, simply select the nearest testing location for your exam site. We apologize for this inconvenience.</p>
+  </Chapter>
+
+  <Chapter title="FAQ’s for exam day">
+    <div class="questions">
+      <details name="exam">
+        <summary>What do I need to take with me to the test center?</summary>
+        <p>On exam day, take 1 to 2 forms of government issued ID that include a photo and signature. Please refer to your testing program’s policy for the number of IDs required. We provide small lockers with locks for your personal items, but we recommend that you leave all valuables at home. Electronic devices are NOT allowed inside the test room and will be stored in a locker.</p>
+      </details>
+      <details name="exam">
+        <summary>What forms of ID are acceptable?</summary>
+        <p>Pearson Vue accepts the following forms of unexpired primary ID’s:</p>
+        <ul>
+          <li>State Driver’s License</li>
+          <li>Learner’s Permit (plastic card only with photo and signature)</li>
+          <li>National/State/Country Identification Card</li>
+          <li>Passport</li>
+          <li>Military ID</li>
+          <li>Alien Registration Card (green card, permanent resident, visa)</li>
+          <li>Government-issued Local Language ID (plastic card with photo and signature)</li>
+          <li>Credit Card (considered as a primary form of ID only if it contains both a photo and a signature and is not expired. please ensure your credit card is already signed when presented to test center personnel).</li>
+        </ul>
+        <p>Acceptable forms of secondary ID’s:</p>
+        <ul>
+          <li>U.S. Social Security Card</li>
+          <li>Employee ID</li>
+          <li>School ID</li>
+          <li>Credit card (considered as a secondary form of ID as long as it contains a signature and is not expired. This includes major credit cards, such as VISA, MasterCard, American Express and Discover. It also includes department store and gasoline credit cards.)</li>
+        </ul>
+      </details>
+      <details name="exam">
+        <summary>What kind of checks/inspections will I be asked to complete?</summary>
+        <p>Pearson VUE is committed to providing a secure environment on behalf of their exam sponsors. As an authorized Pearson Vue test center, we are responsible for maintaining the security of exam content and testing-related materials at all times. A high level of security is essential for upholding the reputation of our test center and for protecting exam content. Therefore, we uphold Pearson Vue’s thorough security policy to ensure testing integrity and prevent test compromise.</p>
+        <p>The following security checks will be accomplished for each test-taker prior to entering the exam room:</p>
+        <ul>
+          <li>Accessories and jewelry will be visually inspected (this includes accessories such as hair clips, headbands, and jewelry). Jewelry that is wider than 1/4 inch (1/2 centimeter) is not permitted. Watches and fitness wrist bands must be stored in a locker.</li>
+          <li>Ears will be checked for the presence of electronic devices.</li>
+          <li>Eyeglasses will be placed on a hard surface for visual inspection, both top and bottom of the glasses. Camera glasses and electronic glasses are NOT permitted in the testing room (please leave these at home).</li>
+          <li>Hoods and ties, if applicable, will be lifted and visually inspected.</li>
+          <li>Arms will be inspected up to the elbows and sleeves will be inspected rolled down.</li>
+          <li>Pockets will be turned completely out.</li>
+          <li>Waist or belt area will be visually inspected.</li>
+          <li>You will be asked to pat down your arms, waistline, and legs.</li>
+          <li>Shoes will be visually inspected.</li>
+        </ul>
+      </details>
+      <details name="exam">
+        <summary>How early should I arrive at the test center on the day of my test?</summary>
+        <p>On exam day, please arrive 15-30 minutes prior to your scheduled appointment time. Check-in processing time varies depending on the number of test-takers scheduled at any given time. Longer check-in times usually occur between 9:00 am to 10:00 am and 12:00 pm to 1:00 pm, so please plan accordingly. Arriving early will help to minimize test anxiety and stress during the check-in process.</p>
+      </details>
+      <details name="exam">
+        <summary>May I wear a jacket in the testing room if I get cold?</summary>
+        <p>For exam security reasons, you are not allowed to wear a heavy coat or jacket inside the testing room. However, you may wear a light jacket, suit jacket, blazer, sweater or sweatshirt. They will be examined during the security check.</p>
+      </details>
+      <details name="exam">
+        <summary>How do I reschedule or cancel an exam?</summary>
+        <p>To reschedule or cancel a test, visit the <a href={pv.programs}>Pearson VUE program page</a> and sign-in to your account. Select the exam you’d like to reschedule or cancel from “Upcoming Appointments.” You will receive an email confirming any changes to your appointment. Don’t forget to click “Confirm Reschedule” on the final screen to ensure your changes have been saved. Be sure to reschedule or cancel your test at least 1-2 days before your scheduled exam day (see your specific exam sponsor’s guidelines for rescheduling and cancellation policies).</p>
+      </details>
+    </div>
+  </Chapter>
+</Page>

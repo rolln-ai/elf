@@ -1,0 +1,29 @@
+---
+// Where to find both centers, over the valley ridges. It ends every page.
+// Cortez shows the phone and "by appointment only," with no street address
+// (the old site gives three different ones: HANDOFF.md, Suggested edits).
+import Icon from './Icon.astro';
+import { site, home, tel } from '../lib/site';
+interface Props { contact?: boolean; level?: 'h1' | 'h2' }
+const { contact = true } = Astro.props;
+---
+<section class="visit" id="visit">
+  <div class="wrap grid">
+    <div>
+      <h2>{home.visitHeading}</h2>
+      <p>{home.visitText}</p>
+      {contact && <a class="link" href="/contact/">Contact<Icon name="arrow" /></a>}
+    </div>
+    <div>
+      <h3>{site.durango.name}</h3>
+      <a class="number" href={tel(site.durango.phone)}><Icon name="call" />{site.durango.phone}</a>
+      <p>{site.durango.place}<br />{site.durango.street}<br />{site.durango.city}, {site.durango.region} {site.durango.zip}</p>
+      <p>{site.durango.days}<br />{site.durango.hours}</p>
+    </div>
+    <div>
+      <h3>{site.cortez.name}</h3>
+      <a class="number" href={tel(site.cortez.phone)}><Icon name="call" />{site.cortez.phone}</a>
+      <p>{site.cortez.days}<br />{site.cortez.hours}</p>
+    </div>
+  </div>
+</section>

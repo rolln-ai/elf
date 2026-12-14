@@ -1,0 +1,32 @@
+---
+import Page from '../../layouts/Page.astro';
+import Chapter from '../../components/Chapter.astro';
+import Icon from '../../components/Icon.astro';
+import { site, tel, mail, durangoAddress } from '../../lib/site';
+const jill = site.contacts.access;
+---
+<Page title="Contact us" description="Call, email, or stop by the Durango Adult Education Center. We’re happy to answer all your questions!"
+  lede="At the Durango Adult Education Center, we always enjoy getting to know our students, those already attending and those looking to enroll in classes. Feel free to stop by anytime and introduce yourself if you’re new to the DAEC. We’re happy to answer all your questions!"
+  org={{ email: site.email }} visit={false}>
+
+  <Chapter title="Durango office hours">
+    <p class="lead">{site.durango.days}: {site.durango.hours}</p>
+    <p>{site.durango.extra}</p>
+    <p class="line"><a class="number" href={tel(site.durango.phone)}><Icon name="call" />{site.durango.phone}</a></p>
+    <p class="line"><a class="link" href={mail(site.email)}>{site.email}</a></p>
+    <p>{site.durango.directions} Stop on by! Alternatively, reach out to us either by email or phone. We look forward to hearing from you.</p>
+    <p>{site.name}<br />{site.durango.street}<br />{site.durango.city}, Colorado {site.durango.zip}</p>
+    <p class="line"><a class="link" href={site.durango.map}>{durangoAddress} on Google Maps<Icon name="arrow" /></a></p>
+    <p>DAEC/CAEC protects the rights of individuals with disabilities by providing equal access to programs and services. For more information contact our {jill.role}, {jill.name}, at <a href={mail(jill.email)}>{jill.email}</a> or <a href={tel(jill.phone)}>970.385.4354</a> Ext. {jill.ext}.</p>
+  </Chapter>
+
+  <Chapter title="Cortez office hours">
+    <p class="lead">{site.cortez.days} by appointment only</p>
+    <p class="line"><a class="number" href={tel(site.cortez.phone)}><Icon name="call" />{site.cortez.phone}</a></p>
+  </Chapter>
+
+  <Chapter title="Newsletter" id="newsletter">
+    <p>Stay in touch. Subscribe to our newsletter for future updates or <a href="/our-mission/#newsletters">read archived additions now</a>.</p>
+    <p class="line"><a class="link" href={site.links.newsletter}>Subscribe on durangoadulted.org<Icon name="arrow" /></a></p>
+  </Chapter>
+</Page>

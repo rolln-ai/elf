@@ -1,0 +1,79 @@
+---
+import Page from '../../layouts/Page.astro';
+import Chapter from '../../components/Chapter.astro';
+import Icon from '../../components/Icon.astro';
+import { site, doc } from '../../lib/site';
+const newsletters = [
+  ['Spring 2025', '2025/06/V2-SPRINGNEWSLETTER-2025-1-1.pdf'],
+  ['Fall 2024', '2024/11/FallNewsltterCombined.pdf'],
+  ['Fall 2023', '2023/11/Fall2023-NL-for-website.pdf'],
+  ['Spring 2023', '2023/06/Spring2023_NL-forweb-2.pdf'],
+  ['Fall 2022', '2022/10/AEC-Fall2022-newsletter-website.pdf'],
+  ['Spring 2022', '2022/04/Spring2022_website-copy.pdf'],
+  ['Fall 2021', '2021/11/Fall2021-newsletter_forweb.pdf'],
+  ['Spring 2021', '2021/05/Spring2021_newsletter_forwebsite.pdf'],
+  ['Winter 2020', '2020/12/Winter-2020-Newsletter-for-website.pdf'],
+  ['Spring 2020', '2020/10/2020-Spring-Newsletter.pdf'],
+  ['Fall 2019', '2019/10/Newsletter-website.pdf'],
+  ['Spring 2019', '2019/05/2019-spring-newsletter-website-posting.pdf'],
+  ['Fall 2018', '2018/10/Fall-2018-Newsletter.pdf'],
+  ['Spring 2018', '2018/05/2018-DAEC-Spring-Newsletter-Web.pdf'],
+  ['Fall 2017', '2017/11/Fall-2017-final-newsletter.pdf'],
+  ['Spring 2017', '2017/05/Spring-2017-newsletter.pdf'],
+  ['Fall 2016', '2016/10/Oct-16-newsletter-final-1.pdf'],
+  ['Summer 2016', '2016/06/DAEC-may16.pdf'],
+  ['Fall 2015', '2016/03/fall-2015-newsletter.pdf'],
+  ['Summer 2015', '2015/12/May-2015-Newsletter.pdf'],
+  ['Fall 2014', '2015/12/fall-2014-newsletter.pdf'],
+  ['Summer 2014', '2015/12/may-2014newsletter-website.pdf'],
+];
+---
+<Page title="Our mission" description={site.mission} lede={site.mission}
+  photo="graduation-ceremony-speaker-2018" pos="62% 50%" org={{ description: site.mission, foundingDate: site.founded }}>
+
+  <Chapter title="Our history">
+    <p>Helen James founded the Durango Adult Education Center (DAEC) in {site.founded}. Her vision was to help those who had barriers to education secure a brighter future. The DAEC’s original mission started with adult basic literacy and English as a Second Language courses for those who were falling through the educational cracks. The DAEC relied on donations from individuals and grants, using volunteer teachers to tutor and build capacity.</p>
+  </Chapter>
+
+  <Chapter title="Making a difference">
+    <p>We have assisted thousands of people improve their lives through education. With our help, students from the DAEC have worked their way out of poverty through a better education. Over 900 GED graduates have met or exceeded their educational and personal goals. Some graduates have continued on to higher education. Others have been able to sustain their own living by securing better jobs.</p>
+  </Chapter>
+
+  <Chapter title="Organization type">
+    <p>The DAEC is a 501c(3) non-profit organization. All donations are fully tax-exempt. Individual donors, corporate partners and grants fund our programs. Scholarships help our students afford their education. Contribute to the health of our community today by <a href="/get-involved/">getting involved</a>.</p>
+  </Chapter>
+
+  <Chapter title="DAEC’s structure">
+    <p>A volunteer <a href="/board-of-directors/">board of directors</a> governs the DAEC. The board provides administrative oversight of the organization through the executive director. There also are 15 paid <a href="/our-staff/">staff members</a> and over 50 volunteers. Additionally, the DAEC is a proud living wage employer.</p>
+  </Chapter>
+
+  <Chapter title="What makes us unique">
+    <ul>
+      <li>DAEC is the only one-stop learning center in Durango, providing education for children, adults and families</li>
+      <li>We are the only GED testing center in Durango</li>
+      <li>We are the only center to offer ESL in Southwest Colorado</li>
+      <li>We provide on-site childcare for our students while they attend classes</li>
+    </ul>
+  </Chapter>
+
+  <Chapter title="Why we need your support" id="support">
+    <ul>
+      <li>We rely on community support to fund and run our programs</li>
+      <li>We have always met the ever-changing educational needs of our community with a small staff and countless volunteers. However, we need your help to further our goals and continue our success in adult education.</li>
+      <li class="line"><a class="link" href={doc('2017/05/Strategic-plan-517.pdf')}>2017-2019 DAEC Strategic Plan (PDF)</a></li>
+      <li class="line"><a class="link" href={doc('2016/01/Strategic-Plan-Summary-2014-2015-with-new-logo.pdf')}>2014-2016 DAEC Strategic Plan (PDF)</a></li>
+    </ul>
+    <p>Please, <a href="/donate-now/">donate now</a> in support of our educational efforts.</p>
+  </Chapter>
+
+  <Chapter title="Newsletter sign up" id="newsletter">
+    <p>Stay up-to-date with the exciting activities at the DAEC! Subscribe to e-blasts and twice-yearly newsletters.</p>
+    <p class="line"><a class="link" href={site.links.newsletter}>Subscribe on durangoadulted.org<Icon name="arrow" /></a></p>
+  </Chapter>
+
+  <Chapter title="Past newsletters" id="newsletters">
+    <ul class="names">
+      {newsletters.map(([label, path]) => <li class="line"><a class="link" href={doc(path)}>{label} (PDF)</a></li>)}
+    </ul>
+  </Chapter>
+</Page>

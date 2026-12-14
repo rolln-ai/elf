@@ -1,0 +1,16 @@
+---
+// Class times for one program, set like a timetable: the town, the days, then each run.
+interface Run { name: string; days: string; times: string[]; note?: string; lang?: string }
+interface Props { runs: Run[] }
+const { runs } = Astro.props;
+---
+<div class:list={['times', { one: runs.length === 1 }]}>
+  {runs.map((r) => (
+    <div>
+      <h3 lang={r.lang}>{r.name}</h3>
+      <p class="days">{r.days}</p>
+      <ul>{r.times.map((t) => <li>{t}</li>)}</ul>
+      {r.note && <p>{r.note}</p>}
+    </div>
+  ))}
+</div>

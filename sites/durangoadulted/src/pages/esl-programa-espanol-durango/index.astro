@@ -1,0 +1,65 @@
+---
+// The center's Spanish page for English classes, in its own words. The page
+// is marked lang="es"; the header, phone band, and footer stay in English and
+// are marked so, and so are the two headings the center left in English. Its
+// own action is the center's line about registering, with both numbers under
+// the title. Its class days are this page's own (Monday to Thursday): the
+// English page says Tuesday to Thursday (HANDOFF.md, Suggested edits).
+import Page from '../../layouts/Page.astro';
+import Chapter from '../../components/Chapter.astro';
+import Times from '../../components/Times.astro';
+import Reach from '../../components/Reach.astro';
+import { schedules } from '../../lib/site';
+const e = schedules.eslEs;
+---
+<Page lang="es" title="Clases de inglés (ESL)" heading="Registrate hoy para clases de inglés como idioma secundario (ESL)"
+  description="Mejore sus habilidades con el idioma inglés en Durango y Cortez. Las clases de inglés son gratuitas."
+  lede="Mejore sus habilidades con el idioma inglés en el Centros de Educación Adulto de Durango y Cortez (DAEC/CAEC). Nuestros cuidadosos maestros y nuestras clases pequeñas se ayudan a sentir más confiado en aprender inglés y comunicarse con los demás."
+  call="Llame o visite nuestra escuela para hacer una cita para registrarse."
+  photo="esl-class-group-whiteboard" alt="Una clase de inglés, con abrigos y gorros de invierno, posa sonriendo frente a la pizarra." pos="50% 50%">
+
+  <Chapter title="Class times" headLang="en" id="class-times">
+    <p>{e.note}</p>
+    <Times runs={[{ name: 'English as a second language (ESL)', lang: 'en', days: e.days, times: e.times, note: e.childcare }]} />
+  </Chapter>
+
+  <Chapter title="Clases de inglés (ESL)">
+    <p>Clases de inglés (ESL) solo se dictan a quienes no hablan inglés como lengua nativa, que quieren mejorar sus vidas y sus posibilidades de trabajo con una mejor capacidad al hablar inglés. Las clases están diseñadas para satisfacer las necesidades de cada estudiante. Se dictan todos los niveles de educación y conocimientos para hablar inglés. También ofrecemos clases de conversación y tutores privados.</p>
+    <h3>Clases pensadas en su horario</h3>
+    <p>Entendemos que no es fácil tomar tiempo aparte de su familia y su trabajo. Para estudiantes que no pueden asistir a clases en un horario regular, tutores voluntarios proveen asistencia uno-a-uno para leer, escribir, conversar, estudio de la ciudadanía y alfabetismo básico.</p>
+    <h3>Nuestros maestros de ESL</h3>
+    <p>Instructores certificados y pacientes, enseñan las clases de ESL. El ambiente único de aula crea una comunidad donde todos se sienten como en casa, y se apoya a los inmigrantes nuevos mientras se manejan en la ciudad de Durango y las comunidades circundantes. El programa de ESL ayuda a estudiantes en diferentes niveles en el idioma inglés para que todos tengan una mayor confianza.</p>
+    <div class="questions">
+      <details name="esl">
+        <summary>¿Quién se puede registrar en el programa de ESL?</summary>
+        <p>Personas quienes no hablan inglés como lengua nativa. Las clases están diseñadas para la personas que van desde aquellas que hablan ni un poco de inglés que, hasta las que tienen habilidades avanzadas. Si usted tiene 17 años o más y quiere entender, leer, escribir y hablar inglés, llámenos hoy para registrarse en el programa de ESL.</p>
+      </details>
+      <details name="esl">
+        <summary>¿Cuánto cuesta?</summary>
+        <p>Las clases de inglés son gratuitas.</p>
+      </details>
+      <details name="esl">
+        <summary>¿Cómo registrarse?</summary>
+        <p>Llame o visite nuestra escuela para hacer una cita para registrarse.</p>
+        <Reach es />
+      </details>
+      <details name="esl">
+        <summary>¿Qué se necesita traer?</summary>
+        <p>Se dará un libro de clase y un cuaderno. Si tienes un diccionario bilingüe o un libro de traducción, se puede usar durante las clases.</p>
+      </details>
+    </div>
+  </Chapter>
+
+  <Chapter title="Trabajar con empresas locales">
+    <p>Construir asociaciones con empresas locales y otras organizaciones es una meta de DAEC. Si usted es el dueño de una empresa con muchos trabajadores que no hablan inglés, y querría diseñar un programa de ESL especifico para su empresa o industria, <a href="/contact/">contáctanos hoy</a> para ver cómo podemos ayudarlo.</p>
+  </Chapter>
+
+  <Chapter title="Cierres de invierno">
+    <p>{schedules.closures.es}</p>
+  </Chapter>
+
+  <Chapter title="Conozca a una estudiante de ESL">
+    <p>Pedro Gonzalez-Navichoc vino a Durango en septiembre 2015 para reunirse con su prometida, Ashley. El y Ashley se conocieron en ODIM Guatemala, una clínica que brinda servicio de salud y educación a personas indígenas alrededor del Lago Atitlan. Ashley era administradora de la clínica y Pedro estaba completando su licenciatura y su rotación de clínica como médico general. Ellos trabajaron juntos por 14 meses antes de que Ashley se regresó a su casa en Durango. Cuando decidieron que querían pasar sus vidas juntas, Pedro se mudó a Durango también.</p>
+    <p>Justo después de una mes que Pedro llegó, inició con las clases de inglés en <span lang="en">Durango Adult Education Center</span> y asiste a clases 4 días por semana. Además de las clases de inglés, Pedro asiste a clases de GED en matemáticas y escritura. “Yo quiero continuar en el campo de la medicina y la posibilidad de hacer especialidad en OB/GYN o salud pública. Yo necesito mejorar mi inglés y tomar algunos exámenes para ser acreditado aquí en los estados unidos como médico. Entre más clases tomo en el centro, mas ingles aprenderé.” Por ahora, Pedro tiene una agenda llena para adaptarse a la vida en los estados unidos, mejorando su inglés y preparando para su pronta boda en este verano en Blue Lake Ranch.</p>
+  </Chapter>
+</Page>

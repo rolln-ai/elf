@@ -1,0 +1,18 @@
+---
+// One section of an inner page: the heading on five columns, the words on
+// seven, on the same twelve-column grid as everything else. The heading
+// stays beside its words as they scroll. A section the page title already
+// names has no heading: "solo" starts it at the first column, and "wide"
+// gives it all twelve.
+interface Props { title?: string; id?: string; solo?: boolean; wide?: boolean; class?: string; lang?: string; headLang?: string }
+const { title, id, solo = false, wide = false, class: cls, lang, headLang } = Astro.props;
+---
+<section class:list={['wrap', 'grid', 'chapter', { solo: solo || wide, wide }, cls]} id={id} lang={lang}>
+  {(title || Astro.slots.has('head')) && (
+    <div class="chapter-head">
+      {title && <h2 lang={headLang}>{title}</h2>}
+      <slot name="head" />
+    </div>
+  )}
+  <div class="chapter-body"><slot /></div>
+</section>

@@ -1,0 +1,38 @@
+---
+// Spellebration, the team spelling-bee fundraiser. The old page was a team
+// registration form that ends in a payment. This preview posts nothing: it
+// shows the event from the CMS and links to the center's own form.
+import Page from '../../layouts/Page.astro';
+import Chapter from '../../components/Chapter.astro';
+import Icon from '../../components/Icon.astro';
+import { getEntry } from 'astro:content';
+import { site } from '../../lib/site';
+import { longDate, denverNow } from '../../lib/dates';
+const entry = await getEntry('events', '2027-01-29-spellebration-2027');
+if (!entry) throw new Error('The Spellebration page reads the event src/content/events/2027-01-29-spellebration-2027.json, and it is missing.');
+const e = entry.data;
+const now = denverNow();
+const earlyEnds = e.earlyUntil ? `${e.earlyUntil}T23:59` : '';
+---
+<Page title="Spellebration 2027 team registration" description="Register your team for Spellebration 2027, Friday, January 29, 2027 at The Durango Collective."
+  lede={e.summary}>
+
+  <Chapter wide class="first">
+    <div class="pair">
+      <div>
+        <p class="lead">{longDate(e.start)}</p>
+        <p>{e.where}</p>
+        {e.early && <p data-until={earlyEnds} hidden={earlyEnds < now}>{e.early}</p>}
+        <p>{e.cost}</p>
+      </div>
+      <div id="register">
+        <p>Use this form to register your team for Spellebration 2027!</p>
+        <p class="line"><a class="button" href={site.links.spellebrationForm}>Spellebration 2027 team registration on durangoadulted.org<Icon name="arrow" /></a></p>
+      </div>
+    </div>
+  </Chapter>
+
+  <Chapter title="Competition terms and conditions">
+    <p>I understand if we are not one of the first 5 teams to register before December 18, 2026, we will pay a registration fee of $250 per team prior to Spellebration on January 29, 2027.</p>
+  </Chapter>
+</Page>

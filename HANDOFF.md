@@ -158,3 +158,4 @@ Still optional, for Haydn: connect Vercel's Git integration with production bran
 | 2026-12-01 | `bd6960c` (pushed): v4, inside the workshop (shelf elf, tree, floor) | `dpl_8RgAbVyx2jDbyDqDUEoLqe3tj746` | https://elf.rolln.ai |
 | 2026-12-02 | `7a5a004` (pushed): Day 2 Westside CARES merged (#11) | `dpl_61j9ECfQzi8skJBf3ttcN2HoXejb` | https://elf.rolln.ai |
 | 2026-12-02 | `e605355` (pushed): Day 2 Westside CARES, Haydn's 6:15 PM edits, refreshed after captures (#14) | `dpl_3PRE4iXd8GzQUZJFG5e9zGMQN7Sj` | https://elf.rolln.ai |
+| 2026-12-13 | `66cffcb` (pushed): Days 12 Respite Care (#54) and 13 Meals on Wheels of Boulder (#55) published | `dpl_DjEDMfobwF57tdLNDEPkroEEwPzy` | https://elf.rolln.ai |

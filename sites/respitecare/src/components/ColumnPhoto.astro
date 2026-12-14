@@ -1,0 +1,16 @@
+---
+// A photo in the reading column, shown whole: never cropped and no painted
+// edge, so nothing can cover a face. For the org's photos that are too small
+// or too close-up for a full-bleed frame (docs/photos.md), on pages that
+// would otherwise have none. It opens the first section's text.
+import Photo from './Photo.astro';
+import { photos } from '../lib/photos';
+interface Props { name: string }
+const { name } = Astro.props;
+const p = photos[name];
+if (!p) throw new Error(`Photo not found in docs/photos: ${name}`);
+const portrait = p.height > p.width;
+---
+<figure class:list={['col-photo', { 'col-photo--portrait': portrait }]}>
+  <Photo name={name} sizes={portrait ? '(min-width: 768px) 416px, 92vw' : '(min-width: 1101px) 760px, 92vw'} />
+</figure>

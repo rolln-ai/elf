@@ -1,0 +1,49 @@
+---
+import Page from '../layouts/Page.astro';
+import Section from '../components/Section.astro';
+import OrgForm from '../components/OrgForm.astro';
+import { site, tel, say, mail, doc } from '../lib/site';
+---
+<Page title="Family portal" lead="For enrolled families," bold="family portal" description="Respite Care’s family portal: closure dates, the weekly menu, the field trip permission form, ChildPilot guides, and who to email about scheduling."
+  photo="police-dog-visit" pos="50% 14%" tone="paint"
+  lede="The Family Portal is designed to be a convenient hub where your to-do list gets a little lighter. Need to check your child’s schedule or pay your child care bill? All of the links you need are on this page.">
+  <Fragment slot="actions"><a class="btn" href={site.links.childPilot}>Open ChildPilot</a><a class="text-link" href={tel(site.phone, site.familyExt)}>Call {say(site.phone)}, extension {site.familyExt}</a></Fragment>
+
+  <Section id="links" tone="paper" lead="Quick" title="links">
+    <ul class="items">
+      <li><h3><a href={doc('2026/10/2026-Calendar.pdf')}>2026 Closure Dates</a></h3><p class="meta">PDF on respitecareinc.org</p></li>
+      <li><h3><a href="https://docs.google.com/spreadsheets/d/1IX40jg2EWq-br5T2zmq21MQpaRWkJBX2lJst-8-3a_k/edit?gid=33587264#gid=33587264">Weekly Menu Rotation</a></h3><p class="meta">Google Sheets</p></li>
+      <li><h3><a href="https://app.hellosign.com/s/CVT4WBVW">Field Trip Permission Form</a></h3><p class="meta">Respite Care’s form on HelloSign</p></li>
+    </ul>
+  </Section>
+
+  <Section id="childpilot" tone="relief" lead="Help with" title="ChildPilot">
+    <p>Need help with navigating ChildPilot? Check out our guides in the Google folder.</p>
+    <div class="actions"><a class="btn" href="https://drive.google.com/drive/folders/1JVaEWgayxRmHhWWsl0uI1JejVah3NmPe?usp=drive_link">Family ChildPilot Guides</a></div>
+    <p>Here are links to ChildPilot in a browser, on Google Play, and on the Apple App Store.</p>
+    <ul class="items">
+      <li><a class="text-link" href={site.links.childPilot}>ChildPilot webpage</a></li>
+      <li><a class="text-link" href="https://play.google.com/store/apps/details?id=com.childpilot.parents&hl=en_US">ChildPilot on Google Play</a></li>
+      <li><a class="text-link" href="https://apps.apple.com/us/app/childpilot-parents/id1436718223">ChildPilot on the Apple App Store</a></li>
+    </ul>
+  </Section>
+
+  <Section id="story" tone="paper" lead="Tell us" title="your story">
+    <OrgForm href={site.links.familyTestimonialForm} label="Family Testimonial Form">
+      <p>We want to hear your Respite Care story! Tell us how you and your family have been impacted by having Respite Care in our community.</p>
+    </OrgForm>
+    <OrgForm href={site.links.feedbackForm} label="Feedback Form">
+      <p>We would love to hear any suggestions you have for us about how we could improve the Respite Care experience for families. There is an option to write your name, or you can submit this form anonymously.</p>
+    </OrgForm>
+  </Section>
+
+  <Section id="contact-hub" tone="ink" lead="Who to ask:" title="contact hub">
+    <dl class="facts">
+      <div><dt>Schedule requests or questions</dt><dd><a href={mail(site.emails.scheduling)}>{site.emails.scheduling}</a></dd></div>
+      <div><dt>Therapists, medication, paperwork, or general child care</dt><dd><a href={mail(site.emails.childCare)}>{site.emails.childCare}</a></dd></div>
+      <div><dt>Billing questions</dt><dd><a href={mail(site.emails.billing)}>{site.emails.billing}</a></dd></div>
+      <div><dt>Other questions</dt><dd>Call us at <a href={tel(site.phone, site.familyExt)}>{say(site.phone)}, extension {site.familyExt}</a></dd></div>
+    </dl>
+    <p><a class="text-link" href="/scheduling">How scheduling works</a></p>
+  </Section>
+</Page>

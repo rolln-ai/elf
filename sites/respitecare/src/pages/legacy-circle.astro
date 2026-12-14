@@ -1,0 +1,46 @@
+---
+import Page from '../layouts/Page.astro';
+import Section from '../components/Section.astro';
+import ColumnPhoto from '../components/ColumnPhoto.astro';
+import OrgForm from '../components/OrgForm.astro';
+import { site, mail } from '../lib/site';
+const intent = 'https://na4.documents.adobe.com/public/esignWidget?wid=CBFCIBAA3AAABLblqZhDVwlisf_iu2fA9Z-55Lklng-5OowidJLiPnfq4OaLNgX33XB5-7fESAgfgo76sU3Q*';
+const ways = [
+  ['Bequests', 'A gift in your will or revocable living trust is one of the simplest ways to support Respite Care in the future. You may designate a specific dollar amount, asset, or percentage of your estate. This type of gift is easy to update if your situation changes.'],
+  ['Retirement assets', 'Naming Respite Care as a beneficiary of retirement assets, such as an IRA, 401(k), or 403(b), can be a tax-efficient way to make a future gift. For donors age 70 1/2 and older, qualified charitable distributions from an IRA may also be an option during your lifetime.'],
+  ['Life insurance', 'You may name Respite Care as a beneficiary of an existing life insurance policy or donate a policy directly. This can be an affordable way to make a meaningful future gift.'],
+  ['Donor-advised funds', 'You may recommend a future gift to Respite Care through your donor-advised fund as part of your charitable planning.'],
+  ['Stock and appreciated securities', 'Gifts of appreciated stocks, bonds, and mutual fund shares may offer tax benefits while increasing the value of your support.'],
+  ['Real estate and other assets', 'Respite Care may consider gifts such as real estate, tangible personal property, and certain trust arrangements. These gifts require additional review and should be discussed with us in advance.'],
+  ['Charitable trusts and other planned gifts', 'Options such as charitable remainder trusts, charitable lead trusts, and retained life estates may provide additional planning benefits depending on your goals.'],
+];
+---
+<Page title="Legacy Circle" lead="Leave a legacy of care:" bold="Legacy Circle" description="Join Respite Care’s Legacy Circle by naming Respite Care in your will, trust, retirement account, or life insurance, and care for kids for generations."
+  tone="relief" lede="By including Respite Care in your estate plans, you can help ensure extraordinary kids and their families receive compassionate, high-quality care for generations to come.">
+  <Fragment slot="actions"><a class="btn" href={intent}>Notify us of your intent</a><a class="text-link" href={mail(site.emails.giving)}>Email Kaitlin</a></Fragment>
+  <Section id="what" tone="paper" lead="What is the" title="Legacy Circle?">
+    <ColumnPhoto name="girl-smiling-hands" />
+    <p>The Respite Care Legacy Circle honors individuals and families who have chosen to create a lasting impact through a future gift. Whether you include Respite Care in your will, trust, retirement account, life insurance policy, or other giving plan, your generosity helps strengthen the future of our mission.</p>
+    <p>Legacy gifts allow us to plan ahead, care for future families, and continue creating a safe, enriching, and supportive environment for children with developmental disabilities. Legacy Circle members become part of a special community of donors who believe every child deserves care, connection, and opportunity, not just today, but for years to come.</p>
+    <h3>Why leave a legacy gift?</h3>
+    <p>A legacy gift is one of the most meaningful ways to support Respite Care. These gifts strengthen the future of our programs and provide stability for the organization’s long-term mission. Legacy giving also offers flexibility, with a variety of options that can be tailored to your personal, financial, and family goals. Many legacy gifts can be updated over time, allowing you to make a commitment today while maintaining the ability to adjust your plans if your circumstances change.</p>
+  </Section>
+  <Section id="ways" tone="relief" lead="Ways to leave" title="a legacy gift">
+    <p>There are many ways to include Respite Care in your plans. Some options cost nothing during your lifetime, while others may offer income, tax, or estate planning benefits. We encourage you to speak with your attorney, financial advisor, or tax professional to determine what is best for you.</p>
+    <ul class="items">{ways.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
+    <p class="source">Respite Care reserves the right to review and decline gifts that are too restrictive, not in the organization’s best interest, or inconsistent with applicable policies.</p>
+  </Section>
+  <Section id="tax" tone="paper" lead="Colorado Child Care" title="Contribution Tax Credit">
+    <p>Did you know that many monetary donations to Respite Care qualify for the Colorado Child Care Contribution Tax Credit? This credit can reduce the after-tax cost of eligible gifts by more than 50 percent.</p>
+    <p>Half of your eligible donation may be offset by a dollar-for-dollar credit against your Colorado income taxes. You may also be able to claim the charitable deduction on your federal and state income tax returns if you itemize deductions. Eligible donors may include individuals, estates, trusts, partnerships, and corporations. Only monetary donations qualify for this credit.</p>
+    <p><a class="text-link" href="/tax-credit">See an example</a></p>
+  </Section>
+  <Section id="recognition" tone="paint" lead="Legacy Circle" title="recognition">
+    <p>When you let us know about your future gift, you may choose to be recognized as a member of the Respite Care Legacy Circle. If you prefer, you may also choose to remain anonymous during your lifetime or forever.</p>
+    <p>If you have already included Respite Care in your plans, we would be honored to know. Completing a Statement of Intent helps us thank you appropriately, recognize your generosity according to your wishes, and plan responsibly for the future. Your gift remains revocable and may be changed by you at any time. Completing this form is not legally binding.</p>
+    <OrgForm href={intent} label="Notify us of your intent" host="Adobe Acrobat Sign">
+      <p>Email your form to <a href={mail(site.emails.giving)}>{site.emails.giving}</a>, or mail it to {site.street}, {site.city}, {site.region} {site.zip}.</p>
+    </OrgForm>
+    <p>A future gift to Respite Care is a powerful way to care for extraordinary kids and their families for years to come. We would be honored to talk with you, answer your questions, or help you explore your options.</p>
+  </Section>
+</Page>

@@ -113,6 +113,16 @@ Haydn liked two concepts and asked for a blend: one concept's header, the other'
 - **Demo forms must not reach real lists.** A newsletter form on the preview posted to the org's real Mailchimp audience. On preview hosts, link out to the org's own signup page, and keep the real form for the org's domain.
 - **An approved hero can stay.** The dusk hero's people are motion-blurred, so "lead with people" is only partly met. Haydn kept it. Clear faces went into the Donate hero, the Get help photo, and every share image instead.
 
+## Day 12 (Respite Care, December 12 and 13, 2026)
+
+The overnight kickoff stalled when the Mac's disk filled. Haydn picked up the next day, chose a second-round concept, opus-alt "Painted Edges," and asked for the full build the same day as Day 13.
+
+- **Ask for a second round when the first five look alike.** All five first concepts opened on the same split hero, and three used the same pebbles-to-boulders stone idea. Two more concepts, briefed to rule out both, produced the one Haydn picked.
+- **Don't tie a photo's height to the window when anything overlaps it.** Title photos sized with `100svh` shrank to a strip on 1280×720 laptops, and the painted edge covered children's faces. The fix was a fixed aspect ratio with a minimum height, a focal point for each photo, and a committed map of face boxes that a browser check tests at every width.
+- **Big caps headings must never break inside a word.** `overflow-wrap: break-word` on the body split "OPPORTUNITIES" and "CONTRIBUTION" across lines. Set `overflow-wrap: normal` on headings, size each one to fit its longest word, and check that no word spans two lines.
+- **Link the Vercel project before the first `vercel pull` in a fresh worktree.** In a checkout without `.vercel/`, `vercel pull --yes` created a new Git-connected project named after the folder, and the next push built in it. Run `vercel link --yes --project elf-<slug> --scope rolln` first.
+- **Shoot the Before card's first screen fresh.** The full-page before capture caught the old carousel halfway through a fade. A 1440×1110 shot taken right after the first slide loads shows the old site as a visitor sees it.
+
 ## Day 13 (Meals on Wheels of Boulder, December 13, 2026)
 
 Haydn liked the Opus concept's header but said "as you scroll down it feels compact and sloppy," then picked it for the full build.

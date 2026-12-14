@@ -1,0 +1,44 @@
+---
+import Page from '../layouts/Page.astro';
+import Section from '../components/Section.astro';
+import { site } from '../lib/site';
+import { denverNow } from '../lib/dates';
+// Colorado Gives Day 2026 was Tuesday, December 8. Before the day ends the page
+// invites people to give; after, it says the day has passed and keeps the
+// year-round Colorado Gives link. public/js/site.js switches it by Denver
+// time, with no rebuild. For next year, change DAY (HANDOFF.md).
+const DAY = '2026-12-08';
+const until = `${DAY}T23:59`;
+const after = until.replace(':59', ':59:59');
+const past = denverNow() > until;
+const quotes = [
+  'Respite Care has been such a gift in our lives. To have such high quality care at such an affordable rate for our son with extra needs has really been a game changer in this season of young children. We’re so grateful for the staff and team there!',
+  'We’ve only used respite for a short period and already see improvements in our kiddos development. We are so grateful to find such wonderful and compassionate staff that really strives to meet his individual care needs and that we can trust he is in good hands when not in our care',
+];
+---
+<Page title="Colorado Gives Day" lead="Support Respite Care on" bold="Colorado Gives Day" description="Colorado Gives Day 2026 was December 8. Give to Respite Care any day on its Colorado Gives page. Gifts qualify for the Child Care Contribution Tax Credit."
+  photo="wilderness-camp-trail-wheelchair" pos="50% 30%" tone="paint">
+  <Fragment slot="intro">
+    <div data-show-until={until} hidden={past}>
+      <p class="lede">On December 8, 2026, Respite Care will be participating in Colorado Gives Day, an annual event where thousands of Coloradans donate to local causes. We’re excited to invite you to celebrate with us!</p>
+    </div>
+    <div data-show-from={after} hidden={!past}>
+      <p class="lede">Colorado Gives Day 2026 was December 8. Thank you to everyone who gave! You can still give through our Colorado Gives page any day of the year.</p>
+    </div>
+  </Fragment>
+  <Fragment slot="actions"><a class="btn" href={site.links.coloradoGives}>Donate through the Colorado Gives portal</a></Fragment>
+
+  <Section id="matters" tone="paper" lead="Why it" title="matters">
+    <p>Every donation helps support children with developmental disabilities and gives their families the much-needed respite they deserve. At Respite Care, we provide specialized child care and support services that allow parents to take a break, knowing their child is in specialized hands.</p>
+    <p>By giving through Colorado Gives, you are contributing to a stronger, more connected community. You’re helping make life easier for families facing unique challenges, and you’re showing that you care.</p>
+    <ul class="items">
+      {quotes.map((q) => <li><blockquote class="quote"><p>“{q}”</p><footer>Respite Care parent</footer></blockquote></li>)}
+    </ul>
+  </Section>
+
+  <Section id="tax" tone="relief" lead="Maximize your impact with the" title="tax credit">
+    <p>Donations to Respite Care qualify for the Colorado Child Care Contribution Tax Credit. This allows you to receive half of your donation back in the form of a tax credit when filing your Colorado state income taxes. It’s an easy way to support Respite Care while getting a tax break, making your contribution work harder for the children and families we serve.</p>
+    <div class="actions"><a class="btn" href={site.links.coloradoGives}>Donate through the Colorado Gives portal</a><a class="text-link" href="/tax-credit">How the tax credit works</a></div>
+    <p class="form-host">The Colorado Gives portal is Respite Care’s own page on coloradogives.org.</p>
+  </Section>
+</Page>

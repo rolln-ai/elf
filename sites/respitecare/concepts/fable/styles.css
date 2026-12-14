@@ -1,0 +1,481 @@
+/* Respite Care, concept "fable": Pebbles, Rocks, and Boulders.
+   One container, one twelve-column grid, five role colors, two typefaces. */
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("fonts/montserrat-latin-var.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Marcellus";
+  src: url("fonts/marcellus-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Role tokens: one color, one job. */
+  --paper: #ffffff;        /* page ground */
+  --rest: #d1e6d5;         /* resting ground: hero, age groups, giving */
+  --ink: #1d495b;          /* all text on light grounds, and the deep ground */
+  --heart: #aa384c;        /* actions only: solid buttons and link underlines */
+  --heart-press: #8c2c3e;  /* a pressed or hovered button */
+  --stone: #7b92ac;        /* decoration only: a stone before its photo arrives */
+  --on-deep: #ffffff;      /* text on the deep ground */
+
+  --sans: "Montserrat", "Avenir Next", "Segoe UI", sans-serif;
+  --serif: "Marcellus", "Palatino Linotype", Palatino, Georgia, serif;
+
+  /* The grid. */
+  --pad: 16px;
+  --gap: 12px;
+  --top-h: 60px;
+  --section: 64px;
+
+  /* Stone shapes, drawn with eight radii each. */
+  --pebble: 56% 44% 50% 50% / 60% 56% 44% 40%;
+  --rock: 44% 56% 47% 53% / 52% 60% 40% 48%;
+  --boulder: 41% 59% 45% 55% / 56% 50% 50% 44%;
+  --slab: 34% 40% 32% 38% / 42% 36% 44% 38%;
+  --slab-b: 40% 32% 38% 30% / 36% 44% 34% 42%;
+  --slab-c: 30% 38% 42% 34% / 40% 34% 42% 36%;
+}
+@media (min-width: 700px) {
+  :root { --pad: 40px; --gap: 20px; --top-h: 76px; --section: 96px; }
+}
+@media (min-width: 1200px) {
+  :root { --pad: 64px; --gap: 24px; --section: 128px; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 1.0625rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+figure, blockquote { margin: 0; }
+p { margin: 0; }
+p + p { margin-top: 1em; }
+section[id] { scroll-margin-top: var(--top-h); }
+
+/* The one grid every section shares. */
+.wrap {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  width: min(100% - 2 * var(--pad), 1312px);
+  margin-inline: auto;
+}
+
+/* ---------- Type ---------- */
+
+h1, h2, h3 { margin: 0; font-family: var(--sans); text-wrap: balance; }
+h1, h2 { font-weight: 300; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2.05rem, 4.6vw, 4.25rem); line-height: 1.06; }
+h2 { font-size: clamp(1.75rem, 3.2vw, 3rem); line-height: 1.08; }
+/* The brand's light and bold caps: the bold word is the one that matters. */
+h1 strong, h2 strong { font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; }
+
+.promise {
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 1.9vw, 1.6rem);
+  line-height: 1.35;
+}
+
+/* ---------- Actions ---------- */
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 28px; }
+.actions__links { display: flex; flex-wrap: wrap; gap: 0 28px; } /* the text links wrap together, never one alone */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border: 2px solid transparent;
+  border-radius: 30px 26px 32px 24px / 26px 32px 24px 30px; /* a pebble */
+  background: var(--heart);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+.btn:hover { background: var(--heart-press); }
+.btn--small { min-height: 44px; padding: 0 20px; font-size: 0.9375rem; }
+.btn--ring { box-shadow: 0 0 0 2px var(--on-deep); }
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--heart);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.link:hover { text-decoration-thickness: 4px; }
+
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+.newhome :focus-visible, .foot :focus-visible { outline-color: var(--on-deep); }
+
+.skip {
+  position: absolute; left: 16px; top: -80px; z-index: 100;
+  padding: 12px 16px; background: var(--ink); color: #fff; font-weight: 700;
+}
+.skip:focus { top: 8px; }
+
+/* ---------- Stones ---------- */
+
+.stone {
+  position: relative;
+  overflow: clip;
+  background: var(--stone);
+  border-radius: var(--shape, var(--rock));
+  rotate: var(--tilt, 0deg);
+}
+.stone img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+  rotate: calc(var(--tilt, 0deg) * -1); /* the stone leans, the photo stays level */
+  scale: var(--cover, 1);
+}
+.stone--slab { --shape: var(--slab); }
+.stone--slab-b { --shape: var(--slab-b); }
+.stone--slab-c { --shape: var(--slab-c); }
+
+/* ---------- Header ---------- */
+
+.top {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid rgb(29 73 91 / 0.14);
+}
+.top .wrap { align-items: center; height: var(--top-h); }
+.top__logo { grid-column: 1 / span 5; justify-self: start; display: block; }
+.top__logo img { width: 148px; }
+.top__nav { display: none; }
+.top__act { grid-column: 6 / -1; justify-self: end; display: flex; align-items: center; gap: 14px; }
+.top__nav a, .top__fam {
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: var(--ink); font-weight: 600; font-size: 0.9375rem; text-decoration: none; white-space: nowrap;
+}
+.top__nav a:hover, .top__fam:hover { text-decoration: underline; text-decoration-color: var(--heart); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.top__fam { font-weight: 700; text-decoration: underline; text-decoration-color: var(--heart); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+@media (min-width: 700px) {
+  .top__logo { grid-column: 1 / span 4; }
+  .top__logo img { width: 224px; }
+  .top__act { grid-column: 5 / -1; gap: 28px; }
+}
+@media (min-width: 1160px) {
+  .top__logo { grid-column: 1 / span 3; }
+  .top__nav { grid-column: 4 / span 6; display: flex; justify-content: center; gap: clamp(18px, 2.2vw, 34px); }
+  .top__act { grid-column: 10 / -1; }
+}
+
+/* ---------- Hero: the cairn ---------- */
+
+.hero { background: var(--rest); }
+.hero .wrap { row-gap: 20px; padding-block: 16px 48px; }
+.hero__copy { grid-column: 1 / -1; }
+.hero .promise { margin-top: 16px; max-width: 30em; }
+
+.cairn {
+  grid-column: 1 / -1;
+  order: -1;
+  justify-self: center;
+  width: calc(75% - var(--gap) / 4); /* nine of twelve columns */
+  display: flex; flex-direction: column; align-items: center;
+}
+.cairn .stone { filter: drop-shadow(0 8px 9px rgb(29 73 91 / 0.3)); --cover: 1.12; }
+.cairn .stone--pebble {
+  --shape: var(--pebble); --tilt: -5deg; --focus: 58% 27%;
+  width: 44%; aspect-ratio: 10 / 7; margin-left: -9%; z-index: 3;
+}
+.cairn .stone--rock {
+  --shape: var(--rock); --tilt: 3deg; --focus: 50% 22%;
+  width: 74%; aspect-ratio: 3 / 2; margin-top: -1.5%; margin-left: 7%; z-index: 2;
+}
+.cairn .stone--boulder {
+  --shape: var(--boulder); --tilt: -1.5deg; --focus: 62% 34%;
+  width: 100%; aspect-ratio: 8 / 5; margin-top: -1.5%; z-index: 1;
+}
+.cairn figcaption { margin-top: 14px; font-size: 0.8125rem; font-weight: 600; text-align: center; white-space: nowrap; }
+.cairn figcaption a { color: var(--ink); font-weight: 700; text-decoration-color: var(--heart); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+@media (min-width: 700px) {
+  .hero .wrap { align-items: center; min-height: min(calc(100svh - var(--top-h)), 780px); padding-block: 40px; }
+  .hero__copy { grid-column: 1 / span 6; }
+  .hero .promise { margin-top: 24px; }
+  .hero .actions { margin-top: 32px; }
+  .cairn {
+    grid-column: 7 / -1; order: 0; justify-self: end;
+    /* Fill the five columns, unless the window is too short to show the whole cairn. */
+    width: min(100%, calc((100svh - var(--top-h) - 150px) * 0.714));
+  }
+  .cairn figcaption { margin-top: 18px; font-size: 0.875rem; align-self: flex-end; text-align: right; } /* ends on the grid's last column line */
+}
+@media (min-width: 1000px) {
+  .hero .wrap { min-height: calc(100svh - var(--top-h)); }
+  .hero__copy { grid-column: 1 / span 7; }
+  .cairn { grid-column: 8 / -1; }
+  .cairn figcaption { font-size: 0.9375rem; }
+}
+
+/* ---------- Full-bleed photo ---------- */
+
+.band img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 30% 50%; }
+@media (min-width: 700px) {
+  .band img { aspect-ratio: 2000 / 946; max-height: 86vh; object-position: 50% 50%; }
+}
+
+/* ---------- A home away from home ---------- */
+
+.care { padding-block: var(--section); }
+.care .wrap { row-gap: 28px; align-items: center; }
+.care h2 { grid-column: 1 / -1; }
+.care__photo { grid-column: 1 / -1; aspect-ratio: 4 / 3; --focus: 50% 47%; }
+.care__text { grid-column: 1 / -1; }
+@media (min-width: 700px) {
+  .care .wrap { row-gap: 48px; }
+  .care__photo { grid-column: 1 / span 6; aspect-ratio: 1 / 1; --focus: 46% 50%; }
+  .care__text { grid-column: 7 / -1; }
+}
+@media (min-width: 1000px) {
+  .care__photo { aspect-ratio: 4 / 3; --focus: 50% 47%; }
+  .care__text { grid-column: 8 / -1; font-size: 1.125rem; }
+}
+
+/* ---------- Pebbles, Rocks, and Boulders ---------- */
+
+.ages { background: var(--rest); padding-block: var(--section); }
+.ages__head { grid-column: 1 / -1; margin-bottom: 36px; }
+.ages__head .promise { margin-top: 12px; }
+.age { grid-column: 1 / -1; margin-bottom: 40px; }
+.age .stone { aspect-ratio: 4 / 3; transform-origin: 0% 100%; }
+.age--pebble .stone { --shape: var(--pebble); --focus: 50% 62%; width: calc(50% - var(--gap) / 2); }   /* six columns */
+.age--rock .stone { --shape: var(--rock); --focus: 46% 40%; width: calc(75% - var(--gap) / 4); }       /* nine columns */
+.age--boulder .stone { --shape: var(--boulder); --focus: 50% 18%; width: 100%; }                        /* twelve columns */
+.age__text { margin-top: 16px; font-size: 0.9375rem; line-height: 1.5; }
+.age__text h3 { font-size: 1.25rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.01em; line-height: 1.2; }
+.age__what { font-family: var(--serif); font-size: 1.1875rem; line-height: 1.3; margin-top: 2px; }
+.age__text p + p { margin-top: 6px; }
+.ages__more { grid-column: 1 / -1; }
+
+@media (min-width: 700px) {
+  .ages .wrap { grid-template-rows: auto auto auto auto; }
+  .ages__head { grid-row: 1; margin-bottom: 40px; }
+  /* Three stones on one ground line: three, four, and five columns wide. */
+  .age { display: grid; grid-template-rows: subgrid; grid-row: 2 / span 2; margin-bottom: 0; }
+  .age .stone { align-self: end; width: 100%; transform-origin: 50% 100%; }
+  .age--pebble { grid-column: 1 / span 3; }
+  .age--rock { grid-column: 4 / span 4; }
+  .age--boulder { grid-column: 8 / span 5; }
+  .age__text { margin-top: 20px; }
+  .ages__more { grid-row: 4; margin-top: 16px; }
+}
+
+/* ---------- Enrichment ---------- */
+
+.enrich { padding-block: var(--section) calc(var(--section) / 2); }
+.enrich .wrap { row-gap: 32px; align-items: center; }
+.enrich__photo { grid-column: 1 / -1; aspect-ratio: 4 / 3; --focus: 50% 30%; }
+.enrich__side { grid-column: 1 / -1; }
+.enrich__pebble { --shape: var(--pebble); width: calc(50% - var(--gap) / 2); aspect-ratio: 10 / 7; --focus: 72% 40%; margin-bottom: 24px; }
+.enrich__side p { margin-top: 16px; }
+.enrich .actions { margin-top: 12px; }
+@media (min-width: 700px) {
+  .enrich__photo { grid-column: 1 / span 7; }
+  .enrich__side { grid-column: 8 / -1; }
+  .enrich__pebble { width: calc(60% - var(--gap) * 0.4); margin-bottom: 32px; } /* three of five columns */
+}
+@media (min-width: 1000px) {
+  .enrich__side { grid-column: 9 / -1; }
+  .enrich__pebble { width: calc(75% - var(--gap) / 4); } /* three of four columns */
+}
+
+/* ---------- Volunteer ---------- */
+
+.vol { padding-block: calc(var(--section) / 2) var(--section); }
+.vol .wrap { row-gap: 32px; align-items: center; }
+.vol__copy { grid-column: 1 / -1; }
+.vol__copy p { margin-top: 16px; }
+.vol__photo { grid-column: 1 / -1; aspect-ratio: 5 / 4; --focus: 50% 10%; }
+@media (min-width: 700px) {
+  .vol__copy { grid-column: 1 / span 6; }
+  .vol__photo { grid-column: 7 / -1; }
+}
+@media (min-width: 1000px) {
+  .vol__copy { grid-column: 1 / span 5; font-size: 1.125rem; }
+}
+
+/* ---------- The new home ---------- */
+
+.newhome { background: var(--ink); color: var(--on-deep); }
+.newhome__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 40%; }
+.newhome .wrap { row-gap: 24px; padding-block: 48px 64px; align-items: end; }
+.newhome__lead { grid-column: 1 / -1; }
+.newhome__lead .promise { margin-top: 16px; }
+.newhome__text { grid-column: 1 / -1; }
+.newhome .actions { margin-top: 20px; }
+.newhome .link { color: var(--on-deep); text-decoration-color: var(--rest); }
+@media (min-width: 700px) {
+  .newhome__photo img { aspect-ratio: 2 / 1; max-height: 86vh; object-position: 50% 30%; }
+  .newhome .wrap { padding-block: 72px 88px; }
+  .newhome__lead { grid-column: 1 / span 7; }
+  .newhome__lead .promise { margin-top: 20px; }
+  .newhome__text { grid-column: 8 / -1; }
+}
+@media (min-width: 1000px) {
+  .newhome__text { grid-column: 9 / -1; }
+}
+
+/* ---------- A parent's words ---------- */
+
+.words { padding-block: var(--section); }
+.words figure { grid-column: 1 / -1; }
+.words blockquote p { font-family: var(--serif); font-size: clamp(1.55rem, 3.5vw, 3.125rem); line-height: 1.2; text-wrap: balance; }
+.words figcaption { display: flex; align-items: center; gap: 12px; margin-top: 24px; font-weight: 700; }
+.words figcaption::before { content: ""; width: 22px; height: 15px; background: var(--heart); border-radius: var(--pebble); rotate: -8deg; }
+@media (min-width: 1000px) { .words figure { grid-column: 1 / span 10; } }
+
+/* ---------- Giving ---------- */
+
+.give { background: var(--rest); padding-block: var(--section); }
+.give .wrap { row-gap: 32px; align-items: center; }
+.give__photo { grid-column: 1 / -1; aspect-ratio: 1 / 1; --focus: 50% 52%; }
+.give__copy { grid-column: 1 / -1; }
+.give__copy p { margin-top: 16px; }
+@media (min-width: 700px) {
+  .give__photo { grid-column: 1 / span 5; }
+  .give__copy { grid-column: 7 / -1; }
+}
+@media (min-width: 1000px) { .give__copy { font-size: 1.125rem; } }
+
+/* ---------- Footer ---------- */
+
+.foot { background: var(--ink); color: var(--on-deep); font-size: 0.9375rem; padding-block: 56px 28px; }
+.foot .wrap { row-gap: 32px; }
+.foot a { color: var(--on-deep); text-underline-offset: 4px; }
+.foot__logo { grid-column: 1 / span 5; }
+.foot__logo img { width: 100%; max-width: 150px; }
+.foot__where { grid-column: 1 / -1; }
+.foot address { font-style: normal; font-family: var(--serif); font-size: 1.1875rem; line-height: 1.45; }
+.foot__where p { margin-top: 14px; max-width: 26em; }
+.foot__links { grid-column: span 6; list-style: none; margin: 0; padding: 0; }
+.foot__links a { display: inline-flex; align-items: center; min-height: 40px; font-weight: 600; text-decoration: none; }
+.foot__links a:hover { text-decoration: underline; }
+.foot__preview { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid rgb(255 255 255 / 0.28); font-size: 0.8125rem; }
+@media (min-width: 700px) {
+  .foot { padding-block: 72px 32px; }
+  .foot .wrap { row-gap: 48px; }
+  .foot__logo { grid-column: 1 / span 3; }
+  .foot__where { grid-column: 4 / span 5; }
+  .foot__links { grid-column: span 2; }
+}
+@media (min-width: 1000px) {
+  .foot__where { grid-column: 4 / span 4; }
+  .foot__links { grid-column: 9 / span 2; }
+  .foot__links + .foot__links { grid-column: 11 / span 2; }
+}
+
+/* ---------- Motion: things grow ----------
+   Two scroll-driven motions, both the same verb. A stone grows from a pebble to its
+   full size (the age groups), and the new building grows from a boulder to the full
+   width of the page. CSS only. Without support, or with reduced motion, the page
+   above is the whole page. Timelines are set in longhand so nothing resets them. */
+
+@keyframes grow { from { scale: 0.3; } to { scale: 1; } }
+
+@keyframes grow-pebble { 0% { scale: 0.3; } 30%, 100% { scale: 1; } }
+@keyframes grow-rock { 0%, 30% { scale: 0.221; } 62%, 100% { scale: 1; } }
+@keyframes grow-boulder { 0%, 62% { scale: 0.175; } 94%, 100% { scale: 1; } }
+@keyframes arrive-pebble { 0%, 4% { opacity: 0; } 24%, 100% { opacity: 1; } }
+@keyframes arrive-rock { 0%, 34% { opacity: 0; } 54%, 100% { opacity: 1; } }
+@keyframes arrive-boulder { 0%, 66% { opacity: 0; } 86%, 100% { opacity: 1; } }
+
+@keyframes home-grows {
+  from { clip-path: inset(10% 21% 10% 21% round 41% 59% 45% 55% / 56% 50% 50% 44%); }
+  to { clip-path: inset(0% 0% 0% 0% round 0% 0% 0% 0% / 0% 0% 0% 0%); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+
+    /* Each stone grows as it comes into view. */
+    .age .stone {
+      animation-name: grow;
+      animation-timing-function: ease-out;
+      animation-fill-mode: both;
+      animation-duration: auto;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+
+    /* On a wide, tall window the section holds still while the three grow in turn. */
+    @media (min-width: 1000px) and (min-height: 800px) {
+      .ages {
+        height: 250vh;
+        padding-block: 0;
+        view-timeline-name: --ages;
+        view-timeline-axis: block;
+      }
+      .ages__pin {
+        position: sticky;
+        top: var(--top-h);
+        height: calc(100vh - var(--top-h));
+        display: grid;
+        align-content: center;
+      }
+      .age .stone, .age .stone img, .age__text {
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-duration: auto;
+        animation-timeline: --ages;
+        animation-range: contain 0% contain 100%;
+      }
+      .age--pebble .stone { animation-name: grow-pebble; }
+      .age--rock .stone { animation-name: grow-rock; }
+      .age--boulder .stone { animation-name: grow-boulder; }
+      .age--pebble .stone img, .age--pebble .age__text { animation-name: arrive-pebble; }
+      .age--rock .stone img, .age--rock .age__text { animation-name: arrive-rock; }
+      .age--boulder .stone img, .age--boulder .age__text { animation-name: arrive-boulder; }
+    }
+
+    /* The new home grows from a boulder to the full width. */
+    .newhome__photo img {
+      animation-name: home-grows;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-duration: auto;
+      animation-timeline: view();
+      animation-range: entry 15% cover 50%;
+    }
+  }
+}
+
+/* Windows High Contrast and other forced-color modes: keep the shapes readable. */
+@media (forced-colors: active) {
+  .btn { border-color: ButtonText; }
+  .stone { background: Canvas; }
+}

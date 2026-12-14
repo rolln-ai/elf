@@ -1,0 +1,270 @@
+/* Respite Care, "Painted Edges" concept (opus-alt)
+   Role tokens: one color, one job. Contrast pairs are listed in README.md. */
+:root {
+  --paint: #AA384C;      /* crimson: the paint that leads. Hero and Donate bands, primary buttons on white */
+  --paper: #FFFFFF;      /* white: ground, and text on crimson or ink */
+  --ink: #1D495B;        /* teal-navy: all text on light grounds, the Enrichment band, the footer */
+  --relief: #D1E6D5;     /* mint: relief band (Volunteer) and nothing else */
+
+  --display: "Montserrat", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  --body: "Noto Serif", Georgia, "Times New Roman", serif;
+
+  --gutter: clamp(20px, 4.45vw, 64px);
+  --col-gap: clamp(16px, 1.7vw, 24px);
+  --edge-h: clamp(40px, 8.4vw, 120px);
+  --header-h: 84px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 16px); }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.125rem/1.6 var(--body);
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; }
+p { margin: 0 0 1em; }
+h1, h2 { margin: 0; font-family: var(--display); font-weight: 300; color: inherit; }
+
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--focus, var(--ink)); outline-offset: 3px; border-radius: 2px; }
+
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 50;
+  background: var(--ink); color: var(--paper); padding: 12px 18px;
+  font: 700 0.9375rem/1 var(--display); text-decoration: none;
+}
+.skip:focus { top: 12px; --focus: var(--paint); }
+
+/* One container, one 12-column grid, for every section */
+.wrap {
+  width: 100%;
+  max-width: calc(1312px + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+}
+.wrap > * { grid-column: 1 / -1; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--paper);
+  border-bottom: 1px solid rgba(29, 73, 91, 0.12);
+}
+.site-header .wrap { align-items: center; min-height: var(--header-h); }
+.brand { grid-column: 1 / span 3; display: inline-flex; align-self: center; width: fit-content; }
+.brand img { width: 190px; height: auto; }
+.header-actions {
+  grid-column: 4 / -1; justify-self: end;
+  display: flex; align-items: center; gap: clamp(16px, 2vw, 32px);
+  font: 600 0.9375rem/1 var(--display);
+}
+.header-actions nav ul { display: flex; gap: clamp(16px, 2vw, 28px); list-style: none; margin: 0; padding: 0; }
+.header-actions a { text-decoration: none; padding: 8px 0; }
+.header-actions nav a:hover, .header-actions .tel:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.header-actions .families { font-weight: 700; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; text-decoration-color: var(--paint); }
+.header-actions .tel { font-weight: 700; white-space: nowrap; }
+
+/* ---------- Buttons and links ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 28px;
+  font: 800 0.9375rem/1 var(--display); letter-spacing: 0.06em; text-transform: uppercase;
+  text-decoration: none;
+  /* a slightly hand-cut shape, like a swatch of paint */
+  border-radius: 4px 12px 6px 14px / 14px 5px 12px 4px;
+  transition: transform 0.15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn--paint { background: var(--paint); color: var(--paper); }
+.btn--paper { background: var(--paper); color: var(--paint); }
+.btn--ink { background: var(--ink); color: var(--paper); }
+.btn--paper-ink { background: var(--paper); color: var(--ink); }
+.site-header .btn { min-height: 44px; padding: 0 22px; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 28px; }
+.text-link {
+  font: 700 1rem/1.3 var(--display);
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px;
+}
+
+/* ---------- Painted edges ---------- */
+.edge {
+  position: absolute; left: 0; width: 100%; height: var(--edge-h);
+  display: block; pointer-events: none;
+  fill: currentColor;
+}
+.edge--up { bottom: calc(100% - 1px); }
+.edge--down { top: -1px; transform: scaleY(-1); z-index: 1; }
+
+/* ---------- Photos: full bleed, never cut into shapes ---------- */
+.photo { position: relative; margin: 0; overflow: clip; background: var(--ink); }
+.photo img { width: 100%; height: min(50vw, 720px); object-fit: cover; }
+
+/* ---------- Color bands ---------- */
+.band { position: relative; z-index: 2; }
+.band--paint { background: var(--paint); color: var(--paper); --focus: var(--paper); }
+.band--relief { background: var(--relief); color: var(--ink); --focus: var(--ink); }
+.band--ink { background: var(--ink); color: var(--paper); --focus: var(--paper); }
+.band--paper { background: var(--paper); color: var(--ink); --focus: var(--paint); }
+.band--paint .edge { color: var(--paint); }
+.band--relief .edge, .edge.c-relief { color: var(--relief); }
+.band--ink .edge, .edge.c-ink { color: var(--ink); }
+.band--paper .edge, .edge.c-paper { color: var(--paper); }
+.edge.c-paint { color: var(--paint); }
+
+.band > .wrap { padding-top: clamp(40px, 4.5vw, 64px); padding-bottom: clamp(64px, 7vw, 104px); align-items: start; }
+.band.has-next-edge > .wrap { padding-bottom: calc(var(--edge-h) + clamp(40px, 4vw, 64px)); }
+
+/* light and bold caps, the brand's heading voice */
+.lt { display: block; font-weight: 300; font-size: clamp(1.5rem, 2.9vw, 2.625rem); line-height: 1.12; letter-spacing: -0.01em; }
+.bd { display: block; font-weight: 800; text-transform: uppercase; line-height: 0.94; letter-spacing: -0.02em; }
+.bd span { display: block; }
+h2 .bd { font-size: clamp(2.25rem, 5.4vw, 4.75rem); margin-top: 0.08em; }
+
+.lede { font-size: clamp(1.125rem, 1.45vw, 1.3125rem); line-height: 1.55; }
+
+/* ---------- Hero ---------- */
+.hero .photo img { height: clamp(300px, min(39vw, calc(100svh - 410px)), 580px); object-position: 50% 40%; }
+.hero h1 { grid-column: 1 / span 8; grid-row: 1; }
+.hero h1 .lt { font-size: clamp(1.625rem, 3.1vw, 2.75rem); }
+.hero h1 .bd { font-size: clamp(3rem, 6vw, 5.375rem); margin: 0.08em 0 0.1em; }
+.hero h1 .bd span { display: inline; }
+.hero-copy { grid-column: 9 / -1; grid-row: 1; align-self: end; padding-bottom: 10px; }
+.hero-actions { grid-row: 2; margin-top: 24px; }
+.hero-copy .lede { margin-bottom: 0.6em; font-size: 1.1875rem; }
+.hero-copy .ages { font: 600 0.9375rem/1.4 var(--display); margin: 0; }
+.hero .band > .wrap { padding-top: clamp(16px, 2vw, 28px); }
+
+/* ---------- Care ---------- */
+.care h2 { grid-column: 1 / span 10; margin-bottom: clamp(28px, 3vw, 44px); }
+.care h2 .bd { color: var(--ink); }
+.care-body { grid-column: 1 / span 6; }
+.care-quote { grid-column: 8 / -1; margin: 0; padding-top: 4px; }
+.care-quote p {
+  font: 300 clamp(1.375rem, 2vw, 1.875rem)/1.35 var(--display);
+  margin: 0 0 18px; text-indent: -0.42em;
+}
+.care-quote footer { font: 800 0.875rem/1.3 var(--display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--paint); }
+.care-quote footer::before { content: ""; display: inline-block; width: 36px; height: 3px; background: var(--paint); vertical-align: middle; margin-right: 12px; border-radius: 2px; }
+
+/* ---------- Volunteer ---------- */
+.volunteer h2 { grid-column: 1 / span 7; }
+.volunteer-copy { grid-column: 8 / -1; padding-top: 6px; }
+.volunteer-copy .lede { font: 700 clamp(1.125rem, 1.5vw, 1.375rem)/1.35 var(--display); margin-bottom: 0.7em; }
+
+/* ---------- Enrichment ---------- */
+.enrichment h2 { grid-column: 1 / span 6; }
+.enrichment-copy { grid-column: 7 / -1; padding-top: 6px; }
+
+/* ---------- Donate ---------- */
+.donate h2 { grid-column: 1 / -1; }
+.donate h2 .bd { font-size: clamp(2rem, 3.7vw, 3.25rem); }
+.donate-copy { grid-column: 1 / span 6; margin-top: clamp(24px, 2.6vw, 36px); }
+.home-note { grid-column: 8 / -1; margin-top: clamp(24px, 2.6vw, 36px); border-top: 3px solid rgba(255, 255, 255, 0.9); padding-top: 18px; }
+.home-note .year { font: 800 1rem/1 var(--display); letter-spacing: 0.04em; margin: 0 0 10px; }
+.home-note p:not(.year) { font-size: 1.0625rem; }
+
+/* ---------- Footer ---------- */
+.site-footer { position: relative; z-index: 3; background: var(--ink); color: var(--paper); --focus: var(--paper); }
+.site-footer .edge { color: var(--ink); }
+.site-footer .wrap { align-items: start; padding-top: clamp(32px, 3vw, 48px); padding-bottom: 40px; row-gap: 32px; font-size: 1rem; }
+.foot-brand { grid-column: 1 / span 3; }
+.foot-brand img { width: 132px; height: auto; }
+.foot-contact { grid-column: 4 / span 3; font-style: normal; }
+.foot-contact a { font: 700 1.125rem/1.4 var(--display); }
+.foot-links { grid-column: 7 / span 3; list-style: none; margin: 0; padding: 0; columns: 2; column-gap: var(--col-gap); font: 600 0.9375rem/1 var(--display); }
+.foot-links li { margin-bottom: 14px; break-inside: avoid; }
+.foot-links a { text-decoration: none; }
+.foot-links a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.preview-note { grid-column: 10 / -1; font-size: 0.875rem; line-height: 1.5; }
+.preview-note strong { font-family: var(--display); }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1100px) {
+  .header-actions nav { display: none; }
+  .hero h1 { grid-column: 1 / -1; }
+  .hero-copy { grid-column: 1 / span 9; grid-row: 2; margin-top: 20px; }
+  .hero-actions { grid-row: 3; }
+  .care h2 { grid-column: 1 / -1; }
+  .care-body { grid-column: 1 / span 7; }
+  .care-quote { grid-column: 8 / -1; }
+  .volunteer h2, .enrichment h2, .donate h2 { grid-column: 1 / -1; }
+  .volunteer-copy, .enrichment-copy { grid-column: 1 / span 9; margin-top: 24px; }
+  .donate-copy { grid-column: 1 / span 7; }
+  .home-note { grid-column: 8 / -1; }
+  .foot-brand { grid-column: 1 / span 4; }
+  .foot-contact { grid-column: 5 / span 4; }
+  .foot-links { grid-column: 9 / -1; columns: 1; }
+  .preview-note { grid-column: 1 / -1; }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 767px) {
+  :root { --header-h: 64px; }
+  .brand { grid-column: 1 / span 5; }
+  .brand img { width: 124px; }
+  .header-actions { grid-column: 6 / -1; gap: 14px; font-size: 0.875rem; }
+  .header-actions .tel { display: none; }
+  .site-header .btn { min-height: 40px; padding: 0 16px; font-size: 0.8125rem; }
+  .wrap > *:not(.brand):not(.header-actions), .hero h1, .hero-copy, .care h2, .care-body, .care-quote,
+  .volunteer h2, .volunteer-copy, .enrichment h2, .enrichment-copy,
+  .donate h2, .donate-copy, .home-note,
+  .foot-brand, .foot-contact, .foot-links, .preview-note { grid-column: 1 / -1; }
+  .photo img, .photo--horse img, .photo--tractor img { height: auto; aspect-ratio: 4 / 3; }
+  .hero .photo img { aspect-ratio: 3 / 2; height: auto; object-position: 18% 50%; }
+  .hero h1 .bd span { display: block; }
+  .hero-copy { margin-top: 16px; }
+  .care-quote { margin-top: 36px; }
+  .foot-links { columns: 2; }
+  .btn { width: 100%; }
+  .site-header .btn { width: auto; }
+  .actions { gap: 16px 24px; }
+  .hero .actions .text-link { font-size: 1.0625rem; }
+}
+
+/* Per-photo focus points, so no painted edge ever lands on a face */
+.photo--horse img { height: auto; aspect-ratio: 2000 / 1150; }
+.photo--tractor img { height: auto; aspect-ratio: 2000 / 972; }
+.photo--wild img { object-position: 55% 18%; }
+@media (max-width: 767px) {
+  .photo--horse img { object-position: 47% 0%; }
+  .photo--wild img { object-position: 56% 12%; }
+  .photo--tractor img { object-position: 44% 40%; }
+}
+
+/* ---------- The one motion: a painted edge draws itself across the page, one brush pass ---------- */
+@property --pass {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 110%;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .edge--draw {
+      -webkit-mask-image: linear-gradient(90deg, #000 var(--pass), transparent calc(var(--pass) + 7%));
+      mask-image: linear-gradient(90deg, #000 var(--pass), transparent calc(var(--pass) + 7%));
+      animation: brush-pass linear both;
+    }
+    html .edge--draw {
+      animation-timeline: view();
+      animation-range: entry 0% cover 48%;
+    }
+    @keyframes brush-pass {
+      from { --pass: -8%; }
+      to { --pass: 110%; }
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .edge { display: none; }
+  .btn { border: 2px solid ButtonText; }
+}

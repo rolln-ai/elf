@@ -1,0 +1,20 @@
+---
+import Page from '../layouts/Page.astro';
+import Section from '../components/Section.astro';
+import ColumnPhoto from '../components/ColumnPhoto.astro';
+import { site } from '../lib/site';
+---
+<Page title="Respite Care Luncheon" lead="Thank you for a record" bold="Respite Care Luncheon" description="Over 420 guests attended the Respite Care Luncheon on April 30, 2026 at Embassy Suites Loveland, raising more than $545,000. Watch the mission video."
+  tone="relief" lede="Over 420 guests attended the Respite Care Luncheon on April 30, 2026 at the Embassy Suites Loveland.">
+  <Fragment slot="intro"><p>An inspiring mission video was shown that highlighted the impact Respite Care has made on two families and their children’s lives. Additionally, two parents shared moving testimonies about their families’ experiences with Respite Care.</p></Fragment>
+  <Fragment slot="actions"><a class="btn" href="https://www.youtube.com/watch?v=hIVbEsmWpFk">Watch the mission video</a><a class="text-link" href={site.links.donate}>Donate</a></Fragment>
+  <Section id="raised" tone="paper" lead="More than" title="$545,000 raised">
+    <ColumnPhoto name="day-camp-hug" />
+    <p>Including contributions, multiple-year pledges, sponsorships, and a generous leadership gift, the event raised more than $545,000! These funds will go directly toward sustaining Respite Care’s mission of providing specialized care for children with developmental disabilities in Northern Colorado, providing peace of mind and respite for the entire family.</p>
+    <p>The Luncheon would not have been possible without the Respite families who shared their stories, our event speakers, sponsors, leadership gift donors, Respite Giving Society members, table hosts, guests, Sustainable Funding Committee, Board of Directors, staff, and volunteers. Thank you to the Reisman Family. We are so grateful for our community of strength and the support that allows Respite Care to continue providing this essential resource in Northern Colorado.</p>
+  </Section>
+  <Section id="watch" tone="paint" lead="Weren’t able to" title="join us?">
+    <p>The mission video is available to watch on our YouTube channel now.</p>
+    <div class="actions"><a class="btn" href="https://www.youtube.com/watch?v=hIVbEsmWpFk">Watch on YouTube</a><a class="text-link" href="/donate">Support our mission</a></div>
+  </Section>
+</Page>

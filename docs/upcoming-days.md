@@ -18,7 +18,7 @@ Each line comes from the organization's own site, and every URL loaded (HTTP 200
 | --- | --- | --- | --- |
 | The Matthews House | Fort Collins | https://www.thematthewshouse.org/ | "Empowering youth and families through connection, self-efficacy and independence," with youth, family, and caregiving programs (/about-us/). |
 | Ensight Skills Center | Fort Collins | https://ensightskills.org/ | Its mission: "To provide people with low vision the services and resources that empower independent and productive living" (home page). |
-| *Alternate:* Respite Care | Timnath (Fort Collins area) | https://respitecareinc.org/ | "Specialized care for children with developmental disabilities" (home page). |
+| Respite Care | Timnath (Fort Collins area) | https://respitecareinc.org/ | "Specialized care for children with developmental disabilities" (home page). **Started Dec 12, 2026 (Day 12)** |
 
 ## Boulder
 

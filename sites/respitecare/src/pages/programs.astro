@@ -1,0 +1,24 @@
+---
+import Page from '../layouts/Page.astro';
+import Section from '../components/Section.astro';
+import PhotoBand from '../components/PhotoBand.astro';
+import { site, programs } from '../lib/site';
+const tones = ['relief', 'paper', 'ink'] as const;
+---
+<Page title="Age groups" lead="Pebbles, Rocks, and Boulders:" bold="age groups" description="Respite Care’s three age groups: Pebbles (Early Childhood), Rocks (the School-Age Program, ages 6 to 12), and Boulders (the Teen Program, ages 13 to 18)."
+  photo="day-camp-two-friends" pos="50% 0%" tone="paint" lede={programs.intro}>
+  {programs.groups.map((g, i) => (
+    <>
+      {i > 0 && g.photo && <PhotoBand name={g.photo} above={tones[i - 1]} />}
+      <Section id={g.id} tone={tones[i % 3]} lead={`${g.name}:`} title={g.program} draw={i > 0 && !!g.photo}>
+        {g.ages && <p class="lede">{g.ages}</p>}
+        <p>{g.text}</p>
+        {g.subgroups.length > 0 && <ul class="tags">{g.subgroups.map((s) => <li>{s}</li>)}</ul>}
+      </Section>
+    </>
+  ))}
+  <Section id="next" tone="paper" lead="Every age," title="every day">
+    <p class="lede">{site.ages}</p>
+    <div class="actions"><a class="btn" href="/new-families">Start as a new family</a><a class="text-link" href="/activities">See activities</a></div>
+  </Section>
+</Page>

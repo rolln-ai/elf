@@ -1,0 +1,23 @@
+---
+import Page from '../layouts/Page.astro';
+import Section from '../components/Section.astro';
+import { site, tel, say } from '../lib/site';
+// The parents' words are quoted exactly as the old page has them. The ones
+// that use a double hyphen for a dash are left out rather than changed.
+const quotes = [
+  'My son loves (looooooves) Respite Care. And they have been a great gift in our lives from day one. I can’t imagine what I would have done for childcare without Respite Care.',
+  'With Respite Care I am able to work full time and get classes done for my nursing degree. I am confident that my son receives the best care without me present.',
+  'I don’t know what else to say other than Respite Care is a gift, and is helping our family be as healthy as it can be. We have never been this happy, and I know it’s because of Respite Care.',
+  'A life changer. As much or more of a benefit to my son more than it was for me. Respite Care allowed us to be a family with a chance for all kids to have parent time and attention. Thank you!',
+];
+---
+<Page title="Thank you for your gift" bold="Thank you" description="Thank you for your gift to Respite Care. You will receive a receipt and tax documentation for your donation in the mail." noindex
+  photo="football-volunteer-bubbles" pos="50% 18%" tone="paint" lede="Your gift has been processed. We truly appreciate your support.">
+  <Fragment slot="intro"><p>You will receive a receipt and tax documentation for your donation in the mail. If you have any questions about your contribution, please contact Respite Care at <a href={tel(site.phone, site.donationsExt)}>{say(site.phone)}</a>.</p></Fragment>
+  <Section id="parents" tone="paper" lead="What your gift means," title="in parents’ words">
+    <ul class="items">
+      {quotes.map((q) => <li><blockquote class="quote"><p>“{q}”</p><footer>Respite Care parent</footer></blockquote></li>)}
+    </ul>
+    <div class="actions"><a class="btn" href="/">Back to home</a><a class="text-link" href="/our-financials">See our impact</a></div>
+  </Section>
+</Page>

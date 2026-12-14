@@ -1,0 +1,37 @@
+---
+import Page from '../layouts/Page.astro';
+import Section from '../components/Section.astro';
+import PhotoBand from '../components/PhotoBand.astro';
+import OrgForm from '../components/OrgForm.astro';
+import { site } from '../lib/site';
+---
+<Page title="Hugman Award nominations" lead="Recognize someone who makes a difference:" bold="Hugman Award" description="Nominate a Respite Care staff member for a Hugman Award. Nominations are accepted year-round and reviewed quarterly."
+  photo="hike-wheelchair-staff" pos="50% 30%" tone="paint"
+  lede="Every day, the staff at Respite Care go above and beyond to provide compassionate care, create meaningful connections, and make a lasting impact on the children and families we serve. Their kindness, patience, dedication, and heart deserve to be celebrated.">
+  <Fragment slot="actions"><a class="btn" href={site.links.hugmanForm}>Nominate a staff member</a></Fragment>
+
+  <Section id="about" tone="paper" lead="Why" title="the award">
+    <p>The Hugman Award was created to recognize team members who embody the mission and values of Respite Care through exceptional service and extraordinary care. If a staff member has made a difference in your family’s life, we invite you to share your story by submitting a nomination.</p>
+    <h3>Who can be nominated?</h3>
+    <p>Any current Respite Care staff member is eligible to receive a Hugman Award. Nominations may be submitted by parents and guardians, family members, volunteers, caregivers, and community members.</p>
+    <h3>What makes someone a Hugman Award recipient?</h3>
+    <p>Hugman Award recipients are individuals who consistently demonstrate compassion, kindness, professionalism, and a commitment to enriching the lives of the children and families they serve. Maybe they:</p>
+    <ul>
+      <li>Made your child feel safe, welcomed, and valued.</li>
+      <li>Went above and beyond during a difficult time.</li>
+      <li>Built a meaningful relationship with your family.</li>
+      <li>Showed extraordinary patience, creativity, or compassion.</li>
+      <li>Made a lasting impact that you’ll never forget.</li>
+    </ul>
+  </Section>
+
+  <Section id="how" tone="relief" lead="How it" title="works">
+    <p>Nominations are accepted year-round and reviewed quarterly. Our Organizational Support Committee will carefully review each nomination and select one or more recipients whose stories best reflect the spirit of the Hugman Award.</p>
+    <p>Every staff member who is nominated for a Hugman Award will receive a copy of their nomination. Recipients are honored at a staff meeting or organization-wide event, where they are presented with the Hugman Award, receive a Hugman Award pin to proudly wear on their staff badge, and are awarded a monetary bonus in recognition of the positive impact they have made on Respite Care.</p>
+    <OrgForm href={site.links.hugmanForm} label="Nominate a staff member">
+      <h3>Submit your nomination</h3>
+      <p>The more details you can share about your experience, the better. Your story helps us recognize the extraordinary work our staff do each and every day.</p>
+    </OrgForm>
+    <p>Thank you for helping us celebrate the people who make Respite Care such a special place.</p>
+  </Section>
+</Page>

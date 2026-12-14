@@ -1,0 +1,24 @@
+---
+import Page from '../layouts/Page.astro';
+import Section from '../components/Section.astro';
+import ColumnPhoto from '../components/ColumnPhoto.astro';
+import { site, tel, say, mail } from '../lib/site';
+const grantors = ['Anschutz', 'AV Hunter Trust', 'Church & Dwight', 'City of Fort Collins', 'City of Loveland', 'Daniel’s Fund', 'HP Foundation', 'NoCo CARES', 'Nordson Corporation Foundation', 'Roy & Gloria Dinsdale Foundation', 'SCHEELS Foundation', 'The Weld Trust', 'UCHealth'];
+---
+<Page title="Respite Giving Society" lead="A five-year promise:" bold="Respite Giving Society" description="Members of the Respite Giving Society pledge $1,000 or more a year for five years, the sustainable funding that keeps Respite Care’s care going."
+  tone="paint" lede="Members of the Respite Giving Society have made a pledge to contribute $1,000 or more per year for a span of five years.">
+  <Fragment slot="actions"><a class="btn" href={mail(site.emails.giving)}>Join: email Kaitlin</a><a class="text-link" href={tel(site.phone)}>Call {say(site.phone)}</a></Fragment>
+  <Section id="why" tone="paper" lead="Why it" title="matters">
+    <ColumnPhoto name="wilderness-camp-group" />
+    <p>The Respite Giving Society is an opportunity for donors to make a long-term commitment to our organization. Sustainable funding is what allows us continue to do what we do year after year.</p>
+    <p>We are incredibly grateful to our current giving society members. Your commitment helps kids learn and grow in a safe environment and also provides parents with much needed rest. The Respite Giving Society helps us continue our mission of serving families in Northern Colorado.</p>
+    <p>Members enjoy special perks, including an Insider Newsletter, invitations to social Insider Events, and more.</p>
+    <p>If you have any questions concerning the Respite Giving Society or would like to join, please contact Kaitlin Bjork at <a href={mail(site.emails.giving)}>{site.emails.giving}</a> or call <a href={tel(site.phone)}>{say(site.phone)}</a>.</p>
+  </Section>
+  <Section id="partners" tone="relief" lead="With thanks to our" title="community partners">
+    <p>We are grateful to our Community Partners whose generous grant support helps to make Respite Care’s mission possible. These organizations play a vital role in providing exceptional care for children with developmental disabilities and supporting their families.</p>
+    <h3>Major grantors, 2024-25</h3>
+    <ul class="two-col tags">{grantors.map((g) => <li>{g}</li>)}</ul>
+    <p class="source">From the <a href="/our-financials">2024-25 Impact Report</a>.</p>
+  </Section>
+</Page>

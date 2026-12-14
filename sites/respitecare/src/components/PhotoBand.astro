@@ -1,0 +1,15 @@
+---
+// A full-bleed photo between two bands. The band above hangs its color over
+// the photo's top edge; the band below paints itself up into the photo (that
+// band's edge is the one that draws). Never cut into shapes.
+import Photo from './Photo.astro';
+import Edge from './Edge.astro';
+import { pick } from '../lib/pick';
+interface Props { name: string; above: 'paper' | 'relief' | 'paint' | 'ink'; pos?: string; posPhone?: string; class?: string; edge?: string }
+const { name, above, pos, posPhone, class: cls, edge } = Astro.props;
+const shape = edge ?? pick('photo', 8, Astro.url.pathname + name);
+---
+<figure class:list={['photo', cls]}>
+  <Edge name={shape} dir="down" color={above} />
+  <Photo name={name} pos={pos} posPhone={posPhone} />
+</figure>

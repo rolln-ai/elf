@@ -1,0 +1,27 @@
+---
+import Page from '../layouts/Page.astro';
+import Section from '../components/Section.astro';
+import ColumnPhoto from '../components/ColumnPhoto.astro';
+import { site } from '../lib/site';
+---
+<Page title="Child Care Contribution Tax Credit" lead="Give more for less:" bold="the tax credit" description="Financial donations to Respite Care qualify for the 50% Colorado Child Care Contribution Tax Credit. See an example of the after-tax cost of a $1,000 gift."
+  tone="paint" lede="Financial donations to Respite Care qualify for the 50% Colorado Child Care Contribution Tax Credit.">
+  <Fragment slot="actions"><a class="btn" href={site.links.donate}>Donate now</a><a class="text-link" href="https://tax.colorado.gov/income-tax-topics-child-care-contribution-credit">Read about the credit</a></Fragment>
+  <Section id="example" tone="paper" lead="An" title="example">
+    <ColumnPhoto name="katies-garden-group" />
+    <h3>Taxpayer in the 24% tax bracket</h3>
+    <dl class="facts">
+      <div><dt>Contribution amount</dt><dd>$1,000</dd></div>
+      <div><dt>Federal tax savings</dt><dd>$120</dd></div>
+      <div><dt>State tax savings</dt><dd>$23</dd></div>
+      <div><dt>State tax credit</dt><dd>$500</dd></div>
+      <div><dt>After-tax net out-of-pocket cost</dt><dd><b>$357</b></dd></div>
+    </dl>
+    <p>Example provided by Toby Clary, CPA, Soukup, Bush &amp; Associates.</p>
+    <p class="source">Figures are for example purposes only. Actual numbers may vary based on individual finances. Should you have questions about how the tax credit will impact you, please consult your tax advisor.</p>
+  </Section>
+  <Section id="who" tone="relief" lead="Who" title="qualifies">
+    <p>Eligible donors may include individuals, estates, trusts, partnerships, and corporations. Only monetary donations qualify for this credit; donations of stock or securities do not. Because every tax situation is unique, we encourage you to consult your tax advisor for guidance.</p>
+    <div class="actions"><a class="btn" href={site.links.donate}>Donate now</a><a class="text-link" href="/donate">Other ways to give</a></div>
+  </Section>
+</Page>

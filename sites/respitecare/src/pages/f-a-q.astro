@@ -1,0 +1,33 @@
+---
+import Page from '../layouts/Page.astro';
+import Section from '../components/Section.astro';
+import { site, tel, say } from '../lib/site';
+const faq = [
+  { q: 'What age group do you serve?', a: ['Respite Care provides care for children ages 6 weeks old to 18 years old with developmental disabilities in Northern Colorado.'] },
+  { q: 'How does a child qualify for services?', a: ['Children who qualify for services at Respite Care have developmental disabilities, and require specialized care that is not typically provided by standard child care organizations.'], call: true },
+  { q: 'What does Respite Care cost?', a: ['Hourly rates are determined with a sliding fee scale. Each family’s rate will be determined based on their annual income. Each year, families complete update paperwork including financial information and any changes with their child’s care needs.', 'Respite Care accepts Colorado Child Care Assistance Program (CCCAP), FSSP Funds, and other voucher programs.'] },
+  { q: 'Does Respite Care accept Medicaid waivers (such as the Child Extensive Support CES Waiver)?', a: ['Respite Care accepts Medicaid for overnight care. At this time, Medicaid is not available for care hours during the day.'] },
+  { q: 'What are Respite Care’s operating hours?', a: ['Respite Care is designed to fit the various needs of families, therefore, we provide care during the day, including before and after school care, evenings, weekends, and overnights.', site.adminHours] },
+  { q: 'Can you provide care in my house?', a: ['No, Respite Care does not send staff to your home. Our care is provided in our beautiful building in Timnath, where children engage in structured activities alongside their peers.'] },
+  { q: 'How do I enroll my child?', a: ['Fill out our prospective family form to be contacted by our Child Care Manager to discuss an intake.'], form: true },
+];
+---
+<Page title="FAQ" lead="Questions and" bold="answers" description="Answers to families’ questions about Respite Care: the ages we serve, who qualifies, cost and Medicaid, hours, where care happens, and how to enroll."
+  photo="volunteer-tricycle" pos="50% 48%" tone="paint">
+  <Section id="faq" tone="paper" lead="Families" title="ask us" stack>
+    <ul class="items">
+      {faq.map((f) => (
+        <li>
+          <h3>{f.q}</h3>
+          {f.a.map((p) => <p>{p}</p>)}
+          {f.call && <p>To discuss qualification, contact our child care manager at <a href={tel(site.phone, site.familyExt)}>{say(site.phone)}</a> or complete our <a href={site.links.newFamiliesForm}>prospective families form</a>.</p>}
+          {f.form && <p><a class="text-link" href={site.links.newFamiliesForm}>Prospective Families form (Respite Care’s Google Form)</a></p>}
+        </li>
+      ))}
+    </ul>
+  </Section>
+  <Section id="next" tone="relief" lead="Start as a" title="new family">
+    <p>New families start with the Prospective Families form, and our Child Care Manager will be in touch to discuss an intake.</p>
+    <div class="actions"><a class="btn" href="/new-families">Start as a new family</a><a class="text-link" href={site.links.tours}>Take a tour</a></div>
+  </Section>
+</Page>

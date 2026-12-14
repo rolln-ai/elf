@@ -1,0 +1,49 @@
+/* Respite Care: color tokens.
+   The four brand colors come from the org's own site and logo (brief section 5).
+   Components use only the role tokens below them: one color, one job.
+   scripts/contrast.mjs reads this file, checks every pair the CSS uses, and
+   fails the build below 4.5:1 for text or 3:1 for marks. The comment on each
+   role line is its job. Slate blue (#7B92AC) is not used: white on it is only
+   3.2:1, and the site doesn't need a fifth color. */
+:root {
+  --crimson: #AA384C;
+  --crimson-deep: #8E2B3D;
+  --navy: #1D495B;
+  --navy-deep: #133545;
+  --mint: #D1E6D5;
+  --white: #FFFFFF;
+  --mist: #DCE4E7;
+
+  --text: var(--navy); /* all text on white and mint grounds */
+  --text-on-color: var(--white); /* all text on crimson and navy grounds */
+  --ground: var(--white); /* paper: the page ground, the header, and white bands */
+  --ground-relief: var(--mint); /* relief bands (Volunteer and the quieter inner sections), always with navy text */
+  --ground-paint: var(--crimson); /* the paint that leads: the home hero band, Donate bands, and family and giving title bands */
+  --ground-ink: var(--navy); /* the enrichment band, activity bands, and the footer */
+  --accent: var(--crimson); /* the quote attribution, its rule, and link underlines on white and mint */
+  --action: var(--crimson); /* solid buttons on white (Donate in the header, the main action in a white band) */
+  --action-hover: var(--crimson-deep); /* that button on hover */
+  --action-ink: var(--navy); /* solid buttons on mint, and second buttons on white */
+  --action-ink-hover: var(--navy-deep); /* that button on hover */
+  --action-text: var(--white); /* the label on crimson and navy buttons */
+  --action-on-color: var(--white); /* solid buttons on crimson and navy bands */
+  --action-on-color-text: var(--crimson); /* the label on a white button on crimson */
+  --action-on-color-text-ink: var(--navy); /* the label on a white button on navy */
+  --focus: var(--navy); /* the focus ring on white and mint */
+  --focus-on-color: var(--white); /* the focus ring on crimson and navy */
+  --rule: var(--navy); /* rules between list items and the menu's group rules, on white and mint */
+  --rule-on-color: var(--white); /* rules on crimson and navy */
+  --hairline: var(--mist); /* the line under the white header (decorative) */
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --ground-paint: var(--crimson-deep);
+    --accent: var(--crimson-deep);
+    --action: var(--crimson-deep);
+    --action-hover: var(--navy-deep);
+    --action-on-color-text: var(--crimson-deep);
+    --ground-ink: var(--navy-deep);
+    --hairline: var(--navy);
+  }
+}

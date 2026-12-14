@@ -1,0 +1,16 @@
+---
+// Where the old site had a form. This site never collects anything: it sends
+// people to Respite Care's own form (named as theirs), or to the phone. The
+// page's own words go in the slot. HANDOFF.md, "Forms and embeds."
+import { site, tel, say } from '../lib/site';
+interface Props { href?: string; label: string; host?: string; ext?: string }
+const { href, label, host = 'Google Forms', ext } = Astro.props;
+---
+<div class="note">
+  <slot />
+  <div class="actions">
+    {href ? <a class="btn btn--ink" href={href}>{label}</a> : <a class="btn btn--ink" href={tel(site.phone, ext)}>{label}</a>}
+    {href && <a class="text-link" href={tel(site.phone, ext)}>Or call {say(site.phone)}{ext ? `, extension ${ext}` : ''}</a>}
+  </div>
+  {href && <p class="form-host">This is Respite Care’s own form, on {host}.</p>}
+</div>

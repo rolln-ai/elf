@@ -1,0 +1,292 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^.+\\.vercel\\.app$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^respitecare\\.elf\\.rolln\\.ai$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "missing": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?respitecareinc\\.org$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/boardofdirectors",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), usb=(), browsing-topics=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        }
+      ]
+    },
+    {
+      "source": "/((?!admin(?:/|$)|api/(?:auth|callback)(?:/|$)|media/uploads/).*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        }
+      ],
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?respitecareinc\\.org$"
+        }
+      ]
+    },
+    {
+      "source": "/((?!admin(?:/|$)|api/(?:auth|callback)(?:/|$)|media/uploads/).*)",
+      "missing": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?respitecareinc\\.org$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/media/uploads/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox"
+        }
+      ]
+    },
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com https://*.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://api.github.com https://github.com; frame-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/js/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(img/.*|og(?:-[a-z-]+)?\\.jpg|apple-touch-icon\\.png|favicon-32\\.png|icon-512\\.png)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/anastasiaabshiredonation{/}?",
+      "destination": "/anastasia-abshire-memorial",
+      "statusCode": 301
+    },
+    {
+      "source": "/ball-2026-confirmation{/}?",
+      "destination": "/respiteball",
+      "statusCode": 301
+    },
+    {
+      "source": "/ball-2026-ticket-purchase-form{/}?",
+      "destination": "/respiteball",
+      "statusCode": 301
+    },
+    {
+      "source": "/ball-registration{/}?",
+      "destination": "/respiteball",
+      "statusCode": 301
+    },
+    {
+      "source": "/building-updates{/}?",
+      "destination": "/our-home",
+      "statusCode": 301
+    },
+    {
+      "source": "/capital-campaign-donation-form{/}?",
+      "destination": "/campaign",
+      "statusCode": 301
+    },
+    {
+      "source": "/capital-campaign-pledge-form{/}?",
+      "destination": "/campaign",
+      "statusCode": 301
+    },
+    {
+      "source": "/cathy-markley-memorial-donate{/}?",
+      "destination": "/cathymarkley-memorial",
+      "statusCode": 301
+    },
+    {
+      "source": "/construction-updates{/}?",
+      "destination": "/our-home",
+      "statusCode": 301
+    },
+    {
+      "source": "/donateluncheon22{/}?",
+      "destination": "/donate",
+      "statusCode": 301
+    },
+    {
+      "source": "/group-volunteer-portal{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/lunch{/}?",
+      "destination": "/luncheon",
+      "statusCode": 301
+    },
+    {
+      "source": "/opportunity{/}?",
+      "destination": "/activities",
+      "statusCode": 301
+    },
+    {
+      "source": "/rallyhood{/}?",
+      "destination": "/family-portal",
+      "statusCode": 301
+    },
+    {
+      "source": "/respiteball-virtual{/}?",
+      "destination": "/respiteball",
+      "statusCode": 301
+    },
+    {
+      "source": "/sponsor-registration{/}?",
+      "destination": "/respiteball",
+      "statusCode": 301
+    },
+    {
+      "source": "/van-drive{/}?",
+      "destination": "/donate",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2026/12/Respite-Care-Digital-Brochure-4.pdf{/}?",
+      "destination": "/specialized-care",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2026/09/24-25-Impact-Report.pdf{/}?",
+      "destination": "/our-financials",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/2024/01/RC-Gift-Acceptance-Policy-9.25.23.pdf{/}?",
+      "destination": "/donate",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-involved/volunteer{/}?",
+      "destination": "/volunteer",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-involved/tour{/}?",
+      "destination": "/tour",
+      "statusCode": 301
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+---
+// Every inner page: the home page's first screen at a smaller scale (photos
+// uncovered above the porch signboard), then the page's sections on the same
+// grid, closing on a slim strip of the valley drawing.
+import Base from './Base.astro';
+import Photo from '../components/Photo.astro';
+import Seal from '../components/Seal.astro';
+import { inline } from '../lib/text';
+
+interface Props {
+  title: string; description: string; heading: string; lede?: string;
+  crumb?: { label: string; href: string };
+  photos?: string[];
+  /** A program's round seal, shown on a plate beside its photo. */
+  seal?: string;
+  /** True when the page fills the signboard's right side (slot "side"). */
+  side?: boolean;
+  ld?: Record<string, unknown>[];
+}
+const { title, description, heading, lede, crumb, photos = [], seal, side = false, ld } = Astro.props;
+const [first, second] = photos;
+---
+<Base title={title} description={description} ld={ld}>
+  <div class="page-head">
+    {first && (
+      <div class="frame page-photos">
+        <Photo name={first} frame={second || seal ? 'first' : 'only'} priority sizes={second || seal ? '(min-width: 57rem) 56vw, 92vw' : '92vw'} />
+        {second && <Photo name={second} frame="second" priority sizes="(min-width: 57rem) 40vw, 1px" />}
+        {!second && seal && <div class="seal-plate"><Seal name={seal} size={300} class="" priority /></div>}
+      </div>
+    )}
+    <div class="frame">
+      <div class:list={['board on-dark', { solo: !side }]}>
+        <div class="board-main">
+          {crumb && <p class="crumb"><a href={crumb.href}>{crumb.label}</a></p>}
+          <h1>{heading}</h1>
+          {lede && <p class="board-lead" set:html={inline(lede, `${title}: lede`)} />}
+        </div>
+        {side && <div class="board-side"><slot name="side" /></div>}
+      </div>
+    </div>
+  </div>
+  <div class="page-body">
+    <slot />
+  </div>
+  <div class="ground-strip print" slot="close" aria-hidden="true">
+    <img class="land" src="/img/valley.svg" alt="" width="1440" height="226" loading="lazy" />
+  </div>
+</Base>

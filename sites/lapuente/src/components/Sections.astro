@@ -1,0 +1,199 @@
+---
+// Draws a page's sections (src/content.config.ts). Most are a heading beside
+// its text. The rest are lists that read top to bottom: quotes that stand
+// alone, the gift band, a list of pages, the pantries, the leadership
+// directory, the timeline, and the newsletters.
+import type { Section } from '../content.config';
+import Blocks from './Blocks.astro';
+import Photo from './Photo.astro';
+import { inline } from '../lib/text';
+import { tel, mail } from '../lib/site';
+import pantryFile from '../content/settings/pantries.json';
+import staffFile from '../content/settings/staff.json';
+import newsFile from '../content/settings/newsletters.json';
+import { mustBe } from '../lib/links';
+
+interface Gift { amount: string; text: string }
+interface Props {
+  sections: Section[];
+  where: string;
+  /** For a program's gift band: its gift amounts, tax note, wish list, and photo. */
+  give?: { gifts: Gift[]; taxNote?: string; photo?: string };
+}
+const { sections, where, give } = Astro.props;
+const t = (s: string) => inline(s, where);
+for (const issue of newsFile.issues) mustBe('document', issue.href, `newsletters.json: ${issue.label}`);
+const key = (s: Section, i: number) => s.id ?? `part-${i + 1}`;
+---
+{sections.map((s, i) => {
+  const id = key(s, i);
+  const hid = `${id}-heading`;
+  switch (s.kind) {
+    case 'quotes':
+      return (
+        <div class="section" id={s.id}>
+          <div class:list={['frame', { split: s.heading }]}>
+            {s.heading && (
+              <div class="split-head">
+                <h2>{s.heading}</h2>
+                {s.sub && <p>{s.sub}</p>}
+              </div>
+            )}
+            <div class="quotes">
+              {s.blocks.map((b) => b.type === 'quote' && (
+                <figure class="quote small">
+                  <blockquote lang={b.lang}><p set:html={`“${t(b.text)}”`} /></blockquote>
+                  {b.by && <figcaption>{b.by}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    case 'give':
+      return (
+        <section class="band band-give on-dark" id={s.id} aria-labelledby={hid}>
+          <div class="frame">
+            <div class="band-copy">
+              <h2 id={hid}>{s.heading}</h2>
+              {s.blocks.map((b) => b.type === 'p' && <p class="band-lead" set:html={t(b.text)} />)}
+              {give && give.gifts.length > 0 && (
+                <dl class="gifts">
+                  {give.gifts.map((g) => (
+                    <div class="gift">
+                      <dt>{g.amount}</dt>
+                      <dd>{g.text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              {give?.taxNote && <p class="tax-note">{give.taxNote}</p>}
+              <div class="band-actions">
+                <a class="btn btn-gold" href="/donate">Donate</a>
+                <div class="text-links">
+                  <a class="link-on-dark" href="/support-us/tax-credits">Tax credits</a>
+                  <a class="link-on-dark" href="/support-us/in-kind-donations">Needs list</a>
+                </div>
+              </div>
+            </div>
+            {give?.photo && <Photo name={give.photo} frame="band-photo" sizes="(min-width: 68rem) 45vw, 92vw" />}
+          </div>
+        </section>
+      );
+    case 'hub':
+      return (
+        <div class="section" id={s.id}>
+          <div class="frame">
+            <ul class="rows">
+              {s.items.map((item) => (
+                <li class="row two">
+                  <h2><a href={item.href}>{item.title}</a></h2>
+                  <p>{item.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      );
+    case 'pantries':
+      return (
+        <section class="section" id={s.id} aria-labelledby={hid}>
+          <div class="frame">
+            <div class="section-intro">
+              <h2 id={hid}>{s.heading}</h2>
+              {s.sub && <p>{s.sub}</p>}
+            </div>
+            <ul class="rows">
+              {pantryFile.pantries.map((p) => (
+                <li class="row compact">
+                  <h3>{p.town}</h3>
+                  <div>
+                    <p>{p.address}</p>
+                    {p.phones.map((n) => <p><a class="row-phone" href={tel(n)} aria-label={`Call the ${p.town} pantry, ${n}`}>{n}</a></p>)}
+                  </div>
+                  <div>
+                    <p><strong>{p.hours}</strong></p>
+                    {p.note && <p>{p.note}</p>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      );
+    case 'people':
+      return (
+        <section class="section" id={s.id} aria-labelledby={hid}>
+          <div class="frame split">
+            <div class="split-head">
+              <h2 id={hid}>{s.heading}</h2>
+              {s.sub && <p>{s.sub}</p>}
+            </div>
+            <div class="split-body">
+              <ul class="people">
+                {staffFile.people.map((p) => (
+                  <li>
+                    <h3>{p.name}</h3>
+                    <p>{p.role}</p>
+                    <a href={mail(p.email)}>{p.email}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      );
+    case 'timeline':
+      return (
+        <section class="section" id={s.id} aria-labelledby={hid}>
+          <div class="frame">
+            <div class="section-intro">
+              <h2 id={hid}>{s.heading}</h2>
+              {s.sub && <p>{s.sub}</p>}
+            </div>
+            <ol class="rows">
+              {s.decades.map((d) => (
+                <li class="row timeline">
+                  <div>
+                    <p class="decade">{d.decade}</p>
+                    <h3>{d.title}</h3>
+                  </div>
+                  <Blocks blocks={d.blocks} where={where} />
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      );
+    case 'newsletters':
+      return (
+        <section class="section" id={s.id} aria-labelledby={hid}>
+          <div class="frame split">
+            <div class="split-head">
+              <h2 id={hid}>{s.heading}</h2>
+              {s.sub && <p>{s.sub}</p>}
+            </div>
+            <div class="split-body">
+              <ul class="issues">
+                {newsFile.issues.map((issue) => <li><a href={issue.href}>{issue.label}</a></li>)}
+              </ul>
+            </div>
+          </div>
+        </section>
+      );
+    default:
+      return (
+        <section class="section" id={s.id} aria-labelledby={hid} lang={s.lang}>
+          <div class="frame split">
+            <div class="split-head">
+              <h2 id={hid}>{s.heading}</h2>
+              {s.sub && <p>{s.sub}</p>}
+            </div>
+            <div class="split-body">
+              <Blocks blocks={s.blocks} where={where} />
+            </div>
+          </div>
+        </section>
+      );
+  }
+})}

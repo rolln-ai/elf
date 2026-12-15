@@ -12,7 +12,7 @@ const t = (s: string) => inline(s, where);
   {blocks.map((b) => {
     switch (b.type) {
       case 'p': return <p set:html={t(b.text)} />;
-      case 'h3': return <h3 set:html={t(b.text)} />;
+      case 'h3': return <h3 id={b.id} set:html={t(b.text)} />;
       case 'h4': return <h4 set:html={t(b.text)} />;
       case 'ul': return <ul class={b.cols ? 'cols' : undefined}>{b.items.map((i) => <li set:html={t(i)} />)}</ul>;
       case 'ol': return <ol>{b.items.map((i) => <li set:html={t(i)} />)}</ol>;

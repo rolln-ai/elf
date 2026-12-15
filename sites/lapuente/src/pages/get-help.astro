@@ -1,0 +1,61 @@
+---
+// Get help: one row for each kind of help, in La Puente's own words from the
+// program pages (src/content/settings/get-help.json). The phone, address, and
+// hours in each row come from the program's own file, so one edit in the CMS
+// changes them here, on the home page, and on the program page.
+import { getCollection } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import Seal from '../components/Seal.astro';
+import help from '../content/settings/get-help.json';
+import { site, tel } from '../lib/site';
+
+const programs = Object.fromEntries((await getCollection('programs')).map((p) => [p.id, p.data]));
+const pages = Object.fromEntries((await getCollection('pages')).map((p) => [p.data.path, p.data]));
+const rows = help.rows.map((r) => {
+  const p = programs[r.program];
+  const page = pages[`/programs/${r.program}`];
+  if (!p || !page) throw new Error(`get-help.json names a program that is not on the site: ${r.program}`);
+  const ids = page.sections.flatMap((s) => [s.id, ...s.blocks.map((b) => (b.type === 'h3' ? b.id : undefined))]);
+  for (const l of r.links) if (!ids.includes(l.anchor)) throw new Error(`get-help.json: ${r.program} has no part named #${l.anchor}`);
+  const phone = p.phones.find((x) => x.label === (r as { phoneLabel?: string }).phoneLabel) ?? p.phones[0];
+  return { ...r, p, phone, seal: p.seal?.replace(/^badge-/, ''), request: Boolean((r as { request?: boolean }).request) };
+});
+const request = '/programs/crisis-prevention#request';
+---
+<Page title={help.title} description={help.description} heading={help.heading} lede={help.lede} photos={['shelter-building-porch', 'food-distribution-box-handoff']} side>
+  <Fragment slot="side">
+    <p class="board-title">{site.shelter.line}</p>
+    <div class="board-lines"><p>{help.boardLine}</p></div>
+    <div class="board-actions">
+      <a class="btn btn-gold" href={tel(site.shelter.phone)}>Call {site.shelter.phone}</a>
+      <div class="text-links"><a class="link-on-dark" href={request}>{help.requestLabel}</a></div>
+    </div>
+  </Fragment>
+  <div class="section">
+    <div class="frame">
+      <ul class="rows">
+        {rows.map((r) => (
+          <li class="row help">
+            <div class="row-seal">{r.seal && <Seal name={r.seal} />}</div>
+            <div class="row-body">
+              <h2>{r.heading}</h2>
+              <p>{r.text}</p>
+              <p class="meta">{r.p.name}{r.p.street && `, ${r.p.street}`}{r.p.city && `, ${r.p.city}`}</p>
+              {(r.p.hoursLabel || r.p.hours.length > 0) && <p class="meta hours">{[r.p.hoursLabel, ...r.p.hours].filter(Boolean).join('. ')}</p>}
+              <ul class="row-links">
+                {r.links.map((l) => <li><a class="inline-link" href={`/programs/${r.program}#${l.anchor}`}>{l.label}</a></li>)}
+              </ul>
+            </div>
+            <div class="row-contact">
+              <a class="phone-call" href={tel(r.phone.number)} aria-label={`Call ${r.p.name}${r.phone.label === 'Warmline' ? ' warmline' : ''}, ${r.phone.number}`}>{r.phone.number}</a>
+              {(r.phone.label === 'Warmline' || r.phone.note) && <span class="phone-note">{r.phone.label === 'Warmline' ? 'Warmline' : r.phone.note}</span>}
+              {r.request && <a class="btn btn-board" href={request}>{help.requestLabel}</a>}
+              <a class="inline-link" href={`/programs/${r.program}`}>{r.p.name}</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="after-rows"><a class="inline-link" href="/programs">{help.more}</a></p>
+    </div>
+  </div>
+</Page>

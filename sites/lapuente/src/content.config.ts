@@ -1,6 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { rules, say, videoId } from './lib/links';
+import { rules, say, videoId, localPath } from './lib/links';
 
 const blank = (v: unknown) => (v === '' || v === null ? undefined : v);
 const text = z.preprocess(blank, z.string().optional());
@@ -15,7 +15,7 @@ const link = (rule: keyof typeof rules) => z.string().refine(rules[rule], { mess
 // when they are drawn (src/lib/text.ts): a link in them must pass the page rule.
 const block = z.discriminatedUnion('type', [
   z.object({ type: z.literal('p'), text: z.string() }),
-  z.object({ type: z.literal('h3'), text: z.string() }),
+  z.object({ type: z.literal('h3'), text: z.string(), id: text }),
   z.object({ type: z.literal('h4'), text: z.string() }),
   z.object({ type: z.literal('ul'), items: z.array(z.string()), cols: z.boolean().optional() }),
   z.object({ type: z.literal('ol'), items: z.array(z.string()) }),
@@ -72,17 +72,39 @@ const events = defineCollection({
 });
 
 // The text of the other pages, in sections.
+const anchor = (h: unknown) => typeof h === 'string' && /^#[a-z0-9-]+$/.test(h);
+const sideAction = z.object({
+  label: z.string(),
+  href: z.string().refine((h) => anchor(h) || rules.page(h), { message: `This link ${say('page')}, or a #section on the same page.` }),
+  style: z.enum(['gold', 'link']).default('link'),
+});
+// A section is a heading beside its text ("split") unless it says otherwise:
+// quotes that stand alone, the gift band, a list of pages ("hub"), the pantry
+// list, the leadership directory, the timeline, or the newsletter list.
+const section = z.object({
+  kind: z.enum(['split', 'quotes', 'give', 'hub', 'pantries', 'people', 'timeline', 'newsletters']).default('split'),
+  heading: text,
+  sub: text,
+  id: text,
+  lang: text,
+  blocks: z.array(block).default([]),
+  items: z.array(z.object({ title: z.string(), text: z.string(), href: link('page'), label: text })).default([]),
+  decades: z.array(z.object({ decade: z.string(), title: z.string(), blocks: z.array(block) })).default([]),
+});
+export type Section = z.infer<typeof section>;
 const pages = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/pages' }),
   schema: z.object({
     path: z.string().regex(/^\/[a-z0-9/-]*$/),
+    layout: z.enum(['page', 'program', 'programs', 'story', 'events', 'voice', 'contact', 'donate']).default('page'),
     title: z.string(),
     description: z.string(),
     heading: z.string(),
     lede: text,
-    crumb: z.preprocess(blank, z.object({ label: z.string(), href: z.string() }).optional()),
+    crumb: z.preprocess(blank, z.object({ label: z.string(), href: z.string().refine(localPath) }).optional()),
     photos: z.array(z.string()).default([]),
-    sections: z.array(z.object({ heading: z.string(), sub: text, id: text, wide: z.boolean().optional(), blocks: z.array(block).default([]) })).default([]),
+    side: z.preprocess(blank, z.object({ title: text, actions: z.array(sideAction).default([]) }).optional()),
+    sections: z.array(section).default([]),
   }),
 });
 

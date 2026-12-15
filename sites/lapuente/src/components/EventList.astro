@@ -1,0 +1,49 @@
+---
+// The events, from the CMS, in two lists: upcoming and past. Each event sits
+// in both and shows in one. It moves from upcoming to past by itself when it
+// ends (Denver time), in the browser, with no rebuild (public/js/site.js).
+// Without scripts the lists stand as they were when the site was last built.
+import { getCollection } from 'astro:content';
+import { when, until, denverNow } from '../lib/dates';
+const now = denverNow();
+const events = (await getCollection('events')).sort((a, b) => a.data.start.localeCompare(b.data.start));
+const ends = (e: (typeof events)[number]) => until(e.data.start, e.data.end);
+const line = (e: (typeof events)[number]['data']) => e.timeText ?? when(e.start, e.end);
+const upcoming = events;
+const past = [...events].reverse();
+---
+<section class="section" id="upcoming" aria-labelledby="upcoming-heading" data-events>
+  <div class="frame">
+    <div class="section-intro"><h2 id="upcoming-heading">Upcoming Events</h2></div>
+    <ul class="rows">
+      {upcoming.map((e) => (
+        <li class="row compact" data-event data-until={ends(e)} hidden={ends(e) < now}>
+          <h3><a href={`/event/${e.id}`}>{e.data.title}</a></h3>
+          <div>
+            <p><strong>{line(e.data)}</strong></p>
+            {e.data.where && <p>{e.data.where}</p>}
+          </div>
+          <p>{e.data.summary}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="none" data-events-none hidden={upcoming.some((e) => ends(e) >= now)}>No upcoming events are listed right now.</p>
+  </div>
+</section>
+<section class="section" id="past" aria-labelledby="past-heading" data-events data-events-hide hidden={!past.some((e) => ends(e) < now)}>
+  <div class="frame">
+    <div class="section-intro"><h2 id="past-heading">Past Events</h2></div>
+    <ul class="rows">
+      {past.map((e) => (
+        <li class="row compact" data-event data-past data-until={ends(e)} hidden={ends(e) >= now}>
+          <h3><a href={`/event/${e.id}`}>{e.data.title}</a></h3>
+          <div>
+            <p><strong>{line(e.data)}</strong></p>
+            {e.data.where && <p>{e.data.where}</p>}
+          </div>
+          <p>{e.data.summary}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

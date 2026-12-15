@@ -18,9 +18,10 @@ createServer(async (req, res) => {
   };
   const to = (location) => { res.writeHead(308, { location: location + url.search }); res.end(); };
   if (path === '/') return send(join(root, 'index.html'));
-  if (path.endsWith('/')) return (await isFile(join(root, `${path.slice(0, -1)}.html`))) ? to(path.slice(0, -1)) : send(join(root, '404.html'), 404).catch(() => res.end('Not found'));
+  if (path.endsWith('/')) return (await isFile(join(root, `${path.slice(0, -1)}.html`)) || await isFile(join(root, path, 'index.html'))) ? to(path.slice(0, -1)) : send(join(root, '404.html'), 404).catch(() => res.end('Not found'));
   if (path.endsWith('.html') && await isFile(join(root, path))) return to(path === '/index.html' ? '/' : path.slice(0, -5));
   if (await isFile(join(root, `${path}.html`))) return send(join(root, `${path}.html`));
+  if (await isFile(join(root, path, 'index.html'))) return send(join(root, path, 'index.html'));
   if (await isFile(join(root, path))) return send(join(root, path));
   res.writeHead(404, { 'content-type': 'text/html; charset=utf-8' });
   res.end(await readFile(join(root, '404.html')).catch(() => 'Not found'));

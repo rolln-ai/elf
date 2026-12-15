@@ -1,8 +1,9 @@
 // Turns one line of La Puente's words into safe HTML. Everything is escaped
 // first. Then [words](address) becomes a link if the address passes the page
-// rule in links.ts (anything else stops the build), **words** become bold, and
+// rule in links.ts (anything else stops the build; a name like form:volunteer
+// becomes its one listed address), **words** become bold, and
 // a bare phone number or lapuente.net address becomes a tel: or mailto: link.
-import { rules, say } from './links.ts';
+import { rules, say, resolve } from './links.ts';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const tel = (n: string) => `tel:+1${n.replace(/\D/g, '').slice(0, 10)}`;
@@ -12,7 +13,7 @@ export function inline(text: string, where = 'content'): string {
   const hold = (html: string) => `\u0000${held.push(html) - 1}\u0000`;
   let out = text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label: string, href: string) => {
     if (!rules.page(href)) throw new Error(`${where}: the link "${label}" ${say('page')}. It is ${JSON.stringify(href)}.`);
-    return hold(`<a href="${esc(href)}">${esc(label)}</a>`);
+    return hold(`<a href="${esc(resolve(href))}">${esc(label)}</a>`);
   });
   out = esc(out);
   out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');

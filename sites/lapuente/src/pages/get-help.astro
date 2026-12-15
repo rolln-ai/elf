@@ -1,5 +1,5 @@
 ---
-// Get help: one row for each kind of help, in La Puente's own words from the
+// Get help: one row for each program, under the program's own name, in La Puente's own words from the
 // program pages (src/content/settings/get-help.json). The phone, address, and
 // hours in each row come from the program's own file, so one edit in the CMS
 // changes them here, on the home page, and on the program page.
@@ -38,10 +38,15 @@ const request = '/programs/crisis-prevention#request';
           <li class="row help">
             <div class="row-seal">{r.seal && <Seal name={r.seal} />}</div>
             <div class="row-body">
-              <h2>{r.heading}</h2>
+              <h2><a href={`/programs/${r.program}`}>{r.p.name}</a></h2>
               <p>{r.text}</p>
-              <p class="meta">{r.p.name}{r.p.street && `, ${r.p.street}`}{r.p.city && `, ${r.p.city}`}</p>
-              {(r.p.hoursLabel || r.p.hours.length > 0) && <p class="meta hours">{[r.p.hoursLabel, ...r.p.hours].filter(Boolean).join('. ')}</p>}
+              <p class="meta">{r.p.street}{r.p.city && `, ${r.p.city}`}</p>
+              {(r.p.hoursLabel || r.p.hours.length > 0) && (
+                <div class="meta hours">
+                  {r.p.hoursLabel && <p><strong>{r.p.hoursLabel}</strong></p>}
+                  {r.p.hours.map((h) => <p>{h}</p>)}
+                </div>
+              )}
               <ul class="row-links">
                 {r.links.map((l) => <li><a class="inline-link" href={`/programs/${r.program}#${l.anchor}`}>{l.label}</a></li>)}
               </ul>
@@ -50,7 +55,6 @@ const request = '/programs/crisis-prevention#request';
               <a class="phone-call" href={tel(r.phone.number)} aria-label={`Call ${r.p.name}${r.phone.label === 'Warmline' ? ' warmline' : ''}, ${r.phone.number}`}>{r.phone.number}</a>
               {(r.phone.label === 'Warmline' || r.phone.note) && <span class="phone-note">{r.phone.label === 'Warmline' ? 'Warmline' : r.phone.note}</span>}
               {r.request && <a class="btn btn-board" href={request}>{help.requestLabel}</a>}
-              <a class="inline-link" href={`/programs/${r.program}`}>{r.p.name}</a>
             </div>
           </li>
         ))}

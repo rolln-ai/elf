@@ -3,7 +3,9 @@
 //     address vercel.json redirects, and is written without a trailing slash
 //     (as lapuentehome.org writes its own);
 //   - every #anchor exists on the page it points to;
-//   - every outside address is https with no user name or port, every email
+//   - every outside address is https, and is one src/lib/link-hosts.json
+//     allows there: a form, a gift fund, or a wish list only on the page it is
+//     listed for, so one cannot stand in for another; every email
 //     is at an approved domain, and every phone link is a plain US number;
 //   - no page holds a form, and no page loads a script, frame, image, or
 //     style from another site. (The one video loads from YouTube's no-cookie
@@ -11,6 +13,7 @@
 //   node scripts/check-links.mjs [--hosts]      (exit 1 on any finding)
 import fs from 'node:fs';
 import path from 'node:path';
+import { strayLinks } from '../src/lib/links.ts';
 const root = fs.existsSync('.vercel/output/static') ? '.vercel/output/static' : 'dist/client';
 const cfg = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
 const redirects = new Set((cfg.redirects || []).map((r) => r.source.replace('{/}?', '')));
@@ -59,6 +62,9 @@ for (const f of files) {
       else bad.push(`address scheme not allowed: ${v}  ${where}`);
     }
   }
+  // The "About this preview" note and the canonical address are the site's own, not content.
+  const content = html.replace(/<div class="preview"[\s\S]*?<\/div>/, '').replace(/<link rel="canonical"[^>]*>/, '');
+  for (const s of strayLinks(content, `/${f.replace(/\/?index\.html$|\.html$/, '')}`)) bad.push(`${s}  ${where}`);
   // Nothing on this site collects a visitor's details, and nothing is embedded.
   if (/<form\b/i.test(html)) bad.push(`the page holds a form  ${where}`);
   if (/<(iframe|embed|object)\b/i.test(html)) bad.push(`the page embeds another site  ${where}`);

@@ -1,39 +1,122 @@
 {
-  "_about": "Every outside address a link set in the CMS may point to. A link that goes anywhere else stops the build (src/lib/links.ts, src/content.config.ts, src/lib/site.ts). Add a host or an address here, in code review, to start linking to it.",
+  "_about": "Every outside address a link on this site may point to (src/lib/links.ts, src/content.config.ts, src/lib/site.ts). Anything that takes money, collects a visitor's details, or asks for items is listed once, by name, with its exact address and the pages it belongs on. Content names it (form:volunteer, wishlist:community-shelter) and never repeats the address, so changing the address here changes every copy. scripts/check-links.mjs reads the built pages and stops the build when one of these addresses shows anywhere else. Change this file in code review.",
   "pinned": {
     "_about": "The links that take money go to these addresses and no other: the Donate button (La Puente's own Little Green Light form) and La Puente's Colorado Gives page. An edit that changes one stops the build until this file changes too, so the change gets a second review. The two can never be swapped for each other.",
     "donate": "https://secure.lglforms.com/form_engine/s/XaiWLgpZUvD-0X71SkJe6A",
     "coloradoGives": "https://www.coloradogives.org/organization/Lapuente"
   },
   "giftFunds": {
-    "_about": "La Puente's Little Green Light gift-fund forms for single events, each by its exact address. An event may link to one of these and to no other payment page.",
-    "allowed": [
-      "https://secure.lglforms.com/form_engine/s/atXsh2kPmRoypYjIO7pVAw",
-      "https://secure.lglforms.com/form_engine/s/NlTo8nYf8DL3Z-5v2Czs3A",
-      "https://secure.lglforms.com/form_engine/s/qcZ2bq9Snt5RBUwQj7A1Tg",
-      "https://secure.lglforms.com/form_engine/s/_InEyyrPU4eJen_IkO-LRg"
-    ]
+    "_about": "La Puente's Little Green Light forms for single events. Each is named for its event (the event's file name), and that event's page is the only one that shows it.",
+    "named": {
+      "community-christmas-party": {
+        "address": "https://secure.lglforms.com/form_engine/s/atXsh2kPmRoypYjIO7pVAw",
+        "on": ["/event/community-christmas-party"]
+      },
+      "community-thanksgiving-meal": {
+        "address": "https://secure.lglforms.com/form_engine/s/NlTo8nYf8DL3Z-5v2Czs3A",
+        "on": ["/event/community-thanksgiving-meal"]
+      },
+      "share-the-magic": {
+        "address": "https://secure.lglforms.com/form_engine/s/qcZ2bq9Snt5RBUwQj7A1Tg",
+        "on": ["/event/share-the-magic"]
+      },
+      "thanksgiving-box-drive": {
+        "address": "https://secure.lglforms.com/form_engine/s/_InEyyrPU4eJen_IkO-LRg",
+        "on": ["/event/thanksgiving-box-drive"]
+      }
+    }
   },
-  "listedForms": {
-    "_about": "La Puente's own sign-up and application forms (Google Forms and JotForm), each by its exact address. A form is never allowed by its host alone.",
-    "allowed": [
-      "https://docs.google.com/forms/d/e/1FAIpQLSf0Sjlj5xg2UMUd6O7xcxuEagzi5x2_xPGO0XdZw_8FDMuiNg/viewform",
-      "https://docs.google.com/forms/d/e/1FAIpQLSczWCdOaiyuYMdLSJPZhbJPxQlebg5XYgufxlzIWh-coMk_tQ/viewform",
-      "https://docs.google.com/forms/d/e/1FAIpQLSd2as28UpbuRiy3u_vEJzL8jsbbmHwH0SAH3iapOyWeauYw-A/viewform",
-      "https://form.jotform.com/261594719116059",
-      "https://form.jotform.com/261594475695171",
-      "https://form.jotform.com/261586875315064",
-      "https://form.jotform.com/261594474605161",
-      "https://form.jotform.com/261594381210150"
-    ]
+  "forms": {
+    "_about": "La Puente's own sign-up and application forms (Google Forms and JotForm), each named for its purpose. Written as form:name in the content.",
+    "named": {
+      "volunteer": {
+        "address": "https://docs.google.com/forms/d/e/1FAIpQLSf0Sjlj5xg2UMUd6O7xcxuEagzi5x2_xPGO0XdZw_8FDMuiNg/viewform",
+        "on": ["/volunteer-careers/community-volunteers", "/volunteer-and-careers"]
+      },
+      "christmas-party-volunteers": {
+        "address": "https://docs.google.com/forms/d/e/1FAIpQLSczWCdOaiyuYMdLSJPZhbJPxQlebg5XYgufxlzIWh-coMk_tQ/viewform",
+        "on": ["/event/community-christmas-party"]
+      },
+      "thanksgiving-meal-volunteers": {
+        "address": "https://docs.google.com/forms/d/e/1FAIpQLSd2as28UpbuRiy3u_vEJzL8jsbbmHwH0SAH3iapOyWeauYw-A/viewform",
+        "on": ["/event/community-thanksgiving-meal"]
+      },
+      "tour": {
+        "address": "https://form.jotform.com/261594719116059",
+        "on": ["/about-us/book-a-tour"]
+      },
+      "presentation": {
+        "address": "https://form.jotform.com/261594475695171",
+        "on": ["/about-us/presentations"]
+      },
+      "americorps": {
+        "address": "https://form.jotform.com/261586875315064",
+        "on": ["/americorps/americorps-application"]
+      },
+      "host-site": {
+        "address": "https://form.jotform.com/261594474605161",
+        "on": ["/americorps/apply-to-another-host-site"]
+      },
+      "newsletter-mailing-list": {
+        "address": "https://form.jotform.com/261594381210150",
+        "on": ["/about-us/voice-of-la-puente"]
+      }
+    }
+  },
+  "wishLists": {
+    "_about": "La Puente's Amazon wish lists, one for each program that has one. Three programs share one list, and two share another, as on lapuentehome.org. Written as wishlist:name in the content. A name after # is the part of the page it belongs in.",
+    "named": {
+      "community-shelter": {
+        "address": "https://www.amazon.com/registries/gl/guest-view/VB0Y6NTYQYV8",
+        "on": ["/programs/community-shelter", "/support-us/in-kind-donations#community-shelter"]
+      },
+      "crisis-prevention": {
+        "address": "https://www.amazon.com/registries/gl/guest-view/VB0Y6NTYQYV8",
+        "on": ["/programs/crisis-prevention", "/support-us/in-kind-donations#crisis-prevention"]
+      },
+      "street-outreach": {
+        "address": "https://www.amazon.com/registries/gl/guest-view/VB0Y6NTYQYV8",
+        "on": ["/programs/street-outreach", "/support-us/in-kind-donations#street-outreach"]
+      },
+      "adelante-family-resource-center": {
+        "address": "https://www.amazon.com/registries/gl/guest-view/38LJS1JVVKXS5",
+        "on": ["/programs/adelante-family-resource-center", "/support-us/in-kind-donations#adelante-family-resource-center"]
+      },
+      "food-bank-network-of-the-slv": {
+        "address": "https://www.amazon.com/registries/gl/guest-view/2A7OS0HIY6B54",
+        "on": ["/programs/food-bank-network-of-the-slv", "/support-us/in-kind-donations#food-bank"]
+      },
+      "vegi": {
+        "address": "https://www.amazon.com/registries/gl/guest-view/2A7OS0HIY6B54",
+        "on": ["/programs/vegi", "/support-us/in-kind-donations#vegi"]
+      },
+      "pals-childrens-program": {
+        "address": "https://www.amazon.com/registries/gl/guest-view/GQTUTDL8MSFF",
+        "on": ["/programs/pals-childrens-program", "/support-us/in-kind-donations#pals"]
+      },
+      "rethreads": {
+        "address": "https://www.amazon.com/registries/gl/guest-view/3HS66OJBU8KBC",
+        "on": ["/programs/rethreads", "/support-us/in-kind-donations#re-threads"]
+      },
+      "volunteer-coordination": {
+        "address": "https://www.amazon.com/registries/gl/guest-view/26AQ3A97ULR4R",
+        "on": ["/support-us/in-kind-donations#volunteer-coordination"]
+      }
+    }
+  },
+  "docs": {
+    "_about": "Single Google Docs La Puente links to, each by its exact address. Written as doc:name in the content. Files on Drive need no entry: their own view address is enough.",
+    "named": {
+      "christmas-party-writeup": {
+        "address": "https://docs.google.com/document/d/1qqo85wg0E2vBy85xrAlkyL3XORwIVr7bv02pq27E6Vw/edit?usp=sharing",
+        "on": ["/event/community-christmas-party"]
+      }
+    }
   },
   "site": ["www.lapuentehome.org", "lapuentehome.org"],
-  "giving": ["secure.lglforms.com", "www.coloradogives.org"],
-  "forms": ["docs.google.com", "form.jotform.com"],
-  "documents": ["drive.google.com", "docs.google.com"],
   "social": ["www.facebook.com", "www.instagram.com", "www.linkedin.com", "x.com", "www.youtube.com"],
   "video": ["www.youtube-nocookie.com", "www.youtube.com", "youtu.be"],
-  "shops": ["www.amazon.com", "www.indeed.com", "www.citymarket.com"],
+  "shops": ["www.indeed.com", "www.citymarket.com"],
   "public": ["cdhs.colorado.gov", "doh.colorado.gov", "tax.colorado.gov", "www.irs.gov", "servecolorado.colorado.gov", "www.americorps.gov", "www.colorado.com"],
   "partners": ["child.tcu.edu", "sourcesofstrength.org"],
   "mail": ["lapuente.net"]

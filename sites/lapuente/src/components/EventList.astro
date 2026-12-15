@@ -17,9 +17,9 @@ const past = [...events].reverse();
     <div class="section-intro"><h2 id="upcoming-heading">Upcoming Events</h2></div>
     <ul class="rows">
       {upcoming.map((e) => (
-        <li class="row compact" data-event data-until={ends(e)} hidden={ends(e) < now}>
-          <h3><a href={`/event/${e.id}`}>{e.data.title}</a></h3>
+        <li class="row event" data-event data-until={ends(e)} hidden={ends(e) < now}>
           <div>
+            <h3><a href={`/event/${e.id}`}>{e.data.title}</a></h3>
             <p><strong>{line(e.data)}</strong></p>
             {e.data.where && <p>{e.data.where}</p>}
           </div>
@@ -35,11 +35,12 @@ const past = [...events].reverse();
     <div class="section-intro"><h2 id="past-heading">Past Events</h2></div>
     <ul class="rows">
       {past.map((e) => (
-        <li class="row compact" data-event data-past data-until={ends(e)} hidden={ends(e) >= now}>
-          <h3><a href={`/event/${e.id}`}>{e.data.title}</a></h3>
+        <li class="row event" data-event data-past data-until={ends(e)} hidden={ends(e) >= now}>
           <div>
+            <h3><a href={`/event/${e.id}`}>{e.data.title}</a></h3>
             <p><strong>{line(e.data)}</strong></p>
             {e.data.where && <p>{e.data.where}</p>}
+            <p class="past-note"><strong>This event has passed.</strong></p>
           </div>
           <p>{e.data.summary}</p>
         </li>

@@ -21,7 +21,7 @@ const program = (slug: string) => {
 const rows = home.help.rows.map((r) => {
   const p = program(r.program);
   const phone = p.phones.find((x) => x.label === (r as { phoneLabel?: string }).phoneLabel) ?? p.phones[0];
-  return { ...r, seal: p.seal?.replace(/^badge-/, ''), phone: phone.number, name: p.name };
+  return { ...r, anchor: (r as { anchor?: string }).anchor, link: (r as { link?: string }).link, seal: p.seal?.replace(/^badge-/, ''), phone: phone.number, name: p.name };
 });
 ---
 <Base title={home.title} description={home.description}>
@@ -42,7 +42,7 @@ const rows = home.help.rows.map((r) => {
           <div class="board-actions">
             <a class="btn btn-gold" href={tel(site.shelter.phone)}>Call {site.shelter.phone}</a>
             <div class="text-links">
-              <a class="link-on-dark" href="/get-help">Get help by need</a>
+              <a class="link-on-dark" href="/get-help">Get help</a>
               <a class="link-on-dark" href="/volunteer-and-careers">Volunteer</a>
             </div>
           </div>
@@ -66,14 +66,14 @@ const rows = home.help.rows.map((r) => {
           <li class="row">
             <div class="row-seal">{r.seal && <Seal name={r.seal} />}</div>
             <div class="row-body">
-              <h3>{r.heading}</h3>
+              <h3><a href={`/programs/${r.program}`}>{r.name}</a></h3>
               <p>{r.text}</p>
               <p class="meta">{r.meta}</p>
             </div>
             <div class="row-contact">
               <a class="phone-call" href={tel(r.phone)} aria-label={`Call ${r.name}${r.phoneNote === 'Warmline' ? ' warmline' : ''}, ${r.phone}`}>{r.phone}</a>
               {r.phoneNote && <span class="phone-note">{r.phoneNote}</span>}
-              <a class="inline-link" href={`/programs/${r.program}`}>{r.link}</a>
+              {r.link && <a class="inline-link" href={`/programs/${r.program}${r.anchor ? `#${r.anchor}` : ''}`}>{r.link}</a>}
             </div>
           </li>
         ))}
@@ -109,7 +109,7 @@ const rows = home.help.rows.map((r) => {
         <ul class="directory">
           {home.programs.items.map((i) => (
             <li>
-              <h3><a href={`/programs/${i.program}`}>{i.label}</a></h3>
+              <h3><a href={`/programs/${i.program}`}>{program(i.program).name}</a></h3>
               <p>{i.text}</p>
             </li>
           ))}
@@ -126,15 +126,15 @@ const rows = home.help.rows.map((r) => {
         <p class="band-lead">{home.give.lead}</p>
         <dl class="gifts">
           {home.give.gifts.map((g) => (
-            <div class:list={['gift', { featured: g.featured }]}>
+            <div class="gift">
               <dt>{g.amount}</dt>
-              <dd>{g.featured && <span>{home.give.featuredLabel}</span>}{g.text}</dd>
+              <dd>{g.text}</dd>
             </div>
           ))}
         </dl>
         <p class="tax-note">{home.give.taxNote}</p>
         <div class="band-actions">
-          <a class="btn btn-gold" href="/donate">{home.give.button}</a>
+          <a class="btn btn-donate" href="/donate">{home.give.button}</a>
           <div class="text-links">
             <a class="link-on-dark" href="/support-us/tax-credits">Tax credits</a>
             <a class="link-on-dark" href={site.links.coloradoGives}>Colorado Gives</a>

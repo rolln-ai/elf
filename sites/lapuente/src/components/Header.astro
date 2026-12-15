@@ -1,7 +1,7 @@
 ---
 // The concept's header: the logo, four links, the Shelter phone, and the one
-// solid red Donate button. On phones Get help and Donate stay in view and the
-// rest moves into the menu.
+// solid red Donate button. On tablets and phones the links move into the menu,
+// and a bar with the Shelter call link, Get help, and Donate stays in view.
 import Logo from './Logo.astro';
 import { site, nav, menuMore, tel } from '../lib/site';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -10,20 +10,20 @@ const here = (href: string) => (href === path ? 'page' : undefined);
 <header class="site-header">
   <div class="frame header-inner">
     <a class="brand" href="/" aria-current={here('/')}><Logo /></a>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav class="menu-links" aria-label="All sections">
+        {[...nav, ...menuMore].map((l) => <a href={l.href} aria-current={here(l.href)}>{l.label}</a>)}
+      </nav>
+    </details>
     <nav class="primary-nav" aria-label="Main">
       {nav.map((l) => <a href={l.href} aria-current={here(l.href)}>{l.label}</a>)}
     </nav>
     <div class="header-actions">
       <a class="header-phone" href={tel(site.shelter.phone)} aria-label={`Call the Shelter, ${site.shelter.phone}`}>{site.shelter.phone}</a>
-      <a class="header-help" href="/get-help" aria-current={here('/get-help')}>Get help</a>
+      <a class="btn btn-gold header-call" href={tel(site.shelter.phone)}>Call Shelter<span class="visually-hidden">, {site.shelter.phone}</span></a>
+      <a class="btn btn-board header-help" href="/get-help" aria-current={here('/get-help')}>Get help</a>
       <a class="btn btn-donate" href="/donate" aria-current={here('/donate')}>Donate</a>
-      <details class="menu">
-        <summary>Menu</summary>
-        <nav class="menu-links" aria-label="All sections">
-          {[...nav, ...menuMore].map((l) => <a href={l.href} aria-current={here(l.href)}>{l.label}</a>)}
-          <a href={tel(site.shelter.phone)}>Call the Shelter, {site.shelter.phone}</a>
-        </nav>
-      </details>
     </div>
   </div>
 </header>

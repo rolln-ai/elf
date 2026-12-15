@@ -14,7 +14,6 @@ export const indexable = process.env.INDEXABLE === '1';
 // links at another address, the build stops instead of publishing it.
 mustBe('giving', site.links.donate, 'site.json: links.donate');
 mustBe('coloradoGives', site.links.coloradoGives, 'site.json: links.coloradoGives');
-mustBe('form', site.links.volunteerForm, 'site.json: links.volunteerForm');
 mustBe('site', site.links.official, 'site.json: links.official');
 for (const [name, href] of Object.entries(site.social)) mustBe('social', href, `site.json: social.${name}`);
 
@@ -52,7 +51,7 @@ export const menuMore = [
 ];
 export const footerCols = [
   { heading: 'Get help', links: [
-    { label: 'Get help by need', href: '/get-help' },
+    { label: 'Get help', href: '/get-help' },
     { label: 'Community Shelter', href: '/programs/community-shelter' },
     { label: 'Food Bank Network', href: '/programs/food-bank-network-of-the-slv' },
     { label: 'Crisis Prevention', href: '/programs/crisis-prevention' },
@@ -60,7 +59,7 @@ export const footerCols = [
     { label: 'ReThreads', href: '/programs/rethreads' },
   ] },
   { heading: 'Programs', links: [
-    { label: 'All programs', href: '/programs' },
+    { label: 'Our Programs', href: '/programs' },
     { label: 'Adelante', href: '/programs/adelante-family-resource-center' },
     { label: 'PALS Children’s Program', href: '/programs/pals-childrens-program' },
     { label: 'VEGI', href: '/programs/vegi' },

@@ -7,7 +7,9 @@ import Page from '../layouts/Page.astro';
 import Sections from '../components/Sections.astro';
 import Seal from '../components/Seal.astro';
 import EventList from '../components/EventList.astro';
+import NextEvent from '../components/NextEvent.astro';
 import { site, tel, mail } from '../lib/site';
+import { resolve } from '../lib/links';
 
 export async function getStaticPaths() {
   const pages = await getCollection('pages');
@@ -26,11 +28,13 @@ if (twice) throw new Error(`${page.path}: two parts of the page share the id "${
 const has = (id: string) => ids.includes(id);
 for (const a of page.side?.actions ?? []) if (a.href.startsWith('#') && !has(a.href.slice(1))) throw new Error(`${page.path}: the signboard links to ${a.href}, which is not on the page.`);
 
-const photos = program ? program.photos.slice(0, 1) : page.photos;
+// Three photos: two above the signboard and one beside the gifts. Two: one in each place.
+const top = program && (program.photos.length > 2 || !program.gifts.length) ? 2 : 1;
+const photos = program ? program.photos.slice(0, top) : page.photos;
 const seal = program?.seal?.replace(/^badge-/, '');
-const side = Boolean(program || page.side || page.layout === 'donate' || page.layout === 'contact');
+const side = Boolean(program || page.side || page.layout === 'programs' || page.layout === 'events' || page.layout === 'donate' || page.layout === 'contact');
 const main = program?.phones[0];
-const give = program ? { gifts: program.gifts, taxNote: program.taxNote, photo: program.photos[1] } : undefined;
+const give = program ? { gifts: program.gifts, taxNote: program.taxNote, photo: program.photos[top] } : undefined;
 ---
 <Page title={page.title} description={page.description} heading={page.heading} lede={page.lede} crumb={page.crumb} photos={photos} seal={seal} side={side}>
   <Fragment slot="side">
@@ -56,13 +60,23 @@ const give = program ? { gifts: program.gifts, taxNote: program.taxNote, photo: 
       <>
         {page.side.title && <p class="board-title">{page.side.title}</p>}
         <div class="board-actions">
-          {page.side.actions.filter((a) => a.style === 'gold').map((a) => <a class="btn btn-gold" href={a.href}>{a.label}</a>)}
+          {page.side.actions.filter((a) => a.style !== 'link').map((a) => <a class={`btn btn-${a.style}`} href={resolve(a.href)}>{a.label}</a>)}
           <div class="text-links">
-            {page.side.actions.filter((a) => a.style !== 'gold').map((a) => <a class="link-on-dark" href={a.href}>{a.label}</a>)}
+            {page.side.actions.filter((a) => a.style === 'link').map((a) => <a class="link-on-dark" href={resolve(a.href)}>{a.label}</a>)}
           </div>
         </div>
       </>
     )}
+    {page.layout === 'programs' && (
+      <>
+        <p class="board-title">{site.shelter.line}</p>
+        <div class="board-actions">
+          <a class="btn btn-gold" href={tel(site.shelter.phone)}>Call {site.shelter.phone}</a>
+          <div class="text-links"><a class="link-on-dark" href="/get-help">Get help</a></div>
+        </div>
+      </>
+    )}
+    {page.layout === 'events' && <NextEvent />}
     {page.layout === 'donate' && (
       <>
         <p class="board-title">{site.legalName}</p>
@@ -70,7 +84,7 @@ const give = program ? { gifts: program.gifts, taxNote: program.taxNote, photo: 
           <p>The donation form opens on Little Green Light, La Puente’s donor system.</p>
         </div>
         <div class="board-actions">
-          <a class="btn btn-gold" href={site.links.donate}>Donate</a>
+          <a class="btn btn-donate" href={site.links.donate}>Donate</a>
           <div class="text-links">
             <a class="link-on-dark" href={site.links.coloradoGives}>Colorado Gives</a>
             <a class="link-on-dark" href={mail(site.giving.email)}>{site.giving.email}</a>

@@ -6,12 +6,14 @@ import Page from '../../layouts/Page.astro';
 import Blocks from '../../components/Blocks.astro';
 import { when, until, denverNow } from '../../lib/dates';
 import { mail } from '../../lib/site';
+import { giftFund } from '../../lib/links';
 
 export async function getStaticPaths() {
-  return (await getCollection('events')).map((e) => ({ params: { slug: e.id }, props: { event: e.data } }));
+  return (await getCollection('events')).map((e) => ({ params: { slug: e.id }, props: { id: e.id, event: e.data } }));
 }
-const { event } = Astro.props;
+const { id, event } = Astro.props;
 const ends = until(event.start, event.end);
+const fund = event.giftFund ? giftFund(id) : undefined;
 const past = ends < denverNow();
 ---
 <Page title={event.title} description={event.description} heading={event.title} lede={event.description}
@@ -22,22 +24,21 @@ const past = ends < denverNow();
       {event.where && <p>{event.where}</p>}
       <p class="past-note" data-past data-until={ends} hidden={!past}><strong>This event has passed.</strong></p>
     </div>
-    {event.giftFund && (
+    {fund && (
       <div class="board-actions">
-        <div class="text-links"><a class="link-on-dark" href={event.giftFund.href}>{event.giftFund.label}</a></div>
+        <div class="text-links"><a class="link-on-dark" href={fund}>{event.giftFund}</a></div>
       </div>
     )}
   </Fragment>
-  <section class="section" aria-labelledby="details-heading">
-    <div class="frame split">
-      <div class="split-head">
-        <h2 id="details-heading">Event details</h2>
-        {event.questions && <p>Questions: <a class="inline-link" href={mail(event.questions)}>{event.questions}</a></p>}
-      </div>
-      <div class="split-body">
-        <Blocks blocks={event.body} where={`event ${event.title}`} />
-        {event.giftFund && <p class="actions-after"><a class="inline-link" href={event.giftFund.href}>{event.giftFund.label}</a></p>}
-      </div>
+  <div class="section">
+    <div class="frame event-page">
+      <div class="lead-body"><Blocks blocks={event.body} where={`event ${event.title}`} /></div>
+      {(event.questions || fund) && (
+        <div class="event-aside">
+          {event.questions && <><h2>Questions?</h2><p><a class="inline-link" href={mail(event.questions)}>{event.questions}</a></p></>}
+          {fund && <p><a class="inline-link" href={fund}>{event.giftFund}</a></p>}
+        </div>
+      )}
     </div>
-  </section>
+  </div>
 </Page>

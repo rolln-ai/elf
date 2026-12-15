@@ -44,9 +44,8 @@ const programs = defineCollection({
     city: text,
     hoursLabel: text,
     hours: z.array(z.string()).default([]),
-    gifts: z.array(z.object({ amount: z.string(), text: z.string(), featured: z.boolean().default(false) })).default([]),
+    gifts: z.array(z.object({ amount: z.string(), text: z.string() })).default([]),
     taxNote: text,
-    wishlist: z.preprocess(blank, link('wishlist').optional()),
     photos: z.array(z.string()).default([]),
   }),
 });
@@ -67,8 +66,8 @@ const events = defineCollection({
     questions: text,
     photo: text,
     body: z.array(block).default([]),
-    // The editor saves an untouched gift fund as an empty object: that means none.
-    giftFund: z.preprocess((v) => (v && typeof v === 'object' && !(v as { href?: string }).href ? undefined : blank(v)), z.object({ label: z.string(), href: link('giftFund') }).optional()),
+    /** The words on the event's gift-fund link. The address is listed under the event's file name (src/lib/link-hosts.json). */
+    giftFund: text,
   }),
 });
 
@@ -77,7 +76,7 @@ const anchor = (h: unknown) => typeof h === 'string' && /^#[a-z0-9-]+$/.test(h);
 const sideAction = z.object({
   label: z.string(),
   href: z.string().refine((h) => anchor(h) || rules.page(h), { message: `This link ${say('page')}, or a #section on the same page.` }),
-  style: z.enum(['gold', 'link']).default('link'),
+  style: z.enum(['donate', 'gold', 'link']).default('link'),
 });
 // A section is a heading beside its text ("split") unless it says otherwise:
 // quotes that stand alone, the gift band, a list of pages ("hub"), the pantry

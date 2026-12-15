@@ -110,7 +110,7 @@ export async function tokenReach(token: string, fetcher: typeof fetch = fetch): 
   const get = async (path: string) => {
     const res = await fetcher(`https://api.github.com${path}`, {
       signal: AbortSignal.timeout(10_000),
-      headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'durangoadulted-cms-sign-in' },
+      headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'lapuente-cms-sign-in' },
     });
     if (!res.ok) throw new Error(`GitHub answered ${res.status} for ${path.split('?')[0]}`);
     return res.json() as Promise<Record<string, unknown>>;

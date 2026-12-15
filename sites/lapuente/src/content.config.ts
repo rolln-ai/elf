@@ -67,7 +67,8 @@ const events = defineCollection({
     questions: text,
     photo: text,
     body: z.array(block).default([]),
-    giftFund: z.preprocess(blank, z.object({ label: z.string(), href: link('giftFund') }).optional()),
+    // The editor saves an untouched gift fund as an empty object: that means none.
+    giftFund: z.preprocess((v) => (v && typeof v === 'object' && !(v as { href?: string }).href ? undefined : blank(v)), z.object({ label: z.string(), href: link('giftFund') }).optional()),
   }),
 });
 

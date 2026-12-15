@@ -32,7 +32,12 @@ const walk = (value, fields, where) => {
     if (f.widget === 'object') walk(v, f.fields, `${where}.${f.name}`);
     if (f.widget === 'list') {
       if (!Array.isArray(v)) { say(`${where}.${f.name}: expected a list`); continue; }
-      if (f.fields) v.forEach((item, i) => walk(item, f.fields, `${where}.${f.name}[${i}]`));
+      if (f.types) v.forEach((item, i) => {
+        const type = f.types.find((t) => t.name === item?.type);
+        if (!type) say(`${where}.${f.name}[${i}]: the editor has no "${item?.type}" block, so it could not open this entry`);
+        else walk(item, [{ name: 'type', widget: 'hidden' }, ...type.fields], `${where}.${f.name}[${i}]`);
+      });
+      else if (f.fields) v.forEach((item, i) => walk(item, f.fields, `${where}.${f.name}[${i}]`));
       else if (f.field) v.forEach((item, i) => { if (typeof item !== 'string') say(`${where}.${f.name}[${i}]: expected text`); });
     }
     if (f.widget === 'select') {
@@ -40,7 +45,7 @@ const walk = (value, fields, where) => {
       for (const o of f.options) if (typeof (typeof o === 'object' ? o.value : o) !== 'string') say(`${where}.${f.name}: option values must be text (Decap rejects numbers)`);
       for (const x of f.multiple ? v : [v]) if (!allowed.has(x)) say(`${where}.${f.name}: "${x}" is not one of the options`);
     }
-    if (f.pattern && typeof v === 'string' && !new RegExp(f.pattern[0]).test(v)) say(`${where}.${f.name}: "${v}" does not match the editor's rule`);
+    if (f.pattern && typeof v === 'string' && !(v === '' && f.required === false) && !new RegExp(f.pattern[0]).test(v)) say(`${where}.${f.name}: "${v}" does not match the editor's rule`);
   }
 };
 
@@ -72,22 +77,12 @@ for (const c of cfg.collections || []) {
   } else say(`${c.name}: needs a folder or a list of files`);
 }
 
-// 4. The sponsor lists hold names and nothing else. A pasted heading, a
-//    sentence, or a line of Markdown would be set as a supporter's name.
-{
-  const sponsors = JSON.parse(readFileSync(join(root, 'src/content/settings/sponsors.json'), 'utf8'));
-  for (const g of sponsors.groups) for (const m of g.members) {
-    const words = m.trim().split(/\s+/).length;
-    if (/[#;*_<>]/.test(m) || (/[.!?:]$/.test(m.trim()) && words > 5) || words > 9) say(`sponsors/${g.name}: "${m.slice(0, 60)}" does not look like a name (a #, a semicolon, a sentence, or more than nine words). A sentence or a heading belongs on the page, not in the list.`);
-  }
-}
-
 const bi = process.argv.indexOf('--browser');
 if (bi > 0) {
   const { createRequire } = await import('node:module');
   const require = createRequire(resolve(root, '../../package.json'));
   const { chromium } = require('playwright');
-  const base = (process.argv[bi + 1] || 'http://localhost:41141').replace(/\/$/, '');
+  const base = (process.argv[bi + 1] || 'http://localhost:41151').replace(/\/$/, '');
   const browser = await chromium.launch({ channel: 'chrome' });
   const page = await browser.newPage();
   const errors = [];

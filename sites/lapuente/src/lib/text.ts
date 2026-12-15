@@ -2,7 +2,7 @@
 // first. Then [words](address) becomes a link if the address passes the page
 // rule in links.ts (anything else stops the build), **words** become bold, and
 // a bare phone number or lapuente.net address becomes a tel: or mailto: link.
-import { rules, say } from './links';
+import { rules, say } from './links.ts';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const tel = (n: string) => `tel:+1${n.replace(/\D/g, '').slice(0, 10)}`;

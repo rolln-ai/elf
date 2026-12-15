@@ -1,0 +1,103 @@
+// Proves the guards with hostile input, without touching the site's content:
+// the link rules (src/lib/links.ts), the text formatter (src/lib/text.ts), and
+// the CMS sign-in locks (src/lib/oauth.ts). Runs as part of "pnpm build".
+//   node scripts/check-guards.mjs
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { rules, pinned, videoId, localPath } from '../src/lib/links.ts';
+import { inline } from '../src/lib/text.ts';
+
+const hosts = JSON.parse(fs.readFileSync('src/lib/link-hosts.json', 'utf8'));
+const D = pinned.giving, G = pinned.coloradoGives;
+const fund = hosts.giftFunds.allowed[0], form = hosts.listedForms.allowed[0];
+const cases = {
+  giving: { ok: [D], no: [G, fund, D + '?x=1', D.replace('https', 'http'), 'https://secure.lglforms.com/form_engine/s/someone-elses-form', 'https://secure.lglforms.com.evil.example/form_engine/s/XaiWLgpZUvD-0X71SkJe6A', 'javascript:alert(1)', ''] },
+  coloradoGives: { ok: [G], no: [D, 'https://www.coloradogives.org/organization/SomeoneElse', 'https://www.coloradogives.org/'] },
+  giftFund: { ok: hosts.giftFunds.allowed, no: [D, G, 'https://secure.lglforms.com/form_engine/s/not-listed', 'https://www.paypal.com/donate'] },
+  form: { ok: hosts.listedForms.allowed, no: ['https://form.jotform.com/123', 'https://docs.google.com/forms/d/e/not-listed/viewform', 'https://forms.evil.example/x', D] },
+  document: { ok: ['https://drive.google.com/file/d/1SVZFK87myBjS_yRpvm7hIFhBIpUtQSsT/view'], no: ['https://drive.google.com.evil.example/file', 'http://drive.google.com/file/d/x/view', 'https://user@drive.google.com/x', 'https://drive.google.com:8443/x'] },
+  social: { ok: ['https://www.facebook.com/lapuentehome', 'https://x.com/lapuentehome'], no: ['https://facebook.com.evil.example/x', 'https://www.lapuentehome.org/'] },
+  wishlist: { ok: ['https://www.amazon.com/registries/gl/guest-view/VB0Y6NTYQYV8'], no: ['https://www.amazon.com/dp/B000000000', 'https://www.amazon.com/registries/gl/guest-view/VB0Y6NTYQYV8?tag=someone-20', 'https://amazon.com.evil.example/registries/gl/guest-view/VB0Y6NTYQYV8'] },
+  site: { ok: ['https://www.lapuentehome.org', 'https://www.lapuentehome.org/programs/crisis-prevention'], no: ['https://www.lapuentehome.org.evil.example', 'http://www.lapuentehome.org'] },
+  page: {
+    ok: ['/get-help', '/programs/crisis-prevention#request', 'mailto:giving@lapuente.net', 'tel:+17195895909', D, G, fund, form, 'https://www.indeed.com/cmp/La-Puente-Inc./jobs', 'https://doh.colorado.gov/hctc'],
+    no: ['//evil.example', '/\\evil.example', 'javascript:alert(1)', 'JaVaScRiPt:alert(1)', 'data:text/html,x', 'http://www.lapuentehome.org/', 'https://evil.example/', 'mailto:someone@evil.example', 'tel:5551234',
+      'https://secure.lglforms.com/form_engine/s/not-listed', 'https://form.jotform.com/999', 'https://docs.google.com/forms/d/e/not-listed/viewform', 'https://www.paypal.com/donate', 'get-help', '#top'],
+  },
+};
+let n = 0;
+for (const [rule, { ok, no }] of Object.entries(cases)) {
+  for (const h of ok) { assert.equal(rules[rule](h), true, `${rule} should allow ${h}`); n++; }
+  for (const h of no) { assert.equal(rules[rule](h), false, `${rule} should refuse ${h}`); n++; }
+}
+// The lists are separate: nothing that takes money is listed as a form, and the two pinned addresses differ.
+assert.notEqual(D, G);
+for (const h of hosts.listedForms.allowed) assert.ok(!hosts.giftFunds.allowed.includes(h) && h !== D && h !== G, `${h} is listed as both a form and a payment page`);
+for (const h of hosts.giftFunds.allowed) assert.ok(h !== D && h !== G, 'a gift fund must not be the Donate or Colorado Gives address');
+assert.equal(videoId('LxSZelucXqY'), true); assert.equal(videoId('LxSZelucXqY"><script>'), false); assert.equal(videoId(''), false);
+assert.equal(localPath('/about-us'), true); assert.equal(localPath('//evil.example'), false);
+
+// The text formatter: everything is escaped, a link must pass the page rule,
+// and a phone number or lapuente.net address becomes a tel: or mailto: link.
+assert.equal(inline('<script>alert(1)</script> & "x"'), '&lt;script&gt;alert(1)&lt;/script&gt; &amp; &quot;x&quot;');
+assert.equal(inline('[Donate](/donate)'), '<a class="solo" href="/donate">Donate</a>');
+assert.equal(inline('[Donate](/donate) now'), '<a href="/donate">Donate</a> now');
+assert.throws(() => inline('[x](https://evil.example/)'), /must be/);
+assert.throws(() => inline('[x](javascript:alert(1))'), /must be/);
+assert.equal(inline('Call 719-589-5909 ex. 222.'), 'Call <a href="tel:+17195895909">719-589-5909</a> ex. 222.');
+assert.equal(inline('Email giving@lapuente.net.'), 'Email <a href="mailto:giving@lapuente.net">giving@lapuente.net</a>.');
+assert.equal(inline('**bold** <b>'), '<strong>bold</strong> &lt;b&gt;');
+
+// CMS sign-in: off unless the switch, the repository, and both GitHub values are
+// set, never on a preview host, and only with one of the two narrow scopes.
+const { oauthConfig, oauthScope, scopeAllowed, isDemoHost, SCOPES, pkceVerifier, pkceChallenge, VERIFIER, tokenReach, reachesOnly } = await import('../src/lib/oauth.ts');
+const keep = { ...process.env };
+const set = (o) => { for (const k of ['CMS_SIGN_IN', 'CMS_REPO', 'CMS_OAUTH_SCOPE', 'GITHUB_CLIENT_ID', 'GITHUB_CLIENT_SECRET']) delete process.env[k]; Object.assign(process.env, o); };
+const all = { CMS_SIGN_IN: '1', CMS_REPO: 'example/site', GITHUB_CLIENT_ID: 'id', GITHUB_CLIENT_SECRET: 'secret' };
+set({}); assert.equal(oauthConfig('lapuentehome.org').configured, false, 'sign-in must be off with nothing set');
+set({ ...all, CMS_SIGN_IN: '' }); assert.equal(oauthConfig('lapuentehome.org').configured, false, 'credentials alone must not switch sign-in on');
+set({ ...all, CMS_REPO: '' }); assert.equal(oauthConfig('lapuentehome.org').configured, false, 'sign-in must be off without CMS_REPO');
+set(all);
+for (const h of ['lapuente.elf.rolln.ai', 'elf-lapuente.vercel.app', 'elf-lapuente-abc123-rolln.vercel.app', 'LAPUENTE.ELF.ROLLN.AI']) {
+  assert.equal(isDemoHost(h), true); assert.equal(oauthConfig(h).configured, false, `sign-in must stay off on ${h}`);
+}
+assert.equal(oauthConfig('lapuentehome.org').configured, true, 'sign-in turns on only with every setting, off the preview hosts');
+// The scope: nothing (a GitHub App, the default) or public_repo. Never "repo".
+assert.deepEqual([...SCOPES], ['', 'public_repo']);
+assert.equal(oauthScope(), '', 'with no setting the scope is empty: a GitHub App');
+assert.equal(oauthConfig('lapuentehome.org').scope, '');
+set({ ...all, CMS_OAUTH_SCOPE: 'public_repo' }); assert.equal(oauthConfig('lapuentehome.org').scope, 'public_repo'); assert.equal(oauthConfig('lapuentehome.org').configured, true);
+for (const wide of ['repo', 'public_repo repo', 'admin:org', 'user', 'workflow']) {
+  set({ ...all, CMS_OAUTH_SCOPE: wide }); assert.equal(oauthConfig('lapuentehome.org').configured, false, `sign-in must stay off when CMS_OAUTH_SCOPE is "${wide}"`);
+}
+set({ ...all, CMS_REPO: 'not a repository' }); assert.equal(oauthConfig('lapuentehome.org').configured, false, 'CMS_REPO must be owner/name');
+for (const sc of ['repo', 'public_repo,repo', 'public_repo workflow', 'admin:org', 'user']) for (const asked of SCOPES) assert.equal(scopeAllowed(sc, asked), false, `a token with scope "${sc}" must be refused`);
+assert.equal(scopeAllowed('public_repo', ''), false, 'a GitHub App sign-in must not accept a token that carries a classic scope');
+for (const sc of ['', undefined]) assert.equal(scopeAllowed(sc, ''), true);
+assert.equal(scopeAllowed('public_repo', 'public_repo'), true);
+for (const sc of ['', '  ', undefined, ',', 'public_repo public_repo']) assert.equal(scopeAllowed(sc, 'public_repo'), false, `a classic sign-in must refuse a missing, blank, or repeated grant (${JSON.stringify(sc)})`);
+// PKCE: the RFC 7636 example, and a fresh verifier each time.
+assert.equal(await pkceChallenge('dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk'), 'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM');
+const v1 = pkceVerifier(), v2 = pkceVerifier();
+assert.ok(VERIFIER.test(v1) && VERIFIER.test(v2) && v1 !== v2, 'PKCE verifiers must be 43 or more URL-safe characters, and never repeat');
+// A GitHub App token must reach the content repository and nothing else.
+const github = (installs) => async (url) => {
+  const m = String(url).match(/installations\/(\d+)\/repositories/);
+  const body = m ? { total_count: installs[m[1]].length, repositories: installs[m[1]].map((full_name) => ({ full_name })) } : { total_count: Object.keys(installs).length, installations: Object.keys(installs).map((id) => ({ id: Number(id) })) };
+  return new Response(JSON.stringify(body), { status: 200 });
+};
+assert.equal(reachesOnly(await tokenReach('t', github({ 1: ['Example/Site'] })), 'example/site'), true);
+assert.equal(reachesOnly(await tokenReach('t', github({ 1: ['example/site', 'example/payroll'] })), 'example/site'), false, 'an App installed on a second repository must be refused');
+assert.equal(reachesOnly(await tokenReach('t', github({ 1: ['example/site'], 2: ['other/thing'] })), 'example/site'), false, 'an App installed on a second account must be refused');
+assert.equal(reachesOnly(await tokenReach('t', github({})), 'example/site'), false, 'an App installed nowhere must be refused');
+assert.equal(reachesOnly(await tokenReach('t', github({ 1: ['example/other'] })), 'example/site'), false);
+await assert.rejects(tokenReach('t', async () => new Response('{}', { status: 403 })), 'a token GitHub will not describe must be refused');
+for (const k of [...Object.keys(all), 'CMS_OAUTH_SCOPE']) delete process.env[k];
+Object.assign(process.env, keep);
+
+// The crawl of the old site is kept for reference. It must not republish the
+// browser key that was in the old pages' map embeds.
+const keyed = fs.readdirSync('docs/crawl', { recursive: true }).filter((f) => fs.statSync(`docs/crawl/${f}`).isFile())
+  .filter((f) => /AIza[0-9A-Za-z_-]{30,}/.test(fs.readFileSync(`docs/crawl/${f}`, 'utf8')));
+assert.deepEqual(keyed, [], `docs/crawl still holds a map key. Replace its value with REDACTED in: ${keyed.join(', ')}`);
+console.log(`check-guards: ${n} link cases passed; the Donate and Colorado Gives links are pinned and cannot be swapped; forms and gift funds are held to their listed addresses; page text is escaped; CMS sign-in is off on the preview hosts and unless every setting is present`);

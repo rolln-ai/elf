@@ -1,0 +1,40 @@
+---
+// A flowering stem, drawn for the volunteer invitation. The first one on a
+// page carries the leaf and flower shapes; a second reuses them. Decorative.
+// The shapes are colored by class alone (.sprig-stem, not .sprig .stem): a
+// copy drawn by <use> cannot see the svg it was copied into.
+interface Props { right?: boolean; defs?: boolean }
+const { right = false, defs = true } = Astro.props;
+---
+<svg class:list={['sprig', { right }]} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 340" aria-hidden="true" focusable="false">
+  {defs && (
+    <defs>
+      <g id="sprig-leaf">
+        <path class="sprig-stem" d="M1 0C-7-24-49-61-83-49c10 18 19 27 31 32l-6-8C-46-10-21-10 1 0Z"/>
+        <path class="sprig-cut" d="M-74-45Q-33-36-4-4L-29-23Q-58-34-74-45Z"/>
+      </g>
+      <g id="sprig-flower">
+        <path class="sprig-petal" d="M0-8C-28-45 25-48 7-10c28-30 43 5 4 7 43 11 10 41-4 12 2 38-39 27-13-4-34 20-40-17-6-11-34-24-1-38 12-2Z"/>
+        <path class="sprig-stem" d="M10 2Q7 14-5 8q-12-9-1-17 18-6 16 11Z"/>
+        <path class="sprig-seed" d="m0-5 3 4-3 1-3-2zm-6 7 3-1 1 4-2-1zm10-1 3 1-2 4-3-2z"/>
+      </g>
+    </defs>
+  )}
+  <path class="sprig-stem" d="M218 338Q0 270 81 57 12 260 218 333zm-91-53Q20 247 17 156q16 91 110 129M72 213q7-75-52-127 56 62 52 127m40 41q-31-54-14-148-24 91 14 148"/>
+  <use href="#sprig-leaf" transform="translate(93 255) rotate(35) scale(.87)"/>
+  <use href="#sprig-leaf" transform="translate(116 274) rotate(78) scale(.95)"/>
+  <use href="#sprig-leaf" transform="translate(72 213) rotate(1) scale(.85)"/>
+  <use href="#sprig-leaf" transform="translate(93 219) rotate(91) scale(.73)"/>
+  <use href="#sprig-leaf" transform="translate(89 173) rotate(84) scale(.8)"/>
+  <use href="#sprig-leaf" transform="translate(66 150) rotate(30) scale(.83)"/>
+  <use href="#sprig-leaf" transform="translate(64 121) rotate(44) scale(.7)"/>
+  <use href="#sprig-leaf" transform="translate(76 77) rotate(73) scale(.82)"/>
+  <use href="#sprig-leaf" transform="translate(78 75) rotate(38) scale(.66)"/>
+  <use href="#sprig-leaf" transform="translate(166 313) rotate(-17) scale(1.08)"/>
+  <use href="#sprig-leaf" transform="translate(109 276) rotate(-35) scale(.96)"/>
+  <use href="#sprig-leaf" transform="translate(67 253) rotate(-11) scale(.81)"/>
+  <use href="#sprig-leaf" transform="translate(45 231) rotate(16) scale(.59)"/>
+  <use href="#sprig-flower" transform="translate(101 102) scale(.8)"/>
+  <use href="#sprig-flower" transform="translate(40 151) rotate(18) scale(.95)"/>
+  <use href="#sprig-flower" transform="translate(142 262) rotate(27) scale(1.02)"/>
+</svg>

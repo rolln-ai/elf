@@ -1,6 +1,6 @@
 # Handoff email: La Puente
 
-Drafted Dec 15, 2026, from `templates/handoff-email.md`. **Not sent.** It waits until Haydn says in the thread that he likes the finished site.
+Drafted Dec 15, 2026, from `templates/handoff-email.md`. **Sent Dec 15, 2026,** after Haydn said in the thread "I like it, send the email." It went from haydn@rolln.ai over Gmail SMTP with both X cards attached, and it's confirmed in Sent with `mailq`.
 
 **From:** haydn@rolln.ai. The preview's "About this preview" note offers help at this address.
 **To:** administration@lapuente.net. This is the email on La Puente's own Contact page.
@@ -34,7 +34,7 @@ Checklist:
 - [x] The preview URL is the `*.elf.rolln.ai` host and returns 200.
 - [x] The GitHub link is the `main` tree URL (the site merged to `main` on Dec 15, 2026).
 - [x] Before and after images attached, current, and under 1 MB each: the X cards as JPEGs (about 410 and 480 KB), shot from the live sites after the final deploy on Dec 15, 2026.
-- [ ] Sent, after Haydn confirms he likes the site.
+- [x] Sent Dec 15, 2026, after Haydn confirmed he likes the site.
 
 X post (draft, not posted; Haydn posts it by hand with the two cards, Before first):
 

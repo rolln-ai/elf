@@ -5,7 +5,7 @@ This rebuild was made as a gift for La Puente Home, Inc. in Alamosa. It uses onl
 ## What you received
 
 - Demo: https://lapuente.elf.rolln.ai/ (the Vercel project `elf-lapuente`, which also answers at https://elf-lapuente.vercel.app/).
-- Code: https://github.com/rolln-ai/elf/tree/t3/day-15-lapuente-fixes/sites/lapuente. The preview note on every page points at `t3/day-15-lapuente`, where this build lands once it is merged.
+- Code: https://github.com/rolln-ai/elf/tree/main/sites/lapuente. The preview note on every page links there. The site merged to `main` on Dec 15, 2026.
 - CMS: Decap CMS 3.18.0 at `/admin`. It edits files in the repository, so there is no database and no monthly fee.
 - Auth: GitHub sign-in for editors, through two small functions at `/api/auth` and `/api/callback`. Sign-in is switched off on the demo hosts. You turn it on with your own GitHub App on your own domain.
 

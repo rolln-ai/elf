@@ -43,7 +43,7 @@ const give = program ? { gifts: program.gifts, taxNote: program.taxNote, photo: 
           {program.email && <p><a href={mail(program.email)}>{program.email}</a></p>}
         </div>
         <div class="board-actions">
-          {main && <a class="btn btn-gold" href={tel(main.number)} aria-label={`Call ${program.name}, ${main.number}`}>Call {main.number}</a>}
+          {main && <a class="btn btn-gold" href={tel(main.number)} aria-label={`Call ${main.number}, ${program.name}`}>Call {main.number}</a>}
           {main?.note && <p class="board-note">{main.note}</p>}
           <div class="text-links">
             {program.phones.slice(1).map((n) => <a class="link-on-dark" href={tel(n.number)}>{n.label} {n.number}</a>)}

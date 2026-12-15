@@ -40,6 +40,7 @@ assert.equal(localPath('/about-us'), true); assert.equal(localPath('//evil.examp
 // The text formatter: everything is escaped, a link must pass the page rule,
 // and a phone number or lapuente.net address becomes a tel: or mailto: link.
 assert.equal(inline('<script>alert(1)</script> & "x"'), '&lt;script&gt;alert(1)&lt;/script&gt; &amp; &quot;x&quot;');
+assert.equal(inline('[Donate](/donate)'), '<a class="solo" href="/donate">Donate</a>');
 assert.equal(inline('[Donate](/donate) now'), '<a href="/donate">Donate</a> now');
 assert.throws(() => inline('[x](https://evil.example/)'), /must be/);
 assert.throws(() => inline('[x](javascript:alert(1))'), /must be/);

@@ -19,7 +19,10 @@ export function inline(text: string, where = 'content'): string {
   // 719-589-5909, with an optional extension left as text after the link.
   out = out.replace(/(?<![\d-])(\(?\d{3}\)?[-. ]\d{3}[-.]\d{4})(?![\d-])/g, (m) => hold(`<a href="${tel(m)}">${m}</a>`));
   out = out.replace(/[A-Za-z0-9._%+-]+@lapuente\.net/g, (m) => hold(`<a href="mailto:${m.replace(/\.$/, '')}">${m.replace(/\.$/, '')}</a>${m.endsWith('.') ? '.' : ''}`));
-  return out.replace(/\u0000(\d+)\u0000/g, (_, i) => held[Number(i)]);
+  const html = out.replace(/\u0000(\d+)\u0000/g, (_, i) => held[Number(i)]);
+  // A line that is nothing but one link (an email address or a phone number on
+  // its own) gets a full-height tap target; a link inside a sentence does not.
+  return /^<a [^>]*>[^<]*<\/a>$/.test(html) ? html.replace('<a ', '<a class="solo" ') : html;
 }
 
 /** "12pm", "5:30pm", the way La Puente writes times. */

@@ -31,7 +31,7 @@ const paths = rest.length === 1 && existsSync(rest[0]) ? readFileSync(rest[0], '
 if (!base || !paths.length) { console.error('usage: node scripts/check-overflow.mjs <base-url> <paths.txt | /path/ ...> [--widths 320,390,1440]'); process.exit(2); }
 
 // Things that sit outside the viewport on purpose.
-const SKIP = '.skip, .visually-hidden, .icons, .icons *, [aria-hidden="true"], [aria-hidden="true"] *, .directory:not([open]) .links, .directory:not([open]) .links *';
+const SKIP = '.skip, .visually-hidden, .icons, .icons *, [aria-hidden="true"], [aria-hidden="true"] *, .menu:not([open]) .menu-links, .menu:not([open]) .menu-links *, .harvest-scene, .harvest-scene *';
 
 const browser = await chromium.launch({ channel: 'chrome' });
 let bad = 0;

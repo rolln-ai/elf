@@ -7,13 +7,18 @@ import { inline } from '../lib/text';
 interface Props { blocks: Block[]; where?: string }
 const { blocks, where = 'content' } = Astro.props;
 const t = (s: string) => inline(s, where);
+// A small heading with no larger one before it in the same run of text is the
+// first level under the section heading, so it is marked up as one (and keeps
+// its small look), and screen readers hear the levels in order.
+const firstH3 = blocks.findIndex((b) => b.type === 'h3');
+const minor = (i: number) => firstH3 < 0 || i < firstH3;
 ---
 <div class="prose">
-  {blocks.map((b) => {
+  {blocks.map((b, i) => {
     switch (b.type) {
       case 'p': return <p set:html={t(b.text)} />;
       case 'h3': return <h3 id={b.id} set:html={t(b.text)} />;
-      case 'h4': return <h4 set:html={t(b.text)} />;
+      case 'h4': return minor(i) ? <h3 class="minor" set:html={t(b.text)} /> : <h4 set:html={t(b.text)} />;
       case 'ul': return <ul class={b.cols ? 'cols' : undefined}>{b.items.map((i) => <li set:html={t(i)} />)}</ul>;
       case 'ol': return <ol>{b.items.map((i) => <li set:html={t(i)} />)}</ol>;
       case 'pairs': return <dl class="pairs">{b.items.map((i) => <div><dt set:html={t(i.term)} /><dd set:html={t(i.text)} /></div>)}</dl>;

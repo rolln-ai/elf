@@ -2,7 +2,7 @@
 // on every page: on wide screens the heading sits beside its words and
 // travels with them (position: sticky), and on narrow screens it sits right
 // above them at full width.
-// For every section with a heading (.chapter with a .chapter-head), at 1440,
+// For every section with a heading (.split with a .split-head), at 1440,
 // 1280, 1024, 768, 390, and 320, this checks:
 //   1. side by side: the page is scrolled through the section in steps, and
 //      whenever more of the words are on screen than the heading is tall, the
@@ -20,7 +20,7 @@ const { chromium } = require('playwright');
 const args = process.argv.slice(2);
 const wi = args.indexOf('--widths');
 const widths = wi >= 0 ? args.splice(wi, 2)[1].split(',').map(Number) : [1440, 1280, 1024, 768, 390, 320];
-const [base = 'http://localhost:41141', ...rest] = args;
+const [base = 'http://localhost:41151', ...rest] = args;
 const paths = rest.length === 1 && existsSync(rest[0]) ? readFileSync(rest[0], 'utf8').split('\n').filter(Boolean) : rest.length ? rest : ['/'];
 
 const browser = await chromium.launch({ channel: 'chrome' });
@@ -35,8 +35,8 @@ for (const w of widths) {
       let n = 0, moved = 0, tallest = 0;
       const vh = innerHeight;
       const text = (el) => el.textContent.trim().replace(/\s+/g, ' ').slice(0, 40);
-      for (const section of document.querySelectorAll('.chapter')) {
-        const head = section.querySelector(':scope > .chapter-head'), body = section.querySelector(':scope > .chapter-body');
+      for (const section of document.querySelectorAll('.split')) {
+        const head = section.querySelector(':scope > .split-head'), body = section.querySelector(':scope > .split-body, :scope > .quotes');
         if (!head || !body || !head.getClientRects().length) continue;
         n++;
         scrollTo(0, 0);

@@ -4,6 +4,10 @@
 //   node scripts/check-guards.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { target, wrongTarget } from './lib/release-target.mjs';
 import linkHosts from '../src/lib/link-hosts.json' with { type: 'json' };
 import { rules, pinned, videoId, localPath, resolve, giftFund, strayLinks } from '../src/lib/links.ts';
 import { inline } from '../src/lib/text.ts';
@@ -135,9 +139,26 @@ await assert.rejects(tokenReach('t', async () => new Response('{}', { status: 40
 for (const k of [...Object.keys(all), 'CMS_OAUTH_SCOPE']) delete process.env[k];
 Object.assign(process.env, keep);
 
+// A release goes to one Vercel project. The release script runs here in a
+// folder linked to another one, and must stop before it pulls or deploys.
+assert.equal(wrongTarget(target), null);
+assert.match(wrongTarget({ ...target, projectId: 'prj_another' }), /the project is prj_another/);
+assert.match(wrongTarget({ ...target, orgId: 'team_another' }), /the team is team_another/);
+assert.ok(wrongTarget({}) && wrongTarget(), 'a folder with no IDs must be refused');
+const elsewhere = fs.mkdtempSync(path.join(os.tmpdir(), 'release-'));
+fs.mkdirSync(`${elsewhere}/.vercel`);
+fs.writeFileSync(`${elsewhere}/astro.config.mjs`, '');
+for (const wrong of [{ projectId: 'prj_another' }, { orgId: 'team_another' }]) {
+  fs.writeFileSync(`${elsewhere}/.vercel/project.json`, JSON.stringify({ ...target, ...wrong }));
+  // An empty PATH: if the script got as far as git or vercel, it would fail in another way.
+  const r = spawnSync(process.execPath, [path.resolve('scripts/release.mjs')], { cwd: elsewhere, encoding: 'utf8', env: { PATH: '' } });
+  assert.equal(r.status, 1); assert.match(r.stderr, /linked to the wrong place/);
+}
+fs.rmSync(elsewhere, { recursive: true });
+
 // The crawl of the old site is kept for reference. It must not republish the
 // browser key that was in the old pages' map embeds.
 const keyed = fs.readdirSync('docs/crawl', { recursive: true }).filter((f) => fs.statSync(`docs/crawl/${f}`).isFile())
   .filter((f) => /AIza[0-9A-Za-z_-]{30,}/.test(fs.readFileSync(`docs/crawl/${f}`, 'utf8')));
 assert.deepEqual(keyed, [], `docs/crawl still holds a map key. Replace its value with REDACTED in: ${keyed.join(', ')}`);
-console.log(`check-guards: ${n} link cases passed; the Donate and Colorado Gives links are pinned and cannot be swapped; forms, gift funds, wish lists, and documents are held to their listed names, addresses, and pages; page text is escaped; CMS sign-in is off on the preview hosts and unless every setting is present`);
+console.log(`check-guards: ${n} link cases passed; the Donate and Colorado Gives links are pinned and cannot be swapped; forms, gift funds, wish lists, and documents are held to their listed names, addresses, and pages; page text is escaped; a release to another Vercel project is refused; CMS sign-in is off on the preview hosts and unless every setting is present`);

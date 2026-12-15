@@ -10,6 +10,9 @@
 // if the progress never changes, or never reaches its end. With reduced
 // motion it checks that nothing animates: the sun stays up and the stems
 // stand fully grown.
+// It also checks where the sun starts, with motion on and with it reduced, at
+// 1440, 1280, 1024, 768, and 390: before any scrolling, the first screen shows
+// the whole disc, clear of the signboard above and the ridge below.
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 const require = createRequire(resolve(import.meta.dirname, '../../../package.json'));
@@ -76,6 +79,26 @@ for (const w of widths) {
     else console.log(`ok   ${p} @${w}, reduced motion: nothing animates: the sun stays up and the stems are fully grown`);
   }
   await still.close();
+}
+// The sun's place before any scrolling. Under it the ridge is about three
+// quarters of the drawing's height (public/img/valley.svg).
+const RIDGE = 0.745;
+for (const [w, height] of [[1440, 900], [1280, 900], [1024, 900], [768, 1024], [390, 844]]) for (const reducedMotion of ['no-preference', 'reduce']) {
+  const ctx = await browser.newContext({ viewport: { width: w, height }, reducedMotion });
+  const page = await ctx.newPage();
+  await page.goto(base.replace(/\/$/, '') + '/', { waitUntil: 'load' });
+  const s = await page.evaluate(() => {
+    const box = (q) => document.querySelector(q).getBoundingClientRect();
+    const land = box('.scene .land');
+    return { sun: box('.sun').toJSON(), board: box('.hero .board').bottom, land: land.bottom, high: land.height };
+  });
+  n++;
+  const label = `/ at ${w} by ${height}${reducedMotion === 'reduce' ? ', reduced motion' : ''}`;
+  if (s.sun.top <= s.board) fail(`${label}: the sun starts ${(s.board - s.sun.top).toFixed(0)}px under the signboard's bottom edge`);
+  else if (s.sun.bottom > s.land - s.high * RIDGE) fail(`${label}: the ridge cuts the sun`);
+  else if (s.sun.bottom > height) fail(`${label}: the first screen cuts the sun ${(s.sun.bottom - height).toFixed(0)}px short`);
+  else console.log(`ok   ${label}: a whole sun, ${(s.sun.top - s.board).toFixed(0)}px under the signboard and ${(height - s.sun.bottom).toFixed(0)}px above the fold`);
+  await ctx.close();
 }
 await browser.close();
 console.log(bad ? `${bad} motion problem(s) in ${n} checks` : `motion checks pass: ${n} checks`);

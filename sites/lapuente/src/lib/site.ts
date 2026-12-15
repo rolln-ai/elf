@@ -80,6 +80,6 @@ export const footerCols = [
     { label: 'Voice of La Puente', href: '/about-us/voice-of-la-puente' },
     { label: 'Book a tour', href: '/about-us/book-a-tour' },
     { label: 'Presentations', href: '/about-us/presentations' },
-    { label: 'Contact and leadership', href: '/contact-us' },
+    { label: 'Contact Us', href: '/contact-us' },
   ] },
 ];

@@ -1,0 +1,15 @@
+---
+// A YouTube video that loads nothing from YouTube until the visitor presses
+// the button. Then it plays from youtube-nocookie.com (public/js/site.js).
+// Without scripts the link opens it on YouTube instead.
+import { videoId } from '../lib/links';
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+if (!videoId(id)) throw new Error(`"${id}" is not a YouTube video id (11 letters, digits, - or _).`);
+---
+<div class="video on-dark" data-video={id} data-title={title}>
+  <div class="play">
+    <button class="btn btn-gold" type="button" data-play hidden>Play video: {title}</button>
+    <p>The video plays from YouTube. <a href={`https://www.youtube.com/watch?v=${id}`}>Watch on YouTube</a></p>
+  </div>
+</div>

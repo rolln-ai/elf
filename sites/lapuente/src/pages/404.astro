@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import GroundStrip from '../components/GroundStrip.astro';
+import { site, tel } from '../lib/site';
+---
+<Base title="Page not found" description="This page isn’t here." noindex noCanonical>
+  <section class="page-head">
+    <div class="frame">
+      <div class="board on-dark">
+        <div class="board-main">
+          <h1>Page not found</h1>
+          <p class="board-lead">We couldn’t find that page.</p>
+        </div>
+        <div class="board-side">
+          <p class="board-title">{site.shelter.line}</p>
+          <div class="board-actions">
+            <a class="btn btn-gold" href={tel(site.shelter.phone)}>Call {site.shelter.phone}</a>
+            <div class="text-links">
+              <a class="link-on-dark" href="/get-help">Get help</a>
+              <a class="link-on-dark" href="/programs">Programs</a>
+              <a class="link-on-dark" href="/">Home</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <GroundStrip slot="close" />
+</Base>

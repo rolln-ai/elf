@@ -1,0 +1,51 @@
+---
+// Every inner page: the home page's first screen at a smaller scale (photos
+// uncovered above the porch signboard), then the page's sections on the same
+// grid, closing on a slim strip of the valley drawing.
+import Base from './Base.astro';
+import Photo from '../components/Photo.astro';
+import Seal from '../components/Seal.astro';
+import GroundStrip from '../components/GroundStrip.astro';
+import { inline } from '../lib/text';
+
+interface Props {
+  title: string; description: string; heading: string; lede?: string;
+  crumb?: { label: string; href: string };
+  photos?: string[];
+  /** A program's round seal, shown small on the signboard beside its name. */
+  seal?: string;
+  /** True when the page fills the signboard's right side (slot "side"). */
+  side?: boolean;
+  ld?: Record<string, unknown>[];
+}
+const { title, description, heading, lede, crumb, photos = [], seal, side = false, ld } = Astro.props;
+const [first, second] = photos;
+// One photo stands beside the signboard, which is only as tall as its words.
+// Two photos stand above it.
+const pair = Boolean(first && !second);
+---
+<Base title={title} description={description} ld={ld}>
+  <div class="page-head">
+    {first && !pair && (
+      <div class="frame page-photos">
+        <Photo name={first} frame="first" priority sizes="(min-width: 57rem) 56vw, 92vw" />
+        {second && <Photo name={second} frame="second" priority sizes="(min-width: 57rem) 40vw, 1px" />}
+      </div>
+    )}
+    <div class:list={['frame', { 'page-pair': pair }]}>
+      <div class:list={['board on-dark', { solo: !side, stacked: pair }]}>
+        <div class="board-main">
+          {crumb && <p class="crumb"><a href={crumb.href}>{crumb.label}</a></p>}
+          {seal ? <div class="board-name"><span class="seal-plate"><Seal name={seal} size={104} class="" priority /></span><h1>{heading}</h1></div> : <h1>{heading}</h1>}
+          {lede && <p class="board-lead" set:html={inline(lede, `${title}: lede`)} />}
+        </div>
+        {side && <div class="board-side"><slot name="side" /></div>}
+      </div>
+      {pair && <Photo name={first} frame priority sizes="(min-width: 57rem) 40vw, 92vw" />}
+    </div>
+  </div>
+  <div class="page-body">
+    <slot />
+  </div>
+  <GroundStrip slot="close" />
+</Base>

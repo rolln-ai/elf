@@ -1,0 +1,93 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site, indexable, tel } from '../lib/site';
+import share from '../lib/share.json';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+// site.js is served with a day's cache; the query string changes when the file does.
+const jsv = createHash('sha256').update(readFileSync('public/js/site.js')).digest('hex').slice(0, 10);
+
+interface Props {
+  title: string; description: string; noindex?: boolean; noCanonical?: boolean;
+  /** Extra structured data for this page. */
+  ld?: Record<string, unknown>[];
+}
+const { title, description, noindex = false, noCanonical = false, ld = [] } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const home = path === '/';
+// Search results show about 60 characters: add the name when it fits.
+const fullTitle = home ? `${site.name}: ${title}` : `${title} | ${site.name}`.length <= 60 ? `${title} | ${site.name}` : title;
+const canonical = new URL(path, Astro.site).href;
+const cards = share.cards as Record<string, { file: string; alt: string }>;
+const pages = share.pages as Record<string, string>;
+// A page uses its own card, or its section's (the longest listed path it sits under), or the default.
+const key = pages[path] ?? Object.entries(pages).filter(([p]) => path.startsWith(`${p}/`)).sort((a, b) => b[0].length - a[0].length)[0]?.[1] ?? 'default';
+const card = cards[key] ?? cards.default;
+const og = new URL(`/${card.file}`, Astro.site).href;
+// Everything here is also on the page: the name in the header, the phone and
+// addresses in the footer, and the social links under them.
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  '@id': new URL('/#org', Astro.site).href,
+  name: site.name,
+  legalName: site.legalName,
+  url: Astro.site?.href,
+  logo: new URL('/icon-512.png', Astro.site).href,
+  image: og,
+  telephone: tel(site.phone).slice(4),
+  email: site.email,
+  address: { '@type': 'PostalAddress', streetAddress: site.office.street, addressLocality: site.office.city, addressRegion: site.office.region, postalCode: site.office.zip, addressCountry: 'US' },
+  sameAs: Object.values(site.social),
+};
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: Astro.site?.href, inLanguage: 'en', publisher: { '@id': org['@id'] } };
+const graph = home ? [org, website, ...ld] : [org, ...ld];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {!noCanonical && <link rel="canonical" href={canonical} />}
+    {(!indexable || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f5e9df" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/bitter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/work-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={card.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script src={`/js/site.js?v=${jsv}`} defer></script>
+    <script type="application/ld+json" set:html={JSON.stringify(graph.length === 1 ? graph[0] : graph).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <!-- The outline of the harvest crew and their pickup, traced on the 1280 by 853 photo and normalized to the photo box. -->
+      <clipPath id="truck-outline" clipPathUnits="objectBoundingBox">
+        <path transform="scale(.00078125 .00117233)" d="M250 854L254 780L251 774L262 654L247 644L246 610L238 608L242 589L234 557L251 477Q258 429 291 426L289 416Q270 383 293 354L291 348Q296 307 306 302L335 286L336 279L326 267L318 273L325 264Q327 207 380 244L375 249L379 261L372 278L396 287L404 277L385 268Q383 245 406 251L408 236Q417 231 442 237L445 256L464 257L445 267L443 290Q476 299 483 323Q592 302 773 318Q786 286 828 277L828 264L821 250L822 233L829 232L835 221Q861 213 867 239L868 254L858 271L878 293Q899 293 904 353L893 357L889 376Q913 390 905 432L920 443L940 386L930 386L940 379Q935 349 969 353Q991 356 989 383L999 430Q1031 445 1037 526L1026 552L1012 569L1019 666L1023 698L1019 709L1026 817L1020 825L982 837L976 832L981 813L972 773L964 786L960 801L969 832L972 854Z"/>
+      </clipPath>
+    </svg>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <slot name="close" />
+    <Footer />
+  </body>
+</html>

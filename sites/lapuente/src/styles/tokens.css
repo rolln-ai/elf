@@ -1,0 +1,58 @@
+/* La Puente's colors, as roles. Each role has one job, and every text and
+   mark pair the stylesheet uses is listed in scripts/contrast.mjs, which
+   stops the build under 4.5:1 for text or 3:1 for marks.
+   Components (global.css) use the roles only, never a brand color. */
+:root {
+  /* La Puente's own palette, from their site's stylesheet. */
+  --linen: #f5e9df;
+  --white: #ffffff;
+  --brown: #3f2710;
+  --red: #ad4b42;
+  --red-dark: #8a3c34;
+  --pesto-dark: #525825;
+  --smoky: #6c597a;
+  --smoky-dark: #564761;
+  --gold: #f1ae44;
+  /* Three tones derived from that palette: a second brown for quiet text, a
+     tan dark enough to be a visible line on linen, and a deeper gold for hover. */
+  --umber: #5c432b;
+  --tan: #8a7560;
+  --gold-deep: #e39d30;
+
+  --ground: var(--linen); /* The page */
+  --ground-paper: var(--white); /* Quote cards, the event strip, notes, and the white button on the purple band */
+  --ground-board: var(--brown); /* The porch signboard, photo frames, and the footer */
+  --ground-board-hover: var(--umber); /* A brown button on hover */
+  --ground-give: var(--pesto-dark); /* The gift band */
+  --ground-serve: var(--smoky); /* The volunteer band */
+  --text: var(--brown); /* Body text and headings on linen and white */
+  --text-quiet: var(--umber); /* Addresses, hours, and attributions on linen and white */
+  --text-on-dark: var(--white); /* Headings and text on the signboard, the bands, and the footer */
+  --text-soft-on-dark: var(--linen); /* Supporting text and lines on the signboard, the bands, and the footer */
+  --link: var(--red-dark); /* Text links on linen and white */
+  --action: var(--red); /* The solid Donate button, and the red edge of a quote */
+  --action-hover: var(--red-dark); /* Donate on hover */
+  --action-text: var(--white); /* The Donate label */
+  --beacon: var(--gold); /* The gold call and gift buttons, the gold rules, and the wreath */
+  --beacon-hover: var(--gold-deep); /* A gold button on hover */
+  --beacon-text: var(--brown); /* The label on a gold button: gold carries brown text only */
+  --serve-text: var(--smoky-dark); /* The label on the white Volunteer button */
+  --rule: var(--tan); /* Lines between rows on linen and white */
+  --rule-strong: var(--brown); /* The heavy line that opens a list or a section */
+  --focus: var(--red-dark); /* Focus ring on linen and white */
+  --focus-on-dark: var(--gold); /* Focus ring on the signboard, the bands, and the footer */
+  --accent-line: var(--gold); /* The gold edge of a note or the event strip, and the gold rule under the valley photo: decoration only */
+  --sun: var(--gold); /* The sun in the valley drawing: a fill that never carries text */
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --text-quiet: var(--brown);
+    --text-soft-on-dark: var(--white);
+    --link: var(--brown);
+    --action: var(--red-dark);
+    --ground-serve: var(--smoky-dark);
+    --rule: var(--brown);
+    --focus: var(--brown);
+  }
+}

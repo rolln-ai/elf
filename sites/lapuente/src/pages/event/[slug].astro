@@ -1,0 +1,44 @@
+---
+// One event. Its address is its file name in src/content/events. Once it
+// ends (Denver time) the page says so by itself; nothing is taken down.
+import { getCollection } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import Blocks from '../../components/Blocks.astro';
+import { when, until, denverNow } from '../../lib/dates';
+import { mail } from '../../lib/site';
+import { giftFund } from '../../lib/links';
+
+export async function getStaticPaths() {
+  return (await getCollection('events')).map((e) => ({ params: { slug: e.id }, props: { id: e.id, event: e.data } }));
+}
+const { id, event } = Astro.props;
+const ends = until(event.start, event.end);
+const fund = event.giftFund ? giftFund(id) : undefined;
+const past = ends < denverNow();
+---
+<Page title={event.title} description={event.description} heading={event.title} lede={event.description}
+  crumb={{ label: 'Events', href: '/about-us/events' }} photos={event.photo ? [event.photo] : []} side>
+  <Fragment slot="side">
+    <p class="board-title">{event.timeText ?? when(event.start, event.end)}</p>
+    <div class="board-lines">
+      {event.where && <p>{event.where}</p>}
+      <p class="past-note" data-past data-until={ends} hidden={!past}><strong>This event has passed.</strong></p>
+    </div>
+    {fund && (
+      <div class="board-actions">
+        <div class="text-links"><a class="link-on-dark" href={fund}>{event.giftFund}</a></div>
+      </div>
+    )}
+  </Fragment>
+  <div class="section">
+    <div class="frame event-page">
+      <div class="lead-body"><Blocks top blocks={event.body} where={`event ${event.title}`} /></div>
+      {(event.questions || fund) && (
+        <div class="event-aside">
+          {event.questions && <><h2>Questions?</h2><p><a class="inline-link" href={mail(event.questions)}>{event.questions}</a></p></>}
+          {fund && <p><a class="inline-link" href={fund}>{event.giftFund}</a></p>}
+        </div>
+      )}
+    </div>
+  </div>
+</Page>

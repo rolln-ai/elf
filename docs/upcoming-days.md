@@ -62,7 +62,7 @@ Each line comes from the organization's own site, and every URL loaded (HTTP 200
 
 | Organization | City | Official site | What they do (from their site) |
 | --- | --- | --- | --- |
-| *Alternate:* La Puente | Alamosa | https://www.lapuentehome.org/ | Meets families "with shelter, food, and the support that rebuilds lives" in the San Luis Valley (home page). |
+| La Puente | Alamosa | https://www.lapuentehome.org/ | Meets families "with shelter, food, and the support that rebuilds lives" in the San Luis Valley (home page). **Published Dec 15, 2026 (Day 15)** |
 
 ## Picking the next day
 

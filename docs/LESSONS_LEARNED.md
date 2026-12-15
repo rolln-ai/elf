@@ -142,3 +142,15 @@ Haydn picked GPT's "Side by Side" concept but said "it feels like we're saying l
 - **Crawls can carry live credentials.** The org's public ECTS page linked an Apricot auto-login URL, and the crawl kept it in `_links.json`. The site never showed it, but the repo did. Redact such links during the crawl, and fail the build on auto-login or session-token URLs. Squash-merge so main's history stays clean.
 - **Move the concept gallery before the build deploys.** The gallery moved to its own project, `elf-<slug>-concepts`, so the site could take over `elf-<slug>` and its demo host.
 - **Delegate children branch from the parent's checkout, and a branch can only be checked out in one worktree.** To merge review branches into a build branch that a child still held, merge on a detached HEAD and push to the branch ref.
+
+## Day 15 (La Puente, December 15, 2026)
+
+Haydn asked to "build Neon's concept with GPT's animations and illustrations," then asked for it merged, live on the hub, and the email and X post queued, all the same day.
+
+- **Name every part of a blend.** The build brief listed exactly what came from each concept: Gemini's layout, signboard, seals, type, and palette, and only GPT's valley drawing, sun, wreath, harvest crew, paper grain, and two scroll motions. It also dropped the base concept's own three motions. The design review found the blend intact, with nothing else from GPT carried in.
+- **A concept's headings are invented copy too.** The approved concept's section headings ("Get help today," "Your gift meets an immediate need") weren't La Puente's words, and the design review filed them as high. The fix used headings from the org's own site ("Need services?", "Your support changes everything") and each program's name. From now on, every build brief says that up front.
+- **Decorative art can hide a page from every automated check.** The valley drawing covered the whole 404 page, but it was `aria-hidden` with `pointer-events: none`, so axe, focus, and overflow all passed. The fix gave the strip its own positioning context and added a check for drawings over content, run on the 404 page too.
+- **A crisis audience needs a phone link at every scroll position.** On phones the header now sticks with Call Shelter, Get help, and Donate, and a browser check scrolls every page at 390 by 844.
+- **Scroll before a full-page screenshot.** Lazy images below the fold show as empty boxes otherwise, which looks like a broken build.
+- **A new Vercel project needs its settings pulled before `vercel build`.** Moving the gallery to `elf-lapuente-concepts` failed with `project_settings_required` until `vercel pull --yes --environment production` ran after `vercel link`.
+

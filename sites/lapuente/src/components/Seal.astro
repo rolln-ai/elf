@@ -1,0 +1,13 @@
+---
+// One of La Puente's round program seals (docs/photos/brand). The program's
+// name is always in the text beside it, so the seal itself is decorative.
+import { getImage } from 'astro:assets';
+import { brand } from '../lib/photos';
+interface Props { name: string; size?: number; class?: string; priority?: boolean }
+const { name, size = 118, class: cls = 'seal', priority = false } = Astro.props;
+const src = brand[`badge-${name}`];
+if (!src) throw new Error(`No seal named badge-${name} in docs/photos/brand`);
+const one = await getImage({ src, width: size * 2, format: 'webp', quality: 80 });
+const small = await getImage({ src, width: size, format: 'webp', quality: 80 });
+---
+<img class={cls} src={one.src} srcset={`${small.src} 1x, ${one.src} 2x`} alt="" width={src.width} height={src.height} loading={priority ? 'eager' : 'lazy'} decoding="async" />

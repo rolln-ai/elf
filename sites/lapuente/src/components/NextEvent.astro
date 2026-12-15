@@ -1,0 +1,26 @@
+---
+// The next event, on the Events page's signboard. Every event is here in date
+// order and the stylesheet shows only the first that has not ended, so the next
+// one steps up by itself (public/js/site.js), with no rebuild. With none left
+// the signboard's side is gone.
+import { getCollection } from 'astro:content';
+import { when, until, denverNow } from '../lib/dates';
+import { home } from '../lib/site';
+const now = denverNow();
+const events = (await getCollection('events')).sort((a, b) => a.data.start.localeCompare(b.data.start));
+const ends = (e: (typeof events)[number]) => until(e.data.start, e.data.end);
+---
+<div class="next-event" data-events data-events-hide hidden={!events.some((e) => ends(e) >= now)}>
+  {events.map((e) => (
+    <div data-event data-until={ends(e)} hidden={ends(e) < now}>
+      <p class="board-title">{e.data.title}</p>
+      <div class="board-lines">
+        <p>{e.data.timeText ?? when(e.data.start, e.data.end)}</p>
+        {e.data.where && <p>{e.data.where}</p>}
+      </div>
+      <div class="board-actions">
+        <a class="btn btn-gold" href={`/event/${e.id}`}>{home.strip.link}<span class="visually-hidden">: {e.data.title}</span></a>
+      </div>
+    </div>
+  ))}
+</div>

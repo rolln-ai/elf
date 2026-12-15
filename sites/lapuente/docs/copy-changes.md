@@ -1,0 +1,20 @@
+# Punctuation changed from La Puente's own text
+
+The house style has no em dashes and no spaced en dashes. These are the 14 lines where one was replaced. Nothing else in a line changed.
+
+| Where (docs/crawl) | As La Puente wrote it | On this site |
+| --- | --- | --- |
+| programs__food-bank-network-of-the-slv, line 161 | 10:00 a. m. – 2:00 p. m. | 10:00 a. m. a 2:00 p. m. |
+| programs__crisis-prevention, line 85 | …state of Colorado to support our veterans. Eligible veterans—those with a discharge status other than dishonorable, verified by a DD-214 for… | …state of Colorado to support our veterans. Eligible veterans, those with a discharge status other than dishonorable, verified by a DD-214 fo… |
+| programs__crisis-prevention, line 99 | …re unsure whether we can help, we encourage you to reach out—it’s always worth asking! | …re unsure whether we can help, we encourage you to reach out; it’s always worth asking! |
+| programs__adelante-family-resource-center, line 77 | …perwork, but they also served as an emotional support. I had—and often continue to—put myself last because of my daughter’s medical needs. F… | …perwork, but they also served as an emotional support. I had, and often continue to, put myself last because of my daughter’s medical needs.… |
+| programs__adelante-family-resource-center, line 143 | Sam S. Bloom Foundation — Motivated Families Initiative | Sam S. Bloom Foundation: Motivated Families Initiative |
+| programs__pals-childrens-program, line 59 | Sources of Strength – an evidence-based program promoting resiliency | Sources of Strength, an evidence-based program promoting resiliency |
+| programs__rethreads, line 149 | …. Donations are accepted Monday through Saturday, from 10am – 3pm. Please inform staff that you want your donation to go specifically to ReT… | …. Donations are accepted Monday through Saturday, from 10am to 3pm. Please inform staff that you want your donation to go specifically to Re… |
+| programs__social-enterprises, line 53 | …rough the sale of food, beverages, and locally crafted goods—100% of net profits go directly toward client services. Committed to being a we… | …rough the sale of food, beverages, and locally crafted goods. 100% of net profits go directly toward client services. Committed to being a w… |
+| programs__social-enterprises, line 71 | …hat generate revenue through the resale of second-hand goods—100% of net profits directly support client services at La Puente. Beyond fundi… | …hat generate revenue through the resale of second-hand goods. 100% of net profits directly support client services at La Puente. Beyond fund… |
+| about-us__who-we-are__timeline, line 43 | …und this expansion, La Puente established Social Enterprises—businesses that generate income for the organization’s social services, embody … | …und this expansion, La Puente established Social Enterprises, businesses that generate income for the organization’s social services, embody… |
+| about-us__who-we-are__timeline, line 69 | …iven to reach out to socially marginalized community members—the unsheltered homeless. Due to social anxiety, PTSD, struggles with maintaini… | …iven to reach out to socially marginalized community members, the unsheltered homeless. Due to social anxiety, PTSD, struggles with maintain… |
+| support-us__legacy-fund, line 27 | Have someone in your life—whether it be a friend, neighbor, or relative—who inspires you through their de… | Have someone in your life, whether it be a friend, neighbor, or relative, who inspires you through their … |
+| support-us__legacy-fund, line 31 | …to the Legacy Fund can honor a loved one's memory and values — and some families choose to invite gifts in lieu of flowers at memorial servi… | …to the Legacy Fund can honor a loved one's memory and values, and some families choose to invite gifts in lieu of flowers at memorial servic… |
+| support-us__tax-credits, line 46 | HCTC (30% tax credit) pays down your CO state taxes dollar-for-dollar — it's like a check payable to the CO Dept. of Revenue! | HCTC (30% tax credit) pays down your CO state taxes dollar-for-dollar; it's like a check payable to the CO Dept. of Revenue! |

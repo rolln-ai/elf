@@ -1,0 +1,39 @@
+---
+// Draws a run of text blocks (src/content.config.ts) inside one .prose column.
+import type { Block } from '../content.config';
+import Photo from './Photo.astro';
+import Video from './Video.astro';
+import { inline } from '../lib/text';
+import { resolve } from '../lib/links';
+interface Props {
+  blocks: Block[]; where?: string;
+  /** True when the text comes straight after the page's title, with no section heading over it: its headings are then the page's second level, with the same look. */
+  top?: boolean;
+}
+const { blocks, where = 'content', top = false } = Astro.props;
+const H3 = top ? 'h2' : 'h3', H4 = top ? 'h3' : 'h4';
+const t = (s: string) => inline(s, where);
+// A small heading with no larger one before it in the same run of text is the
+// first level under the section heading, so it is marked up as one (and keeps
+// its small look), and screen readers hear the levels in order.
+const firstH3 = blocks.findIndex((b) => b.type === 'h3');
+const minor = (i: number) => firstH3 < 0 || i < firstH3;
+---
+<div class="prose">
+  {blocks.map((b, i) => {
+    switch (b.type) {
+      case 'p': return <p set:html={t(b.text)} />;
+      case 'h3': return <H3 class={top ? 'sub' : undefined} id={b.id} set:html={t(b.text)} />;
+      case 'h4': return minor(i) ? <H3 class="minor" set:html={t(b.text)} /> : <H4 class={top ? 'minor' : undefined} set:html={t(b.text)} />;
+      case 'ul': return <ul class={b.cols ? 'cols' : undefined}>{b.items.map((i) => <li set:html={t(i)} />)}</ul>;
+      case 'ol': return <ol>{b.items.map((i) => <li set:html={t(i)} />)}</ol>;
+      case 'pairs': return <dl class="pairs">{b.items.map((i) => <div><dt set:html={t(i.term)} /><dd set:html={t(i.text)} /></div>)}</dl>;
+      case 'quote': return <figure class="quote small"><blockquote lang={b.lang}><p set:html={`“${t(b.text)}”`} /></blockquote>{b.by && <figcaption>{b.by}</figcaption>}</figure>;
+      case 'note': return <p class="note" set:html={t(b.text)} />;
+      case 'actions': return <p class="actions">{b.links.map((l) => <a class={l.style === 'donate' ? 'btn btn-donate' : l.style === 'button' ? 'btn btn-board' : 'inline-link'} href={resolve(l.href)}>{l.label}</a>)}</p>;
+      case 'photo': return <Photo name={b.name} frame={b.small ? 'small' : true} sizes="(min-width: 68rem) 720px, 92vw" />;
+      case 'photos': return <div class={`figure-row${b.names.length === 3 ? ' three' : ''}`}>{b.names.map((n) => <Photo name={n} frame sizes="(min-width: 68rem) 30vw, 92vw" />)}</div>;
+      case 'video': return <Video id={b.id} title={b.title} />;
+    }
+  })}
+</div>

@@ -1,0 +1,136 @@
+---
+// Every page whose words live in src/content/pages: the nine program pages,
+// the About, Support, and Volunteer sections, Events, Contact, and Donate.
+// Each keeps the address it has on lapuentehome.org.
+import { getCollection } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import Sections from '../components/Sections.astro';
+import Seal from '../components/Seal.astro';
+import EventList from '../components/EventList.astro';
+import NextEvent from '../components/NextEvent.astro';
+import { site, tel, mail } from '../lib/site';
+import { resolve } from '../lib/links';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
+  return pages.map((p) => ({ params: { path: p.data.path.slice(1) }, props: { page: p.data, programs } }));
+}
+const { page, programs } = Astro.props;
+const slug = page.path.split('/').pop()!;
+const program = page.layout === 'program' ? programs.find((p) => p.id === slug)?.data : undefined;
+if (page.layout === 'program' && !program) throw new Error(`${page.path} is a program page with no file in src/content/programs named ${slug}.json`);
+
+// One id, one place: a link to #hours must land on one heading.
+const ids = page.sections.flatMap((s) => [s.id, ...s.blocks.map((b) => (b.type === 'h3' ? b.id : undefined)), ...s.decades.flatMap((d) => d.blocks.map((b) => (b.type === 'h3' ? b.id : undefined)))]).filter(Boolean) as string[];
+const twice = ids.find((id, i) => ids.indexOf(id) !== i);
+if (twice) throw new Error(`${page.path}: two parts of the page share the id "${twice}".`);
+const has = (id: string) => ids.includes(id);
+for (const a of page.side?.actions ?? []) if (a.href.startsWith('#') && !has(a.href.slice(1))) throw new Error(`${page.path}: the signboard links to ${a.href}, which is not on the page.`);
+
+// Three photos: two above the signboard and one beside the gifts. Two: one in each place.
+const top = program && (program.photos.length > 2 || !program.gifts.length) ? 2 : 1;
+const photos = program ? program.photos.slice(0, top) : page.photos;
+const seal = program?.seal?.replace(/^badge-/, '');
+const side = Boolean(program || page.side || page.layout === 'programs' || page.layout === 'events' || page.layout === 'donate' || page.layout === 'contact');
+const main = program?.phones[0];
+const give = program ? { gifts: program.gifts, taxNote: program.taxNote, photo: program.photos[top] } : undefined;
+---
+<Page title={page.title} description={page.description} heading={page.heading} lede={page.lede} crumb={page.crumb} photos={photos} seal={seal} side={side}>
+  <Fragment slot="side">
+    {program && (
+      <>
+        {program.hoursLabel && <p class="board-title">{program.hoursLabel}</p>}
+        <div class="board-lines">
+          {program.hours.map((h) => <p>{h}</p>)}
+          {program.street && <p>{program.street}{program.city && `, ${program.city}`}</p>}
+          {program.email && <p><a href={mail(program.email)}>{program.email}</a></p>}
+        </div>
+        <div class="board-actions">
+          {main && <a class="btn btn-gold" href={tel(main.number)} aria-label={`Call ${main.number}, ${program.name}`}>Call {main.number}</a>}
+          {main?.note && <p class="board-note">{main.note}</p>}
+          <div class="text-links">
+            {program.phones.slice(1).map((n) => <a class="link-on-dark" href={tel(n.number)}>{n.label} {n.number}</a>)}
+            {has('request') && <a class="link-on-dark" href="#request">{page.sections.find((s) => s.id === 'request')?.heading}</a>}
+          </div>
+        </div>
+      </>
+    )}
+    {!program && page.side && (
+      <>
+        {page.side.title && <p class="board-title">{page.side.title}</p>}
+        <div class="board-actions">
+          {page.side.actions.filter((a) => a.style !== 'link').map((a) => <a class={`btn btn-${a.style}`} href={resolve(a.href)}>{a.label}</a>)}
+          <div class="text-links">
+            {page.side.actions.filter((a) => a.style === 'link').map((a) => <a class="link-on-dark" href={resolve(a.href)}>{a.label}</a>)}
+          </div>
+        </div>
+      </>
+    )}
+    {page.layout === 'programs' && (
+      <>
+        <p class="board-title">{site.shelter.line}</p>
+        <div class="board-actions">
+          <a class="btn btn-gold" href={tel(site.shelter.phone)}>Call {site.shelter.phone}</a>
+          <div class="text-links"><a class="link-on-dark" href="/get-help">Get help</a></div>
+        </div>
+      </>
+    )}
+    {page.layout === 'events' && <NextEvent />}
+    {page.layout === 'donate' && (
+      <>
+        <p class="board-title">{site.legalName}</p>
+        <div class="board-lines">
+          <p>The donation form opens on Little Green Light, La Puente’s donor system.</p>
+        </div>
+        <div class="board-actions">
+          <a class="btn btn-donate" href={site.links.donate}>Donate</a>
+          <div class="text-links">
+            <a class="link-on-dark" href={site.links.coloradoGives}>Colorado Gives</a>
+            <a class="link-on-dark" href={mail(site.giving.email)}>{site.giving.email}</a>
+          </div>
+        </div>
+      </>
+    )}
+    {page.layout === 'contact' && (
+      <>
+        <p class="board-title">{site.shelter.line}</p>
+        <div class="board-actions">
+          <a class="btn btn-gold" href={tel(site.phone)}>Call {site.phone}</a>
+          <div class="text-links">
+            <a class="link-on-dark" href={mail(site.email)}>{site.email}</a>
+          </div>
+        </div>
+      </>
+    )}
+  </Fragment>
+
+  {page.layout === 'programs' && (
+    <div class="section">
+      <div class="frame">
+        <ul class="rows">
+          {programs.map(({ id, data: p }) => (
+            <li class="row">
+              <div class="row-seal">{p.seal && <Seal name={p.seal.replace(/^badge-/, '')} />}</div>
+              <div class="row-body">
+                <h2><a href={`/programs/${id}`}>{p.name}</a></h2>
+                <p>{p.tagline}</p>
+                {p.street && <p class="meta">{p.street}{p.city && `, ${p.city}`}</p>}
+              </div>
+              <div class="row-contact">
+                {p.phones.slice(0, 1).map((n) => (
+                  <>
+                    <a class="phone-call" href={tel(n.number)} aria-label={`Call ${p.name}, ${n.number}`}>{n.number}</a>
+                    {n.note && <span class="phone-note">{n.note}</span>}
+                  </>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  )}
+  {page.layout === 'events' && <EventList />}
+  <Sections sections={page.sections} where={page.path} give={give} />
+</Page>

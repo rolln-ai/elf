@@ -4,7 +4,7 @@
 - Reviewed [`45e8f5d804825f13cba64361d105112e7b3b8ebd`](https://github.com/rolln-ai/elf/commit/45e8f5d804825f13cba64361d105112e7b3b8ebd) in the [Elf repository](https://github.com/rolln-ai/elf/tree/45e8f5d804825f13cba64361d105112e7b3b8ebd/sites/lapuente)
 - Preview hosts [lapuente.elf.rolln.ai](https://lapuente.elf.rolln.ai/) and [elf-lapuente.vercel.app](https://elf-lapuente.vercel.app/)
 - Reviewed December 15, 2026, at 8:47 a.m. MST (America/Denver)
-- Status **open** with zero high, one medium, four low, and one informational finding
+- Status **closed**. Zero high, one medium, four low, and one informational finding: five fixed, and one (S4) decided
 
 ## Scope
 
@@ -66,8 +66,18 @@ These are first responses with redirects disabled. Both hosts returned `X-Robots
 
 ## Fixes made
 
-None. This review changes only this report.
+The review changed only this report. The builder's fixes:
+
+- [`06510df`](https://github.com/rolln-ai/elf/commit/06510df): named forms, gift funds, wish lists, and documents, each held to its pages, with the guard tests (S1, S2, S3).
+- [`25d9edc`](https://github.com/rolln-ai/elf/commit/25d9edc): the release target check and its tests (S5).
+- [`a296391`](https://github.com/rolln-ai/elf/commit/a296391): the edge notes and the editor note in HANDOFF.md (S4, S6), and the resolutions above.
+
+Released from [`a296391`](https://github.com/rolln-ai/elf/commit/a296391) on branch `t3/day-15-lapuente-fixes` with `node scripts/release.mjs` as deployment [`dpl_6GQTRF4pCTYvPJXC2xe48cKNvJoS`](https://vercel.com/rolln/elf-lapuente/6GQTRF4pCTYvPJXC2xe48cKNvJoS) (elf-lapuente-ke35f5sza-rolln.vercel.app), aliased to [lapuente.elf.rolln.ai](https://lapuente.elf.rolln.ai/). The record names the `elf-lapuente` project and that commit, and is not marked dirty. [lapuente.elf.rolln.ai](https://lapuente.elf.rolln.ai/) and [elf-lapuente.vercel.app](https://elf-lapuente.vercel.app/) answer 200 with `X-Robots-Tag: noindex, nofollow`. The commit after it changes only the two review files.
+
+After the release, signed out: the [HTTP root](http://lapuente.elf.rolln.ai/) answers 308 with no robots header, the [Decap map](https://lapuente.elf.rolln.ai/admin/decap/decap-cms.js.map) answers 403 with `noindex` alone, the deployment's own address answers 302 to Vercel's sign-in with `noindex` alone, and a [made-up address](https://lapuente.elf.rolln.ai/no-such-page) answers 404 with both directives. The redirect check against the live host passes: 39 of 39 paths answer 200, 38 of 38 slash forms take one hop, and 78 of 78 answers carry both directives.
+
+`pnpm build` passes: check-secrets, contrast (41 pairs), check-uploads, check-guards (113 link cases, plus the sign-in and release target tests), check-vendor (98 files), check-map (39 rows), check-cms (22 files), copy-check (40 pages), and check-links (40 pages, 2,984 internal links, 0 problems).
 
 ## Remaining / deferred
 
-All six findings await the builder’s response. The first real GitHub exchange, write and read-only roles, branch protection, draft visibility, and access restrictions on the editor require the owner’s cutover configuration.
+No finding is deferred. S4 is a decision for the demo only. These still need the owner's setup at cutover: the first real GitHub sign-in, write and read-only roles, branch protection, draft visibility, and the lock on `/admin`.

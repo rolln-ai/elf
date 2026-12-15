@@ -3,7 +3,7 @@
 - Reviewer thread: `Elf Day: lapuente design review`
 - Preview URL: https://lapuente.elf.rolln.ai/ (the same build is at https://elf-lapuente.vercel.app/)
 - Reviewed at: 2026-12-15, 08:58 MST (America/Denver), against the live demo built from `t3/day-15-lapuente-build` at `2af7c08` (merged into `t3/day-15-lapuente` at `45e8f5d`)
-- Status: open. 14 findings: 2 high, 6 medium, and 6 low.
+- Status: closed. 14 findings: 2 high, 6 medium, and 6 low. All 14 are fixed and live.
 
 I changed nothing in the site. Everything in this file is mine except the builder's "Brand rationale" bullets, which are copied from `HANDOFF.md` as written.
 
@@ -165,8 +165,15 @@ The site feels like La Puente's own place: the welcome sign, the brown porch boa
 
 ## Fixes made
 
-None yet. The builder fills this in.
+- [`06510df`](https://github.com/rolln-ai/elf/commit/06510df): La Puente's own headings and labels (D1), the shared valley strip (D2), the sun's size and place (D3), the sticky header with the call link (D4), text sizes (D5, D14), signboards and their actions (D6), people on the first screens (D7), the events list (D8), repeated headings (D9), share cards (D10), red Donate buttons (D11), the wreath (D12), and the stacked gift photo (D13).
+- [`25d9edc`](https://github.com/rolln-ai/elf/commit/25d9edc): `check-overlap.mjs`, `check-call.mjs`, `check-labels.mjs`, and the sun tests in `check-motion.mjs`.
+- [`0b1a6e8`](https://github.com/rolln-ai/elf/commit/0b1a6e8): heading levels where a section has no heading, labels that wrap when a reader widens the text spacing, and two photo crops.
+- [`a296391`](https://github.com/rolln-ai/elf/commit/a296391): the resolutions above, and HANDOFF.md.
+
+Released from [`a296391`](https://github.com/rolln-ai/elf/commit/a296391) on branch `t3/day-15-lapuente-fixes` with `node scripts/release.mjs` as deployment [`dpl_6GQTRF4pCTYvPJXC2xe48cKNvJoS`](https://vercel.com/rolln/elf-lapuente/6GQTRF4pCTYvPJXC2xe48cKNvJoS) (elf-lapuente-ke35f5sza-rolln.vercel.app), aliased to [lapuente.elf.rolln.ai](https://lapuente.elf.rolln.ai/). The record names the `elf-lapuente` project and that commit, and is not marked dirty. [lapuente.elf.rolln.ai](https://lapuente.elf.rolln.ai/) and [elf-lapuente.vercel.app](https://elf-lapuente.vercel.app/) answer 200 with `X-Robots-Tag: noindex, nofollow`. The commit after it changes only the two review files.
+
+`pnpm build` passes: check-secrets, contrast (41 pairs), check-uploads, check-guards (113 link cases, plus the sign-in and release target tests), check-vendor (98 files), check-map (39 rows), check-cms (22 files), copy-check (40 pages), and check-links (40 pages, 2,984 internal links, 0 problems). Against that build, on all 39 pages: check-edges, check-headings (600 sections), check-overflow at 320, 390, and 1440 with and without WCAG text spacing, check-focus at 390 and 1440 (4,248 stops), check-dates (39 checks), and check-motion (18 checks) pass. With the 404 page added, check-overlap, check-call, and axe at 390 and 1440 pass with no finding. The old live build fails check-overlap, check-call, and the sun tests, as it should. Screenshots of every page's first screen were looked over at 1440, and of most at 390. Phone widths were emulated. No physical phone was used.
 
 ## Remaining / deferred
 
-None yet. The builder fills this in.
+Nothing is deferred. One choice is open for Haydn: rule 3 ("gift" in place of "Donate"). The buttons keep La Puente's own "Donate".

@@ -1,0 +1,365 @@
+/* La Puente concept: State Avenue, door by door.
+   Palette role tokens (contrast pairs in README):
+   --paper page ground, --ink body text, --help urgent help actions,
+   --give donating, --grow volunteering and gardens,
+   --gold street paint and the event fill (dark text only), --white panels. */
+:root {
+  --paper: #f5e9df;
+  --ink: #3f2710;
+  --help: #ad4b42;
+  --help-dark: #8a3c34;
+  --give: #6c597a;
+  --grow: #676e2f;
+  --grow-dark: #525825;
+  --gold: #f1ae44;
+  --white: #ffffff;
+  --radius: 20px;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Varela Round", "Segoe UI", sans-serif;
+  --font-ui: "Work Sans", "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 20px;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; height: auto; }
+figure { margin: 0; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.08; overflow-wrap: normal; margin: 0; }
+h1 { font-size: clamp(2.6rem, 5.2vw, 4.3rem); letter-spacing: -0.01em; }
+h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
+h3 { font-size: 1.45rem; }
+p { margin: 0; }
+a { color: var(--help-dark); text-underline-offset: 3px; }
+a[href^="tel:"] { white-space: nowrap; }
+a:hover { color: var(--ink); }
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.skip {
+  position: absolute; left: 1rem; top: -4rem; z-index: 50;
+  background: var(--ink); color: var(--paper);
+  padding: 0.75rem 1.25rem; border-radius: 0 0 12px 12px;
+  font-family: var(--font-ui); font-weight: 700;
+}
+.skip:focus { top: 0; color: var(--paper); }
+
+/* One shared grid for every section. */
+.wrap {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+section { padding-block: clamp(3.5rem, 7vw, 6.5rem); }
+
+/* Buttons: one solid button per block, rounded per the science brief. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px;
+  padding: 0.7rem 1.6rem;
+  border-radius: 999px;
+  font-family: var(--font-ui); font-weight: 700; font-size: 1.05rem;
+  text-decoration: none;
+  color: var(--white);
+}
+.btn-big { min-height: 56px; padding-inline: 2rem; font-size: 1.15rem; }
+.btn-help { background: var(--help); }
+.btn-help:hover { background: var(--help-dark); color: var(--white); }
+.btn-give { background: var(--give); }
+.btn-give:hover { background: #564761; color: var(--white); }
+.btn-grow { background: var(--grow); }
+.btn-grow:hover { background: var(--grow-dark); color: var(--white); }
+.inline-links, .hero-links {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem;
+  font-family: var(--font-ui); font-weight: 600;
+}
+.inline-links a, .hero-links a {
+  display: inline-flex; align-items: center; min-height: 48px;
+}
+
+/* Header */
+.site-head {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--paper);
+  border-bottom: 3px solid var(--ink);
+}
+.head-in {
+  display: flex; align-items: center; gap: 2rem;
+  padding-block: 0.6rem;
+}
+.brand img { width: 168px; height: auto; }
+.brand { flex: none; }
+.main-nav {
+  display: flex; gap: 1.75rem; margin-left: auto;
+  font-family: var(--font-ui); font-weight: 600; font-size: 1.02rem;
+}
+.main-nav a { color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; min-height: 48px; }
+.main-nav a:hover { text-decoration: underline; }
+.head-actions { display: flex; align-items: center; gap: 1.5rem; margin-left: auto; }
+.main-nav + .head-actions { margin-left: 0; }
+.head-actions .text-link {
+  font-family: var(--font-ui); font-weight: 700; font-size: 1.05rem;
+  display: inline-flex; align-items: center; min-height: 48px;
+}
+
+/* Hero */
+.hero { padding-top: clamp(2.5rem, 5vw, 4.5rem); }
+.hero-copy { grid-column: 1 / 7; align-self: center; display: grid; gap: 1.4rem; }
+.hero-copy p { max-width: 34em; }
+.call-note { font-weight: 700; }
+.hero-photo { grid-column: 7 / 13; }
+.hero-photo img {
+  width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; object-position: 62% 18%;
+  border-radius: var(--radius);
+}
+
+/* State Avenue directory. The gold line is curb paint: it fills as you
+   walk the street by scrolling. Static state is a full gold line. */
+.street { padding-top: 0; }
+.street-panel {
+  position: relative;
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: clamp(1.75rem, 4vw, 3.5rem);
+  padding-left: clamp(2.5rem, 5vw, 4.5rem);
+  overflow: clip;
+}
+.street-panel::before {
+  content: "";
+  position: absolute; left: clamp(1rem, 2.4vw, 1.75rem); top: 0; bottom: 0;
+  width: 10px;
+  background: var(--gold);
+  transform-origin: top;
+}
+.street-head { display: grid; gap: 1rem; margin-bottom: 1rem; }
+.street-head p { max-width: 38em; }
+.door {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr 13.5rem;
+  gap: 1.5rem;
+  padding-block: 1.75rem;
+  border-top: 2px solid var(--paper);
+}
+.door-addr { display: grid; gap: 0.1rem; align-content: start; font-family: var(--font-ui); font-weight: 600; }
+.door-num {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 2.6rem; line-height: 1; color: var(--help-dark);
+}
+.door-body { display: grid; gap: 0.6rem; align-content: start; }
+.door-body p { max-width: 36em; }
+.door-body h3 a { color: var(--ink); }
+.door-call { display: grid; gap: 0.3rem; align-content: start; justify-items: start; }
+.door-hours { font-family: var(--font-ui); font-weight: 600; font-size: 0.98rem; }
+.phone {
+  font-family: var(--font-ui); font-weight: 700; font-size: 1.35rem;
+  color: var(--help-dark); white-space: nowrap;
+  display: inline-flex; align-items: center; min-height: 48px;
+}
+.street-more {
+  border-top: 2px solid var(--paper);
+  padding-top: 1.5rem;
+  max-width: 44em;
+}
+.street-more a { font-weight: 700; }
+
+/* Photo bands */
+.band { padding-block: 0 clamp(3.5rem, 7vw, 6.5rem); }
+.band-fig img {
+  width: 100%; aspect-ratio: 16 / 7.5; object-fit: cover; object-position: center 38%;
+  border-radius: var(--radius);
+}
+.band-last .band-fig img { aspect-ratio: 16 / 8; object-position: center 45%; }
+.band-line {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.3;
+  max-width: 26em;
+  margin-top: 1.75rem;
+}
+.band-line-first { margin: 0 0 1.75rem; }
+
+/* More of the safety net */
+.more { padding-top: 0; }
+.more-list { grid-column: 1 / 8; display: grid; gap: 0; }
+.more-list h2 { margin-bottom: 1rem; }
+.more-row { padding-block: 1.4rem; border-top: 2px solid #e3d0bd; display: grid; gap: 0.5rem; }
+.more-row h3 a { color: var(--ink); }
+.more-row p { max-width: 36em; }
+.more-photo { grid-column: 8 / 13; align-self: stretch; }
+.more-photo img {
+  width: 100%; height: 100%; min-height: 420px; object-fit: cover; object-position: center;
+  border-radius: var(--radius);
+}
+
+/* Quote stands alone, with no portrait beside it. */
+.quote { padding-top: 0; }
+.quote-panel {
+  background: var(--grow);
+  color: var(--white);
+  border-radius: var(--radius);
+  padding: clamp(2rem, 5vw, 4rem);
+  display: grid; gap: 1.25rem;
+}
+.quote-panel blockquote { margin: 0; }
+.quote-panel blockquote p {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(1.7rem, 3.4vw, 2.7rem); line-height: 1.3;
+  max-width: 24em;
+}
+.quote-panel figcaption { font-family: var(--font-ui); font-weight: 600; }
+
+/* Give and volunteer */
+.give { padding-top: 0; }
+.give-copy { grid-column: 1 / 7; display: grid; gap: 1.3rem; align-self: center; }
+.give-copy p { max-width: 34em; }
+.give-photo { grid-column: 7 / 13; }
+.give-photo img {
+  width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; object-position: center 30%;
+  border-radius: var(--radius);
+}
+.vol { padding-top: 0; }
+.vol-photo { grid-column: 1 / 6; }
+.vol-photo img {
+  width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 25%;
+  border-radius: var(--radius);
+}
+.vol-copy { grid-column: 6 / 13; display: grid; gap: 1.3rem; align-self: center; }
+.vol-copy p { max-width: 34em; }
+
+/* Event: gold carries dark text only. */
+.event { padding-top: 0; }
+.event-panel {
+  grid-column: 1 / 10;
+  background: var(--gold);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  display: grid; gap: 1rem;
+}
+.event-panel p { max-width: 40em; }
+.event-panel a { color: var(--ink); font-family: var(--font-ui); font-weight: 700; display: inline-flex; align-items: center; min-height: 48px; }
+
+/* Story */
+.story { padding-top: 0; }
+.story-copy { grid-column: 1 / 8; display: grid; gap: 1.3rem; align-self: center; }
+.story-copy p { max-width: 36em; }
+.story-photo { grid-column: 8 / 13; }
+.story-photo img {
+  width: 100%; aspect-ratio: 4 / 3.2; object-fit: cover;
+  border-radius: var(--radius);
+}
+
+/* Footer */
+.site-foot { background: var(--ink); color: var(--paper); }
+.foot-in {
+  display: flex; flex-wrap: wrap; gap: 2rem 4rem; align-items: start;
+  padding-block: 3rem;
+}
+.foot-main { display: grid; gap: 1rem; max-width: 36em; }
+.foot-name { font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; }
+.site-foot a { color: var(--paper); }
+.site-foot a:hover { color: var(--gold); }
+.foot-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; font-family: var(--font-ui); font-weight: 600; }
+.foot-links a { display: inline-flex; align-items: center; min-height: 48px; }
+.preview-note { margin-left: auto; max-width: 20em; font-size: 1rem; }
+
+/* Scroll motion: curb paint and photo reveal only.
+   The static page is complete without it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .street-panel::before {
+      transform: scaleY(0);
+      animation-name: curb-paint;
+      animation-duration: 1s;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+    }
+    html .street-panel::before {
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    .reveal img {
+      clip-path: inset(7% 5% 7% 5% round 20px);
+      animation-name: photo-open;
+      animation-duration: 1s;
+      animation-timing-function: ease-out;
+      animation-fill-mode: both;
+    }
+    html .reveal img {
+      animation-timeline: view();
+      animation-range: entry 10% entry 90%;
+    }
+  }
+}
+@keyframes curb-paint {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes photo-open {
+  from { clip-path: inset(7% 5% 7% 5% round 20px); }
+  to { clip-path: inset(0 0 0 0 round 20px); }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  body { font-size: 19px; }
+  .main-nav { gap: 1.1rem; }
+  .hero-copy { grid-column: 1 / 7; }
+  .hero-photo { grid-column: 7 / 13; }
+  .door { grid-template-columns: 7rem 1fr 12rem; }
+  .more-list { grid-column: 1 / 8; }
+  .more-photo { grid-column: 8 / 13; }
+}
+@media (max-width: 900px) {
+  .main-nav { display: none; }
+  .main-nav + .head-actions { margin-left: auto; }
+  .door { grid-template-columns: 6.5rem 1fr; }
+  .door-call { grid-column: 2; }
+}
+
+/* Phone: one 4-column grid, photo after the words, nothing over a face. */
+@media (max-width: 768px) {
+  body { font-size: 18px; }
+  .grid { grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .brand img { width: 128px; }
+  .head-in { gap: 1rem; }
+  .head-actions { gap: 1rem; }
+  .hero-copy, .hero-photo,
+  .more-list, .more-photo,
+  .give-copy, .give-photo,
+  .vol-photo, .vol-copy,
+  .story-copy, .story-photo { grid-column: 1 / 5; }
+  .event-panel { grid-column: 1 / 5; }
+  .more-photo { align-self: start; }
+  .hero-photo img { aspect-ratio: 4 / 3.2; object-position: 62% 22%; }
+  .street-panel { padding: 1.5rem 1.25rem 1.5rem 2.25rem; }
+  .street-panel::before { left: 0.8rem; width: 8px; }
+  .door { grid-template-columns: 1fr; gap: 0.75rem; padding-block: 1.5rem; }
+  .door-call { grid-column: auto; }
+  .door-num { font-size: 2.2rem; }
+  .band-fig img { aspect-ratio: 4 / 3; }
+  .more-photo img { min-height: 0; aspect-ratio: 4 / 3; height: auto; }
+  .give-photo img { aspect-ratio: 4 / 3; }
+  .vol-photo img { aspect-ratio: 4 / 3; object-position: center 20%; }
+  .story-photo img { aspect-ratio: 4 / 3; }
+  .foot-in { flex-direction: column; }
+  .preview-note { margin-left: 0; }
+  .btn-big { width: 100%; }
+}

@@ -1,6 +1,6 @@
 # Punctuation changed from La Puente's own text
 
-The house style has no em dashes and no spaced en dashes. These are the 14 lines where one was replaced. Nothing else in a line changed. (Written by `scripts/import-crawl.mjs`.)
+The house style has no em dashes and no spaced en dashes. These are the 14 lines where one was replaced. Nothing else in a line changed.
 
 | Where (docs/crawl) | As La Puente wrote it | On this site |
 | --- | --- | --- |

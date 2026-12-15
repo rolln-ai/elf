@@ -18,8 +18,8 @@ All 38 addresses in La Puente's sitemap answer at the same address here. One pag
 | `src/styles/tokens.css` | Every color, each with one job |
 | `src/styles/global.css` | The rest of the styles. It uses the jobs, never a raw hex |
 | `public/js/site.js` | Events marking themselves past in Alamosa time, the phone menu, and the video that loads only when asked |
-| `src/lib/link-hosts.json`, `src/lib/links.ts` | Where a link may go. The Donate and Colorado Gives links are pinned |
-| `src/lib/share.json`, `scripts/og.mjs` | The six share images and their alt text |
+| `src/lib/link-hosts.json`, `src/lib/links.ts` | Where a link may go. The Donate and Colorado Gives links are pinned, and every form, gift fund, and wish list is named once with the pages it belongs on |
+| `src/lib/share.json`, `scripts/og.mjs` | The ten share images and their alt text |
 | `docs/url-map.csv` | Every old address and what it is here |
 | `docs/crawl/`, `docs/photos/` | The source: a crawl of lapuentehome.org from December 15, 2026, and its photos |
 | `docs/copy-changes.md` | The 14 lines where a dash in La Puente's text became other punctuation |
@@ -33,7 +33,7 @@ pnpm install
 pnpm dev
 ```
 
-`pnpm build` runs the checks and then builds. It fails on a color pair under its WCAG threshold, a link that breaks the link rules, a URL map out of step with the pages, an editor config that does not match the content files, an em dash, a missing Oxford comma, a dead internal link or anchor, or a form or embed on any page.
+`pnpm build` runs the checks and then builds. It fails on a color pair under its WCAG threshold, a link that breaks the link rules or sits on the wrong page, a URL map out of step with the pages, an editor config that does not match the content files, an em dash, a missing Oxford comma, a dead internal link or anchor, or a form or embed on any page.
 
 ## Checks
 
@@ -41,19 +41,22 @@ The browser checks use the Playwright install at the repo root and want a runnin
 
 | Command | What it checks |
 | --- | --- |
-| `node scripts/contrast.mjs` | 40 color pairs, in the default palette and with more contrast on. `--tokens` prints the table |
+| `node scripts/contrast.mjs` | 41 color pairs, in the default palette and with more contrast on. `--tokens` prints the table |
 | `node scripts/check-edges.mjs <url> <paths>` | One container edge per page and every grid item on the twelve-column grid, at 1440, 1280, 1024, 768, and 390 |
 | `node scripts/check-headings.mjs <url> <paths>` | No section heading alone over empty space |
 | `node scripts/check-overflow.mjs <url> <paths> [--spacing]` | Nothing cut off at 320, 390, and 1440, with WCAG text spacing if asked |
 | `node scripts/check-focus.mjs <url> <paths>` | Tabs through every page at 390 and 1440: ring visible, on screen, targets at least 48px tall |
 | `node scripts/check-dates.mjs [url]` | Moves the browser clock: each event going from Upcoming to Past on time, the home page strip, and the phone menu |
-| `node scripts/check-motion.mjs [url]` | The sun and the two stems move with the scroll and reach their end, and nothing moves with reduced motion |
+| `node scripts/check-motion.mjs [url]` | The sun and the two stems move with the scroll and reach their end, and nothing moves with reduced motion. The first screen shows a whole sun |
+| `node scripts/check-overlap.mjs <url> <paths>` | No drawing covers text, a link, a photo, or a signboard, the 404 page included |
+| `node scripts/check-call.mjs <url> <paths>` | On a phone, a call link is on screen at every scroll position |
+| `node scripts/check-labels.mjs` | Every heading and label is in the crawl, or in `docs/labels-ok.txt` with a reason |
 | `node scripts/axe.mjs <url> <axe.min.js> <out.json> <paths>` | axe-core at 390 and 1440 |
 | `node scripts/check-redirects.mjs <url>` | Every row of the URL map against a live host, the same paths with a slash added, both `noindex` and `nofollow` on every answer from a preview host, and writes `docs/redirect-check.md` |
 | `node scripts/og.mjs`, `node scripts/icons.mjs` | Redraw the share images and the icons |
 | `node scripts/words.mjs /` | The home page word count |
 | `node scripts/check-map.mjs` | Runs in the build: the URL map against the pages |
-| `node scripts/check-guards.mjs` | Runs in the build: the link rules (pinned money links, listed gift funds and forms) and the sign-in rules |
+| `node scripts/check-guards.mjs` | Runs in the build: the link rules (pinned money links, named forms, gift funds, and wish lists), the release target, and the sign-in rules |
 | `node scripts/check-secrets.mjs` | Runs in the build: no auto-login link and no session or sign-in token in `docs/` or `src/` |
 | `node scripts/check-vendor.mjs` | Runs in the build: the copied Decap files match the release they were checked against |
 
@@ -61,7 +64,7 @@ The browser checks use the Playwright install at the repo root and want a runnin
 
 ## Deploy
 
-`pnpm release` does it. It refuses a tree with uncommitted or unpushed work, checks that every Node setting agrees, builds, deploys, and reads the deployment record back. The steps it runs are in [HANDOFF.md](HANDOFF.md) under "Deploy". Deploy from this folder, never from the repo root or from `gallery/`, which is linked to a different Vercel project.
+`pnpm release` does it. It refuses a folder linked to another Vercel project (`scripts/release-target.json`) and a tree with uncommitted or unpushed work, checks that every Node setting agrees, builds, deploys, and reads the deployment record back. The steps it runs are in [HANDOFF.md](HANDOFF.md) under "Deploy". Deploy from this folder, never from the repo root or from `gallery/`, which is linked to a different Vercel project.
 
 ## Photos
 

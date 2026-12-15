@@ -1,0 +1,179 @@
+---
+// The home page: Gemini's Welcome Sign (the uncovered photos, the porch
+// signboard, the help rows with the program seals, the standalone quote, the
+// Blanca Peak photo, the directory, the gift band, and the volunteer band)
+// standing in GPT's valley drawing, with the sun, the wreath and stems, and
+// the harvest crew. All words are La Puente's own (src/content/settings/home.json).
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Seal from '../components/Seal.astro';
+import Sprig from '../components/Sprig.astro';
+import EventStrip from '../components/EventStrip.astro';
+import { site, home, tel } from '../lib/site';
+
+const programs = Object.fromEntries((await getCollection('programs')).map((p) => [p.id, p.data]));
+const program = (slug: string) => {
+  const p = programs[slug];
+  if (!p) throw new Error(`home.json names a program that is not in src/content/programs: ${slug}`);
+  return p;
+};
+const rows = home.help.rows.map((r) => {
+  const p = program(r.program);
+  const phone = p.phones.find((x) => x.label === (r as { phoneLabel?: string }).phoneLabel) ?? p.phones[0];
+  return { ...r, seal: p.seal?.replace(/^badge-/, ''), phone: phone.number, name: p.name };
+});
+---
+<Base title={home.title} description={home.description}>
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="frame hero-photos">
+      <Photo name="food-distribution-box-handoff" frame="hero-photo-wide" priority sizes="(min-width: 57rem) 56vw, 1px" />
+      <Photo name="portrait-woman-pink-cap-welcome-sign" frame="hero-photo-welcome" priority sizes="(min-width: 57rem) 40vw, 92vw" />
+    </div>
+    <div class="frame hero-board">
+      <div class="board on-dark">
+        <div class="board-main">
+          <h1 id="hero-heading">{home.headline}</h1>
+          <p class="board-lead">{home.lead}</p>
+        </div>
+        <div class="board-side">
+          <p class="board-title">{site.shelter.line}</p>
+          <div class="board-lines"><p>{home.boardHours}</p></div>
+          <div class="board-actions">
+            <a class="btn btn-gold" href={tel(site.shelter.phone)}>Call {site.shelter.phone}</a>
+            <div class="text-links">
+              <a class="link-on-dark" href="/get-help">Get help by need</a>
+              <a class="link-on-dark" href="/volunteer-and-careers">Volunteer</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scene print" aria-hidden="true">
+      <div class="frame"><div class="sun"></div></div>
+      <img class="land" src="/img/valley.svg" alt="" width="1440" height="226" />
+    </div>
+  </section>
+
+  <section class="section" id="get-help" aria-labelledby="help-heading">
+    <div class="frame">
+      <div class="section-intro">
+        <h2 id="help-heading">{home.help.heading}</h2>
+        <p>{home.help.intro}</p>
+      </div>
+      <ul class="rows">
+        {rows.map((r) => (
+          <li class="row">
+            <div class="row-seal">{r.seal && <Seal name={r.seal} />}</div>
+            <div class="row-body">
+              <h3>{r.heading}</h3>
+              <p>{r.text}</p>
+              <p class="meta">{r.meta}</p>
+            </div>
+            <div class="row-contact">
+              <a class="phone-call" href={tel(r.phone)} aria-label={`Call ${r.name}${r.phoneNote === 'Warmline' ? ' warmline' : ''}, ${r.phone}`}>{r.phone}</a>
+              {r.phoneNote && <span class="phone-note">{r.phoneNote}</span>}
+              <a class="inline-link" href={`/programs/${r.program}`}>{r.link}</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <figure class="quote home-quote">
+        <blockquote lang={home.quote.lang}><p>“{home.quote.text}”</p></blockquote>
+        <figcaption>{home.quote.by}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="story" aria-labelledby="story-heading">
+    <div class="frame">
+      <Photo name="valley-blanca-peak" frame="valley-photo" sizes="(min-width: 86rem) 1320px, 92vw" />
+      <div class="gold-rule" aria-hidden="true"></div>
+      <h2 class="story-heading" id="story-heading">{home.story.heading}</h2>
+      <div class="story-origin"><p>{home.story.origin}</p></div>
+      <div class="story-today">
+        <p>{home.story.today}</p>
+        <a class="inline-link" href="/about-us/who-we-are">{home.story.link}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="programs" aria-labelledby="programs-heading">
+    <div class="frame">
+      <div class="programs-media">
+        <Photo name="pals-kids-face-paint-hug" frame sizes="(min-width: 68rem) 38vw, 92vw" />
+        <Photo name="milagros-man-chalkboard" frame sizes="(min-width: 68rem) 38vw, 92vw" />
+      </div>
+      <div class="programs-content">
+        <h2 id="programs-heading">{home.programs.heading}</h2>
+        <ul class="directory">
+          {home.programs.items.map((i) => (
+            <li>
+              <h3><a href={`/programs/${i.program}`}>{i.label}</a></h3>
+              <p>{i.text}</p>
+            </li>
+          ))}
+        </ul>
+        <a class="inline-link" href="/programs">{home.programs.link}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-give on-dark" id="give" aria-labelledby="give-heading">
+    <div class="frame">
+      <div class="band-copy">
+        <h2 id="give-heading">{home.give.heading}</h2>
+        <p class="band-lead">{home.give.lead}</p>
+        <dl class="gifts">
+          {home.give.gifts.map((g) => (
+            <div class:list={['gift', { featured: g.featured }]}>
+              <dt>{g.amount}</dt>
+              <dd>{g.featured && <span>{home.give.featuredLabel}</span>}{g.text}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="tax-note">{home.give.taxNote}</p>
+        <div class="band-actions">
+          <a class="btn btn-gold" href="/donate">{home.give.button}</a>
+          <div class="text-links">
+            <a class="link-on-dark" href="/support-us/tax-credits">Tax credits</a>
+            <a class="link-on-dark" href={site.links.coloradoGives}>Colorado Gives</a>
+          </div>
+        </div>
+      </div>
+      <Photo name="food-bank-man-potatoes" frame="band-photo" sizes="(min-width: 68rem) 45vw, 92vw" />
+    </div>
+  </section>
+
+  <section class="band band-serve on-dark" id="volunteer" aria-labelledby="volunteer-heading">
+    <div class="frame">
+      <div class="garden">
+        <Photo name="vegi-greenhouse-kale" class="greens" sizes="(min-width: 68rem) 520px, 80vw" />
+        <Sprig />
+        <Sprig right defs={false} />
+      </div>
+      <div class="band-copy">
+        <h2 id="volunteer-heading">{home.volunteer.heading}</h2>
+        <p class="band-lead">{home.volunteer.lead}</p>
+        <div class="band-actions">
+          <a class="btn btn-white" href="/volunteer-careers/community-volunteers">{home.volunteer.button}</a>
+          <div class="text-links">
+            <a class="link-on-dark" href="/americorps">AmeriCorps</a>
+            <a class="link-on-dark" href="/volunteer-careers/la-puente-careers">Careers</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <EventStrip />
+
+  <section class="harvest print" aria-label="A harvest crew in the valley">
+    <div class="frame">
+      <div class="harvest-scene">
+        <img class="land" src="/img/valley.svg" alt="" width="1440" height="226" loading="lazy" />
+        <Photo name="volunteers-truck-potato-field" class="pickup" sizes="(min-width: 57rem) 60vw, 100vw" />
+      </div>
+    </div>
+  </section>
+</Base>

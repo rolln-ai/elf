@@ -1,0 +1,31 @@
+---
+// The event strip: the next event that has not ended, from the CMS. Once it
+// ends (Denver time) it leaves by itself and the next one shows; with none
+// left the strip is gone (public/js/site.js). No rebuild is needed.
+import { getCollection } from 'astro:content';
+import { fullDate, until, denverNow } from '../lib/dates';
+import { clock } from '../lib/text';
+import { home } from '../lib/site';
+const now = denverNow();
+const list = (await getCollection('events')).sort((a, b) => a.data.start.localeCompare(b.data.start))
+  .filter((e) => until(e.data.start, e.data.end) >= now);
+const line = (e: (typeof list)[number]['data']) => {
+  const time = e.timeText ?? (e.start.includes('T') ? (e.end?.includes('T') ? `${clock(e.start)} to ${clock(e.end)}` : clock(e.start)) : '');
+  return [fullDate(e.start), time, e.where].filter(Boolean).join(', ');
+};
+---
+{list.length > 0 && (
+  <section class="event-strip" data-events data-events-hide aria-label="Next event">
+    <div class="frame">
+      {list.map((e) => (
+        <div class="event-banner" data-event data-until={until(e.data.start, e.data.end)}>
+          <div>
+            <h2>{e.data.title}</h2>
+            <p><strong>{line(e.data)}.</strong> {e.data.summary}</p>
+          </div>
+          <a class="inline-link" href={`/event/${e.id}`}>{home.strip.link}<span class="visually-hidden">: {e.data.title}</span></a>
+        </div>
+      ))}
+    </div>
+  </section>
+)}

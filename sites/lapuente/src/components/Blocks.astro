@@ -1,0 +1,28 @@
+---
+// Draws a run of text blocks (src/content.config.ts) inside one .prose column.
+import type { Block } from '../content.config';
+import Photo from './Photo.astro';
+import Video from './Video.astro';
+import { inline } from '../lib/text';
+interface Props { blocks: Block[]; where?: string }
+const { blocks, where = 'content' } = Astro.props;
+const t = (s: string) => inline(s, where);
+---
+<div class="prose">
+  {blocks.map((b) => {
+    switch (b.type) {
+      case 'p': return <p set:html={t(b.text)} />;
+      case 'h3': return <h3 set:html={t(b.text)} />;
+      case 'h4': return <h4 set:html={t(b.text)} />;
+      case 'ul': return <ul class={b.cols ? 'cols' : undefined}>{b.items.map((i) => <li set:html={t(i)} />)}</ul>;
+      case 'ol': return <ol>{b.items.map((i) => <li set:html={t(i)} />)}</ol>;
+      case 'pairs': return <dl class="pairs">{b.items.map((i) => <div><dt set:html={t(i.term)} /><dd set:html={t(i.text)} /></div>)}</dl>;
+      case 'quote': return <figure class="quote small"><blockquote lang={b.lang}><p set:html={`“${t(b.text)}”`} /></blockquote>{b.by && <figcaption>{b.by}</figcaption>}</figure>;
+      case 'note': return <p class="note" set:html={t(b.text)} />;
+      case 'actions': return <p class="actions">{b.links.map((l) => <a class={l.style === 'donate' ? 'btn btn-donate' : l.style === 'button' ? 'btn btn-board' : 'inline-link'} href={l.href}>{l.label}</a>)}</p>;
+      case 'photo': return <Photo name={b.name} frame={b.small ? 'small' : true} sizes="(min-width: 68rem) 720px, 92vw" />;
+      case 'photos': return <div class={`figure-row${b.names.length === 3 ? ' three' : ''}`}>{b.names.map((n) => <Photo name={n} frame sizes="(min-width: 68rem) 30vw, 92vw" />)}</div>;
+      case 'video': return <Video id={b.id} title={b.title} />;
+    }
+  })}
+</div>

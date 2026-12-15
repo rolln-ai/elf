@@ -1,0 +1,39 @@
+---
+// The brown footer. The Shelter phone is here in large type on every page.
+import Logo from './Logo.astro';
+import { site, footerCols, tel, mail, indexable } from '../lib/site';
+import note from '../lib/demo-note.json';
+const social: [string, string][] = [['Facebook', site.social.facebook], ['Instagram', site.social.instagram], ['LinkedIn', site.social.linkedin], ['X', site.social.x], ['YouTube', site.social.youtube]];
+---
+<footer class="site-footer on-dark">
+  <div class="frame footer-grid">
+    <div class="footer-call">
+      <p>{site.shelter.line}</p>
+      <a href={tel(site.shelter.phone)} aria-label={`Call the Shelter, ${site.shelter.phone}`}>{site.shelter.phone}</a>
+    </div>
+    <div class="footer-brand">
+      <div class="logo-plate"><Logo width={148} lazy /></div>
+      <p>{site.legalName} Administrative office: {site.office.street}, {site.office.city}, {site.office.region} {site.office.zip}. Mailing address: {site.mailing}.</p>
+      <address>
+        <a href={tel(site.phone)}>{site.phone}</a><br />
+        <a href={mail(site.email)}>{site.email}</a>
+      </address>
+    </div>
+    {footerCols.map((col) => (
+      <nav class="footer-col" aria-label={col.heading}>
+        <h2>{col.heading}</h2>
+        <ul>{col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </nav>
+    ))}
+    <div class="footer-note">
+      {!indexable && (
+        <div class="preview" id="about-preview">
+          <h2>About this preview</h2>
+          <p>A volunteer-built concept for {note.org}, not their official site, which is <a href={note.officialUrl}>{note.officialLabel}</a>. <a href={note.repoUrl}>The code is on GitHub</a>. If you’d like help with it, write to me at <a href={mail(note.helpEmail)}>{note.helpEmail}</a>.</p>
+          <p><a href={note.seriesUrl}>{note.seriesText}</a></p>
+        </div>
+      )}
+      <p class="social">{social.map(([label, href], i) => <>{i > 0 && ', '}<a href={href}>{label}</a></>)}</p>
+    </div>
+  </div>
+</footer>

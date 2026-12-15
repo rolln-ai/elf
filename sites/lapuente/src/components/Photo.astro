@@ -1,0 +1,32 @@
+---
+// One of La Puente's own photos (docs/photos), as AVIF and WebP at responsive
+// sizes with one JPEG for old browsers. With `frame`, it sits in the rounded
+// brown frame the stylesheet places on the grid. pos keeps faces in a crop.
+import { getImage } from 'astro:assets';
+import { photos, alts, focus } from '../lib/photos';
+interface Props { name: string; alt?: string; sizes?: string; priority?: boolean; class?: string; frame?: boolean | string; pos?: string; caption?: string }
+const { name, alt, sizes = '(min-width: 68rem) 45vw, 92vw', priority = false, class: cls, frame = false, pos, caption } = Astro.props;
+const src = photos[name];
+if (!src) throw new Error(`Photo not found in docs/photos: ${name}`);
+if (alts[name] === undefined) throw new Error(`Photo has no description in src/lib/photos.ts, so it cannot be used: ${name}`);
+const text = alt ?? alts[name];
+const widths = [480, 800, 1200, 1600].filter((w) => w < src.width);
+widths.push(Math.min(src.width, 2000));
+const set = async (format: 'avif' | 'webp', quality: number) =>
+  (await Promise.all(widths.map(async (w) => `${(await getImage({ src, width: w, format, quality })).src} ${w}w`))).join(', ');
+const avif = await set('avif', 50);
+const webp = await set('webp', 64);
+const fallback = await getImage({ src, width: Math.min(1200, src.width), format: 'jpg', quality: 72 });
+const position = pos ?? focus[name];
+const Wrap = frame ? 'figure' : Fragment;
+const wrapProps = frame ? { class: ['photo-frame', typeof frame === 'string' ? frame : ''].filter(Boolean).join(' ') } : {};
+---
+<Wrap {...wrapProps}>
+  <picture class={cls}>
+    <source type="image/avif" srcset={avif} sizes={sizes} />
+    <source type="image/webp" srcset={webp} sizes={sizes} />
+    <img src={fallback.src} alt={text} width={src.width} height={src.height} style={position ? `object-position: ${position}` : undefined}
+      loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" />
+  </picture>
+  {caption && frame && <figcaption class="caption">{caption}</figcaption>}
+</Wrap>

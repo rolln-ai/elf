@@ -1,0 +1,11 @@
+---
+// La Puente's own logo: the house on the line (docs/photos/brand).
+import { getImage } from 'astro:assets';
+import { brand } from '../lib/photos';
+interface Props { width?: number; lazy?: boolean }
+const { width = 154, lazy = false } = Astro.props;
+const src = brand['logo-house-line'];
+const two = await getImage({ src, width: Math.min(src.width, width * 2), format: 'webp', quality: 86 });
+const one = await getImage({ src, width, format: 'webp', quality: 86 });
+---
+<img src={two.src} srcset={`${one.src} 1x, ${two.src} 2x`} alt="La Puente" width={src.width} height={src.height} loading={lazy ? 'lazy' : 'eager'} decoding="async" />

@@ -33,9 +33,9 @@ for (const bad of [
   `https://case.example/app;jsessionid=${fake}`, `https://case.example/session/${fake}/home`, `https://case.example/x?sid=${fake}#top`,
 ]) assert.notEqual(signsIn(bad), '', `the check should refuse ${bad}`);
 for (const fine of [
-  'https://durangoadulted.org/', 'https://www.paypal.com/donate/?hosted_button_id=8DGWJ5NL47JX2', 'https://www.youtube.com/watch?v=bXHQIZWGKYI',
-  'https://forms.office.com/Pages/ResponsePage.aspx?id=lIvIQjgQKke7ncc0DflPmueXgBFyKxZDnUURMlf4LS1UQkUyUEdGTUk1RlAySVlRVEYyUDRCVlJQRi4u',
-  'https://www.google.com/maps/search/?api=1&query=701+Camino+del+Rio+Suite+301+Durango+CO+81301', 'https://example.org/login', 'https://example.org/hash/tables',
+  'https://www.lapuentehome.org/', 'https://secure.lglforms.com/form_engine/s/XaiWLgpZUvD-0X71SkJe6A', 'https://www.youtube.com/watch?v=LxSZelucXqY',
+  'https://docs.google.com/forms/d/e/1FAIpQLSf0Sjlj5xg2UMUd6O7xcxuEagzi5x2_xPGO0XdZw_8FDMuiNg/viewform', 'https://form.jotform.com/261594719116059',
+  'https://drive.google.com/file/d/1Ah9fZa_7qfIDO8JpF5JV4zHnXRewveBI/view', 'https://example.org/login', 'https://example.org/hash/tables',
   'https://maps.googleapis.com/maps/api/js?key=REDACTED', 'https://github.com/rolln-ai/elf/commit/d59e1c9a96cedf1044488ea82d107610b1304bda',
 ]) assert.equal(signsIn(fine), '', `the check should allow ${fine}`);
 

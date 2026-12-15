@@ -253,6 +253,7 @@ Places where your pages disagree, read oddly, or look out of date. I kept your w
 - **The Vercel project's Node setting** was changed from 26 to 24 to match `package.json` and the brief.
 - **Color-vision checks** were done with simulated screenshots (deuteranopia and achromatopsia) and forced colors, reviewed by eye. They are not automated.
 - **Forms on your own domain** stay as links until you connect a form service, so no form posts to a service nobody has set up.
+- **Lighthouse, mobile, on the live demo (December 15, 2026).** Home: performance 99, accessibility 100, best practices 100. Get help and the Food Bank page: 100, 100, and 100. SEO reads 69 on all three for one reason, the noindex tag the demo must carry. It clears at cutover.
 - **Not done:** sign-in has never run against GitHub, and `check-cms --browser` was not run. Nothing was sent to La Puente. No form was submitted anywhere.
 
 ## Before and after

@@ -19,18 +19,21 @@ interface Props {
 }
 const { title, description, heading, lede, crumb, photos = [], seal, side = false, ld } = Astro.props;
 const [first, second] = photos;
+// One photo and no seal: the photo stands beside the signboard, so a square
+// photo keeps its faces. Two photos, or a photo and a seal, stand above it.
+const pair = Boolean(first && !second && !seal);
 ---
 <Base title={title} description={description} ld={ld}>
   <div class="page-head">
-    {first && (
+    {first && !pair && (
       <div class="frame page-photos">
-        <Photo name={first} frame={second || seal ? 'first' : 'only'} priority sizes={second || seal ? '(min-width: 57rem) 56vw, 92vw' : '92vw'} />
+        <Photo name={first} frame="first" priority sizes="(min-width: 57rem) 56vw, 92vw" />
         {second && <Photo name={second} frame="second" priority sizes="(min-width: 57rem) 40vw, 1px" />}
         {!second && seal && <div class="seal-plate"><Seal name={seal} size={300} class="" priority /></div>}
       </div>
     )}
-    <div class="frame">
-      <div class:list={['board on-dark', { solo: !side }]}>
+    <div class:list={['frame', { 'page-pair': pair }]}>
+      <div class:list={['board on-dark', { solo: !side, stacked: pair }]}>
         <div class="board-main">
           {crumb && <p class="crumb"><a href={crumb.href}>{crumb.label}</a></p>}
           <h1>{heading}</h1>
@@ -38,6 +41,7 @@ const [first, second] = photos;
         </div>
         {side && <div class="board-side"><slot name="side" /></div>}
       </div>
+      {pair && <Photo name={first} frame priority sizes="(min-width: 57rem) 40vw, 92vw" />}
     </div>
   </div>
   <div class="page-body">

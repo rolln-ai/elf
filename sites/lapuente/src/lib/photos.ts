@@ -118,4 +118,11 @@ export const focus: Record<string, string> = {
   'milagros-man-chalkboard': '50% 30%',
   'food-bank-man-potatoes': '50% 18%',
   'vegi-greenhouse-kale': '65% 50%',
+  'share-the-magic-couple': '50% 18%',
+  'la-puente-sign-mountains': '50% 78%',
+  'christmas-santa-group': '50% 20%',
+  'americorps-kale-smiles': '70% 15%',
+  'shelter-supply-room': '60% 30%',
+  'two-young-staff-street': '50% 20%',
+  'thanksgiving-two-friends': '50% 25%',
 };

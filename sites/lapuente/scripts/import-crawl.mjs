@@ -248,11 +248,11 @@ const head = { title: title(), description: meta('Meta description'), heading: t
 use('about-us__who-we-are__timeline');
 const italic = (a, b, c) => P(`${t(a)} ${t(b)} ${t(c)}`);
 page('about-us/who-we-are', {
-  path: '/about-us/who-we-are', layout: 'story', ...head, photos: ['shelter-building', 'history-sister-lobato'],
+  path: '/about-us/who-we-are', layout: 'story', ...head, photos: ['shelter-building'],
   sections: [
     mission,
     { kind: 'timeline', heading: 'Our Story', id: 'story', decades: [
-      { decade: t(5), title: t(7), blocks: p(9, 11, 13, 15) },
+      { decade: t(5), title: t(7), blocks: [...p(9, 11, 13, 15), ...photo('history-sister-lobato', true)] },
       { decade: t(17), title: t(19), blocks: [...p(21, 23), P(`${t(25)}${t(27)}`), ...p(29, 31)] },
       { decade: t(33), title: t(35), blocks: p(37, 39, 41, 43) },
       { decade: t(45), title: t(47), blocks: p(49, 51, 53, 55) },

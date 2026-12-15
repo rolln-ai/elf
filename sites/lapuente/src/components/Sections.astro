@@ -185,7 +185,7 @@ const key = (s: Section, i: number) => s.id ?? `part-${i + 1}`;
       // With no heading of its own, a section runs on from the page's title.
       if (!s.heading) return (
         <div class="section" id={s.id} lang={s.lang}>
-          <div class="frame"><div class="lead-body"><Blocks blocks={s.blocks} where={where} /></div></div>
+          <div class="frame"><div class="lead-body"><Blocks top blocks={s.blocks} where={where} /></div></div>
         </div>
       );
       return (

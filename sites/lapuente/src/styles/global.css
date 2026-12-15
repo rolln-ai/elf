@@ -72,6 +72,7 @@ h1, h2, h3, h4 {
   text-wrap: balance;
 }
 p, figure, blockquote, dl, dd { margin: 0; }
+p { overflow-wrap: break-word; }
 address { font-style: normal; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
 .digits, a[href^='tel:'] { font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -148,7 +149,7 @@ main:focus { outline: none; }
 }
 .inline-link { color: var(--link); }
 .inline-link:hover { color: var(--text); }
-.link-on-dark { font-weight: 600; color: var(--text-on-dark); }
+.link-on-dark { overflow-wrap: anywhere; font-weight: 600; color: var(--text-on-dark); }
 .link-on-dark:hover { text-decoration-thickness: 3px; }
 .text-links { display: flex; flex-wrap: wrap; gap: 0 24px; align-items: center; }
 .prose a:not(.btn), .note a, .facts a { color: var(--link); font-weight: 600; }
@@ -317,11 +318,11 @@ main:focus { outline: none; }
 .prose > * + * { margin-top: 1em; }
 .prose a { overflow-wrap: anywhere; }
 a.solo { display: inline-flex; align-items: center; min-height: 48px; }
-.prose > p, .prose > ul, .prose > ol, .prose > h3, .prose > h4, .prose > .note { max-width: var(--measure); }
-.prose h3 { font-size: var(--size-h3); margin-top: 1.7em; }
-.prose h3:first-child { margin-top: 0; }
-.prose h4, .prose h3.minor { font-family: var(--font-body); font-size: var(--size-body); font-weight: 700; letter-spacing: 0; margin-top: 1.4em; }
-.prose h3 + *, .prose h4 + * { margin-top: 0.5em; }
+.prose > p, .prose > ul, .prose > ol, .prose > h2, .prose > h3, .prose > h4, .prose > .note { max-width: var(--measure); }
+.prose h2.sub, .prose h3 { font-size: var(--size-h3); margin-top: 1.7em; }
+.prose h2:first-child, .prose h3:first-child { margin-top: 0; }
+.prose h4, .prose h3.minor, .prose h2.minor { font-family: var(--font-body); font-size: var(--size-body); font-weight: 700; letter-spacing: 0; margin-top: 1.4em; }
+.prose h2 + *, .prose h3 + *, .prose h4 + * { margin-top: 0.5em; }
 .prose ul, .prose ol { padding-left: 1.2em; }
 .prose li + li { margin-top: 0.3em; }
 .prose li::marker { color: var(--text-quiet); }
@@ -454,7 +455,7 @@ a.solo { display: inline-flex; align-items: center; min-height: 48px; }
 .band-serve .frame > .band-copy { grid-column: 7 / 13; padding-right: 0; padding-left: clamp(0px, 2.5vw, 36px); }
 .band-lead { margin-top: 18px; line-height: 1.58; color: var(--text-soft-on-dark); max-width: 54ch; }
 .gifts { margin-top: 28px; border-top: 1px solid var(--text-soft-on-dark); }
-.gift { display: grid; grid-template-columns: 6.2rem 1fr; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--text-soft-on-dark); }
+.gift { display: grid; grid-template-columns: minmax(6.2rem, max-content) 1fr; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--text-soft-on-dark); }
 .gift dt { font-family: var(--font-display); font-size: 1.625rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .gift dd { font-size: 1.125rem; line-height: 1.48; color: var(--text-soft-on-dark); }
 .tax-note { margin-top: 22px; font-size: var(--size-small); line-height: 1.52; max-width: 56ch; }
@@ -517,7 +518,7 @@ a.solo { display: inline-flex; align-items: center; min-height: 48px; }
 .footer-brand p, .footer-brand address { font-size: var(--size-small); line-height: 1.65; max-width: 40ch; }
 .footer-brand address { margin-top: 8px; }
 .footer-brand a { color: var(--text-on-dark); }
-.footer-brand address a { display: inline-flex; align-items: center; min-height: 48px; }
+.footer-brand address a { display: inline-flex; overflow-wrap: anywhere; align-items: center; min-height: 48px; }
 .frame > .footer-col { grid-column: span 2; }
 .footer-col h2 { font-size: 1.25rem; color: var(--text-on-dark); margin-bottom: 8px; }
 .footer-col ul { list-style: none; margin: 0; padding: 0; }
@@ -681,10 +682,12 @@ figcaption.caption { margin-top: 8px; font-size: var(--size-small); color: var(-
   .menu-links { text-align: left; }
   .menu-links { top: calc(100% + 4px); left: auto; right: 0; }
   .header-inner > .header-actions { grid-column: 1 / 13; gap: 8px; }
-  .header-actions .btn { flex: 1 1 auto; padding: 10px 8px; font-size: clamp(1rem, 4.7vw, 1.125rem); }
+  /* The labels wrap only when a visitor widens the text spacing. */
+  .header-actions .btn { flex: 1 1 auto; white-space: normal; padding: 10px 8px; font-size: clamp(1rem, 4.7vw, 1.125rem); }
 }
 
 @media (max-width: 360px) {
+  .board-name { flex-direction: column; align-items: flex-start; }
   .header-inner > .header-actions { gap: 6px; }
   .header-actions .btn { padding-inline: 2px; }
 }

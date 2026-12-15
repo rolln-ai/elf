@@ -5,8 +5,13 @@ import Photo from './Photo.astro';
 import Video from './Video.astro';
 import { inline } from '../lib/text';
 import { resolve } from '../lib/links';
-interface Props { blocks: Block[]; where?: string }
-const { blocks, where = 'content' } = Astro.props;
+interface Props {
+  blocks: Block[]; where?: string;
+  /** True when the text comes straight after the page's title, with no section heading over it: its headings are then the page's second level, with the same look. */
+  top?: boolean;
+}
+const { blocks, where = 'content', top = false } = Astro.props;
+const H3 = top ? 'h2' : 'h3', H4 = top ? 'h3' : 'h4';
 const t = (s: string) => inline(s, where);
 // A small heading with no larger one before it in the same run of text is the
 // first level under the section heading, so it is marked up as one (and keeps
@@ -18,8 +23,8 @@ const minor = (i: number) => firstH3 < 0 || i < firstH3;
   {blocks.map((b, i) => {
     switch (b.type) {
       case 'p': return <p set:html={t(b.text)} />;
-      case 'h3': return <h3 id={b.id} set:html={t(b.text)} />;
-      case 'h4': return minor(i) ? <h3 class="minor" set:html={t(b.text)} /> : <h4 set:html={t(b.text)} />;
+      case 'h3': return <H3 class={top ? 'sub' : undefined} id={b.id} set:html={t(b.text)} />;
+      case 'h4': return minor(i) ? <H3 class="minor" set:html={t(b.text)} /> : <H4 class={top ? 'minor' : undefined} set:html={t(b.text)} />;
       case 'ul': return <ul class={b.cols ? 'cols' : undefined}>{b.items.map((i) => <li set:html={t(i)} />)}</ul>;
       case 'ol': return <ol>{b.items.map((i) => <li set:html={t(i)} />)}</ol>;
       case 'pairs': return <dl class="pairs">{b.items.map((i) => <div><dt set:html={t(i.term)} /><dd set:html={t(i.text)} /></div>)}</dl>;

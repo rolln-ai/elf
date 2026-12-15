@@ -115,7 +115,7 @@ export const focus: Record<string, string> = {
   'portrait-woman-pink-cap-welcome-sign': '50% 38%',
   'valley-blanca-peak': '50% 44%',
   'pals-kids-face-paint-hug': '50% 22%',
-  'milagros-man-chalkboard': '50% 30%',
+  'milagros-man-chalkboard': '50% 72%',
   'food-bank-man-potatoes': '50% 18%',
   'vegi-greenhouse-kale': '65% 50%',
   'share-the-magic-couple': '50% 18%',
@@ -124,5 +124,6 @@ export const focus: Record<string, string> = {
   'americorps-kale-smiles': '70% 15%',
   'shelter-supply-room': '60% 30%',
   'two-young-staff-street': '50% 20%',
+  'milagros-barista-sandwich': '50% 25%',
   'thanksgiving-two-friends': '50% 25%',
 };

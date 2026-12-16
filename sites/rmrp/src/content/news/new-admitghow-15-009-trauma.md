@@ -4,7 +4,7 @@ date: 2015-02-04
 section: blog
 ---
 
-![Trench Owl](/photos/trench-owl.webp)
+![A great horned owl deep in a muddy hole in the ground.](/photos/trench-owl.webp)
 
 Most rescues are simple. It starts out as a phone call about a raptor that is on the ground with some sort of injury. We dispatch a rescuer. Bird comes in. Pretty simple.
 
@@ -14,7 +14,7 @@ Yesterday we received information about a Great Horned owl that had managed to g
 
 During the admit the owl was found to be dehydrated, had abrasions to both eyelids and the wings
 
-![GHOW15-005FB](/photos/rehab-great-horned-owl-mews.webp)
+![A great horned owl stands in the corner of a wooden enclosure.](/photos/rehab-great-horned-owl-mews.webp)
 
  and tail coated in mud. After trying to escape the hole for over a day, the bird had surprisingly few broken feathers. After administering pain medications and subcutaneous fluids this unfortunate owl needed a warm bath to remove the mud from its feathers. Since the bird was very feisty and in stable condition, our triage team decided to bathe the owl immediately to assess the feather condition and avoid further damage that the dried mud might cause. Needless to say this was the last thing in the world this angry GHOW wanted. Luckily the mud had a high sand component and washed off easily. After a quick towel dry he was placed in a comfy cage with a heat disc in our Critical Care Room.
 

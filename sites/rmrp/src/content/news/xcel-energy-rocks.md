@@ -4,7 +4,7 @@ date: 2012-09-18
 section: news
 ---
 
-![](/photos/xcell.webp)
+![Two people hold a large check from Xcel Energy made out to the Rocky Mountain Raptor Program for $5,000.](/photos/xcell.webp)
 
 The Rocky Mountain Raptor Program has received a $5,000 grant from Xcel Energy to enhance and expand its environmental education program to schools throughout Colorado.
 

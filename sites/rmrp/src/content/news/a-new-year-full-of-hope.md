@@ -10,10 +10,10 @@ We survived!!
 
 We are here to care for the majestic raptors that call this area home. When they are sick, injured or orphaned and need help, the staff and volunteers of the Rocky Mountain Raptor Program will be here 24/7 to give them the best possible care and do everything we can to give them their best shot at a “Second Chance at Freedom”.
 
-![](/photos/rehab-hawk-in-donut-bed.webp)
+![A hawk rests in a round padded bed in critical care.](/photos/rehab-hawk-in-donut-bed.webp)
 
 We can only do this important work with the support of all of **YOU** who care as passionately about raptors as we do. For **YOU** we are deeply grateful.
 
 We do not know what challenges lie ahead for us in 2013, but we stand ready……bring it on!! We hope **YOU** will be here with us too.
 
-![](/photos/100-5600.webp)
+![A northern pygmy owl stands on a pink towel.](/photos/100-5600.webp)

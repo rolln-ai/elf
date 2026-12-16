@@ -15,7 +15,7 @@ This calendar project is a huge resource for the RMRP; it’s a way to not only 
   - Photographs can be taken in the wild or in captivity of any raptor around the world.
   - Submission forms for each photograph must be completed. You can download submission forms at [www.rmrp.org.](https://www.rmrp.org/wp-content/uploads/2017/04/2018-Calendar-Submission-Forms-Final.pdf)
   - Photo submissions are $20 for the first photo and $10 for each additional photo. These submission fees help defray the cost of printing the calendar.
-  - Please note that all photographs must show ethical behavior around wildlife. Please refer to the [American Birding Associations Code of Ethics](http://www.aba.org/about/ethics.html).
+  - Please note that all photographs must show ethical behavior around wildlife. Please refer to the American Birding Associations Code of Ethics.
   - Photos must be submitted by July 1, 2017. Submissions must be made on CDR, flash drive, Dropbox or similar media. PLEASE DO NOT EMAIL SUBMISSIONS.
     - Submissions can be mailed to:
 

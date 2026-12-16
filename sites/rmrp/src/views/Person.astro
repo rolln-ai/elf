@@ -1,0 +1,22 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import Parts from '../components/Parts.astro';
+import { sections, brief } from '../lib/md';
+import { mail } from '../lib/site';
+interface Props { person: CollectionEntry<'people'> }
+const { person } = Astro.props;
+const p = person.data;
+const here = `people/${person.id}`;
+const up = p.list === 'board' ? { label: 'Board of Directors', href: '/about/board-of-directors/' } : { label: 'Our Staff', href: '/about/our-staff/' };
+const others = (await getCollection('people', (x) => x.data.list === p.list && !!x.data.path && x.id !== person.id)).sort((a, b) => a.data.order - b.data.order);
+const parts = await sections(person.body ?? '', here);
+---
+<Base title={`${p.name}, ${p.role}`} description={p.description ?? brief(person.body ?? '')}>
+  <article class="person">
+    <Title title={p.name} sub={p.role} crumb={up} where={here} photo={p.photo} photoAlt={p.photoAlt} photoPos={p.photoPos} natural={!!p.photo} tall
+      actions={p.email ? [{ label: p.email, href: mail(p.email), style: 'link' }] : []} />
+    <Parts parts={parts} near={{ heading: up.label, href: up.href, links: others.map((o) => ({ label: o.data.name, href: o.data.path! })) }} />
+  </article>
+</Base>

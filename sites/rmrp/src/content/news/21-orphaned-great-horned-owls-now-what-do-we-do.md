@@ -22,9 +22,7 @@ Older kids are then placed in an outdoor enclosure with our permanently disabled
 
 Unlike many other raptor species that are fairly autonomous after they start flying and hunting, GHOW kids are pretty dependent on their parents until very late summer and into the fall. If they have difficulties venturing out on their own and the hunting isn’t going so well, the young owls will come back to the home territory and food beg to mom and dad. Mom or dad will quickly respond by bringing them a meal of a fat vole or squirrel. GHOW kids aren’t much different than college students in this respect. Except owls don’t bring home their laundry!
 
-![hack box 2](/photos/hack-box-2.webp)
-
-Hack Box
+![A wooden box and platform high on the side of a tall barn, with stairs leading up to it.](/photos/hack-box-2.webp "Hack Box")
 
 How do we fill that void? We do it by using a proven technique called the soft release or “hacking”. Our hack box system consists of a small wooden cage that is attached to the outside of a flight enclosure near the roof. The hack box has two sliding doors, one to the inside and one to the outside. When a group of GHOW kids (no more than 5 at a time) has gone through (2) rounds of live prey testing (which is 1 rat per bird x 5 days per round. You do the math) they are then ready for hack box training. For the two weeks prior to release we drop food for the owls up in the hack box with the box closed to the outdoors and open to the inside flight enclosure. During this period the owls get used to finding their food in the hack box. On the night of the release we drop the food in the box and open the hack box to the outside. Overnight the young GHOW’s venture into the great outdoors to begin their life in the wild. Early the next morning the door to the hack box is closed and the enclosure is then cleaned for the next group to move in. We generally try to hack out all of the young GHOW’s in our care by October 1, so they have some time in the wild before winter weather sets in.
 

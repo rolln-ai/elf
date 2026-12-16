@@ -39,10 +39,11 @@ const pages = defineCollection({
     path, title: z.string(), description: z.string(),
     heading: text, lead: text,
     parent: z.preprocess(blank, path.optional()), label: text, order: z.number().default(50),
-    layout: z.enum(['page', 'urgent', 'events', 'ambassadors', 'memorial', 'people', 'club', 'soar', 'wishlist', 'documents', 'contact', 'clubs', 'stages']).default('page'),
+    layout: z.enum(['page', 'urgent', 'events', 'ambassadors', 'memorial', 'people', 'club', 'soar', 'wishlist', 'documents', 'news', 'index']).default('page'),
     photo, photoAlt: text, photoPos: text, photoNatural: z.boolean().default(false), caption: text,
+    sideBySide: z.boolean().default(false),
+    sponsors: list(z.object({ level: z.string(), logos: list(z.object({ photo: z.preprocess(blank, z.string().regex(/^\/photos\/[A-Za-z0-9._-]+$/)), alt: z.string(), href: z.preprocess(blank, pageLink.optional()) })) })),
     actions: list(z.object({ label: z.string(), href: pageLink, style: z.enum(['button', 'link']).default('link') })),
-    wide: z.boolean().default(false),
   }).refine((p) => !p.photo || !!p.photoAlt, 'A photo needs its description'),
 });
 
@@ -63,7 +64,8 @@ const ambassadors = defineCollection({
 const people = defineCollection({
   loader: md('people'),
   schema: z.object({
-    name: z.string(), role: text, list: z.enum(['staff', 'board']), group: text, order: z.number().default(50),
+    name: z.string(), role: text, list: z.enum(['staff', 'board']), order: z.number().default(50),
+    boardRole: text, boardOrder: z.number().optional(),
     path: z.preprocess(blank, path.optional()), photo, photoAlt: text, photoPos: text,
     email: z.preprocess(blank, z.string().regex(/^[A-Za-z0-9._%+-]+@rmrp\.org$/, 'Use an address at rmrp.org').optional()),
     description: text,

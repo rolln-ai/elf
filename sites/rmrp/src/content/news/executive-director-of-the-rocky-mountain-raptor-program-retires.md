@@ -4,9 +4,7 @@ date: 2017-08-25
 section: news
 ---
 
-![](/photos/judy-and-eagle-compressed.webp)
-
-Judy with Golden Eagle
+![Judy Scherpelz holds a golden eagle on a leather glove.](/photos/judy-and-eagle-compressed.webp "Judy with Golden Eagle")
 
 The Rocky Mountain Raptor Program’s Executive Director, Judy Scherpelz, is retiring after 30 years of devotion to the program she built. Judy says, “I am proud to have been part of this adventure, but the time has come to start a new journey. I am retiring, entrusting the mantle of Executive Director to our long-time staff member and Education Director, Carin Avila. You have known and loved her for 16 years, and she is **_very_** excited to start this new path on her own journey.”
 

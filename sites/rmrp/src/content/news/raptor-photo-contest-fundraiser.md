@@ -12,9 +12,9 @@ The Rocky Mountain Raptor Program invites amateur and professional photographers
 
 Photographs may be taken in the wild or in captivity, and may be of any type of raptor found around the world. Winning photographers will receive a free copy of the calendar, and a discount on additional calendar purchases. Photo format guidelines are as follows: photos must be sized for printing at 12 inches wide by 10 inches high, high-quality JPG file or comparable media. Photos should be submitted via flash drive, CDR or similar media. Please label the media with your name and Email address. PLEASE DO NOT EMAIL PHOTOS. **_Mail all entries to: Rocky Mountain Raptor Program, 2519 S. Shields Street #115, Fort Collins, CO 80526_**.
 
-**_Please note that all photographs must show ethical behavior around wildlife._** Please refer to the American Birding Associations Code of Ethics which can be found at this website: [www.aba.org/about/ethics.html.](http://www.aba.org/about/ethics.html)
+**_Please note that all photographs must show ethical behavior around wildlife._** Please refer to the American Birding Associations Code of Ethics.
 
-**_Deadline for photo submission: July 1, 2016_**. Decisions will be made by August 1, 2015 and all photographers sending submissions will be notified shortly thereafter by e-mail. You may direct any questions to: Judy Scherpelz at 970-484-7756 or [judy@rmrp.org](mailto:judy@rmrp.org). Download submission forms at www.rmrp.org.
+**_Deadline for photo submission: July 1, 2016_**. Decisions will be made by August 1, 2015 and all photographers sending submissions will be notified shortly thereafter by e-mail. You may direct any questions to: Judy Scherpelz at 970-484-7756 or [judy@rmrp.org](mailto:judy@rmrp.org). Download submission forms at [www.rmrp.org](/).
 
 **THANK YOU FOR SAVING THE LIVES OF BIRDS OF PREY!**
 

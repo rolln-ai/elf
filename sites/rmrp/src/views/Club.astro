@@ -1,0 +1,27 @@
+---
+// The 1987 Club: each monthly amount with what it does and what it brings
+// (src/content/settings/giving.json), then the giving link out.
+import type { Section } from '../lib/md';
+import { line, arrow } from '../lib/md';
+import giving from '../content/settings/giving.json';
+import { site } from '../lib/site';
+import Parts from '../components/Parts.astro';
+interface Props { parts: Section[]; near?: any }
+const { parts, near } = Astro.props;
+---
+{parts.slice(0, 1).map((p) => <div class="part grid intro"><div class="prose"><Fragment set:html={p.html} /></div></div>)}
+<section class="part grid club">
+  <h2>Your monthly gift provides:</h2>
+  <ol class="monthly">
+    {giving.monthly.map((m, i) => (
+      <li>
+        <h3>{m.amount} Monthly</h3>
+        <ul>{m.does.map((d) => <li>{d}</li>)}</ul>
+        <p><strong>Benefits</strong> {m.benefit}</p>
+      </li>
+    ))}
+  </ol>
+  <div class="prose"><p>Each level includes the benefits of the previous level.</p><p><em>You can also choose a custom giving amount to fit your preferences.</em></p>
+    <p class="actions-row"><a class="button" href={site.links.donate}>Donate<Fragment set:html={arrow} /></a></p></div>
+</section>
+<Parts parts={parts.slice(1)} near={near} />

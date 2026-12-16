@@ -12,4 +12,4 @@ Most of our volunteers learn about and work directly with the raptors by cleanin
 
 Volunteers must be 12 years or older; those between 12 and 16 must be accompanied by a parent or guardian at each shift. Volunteers are required to attend the weekly Tuesday informational meetings scheduled from 6 to 7:15 p.m, as well as attend one bird care shift per week lasting four hours.
 
-Further information about the orientation session may be found on the RMRP web site: www.rmrp.org. Lisa Winta, RMRP Volunteer Coordinator, may be reached at [Lisa@rmrp.org](mailto:lisa@rmpr.org) or 970-484-7756. The RMRP facility is located at 720 East Vine Drive, one mile north of Mulberry, about halfway between College and Lemay Avenues.
+Further information about the orientation session may be found on the RMRP web site: [www.rmrp.org](/). Lisa Winta, RMRP Volunteer Coordinator, may be reached at [Lisa@rmrp.org](mailto:lisa@rmrp.org) or 970-484-7756. The RMRP facility is located at 720 East Vine Drive, one mile north of Mulberry, about halfway between College and Lemay Avenues.

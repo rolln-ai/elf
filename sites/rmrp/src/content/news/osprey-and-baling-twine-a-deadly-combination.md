@@ -6,9 +6,9 @@ section: blog
 
 We admitted a young Osprey was on 7/21 after it was found on the ground near its nest just northeast of Fort Collins,CO. The bird was emaciated and suffering from a strangulation wound to the lower left leg that was extremely necrotic, leaving the leg nearly amputated. The wound was caused by a large tangled mass of baling twine that had been brought to the nest by the parents and used as nesting material that had accumulated over time. The wound was old and had taken several weeks to reach this advanced state of necrosis. The left leg above the wound was also swollen and infected. Unfortunately, due to the nature and severity of the injury our only option was to humanely euthanize this youngster.
 
-![OSPR 16-117FB](/photos/ospr-16-117fb.webp)
+![An osprey lies with its wings spread beside a tangle of baling twine.](/photos/ospr-16-117fb.webp)
 
-![OPSR 16-117FB2](/photos/opsr-16-117fb2.webp)
+![The osprey’s foot, wrapped in baling twine and grass.](/photos/opsr-16-117fb2.webp)
 
 Discarded baling twine is a very real and widespread problem with Osprey. These raptors are attracted to the varied colors of twine and find it very appealing as nest material. Once incorporated in the nest it becomes an indiscriminate snare waiting for the next unfortunate victim, young or old.
 
@@ -26,6 +26,6 @@ The other solution is for everyone that uses baled straw/hay for their animals t
 
 Please pick up and properly dispose of your baling twine when you are done with it. Re-purpose it in the garden to tie up tomatoes or tie up other miscellaneous items or better yet, recycle it!
 
-The Fort Collins Conservation District has Twine Recycling program that specifically provides an outlet for all of your unwanted baling twine (http://www.ftcollinscd.org/programs/baling-twine-recycling/).
+The Fort Collins Conservation District has Twine Recycling program that specifically provides an outlet for all of your unwanted baling twine.
 
 Young raptors already have a difficult time surviving in the wild during their first year, so let’s work together to give them a fighting chance make it out of the nest and take on the world the way nature intended. mt

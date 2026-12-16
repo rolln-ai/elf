@@ -10,7 +10,7 @@ At our annual Mother’s Day Open House on May 12 from 11am to 2pm we will be ho
 
 **2013 Wish List**
 
-  - RODENTS!! Go to [www.laynelabs.com](http://www.laynelabs.com/), click on “Get Wild’ and select Rocky Mountain Raptor Program for a gift certificate.
+  - RODENTS!! Go to [www.laynelabs.com](https://www.laynelabs.com/), click on “Get Wild’ and select Rocky Mountain Raptor Program for a gift certificate.
 
   - Stamps: First-class postage stamps, flats or rolls
   - Heavy duty welding gloves (new)

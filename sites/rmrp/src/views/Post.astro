@@ -1,0 +1,25 @@
+---
+import { type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import Parts from '../components/Parts.astro';
+import { sections, brief } from '../lib/md';
+import { posts, postPath } from '../lib/posts';
+import { longDate } from '../lib/when';
+interface Props { post: CollectionEntry<'news'> }
+const { post } = Astro.props;
+const here = `news/${post.id}`;
+const all = await posts();
+const i = all.findIndex((p) => p.id === post.id);
+const near = [all[i - 1], all[i + 1], ...all.filter((p) => p.data.date.slice(0, 4) === post.data.date.slice(0, 4))].filter((p, n, l) => p && p.id !== post.id && l.indexOf(p) === n).slice(0, 8);
+const parts = await sections(post.body ?? '', here);
+const text = brief(post.body ?? '');
+---
+<Base title={post.data.title} description={post.data.description ?? (text.length > 50 ? text : `${post.data.title}. ${longDate(post.data.date)}. ${text}`.trim())}>
+  <article class="post">
+    <Title title={post.data.title} crumb={{ label: 'News', href: '/category/news/' }} where={here}>
+      <p class="date"><time datetime={post.data.date}>{longDate(post.data.date)}</time></p>
+    </Title>
+    <Parts parts={parts} near={{ heading: 'News', href: '/category/news/', links: near.map((p) => ({ label: p.data.title, href: postPath(p) })) }} />
+  </article>
+</Base>

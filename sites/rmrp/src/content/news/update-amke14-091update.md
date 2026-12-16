@@ -14,6 +14,4 @@ We keep these birds well hydrated with subcutaneous fluids, give them pain medic
 
 While he still has a way to go, hopefully this bird will be ready for live prey testing soon and then get his Second Chance at Freedom
 
-![![AMKE14-091](/photos/amke14-091.webp)
-
-](http://www.rmrp.org/wp-content/uploads/2014/07/AMKE14-091.jpg)
+![An American kestrel stands on a perch in an enclosure with slatted walls.](/photos/amke14-091.webp)

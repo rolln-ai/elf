@@ -16,7 +16,7 @@ This class explores the anatomy and physiology of raptors. How do these amazing 
 
 **Class 2: Identification (Buteos, Eagles, and Vultures). September 29, 2018**
 
-Class 2 is a full day of learning how to identify the common species of hawks (buteos), eagles and vulture that occur in Colorado. LIVE Educational Ambassador raptors will be in the classroom to help you learn the subtle differences between these species.
+Class 2 is a full day of learning how to identify the common species of hawks (buteos), eagles, and vultures that occur in Colorado. LIVE Educational Ambassador raptors will be in the classroom to help you learn the subtle differences between these species.
 
 **Class 3: Identification (Falcons, Harriers, Osprey, Accipters, and Kites). October 20, 2018**
 
@@ -29,5 +29,3 @@ Whoooooo is that? Learn about Colorado’s owls, where to find them, and how to 
 **Class 5: Field Observation, Adventure! November 17, 2018**
 
 The last class in the series tests your observation and identification skills. You will be taken on a guided tour of Northern Colorado with raptor professionals to help you ID these amazing birds on the wing!
-
-To read the July 3rd E-newsletter please click [here](https://conta.cc/2KJEpYM)

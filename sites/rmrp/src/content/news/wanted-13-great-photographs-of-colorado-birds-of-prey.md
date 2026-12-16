@@ -47,7 +47,7 @@ Fort Collins, CO 80526
 Photos can be of raptors found anywhere in the world. Please note that all photos  
 submitted must demonstrate ethical behavior around wildlife, and any birds photographed,  
 must not have been harassed or intentionally flushed. We will not print any photo of a raptor that has been baited to come to a particular spot. Please refer to the American Birding  
-Associations Code of Ethics which can be found at this website: [www.aba.org/about/ethics.html.](http://www.aba.org/about/ethics.html) If you have submitted a photo of a bird in or around a nest please submit detailed information about your distance from the nest and the type of lens used.  
+Associations Code of Ethics. If you have submitted a photo of a bird in or around a nest please submit detailed information about your distance from the nest and the type of lens used.  
 If the photo you submit has identifiable people in it, you must submit signed photo releases from  
 them, or their parent if they are minors.
 

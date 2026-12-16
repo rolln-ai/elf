@@ -9,7 +9,7 @@ He has a long way to go,but time and a lot of Kestrel attitude could be the righ
 
 Young American Kestrels are fledging (left the nest and learning to fly) all over the region right now.Their whole world is a great big jungle gym
 
-![001](/photos/rehab-kestrel-on-floor.webp)
+![A young American kestrel on a carpeted floor.](/photos/rehab-kestrel-on-floor.webp)
 
 . Bushes,trees garages,light poles,lawn chairs and even garden gnomes are great places for them to perch. Anything that they can fly, flitter and clamber on to aids in building their confidence and flight ability. If you see one of these little guys, or just about any type of bird this time of year doing this…….it’s normal. They don’t necessarily need rescuing, maybe they just need time.
 

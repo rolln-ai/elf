@@ -6,7 +6,7 @@ section: blog
 
 Running a wildlife care rehabilitation program requires public relations, friend raising and fund raising. It takes
 
-![july 4th 009](/photos/people-outreach-booth-july4.webp)
+![Two people behind a table of merchandise in an RMRP tent.](/photos/people-outreach-booth-july4.webp)
 
 many hands, minds and creativity to make all the connections needed for success in our community. If you are a high energy, creative, outgoing person that wants to contribute to the RMRP and help us spread our wings and soar, we want you.
 

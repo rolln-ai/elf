@@ -1,0 +1,7 @@
+---
+// The four SOAR levels and what each one brings, from src/content/settings/giving.json.
+import giving from '../content/settings/giving.json';
+---
+<ol class="levels">
+  {giving.soar.map((s) => <li><h3><strong>{s.amount}</strong> {s.name}</h3><ul>{s.gets.map((g) => <li>{g}</li>)}</ul></li>)}
+</ol>

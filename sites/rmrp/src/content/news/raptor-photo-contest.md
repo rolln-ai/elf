@@ -14,4 +14,4 @@ Judy Scherpelz, RMRP Executive Director, explains the technical requirements for
 
 Please send all entries to 2519 S. Shields St. #115 Fort Collins, CO 80526. Checks for the entry fee should be made out to RMRP. If you wish to pay by credit card, please call the center.
 
-Further questions maybe directed to [judy@rmrp.org](mailto:judy@rmrp.org) or 970-484-7756. www.RMRP.org
+Further questions maybe directed to [judy@rmrp.org](mailto:judy@rmrp.org) or 970-484-7756. [www.RMRP.org](/)

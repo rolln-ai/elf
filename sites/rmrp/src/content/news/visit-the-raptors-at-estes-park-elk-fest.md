@@ -10,13 +10,13 @@ Raptors, Elk and a resilient mountain town nestled at the base of Rocky Mountain
 
 ## September 28 & 29, 2013
 
- UPDATE: Elk Fest is currently on as scheduled! Travel to Estes Park is limited to the Peak to Peak Scenic Byway (Highways 7, 72 & 119) Please visit [this page](http://www.visitestespark.com/maps-and-info/-coloradoflood/) for more map information. **
+ UPDATE: Elk Fest is currently on as scheduled! Travel to Estes Park is limited to the Peak to Peak Scenic Byway (Highways 7, 72 & 119) Please visit this page for more map information.
 
 The haunting call of the bull elk fills the Estes Valley during the early days of fall. The call begins with deep, resonant tones that rise rapidly to a high-pitched squeal before dropping to a series of grunts.
 
 What is this strange sound and what does it mean?
 
-To celebrate the annual elk rut and learn about the “wapiti,” the Native American name for elk, Estes Park hosts the 15thAnnual Elk Fest in Bond Park and the surrounding area. The festival is free but for fees for the elk bugling contest and elk viewing bus tours.
+To celebrate the annual elk rut and learn about the “wapiti,” the Native American name for elk, Estes Park hosts the 15th Annual Elk Fest in Bond Park and the surrounding area. The festival is free but for fees for the elk bugling contest and elk viewing bus tours.
 
 The festival features bugling contests, educational areas, exhibits, the Rocky Mountain Raptor Program, elk seminars, a Mountain Man Rendezvous, Native American music, dancing and storytelling and elk-viewing bus tours.
 
@@ -31,19 +31,17 @@ Afternoon bus tours take people to the best places to view and hear the elk. Eac
 ## Elk Fest 2013 Schedule of Events
 
 **Saturday, September 28**  
-9am-5pm-Children’s area, including face painting, bugle crafts,  
+9am-5pm: Children’s area, including face painting, bugle crafts,  
 Vendors, Rocky Mountain Raptors, exhibits and elk viewing tours  
-10am to 5pm- Elk Viewing Tours  
-11am-12pm & 4pm-5pm- Native American Music, Dancing and Storytelling  
-3pm- Breeding Season, “The Rut”
+10am to 5pm: Elk Viewing Tours  
+11am-12pm & 4pm-5pm: Native American Music, Dancing and Storytelling  
+3pm: Breeding Season, “The Rut”
 
 **Sunday, September 29**  
-9am-5pm- Children’s area, including face painting, bugle crafts,  
+9am-5pm: Children’s area, including face painting, bugle crafts,  
 Vendors, Rocky Mountain Raptors and exhibits  
-9am-4pm- Elk Viewing Tours  
-9:30am- Breeding Season- “The Rut”  
-11am-11:30am- Rocky Mountain Raptor Seminar  
-11:30am-12:30pm & 3pm-4pm- Native American Music, Dancing and Storytelling  
-1pm- Bugling Contest
-
-[http://www.visitestespark.com/events-calendar/special-events/elk-fest/](http://http://www.visitestespark.com/events-calendar/special-events/elk-fest/)
+9am-4pm: Elk Viewing Tours  
+9:30am: Breeding Season: “The Rut”  
+11am-11:30am: Rocky Mountain Raptor Seminar  
+11:30am-12:30pm & 3pm-4pm: Native American Music, Dancing and Storytelling  
+1pm: Bugling Contest

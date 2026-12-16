@@ -6,7 +6,7 @@ section: blog
 
 One of our newest admissions of
 
-![005](/photos/rehab-ferruginous-hawk-lead.webp)
+![A dark morph ferruginous hawk stands in a wood-walled enclosure.](/photos/rehab-ferruginous-hawk-lead.webp)
 
  the New Year is a stunning, adult dark morph Ferruginous hawk that was found on the ground out on the northeastern plains of Colorado near the town of Padroni. This bird was found Sunday and transported by Colorado Parks and Wildlife District Wildlife Manager Aimee Ryel to Briggsdale, CO on Monday evening (1/5) where the bird was handed off to one of our Rehabilitation staff for the final leg of the trip to Fort Collins.
 

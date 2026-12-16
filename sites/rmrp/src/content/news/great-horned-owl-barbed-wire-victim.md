@@ -8,10 +8,7 @@ The first words a raptor hears when it enters RMRP:
 
 > “Please, don’t give up! We’re here to help.”
 
-![](/photos/rehab-owl-hanging-barbed-wire.webp)
-
-Snatched from the skies: owl  
-impaled on a barbed wire fence.
+![A great horned owl hangs by its wing from a barbed wire fence in a field.](/photos/rehab-owl-hanging-barbed-wire.webp "Snatched from the skies: owl impaled on a barbed wire fence.")
 
 We know they can’t understand us. But we wonder…
 
@@ -21,9 +18,7 @@ How does such a mighty hunter, known for their amazing sight, come into such a p
 
 “Ensnarement” is #7 on our Top 10 list of most common injuries to raptors, and we see about 10 of this type of injury each year. We see it most with netting, fishing line, balloon strings, baling twine, or barbed wire; and sadly once the bird is caught, the desperation and repeated attempts to get free often cause grave damage to muscles, tendons, joints and feathers.
 
-![](/photos/rehab-barbed-wire-wing-before-after.webp)
-
-After months of rigorous care, this owl is healing really well!
+![Four photos of an owl’s torn wing, two before treatment and two after it healed.](/photos/rehab-barbed-wire-wing-before-after.webp "After months of rigorous care, this owl is healing really well!")
 
 This Great Horned suffered some of the worst wounds from barbed wire punctures that we’ve seen in a treatable case. His right wing more closely resembled hamburger than a wing. There was exposed bone from shoulder to wrist, extreme bruising, internal trauma, and worst of all: damage to a very important flight tendon.
 
@@ -31,9 +26,7 @@ The Patagial tendon stretches from shoulder to wrist on a wing. Without a workin
 
 We have hope because of science. A relatively new treatment uses laser light to stimulate the building blocks of collagen, which is important in the wound healing of damaged tissues. Collagen is the essential protein required to replace old tissue or to repair injuries. As a result, the laser is effective on open wounds and burns.
 
-![](/photos/rehab-great-horned-owl-bandaged.webp)
-
-Despite its wounds, this owl still has spirit! The bandages keep his wounds protected as they heal.
+![A great horned owl in critical care with a bandage around its wing.](/photos/rehab-great-horned-owl-bandaged.webp "Despite its wounds, this owl still has spirit! The bandages keep his wounds protected as they heal.")
 
 His life is worth the effort.
 

@@ -1,0 +1,16 @@
+---
+// Every old address marked 410 in docs/url-map.csv answers with this page.
+import Base from '../../layouts/Base.astro';
+import { advice } from '../../lib/site';
+const arrow = '<svg aria-hidden="true"><use href="#arrow"/></svg>';
+---
+<Base title="This page is gone" description="This page is no longer on the site." noindex noCanonical>
+  <div class="title-field grid lost">
+    <h1>This page is gone</h1>
+    <div class="actions-row">
+      <a class="button" href="/events/">Events Calendar<Fragment set:html={arrow} /></a>
+      <a class="more" href={advice.href}>{advice.label}</a>
+      <a class="more" href="/contact-us/">Contact Us</a>
+    </div>
+  </div>
+</Base>

@@ -24,3 +24,5 @@ This is a preview host, so an answer without both `noindex` and `nofollow` count
 The reason for each row is in the notes column of the map.
 
 Rerun: `node scripts/check-redirects.mjs https://rmrp.elf.rolln.ai`
+
+This run followed the release of commit `a3e1d505`, which closed both reviews.

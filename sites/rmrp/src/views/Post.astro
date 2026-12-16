@@ -13,9 +13,11 @@ const all = await posts();
 const i = all.findIndex((p) => p.id === post.id);
 const near = [all[i - 1], all[i + 1], ...all.filter((p) => p.data.date.slice(0, 4) === post.data.date.slice(0, 4))].filter((p, n, l) => p && p.id !== post.id && l.indexOf(p) === n).slice(0, 8);
 const parts = await sections(post.body ?? '', here);
-const text = brief(post.body ?? '');
+const text = brief(post.body ?? '', 138);
+// Some titles come back year after year, so the browser's title and the search line carry the date.
+const date = longDate(post.data.date);
 ---
-<Base title={post.data.title} description={post.data.description ?? (text.length > 50 ? text : `${post.data.title}. ${longDate(post.data.date)}. ${text}`.trim())}>
+<Base title={`${post.data.title}, ${date}`} description={post.data.description ?? (text.length > 50 ? `${date}. ${text}` : `${post.data.title}. ${date}. ${text}`.trim())}>
   <article class="post">
     <Title title={post.data.title} crumb={{ label: 'News', href: '/category/news/' }} where={here}>
       <p class="date"><time datetime={post.data.date}>{longDate(post.data.date)}</time></p>

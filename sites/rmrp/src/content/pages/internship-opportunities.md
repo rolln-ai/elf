@@ -48,7 +48,7 @@ A degree (or degree in progress) in natural sciences, wildlife management, veter
 
 ## Duties and Expectations
 
-Skills learned include species identification and natural history, enclosure set up and proper husbandry techniques, raptor restraint/capture, lab work and other procedures as listed below. Individual intern experience, skills and performance will determine the range of activities added to their responsibilities over time. Advanced duties (animal care, rehabilitation care) will not be assigned until the intern has demonstrated understanding, proficiency and reliability in basic husbandry and intermediate tasks.
+Skills learned include species identification and natural history, enclosure set up and proper husbandry techniques, raptor restraint/capture, lab work and other procedures as listed below. Individual intern experience, skills, and performance will determine the range of activities added to their responsibilities over time. Advanced duties (animal care, rehabilitation care) will not be assigned until the intern has demonstrated understanding, proficiency and reliability in basic husbandry and intermediate tasks.
 
 - Cleaning tasks (enclosure cleaning, laundry, dishes, sweeping and mopping floors).
 - Maintaining equipment, facilities, supplies.

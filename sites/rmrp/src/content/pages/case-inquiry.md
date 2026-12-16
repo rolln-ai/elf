@@ -12,7 +12,7 @@ If you helped to rescue a raptor in distress, we understand that you may be inte
 
 ## Make an inquiry by phone
 
-Please contact our facility by phone at (970) 484-7756. Please have the following information ready so we can process your inquiry as quickly as possible:
+Please contact our facility by phone at {{office}}. Please have the following information ready so we can process your inquiry as quickly as possible:
 
 - If the case number was provided to you, please have that number ready.
 - Date raptor was found and brought to RMRP.

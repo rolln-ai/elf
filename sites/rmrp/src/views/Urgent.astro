@@ -32,13 +32,13 @@ const beside = p.path !== main && pair.length === 0 && !!near?.links.length && a
   {after.map((s, i) => (
     <section class="part grid">
       <div class="prose">{s.heading && <h2 id={s.id} set:html={s.heading} />}<Fragment set:html={s.html} /></div>
-      {beside && i === 0 && <nav class="side beside" aria-label={near!.heading}><h2><a href={main}>{near!.heading}</a></h2><ul>{near!.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></nav>}
+      {beside && i === 0 && <nav class="side beside" aria-label={`${near!.heading}, related pages`}><h2><a href={main}>{near!.heading}</a></h2><ul>{near!.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></nav>}
       {s.figures.length > 0 && s.figures.length < 3 && <div class="side"><Figures figures={s.figures} /></div>}
       {s.figures.length > 2 && <div class="across"><Figures figures={s.figures} row /></div>}
     </section>
   ))}
   {p.path !== main && !beside && near && near.links.length > 0 && (
-    <nav class="near grid" aria-label={near.heading}>
+    <nav class="near grid" aria-label={`${near!.heading}, related pages`}>
       <h2>{near.href ? <a href={near.href}>{near.heading}</a> : near.heading}</h2>
       <ul>{near.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
     </nav>

@@ -15,7 +15,7 @@ import Documents from './Documents.astro';
 import Index from './Index.astro';
 import Sponsors from '../components/Sponsors.astro';
 import { around } from '../lib/tree';
-import { sections } from '../lib/md';
+import { sections, facts } from '../lib/md';
 interface Props { page: CollectionEntry<'pages'> }
 const { page } = Astro.props;
 const p = page.data;
@@ -25,7 +25,7 @@ const parts = await sections(page.body ?? '', here);
 const own = { ambassadors: Ambassadors, memorial: Ambassadors, people: People, news: NewsIndex, events: Events, club: Club, soar: SoarPage, wishlist: WishList, documents: Documents, index: Index } as Record<string, any>;
 const View = own[p.layout];
 ---
-<Base title={p.title} description={p.description}>
+<Base title={p.title} description={facts(p.description, here)}>
   {p.layout === 'urgent' ? <Urgent page={page} parts={parts} /> : (
     <article class={`page at-${p.layout}`}>
       <Title title={p.heading ?? p.title} lead={p.lead} crumb={crumb} where={here} photo={p.photo} photoAlt={p.photoAlt} photoPos={p.photoPos} natural={p.photoNatural} caption={p.caption} actions={p.actions} />

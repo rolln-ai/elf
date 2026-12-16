@@ -1,6 +1,7 @@
 /* Inner pages. The home page's type, palette, and twelve tracks, with one
    measure for reading. Nothing moves here. */
 .inner h1 { font-size: clamp(2.75rem, 5vw, 5rem); line-height: 1; letter-spacing: -.035em }
+.inner h1, .inner main h2, .inner main h3 { overflow-wrap: break-word }
 .inner main h2 { font-size: clamp(1.9rem, 2.6vw, 2.6rem); line-height: 1.1; letter-spacing: -.025em }
 .inner main h3 { font-size: clamp(1.375rem, 1.6vw, 1.5625rem); line-height: 1.22; letter-spacing: -.01em }
 .inner main h4 { font-size: 1.1875rem; line-height: 1.3 }
@@ -14,6 +15,10 @@
 .advice span { text-decoration: underline }
 .crumb { grid-area: 1 / 2 / 2 / 8; padding-top: 10px; justify-content: flex-start }
 .crumb a { color: var(--link); font-size: 1.0625rem }
+.crumb a, .beside h2 a, .near h2 a, .row h2 a { display: inline-flex; align-items: center; min-height: 48px; min-width: 44px; margin-block: -6px }
+.alone { display: inline-block; min-width: 44px; padding-block: 12px }
+p > .alone, p > strong > .alone { margin-block: -8px }
+.prose li:has(> .alone), .prose li:has(> strong > .alone) { margin-top: 0 }
 .advice { padding-top: 10px }
 .title-copy { grid-area: 2 / 2 / 3 / 14; padding-block: clamp(20px, 2.2vw, 36px) clamp(44px, 4.6vw, 76px) }
 .title-copy h1 { max-width: 17ch }
@@ -34,6 +39,7 @@ figcaption { font-size: 1rem; line-height: 1.45; margin-top: .6em; max-width: 60
 .title-photo:has(figcaption) img { height: calc(100% - 2.6em) }
 .title-photo figcaption { position: absolute; bottom: .45em; left: 24px; right: var(--edge); margin: 0 }
 figcaption strong { display: block }
+figcaption > a:only-child { display: inline-block; min-width: 44px; padding-block: 13px; margin-block: -12px }
 /* A bird cut from its white background stands on the field itself. */
 .cutout .title-photo { min-height: 0; width: 100%; max-width: 780px; justify-self: end; align-self: end; display: block }
 .cutout .title-photo img { position: static; height: auto; aspect-ratio: 1028 / 788 }
@@ -53,7 +59,7 @@ figcaption strong { display: block }
 .part + .near, .years-list + .near { margin-top: var(--gap) }
 main > article > :last-child:not(.near):not(.title-field), main > article > .page-end { padding-bottom: var(--space) }
 .prose { grid-column: 2 / 9 }
-.prose > * { max-width: 65ch }
+.prose > * { max-width: 60ch }
 .prose > * + * { margin-top: 1em }
 .prose > * + h2 { margin-top: 1.7em }
 .prose > * + h3 { margin-top: 1.6em }
@@ -93,8 +99,8 @@ thead th { border-top: 0 }
 .beside h2 a:hover, .near h2 a:hover { text-decoration: underline }
 .near { padding-block: clamp(36px, 4vw, 64px) var(--space); row-gap: 1em }
 .near::before { content: ""; grid-column: 2 / 14; border-top: 2px solid var(--rule); margin-bottom: clamp(18px, 2vw, 30px) }
-.near h2 { grid-column: 2 / 5 }
-.near ul { grid-column: 5 / 14; columns: 2; column-gap: 2.5em }
+.near h2 { grid-column: 2 / 14 }
+.near ul { grid-column: 2 / 14; columns: 3; column-gap: 2.5em }
 .near li { break-inside: avoid }
 .near li a { display: flex; align-items: center; min-height: 48px; padding-block: 8px; line-height: 1.35 }
 .near li a:has(strong) { display: block; padding-block: 12px }
@@ -110,6 +116,9 @@ thead th { border-top: 0 }
 .prose > ul:first-child, .prose > ol:first-child { margin-top: 0 }
 .row.pictured .prose { grid-column: 6 / 11; padding-right: 28px }
 .row.pictured .side { grid-column: 11 / 14 }
+.stack .row h2 { grid-column: 2 / 14; padding: 0 }
+.stack .row .prose, .stack .row.pictured .prose { grid-column: 2 / 9; padding: 0; margin-top: .9em }
+.stack .row .side, .stack .row.pictured .side { grid-column: 10 / 14; margin-top: .9em }
 .rows + .near { margin-top: 12px }
 
 /* A raptor in distress */
@@ -120,7 +129,7 @@ thead th { border-top: 0 }
 .number { max-width: none; margin-top: 1.3em }
 .number a { display: inline-block; text-decoration: none }
 .number span { display: block; font-weight: 700; font-size: 1.1875rem }
-.number strong { font: 700 clamp(3rem, 7.2vw, 7rem)/1 var(--display); letter-spacing: -.035em; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap }
+.number strong { font: 700 clamp(3rem, 7.2vw, 7rem)/1 var(--display); letter-spacing: -.035em; font-variant-numeric: lining-nums tabular-nums; overflow-wrap: normal }
 .number a:hover strong { text-decoration: underline; text-decoration-thickness: .05em }
 .call-steps { grid-column: 9 / 14; align-self: end }
 .call .prose li::marker { color: inherit; font-weight: 700 }
@@ -168,7 +177,8 @@ li > a:hover .who strong { text-decoration: underline; text-decoration-thickness
 .sponsor > .go { grid-column: 2 / 14 }
 .levels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 40px) }
 .levels > li { border-top: 4px solid var(--action); padding-top: 16px }
-.levels h3 strong { display: block; font-size: clamp(2.4rem, 3.6vw, 3.5rem); line-height: 1; letter-spacing: -.03em; color: var(--link); font-variant-numeric: lining-nums; margin-bottom: .12em }
+.inner main .levels h2 { font-size: clamp(1.375rem, 1.6vw, 1.5625rem); line-height: 1.22; letter-spacing: -.01em }
+.levels strong { display: block; font-size: clamp(2.4rem, 3.6vw, 3.5rem); line-height: 1; letter-spacing: -.03em; color: var(--link); font-variant-numeric: lining-nums; margin-bottom: .12em }
 .levels ul { margin: .9em 0 0; padding: 0; list-style: none; font-size: 1.0625rem; line-height: 1.45 }
 .levels ul li + li { margin-top: .65em }
 .monthly > li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); column-gap: clamp(20px, 2.6vw, 44px); padding-block: clamp(20px, 2.2vw, 34px); border-top: 2px solid var(--rule); align-items: start }
@@ -190,19 +200,21 @@ li > a:hover .who strong { text-decoration: underline; text-decoration-thickness
 .years-list { padding-block: var(--gap) var(--space) }
 .year { padding-block: clamp(18px, 2vw, 30px) }
 .year::before { content: ""; grid-column: 2 / 14; border-top: 2px solid var(--rule); margin-bottom: clamp(18px, 2vw, 30px) }
-.year h2 { grid-column: 2 / 5; font-variant-numeric: lining-nums }
-.year ul { grid-column: 5 / 14; list-style: none; margin: 0; padding: 0 }
-.year li { display: grid; grid-template-columns: minmax(0, 1fr) 8.5em; gap: 1.5em; align-items: baseline }
+.year h2 { grid-column: 2 / 14; font-variant-numeric: lining-nums }
+.year ul { grid-column: 2 / 14; list-style: none; margin: .4em 0 0; padding: 0 }
+.year li { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 1em; align-items: baseline }
 .year li a { padding-block: 11px; color: var(--link); line-height: 1.35 }
-.year time { text-align: right; font-size: 1.0625rem }
-.shelf h2 { grid-column: 2 / 6 }
-.shelf ul { grid-column: 6 / 14; list-style: none; margin: 0; padding: 0 }
-.shelf li { border-top: 2px solid var(--rule); display: grid; grid-template-columns: repeat(auto-fill, minmax(17.5em, 1fr)); gap: 0 1em; padding-block: 6px }
+.year time { order: -1; font-size: 1.0625rem }
+.shelf h2 { grid-column: 2 / 14 }
+.shelf { row-gap: 1em }
+.shelf ul { grid-column: 2 / 14; list-style: none; margin: 0; padding: 0 }
+.shelf li { border-top: 2px solid var(--rule); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17.5em, 100%), 1fr)); gap: 0 1em; padding-block: 6px }
 .shelf li a { justify-self: start }
 .shelf li:first-child { border-top: 0; padding-top: 0 }
 .shelf.single li { border: 0; padding: 0; display: inline-flex; width: 49% }
 .shelf a { display: inline-flex; align-items: center; min-height: 48px; color: var(--link) }
-.kind { white-space: pre }
+.kind { margin-left: .3em }
+.shelf a { flex-wrap: wrap }
 .stores ul { grid-column: 2 / 14; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 2em }
 .stores li:first-child { flex: 0 0 100% }
 .stores li p { margin-top: .6em }
@@ -222,6 +234,7 @@ li > a:hover .who strong { text-decoration: underline; text-decoration-thickness
 .sponsors dt { font: 700 1.375rem/1.2 var(--display) }
 .sponsors dd { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 26px 52px }
 .sponsors dd > * { width: min(100%, var(--w)); display: block }
+.sponsors dd a { padding-block: 5px }
 .sponsors img { mix-blend-mode: multiply }
 .lost { padding-block: var(--space) }
 .lost > * { grid-column: 2 / 14 }
@@ -233,18 +246,19 @@ li > a:hover .who strong { text-decoration: underline; text-decoration-thickness
 }
 @media (max-width: 1000px) {
   .prose { grid-column: 2 / 10 }
+  .part:not(:has(.side)) > .prose { grid-column: 2 / 13 }
   .side, .side.wide { grid-column: 10 / 14 }
   .bio .prose { grid-column: 2 / 9 }
   .bio .side.wide { grid-column: 9 / 14 }
-  .row h2 { grid-column: 2 / 6 }
-  .row .prose, .row.pictured .prose { grid-column: 6 / 14 }
-  .row.pictured .side { grid-column: 6 / 10 }
+  .row h2 { grid-column: 2 / 14; margin-bottom: .5em }
+  .stack .row h2 { margin-bottom: 0 }
+  .row .prose, .row.pictured .prose, .stack .row .prose, .stack .row.pictured .prose { grid-column: 2 / 13 }
+  .row.pictured .side, .stack .row .side, .stack .row.pictured .side { grid-column: 2 / 9; margin-top: 1.4em }
   .species-row h2 { grid-column: 2 / 14; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .7em }
   .species-row ul { grid-column: 2 / 14; margin-top: 18px }
   .species-row.one ul { grid-column: 2 / 8 }
   .species-row > p { grid-column: 8 / 14 }
-  .near h2 { grid-column: 2 / 14 }
-  .near ul { grid-column: 2 / 14 }
+  .near ul { columns: 2 }
   .call .call-copy, .call .call-steps { grid-column: 2 / 14 }
   .call .call-steps { margin-top: 1.5em }
   .advice strong { display: none }
@@ -274,10 +288,9 @@ li > a:hover .who strong { text-decoration: underline; text-decoration-thickness
   .title-field:not(:has(.crumb)):not(.pictured) .title-copy { padding-top: 24px }
   .prose, .bio .prose, .side, .side.wide, .bio .side.wide, .across, .row h2, .row .prose, .row.pictured .prose, .call-copy, .call-steps, .year h2, .year ul, .shelf h2, .shelf ul, .event .when, .event .prose, .contents, .beside { grid-column: 2 / 14 }
   .bio .side { grid-row: 1 }
-  .row.pictured .side { grid-column: 2 / 14 }
+  .row.pictured .side, .stack .row .prose, .stack .row .side, .stack .row.pictured .prose, .stack .row.pictured .side { grid-column: 2 / 14 }
   .figure-row { gap: 18px }
   .figure-row figure { flex-basis: calc(var(--r) * 130px) }
-  .row h2 { margin-bottom: .5em }
   .call { padding-top: 12px }
   .call-steps { margin-top: 1.6em }
   .number { margin-top: 1em }
@@ -294,8 +307,8 @@ li > a:hover .who strong { text-decoration: underline; text-decoration-thickness
   .monthly > li > p { grid-column: 1; margin-top: 0 }
   .prose .names { font-size: 1.0625rem }
   .year li { grid-template-columns: 1fr; gap: 0; padding-block: 6px }
-  .year li a { padding-block: 6px 2px }
-  .year time { text-align: left }
+  .year li a { padding-block: 12px; order: -1 }
+  .year time { order: 0 }
   .shelf.single li { width: 49% }
   .shelf h2 { margin-bottom: .2em }
   .groups { columns: 1 }

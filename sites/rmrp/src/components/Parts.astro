@@ -23,12 +23,12 @@ const beside = !pictured && !contents && parts.length > 0 && !!near?.links.lengt
   <div class="part grid">
     <div class="prose">{parts.map((p) => <>{p.heading && <h2 id={p.id} set:html={p.heading} />}<Fragment set:html={p.html} /></>)}<slot name="end" /></div>
     {contents && <nav class="side contents" aria-label="On this page"><ul>{headed.map((p) => <li><a href={`#${p.id}`} set:html={p.heading!.replace(/<\/?a[^>]*>/g, '')} /></li>)}</ul></nav>}
-    {beside && <nav class="side beside" aria-label={near!.heading}><h2>{near!.href ? <a href={near!.href}>{near!.heading}</a> : near!.heading}</h2><ul>{near!.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></nav>}
+    {beside && <nav class="side beside" aria-label={`${near!.heading}, related pages`}><h2>{near!.href ? <a href={near!.href}>{near!.heading}</a> : near!.heading}</h2><ul>{near!.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></nav>}
   </div>
 ))}
 <slot />
 {!beside && near && near.links.length > 0 && (
-  <nav class="near grid" aria-label={near.heading}>
+  <nav class="near grid" aria-label={`${near!.heading}, related pages`}>
     <h2>{near.href ? <a href={near.href}>{near.heading}</a> : near.heading}</h2>
     <ul>{near.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
   </nav>

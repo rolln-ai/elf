@@ -16,4 +16,4 @@ The ideal candidate can work a regular schedule (same day/s each week) and work 
 
 Though an unpaid position, RMRP offers a fun and rewarding work environment, and highly values volunteers, donors and everyone we encounter.
 
-If interested, please call 970-484-7756, or email [give@rmrp.org](mailto:give@rmrp.org). You can also apply from [Support Volunteer Opportunities](/volunteer/support-volunteer-opportunities/).
+If interested, please call {{office}}, or email [give@rmrp.org](mailto:give@rmrp.org). You can also apply from [Support Volunteer Opportunities](/volunteer/support-volunteer-opportunities/).

@@ -1,7 +1,7 @@
 ---
 path: /rehabilitation/how-to-handle-an-injured-raptor/
 title: "How to Handle an Injured Raptor"
-description: "Handling an injured raptor can be very dangerous. Only follow this procedure if you are unable to contact RMRP at 970-222-0322."
+description: "Handling an injured raptor can be very dangerous. Only follow this procedure if you are unable to contact RMRP at {{hotline}}."
 parent: /raptoremergency/
 order: 2
 layout: urgent

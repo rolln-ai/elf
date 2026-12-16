@@ -1,7 +1,7 @@
 ---
 path: /rehabilitation/when-to-take-action/
 title: "When to Take Action"
-description: "Signs that a raptor needs help, and situations to just observe for a while before calling. Raptor Hotline: 970-222-0322."
+description: "Signs that a raptor needs help, and situations to just observe for a while before calling. Raptor Hotline: {{hotline}}."
 parent: /raptoremergency/
 order: 1
 layout: urgent

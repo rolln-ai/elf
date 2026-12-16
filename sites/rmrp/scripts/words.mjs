@@ -8,8 +8,8 @@ const root = '.vercel/output/static';
 const p = process.argv[2] || '/';
 const file = `${root}${p.replace(/\/$/, '')}/index.html`;
 let html = fs.readFileSync(file, 'utf8').replace(/<head[\s\S]*?<\/head>|<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ');
-html = html.replace(/<span class="visually-hidden">[\s\S]*?<\/span>/g, ' ');
-html = html.replace(/<nav class="menu-links"[\s\S]*?<\/nav>/, ' '); // the phone menu, closed until opened
+html = html.replace(/<(span|legend) class="sr-only">[\s\S]*?<\/\1>/g, ' ');
+html = html.replace(/<a class="more-nav"[\s\S]*?<\/a>/g, ' '); // in the phone menu only
 html = html.replace(/<a class="skip"[\s\S]*?<\/a>/, ' ');
 html = html.replace(/<svg[\s\S]*?<\/svg>/g, ' ');
 html = html.replace(/<(span|p|li|div)[^>]*\shidden[^>]*>[\s\S]*?<\/\1>/g, ' '); // shown only by the script

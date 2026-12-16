@@ -82,7 +82,7 @@ if (bi > 0) {
   const { createRequire } = await import('node:module');
   const require = createRequire(resolve(root, '../../package.json'));
   const { chromium } = require('playwright');
-  const base = (process.argv[bi + 1] || 'http://localhost:41151').replace(/\/$/, '');
+  const base = (process.argv[bi + 1] || 'http://localhost:41162').replace(/\/$/, '');
   const browser = await chromium.launch({ channel: 'chrome' });
   const page = await browser.newPage();
   const errors = [];

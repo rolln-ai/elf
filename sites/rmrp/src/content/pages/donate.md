@@ -1,7 +1,7 @@
 ---
 path: /donate/
 title: "Donate Now"
-description: "Donate to the Rocky Mountain Raptor Program. RMRP is a 501c3, Tax ID #90-0131614."
+description: "Donate to the Rocky Mountain Raptor Program. RMRP is a 501c3, Tax ID #{{tax id}}."
 parent: /help-raptors/
 label: "Donate"
 order: 1
@@ -9,7 +9,7 @@ layout: index
 photo: /photos/rehab-saw-whet-owl-close.webp
 photoAlt: "A northern saw-whet owl looks at the camera."
 photoPos: "50% 40%"
-lead: "RMRP is a 501c3, Tax ID #90-0131614"
+lead: "RMRP is a 501c3, Tax ID #{{tax id}}"
 actions:
   - label: "Donate"
     href: "https://www.rmrp.org/donate/"

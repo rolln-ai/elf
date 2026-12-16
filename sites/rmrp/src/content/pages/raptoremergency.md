@@ -1,16 +1,16 @@
 ---
 path: /raptoremergency/
 title: "Raptor in Distress"
-description: "If you have a possible raptor in distress, call the Raptor Hotline at 970-222-0322 so RMRP may help you determine what to do next."
+description: "If you have a possible raptor in distress, call the Raptor Hotline at {{hotline}} so RMRP may help you determine what to do next."
 label: "Raptor in distress"
 order: 1
 layout: urgent
 ---
 
-1. **Call the Raptor Hotline phone number at (970) 222-0322.**
+1. **Call the Raptor Hotline phone number at {{hotline}}.**
 2. If possible, take a photo! A photo can help us determine the species, age, and injury of the raptor.
 
-Monday–Friday, 9am–5pm you can also call our office at (970) 484-7756.
+Monday–Friday, 9am–5pm you can also call our office at {{office}}.
 
 ## What to do next
 

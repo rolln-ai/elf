@@ -1,13 +1,13 @@
 ---
 path: /transporting-an-injured-raptor-to-rmrp/
 title: "Transporting an Injured Raptor to RMRP"
-description: "The center does not have staff present 24/7. Please call 970-222-0322 to have a staff member meet you at our facility."
+description: "The center does not have staff present 24/7. Please call {{hotline}} to have a staff member meet you at our facility."
 parent: /raptoremergency/
 order: 3
 layout: urgent
 ---
 
-1. **Call the raptor hotline at (970) 222-0322** to notify our rehabilitation staff.
+1. **Call the raptor hotline at {{hotline}}** to notify our rehabilitation staff.
 2. The center does not have staff present 24/7. Please call to have a staff member meet you at our facility.
 
 ## While transporting an injured raptor
@@ -22,6 +22,6 @@ All wild birds are protected by law. State and federal laws prohibit you from ha
 
 Please call to have a staff member meet you at our facility.
 
-720 E. Vine Drive, Fort Collins, CO 80524
+{{physical}}
 
 [Map](https://maps.app.goo.gl/L6ZE6db8YJmJ2GrS8)

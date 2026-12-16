@@ -8,12 +8,16 @@ interface Props { page: CollectionEntry<'pages'>; parts: Section[]; near?: { hea
 const { parts, near } = Astro.props;
 const intro = parts[0] && !parts[0].heading ? parts[0] : undefined;
 const rows = intro ? parts.slice(1) : parts;
+// With long text in any row, every heading on the page goes above its words, so
+// none stands alone beside a tall column. The measure is a row's lines.
+const lines = (html: string) => (html.match(/<(p|li|tr|h3)[ >][\s\S]*?<\/\1>/g) ?? []).reduce((n, b) => n + Math.ceil(b.replace(/<[^>]+>/g, '').length / 62) + 0.6, 0);
+const stack = rows.some((r) => lines(r.html) > 9);
 // Pages already linked in the rows are not listed a second time.
 const said = new Set(parts.flatMap((p) => [...`${p.heading ?? ''}${p.html}`.matchAll(/href="(\/[^"#]*)/g)].map((m) => m[1])));
 const rest = (near?.links ?? []).filter((l) => !said.has(l.href));
 ---
 {intro && <div class="part grid intro"><div class="prose"><Fragment set:html={intro.html} /></div>{intro.figures.length > 0 && <div class="side"><Figures figures={intro.figures} /></div>}</div>}
-<div class="rows">
+<div class:list={['rows', { stack }]}>
   {rows.map((r) => (
     <section class:list={['row', 'grid', { pictured: r.figures.length }]}>
       <h2 id={r.id} set:html={r.heading} />
@@ -23,5 +27,5 @@ const rest = (near?.links ?? []).filter((l) => !said.has(l.href));
   ))}
 </div>
 {rest.length > 0 && (
-  <nav class="near grid" aria-label={near!.heading}><h2>{near!.heading}</h2><ul>{rest.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></nav>
+  <nav class="near grid" aria-label={`${near!.heading}, related pages`}><h2>{near!.heading}</h2><ul>{rest.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></nav>
 )}

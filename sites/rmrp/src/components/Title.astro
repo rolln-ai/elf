@@ -21,7 +21,7 @@ const html = photo ? await picture({ src: photo, alt: photoAlt, priority: true, 
   <p class="advice"><a href={advice.href}><strong>Raptor in distress?</strong> <span>{advice.label}</span><Fragment set:html={arrow} /></a></p>
   {crumb && <p class="crumb"><a href={crumb.href}>{crumb.label}</a></p>}
   <div class="title-copy">
-    <h1 set:html={line(title, where)} />
+    <h1 set:html={line(title, where).replace(/(\w)\/(?=\w)/g, '$1/<wbr>')} />
     {sub && <p class="sub" set:html={line(sub, where)} />}
     {lead && <p class="lead" set:html={line(lead, where)} />}
     {actions.length > 0 && <p class="actions-row">{actions.map((a) => a.style === 'button' ? <a class="button" href={resolve(a.href)}>{a.label}<Fragment set:html={arrow} /></a> : <a class="more" href={resolve(a.href)}>{a.label}</a>)}</p>}

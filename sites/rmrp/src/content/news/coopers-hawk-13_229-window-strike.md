@@ -1,5 +1,5 @@
 ---
-title: "Coopers Hawk 13229 Window Strike"
+title: "Coopers Hawk 13_229 Window Strike"
 date: 2013-10-14
 section: news
 ---

@@ -5,37 +5,24 @@
 //   3. its target is at least 48 CSS px tall and wide enough to press (links
 //      inside a sentence are exempt, as WCAG 2.5.8 allows).
 // It also counts stops, so a page that traps or drops focus shows up.
-//   node scripts/check-focus.mjs <base-url> <paths.txt | /path/ ...> [--widths 390,1440]
+//   node scripts/check-focus.mjs [base-url] [paths.txt | /path/ ...] [--widths 390,1440]
 // Exits 1 if any stop fails.
-import { createRequire } from 'node:module';
-import { resolve } from 'node:path';
-import { readFileSync, existsSync } from 'node:fs';
-const require = createRequire(resolve(import.meta.dirname, '../../../package.json'));
-const { chromium } = require('playwright');
-const args = process.argv.slice(2);
-const wi = args.indexOf('--widths');
-const widths = wi >= 0 ? args.splice(wi, 2)[1].split(',').map(Number) : [390, 1440];
-const [base, ...rest] = args;
-const paths = rest.length === 1 && existsSync(rest[0]) ? readFileSync(rest[0], 'utf8').split('\n').filter(Boolean) : rest;
-if (!base || !paths.length) { console.error('usage: node scripts/check-focus.mjs <base-url> <paths.txt | /path/ ...> [--widths 390,1440]'); process.exit(2); }
-
-const browser = await chromium.launch({ channel: 'chrome' });
-let bad = 0, stops = 0;
-for (const w of widths) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: w < 700 ? 844 : 900 }, reducedMotion: 'reduce', timezoneId: 'America/Denver' });
-  const page = await ctx.newPage();
-  for (const p of paths) {
-    await page.goto(base + p, { waitUntil: 'load' });
+import { each, input } from './lib/browser.mjs';
+const run = input([390, 1440]);
+let stops = 0;
+const bad = await each(run, { reducedMotion: 'reduce', timezoneId: 'America/Denver' }, async (page) => {
     const want = await page.evaluate(() => [...document.querySelectorAll('a[href], button, input:not([type=hidden]), select, textarea, summary, [tabindex]:not([tabindex="-1"])')]
-      .filter((el) => { const cs = getComputedStyle(el); return !el.disabled && el.tabIndex >= 0 && cs.visibility !== 'hidden' && el.getClientRects().length > 0 && !el.closest('details:not([open]) > :not(summary)') && !el.closest('.trap'); }).length);
+      .filter((el) => { const cs = getComputedStyle(el); return !el.disabled && el.tabIndex >= 0 && cs.visibility !== 'hidden' && el.getClientRects().length > 0 && (el.type !== 'radio' || el.checked); }).length);
     const found = [];
     let n = 0;
     for (; n < want + 5; n++) {
       await page.keyboard.press('Tab');
-      await page.waitForTimeout(25);
+      await page.waitForTimeout(8);
       const s = await page.evaluate(() => {
-        const el = document.activeElement;
-        if (!el || el === document.body) return null;
+        const focused = document.activeElement;
+        if (!focused || focused === document.body) return null;
+        // Tycho's two pictures are a radio group: the label is what shows.
+        const el = focused.matches('fieldset input') ? focused.nextElementSibling : focused;
         const cs = getComputedStyle(el);
         const r = el.getBoundingClientRect();
         const first = el.getClientRects()[0] || r;
@@ -44,8 +31,9 @@ for (const w of widths) {
         const cx = Math.min(vw - 1, Math.max(0, first.left + Math.min(first.width / 2, 12))), cy = first.top + Math.min(first.height / 2, 12);
         const top = document.elementFromPoint(cx, cy);
         const covered = !(top && (el.contains(top) || top.contains(el)));
-        // inline: a link inside a line of text (its parent has other text)
-        const inline = cs.display === 'inline' && [...el.parentElement.childNodes].some((x) => x !== el && x.nodeType === 3 && x.textContent.trim());
+        // inline: a link inside a line of text (its paragraph or item says more than the link)
+        const line = el.closest('p, li, td, dd, figcaption');
+        const inline = cs.display === 'inline' && !!line && line.textContent.trim().length > el.textContent.trim().length + 3;
         return { name, outline: cs.outlineStyle, ow: parseFloat(cs.outlineWidth), shadow: cs.boxShadow, w: r.width, h: r.height, on: r.bottom > 0 && r.top < vh && r.right > 0 && r.left < vw, covered, inline, seen: el.dataset.seen === '1', mark: (el.dataset.seen = '1') };
       });
       if (!s) break;       // focus left the page: the round is over
@@ -58,13 +46,8 @@ for (const w of widths) {
       if (!s.inline && (s.w < 44 || s.h < 47.5)) why.push(`target ${Math.round(s.w)} by ${Math.round(s.h)}`);
       if (why.length) found.push(`${s.name}: ${why.join(', ')}`);
     }
-    if (n < want) found.push(`focus stopped after ${n} of ${want} stops`);
-    if (found.length) { bad += found.length; console.log(`${p} @${w}`); for (const f of found.slice(0, 10)) console.log('   ' + f); }
-  }
-  await ctx.close();
-  console.log(`focus @${w}: ${paths.length} pages tabbed`);
-}
-await browser.close();
-console.log(`${stops} focus stops checked`);
-console.log(bad ? `${bad} focus problem(s)` : 'every stop shows the ring, sits on screen, and is big enough');
+    if (n < want) found.push(`focus stopped after ${n} of ${want} stops. Not reached: ${await page.evaluate(() => [...document.querySelectorAll('a[href], button, input')].filter((e) => e.getClientRects().length && !e.dataset.seen && !e.nextElementSibling?.dataset.seen).map((e) => e.id || e.textContent.trim()).join(', '))}`);
+    return found;
+});
+console.log(bad ? `check-focus: ${bad} problem(s)` : `check-focus: ${stops} focus stops on ${run.paths.length} page(s) at ${run.widths.join(' and ')}: each shows the ring, sits on screen, and is big enough`);
 process.exit(bad ? 1 : 0);

@@ -1,6 +1,6 @@
 ---
 path: /contact-us/educational-program-information-request/
-title: "Educational Program and Appearance Request"
+title: "Educational Program/Appearance Request"
 description: "Request an educational program or an appearance by the Rocky Mountain Raptor Program. Please allow 1-2 weeks for response to program requests."
 parent: /education/
 label: "Request Appearance"

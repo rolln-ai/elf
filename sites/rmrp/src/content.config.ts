@@ -54,7 +54,6 @@ const ambassadors = defineCollection({
     status: z.enum(['current', 'remembered']), path: z.preprocess(blank, path.optional()),
     order: z.number().default(50), description: text,
     portrait: photo, portraitAlt: text, portraitCredit: text,
-    photo, photoAlt: text, photoPos: text, photoCredit: text,
     first: shot.optional(), adult: shot.optional(),
     photos: list(shot),
     sponsor: z.boolean().default(false),

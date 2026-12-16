@@ -1,7 +1,9 @@
 ---
 // The four SOAR levels and what each one brings, from src/content/settings/giving.json.
 import giving from '../content/settings/giving.json';
+interface Props { level?: 'h2' | 'h3' }
+const { level: H = 'h3' } = Astro.props;
 ---
 <ol class="levels">
-  {giving.soar.map((s) => <li><h3><strong>{s.amount}</strong> {s.name}</h3><ul>{s.gets.map((g) => <li>{g}</li>)}</ul></li>)}
+  {giving.soar.map((s) => <li><H><strong>{s.amount}</strong> {s.name}</H><ul>{s.gets.map((g) => <li>{g}</li>)}</ul></li>)}
 </ol>

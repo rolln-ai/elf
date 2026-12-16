@@ -26,7 +26,7 @@ It’s easy to make a gift to the Rocky Mountain Raptor Program in your will. Al
 
 **Business address:** 2519 South Shields Street, 1K-115, Fort Collins, CO 80526
 
-**Federal tax ID#:** 90-0131614
+**Federal tax ID#:** {{tax id}}
 
 **Type of entity:** Colorado nonprofit organization
 
@@ -43,7 +43,7 @@ Your gift can take many forms. Here is a partial listing:
 
 ![Three people stand together at an award presentation; the person in the middle holds an award.](/photos/becky-award-compressed.webp)
 
-RMRP works with respected Fort Collins attorney Jim Parke of the law firm Keele & Parke to offer free consultations and answer your estate planning questions. In addition, you can contact [Bob Francella](/about/our-staff/bob-francella-development-director/), RMRP’s Director of Development at 970-484-7756, or [bob@rmrp.org](mailto:bob@rmrp.org) to answer any questions you may have.
+RMRP works with respected Fort Collins attorney Jim Parke of the law firm Keele & Parke to offer free consultations and answer your estate planning questions. In addition, you can contact [Bob Francella](/about/our-staff/bob-francella-development-director/), RMRP’s Director of Development at {{office}}, or [bob@rmrp.org](mailto:bob@rmrp.org) to answer any questions you may have.
 
 ## 2025 Legacy of Freedom Society Members
 

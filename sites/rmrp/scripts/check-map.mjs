@@ -1,7 +1,7 @@
 // Checks docs/url-map.csv against the site's source before the build, so the
 // map and the site cannot drift apart:
 //   - every row is kept, 301, 410, or new, and no path is listed twice;
-//   - a page path has no trailing slash (lapuentehome.org serves none);
+//   - every path has its trailing slash (as rmrp.org writes them);
 //   - every kept or new row has a page here at the same path, and every page
 //     here is a kept or new row;
 //   - every 301 goes to a kept page in one hop, and never to the home page;
@@ -10,22 +10,27 @@
 //     (node scripts/redirects.mjs writes them).
 //   node scripts/check-map.mjs            (exit 1 on any finding)
 import fs from 'node:fs';
+import { parse } from 'yaml';
 import { urlMap, sourceOf } from './lib/csv.mjs';
 const rows = urlMap();
 const bad = [];
 
-// The pages this site builds: the home page, Get help, each file in
-// src/content/pages (by its "path"), and each event (by its file name).
-const pages = new Set(['/', '/get-help']);
-for (const f of fs.readdirSync('src/content/pages', { recursive: true }).filter((x) => x.endsWith('.json'))) {
-  const page = JSON.parse(fs.readFileSync(`src/content/pages/${f}`, 'utf8'));
-  if (page.path !== `/${f.replace(/\\/g, '/').replace(/\.json$/, '')}`) bad.push(`src/content/pages/${f}: its "path" is ${page.path}, which does not match where the file sits`);
-  if (pages.has(page.path)) bad.push(`${page.path}: two files build this page`);
-  pages.add(page.path);
-}
-for (const f of fs.readdirSync('src/content/events').filter((x) => x.endsWith('.json'))) {
-  if (!/^[a-z0-9]+(-[a-z0-9]+)*\.json$/.test(f)) bad.push(`src/content/events/${f}: name is not small letters, digits, and hyphens`);
-  pages.add(`/event/${f.slice(0, -5)}`);
+// The pages this site builds: the home page, every entry with a "path" in
+// src/content/pages, ambassadors, and people, and each post by its section and
+// its file name.
+const pages = new Set(['/']);
+const add = (p, f) => {
+  if (pages.has(p)) bad.push(`${p}: two files build this page (${f})`);
+  if (!/^\/([a-z0-9_-]+\/)+$/.test(p)) bad.push(`${f}: ${p} is not small letters, digits, and hyphens between slashes`);
+  pages.add(p);
+};
+const front = (f) => parse(fs.readFileSync(f, 'utf8').match(/^---\n([\s\S]*?)\n---\n/)[1]);
+for (const dir of ['pages', 'ambassadors', 'people', 'news']) {
+  for (const f of fs.readdirSync(`src/content/${dir}`).filter((x) => x.endsWith('.md')).map((x) => `src/content/${dir}/${x}`)) {
+    const d = front(f);
+    const p = dir === 'news' ? `/${d.section ?? 'news'}/${f.split('/').pop().slice(0, -3)}/` : d.path;
+    if (p) add(p, f);
+  }
 }
 
 const seen = new Map();
@@ -34,12 +39,13 @@ for (const r of rows) {
   if (seen.has(r.old)) bad.push(`${r.old}: listed twice`);
   seen.set(r.old, r);
   if (!r.old.startsWith('/')) bad.push(`${r.old}: not a path`);
-  if (r.old !== '/' && r.old.endsWith('/')) bad.push(`${r.old}: written with a trailing slash; La Puente's addresses have none`);
+  if (!r.old.endsWith('/')) bad.push(`${r.old}: written without its trailing slash`);
+  if (r.status !== '301' && r.target) bad.push(`${r.old}: a ${r.status} row has no new path`);
   if (!r.notes) bad.push(`${r.old}: no note saying why`);
 }
 const here = new Set(rows.filter((r) => r.status === 'kept' || r.status === 'new').map((r) => r.old));
 for (const p of here) if (!pages.has(p)) bad.push(`${p}: ${seen.get(p).status} in the map, but no page here builds it`);
-for (const p of pages) if (!here.has(p)) bad.push(`${p}: a page here, but not a kept or new row in the map. An event that never was on lapuentehome.org is a "new" row.`);
+for (const p of pages) if (!here.has(p)) bad.push(`${p}: a page here, but not a kept or new row in the map. A page that never was on rmrp.org is a "new" row.`);
 for (const r of rows.filter((x) => x.status === '410')) if (pages.has(r.old)) bad.push(`${r.old}: marked 410, but a page builds it`);
 for (const r of rows.filter((x) => x.status === '301')) {
   const t = (r.target || '').replace(/#.*$/, '');

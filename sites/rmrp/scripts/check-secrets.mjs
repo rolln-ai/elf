@@ -33,7 +33,7 @@ for (const bad of [
   `https://case.example/app;jsessionid=${fake}`, `https://case.example/session/${fake}/home`, `https://case.example/x?sid=${fake}#top`,
 ]) assert.notEqual(signsIn(bad), '', `the check should refuse ${bad}`);
 for (const fine of [
-  'https://www.lapuentehome.org/', 'https://secure.lglforms.com/form_engine/s/XaiWLgpZUvD-0X71SkJe6A', 'https://www.youtube.com/watch?v=LxSZelucXqY',
+  'https://www.rmrp.org/', 'https://secure.lglforms.com/form_engine/s/XaiWLgpZUvD-0X71SkJe6A', 'https://www.youtube.com/watch?v=LxSZelucXqY',
   'https://docs.google.com/forms/d/e/1FAIpQLSf0Sjlj5xg2UMUd6O7xcxuEagzi5x2_xPGO0XdZw_8FDMuiNg/viewform', 'https://form.jotform.com/261594719116059',
   'https://drive.google.com/file/d/1Ah9fZa_7qfIDO8JpF5JV4zHnXRewveBI/view', 'https://example.org/login', 'https://example.org/hash/tables',
   'https://maps.googleapis.com/maps/api/js?key=REDACTED', 'https://github.com/rolln-ai/elf/commit/d59e1c9a96cedf1044488ea82d107610b1304bda',

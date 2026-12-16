@@ -30,6 +30,8 @@ function plain(href: unknown): URL | null {
 /** An https address on one of the named groups of hosts (all of them by default). */
 export function approvedUrl(href: unknown, groups: string[] = Object.keys(open)): boolean {
   const u = plain(href);
+  // RMRP's current site is linked for its files only. Its pages are pages here.
+  if (u && open.site.includes(u.hostname) && !(u.pathname.startsWith('/wp-content/uploads/') && !u.search)) return false;
   return !!u && groups.some((g) => has(open, g) && open[g].includes(u.hostname));
 }
 const esc = (s: string) => s.replace(/\./g, '\\.');

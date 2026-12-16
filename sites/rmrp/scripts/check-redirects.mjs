@@ -1,18 +1,18 @@
 // Checks every row of docs/url-map.csv against a running site and writes
-// docs/redirect-check.md. La Puente's addresses have no trailing slash, so:
-//   - a `kept` or `new` row passes when its exact path answers 200 with no
-//     redirect, and the same path written with a trailing slash reaches it in
-//     one hop (one 308 to the exact path, never a chain);
+// docs/redirect-check.md. RMRP's addresses end in a slash, so:
+//   - a `kept` row passes when its exact path answers 200 with no redirect,
+//     and the same path without the slash reaches it in one hop (one 308);
 //   - a `301` row passes when it answers 301 once, to the mapped page, and
-//     that page answers 200 (never the home page);
+//     that page answers 200 (never the home page). Without the slash it must
+//     also take one hop;
 //   - a `410` row passes when it answers 410.
-// On a preview host every answer (pages, redirects, and the 404) must also
-// carry both "noindex" and "nofollow" in X-Robots-Tag. On La Puente's own
-// domain, where INDEXABLE=1 takes the header off, that part is counted only.
-//   node scripts/check-redirects.mjs https://lapuente.elf.rolln.ai
+// On a preview host every answer (pages, redirects, 410s, and the 404) must
+// also carry both "noindex" and "nofollow" in X-Robots-Tag. On rmrp.org, where
+// INDEXABLE=1 takes the header off, that part is counted only.
+//   node scripts/check-redirects.mjs https://rmrp.elf.rolln.ai
 import fs from 'node:fs';
 import { urlMap } from './lib/csv.mjs';
-const base = (process.argv[2] || 'https://lapuente.elf.rolln.ai').replace(/\/$/, '');
+const base = (process.argv[2] || 'https://rmrp.elf.rolln.ai').replace(/\/$/, '');
 const rows = urlMap().filter((r) => r.old.startsWith('/'));
 const get = async (url) => {
   for (let i = 0; i < 4; i++) {
@@ -23,7 +23,7 @@ const get = async (url) => {
 };
 const s = { total: rows.length, ok200: 0, ok301: 0, ok410: 0, notFound: 0, chains: 0, home: 0, noindex: 0, slashed: 0, slashedOk: 0, asked: 0, hidden: 0, fail: [] };
 const loc = (r) => (r.headers.get('location') || '').replace(base, '');
-const demo = !/^(www\.)?lapuentehome\.org$/.test(new URL(base).hostname);
+const demo = !/^(www\.)?rmrp\.org$/.test(new URL(base).hostname);
 const robots = (r, what) => {
   s.asked++;
   const d = new Set((r.headers.get('x-robots-tag') || '').toLowerCase().split(',').map((x) => x.trim()).filter(Boolean));
@@ -33,7 +33,7 @@ const robots = (r, what) => {
   return false;
 };
 {
-  const lost = '/no-such-page-redirect-check';
+  const lost = '/no-such-page-redirect-check/';
   const r = await get(base + lost);
   if (r.status !== 404) s.fail.push(`${lost}: expected 404, got ${r.status} ${loc(r)}`);
   robots(r, lost);
@@ -46,15 +46,23 @@ for (const { old, status, target } of rows) {
   if (status === 'kept' || status === 'new') {
     if (r.status === 200) s.ok200++; else s.fail.push(`${old}: expected 200 with no redirect, got ${r.status} ${loc(r)}`);
     if (old !== '/') {
+      const bare = old.replace(/\/$/, '');
       s.slashed++;
-      const b = await get(`${base}${old}/`);
-      robots(b, `${old}/`);
-      if (b.status === 308 && loc(b) === old) s.slashedOk++; else s.fail.push(`${old}/: expected one 308 to ${old}, got ${b.status} ${loc(b)}`);
+      const b = await get(base + bare);
+      robots(b, bare);
+      if (b.status === 308 && loc(b) === old) s.slashedOk++; else s.fail.push(`${bare}: expected one 308 to ${old}, got ${b.status} ${loc(b)}`);
     }
     continue;
   }
   if (status !== '301') { s.fail.push(`${old}: status "${status}" is not kept, new, 301, or 410`); continue; }
   if (r.status !== 301 || loc(r) !== target) { s.fail.push(`${old}: expected 301 to ${target}, got ${r.status} ${loc(r)}`); continue; }
+  {
+    const bare = old.replace(/\/$/, '');
+    s.slashed++;
+    const b = await get(base + bare);
+    robots(b, bare);
+    if (b.status === 301 && loc(b) === target) s.slashedOk++; else s.fail.push(`${bare}: expected one 301 to ${target}, got ${b.status} ${loc(b)}`);
+  }
   const tp = target.replace(/#.*$/, '');
   const t = await get(base + tp);
   robots(t, tp);
@@ -66,26 +74,26 @@ for (const { old, status, target } of rows) {
 const n = (st) => rows.filter((r) => r.status === st).length;
 const md = `# Redirect check
 
-Checked ${new Date().toISOString().slice(0, 10)} against ${base}. Source: \`docs/url-map.csv\`: the ${n('kept')} paths in lapuentehome.org's sitemap, all kept at the same address, and ${n('new')} new page (\`/get-help\`).
+Checked ${new Date().toISOString().slice(0, 10)} against ${base}. Source: \`docs/url-map.csv\`, all ${s.total} old addresses on rmrp.org: ${n('kept')} kept, ${n('301')} moved, and ${n('410')} gone.
 
 | Measure | Count |
 | --- | --- |
 | Paths checked | ${s.total} |
-| Answer 200 at the exact path, with no redirect | ${s.ok200} |
-| One 301 to a page that answers 200 | ${s.ok301} |
-| 410 Gone | ${s.ok410} |
+| Answer 200 at the exact path, with no redirect | ${s.ok200} of ${n('kept')} kept |
+| One 301 to a page that answers 200 | ${s.ok301} of ${n('301')} moved |
+| 410 Gone | ${s.ok410} of ${n('410')} gone |
 | 404 | ${s.notFound} |
 | Redirect chains | ${s.chains} |
 | Redirects that land on the home page | ${s.home} |
 | Failures | ${s.fail.length} |
-| Paths asked for again with a trailing slash | ${s.slashed} |
-| Of those, the ones that reach the exact path in one 308 | ${s.slashedOk} |
+| Kept and moved paths asked for again without the trailing slash | ${s.slashed} |
+| Of those, the ones that take one hop | ${s.slashedOk} |
 | Paths answered with both \`noindex\` and \`nofollow\` in \`X-Robots-Tag\` | ${s.noindex} of ${s.total} |
-| Every answer asked for (the paths, the same paths with a slash, and a made-up address for the 404) with both | ${s.hidden} of ${s.asked} |
+| Every answer asked for (the paths, the paths without a slash, the redirect targets, and a made-up address for the 404) with both | ${s.hidden} of ${s.asked} |
 
-No old address moves, so there are no 301s and nothing lands on the home page. La Puente's Webflow site writes every address without a trailing slash, and so does this one: the exact old path answers 200, and the same path with a slash added answers one 308 to it.
+RMRP's WordPress site writes every address with a trailing slash, and so does this one. A kept path without the slash takes one 308 to it. A moved path takes one 301 either way.
 
-${demo ? 'This is a preview host, so an answer without both `noindex` and `nofollow` counts as a failure.' : 'This is La Puente\'s own domain, where the header is taken off at cutover, so a missing `noindex` or `nofollow` is counted and not failed.'}
+${demo ? 'This is a preview host, so an answer without both `noindex` and `nofollow` counts as a failure.' : "This is RMRP's own domain, where the header is taken off at cutover, so a missing `noindex` or `nofollow` is counted and not failed."}
 
 The reason for each row is in the notes column of the map.
 

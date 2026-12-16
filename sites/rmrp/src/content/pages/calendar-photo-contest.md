@@ -10,7 +10,7 @@ order: 4
 
 Submission Portal closes: June 1, 2026, 12:00 am
 
-Entries will not be considered unless the contest entry donation is completed. For other payment methods, please call (970) 484-7756.
+Entries will not be considered unless the contest entry donation is completed. For other payment methods, please call {{office}}.
 
 1 Photo: $35  
 Additional photos: $5 Each

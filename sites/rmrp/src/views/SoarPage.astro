@@ -12,7 +12,7 @@ const [intro, ...rest] = parts;
 const birds = (await getCollection('ambassadors', (b) => b.data.sponsor && !!b.data.path)).sort((a, b) => a.data.order - b.data.order);
 ---
 <div class="part grid intro"><div class="prose"><Fragment set:html={intro?.html ?? ''} /></div>{intro?.figures.length > 0 && <div class="side"><Figures figures={intro.figures} /></div>}</div>
-<section class="part grid sponsor" id="levels"><Soar /></section>
+<section class="part grid sponsor" id="levels"><Soar level="h2" /></section>
 <section class="part grid ways" id="sponsor">
   <div class="way">
     <h2><a class="button" href={resolve('form:soar-ambassador')}>Sponsor an Educational Ambassador<Fragment set:html={arrow} /></a></h2>

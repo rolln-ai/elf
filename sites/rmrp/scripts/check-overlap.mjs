@@ -1,69 +1,53 @@
-// No drawing covers anything a visitor reads or presses. The valley, the sun,
-// the stems, and the harvest crew are hidden from screen readers and take no
-// clicks, so axe, check-focus, and check-overflow cannot see one that has
-// slipped over the page (it happened on the 404 page: docs/design-review.md, D2).
-// On every page, and on the 404 page, at 1440, 1280, 1024, 768, 390, and 320,
-// this compares the box of each drawing with every line of text, link, button,
-// and signboard, with motion reduced, so each drawing stands at its full size.
-//   node scripts/check-overlap.mjs <base-url> <paths.txt | /path/ ...> [--widths 1440,390]
+// No drawing or photo makes words hard to read. The boughs are hidden from
+// screen readers and take no clicks, so axe and check-focus cannot see a leaf
+// that has slipped under or over a line of text. For every line of text in
+// <main>, this takes a picture of the page with the words made invisible and
+// measures the real pixels behind each line against the text's color: at least
+// 4.5 to 1 for 99% of them, and no less than 3 to 1 for large type.
+//   node scripts/check-overlap.mjs [base-url] [paths.txt | /path/ ...] [--widths 1440,390]
 // Exits 1 on any finding.
-import { createRequire } from 'node:module';
-import { resolve } from 'node:path';
-import { readFileSync, existsSync } from 'node:fs';
-const require = createRequire(resolve(import.meta.dirname, '../../../package.json'));
-const { chromium } = require('playwright');
-const args = process.argv.slice(2);
-const wi = args.indexOf('--widths');
-const widths = wi >= 0 ? args.splice(wi, 2)[1].split(',').map(Number) : [1440, 1280, 1024, 768, 390, 320];
-const [base = 'http://localhost:41151', ...rest] = args;
-const listed = rest.length === 1 && existsSync(rest[0]) ? readFileSync(rest[0], 'utf8').split('\n').filter(Boolean) : rest.length ? rest : ['/'];
-const MISSING = '/a-page-that-is-not-here';
-const paths = [...new Set([...listed, MISSING])];
-
-const browser = await chromium.launch({ channel: 'chrome' });
-let bad = 0, drawings = 0, pages = 0;
-for (const w of widths) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: w < 700 ? 844 : 900 }, reducedMotion: 'reduce' });
-  const page = await ctx.newPage();
-  for (const p of paths) {
-    await page.goto(base.replace(/\/$/, '') + p, { waitUntil: 'load' });
-    pages++;
-    const r = await page.evaluate(() => {
-      const out = [];
-      const art = [...document.querySelectorAll('.land, .sun, .sprig, .pickup')].filter((e) => e.getClientRects().length);
-      // Cut each drawing to what its clipping parents let show.
-      const shown = (el) => {
-        let { left, top, right, bottom } = el.getBoundingClientRect();
-        for (let e = el.parentElement; e && e !== document.documentElement; e = e.parentElement) {
-          if (getComputedStyle(e).overflowY === 'visible' || getComputedStyle(e).position === 'static') continue;
-          const b = e.getBoundingClientRect();
-          left = Math.max(left, b.left); top = Math.max(top, b.top); right = Math.min(right, b.right); bottom = Math.min(bottom, b.bottom);
-        }
-        return { left, top, right, bottom };
-      };
-      const content = [];
-      for (const el of document.querySelectorAll('.board, .btn, .photo-frame, .site-footer, .site-header')) if (el.getClientRects().length) content.push([el.className, el.getBoundingClientRect()]);
-      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      while (walk.nextNode()) {
-        const t = walk.currentNode;
-        if (!t.data.trim() || t.parentElement.closest('script, .skip, .visually-hidden, [hidden], details:not([open]) > :not(summary)')) continue;
-        const range = document.createRange(); range.selectNodeContents(t);
-        for (const b of range.getClientRects()) content.push([`"${t.data.trim().slice(0, 40)}"`, b]);
-      }
-      for (const el of art) {
-        const a = shown(el);
-        if (a.right <= a.left || a.bottom <= a.top) { out.push(`.${el.classList[0]} does not show at all`); continue; }
-        const hits = content.filter(([, b]) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1).map(([n]) => n);
-        if (hits.length) out.push(`.${el.classList[0] ?? el.className.baseVal} covers ${[...new Set(hits)].slice(0, 4).join(', ')}${hits.length > 4 ? ` and ${hits.length - 4} more` : ''}`);
-      }
-      return { n: art.length, out };
-    });
-    drawings += r.n;
-    if (!r.n) { bad++; console.log(`FAIL ${p} @${w}: no drawing found. Every page has one.`); }
-    for (const m of r.out) { bad++; console.log(`FAIL ${p} @${w}: ${m}`); }
+import sharp from 'sharp';
+import { each, input } from './lib/browser.mjs';
+const run = input([1440, 1280, 1024, 768, 390, 320]);
+const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+const lum = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+let checked = 0;
+const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
+  // every photo is loaded before the picture is taken
+  await page.evaluate(async () => { for (const i of document.images) i.loading = 'eager'; await Promise.all([...document.images].map((i) => i.decode().catch(() => {}))); });
+  const lines = await page.evaluate(() => {
+    const out = [], walk = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) {
+      const t = walk.currentNode, el = t.parentElement;
+      if (!t.data.trim() || el.closest('script, style, svg, .sr-only, [hidden]') || !el.getClientRects().length) continue;
+      const c = getComputedStyle(el), range = document.createRange();
+      if (c.visibility === 'hidden') continue;
+      range.selectNodeContents(t);
+      const size = parseFloat(c.fontSize), large = size >= 24 || (size >= 18.66 && +c.fontWeight >= 700);
+      for (const b of range.getClientRects()) if (b.width > 2) out.push({ text: t.data.trim().slice(0, 40), color: c.color.match(/[\d.]+/g).slice(0, 3).map(Number), large, x: b.left + scrollX, y: b.top + scrollY, w: b.width, h: b.height });
+    }
+    return out;
+  });
+  await page.addStyleTag({ content: '* { color: transparent !important; text-decoration-color: transparent !important; caret-color: transparent !important } main a svg { visibility: hidden !important } .site-header .actions { position: static !important }' });
+  // In strips: Chrome repeats the top of a picture taller than 16,384 px.
+  const size = await page.evaluate(() => ({ width: document.documentElement.clientWidth, height: document.documentElement.scrollHeight }));
+  const strips = [];
+  for (let y = 0; y < size.height; y += 6000) strips.push(await sharp(await page.screenshot({ fullPage: true, clip: { x: 0, y, width: size.width, height: Math.min(6000, size.height - y) } })).removeAlpha().raw().toBuffer());
+  const data = Buffer.concat(strips), info = size;
+  const out = [];
+  for (const l of lines) {
+    checked++;
+    const ink = lum(...l.color), rs = [];
+    // the middle of the line box, where the letters are
+    const y0 = Math.round(l.y + l.h * 0.22), y1 = Math.round(l.y + l.h * 0.82);
+    for (let y = Math.max(0, y0); y < Math.min(info.height, y1); y += 2) for (let x = Math.max(0, Math.round(l.x)); x < Math.min(info.width, l.x + l.w); x += 2) { const i = (y * info.width + x) * 3; rs.push(ratio(ink, lum(data[i], data[i + 1], data[i + 2]))); }
+    if (!rs.length) { out.push(`"${l.text}" is off the page`); continue; }
+    rs.sort((a, b) => a - b);
+    const low = rs[Math.floor(rs.length * 0.01)], need = l.large ? 3 : 4.5;
+    if (low < need) out.push(`"${l.text}" falls to ${low.toFixed(2)} to 1 (needs ${need})`);
   }
-  await ctx.close();
-}
-await browser.close();
-console.log(bad ? `check-overlap: ${bad} problem(s)` : `check-overlap: ${drawings} drawings on ${pages} page views (the 404 page included) cover no text, link, photo, or signboard`);
+  return [...new Set(out)];
+});
+console.log(bad ? `check-overlap: ${bad} problem(s)` : `check-overlap: ${checked} lines of text on ${run.paths.length} page(s) at ${run.widths.join(', ')} are readable against the real pixels behind them`);
 process.exit(bad ? 1 : 0);

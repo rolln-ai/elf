@@ -23,7 +23,7 @@ We will often combine some donations with items of a similar style or theme to c
 ## Get Your Items to RMRP
 
 1. Mail donation item and form to The Rocky Mountain Raptor Program: 2519 S Shields St., #1K-115, Fort Collins, CO 80526.
-2. Deliver donation and form to The Rocky Mountain Raptor Program, 720 E. Vine Drive, Unit B, Fort Collins, CO 80524. **Please call to set up a delivery time: 970-484-7756.** _(Please do not mail to this address.)_
-3. We would be happy to pick up your item if you are in Fort Collins or surrounding areas. Call us to make arrangements: 970-484-7756.
+2. Deliver donation and form to The Rocky Mountain Raptor Program, 720 E. Vine Drive, Unit B, Fort Collins, CO 80524. **Please call to set up a delivery time: {{office}}.** _(Please do not mail to this address.)_
+3. We would be happy to pick up your item if you are in Fort Collins or surrounding areas. Call us to make arrangements: {{office}}.
 
 After the receipt of your item a letter of acknowledgement will be mailed to you for your records. Your donation may be tax deductible. Please see your tax adviser.

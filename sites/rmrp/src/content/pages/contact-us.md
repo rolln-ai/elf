@@ -1,14 +1,14 @@
 ---
 path: /contact-us/
 title: "Contact Us"
-description: "Raptor Hotline: 970-222-0322. Office: 970-484-7756. Mail to: 2519 S. Shields Street, 1K-115, Fort Collins, CO 80526."
+description: "Raptor Hotline: {{hotline}}. Office: {{office}}. Mail to: {{mailing}}."
 order: 9
 layout: index
 ---
 
 ## For a raptor in distress
 
-Call our Rehabilitation Hotline: **970-222-0322**.
+Call our Rehabilitation Hotline: **{{hotline}}**.
 
 Visit the [Raptor Emergency](/raptoremergency/) section of our website.
 
@@ -16,25 +16,25 @@ For emergencies involving any other type of bird or animal, we recommend using [
 
 ## General Information
 
-Phone: **970-484-7756**
+Phone: **{{office}}**
 
 Email: [give@rmrp.org](mailto:give@rmrp.org)
 
-Our offices are open from 9-5 Monday-Friday for general information. Please note that the facility is not open to the public on a daily basis to view raptors.
+{{hours}} Please note that the facility is not open to the public on a daily basis to view raptors.
 
 ## Mail to
 
-2519 S. Shields Street, 1K-115  
-Fort Collins, CO 80526
+{{mailing street}}  
+{{mailing city}}
 
 ## Physical Address
 
-720 E. Vine Drive  
-Fort Collins, CO 80524
+{{physical street}}  
+{{physical city}}
 
 **Please do not send mail to this address.**
 
-The center does not have staff present 24/7. If you are bringing an injured raptor, please call 970-222-0322 to have a staff member meet you at our facility. [Map](https://maps.app.goo.gl/L6ZE6db8YJmJ2GrS8)
+The center does not have staff present 24/7. If you are bringing an injured raptor, please call {{hotline}} to have a staff member meet you at our facility. [Map](https://maps.app.goo.gl/L6ZE6db8YJmJ2GrS8)
 
 ## [Request Appearance](/contact-us/educational-program-information-request/)
 

@@ -15,7 +15,7 @@ From tiny fluff balls to fierce fledglings, dozens of baby raptors come through 
 ## Saturday, May 10, 2024
 
 12 PM to 4 PM  
-720 E. Vine Drive, Fort Collins, CO 80524
+{{physical}}
 
 [Event schedule](/events/)
 

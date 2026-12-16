@@ -1,5 +1,5 @@
 ---
-name: "American Barn Owl"
+name: "Barn Owl"
 species: "Barn Owl"
 status: remembered
 years: "2000-2019"

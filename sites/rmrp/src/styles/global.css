@@ -26,7 +26,7 @@ body {
   clip-path: inset(50%);
   overflow: clip;
 }
-.skip:focus { position: fixed; top: 8px; left: 8px; z-index: 10; background: var(--focus-inner); padding: 8px }
+.skip:focus { position: fixed; top: 8px; left: 8px; z-index: 10; background: var(--focus-inner); padding: 10px }
 :focus-visible, input:focus-visible + label {
   outline: 3px solid var(--focus-inner);
   outline-offset: 2px;
@@ -51,7 +51,7 @@ img { display: block; width: 100%; height: auto }
 h1, h2, h3, h4, p { margin: 0 }
 h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; text-wrap: balance; overflow-wrap: normal; hyphens: manual }
 h1 em { color: var(--link) }
-p { max-width: 65ch; text-wrap: pretty }
+p { max-width: 60ch; text-wrap: pretty }
 .grid {
   display: grid;
   grid-template-columns: var(--edge) repeat(12, minmax(0, 1fr)) var(--edge);
@@ -119,6 +119,7 @@ p { max-width: 65ch; text-wrap: pretty }
 .soon li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.6em; align-items: center; padding-block: 12px; border-top: 2px solid var(--rule) }
 .soon li:first-child { border-top: 0; padding-top: 0 }
 .home .soon h3 { font-size: clamp(1.375rem, 1.7vw, 1.625rem); line-height: 1.2 }
+.soon h3 a { display: inline-block; padding-block: 12px; margin-block: -12px; position: relative }
 .home .soon p { margin: .15em 0 0; max-width: none }
 
 .care, .education { padding-block: var(--space); overflow: clip }
@@ -176,7 +177,7 @@ fieldset input:focus-visible + label { z-index: 1 }
 .social a { color: var(--link) }
 .preview { grid-column: 2 / 14; font-size: 1.0625rem; border-top: 2px solid var(--rule); margin-top: 3.5em; padding-top: 1.7em }
 .preview h2, .home .preview h2 { font: 700 1.1875rem/1.4 "Open Sans", sans-serif; letter-spacing: 0 }
-.preview p, .home .preview p { max-width: 80ch; margin-top: .2em }
+.preview p, .home .preview p { max-width: 60ch; margin-top: .2em }
 .preview a { color: var(--link) }
 
 /* The same twig can stay bare near the tip while leaves open at its base.
@@ -310,7 +311,10 @@ fieldset input:focus-visible + label { z-index: 1 }
 }
 @media (max-width: 365px) {
   .phone strong { font-size: 1.125rem }
-  .phone svg { width: 20px }
+  .phone svg, .home .phone svg { display: none }
+  .amounts { grid-template-columns: minmax(0, 1fr) }
+  .amounts dd { padding-top: 0 }
+  .home .land h2 { font-size: 1.75rem }
   .site-header .donate { padding-inline: .7em }
   .bar .volunteer { right: calc(var(--edge) + 45px) }
   fieldset label { width: 100% }

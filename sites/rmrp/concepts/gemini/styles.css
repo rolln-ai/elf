@@ -1,0 +1,1339 @@
+/* ==========================================================================
+   Rocky Mountain Raptor Program: "Banded for Freedom"
+   Design tokens, single 12-column grid, and CSS-only scroll-driven motion.
+   ========================================================================== */
+
+:root {
+  /* Surfaces (drawn from RMRP's diamond logo and site header) */
+  --surface-canvas: #FAF8FB;
+  --surface-foothill: #004C7E;
+  --surface-foothill-hover: #00385E;
+  --surface-violet: #3F356E;
+  --surface-alpenglow: #F8DCE4;
+  --surface-sky: #DAE8F5;
+  --surface-lavender: #EAE0F6;
+  --surface-ink: #181E27;
+
+  /* Text and UI ink */
+  --ink-primary: #181E27;
+  --ink-muted: #444C59;
+  --ink-link: #004370;
+  --ink-on-dark: #FFFFFF;
+  --ink-on-dark-soft: #E8F0F7;
+  --ink-footer-soft: #D5DCE6;
+  --ink-accent-on-dark: #F5B8C8;
+  --border-rule: #7E788C;
+  --border-subtle: rgba(24, 30, 39, 0.14);
+
+  /* Typography */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Shared Grid and Spacing */
+  --container-max: 1320px;
+  --gutter: clamp(20px, 3.8vw, 48px);
+  --col-gap: clamp(16px, 2vw, 28px);
+  --section-pad: clamp(56px, 6.5vw, 104px);
+  --radius-frame: 20px;
+  --radius-pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  font-size: clamp(1.125rem, 1.05rem + 0.16vw, 1.21875rem); /* 18px mobile to 19.5px desktop */
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: inherit;
+  overflow-wrap: normal;
+  hyphens: none;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.4rem + 2vw, 3.05rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.95rem, 1.45rem + 1.6vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: clamp(1.45rem, 1.25rem + 0.7vw, 1.95rem);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+.measure {
+  max-width: 62ch;
+}
+
+/* Focus states */
+:focus-visible {
+  outline: 3px solid var(--surface-foothill);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.band-violet :focus-visible,
+.stratum-foothill :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--ink-accent-on-dark);
+}
+
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: var(--gutter);
+  z-index: 200;
+  padding: 12px 20px;
+  background: var(--surface-foothill);
+  color: var(--ink-on-dark);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Shared container and 12-column grid */
+.container {
+  width: min(100%, calc(var(--container-max) + 2 * var(--gutter)));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  row-gap: clamp(24px, 3vw, 40px);
+}
+
+.section {
+  padding-block: var(--section-pad);
+  overflow-x: clip;
+}
+
+/* Buttons and links */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 26px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.btn-primary {
+  background-color: var(--surface-foothill);
+  color: var(--ink-on-dark);
+}
+
+.btn-primary:hover {
+  background-color: var(--surface-foothill-hover);
+}
+
+.btn-light {
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+}
+
+.btn-light:hover {
+  background-color: var(--surface-alpenglow);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--ink-link);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.text-link:hover {
+  color: var(--ink-primary);
+}
+
+.text-link-on-dark {
+  color: var(--ink-on-dark);
+}
+
+.text-link-on-dark:hover {
+  color: var(--ink-accent-on-dark);
+}
+
+.inline-link {
+  color: var(--ink-link);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.inline-link:hover {
+  color: var(--ink-primary);
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 28px;
+}
+
+/* ==========================================================================
+   Header (Sticky, clean, crisis phone always reachable)
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--surface-canvas);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 76px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  height: 54px;
+  width: auto;
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 14px;
+  color: var(--ink-primary);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.nav-list a:hover {
+  color: var(--ink-link);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+
+.header-phone {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 48px;
+  color: var(--ink-link);
+  text-decoration: none;
+  line-height: 1.15;
+  text-align: right;
+}
+
+.phone-prefix {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.phone-digits {
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.header-phone:hover .phone-digits {
+  color: var(--ink-primary);
+}
+
+.mobile-donate-link,
+.menu-toggle,
+.mobile-hotline-bar {
+  display: none;
+}
+
+.menu-toggle {
+  min-height: 48px;
+  min-width: 68px;
+  padding: 0 14px;
+  background: transparent;
+  color: var(--ink-primary);
+  border: 2px solid var(--border-rule);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mobile-nav {
+  background-color: var(--surface-canvas);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.mobile-nav-inner {
+  padding-block: 12px 20px;
+}
+
+.mobile-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.mobile-nav-list a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--ink-primary);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Foothill Strata Progress Ribbon (static brand stripe without scroll animation) */
+.foothill-progress {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    #E68FA3 0%,
+    #E68FA3 33%,
+    #7B6CB0 33%,
+    #7B6CB0 66%,
+    #004C7E 66%,
+    #004C7E 100%
+  );
+  transform-origin: left center;
+}
+
+/* ==========================================================================
+   Section 1: Hero (Foothill Terrace)
+   ========================================================================== */
+.hero-section {
+  padding-block: clamp(32px, 3.6vw, 48px) clamp(48px, 5vw, 76px);
+}
+
+.hero-grid {
+  row-gap: clamp(22px, 2.4vw, 32px);
+  align-items: stretch;
+}
+
+.hero-headline-row {
+  grid-column: 1 / -1;
+}
+
+.hero-headline-row h1 {
+  max-width: 36ch;
+}
+
+.hero-media {
+  grid-column: 1 / 8;
+  border-radius: var(--radius-frame);
+  overflow: clip;
+  background-color: var(--surface-sky);
+}
+
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  max-height: 540px;
+  object-fit: cover;
+  object-position: 48% 24%;
+}
+
+.hero-strata {
+  grid-column: 8 / 13;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 1.8vw, 22px);
+}
+
+.stratum {
+  padding: clamp(22px, 2.4vw, 30px);
+  border-radius: var(--radius-frame);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.stratum-alpenglow {
+  background-color: var(--surface-alpenglow);
+  color: var(--ink-primary);
+  flex: 1 1 auto;
+}
+
+.stratum-foothill {
+  background-color: var(--surface-foothill);
+  color: var(--ink-on-dark);
+  flex: 1 1 auto;
+}
+
+.stratum-heading {
+  font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.65rem);
+  line-height: 1.18;
+}
+
+.stratum-copy {
+  font-size: clamp(1rem, 0.96rem + 0.14vw, 1.08rem);
+  line-height: 1.5;
+}
+
+.stratum-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 4px;
+}
+
+.stratum-note {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: #3D3744;
+}
+
+.hero-tagline {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.35rem, 1.15rem + 0.65vw, 1.7rem);
+  line-height: 1.2;
+  color: var(--ink-accent-on-dark);
+}
+
+.stratum-foothill .stratum-copy {
+  color: var(--ink-on-dark-soft);
+}
+
+.stratum-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   Section 2: Become a Volunteer (Sky Tint Band)
+   ========================================================================== */
+.band-sky {
+  background-color: var(--surface-sky);
+  color: var(--ink-primary);
+}
+
+.volunteer-grid {
+  align-items: center;
+}
+
+.volunteer-copy {
+  grid-column: 1 / 7;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.volunteer-copy .action-row {
+  margin-top: 10px;
+}
+
+.volunteer-media {
+  grid-column: 7 / 13;
+  border-radius: var(--radius-frame);
+  overflow: clip;
+}
+
+.volunteer-media img {
+  width: 100%;
+  aspect-ratio: 5 / 4.4;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+/* ==========================================================================
+   Section 3: Rehabilitation (Widening Flight-Bay Frames)
+   ========================================================================== */
+.band-canvas {
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+}
+
+.rehab-intro {
+  margin-bottom: clamp(44px, 5vw, 72px);
+}
+
+.rehab-intro-inner {
+  grid-column: 1 / 10;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lead-copy {
+  color: var(--ink-muted);
+}
+
+.rehab-stages {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(48px, 5.5vw, 84px);
+}
+
+.stage-row {
+  align-items: center;
+}
+
+.stage-media {
+  border-radius: var(--radius-frame);
+  overflow: clip;
+  background-color: var(--surface-lavender);
+}
+
+.stage-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stage-media-left {
+  grid-column: 1 / 6;
+}
+
+.stage-media-left img {
+  aspect-ratio: 1 / 1;
+  object-position: 50% 22%;
+}
+
+.stage-content-right {
+  grid-column: 7 / 13;
+}
+
+.stage-content-left {
+  grid-column: 1 / 7;
+}
+
+.stage-media-right {
+  grid-column: 8 / 13;
+}
+
+.stage-media-right img {
+  aspect-ratio: 4 / 4.3;
+  object-position: 50% 18%;
+}
+
+.stage-media-wide {
+  grid-column: 1 / 8;
+}
+
+.stage-media-wide img {
+  aspect-ratio: 16 / 10.5;
+  object-position: 40% 25%;
+}
+
+.stage-content-narrow {
+  grid-column: 8 / 13;
+}
+
+.stage-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stage-content .text-link {
+  align-self: flex-start;
+}
+
+/* Dotted baseline rule motif inspired by RMRP's wordmark */
+.stage-content h3::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin-top: 12px;
+  background-image: radial-gradient(circle, var(--surface-foothill) 1.75px, transparent 2px);
+  background-size: 10px 4px;
+  background-repeat: repeat-x;
+}
+
+/* ==========================================================================
+   Section 4: Help Raptors / The 1987 Club (Alpenglow Band)
+   ========================================================================== */
+.band-alpenglow {
+  background-color: var(--surface-alpenglow);
+  color: var(--ink-primary);
+}
+
+.give-grid {
+  align-items: center;
+}
+
+.give-intro {
+  grid-column: 1 / 6;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.give-intro .action-row {
+  margin-top: 8px;
+}
+
+.give-more-links {
+  font-size: 1rem;
+  color: #3D3744;
+  margin-top: 4px;
+}
+
+.care-ledger {
+  grid-column: 6 / 13;
+  background-color: var(--surface-canvas);
+  border-radius: var(--radius-frame);
+  padding: clamp(22px, 2.6vw, 32px);
+  border: 1px solid rgba(24, 30, 39, 0.12);
+}
+
+.ledger-heading {
+  font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.55rem);
+  margin-bottom: 16px;
+}
+
+.care-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.care-row {
+  padding: 13px 16px;
+  border-radius: 14px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+}
+
+.care-row-featured {
+  border: 2px solid var(--surface-foothill);
+  background-color: #F4F8FC;
+}
+
+.care-row-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-bottom: 10px;
+}
+
+.care-amount {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--surface-foothill);
+}
+
+.care-impact {
+  font-size: 1rem;
+  color: var(--ink-primary);
+}
+
+.care-track {
+  height: 10px;
+  width: 100%;
+  border-radius: var(--radius-pill);
+  background-color: #E7E2EE;
+  overflow: clip;
+}
+
+.care-span-fill {
+  height: 100%;
+  width: var(--span, 50%);
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-foothill);
+  transform-origin: left center;
+}
+
+.care-row-featured .care-span-fill {
+  background-color: var(--surface-violet);
+}
+
+.ledger-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.tax-note {
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Section 5: Educational Ambassadors (Deep Dusk Violet Band)
+   ========================================================================== */
+.band-violet {
+  background-color: var(--surface-violet);
+  color: var(--ink-on-dark);
+}
+
+.ambassadors-header {
+  align-items: end;
+  margin-bottom: clamp(32px, 4vw, 52px);
+}
+
+.ambassadors-intro {
+  grid-column: 1 / 8;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ambassadors-intro p {
+  color: var(--ink-on-dark-soft);
+}
+
+.ambassadors-actions {
+  grid-column: 8 / 13;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px 24px;
+}
+
+.ambassadors-gallery {
+  align-items: start;
+}
+
+.ambassador-wide {
+  grid-column: 1 / 7;
+}
+
+.ambassador-tall {
+  grid-column: span 3;
+}
+
+.ambassador-link {
+  display: block;
+  color: var(--ink-on-dark);
+  text-decoration: none;
+}
+
+.ambassador-photo-wrap {
+  border-radius: var(--radius-frame);
+  overflow: clip;
+  background-color: #2C2450;
+  height: 410px;
+}
+
+.ambassador-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  transition: transform 280ms ease;
+}
+
+.ambassador-photo-wrap .pos-eowyn {
+  object-position: 50% 18%;
+}
+
+.ambassador-link:hover .ambassador-photo-wrap img {
+  transform: scale(1.03);
+}
+
+.ambassador-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+}
+
+.ambassador-name {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--ink-on-dark);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.ambassador-link:hover .ambassador-name {
+  color: var(--ink-accent-on-dark);
+}
+
+.ambassador-species {
+  font-size: 0.95rem;
+  color: var(--ink-on-dark-soft);
+}
+
+/* ==========================================================================
+   Section 6: Events (Alpine Lavender Band)
+   ========================================================================== */
+.band-lavender {
+  background-color: var(--surface-lavender);
+  color: var(--ink-primary);
+}
+
+.events-grid {
+  align-items: center;
+}
+
+.events-copy {
+  grid-column: 1 / 8;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.event-title {
+  color: var(--surface-violet);
+}
+
+.events-copy .action-row {
+  margin-top: 8px;
+}
+
+.upcoming-notice {
+  margin-top: 16px;
+  padding: 18px 22px;
+  background-color: var(--surface-canvas);
+  border-left: 4px solid var(--surface-foothill);
+  border-radius: 0 14px 14px 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  max-width: 60ch;
+}
+
+.events-media {
+  grid-column: 8 / 13;
+  border-radius: var(--radius-frame);
+  overflow: clip;
+  background-color: var(--surface-ink);
+}
+
+.events-media img {
+  width: 100%;
+  aspect-ratio: 4 / 4.4;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+/* ==========================================================================
+   Footer (Midnight Slate)
+   ========================================================================== */
+.site-footer {
+  background-color: var(--surface-ink);
+  color: var(--ink-on-dark);
+  padding-block: clamp(56px, 6vw, 84px) clamp(32px, 4vw, 48px);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.site-footer a {
+  color: var(--ink-on-dark);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.site-footer a:hover {
+  color: var(--ink-accent-on-dark);
+}
+
+.footer-main {
+  align-items: start;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.footer-brand {
+  grid-column: 1 / 5;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-logo {
+  height: 76px;
+  width: auto;
+  align-self: flex-start;
+}
+
+.footer-origin {
+  color: var(--ink-footer-soft);
+  max-width: 34ch;
+}
+
+.footer-contact {
+  grid-column: 5 / 9;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--ink-footer-soft);
+}
+
+.footer-contact strong {
+  color: var(--ink-on-dark);
+}
+
+.footer-nav {
+  grid-column: 9 / 13;
+}
+
+.footer-heading {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink-on-dark);
+  margin-bottom: 14px;
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 16px;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.footer-land {
+  padding-block: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--ink-footer-soft);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.footer-land p {
+  max-width: 92ch;
+}
+
+.footer-land strong {
+  color: var(--ink-on-dark);
+}
+
+.footer-bottom {
+  padding-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  font-size: 0.9375rem;
+  color: var(--ink-footer-soft);
+}
+
+.social-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* ==========================================================================
+   CSS-Only Scroll-Driven Motion (gated behind @supports + no-preference)
+   ========================================================================== */
+@keyframes bay-widen {
+  from {
+    clip-path: inset(0 6.5% 0 6.5% round 20px);
+  }
+  to {
+    clip-path: inset(0 0% 0 0% round 20px);
+  }
+}
+
+@keyframes span-grow {
+  from {
+    transform: scaleX(0.18);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes strata-progress {
+  from {
+    transform: scaleX(0.06);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html .flight-bay-frame {
+      animation-name: bay-widen;
+      animation-fill-mode: both;
+      animation-timing-function: ease-out;
+      animation-timeline: view();
+      animation-range: entry 5% cover 36%;
+    }
+
+    html .care-span-fill {
+      animation-name: span-grow;
+      animation-fill-mode: both;
+      animation-timing-function: ease-out;
+      animation-timeline: view();
+      animation-range: entry 8% cover 42%;
+    }
+
+    html .foothill-progress {
+      animation-name: strata-progress;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (1024px, 768px, 390px on the same shared grid)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .primary-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-media {
+    grid-column: 1 / 7;
+  }
+
+  .hero-strata {
+    grid-column: 7 / 13;
+  }
+
+  .ambassadors-intro {
+    grid-column: 1 / -1;
+  }
+
+  .ambassadors-actions {
+    grid-column: 1 / -1;
+  }
+
+  .give-intro {
+    grid-column: 1 / -1;
+  }
+
+  .care-ledger {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .grid-12 {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .hero-media,
+  .hero-strata,
+  .volunteer-copy,
+  .volunteer-media,
+  .rehab-intro-inner,
+  .stage-media-left,
+  .stage-content-right,
+  .stage-content-left,
+  .stage-media-right,
+  .stage-media-wide,
+  .stage-content-narrow,
+  .events-copy,
+  .events-media {
+    grid-column: 1 / -1;
+  }
+
+  .hero-media img {
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 4 / 3;
+  }
+
+  .stage-recovery .stage-media-right {
+    order: -1;
+  }
+
+  .ambassador-wide {
+    grid-column: 1 / -1;
+  }
+
+  .ambassador-tall {
+    grid-column: span 4;
+  }
+
+  .ambassador-photo-wrap {
+    height: 360px;
+  }
+
+  .footer-brand,
+  .footer-contact,
+  .footer-nav {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 680px) {
+  .grid-12 {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 22px;
+  }
+
+  .header-grid {
+    min-height: 60px;
+    gap: 10px;
+  }
+
+  .brand-logo {
+    height: 44px;
+  }
+
+  .header-phone,
+  .header-donate {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 12px;
+  }
+
+  .mobile-donate-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 4px;
+    color: var(--ink-link);
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .mobile-hotline-bar {
+    display: block;
+    background-color: var(--surface-alpenglow);
+    border-top: 1px solid rgba(24, 30, 39, 0.1);
+  }
+
+  .mobile-hotline-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-block: 6px;
+  }
+
+  .mobile-call-btn {
+    min-height: 48px;
+    padding: 10px 16px;
+    font-size: 0.95rem;
+  }
+
+  .mobile-action-link {
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+
+  /* On phones: show the photo first, then the headline on solid Foothill Blue */
+  .hero-section {
+    padding-block: 14px 44px;
+  }
+
+  .hero-grid {
+    row-gap: 14px;
+  }
+
+  .hero-media {
+    order: 1;
+  }
+
+  .hero-media img {
+    aspect-ratio: 4 / 2.42;
+  }
+
+  .hero-headline-row {
+    order: 2;
+    background-color: var(--surface-foothill);
+    color: var(--ink-on-dark);
+    padding: 18px 18px;
+    border-radius: var(--radius-frame);
+  }
+
+  .hero-headline-row h1 {
+    font-size: 1.56rem;
+    line-height: 1.14;
+  }
+
+  .hero-strata {
+    order: 3;
+    gap: 14px;
+  }
+
+  .stratum {
+    padding: 18px;
+    gap: 8px;
+  }
+
+  .stratum-cta-row {
+    gap: 4px 16px;
+  }
+
+  .stratum-alpenglow .stratum-note {
+    margin-top: 2px;
+  }
+
+  .ambassador-tall {
+    grid-column: 1 / -1;
+  }
+
+  .ambassador-photo-wrap {
+    height: 300px;
+  }
+
+  .care-ledger {
+    padding: 20px 16px;
+  }
+
+  .care-row {
+    padding: 14px;
+  }
+}

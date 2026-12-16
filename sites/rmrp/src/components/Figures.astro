@@ -1,0 +1,9 @@
+---
+import type { Figure } from '../lib/md';
+interface Props { figures: Figure[]; row?: boolean }
+const { figures, row } = Astro.props;
+// In a row, each photo takes width in proportion to its shape, so all end level and none is cropped.
+---
+<div class={row ? 'figure-row' : 'figures'}>
+  {figures.map((f) => <figure style={row ? `--r:${f.ratio.toFixed(3)};--w:${f.width}px` : `--w:${f.width}px`}><Fragment set:html={f.html} />{f.caption && <figcaption set:html={f.caption} />}</figure>)}
+</div>

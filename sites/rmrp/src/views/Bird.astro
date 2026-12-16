@@ -1,0 +1,52 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import Figures from '../components/Figures.astro';
+import Album from '../components/Album.astro';
+import Soar from '../components/Soar.astro';
+import { cutFromWhite } from '../lib/photos';
+import { sections, figure, brief, arrow } from '../lib/md';
+interface Props { bird: CollectionEntry<'ambassadors'> }
+const { bird } = Astro.props;
+const b = bird.data;
+const here = `ambassadors/${bird.id}`;
+const gone = b.status === 'remembered';
+const parts = await sections(bird.body ?? '', here);
+const figures = await Promise.all(b.photos.map((p) => figure(p.photo, p.alt, p.caption, here, '(min-width: 1001px) 34vw, 88vw')));
+// A bird with no portrait leads with its own photo.
+const lead = b.portrait ? undefined : b.photos[0];
+const shown = b.portrait ? figures : figures.slice(1);
+const named = b.name !== b.species && !b.name.includes(b.species);
+const all = (await getCollection('ambassadors', (x) => x.data.status === b.status && !!x.data.path)).sort((x, y) => x.data.order - y.data.order);
+const links = all.map(({ id, data: d }) => ({ here: id === bird.id, href: d.path!, html: d.name !== d.species && !d.name.includes(d.species) ? `<span><strong>${d.name}</strong>, ${d.species}</span>` : `${d.name}${d.years ? `, ${d.years}` : ''}` }));
+const up = gone ? { label: 'Educational Ambassador Memorial', href: '/education/educational-ambassadors/educational-ambassador-memorial/' } : { label: 'Educational Ambassadors', href: '/education/educational-ambassadors/' };
+const credit = b.portraitCredit;
+const title = named ? `${b.name}, ${b.species}` : `${b.name}${b.years ? `, ${b.years}` : ''}`;
+const description = b.description ?? brief(bird.body ?? '');
+---
+<Base title={title} description={description}>
+  <article>
+    <Title title={b.name} crumb={up} where={here} photo={b.portrait ?? lead?.photo} photoAlt={b.portraitAlt ?? lead?.alt} cutout={!!b.portrait && (await cutFromWhite(b.portrait))} caption={credit ?? lead?.caption}>
+      <p class="species">{named && b.species}{b.latin && <> <i lang="la">{b.latin}</i></>}{b.years && <span class="years">{b.years}</span>}</p>
+      {b.sponsor && <p class="actions-row"><a class="button" href="#sponsor">Sponsor {b.name}<Fragment set:html={arrow} /></a></p>}
+    </Title>
+    <section class="part grid bio">
+      <div class="prose">{parts.map((p) => <>{p.heading && <h2 id={p.id} set:html={p.heading} />}<Fragment set:html={p.html} /></>)}</div>
+      {(b.first && b.adult) ? <div class="side wide"><Album name={b.name} first={b.first} adult={b.adult} /></div> : shown.length > 0 ? <div class="side"><Figures figures={shown} /></div> : <nav class="side beside" aria-label={up.label}><h2><a href={up.href}>{up.label}</a></h2><ul>{links.map((l) => <li><a href={l.href} aria-current={l.here ? 'page' : undefined} set:html={l.html} /></li>)}</ul></nav>}
+    </section>
+    {b.sponsor && (
+      <section class="part grid sponsor" id="sponsor">
+        <h2>Sponsor {b.name}</h2>
+        <Soar />
+        <p class="go"><a class="button" href="/soar-program/#sponsor">Sponsor an Educational Ambassador<Fragment set:html={arrow} /></a></p>
+      </section>
+    )}
+  </article>
+  {(shown.length > 0 || (b.first && b.adult)) && (
+    <nav class="near grid" aria-label={up.label}>
+      <h2><a href={up.href}>{up.label}</a></h2>
+      <ul>{links.map((l) => <li><a href={l.href} aria-current={l.here ? 'page' : undefined} set:html={l.html} /></li>)}</ul>
+    </nav>
+  )}
+</Base>

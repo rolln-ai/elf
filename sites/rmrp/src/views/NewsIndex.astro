@@ -1,0 +1,20 @@
+---
+// Every post, by year, newest first.
+import type { Section } from '../lib/md';
+import { posts, postPath } from '../lib/posts';
+import { longDate } from '../lib/when';
+interface Props { parts: Section[] }
+const { parts } = Astro.props;
+const years = new Map<string, Awaited<ReturnType<typeof posts>>>();
+for (const p of await posts()) { const y = p.data.date.slice(0, 4); years.set(y, [...(years.get(y) ?? []), p]); }
+const day = (d: string) => longDate(d).replace(/, \d{4}$/, '');
+---
+{parts[0] && <div class="part grid intro"><div class="prose"><Fragment set:html={parts[0].html} /></div></div>}
+<div class="years-list">
+  {[...years].map(([year, list]) => (
+    <section class="year grid" id={`y${year}`}>
+      <h2>{year}</h2>
+      <ul>{list.map((p) => <li><a href={postPath(p)}>{p.data.title}</a> <time datetime={p.data.date}>{day(p.data.date)}</time></li>)}</ul>
+    </section>
+  ))}
+</div>

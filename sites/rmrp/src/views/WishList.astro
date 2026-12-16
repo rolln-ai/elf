@@ -1,0 +1,23 @@
+---
+// Watson's Wish List: the store lists, then what is needed year-round
+// (src/content/settings/wishlist.json). Each item keeps its vendor link.
+import type { Section } from '../lib/md';
+import { line, sections, arrow } from '../lib/md';
+import Figures from '../components/Figures.astro';
+import { mustBe } from '../lib/links';
+import wish from '../content/settings/wishlist.json';
+interface Props { parts: Section[] }
+const { parts } = Astro.props;
+const where = 'settings/wishlist.json';
+for (const s of wish.stores) mustBe('page', s.href, `${where}: ${s.label}`);
+const groups = await Promise.all(wish.groups.map(async (g) => ({ heading: g.heading, html: (await sections(g.items, `${where}: ${g.heading}`)).map((s) => s.html).join('') })));
+---
+{parts[0] && <div class="part grid intro"><div class="prose"><Fragment set:html={parts[0].html} /></div>{parts[0].figures.length > 0 && <div class="side"><Figures figures={parts[0].figures} /></div>}</div>}
+<section class="part grid stores">
+  <ul>{wish.stores.map((s, i) => <li><a class={i === 0 ? 'button' : 'more'} href={s.href}>{s.label}<Fragment set:html={arrow} /></a>{s.note && <p set:html={line(s.note, where)} />}</li>)}</ul>
+</section>
+<section class="part grid needed">
+  <h2>{wish.heading}</h2>
+  <div class="groups">{groups.map((g) => <section class="prose"><h3>{g.heading}</h3><Fragment set:html={g.html} /></section>)}</div>
+</section>
+{parts.slice(1).map((p) => <section class="part grid"><div class="prose">{p.heading && <h2 id={p.id} set:html={p.heading} />}<Fragment set:html={p.html} /></div></section>)}

@@ -1,0 +1,25 @@
+---
+// Every inner page, at its old address.
+import { getCollection } from 'astro:content';
+import { postPath, posts } from '../lib/posts';
+import PageView from '../views/Page.astro';
+import Bird from '../views/Bird.astro';
+import Person from '../views/Person.astro';
+import Post from '../views/Post.astro';
+export async function getStaticPaths() {
+  const at = (path: string) => path.replace(/^\/|\/$/g, '');
+  const out: { params: { path: string }; props: { kind: string; entry: any } }[] = [];
+  for (const entry of await getCollection('pages')) out.push({ params: { path: at(entry.data.path) }, props: { kind: 'page', entry } });
+  for (const entry of await getCollection('ambassadors', (b) => !!b.data.path)) out.push({ params: { path: at(entry.data.path!) }, props: { kind: 'bird', entry } });
+  for (const entry of await getCollection('people', (b) => !!b.data.path)) out.push({ params: { path: at(entry.data.path!) }, props: { kind: 'person', entry } });
+  for (const entry of await posts()) out.push({ params: { path: at(postPath(entry)) }, props: { kind: 'post', entry } });
+  const seen = new Set<string>();
+  for (const { params } of out) { if (seen.has(params.path)) throw new Error(`Two entries build /${params.path}/.`); seen.add(params.path); }
+  return out;
+}
+const { kind, entry } = Astro.props;
+---
+{kind === 'page' && <PageView page={entry} />}
+{kind === 'bird' && <Bird bird={entry} />}
+{kind === 'person' && <Person person={entry} />}
+{kind === 'post' && <Post post={entry} />}

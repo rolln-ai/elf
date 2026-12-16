@@ -1,0 +1,39 @@
+---
+// The field guide: species first, then each bird by name with its own portrait.
+// The memorial is its own list, with years.
+import { getCollection, type CollectionEntry } from 'astro:content';
+import type { Section } from '../lib/md';
+import Photo from '../components/Photo.astro';
+import { brief, arrow } from '../lib/md';
+interface Props { page: CollectionEntry<'pages'>; parts: Section[] }
+const { page, parts } = Astro.props;
+const memorial = page.data.layout === 'memorial';
+const birds = (await getCollection('ambassadors', (b) => b.data.status === (memorial ? 'remembered' : 'current'))).sort((a, b) => a.data.order - b.data.order);
+type Bird = (typeof birds)[number];
+const species = new Map<string, Bird[]>();
+for (const b of birds) species.set(b.data.species, [...(species.get(b.data.species) ?? []), b]);
+const named = (b: Bird) => b.data.name !== b.data.species && !b.data.name.includes(b.data.species);
+const shot = (b: Bird) => b.data.portrait ? { src: b.data.portrait, alt: b.data.portraitAlt ?? '' } : b.data.photos[0] ? { src: b.data.photos[0].photo, alt: b.data.photos[0].alt } : null;
+---
+<div class="part grid intro"><div class="prose"><Fragment set:html={parts[0]?.html ?? ''} /></div></div>
+{memorial ? (
+  <ul class="remembered grid">
+    {birds.map((b) => { const s = shot(b); const inner = (<><span class="face">{s && <Photo src={s.src} alt="" sizes="180px" max={480} />}</span><span class="who"><strong>{b.data.name}</strong>{named(b) && <span>{b.data.species}</span>}{b.data.years && <span class="years">{b.data.years}</span>}</span></>);
+      return <li>{b.data.path ? <a href={b.data.path}>{inner}</a> : <div>{inner}</div>}</li>; })}
+  </ul>
+) : (
+  <div class="guide">
+    {[...species].map(([name, list]) => (
+      <section class:list={['species-row', 'grid', { one: list.length === 1 }]}>
+        <h2>{name}{list[0].data.latin && <i lang="la">{list[0].data.latin}</i>}</h2>
+        <ul>
+          {list.map((b) => { const s = shot(b); return (
+            <li><a href={b.data.path}>{s && <Photo src={s.src} alt={s.alt} sizes={list.length === 1 ? '(min-width: 721px) 34vw, 88vw' : `(min-width: 721px) ${Math.round(68 / list.length)}vw, 44vw`} />}<strong>{b.data.name}<Fragment set:html={arrow} /></strong></a></li>
+          ); })}
+        </ul>
+        {list.length === 1 && <p>{brief(list[0].body ?? '', 210)}</p>}
+      </section>
+    ))}
+  </div>
+)}
+{parts.slice(1).map((p) => <section class="part grid"><div class="prose">{p.heading && <h2 id={p.id} set:html={p.heading} />}<Fragment set:html={p.html} /></div></section>)}

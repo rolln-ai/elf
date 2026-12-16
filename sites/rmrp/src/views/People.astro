@@ -1,0 +1,19 @@
+---
+// Names first, each with a portrait, in two columns. People with no page yet are listed as text.
+import { getCollection, type CollectionEntry } from 'astro:content';
+import type { Section } from '../lib/md';
+import Photo from '../components/Photo.astro';
+interface Props { page: CollectionEntry<'pages'>; parts: Section[] }
+const { page, parts } = Astro.props;
+const list = page.id === 'board-of-directors' ? 'board' : 'staff';
+const all = await getCollection('people');
+// Someone on both lists keeps one page and one photo: "also" names the board seat.
+const people = all.filter((p) => p.data.list === list || (list === 'board' && p.data.boardRole)).sort((a, b) => (list === 'board' ? (a.data.boardOrder ?? a.data.order) - (b.data.boardOrder ?? b.data.order) : a.data.order - b.data.order));
+const role = (p: (typeof people)[number]) => (list === 'board' ? p.data.boardRole ?? p.data.role : p.data.role);
+---
+{parts[0]?.html && <div class="part grid intro"><div class="prose"><Fragment set:html={parts[0].html} /></div></div>}
+<ul class="people grid">
+  {people.map((p) => { const inner = (<><span class="face">{p.data.photo && <Photo src={p.data.photo} alt="" pos={p.data.photoPos} sizes="150px" max={480} />}</span><span class="who"><strong>{p.data.name}</strong><span>{role(p)}</span></span></>);
+    return <li>{p.data.path ? <a href={p.data.path}>{inner}</a> : <div>{inner}</div>}</li>; })}
+</ul>
+{parts.slice(1).map((p) => <section class="part grid"><div class="prose">{p.heading && <h2 id={p.id} set:html={p.heading} />}<Fragment set:html={p.html} /></div></section>)}

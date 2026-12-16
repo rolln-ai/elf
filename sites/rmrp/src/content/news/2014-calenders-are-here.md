@@ -1,0 +1,19 @@
+---
+title: "2014 Calenders Are Here!"
+date: 2013-10-20
+section: news
+---
+
+The New Calendars are here! The New Calendars are here!
+
+Filled with beautiful photographs of raptors found within the state of Colorado, these calendars are a must have for any raptorphile. From everyone’s favorite raptors such as the Bald Eagle to some lesser known raptors like the Crested Carracara, this calendar has fantastic images to grace every month of the year. Each photograph will be a talking point when mounted on your wall. Also included are reminders throughout the year of where you can see the Rocky Mountain Raptor Program and how you can be part of our life saving work.
+
+Crested Caracara by Rick Harness
+
+These calendars make great gifts, the gift that gives twice as 100% of the proceeds benefit the Rocky Mountain Raptor Program. Only $10, you can order yours today in our on-line store by clicking here. Or, you can buy one in our main office; please call first to make sure we are in at 970-484-7756. The calendars will also be a featured item for sale at our annual Holiday Open House on December 8th, from 11-3, held at 720 E. Vine Dr.
+
+Featured monthly photographers are Jim Futterer, Dan O’Donnell, Jerry Chase MD, Marilu Theodore, Peter Hartlove, Rick Harness, Gina Bare, Dawn Wilson, Mack Hitch, Kristy Lantz Astry, Vaughn Cottman and Steven Strauss.
+
+Bald Eagle by Vaughn Cottman
+
+Monthly insert photographers are Jerry Chase MD, Vaughn Cottman, Jim Futterer, Rick Harness, Peter Hartlove, Mack Hitch, CJ Photography, Emily Richardson, Steven Strauss, Marilu Theodore and Brenda Werbelow.

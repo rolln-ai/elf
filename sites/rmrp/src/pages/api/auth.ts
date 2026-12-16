@@ -1,10 +1,10 @@
 import type { APIRoute } from 'astro';
-import { oauthConfig, randomState, pkceVerifier, pkceChallenge, cookie, STATE_COOKIE, PKCE_COOKIE, noStore } from '../../lib/oauth';
+import { oauthConfig, callbackUrl, randomState, pkceVerifier, pkceChallenge, cookie, STATE_COOKIE, PKCE_COOKIE, noStore } from '../../lib/oauth.ts';
 
 export const prerender = false;
 
 export const GET: APIRoute = async ({ url }) => {
-  const { clientId, scope, configured } = oauthConfig(url.hostname);
+  const { clientId, configured } = oauthConfig(url.hostname);
   if (!configured) {
     return new Response('CMS sign-in is switched off on this deployment. See HANDOFF.md, “Own the CMS and auth”.', {
       status: 503,
@@ -15,9 +15,8 @@ export const GET: APIRoute = async ({ url }) => {
   const verifier = pkceVerifier();
   const authorize = new URL('https://github.com/login/oauth/authorize');
   authorize.searchParams.set('client_id', clientId);
-  authorize.searchParams.set('redirect_uri', new URL('/api/callback/', url.origin).href);
+  authorize.searchParams.set('redirect_uri', callbackUrl(url.origin));
   // A GitHub App takes its reach from where it is installed, so no scope is sent.
-  if (scope) authorize.searchParams.set('scope', scope);
   authorize.searchParams.set('state', state);
   authorize.searchParams.set('code_challenge', await pkceChallenge(verifier));
   authorize.searchParams.set('code_challenge_method', 'S256');

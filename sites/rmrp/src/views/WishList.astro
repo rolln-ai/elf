@@ -3,18 +3,20 @@
 // (src/content/settings/wishlist.json). Each item keeps its vendor link.
 import type { Section } from '../lib/md';
 import { line, sections, arrow } from '../lib/md';
-import { mustBe } from '../lib/links';
+import { mustBe, stores } from '../lib/links';
 import wish from '../content/settings/wishlist.json';
 import Row from '../components/Row.astro';
 interface Props { parts: Section[] }
 const { parts } = Astro.props;
 const where = 'settings/wishlist.json';
-for (const s of wish.stores) mustBe('page', s.href, `${where}: ${s.label}`);
+// Each list's name and address come from link-hosts.json, so one store cannot stand in for another.
+for (const s of wish.stores) mustBe('wishlist', s.store, `${where}: stores`);
+if (new Set(wish.stores.map((s) => s.store)).size !== wish.stores.length) throw new Error(`${where}: a store is listed twice`);
 const groups = await Promise.all(wish.groups.map(async (g) => ({ heading: g.heading, html: (await sections(g.items, `${where}: ${g.heading}`)).map((s) => s.html).join('') })));
 ---
 {parts[0] && <div class="rows"><Row part={parts[0]} first /></div>}
 <section class="part grid stores">
-  <ul>{wish.stores.map((s, i) => <li><a class={i === 0 ? 'button' : 'more'} href={s.href}>{s.label}<Fragment set:html={arrow} /></a>{s.note && <p set:html={line(s.note, where)} />}</li>)}</ul>
+  <ul>{wish.stores.map((s, i) => <li><a class={i === 0 ? 'button' : 'more'} href={stores[s.store].address}>{stores[s.store].label}<Fragment set:html={arrow} /></a>{s.note && <p set:html={line(s.note, where)} />}</li>)}</ul>
 </section>
 <section class="part grid needed">
   <h2>{wish.heading}</h2>

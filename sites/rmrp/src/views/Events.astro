@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import type { Section } from '../lib/md';
 import { sections, slug, arrow } from '../lib/md';
 import Photo from '../components/Photo.astro';
-import { resolve } from '../lib/links';
+import { resolve, ticketsFor } from '../lib/links';
 import { weekday, hours } from '../lib/when';
 import { site } from '../lib/site';
 import Row from '../components/Row.astro';
@@ -20,7 +20,7 @@ const events = await Promise.all((await getCollection('events')).sort((a, b) => 
         <p><time datetime={e.start}>{weekday(e.start)}<br />{hours(e.start, e.end)}</time></p>
         {e.where && <p>{e.where}</p>}
         <p class="actions-row">
-          {e.tickets && <a class="button" href={resolve(e.tickets)}><span>{e.ticketsLabel}</span><Fragment set:html={arrow} /></a>}
+          {e.tickets && <a class="button" href={ticketsFor(e.id, e.tickets)} data-tickets={e.id}><span>{e.ticketsLabel}</span><Fragment set:html={arrow} /></a>}
           {e.more && <a class="more" href={resolve(e.more)}>{e.moreLabel ?? e.title}<Fragment set:html={arrow} /></a>}
         </p>
       </div>

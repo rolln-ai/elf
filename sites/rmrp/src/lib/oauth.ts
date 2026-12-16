@@ -6,38 +6,21 @@ export const STATE_COOKIE = '__Host-decap_oauth_state';
 export const PKCE_COOKIE = '__Host-decap_oauth_pkce';
 
 // How far a sign-in token may reach. Decap keeps the token in the browser's
-// localStorage, so it must be worth as little as possible. Two settings only:
-//
-//   CMS_OAUTH_SCOPE unset or empty (the default, recommended): a GitHub App.
-//     No scope is requested. GitHub limits the token to the repositories the
-//     App is installed on, and callback.ts checks that this is the content
-//     repository and nothing else before it hands the token to the editor.
-//   CMS_OAUTH_SCOPE=public_repo: a classic OAuth app, for a public content
-//     repository. This is the least a classic app can ask for and still let
-//     Decap save, and it is wider than one repository: the token can write to
-//     any public repository the editor can. Use a dedicated editor account
-//     (HANDOFF.md, "Own the CMS and auth").
-//
-// The classic "repo" scope (every private repository the editor can reach) is
-// never requested and never accepted. A private content repository needs the
-// GitHub App.
-export const SCOPES = ['', 'public_repo'] as const;
-export type Scope = (typeof SCOPES)[number];
+// localStorage, so it must be worth as little as possible. Sign-in is through a
+// GitHub App only: no scope is requested, GitHub limits the token to the
+// repositories the App is installed on, and callback.ts checks that this is the
+// content repository and nothing else before it hands the token to the editor.
+// A classic OAuth app is not offered. The least it can ask for ("public_repo")
+// writes to every public repository the editor can reach. If someone sets
+// CMS_OAUTH_SCOPE, as older Elf Days handoffs allowed, sign-in stays off.
 
-/** The configured scope, or null when the setting is not one this site allows. */
-export function oauthScope(): Scope | null {
-  const s = env('CMS_OAUTH_SCOPE');
-  return (SCOPES as readonly string[]).includes(s) ? (s as Scope) : null;
-}
+/** True when the token carries no classic scope, as a GitHub App's never does. */
+export const noScope = (granted: string | undefined): boolean => !/[^\s,]/.test(granted ?? '');
 
-/** True when GitHub granted exactly what was asked for, and no more.
- *  A GitHub App token reports no scopes at all. A classic token must report
- *  the one scope asked for, once: a missing or blank grant is refused, since
- *  then nobody can say what the token reaches. */
-export function scopeAllowed(granted: string | undefined, asked: Scope): boolean {
-  const got = (granted ?? '').split(/[\s,]+/).filter(Boolean);
-  return asked === '' ? got.length === 0 : got.length === 1 && got[0] === asked;
-}
+/** The one callback address. GitHub gets it twice, when sign-in starts and when
+ *  the code is exchanged, and the two must match to the character (RFC 6749,
+ *  4.1.3). The App's settings hold the same one (HANDOFF.md). */
+export const callbackUrl = (origin: string): string => new URL('/api/callback/', origin).href;
 
 /** The preview hosts. Sign-in is refused on them whatever the settings say. */
 export const isDemoHost = (host: string): boolean => /(^|\.)elf\.rolln\.ai$|\.vercel\.app$/i.test(host.trim().replace(/:\d+$/, ''));
@@ -45,15 +28,14 @@ export const isDemoHost = (host: string): boolean => /(^|\.)elf\.rolln\.ai$|\.ve
 export function oauthConfig(host = '') {
   const clientId = env('GITHUB_CLIENT_ID');
   const clientSecret = env('GITHUB_CLIENT_SECRET');
-  const scope = oauthScope();
   // Sign-in stays off until CMS_REPO names the center's own repository, so an
   // app can never be pointed at the placeholder repository by mistake.
   const repo = env('CMS_REPO');
   // More locks, so credentials alone can never switch sign-in on: CMS_SIGN_IN
-  // must be set to 1, the scope setting must be one of the two above, and the
-  // request must not be for a preview host.
-  const on = env('CMS_SIGN_IN') === '1' && !isDemoHost(host) && scope !== null;
-  return { clientId, clientSecret, scope: scope ?? '', repo, configured: Boolean(on && clientId && clientSecret && /^[\w.-]+\/[\w.-]+$/.test(repo)) };
+  // must be set to 1, no classic scope may be set, and the request must not be
+  // for a preview host.
+  const on = env('CMS_SIGN_IN') === '1' && !isDemoHost(host) && !env('CMS_OAUTH_SCOPE');
+  return { clientId, clientSecret, repo, configured: Boolean(on && clientId && clientSecret && /^[\w.-]+\/[\w.-]+$/.test(repo)) };
 }
 
 const hex = (bytes: Uint8Array) => Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');

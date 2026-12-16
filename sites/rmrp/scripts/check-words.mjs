@@ -108,7 +108,7 @@ for (const l of fs.existsSync(OK) ? fs.readFileSync(OK, 'utf8').split('\n') : []
 const bad = [];
 let n = 0;
 function look(text, url, where, heading = false) {
-  const t = text.trim().replace(/(?<=\]\([^()]*\)) \(PDF\)/g, '');
+  const t = text.trim().replace('{{donor portal button}}', 'LOGIN').replace(/(?<=\]\([^()]*\)) \(PDF\)/g, '');
   if (!t || /^[-| :]+$/.test(t)) return;
   n++;
   if (!differs(t, url, heading)) return;
@@ -120,7 +120,7 @@ function look(text, url, where, heading = false) {
     bad.push({ where, text: plain(s), why });
   }
 }
-const SKIP = new Set(['path', 'title', 'description', 'parent', 'label', 'layout', 'photo', 'photoAlt', 'photoPos', 'alt', 'portrait', 'portraitAlt', 'status', 'list', 'email', 'href', 'section', 'date', 'start', 'end', 'tickets', 'more', 'style', 'latin', 'years', 'species', 'name', 'order', 'boardOrder']);
+const SKIP = new Set(['path', 'title', 'description', 'parent', 'label', 'layout', 'photo', 'photoAlt', 'photoPos', 'alt', 'portrait', 'portraitAlt', 'status', 'list', 'email', 'href', 'section', 'date', 'start', 'end', 'tickets', 'more', 'style', 'latin', 'years', 'species', 'name', 'order', 'boardOrder', 'store']);
 const HEAD = new Set(['heading', 'ticketsLabel', 'moreLabel', 'caption', 'where', 'level', 'role', 'boardRole', 'portraitCredit']);
 function fields(v, url, where, key = '') {
   if (typeof v === 'string') { if (!SKIP.has(key)) for (const l of v.split('\n')) look(l.replace(/^\s*(?:[-*]|\d+\.) +/, ''), url, where, HEAD.has(key)); }
@@ -141,6 +141,8 @@ for (const f of fs.readdirSync('src/content', { recursive: true }).filter((f) =>
   }
 }
 for (const f of ['giving', 'wishlist', 'home']) fields(JSON.parse(fs.readFileSync(`src/content/settings/${f}.json`, 'utf8')), '/', `settings/${f}.json`);
+// The wish list's button words live with their addresses.
+for (const s of Object.values(JSON.parse(fs.readFileSync('src/lib/link-hosts.json', 'utf8')).named.stores)) look(s.label, '/donate/wish-list/', 'link-hosts.json', true);
 for (const b of bad) console.log(`check-words: ${b.where}: ${b.why}\n    ${b.text}`);
 for (const [l, v] of listed) if (!v.used) { bad.push(l); console.log(`check-words: ${OK} lists a line no page uses: "${l.slice(0, 90)}"`); }
 console.log(`check-words: ${n} lines compared with the crawl of rmrp.org, ${listed.size - labels} listed in ${OK}, ${bad.length} problem(s)`);

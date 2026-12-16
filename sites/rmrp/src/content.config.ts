@@ -11,6 +11,7 @@ const path = z.string().refine((p) => localPath(p) && /^\/([a-z0-9_-]+\/)+$/.tes
 const stamp = z.preprocess((v) => (v instanceof Date ? v.toISOString().slice(0, 16) : v), z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, 'Use a date and time like 2027-03-13T17:00'));
 const day = z.preprocess((v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v), z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use a date like 2026-12-20'));
 const pageLink = z.string().refine(rules.page, { message: `This link ${say('page')}.` });
+const button = z.string().refine(rules.action, { message: `This link ${say('action')}.` });
 const list = <T extends z.ZodTypeAny>(of: T) => z.preprocess((v) => v ?? [], z.array(of));
 const shot = z.object({ photo: z.preprocess(blank, z.string().regex(/^\/photos\/[A-Za-z0-9._-]+$/)), alt: z.string(), caption: text });
 const md = (dir: string) => glob({ pattern: '*.md', base: `./src/content/${dir}` });
@@ -20,7 +21,8 @@ const events = defineCollection({
   loader: md('events'),
   schema: z.object({
     title: z.string(), start: stamp, end: stamp, where: text,
-    tickets: z.preprocess(blank, pageLink.optional()), ticketsLabel: text,
+    // The listed ticket page for this very event (links.ts, ticketsFor).
+    tickets: z.preprocess(blank, z.string().regex(/^tickets:[a-z0-9-]+$/, 'Use a ticket page’s name from src/lib/link-hosts.json, like tickets:gala').optional()), ticketsLabel: text,
     home: z.boolean().default(false), photo, photoAlt: text,
     more: z.preprocess(blank, pageLink.optional()), moreLabel: text,
   }).refine((e) => e.end > e.start, 'An event ends after it starts').refine((e) => !e.tickets || !!e.ticketsLabel, 'A ticket link needs its label'),
@@ -43,7 +45,9 @@ const pages = defineCollection({
     photo, photoAlt: text, photoPos: text, photoNatural: z.boolean().default(false), caption: text,
     sideBySide: z.boolean().default(false),
     sponsors: list(z.object({ level: z.string(), logos: list(z.object({ photo: z.preprocess(blank, z.string().regex(/^\/photos\/[A-Za-z0-9._-]+$/)), alt: z.string(), href: z.preprocess(blank, pageLink.optional()) })) })),
-    actions: list(z.object({ label: z.string(), href: pageLink, style: z.enum(['button', 'link']).default('link') })),
+    // The Donate button. Its address is pinned in site.json, so there is none to edit here.
+    donate: z.boolean().default(false),
+    actions: list(z.object({ label: z.string(), href: button, style: z.enum(['button', 'link']).default('link') })),
   }).refine((p) => !p.photo || !!p.photoAlt, 'A photo needs its description'),
 });
 

@@ -9,7 +9,7 @@ order: 2
 
 Click the LOGIN button and set up your account as a new user or login if you have already registered.
 
-[LOGIN](https://rmrp.givevirtuous.org/ "button")
+{{donor portal button}}
 
 Your giving history is tied to the email address we have on file for you. If you set up your account but don’t see your giving history, please [contact us](/contact-us/) so we can make sure your portal registration email and the email we have on your record match.
 

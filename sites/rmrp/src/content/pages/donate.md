@@ -10,10 +10,8 @@ photo: /photos/rehab-saw-whet-owl-close.webp
 photoAlt: "A northern saw-whet owl looks at the camera."
 photoPos: "50% 40%"
 lead: "RMRP is a 501c3, Tax ID #{{tax id}}"
+donate: true
 actions:
-  - label: "Donate"
-    href: "https://www.rmrp.org/donate/"
-    style: button
   - label: "Donor Portal"
     href: "/donor-portal/"
     style: link

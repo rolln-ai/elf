@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { oauthConfig, readCookie, safeEqual, scopeAllowed, tokenReach, reachesOnly, cookie, VERIFIER, STATE_COOKIE, PKCE_COOKIE, noStore } from '../../lib/oauth';
+import { oauthConfig, callbackUrl, readCookie, safeEqual, noScope, tokenReach, reachesOnly, cookie, VERIFIER, STATE_COOKIE, PKCE_COOKIE, noStore } from '../../lib/oauth.ts';
 
 export const prerender = false;
 
@@ -40,7 +40,7 @@ function respond(status: 'success' | 'error', payload: Record<string, string>, o
 
 export const GET: APIRoute = async ({ url, request }) => {
   const origin = url.origin;
-  const { clientId, clientSecret, scope, repo, configured } = oauthConfig(url.hostname);
+  const { clientId, clientSecret, repo, configured } = oauthConfig(url.hostname);
   if (!configured) return respond('error', { message: 'CMS sign-in is switched off on this deployment.' }, origin, 503);
 
   const code = url.searchParams.get('code') || '';
@@ -61,7 +61,7 @@ export const GET: APIRoute = async ({ url, request }) => {
         client_secret: clientSecret,
         code,
         code_verifier: verifier,
-        redirect_uri: new URL('/api/callback', origin).href,
+        redirect_uri: callbackUrl(origin),
       }),
     });
     const data = (await res.json()) as { access_token?: string; scope?: string; error?: string };
@@ -69,19 +69,17 @@ export const GET: APIRoute = async ({ url, request }) => {
       return respond('error', { message: 'GitHub did not approve the sign-in.' }, origin, 401);
     }
     // Never hand the browser a token that reaches further than this site asked for.
-    if (!scopeAllowed(data.scope, scope as '' | 'public_repo')) {
+    if (!noScope(data.scope)) {
       return respond('error', { message: 'GitHub granted wider access than this site allows. Sign-in was stopped.' }, origin, 403);
     }
     // A GitHub App token: it must reach this site's repository and no other.
     // GitHub answers with what this editor's token can reach through the App,
     // not with every repository the App is installed on. An organization owner
     // checks the App's full installation separately (HANDOFF.md, step 3).
-    if (scope === '') {
-      let reach: string[] = [];
-      try { reach = await tokenReach(data.access_token); } catch { reach = []; }
-      if (!reachesOnly(reach, repo)) {
-        return respond('error', { message: 'Sign-in was stopped. Through the GitHub App, your account must reach this site’s repository and no other. Ask an organization owner to check which repositories the App is installed on.' }, origin, 403);
-      }
+    let reach: string[] = [];
+    try { reach = await tokenReach(data.access_token); } catch { reach = []; }
+    if (!reachesOnly(reach, repo)) {
+      return respond('error', { message: 'Sign-in was stopped. Through the GitHub App, your account must reach this site’s repository and no other. Ask an organization owner to check which repositories the App is installed on.' }, origin, 403);
     }
     return respond('success', { token: data.access_token, provider: 'github' }, origin);
   } catch {

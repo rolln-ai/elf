@@ -1,5 +1,5 @@
 {
-  "_about": "Every outside address this site may link to. src/lib/links.ts reads it, and the build stops on anything else. To allow a new host or form, add it here in a reviewed commit. A name under \"named\" is written in a page as form:support-volunteer, and its address is typed only here, with the pages it belongs on.",
+  "_about": "Every outside address this site may link to. src/lib/links.ts reads it, and the build stops on anything else. To allow a new host or form, add it here in a reviewed commit. A name under \"named\" is written in a page as form:support-volunteer, and its address is typed only here, with the pages it belongs on. A ticket page also names the one event it sells (the event’s file name). \"slots\" lists the buttons that take money, gifts in kind, or a sign-in: on that page, those words go to that one address and no other, whoever edits the page.",
   "pinned": {
     "donate": "https://www.rmrp.org/donate/",
     "portal": "https://rmrp.givevirtuous.org/"
@@ -35,9 +35,26 @@
       "soar-rehabilitation": { "address": "https://www.rmrp.org/soar-rehab/", "on": ["/soar-program/"] }
     },
     "tickets": {
-      "gala": { "address": "https://my.onecause.com/event/organizations/63c4411a-efa1-44cd-9601-6707958fd09e/events/vevt:96cb7684-5a3e-4a00-8095-eb0e856f297c/home/story", "on": ["/", "/events/", "/gala-and-auction/"] },
+      "gala": { "address": "https://my.onecause.com/event/organizations/63c4411a-efa1-44cd-9601-6707958fd09e/events/vevt:96cb7684-5a3e-4a00-8095-eb0e856f297c/home/story", "event": "34th-annual-gala", "on": ["/", "/events/", "/gala-and-auction/"] },
       "gala-sponsorship": { "address": "https://my.onecause.com/event/organizations/63c4411a-efa1-44cd-9601-6707958fd09e/events/vevt:cc98af74-b66e-40af-a58d-f81bfb608d9a/sponsorship-packages", "on": ["/gala-and-auction/", "/gala-sponsorship/"] },
-      "dec-20-program": { "address": "https://www.rmrp.org/RMRP-Dec20", "on": ["/", "/events/"] }
+      "dec-20-program": { "address": "https://www.rmrp.org/RMRP-Dec20", "event": "rmrp-education-program", "on": ["/", "/events/"] }
+    },
+    "stores": {
+      "amazon": { "label": "Amazon Wish List", "address": "https://a.co/9qdgkhk", "on": ["/donate/wish-list/"] },
+      "home-depot": { "label": "Home Depot Wish List", "address": "https://www.homedepot.com/list/view/details/shared/57f83340-421e-11ee-b09b-e989bf1db381", "on": ["/donate/wish-list/"] },
+      "walmart": { "label": "Walmart Wish List", "address": "https://www.walmart.com/lists/shared/WL/7221c84c-5c18-436e-bf88-ecd5c01db3b8", "on": ["/donate/wish-list/"] },
+      "chewy": { "label": "Chewy Wish List", "address": "https://www.chewy.com/g/rocky-mountain-raptor-program_b98725834", "on": ["/donate/wish-list/"] }
     }
-  }
+  },
+  "slots": [
+    { "page": "/donate/", "words": "Donate", "goes": "pinned:donate" },
+    { "page": "/donate/the-1987-club/", "words": "Donate", "goes": "pinned:donate" },
+    { "page": "/donor-portal/", "words": "LOGIN", "goes": "pinned:portal" },
+    { "page": "/donate/wish-list/", "words": "Amazon Wish List", "goes": "stores:amazon" },
+    { "page": "/donate/wish-list/", "words": "Home Depot Wish List", "goes": "stores:home-depot" },
+    { "page": "/donate/wish-list/", "words": "Walmart Wish List", "goes": "stores:walmart" },
+    { "page": "/donate/wish-list/", "words": "Chewy Wish List", "goes": "stores:chewy" },
+    { "page": "/gala-and-auction/", "words": "Get tickets today!", "goes": "tickets:gala" },
+    { "page": "/gala-sponsorship/", "words": "Become a Sponsor", "goes": "tickets:gala-sponsorship" }
+  ]
 }

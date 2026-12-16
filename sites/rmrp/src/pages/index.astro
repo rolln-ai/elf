@@ -6,7 +6,7 @@ import Photo from '../components/Photo.astro';
 import home from '../content/settings/home.json';
 import giving from '../content/settings/giving.json';
 import { advice } from '../lib/site';
-import { resolve } from '../lib/links';
+import { ticketsFor } from '../lib/links';
 import { weekday, hours } from '../lib/when';
 const events = (await getCollection('events')).filter((e) => e.data.home).sort((a, b) => a.data.start.localeCompare(b.data.start));
 ---
@@ -42,13 +42,13 @@ const events = (await getCollection('events')).filter((e) => e.data.home).sort((
   <section class="soon grid" data-events>
     <h2>{home.events.heading}</h2>
     <ul>
-      {events.map(({ data: e }) => (
+      {events.map(({ id, data: e }) => (
         <li data-event data-until={e.end}>
           <div>
             <h3><a href="/events/">{e.title}</a></h3>
             <p><time datetime={e.start}>{weekday(e.start)}, {hours(e.start, e.end)}</time><br />{e.where}</p>
           </div>
-          {e.tickets && <a class="more" href={resolve(e.tickets)}><span>{e.ticketsLabel}<span class="sr-only">: {e.title}</span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>}
+          {e.tickets && <a class="more" href={ticketsFor(id, e.tickets)} data-tickets={id}><span>{e.ticketsLabel}<span class="sr-only">: {e.title}</span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>}
         </li>
       ))}
     </ul>

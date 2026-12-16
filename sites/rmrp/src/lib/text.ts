@@ -17,6 +17,8 @@ const FACTS: Record<string, string> = {
   'mailing street': site.mailing.street, 'mailing city': place(site.mailing), mailing: `${site.mailing.street}, ${place(site.mailing)}`,
   'physical street': site.physical.street, 'physical city': place(site.physical), physical: `${site.physical.street}, ${place(site.physical)}`,
   'mail note': site.physical.note, 'tax id': site.taxId,
+  // The address is pinned in site.json (src/lib/link-hosts.json), so a page never spells it out.
+  'donor portal button': `[LOGIN](${site.links.portal} "button")`,
 };
 export const facts = (text: string, where: string): string => text.replace(/\{\{\s*([^{}]*?)\s*\}\}/g, (m, k) => {
   if (!Object.prototype.hasOwnProperty.call(FACTS, k)) throw new Error(`${where}: ${m} is not a fact. Use one of ${Object.keys(FACTS).map((f) => `{{${f}}}`).join(', ')}.`);

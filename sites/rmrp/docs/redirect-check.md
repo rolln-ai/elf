@@ -25,4 +25,4 @@ The reason for each row is in the notes column of the map.
 
 Rerun: `node scripts/check-redirects.mjs https://rmrp.elf.rolln.ai`
 
-This run followed the release of commit `a3e1d505`, which closed both reviews.
+This run followed the release of commit `0034b12b`, the squash merge to main.

@@ -89,6 +89,8 @@ thead th { border-top: 0 }
 .across { grid-column: 2 / 14 }
 .figure-row { display: flex; flex-wrap: wrap; gap: 24px }
 .figure-row figure { flex: var(--r) 1 calc(var(--r) * 210px) }
+/* A short last row keeps the size of the rows above it. */
+.figure-row:has(> figure:nth-of-type(6))::after { content: ""; flex: 6 1 0 }
 .contents ul, .beside ul, .near ul { list-style: none; margin: 0; padding: 0 }
 .contents li, .beside li { border-top: 2px solid var(--rule) }
 .contents a, .beside li a { display: flex; align-items: center; min-height: 52px; padding-block: 10px; line-height: 1.35 }

@@ -44,7 +44,8 @@ export async function sections(body: string, where: string): Promise<Section[]> 
   }
   return out
     .filter((s) => s.heading || s.figures.length || s.tokens.some((t) => t.type !== 'space'))
-    .map((s) => ({ id: s.id, heading: s.heading, figures: s.figures, html: alone(md.parser(Object.assign(s.tokens, { links: tokens.links }) as never) as string) }));
+    // Three or more pictures share a row, so each needs a smaller file.
+    .map((s) => ({ id: s.id, heading: s.heading, figures: s.figures.length > 2 ? s.figures.map((f) => ({ ...f, html: f.html.replace(/sizes="[^"]*"/g, 'sizes="(min-width: 1001px) 24vw, (min-width: 721px) 32vw, 46vw"') })) : s.figures, html: alone(md.parser(Object.assign(s.tokens, { links: tokens.links }) as never) as string) }));
 }
 /** The words alone, for a description. */
 export const words = (body: string): string => body.replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/^#+ .*$/gm, ' ').replace(/[*_>]|^\s*-\s/gm, ' ').replace(/\s+/g, ' ').trim();

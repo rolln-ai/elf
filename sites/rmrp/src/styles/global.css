@@ -224,6 +224,8 @@ fieldset input:focus-visible + label { z-index: 1 }
     border-bottom: 3px solid var(--action);
   }
   .bar #menu[aria-expanded="true"] + nav { display: flex }
+  /* While the script loads, the page below must not jump. Without JavaScript the links show. */
+  @media (scripting: enabled) { .bar nav:not([data-active]) { display: none } }
   .headline .guidance { flex-direction: column; align-items: start }
   .headline { padding-block: 48px }
   .headline p { font-size: 1.1875rem }

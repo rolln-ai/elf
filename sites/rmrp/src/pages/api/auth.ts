@@ -15,7 +15,7 @@ export const GET: APIRoute = async ({ url }) => {
   const verifier = pkceVerifier();
   const authorize = new URL('https://github.com/login/oauth/authorize');
   authorize.searchParams.set('client_id', clientId);
-  authorize.searchParams.set('redirect_uri', new URL('/api/callback', url.origin).href);
+  authorize.searchParams.set('redirect_uri', new URL('/api/callback/', url.origin).href);
   // A GitHub App takes its reach from where it is installed, so no scope is sent.
   if (scope) authorize.searchParams.set('scope', scope);
   authorize.searchParams.set('state', state);

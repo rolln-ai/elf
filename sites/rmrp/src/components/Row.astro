@@ -1,0 +1,24 @@
+---
+// One section of an inner page, on the site's one rule: the heading, with its
+// photo under it, in columns 1 to 4, and the words in columns 5 to 12. The
+// heading (or its photo) stays beside the words while a long section is read.
+// Three photos or more get the full width below the words, and so do two beside
+// a short text. A section with no
+// heading takes whatever is in the slot at left. With nothing at all to put
+// there, its words move to the middle.
+import Figures from './Figures.astro';
+import type { Section } from '../lib/md';
+interface Props { part: Section; first?: boolean; middle?: boolean }
+const { part: p, first = false, middle = false } = Astro.props;
+// Two photos beside a few lines would run far past them, so they go below too.
+const brief = p.figures.length === 2 && p.html.replace(/<[^>]+>/g, '').length < 1500;
+const few = p.figures.length > 0 && p.figures.length < 3 && !brief;
+const beside = Astro.slots.has('default') ? (await Astro.slots.render('default')).trim() : '';
+const words = !!p.html.trim();
+---
+<section class:list={['row', 'grid', { first, pictured: few, middle: middle && !p.heading && !few && !beside }]}>
+  {p.heading && <h2 id={p.id} set:html={p.heading} />}
+  {words && <div class="prose"><Fragment set:html={p.html} /></div>}
+  {(few || beside) && <div class="side">{few && <Figures figures={p.figures} />}{beside && <Fragment set:html={beside} />}</div>}
+  {p.figures.length > 0 && !few && <div class="across"><Figures figures={p.figures} row /></div>}
+</section>

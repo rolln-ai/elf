@@ -7,6 +7,7 @@ import Footer from '../components/Footer.astro';
 import Symbols from '../components/Symbols.astro';
 import { site, indexable, tel } from '../lib/site';
 import share from '../lib/share.json';
+import portraits from '../lib/share-portraits.json';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 // site.js is served with a day's cache; the query string changes when the file does.
@@ -14,10 +15,12 @@ const jsv = createHash('sha256').update(readFileSync('public/js/site.js')).diges
 
 interface Props {
   title: string; description: string; noindex?: boolean; noCanonical?: boolean; home?: boolean;
+  /** A bird or a person: their own share card, with their portrait's description. */
+  face?: { id: string; photo?: string; alt?: string };
   /** Extra structured data for this page. */
   ld?: Record<string, unknown>[];
 }
-const { title, description, noindex = false, noCanonical = false, home = false, ld = [] } = Astro.props;
+const { title, description, noindex = false, noCanonical = false, home = false, face, ld = [] } = Astro.props;
 const path = Astro.url.pathname;
 // Search results show about 60 characters: add the name when it fits, or the short name.
 const named = [`${title} | ${site.name}`, `${title} | RMRP`].find((t) => t.length <= 62) ?? title;
@@ -27,7 +30,9 @@ const cards = share.cards as Record<string, { file: string; alt: string }>;
 const pages = share.pages as Record<string, string>;
 // A page uses its section's card (the longest listed path it sits under), or the default.
 const key = Object.entries(pages).filter(([p]) => path.startsWith(p)).sort((a, b) => b[0].length - a[0].length)[0]?.[1] ?? 'default';
-const card = cards[key] ?? cards.default;
+// A card cut from an older portrait is not used: the logo card stands in until scripts/og.mjs runs again.
+const own = face?.photo && (portraits as Record<string, { photo: string }>)[face.id]?.photo === face.photo ? { file: `og/${face.id}.jpg`, alt: face.alt ?? title } : face ? cards.logo : undefined;
+const card = own ?? cards[key] ?? cards.default;
 const og = new URL(`/${card.file}`, Astro.site).href;
 // Everything here is also on the page: the name, phones, and email in the footer.
 const org = {

@@ -5,7 +5,7 @@
 import type { Token, Tokens } from 'marked';
 import { picture, photo } from './photos';
 import { reader, facts } from './text.ts';
-export { line, facts, slug, arrow } from './text.ts';
+export { line, facts, slug, arrow, plain } from './text.ts';
 
 export interface Figure { html: string; ratio: number; width: number; caption?: string }
 export interface Section { id?: string; heading?: string; html: string; figures: Figure[] }

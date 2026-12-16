@@ -7,7 +7,8 @@
   --space: clamp(72px, 8.6vw, 152px);
   --display: "Source Serif 4", Georgia, serif;
   --round: 10px;
-  scroll-padding-top: 125px;
+  --under: 132px; /* Just under the sticky header */
+  scroll-padding-top: var(--under);
 }
 * { box-sizing: border-box }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
@@ -34,7 +35,7 @@ body {
 }
 main:focus { outline: 0; box-shadow: none }
 a, button, label { color: inherit; text-decoration-thickness: .08em; text-underline-offset: .24em; cursor: pointer }
-.site-header a, .site-footer .contacts a, .site-footer li a, .social a, button, label, .button, .more, .crumb, .advice a {
+.site-header a, .site-footer .contacts a, .site-footer li a, .social a, button, label, .button, .more, .crumb {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -73,16 +74,19 @@ p { max-width: 60ch; text-wrap: pretty }
 
 /* The header */
 .site-header { position: sticky; top: 0; z-index: 5; background: var(--ground) }
-.bar { padding-block: 10px }
+.bar { padding-block: 6px }
 .brand { width: min(13.4vw, 184px); flex: none }
 .bar .brand { grid-column: 2 / 4; grid-row: 1 }
-.bar nav, .actions { display: flex; align-items: center }
+.bar nav { display: flex; align-items: center }
 .bar nav { grid-column: 5 / 10; grid-row: 1; justify-content: space-evenly }
 .bar nav a, .bar .volunteer { font-size: clamp(1rem, 1.24vw, 1.125rem); text-decoration: none }
 .bar .volunteer { grid-column: 4 / 5; grid-row: 1; justify-self: center }
 .bar nav a:hover, .volunteer:hover, .bar a[aria-current="page"]:not(.brand) { text-decoration: underline; color: var(--link) }
 .bar .more-nav { display: none }
-.actions { grid-column: 10 / 14; justify-self: end; gap: clamp(14px, 2.6vw, 44px) }
+.actions { grid-column: 10 / 14; justify-self: end; display: grid; grid-template-columns: auto auto; align-items: center; gap: 0 clamp(14px, 2.6vw, 44px) }
+.actions .donate { grid-area: 1 / 2 / 3 / 3 }
+.site-header .act { color: var(--link); font-size: 1rem; gap: .5em; justify-content: flex-start; white-space: nowrap }
+.act svg { width: 1.2em; height: 1em }
 .site-header .phone { font-size: 1rem; line-height: 1.26; text-decoration: none; color: var(--link); justify-content: flex-start }
 .phone strong { display: block; font-size: clamp(1.16rem, 1.55vw, 1.45rem); letter-spacing: -.025em; font-variant-numeric: tabular-nums; white-space: nowrap }
 .phone svg { width: 29px; height: 29px }
@@ -103,7 +107,7 @@ p { max-width: 60ch; text-wrap: pretty }
 .guidance { gap: 0 .75em; margin-top: 1.35em; font-weight: 700 }
 .tree { grid-area: 1 / 1 / 2 / 8; align-self: end; aspect-ratio: 1.115; position: relative; --cut: var(--ground-haze) }
 .portrait { width: 117%; position: absolute; bottom: -11%; left: -3%; clip-path: url(#glove) }
-.tree svg, .patient svg, .spray { position: absolute; pointer-events: none; overflow: visible }
+.tree svg, .patient svg { position: absolute; pointer-events: none; overflow: visible }
 .canopy { width: 104%; left: 0; bottom: 0 }
 .roots { width: 69%; left: -4%; bottom: -10%; --cut: var(--art-ink) }
 .mist { color: var(--art-mist) }
@@ -128,9 +132,8 @@ p { max-width: 60ch; text-wrap: pretty }
 .care .button { color: var(--invite-text); background: var(--invite) }
 .care .button:hover { background: var(--invite-hover) }
 .care .more { color: var(--text-on-blue) }
-.exam { position: relative; grid-column: 9 / 14 }
-.exam img { border-radius: var(--round); aspect-ratio: 1 / 1.12; object-fit: cover; object-position: 50% 39% }
-.spray { width: 82%; right: -25%; bottom: -23%; --cut: var(--ground-blue) }
+.at-work { position: relative; grid-column: 9 / 14 }
+.at-work img { border-radius: var(--round); aspect-ratio: 1 / 1.12; object-fit: cover }
 
 .education .copy { grid-column: 8 / 14 }
 .album { grid-column: 2 / 7 }
@@ -181,7 +184,7 @@ fieldset input:focus-visible + label { z-index: 1 }
 .preview a { color: var(--link) }
 
 /* The same twig can stay bare near the tip while leaves open at its base.
-   This is the site's one motion: two boughs, on the home page only. */
+   This is the site's one motion: the twigs beside the owl in care, on the home page only. */
 @property --growth { syntax: "<number>"; inherits: true; initial-value: 1 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -190,14 +193,14 @@ fieldset input:focus-visible + label { z-index: 1 }
     #bough use:nth-of-type(n+5):nth-of-type(-n+12) { --delay: .65 }
     #bough use:nth-of-type(n+7):nth-of-type(-n+10) { --delay: 1 }
     #leaf { scale: clamp(.05, calc(2 * var(--growth, 1) - var(--delay, 0)), 1) }
-    .spray, .twigs { animation: bud linear both }
-    html .spray, html .twigs { animation-timeline: view(); animation-range: entry 0% entry 94% }
+    .twigs { animation: bud linear both }
+    html .twigs { animation-timeline: view(); animation-range: entry 0% entry 94% }
   }
 }
 
 @media (max-width: 1140px) {
   :root { --edge: 4vw }
-  .bar .actions { gap: 16px }
+  .bar .actions { column-gap: 16px }
   .site-header .donate { font-size: 1.0625rem; min-height: 52px; padding-inline: 1em }
   .guidance { gap: 0 .6em; font-size: 1.125rem }
   .links { gap: 8px 1em; font-size: 1.125rem }
@@ -231,7 +234,7 @@ fieldset input:focus-visible + label { z-index: 1 }
   .headline p { font-size: 1.1875rem }
   .home h2 { font-size: 5.9vw }
   .home .education h2 { font-size: 5.3vw }
-  .exam img { aspect-ratio: .75 }
+  .at-work img { aspect-ratio: .75 }
   .care .links { flex-direction: column; align-items: start }
   .education .links { flex-direction: column; align-items: start; gap: 0 }
   .album label { font-size: 1rem }
@@ -241,12 +244,12 @@ fieldset input:focus-visible + label { z-index: 1 }
   .soon ul { grid-column: 5 / 14 }
 }
 @media (max-width: 720px) {
-  :root { --edge: 6.15vw; --space: clamp(56px, 13.5vw, 80px); scroll-padding-top: 86px }
+  :root { --edge: 6.15vw; --space: clamp(56px, 13.5vw, 80px); --under: 136px }
   body { font-size: 1.125rem; line-height: 1.55 }
   .site-header, .bar { display: contents }
   .bar .brand, .bar .volunteer, .bar #menu { vertical-align: middle; min-height: 78px }
   .bar .brand { width: min(32vw, 146px); margin-left: var(--edge) }
-  .bar .volunteer { font-size: 1.0625rem; position: absolute; right: calc(var(--edge) + 60px) }
+  .bar .volunteer { font-size: 1.125rem; position: absolute; right: calc(var(--edge) + 60px) }
   .bar #menu { position: absolute; right: calc(var(--edge) - 8px) }
   .bar nav[data-active] { position: static; padding: 4px var(--edge) 12px; border: 0 }
   .bar nav a { padding-inline: 8px }
@@ -257,11 +260,14 @@ fieldset input:focus-visible + label { z-index: 1 }
     position: sticky;
     top: 0;
     z-index: 5;
-    justify-content: space-between;
-    padding: 9px var(--edge);
-    gap: 8px;
+    grid-template-columns: 1fr auto;
+    padding: 0;
+    gap: 0;
   }
-  .site-header .phone { color: var(--text-on-blue); gap: .5em; font-size: 1rem }
+  .site-header .phone { margin: 9px 0 9px var(--edge); justify-self: start }
+  .actions .donate { grid-area: 1 / 2 / 2 / 3; margin-right: var(--edge) }
+  .site-header .act { grid-area: 2 / 1 / 3 / 3; justify-content: center; min-height: 50px; font-size: 1.125rem; background: var(--ground); border-bottom: 2px solid var(--rule) }
+  .site-header .phone { color: var(--text-on-blue); gap: .5em; font-size: 1.125rem }
   .phone svg { width: 24px; height: 24px }
   .phone strong { font-size: 1.25rem }
   .site-header .donate { background: var(--invite); color: var(--invite-text); min-height: 50px; font-size: 1.125rem }
@@ -274,8 +280,7 @@ fieldset input:focus-visible + label { z-index: 1 }
   .headline { display: contents }
   .headline h1 { grid-area: 3 / 2 / 4 / 14; margin-top: 30px }
   .headline p { grid-area: 4 / 2 / 5 / 14; margin-bottom: 42px; font-size: 1.125rem }
-  .headline .guidance { grid-area: 1 / 1 / 2 / -1; flex-direction: row; justify-content: center; background: var(--ground); margin: 0; padding: 2px 0 }
-  .guidance strong { display: none }
+  .headline .guidance { display: none } /* The same link is in the bar above */
   .home h1 { font-size: min(14.25vw, 5.3rem); line-height: .96 }
   .home h2, .home .education h2 { font-size: min(11.8vw, 4.4rem) }
   .home .headline p, .home h2 + p { margin-top: 1.15em }
@@ -288,12 +293,11 @@ fieldset input:focus-visible + label { z-index: 1 }
   .soon li { grid-template-columns: minmax(0, 1fr) }
   .soon li > .more { justify-content: flex-start }
   .home .soon h3 { font-size: 1.375rem }
-  .exam, .education .album { grid-area: 1 / 2 / 2 / 14; margin-bottom: 2.25em }
-  .exam img { aspect-ratio: 1.1; object-position: 50% 33% }
-  .spray { width: 65%; bottom: -16%; right: -17% }
+  .at-work, .education .album { grid-area: 1 / 2 / 2 / 14; margin-bottom: 2.25em }
+  .at-work img { aspect-ratio: 1.1; object-position: 50% 0 }
   .copy, .education .copy, .gift .copy { grid-area: 2 / 2 / 3 / 14 }
   .pictures img { aspect-ratio: 1.06 }
-  .album label { font-size: 1rem; padding-block: 14px }
+  .album label { font-size: 1.125rem; padding-block: 14px }
   .education .links { gap: 4px }
   .patient { grid-area: 1 / 1 / 2 / -1; overflow: clip; aspect-ratio: 1.32; align-self: end }
   .patient img { bottom: -32%; width: 92%; left: 0 }
@@ -306,7 +310,7 @@ fieldset input:focus-visible + label { z-index: 1 }
   .site-footer .contacts .brand { width: 178px; margin-bottom: 1em }
   .land, .index { margin-top: 2.5em }
   .home .land h2 { font-size: 2rem }
-  .preview { margin-top: 2em; padding-top: 1em; font-size: 1.0625rem }
+  .preview { margin-top: 2em; padding-top: 1em; font-size: 1.125rem }
 }
 @media (max-width: 400px) {
   .index { grid-template-columns: 1fr }

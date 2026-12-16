@@ -3,7 +3,9 @@
 //   1. its words start right under it (within 72px, or 130px under a page title), or beside it;
 //   2. when they are beside it, no more than 340px of empty paper is left under
 //      the heading before the words end (a page title beside its own photo is
-//      a picture, not a column, and is left out);
+//      a picture, not a column, and is left out), unless the heading stays on
+//      screen beside them: this scrolls to the middle and the end of the words
+//      and looks for it there, under the header and not covered;
 //   3. each page has one h1 and no heading level is skipped;
 //   4. no line of text is longer than 88 characters (the measure is 65ch, and narrow
 //      letters fit a few more).
@@ -13,8 +15,8 @@ import { each, input } from './lib/browser.mjs';
 const run = input([1440, 1280, 1024, 768, 390, 320]);
 let checked = 0;
 const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
-  const { out, n } = await page.evaluate(() => {
-    const out = [];
+  const { out, n } = await page.evaluate(async () => {
+    const out = [], follow = [];
     const shown = (el) => el.getClientRects().length > 0 && !el.closest('.sr-only, .visually-hidden');
     const heads = [...document.querySelectorAll('main h1, main h2, main h3, main h4')].filter(shown);
     const h1 = document.querySelectorAll('h1').length;
@@ -34,7 +36,18 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
       const side = others.filter(({ el, b }) => group.contains(el) && (b.left >= r.right - 2 || b.right <= r.left + 2) && b.top < r.bottom + 40);
       if (!side.length) { if (gap !== Infinity || h.tagName !== 'H1') out.push(`"${text}": nothing for ${gap === Infinity ? 'the rest of the page' : `${Math.round(gap)}px`} under it and nothing beside it`); continue; }
       const end = Math.min(under ? under.b.top : Infinity, Math.max(...others.filter(({ el }) => group.contains(el)).map(({ b }) => b.bottom)));
-      if (end - r.bottom > 340 && !h.closest('.title-field')) out.push(`"${text}": ${Math.round(end - r.bottom)}px of empty paper under it`);
+      if (end - r.bottom > 340 && !h.closest('.title-field')) follow.push({ h, from: r.top + scrollY, end: end + scrollY, says: `"${text}": ${Math.round(end - r.bottom)}px of empty paper under it` });
+    }
+    // a heading with a long run of words beside it goes down the page with them
+    for (const { h, from, end, says } of follow) {
+      for (const y of [(from + end) / 2 - innerHeight / 2, end - innerHeight * 0.75]) {
+        if (y <= from) continue;
+        scrollTo(0, y);
+        await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
+        const b = h.getBoundingClientRect(), hit = document.elementFromPoint(b.left + 4, b.top + 8);
+        if (b.top < 0 || b.bottom > innerHeight || !hit || !(h.contains(hit) || hit.contains(h))) { out.push(`${says}, and it does not stay beside its words`); break; }
+      }
+      scrollTo(0, 0);
     }
     // the measure
     for (const p of document.querySelectorAll('main p, main li, footer p')) {

@@ -48,7 +48,7 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
           continue;
         }
         // 3. A box that clips or scrolls its content, and the content is wider than it.
-        if (cs.overflowX !== 'visible' && !el.querySelector('#bough, .spray, .twigs, .canopy') && el.scrollWidth > el.clientWidth + 1 && text) {
+        if (cs.overflowX !== 'visible' && !el.querySelector('#bough, .twigs, .canopy') && el.scrollWidth > el.clientWidth + 1 && text) {
           out.push(`${name(el)} clips its content: ${el.scrollWidth} wide in ${el.clientWidth}`);
         }
       }

@@ -1,10 +1,8 @@
 ---
-// The top of every inner page: where you are, the way to the advice, the
-// title, and one of RMRP's photos. On phones the advice comes first, then the
-// photo, then the words.
+// The top of every inner page: where you are, the title, and one of RMRP's
+// photos. On phones the photo comes first, then the words.
 import { line, arrow } from '../lib/md';
 import { picture, photo as find } from '../lib/photos';
-import { advice } from '../lib/site';
 import { resolve } from '../lib/links';
 interface Props {
   title: string; crumb?: { label: string; href: string }; lead?: string; sub?: string; where: string;
@@ -18,7 +16,6 @@ const small = natural || (!!size && !cutout && size.width < 640);
 const html = photo ? await picture({ src: photo, alt: photoAlt, priority: true, pos: photoPos, where, sizes: small ? `(min-width: 1001px) ${Math.min(size!.width, 560)}px, 88vw` : '(min-width: 721px) 52vw, 100vw' }) : '';
 ---
 <div class:list={['title-field', 'grid', { pictured: photo, cutout, small, tall }]}>
-  <p class="advice"><a href={advice.href}><strong>Raptor in distress?</strong> <span>{advice.label}</span><Fragment set:html={arrow} /></a></p>
   {crumb && <p class="crumb"><a href={crumb.href}>{crumb.label}</a></p>}
   <div class="title-copy">
     <h1 set:html={line(title, where).replace(/(\w)\/(?=\w)/g, '$1/<wbr>')} />

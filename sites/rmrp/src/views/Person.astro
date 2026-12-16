@@ -13,7 +13,7 @@ const up = p.list === 'board' ? { label: 'Board of Directors', href: '/about/boa
 const others = (await getCollection('people', (x) => x.data.list === p.list && !!x.data.path && x.id !== person.id)).sort((a, b) => a.data.order - b.data.order);
 const parts = await sections(person.body ?? '', here);
 ---
-<Base title={`${p.name}, ${p.role}`} description={p.description ?? brief(person.body ?? '')}>
+<Base title={`${p.name}, ${p.role}`} description={p.description ?? brief(person.body ?? '')} face={{ id: person.id, photo: p.photo, alt: p.photoAlt }}>
   <article class="person">
     <Title title={p.name} sub={p.role} crumb={up} where={here} photo={p.photo} photoAlt={p.photoAlt} photoPos={p.photoPos} natural={!!p.photo} tall
       actions={p.email ? [{ label: p.email, href: mail(p.email), style: 'link' }] : []} />

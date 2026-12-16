@@ -1,8 +1,10 @@
 ---
-// The concept's header. On phones the hotline and Donate stick to the top of
-// the screen, and the logo, Volunteer, and the menu stay at the top of the page.
+// The concept's header. The hotline, "When to take action," and Donate are on
+// screen at every scroll position: in the sticky header on a wide screen, and on
+// phones in a blue bar with the advice in a slim line right under it, while the
+// logo, Volunteer, and the menu stay at the top of the page.
 import { picture } from '../lib/photos';
-import { site, nav, menuMore, tel } from '../lib/site';
+import { site, nav, menuMore, tel, advice } from '../lib/site';
 const path = Astro.url.pathname;
 const here = (href: string) => (href === path ? 'page' : undefined);
 const logo = await picture({ src: '/photos/logo.png', alt: 'Rocky Mountain Raptor Program home', sizes: '184px', max: 480, priority: false });
@@ -21,6 +23,7 @@ const eager = logo.replace('loading="lazy"', '');
     </nav>
     <div class="actions">
       <a class="phone" href={tel(site.hotline)}><svg aria-hidden="true"><use href="#phone"/></svg><span>Raptor Hotline<strong>{site.hotline}</strong></span></a>
+      <a class="act" href={advice.href} aria-current={here(advice.href)}><span class="sr-only">Raptor in distress? </span>{advice.label}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
       <a class="button donate" href={site.links.donate}><svg aria-hidden="true"><use href="#heart"/></svg>Donate</a>
     </div>
   </div>

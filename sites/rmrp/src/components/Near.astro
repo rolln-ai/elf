@@ -1,0 +1,10 @@
+---
+import { plain } from '../lib/md';
+// The pages beside this one: a short list in the side column, or a full-width list at the end.
+interface Props { near: { heading: string; href?: string; links: { label: string; href: string }[] }; side?: boolean }
+const { near, side = false } = Astro.props;
+---
+<nav class={side ? 'beside' : 'near grid'} aria-label={`${near.heading}, related pages`}>
+  <h2>{near.href ? <a href={near.href}>{near.heading}</a> : near.heading}</h2>
+  <ul>{near.links.map((l) => <li><a href={l.href} set:html={plain(l.label)} /></li>)}</ul>
+</nav>

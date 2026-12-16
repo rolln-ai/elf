@@ -10,17 +10,14 @@
 
 /* The title field */
 .title-field { background: var(--ground-haze); grid-template-rows: auto auto 1fr; overflow: clip }
-.advice { grid-area: 1 / 8 / 2 / 14; justify-self: end; align-self: center; z-index: 1 }
-.advice a { gap: .5em; color: var(--link); text-decoration: none; font-size: 1.0625rem }
-.advice span { text-decoration: underline }
 .crumb { grid-area: 1 / 2 / 2 / 8; padding-top: 10px; justify-content: flex-start }
-.crumb a { color: var(--link); font-size: 1.0625rem }
+.crumb a { color: var(--link); font-size: 1.125rem }
 .crumb a, .beside h2 a, .near h2 a, .row h2 a { display: inline-flex; align-items: center; min-height: 48px; min-width: 44px; margin-block: -6px }
-.alone { display: inline-block; min-width: 44px; padding-block: 12px }
+.alone { display: inline-grid; min-width: 44px; padding-block: 12px }
 p > .alone, p > strong > .alone { margin-block: -8px }
 .prose li:has(> .alone), .prose li:has(> strong > .alone) { margin-top: 0 }
-.advice { padding-top: 10px }
 .title-copy { grid-area: 2 / 2 / 3 / 14; padding-block: clamp(20px, 2.2vw, 36px) clamp(44px, 4.6vw, 76px) }
+.title-copy:not(:has(> * + *)) { padding-bottom: clamp(28px, 2.6vw, 40px) }
 .title-copy h1 { max-width: 17ch }
 .title-copy > * + * { margin-top: .95em }
 .sub, .species { font: 700 clamp(1.25rem, 1.7vw, 1.625rem)/1.3 var(--display) }
@@ -30,14 +27,11 @@ p > .alone, p > strong > .alone { margin-block: -8px }
 .actions-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 1.6em; margin-top: 1.7em }
 .pictured .title-copy { grid-column: 2 / 8; padding-right: 28px }
 .title-photo { margin: 0; grid-area: 1 / 8 / 4 / 15; align-self: stretch; position: relative; display: flex; flex-direction: column; min-height: clamp(300px, 34vw, 560px) }
-.pictured .advice { grid-area: 1 / 8 / 2 / 15; justify-self: stretch; padding: 4px var(--edge) 4px 24px; background: var(--ground-haze); text-align: right; max-width: none }
-.pictured .advice a { justify-content: flex-end }
-.pictured .title-photo { grid-row: 2 / 4 }
 .title-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
-figcaption { font-size: 1rem; line-height: 1.45; margin-top: .6em; max-width: 60ch }
-.title-photo:has(figcaption) { padding-bottom: 2.6em }
-.title-photo:has(figcaption) img { height: calc(100% - 2.6em) }
-.title-photo figcaption { position: absolute; bottom: .45em; left: 24px; right: var(--edge); margin: 0 }
+figcaption { font-size: 1.0625rem; line-height: 1.45; margin-top: .6em; max-width: 60ch }
+.title-photo:has(figcaption) { display: grid; grid-template-rows: minmax(0, 1fr) auto }
+.title-photo:has(figcaption) picture { display: block; position: relative; min-height: 0 }
+.title-photo figcaption { margin: .45em var(--edge) .55em 24px }
 figcaption strong { display: block }
 figcaption > a:only-child { display: inline-block; min-width: 44px; padding-block: 13px; margin-block: -12px }
 /* A bird cut from its white background stands on the field itself. */
@@ -56,9 +50,9 @@ figcaption > a:only-child { display: inline-block; min-width: 44px; padding-bloc
 
 /* Text and what sits beside it */
 .part { padding-block: var(--gap) 0; row-gap: clamp(28px, 3vw, 44px) }
-.part + .near, .years-list + .near { margin-top: var(--gap) }
+.part + .near { margin-top: var(--gap) }
 main > article > :last-child:not(.near):not(.title-field), main > article > .page-end { padding-bottom: var(--space) }
-.prose { grid-column: 2 / 9 }
+.prose { grid-column: 6 / 14 }
 .prose > * { max-width: 60ch }
 .prose > * + * { margin-top: 1em }
 .prose > * + h2 { margin-top: 1.7em }
@@ -73,15 +67,19 @@ main > article > :last-child:not(.near):not(.title-field), main > article > .pag
 .prose blockquote > * + * { margin-top: .8em }
 .prose hr { border: 0; border-top: 2px solid var(--rule); max-width: none }
 .tel { font-variant-numeric: tabular-nums; white-space: nowrap }
-.prose .names { columns: 2; column-gap: 2em; list-style: none; padding: 0; max-width: none; font-size: 1.0625rem; line-height: 1.45 }
+.prose .names { columns: 3; column-gap: 2em; list-style: none; padding: 0; max-width: none; font-size: 1.125rem; line-height: 1.45 }
+.prose .two { columns: 2; column-gap: 3em; max-width: none }
+.two li { break-inside: avoid }
 .names li { break-inside: avoid; padding-block: .22em }
 .prose .names li + li { margin-top: 0 }
-table { border-collapse: collapse; width: 100%; max-width: none; font-size: 1.0625rem; line-height: 1.45 }
+table { border-collapse: collapse; width: 100%; max-width: none; font-size: 1.125rem; line-height: 1.45; overflow-wrap: break-word }
+/* A year or an amount is one word. It never breaks. */
+/* 18-205, 2009-2022, and 8/16/18 stay whole. */
+.nb { white-space: nowrap }
+.num { white-space: nowrap; min-width: 5ch; font-variant-numeric: lining-nums tabular-nums }
 th, td { text-align: left; vertical-align: top; padding: .7em 1em .7em 0; border-top: 2px solid var(--rule) }
 thead th { border-top: 0 }
 .side { grid-column: 10 / 14 }
-.side.wide { grid-column: 9 / 14 }
-.bio .prose:has(+ .wide) { padding-right: clamp(24px, 3vw, 52px) }
 .side .album { grid-column: auto }
 .figures { display: grid; gap: 28px }
 .figures figure, .figure-row figure { margin: 0; width: 100%; max-width: var(--w) }
@@ -108,20 +106,29 @@ thead th { border-top: 0 }
 .near li a:has(strong) { display: block; padding-block: 12px }
 .near [aria-current], .beside [aria-current] { color: var(--text); text-decoration: none }
 
-/* A section's front page */
+/* One rule for every section of text: what it is about in columns 1 to 4 (the
+   heading, then its photo, or the page's contents or neighbors), and the words
+   in 5 to 12. The left side stays beside the words while they are read. */
 .rows { padding-top: var(--gap) }
-.row { padding-block: clamp(22px, 2.4vw, 38px); position: relative }
-.row::before { content: ""; grid-column: 2 / 14; border-top: 2px solid var(--rule); margin-bottom: clamp(22px, 2.4vw, 38px) }
-.row h2 { grid-column: 2 / 6; padding-right: 28px }
+.row { grid-template-rows: auto auto 1fr auto; padding-bottom: clamp(26px, 2.8vw, 46px) }
+.row::before { content: ""; grid-area: 1 / 2 / 2 / 14; border-top: 2px solid var(--rule); margin-bottom: clamp(22px, 2.4vw, 38px) }
+.row.first::before { display: none }
+.row > h2, .row > .side { position: sticky; top: var(--under); padding-right: clamp(24px, 2.8vw, 44px) }
+.row > h2 { grid-area: 2 / 2 / 4 / 6 }
 .row h2 a { color: var(--link) }
-.row .prose { grid-column: 6 / 13 }
+.row > .prose { grid-area: 2 / 6 / 4 / 14 }
+.row > .side { grid-area: 2 / 2 / 4 / 6 }
+.row.pictured > h2 { grid-row: 2 / 3; position: static }
+.row.pictured > h2 ~ .side { grid-row: 3 / 4; margin-top: 1.4em }
+.row.pictured:not(:has(> .prose)) > .side { grid-area: 2 / 6 / 4 / 14; margin: 0; padding: 0 }
+.row > .across { grid-area: 4 / 2 / 5 / 14; margin-top: 1.6em }
+.row:not(:has(> .prose)) > .across { margin-top: .9em }
+.row.middle > .prose { grid-column: 4 / 12 }
 .prose > ul:first-child, .prose > ol:first-child { margin-top: 0 }
-.row.pictured .prose { grid-column: 6 / 11; padding-right: 28px }
-.row.pictured .side { grid-column: 11 / 14 }
-.stack .row h2 { grid-column: 2 / 14; padding: 0 }
-.stack .row .prose, .stack .row.pictured .prose { grid-column: 2 / 9; padding: 0; margin-top: .9em }
-.stack .row .side, .stack .row.pictured .side { grid-column: 10 / 14; margin-top: .9em }
-.rows + .near { margin-top: 12px }
+/* A heading with no words of its own belongs to what comes next. */
+.row:not(:has(> :not(h2))) { padding-bottom: 12px }
+.row:not(:has(> :not(h2))) + .row::before { display: none }
+.rows + .near { margin-top: 0; padding-top: 0 }
 
 /* A raptor in distress */
 .call { background: var(--ground-blue); color: var(--text-on-blue); padding-block: clamp(18px, 2vw, 32px) clamp(40px, 4.4vw, 72px); row-gap: 0 }
@@ -175,14 +182,17 @@ li > a:hover .who strong { text-decoration: underline; text-decoration-thickness
 
 /* SOAR and the 1987 Club */
 .levels, .monthly { grid-column: 2 / 14; list-style: none; margin: 0; padding: 0 }
+.sponsor { row-gap: clamp(18px, 1.8vw, 26px) }
 .sponsor > h2, .club > h2 { grid-column: 2 / 14 }
 .sponsor > .go { grid-column: 2 / 14 }
-.levels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 40px) }
-.levels > li { border-top: 4px solid var(--action); padding-top: 16px }
+.level { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: start; padding-block: clamp(20px, 2.2vw, 34px); border-top: 2px solid var(--rule) }
+.level > :first-child { padding-right: 28px }
 .inner main .levels h2 { font-size: clamp(1.375rem, 1.6vw, 1.5625rem); line-height: 1.22; letter-spacing: -.01em }
 .levels strong { display: block; font-size: clamp(2.4rem, 3.6vw, 3.5rem); line-height: 1; letter-spacing: -.03em; color: var(--link); font-variant-numeric: lining-nums; margin-bottom: .12em }
-.levels ul { margin: .9em 0 0; padding: 0; list-style: none; font-size: 1.0625rem; line-height: 1.45 }
-.levels ul li + li { margin-top: .65em }
+.every > :first-child { color: var(--link); font-variant-numeric: lining-nums }
+.levels ul { margin: 0; padding-left: 1.2em }
+.levels li::marker { color: var(--link) }
+.levels li + li { margin-top: .4em }
 .monthly > li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); column-gap: clamp(20px, 2.6vw, 44px); padding-block: clamp(20px, 2.2vw, 34px); border-top: 2px solid var(--rule); align-items: start }
 .inner .monthly h3 { font-size: clamp(1.9rem, 3vw, 3rem); line-height: 1.05; letter-spacing: -.03em; color: var(--link); font-variant-numeric: lining-nums }
 .monthly ul { margin: 0; padding-left: 1.2em; list-style: disc }
@@ -193,27 +203,35 @@ li > a:hover .who strong { text-decoration: underline; text-decoration-thickness
 .ways .way + .way { grid-column: 8 / 14; padding-left: clamp(24px, 3.2vw, 56px) }
 .inner .way h2 { font-size: inherit; letter-spacing: 0 }
 .way h2 a { font-family: "Open Sans", sans-serif; text-align: left }
-.way .names { columns: 2; column-gap: 1.6em; list-style: none; margin: 1.4em 0 0; padding: 0; font-size: 1.0625rem; line-height: 1.4 }
+.way .names { columns: 2; column-gap: 1.6em; list-style: none; margin: 1.4em 0 0; padding: 0; font-size: 1.125rem; line-height: 1.4 }
 .way .names a { color: var(--link); font-weight: 700 }
 .way .names li { padding-block: .4em }
 .way .prose { margin-top: 1.4em }
 
 /* Lists: news, newsletters, the wish list, events, and sponsors */
+.year-links { background: var(--ground-haze); padding-bottom: clamp(20px, 2vw, 32px) }
+.year-links ul { grid-column: 2 / 14; display: flex; flex-wrap: wrap; gap: 0 1.5em; list-style: none; margin: 0; padding: 0 }
+.year-links a { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; color: var(--link); font-weight: 700; font-variant-numeric: lining-nums tabular-nums }
+.at-news .title-copy { padding-bottom: 14px }
 .years-list { padding-block: var(--gap) var(--space) }
-.year { padding-block: clamp(18px, 2vw, 30px) }
-.year::before { content: ""; grid-column: 2 / 14; border-top: 2px solid var(--rule); margin-bottom: clamp(18px, 2vw, 30px) }
-.year h2 { grid-column: 2 / 14; font-variant-numeric: lining-nums }
-.year ul { grid-column: 2 / 14; list-style: none; margin: .4em 0 0; padding: 0 }
-.year li { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 1em; align-items: baseline }
-.year li a { padding-block: 11px; color: var(--link); line-height: 1.35 }
-.year time { order: -1; font-size: 1.0625rem }
+.year { padding-bottom: clamp(26px, 2.8vw, 46px) }
+.year + .year::before { content: ""; grid-column: 2 / 14; border-top: 2px solid var(--rule); margin-bottom: clamp(22px, 2.4vw, 38px) }
+.year h2 { grid-column: 2 / 4; font-variant-numeric: lining-nums; position: sticky; top: var(--under) }
+.year ul { grid-column: 4 / 14; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.1vw, 18px) clamp(28px, 3.6vw, 60px); align-items: start }
+.year li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: start }
+.post-line { display: grid; justify-items: start }
+.post-line a { padding-block: 11px; min-height: 48px; color: var(--link); font-weight: 700; line-height: 1.32 }
+.post-line time { margin-top: -7px; font-size: 1.125rem }
+.post-photo { width: 112px; aspect-ratio: 1; border-radius: var(--round); overflow: clip }
+.post-photo img { height: 100%; object-fit: cover }
 .shelf h2 { grid-column: 2 / 14 }
 .shelf { row-gap: 1em }
 .shelf ul { grid-column: 2 / 14; list-style: none; margin: 0; padding: 0 }
 .shelf li { border-top: 2px solid var(--rule); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17.5em, 100%), 1fr)); gap: 0 1em; padding-block: 6px }
 .shelf li a { justify-self: start }
 .shelf li:first-child { border-top: 0; padding-top: 0 }
-.shelf.single li { border: 0; padding: 0; display: inline-flex; width: 49% }
+.shelf.single ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.shelf.single li { border: 0; padding: 0; display: flex }
 .shelf a { display: inline-flex; align-items: center; min-height: 48px; color: var(--link) }
 .kind { margin-left: .3em }
 .shelf a { flex-wrap: wrap }
@@ -231,8 +249,11 @@ li > a:hover .who strong { text-decoration: underline; text-decoration-thickness
 .event .prose { grid-column: 7 / 14; padding-left: clamp(12px, 2.4vw, 40px) }
 .event-photo { max-width: none }
 .event-photo img { border-radius: var(--round) }
-.sponsors dl { grid-column: 2 / 14; margin: 0 }
-.sponsors dl > div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 1.2em; align-items: center; padding-block: 26px; border-top: 2px solid var(--rule) }
+.sponsors dl { grid-column: 2 / 14; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 3.6vw, 60px) }
+/* One or two logos share a line with the next level. Four or more take the width. */
+.sponsors dl > div:first-child, .sponsors dl > div:has(dd > :nth-child(4)) { grid-column: 1 / -1 }
+.sponsors dl > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1em; align-content: start; padding-block: 26px; border-top: 2px solid var(--rule) }
+.sponsors.part { padding-top: clamp(32px, 3.6vw, 56px) }
 .sponsors dt { font: 700 1.375rem/1.2 var(--display) }
 .sponsors dd { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 26px 52px }
 .sponsors dd > * { width: min(100%, var(--w)); display: block }
@@ -241,21 +262,38 @@ li > a:hover .who strong { text-decoration: underline; text-decoration-thickness
 .lost { padding-block: var(--space) }
 .lost > * { grid-column: 2 / 14 }
 
+/* On a wide screen the words step in one more column, so the fifth is air and
+   their lines reach the right side of the page. */
+@media (min-width: 1141px) {
+  .row > .prose, .row.pictured:not(:has(> .prose)) > .side { grid-column: 7 / 14 }
+  .row.middle > .prose { grid-column: 4 / 13 }
+  .row.middle > .prose > * { max-width: 64ch }
+  .level { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) }
+  .level ul:has(> :nth-child(4)) { columns: 2; column-gap: 3em }
+  .level li { break-inside: avoid }
+  .groups { columns: 3 }
+  .people li:nth-child(n), .remembered li:nth-child(n) { grid-column: span 4; margin: 0 }
+  .people li:nth-child(3n + 1), .remembered li:nth-child(3n + 1) { grid-column: 2 / 6 }
+  .people li:nth-child(3n), .remembered li:nth-child(3n) { grid-column: 10 / 14 }
+  .people li > *, .remembered li > * { grid-template-columns: 112px minmax(0, 1fr); padding-right: 16px }
+  .shelf.single ul { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  tbody th.num { width: 32% }
+}
 @media (max-width: 1140px) {
-  .levels { grid-template-columns: 1fr 1fr }
   .monthly > li { grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) }
   .monthly > li > p { grid-column: 2; margin-top: .9em }
 }
 @media (max-width: 1000px) {
-  .prose { grid-column: 2 / 10 }
-  .part:not(:has(.side)) > .prose { grid-column: 2 / 13 }
-  .side, .side.wide { grid-column: 10 / 14 }
-  .bio .prose { grid-column: 2 / 9 }
-  .bio .side.wide { grid-column: 9 / 14 }
-  .row h2 { grid-column: 2 / 14; margin-bottom: .5em }
-  .stack .row h2 { margin-bottom: 0 }
-  .row .prose, .row.pictured .prose, .stack .row .prose, .stack .row.pictured .prose { grid-column: 2 / 13 }
-  .row.pictured .side, .stack .row .side, .stack .row.pictured .side { grid-column: 2 / 9; margin-top: 1.4em }
+  .prose { grid-column: 2 / 13 }
+  .row > h2, .row.pictured > h2 { grid-area: 2 / 2 / 3 / 14; position: static; padding: 0; margin-bottom: .55em }
+  .row > .prose, .row.middle > .prose { grid-area: 3 / 2 / 4 / 13 }
+  .row:has(> .side) > .prose { grid-column: 2 / 9 }
+  .row > .side, .row.pictured > h2 ~ .side { grid-area: 3 / 9 / 4 / 14; margin: 0; padding: 0 0 0 clamp(16px, 2.4vw, 28px) }
+  .row.pictured:not(:has(> .prose)) > .side { grid-area: 3 / 2 / 4 / 14; padding: 0 }
+  .prose .names { columns: 2 }
+  .prose .two { columns: 1; max-width: 60ch }
+  .year h2 { grid-column: 2 / 14; position: static; margin-bottom: .55em }
+  .year ul { grid-column: 2 / 14 }
   .species-row h2 { grid-column: 2 / 14; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .7em }
   .species-row ul { grid-column: 2 / 14; margin-top: 18px }
   .species-row.one ul { grid-column: 2 / 8 }
@@ -263,8 +301,6 @@ li > a:hover .who strong { text-decoration: underline; text-decoration-thickness
   .near ul { columns: 2 }
   .call .call-copy, .call .call-steps { grid-column: 2 / 14 }
   .call .call-steps { margin-top: 1.5em }
-  .advice strong { display: none }
-  .advice span { text-transform: none }
   .ways .way, .ways .way + .way { grid-column: 2 / 14; padding: 0 }
 }
 @media (max-width: 720px) {
@@ -272,8 +308,6 @@ li > a:hover .who strong { text-decoration: underline; text-decoration-thickness
   .inner main h2 { font-size: 1.875rem }
   .inner main h3 { font-size: 1.375rem }
   .title-field { grid-template-rows: none }
-  .title-field .advice, .pictured .advice { grid-area: 1 / 1 / 2 / -1; justify-self: stretch; background: var(--ground); padding: 2px var(--edge); text-align: center }
-  .advice a, .pictured .advice a { justify-content: center; font-size: 1.0625rem }
   .title-field .title-photo { grid-area: 2 / 1 / 3 / -1; min-height: 0; aspect-ratio: 1.3 }
   .title-field .title-photo:has(figcaption) { aspect-ratio: auto; padding-bottom: 0 }
   .title-field .title-photo:has(figcaption) img { position: static; height: auto; aspect-ratio: 1.3 }
@@ -288,9 +322,11 @@ li > a:hover .who strong { text-decoration: underline; text-decoration-thickness
   .crumb { grid-area: 3 / 2 / 4 / 14; padding-top: 12px }
   .title-copy, .pictured .title-copy { grid-area: 4 / 2 / 5 / 14; padding-right: 0; padding-block: 6px 34px }
   .title-field:not(:has(.crumb)):not(.pictured) .title-copy { padding-top: 24px }
-  .prose, .bio .prose, .side, .side.wide, .bio .side.wide, .across, .row h2, .row .prose, .row.pictured .prose, .call-copy, .call-steps, .year h2, .year ul, .shelf h2, .shelf ul, .event .when, .event .prose, .contents, .beside { grid-column: 2 / 14 }
-  .bio .side { grid-row: 1 }
-  .row.pictured .side, .stack .row .prose, .stack .row .side, .stack .row.pictured .prose, .stack .row.pictured .side { grid-column: 2 / 14 }
+  .prose, .side, .call-copy, .call-steps, .year h2, .year ul, .shelf h2, .shelf ul, .event .when, .event .prose, .contents, .beside { grid-column: 2 / 14 }
+  .row { grid-template-rows: none }
+  .row > .prose, .row.middle > .prose, .row:has(> .side) > .prose { grid-area: 3 / 2 / 4 / 14 }
+  .row > .side, .row.pictured > h2 ~ .side, .row.pictured:not(:has(> .prose)) > .side { grid-area: 4 / 2 / 5 / 14; position: static; padding: 0; margin-top: 1.7em }
+  .row > .across { grid-row: 5 / 6 }
   .figure-row { gap: 18px }
   .figure-row figure { flex-basis: calc(var(--r) * 130px) }
   .call { padding-top: 12px }
@@ -304,23 +340,26 @@ li > a:hover .who strong { text-decoration: underline; text-decoration-thickness
   .species-row.one li { flex-basis: 100% }
   .remembered li:nth-child(n), .people li:nth-child(n) { grid-column: 2 / 14; margin-inline: 0 }
   .near ul { columns: 1 }
-  .levels { grid-template-columns: 1fr; gap: 30px }
+  .level { grid-template-columns: minmax(0, 1fr); row-gap: .8em }
+  figcaption { font-size: 1.125rem }
   .monthly > li { grid-template-columns: 1fr; row-gap: .7em }
   .monthly > li > p { grid-column: 1; margin-top: 0 }
-  .prose .names { font-size: 1.0625rem }
-  .year li { grid-template-columns: 1fr; gap: 0; padding-block: 6px }
-  .year li a { padding-block: 12px; order: -1 }
-  .year time { order: 0 }
-  .shelf.single li { width: 49% }
+  .year ul { grid-template-columns: minmax(0, 1fr); gap: 20px }
+  .year h2 { margin-bottom: .55em }
+  .post-photo { width: 88px }
   .shelf h2 { margin-bottom: .2em }
   .groups { columns: 1 }
   .event .prose { padding: 0; margin-top: 1.6em }
-  .sponsors dl > div { grid-template-columns: 1fr }
+  .sponsors dl { grid-template-columns: minmax(0, 1fr) }
   .sponsors dd { gap: 22px 34px }
   .sponsors dd > * { max-width: 46vw }
 }
 @media (max-width: 480px) {
   .prose .names, .way .names { columns: 1 }
+}
+@media (max-width: 365px) {
+  table { overflow-wrap: anywhere }
+  .num, .nb { overflow-wrap: normal }
 }
 @media (forced-colors: active) {
   .cutout img, .species-row img, .remembered img, .sponsors img { mix-blend-mode: normal }

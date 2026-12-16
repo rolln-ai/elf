@@ -1,5 +1,5 @@
 {
-  "_about": "Share images, one per card (scripts/og.mjs cuts them from RMRP’s own photos at 1200 by 630). A page uses the card listed under its path, or the card for its section, or the default. Each has a person or a bird in it, and RMRP’s logo sits on a cream plate in the corner that is clear of every face. crop is [left, top, width, height] in the photo’s own pixels.",
+  "_about": "Share images, one per card (scripts/og.mjs cuts them from RMRP’s own photos at 1200 by 630). A page uses the card listed under its path, or the card for its section, or the default. Each Educational Ambassador and each person has their own card, cut from their own portrait (public/og/, listed in share-portraits.json), and a person with no photo gets the logo card. Each of the rest has a person or a bird in it, and RMRP’s logo sits on a cream plate in the corner that is clear of every face. crop is [left, top, width, height] in the photo’s own pixels. faces says which part of a portrait to keep when the usual crop misses the face.",
   "pages": {
     "/raptoremergency/": "distress",
     "/rehabilitation/when-to-take-action/": "distress",
@@ -20,7 +20,19 @@
     "/events/": "events",
     "/gala-and-auction/": "events",
     "/gala-sponsorship/": "events",
-    "/eggstravaganza/": "events"
+    "/eggstravaganza/": "events",
+    "/about/": "about",
+    "/about/our-staff/": "about",
+    "/about/board-of-directors/": "about",
+    "/contact-us/": "contact",
+    "/category/news/": "news",
+    "/news/": "news",
+    "/blog/": "news",
+    "/uncategorized/": "news",
+    "/rehabilitation/research/": "rehabilitation",
+    "/open-house/": "events",
+    "/eggstavaganza-archive/": "events",
+    "/on-the-wing-newsletter/": "news"
   },
   "cards": {
     "default": {
@@ -63,7 +75,8 @@
       "file": "og-ambassadors.jpg",
       "photo": "rehab-great-horned-owl-mews",
       "alt": "A great horned owl perched in a wooden enclosure.",
-      "corner": "tl"
+      "corner": "tl",
+      "position": "top"
     },
     "volunteer": {
       "file": "og-volunteer.jpg",
@@ -85,9 +98,37 @@
     },
     "events": {
       "file": "og-events.jpg",
-      "photo": "people-gala-dinner-room",
-      "alt": "Guests at round tables in a ballroom at an RMRP gala.",
-      "corner": "tl"
+      "photo": "people-outreach-booth-july4",
+      "alt": "Two smiling people behind an RMRP booth under a banner of a bald eagle in flight.",
+      "corner": "bl"
+    },
+    "about": {
+      "file": "og-about.jpg",
+      "photo": "people-susan-baker-vulture-wings-snow",
+      "alt": "A woman in a blue jacket holds up a Turkey Vulture with its wings spread wide, in the snow.",
+      "layout": "side",
+      "position": "top"
+    },
+    "contact": {
+      "file": "og-contact.jpg",
+      "photo": "people-mike-coopers-hawk",
+      "alt": "A man in teal scrubs and leather gloves holds a Cooper’s Hawk wrapped in a towel.",
+      "layout": "side"
+    },
+    "news": {
+      "file": "og-news.jpg",
+      "photo": "rehab-red-tailed-hawk-perch",
+      "alt": "A Red-tailed Hawk on a green perch looks to its right.",
+      "corner": "br"
+    },
+    "logo": {
+      "file": "og-logo.jpg",
+      "alt": "The Rocky Mountain Raptor Program logo.",
+      "layout": "logo"
     }
+  },
+  "faces": {
+    "long-eared-owl": "top",
+    "bob-francella": "centre"
   }
 }

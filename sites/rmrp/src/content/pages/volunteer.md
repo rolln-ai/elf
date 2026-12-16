@@ -6,9 +6,9 @@ lead: "As a volunteer, you can help provide A Second Chance at Freedom to hundre
 label: "Volunteer"
 order: 7
 layout: index
-photo: /photos/people-volunteer-cleaning-owl-enclosure.webp
-photoAlt: "A volunteer kneels to clean a wooden owl enclosure while two great horned owls watch from the perch above."
-photoPos: "50% 50%"
+photo: /photos/people-volunteer-lauren-cedar-screech-owl.webp
+photoAlt: "A smiling volunteer in a teal fleece holds a red-phase eastern screech owl on her glove."
+photoPos: "40% 60%"
 ---
 
 **All volunteer applicants go through a screening process, which includes completion of application, interview, and background check.** Volunteers must be over 18, those working with animals and maintenance must also have a current tetanus vaccine, and be able to meet the requirements of the applied for position.

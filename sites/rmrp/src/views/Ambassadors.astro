@@ -4,7 +4,8 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Section } from '../lib/md';
 import Photo from '../components/Photo.astro';
-import { brief, arrow } from '../lib/md';
+import { brief, arrow, plain } from '../lib/md';
+import Row from '../components/Row.astro';
 interface Props { page: CollectionEntry<'pages'>; parts: Section[] }
 const { page, parts } = Astro.props;
 const memorial = page.data.layout === 'memorial';
@@ -15,10 +16,10 @@ for (const b of birds) species.set(b.data.species, [...(species.get(b.data.speci
 const named = (b: Bird) => b.data.name !== b.data.species && !b.data.name.includes(b.data.species);
 const shot = (b: Bird) => b.data.portrait ? { src: b.data.portrait, alt: b.data.portraitAlt ?? '' } : b.data.photos[0] ? { src: b.data.photos[0].photo, alt: b.data.photos[0].alt } : null;
 ---
-<div class="part grid intro"><div class="prose"><Fragment set:html={parts[0]?.html ?? ''} /></div></div>
+{parts[0] && <div class="rows"><Row part={parts[0]} first /></div>}
 {memorial ? (
   <ul class="remembered grid">
-    {birds.map((b) => { const s = shot(b); const inner = (<><span class="face">{s && <Photo src={s.src} alt="" sizes="180px" max={480} />}</span><span class="who"><strong>{b.data.name}</strong>{named(b) && <span>{b.data.species}</span>}{b.data.years && <span class="years">{b.data.years}</span>}</span></>);
+    {birds.map((b) => { const s = shot(b); const inner = (<><span class="face">{s && <Photo src={s.src} alt="" sizes="180px" max={480} />}</span><span class="who"><strong set:html={plain(b.data.name)} />{named(b) && <span>{b.data.species}</span>}{b.data.years && <span class="years" set:html={plain(b.data.years)} />}</span></>);
       return <li>{b.data.path ? <a href={b.data.path}>{inner}</a> : <div>{inner}</div>}</li>; })}
   </ul>
 ) : (
@@ -31,9 +32,9 @@ const shot = (b: Bird) => b.data.portrait ? { src: b.data.portrait, alt: b.data.
             <li><a href={b.data.path}>{s && <Photo src={s.src} alt={s.alt} sizes={list.length === 1 ? '(min-width: 721px) 34vw, 88vw' : `(min-width: 721px) ${Math.round(68 / list.length)}vw, 44vw`} />}<strong>{b.data.name}<Fragment set:html={arrow} /></strong></a></li>
           ); })}
         </ul>
-        {list.length === 1 && <p>{brief(list[0].body ?? '', 210)}</p>}
+        {list.length === 1 && <p set:html={plain(brief(list[0].body ?? '', 210))} />}
       </section>
     ))}
   </div>
 )}
-{parts.slice(1).map((p) => <section class="part grid"><div class="prose">{p.heading && <h2 id={p.id} set:html={p.heading} />}<Fragment set:html={p.html} /></div></section>)}
+{parts.slice(1).length > 0 && <div class="rows">{parts.slice(1).map((p) => <Row part={p} />)}</div>}

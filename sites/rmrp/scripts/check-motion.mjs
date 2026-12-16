@@ -1,11 +1,10 @@
-// The site has one motion, on the home page: the two boughs (.spray by the
-// exam photo and .twigs by the bandaged owl) grow their leaves as each enters
-// the screen. In Chrome, this checks that
-//   1. with motion on, each bough's growth follows the scroll from bare to full
+// The site has one motion, on the home page: the boughs by the bandaged
+// owl (.twigs) grow their leaves as they enter the screen. In Chrome, this checks that
+//   1. with motion on, the growth follows the scroll from bare to full
 //      (a view() timeline quietly attaches to the nearest scroll container, so
 //      one "overflow: hidden" on a parent freezes it, and no screenshot shows
 //      that), and its leaves really change size;
-//   2. with reduced motion nothing animates and both boughs are fully leafed;
+//   2. with reduced motion nothing animates and the boughs are fully leafed;
 //   3. no other page moves at all: no animation and no transition.
 //   node scripts/check-motion.mjs [base-url] [paths.txt | /path/ ...] [--widths 390,1440]
 import { each, heightFor, input, launch } from './lib/browser.mjs';
@@ -26,7 +25,7 @@ for (const w of run.widths) {
     const ctx = await browser.newContext({ viewport: { width: w, height }, reducedMotion });
     const page = await ctx.newPage();
     await page.goto(`${run.base}/`, { waitUntil: 'networkidle' });
-    for (const sel of ['.spray', '.twigs']) {
+    for (const sel of ['.twigs']) {
       const at = await page.evaluate((s) => { scrollTo(0, 0); const b = document.querySelector(s).getBoundingClientRect(); return { top: b.top, h: b.height, max: document.documentElement.scrollHeight - innerHeight }; }, sel);
       const from = Math.max(0, at.top - height), to = Math.min(at.max, from + at.h * 1.1); // a bough grows while it enters the screen
       const seen = [];
@@ -37,7 +36,7 @@ for (const w of run.widths) {
       if (reducedMotion === 'reduce') {
         if (seen.some((x) => x.running)) fail(`${label}, reduced motion: an animation still runs`);
         else if (g.some((x) => x !== 1)) fail(`${label}, reduced motion: not fully leafed (${g.join(', ')})`);
-        else console.log(`ok   ${label}, reduced motion: nothing animates and the bough is fully leafed`);
+        else console.log(`ok   ${label}, reduced motion: nothing animates and the boughs are fully leafed`);
       } else if (new Set(g).size < 4) fail(`${label} does not follow the scroll (${g.join(', ')})`);
       else if (g.some((x, i) => i && x < g[i - 1])) fail(`${label} goes backward on the way down (${g.join(', ')})`);
       else if (g[0] > 0.2 || g.at(-1) !== 1) fail(`${label} runs from ${g[0]} to ${g.at(-1)}, not from bare to full`);
@@ -58,5 +57,5 @@ if (inner.paths.length) {
     return out;
   }));
 }
-console.log(bad ? `check-motion: ${bad} problem(s) in ${n} checks` : `check-motion: ${n} checks pass. The two boughs follow the scroll on the home page, and ${inner.paths.length} other page(s) do not move`);
+console.log(bad ? `check-motion: ${bad} problem(s) in ${n} checks` : `check-motion: ${n} checks pass. The boughs follow the scroll on the home page, and ${inner.paths.length} other page(s) do not move`);
 process.exit(bad ? 1 : 0);

@@ -1,20 +1,27 @@
 ---
-// Every post, by year, newest first.
+// Every post, by year, newest first: the years as links under the title, then
+// each year's posts in two columns, with the post's own first photo where it has one.
 import type { Section } from '../lib/md';
+import { plain } from '../lib/md';
 import { posts, postPath } from '../lib/posts';
 import { longDate } from '../lib/when';
+import Photo from '../components/Photo.astro';
+import Row from '../components/Row.astro';
 interface Props { parts: Section[] }
 const { parts } = Astro.props;
 const years = new Map<string, Awaited<ReturnType<typeof posts>>>();
 for (const p of await posts()) { const y = p.data.date.slice(0, 4); years.set(y, [...(years.get(y) ?? []), p]); }
 const day = (d: string) => longDate(d).replace(/, \d{4}$/, '');
+const shot = (body = '') => /^!\[[^\]]*\]\((\/photos\/[^\s)]+)/m.exec(body)?.[1];
 ---
-{parts[0] && <div class="part grid intro"><div class="prose"><Fragment set:html={parts[0].html} /></div></div>}
+<nav class="year-links grid" aria-label="Years"><ul>{[...years.keys()].map((y) => <li><a href={`#y${y}`}>{y}</a></li>)}</ul></nav>
+{parts[0] && <div class="rows"><Row part={parts[0]} first /></div>}
 <div class="years-list">
   {[...years].map(([year, list]) => (
     <section class="year grid" id={`y${year}`}>
       <h2>{year}</h2>
-      <ul>{list.map((p) => <li><a href={postPath(p)}>{p.data.title}</a> <time datetime={p.data.date}>{day(p.data.date)}</time></li>)}</ul>
+      <ul>{list.map((p) => { const photo = shot(p.body); return (
+        <li><span class="post-line"><a href={postPath(p)} set:html={plain(p.data.title)} /><time datetime={p.data.date}>{day(p.data.date)}</time></span>{photo && <span class="post-photo"><Photo src={photo} alt="" sizes="112px" max={480} /></span>}</li>); })}</ul>
     </section>
   ))}
 </div>

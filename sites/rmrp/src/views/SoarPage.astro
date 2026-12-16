@@ -5,13 +5,13 @@ import type { Section } from '../lib/md';
 import { arrow } from '../lib/md';
 import { resolve } from '../lib/links';
 import Soar from '../components/Soar.astro';
-import Figures from '../components/Figures.astro';
+import Row from '../components/Row.astro';
 interface Props { parts: Section[] }
 const { parts } = Astro.props;
 const [intro, ...rest] = parts;
 const birds = (await getCollection('ambassadors', (b) => b.data.sponsor && !!b.data.path)).sort((a, b) => a.data.order - b.data.order);
 ---
-<div class="part grid intro"><div class="prose"><Fragment set:html={intro?.html ?? ''} /></div>{intro?.figures.length > 0 && <div class="side"><Figures figures={intro.figures} /></div>}</div>
+{intro && <div class="rows"><Row part={intro} first /></div>}
 <section class="part grid sponsor" id="levels"><Soar level="h2" /></section>
 <section class="part grid ways" id="sponsor">
   <div class="way">

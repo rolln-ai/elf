@@ -25,6 +25,11 @@ export const facts = (text: string, where: string): string => text.replace(/\{\{
 const PHONE = /(?<![\d-])\(?(\d{3})\)?[ -](\d{3})-(\d{4})(?![\d-])/g;
 const phones = (html: string) => html.replace(PHONE, (m, a, b, c) => `<a class="tel" href="tel:+1${a}${b}${c}">${m}</a>`);
 
+// "18-205," "2009-2022," and "8/16/18" stay on one line.
+export const whole = (html: string): string => html.replace(/<a class="tel"[^>]*>[^<]*<\/a>|<[^>]*>|&[^;\s]+;|[A-Za-z]*\$?\d[\d,.:]*(?:[-–/]\$?\d[\d,.:]*)+[A-Za-z]*/g, (m) => (/^[<&]/.test(m) ? m : `<span class="nb">${m}</span>`));
+/** Plain words made safe to set as HTML, with their numbers whole. */
+export const plain = (s: string): string => whole(esc(s));
+
 export function reader(where: string) {
   let linked = 0;
   const ids = new Map<string, number>();
@@ -37,7 +42,7 @@ export function reader(where: string) {
         const t = token as Tokens.Text;
         if (t.tokens) return this.parser.parseInline(t.tokens);
         const safe = esc(t.text);
-        return linked ? safe : phones(safe);
+        return whole(linked ? safe : phones(safe));
       },
       link({ href, title, tokens }) {
         if (!rules.page(href)) throw new Error(`${where}: the link to ${JSON.stringify(href)} ${say('page')}.`);
@@ -54,11 +59,16 @@ export function reader(where: string) {
       // A long roll of names or short lines reads in columns.
       list(token) {
         const roll = token.items.length >= 20 && token.items.every((i) => i.text.length < 70 && !/\n/.test(i.text));
+        // A list of short points sets in two columns on a wide screen.
+        const bare = token.items.map((i) => i.text.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1'));
+        const pair = !roll && !token.ordered && bare.every((s) => !/\n/.test(s)) && ((bare.length >= 8 && bare.every((s) => s.length < 90)) || (bare.length >= 4 && bare.every((s) => s.length < 45)));
         const tag = token.ordered ? 'ol' : 'ul';
-        return `<${tag}${roll ? ' class="names"' : ''}${token.ordered && token.start !== 1 && token.start !== '' ? ` start="${token.start}"` : ''}>${token.items.map((i) => this.listitem(i)).join('')}</${tag}>\n`;
+        return `<${tag}${roll ? ' class="names"' : pair ? ' class="two"' : ''}${token.ordered && token.start !== 1 && token.start !== '' ? ` start="${token.start}"` : ''}>${token.items.map((i) => this.listitem(i)).join('')}</${tag}>\n`;
       },
       table(token) {
-        const row = (cells: Tokens.TableCell[], tag: string) => `<tr>${cells.map((c, i) => { const t = tag === 'td' && i === 0 ? 'th scope="row"' : tag === 'th' ? 'th scope="col"' : 'td'; return `<${t}>${this.parser.parseInline(c.tokens)}</${t.split(' ')[0]}>`; }).join('')}</tr>`;
+        // A year or an amount alone in its cell is marked, so it never breaks across lines.
+        const num = (c: Tokens.TableCell) => (/^\$?\d[\d,.%+]*$/.test(c.text.trim()) ? ' class="num"' : '');
+        const row = (cells: Tokens.TableCell[], tag: string) => `<tr>${cells.map((c, i) => { const t = tag === 'td' && i === 0 ? 'th scope="row"' : tag === 'th' ? 'th scope="col"' : 'td'; return `<${t}${num(c)}>${this.parser.parseInline(c.tokens)}</${t.split(' ')[0]}>`; }).join('')}</tr>`;
         return `<table><thead>${row(token.header, 'th')}</thead><tbody>${token.rows.map((r) => row(r, 'td')).join('')}</tbody></table>`;
       },
     },

@@ -228,7 +228,7 @@ Nothing here was corrected. Each row is on the page now, with a fix you could ma
 | `/volunteer/educationandoutreachvolunteer/` | "Become and Education and Outreach Volunteer" | "Become an Education" |
 | `/volunteer/education-internship/`, `/volunteer/summer-outreach-volunteer/` | "Able to attend training a full day of training" (first page only); "but not limited to; behavior"; "any of the Seasonal Outreach Internship" | "attend a full day"; "not limited to: behavior"; "Internships" |
 | `/volunteer/educational-presentation-internship/` | "cash managment"; "12 passenger van"; "12 or 15 passenger van" | "management"; "12-passenger"; "15-passenger" |
-| `/volunteer/support-volunteer-opportunities/`, `/volunteer/` | "Although you will still get to see them during your volunteer shifts." (not a whole sentence) | Join it to the one before |
+| `/volunteer/support-volunteer-opportunities/` | "Although you will still get to see them during your volunteer shifts." (not a whole sentence) | Join it to the one before |
 | `/volunteer/facility-maintenance-volunteer/` | "These will include but not limited to; sweeping and moping"; "26 acre property, other duties"; "a couple of hours a couple times a week"; "Time- frame" | "include, but not be limited to: sweeping and mopping"; "26-acre property, and other duties"; "a couple of times"; "Time frame" |
 | `/volunteer/gala-volunteer/` | "the following is minimum expectations"; "5 -10 hours"; "letter and hand-written notes"; "Pick up/acquires items"; "The duties of this committee is" | "are"; "5-10"; "letters"; "acquire"; "are" |
 | `/education/` | "when you fill our our appearance request form" | "fill out our" |

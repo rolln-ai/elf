@@ -58,14 +58,26 @@ const crawl = fs.readdirSync('docs/crawl').filter((f) => f.endsWith('.md')).map(
   const { words } = split(`${text}\n\n${alts}`.replace(/^Source: .*$/m, ' ').replace(/^#{1,6} /gm, ' ').replace(/^\s*(?:[*+-]|\d+\.) /gm, ' ').replace(/^\s*\|?[-| ]{5,}$/gm, ' ').replace(/\|/g, ' '));
   const at = new Map();
   words.forEach((w, i) => { const k = w.word.toLowerCase(); if (!at.has(k)) at.set(k, []); at.get(k).push(i); });
-  return { url: text.match(/^Source: https:\/\/www\.rmrp\.org(\S*)/m)?.[1] ?? '', words, at };
+  return { url: text.match(/^Source: https?:\/\/www\.rmrp\.org(\S*)/m)?.[1] ?? '', words, at };
 });
+/** How much of a line is in one page of the crawl, by its runs of four words. */
+function near(words, c) {
+  const w = words.map((x) => x.word.toLowerCase());
+  if (w.length < 8) return 0;
+  c.runs ??= new Set(c.words.map((_, i) => c.words.slice(i, i + 4).map((x) => x.word.toLowerCase()).join(' ')));
+  const runs = w.slice(3).map((_, i) => w.slice(i, i + 4).join(' '));
+  return runs.filter((r) => c.runs.has(r)).length / runs.length;
+}
 /** null when RMRP wrote it; otherwise the nearest thing they wrote. */
 function differs(line, url, heading) {
   const { words } = split(line);
   if (!words.length) return null;
   let best = null;
-  for (const c of [...crawl.filter((c) => c.url === url), ...crawl.filter((c) => c.url !== url)]) {
+  const own = crawl.filter((c) => c.url === url);
+  // A page is held to its own wording. Another page's counts only where this one
+  // has nothing close: RMRP says some things twice, and not always the same way.
+  const close = own.some((c) => near(words, c) > 0.6);
+  for (const c of close ? own : [...own, ...crawl.filter((c) => c.url !== url)]) {
     next: for (const i of c.at.get(words[0].word.toLowerCase()) ?? []) {
       let why = null;
       for (let k = 0; k < words.length; k++) {

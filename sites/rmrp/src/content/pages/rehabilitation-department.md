@@ -2,7 +2,7 @@
 path: /volunteer/volunteering-and-internships-in-the-rehabilitation-department/
 title: "Rehabilitation & Research Volunteering & Internships"
 description: "Volunteers and seasonal interns help to provide nursing care to injured and sick raptors. Internship applications open on January 1."
-lead: "If your interest lies with wildlife rehabilitation and research, the RMRP has dozens of volunteers who help to provide nursing care to injured and sick raptors."
+lead: "If your interest lies with wildlife rehabilitation and research, the RMRP has dozens of volunteers which help to provide nursing care to injured and sick raptors."
 parent: /volunteer/
 label: "Rehabilitation & Research"
 order: 2

@@ -194,7 +194,7 @@ These are yours to decide. Where your site says two things, this one keeps each 
 ### Out of date
 
 - `/open-house/` is about May 10, 2024, and calls it a Saturday. It was a Friday.
-- `/donate/colorado-gives-day/` is headed 2023 and gives that year's dates. Its "Start a Fundraiser" button no longer worked, so that section was left out.
+- `/donate/colorado-gives-day/` is headed 2023 and gives that year's dates. Its "Create a Fundraiser" button goes through a short link to a fundraiser template on your Colorado Gives page. The page still opens, but please check that the template is this year's. This site links to the full address.
 - `/volunteer/summer-outreach-volunteer/` asks for paperwork by May 22, 2024.
 - `/volunteer/gala-volunteer/` gives February 28, 2026, and "the heaviest need in February." The next gala is March 13, 2027.
 - `/donate/ira-transfers/` quotes a passage that says the incentive "expired on December 31, 2014 and must be renewed by Congress." Please ask an adviser before relying on that page.
@@ -203,22 +203,63 @@ These are yours to decide. Where your site says two things, this one keeps each 
 - The "Winter 2026" newsletter and the 2025 annual report exist only as Heyzine flip books. They are not in the lists here because no PDF of either is on your site. The 2014 annual report, on Lucidpress, was left out for the same reason.
 - `/education/educational-ambassadors/western-screech-owl-zia/` had a sponsorship block, though Zia is on your memorial. Zia and River are listed as remembered here, with no sponsor button.
 
-### Spelling, left as you wrote it
+### Spelling and typing, left as you wrote it
 
-| Page | Text |
-| --- | --- |
-| Memorial, Swainson's Hawk (female) | "near Waldon, CO"; "and a had a head tilt"; "She feed them"; "absolute reverance" |
-| Rough-legged Hawk | "interactive, gentile" |
-| Eowyn | "such a an amazing honor" |
-| Collin | "give this this youngster" |
-| Romeo | "any of our staff or volunteers his enclosure" (a word is missing) |
-| Memorial, Golden Eagle (old male) | "He as always an apex predator" |
-| Judy Scherpelz | "Australian Shepard" |
-| Two page addresses | `/eggstavaganza-archive/` is missing an "r." It is kept because the address is public |
+Nothing here was corrected. Each row is on the page now, with a fix you could make in the editor.
+
+| Page | Your text | You may want |
+| --- | --- | --- |
+| `/raptoremergency/` | "They can can help you find" | "They can help" |
+| `/about/` | "protect the health of of birds of prey" | "the health of birds" |
+| `/about/our-history/` | "a small club focused rehabilitating"; "rehabilitate hundreds of injured raptors annually and grew" | "focused on rehabilitating"; a comma after "annually" |
+| `/about/board-of-directors/jack-dudek/` | "Aurora IL"; "Naperville, IL., a" | "Aurora, IL"; "Naperville, IL, a" |
+| `/about/our-staff/judy-scherpelz-board-president/` | "Awards -Distinguished"; "Australian Shepard" | "Awards: Distinguished"; "Shepherd" |
+| `/rehabilitation/when-to-take-action/` | "just observe for awhile" | "for a while" |
+| `/rehabilitation/how-to-handle-an-injured-raptor/` | "If it flies or run too well" | "runs too well" |
+| `/rehabilitation/` | "tasks we can not accomplish" | "cannot" |
+| `/rehabilitation/release/` | "Immature raptors evaluated to ensure"; "10 mile radius" | "are evaluated"; "10-mile" |
+| `/rehabilitation/research/` | "red tailed" (twice) | "red-tailed" |
+| `/rehabilitation/internship-opportunities/` | "Interns with also participate"; "fast paced"; "google classrooms" | "will also"; "fast-paced"; "Google Classroom" |
+| `/rehabilitation/internship-opportunities/` | "his/her responsibilities" | "their responsibilities" |
+| `/about/board-of-directors/` | "his or her role" (the staff page says "their role") | "their role" |
+| `/volunteer/volunteering-in-the-education-and-outreach-department/` | "for the person which would like" | "who would like" |
+| `/volunteer/volunteering-and-internships-in-the-rehabilitation-department/` | "volunteers which help" (`/volunteer/` says "who") | "volunteers who help" |
+| `/volunteer/rehabilitation-volunteers/` | "as many volunteers’ schedule as possible" | "schedules" |
+| `/volunteer/educationandoutreachvolunteer/` | "Become and Education and Outreach Volunteer" | "Become an Education" |
+| `/volunteer/education-internship/`, `/volunteer/summer-outreach-volunteer/` | "Able to attend training a full day of training" (first page only); "but not limited to; behavior"; "any of the Seasonal Outreach Internship" | "attend a full day"; "not limited to: behavior"; "Internships" |
+| `/volunteer/educational-presentation-internship/` | "cash managment"; "12 passenger van"; "12 or 15 passenger van" | "management"; "12-passenger"; "15-passenger" |
+| `/volunteer/support-volunteer-opportunities/`, `/volunteer/` | "Although you will still get to see them during your volunteer shifts." (not a whole sentence) | Join it to the one before |
+| `/volunteer/facility-maintenance-volunteer/` | "These will include but not limited to; sweeping and moping"; "26 acre property, other duties"; "a couple of hours a couple times a week"; "Time- frame" | "include, but not be limited to: sweeping and mopping"; "26-acre property, and other duties"; "a couple of times"; "Time frame" |
+| `/volunteer/gala-volunteer/` | "the following is minimum expectations"; "5 -10 hours"; "letter and hand-written notes"; "Pick up/acquires items"; "The duties of this committee is" | "are"; "5-10"; "letters"; "acquire"; "are" |
+| `/education/` | "when you fill our our appearance request form" | "fill out our" |
+| `/education/student-presentations/` | "aid in raptors lives"; "within two weeks, your patience" | "raptors’ lives"; two sentences |
+| `/donate/other-ways-to-help/` | "an injured raptors"; "Do you usual shopping"; "Coin jars a great way"; "bailing twine" (twice, under the heading "Baling Twine Recycling") | "an injured raptor"; "Do your"; "Coin jars are"; "baling twine" |
+| `/community-rewards/` | "and the choose to enroll" | "and then choose" |
+| `/donateitems/` | "may appeal to wide selection"; "jewelry- and of course, artwork- are"; "call us- we’d love" | "a wide selection"; commas; a period |
+| `/donate/colorado-gives-day/` | "a complementary behind-the-scenes tour" | "complimentary" |
+| `/legacy-intention-form/` | "All information provided below" (the form is on another page here) | "All information provided" |
+| `/gala-sponsorship/` | "NOCOs premier events" | "NOCO’s" |
+| `/gala-and-auction/freedom-flight-award/` | "who have semonstrated" | "demonstrated" |
+| `/giving-clubs/`, `/donate/the-aerie-society/` | "(pronounced “eye-ree)” is" | "(pronounced “eye-ree”)" |
+| `/jobs/` | "this role ensures and you ensure our data is clean" | "this role ensures our data" |
+| `/soar-program/` and each ambassador's page | "Digital sponosorship certificate" | "sponsorship" |
+| Memorial, Swainson's Hawk (female) | "near Waldon, CO"; "and a had a head tilt"; "She feed them"; "absolute reverance" | "Walden"; "and had"; "She would feed them" or "She fed them"; "reverence" |
+| Rough-legged Hawk | "interactive, gentile" | "gentle" |
+| Eowyn | "such a an amazing honor" | "such an amazing honor" |
+| Collin | "give this this youngster" | "give this youngster" |
+| Romeo | "any of our staff or volunteers his enclosure" | A word is missing |
+| Memorial, Golden Eagle (old male) | "He as always an apex predator" | "He was always" |
+| Old posts | "eagles and vulture that occur"; "he was been returned"; "15thAnnual"; "*UPDATE-AMKE14-091UPDATE*" | Posts are dated, so these can stay |
+| One page address | `/eggstavaganza-archive/` is missing an "r" | It is kept because the address is public |
+
+### Addresses to check
+
+- **lisa@rmrp.org** takes the front desk and maintenance volunteer applications, as you published it. Lisa Winta is also named on the gala volunteer page. No Lisa is on `/about/our-staff/`, so please make sure someone reads that mailbox. The support volunteer page gives give@rmrp.org for the same two jobs.
+- One post from 2013 linked Lisa's address as lisa@**rmpr**.org. The words show the right address, and the link now goes to it.
 
 ### Text that was changed
 
-`docs/copy-changes.md` lists every line: 237 places where a dash became other punctuation (this project uses no em dashes or spaced en dashes), about 20 small slips that were fixed so a sentence reads as meant, and the dead links taken out of old posts.
+Only dashes. This project uses no em dashes or spaced en dashes, so `docs/copy-changes.md` lists each place where one became other punctuation. Headings that you typed in capitals are in heading case. `docs/words-ok.txt` lists the few lines that had to differ, such as "click HERE" links and a search tool that stays on rmrp.org, each with its reason. `docs/old-links.md` lists the dead links taken out of old posts. `pnpm build` compares the rest with rmrp.org word for word and stops on a difference.
 
 ### Missing
 
@@ -228,7 +269,7 @@ These are yours to decide. Where your site says two things, this one keeps each 
 ## Judgment calls
 
 - **The base is the approved concept, ported, not redesigned.** Its two boughs stayed: one beside rehabilitation and one beside the owl in care.
-- **Small slips were fixed** where the meaning was plain ("can can help"). Names, facts, and anything in a biography were left for you. The list is above.
+- **Your words were left alone,** slips included. The list is above, so you can decide.
 - **Sharon Green's comment** on a blog post is not used, since it was a comment and not a testimonial.
 - **The child with the coin jar** is not named, and the photo is described without saying who they are.
 - **A newsletter list instead of a flip book** works on a phone and with a screen reader, and an editor can keep it up.

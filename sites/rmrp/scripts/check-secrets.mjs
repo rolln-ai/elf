@@ -2,8 +2,12 @@
 // in: an auto-login address, or an address that carries a session or sign-in
 // token. The old site published one (HANDOFF.md, "Before you go live"); the
 // crawl keeps "[auto-login link removed]" in its place. Runs in "pnpm build".
+// It also stops a file name that carries a child's name. RMRP's file for the
+// coin jar photo had one; it reads "child-name-removed" here, and a new import
+// of the crawl would bring it back. Only its SHA-256 is kept, never the name.
 //   node scripts/check-secrets.mjs
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -39,15 +43,28 @@ for (const fine of [
   'https://maps.googleapis.com/maps/api/js?key=REDACTED', 'https://github.com/rolln-ai/elf/commit/d59e1c9a96cedf1044488ea82d107610b1304bda',
 ]) assert.equal(signsIn(fine), '', `the check should allow ${fine}`);
 
+// File names that may not come back, each as the SHA-256 of its lowercase stem.
+const CHILDREN = ['c0537fd64a4237f751db26b9f7a32694b6b216298f0a17dca8909c2fc0a2fc0d'];
+const sha = (s) => createHash('sha256').update(s).digest('hex');
+/** Whether a file name starts with a listed stem, whatever size or ending follows it. */
+export function namesAChild(name, list = CHILDREN) {
+  const parts = name.toLowerCase().replace(/\.[a-z0-9]+$/, '').split(/[-_]/);
+  return parts.some((_, i) => list.includes(sha(parts.slice(0, i + 1).join('-'))));
+}
+assert(namesAChild('Sample-May-2-2001-compressed-298x300.jpg', [sha('sample-may-2-2001')]), 'a listed name should be found in any size');
+assert(!namesAChild('child-name-removed-298x300.jpg'), 'the neutral name should pass');
+
 const TEXT = /\.(md|mdx|json|csv|txt|html?|xml|ya?ml|astro|ts|tsx|js|mjs|cjs|css|svg)$/i;
 const found = [];
 let files = 0, links = 0;
 for (const root of ['docs', 'src']) {
   for (const f of fs.readdirSync(root, { recursive: true })) {
     const file = path.join(root, f);
+    if (namesAChild(path.basename(f))) found.push(`${root}/: a file is named for a child`);
     if (!TEXT.test(file) || !fs.statSync(file).isFile()) continue;
     files++;
     for (const [n, line] of fs.readFileSync(file, 'utf8').split('\n').entries()) {
+      for (const [name] of line.matchAll(/[A-Za-z0-9_-]+\.(?:jpe?g|png|webp|gif|avif|heic)\b/gi)) if (namesAChild(name)) found.push(`${file}:${n + 1}: a photo's file name carries a child's name. Write child-name-removed instead`);
       for (const [href] of line.matchAll(URLS)) {
         links++;
         const why = signsIn(href.replace(/[.,;:!?]+$/, ''));
@@ -57,5 +74,5 @@ for (const root of ['docs', 'src']) {
     }
   }
 }
-assert.deepEqual(found, [], `A link that signs someone in may not be kept in docs/ or src/. Replace each with the text "[auto-login link removed]":\n${found.join('\n')}\n`);
-console.log(`check-secrets: ${links} addresses in ${files} files under docs/ and src/, and none is an auto-login link or carries a session or sign-in token`);
+assert.deepEqual(found, [], `A link that signs someone in or names a child may not be kept in docs/ or src/. Replace a link with "[auto-login link removed]" and a child's name with "child-name-removed":\n${found.join('\n')}\n`);
+console.log(`check-secrets: ${links} addresses in ${files} files under docs/ and src/, and none is an auto-login link or carries a session or sign-in token; no file name carries a child's name`);

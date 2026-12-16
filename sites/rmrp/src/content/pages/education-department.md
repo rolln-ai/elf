@@ -21,7 +21,7 @@ We are looking for people that are dedicated, self-starters, willing to work har
 
 ## [Education & Outreach Presentation Internship](/volunteer/educational-presentation-internship/)
 
-The Presentation Internship position offers opportunities to develop conservation education skills, learn about local raptor species and habitats, learn to safely work around the non-releasable ambassador raptors, and discover a variety of ways to connect community members to conservation through educational outreach and programming. These internships are for the person who would like to accomplish a specific learning goal and has more time to commit than the Educational Volunteer position requires. Internships can be completed for school credit or for personal growth.
+The Presentation Internship position offers opportunities to develop conservation education skills, learn about local raptor species and habitats, learn to safely work around the non-releasable ambassador raptors, and discover a variety of ways to connect community members to conservation through educational outreach and programming. These internships are for the person which would like to accomplish a specific learning goal and has more time to commit than the Educational Volunteer position requires. Internships can be completed for school credit or for personal growth.
 
 ## [Seasonal Outreach Volunteer](/volunteer/summer-outreach-volunteer/)
 

@@ -29,5 +29,5 @@ Mike is a fully licensed Wildlife Rehabilitator in the state of Colorado. He has
 
 ## Published Works
 
-- J. Dwyer, M. Tincher, R. Harness, and G. Kratz. _Testing a Supplemental Perch Designed to Prevent Raptor Electrocution on Electric Power Poles;_ published in Northwestern Naturalist
-- J. Dwyer, G. Kratz, R. Harness, S. Little, and M. Tincher. _Critical Dimensions of Raptors on Electric Utility Poles_; published in Journal of Raptor Research
+- J. Dwyer, M. Tincher, R. Harness, and G. Kratz. _Testing a Supplemental Perch Designed to Prevent Raptor Electrocution on Electric Power Poles;_ Published in Northwestern Naturalist
+- J. Dwyer, G. Kratz, R. Harness, S. Little, and M. Tincher. _Critical Dimensions of Raptors on Electric Utility Poles_; Published in Journal of Raptor Research

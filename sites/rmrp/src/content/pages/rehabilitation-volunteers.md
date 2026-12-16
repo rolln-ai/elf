@@ -11,13 +11,13 @@ As a volunteer at the RMRP, you will be expected to work hard and get your hands
 
 The more proactively, reliably, and correctly the volunteer performs their duties, the more responsibility they will be given.
 
-Volunteers are expected to attend three classes outside of their regularly scheduled shift. These training classes will be scheduled early in the volunteer experience and will be coordinated to best fit as many volunteers’ schedules as possible.
+Volunteers are expected to attend three classes outside of their regularly scheduled shift. These training classes will be scheduled early in the volunteer experience and will be coordinated to best fit as many volunteers’ schedule as possible.
 
 Volunteers will commit to a minimum of one year. Shifts run 7am-12pm and volunteers are expected to commit to a minimum of one shift a week.
 
 Volunteer positions are subject to a 3-week probationary assessment period.
 
-## Qualifications and Requirements
+## Qualifications, Requirements
 
 Previous experience in animal care (domestic or wildlife) is helpful but not necessary.
 

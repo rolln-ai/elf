@@ -35,7 +35,7 @@ If your interest lies with wildlife rehabilitation, the RMRP has dozens of volun
 
 ## [Support Volunteers](/volunteer/support-volunteer-opportunities/)
 
-It takes a village of people with all skill sets and passions to fulfill the mission of the RMRP. This means that we have many volunteer positions that are not hands-on with the raptors, although you will still get to see them during your volunteer shifts. We need helpers willing to work at our front desk, help with maintenance, plan events, donor relations, and so much more.
+It takes a village of people with all skill sets and passions to fulfill the mission of the RMRP. This means that we have many volunteer positions that are not hands-on with the raptors. Although you will still get to see them during your volunteer shifts. We need helpers willing to work at our front desk, help with maintenance, plan events, donor relations, and so much more.
 
 - [Front Desk Volunteer](/volunteer/front-desk-volunteer/)
 - [Facility Maintenance Volunteer](/volunteer/facility-maintenance-volunteer/)

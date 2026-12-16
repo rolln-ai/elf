@@ -19,7 +19,7 @@ The Rocky Mountain Raptor Program is a nonprofit organization that inspires wild
 
 ### About the Role
 
-The CRM & Data Administrator will serve as the **primary steward** of RMRP’s **Virtuous CRM** database. Integrated across all fundraising and communications efforts, this role ensures our data is clean, actionable, and aligned with best practices in donor engagement. This role is a strategic, hands-on position that supports everything from donor segmentation and email syncing to dashboard creation, metrics reports, automations, and fundraising analysis.
+The CRM & Data Administrator will serve as the **primary steward** of RMRP’s **Virtuous CRM** database. Integrated across all fundraising and communications efforts, this role ensures and you ensure our data is clean, actionable, and aligned with best practices in donor engagement. This role is a strategic, hands-on position that supports everything from donor segmentation and email syncing to dashboard creation, metrics reports, automations, and fundraising analysis.
 
 ### Key Responsibilities
 

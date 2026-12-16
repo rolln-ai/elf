@@ -13,7 +13,7 @@ The Rocky Mountain Raptor Program’s comprehensive Education and Outreach Progr
 
 Utilizing creative props, recorded sounds, and a variety of interactive activities, our outreach strives to inspire audiences of all ages to realize the beauty and importance of raptors, as well as understanding of their place in the natural world. Each public appearance features live raptors that are permanently disabled but have found a rewarding career in being Educational Ambassadors. Visit the [Educational Ambassadors](/education/educational-ambassadors/) page to learn more about these amazing individuals.
 
-Each year, the Rocky Mountain Raptor Program brings the wonder of raptors to more than 15,000 school children through educational programs. Some wonderful donors and sponsors have made it possible for RMRP to visit underfunded schools that may not be able to afford our program fees. You can enquire about underwriting scholarships when you fill out our appearance request form.
+Each year, the Rocky Mountain Raptor Program brings the wonder of raptors to more than 15,000 school children through educational programs. Some wonderful donors and sponsors have made it possible for RMRP to visit underfunded schools that may not be able to afford our program fees. You can enquire about underwriting scholarships when you fill our our appearance request form.
 
 ## Schedule a program
 
@@ -37,7 +37,7 @@ Each public appearance features live raptors that are permanently disabled but h
 
 ## Community Events
 
-Free public programs at libraries and other community locations provide all the citizens of the communities the RMRP serves an opportunity to experience raptors up close. Visit with our ambassadors and volunteers on an informal basis at one of the many festivals and events we bring the raptors to or come explore our facility at one of our [open houses](/open-house/).
+Additionally, free public programs at libraries and other community locations provide all the citizens of the communities the RMRP serves an opportunity to experience raptors up close. Visit with our ambassadors and volunteers on an informal basis at one of the many festivals and events we bring the raptors to or come explore our facility at one of our [open houses](/open-house/).
 
 [Events Calendar](/events/)
 

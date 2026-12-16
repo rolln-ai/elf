@@ -66,7 +66,7 @@ Talking with the public about the organization is a large part of the work, so i
 
 - Develop public speaking skills
 - Develop sales and merchandising skills
-- Gain knowledge about raptors, including but not limited to: behavior, natural history, conservation issues, identification
+- Gain knowledge about raptors, including but not limited to; behavior, natural history, conservation issues, identification
 - Gain knowledge about how non-profit organizations function and support themselves
 - Opportunity to educate and inspire members of the public about the wonders of raptors
 - Free RMRP t-shirt (for your uniform)
@@ -83,4 +83,4 @@ Talking with the public about the organization is a large part of the work, so i
 
 ## How to Apply
 
-To apply for any of the Seasonal Outreach Internships please submit your resume and letter of interest to Education Director Heather at [heather@rmrp.org](mailto:heather@rmrp.org). At that time a link to our google application will be sent to you.
+To apply for any of the Seasonal Outreach Internship please submit your resume and letter of interest to Education Director Heather at [Heather@rmrp.org](mailto:heather@rmrp.org). At that time a link to our google application will be sent to you.

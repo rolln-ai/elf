@@ -20,6 +20,6 @@ Fill out the form to the best of your ability. Even approximate dates, times, an
 
 ## Title 1 Schools
 
-We have received some funding to underwrite costs for Educational Programs at Title 1 Schools. Please make sure to register your status on the form.
+We have received some funding to underwrite costs for Educational Programs at Title 1 Schools. Please make sure to register your status on the following form.
 
 Thank you for caring about Colorado’s wildlife and wild spaces.

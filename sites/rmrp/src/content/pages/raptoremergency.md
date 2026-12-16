@@ -20,9 +20,9 @@ Monday–Friday, 9am–5pm you can also call our office at {{office}}.
 
 **Consult the Rocky Mountain Raptor Program before attempting to handle an injured raptor.** There is no way to prepare for helping a wild animal in distress. Raptors can cause severe injuries to would-be rescuers, even when they are hurt and sick.
 
-## For all other wildlife
+## For any other animal emergency
 
-Please refer to the [Animal Help Now](https://ahnow.org/) website resource. They can help you find a local wildlife rehabilitator for the animal in need. Simply enter your address and click what type of help you need. They can even direct you to emergency help for domestic animals.
+For all other wildlife, please refer to the [Animal Help Now](https://ahnow.org/) website resource. They can can help you find a local wildlife rehabilitator for the animal in need. Simply enter your address and click what type of help you need. They can even direct you to emergency help for domestic animals.
 
 Sometimes we receive common nighthawks or songbirds on the ground or injured. These are not raptors and we are not licensed to care for them at RMRP.
 

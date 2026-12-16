@@ -7,4 +7,6 @@ order: 5
 layout: people
 ---
 
-If you love RMRP’s mission and are interested in becoming a board member, please contact Executive Director Carin Avila at [carin@rmrp.org](mailto:carin@rmrp.org).
+Select a board member from the list to learn more about that individual and his or her role at RMRP.
+
+If you love RMRP’s mission and are interested in becoming a board member, please contact Executive Director Carin Avila at [Carin@rmrp.org](mailto:carin@rmrp.org).

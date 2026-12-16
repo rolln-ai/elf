@@ -56,7 +56,7 @@ We have some wonderful volunteers that have been caring for raptors here for ove
 
 ![A smiling RMRP educator holds an American Kestrel on her glove at an outdoor festival.](/photos/bonnie-compressed-2012.webp)
 
-Become an Education and Outreach Volunteer to change the world.
+Become and Education and Outreach Volunteer to change the world.
 
 - **Working with and around live raptors.**
 - Changing the world by inspiring hearts and minds to conserve raptors and their habitats.
@@ -69,4 +69,4 @@ Best of all, you will be saving lives and changing the world!
 
 ## How to Apply
 
-**As of 5/1/26 we don’t currently have any openings in the Education Department!** To ask further questions, send an e-mail to Heather, Education Director ([heather@rmrp.org](mailto:heather@rmrp.org)).
+**As of 5/1/26 we don’t currently have any openings in the Education Department!** To ask further questions, send an e-mail to Heather, Education Director ([Heather@rmrp.org](mailto:heather@rmrp.org)).

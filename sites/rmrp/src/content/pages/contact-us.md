@@ -34,7 +34,7 @@ Email: [give@rmrp.org](mailto:give@rmrp.org)
 
 **Please do not send mail to this address.**
 
-The center does not have staff present 24/7. If you are bringing an injured raptor, please call {{hotline}} to have a staff member meet you at our facility. [Map](https://maps.app.goo.gl/L6ZE6db8YJmJ2GrS8)
+Call the raptor hotline at {{hotline}} to notify our rehabilitation staff. The center does not have staff present 24/7. Please call to have a staff member meet you at our facility. [Map](https://maps.app.goo.gl/L6ZE6db8YJmJ2GrS8)
 
 ## [Request Appearance](/contact-us/educational-program-information-request/)
 

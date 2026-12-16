@@ -24,7 +24,7 @@ Tired of that gas-guzzling broken down vehicle? Want your old boat to help the b
 
 Coin Jars – A little change goes a long way!
 
-[![](https://www.rmrp.org/wp-content/uploads/2015/05/Matthew-April-1-2007-compressed-298x300.jpg)](https://www.rmrp.org/wp-content/uploads/2015/05/Matthew-April-1-2007-compressed.jpg)Coin jars a great way to teach kids the thrill of giving!
+[![](https://www.rmrp.org/wp-content/uploads/2015/05/child-name-removed-298x300.jpg)](https://www.rmrp.org/wp-content/uploads/2015/05/child-name-removed.jpg)Coin jars a great way to teach kids the thrill of giving!
 
 Pick up a change jar the next time you are at RMRP, or make one yourself! Drop your coins in it at the end of the day, bring it to your classroom for fellow students to add coins, set it on the counter of your business. Eventually the change adds up. Bring the jar back when it is full. This is a fun and easy way to support the raptors, especially for kids!
 

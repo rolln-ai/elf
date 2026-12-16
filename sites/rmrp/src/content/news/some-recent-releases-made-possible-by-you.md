@@ -14,7 +14,7 @@ This Osprey was rescued by the RMRP in June after he was found with his leg tang
 ## Northern Pygmy Owl 19-096: Released!
 
 Pygmy Owl returned to the mountains this species loves. Tiny predator, big attitude!  
-This Pygmy Owl came in several weeks ago after an incident gave him some nasty head trauma. After a couple weeks to heal, he was returned to the wild!  
+This Pygmy Owl came in several weeks ago after an incident gave him some nasty head trauma. After a couple weeks to heal, he was been returned to the wild!  
 
 ## Common Barn Owl 18-054: Released!
 

@@ -19,7 +19,7 @@ Current projects for sample or data collection (primary investigator in parenthe
 - Prevalence of toxoplasma in raptors (APHIS)
 - Enhanced surveillance of WNV and AI (Komar, CDC)
 - Population structure and genetic diversity in American kestrels (Wommack)
-- Measurement data supporting the ongoing study of the taxonomic status of the Harlan’s red-tailed hawk (Allen, Clarke)
+- Measurement data supporting the ongoing study of the taxonomic status of the Harlan’s red tailed hawk (Allen, Clarke)
 - Data collection for raptor electrocutions and flare burner injuries (Harness)
 - Survey of lead levels in raptors of Colorado (RMRP)
 
@@ -32,7 +32,7 @@ All carcasses are sent to Denver Museum of Nature and Science for their tissue b
 - West Nile Virus titer study in non-releasable birds 2003-2008 (Nemeth, CDC)
 - West Nile Virus study testing for virus in non vascular feathers (Nemeth, Komar, CDC)
 - Regional trends in sub lethal exposure to lead in selected North American raptors (Hawkwatch, Texas Tech)
-- Population genetics in red-tailed hawks and Swainson’s hawk (Hull, UC Davis)
+- Population genetics in red tailed hawks and Swainson’s hawk (Hull, UC Davis)
 - Conservation genetics in American kestrels (USGS)
 - A guide to North American Bird Species (Scott, McFarland)
 - GOEA perching preference-fiberglass or wood cross arms (Harness, EDM International)

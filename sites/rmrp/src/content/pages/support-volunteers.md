@@ -9,7 +9,7 @@ order: 3
 layout: index
 ---
 
-This means that we have many volunteer positions that are not hands-on with the raptors, although you will still get to see them during your volunteer shifts. We need helpers willing to work at our front desk, help with maintenance, plan events, donor relations and so much more. No matter what capacity you volunteer in, you are helping to give injured raptors “A Second Chance at Freedom”.
+This means that we have many volunteer positions that are not hands-on with the raptors. Although you will still get to see them during your volunteer shifts. We need helpers willing to work at our front desk, help with maintenance, plan events, donor relations and so much more. No matter what capacity you volunteer in, you are helping to give injured raptors “A Second Chance at Freedom”.
 
 Please reach out to [give@rmrp.org](mailto:give@rmrp.org) with any questions.
 
@@ -53,7 +53,7 @@ The Rocky Mountain Raptor Program is seeking reliable, detail-oriented volunteer
 ### Time Commitment
 
 - Minimum 3-month commitment required
-- 6 to 12 months or longer preferred
+- 6–12 months or longer preferred
 
 ### What You’ll Gain
 

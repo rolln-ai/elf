@@ -20,7 +20,7 @@ RMRP is a 501c3, Tax ID #{{tax id}}
 
 ## [Recurring Gifts](/donate/the-1987-club/)
 
-Dedicated supporters who give a monthly recurring donation propel RMRP into the future with a stable foundation.
+The 1987 Club, in honor of the year the Rocky Mountain Raptor Program was founded, seeks to propel RMRP into the future with a stable foundation of dedicated supporters who give a monthly recurring donation.
 
 ## [Sponsor a Raptor](/soar-program/)
 

@@ -32,4 +32,6 @@ _Please do not send mail to this address._ [Map](https://maps.app.goo.gl/L6ZE6db
 
 ## Other Questions?
 
-Please call us with any questions at {{office}}, or email [carin@rmrp.org](mailto:carin@rmrp.org).
+Please call us with any questions at {{office}}.
+
+**General inquiries:** Call {{office}} or email [carin@rmrp.org](mailto:carin@rmrp.org).

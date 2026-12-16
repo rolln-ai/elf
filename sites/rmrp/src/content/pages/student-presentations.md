@@ -26,13 +26,13 @@ We also offer Virtual Programs for far away fans!
 - **Raptor Tools:** Learn what defines a raptor and discover their adaptations, or tools, for survival. _Our most popular program!_
 - **A Space in Which to Live:** Choose from Mountains, Plains, or Urban habitats and discover the local raptors and those spaces they call home.
 - **One of Many:** Choose one group of raptors to explore in depth: Hawks, Owls, or Eagles. Compare multiple examples of each group to discover what makes each species unique.
-- **RMRP and Conservation:** What is the RMRP? What do we do to aid in raptors’ lives and how do we do it? What challenges do raptors face in the world? Learn about our mission, the raptors we care for and how you can help!
+- **RMRP and Conservation:** What is the RMRP? What do we do to aid in raptors lives and how do we do it? What challenges do raptors face in the world? Learn about our mission, the raptors we care for and how you can help!
 - **None of the listed programs quite fit the bill? We can create something unique for you!** Make note of what you are looking for on the appearance request form.
 
 ## Scheduling
 
 If you are hoping to schedule a program or appearance with the RMRP for your event, group, or class please be prepared to schedule at least 10 weeks in advance for your preferred date due to high demand. Complete our appearance request form to begin the scheduling process.
 
-Due to high volume and limited personnel, information requests are reviewed and responded to within two weeks. Your patience is appreciated!
+Due to high volume and limited personnel, information requests are reviewed and responded to within two weeks, your patience is appreciated!
 
 [Request Appearance](/contact-us/educational-program-information-request/ "button")

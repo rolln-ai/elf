@@ -37,5 +37,5 @@ Being a regional attraction with a compelling mission, RMRP sponsorship provides
 - 64% Female, 36% Male
 - Largest Age Demographic: 25 to 45 Years Old (Key Advertising Demographic!)
 
-**For more information on sponsorship, contact Bob Francella:** [bob@rmrp.org](mailto:bob@rmrp.org)  
+**For more information on sponsorship, contact Bob Francella:** [Bob@rmrp.org](mailto:bob@rmrp.org)  
 Office: {{office}}

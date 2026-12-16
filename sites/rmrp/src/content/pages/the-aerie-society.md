@@ -10,7 +10,7 @@ photoAlt: "A ferruginous hawk stands on a nest of sticks on a rocky outcrop abov
 caption: "Ferruginous Hawk Aerie. Photo: Rick Harness"
 ---
 
-The name for this special group was chosen very carefully. An Aerie (pronounced “eye-ree”) is a safe stronghold such as the nest of a hawk or eagle, perched on a cliff or other high place.
+The name for this special group was chosen very carefully. An Aerie (pronounced “eye-ree)” is a safe stronghold such as the nest of a hawk or eagle, perched on a cliff or other high place.
 
 Aerie Society members show uncommon support of the Rocky Mountain Raptor Program, and provide RMRP with a strong foundation to fulfill our mission: Inspiring the appreciation and protection of raptors and the spaces where they live through excellence in rehabilitation, education, and research.
 

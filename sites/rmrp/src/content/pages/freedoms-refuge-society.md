@@ -22,7 +22,7 @@ The Freedom’s Refuge Society is a giving society honoring donors who have give
 - Stallings Revocable Trust
 - The Powell Foundation
 
-## Peregrine’s Preserve: $50,000+ Lifetime Giving
+## Peregrine’s Preserve $50,000+ Lifetime Giving
 
 - Alice N. Jenkins Foundation
 - Elizabeth Bassett

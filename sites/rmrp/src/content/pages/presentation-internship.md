@@ -39,7 +39,7 @@ Position is unpaid. Hours worked can be exchanged for merchandise in the gift sh
 
 - **Must be 18 years of age or older.**
 - **Have a valid driver’s license.**
-- Be willing/able to drive (or learn) 12-passenger van.
+- Be willing/able to drive (or learn) 12 passenger van.
 - **A criminal and motor vehicle background check will be performed.**
 - Working around the ambassadors is a privilege, as they are wild animals despite living in human care. **Respectful treatment of the ambassadors and their autonomy is expected.**
 - Agree to follow all safety protocols as instructed by staff and accept the inherent risk in working with potentially dangerous wildlife.
@@ -93,13 +93,13 @@ Develop knowledge of YouTube Live to produce weekly live streams.
 Assist with community outreach events (such as festivals) to engage the public:
 
 - Set up and take down booth (tents, tables, equipment, merchandise, ambassadors)
-- Sell merchandise using iPad and Square, cash management
+- Sell merchandise using iPad and Square, cash managment
 - Safe packing of mobile store and equipment
 - Provide general information to the public about the RMRP mission and work
 - Provide education and connection opportunities to audiences of all ages either one-on-one or to a large (up to 100+ people) group
 - Solicit donations
 - May work with ambassador on display
-- Drive a 12 or 15-passenger van
+- Drive a 12 or 15 passenger van
 
 ## How to Apply
 

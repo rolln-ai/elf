@@ -16,7 +16,7 @@ The work can be intense, fast-paced and repetitive. As an intern at RMRP, you wi
 
 Interns will have the opportunity to gain hands-on experience in a rehabilitation setting, and learn skills including: diet preparation, general husbandry, and safe capture and restraint of raptor patients.
 
-There will also be opportunities to observe triage, wound care and other treatments, and releases. Interns will also participate in raptor necropsies.
+There will also be opportunities to observe triage, wound care and other treatments, and releases. Interns with also participate in raptor necropsies.
 
 **All intern opportunities are unpaid positions. RMRP does not supply housing or transportation.**
 
@@ -38,17 +38,17 @@ A degree (or degree in progress) in natural sciences, wildlife management, veter
 - Submit to and pass a background and criminal background check.
 - Have a current tetanus vaccination.
 - Attend intern orientation and scheduled in-person training sessions.
-- Complete additional online training through Google Classroom.
+- Complete additional online training through google classrooms.
 - Devote at least 4 consecutive months to their duties (min of 200 hours).
 - Good health and fitness to perform physically demanding tasks, such as cleaning and lifting, and work outdoors in all types of weather.
 - Possess good oral and written communication skills.
-- Be able to learn quickly and perform various tasks in a fast-paced work environment; work quickly and efficiently while following directions and procedure exactly.
+- Be able to learn quickly and perform various tasks in a fast paced work environment; work quickly and efficiently while following directions and procedure exactly.
 - Be able to perform repetitive tasks for extended periods of time.
 - Be able to work independently and as a team member in collaboration with volunteers, other interns and staff.
 
 ## Duties and Expectations
 
-Skills learned include species identification and natural history, enclosure set up and proper husbandry techniques, raptor restraint/capture, lab work and other procedures as listed below. Individual intern experience, skills, and performance will determine the range of activities added to their responsibilities over time. Advanced duties (animal care, rehabilitation care) will not be assigned until the intern has demonstrated understanding, proficiency and reliability in basic husbandry and intermediate tasks.
+Skills learned include species identification and natural history, enclosure set up and proper husbandry techniques, raptor restraint/capture, lab work and other procedures as listed below. Individual intern experience, skills and performance will determine the range of activities added to his/her responsibilities over time. Advanced duties (animal care, rehabilitation care) will not be assigned until the intern has demonstrated understanding, proficiency and reliability in basic husbandry and intermediate tasks.
 
 - Cleaning tasks (enclosure cleaning, laundry, dishes, sweeping and mopping floors).
 - Maintaining equipment, facilities, supplies.
@@ -62,4 +62,4 @@ Skills learned include species identification and natural history, enclosure set
 
 ## How to Apply
 
-Applications are closed for summer 2026. Please check back next year for more opportunities. For further inquiries, contact [Carrie Laxson](/about/our-staff/carrie-laxson-rehabilitation-research-director/) at [carrie@rmrp.org](mailto:carrie@rmrp.org), Director of Rehabilitation and Research.
+Applications are closed for summer 2026. Please check back next year for more opportunities. For further inquiries, contact [Carrie Laxson](/about/our-staff/carrie-laxson-rehabilitation-research-director/) at [Carrie@rmrp.org](mailto:carrie@rmrp.org), Director of Rehabilitation and Research.

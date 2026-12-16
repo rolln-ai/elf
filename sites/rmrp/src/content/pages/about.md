@@ -14,7 +14,7 @@ photoPos: "50% 35%"
 
 Our community-based team of raptor rehabilitation experts, Colorado State University veterinarians, and highly-trained volunteers provide compassionate care and rehabilitation to every wounded raptor in need. Our research helps protect raptors in the wild, and we play a vital role in conservation education, providing hands-on learning about raptor species and the environment.
 
-Our work represents a collaborative community effort focused on the humane treatment of all raptor species. Our communities work together to nurture and protect the health of birds of prey, and the environment we share with them.
+Our work represents a collaborative community effort focused on the humane treatment of all raptor species. Our communities work together to nurture and protect the health of of birds of prey, and the environment we share with them.
 
 ## Our Mission
 

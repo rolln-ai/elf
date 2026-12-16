@@ -17,7 +17,7 @@ The ideal candidate is well organized, detail-oriented, and outgoing. This volun
 
 ## Gala Day Volunteer: March 13, 2027
 
-If you have some free time on March 13th and want to help injured raptors get “A Second Chance at Freedom,” we would love your help.
+If you have some free time on March 13th and want to help injured raptors get “A Second Chance at Freedom”, we would love your help.
 
 Areas needing additional helping hands are:
 
@@ -32,10 +32,10 @@ We are looking for volunteers to help make this a successful event. We need ener
 
 **Committee Objectives:** Help to facilitate a well-run and enjoyable event for all attendees, in hopes of inspiring high bidding and giving to reach a goal of over $200,000.
 
-**Length of involvement and time commitment** varies depending on the committee. In general, the following are minimum expectations:
+**Length of Involvement and time commitment** varies depending on the committee. In general, the following is minimum expectations:
 
 - 2 hours a month: May through December
-- 5 to 10 hours a month: January and February
+- 5 -10 hours a month: January and February
 - Committee members are encouraged to work the day of the event.
 - 1 hour debrief meeting in March
 
@@ -55,7 +55,7 @@ The sponsorship committee will develop plans for soliciting individual, corporat
 - Identifies list of potential sponsors.
 - Develops strategy for acquiring sponsors.
 - Solicits individuals and businesses to establish sponsorship relationships based on the goals and criteria of the plan.
-- Ensures that all donors, underwriters, and sponsors receive proper recognition before, during, and after the event. This may include signage, event promotion, programs, on-stage thank-yous, on-screen slides, social media, letters, and hand-written notes.
+- Ensures that all donors, underwriters, and sponsors receive proper recognition before, during, and after the event. This may include signage, event promotion, programs, on stage thank you’s, on screen slides, social media, letter and hand-written notes.
 
 ## Item Procurement Committee
 
@@ -65,14 +65,14 @@ The item procurement committee will secure donated items that will be sold via a
 
 **Timeline:** October through February.
 
-**Minimum time commitment:** 2 hours a month Oct-Dec; 6 hours a month Jan to Feb, more time welcome.
+**Minimum time commitment:** 2 hours a month Oct-Dec; 6 hours a month Jan to Feb., more time welcome.
 
 **Duties:**
 
 - Pitch ideas for whom to solicit and for what.
 - Create solicitation letter, forms, and mail or via On-line donation form when applicable.
 - Communication with item donors (follow up phone calls, emails).
-- Pick up/acquire items.
+- Pick up/acquires items.
 - Confirm all info needed for items.
 - May catalog item, photograph.
 - May enter item into database.
@@ -87,7 +87,7 @@ This committee may work closely with the Item Procurement Committee. Together, t
 
 **Timeline:** January & February
 
-**Minimum time commitment:** 4 hours January; 10 Hours in February which includes setting up the auction items at the event on the morning of the auction (exact hours to be determined). More hours are welcome.
+**Minimum Time Commitment:** 4 hours January; 10 Hours in February which includes setting up the auction items at the event on the morning of the auction (exact hours to be determined). More hours are welcome.
 
 **Duties:**
 
@@ -97,13 +97,13 @@ This committee may work closely with the Item Procurement Committee. Together, t
 
 ## Guest/VIP Committee
 
-The duty of this committee is to make sure every guest leaves with a positive experience.
+The duties of this committee is to make sure every guest leaves with a positive experience.
 
 **Skills Needed:** Excellent relationship skills, friendly and outgoing, smile
 
 **Timeline:** January & February
 
-**Minimum time commitment:** 4 hours January, 15 hours in February which includes working the evening of the auction from 3:00 to 10pm, 8 hours in March. More hours are welcome.
+**Minimum Time Commitment:** 4 hours January, 15 hours in February which includes working the evening of the auction from 3:00 to 10pm, 8 hours in March. More hours are welcome.
 
 **Duties:**
 

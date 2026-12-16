@@ -16,7 +16,7 @@ The haunting call of the bull elk fills the Estes Valley during the early days o
 
 What is this strange sound and what does it mean?
 
-To celebrate the annual elk rut and learn about the “wapiti,” the Native American name for elk, Estes Park hosts the 15th Annual Elk Fest in Bond Park and the surrounding area. The festival is free but for fees for the elk bugling contest and elk viewing bus tours.
+To celebrate the annual elk rut and learn about the “wapiti,” the Native American name for elk, Estes Park hosts the 15thAnnual Elk Fest in Bond Park and the surrounding area. The festival is free but for fees for the elk bugling contest and elk viewing bus tours.
 
 The festival features bugling contests, educational areas, exhibits, the Rocky Mountain Raptor Program, elk seminars, a Mountain Man Rendezvous, Native American music, dancing and storytelling and elk-viewing bus tours.
 
@@ -31,17 +31,17 @@ Afternoon bus tours take people to the best places to view and hear the elk. Eac
 ## Elk Fest 2013 Schedule of Events
 
 **Saturday, September 28**  
-9am-5pm: Children’s area, including face painting, bugle crafts,  
+9am-5pm-Children’s area, including face painting, bugle crafts,  
 Vendors, Rocky Mountain Raptors, exhibits and elk viewing tours  
-10am to 5pm: Elk Viewing Tours  
-11am-12pm & 4pm-5pm: Native American Music, Dancing and Storytelling  
-3pm: Breeding Season, “The Rut”
+10am to 5pm- Elk Viewing Tours  
+11am-12pm & 4pm-5pm- Native American Music, Dancing and Storytelling  
+3pm- Breeding Season, “The Rut”
 
 **Sunday, September 29**  
-9am-5pm: Children’s area, including face painting, bugle crafts,  
+9am-5pm- Children’s area, including face painting, bugle crafts,  
 Vendors, Rocky Mountain Raptors and exhibits  
-9am-4pm: Elk Viewing Tours  
-9:30am: Breeding Season: “The Rut”  
-11am-11:30am: Rocky Mountain Raptor Seminar  
-11:30am-12:30pm & 3pm-4pm: Native American Music, Dancing and Storytelling  
-1pm: Bugling Contest
+9am-4pm- Elk Viewing Tours  
+9:30am- Breeding Season- “The Rut”  
+11am-11:30am- Rocky Mountain Raptor Seminar  
+11:30am-12:30pm & 3pm-4pm- Native American Music, Dancing and Storytelling  
+1pm- Bugling Contest

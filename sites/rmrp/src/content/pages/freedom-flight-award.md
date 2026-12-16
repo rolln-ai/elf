@@ -2,7 +2,7 @@
 path: /gala-and-auction/freedom-flight-award/
 title: "Freedom Flight Awards"
 description: "Every Freedom Flight Award winner since 2007, honored for extraordinary commitment to the conservation and stewardship of birds of prey."
-lead: "The Freedom Flight Award is presented to those who have demonstrated extraordinary commitment and distinguished service in the protection, conservation, and stewardship of birds of prey."
+lead: "The Freedom Flight Award is presented to those who have semonstrated extraordinary commitment and distinguished service in the protection, conservation, and stewardship of birds of prey."
 parent: /gala-and-auction/
 label: "Freedom Flight Award"
 order: 2

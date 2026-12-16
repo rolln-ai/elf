@@ -8,7 +8,7 @@ Left out on purpose: about 150 Eggstravaganza egg photos (three are kept as exam
 
 - Staff and volunteers are named on the live site only on their own bio pages. On the home page, don't name a person in a photo; describe what they are doing ("a volunteer holds a red-phase eastern screech owl").
 - Educational Ambassador birds are named on the site (Hazel, Eowyn, Cedar, Tycho). You may name a bird when its own page names it.
-- One photo shows a child (`people-young-donor-jar.jpg`): never name him, and don't put it on the first screen.
+- One photo shows a child (`people-young-donor-jar.jpg`): never name them, and don't put it on the first screen.
 - Injury photos (`rehab-barbed-wire-wing-before-after.jpg`, `rehab-owl-hanging-barbed-wire.jpg`, `rehab-red-tailed-hawk-dorsal-unresponsive.jpg`) are real and upsetting. Keep them off the home page.
 - Never set text over a face, human or bird. A raptor's eyes are its face.
 
@@ -35,7 +35,7 @@ Gaps: there is no large photo of a release (the only one is a 580 px panel insid
 | --- | --- | --- | --- |
 | `people-mike-coopers-hawk.jpg` | 1600×2136 | A staff member in teal scrubs and leather gloves holds a Cooper's hawk wrapped in a towel, indoors by a door. Portrait, older photo (2012). | /about/our-staff/mike-tincher-rehabilitation-research-coordinator/ |
 | `people-outreach-booth-july4.jpg` | 2400×1800 | Two people smile behind a jewelry and merchandise table in an event tent, an RMRP banner behind them (2014). Landscape, older. | /blog/public-outreach-internship/ |
-| `people-young-donor-jar.jpg` | 768×772 | A smiling boy beside a coin jar of dollar bills with a handwritten 'Rocky Mountain Raptor Program' label (coin jars page). Square, 768 px (small). A child: don't name him. | /donate/other-ways-to-help/ |
+| `people-young-donor-jar.jpg` | 768×772 | A smiling child beside a coin jar of dollar bills with a handwritten 'Rocky Mountain Raptor Program' label (coin jars page). Square, 768 px (small). A child: don’t name them. | /donate/other-ways-to-help/ |
 | `people-jessica-kestrel-classroom.jpg` | 737×737 | An educator with a kestrel on her glove talks to a class, a whiteboard and flag behind her. Square, 737 px (small). | /education/student-presentations/ |
 | `people-great-horned-owl-collin-selfie.jpg` | 1696×1696 | A masked woman takes a selfie beside the great horned owl ambassador Collin. Square. Casual. | /education/educational-ambassadors/great-horned-owl-collin/ |
 | `people-volunteer-cleaning-mews.jpg` | 1324×1509 | A masked volunteer gestures with open arms beside cleaning tables and carpets outside the mews. Portrait, playful (2020). | /rehabilitation/internship-opportunities/ |

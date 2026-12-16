@@ -12,8 +12,8 @@ Opportunities also include answering the phone and fielding a variety of interes
 
 Candidate must be committed to providing excellent customer service.
 
-The ideal candidate can work a regular schedule (same day/s each week) and work between 4 and 20 hours per week.
+The ideal candidate can work a regular schedule (same day/s each week), and work between 4 and 20 hours per week.
 
 Though an unpaid position, RMRP offers a fun and rewarding work environment, and highly values volunteers, donors and everyone we encounter.
 
-If interested, please call {{office}}, or email [give@rmrp.org](mailto:give@rmrp.org). You can also apply from [Support Volunteer Opportunities](/volunteer/support-volunteer-opportunities/).
+If interested, please call Lisa at {{office}}, or email [lisa@rmrp.org](mailto:lisa@rmrp.org).

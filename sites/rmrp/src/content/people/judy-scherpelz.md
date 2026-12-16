@@ -29,4 +29,4 @@ She has one son, Adam and new grandbabies that provide much joy in her life. She
 - B.A., Biology, Luther College, Decorah, Iowa
 - M.S., Wildlife Biology, concentration in Bird Behavior, University of Missouri, Columbia
 - CDOW Wildlife Rehabilitation Certificate
-- Awards: Distinguished Alumni Award, Luther College, 2000
+- Awards -Distinguished Alumni Award, Luther College, 2000

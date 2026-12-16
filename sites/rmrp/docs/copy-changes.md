@@ -1,10 +1,10 @@
-# Copy changes
+# Dash changes
 
-RMRP's words are theirs. These are the places where this site's text differs from rmrp.org (crawled December 16, 2026), and why.
+RMRP's words are theirs, and this site keeps them as they wrote them, typing slips included. The slips are listed in `HANDOFF.md` under "Suggested edits" for RMRP to decide.
 
-## 1. Dashes
+One thing changed: dashes. This project's writing rules allow no em dash and no spaced en dash, so each sentence or label below is set with a comma, a colon, a semicolon, a period, parentheses, "to," or two lines instead. The dash is written out as [en dash] or [em dash]. Ranges such as 9-5 keep their hyphen or short dash.
 
-This project uses no em dash and no spaced en dash, so 237 sentences and labels were set with a comma, a colon, a semicolon, a period, parentheses, or two lines instead. No word changed. The dash is written out below as [en dash] or [em dash]. Ranges such as 9-5 keep their hyphen or short dash.
+`scripts/check-words.mjs` compares the site's text with the crawl of rmrp.org (December 16, 2026) on every `pnpm build`. It allows these dash changes and the lines listed with a reason in `docs/words-ok.txt`, and it stops on anything else. Headings are in heading case where RMRP typed them in capitals.
 
 | Page | On rmrp.org | Here |
 | --- | --- | --- |
@@ -40,83 +40,11 @@ This project uses no em dash and no spaced en dash, so 237 sentences and labels 
 | `/donate/sponsorship-opportunities/` | Largest Age Demographic: 25 [en dash] 45 Years Old (Key Advertising Demographic!) | Largest Age Demographic: 25 to 45 Years Old (Key Advertising Demographic!) |
 | `/donate/the-1987-club/` | RMRP is a 501c3 [en dash] Tax ID 90-0131614 | RMRP is a 501c3, Tax ID #90-0131614 |
 | `/donor-portal/` | View event tickets [en dash] coming soon. | View event tickets: coming soon. |
-| `/education/educational-ambassadors/american-goshawk/` | $125 [en dash] Deluxe Sponsorship | $125 Deluxe Sponsorship |
-| `/education/educational-ambassadors/american-goshawk/` | $200 [en dash] Premium Sponsorship | $200 Premium Sponsorship |
-| `/education/educational-ambassadors/american-goshawk/` | $25 [en dash] Digital Sponsorship | $25 Digital Sponsorship |
-| `/education/educational-ambassadors/american-goshawk/` | $75 [en dash] Basic Sponsorship | $75 Basic Sponsorship |
 | `/education/educational-ambassadors/american-goshawk/` | This American Goshawk is named after the astronomer Galileo [en dash] always looking at the stars. | This American Goshawk is named after the astronomer Galileo, always looking at the stars. |
-| `/education/educational-ambassadors/american-kestrel-azulito/` | $125 [en dash] Deluxe Sponsorship | $125 Deluxe Sponsorship |
-| `/education/educational-ambassadors/american-kestrel-azulito/` | $200 [en dash] Premium Sponsorship | $200 Premium Sponsorship |
-| `/education/educational-ambassadors/american-kestrel-azulito/` | $25 [en dash] Digital Sponsorship | $25 Digital Sponsorship |
-| `/education/educational-ambassadors/american-kestrel-azulito/` | $75 [en dash] Basic Sponsorship | $75 Basic Sponsorship |
-| `/education/educational-ambassadors/american-kestrel-flint/` | $125 [en dash] Deluxe Sponsorship | $125 Deluxe Sponsorship |
-| `/education/educational-ambassadors/american-kestrel-flint/` | $200 [en dash] Premium Sponsorship | $200 Premium Sponsorship |
-| `/education/educational-ambassadors/american-kestrel-flint/` | $25 [en dash] Digital Sponsorship | $25 Digital Sponsorship |
-| `/education/educational-ambassadors/american-kestrel-flint/` | $75 [en dash] Basic Sponsorship | $75 Basic Sponsorship |
 | `/education/educational-ambassadors/american-kestrel-flint/` | will not automatically know what species they are when they hatch [en dash] they imprint on their parents during their early critical period of development, through daily ... | will not automatically know what species they are when they hatch; they imprint on their parents during their early critical period of development, through daily ... |
-| `/education/educational-ambassadors/american-kestrel-romeo/` | $125 [en dash] Deluxe Sponsorship | $125 Deluxe Sponsorship |
-| `/education/educational-ambassadors/american-kestrel-romeo/` | $200 [en dash] Premium Sponsorship | $200 Premium Sponsorship |
-| `/education/educational-ambassadors/american-kestrel-romeo/` | $25 [en dash] Digital Sponsorship | $25 Digital Sponsorship |
-| `/education/educational-ambassadors/american-kestrel-romeo/` | $75 [en dash] Basic Sponsorship | $75 Basic Sponsorship |
-| `/education/educational-ambassadors/eastern-screech-owl-cedar/` | $125 [en dash] Deluxe Sponsorship | $125 Deluxe Sponsorship |
-| `/education/educational-ambassadors/eastern-screech-owl-cedar/` | $200 [en dash] Premium Sponsorship | $200 Premium Sponsorship |
-| `/education/educational-ambassadors/eastern-screech-owl-cedar/` | $25 [en dash] Digital Sponsorship | $25 Digital Sponsorship |
-| `/education/educational-ambassadors/eastern-screech-owl-cedar/` | $75 [en dash] Basic Sponsorship | $75 Basic Sponsorship |
-| `/education/educational-ambassadors/eastern-screech-owl-tycho/` | $125 [en dash] Deluxe Sponsorship | $125 Deluxe Sponsorship |
-| `/education/educational-ambassadors/eastern-screech-owl-tycho/` | $200 [en dash] Premium Sponsorship | $200 Premium Sponsorship |
-| `/education/educational-ambassadors/eastern-screech-owl-tycho/` | $25 [en dash] Digital Sponsorship | $25 Digital Sponsorship |
-| `/education/educational-ambassadors/eastern-screech-owl-tycho/` | $75 [en dash] Basic Sponsorship | $75 Basic Sponsorship |
 | `/education/educational-ambassadors/educational-ambassador-memorial/golden-eagle-old-male-admit-12287/` | The cause of the injury is unknown[em dash]perhaps a high-speed collision with a fence line or a necrotic injury from high voltage trauma. | The cause of the injury is unknown, perhaps a high-speed collision with a fence line or a necrotic injury from high voltage trauma. |
 | `/education/educational-ambassadors/educational-ambassador-memorial/golden-eagle-old-male-admit-12287/` | We leave his biography here as we continue to honor him and what he did to grow the RMRP’s educational program. [em dash] December 2015 | We leave his biography here as we continue to honor him and what he did to grow the RMRP’s educational program. |
-| `/education/educational-ambassadors/ferruginous-hawk-maeve/` | $125 [en dash] Deluxe Sponsorship | $125 Deluxe Sponsorship |
-| `/education/educational-ambassadors/ferruginous-hawk-maeve/` | $200 [en dash] Premium Sponsorship | $200 Premium Sponsorship |
-| `/education/educational-ambassadors/ferruginous-hawk-maeve/` | $25 [en dash] Digital Sponsorship | $25 Digital Sponsorship |
-| `/education/educational-ambassadors/ferruginous-hawk-maeve/` | $75 [en dash] Basic Sponsorship | $75 Basic Sponsorship |
-| `/education/educational-ambassadors/golden-eagle-jd/` | $125 [en dash] Deluxe Sponsorship | $125 Deluxe Sponsorship |
-| `/education/educational-ambassadors/golden-eagle-jd/` | $200 [en dash] Premium Sponsorship | $200 Premium Sponsorship |
-| `/education/educational-ambassadors/golden-eagle-jd/` | $25 [en dash] Digital Sponsorship | $25 Digital Sponsorship |
-| `/education/educational-ambassadors/golden-eagle-jd/` | $75 [en dash] Basic Sponsorship | $75 Basic Sponsorship |
-| `/education/educational-ambassadors/great-horned-owl-collin/` | $125 [en dash] Deluxe Sponsorship | $125 Deluxe Sponsorship |
-| `/education/educational-ambassadors/great-horned-owl-collin/` | $200 [en dash] Premium Sponsorship | $200 Premium Sponsorship |
-| `/education/educational-ambassadors/great-horned-owl-collin/` | $25 [en dash] Digital Sponsorship | $25 Digital Sponsorship |
-| `/education/educational-ambassadors/great-horned-owl-collin/` | $75 [en dash] Basic Sponsorship | $75 Basic Sponsorship |
-| `/education/educational-ambassadors/merlin-aurora/` | $125 [en dash] Deluxe Sponsorship | $125 Deluxe Sponsorship |
-| `/education/educational-ambassadors/merlin-aurora/` | $200 [en dash] Premium Sponsorship | $200 Premium Sponsorship |
-| `/education/educational-ambassadors/merlin-aurora/` | $25 [en dash] Digital Sponsorship | $25 Digital Sponsorship |
-| `/education/educational-ambassadors/merlin-aurora/` | $75 [en dash] Basic Sponsorship | $75 Basic Sponsorship |
-| `/education/educational-ambassadors/red-tailed-hawk-aurelia/` | $125 [en dash] Deluxe Sponsorship | $125 Deluxe Sponsorship |
-| `/education/educational-ambassadors/red-tailed-hawk-aurelia/` | $200 [en dash] Premium Sponsorship | $200 Premium Sponsorship |
-| `/education/educational-ambassadors/red-tailed-hawk-aurelia/` | $25 [en dash] Digital Sponsorship | $25 Digital Sponsorship |
-| `/education/educational-ambassadors/red-tailed-hawk-aurelia/` | $75 [en dash] Basic Sponsorship | $75 Basic Sponsorship |
-| `/education/educational-ambassadors/red-tailed-hawk-ember/` | $125 [en dash] Deluxe Sponsorship | $125 Deluxe Sponsorship |
-| `/education/educational-ambassadors/red-tailed-hawk-ember/` | $200 [en dash] Premium Sponsorship | $200 Premium Sponsorship |
-| `/education/educational-ambassadors/red-tailed-hawk-ember/` | $25 [en dash] Digital Sponsorship | $25 Digital Sponsorship |
-| `/education/educational-ambassadors/red-tailed-hawk-ember/` | $75 [en dash] Basic Sponsorship | $75 Basic Sponsorship |
-| `/education/educational-ambassadors/red-tailed-hawk-hazel/` | $125 [en dash] Deluxe Sponsorship | $125 Deluxe Sponsorship |
-| `/education/educational-ambassadors/red-tailed-hawk-hazel/` | $200 [en dash] Premium Sponsorship | $200 Premium Sponsorship |
-| `/education/educational-ambassadors/red-tailed-hawk-hazel/` | $25 [en dash] Digital Sponsorship | $25 Digital Sponsorship |
-| `/education/educational-ambassadors/red-tailed-hawk-hazel/` | $75 [en dash] Basic Sponsorship | $75 Basic Sponsorship |
-| `/education/educational-ambassadors/red-tailed-hawk-jasper/` | $125 [en dash] Deluxe Sponsorship | $125 Deluxe Sponsorship |
-| `/education/educational-ambassadors/red-tailed-hawk-jasper/` | $200 [en dash] Premium Sponsorship | $200 Premium Sponsorship |
-| `/education/educational-ambassadors/red-tailed-hawk-jasper/` | $25 [en dash] Digital Sponsorship | $25 Digital Sponsorship |
-| `/education/educational-ambassadors/red-tailed-hawk-jasper/` | $75 [en dash] Basic Sponsorship | $75 Basic Sponsorship |
-| `/education/educational-ambassadors/swainsons-hawk-barley/` | $125 [en dash] Deluxe Sponsorship | $125 Deluxe Sponsorship |
-| `/education/educational-ambassadors/swainsons-hawk-barley/` | $200 [en dash] Premium Sponsorship | $200 Premium Sponsorship |
-| `/education/educational-ambassadors/swainsons-hawk-barley/` | $25 [en dash] Digital Sponsorship | $25 Digital Sponsorship |
-| `/education/educational-ambassadors/swainsons-hawk-barley/` | $75 [en dash] Basic Sponsorship | $75 Basic Sponsorship |
-| `/education/educational-ambassadors/swainsons-hawk-eowyn/` | $125 [en dash] Deluxe Sponsorship | $125 Deluxe Sponsorship |
-| `/education/educational-ambassadors/swainsons-hawk-eowyn/` | $200 [en dash] Premium Sponsorship | $200 Premium Sponsorship |
-| `/education/educational-ambassadors/swainsons-hawk-eowyn/` | $25 [en dash] Digital Sponsorship | $25 Digital Sponsorship |
-| `/education/educational-ambassadors/swainsons-hawk-eowyn/` | $75 [en dash] Basic Sponsorship | $75 Basic Sponsorship |
 | `/education/educational-ambassadors/swainsons-hawk-eowyn/` | Over the following 2 years we got to watch her gradually molt in her adult plumage [en dash] such a an amazing honor! | Over the following 2 years we got to watch her gradually molt in her adult plumage, such a an amazing honor! |
-| `/education/educational-ambassadors/swainsons-hawk-hopper/` | $125 [en dash] Deluxe Sponsorship | $125 Deluxe Sponsorship |
-| `/education/educational-ambassadors/swainsons-hawk-hopper/` | $200 [en dash] Premium Sponsorship | $200 Premium Sponsorship |
-| `/education/educational-ambassadors/swainsons-hawk-hopper/` | $25 [en dash] Digital Sponsorship | $25 Digital Sponsorship |
-| `/education/educational-ambassadors/swainsons-hawk-hopper/` | $75 [en dash] Basic Sponsorship | $75 Basic Sponsorship |
-| `/education/educational-ambassadors/turkey-vulture-persephone/` | $125 [en dash] Deluxe Sponsorship | $125 Deluxe Sponsorship |
-| `/education/educational-ambassadors/turkey-vulture-persephone/` | $200 [en dash] Premium Sponsorship | $200 Premium Sponsorship |
-| `/education/educational-ambassadors/turkey-vulture-persephone/` | $25 [en dash] Digital Sponsorship | $25 Digital Sponsorship |
-| `/education/educational-ambassadors/turkey-vulture-persephone/` | $75 [en dash] Basic Sponsorship | $75 Basic Sponsorship |
 | `/eggstavaganza-archive/` | 10th Annual [en dash] 2022 | 10th Annual: 2022 |
 | `/eggstavaganza-archive/` | 11th Annual [en dash] 2023 | 11th Annual: 2023 |
 | `/eggstavaganza-archive/` | 12th Annual [en dash] 2024 | 12th Annual: 2024 |
@@ -136,12 +64,12 @@ This project uses no em dash and no spaced en dash, so 237 sentences and labels 
 | `/gala-and-auction/` | 34th Annual Gala [en dash] Celebrating 40 Years of Second Chances | 34th Annual Gala: Celebrating 40 Years of Second Chances |
 | `/gala-and-auction/` | Meeting live raptors up close [en dash] experience the awe of seeing these incredible birds face-to-face. | Meeting live raptors up close: experience the awe of seeing these incredible birds face-to-face. |
 | `/gala-and-auction/freedom-flight-award/` | BRYAN BYERS AND BECKY VAN PELT [en dash] 2023 | Bryan Byers and Becky Van Pelt / 2023 |
-| `/gala-and-auction/freedom-flight-award/` | FORT COLLINS NATURAL AREAS [en dash] 2023 | Fort Collins Natural Areas / 2022 |
-| `/gala-and-auction/freedom-flight-award/` | Jerry Craig [en dash] 2022 | Jerry Craig / 2021 |
-| `/gala-and-auction/freedom-flight-award/` | KELLY OHLSON & LINDA STANLEY [en dash] 2026 | Kelly Ohlson & Linda Stanley / 2025 |
-| `/gala-and-auction/freedom-flight-award/` | Power Line Sentry, LLC Celebrating Todd Kerr [en dash] 2024 | Power Line Sentry, LLC Celebrating Todd Kerr / 2023 |
-| `/gala-and-auction/freedom-flight-award/` | RMRP Volunteers [en dash] Past, Present, & Future [en dash] 2021 | RMRP Volunteers: Past, Present, & Future / 2020 |
-| `/gala-and-auction/freedom-flight-award/` | Raptor Research Foundation [en dash] 2025 | Raptor Research Foundation / 2024 |
+| `/gala-and-auction/freedom-flight-award/` | FORT COLLINS NATURAL AREAS [en dash] 2023 | Fort Collins Natural Areas / 2023 |
+| `/gala-and-auction/freedom-flight-award/` | Jerry Craig [en dash] 2022 | Jerry Craig / 2022 |
+| `/gala-and-auction/freedom-flight-award/` | KELLY OHLSON & LINDA STANLEY [en dash] 2026 | Kelly Ohlson & Linda Stanley / 2026 |
+| `/gala-and-auction/freedom-flight-award/` | Power Line Sentry, LLC Celebrating Todd Kerr [en dash] 2024 | Power Line Sentry, LLC Celebrating Todd Kerr / 2024 |
+| `/gala-and-auction/freedom-flight-award/` | RMRP Volunteers [en dash] Past, Present, & Future [en dash] 2021 | RMRP Volunteers: Past, Present, & Future / 2021 |
+| `/gala-and-auction/freedom-flight-award/` | Raptor Research Foundation [en dash] 2025 | Raptor Research Foundation / 2025 |
 | `/jobs/` | If you love managing a clean database, impactful storytelling, and helping raptors soar [em dash] this role might be for you. | If you love managing a clean database, impactful storytelling, and helping raptors soar, this role might be for you. |
 | `/news/already-late-summer/` | Instead of baby great horneds [en dash] this year we have many more trauma victims, plus 9 baby barn owls! | Instead of baby great horneds, this year we have many more trauma victims, plus 9 baby barn owls! |
 | `/news/already-late-summer/` | ... with the property owners to find ways to exclude the parents from the problem areas [en dash] this year the parents chose much safer and out-of-the-way spots to raise their ... | ... the property owners to find ways to exclude the parents from the problem areas; this year the parents chose much safer and out-of-the-way spots to raise their ... |
@@ -194,10 +122,6 @@ This project uses no em dash and no spaced en dash, so 237 sentences and labels 
 | `/raptoremergency/` | [] Nighthawk [en dash] not a raptor. | Common Nighthawk: not a raptor. © O. |
 | `/rehabilitation/how-to-handle-an-injured-raptor/` | FOLLOW THE FIRST RULE OF RAPTOR HANDLING[em dash]KEEP YOURSELF SAFE! | Follow the first rule of raptor handling: keep yourself safe! |
 | `/rehabilitation/triage/` | Triage [en dash] The First 24 Hours | Triage: The First 24 Hours |
-| `/soar-program/` | $125 [en dash] Deluxe Sponsorship | $125 Deluxe Sponsorship |
-| `/soar-program/` | $200 [en dash] Premium Sponsorship | $200 Premium Sponsorship |
-| `/soar-program/` | $25 [en dash] Digital Sponsorship | $25 Digital Sponsorship |
-| `/soar-program/` | $75 [en dash] Basic Sponsorship | $75 Basic Sponsorship |
 | `/soar-program/` | ... exams, therapeutic housing, medications, surgery, critical care, and much more [en dash] your sponsorship provides everything a raptor needs to thrive while in our | ... exams, therapeutic housing, medications, surgery, critical care, and much more, your sponsorship provides everything a raptor needs to thrive while in our ... |
 | `/uncategorized/colorado-gives-day-tuesday-dec-4th/` | Colorado Gives Day [en dash] Tuesday Dec. 4th | Colorado Gives Day: Tuesday Dec. 4th |
 | `/uncategorized/colorado-gives-day-tuesday-dec-4th/` | Tuesday, December 4, is Colorado Gives Day [en dash] please help RMRP win incentive dollars and cash prizes!Donations of $100 or more qualify for Enterprise Zone Tax ... | Tuesday, December 4, is Colorado Gives Day; please help RMRP win incentive dollars and cash prizes!Donations of $100 or more qualify for Enterprise Zone Tax ... |
@@ -208,15 +132,15 @@ This project uses no em dash and no spaced en dash, so 237 sentences and labels 
 | `/uncategorized/new-birds-of-prey-class/` | Live raptors will be a part of your indentification experience [en dash] the best way to learn! | Live raptors will be a part of your indentification experience, the best way to learn! |
 | `/uncategorized/raptor-photo-contest/` | Photos must be at least 300 dpi at 12 inches wide [en dash] approximately 1 MB or larger. | Photos must be at least 300 dpi at 12 inches wide, approximately 1 MB or larger. |
 | `/uncategorized/rmrp-collaborates-on-childrens-book/` | [] Collins, COLO. [en dash] A new book is hitting the shelves in Rocky Mountain Raptor Program’s gift shop now. | Fort Collins, COLO.: A new book is hitting the shelves in Rocky Mountain Raptor Program’s gift shop now. |
-| `/uncategorized/visit-the-raptors-at-estes-park-elk-fest/` | 10am [en dash] 5pm- Elk Viewing Tours | 10am to 5pm: Elk Viewing Tours |
+| `/uncategorized/visit-the-raptors-at-estes-park-elk-fest/` | 10am [en dash] 5pm- Elk Viewing Tours | 10am to 5pm- Elk Viewing Tours |
 | `/volunteer/` | ... color, religion, creed, national origin, ancestry, age (except as required by law [en dash] applicants must be over 18 to work with raptors), marital status, disability, ... | ... religion, creed, national origin, ancestry, age (except as required by law; applicants must be over 18 to work with raptors), marital status, disability, sexual ... |
 | `/volunteer/education-internship/` | Applications for internship will be open from January 1 [en dash] April 20 | Applications for internship will be open from January 1 to April 20. |
 | `/volunteer/educational-presentation-internship/` | Run tech support for at least one live stream/month (start and stop stream, monitor chat, troubleshoot) using Open Broadcasting Software (OBS) [en dash] training provided. | Run tech support for at least one live stream/month (start and stop stream, monitor chat, troubleshoot) using Open Broadcasting Software (OBS), training provided. |
 | `/volunteer/gala-volunteer/` | 2 hours a month [en dash] May through December | 2 hours a month: May through December |
-| `/volunteer/gala-volunteer/` | 5 -10 hours a month [en dash] January and February | 5 to 10 hours a month: January and February |
+| `/volunteer/gala-volunteer/` | 5 -10 hours a month [en dash] January and February | 5 -10 hours a month: January and February |
 | `/volunteer/gala-volunteer/` | Gala Day Volunteer [en dash] March 13, 2027 | Gala Day Volunteer: March 13, 2027 |
-| `/volunteer/gala-volunteer/` | Minimum time commitment: 2 hours a month Oct-Dec; 6 hours a month Jan [en dash] Feb., more time welcome. | Minimum time commitment: 2 hours a month Oct-Dec; 6 hours a month Jan to Feb, more time welcome. |
-| `/volunteer/rehabilitation-volunteers/` | Qualifications [en dash] Requirements | Qualifications and Requirements |
+| `/volunteer/gala-volunteer/` | Minimum time commitment: 2 hours a month Oct-Dec; 6 hours a month Jan [en dash] Feb., more time welcome. | Minimum time commitment: 2 hours a month Oct-Dec; 6 hours a month Jan to Feb., more time welcome. |
+| `/volunteer/rehabilitation-volunteers/` | Qualifications [en dash] Requirements | Qualifications, Requirements |
 | `/volunteer/summer-outreach-volunteer/` | Exhibit team members [en dash] helping support and fulfill the Mission of the RMRP in a team setting | Exhibit team members: helping support and fulfill the Mission of the RMRP in a team setting |
 | `/volunteer/support-volunteer-opportunities/` | Afternoon Shift: 1:00 PM [en dash] 5:00 PM | Afternoon Shift: 1:00 PM to 5:00 PM |
 | `/volunteer/support-volunteer-opportunities/` | Morning Shift: 8:30 AM [en dash] 1:00 PM | Morning Shift: 8:30 AM to 1:00 PM |
@@ -229,12 +153,12 @@ In these places the words around the dash were also rearranged, or the line belo
 | `/` | Enjoy a special evening ... possible [en dash] and help us kick off the next 40 | Not on the home page. The gala keeps its own text on `/events/` and `/gala-and-auction/`. |
 | `/` | Saturday, March 13 \| 5 [en dash] 10 p.m. | Saturday, March 13, 2027, 5pm to 10pm |
 | `/events/` | Dec 20 @ 2:30 pm [en dash] 3:30 pm; Mar 13 @ 5:00 pm [en dash] 10:00 pm | 2:30pm to 3:30pm; 5pm to 10pm |
-| `/blog/spring-has-sprung-and-they-need-space/` | Xcel Energy offers several at this web address [en dash] | The sentence went with its dead link (section 3). |
+| `/blog/spring-has-sprung-and-they-need-space/` | Xcel Energy offers several at this web address [en dash] | The sentence went with its dead link (`docs/old-links.md`). |
 | `/volunteer/` | Become a Volunteer [en dash] Save lives and change lives! | Become a Volunteer |
 | `/rehabilitation/when-to-take-action/` | Call RMRP immediately [en dash] it may have fallen from the nest. | Call RMRP immediately; it may have fallen from the nest. |
 | `/donate/wish-list/` | Hawker’s Automotive Gift Certificates [en dash] why Hawker’s? | Hawker’s Automotive Gift Certificates: Why Hawker’s? |
 | `/gala-sponsorship/` | $250 [en dash] $2000 | Community Sponsorships: $250 to $2000 |
-| `/soar-program/ and each bird’s page` | $25 [en dash] Digital Sponsorship, and the other three levels | Two lines: $25, then Digital Sponsorship |
+| `/soar-program/ and each bird’s page` | $25 [en dash] Digital Sponsorship, and the other three levels | The amount and the name, set apart |
 | `/donate-item-form-online/` | The form’s own list of item types | The form stays on rmrp.org. |
 | `/eggstavaganza-archive/` | Beatrice Rudolph [en dash] Blue Unicorn Studios | By Beatrice Rudolph, Blue Unicorn Studios |
 | `/volunteer/summer-outreach-volunteer/` | Positions Available [en dash] How to Apply | How to Apply |
@@ -242,40 +166,3 @@ In these places the words around the dash were also rearranged, or the line belo
 | `/open-house/` | kick off Baby Season [em dash] our ... | The sentence about the May 2024 event is set without the dash. |
 | `/community-rewards/` | For King Soopers Stores [en dash] go to; For City Market Stores [en dash] go to | For King Soopers Stores: go to; For City Market Stores: go to |
 | `/about/our-staff/heather-schneider-education-outreach-director/` | Schneider with Flint [en dash] Ed. ... | A photo caption, set without the dash. |
-
-## 2. Small corrections
-
-Clear slips fixed so the page reads as meant. To put any of them back, edit the page in the editor.
-
-| Page or place | On rmrp.org | Here |
-| --- | --- | --- |
-| `/raptoremergency/` | can can help | can help |
-| `/gala-and-auction/freedom-flight-award/` | semonstrated | demonstrated |
-| `/about/` | health of of birds of prey | health of birds of prey |
-| Baling twine text | bailing twine; our our | baling twine; our |
-| Volunteer and internship pages | Interns with also; Qualific ations and Requirements; run too well | Interns will also; Qualifications and Requirements; runs too well |
-| Internship pages | his/her | their |
-| Seasonal outreach internships | any of the Seasonal Outreach Internship | any of the Seasonal Outreach Internships |
-| `/rehabilitation/internship-opportunities/` | skills and performance | skills, and performance |
-| `/rehabilitation/when-to-take-action/` | Immature raptors evaluated | Immature raptors are evaluated |
-| `/rehabilitation/when-to-take-action/` | Two bullets that asked and answered one question; "The bird is obviously injured" as a bullet | One bullet; a line that leads into the list |
-| `/rehabilitation/how-to-handle-an-injured-raptor/` | Whole sentences in capitals | The same words in sentence case, in bold |
-| `/about/our-history/` | club focused rehabilitating a few | club focused on rehabilitating a few |
-| `/gala-sponsorship/` | NOCOs premier events | NOCO’s premier events |
-| `/about/board-of-directors/` | A line using "his or her role" | Left out |
-| `/donate/colorado-gives-day/` | The "Start a Fundraiser" section, which offered "a complementary behind-the-scenes tour" through a button that no longer works | Left out (see Suggested edits) |
-| Front desk and maintenance volunteer pages | lisa@rmrp.org, who is not on the staff page | give@rmrp.org |
-| Old posts | A link to lisa@rmpr.org | lisa@rmrp.org |
-| Old posts | he was been returned | he was returned |
-| `/news/` AMKE14-091 | *UPDATE-AMKE14-091UPDATE* | UPDATE: AMKE14-091 |
-| Elk Fest post | Times without colons | The same times with colons |
-
-## 3. Links taken out of old posts
-
-The words stayed and the link went, because the address is dead, is a tracking link, or now belongs to someone else:
-
-- noconow.co, conta.cc and constantcontact.com (mailing links), and the old RMRP store address
-- climate.audubon.org, audubonmagazine.org, npr.org, aba.org (three posts), and coloradoan.com
-- thunderintherockies.com (two posts), bathgardencenter.com, visitestespark.com, ftcollinscd.org, and birdcam.xcelenergy.com
-
-The caption "Turkey Vulture by Gina Bare" was dropped because its photo no longer exists on rmrp.org. 38 pictures in old posts already answer 404 there, so those posts show without them.

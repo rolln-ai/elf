@@ -14,7 +14,7 @@ actions:
 
 By sponsoring the annual RMRP Gala, you’ll receive great exposure, show our community how much you care about animals in need, and save the lives of this important keystone species while advancing our life-changing conservation education.
 
-Our Gala is one of NOCO’s premier events, fueling our efforts to save injured raptors. We return 74% of treatable birds to the wild!
+Our Gala is one of NOCOs premier events, fueling our efforts to save injured raptors. We return 74% of treatable birds to the wild!
 
 Being a regional attraction with a compelling mission, RMRP sponsorship provides innovative and unique opportunities to market your brand, products, and services. You’ll receive outstanding exposure for your company’s message, and you’ll be helping us save lives and teach many K-12 students and community groups!
 

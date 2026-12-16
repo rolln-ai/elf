@@ -22,7 +22,7 @@ Position is unpaid. Hours worked can be exchanged for merchandise in the gift sh
 
 - Required to work a minimum of 8 shifts during the summer. Dates will be selected and committed to for the season during in-person training
 - Must be available on weekends
-- Able to attend a full day of training (usually 8:30-4:30) at time TBD before the outreach season begins
+- Able to attend training a full day of training (usually 8:30-4:30) at time TBD before the outreach season begins
 
 **Time frame:** May through October, with option to stay longer
 
@@ -69,7 +69,7 @@ Position is unpaid. Hours worked can be exchanged for merchandise in the gift sh
 
 - Develop public speaking skills
 - Develop sales and merchandising skills
-- Gain knowledge about raptors, including but not limited to: behavior, natural history, conservation issues, identification
+- Gain knowledge about raptors, including but not limited to; behavior, natural history, conservation issues, identification
 - Gain knowledge about how non-profit organizations function and support themselves
 - Opportunity to educate and inspire members of the public about the wonders of raptors
 - Self-fulfillment opportunities because you are giving back to the RMRP, the community, and the world
@@ -81,4 +81,4 @@ Position is unpaid. Hours worked can be exchanged for merchandise in the gift sh
 
 Applications for internship will be open from January 1 to April 20.
 
-To apply for any of the Seasonal Outreach Internships please submit your resume and letter of interest to Education Director Heather at [heather@rmrp.org](mailto:heather@rmrp.org). At that time a link to our google application will be sent to you.
+To apply for any of the Seasonal Outreach Internship please submit your resume and letter of interest to Education Director Heather at [Heather@rmrp.org](mailto:heather@rmrp.org). At that time a link to our google application will be sent to you.

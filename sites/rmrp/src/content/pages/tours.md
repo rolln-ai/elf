@@ -13,7 +13,7 @@ Visitors will learn about rehabilitation management of cases and how the Rocky M
 
 **Private Tour Fee:** $100 for 2 people and $15 for each additional person. Tours typically last for an hour or more. Maximum size group is 6.
 
-Call {{office}} or email Education Director Heather at [heather@rmrp.org](mailto:heather@rmrp.org) to schedule a tour.
+Call {{office}} or email Education Director Heather at [Heather@rmrp.org](mailto:heather@rmrp.org) to schedule a tour.
 
 ![An educator in a navy jacket reaches toward a merlin on a perch scale.](/photos/weighing-merlin1-300x298.webp)
 
@@ -23,7 +23,7 @@ During the tour, you will be walking and standing on concrete floors and gravel 
 
 ## Large Group Tours (7 or more)
 
-For groups with 7 or more people please contact Heather Schneider, Director of Education and Outreach via email at [heather@rmrp.org](mailto:heather@rmrp.org), or call us at {{office}}. To submit your request and get a fee quote, use our [appearance request](/contact-us/educational-program-information-request/).
+For groups with 7 or more people please contact Heather Schneider, Director of Education and Outreach via email at [Heather@rmrp.org](mailto:heather@rmrp.org). To submit your request and get a fee quote, use our [appearance request](/contact-us/educational-program-information-request/).
 
 ## Open Houses
 

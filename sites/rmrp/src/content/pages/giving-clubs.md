@@ -20,7 +20,7 @@ The 1987 Campaign, in honor of the year the Rocky Mountain Raptor Program was fo
 
 ## [The Aerie Society](/donate/the-aerie-society/)
 
-RMRP supporters who make gifts of $1,000 or more per calendar year receive membership in RMRP’s Aerie Society. The name for this special group was chosen very carefully. An Aerie (pronounced “eye-ree”) is a safe stronghold such as the nest of a hawk or eagle, perched on a cliff or other high place.
+RMRP supporters who make gifts of $1,000 or more per calendar year receive membership in RMRP’s Aerie Society. The name for this special group was chosen very carefully. An Aerie (pronounced “eye-ree)” is a safe stronghold such as the nest of a hawk or eagle, perched on a cliff or other high place.
 
 ## [Legacy of Freedom Society](/donate/legacy-of-freedom-society/)
 

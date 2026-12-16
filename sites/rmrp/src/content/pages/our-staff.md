@@ -7,3 +7,5 @@ parent: /about/
 order: 4
 layout: people
 ---
+
+Select a staff member from the list to learn more about that individual and their role at RMRP.

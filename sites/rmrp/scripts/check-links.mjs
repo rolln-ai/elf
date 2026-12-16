@@ -1,6 +1,6 @@
 // Checks the built site, page by page:
 //   - every internal link and image is a page or file in the build, is not an
-//     address vercel.json redirects or one that is gone, and a page's address
+//     address routing.json redirects or one that is gone, and a page's address
 //     is written with its trailing slash (as rmrp.org writes its own);
 //   - every #anchor exists on the page it points to;
 //   - every outside address is https, and is one src/lib/link-hosts.json
@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { strayLinks, wrongSlots, slots } from '../src/lib/links.ts';
 const root = fs.existsSync('.vercel/output/static') ? '.vercel/output/static' : 'dist/client';
-const cfg = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
+const cfg = JSON.parse(fs.readFileSync('routing.json', 'utf8'));
 const redirects = new Set((cfg.redirects || []).map((r) => r.source.replace('{/}?', '/')));
 const files = fs.readdirSync(root, { recursive: true }).filter((f) => f.endsWith('.html') && !f.startsWith('admin'));
 const isFile = (f) => fs.existsSync(f) && fs.statSync(f).isFile();

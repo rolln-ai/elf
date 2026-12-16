@@ -59,7 +59,8 @@ for (const f of [...envFiles('.vercel'), ...envFiles('.')]) {
 if (linked()) stop(`after the pull this folder is linked to the wrong place: ${linked()}. ${link}`);
 if (project() !== engines) stop(`the Vercel project builds with Node ${project()}, and package.json asks for ${engines}. Set the project's Node.js version to ${engines}.x.`);
 run('vercel', ['build', '--prod', '--scope', SCOPE], { stdio: 'inherit' });
-run('node', ['scripts/finalize-output.mjs'], { stdio: 'inherit' });
+// pnpm build finished the output (scripts/finalize-output.mjs). Prove that what Vercel added after it left the order alone.
+run('node', ['scripts/finalize-output.mjs', '--check'], { stdio: 'inherit' });
 const runtime = major(JSON.parse(fs.readFileSync('.vercel/output/functions/_render.func/.vc-config.json', 'utf8')).runtime);
 if (runtime !== engines) stop(`the sign-in function was built for Node ${runtime}, not ${engines}.`);
 if (run('git', ['status', '--porcelain'])) stop('the build changed tracked files. Commit them and run again.');

@@ -6,7 +6,7 @@
 //     here is a kept or new row;
 //   - every 301 goes to a kept page in one hop, and never to the home page;
 //   - no 410 path has a page;
-//   - the redirects in vercel.json are exactly the 301 rows
+//   - the redirects in routing.json are exactly the 301 rows
 //     (node scripts/redirects.mjs writes them).
 //   node scripts/check-map.mjs            (exit 1 on any finding)
 import fs from 'node:fs';
@@ -55,9 +55,9 @@ for (const r of rows.filter((x) => x.status === '301')) {
   else if (!here.has(t)) bad.push(`${r.old}: ${t} is not a page here`);
 }
 const want = rows.filter((r) => r.status === '301').map((r) => `${sourceOf(r.old)} ${r.target} 301`).sort();
-const have = (JSON.parse(fs.readFileSync('vercel.json', 'utf8')).redirects || []).map((r) => `${r.source} ${r.destination} ${r.statusCode}`).sort();
-if (want.join('\n') !== have.join('\n')) bad.push(`vercel.json redirects differ from the map (run node scripts/redirects.mjs): the map has ${want.length}, vercel.json has ${have.length}`);
+const have = (JSON.parse(fs.readFileSync('routing.json', 'utf8')).redirects || []).map((r) => `${r.source} ${r.destination} ${r.statusCode}`).sort();
+if (want.join('\n') !== have.join('\n')) bad.push(`routing.json redirects differ from the map (run node scripts/redirects.mjs): the map has ${want.length}, routing.json has ${have.length}`);
 
 const n = (s) => rows.filter((r) => r.status === s).length;
 if (bad.length) { console.log(bad.map((b) => 'FAIL ' + b).join('\n')); console.log(`check-map: ${bad.length} problem(s)`); process.exit(1); }
-console.log(`check-map: ${rows.length} rows (${n('kept')} kept, ${n('new')} new, ${n('301')} redirected, ${n('410')} gone), ${pages.size} pages here, vercel.json in step`);
+console.log(`check-map: ${rows.length} rows (${n('kept')} kept, ${n('new')} new, ${n('301')} redirected, ${n('410')} gone), ${pages.size} pages here, routing.json in step`);

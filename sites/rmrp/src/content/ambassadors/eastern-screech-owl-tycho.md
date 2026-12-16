@@ -7,7 +7,7 @@ path: /education/educational-ambassadors/eastern-screech-owl-tycho/
 order: 60
 portrait: /photos/portrait-tycho.webp
 portraitAlt: "Tycho, a gray Eastern Screech Owl with his ear tufts raised."
-portraitCredit: "Jack Ludlam"
+portraitCredit: "Photo: Jack Ludlam"
 first:
   photo: /photos/bird-eastern-screech-owlet-tycho.webp
   alt: "Tycho as a fledgling perched on a pink towel."

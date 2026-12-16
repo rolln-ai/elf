@@ -6,6 +6,10 @@ lead: "The 1987 Club, in honor of the year the Rocky Mountain Raptor Program was
 parent: /donate/
 order: 1
 layout: club
+actions:
+  - label: "Donate"
+    href: "https://www.rmrp.org/donate/"
+    style: button
 photo: /photos/rehab-pygmy-owl-in-hands.webp
 photoAlt: "A northern pygmy owl held gently in two hands against teal scrubs."
 ---

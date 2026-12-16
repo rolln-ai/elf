@@ -7,7 +7,7 @@ path: /education/educational-ambassadors/swainsons-hawk-eowyn/
 order: 160
 portrait: /photos/portrait-eowyn.webp
 portraitAlt: "Eowyn, a dark Swainson’s Hawk, looking to one side."
-portraitCredit: "Jack Ludlam"
+portraitCredit: "Photo: Jack Ludlam"
 photos:
   - photo: /photos/bird-swainsons-hawk-eowyn.webp
     alt: "Eowyn, a dark brown Swainson’s Hawk, perched in front of a tree trunk."

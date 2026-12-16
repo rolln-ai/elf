@@ -8,7 +8,7 @@ section: news
 
 **_For Immediate Release_**
 
-**_Contact: Judy Scherpelz_**[ _judy@rmrp.org_](mailto:judy@rmrp.org)** _970-484-7756_**
+**_Contact: Judy Scherpelz_** [_judy@rmrp.org_](mailto:judy@rmrp.org) **_970-484-7756_**
 
 **Raptor Program Pancake Breakfast Fundraiser**
 

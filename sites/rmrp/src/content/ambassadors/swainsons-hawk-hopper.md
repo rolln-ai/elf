@@ -7,7 +7,7 @@ path: /education/educational-ambassadors/swainsons-hawk-hopper/
 order: 170
 portrait: /photos/portrait-hopper.webp
 portraitAlt: "Hopper, a Swainson’s Hawk, in profile."
-portraitCredit: "Jack Ludlam"
+portraitCredit: "Photo: Jack Ludlam"
 photos:
   - photo: /photos/bird-swainsons-hawk-hopper.webp
     alt: "Hopper, a Swainson’s Hawk, perched in front of a wooden wall."

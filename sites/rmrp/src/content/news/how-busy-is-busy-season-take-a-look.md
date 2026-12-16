@@ -60,4 +60,5 @@ So, how about a listing of the patients we have in house right now? Well, “rig
 **Swainson’s Hawk 18-202** : General trauma.  
 ---  
 **Want to help?** As you can see, we have lots of raptors in our hospital. We have been hovering around 60 patients to care for at one time. Besides sending caffeine, here are a few ways you can help: $5 will provide food for one of these injured raptors for a day. $50 will provide fluid therapy for an emaciated, dehydrated patient. $100 will cover one day of critical care treatment for one raptor with West Nile Virus. Join the 1987 Campaign to help create a foundation for injured raptors year-round. Most of all, share your love for raptors and the environment with others. Share this email, and share your love for wild creatures and wild places. Your support makes the difference the world needs. Warmest Regards, **Carin Avila** **Executive Director** **Rocky Mountain Raptor Program**  
+
 ---

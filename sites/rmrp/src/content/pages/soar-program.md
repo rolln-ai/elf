@@ -9,7 +9,7 @@ order: 2
 layout: soar
 photo: /photos/bird-kestrel-azulito.webp
 photoAlt: "Azulito, an American Kestrel, stands on a glove in bright sun."
-photoPos: "50% 35%"
+photoPos: "50% 8%"
 caption: "[Azulito](/education/educational-ambassadors/american-kestrel-azulito/)"
 ---
 

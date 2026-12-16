@@ -7,7 +7,7 @@ path: /education/educational-ambassadors/merlin-aurora/
 order: 100
 portrait: /photos/portrait-aurora.webp
 portraitAlt: "Aurora, a streaked brown Merlin, looking to one side."
-portraitCredit: "Jack Ludlam"
+portraitCredit: "Photo: Jack Ludlam"
 photos:
   - photo: /photos/bird-merlin-aurora.webp
     alt: "Aurora, a Merlin, standing on a leather glove indoors."

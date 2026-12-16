@@ -7,7 +7,7 @@ path: /education/educational-ambassadors/eastern-screech-owl-cedar/
 order: 50
 portrait: /photos/portrait-cedar.webp
 portraitAlt: "Cedar, a red Eastern Screech Owl with her ear tufts raised."
-portraitCredit: "Jack Ludlam"
+portraitCredit: "Photo: Jack Ludlam"
 photos:
   - photo: /photos/bird-eastern-screech-owl-cedar.webp
     alt: "Cedar, a red Eastern Screech Owl, facing the camera against a black background."

@@ -2,6 +2,8 @@
 // editor writes (/photos/name.webp). Decap uploads land in the same folder.
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import path from 'node:path';
+import sharp from 'sharp';
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.{webp,jpg,jpeg,png,avif}', { eager: true });
 const library = new Map(Object.entries(files).map(([f, m]) => [`/photos/${f.split('/').pop()}`, m.default]));
@@ -23,4 +25,12 @@ export async function picture({ src, alt, sizes = '(min-width: 1001px) 38vw, 90v
   const base = (await getImage({ src: img, width: Math.min(800, top), format: 'webp', quality: 72 })).src;
   const avif = priority ? `<source type="image/avif" srcset="${await set('avif', 52)}" sizes="${sizes}">` : '';
   return `<picture>${avif}<img src="${base}" srcset="${webp}" sizes="${sizes}" alt="${esc(alt)}" width="${img.width}" height="${img.height}"${cls ? ` class="${cls}"` : ''}${pos ? ` style="object-position:${esc(pos)}"` : ''} ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
+}
+
+/** Was this bird cut out on white? Then it can stand on the page itself. */
+export async function cutFromWhite(src: string): Promise<boolean> {
+  const file = path.join(process.cwd(), 'src/assets', src);
+  const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const white = (x: number) => [0, 1, 2].every((c) => data[(2 * info.width + x) * info.channels + c] > 240);
+  return white(2) && white(info.width >> 1) && white(info.width - 3);
 }

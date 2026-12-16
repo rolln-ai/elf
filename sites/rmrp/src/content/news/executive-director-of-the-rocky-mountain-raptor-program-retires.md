@@ -14,4 +14,4 @@ Thirty years ago, Judy Scherpelz took the program from the small student club it
 
 We hope everyone will join us in sending off Judy with our best wishes and welcoming Carin with exuberant congratulations!
 
-“** _Thank you for being with me on this remarkable journey_**. I know I can count on your continued support for the RMRP.”
+“**_Thank you for being with me on this remarkable journey_**. I know I can count on your continued support for the RMRP.”

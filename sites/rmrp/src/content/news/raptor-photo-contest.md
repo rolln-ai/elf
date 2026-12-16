@@ -4,7 +4,7 @@ date: 2013-03-08
 section: uncategorized
 ---
 
-**__**Wanted: 13 great photographs of soaring eagles, inquisitive owls and other birds of prey. The Rocky Mountain Raptor Program invites amateur and professional photographers to submit their favorite photos of birds of prey native to Colorado. The top 13 photographs will be included in its _2014 Raptor Photo Calendar_ , an important source of revenue for the non-profit organization.
+Wanted: 13 great photographs of soaring eagles, inquisitive owls and other birds of prey. The Rocky Mountain Raptor Program invites amateur and professional photographers to submit their favorite photos of birds of prey native to Colorado. The top 13 photographs will be included in its _2014 Raptor Photo Calendar_ , an important source of revenue for the non-profit organization.
 
 Photographs may be taken in the wild or in captivity. The 13 best entries will also be published on the RMRP web site. Winning photographers will receive a free copy of the calendar, retain copyright of their photos and grant RMRP the right to publish.
 

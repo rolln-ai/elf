@@ -6,7 +6,7 @@ export async function around(page: Page) {
   const all = (await getCollection('pages')).sort((a, b) => a.data.order - b.data.order || label(a).localeCompare(label(b)));
   const up = all.find((p) => p.data.path === page.data.parent);
   const kids = all.filter((p) => p.data.parent === page.data.path);
-  const beside = all.filter((p) => p.data.parent && p.data.parent === page.data.parent && p !== page);
+  const beside = all.filter((p) => p.data.parent && p.data.parent === page.data.parent && p.id !== page.id);
   const links = (list: Page[]) => list.map((p) => ({ label: label(p), href: p.data.path }));
   return {
     crumb: up && { label: label(up), href: up.data.path },

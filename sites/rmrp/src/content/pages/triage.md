@@ -18,7 +18,7 @@ Along with medical care, nutritious food is presented in a way that the bird wil
 
 ## The Stages of Rehabilitation
 
-1. [Initial 24 hours](/rehabilitation/triage/)
+1. Initial 24 hours
 2. [Recovery](/enclosures-for-recovery/)
 3. [Release](/rehabilitation/release/)
 

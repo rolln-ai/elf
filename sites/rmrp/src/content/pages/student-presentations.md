@@ -8,6 +8,7 @@ label: "School & Organization Presentations"
 order: 1
 photo: /photos/people-jessica-kestrel-classroom.webp
 photoAlt: "An educator with a kestrel on her glove talks to a classroom."
+photoPos: "50% 0%"
 ---
 
 Presentations for grades 1-12 are custom-tailored according to the age, background, interests, attention span and classroom curriculum. Our programs meet State of Colorado curriculum standards and complement the coursework of local school districts while highlighting the interconnection of all life forms, diversity within our world, and the responsibility of humans to be stewards and protectors of our natural resources.

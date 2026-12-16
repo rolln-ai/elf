@@ -7,7 +7,7 @@ path: /education/educational-ambassadors/western-screech-owl-zia/
 order: 370
 portrait: /photos/portrait-zia.webp
 portraitAlt: "Zia, a gray Western Screech Owl, looking to one side."
-portraitCredit: "Jack Ludlam"
+portraitCredit: "Photo: Jack Ludlam"
 photos:
   - photo: /photos/weso.webp
     alt: "Zia, a gray Western Screech Owl, standing on a glove in front of cottonwood bark."

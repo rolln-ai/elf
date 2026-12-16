@@ -7,7 +7,7 @@ path: /education/educational-ambassadors/swainsons-hawk-barley/
 order: 150
 portrait: /photos/portrait-barley.webp
 portraitAlt: "Barley, a Swainson’s Hawk, in profile."
-portraitCredit: "Jack Ludlam"
+portraitCredit: "Photo: Jack Ludlam"
 photos:
   - photo: /photos/bird-swainsons-hawk-barley.webp
     alt: "Barley, a Swainson’s Hawk, standing on a glove outdoors."

@@ -7,7 +7,7 @@ path: /education/educational-ambassadors/golden-eagle-jd/
 order: 80
 portrait: /photos/portrait-jd.webp
 portraitAlt: "JD, a Golden Eagle, looking over her wing."
-portraitCredit: "Jack Ludlam"
+portraitCredit: "Photo: Jack Ludlam"
 photos:
   - photo: /photos/bird-golden-eagle-jd.webp
     alt: "JD, a Golden Eagle, close up."

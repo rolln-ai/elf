@@ -4,13 +4,16 @@
 import Figures from './Figures.astro';
 import type { Section } from '../lib/md';
 interface Props { parts: Section[]; near?: { heading: string; href?: string; links: { label: string; href: string }[] } }
-const { parts, near } = Astro.props;
+const parts = Astro.props.parts.filter((p) => p.heading || p.html.trim() || p.figures.length);
+// A page already linked in the text is not listed a second time when it's the only one.
+const said = (href: string) => parts.some((p) => p.html.includes(`href="${href}"`));
+const near = Astro.props.near && Astro.props.near.links.length < 3 && Astro.props.near.links.every((l) => said(l.href)) ? undefined : Astro.props.near;
 const pictured = parts.some((p) => p.figures.length);
 const headed = parts.filter((p) => p.heading && p.id);
 const contents = !pictured && headed.length >= 4;
-const beside = !pictured && !contents && !!near?.links.length;
+const beside = !pictured && !contents && parts.length > 0 && !!near?.links.length;
 ---
-{pictured ? parts.map((p) => (
+{parts.length > 0 && (pictured ? parts.map((p) => (
   <section class="part grid">
     <div class="prose">{p.heading && <h2 id={p.id} set:html={p.heading} />}<Fragment set:html={p.html} /></div>
     {p.figures.length > 0 && p.figures.length < 3 && <div class="side"><Figures figures={p.figures} /></div>}
@@ -22,7 +25,7 @@ const beside = !pictured && !contents && !!near?.links.length;
     {contents && <nav class="side contents" aria-label="On this page"><ul>{headed.map((p) => <li><a href={`#${p.id}`} set:html={p.heading!.replace(/<\/?a[^>]*>/g, '')} /></li>)}</ul></nav>}
     {beside && <nav class="side beside" aria-label={near!.heading}><h2>{near!.href ? <a href={near!.href}>{near!.heading}</a> : near!.heading}</h2><ul>{near!.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></nav>}
   </div>
-)}
+))}
 <slot />
 {!beside && near && near.links.length > 0 && (
   <nav class="near grid" aria-label={near.heading}>

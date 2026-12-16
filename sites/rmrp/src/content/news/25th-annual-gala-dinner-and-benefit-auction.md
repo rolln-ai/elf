@@ -4,7 +4,7 @@ date: 2018-01-05
 section: news
 ---
 
-**Rocky Mountain Raptor Program 25 th Annual **
+**Rocky Mountain Raptor Program 25th Annual**
 
 **Gala Dinner and Benefit Auction**
 

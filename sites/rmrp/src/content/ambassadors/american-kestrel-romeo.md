@@ -7,7 +7,7 @@ path: /education/educational-ambassadors/american-kestrel-romeo/
 order: 40
 portrait: /photos/portrait-romeo.webp
 portraitAlt: "Romeo, a male American Kestrel, looking to one side."
-portraitCredit: "Jack Ludlam"
+portraitCredit: "Photo: Jack Ludlam"
 photos:
   - photo: /photos/2013-11-28-12-32-08-1.webp
     alt: "Romeo, an American Kestrel, standing on a glove above fallen leaves."

@@ -36,13 +36,13 @@ _Expectations/Requirements_
   - Ability to work indoors and outdoors in all weather conditions and temperatures.
   - Ability to communicate well in written and oral forms including hearing and talking with members of the public.
 
-___Hours per week:_ 10+
+_Hours per week:_ 10+
 
   - At least one weekday availability during school hours/school year required
   - Availability on Wednesday afternoon/evening highly desired
   - Availability on one weekend day per week during summer required
 
-___Time frame:_ August to August
+_Time frame:_ August to August
 
 _Duties:_
 

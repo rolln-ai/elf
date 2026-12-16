@@ -5,9 +5,10 @@ description: "The Rocky Mountain Raptor Program is powered by passion and people
 lead: "The Rocky Mountain Raptor Program is powered by passion and people like you."
 parent: /about/
 order: 1
-photo: /photos/bnow-hbc.webp
-photoAlt: "A barn owl in profile. Graphic reads “Barn Owl, hit by a car. Returned to the wild.”"
-photoNatural: true
+photo: /photos/rehab-bald-eagle-hit-by-truck.webp
+photoAlt: "A bald eagle stands in a wooden recovery enclosure."
+photoPos: "50% 22%"
+caption: "[Bald Eagle released after run in with truck](/news/bald-eagle-released-after-run-in-with-truck/)"
 ---
 
 Our values drive our commitment to care:

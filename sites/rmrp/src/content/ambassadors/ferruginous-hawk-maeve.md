@@ -7,7 +7,7 @@ path: /education/educational-ambassadors/ferruginous-hawk-maeve/
 order: 70
 portrait: /photos/portrait-maeve.webp
 portraitAlt: "Maeve, a Ferruginous Hawk with a white breast, looking to one side."
-portraitCredit: "Jack Ludlam"
+portraitCredit: "Photo: Jack Ludlam"
 photos:
   - photo: /photos/bird-ferruginous-hawk-maeve.webp
     alt: "Maeve, a Ferruginous Hawk, standing in tall golden grass."

@@ -33,7 +33,7 @@ Birds in the flight enclosures are observed and their progress is monitored regu
 ## The Stages of Rehabilitation
 
 1. [Initial 24 hours](/rehabilitation/triage/)
-2. [Recovery](/enclosures-for-recovery/)
+2. Recovery
 3. [Release](/rehabilitation/release/)
 
 [Next: Release](/rehabilitation/release/ "button")

@@ -13,7 +13,8 @@ sideBySide: true
 
 ## When to Take Action
 
-- **The bird is obviously injured:**
+**The bird is obviously injured:**
+
 - Wing is drooping to the ground.
 - Blood is seen.
 - Raptor is sternal (lying down) on the ground.
@@ -32,10 +33,8 @@ Sometimes, a raptor is simply exhibiting a behavior you may not have seen before
 
 Here are some situations you might want to just observe for a while before calling for help. You should watch from a distance and check periodically to see if the raptor has moved.
 
-- Is the raptor eating?
-- If so, it may be reluctant to leave its food even if approached. This is normal behavior.
-- Is it a young/immature raptor?
-- It may be out of the nest and exploring its environment while still being cared for by its parents. Check for parents you can see or hear nearby.
+- **Is the raptor eating?** If so, it may be reluctant to leave its food even if approached. This is normal behavior.
+- **Is it a young/immature raptor?** It may be out of the nest and exploring its environment while still being cared for by its parents. Check for parents you can see or hear nearby.
 - When young raptors (not completely covered in downy feathers) are learning to fly, their early flights are not graceful and can get them into trouble.
   - If the young raptor is not in immediate danger (like in a roadway), let the youngster learn!
   - Look and listen for parents nearby. They may be out hunting and leave their young alone for a few hours at a time.

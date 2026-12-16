@@ -7,7 +7,7 @@ path: /education/educational-ambassadors/red-tailed-hawk-jasper/
 order: 140
 portrait: /photos/portrait-jasper.webp
 portraitAlt: "Jasper, a Red-tailed Hawk, seen from behind with his red tail showing."
-portraitCredit: "Jack Ludlam"
+portraitCredit: "Photo: Jack Ludlam"
 photos:
   - photo: /photos/rtha-edited.webp
     alt: "Jasper, a Red-tailed Hawk, perched on a fallen log in the shade."

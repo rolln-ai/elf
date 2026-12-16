@@ -7,7 +7,7 @@ path: /education/educational-ambassadors/american-goshawk/
 order: 10
 portrait: /photos/portrait-galileo.webp
 portraitAlt: "Galileo, a gray American Goshawk, with both wings raised."
-portraitCredit: "Jack Ludlam"
+portraitCredit: "Photo: Jack Ludlam"
 photos:
   - photo: /photos/bird-goshawk.webp
     alt: "Galileo, an American Goshawk, perched on a glove in front of a wooden door."

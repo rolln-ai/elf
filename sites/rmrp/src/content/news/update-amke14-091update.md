@@ -1,5 +1,5 @@
 ---
-title: "*UPDATE-AMKE14-091UPDATE*"
+title: "UPDATE: AMKE14-091"
 date: 2014-07-15
 section: blog
 ---

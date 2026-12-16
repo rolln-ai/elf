@@ -6,7 +6,7 @@ order: 2
 layout: index
 photo: /photos/people-rehab-wing-exam.webp
 photoAlt: "A rehabilitation staff member in glasses and a knit cap checks a raptor’s flight feathers on an exam table."
-photoPos: "50% 40%"
+photoPos: "50% 0%"
 ---
 
 Injured, sick and orphaned birds come into RMRP in a variety of ways and for a variety of reasons. They arrive with the aid of the general public, wildlife and government officials, and our RMRP staff and volunteers. Most have come to us when they lost in a conflict with humans or with our way of life. These birds are hit by vehicles, collide with windows or power lines, are attacked by cats or dogs or become tangled in barbed wire fencing. Other encounters include contact with high voltage components such as transformers, lead and other poisons, gunshot, leg hold traps, and methane burners. Young birds come to us because they have become prematurely separated from their parents or sometimes they are found on the ground and picked up when they shouldn’t have been. Nests can be destroyed through tree trimming and landscaping activities, construction activities, and natural occurring events such as storms.

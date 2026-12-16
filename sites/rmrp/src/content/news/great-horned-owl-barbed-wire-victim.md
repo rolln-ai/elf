@@ -32,11 +32,12 @@ His life is worth the effort.
 
 **This is where you come in. Can we count on you to give this owl a second chance at freedom?**
 
-Every single day, this owl receives $158 in care and procedures:  
-• Laser light therapy by CSU vets: $75  
-• Medications and fluid therapy for hydration: $50  
-• A mummy’s worth of bandaging and wound care: $25  
-• Nutritious diet of rats and mice: $8
+Every single day, this owl receives $158 in care and procedures:
+
+- Laser light therapy by CSU vets: $75
+- Medications and fluid therapy for hydration: $50
+- A mummy’s worth of bandaging and wound care: $25
+- Nutritious diet of rats and mice: $8
 
 That’s more than $1000 every week.
 

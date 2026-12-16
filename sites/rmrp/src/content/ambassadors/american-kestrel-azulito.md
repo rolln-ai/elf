@@ -7,7 +7,7 @@ path: /education/educational-ambassadors/american-kestrel-azulito/
 order: 20
 portrait: /photos/portrait-azulito.webp
 portraitAlt: "Azulito, a male American Kestrel with blue-gray wings, looking to one side."
-portraitCredit: "Jack Ludlam"
+portraitCredit: "Photo: Jack Ludlam"
 photos:
   - photo: /photos/bird-kestrel-azulito.webp
     alt: "Azulito, an American Kestrel, close up in front of a cottonwood and a blue sky."

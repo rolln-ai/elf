@@ -11,7 +11,7 @@ const all = await getCollection('people');
 const people = all.filter((p) => p.data.list === list || (list === 'board' && p.data.boardRole)).sort((a, b) => (list === 'board' ? (a.data.boardOrder ?? a.data.order) - (b.data.boardOrder ?? b.data.order) : a.data.order - b.data.order));
 const role = (p: (typeof people)[number]) => (list === 'board' ? p.data.boardRole ?? p.data.role : p.data.role);
 ---
-<div class="part grid intro"><div class="prose"><Fragment set:html={parts[0]?.html ?? ''} /></div></div>
+{parts[0]?.html && <div class="part grid intro"><div class="prose"><Fragment set:html={parts[0].html} /></div></div>}
 <ul class="people grid">
   {people.map((p) => { const inner = (<><span class="face">{p.data.photo && <Photo src={p.data.photo} alt="" pos={p.data.photoPos} sizes="150px" max={480} />}</span><span class="who"><strong>{p.data.name}</strong><span>{role(p)}</span></span></>);
     return <li>{p.data.path ? <a href={p.data.path}>{inner}</a> : <div>{inner}</div>}</li>; })}

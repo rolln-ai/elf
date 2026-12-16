@@ -4,10 +4,8 @@ title: "Release"
 description: "Each raptor in our care is evaluated individually for release, then carefully transported to the selected release site and given a second chance of freedom."
 parent: /rehabilitation/
 order: 3
-photo: /photos/rehab-bald-eagle-hit-by-truck.webp
-photoAlt: "A bald eagle stands in a wooden recovery enclosure."
-photoPos: "50% 22%"
-caption: "[Bald Eagle released after run in with truck](/news/bald-eagle-released-after-run-in-with-truck/)"
+photo: /photos/rehab-release-from-hand.webp
+photoAlt: "A small raptor takes off from an open hand and flies over a golden field."
 ---
 
 Each raptor in our care is evaluated individually for release.
@@ -24,4 +22,4 @@ You can help a bird reach release: [Donate](/donate/).
 
 1. [Initial 24 hours](/rehabilitation/triage/)
 2. [Recovery](/enclosures-for-recovery/)
-3. [Release](/rehabilitation/release/)
+3. Release

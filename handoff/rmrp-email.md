@@ -36,7 +36,7 @@ Checklist:
 - [x] Says there's no pressure, that Haydn isn't selling anything, and that it's a small way to give back.
 - [x] Offers to host the site for a year for free, at no cost to them.
 - [x] The preview URL is the `*.elf.rolln.ai` host and returns 200.
-- [ ] The GitHub link is the `main` tree URL. It works once the site merges to `main`.
+- [x] The GitHub link is the `main` tree URL (the site merged to `main` on Dec 16, 2026).
 - [x] Before and after images attached, current, and under 1 MB each: the X cards as JPEGs (about 240 and 300 KB), shot after the final deploy on Dec 16, 2026.
 - [ ] Sent, after Haydn confirms he likes the site.
 

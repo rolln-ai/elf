@@ -76,6 +76,8 @@ table { border-collapse: collapse; width: 100%; max-width: none; font-size: 1.12
 /* A year or an amount is one word. It never breaks. */
 /* 18-205, 2009-2022, and 8/16/18 stay whole. */
 .nb { white-space: nowrap }
+/* In a title it stays whole too, and breaks only if it is wider than the screen */
+h1 .nb { display: inline-block; max-width: 100%; white-space: normal; overflow-wrap: anywhere }
 .num { white-space: nowrap; min-width: 5ch; font-variant-numeric: lining-nums tabular-nums }
 th, td { text-align: left; vertical-align: top; padding: .7em 1em .7em 0; border-top: 2px solid var(--rule) }
 thead th { border-top: 0 }
@@ -355,6 +357,7 @@ li > a:hover .who strong { text-decoration: underline; text-decoration-thickness
   .sponsors dd > * { max-width: 46vw }
 }
 @media (max-width: 480px) {
+  .inner h1:has(.nb) { font-size: 9.6vw }
   .prose .names, .way .names { columns: 1 }
 }
 @media (max-width: 365px) {

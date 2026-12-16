@@ -27,9 +27,11 @@ pnpm serve             # serves the built site at http://localhost:41162
 | `check-secrets` | No auto-login link and no session or sign-in token in `docs/` or `src/` |
 | `contrast` | Every text and interface color pair: 4.5 to 1 for text, 3 to 1 for lines and rings |
 | `check-uploads` | Editors can upload images and PDFs only |
-| `check-guards` | The Donate link stays pinned, forms and tickets are used by name on their own pages, outside links go only to listed hosts, a release goes only to this project, and sign-in stays off on preview hosts |
+| `check-guards` | Every Donate, donor login, wish-list, and ticket button goes to its own listed address, forms are used by name on their own pages, outside links go only to listed hosts, a release goes only to this project, and sign-in stays off on preview hosts and uses one callback address |
 | `check-vendor` | The copied editor files match the Decap 3.18.0 release |
 | `check-map` | `docs/url-map.csv`, the pages, and the redirects agree |
+| `check-words` | Every page's text matches the crawl of that page on your site. A word, a capital, or a mark that is not yours stops the build, unless `docs/words-ok.txt` lists it with a reason. It finds changed words, not a line that was left out |
+| `finalize-output` | After the build: the header rules come first, then the 73 redirects and the 204 "gone" answers |
 | `check-cms` | Every content file fits the editor's fields |
 | `copy-check` | No em dash or spaced en dash anywhere, and serial commas in anything written for this site |
 | `check-labels` | Every heading, link, button, and caption is in the crawl of your site, or in `docs/labels-ok.txt` with a reason |
@@ -50,9 +52,13 @@ The editor is at `/admin/`. On the preview it opens so you can look, but sign-in
 | **Pages** | The text of every other page |
 | **Settings** | The home page's copy, the 1987 Club and SOAR amounts, the wish list, the newsletter and annual report lists, and your contact details and hours |
 
-Change a phone number, an address, or the office hours once, in Settings. Pages write `{{hotline}}`, `{{office}}`, `{{hours}}`, `{{mailing}}`, `{{physical}}`, or `{{tax id}}` where the fact goes, and the build fills them in. One line is separate: `/raptoremergency/` says "Monday-Friday, 9am-5pm" in its own words, so change it there too.
+Change a phone number, an address, or the office hours once, in Settings. Pages write `{{hotline}}`, `{{office}}`, `{{hours}}`, `{{mailing}}`, `{{physical}}`, or `{{tax id}}` where the fact goes, and the build fills them in. `{{donor portal button}}` sets the LOGIN button. One line is separate: `/raptoremergency/` says "Monday-Friday, 9am-5pm" in its own words, so change it there too.
 
 Links an editor types are checked too. A link may go to a page here or to a host in `src/lib/link-hosts.json`. Anything else stops the build with a message that names the page. To allow a new host, add it to that file.
+
+**Buttons that take money, gifts, or a sign-in are not typed in the editor.** The Donate buttons, the donor login, the four wish-list stores, and the gala buttons each have one address in `src/lib/link-hosts.json`, tied to its page and its words. An editor can't point one somewhere else, and a swap stops the build. To change one, edit that file in a reviewed commit.
+
+**A new event with a ticket page** needs an entry under `tickets` in the same file, with the address, the event's file name as `event`, and the pages it may appear on. In the editor, its ticket field holds only the name, such as `tickets:gala`. The build refuses a ticket page that belongs to another event.
 
 ## Deploy
 
@@ -62,9 +68,9 @@ The preview is the Vercel project `elf-rmrp` (team rolln). It has no Git connect
 node scripts/release.mjs
 ```
 
-It deploys only a clean tree whose commit is already pushed. It refuses to start if the folder is linked to any project but the one in `scripts/release-target.json`, or if the Node versions disagree (all are Node 24). Then it pulls the project's settings, builds, runs `scripts/finalize-output.mjs`, deploys, and reads the deployment record back to confirm the project and the commit.
+It deploys only a clean tree whose commit is already pushed. It refuses to start if the folder is linked to any project but the one in `scripts/release-target.json`, or if the Node versions disagree (all are Node 24). Then it pulls the project's settings, builds, checks the order of the finished routes, deploys, and reads the deployment record back to confirm the project and the commit.
 
-`finalize-output.mjs` matters. It puts the header rules first, makes a moved address take one hop with or without its trailing slash, and adds the 204 "gone" answers, which `vercel.json` cannot express.
+The headers and redirects are in `routing.json`, not `vercel.json`. `pnpm build` writes them into the finished output with `scripts/finalize-output.mjs`: header rules first, then the redirects (one hop with or without the trailing slash), then the 204 "gone" answers, which `vercel.json` cannot express. Keep new headers and redirects out of `vercel.json`, because Vercel would put them ahead of these.
 
 Link the folder once before the first release: `vercel link --yes --project elf-rmrp --scope rolln`, in `sites/rmrp/`, never in `gallery/`, which belongs to another project.
 
@@ -77,7 +83,9 @@ node scripts/check-redirects.mjs https://rmrp.elf.rolln.ai
 
 The second writes `docs/redirect-check.md`. Commit it.
 
-On your own Vercel account, put your project and team IDs in `scripts/release-target.json`, import the repository, set the root directory to this folder, and make the build command `pnpm build && node scripts/finalize-output.mjs`.
+On your own Vercel account, put your project and team IDs in `scripts/release-target.json`, import the repository, set the root directory to this folder, and leave the build command as it is. `vercel.json` already sets it to `pnpm build`, which does everything the release script's build does. This was tested from a clean checkout: the same files, headers, 73 redirects, and 204 gone addresses. The one file that differs is `admin/config.yml`, which allows local editing only when the build runs outside Vercel.
+
+After your first deployment, and before you move the domain, run `node scripts/check-redirects.mjs` with that deployment's address.
 
 Settings, all optional (`.env.example`):
 
@@ -87,21 +95,23 @@ Settings, all optional (`.env.example`):
 | `INDEXABLE` | `1` only on your own domain. It removes the noindex tag and the preview note |
 | `CMS_REPO`, `CMS_BRANCH`, `CMS_PATH_PREFIX` | The GitHub repository, branch, and folder the editor writes to |
 | `CMS_SIGN_IN` | `1` turns editor sign-in on |
-| `CMS_OAUTH_SCOPE` | Empty for a GitHub App, which is the recommended setup |
 | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | Your GitHub App's values. Set them in Vercel, never in the repository |
 
 ## Own the CMS and auth
 
 Nothing here depends on rolln or Elf Days once you take it.
 
-1. **Copy this folder into a repository in a GitHub organization you own.** Use a private one if drafts should stay private.
-2. **Create a GitHub App in that organization** with read and write access to Contents and Pull requests, and nothing else. Set its callback URL to `https://www.rmrp.org/api/callback/`, with the trailing slash. Let it be installed only on your account.
-3. **Install it on that one repository,** and have an owner confirm that no other repository is listed.
-4. **In Vercel,** set `CMS_REPO` to `your-org/your-repo`, `CMS_SIGN_IN` to `1`, and the App's client ID and a client secret. Leave `CMS_OAUTH_SCOPE` empty.
+1. **Copy this folder into a repository in a GitHub organization you own.** Use a private one if drafts should stay private. Every unpublished edit is a pull request, and on a public repository anyone can read it.
+2. **Create a GitHub App in that organization** with read and write access to Contents and Pull requests, and nothing else. Set its callback URL to exactly `https://www.rmrp.org/api/callback/`, with the trailing slash. The site sends that same address both times GitHub asks for it, so it must match to the letter. Let the App be installed only on your account. A classic OAuth app does not work here, on purpose: its token could reach every public repository an editor can write to.
+3. **Install it on that one repository,** and have an owner open the App's Configure page and confirm that no other repository is listed. Do it again after any change to the App or to who can edit. The site also refuses an editor whose sign-in reaches another repository, but it can't see one that the editor has no access to.
+4. **In Vercel,** set `CMS_REPO` to `your-org/your-repo`, `CMS_SIGN_IN` to `1`, and the App's client ID and a client secret.
 5. **Who can edit** is whoever can write to the repository. Ask each editor to turn on two-factor sign-in.
 6. **Protect the main branch** so a second person approves each change.
-7. **Put `/admin/` behind Vercel's Deployment Protection** or a firewall rule before real editing starts.
-8. **Test the first sign-in.** Sign-in has never run against GitHub, because the preview has no App and no repository. Save a draft as an editor, then check that an account without write access cannot save.
+7. **Protect the editor's pages on your own domain before real editing starts.** Cover all of it: `/admin`, `/admin/`, `/admin/config.yml`, and every file under `/admin/`. Vercel's standard Deployment Protection leaves production domains open, so it isn't enough by itself. Use a firewall rule on paths that start with `/admin` (for example, allow only your office's addresses), or a Vercel plan whose protection covers production domains. Then check twice: signed out, each of those addresses must be refused, and an editor must still get in.
+8. **Keep previews private.** In Vercel, turn on Deployment Protection for preview deployments. Each draft is a pull request, and each pull request can get a preview with its own address, even when the repository is private. Test it with a harmless draft: open its preview in a private window, where Vercel must ask you to sign in, then open it as someone who reviews drafts.
+9. **Test the first sign-in.** Sign-in has never run against GitHub, because the preview has no App and no repository. It was tested only against a stand-in. Save a draft as an editor, then check that an account without write access cannot save.
+
+On the preview, the editor is open to look at on purpose, so you can see what you would get. It can't sign anyone in or save anything. That is fine for a demo and not for your own domain, which is why step 7 comes first.
 
 Sign-in refuses to run on `*.elf.rolln.ai` and `*.vercel.app` (`/api/auth/` answers 503 there).
 
@@ -122,7 +132,14 @@ Do these in order, before rmrp.org points at this site.
 4. **Point both hostnames at Vercel,** with `www` as the main address, as it is today.
 5. **Run the check:** `node scripts/check-redirects.mjs https://www.rmrp.org`.
 6. **Submit `/sitemap-index.xml`** in Google Search Console.
-7. **Set up editor sign-in.**
+7. **Take `check-words` out of `pnpm build`** in `package.json` before your first edit. It holds each page to what rmrp.org said on December 16, 2026, so it would stop your own new words.
+8. **Set up editor sign-in,** with `/admin/` protected first ("Own the CMS and auth").
+
+Until then the preview is kept out of search engines two ways: a `noindex, nofollow` tag on every page, and the same two words in an `X-Robots-Tag` header on every answer this site gives. Three answers come from Vercel before the site is reached, so they differ. None of them serves a page:
+
+- The plain `http://` address answers with a 308 to `https://` and no robots header.
+- The editor's source map, `/admin/decap/decap-cms.js.map`, is blocked. It answers 403 with `noindex` alone. Keep the block.
+- A single deployment's own long address (`elf-rmrp-…-rolln.vercel.app`) answers with Vercel's team sign-in and `noindex` alone.
 
 ## Forms, embeds, and outside links
 
@@ -145,10 +162,10 @@ Nothing on the preview posts anywhere. Each form is a link to your own, named on
 | Newsletter flip books (Heyzine) | A plain list of 35 PDFs by year, edited in Settings | Move the PDFs (step 2) |
 | Annual report flip book (Heyzine) | A plain list of reports and tax returns, edited in Settings | Move the PDFs |
 | Mailing list flip book (Heyzine) | A link to your sign-up page | Needs a sign-up form |
-| Colorado Gives widget, `/donate/colorado-gives-day/` | Dropped. It was set up for 2023. The page keeps its words | Add a link to this year's page |
+| Colorado Gives widget, `/donate/colorado-gives-day/` | The widget was set up for 2023 and is not here. The page keeps its words, and its fundraiser button links to your Colorado Gives page | Check the fundraiser template, or link to this year's page |
 | Google Map, `/about/generalinformation/` | A link to the same place on Google Maps, beside the call-first instruction | Nothing to do |
 | Google Tag Manager, every page | Removed. No analytics of any kind | Your choice |
-| Gala tickets and gala sponsorship (OneCause) | Links | Change the address in `link-hosts.json` each year |
+| Gala tickets and gala sponsorship (OneCause) | Links | Change the address in `link-hosts.json` each year, and the event's file name if it changes |
 | Square store | Links to the store and its wish-list items | Nothing to do |
 | Wish-list shops: Amazon, Home Depot, Walmart, Chewy, RodentPro, Poudre Pet and Feed Supply, Hawker's Automotive, Lowe's, USPS, Layne Labs | Links | Nothing to do |
 | King Soopers and City Market rewards | Links | Nothing to do |
@@ -171,8 +188,9 @@ Nothing on the preview posts anywhere. Each form is a link to your own, named on
 - **Idea.** The approved concept, "Under the Cottonwood," sets your volunteer and her owl, cut along their own outline, under a Colorado cottonwood. People and birds come first, and the Raptor Hotline is never out of sight.
 - **Type.** Source Serif 4 Bold for headings echoes the bracketed serif in your wordmark. Its italic gives the headline's last line a turn, as the logo's tagline does. Open Sans, which you already use, sets everything else at 18px or more. Both are hosted here with their licenses.
 - **Color.** Every color comes from your logo's sky and foothills: deep blue for actions and links, ink for text, warm paper, and pale lavender fields. Pink appears only on the volunteer and donate buttons that sit on blue. Sky, lilac, iris, and rose are for leaves and never carry words. Each color has one job (`src/styles/tokens.css`).
-- **Layout.** One grid of twelve columns on every page. The hotline and Donate stay on screen on a phone at every scroll position. On a page about a raptor in distress, the number is the largest thing there and there is no artwork. The ambassadors are set like a field guide, by species.
-- **Motion.** One idea, twice, on the home page only: a bare cottonwood bough puts out leaves as you reach it, beside the rehabilitation photo and beside the owl in care. It stands for a second chance. With reduced motion both boughs are in full leaf. Nothing else on the site moves.
+- **Layout.** One grid of twelve columns on every page. The hotline, Donate, and "When to take action" stay on screen at every scroll position, on a phone and on a laptop. On a page about a raptor in distress, the number is the largest thing there and there is no artwork. The ambassadors are set like a field guide, by species. Inside, each heading, or your own photo, stands in the first four columns and stays there while its words scroll past in the rest. Where a page has nothing for the left side, its words sit in the middle.
+- **Motion.** One idea, once, on the home page: bare cottonwood twigs put out leaves as you scroll to them, beside the bandaged owl and "74 days of specialized medical care before release." They stand for a second chance. With reduced motion they are in full leaf. Nothing else on the site moves.
+- **Style board.** One idea fits and is used: the "ledger ladder" from Day 3's entry (`sites/efaa/docs/style-board-entry.md`, number 04). Gift amounts are rows, with the figure large on the left and a true, sourced line on the right, and no cards or icons. It suits you because you publish what each gift pays for ("$10 Monthly, Supports the first hour of critical care for one raptor"). The 1987 Club amounts and the four SOAR tiers are set that way. The rows can't be chosen here, because the gift form is on your own page. The shared `style-board/` folder that the build standard names isn't in this repository yet, so the entries of earlier days are the board.
 
 ## Suggested edits
 
@@ -268,7 +286,8 @@ Only dashes. This project uses no em dashes or spaced en dashes, so `docs/copy-c
 
 ## Judgment calls
 
-- **The base is the approved concept, ported, not redesigned.** Its two boughs stayed: one beside rehabilitation and one beside the owl in care.
+- **The base is the approved concept, ported, not redesigned.** Of its two branches, the one beside the owl in care stayed. The one by "Become a Volunteer" came out in review, because nothing there was about recovery and its leaves covered a photo.
+- **The photo beside "Become a Volunteer" shows a volunteer,** where the concept had a member of the staff. The Volunteer page opens on the volunteer from the home page.
 - **Your words were left alone,** slips included. The list is above, so you can decide.
 - **Sharon Green's comment** on a blog post is not used, since it was a comment and not a testimonial.
 - **The child with the coin jar** is not named, and the photo is described without saying who they are.
@@ -282,6 +301,7 @@ Only dashes. This project uses no em dashes or spaced en dashes, so `docs/copy-c
 | | rmrp.org, December 16, 2026 | This site |
 | --- | --- | --- |
 | Raptor Hotline on a phone | Two screens down, in pale lavender | On screen at every scroll position of every page |
+| "When to take action" on the home page | A "Click HERE!" line under four icon circles | In the header, on screen at every scroll position of every page |
 | Donate in the header | No | Yes, on every page |
 | Trackers | Google Tag Manager | None |
 | Embeds | Heyzine, Google Maps, Colorado Gives | None |

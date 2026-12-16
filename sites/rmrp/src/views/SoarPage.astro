@@ -1,0 +1,25 @@
+---
+// SOAR: the four levels, then the two ways to sponsor, then every bird by name.
+import { getCollection } from 'astro:content';
+import type { Section } from '../lib/md';
+import { arrow } from '../lib/md';
+import { resolve } from '../lib/links';
+import Soar from '../components/Soar.astro';
+import Row from '../components/Row.astro';
+interface Props { parts: Section[] }
+const { parts } = Astro.props;
+const [intro, ...rest] = parts;
+const birds = (await getCollection('ambassadors', (b) => b.data.sponsor && !!b.data.path)).sort((a, b) => a.data.order - b.data.order);
+---
+{intro && <div class="rows"><Row part={intro} first /></div>}
+<section class="part grid sponsor" id="levels"><Soar level="h2" /></section>
+<section class="part grid ways" id="sponsor">
+  <div class="way">
+    <h2><a class="button" href={resolve('form:soar-ambassador')}>Sponsor an Educational Ambassador<Fragment set:html={arrow} /></a></h2>
+    <ul class="names">{birds.map((b) => <li><a href={b.data.path}>{b.data.name}</a>, {b.data.species}</li>)}</ul>
+  </div>
+  <div class="way">
+    <h2><a class="button" href={resolve('form:soar-rehabilitation')}>Sponsor a Raptor in Rehabilitation<Fragment set:html={arrow} /></a></h2>
+    {rest.map((p) => <div class="prose"><Fragment set:html={p.html} /></div>)}
+  </div>
+</section>

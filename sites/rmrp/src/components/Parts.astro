@@ -1,0 +1,31 @@
+---
+// A page's text, one ruled row a section (Row.astro). What stands beside the
+// opening words, in this order: the page's own photo, its contents, or the
+// pages near it. Pages already linked in the text are not listed again.
+import Row from './Row.astro';
+import Near from './Near.astro';
+import type { Section } from '../lib/md';
+interface Props { parts: Section[]; near?: { heading: string; href?: string; links: { label: string; href: string }[] }; trim?: boolean }
+const parts = Astro.props.parts.filter((p) => p.heading || p.html.trim() || p.figures.length);
+const said = new Set(parts.flatMap((p) => [...`${p.heading ?? ''}${p.html}`.matchAll(/href="(\/[^"#]*)/g)].map((m) => m[1])));
+const left = (Astro.props.near?.links ?? []).filter((l) => !said.has(l.href));
+const near = left.length ? { ...Astro.props.near!, links: Astro.props.trim ? left : left.length < 2 ? left : Astro.props.near!.links } : undefined;
+const open = parts.length > 0 && !parts[0].heading && parts[0].html.trim() !== '' && parts[0].figures.length === 0;
+const headed = parts.filter((p) => p.heading && p.id);
+// A list of contents earns its place on a page with a lot to read, not on a short index.
+const contents = open && headed.length >= 4 && parts.map((p) => p.html).join('').replace(/<[^>]+>/g, '').length > 2000;
+// The list stands beside the words only when they are long enough to keep it company.
+const long = open && parts[0].html.replace(/<[^>]+>/g, '').length > 90 * (near?.links.length ?? 0);
+const beside = open && !contents && !!near && long;
+const plain = (h: string) => h.replace(/<\/?a[^>]*>/g, '');
+---
+{parts.length > 0 && <div class="rows">
+  {parts.map((p, i) => i === 0 && open ? (
+    <Row part={p} first middle>
+      {contents && <nav class="contents" aria-label="On this page"><ul>{headed.map((h) => <li><a href={`#${h.id}`} set:html={plain(h.heading!)} /></li>)}</ul></nav>}
+      {beside && <Near near={near!} side />}
+    </Row>
+  ) : <Row part={p} first={i === 0} middle />)}
+</div>}
+<slot />
+{!beside && near && <Near near={near} />}

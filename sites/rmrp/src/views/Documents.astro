@@ -1,0 +1,24 @@
+---
+// Newsletters and annual reports as plain lists of links to RMRP's own PDFs
+// (src/content/settings/documents.json).
+import type { CollectionEntry } from 'astro:content';
+import type { Section } from '../lib/md';
+import docs from '../content/settings/documents.json';
+import { mustBe } from '../lib/links';
+import Parts from '../components/Parts.astro';
+import Row from '../components/Row.astro';
+interface Props { page: CollectionEntry<'pages'>; parts: Section[]; near?: any }
+const { page, parts, near } = Astro.props;
+const lists = page.id === 'annual-report' ? [docs.reports, docs.returns] : [docs.newsletters];
+for (const l of lists) for (const d of l.files) mustBe('document', d.href, `settings/documents.json: ${d.label}`);
+// "2026 Fall Newsletter" reads as a year, then its issues.
+const byYear = (files: { label: string; href: string }[]) => { const m = new Map<string, typeof files>(); for (const f of files) { const y = /^\d{4}/.exec(f.label)?.[0] ?? ''; m.set(y, [...(m.get(y) ?? []), f]); } return [...m]; };
+---
+{parts[0] && <div class="rows"><Row part={parts[0]} first /></div>}
+{lists.map((l) => (
+  <section class:list={['part', 'grid', 'shelf', { single: l.files.every((f, i, a) => a.findIndex((x) => x.label.slice(0, 4) === f.label.slice(0, 4)) === i) }]}>
+    <h2>{l.heading}</h2>
+    <ul>{byYear(l.files).map(([, files]) => <li>{files.map((f) => <a href={f.href}>{f.label}<span class="kind"> (PDF)</span></a>)}</li>)}</ul>
+  </section>
+))}
+<Parts parts={parts.slice(1)} near={near} />

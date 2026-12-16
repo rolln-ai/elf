@@ -154,3 +154,14 @@ Haydn asked to "build Neon's concept with GPT's animations and illustrations," t
 - **Scroll before a full-page screenshot.** Lazy images below the fold show as empty boxes otherwise, which looks like a broken build.
 - **A new Vercel project needs its settings pulled before `vercel build`.** Moving the gallery to `elf-lapuente-concepts` failed with `project_settings_required` until `vercel pull --yes --environment production` ran after `vercel link`.
 
+
+## Day 16 (Rocky Mountain Raptor Program, December 16, 2026)
+
+Haydn picked GPT's "Under the Cottonwood" concept that morning and asked to "build it out fully and get it ready for release." It was the first single-concept build since Day 13, and the largest site so far: 478 old paths from a WordPress sitemap.
+
+- **A builder "fixes" typos even when the brief says not to.** The build corrected about 20 of RMRP's slips, and some corrections changed facts: an application email became the general inbox, and a board line was dropped. The design review filed it as high. The fix put RMRP's words back, and `copy-check` now compares page text against the crawl. Every build brief should ask for that check from the start.
+- **A big WordPress site needs image fetching in scope.** The brief's photo set (63 images) covered the home page and main sections, but not 20-odd ambassador biographies, staff pages, and 75 posts. The build brief allowed plain GETs of image files listed in `_images.json`, and nothing else. Name that exception up front.
+- **Old event and archive URLs can be 410.** The 117 past calendar events and the tag, media, and author archives became 410 with reasons, and only two event addresses RMRP still reuses got a 301. A 410 with a reason in the map passes the "no lost paths" rule. A redirect to `/events/` for every old event would not.
+- **Phones need the advice link, not only the phone number.** The sticky hotline and Donate bar passed `check-call`, but "When to take action" scrolled away. The check now requires both.
+- **Test the owner's build command, not just the release script.** HANDOFF's `pnpm build` skipped the step that writes the redirect and 410 routes. The release script ran it, so the live site was fine. Days 14 and 15 carry the same command and haven't been retested.
+- **Card HTML needs `<meta charset="utf-8">`.** Without it the middle dot in "Elf Days 16 · elf.rolln.ai" rendered as "Â·".

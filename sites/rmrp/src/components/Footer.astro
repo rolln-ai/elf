@@ -1,0 +1,40 @@
+---
+import Photo from './Photo.astro';
+import note from '../lib/demo-note.json';
+import { site, footerCols, tel, mail, indexable } from '../lib/site';
+import home from '../content/settings/home.json';
+interface Props { home?: boolean }
+const isHome = Astro.props.home;
+const social: [string, string][] = [['Facebook', site.social.facebook], ['Instagram', site.social.instagram], ['TikTok', site.social.tiktok], ['YouTube', site.social.youtube], ['LinkedIn', site.social.linkedin]];
+---
+<footer class:list={['site-footer', 'grid', { home: isHome }]}>
+  <div class="contacts">
+    <a class="brand" href="/"><Photo src="/photos/logo.png" alt="Rocky Mountain Raptor Program home" sizes="215px" max={480} /></a>
+    <a href="/contact-us/">Contact Us</a>
+    <a href={tel(site.hotline)}>Raptor Hotline {site.hotline}</a>
+    <a href={tel(site.office)}>Office {site.office}</a>
+    <a href={mail(site.email)}>{site.email}</a>
+  </div>
+  {isHome ? (
+    <div class="land" id="land">
+      <h2>{home.land.heading}</h2>
+      {home.land.paragraphs.map((p) => <p>{p}</p>)}
+    </div>
+  ) : (
+    <div class="index">
+      {footerCols.map((c) => (
+        <nav aria-label={c.heading}>
+          <h2>{c.heading}</h2>
+          <ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </nav>
+      ))}
+      <p class="social">{social.map(([label, href]) => <a href={href}>{label}</a>)}<a href="/#land">{home.land.heading}</a></p>
+    </div>
+  )}
+  {!indexable && (
+    <div class="preview" id="about-preview">
+      <h2>About this preview</h2>
+      <p>A volunteer-built concept for {note.org}, not their official site, which is <a href={note.officialUrl}>{note.officialLabel}</a>. <a href={note.repoUrl}>The code is on GitHub</a>. If you’d like help with it, write to me at <a href={`mailto:${note.helpEmail}`}>{note.helpEmail}</a>. <a href={note.seriesUrl}>{note.seriesText}</a></p>
+    </div>
+  )}
+</footer>

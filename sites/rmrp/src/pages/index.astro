@@ -1,0 +1,130 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Cottonwood from '../components/Cottonwood.astro';
+import Photo from '../components/Photo.astro';
+import home from '../content/settings/home.json';
+import giving from '../content/settings/giving.json';
+import { advice } from '../lib/site';
+import { ticketsFor } from '../lib/links';
+import { weekday, hours } from '../lib/when';
+const events = (await getCollection('events')).filter((e) => e.data.home).sort((a, b) => a.data.start.localeCompare(b.data.start));
+---
+<Base title={home.title} description={home.description} home>
+  <Cottonwood />
+  <section class="hero grid">
+    <div class="tree">
+      <svg class="canopy" viewBox="0 0 950 800" aria-hidden="true">
+        <use href="#bough" transform="translate(265 -124) rotate(9) scale(1.09)" class="mist"/>
+        <use href="#bough" transform="translate(-65 -218) rotate(23) scale(1.36 1.19)" class="lilac"/>
+        <use href="#bough" transform="translate(-110 -67) rotate(-7) scale(1.24)" class="iris"/>
+        <use href="#bough" transform="translate(196 550) rotate(-20) scale(.75)" class="mist"/>
+        <use href="#bough" transform="translate(121 474) rotate(9) scale(1.22)" class="lilac"/>
+        <use href="#bough" transform="translate(267 593) rotate(3) scale(1.02)" class="iris"/>
+      </svg>
+      <Photo class="portrait" priority src="/photos/people-volunteer-lauren-cedar-screech-owl.webp" alt="A smiling volunteer in a teal fleece holds a red-phase eastern screech owl on her glove." sizes="(min-width: 721px) 58vw, 104vw" />
+      <svg class="roots" viewBox="0 0 640 340" aria-hidden="true">
+        <use href="#bough" transform="translate(-54 90) rotate(-12) scale(.85)" class="shadow"/>
+        <use href="#bough" transform="translate(-196 -45) rotate(25) scale(1.09)" class="sky"/>
+        <use href="#bough" transform="translate(-100 94) rotate(9) scale(.78)" class="rose"/>
+      </svg>
+    </div>
+    <div class="headline">
+      <h1>{home.headline.map((l) => <>{l}<br /></>)}<em>{home.headlineSlant}</em></h1>
+      <p>{home.lead}</p>
+      <div class="guidance">
+        <strong aria-hidden="true">Raptor in distress?</strong>
+        <a class="more" href={advice.href}><span class="sr-only">Raptor in distress? </span>{advice.label}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="soon grid" data-events>
+    <h2>{home.events.heading}</h2>
+    <ul>
+      {events.map(({ id, data: e }) => (
+        <li data-event data-until={e.end}>
+          <div>
+            <h3><a href="/events/">{e.title}</a></h3>
+            <p><time datetime={e.start}>{weekday(e.start)}, {hours(e.start, e.end)}</time><br />{e.where}</p>
+          </div>
+          {e.tickets && <a class="more" href={ticketsFor(id, e.tickets)} data-tickets={id}><span>{e.ticketsLabel}<span class="sr-only">: {e.title}</span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="care grid">
+    <div class="copy">
+      <h2>{home.volunteer.heading}</h2>
+      <p>{home.volunteer.text}</p>
+      <p>{home.volunteer.note}</p>
+      <div class="links">
+        <a class="button" href="/volunteer/">{home.volunteer.button}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="more" href="/rehabilitation/">Rehabilitation</a>
+      </div>
+    </div>
+    <div class="at-work">
+      <Photo src="/photos/people-volunteer-cleaning-enclosure.webp" alt="A volunteer in a gray shirt cleans a gravel-floored enclosure while a great horned owl watches from a high perch." sizes="(min-width: 721px) 38vw, 88vw" />
+    </div>
+  </section>
+
+  <section class="education grid">
+    <div class="album">
+      <fieldset>
+        <legend class="sr-only">Tycho</legend>
+        <input type="radio" name="tycho" id="young" />
+        <label for="young">{home.ambassadors.youngCaption}</label>
+        <input type="radio" name="tycho" id="adult" checked />
+        <label for="adult">{home.ambassadors.adultCaption}</label>
+        <div class="pictures">
+          <Photo class="young" src="/photos/bird-eastern-screech-owlet-tycho.webp" alt="Tycho as a fledgling perched on a pink towel." sizes="(min-width: 721px) 38vw, 88vw" />
+          <Photo class="adult" src="/photos/bird-eastern-screech-owl-tycho.webp" alt="Tycho as an adult eastern screech owl, with gray plumage that blends into the wood behind him." sizes="(min-width: 721px) 38vw, 88vw" />
+        </div>
+      </fieldset>
+    </div>
+    <div class="copy">
+      <h2>{home.ambassadors.heading}</h2>
+      <p>{home.ambassadors.text}</p>
+      <p>{home.ambassadors.bird}</p>
+      <div class="links">
+        <a class="more" href="/education/educational-ambassadors/eastern-screech-owl-tycho/">{home.ambassadors.meet}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="more" href="/contact-us/educational-program-information-request/">{home.ambassadors.request}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="gift grid">
+    <div class="copy">
+      <h2>{home.giving.heading}</h2>
+      <p>{home.giving.text}</p>
+      <dl class="amounts">
+        {giving.monthly.map((m) => <><dt>{m.amount} Monthly</dt><dd>{m.does[0]}</dd></>)}
+      </dl>
+      <div class="links">
+        <a class="button" href="/donate/the-1987-club/">{home.giving.button}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="patient">
+      <svg class="twigs" viewBox="0 0 750 675" aria-hidden="true">
+        <use href="#bough" transform="translate(800 506) rotate(-117) scale(1.08)" class="iris"/>
+        <use href="#bough" transform="translate(-37 538) rotate(-50) scale(1)" class="lilac"/>
+        <use href="#bough" transform="translate(517 680) rotate(-56) scale(1.15)" class="sky"/>
+      </svg>
+      <Photo src="/photos/rehab-great-horned-owl-bandaged.webp" alt="A great horned owl in critical care with a bandage around its wing." sizes="(min-width: 721px) 50vw, 92vw" />
+    </div>
+  </section>
+
+  <section class="also grid">
+    <div>
+      <h2>{home.giving.soarHeading}</h2>
+      <p>{home.giving.soarText}</p>
+      <a class="more" href="/soar-program/">{home.giving.soarLink}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div>
+      <h2>{home.giving.wishHeading}</h2>
+      <p>{home.giving.wishText}</p>
+      <a class="more" href="/donate/wish-list/">{home.giving.wishLink}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </section>
+</Base>

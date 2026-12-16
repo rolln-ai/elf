@@ -1,0 +1,38 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import Parts from '../components/Parts.astro';
+import Urgent from './Urgent.astro';
+import Ambassadors from './Ambassadors.astro';
+import People from './People.astro';
+import NewsIndex from './NewsIndex.astro';
+import Events from './Events.astro';
+import Club from './Club.astro';
+import SoarPage from './SoarPage.astro';
+import WishList from './WishList.astro';
+import Documents from './Documents.astro';
+import Index from './Index.astro';
+import Sponsors from '../components/Sponsors.astro';
+import { around } from '../lib/tree';
+import { sections, facts } from '../lib/md';
+import { site } from '../lib/site';
+interface Props { page: CollectionEntry<'pages'> }
+const { page } = Astro.props;
+const p = page.data;
+const here = `pages/${page.id}`;
+const { crumb, near } = await around(page);
+const parts = await sections(page.body ?? '', here);
+// Where money goes is never typed into a page: the button comes from the pinned setting.
+const actions = [...(p.donate ? [{ label: 'Donate', href: site.links.donate, style: 'button' as const }] : []), ...p.actions];
+const own = { ambassadors: Ambassadors, memorial: Ambassadors, people: People, news: NewsIndex, events: Events, club: Club, soar: SoarPage, wishlist: WishList, documents: Documents, index: Index } as Record<string, any>;
+const View = own[p.layout];
+---
+<Base title={p.title} description={facts(p.description, here)}>
+  {p.layout === 'urgent' ? <Urgent page={page} parts={parts} /> : (
+    <article class={`page at-${p.layout}`}>
+      <Title title={p.heading ?? p.title} lead={p.lead} crumb={crumb} where={here} photo={p.photo} photoAlt={p.photoAlt} photoPos={p.photoPos} natural={p.photoNatural} caption={p.caption} actions={actions} />
+      {View ? <View page={page} parts={parts} near={near} /> : <Parts parts={parts} near={near}>{p.sponsors.length > 0 && <Sponsors levels={p.sponsors} where={here} />}</Parts>}
+    </article>
+  )}
+</Base>

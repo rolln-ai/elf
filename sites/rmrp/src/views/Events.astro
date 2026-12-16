@@ -1,0 +1,32 @@
+---
+// Upcoming events, each until it ends. A past event leaves the page by itself.
+import { getCollection } from 'astro:content';
+import type { Section } from '../lib/md';
+import { sections, slug, arrow } from '../lib/md';
+import Photo from '../components/Photo.astro';
+import { resolve, ticketsFor } from '../lib/links';
+import { weekday, hours } from '../lib/when';
+import { site } from '../lib/site';
+import Row from '../components/Row.astro';
+interface Props { parts: Section[] }
+const { parts } = Astro.props;
+const events = await Promise.all((await getCollection('events')).sort((a, b) => a.data.start.localeCompare(b.data.start)).map(async (e) => ({ ...e.data, id: e.id, html: (await sections(e.body ?? '', `events/${e.id}`)).map((s) => `${s.heading ? `<h3>${s.heading}</h3>` : ''}${s.html}`).join('') })));
+---
+<div class="agenda" data-events>
+  {events.map((e) => (
+    <section class="event grid" id={slug(e.title)} data-event data-until={e.end}>
+      <div class="when">
+        <h2>{e.title}</h2>
+        <p><time datetime={e.start}>{weekday(e.start)}<br />{hours(e.start, e.end)}</time></p>
+        {e.where && <p>{e.where}</p>}
+        <p class="actions-row">
+          {e.tickets && <a class="button" href={ticketsFor(e.id, e.tickets)} data-tickets={e.id}><span>{e.ticketsLabel}</span><Fragment set:html={arrow} /></a>}
+          {e.more && <a class="more" href={resolve(e.more)}>{e.moreLabel ?? e.title}<Fragment set:html={arrow} /></a>}
+        </p>
+      </div>
+      <div class="prose">{e.photo && <div class="event-photo"><Photo src={e.photo} alt={e.photoAlt ?? ''} sizes="(min-width: 721px) 46vw, 88vw" /></div>}<Fragment set:html={e.html} /></div>
+    </section>
+  ))}
+  <div class="part grid" data-none hidden><div class="prose"><p><a href={site.social.facebook}>Facebook</a> · <a href="/contact-us/">Contact Us</a></p></div></div>
+</div>
+{parts.length > 0 && <div class="rows">{parts.map((p) => <Row part={p} />)}</div>}

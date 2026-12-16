@@ -1,0 +1,16 @@
+---
+// The address is wrong. The hotline is in the header, and the advice is first here.
+import Base from '../layouts/Base.astro';
+import { advice } from '../lib/site';
+const arrow = '<svg aria-hidden="true"><use href="#arrow"/></svg>';
+---
+<Base title="Page not found" description="This page isn’t here." noindex noCanonical>
+  <div class="title-field grid lost">
+    <h1>Page not found</h1>
+    <div class="actions-row">
+      <a class="button" href={advice.href}>{advice.label}<Fragment set:html={arrow} /></a>
+      <a class="more" href="/">Home</a>
+      <a class="more" href="/contact-us/">Contact Us</a>
+    </div>
+  </div>
+</Base>

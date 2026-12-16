@@ -1,0 +1,16 @@
+---
+// The four SOAR levels, one ruled row each: the amount and RMRP's name for it at
+// left, and what it brings at right, from src/content/settings/giving.json. What
+// every level brings is said once, in a last row under all four amounts.
+import giving from '../content/settings/giving.json';
+interface Props { level?: 'h2' | 'h3' }
+const { level: H = 'h3' } = Astro.props;
+const all = giving.soar;
+const every = all[0].gets.filter((g) => all.every((s) => s.gets.includes(g)));
+const own = (s: (typeof all)[number]) => s.gets.filter((g) => !every.includes(g));
+const amounts = new Intl.ListFormat('en', { type: 'conjunction' }).format(all.map((s) => s.amount));
+---
+<div class="levels">
+  {all.map((s) => <section class="level"><H><strong>{s.amount}</strong> {s.name}</H><ul>{own(s).map((g) => <li>{g}</li>)}</ul></section>)}
+  {every.length > 0 && <section class="level every"><H>{amounts}</H><ul>{every.map((g) => <li>{g}</li>)}</ul></section>}
+</div>

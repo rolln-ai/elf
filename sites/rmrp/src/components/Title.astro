@@ -1,0 +1,28 @@
+---
+// The top of every inner page: where you are, the title, and one of RMRP's
+// photos. On phones the photo comes first, then the words.
+import { line, arrow } from '../lib/md';
+import { picture, photo as find } from '../lib/photos';
+import { resolve } from '../lib/links';
+interface Props {
+  title: string; crumb?: { label: string; href: string }; lead?: string; sub?: string; where: string;
+  photo?: string; photoAlt?: string; photoPos?: string; cutout?: boolean; natural?: boolean; caption?: string; tall?: boolean;
+  actions?: { label: string; href: string; style: 'button' | 'link' }[];
+}
+const { title, crumb, lead, sub, where, photo, photoAlt = '', photoPos, cutout, natural, caption, tall, actions = [] } = Astro.props;
+const size = photo ? find(photo, where) : null;
+// A small photo is shown at its own size instead of stretched.
+const small = natural || (!!size && !cutout && size.width < 640);
+const html = photo ? await picture({ src: photo, alt: photoAlt, priority: true, pos: photoPos, where, sizes: small ? `(min-width: 1001px) ${Math.min(size!.width, 560)}px, 88vw` : '(min-width: 721px) 52vw, 100vw' }) : '';
+---
+<div class:list={['title-field', 'grid', { pictured: photo, cutout, small, tall }]}>
+  {crumb && <p class="crumb"><a href={crumb.href}>{crumb.label}</a></p>}
+  <div class="title-copy">
+    <h1 set:html={line(title, where).replace(/(\w)\/(?=\w)/g, '$1/<wbr>')} />
+    {sub && <p class="sub" set:html={line(sub, where)} />}
+    {lead && <p class="lead" set:html={line(lead, where)} />}
+    {actions.length > 0 && <p class="actions-row">{actions.map((a) => a.style === 'button' ? <a class="button" href={resolve(a.href)}>{a.label}<Fragment set:html={arrow} /></a> : <a class="more" href={resolve(a.href)}>{a.label}</a>)}</p>}
+    <slot />
+  </div>
+  {photo && <figure class="title-photo" style={small ? `--w:${size!.width}px` : undefined}><Fragment set:html={html} />{caption && <figcaption set:html={line(caption, where)} />}</figure>}
+</div>

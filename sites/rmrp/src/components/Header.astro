@@ -1,0 +1,30 @@
+---
+// The concept's header. The hotline, "When to take action," and Donate are on
+// screen at every scroll position: in the sticky header on a wide screen, and on
+// phones in a blue bar with the advice in a slim line right under it, while the
+// logo, Volunteer, and the menu stay at the top of the page.
+import { picture } from '../lib/photos';
+import { site, nav, menuMore, tel, advice } from '../lib/site';
+const path = Astro.url.pathname;
+const here = (href: string) => (href === path ? 'page' : undefined);
+const logo = await picture({ src: '/photos/logo.png', alt: 'Rocky Mountain Raptor Program home', sizes: '184px', max: 480, priority: false });
+const eager = logo.replace('loading="lazy"', '');
+---
+<header class="site-header">
+  <div class="grid bar">
+    <a href="/" class="brand" aria-current={here('/')} set:html={eager} />
+    <a class="volunteer" href="/volunteer/" aria-current={here('/volunteer/')}>Volunteer</a>
+    <button type="button" id="menu" hidden aria-controls="nav" aria-expanded="false" aria-label="Menu">
+      <svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><path d="M1 5h28M1 13h28M1 21h28" stroke="currentColor" stroke-width="2.5"/></svg>
+    </button>
+    <nav aria-label="Main" id="nav">
+      {nav.map((l) => <a href={l.href} aria-current={here(l.href)}>{l.label}</a>)}
+      {menuMore.map((l) => <a class="more-nav" href={l.href} aria-current={here(l.href)}>{l.label}</a>)}
+    </nav>
+    <div class="actions">
+      <a class="phone" href={tel(site.hotline)}><svg aria-hidden="true"><use href="#phone"/></svg><span>Raptor Hotline<strong>{site.hotline}</strong></span></a>
+      <a class="act" href={advice.href} aria-current={here(advice.href)}><span class="sr-only">Raptor in distress? </span>{advice.label}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="button donate" href={site.links.donate}><svg aria-hidden="true"><use href="#heart"/></svg>Donate</a>
+    </div>
+  </div>
+</header>

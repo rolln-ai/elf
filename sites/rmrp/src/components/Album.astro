@@ -1,0 +1,18 @@
+---
+// The concept's pair of photos: native radio buttons, one frame, and nothing that moves by itself.
+import Photo from './Photo.astro';
+interface Shot { photo: string; alt: string; caption?: string }
+interface Props { name: string; first: Shot; adult: Shot }
+const { name, first, adult } = Astro.props;
+---
+<div class="album">
+  <fieldset>
+    <legend class="sr-only">{name}</legend>
+    <input type="radio" name="album" id="young" /><label for="young">{first.caption}</label>
+    <input type="radio" name="album" id="adult" checked /><label for="adult">{adult.caption}</label>
+    <div class="pictures">
+      <Photo class="young" src={first.photo} alt={first.alt} sizes="(min-width: 721px) 38vw, 88vw" />
+      <Photo class="adult" src={adult.photo} alt={adult.alt} sizes="(min-width: 721px) 38vw, 88vw" />
+    </div>
+  </fieldset>
+</div>

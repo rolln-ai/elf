@@ -1,0 +1,9 @@
+---
+// A section's front page: its text, then one ruled row per topic, the topic at
+// left and what RMRP says about it at right (Row.astro).
+import type { Section } from '../lib/md';
+import Parts from '../components/Parts.astro';
+interface Props { parts: Section[]; near?: { heading: string; links: { label: string; href: string }[] } }
+const { parts, near } = Astro.props;
+---
+<Parts parts={parts} near={near} trim />

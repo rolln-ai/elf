@@ -1,0 +1,35 @@
+---
+// A raptor in distress: the hotline first, then the call, then the photo. No
+// artwork. The words before the first "##" sit beside the number.
+import type { CollectionEntry } from 'astro:content';
+import type { Section } from '../lib/md';
+import { line } from '../lib/md';
+import Row from '../components/Row.astro';
+import Near from '../components/Near.astro';
+import { site, tel } from '../lib/site';
+import { around } from '../lib/tree';
+interface Props { page: CollectionEntry<'pages'>; parts: Section[] }
+const { page, parts } = Astro.props;
+const p = page.data;
+const here = `pages/${page.id}`;
+const main = '/raptoremergency/';
+const { near } = await around(page);
+const intro = parts[0] && !parts[0].heading ? parts[0] : undefined;
+const rest = intro ? parts.slice(1) : parts;
+const pair = p.sideBySide ? rest.slice(0, 2) : [];
+const after = rest.slice(pair.length);
+const others = p.path !== main && near?.links.length ? near : undefined;
+---
+<article class="urgent">
+  <header class="call grid">
+    {p.path !== main && <p class="crumb"><a href={main}>{near?.heading ?? p.title}</a></p>}
+    <div class="call-copy">
+      <h1 set:html={line(p.heading ?? p.title, here)} />
+      <p class="number"><a href={tel(site.hotline)}><span>Raptor Hotline</span> <strong>{site.hotline}</strong></a></p>
+    </div>
+    {intro && <div class="call-steps prose"><Fragment set:html={intro.html} /></div>}
+  </header>
+  {pair.length > 0 && <div class="pair grid">{pair.map((s) => <section class="prose"><h2 id={s.id} set:html={s.heading} /><Fragment set:html={s.html} /></section>)}</div>}
+  <div class="rows">{after.map((s, i) => <Row part={s} first={i === 0} />)}</div>
+  {others && <Near near={others} />}
+</article>

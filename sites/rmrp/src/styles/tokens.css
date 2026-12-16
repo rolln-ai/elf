@@ -1,0 +1,44 @@
+/* The palette, from RMRP's logo (the approved concept, "Under the Cottonwood").
+   First the colors, then the roles. Components use roles only; each role has
+   one job. scripts/contrast.mjs checks every pair on every build. */
+:root {
+  --ink: #13243c;
+  --foothill: #005890;
+  --cream: #fffdf8;
+  --white: #ffffff;
+  --lavender: #eee8f8;
+  --rose: #f098a0;
+  --sky: #779fc6;
+  --lilac: #be9ae2;
+  --iris: #9688c0;
+  --mist: #d5c9eb;
+
+  --text: var(--ink); /* Body text and headings */
+  --link: var(--foothill); /* Text links and the slanted clause of a heading */
+  --ground: var(--cream); /* The page */
+  --ground-haze: var(--lavender); /* The title field, and the field behind the two cutouts */
+  --ground-blue: var(--foothill); /* The volunteer invitation, urgent instructions, and the phone bar */
+  --text-on-blue: var(--white); /* Words on the blue ground */
+  --action: var(--foothill); /* Buttons, Donate above all */
+  --action-text: var(--white); /* Their labels */
+  --action-hover: var(--ink); /* A button under the pointer */
+  --invite: var(--rose); /* The button on the blue ground */
+  --invite-text: var(--ink); /* Its label */
+  --invite-hover: var(--cream); /* That button under the pointer */
+  --rule: var(--iris); /* Lines between rows and sections */
+  --focus-inner: var(--white); /* Inner focus ring */
+  --focus-outer: var(--ink); /* Outer focus ring */
+  --art-sky: var(--sky); /* Cottonwood */
+  --art-lilac: var(--lilac); /* Cottonwood */
+  --art-iris: var(--iris); /* Cottonwood */
+  --art-rose: var(--rose); /* Cottonwood */
+  --art-mist: var(--mist); /* Cottonwood, farthest back */
+  --art-ink: var(--ink); /* Cottonwood, nearest */
+}
+@media (prefers-contrast: more) {
+  :root {
+    --ink: #08121f;
+    --foothill: #003c64;
+    --iris: #5a4a8c;
+  }
+}

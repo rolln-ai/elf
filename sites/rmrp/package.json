@@ -1,0 +1,56 @@
+{
+  "name": "rmrp-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.2",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/check-secrets.mjs && node scripts/contrast.mjs && node scripts/check-uploads.mjs && node scripts/check-guards.mjs && node scripts/check-vendor.mjs && node scripts/check-map.mjs && node scripts/check-words.mjs && astro build && node scripts/finalize-output.mjs && node scripts/check-cms.mjs && node scripts/copy-check.mjs && node scripts/check-labels.mjs && node scripts/check-links.mjs",
+    "preview": "astro preview",
+    "serve": "node scripts/serve.mjs",
+    "contrast": "node scripts/contrast.mjs",
+    "redirects": "node scripts/redirects.mjs",
+    "check:map": "node scripts/check-map.mjs",
+    "check:redirects": "node scripts/check-redirects.mjs",
+    "check:copy": "node scripts/copy-check.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "check:guards": "node scripts/check-guards.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "check:cms": "node scripts/check-cms.mjs",
+    "check:overflow": "node scripts/check-overflow.mjs",
+    "check:edges": "node scripts/check-edges.mjs",
+    "check:headings": "node scripts/check-headings.mjs",
+    "check:dates": "node scripts/check-dates.mjs",
+    "check:focus": "node scripts/check-focus.mjs",
+    "check:overlap": "node scripts/check-overlap.mjs",
+    "check:call": "node scripts/check-call.mjs",
+    "check:right": "node scripts/check-right.mjs",
+    "check:type": "node scripts/check-type.mjs",
+    "check:words": "node scripts/check-words.mjs",
+    "check:labels": "node scripts/check-labels.mjs",
+    "check:motion": "node scripts/check-motion.mjs",
+    "check:vendor": "node scripts/check-vendor.mjs",
+    "check:axe": "node scripts/axe.mjs",
+    "release": "node scripts/release.mjs",
+    "words": "node scripts/words.mjs",
+    "og": "node scripts/og.mjs",
+    "icons": "node scripts/icons.mjs",
+    "paths": "node scripts/paths.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.6",
+    "@astrojs/vercel": "11.0.22",
+    "astro": "7.4.13",
+    "marked": "17.0.1"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "@vercel/routing-utils": "6.6.2",
+    "sharp": "0.35.6",
+    "yaml": "2.9.1"
+  }
+}

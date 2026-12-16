@@ -1,0 +1,13 @@
+---
+// Sponsor logos by level, each at an even weight on the page's own ground.
+import { picture, photo as find } from '../lib/photos';
+interface Logo { photo: string; alt: string; href?: string }
+interface Props { levels: { level: string; logos: Logo[] }[]; where: string }
+const { levels, where } = Astro.props;
+// Even weight: a wide logo runs shorter than a square one, and none is stretched past its own size.
+const size = (src: string) => { const i = find(src, where), r = i.width / i.height; return Math.round(Math.min(i.width, Math.sqrt(19000 * r), 300)); };
+const rows = await Promise.all(levels.map(async (l) => ({ ...l, logos: await Promise.all(l.logos.map(async (g) => ({ ...g, w: size(g.photo), html: await picture({ src: g.photo, alt: g.alt, sizes: `${size(g.photo)}px`, where, max: 900 }) }))) })));
+---
+<div class="sponsors part grid">
+  <dl>{rows.map((l) => <div><dt>{l.level}</dt><dd>{l.logos.map((g) => g.href ? <a href={g.href} style={`--w:${g.w}px`} set:html={g.html} /> : <span style={`--w:${g.w}px`} set:html={g.html} />)}</dd></div>)}</dl>
+</div>

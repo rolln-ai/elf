@@ -7,3 +7,17 @@ Fable's version is the base. Its idea stays: ESC's people and instruments stand 
 - **The 300.** Seven shallow rows of concert-hall seats with two aisles (twelve rows on phones). Every row mixes the colors, and no three neighbors match, so it reads as seats filling and not as the first screen's rings. The sentence stands in front of the first row, over the real orchestra.
 - **Cut.** The burst-shirt photo and its copy, the second pair of interest-form links, the list of instruments, the film row, and the volunteers' group photo. The film is still linked from Social Media. It is not a caption on the orchestra photo, because that photo is a winter concert and not Red Rocks.
 - **Close.** One big line, ESC's question, and two links, running into the footer.
+
+## After GPT's critique
+
+GPT reviewed the blend (`critique-gpt.md`). All ten findings were applied:
+- the events list aligns to the top, so its rows can't drop out of view
+- the violin and viola stand earlier
+- on phones the orchestra comes first, then its seats and the sentence, and from 600 to 899px the wide seats show
+- the ensemble crescendo tops out at 5rem
+- the giving photo is cropped tighter
+- the giving circles are one size, with the amounts on the right
+- the boys keep the copy's margins on phones
+- the white between the ensembles and Early Childhood is tighter
+- the close names a real job, "Craft Paper Violins for our Youngest Students"
+- the wide seat drawing no longer clips two strokes

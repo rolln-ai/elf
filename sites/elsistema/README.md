@@ -1,6 +1,6 @@
 # El Sistema Colorado
 
-A rebuild of [elsistemacolorado.org](https://www.elsistemacolorado.org/) for El Sistema Colorado, a free after school string orchestra and music education program in Denver. Elf Days, Day 17. It was built as a gift, with their own words and photos: Fable's concept, "Three Hundred Strokes", with the instrument stage from Opus's "Bigger Than They Are" and the first screen from GPT's "Concert Tees", its burst drawn in Fable's strokes.
+A rebuild of [elsistemacolorado.org](https://www.elsistemacolorado.org/) for El Sistema Colorado, a free after school string orchestra and music education program in Denver. Elf Days, Day 17. It was built as a gift, with their own words and photos: Fable's concept, "Three Hundred Strokes", with the instrument stage from Opus's "Bigger Than They Are" and the first screen from GPT's "Concert Tees", its burst drawn in Fable's strokes. The home page below it is a blend of Fable's and GPT's redesigns (`docs/home-redesign/`).
 
 - Preview: https://elsistema.elf.rolln.ai/ (noindexed)
 - Handoff notes for El Sistema Colorado: [HANDOFF.md](HANDOFF.md)
@@ -16,7 +16,7 @@ The URL map has 281 rows: 33 kept, 5 new, 13 moved with one 301, and 230 gone (4
 | `src/pages/` | One file per page, the past and coming events, the 404 and 410 pages, the editor at `/admin`, and two sign-in functions |
 | `src/components/` | `Stage` is the instruments, `Three` is the 300 strokes, `Lineup` is staff, faculty, and board, and `Dates` is the coming events |
 | `src/content/` | What editors change: `pages/` (one JSON file per page), `events/` (13), `people/` (20), and `settings/` |
-| `src/styles/` | `tokens.css` holds every color and the jobs each ground gives it. `global.css` is the shared system, the home page, and both motions. `inner.css` is the rest |
+| `src/styles/` | `tokens.css` holds every color and the jobs each ground gives it. `global.css` is the shared system, the first screen, and both motions. `home.css` is the home page below it. `inner.css` is the rest |
 | `src/drawings/`, `tools/` | The drawings, and the scripts that make them. `tools/strokes.mjs` stops if a count is not exactly 300. `tools/instruments.mjs` draws the four instruments at true size |
 | `public/js/site.js` | The phone menu, and events that leave the page when they end, Denver time |
 | `src/lib/link-hosts.json`, `src/lib/links.ts` | Where a link may go. Donate is pinned, seven more links are fixed to their own pages, and each form link's words go to its one address |
@@ -55,7 +55,7 @@ These use the Playwright install at the repo root. Start the built site with `pn
 | `node scripts/check-dates.mjs` | Events leave by date, `?date=` works on preview hosts only, and the menu works from the keyboard and without JavaScript | Pass |
 | `node scripts/check-cms.mjs --browser http://localhost:41162` | The editor loads its settings | Pass |
 | `node scripts/check-redirects.mjs https://elsistema.elf.rolln.ai` | Every row of the URL map on a live host. Writes `docs/redirect-check.md` | See that file |
-| `node scripts/words.mjs /` | Visible words on the home page | 449, with the preview note |
+| `node scripts/words.mjs /` | Visible words on the home page | 354, with the preview note |
 
 Phones were emulated in Chrome. Nothing was tested on a physical phone, in Safari, or in Firefox.
 

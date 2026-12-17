@@ -173,11 +173,13 @@ Nothing on the preview posts anywhere, and nothing from another site is embedded
 
 ## Brand rationale
 
-Haydn chose a blend: "build Fable's concept with Opus's instrument stage." After seeing it, he found the jump from Fable's first screen into the full-width rehearsal photo "harsh and strange," and asked for GPT's first screen "but without the multicolor" burst. Then he missed "the fun background illustration behind the girl," so the burst came back behind her, and only behind her.
+Haydn chose a blend: "build Fable's concept with Opus's instrument stage." After seeing it, he found the jump from Fable's first screen into the full-width rehearsal photo "harsh and strange," and asked for GPT's first screen "but without the multicolor" burst. Then he missed "the fun background illustration behind the girl," so the burst came back behind her, and only behind her. Last, he found everything below the first screen "AI sloppy." Fable and GPT each redesigned it, the two were blended on Fable's base, and GPT critiqued the blend before it shipped. The briefs, both versions, the blend, and the critique are in `docs/home-redesign/`.
 
 **From GPT's concept, "Concert Tees":** the first screen only. Your own cutout of a young violinist (from your Colorado Gives Day page) stands on the black of the shirt at the right, cut off by the section's foot, with the headline, the Kindergarten to Grade 12 line, and both interest forms beside her. Behind her is the shirt's burst, ring on ring from teal to gold to crimson, drawn in Fable's dabs (`src/drawings/burst-player.svg`). It is sized so its outer ring ends on the column line beside the words, and it runs off the right edge and the top. On a phone she comes first, inside the burst, and the words follow on the same black. The headline is GPT's cut of your meta description: "Free after school string orchestra in Denver."
 
-**From Fable's concept, "Three Hundred Strokes":** everything but the first screen and the stage. The page is the black T-shirt your students wear, and the burst of hand-painted strokes around its violin is the site's one mark. It becomes exactly 300 strokes, one for each student in "We currently serve over 300 students," and a ring around the paper-violin photo.
+**From Fable's concept, "Three Hundred Strokes":** the site's system. The page is the black T-shirt your students wear, and the burst of hand-painted strokes around its violin is the site's one mark. On the home page it becomes exactly 300 strokes, one for each student in "We currently serve over 300 students," set as rows of concert-hall seats over a photo of your orchestra.
+
+**The home page below the first screen** is Fable's redesign, tightened with GPT's. The instrument stage follows the violinist with the program's hours. The ensembles grow in size from Prelude to Chamber Groups beside a rehearsal photo of cellists who grow toward the camera. The three paper-violin boys stand on the edge of the next black. The 300 seats and your orchestra come next, then the events, giving alone on crimson, and a short close: "You don't have to be musical!" with "Craft Paper Violins for our Youngest Students."
 
 **From Opus's concept, "Bigger Than They Are":** the instrument stage only. The violin, viola, cello, and bass a child can choose stand side by side at their true relative sizes, one drawing unit to a centimeter. A bass is three times as tall as a violin, and no sentence shows that as fast.
 
@@ -237,9 +239,9 @@ Your words are here as you wrote them. These are for you to decide.
 **The concept**
 
 - **The first screen is GPT's, with the burst behind the violinist only.** Haydn asked for it on Dec 17, 2026, after seeing Fable's, and then asked for the burst back behind her. It still stands still. The six kids in ESC shirts and the full-width rehearsal photo under them are no longer on the home page. The violinist cutout is your own, cropped at the hem so another person's head at the bottom of the file doesn't show.
-- **The paper-violin girl's cutout is gone.** It had removed another child at the photo's edge. Here the photo is a plain crop with round corners, and the ring of strokes is drawn to clear them, so nothing is hidden and nobody is cut out.
-- **The burst is not on After School Music,** which the brief allowed, because the stage opens that page. It is on Early Childhood Music, the home page's ring around the paper-violin photo, and the 404 page.
-- **The stage is in three places:** the home page, After School Music, and Instrument Donation. On the home page it holds the program's words and both interest forms, right over the violin and viola.
+- **The home page below the first screen was redesigned on Dec 17, 2026,** after Haydn found it "AI sloppy." It dropped the colored bands, the boxed photos with copy beside them, the repeated form buttons, the Red Rocks film row (still linked from Social Media), the Deloitte volunteer photo, and the 80% attendance line (still on After School Music). The giving circles are one size, so $10 counts as much as $250.
+- **The burst is not on After School Music,** which the brief allowed, because the stage opens that page. It is on Early Childhood Music and the 404 page. On the home page the strokes appear once more, as the 300 seats.
+- **The stage is in three places:** the home page, After School Music, and Instrument Donation. On the home page it holds "After School Music" and the hours, and the cello and bass rise first.
 
 **Words**
 
@@ -259,4 +261,4 @@ Your words are here as you wrote them. These are for you to decide.
 - **The PDF** was downloaded once from your site on December 17, 2026.
 - **Faculty are in a new order.** The four conductors come first, then everyone else as you had them. The order is a number in the editor, so it's yours to change.
 - **The Calendar with nothing on it** shows one line of ours and your newsletter sign-up.
-- **The home page** has about 450 visible words, counting the roughly 60 in the preview note. The old one had 945.
+- **The home page** has about 355 visible words, counting the roughly 60 in the preview note. The old one had 945.

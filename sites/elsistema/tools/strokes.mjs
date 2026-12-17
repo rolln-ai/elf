@@ -147,7 +147,7 @@ function hall(name, vb, { first, step, rows, cy, half, aisle, gap, len, wid }) {
   return `<svg class="${name}" viewBox="${vb}" aria-hidden="true" focusable="false"><g class="lit">${lit}</g></svg>`;
 }
 dp = 0;
-const hallWide = hall('wide', '-700 0 1400 486', { first: 860, step: 50, rows: 7, cy: 1182, half: 0.62, aisle: 0.205, gap: 58, len: 36, wid: 20 });
+const hallWide = hall('wide', '-700 0 1400 500', { first: 860, step: 50, rows: 7, cy: 1182, half: 0.62, aisle: 0.205, gap: 58, len: 36, wid: 20 });
 dp = 1;
 const hallTall = hall('tall', '-180 0 360 212', { first: 330, step: 15.5, rows: 12, cy: 509, half: 0.355, aisle: 0.12, gap: 19, len: 11.4, wid: 6 });
 

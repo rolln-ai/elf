@@ -31,7 +31,7 @@ const look = (page, y) => page.evaluate(async (top) => {
   return { count: strokes.length, lit: strokes.filter((o) => o === 1).length, dim: strokes.filter((o) => o < 0.21).length, turns, over: [...over], running: document.getAnimations().length };
 }, y);
 const browser = await launch();
-for (const path of ['/', '/after-school-music']) for (const w of run.widths) for (const reducedMotion of ['no-preference', 'reduce']) {
+for (const path of ['/', '/after-school-music', '/donate']) for (const w of run.widths) for (const reducedMotion of ['no-preference', 'reduce']) {
   const height = heightFor(w), still = reducedMotion === 'reduce';
   const ctx = await browser.newContext({ viewport: { width: w, height }, reducedMotion });
   const page = await ctx.newPage();

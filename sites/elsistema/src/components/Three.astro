@@ -4,12 +4,12 @@
 // tools/strokes.mjs draws them and stops if either count is off.
 import wide from '../drawings/three-wide.svg?raw';
 import round from '../drawings/three-round.svg?raw';
-import logo from '../assets/photos/logo-white.webp';
 interface Props { words: string }
 const { words } = Astro.props;
+// Keep one sentence. On phones its number sits inside the smaller print.
+const [before, after] = words.split(/\b300\b/);
 ---
 <section class="three on-black" aria-labelledby="three">
-  <Fragment set:html={wide + round} />
-  <img class="mark" src={logo.src} width="560" height="351" alt="" loading="lazy" />
-  <h2 id="three">{words}</h2>
+  <Fragment set:html={wide} />
+  <h2 id="three">{after === undefined ? words : <Fragment>{before}<span class="count"><Fragment set:html={round} /><span>300</span></span>{after}</Fragment>}</h2>
 </section>

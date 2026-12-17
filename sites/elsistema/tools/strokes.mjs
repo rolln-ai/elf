@@ -1,7 +1,7 @@
 // Draws the hand-painted strokes from the ESC T-shirt as inline SVG, into
 // src/drawings/. From Fable's concept ("Three Hundred Strokes"), with the same
 // seed, so the drawings are the same ones.
-//   node tools/strokes.mjs          write the four drawings
+//   node tools/strokes.mjs          write the drawings
 //   node tools/strokes.mjs --check  stop if the saved ones differ (pnpm build)
 // It throws unless each drawing of the 300 has exactly 300 strokes.
 import fs from 'node:fs';
@@ -69,7 +69,8 @@ function three(name, vb, spec, total, len, wid) {
   return `<svg class="${name}" viewBox="${vb}" aria-hidden="true" focusable="false"><g class="lit">${lit}</g></svg>`;
 }
 dp = 0;
-const wide = three('wide', '-720 -490 1440 980', [[424, 212, 't'], [476, 260, 't'], [528, 308, 'g'], [580, 356, 'g'], [632, 404, 'c'], [684, 452, 'c']], 300, 42, 23);
+// The wide ring is still drawn so the strokes after it stay the same, but it is no longer written: the home page shows the 300 as seating (5, below), and the round one is the 404 page's.
+three('wide', '-720 -490 1440 980', [[424, 212, 't'], [476, 260, 't'], [528, 308, 'g'], [580, 356, 'g'], [632, 404, 'c'], [684, 452, 'c']], 300, 42, 23);
 dp = 1;
 const round = three('round', '-180 -180 360 360', [[70, 70, 't'], [87, 87, 't'], [104, 104, 'g'], [121, 121, 'g'], [138, 138, 'c'], [155, 155, 'c'], [171, 171, 'c']], 300, 14, 7.4);
 
@@ -90,14 +91,41 @@ let player = ''; dp = 0;
 for (let k = 0; k < 9; k++) { const r = 150 + k * 54; player += `<path class="${k < 3 ? 't' : k < 6 ? 'g' : 'c'}" d="${ring({ cx: 600, cy: 600, rx: r, ry: r, n: Math.round((2 * Math.PI * r) / 46), len: 48, wid: 23, phase: k * 0.5 }).join('')}"/>`; }
 player = `<svg viewBox="0 0 1200 1200" aria-hidden="true" focusable="false">${player}</svg>`;
 
+// 5. The 300 again, for the home page: rows of orchestra seating, a half circle that
+// opens downward over the real orchestra. Wide screens show one and phones the
+// other, and each has exactly 300. Drawn after the rest, for the same reason.
+function seats(name, vb, rows, len, wid) {
+  const sum = rows.reduce((a, [rx, ry]) => a + rx + ry, 0), n = rows.map(([rx, ry]) => Math.round(((rx + ry) / sum) * 300));
+  n[n.length - 1] += 300 - n.reduce((a, b) => a + b, 0);
+  let i = 0, lit = '';
+  rows.forEach(([rx, ry, col], k) => {
+    const per = [0], N = 1000, at = (q) => [rx * Math.cos(Math.PI * (1 + q / N)), ry * Math.sin(Math.PI * (1 + q / N))];
+    for (let q = 1; q <= N; q++) { const [a, b] = [at(q - 1), at(q)]; per.push(per[q - 1] + Math.hypot(a[0] - b[0], a[1] - b[1])); }
+    const d = Array.from({ length: n[k] }, (_, s) => {
+      const want = ((s + 0.5 + j(0.1)) / n[k]) * per[N], q = per.findIndex((x) => x >= want), [x, y] = at(q), t = Math.PI * (1 + q / N);
+      return dab(x + j(len * 0.08), y + j(len * 0.08), Math.atan2(Math.sin(t) / ry, Math.cos(t) / rx) + j(0.1), len * (0.84 + rnd() * 0.32), wid * (0.82 + rnd() * 0.36));
+    });
+    const order = d.map((_, q) => q).sort(() => rnd() - 0.5);
+    d.forEach((p, q) => { lit += `<path class="${col}" style="--i:${i + order[q]}" d="${p}"/>`; });
+    i += d.length;
+  });
+  if (i !== 300) throw new Error(`${name} ${i}`);
+  return `<svg class="${name}" viewBox="${vb}" aria-hidden="true" focusable="false"><g class="lit">${lit}</g></svg>`;
+}
+const COLORS = ['t', 't', 'g', 'g', 'c', 'c', 'c'];
+dp = 0;
+const seatsWide = seats('wide', '-720 -612 1440 630', COLORS.map((c, k) => [400 + k * 48, 296 + k * 48, c]), 38, 20);
+dp = 1;
+const seatsTall = seats('tall', '-180 -180 360 186', COLORS.map((c, k) => [72 + k * 16.2, 72 + k * 16.2, c]), 11.4, 5.6);
+
 // The two still bursts are picture files of their own, so a browser can keep them, with their colors inside.
 const still = (svg) => svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true" focusable="false">', '><style>.t{fill:#86bbb3}.g{fill:#dfa837}.c{fill:#bf2a3e}.i{fill:#3e4989}.w{fill:#fff}</style>');
-const files = { 'three-wide': wide, 'three-round': round, 'burst-first': still(first), 'burst-player': still(player) };
+const files = { 'seats-wide': seatsWide, 'seats-tall': seatsTall, 'three-round': round, 'burst-first': still(first), 'burst-player': still(player) };
 const check = process.argv.includes('--check');
 for (const [name, svg] of Object.entries(files)) {
   const file = new URL(`${name}.svg`, OUT), text = svg + '\n';
   if (check) { if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== text) { console.error(`strokes: src/drawings/${name}.svg is not the drawing this script makes. Run node tools/strokes.mjs.`); process.exit(1); } }
   else fs.writeFileSync(file, text);
 }
-for (const [name, svg] of [['three-wide', wide], ['three-round', round]]) if (svg.match(/<path/g).length !== 300) throw new Error(`${name}: not 300 strokes`);
-console.log(`strokes: 300 in the wide drawing and 300 in the round one${check ? ', as saved' : ', written'}`);
+for (const [name, svg] of [['seats-wide', seatsWide], ['seats-tall', seatsTall], ['three-round', round]]) if (svg.match(/<path/g).length !== 300) throw new Error(`${name}: not 300 strokes`);
+console.log(`strokes: 300 in each of the three drawings of the 300${check ? ', as saved' : ', written'}`);

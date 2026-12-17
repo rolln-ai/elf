@@ -1,0 +1,12 @@
+---
+// A list that gets louder, like a crescendo: each name is set larger than the
+// one before it, with its detail beside it. The home page uses it twice, where
+// the order means something: the ensembles, from Prelude up, and the monthly
+// giving circles, from $10 to $250.
+interface Props { rows: { name: string; what: string }[] }
+const { rows } = Astro.props;
+const at = (i: number) => (rows.length > 1 ? Math.round((i / (rows.length - 1)) ** 1.25 * 1000) / 1000 : 1);
+---
+<dl class="rise" style={`--rows:${rows.length}`}>
+  {rows.map((r, i) => <div style={`--at:${at(i)}`}><dt>{r.name}</dt> <dd>{r.what}</dd></div>)}
+</dl>

@@ -69,7 +69,7 @@ for (const c of ['--teal', '--gold', '--crimson', '--indigo']) test('the stage',
 
 // No raw colors, and brand colors only where they are drawn.
 const ART = /^(\.skip|body|\.(t|g|c|i|w)|\.(body|neck|peg|cut|hole|string)(\.pale)?)$/;
-for (const f of ['global', 'inner']) {
+for (const f of ['global', 'inner', 'home']) {
   const text = strip(fs.readFileSync(`src/styles/${f}.css`, 'utf8'));
   const raw = text.match(/#[0-9a-f]{3,8}\b|\b(rgba?|hsla?|oklch|color-mix)\(/gi);
   if (raw) problems.push(`${f}.css holds raw colors (${[...new Set(raw)].join(', ')})`);

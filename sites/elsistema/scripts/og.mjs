@@ -16,11 +16,19 @@ const logo = await sharp(`${photos}/logo-white.webp`).resize({ width: 320 }).png
 for (const card of (only.length ? only : Object.keys(every)).map((k) => every[k])) {
   let layers;
   if (card.layout === 'player') {
-    // ESC's violinist cutout stands on black at the right, cut off by the card's foot
+    // ESC's violinist cutout stands on black at the right, cut off by the card's foot,
+    // with the shirt's burst behind her (src/drawings/burst-player.svg), as on the home page
     const tall = 760;
     const girl = await sharp(`${photos}/${card.photo}.webp`).resize({ height: tall }).png().toBuffer({ resolveWithObject: true });
     const cut = await sharp(girl.data).extract({ left: 0, top: 0, width: girl.info.width, height: H - 30 }).png().toBuffer();
-    layers = [{ input: cut, left: W - SIDE + Math.round((SIDE - girl.info.width) / 2), top: 30 }, { input: logo.data, left: Math.round((W - SIDE - 320) / 2), top: Math.round((H - logo.info.height) / 2) }];
+    const gx = W - SIDE + Math.round((SIDE - girl.info.width) / 2), gy = 30;
+    const size = Math.round(girl.info.width * 1.55), cx = gx + girl.info.width / 2, cy = gy + tall * 0.34;
+    const art = await sharp('src/drawings/burst-player.svg', { density: 72 * size / 1200 * 1.2 }).resize({ width: size }).png().toBuffer();
+    // the part of the burst that falls on the card
+    const bx = Math.round(cx - size / 2), by = Math.round(cy - size / 2);
+    const l = Math.max(0, -bx), t = Math.max(0, -by), w = Math.min(size - l, W - Math.max(0, bx)), h = Math.min(size - t, H - Math.max(0, by));
+    const part = await sharp(art).extract({ left: l, top: t, width: w, height: h }).png().toBuffer();
+    layers = [{ input: part, left: Math.max(0, bx), top: Math.max(0, by) }, { input: cut, left: gx, top: gy }, { input: logo.data, left: Math.round((W - SIDE - 320) / 2), top: Math.round((H - logo.info.height) / 2) }];
   } else {
     const photo = await sharp(`${photos}/${card.photo}.webp`).resize(SIDE, H, { fit: 'cover', position: card.position }).toBuffer();
     layers = [{ input: photo, left: W - SIDE, top: 0 }, { input: logo.data, left: Math.round((W - SIDE - 320) / 2), top: Math.round((H - logo.info.height) / 2) }];

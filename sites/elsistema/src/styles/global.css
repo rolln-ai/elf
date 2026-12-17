@@ -68,7 +68,11 @@ main:focus { outline: none; }
    concert shirt, cut off by the section's foot, with the words beside her */
 .hero { overflow: clip; }
 .player { display: flex; justify-content: center; }
-.player img { width: auto; height: clamp(420px, 118vw, 560px); max-width: none; margin-bottom: -1px; }
+/* The shirt's burst stands behind her, centered on the violin, and the photo sits on top */
+.stand { position: relative; display: grid; }
+.stand picture { position: relative; }
+.stand .burst { position: absolute; left: 50%; top: 34%; width: 172%; max-width: none; transform: translate(-50%, -50%); }
+.player picture img { width: auto; height: clamp(420px, 118vw, 560px); max-width: none; margin-bottom: -1px; }
 .t { fill: var(--teal); } .g { fill: var(--gold); } .c { fill: var(--crimson); } .i { fill: var(--indigo); } .w { fill: var(--white); }
 .pitch { align-items: end; }
 .pitch h1 { max-width: 11em; font-size: clamp(2.3rem, 1.3rem + 3.6vw, 4.8rem); line-height: 1.04; }
@@ -170,9 +174,14 @@ dd { font-weight: 600; }
 .foot .preview a { display: inline; padding-block: 12px; }
 
 @media (min-width: 900px) {
-  .pitch .join { grid-column: 1 / span 7; align-self: center; padding-block: clamp(48px, 6vw, 110px); }
-  .player { grid-column: 8 / -1; justify-content: flex-end; padding-top: clamp(24px, 3vw, 48px); }
-  .player img { height: min(calc(100svh - 160px), 760px, 62vw); min-height: 460px; }
+  .pitch .join { grid-column: 1 / span 6; align-self: center; padding-block: clamp(48px, 6vw, 110px); }
+  /* She stands at the right of columns 7 to 12. The burst is centered on her and
+     sized so its outer ring ends on the column 7 line, never under the words;
+     it runs off the right edge and the top, as GPT's did. --h is her height, and
+     .701 is the cutout's width over its height. */
+  .player { grid-column: 7 / -1; justify-content: flex-end; padding-top: clamp(24px, 3vw, 48px); container-type: inline-size; --h: max(460px, min(calc(100svh - 160px), 760px, 62vw)); }
+  .player picture img { height: var(--h); }
+  .stand .burst { width: min(calc(200cqw - var(--h) * .701), calc(var(--h) * 1.55)); }
   .after h2 { grid-column: 1 / span 7; }
   .after .facts { grid-column: 8 / -1; margin-top: .4rem; }
   .stage { --cm: clamp(2.6px, .3vw + .1px, 4.2px); }
@@ -220,8 +229,9 @@ dd { font-weight: 600; }
   .dock .link { justify-content: center; min-height: 52px; }
   .dock .btn { min-height: 52px; }
   /* On a phone she comes first, and the words follow on the same black */
-  .player { order: -1; height: min(76vw, 400px); overflow: clip; align-items: flex-start; }
-  .player img { height: auto; width: min(66vw, 330px); }
+  .player { order: -1; height: min(76vw, 400px); overflow: visible clip; align-items: flex-start; }
+  .player picture img { height: auto; width: min(66vw, 330px); }
+  .stand .burst { top: 40%; width: 190%; }
   .pitch { padding-bottom: 40px; }
   .pitch .join { padding-top: 18px; }
   .pitch .join p { margin-top: .7rem; line-height: 1.45; }

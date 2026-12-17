@@ -13,6 +13,7 @@ import giving from '../content/pages/giving-circles.json';
 import { plain, line } from '../lib/text.ts';
 import { to } from '../lib/links';
 import firstBurst from '../drawings/burst-first.svg?url';
+import playerBurst from '../drawings/burst-player.svg?url';
 const w = 'home.json';
 const monthly = giving.circles.filter((c) => c.month);
 ---
@@ -25,7 +26,10 @@ const monthly = giving.circles.filter((c) => c.month);
         <Do actions={home.hero.actions} where={w} />
       </div>
       <div class="player">
-        <Photo src={home.hero.photo} alt={home.hero.alt} sizes="(min-width: 900px) 34vw, 78vw" max={1062} priority />
+        <div class="stand">
+          <img class="burst" src={playerBurst} width="1200" height="1200" alt="" />
+          <Photo src={home.hero.photo} alt={home.hero.alt} sizes="(min-width: 900px) 34vw, 78vw" max={1062} priority />
+        </div>
       </div>
     </div>
   </section>

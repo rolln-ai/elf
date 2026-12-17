@@ -69,19 +69,20 @@ h2 + .lead > h3 { margin-top: 0; }
 .people .wrap { padding-bottom: var(--pad); }
 .lineup { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: var(--gap); }
 .lineup + .lineup { margin-top: 4.5rem; }
-.lineup li { display: grid; grid-template-columns: minmax(0, 1fr); grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+.lineup > li { display: grid; grid-template-columns: minmax(0, 1fr); grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
 .lineup picture { align-self: end; }
 .lineup img { width: 100%; object-fit: cover; object-position: 50% 20%; }
 .lineup .who { border-top: 2px solid var(--rule); padding-top: 18px; }
-.lineup li:not(:last-child) .who { margin-right: calc(-1 * var(--gap)); padding-right: var(--gap); }
+.lineup > li:not(:last-child) .who { margin-right: calc(-1 * var(--gap)); padding-right: var(--gap); }
 .lineup h2 { font-size: clamp(1.25rem, 1rem + .9vw, 1.8rem); line-height: 1.15; }
 .lineup p { margin-top: .4rem; line-height: 1.4; }
-/* Faculty: each bio open, with its portrait beside it */
-.bios > li + li { margin-top: clamp(3.5rem, 6vw, 6rem); padding-top: clamp(3.5rem, 6vw, 6rem); border-top: 2px solid var(--rule); }
-.bios h2 { font-size: clamp(1.8rem, 1.1rem + 2.3vw, 3.2rem); line-height: 1.08; }
-.bios .grid { row-gap: 1.75rem; align-items: start; }
-.bios .role { font-weight: 600; margin-top: .6rem; }
-.bios img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 20%; }
+/* With bios: two to a row, each bio open under its name, and the portrait always four columns wide */
+.lineup.bios + .lineup { margin-top: clamp(4.5rem, 7vw, 7rem); }
+.bios h2 { font-size: clamp(1.5rem, 1.15rem + 1vw, 2.1rem); }
+.lineup .bio { margin-top: 1.1rem; }
+.lineup .bio p { max-width: 34em; margin-top: 0; line-height: 1.6; text-wrap: pretty; }
+.lineup .bio p + p, .lineup .bio p + ul { margin-top: 1.1em; }
+.lineup .bio ul { padding-left: 1.2em; list-style: disc; }
 /* Donors: every name at reading size, in columns */
 .donors > section + section { margin-top: 3.5rem; padding-top: 2rem; border-top: 2px solid var(--rule); }
 .donors h2 { font-size: clamp(1.5rem, 1.15rem + 1vw, 2.1rem); line-height: 1.15; margin-bottom: 1.25rem; }
@@ -140,7 +141,12 @@ h2 + .lead > h3 { margin-top: 0; }
   .lineup[style*="4"] li:nth-child(3) img { aspect-ratio: 4 / 5.4; } .lineup[style*="4"] li:nth-child(4) img { aspect-ratio: 4 / 6; }
   .lineup[style*="3"] li:nth-child(1) img { aspect-ratio: 4 / 4; } .lineup[style*="3"] li:nth-child(2) img { aspect-ratio: 4 / 4.6; } .lineup[style*="3"] li:nth-child(3) img { aspect-ratio: 4 / 5.2; }
   .lineup[style*="3"]:nth-child(even) li:nth-child(1) img { aspect-ratio: 4 / 5.2; } .lineup[style*="3"]:nth-child(even) li:nth-child(3) img { aspect-ratio: 4 / 4; }
-  .bios .lead { grid-column: 1 / span 7; padding-right: 8%; } .bios picture { grid-column: 8 / -1; }
+  .bios { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .bios > li { grid-column: span 6; } .bios .most { grid-column: span 8; } .bios .less { grid-column: span 4; } .bios .full { grid-column: 1 / -1; }
+  .bios picture { width: min(100%, calc(4 * var(--col) + 3 * var(--gap))); }
+  .bios li:nth-child(odd) img, .bios:nth-child(even) li:nth-child(even) img { aspect-ratio: 4 / 4.3; }
+  .bios li:nth-child(even) img, .bios:nth-child(even) li:nth-child(odd) img { aspect-ratio: 4 / 5.2; }
+  .most .bio, .full .bio { columns: 2; column-gap: calc(var(--gap) * 2); }
   .donors h2 { grid-column: 1 / span 4; margin: 0; } .donors ul { grid-column: 5 / -1; columns: 3; column-gap: var(--gap); }
   .amounts div { grid-template-columns: 3fr 9fr; }
   .album > * { grid-column: span 6; }
@@ -157,7 +163,8 @@ h2 + .lead > h3 { margin-top: 0; }
   .lineup img { aspect-ratio: 4 / 5; }
   .big a { font-size: .74em; }
   .flow { columns: 1; }
-  .bios picture { order: -1; } .bios img { width: 70%; max-width: 320px; }
+  .lineup.bios { grid-template-columns: minmax(0, 1fr); row-gap: 4rem; } .lineup.bios + .lineup { margin-top: 4rem; }
+  .bios > li { grid-row: auto; grid-template-rows: none; } .bios img { width: 70%; max-width: 320px; }
   .donors ul { columns: 2 9em; column-gap: var(--gap); }
 }
 .words h3 + p { margin-top: .9rem; }

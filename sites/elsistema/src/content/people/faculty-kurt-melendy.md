@@ -2,7 +2,7 @@
 name: "Dr. Kurt Melendy"
 role: "Accelerando Bass Faculty"
 list: faculty
-order: 8
+order: 9
 photo: /photos/faculty-kurt-melendy.webp
 photoAlt: "Portrait of Dr. Kurt Melendy."
 ---

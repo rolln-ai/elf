@@ -2,7 +2,7 @@
 name: "Elise Cole"
 role: "Cello Faculty"
 list: faculty
-order: 2
+order: 6
 photo: /photos/faculty-elise-cole.webp
 photoAlt: "Portrait of Elise Cole."
 ---

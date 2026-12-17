@@ -2,7 +2,7 @@
 name: "Jacob Kaminski"
 role: "Conductor, Crescendo Orchestra; Bass Faculty"
 list: faculty
-order: 5
+order: 2
 photo: /photos/faculty-jacob-kaminski.webp
 photoAlt: "Portrait of Jacob Kaminski."
 ---

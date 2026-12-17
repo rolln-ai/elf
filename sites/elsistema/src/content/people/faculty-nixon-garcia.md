@@ -2,7 +2,7 @@
 name: "Nixon Garcia"
 role: "Conductor, Allegro Orchestra"
 list: faculty
-order: 6
+order: 3
 photo: /photos/faculty-nixon-garcia.webp
 photoAlt: "Portrait of Nixon Garcia."
 ---

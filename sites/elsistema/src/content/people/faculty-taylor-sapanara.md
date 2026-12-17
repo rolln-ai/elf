@@ -2,7 +2,7 @@
 name: "Taylor Sapanara"
 role: "Cadenza Quintet Coach and Viola Faculty"
 list: faculty
-order: 4
+order: 7
 photo: /photos/faculty-taylor-sapanara.webp
 photoAlt: "Portrait of Taylor Sapanara."
 ---

@@ -2,7 +2,7 @@
 name: "Emilie Tupper"
 role: "Violin Faculty"
 list: faculty
-order: 7
+order: 8
 photo: /photos/faculty-emilie-tupper.webp
 photoAlt: "Portrait of Emilie Tupper."
 ---

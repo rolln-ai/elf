@@ -2,7 +2,7 @@
 name: "Katie Burns"
 role: "Cello Faculty, Early Strings Lead Teaching Artist, ECE Manager"
 list: faculty
-order: 1
+order: 5
 photo: /photos/faculty-katie-burns.webp
 photoAlt: "Portrait of Katie Burns."
 ---

@@ -2,7 +2,7 @@
 name: "Nicolas Rosales"
 role: "Violin and Viola Faculty, ECE Faculty"
 list: faculty
-order: 9
+order: 10
 photo: /photos/faculty-nicolas-rosales.webp
 photoAlt: "Portrait of Nicolas Rosales."
 ---

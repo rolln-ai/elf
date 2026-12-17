@@ -1,24 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import Title from '../components/Title.astro';
-import Photo from '../components/Photo.astro';
-import { getCollection } from 'astro:content';
+import Lineup from '../components/Lineup.astro';
 import p from '../content/pages/faculty.json';
-import { block } from '../lib/text.ts';
-const all = (await getCollection('people')).filter((x) => x.data.list === 'faculty').sort((a, b) => a.data.order - b.data.order);
 ---
 <Base title={p.title} description={p.description}>
   <Title ground="black" heading={p.heading} text={p.text} actions={p.actions}>
     <div class="words" slot="side"><p>{p.body}</p></div>
   </Title>
-  <section class="on-white">
-    <ul class="wrap pad bios">
-      {all.map(({ id, data: x, body }) => (
-        <li class="grid">
-          <div class="lead"><h2>{x.name}</h2><p class="role">{x.role}</p><Fragment set:html={block(body ?? '', `people/${id}.md`)} /></div>
-          {x.photo && <Photo src={x.photo} alt={x.photoAlt ?? x.name} pos={x.photoPos} sizes="(min-width: 900px) 30vw, 60vw" max={1000} />}
-        </li>
-      ))}
-    </ul>
-  </section>
+  <section class="on-white people"><div class="wrap pad"><Lineup list="faculty" bios /></div></section>
 </Base>

@@ -2,7 +2,7 @@
 name: "Sarah Hight"
 role: "Conductor, Jumpstart Orchestra"
 list: faculty
-order: 10
+order: 4
 photo: /photos/faculty-sarah-hight.webp
 photoAlt: "Portrait of Sarah Hight."
 ---

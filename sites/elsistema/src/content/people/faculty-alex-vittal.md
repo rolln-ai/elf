@@ -2,7 +2,7 @@
 name: "Alex Vittal"
 role: "Conductor, Brio Orchestra"
 list: faculty
-order: 3
+order: 1
 photo: /photos/faculty-alex-vittal.webp
 photoAlt: "Portrait of Alex Vittal."
 ---

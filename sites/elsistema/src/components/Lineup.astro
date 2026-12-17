@@ -2,20 +2,31 @@
 // People the way the instruments stand: portraits of different heights on one
 // stage floor, each with a name under it. The heights only give the row a
 // shape; they say nothing about the person, and the next row runs the other way.
+// With "bios", two people share a row and each bio is open under its name. When
+// one has far more to say than the other, that bio gets eight of the twelve
+// columns, in two columns of text, so neither stands over empty space.
 import { getCollection } from 'astro:content';
 import Photo from './Photo.astro';
-interface Props { list: 'staff' | 'board'; row: number }
-const { list, row } = Astro.props;
+import { block } from '../lib/text.ts';
+interface Props { list: 'staff' | 'board' | 'faculty'; row?: number; bios?: boolean }
+const { list, bios = false, row = 2 } = Astro.props;
 const all = (await getCollection('people')).filter((p) => p.data.list === list).sort((a, b) => a.data.order - b.data.order);
 const rows = Array.from({ length: Math.ceil(all.length / row) }, (_, i) => all.slice(i * row, i * row + row));
+const long = (p: (typeof all)[number]) => p.body?.length ?? 0;
+const width = (p: (typeof all)[number], r: typeof all) => {
+  const other = r.find((x) => x !== p);
+  if (!other) return 'full';
+  return long(p) > 2 * long(other) ? 'most' : long(other) > 2 * long(p) ? 'less' : 'half';
+};
 ---
 {rows.map((r) => (
-  <ul class="lineup" style={`--n:${row}`}>
-    {r.map(({ data: p }) => (
-      <li>
-        {p.photo && <Photo src={p.photo} alt={p.photoAlt ?? p.name} pos={p.photoPos} sizes="(min-width: 900px) 24vw, 45vw" max={900} />}
-        <div class="who"><h2>{p.name}</h2><p><b>{p.role}</b></p>{p.work.map((x) => <p>{x}</p>)}</div>
+  <ul class:list={['lineup', { bios }]} style={bios ? undefined : `--n:${row}`}>
+    {r.map((x) => { const p = x.data; return (
+      <li class={bios ? width(x, r) : undefined}>
+        {p.photo && <Photo src={p.photo} alt={p.photoAlt ?? p.name} pos={p.photoPos} sizes={bios ? '(min-width: 900px) 30vw, 70vw' : '(min-width: 900px) 24vw, 45vw'} max={900} />}
+        <div class="who"><h2>{p.name}</h2><p><b>{p.role}</b></p>{p.work.map((w) => <p>{w}</p>)}
+          {bios && x.body?.trim() && <div class="bio" set:html={block(x.body, `people/${x.id}.md`)} />}</div>
       </li>
-    ))}
+    ); })}
   </ul>
 ))}

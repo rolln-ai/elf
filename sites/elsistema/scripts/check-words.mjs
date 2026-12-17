@@ -61,7 +61,7 @@ const crawl = fs.readdirSync('docs/crawl').filter((f) => f.endsWith('.md')).map(
   const { words } = split(`${text}\n\n${alts}`.replace(/^Source: .*$/m, ' ').replace(/^#{1,6} /gm, ' ').replace(/^\s*(?:[*+-]|\d+\.) /gm, ' ').replace(/^\s*\|?[-| ]{5,}$/gm, ' ').replace(/\|/g, ' '));
   const at = new Map();
   words.forEach((w, i) => { const k = w.word.toLowerCase(); if (!at.has(k)) at.set(k, []); at.get(k).push(i); });
-  return { url: text.match(/^Source: https?:\/\/www\.elsistemacolorado\.org(\S*)/m)?.[1] ?? '', words, at };
+  return { url: text.match(/^Source: https?:\/\/www\.elsistemacolorado\.org([^\s,]*)/m)?.[1] ?? '', words, at };
 });
 /** How much of a line is in one page of the crawl, by its runs of four words. */
 function near(words, c) {

@@ -164,6 +164,6 @@ ECE Parent
 
 ![](https://images.squarespace-cdn.com/content/v1/60a7f26861b7982c4750d871/e95507e8-78ae-492e-b750-f080250008fa/3-boys.png)
 
-[Embed: https://cdn.embedly.com/widgets/media.html?src=https%3A%2F%2Fwww.youtube.com%2Fembed%2F6aE9-pOLDbU%3Ffeature%3Doembed&display_name=YouTube&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D6aE9-pOLDbU&image=https%3A%2F%2Fi.ytimg.com%2Fvi%2F6aE9-pOLDbU%2Fhqdefault.jpg&key=c6502efcb3c84824bc6c1f27d683be13&type=text%2Fhtml&schema=youtube]
+[Embed: https://cdn.embedly.com/widgets/media.html?src=https%3A%2F%2Fwww.youtube.com%2Fembed%2F6aE9-pOLDbU%3Ffeature%3Doembed&display_name=YouTube&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D6aE9-pOLDbU&image=https%3A%2F%2Fi.ytimg.com%2Fvi%2F6aE9-pOLDbU%2Fhqdefault.jpg&key=REDACTED&type=text%2Fhtml&schema=youtube]
 
 Interested in learning more?  Email ECE Coordinator Jamie Wolf, jwolf@elsistemacolorado.org

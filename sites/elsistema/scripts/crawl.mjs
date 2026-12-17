@@ -5,6 +5,7 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
+import { portal, redact } from './lib/private-links.mjs';
 
 const ROOT = 'https://www.elsistemacolorado.org';
 const OUT = 'sites/elsistema/docs/crawl';
@@ -13,10 +14,10 @@ fs.mkdirSync(OUT, { recursive: true });
 const smXml = await (await fetch(`${ROOT}/sitemap.xml`, { headers: { 'user-agent': 'Mozilla/5.0' } })).text();
 const sitemap = [...smXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 const lastmod = Object.fromEntries([...smXml.matchAll(/<url><loc>([^<]+)<\/loc>(?:<changefreq>[^<]*<\/changefreq>)?(?:<priority>[^<]*<\/priority>)?<lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
-const urls = [ROOT + '/', ...sitemap.filter((u) => u.replace(/\/$/, '') !== ROOT)];
+// The board portal is not for the public: its address stays in the list, and its page is not saved.
+const urls = [ROOT + '/', ...sitemap.filter((u) => u.replace(/\/$/, '') !== ROOT && !portal(u))];
 fs.writeFileSync(path.join(OUT, '_sitemap.json'), JSON.stringify({ fetched: new Date().toISOString(), count: sitemap.length, urls: sitemap, lastmod }, null, 2));
 
-const REDACT = /(autologin|auto_login|session|token=|sid=|key=)/i;
 const fileFor = (u) => {
   const p = new URL(u).pathname.replace(/^\/|\/$/g, '');
   return (p ? p.replace(/\//g, '__') : 'index') + '.md';
@@ -71,18 +72,19 @@ for (const u of urls) {
     return { title: document.title, h1: document.querySelector('h1')?.innerText.trim() || '', md: lines.join('\n\n'), imgs, as, forms, embeds,
       metaDesc: document.querySelector('meta[name=description]')?.content || '' };
   });
-  const redactedLinks = data.as.map((l) => (REDACT.test(l.href) ? { ...l, href: '[redacted: session or login link]' } : l));
   const file = fileFor(u);
   const words = data.md.replace(/!\[[^\]]*\]\([^)]*\)/g, '').split(/\s+/).filter(Boolean).length;
-  fs.writeFileSync(path.join(OUT, file), `Source: ${u}\nFinal URL: ${finalUrl}\nStatus: ${status}\nTitle: ${data.title}\nMeta description: ${data.metaDesc}\n\n---\n\n${data.md.replace(/https?:\/\/\S*(autologin|token=|session)\S*/gi, '[redacted]')}\n`);
+  fs.writeFileSync(path.join(OUT, file), `Source: ${u}\nFinal URL: ${finalUrl}\nStatus: ${status}\nTitle: ${data.title}\nMeta description: ${data.metaDesc}\n\n---\n\n${redact(data.md)}\n`);
   index.push({ url: u, finalUrl, status, file, title: data.title, h1: data.h1, words, forms: data.forms, embeds: data.embeds.filter(Boolean), lastmod: lastmod[u] || null });
   for (const i of data.imgs) { (images[i.src] ||= { alt: i.alt, dims: i.dims, pages: [] }).pages.push(u); if (!images[i.src].alt && i.alt) images[i.src].alt = i.alt; }
-  links[u] = redactedLinks;
+  links[u] = data.as;
   process.stdout.write(`${status} ${words}w ${u}\n`);
   await page.waitForTimeout(700);
 }
-fs.writeFileSync(path.join(OUT, '_index.json'), JSON.stringify(index, null, 2));
-fs.writeFileSync(path.join(OUT, '_images.json'), JSON.stringify(images, null, 2));
-fs.writeFileSync(path.join(OUT, '_links.json'), JSON.stringify(links, null, 2));
+// Links to ESC's own files, sign-in links, and keys are cut from every file it writes.
+const save = (name, value) => fs.writeFileSync(path.join(OUT, name), redact(JSON.stringify(value, null, 2)));
+save('_index.json', index);
+save('_images.json', images);
+save('_links.json', links);
 await browser.close();
 console.log('pages', index.length, 'images', Object.keys(images).length);

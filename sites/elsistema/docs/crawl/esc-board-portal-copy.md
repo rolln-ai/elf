@@ -44,8 +44,8 @@ Documents, Resources & Links
 
 [Button: Sponsorship Ask Letter](https://www.elsistemacolorado.org/esc-board-portal-copy)
 
-[Button: FY23 Cashflow](https://docs.google.com/spreadsheets/d/10_GMFivYsiQ0_ZF47LrDzkaKV1qv1JHiWtu1BoD32rE/edit#gid=56748753)
+[Button: FY23 Cashflow]([redacted: board file])
 
-[Button: FY23 Financials](https://drive.google.com/drive/folders/1uLYyvi4gi1M_kYPyCsIrdhBkECdEv-iU?ths=true)
+[Button: FY23 Financials]([redacted: board file])
 
-[Button: FY23 Budget](https://docs.google.com/spreadsheets/d/1ky8ULEEHb9dDwMRWisH4cCfARYJQCgjsUb8Z2kifNWU/edit#gid=1635573628)
+[Button: FY23 Budget]([redacted: board file])

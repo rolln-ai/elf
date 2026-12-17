@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import Lineup from '../components/Lineup.astro';
+import p from '../content/pages/board.json';
+import { block } from '../lib/text.ts';
+---
+<Base title={p.title} description={p.description}>
+  <Title ground="black" heading={p.heading} text={p.text} actions={p.actions}>
+    <div class="words" slot="side"><Fragment set:html={block(p.body, 'board.json')} /></div>
+  </Title>
+  <section class="on-black people" aria-label={p.heading}><div class="wrap"><Lineup list="board" row={3} /></div></section>
+</Base>

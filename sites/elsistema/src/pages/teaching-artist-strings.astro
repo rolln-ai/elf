@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import p from '../content/pages/teaching-artist-strings.json';
+import { line, block, plain } from '../lib/text.ts';
+const w = 'teaching-artist-strings.json';
+---
+<Base title={p.title} description={p.description}>
+  <Title ground="black" heading={p.heading} text={p.about} photo={p.photo} alt={p.alt} />
+  <section class="on-gold" aria-label={p.title}>
+    <div class="wrap grid pad split"><p class="big" set:html={line(p.apply, w)} /><ul class="facts">{p.facts.map((r) => <li set:html={plain(r)} />)}</ul></div>
+  </section>
+  <section class="on-white" aria-labelledby="summary">
+    <div class="wrap grid pad split job">
+      <div class="lead"><h2 id="summary">{p.summaryHeading}</h2><Fragment set:html={block(p.summary, w)} />
+        <h2>{p.dutiesHeading}</h2><p>{p.dutiesText}</p><ul class="facts">{p.duties.map((x) => <li>{x}</li>)}</ul></div>
+      <div class="words"><h2>{p.skillsHeading}</h2><ul class="facts">{p.skills.map((x) => <li>{x}</li>)}</ul></div>
+    </div>
+  </section>
+  <section class="on-black" aria-label={p.heading}><div class="wrap grid pad pair flow" set:html={block(p.equity, w)} /></section>
+</Base>

@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import p from '../content/pages/contact-esc.json';
+import { site, tel, mail } from '../lib/site';
+import { to } from '../lib/links';
+---
+<Base title={p.title} description={p.description}>
+  <Title ground="black" heading={p.heading} photo={p.photo} alt={p.alt} pos="50% 40%" wide>
+    <dl class="calls">
+      <div><dt>{p.lines[0].name}</dt><dd><a class="tel" href={tel(site.programs)}>{site.programs}</a></dd></div>
+      <div><dt>{p.lines[1].name}</dt><dd><a class="tel" href={tel(site.development)}>{site.development}</a></dd></div>
+      <div><dt>{p.lines[2].name}</dt><dd class="mail"><a href={mail(site.email)}>{site.email}</a></dd></div>
+    </dl>
+    <dl class="calls" slot="side">
+      <div><dt>{p.addressName}</dt><dd><a href={site.links.map}>{site.street}<br />{site.city}, {site.region} {site.zip}</a></dd></div>
+      <div><dt>{p.hoursName}</dt><dd>{site.hours.map((h, i) => <Fragment>{i > 0 && <br />}{h}</Fragment>)}</dd></div>
+      <div><dd class="mail"><a href={to(p.form.href, 'contact-esc.json')}>{p.form.label}</a></dd></div>
+    </dl>
+  </Title>
+</Base>

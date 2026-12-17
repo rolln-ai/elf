@@ -36,6 +36,7 @@ export const menu = [
   { label: 'Contact Us', href: '/contact-esc' },
 ];
 export const footer = [
+  { label: 'What We Do', href: '/what-we-do' },
   { label: 'After School Music', href: '/after-school-music' },
   { label: 'Early Childhood Music', href: '/early-childhood-music' },
   { label: 'Summer Programs', href: '/summer-programs' },

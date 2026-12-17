@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import Photo from '../components/Photo.astro';
+import p from '../content/pages/work-with-us.json';
+import { line, block, plain } from '../lib/text.ts';
+import { to } from '../lib/links';
+const w = 'work-with-us.json';
+---
+<Base title={p.title} description={p.description}>
+  <Title ground="black" heading={p.heading} text={p.text} photo={p.photo} alt={p.alt} pos="62% 50%" />
+  <section class="on-gold" aria-labelledby="jobs">
+    <div class="wrap grid pad split">
+      <h2 id="jobs">{p.jobsHeading}</h2>
+      {p.jobs.map((j) => <Fragment><div class="lead"><h3>{j.name}</h3><p set:html={line(j.apply, w)} /><p><a class="btn" href={to(j.more.href, w)}>{j.more.label}</a></p></div>
+        <ul class="facts">{j.rows.map((r) => <li set:html={plain(r)} />)}</ul></Fragment>)}
+    </div>
+  </section>
+  <section class="on-white" aria-labelledby="why">
+    <div class="wrap grid pad split">
+      <div class="lead"><h2 id="why">{p.whyHeading}</h2><p>{p.whyText}</p><ul class="facts">{p.why.map((x) => <li>{x}</li>)}</ul></div>
+      <div class="shot tall"><Photo src={p.whyPhoto} alt={p.whyAlt} /></div>
+    </div>
+    <div class="wrap grid pad split flip again">
+      <div class="lead"><h2>{p.whoHeading}</h2><p>{p.whoText}</p><ul class="facts">{p.who.map((x) => <li>{x}</li>)}</ul></div>
+      <div class="shot tall"><Photo src={p.whoPhoto} alt={p.whoAlt} /></div>
+    </div>
+  </section>
+  <section class="on-black" aria-labelledby="join">
+    <div class="wrap grid pad pair"><div><h2 id="join">{p.joinHeading}</h2><Fragment set:html={block(p.join, w)} /></div><div><h2>{p.equityHeading}</h2><Fragment set:html={block(p.equity, w)} /></div></div>
+  </section>
+</Base>

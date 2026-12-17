@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import Photo from '../components/Photo.astro';
+import p from '../content/pages/summer-programs.json';
+import { block, plain } from '../lib/text.ts';
+const w = 'summer-programs.json';
+---
+<Base title={p.title} description={p.description}>
+  <Title ground="gold" heading={p.heading} photo={p.photo} alt={p.alt} pos="50% 70%" wide actions={p.actions}>
+    <ul class="dates" slot="side">{p.programs.map((x) => <li><a href={`#${x.id}`}>{x.name}</a> <span set:html={plain(x.dates)} /></li>)}</ul>
+  </Title>
+  {p.programs.map((x, i) => (
+    <section class={i % 2 ? 'on-black' : 'on-white'} id={x.id} aria-labelledby={`h-${x.id}`}>
+      <div class:list={['wrap grid pad split', { flip: i % 2 }]}>
+        <div class="lead"><h2 id={`h-${x.id}`}>{x.name}</h2><p class="big" set:html={plain(x.dates)} /><Fragment set:html={block(x.text, w)} /><p><b>{x.note}</b></p></div>
+        <div class="shot"><Photo src={x.photo} alt={x.alt} sizes="(min-width: 900px) 42vw, 90vw" /></div>
+      </div>
+    </section>
+  ))}
+</Base>

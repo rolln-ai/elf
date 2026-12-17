@@ -1,0 +1,8 @@
+---
+// Someone's own words, alone, with the attribution ESC gives them.
+interface Props { quotes: { who: string; text: string }[] }
+const { quotes } = Astro.props;
+---
+<div class="says">
+  {quotes.map((q) => <figure><blockquote><p>{q.text}</p></blockquote><figcaption>{q.who}</figcaption></figure>)}
+</div>

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import Photo from '../components/Photo.astro';
+import p from '../content/pages/newsletters.json';
+import docs from '../content/settings/documents.json';
+import { mustBe } from '../lib/links';
+docs.newsletters.forEach((d) => mustBe('newsletter', d.href, `documents.json: ${d.name}`));
+---
+<Base title={p.title} description={p.description}>
+  <Title ground="black" heading={p.heading} big={p.text} actions={p.actions} photo={p.photo} alt={p.alt} pos="30% 50%">
+    <ul class="dates">{docs.newsletters.map((d) => <li><a href={d.href}>{d.name}</a></li>)}</ul>
+  </Title>
+</Base>

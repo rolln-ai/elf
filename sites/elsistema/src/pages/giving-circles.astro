@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import p from '../content/pages/giving-circles.json';
+import { line, plain } from '../lib/text.ts';
+import { to } from '../lib/links';
+const w = 'giving-circles.json';
+const monthly = p.circles.filter((c) => c.month), yearly = p.circles.filter((c) => !c.month);
+---
+<Base title={p.title} description={p.description}>
+  <Title ground="crimson" heading={p.heading} text={p.text} actions={p.actions}>
+    <div class="roll" slot="side">
+      <h2>{p.monthly}</h2>
+      <dl class="circles big-rows">{monthly.map((c) => <div><dt>{c.name}</dt><dd><b>{c.month}</b> <span>{c.year}</span></dd></div>)}</dl>
+    </div>
+  </Title>
+  <section class="on-white" aria-labelledby="circles">
+    <div class="wrap grid pad pair">
+      <div><h2 id="circles">{p.circlesHeading}</h2><dl class="circles">{[...yearly, ...monthly].map((c) => <div><dt>{c.name}</dt><dd>{c.year}</dd></div>)}</dl></div>
+      <div><h2>{p.levelsHeading}</h2><dl class="circles">{p.levels.map((c) => <div><dt>{c.name}</dt><dd>{c.amount}</dd></div>)}</dl>
+        <h2 class="next">{p.plannedHeading}</h2><p><b>{p.plannedName}</b><br />{p.plannedText}</p></div>
+    </div>
+  </section>
+  <section class="on-black" aria-labelledby="sponsor">
+    <div class="wrap grid pad split">
+      <div class="lead"><h2 id="sponsor">{p.sponsorHeading}</h2><p set:html={line(p.charity, w)} />
+        <div class="do">{p.places.map((x) => <a class="link" href={to(x.href, w)}>{x.label}</a>)}</div></div>
+      <div class="kinds">{p.sponsorships.map((s) => <div><h3>{s.name}</h3><ul class="facts">{s.items.map((i) => <li set:html={plain(i)} />)}</ul></div>)}</div>
+    </div>
+  </section>
+</Base>

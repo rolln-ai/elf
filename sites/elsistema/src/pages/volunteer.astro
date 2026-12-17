@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import Do from '../components/Do.astro';
+import Photo from '../components/Photo.astro';
+import p from '../content/pages/volunteer.json';
+import { plain } from '../lib/text.ts';
+---
+<Base title={p.title} description={p.description}>
+  <Title ground="gold" heading={p.heading} big={p.lead} text={p.text} photo={p.photo} alt={p.alt} pos="50% 45%" wide>
+    <div class="words" slot="side"><p><b>{p.check}</b></p><p>{p.form}</p><Do actions={p.actions} /></div>
+  </Title>
+  <section class="on-white" aria-labelledby="work">
+    <div class="wrap grid pad split">
+      <div class="lead"><h2 id="work">{p.workHeading}</h2><ul class="facts large">{p.work.map((x) => <li set:html={plain(x)} />)}</ul></div>
+      <div class="shot tall"><Photo src={p.workPhoto} alt={p.workAlt} pos="38% 50%" /></div>
+    </div>
+  </section>
+</Base>

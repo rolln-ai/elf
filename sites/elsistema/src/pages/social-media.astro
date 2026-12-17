@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import p from '../content/pages/social-media.json';
+import { site } from '../lib/site';
+import { to } from '../lib/links';
+const w = 'social-media.json';
+const social = [['Instagram', site.social.instagram], ['Facebook', site.social.facebook], ['YouTube', site.social.youtube], ['LinkedIn', site.social.linkedin]];
+---
+<Base title={p.title} description={p.description}>
+  <Title ground="black" heading={p.heading} photo={p.photo} alt={p.alt} wide>
+    <ul class="dates">{social.map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ul>
+    <div class="words reel" slot="side"><h2>{p.filmHeading}</h2><p><a class="btn" href={to(p.film.href, w)}>{p.film.label}</a></p>
+      <ul class="dates">{p.videos.map((v) => <li><a href={to(v.href, w)}>{v.label}</a></li>)}</ul></div>
+  </Title>
+</Base>

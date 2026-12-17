@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import Title from '../../components/Title.astro';
+import Dates from '../../components/Dates.astro';
+import { getCollection } from 'astro:content';
+import { days } from '../../lib/when';
+import p from '../../content/pages/concerts-events.json';
+// What has a page of its own and more to it than a date stays here once it is over.
+const own = (await getCollection('events')).filter((e) => !e.data.more && (e.body?.trim() || e.data.photos.length)).sort((a, b) => b.data.start.localeCompare(a.data.start));
+---
+<Base title={p.title} description={p.description}>
+  <Title ground="black" heading={p.heading} photo={p.photo} alt={p.alt} pos="60% 50%" wide>
+    <Dates slot="side"><p data-none hidden>{p.none}</p></Dates>
+  </Title>
+  <section class="on-white" aria-labelledby="past" data-events>
+    <div class="wrap grid pad">
+      <h2 id="past">{p.pastHeading}</h2>
+      <ul class="names past">
+        {own.map(({ id, data: e }) => <li data-event data-from={e.end}><a href={`/concerts-events/${id}`}>{e.title}</a> <span><time datetime={e.start}>{days(e.start, e.end)}</time><br />{e.place}</span></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

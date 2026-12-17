@@ -71,3 +71,6 @@ export function reader(where: string) {
 
 /** One line of text: bold, links, and phone numbers. */
 export const line = (text: string, where: string): string => reader(where).md.parseInline(facts(text, where)) as string;
+
+/** Several paragraphs or a list, with the same rules. */
+export const block = (text: string, where: string): string => reader(where).md.parse(facts(text, where)) as string;

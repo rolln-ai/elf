@@ -5,6 +5,6 @@ import fs from 'node:fs';
 const root = '.vercel/output/static';
 const paths = fs.readdirSync(root, { recursive: true })
   .filter((f) => f.endsWith('index.html') && !/^(admin|gone)\b/.test(f))
-  .map((f) => '/' + f.replace(/index\.html$/, ''))
+  .map((f) => '/' + f.replace(/\/?index\.html$/, ''))
   .sort();
 console.log(paths.join('\n'));

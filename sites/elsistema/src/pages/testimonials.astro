@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Do from '../components/Do.astro';
+import p from '../content/pages/testimonials.json';
+---
+<Base title={p.title} description={p.description}>
+  <section class="on-black stories" aria-labelledby="title">
+    <div class="wrap grid pad">
+      <h1 id="title">{p.heading}</h1>
+      {p.stories.map((s, i) => (
+        <figure class:list={['story', 'grid', { flip: i % 2 }]}>
+          <Photo src={s.photo} alt={s.alt} priority={i === 0} sizes="(min-width: 900px) 46vw, 90vw" />
+          <div><blockquote><p>{s.quote}</p></blockquote><figcaption>{s.name}</figcaption></div>
+        </figure>
+      ))}
+      <Do actions={p.actions} />
+    </div>
+  </section>
+</Base>

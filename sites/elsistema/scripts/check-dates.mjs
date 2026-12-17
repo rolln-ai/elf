@@ -57,7 +57,7 @@ for (const width of [390, 880]) {
   await p.locator('.menu summary').focus();
   await p.keyboard.press('Enter');
   check(await open(), `@${width}: Enter opens the menu`);
-  check((await p.evaluate(() => [...document.querySelectorAll('.menu a')].filter((a) => { const b = a.getBoundingClientRect(); return b.height >= 48 && b.left >= 0 && b.right <= innerWidth && a.scrollWidth <= a.clientWidth + 1; }).length)) >= 7, `@${width}: the open menu shows its links, each big enough to press`);
+  check((await p.evaluate(() => [...document.querySelectorAll('.menu a')].filter((a) => { const b = a.getBoundingClientRect(); return b.height >= 48 && b.left >= 0 && b.right <= innerWidth && a.scrollWidth <= a.clientWidth + 1; }).length)) >= 9, `@${width}: the open menu shows its links, each big enough to press`);
   await p.keyboard.press('Tab');
   check(await p.evaluate(() => !!document.activeElement.closest('.menu nav')), `@${width}: Tab moves into the open menu`);
   await p.keyboard.press('Escape');
@@ -70,7 +70,7 @@ for (const width of [390, 880]) {
   const p = await plain.newPage();
   await p.goto(`${base}/`, { waitUntil: 'load' });
   await p.locator('.menu summary').click();
-  check((await p.locator('.menu a:visible').count()) >= 7, 'with no JavaScript the menu opens and its links show');
+  check((await p.locator('.menu a:visible').count()) >= 9, 'with no JavaScript the menu opens and its links show');
   check((await p.locator('.dates [data-event]:visible').count()) === events.filter((e) => e.home).length, 'with no JavaScript the home page shows its events');
   await plain.close();
 }

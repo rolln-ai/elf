@@ -24,18 +24,18 @@ pnpm serve             # serves the built site at http://localhost:41162
 
 | Check | What it guards |
 | --- | --- |
-| `check-secrets` | No auto-login link and no session or sign-in token in `docs/` or `src/` |
+| `check-secrets` | No auto-login link, sign-in token, or key in `docs/` or `src/`, and no link to a file of yours on Google Drive, Docs, or Sheets |
 | `contrast` | Every color pair on every ground: 4.5 to 1 for words, 3 to 1 for buttons, lines, and rings |
 | `check-uploads` | Editors can upload images only, and `public/s/` holds PDFs only |
-| `check-guards` | The link rules, the Donate button, the text formatter, and editor sign-in, tested with hostile input |
+| `check-guards` | The link rules, the Donate button, the seven links that can't be moved, the text formatter, and editor sign-in, tested with hostile input |
 | `check-vendor` | The editor's files are the published Decap CMS 3.18.0, byte for byte |
 | `check-map` | The URL map, the pages, and the redirects agree |
 | `check-words` | Every line of text against the saved copy of your old site |
 | `strokes --check` | Both drawings of the 300 strokes hold exactly 300 |
 | `check-cms` | The editor has a field for everything in the content |
-| `copy-check` | No em dash or spaced en dash, and Oxford commas |
+| `copy-check` | No em dash, spaced en dash, or hyphen set as a dash, and Oxford commas |
 | `check-labels` | Every heading, link, and button is in your words, or is listed with a reason |
-| `check-links` | Every link, anchor, and outside address on every built page |
+| `check-links` | Every link, anchor, and outside address on every built page, and the seven fixed links each on its own page |
 
 ## Edit content
 
@@ -51,6 +51,7 @@ The editor is at `/admin`. On the preview it opens so you can look, but sign-in 
 - **A phone number or an address** changes once, in Contact details. Pages write `{{programs}}`, `{{development}}`, `{{email}}`, `{{ein}}`, or `{{address}}` where the fact goes.
 - **A form** is written by its name: `form:interest`, `form:interes`, `form:families`, or `form:preschools`. Change its address once in Contact details, and every button follows. The build accepts only Google Forms there.
 - **Donate** is pinned to one address in `src/lib/link-hosts.json`. An editor can't point it somewhere else, and a swap stops the build. Change it in a reviewed commit, in that file and in `src/content/settings/site.json`.
+- **Seven links can't be moved in the editor,** because a wrong one would send an applicant or a donor to the wrong place: the volunteer, instrument, contact, and board forms, the board commitment PDF, your Colorado Gives page, and your Zeffy page. The editor changes only their words. Each address is in `src/lib/link-hosts.json`, under `fixed`, with the page it belongs on, and the build stops if that page loses it. Change one in a reviewed commit.
 - **Any other outside link** must be on a host listed in `src/lib/link-hosts.json`. The message names the page and the address.
 - **The 300 strokes** are a drawing, not a counter. If the sentence changes to another number, change the count in `tools/strokes.mjs` too, and run it.
 
@@ -123,6 +124,19 @@ Do these in order, before elsistemacolorado.org points at this site.
 6. **Submit `/sitemap-index.xml`** in Google Search Console.
 7. **Set up editor sign-in,** with `/admin` protected first.
 
+### What the preview does differently, on purpose
+
+- **The editor's shell is public.** Anyone can open `/admin` on the preview, with its settings file and its script, so you can look. Sign-in is off, both sign-in addresses answer 503, and nothing can be saved. This is an exception for the demo only. On your own domain, protect `/admin`, `/admin/`, and everything under them first (step 6 of "Own the CMS and auth"), then check that a signed-out visitor is refused and an editor gets in.
+- **Every answer from this site carries `noindex, nofollow`.** Two answers come from Vercel before the site is reached, and neither serves a page:
+  - A plain `http://` address answers with a 308 to `https://`, with no robots header. The page it leads to has both words.
+  - The editor's source map, `/admin/decap/decap-cms.js.map`, is blocked. It answers 403 with `noindex` alone. Keep the block.
+- **A single deployment's own long address** (`elf-elsistema-...-rolln.vercel.app`) shows Vercel's team sign-in. That is Vercel's page, not this site's.
+
+### Board files
+
+- **Check who can open your board's files.** Your site still has a page, `/esc-board-portal-copy`, that links to finance files on Google. Check the sharing settings of each file there, and take the page down if nobody uses it. The files were never opened for this project. Here that address answers "gone" (410).
+- **In this repository,** the saved copy of that page no longer has the links, and the build stops if one comes back. They are still in earlier commits of the Day 17 branches, whose history was not rewritten. The merge to main will be squashed, so main never gets them.
+
 ## Forms, embeds, and outside links
 
 Nothing on the preview posts anywhere, and nothing from another site is embedded.
@@ -135,7 +149,7 @@ Nothing on the preview posts anywhere, and nothing from another site is embedded
 | Zeffy newsletter sign-up | A link in the footer | Nothing to do |
 | After-school interest, English and Spanish (Google Forms) | Links on the home page and After School Music, the Spanish one marked as Spanish | Fix the Spanish address (first suggested edit) |
 | Family class registration and preschool partner interest (Google Forms) | Links on the home page and Early Childhood Music | Nothing to do |
-| Volunteer application (Squarespace), `/volunteer` | The page's words, and a link to your live form | A form you own (Google Forms works), then its address in `src/lib/link-hosts.json`, under `live` |
+| Volunteer application (Squarespace), `/volunteer` | The page's words, and a link to your live form | A form you own (Google Forms works), then its address in `src/lib/link-hosts.json`, under `fixed` |
 | Instrument donation (Squarespace), `/donate` | The same | The same. The form asks for the value of each item |
 | Contact form (Squarespace), `/contact-us` | One Contact page at `/contact-esc`, with a link to your live form | The same, or drop the link and keep the phones and email |
 | Board application (Squarespace), `/board-application` | The same | The same |
@@ -168,9 +182,9 @@ Haydn chose a blend: "build Fable's concept with Opus's instrument stage."
 - **Type.** Poppins, the family in your logo and on your site. 800 for headings, 600 for actions and facts, and 400 for reading. Your site sets body text at 300, which is hard to read, so that weight isn't used.
 - **Color.** The logo's own: black, indigo, gold, teal, and crimson, plus white. Each ground sets the same seven jobs, so a color always means one thing. Crimson is for giving. Gold is the button on black. Indigo is for headings on white. Your site's mint isn't used, because it sits too close to the logo's teal.
 - **The instruments on black.** Indigo is only 2.52 to 1 against black, so a bass in its own color would vanish. Every instrument has a white edge, neck, and pegs, as your logo does on your shirts.
-- **Layout.** One container and one twelve-column grid on every page. Most pages split at column 8. Staff and board stand on one floor line, as the instruments do.
+- **Layout.** One container and one twelve-column grid on every page. Most pages split at column 8. Staff, faculty, and board stand on one floor line, as the instruments do.
 - **Motion.** Two, both tied to the scroll, and no words ever move. The 300 strokes light one by one from the inner ring out. The instruments stand up, violin first and bass last, away from the words. With reduced motion, everything is already lit and standing.
-- **Style-board idea.** Neither concept names one, and this build added none.
+- **Style-board idea.** No style board was available, so none was borrowed.
 
 ## Suggested edits
 
@@ -204,14 +218,15 @@ Your words are here as you wrote them. These are for you to decide.
 - "3-18" and "3–18".
 - "Masters Degree" and "Bachelors degree". Usually "master's degree" and "bachelor's degree".
 - "A Sample family home sheet".
+- "postions" for "positions", on `/staff`.
+- "D’Adarrio Foundation" in one list on `/donors-and-partners`, and "D'Addario Foundation" in another. The second is the foundation's own spelling.
 
 ### Text that was changed
 
-`docs/copy-changes.md` lists every change: dashes set as other punctuation, ranges written with "to", and four typing slips, such as "postions" for "positions" and "es here" after Jacob Kaminski's bio.
+`docs/copy-changes.md` lists every change: dashes set as other punctuation, ranges written with "to", and three typing slips, such as the stray "es here" after Jacob Kaminski's bio.
 
 ### Missing
 
-- **Staff bios.** Your staff page hides them behind "Click for Bio", and the saved copy doesn't have them. Nothing was made up. Katie Burns's faculty bio is on `/faculty`. Send the rest and they go in the editor.
 - **The volunteer packet.** The page says to download it, and the saved copy has no link. That sentence is left out.
 - **Larger photos** of some staff and faculty. Ingrid Larragoity-Martin's is 500 pixels wide.
 
@@ -221,15 +236,16 @@ Your words are here as you wrote them. These are for you to decide.
 
 - **The burst on the first screen stands still.** In Fable's concept it spread as you scrolled. The brief keeps two motions, so that one is gone. Haydn can ask for it back.
 - **The first photo keeps its cutout.** The background behind the six kids in ESC shirts was removed. No face, shirt, or instrument changed.
-- **The paper-violin girl's cutout is gone.** It had removed another child at the photo's edge. Here the photo is a plain crop inside a ring of strokes.
+- **The paper-violin girl's cutout is gone.** It had removed another child at the photo's edge. Here the photo is a plain crop with round corners, and the ring of strokes is drawn to clear them, so nothing is hidden and nobody is cut out.
 - **The burst is not on After School Music,** which the brief allowed, because the stage opens that page. It is on the home page, Early Childhood Music, and the 404 page.
-- **The stage is in three places:** the home page, After School Music, and Instrument Donation.
+- **The stage is in three places:** the home page, After School Music, and Instrument Donation. On the home page it holds the program's words and both interest forms, right over the violin and viola.
 
 **Words**
 
 - **The history on `/what-we-do`** is only what could be read from your panels. The history and the `/cgd` giving amounts are pictures on your site, so please read those two pages closely.
 - **Labels with no source** on your site, such as "Enroll", are in `docs/labels-ok.txt` with a reason for each.
 - **One survey answer names a child.** It is left out. No child is named here except Luna and Anthony, beside their own photos and words, as on your Stories page.
+- **Katie Burns's staff bio** ran some words together in the saved copy ("StringsPrograms"), where its lines broke. The spaces are back. Please read it once.
 - **Quotes stand alone,** never beside a photo of someone else.
 - **Photo descriptions are new.** One photo is filed as an outdoor rehearsal but shows students with boxed lunches, so its description says that.
 
@@ -240,4 +256,6 @@ Your words are here as you wrote them. These are for you to decide.
 - **`/home`** answers with the home page, because it is a live address on your site. It names `/` as the main one.
 - **`/resonance`** and the gala store are gone (410). Both were for past events.
 - **The PDF** was downloaded once from your site on December 17, 2026.
-- **The home page** has about 460 visible words, counting the roughly 60 in the preview note. The old one had 945.
+- **Faculty are in a new order.** The four conductors come first, then everyone else as you had them. The order is a number in the editor, so it's yours to change.
+- **The Calendar with nothing on it** shows one line of ours and your newsletter sign-up.
+- **The home page** has about 450 visible words, counting the roughly 60 in the preview note. The old one had 945.

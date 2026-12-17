@@ -1,0 +1,413 @@
+/* El Sistema Colorado, concept "Bigger Than They Are" (opus).
+   One container, one 12-column grid, every section. */
+
+:root {
+  /* Brand colors (brief section 6) */
+  --c-indigo: #3E4989;
+  --c-crimson: #BF2A3E;
+  --c-gold: #DFA837;
+  --c-teal: #86BBB3;
+  --c-mint: #9FCEC2;
+  --c-black: #000000;
+  --c-ink: #111111;
+  --c-paper: #FBF8F2;
+  --c-white: #FFFFFF;
+
+  /* Role tokens: one color, one job */
+  --ground: var(--c-paper);        /* page ground */
+  --text: var(--c-ink);            /* all text on light grounds */
+  --link: var(--c-indigo);         /* text links on paper */
+  --give: var(--c-crimson);        /* Donate and Give a gift, white text */
+  --join: var(--c-gold);           /* family sign-up buttons, ink text, ink edge */
+  --help: var(--c-indigo);         /* hero ground, Volunteer button, footer; white text */
+  --young: var(--c-mint);          /* Early Childhood ground, ink text */
+  --stage: var(--c-black);         /* concerts and the stage the instruments stand on; white text */
+  --focus-light: var(--c-ink);
+  --focus-dark: var(--c-gold);
+
+  --max: 1280px;
+  --pad: clamp(20px, 5vw, 80px);
+  --gap: clamp(12px, 1.7vw, 24px);
+  --section: clamp(5rem, 3rem + 6vw, 10rem);
+
+  --fs-body: clamp(1.125rem, 1.02rem + 0.32vw, 1.25rem);
+  --fs-small: 1.0625rem;
+  --fs-h1: clamp(2rem, 1.45rem + 1.75vw, 3.1rem);
+  --fs-h2: clamp(2.35rem, 1.5rem + 3vw, 4.25rem);
+  --fs-h3: clamp(1.6rem, 1.3rem + 1vw, 2.25rem);
+
+  --header-h: 72px;
+  --stage-h: 76px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 16px); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+h1, h2, h3 {
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  margin: 0;
+  overflow-wrap: normal;
+  text-wrap: balance;
+}
+h2 { font-size: var(--fs-h2); margin-bottom: 0.45em; }
+h3 { font-size: var(--fs-h3); }
+
+a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 2px; }
+a:hover { text-decoration-thickness: 3px; }
+
+:focus-visible { outline: 3px solid var(--focus-light); outline-offset: 3px; border-radius: 4px; }
+.hero-patch :focus-visible, .concerts :focus-visible, .site-footer :focus-visible { outline-color: var(--focus-dark); }
+
+.skip {
+  position: absolute; left: 12px; top: -100px; z-index: 100;
+  background: var(--c-ink); color: var(--c-white); padding: 12px 18px; border-radius: 8px;
+}
+.skip:focus { top: 12px; }
+
+/* ---------- The grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns:
+    [full-start] max(calc(var(--pad) - var(--gap)), calc((100% - var(--max)) / 2 - var(--gap)))
+    [content-start] repeat(12, minmax(0, 1fr))
+    [content-end] max(calc(var(--pad) - var(--gap)), calc((100% - var(--max)) / 2 - var(--gap)))
+    [full-end];
+  column-gap: var(--gap);
+}
+/* Column n of 12 starts at grid line n + 1. Narrow screens: one column. */
+.grid > * { grid-column: content-start / content-end; min-width: 0; }
+
+/* ---------- Buttons and links ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 1.4em;
+  border-radius: 12px; border: 2px solid transparent;
+  font-weight: 700; font-size: 1.0625rem; line-height: 1.2; text-decoration: none;
+  white-space: nowrap;
+}
+.btn-give { background: var(--give); color: var(--c-white); }
+.btn-give:hover { background: #A32234; }
+.btn-join { background: var(--join); color: var(--c-ink); border-color: var(--c-ink); }
+.btn-join:hover { background: #E8B954; }
+.btn-help { background: var(--help); color: var(--c-white); }
+.btn-help:hover { background: #333D77; }
+
+.text-link {
+  display: inline-flex; align-items: center; min-height: 48px;
+  font-weight: 600; color: inherit;
+}
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 1.75rem; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--ground);
+  border-bottom: 1px solid rgba(17, 17, 17, 0.14);
+}
+.header-grid { height: var(--header-h); align-items: center; }
+.header-grid > * { grid-row: 1; }
+.brand { grid-column: 2 / 6; justify-self: start; display: block; }
+.brand img { height: calc(var(--header-h) - 16px); width: auto; }
+.nav-wide { display: none; }
+.top-actions { grid-column: 6 / 14; justify-self: end; display: flex; align-items: center; gap: 4px 18px; }
+.top-link { font-weight: 700; color: var(--c-ink); min-height: 48px; display: inline-flex; align-items: center; padding: 0 4px; }
+.site-header .btn { min-height: 48px; padding: 0 1.1em; }
+
+.menu { position: relative; }
+.menu summary {
+  list-style: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 48px; min-width: 48px; padding: 0 6px;
+  font-weight: 700;
+}
+.menu summary::-webkit-details-marker { display: none; }
+.menu-bars, .menu-bars::before, .menu-bars::after {
+  display: block; width: 22px; height: 3px; background: var(--c-ink); border-radius: 2px; position: relative;
+}
+.menu-bars::before, .menu-bars::after { content: ""; position: absolute; left: 0; }
+.menu-bars::before { top: -7px; }
+.menu-bars::after { top: 7px; }
+.menu[open] .menu-bars { background: transparent; }
+.menu[open] .menu-bars::before { top: 0; transform: rotate(45deg); }
+.menu[open] .menu-bars::after { top: 0; transform: rotate(-45deg); }
+.menu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.menu-panel {
+  position: absolute; right: 0; top: calc(100% + 12px);
+  width: min(320px, calc(100vw - 2 * var(--pad)));
+  background: var(--ground); border: 2px solid var(--c-ink); border-radius: 12px;
+  padding: 8px 0;
+}
+.menu-panel ul, .nav-wide ul, .footer-links ul { list-style: none; margin: 0; padding: 0; }
+.menu-panel a {
+  display: flex; align-items: center; min-height: 48px; padding: 0 20px;
+  color: var(--c-ink); font-weight: 600; text-decoration: none;
+}
+.menu-panel a:hover { text-decoration: underline; }
+
+@media (max-width: 520px) {
+  :root { --header-h: 64px; }
+  .top-actions { gap: 4px 10px; }
+  .site-header .btn { padding: 0 0.9em; }
+}
+
+@media (min-width: 1140px) {
+  :root { --header-h: 84px; }
+  .brand { grid-column: 2 / 4; }
+  .nav-wide { display: block; grid-column: 4 / 11; justify-self: center; }
+  .nav-wide ul { display: flex; gap: 4px clamp(14px, 1.6vw, 28px); }
+  .nav-wide a {
+    display: inline-flex; align-items: center; min-height: 48px;
+    color: var(--c-ink); font-weight: 500; font-size: 1.0625rem; text-decoration: none;
+  }
+  .nav-wide a:hover { text-decoration: underline; }
+  .top-actions { grid-column: 11 / 14; }
+  .menu { display: none; }
+}
+
+/* ---------- Hero ---------- */
+.hero { padding-bottom: var(--section); }
+.hero-photo { grid-column: full-start / full-end; grid-row: 1; }
+.hero-photo img {
+  width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 56% 30%;
+}
+.hero-patch {
+  grid-column: full-start / full-end; grid-row: 2;
+  background: var(--help); color: var(--c-white);
+  display: grid; grid-template-columns: subgrid;
+  padding: 1.6rem 0 2rem;
+}
+.hero-copy { grid-column: 2 / 14; }
+.hero h1 { font-size: var(--fs-h1); margin-bottom: 0.55em; }
+.hero-facts { font-weight: 500; margin-bottom: 0; }
+.hero-lede { margin: 1rem 0 0; }
+.hero .actions { margin-top: 1rem; gap: 4px 28px; }
+.hero-patch .text-link { color: var(--c-white); }
+
+@media (min-width: 900px) {
+  .hero-photo { grid-row: 1 / 3; }
+  .hero-photo img {
+    aspect-ratio: auto;
+    height: clamp(760px, calc(100svh - var(--header-h)), 900px);
+    object-position: 50% 22%;
+  }
+  .hero-patch {
+    grid-column: full-start / 11; /* bleeds left, ends on column 9 */
+    align-self: end;
+    padding: clamp(2rem, 3.4vw, 3rem) 0;
+  }
+  .hero-copy { grid-column: 2 / 11; padding-right: clamp(1.5rem, 3vw, 3rem); }
+  .hero .actions { margin-top: 1.25rem; }
+}
+
+/* ---------- The Afterschool Music Program: instruments at true scale ---------- */
+.program {
+  /* One centimeter of instrument, in pixels. */
+  --cm: clamp(1.45px, 0.42vw, 2.1px);
+  position: relative; isolation: isolate;
+  overflow-x: clip;
+  row-gap: 0;
+  align-items: end;
+}
+.program-text { grid-row: 1; padding-bottom: 3rem; max-width: 36em; }
+.program-text h2 { max-width: 12em; }
+
+.inst { margin: 0; display: flex; flex-direction: column; align-items: center; grid-row: 2; }
+.inst img { width: auto; }
+.inst-violin img { height: calc(59 * var(--cm)); }
+.inst-viola img  { height: calc(67.1 * var(--cm)); }
+.inst-cello img  { height: calc(132.5 * var(--cm)); }
+.inst-bass img   { height: calc(185 * var(--cm)); }
+.inst figcaption {
+  height: var(--stage-h); display: flex; align-items: center;
+  color: var(--c-white); font-weight: 700; font-size: 1.0625rem; letter-spacing: 0.01em;
+}
+.program > .stage {
+  grid-column: full-start / full-end; grid-row: 2; align-self: end;
+  height: var(--stage-h); background: var(--stage); z-index: -1;
+}
+/* Phones: four instruments side by side, widths in proportion to their bodies. */
+.inst-violin { grid-column: 2 / 4; }
+.inst-viola  { grid-column: 4 / 7; }
+.inst-cello  { grid-column: 7 / 10; }
+.inst-bass   { grid-column: 10 / 14; }
+
+@media (min-width: 900px) {
+  .program { --cm: clamp(2.6px, 0.3vw + 0.1px, 4.2px); }
+  .program-text { grid-column: 2 / 8; grid-row: 1; padding-bottom: 3.5rem; align-self: start; }
+  .inst-violin { grid-column: 2 / 5; grid-row: 2; }
+  .inst-viola  { grid-column: 5 / 8; grid-row: 2; }
+  .inst-cello  { grid-column: 8 / 11; grid-row: 1 / 3; }
+  .inst-bass   { grid-column: 11 / 14; grid-row: 1 / 3; }
+}
+
+/* ---------- Ensemble Classes ---------- */
+.ensembles { padding-top: clamp(3.5rem, 2rem + 4vw, 6rem); padding-bottom: var(--section); }
+.ensembles h3 { margin-bottom: 1.5rem; }
+.ensemble-list { margin: 0; display: grid; grid-template-columns: 1fr; column-gap: var(--gap); }
+.ensemble-list > div { border-top: 2px solid var(--c-ink); padding: 1rem 0 1.15rem; }
+.ensemble-list dt { font-weight: 800; font-size: clamp(1.45rem, 1.2rem + 0.9vw, 2rem); line-height: 1.15; }
+.ensemble-list dd { margin: 0.2rem 0 0; }
+.ensembles-more { margin: 1.25rem 0 0; }
+
+@media (min-width: 900px) {
+  .ensembles h3 { grid-column: 2 / 14; }
+  .ensemble-list { grid-column: 2 / 14; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(4, auto); }
+  .ensemble-list > div:nth-child(-n + 4) { grid-column: 1 / 7; }
+  .ensemble-list > div:nth-child(n + 5) { grid-column: 7 / 13; }
+  .ensemble-list > div { display: grid; grid-template-columns: subgrid; align-items: baseline; }
+  .ensemble-list dt { grid-column: 1 / 4; }
+  .ensemble-list dd { grid-column: 4 / 7; }
+  .ensemble-list dd { margin: 0; }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .ensemble-list > div { display: block; }
+  .ensemble-list dd { margin-top: 0.2rem; }
+}
+
+/* ---------- Early Childhood Music ---------- */
+.early { background: var(--young); padding-block: var(--section); row-gap: var(--gap); }
+.early-photo img, .early-photo-2 img, .give-photo img, .volunteer-photo img { width: 100%; border-radius: 14px; }
+.early-photo img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; }
+.early-text { padding: 2rem 0 1rem; }
+.early-text .text-link { color: var(--c-ink); }
+.early-photo-2 img { aspect-ratio: 3 / 2; object-fit: cover; }
+
+@media (min-width: 900px) {
+  .early { align-items: stretch; }
+  .early-photo { grid-column: 2 / 8; grid-row: 1 / 3; }
+  .early-photo img { height: 100%; aspect-ratio: auto; }
+  .early-text { grid-column: 9 / 14; grid-row: 1; padding: 0 0 1.5rem; }
+  .early-photo-2 { grid-column: 9 / 14; grid-row: 2; align-self: end; }
+}
+
+/* ---------- Concerts ---------- */
+.concerts { background: var(--stage); color: var(--c-white); padding-bottom: var(--section); }
+.concerts a:not(.btn) { color: var(--c-white); }
+.concert-photo { overflow: clip; }
+.concert-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 40%; }
+.concerts-grid { padding-top: clamp(3rem, 2rem + 4vw, 6rem); row-gap: 3rem; }
+.concerts-text p { font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem); font-weight: 500; line-height: 1.35; max-width: 22em; }
+.concerts-text p + p { font-size: var(--fs-body); }
+.concerts-dates h3 { margin-bottom: 1rem; }
+.dates { list-style: none; margin: 0; padding: 0; }
+.dates li:last-child { border-bottom: 2px solid rgba(255, 255, 255, 0.85); }
+.dates li { border-top: 2px solid rgba(255, 255, 255, 0.85); padding: 0.9rem 0; display: grid; gap: 0.1rem; }
+.dates .date { font-weight: 700; }
+.concerts .btn-join { border-color: var(--c-gold); }
+
+@media (min-width: 900px) {
+  .concert-photo img { aspect-ratio: auto; height: clamp(360px, 62vh, 640px); }
+  .concerts-text { grid-column: 2 / 8; }
+  .concerts-dates { grid-column: 9 / 14; }
+}
+
+/* ---------- Make a Difference ---------- */
+.give { padding-block: var(--section); row-gap: 2.5rem; align-items: center; }
+.give-text { max-width: 36em; }
+.circles { margin: 1.5rem 0 0; display: grid; }
+.circles > div { display: flex; justify-content: space-between; gap: 1rem; border-top: 2px solid var(--c-ink); padding: 0.7rem 0; }
+.circles > div:last-child { border-bottom: 2px solid var(--c-ink); }
+.circles dt { font-weight: 700; }
+.circles dd { margin: 0; font-weight: 500; }
+.give .text-link { color: var(--c-ink); }
+.give-photo img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 66% 30%; }
+
+@media (min-width: 900px) {
+  .give-text { grid-column: 2 / 8; grid-row: 1; }
+  .give-photo { grid-column: 9 / 14; grid-row: 1; }
+}
+
+/* ---------- Volunteering ---------- */
+.volunteer { padding-bottom: var(--section); row-gap: 2.5rem; align-items: center; }
+.volunteer-photo img { aspect-ratio: 4 / 3; object-fit: cover; }
+.plain-list { margin: 0 0 1em; padding: 0; list-style: none; }
+.plain-list li { border-top: 2px solid var(--c-ink); padding: 0.6rem 0; font-weight: 500; }
+.plain-list li:last-child { border-bottom: 2px solid var(--c-ink); }
+
+@media (min-width: 900px) {
+  .volunteer-photo { grid-column: 2 / 9; grid-row: 1; }
+  .volunteer-text { grid-column: 9 / 14; grid-row: 1; }
+}
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--help); color: var(--c-white); padding: clamp(3.5rem, 2rem + 4vw, 5.5rem) 0 2.5rem; }
+.site-footer a { color: var(--c-white); }
+.footer-grid { row-gap: 2rem; }
+.footer-name { font-weight: 800; font-size: 1.5rem; margin-bottom: 0.25rem; }
+.footer-tagline { font-weight: 700; margin-bottom: 1rem; }
+.footer-contact a { display: inline-flex; align-items: center; min-height: 48px; }
+.footer-contact p { line-height: 1.5; }
+.footer-links ul { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+.footer-links a { display: inline-flex; min-height: 48px; align-items: center; }
+.footer-note { border-top: 1px solid rgba(255, 255, 255, 0.5); padding-top: 1.5rem; margin: 0.5rem 0 0; font-size: var(--fs-small); }
+
+@media (min-width: 900px) {
+  .footer-where { grid-column: 2 / 6; }
+  .footer-contact { grid-column: 6 / 10; }
+  .footer-links { grid-column: 10 / 14; }
+  .footer-note { grid-column: 2 / 14; }
+}
+
+/* ---------- Motion (scroll-driven, CSS only) ----------
+   1. The instruments start lying on the stage, the way cellos rest on the
+      classroom floor before a recital, and stand up as the stage comes into
+      view: violin first, bass last. Labels never move.
+   2. The concert photo's stage lights come up as it scrolls in. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .program { timeline-scope: --stage; }
+    .program > .stage { view-timeline-name: --stage; view-timeline-axis: block; }
+    .inst img {
+      transform-origin: 100% 100%;
+      animation: stand-up linear both;
+      animation-timeline: --stage;
+    }
+    html .inst-violin img { animation-range: cover 0% cover 24%; }
+    html .inst-viola img  { animation-range: cover 4% cover 30%; }
+    html .inst-cello img  { animation-range: cover 8% cover 36%; }
+    html .inst-bass img   { animation-range: cover 12% cover 42%; }
+
+    .concert-photo img {
+      animation: lights-up linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 42%;
+    }
+  }
+}
+@keyframes stand-up {
+  0%   { transform: rotate(90deg); }
+  70%  { transform: rotate(-3deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes lights-up {
+  from { filter: brightness(0.22) saturate(0.5); }
+  to   { filter: brightness(1) saturate(1); }
+}
+
+@media (forced-colors: active) {
+  .btn { border-color: ButtonText; }
+  .program > .stage { background: CanvasText; }
+  .inst figcaption { color: Canvas; forced-color-adjust: none; }
+}
+
+@media (min-width: 640px) and (max-width: 899px) {
+  .ensemble-list { grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(4, auto); }
+}

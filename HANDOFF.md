@@ -160,3 +160,4 @@ Still optional, for Haydn: connect Vercel's Git integration with production bran
 | 2026-12-02 | `e605355` (pushed): Day 2 Westside CARES, Haydn's 6:15 PM edits, refreshed after captures (#14) | `dpl_3PRE4iXd8GzQUZJFG5e9zGMQN7Sj` | https://elf.rolln.ai |
 | 2026-12-13 | `66cffcb` (pushed): Days 12 Respite Care (#54) and 13 Meals on Wheels of Boulder (#55) published | `dpl_DjEDMfobwF57tdLNDEPkroEEwPzy` | https://elf.rolln.ai |
 | 2026-12-16 | `0034b12` (pushed): Day 16 Rocky Mountain Raptor Program published (#61) | `dpl_5WBo9HSfm9p5asUyGkx8413NMYZC` | https://elf.rolln.ai |
+| 2026-12-17 | `6fffc7a` (pushed): Day 17 El Sistema Colorado published (#63) | `dpl_EEvruGpYbXPAtYodh7STS1vjRYo5` | https://elf.rolln.ai |

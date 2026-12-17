@@ -24,3 +24,5 @@ This is a preview host, so an answer without both `noindex` and `nofollow` count
 The reason for each row is in the notes column of the map.
 
 Rerun: `node scripts/check-redirects.mjs https://elsistema.elf.rolln.ai`
+
+This run followed the release of commit `ae598ac3`. The squash merge to main (`6fffc7a8`) has the same site files, plus `usage.json`.

@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import Photo from '../components/Photo.astro';
+import p from '../content/pages/what-we-do.json';
+import { block, plain } from '../lib/text.ts';
+import { to } from '../lib/links';
+const w = 'what-we-do.json';
+---
+<Base title={p.title} description={p.description}>
+  <Title ground="black" heading={p.heading} text={p.text} photo={p.photo} alt={p.alt} pos="72% 50%" />
+  <section class="on-teal" aria-label={`${p.visionName}, ${p.missionName}`}>
+    <div class="wrap grid pad pair"><div><h2>{p.visionName}</h2><p>{p.vision}</p></div><div><h2>{p.missionName}</h2><p>{p.mission}</p></div></div>
+  </section>
+  <section class="on-white"><div class="wrap pad pair flow" set:html={block(p.body, w)} /></section>
+  <section class="on-black" aria-labelledby="history">
+    <Photo class="bleed" src={p.wide} alt={p.wideAlt} sizes="100vw" pos="50% 60%" />
+    <div class="wrap grid pad split">
+      <div class="lead"><h2 id="history">{p.historyHeading}</h2><Fragment set:html={block(p.history, w)} /></div>
+      <div class="words"><h3>{p.movementHeading}</h3><p>{p.movement}</p></div>
+    </div>
+  </section>
+  <section class="on-gold" aria-labelledby="involved">
+    <div class="wrap grid pad split"><div class="lead"><h2 id="involved">{p.involvedHeading}</h2><p>{p.involved}</p></div>
+      <ul class="dates">{p.ways.map((x) => <li><a href={to(x.href, w)}>{x.label}</a></li>)}</ul></div>
+  </section>
+</Base>

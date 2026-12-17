@@ -1,0 +1,24 @@
+/* El Sistema Colorado. Brand colors, then the jobs they do. Every section names
+   its ground (on-black, on-white, ...), and each ground sets the same tokens, so
+   one color has one job. scripts/contrast.mjs checks every pair and stops the
+   build under 4.5:1 for text or 3:1 for marks. */
+:root {
+  --black: #000000;
+  --white: #ffffff;
+  --indigo: #3e4989;
+  --teal: #86bbb3;
+  --gold: #dfa837;
+  --crimson: #bf2a3e;
+  --gray-dark: #6f6f6f;
+  --gray-mid: #7c7c7c;
+}
+.on-black { --ground: var(--black); --ink: var(--white); --head: var(--white); --act: var(--gold); --act-ink: var(--black); --rule: var(--gray-dark); --focus: var(--gold); }
+.on-white { --ground: var(--white); --ink: var(--black); --head: var(--indigo); --act: var(--black); --act-ink: var(--white); --rule: var(--gray-mid); --focus: var(--indigo); }
+.on-teal { --ground: var(--teal); --ink: var(--black); --head: var(--black); --act: var(--black); --act-ink: var(--white); --rule: var(--black); --focus: var(--black); }
+.on-gold { --ground: var(--gold); --ink: var(--black); --head: var(--black); --act: var(--black); --act-ink: var(--white); --rule: var(--black); --focus: var(--black); }
+.on-crimson { --ground: var(--crimson); --ink: var(--white); --head: var(--white); --act: var(--white); --act-ink: var(--black); --rule: var(--white); --focus: var(--white); }
+.give { --act: var(--crimson); --act-ink: var(--white); }
+@media (prefers-contrast: more) {
+  .on-black { --rule: var(--white); }
+  .on-white { --head: var(--black); --rule: var(--black); --focus: var(--black); }
+}

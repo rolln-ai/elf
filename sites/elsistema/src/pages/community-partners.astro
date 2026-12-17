@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import p from '../content/pages/community-partners.json';
+import { plain } from '../lib/text.ts';
+---
+<Base title={p.title} description={p.description}>
+  <Title ground="black" heading={p.heading} text={p.text} actions={p.actions} photo={p.photo} alt={p.alt} pos="50% 45%" wide>
+    <div class="words" slot="side"><p>{p.more[1]}</p></div>
+  </Title>
+  <section class="on-white" aria-labelledby="partners">
+    <div class="wrap grid pad told-top">
+      <h2 id="partners">{p.partnersHeading}</h2>
+      <p class="intro">{p.more[0]}</p>
+      <ul class="names told">{p.partners.map((m) => <li><h3>{m.name}</h3><p set:html={plain(m.text)} /></li>)}</ul>
+    </div>
+  </section>
+</Base>

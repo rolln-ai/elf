@@ -1,0 +1,22 @@
+---
+// The instrument stage, from Opus's concept: the four instruments a child can
+// choose, at their true sizes (tools/instruments.mjs, one drawing unit to a
+// centimeter), standing on one floor line with their names under them. The
+// words go in the space the small ones leave. As the floor comes into view
+// each stands up about its foot, violin first and bass last, away from the
+// words (global.css, "Motion").
+import violin from '../drawings/violin.svg?raw';
+import viola from '../drawings/viola.svg?raw';
+import cello from '../drawings/cello.svg?raw';
+import bass from '../drawings/bass.svg?raw';
+interface Props { floor?: string }
+const { floor } = Astro.props;
+const four = [['violin', 'Violin', violin], ['viola', 'Viola', viola], ['cello', 'Cello', cello], ['bass', 'Bass', bass]];
+---
+<div class="stage on-black">
+  <div class="wrap grid">
+    <div class="say lead"><slot /></div>
+    {four.map(([id, name, svg]) => <figure class={`inst ${id}`}><Fragment set:html={svg} /><figcaption>{name}</figcaption></figure>)}
+  </div>
+  <div class:list={["floor", floor]} aria-hidden="true"></div>
+</div>

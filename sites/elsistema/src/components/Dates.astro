@@ -1,0 +1,23 @@
+---
+// Every event still to come, soonest first. Each leaves the page by itself when
+// it is over, Denver time (public/js/site.js), with no rebuild.
+import { getCollection } from 'astro:content';
+import { days, hours } from '../lib/when';
+import { to } from '../lib/links';
+interface Props { home?: boolean; heading?: 'h2' | 'h3' }
+const { home = false } = Astro.props;
+const all = (await getCollection('events')).filter((e) => !home || e.data.home).sort((a, b) => a.data.start.localeCompare(b.data.start));
+const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Denver', dateStyle: 'short', timeStyle: 'short' }).format(new Date()).replace(' ', 'T');
+const coming = all.filter((e) => e.data.end >= today);
+---
+<div class="dates" data-events>
+  <ul>
+    {coming.map(({ id, data: e }) => (
+      <li data-event data-until={e.end}>
+        <a href={to(e.more ?? `/concerts-events/${id}`, `events/${id}`)}>{e.title}</a>
+        <span><time datetime={e.start}>{days(e.start, e.end)}</time>{!home && hours(e.start, e.end) && !e.more && <Fragment>, {hours(e.start, e.end)}</Fragment>}</span>
+        {!home && e.place && <span>{e.place}</span>}
+      </li>
+    ))}
+  </ul>
+</div>

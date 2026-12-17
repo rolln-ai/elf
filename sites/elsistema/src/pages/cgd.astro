@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import Do from '../components/Do.astro';
+import p from '../content/pages/cgd.json';
+import { block, plain } from '../lib/text.ts';
+const w = 'cgd.json';
+const actions = [...p.actions, { fixed: 'colorado', label: p.fixed.colorado.label }];
+---
+<Base title={p.title} description={p.description}>
+  <Title ground="crimson" heading={p.heading} text={p.text} actions={actions} photo={p.photo} alt={p.alt} />
+  <section class="on-white" aria-labelledby="can">
+    <div class="wrap grid pad"><h2 id="can">{p.canHeading}</h2>
+      <dl class="amounts">{p.can.map((c) => <div><dt>{c.amount}</dt><dd>{c.text}</dd></div>)}</dl></div>
+  </section>
+  <section class="on-black" aria-labelledby="funding">
+    <div class="wrap grid pad split"><div class="lead"><h2 id="funding">{p.fundingHeading}</h2><Fragment set:html={block(p.funding, w)} /></div>
+      <div class="words"><p set:html={plain(p.about)} /><p class="big">{p.close}</p><Do actions={actions} where={w} /></div></div>
+  </section>
+</Base>

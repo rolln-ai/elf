@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import p from '../content/pages/partner-preschools.json';
+import { plain, block } from '../lib/text.ts';
+---
+<Base title={p.title} description={p.description}>
+  <Title ground="teal" heading={p.heading} text={p.text} actions={p.actions} photo={p.photo} alt={p.alt} wide>
+    <div class="roll" slot="side"><h2>{p.listHeading}</h2><ul class="names">{p.list.map((x) => <li><b>{x}</b></li>)}</ul></div>
+  </Title>
+  <section class="on-white"><div class="wrap grid pad pair" set:html={block(p.body, 'partner-preschools.json')} /></section>
+</Base>

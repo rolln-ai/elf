@@ -1,0 +1,33 @@
+---
+import logo from '../assets/photos/logo-white.webp';
+import { getImage } from 'astro:assets';
+import { site, footer, tel, mail, indexable } from '../lib/site';
+import { resolve } from '../lib/links';
+import note from '../lib/demo-note.json';
+const mark = await getImage({ src: logo, width: 400, format: 'webp', quality: 88 });
+const social = [['Instagram', site.social.instagram], ['Facebook', site.social.facebook], ['YouTube', site.social.youtube], ['LinkedIn', site.social.linkedin]];
+---
+<footer class="on-black foot">
+  <div class="wrap grid pad">
+    <div class="where">
+      <img src={mark.src} width="400" height="251" alt="" loading="lazy" />
+      <p><a href={site.links.map}>{site.street}<br />{site.city}, {site.region} {site.zip}</a></p>
+      <ul class="reach">
+        <li>Programs <a class="tel" href={tel(site.programs)}>{site.programs}</a></li>
+        <li>Development <a class="tel" href={tel(site.development)}>{site.development}</a></li>
+        <li><a href={mail(site.email)}>{site.email}</a></li>
+      </ul>
+    </div>
+    <nav class="more" aria-label="All pages">
+      {footer.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <div class="follow">
+      <a href={resolve('zeffy:newsletter')}>Sign Up For Our Newsletter</a>
+      {social.map(([label, href]) => <a href={href}>{label}</a>)}
+    </div>
+    {!indexable && <div class="preview">
+      <h2>About this preview</h2>
+      <p>This is a volunteer-built concept for {note.org}, not their official site, which is <a href={note.officialUrl}>{note.officialLabel}</a>. You can read <a href={note.repoUrl}>how it was built</a>. If you work with {note.org} and would like to use any of it, I’m happy to help: <a href={mail(note.helpEmail)}>{note.helpEmail}</a>. <a href={note.seriesUrl}>{note.seriesText}</a></p>
+    </div>}
+  </div>
+</footer>

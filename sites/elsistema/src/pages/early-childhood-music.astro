@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Do from '../components/Do.astro';
+import Says from '../components/Says.astro';
+import p from '../content/pages/early-childhood-music.json';
+import { line, plain } from '../lib/text.ts';
+import { to } from '../lib/links';
+import burst from '../drawings/burst-first.svg?url';
+const w = 'early-childhood-music.json';
+---
+<Base title={p.title} description={p.description}>
+  <section class="ece on-teal" aria-labelledby="title">
+    <div class="wrap grid pad">
+      <div class="lead">
+        <h1 id="title">{p.heading}</h1>
+        <p set:html={plain(p.text)} />
+        <p>{p.belief}</p>
+        <Do actions={p.actions} where={w} />
+      </div>
+      <div class="girl">
+        <img class="burst" src={burst} width="1200" height="1200" alt="" />
+        <Photo src={p.photo} alt={p.alt} sizes="(min-width: 900px) 30vw, 70vw" priority />
+      </div>
+    </div>
+  </section>
+  <section class="on-white" aria-labelledby="neighborhood">
+    <div class="wrap grid pad pair">
+      <div><Photo src={p.neighborhoodPhoto} alt={p.neighborhoodAlt} sizes="(min-width: 900px) 46vw, 90vw" />
+        <h2 id="neighborhood">{p.neighborhoodHeading}</h2><p>{p.neighborhoodText}</p><Do actions={[p.neighborhoodAction]} where={w} /></div>
+      <div><Photo src={p.preschoolPhoto} alt={p.preschoolAlt} sizes="(min-width: 900px) 46vw, 90vw" />
+        <h2>{p.preschoolHeading}</h2><p set:html={plain(p.preschoolText)} /><Do actions={p.preschoolActions} where={w} quiet /></div>
+    </div>
+  </section>
+  <section class="on-black" aria-labelledby="unique">
+    <Photo class="bleed" src={p.wide} alt={p.wideAlt} sizes="100vw" pos="50% 30%" />
+    <div class="wrap grid pad split">
+      <div class="lead"><h2 id="unique">{p.uniqueHeading}</h2><p class="big" set:html={plain(p.numbers)} /></div>
+      <ul class="facts">{p.unique.map((x) => <li>{x}</li>)}</ul>
+    </div>
+  </section>
+  <section class="on-white" aria-labelledby="lesson">
+    <div class="wrap grid pad split">
+      <div class="lead">
+        <h2 id="lesson">{p.lessonHeading}</h2><p>{p.lessonText}</p>
+        <ol class="steps">{p.lesson.map((x) => <li>{x}</li>)}</ol>
+      </div>
+      <figure class="shot sheet"><Photo src={p.sheetPhoto} alt={p.sheetAlt} /><figcaption>{p.sheetCaption}</figcaption></figure>
+    </div>
+  </section>
+  <section class="on-teal" aria-labelledby="survey">
+    <div class="wrap grid pad split">
+      <div class="lead"><h2 id="survey" set:html={plain(p.surveyHeading)} /><p set:html={plain(p.surveyText)} /></div>
+      <ul class="answers">{p.survey.map((x) => <li>{x}</li>)}</ul>
+    </div>
+  </section>
+  <section class="on-white" aria-labelledby="teachers">
+    <div class="wrap grid pad split">
+      <div class="lead"><h2 id="teachers">{p.teachersHeading}</h2></div>
+      <ul class="facts across">{p.teachers.map((x) => <li>{x}</li>)}</ul>
+      <div class="across"><Says quotes={p.quotes} /></div>
+    </div>
+  </section>
+  <section class="on-teal" aria-label={p.film.label}>
+    <div class="wrap grid pad split closing"><p class="big" set:html={line(p.more, w)} /><a class="link" href={to(p.film.href, w)}>{p.film.label}</a></div>
+  </section>
+</Base>

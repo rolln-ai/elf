@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Do from '../components/Do.astro';
+import Stage from '../components/Stage.astro';
+import Says from '../components/Says.astro';
+import p from '../content/pages/after-school-music.json';
+import { line, plain } from '../lib/text.ts';
+const w = 'after-school-music.json';
+---
+<Base title={p.title} description={p.description}>
+  <section class="opening" id="enroll" aria-labelledby="title">
+    <Stage>
+      <h1 id="title">{p.heading}</h1>
+      <p set:html={line(p.text, w)} />
+      <Do actions={p.forms} where={w} />
+      <p>{p.instruments}</p>
+    </Stage>
+  </section>
+  <section class="on-white">
+    <Photo class="bleed" src={p.photo} alt={p.alt} sizes="100vw" pos="50% 60%" />
+    <div class="wrap grid pad split">
+      <ul class="facts large">{p.facts.map((f) => <li set:html={plain(f)} />)}</ul>
+      <div class="aside"><p class="big">{p.formText}</p><Do actions={p.forms} where={w} /></div>
+    </div>
+  </section>
+  <section class="on-teal" aria-label={p.quotes.map((q) => q.who).join(', ')}><div class="wrap pad"><Says quotes={p.quotes} /></div></section>
+  <section class="on-white" aria-labelledby="ensembles">
+    <div class="wrap grid pad split">
+      <div class="lead">
+        <h2 id="ensembles">{p.ensemblesHeading}</h2>
+        <p>{p.ensemblesText}</p>
+        <p>{p.ensemblesMore}</p>
+      </div>
+      <div class="shot"><Photo src={p.ensemblesPhoto} alt={p.ensemblesAlt} /></div>
+      <ul class="names open">
+        {p.ensembles.map((e) => <li><b>{e.name}</b><span set:html={plain(e.who)} /><span>{e.days}</span><span>{e.years}</span></li>)}
+      </ul>
+    </div>
+  </section>
+  <section class="on-black" aria-labelledby="accelerando">
+    <div class="wrap grid pad split">
+      <div class="lead">
+        <h2 id="accelerando">{p.accelerandoHeading}</h2>
+        <h3>{p.masterclassesHeading}</h3>
+        {p.masterclasses.map((t) => <p>{t}</p>)}
+        <h3>{p.lessonsHeading}</h3>
+        {p.lessons.map((t) => <p>{t}</p>)}
+        <p>{p.accelerandoText}</p>
+      </div>
+      <div class="shot tall"><Photo src={p.accelerandoPhoto} alt={p.accelerandoAlt} /></div>
+    </div>
+  </section>
+</Base>

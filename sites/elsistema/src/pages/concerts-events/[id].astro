@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Title from '../../components/Title.astro';
+import Photo from '../../components/Photo.astro';
+import { getCollection } from 'astro:content';
+import { days, hours } from '../../lib/when';
+import { block } from '../../lib/text.ts';
+export async function getStaticPaths() {
+  return (await getCollection('events')).filter((e) => !e.data.more).map((e) => ({ params: { id: e.id }, props: { e } }));
+}
+const { e } = Astro.props;
+const d = e.data, w = `events/${e.id}.md`;
+const site = Astro.site!;
+const when = days(d.start, d.end), time = hours(d.start, d.end);
+const desc = d.description ?? `${d.title}, ${when}${time ? `, ${time}` : ''}${d.place ? `, ${d.place}` : ''}.`;
+// The offset is Denver's on that day, so search engines show the right hour.
+const zone = (s: string) => { const at = new Date(`${s}:00Z`); const name = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', timeZoneName: 'longOffset' }).formatToParts(at).find((x) => x.type === 'timeZoneName')!.value; return `${s}:00${name.replace('GMT', '')}`; };
+const ld = d.place ? [{ '@context': 'https://schema.org', '@type': 'Event', name: d.title, startDate: zone(d.start), endDate: zone(d.end), location: { '@type': 'Place', name: d.place, address: d.address }, organizer: { '@id': new URL('/#org', site).href }, url: new URL(`/concerts-events/${e.id}`, site).href }] : [];
+const [first, ...rest] = d.photos;
+---
+<Base title={d.title} description={desc} ld={ld}>
+  <Title ground="black" heading={d.title} photo={first?.photo} alt={first?.alt} wide={!!first} class="event">
+    <p class="big"><time datetime={d.start}>{when}</time>{time && <Fragment><br />{time}</Fragment>}</p>
+    {d.place && <p>{d.place}{d.address && <Fragment><br />{d.address}</Fragment>}</p>}
+    <div class="words" slot="side"><Fragment set:html={block(e.body ?? '', w)} /><p><a class="link" href="/concerts-events">Calendar</a></p></div>
+  </Title>
+  {rest.length > 0 && <section class="on-black"><div class="wrap grid pad album">{rest.map((x) => <Photo src={x.photo} alt={x.alt} sizes="(min-width: 900px) 46vw, 90vw" />)}</div></section>}
+</Base>

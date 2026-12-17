@@ -1,0 +1,39 @@
+{
+  "_about": "Every outside address this site may link to. src/lib/links.ts reads it, and the build stops on anything else. To allow a new host or form, add it here in a reviewed commit. \"fixed\" holds the seven links an editor cannot move: each has one address and one page, that page's template writes it, the editor holds only its words, and the build stops if the page is missing it. A name under \"named\" is written in a page as zeffy:newsletter, and its address is typed only here, with the pages it belongs on (\"*\" is every page). \"slots\" ties words to one address: a link with those words goes there on every page, whoever edits it. The four Google Forms are in Contact details, hours, and outside links (src/content/settings/site.json), where ESC can change them, and each must be a Google Form.",
+  "pinned": { "donate": "https://www.zeffy.com/en-US/donation-form/annual-giving-campaign-14" },
+  "own": ["elsistemacolorado.org", "www.elsistemacolorado.org"],
+  "mail": ["elsistemacolorado.org"],
+  "forms": ["docs.google.com", "forms.gle"],
+  "open": {
+    "social": ["www.facebook.com", "www.instagram.com", "www.youtube.com", "www.linkedin.com"],
+    "film": ["www.youtube.com"],
+    "report": ["online.fliphtml5.com"],
+    "newsletter": ["simplyk-bucket-production.s3.ca-central-1.amazonaws.com"],
+    "map": ["www.google.com"],
+    "partner": ["fusden.org"]
+  },
+  "fixed": {
+    "volunteer": { "address": "https://www.elsistemacolorado.org/volunteer", "page": "/volunteer" },
+    "instruments": { "address": "https://www.elsistemacolorado.org/donate", "page": "/donate" },
+    "contact": { "address": "https://www.elsistemacolorado.org/contact-us", "page": "/contact-esc" },
+    "commitment": { "address": "/s/ESC-Annual-Board-Commitment.pdf", "page": "/board-application" },
+    "board": { "address": "https://www.elsistemacolorado.org/board-application", "page": "/board-application" },
+    "colorado": { "address": "https://www.coloradogives.org/organization/El-Sistema-Colorado", "page": "/cgd" },
+    "zeffy": { "address": "https://www.zeffy.com/en-US/organizations/el-sistema-colorado", "page": "/giving-circles" }
+  },
+  "named": {
+    "zeffy": {
+      "newsletter": { "address": "https://www.zeffy.com/en-US/newsletter-form/subscribe-to-get-notified-about-new-events-72608", "on": ["*"] }
+    },
+    "press": {
+      "telemundo": { "address": "https://www.telemundodenver.com/video-layout/amp_video/?noid=1:18:2278878&videoID=2204363843903&origin=telemundodenver.com&fullWidth=y&turl=https%3A%2F%2Fwww.elsistemacolorado.org%2Fmedia-1-1&ourl=https%3A%2F%2Fwww.elsistemacolorado.org&lp=5&fullWidth=y&random=4qogzk&callletters=kden&embedded=true&autoplay=false", "on": ["/social-media"] }
+    }
+  },
+  "slots": [
+    { "words": ["Donate", "Donate today", "Become a Monthly Donor"], "goes": "pinned:donate" },
+    { "words": ["Interest form", "Interest form in English"], "goes": "form:interest" },
+    { "words": ["Formulario de interés", "Formulario de interés en español"], "goes": "form:interes" },
+    { "words": ["Families register here"], "goes": "form:families" },
+    { "words": ["Interested preschools click here"], "goes": "form:preschools" }
+  ]
+}

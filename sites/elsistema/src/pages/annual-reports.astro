@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import p from '../content/pages/annual-reports.json';
+import docs from '../content/settings/documents.json';
+import { mustBe } from '../lib/links';
+docs.reports.forEach((d) => mustBe('report', d.href, `documents.json: ${d.name}`));
+---
+<Base title={p.title} description={p.description}>
+  <Title ground="black" heading={p.heading} photo={p.photo} alt={p.alt} pos="50% 50%" wide actions={p.actions}>
+    <ul class="dates" slot="side">{docs.reports.map((d) => <li><a href={d.href}>{d.name}</a></li>)}</ul>
+  </Title>
+</Base>

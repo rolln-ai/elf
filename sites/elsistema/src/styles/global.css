@@ -1,0 +1,238 @@
+/* El Sistema Colorado, from Fable's concept "Three Hundred Strokes" with the
+   instrument stage from Opus's "Bigger Than They Are". One family: Poppins. */
+@font-face { font-family: Poppins; src: url(/fonts/poppins-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Poppins; src: url(/fonts/poppins-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: Poppins; src: url(/fonts/poppins-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+
+:root {
+  /* Grid: one container, twelve columns, everywhere */
+  --edge: clamp(20px, 5vw, 72px);
+  --gap: clamp(16px, 1.7vw, 24px);
+  --pad: clamp(72px, 10.5vw, 160px);
+  --body: clamp(1.125rem, 1.03rem + .42vw, 1.3125rem);
+  --h1: clamp(1.8rem, 1.05rem + 2.75vw, 3.55rem);
+  --col: calc((min(100vw, 1440px) - 2 * var(--edge) - 11 * var(--gap)) / 12);
+  --h2: clamp(2.35rem, 1.05rem + 4.1vw, 4.9rem);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: 120px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--black); font: 400 var(--body)/1.6 Poppins, "Century Gothic", sans-serif; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ul { list-style: none; }
+b, strong { font-weight: 600; }
+p a, dd a, li a { overflow-wrap: anywhere; }
+h1, h2, h3, li, p, dt, dd { overflow-wrap: break-word; }
+.keep { white-space: nowrap; }
+img, svg { display: block; }
+img { max-width: 100%; height: auto; }
+[class*="on-"] { background: var(--ground); color: var(--ink); }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 4px; }
+
+.wrap { width: min(100%, 1440px); margin-inline: auto; padding-inline: var(--edge); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+.grid > * { grid-column: 1 / -1; }
+.pad { padding-block: var(--pad); }
+
+h1, h2, h3 { color: var(--head); font-weight: 800; letter-spacing: -.025em; text-wrap: balance; }
+h1 { font-size: var(--h1); line-height: 1.1; }
+h2 { font-size: var(--h2); line-height: 1.02; }
+.lead p { max-width: 34em; margin-top: 1.1em; text-wrap: pretty; }
+.lead h2 + p { margin-top: 1.5rem; }
+
+/* Actions: the button is a stroke from the shirt laid on its side */
+.do { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 2rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 10px 30px; border-radius: 60px 34px 48px 28px / 40px 30px 44px 30px; background: var(--act); color: var(--act-ink); font-weight: 600; line-height: 1.2; text-decoration: none; }
+.btn:hover { text-decoration: underline; }
+.link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; line-height: 1.25; }
+.link:hover { text-decoration-thickness: 4px; }
+
+main:focus { outline: none; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 30; padding: 12px 20px; background: var(--white); color: var(--black); --focus: var(--gold); }
+.skip:focus { top: 12px; }
+
+/* Header */
+.top { position: sticky; top: 0; z-index: 20; }
+.bar { display: flex; align-items: center; gap: clamp(16px, 2.2vw, 34px); min-height: 100px; }
+.logo { flex: none; margin-right: auto; }
+.logo img { width: 128px; }
+.nav, .acts { display: flex; align-items: center; gap: clamp(16px, 2.2vw, 34px); font-size: 1.0625rem; }
+.nav a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: none; }
+.nav a:hover { text-decoration: underline; }
+.acts .btn { min-height: 52px; }
+.menu { display: none; }
+.dock { display: none; }
+
+/* Hero: a young violinist from ESC's own cutout stands on the black of the
+   concert shirt, cut off by the section's foot, with the words beside her */
+.hero { overflow: clip; }
+.player { display: flex; justify-content: center; }
+/* The shirt's burst stands behind her, centered on the violin, and the photo sits on top */
+.stand { position: relative; display: grid; }
+.stand picture { position: relative; }
+.stand .burst { position: absolute; left: 50%; top: 34%; width: 172%; max-width: none; transform: translate(-50%, -50%); }
+.player picture img { width: auto; height: clamp(420px, 118vw, 560px); max-width: none; margin-bottom: -1px; }
+.t { fill: var(--teal); } .g { fill: var(--gold); } .c { fill: var(--crimson); } .i { fill: var(--indigo); } .w { fill: var(--white); }
+.pitch { align-items: end; }
+.pitch h1 { max-width: 11em; font-size: clamp(2.3rem, 1.3rem + 3.6vw, 4.8rem); line-height: 1.04; }
+.pitch .join p { max-width: 26em; margin-top: 1.4rem; font-size: 1.1em; line-height: 1.5; }
+.pitch .do { margin-top: 2rem; }
+
+/* Full-bleed photos */
+.bleed { width: 100%; height: clamp(250px, 52vw, 860px); object-fit: cover; }
+
+/* Rows of plain facts, one hairline each */
+.facts li, .circles div, .names li, .dates li { border-top: 2px solid var(--rule); }
+dt { font-weight: 400; }
+dd { font-weight: 600; }
+.facts { margin-top: 3rem; }
+.facts li { padding-block: 15px 18px; font-weight: 600; line-height: 1.35; }
+
+.names ul { margin-block: clamp(1.75rem, 3vw, 3rem) 1rem; }
+.names li { display: grid; gap: 2px 24px; padding-block: 14px 16px; }
+.names b { font-size: clamp(1.7rem, 1.2rem + 1.5vw, 2.6rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; color: var(--head); }
+
+/* The instruments, at their true sizes: one drawing unit is a centimeter */
+.stage { --cm: clamp(1.45px, .42vw, 2.1px); --foot: 76px; position: relative; overflow: clip; padding-top: var(--pad); }
+.stage .grid { align-items: end; }
+.stage .say { padding-bottom: 3rem; }
+.inst { display: flex; flex-direction: column; align-items: center; margin: 0; }
+.inst svg { width: auto; overflow: visible; }
+.violin svg { height: calc(59 * var(--cm)); }
+.viola svg { height: calc(67.1 * var(--cm)); }
+.cello svg { height: calc(132.5 * var(--cm)); }
+.bass svg { height: calc(185 * var(--cm)); }
+.inst figcaption { display: flex; align-items: center; height: var(--foot); font-weight: 600; }
+.grid > .violin { grid-column: 1 / 3; } .grid > .viola { grid-column: 3 / 6; } .grid > .cello { grid-column: 6 / 9; } .grid > .bass { grid-column: 9 / -1; }
+.floor { position: absolute; inset: auto 0 0; height: var(--foot); border-top: 2px solid var(--rule); pointer-events: none; }
+/* As on ESC's shirts, what is black in the logo is white on black, so every part holds its edge */
+.body { stroke: var(--white); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.neck { fill: var(--white); }
+.peg { stroke: var(--white); }
+.cut { fill: none; stroke: var(--black); }
+.hole { fill: var(--black); }
+.string { stroke: var(--black); stroke-opacity: .6; }
+.cut.pale { stroke: var(--white); }
+.hole.pale { fill: var(--white); }
+
+/* Early childhood */
+.ece { overflow: clip; }
+.ece .grid { align-items: center; }
+.girl { display: grid; place-items: center; }
+.girl > * { grid-area: 1 / 1; }
+/* The photo's corners are round, and the ring is drawn to clear them: the photo
+   is 42% of the drawing's width at every size (PHOTO in tools/strokes.mjs). */
+.girl { --burst: 124%; }
+.girl picture { position: relative; width: calc(var(--burst) * .42); }
+.girl picture img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18% / 14.4%; }
+.girl .burst { width: var(--burst); max-width: none; aspect-ratio: 1; margin-block: -8%; }
+
+.dates { margin-top: 3rem; }
+.dates li { display: grid; gap: 4px 24px; padding-block: 6px 22px; }
+.dates a { justify-self: start; padding-block: 12px; font-size: 1.25em; font-weight: 600; line-height: 1.3; }
+
+.circles { margin-top: 2.25rem; border-bottom: 2px solid var(--rule); }
+.circles div { display: flex; justify-content: space-between; gap: 16px; padding-block: 13px; }
+.circles dd { text-align: right; }
+
+/* Footer */
+/* The footer opens on the stage's own floor line */
+.foot { font-size: 1.125rem; border-top: 2px solid var(--rule); }
+.foot .grid { row-gap: 2.5rem; }
+.where img { width: 190px; margin-bottom: 1.25rem; }
+.foot a { display: inline-flex; align-items: center; min-width: 48px; min-height: 48px; }
+.reach li { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; }
+.more { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); align-content: start; justify-items: start; }
+.foot li, .foot .more a, .follow a { line-height: 1.3; }
+.follow { display: grid; align-content: start; justify-items: start; }
+.preview { padding-top: 1.5rem; border-top: 2px solid var(--rule); }
+.preview h2 { font-size: 1.25rem; line-height: 1.4; letter-spacing: 0; font-weight: 600; }
+.preview p { max-width: 38em; }
+.tel, .nb { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.big { font-size: clamp(1.6rem, 1.2rem + 1.3vw, 2.3rem); font-weight: 600; line-height: 1.2; text-wrap: balance; }
+.foot .preview a { display: inline; padding-block: 12px; }
+
+@media (min-width: 900px) {
+  .pitch .join { grid-column: 1 / span 6; align-self: center; padding-block: clamp(48px, 6vw, 110px); }
+  /* She stands at the right of columns 7 to 12. The burst is centered on her and
+     sized so its outer ring ends on the column 7 line, never under the words;
+     it runs off the right edge and the top, as GPT's did. --h is her height, and
+     .701 is the cutout's width over its height. */
+  .player { grid-column: 7 / -1; justify-content: flex-end; padding-top: clamp(24px, 3vw, 48px); container-type: inline-size; --h: max(460px, min(calc(100svh - 160px), 760px, 62vw)); }
+  .player picture img { height: var(--h); }
+  .stand .burst { width: min(calc(200cqw - var(--h) * .701), calc(var(--h) * 1.55)); }
+  .stage { --cm: clamp(2.6px, .3vw + .1px, 4.2px); }
+  .stage .say { grid-column: 1 / span 7; align-self: start; padding-bottom: 3.5rem; }
+  .grid > .violin { grid-column: 1 / span 3; grid-row: 2; } .grid > .viola { grid-column: 4 / span 3; grid-row: 2; }
+  .grid > .cello { grid-column: 8 / span 2; grid-row: 1 / 3; } .grid > .bass { grid-column: 10 / -1; grid-row: 1 / 3; }
+  .names { grid-column: 1 / span 7; }
+  .names li { grid-template-columns: 1fr 1fr; align-items: baseline; }
+  .ece .lead { grid-column: 1 / span 6; align-self: center; }
+  .ece .lead p { max-width: min(28em, 90%); }
+  .girl { grid-column: 7 / -1; }
+  .girl > * { position: relative; left: 5%; }
+  .dates { grid-column: 8 / -1; margin-top: .4rem; }
+  .where { grid-column: 1 / span 4; } .more { grid-column: 5 / span 6; grid-template-columns: repeat(2, 1fr); } .follow { grid-column: 11 / -1; }
+  .preview { display: grid; grid-template-columns: subgrid; } .preview h2 { grid-column: 1 / span 4; } .preview p { grid-column: 5 / -1; }
+}
+
+@media (max-width: 899px) {
+  /* A link reached by keyboard stops clear of the bar at the foot of the screen */
+  html { scroll-padding-block: 16px 100px; }
+  body { padding-bottom: 72px; }
+  .top { position: relative; }
+  .bar { min-height: 78px; }
+  .logo img { width: 100px; }
+  .nav, .acts { display: none; }
+  .menu { display: block; }
+  .menu summary { display: flex; align-items: center; min-height: 48px; padding-inline: 12px; margin-right: -12px; font-weight: 600; cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 2px; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu nav { position: absolute; z-index: 5; inset: 100% 0 auto; display: grid; padding: 0 var(--edge) 12px; }
+  .menu nav a { display: flex; align-items: center; min-height: 56px; font-weight: 600; text-decoration: none; }
+  .menu nav a + a { border-top: 2px solid var(--rule); }
+  .dock { position: fixed; z-index: 15; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--gap); padding: 8px var(--edge) calc(8px + env(safe-area-inset-bottom)); border-top: 2px solid var(--rule); }
+  .dock .link { justify-content: center; min-height: 52px; }
+  .dock .btn { min-height: 52px; }
+  /* On a phone she comes first, and the words follow on the same black */
+  .player { order: -1; height: min(76vw, 400px); overflow: visible clip; align-items: flex-start; }
+  .player picture img { height: auto; width: min(66vw, 330px); }
+  .stand .burst { top: 40%; width: 190%; }
+  .pitch { padding-bottom: 40px; }
+  .pitch .join { padding-top: 18px; }
+  .pitch .join p { margin-top: .7rem; line-height: 1.45; }
+  .pitch .do { margin-top: 1.1rem; }
+  /* The photo comes first, and the copy follows on a solid ground */
+  .ece .girl { order: -1; }
+  .girl { --burst: min(155%, 780px); margin-bottom: 2rem; }
+  .girl .burst { margin-bottom: 0; }
+}
+
+/* Motion. The site has two, both tied to the scroll, and no words ever move.
+   1. The 300 strokes light one by one until everyone is in (Fable's).
+   2. The instruments stand up, violin first and bass last (Opus's).
+   With reduced motion, or in a browser with no view timelines, everyone is lit
+   and everything stands. Each animation-timeline is in a rule of its own with a
+   stronger selector, because the CSS minifier folds it into the shorthand. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lit path { animation: light linear both; }
+    html .lit path { animation-timeline: --students; animation-range: cover calc(16% + var(--i) * .115%) cover calc(19% + var(--i) * .115%); }
+    .stage { timeline-scope: --stage; }
+    .stage .floor { view-timeline: --stage block; }
+    .inst svg { transform-origin: 100% 100%; animation: stand-up linear both; }
+    html .inst svg { animation-timeline: --stage; }
+    html .inst.violin svg { animation-range: cover 0% cover 24%; }
+    html .inst.viola svg { animation-range: cover 4% cover 30%; }
+    html .inst.cello svg { animation-range: cover 8% cover 36%; }
+    html .inst.bass svg { animation-range: cover 12% cover 42%; }
+  }
+}
+@keyframes light { from { opacity: .2; } to { opacity: 1; } }
+@keyframes stand-up { 0% { transform: rotate(90deg); } 70% { transform: rotate(-3deg); } 100% { transform: rotate(0deg); } }
+
+@media (forced-colors: active) {
+  .btn { border: 2px solid ButtonText; }
+  /* White art keeps its black ground, so a light theme can't lose it */
+  .hero, .stage, .three, .ring, .logo img, .where img { forced-color-adjust: none; background: var(--ground); }
+}

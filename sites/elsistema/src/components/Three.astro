@@ -1,0 +1,18 @@
+---
+// Three hundred strokes, one for each of the students in the sentence, in rows
+// like the seats of a concert hall, with two aisles and the colors mixed the way
+// seats fill. The sentence stands in front of them, and under it is a real ESC
+// orchestra, whose dark stage is the page's own black. Two drawings of
+// the same 300: wide screens show one and phones the other. tools/strokes.mjs
+// draws them and stops if either count is off.
+import Photo from './Photo.astro';
+import wide from '../drawings/hall-wide.svg?raw';
+import tall from '../drawings/hall-tall.svg?raw';
+interface Props { words: string; photo: string; alt: string }
+const { words, photo, alt } = Astro.props;
+---
+<section class="three on-black" aria-labelledby="three">
+  <div class="seats"><Fragment set:html={wide + tall} /></div>
+  <h2 id="three">{words}</h2>
+  <Photo src={photo} alt={alt} sizes="(min-width: 900px) 100vw, 150vw" />
+</section>

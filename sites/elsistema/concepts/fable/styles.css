@@ -1,0 +1,209 @@
+/* El Sistema Colorado, "Three Hundred Strokes". One family: Poppins, the brand's face. */
+@font-face { font-family: Poppins; src: url(fonts/poppins-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Poppins; src: url(fonts/poppins-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: Poppins; src: url(fonts/poppins-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+
+:root {
+  /* Brand */
+  --black: #000; --white: #fff; --indigo: #3e4989; --teal: #86bbb3; --gold: #dfa837; --crimson: #bf2a3e;
+  /* Grid: one container, twelve columns, everywhere */
+  --edge: clamp(20px, 5vw, 72px);
+  --gap: clamp(16px, 1.7vw, 24px);
+  --pad: clamp(72px, 10.5vw, 160px);
+  --body: clamp(1.125rem, 1.03rem + .42vw, 1.3125rem);
+  --h1: clamp(1.8rem, 1.05rem + 2.75vw, 3.55rem);
+  --h2: clamp(2.35rem, 1.05rem + 4.1vw, 4.9rem);
+}
+/* Roles. Every ground sets the same seven tokens, so one color has one job. */
+.on-black   { --ground: var(--black);   --ink: var(--white); --head: var(--white);  --act: var(--gold);  --act-ink: var(--black); --rule: #6f6f6f; --focus: var(--gold); }
+.on-white   { --ground: var(--white);   --ink: var(--black); --head: var(--indigo); --act: var(--black); --act-ink: var(--white); --rule: #7c7c7c; --focus: var(--indigo); }
+.on-teal    { --ground: var(--teal);    --ink: var(--black); --head: var(--black);  --act: var(--black); --act-ink: var(--white); --rule: var(--black); --focus: var(--black); }
+.on-gold    { --ground: var(--gold);    --ink: var(--black); --head: var(--black);  --act: var(--black); --act-ink: var(--white); --rule: var(--black); --focus: var(--black); }
+.on-crimson { --ground: var(--crimson); --ink: var(--white); --head: var(--white);  --act: var(--white); --act-ink: var(--black); --rule: var(--white); --focus: var(--white); }
+.give { --act: var(--crimson); --act-ink: var(--white); }
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: 120px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--black); font: 400 var(--body)/1.6 Poppins, "Century Gothic", sans-serif; }
+h1, h2, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+b { font-weight: 600; }
+.keep { white-space: nowrap; }
+img, svg { display: block; }
+img { max-width: 100%; height: auto; }
+[class*="on-"] { background: var(--ground); color: var(--ink); }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 4px; }
+
+.wrap { width: min(100%, 1440px); margin-inline: auto; padding-inline: var(--edge); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+.grid > * { grid-column: 1 / -1; }
+.pad { padding-block: var(--pad); }
+
+h1, h2, h3 { color: var(--head); font-weight: 800; letter-spacing: -.025em; text-wrap: balance; }
+h1 { font-size: var(--h1); line-height: 1.1; }
+h2 { font-size: var(--h2); line-height: 1.02; }
+.lead p { max-width: 34em; margin-top: 1.1em; text-wrap: pretty; }
+.lead h2 + p { margin-top: 1.5rem; }
+
+/* Actions: the button is a stroke from the shirt laid on its side */
+.do { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 2rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 10px 30px; border-radius: 60px 34px 48px 28px / 40px 30px 44px 30px; background: var(--act); color: var(--act-ink); font-weight: 600; line-height: 1.2; text-decoration: none; }
+.btn:hover { text-decoration: underline; }
+.link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; line-height: 1.25; }
+.link:hover { text-decoration-thickness: 4px; }
+
+.skip { position: absolute; left: 12px; top: -80px; z-index: 30; padding: 12px 20px; background: var(--white); color: var(--black); --focus: var(--gold); }
+.skip:focus { top: 12px; }
+
+/* Header */
+.top { position: sticky; top: 0; z-index: 20; }
+.bar { display: flex; align-items: center; gap: clamp(16px, 2.2vw, 34px); min-height: 100px; }
+.logo { flex: none; margin-right: auto; }
+.logo img { width: 128px; }
+.nav, .acts { display: flex; align-items: center; gap: clamp(16px, 2.2vw, 34px); font-size: 1.0625rem; }
+.nav a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: none; }
+.nav a:hover { text-decoration: underline; }
+.acts .btn { min-height: 52px; }
+.menu { display: none; }
+.dock { display: none; }
+
+/* Hero: the shirts are black and so is the page, so the print carries on past the cloth */
+.scene { position: relative; overflow: clip; --kid: clamp(390px, 57vw, 1000px); height: calc(var(--kid) * .6); }
+.kids { position: absolute; left: 50%; bottom: 0; width: var(--kid); max-width: none; transform: translateX(-50%); }
+.scene .burst { position: absolute; left: 50%; bottom: 0; width: calc(var(--kid) * 2.4); transform: translateX(-50%); }
+.burst svg { width: 100%; height: auto; overflow: visible; }
+.t { fill: var(--teal); } .g { fill: var(--gold); } .c { fill: var(--crimson); } .i { fill: var(--indigo); } .w { fill: var(--white); }
+.pitch { padding-block: 24px clamp(40px, 4.4vw, 72px); align-items: end; }
+.pitch .do { margin-top: 1rem; }
+
+/* Full-bleed photos */
+.bleed { width: 100%; height: clamp(250px, 52vw, 860px); object-fit: cover; }
+.cellos { object-position: 45% 12%; }
+.concert { object-position: 50% 38%; }
+
+/* Rows of plain facts, one hairline each */
+.facts div, .circles div, .names li, .dates li { border-top: 2px solid var(--rule); }
+dt { font-weight: 400; }
+dd { font-weight: 600; }
+.facts { margin-top: 3rem; }
+.facts div { padding-block: 16px 20px; }
+.facts dd { font-size: 1.2em; line-height: 1.35; }
+
+.ensembles { padding-top: 0; align-items: start; row-gap: 3rem; }
+.names ul { margin-block: clamp(1.75rem, 3vw, 3rem) 1rem; }
+.names li { display: grid; gap: 2px 24px; padding-block: 14px 16px; }
+.names b { font-size: clamp(1.7rem, 1.2rem + 1.5vw, 2.6rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; color: var(--head); }
+.row { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 70%; }
+
+/* Three hundred strokes, one for each of the students in the sentence */
+.three { display: grid; place-items: center; overflow: clip; view-timeline: --students block; }
+.three > * { grid-area: 1 / 1; }
+.three svg { width: 100%; height: auto; }
+.three .round, .three .mark { display: none; }
+.three h2 { width: 47%; font-size: clamp(2rem, 4.1vw, 4.2rem); line-height: 1.08; text-align: center; }
+
+/* Early childhood */
+.ece { overflow: clip; }
+.ece .grid { align-items: end; }
+.girl { position: relative; align-self: end; }
+.girl img { position: relative; width: 100%; aspect-ratio: 1200 / 1290; object-fit: cover; object-position: 50% 0; }
+.girl .burst { position: absolute; inset: 0 0 auto; }
+
+.dates { margin-top: 3rem; }
+.dates li { display: grid; gap: 4px 24px; padding-block: 18px 22px; }
+.dates b { font-size: 1.25em; font-weight: 600; line-height: 1.3; }
+
+.film { display: grid; grid-template-columns: subgrid; align-items: end; row-gap: .5rem; margin-top: clamp(3rem, 6vw, 5.5rem); padding-top: 2rem; border-top: 2px solid var(--rule); }
+.film > * { grid-column: 1 / -1; justify-self: start; }
+.film h3 { margin: 0; font-size: clamp(1.8rem, 1.1rem + 2.3vw, 3.2rem); line-height: 1.1; }
+
+.giving { align-items: center; row-gap: 3rem; }
+.giving img, .volunteer img { width: 100%; }
+.circles { margin-top: 2.25rem; border-bottom: 2px solid var(--rule); }
+.circles div { display: flex; justify-content: space-between; gap: 16px; padding-block: 13px; }
+.circles dd { text-align: right; }
+
+.volunteer { align-items: center; row-gap: 3rem; }
+.lead .big { font-size: clamp(1.6rem, 1.2rem + 1.3vw, 2.3rem); font-weight: 600; line-height: 1.2; }
+
+/* Footer */
+.foot { font-size: 1.125rem; }
+.foot .grid { row-gap: 2.5rem; }
+.where img { width: 190px; margin-bottom: 1.25rem; }
+.foot a { display: inline-flex; align-items: center; min-height: 48px; }
+.reach li { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; }
+.more { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); align-content: start; justify-items: start; }
+.more a { white-space: nowrap; }
+.preview { padding-top: 1.5rem; border-top: 2px solid var(--rule); }
+.foot .preview a { display: inline; padding-block: 12px; }
+
+@media (min-width: 900px) {
+  .pitch h1 { grid-column: 1 / span 8; }
+  .pitch .join { grid-column: 9 / -1; }
+  .after .lead { grid-column: 1 / span 7; }
+  .after .facts { grid-column: 8 / -1; margin-top: .4rem; }
+  .names { grid-column: 1 / span 7; }
+  .names li { grid-template-columns: 1fr 1fr; align-items: baseline; }
+  .row { grid-column: 8 / -1; aspect-ratio: auto; height: 100%; min-height: 100%; }
+  .ece .lead { grid-column: 1 / span 6; align-self: center; }
+  .girl { grid-column: 7 / -1; margin-top: 72px; }
+  .events .lead { grid-column: 1 / span 6; }
+  .dates { grid-column: 8 / -1; margin-top: .4rem; }
+  .film h3 { grid-column: 1 / span 7; }
+  .film .link { grid-column: 8 / -1; }
+  .giving img { grid-column: 1 / span 6; }
+  .giving .lead { grid-column: 8 / -1; }
+  .volunteer .lead { grid-column: 1 / span 6; }
+  .volunteer img { grid-column: 7 / -1; }
+  .where { grid-column: 1 / span 3; } .reach { grid-column: 4 / span 4; } .more { grid-column: 8 / -1; }
+}
+
+@media (max-width: 899px) {
+  html { scroll-padding-top: 16px; }
+  body { padding-bottom: 72px; }
+  .top { position: relative; }
+  .bar { min-height: 78px; }
+  .logo img { width: 100px; }
+  .nav, .acts { display: none; }
+  .menu { display: block; }
+  .menu summary { display: flex; align-items: center; min-height: 48px; padding-inline: 12px; margin-right: -12px; font-weight: 600; cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 2px; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu nav { position: absolute; z-index: 5; inset: 100% 0 auto; display: grid; padding: 0 var(--edge) 12px; }
+  .menu nav a { display: flex; align-items: center; min-height: 56px; font-weight: 600; text-decoration: none; }
+  .menu nav a + a { border-top: 2px solid var(--rule); }
+  .dock { position: fixed; z-index: 15; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--gap); padding: 8px var(--edge) calc(8px + env(safe-area-inset-bottom)); border-top: 2px solid var(--rule); }
+  .dock .link { justify-content: center; min-height: 52px; }
+  .dock .btn { min-height: 52px; }
+  .scene { --kid: max(100vw, 390px); height: calc(var(--kid) * .68); }
+  .pitch { padding-top: 14px; }
+  .pitch p { margin-top: .6rem; line-height: 1.45; }
+  .pitch .do { margin-top: .9rem; }
+  .three { padding: var(--pad) var(--edge); gap: 2.25rem; }
+  .three > * { grid-area: auto; }
+  .three .wide { display: none; }
+  .three .round { display: block; grid-area: 1 / 1; max-width: 560px; }
+  .three .mark { display: block; grid-area: 1 / 1; width: min(27%, 160px); }
+  .three h2 { width: 100%; font-size: var(--h2); text-align: left; }
+  .ece .lead { padding-bottom: 0; }
+  .girl { margin-top: 4rem; max-width: 620px; }
+}
+
+/* Motion. Two moments, both tied to the strokes, and no words ever move.
+   1. As you leave the first screen, the burst spreads outward from the shirts.
+   2. The 300 strokes light one by one until everyone is in. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scene svg path { transform-origin: 500px 470px; animation: spread linear both; }
+    html .scene svg path { animation-timeline: scroll(root block); animation-range: 0 90vh; }
+    .lit path { animation: light linear both; }
+    html .lit path { animation-timeline: --students; animation-range: cover calc(16% + var(--i) * .115%) cover calc(19% + var(--i) * .115%); }
+  }
+}
+@keyframes spread { to { transform: scale(calc(1.06 + var(--k) * .045)); } }
+@keyframes light { from { opacity: .2; } to { opacity: 1; } }
+
+@media (forced-colors: active) {
+  .btn { border: 2px solid ButtonText; }
+}

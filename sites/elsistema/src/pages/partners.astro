@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import Do from '../components/Do.astro';
+import p from '../content/pages/partners.json';
+import { line, plain } from '../lib/text.ts';
+const w = 'partners.json';
+---
+<Base title={p.title} description={p.description}>
+  <Title ground="black" heading={p.heading} text={p.text} photo={p.photo} alt={p.alt} wide>
+    <ul class="dates paths" slot="side">{p.lists.map((x) => <li><a href={x.href}>{x.name}</a> <span set:html={line(x.text, w)} /></li>)}</ul>
+  </Title>
+  <section class="on-white" aria-labelledby="mentors">
+    <div class="wrap grid pad split">
+      <div class="lead"><h2 id="mentors">{p.mentorHeading}</h2><p>{p.mentorText}</p></div>
+      <ul class="names told">{p.mentors.map((m) => <li><h3>{m.name}</h3><p set:html={plain(m.text)} /></li>)}</ul>
+    </div>
+  </section>
+  <section class="on-crimson" aria-label={p.actions[0].label}><div class="wrap grid pad split closing"><p set:html={line(p.charity, w)} /><Do actions={p.actions} where={w} /></div></section>
+</Base>

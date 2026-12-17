@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import Lineup from '../components/Lineup.astro';
+import p from '../content/pages/faculty.json';
+---
+<Base title={p.title} description={p.description}>
+  <Title ground="black" heading={p.heading} text={p.text} actions={p.actions}>
+    <div class="words" slot="side"><p>{p.body}</p></div>
+  </Title>
+  <section class="on-white people"><div class="wrap pad"><Lineup list="faculty" bios /></div></section>
+</Base>

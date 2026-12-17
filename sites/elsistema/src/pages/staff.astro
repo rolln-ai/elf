@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import Lineup from '../components/Lineup.astro';
+import p from '../content/pages/staff.json';
+import { line } from '../lib/text.ts';
+---
+<Base title={p.title} description={p.description}>
+  <Title ground="black" heading={p.heading} text={p.text} actions={p.actions}>
+    <div class="words" slot="side"><p>{p.body}</p></div>
+  </Title>
+  <section class="on-black people"><div class="wrap"><Lineup list="staff" bios /></div></section>
+  <section class="on-white"><div class="wrap grid pad split closing"><p class="big">{p.close}</p><p set:html={line(p.more, 'staff.json')} /></div></section>
+</Base>

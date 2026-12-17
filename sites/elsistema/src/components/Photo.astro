@@ -1,0 +1,6 @@
+---
+// One photo from src/assets/photos, at responsive sizes.
+import { picture, type Shot } from '../lib/photos';
+const { where = Astro.url.pathname, ...shot } = Astro.props as Shot;
+---
+<Fragment set:html={await picture({ ...shot, where })} />

@@ -1,0 +1,25 @@
+---
+// The top of an inner page: its heading, its first words, and its actions, with
+// one photo. The words keep to the first seven columns and the photo to the
+// last five, as on the home page; "wide" sets the photo across the page above
+// the words instead. On phones the photo always comes first.
+import Photo from './Photo.astro';
+import Do, { type Action } from './Do.astro';
+import { line } from '../lib/text.ts';
+interface Props { ground: string; heading: string; text?: string; big?: string; actions?: Action[]; photo?: string; alt?: string; pos?: string; wide?: boolean; id?: string; class?: string }
+const { ground, heading, text, big, actions = [], photo, alt = '', pos, wide = false, id, class: cls } = Astro.props;
+const where = Astro.url.pathname;
+---
+<section class:list={['title', `on-${ground}`, { wide }, cls]} id={id} aria-labelledby="title">
+  {photo && wide && <Photo class="bleed" src={photo} alt={alt} pos={pos} sizes="100vw" priority />}
+  <div class="wrap grid">
+    <div class="lead">
+      <h1 id="title">{heading}</h1>
+      {big && <p class="big">{big}</p>}
+      {text && <p set:html={line(text, where)} />}
+      <Do actions={actions} />
+      <slot />
+    </div>
+    {wide ? <slot name="side" /> : photo ? <div class="shot"><Photo src={photo} alt={alt} pos={pos} priority /></div> : <slot name="side" />}
+  </div>
+</section>

@@ -1,0 +1,19 @@
+---
+// The 404 page and the page for an address that is gone: the burst is the art,
+// the words sit in its clear middle, and nothing is drawn over them.
+import Do from './Do.astro';
+import { enroll } from '../lib/site';
+import round from '../drawings/three-round.svg?raw';
+interface Props { heading: string }
+const { heading } = Astro.props;
+const still = round.replace('class="lit"', '').replace(/ style="--i:\d+"/g, '').replace('class="round"', 'class="ring"');
+---
+<section class="missing on-black">
+  <div class="wrap grid">
+    <div class="lead">
+      <h1>{heading}</h1>
+      <Do actions={[{ label: 'Home', href: '/' }, { label: 'Calendar', href: '/concerts-events' }, { label: 'Contact Us', href: '/contact-esc' }, { label: 'Enroll', href: enroll }]} />
+    </div>
+    <Fragment set:html={still} />
+  </div>
+</section>

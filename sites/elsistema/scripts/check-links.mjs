@@ -1,22 +1,21 @@
 // Checks the built site, page by page:
 //   - every internal link and image is a page or file in the build, is not an
 //     address routing.json redirects or one that is gone, and a page's address
-//     is written with its trailing slash (as rmrp.org writes its own);
+//     has no slash at the end (as elsistemacolorado.org writes its own);
 //   - every #anchor exists on the page it points to;
 //   - every outside address is https, and is one src/lib/link-hosts.json
-//     allows there: a form or a ticket page only on the pages it is listed for,
-//     so one cannot stand in for another; each donate, donor login, wish list,
-//     and ticket button goes to its own one address ("slots"); every email
-//     is at an approved domain, and every phone link is a plain US number;
+//     allows there; every Donate button and form link goes to its own one
+//     address, and every page has a Donate button; every email is at
+//     elsistemacolorado.org, and every phone link is a plain US number;
 //   - no page holds a form, and no page loads a script, frame, image, or
 //     style from another site.
 //   node scripts/check-links.mjs [--hosts]      (exit 1 on any finding)
 import fs from 'node:fs';
 import path from 'node:path';
-import { strayLinks, wrongSlots, slots } from '../src/lib/links.ts';
+import { strayLinks, wrongSlots } from '../src/lib/links.ts';
 const root = fs.existsSync('.vercel/output/static') ? '.vercel/output/static' : 'dist/client';
 const cfg = JSON.parse(fs.readFileSync('routing.json', 'utf8'));
-const redirects = new Set((cfg.redirects || []).map((r) => r.source.replace('{/}?', '/')));
+const redirects = new Set((cfg.redirects || []).map((r) => r.source.replace('{/}?', '')));
 const files = fs.readdirSync(root, { recursive: true }).filter((f) => f.endsWith('.html') && !f.startsWith('admin'));
 const isFile = (f) => fs.existsSync(f) && fs.statSync(f).isFile();
 const fileOf = (clean) => [path.join(root, clean, 'index.html'), path.join(root, `${clean}.html`)].find(isFile);
@@ -25,6 +24,7 @@ const idsOf = (clean) => {
   if (!ids.has(clean)) ids.set(clean, new Set([...fs.readFileSync(fileOf(clean), 'utf8').matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
   return ids.get(clean);
 };
+const pageOf = (f) => `/${f.replace(/\/?index\.html$|\.html$/, '')}`;
 const bad = [];
 let n = 0, ext = 0;
 const MAIL = new RegExp(`^[A-Za-z0-9._%+-]+@(${[...JSON.parse(fs.readFileSync('src/lib/link-hosts.json', 'utf8')).mail, 'rolln.ai'].map((h) => h.replace(/\./g, '\\.')).join('|')})$`, 'i');
@@ -32,7 +32,7 @@ const unent = (v) => v.replace(/&amp;/g, '&').replace(/&#38;/g, '&').replace(/&#
 const hosts = new Map();
 for (const f of files) {
   const html = fs.readFileSync(path.join(root, f), 'utf8');
-  const where = `(in /${f.replace(/\/?index\.html$|\.html$/, '')})`;
+  const where = `(in ${pageOf(f)})`;
   const own = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
   for (const id of own) if ([...html.matchAll(new RegExp(`\\sid="${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`, 'g'))].length > 1) bad.push(`the id "${id}" is on the page twice  ${where}`);
   for (const m of html.matchAll(/\s(href|src|action|formaction|poster|data|srcset)="([^"]*)"/g)) {
@@ -47,7 +47,7 @@ for (const f of files) {
         if (redirects.has(clean)) { bad.push(`links to a redirect: ${v}  ${where}`); continue; }
         if (clean === '/') { if (hash && !idsOf('/').has(hash)) bad.push(`no such anchor: ${v}  ${where}`); continue; }
         if (isFile(path.join(root, clean))) continue;
-        if (!clean.endsWith('/')) { bad.push(`written without its trailing slash: ${v}  ${where}`); continue; }
+        if (clean.endsWith('/')) { bad.push(`written with a slash at the end: ${v}  ${where}`); continue; }
         if (!fileOf(clean)) { bad.push(`broken: ${v}  ${where}`); continue; }
         if (hash && !idsOf(clean).has(hash)) bad.push(`no such anchor: ${v}  ${where}`);
         continue;
@@ -64,23 +64,23 @@ for (const f of files) {
   }
   // The "About this preview" note and the canonical address are the site's own, not content.
   const content = html.replace(/<div class="preview"[\s\S]*?<\/div>/, '').replace(/<link rel="canonical"[^>]*>/, '');
-  for (const s of strayLinks(content, `/${f.replace(/index\.html$|\.html$/, '')}`)) bad.push(`${s}  ${where}`);
-  for (const s of wrongSlots(content, `/${f.replace(/index\.html$|\.html$/, '')}`)) bad.push(`${s}  ${where}`);
+  for (const s of strayLinks(content, pageOf(f))) bad.push(`${s}  ${where}`);
+  for (const s of wrongSlots(content)) bad.push(`${s}  ${where}`);
   // Nothing on this site collects a visitor's details, and nothing is embedded.
   if (/<form\b/i.test(html)) bad.push(`the page holds a form  ${where}`);
   if (/<(iframe|embed|object)\b/i.test(html)) bad.push(`the page embeds another site  ${where}`);
   for (const m of html.matchAll(/<link\b[^>]*\shref="(https?:[^"]*)"[^>]*>/g)) if (!/rel="canonical"/.test(m[0])) bad.push(`outside file loaded by the page: ${m[1]}  ${where}`);
 }
-for (const s of slots) if (!fileOf(s.page)) bad.push(`link-hosts.json lists a button on ${s.page}, and that page is not in the build`);
 for (const r of cfg.redirects || []) {
   if (/^https:/.test(r.destination)) continue;
   const [p0, hash] = r.destination.split('#');
-  if (!fileOf(p0)) bad.push(`redirect target missing: ${r.destination}`);
+  if (!fileOf(p0) && !isFile(path.join(root, p0))) bad.push(`redirect target missing: ${r.destination}`);
   else if (hash && !idsOf(p0).has(hash)) bad.push(`redirect target has no such anchor: ${r.destination}`);
 }
-// Every page has a title and a description of its own, and tells search engines to stay away while it is a demo.
+// Every page has a title and a description of its own. /home is the home page at
+// the address Squarespace gave it, so it shares all three with /.
 const seen = new Map();
-for (const f of files.filter((f) => !/^(admin|gone)\b|^404/.test(f))) {
+for (const f of files.filter((f) => !/^(admin|gone|home)\b|^404/.test(f))) {
   const html = fs.readFileSync(`${root}/${f}`, 'utf8');
   for (const [what, re] of [['title', /<title>([^<]+)<\/title>/], ['description', /<meta name="description" content="([^"]+)"/], ['canonical address', /<link rel="canonical" href="([^"]+)"/]]) {
     const v = re.exec(html)?.[1];

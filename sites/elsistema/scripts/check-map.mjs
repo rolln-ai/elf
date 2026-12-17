@@ -1,7 +1,7 @@
 // Checks docs/url-map.csv against the site's source before the build, so the
 // map and the site cannot drift apart:
 //   - every row is kept, 301, 410, or new, and no path is listed twice;
-//   - every path has its trailing slash (as rmrp.org writes them);
+//   - no path ends in a slash (as elsistemacolorado.org writes them);
 //   - every kept or new row has a page here at the same path, and every page
 //     here is a kept or new row;
 //   - every 301 goes to a kept page in one hop, and never to the home page;
@@ -15,23 +15,18 @@ import { urlMap, sourceOf } from './lib/csv.mjs';
 const rows = urlMap();
 const bad = [];
 
-// The pages this site builds: the home page, every entry with a "path" in
-// src/content/pages, ambassadors, and people, and each post by its section and
-// its file name.
-const pages = new Set(['/']);
+// The pages this site builds: every page file, each event with no page of its
+// own elsewhere ("more"), and the files in public/s, where Squarespace kept them.
+const pages = new Set();
 const add = (p, f) => {
   if (pages.has(p)) bad.push(`${p}: two files build this page (${f})`);
-  if (!/^\/([a-z0-9_-]+\/)+$/.test(p)) bad.push(`${f}: ${p} is not small letters, digits, and hyphens between slashes`);
+  if (p !== '/' && !/^\/[a-z0-9_-]+(\/[a-z0-9_-]+)*$/.test(p)) bad.push(`${f}: ${p} is not small letters, digits, and hyphens between slashes`);
   pages.add(p);
 };
+for (const f of fs.readdirSync('src/pages', { recursive: true }).filter((x) => x.endsWith('.astro') && !/^(admin|404|gone)\b|\[/.test(x))) add('/' + f.replace(/(^|\/)index\.astro$|\.astro$/, ''), f);
 const front = (f) => parse(fs.readFileSync(f, 'utf8').match(/^---\n([\s\S]*?)\n---\n/)[1]);
-for (const dir of ['pages', 'ambassadors', 'people', 'news']) {
-  for (const f of fs.readdirSync(`src/content/${dir}`).filter((x) => x.endsWith('.md')).map((x) => `src/content/${dir}/${x}`)) {
-    const d = front(f);
-    const p = dir === 'news' ? `/${d.section ?? 'news'}/${f.split('/').pop().slice(0, -3)}/` : d.path;
-    if (p) add(p, f);
-  }
-}
+for (const f of fs.readdirSync('src/content/events').filter((x) => x.endsWith('.md'))) if (!front(`src/content/events/${f}`).more) add(`/concerts-events/${f.slice(0, -3)}`, f);
+for (const f of fs.readdirSync('public/s')) pages.add(`/s/${f}`);
 
 const seen = new Map();
 for (const r of rows) {
@@ -39,13 +34,13 @@ for (const r of rows) {
   if (seen.has(r.old)) bad.push(`${r.old}: listed twice`);
   seen.set(r.old, r);
   if (!r.old.startsWith('/')) bad.push(`${r.old}: not a path`);
-  if (!r.old.endsWith('/')) bad.push(`${r.old}: written without its trailing slash`);
+  if (r.old !== '/' && r.old.endsWith('/')) bad.push(`${r.old}: written with a slash at the end`);
   if (r.status !== '301' && r.target) bad.push(`${r.old}: a ${r.status} row has no new path`);
   if (!r.notes) bad.push(`${r.old}: no note saying why`);
 }
 const here = new Set(rows.filter((r) => r.status === 'kept' || r.status === 'new').map((r) => r.old));
 for (const p of here) if (!pages.has(p)) bad.push(`${p}: ${seen.get(p).status} in the map, but no page here builds it`);
-for (const p of pages) if (!here.has(p)) bad.push(`${p}: a page here, but not a kept or new row in the map. A page that never was on rmrp.org is a "new" row.`);
+for (const p of pages) if (!here.has(p)) bad.push(`${p}: a page here, but not a kept or new row in the map. A page that never was on elsistemacolorado.org is a "new" row.`);
 for (const r of rows.filter((x) => x.status === '410')) if (pages.has(r.old)) bad.push(`${r.old}: marked 410, but a page builds it`);
 for (const r of rows.filter((x) => x.status === '301')) {
   const t = (r.target || '').replace(/#.*$/, '');

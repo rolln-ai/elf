@@ -9,28 +9,29 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { target, wrongTarget } from './lib/release-target.mjs';
 import linkHosts from '../src/lib/link-hosts.json' with { type: 'json' };
-import { rules, pinned, localPath, resolve, strayLinks, wrongSlots, slots, ticketsFor } from '../src/lib/links.ts';
+import { rules, pinned, forms, localPath, resolve, strayLinks, wrongSlots, slots } from '../src/lib/links.ts';
 import { reader, line, facts, slug } from '../src/lib/text.ts';
 
-const { form: forms, tickets, stores } = linkHosts.named;
-const D = pinned.donate, P = pinned.portal;
-const unlisted = 'https://docs.google.com/forms/d/e/1FAIpQLSomeone-Elses-Form/viewform';
-const pdf = 'https://www.rmrp.org/wp-content/uploads/2026/12/shrunk-digital-2026-Fall-Newsletter.pdf';
+const named = linkHosts.named;
+const D = pinned.donate;
+const entries = Object.entries(named).flatMap(([g, es]) => Object.entries(es).map(([k, e]) => [`${g}:${k}`, e]));
+const another = 'https://docs.google.com/forms/d/e/1FAIpQLSomeone-Elses-Form/viewform';
+const letter = 'https://simplyk-bucket-production.s3.ca-central-1.amazonaws.com/deliveries/5b034255-288c-4183-b504-173846c24e19/body.html';
 const cases = {
-  donate: { ok: [D], no: [P, 'https://www.rmrp.org/donate', `${D}?x=1`, ` ${D}`, D.replace('https', 'http'), 'https://rmrp.org/donate/', 'https://www.rmrp.org.evil.example/donate/', 'https://www.paypal.com/donate', 'javascript:alert(1)', ''] },
-  portal: { ok: [P], no: [D, `${P}login?token=abc`, 'https://rmrp.givevirtuous.org.evil.example/', 'https://someone-else.givevirtuous.org/'] },
-  document: { ok: [pdf, '/documents/2026-winter-newsletter.pdf'], no: [`${pdf}?x=1`, pdf.replace('https', 'http'), pdf.replace('www.rmrp.org', 'www.rmrp.org.evil.example'), pdf.replace('www.', 'user@www.'), pdf.replace('.org/', '.org:8443/'), pdf.replace('.pdf', '.exe'), 'https://www.rmrp.org/wp-admin/x.pdf', '/documents/../admin/x.pdf', '/documents/x.html', unlisted] },
-  social: { ok: ['https://www.facebook.com/raptorprogram'], no: ['https://facebook.com.evil.example/x', 'https://www.rmrp.org/'] },
-  store: { ok: ['https://rocky-mountain-raptor-program.square.site/'], no: ['https://someone-else.square.site/', 'https://square.site/'] },
-  wishlist: { ok: Object.keys(stores), no: ['', 'target', 'constructor', stores.amazon.address, 'https://a.co/another', 'https://www.homedepot.com/gift-cards/purchase'] },
-  // A button under a heading: never an outside address typed by hand, approved host or not.
-  action: { ok: ['/donor-portal/', 'mailto:give@rmrp.org', 'tickets:gala', 'form:support-volunteer', pdf], no: [D, P, stores.amazon.address, 'https://www.homedepot.com/gift-cards/purchase', 'https://rocky-mountain-raptor-program.square.site/', 'https://www.facebook.com/raptorprogram', 'https://evil.example/', '//evil.example', ''] },
+  donate: { ok: [D], no: ['https://www.zeffy.com/', 'https://www.zeffy.com/en-US/donation-form/another-campaign', `${D}?x=1`, ` ${D}`, D.replace('https', 'http'), D.replace('www.zeffy.com', 'www.zeffy.com.evil.example'), 'https://www.paypal.com/donate', 'javascript:alert(1)', ''] },
+  // ESC can point a form link at a new Google Form, and at nothing else.
+  form: { ok: [...Object.values(forms), another], no: ['https://docs.google.com/document/d/abcdefghijklmnopqrstuvwxyz/edit', 'https://docs.google.com.evil.example/forms/d/e/1FAIpQLSomeone-Elses-Form/viewform', another.replace('https', 'http'), 'https://forms.gle/', 'https://evil.example/forms', D, '/donate', ''] },
+  social: { ok: ['https://www.facebook.com/ElSistemaColorado'], no: ['https://facebook.com.evil.example/x', 'https://www.elsistemacolorado.org/', 'http://www.facebook.com/ElSistemaColorado'] },
+  film: { ok: ['https://www.youtube.com/watch?v=mVbZEMt3NfM'], no: ['https://youtube.evil.example/watch?v=mVbZEMt3NfM', 'https://www.facebook.com/ElSistemaColorado'] },
+  report: { ok: ['https://online.fliphtml5.com/elsistemacolorado/ypqe/'], no: ['https://fliphtml5.com.evil.example/x', letter] },
+  newsletter: { ok: [letter], no: [letter.replace('/deliveries/', '/uploads/'), letter.replace('body.html', 'evil.html'), letter.replace('simplyk-bucket-production', 'someone-else'), `${letter}/../x`] },
+  map: { ok: ['https://www.google.com/maps/search/?api=1&query=2980+Curtis+Street+Denver+CO+80205'], no: ['https://www.google.com.evil.example/maps'] },
   page: {
-    ok: ['/donate/', '/soar-program/#sponsor', 'mailto:give@rmrp.org', 'tel:+19702220322', D, P, pdf, ...Object.keys(forms).map((k) => `form:${k}`), ...Object.keys(tickets).map((k) => `tickets:${k}`), 'https://ahnow.org/'],
-    no: ['//evil.example', '/\\evil.example', 'javascript:alert(1)', 'JaVaScRiPt:alert(1)', 'data:text/html,x', 'http://www.rmrp.org/', 'https://evil.example/', 'mailto:someone@evil.example', 'mailto:give@rmrp.org?bcc=x@evil.example', 'tel:5551234', 'donate', '#top', 'https://www.paypal.com/donate',
-      // forms and ticket pages: by name only, and only the names on the list
-      unlisted, 'https://forms.gle/x', 'https://my.onecause.com/event/organizations/another', forms['support-volunteer'].address, tickets.gala.address,
-      'form:not-listed', 'form:constructor', 'form:__proto__', 'tickets:support-volunteer', 'form:gala'],
+    ok: ['/', '/donate', '/summer-programs#festival', '/s/ESC-Annual-Board-Commitment.pdf', 'mailto:info@elsistemacolorado.org', 'tel:+13032843639', 'pinned:donate', ...Object.keys(forms).map((k) => `form:${k}`), ...entries.map(([k]) => k), 'https://www.youtube.com/watch?v=mVbZEMt3NfM', 'https://www.google.com/maps/search/?api=1&query=Denver'],
+    no: ['//evil.example', '/\\evil.example', '/donate/', 'javascript:alert(1)', 'JaVaScRiPt:alert(1)', 'data:text/html,x', 'http://www.elsistemacolorado.org/', 'https://evil.example/', 'mailto:someone@evil.example', 'mailto:info@elsistemacolorado.org?bcc=x@evil.example', 'tel:5551234', 'donate', '#top', 'https://www.paypal.com/donate',
+      // Forms and other people's pages: by name only, and only the names on the list.
+      D, 'https://www.zeffy.com/en-US/donation-form/another-campaign', another, ...Object.values(forms), ...entries.map(([, e]) => e.address),
+      'form:not-listed', 'form:constructor', 'form:__proto__', 'live:nope', 'nope:volunteer', 'constructor:name', 'pinned:constructor'],
   },
 };
 let n = 0;
@@ -38,61 +39,38 @@ for (const [rule, { ok, no }] of Object.entries(cases)) {
   for (const h of ok) { assert.equal(rules[rule](h), true, `${rule} should allow ${h}`); n++; }
   for (const h of no) { assert.equal(rules[rule](h), false, `${rule} should refuse ${h}`); n++; }
 }
-// One list of outside destinations. Every form and ticket page has its own
-// address, says which pages it belongs on, and is not the Donate link.
-const listed = [...Object.entries(forms), ...Object.entries(tickets), ...Object.entries(stores)];
-assert.equal(new Set([...listed.map(([, e]) => e.address), D, P]).size, listed.length + 2, 'two forms or ticket pages share an address');
-for (const [name, e] of listed) assert.ok(/^https:\/\//.test(e.address) && e.on.length && e.on.every((p) => p === '/' || /^\/.+\/$/.test(p)), `${name} needs an address and the pages it belongs on, each with both slashes`);
-// The address is written once. A change to it follows into every copy.
-const before = forms['support-volunteer'].address;
-forms['support-volunteer'].address = 'https://docs.google.com/forms/d/e/new/viewform';
-assert.equal(resolve('form:support-volunteer'), 'https://docs.google.com/forms/d/e/new/viewform');
-assert.equal(line('[a](form:support-volunteer)', 'test'), '<a href="https://docs.google.com/forms/d/e/new/viewform">a</a>');
-forms['support-volunteer'].address = before;
-const content = fs.readdirSync('src/content', { recursive: true }).filter((f) => /\.(json|md)$/.test(f)).map((f) => [f, fs.readFileSync(`src/content/${f}`, 'utf8')]);
-for (const [f, text] of content) for (const [name, e] of listed) assert.ok(!text.includes(`(${e.address}`) && !text.includes(`"${e.address}"`), `${f} repeats ${e.address}. Use its name, ${name}, from src/lib/link-hosts.json.`);
+// One list of outside destinations. Each has its own address and says which pages it belongs on.
+const outside = [...entries.map(([, e]) => e.address), ...Object.values(forms), D];
+assert.equal(new Set(outside).size, outside.length, 'two names share an address');
+for (const [name, e] of entries) assert.ok(/^https:\/\//.test(e.address) && e.on.length && e.on.every((p) => p === '*' || localPath(p)), `${name} needs an address and the pages it belongs on`);
+// An address with a name is typed once. Nothing in the content repeats it.
+const content = fs.readdirSync('src/content', { recursive: true }).filter((f) => /\.(json|md)$/.test(f) && f !== 'settings/site.json').map((f) => [f, fs.readFileSync(`src/content/${f}`, 'utf8')]);
+for (const [f, text] of content) for (const a of outside) assert.ok(!text.includes(`(${a}`) && !text.includes(`"${a}"`), `${f} repeats ${a}. Use its name from src/lib/link-hosts.json.`);
 // The finished pages: each address on the pages it is listed for, and no other.
-for (const [path, href, want] of [
-  ['/volunteer/support-volunteer-opportunities/', forms['support-volunteer'].address, true],
-  ['/volunteer/', forms['support-volunteer'].address, false],
-  ['/eggstravaganza/', forms['support-volunteer'].address, false], // one form for another
-  ['/events/', tickets.gala.address, true], ['/gala-sponsorship/', tickets.gala.address, false],
-  ['/donate/', tickets.gala.address, false],
-  ['/donate/', D, true], ['/', D, true], ['/donor-portal/', P, true],
-  ['/', unlisted, false], ['/', 'https://evil.example/', false], ['/', `${D}&amp;x=1`, false],
+for (const [page, href, want] of [
+  ['/volunteer', named.live.volunteer.address, true], ['/', named.live.volunteer.address, false], ['/contact-esc', named.live.volunteer.address, false],
+  ['/contact-esc', named.live.contact.address, true], ['/board-application', named.live.board.address, true], ['/donate', named.live.board.address, false],
+  ['/giving-circles', named.zeffy.organization.address, true], ['/donate', named.zeffy.organization.address, false], ['/', named.zeffy.newsletter.address, true],
+  ['/', D, true], ['/volunteer', D, true], ['/', forms.interest, true],
+  ['/', another, false], ['/', 'https://evil.example/', false], ['/', `${D}&amp;x=1`, false], ['/', 'https://www.zeffy.com/en-US/donation-form/another-campaign', false],
 ]) {
-  assert.equal(strayLinks(`<p><a href="${href}">x</a></p>`, path).length === 0, want, `${href} on ${path} should be ${want ? 'allowed' : 'refused'}`); n++;
+  assert.equal(strayLinks(`<p><a href="${href}">x</a></p>`, page).length === 0, want, `${href} on ${page} should be ${want ? 'allowed' : 'refused'}`); n++;
 }
-// Every button that takes money, gifts, or a sign-in goes to its one address, or
-// the build stops: a swap with another listed address, another page on an
-// approved host, a lookalike, and a button that has gone.
-const to = (name) => (name.startsWith('pinned:') ? pinned[name.slice(7)] : resolve(name));
-const button = (words, href, more = '') => `<a class="button"${more} href="${href}">${words}<svg aria-hidden="true"><use href="#arrow"/></svg></a>`;
-const pageWith = (links) => `<header>${button('Donate', D)}</header><main>${links}</main>`;
-const others = [D, P, ...listed.map(([, e]) => e.address), 'https://www.homedepot.com/gift-cards/purchase', 'https://a.co/another', 'https://rocky-mountain-raptor-program.square.site/', '/about/'];
-for (const s of slots) {
-  const rest = slots.filter((x) => x.page === s.page && x !== s).map((x) => button(x.words, to(x.goes))).join('');
-  const check = (links) => wrongSlots(pageWith(links + rest), s.page);
-  assert.deepEqual(check(button(s.words, to(s.goes))), [], `${s.words} on ${s.page}`); n++;
-  for (const o of others.filter((x) => x !== to(s.goes))) { assert.equal(check(button(s.words, o)).length, 1, `"${s.words}" on ${s.page} must not go to ${o}`); n++; }
-  assert.equal(check(button(s.words, to(s.goes)) + button(s.words, others.find((x) => x !== to(s.goes)))).length, 1, 'a second button with the same words must match too');
-  assert.equal(check(button('Give here', P)).length, 1, `"${s.words}" must not disappear from ${s.page}`); n += 2;
+// Every Donate button and every form link goes to its one address, on every page,
+// or the build stops: a swap with another form, a lookalike, another campaign,
+// other words on the Donate address, and a page with no Donate button at all.
+const a = (words, href) => `<a class="btn" href="${href}">${words}</a>`;
+const head = a('Donate', D);
+const others = [...outside, 'https://www.zeffy.com/en-US/donation-form/another-campaign', 'https://evil.example/', '/donate'];
+for (const s of slots) for (const w of s.words) {
+  assert.deepEqual(wrongSlots(head + a(w, resolve(s.goes))), [], w); n++;
+  for (const o of others.filter((x) => x !== resolve(s.goes))) { assert.ok(wrongSlots(head + a(w, o)).length, `"${w}" must not go to ${o}`); n++; }
 }
-for (const need of ['/donate/ Donate', '/donate/the-1987-club/ Donate', '/donor-portal/ LOGIN', ...Object.values(stores).map((s) => `/donate/wish-list/ ${s.label}`)]) assert.ok(slots.some((s) => `${s.page} ${s.words}` === need), `link-hosts.json must hold the button "${need}"`);
-// Tickets belong to one event, in the content and on both pages that list it.
-const gala = '34th-annual-gala', program = 'rmrp-education-program';
-assert.equal(ticketsFor(gala, 'tickets:gala'), tickets.gala.address);
-assert.equal(ticketsFor(program, 'tickets:dec-20-program'), tickets['dec-20-program'].address);
-for (const [id, name] of [[gala, 'tickets:dec-20-program'], [program, 'tickets:gala'], [gala, 'tickets:gala-sponsorship'], ['another-event', 'tickets:gala'], [gala, 'form:support-volunteer'], [gala, 'stores:amazon'], [gala, 'https://rocky-mountain-raptor-program.square.site/'], [gala, tickets.gala.address], [gala, '/donate/'], [gala, '']]) { assert.throws(() => ticketsFor(id, name), /ticket link/, `${name} must not sell ${id}`); n++; }
-for (const page of ['/', '/events/']) {
-  const sell = (id, href) => wrongSlots(pageWith(button('Get tickets', href, ` data-tickets="${id}"`)), page).length;
-  assert.equal(sell(gala, tickets.gala.address), 0); assert.equal(sell(program, tickets['dec-20-program'].address), 0);
-  assert.equal(sell(gala, tickets['dec-20-program'].address), 1, `swapped tickets on ${page}`); assert.equal(sell(program, tickets.gala.address), 1);
-  assert.equal(sell(gala, 'https://rocky-mountain-raptor-program.square.site/'), 1, `an unrelated shop on ${page}`);
-  assert.equal(sell('another-event', tickets.gala.address), 1);
-  assert.equal(wrongSlots(pageWith(button('Get tickets', tickets.gala.address)), page).length, 1, 'a ticket link must say which event it sells'); n += 7;
-}
-assert.equal(localPath('/about/'), true); assert.equal(localPath('//evil.example'), false);
+assert.equal(wrongSlots(a('Interest form', forms.interest)).length, 1, 'every page must hold a Donate button');
+assert.equal(wrongSlots(head + a('Interest form', D)).length > 0, true);
+assert.equal(wrongSlots(head + a('Read more', D)).length, 1, 'only words listed for it may go to the Donate form');
+for (const w of ['Donate', 'Interest form', 'Formulario de interés', 'Families register here', 'Interested preschools click here']) assert.ok(slots.some((s) => s.words.includes(w)), `link-hosts.json must hold the words "${w}"`);
+assert.equal(localPath('/staff'), true); assert.equal(localPath('/staff/'), false); assert.equal(localPath('//evil.example'), false);
 
 // The text formatter: raw HTML stops the build, a link must pass the page
 // rule, the rest is escaped, and a phone number becomes a tel: link.
@@ -104,10 +82,10 @@ assert.throws(() => line('[x](https://evil.example/)', 'test'), /must be/);
 assert.throws(() => line('[x](javascript:alert(1))', 'test'), /must be/);
 assert.throws(() => md('https://evil.example/'), /must be/);
 assert.throws(() => md('Look: ![x](https://evil.example/x.png)'), /paragraph of its own/);
-assert.equal(line('Call 970-222-0322.', 'test'), 'Call <a class="tel" href="tel:+19702220322">970-222-0322</a>.');
-assert.equal(line('[Donate](/donate/ "button")', 'test').startsWith('<a class="button" href="/donate/">Donate<svg'), true);
-assert.equal(slug('Sponsor "Jasper" <b>'), 'sponsor-jasper');
-assert.equal(facts('{{hotline}}', 'test'), JSON.parse(fs.readFileSync('src/content/settings/site.json', 'utf8')).hotline);
+assert.equal(line('Call 303-284-3639.', 'test'), 'Call <a class="tel" href="tel:+13032843639">303-284-3639</a>.');
+assert.equal(line('[Donate](pinned:donate "button")', 'test'), `<a class="btn" href="${D}">Donate</a>`);
+assert.equal(slug('Sponsor "Luna" <b>'), 'sponsor-luna');
+assert.equal(facts('{{ein}}', 'test'), JSON.parse(fs.readFileSync('src/content/settings/site.json', 'utf8')).ein);
 for (const k of ['{{nope}}', '{{constructor}}', '{{__proto__}}']) assert.throws(() => facts(k, 'test'), /is not a fact/);
 
 // CMS sign-in: off unless the switch, the repository, and both GitHub values are
@@ -116,18 +94,18 @@ const { oauthConfig, noScope, callbackUrl, isDemoHost, pkceVerifier, pkceChallen
 const keep = { ...process.env };
 const set = (o) => { for (const k of ['CMS_SIGN_IN', 'CMS_REPO', 'CMS_OAUTH_SCOPE', 'GITHUB_CLIENT_ID', 'GITHUB_CLIENT_SECRET']) delete process.env[k]; Object.assign(process.env, o); };
 const all = { CMS_SIGN_IN: '1', CMS_REPO: 'example/site', GITHUB_CLIENT_ID: 'id', GITHUB_CLIENT_SECRET: 'secret' };
-set({}); assert.equal(oauthConfig('www.rmrp.org').configured, false, 'sign-in must be off with nothing set');
-set({ ...all, CMS_SIGN_IN: '' }); assert.equal(oauthConfig('www.rmrp.org').configured, false, 'credentials alone must not switch sign-in on');
-set({ ...all, CMS_REPO: '' }); assert.equal(oauthConfig('www.rmrp.org').configured, false, 'sign-in must be off without CMS_REPO');
+set({}); assert.equal(oauthConfig('www.elsistemacolorado.org').configured, false, 'sign-in must be off with nothing set');
+set({ ...all, CMS_SIGN_IN: '' }); assert.equal(oauthConfig('www.elsistemacolorado.org').configured, false, 'credentials alone must not switch sign-in on');
+set({ ...all, CMS_REPO: '' }); assert.equal(oauthConfig('www.elsistemacolorado.org').configured, false, 'sign-in must be off without CMS_REPO');
 set(all);
-for (const h of ['rmrp.elf.rolln.ai', 'elf-rmrp.vercel.app', 'elf-rmrp-abc123-rolln.vercel.app', 'RMRP.ELF.ROLLN.AI']) {
+for (const h of ['elsistema.elf.rolln.ai', 'elf-elsistema.vercel.app', 'elf-elsistema-abc123-rolln.vercel.app', 'ELSISTEMA.ELF.ROLLN.AI']) {
   assert.equal(isDemoHost(h), true); assert.equal(oauthConfig(h).configured, false, `sign-in must stay off on ${h}`);
 }
-assert.equal(oauthConfig('www.rmrp.org').configured, true, 'sign-in turns on only with every setting, off the preview hosts');
+assert.equal(oauthConfig('www.elsistemacolorado.org').configured, true, 'sign-in turns on only with every setting, off the preview hosts');
 for (const wide of ['public_repo', 'repo', 'public_repo repo', 'admin:org', 'user', 'workflow']) {
-  set({ ...all, CMS_OAUTH_SCOPE: wide }); assert.equal(oauthConfig('www.rmrp.org').configured, false, `sign-in must stay off when CMS_OAUTH_SCOPE is "${wide}"`);
+  set({ ...all, CMS_OAUTH_SCOPE: wide }); assert.equal(oauthConfig('www.elsistemacolorado.org').configured, false, `sign-in must stay off when CMS_OAUTH_SCOPE is "${wide}"`);
 }
-set({ ...all, CMS_REPO: 'not a repository' }); assert.equal(oauthConfig('www.rmrp.org').configured, false, 'CMS_REPO must be owner/name');
+set({ ...all, CMS_REPO: 'not a repository' }); assert.equal(oauthConfig('www.elsistemacolorado.org').configured, false, 'CMS_REPO must be owner/name');
 for (const sc of ['public_repo', 'repo', 'public_repo,repo', 'public_repo workflow', 'admin:org', 'user']) assert.equal(noScope(sc), false, `a token with scope "${sc}" must be refused`);
 for (const sc of ['', undefined, ' ', ',']) assert.equal(noScope(sc), true);
 // PKCE: the RFC 7636 example, and a fresh verifier each time.
@@ -151,9 +129,9 @@ await assert.rejects(tokenReach('t', async () => new Response('{}', { status: 40
 set(all);
 const { GET: start } = await import('../src/pages/api/auth.ts');
 const { GET: finish } = await import('../src/pages/api/callback.ts');
-const own = 'https://www.rmrp.org';
-assert.equal(callbackUrl(own), `${own}/api/callback/`);
-const began = await start({ url: new URL(`${own}/api/auth/`) });
+const own = 'https://www.elsistemacolorado.org';
+assert.equal(callbackUrl(own), `${own}/api/callback`);
+const began = await start({ url: new URL(`${own}/api/auth`) });
 const asked = new URL(began.headers.get('location'));
 assert.equal(asked.origin + asked.pathname, 'https://github.com/login/oauth/authorize');
 assert.equal(asked.searchParams.get('scope'), null, 'a GitHub App sign-in asks for no scope');
@@ -175,7 +153,7 @@ assert.equal(await pkceChallenge(good.sent[0].code_verifier), asked.searchParams
 assert.equal((await signIn({ scope: 'public_repo' })).status, 403, 'a classic token must be refused');
 assert.equal((await signIn({ reach: ['example/site', 'example/payroll'] })).status, 403, 'a token that reaches a second repository must be refused');
 const forged = await signIn({ state: 'forged' }); assert.equal(forged.status, 400); assert.equal(forged.sent.length, 0, 'a forged state never reaches GitHub');
-for (const f of ['HANDOFF.md', '.env.example']) assert.ok(!/\/api\/callback(?!\/)/.test(fs.readFileSync(f, 'utf8')), `${f} must give the callback address with its last slash`);
+for (const f of ['HANDOFF.md', '.env.example']) assert.ok(!/\/api\/callback\//.test(fs.readFileSync(f, 'utf8')), `${f} must give the callback address with no slash at the end`);
 for (const k of [...Object.keys(all), 'CMS_OAUTH_SCOPE']) delete process.env[k];
 Object.assign(process.env, keep);
 
@@ -201,4 +179,4 @@ fs.rmSync(elsewhere, { recursive: true });
 const keyed = fs.readdirSync('docs/crawl', { recursive: true }).filter((f) => fs.statSync(`docs/crawl/${f}`).isFile())
   .filter((f) => /AIza[0-9A-Za-z_-]{30,}/.test(fs.readFileSync(`docs/crawl/${f}`, 'utf8')));
 assert.deepEqual(keyed, [], `docs/crawl still holds a map key. Replace its value with REDACTED in: ${keyed.join(', ')}`);
-console.log(`check-guards: ${n} link cases passed; every donate, donor login, wish list, and ticket button goes to its one address and cannot be swapped; forms and ticket pages are held to their listed names, addresses, and pages; raw HTML in a page stops the build; a release to another Vercel project is refused; CMS sign-in is off on the preview hosts and unless every setting is present, and a whole sign-in against a stand-in for GitHub uses one callback address`);
+console.log(`check-guards: ${n} link cases passed; every Donate button and form link goes to its one address and cannot be swapped; other outside pages are held to their listed names, addresses, and pages; raw HTML in a page stops the build; a release to another Vercel project is refused; CMS sign-in is off on the preview hosts and unless every setting is present, and a whole sign-in against a stand-in for GitHub passes`);

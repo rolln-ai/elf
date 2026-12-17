@@ -1,10 +1,11 @@
 // What an editor can upload. Photos go to src/assets/photos, where the build
-// resizes them, and must be images. PDFs go to public/documents. Anything
+// resizes them, and must be images. PDFs stay in public/s,
+// the folder Squarespace serves them from. Anything
 // else, a .js or .html file above all, would be served from this site's own
 // address, which its security policy trusts. The build stops if one is there.
 import fs from 'node:fs';
 import path from 'node:path';
-const rules = [['src/assets/photos', /\.(jpe?g|png|webp|avif)$/i, 'photos'], ['public/documents', /\.pdf$/i, 'PDFs']];
+const rules = [['src/assets/photos', /\.(jpe?g|png|webp|avif)$/i, 'photos'], ['public/s', /\.pdf$/i, 'PDFs']];
 const bad = [];
 let n = 0;
 for (const [dir, ok, what] of rules) {

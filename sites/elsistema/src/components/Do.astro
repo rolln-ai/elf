@@ -1,13 +1,16 @@
 ---
 // The actions under a heading: the first is the one solid button, the rest are
-// text links. Every address is checked by src/lib/links.ts.
-import { to } from '../lib/links';
-export interface Action { label: string; href: string; lang?: string }
+// text links. Every address is checked by src/lib/links.ts. An action with "fixed"
+// names one of the seven links an editor cannot move, and has no address here.
+import { to, fixedLink } from '../lib/links';
+export interface Action { label: string; href?: string; fixed?: string; lang?: string }
 interface Props { actions: Action[]; where?: string; quiet?: boolean }
 const { actions, where = Astro.url.pathname, quiet = false } = Astro.props;
+const here = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
+const at = (a: Action) => (a.fixed ? fixedLink(a.fixed, here) : to(a.href ?? '', `${where}: ${a.label}`));
 ---
 {actions.length > 0 && (
   <div class="do">
-    {actions.map((a, i) => <a class={i || quiet ? 'link' : 'btn'} href={to(a.href, `${where}: ${a.label}`)} lang={a.lang || undefined} hreflang={a.lang || undefined}>{a.label}</a>)}
+    {actions.map((a, i) => <a class={i || quiet ? 'link' : 'btn'} href={at(a)} data-fixed={a.fixed} lang={a.lang || undefined} hreflang={a.lang || undefined}>{a.label}</a>)}
   </div>
 )}

@@ -9,7 +9,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { target, wrongTarget } from './lib/release-target.mjs';
 import linkHosts from '../src/lib/link-hosts.json' with { type: 'json' };
-import { rules, pinned, forms, localPath, resolve, strayLinks, wrongSlots, slots } from '../src/lib/links.ts';
+import { rules, pinned, forms, fixed, fixedLink, localPath, resolve, strayLinks, wrongFixed, wrongSlots, slots } from '../src/lib/links.ts';
 import { reader, line, facts, slug } from '../src/lib/text.ts';
 
 const named = linkHosts.named;
@@ -27,11 +27,13 @@ const cases = {
   newsletter: { ok: [letter], no: [letter.replace('/deliveries/', '/uploads/'), letter.replace('body.html', 'evil.html'), letter.replace('simplyk-bucket-production', 'someone-else'), `${letter}/../x`] },
   map: { ok: ['https://www.google.com/maps/search/?api=1&query=2980+Curtis+Street+Denver+CO+80205'], no: ['https://www.google.com.evil.example/maps'] },
   page: {
-    ok: ['/', '/donate', '/summer-programs#festival', '/s/ESC-Annual-Board-Commitment.pdf', 'mailto:info@elsistemacolorado.org', 'tel:+13032843639', 'pinned:donate', ...Object.keys(forms).map((k) => `form:${k}`), ...entries.map(([k]) => k), 'https://www.youtube.com/watch?v=mVbZEMt3NfM', 'https://www.google.com/maps/search/?api=1&query=Denver'],
+    ok: ['/', '/donate', '/summer-programs#festival', 'mailto:info@elsistemacolorado.org', 'tel:+13032843639', 'pinned:donate', ...Object.keys(forms).map((k) => `form:${k}`), ...entries.map(([k]) => k), 'https://www.youtube.com/watch?v=mVbZEMt3NfM', 'https://www.google.com/maps/search/?api=1&query=Denver'],
     no: ['//evil.example', '/\\evil.example', '/donate/', 'javascript:alert(1)', 'JaVaScRiPt:alert(1)', 'data:text/html,x', 'http://www.elsistemacolorado.org/', 'https://evil.example/', 'mailto:someone@evil.example', 'mailto:info@elsistemacolorado.org?bcc=x@evil.example', 'tel:5551234', 'donate', '#top', 'https://www.paypal.com/donate',
       // Forms and other people's pages: by name only, and only the names on the list.
       D, 'https://www.zeffy.com/en-US/donation-form/another-campaign', another, ...Object.values(forms), ...entries.map(([, e]) => e.address),
-      'form:not-listed', 'form:constructor', 'form:__proto__', 'live:nope', 'nope:volunteer', 'constructor:name', 'pinned:constructor'],
+      'form:not-listed', 'form:constructor', 'form:__proto__', 'zeffy:nope', 'nope:volunteer',
+      // The seven fixed links are not an editor's to write, by address or by name.
+      ...Object.values(fixed).map((f) => f.address), ...Object.keys(fixed).flatMap((k) => [`fixed:${k}`, `live:${k}`]), 'zeffy:organization', 'giving:colorado-gives', 'constructor:name', 'pinned:constructor'],
   },
 };
 let n = 0;
@@ -40,7 +42,7 @@ for (const [rule, { ok, no }] of Object.entries(cases)) {
   for (const h of no) { assert.equal(rules[rule](h), false, `${rule} should refuse ${h}`); n++; }
 }
 // One list of outside destinations. Each has its own address and says which pages it belongs on.
-const outside = [...entries.map(([, e]) => e.address), ...Object.values(forms), D];
+const outside = [...entries.map(([, e]) => e.address), ...Object.values(fixed).map((f) => f.address), ...Object.values(forms), D];
 assert.equal(new Set(outside).size, outside.length, 'two names share an address');
 for (const [name, e] of entries) assert.ok(/^https:\/\//.test(e.address) && e.on.length && e.on.every((p) => p === '*' || localPath(p)), `${name} needs an address and the pages it belongs on`);
 // An address with a name is typed once. Nothing in the content repeats it.
@@ -48,9 +50,9 @@ const content = fs.readdirSync('src/content', { recursive: true }).filter((f) =>
 for (const [f, text] of content) for (const a of outside) assert.ok(!text.includes(`(${a}`) && !text.includes(`"${a}"`), `${f} repeats ${a}. Use its name from src/lib/link-hosts.json.`);
 // The finished pages: each address on the pages it is listed for, and no other.
 for (const [page, href, want] of [
-  ['/volunteer', named.live.volunteer.address, true], ['/', named.live.volunteer.address, false], ['/contact-esc', named.live.volunteer.address, false],
-  ['/contact-esc', named.live.contact.address, true], ['/board-application', named.live.board.address, true], ['/donate', named.live.board.address, false],
-  ['/giving-circles', named.zeffy.organization.address, true], ['/donate', named.zeffy.organization.address, false], ['/', named.zeffy.newsletter.address, true],
+  ['/volunteer', fixed.volunteer.address, true], ['/', fixed.volunteer.address, false], ['/contact-esc', fixed.volunteer.address, false],
+  ['/contact-esc', fixed.contact.address, true], ['/board-application', fixed.board.address, true], ['/donate', fixed.board.address, false],
+  ['/giving-circles', fixed.zeffy.address, true], ['/donate', fixed.zeffy.address, false], ['/', named.zeffy.newsletter.address, true],
   ['/', D, true], ['/volunteer', D, true], ['/', forms.interest, true],
   ['/', another, false], ['/', 'https://evil.example/', false], ['/', `${D}&amp;x=1`, false], ['/', 'https://www.zeffy.com/en-US/donation-form/another-campaign', false],
 ]) {
@@ -70,6 +72,33 @@ assert.equal(wrongSlots(a('Interest form', forms.interest)).length, 1, 'every pa
 assert.equal(wrongSlots(head + a('Interest form', D)).length > 0, true);
 assert.equal(wrongSlots(head + a('Read more', D)).length, 1, 'only words listed for it may go to the Donate form');
 for (const w of ['Donate', 'Interest form', 'Formulario de interés', 'Families register here', 'Interested preschools click here']) assert.ok(slots.some((s) => s.words.includes(w)), `link-hosts.json must hold the words "${w}"`);
+// The seven fixed links (the security review's S2): the page that holds one must
+// hold it, at its one address. A swap with any other approved address, a page
+// without it, the same words beside it going elsewhere, and a copy on another
+// page all stop the build.
+assert.deepEqual(Object.keys(fixed).sort(), ['board', 'colorado', 'commitment', 'contact', 'instruments', 'volunteer', 'zeffy']);
+const fix = (name, href, words = name) => `<a class="btn" href="${href}" data-fixed="${name}">${words}</a>`;
+for (const [name, f] of Object.entries(fixed)) {
+  const rest = Object.entries(fixed).filter(([k, x]) => k !== name && x.page === f.page).map(([k, x]) => fix(k, x.address)).join('');
+  const own = fix(name, f.address);
+  assert.equal(fixedLink(name, f.page), f.address);
+  assert.throws(() => fixedLink(name, '/'), /may not hold/);
+  assert.deepEqual(wrongFixed(head + rest + own, f.page), [], name);
+  assert.ok(wrongFixed(head + rest, f.page).length, `${f.page} without its link "${name}" must be refused`);
+  assert.ok(wrongFixed(head + rest + a(name, f.address), f.page).length, `an editor's own link may not stand in for "${name}"`);
+  assert.ok(wrongFixed(head + own, '/staff').length, `"${name}" must not be on another page`);
+  n += 4;
+  for (const o of [...others.filter((x) => x !== f.address), another, '/']) {
+    assert.ok(wrongFixed(head + rest + fix(name, o), f.page).length, `"${name}" must not go to ${o}`);
+    assert.ok(wrongFixed(head + rest + own + a(name, o), f.page).length, `the words of "${name}" must not also go to ${o}`);
+    n += 2;
+  }
+}
+assert.throws(() => fixedLink('constructor', '/'), /may not hold/);
+// The editor's own rule for a link refuses them too, and no content file names one.
+const HREF = new RegExp(/const HREF = \['((?:[^'\\]|\\.)*)'/.exec(fs.readFileSync('src/pages/admin/config.yml.ts', 'utf8'))[1].replace(/\\\\/g, '\\'));
+assert.ok(HREF.test('/volunteer') && HREF.test('form:interest') && HREF.test('pinned:donate'));
+for (const h of [fixed.commitment.address, ...Object.keys(fixed).flatMap((k) => [`fixed:${k}`, `live:${k}`])]) assert.equal(HREF.test(h), false, `the editor should refuse ${h}`);
 assert.equal(localPath('/staff'), true); assert.equal(localPath('/staff/'), false); assert.equal(localPath('//evil.example'), false);
 
 // The text formatter: raw HTML stops the build, a link must pass the page
@@ -179,4 +208,4 @@ fs.rmSync(elsewhere, { recursive: true });
 const keyed = fs.readdirSync('docs/crawl', { recursive: true }).filter((f) => fs.statSync(`docs/crawl/${f}`).isFile())
   .filter((f) => /AIza[0-9A-Za-z_-]{30,}/.test(fs.readFileSync(`docs/crawl/${f}`, 'utf8')));
 assert.deepEqual(keyed, [], `docs/crawl still holds a map key. Replace its value with REDACTED in: ${keyed.join(', ')}`);
-console.log(`check-guards: ${n} link cases passed; every Donate button and form link goes to its one address and cannot be swapped; other outside pages are held to their listed names, addresses, and pages; raw HTML in a page stops the build; a release to another Vercel project is refused; CMS sign-in is off on the preview hosts and unless every setting is present, and a whole sign-in against a stand-in for GitHub passes`);
+console.log(`check-guards: ${n} link cases passed; every Donate button and form link goes to its one address and cannot be swapped; the seven fixed links are each on their page, and a swap or an omission stops the build; other outside pages are held to their listed names, addresses, and pages; raw HTML in a page stops the build; a release to another Vercel project is refused; CMS sign-in is off on the preview hosts and unless every setting is present, and a whole sign-in against a stand-in for GitHub passes`);

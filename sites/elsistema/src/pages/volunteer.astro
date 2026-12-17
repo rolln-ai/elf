@@ -8,7 +8,7 @@ import { plain } from '../lib/text.ts';
 ---
 <Base title={p.title} description={p.description}>
   <Title ground="gold" heading={p.heading} big={p.lead} text={p.text} photo={p.photo} alt={p.alt} pos="50% 45%" wide>
-    <div class="words" slot="side"><p><b>{p.check}</b></p><p>{p.form}</p><Do actions={p.actions} /></div>
+    <div class="words" slot="side"><p><b>{p.check}</b></p><p>{p.form}</p><Do actions={[{ fixed: 'volunteer', label: p.fixed.volunteer.label }, ...p.actions]} /></div>
   </Title>
   <section class="on-white" aria-labelledby="work">
     <div class="wrap grid pad split">

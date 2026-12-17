@@ -20,7 +20,7 @@ const exact = (url: string) => [`^${quote(url)}$`, `This link is pinned to ${url
 const GOOGLE = ['^https://(docs\\.google\\.com/forms/d/(e/)?[A-Za-z0-9_-]{20,}/(viewform|edit)(\\?.*)?|forms\\.gle/[A-Za-z0-9]{10,})$', 'Use the address of a Google Form'];
 const PHONE = ['^[0-9]{3}-[0-9]{3}-[0-9]{4}$', 'Write it like 303-284-3639'];
 const MAIL = ['^[A-Za-z0-9._%+-]+@elsistemacolorado\\.org$', 'Use an address at elsistemacolorado.org'];
-const HREF = ['^(/|/[a-z0-9-]+(#[a-z0-9-]+)?|/s/[A-Za-z0-9._-]+\\.pdf|[a-z]+:[a-z0-9-]+|mailto:[A-Za-z0-9._%+-]+@elsistemacolorado\\.org|tel:\\+1[0-9]{10}|https://.+)$', 'Write a page like /volunteer, a form like form:interest, an email like mailto:info@elsistemacolorado.org, or a full https address'];
+const HREF = ['^(/|/[a-z0-9-]+(#[a-z0-9-]+)?|(form|pinned|zeffy|press):[a-z0-9-]+|mailto:[A-Za-z0-9._%+-]+@elsistemacolorado\\.org|tel:\\+1[0-9]{10}|https://.+)$', 'Write a page like /volunteer, a form like form:interest, an email like mailto:info@elsistemacolorado.org, or a full https address'];
 const LINK = 'Where it goes: a page on this site (/volunteer), a form (form:interest, form:interes, form:families, form:preschools), the Donate form (pinned:donate), or an https address on a site listed in src/lib/link-hosts.json';
 const PHOTO = 'Photo';
 const ALT = 'What the photo shows, for people who cannot see it';
@@ -38,6 +38,7 @@ const NAMES: Record<string, string> = {
   partners: 'Partners', lists: 'Partner lists', list: 'Partner preschools', mentors: 'Mentors', mentor: 'Mentors', none: 'Line shown when no event is coming up', past: 'Past events', address: 'Address', hours: 'Office hours', lines: 'Phones and emails',
   condition: 'Condition of instruments', value: 'Value of instruments', charity: 'Charity line', fund: 'Memorial fund', levels: 'Giving levels', others: 'Other donors', belief: 'Belief', numbers: 'Numbers',
   neighborhood: 'Neighborhood classes', preschool: 'Preschool partners', neighborhoodAction: 'Neighborhood classes: link', preschoolActions: 'Preschool partners: links', unique: 'What makes it unique', sheet: 'Family home sheet', survey: 'Family survey', teachers: 'Preschool partner teachers',
+  fixed: 'Links that cannot be moved (only their words change here; an address changes in a reviewed commit, in src/lib/link-hosts.json)',
   circles: 'Giving circles', planned: 'Planned giving', sponsor: 'Sponsorship', sponsorships: 'Sponsorships', items: 'Opportunities', places: 'Other ways to give', money: 'Giving money',
   programs: 'Summer programs', dates: 'Dates', note: 'Note', apply: 'How to apply', summary: 'Position summary', duties: 'Essential functions', skills: 'Skills', equity: 'Equity', check: 'Background check', work: 'Volunteer work',
   vision: 'Vision', mission: 'Mission', history: 'History', movement: 'The El Sistema movement', involved: 'Get involved', ways: 'Ways to get involved', jobs: 'Openings', rows: 'Details', why: 'Why work here', join: 'Join our mission', videos: 'Videos', wide: 'Wide photo', before: 'Before applying',
@@ -80,7 +81,7 @@ function field(name: string, all: Json[], whole: boolean, at: string): Field {
     const first = ['label', 'name', 'who', 'amount', 'text'].find((k) => inside.some((f) => f.name === k));
     return { ...base, label: call(name), widget: 'list', collapsed: true, ...(first ? { summary: `{{${first}}}` } : {}), fields: inside };
   }
-  return { ...base, label: call(name), widget: 'object', collapsed: true, fields: fields(all as { [k: string]: Json }[], `${at}.${name}`) };
+  return { ...base, label: at.endsWith('.fixed') ? `Link: ${String((v as { [k: string]: Json }).label)}` : call(name), widget: 'object', collapsed: true, fields: fields(all as { [k: string]: Json }[], `${at}.${name}`) };
 }
 const fields = (entries: { [k: string]: Json }[], at: string): Field[] =>
   [...new Set(entries.flatMap((e) => Object.keys(e)))].filter((k) => !k.startsWith('_')).map((k) => {

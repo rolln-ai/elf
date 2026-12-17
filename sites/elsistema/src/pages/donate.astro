@@ -12,7 +12,7 @@ const w = 'donate.json';
 ---
 <Base title={p.title} description={p.description}>
   <section class="opening" aria-labelledby="title">
-    <Stage><h1 id="title">{p.heading}</h1><p set:html={line(p.text, w)} /><Do actions={p.actions} where={w} /></Stage>
+    <Stage><h1 id="title">{p.heading}</h1><p set:html={line(p.text, w)} /><Do actions={[{ fixed: 'instruments', label: p.fixed.instruments.label }, ...p.actions]} where={w} /></Stage>
   </section>
   <section class="on-white">
     <div class="wrap grid pad split">

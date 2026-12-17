@@ -5,14 +5,15 @@
 //   - every #anchor exists on the page it points to;
 //   - every outside address is https, and is one src/lib/link-hosts.json
 //     allows there; every Donate button and form link goes to its own one
-//     address, and every page has a Donate button; every email is at
+//     address, and every page has a Donate button; each of the seven fixed links
+//     is on its own page and goes to its one address; every email is at
 //     elsistemacolorado.org, and every phone link is a plain US number;
 //   - no page holds a form, and no page loads a script, frame, image, or
 //     style from another site.
 //   node scripts/check-links.mjs [--hosts]      (exit 1 on any finding)
 import fs from 'node:fs';
 import path from 'node:path';
-import { strayLinks, wrongSlots } from '../src/lib/links.ts';
+import { fixed, strayLinks, wrongFixed, wrongSlots } from '../src/lib/links.ts';
 const root = fs.existsSync('.vercel/output/static') ? '.vercel/output/static' : 'dist/client';
 const cfg = JSON.parse(fs.readFileSync('routing.json', 'utf8'));
 const redirects = new Set((cfg.redirects || []).map((r) => r.source.replace('{/}?', '')));
@@ -66,6 +67,7 @@ for (const f of files) {
   const content = html.replace(/<div class="preview"[\s\S]*?<\/div>/, '').replace(/<link rel="canonical"[^>]*>/, '');
   for (const s of strayLinks(content, pageOf(f))) bad.push(`${s}  ${where}`);
   for (const s of wrongSlots(content)) bad.push(`${s}  ${where}`);
+  for (const s of wrongFixed(content, pageOf(f))) bad.push(`${s}  ${where}`);
   // Nothing on this site collects a visitor's details, and nothing is embedded.
   if (/<form\b/i.test(html)) bad.push(`the page holds a form  ${where}`);
   if (/<(iframe|embed|object)\b/i.test(html)) bad.push(`the page embeds another site  ${where}`);
@@ -91,5 +93,5 @@ for (const f of files.filter((f) => !/^(admin|gone|home)\b|^404/.test(f))) {
 }
 for (const b of [...new Set(bad)]) console.log('check-links: ' + b);
 if (process.argv.includes('--hosts')) for (const [h, c] of [...hosts].sort()) console.log(`  ${h}: ${c}`);
-console.log(`check-links: ${files.length} pages, ${n} internal links, ${ext} outside addresses on ${hosts.size} hosts, no forms and nothing embedded, ${new Set(bad).size} problem(s)`);
+console.log(`check-links: ${files.length} pages, ${n} internal links, ${ext} outside addresses on ${hosts.size} hosts, no forms and nothing embedded, ${Object.keys(fixed).length} fixed links in place, ${new Set(bad).size} problem(s)`);
 process.exit(bad.length ? 1 : 0);

@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Title from '../components/Title.astro';
 import p from '../content/pages/giving-circles.json';
 import { line, plain } from '../lib/text.ts';
-import { to } from '../lib/links';
+import { to, fixedLink } from '../lib/links';
 const w = 'giving-circles.json';
 const monthly = p.circles.filter((c) => c.month), yearly = p.circles.filter((c) => !c.month);
 ---
@@ -24,7 +24,7 @@ const monthly = p.circles.filter((c) => c.month), yearly = p.circles.filter((c) 
   <section class="on-black" aria-labelledby="sponsor">
     <div class="wrap grid pad split">
       <div class="lead"><h2 id="sponsor">{p.sponsorHeading}</h2><p set:html={line(p.charity, w)} />
-        <div class="do">{p.places.map((x) => <a class="link" href={to(x.href, w)}>{x.label}</a>)}</div></div>
+        <div class="do">{p.places.map((x) => <a class="link" href={to(x.href, w)}>{x.label}</a>)}<a class="link" href={fixedLink('zeffy', '/giving-circles')} data-fixed="zeffy">{p.fixed.zeffy.label}</a></div></div>
       <div class="kinds">{p.sponsorships.map((s) => <div><h3>{s.name}</h3><ul class="facts">{s.items.map((i) => <li set:html={plain(i)} />)}</ul></div>)}</div>
     </div>
   </section>

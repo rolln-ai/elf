@@ -1,0 +1,83 @@
+// Draws the hand-painted strokes from the ESC T-shirt as inline SVG and writes them
+// between the <!-- strokes:NAME --> markers in index.html. Run once, from anywhere:
+//   node sites/elsistema/concepts/fable/tools/strokes.mjs
+// The page needs no build step: the result is committed in index.html.
+import fs from 'node:fs';
+const file = new URL('../index.html', import.meta.url);
+let seed = 17;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+const j = (n) => (rnd() - 0.5) * 2 * n;
+let dp = 1; // decimals kept in the paths: none for the big drawings
+const f = (n) => Number(n.toFixed(dp));
+
+// One dab of paint: a soft, uneven shape a little heavier at the outer end, like the shirt print.
+function dab(x, y, a, len, wid) {
+  const c = Math.cos(a), s = Math.sin(a), h = len / 2, w = wid / 2;
+  const pts = [[-h, -w * 0.5], [-h * 0.1, -w * 1.05], [h * 0.95, -w * 1.05], [h * 1.12, w * 0.15], [h * 0.8, w * 1.1], [-h * 0.2, w * 1.0], [-h * 1.08, w * 0.6]]
+    .map(([u, v]) => [u + j(len * 0.07), v + j(wid * 0.13)])
+    .map(([u, v]) => [x + u * c - v * s, y + u * s + v * c]);
+  const mid = (p, q) => [f((p[0] + q[0]) / 2), f((p[1] + q[1]) / 2)], n = pts.length;
+  const rel = (p, o) => `${f(p[0] - o[0])} ${f(p[1] - o[1])}`;
+  let at = mid(pts[n - 1], pts[0]), d = `M${at[0]} ${at[1]}`;
+  pts.forEach((p, i) => { const to = mid(p, pts[(i + 1) % n]); d += `q${rel(p, at)} ${rel(to, at)}`; at = to; });
+  return d.replace(/ -/g, '-') + 'z';
+}
+// A ring of n dabs on an ellipse, pointing away from the center.
+function ring({ cx, cy, rx, ry, n, len, wid, keep = () => true, phase = 0 }) {
+  const per = [], N = 2000; let L = 0;
+  for (let i = 0; i <= N; i++) { const t = (i / N) * 2 * Math.PI; if (i) L += Math.hypot(rx * (Math.cos(t) - Math.cos(t - 2 * Math.PI / N)), ry * (Math.sin(t) - Math.sin(t - 2 * Math.PI / N))); per.push([t, L]); }
+  const out = [];
+  for (let k = 0; k < n; k++) {
+    const target = (((k + phase + j(0.14)) / n + 1) % 1) * L;
+    const t = per.find((p) => p[1] >= target)[0];
+    const x = cx + rx * Math.cos(t) + j(len * 0.12), y = cy + ry * Math.sin(t) + j(len * 0.12);
+    if (!keep(x, y)) continue;
+    const a = Math.atan2(Math.sin(t) / ry, Math.cos(t) / rx) + j(0.12);
+    out.push(dab(x, y, a, len * (0.82 + rnd() * 0.36), wid * (0.8 + rnd() * 0.4)));
+  }
+  return out;
+}
+
+// 1. Hero: rings that leave the kids' shirts. Units: the kids' photo is 1000 wide.
+let hero = ''; dp = 0;
+for (let k = 0; k < 15; k++) {
+  const r = 372 + k * 62, n = Math.round((2 * Math.PI * r) / 40);
+  const color = k < 2 ? 't' : k < 6 ? 'g' : k < 11 ? 'c' : 'i';
+  const d = ring({ cx: 500, cy: 470, rx: r, ry: r, n, len: 46, wid: 21, phase: k * 0.5, keep: (x, y) => y < 585 - Math.max(0, k - 1) * 4 && x > -800 && x < 1800 && y > -420 && !(x > -22 && x < 1022 && y > 330) });
+  hero += `<path class="${color}" style="--k:${k}" d="${d.join('')}"/>`;
+}
+hero = `<svg viewBox="-700 0 2400 600" aria-hidden="true" focusable="false">${hero}</svg>`;
+
+// 2. Exactly 300 strokes, for "over 300 students". Two drawings: wide, and round like the shirt.
+function three(name, vb, spec, total, len, wid) {
+  const c = spec.map(([rx, ry]) => Math.PI * (3 * (rx + ry) - Math.sqrt((3 * rx + ry) * (rx + 3 * ry))));
+  const sum = c.reduce((a, b) => a + b, 0); const n = c.map((x) => Math.round((x / sum) * total)); n[n.length - 1] += total - n.reduce((a, b) => a + b, 0);
+  let i = 0, lit = '';
+  spec.forEach(([rx, ry, col], k) => {
+    const d = ring({ cx: 0, cy: 0, rx, ry, n: n[k], len, wid, phase: k * 0.5 });
+    // inside a ring the strokes light in a scattered order, so it fills like seats, not like a dial
+    const order = d.map((_, q) => q).sort(() => rnd() - 0.5);
+    d.forEach((p, q) => { lit += `<path class="${col}" style="--i:${i + order[q]}" d="${p}"/>`; });
+    i += d.length;
+  });
+  if (i !== total) throw new Error(name + ' ' + i);
+  return `<svg class="${name}" viewBox="${vb}" aria-hidden="true" focusable="false"><g class="lit">${lit}</g></svg>`;
+}
+dp = 0;
+const wide = three('wide', '-720 -490 1440 980', [[424, 212, 't'], [476, 260, 't'], [528, 308, 'g'], [580, 356, 'g'], [632, 404, 'c'], [684, 452, 'c']], 300, 42, 23);
+dp = 1;
+const round = three('round', '-180 -180 360 360', [[70, 70, 't'], [87, 87, 't'], [104, 104, 'g'], [121, 121, 'g'], [138, 138, 'c'], [155, 155, 'c'], [171, 171, 'c']], 300, 14, 7.4);
+
+// 3. Early childhood: a small first burst behind the paper violin.
+let first = ''; dp = 0;
+for (let k = 0; k < 5; k++) { const r = 364 + k * 51; first += `<path class="${k < 2 ? 'w' : k < 4 ? 'g' : 'c'}" d="${ring({ cx: 680, cy: 660, rx: r, ry: r, n: Math.round((2 * Math.PI * r) / 42), len: 45, wid: 22, phase: k * 0.5 }).join('')}"/>`; }
+first = `<svg viewBox="0 0 1200 1290" aria-hidden="true" focusable="false">${first}</svg>`;
+
+let html = fs.readFileSync(file, 'utf8');
+for (const [k, v] of Object.entries({ hero, three: wide + round, first })) {
+  const re = new RegExp(`(<!-- strokes:${k} -->)[\\s\\S]*?(<!-- /strokes -->)`);
+  if (!re.test(html)) throw new Error('missing marker ' + k);
+  html = html.replace(re, `$1${v}$2`);
+}
+fs.writeFileSync(file, html);
+console.log('strokes written', hero.length, wide.length + round.length, first.length);

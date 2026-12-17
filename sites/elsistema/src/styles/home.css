@@ -8,6 +8,12 @@
 /* White on white: a pixel of overlap, so the black page never shows as a line between them */
 .home .levels, .home .little { position: relative; margin-top: -1px; }
 
+/* Where black meets black (first screen to the 300, events to the stage), the
+   same 2px line as the stage floor and the footer marks the turn, at the
+   text's edges */
+.home .three { position: relative; }
+.home .three::before, .home .program .stage::before { content: ""; position: absolute; z-index: 2; inset: 0 var(--out) auto; border-top: 2px solid var(--rule); pointer-events: none; }
+
 /* A list that gets louder (Rise.astro) */
 .home .rise { display: grid; }
 .home .rise dt { font-size: calc(var(--low) + (var(--high) - var(--low)) * var(--at)); font-weight: 800; line-height: 1.08; letter-spacing: -.03em; color: var(--head); }
@@ -141,7 +147,7 @@
   .home .little .wrap { padding-bottom: var(--pad); }
   .home .little picture { border-bottom: 2px solid var(--ink); }
 
-  .home .three { padding: 0 0 var(--pad); }
+  .home .three { padding: 1.5rem 0 var(--pad); }
   .home .seats { max-width: 700px; padding-inline: 10px; }
   .home .seats .wide { display: none; }
   /* The orchestra first, then their 300 seats, then the sentence that names them */

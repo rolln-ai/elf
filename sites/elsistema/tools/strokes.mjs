@@ -43,6 +43,7 @@ function ring({ cx, cy, rx, ry, n, len, wid, keep = () => true, phase = 0 }) {
 }
 
 // 1. Hero: rings that leave the kids' shirts. Units: the kids' photo is 1000 wide.
+// The first-screen burst (hero) is still drawn so the random strokes after it stay the same, but it is no longer written: the home page opens on the violinist instead.
 let hero = ''; dp = 0;
 for (let k = 0; k < 15; k++) {
   const r = 372 + k * 62, n = Math.round((2 * Math.PI * r) / 40);
@@ -84,7 +85,7 @@ first = `<svg viewBox="0 0 1200 1200" aria-hidden="true" focusable="false">${fir
 
 // The two still bursts are picture files of their own, so a browser can keep them, with their colors inside.
 const still = (svg) => svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true" focusable="false">', '><style>.t{fill:#86bbb3}.g{fill:#dfa837}.c{fill:#bf2a3e}.i{fill:#3e4989}.w{fill:#fff}</style>');
-const files = { 'burst-hero': still(hero), 'three-wide': wide, 'three-round': round, 'burst-first': still(first) };
+const files = { 'three-wide': wide, 'three-round': round, 'burst-first': still(first) };
 const check = process.argv.includes('--check');
 for (const [name, svg] of Object.entries(files)) {
   const file = new URL(`${name}.svg`, OUT), text = svg + '\n';

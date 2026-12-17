@@ -18,7 +18,7 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page, path, w) =
     const main = document.querySelector('main'), grid = document.querySelector('.foot .grid');
     const cs = getComputedStyle(grid), tracks = cs.gridTemplateColumns.split(/\s+/).map(parseFloat);
     const line = grid.getBoundingClientRect().left + parseFloat(cs.paddingLeft) + tracks.slice(0, 8).reduce((a, b) => a + b, 0) + 7 * parseFloat(cs.columnGap); // the edge and eight columns
-    const title = main.querySelector('.title, .scene')?.getBoundingClientRect();
+    const title = main.querySelector('.title, .hero')?.getBoundingClientRect();
     const top = title ? title.bottom : 0, boxes = [];
     const add = (b) => { if (b.width > 2 && b.height > 2 && b.top >= top - 1) boxes.push(b); };
     const walk = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);

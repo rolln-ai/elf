@@ -1,6 +1,6 @@
 # El Sistema Colorado
 
-A rebuild of [elsistemacolorado.org](https://www.elsistemacolorado.org/) for El Sistema Colorado, a free after school string orchestra and music education program in Denver. Elf Days, Day 17. It was built as a gift, with their own words and photos: Fable's concept, "Three Hundred Strokes", with the instrument stage from Opus's "Bigger Than They Are".
+A rebuild of [elsistemacolorado.org](https://www.elsistemacolorado.org/) for El Sistema Colorado, a free after school string orchestra and music education program in Denver. Elf Days, Day 17. It was built as a gift, with their own words and photos: Fable's concept, "Three Hundred Strokes", with the instrument stage from Opus's "Bigger Than They Are" and the first screen from GPT's "Concert Tees", without its burst.
 
 - Preview: https://elsistema.elf.rolln.ai/ (noindexed)
 - Handoff notes for El Sistema Colorado: [HANDOFF.md](HANDOFF.md)

@@ -64,13 +64,16 @@ main:focus { outline: none; }
 .menu { display: none; }
 .dock { display: none; }
 
-/* Hero: the shirts are black and so is the page, so the print carries on past the cloth */
-.scene { position: relative; overflow: clip; --kid: clamp(390px, 57vw, 1000px); height: calc(var(--kid) * .6); }
-.kids { position: absolute; left: 50%; bottom: 0; width: var(--kid); max-width: none; transform: translateX(-50%); }
-.scene .burst { position: absolute; left: 50%; bottom: 0; width: calc(var(--kid) * 2.4); max-width: none; transform: translateX(-50%); }
+/* Hero: a young violinist from ESC's own cutout stands on the black of the
+   concert shirt, cut off by the section's foot, with the words beside her */
+.hero { overflow: clip; }
+.player { display: flex; justify-content: center; }
+.player img { width: auto; height: clamp(420px, 118vw, 560px); max-width: none; margin-bottom: -1px; }
 .t { fill: var(--teal); } .g { fill: var(--gold); } .c { fill: var(--crimson); } .i { fill: var(--indigo); } .w { fill: var(--white); }
-.pitch { padding-block: 24px clamp(40px, 4.4vw, 72px); align-items: end; }
-.pitch .do { margin-top: 1rem; }
+.pitch { align-items: end; }
+.pitch h1 { max-width: 11em; font-size: clamp(2.3rem, 1.3rem + 3.6vw, 4.8rem); line-height: 1.04; }
+.pitch .join p { max-width: 26em; margin-top: 1.4rem; font-size: 1.1em; line-height: 1.5; }
+.pitch .do { margin-top: 2rem; }
 
 /* Full-bleed photos */
 .bleed { width: 100%; height: clamp(250px, 52vw, 860px); object-fit: cover; }
@@ -167,8 +170,9 @@ dd { font-weight: 600; }
 .foot .preview a { display: inline; padding-block: 12px; }
 
 @media (min-width: 900px) {
-  .pitch h1 { grid-column: 1 / span 8; }
-  .pitch .join { grid-column: 9 / -1; }
+  .pitch .join { grid-column: 1 / span 7; align-self: center; padding-block: clamp(48px, 6vw, 110px); }
+  .player { grid-column: 8 / -1; justify-content: flex-end; padding-top: clamp(24px, 3vw, 48px); }
+  .player img { height: min(calc(100svh - 160px), 760px, 62vw); min-height: 460px; }
   .after h2 { grid-column: 1 / span 7; }
   .after .facts { grid-column: 8 / -1; margin-top: .4rem; }
   .stage { --cm: clamp(2.6px, .3vw + .1px, 4.2px); }
@@ -215,10 +219,13 @@ dd { font-weight: 600; }
   .dock { position: fixed; z-index: 15; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--gap); padding: 8px var(--edge) calc(8px + env(safe-area-inset-bottom)); border-top: 2px solid var(--rule); }
   .dock .link { justify-content: center; min-height: 52px; }
   .dock .btn { min-height: 52px; }
-  .scene { --kid: max(100vw, 390px); height: calc(var(--kid) * .68); }
-  .pitch { padding-top: 14px; }
-  .pitch p { margin-top: .6rem; line-height: 1.45; }
-  .pitch .do { margin-top: .9rem; }
+  /* On a phone she comes first, and the words follow on the same black */
+  .player { order: -1; height: min(76vw, 400px); overflow: clip; align-items: flex-start; }
+  .player img { height: auto; width: min(66vw, 330px); }
+  .pitch { padding-bottom: 40px; }
+  .pitch .join { padding-top: 18px; }
+  .pitch .join p { margin-top: .7rem; line-height: 1.45; }
+  .pitch .do { margin-top: 1.1rem; }
   .three { padding: var(--pad) var(--edge); gap: 2.25rem; }
   .three > * { grid-area: auto; }
   .three .wide { display: none; }
@@ -257,5 +264,5 @@ dd { font-weight: 600; }
 @media (forced-colors: active) {
   .btn { border: 2px solid ButtonText; }
   /* White art keeps its black ground, so a light theme can't lose it */
-  .scene, .stage, .three, .ring, .logo img, .where img, .mark { forced-color-adjust: none; background: var(--ground); }
+  .hero, .stage, .three, .ring, .logo img, .where img, .mark { forced-color-adjust: none; background: var(--ground); }
 }

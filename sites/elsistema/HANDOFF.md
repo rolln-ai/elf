@@ -173,9 +173,11 @@ Nothing on the preview posts anywhere, and nothing from another site is embedded
 
 ## Brand rationale
 
-Haydn chose a blend: "build Fable's concept with Opus's instrument stage."
+Haydn chose a blend: "build Fable's concept with Opus's instrument stage." After seeing it, he found the jump from Fable's first screen into the full-width rehearsal photo "harsh and strange," and asked for GPT's first screen "but without the multicolor" burst.
 
-**From Fable's concept, "Three Hundred Strokes":** everything but the stage. The page is the black T-shirt your students wear, and the burst of hand-painted strokes around its violin is the site's one mark. It fills the space behind the kids who are wearing it. Later it becomes exactly 300 strokes, one for each student in "We currently serve over 300 students."
+**From GPT's concept, "Concert Tees":** the first screen only. Your own cutout of a young violinist (from your Colorado Gives Day page) stands on the black of the shirt at the right, cut off by the section's foot, with the headline, the Kindergarten to Grade 12 line, and both interest forms beside her. There is no burst behind her. On a phone she comes first and the words follow on the same black. The headline is GPT's cut of your meta description: "Free after school string orchestra in Denver."
+
+**From Fable's concept, "Three Hundred Strokes":** everything but the first screen and the stage. The page is the black T-shirt your students wear, and the burst of hand-painted strokes around its violin is the site's one mark. It becomes exactly 300 strokes, one for each student in "We currently serve over 300 students," and a ring around the paper-violin photo.
 
 **From Opus's concept, "Bigger Than They Are":** the instrument stage only. The violin, viola, cello, and bass a child can choose stand side by side at their true relative sizes, one drawing unit to a centimeter. A bass is three times as tall as a violin, and no sentence shows that as fast.
 
@@ -234,10 +236,9 @@ Your words are here as you wrote them. These are for you to decide.
 
 **The concept**
 
-- **The burst on the first screen stands still.** In Fable's concept it spread as you scrolled. The brief keeps two motions, so that one is gone. Haydn can ask for it back.
-- **The first photo keeps its cutout.** The background behind the six kids in ESC shirts was removed. No face, shirt, or instrument changed.
+- **The first screen is GPT's, with no burst.** Haydn asked for it on Dec 17, 2026, after seeing Fable's. The six kids in ESC shirts and the full-width rehearsal photo under them are no longer on the home page. The violinist cutout is your own, cropped at the hem so another person's head at the bottom of the file doesn't show.
 - **The paper-violin girl's cutout is gone.** It had removed another child at the photo's edge. Here the photo is a plain crop with round corners, and the ring of strokes is drawn to clear them, so nothing is hidden and nobody is cut out.
-- **The burst is not on After School Music,** which the brief allowed, because the stage opens that page. It is on the home page, Early Childhood Music, and the 404 page.
+- **The burst is not on After School Music,** which the brief allowed, because the stage opens that page. It is on Early Childhood Music, the home page's ring around the paper-violin photo, and the 404 page.
 - **The stage is in three places:** the home page, After School Music, and Instrument Donation. On the home page it holds the program's words and both interest forms, right over the violin and viola.
 
 **Words**

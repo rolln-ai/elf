@@ -128,7 +128,7 @@ function look(text, url, where, heading = false) {
 }
 // Photo descriptions are ours (they say what a photo shows), and links and
 // buttons are checked on the built pages by check-labels.mjs.
-const SKIP = /^(title|description|label|href|lang|id|home|photo|alt|fact|start|end|more|list|order|photoPos|.+(?:Photo|Alt)|wide)$/;
+const SKIP = /^(title|description|label|href|lang|id|home|photo|alt|fact|start|end|more|list|order|photoPos|.+(?:Photo|Alt|Action)|wide)$/;
 const HEAD = /^(heading|name|names|role|place|amount|month|year|who|.+(?:Heading|Name))$/;
 function fields(v, url, where, key = '') {
   if (typeof v === 'string') { if (!SKIP.test(key)) for (const l of v.split('\n')) look(l.replace(/^\s*(?:[-*]|\d+\.) +/, ''), url, where, HEAD.test(key)); }

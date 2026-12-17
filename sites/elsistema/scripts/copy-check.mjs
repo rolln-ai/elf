@@ -1,6 +1,7 @@
 // Copy check (runs after `astro build`) on the text visitors see: page text,
 // alt, title, and meta/share text.
-//   1. No em dashes or spaced en dashes anywhere, including in ESC's
+//   1. No em dashes, spaced en dashes, or hyphens set as dashes ("word - word")
+//      anywhere, including in ESC's
 //      own words (docs/copy-changes.md lists each one that was replaced).
 //   2. No run of three or more words in capitals in anything written for
 //      this site.
@@ -29,13 +30,18 @@ const W = "[A-Za-z0-9$’'()/-]+";
 const item = `${W}(?: ${W}){0,4}`;
 const serial = new RegExp(`(^|[,:(] |\\b)(${item}), (${item}) (and|or) `);
 const caps = /\b[A-Z]{2,}(?:[ ,]+[A-Z]{2,}){2,}\b/;
+// A hyphen with a space on either side, between words, is a dash. "4:30pm - 6:30pm"
+// counts too; "after-school", "3-18", and a list's own "- " do not.
+const DASH = /—|\s–|–\s|&mdash;|&#8212;|[^\s-]\s+-{1,2}\s+\S|[\p{L}\p{N}]--[\p{L}\p{N}]/u;
+for (const s of ['Teaching Artist - Substitute', 'a musician - then', '“one” - two', 'one — two', 'one – two', 'one -- two']) if (!DASH.test(s)) throw new Error(`copy-check should flag "${s}"`);
+for (const s of ['after-school', 'ages 3-18', 'September–May', '303-284-3639', '- a list', '3:00 PM–6:00 PM']) if (DASH.test(s)) throw new Error(`copy-check should allow "${s}"`);
 const problems = [];
 for (const f of files) {
   const html = fs.readFileSync(f, 'utf8').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ');
   const attrs = [...html.matchAll(/\s(?:alt|title|aria-label|content)="([^"]*)"/g)].map((m) => m[1]);
   const chunks = [...html.replace(/<(\/?)(a|em|b|i|abbr|strong|span)(\s[^>]*)?>/g, '').replace(/<[^>]+>/g, '\n').split('\n'), ...attrs].map((t) => norm(ent(t))).filter((t) => t.length > 3);
   for (const c of chunks) {
-    if (/—| – |&mdash;|&#8212;/.test(c)) problems.push([f, 'dash', c]);
+    if (DASH.test(c)) problems.push([f, 'dash', c]);
     // Capitals are judged by the run itself: their own run of capitals is in the crawl.
     if (caps.test(c) && !theirs(c) && !(c.match(new RegExp(caps, 'g')) ?? []).every((m) => crawl.includes(flat(m)))) problems.push([f, 'capitals', c]);
     for (const sent of c.split(/(?<=[.!?])\s+/)) {

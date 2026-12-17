@@ -24,7 +24,7 @@ const look = async (path, date) => {
     const seen = (el) => !!el && el.getClientRects().length > 0;
     const titles = (box) => [...box.querySelectorAll('[data-event]')].filter(seen).map((e) => e.querySelector('a').textContent.trim());
     const list = document.querySelector('.dates[data-events]'), past = document.querySelector('section[data-events]');
-    return { titles: titles(list), list: seen(list), none: seen(document.querySelector('[data-none]')), past: past ? titles(past) : [] };
+    return { titles: titles(list), list: seen(list), none: [...document.querySelectorAll('[data-none]')].filter(seen).map((e) => e.getAttribute('href') ?? 'line'), past: past ? titles(past) : [] };
   });
 };
 const CAL = '/concerts-events';
@@ -34,11 +34,12 @@ for (const e of events) for (const path of [CAL, ...(e.home ? ['/'] : [])]) {
   const then = await look(path, before), later = await look(path, day(e.end, 1));
   check(then.titles.includes(e.title), `${path}: an hour before it ends, "${e.title}" should show`);
   check(!later.titles.includes(e.title), `${path}: the day after, "${e.title}" should be gone`);
+  if (path === CAL) check(!then.none.length, `${path}: an hour before "${e.title}" ends, the line for an empty calendar should not show`);
   if (path === CAL) check(!then.past.includes(e.title), `${path}: "${e.title}" should not be with the past events before it ends`);
 }
 const after = day(events.map((e) => e.end).sort().at(-1), 2);
 const none = await look(CAL, after), home = await look('/', after);
-check(!none.titles.length && none.none, 'with no event left, the Calendar should show its own line');
+check(!none.titles.length && !none.list && none.none.length === 2 && none.none.some((h) => /zeffy\.com\/.*newsletter-form/.test(h)), 'with no event left, the Calendar should show its own line and the newsletter link');
 check(!home.titles.length && !home.list, "with no event left, the home page's list should be gone");
 
 // ?date= must never work on ESC's own domain.

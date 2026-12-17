@@ -21,16 +21,17 @@
   }
 
   // data-until leaves the page after that time. data-from appears only then.
-  // A list with nothing left shows its own "none" line, or goes away.
+  // A list with nothing left goes away, and on the Calendar the line and the link
+  // for that (data-none) take its place.
   function update() {
     var stamp = now();
     document.querySelectorAll('[data-until]').forEach(function (el) { el.hidden = el.getAttribute('data-until') < stamp; });
     document.querySelectorAll('[data-from]').forEach(function (el) { el.hidden = el.getAttribute('data-from') > stamp; });
     document.querySelectorAll('[data-events]').forEach(function (list) {
-      var left = list.querySelector('[data-event]:not([hidden])');
-      var none = list.querySelector('[data-none]');
-      if (none) none.hidden = !!left; else list.hidden = !left;
+      list.hidden = !list.querySelector('[data-event]:not([hidden])');
     });
+    var dates = document.querySelector('.dates');
+    document.querySelectorAll('[data-none]').forEach(function (el) { el.hidden = !dates || !dates.hidden; });
   }
   update();
   setInterval(update, 60000);

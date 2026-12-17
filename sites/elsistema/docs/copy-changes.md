@@ -10,11 +10,13 @@ The project's writing rules allow no em dash, and no spaced dash between words.
 | --- | --- | --- |
 | /early-childhood-music | Classes are “family class style” - for caregivers | Classes are “family class style”: for caregivers |
 | /work-with-us | more than instructors – they are mentors | more than instructors: they are mentors |
-| /work-with-us | Teaching Artist - Substitute – Strings | Teaching Artist - Substitute, Strings |
+| /work-with-us | Teaching Artist - Substitute – Strings | Teaching Artist: Substitute, Strings |
+| /testimonials (Anthony) | become an expert musician - then I can become a master! | become an expert musician, then I can become a master! |
 | /teaching-artist-strings | relationship – including but not limited to | relationship, including but not limited to |
 | /board | Boulder Campus Staff Council - At Large Rep | Boulder Campus Staff Council: At Large Rep |
 | /board | Board Member - Treasurer | Board Member, Treasurer |
 | /faculty (Emilie Tupper) | Sphere Ensemble - Executive Director, Violist, Arranger, and three more like it | Sphere Ensemble: Executive Director, Violist, Arranger |
+| /donors-and-partners | Denver Foundation: Gateway Fund II - Beacon Fund | Denver Foundation: Gateway Fund II, Beacon Fund |
 | /concerts-events (Baroque Chamber Orchestra) | Stacey Brady - violin, Jennifer Diaz Spera - violin | Stacey Brady, violin; Jennifer Diaz Spera, violin |
 | /faculty, /staff, /giving-circles, /donors-and-partners | Name - Title, and Level – Amount | the name or level is a heading, with its title or amount beside it |
 
@@ -26,10 +28,9 @@ A dash between two grades, days, or times reads as "to": "Kindergarten to Grade 
 
 | Page | ESC's site | Here |
 | --- | --- | --- |
-| /staff, /work-with-us | postions | positions |
 | /faculty (Jacob Kaminski) | Bass Performance.es here | Bass Performance. |
-| /community-partners, /donors-and-partners | D’Adarrio Foundation (ESC also writes D’Addario) | D’Addario Foundation |
 | /donors-and-partners | Franciscan Friars of Holy Name Province May Bonfils Stanton Memorial Fund, on one line | two lines, as two funders |
+| /staff (Katie Burns) | Early StringsPrograms, andartistic, herMaster, Denver,and, Indianapolis.As, DenverPhilharmonic, musicians,musicals, since2003, aprivate | the same words with their spaces. The saved copy lost each space where a line broke |
 
 ## Words that depended on the old page
 

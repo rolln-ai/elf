@@ -4,13 +4,18 @@ import Title from '../../components/Title.astro';
 import Dates from '../../components/Dates.astro';
 import { getCollection } from 'astro:content';
 import { days } from '../../lib/when';
+import { resolve } from '../../lib/links';
 import p from '../../content/pages/concerts-events.json';
 // What has a page of its own and more to it than a date stays here once it is over.
 const own = (await getCollection('events')).filter((e) => !e.data.more && (e.body?.trim() || e.data.photos.length)).sort((a, b) => b.data.start.localeCompare(a.data.start));
 ---
 <Base title={p.title} description={p.description}>
   <Title ground="black" heading={p.heading} photo={p.photo} alt={p.alt} pos="60% 50%" wide>
-    <Dates slot="side"><p data-none hidden>{p.none}</p></Dates>
+    <p data-none hidden>{p.none}</p>
+    <div slot="side" class="coming">
+      <Dates />
+      <a class="btn" data-none hidden href={resolve('zeffy:newsletter')}>{p.noneAction}</a>
+    </div>
   </Title>
   <section class="on-white" aria-labelledby="past" data-events>
     <div class="wrap grid pad">

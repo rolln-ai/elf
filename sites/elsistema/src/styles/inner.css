@@ -115,6 +115,8 @@ h2 + .lead > h3 { margin-top: 0; }
   .split > .large { margin-right: 4%; padding-right: 0; }
   .intro { grid-column: 6 / -1; margin-top: .6rem; }
   .told-top > h2 { grid-column: 1 / span 5; }
+  /* An empty Calendar: the link stands on the line under the heading */
+  .title.wide .grid > .coming:has(> .dates[hidden]) { align-self: end; }
   .split .shot { position: sticky; top: 124px; }
   .split .tall { align-self: stretch; position: static; }
   .tall picture, .tall img { display: block; height: 100%; }
@@ -165,6 +167,7 @@ h2 + .lead > h3 { margin-top: 0; }
   .flow { columns: 1; }
   .lineup.bios { grid-template-columns: minmax(0, 1fr); row-gap: 4rem; } .lineup.bios + .lineup { margin-top: 4rem; }
   .bios > li { grid-row: auto; grid-template-rows: none; } .bios img { width: 70%; max-width: 320px; }
+  .bios > li:not(:last-child) .who { margin-right: 0; padding-right: 0; }
   .donors ul { columns: 2 9em; column-gap: var(--gap); }
 }
 .words h3 + p { margin-top: .9rem; }

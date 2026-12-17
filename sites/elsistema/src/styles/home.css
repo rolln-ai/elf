@@ -13,25 +13,28 @@
 .home .rise dt { font-size: calc(var(--low) + (var(--high) - var(--low)) * var(--at)); font-weight: 800; line-height: 1.08; letter-spacing: -.03em; color: var(--head); }
 .home .rise dd { font-weight: 400; line-height: 1.35; text-wrap: balance; }
 
-/* 1. Black, carrying on from the first screen. The words stand over the two small
-   instruments, and the cello and the bass rise beside them. */
+/* 5. Black, after the events: the instruments ESC is looking for. The words stand
+   over the two small ones, and the cello and the bass rise beside them. */
 .home .stage { --foot: calc(clamp(1.125rem, .9rem + .8vw, 1.6rem) + 20px); padding-top: clamp(36px, 5vw, 76px); }
 .home .stage .say { padding-bottom: 0; }
 .home .stage .say p { max-width: 16em; margin-top: .9rem; font-size: 1.15em; line-height: 1.4; text-wrap: balance; }
-/* The four stand on the white of the next section, with their names at their feet */
-.home .stage .floor { border: 0; background: var(--ink); }
-.home .inst figcaption { position: relative; z-index: 1; align-items: flex-end; color: var(--ground); font-size: clamp(1.125rem, .9rem + .8vw, 1.6rem); font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.home .stage .say .link { display: inline-block; margin-top: 1.4rem; }
+/* The four stand on the crimson of giving, with their names at their feet */
+.home .stage .floor { border: 0; background: var(--ground); }
+.home .inst figcaption { position: relative; z-index: 1; align-items: flex-end; color: var(--ink); font-size: clamp(1.125rem, .9rem + .8vw, 1.6rem); font-weight: 800; letter-spacing: -.02em; line-height: 1; }
 
-/* 2. White */
+/* 3. White: After School Music, then Early Childhood Music */
 .home .levels .wrap { padding-block: 0 calc(var(--pad) * .5); }
 /* The heading starts quiet, so the names can climb past it */
 .home .levels h2 { color: var(--ink); font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem); }
+.home .levels .head p { margin-top: .5rem; }
 .home .levels .rise { --low: 1.6rem; --high: clamp(2.1rem, 10.4vw, 7rem); }
 .home .levels img { width: 100%; object-fit: cover; }
 .home .little .wrap { padding-top: calc(var(--pad) * .55); }
 .home .little picture img { width: 100%; }
 
-/* 3. Black again: the 300, the orchestra, and what is coming */
+/* 2. Black, straight on from the first screen: the 300 and their orchestra.
+   4. Black again for what is coming. */
 .home .three { display: grid; justify-items: center; }
 .home .seats { width: 100%; view-timeline: --students block; }
 .home .seats svg { width: 100%; height: auto; }
@@ -39,13 +42,15 @@
 .home .three picture { width: 100%; }
 /* The stage in the photo is black, and so is the page: the photo's own edges go */
 .home .three img { width: 100%; object-fit: cover; }
-.home .coming .wrap { padding-block: calc(var(--pad) * .5) calc(var(--pad) * .75); }
+.home .coming .wrap { padding-block: calc(var(--pad) * .5) calc(var(--pad) * .35); }
 .home .dates { margin-top: clamp(1.75rem, 3.4vw, 3.25rem); }
 .home .dates li { border: 0; padding-block: 0 clamp(1rem, 1.5vw, 1.4rem); }
 .home .dates a { padding-block: 11px; font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); letter-spacing: -.015em; line-height: 1.25; text-decoration-thickness: 2px; }
 
-/* 4. Crimson is for giving, and only for giving */
+/* 6. Crimson is for giving, and only for giving */
 /* Cropped under the stage lights at the top of the photo */
+/* A strip of crimson under the instruments' names, before the photo starts */
+.home .gift { padding-top: clamp(20px, 2.4vw, 36px); }
 .home .gift picture { position: relative; overflow: clip; }
 .home .gift img { position: absolute; inset: auto 0 0; width: 100%; height: 116%; object-fit: cover; object-position: 74% 50%; }
 /* Every circle counts the same: one size, the amounts on the right */
@@ -54,7 +59,7 @@
 .home .gift .rise div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .home .gift .rise dd { white-space: nowrap; }
 
-/* 5. Black, into the footer: one line, and two ways in */
+/* 7. Black, into the footer: one line, and two ways in */
 .home .help .wrap { padding-block: calc(var(--pad) * .9); }
 
 @media (min-width: 900px) {
@@ -62,13 +67,13 @@
   .home .stage .grid { grid-template-rows: 1fr auto; }
   .home .stage .say { grid-column: 1 / span 6; padding-bottom: 2rem; align-self: center; }
   .home .stage h2 { max-width: 7em; font-size: min(5.1vw, 4.9rem); line-height: 1.02; }
-  .home .stage .say p { max-width: 13em; font-size: 1.25em; }
+  .home .stage .say p { max-width: 17em; font-size: 1.25em; }
 
   /* The photo runs off the page's right edge, from the stage's floor to the last
      name. Its left edge leans with the names: as they grow, it gives way, and the
      cellists in it grow the same way. */
   .home .levels .rise { --high: min(5rem, 5.7vw); }
-  .home .levels h2 { grid-column: 1 / span 5; grid-row: 1; padding-block: clamp(48px, 6vw, 92px) clamp(1.25rem, 2.2vw, 2.2rem); }
+  .home .levels .head { grid-column: 1 / span 5; grid-row: 1; padding-block: clamp(48px, 6vw, 92px) clamp(1.25rem, 2.2vw, 2.2rem); }
   .home .levels .rise { grid-column: 1 / -1; grid-row: 2 / span var(--rows); grid-template-rows: subgrid; }
   .home .rise div { display: flex; align-items: baseline; gap: .3em 1.1rem; }
   .home .levels .rise div { padding-block: clamp(6px, .85vw, 14px); }
@@ -88,14 +93,17 @@
   .home .little .lead p { margin-top: .3em; }
   .home .little picture { margin-top: clamp(2rem, 4vw, 4rem); }
 
-  .home .three { padding-top: clamp(44px, 5vw, 76px); }
+  /* Under the first screen: the orchestra on its dark stage, then its 300 seats
+     facing it, then the sentence in front of the first row */
+  .home .three { padding-bottom: clamp(24px, 3vw, 48px); }
   .home .three > * { grid-column: 1; }
   .home .seats { max-width: 1560px; }
   .home .seats .tall { display: none; }
   /* The sentence stands in front of the first row, and the orchestra under it */
   .home .three h2 { width: min(48%, 690px); margin-top: max(-5.1vw, -76px); font-size: clamp(1.9rem, 3.9vw, 4.4rem); line-height: 1.06; position: relative; z-index: 1; }
-  .home .three picture { margin-top: -20vw; }
-  .home .three img { aspect-ratio: 5 / 4; -webkit-mask-image: linear-gradient(transparent 22%, black 40%, black 84%, transparent); mask-image: linear-gradient(transparent 22%, black 40%, black 84%, transparent); }
+  .home .three picture { order: -1; margin-top: 0; }
+  .home .three img { aspect-ratio: 2 / 1; object-position: 50% 62%; -webkit-mask-image: linear-gradient(transparent, black 22%, black 72%, transparent); mask-image: linear-gradient(transparent, black 22%, black 72%, transparent); }
+  .home .seats { margin-top: max(-7vw, -100px); }
 
   .home .coming h2 { grid-column: 1 / -1; }
   .home .dates, .home .dates ul, .home .dates li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; }
@@ -133,12 +141,12 @@
   .home .little .wrap { padding-bottom: var(--pad); }
   .home .little picture { border-bottom: 2px solid var(--ink); }
 
-  .home .three { padding: 0; }
+  .home .three { padding: 0 0 var(--pad); }
   .home .seats { max-width: 700px; padding-inline: 10px; }
   .home .seats .wide { display: none; }
   /* The orchestra first, then their 300 seats, then the sentence that names them */
   .home .three picture { order: -1; margin-top: 0; }
-  .home .three img { height: 70vw; object-position: 50% 55%; -webkit-mask-image: linear-gradient(black 76%, transparent); mask-image: linear-gradient(black 76%, transparent); }
+  .home .three img { height: 70vw; object-position: 50% 55%; -webkit-mask-image: linear-gradient(transparent, black 18%, black 76%, transparent); mask-image: linear-gradient(transparent, black 18%, black 76%, transparent); }
   .home .coming .wrap { padding-top: var(--pad); }
   .home .three h2 { order: 1; margin-top: 1rem; padding-inline: var(--edge); text-align: center; font-size: clamp(1.75rem, 6.7vw, 2.5rem); line-height: 1.12; }
 

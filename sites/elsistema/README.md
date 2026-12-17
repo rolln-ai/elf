@@ -55,7 +55,7 @@ These use the Playwright install at the repo root. Start the built site with `pn
 | `node scripts/check-dates.mjs` | Events leave by date, `?date=` works on preview hosts only, and the menu works from the keyboard and without JavaScript | Pass |
 | `node scripts/check-cms.mjs --browser http://localhost:41162` | The editor loads its settings | Pass |
 | `node scripts/check-redirects.mjs https://elsistema.elf.rolln.ai` | Every row of the URL map on a live host. Writes `docs/redirect-check.md` | See that file |
-| `node scripts/words.mjs /` | Visible words on the home page | 354, with the preview note |
+| `node scripts/words.mjs /` | Visible words on the home page | 372, with the preview note |
 
 Phones were emulated in Chrome. Nothing was tested on a physical phone, in Safari, or in Firefox.
 

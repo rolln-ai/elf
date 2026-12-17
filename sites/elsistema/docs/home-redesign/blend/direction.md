@@ -21,3 +21,14 @@ GPT reviewed the blend (`critique-gpt.md`). All ten findings were applied:
 - the white between the ensembles and Early Childhood is tighter
 - the close names a real job, "Craft Paper Violins for our Youngest Students"
 - the wide seat drawing no longer clips two strokes
+
+## Haydn's next round
+
+Haydn said the instrument stage "should be way down the page" and asked for a pass against best practices (BUILD_STANDARD's slop rules and `docs/science-led-design.md`). The page now answers, in order:
+- what this is: the first screen
+- whether it's real: the orchestra, the 300 seats facing it, and the sentence
+- what a child can do: After School Music with its hours and ensembles, then Early Childhood Music
+- when: the events
+- how to help: "Donate Instruments" on the stage, standing on the crimson of giving, then volunteering
+
+The stage uses ESC's own home-page block, "Donate Instruments." Giving's second link is now Giving Circles, because the stage carries Donate an Instrument.

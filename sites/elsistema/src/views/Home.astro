@@ -1,7 +1,8 @@
 ---
-// The home page. Under the first screen, ESC's people and instruments stand on
-// the edge where one ground meets the next, and there are only five grounds:
-// black, white, black, crimson for giving, and black. Its styles are in
+// The home page, in the order a family or a donor asks: what is it (the first
+// screen), is it real (300 students and their orchestra), what can my child do
+// (After School and Early Childhood), when (events), and how do I help (the
+// instruments ESC needs, standing on the crimson of giving, then volunteering). Its styles are in
 // home.css. docs/home-redesign/blend/direction.md says why. /home shows the same page.
 import '../styles/home.css';
 import Base from '../layouts/Base.astro';
@@ -38,16 +39,14 @@ const monthly = giving.circles.filter((c) => c.month).map((c) => ({ name: c.name
     </div>
   </section>
 
-  <section class="program" aria-labelledby="h-after">
-    <Stage>
-      <h2 id="h-after">{home.afterschool.heading}</h2>
-      <p set:html={plain(home.afterschool.text)} />
-    </Stage>
-  </section>
+  <Three words={home.students.text} photo={home.students.photo} alt={home.students.alt} />
 
-  <section class="levels on-white" aria-labelledby="h-ensembles">
+  <section class="levels on-white" aria-labelledby="h-after">
     <div class="wrap grid">
-      <h2 id="h-ensembles">{home.ensembles.heading}</h2>
+      <div class="head">
+        <h2 id="h-after">{home.afterschool.heading}</h2>
+        <p set:html={plain(home.afterschool.text)} />
+      </div>
       <Photo src={home.ensembles.photo} alt={home.ensembles.alt} sizes="(min-width: 900px) 72vw, 110vw" />
       <Rise rows={ensembles} />
       <a class="link" href={to(home.ensembles.action.href, w)}>{home.ensembles.action.label}</a>
@@ -65,14 +64,20 @@ const monthly = giving.circles.filter((c) => c.month).map((c) => ({ name: c.name
     </div>
   </section>
 
-  <Three words={home.students.text} photo={home.students.photo} alt={home.students.alt} />
-
   <section class="coming on-black" aria-labelledby="h-events">
     <div class="wrap grid">
       <h2 id="h-events">{home.events.heading}</h2>
       <Dates home />
       <Do actions={home.events.actions} where={w} quiet />
     </div>
+  </section>
+
+  <section class="program" aria-labelledby="h-instruments">
+    <Stage floor="on-crimson">
+      <h2 id="h-instruments">{home.instruments.heading}</h2>
+      <p set:html={plain(home.instruments.text)} />
+      <a class="link" href={to(home.instruments.action.href, w)}>{home.instruments.action.label}</a>
+    </Stage>
   </section>
 
   <section class="gift on-crimson" aria-labelledby="h-give">

@@ -9,6 +9,8 @@ import violin from '../drawings/violin.svg?raw';
 import viola from '../drawings/viola.svg?raw';
 import cello from '../drawings/cello.svg?raw';
 import bass from '../drawings/bass.svg?raw';
+interface Props { floor?: string }
+const { floor } = Astro.props;
 const four = [['violin', 'Violin', violin], ['viola', 'Viola', viola], ['cello', 'Cello', cello], ['bass', 'Bass', bass]];
 ---
 <div class="stage on-black">
@@ -16,5 +18,5 @@ const four = [['violin', 'Violin', violin], ['viola', 'Viola', viola], ['cello',
     <div class="say lead"><slot /></div>
     {four.map(([id, name, svg]) => <figure class={`inst ${id}`}><Fragment set:html={svg} /><figcaption>{name}</figcaption></figure>)}
   </div>
-  <div class="floor" aria-hidden="true"></div>
+  <div class:list={["floor", floor]} aria-hidden="true"></div>
 </div>

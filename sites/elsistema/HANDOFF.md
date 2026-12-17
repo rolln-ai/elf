@@ -179,7 +179,11 @@ Haydn chose a blend: "build Fable's concept with Opus's instrument stage." After
 
 **From Fable's concept, "Three Hundred Strokes":** the site's system. The page is the black T-shirt your students wear, and the burst of hand-painted strokes around its violin is the site's one mark. On the home page it becomes exactly 300 strokes, one for each student in "We currently serve over 300 students," set as rows of concert-hall seats over a photo of your orchestra.
 
-**The home page below the first screen** is Fable's redesign, tightened with GPT's. The instrument stage follows the violinist with the program's hours. The ensembles grow in size from Prelude to Chamber Groups beside a rehearsal photo of cellists who grow toward the camera. The three paper-violin boys stand on the edge of the next black. The 300 seats and your orchestra come next, then the events, giving alone on crimson, and a short close: "You don't have to be musical!" with "Craft Paper Violins for our Youngest Students."
+**The home page below the first screen** follows the questions a family or a donor brings, in order:
+1. **Is it real?** Your orchestra on its dark stage, the 300 seats facing it, and "We currently serve over 300 students from all across Denver every week."
+2. **What can my child do?** After School Music with its hours, the ensembles growing in size from Prelude to Chamber Groups, and Early Childhood Music with the three paper-violin boys.
+3. **When?** Upcoming events.
+4. **How can I help?** "Donate Instruments," with the four instruments standing on the crimson of giving. Then Make a Difference, and a short close: "You don't have to be musical!" with "Craft Paper Violins for our Youngest Students."
 
 **From Opus's concept, "Bigger Than They Are":** the instrument stage only. The violin, viola, cello, and bass a child can choose stand side by side at their true relative sizes, one drawing unit to a centimeter. A bass is three times as tall as a violin, and no sentence shows that as fast.
 
@@ -241,7 +245,7 @@ Your words are here as you wrote them. These are for you to decide.
 - **The first screen is GPT's, with the burst behind the violinist only.** Haydn asked for it on Dec 17, 2026, after seeing Fable's, and then asked for the burst back behind her. It still stands still. The six kids in ESC shirts and the full-width rehearsal photo under them are no longer on the home page. The violinist cutout is your own, cropped at the hem so another person's head at the bottom of the file doesn't show.
 - **The home page below the first screen was redesigned on Dec 17, 2026,** after Haydn found it "AI sloppy." It dropped the colored bands, the boxed photos with copy beside them, the repeated form buttons, the Red Rocks film row (still linked from Social Media), the Deloitte volunteer photo, and the 80% attendance line (still on After School Music). The giving circles are one size, so $10 counts as much as $250.
 - **The burst is not on After School Music,** which the brief allowed, because the stage opens that page. It is on Early Childhood Music and the 404 page. On the home page the strokes appear once more, as the 300 seats.
-- **The stage is in three places:** the home page, After School Music, and Instrument Donation. On the home page it holds "After School Music" and the hours, and the cello and bass rise first.
+- **The stage is in three places:** the home page, After School Music, and Instrument Donation. On the home page it sits low, just before giving, with "Donate Instruments" and the line from your own home page, "We are looking to add violins, violas, cellos and double basses for our ever-growing string orchestra program." Haydn asked for it "way down the page."
 
 **Words**
 
@@ -261,4 +265,4 @@ Your words are here as you wrote them. These are for you to decide.
 - **The PDF** was downloaded once from your site on December 17, 2026.
 - **Faculty are in a new order.** The four conductors come first, then everyone else as you had them. The order is a number in the editor, so it's yours to change.
 - **The Calendar with nothing on it** shows one line of ours and your newsletter sign-up.
-- **The home page** has about 355 visible words, counting the roughly 60 in the preview note. The old one had 945.
+- **The home page** has about 370 visible words, counting the roughly 60 in the preview note. The old one had 945.

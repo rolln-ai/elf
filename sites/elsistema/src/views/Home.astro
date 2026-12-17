@@ -1,6 +1,4 @@
 ---
-// The home page, in the order of Fable's concept, with Opus's instrument stage
-// at the foot of the Afterschool Music Program. /home shows the same page.
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Do from '../components/Do.astro';
@@ -8,11 +6,10 @@ import Stage from '../components/Stage.astro';
 import Three from '../components/Three.astro';
 import Dates from '../components/Dates.astro';
 import home from '../content/pages/home.json';
-import school from '../content/pages/after-school-music.json';
+import '../styles/home.css';
 import giving from '../content/pages/giving-circles.json';
 import { plain, line } from '../lib/text.ts';
 import { to } from '../lib/links';
-import firstBurst from '../drawings/burst-first.svg?url';
 import playerBurst from '../drawings/burst-player.svg?url';
 const w = 'home.json';
 const monthly = giving.circles.filter((c) => c.month);
@@ -34,85 +31,65 @@ const monthly = giving.circles.filter((c) => c.month);
     </div>
   </section>
 
-  <section class="on-white" aria-labelledby="h-after">
-    <div class="wrap grid pad after">
-      <h2 id="h-after">{home.afterschool.heading}</h2>
-      <ul class="facts">{school.facts.map((f) => <li set:html={plain(f)} />)}</ul>
+  <section class="players on-black" aria-labelledby="h-after">
+    <div class="duet">
+      <Photo src={home.afterschool.photo} alt={home.afterschool.alt} sizes="60vw" />
+      <Photo src={home.afterschool.ensemblesPhoto} alt={home.afterschool.ensemblesAlt} sizes="52vw" />
     </div>
-  </section>
-
-  <section>
     <Stage>
-      <p set:html={line(home.afterschool.text, w)} />
-      <Do actions={home.afterschool.actions} where={w} />
-      <p class="big">{home.instruments}</p>
+      <h2 id="h-after">{home.afterschool.heading}</h2>
+      <p set:html={plain(home.afterschool.text)} />
+      <a class="link" href={to(home.afterschool.action.href, w)}>{home.afterschool.action.label}</a>
     </Stage>
   </section>
 
-  <section class="on-white" aria-labelledby="h-ensembles">
-    <div class="wrap grid pad ensembles">
-      <div class="names">
-        <h2 id="h-ensembles">{home.ensembles.heading}</h2>
-        <ul>{school.ensembles.filter((e) => e.home).map((e) => <li><b>{e.name}</b> <span set:html={plain(e.who)} /></li>)}</ul>
-        <a class="link" href={to(home.ensembles.action.href, w)}>{home.ensembles.action.label}</a>
+  <div class="on-white">
+    <section class="wrap grid paper" aria-labelledby="h-ece">
+      <div class="portraits">
+        <Photo src={home.earlyChildhood.photo} alt={home.earlyChildhood.alt} sizes="(min-width: 900px) 34vw, 55vw" />
+        <Photo src={home.earlyChildhood.preschoolPhoto} alt={home.earlyChildhood.preschoolAlt} sizes="(min-width: 900px) 20vw, 36vw" />
       </div>
-      <Photo class="row" src={home.ensembles.photo} alt={home.ensembles.alt} />
-    </div>
-  </section>
-
-  <Three words={home.students} />
-
-  <section class="ece on-teal" aria-labelledby="h-ece">
-    <div class="wrap grid pad">
       <div class="lead">
         <h2 id="h-ece">{home.earlyChildhood.heading}</h2>
         <p set:html={line(home.earlyChildhood.text, w)} />
         <Do actions={home.earlyChildhood.actions} where={w} />
       </div>
-      <div class="girl">
-        <img class="burst" src={firstBurst} width="1200" height="1200" alt="" loading="lazy" />
-        <Photo src={home.earlyChildhood.photo} alt={home.earlyChildhood.alt} sizes="(min-width: 900px) 30vw, 70vw" />
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="on-black" aria-labelledby="h-events">
-    <Photo class="bleed concert" src={home.events.photo} alt={home.events.alt} sizes="100vw" />
-    <div class="wrap grid pad events">
-      <div class="lead">
+    <section class="wrap playbill" aria-labelledby="h-events">
+      <div class="bill-top">
         <h2 id="h-events">{home.events.heading}</h2>
-        <Do actions={home.events.actions} where={w} />
+        <Do actions={home.events.actions} where={w} quiet />
       </div>
       <Dates home />
-      <div class="film">
-        <h3>{home.events.filmHeading}</h3>
-        <a class="link" href={to(home.events.film.href, w)}>{home.events.film.label}</a>
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <section class="on-crimson" aria-labelledby="h-give">
-    <div class="wrap grid pad giving">
-      <Photo src={home.giving.photo} alt={home.giving.alt} />
+  <Three words={home.students} />
+
+  <section class="on-black" aria-labelledby="h-give">
+    <div class="wrap grid support">
       <div class="lead">
         <h2 id="h-give">{home.giving.heading}</h2>
         <p>{home.giving.text}</p>
+        <div class="give"><Do actions={home.giving.actions} where={w} /></div>
+      </div>
+      <div class="monthly">
         <p>{home.giving.monthly}</p>
-        <dl class="circles">{monthly.map((c) => <div><dt>{c.name}</dt><dd>{c.month}</dd></div>)}</dl>
-        <Do actions={home.giving.actions} where={w} />
+        <dl>{monthly.map((c) => <div><dt>{c.name}</dt><dd>{c.month}</dd></div>)}</dl>
+        <a class="link" href="/giving-circles">{giving.circlesHeading}</a>
       </div>
     </div>
   </section>
 
-  <section class="on-gold" aria-labelledby="h-vol">
-    <div class="wrap grid pad volunteer">
+  <section class="on-black" aria-labelledby="h-vol">
+    <div class="wrap grid makers">
+      <Photo src={home.volunteering.photo} alt={home.volunteering.alt} sizes="(min-width: 900px) 50vw, 90vw" />
       <div class="lead">
         <h2 id="h-vol">{home.volunteering.heading}</h2>
-        <p class="big">{home.volunteering.lead}</p>
-        <p>{home.volunteering.text}</p>
+        <p>{home.volunteering.lead}</p>
         <Do actions={home.volunteering.actions} where={w} />
       </div>
-      <Photo src={home.volunteering.photo} alt={home.volunteering.alt} sizes="(min-width: 900px) 46vw, 90vw" />
     </div>
   </section>
 </Base>

@@ -1,0 +1,104 @@
+/* Two moments from Boettcher Hall. The diagonal between them follows the bows.
+   The left frame needs the teacher as well as the student. */
+.home .duet {
+  display: grid;
+  grid-template-columns: 48% 10% 42%;
+  height: min(36vw, 720px);
+  overflow: clip;
+}
+.home .duet picture { min-height: 0; grid-row: 1; }
+.home .duet picture:first-child { grid-column: 1 / 3; clip-path: polygon(0 0, 100% 0, 83% 100%, 0 100%); }
+.home .duet picture:last-child { grid-column: 2 / 4; clip-path: polygon(21% 0, 100% 0, 100% 100%, 2% 100%); }
+.home .duet img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 25%; }
+.home .duet picture:last-child img { object-position: 50% 44%; }
+
+/* Leave the four instruments on the same scale and the same floor. */
+.home .stage { padding-top: clamp(44px, 6vw, 90px); }
+.home .stage .say p { font-size: 1.1em; line-height: 1.45; max-width: 21em; text-wrap: balance; }
+.home .stage .link, .home .monthly .link { color: var(--act); margin-top: 1rem; }
+.home .stage .say h2 { max-width: 8em; }
+.home .stage .say { padding-bottom: 2rem; }
+.home .stage figcaption { font-size: max(1.125rem, var(--body)); }
+@media (min-width: 900px) {
+  .home .stage { --cm: min(.24vw, 3.46px); }
+  .home .stage .say { padding-bottom: clamp(42px, 4.8vw, 70px); }
+}
+@media (max-width: 600px) {
+  .home .duet { height: 44vw; grid-template-columns: 52% 10% 38%; }
+}
+
+/* The portraits borrow the rounded, uneven ends of the marks on the shirts.
+   The smaller print fits against the bottom of the red sweater. */
+.home .paper { align-items: center; row-gap: 2.5rem; padding-block: var(--pad); }
+.home .portraits { display: grid; grid-template-columns: 54% 12% 34%; align-items: end; }
+.home .portraits picture { grid-row: 1; }
+.home .portraits picture:first-child { grid-column: 1 / 3; margin-bottom: 15%; }
+.home .portraits picture:last-child { grid-column: 2 / -1; }
+.home .portraits img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 10%; border-radius: 46% 41% 52% 36% / 38% 35% 48% 47%; }
+.home .portraits picture:last-child img {
+  border-radius: 53% 40% 45% 48% / 48% 47% 38% 42%;
+  border: clamp(6px, .85vw, 14px) solid var(--ground);
+  aspect-ratio: 1;
+  object-position: 50% 2%;
+}
+.home .paper .lead p { max-width: 26em; }
+.home .paper .do { flex-direction: column; align-items: start; }
+@media (min-width: 760px) {
+  .home .paper .portraits { grid-column: 1 / 7; }
+  .home .paper .lead { grid-column: 8 / -1; }
+  .home .paper h2 { font-size: clamp(2.4rem, 4.85vw, 4.45rem); }
+}
+
+/* The one ruled list. A date and the event it belongs to share a baseline. */
+.home .playbill { padding-bottom: var(--pad); }
+.home .bill-top { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.home .bill-top .do { margin: 0; }
+.home .playbill .dates { margin-top: clamp(24px, 3vw, 42px); border-bottom: 2px solid var(--rule); }
+.home .playbill li { align-items: baseline; padding: clamp(10px, 1.1vw, 18px) 0; }
+.home .playbill .dates a { font-size: clamp(1.3rem, 2.2vw, 2rem); text-decoration: none; }
+.home .playbill .dates a:hover { text-decoration: underline; }
+@media (min-width: 760px) {
+  .home .playbill li { grid-template-columns: 1fr 42%; }
+  .home .playbill time { display: block; text-align: right; }
+}
+@media (max-width: 759px) {
+  .home .playbill li { padding-block: 8px 20px; gap: 0; }
+  .home .playbill .dates a { padding-block: 12px 8px; text-decoration: underline; }
+  .home .playbill time { display: block; text-wrap: balance; }
+}
+
+/* Black runs from the 300 all the way to the footer. */
+.home .three { max-width: 1100px; margin-inline: auto; }
+@media (min-width: 900px) {
+  .home .three { padding-top: clamp(48px, 5vw, 72px); }
+  .home .three h2 { font-size: min(4vw, 2.75rem); }
+}
+@media (max-width: 899px) {
+  .home .three { padding-bottom: 0; }
+  .home .three .round { max-width: 390px; }
+  .home .three .mark { max-width: 106px; }
+  .home .three h2 { text-align: center; font-size: clamp(1.75rem, 5vw, 2.5rem); }
+}
+.home .support { padding-block: clamp(64px, 8vw, 120px) var(--pad); align-items: center; row-gap: 3rem; }
+.home .support .lead p, .home .monthly p { max-width: 26em; text-wrap: pretty; }
+.home .monthly dl { display: grid; gap: 1rem; margin-top: 2rem; }
+.home .monthly dl div { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0 12px; }
+.home .monthly dt { font-weight: 600; font-size: clamp(1.125rem, 1.8vw, 1.65rem); }
+.home .monthly dd { font-weight: 400; }
+.home .makers { align-items: end; row-gap: 2rem; }
+.home .makers img { width: 100%; }
+.home .makers h2 { font-size: clamp(2rem, 3.7vw, 3.5rem); line-height: 1.08; }
+.home .makers .lead { padding-bottom: clamp(46px, 5vw, 78px); }
+@media (min-width: 900px) {
+  .home .support .lead { grid-column: 1 / 7; }
+  .home .monthly { grid-column: 8 / -1; }
+  .home .makers picture { grid-column: 1 / 7; }
+  .home .makers .lead { grid-column: 8 / -1; }
+}
+@media (max-width: 899px) {
+  .home .makers picture { max-width: 580px; }
+  .home .makers .lead { padding-bottom: var(--pad); }
+}
+@media (max-width: 375px) {
+  .home .monthly dl div { flex-direction: column; }
+}

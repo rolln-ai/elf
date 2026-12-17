@@ -27,6 +27,7 @@
 .again { padding-top: 0; }
 h3 { font-size: clamp(1.5rem, 1.15rem + 1vw, 2.1rem); line-height: 1.15; }
 .lead > h3 { margin-top: 2.5rem; }
+h2 + .lead > h3 { margin-top: 0; }
 .lead > h3 + p { margin-top: .8rem; }
 .large li { font-size: clamp(1.25rem, 1.05rem + .8vw, 1.7rem); }
 .closing { align-items: center; }
@@ -45,14 +46,14 @@ h3 { font-size: clamp(1.5rem, 1.15rem + 1vw, 2.1rem); line-height: 1.15; }
 .lead ul:not([class]) { padding-left: 1.2em; list-style: disc; }
 .names h3 { font-size: clamp(1.5rem, 1.15rem + 1vw, 2.1rem); line-height: 1.15; }
 .names.past { margin-top: 2.5rem; }
-.names.past a { font-size: 1.25em; font-weight: 600; line-height: 1.3; }
+.names.past a { justify-self: start; padding-block: 10px; font-size: 1.25em; font-weight: 600; line-height: 1.3; }
 .answers li { font-size: clamp(1.25rem, 1.05rem + .8vw, 1.7rem); font-weight: 600; line-height: 1.35; }
 .answers li + li { margin-top: 1.4rem; }
 .calls dt { font-weight: 400; }
 .calls div + div { margin-top: 2rem; }
 .calls dd { font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.6rem); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; }
 .calls .mail { font-size: clamp(1.125rem, .9rem + 1vw, 1.7rem); letter-spacing: -.01em; }
-.calls a { display: inline-block; padding-block: 8px; }
+.calls a { display: inline-flex; align-items: center; min-height: 52px; }
 /* Quotes stand alone, with the attribution ESC gives them */
 .says { display: grid; gap: 3.5rem; }
 .says p { font-size: clamp(1.4rem, 1.05rem + 1.4vw, 2.2rem); font-weight: 600; line-height: 1.3; letter-spacing: -.01em; max-width: 30em; text-wrap: pretty; }
@@ -66,9 +67,9 @@ h3 { font-size: clamp(1.5rem, 1.15rem + 1vw, 2.1rem); line-height: 1.15; }
 .story figcaption { margin-top: 1.25rem; font-weight: 600; }
 /* The lineup: people stand on one floor line, as the instruments do */
 .people .wrap { padding-bottom: var(--pad); }
-.lineup { display: grid; grid-template-columns: repeat(var(--n), 1fr); column-gap: var(--gap); }
+.lineup { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: var(--gap); }
 .lineup + .lineup { margin-top: 4.5rem; }
-.lineup li { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+.lineup li { display: grid; grid-template-columns: minmax(0, 1fr); grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
 .lineup picture { align-self: end; }
 .lineup img { width: 100%; object-fit: cover; object-position: 50% 20%; }
 .lineup .who { border-top: 2px solid var(--rule); padding-top: 18px; }
@@ -152,11 +153,12 @@ h3 { font-size: clamp(1.5rem, 1.15rem + 1vw, 2.1rem); line-height: 1.15; }
   .title .shot { margin-inline: calc(-1 * var(--edge)); }
   .title .shot img { aspect-ratio: 5 / 4; }
   .split > .shot:not(.sheet) img { aspect-ratio: 4 / 3; }
-  .lineup { grid-template-columns: 1fr 1fr; row-gap: 2.5rem; }
+  .lineup { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.5rem; }
   .lineup img { aspect-ratio: 4 / 5; }
+  .big a { font-size: .74em; }
   .flow { columns: 1; }
   .bios picture { order: -1; } .bios img { width: 70%; max-width: 320px; }
-  .donors ul { columns: 2; column-gap: var(--gap); }
+  .donors ul { columns: 2 9em; column-gap: var(--gap); }
 }
 .words h3 + p { margin-top: .9rem; }
 .told-top .names { margin-top: 3rem; }

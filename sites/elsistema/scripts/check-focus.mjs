@@ -12,7 +12,7 @@ const run = input([390, 1440]);
 let stops = 0;
 const bad = await each(run, { reducedMotion: 'reduce', timezoneId: 'America/Denver' }, async (page) => {
     const want = await page.evaluate(() => [...document.querySelectorAll('a[href], button, input:not([type=hidden]), select, textarea, summary, [tabindex]:not([tabindex="-1"])')]
-      .filter((el) => { const cs = getComputedStyle(el); return !el.disabled && el.tabIndex >= 0 && cs.visibility !== 'hidden' && el.getClientRects().length > 0 && (el.type !== 'radio' || el.checked); }).length);
+      .filter((el) => { const cs = getComputedStyle(el); return !(el.closest('details:not([open])') && el.tagName !== 'SUMMARY') && !el.disabled && el.tabIndex >= 0 && cs.visibility !== 'hidden' && el.getClientRects().length > 0; }).length);
     const found = [];
     let n = 0;
     for (; n < want + 5; n++) {
@@ -21,8 +21,7 @@ const bad = await each(run, { reducedMotion: 'reduce', timezoneId: 'America/Denv
       const s = await page.evaluate(() => {
         const focused = document.activeElement;
         if (!focused || focused === document.body) return null;
-        // Tycho's two pictures are a radio group: the label is what shows.
-        const el = focused.matches('fieldset input') ? focused.nextElementSibling : focused;
+        const el = focused;
         const cs = getComputedStyle(el);
         const r = el.getBoundingClientRect();
         const first = el.getClientRects()[0] || r;

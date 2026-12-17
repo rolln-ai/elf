@@ -7,7 +7,7 @@ const w = 'teaching-artist-strings.json';
 ---
 <Base title={p.title} description={p.description}>
   <Title ground="black" heading={p.heading} text={p.about} photo={p.photo} alt={p.alt} />
-  <section class="on-gold" aria-label={p.title}>
+  <section class="on-gold">
     <div class="wrap grid pad split"><p class="big" set:html={line(p.apply, w)} /><ul class="facts">{p.facts.map((r) => <li set:html={plain(r)} />)}</ul></div>
   </section>
   <section class="on-white" aria-labelledby="summary">
@@ -17,5 +17,5 @@ const w = 'teaching-artist-strings.json';
       <div class="words"><h2>{p.skillsHeading}</h2><ul class="facts">{p.skills.map((x) => <li>{x}</li>)}</ul></div>
     </div>
   </section>
-  <section class="on-black" aria-label={p.heading}><div class="wrap grid pad pair flow" set:html={block(p.equity, w)} /></section>
+  <section class="on-black"><div class="wrap pad pair flow" set:html={block(p.equity, w)} /></section>
 </Base>

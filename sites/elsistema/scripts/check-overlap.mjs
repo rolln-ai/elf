@@ -1,14 +1,15 @@
-// No drawing or photo makes words hard to read. The boughs are hidden from
-// screen readers and take no clicks, so axe and check-focus cannot see a leaf
-// that has slipped under or over a line of text. For every line of text in
+// No drawing or photo makes words hard to read. The burst, the 300 strokes, and
+// the instruments are drawings, so axe and check-focus cannot see one that has
+// slipped under or over a line of text. For every line of text in
 // <main>, this takes a picture of the page with the words made invisible and
 // measures the real pixels behind each line against the text's color: at least
 // 4.5 to 1 for 99% of them, and no less than 3 to 1 for large type.
 //   node scripts/check-overlap.mjs [base-url] [paths.txt | /path/ ...] [--widths 1440,390]
 // Exits 1 on any finding.
 import sharp from 'sharp';
-import { each, input } from './lib/browser.mjs';
+import { each, input, MISSING } from './lib/browser.mjs';
 const run = input([1440, 1280, 1024, 768, 390, 320]);
+run.paths = [...new Set([...run.paths, MISSING])];
 const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
 const lum = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
 const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
@@ -29,7 +30,7 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
     }
     return out;
   });
-  await page.addStyleTag({ content: '* { color: transparent !important; text-decoration-color: transparent !important; caret-color: transparent !important } main a svg { visibility: hidden !important } .site-header .actions { position: static !important }' });
+  await page.addStyleTag({ content: '* { color: transparent !important; text-decoration-color: transparent !important; caret-color: transparent !important } .dock { visibility: hidden !important }' });
   // In strips: Chrome repeats the top of a picture taller than 16,384 px.
   const size = await page.evaluate(() => ({ width: document.documentElement.clientWidth, height: document.documentElement.scrollHeight }));
   const strips = [];

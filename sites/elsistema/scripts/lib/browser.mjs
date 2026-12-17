@@ -3,18 +3,20 @@
 //   node scripts/<check>.mjs [base-url] [paths.txt | /path/ ...] [--widths 1440,390]
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 const require = createRequire(resolve(import.meta.dirname, '../../../../package.json'));
 export const { chromium } = require('playwright');
 export const launch = () => chromium.launch({ channel: 'chrome' });
-export const MISSING = '/a-page-that-is-not-here/';
+export const MISSING = '/a-page-that-is-not-here';
 export const heightFor = (w) => ({ 320: 568, 390: 844, 768: 1024 })[w] ?? 900;
-export function input(widths, paths = ['/']) {
+/** Every page in the build, when no list is given. */
+const built = () => readdirSync('.vercel/output/static', { recursive: true }).filter((f) => f.endsWith('index.html') && !/^(admin|gone)\b/.test(f)).map((f) => '/' + f.replace(/\/?index\.html$/, '')).sort();
+export function input(widths, paths = built()) {
   const args = process.argv.slice(2);
   const i = args.indexOf('--widths');
   if (i >= 0) widths = args.splice(i, 2)[1].split(',').map(Number);
   const [base = 'http://localhost:41162', ...rest] = args;
-  if (rest.length === 1 && existsSync(rest[0]) && !rest[0].endsWith('/')) paths = readFileSync(rest[0], 'utf8').split('\n').filter(Boolean);
+  if (rest.length === 1 && existsSync(rest[0]) && !rest[0].startsWith('/')) paths = readFileSync(rest[0], 'utf8').split('\n').filter(Boolean);
   else if (rest.length) paths = rest;
   return { base: base.replace(/\/$/, ''), paths, widths };
 }

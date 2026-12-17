@@ -9,7 +9,7 @@ const w = 'board-application.json';
 ---
 <Base title={p.title} description={p.description}>
   <Title ground="black" heading={p.heading} big={p.text} photo={p.photo} alt={p.alt} pos="24% 50%"><Fragment set:html={block(p.body, w)} /></Title>
-  <section class="on-white" aria-label={p.heading}>
+  <section class="on-white">
     <div class="wrap grid pad split">
       <div class="lead"><p class="big">{p.before}</p><Do actions={p.actions} where={w} /><p><a class="link" href={to(p.more.href, w)}>{p.more.label}</a></p></div>
       <ul class="facts">{p.skills.map((x) => <li>{x}</li>)}</ul>

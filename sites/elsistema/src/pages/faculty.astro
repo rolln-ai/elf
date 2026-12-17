@@ -11,7 +11,7 @@ const all = (await getCollection('people')).filter((x) => x.data.list === 'facul
   <Title ground="black" heading={p.heading} text={p.text} actions={p.actions}>
     <div class="words" slot="side"><p>{p.body}</p></div>
   </Title>
-  <section class="on-white" aria-label={p.heading}>
+  <section class="on-white">
     <ul class="wrap pad bios">
       {all.map(({ id, data: x, body }) => (
         <li class="grid">

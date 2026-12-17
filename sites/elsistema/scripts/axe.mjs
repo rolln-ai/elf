@@ -2,8 +2,9 @@
 //   node scripts/axe.mjs [base-url] [paths.txt | /path/ ...] [--widths 390,1440]
 // Exits 1 on any violation at any impact.
 import { readFileSync } from 'node:fs';
-import { each, input } from './lib/browser.mjs';
+import { each, input, MISSING } from './lib/browser.mjs';
 const run = input([390, 1440]);
+run.paths = [...new Set([...run.paths, MISSING])];
 const axe = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
 const bad = await each(run, { bypassCSP: true, reducedMotion: 'reduce' }, async (page) => {
   await page.evaluate(axe);

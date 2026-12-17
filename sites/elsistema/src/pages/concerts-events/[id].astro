@@ -24,5 +24,5 @@ const [first, ...rest] = d.photos;
     {d.place && <p>{d.place}{d.address && <Fragment><br />{d.address}</Fragment>}</p>}
     <div class="words" slot="side"><Fragment set:html={block(e.body ?? '', w)} /><p><a class="link" href="/concerts-events">Calendar</a></p></div>
   </Title>
-  {rest.length > 0 && <section class="on-black" aria-label={d.title}><div class="wrap grid pad album">{rest.map((x) => <Photo src={x.photo} alt={x.alt} sizes="(min-width: 900px) 46vw, 90vw" />)}</div></section>}
+  {rest.length > 0 && <section class="on-black"><div class="wrap grid pad album">{rest.map((x) => <Photo src={x.photo} alt={x.alt} sizes="(min-width: 900px) 46vw, 90vw" />)}</div></section>}
 </Base>

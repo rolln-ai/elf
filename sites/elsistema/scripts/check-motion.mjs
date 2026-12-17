@@ -1,61 +1,76 @@
-// The site has one motion, on the home page: the boughs by the bandaged
-// owl (.twigs) grow their leaves as they enter the screen. In Chrome, this checks that
-//   1. with motion on, the growth follows the scroll from bare to full
-//      (a view() timeline quietly attaches to the nearest scroll container, so
-//      one "overflow: hidden" on a parent freezes it, and no screenshot shows
-//      that), and its leaves really change size;
-//   2. with reduced motion nothing animates and the boughs are fully leafed;
-//   3. no other page moves at all: no animation and no transition.
+// The site has two motions, both tied to the scroll: the 300 strokes light one
+// by one, and the four instruments stand up. In Chrome, this checks that
+//   1. with motion on, both follow the scroll: the strokes from dim to all 300
+//      lit, and each instrument from lying down to upright (a view() timeline
+//      quietly attaches to the nearest scroll container, so one "overflow:
+//      hidden" on a parent freezes it, and no screenshot shows that);
+//   2. while the instruments swing, no part of one crosses the words;
+//   3. with reduced motion nothing animates, all 300 are lit, and all four stand;
+//   4. nothing else on any page moves: no other animation and no transition.
 //   node scripts/check-motion.mjs [base-url] [paths.txt | /path/ ...] [--widths 390,1440]
 import { each, heightFor, input, launch } from './lib/browser.mjs';
-const run = input([390, 1440]);
+const run = input([390, 768, 1024, 1440]);
 let bad = 0, n = 0;
-const fail = (m) => { bad++; console.log('FAIL ' + m); };
-const browser = await launch();
-// The growth number on the bough, and how large its last leaf is drawn.
-const state = (page, sel, y) => page.evaluate(async ([s, top]) => {
+const test = (ok, m) => { n++; if (ok) console.log('ok   ' + m); else { bad++; console.log('FAIL ' + m); } };
+const look = (page, y) => page.evaluate(async (top) => {
   scrollTo(0, top);
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-  const el = document.querySelector(s);
-  return { growth: Math.round(parseFloat(getComputedStyle(el).getPropertyValue('--growth')) * 1000) / 1000, running: document.getAnimations().length };
-}, [sel, y]);
-for (const w of run.widths) {
-  const height = heightFor(w);
-  for (const reducedMotion of ['no-preference', 'reduce']) {
-    const ctx = await browser.newContext({ viewport: { width: w, height }, reducedMotion });
-    const page = await ctx.newPage();
-    await page.goto(`${run.base}/`, { waitUntil: 'networkidle' });
-    for (const sel of ['.twigs']) {
-      const at = await page.evaluate((s) => { scrollTo(0, 0); const b = document.querySelector(s).getBoundingClientRect(); return { top: b.top, h: b.height, max: document.documentElement.scrollHeight - innerHeight }; }, sel);
-      const from = Math.max(0, at.top - height), to = Math.min(at.max, from + at.h * 1.1); // a bough grows while it enters the screen
-      const seen = [];
-      for (let k = 0; k <= 12; k++) seen.push(await state(page, sel, from + ((to - from) * k) / 12));
-      const g = seen.map((x) => x.growth);
-      n++;
-      const label = `/ @${w}: ${sel}`;
-      if (reducedMotion === 'reduce') {
-        if (seen.some((x) => x.running)) fail(`${label}, reduced motion: an animation still runs`);
-        else if (g.some((x) => x !== 1)) fail(`${label}, reduced motion: not fully leafed (${g.join(', ')})`);
-        else console.log(`ok   ${label}, reduced motion: nothing animates and the boughs are fully leafed`);
-      } else if (new Set(g).size < 4) fail(`${label} does not follow the scroll (${g.join(', ')})`);
-      else if (g.some((x, i) => i && x < g[i - 1])) fail(`${label} goes backward on the way down (${g.join(', ')})`);
-      else if (g[0] > 0.2 || g.at(-1) !== 1) fail(`${label} runs from ${g[0]} to ${g.at(-1)}, not from bare to full`);
-      else console.log(`ok   ${label}: grows from ${g[0]} to 1 across the scroll`);
+  const strokes = [...document.querySelectorAll('.three .lit path')].filter((p) => p.getClientRects().length).map((p) => +getComputedStyle(p).opacity);
+  const turns = [...document.querySelectorAll('.inst svg')].map((s) => { const t = getComputedStyle(s).transform; if (t === 'none') return 0; const m = new DOMMatrix(t); return Math.round(Math.atan2(m.b, m.a) * 18000 / Math.PI) / 100; });
+  // Does any drawn part of an instrument lie over a line of the words?
+  const over = new Set();
+  for (const say of document.querySelectorAll('.stage .say')) {
+    const walk = document.createTreeWalker(say, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) {
+      const range = document.createRange(); range.selectNodeContents(walk.currentNode);
+      for (const b of range.getClientRects()) for (let x = b.left; x <= b.right; x += 8) for (const y of [b.top + 3, (b.top + b.bottom) / 2, b.bottom - 3]) {
+        if (document.elementsFromPoint(x, y).some((e) => e.closest('.inst') && e.tagName !== 'svg' && !e.matches('figure, figcaption'))) over.add(walk.currentNode.data.trim().slice(0, 30));
+      }
     }
-    await ctx.close();
   }
+  return { count: strokes.length, lit: strokes.filter((o) => o === 1).length, dim: strokes.filter((o) => o < 0.21).length, turns, over: [...over], running: document.getAnimations().length };
+}, y);
+const browser = await launch();
+for (const path of ['/', '/after-school-music']) for (const w of run.widths) for (const reducedMotion of ['no-preference', 'reduce']) {
+  const height = heightFor(w), still = reducedMotion === 'reduce';
+  const ctx = await browser.newContext({ viewport: { width: w, height }, reducedMotion });
+  const page = await ctx.newPage();
+  await page.goto(`${run.base}${path}`, { waitUntil: 'networkidle' });
+  const spans = await page.evaluate(() => Object.fromEntries(['.three', '.stage'].map((s) => { const b = document.querySelector(s)?.getBoundingClientRect(); return [s, b && { top: b.top + scrollY, h: b.height }]; })));
+  const label = `${path} @${w}${still ? ', reduced motion' : ''}`;
+  for (const [sel, at] of Object.entries(spans)) {
+    if (!at) continue;
+    const from = Math.max(0, at.top - height), to = at.top + at.h, seen = [];
+    for (let k = 0; k <= 40; k++) seen.push(await look(page, from + ((to - from) * k) / 40));
+    if (sel === '.three') {
+      const lit = seen.map((x) => x.lit);
+      test(seen.every((x) => x.count === 300), `${label}: 300 strokes are drawn`);
+      if (still) test(lit.every((x) => x === 300) && seen.every((x) => !x.running), `${label}: all 300 are lit and nothing runs`);
+      else test(lit[0] === 0 && seen[0].dim === 300 && lit.at(-1) === 300 && lit.every((x, i) => !i || x >= lit[i - 1]) && new Set(lit).size > 8, `${label}: the strokes light with the scroll, from 0 to 300, in ${new Set(lit).size} steps`);
+    } else {
+      const all = seen.map((x) => x.turns);
+      test(all.every((t) => t.length === 4), `${label}: four instruments`);
+      if (still) test(all.every((t) => t.every((a) => a === 0)) && seen.every((x) => !x.running), `${label}: all four stand and nothing runs`);
+      else {
+        // At the top of the page the first may already be on its way up, when the stage opens a page.
+        test(all.at(-1).every((a) => a === 0) && [0, 1, 2, 3].every((i) => at.top < height || all[0][i] === 90) && [0, 1, 2, 3].every((i) => at.top < height || new Set(all.map((t) => t[i])).size > 5), `${label}: all four stand up with the scroll`);
+        const crossed = [...new Set(seen.flatMap((x) => x.over))];
+        test(!crossed.length, `${label}: no instrument crosses the words${crossed.length ? ` (${crossed.join('; ')})` : ''}`);
+      }
+    }
+  }
+  await ctx.close();
 }
 await browser.close();
-// Everywhere else, with motion on.
-const inner = { ...run, paths: run.paths.filter((p) => p !== '/') };
-if (inner.paths.length) {
-  n += inner.paths.length * run.widths.length;
-  bad += await each(inner, { reducedMotion: 'no-preference' }, (page) => page.evaluate(() => {
-    const out = [];
-    if (document.getAnimations().length) out.push(`${document.getAnimations().length} animation(s) run`);
-    for (const el of document.querySelectorAll('body *')) { const c = getComputedStyle(el); if (c.animationName !== 'none' || c.transitionDuration.split(',').some((d) => parseFloat(d) > 0)) { out.push(`${el.tagName.toLowerCase()}.${el.className.baseVal ?? el.className} can move`); break; } }
-    return out;
-  }));
-}
-console.log(bad ? `check-motion: ${bad} problem(s) in ${n} checks` : `check-motion: ${n} checks pass. The boughs follow the scroll on the home page, and ${inner.paths.length} other page(s) do not move`);
+const wide = { ...run, widths: [390, 1440] };
+n += wide.paths.length * 2;
+bad += await each(wide, { reducedMotion: 'no-preference' }, (page) => page.evaluate(() => {
+  const out = [];
+  for (const el of document.querySelectorAll('body *')) {
+    const c = getComputedStyle(el);
+    if ((c.animationName !== 'none' && !el.matches('.three .lit path, .inst svg')) || c.transitionDuration.split(',').some((d) => parseFloat(d) > 0)) { out.push(`${el.tagName.toLowerCase()}.${el.className.baseVal ?? el.className} can move`); break; }
+  }
+  return out;
+}));
+console.log(bad ? `check-motion: ${bad} problem(s) in ${n} checks` : `check-motion: ${n} checks pass. The 300 strokes and the four instruments follow the scroll, both are finished with reduced motion, and nothing else on ${run.paths.length} pages moves`);
 process.exit(bad ? 1 : 0);

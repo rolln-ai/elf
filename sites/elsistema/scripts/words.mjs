@@ -9,7 +9,8 @@ const p = process.argv[2] || '/';
 const file = `${root}${p.replace(/\/$/, '')}/index.html`;
 let html = fs.readFileSync(file, 'utf8').replace(/<head[\s\S]*?<\/head>|<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ');
 html = html.replace(/<(span|legend) class="sr-only">[\s\S]*?<\/\1>/g, ' ');
-html = html.replace(/<a class="more-nav"[\s\S]*?<\/a>/g, ' '); // in the phone menu only
+html = html.replace(/<details[\s\S]*?<\/details>/g, ' '); // the closed phone menu
+html = html.replace(/<nav class="dock[\s\S]*?<\/nav>/g, ' '); // the phone bar repeats the header's two links
 html = html.replace(/<a class="skip"[\s\S]*?<\/a>/, ' ');
 html = html.replace(/<svg[\s\S]*?<\/svg>/g, ' ');
 html = html.replace(/<(span|p|li|div)[^>]*\shidden[^>]*>[\s\S]*?<\/\1>/g, ' '); // shown only by the script

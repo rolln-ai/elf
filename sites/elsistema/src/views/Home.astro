@@ -2,7 +2,7 @@
 // The home page. Under the first screen, ESC's people and instruments stand on
 // the edge where one ground meets the next, and there are only five grounds:
 // black, white, black, crimson for giving, and black. Its styles are in
-// home.css. docs/home-redesign/fable/direction.md says why. /home shows the same page.
+// home.css. docs/home-redesign/blend/direction.md says why. /home shows the same page.
 import '../styles/home.css';
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
@@ -20,9 +20,6 @@ import playerBurst from '../drawings/burst-player.svg?url';
 const w = 'home.json';
 const ensembles = school.ensembles.filter((e) => e.home).map((e) => ({ name: e.name, what: e.who }));
 const monthly = giving.circles.filter((c) => c.month).map((c) => ({ name: c.name, what: c.month }));
-// ESC's sentence ends with the four instruments, and so does the stage: the
-// drawings and their names finish it.
-const choose = home.instruments.replace(/:.*$/, ':');
 ---
 <Base title={home.title} description={home.description} home canonical="/">
   <section class="hero on-black" aria-labelledby="h-hero">
@@ -41,22 +38,17 @@ const choose = home.instruments.replace(/:.*$/, ':');
     </div>
   </section>
 
-  <section class="program on-black" aria-labelledby="h-after">
-    <div class="wrap grid">
-      <Photo src={home.afterschool.photo} alt={home.afterschool.alt} sizes="(min-width: 900px) 60vw, 100vw" />
-      <div class="lead">
-        <h2 id="h-after">{home.afterschool.heading}</h2>
-        <p set:html={line(home.afterschool.text, w)} />
-        <Do actions={home.afterschool.actions} where={w} />
-      </div>
-    </div>
-    <Stage><p>{choose}</p></Stage>
+  <section class="program" aria-labelledby="h-after">
+    <Stage>
+      <h2 id="h-after">{home.afterschool.heading}</h2>
+      <p set:html={plain(home.afterschool.text)} />
+    </Stage>
   </section>
 
   <section class="levels on-white" aria-labelledby="h-ensembles">
     <div class="wrap grid">
       <h2 id="h-ensembles">{home.ensembles.heading}</h2>
-      <Photo src={home.ensembles.photo} alt={home.ensembles.alt} sizes="(min-width: 900px) 46vw, 100vw" />
+      <Photo src={home.ensembles.photo} alt={home.ensembles.alt} sizes="(min-width: 900px) 72vw, 110vw" />
       <Rise rows={ensembles} />
       <a class="link" href={to(home.ensembles.action.href, w)}>{home.ensembles.action.label}</a>
     </div>
@@ -79,11 +71,7 @@ const choose = home.instruments.replace(/:.*$/, ':');
     <div class="wrap grid">
       <h2 id="h-events">{home.events.heading}</h2>
       <Dates home />
-      <Do actions={home.events.actions} where={w} />
-      <div class="film">
-        <h3>{home.events.filmHeading}</h3>
-        <a class="link" href={to(home.events.film.href, w)}>{home.events.film.label}</a>
-      </div>
+      <Do actions={home.events.actions} where={w} quiet />
     </div>
   </section>
 
@@ -102,7 +90,6 @@ const choose = home.instruments.replace(/:.*$/, ':');
 
   <section class="help on-black" aria-labelledby="h-vol">
     <div class="wrap grid">
-      <Photo src={home.volunteering.photo} alt={home.volunteering.alt} sizes="(min-width: 900px) 90vw, 100vw" />
       <h2 id="h-vol">{home.volunteering.lead}</h2>
       <div class="lead">
         <p>{home.volunteering.text}</p>

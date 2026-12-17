@@ -114,18 +114,51 @@ function seats(name, vb, rows, len, wid) {
 }
 const COLORS = ['t', 't', 'g', 'g', 'c', 'c', 'c'];
 dp = 0;
-const seatsWide = seats('wide', '-720 -612 1440 630', COLORS.map((c, k) => [400 + k * 48, 296 + k * 48, c]), 38, 20);
+seats('wide', '-720 -612 1440 630', COLORS.map((c, k) => [400 + k * 48, 296 + k * 48, c]), 38, 20);
 dp = 1;
-const seatsTall = seats('tall', '-180 -180 360 186', COLORS.map((c, k) => [72 + k * 16.2, 72 + k * 16.2, c]), 11.4, 5.6);
+seats('tall', '-180 -180 360 186', COLORS.map((c, k) => [72 + k * 16.2, 72 + k * 16.2, c]), 11.4, 5.6);
+
+// 6. The 300 as the seats of a concert hall, for the home page: shallow rows with two
+// aisles. Every row mixes the shirt's colors the way seats fill, and no three
+// neighbors match, so it never draws the first screen's rings (or a rainbow). The
+// half circles above are still drawn, so the strokes here stay the same, but they
+// are no longer written. Each drawing has exactly 300.
+function hall(name, vb, { first, step, rows, cy, half, aisle, gap, len, wid }) {
+  const r = Array.from({ length: rows }, (_, k) => first + k * step), sum = r.reduce((a, b) => a + b, 0), n = r.map((x) => Math.round((x / sum) * 300));
+  n[rows - 1] += 300 - n.reduce((a, b) => a + b, 0);
+  let i = 0, lit = '';
+  r.forEach((R, k) => {
+    const g = gap / 2 / R, blocks = [[-half, -aisle - g], [-aisle + g, aisle - g], [aisle + g, half]], sides = Math.round((n[k] * (blocks[0][1] - blocks[0][0])) / (2 * (half - aisle - g) + 2 * (aisle - g)));
+    const d = [], color = [];
+    blocks.forEach(([from, to], b) => {
+      const m = b === 1 ? n[k] - 2 * sides : sides;
+      for (let s = 0; s < m; s++) {
+        const t = from + ((to - from) * (s + 0.5 + j(0.1))) / m, x = R * Math.sin(t), y = cy - R * Math.cos(t);
+        d.push(dab(x + j(len * 0.07), y + j(len * 0.07), Math.atan2(y - cy, x) + j(0.1), len * (0.84 + rnd() * 0.32), wid * (0.82 + rnd() * 0.36)));
+        let c; do { const q = rnd(); c = q < 0.5 ? 'c' : q < 0.79 ? 'g' : 't'; } while (c === color.at(-1) && c === color.at(-2));
+        color.push(c);
+      }
+    });
+    const order = d.map((_, q) => q).sort(() => rnd() - 0.5);
+    d.forEach((p, q) => { lit += `<path class="${color[q]}" style="--i:${i + order[q]}" d="${p}"/>`; });
+    i += d.length;
+  });
+  if (i !== 300) throw new Error(`${name} ${i}`);
+  return `<svg class="${name}" viewBox="${vb}" aria-hidden="true" focusable="false"><g class="lit">${lit}</g></svg>`;
+}
+dp = 0;
+const hallWide = hall('wide', '-700 0 1400 486', { first: 860, step: 50, rows: 7, cy: 1182, half: 0.62, aisle: 0.205, gap: 58, len: 36, wid: 20 });
+dp = 1;
+const hallTall = hall('tall', '-180 0 360 212', { first: 330, step: 15.5, rows: 12, cy: 509, half: 0.355, aisle: 0.12, gap: 19, len: 11.4, wid: 6 });
 
 // The two still bursts are picture files of their own, so a browser can keep them, with their colors inside.
 const still = (svg) => svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true" focusable="false">', '><style>.t{fill:#86bbb3}.g{fill:#dfa837}.c{fill:#bf2a3e}.i{fill:#3e4989}.w{fill:#fff}</style>');
-const files = { 'seats-wide': seatsWide, 'seats-tall': seatsTall, 'three-round': round, 'burst-first': still(first), 'burst-player': still(player) };
+const files = { 'hall-wide': hallWide, 'hall-tall': hallTall, 'three-round': round, 'burst-first': still(first), 'burst-player': still(player) };
 const check = process.argv.includes('--check');
 for (const [name, svg] of Object.entries(files)) {
   const file = new URL(`${name}.svg`, OUT), text = svg + '\n';
   if (check) { if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== text) { console.error(`strokes: src/drawings/${name}.svg is not the drawing this script makes. Run node tools/strokes.mjs.`); process.exit(1); } }
   else fs.writeFileSync(file, text);
 }
-for (const [name, svg] of [['seats-wide', seatsWide], ['seats-tall', seatsTall], ['three-round', round]]) if (svg.match(/<path/g).length !== 300) throw new Error(`${name}: not 300 strokes`);
+for (const [name, svg] of [['hall-wide', hallWide], ['hall-tall', hallTall], ['three-round', round]]) if (svg.match(/<path/g).length !== 300) throw new Error(`${name}: not 300 strokes`);
 console.log(`strokes: 300 in each of the three drawings of the 300${check ? ', as saved' : ', written'}`);

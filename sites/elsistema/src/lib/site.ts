@@ -33,6 +33,8 @@ export const menu = [
   { label: 'Calendar', href: '/concerts-events' },
   { label: 'Volunteer', href: '/volunteer' },
   { label: 'Giving Circles', href: '/giving-circles' },
+  { label: 'Instrument Donation', href: '/donate' },
+  { label: 'Work With Us', href: '/work-with-us' },
   { label: 'Contact Us', href: '/contact-esc' },
 ];
 export const footer = [

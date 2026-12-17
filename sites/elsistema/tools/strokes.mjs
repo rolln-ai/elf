@@ -9,6 +9,7 @@ const OUT = new URL('../src/drawings/', import.meta.url);
 let seed = 17;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
 const j = (n) => (rnd() - 0.5) * 2 * n;
+let near = Infinity; // the closest any stroke of the last drawing comes to its center
 let dp = 1; // decimals kept in the paths: none for the big drawings
 const f = (n) => Number(n.toFixed(dp));
 
@@ -18,6 +19,7 @@ function dab(x, y, a, len, wid) {
   const pts = [[-h, -w * 0.5], [-h * 0.1, -w * 1.05], [h * 0.95, -w * 1.05], [h * 1.12, w * 0.15], [h * 0.8, w * 1.1], [-h * 0.2, w * 1.0], [-h * 1.08, w * 0.6]]
     .map(([u, v]) => [u + j(len * 0.07), v + j(wid * 0.13)])
     .map(([u, v]) => [x + u * c - v * s, y + u * s + v * c]);
+  for (const p of pts) near = Math.min(near, Math.hypot(p[0] - 600, p[1] - 600));
   const mid = (p, q) => [f((p[0] + q[0]) / 2), f((p[1] + q[1]) / 2)], n = pts.length;
   const rel = (p, o) => `${f(p[0] - o[0])} ${f(p[1] - o[1])}`;
   let at = mid(pts[n - 1], pts[0]), d = `M${at[0]} ${at[1]}`;
@@ -70,9 +72,14 @@ const wide = three('wide', '-720 -490 1440 980', [[424, 212, 't'], [476, 260, 't
 dp = 1;
 const round = three('round', '-180 -180 360 360', [[70, 70, 't'], [87, 87, 't'], [104, 104, 'g'], [121, 121, 'g'], [138, 138, 'c'], [155, 155, 'c'], [171, 171, 'c']], 300, 14, 7.4);
 
-// 3. Early childhood: a small first burst around the paper-violin photo.
-let first = ''; dp = 0;
-for (let k = 0; k < 5; k++) { const r = 364 + k * 51; first += `<path class="${k < 2 ? 'w' : k < 4 ? 'g' : 'c'}" d="${ring({ cx: 600, cy: 600, rx: r, ry: r, n: Math.round((2 * Math.PI * r) / 42), len: 45, wid: 22, phase: k * 0.5 }).join('')}"/>`; }
+// 3. Early childhood: a small first burst around the paper-violin photo. The photo
+// is 504 by 630 in these units, with corners rounded to 91, and no stroke may
+// touch it (.girl in global.css sets the same sizes).
+const PHOTO = { w: 504, h: 630, r: 91 };
+const corner = Math.hypot(PHOTO.w / 2 - PHOTO.r, PHOTO.h / 2 - PHOTO.r) + PHOTO.r;
+let first = ''; dp = 0; near = Infinity;
+for (let k = 0; k < 4; k++) { const r = 407 + k * 51; first += `<path class="${k < 2 ? 'w' : k < 3 ? 'g' : 'c'}" d="${ring({ cx: 600, cy: 600, rx: r, ry: r, n: Math.round((2 * Math.PI * r) / 42), len: 45, wid: 22, phase: k * 0.5 }).join('')}"/>`; }
+if (near < corner + 4) throw new Error(`burst-first: a stroke comes within ${near.toFixed(1)} of the center, and the photo's corners reach ${corner.toFixed(1)}`);
 first = `<svg viewBox="0 0 1200 1200" aria-hidden="true" focusable="false">${first}</svg>`;
 
 // The two still bursts are picture files of their own, so a browser can keep them, with their colors inside.

@@ -35,17 +35,17 @@ const monthly = giving.circles.filter((c) => c.month);
   <section class="on-white" aria-labelledby="h-after">
     <Photo class="bleed cellos" src={home.afterschool.photo} alt={home.afterschool.alt} sizes="100vw" />
     <div class="wrap grid pad after">
-      <div class="lead">
-        <h2 id="h-after">{home.afterschool.heading}</h2>
-        <p set:html={line(home.afterschool.text, w)} />
-        <Do actions={home.afterschool.actions} where={w} />
-      </div>
+      <h2 id="h-after">{home.afterschool.heading}</h2>
       <ul class="facts">{school.facts.map((f) => <li set:html={plain(f)} />)}</ul>
     </div>
   </section>
 
   <section>
-    <Stage><p class="big">{home.instruments}</p></Stage>
+    <Stage>
+      <p set:html={line(home.afterschool.text, w)} />
+      <Do actions={home.afterschool.actions} where={w} />
+      <p class="big">{home.instruments}</p>
+    </Stage>
   </section>
 
   <section class="on-white" aria-labelledby="h-ensembles">
@@ -80,7 +80,6 @@ const monthly = giving.circles.filter((c) => c.month);
     <div class="wrap grid pad events">
       <div class="lead">
         <h2 id="h-events">{home.events.heading}</h2>
-        <p>{home.events.text}</p>
         <Do actions={home.events.actions} where={w} />
       </div>
       <Dates home />

@@ -1,0 +1,8 @@
+---
+title: ECE Spring Concert
+start: "2027-05-01T09:00"
+end: "2027-05-01T12:00"
+place: El Sistema Colorado
+address: 2980 Curtis Street, Denver, CO 80205
+home: true
+---

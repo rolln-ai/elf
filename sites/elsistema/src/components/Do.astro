@@ -1,0 +1,13 @@
+---
+// The actions under a heading: the first is the one solid button, the rest are
+// text links. Every address is checked by src/lib/links.ts.
+import { to } from '../lib/links';
+export interface Action { label: string; href: string; lang?: string }
+interface Props { actions: Action[]; where?: string; quiet?: boolean }
+const { actions, where = Astro.url.pathname, quiet = false } = Astro.props;
+---
+{actions.length > 0 && (
+  <div class="do">
+    {actions.map((a, i) => <a class={i || quiet ? 'link' : 'btn'} href={to(a.href, `${where}: ${a.label}`)} lang={a.lang || undefined} hreflang={a.lang || undefined}>{a.label}</a>)}
+  </div>
+)}

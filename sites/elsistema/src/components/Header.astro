@@ -1,0 +1,26 @@
+---
+import logo from '../assets/photos/logo-white.webp';
+import { getImage } from 'astro:assets';
+import { nav, menu, enroll, site } from '../lib/site';
+const mark = await getImage({ src: logo, width: 280, format: 'webp', quality: 88 });
+const here = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
+const on = (href: string) => (here === href ? 'page' : undefined);
+---
+<header class="top on-black">
+  <div class="wrap bar">
+    <a class="logo" href="/"><img src={mark.src} width="280" height="176" alt="El Sistema Colorado, home" /></a>
+    <nav class="nav" aria-label="Main">
+      {nav.map((l) => <a href={l.href} aria-current={on(l.href)}>{l.label}</a>)}
+    </nav>
+    <div class="acts">
+      <a class="link" href={enroll}>Enroll</a>
+      <a class="btn give" href={site.links.donate}>Donate</a>
+    </div>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav class="on-white" aria-label="Menu">
+        {menu.map((l) => <a href={l.href} aria-current={on(l.href)}>{l.label}</a>)}
+      </nav>
+    </details>
+  </div>
+</header>

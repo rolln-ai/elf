@@ -93,16 +93,16 @@
   .home .little .lead p { margin-top: .3em; }
   .home .little picture { margin-top: clamp(2rem, 4vw, 4rem); }
 
-  /* Under the first screen: the orchestra on its dark stage, then its 300 seats
-     facing it, then the sentence in front of the first row */
-  .home .three { padding-bottom: clamp(24px, 3vw, 48px); }
+  /* Under the first screen: the sentence first, so the violinist's hem never
+     meets the photo, then the orchestra on its dark stage, then its 300 seats
+     facing it. The photo's lit wall at the right fades into the black. */
+  .home .three { padding-block: clamp(72px, 8vw, 132px) clamp(24px, 3vw, 48px); }
   .home .three > * { grid-column: 1; }
   .home .seats { max-width: 1560px; }
   .home .seats .tall { display: none; }
-  /* The sentence stands in front of the first row, and the orchestra under it */
-  .home .three h2 { width: min(48%, 690px); margin-top: max(-5.1vw, -76px); font-size: clamp(1.9rem, 3.9vw, 4.4rem); line-height: 1.06; position: relative; z-index: 1; }
-  .home .three picture { order: -1; margin-top: 0; }
-  .home .three img { aspect-ratio: 2 / 1; object-position: 50% 62%; -webkit-mask-image: linear-gradient(transparent, black 22%, black 72%, transparent); mask-image: linear-gradient(transparent, black 22%, black 72%, transparent); }
+  .home .three h2 { order: -2; width: min(62%, 900px); font-size: clamp(1.9rem, 3.9vw, 4.4rem); line-height: 1.06; }
+  .home .three picture { order: -1; margin-top: clamp(-24px, -1.5vw, -8px); }
+  .home .three img { aspect-ratio: 2 / 1; object-position: 50% 62%; -webkit-mask-image: linear-gradient(transparent, black 22%, black 72%, transparent), linear-gradient(to left, transparent, black 22%); -webkit-mask-composite: source-in; mask-image: linear-gradient(transparent, black 22%, black 72%, transparent), linear-gradient(to left, transparent, black 22%); mask-composite: intersect; }
   .home .seats { margin-top: max(-7vw, -100px); }
 
   .home .coming h2 { grid-column: 1 / -1; }

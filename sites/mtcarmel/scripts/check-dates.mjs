@@ -31,7 +31,8 @@ const seen = () => {
   const shows = (el) => !!el && el.getClientRects().length > 0;
   const rows = [...document.querySelectorAll('[data-events] [data-event]')].filter(shows);
   return {
-    ids: rows.map((r) => (r.querySelector('a[href^="/event-calendar/"]') ?? r.querySelector('a'))?.getAttribute('href')),
+    // A Calendar row may stand for a run of days (Happy Holidays!, Dec 21 to 26), so each row names every event it holds.
+    ids: rows.flatMap((r) => r.dataset.ids ? r.dataset.ids.split(' ').map((id) => `/event-calendar/${id}`) : [(r.querySelector('a[href^="/event-calendar/"]') ?? r.querySelector('a'))?.getAttribute('href')]),
     programs: rows.map((r) => r.dataset.program),
     names: rows.map((r) => r.querySelector('h2, .name')?.textContent.trim()),
     none: [...document.querySelectorAll('.cal-none')].some(shows),
@@ -46,7 +47,10 @@ for (const e of events) {
   if (dated.includes(e)) {
     const then = await look(CAL, before(e)), later = await look(CAL, day(e.end, 1));
     check(then.ids.includes(href), `${CAL}: an hour before it ends, ${e.id} should show`);
-    check(!later.ids.includes(href), `${CAL}: the day after, ${e.id} should be gone`);
+    // A run's row stays until the run's last day is over, then goes.
+    const last = !dated.some((x) => x !== e && x.title === e.title && x.start.slice(11) === e.start.slice(11) && x.end > e.end && Date.parse(x.start.slice(0, 10)) - Date.parse(e.start.slice(0, 10)) <= 864e5);
+    if (last) check(!later.ids.includes(href), `${CAL}: the day after, ${e.id} should be gone`);
+    else check(later.ids.includes(href), `${CAL}: the day after, ${e.id} should still show with the rest of its run`);
     check(!then.none, `${CAL}: an hour before ${e.id} ends, the line for an empty calendar should not show`);
   }
   const own = await look(href, before(e)), past = await look(href, day(e.end, 1));
@@ -105,7 +109,8 @@ for (const width of [390, 880]) {
   await p.locator('.menu summary').click();
   check((await p.locator('.menu a:visible').count()) >= 9, 'with no JavaScript the menu opens and its links show');
   await p.goto(`${base}${CAL}`, { waitUntil: 'load' });
-  check((await p.locator('.rows-wrap [data-event]:visible').count()) >= dated.length, 'with no JavaScript the Calendar shows its dates');
+  const listed = (await p.locator('.rows-wrap [data-event]:visible').evaluateAll((rows) => rows.map((r) => r.dataset.ids.split(' ')))).flat();
+  check(dated.every((e) => listed.includes(e.id)), 'with no JavaScript the Calendar shows its dates');
   await plain.close();
 }
 await browser.close();

@@ -40,7 +40,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Event', name: e.title,
         <p class="ended" data-from={e.end} hidden>This event has ended.</p>
         {/* Full: Mt. Carmel's own waiting-list line takes the register button's place. */}
         {e.full
-          ? <p class="call-first" data-until={e.end}><b>{e.full}</b> <Fragment set:html={e.waitlist ? line(e.waitlist, where) : ''} /></p>
+          ? <p class="call-first wait" data-until={e.end}><b>{e.full}</b> <Fragment set:html={e.waitlist ? line(e.waitlist, where) : ''} /></p>
           : e.call && <p data-until={e.end}><a class="button register" href={tel(e.phone)}><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Call {shown(e.phone)} to register</a></p>}
       </div>
     </div>

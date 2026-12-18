@@ -45,20 +45,20 @@ These use the Playwright install at the repo root, in Chrome. Start the built si
 | Command | What it checks | Last result |
 | --- | --- | --- |
 | `node scripts/axe.mjs` | axe-core at 390 and 1440 | 0 violations, 144 pages with the 404 |
-| `node scripts/check-edges.mjs` | One 12-column grid on every page at 1440, 1280, 1024, 768, and 390 | Pass, 13,570 grids and items |
-| `node scripts/check-headings.mjs` | No heading alone over empty space, one h1, no skipped level, and the reading measure | Pass, 1,572 headings |
+| `node scripts/check-edges.mjs` | One 12-column grid on every page at 1440, 1280, 1024, 768, and 390 | Pass, 13,560 grids and items |
+| `node scripts/check-headings.mjs` | No heading alone over empty space, one h1, no skipped level, and the reading measure | Pass, 1,566 headings |
 | `node scripts/check-overflow.mjs` | Nothing cut off sideways at five widths | Pass, 143 pages |
-| `node scripts/check-focus.mjs` | Every keyboard stop shows its ring, is on screen, and is big enough to press | Pass, 7,393 stops |
-| `node scripts/check-call.mjs` | Donate and the 4838 line can be pressed at every scroll position, at six widths | Pass, 5,978 stops on 144 pages |
-| `node scripts/check-type.mjs` | No number breaks across two lines, and no text is under 17 px | Pass, 9,360 numbers |
-| `node scripts/check-overlap.mjs` | Every line of text against the real pixels behind it, the 404 included | Pass, 22,813 lines on 144 pages |
+| `node scripts/check-focus.mjs` | Every keyboard stop shows its ring, is on screen, and is big enough to press | Pass, 7,214 stops |
+| `node scripts/check-call.mjs` | Donate and the classes line (4838) can be pressed at every scroll position, at six widths, and Salud's number is on the first screen of Physical and Dental Health | Pass, 5,855 stops on 144 pages, and 12 Salud checks |
+| `node scripts/check-type.mjs` | No number breaks across two lines, and no text is under 17 px | Pass, 9,130 numbers |
+| `node scripts/check-overlap.mjs` | Every line of text against the real pixels behind it, the 404 included | Pass, 22,502 lines on 144 pages |
 | `node scripts/check-motion.mjs` | The hem sweeps and the ribbon wraps with the scroll, only on their three pages each, both finished with reduced motion, and nothing else moves | Pass, 414 checks |
-| `node scripts/check-dates.mjs` | Classes leave by date on the calendar, event pages, the home page, and Wellness Programs. `?date=` works on preview hosts only, and the menu works from the keyboard and without JavaScript | Pass, 473 checks on 110 events |
+| `node scripts/check-dates.mjs` | Classes leave by date on the calendar, event pages, the home page, and Wellness Programs. `?date=` works on preview hosts only, and the menu works from the keyboard and without JavaScript | Pass, 437 checks on 110 events, with runs of days in one row |
 | `node scripts/check-cms.mjs --browser http://localhost:41162` | The editor loads its settings | Pass |
 | `node scripts/check-redirects.mjs https://mtcarmel.elf.rolln.ai` | Every row of the URL map on a live host. Writes `docs/redirect-check.md` | See that file |
-| `node scripts/words.mjs /` | Visible words on the home page | 491, with the 65 in the preview note |
+| `node scripts/words.mjs /` | Visible words on the home page | 530, with the preview note in the footer's 118 |
 
-Lighthouse, mobile, on a local build: performance 99 to 100, accessibility 100, and best practices 100 on the home page, Event Calendar, Our Team, Ways to Support, and an event page.
+Lighthouse, mobile, on a local build before the review fixes (not rerun after them): performance 99 to 100, accessibility 100, and best practices 100 on the home page, Event Calendar, Our Team, Ways to Support, and an event page.
 
 Phones were emulated in Chrome. Nothing was tested on a physical phone, in Safari, or in Firefox.
 

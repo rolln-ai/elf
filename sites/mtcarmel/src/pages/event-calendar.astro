@@ -45,7 +45,7 @@ const nb = (s: string) => s.replace(/ (am|pm)/g, '&nbsp;$1');
                   </>
                 );
                 return (
-                  <li data-event data-until={r.last.end}>
+                  <li data-event data-until={r.last.end} data-ids={r.events.map((x) => x.id).join(' ')}>
                     {to ? <a class="row" href={to.href}>{inner}</a> : <div class="row">{inner}</div>}
                   </li>
                 );

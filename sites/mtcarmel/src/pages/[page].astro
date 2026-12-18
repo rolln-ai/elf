@@ -10,6 +10,7 @@ import Sections from '../components/Sections.astro';
 import CallLine from '../components/CallLine.astro';
 import Live from '../components/Live.astro';
 import { plain } from '../lib/text';
+import { site, shown } from '../lib/site';
 
 const OWN = new Set(['home', 'our-team', 'event-spaces', 'sponsorship-opportunities', 'newsletter', 'event-calendar', 'wellness-programs']);
 export async function getStaticPaths() {
@@ -21,9 +22,11 @@ const { d } = Astro.props;
 const slug = Astro.params.page;
 const where = `src/content/pages/${slug}.json`;
 void OWN;
+// Salud's own number first on its two pages, in the words of Mt. Carmel's home page.
+const salud = ({ 'physical-health': site.salud.clinic, 'dental-health': site.salud.dental } as Record<string, { name: string; phone: string }>)[slug];
 ---
 <Base title={d.title} description={d.description}>
-  <PageHead heading={d.heading} lead={d.lead} photo={d.photo} photoAlt={d.photoAlt} caption={d.caption} actions={d.actions} where={where} />
+  <PageHead heading={d.heading} lead={d.lead} photo={d.photo} photoAlt={d.photoAlt} caption={d.caption} actions={d.actions} call={salud && `${salud.name}: ${shown(salud.phone)}`} where={where} />
   <hr class="rule" />
   <Sections body={d.body} where={where} />
   {d.quotes && (

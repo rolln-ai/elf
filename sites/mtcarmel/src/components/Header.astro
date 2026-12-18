@@ -1,7 +1,9 @@
 ---
 import logo from '../assets/brand/mt-carmel-logo.png';
 import { getImage } from 'astro:assets';
-import { menu, site, tel, shown } from '../lib/site';
+import { menu, site, tel, shown, contact } from '../lib/site';
+// The number says what it is for, in the footer's own word for it (Classes).
+const job = contact('office').job;
 const mark = await getImage({ src: logo, width: 480, format: 'webp', quality: 90 });
 const here = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
 const on = (href: string) => (here === href ? 'page' : undefined);
@@ -10,7 +12,7 @@ const on = (href: string) => (here === href ? 'page' : undefined);
   <div class="grid">
     <a href="/" class="brand"><img src={mark.src} width="1150" height="394" alt="Mt. Carmel Wellness &amp; Community Center home"></a>
     <nav aria-label="Main">
-      <a class="call" href={tel(site.register)}><svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span class="sr">Call </span>{shown(site.register)}<span class="sr"> to register</span></a>
+      <a class="call" href={tel(site.register)}><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>{job} <span class="num">{shown(site.register)}</span><span class="sr">, call to register</span></a>
       <a class="give" href={site.links.donate}>
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9 18.5 2 14 2 8.4 2 3 9 1 12 6c3-5 10-3 10 2.4C22 14 15 18.5 12 21Z"/></svg>
         Donate

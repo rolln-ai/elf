@@ -16,9 +16,12 @@
   }
   .dock .button { padding: .55em .9em; }
   .dock .register { font-size: 1.125rem; box-shadow: none; font-variant-numeric: tabular-nums; }
-  body { padding-bottom: 5.5rem; }
+  .dock .num { white-space: nowrap; }
+  /* The dock holds Donate at every scroll position, so the header leaves it out. */
+  header .give { display: none; }
+  body { padding-bottom: 6.5rem; }
   /* A focused link scrolls into view above the dock, never under it. */
-  html { scroll-padding-bottom: 6.5rem; }
+  html { scroll-padding-bottom: 7.5rem; }
 }
 /* ...and below the sticky header on a wider screen. */
 @media (min-width: 52.01rem) { html { scroll-padding-top: 7rem; } }
@@ -211,7 +214,15 @@ figcaption { margin-top: .5rem; font-size: 1.0625rem; }
 /* The closing call: who to call, set large, the number as a button. */
 .call-line { padding-block: 0 var(--section); }
 .call-line p { grid-column: 1/-1; max-width: 40ch; font-size: clamp(1.4rem, 2.2vw, 2.1rem); font-weight: 560; line-height: 1.6; color: var(--navy); }
-.call-line a.tel { display: inline-flex; margin-left: .2em; color: var(--ink); background: var(--gold); border: 2px solid var(--ink); border-radius: .6em; padding: .1em .55em; text-decoration: none; font-variant-numeric: tabular-nums; white-space: nowrap; box-shadow: 0 3px 0 var(--ink); }
+.page-head .call-first { margin-top: 1.4rem; max-width: none; font-size: clamp(1.4rem, 2.2vw, 2.1rem); font-weight: 560; line-height: 1.6; color: var(--navy); }
+/* On a phone the number a page exists for comes before its long first
+   paragraph and its photo, so it is on the first screen. */
+@media (max-width: 52rem) {
+  .page-head.calls .lead { display: flex; flex-direction: column; }
+  .page-head.calls .call-first { order: -1; margin: 0 0 1rem; }
+  .page-head.calls figure { grid-row: auto; }
+}
+.call-line a.tel, .call-first a.tel { display: inline-flex; margin-left: .2em; color: var(--ink); background: var(--gold); border: 2px solid var(--ink); border-radius: .6em; padding: .1em .55em; text-decoration: none; font-variant-numeric: tabular-nums; white-space: nowrap; box-shadow: 0 3px 0 var(--ink); }
 .call-line .button { font-size: 1.125rem; }
 .sections + .call-line, .page-head + .rule + .call-line { padding-top: 0; }
 /* Catering's testimonials: words alone, with no photo beside them. */

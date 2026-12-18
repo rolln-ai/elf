@@ -102,7 +102,7 @@ header a:not(.button), footer nav a {
 }
 header a:not(.button):hover, footer nav a:hover { text-decoration: underline; }
 .give .icon { stroke: var(--poppy); fill: var(--poppy); width: 1em; }
-.call { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.call, header nav a { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .call .icon { color: var(--leaf); }
 header nav { grid-column: 4/11; }
 .menu { grid-column: 11/-1; justify-self: end; }
@@ -336,6 +336,15 @@ footer nav { flex-wrap: wrap; row-gap: 0; }
 @media (min-width: 52.01rem) and (max-width: 58rem) {
   .register { font-size: 1.125rem; padding-inline: .55em; }
   h1 span { max-width: 13em; }
+  header .call .icon { display: none; }
+  header nav { font-size: 1.0625rem; }
+}
+/* The labeled class line, Donate, and the calendar share the row on a tablet:
+   the logo takes two columns and the links the rest. */
+@media (min-width: 52.01rem) and (max-width: 76rem) {
+  header .brand { grid-column: 1/3; }
+  header nav { grid-column: 3/11; gap: 1rem; }
+  header .button { padding-inline: .9em; }
 }
 @media (max-width: 43rem) {
   .top > .grid { row-gap: .9rem; padding-block: .85rem 1rem; }

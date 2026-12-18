@@ -1,0 +1,30 @@
+---
+import logo from '../assets/brand/mt-carmel-logo.png';
+import { getImage } from 'astro:assets';
+import { menu, site, tel, shown } from '../lib/site';
+const mark = await getImage({ src: logo, width: 480, format: 'webp', quality: 90 });
+const here = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
+const on = (href: string) => (here === href ? 'page' : undefined);
+---
+<header class="top">
+  <div class="grid">
+    <a href="/" class="brand"><img src={mark.src} width="1150" height="394" alt="Mt. Carmel Wellness &amp; Community Center home"></a>
+    <nav aria-label="Main">
+      <a class="call" href={tel(site.register)}><svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span class="sr">Call </span>{shown(site.register)}<span class="sr"> to register</span></a>
+      <a class="give" href={site.links.donate}>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9 18.5 2 14 2 8.4 2 3 9 1 12 6c3-5 10-3 10 2.4C22 14 15 18.5 12 21Z"/></svg>
+        Donate
+      </a>
+      <a class="button" href="/event-calendar" aria-current={on('/event-calendar')}>
+        <svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>
+        Event Calendar
+      </a>
+    </nav>
+    <details class="menu">
+      <summary>Menu <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg></summary>
+      <div>
+        {menu.map((l) => <a href={l.href} aria-current={on(l.href)}>{l.label}</a>)}
+      </div>
+    </details>
+  </div>
+</header>

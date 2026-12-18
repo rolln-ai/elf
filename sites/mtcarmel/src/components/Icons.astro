@@ -1,0 +1,54 @@
+---
+// The concept's line icons, drawn once and used by name (<use href="#phone">).
+// On the home page, the two clip paths that cut the dancers from one photo.
+interface Props { dancers?: boolean }
+const { dancers = false } = Astro.props;
+---
+<svg class="patterns" width="0" height="0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <symbol id="calendar" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="16" rx="2"/>
+      <path d="M7.5 3v4M16.5 3v4M3 10h18M7.5 14H8m4 0h.5m4 0h.5M7.5 17.5H8m4 0h.5"/>
+    </symbol>
+    <symbol id="phone" viewBox="0 0 24 24">
+      <path d="M3.5 4.8q-1 4.9 5.1 11t10.7 4.9c1.2-.3 2.5-3.8 1.5-4.5l-4.3-2.4c-1.4-.8-2.3 1.6-3.1 1.2q-2.4-1.2-4.6-4.6c-.5-.7 2-1.9 1.2-3.3L7.6 3.3c-.8-1.4-3.8.2-4.1 1.5Z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M3 12h17m-7-7 7 7-7 7"/>
+    </symbol>
+    <symbol id="pin" viewBox="0 0 24 24">
+      <path d="M12 22S4.5 14.4 4.5 9.6a7.5 7.5 0 0 1 15 0C19.5 14.4 12 22 12 22Z"/><circle cx="12" cy="9.6" r="2.6"/>
+    </symbol>
+    <symbol id="mail" viewBox="0 0 24 24">
+      <rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/>
+    </symbol>
+    {dancers && <Fragment set:html={`
+    <!-- Follow the performers' contours in the original 1431 by 975 photograph. -->
+    <clipPath id="green" clipPathUnits="objectBoundingBox">
+      <path transform="scale(.000698812 .001025641)" fill-rule="evenodd" clip-rule="evenodd" d="
+        M0 296 Q107 204 218 223 L277 202 L291 196 L291 168 Q272 162 276 137 L278 121
+        C259 125 254 105 258 93 Q262 72 290 79 Q315 57 345 90 Q366 98 362 149
+        L358 177 Q355 191 348 197 L351 207 L411 226 L418 215 L434 214 L427 226
+        L440 237 L449 249 L459 255 L473 270 L490 279 L496 286 Q541 296 548 311
+        L539 313 L581 359 L619 381 L622 393 L676 410 L744 438 L746 446 Q785 459 796 504
+        Q730 553 631 601 L598 645 Q611 676 600 717 L616 737 Q551 816 472 840 L410 889
+        L405 900 L429 938 Q433 953 397 955 Q376 953 367 925 L353 894 L356 853 L322 886
+        L285 893 L287 924 Q309 962 293 964 L249 962 L235 925 L242 897 L240 875 L205 876
+        L209 796 L182 709 Q181 680 213 672 L185 521 Q182 485 201 462 L184 416 Q88 399 45 477
+        Q114 585 25 593 L0 592Z
+        M395 362 L402 322 Q428 331 445 338 L448 372 Q494 391 523 360 L561 376 Q473 394 410 407Z"/>
+    </clipPath>
+    <clipPath id="blue" clipPathUnits="objectBoundingBox">
+      <path transform="scale(.000698812 .001025641)" d="
+        M678 406 C685 305 817 210 956 233 L1014 226 L1028 212 L1026 199 Q1014 195 1018 171
+        L1025 129 C1004 124 1011 87 1041 96 L1049 100 Q1092 90 1096 122 L1104 167
+        Q1118 174 1102 202 L1095 214 L1101 229 L1137 243 L1149 235 L1147 221 Q1132 194 1142 188
+        C1135 129 1162 97 1214 111 Q1246 121 1243 189 Q1256 193 1245 216 L1235 254
+        Q1274 268 1299 289 Q1338 375 1303 458 L1363 494 L1395 506 L1413 538 L1431 544 L1431 567
+        L1350 625 L1292 653 L1285 638 L1284 783 Q1317 806 1294 859 Q1340 941 1306 962 L1323 975
+        H1029 L1035 950 L1042 897 L1018 888 L1009 860 L1017 837 Q995 807 985 763 Q951 777 951 746
+        Q941 696 954 676 C941 652 961 623 940 552 Q932 491 940 454 Q919 447 934 415
+        L907 399 L861 444 L863 481 Q853 488 840 467 Q848 536 799 498 C777 444 716 425 678 406Z"/>
+    </clipPath>`} />}
+  </defs>
+</svg>

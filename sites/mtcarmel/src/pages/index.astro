@@ -1,0 +1,151 @@
+---
+// The home page: the approved concept (concepts/blend), with its words from
+// src/content/pages/home.json and its dates and numbers from the CMS.
+import Base from '../layouts/Base.astro';
+import Hem from '../components/Hem.astro';
+import Wrap from '../components/Wrap.astro';
+import Weekly from '../components/Weekly.astro';
+import home from '../content/pages/home.json';
+import giving from '../content/settings/giving.json';
+import { site, tel, shown, contact } from '../lib/site';
+import { line } from '../lib/text';
+import { picture } from '../lib/photos';
+import { upcoming, firstOfEach } from '../lib/events';
+import { monthDay, weekdayName, hours, fullDate } from '../lib/when';
+import dancers from '../assets/brand/folklorico-dancers.webp';
+import { getImage } from 'astro:assets';
+
+const W = 'src/content/pages/home.json';
+const dated = (await upcoming()).filter((e) => !e.programData?.weekly);
+const first = firstOfEach(dated, home.eventsShown);
+const dance = await getImage({ src: dancers, width: 1431, format: 'webp', quality: 80 });
+const campus = await picture({ src: '/photos/campus-aerial.webp', alt: home.campusAlt, sizes: '100vw', where: W });
+const roof = await picture({ src: home.historyPhoto, alt: home.historyAlt, sizes: '(min-width: 832px) 30vw, 90vw', where: W });
+const venues = contact('venues'), downtown = contact('downtown');
+const g = site.gardens;
+---
+<Base title={home.title} description={home.description} home dancers>
+  <section class="opening">
+    <div class="dance" role="img" aria-label={home.dancersAlt}>
+      <svg class="loops" aria-hidden="true" viewBox="0 0 1440 660" preserveAspectRatio="none">
+        <path id="turn" d="M-180 64C-56 254 555 77 247 513S-115 733 -130 532M1550 68C1340 336 869 105 1170 642"/>
+        <use href="#turn" class="gold" stroke-width="100"/>
+        <use href="#turn" class="paper" stroke-width="65"/>
+        <use href="#turn" class="mint" stroke-width="56"/>
+        <use href="#turn" class="grass" stroke-width="34"/>
+        <use href="#turn" class="thread" stroke-width="16"/>
+        <use href="#turn" class="paper" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/>
+      </svg>
+      <img class="green" src={dance.src} fetchpriority="high" width="1431" height="975" alt="">
+      <img class="blue" src={dance.src} width="1431" height="975" alt="">
+      <svg class="phone-hem trim" viewBox="0 0 390 80" preserveAspectRatio="none" aria-hidden="true">
+        <path id="edge" d="M-20 12 Q80 77 197 41 T410 29"/>
+        <path class="base" d="M-20 12 Q80 77 197 41 T410 29V90H-20Z"/>
+        <use href="#edge" class="paper" stroke-width="34"/>
+        <use href="#edge" class="grass" stroke-width="28"/>
+        <use href="#edge" class="mint" stroke-width="20"/>
+        <use href="#edge" class="navy" stroke-width="14"/>
+        <use href="#edge" class="gold" stroke-width="9"/>
+        <use href="#edge" class="poppy" stroke-width="3"/>
+      </svg>
+    </div>
+    <div class="grid intro">
+      <div>
+        <a class="place" href="#visit"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>{home.place}</a>
+        <h1>{home.headline.map((l, i) => <>{i > 0 && <br />}{l}{i < home.headline.length - 1 && ' '}</>)}
+          <span>{home.headlineMore}</span>
+        </h1>
+        <a class="button register" href={tel(site.register)}>
+          <svg class="icon" aria-hidden="true"><use href="#phone"/></svg>
+          Call {shown(site.register)} to register
+        </a>
+      </div>
+    </div>
+    <Hem />
+  </section>
+
+  <section class="program" id="classes" aria-labelledby="events-title">
+    <div class="grid">
+      <h2 id="events-title">{home.eventsHeading}</h2>
+      <a class="more" href="/event-calendar">Event Calendar <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <Weekly label="Every week" />
+      <div class="agenda" data-events data-show={home.eventsShown} data-one>
+        {dated.map((e) => (
+          <details data-event data-program={e.program} data-until={e.end} hidden={!first.has(e)}>
+            <summary>
+              <time datetime={e.start.slice(0, 10)}>{monthDay(e.start)}</time>
+              <span class="name">{e.title}</span>
+              <span class="when">{weekdayName(e.start)}, <Fragment set:html={hours(e.start, e.end).replace(/ (am|pm)/g, '&nbsp;$1')} />{(e.cost || e.room) && <span>{[e.cost, e.room].filter(Boolean).join(' · ')}</span>}</span>
+            </summary>
+            <div class="info">
+              {e.programData?.summary && <p>{e.programData.summary.replace(/\s*\|\s*/g, '. ')}</p>}
+              <p>{fullDate(e.start)}</p>
+              {e.call && <a href={tel(e.phone)}>Call {shown(e.phone)} to register</a>}
+              <a href={e.href}>{e.title}</a>
+            </div>
+          </details>
+        ))}
+      </div>
+      <a class="more all" href="/wellness-programs">Wellness Programs <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </section>
+
+  <section aria-label="Campus Services">
+    <Fragment set:html={campus.replace('<img ', '<img class="campus" ')} />
+    <div id="visit" class="grid addresses">
+      <div class="office">
+        <h2>{home.contactHeading}</h2>
+        <h3>{site.name}</h3>
+        <a href={site.links.map}>{site.street}, {site.city}, {site.region} {site.zip}</a>
+        <a href={tel(site.register)} class="tel"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>{shown(site.register)}</a>
+        <h3>Office Hours</h3>
+        <p>{site.hours}</p>
+      </div>
+      <div id="places">
+        <h2>{home.placesHeading}</h2>
+        <h3><a href="/sister-blandina-gardens">Sister Blandina Wellness Gardens</a></h3>
+        <p>{g.street} {g.open}. {g.season}.</p>
+        <a href={tel(downtown.phone)} class="tel"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>{shown(downtown.phone)}</a>
+        <h3><a href="/event-spaces">{home.venuesHeading}</a></h3>
+        <p>{venues.name}, {venues.role}</p>
+        <a href={tel(venues.phone)} class="tel"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>{shown(venues.phone)}</a>
+      </div>
+      <div id="health">
+        <h2>{home.healthHeading}</h2>
+        <h3><a href="/physical-health">{site.salud.clinic.name}</a></h3>
+        <p>{site.salud.clinic.street}</p>
+        <a href={tel(site.salud.clinic.phone)} class="tel"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>{shown(site.salud.clinic.phone)}</a>
+        <h3><a href="/dental-health">{site.salud.dental.name}</a></h3>
+        <p>{site.salud.dental.street}</p>
+        <a href={tel(site.salud.dental.phone)} class="tel"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>{shown(site.salud.dental.phone)}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="history" aria-labelledby="history-title">
+    <div class="grid">
+      <h2 id="history-title">{home.historyHeading}</h2>
+      <ol class="years">
+        {home.years.map((y) => <li><b>{y.year}</b> <span>{y.text}</span></li>)}
+      </ol>
+      <figure>
+        <Fragment set:html={roof} />
+        <figcaption>{home.historyCaption} <a href="/about-us">About Us</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="gift" id="bricks" aria-labelledby="gift-title">
+    <div class="grid">
+      <Wrap big={{ src: home.gardenPhoto, alt: home.gardenAlt }} small={{ src: home.brickPhoto, alt: home.brickAlt }} where={W} />
+      <div class="appeal">
+        <h2 id="gift-title">{home.giftHeading}</h2>
+        <a class="button" href={site.links.donate}>Donate</a>
+        <h3>{home.bricksHeading}</h3>
+        <p set:html={line(home.bricksText, W)} />
+        <a href={site.links.bricks}>{home.bricksLink} <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <p class="fine">{giving.enterpriseZone} <a href="/waystosupport">Ways to support</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

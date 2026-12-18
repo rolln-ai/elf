@@ -1,0 +1,42 @@
+---
+// One date of a class or event, at its own old address. Once it ends, the
+// browser swaps the call to register for a line saying so; the page stays up
+// until the event leaves the CMS (then its address answers 410).
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { site, tel, shown } from '../../lib/site';
+import { block } from '../../lib/text';
+import { fullDate, hours, monthDay } from '../../lib/when';
+import { allEvents } from '../../lib/events';
+
+export async function getStaticPaths() {
+  const all = await allEvents();
+  const bodies = new Map((await getCollection('events')).map((e) => [e.id, e.body ?? '']));
+  return all.map((e) => ({ params: { slug: e.id }, props: { e, body: bodies.get(e.id) ?? '' } }));
+}
+const { e, body } = Astro.props;
+const where = `src/content/events/${e.id}.md`;
+const html = body.trim() ? block(body, where) : '';
+const when = `${fullDate(e.start)}, ${hours(e.start, e.end)}`;
+const description = `${e.title}: ${when}${e.room ? `, ${e.room}` : ''}, at ${site.name}.`.slice(0, 158);
+const ld = [{ '@context': 'https://schema.org', '@type': 'Event', name: e.title, startDate: e.start, endDate: e.end, eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', location: { '@type': 'Place', name: e.room || site.name, address: `${site.street}, ${site.city}, ${site.region} ${site.zip}` }, organizer: { '@id': new URL('/#org', Astro.site).href } }];
+---
+<Base title={e.title} description={description} ld={ld}>
+  <article class="event">
+    <header class="band">
+      <div class="grid">
+        <p class="back"><a href="/event-calendar">Event Calendar</a></p>
+        <time datetime={e.start}>{monthDay(e.start)}</time>
+        <h1>{e.title}</h1>
+        <p class="when">{when}{(e.cost || e.room) && <span>{[e.cost, e.room].filter(Boolean).join(' · ')}</span>}</p>
+      </div>
+    </header>
+    <div class="grid body">
+      <div class="prose">
+        {html && <Fragment set:html={html} />}
+        <p class="ended" data-from={e.end} hidden>This event has ended.</p>
+        {e.call && <p data-until={e.end}><a class="button register" href={tel(e.phone)}><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Call {shown(e.phone)} to register</a></p>}
+      </div>
+    </div>
+  </article>
+</Base>

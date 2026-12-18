@@ -1,0 +1,68 @@
+---
+// Our Team: the staff as calendar rows on navy, each with their own headshot,
+// title, phone, and email; the boards as open bios without photos; and the
+// founder's memorial in its own section.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { getCollection } from 'astro:content';
+import d from '../content/pages/our-team.json';
+import { block } from '../lib/text';
+import { picture } from '../lib/photos';
+import { tel, shown, mail } from '../lib/site';
+const where = 'src/content/pages/our-team.json';
+const people = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
+const of = (l: string) => people.filter((p) => p.data.list === l);
+const face = async (p: (typeof people)[number], sizes: string) => (p.data.photo ? await picture({ src: p.data.photo, alt: p.data.photoAlt ?? p.data.name, sizes, where: `src/content/people/${p.id}.md`, max: 600 }) : '');
+const staff = await Promise.all(of('staff').map(async (p) => ({ p, img: await face(p, '9rem') })));
+const founder = of('founder')[0];
+const founderImg = founder ? await face(founder, '(min-width: 832px) 28vw, 90vw') : '';
+const bio = (p: (typeof people)[number]) => block(p.body ?? '', `src/content/people/${p.id}.md`);
+---
+<Base title={d.title} description={d.description}>
+  <PageHead heading={d.heading} lead={d.lead} where={where} />
+  <section class="field" aria-labelledby="staff-h">
+    <div class="grid">
+      <h2 id="staff-h">{d.staffHeading}</h2>
+      <ul class="team">
+        {staff.map(({ p, img }) => (
+          <li>
+            <div class="face"><Fragment set:html={img} /></div>
+            <h3>{p.data.name}<span>{p.data.role}</span></h3>
+            <div class="reach">
+              {p.data.phone && <a href={tel(p.data.phone)}>{shown(p.data.phone)}</a>}
+              {p.data.email && <a href={mail(p.data.email)}>{p.data.email}</a>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <div class="sections">
+    {[['managers', d.managersHeading], ['trustees', d.trusteesHeading]].map(([list, heading]) => (
+      <section class="grid section" aria-labelledby={`${list}-h`}>
+        <h2 id={`${list}-h`}>{heading}</h2>
+        <div class="board">
+          {of(list).map((p) => (
+            <article>
+              <h3>{p.data.name}{p.data.role && <span>{p.data.role}</span>}</h3>
+              <div class="prose" set:html={bio(p)} />
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+    {founder && (
+      <section class="grid section" aria-labelledby="founder-h">
+        <h2 id="founder-h">{d.founderHeading}</h2>
+        <div class="memorial">
+          <figure><Fragment set:html={founderImg} /></figure>
+          <div class="prose">
+            <h3>{founder.data.name}<span class="sr">, </span></h3>
+            <p><b>{founder.data.role}</b></p>
+            <Fragment set:html={bio(founder)} />
+          </div>
+        </div>
+      </section>
+    )}
+  </div>
+</Base>

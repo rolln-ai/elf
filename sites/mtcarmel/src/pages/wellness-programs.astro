@@ -1,0 +1,48 @@
+---
+// Wellness Programs, rebuilt as real text: their introduction, the hem into
+// navy, and one entry per program with its schedule, room, cost, and the
+// number to call. An entry leaves the page after its program's last date.
+import Base from '../layouts/Base.astro';
+import Hem from '../components/Hem.astro';
+import d from '../content/pages/wellness-programs.json';
+import { block, line, plain } from '../lib/text';
+import { programs, schedule } from '../lib/events';
+import { tel, shown } from '../lib/site';
+import { longDate } from '../lib/when';
+import { getCollection } from 'astro:content';
+const where = 'src/content/pages/wellness-programs.json';
+const list = await programs();
+const bodies = new Map((await getCollection('programs')).map((p) => [p.id, p.body ?? '']));
+---
+<Base title={d.title} description={d.description}>
+  <section class="opening hemmed">
+    <div class="grid page-top">
+      <h1>{d.heading}</h1>
+      <div class="lead"><Fragment set:html={block(d.lead, where)} /><p set:html={line(d.more, where)} /></div>
+    </div>
+    <Hem />
+  </section>
+  <section class="field" aria-label="Programs">
+    <div class="grid">
+      <div class="program-list" data-events>
+        {list.map((p) => (
+          <article data-event data-until={p.dates[p.dates.length - 1].end}>
+            <h3>{p.name}</h3>
+            <p class="when"><b set:html={plain(schedule(p.schedule)).replace(/\n/g, '<br>')} />{[p.room, p.cost].filter(Boolean).join(' · ')}</p>
+            <div class="about">
+              {p.summary && <p set:html={plain(p.summary.replace(/\s*\|\s*/g, '. '))} />}
+              {p.instructor && !p.name.includes(p.instructor) && <p>{p.instructor}</p>}
+              {p.note && p.noteUntil && <p class="soon" data-until={`${p.noteUntil}T23:59`}>{p.note}</p>}
+              {bodies.get(p.id)?.trim() && <Fragment set:html={block(bodies.get(p.id)!, `src/content/programs/${p.id}.md`)} />}
+            </div>
+            <div class="next">
+              <ul class="dates">{p.dates.slice(0, 3).map((e) => <li data-until={e.end}><a href={e.href}>{longDate(e.start)}</a></li>)}</ul>
+              <a href={tel(p.phone)}>Call {shown(p.phone)} to register</a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="intro-line family"><Fragment set:html={block(d.places, where)} /><Fragment set:html={block(d.family, where)} /></div>
+    </div>
+  </section>
+</Base>

@@ -1,19 +1,17 @@
 // One rule for every link on the site. Editors can change links in the CMS, so
-// each is checked here when the site is built: a page on this site, an address
-// at elsistemacolorado.org, a plain US phone number, one of ESC's four Google
-// Forms, a name from link-hosts.json, or a plain https address on a host listed
-// there. Donate is pinned to one exact address.
+// each is checked here when the site is built: a page on this site, an email
+// address at mc-wcc.org, a plain US phone number, a name from link-hosts.json,
+// or a plain https address on a host listed there. Donate is pinned to one
+// exact address.
 import linkHosts from './link-hosts.json' with { type: 'json' };
-import site from '../content/settings/site.json' with { type: 'json' };
 
 type Named = Record<string, { address: string; on: string[] }>;
 const named = linkHosts.named as Record<string, Named>;
 const open = linkHosts.open as Record<string, string[]>;
-export const forms = site.forms as Record<string, string>;
 export const pinned = linkHosts.pinned;
-/** The seven links an editor cannot move: ESC's own forms, the board commitment, and two giving pages. */
+/** The links an editor cannot move: Mt. Carmel's own live pages with the forms this preview does not copy. */
 export const fixed = linkHosts.fixed as Record<string, { address: string; page: string }>;
-/** Words that always go to one address: Donate, and the four forms. */
+/** Words that always go to one address: Donate. */
 export const slots = linkHosts.slots as { words: string[]; goes: string }[];
 const BASE = 'https://preview.invalid';
 const has = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k);
@@ -37,22 +35,16 @@ function plain(href: unknown): URL | null {
 /** An https address on one of the named groups of hosts (all of them by default). */
 export function approvedUrl(href: unknown, groups: string[] = Object.keys(open)): boolean {
   const u = plain(href);
-  return !!u && groups.some((g) => has(open, g) && open[g].includes(u.hostname) && (g !== 'newsletter' || /^\/deliveries\/[0-9a-f-]{36}\/body\.html$/.test(u.pathname)));
-}
-/** A Google Form. ESC can point each of its four form links at another one. */
-export function googleForm(href: unknown): boolean {
-  const u = plain(href);
-  return !!u && ((u.hostname === 'docs.google.com' && /^\/forms\/d\/(e\/)?[\w-]{20,}\/(viewform|edit)$/.test(u.pathname)) || (u.hostname === 'forms.gle' && /^\/\w{10,}$/.test(u.pathname)));
+  return !!u && groups.some((g) => has(open, g) && open[g].includes(u.hostname) && (g !== 'newsletter' || /^\/:b:\//.test(u.pathname)));
 }
 const esc = (s: string) => s.replace(/\./g, '\\.');
 export const mailOk = (h: unknown): boolean => typeof h === 'string' && new RegExp(`^mailto:[A-Za-z0-9._%+-]+@(${linkHosts.mail.map(esc).join('|')})$`, 'i').test(h);
 export const telOk = (h: unknown): boolean => typeof h === 'string' && /^tel:\+1[0-9]{10}$/.test(h);
 
-/** "zeffy:newsletter" or "form:interest" to its one address, or null. */
+/** "pinned:donate" to its one address, or null. */
 function byName(href: unknown): string | null {
   const m = typeof href === 'string' && /^([a-z]+):([a-z0-9-]+)$/.exec(href);
   if (!m) return null;
-  if (m[1] === 'form') return has(forms, m[2]) ? forms[m[2]] : null;
   if (m[1] === 'pinned') return has(pinned, m[2]) ? pinned[m[2] as keyof typeof pinned] : null;
   return has(named, m[1]) && has(named[m[1]], m[2]) ? named[m[1]][m[2]].address : null;
 }
@@ -63,20 +55,19 @@ export const resolve = (href: string): string => byName(href) ?? href;
 
 export const rules = {
   donate: (h: unknown) => h === pinned.donate,
-  form: (h: unknown) => googleForm(h),
   social: (h: unknown) => approvedUrl(h, ['social']),
-  film: (h: unknown) => approvedUrl(h, ['film']),
-  report: (h: unknown) => approvedUrl(h, ['report']),
   newsletter: (h: unknown) => approvedUrl(h, ['newsletter']),
   map: (h: unknown) => approvedUrl(h, ['map']),
+  bricks: (h: unknown) => approvedUrl(h, ['bricks']),
+  health: (h: unknown) => approvedUrl(h, ['health']),
+  family: (h: unknown) => approvedUrl(h, ['family']),
   /** Any link in a page. An address that has a name is written by its name, and a fixed one is not written at all. */
   page: (h: unknown): boolean => !isFixed(h) && (localPath(h) || mailOk(h) || telOk(h) || byName(h) !== null || (approvedUrl(h) && !entries.some((e) => e.address === h))),
 };
 export type Rule = keyof typeof rules;
 export const say = (rule: Rule): string =>
   rule === 'donate' ? `must be exactly ${pinned.donate}`
-    : rule === 'form' ? 'must be a Google Form (https://docs.google.com/forms/d/.../viewform or https://forms.gle/...)'
-    : rule === 'page' ? 'must be a page on this site (/volunteer, with no slash at the end), a name from src/lib/link-hosts.json (zeffy:newsletter), a form (form:interest), an email address at elsistemacolorado.org, a phone number, or a plain https address on a host listed there'
+    : rule === 'page' ? 'must be a page on this site (/about-us, with no slash at the end), pinned:donate, an email address at mc-wcc.org, a phone number, or a plain https address on a host listed in src/lib/link-hosts.json'
     : `must be a plain https address on ${open[rule].join(', ')}`;
 
 /** Stops the build with a plain message when a link breaks its rule. */
@@ -98,7 +89,7 @@ export function refused(address: string, page: string): string | null {
   if (own) return own.page === page ? null : `listed for ${own.page} only`;
   const listed = entries.filter((e) => e.address === address);
   if (listed.length) return listed.some((e) => e.on.includes(page) || e.on.includes('*')) ? null : `listed for ${[...new Set(listed.flatMap((e) => e.on))].join(' and ')} only`;
-  if (address === pinned.donate || Object.values(forms).includes(address) || approvedUrl(address)) return null;
+  if (address === pinned.donate || approvedUrl(address)) return null;
   return 'not listed in src/lib/link-hosts.json';
 }
 const decode = (s: string) => s.replace(/&amp;|&#38;|&#x26;/gi, '&');

@@ -1,0 +1,26 @@
+---
+// A page's Markdown body as sections: each "## " heading starts one, the words
+// sit in a 60 to 75 character column, and its pictures sit beside them.
+import { sections } from '../lib/md';
+interface Props { body?: string; where: string }
+const { body = '', where } = Astro.props;
+const list = body.trim() ? await sections(body, where) : [];
+---
+{list.length > 0 && (
+  <div class="sections">
+    {list.map((s) => {
+      const words = s.html.trim();
+      return (
+        <section class:list={['grid section', { 'photos-only': !words, wide: !s.figures.length }]} id={s.id} aria-labelledby={s.id ? `${s.id}-h` : undefined}>
+          {s.heading && <h2 id={`${s.id}-h`} set:html={s.heading} />}
+          {words && <div class="prose" set:html={words} />}
+          {s.figures.length > 0 && (
+            <div class:list={['figures', { many: s.figures.length > 1 && !!words }]}>
+              {s.figures.map((f) => <figure><Fragment set:html={f.html} />{f.caption && <figcaption set:html={f.caption} />}</figure>)}
+            </div>
+          )}
+        </section>
+      );
+    })}
+  </div>
+)}

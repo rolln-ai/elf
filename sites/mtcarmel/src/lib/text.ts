@@ -5,12 +5,18 @@
 import { Marked, type Tokens } from 'marked';
 import { rules, say, resolve } from './links.ts';
 import site from '../content/settings/site.json' with { type: 'json' };
+import giving from '../content/settings/giving.json' with { type: 'json' };
 
 const esc = (s: string) => s.replace(/&(?!(?:[a-z]+|#\d+|#x[0-9a-f]+);)/gi, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const slug = (s: string) => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/g, ' ').replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60).replace(/-$/, '') || 'section';
-// Facts kept in one place (Contact details, hours, and outside links in the editor).
-// A page writes {{development}}, and every page follows when the fact changes.
-const FACTS: Record<string, string> = { programs: site.programs, development: site.development, email: `[${site.email}](mailto:${site.email})`, ein: site.ein, address: `${site.street}, ${site.city}, ${site.region} ${site.zip}` };
+// Facts kept in one place (Contact details in the editor). A page writes
+// {{venues}}, and every page follows when the number changes.
+// 719-845-4838 is written (719) 845-4838, as most of Mt. Carmel's pages write it.
+const shown = (n: string) => n.replace(/^(\d{3})-/, '($1) ');
+const FACTS: Record<string, string> = {
+  register: shown(site.register), brick: giving.brick, brickLogo: giving.brickLogo, address: `${site.street}, ${site.city}, ${site.region} ${site.zip}`,
+  ...Object.fromEntries(site.contacts.flatMap((c) => [[c.id, shown(c.phone)], [`${c.id}Email`, `[${c.email}](mailto:${c.email})`]])),
+};
 export const facts = (text: string, where: string): string => text.replace(/\{\{\s*([^{}]*?)\s*\}\}/g, (m, k) => {
   if (!Object.prototype.hasOwnProperty.call(FACTS, k)) throw new Error(`${where}: ${m} is not a fact. Use one of ${Object.keys(FACTS).map((f) => `{{${f}}}`).join(', ')}.`);
   return FACTS[k];

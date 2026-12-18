@@ -1,0 +1,49 @@
+---
+// The Event Calendar: the hem into navy, the weekly strip, then every dated
+// event by month, each row going to its own page. Rows leave as their events
+// end (public/js/site.js), with no rebuild.
+import Base from '../layouts/Base.astro';
+import Hem from '../components/Hem.astro';
+import Weekly from '../components/Weekly.astro';
+import d from '../content/pages/event-calendar.json';
+import { line } from '../lib/text';
+import { upcoming } from '../lib/events';
+import { monthDay, monthYear, weekdayName, hours } from '../lib/when';
+const where = 'src/content/pages/event-calendar.json';
+const events = (await upcoming()).filter((e) => !e.programData?.weekly);
+const months = [...new Set(events.map((e) => e.start.slice(0, 7)))];
+---
+<Base title={d.title} description={d.description}>
+  <section class="opening hemmed">
+    <div class="grid page-top">
+      <h1>{d.heading}</h1>
+      <p class="lead" set:html={line(d.lead, where)} />
+    </div>
+    <Hem />
+  </section>
+  <section class="field cal" aria-labelledby="cal-h">
+    <div class="grid">
+      <h2 id="cal-h" class="sr">{d.heading}</h2>
+      <Weekly label={d.weeklyHeading} />
+      <div class="rows-wrap" data-events data-none=".cal-none">
+        {months.map((m) => (
+          <div data-month>
+            <h3 class="month">{monthYear(`${m}-01T12:00`)}</h3>
+            <ul class="rows">
+              {events.filter((e) => e.start.startsWith(m)).map((e) => (
+                <li data-event data-until={e.end}>
+                  <a class="row" href={e.href}>
+                    <time datetime={e.start}>{monthDay(e.start)}</time>
+                    <span class="name">{e.title}</span>
+                    <span class="when">{weekdayName(e.start)}, <Fragment set:html={hours(e.start, e.end).replace(/ (am|pm)/g, '&nbsp;$1')} />{(e.cost || e.room) && <span>{[e.cost, e.room].filter(Boolean).join(' · ')}</span>}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="cal-none intro-line" hidden={events.length > 0}>{d.none}</p>
+    </div>
+  </section>
+</Base>

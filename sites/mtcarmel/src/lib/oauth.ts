@@ -28,7 +28,7 @@ export const isDemoHost = (host: string): boolean => /(^|\.)elf\.rolln\.ai$|\.ve
 export function oauthConfig(host = '') {
   const clientId = env('GITHUB_CLIENT_ID');
   const clientSecret = env('GITHUB_CLIENT_SECRET');
-  // Sign-in stays off until CMS_REPO names ESC's own repository, so an
+  // Sign-in stays off until CMS_REPO names Mt. Carmel's own repository, so an
   // app can never be pointed at the placeholder repository by mistake.
   const repo = env('CMS_REPO');
   // More locks, so credentials alone can never switch sign-in on: CMS_SIGN_IN

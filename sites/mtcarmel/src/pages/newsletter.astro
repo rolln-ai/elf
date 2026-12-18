@@ -1,0 +1,35 @@
+---
+// Newsletter: the Beacon issues from the CMS, newest first, a year to a row.
+// The signup form is not copied: a link to the same form on the live page.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Live from '../components/Live.astro';
+import d from '../content/pages/newsletter.json';
+import news from '../content/settings/newsletters.json';
+import { localPath, rules } from '../lib/links';
+const where = 'src/content/settings/newsletters.json';
+for (const i of news.issues) {
+  const ok = /^\d{4}-\d{2}$/.test(i.date) && (localPath(i.href) || rules.newsletter(i.href));
+  if (!ok) throw new Error(`${where}: ${i.label} needs a month like 2026-12 and a link to a PDF in /s/ or a SharePoint file (phillong-my.sharepoint.com/:b:/...). It is ${JSON.stringify(i)}.`);
+}
+const issues = [...news.issues].sort((a, b) => b.date.localeCompare(a.date));
+const years = [...new Set(issues.map((i) => i.date.slice(0, 4)))];
+---
+<Base title={d.title} description={d.description}>
+  <PageHead heading={d.heading} lead={d.lead} where={where} />
+  <div class="sections">
+    <section class="grid section" aria-label="The Beacon">
+      <dl class="issues">
+        {years.map((y) => (
+          <div>
+            <dt>{y}</dt>
+            <dd>{issues.filter((i) => i.date.startsWith(y)).map((i) => <a href={i.href}>{i.label}{i.href.endsWith('.pdf') ? ' (PDF)' : ''}</a>)}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+    <section class="grid section">
+      <p class="prose"><Live name={d.live.name} label={d.live.label} page="/newsletter" /></p>
+    </section>
+  </div>
+</Base>

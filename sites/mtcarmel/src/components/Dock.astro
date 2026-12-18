@@ -1,0 +1,9 @@
+---
+// Phones: the registration phone and Donate stay at the foot of the screen at
+// every scroll position. Wider screens keep both in the header, which stays put.
+import { site, tel, shown } from '../lib/site';
+---
+<nav class="dock" aria-label="Register and donate">
+  <a class="button register" href={tel(site.register)}><svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span class="sr">Call </span>{shown(site.register)}<span class="sr"> to register</span></a>
+  <a class="button" href={site.links.donate}>Donate</a>
+</nav>

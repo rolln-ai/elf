@@ -1,0 +1,18 @@
+---
+// The weekly classes as one strip, in the calendar's own type: each leaves the
+// page after its last date, and its note leaves after its own day.
+import { programs, schedule } from '../lib/events';
+interface Props { label: string }
+const { label } = Astro.props;
+const weekly = (await programs()).filter((p) => p.weekly);
+---
+{weekly.length > 0 && (
+  <ul class="weekly" aria-label={label}>
+    {weekly.map((p) => (
+      <li data-until={p.dates[p.dates.length - 1].end}>
+        <b>{p.short}</b> <Fragment set:html={schedule(p.schedule).replace(/ (am|pm)$/, '&nbsp;$1')} />
+        {p.note && p.noteUntil && <span class="soon" data-until={`${p.noteUntil}T23:59`}>{p.note}</span>}
+      </li>
+    ))}
+  </ul>
+)}

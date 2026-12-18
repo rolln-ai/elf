@@ -1,0 +1,39 @@
+---
+// Event Spaces: each venue a navy row, like the calendar's, with its photo,
+// its name, and its size in its own page's words; indoor first, then outdoor.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import CallLine from '../components/CallLine.astro';
+import d from '../content/pages/event-spaces.json';
+import { plain, facts } from '../lib/text';
+import { picture } from '../lib/photos';
+const where = 'src/content/pages/event-spaces.json';
+const files = import.meta.glob<Record<string, any>>('../content/pages/*.json', { eager: true, import: 'default' });
+const venues = Object.entries(files).filter(([, v]) => v.venue).map(([f, v]) => ({ href: `/${f.replace(/^.*\/|\.json$/g, '')}`, ...v.venue }))
+  .sort((a, b) => a.order - b.order);
+const kinds = [...new Set(venues.map((v) => v.kind))];
+const rows = await Promise.all(venues.map(async (v) => ({ ...v, img: await picture({ src: v.photo, alt: v.photoAlt, sizes: '(min-width: 832px) 22vw, 90vw', where: `src/content/pages${v.href}.json`, max: 800 }) })));
+const gardens = await picture({ src: '/photos/sister-blandina-gardens-statue.webp', alt: 'The bronze statue of Sister Blandina before a wall of plaques.', sizes: '(min-width: 832px) 22vw, 90vw', where, max: 800 });
+---
+<Base title={d.title} description={d.description}>
+  <PageHead heading={d.heading} lead={d.lead} photo={d.photo} photoAlt={d.photoAlt} where={where} />
+  <section class="field" aria-label="Event spaces">
+    <div class="grid">
+      {kinds.map((k) => (
+        <>
+          <h2 class="month">{k}</h2>
+          <ul class="spaces">
+            {rows.filter((v) => v.kind === k).map((v) => (
+              <li><a href={v.href}><Fragment set:html={v.img} /><h3>{v.name}</h3><span class="size">{v.capacity}</span></a></li>
+            ))}
+            {k === kinds[kinds.length - 1] && (
+              <li><a href="/sister-blandina-gardens"><Fragment set:html={gardens} /><h3>Sister Blandina Wellness Gardens</h3><span class="size" set:html={plain(facts(d.gardensText, where))} /></a></li>
+            )}
+          </ul>
+        </>
+      ))}
+    </div>
+  </section>
+  <div class="sections"></div>
+  <CallLine text={d.call} where={where} />
+</Base>

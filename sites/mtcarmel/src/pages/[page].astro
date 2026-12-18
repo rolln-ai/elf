@@ -1,0 +1,35 @@
+---
+// Every page whose words are one JSON file in src/content/pages with the
+// common shape: heading, lead, photo, body, and a closing call. The pages with
+// their own layouts (home, Our Team, Event Spaces, Sponsorship, Newsletter, the
+// Event Calendar, and Wellness Programs) have their own files.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Sections from '../components/Sections.astro';
+import CallLine from '../components/CallLine.astro';
+import Live from '../components/Live.astro';
+import { plain } from '../lib/text';
+
+const OWN = new Set(['home', 'our-team', 'event-spaces', 'sponsorship-opportunities', 'newsletter', 'event-calendar', 'wellness-programs']);
+export async function getStaticPaths() {
+  const OWN = new Set(['home', 'our-team', 'event-spaces', 'sponsorship-opportunities', 'newsletter', 'event-calendar', 'wellness-programs']);
+  const files = import.meta.glob<Record<string, any>>('../content/pages/*.json', { eager: true, import: 'default' });
+  return Object.entries(files).map(([f, d]) => ({ params: { page: f.replace(/^.*\/|\.json$/g, '') }, props: { d } })).filter((p) => !OWN.has(p.params.page));
+}
+const { d } = Astro.props;
+const slug = Astro.params.page;
+const where = `src/content/pages/${slug}.json`;
+void OWN;
+---
+<Base title={d.title} description={d.description}>
+  <PageHead heading={d.heading} lead={d.lead} photo={d.photo} photoAlt={d.photoAlt} caption={d.caption} actions={d.actions} where={where} />
+  <hr class="rule" />
+  <Sections body={d.body} where={where} />
+  {d.quotes && (
+    <section class="quotes"><div class="grid">
+      {d.quotes.map((q: { quote: string; who: string }) => <blockquote><p set:html={`“${plain(q.quote)}”`} /><footer>{q.who}</footer></blockquote>)}
+    </div></section>
+  )}
+  {d.live && <section class="call-line"><div class="grid"><p><Live name={d.live.name} label={d.live.label} page={`/${slug}`} /></p></div></section>}
+  {d.call && <CallLine text={d.call} where={where} />}
+</Base>

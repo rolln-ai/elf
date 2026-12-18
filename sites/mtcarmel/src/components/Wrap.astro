@@ -4,8 +4,8 @@
 import { picture } from '../lib/photos';
 interface Props { big: { src: string; alt: string }; small: { src: string; alt: string }; where: string }
 const { big, small, where } = Astro.props;
-const one = await picture({ ...big, sizes: '(min-width: 832px) 40vw, 80vw', where });
-const two = await picture({ ...small, sizes: '(min-width: 832px) 22vw, 44vw', where });
+const one = await picture({ ...big, sizes: '(min-width: 832px) 40vw, 80vw', where, max: 1200 });
+const two = await picture({ ...small, sizes: '(min-width: 832px) 22vw, 44vw', where, max: 800 });
 ---
 <div class="garden">
   <svg class="gift-trim" viewBox="-650 0 1300 620" preserveAspectRatio="none" aria-hidden="true">

@@ -18,6 +18,7 @@
 // this check from "pnpm build" at cutover (HANDOFF.md, "Removing noindex").
 //   node scripts/check-words.mjs            (exit 1 on any finding)
 //   node scripts/check-words.mjs --dashes   also prints each dash set as other punctuation
+//   node scripts/check-words.mjs --caps     also prints each line set in sentence case from capitals
 import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'yaml';
@@ -77,7 +78,7 @@ function near(words, c) {
   const runs = w.slice(3).map((_, i) => w.slice(i, i + 4).join(' '));
   return runs.filter((r) => c.runs.has(r)).length / runs.length;
 }
-const dashes = new Map();
+const dashes = new Map(), caps = new Map();
 /** null when Mt. Carmel wrote it; otherwise the nearest thing they wrote. */
 function differs(line, url, heading) {
   const { words } = split(line);
@@ -90,17 +91,22 @@ function differs(line, url, heading) {
   for (const c of close ? own : [...own, ...crawl.filter((c) => c.url !== url)]) {
     next: for (const i of c.at.get(words[0].word.toLowerCase()) ?? []) {
       let why = null;
-      const swaps = [];
+      const swaps = [], cased = [];
       for (let k = 0; k < words.length; k++) {
         const mine = words[k], theirs = c.words[i + k];
         if (!theirs || mine.word.toLowerCase() !== theirs.word.toLowerCase()) continue next;
         // A word the old site set in capitals, and the first word of a line, may change case.
         const recased = (/\p{Lu}/u.test(theirs.word) && theirs.word === theirs.word.toUpperCase()) || k === 0;
+        if (mine.word !== theirs.word && /\p{Lu}{2}/u.test(theirs.word) && theirs.word === theirs.word.toUpperCase()) cased.push(k);
         if (!heading && !recased && mine.word !== theirs.word) why ??= `"${mine.word}" for "${theirs.word}"`;
         if (k < words.length - 1 && theirs.after.includes('~') && !mine.after.includes('~')) swaps.push(`${mine.word}${mine.after} ${words[k + 1].word}`);
         if (k < words.length - 1 && mine.after !== theirs.after && !theirs.after.includes('~') && !(heading && /^[()]*$/.test(mine.after + theirs.after))) why ??= `"${mine.word}${mine.after} ${words[k + 1].word}" for "${theirs.word}${theirs.after} ${c.words[i + k + 1]?.word}"`;
       }
-      if (!why) { for (const d of swaps) dashes.set(`${url} ${d}`, [url, d]); return null; }
+      if (!why) {
+        for (const d of swaps) dashes.set(`${url} ${d}`, [url, d]);
+        if (cased.length) caps.set(`${url} ${line}`, [url, c.words.slice(i, i + words.length).map((x) => x.word).join(' '), words.map((x) => x.word).join(' ')]);
+        return null;
+      }
       best ??= why;
     }
   }
@@ -161,6 +167,7 @@ for (const x of [site.mission, site.hours, ...site.contacts.map((c) => c.role)])
 for (const x of [site.gardens.open, site.gardens.season, ...site.gardens.hours, site.gardens.weather, site.gardens.notice]) look(x, '/sister-blandina-wellness-gardens', 'settings/site.json');
 fields(giving, '/sponsorship-opportunities', 'settings/giving.json');
 if (process.argv.includes('--dashes')) for (const [u, d] of dashes.values()) console.log(`  ${u}: ${d}`);
+if (process.argv.includes('--caps')) for (const [u, a, b] of caps.values()) console.log(`  ${u} | ${a} | ${b}`);
 for (const b of bad) console.log(`check-words: ${b.where}: ${b.why}\n    ${b.text}`);
 for (const [l, v] of listed) if (!v.used) { bad.push(l); console.log(`check-words: ${OK} lists a line no page uses: "${l.slice(0, 90)}"`); }
 console.log(`check-words: ${n} lines compared with the crawl of mtcarmelcenter.org, ${listed.size - labels} listed in ${OK}, ${bad.length} problem(s)`);

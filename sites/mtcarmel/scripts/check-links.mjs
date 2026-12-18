@@ -1,13 +1,13 @@
 // Checks the built site, page by page:
 //   - every internal link and image is a page or file in the build, is not an
 //     address routing.json redirects or one that is gone, and a page's address
-//     has no slash at the end (as elsistemacolorado.org writes its own);
+//     has no slash at the end (as mtcarmelcenter.org writes its own);
 //   - every #anchor exists on the page it points to;
 //   - every outside address is https, and is one src/lib/link-hosts.json
 //     allows there; every Donate button and form link goes to its own one
 //     address, and every page has a Donate button; each of the seven fixed links
 //     is on its own page and goes to its one address; every email is at
-//     elsistemacolorado.org, and every phone link is a plain US number;
+//     mtcarmelcenter.org, and every phone link is a plain US number;
 //   - no page holds a form, and no page loads a script, frame, image, or
 //     style from another site.
 //   node scripts/check-links.mjs [--hosts]      (exit 1 on any finding)

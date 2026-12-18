@@ -20,6 +20,7 @@ const BRANCH = process.env.DAY_BRANCH || 't3/day-18-mtcarmel';
 
 // Display order and the models asked for, including any that did not deliver.
 const ROSTER = [
+  { key: 'blend', model: 'Claude Opus 5.5, combining all five', optional: true },
   { key: 'opus', model: 'Claude Opus 5.5' },
   { key: 'fable', model: 'Claude Fable 5.2' },
   { key: 'gpt', model: 'GPT-6.3 Astra' },

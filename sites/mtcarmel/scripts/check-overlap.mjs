@@ -1,5 +1,5 @@
-// No drawing or photo makes words hard to read. The burst, the 300 strokes, and
-// the instruments are drawings, so axe and check-focus cannot see one that has
+// No drawing or photo makes words hard to read. The dancers' loops, the hem,
+// and the ribbon are drawings, so axe and check-focus cannot see one that has
 // slipped under or over a line of text. For every line of text in
 // <main>, this takes a picture of the page with the words made invisible and
 // measures the real pixels behind each line against the text's color: at least
@@ -21,7 +21,8 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
     const out = [], walk = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) {
       const t = walk.currentNode, el = t.parentElement;
-      if (!t.data.trim() || el.closest('script, style, svg, .sr-only, [hidden]') || !el.getClientRects().length) continue;
+      // The inside of a closed <details> still reports boxes in Chrome, though nothing shows.
+      if (!t.data.trim() || el.closest('script, style, svg, .sr, [hidden]') || (el.closest('details:not([open])') && !el.closest('summary')) || !el.getClientRects().length) continue;
       const c = getComputedStyle(el), range = document.createRange();
       if (c.visibility === 'hidden') continue;
       range.selectNodeContents(t);

@@ -21,7 +21,7 @@ const SPACING = '* { line-height: 1.5 !important; letter-spacing: .12em !importa
 const run = input([320, 390, 768, 1024, 1440]);
 
 // Things that sit outside the viewport on purpose.
-const SKIP = '.skip, [aria-hidden="true"], [aria-hidden="true"] *, .sr-only, .sr-only *, svg, svg *';
+const SKIP = '.skip, .levels thead, .levels thead *, [aria-hidden="true"], [aria-hidden="true"] *, .sr, .sr *, svg, svg *';
 
 const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
   if (spacing) await page.addStyleTag({ content: SPACING });
@@ -48,7 +48,7 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
           continue;
         }
         // 3. A box that clips or scrolls its content, and the content is wider than it.
-        if (cs.overflowX !== 'visible' && !el.querySelector('.burst, .inst, .wide') && el.scrollWidth > el.clientWidth + 1 && text) {
+        if (cs.overflowX !== 'visible' && !el.matches('.opening, .gift, .dance, .garden, .hemmed, body, main') && !el.querySelector('.trim, .gift-trim, .loops') && el.scrollWidth > el.clientWidth + 1 && text) {
           out.push(`${name(el)} clips its content: ${el.scrollWidth} wide in ${el.clientWidth}`);
         }
       }

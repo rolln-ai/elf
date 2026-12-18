@@ -1,51 +1,84 @@
-// Checks, in a browser, that an event leaves the page once it is over, with no
-// rebuild, and that the phone menu works from the keyboard. The clock is set
-// with ?date=, which public/js/site.js honors on preview hosts only.
-//   node scripts/check-dates.mjs [base-url]      (default http://localhost:41162)
-// For every event still to come it loads the Calendar and the home page an hour
-// before the event ends and the day after. An event with a page of its own then
-// joins the past events. With none left, the home page's list is gone and the
+// Checks, in a browser, that dated things leave the page once they are over,
+// with no rebuild, and that the phone menu works from the keyboard. The clock
+// is set with ?date=, which public/js/site.js honors on preview hosts only.
+//   node scripts/check-dates.mjs [base-url]
+// For every event still to come it loads the Event Calendar an hour before the
+// event ends and the day after, and its own page both times: before, the call
+// to register shows; after, "This event has ended." does instead. The home
+// page shows at most five dates, one per program, none of them over. Wellness
+// Programs drops a program after its last date. With every event over, the
 // Calendar shows its own line. The browser is set to Tokyo time on purpose:
-// Denver time decides.
+// Trinidad (Denver) time decides.
 import fs from 'node:fs';
 import yaml from 'yaml';
 import { input, launch } from './lib/browser.mjs';
 const { base } = input([390]);
 let bad = 0, n = 0;
 const check = (ok, what) => { n++; if (!ok) { bad++; console.log('FAIL ' + what); } };
-const events = fs.readdirSync('src/content/events').filter((f) => f.endsWith('.md')).map((f) => yaml.parse(fs.readFileSync(`src/content/events/${f}`, 'utf8').split('---')[1])).filter((e) => e.end > new Date(Date.now() + 864e5).toISOString().slice(0, 16));
+const read = (dir) => fs.readdirSync(`src/content/${dir}`).filter((f) => f.endsWith('.md')).map((f) => ({ id: f.slice(0, -3), ...yaml.parse(fs.readFileSync(`src/content/${dir}/${f}`, 'utf8').split('---')[1]) }));
+const programs = Object.fromEntries(read('programs').map((p) => [p.id, p]));
+const all = read('events');
+const soon = new Date(Date.now() + 864e5).toISOString().slice(0, 16);
+const events = all.filter((e) => e.end > soon);
+// The weekly classes are in the strip at the top, not in the Calendar's rows.
+const dated = events.filter((e) => !programs[e.program]?.weekly);
 const day = (stamp, add) => { const d = new Date(`${stamp.slice(0, 10)}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + add); return d.toISOString().slice(0, 10); };
+const before = (e) => { const hour = +e.end.slice(11, 13); return hour ? `${e.end.slice(0, 11)}${String(hour - 1).padStart(2, '0')}:00` : `${day(e.end, -1)}T23:00`; };
 const browser = await launch();
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, timezoneId: 'Asia/Tokyo' });
 const page = await ctx.newPage();
-const look = async (path, date) => {
-  await page.goto(`${base}${path}?date=${date}`, { waitUntil: 'load' });
-  return page.evaluate(() => {
-    const seen = (el) => !!el && el.getClientRects().length > 0;
-    const titles = (box) => [...box.querySelectorAll('[data-event]')].filter(seen).map((e) => e.querySelector('a').textContent.trim());
-    const list = document.querySelector('.dates[data-events]'), past = document.querySelector('section[data-events]');
-    return { titles: titles(list), list: seen(list), none: [...document.querySelectorAll('[data-none]')].filter(seen).map((e) => e.getAttribute('href') ?? 'line'), past: past ? titles(past) : [] };
-  });
+const seen = () => {
+  const shows = (el) => !!el && el.getClientRects().length > 0;
+  const rows = [...document.querySelectorAll('[data-events] [data-event]')].filter(shows);
+  return {
+    ids: rows.map((r) => (r.querySelector('a[href^="/event-calendar/"]') ?? r.querySelector('a'))?.getAttribute('href')),
+    programs: rows.map((r) => r.dataset.program),
+    names: rows.map((r) => r.querySelector('h2, .name')?.textContent.trim()),
+    none: [...document.querySelectorAll('.cal-none')].some(shows),
+    call: [...document.querySelectorAll('.event [data-until]')].some(shows),
+    ended: [...document.querySelectorAll('.event .ended')].some(shows),
+  };
 };
-const CAL = '/concerts-events';
-for (const e of events) for (const path of [CAL, ...(e.home ? ['/'] : [])]) {
-  const hour = +e.end.slice(11, 13);
-  const before = hour ? `${e.end.slice(0, 11)}${String(hour - 1).padStart(2, '0')}:00` : `${day(e.end, -1)}T23:00`;
-  const then = await look(path, before), later = await look(path, day(e.end, 1));
-  check(then.titles.includes(e.title), `${path}: an hour before it ends, "${e.title}" should show`);
-  check(!later.titles.includes(e.title), `${path}: the day after, "${e.title}" should be gone`);
-  if (path === CAL) check(!then.none.length, `${path}: an hour before "${e.title}" ends, the line for an empty calendar should not show`);
-  if (path === CAL) check(!then.past.includes(e.title), `${path}: "${e.title}" should not be with the past events before it ends`);
+const look = async (path, date) => { await page.goto(`${base}${path}?date=${date}`, { waitUntil: 'load' }); return page.evaluate(seen); };
+const CAL = '/event-calendar';
+for (const e of events) {
+  const href = `${CAL}/${e.id}`;
+  if (dated.includes(e)) {
+    const then = await look(CAL, before(e)), later = await look(CAL, day(e.end, 1));
+    check(then.ids.includes(href), `${CAL}: an hour before it ends, ${e.id} should show`);
+    check(!later.ids.includes(href), `${CAL}: the day after, ${e.id} should be gone`);
+    check(!then.none, `${CAL}: an hour before ${e.id} ends, the line for an empty calendar should not show`);
+  }
+  const own = await look(href, before(e)), past = await look(href, day(e.end, 1));
+  if (e.call !== false) check(own.call && !own.ended, `${href}: before it ends, the call to register shows`);
+  check(!own.ended, `${href}: before it ends, it does not say it has ended`);
+  check(past.ended && !past.call, `${href}: the day after, it says it has ended and the call to register is gone`);
 }
-const after = day(events.map((e) => e.end).sort().at(-1), 2);
-const none = await look(CAL, after), home = await look('/', after);
-check(!none.titles.length && !none.list && none.none.length === 2 && none.none.some((h) => /zeffy\.com\/.*newsletter-form/.test(h)), 'with no event left, the Calendar should show its own line and the newsletter link');
-check(!home.titles.length && !home.list, "with no event left, the home page's list should be gone");
+// The home page: at most five dates, one per program, none over, on a few days.
+const homeDays = [...new Set(events.map((e) => e.start.slice(0, 10)))].filter((_, i) => i % 9 === 0);
+for (const d of homeDays) {
+  const home = await look('/', `${d}T12:00`);
+  const stamp = `${d}T12:00`;
+  const ends = Object.fromEntries(all.map((e) => [`${CAL}/${e.id}`, e.end]));
+  check(home.ids.length <= 5 && new Set(home.programs).size === home.programs.length && home.ids.every((h) => ends[h] >= stamp), `/ on ${d}: ${home.ids.length} dates, one per program, none over`);
+}
+// Wellness Programs: a program leaves after its last date.
+for (const [id, p] of Object.entries(programs)) {
+  const dates = all.filter((e) => e.program === id).map((e) => e.end).sort();
+  if (!dates.length || dates.at(-1) <= soon) continue;
+  const last = dates.at(-1);
+  const then = await look('/wellness-programs', before({ end: last })), later = await look('/wellness-programs', day(last, 1));
+  check(then.names.includes(p.name), `/wellness-programs: before its last date ends, "${p.name}" shows`);
+  check(!later.names.includes(p.name), `/wellness-programs: the day after its last date, "${p.name}" is gone`);
+}
+const after = day(all.filter((e) => !programs[e.program]?.weekly).map((e) => e.end).sort().at(-1), 2);
+const none = await look(CAL, after);
+check(!none.ids.length && none.none, 'with no event left, the Calendar shows its own line');
 
-// ?date= must never work on ESC's own domain.
+// ?date= must never work on Mt. Carmel's own domain.
 const m = fs.readFileSync('public/js/site.js', 'utf8').match(/var PREVIEW = (\/.*\/i?)\.test\(location\.hostname\)/);
 const re = m && new Function(`return ${m[1]}`)();
-check(!!re && ['elsistema.elf.rolln.ai', 'elf-elsistema.vercel.app', 'localhost'].every((h) => re.test(h)) && ['elsistemacolorado.org', 'www.elsistemacolorado.org', 'elsistemacolorado.org.evil.example', 'elf.rolln.ai.evil.example'].every((h) => !re.test(h)), '?date= must work on preview hosts only');
+check(!!re && ['mtcarmel.elf.rolln.ai', 'elf-mtcarmel.vercel.app', 'localhost'].every((h) => re.test(h)) && ['mtcarmelcenter.org', 'www.mtcarmelcenter.org', 'mtcarmelcenter.org.evil.example', 'elf.rolln.ai.evil.example'].every((h) => !re.test(h)), '?date= works on preview hosts only');
 
 // The phone menu, from the keyboard.
 for (const width of [390, 880]) {
@@ -59,21 +92,22 @@ for (const width of [390, 880]) {
   check(await open(), `@${width}: Enter opens the menu`);
   check((await p.evaluate(() => [...document.querySelectorAll('.menu a')].filter((a) => { const b = a.getBoundingClientRect(); return b.height >= 48 && b.left >= 0 && b.right <= innerWidth && a.scrollWidth <= a.clientWidth + 1; }).length)) >= 9, `@${width}: the open menu shows its links, each big enough to press`);
   await p.keyboard.press('Tab');
-  check(await p.evaluate(() => !!document.activeElement.closest('.menu nav')), `@${width}: Tab moves into the open menu`);
+  check(await p.evaluate(() => !!document.activeElement.closest('.menu') && !document.activeElement.matches('summary')), `@${width}: Tab moves into the open menu`);
   await p.keyboard.press('Escape');
   check(!(await open()) && await p.evaluate(() => document.activeElement.matches('.menu summary')), `@${width}: Escape closes the menu and puts focus back on its button`);
   await phone.close();
 }
-// Without JavaScript the menu still opens, and every event still shows with its date.
+// Without JavaScript the menu still opens, and the Calendar still lists every date it was built with.
 {
   const plain = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
   const p = await plain.newPage();
   await p.goto(`${base}/`, { waitUntil: 'load' });
   await p.locator('.menu summary').click();
   check((await p.locator('.menu a:visible').count()) >= 9, 'with no JavaScript the menu opens and its links show');
-  check((await p.locator('.dates [data-event]:visible').count()) === events.filter((e) => e.home).length, 'with no JavaScript the home page shows its events');
+  await p.goto(`${base}${CAL}`, { waitUntil: 'load' });
+  check((await p.locator('.rows-wrap [data-event]:visible').count()) >= dated.length, 'with no JavaScript the Calendar shows its dates');
   await plain.close();
 }
 await browser.close();
-console.log(bad ? `check-dates: ${bad} problem(s) in ${n} checks` : `check-dates: ${n} checks pass. ${events.length} events leave the page by date, and the menu works from the keyboard and without JavaScript`);
+console.log(bad ? `check-dates: ${bad} problem(s) in ${n} checks` : `check-dates: ${n} checks pass. ${events.length} events leave the Calendar and turn to "ended" on their own pages by date, the home page keeps to five, programs leave after their last date, and the menu works from the keyboard and without JavaScript`);
 process.exit(bad ? 1 : 0);

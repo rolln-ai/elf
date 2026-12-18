@@ -1,4 +1,4 @@
-// Donate and Enroll are always one tap away. On every page, and on the 404 page,
+// Donate and the main line, (719) 845-4838, are always one tap away. On every page, and on the 404 page,
 // this scrolls from the top to the bottom in steps and looks for both, each on
 // screen and not under anything: in the header on a wide screen, in the bar at
 // the foot of the screen on a phone. Under 900px each is at least 44 by 48 px.
@@ -8,7 +8,7 @@
 import { each, input, MISSING } from './lib/browser.mjs';
 const run = input([390, 320, 768, 1024, 1280, 1440]);
 run.paths = [...new Set([...run.paths, MISSING])];
-const want = { Donate: '.acts .btn, .dock .btn', Enroll: '.acts .link, .dock .link' };
+const want = { Donate: 'header .give, .dock a[href*="donorsnap"]', '(719) 845-4838': 'header .call, .dock .register' };
 let stops = 0;
 const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
   const r = await page.evaluate(async (want) => {
@@ -33,5 +33,5 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
   stops += r.n;
   return Object.entries(r.without).map(([what, at]) => `no ${what} on screen at ${at.join(', ')} px`);
 });
-console.log(bad ? `check-call: ${bad} problem(s)` : `check-call: Donate and Enroll are on screen and can be pressed at all ${stops} scroll stops on ${run.paths.length} pages at ${run.widths.join(', ')}`);
+console.log(bad ? `check-call: ${bad} problem(s)` : `check-call: Donate and (719) 845-4838 are on screen and can be pressed at all ${stops} scroll stops on ${run.paths.length} pages at ${run.widths.join(', ')}`);
 process.exit(bad ? 1 : 0);

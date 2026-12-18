@@ -27,7 +27,7 @@ const bodies = new Map((await getCollection('programs')).map((p) => [p.id, p.bod
       <div class="program-list" data-events>
         {list.map((p) => (
           <article data-event data-until={p.dates[p.dates.length - 1].end}>
-            <h3>{p.name}</h3>
+            <h2>{p.name}</h2>
             <p class="when"><b set:html={plain(schedule(p.schedule)).replace(/\n/g, '<br>')} />{[p.room, p.cost].filter(Boolean).join(' · ')}</p>
             <div class="about">
               {p.summary && <p set:html={plain(p.summary.replace(/\s*\|\s*/g, '. '))} />}

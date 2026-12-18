@@ -36,7 +36,7 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
         if (c.justifySelf === 'end' ? !ends.some((e) => near(e, right)) : !starts.some((s) => near(s, left))) out.push(`${name(g)} > ${name(it)}: ${c.justifySelf === 'end' ? `right ${right.toFixed(1)}` : `left ${left.toFixed(1)}`} is off the column lines`);
       }
     }
-    const logo = document.querySelector('.logo').getBoundingClientRect();
+    const logo = document.querySelector('header .brand').getBoundingClientRect();
     n++;
     if (first && !near(logo.left, first[0])) out.push(`the logo starts at ${logo.left.toFixed(1)}, off the page edge`);
     return { out, n };

@@ -24,10 +24,10 @@ const gardens = await picture({ src: '/photos/sister-blandina-gardens-statue.web
           <h2 class="month">{k}</h2>
           <ul class="spaces">
             {rows.filter((v) => v.kind === k).map((v) => (
-              <li><a href={v.href}><Fragment set:html={v.img} /><h3>{v.name}</h3><span class="size">{v.capacity}</span></a></li>
+              <li><a href={v.href}><Fragment set:html={v.img} /><h3>{v.name}</h3><p class="size">{v.capacity}</p></a></li>
             ))}
             {k === kinds[kinds.length - 1] && (
-              <li><a href="/sister-blandina-gardens"><Fragment set:html={gardens} /><h3>Sister Blandina Wellness Gardens</h3><span class="size" set:html={plain(facts(d.gardensText, where))} /></a></li>
+              <li><a href="/sister-blandina-gardens"><Fragment set:html={gardens} /><h3>Sister Blandina Wellness Gardens</h3><p class="size" set:html={plain(facts(d.gardensText, where))} /></a></li>
             )}
           </ul>
         </>

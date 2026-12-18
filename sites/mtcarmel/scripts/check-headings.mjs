@@ -18,14 +18,14 @@ let checked = 0;
 const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
   const { out, n } = await page.evaluate(async () => {
     const out = [], follow = [];
-    const shown = (el) => el.getClientRects().length > 0 && !el.closest('.sr-only, figcaption');
+    const shown = (el) => el.getClientRects().length > 0 && !el.closest('.sr, figcaption');
     const heads = [...document.querySelectorAll('main h1, main h2, main h3, main h4')].filter(shown);
     const h1 = document.querySelectorAll('h1').length;
     if (h1 !== 1) out.push(`${h1} h1 headings`);
     let level = 1;
     for (const h of document.querySelectorAll('h1, h2, h3, h4')) { const l = +h.tagName[1]; if (l > level + 1) out.push(`"${h.textContent.trim().slice(0, 40)}" skips from h${level} to h${l}`); level = l; }
     // every box of words, photos, and controls in <main>
-    const boxes = [...document.querySelectorAll('main p, main li, main dt, main dd, main th, main td, main figure, main img, main h1, main h2, main h3, main h4, main .btn, main .link')].filter(shown).map((el) => ({ el, b: el.getBoundingClientRect() }));
+    const boxes = [...document.querySelectorAll('main p, main li, main dt, main dd, main th, main td, main figure, main img, main h1, main h2, main h3, main h4, main .button, main a.row, main .more, main h2 + a, main h3 + a, main a.tel')].filter(shown).map((el) => ({ el, b: el.getBoundingClientRect() }));
     for (const h of heads) {
       const r = h.getBoundingClientRect(), text = h.textContent.trim().replace(/\s+/g, ' ').slice(0, 44);
       const others = boxes.filter(({ el }) => el !== h && !h.contains(el) && !el.contains(h));
@@ -35,9 +35,9 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
       // beside: what shares the heading's section and starts on its line
       const group = h.closest('li, section, .grid') ?? document.querySelector('main');
       const side = others.filter(({ el, b }) => group.contains(el) && (b.left >= r.right - 2 || b.right <= r.left + 2) && b.top < r.bottom + 40);
-      if (!side.length) { if (gap !== Infinity || h.tagName !== 'H1') if (!h.closest('.three')) out.push(`"${text}": nothing for ${gap === Infinity ? 'the rest of the page' : `${Math.round(gap)}px`} under it and nothing beside it`); continue; }
+      if (!side.length) { if (gap !== Infinity || h.tagName !== 'H1') out.push(`"${text}": nothing for ${gap === Infinity ? 'the rest of the page' : `${Math.round(gap)}px`} under it and nothing beside it`); continue; }
       const end = Math.min(under ? under.b.top : Infinity, Math.max(...others.filter(({ el }) => group.contains(el)).map(({ b }) => b.bottom)));
-      if (end - r.bottom > 340 && !h.closest('.title')) follow.push({ h, from: r.top + scrollY, end: end + scrollY, says: `"${text}": ${Math.round(end - r.bottom)}px of empty paper under it` });
+      if (end - r.bottom > 340 && !h.closest('.page-head')) follow.push({ h, from: r.top + scrollY, end: end + scrollY, says: `"${text}": ${Math.round(end - r.bottom)}px of empty paper under it` });
     }
     // a heading with a long run of words beside it goes down the page with them
     for (const { h, from, end, says } of follow) {
@@ -57,7 +57,7 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
       const lines = new Map();
       while (walk.nextNode()) {
         const t = walk.currentNode;
-        if (t.parentElement.closest('.sr-only') || t.parentElement.closest('p, li') !== p) continue;
+        if (t.parentElement.closest('.sr') || t.parentElement.closest('p, li') !== p) continue;
         for (let i = 0; i < t.length; i++) { range.setStart(t, i); range.setEnd(t, i + 1); const b = range.getClientRects()[0]; if (b) { const k = Math.round(b.bottom / 8); lines.set(k, (lines.get(k) ?? 0) + 1); } }
       }
       const most = Math.max(0, ...lines.values());

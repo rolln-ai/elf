@@ -1,58 +1,49 @@
-# Skirt Green
+# The Ribbon Hem, completed
 
-Concept `blend`, by Claude Opus 5.5, made after the five-model round. Elf Days, Day 18, Mt. Carmel Wellness & Community Center, Trinidad, Colorado.
+Concept `blend`, by Claude Opus 5.5, built on GPT's concept (`../gpt/`). Elf Days, Day 18, Mt. Carmel Wellness & Community Center, Trinidad, Colorado.
 
 ## How it got here
 
-Haydn asked for one page that takes the best of the five and is both visually interesting and clean to read. It took three passes:
+Haydn asked for one page that takes the best of the five. It took four passes:
+1. **Layered all five concepts' motifs:** messy.
+2. **Stripped everything out:** plain.
+3. **One new color idea:** not chosen.
+4. **This version.** Haydn asked to go back to GPT's concept as the base.
 
-1. **"Hem and Lamplight" layered all five concepts' motifs:** cut-out dancers, ribbon swooshes, lit lamps in the type, and circle crops. Haydn said it was messy and AI sloppy.
-2. **"Bulletin" stripped all of that out:** paper, small photos, and polite type. Haydn said it was plain and boring.
-3. **This version** keeps Bulletin's clean structure and adds back one idea, pushed hard: big type and committed color.
+GPT's look is unchanged:
+- the cut-out folklórico dancers and ribbon loops
+- the striped hem that sweeps as the calendar rises
+- the navy calendar with gold dates
+- the aerial photo of the campus
+- the gold giving section with the ribbon around the garden and brick photos
 
-## The idea
+Both scroll motions are GPT's own: the hem sweep and the ribbon wrap.
 
-The girl's skirt in the folklórico photo is a bright green. The page opens on a solid field of that green, `#7FB86A`, sampled from the skirt's highlights and close to Mt. Carmel's own logo green. The photo sits beside the field at full height, so the skirt runs straight into it. A flat strip of the skirt's ribbon trim (gold, red, navy, and mint) hems the opening once. After that, each section commits to one solid color from the logo:
-- navy for classes and events
-- paper for places and history
-- gold for giving
-- ink for the footer
+## What was added, in GPT's styles
 
-No section uses more than one ground, and no motif repeats.
+GPT's page was the most distinctive in the round, but it left out several things the others covered. These were added without any new motif:
 
-## What each concept contributed
+| Added | From | How it's set |
+| --- | --- | --- |
+| Every week: Zumba, Qi Gong, Yoga | Opus and Fable | A three-column strip in the calendar's own type sizes and mint rules, above the dated rows. The Zumba "starts again January 4" note hides after that date. |
+| Rest Gathering for Caregivers (Feb 12) and Diabetes Education (Mar 12 and 13) | Opus, Gemini, Muse | Two more rows in GPT's calendar. Diabetes Education replaces a dated Yoga row that duplicated the weekly class. The list now lasts into March, and every row hides once its event ends. |
+| Gardens and venues, with their own numbers | Fable | A third column in GPT's directory, between Visit and Health services. Sister Blandina Wellness Gardens has (719) 845-4873, and the venues have Noreen Perri at (719) 845-4875. |
+| History: 1907, 2006, 2007, and the roof photo | Gemini and Fable | Set like the calendar, with big navy years on ruled rows and one photograph. |
+| "Your contribution will be put to good use right here at home." with Donate | Fable | Leads GPT's gift section, above Legacy Bricks. |
+| The Enterprise Zone tax credit line | Gemini | A small line under Legacy Bricks. |
+| A footer that says who answers which number | Gemini | Classes, Giving, and Venues numbers beside the logo. |
 
-- **GPT:** people lead the page; the hem idea, here reduced to one flat strip; and dated events that hide themselves after they end.
-- **Fable:** the directory that gives each place its own phone number.
-- **Opus and Fable:** the plain weekly class list.
-- **Gemini:** three big dates for the history, the Enterprise Zone line, and a footer that says who answers which number.
-- **Muse:** restraint.
-
-## Type and scale
-
-- **Type is Mt. Carmel's own pairing.** Jost stands in for Futura PT and Alegreya for Calluna.
-- **Big where it counts:**
-  - The h1 reaches 86 px.
-  - The event dates are 40 px gold on navy, readable across a room.
-  - The history years are 96 px.
-  - Section heads run up to 76 px.
-- **Small sizes:** body text is 20 px, and nothing is under 17 px.
-
-## Motion
-
-There is one motion. In the history section, the 2006 photo of the collapsed roof gives way to the church today as the section scrolls past, using a CSS scroll-driven clip on a named view timeline. On desktop the photos stay pinned beside the years. With reduced motion, or in browsers without scroll timelines, the two photos sit side by side.
+The heading now always reads "Classes and events," because the section holds weekly classes as well as dated events.
 
 ## Checks
 
 `node sites/mtcarmel/concepts/blend/tools/check.mjs` passes:
 - no horizontal scroll at six widths, from 1440 to 320
 - no text under 17 px and no outside requests
-- 441 visible words at 1440 and 435 on phones
-- one h1 and alt text on every image
-- 48 px tap targets, except links inside a sentence (WCAG 2.5.8's inline exception)
-- AA contrast for every text pair, the lowest being mint on navy at 5.14:1
-- dated rows hide on schedule
+- one h1, alt text on every image, and 48 px tap targets
+- AA contrast for every text pair
+- dated rows and notes hide on schedule
 
-`screens/shoot.mjs` saves the four screenshots, taken with reduced motion.
+`screens/shoot.mjs` saves the four screenshots. GPT's own README in `../gpt/README.md` covers the palette, grid, and motion.
 
 All copy is from mtcarmelcenter.org, lightly cut.

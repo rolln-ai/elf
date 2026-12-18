@@ -21,7 +21,7 @@ The URL map has 4,119 rows: 164 kept at their old addresses (143 pages and 21 PD
 | `src/styles/` | `site.css` holds the palette, the grid, the first screen, and both motions. `inner.css` is every other page |
 | `public/js/site.js` | The menu, and classes that leave the page when they end, Trinidad time |
 | `public/s/` | The 21 PDFs, at their old addresses |
-| `src/lib/link-hosts.json`, `src/lib/links.ts` | Where a link may go. Donate is pinned to DonorSnap, and three links to Mt. Carmel's live form pages are fixed |
+| `src/lib/link-hosts.json`, `src/lib/links.ts` | Where a link may go. Donate is pinned to DonorSnap, the Legacy Brick store to its one address at all four placements, and three links to Mt. Carmel’s live form pages are fixed |
 | `docs/url-map.csv` | Every old address and what it is here. `pnpm redirects` writes the redirect into `routing.json` from it |
 | `routing.json` | Every header rule and redirect. `pnpm build` writes them into the finished output, ahead of the 410s |
 | `docs/words-ok.txt`, `docs/labels-ok.txt`, `docs/copy-check-ok.txt` | The few lines and labels that differ from Mt. Carmel's, each with its reason |

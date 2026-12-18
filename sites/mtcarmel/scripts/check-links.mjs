@@ -76,6 +76,9 @@ for (const f of files) {
   if (/<form\b/i.test(html)) bad.push(`the page holds a form  ${where}`);
   if (/<(iframe|embed|object)\b/i.test(html)) bad.push(`the page embeds another site  ${where}`);
   for (const m of html.matchAll(/<link\b[^>]*\shref="(https?:[^"]*)"[^>]*>/g)) if (!/rel="canonical"/.test(m[0])) bad.push(`outside file loaded by the page: ${m[1]}  ${where}`);
+  // Every phone number a visitor can read is a tel: link, so a tap calls it (design review D12, D13).
+  const text = html.replace(/<head[\s\S]*?<\/head>|<script[\s\S]*?<\/script>|<a\b[^>]*href="tel:[^"]*"[^>]*>[\s\S]*?<\/a>/g, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ');
+  for (const m of text.matchAll(/\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/g)) bad.push(`the phone number ${m[0]} is not a tel: link  ${where}`);
 }
 for (const r of cfg.redirects || []) {
   if (/^https:/.test(r.destination)) continue;
@@ -97,5 +100,5 @@ for (const f of files.filter((f) => !/^(admin|gone|home)\b|^404/.test(f))) {
 }
 for (const b of [...new Set(bad)]) console.log('check-links: ' + b);
 if (process.argv.includes('--hosts')) for (const [h, c] of [...hosts].sort()) console.log(`  ${h}: ${c}`);
-console.log(`check-links: ${files.length} pages, ${n} internal links, ${ext} outside addresses on ${hosts.size} hosts, no forms and nothing embedded, ${Object.keys(fixed).length} fixed links in place, ${placed} Legacy Brick links at ${pinned.bricks} and none elsewhere, ${new Set(bad).size} problem(s)`);
+console.log(`check-links: ${files.length} pages, ${n} internal links, ${ext} outside addresses on ${hosts.size} hosts, no forms and nothing embedded, every phone number a tel: link, ${Object.keys(fixed).length} fixed links in place, ${placed} Legacy Brick links at ${pinned.bricks} and none elsewhere, ${new Set(bad).size} problem(s)`);
 process.exit(bad.length ? 1 : 0);

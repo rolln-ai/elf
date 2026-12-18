@@ -148,6 +148,7 @@ Do these in order, before mtcarmelcenter.org points at this site.
 - **The editor's shell is public.** Anyone can open `/admin` on the preview, with its settings file and its script, so you can look. Sign-in is off, both sign-in addresses answer 503, and nothing can be saved. On your own domain, protect `/admin` first (step 6 of "Own the CMS and auth").
 - **Every answer from this site carries `noindex, nofollow`.** A plain `http://` address answers with a 308 to `https://` from Vercel, with no robots header, and the page it leads to has both.
 - **`?date=2027-01-21`** on a preview address shows the site as it will look on that day, so you can watch classes leave. It does nothing on your own domain.
+- **The editor's source map is blocked.** `/admin/decap/decap-cms.js.map` answers 403 with `X-Robots-Tag: noindex` only, from Vercel's own block, and no map is served. Every page and file this site serves carries both `noindex, nofollow`.
 - **A single deployment's own long address** (`elf-mtcarmel-...-rolln.vercel.app`) shows Vercel's team sign-in. That is Vercel's page, not this site's.
 
 ## Forms, embeds, and outside links
@@ -161,12 +162,12 @@ Nothing on the preview posts anywhere, and nothing from another site is embedded
 | Newsletter sign-up (Newsletter, About) | A link to your live Newsletter page | The same: a sign-up you own, or a mailto: link |
 | Sponsorship "Ready to give?" form | A link to your live Sponsorship page, beside Ashley DiPaola's phone and email | The same |
 | Google Map (About, Contact) | The address as a link to Google Maps | Nothing to do |
-| Legacy Bricks store (thatsmybrick.com) | A link in the gift section and on Ways to Support | Nothing to do |
-| Beacon issues: 15 PDFs on your site and 14 on a SharePoint | One list at `/newsletter`, newest first. The PDFs are at their old addresses | See "Suggested edits" about the December 2025 issue |
+| Legacy Bricks store (thatsmybrick.com) | Four links (the gift section on Home and Emily's Garden, and two on Ways to Support), all to the one address `https://www.thatsmybrick.com/mtchwcc/`, pinned in `src/lib/link-hosts.json`. The build stops if any of the four is missing, changed, or points anywhere else | If the store's address changes, change it there |
+| Beacon issues: 15 PDFs on your site, 13 on a SharePoint, and one in a personal OneDrive | One list at `/newsletter`, newest first. The PDFs are at their old addresses. The December 2025 issue is listed as available from your live Newsletter page, since its only link is in a personal OneDrive | Upload the December 2025 issue with the others, then give it that address in Settings |
 | Salud clinic site (Physical and Dental Health) | A link out | Nothing to do |
 | Sister Blandina brochure and support levels | The same PDFs at the same addresses | Nothing to do |
 | Veterans Service Center | A link out, now `https://` | Nothing to do |
-| GoTo Meeting link and dial-in for the 2022 EPA open house (`/epa-grant-application`) | Dropped, since the meeting is over. The notice, its date, and its PDFs are kept | |
+| GoTo Meeting link and dial-in for the 2022 EPA open house (`/epa-grant-application`) | Dropped, since the meeting is over. The notice, its date, and its PDFs are kept. The saved copy of your page in `docs/crawl/` has the link and access code redacted too, and the build refuses meeting links and dial-in codes | |
 | WeddingRule badge (Weddings) | Dropped | |
 | Google Form RSVP for the 2021 grand opening | Gone with its page (410) | |
 | Facebook | A link in the footer | Nothing to do |
@@ -193,10 +194,10 @@ Haydn's path to this design is in `concepts/blend/README.md`. First, every conce
 - **Layout.** One 12-column grid, at most 81rem wide, on every page.
 - **Motion.** Two, both tied to the scroll, both CSS only, and no words ever move. The hem sweeps into its finished shape on the home page, the Event Calendar, and Wellness Programs. The ribbon wraps the gift on the home page, Ways to Support, and Emily's Garden. With reduced motion, or in a browser without scroll timelines, each stands finished.
 
-**Added from the other concepts:** the Every week strip (Opus and Fable), the extra calendar rows (Opus, Gemini, and Muse), Gardens and venues (Fable), the 1907, 2006, and 2007 history with the roof photo (Gemini and Fable), the gift heading (Fable), the Enterprise Zone line (Gemini), and the footer phones (Gemini). Each is set in GPT's own styles.
+**Added from the other concepts:** the Every week strip (Opus and Fable), the extra calendar rows (Opus, Gemini, and Muse), the home directory's Event venues column (Fable), the 1907, 2006, and 2007 history with the roof photo (Gemini and Fable), the gift heading (Fable), the Enterprise Zone line (Gemini), and the footer phones (Gemini). Each is set in GPT's own styles.
 
-- **The header** has the logo, a calendar button, Donate at every width, and the menu. On phones, a dock at the foot of the screen holds the call line and Donate.
-- **The footer** gives each phone its job: classes (4838), giving, sponsorship, and catering (4877, Ashley DiPaola), venues (4875), and the downtown gardens (4873).
+- **The header** has the logo, the classes line ("Classes (719) 845-4838"), Donate, a calendar button, and the menu. On phones, a dock at the foot of the screen holds the same classes line and Donate, so Donate is on screen at every width.
+- **The footer** gives each of its three phones a job: classes (4838, Carla Segotta), giving, sponsorship, and catering (4877, Ashley DiPaola), and venues (4875, Noreen Perri). The downtown gardens' line (4873) is on the home page and the garden pages.
 
 ## Suggested edits
 
@@ -221,16 +222,27 @@ Your words are here as you wrote them. These are for you to decide.
 ### Out of date
 
 - **Food Boxes** was last changed in 2021. It is out of the menu here. Confirm the program still runs, or let the page go.
-- **The December 2025 Beacon** links to a personal OneDrive folder, not a shared link like the other issues. It may stop working, or ask readers to sign in. Upload it with the others.
+- **The December 2025 Beacon** links to a file in a staff member's personal OneDrive, not a shared link like the other issues, and its address shows the account and folder names. This site leaves that link out and says the issue is on your live Newsletter page. Upload it with the others, and take the OneDrive link off your page.
 - **"Happy Holidays!"** fills December 21 to 26. If the center is closed December 27 to 31 too, those days had no page among the ones read. Add them in Events.
 - **About 530 events** in your sitemap changed during 2026 but were not among the pages read. They answer "gone" here. If any of them is still to come, add it in Events.
 - **The 2022 EPA notice** is kept, without the meeting link and dial-in for its November 2022 open house. Take the page down if it is finished.
+- **The 2022 meeting's access code** is still on your EPA page. If that GoTo meeting or its code is still in use, retire it.
+
+### Privacy in your files
+
+- **13 Beacon issues** link to a SharePoint shared file. Confirm each is meant to be public to anyone with the link, and read-only.
+- **Your PDFs** carry Windows profile paths (local usernames and temporary file names) in their alternative text and notes: 23 in eleven Beacon issues and the Holy Trinity cleanup alternatives report. This site serves your PDFs byte for byte as your site does (their SHA-256 hashes are in `docs/pdf-fetch-log.txt`). Re-export them without those paths, and this site will take the new files at the same addresses.
+- **The Beacon PDFs** hold 30 links to a Constant Contact editor page, and the August 2022 issue has a mailing redirect through `r20.rs6.net`. Remove the editor links and the redirect from the public copies, and check future issues for them.
+- **The Enterprise Zone paragraph** on Ways to Support asks donors to write the last four digits of their Social Security number, or their EIN, in the memo line of a check, where anyone who handles the check can read it. Confirm that is still the process, and consider a private way to give it. This site keeps your words as written.
 
 ### Spelling and typing, left as you wrote it
 
 - "Emily’ Decorative Plants" on Emily's Garden. Probably "Emily’s".
 - "Noraml Hours of Operation" in the old home page's gardens notice. It is not on this site.
-- "ADMINSTRATIVE ASSISTANT" on Our Team. This was the one change: it is spelled out here, because its capitals were reset anyway.
+- "ADMINSTRATIVE ASSISTANT" on Our Team. Probably "Administrative". It is set here in sentence case, spelled as you spell it.
+- "advertising for mt. Carmel" in the Platinum sponsorship benefit. Probably "Mt. Carmel".
+- "Visit The Event Calendar" on Sister Blandina Gardens. Probably "the".
+- "for seniors, youth and everyone in between" on the home page. This one was changed here: the line has an Oxford comma, "youth, and everyone", which came with the approved design.
 
 ### Text that was changed
 

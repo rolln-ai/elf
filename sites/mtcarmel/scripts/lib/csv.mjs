@@ -9,7 +9,13 @@ export const sourceOf = (old) => `${esc(old.replace(/\/$/, ''))}{/}?`;
 /** Build-output routes that answer 410 for every 410 row, with or without the slash, a few dozen addresses to a route. */
 export const goneRoutes = (rows) => {
   const paths = rows.filter((r) => r.status === '410').map((r) => r.old.replace(/^\/|\/$/g, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  const out = [];
-  for (let i = 0; i < paths.length; i += 40) out.push({ src: `^/(?:${paths.slice(i, i + 40).join('|')})/?$`, status: 410, dest: '/gone/index.html', headers: { 'Cache-Control': 'public, max-age=3600' } });
-  return out;
+  // Vercel refuses a route src over 4096 characters, so each route takes as many paths as fit in 3900.
+  const groups = [[]];
+  let size = 0;
+  for (const p of paths) {
+    if (size + p.length + 1 > 3900 && groups.at(-1).length) { groups.push([]); size = 0; }
+    groups.at(-1).push(p);
+    size += p.length + 1;
+  }
+  return groups.filter((g) => g.length).map((g) => ({ src: `^/(?:${g.join('|')})/?$`, status: 410, dest: '/gone/index.html', headers: { 'Cache-Control': 'public, max-age=3600' } }));
 };

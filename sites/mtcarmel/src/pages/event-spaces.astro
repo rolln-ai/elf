@@ -1,11 +1,13 @@
 ---
 // Event Spaces: each venue a navy row, like the calendar's, with its photo,
 // its name, and its size in its own page's words; indoor first, then outdoor.
+// The photo and name go to the venue's page; the size sits beside them, so a
+// phone number in it can be a link of its own.
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import CallLine from '../components/CallLine.astro';
 import d from '../content/pages/event-spaces.json';
-import { plain, facts } from '../lib/text';
+import { line } from '../lib/text';
 import { picture } from '../lib/photos';
 const where = 'src/content/pages/event-spaces.json';
 const files = import.meta.glob<Record<string, any>>('../content/pages/*.json', { eager: true, import: 'default' });
@@ -24,10 +26,10 @@ const gardens = await picture({ src: '/photos/sister-blandina-gardens-statue.web
           <h2 class="month">{k}</h2>
           <ul class="spaces">
             {rows.filter((v) => v.kind === k).map((v) => (
-              <li><a href={v.href}><Fragment set:html={v.img} /><h3>{v.name}</h3><p class="size">{v.capacity}</p></a></li>
+              <li><a href={v.href}><Fragment set:html={v.img} /><h3>{v.name}</h3></a><p class="size">{v.capacity}</p></li>
             ))}
             {k === kinds[kinds.length - 1] && (
-              <li><a href="/sister-blandina-gardens"><Fragment set:html={gardens} /><h3>Sister Blandina Wellness Gardens</h3><p class="size" set:html={plain(facts(d.gardensText, where))} /></a></li>
+              <li><a href="/sister-blandina-gardens"><Fragment set:html={gardens} /><h3>Sister Blandina Wellness Gardens</h3></a><p class="size" set:html={line(d.gardensText, where)} /></li>
             )}
           </ul>
         </>

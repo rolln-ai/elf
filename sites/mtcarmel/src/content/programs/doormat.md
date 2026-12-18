@@ -4,7 +4,7 @@ short: ""
 order: 12
 weekly: false
 summary: "Supplies provided | Registration is required"
-schedule: "Thursday | January 28th | 5:15-6:45 pm"
+schedule: "Thursday | January 28th | 5:15 to 6:45 pm"
 room: "Garden Room"
 instructor: ""
 cost: "Free class"

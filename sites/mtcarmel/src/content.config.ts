@@ -27,6 +27,10 @@ const events = defineCollection({
     phone: z.union([phone, z.literal('').transform(() => '719-845-4838')]).default('719-845-4838'),
     // false for a date with nothing to register for (Happy Holidays!, a free movie)
     call: z.boolean().default(true),
+    // When it is full, Mt. Carmel's own words for it ("Class is full!"), and the
+    // line to call instead of registering ("Contact Sam McDonald ... to be added to the waiting list.").
+    full: z.string().default(''),
+    waitlist: z.string().default(''),
   }).strict().refine((e) => e.end >= e.start, 'the event ends before it starts'),
 });
 // What the dates of one class or event share: its entry on Wellness Programs.

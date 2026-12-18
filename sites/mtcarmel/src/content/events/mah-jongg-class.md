@@ -7,6 +7,8 @@ room: "Emily’s Café"
 instructor: ""
 cost: "Free class"
 phone: "719-845-4873"
+full: "Class is full!"
+waitlist: "Contact Sam McDonald at 719-845-4873 or smcdonald@mc-wcc.org to be added to the waiting list."
 ---
 Please plan to attend both days | All ages welcome
 
@@ -17,7 +19,5 @@ Emily’s Café
 Mt. Carmel Wellness & Community Center
 
 911 Robinson Ave., Trinidad, CO 81082
-
-Class is full! Contact Sam McDonald at 719-845-4873 or smcdonald@mc-wcc.org to be added to the waiting list.
 
 Free class. Donations are greatly appreciated.

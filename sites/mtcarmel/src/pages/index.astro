@@ -7,14 +7,18 @@ import Gift from '../components/Gift.astro';
 import Weekly from '../components/Weekly.astro';
 import home from '../content/pages/home.json';
 import { site, tel, shown, contact } from '../lib/site';
+import { line } from '../lib/text';
 import { picture } from '../lib/photos';
-import { upcoming, firstOfEach } from '../lib/events';
+import { upcoming, firstOfEach, runs } from '../lib/events';
 import { monthDay, weekdayName, hours, fullDate } from '../lib/when';
 import dancers from '../assets/brand/folklorico-dancers.webp';
 import { getImage } from 'astro:assets';
 
 const W = 'src/content/pages/home.json';
-const dated = (await upcoming()).filter((e) => !e.programData?.weekly);
+// The home rows are things to come to: a run of days whose pages say nothing (Happy Holidays!) stays on the calendar.
+const listed = (await upcoming()).filter((e) => !e.programData?.weekly);
+const quiet = new Set(runs(listed).filter((r) => r.events.length > 1 && !r.events.some((x) => x.page)).flatMap((r) => r.events));
+const dated = listed.filter((e) => !quiet.has(e));
 const first = firstOfEach(dated, home.eventsShown);
 const dance = await getImage({ src: dancers, width: 1431, format: 'webp', quality: 80 });
 const campus = await picture({ src: '/photos/campus-aerial.webp', alt: home.campusAlt, sizes: '100vw', where: W });
@@ -73,12 +77,12 @@ const g = site.gardens;
             <summary>
               <time datetime={e.start.slice(0, 10)}>{monthDay(e.start)}</time>
               <span class="name">{e.title}</span>
-              <span class="when">{weekdayName(e.start)}, <Fragment set:html={hours(e.start, e.end).replace(/ (am|pm)/g, '&nbsp;$1')} />{(e.cost || e.room) && <span>{[e.cost, e.room].filter(Boolean).join(' · ')}</span>}</span>
+              <span class="when">{weekdayName(e.start)}, <Fragment set:html={hours(e.start, e.end).replace(/ (am|pm)/g, '&nbsp;$1')} />{(e.cost || e.room) && <span>{[e.cost, e.room].filter(Boolean).join(' · ')}</span>}{e.full && <span class="soon">{e.full}</span>}</span>
             </summary>
             <div class="info">
               {e.programData?.summary && <p>{e.programData.summary.replace(/\s*\|\s*/g, '. ')}</p>}
               <p>{fullDate(e.start)}</p>
-              {e.call && <a href={tel(e.phone)}>Call {shown(e.phone)} to register</a>}
+              {e.full ? e.waitlist && <p class="wait" set:html={line(e.waitlist, `src/content/events/${e.id}.md`)} /> : e.call && <a href={tel(e.phone)}>Call {shown(e.phone)} to register</a>}
               <a href={e.href}>{e.title}</a>
             </div>
           </details>

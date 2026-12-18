@@ -1,10 +1,12 @@
 ---
-// A page's Markdown body as sections: each "## " heading starts one, the words
-// sit in a 60 to 75 character column, and its pictures sit beside them.
-import { sections } from '../lib/md';
-interface Props { body?: string; where: string }
+// A page's Markdown body as sections: each "## " heading starts one, the
+// heading sits above, the words in columns 1 to 8, and the section's pictures
+// beside them in 9 to 12. A section of pictures alone is a gallery.
+import { sections, type Section } from '../lib/md';
+import Gallery from './Gallery.astro';
+interface Props { body?: string; list?: Section[]; where: string }
 const { body = '', where } = Astro.props;
-const list = body.trim() ? await sections(body, where) : [];
+const list = Astro.props.list ?? (body.trim() ? await sections(body, where) : []);
 ---
 {list.length > 0 && (
   <div class="sections">
@@ -14,11 +16,11 @@ const list = body.trim() ? await sections(body, where) : [];
         <section class:list={['grid section', { 'photos-only': !words, wide: !s.figures.length }]} id={s.id} aria-labelledby={s.id ? `${s.id}-h` : undefined}>
           {s.heading && <h2 id={`${s.id}-h`} set:html={s.heading} />}
           {words && <div class="prose" set:html={words} />}
-          {s.figures.length > 0 && (
-            <div class:list={['figures', { many: s.figures.length > 1 && !!words }]}>
-              {s.figures.map((f) => <figure><Fragment set:html={f.html} />{f.caption && <figcaption set:html={f.caption} />}</figure>)}
-            </div>
-          )}
+          {s.figures.length > 0 && (words
+            ? <div class:list={['figures', { many: s.figures.length > 1 }]}>
+                {s.figures.map((f) => <figure><Fragment set:html={f.html} />{f.caption && <figcaption set:html={f.caption} />}</figure>)}
+              </div>
+            : <Gallery figures={s.figures} />)}
         </section>
       );
     })}

@@ -166,6 +166,15 @@ for (const dir of ['events', 'people', 'programs']) for (const f of fs.readdirSy
 for (const x of [site.mission, site.hours, ...site.contacts.map((c) => c.role)]) look(x, '/contact', 'settings/site.json');
 for (const x of [site.gardens.open, site.gardens.season, ...site.gardens.hours, site.gardens.weather, site.gardens.notice]) look(x, '/sister-blandina-wellness-gardens', 'settings/site.json');
 fields(giving, '/sponsorship-opportunities', 'settings/giving.json');
+// A time range is written with "to" (5:30 to 8:00 pm): a hyphen breaks the line
+// mid-range, and the range reads as one thing (design review D3).
+const HYPHEN_TIME = /\b\d{1,2}(?::\d{2})?\s?(?:[ap]\.?m\.?)?\s?[-–]\s?\d{1,2}:\d{2}(?!\d)/i;
+for (const f of fs.readdirSync('src/content', { recursive: true }).filter((f) => /\.(json|md)$/.test(f)).sort()) {
+  for (const [i, l] of fs.readFileSync(`src/content/${f}`, 'utf8').split('\n').entries()) {
+    const m = HYPHEN_TIME.exec(l.replace(/\(?\d{3}\)?[ -]\d{3}-\d{4}/g, ' '));
+    if (m) bad.push({ where: `${f}:${i + 1}`, text: m[0], why: 'a time range with a hyphen: write it with "to" (5:30 to 8:00 pm) and list it in docs/copy-changes.md' });
+  }
+}
 if (process.argv.includes('--dashes')) for (const [u, d] of dashes.values()) console.log(`  ${u}: ${d}`);
 if (process.argv.includes('--caps')) for (const [u, a, b] of caps.values()) console.log(`  ${u} | ${a} | ${b}`);
 for (const b of bad) console.log(`check-words: ${b.where}: ${b.why}\n    ${b.text}`);

@@ -12,7 +12,7 @@ Taught by Samantha Montoya
 
 For ages 9-18
 
-Starting January 13, 2027 | 5:30-8:00 pm
+Starting January 13, 2027 | 5:30 to 8:00 pm
 
 Ziccardi Hall | Mt. Carmel Wellness & Community Center | 911 Robinson Ave., Trinidad, CO
 

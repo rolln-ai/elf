@@ -7,7 +7,7 @@ import { picture, photo } from './photos';
 import { reader, facts } from './text.ts';
 export { line, facts, slug, plain } from './text.ts';
 
-export interface Figure { html: string; ratio: number; width: number; caption?: string }
+export interface Figure { src: string; html: string; ratio: number; width: number; caption?: string }
 export interface Section { id?: string; heading?: string; html: string; figures: Figure[] }
 
 const onlyImage = (t: Token): Tokens.Image[] | null => {
@@ -20,7 +20,7 @@ export async function figure(src: string, alt: string, caption: string | undefin
   if (!alt?.trim()) throw new Error(`${where}: the picture ${src} needs a description.`);
   const img = photo(src, where);
   const { md } = reader(where);
-  return { html: await picture({ src, alt, sizes, where, max: 1600 }), ratio: img.width / img.height, width: img.width, caption: caption ? (md.parseInline(caption) as string) : undefined };
+  return { src, html: await picture({ src, alt, sizes, where, max: 1600 }), ratio: img.width / img.height, width: img.width, caption: caption ? (md.parseInline(caption) as string) : undefined };
 }
 
 // A link that is a whole line of its own, not a word in a sentence, gets room to be pressed.

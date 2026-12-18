@@ -216,17 +216,22 @@ time, .name { font-weight: 570; letter-spacing: -.022em; font-size: clamp(1.55re
 time { grid-column: span 2; color: var(--gold); }
 .name { grid-column: span 6; padding-right: 1rem; }
 .when { grid-column: span 3; font-weight: 430; }
-.when span { display: block; margin-top: .34em; color: var(--mint); }
+.when > span { display: block; margin-top: .34em; color: var(--mint); }
+.when > span.soon { color: var(--gold); }
 .info { padding: 0 8.333% 2rem 16.666%; }
 .info p { margin: 0 0 .5em; }
 .info a { color: var(--gold); margin-right: 1.5rem; }
+.info .wait a { min-height: 0; display: inline; margin: 0; text-decoration: underline; }
+.info .wait a.tel { display: inline-flex; min-height: 48px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .all { grid-column: 1/-1; margin-top: 1.5rem; justify-self: start; }
 
 /* Every week: the standing classes, set as one strip above the dated rows. */
 .weekly {
   grid-column: 1/-1;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  /* As many columns as classes left this week, so none stands empty. */
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 2rem;
   margin: clamp(2.5rem, 4vw, 4rem) 0 0;
   padding: 0;
@@ -234,6 +239,8 @@ time { grid-column: span 2; color: var(--gold); }
 }
 .weekly li { border-top: 2px solid var(--mint); padding-top: 1rem; color: var(--mint); }
 .weekly b { display: block; color: white; font-weight: 570; letter-spacing: -.022em; font-size: clamp(1.55rem, 2.36vw, 2.4rem); line-height: 1.16; margin-bottom: .2rem; }
+.weekly b a { color: white; min-height: 0; gap: .3em; }
+.weekly b .icon { color: var(--gold); width: .8em; height: .8em; }
 .soon { display: block; color: var(--gold); }
 .weekly + .agenda { margin-top: clamp(2.5rem, 4vw, 4rem); }
 
@@ -312,7 +319,8 @@ footer nav { flex-wrap: wrap; row-gap: 0; }
   max-width: 58ch;
   font-size: 1.0625rem;
 }
-.note a { margin-right: 1.1rem; }
+/* Its links sit in the sentence, as words do. */
+.note a { display: inline; min-height: 0; text-decoration: underline; }
 
 @media (max-width: 73rem) {
   .menu > div { grid-template-columns: repeat(2, 1fr); }
@@ -369,7 +377,7 @@ footer nav { flex-wrap: wrap; row-gap: 0; }
   .program h2, .more:not(.all), .office, #places, #health, .garden, .appeal, footer .brand, footer nav, .phones, .story h2, .years, .story figure { grid-column: 1/-1; }
   .story figure { grid-row: auto; margin-top: 2rem; }
   .years { padding-right: 0; }
-  .weekly { grid-template-columns: 1fr; gap: 1.25rem; }
+  .weekly { grid-auto-flow: row; grid-template-columns: 1fr; gap: 1.25rem; }
   .office, #places { padding-right: 0; }
   .program h2, .agenda .name { text-wrap: pretty; }
   .more:not(.all) { justify-self: start; margin-top: 1rem; }
@@ -386,7 +394,6 @@ footer nav { flex-wrap: wrap; row-gap: 0; }
   .garden picture + picture img { border-width: .4rem; }
   footer .brand { width: 12rem; }
   footer nav { justify-content: start; }
-  .note a { display: flex; width: fit-content; max-width: 100%; margin-right: 0; }
 }
 @media (min-width: 43.01rem) and (max-width: 52rem) {
   header .brand { grid-column: 1/4; }

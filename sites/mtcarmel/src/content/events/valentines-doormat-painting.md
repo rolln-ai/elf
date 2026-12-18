@@ -8,7 +8,7 @@ instructor: ""
 cost: "Free class"
 phone: "719-845-4873"
 ---
-Thursday | January 28th | 5:15-6:45 pm
+Thursday | January 28th | 5:15 to 6:45 pm
 
 Garden Room | Mt. Carmel Wellness & Community Center | 911 Robinson Ave., Trinidad, CO 81082
 

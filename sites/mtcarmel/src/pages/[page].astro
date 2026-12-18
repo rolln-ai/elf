@@ -3,13 +3,19 @@
 // common shape: heading, lead, photo, body, and a closing call. The pages with
 // their own layouts (home, Our Team, Event Spaces, Sponsorship, Newsletter, the
 // Event Calendar, and Wellness Programs) have their own files.
+//
+// A venue's page (one with a row on Event Spaces) is set like Event Spaces and
+// the calendar: its size in gold and its lists on a navy band, then its
+// photographs at a size that shows the room, then Noreen Perri's gold call line.
 import Base from '../layouts/Base.astro';
 import Gift from '../components/Gift.astro';
 import PageHead from '../components/PageHead.astro';
 import Sections from '../components/Sections.astro';
+import Gallery from '../components/Gallery.astro';
 import CallLine from '../components/CallLine.astro';
 import Live from '../components/Live.astro';
 import { plain } from '../lib/text';
+import { sections } from '../lib/md';
 import { site, shown } from '../lib/site';
 
 const OWN = new Set(['home', 'our-team', 'event-spaces', 'sponsorship-opportunities', 'newsletter', 'event-calendar', 'wellness-programs']);
@@ -24,11 +30,44 @@ const where = `src/content/pages/${slug}.json`;
 void OWN;
 // Salud's own number first on its two pages, in the words of Mt. Carmel's home page.
 const salud = ({ 'physical-health': site.salud.clinic, 'dental-health': site.salud.dental } as Record<string, { name: string; phone: string }>)[slug];
+
+// A venue: a section that is a short list or a line or two goes on the band; the
+// photographs, less the one at the head, go to the gallery; longer words stay on paper.
+const venue = d.venue;
+const parts = venue ? await sections(d.body ?? '', where) : [];
+const text = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const short = (html: string) => /^\s*(<(ul|ol|p)\b[\s\S]*?<\/\2>\s*)+$/.test(html) && !/<a\b/.test(html) && (/^\s*<(ul|ol)\b/.test(html) || text(html).length < 240);
+const facts = parts.filter((s) => s.heading && s.html.trim() && short(s.html));
+const words = parts.filter((s) => !facts.includes(s) && s.html.trim()).map((s) => ({ ...s, figures: [] }));
+const figures = parts.flatMap((s) => s.figures).filter((f, i, all) => f.src !== d.photo && all.findIndex((x) => x.src === f.src) === i);
+// The size, unless the band already says it (the Chapel's kinds of events, Legacy Hall's seating).
+const said = facts.map((s) => text(s.html).toLowerCase()).join(' ');
+const size = venue && !venue.capacity.split(/,\s*/).every((p: string) => said.includes(p.toLowerCase())) ? venue.capacity : '';
 ---
 <Base title={d.title} description={d.description}>
   <PageHead heading={d.heading} lead={d.lead} photo={d.photo} photoAlt={d.photoAlt} caption={d.caption} actions={d.actions} call={salud && `${salud.name}: ${shown(salud.phone)}`} where={where} />
-  <hr class="rule" />
-  <Sections body={d.body} where={where} />
+  {venue ? (
+    <>
+      <section class="field venue-facts" aria-label={venue.name}>
+        <div class="grid">
+          {size && <p class="size">{size}</p>}
+          {facts.map((s) => (
+            <div class="fact">
+              <h2 id={s.id} set:html={s.heading} />
+              <div class="prose" set:html={s.html} />
+            </div>
+          ))}
+        </div>
+      </section>
+      {figures.length > 0 && <section class="photos" aria-label={`Photos of ${venue.name}`}><div class="grid"><Gallery figures={figures} /></div></section>}
+      <Sections list={words} where={where} />
+    </>
+  ) : (
+    <>
+      <hr class="rule" />
+      <Sections body={d.body} where={where} />
+    </>
+  )}
   {d.quotes && (
     <section class="quotes"><div class="grid">
       {d.quotes.map((q: { quote: string; who: string }) => <blockquote><p set:html={`“${plain(q.quote)}”`} /><footer>{q.who}</footer></blockquote>)}

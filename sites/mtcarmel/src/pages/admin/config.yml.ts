@@ -129,6 +129,8 @@ export const GET: APIRoute = async ({ site }) => {
           maybe('room', 'Room'), maybe('instructor', 'Instructor'), cost,
           maybe('phone', 'Phone to register (left empty, it is 719-845-4838)', { pattern: PHONE }),
           { name: 'call', label: 'Show “Call to register”', widget: 'boolean', default: true, required: false },
+          maybe('full', 'Full: Mt. Carmel’s own words when no spots are left (Class is full!)'),
+          maybe('waitlist', 'Waiting list: the line shown in place of “Call to register” while it is full', { widget: 'text' }),
           { name: 'body', label: 'About the event', required: false, ...BODY, editor_components: [] },
         ],
       },

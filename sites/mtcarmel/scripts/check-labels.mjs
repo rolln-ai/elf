@@ -20,7 +20,7 @@ const strip = (s) => s.replace(/<span class="sr">[\s\S]*?<\/span>/g, '').replace
 const parts = (s) => s.replace(/<span class="sr">[\s\S]*?<\/span>/g, '').replace(/<span class="nb">([^<]*)<\/span>/g, '$1').split(/<\/?(?:span|p|h[1-6]|small|div|a)\b[^>]*>/).map(strip).filter(Boolean);
 // Event titles, places, people, dates, amounts, phones, and emails are data, not labels.
 const people = fs.readdirSync('src/content/people').map((f) => flat(fs.readFileSync(`src/content/people/${f}`, 'utf8').match(/^name: "?(.*?)"?$/m)[1]));
-const data = (s) => people.includes(flat(s)) || /@|^(Call )?[\d() .-]+( to register)?$/.test(s) || /^([A-Z][a-z]+day, )?[A-Z][a-z]+ \d/.test(s) || /^(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day, \d/.test(ent(s)) || titles.includes(flat(s));
+const data = (s) => people.includes(flat(s)) || /@|^(Call )?[\d() .-]+( to register)?$/.test(s) || /^([A-Z][a-z]+day, )?[A-Z][a-z]+ \d/.test(s) || /^(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day, \d/.test(ent(s)) || /^(\d{1,2}:\d{2}|noon)( [ap]m)? to (\d{1,2}:\d{2}|noon)( [ap]m)?$/.test(ent(s)) || titles.includes(flat(s));
 const fine = (s) => data(s) || ok.has(flat(s)) || crawl.includes(` ${flat(s)} `);
 // A label that joins two ("Free class · Garden Room"), or a line of sentences, passes when each piece does.
 const pieces = (s) => ent(s).split(/ · |(?<=[.!?])\s+(?=[A-Z])/).every(fine);

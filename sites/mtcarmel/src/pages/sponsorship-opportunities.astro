@@ -1,7 +1,8 @@
 ---
 // Sponsorship Opportunities: the six levels as a real table on navy (it
 // stacks into rows on phones). The "Ready to give?" form is not copied: Ashley
-// DiPaola's line and a link to the same form on the live page take its place.
+// DiPaola's line and a link to the same form on the live page (its one button)
+// take its place, with Donate as a link beside it.
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Live from '../components/Live.astro';
@@ -35,7 +36,8 @@ const where = 'src/content/pages/sponsorship-opportunities.json';
     <h2 id="give-h">{d.giveHeading}</h2>
     <div class="prose">
       <p set:html={line(d.giveText, where)} />
-      <p><a class="button" href={site.links.donate}>Donate</a> <Live name={d.live.name} label={d.live.label} page="/sponsorship-opportunities" /></p>
+      <p><Live name={d.live.name} label={d.live.label} page="/sponsorship-opportunities" /></p>
+      <p><a class="alone" href={site.links.donate}>Donate</a></p>
     </div>
   </section>
 </Base>

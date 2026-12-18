@@ -1,6 +1,7 @@
 ---
 // The 404 page and the page for an address that is gone: the hem under the
-// heading, and the ways on. Nothing is drawn over the words.
+// heading, and the ways on: the gold call is the one button, and Home and the
+// Event Calendar are links. Nothing is drawn over the words.
 import { site, tel, shown } from '../lib/site';
 interface Props { heading: string; text?: string }
 const { heading, text } = Astro.props;
@@ -10,11 +11,8 @@ const { heading, text } = Astro.props;
     <div class="lead">
       <h1>{heading}</h1>
       {text && <p>{text}</p>}
-      <p class="ways">
-        <a class="button" href="/">Home</a>
-        <a class="button" href="/event-calendar">Event Calendar</a>
-        <a class="button register" href={tel(site.register)}>Call {shown(site.register)}</a>
-      </p>
+      <p class="ways"><a class="button register" href={tel(site.register)}>Call {shown(site.register)}</a></p>
+      <p class="ways"><a href="/">Home</a> <a href="/event-calendar">Event Calendar</a></p>
     </div>
   </div>
 </section>

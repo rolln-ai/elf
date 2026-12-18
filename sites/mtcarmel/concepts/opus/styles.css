@@ -1,0 +1,377 @@
+/* Mt. Carmel, concept "Lamplight" (opus).
+   One container, one column grid: 12 columns from 1024 px, 8 from 768 px, 4 below.
+   Column 1 is the lamp rail on tablet and desktop; content starts on column line 2. */
+
+:root {
+  /* Role tokens: one color, one job. Pairs and ratios are listed in README.md. */
+  --ink: #081B33;          /* body text on light grounds; primary button on light grounds */
+  --dusk: #081B33;         /* ground of the first screen and footer (the sky over the garden at dusk) */
+  --heading: #2C3691;      /* section heads on light grounds (logo navy) */
+  --navy: #2C3691;         /* ground of Ways to Support */
+  --garden: #3B7645;       /* ground of the Gardens; underlines and tags on light grounds */
+  --lamp: #F8C683;         /* lit globes and the primary button on dark grounds (logo gold) */
+  --sand: #F4ECDE;         /* main light ground, from the church's tan sandstone */
+  --paper: #FBF7F0;        /* second light ground */
+  --mist: #C9D3E6;         /* quiet text on dusk */
+  --brick: #BC7D44;        /* herringbone bricks only (logo bronze), decorative */
+  --white: #FFFFFF;
+
+  --pad: clamp(20px, 5vw, 64px);
+  --gap: clamp(16px, 2vw, 28px);
+  --cols: 12;
+  --sec-y: clamp(4.5rem, 3rem + 6vw, 9rem);
+  --display: "Jost", "Futura PT", Futura, "Century Gothic", sans-serif;
+  --serif: "Alegreya", "Calluna", Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; }
+body {
+  margin: 0;
+  background: var(--sand);
+  color: var(--ink);
+  font: 400 1.3125rem/1.55 var(--serif);
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { font-family: var(--display); margin: 0; overflow-wrap: normal; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+
+:focus-visible { outline: 3px solid var(--heading); outline-offset: 3px; border-radius: 4px; }
+.dusk :focus-visible, .navy :focus-visible, .garden :focus-visible { outline-color: var(--lamp); }
+
+.skip {
+  position: absolute; left: 12px; top: -100px; z-index: 20;
+  background: var(--lamp); color: var(--ink); padding: 12px 18px;
+  font: 600 1.125rem var(--display); border-radius: 8px;
+}
+.skip:focus { top: 12px; }
+
+/* ---------- the grid ---------- */
+.wrap {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--pad);
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gap);
+  align-items: start;
+}
+.wrap > * { grid-column: 2 / -1; }
+
+.sec { padding-block: var(--sec-y); }
+.sand { background: var(--sand); }
+.paper { background: var(--paper); }
+.dusk { background: var(--dusk); color: var(--sand); }
+.navy { background: var(--navy); color: var(--white); }
+.garden { background: var(--garden); color: var(--white); }
+
+/* ---------- type ---------- */
+.sec-h {
+  font-weight: 600;
+  font-size: clamp(2.25rem, 1.45rem + 2.4vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--heading);
+  margin-bottom: clamp(1.25rem, 1rem + 1vw, 2rem);
+}
+.dusk .sec-h, .navy .sec-h, .garden .sec-h { color: var(--white); }
+.sub-h {
+  font-weight: 600;
+  font-size: clamp(1.6rem, 1.3rem + 0.8vw, 2.1rem);
+  line-height: 1.15;
+  margin-bottom: 0.75rem;
+}
+.sec-lede { max-width: 34em; margin-bottom: clamp(2rem, 1.5rem + 1.5vw, 3rem); }
+p + p { margin-top: 1em; }
+
+/* ---------- buttons and links ---------- */
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 2rem; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0.7em 1.5em;
+  font: 600 1.1875rem/1.2 var(--display);
+  text-decoration: none; text-align: center;
+  border-radius: 999px; border: 2px solid transparent;
+  transition: background-color .15s ease, color .15s ease;
+}
+.btn-lamp { background: var(--lamp); color: var(--ink); border-color: var(--lamp); }
+.btn-lamp:hover { background: #FFE2B5; border-color: #FFE2B5; }
+.site-head .btn-lamp { border-color: var(--ink); }
+.btn-ink { background: var(--ink); color: var(--sand); border-color: var(--ink); }
+.btn-ink:hover { background: var(--heading); border-color: var(--heading); }
+.btn-big { font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem); min-height: 60px; padding-inline: 1.6em; }
+
+.text-link {
+  display: inline-flex; align-items: center; min-height: 48px;
+  font: 500 1.1875rem/1.3 var(--display);
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px;
+  text-decoration-color: var(--garden);
+}
+.dusk .text-link, .navy .text-link, .garden .text-link { text-decoration-color: var(--lamp); }
+.text-link:hover { text-decoration-thickness: 4px; }
+
+/* ---------- header ---------- */
+.site-head {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--sand);
+  border-bottom: 1px solid rgba(8, 27, 51, 0.18);
+}
+.head-row { align-items: center; min-height: 88px; }
+.head-row > * { grid-column: auto; }
+.brand { grid-column: 1 / 4; display: block; padding-block: 10px; }
+.brand img { width: clamp(150px, 12vw + 40px, 210px); }
+.head-nav { grid-column: 4 / 9; }
+.head-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(14px, 2vw, 30px); }
+.head-nav a {
+  display: inline-flex; align-items: center; min-height: 48px;
+  font: 500 1.125rem var(--display); text-decoration: none;
+}
+.head-nav a:hover { text-decoration: underline; text-decoration-color: var(--garden); text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.head-actions { grid-column: 9 / -1; justify-self: end; display: flex; align-items: center; gap: 22px; }
+.head-link {
+  display: inline-flex; align-items: center; min-height: 48px;
+  font: 500 1.125rem var(--display);
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: var(--garden);
+}
+.head-link .short { display: none; }
+.head-link, .head-actions .btn { white-space: nowrap; }
+.head-actions .btn { min-height: 50px; padding-inline: 1.6em; }
+
+/* ---------- the lamps ---------- */
+/* Each section has one lamp post on column 1, like the posts along Emily's Garden's paths.
+   Its globe lights as the section arrives (motion block at the end); without motion it is simply lit. */
+.lamp {
+  --globe: 46px;
+  --post: rgba(8, 27, 51, 0.82);
+  --globe-off: #E2D9C9;
+  position: absolute;
+  grid-column: auto; grid-row: auto;
+  left: var(--pad);
+  width: calc((100cqi - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  top: 0.35rem;
+  bottom: calc(-1 * var(--sec-y));
+  pointer-events: none;
+}
+.dusk .lamp { --post: #2B3B58; --globe-off: #56627A; }
+.navy .lamp { --post: #1F2770; --globe-off: #6C74B8; }
+.garden .lamp { --post: #24502D; --globe-off: #7FA486; }
+.lamp::before { /* collar */
+  content: ""; position: absolute; left: 50%; top: calc(var(--globe) - 2px);
+  width: 16px; height: 10px; translate: -50% 0; border-radius: 2px;
+  background: var(--post);
+}
+.lamp::after { /* post */
+  content: ""; position: absolute; left: 50%; top: calc(var(--globe) + 6px); bottom: 0;
+  width: 6px; translate: -50% 0; background: var(--post);
+}
+.globe {
+  display: block; width: var(--globe); height: var(--globe); margin-inline: auto;
+  border-radius: 50%;
+  background-color: #FBD9A2;
+  box-shadow: inset -6px -8px 14px #E09A45, 0 0 40px 14px rgba(248, 198, 131, 0.5);
+}
+.sand .globe, .paper .globe { box-shadow: inset -6px -8px 14px #E09A45, 0 0 34px 12px rgba(240, 170, 80, 0.38); }
+
+/* ---------- first screen ---------- */
+.hero { padding-top: clamp(3rem, 1.5rem + 4vw, 6rem); padding-bottom: 0; display: flex; flex-direction: column; }
+.hero .wrap { padding-bottom: clamp(3rem, 2rem + 3vw, 5rem); }
+.hero .lamp { bottom: 0; }
+.hero-h {
+  grid-column: 2 / 12;
+  font-weight: 600;
+  font-size: clamp(2.05rem, 1.1rem + 3.2vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  color: var(--white);
+  max-width: 19em;
+}
+.hero-body { grid-column: 2 / 10; margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); }
+.hero .lede { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); color: var(--sand); }
+.hero .actions { margin-top: 1.5rem; }
+.hero .where { margin-top: 1.25rem; font: 500 1.0625rem var(--display); color: var(--mist); }
+.hero-photo { margin: 0; height: clamp(320px, 46vw, 680px); overflow: clip; }
+.hero-photo picture, .hero-photo img { width: 100%; height: 100%; }
+.hero-photo img { object-fit: cover; object-position: 30% 58%; }
+
+/* ---------- photos that fill their column ---------- */
+.photo { position: relative; margin: 0; min-height: 360px; overflow: clip; border-radius: 6px; align-self: stretch; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 0.6rem 0.9rem; background: rgba(8, 27, 51, 0.86); color: var(--white);
+  font: 500 1rem/1.35 var(--display);
+}
+
+/* ---------- Wellness Programs and events ---------- */
+.rows { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--ink); }
+.row {
+  display: grid; grid-template-columns: 1fr auto; column-gap: 1rem;
+  padding: 1rem 0 1.05rem;
+  border-bottom: 1px solid rgba(8, 27, 51, 0.28);
+}
+.row > * { grid-column: 1; }
+.row-h { font-size: clamp(1.3rem, 1.15rem + 0.4vw, 1.5rem); font-weight: 600; line-height: 1.25; }
+.row-when { font: 400 1.125rem/1.45 var(--display); margin-top: 0.2rem; }
+.row-tag { grid-column: 2; grid-row: 1; align-self: center; font: 600 1rem var(--display); color: var(--garden); white-space: nowrap; }
+.row-date { font: 600 1.0625rem/1.4 var(--display); color: var(--heading); margin-bottom: 0.2rem; }
+.row-note { margin-top: 1.25rem; font: 400 1.125rem/1.5 var(--display); }
+
+#classes .sec-h, #classes .sec-lede { grid-column: 2 / 10; }
+.classes-list { grid-column: 2 / 8; }
+.classes-photo { grid-column: 9 / -1; grid-row: 2; }
+.classes-photo img { object-position: 50% 40%; }
+
+#events .sec-h { grid-column: 2 / -1; }
+.events-photo { grid-column: 2 / 7; grid-row: 2; }
+.events-photo img { object-position: 45% 0%; }
+.events-list { grid-column: 8 / -1; grid-row: 2; }
+
+/* ---------- Ways to Support ---------- */
+.give-photo { grid-column: 2 / 7; grid-row: 1; }
+.give-text { grid-column: 8 / -1; grid-row: 1; }
+.give-text p { max-width: 30em; }
+.bricks-block { margin-top: clamp(2.5rem, 2rem + 2vw, 3.75rem); padding-top: clamp(2rem, 1.5rem + 1.5vw, 3rem); border-top: 2px solid rgba(248, 198, 131, 0.55); }
+.brick-path { grid-column: 2 / -1; grid-row: 2; height: clamp(56px, 4vw + 30px, 84px); margin-top: clamp(3rem, 2rem + 3vw, 5rem); border-radius: 4px; overflow: clip; }
+.brick-path svg { display: block; }
+
+/* ---------- history ---------- */
+.history-text { grid-column: 2 / 8; grid-row: 1; }
+.history-text p { max-width: 32em; }
+.history-photo { grid-column: 9 / -1; grid-row: 1; }
+
+/* ---------- Gardens ---------- */
+.garden { padding-top: 0; }
+.visit-photo { margin: 0 0 var(--sec-y); height: clamp(300px, 42vw, 620px); overflow: clip; }
+.visit-photo picture, .visit-photo img { width: 100%; height: 100%; }
+.visit-photo img { object-fit: cover; object-position: 50% 62%; }
+.visit-h { grid-column: 2 / 10; }
+.visit-text { grid-column: 2 / 8; }
+.visit-facts { grid-column: 9 / -1; grid-row: 2; }
+.visit-facts p + p { margin-top: 0.25rem; }
+.season { font: 600 1.1875rem/1.4 var(--display); }
+
+/* ---------- Campus Services ---------- */
+#venues .sec-h { grid-column: 2 / -1; }
+.venues-photo { grid-column: 2 / 7; grid-row: 2; }
+.venues-text { grid-column: 8 / -1; grid-row: 2; }
+.health { margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem); padding-top: clamp(2rem, 1.5rem + 1.5vw, 2.75rem); border-top: 2px solid rgba(8, 27, 51, 0.3); }
+.phones { list-style: none; margin: 1.25rem 0 0; padding: 0; font: 500 1.125rem/1.4 var(--display); }
+.phones li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1rem; border-bottom: 1px solid rgba(8, 27, 51, 0.28); }
+.phones a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--garden); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+/* ---------- footer ---------- */
+.site-foot .foot-h { grid-column: 2 / -1; }
+.foot-main { grid-column: 2 / 8; font-family: var(--display); font-size: 1.1875rem; }
+.foot-main p + p { margin-top: 0.4rem; }
+.foot-tel { display: inline-flex; min-height: 48px; font: 600 clamp(2rem, 1.5rem + 1.6vw, 3rem)/1.1 var(--display); color: var(--lamp); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.foot-links { grid-column: 9 / -1; list-style: none; margin: 0; padding: 0; font: 500 1.1875rem var(--display); }
+.foot-links a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: underline; text-decoration-color: var(--lamp); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.preview-note { grid-column: 2 / -1; margin-top: clamp(3rem, 2rem + 3vw, 5rem); padding-top: 1.5rem; border-top: 1px solid #2B3B58; font: 400 1rem/1.5 var(--display); color: var(--mist); }
+.preview-note a { text-decoration-color: var(--lamp); text-underline-offset: 4px; }
+
+/* The page links fold away before they crowd the two top actions. */
+@media (max-width: 1199px) {
+  .head-nav { display: none; }
+  .head-actions { grid-column: 4 / -1; }
+}
+
+/* ---------- tablet: 8 columns, still a lamp rail ---------- */
+@media (max-width: 1023px) {
+  :root { --cols: 8; }
+  .head-nav { display: none; }
+  .brand { grid-column: 1 / 4; }
+  .head-actions { grid-column: 4 / -1; }
+  .hero-h, .hero-body { grid-column: 2 / -1; }
+  #classes .sec-h, #classes .sec-lede, .classes-list, #events .sec-h, .events-list,
+  .give-text, .history-text, .visit-h, .visit-text, .visit-facts, .venues-text,
+  .foot-main, .foot-links { grid-column: 2 / -1; grid-row: auto; }
+  .classes-photo, .events-photo, .give-photo, .history-photo, .venues-photo {
+    grid-column: 2 / -1; grid-row: auto; aspect-ratio: 3 / 2; min-height: 0;
+    margin-block: 2.5rem;
+  }
+  .events-photo, .venues-photo { margin-top: 0; }
+  .give-photo { margin-top: 0; aspect-ratio: 16 / 10; }
+  .give-photo img { object-position: 50% 70%; }
+  .history-photo { margin-bottom: 0; }
+  .classes-photo { margin-bottom: 0; }
+  .brick-path { grid-row: auto; }
+  .visit-facts { margin-top: 1.25rem; }
+  .foot-links { margin-top: 2rem; }
+}
+
+/* ---------- phones: 4 columns, the lamp moves above the heading ---------- */
+@media (max-width: 767px) {
+  :root { --cols: 4; }
+  body { font-size: 1.25rem; }
+  .wrap > *, .wrap > .hero-h, .wrap > .hero-body { grid-column: 1 / -1; }
+  #classes .sec-h, #classes .sec-lede, .classes-list, #events .sec-h, .events-list,
+  .give-text, .history-text, .visit-h, .visit-text, .visit-facts, .venues-text,
+  .foot-main, .foot-links, .site-foot .foot-h, .preview-note, #venues .sec-h,
+  .classes-photo, .events-photo, .give-photo, .history-photo, .venues-photo, .brick-path { grid-column: 1 / -1; }
+  .head-row { min-height: 68px; }
+  .brand { grid-column: 1 / 3; }
+  .brand img { width: 136px; }
+  .head-actions { grid-column: 3 / -1; gap: 16px; }
+  .head-link .long { display: none; }
+  .head-link .short { display: inline; }
+  .head-actions .btn { min-height: 48px; padding-inline: 1.2em; font-size: 1.125rem; }
+
+  .lamp {
+    --globe: 30px;
+    position: relative; left: auto; top: auto; bottom: auto;
+    width: var(--globe); height: 52px; margin-bottom: 1rem;
+  }
+  .lamp::after { bottom: 0; width: 4px; }
+  .lamp::before { width: 12px; height: 7px; }
+  .hero .lamp { display: none; }
+
+  /* Photo first, then the words on a solid ground. */
+  .hero { padding-top: 0; }
+  .hero-photo { order: -1; height: clamp(190px, 27vh, 260px); }
+  .hero .wrap { padding-top: 1.75rem; padding-bottom: 3rem; }
+  .hero-h { font-size: clamp(1.85rem, 1.1rem + 3.4vw, 2.3rem); line-height: 1.1; }
+  .hero-body { margin-top: 1rem; }
+  .hero .lede { font-size: 1.25rem; }
+  .hero .actions { margin-top: 1.25rem; gap: 6px 24px; }
+  .btn-big { width: 100%; }
+
+  .row-tag { grid-column: 1; grid-row: auto; margin-top: 0.15rem; }
+  .actions .btn { width: 100%; }
+  .visit-photo { height: 260px; }
+}
+
+/* ---------- motion: the lamps come on as you reach each section, the brick path is laid ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .lamp:not(.is-lit) .globe { animation: lamp-on linear both; }
+    html .lamp:not(.is-lit) .globe { animation-timeline: view(); animation-range: entry 80% cover 40%; }
+
+    .brick-path { animation: lay-path linear both; }
+    html .brick-path { animation-timeline: view(); animation-range: entry 0% cover 50%; }
+  }
+}
+@keyframes lamp-on {
+  0%, 25% {
+    background-color: var(--globe-off);
+    box-shadow: inset -4px -6px 10px rgba(8, 27, 51, 0.22), 0 0 0 0 rgba(248, 198, 131, 0);
+  }
+  100% {
+    background-color: #FBD9A2;
+    box-shadow: inset -6px -8px 14px #E09A45, 0 0 40px 14px rgba(248, 198, 131, 0.5);
+  }
+}
+@keyframes lay-path {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@media (forced-colors: active) {
+  .globe { forced-color-adjust: none; background-color: CanvasText; box-shadow: none; }
+  .btn { border-color: ButtonText; }
+}

@@ -1,0 +1,319 @@
+/* Lamps On: a homepage concept for Mt. Carmel Wellness & Community Center.
+   One container, one twelve-column grid, and one ornament: the globe lamp. */
+
+@font-face {
+  font-family: "Jost";
+  src: url("fonts/jost-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: block; /* the lamps are placed on Jost's own "o", so never show them on a fallback face */
+}
+@font-face {
+  font-family: "Alegreya";
+  src: url("fonts/alegreya-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Role tokens: one color, one job. */
+  --dusk: #081B33;   /* the ground after dark, and ink on light grounds (the live site's deep navy) */
+  --navy: #2C3691;   /* headings on light grounds, and the events ground (logo navy) */
+  --stone: #FBF7EF;  /* the light ground (the church's sandstone, lightened) */
+  --sand: #EFE3CD;   /* the history ground (the sandstone itself) */
+  --lamp: #F8C683;   /* lamps only: the lit "o" (logo gold) */
+  --green: #3B7645;  /* actions on light grounds: buttons and link underlines (logo dark green) */
+  --mint: #78C987;   /* actions on dark grounds (the live site's mint) */
+  --red: #ED1C24;    /* notices only: the bar beside a dated or seasonal note (logo red) */
+  --white: #FFFFFF;
+
+  --display: "Jost", "Futura PT", "Futura", "Century Gothic", sans-serif;
+  --text: "Alegreya", "Calluna", Georgia, serif;
+
+  --pad: clamp(20px, 4.2vw, 60px);
+  --gap: clamp(14px, 1.7vw, 24px);
+  --row: clamp(28px, 3.6vw, 56px);
+  --block: clamp(72px, 10vw, 152px);
+
+  --fs-body: clamp(1.125rem, 0.95rem + 0.5vw, 1.375rem);
+  --fs-ui: clamp(1.0625rem, 0.98rem + 0.25vw, 1.1875rem);
+  --fs-h1: clamp(2.125rem, 6.4vw, 5.75rem);
+  --fs-h2: clamp(2rem, 4.4vw, 3.75rem);
+  --fs-h3: clamp(1.375rem, 1.05rem + 0.9vw, 1.75rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--stone);
+  color: var(--dusk);
+  font-family: var(--text);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, figure, address { margin: 0; }
+ul { padding: 0; list-style: none; }
+address { font-style: normal; }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; overflow-wrap: normal; text-wrap: balance; }
+p { text-wrap: pretty; }
+
+.wrap { width: 100%; max-width: calc(1320px + 2 * var(--pad)); margin-inline: auto; padding-inline: var(--pad); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: var(--row); }
+.grid > * { grid-column: 1 / -1; min-width: 0; }
+.nowrap { white-space: nowrap; }
+
+.skip { position: absolute; left: 12px; top: -80px; z-index: 30; background: var(--dusk); color: var(--white); padding: 17px 20px; font: 500 var(--fs-ui)/1 var(--display); }
+.skip:focus { top: 12px; }
+
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; border-radius: 2px; }
+.dusk :focus-visible, .navy :focus-visible { outline-color: var(--white); }
+
+/* Grounds */
+.stone { background: var(--stone); color: var(--dusk); }
+.sand { background: var(--sand); color: var(--dusk); }
+.dusk { background: var(--dusk); color: var(--white); }
+.navy { background: var(--navy); color: var(--white); }
+.stone h2, .sand h2 { color: var(--navy); }
+
+/* Actions */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 56px; padding: 0 30px; border-radius: 999px;
+  background: var(--green); color: var(--white);
+  font: 600 var(--fs-ui)/1.1 var(--display); letter-spacing: 0.01em; text-decoration: none; white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+.btn:hover { background: #2E5E37; }
+.dusk .btn, .navy .btn { background: var(--mint); color: var(--dusk); }
+.dusk .btn:hover, .navy .btn:hover { background: #93D7A0; }
+.btn-big { min-height: 64px; padding: 0 36px; font-size: clamp(1.25rem, 1rem + 0.7vw, 1.5rem); }
+.btn-small { min-height: 48px; padding: 0 24px; }
+.link {
+  display: inline-flex; align-items: center; min-height: 48px;
+  font: 500 var(--fs-ui)/1.2 var(--display);
+  text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 6px;
+}
+.dusk .link, .navy .link { text-decoration-color: var(--mint); }
+.link:hover { text-decoration-thickness: 4px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; }
+
+/* Notices: red does one job, the bar beside a dated or seasonal note. */
+.notice { border-left: 5px solid var(--red); padding-left: 12px; font-family: var(--display); font-weight: 500; font-size: var(--fs-ui); line-height: 1.35; }
+
+/* Photos */
+.photo { position: relative; overflow: clip; border-radius: 4px; background: var(--dusk); }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+figcaption { font: 500 var(--fs-ui)/1.3 var(--display); }
+
+/* Header */
+.site-head { position: sticky; top: 0; z-index: 20; background: var(--stone); border-bottom: 1px solid rgba(8, 27, 51, 0.14); }
+.head-row { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 40px); min-height: clamp(64px, 6.4vw, 88px); }
+.logo { display: block; flex: none; margin-right: auto; padding-block: 6px; }
+.logo img { width: auto; height: clamp(44px, 4.6vw, 64px); }
+.head-nav { display: none; gap: clamp(16px, 2vw, 34px); }
+.head-nav a { white-space: nowrap; display: inline-flex; align-items: center; min-height: 48px; font: 500 var(--fs-ui)/1 var(--display); text-decoration: none; }
+.head-nav a:hover { text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.head-actions .link { white-space: nowrap; }
+.head-actions { display: flex; align-items: center; gap: clamp(12px, 1.8vw, 28px); }
+.head-actions .wide { display: none; }
+
+/* Hero */
+.hero { display: flex; flex-direction: column; }
+.hero-copy { row-gap: clamp(20px, 2.6vw, 40px); padding-block: clamp(26px, 4.4vw, 68px) clamp(28px, 3.4vw, 52px); }
+.hero-title { font-size: var(--fs-h1); line-height: 1.06; letter-spacing: -0.012em; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px clamp(18px, 2.4vw, 36px); }
+.hero-note { flex: 0 0 100%; font: 500 var(--fs-h3)/1.2 var(--display); }
+.hero-photo { order: -1; }
+.hero-photo img { width: 100%; height: clamp(210px, 43vw, 640px); object-fit: cover; object-position: 24% 20%; }
+.hero-caption { padding-block: 0 14px; font: 400 var(--fs-ui)/1.4 var(--display); }
+.hero-caption a { display: inline-block; padding-block: 12px; text-decoration: underline; text-decoration-color: var(--mint); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+/* Blocks */
+.block { padding-block: var(--block); }
+.block h2 { font-size: var(--fs-h2); line-height: 1.05; letter-spacing: -0.01em; }
+.lede { max-width: 30em; font-size: clamp(1.1875rem, 0.95rem + 0.95vw, 1.625rem); line-height: 1.42; }
+.head-right { display: grid; gap: 12px; align-content: end; }
+
+/* Wellness Programs */
+.programs-photo { aspect-ratio: 4 / 3; }
+.programs-list { display: grid; align-content: start; gap: clamp(20px, 2.2vw, 30px); }
+.classes { display: grid; }
+.classes li { display: grid; gap: 6px; padding-block: clamp(16px, 1.7vw, 22px); border-top: 2px solid var(--dusk); }
+.classes li:last-child { border-bottom: 2px solid var(--dusk); }
+.classes h3 { font-size: var(--fs-h3); line-height: 1.15; }
+.classes p { font-family: var(--display); font-size: var(--fs-ui); line-height: 1.35; }
+.free { font-family: var(--display); font-weight: 500; }
+
+/* Community Events */
+.events-photo-a { aspect-ratio: 3 / 2; }
+.events-photo-a img { object-position: 50% 30%; }
+.events-photo-b { aspect-ratio: 3 / 2; }
+.events-photo-b img { object-position: 30% 60%; }
+
+/* The garden's string lights, hung once: over Community Events. Wire ends sit at the container
+   edges and quarter points; each bulb hangs on the same curve the wire draws. */
+#community-events { position: relative; }
+#community-events > .wrap:first-child { position: absolute; inset: 0 0 auto; }
+.string-lights { --sag: 24px; --bulb: 7px; position: relative; height: 0; }
+.string-lights svg { position: absolute; left: 0; top: 0; width: 100%; height: var(--sag); overflow: visible; }
+.string-lights path { stroke: rgba(255, 255, 255, 0.5); stroke-width: 1.5px; }
+.string-lights i {
+  position: absolute; left: calc(var(--x) - var(--bulb) / 2); top: calc(var(--sag) * var(--k));
+  width: var(--bulb); height: calc(var(--bulb) * 1.25); border-radius: 50%;
+  background-color: var(--lamp); box-shadow: 0 0 10px 2px rgba(248, 198, 131, 0.55);
+}
+.string-lights i:nth-of-type(even) { display: none; }
+
+/* Campus Services */
+.campus-photo-a { aspect-ratio: 3 / 2; }
+.campus-photo-b { aspect-ratio: 3 / 2; }
+.campus-photo-b img { object-position: 48% 50%; }
+.places { display: grid; }
+.places li { display: grid; gap: 4px; padding-block: clamp(20px, 2.2vw, 30px); border-top: 2px solid var(--dusk); }
+.places li:last-child { border-bottom: 2px solid var(--dusk); }
+.places h3 { font-size: var(--fs-h3); line-height: 1.15; }
+.places h3 a { display: inline-block; padding-block: 12px; text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.places h3 a:hover { text-decoration-thickness: 4px; }
+.places div { display: grid; gap: 8px; align-content: start; }
+.contact { font-family: var(--display); font-size: var(--fs-ui); line-height: 1.35; }
+.contact span { display: block; }
+.contact .tel { display: block; width: fit-content; }
+.contact .tel + span { margin-top: 6px; }
+.tel { display: inline-block; padding-block: 13px; font-weight: 600; white-space: nowrap; text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+/* History */
+.history-copy { display: grid; gap: clamp(16px, 1.6vw, 22px); align-content: start; }
+.history-copy h2 { margin-bottom: clamp(8px, 1.4vw, 20px); }
+.history-copy p { max-width: 33em; }
+.history-photo { background: none; border-radius: 0; overflow: visible; display: grid; gap: 12px; align-content: start; }
+.history-photo img { aspect-ratio: 4 / 3; border-radius: 4px; height: auto; }
+
+/* Ways to Support */
+.ask-lead { max-width: 30em; font-size: clamp(1.1875rem, 0.95rem + 0.95vw, 1.625rem); line-height: 1.42; }
+.ask { margin-top: calc(var(--row) * -0.45); font-size: var(--fs-h1) !important; line-height: 1.06 !important; }
+.ask-actions { margin-bottom: clamp(24px, 4vw, 64px); }
+.bricks-photo { aspect-ratio: 4 / 3; }
+.bricks-photo img { object-position: 50% 62%; }
+.bricks-copy { display: grid; gap: clamp(12px, 1.4vw, 18px); align-content: center; }
+.bricks-copy h3 { font-size: var(--fs-h2); line-height: 1.05; letter-spacing: -0.01em; }
+.bricks-copy p { max-width: 32em; }
+
+/* Footer */
+.site-foot { padding-block: clamp(48px, 6vw, 88px) clamp(32px, 4vw, 48px); font-family: var(--display); font-size: var(--fs-ui); line-height: 1.5; }
+.foot-id img { width: clamp(200px, 20vw, 290px); }
+.foot-contact a, .foot-nav a, .preview-note a { display: inline-block; padding-block: 12px; text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.foot-contact { line-height: 1.4; }
+.foot-nav { display: flex; flex-wrap: wrap; gap: 0 28px; align-content: start; }
+.preview-note { line-height: 1.9; padding-top: 14px; border-top: 1px solid rgba(8, 27, 51, 0.3); }
+
+/* The lamp: a gold globe set behind every round lowercase "o" in the display face.
+   Sizes are in em and measured from Jost Medium's "o" (outer circle 0.496em wide, stroke 0.111em),
+   so the globe fills the counter and tucks under the middle of the stroke at any size. */
+.word { white-space: nowrap; }
+.lamp i {
+  --d: 0.385em;
+  --x: 0.0895em;
+  display: inline-block;
+  width: var(--d); height: var(--d);
+  margin-left: var(--x); margin-right: calc(-1 * (var(--d) + var(--x)));
+  vertical-align: 0.0375em;
+  border-radius: 50%;
+  background-color: var(--lamp);
+}
+.dusk .lamp i, .navy .lamp i { box-shadow: 0 0 0.3em 0.03em rgba(248, 198, 131, 0.5); }
+
+@keyframes lamp-on {
+  from { background-color: rgba(248, 198, 131, 0); box-shadow: 0 0 0 0 rgba(248, 198, 131, 0); }
+}
+@keyframes bulb-on {
+  from { background-color: rgba(255, 255, 255, 0.28); box-shadow: 0 0 0 0 rgba(248, 198, 131, 0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* First screen: the ten lamps in the headline come on one after another, once. */
+  .hero-title .lamp i { animation: lamp-on 0.55s ease-out both; animation-delay: calc(0.35s + var(--i) * 0.13s); }
+
+  /* Down the page: the lamps in a heading come on as it rises into view. */
+  @supports (animation-timeline: view()) {
+    .scroll-lamps .lamp i { animation: lamp-on linear both; }
+    html .scroll-lamps .lamp i {
+      animation-timeline: view();
+      animation-range: cover calc(10% + var(--i) * 3.5%) cover calc(24% + var(--i) * 3.5%);
+    }
+
+    /* The string lights come on bulb by bulb, left to right, as the block arrives. */
+    .string-lights i { animation: bulb-on linear both; }
+    html .string-lights i {
+      animation-timeline: view();
+      animation-range: cover calc(6% + var(--i) * 1.1%) cover calc(11% + var(--i) * 1.1%);
+    }
+  }
+}
+
+/* Very narrow phones: keep both header actions on one line */
+@media (max-width: 359px) {
+  .logo img { height: 36px; }
+  .btn-small { padding: 0 16px; }
+  .head-row { gap: 8px; }
+}
+
+/* 600 px and up: photos pair on the grid, rows split into columns */
+@media (min-width: 600px) {
+  .string-lights { --sag: clamp(30px, 3.6vw, 48px); --bulb: clamp(8px, 0.8vw, 11px); }
+  .string-lights i:nth-of-type(even) { display: block; }
+  .head-actions .wide { display: inline; }
+  .hero-photo { order: 0; }
+  .hero-caption { padding-block: 6px 10px; }
+  .hero-note { flex: none; }
+  .classes { grid-template-columns: 1fr 1fr; column-gap: var(--gap); }
+  .classes li:nth-last-child(2) { border-bottom: 2px solid var(--dusk); }
+  .events-photo-a { grid-column: 1 / span 7; }
+  .events-photo-b { grid-column: 8 / span 5; aspect-ratio: auto; }
+  .campus-photo-a { grid-column: 1 / span 8; }
+  .campus-photo-b { grid-column: 9 / span 4; aspect-ratio: auto; }
+  .events-photo-b img, .campus-photo-b img { position: absolute; inset: 0; }
+  .places li { grid-template-columns: subgrid; grid-column: 1 / -1; column-gap: var(--gap); }
+  .places { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); grid-column: 1 / -1; }
+  .places li > h3 { grid-column: 1 / span 4; }
+  .places li > :nth-child(2) { grid-column: 5 / span 8; }
+  .places li > .contact { grid-column: 5 / span 8; }
+  .history-photo { grid-column: 1 / span 8; }
+  .bricks-photo { grid-column: 1 / span 5; }
+  .bricks-copy { grid-column: 6 / span 7; }
+  .foot-id { grid-column: 1 / span 4; }
+  .foot-contact { grid-column: 5 / span 4; }
+  .foot-nav { grid-column: 9 / span 4; }
+}
+
+/* 900 px and up: the full twelve-column layouts */
+@media (min-width: 900px) {
+  .head-left { grid-column: 1 / span 6; align-self: end; }
+  .head-right { grid-column: 7 / span 6; }
+  .programs-photo { grid-column: 1 / span 7; aspect-ratio: auto; min-height: 100%; }
+  .programs-photo img { position: absolute; inset: 0; }
+  .programs-list { grid-column: 8 / span 5; }
+  .classes { grid-template-columns: 1fr; }
+  .classes li:nth-last-child(2) { border-bottom: 0; }
+  .places li > :nth-child(2) { grid-column: 5 / span 5; }
+  .places li > .contact { grid-column: 10 / span 3; }
+  .history-copy { grid-column: 1 / span 6; }
+  .history-photo { grid-column: 7 / span 6; }
+  .ask-lead { grid-column: 1 / span 7; }
+  .bricks-copy { grid-column: 6 / span 6; }
+  .foot-id { grid-column: 1 / span 3; }
+}
+
+/* 1180 px and up: room for the page links in the header (they are in the footer at every width) */
+@media (min-width: 1180px) {
+  .head-nav { display: flex; }
+}
+
+@media (forced-colors: active) {
+  .lamp i { background-color: Highlight; box-shadow: none; }
+  .btn { border: 2px solid ButtonText; }
+}

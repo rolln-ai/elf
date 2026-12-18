@@ -1,0 +1,29 @@
+{
+  "_about": "Every outside address this site may link to. src/lib/links.ts reads it, and the build stops on anything else. To allow a new host, add it here in a reviewed commit. \"pinned\" holds Donate and the Legacy Brick store: each goes to its one exact address, path and all, and \"pinnedOn\" says how many links to it each page holds (a page missing one, or with one too many, stops the build). \"fixed\" holds the links an editor cannot move: each has one address and one page, that page's template writes it, the editor holds only its words, and the build stops if the page is missing it. They are Mt. Carmel's own live pages with the forms this preview does not copy. A name under \"named\" is written in a page as live:contact, with the pages it belongs on (\"*\" is every page). \"slots\" ties words to one address: a link with those words goes there on every page, whoever edits it.",
+  "pinned": {
+    "donate": "https://forms.donorsnap.com/form?id=49e3b1d5-eb23-4fd8-8105-4ec3b2749f00",
+    "bricks": "https://www.thatsmybrick.com/mtchwcc/"
+  },
+  "pinnedOn": {
+    "bricks": { "/": 1, "/emilys-garden": 1, "/waystosupport": 2 }
+  },
+  "own": ["mtcarmelcenter.org", "www.mtcarmelcenter.org"],
+  "mail": ["mc-wcc.org", "phillong.com"],
+  "open": {
+    "social": ["www.facebook.com"],
+    "map": ["www.google.com"],
+    "health": ["www.saludclinic.org"],
+    "family": ["www.veteranscenter.org"],
+    "newsletter": ["phillong-my.sharepoint.com"]
+  },
+  "fixed": {
+    "contact": { "address": "https://www.mtcarmelcenter.org/contact", "page": "/contact" },
+    "newsletter": { "address": "https://www.mtcarmelcenter.org/newsletter", "page": "/newsletter" },
+    "sponsor": { "address": "https://www.mtcarmelcenter.org/sponsorship-opportunities", "page": "/sponsorship-opportunities" }
+  },
+  "named": {},
+  "slots": [
+    { "words": ["Donate", "Make a donation", "Click here to donate"], "goes": "pinned:donate" },
+    { "words": ["Purchase your Legacy Brick", "thatsmybrick.com"], "goes": "pinned:bricks" }
+  ]
+}

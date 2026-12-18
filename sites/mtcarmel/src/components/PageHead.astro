@@ -1,0 +1,27 @@
+---
+// The head of an inner page, set like the home page's history: a big navy
+// heading, the first paragraph, any buttons, and one photograph at the right
+// (first on phones). The first photo on a page also gets AVIF. A page whose
+// first task is a call (Salud's clinic and dentist) sets that number under the
+// first paragraph in the gold call style, before anything else.
+import { block, line } from '../lib/text';
+import { to } from '../lib/links';
+import { picture } from '../lib/photos';
+interface Props { heading: string; lead?: string; photo?: string; photoAlt?: string; caption?: string; actions?: { label: string; href: string }[]; call?: string; where: string }
+const { heading, lead, photo, photoAlt, caption, actions = [], call, where } = Astro.props;
+const img = photo ? await picture({ src: photo, alt: photoAlt ?? '', priority: true, sizes: '(min-width: 832px) 32vw, 90vw', where, max: 1600 }) : '';
+if (photo && !photoAlt?.trim()) throw new Error(`${where}: the photo ${photo} needs a description (photoAlt).`);
+---
+<section class:list={['page-head', { plain: !photo, calls: !!call }]}>
+  <div class="grid">
+    <h1 set:html={line(heading, where)} />
+    {(lead || actions.length > 0 || call) && (
+      <div class="lead">
+        {lead && <Fragment set:html={block(lead, where)} />}
+        {call && <p class="call-first" set:html={line(call, where)} />}
+        {actions.length > 0 && <p>{actions.map((a) => <a class="button" href={to(a.href, where)}>{a.label}</a>)}</p>}
+      </div>
+    )}
+    {photo && <figure><Fragment set:html={img} />{caption && <figcaption>{caption}</figcaption>}</figure>}
+  </div>
+</section>

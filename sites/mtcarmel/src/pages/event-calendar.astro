@@ -1,0 +1,60 @@
+---
+// The Event Calendar: the hem into navy, the weekly strip, then every dated
+// event by month, each row going to its own page. Rows leave as their events
+// end (public/js/site.js), with no rebuild. A run of the same entry on following
+// days is one row with its dates, and goes nowhere when its pages say nothing.
+import Base from '../layouts/Base.astro';
+import Hem from '../components/Hem.astro';
+import Weekly from '../components/Weekly.astro';
+import d from '../content/pages/event-calendar.json';
+import { line } from '../lib/text';
+import { upcoming, runs, span } from '../lib/events';
+import { monthDay, monthYear, weekdayName, hours } from '../lib/when';
+const where = 'src/content/pages/event-calendar.json';
+const events = (await upcoming()).filter((e) => !e.programData?.weekly);
+const rows = runs(events);
+const months = [...new Set(rows.map((r) => r.first.start.slice(0, 7)))];
+const nb = (s: string) => s.replace(/ (am|pm)/g, '&nbsp;$1');
+---
+<Base title={d.title} description={d.description}>
+  <section class="opening hemmed">
+    <div class="grid page-top">
+      <h1>{d.heading}</h1>
+      <p class="lead" set:html={line(d.lead, where)} />
+    </div>
+    <Hem />
+  </section>
+  <section class="field cal" aria-labelledby="cal-h">
+    <div class="grid">
+      <h2 id="cal-h" class="sr">{d.heading}</h2>
+      <Weekly label={d.weeklyHeading} />
+      <div class="rows-wrap" data-events data-none=".cal-none">
+        {months.map((m) => (
+          <div data-month>
+            <h3 class="month">{monthYear(`${m}-01T12:00`)}</h3>
+            <ul class="rows">
+              {rows.filter((r) => r.first.start.startsWith(m)).map((r) => {
+                const e = r.first, to = r.events.find((x) => x.page);
+                const inner = (
+                  <>
+                    <time datetime={e.start}>{span(r, monthDay)}</time>
+                    <span class="name">{e.title}</span>
+                    {/* A run of days with nothing to attend (Happy Holidays!) shows its dates alone. */}
+                    {(to || r.events.length === 1) && <span class="when">{r.first.start.slice(0, 10) === r.last.start.slice(0, 10) && `${weekdayName(e.start)}, `}<Fragment set:html={nb(hours(e.start, e.end))} />{(e.cost || e.room) && <span>{[e.cost, e.room].filter(Boolean).join(' · ')}</span>}{e.full && <span class="soon">{e.full}</span>}</span>}
+                    {to && <svg class="icon go" aria-hidden="true"><use href="#arrow"/></svg>}
+                  </>
+                );
+                return (
+                  <li data-event data-until={r.last.end} data-ids={r.events.map((x) => x.id).join(' ')}>
+                    {to ? <a class="row" href={to.href}>{inner}</a> : <div class="row">{inner}</div>}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="cal-none intro-line" hidden={events.length > 0}>{d.none}</p>
+    </div>
+  </section>
+</Base>

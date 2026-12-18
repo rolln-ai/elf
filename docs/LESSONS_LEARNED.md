@@ -165,3 +165,14 @@ Haydn picked GPT's "Under the Cottonwood" concept that morning and asked to "bui
 - **Phones need the advice link, not only the phone number.** The sticky hotline and Donate bar passed `check-call`, but "When to take action" scrolled away. The check now requires both.
 - **Test the owner's build command, not just the release script.** HANDOFF's `pnpm build` skipped the step that writes the redirect and 410 routes. The release script ran it, so the live site was fine. Days 14 and 15 carry the same command and haven't been retested.
 - **Card HTML needs `<meta charset="utf-8">`.** Without it the middle dot in "Elf Days 16 · elf.rolln.ai" rendered as "Â·".
+
+## Day 18 (Mt. Carmel Wellness & Community Center, December 18, 2026)
+
+Haydn asked for a blend of the best of all five concepts. He called the first blend "messy and ai sloppy" and the stripped-back second one "plain and boring." Then he went back to GPT's concept, "The Ribbon Hem," and asked for the full site built from it and shipped the same day.
+
+- **A blend can fail in both directions.** Stacking every concept's best motif looked like AI slop, and removing the motifs left nothing to look at. What worked was one concept's look kept whole, with its gaps filled in its own styles. The build brief allowed exactly two motions, the hem and the ribbon, and named the pages each one runs on.
+- **A page of flyers is the content, not decoration.** The old Wellness Programs page was 18 pictures of text. Every class became text, with its own phone number, and a "Class is full!" row replaced the register button when the org's flyer said so.
+- **A partner's page needs the partner's phone, not the host's.** The design review's only high was on the Salud health pages: the only call button on a phone was Mt. Carmel's class line. The fix put Salud's own number in gold on the first screen and labeled the dock's number "Classes."
+- **Some public files are better served byte for byte, with the problems listed for the org.** Mt. Carmel's Beacon PDFs hold Windows profile paths and Constant Contact editor links. Rewriting them would make the preview's files differ from Mt. Carmel's own, so the site serves them unchanged, records their SHA-256 hashes, and lists the fixes in HANDOFF's suggested edits.
+- **A long event archive can be mostly 410.** 3,954 of 4,119 old paths were past events or never-read sitemap rows. Each answers 410 with a reason in the map, and the redirect check ran against every row.
+- **Child threads inherit the parent's role in `elf-usage.py`.** The concept threads are subagents of the kickoff thread, so listing the kickoff as `builder` after them relabeled them as builder. List the kickoff thread first, then each child under its own role.

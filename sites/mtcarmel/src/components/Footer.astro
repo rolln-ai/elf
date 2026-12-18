@@ -1,0 +1,26 @@
+---
+import logo from '../assets/brand/mt-carmel-logo.png';
+import { getImage } from 'astro:assets';
+import { site, tel, shown, mail, indexable } from '../lib/site';
+import note from '../lib/demo-note.json';
+const mark = await getImage({ src: logo, width: 480, format: 'webp', quality: 90 });
+const lines = site.contacts.filter((c) => c.id !== 'downtown');
+---
+<footer>
+  <div class="grid">
+    <a href="/" class="brand"><img src={mark.src} width="1150" height="394" loading="lazy" alt="Mt. Carmel Wellness &amp; Community Center home"></a>
+    <dl class="phones">
+      {lines.map((c) => <><dt>{c.job}</dt><dd><a href={tel(c.phone)}>{shown(c.phone)}</a> <span>{c.name}</span></dd></>)}
+    </dl>
+    <nav aria-label="More at Mt. Carmel">
+      <a href="/event-spaces">Event Spaces</a>
+      <a href="/newsletter">Newsletter</a>
+      <a href="/sponsorship-opportunities">Sponsorship opportunities</a>
+      <a href="/contact">Contact</a>
+      <a href={site.links.facebook}>Facebook</a>
+      <a href={site.links.donate}>Donate</a>
+    </nav>
+    <p class="mission">{site.mission} <a href={site.links.map}>{site.street} {site.city}, {site.region} {site.zip}</a></p>
+    {!indexable && <p class="note"><b>About this preview</b> This is a volunteer-built concept for {note.org}, not their official site, which is <a href={note.officialUrl}>{note.officialLabel}</a>. You can read <a href={note.repoUrl}>how it was built</a>. If you work with Mt. Carmel and would like to use any of it, I’m happy to help: <a href={mail(note.helpEmail)}>{note.helpEmail}</a>. <a href={note.seriesUrl}>{note.seriesText}</a></p>}
+  </div>
+</footer>

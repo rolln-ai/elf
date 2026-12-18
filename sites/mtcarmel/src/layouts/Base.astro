@@ -1,0 +1,84 @@
+---
+import '../styles/site.css';
+import '../styles/inner.css';
+import Icons from '../components/Icons.astro';
+import Header from '../components/Header.astro';
+import Dock from '../components/Dock.astro';
+import Footer from '../components/Footer.astro';
+import { site, indexable, tel } from '../lib/site';
+import share from '../lib/share.json';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+// site.js is served with a day's cache; the query string changes when the file does.
+const jsv = createHash('sha256').update(readFileSync('public/js/site.js')).digest('hex').slice(0, 10);
+
+interface Props {
+  title: string; description: string; noindex?: boolean; noCanonical?: boolean; home?: boolean;
+  /** The address search engines should use, when it isn't this one (/home). */
+  canonical?: string;
+  /** Extra structured data for this page. */
+  ld?: Record<string, unknown>[];
+  /** The home page cuts the dancers from one photo with two clip paths. */
+  dancers?: boolean;
+}
+const { title, description, noindex = false, noCanonical = false, home = false, ld = [], dancers = false } = Astro.props;
+const path = Astro.props.canonical ?? (Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/(.)\/$/, '$1') || '/');
+// Search results show about 60 characters: the name is added when it fits.
+const named = [`${title} | ${site.name}`, `${title} | Mt. Carmel`].find((t) => t.length <= 62) ?? title;
+const fullTitle = home ? `${site.name} | ${title}` : named;
+const canonical = new URL(path, Astro.site).href;
+const cards = share.cards as Record<string, { file: string; alt: string }>;
+const pages = share.pages as Record<string, string>;
+const card = cards[pages[path]] ?? (path.startsWith('/event-calendar/') ? cards[pages['/event-calendar']] : cards.default);
+const og = new URL(`/${card.file}`, Astro.site).href;
+// Everything here is also on the page: the name, address, and phone in the footer.
+const org = {
+  '@context': 'https://schema.org', '@type': 'NGO', '@id': new URL('/#org', Astro.site).href,
+  name: site.name, url: Astro.site?.href,
+  logo: new URL('/icon-512.png', Astro.site).href, image: og,
+  telephone: tel(site.register).slice(4),
+  address: { '@type': 'PostalAddress', streetAddress: site.street, addressLocality: site.city, addressRegion: site.region, postalCode: site.zip, addressCountry: 'US' },
+  sameAs: [site.links.facebook],
+};
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: Astro.site?.href, inLanguage: 'en', publisher: { '@id': org['@id'] } };
+const graph = home ? [org, website, ...ld] : [org, ...ld];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {!noCanonical && <link rel="canonical" href={canonical} />}
+    {(!indexable || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#fff8e9" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={card.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline src={`/js/site.js?v=${jsv}`} defer></script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
+  </head>
+  <body class={home ? 'home' : 'inner'}>
+    <a class="skip" href="#main">Skip to content</a>
+    <Icons dancers={dancers} />
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <Dock />
+  </body>
+</html>

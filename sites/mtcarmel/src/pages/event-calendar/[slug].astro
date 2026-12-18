@@ -1,0 +1,48 @@
+---
+// One date of a class or event, at its own old address. Once it ends, the
+// browser swaps the call to register for a line saying so; the page stays up
+// until the event leaves the CMS (then its address answers 410).
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { site, tel, shown } from '../../lib/site';
+import { block, line } from '../../lib/text';
+import { fullDate, hours, monthDay } from '../../lib/when';
+import { allEvents } from '../../lib/events';
+
+export async function getStaticPaths() {
+  const all = await allEvents();
+  const bodies = new Map((await getCollection('events')).map((e) => [e.id, e.body ?? '']));
+  // The old calendar lists a few dates twice (Ziccardi Strings on January 20). Each copy keeps its own address, and its title says which listing it is.
+  const twin = (e: (typeof all)[number]) => all.filter((x) => x.title === e.title && x.start === e.start);
+  return all.map((e) => ({ params: { slug: e.id }, props: { e, body: bodies.get(e.id) ?? '', listing: twin(e).length > 1 ? twin(e).indexOf(e) + 1 : 0 } }));
+}
+const { e, body, listing } = Astro.props;
+const where = `src/content/events/${e.id}.md`;
+const html = body.trim() ? block(body, where) : '';
+const when = `${fullDate(e.start)}, ${hours(e.start, e.end)}`;
+const again = listing ? ` (listing ${listing})` : '';
+const description = `${e.title}: ${when}${e.room ? `, ${e.room}` : ''}, at ${site.name}${again}.`;
+const ld = [{ '@context': 'https://schema.org', '@type': 'Event', name: e.title, startDate: e.start, endDate: e.end, eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', location: { '@type': 'Place', name: e.room || site.name, address: `${site.street}, ${site.city}, ${site.region} ${site.zip}` }, organizer: { '@id': new URL('/#org', Astro.site).href } }];
+---
+<Base title={`${e.title}, ${fullDate(e.start)}${again}`} description={description} ld={ld}>
+  <article class="event">
+    <header class="band">
+      <div class="grid">
+        <p class="back"><a href="/event-calendar">Event Calendar</a></p>
+        <time datetime={e.start}>{monthDay(e.start)}</time>
+        <h1>{e.title}</h1>
+        <p class="when">{when}{(e.cost || e.room) && <span>{[e.cost, e.room].filter(Boolean).join(' · ')}</span>}{e.full && <span class="soon">{e.full}</span>}</p>
+      </div>
+    </header>
+    <div class="grid body">
+      <div class="prose">
+        {html && <Fragment set:html={html} />}
+        <p class="ended" data-from={e.end} hidden>This event has ended.</p>
+        {/* Full: Mt. Carmel's own waiting-list line takes the register button's place. */}
+        {e.full
+          ? <p class="call-first wait" data-until={e.end}><b>{e.full}</b> <Fragment set:html={e.waitlist ? line(e.waitlist, where) : ''} /></p>
+          : e.call && <p data-until={e.end}><a class="button register" href={tel(e.phone)}><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Call {shown(e.phone)} to register</a></p>}
+      </div>
+    </div>
+  </article>
+</Base>

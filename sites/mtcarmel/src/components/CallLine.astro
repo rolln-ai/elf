@@ -1,0 +1,8 @@
+---
+// The last line of a page that books or orders something: who to call, with
+// the number as a button.
+import { line } from '../lib/text';
+interface Props { text: string; where: string }
+const { text, where } = Astro.props;
+---
+<section class="call-line"><div class="grid"><p set:html={line(text, where)} /></div></section>

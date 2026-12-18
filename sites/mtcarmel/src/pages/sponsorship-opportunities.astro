@@ -1,0 +1,43 @@
+---
+// Sponsorship Opportunities: the six levels as a real table on navy (it
+// stacks into rows on phones). The "Ready to give?" form is not copied: Ashley
+// DiPaola's line and a link to the same form on the live page (its one button)
+// take its place, with Donate as a link beside it.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Live from '../components/Live.astro';
+import d from '../content/pages/sponsorship-opportunities.json';
+import giving from '../content/settings/giving.json';
+import { line, plain } from '../lib/text';
+import { site } from '../lib/site';
+const where = 'src/content/pages/sponsorship-opportunities.json';
+---
+<Base title={d.title} description={d.description}>
+  <PageHead heading={d.heading} lead={d.lead} photo={d.photo} photoAlt={d.photoAlt} actions={d.actions} where={where} />
+  <section class="field" aria-labelledby="levels-h">
+    <div class="grid">
+      <h2 id="levels-h">{d.levelsHeading}</h2>
+      <p class="intro-line" set:html={line(d.levelsText, where)} />
+      <table class="levels">
+        <thead><tr><th scope="col">Level</th><th scope="col">Amount</th><th scope="col">Benefits</th></tr></thead>
+        <tbody>
+          {giving.levels.map((l) => (
+            <tr>
+              <th scope="row">{l.name}</th>
+              <td class="amount">{l.amount}</td>
+              <td><ul>{l.benefits.map((b) => <li set:html={plain(b)} />)}</ul></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="grid section give" aria-labelledby="give-h">
+    <h2 id="give-h">{d.giveHeading}</h2>
+    <div class="prose">
+      <p set:html={line(d.giveText, where)} />
+      <p><Live name={d.live.name} label={d.live.label} page="/sponsorship-opportunities" /></p>
+      <p><a class="alone" href={site.links.donate}>Donate</a></p>
+    </div>
+  </section>
+</Base>

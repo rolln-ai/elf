@@ -1,0 +1,22 @@
+---
+// A page's photographs at a size that shows the room: one across eight columns
+// with the next two stacked beside it, then the same again. Two left over share
+// a row; one left over stands alone across eight columns. On phones, one above
+// another at full width.
+import type { Figure } from '../lib/md';
+interface Props { figures: Figure[] }
+const { figures } = Astro.props;
+const shape = (i: number) => {
+  const left = figures.length - (i - (i % 3));
+  if (left >= 3) return i % 3 === 0 ? 'big' : 'small';
+  return left === 2 ? 'half' : 'big';
+};
+const size = { big: '(min-width: 832px) 60vw, 90vw', small: '(min-width: 832px) 30vw, 90vw', half: '(min-width: 832px) 45vw, 90vw' };
+---
+{figures.length > 0 && (
+  <div class="gallery">
+    {figures.map((f, i) => (
+      <figure class={shape(i)}><Fragment set:html={f.html.replace(/sizes="[^"]*"/g, `sizes="${size[shape(i) as keyof typeof size]}"`)} />{f.caption && <figcaption set:html={f.caption} />}</figure>
+    ))}
+  </div>
+)}

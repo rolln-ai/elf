@@ -1,0 +1,22 @@
+---
+// Two round photographs with the ribbon wrapped around them. #wrap draws
+// itself as the section comes into view (site.css, the end of the file).
+import { picture } from '../lib/photos';
+interface Props { big: { src: string; alt: string }; small: { src: string; alt: string }; where: string }
+const { big, small, where } = Astro.props;
+const one = await picture({ ...big, sizes: '(min-width: 832px) 40vw, 80vw', where, max: 1200 });
+const two = await picture({ ...small, sizes: '(min-width: 832px) 22vw, 44vw', where, max: 800 });
+---
+<div class="garden">
+  <svg class="gift-trim" viewBox="-650 0 1300 620" preserveAspectRatio="none" aria-hidden="true">
+    <path id="wrap" d="M-700 390C-15 28 -186 608 251 563S608 165 313 200"/>
+    <use href="#wrap" class="paper" stroke-width="84"/>
+    <use href="#wrap" class="grass" stroke-width="70"/>
+    <use href="#wrap" class="mint" stroke-width="53"/>
+    <use href="#wrap" class="navy" stroke-width="35"/>
+    <use href="#wrap" class="gold" stroke-width="22"/>
+    <use href="#wrap" class="poppy" stroke-width="7"/>
+  </svg>
+  <Fragment set:html={one} />
+  <Fragment set:html={two} />
+</div>

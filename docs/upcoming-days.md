@@ -66,6 +66,12 @@ Each line comes from the organization's own site, and every URL loaded (HTTP 200
 | --- | --- | --- | --- |
 | La Puente | Alamosa | https://www.lapuentehome.org/ | Meets families "with shelter, food, and the support that rebuilds lives" in the San Luis Valley (home page). **Published Dec 15, 2026 (Day 15)** |
 
+## Southern Colorado
+
+| Organization | City | Official site | What they do (from their site) |
+| --- | --- | --- | --- |
+| Mt. Carmel Wellness & Community Center | Trinidad | https://www.mtcarmelcenter.org/ | "A 501(c)(3) nonprofit southern Colorado resource that provides wellness programming and event space to foster the health and wellbeing of the Trinidad community" (site footer). **Started Dec 18, 2026 (Day 18)** |
+
 ## Picking the next day
 
 - Check that the site still loads, then capture the before set first (`pnpm capture <slug> before <url>`), before any research. See BUILD_STANDARD, "Before-and-after captures".

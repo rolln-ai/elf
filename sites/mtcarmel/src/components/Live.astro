@@ -1,0 +1,9 @@
+---
+// A form this preview does not copy: one link to the same form on Mt. Carmel's
+// live page. The address is fixed in src/lib/link-hosts.json; the editor holds
+// only the words.
+import { fixedLink } from '../lib/links';
+interface Props { name: string; label: string; page: string }
+const { name, label, page } = Astro.props;
+---
+<a class="button" href={fixedLink(name, page)} data-fixed={name}>{label}</a>

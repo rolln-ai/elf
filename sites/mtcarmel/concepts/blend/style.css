@@ -12,24 +12,31 @@
   font-display: swap;
 }
 
-/* Four colors, each with one job. */
+/* The one idea: the folklórico skirt's green opens the page, its ribbon trim hems it, and every
+   section after commits to one solid color from Mt. Carmel's own logo. Each color has one job. */
 :root {
-  --paper: #faf6ee;  /* ground */
-  --sand: #f0e6d4;   /* one band: the church's sandstone */
-  --ink: #081b33;    /* text, footer ground (the live site's navy) */
-  --green: #3b7645;  /* actions only (logo green, darkened for contrast) */
-  --rule: rgb(8 27 51 / .2);
+  --skirt: #7fb86a;  /* the opening field, sampled from the dancers' skirt highlights */
+  --navy: #2c3691;   /* classes and events (logo navy) */
+  --paper: #fbf6ec;  /* places and history */
+  --gold: #f8c683;   /* giving (logo gold) */
+  --ink: #081b33;    /* text on light grounds, buttons on color, the footer (the live site's navy) */
+  --green: #3b7645;  /* the header's Donate (logo green, darkened for contrast) */
+  --red: #ed1c24;    /* hem trim only */
+  --mint: #78c987;   /* hem trim and quiet text on navy */
+  --mist: #dfe1f3;   /* reading text on navy */
+  --rule: rgb(8 27 51 / .22);
   --sans: Jost, 'Futura PT', Futura, 'Century Gothic', sans-serif;
   --serif: Alegreya, Calluna, Georgia, serif;
   --pad: clamp(1.25rem, 5vw, 5rem);
   --max: 82rem;
-  --block: clamp(4rem, 8vw, 7.5rem);
+  --edge: max(var(--pad), (100% - var(--max)) / 2);
+  --block: clamp(4.5rem, 9vw, 8.5rem);
 }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body, h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
-ul { padding: 0; list-style: none; }
+body, h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
 img { display: block; width: 100%; height: auto; }
 body {
   background: var(--paper);
@@ -37,22 +44,18 @@ body {
   font: 400 1.25rem/1.55 var(--serif);
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3 { font-family: var(--sans); font-weight: 600; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
-h2 { font-size: clamp(2rem, 3.3vw, 3.1rem); }
-h3 { font-size: 1.3rem; letter-spacing: -.01em; }
-p { max-width: 60ch; text-wrap: pretty; }
-a { color: inherit; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: .22em; }
+h1, h2, h3 { font-family: var(--sans); font-weight: 650; line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
+h2 { font-size: clamp(2.5rem, 5vw, 4.75rem); letter-spacing: -.035em; }
+h3 { font-size: 1.35rem; letter-spacing: -.01em; line-height: 1.15; }
+p { max-width: 58ch; text-wrap: pretty; }
+a { color: inherit; text-decoration-color: currentColor; text-decoration-thickness: 2px; text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: 3px; }
-:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+a[href^="tel:"] { white-space: nowrap; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 .skip { position: absolute; left: var(--pad); top: -6rem; background: white; padding: .6rem 1rem; z-index: 5; }
 .skip:focus { top: .5rem; }
 
-/* Section frame: content sits on one measured column set. */
-.top, .hero, .schedule, .places, .history, .give, .foot {
-  padding-inline: max(var(--pad), (100% - var(--max)) / 2);
-}
-
-.btn, .text-link, .nav a, .menu summary, .menu a, .when, .where, dt, figcaption, .small, .preview {
+.btn, .text-link, .nav a, .menu summary, .menu a, .where, dt, figcaption, .small, .preview, .weekly, .date, .what a {
   font-family: var(--sans);
 }
 .btn {
@@ -62,30 +65,31 @@ a:hover { text-decoration-thickness: 3px; }
   padding: .6em 1.15em;
   background: var(--green);
   color: white;
-  font-weight: 560;
+  font-weight: 580;
   font-size: 1.0625rem;
   text-decoration: none;
   border-radius: 4px;
 }
 .btn:hover { background: var(--ink); }
-.btn-big { font-size: 1.2rem; padding-inline: 1.3em; }
-.text-link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 560; font-size: 1.0625rem; }
+.btn-big { font-size: 1.25rem; padding: .7em 1.35em; }
+.btn-ink { background: var(--ink); color: var(--paper); }
+.btn-ink:hover { background: var(--paper); color: var(--ink); }
+.text-link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 580; font-size: 1.125rem; }
 
 /* Header */
 .top {
   display: flex;
   align-items: center;
   gap: 2rem;
-  padding-block: .9rem;
-  border-bottom: 1px solid var(--rule);
+  padding: .85rem var(--edge);
   position: relative;
 }
 .logo { width: 12.5rem; margin-right: auto; }
 .nav { display: flex; gap: 2rem; }
-.nav a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: none; font-weight: 500; font-size: 1.0625rem; }
-.nav a:hover { text-decoration: underline; text-decoration-color: var(--green); }
+.nav a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: none; font-weight: 520; font-size: 1.0625rem; }
+.nav a:hover { text-decoration: underline; }
 .menu { display: none; }
-.menu summary { list-style: none; display: inline-flex; align-items: center; min-height: 48px; padding-inline: .5rem; font-weight: 560; font-size: 1.0625rem; cursor: pointer; }
+.menu summary { list-style: none; display: inline-flex; align-items: center; min-height: 48px; padding-inline: .5rem; font-weight: 580; font-size: 1.0625rem; cursor: pointer; }
 .menu summary::-webkit-details-marker { display: none; }
 .menu div {
   position: absolute;
@@ -95,142 +99,175 @@ a:hover { text-decoration-thickness: 3px; }
   display: grid;
   padding: .5rem var(--pad) 1rem;
   background: var(--paper);
-  border-bottom: 1px solid var(--rule);
+  box-shadow: 0 12px 24px rgb(8 27 51 / .15);
 }
-.menu a { display: flex; align-items: center; min-height: 48px; font-size: 1.125rem; font-weight: 500; text-decoration: none; border-top: 1px solid var(--rule); }
+.menu a { display: flex; align-items: center; min-height: 48px; font-size: 1.125rem; font-weight: 520; text-decoration: none; border-top: 1px solid var(--rule); }
 
-/* Opening: the words first, then three real program photos at full strength. */
+/* Opening: a field of skirt green beside the dancers, then the hem. */
 .hero {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  padding-block: clamp(2.5rem, 5vw, 4.5rem) 0;
+  grid-template-columns: 1fr 1fr;
+  min-height: min(calc(100svh - 5.5rem), 54rem);
+  background: var(--skirt);
 }
-.lead { grid-column: 1/-1; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
-h1 { font-size: clamp(2.3rem, 4.8vw, 4.5rem); line-height: 1.03; letter-spacing: -.028em; max-width: 16.5em; }
-.cta { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2rem; margin-top: clamp(1.5rem, 2.6vw, 2.25rem); }
-.hero img { aspect-ratio: 4/3; object-fit: cover; }
-.p1 { object-position: 50% 20%; }
+.field {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2.5rem, 5vw, 5rem) clamp(2rem, 4vw, 4.5rem) clamp(2.5rem, 5vw, 5rem) var(--edge);
+}
+h1 { font-size: clamp(2.6rem, 5.1vw, 5.4rem); font-weight: 700; line-height: .98; letter-spacing: -.04em; }
+h1 span {
+  display: block;
+  margin-top: .65em;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 2vw, 2rem);
+  line-height: 1.25;
+  letter-spacing: 0;
+  max-width: 20em;
+}
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2rem; margin-top: clamp(1.75rem, 3vw, 2.75rem); }
+.field .btn-big { background: var(--ink); color: var(--paper); }
+.field .btn-big:hover { background: var(--paper); color: var(--ink); }
+.dancers { height: 100%; object-fit: cover; object-position: 30% 25%; }
+.hem {
+  height: 30px;
+  background: linear-gradient(var(--paper) 0 4px, var(--gold) 4px 12px, var(--red) 12px 16px, var(--navy) 16px 21px, var(--mint) 21px 26px, var(--navy) 26px);
+}
 
-/* Schedule, set like a printed bulletin. */
+/* Classes and events on navy. Dates are set big enough to read across a room. */
 .schedule {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   column-gap: 2rem;
-  padding-block: var(--block);
+  padding: var(--block) var(--edge);
+  background: var(--navy);
+  color: var(--paper);
 }
-.side { grid-column: 1/5; }
-.side p { margin: 1rem 0 .5rem; }
-.tables { grid-column: 6/-1; }
-.tables h3 { padding-bottom: .6rem; border-bottom: 2px solid var(--ink); }
-.coming { margin-top: 3rem; }
-.rows li {
+.side { grid-column: 1/6; }
+.side > p { margin: 1.25rem 0 .25rem; color: var(--mist); }
+.schedule h3 { margin: 2.75rem 0 0; padding-bottom: .7rem; border-bottom: 2px solid var(--mint); color: var(--gold); }
+.weekly li { padding-block: 1rem; border-bottom: 1px solid rgb(120 201 135 / .5); color: var(--mint); font-size: 1.125rem; line-height: 1.35; }
+.weekly b { display: block; color: var(--paper); font-weight: 600; font-size: 1.3rem; margin-bottom: .15rem; }
+.soon { display: block; color: var(--gold); }
+.coming { grid-column: 7/-1; }
+.cooking { aspect-ratio: 3/2; object-fit: cover; }
+.dated li {
   display: grid;
-  grid-template-columns: 11.5rem 1fr;
-  gap: 1.5rem;
-  padding-block: .6rem;
-  border-bottom: 1px solid var(--rule);
+  grid-template-columns: 9.5rem 1fr;
+  gap: 1rem;
+  align-items: baseline;
+  padding-block: 1rem;
+  border-bottom: 1px solid rgb(120 201 135 / .5);
 }
-.when { padding-top: .45rem; }
-.when { font-weight: 500; font-size: 1.0625rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
-.what { font-family: var(--sans); font-weight: 560; font-size: 1.25rem; line-height: 1.3; }
-.what a { text-decoration-thickness: 2px; }
-.note { display: block; margin-top: -.3rem; padding-bottom: .3rem; font-family: var(--serif); font-weight: 400; font-size: 1.125rem; color: #3f4a59; }
+.date { font-weight: 700; font-size: clamp(1.9rem, 2.6vw, 2.5rem); letter-spacing: -.03em; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
+.what a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; font-size: 1.35rem; line-height: 1.2; }
+.detail { display: block; color: var(--mist); font-size: 1.125rem; }
 
-/* One wide photo, then a plain directory: who runs what, and the number to call. */
-.wide { aspect-ratio: 2.5; object-fit: cover; object-position: 50% 62%; }
-.places { padding-block: var(--block); }
-.places ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 2.5rem; }
-.places li { border-top: 2px solid var(--ink); padding-top: 1rem; display: flex; flex-direction: column; gap: .6rem; }
-.places h3 a { display: inline-flex; min-height: 48px; align-items: center; }
+/* Places on paper: a photo, a line, and the number to call. */
+.places { padding: var(--block) var(--edge); }
+.places ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: clamp(2rem, 4vw, 3.5rem); }
+.places li { display: flex; flex-direction: column; gap: .5rem; scroll-margin-top: 1.5rem; }
+.places img { aspect-ratio: 4/3; object-fit: cover; margin-bottom: .75rem; }
+.places h3 a { display: inline-flex; align-items: center; min-height: 48px; }
 .places p { font-size: 1.125rem; }
-.where { font-weight: 500; font-size: 1.0625rem !important; line-height: 1.4; }
-.where a, .what a { display: inline-flex; align-items: center; min-height: 48px; }
+.where { font-weight: 520; font-size: 1.0625rem !important; line-height: 1.4; }
+.where a { display: inline-flex; align-items: center; min-height: 48px; }
 
-/* History on sandstone, with the one scroll-tied motion: 2006 gives way to today. */
+/* History: big years beside the one scroll-tied motion, 2006 giving way to today. */
 .history {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   column-gap: 2rem;
-  align-items: center;
-  padding-block: var(--block);
-  background: var(--sand);
+  padding: 0 var(--edge) var(--block);
+  view-timeline-name: --history;
 }
-.story { grid-column: 1/6; }
-.story h2 { margin-bottom: 1.5rem; }
-.story p { margin-bottom: 1rem; }
-.story b { font-family: var(--sans); font-weight: 600; }
-.then-now { grid-column: 7/-1; }
+.history h2 { grid-column: 1/-1; padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 6px solid var(--ink); }
+.years { grid-column: 1/6; margin-top: 2.5rem; }
+.years li { padding-bottom: 2rem; }
+.years b {
+  display: block;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: clamp(3.5rem, 6.5vw, 6rem);
+  line-height: .95;
+  letter-spacing: -.05em;
+  color: var(--navy);
+}
+.then-now { grid-column: 7/-1; margin-top: 2.5rem; align-self: start; position: sticky; top: 1.5rem; }
 .frames { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
 .frames img { aspect-ratio: 4/3; object-fit: cover; }
 figcaption { margin-top: .75rem; font-size: 1.0625rem; }
+figcaption a { display: inline-flex; align-items: center; min-height: 48px; margin-left: .4em; font-weight: 580; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .frames { grid-template-columns: 1fr; }
     .frames img { grid-area: 1/1; }
-    .now { animation: reveal linear both; animation-timeline: view(); animation-range: cover 30% cover 60%; }
+    .now { animation: reveal linear both; animation-timeline: --history; animation-range: cover 30% cover 70%; }
     @keyframes reveal { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
   }
 }
 
-/* Giving */
+/* Giving on gold. */
 .give {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   column-gap: 2rem;
-  align-items: center;
-  padding-block: var(--block);
+  row-gap: 2.5rem;
+  padding: var(--block) var(--edge);
+  background: var(--gold);
 }
-.bricks { grid-column: 1/6; aspect-ratio: 4/5; object-fit: cover; }
-.appeal { grid-column: 7/-1; }
-.appeal h2 { margin-bottom: 1.25rem; }
-.appeal > p { margin-bottom: 1.5rem; }
-.appeal h3 { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); margin-bottom: .75rem; }
-.appeal > p:has(+ .text-link) { margin-bottom: .25rem; }
-.small { font-size: 1.0625rem !important; margin-top: 1.25rem; }
+.appeal { grid-column: 1/8; }
+.appeal h2 { font-size: clamp(2.5rem, 4.6vw, 4.5rem); }
+.appeal p { margin: 1.5rem 0 1.75rem; font-size: 1.3rem; }
+.bricks { grid-column: 9/-1; grid-row: 1/3; aspect-ratio: 3/4; object-fit: cover; align-self: center; }
+.brick-copy { grid-column: 1/8; padding-top: 2rem; border-top: 2px solid var(--ink); }
+.brick-copy h3 { margin-bottom: .6rem; }
+.small { font-size: 1.0625rem !important; margin-top: 1rem; }
 
 /* Footer: who answers which number. */
 .foot {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: 2.5rem 2rem;
-  padding-block: 4rem 2.5rem;
+  padding: 4rem var(--edge) 2.5rem;
   background: var(--ink);
   color: var(--paper);
 }
-.foot a { text-decoration-color: rgb(250 246 238 / .6); }
 .foot > div { grid-column: 1/6; }
-.foot h2 { font-size: 1.3rem; margin-bottom: .75rem; }
+.foot h2 { font-size: 1.35rem; letter-spacing: -.01em; margin-bottom: .75rem; }
 .foot p a, .foot dd a, .foot nav a, .preview a { display: inline-flex; align-items: center; min-height: 48px; }
 .foot dl { grid-column: 6/9; display: grid; grid-template-columns: auto 1fr; column-gap: 1.25rem; align-items: center; align-self: start; }
-dt { font-weight: 500; font-size: 1.0625rem; }
+dt { font-weight: 520; font-size: 1.0625rem; }
 .foot nav { grid-column: 9/-1; display: flex; flex-direction: column; align-items: start; }
-.preview { grid-column: 1/-1; max-width: none; padding-top: 1.5rem; border-top: 1px solid rgb(250 246 238 / .25); font-size: 1.0625rem; }
+.preview { grid-column: 1/-1; max-width: none; padding-top: 1.5rem; border-top: 1px solid rgb(251 246 236 / .25); font-size: 1.0625rem; }
 
 @media (max-width: 64rem) {
   .nav { display: none; }
   .menu { display: block; }
   .top { gap: .5rem; }
-  .schedule .side, .schedule .tables { grid-column: 1/-1; }
-  .tables { margin-top: 2.5rem; }
-  .places ul { grid-template-columns: 1fr 1fr; row-gap: 2.5rem; }
-  .story, .then-now { grid-column: 1/-1; }
-  .then-now { margin-top: 2.5rem; }
+  .side, .coming { grid-column: 1/-1; }
+  .coming { margin-top: 3rem; }
+  .places ul { grid-template-columns: 1fr 1fr; row-gap: 3rem; }
+  .years, .then-now { grid-column: 1/-1; }
+  .then-now { position: static; }
+  .appeal, .brick-copy { grid-column: 1/9; }
+  .bricks { grid-column: 9/-1; }
   .foot > div, .foot dl, .foot nav { grid-column: 1/-1; }
 }
 @media (max-width: 50rem) {
   body { font-size: 1.1875rem; }
   .logo { width: min(10.5rem, 42vw); }
-  .hero { grid-template-columns: 1fr 1fr; gap: .5rem; padding-top: 1rem; }
-  .p1 { grid-column: 1/-1; grid-row: 1; }
-  .lead { grid-row: 2; margin-block: 1.5rem 1.75rem; }
-  .p2, .p3 { grid-row: 3; }
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .dancers { grid-row: 1; height: auto; aspect-ratio: 4/3; }
+  .field { padding: 1.75rem var(--pad) 2.5rem; }
+  h1 { font-size: clamp(2.3rem, 10.5vw, 3.4rem); }
   .schedule, .history, .give, .foot { grid-template-columns: 1fr; }
-  .rows li { grid-template-columns: 1fr; gap: 0; }
+  .dated li { grid-template-columns: 1fr; gap: .25rem; }
   .places ul { grid-template-columns: 1fr; }
-  .wide { aspect-ratio: 1.4; }
-  .bricks, .appeal { grid-column: 1/-1; }
-  .bricks { aspect-ratio: 4/3; margin-bottom: 2rem; }
+  .appeal, .brick-copy, .bricks { grid-column: 1/-1; grid-row: auto; }
+  .bricks { aspect-ratio: 4/3; }
 }
 @media (max-width: 23rem) {
   .btn-big { font-size: 1.0625rem; padding-inline: .9em; }
@@ -239,4 +276,5 @@ dt { font-weight: 500; font-size: 1.0625rem; }
 @media (forced-colors: active) {
   .logo img { forced-color-adjust: none; background: white; }
   .btn { border: 2px solid; }
+  .hem { display: none; }
 }

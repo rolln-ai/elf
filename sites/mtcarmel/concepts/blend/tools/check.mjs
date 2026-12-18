@@ -79,7 +79,7 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
   say(!r.taps.length, `tap targets under 48 px tall: ${JSON.stringify(r.taps)}`);
   for (const l of r.lows) say(l.ok, `contrast ${l.c}:1  rgb(${l.fg}) on rgb(${l.bg})  "${l.eg}"`);
   if (width === 390) {
-    const first = await page.evaluate(() => ['h1', '.cta .btn', '.top .btn', '.menu summary'].map((s) => { const b = document.querySelector(s).getBoundingClientRect(); return `${s} ${Math.round(b.top)}-${Math.round(b.bottom)}`; }));
+    const first = await page.evaluate(() => ['h1', '.cta .btn', '.top .btn', '.menu summary', '.dancers'].map((s) => { const b = document.querySelector(s).getBoundingClientRect(); return `${s} ${Math.round(b.top)}-${Math.round(b.bottom)}`; }));
     console.log('     first screen (844 tall):', first.join('; '));
   }
   await ctx.close();

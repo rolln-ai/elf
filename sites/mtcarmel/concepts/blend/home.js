@@ -12,7 +12,7 @@ menu.addEventListener('focusout', (event) => {
 });
 
 // Events carry data-end (when they finish); notes carry data-until (the last day to show, local time).
-const coming = document.querySelector('.coming');
+const coming = document.querySelector('.dated');
 function update() {
   const now = Date.now();
   let next = Infinity;
@@ -22,6 +22,7 @@ function update() {
     if (!row.hidden) next = Math.min(next, end);
   }
   coming.hidden = next === Infinity;
+  coming.previousElementSibling.hidden = coming.hidden; // its "Coming up" heading
   for (const note of document.querySelectorAll('[data-until]')) {
     const [y, m, d] = note.dataset.until.split('-').map(Number);
     note.hidden = now > new Date(y, m - 1, d, 23, 59, 59).getTime();

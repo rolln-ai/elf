@@ -227,3 +227,12 @@ figcaption { margin-top: .5rem; font-size: 1.0625rem; }
   .hemmed h1, .hemmed .lead { grid-column: 1/-1; }
   .hemmed .page-top { padding-bottom: calc(2.7rem + 10vw); }
 }
+
+/* More contrast: the mint and leaf words turn white and ink, and the green and
+   mint lines turn solid. scripts/contrast.mjs checks these swaps. */
+@media (prefers-contrast: more) {
+  .when span, .weekly li, .row .when span, .program-list .when, .event .when span, .team h3 span, .spaces .size, .levels thead th { color: white; }
+  .place, .call .icon { color: var(--ink); }
+  .story .grid, .rule, footer .grid { border-color: var(--ink); }
+  .agenda, .agenda details, .weekly li, .rows, .rows > li, .rows > [data-event], .program-list, .program-list > article, .team, .team > li, .spaces, .spaces > li, .levels, .levels th, .levels td, .levels tr { border-color: white; }
+}

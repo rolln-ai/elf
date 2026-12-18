@@ -23,7 +23,8 @@ const events = defineCollection({
     room: z.string().default(''),
     instructor: z.string().default(''),
     cost: z.string().default(''),
-    phone: phone.default('719-845-4838'),
+    // The editor leaves an empty phone as "": the main line stands in.
+    phone: z.union([phone, z.literal('').transform(() => '719-845-4838')]).default('719-845-4838'),
     // false for a date with nothing to register for (Happy Holidays!, a free movie)
     call: z.boolean().default(true),
   }).strict().refine((e) => e.end >= e.start, 'the event ends before it starts'),

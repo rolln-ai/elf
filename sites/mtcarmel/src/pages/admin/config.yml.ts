@@ -20,7 +20,7 @@ const exact = (url: string) => [`^${quote(url)}$`, `This link is pinned to ${url
 const PHONE = ['^[0-9]{3}-[0-9]{3}-[0-9]{4}$', 'Write it like 719-845-4838'];
 const MAIL = ['^[A-Za-z0-9._%+-]+@mc-wcc\\.org$', 'Use an address at mc-wcc.org'];
 const DAY = ['^([0-9]{4}-[0-9]{2}-[0-9]{2})?$', 'Write a date like 2027-04-30, or leave it empty'];
-const HREF = ['^(/|/[a-z0-9-]+(/[a-z0-9-]+)?(#[a-z0-9-]+)?|/s/[A-Za-z0-9._+%-]+\\.pdf|pinned:[a-z0-9-]+|mailto:[A-Za-z0-9._%+-]+@mc-wcc\\.org|tel:\\+1[0-9]{10}|https://.+)$', 'Write a page like /catering, a PDF like /s/file.pdf, an email like mailto:csegotta@mc-wcc.org, or a full https address'];
+const HREF = ['^(/|/[a-z0-9-]+(/[a-z0-9-]+)?(#[a-z0-9-]+)?|/s/[A-Za-z0-9._+%-]+\\.pdf|pinned:[a-z0-9-]+|mailto:[A-Za-z0-9._%+-]+@mc-wcc\\.org|tel:\\+1[0-9]{10}|https://(?!(?:www\\.)?mtcarmelcenter\\.org)[^\\s]+)$', 'Write a page like /catering, a PDF like /s/file.pdf, an email like mailto:csegotta@mc-wcc.org, or a full https address that is not on mtcarmelcenter.org'];
 const LINK = 'Where it goes: a page on this site (/catering), a PDF (/s/file.pdf), the Donate form (pinned:donate), or an https address on a site listed in src/lib/link-hosts.json';
 const PHOTO = 'Photo';
 const ALT = 'What the photo shows, for people who cannot see it';
@@ -124,7 +124,7 @@ export const GET: APIRoute = async ({ site }) => {
           { name: 'start', label: 'Starts, Trinidad time', ...clock },
           { name: 'end', label: 'Ends, Trinidad time', ...clock },
           maybe('room', 'Room'), maybe('instructor', 'Instructor'), cost,
-          text('phone', 'Phone to register', { default: '719-845-4838', pattern: PHONE }),
+          maybe('phone', 'Phone to register (left empty, it is 719-845-4838)', { pattern: PHONE }),
           { name: 'call', label: 'Show “Call to register”', widget: 'boolean', default: true, required: false },
           { name: 'body', label: 'About the event', required: false, ...BODY, editor_components: [] },
         ],

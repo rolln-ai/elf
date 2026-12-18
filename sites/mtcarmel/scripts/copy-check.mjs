@@ -1,12 +1,12 @@
 // Copy check (runs after `astro build`) on the text visitors see: page text,
 // alt, title, and meta/share text.
 //   1. No em dashes, spaced en dashes, or hyphens set as dashes ("word - word")
-//      anywhere, including in ESC's
+//      anywhere, including in Mt. Carmel's
 //      own words (docs/copy-changes.md lists each one that was replaced).
 //   2. No run of three or more words in capitals in anything written for
 //      this site.
 //   3. List endings without a serial comma (", X and Y") in anything written
-//      for this site. ESC's own sentences are skipped in 2 and 3: any
+//      for this site. Mt. Carmel's own sentences are skipped in 2 and 3: any
 //      sentence that appears in the crawl of their site (docs/crawl) stays as
 //      they wrote it. docs/copy-check-ok.txt holds hand-checked sentences that
 //      only look like a list.

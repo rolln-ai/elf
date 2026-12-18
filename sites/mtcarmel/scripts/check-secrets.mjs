@@ -1,13 +1,13 @@
 // Stops the build when a file in docs/ or src/ holds a link it may not: one that
 // signs someone in, one that carries a session, a token, or a key, or one that
-// opens a file of ESC's own on Google Drive, Docs, or Sheets (the board's
-// finances were linked from a page of the old site). The rule is in
+// opens a private file on Google Drive, Docs, or Sheets
+// (the rule came from Day 17, where a board's finances were linked). The rule is in
 // scripts/lib/private-links.mjs, which the crawl uses too. Runs in "pnpm build".
 //   node scripts/check-secrets.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { mayNotKeep, portal, redact, URLS } from './lib/private-links.mjs';
+import { mayNotKeep, redact, URLS } from './lib/private-links.mjs';
 
 // The rule itself, with made-up addresses. None of these is a real link.
 const fake = 'a1b2c3d4e5'.repeat(4);
@@ -22,10 +22,8 @@ for (const bad of [
   sheet, drive, `https://docs.google.com/document/d/${fake}/edit`, `https://case.example/go?to=${encodeURIComponent(drive)}`,
 ]) assert.notEqual(mayNotKeep(bad), '', `the check should refuse ${bad}`);
 for (const fine of [
-  'https://www.elsistemacolorado.org/', 'https://www.youtube.com/watch?v=mVbZEMt3NfM', 'https://forms.gle/c86FBEbU7ipNfoLc8',
-  'https://docs.google.com/forms/d/e/1FAIpQLSfOO27Z9QlTTl130i5vCSN032DwaROzedJyW9Y5_q5G9nLxOw/viewform',
-  'https://www.zeffy.com/en-US/donation-form/annual-giving-campaign-14', 'https://example.org/login', 'https://example.org/hash/tables',
-  'https://simplyk-bucket-production.s3.ca-central-1.amazonaws.com/deliveries/5b034255-288c-4183-b504-173846c24e19/body.html',
+  'https://www.mtcarmelcenter.org/', 'https://www.facebook.com/MtCarmelCenter/', 'https://www.thatsmybrick.com/mtcarmel',
+  'https://forms.donorsnap.com/form?id=49e3b1d5-eb23-4fd8-8105-4ec3b2749f00', 'https://example.org/login', 'https://example.org/hash/tables',
   widget, `${widget}&key=REDACTED`,
 ]) assert.equal(mayNotKeep(fine), '', `the check should allow ${fine}`);
 
@@ -35,7 +33,6 @@ assert.equal(redact(`"href": "${drive}"`), '"href": "[redacted: board file]"');
 assert.equal(redact(`[Embed: ${widget}&key=${fake}&x=1]`), `[Embed: ${widget}&key=REDACTED&x=1]`);
 assert.equal(redact(`(https://case.example/auto-login/${fake})`), '([redacted: sign-in link])');
 assert.equal(redact(`See ${widget}.`), `See ${widget}.`);
-assert.ok(portal('https://www.elsistemacolorado.org/esc-board-portal-copy') && !portal('https://www.elsistemacolorado.org/board') && !portal('https://www.elsistemacolorado.org/board-application'), 'the crawl leaves out the board portal, and no other page');
 
 const TEXT = /\.(md|mdx|json|csv|txt|html?|xml|ya?ml|astro|ts|tsx|js|mjs|cjs|css|svg)$/i;
 const found = [];
@@ -56,4 +53,4 @@ for (const root of ['docs', 'src']) {
   }
 }
 assert.deepEqual(found, [], `These links may not be kept in docs/ or src/. Put [redacted] in place of the address, or REDACTED in place of a key:\n${found.join('\n')}\n`);
-console.log(`check-secrets: ${links} addresses in ${files} files under docs/ and src/, and none signs anyone in, carries a token or a key, or opens a file of ESC's own`);
+console.log(`check-secrets: ${links} addresses in ${files} files under docs/ and src/, and none signs anyone in, carries a token or a key, or opens a private file`);

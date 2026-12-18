@@ -12,16 +12,19 @@ import { allEvents } from '../../lib/events';
 export async function getStaticPaths() {
   const all = await allEvents();
   const bodies = new Map((await getCollection('events')).map((e) => [e.id, e.body ?? '']));
-  return all.map((e) => ({ params: { slug: e.id }, props: { e, body: bodies.get(e.id) ?? '' } }));
+  // The old calendar lists a few dates twice (Ziccardi Strings on January 20). Each copy keeps its own address, and its title says which listing it is.
+  const twin = (e: (typeof all)[number]) => all.filter((x) => x.title === e.title && x.start === e.start);
+  return all.map((e) => ({ params: { slug: e.id }, props: { e, body: bodies.get(e.id) ?? '', listing: twin(e).length > 1 ? twin(e).indexOf(e) + 1 : 0 } }));
 }
-const { e, body } = Astro.props;
+const { e, body, listing } = Astro.props;
 const where = `src/content/events/${e.id}.md`;
 const html = body.trim() ? block(body, where) : '';
 const when = `${fullDate(e.start)}, ${hours(e.start, e.end)}`;
-const description = `${e.title}: ${when}${e.room ? `, ${e.room}` : ''}, at ${site.name}.`.slice(0, 158);
+const again = listing ? ` (listing ${listing})` : '';
+const description = `${e.title}: ${when}${e.room ? `, ${e.room}` : ''}, at ${site.name}${again}.`;
 const ld = [{ '@context': 'https://schema.org', '@type': 'Event', name: e.title, startDate: e.start, endDate: e.end, eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', location: { '@type': 'Place', name: e.room || site.name, address: `${site.street}, ${site.city}, ${site.region} ${site.zip}` }, organizer: { '@id': new URL('/#org', Astro.site).href } }];
 ---
-<Base title={e.title} description={description} ld={ld}>
+<Base title={`${e.title}, ${fullDate(e.start)}${again}`} description={description} ld={ld}>
   <article class="event">
     <header class="band">
       <div class="grid">

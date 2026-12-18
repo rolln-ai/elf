@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/finalize-output.mjs",
+    "build": "node scripts/check-secrets.mjs && node scripts/contrast.mjs && node scripts/check-uploads.mjs && node scripts/check-guards.mjs && node scripts/check-vendor.mjs && node scripts/check-map.mjs && node scripts/check-words.mjs && astro build && node scripts/finalize-output.mjs && node scripts/check-cms.mjs && node scripts/copy-check.mjs && node scripts/check-labels.mjs && node scripts/check-links.mjs",
     "preview": "astro preview",
     "serve": "node scripts/serve.mjs",
     "contrast": "node scripts/contrast.mjs",
@@ -39,8 +39,7 @@
     "words": "node scripts/words.mjs",
     "og": "node scripts/og.mjs",
     "icons": "node scripts/icons.mjs",
-    "paths": "node scripts/paths.mjs",
-    "build:full": "node scripts/check-secrets.mjs && node scripts/contrast.mjs && node scripts/check-uploads.mjs && node scripts/check-guards.mjs && node scripts/check-vendor.mjs && node scripts/check-map.mjs && node scripts/check-words.mjs && astro build && node scripts/finalize-output.mjs && node scripts/check-cms.mjs && node scripts/copy-check.mjs && node scripts/check-labels.mjs && node scripts/check-links.mjs"
+    "paths": "node scripts/paths.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",

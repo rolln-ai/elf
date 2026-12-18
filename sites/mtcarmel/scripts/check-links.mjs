@@ -64,7 +64,7 @@ for (const f of files) {
     }
   }
   // The "About this preview" note and the canonical address are the site's own, not content.
-  const content = html.replace(/<div class="preview"[\s\S]*?<\/div>/, '').replace(/<link rel="canonical"[^>]*>/, '');
+  const content = html.replace(/<p class="note">[\s\S]*?<\/p>/, '').replace(/<link rel="canonical"[^>]*>/, '');
   for (const s of strayLinks(content, pageOf(f))) bad.push(`${s}  ${where}`);
   for (const s of wrongSlots(content)) bad.push(`${s}  ${where}`);
   for (const s of wrongFixed(content, pageOf(f))) bad.push(`${s}  ${where}`);

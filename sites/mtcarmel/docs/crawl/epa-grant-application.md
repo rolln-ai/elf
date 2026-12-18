@@ -20,13 +20,13 @@ The draft grant application and Analysis of Brownfield Cleanup Alternatives docu
 
 Please join the meeting online by typing the website below into your computer, tablet, or phone.
 
-https://meet.goto.com/892785253
+[redacted: meeting link]
 
 [Button: DOWNLOAD APPLICATION PRESENTATION](https://www.mtcarmelcenter.org/s/Holy-Trinity-Brownfield-Grant-Application-Presentation-11-7-2022.pdf)
 
 You can also dial in for audio-only using your phone.
 
 United States: +1 (571) 317-3122 
- Access Code: 892-785-253
+ Access Code: [redacted]
 
 Please submit comments during the online meeting or via email (tlamb@phillong.com) by November 14, 2022.

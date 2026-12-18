@@ -1,6 +1,7 @@
 // What the crawl of mtcarmelcenter.org (copied from Day 17) may not keep: links that open the org's
-// own files (files on Google Drive, Docs, and Sheets), its board
-// portal, sign-in links, and keys. scripts/crawl.mjs cuts them as it saves, and
+// own files (files on Google Drive, Docs, and Sheets), a file's place in someone's
+// own OneDrive or SharePoint (/personal/...), its board portal, sign-in links,
+// keys, online meeting links, and the dial-in codes printed beside them. scripts/crawl.mjs cuts them as it saves, and
 // scripts/check-secrets.mjs stops the build if one is in docs/ or src/.
 
 // A long run of letters and digits that is not a plain word or number: a token.
@@ -19,11 +20,39 @@ export function ownFile(href) {
   return /^docs\.google\.com$/i.test(u.hostname) && !/^\/forms\//.test(u.pathname) && u.pathname.length > 1;
 }
 
+/** A file's own place in someone's OneDrive or SharePoint, which names their account and folders. A share link (/:b:/p/name/code) is not one. */
+export function personalPath(href) {
+  let u;
+  try { u = new URL(href); } catch { return false; }
+  const host = u.hostname.toLowerCase(), p = decodeURIComponent(u.pathname).toLowerCase();
+  if (/(^|\.)onedrive\.live\.com$|^1drv\.ms$/.test(host)) return true;
+  return /\.sharepoint\.com$/.test(host) && /(^|\/)(personal|_layouts)\//.test(p);
+}
+
+/** A link that joins an online meeting: GoTo, Zoom, Teams, Google Meet, or Webex. */
+export function meeting(href) {
+  let u;
+  try { u = new URL(href); } catch { return false; }
+  const host = u.hostname.toLowerCase(), p = u.pathname;
+  if (/(^|\.)(meet\.goto\.com|gotomeet\.me|gotomeeting\.com|goto\.com)$/.test(host) && /\d{6,}|\/join\//.test(p)) return true;
+  if (/(^|\.)zoom\.(us|com)$/.test(host) && /^\/(j|w|s|my|wc)\//.test(p)) return true;
+  if (/^teams\.(microsoft|live)\.com$/.test(host) && /meetup-join|\/meet\//i.test(p)) return true;
+  if (host === 'meet.google.com' && p.length > 1) return true;
+  return /(^|\.)webex\.com$/.test(host) && /\/(meet|join|j\.php|wbxmjs)/i.test(p);
+}
+
+// "Access Code: 123-456-789", "Meeting ID 123 4567 8901", "Passcode: 4821": a code to join a call.
+export const DIAL_CODE = /\b(access|meeting|participant|attendee|conference|webinar)\s*(code|id|number|#)\s*:?\s*\d[\d -]{4,}\d|\b(passcode|pin)\s*:?\s*\d{4,}/gi;
+/** Text with each labeled dial-in code cut, the label kept. */
+export const redactCodes = (text) => text.replace(DIAL_CODE, (m) => `${m.replace(/[\d -]+$/, '').replace(/\s*:?\s*$/, '')}: [redacted]`);
+
 /** Why an address may not be kept, or '' when it is fine. */
 export function mayNotKeep(href) {
   let u;
   try { u = new URL(href); } catch { return ''; }
   if (ownFile(href)) return "a file of the org's own at Google";
+  if (personalPath(href)) return 'a file path in someone’s own OneDrive or SharePoint';
+  if (meeting(href)) return 'an online meeting link';
   const parts = u.pathname.split('/').filter(Boolean).map((p) => { try { return decodeURIComponent(p); } catch { return p; } });
   if (parts.some((p) => /^(auto[-_]?login|magic[-_]?link)$/i.test(p))) return 'an auto-login address';
   if (/;jsessionid=/i.test(u.pathname)) return 'a session id in the address';
@@ -42,5 +71,7 @@ export const URLS = /https?:\/\/[^\s"'<>`)\]]+/gi;
 export const redact = (text) => text.replace(URLS, (href) => {
   if (!mayNotKeep(href)) return href;
   const keyless = href.replace(/([?&](?:amp;)?)([\w-]+)=([^&#]*)/g, (m, lead, name, value) => (QUERY_NAMES.test(name) && token(value) ? `${lead}${name}=REDACTED` : m));
-  return mayNotKeep(keyless) ? (ownFile(href) ? '[redacted: board file]' : '[redacted: sign-in link]') : keyless;
+  return mayNotKeep(keyless) ? (ownFile(href) ? '[redacted: board file]' : personalPath(href) ? '[redacted: personal file path]' : meeting(href) ? '[redacted: meeting link]' : '[redacted: sign-in link]') : keyless;
 });
+/** Everything the crawl may not keep, cut: the addresses above and the dial-in codes. */
+export const redactAll = (text) => redactCodes(redact(text));

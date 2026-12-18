@@ -1,13 +1,15 @@
 // Stops the build when a file in docs/ or src/ holds a link it may not: one that
-// signs someone in, one that carries a session, a token, or a key, or one that
-// opens a private file on Google Drive, Docs, or Sheets
-// (the rule came from Day 17, where a board's finances were linked). The rule is in
+// signs someone in, one that carries a session, a token, or a key, one that
+// opens a private file on Google Drive, Docs, or Sheets (the rule came from
+// Day 17, where a board's finances were linked), a file's path in someone's own
+// OneDrive or SharePoint, or an online meeting link; or a labeled dial-in code
+// ("Access Code: ...") beside one (Day 18's security review, S2 and S3). The rule is in
 // scripts/lib/private-links.mjs, which the crawl uses too. Runs in "pnpm build".
 //   node scripts/check-secrets.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { mayNotKeep, redact, URLS } from './lib/private-links.mjs';
+import { mayNotKeep, redact, redactAll, URLS, DIAL_CODE } from './lib/private-links.mjs';
 
 // The rule itself, with made-up addresses. None of these is a real link.
 const fake = 'a1b2c3d4e5'.repeat(4);
@@ -20,11 +22,19 @@ for (const bad of [
   // A video widget gets no pass: not for its own key, and not for anything else it carries.
   `${widget}&key=${fake}`, `${widget}&token=${fake}`, `${widget}&url=${encodeURIComponent(`https://case.example/in?access_token=${fake}`)}`,
   sheet, drive, `https://docs.google.com/document/d/${fake}/edit`, `https://case.example/go?to=${encodeURIComponent(drive)}`,
+  // A file's own place in someone's OneDrive names their account and folders.
+  'https://example-my.sharepoint.com/:b:/r/personal/someone_example_com/Documents/Letters/Issue%201.pdf?csf=1&web=1',
+  'https://example-my.sharepoint.com/personal/someone_example_com/_layouts/15/onedrive.aspx', 'https://onedrive.live.com/?id=ABC123&cid=DEF456', 'https://1drv.ms/b/s!Abc',
+  // A link that joins a meeting, with its number in it.
+  'https://meet.goto.com/123456789', 'https://global.gotomeeting.com/join/123456789', 'https://us02web.zoom.us/j/81234567890?pwd=abc', 'https://meet.google.com/abc-defg-hij',
+  'https://teams.microsoft.com/l/meetup-join/19%3ameeting_abc/0', 'https://example.webex.com/meet/someone',
 ]) assert.notEqual(mayNotKeep(bad), '', `the check should refuse ${bad}`);
 for (const fine of [
   'https://www.mtcarmelcenter.org/', 'https://www.facebook.com/MtCarmelCenter/', 'https://www.thatsmybrick.com/mtcarmel',
   'https://forms.donorsnap.com/form?id=49e3b1d5-eb23-4fd8-8105-4ec3b2749f00', 'https://example.org/login', 'https://example.org/hash/tables',
   widget, `${widget}&key=REDACTED`,
+  // A share link to one file is how the Beacon issues are offered; it names no folder.
+  'https://example-my.sharepoint.com/:b:/p/someone/AbCdEfGh123?e=xyz', 'https://www.goto.com/', 'https://zoom.us/', 'https://www.webex.com/',
 ]) assert.equal(mayNotKeep(fine), '', `the check should allow ${fine}`);
 
 // What the crawl saves goes through the same rule.
@@ -33,6 +43,13 @@ assert.equal(redact(`"href": "${drive}"`), '"href": "[redacted: board file]"');
 assert.equal(redact(`[Embed: ${widget}&key=${fake}&x=1]`), `[Embed: ${widget}&key=REDACTED&x=1]`);
 assert.equal(redact(`(https://case.example/auto-login/${fake})`), '([redacted: sign-in link])');
 assert.equal(redact(`See ${widget}.`), `See ${widget}.`);
+assert.equal(redact('Join at https://meet.goto.com/123456789 now'), 'Join at [redacted: meeting link] now');
+assert.equal(redact('"href": "https://example-my.sharepoint.com/:b:/r/personal/a_b_com/Documents/x.pdf?csf=1"'), '"href": "[redacted: personal file path]"');
+// A dial-in code beside its label goes; the label stays, so the page still reads.
+for (const [said, kept] of [['Access Code: 123-456-789', 'Access Code: [redacted]'], ['Meeting ID 812 3456 7890', 'Meeting ID: [redacted]'], ['Passcode: 482193', 'Passcode: [redacted]'], ['Conference number: 5551234', 'Conference number: [redacted]']]) {
+  assert.equal(redactAll(said), kept); assert.ok(said.match(DIAL_CODE), `the check should find "${said}"`);
+}
+for (const fine of ['Call 719-845-4838 to register.', 'Monday Nov. 7, 2022 5:30 to 6:30 PM', 'Access Code: [redacted]', 'the meeting on 11-7-2022']) assert.equal(fine.match(DIAL_CODE), null, `the check should allow "${fine}"`);
 
 const TEXT = /\.(md|mdx|json|csv|txt|html?|xml|ya?ml|astro|ts|tsx|js|mjs|cjs|css|svg)$/i;
 const found = [];
@@ -43,6 +60,8 @@ for (const root of ['docs', 'src']) {
     if (!TEXT.test(file) || !fs.statSync(file).isFile()) continue;
     files++;
     for (const [n, line] of fs.readFileSync(file, 'utf8').split('\n').entries()) {
+      // The code itself is never printed either.
+      for (const m of line.matchAll(DIAL_CODE)) found.push(`${file}:${n + 1}: a dial-in code labeled "${m[0].replace(/[\d -]+$/, '').trim()}"`);
       for (const [href] of line.matchAll(URLS)) {
         links++;
         const why = mayNotKeep(href.replace(/[.,;:!?]+$/, ''));
@@ -52,5 +71,5 @@ for (const root of ['docs', 'src']) {
     }
   }
 }
-assert.deepEqual(found, [], `These links may not be kept in docs/ or src/. Put [redacted] in place of the address, or REDACTED in place of a key:\n${found.join('\n')}\n`);
-console.log(`check-secrets: ${links} addresses in ${files} files under docs/ and src/, and none signs anyone in, carries a token or a key, or opens a private file`);
+assert.deepEqual(found, [], `These may not be kept in docs/ or src/. Put [redacted] in place of the address or code, or REDACTED in place of a key:\n${found.join('\n')}\n`);
+console.log(`check-secrets: ${links} addresses in ${files} files under docs/ and src/, and none signs anyone in, carries a token or a key, opens a private file, names a personal file path, or joins a meeting; no dial-in code is kept`);

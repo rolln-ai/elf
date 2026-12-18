@@ -21,7 +21,9 @@ const PHONE = ['^[0-9]{3}-[0-9]{3}-[0-9]{4}$', 'Write it like 719-845-4838'];
 const MAIL = ['^[A-Za-z0-9._%+-]+@mc-wcc\\.org$', 'Use an address at mc-wcc.org'];
 const DAY = ['^([0-9]{4}-[0-9]{2}-[0-9]{2})?$', 'Write a date like 2027-04-30, or leave it empty'];
 const HREF = ['^(/|/[a-z0-9-]+(/[a-z0-9-]+)?(#[a-z0-9-]+)?|/s/[A-Za-z0-9._+%-]+\\.pdf|pinned:[a-z0-9-]+|mailto:[A-Za-z0-9._%+-]+@mc-wcc\\.org|tel:\\+1[0-9]{10}|https://(?!(?:www\\.)?mtcarmelcenter\\.org)[^\\s]+)$', 'Write a page like /catering, a PDF like /s/file.pdf, an email like mailto:csegotta@mc-wcc.org, or a full https address that is not on mtcarmelcenter.org'];
-const LINK = 'Where it goes: a page on this site (/catering), a PDF (/s/file.pdf), the Donate form (pinned:donate), or an https address on a site listed in src/lib/link-hosts.json';
+const LINK = 'Where it goes: a page on this site (/catering), a PDF (/s/file.pdf), the Donate form (pinned:donate), the Legacy Brick store (pinned:bricks), or an https address on a site listed in src/lib/link-hosts.json';
+// A Beacon issue: a PDF here, a share link to one file, or "live" for the copy on Mt. Carmel's own Newsletter page.
+const ISSUE = ['^(/s/[A-Za-z0-9._+%-]+\\.pdf|live|https://phillong-my\\.sharepoint\\.com/:b:/[gps]/[A-Za-z0-9._-]+/[A-Za-z0-9_-]{20,}(\\?e=[A-Za-z0-9]+)?)$', 'Write a PDF like /s/file.pdf, a share link to one file (https://phillong-my.sharepoint.com/:b:/p/name/code), or live for the issue on mtcarmelcenter.org/newsletter. Never a path into someone’s OneDrive folders.'];
 const PHOTO = 'Photo';
 const ALT = 'What the photo shows, for people who cannot see it';
 const BODY = { widget: 'markdown', modes: ['rich_text', 'raw'], buttons: ['bold', 'italic', 'link', 'heading-two', 'heading-three', 'bulleted-list', 'numbered-list'], editor_components: ['image'] };
@@ -62,6 +64,7 @@ function field(name: string, all: Json[], whole: boolean, at: string): Field {
   if (typeof v === 'string') {
     if (v.startsWith('/photos/')) return { ...base, label: call(name), widget: 'image', choose_url: false };
     if (name === 'body') return { ...base, label: call(name), ...BODY };
+    if (name === 'href' && at === 'newsletters.issues') return { ...base, label: 'Where it goes', widget: 'string', pattern: ISSUE };
     if (name === 'href') return { ...base, label: LINK, widget: 'string', pattern: HREF };
     if (at === 'site.links' && name === 'donate') return { ...base, label: call(name), widget: 'string', pattern: exact(pinned.donate) };
     if (name === 'phone' || name === 'register') return { ...base, label: call(name), widget: 'string', pattern: PHONE };

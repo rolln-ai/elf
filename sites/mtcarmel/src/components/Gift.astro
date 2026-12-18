@@ -7,6 +7,7 @@ import home from '../content/pages/home.json';
 import giving from '../content/settings/giving.json';
 import { site } from '../lib/site';
 import { line } from '../lib/text';
+import { resolve } from '../lib/links';
 interface Props { big: { src: string; alt: string }; small: { src: string; alt: string }; where: string; page: string }
 const { big, small, where, page } = Astro.props;
 const W = 'src/content/pages/home.json';
@@ -19,7 +20,7 @@ const W = 'src/content/pages/home.json';
       <a class="button" href={site.links.donate}>Donate</a>
       <h3>{home.bricksHeading}</h3>
       <p set:html={line(home.bricksText, W)} />
-      <a href={site.links.bricks}>{home.bricksLink} <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a href={resolve('pinned:bricks')}>{home.bricksLink} <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
       <p class="fine">{giving.enterpriseZone} {page !== '/waystosupport' && <a href="/waystosupport">Ways to support</a>}</p>
     </div>
   </div>

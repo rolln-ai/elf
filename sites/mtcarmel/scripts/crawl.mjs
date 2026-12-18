@@ -7,7 +7,7 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
-import { redact } from './lib/private-links.mjs';
+import { redactAll as redact } from './lib/private-links.mjs';
 
 const ROOT = 'https://www.mtcarmelcenter.org';
 const OUT = 'sites/mtcarmel/docs/crawl';

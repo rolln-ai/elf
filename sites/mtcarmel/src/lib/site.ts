@@ -6,11 +6,11 @@ export { site };
 export const indexable = process.env.INDEXABLE === '1';
 
 // Where money goes is pinned: an edit in the CMS that points it at another
-// address stops the build instead of publishing it.
+// address stops the build instead of publishing it. The Legacy Brick store is
+// not in the CMS at all: every link to it is pinned:bricks (src/lib/link-hosts.json).
 mustBe('donate', site.links.donate, 'site.json: links.donate');
 mustBe('map', site.links.map, 'site.json: links.map');
 mustBe('map', site.links.gardensMap, 'site.json: links.gardensMap');
-mustBe('bricks', site.links.bricks, 'site.json: links.bricks');
 mustBe('social', site.links.facebook, 'site.json: links.facebook');
 mustBe('health', site.links.salud, 'site.json: links.salud');
 mustBe('family', site.links.veterans, 'site.json: links.veterans');

@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { target, wrongTarget } from './lib/release-target.mjs';
-import { rules, pinned, fixed, fixedLink, localPath, resolve, strayLinks, wrongFixed, wrongSlots, slots } from '../src/lib/links.ts';
+import { rules, pinned, pinnedOn, fixed, fixedLink, localPath, resolve, strayLinks, wrongFixed, wrongPinned, wrongSlots, slots } from '../src/lib/links.ts';
 import { reader, line, facts, slug } from '../src/lib/text.ts';
 
 const D = pinned.donate;
@@ -17,11 +17,13 @@ const cases = {
   donate: { ok: [D], no: ['https://forms.donorsnap.com/', 'https://forms.donorsnap.com/form?id=00000000-0000-0000-0000-000000000000', `${D}&x=1`, ` ${D}`, D.replace('https', 'http'), D.replace('forms.donorsnap.com', 'forms.donorsnap.com.evil.example'), 'https://www.paypal.com/donate', 'javascript:alert(1)', ''] },
   social: { ok: ['https://www.facebook.com/mtcarmelcenter'], no: ['https://facebook.com.evil.example/x', 'https://www.mtcarmelcenter.org/', 'http://www.facebook.com/mtcarmelcenter'] },
   map: { ok: ['https://www.google.com/maps/search/?api=1&query=911+Robinson+Ave+Trinidad+CO+81082'], no: ['https://www.google.com.evil.example/maps', 'http://www.google.com/maps'] },
-  bricks: { ok: ['https://www.thatsmybrick.com/mtcarmel'], no: ['https://thatsmybrick.com.evil.example/'] },
-  newsletter: { ok: ['https://phillong-my.sharepoint.com/:b:/r/personal/x/Documents/December.pdf'], no: ['https://phillong-my.sharepoint.com/personal/x/_layouts/15/onedrive.aspx', 'https://someone-my.sharepoint.com/:b:/r/x.pdf'] },
+  // The Legacy Brick store is pinned, path and all (security review S1): another campaign on the same host is refused.
+  bricks: { ok: [pinned.bricks], no: ['https://www.thatsmybrick.com/mtcarmel', 'https://www.thatsmybrick.com/mtchwcc', 'https://www.thatsmybrick.com/mtchwcc/?ref=x', 'https://www.thatsmybrick.com/mtchwcc/other', 'https://www.thatsmybrick.com/', 'http://www.thatsmybrick.com/mtchwcc/', 'https://thatsmybrick.com/mtchwcc/', 'https://thatsmybrick.com.evil.example/mtchwcc/', ''] },
+  // A Beacon issue is a share link to one file, never a path into someone's OneDrive (S3).
+  newsletter: { ok: ['https://phillong-my.sharepoint.com/:b:/p/someone/IQAzFftuN5kmQbqwbHa4PvQ5Ab86Qlb0wbajxvDybsX5b9w?e=qL36ua', 'https://phillong-my.sharepoint.com/:b:/p/someone/IQA2g59QHOd0TprMPjLJhuJ5AX7Z6dnotq_Mdn179fVNdBA'], no: ['https://phillong-my.sharepoint.com/:b:/r/personal/x/Documents/December.pdf', 'https://phillong-my.sharepoint.com/:b:/r/personal/x_y_com/Documents/Beacon/December%202025.pdf?csf=1&web=1&e=abc', 'https://phillong-my.sharepoint.com/personal/x/_layouts/15/onedrive.aspx', 'https://someone-my.sharepoint.com/:b:/r/x.pdf', 'https://phillong-my.sharepoint.com/:b:/p/someone/IQAzFftuN5kmQbqwbHa4PvQ5Ab86Qlb0wbajxvDybsX5b9w?download=1'] },
   page: {
     ok: ['/', '/catering', '/event-calendar/free-movie-elf', '/about-us#history', 'mailto:csegotta@mc-wcc.org', 'tel:+17198454838', 'pinned:donate', 'https://www.facebook.com/mtcarmelcenter', 'https://www.saludclinic.org/'],
-    no: ['//evil.example', '/\\evil.example', '/catering/', 'javascript:alert(1)', 'JaVaScRiPt:alert(1)', 'data:text/html,x', 'http://www.mtcarmelcenter.org/', 'https://evil.example/', 'mailto:someone@evil.example', 'mailto:csegotta@mc-wcc.org?bcc=x@evil.example', 'tel:5551234', 'tel:+171984548755', 'catering', '#top', 'https://www.paypal.com/donate',
+    no: ['https://www.thatsmybrick.com/mtchwcc/', 'https://www.thatsmybrick.com/other/', '//evil.example', '/\\evil.example', '/catering/', 'javascript:alert(1)', 'JaVaScRiPt:alert(1)', 'data:text/html,x', 'http://www.mtcarmelcenter.org/', 'https://evil.example/', 'mailto:someone@evil.example', 'mailto:csegotta@mc-wcc.org?bcc=x@evil.example', 'tel:5551234', 'tel:+171984548755', 'catering', '#top', 'https://www.paypal.com/donate',
       'pinned:constructor', 'pinned:__proto__', 'live:contact', 'fixed:contact', 'constructor:name',
       // The three live pages with the old forms are not an editor's to write, by address or by name.
       ...live],
@@ -34,7 +36,7 @@ for (const [rule, { ok, no }] of Object.entries(cases)) {
 }
 // No content file writes a fixed address or the Donate address itself.
 const content = fs.readdirSync('src/content', { recursive: true }).filter((f) => /\.(json|md)$/.test(f) && f !== 'settings/site.json').map((f) => [f, fs.readFileSync(`src/content/${f}`, 'utf8')]);
-for (const [f, text] of content) for (const a of [...live, D]) assert.ok(!text.includes(`(${a}`) && !text.includes(`"${a}"`), `${f} repeats ${a}. Write pinned:donate, or leave the live pages to their templates.`);
+for (const [f, text] of content) for (const a of [...live, ...Object.values(pinned)]) assert.ok(!text.includes(`(${a}`) && !text.includes(`"${a}"`), `${f} repeats ${a}. Write pinned:donate or pinned:bricks, or leave the live pages to their templates.`);
 // The finished pages: each fixed address on its own page, and no other.
 for (const [page, href, want] of [
   ['/contact', fixed.contact.address, true], ['/', fixed.contact.address, false], ['/newsletter', fixed.contact.address, false],
@@ -53,6 +55,29 @@ for (const s of slots) for (const w of s.words) {
   for (const o of others) { assert.ok(wrongSlots(head + a(w, o)).length, `"${w}" must not go to ${o}`); n++; }
 }
 assert.equal(wrongSlots(a('Read more', '/about-us')).length, 1, 'every page must hold a Donate button');
+// The Legacy Brick store at all four placements (the gift section on the home
+// page, Emily's Garden, and Ways to Support, and the link in Ways to Support's
+// words): a changed path, a query, a swap to another address, a link too many,
+// and a missing one each stop the build, by its words or by its count.
+const B = pinned.bricks;
+const brick = (href, words = 'Purchase your Legacy Brick') => a(words, href);
+const placements = Object.entries(pinnedOn.bricks).flatMap(([page, k]) => Array.from({ length: k }, (_, i) => [page, k, i]));
+assert.equal(placements.length, 4, 'the Legacy Brick store has four placements');
+for (const [page, k, i] of placements) {
+  const words = page === '/waystosupport' && i === 1 ? 'thatsmybrick.com' : 'Purchase your Legacy Brick';
+  const html = (swap) => head + Array.from({ length: k }, (_, j) => (j === i ? swap : brick(B, j === 1 ? 'thatsmybrick.com' : undefined))).join('');
+  assert.deepEqual([...wrongSlots(html(brick(B, words))), ...wrongPinned(html(brick(B, words)), page)], [], `${page}, link ${i + 1}`); n++;
+  for (const other of ['https://www.thatsmybrick.com/mtcarmel/', `${B}?ref=campaign`, `${B}other`, 'https://www.thatsmybrick.com/', 'https://bricks.evil.example/mtchwcc/', '/waystosupport']) {
+    assert.ok(wrongSlots(html(brick(other, words))).length && wrongPinned(html(brick(other, words)), page).length, `${page}, link ${i + 1}: "${words}" must not go to ${other}`); n++;
+  }
+  assert.ok(wrongPinned(html(''), page).length, `${page} without its link ${i + 1} to the store must be refused`); n++;
+  assert.ok(wrongPinned(html(brick(B, words)) + brick(B), page).length, `${page} with a link too many must be refused`); n++;
+}
+assert.ok(wrongPinned(head + brick(B), '/catering').length, 'the store is linked only from its own pages');
+assert.ok(wrongSlots(head + a('Read more', B)).length, 'only words listed for it may go to the store');
+assert.equal(line('[thatsmybrick.com](pinned:bricks)', 'test'), `<a href="${B}">thatsmybrick.com</a>`);
+assert.throws(() => line(`[thatsmybrick.com](${B})`, 'test'), /must be/, 'the store is written pinned:bricks, never by its address');
+n += 3;
 assert.equal(wrongSlots(head + a('Read more', D)).length, 1, 'only words listed for it may go to the Donate form');
 // The three fixed links: the page that holds one must hold it, at its one
 // address. A swap, a page without it, the same words beside it going
@@ -189,4 +214,4 @@ fs.rmSync(elsewhere, { recursive: true });
 const keyed = fs.readdirSync('docs/crawl', { recursive: true }).filter((f) => fs.statSync(`docs/crawl/${f}`).isFile())
   .filter((f) => /AIza[0-9A-Za-z_-]{30,}/.test(fs.readFileSync(`docs/crawl/${f}`, 'utf8')));
 assert.deepEqual(keyed, [], `docs/crawl still holds a map key. Replace its value with REDACTED in: ${keyed.join(', ')}`);
-console.log(`check-guards: ${n} link cases passed; every Donate link goes to its one address and cannot be swapped; the three live-form links are each on their page, and a swap or an omission stops the build; other outside pages are held to their listed hosts; raw HTML in a page stops the build; a release to another Vercel project is refused; CMS sign-in is off on the preview hosts and unless every setting is present, and a whole sign-in against a stand-in for GitHub passes`);
+console.log(`check-guards: ${n} link cases passed; every Donate link goes to its one address and cannot be swapped; the Legacy Brick store is pinned at all four placements, and a changed path, a query, a swap, or an omission stops the build; the three live-form links are each on their page, and a swap or an omission stops the build; other outside pages are held to their listed hosts; raw HTML in a page stops the build; a release to another Vercel project is refused; CMS sign-in is off on the preview hosts and unless every setting is present, and a whole sign-in against a stand-in for GitHub passes`);

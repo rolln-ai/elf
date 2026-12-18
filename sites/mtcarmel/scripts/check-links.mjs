@@ -5,7 +5,9 @@
 //   - every #anchor exists on the page it points to;
 //   - every outside address is https, and is one src/lib/link-hosts.json
 //     allows there; every Donate button and form link goes to its own one
-//     address, and every page has a Donate button; each of the seven fixed links
+//     address, and every page has a Donate button; the Legacy Brick store is
+//     linked at its one pinned address, exactly as often as link-hosts.json
+//     says on each of its pages, and on no other page; each fixed link
 //     is on its own page and goes to its one address; every email is at
 //     mtcarmelcenter.org, and every phone link is a plain US number;
 //   - no page holds a form, and no page loads a script, frame, image, or
@@ -13,7 +15,7 @@
 //   node scripts/check-links.mjs [--hosts]      (exit 1 on any finding)
 import fs from 'node:fs';
 import path from 'node:path';
-import { fixed, strayLinks, wrongFixed, wrongSlots } from '../src/lib/links.ts';
+import { fixed, pinned, pinnedOn, strayLinks, wrongFixed, wrongPinned, wrongSlots } from '../src/lib/links.ts';
 const root = fs.existsSync('.vercel/output/static') ? '.vercel/output/static' : 'dist/client';
 const cfg = JSON.parse(fs.readFileSync('routing.json', 'utf8'));
 const redirects = new Set((cfg.redirects || []).map((r) => r.source.replace('{/}?', '')));
@@ -27,7 +29,7 @@ const idsOf = (clean) => {
 };
 const pageOf = (f) => `/${f.replace(/\/?index\.html$|\.html$/, '')}`;
 const bad = [];
-let n = 0, ext = 0;
+let n = 0, ext = 0, placed = 0;
 const MAIL = new RegExp(`^[A-Za-z0-9._%+-]+@(${[...JSON.parse(fs.readFileSync('src/lib/link-hosts.json', 'utf8')).mail, 'rolln.ai'].map((h) => h.replace(/\./g, '\\.')).join('|')})$`, 'i');
 const unent = (v) => v.replace(/&amp;/g, '&').replace(/&#38;/g, '&').replace(/&#x26;/gi, '&');
 const hosts = new Map();
@@ -68,6 +70,8 @@ for (const f of files) {
   for (const s of strayLinks(content, pageOf(f))) bad.push(`${s}  ${where}`);
   for (const s of wrongSlots(content)) bad.push(`${s}  ${where}`);
   for (const s of wrongFixed(content, pageOf(f))) bad.push(`${s}  ${where}`);
+  for (const s of wrongPinned(content, pageOf(f))) bad.push(`${s}  ${where}`);
+  for (const [name, pages] of Object.entries(pinnedOn)) if (pages[pageOf(f)]) placed += pages[pageOf(f)];
   // Nothing on this site collects a visitor's details, and nothing is embedded.
   if (/<form\b/i.test(html)) bad.push(`the page holds a form  ${where}`);
   if (/<(iframe|embed|object)\b/i.test(html)) bad.push(`the page embeds another site  ${where}`);
@@ -93,5 +97,5 @@ for (const f of files.filter((f) => !/^(admin|gone|home)\b|^404/.test(f))) {
 }
 for (const b of [...new Set(bad)]) console.log('check-links: ' + b);
 if (process.argv.includes('--hosts')) for (const [h, c] of [...hosts].sort()) console.log(`  ${h}: ${c}`);
-console.log(`check-links: ${files.length} pages, ${n} internal links, ${ext} outside addresses on ${hosts.size} hosts, no forms and nothing embedded, ${Object.keys(fixed).length} fixed links in place, ${new Set(bad).size} problem(s)`);
+console.log(`check-links: ${files.length} pages, ${n} internal links, ${ext} outside addresses on ${hosts.size} hosts, no forms and nothing embedded, ${Object.keys(fixed).length} fixed links in place, ${placed} Legacy Brick links at ${pinned.bricks} and none elsewhere, ${new Set(bad).size} problem(s)`);
 process.exit(bad.length ? 1 : 0);

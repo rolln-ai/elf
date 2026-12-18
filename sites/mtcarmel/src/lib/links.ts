@@ -1,17 +1,19 @@
 // One rule for every link on the site. Editors can change links in the CMS, so
 // each is checked here when the site is built: a page on this site, an email
 // address at mc-wcc.org, a plain US phone number, a name from link-hosts.json,
-// or a plain https address on a host listed there. Donate is pinned to one
-// exact address.
+// or a plain https address on a host listed there. Donate and the Legacy Brick
+// store are pinned, each to one exact address.
 import linkHosts from './link-hosts.json' with { type: 'json' };
 
 type Named = Record<string, { address: string; on: string[] }>;
 const named = linkHosts.named as Record<string, Named>;
 const open = linkHosts.open as Record<string, string[]>;
 export const pinned = linkHosts.pinned;
+/** How many links to each pinned address a page holds, by page. */
+export const pinnedOn = linkHosts.pinnedOn as Record<string, Record<string, number>>;
 /** The links an editor cannot move: Mt. Carmel's own live pages with the forms this preview does not copy. */
 export const fixed = linkHosts.fixed as Record<string, { address: string; page: string }>;
-/** Words that always go to one address: Donate. */
+/** Words that always go to one address: Donate, and the Legacy Brick store. */
 export const slots = linkHosts.slots as { words: string[]; goes: string }[];
 const BASE = 'https://preview.invalid';
 const has = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k);
@@ -35,8 +37,10 @@ function plain(href: unknown): URL | null {
 /** An https address on one of the named groups of hosts (all of them by default). */
 export function approvedUrl(href: unknown, groups: string[] = Object.keys(open)): boolean {
   const u = plain(href);
-  return !!u && groups.some((g) => has(open, g) && open[g].includes(u.hostname) && (g !== 'newsletter' || /^\/:b:\//.test(u.pathname)));
+  return !!u && groups.some((g) => has(open, g) && open[g].includes(u.hostname) && (g !== 'newsletter' || shareLink(u)));
 }
+/** A share link to one PDF (/:b:/p/name/code, with an optional ?e= code), never a path into someone's folders. */
+const shareLink = (u: URL) => /^\/:b:\/[gps]\/[A-Za-z0-9._-]+\/[A-Za-z0-9_-]{20,}$/.test(u.pathname) && [...u.searchParams.keys()].every((k) => k === 'e');
 const esc = (s: string) => s.replace(/\./g, '\\.');
 export const mailOk = (h: unknown): boolean => typeof h === 'string' && new RegExp(`^mailto:[A-Za-z0-9._%+-]+@(${linkHosts.mail.map(esc).join('|')})$`, 'i').test(h);
 export const telOk = (h: unknown): boolean => typeof h === 'string' && /^tel:\+1[0-9]{10}$/.test(h);
@@ -58,7 +62,7 @@ export const rules = {
   social: (h: unknown) => approvedUrl(h, ['social']),
   newsletter: (h: unknown) => approvedUrl(h, ['newsletter']),
   map: (h: unknown) => approvedUrl(h, ['map']),
-  bricks: (h: unknown) => approvedUrl(h, ['bricks']),
+  bricks: (h: unknown) => h === pinned.bricks,
   health: (h: unknown) => approvedUrl(h, ['health']),
   family: (h: unknown) => approvedUrl(h, ['family']),
   /** Any link in a page. An address that has a name is written by its name, and a fixed one is not written at all. */
@@ -66,7 +70,7 @@ export const rules = {
 };
 export type Rule = keyof typeof rules;
 export const say = (rule: Rule): string =>
-  rule === 'donate' ? `must be exactly ${pinned.donate}`
+  rule === 'donate' || rule === 'bricks' ? `must be exactly ${pinned[rule]}`
     : rule === 'page' ? 'must be a page on this site (/about-us, with no slash at the end), pinned:donate, an email address at mc-wcc.org, a phone number, or a plain https address on a host listed in src/lib/link-hosts.json'
     : `must be a plain https address on ${open[rule].join(', ')}`;
 
@@ -89,7 +93,7 @@ export function refused(address: string, page: string): string | null {
   if (own) return own.page === page ? null : `listed for ${own.page} only`;
   const listed = entries.filter((e) => e.address === address);
   if (listed.length) return listed.some((e) => e.on.includes(page) || e.on.includes('*')) ? null : `listed for ${[...new Set(listed.flatMap((e) => e.on))].join(' and ')} only`;
-  if (address === pinned.donate || approvedUrl(address)) return null;
+  if (Object.values(pinned).includes(address) || approvedUrl(address)) return null;
   return 'not listed in src/lib/link-hosts.json';
 }
 const decode = (s: string) => s.replace(/&amp;|&#38;|&#x26;/gi, '&');
@@ -107,9 +111,19 @@ export function wrongSlots(html: string): string[] {
   for (const a of anchors(html)) {
     const s = slots.find((x) => x.words.some((w) => w.toLowerCase() === a.words));
     if (s && a.href !== resolve(s.goes)) bad.push(`"${a.words}" goes to ${a.href}, not ${resolve(s.goes)}`);
-    if (a.href === pinned.donate && s?.goes !== 'pinned:donate') bad.push(`"${a.words}" goes to the Donate form, and its words are not listed for it`);
+    for (const [name, address] of Object.entries(pinned)) if (a.href === address && s?.goes !== `pinned:${name}`) bad.push(`"${a.words}" goes to ${address}, and its words are not listed for it`);
   }
   if (!anchors(html).some((a) => a.href === pinned.donate)) bad.push('there is no Donate button');
+  return bad;
+}
+/** Every pinned link a built page is missing or has too many of, by pinnedOn; and any on a page not listed. */
+export function wrongPinned(html: string, page: string): string[] {
+  const bad: string[] = [];
+  for (const [name, pages] of Object.entries(pinnedOn)) {
+    const address = pinned[name as keyof typeof pinned];
+    const n = anchors(html).filter((a) => a.href === address).length, want = pages[page] ?? 0;
+    if (n !== want) bad.push(`the page has ${n} link(s) to ${address}, and should have ${want}`);
+  }
   return bad;
 }
 /** Every fixed link that a built page is missing, sends somewhere else, or copies. */

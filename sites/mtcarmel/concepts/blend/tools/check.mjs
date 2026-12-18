@@ -33,7 +33,7 @@ for (const width of [1440, 1280, 1024, 768, 390, 320]) {
   const r = await page.evaluate(() => {
     const over = [...document.querySelectorAll('body *')].filter((el) => {
       const b = el.getBoundingClientRect();
-      return b.width > 0 && (b.right > innerWidth + 1 || b.left < -1) && !el.closest('.dance, .opening svg, .gift-trim, .garden, .skip, .patterns, .menu');
+      return b.width > 0 && (b.right > innerWidth + 1 || b.left < -1) && !el.closest('.skip, .menu');
     }).map((el) => el.tagName + '.' + el.className).slice(0, 5);
     const small = [...document.querySelectorAll('p, li, a, h3, address, figcaption')].filter((el) => el.offsetParent && parseFloat(getComputedStyle(el).fontSize) < 17).map((el) => el.textContent.trim().slice(0, 30));
     return { sw: document.documentElement.scrollWidth, iw: innerWidth, over, small };
@@ -58,12 +58,13 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
     const words = document.body.innerText.split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
     const heads = [...document.querySelectorAll('h1, h2, h3')].map((h) => h.tagName + ' ' + (h.getAttribute('aria-label') || h.textContent.trim()));
     const noAlt = [...document.images].filter((i) => !i.alt.trim() && !i.closest('[role=img][aria-label]')).length;
-    const taps = [...document.querySelectorAll('a, button')].filter((a) => a.offsetParent).map((a) => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 28), w: Math.round(b.width), h: Math.round(b.height) }; }).filter((t) => t.h < 48 || t.w < 40);
+    const inline = (a) => a.parentElement.matches('p:not(.where)') && a.parentElement.textContent.trim().length > a.textContent.trim().length + 12; // WCAG 2.5.8 inline exception
+    const taps = [...document.querySelectorAll('a, button')].filter((a) => a.offsetParent && !inline(a)).map((a) => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 28), w: Math.round(b.width), h: Math.round(b.height) }; }).filter((t) => t.h < 48 || t.w < 40);
     const lows = [];
     const seen = new Set();
     for (const el of document.querySelectorAll('h1, h2, h3, p, a, li, address, figcaption, span, strong')) {
       if (!el.offsetParent || ![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
-      const cs = getComputedStyle(el); const fg = parse(cs.color).rgb; const bg = el.closest('.dance') ? null : ground(el);
+      const cs = getComputedStyle(el); const fg = parse(cs.color).rgb; const bg = ground(el);
       if (!bg) continue;
       const c = ratio(fg, bg); const key = `${fg}|${bg}`;
       const big = parseFloat(cs.fontSize) >= 24 || (parseFloat(cs.fontSize) >= 18.66 && +cs.fontWeight >= 700);
@@ -78,7 +79,7 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
   say(!r.taps.length, `tap targets under 48 px tall: ${JSON.stringify(r.taps)}`);
   for (const l of r.lows) say(l.ok, `contrast ${l.c}:1  rgb(${l.fg}) on rgb(${l.bg})  "${l.eg}"`);
   if (width === 390) {
-    const first = await page.evaluate(() => ['h1', '.register', '.donate', '.menu summary'].map((s) => { const b = document.querySelector(s).getBoundingClientRect(); return `${s} ${Math.round(b.top)}-${Math.round(b.bottom)}`; }));
+    const first = await page.evaluate(() => ['h1', '.cta .btn', '.top .btn', '.menu summary'].map((s) => { const b = document.querySelector(s).getBoundingClientRect(); return `${s} ${Math.round(b.top)}-${Math.round(b.bottom)}`; }));
     console.log('     first screen (844 tall):', first.join('; '));
   }
   await ctx.close();
@@ -90,7 +91,7 @@ for (const [when, expect] of [['2026-12-18T10:00:00', '1/4'], ['2027-01-05T10:00
   const page = await ctx.newPage();
   await page.clock.install({ time: new Date(when) });
   await page.goto(url, { waitUntil: 'networkidle' });
-  const n = await page.evaluate(() => `${[...document.querySelectorAll('[data-until]')].filter((e) => e.offsetParent).length}/${[...document.querySelectorAll('.coming details')].filter((e) => e.offsetParent).length}`);
+  const n = await page.evaluate(() => `${[...document.querySelectorAll('[data-until]')].filter((e) => e.offsetParent).length}/${[...document.querySelectorAll('.coming [data-end]')].filter((e) => e.offsetParent).length}`);
   say(n === expect, `${when}: notes/events showing ${n} (expected ${expect})`);
   await ctx.close();
 }

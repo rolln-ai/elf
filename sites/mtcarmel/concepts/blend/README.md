@@ -1,37 +1,42 @@
-# Hem and Lamplight
+# Bulletin
 
-Concept `blend`, by Claude Opus 5.5, made after the five-model round at Haydn's request: take the best of each concept and make one page that is both visually interesting and clean to read. Elf Days, Day 18, Mt. Carmel Wellness & Community Center, Trinidad, Colorado.
+Concept `blend`, by Claude Opus 5.5, made after the five-model round. Elf Days, Day 18, Mt. Carmel Wellness & Community Center, Trinidad, Colorado.
 
-## What came from where
+## How it got here
 
-| Part | From | Why it stayed |
-| --- | --- | --- |
-| Opening: cut-out folklórico dancers, ribbon loops, the centered headline, and the hem that sweeps into the calendar | GPT, The Ribbon Hem | People lead, the light ground avoids a harsh dark-to-photo band, and the hem is the page's one scroll-tied motion. |
-| "Coming up" events with big gold dates, opening for details and hiding after they end | GPT | The most useful block in the round, and it never shows a past event. |
-| "Every week" class list beside it | Opus, Lamplight, and Fable | The weekly classes are what most visitors want; a plain list reads faster than an accordion. |
-| "On campus and downtown" directory: name, one line, and that place's own contact | Fable, Lamps on | The cleanest way to separate Mt. Carmel's line from Salud's, the venues line, and the downtown gardens line. |
-| History as three dates beside the 2006 roof photo | Gemini, Beacon & Brick, with Fable's heading | Short, scannable, and in the org's own words. |
-| Giving headline with lit lamps in every o | Fable | The most memorable type in the round, used once, on the dark ground where it glows. |
-| Legacy Bricks in two circles wrapped by the ribbon | GPT | Ties the dancers' ribbon to the garden's bricks without another motif. |
-| Enterprise Zone tax credit line | Gemini | Useful to donors and sourced from Ways to Support. |
-| Footer that says which number reaches whom | Gemini | Fixes the live site's mixed phone numbers. |
-| Restraint: one section idea at a time, no cards | Muse, One Brick, One Name | Keeps the page clean. |
+Haydn asked for one page that takes the best of the five and is both visually interesting and clean to read. The first attempt, "Hem and Lamplight," layered the five ideas together: cut-out dancers, ribbon swooshes, lit lamps in the type, and circle-cropped photos. Haydn said it felt messy and AI sloppy, and it did. It used five motifs and seven background bands. It also had the familiar tells: uppercase eyebrow labels, a pin icon over the headline, "·"-separated metadata, arrow icons, and "+" toggles.
 
-What was left out: the lamp post spine (Opus), string lights (Fable), the brick strip dividers (Opus and Muse), and the history spine animation (Gemini). Each was good on its own, but together they would have been four motifs.
+This version keeps what each concept got right about the content and drops every ornament:
+
+- **GPT:** people lead, and dated events hide after they end.
+- **Opus and Fable:** a plain weekly class list.
+- **Fable:** the directory that gives each place its own phone.
+- **Gemini:** three dates for the history, the Enterprise Zone line, and a footer that says who answers which number.
+- **Muse:** restraint.
+
+The page is interesting because of Mt. Carmel's own photos and its type, not because of decoration.
+
+## Decisions
+
+- **Type is Mt. Carmel's own pairing.** The live site sets Futura PT with Calluna. Jost stands in for Futura in headings, labels, times, and buttons. Alegreya stands in for Calluna in reading text. Body text is 20 px, and nothing is under 17 px.
+- **Four colors, each with one job:** paper (ground), ink `#081B33` (text and the footer), green `#3B7645` (actions only), and sand `#F0E6D4` (the history band). The lowest text contrast is 5.44:1, white on the green buttons.
+- **The opening is three real program photos:** folklórico dancers, a cooking class, and a young saxophonist, at equal size, under the headline. On phones the dancers come first and the headline sits on plain paper, never over faces.
+- **The schedule is set like a printed bulletin:** when on the left, what on the right, and thin rules between rows. "Coming up" rows and the Zumba start note hide themselves after their dates (`home.js`).
+- **The directory has one row per place.** Each row says who runs it and which number to call. The Sister Blandina line, (719) 845-4873, appears only beside the gardens. Salud's numbers are labeled as Salud's.
+- **One motion.** In the history band, the 2006 roof photo gives way to the church today as the section scrolls through (a CSS scroll-driven clip). With reduced motion, or in browsers without scroll timelines, the two photos sit side by side.
+- **Left out:** no cards, rounded pills, eyebrow labels, icons, arrows, accordions, gradients, or decorative SVG.
 
 ## Checks
 
-`node sites/mtcarmel/concepts/blend/tools/check.mjs` (adapted from Fable's) passes. It checks:
-
+`node sites/mtcarmel/concepts/blend/tools/check.mjs` passes. It checks:
 - no horizontal scroll at 1440, 1280, 1024, 768, 390, and 320
 - no text under 17 px and no outside requests
-- 443 visible words on phones and desktop
-- one h1, alt text on every content image, and 48 px tap targets
-- AA contrast for every text color pair (lowest 5.14:1)
-- dated notes and events hide on schedule
+- 447 visible words at 1440 and 441 on phones
+- one h1 and alt text on every image
+- 48 px tap targets, except links inside a sentence (WCAG 2.5.8's inline exception)
+- AA contrast for every text pair
+- dated rows hide on schedule
 
-The two cut-out dancer images have empty alt because their wrapper carries the description.
+`node sites/mtcarmel/concepts/blend/screens/shoot.mjs` saves the four screenshots, taken with reduced motion.
 
-`node sites/mtcarmel/concepts/blend/screens/shoot.mjs` saves the four screenshots.
-
-All copy is from mtcarmelcenter.org, lightly cut. Registration is by phone at (719) 845-4838. The downtown gardens line, (719) 845-4873, appears only beside Sister Blandina Wellness Gardens.
+All copy is from mtcarmelcenter.org, lightly cut.

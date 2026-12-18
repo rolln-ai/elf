@@ -11,16 +11,15 @@ menu.addEventListener('focusout', (event) => {
   if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
 });
 
-// "Coming up" events carry data-end (their end time); notes carry data-until (last day shown, local time).
+// Events carry data-end (when they finish); notes carry data-until (the last day to show, local time).
 const coming = document.querySelector('.coming');
-const events = coming.querySelectorAll('details');
 function update() {
   const now = Date.now();
   let next = Infinity;
-  for (const event of events) {
-    const end = Date.parse(event.dataset.end);
-    event.hidden = end <= now;
-    if (!event.hidden) next = Math.min(next, end);
+  for (const row of coming.querySelectorAll('[data-end]')) {
+    const end = Date.parse(row.dataset.end);
+    row.hidden = end <= now;
+    if (!row.hidden) next = Math.min(next, end);
   }
   coming.hidden = next === Infinity;
   for (const note of document.querySelectorAll('[data-until]')) {

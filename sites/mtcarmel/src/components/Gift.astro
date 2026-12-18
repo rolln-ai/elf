@@ -1,0 +1,26 @@
+---
+// The gold gift section: the ribbon wrapped around two garden photographs,
+// Donate, Legacy Bricks, and the Enterprise Zone line. The home page, Ways to
+// Support, and Emily's Garden end with it; #wrap is the page's one ribbon.
+import Wrap from './Wrap.astro';
+import home from '../content/pages/home.json';
+import giving from '../content/settings/giving.json';
+import { site } from '../lib/site';
+import { line } from '../lib/text';
+interface Props { big: { src: string; alt: string }; small: { src: string; alt: string }; where: string; page: string }
+const { big, small, where, page } = Astro.props;
+const W = 'src/content/pages/home.json';
+---
+<section class="gift" id="bricks" aria-labelledby="gift-title">
+  <div class="grid">
+    <Wrap big={big} small={small} where={where} />
+    <div class="appeal">
+      <h2 id="gift-title">{home.giftHeading}</h2>
+      <a class="button" href={site.links.donate}>Donate</a>
+      <h3>{home.bricksHeading}</h3>
+      <p set:html={line(home.bricksText, W)} />
+      <a href={site.links.bricks}>{home.bricksLink} <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <p class="fine">{giving.enterpriseZone} {page !== '/waystosupport' && <a href="/waystosupport">Ways to support</a>}</p>
+    </div>
+  </div>
+</section>

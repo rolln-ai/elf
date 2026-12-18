@@ -3,12 +3,10 @@
 // src/content/pages/home.json and its dates and numbers from the CMS.
 import Base from '../layouts/Base.astro';
 import Hem from '../components/Hem.astro';
-import Wrap from '../components/Wrap.astro';
+import Gift from '../components/Gift.astro';
 import Weekly from '../components/Weekly.astro';
 import home from '../content/pages/home.json';
-import giving from '../content/settings/giving.json';
 import { site, tel, shown, contact } from '../lib/site';
-import { line } from '../lib/text';
 import { picture } from '../lib/photos';
 import { upcoming, firstOfEach } from '../lib/events';
 import { monthDay, weekdayName, hours, fullDate } from '../lib/when';
@@ -135,17 +133,5 @@ const g = site.gardens;
     </div>
   </section>
 
-  <section class="gift" id="bricks" aria-labelledby="gift-title">
-    <div class="grid">
-      <Wrap big={{ src: home.gardenPhoto, alt: home.gardenAlt }} small={{ src: home.brickPhoto, alt: home.brickAlt }} where={W} />
-      <div class="appeal">
-        <h2 id="gift-title">{home.giftHeading}</h2>
-        <a class="button" href={site.links.donate}>Donate</a>
-        <h3>{home.bricksHeading}</h3>
-        <p set:html={line(home.bricksText, W)} />
-        <a href={site.links.bricks}>{home.bricksLink} <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-        <p class="fine">{giving.enterpriseZone} <a href="/waystosupport">Ways to support</a></p>
-      </div>
-    </div>
-  </section>
+  <Gift big={{ src: home.gardenPhoto, alt: home.gardenAlt }} small={{ src: home.brickPhoto, alt: home.brickAlt }} where={W} page="/" />
 </Base>

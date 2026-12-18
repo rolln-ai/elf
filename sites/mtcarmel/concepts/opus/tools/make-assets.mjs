@@ -7,7 +7,6 @@ const jobs = [
   ['kids-cooking-class.jpg', 'kids-cooking', [1200, 800]],
   ['folklorico-dancers.jpg', 'folklorico', [1400, 800]],
   ['legacy-brick-path.jpg', 'legacy-bricks', [1000, 700]],
-  ['church-front-from-street.jpg', 'church-front', [1280, 800]],
   ['roof-collapse-cross-and-mountains.jpg', 'roof-collapse', [1280, 800]],
   ['sister-blandina-gardens-statue.jpg', 'blandina-gardens', [2000, 1000]],
   ['chapel-pews.jpg', 'chapel-pews', [1600, 900]],

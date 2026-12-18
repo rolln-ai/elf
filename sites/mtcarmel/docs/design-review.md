@@ -160,6 +160,8 @@ Made by the fix thread on `t3/day-18-mtcarmel-fixes`, within the approved blend'
 
 `pnpm build` passes, and so does every browser check against the final local build: axe, edges, headings, overflow, focus, call, type, overlap (the drawings-over-content check), motion, and dates.
 
+Closing deployment: `dpl_kBz4P8BF8nS1AHmnmUEtgHJ1akpJ` ([inspect](https://vercel.com/rolln/elf-mtcarmel/kBz4P8BF8nS1AHmnmUEtgHJ1akpJ)), built by `pnpm release` from [`ed1d73a7`](https://github.com/rolln-ai/elf/commit/ed1d73a71ac8001cdccde316a41afc1e0d3bc375) to the Vercel project `elf-mtcarmel`. [mtcarmel.elf.rolln.ai](https://mtcarmel.elf.rolln.ai/) and [elf-mtcarmel.vercel.app](https://elf-mtcarmel.vercel.app/) both answer 200 with `X-Robots-Tag: noindex, nofollow`, and [docs/redirect-check.md](redirect-check.md) is the check of every URL-map row against the live host after it.
+
 ## Remaining / deferred
 
 Nothing deferred. D4's decided part: the fix brief keeps the dated classes other than the Christmas Escape on Wellness Programs.

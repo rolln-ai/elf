@@ -70,6 +70,8 @@ Made by the fix thread on `t3/day-18-mtcarmel-fixes`.
 - [`91732858`](https://github.com/rolln-ai/elf/commit/91732858): S1 (the Legacy Brick store pinned at all four placements, with tests), S2 (the 2022 meeting link and access code redacted, and refused by the crawl filter and `check-secrets`), and S3 (the personal OneDrive link dropped and refused at build).
 - [`09b24973`](https://github.com/rolln-ai/elf/commit/09b24973): S4 and S5 decided, with SHA-256 hashes in `pdf-fetch-log.txt`; S6 decided; S7 documented in HANDOFF; the owner's part of S2 to S6 under HANDOFF "Suggested edits".
 
+Closing deployment: `dpl_kBz4P8BF8nS1AHmnmUEtgHJ1akpJ` ([inspect](https://vercel.com/rolln/elf-mtcarmel/kBz4P8BF8nS1AHmnmUEtgHJ1akpJ)), built by `pnpm release` from [`ed1d73a7`](https://github.com/rolln-ai/elf/commit/ed1d73a71ac8001cdccde316a41afc1e0d3bc375) to the Vercel project `elf-mtcarmel`. [mtcarmel.elf.rolln.ai](https://mtcarmel.elf.rolln.ai/) and [elf-mtcarmel.vercel.app](https://elf-mtcarmel.vercel.app/) both answer 200 with `X-Robots-Tag: noindex, nofollow`, and [docs/redirect-check.md](redirect-check.md) is the check of every URL-map row against the live host after it.
+
 ## Remaining / deferred
 
 Nothing deferred. Earlier commits on the fix and build branches still hold the 2022 meeting details and the OneDrive path; the squash-merge keeps main clean. Mt. Carmel's own steps (retire the meeting code, re-export the PDFs, confirm the shared issues and the memo-line instruction) are in HANDOFF. Live GitHub authorization, branch protections, draft access, meeting validity, and third-party sharing settings stay outside the signed-out checks.

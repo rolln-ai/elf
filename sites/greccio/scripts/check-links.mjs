@@ -1,21 +1,19 @@
 // Checks the built site, page by page:
 //   - every internal link and image is a page or file in the build, is not an
 //     address routing.json redirects or one that is gone, and a page's address
-//     has no slash at the end (as mtcarmelcenter.org writes its own);
+//     has no slash at the end (as greccio.org writes its own);
 //   - every #anchor exists on the page it points to;
 //   - every outside address is https, and is one src/lib/link-hosts.json
-//     allows there; every Donate button and form link goes to its own one
-//     address, and every page has a Donate button; the Legacy Brick store is
-//     linked at its one pinned address, exactly as often as link-hosts.json
-//     says on each of its pages, and on no other page; each fixed link
-//     is on its own page and goes to its one address; every email is at
-//     mtcarmelcenter.org, and every phone link is a plain US number;
+//     allows there; every Donate link goes to Colorado Gives, and every page
+//     has one; Give Lively is never linked; every email is at greccio.org
+//     (or the preview note's rolln.ai), and every phone link is a plain US number;
+//   - every title, description, and canonical address is the page's own;
 //   - no page holds a form, and no page loads a script, frame, image, or
 //     style from another site.
 //   node scripts/check-links.mjs [--hosts]      (exit 1 on any finding)
 import fs from 'node:fs';
 import path from 'node:path';
-import { fixed, pinned, pinnedOn, strayLinks, wrongFixed, wrongPinned, wrongSlots } from '../src/lib/links.ts';
+import { fixed, pinned, strayLinks, wrongSlots } from '../src/lib/links.ts';
 const root = fs.existsSync('.vercel/output/static') ? '.vercel/output/static' : 'dist/client';
 const cfg = JSON.parse(fs.readFileSync('routing.json', 'utf8'));
 const redirects = new Set((cfg.redirects || []).map((r) => r.source.replace('{/}?', '')));
@@ -66,19 +64,19 @@ for (const f of files) {
     }
   }
   // The "About this preview" note and the canonical address are the site's own, not content.
-  const content = html.replace(/<p class="note">[\s\S]*?<\/p>/, '').replace(/<link rel="canonical"[^>]*>/, '');
-  for (const s of strayLinks(content, pageOf(f))) bad.push(`${s}  ${where}`);
+  const content = html.replace(/<div class="credit">[\s\S]*?<\/div>/, '').replace(/<link rel="canonical"[^>]*>/, '');
+  for (const s of strayLinks(content)) bad.push(`${s}  ${where}`);
   for (const s of wrongSlots(content)) bad.push(`${s}  ${where}`);
-  for (const s of wrongFixed(content, pageOf(f))) bad.push(`${s}  ${where}`);
-  for (const s of wrongPinned(content, pageOf(f))) bad.push(`${s}  ${where}`);
-  for (const [name, pages] of Object.entries(pinnedOn)) if (pages[pageOf(f)]) placed += pages[pageOf(f)];
+  if (!/^(404|gone)/.test(f) && !content.includes(`href="${pinned.donate}"`)) bad.push(`no Donate link  ${where}`);
+  if (/givelively/i.test(html)) bad.push(`links Give Lively; Donate is pinned to Colorado Gives  ${where}`);
+  placed += content.split(`href="${pinned.donate}"`).length - 1;
   // Nothing on this site collects a visitor's details, and nothing is embedded.
   if (/<form\b/i.test(html)) bad.push(`the page holds a form  ${where}`);
   if (/<(iframe|embed|object)\b/i.test(html)) bad.push(`the page embeds another site  ${where}`);
   for (const m of html.matchAll(/<link\b[^>]*\shref="(https?:[^"]*)"[^>]*>/g)) if (!/rel="canonical"/.test(m[0])) bad.push(`outside file loaded by the page: ${m[1]}  ${where}`);
-  // Every phone number a visitor can read is a tel: link, so a tap calls it (design review D12, D13).
+  // Every phone number a visitor can read is a tel: link, so a tap calls it. A fax number is not.
   const text = html.replace(/<head[\s\S]*?<\/head>|<script[\s\S]*?<\/script>|<a\b[^>]*href="tel:[^"]*"[^>]*>[\s\S]*?<\/a>/g, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ');
-  for (const m of text.matchAll(/\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/g)) bad.push(`the phone number ${m[0]} is not a tel: link  ${where}`);
+  for (const m of text.matchAll(/\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/g)) if (!/fax:?\s*$/i.test(text.slice(Math.max(0, m.index - 12), m.index))) bad.push(`the phone number ${m[0]} is not a tel: link  ${where}`);
 }
 for (const r of cfg.redirects || []) {
   if (/^https:/.test(r.destination)) continue;
@@ -86,8 +84,7 @@ for (const r of cfg.redirects || []) {
   if (!fileOf(p0) && !isFile(path.join(root, p0))) bad.push(`redirect target missing: ${r.destination}`);
   else if (hash && !idsOf(p0).has(hash)) bad.push(`redirect target has no such anchor: ${r.destination}`);
 }
-// Every page has a title and a description of its own. /home is the home page at
-// the address Squarespace gave it, so it shares all three with /.
+// Every page has a title, a description, and a canonical address of its own.
 const seen = new Map();
 for (const f of files.filter((f) => !/^(admin|gone|home)\b|^404/.test(f))) {
   const html = fs.readFileSync(`${root}/${f}`, 'utf8');
@@ -100,5 +97,5 @@ for (const f of files.filter((f) => !/^(admin|gone|home)\b|^404/.test(f))) {
 }
 for (const b of [...new Set(bad)]) console.log('check-links: ' + b);
 if (process.argv.includes('--hosts')) for (const [h, c] of [...hosts].sort()) console.log(`  ${h}: ${c}`);
-console.log(`check-links: ${files.length} pages, ${n} internal links, ${ext} outside addresses on ${hosts.size} hosts, no forms and nothing embedded, every phone number a tel: link, ${Object.keys(fixed).length} fixed links in place, ${placed} Legacy Brick links at ${pinned.bricks} and none elsewhere, ${new Set(bad).size} problem(s)`);
+console.log(`check-links: ${files.length} pages, ${n} internal links, ${ext} outside addresses on ${hosts.size} hosts, no forms and nothing embedded, every phone number a tel: link, ${placed} Donate links, all to ${pinned.donate}, ${Object.keys(fixed).length} fixed links to Greccio's live pages, ${new Set(bad).size} problem(s)`);
 process.exit(bad.length ? 1 : 0);

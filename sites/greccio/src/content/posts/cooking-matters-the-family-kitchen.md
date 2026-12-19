@@ -12,7 +12,7 @@ July 21st: Hack Your Snack
 
 July 28th: Nutrition on a Budget
 
-5:30pm-7:30pm
+5:30pm to 7:30pm
 
 The Ridge Clubhouse
 

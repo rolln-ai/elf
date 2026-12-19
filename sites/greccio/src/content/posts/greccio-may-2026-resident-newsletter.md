@@ -120,7 +120,7 @@ transcript: |
 
   ### CERTIFICATE PROGRAM: PERSONAL FINANCE
 
-  GRECCIO HOUSING • 1ST & 3RD THURS. • 5 PM-6:30 PM
+  GRECCIO HOUSING • 1ST & 3RD THURS. • 5 PM to 6:30 PM
 
   From improving your budgeting skills, understanding credit scores, to planning for long-term financial goals, Greccio Housing Personal Finance classes are designed to help you take control of your financial future!
 

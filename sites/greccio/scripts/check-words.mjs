@@ -1,5 +1,5 @@
-// Mt. Carmel's words stay as Mt. Carmel wrote them. This compares the text in src/content
-// with the crawl of mtcarmelcenter.org (docs/crawl/), line by line and then sentence by
+// Greccio's words stay as Greccio wrote them. This compares the text in src/content
+// with the crawl of greccio.org (docs/crawl/), line by line and then sentence by
 // sentence, and stops the build on a word, a capital, or a punctuation mark
 // that is not theirs. A spelling slip "fixed" in passing fails here.
 //
@@ -11,10 +11,12 @@
 //   - sentence case for a word the old site set in capitals ("Free" for "FREE"),
 //     which docs/copy-changes.md lists;
 //   - a phone number's punctuation, since each number is kept once in Settings;
+//   - a colon after a lead-in the old site set on its own line or in bold
+//     ("Address: 4921 Templeton Gap Road", "2/27/2024: The Gazette");
 //   - a label listed in docs/labels-ok.txt.
 // Everything else is listed in docs/words-ok.txt with its reason. A listed line
 // that no page uses any more fails too, so the list cannot go stale.
-// Once Mt. Carmel edits the site itself, its new words won't be in the crawl. Remove
+// Once Greccio edits the site itself, its new words won't be in the crawl. Remove
 // this check from "pnpm build" at cutover (HANDOFF.md, "Removing noindex").
 //   node scripts/check-words.mjs            (exit 1 on any finding)
 //   node scripts/check-words.mjs --dashes   also prints each dash set as other punctuation
@@ -25,8 +27,7 @@ import { parse } from 'yaml';
 
 const OK = 'docs/words-ok.txt';
 const site = JSON.parse(fs.readFileSync('src/content/settings/site.json', 'utf8'));
-const giving = JSON.parse(fs.readFileSync('src/content/settings/giving.json', 'utf8'));
-const FACTS = { register: site.register, brick: giving.brick, brickLogo: giving.brickLogo, address: `${site.street}, ${site.city}, ${site.region} ${site.zip}`, ...Object.fromEntries(site.contacts.flatMap((c) => [[c.id, c.phone], [`${c.id}Email`, c.email]])) };
+const FACTS = { office: site.phone, officeDashed: site.phone, address: `${site.street}, ${site.city}, ${site.region}, ${site.zip}`, ...Object.fromEntries(site.contacts.flatMap((c) => [[c.id, c.phone], [`${c.id}Email`, c.email]])) };
 
 const clean = (s) => s
   .replace(/\{\{\s*([^{}]*?)\s*\}\}/g, (m, k) => FACTS[k] ?? m)
@@ -37,8 +38,6 @@ const clean = (s) => s
   .replace(/\\([\\`*_{}[\]()#+.!|-])/g, '$1')
   .replace(/[*_]{1,3}/g, ' ')
   .replace(/[\u200b\u200c\u200d\ufeff]/g, '')
-  // Squarespace runs an event's address together: "911 Robinson Ave.Trinidad, CO, 81082United States".
-  .replace(/([a-z.])Trinidad, CO,? (\d{5})(?:United States|USA)?/g, '$1, Trinidad, CO $2 ')
   .replace(/[\u2010\u2011]/g, '-')
   .replace(/[’‘]/g, "'").replace(/[“”″]/g, '"').replace(/…/g, '...')
   .replace(/\(?(\d{3})\)?[ -.](\d{3})[-.](\d{4})/g, '$1-$2-$3')
@@ -65,10 +64,10 @@ const split = (s) => {
 const crawl = fs.readdirSync('docs/crawl').filter((f) => f.endsWith('.md')).map((f) => {
   const text = fs.readFileSync(`docs/crawl/${f}`, 'utf8');
   const alts = [...text.matchAll(/!\[([^\]]+)\]/g)].map((m) => m[1]).join('\n\n');
-  const { words } = split(`${text}\n\n${alts}`.replace(/^Source: .*$/m, ' ').replace(/^#{1,6} /gm, ' ').replace(/^\s*(?:[*+-]|\d+\.) /gm, ' ').replace(/^\s*\|?[-| ]{5,}$/gm, ' ').replace(/\|/g, ' '));
+  const { words } = split(`${text}\n\n${alts}`.replace(/^<!--.*-->$/gm, ' ').replace(/^#{1,6} /gm, ' ').replace(/^\s*(?:[*+-]|\d+\.) /gm, ' ').replace(/^\s*\|?[-| ]{5,}$/gm, ' ').replace(/\|/g, ' '));
   const at = new Map();
   words.forEach((w, i) => { const k = w.word.toLowerCase(); if (!at.has(k)) at.set(k, []); at.get(k).push(i); });
-  return { url: (text.match(/^Source: https?:\/\/www\.mtcarmelcenter\.org([^\s,]*)/m)?.[1] || '/'), words, at };
+  return { url: (text.match(/^<!-- source: https?:\/\/www\.greccio\.org([^\s?]*)/m)?.[1] || '/'), words, at };
 });
 /** How much of a line is in one page of the crawl, by its runs of four words. */
 function near(words, c) {
@@ -79,14 +78,14 @@ function near(words, c) {
   return runs.filter((r) => c.runs.has(r)).length / runs.length;
 }
 const dashes = new Map(), caps = new Map();
-/** null when Mt. Carmel wrote it; otherwise the nearest thing they wrote. */
+/** null when Greccio wrote it; otherwise the nearest thing they wrote. */
 function differs(line, url, heading) {
   const { words } = split(line);
   if (!words.length) return null;
   let best = null;
   const own = crawl.filter((c) => c.url === url);
   // A page is held to its own wording. Another page's counts only where this one
-  // has nothing close: Mt. Carmel says some things twice, and not always the same way.
+  // has nothing close: Greccio says some things twice, and not always the same way.
   const close = own.some((c) => near(words, c) > 0.6);
   for (const c of close ? own : [...own, ...crawl.filter((c) => c.url !== url)]) {
     next: for (const i of c.at.get(words[0].word.toLowerCase()) ?? []) {
@@ -100,7 +99,7 @@ function differs(line, url, heading) {
         if (mine.word !== theirs.word && /\p{Lu}{2}/u.test(theirs.word) && theirs.word === theirs.word.toUpperCase()) cased.push(k);
         if (!heading && !recased && mine.word !== theirs.word) why ??= `"${mine.word}" for "${theirs.word}"`;
         if (k < words.length - 1 && theirs.after.includes('~') && !mine.after.includes('~')) swaps.push(`${mine.word}${mine.after} ${words[k + 1].word}`);
-        if (k < words.length - 1 && mine.after !== theirs.after && !theirs.after.includes('~') && !(heading && /^[()]*$/.test(mine.after + theirs.after))) why ??= `"${mine.word}${mine.after} ${words[k + 1].word}" for "${theirs.word}${theirs.after} ${c.words[i + k + 1]?.word}"`;
+        if (k < words.length - 1 && mine.after !== theirs.after && !theirs.after.includes('~') && !(mine.after === ':' && theirs.after === '') && !(heading && /^[()]*$/.test(mine.after + theirs.after))) why ??= `"${mine.word}${mine.after} ${words[k + 1].word}" for "${theirs.word}${theirs.after} ${c.words[i + k + 1]?.word}"`;
       }
       if (!why) {
         for (const d of swaps) dashes.set(`${url} ${d}`, [url, d]);
@@ -143,29 +142,28 @@ function look(text, url, where, heading = false) {
     bad.push({ where, text: plain(s), why });
   }
 }
-// Photo descriptions are ours (they say what a photo shows), and links and
-// buttons are checked on the built pages by check-labels.mjs.
-const SKIP = /^(title|description|label|href|lang|id|home|photo|alt|fact|start|end|more|list|order|photoPos|program|phone|call|kind|weekly|noteUntil|eventsShown|live|brick|brickLogo|amount|.+(?:Photo|Alt|Action|Link|Until)|wide)$/;
-const HEAD = /^(heading|name|names|role|place|amount|month|year|who|.+(?:Heading|Name))$/;
+// Photo descriptions are ours (they say what a photo shows), facts are kept
+// once in Settings, and links and buttons are checked on the built pages by
+// check-labels.mjs. A newsletter transcript is checked against its images, not
+// the crawl (the crawl has no text for them).
+const SKIP = /^(title|description|label|href|id|photo|photos|alt|src|width|height|pages|start|end|order|group|kind|town|address|phone|fax|email|emailSubject|waitlistEmail|waitlistSubject|street|city|region|regionCode|zip|links|link|household|range|transcript|transcriptChecked|date|updated|category|cover|coverAlt|files|directory|seniors|rendering|screening|name|coordinator|card|key|icon|.+(?:Photo|Alt|Href|Link|Email|Phone))$/;
+const HEAD = /^(heading|kicker|.+(?:Heading))$/;
 function fields(v, url, where, key = '') {
-  if (typeof v === 'string') { if (!SKIP.test(key)) for (const l of v.split('\n')) look(l.replace(/^\s*(?:[-*]|\d+\.) +/, ''), url, where, HEAD.test(key)); }
-  else if (Array.isArray(v)) v.forEach((x) => fields(x, url, where, key));
-  else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) { if (!(k === 'more' && typeof x !== 'string')) fields(x, url, where, k === 'more' || (k === 'list' && Array.isArray(x)) ? 'text' : k); }
+  if (typeof v === 'string') { if (!SKIP.test(key)) for (const l of v.split('\n')) look(l.replace(/^\s*(?:[-*>]|\d+\.) +/, ''), url, where, HEAD.test(key)); }
+  else if (Array.isArray(v)) { if (!SKIP.test(key)) v.forEach((x) => fields(x, url, where, key)); }
+  else if (v && typeof v === 'object') { if (!SKIP.test(key)) for (const [k, x] of Object.entries(v)) fields(x, url, where, k); }
 }
+const body = (text, url, where) => { for (const line of text.split('\n')) look(line.replace(/^\s*(?:(?:[-*>]|\d+\.|#{2,6}) +)+/, '').replace(/^\*\*([^*]+)\*\*$/, '$1'), url, where, /^#{2,6} /.test(line)); };
 // The page of the old site that each file's words come from.
-const FROM = { home: '/' };
-for (const f of fs.readdirSync('src/content/pages').sort()) { const id = path.basename(f, '.json'); fields(JSON.parse(fs.readFileSync(`src/content/pages/${f}`, 'utf8')), FROM[id] ?? `/${id}`, `pages/${f}`); }
-for (const dir of ['events', 'people', 'programs']) for (const f of fs.readdirSync(`src/content/${dir}`).sort()) {
-  const [, front, body] = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(fs.readFileSync(`src/content/${dir}/${f}`, 'utf8'));
-  const d = parse(front);
-  const url = dir === 'events' ? `/event-calendar/${path.basename(f, '.md')}` : dir === 'people' ? '/our-team' : '/wellness-programs';
-  fields({ ...d, list: undefined }, url, `${dir}/${f}`);
-  if (dir === 'events') look(d.title, url, `${dir}/${f}`, true);
-  for (const line of body.split('\n')) look(line.replace(/^\s*(?:(?:[-*>]|\d+\.|#{2,6}) +)+/, ''), url, `${dir}/${f}`, /^#{2,6} /.test(line));
+const URL_OF = { properties: (id) => `/${id}`, pages: (id) => `/${id}`, posts: (id) => `/post/${id}`, programs: () => '/what-we-do', roles: () => '/volunteer-opportunities', events: () => '/event-list' };
+for (const dir of Object.keys(URL_OF)) for (const f of fs.readdirSync(`src/content/${dir}`).filter((f) => f.endsWith('.md')).sort()) {
+  const [, front, text] = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(fs.readFileSync(`src/content/${dir}/${f}`, 'utf8'));
+  const url = URL_OF[dir](path.basename(f, '.md'));
+  fields(parse(front), url, `${dir}/${f}`);
+  body(text, url, `${dir}/${f}`);
 }
-for (const x of [site.mission, site.hours, ...site.contacts.map((c) => c.role)]) look(x, '/contact', 'settings/site.json');
-for (const x of [site.gardens.open, site.gardens.season, ...site.gardens.hours, site.gardens.weather, site.gardens.notice]) look(x, '/sister-blandina-wellness-gardens', 'settings/site.json');
-fields(giving, '/sponsorship-opportunities', 'settings/giving.json');
+const SETTINGS = { 'home.json': '/', 'heads.json': '', 'what-we-do.json': '/what-we-do', 'giving.json': '/financial-donations', 'site.json': '/', 'categories.json': '/blog' };
+for (const [f, url] of Object.entries(SETTINGS)) fields(JSON.parse(fs.readFileSync(`src/content/settings/${f}`, 'utf8')), url, `settings/${f}`);
 // A time range is written with "to" (5:30 to 8:00 pm): a hyphen breaks the line
 // mid-range, and the range reads as one thing (design review D3).
 const HYPHEN_TIME = /\b\d{1,2}(?::\d{2})?\s?(?:[ap]\.?m\.?)?\s?[-–]\s?\d{1,2}:\d{2}(?!\d)/i;
@@ -179,5 +177,5 @@ if (process.argv.includes('--dashes')) for (const [u, d] of dashes.values()) con
 if (process.argv.includes('--caps')) for (const [u, a, b] of caps.values()) console.log(`  ${u} | ${a} | ${b}`);
 for (const b of bad) console.log(`check-words: ${b.where}: ${b.why}\n    ${b.text}`);
 for (const [l, v] of listed) if (!v.used) { bad.push(l); console.log(`check-words: ${OK} lists a line no page uses: "${l.slice(0, 90)}"`); }
-console.log(`check-words: ${n} lines compared with the crawl of mtcarmelcenter.org, ${listed.size - labels} listed in ${OK}, ${bad.length} problem(s)`);
+console.log(`check-words: ${n} lines compared with the crawl of greccio.org, ${listed.size - labels} listed in ${OK}, ${bad.length} problem(s)`);
 process.exit(bad.length ? 1 : 0);

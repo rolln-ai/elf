@@ -13,6 +13,7 @@ const has = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k)
 
 /** A page on this site, written as Wix does: /path with no slash at the end, and an optional #anchor. */
 export function localPath(href: unknown): boolean {
+  if (typeof href === 'string' && /^#[a-z0-9-]+$/.test(href)) return true;
   if (typeof href !== 'string' || !/^\/(?![/\\])[^\s\\?]*$/.test(href)) return false;
   if (/.\/(#|$)/.test(href)) return false;
   try { return new URL(href, BASE).origin === BASE && !/[\u0000-\u001f]/.test(href); } catch { return false; }

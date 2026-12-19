@@ -1,0 +1,37 @@
+---
+// Events: dated in the CMS. Ended events leave at the next build, and the
+// browser hides each one as it ends, so the page never needs a rebuild to be
+// right. When none are left, an honest empty state takes the list's place.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import heads from '../content/settings/heads.json';
+import { upcoming } from '../lib/events';
+import { fullDate, hours, moment } from '../lib/when';
+import { block } from '../lib/text';
+import { to } from '../lib/links';
+const h = heads.events;
+const events = await upcoming();
+---
+<Base title={h.title} description={h.description}>
+  <PageHead heading={h.heading} where="heads.json: events" />
+  <div class="wrap grid groups">
+    <section class="group" aria-label="Upcoming events" data-events data-none="#no-events" hidden={events.length === 0}>
+      {events.map((e) => (
+        <article class="entry event" data-until={e.end} data-end={moment(e.end)}>
+          <h3>{e.title}</h3>
+          <div class="meta">
+            <p><b><time datetime={moment(e.start)}>{fullDate(e.start)}</time>, {hours(e.start, e.end)}</b></p>
+            {e.place && <p>{e.place}{e.address && <>, {e.address}</>}</p>}
+            {e.summary && <p class="small">{e.summary}</p>}
+            {e.body?.trim() && <Fragment set:html={block(e.body, `events/${e.id}.md`)} />}
+            {e.link && <p><a href={to(e.link.href, `events/${e.id}.md`)}>{e.link.label}</a></p>}
+          </div>
+        </article>
+      ))}
+    </section>
+    <div class="empty" id="no-events" hidden={events.length > 0}>
+      <p>There are no upcoming events right now.</p>
+      <p>Greccio shares resident events in the <a href="/blog/categories/resident-newsletter">Resident Newsletter</a>.</p>
+    </div>
+  </div>
+</Base>

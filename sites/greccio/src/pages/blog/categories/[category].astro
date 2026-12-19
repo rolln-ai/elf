@@ -1,0 +1,18 @@
+---
+// A category of posts: Resident Newsletter or Greccio Resident Story.
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import PostList from '../../../components/PostList.astro';
+import { allPosts, cats } from '../../../lib/posts';
+export const getStaticPaths = () => cats.map((c) => ({ params: { category: c.id }, props: { label: c.label } }));
+const { category } = Astro.params;
+const { label } = Astro.props;
+const posts = (await allPosts()).filter((p) => p.data.category === category);
+const description = category === 'resident-newsletter'
+  ? 'Every Greccio Housing Resident Newsletter, newest first: programs, events, and news for residents.'
+  : 'Stories from Greccio Housing residents.';
+---
+<Base title={label} description={description}>
+  <PageHead heading={label} kicker="Newsfeed" kickerHref="/blog" where={`categories.json: ${category}`} />
+  <PostList posts={posts} current={category} />
+</Base>

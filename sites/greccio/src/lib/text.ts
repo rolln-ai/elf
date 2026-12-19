@@ -27,7 +27,7 @@ export const whole = (html: string): string => html.replace(/<a class="tel"[^>]*
 /** Plain words made safe to set as HTML, with their numbers whole. */
 export const plain = (s: string): string => whole(esc(s));
 
-export function reader(where: string) {
+export function reader(where: string, bare = false) {
   let linked = 0;
   const ids = new Map<string, number>();
   const unique = (text: string) => { const s = slug(text); const n = (ids.get(s) ?? 0) + 1; ids.set(s, n); return n > 1 ? `${s}-${n}` : s; };
@@ -41,7 +41,9 @@ export function reader(where: string) {
         const safe = esc(t.text);
         return whole(linked ? safe : phones(safe));
       },
-      link({ href, title, tokens }) {
+      link({ href, title, tokens, raw }) {
+        // In a transcript, an address printed in the newsletter stays plain text.
+        if (bare && !raw.startsWith('[')) return this.parser.parseInline(tokens);
         if (!rules.page(href)) throw new Error(`${where}: the link to ${JSON.stringify(href)} ${say('page')}.`);
         linked++; const words = this.parser.parseInline(tokens); linked--;
         const to = esc(resolve(href));
@@ -78,3 +80,6 @@ export const line = (text: string, where: string): string => reader(where).md.pa
 
 /** Several paragraphs or a list, with the same rules. */
 export const block = (text: string, where: string): string => reader(where).md.parse(facts(text, where)) as string;
+
+/** A newsletter transcript: the same rules, but printed addresses stay text. */
+export const transcriptHtml = (text: string, where: string): string => reader(where, true).md.parse(facts(text, where)) as string;

@@ -1,0 +1,39 @@
+---
+// Financial Donations: Donate goes to Colorado Gives (pinned), and the
+// Enterprise Zone tax credit is set as a real table, stacked on phones.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import giving from '../content/settings/giving.json';
+import { site } from '../lib/site';
+import { block, line } from '../lib/text';
+const d = giving.donations, z = giving.enterpriseZone;
+const where = 'giving.json';
+---
+<Base title={d.title} description={d.description}>
+  <PageHead heading={d.heading} lead={d.lead} photo={d.photo} photoAlt={d.photoAlt} where={where} actions={[{ label: 'Donate Today!', href: 'pinned:donate' }]} />
+  <div class="wrap grid rows">
+    <div class="row intro-row"><div class="text" set:html={block(d.text, where)} /></div>
+    <section class="row" aria-labelledby="give-h">
+      <h2 id="give-h">Colorado Gives</h2>
+      <div class="text">
+        <Fragment set:html={block(d.how, where)} />
+        <p><a class="button" href={site.links.donate}><svg aria-hidden="true"><use href="#heart"/></svg>Donate Today!</a></p>
+      </div>
+    </section>
+    <section class="row" aria-labelledby="ez-h">
+      <h2 id="ez-h">{z.heading}</h2>
+      <div class="text">
+        <p><b>{z.subhead}</b></p>
+        <Fragment set:html={block(z.text, where)} />
+        <table class="compare">
+          <caption class="label">{z.tableCaption}</caption>
+          <thead><tr><td></td>{z.columns.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+          <tbody>{z.rows.map((r) => <tr><th scope="row">{r.label}</th><td data-col={z.columns[0]}>{r.with}</td><td data-col={z.columns[1]}>{r.without}</td></tr>)}</tbody>
+        </table>
+        <Fragment set:html={block(z.instructions, where)} />
+        <Fragment set:html={block(z.initiative, where)} />
+        <p set:html={line(z.contact, where)} />
+      </div>
+    </section>
+  </div>
+</Base>

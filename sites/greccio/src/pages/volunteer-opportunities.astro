@@ -1,0 +1,56 @@
+---
+// Volunteer Opportunities: the six ways to help as directory rows, the
+// individual and group paragraphs, Gordon's words, and the application as a
+// link to Greccio's own page (this preview never posts a form).
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import heads from '../content/settings/heads.json';
+import { block } from '../lib/text';
+import { fixed } from '../lib/links';
+import { picture } from '../lib/photos';
+const h = heads.volunteer;
+const roles = await Promise.all((await getCollection('roles')).sort((a, b) => a.data.order - b.data.order).map(async (r) => ({ ...r, img: r.data.photo ? await picture({ src: r.data.photo, alt: r.data.photoAlt ?? '', sizes: '(min-width: 1088px) 20vw, 90vw', where: `roles/${r.id}.md`, max: 800 }) : '' })));
+---
+<Base title={h.title} description={h.description}>
+  <PageHead heading={h.heading} lead={h.lead} photo="/photos/food-pantry-volunteer-team.webp" photoAlt="Six volunteers standing together in Greccio Housing’s food pantry storeroom, between shelves of bread and food." where="heads.json: volunteer" actions={[{ label: 'Volunteer with Us', href: '#apply' }]} />
+  <div class="wrap grid groups">
+    <section class="group" aria-label="Ways to volunteer">
+      {roles.map((r) => (
+        <div class:list={['entry', { 'has-thumb': !!r.img }]} id={r.id}>
+          <h3>{r.data.name}</h3>
+          <div class="meta" set:html={block(r.body ?? '', `roles/${r.id}.md`)} />
+          {r.img && <figure class="thumb"><Fragment set:html={r.img} /></figure>}
+        </div>
+      ))}
+    </section>
+    <section class="group" aria-labelledby="who-h">
+      <h2 id="who-h" class="sr">Individual and group volunteers</h2>
+      <div class="program">
+        <h3>Individual Volunteers</h3>
+        <div><p>Passionate about giving back to your community and impacting the lives of our residents? We’d love to have you join us in our mission through the giving of your time! Volunteer opportunities include general office support, preparing Welcome Home Bag, data entry, teaching life skills classes, special event planning, preparation; and execution, pickup, and delivery drivers for in-kind and food donations.</p></div>
+      </div>
+      <div class="program">
+        <h3>Group & Corporate Volunteers</h3>
+        <div><p>Greccio would love to work with your group for either one-day or ongoing volunteer opportunities. Large group opportunities include: playground builds; building, planting and cleaning of garden beds; painting exterior and hallways of apartment buildings; exterior cleanup of properties and surrounding communities.</p></div>
+      </div>
+    </section>
+    <section class="group" id="apply" aria-labelledby="apply-h">
+      <h2 id="apply-h">Volunteer with Us</h2>
+      <div class="program">
+        <h3>Sign up here!</h3>
+        <div>
+          <p>The volunteer application is on Greccio Housing’s own site. This preview does not collect it.</p>
+          <p><a class="button" href={fixed.volunteer}>Submit Application on greccio.org<svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
+        </div>
+      </div>
+      <figure class="program quote">
+        <h3 class="sr">Gordon, Volunteer</h3>
+        <div>
+          <blockquote>I love volunteering for Greccio because it helps me be an active member of the community. I'm able to meet so many people through my weekly work at the pantry and I'm able to share my love of books through the Grab-N-Go Libraries</blockquote>
+          <figcaption><a href="/post/colorado-springs-affordable-housing-gordon-and-thea">Gordon, Volunteer<svg aria-hidden="true"><use href="#arrow"/></svg></a></figcaption>
+        </div>
+      </figure>
+    </section>
+  </div>
+</Base>

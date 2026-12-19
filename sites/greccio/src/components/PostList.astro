@@ -1,0 +1,31 @@
+---
+// A list of posts, by year, for the blog and its category pages.
+import { longDate } from '../lib/when';
+import { picture } from '../lib/photos';
+import { catLabel } from '../lib/posts';
+interface Props { posts: any[]; current: string }
+const { posts, current } = Astro.props;
+const years = [...new Set(posts.map((p) => p.data.date.slice(0, 4)))];
+const thumbs = new Map(await Promise.all(posts.filter((p) => p.data.photos[0]).map(async (p) => [p.id, await picture({ src: p.data.photos[0].src, alt: '', sizes: '(min-width: 900px) 18vw, 1px', max: 600, where: `posts/${p.id}.md` })] as const)));
+const tabs = [{ id: '', label: 'All Posts', href: '/blog' }, ...[['resident-newsletter', 'Resident Newsletter'], ['greccio-resident-story', 'Greccio Resident Story']].map(([id, label]) => ({ id, label, href: `/blog/categories/${id}` }))];
+---
+<nav class="wrap tabs" aria-label="Posts by category">
+  <ul>{tabs.map((t) => <li><a href={t.href} aria-current={t.id === current ? 'page' : undefined}>{t.label}</a></li>)}</ul>
+</nav>
+<div class="wrap grid groups">
+  {years.map((y) => (
+    <section class="group" aria-labelledby={`y${y}`}>
+      <h2 id={`y${y}`}>{y}</h2>
+      {posts.filter((p) => p.data.date.startsWith(y)).map((p) => (
+        <article class:list={['entry', { 'has-thumb': thumbs.has(p.id) }]}>
+          <h3><a href={`/post/${p.id}`}>{p.data.title}</a></h3>
+          <div class="meta">
+            <p class="small"><time datetime={p.data.date}>{longDate(p.data.date)}</time>{catLabel(p.data.category) && <>, {catLabel(p.data.category)}</>}</p>
+            <p>{p.data.description}</p>
+          </div>
+          {thumbs.has(p.id) && <div class="thumb" aria-hidden="true"><Fragment set:html={thumbs.get(p.id)} /></div>}
+        </article>
+      ))}
+    </section>
+  ))}
+</div>

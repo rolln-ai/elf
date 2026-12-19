@@ -6,3 +6,24 @@ export const NOTICE_HEAD = 'Notice of Right to Effective Communication';
 export const NOTICE = 'If you or anyone in your family is a person with disabilities, and you require a specific accommodation in order to fully utilize our programs and services, please contact the Section 504 Coordinator.';
 export const COORDINATOR_HEAD = 'Section 504 Coordinator Contact Information';
 export const SCREENING = 'A prospective tenant has the right to provide to the landlord a portable tenant screening report. As defined in section 38-12-902 (2.5), Colorado Revised Statutes and if the prospective tenant provided the landlord with a portable tenant screening report. The landlord is prohibited from charging the prospective tenant a rental application fee or charging the prospective tenant a fee for the landlord to address or use the portable tenant screening report.';
+
+// The Habitability Request page, word for word as Greccio publishes it at
+// /habitabilityrequest. The crawl of that page ends partway through item
+// (VIII); the text here stops at the last whole item, and the page links to
+// Greccio's own page for the rest (HANDOFF.md, "Habitability").
+export const HABITABILITY = {
+  heading: 'Habitability Request Form',
+  english: 'Tenant can mail or personally deliver written notice of an uninhabitable condition to the following address: 1015 E Pikes Peak Ave. Ste 110, Colorado Springs, CO 80903, by email at the following email address: Leasing@greccio.org , or through our online tenant portal or platform with the web address of: RentCafe.com .',
+  spanish: 'El inquilino puede enviar por correo o entregar personalmente un aviso por escrito de una condición inhabitable a la siguiente dirección: 1015 E Pikes Peak Ave. Ste 110, Colorado Springs, CO 80903, o por correo electrónico a: Leasing@greccio.org , o a través de nuestro portal o plataforma para inquilinos en línea por nuestra página de web: RentCafe.com .',
+  listHeading: 'Warranty of Habitability 505 List- 2024 Version',
+  intro: 'This is the list of items that can make a property uninhabitable, if a property has any of these problems it triggers repair obligations under the warranty of habitability.',
+  a: '(a) There is mold that is associated with dampness, or there is any other condition causing the residential premises to be damp, which condition, if not remedied, would materially interfere with the health or safety of the tenant, excluding the presence of mold that is minor and found on surfaces that can accumulate moisture as part of their proper functioning and intended use;',
+  b: '(b) It substantially lacks any of the following characteristics:',
+  items: [
+    '(I) Functioning appliances that conformed to applicable law at the time of installation and that are maintained in good working order;',
+    '(II) Waterproofing and weather protection of roof and exterior walls maintained in good working order, including unbroken windows and doors;',
+    '(III) Plumbing or gas facilities that conformed to applicable law in effect at the time of installation and that are maintained in good working order;',
+    '(IV) Running water at all times and hot water in an amount necessary for the tenant to perform all ordinary activities related to maintaining cleanliness and health, furnished to appropriate fixtures and connected to a sewage disposal system approved under applicable law;',
+    '(VII) Common areas and areas under the control of the landlord that are kept reasonably clean, sanitary, and free from all accumulations of debris, filth, rubbish, and garbage and that have appropriate extermination in response to the infestation of rodents, vermin, pests, or insects;',
+  ],
+};

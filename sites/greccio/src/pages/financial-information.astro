@@ -1,0 +1,30 @@
+---
+// Financial Information: its own layout. Annual reports and audits by year as
+// directory rows. The PDFs are Greccio's own, served at the paths Wix used;
+// the newer annual reports stay on issuu.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import heads from '../content/settings/heads.json';
+import giving from '../content/settings/giving.json';
+import { to } from '../lib/links';
+const h = heads.financialInformation;
+const where = 'giving.json';
+const lists = [{ id: 'reports', label: 'Annual Reports', items: giving.reports }, { id: 'audits', label: 'Audits', items: giving.audits }];
+---
+<Base title={h.title} description={h.description}>
+  <PageHead heading={h.heading} lead={h.lead} where="heads.json: financialInformation" />
+  <div class="wrap grid groups">
+    {lists.map((l) => (
+      <section class="group" id={l.id} aria-labelledby={`${l.id}-h`}>
+        <h2 id={`${l.id}-h`}>{l.label}</h2>
+        {l.items.map((r) => (
+          <div class="entry">
+            <h3><a href={to(r.href, where)}>{r.label}</a></h3>
+            <div class="meta"><p class="small">{r.note}</p></div>
+            <a class="go" href={to(r.href, where)} aria-label={`Open the ${r.label}`}>{r.href.endsWith('.pdf') ? 'Open the PDF' : 'Read it on issuu'}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        ))}
+      </section>
+    ))}
+  </div>
+</Base>

@@ -1,0 +1,292 @@
+@font-face {
+  font-family: "Asap Condensed";
+  src: url(assets/fonts/asap-condensed.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url(assets/fonts/source-sans-3.woff2) format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+:root {
+  --ink: #0d1637;
+  --ocean: #003a50;
+  --blue: #305f7e;
+  --sky: #afd3e9;
+  --mist: #eaf5fa;
+  --sun: #ffd35a;
+  --paper: #fff;
+  --display: "Asap Condensed", sans-serif;
+  --measure: 64ch;
+  --gap: clamp(1.25rem, 2vw, 2rem);
+  --space: clamp(4rem, 7.5vw, 7.5rem);
+  --inset: clamp(1.25rem, 6.25vw, 7rem);
+  scroll-padding-top: 7.5rem;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, h3, p, figure, blockquote { margin: 0 }
+body { font: 400 1.25rem/1.48 "Source Sans 3", sans-serif; color: var(--ink); background: var(--paper) }
+img { display: block; width: 100%; height: auto }
+a { color: inherit; font-weight: 650; text-underline-offset: .18em; text-decoration-thickness: .075em }
+a:hover { text-decoration-thickness: .14em }
+button { color: inherit; font: inherit; background: none; padding: 0; border: 0; cursor: pointer }
+svg { width: 1.12em; height: 1.12em; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none }
+.symbols { position: absolute; width: 0; height: 0 }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 7px white }
+.skip { position: fixed; z-index: 10; top: -12rem; left: var(--inset) }
+.skip:focus { top: 1rem }
+.wrap { width: min(81rem, 100% - 2 * var(--inset)); margin-inline: auto }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: center }
+.section { padding-block: var(--space) }
+h1, h2, h3, blockquote, summary {
+  font: 700 clamp(3.25rem, 5vw, 4.75rem)/1.04 var(--display);
+  letter-spacing: -.023em;
+  color: var(--ocean);
+  text-wrap: balance;
+  word-spacing: .045em;
+}
+h2 { margin-bottom: 1.5rem }
+h3, summary { font-size: clamp(1.625rem, 2vw, 2rem); letter-spacing: -.015em }
+p { max-width: var(--measure); text-wrap: pretty }
+p + p { margin-top: 1rem }
+p a, .link { color: var(--ocean) }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 2.125rem }
+.button, .link, .utility a, .utility strong, header a, .toggle {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .55em;
+  line-height: 1.2;
+  min-height: 3rem;
+  text-decoration: none;
+}
+.button {
+  min-height: 3.625rem;
+  padding: .75rem 1.5rem;
+  font-weight: 700;
+  color: var(--paper);
+  background: var(--ocean);
+  border-radius: .55rem;
+}
+.button:hover { color: var(--paper); background: var(--blue) }
+.link, .donate { text-decoration: underline; text-underline-offset: .24em; font-weight: 700 }
+.down { transform: rotate(90deg) }
+
+/* The permanent resident shortcuts sit outside the sticky bar. */
+.utility { color: var(--paper); background: var(--ocean); font-size: 1rem }
+.utility .wrap, .bar, #navigation { display: flex; align-items: center }
+.utility .wrap { gap: 1.75rem }
+.utility strong { color: var(--sky) }
+.utility a { font-weight: 550 }
+.utility .contact { margin-left: auto }
+header { position: sticky; top: 0; z-index: 5; background: var(--paper); color: var(--ocean); box-shadow: 0 1px 0 #003a5020 }
+.bar { min-height: 6.125rem; gap: clamp(1rem, 2.2vw, 2.25rem); font-size: 1.125rem }
+.logo { width: clamp(11rem, 15.4vw, 14rem); margin-right: auto }
+#navigation { gap: clamp(1rem, 2.15vw, 2rem); margin-right: auto }
+#navigation a:hover, .utility a:hover { text-decoration: underline }
+#navigation .compact { display: none }
+.call { min-height: 3.25rem; padding-inline: 1.25rem }
+.toggle { min-width: 3rem }
+.toggle[aria-expanded=false] svg:last-child, .toggle[aria-expanded=true] svg:first-child { display: none }
+
+/* Keep the exposure over the fence and greens, clear of the gardener. */
+.intro, .giving { background: var(--ocean); color: var(--paper) }
+.intro { position: relative; isolation: isolate }
+.scene { position: absolute; inset: 0; z-index: -1; overflow: clip }
+.gardener { width: 115%; height: 100%; object-fit: cover; object-position: 50% 22% }
+.scene::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, #002733f7 0%, #002733d9 33%, #002733b8 48%, #00273300 66%);
+}
+.lead { grid-column: 1 / 8; padding-block: clamp(7rem, 10.3vw, 10rem) }
+h1 { color: inherit; font-size: clamp(4.125rem, 6.4vw, 6rem); line-height: 1; letter-spacing: -.02em }
+.lead p { margin-top: 1.65rem; font-size: clamp(1.375rem, 1.8vw, 1.625rem); max-width: 41ch; line-height: 1.38 }
+.lead .actions { margin-top: 2.5rem }
+.intro .button, .giving .button { background: var(--sun); color: var(--ink) }
+.intro .button:hover, .giving .button:hover { background: var(--paper) }
+.intro .link, .giving .link, .giving h2 { color: inherit }
+.garden { position: absolute; width: min(26vw, 26rem); aspect-ratio: 500/450; bottom: -2%; right: -2%; z-index: 1; pointer-events: none }
+.garden img { position: absolute }
+.bloom { width: 64%; left: 31%; top: 0; transform: rotate(11deg) }
+.bud { width: 39%; left: 8%; top: 44%; transform: rotate(-16deg) }
+
+.housing, .help { grid-column: 1 / 6 }
+.homes figure, .team { grid-column: 7 / -1 }
+.homes figure { position: relative }
+figure > img, .team, .story > img { border-radius: .875rem; object-fit: cover }
+figcaption { position: absolute; bottom: 0; left: 0; font-size: 1.125rem; font-weight: 600; color: var(--paper); background: var(--ocean); border-radius: 0 .625rem 0 .75rem; padding: .55rem 1rem }
+.listing { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 2rem; margin-top: 3.5rem; border-block: 2px solid var(--sky); padding-block: 1.4rem }
+.listing h3 { font-size: 2.25rem }
+.listing h3 a { display: inline-flex; align-items: center; min-height: 3rem; font-weight: inherit; text-decoration-thickness: .055em }
+.listing h3 a:hover { text-decoration-thickness: .09em }
+.listing .link { margin-left: auto }
+
+.resources { background: var(--mist) }
+.programs { grid-column: 7 / -1; grid-row: 1 }
+.programs h2 { margin-bottom: 2rem }
+details { border-bottom: 2px solid var(--sky) }
+details:first-of-type { border-top: 2px solid var(--sky) }
+summary { list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 4.375rem; cursor: pointer; gap: 1rem }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; font: 500 2rem/1 "Source Sans 3", sans-serif }
+details[open] summary::after { content: "−" }
+summary:hover { color: var(--blue) }
+details p { padding-bottom: 1.5rem }
+details .link { margin-bottom: 1rem }
+details p:has(+ .link) { padding-bottom: .25rem }
+.plot { position: relative; grid-column: 1 / 6; grid-row: 1; align-self: stretch; isolation: isolate; overflow: clip; border-radius: 50% 50% .875rem .875rem / 40% 40% .875rem .875rem }
+.courtyard { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 46% 55% }
+.plot .garden { width: 70%; left: -5%; right: auto; transform: scaleX(-1) }
+.story img { grid-column: 1 / 7 }
+.story div { grid-column: 8 / -1 }
+blockquote { font-size: clamp(2rem, 3.1vw, 3rem); line-height: 1.12; letter-spacing: -.025em }
+.story p { margin-block: 1.35rem .5rem; font-weight: 650; font-size: 1.375rem }
+.team { grid-row: 1 }
+.giving { position: relative; isolation: isolate; overflow: clip }
+.last-flower { position: absolute; right: -4.5vw; bottom: -5.25vw; width: min(18vw, 22rem); z-index: 1; pointer-events: none }
+
+footer { color: var(--ocean); background: var(--paper); font-size: 1.125rem }
+.directory { padding-block: calc(var(--space) * .75); align-items: start; row-gap: 2.5rem }
+.directory div { grid-column: span 4 }
+.directory h2 { font-size: 2rem; margin-bottom: 1rem }
+address { font-style: normal; margin: .5rem 0 }
+.directory a, .legal a, .preview a { width: fit-content; min-height: 3rem; display: flex; align-items: center; padding-block: .4rem }
+.legal { padding-block: 2.75rem; gap: 2rem var(--gap); align-items: start; border-block: 2px solid var(--sky) }
+.legal div { grid-column: span 6 }
+.legal h2, .legal h3 { font: 700 1.25rem/1.3 "Source Sans 3", sans-serif; letter-spacing: normal; margin-bottom: .75rem }
+.legal a { display: inline-flex }
+.legal > p { grid-column: 1 / -1; max-width: none; text-wrap: balance }
+.preview { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; padding-block: 1.5rem; max-width: none }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Sunflowers open around their seed heads as the garden comes into view. */
+    .plot .bloom, .plot .bud { animation: open-flower linear both }
+    .resources .plot .bloom { animation-timeline: view(); animation-range: entry 0% entry 95% }
+    .resources .plot .bud { animation-timeline: view(); animation-range: entry 0% cover 32% }
+    @keyframes open-flower {
+      from { scale: .45; rotate: -23deg }
+      to { scale: 1; rotate: 0deg }
+    }
+  }
+}
+@media (min-width: 100rem) {
+  .gardener { width: calc(50% + 65rem); margin-inline: auto; max-width: 115% }
+}
+@media (max-width: 78rem) {
+  .bar, .utility .wrap, #navigation { gap: 1.25rem }
+  .bar { font-size: 1.0625rem }
+  .housing, .help { grid-column: 1 / 7 }
+  .actions { column-gap: 1.25rem }
+  .button { padding-inline: 1.125rem }
+  .story div { grid-column: 7 / -1 }
+  .story img, .team, .homes figure img { aspect-ratio: 1.36 }
+  .plot { grid-column: 1 / 7 }
+  .lead p { max-width: 36ch }
+}
+@media (max-width: 67rem) {
+  .bar:has(.toggle:not([hidden])) { flex-wrap: nowrap }
+  header:has(.toggle[hidden]) { position: static }
+  .bar { min-height: 5rem; font-size: 1.125rem; flex-wrap: wrap }
+  #navigation { order: 1; width: 100%; flex-wrap: wrap; padding-bottom: 1rem }
+  #navigation:has(~ .toggle:not([hidden])) {
+    position: absolute; top: 100%; inset-inline: 0; width: auto; padding: .5rem var(--inset) 1rem;
+    background: var(--paper); display: grid; gap: 0; box-shadow: 0 10px 12px #003a5020;
+    max-height: calc(100dvh - 8.5rem); overflow-y: auto;
+  }
+  #navigation a, #navigation .compact { display: flex; justify-content: flex-start; min-height: 3.5rem; border-top: 1px solid var(--sky) }
+  .toggle { margin-right: -.75rem }
+  .logo { width: 12rem }
+  .gardener { width: 119%; object-position: 48% 28% }
+  .scene::after { background: linear-gradient(90deg, #002733f7 0%, #002733cc 47%, #002733b8 54%, #00273300 68%) }
+  .lead { grid-column: 1 / 9; padding-block: 6rem }
+  h1 { font-size: 7.1vw }
+  .lead p { max-width: 33ch }
+  .actions { font-size: 1.125rem }
+  .button { padding-inline: 1rem }
+  .plot { grid-column: 1 / 6 }
+  .programs { grid-column: 6 / -1 }
+  .listing { gap: .25rem 1rem }
+  .listing h3 { font-size: 2rem }
+  .listing p, .listing a.link { font-size: 1.125rem }
+}
+@media (max-width: 58rem) {
+  .section { row-gap: 2.5rem }
+  .last-flower { width: 24vw; right: -6vw; bottom: -8vw }
+  .housing, .help, .story div, .programs { grid-column: 1 / -1; grid-row: auto }
+  .team, .story img, .homes figure, .plot { grid-column: 1 / -1; grid-row: auto }
+  .story img, .team, .homes figure img { aspect-ratio: auto }
+  .listing { margin-top: 0; display: block }
+  .listing p { margin-block: .75rem .25rem }
+  .plot { aspect-ratio: 1.9; border-radius: .875rem }
+  .plot .garden { width: 42%; left: -2% }
+  .story blockquote { font-size: 2.75rem }
+  .legal div { grid-column: span 12 }
+  .directory h2 { font-size: 1.65rem }
+  .lead p { font-size: 1.25rem; max-width: 29ch }
+  .utility .wrap { gap: 1rem }
+  .bar { gap: 1rem }
+  .lead { padding-block: 5rem }
+}
+@media (max-width: 46rem) {
+  :root { --inset: clamp(1.25rem, 5.15vw, 2rem); --gap: .5rem; scroll-padding-top: 5.25rem }
+  body { font-size: 1.125rem }
+  .bar { min-height: 4.5rem; gap: .75rem; font-size: 1rem }
+  .logo { width: clamp(6.5rem, 28vw, 10rem) }
+  .utility strong, .utility .contact { display: none }
+  .utility .wrap { justify-content: space-between; gap: .5rem }
+  .utility { font-size: .975rem }
+  .bar .call { min-height: 3rem; padding: .5rem .55rem; flex-shrink: 0 }
+  .bar .logo { min-width: 0 }
+  .bar a svg { display: none }
+  .toggle { margin-inline: -.5rem -.8rem }
+  .toggle svg { width: 1.45rem; height: 1.45rem }
+  .scene { position: relative; aspect-ratio: 1.4; background: var(--ocean) }
+  .scene::after { display: none }
+  .gardener { width: 100%; object-position: 57% 30% }
+  .garden { width: 42%; right: auto; left: -4%; transform: scaleX(-1); bottom: -3% }
+  .lead { grid-column: 1 / -1; padding-block: 2.25rem 2.65rem }
+  h1 { font-size: clamp(2.35rem, 12.45vw, 4.125rem); line-height: 1.02 }
+  .lead p { font-size: 1.25rem; max-width: 40ch; margin-top: 1.125rem }
+  .lead .actions, .actions { margin-top: 1.625rem; gap: .5rem 1.25rem }
+  .button { min-height: 3.375rem }
+  h2 { font-size: clamp(2.45rem, 10vw, 3.25rem); margin-bottom: 1.125rem }
+  .section { row-gap: 2rem }
+  .listing p { font-size: 1.125rem }
+  figcaption { font-size: 1rem }
+  .story blockquote { font-size: 2rem }
+  .plot { aspect-ratio: 1.3 }
+  .plot .garden { width: 58% }
+  .programs h2 { margin-bottom: 1.5rem }
+  .last-flower { width: 34vw; right: -7vw; bottom: -11vw }
+  .directory div { grid-column: span 12 }
+  .directory h2 { font-size: 2rem }
+  .directory { row-gap: 2rem }
+  .legal { row-gap: 1rem }
+}
+@media (max-width: 27.5rem) {
+  .bar { gap: .6rem }
+  .lead .actions { column-gap: .75rem }
+  .actions { column-gap: 1rem }
+  .lead .actions .button { padding-inline: .75rem; gap: .4rem }
+  .lead .link svg { display: none }
+}
+@media (max-width: 23.5rem) {
+  :root { --inset: 1rem }
+  .bar .call { width: 5.25rem; padding-inline: .4rem; text-align: center }
+  .utility { font-size: .9rem }
+  .logo { width: 5.75rem }
+  .lead .actions { align-items: flex-start; flex-direction: column }
+}
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight }
+  .button, summary { border: 2px solid ButtonText }
+  .scene { position: relative; aspect-ratio: 1.7 }
+  .scene::after, .garden, .last-flower { display: none }
+  .gardener { width: 100% }
+  .lead { padding-block: 2rem }
+}

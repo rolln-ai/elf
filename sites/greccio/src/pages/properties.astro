@@ -1,0 +1,42 @@
+---
+// Properties: Greccio's directory, grouped (Colorado Springs, Teller County,
+// seniors), with the office call and the waitlist first. Each row is a
+// property page, in Greccio's own order.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import heads from '../content/settings/heads.json';
+import { listed, GROUPS } from '../lib/props';
+import { site, tel, shown, waitlist } from '../lib/site';
+import { picture } from '../lib/photos';
+const h = heads.properties;
+const all = await listed();
+const groups = await Promise.all(GROUPS.map(async (g) => ({ ...g, items: await Promise.all(all.filter((p) => p.group === g.id).map(async (p) => ({ ...p, thumb: await picture({ src: p.photo, alt: '', sizes: '(min-width: 1088px) 18vw, 1px', where: `properties/${p.id}.md`, max: 480 }) }))) })));
+const names = ['M & O Properties 1', 'M & O Properties 2', 'M & O Properties 3', 'M & O Properties 4'];
+---
+<Base title={h.title} description={h.description}>
+  <PageHead heading={h.heading} lead={h.lead} art where="heads.json: properties" actions={[{ label: `Call ${shown(site.phone)}`, href: tel(site.phone) }, { label: 'Waitlist inquiry', href: waitlist }]} />
+  <div class="wrap grid groups">
+    {groups.map((g) => (
+      <section class="group" id={g.id} aria-labelledby={`${g.id}-h`}>
+        <h2 id={`${g.id}-h`}>{g.label}</h2>
+        {g.id === 'teller' && <p class="note"><a href="/copy-of-teller-county">Affordable Housing in Teller County<svg aria-hidden="true"><use href="#arrow"/></svg></a></p>}
+        {g.items.map((p) => (
+          <article class="entry has-thumb">
+            <h3><a href={`/${p.id}`}>{p.name}</a></h3>
+            <div class="meta">
+              {p.tagline && <p><b>{p.tagline}</b></p>}
+              {p.opening && <p><b>{p.opening}</b></p>}
+              <p>{p.kind}</p>
+              <p class="small">{p.address}</p>
+            </div>
+            <div class="thumb" aria-hidden="true"><Fragment set:html={p.thumb} /></div>
+          </article>
+        ))}
+      </section>
+    ))}
+    <section class="group" aria-labelledby="mo-h">
+      <h2 id="mo-h">M & O Properties</h2>
+      {names.map((n) => <div class="entry"><h3>{n}</h3></div>)}
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,37 @@
+---
+// The concept's header. The resident bar keeps Pay rent, Maintenance, and the
+// habitability notice in plain view; the sticky bar under it keeps Donate and
+// the office call on screen at every scroll position. On phones the call reads
+// "See if you qualify", and at 352 px and below it is the phone icon alone,
+// with the same accessible name.
+import logo from '../assets/brand/greccio-logo-fullcolor.png';
+import { getImage } from 'astro:assets';
+import { nav, site, tel, shown } from '../lib/site';
+const mark = await getImage({ src: logo, width: 600, format: 'png' });
+const here = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
+const on = (href: string) => (here === href || (href !== '/' && here.startsWith(`${href}/`)) ? 'page' : undefined);
+const call = `Call ${shown(site.phone)} to see if you qualify`;
+---
+<nav aria-label="Resident support" class="residents">
+  <div class="wrap">
+    <strong>Resident support</strong>
+    <a href={site.links.residents}>Pay rent</a>
+    <a href={site.links.residents}>Maintenance</a>
+    <a href="/habitabilityrequest" aria-current={on('/habitabilityrequest')}>Habitability request</a>
+  </div>
+</nav>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="/"><img width="600" height="125" src={mark.src} alt="Greccio Housing home"></a>
+    <div class="immediate">
+      <a class="give" href={site.links.donate}><svg aria-hidden="true"><use href="#heart"/></svg>Donate</a>
+      <a class="button" href={tel(site.phone)} aria-label={call}><svg aria-hidden="true"><use href="#phone"/></svg><span class="wide">Call {shown(site.phone)}</span><span class="compact">See if you qualify</span></a>
+    </div>
+    <button type="button" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+    <nav aria-label="Main" id="navigation">
+      {nav.map((l) => <a href={l.href} aria-current={on(l.href)}>{l.label}</a>)}
+      <a class="narrow" href={site.links.residents}>Pay rent</a>
+      <a class="narrow" href={site.links.residents}>Maintenance</a>
+    </nav>
+  </div>
+</header>

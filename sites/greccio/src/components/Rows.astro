@@ -1,0 +1,26 @@
+---
+// A page's Markdown set as directory rows: each "## Heading" starts one row,
+// its heading at the left and its words in one 62ch measure at the right. Text
+// before the first heading leads the page. A picture alone in a paragraph
+// becomes the row's photo, with a paper edge.
+import { sections } from '../lib/md';
+interface Props { body: string; where: string; first?: string }
+const { body, where } = Astro.props;
+const parts = await sections(body, where);
+---
+{parts.map((s) => s.heading ? (
+  <section class="row" id={s.id} aria-labelledby={`${s.id}-h`}>
+    <h2 id={`${s.id}-h`} set:html={s.heading} />
+    <div class="text">
+      <Fragment set:html={s.html} />
+      {s.figures.map((f) => <figure class="paper"><Fragment set:html={f.html} />{f.caption && <figcaption set:html={f.caption} />}</figure>)}
+    </div>
+  </section>
+) : (
+  <div class="row intro-row">
+    <div class="text">
+      <Fragment set:html={s.html} />
+      {s.figures.map((f) => <figure class="paper"><Fragment set:html={f.html} />{f.caption && <figcaption set:html={f.caption} />}</figure>)}
+    </div>
+  </div>
+))}

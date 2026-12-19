@@ -1,0 +1,36 @@
+---
+// The head of an inner page, on the home page's sky field. Three kinds:
+//   art    the drawn neighborhood along the bottom (Properties and What We Do only)
+//   photo  a paper-edged photo at the right (first on phones)
+//   plain  the sky field alone
+// The first photo on a page also gets AVIF.
+import { block, line } from '../lib/text';
+import { to } from '../lib/links';
+import { picture } from '../lib/photos';
+interface Props {
+  heading: string; kicker?: string; kickerHref?: string; lead?: string; photo?: string; photoAlt?: string; caption?: string;
+  art?: boolean; actions?: { label: string; href: string; icon?: string }[]; where: string;
+}
+const { heading, kicker, kickerHref, lead, photo, photoAlt, caption, art = false, actions = [], where } = Astro.props;
+if (photo && !photoAlt?.trim()) throw new Error(`${where}: the photo ${photo} needs a description (photoAlt).`);
+const img = photo ? await picture({ src: photo, alt: photoAlt ?? '', priority: true, sizes: '(min-width: 880px) 44vw, 90vw', where, max: 1600 }) : '';
+const kind = art ? 'art' : photo ? 'photo' : 'plain';
+const icon = (href: string) => (href.startsWith('tel:') ? 'phone' : href.startsWith('mailto:') ? 'envelope' : 'arrow');
+---
+<section class:list={['page-head', kind]}>
+  {art && <div class="field" aria-hidden="true"><div class="sky"></div><div class="blocks"></div><div class="grove"></div></div>}
+  <div class="wrap grid">
+    {photo && <figure class="paper"><Fragment set:html={img} />{caption && <figcaption>{caption}</figcaption>}</figure>}
+    <div class="copy">
+      {kicker && (kickerHref ? <a class="kicker" href={kickerHref}>{kicker}</a> : <p class="kicker">{kicker}</p>)}
+      <h1 set:html={line(heading, where)} />
+      {lead && <div class="lead-text" set:html={block(lead, where)} />}
+      <slot />
+      {actions.length > 0 && (
+        <div class="actions">
+          {actions.map((a, i) => <a class={i === 0 ? 'button' : undefined} href={to(a.href, where)}>{icon(a.href) !== 'arrow' && <svg aria-hidden="true"><use href={`#${icon(a.href)}`}/></svg>}{a.label}{icon(a.href) === 'arrow' && <svg aria-hidden="true"><use href="#arrow"/></svg>}</a>)}
+        </div>
+      )}
+    </div>
+  </div>
+</section>

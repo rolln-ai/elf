@@ -1,0 +1,98 @@
+---
+// The home page: GPT's "Rain, Sun, or Snow" concept, section for section. The
+// words are Greccio's (src/content/settings/home.json, "Home page" in the editor).
+import Base from '../layouts/Base.astro';
+import Weather from '../components/Weather.astro';
+import home from '../content/settings/home.json';
+import { site, tel, shown, waitlist } from '../lib/site';
+import { to } from '../lib/links';
+import { picture } from '../lib/photos';
+import { block } from '../lib/text';
+const where = 'home.json';
+const words = home.headline.split(' ');
+const top = words.slice(0, -2).join(' '), tail = words.slice(-2).join(' ');
+const bentley = await picture({ src: home.properties.photo, alt: home.properties.photoAlt, sizes: '(min-width: 880px) 46vw, 90vw', where, max: 2000 });
+const pantry = await picture({ src: home.resources.photo, alt: home.resources.photoAlt, sizes: '(min-width: 880px) 46vw, 90vw', where, max: 1400 });
+const gift = await picture({ src: home.help.photo, alt: home.help.photoAlt, sizes: '(min-width: 880px) 46vw, 90vw', where, max: 1200 });
+const icon = (href: string) => (href.startsWith('mailto:') ? 'envelope' : 'arrow');
+---
+<Base title={home.title} description={home.description} home portrait>
+  <section class="sunny" aria-labelledby="headline">
+    <div class="vista">
+      <div class="sky"></div>
+      <div class="blocks"></div>
+      <svg class="portrait" viewBox="0 0 600 720" role="img" aria-labelledby="woman">
+        <title id="woman">{home.portraitAlt}</title>
+        <defs>
+          <path id="profile" d="M35 725Q36 688 48 650C53 602 69 597 74 566Q78 493 96 447C107 391 139 339 165 336L167 330L176 327Q177 319 188 321Q185 303 197 257Q204 243 201 205Q200 120 226 92Q236 65 273 56Q300 43 326 44Q367 45 398 105Q430 153 439 194Q464 228 458 270L481 314L499 322L499 326Q537 333 554 398Q565 432 573 501L580 547Q599 583 580 611L568 644Q564 652 551 659Q540 671 522 660L492 645L501 725H127L133 658L117 725Z"/>
+          <clipPath id="outline"><use href="#profile"/></clipPath>
+        </defs>
+        <use href="#profile" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/>
+        <image href="/art/portrait.webp" width="600" height="720" clip-path="url(#outline)"/>
+      </svg>
+      <div class="grove"></div>
+    </div>
+    <div class="wrap lead">
+      <h1 id="headline">{top}<br> {tail}</h1>
+      <p>{home.lead}</p>
+      <div class="actions">
+        <a class="button" href={tel(site.phone)}><svg aria-hidden="true"><use href="#phone"/></svg><span class="wide">See if you qualify</span><span class="compact">Call {shown(site.phone)}</span></a>
+        <a href="#homes">View properties<svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap grid homes" id="homes" aria-labelledby="properties">
+    <div class="intro">
+      <h2 id="properties">{home.properties.heading}</h2>
+      <p>{home.properties.text}</p>
+      <div class="actions">
+        <a class="button" href="/properties">All properties<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href={waitlist}><svg aria-hidden="true"><use href="#envelope"/></svg>Waitlist inquiry</a>
+      </div>
+    </div>
+    <figure>
+      <Fragment set:html={bentley} />
+      <figcaption><a href={to(home.properties.photoLink, where)}>{home.properties.photoLabel}<svg aria-hidden="true"><use href="#arrow"/></svg></a></figcaption>
+    </figure>
+    {home.listings.map((l) => (
+      <div class="listing">
+        <h3>{l.heading}</h3>
+        <p>{l.text}</p>
+        {[l.first, l.second].map((a) => <a href={to(a.href, where)}>{a.label}<svg aria-hidden="true"><use href={`#${icon(a.href)}`}/></svg></a>)}
+      </div>
+    ))}
+  </section>
+
+  <section id="support" aria-labelledby="resources">
+    <div class="wrap grid">
+      <div class="programs">
+        <h2 id="resources">{home.resources.heading}</h2>
+        {home.resources.items.map((p) => <><h3>{p.heading}</h3><p>{p.text}</p></>)}
+        <div class="actions">
+          <a class="button" href="/what-we-do">All resources<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="/blog/categories/resident-newsletter">Resident Newsletter</a>
+        </div>
+      </div>
+      <figure class="pantry">
+        <Fragment set:html={pantry} />
+        <blockquote>{home.resources.quote}</blockquote>
+        <figcaption><a href={to(home.resources.quoteLink, where)}>{home.resources.quoteName}<svg aria-hidden="true"><use href="#arrow"/></svg></a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <Weather heading={home.maintenance.heading} text={home.maintenance.text} photo={home.maintenance.photo} photoAlt={home.maintenance.photoAlt} where={where} />
+
+  <section class="wrap grid help" id="help" aria-labelledby="giving">
+    <div class="donation">
+      <h2 id="giving">{home.help.heading}</h2>
+      <Fragment set:html={block(home.help.text, where)} />
+      <div class="actions">
+        <a class="button" href={site.links.donate}><svg aria-hidden="true"><use href="#heart"/></svg>Donate</a>
+        <a href="/volunteer-opportunities">Volunteer<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="gift"><Fragment set:html={gift} /></div>
+  </section>
+</Base>

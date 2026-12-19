@@ -1,0 +1,76 @@
+---
+// The concept's footer, with Greccio's whole menu, the newsletter signup and
+// careers as links to Greccio's own pages, the Notice of Right to Effective
+// Communication, and Colorado's anti-discrimination notice, word for word.
+import { site, tel, dotted, mail, indexable } from '../lib/site';
+import { fixed } from '../lib/links';
+import { LAW, NOTICE, NOTICE_HEAD, COORDINATOR_HEAD } from '../lib/legal';
+import note from '../lib/demo-note.json';
+const c = site.coordinator;
+---
+<footer>
+  <div class="wrap grid">
+    <div class="office">
+      <h2>Contact us</h2>
+      <address>{site.street}<br>{site.city}, {site.region}, {site.zip}</address>
+      <a href={tel(site.phone)}>Phone: {dotted(site.phone)}</a>
+      <span class="fax">Fax: {dotted(site.fax)}</span>
+      <a href={mail(site.email, 'Website Inquiry ')}>{site.email}</a>
+      <p class="mission"><b>Our mission:</b> {site.mission}</p>
+    </div>
+    <nav aria-label="About Greccio">
+      <h2>Greccio Housing</h2>
+      <a href="/about">About</a>
+      <a href="/our-story">Our Story</a>
+      <a href="/what-we-do">What We Do</a>
+      <a href="/properties">Properties</a>
+      <a href="/copy-of-teller-county">Teller County</a>
+      <a href="/greccio-commercial">Greccio Commercial</a>
+      <a href="/gprproperties">GPR Properties</a>
+      <a href="/blog">Newsfeed</a>
+      <a href="/event-list">Events</a>
+    </nav>
+    <nav aria-label="Resident services">
+      <h2>Resident support</h2>
+      <a href={site.links.residents}>Make a payment</a>
+      <a href={site.links.residents}>Request maintenance</a>
+      <a href="/habitabilityrequest">Habitability request</a>
+      <a href="/what-we-do">Resident resources</a>
+      <a href="/blog/categories/resident-newsletter">Resident Newsletter</a>
+      <a href="#communication">Notice of Right to Effective Communication</a>
+    </nav>
+    <nav aria-label="Ways to give">
+      <h2>Ways to Give</h2>
+      <a href={site.links.donate}>Donate</a>
+      <a href="/financial-donations">Financial Donations</a>
+      <a href="/volunteer-opportunities">Volunteer Opportunities</a>
+      <a href="/financial-information">Financial Information</a>
+      <a href={fixed.newsletter}>Join our newsletter</a>
+      <a href={site.links.careers}>Careers</a>
+    </nav>
+    <ul class="social" aria-label="Greccio Housing on social media">
+      <li><a href={site.links.facebook}>Facebook</a></li>
+      <li><a href={site.links.instagram}>Instagram</a></li>
+      <li><a href={site.links.linkedin}>LinkedIn</a></li>
+      <li><a href={site.links.youtube}>YouTube</a></li>
+    </ul>
+    <section class="notice" id="communication" aria-labelledby="communication-head">
+      <div>
+        <h2 id="communication-head">{NOTICE_HEAD}</h2>
+        <p data-legal="notice">{NOTICE}</p>
+      </div>
+      <div>
+        <h3>{COORDINATOR_HEAD}</h3>
+        <address>NAME: {c.name}<br>ADDRESS: {c.address}<br><a href={tel(c.phone)}>PHONE: {dotted(c.phone)}</a></address>
+      </div>
+    </section>
+    <p class="law" data-legal="law">{LAW}</p>
+    {!indexable && (
+      <div class="credit">
+        <h2>About this preview</h2>
+        <p>This is a volunteer-built concept for {note.org}, not their official site, which is <a href={note.officialUrl}>{note.officialLabel}</a>. You can read <a href={note.repoUrl}>how it was built</a>. If you work with Greccio and would like to use any of it, I’m happy to help: <a href={mail(note.helpEmail)}>{note.helpEmail}</a>.</p>
+        <a href={note.seriesUrl}>{note.seriesText}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    )}
+  </div>
+</footer>

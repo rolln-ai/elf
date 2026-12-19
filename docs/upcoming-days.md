@@ -36,7 +36,7 @@ Each line comes from the organization's own site, and every URL loaded (HTTP 200
 | --- | --- | --- | --- |
 | Westside CARES | Colorado Springs | https://www.westsidecares.org/ | A collaboration of 20+ interfaith communities offering crisis services; its mission is "to provide care and compassion to our neighbors in need" (/about/). |
 | Concrete Couch | Colorado Springs | https://www.concretecouch.org/ | Works with kids and community groups on public art and creative projects; its mission is "to build community through creative projects" (home page). **Started Dec 10, 2026 (Day 10)** |
-| *Alternate:* Greccio Housing | Colorado Springs | https://www.greccio.org/ | Provides "stable, safe, affordable housing" (home page). |
+| Greccio Housing | Colorado Springs and Teller County | https://www.greccio.org/ | Provides "stable, safe, affordable housing" (home page). **Started Dec 19, 2026 (Day 19)** |
 
 ## Pueblo
 

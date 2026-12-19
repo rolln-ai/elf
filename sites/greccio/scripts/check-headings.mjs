@@ -25,7 +25,7 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
     let level = 1;
     for (const h of document.querySelectorAll('h1, h2, h3, h4')) { const l = +h.tagName[1]; if (l > level + 1) out.push(`"${h.textContent.trim().slice(0, 40)}" skips from h${level} to h${l}`); level = l; }
     // every box of words, photos, and controls in <main>
-    const boxes = [...document.querySelectorAll('main p, main li, main dt, main dd, main th, main td, main figure, main img, main h1, main h2, main h3, main h4, main .button, main a.row, main .more, main h2 + a, main h3 + a, main a.tel')].filter(shown).map((el) => ({ el, b: el.getBoundingClientRect() }));
+    const boxes = [...document.querySelectorAll('main p, main li, main dt, main dd, main th, main td, main caption, main figure, main img, main h1, main h2, main h3, main h4, main .button, main a.row, main .more, main h2 + a, main h3 + a, main a.tel')].filter(shown).map((el) => ({ el, b: el.getBoundingClientRect() }));
     for (const h of heads) {
       const r = h.getBoundingClientRect(), text = h.textContent.trim().replace(/\s+/g, ' ').slice(0, 44);
       const others = boxes.filter(({ el }) => el !== h && !h.contains(el) && !el.contains(h));

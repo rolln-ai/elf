@@ -7,8 +7,9 @@
 // It also counts stops, so a page that traps or drops focus shows up.
 //   node scripts/check-focus.mjs [base-url] [paths.txt | /path/ ...] [--widths 390,1440]
 // Exits 1 if any stop fails.
-import { each, input } from './lib/browser.mjs';
+import { each, input, MISSING } from './lib/browser.mjs';
 const run = input([390, 1440]);
+run.paths = [...new Set([...run.paths, MISSING])];
 let stops = 0;
 const bad = await each(run, { reducedMotion: 'reduce', timezoneId: 'America/Denver' }, async (page) => {
     const want = await page.evaluate(() => [...document.querySelectorAll('a[href], button, input:not([type=hidden]), select, textarea, summary, [tabindex]:not([tabindex="-1"])')]

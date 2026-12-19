@@ -1,7 +1,7 @@
 ---
 // Events: dated in the CMS. Ended events leave at the next build, and the
 // browser hides each one as it ends, so the page never needs a rebuild to be
-// right. When none are left, an honest empty state takes the list's place.
+// right. When none are left, an honest line under the heading says so.
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import heads from '../content/settings/heads.json';
@@ -13,7 +13,12 @@ const h = heads.events;
 const events = await upcoming();
 ---
 <Base title={h.title} description={h.description}>
-  <PageHead heading={h.heading} where="heads.json: events" />
+  <PageHead heading={h.heading} where="heads.json: events">
+    <div class="lead-text" id="no-events" hidden={events.length > 0}>
+      <p>There are no upcoming events right now.</p>
+      <p>Greccio shares resident events in the <a href="/blog/categories/resident-newsletter">Resident Newsletter</a>.</p>
+    </div>
+  </PageHead>
   <div class="wrap grid groups">
     <section class="group" aria-label="Upcoming events" data-events data-none="#no-events" hidden={events.length === 0}>
       {events.map((e) => (
@@ -29,9 +34,5 @@ const events = await upcoming();
         </article>
       ))}
     </section>
-    <div class="empty" id="no-events" hidden={events.length > 0}>
-      <p>There are no upcoming events right now.</p>
-      <p>Greccio shares resident events in the <a href="/blog/categories/resident-newsletter">Resident Newsletter</a>.</p>
-    </div>
   </div>
 </Base>

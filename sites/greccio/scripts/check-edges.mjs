@@ -1,9 +1,9 @@
 // Checks the one grid on every page at 1440, 1280, 1024, 768, and 390:
-//   1. every .grid has the same twelve columns between the same two edges, so
+//   1. every .grid has the same ten columns (the concept's grid) between the same two edges, so
 //      headings, text, and photos line up from the header down;
 //   2. everything placed on a grid starts on a column line, or ends on one if
 //      it is set to the right;
-//   3. the header, the dates, and the phone bar sit on the same two edges.
+//   3. the header's logo starts on the page's first column line.
 //   node scripts/check-edges.mjs [base-url] [paths.txt | /path/ ...] [--widths 1440,390]
 // Exits 1 on any finding.
 import { each, input } from './lib/browser.mjs';
@@ -19,7 +19,7 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
       if (!g.getClientRects().length) continue;
       const cs = getComputedStyle(g), box = g.getBoundingClientRect();
       const tracks = cs.gridTemplateColumns.split(/\s+/).map(parseFloat).filter((x) => !Number.isNaN(x));
-      if (tracks.length !== 12) { out.push(`${name(g)} has ${tracks.length} tracks, not twelve columns`); continue; }
+      if (tracks.length !== 10) { out.push(`${name(g)} has ${tracks.length} tracks, not ten columns`); continue; }
       const starts = [], ends = [];
       const gap = parseFloat(cs.columnGap) || 0;
       let x = box.left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth);

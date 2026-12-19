@@ -21,7 +21,7 @@ const lists = [{ id: 'reports', label: 'Annual Reports', items: giving.reports }
           <div class="entry">
             <h3><a href={to(r.href, where)}>{r.label}</a></h3>
             <div class="meta"><p class="small">{r.note}</p></div>
-            <a class="go" href={to(r.href, where)} aria-label={`Open the ${r.label}`}>{r.href.endsWith('.pdf') ? 'Open the PDF' : 'Read it on issuu'}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="go" href={to(r.href, where)}>{r.href.endsWith('.pdf') ? 'Open the PDF' : 'Read it on issuu'}<span class="sr">: {r.label}</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         ))}
       </section>

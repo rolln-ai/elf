@@ -49,6 +49,13 @@ export function reader(where: string, bare = false) {
         const to = esc(resolve(href));
         return title === 'button' ? `<a class="button" href="${to}">${words}</a>` : `<a href="${to}">${words}</a>`;
       },
+      // A link alone on its line is a target, not a word in a sentence: it gets the full 48px.
+      paragraph({ tokens }) {
+        const words = this.parser.parseInline(tokens);
+        const real = tokens.filter((t) => !(t.type === 'text' && !t.raw.trim()));
+        const alone = real.length === 1 && (real[0].type === 'link' || (real[0].type === 'strong' && (real[0] as Tokens.Strong).tokens.length === 1 && (real[0] as Tokens.Strong).tokens[0].type === 'link'));
+        return `<p${alone && words.includes('<a ') ? ' class="alone"' : ''}>${words}</p>\n`;
+      },
       image({ href }) { throw new Error(`${where}: the picture ${href} must stand in a paragraph of its own.`); },
       heading({ tokens, depth }) {
         if (depth < 2) throw new Error(`${where}: "#" is the page's own heading. Start sections with "##".`);

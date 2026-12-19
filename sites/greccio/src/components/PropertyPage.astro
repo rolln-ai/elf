@@ -65,7 +65,7 @@ const rest = cut < 0 ? '' : body.slice(cut);
           {p.email && <><dt>Email:</dt><dd><a href={email}>{p.email}</a></dd></>}
         </dl>
         {p.links.map((l) => <>{l.note && <p>{l.note}</p>}<p><a class="button" href={to(l.href, where)}>{l.label}<svg aria-hidden="true"><use href={l.href.startsWith('mailto:') ? '#envelope' : '#arrow'}/></svg></a></p></>)}
-        {!p.email && !p.links.length && <p><a href={`mailto:${site.waitlistEmail}?subject=${encodeURIComponent(site.waitlistSubject)}`}><svg aria-hidden="true"><use href="#envelope"/></svg>Waitlist inquiry</a></p>}
+        {!p.email && !p.links.length && <p class="alone"><a href={`mailto:${site.waitlistEmail}?subject=${encodeURIComponent(site.waitlistSubject)}`}><svg aria-hidden="true"><use href="#envelope"/></svg>Waitlist inquiry</a></p>}
       </div>
     </section>
     {p.screening && <p class="row legal" data-legal="screening">{SCREENING}</p>}

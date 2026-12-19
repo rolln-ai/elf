@@ -15,7 +15,8 @@ const roles = await Promise.all((await getCollection('roles')).sort((a, b) => a.
 <Base title={h.title} description={h.description}>
   <PageHead heading={h.heading} lead={h.lead} photo="/photos/food-pantry-volunteer-team.webp" photoAlt="Six volunteers standing together in Greccio Housing’s food pantry storeroom, between shelves of bread and food." where="heads.json: volunteer" actions={[{ label: 'Volunteer with Us', href: '#apply' }]} />
   <div class="wrap grid groups">
-    <section class="group" aria-label="Ways to volunteer">
+    <section class="group" aria-labelledby="ways-h">
+      <h2 id="ways-h" class="sr">Volunteer Opportunities</h2>
       {roles.map((r) => (
         <div class:list={['entry', { 'has-thumb': !!r.img }]} id={r.id}>
           <h3>{r.data.name}</h3>

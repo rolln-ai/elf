@@ -20,8 +20,8 @@ const BRANCH = process.env.DAY_BRANCH || 't3/day-19-greccio';
 
 // Display order and the models asked for, including any that did not deliver.
 const ROSTER = [
-  { key: 'gpt-alt', model: 'GPT-6.3 Astra (round 2)', optional: true },
   { key: 'fable-alt', model: 'Claude Fable 5.2 (round 2)', optional: true },
+  { key: 'gpt-alt', model: 'GPT-6.3 Astra (round 2)', optional: true },
   { key: 'opus', model: 'Claude Opus 5.5' },
   { key: 'fable', model: 'Claude Fable 5.2' },
   { key: 'gpt', model: 'GPT-6.3 Astra' },
@@ -66,7 +66,7 @@ for (const { key, model, optional } of ROSTER) {
       shots[frame] = `shots/${key}-${frame}.webp`;
     }
   }
-  cards.push({ key, model: meta.model || model, title: meta.title, idea: meta.idea, shots });
+  cards.push({ key, model: model.includes('round 2') ? model : (meta.model || model), title: meta.title, idea: meta.idea, shots });
 }
 
 const CAP = join(ROOT, 'src/content/days/greccio/captures');

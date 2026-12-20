@@ -28,3 +28,5 @@ This is a preview host, so an answer without both `noindex` and `nofollow` count
 The reason for each row is in the notes column of the map.
 
 Rerun: `node scripts/check-redirects.mjs https://farmtotable.elf.rolln.ai`
+
+This run followed the merge to main (`9e8742cd`). The live site is the release of commit `a8f692c5`; main has the same site files, plus the redirect-check notes, `usage.json`, and the after captures.

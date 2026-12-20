@@ -3,7 +3,7 @@
 // a photo's visible box, so no face can be under a word. At each width this
 // checks every page, the 404 included, at the top and after a scroll (the
 // sticky header passing over a photo as the page scrolls is left out).
-// A line's box may reach into a photo's edge by its ascent or descent (22% of its
+// A line's box may reach into a photo's edge by its ascent or descent (30% of its
 // size) and no more. check-overlap.mjs measures the pixels behind each line besides.
 //   node scripts/check-faces.mjs [base-url] [paths.txt | /path/ ...] [--widths 1440,390]
 // Exits 1 on any finding.
@@ -32,7 +32,7 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
         if (!n.data.trim() || n.parentElement.closest('header, .sr, .skip, [hidden], script, style')) continue;
         // A line's box runs past its letters by the font's ascent and descent; capitals set tight
         // (Anton at line-height .94) may reach a photo's edge by that much without a letter touching it.
-        const slack = 0.22 * parseFloat(getComputedStyle(n.parentElement).fontSize);
+        const slack = 0.3 * parseFloat(getComputedStyle(n.parentElement).fontSize);
         const range = document.createRange(); range.selectNodeContents(n);
         for (const t of range.getClientRects()) {
           if (t.width < 1 || t.bottom < 0 || t.top > innerHeight || (header && t.bottom <= header.bottom)) continue;

@@ -147,6 +147,7 @@ export const GET: APIRoute = async ({ site }) => {
         summary: '{{kind}}: {{title}}', sortable_fields: ['date', 'title'],
         fields: [
           text('title', 'Title'),
+          maybe('heading', 'The heading at the top, if it differs from the title'),
           { name: 'kind', label: 'Kind', widget: 'select', options: [{ label: 'Article', value: 'article' }, { label: 'Issue contents', value: 'issue' }, { label: 'Committee', value: 'committee' }], default: 'article' },
           maybe('date', 'The issue’s date (2024-03-18)', { pattern: ['^([0-9]{4}-[0-9]{2}-[0-9]{2})?$', 'Write a date like 2024-03-18, or leave it empty'] }),
           maybe('issue', 'The issue that carried it, by its address (/march-18-2024)', { pattern: ['^(/[a-z0-9-]+)?$', 'Write it like /march-18-2024'] }),

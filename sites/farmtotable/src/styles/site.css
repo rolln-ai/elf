@@ -34,6 +34,10 @@ body {
 h1, h2, h3, h4, .signoff { overflow-wrap: normal; }
 /* A long address written out as its own link breaks anywhere rather than running off a phone. */
 .prose a, .row-text a { overflow-wrap: anywhere; }
+/* The measure: no line of reading text runs past 65 characters or so. */
+.prose p, .prose li, .row-text p, .row-text li { max-width: 56ch; }
+/* A phone number stays on one line, in figures of one width. */
+a[href^="tel:"] { white-space: nowrap; overflow-wrap: normal; font-variant-numeric: tabular-nums; }
 .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
 img, svg, picture { display: block; }
 img { max-width: 100%; height: auto; }
@@ -202,15 +206,16 @@ footer nav a { line-height: 1.2; }
   font-size: 1.0625rem;
   line-height: 1.5;
   max-width: 100%;
+  /* The rule runs the full width; the words keep a reading measure. */
+  padding-inline-end: max(0px, 100% - 60ch);
 }
-.preview p { max-width: 90ch; }
 .preview a, .prose a, .lede a, .row-text a, .facts a { display: inline; min-height: 0; min-width: 0; font: inherit; font-weight: 650; letter-spacing: inherit; text-decoration-line: underline; }
 
 /* Inner pages. A head (an Anton title on corn, paper, dirt, or ink, with one
    wide photo), then the body on paper: story rows of six and five columns,
    or prose at 65ch. Lists of their own (blog, team, partners, impact) below. */
 .head { padding-block: clamp(14px, 1.6vw, 32px) clamp(44px, 4.6vw, 88px); }
-.head h1 { grid-column: 1/-1; font-size: clamp(3.25rem, 8.6cqw, 9.5rem); line-height: .94; text-wrap: balance; max-width: 15ch; }
+.head h1 { grid-column: 1/-1; font-size: min(clamp(3.25rem, 8.6cqw, 9.5rem), var(--word, 100cqw)); line-height: .94; text-wrap: balance; max-width: 15ch; }
 .head .panorama { margin-top: clamp(22px, 2.4vw, 46px); height: 39cqw; }
 .head .lede { grid-column: 1/8; margin-top: clamp(22px, 2.2vw, 40px); font-size: clamp(1.125rem, 1.47vw, 1.5rem); line-height: 1.4; font-weight: 620; letter-spacing: -.017em; max-width: 52ch; text-wrap: pretty; }
 .head .choices { grid-column: 1/-1; }
@@ -252,7 +257,7 @@ figcaption { margin-top: 10px; font-size: 1.0625rem; line-height: 1.4; }
 .prose ul.two { columns: 2 18rem; column-gap: var(--gap); max-width: none; }
 .prose ul.names { columns: 3 14rem; column-gap: var(--gap); max-width: none; }
 .prose ul.two li, .prose ul.names li { break-inside: avoid; }
-.row-text p.alone a, .prose p.alone a, .prose li > a:only-child, .contents li a, a.line { min-height: 48px; display: inline-flex; }
+.row-text p.alone a, .prose p.alone a, .prose li > a:only-child, .contents li a, a.line, a.alone, .prose .choices a, .row-text .choices a, .lost a { min-height: 48px; min-width: 48px; display: inline-flex; align-items: center; }
 .prose table { border-collapse: collapse; width: 100%; max-width: 50rem; font-variant-numeric: tabular-nums; }
 .prose th, .prose td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--ink); vertical-align: top; }
 .tel, .num, time { font-variant-numeric: tabular-nums; }
@@ -375,6 +380,13 @@ figcaption { margin-top: 10px; font-size: 1.0625rem; line-height: 1.4; }
 @media (min-width: 58.01rem) {
   body { font-size: clamp(1.1875rem, 1.4vw, 1.25rem); }
 }
+/* A board member's name and photo stay beside a long bio as it scrolls (under the sticky header on a tablet). */
+@media (min-width: 44.01rem) {
+  .people .face, .people h3 { position: sticky; top: 24px; align-self: start; }
+}
+@media (min-width: 44.01rem) and (max-width: 58rem) {
+  .people .face, .people h3 { top: 104px; }
+}
 @media (max-width: 76rem) {
   .links { grid-column: 4/9; gap: 1.75vw; }
   .actions { grid-column: 9/-1; }
@@ -447,7 +459,7 @@ figcaption { margin-top: 10px; font-size: 1.0625rem; line-height: 1.4; }
   .signoff { font-size: min(19cqw, 6.2rem); white-space: normal; text-wrap: balance; }
   footer nav, footer nav:first-of-type, footer nav:last-of-type { grid-column: 1/-1; }
   footer nav { margin-bottom: 24px; }
-  .head h1 { font-size: min(15cqw, 4.6rem); max-width: none; }
+  .head h1 { font-size: min(15cqw, 4.6rem, var(--word, 100cqw)); max-width: none; }
   .head .panorama { height: 66cqw; }
   .head .lede { grid-column: 1/-1; }
   .split .panorama { grid-row: 1; margin: 0 0 5cqw; height: 66cqw; }

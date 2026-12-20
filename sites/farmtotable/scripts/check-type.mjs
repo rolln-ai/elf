@@ -22,6 +22,8 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
       texts++;
       if (innerWidth <= 480 && parseFloat(c.fontSize) < 16.99) out.add(`"${t.data.trim().slice(0, 40)}" is ${parseFloat(c.fontSize).toFixed(1)}px (${el.tagName.toLowerCase()}${el.className && typeof el.className === 'string' ? `.${el.className.split(' ')[0]}` : ''})`);
       if (!el.closest('main')) continue;
+      // A web address written out as its link's words may break anywhere; it is not a number.
+      if (/^\s*(https?:\/\/|www\.)\S+\s*$/.test(t.data) && el.closest('a')) continue;
       for (const m of t.data.matchAll(/[$#]?\d[\d,.:/-]*\d|\$\d/g)) {
         numbers++;
         const range = document.createRange();

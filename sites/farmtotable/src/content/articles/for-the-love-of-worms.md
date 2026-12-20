@@ -4,9 +4,9 @@ kind: "article"
 issue: "/february-14-2024"
 ---
 
-### Q & A with John Anderson, the “Colorado Worm Man” and Vermicomposting Expert
+## Q & A with John Anderson, the “Colorado Worm Man” and Vermicomposting Expert
 
-### BY JESSICA DEAN
+BY JESSICA DEAN
 
 Hello plant and worm lovers! Welcome to Part II of Indoor Vermicomposting. (You can read Part I here that explains how to easily set up your own homemade worm bin in CFTT’s October newsletter). Sometimes the cold winter months seem like a difficult time to anticipate a future harvest from the garden. As we move closer to the Spring season, the expanded list of purchases needed to grow your own veggies can become daunting. One costly purchase for many home gardeners is buying special nitrogen-rich soil blends year after year. To some people and farming lovers, this may seem like a ridiculous purchase with wasteful packaging. If you have pondered if there is a more sustainable way, the answer is “yes!”
 

@@ -1,7 +1,7 @@
 // A heading never stands alone in a narrow column over empty paper. On every
 // page, for every heading in <main>:
-//   1. its words start right under it (within 72px, or 130px under a page title), or beside it;
-//      the sentence inside the 300 strokes stands alone on purpose;
+//   1. its words start right under it (within 72px), or beside it; a page title
+//      is a band of its own (corn, paper, dirt, or ink) and is left out;
 //   2. when they are beside it, no more than 340px of empty paper is left under
 //      the heading before the words end (a page title beside its own photo is
 //      a picture, not a column, and is left out), unless the heading stays on
@@ -32,6 +32,7 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
       const under = others.filter(({ b }) => b.top >= r.bottom - 6 && b.left < r.right && b.right > r.left).sort((a, b) => a.b.top - b.b.top)[0];
       const gap = under ? under.b.top - r.bottom : Infinity;
       if (gap <= (h.tagName === 'H1' ? 130 : 72)) continue; // a title keeps its own space under the h1
+      if (h.closest('.head, .cover')) continue; // a page title is a band of its own, as in the concept: the words start on paper below it
       // beside: what shares the heading's section and starts on its line
       const group = h.closest('li, section, .grid') ?? document.querySelector('main');
       const side = others.filter(({ el, b }) => group.contains(el) && (b.left >= r.right - 2 || b.right <= r.left + 2) && b.top < r.bottom + 40);

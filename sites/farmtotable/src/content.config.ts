@@ -64,6 +64,8 @@ const articles = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/articles' }),
   schema: z.object({
     title: z.string(),
+    // The page's heading, where CFTT's differs from its title.
+    heading: z.string().optional(),
     kind: z.enum(['article', 'issue', 'committee']).default('article'),
     // The issue's date, as the archive lists it (Newsletter Articles).
     date: date.optional(),

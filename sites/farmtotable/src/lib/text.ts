@@ -22,7 +22,7 @@ const PHONE = /(?<![\d-])\(?(\d{3})\)?[ -](\d{3})[-.](\d{4})(?![\d-])/g;
 const phones = (html: string) => html.replace(PHONE, (m, a, b, c) => `<a class="tel" href="tel:+1${a}${b}${c}">${m}</a>`);
 
 // "18-205," "2009-2022," and "8/16/18" stay on one line.
-export const whole = (html: string): string => html.replace(/<a class="tel"[^>]*>[^<]*<\/a>|<[^>]*>|&[^;\s]+;|[A-Za-z]*\$?\d[\d,.:]*(?:[-–/]\$?\d[\d,.:]*)+[A-Za-z]*/g, (m) => (/^[<&]/.test(m) ? m : `<span class="nb">${m}</span>`));
+export const whole = (html: string): string => html.replace(/<a class="tel"[^>]*>[^<]*<\/a>|<[^>]*>|&[^;\s]+;|(?:https?:\/\/|www\.)[^\s<]+|[A-Za-z]*\$?\d[\d,.:]*(?:[-–/]\$?\d[\d,.:]*)+[A-Za-z]*/g, (m) => (/^([<&]|https?:|www\.)/.test(m) ? m : `<span class="nb">${m}</span>`));
 /** Plain words made safe to set as HTML, with their numbers whole. */
 export const plain = (s: string): string => whole(esc(s));
 

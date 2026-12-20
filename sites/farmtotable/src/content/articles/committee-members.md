@@ -1,5 +1,6 @@
 ---
 title: "Committee Members"
+heading: "CFTT: Committee Members"
 kind: "issue"
 contents:
   - label: "Distribution Committee"
@@ -11,7 +12,3 @@ contents:
   - label: "Finance Committee"
     href: "/finance-committee"
 ---
-
-## CFTT:
-
-## Committee Members

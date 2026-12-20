@@ -37,7 +37,7 @@ const where = a.kind === 'page' ? `pages/${a.e.id}.md` : `articles/${a.e.id}.md`
   </Base>
 ) : (
   <Base title={a.e.data.title} description={a.e.data.description || brief(a.e.body ?? '') || a.e.data.title}>
-    <PageHead heading={a.e.data.title} ground="corn" photo={a.e.data.photo} photoAlt={a.e.data.photoAlt} where={where} />
+    <PageHead heading={a.e.data.heading ?? a.e.data.title} ground="corn" photo={a.e.data.photo} photoAlt={a.e.data.photoAlt} where={where} />
     <div class="body on-paper">
       <div class="wrap grid">
         {(a.e.data.note || issue || a.e.data.kind === 'committee') && (

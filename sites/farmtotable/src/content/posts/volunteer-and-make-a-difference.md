@@ -13,7 +13,7 @@ Colorado Farm to Table is on a mission to provide fresh, locally grown produce t
 
 Here are two exciting ways you can get involved:
 
-### 1. Fundraising Volunteer (Virtual)
+## 1. Fundraising Volunteer (Virtual)
 
 If you’re enthusiastic about supporting local agriculture and have a knack for organizing events, our fundraising volunteer position might be perfect for you. We’re looking for someone with experience in designing and coordinating fundraisers to help us create impactful events and campaigns that will support our mission.
 
@@ -37,7 +37,7 @@ Perks:
 
 This is a great way to contribute from the comfort of your own home while making a significant impact on our organization. Your efforts will help us raise the necessary funds to continue providing fresh produce to those who need it most.
 
-### 2. Farm Volunteer (In-Person)
+## 2. Farm Volunteer (In-Person)
 
 Do you enjoy working outdoors and connecting with nature? Our farm volunteer position is an excellent way to contribute directly to our cause. We need enthusiastic volunteers to help with planting and harvesting on our farm. This hands-on role is perfect for those who love the outdoors and are ready to get their hands dirty.
 
@@ -63,7 +63,7 @@ Perks:
 
 As a farm volunteer, you’ll be part of a team that’s dedicated to growing fresh, healthy produce. You’ll learn about sustainable farming practices and experience the satisfaction of seeing the fruits of your labor go directly to families in need.
 
-### Why Volunteer with Us?
+## Why Volunteer with Us?
 
 Volunteering with Colorado Farm to Table is more than just giving your time; it’s about being part of a community effort to support local agriculture and improve food security. Whether you’re working virtually or on the farm, you’ll be making a meaningful impact.
 

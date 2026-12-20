@@ -58,6 +58,8 @@ export function mayNotKeep(href) {
   if (/;jsessionid=/i.test(u.pathname)) return 'a session id in the address';
   for (let i = 0; i < parts.length - 1; i++) if (PATH_NAMES.test(parts[i]) && token(parts[i + 1])) return `a "${parts[i]}" token in the address`;
   for (const [name, value] of u.searchParams) {
+    // A Mailchimp click id names the reader who clicked (Day 20 build task).
+    if (/^mc_(cid|eid)$/i.test(name) && value) return 'a Mailchimp click id in the address';
     if (QUERY_NAMES.test(name) && token(value)) return `a "${name}" token in the address`;
     // An address inside an address, as video widgets write them.
     const inner = /^https?:\/\//i.test(value) ? mayNotKeep(value) : '';
@@ -66,6 +68,8 @@ export function mayNotKeep(href) {
   return '';
 }
 
+// A Google Maps API key, as Wix map widgets carry one (Day 20 build task), anywhere in a file.
+export const MAPS_KEY = /AIza[0-9A-Za-z_-]{30,}/g;
 export const URLS = /https?:\/\/[^\s"'<>`)\]]+/gi;
 /** Text with every such address cut: a key or token loses its value, and the rest go whole. */
 export const redact = (text) => text.replace(URLS, (href) => {

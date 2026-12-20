@@ -9,7 +9,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { mayNotKeep, redact, redactAll, URLS, DIAL_CODE } from './lib/private-links.mjs';
+import { mayNotKeep, redact, redactAll, URLS, DIAL_CODE, MAPS_KEY } from './lib/private-links.mjs';
 
 // The rule itself, with made-up addresses. None of these is a real link.
 const fake = 'a1b2c3d4e5'.repeat(4);
@@ -28,6 +28,8 @@ for (const bad of [
   // A link that joins a meeting, with its number in it.
   'https://meet.goto.com/123456789', 'https://global.gotomeeting.com/join/123456789', 'https://us02web.zoom.us/j/81234567890?pwd=abc', 'https://meet.google.com/abc-defg-hij',
   'https://teams.microsoft.com/l/meetup-join/19%3ameeting_abc/0', 'https://example.webex.com/meet/someone',
+  // A Mailchimp click id, even a short one, and a Maps key in a widget address.
+  'https://case.example/news?mc_cid=abc123&mc_eid=def456', 'https://case.example/?MC_EID=x1', `https://maps.googleapis.com/maps/api/js?key=AIza${fake}`,
 ]) assert.notEqual(mayNotKeep(bad), '', `the check should refuse ${bad}`);
 for (const fine of [
   'https://www.greccio.org/', 'https://www.facebook.com/grecciohousing', 'https://www.coloradogives.org/organization/Greccio',
@@ -51,16 +53,21 @@ for (const [said, kept] of [['Access Code: 123-456-789', 'Access Code: [redacted
 }
 for (const fine of ['Call 719-475-1422 to see if you qualify.', 'Monday Nov. 7, 2022 5:30 to 6:30 PM', 'Access Code: [redacted]', 'the meeting on 11-7-2022']) assert.equal(fine.match(DIAL_CODE), null, `the check should allow "${fine}"`);
 
+assert.ok(`"apiKey":"AIza${fake}"`.match(MAPS_KEY), 'the check should find a Maps key outside an address');
+assert.equal('AIzaSy'.match(MAPS_KEY), null);
+
 const TEXT = /\.(md|mdx|json|csv|txt|html?|xml|ya?ml|astro|ts|tsx|js|mjs|cjs|css|svg)$/i;
 const found = [];
 let files = 0, links = 0;
-for (const root of ['docs', 'src']) {
+for (const root of ['docs', 'src', 'public']) {
   for (const f of fs.readdirSync(root, { recursive: true })) {
     const file = path.join(root, f);
     if (!TEXT.test(file) || !fs.statSync(file).isFile()) continue;
     files++;
     for (const [n, line] of fs.readFileSync(file, 'utf8').split('\n').entries()) {
       // The code itself is never printed either.
+      if (MAPS_KEY.test(line)) found.push(`${file}:${n + 1}: a Google Maps key`);
+      MAPS_KEY.lastIndex = 0;
       for (const m of line.matchAll(DIAL_CODE)) found.push(`${file}:${n + 1}: a dial-in code labeled "${m[0].replace(/[\d -]+$/, '').trim()}"`);
       for (const [href] of line.matchAll(URLS)) {
         links++;
@@ -71,5 +78,5 @@ for (const root of ['docs', 'src']) {
     }
   }
 }
-assert.deepEqual(found, [], `These may not be kept in docs/ or src/. Put [redacted] in place of the address or code, or REDACTED in place of a key:\n${found.join('\n')}\n`);
-console.log(`check-secrets: ${links} addresses in ${files} files under docs/ and src/, and none signs anyone in, carries a token or a key, opens a private file, names a personal file path, or joins a meeting; no dial-in code is kept`);
+assert.deepEqual(found, [], `These may not be kept in docs/, src/, or public/. Put [redacted] in place of the address or code, or REDACTED in place of a key:\n${found.join('\n')}\n`);
+console.log(`check-secrets: ${links} addresses in ${files} files under docs/, src/, and public/, and none signs anyone in, carries a token, a key (a Google Maps key included), or a Mailchimp click id, opens a private file, names a personal file path, or joins a meeting; no dial-in code is kept`);

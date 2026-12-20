@@ -354,6 +354,13 @@ figcaption { margin-top: 10px; font-size: 1.0625rem; line-height: 1.4; }
       animation-timeline: view();
       animation-range: entry 0% cover 46%;
     }
+    /* A page head's photo is in view before any scroll, so a view timeline
+       would finish before anyone sees it: there the pass follows the first
+       half screen of scrolling instead. */
+    html body .head .press::after {
+      animation-timeline: scroll(root);
+      animation-range: 0 50vh;
+    }
     @keyframes print-pass {
       from { clip-path: inset(0); }
       to { clip-path: inset(0 0 100%); }

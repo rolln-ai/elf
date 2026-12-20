@@ -5,15 +5,19 @@
 //   - every #anchor exists on the page it points to;
 //   - every outside address is https, and is one src/lib/link-hosts.json
 //     allows there; every Donate link goes to Colorado Gives, and every page
-//     has one; Give Lively is never linked; every email is at greccio.org
-//     (or the preview note's rolln.ai), and every phone link is a plain US number;
+//     has one; every resident link goes to the one AppFolio address; each page
+//     holds the Donate and resident links link-hosts.json places on it; each
+//     fixed link and outside form is on its own page only, at its exact address;
+//     Give Lively is never linked; every email is one mailbox at greccio.org
+//     with at most a subject (the preview note alone may write rolln.ai), and
+//     every phone link is a plain US number;
 //   - every title, description, and canonical address is the page's own;
 //   - no page holds a form, and no page loads a script, frame, image, or
 //     style from another site.
 //   node scripts/check-links.mjs [--hosts]      (exit 1 on any finding)
 import fs from 'node:fs';
 import path from 'node:path';
-import { fixed, pinned, strayLinks, wrongSlots } from '../src/lib/links.ts';
+import { fixed, forms, mailOk, pinned, strayLinks, wrongFixed, wrongPlaced, wrongSlots } from '../src/lib/links.ts';
 const root = fs.existsSync('.vercel/output/static') ? '.vercel/output/static' : 'dist/client';
 const cfg = JSON.parse(fs.readFileSync('routing.json', 'utf8'));
 const redirects = new Set((cfg.redirects || []).map((r) => r.source.replace('{/}?', '')));
@@ -28,7 +32,9 @@ const idsOf = (clean) => {
 const pageOf = (f) => `/${f.replace(/\/?index\.html$|\.html$/, '')}`;
 const bad = [];
 let n = 0, ext = 0, placed = 0;
-const MAIL = new RegExp(`^[A-Za-z0-9._%+-]+@(${[...JSON.parse(fs.readFileSync('src/lib/link-hosts.json', 'utf8')).mail, 'rolln.ai'].map((h) => h.replace(/\./g, '\\.')).join('|')})$`, 'i');
+// The preview note names who made it; that one address is the only mail link not at greccio.org.
+const CREDIT_MAIL = 'mailto:haydn@rolln.ai';
+const creditOf = (html) => /<div class="credit">[\s\S]*?<\/div>/.exec(html)?.[0] ?? '';
 const unent = (v) => v.replace(/&amp;/g, '&').replace(/&#38;/g, '&').replace(/&#x26;/gi, '&');
 const hosts = new Map();
 for (const f of files) {
@@ -58,16 +64,16 @@ for (const f of files) {
       try { u = new URL(v); } catch { /* reported below */ }
       if (!u) bad.push(`not a usable address: ${m[1]}="${raw}"  ${where}`);
       else if (u.protocol === 'https:') { if (u.username || u.port) bad.push(`odd address: ${v}  ${where}`); else if (m[1] !== 'href') bad.push(`outside file loaded by the page: ${v}  ${where}`); else hosts.set(u.hostname, (hosts.get(u.hostname) || 0) + 1); }
-      else if (u.protocol === 'mailto:') { if (!MAIL.test(u.pathname)) bad.push(`email outside the approved domains: ${v}  ${where}`); }
+      else if (u.protocol === 'mailto:') { if (!mailOk(v) && !(v === CREDIT_MAIL && creditOf(html).includes(`href="${CREDIT_MAIL}"`))) bad.push(`not one greccio.org mailbox with at most a subject: ${v}  ${where}`); }
       else if (u.protocol === 'tel:') { if (!/^\+1[0-9]{10}$/.test(u.pathname)) bad.push(`not a plain phone number: ${v}  ${where}`); }
       else bad.push(`address scheme not allowed: ${v}  ${where}`);
     }
   }
   // The "About this preview" note and the canonical address are the site's own, not content.
   const content = html.replace(/<div class="credit">[\s\S]*?<\/div>/, '').replace(/<link rel="canonical"[^>]*>/, '');
-  for (const s of strayLinks(content)) bad.push(`${s}  ${where}`);
-  for (const s of wrongSlots(content)) bad.push(`${s}  ${where}`);
-  if (!/^(404|gone)/.test(f) && !content.includes(`href="${pinned.donate}"`)) bad.push(`no Donate link  ${where}`);
+  const page = pageOf(f).replace(/^\/$|^\/index$/, '/');
+  if (content.includes(CREDIT_MAIL)) bad.push(`${CREDIT_MAIL} is outside the preview note  ${where}`);
+  for (const s of [...strayLinks(content, page), ...wrongSlots(content), ...wrongPlaced(content, page), ...wrongFixed(content, page)]) bad.push(`${s}  ${where}`);
   if (/givelively/i.test(html)) bad.push(`links Give Lively; Donate is pinned to Colorado Gives  ${where}`);
   placed += content.split(`href="${pinned.donate}"`).length - 1;
   // Nothing on this site collects a visitor's details, and nothing is embedded.
@@ -97,5 +103,5 @@ for (const f of files.filter((f) => !/^(admin|gone|home)\b|^404/.test(f))) {
 }
 for (const b of [...new Set(bad)]) console.log('check-links: ' + b);
 if (process.argv.includes('--hosts')) for (const [h, c] of [...hosts].sort()) console.log(`  ${h}: ${c}`);
-console.log(`check-links: ${files.length} pages, ${n} internal links, ${ext} outside addresses on ${hosts.size} hosts, no forms and nothing embedded, every phone number a tel: link, ${placed} Donate links, all to ${pinned.donate}, ${Object.keys(fixed).length} fixed links to Greccio's live pages, ${new Set(bad).size} problem(s)`);
+console.log(`check-links: ${files.length} pages, ${n} internal links, ${ext} outside addresses on ${hosts.size} hosts, no forms and nothing embedded, every phone number a tel: link, ${placed} Donate links, all to ${pinned.donate}, every resident link to ${pinned.residents}, ${Object.keys(fixed).length} fixed links and ${Object.keys(forms).length} outside forms each on its own page, ${new Set(bad).size} problem(s)`);
 process.exit(bad.length ? 1 : 0);

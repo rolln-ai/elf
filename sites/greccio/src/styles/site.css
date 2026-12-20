@@ -78,8 +78,8 @@ a svg, button svg {
 /* A link inside a sentence is a word of that sentence: no 48px box, so the lines
    keep their spacing (design review D6). Whole-line targets (.alone, buttons, and
    arrow links) keep their height. */
-:where(p, li, dd) > a:where(:not(.button, .alone, .kicker, :has(svg))),
-:where(p, li) > :where(strong, b, em) > a:where(:not(.button, .alone, :has(svg))) { display: inline; min-height: 0; min-width: 0 }
+:where(p, li) > a:where(:not(.button, .alone, .kicker, .line, :has(svg))),
+:where(p, li) :where(strong, b, em) > a:where(:not(.button, .alone, .line, :has(svg))) { display: inline; min-height: 0; min-width: 0 }
 /* A text link with an arrow wraps like words, and its arrow keeps to the last word
    (src/components/Go.astro). */
 a:where(:not(.button)):has(> .nb > svg) { display: inline-block; padding-block: max(0px, (48px - 1lh) / 2) }

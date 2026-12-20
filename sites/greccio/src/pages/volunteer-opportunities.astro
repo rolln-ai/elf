@@ -8,7 +8,7 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import heads from '../content/settings/heads.json';
 import { block } from '../lib/text';
-import { fixed } from '../lib/links';
+import { fixedLink } from '../lib/links';
 import { picture } from '../lib/photos';
 const h = heads.volunteer;
 const roles = await Promise.all((await getCollection('roles')).sort((a, b) => a.data.order - b.data.order).map(async (r) => ({ ...r, img: r.data.photo ? await picture({ src: r.data.photo, alt: r.data.photoAlt ?? '', sizes: '(min-width: 1088px) 20vw, 90vw', where: `roles/${r.id}.md`, max: 800 }) : '' })));
@@ -42,7 +42,7 @@ const roles = await Promise.all((await getCollection('roles')).sort((a, b) => a.
         <h3>Sign up here!</h3>
         <div>
           <p>The volunteer application is on Greccio Housing’s own site. This preview does not collect it.</p>
-          <p><a class="button" href={fixed.volunteer}>Submit Application on greccio.org<svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
+          <p><a class="button" href={fixedLink('volunteer', '/volunteer-opportunities')} data-fixed="volunteer">Submit Application on greccio.org<svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
         </div>
       </div>
       <figure class="program quote">

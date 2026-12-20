@@ -22,7 +22,7 @@ const MAYBE_PHONE = ['^([0-9]{3}-[0-9]{3}-[0-9]{4})?$', 'Write it like 719-475-1
 const MAIL = ['^[A-Za-z0-9._%+-]+@greccio\\.org$', 'Use an address at greccio.org'];
 const MAYBE_MAIL = ['^([A-Za-z0-9._%+-]+@greccio\\.org)?$', 'Use an address at greccio.org, or leave it empty'];
 const DATE = ['^[0-9]{4}-[0-9]{2}-[0-9]{2}$', 'Write a date like 2026-08-24'];
-const HREF = ['^(/|/[a-z0-9-]+(/[a-z0-9-]+)?(#[a-z0-9-]+)?|#[a-z0-9-]+|/_files/ugd/[A-Za-z0-9_.-]+\\.pdf|pinned:donate|mailto:[A-Za-z0-9._%+-]+@greccio\\.org(\\?subject=[^\\s]*)?|tel:\\+1[0-9]{10}|https://[^\\s]+)$', 'Write a page like /properties, a PDF like /_files/ugd/file.pdf, Donate as pinned:donate, an email like mailto:info@greccio.org, or a full https address on a site listed in src/lib/link-hosts.json'];
+const HREF = ['^(/|/[a-z0-9-]+(/[a-z0-9-]+)?(#[a-z0-9-]+)?|#[a-z0-9-]+|/_files/ugd/[A-Za-z0-9_.-]+\\.pdf|pinned:(donate|residents)|mailto:[A-Za-z0-9._+-]+@greccio\\.org(\\?subject=[A-Za-z0-9%._~-]*)?|tel:\\+1[0-9]{10}|https://[^\\s]+)$', 'Write a page like /properties, a PDF like /_files/ugd/file.pdf, Donate as pinned:donate, the resident portal as pinned:residents, an email like mailto:info@greccio.org (with at most ?subject=), or a full https address on a site listed in src/lib/link-hosts.json'];
 const LINK = 'Where it goes: a page on this site (/properties), a PDF (/_files/ugd/file.pdf), the Donate page (pinned:donate), an email at greccio.org, or an https address on a site listed in src/lib/link-hosts.json';
 const ALT = 'What the photo shows, for people who cannot see it';
 const BODY = { widget: 'markdown', modes: ['rich_text', 'raw'], buttons: ['bold', 'italic', 'link', 'heading-two', 'heading-three', 'bulleted-list', 'numbered-list'], editor_components: [] };
@@ -34,7 +34,7 @@ const NAMES: Record<string, string> = {
   label: 'Words on the link', href: 'Where it goes', name: 'Name', legalName: 'Legal name', mission: 'Mission (footer)', note: 'Note', items: 'Items', id: 'Name used in pages, like {{impact}}',
   street: 'Street', city: 'City', region: 'State', regionCode: 'State code', zip: 'ZIP', phone: 'Phone', fax: 'Fax', email: 'Email', hours: 'Office hours (greccio.org lists none; left empty, the footer shows nothing)',
   waitlistEmail: 'Waitlist email', waitlistSubject: 'Waitlist email subject line', coordinator: 'Section 504 Coordinator (the footer notice)', address: 'Address', contacts: 'People to contact', role: 'Title',
-  links: 'Outside links', donate: 'Donate (pinned: a change needs a code review)', residents: 'Resident portal (AppFolio): pay rent and request maintenance', careers: 'Careers', facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn', youtube: 'YouTube',
+  links: 'Outside links', donate: 'Donate (pinned: a change needs a code review)', residents: 'Resident portal (AppFolio): pay rent and request maintenance (pinned: a change needs a code review)', careers: 'Careers', facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn', youtube: 'YouTube',
   headline: 'Headline', portrait: 'Portrait', properties: 'Properties', listings: 'Listed communities', resources: 'Resident resources', maintenance: 'Maintenance', help: 'Ways to help', quote: 'Quote (word for word, never beside someone else’s photo)', quoteName: 'Who said it', quoteLink: 'Link to their story',
   photo: 'Photo', first: 'First column', second: 'Second column', with: 'With', without: 'Without', columns: 'Column headings', rows: 'Rows', tableCaption: 'Table caption', how: 'How it works', instructions: 'Instructions', initiative: 'Initiative', contact: 'Contact line',
   donations: 'Donations', enterpriseZone: 'Enterprise Zone', reports: 'Annual reports', audits: 'Audits', blog: 'Newsfeed', events: 'Events', financialInformation: 'Financial Information', teller: 'Teller County', volunteer: 'Volunteer', whatWeDo: 'What We Do', categories: 'Categories',
@@ -55,7 +55,7 @@ function field(name: string, all: Json[], whole: boolean, at: string): Field {
   if (typeof v === 'number') return { ...base, label: call(name), widget: 'number', value_type: 'int' };
   if (typeof v === 'string') {
     if (v.startsWith('/photos/')) return { ...base, label: call(name), widget: 'image', choose_url: false };
-    if (at === 'site.links' && name === 'donate') return { ...base, label: call(name), widget: 'string', pattern: exact(pinned.donate) };
+    if (at === 'site.links' && (name === 'donate' || name === 'residents')) return { ...base, label: call(name), widget: 'string', pattern: exact(pinned[name]) };
     if (at === 'site.links') return { ...base, label: call(name), widget: 'string', pattern: ['^https://[^\\s]+$', 'A full https address on a site listed in src/lib/link-hosts.json'] };
     if (name === 'href' || name.endsWith('Link')) return { ...base, label: name === 'href' ? LINK : call(name), widget: 'string', pattern: HREF };
     if (name === 'phone' || name === 'fax') return { ...base, label: call(name), widget: 'string', pattern: whole ? PHONE : MAYBE_PHONE };
@@ -175,7 +175,7 @@ export const GET: APIRoute = async ({ site }) => {
       },
       {
         name: 'roles', label: 'Volunteer opportunities', label_singular: 'Opportunity', folder: `${c}/roles`, identifier_field: 'name', ...folder,
-        description: `One way to volunteer. The application stays on Greccio’s live page (${fixed.volunteer}).`,
+        description: `One way to volunteer. The application stays on Greccio’s live page (${fixed.volunteer.address}).`,
         summary: '{{name}}', sortable_fields: ['order', 'name'],
         fields: [text('name', 'Name'), num('order', 'Order (lower numbers first)'), photo(false), maybe('photoAlt', ALT), { name: 'body', label: 'About it', required: false, ...BODY }],
       },

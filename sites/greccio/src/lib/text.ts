@@ -54,7 +54,10 @@ export function reader(where: string, bare = false) {
         const words = this.parser.parseInline(tokens);
         const real = tokens.filter((t) => !(t.type === 'text' && !t.raw.trim()));
         const alone = real.length === 1 && (real[0].type === 'link' || (real[0].type === 'strong' && (real[0] as Tokens.Strong).tokens.length === 1 && (real[0] as Tokens.Strong).tokens[0].type === 'link'));
-        return `<p${alone && words.includes('<a ') ? ' class="alone"' : ''}>${words}</p>\n`;
+        // A line that is a lead-in and one link ("Direct: 719-741-2790", "Email: a@greccio.org")
+        // is that link's own line, so the link gets the full 48px (design review D12).
+        const lines = alone ? words : words.split(/(<br\s*\/?>)/).map((seg) => seg.replace(/^(\s*[^<:]{1,24}:\s*)<a (?:class="([^"]*)" )?(?=[^>]*>[^<]*<\/a>[\s.]*$)/, (_m, lead, cls) => `${lead}<a class="${cls ? `${cls} ` : ''}line" `)).join('');
+        return `<p${alone && words.includes('<a ') ? ' class="alone"' : ''}>${lines}</p>\n`;
       },
       image({ href }) { throw new Error(`${where}: the picture ${href} must stand in a paragraph of its own.`); },
       heading({ tokens, depth }) {

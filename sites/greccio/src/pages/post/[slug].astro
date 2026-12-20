@@ -35,7 +35,7 @@ const title = same ? `${d.title}, ${d.date.slice(0, 4)}` : d.title;
     {d.files.length > 0 && <ul class="text files">{d.files.map((f) => <li><a href={to(f.href, where)}>{f.label}</a></li>)}</ul>}
     {pages.length > 0 && (
       <>
-        {transcript && <p class="text"><a href="#transcript">Read this newsletter as text</a></p>}
+        {transcript && <p class="text alone"><a href="#transcript">Read this newsletter as text</a></p>}
         {transcript && <p class="text small">Open an image to see it full size.</p>}
         {!transcript && <p class="text small">This issue is shared as images. Open an image to see it full size.</p>}
         <div class="slices">{pages.map((p) => <Fragment set:html={p} />)}</div>
@@ -48,6 +48,6 @@ const title = same ? `${d.title}, ${d.date.slice(0, 4)}` : d.title;
         <Fragment set:html={transcript} />
       </section>
     )}
-    <p class="text back"><a href="/blog">All Posts</a></p>
+    <p class="text back alone"><a href="/blog">All Posts</a></p>
   </article>
 </Base>

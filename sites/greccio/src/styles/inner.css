@@ -52,6 +52,9 @@ a.kicker { text-decoration: underline; text-decoration-thickness: .07em }
 .text li + li { margin-top: .35rem }
 .text li a, .text p a { display: inline; min-height: 0; min-width: 0 }
 .text a.alone, .text a.button { display: inline-flex; min-height: 48px }
+/* A number or address that is the point of its line ("Direct: 719-741-2790") is a
+   48px target on that line (design review D12); one inside a sentence stays a word. */
+.text a.line { display: inline-flex; min-height: 48px; vertical-align: middle }
 .text .paper { max-width: 40rem; margin-top: 1.5rem }
 .units { list-style: none; padding: 0 !important; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: .25rem 2rem }
 .units li, .units li + li { margin: 0 }
@@ -195,6 +198,11 @@ a.kicker { text-decoration: underline; text-decoration-thickness: .07em }
   /* The birds fly clear of the page title. */
   .field .sky::before { left: 62%; top: 2.5%; width: 24% }
 }
+/* On a tablet, or a laptop at 200% zoom, the photo-first head keeps the page's
+   name on the first screen (design review D11). */
+@media (min-width: 37.5rem) and (max-width: 55rem) {
+  .page-head .paper img { aspect-ratio: auto; height: max(9rem, 40vh) }
+}
 @media (max-width: 45rem) {
   .row, .program, .entry, .group, .giftbox { display: block }
   .incomes thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
@@ -209,6 +217,9 @@ a.kicker { text-decoration: underline; text-decoration-thickness: .07em }
 }
 @media (prefers-contrast: more) {
   .row, .entry, .program, .incomes th, .incomes td, .years li { border-color: currentColor }
+  /* The sky field gives way to the plain ruled row, so every row keeps its line. */
+  .row.sky-row { border-image: none; border-top-color: currentColor }
+  .row.sky-row + .row { border-top-color: currentColor }
 }
 @media (forced-colors: active) {
   .field { display: none }

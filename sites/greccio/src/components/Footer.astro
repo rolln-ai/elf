@@ -4,7 +4,7 @@
 // Communication, and Colorado's anti-discrimination notice, word for word.
 import Go from './Go.astro';
 import { site, tel, dotted, mail, indexable } from '../lib/site';
-import { fixed } from '../lib/links';
+import { fixedLink } from '../lib/links';
 import { LAW, NOTICE, NOTICE_HEAD, COORDINATOR_HEAD } from '../lib/legal';
 import note from '../lib/demo-note.json';
 const c = site.coordinator;
@@ -47,7 +47,7 @@ const c = site.coordinator;
       <a href="/financial-donations">Financial Donations</a>
       <a href="/volunteer-opportunities">Volunteer Opportunities</a>
       <a href="/financial-information">Financial Information</a>
-      <a href={fixed.newsletter}>Join our newsletter</a>
+      <a href={fixedLink('newsletter', '*')} data-fixed="newsletter">Join our newsletter</a>
       <a href={site.links.careers}>Careers</a>
     </nav>
     <ul class="social" aria-label="Greccio Housing on social media">

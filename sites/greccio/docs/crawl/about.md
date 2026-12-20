@@ -27,7 +27,7 @@ More affordable housing coming to southeast side of Colorado Springs - KOAA
 
 Affordable housing trailblazer returns to services she helped create - Rocky Mountain PBS
 
-In March of 2021, [Rocky Mountain PBS](https://www.rmpbs.org/blogs/rocky-mountain-pbs/claudia-deatsrodgers-founder-of-greccio-housing-never-thought-shed-someday-utilize-the-services/?fbclid=IwAR1ao1lrec4eJT0SgtxQI5-IrCjAhxtOd9pgexzSyJxt4eIIu8mc4qvsoAc) featured Greccio Housing in their Colorado Voices Series. Hear from founder Claudia Deats Rodgers and Executive Director Lee Patke about what makes Greccio so special.
+In March of 2021, [Rocky Mountain PBS](https://www.rmpbs.org/blogs/rocky-mountain-pbs/claudia-deatsrodgers-founder-of-greccio-housing-never-thought-shed-someday-utilize-the-services/) featured Greccio Housing in their Colorado Voices Series. Hear from founder Claudia Deats Rodgers and Executive Director Lee Patke about what makes Greccio so special.
 
 ## Awards & Recognition
 

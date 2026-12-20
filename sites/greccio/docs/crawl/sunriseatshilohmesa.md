@@ -56,7 +56,7 @@ Standard State Credit: $700,000
 
 CHFA Press Release
 
-["chfa announces 2024 round one housing tax credit awards"](https://www.chfainfo.com/chfa-news/05302024-htc-round-one?fbclid=IwY2xjawLk4xhleHRuA2FlbQIxMQABHtYhsGRi_knEsAGAKo4njJbbUdblg5qQEwSpQ40hDVclPvqrn_6UBhAhaW-d_aem_xdTHiDcKszonIimlqcbs7A)
+["chfa announces 2024 round one housing tax credit awards"](https://www.chfainfo.com/chfa-news/05302024-htc-round-one)
 
 # 2021
 

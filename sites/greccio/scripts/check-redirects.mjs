@@ -9,6 +9,8 @@
 // On a preview host every answer (pages, redirects, 410s, and the 404) must
 // also carry both "noindex" and "nofollow" in X-Robots-Tag. On greccio.org, where
 // INDEXABLE=1 takes the header off, that part is counted only.
+// Every mapped PDF must also carry one Content-Security-Policy, the restrictive
+// one with "sandbox" (security review S6), on both hosts.
 // It asks one address at a time, with a pause between, to stay gentle.
 //   node scripts/check-redirects.mjs https://greccio.elf.rolln.ai
 import fs from 'node:fs';
@@ -23,7 +25,7 @@ const get = async (url) => {
   }
   return { status: 0, headers: new Headers() };
 };
-const s = { total: rows.length, ok200: 0, ok301: 0, ok410: 0, notFound: 0, chains: 0, home: 0, noindex: 0, slashed: 0, slashedOk: 0, asked: 0, hidden: 0, fail: [] };
+const s = { total: rows.length, ok200: 0, ok301: 0, ok410: 0, notFound: 0, chains: 0, home: 0, pdfs: 0, pdfOk: 0, noindex: 0, slashed: 0, slashedOk: 0, asked: 0, hidden: 0, fail: [] };
 const loc = (r) => (r.headers.get('location') || '').replace(base, '');
 const demo = !/^(www\.)?greccio\.org$/.test(new URL(base).hostname);
 const robots = (r, what) => {
@@ -50,9 +52,15 @@ for (const { old, status, target } of rows) {
     if (r.status === 410 && b.status === 410) s.ok410++; else s.fail.push(`${old}: expected 410 with the slash and without, got ${r.status} and ${b.status}`);
     continue;
   }
+  if (old.endsWith('.pdf')) {
+    s.pdfs++;
+    const csp = r.headers.get('content-security-policy') || '';
+    if (!csp.includes(',') && /(^|;\s*)sandbox(\s*;|$)/.test(csp) && /default-src 'none'/.test(csp)) s.pdfOk++;
+    else s.fail.push(`${old}: expected one Content-Security-Policy with sandbox, got "${csp}"`);
+  }
   if (status === 'kept' || status === 'new') {
     if (r.status === 200) s.ok200++; else s.fail.push(`${old}: expected 200 with no redirect, got ${r.status} ${loc(r)}`);
-    if (old !== '/' && !old.startsWith('/s/')) {
+    if (old !== '/') {
       const bare = `${old}/`;
       s.slashed++;
       const b = await get(base + bare);
@@ -92,6 +100,7 @@ Checked ${new Date().toISOString().slice(0, 10)} against ${base}. Source: \`docs
 | 404 | ${s.notFound} |
 | Redirect chains | ${s.chains} |
 | Redirects that land on the home page | ${s.home} |
+| PDFs with one Content-Security-Policy, with \`sandbox\` | ${s.pdfOk} of ${s.pdfs} |
 | Failures | ${s.fail.length} |
 | Kept and moved paths asked for again with a slash at the end | ${s.slashed} |
 | Of those, the ones that take one hop | ${s.slashedOk} |

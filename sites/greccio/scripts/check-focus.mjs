@@ -28,7 +28,12 @@ const bad = await each(run, { reducedMotion: 'reduce', timezoneId: 'America/Denv
         const first = el.getClientRects()[0] || r;
         const name = el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\s+/).join('.') : '') + ` "${(el.textContent || el.value || '').trim().replace(/\s+/g, ' ').slice(0, 40)}"`;
         const vw = innerWidth, vh = innerHeight;
-        const cx = Math.min(vw - 1, Math.max(0, first.left + Math.min(first.width / 2, 12))), cy = first.top + Math.min(first.height / 2, 12);
+        // A target taller than the room under the sticky header (a newsletter page) can never show
+        // whole: the browser centers it, and its middle must be clear (WCAG 2.4.11 asks that focus
+        // is never entirely hidden). Anything shorter is checked at its top left corner.
+        const room = vh - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop || '0');
+        const tall = first.height > room;
+        const cx = Math.min(vw - 1, Math.max(0, first.left + Math.min(first.width / 2, 12))), cy = tall ? (Math.max(0, first.top) + Math.min(first.bottom, vh)) / 2 : first.top + Math.min(first.height / 2, 12);
         const top = document.elementFromPoint(cx, cy);
         const covered = !(top && (el.contains(top) || top.contains(el)));
         // inline: a link inside a line of text (its paragraph or item says more than the link)

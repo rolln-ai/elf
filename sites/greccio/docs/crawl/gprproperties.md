@@ -75,9 +75,9 @@ Fox 21 News - Loving Living Local
 
 # 2/21/2024
 
-[Colorado Real Estate Journal](https://etypeproductionstorage1.blob.core.windows.net/$web/Production_Prod/Jobs/702/2024-02-16/387420/FlippingBook/Colorado-Real-Estate-Journal_387420/index.html?fbclid=IwAR2cq8A7Y61p9FQSROpfH6lH-30RvojS-8VZDCBaY25YrMvBxOgZ76oIdys)
+[Colorado Real Estate Journal](https://etypeproductionstorage1.blob.core.windows.net/$web/Production_Prod/Jobs/702/2024-02-16/387420/FlippingBook/Colorado-Real-Estate-Journal_387420/index.html)
 
-[“GPR Properties expands Bentley Commons by 168”](https://etypeproductionstorage1.blob.core.windows.net/$web/Production_Prod/Jobs/702/2024-02-16/387420/FlippingBook/Colorado-Real-Estate-Journal_387420/index.html?fbclid=IwAR2cq8A7Y61p9FQSROpfH6lH-30RvojS-8VZDCBaY25YrMvBxOgZ76oIdys)
+[“GPR Properties expands Bentley Commons by 168”](https://etypeproductionstorage1.blob.core.windows.net/$web/Production_Prod/Jobs/702/2024-02-16/387420/FlippingBook/Colorado-Real-Estate-Journal_387420/index.html)
 
 # JANUARY 2024
 

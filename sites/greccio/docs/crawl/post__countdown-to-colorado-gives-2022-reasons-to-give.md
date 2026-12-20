@@ -24,11 +24,11 @@ We are kicking off the giving season early this year with our own Countdown to C
 COLORADO GIVES: Where Your Donation Goes
 When you donate to Greccio Housing, your dollar goes a long way. One of the departments that benefit most from your donation is Resident Resources. They are a small but mighty team that carries out an enormous part of our mission to provide safe, stable, and supportive housing through a variety of programs, services, and opportunities.
 
-[https://www.coloradogives.org/organization/Greccio?mode=edit](https://www.coloradogives.org/organization/Greccio?mode=edit&fbclid=IwAR2DZQYxXK0MVggu-5oMRqp0UhUZO-SrU9JrFToz-HTgEonNhjO1Fgc17-o)
+[https://www.coloradogives.org/organization/Greccio?mode=edit](https://www.coloradogives.org/organization/Greccio?mode=edit)
 
 [#coloradogivesday2022](https://www.facebook.com/hashtag/coloradogivesday2022?__eep__=6&__cft__[0]=AZXwtLc4akGRdKTsuvCRpkequ49v9A4D4MtL0fbpTc1GbNLAOs0X4u4din-IXd3AVddS4osRfX6-xYWD-S929ZUYZ2rdP_todTh0hDijKvTBWssIoP0kRqGXcC2ereniTW1RSxxaaM5UIjL5zivb8b3pvzrhbcYJHoBKc2gq4tCLO1wdMd8ZqzMTvdmDOqMvrec&__tn__=*NK-R) [#coloradogivesday](https://www.facebook.com/hashtag/coloradogivesday?__eep__=6&__cft__[0]=AZXwtLc4akGRdKTsuvCRpkequ49v9A4D4MtL0fbpTc1GbNLAOs0X4u4din-IXd3AVddS4osRfX6-xYWD-S929ZUYZ2rdP_todTh0hDijKvTBWssIoP0kRqGXcC2ereniTW1RSxxaaM5UIjL5zivb8b3pvzrhbcYJHoBKc2gq4tCLO1wdMd8ZqzMTvdmDOqMvrec&__tn__=*NK-R) [#cgd2022](https://www.facebook.com/hashtag/cgd2022?__eep__=6&__cft__[0]=AZXwtLc4akGRdKTsuvCRpkequ49v9A4D4MtL0fbpTc1GbNLAOs0X4u4din-IXd3AVddS4osRfX6-xYWD-S929ZUYZ2rdP_todTh0hDijKvTBWssIoP0kRqGXcC2ereniTW1RSxxaaM5UIjL5zivb8b3pvzrhbcYJHoBKc2gq4tCLO1wdMd8ZqzMTvdmDOqMvrec&__tn__=*NK-R)
 
-It's important to know the power of your donation dollar. A little bit can go a long way in the Greccio Resident Resources department. If you're interested in giving, please check out our Colorado Gives page: [http://ow.ly/ToQH50L4AIn](http://ow.ly/ToQH50L4AIn?fbclid=IwAR2X2au6siPsDd3tJ4avz5FZFFQLrziCz7Rq3_ODhAhcWULwXv8A2cAyeyk)
+It's important to know the power of your donation dollar. A little bit can go a long way in the Greccio Resident Resources department. If you're interested in giving, please check out our Colorado Gives page: [http://ow.ly/ToQH50L4AIn](http://ow.ly/ToQH50L4AIn)
 
 Thank you!
 

@@ -23,7 +23,7 @@ REGISTER FOR COOL SCIENCE
 
 [
 VITA TAX HELP
-](https://irs.treasury.gov/freetaxprep/jsp/vita.jsp?zip=80903&lat=38.8413423&lng=-104.8162784&radius=5&fbclid=IwAR1m3B_chSRLLFQBM_JPTuH84FXpNMiWMFL48jotn77p03THtDjAUgx6kNg)
+](https://irs.treasury.gov/freetaxprep/jsp/vita.jsp?zip=80903&lat=38.8413423&lng=-104.8162784&radius=5)
 
 [
 SNAP INFO & RESOURCES

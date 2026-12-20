@@ -79,6 +79,8 @@ Wix set many headings and buttons in capitals or Title Case. This site sets them
 | HABITABILITY REQUEST | Habitability request | resident bar, footer |
 | REQUEST MAINTAINANCE | Request maintenance | footer; also spelled right (the one spelling fix, because it is a button label) |
 | JOIN OUR NEWSLETTER | Join our newsletter | footer |
+| JOIN OUR INTEREST LIST | Join our interest list | home page, the Jet Wing Flats listing (design review D14) |
+| Property Maintenance | Property maintenance | home page section heading, beside "Resident resources" and "How you can help"; What We Do keeps "Property Maintenance" (design review D19) |
 | CAREERS | Careers | footer |
 | Resident Resources | Resident resources | main menu |
 | Our Story | Our story | main menu (the page title stays "Our Story") |
@@ -91,7 +93,14 @@ Wix set many headings and buttons in capitals or Title Case. This site sets them
 | how YOU can help | How you can help | home page |
 | CENTRAL@GRECCIO.ORG | central@greccio.org | Kittyhawk (an email address works in any case; lower case reads as an address) |
 
-Post titles keep Greccio's capitals, for example "MARCH NEWSLETTER" and "COUNTDOWN TO COLORADO GIVES 2022".
+Four post titles were all capitals. They are set in Title Case, as Greccio's other post titles are, without changing a word (design review D17):
+
+| Greccio's title | This site |
+| --- | --- |
+| GRECCIO EXPANDS TO TELLER COUNTY! | Greccio Expands to Teller County! |
+| MARCH NEWSLETTER | March Newsletter |
+| COUNTDOWN TO COLORADO GIVES 2022 - REASONS TO GIVE | Countdown to Colorado Gives 2022: Reasons to Give (the hyphen set as a colon, as in "Dashes") |
+| GRECCIO GARDEN SPOTLIGHT | Greccio Garden Spotlight |
 
 ## Links
 

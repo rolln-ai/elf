@@ -1,0 +1,42 @@
+---
+// One post: the Anton title on corn, the dateline, its cover, and the words.
+// The tractor posts end with the campaign's Donate Now.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Go from '../../components/Go.astro';
+import Rows from '../../components/Rows.astro';
+import { getCollection } from 'astro:content';
+import { longDate } from '../../lib/when';
+import { catLabel, tagLabel } from '../../lib/posts';
+import { brief } from '../../lib/md';
+import { site } from '../../lib/site';
+import campaign from '../../content/settings/campaign.json';
+export async function getStaticPaths() {
+  return (await getCollection('posts')).map((p) => ({ params: { slug: p.id }, props: { post: p } }));
+}
+const { post } = Astro.props;
+const d = post.data;
+const where = `posts/${post.id}.md`;
+---
+<Base title={d.title} description={d.description || brief(post.body ?? '')} ld={[{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, datePublished: d.date, ...(d.updated ? { dateModified: d.updated } : {}), author: { '@type': 'Organization', name: d.author }, publisher: { '@id': new URL('/#org', Astro.site).href } }]}>
+  <PageHead heading={d.title} photo={d.cover} photoAlt={d.coverAlt} where={where} />
+  <div class="body on-paper">
+    <div class="wrap grid">
+      <p class="kicker">
+        <span>{d.author}</span>
+        <span><time datetime={d.date}>{longDate(d.date)}</time>{d.updated && <>, updated <time datetime={d.updated}>{longDate(d.updated)}</time></>}</span>
+        {d.categories.map((c) => <a href={`/blog/categories/${c}`}>{catLabel(c)}</a>)}
+      </p>
+      <Rows body={post.body ?? ''} where={where} />
+      {d.campaign && (
+        <div class="prose ask">
+          <div class="choices"><a class="button" href={site.links.campaign}>{campaign.buttonLabel} <Go /></a></div>
+        </div>
+      )}
+      {d.tags.length > 0 && (
+        <p class="tags">{d.tags.map((t) => <a class="text-link" href={`/blog/tags/${t}`}>{tagLabel(t)}</a>)}</p>
+      )}
+      <p class="back"><a class="text-link" href="/blog">All Posts</a></p>
+    </div>
+  </div>
+</Base>

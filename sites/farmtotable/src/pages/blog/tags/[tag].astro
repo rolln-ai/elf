@@ -1,0 +1,19 @@
+---
+// A blog tag kept as a list. Tags with the same posts as one category are
+// 301s to it instead (docs/url-map.csv); only the rest are built here.
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import PostList from '../../../components/PostList.astro';
+import { allPosts, tags } from '../../../lib/posts';
+import { readFileSync } from 'node:fs';
+export async function getStaticPaths() {
+  const moved = new Set(readFileSync('docs/url-map.csv', 'utf8').split('\n').filter((l) => /^\/blog\/tags\/[^,]+,301,/.test(l)).map((l) => l.split(',')[0].split('/').pop()));
+  const posts = await allPosts();
+  return tags.filter((t) => !moved.has(t.id)).map((t) => ({ params: { tag: t.id }, props: { label: t.label, posts: posts.filter((p) => p.data.tags.includes(t.id)) } }));
+}
+const { label, posts } = Astro.props;
+---
+<Base title={`${label} | CFTT Blog`} description={`Posts from Colorado Farm to Table tagged ${label}.`}>
+  <PageHead heading={label} where="categories.json" />
+  <PostList posts={posts} current="" lead={false} />
+</Base>

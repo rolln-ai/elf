@@ -1,0 +1,28 @@
+---
+// The 404 and 410 pages: an Anton title on corn, a plain line, and the pages
+// people most often look for. No photo here, so nothing can cover the words.
+import Base from '../layouts/Base.astro';
+import PageHead from './PageHead.astro';
+import { site, tel, shown } from '../lib/site';
+interface Props { title: string; heading: string; text: string }
+const { title, heading, text } = Astro.props;
+---
+<Base title={title} description={text} noindex noCanonical>
+  <PageHead heading={heading} lede={text} where="Lost.astro" />
+  <div class="body on-paper">
+    <div class="wrap grid">
+      <section class="prose lost">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/volunteer">Get Involved</a></li>
+          <li><a href="/impact">Our Impact</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/contact">Contact Us</a></li>
+          <li><a href={site.links.donate}>Donate</a></li>
+          <li><a class="tel" href={tel(site.phone)}>{shown(site.phone)}</a></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</Base>

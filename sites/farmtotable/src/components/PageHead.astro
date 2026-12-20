@@ -1,0 +1,36 @@
+---
+// An inner page's head: the Anton title on corn, paper, dirt, or ink, an
+// optional lede and links, and one wide photo from CFTT's archive. With
+// `split`, the title's two lines hold the photo between them, as on the home
+// poster (Volunteer and the tractor campaign only).
+import Go from './Go.astro';
+import { picture, plate } from '../lib/photos';
+import { line } from '../lib/text';
+import { to } from '../lib/links';
+interface Props {
+  heading: string; ground?: 'corn' | 'paper' | 'dirt' | 'ink'; lede?: string; where: string;
+  photo?: string; photoAlt?: string; position?: string; press?: boolean;
+  split?: { first: string; last: string };
+  actions?: { label: string; href: string }[];
+}
+const { heading, ground = 'corn', lede, where, photo, photoAlt, position, press = false, split, actions = [] } = Astro.props;
+const sizes = '(max-width: 44rem) 92vw, min(92vw, 1560px)';
+const shot = photo ? await picture({ src: photo, alt: photoAlt ?? '', sizes, priority: true, where, pos: position }) : '';
+const style = [position ? `--position:${position}` : '', press && photo ? await plate(photo, where) : ''].filter(Boolean).join(';');
+---
+<section class:list={['head', `on-${ground}`, { split }]} aria-labelledby="page-title">
+  <div class="wrap grid">
+    {split ? (
+      <h1 id="page-title"><span class="first">{split.first}</span> <span class="last">{split.last}</span></h1>
+    ) : (
+      <h1 id="page-title">{heading}</h1>
+    )}
+    {shot && <div class:list={['panorama', { press }]} style={style || undefined} set:html={shot} />}
+    {lede && <p class="lede" set:html={line(lede, where)} />}
+    {actions.length > 0 && (
+      <div class="choices">
+        {actions.map((a, i) => { const href = to(a.href, where); return <a class={i === 0 ? 'button' : 'text-link'} href={href}>{a.label}{i === 0 && /^https:/.test(href) && <Go />}</a>; })}
+      </div>
+    )}
+  </div>
+</section>

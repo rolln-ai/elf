@@ -1,0 +1,326 @@
+/* Colorado Farm to Table, concept "Held Out" (Elf Days, Day 20). No build step. */
+
+@font-face {
+  font-family: "Wix Madefor Display";
+  src: url("fonts/wix-madefor-display-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Wix Madefor Text";
+  src: url("fonts/wix-madefor-text-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Wix Madefor Text";
+  src: url("fonts/wix-madefor-text-italic-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* The seal's named colors (brief, section 6) */
+  --green-field: #006a3a;
+  --cream: #f0e4d8;
+  --yellow-corn: #e69805;
+  --red-dirt: #923a22;
+  --white-cloud: #ffffff;
+  --ink: #0d2120;
+  --donate-orange: #ffb84d;        /* the Donate button color on CFTT's current site */
+
+  /* Roles. One color, one job. */
+  --ground: var(--cream);          /* the page */
+  --text: var(--ink);              /* body text on light grounds */
+  --give: var(--donate-orange);    /* the Donate button, and nothing else */
+  --on-give: var(--ink);
+  --ask: var(--yellow-corn);       /* the ground of the tractor ask */
+  --action: var(--green-field);    /* every other solid button, headings, and links on Cream */
+  --on-action: var(--white-cloud);
+  --soil: var(--red-dirt);         /* the farmer's block */
+  --footer: var(--ink);
+
+  --display: "Wix Madefor Display", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Wix Madefor Text", "Avenir Next", "Segoe UI", sans-serif;
+
+  --pad: 1rem;
+  --gap: 1rem;
+  --band: clamp(4.5rem, 3rem + 7vw, 9.5rem);
+  --head-h: 4rem;
+}
+@media (min-width: 48rem) { :root { --pad: 2rem; } }
+@media (min-width: 64rem) { :root { --pad: 2.5rem; --gap: 1.5rem; --head-h: 4.75rem; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--head-h) + 1rem); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+@media (min-width: 64rem) { body { font-size: 1.25rem; } }
+
+img { max-width: 100%; height: auto; display: block; }
+p { margin: 0; }
+h1, h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  overflow-wrap: normal;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.5rem, 1.15rem + 5.2vw, 5rem); }
+h2 { font-size: clamp(2.25rem, 1.2rem + 4vw, 4.5rem); }
+
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--focus, var(--ink)); outline-offset: 3px; border-radius: 4px; }
+
+.skip { position: absolute; left: 1rem; top: -6rem; z-index: 30; background: var(--ink); color: var(--cream); padding: 0.9rem 1.2rem; border-radius: 0.5rem; }
+.skip:focus { top: 0.75rem; }
+
+/* One container and one twelve-column grid for every section */
+.wrap { width: min(100% - 2 * var(--pad), 80rem); margin-inline: auto; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+.grid > * { grid-column: 1 / -1; }
+
+/* Header: the two top actions, always in reach */
+.top { position: sticky; top: 0; z-index: 20; background: var(--cream); }
+.top__in { display: flex; align-items: center; gap: 0.75rem; min-height: var(--head-h); }
+.brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--green-field); margin-right: auto; min-height: 3rem; }
+.brand__seal {
+  width: 3.25rem; height: auto;
+  /* Green Field behind the seal's half-transparent field rows, so they read as they do on CFTT's site */
+  background: radial-gradient(ellipse closest-side, var(--green-field) 92%, transparent 93%);
+}
+.brand__name { font-family: var(--display); font-weight: 800; font-size: 0.9375rem; line-height: 1.08; letter-spacing: -0.01em; }
+.brand__name span { display: block; white-space: nowrap; }
+.top__nav { display: none; }
+.top__act { display: flex; align-items: center; gap: 0.5rem; }
+.top__vol, .top__nav a {
+  display: inline-flex; align-items: center; min-height: 3rem; padding-inline: 0.5rem;
+  font-family: var(--display); font-weight: 700; font-size: 1.0625rem; color: var(--ink);
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; text-decoration-color: var(--green-field);
+}
+.top__nav a { text-decoration-color: transparent; }
+.top__nav a:hover, .top__vol:hover { text-decoration-color: currentColor; }
+/* Phones: keep the seal, the name, Volunteer, and Donate on one line without touching */
+@media (max-width: 29.99rem) {
+  .top__in { gap: 0.5rem; }
+  .brand { gap: 0.5rem; }
+  .brand__seal { width: 2.875rem; }
+  .brand__name { font-size: 0.8125rem; }
+  .top__act { gap: 0.25rem; }
+  .top__vol { padding-inline: 0.375rem; font-size: 1rem; }
+  .top .btn--small { padding-inline: 1rem; }
+}
+@media (max-width: 22.99rem) { .brand__name { display: none; } }
+@media (min-width: 64rem) {
+  .brand__seal { width: 4rem; }
+  .brand__name { font-size: 1.125rem; }
+  .brand__name span { display: inline; }
+  .top__in { gap: 1.5rem; }
+  .top__nav { display: flex; gap: 0.75rem; }
+  .top__act { gap: 1rem; }
+}
+
+/* Buttons and links */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3.5rem; padding: 0.5rem 1.75rem; border-radius: 999px;
+  font-family: var(--display); font-weight: 800; font-size: 1.125rem; line-height: 1.15; letter-spacing: -0.005em;
+  text-decoration: none; text-align: center;
+  transition: transform 0.15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn--small { min-height: 3rem; padding-inline: 1.25rem; font-size: 1.0625rem; }
+.btn--give { background: var(--give); color: var(--on-give); border: 2px solid var(--ink); }
+.btn--field { background: var(--action); color: var(--on-action); }
+.link {
+  display: inline-flex; align-items: center; min-height: 3rem;
+  font-family: var(--display); font-weight: 700; font-size: 1.125rem;
+  color: var(--link, var(--green-field));
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em;
+}
+.link:hover { text-decoration-thickness: 4px; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; margin-top: 2rem; }
+
+/* Bands: the ground under each block */
+.band { padding-block: var(--band); background: var(--bg); color: var(--fg); --focus: var(--fg); }
+.band--cream { --bg: var(--cream); --fg: var(--ink); --head: var(--green-field); --link: var(--green-field); }
+.band--field { --bg: var(--green-field); --fg: var(--white-cloud); --head: var(--cream); --link: var(--white-cloud); }
+.band--corn { --bg: var(--ask); --fg: var(--ink); --head: var(--ink); --link: var(--ink); }
+.band--corn .btn--give { background: var(--ink); color: var(--white-cloud); }
+.band--dirt { --bg: var(--soil); --fg: var(--white-cloud); --head: var(--white-cloud); --link: var(--white-cloud); }
+.band h1, .band h2 { color: var(--head); }
+
+.big { font-family: var(--display); font-weight: 600; font-size: clamp(1.4rem, 1.1rem + 1.25vw, 2rem); line-height: 1.22; letter-spacing: -0.012em; text-wrap: pretty; }
+.split__copy > * + * { margin-top: 1.25rem; }
+.split__copy > h2 + * { margin-top: 1.75rem; }
+.split__copy > .acts { margin-top: 2rem; }
+.split__copy p, .lede { max-width: 38rem; text-wrap: pretty; }
+
+/* ---- Held out: a photo whose frame pulls back, so what they are holding ends up on your side ---- */
+.held { margin: 0; --l: 0; --r: 0; --t: 0; --b: 0; }
+.held__box { position: relative; aspect-ratio: var(--w) / var(--h); width: 100%; }
+.held__scene, .held__out { position: absolute; inset: 0; width: 100%; height: 100%; }
+.held__scene {
+  clip-path: inset(calc(var(--t) * 100%) calc(var(--r) * 100%) calc(var(--b) * 100%) calc(var(--l) * 100%) round 6px);
+}
+.held figcaption { margin-top: 0.75rem; font-size: 1.0625rem; font-weight: 500; }
+
+.held--james { --w: 1120; --h: 1206; --l: 0.12; --b: 0.11; }
+.held--broccoli { --w: 1400; --h: 1455; --r: 0.17; --b: 0.16; }
+.held--tractor { --w: 1500; --h: 1276; --t: 0.13; --r: 0.14; --b: 0.12; --l: 0.1; }
+.held--cabbage { --w: 1400; --h: 1422; --r: 0.17; }
+.held--tj { --w: 843; --h: 1046; --b: 0.11; }
+
+/* Stacked (phones and tablets): photo first, copy below on the band's solid color */
+.split > .held, .hero__fig { margin-bottom: 2.25rem; }
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .split > .held, .hero__fig { grid-column: 1 / span 8; }
+  .split__copy, .hero__copy { grid-column: 1 / span 10; }
+}
+
+/* Side by side: the frame sits on the column lines and the held thing crosses into the spare column */
+@media (min-width: 64rem) {
+  .split, .hero .grid { align-items: center; }
+  .split > .held, .hero__fig { margin-bottom: 0; grid-row: 1; }
+  .split__copy, .hero__copy { grid-row: 1; }
+  .held__box {
+    width: calc(100% / (1 - var(--l) - var(--r)));
+    margin-left: calc(-100% * var(--l) / (1 - var(--l) - var(--r)));
+  }
+  .split--fig-left > .held { grid-column: 1 / span 5; }
+  .split--fig-left > .split__copy { grid-column: 7 / span 6; }
+  .split--tractor > .split__copy { grid-column: 1 / span 6; }
+  .split--tractor > .held { grid-column: 8 / span 4; }
+  .split--tj > .split__copy { grid-column: 1 / span 6; }
+  .split--tj > .held { grid-column: 8 / span 5; }
+}
+
+@media (min-width: 80rem) {
+  .split--tractor > .split__copy { grid-column: 1 / span 5; }
+  .split--tractor > .held { grid-column: 7 / span 5; }
+}
+
+/* Hero */
+.hero { padding-block: 1.5rem 3.5rem; }
+.hero__copy .lede { margin-top: 1.5rem; }
+.hero .held figcaption { color: var(--cream); }
+@media (min-width: 64rem) {
+  .hero { padding-block: 3rem 0; }
+  .hero .grid { align-items: start; }
+  .hero__copy { grid-column: 1 / span 6; align-self: center; padding-block: 1rem 4.5rem; }
+  .hero__fig { grid-column: 8 / span 5; position: relative; z-index: 2; margin-bottom: -3.5rem; display: flex; flex-direction: column-reverse; }
+  .hero .held figcaption { margin: 0 0 0.75rem; }
+}
+
+/* Short laptop screens: a smaller headline and photo, so the crate still clears the first screen */
+@media (min-width: 64rem) and (max-height: 50rem) {
+  h1 { font-size: clamp(2.75rem, 8.6vh, 5rem); }
+  .hero__copy { grid-column: 1 / span 7; }
+  .hero__fig { grid-column: 9 / span 4; }
+}
+
+/* Volunteer facts */
+.facts { margin: 1.75rem 0 0; max-width: 38rem; }
+.facts > div { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); gap: 0.25rem 1rem; padding-block: 0.8rem; border-top: 2px solid var(--green-field); }
+.facts > div:last-child { border-bottom: 2px solid var(--green-field); }
+.facts dt { font-family: var(--display); font-weight: 800; color: var(--green-field); }
+.facts dd { margin: 0; }
+.facts a { text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+@media (min-width: 64rem) { .facts > div { grid-template-columns: 6.5rem minmax(0, 1fr); } }
+
+/* T.J.: his broccoli rests on the bottom edge of the band */
+.tj { padding-bottom: 0; }
+.tj .split > .held { margin-bottom: 0; }
+.tj .split__copy { padding-bottom: 3rem; }
+.tj .split { display: flex; flex-direction: column-reverse; }
+@media (min-width: 40rem) and (max-width: 63.99rem) { .tj .split > .held { width: 66%; } }
+@media (min-width: 64rem) {
+  .tj .split { display: grid; }
+  .tj .split > .held { align-self: end; }
+  .tj .split__copy { padding-bottom: var(--band); }
+}
+blockquote { margin: 0; }
+blockquote p { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 1.05rem + 1.9vw, 2.5rem); line-height: 1.18; letter-spacing: -0.015em; max-width: 22em; text-wrap: pretty; }
+blockquote footer { margin-top: 1.25rem; font-weight: 600; }
+
+/* The whole crew, edge to edge */
+.wide { margin: 0; }
+.wide img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 58% 60%; }
+@media (min-width: 48rem) { .wide img { aspect-ratio: 16 / 9; } }
+@media (min-width: 64rem) { .wide img { aspect-ratio: 2 / 1; object-position: 50% 62%; } }
+
+/* Closing ask */
+.give__head span { display: block; }
+.give__copy { margin-top: 2rem; }
+.gifts { list-style: none; margin: 0; padding: 0; max-width: 34rem; }
+.gifts li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); column-gap: 0.75rem; align-items: baseline; padding-block: 0.7rem; border-top: 2px solid var(--cream); font-size: 1.1875rem; }
+.gifts li:last-child { border-bottom: 2px solid var(--cream); }
+.gifts strong { font-family: var(--display); font-weight: 800; font-size: 1.5rem; color: var(--cream); }
+@media (min-width: 64rem) {
+  .give .grid { align-items: center; }
+  .give__head { grid-column: 1 / span 6; grid-row: 1; }
+  .give__copy { grid-column: 7 / span 6; grid-row: 1; margin-top: 0; }
+  .gifts li { font-size: 1.375rem; grid-template-columns: 5.75rem minmax(0, 1fr); }
+  .gifts strong { font-size: 1.75rem; }
+}
+
+/* Footer */
+.foot { background: var(--footer); color: var(--cream); padding-block: 4rem 3rem; font-size: 1.125rem; --focus: var(--cream); }
+.foot .grid { row-gap: 2.5rem; }
+.foot__seal { width: 6.5rem; margin-bottom: 1.25rem; background: radial-gradient(ellipse closest-side, var(--green-field) 92%, transparent 93%); }
+.foot address { font-style: normal; }
+.foot__org p { margin-top: 1rem; max-width: 30rem; }
+.foot a { text-decoration-thickness: 1.5px; text-underline-offset: 0.25em; }
+.foot__org a, .foot__nav a { display: inline-flex; align-items: center; min-height: 3rem; }
+.foot__nav { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); }
+.foot__nav ul { list-style: none; margin: 0; padding: 0; }
+.foot__nav a { font-family: var(--display); font-weight: 700; }
+.foot__legal { border-top: 2px solid rgb(240 228 216 / 0.35); padding-top: 1.5rem; }
+.foot__legal p + p { margin-top: 0.75rem; }
+.foot__legal p { max-width: 46rem; }
+@media (min-width: 64rem) {
+  .foot__org { grid-column: 1 / span 5; }
+  .foot__nav { grid-column: 7 / span 6; }
+}
+
+/* ---- Motion: one move. As a photo comes up the screen its frame pulls back to the column,
+   and the thing being held out stays where it is, on the reader's side of the picture. ---- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes pull-back {
+      from { clip-path: inset(0% 0% 0% 0% round 6px); }
+    }
+    .held--pull .held__scene { animation: pull-back linear both; }
+    /* the timeline goes in its own, later rule: the shorthand above resets it */
+    html .held--pull .held__scene { animation-timeline: view(); animation-range: cover 12% cover 46%; }
+  }
+  @supports not (animation-timeline: view()) {
+    .js .held--pull .held__scene { clip-path: inset(0% 0% 0% 0% round 6px); transition: clip-path 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .js .held--pull.is-in .held__scene {
+      clip-path: inset(calc(var(--t) * 100%) calc(var(--r) * 100%) calc(var(--b) * 100%) calc(var(--l) * 100%) round 6px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+
+@media (forced-colors: active) {
+  .btn { border: 2px solid ButtonText; }
+  .held__scene { clip-path: none; }
+  .held__out { display: none; }
+}

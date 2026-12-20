@@ -75,7 +75,7 @@ These run against a served copy (`pnpm serve` in another terminal) in Chrome, th
 | `check:lines` | A link inside a sentence stays a word in the line, an arrow stays beside its last word, and no heading sits inside a list | 2,350 links and 575 arrows pass |
 | `check:modes` | Text still reads at AA with protanopia, deuteranopia, tritanopia, and no color. In forced colors, buttons keep borders. With more contrast, buttons get a solid outline and lines darken | 168 text pairs pass |
 | `check:axe` | axe-core accessibility rules | 0 problems on 113 pages at 390 and 1440 pixels |
-| `check:redirects` | Every old address answers as the map says, live. The five withheld Form 990 addresses must answer the firewall's 403 (see "The PDFs") | REDIRECT_RESULT |
+| `check:redirects` | Every old address answers as the map says, live. The five withheld Form 990 addresses must answer the firewall's 403 (see "The PDFs") | 142 of 142 rows pass on December 20, 2026, with no chains: 115 at their exact path, 10 one-hop 301s, 12 site 410s, and the 5 withheld Form 990s at the firewall's 403. All 284 of the site's own answers carry `noindex, nofollow`, and all 3 PDFs get one sandboxed policy (`docs/redirect-check.md`) |
 
 Lighthouse 12.8.2, mobile, on the live preview, December 20, 2026, before the review fixes (not rerun since):
 

@@ -81,7 +81,7 @@ button { background: none; border: 0; cursor: pointer; padding: 0; }
 @media (hover:hover) {
   a:hover { text-decoration-line: underline; }
   .text-link:hover { text-decoration-thickness: .17em; }
-  .button:hover { background: white; color: var(--ink); text-decoration: none; }
+  .button:hover { background: var(--dirt); color: white; text-decoration: none; }
   .brand:hover { text-decoration: none; }
 }
 
@@ -146,6 +146,10 @@ h1 {
 .cover-links a { font-size: clamp(18px, 1.4vw, 22px); }
 .watch svg { width: 1.7em; height: 1.7em; }
 
+/* Bring the relevant action into view even when its photograph is tall. */
+#tractor { scroll-margin-top: min(18svh, 13vw); }
+#volunteer { scroll-margin-top: min(43svh, 54vw); }
+
 /* Interior spreads */
 .feature { padding-block: var(--space); align-items: center; }
 .shot { grid-column: 1/7; aspect-ratio: 1.08; width: 100%; }
@@ -160,7 +164,7 @@ h1 {
 .campaign .button, .volunteer .button { color: var(--ink); background: var(--action); }
 .campaign .button:focus-visible, .volunteer .button:focus-visible { outline-color: white; }
 @media (hover:hover) {
-  .campaign .button:hover, .volunteer .button:hover { background: white; }
+  .campaign .button:hover, .volunteer .button:hover { background: white; color: var(--ink); }
 }
 #impact { background: var(--paper); }
 #impact .shot { grid-area: 1/7/2/-1; aspect-ratio: 1.1; --position: 50% 58%; }
@@ -226,6 +230,9 @@ footer aside a { font-size: inherit; line-height: 1.45; font-weight: 550; text-d
   }
 }
 
+@media (min-width: 58.01rem) {
+  body { font-size: clamp(1.1875rem, 1.4vw, 1.25rem); }
+}
 @media (max-width: 76rem) {
   .brand { grid-column: 1/4; }
   .links { grid-column: 4/9; gap: 1.75vw; }
@@ -242,7 +249,7 @@ footer aside a { font-size: inherit; line-height: 1.45; font-weight: 550; text-d
 @media (max-width: 58rem) {
   .mast { padding-block: 12px; }
   .brand { grid-column: 1/6; }
-  .links { grid-area: 2/1/3/-1; gap: 0 22px; justify-content: space-between; padding-top: 12px; }
+  .links { grid-area: 2/1/3/-1; display: grid; grid-template-columns: repeat(4, auto); gap: 0 16px; justify-content: space-between; padding-top: 12px; }
   .actions { grid-column: 6/-1; flex-wrap: nowrap; gap: 22px; margin-right: -10px; }
   .cover .panorama { height: 38cqw; }
   .intro { grid-column: 1/9; }
@@ -281,6 +288,7 @@ footer aside a { font-size: inherit; line-height: 1.45; font-weight: 550; text-d
   .campaign .shot, #impact .shot, .story, #impact .story, .join, .shifts { grid-column: 1/-1; grid-row: auto; }
   .campaign .shot { aspect-ratio: 1.12; --position: 50% 92%; }
   #impact .shot { aspect-ratio: 1.32; }
+  #tractor { scroll-margin-top: clamp(30px, calc(100svh - 576px), 50vw); }
   .story h2 { font-size: min(15.3cqw, 5rem); }
   .volunteer h2 { font-size: 14cqw; }
   .volunteer h2 span { display: block; }
@@ -295,12 +303,14 @@ footer aside a { font-size: inherit; line-height: 1.45; font-weight: 550; text-d
   footer nav:last-of-type { grid-column: 1/-1; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: var(--gap); }
   footer aside { row-gap: 6px; }
 }
+@media (max-width: 28rem) {
+  .links { grid-template-columns: 1fr 1fr; }
+}
 @media (max-width: 23.5rem) {
   .actions .button svg { display: none; }
   .actions { gap: 6px; }
   .actions .button { padding-inline: 12px; }
   .brand img { width: 54px; }
-  .links { display: grid; grid-template-columns: 1fr 1fr; }
   .actions a { font-size: 1rem; }
   .cover-links { gap: 0 10px; }
   .cover-links a { font-size: 1rem; }

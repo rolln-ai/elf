@@ -13,7 +13,9 @@ toggle.addEventListener('click', () => {
   setMenu(links.hidden);
   if (!links.hidden) links.querySelector('a').focus();
 });
-links.addEventListener('click', () => setMenu(false));
+mast.addEventListener('click', event => {
+  if (event.target.closest('a')) setMenu(false);
+});
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && small.matches && !links.hidden) {
     setMenu(false);

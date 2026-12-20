@@ -62,6 +62,7 @@ async function check(page, width) {
       overflows: all('h1 span, main h2, .signoff').filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.innerText),
       words: document.querySelector('main').innerText.trim().split(/\s+/).length,
       bottom: Math.round(document.querySelector('.intro').getBoundingClientRect().bottom),
+      menuWrap: document.querySelector('.actions').offsetHeight > 65,
       brandEnd: bounds(document.querySelector('.brand'))[1],
       actionsStart: bounds(document.querySelector('.actions'))[0],
       badImages: all('img:not([alt])').length,
@@ -74,6 +75,7 @@ async function check(page, width) {
   assert.deepEqual(summary.offGrid, []);
   assert.equal(summary.heading, 1);
   assert.equal(summary.badImages, 0);
+  assert.equal(summary.menuWrap, false);
   assert(summary.words <= 450);
   assert(summary.brandEnd < summary.actionsStart);
   assert(summary.fonts.every(f => f === 'loaded'));
@@ -98,7 +100,13 @@ async function interactions(page) {
     const anchor = page.locator(link);
     await anchor.focus();
     await page.keyboard.press('Enter');
-    assert.equal(new URL(page.url()).hash, await anchor.getAttribute('href'));
+    const target = await anchor.getAttribute('href');
+    assert.equal(new URL(page.url()).hash, target);
+    const action = page.locator(target + ' .button');
+    assert(await action.evaluate(a => {
+      const rect = a.getBoundingClientRect();
+      return rect.top >= 0 && rect.bottom <= innerHeight;
+    }), 'The action should be in view after following ' + target);
   }
   for (const shot of await page.locator('.press').all()) {
     const top = await shot.evaluate(el => el.getBoundingClientRect().top + scrollY - innerHeight);
@@ -133,7 +141,7 @@ try {
     await settle(page);
     if (name) await capture(page, name + '-first');
     await check(page, width);
-    if (name) await interactions(page);
+    await interactions(page);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.evaluate(async () => {
       for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight * .7) {

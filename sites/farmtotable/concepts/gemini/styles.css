@@ -273,12 +273,19 @@ a {
   padding: 10px 24px;
 }
 
-.action-row {
+.action-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.secondary-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px 24px;
-  margin-top: 28px;
+  gap: 6px 26px;
 }
 
 .link-cluster {
@@ -322,8 +329,8 @@ a {
    ========================================================================== */
 
 .hero-section {
-  padding-top: 28px;
-  padding-bottom: 84px;
+  padding-top: 32px;
+  padding-bottom: 104px;
 }
 
 .hero-grid {
@@ -335,7 +342,7 @@ a {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 48px 40px;
+  padding: 52px 42px;
   border-radius: var(--radius-lg);
   background-color: var(--surface-field);
   color: var(--ink-on-dark);
@@ -359,7 +366,7 @@ a {
   font-size: 1.1875rem;
   line-height: 1.55;
   color: var(--ink-on-dark-soft);
-  max-width: 48ch;
+  max-width: 44ch;
 }
 
 .hero-media {
@@ -367,7 +374,7 @@ a {
   border-radius: var(--radius-lg);
   overflow: clip;
   background-color: var(--surface-valley);
-  min-height: 540px;
+  min-height: 580px;
 }
 
 .hero-media img {
@@ -443,16 +450,16 @@ a {
 .tractor-stage {
   position: relative;
   z-index: 1;
-  padding-bottom: 14px;
+  padding-bottom: 24px;
 }
 
 .tractor-stage::before {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
+  left: 24%;
+  width: 52%;
   bottom: 0;
-  height: 14px;
+  height: 10px;
   border-radius: var(--radius-pill);
   background-color: var(--accent-corn);
   z-index: -1;
@@ -608,7 +615,7 @@ a {
    ========================================================================== */
 
 .partners-grid {
-  align-items: start;
+  align-items: center;
 }
 
 .partners-copy-col {
@@ -1023,9 +1030,14 @@ a {
     line-height: 1.5;
   }
 
-  .action-row {
+  .action-stack {
     margin-top: 22px;
-    gap: 10px 20px;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .secondary-links {
+    gap: 4px 20px;
   }
 
   .btn-primary {

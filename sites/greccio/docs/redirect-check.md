@@ -25,3 +25,5 @@ This is a preview host, so an answer without both `noindex` and `nofollow` count
 The reason for each row is in the notes column of the map.
 
 Rerun: `node scripts/check-redirects.mjs https://greccio.elf.rolln.ai`
+
+This run followed the merge to main (`05bbfeba`). The live site is the release of commit `b50444b2`; main has the same site files, plus `usage.json` and the closing notes in the handoff and the security review.

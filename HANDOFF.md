@@ -162,3 +162,4 @@ Still optional, for Haydn: connect Vercel's Git integration with production bran
 | 2026-12-16 | `0034b12` (pushed): Day 16 Rocky Mountain Raptor Program published (#61) | `dpl_5WBo9HSfm9p5asUyGkx8413NMYZC` | https://elf.rolln.ai |
 | 2026-12-17 | `6fffc7a` (pushed): Day 17 El Sistema Colorado published (#63) | `dpl_EEvruGpYbXPAtYodh7STS1vjRYo5` | https://elf.rolln.ai |
 | 2026-12-18 | `28cf624` (pushed): Day 18 Mt. Carmel Wellness & Community Center published (#66) | `dpl_HKGdS2U2Lesd92KDArBNrBtD8xJ6` | https://elf.rolln.ai |
+| 2026-12-19 | `05bbfeb` (pushed): Day 19 Greccio Housing published (#68) | `dpl_GbK7yUUVFhP5Vjf9HjqWkhmYNjvT` | https://elf.rolln.ai |

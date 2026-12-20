@@ -1,0 +1,247 @@
+/* A Lot with a Little. Colorado Farm to Table, Elf Days Day 20, concept fable-alt.
+   Two sizes of everything: type is display or text, photos are walls or chips. */
+
+@font-face {
+  font-family: "Wix Madefor Display";
+  src: url("fonts/wix-madefor-display-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Wix Madefor Text";
+  src: url("fonts/wix-madefor-text-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* The seal's named colors, and the current site's Donate orange. */
+  --red-dirt: #923a22;
+  --yellow-corn: #e69805;
+  --cream: #f0e4d8;
+  --white-cloud: #ffffff;
+  --green-field: #006a3a;
+  --ink: #0d2120;
+  --donate-orange: #ffb84d;
+
+  /* Roles: one color, one job. */
+  --ground: var(--red-dirt);        /* the page */
+  --on-ground: var(--cream);        /* all type on the page ground */
+  --said: var(--yellow-corn);       /* T.J.'s line, display size only */
+  --ask: var(--yellow-corn);        /* the tractor band */
+  --on-ask: var(--ink);             /* all type on the tractor band */
+  --action: var(--donate-orange);   /* the solid button on the ground */
+  --on-action: var(--ink);
+  --paper: var(--cream);            /* the footer */
+  --on-paper: var(--ink);
+  --paper-link: var(--green-field);
+
+  --display: "Wix Madefor Display", "Avenir Next", "Segoe UI", sans-serif;
+  --text: "Wix Madefor Text", "Avenir Next", "Segoe UI", sans-serif;
+
+  --gutter: clamp(1.25rem, 5.5vw, 5rem);
+  --gap: clamp(1rem, 1.7vw, 1.5rem);
+  --space: clamp(4.5rem, 10vw, 9.5rem);   /* between blocks */
+  --lot: clamp(2.6rem, 6.9vw, 6.25rem);   /* display size */
+  --top-h: 4.75rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--top-h) + 1rem); }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--on-ground);
+  font-family: var(--text);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+@media (min-width: 60rem) { body { font-size: 1.25rem; } }
+img { display: block; max-width: 100%; height: auto; }
+p, ul, dl, dd, figure, blockquote, h1, h2 { margin: 0; }
+ul { padding: 0; list-style: none; }
+address { font-style: normal; }
+
+a { color: inherit; text-decoration-thickness: 0.09em; text-underline-offset: 0.18em; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 0.25rem; }
+
+.skip { position: absolute; left: 1rem; top: -6rem; z-index: 30; padding: 0.9rem 1.2rem; background: var(--paper); color: var(--on-paper); font-weight: 700; border-radius: 0.5rem; }
+.skip:focus { top: 1rem; }
+
+/* One container and one twelve-column grid for every block. */
+.wrap { width: 100%; max-width: 90rem; margin-inline: auto; padding-inline: var(--gutter); }
+.row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 2.25rem; }
+.row > .copy { grid-column: 1 / span 7; }
+.row > .side { grid-column: 9 / span 4; }
+@media (max-width: 59.99rem) {
+  .row > .copy, .row > .side { grid-column: 1 / -1; }
+}
+
+/* Header */
+.top { position: sticky; top: 0; z-index: 20; background: var(--ground); }
+.top-in { display: flex; align-items: center; gap: 1.5rem; min-height: var(--top-h); }
+.brand { display: flex; align-items: center; gap: 0.75rem; min-height: 3rem; text-decoration: none; font-family: var(--display); font-weight: 800; font-size: 1.2rem; letter-spacing: -0.01em; line-height: 1.1; }
+.brand img { width: 3.4rem; height: auto; flex: none; }
+.nav { margin-left: auto; }
+.nav ul { display: flex; gap: 0.5rem; }
+.nav a { display: flex; align-items: center; min-height: 3rem; padding-inline: 0.9rem; text-decoration: none; font-weight: 600; font-size: 1.0625rem; }
+.nav a:hover { text-decoration: underline; }
+.top-acts { display: flex; align-items: center; gap: 1.25rem; }
+.top-acts .btn { min-height: 3rem; padding-inline: 1.4rem; }
+@media (max-width: 61.99rem) {
+  .nav { display: none; }
+  .top-acts { margin-left: auto; }
+}
+@media (max-width: 30rem) {
+  :root { --top-h: 4rem; }
+  .brand span { display: none; }
+  .brand img { width: 3.25rem; }
+  .top-acts { gap: 1rem; }
+}
+
+/* The two actions */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3.5rem; padding: 0.6rem 1.75rem;
+  border-radius: 0.6rem;
+  background: var(--on-ground); color: var(--ground);
+  font-family: var(--display); font-weight: 800; font-size: 1.125rem; line-height: 1.2; letter-spacing: -0.005em;
+  text-decoration: none; text-align: center;
+}
+.btn--donate { background: var(--action); color: var(--on-action); }
+.btn:hover { text-decoration: underline; text-decoration-thickness: 0.09em; text-underline-offset: 0.18em; }
+.btn:focus-visible { outline: 3px solid var(--on-ground); outline-offset: 3px; border-radius: 0.6rem; }
+.link { display: inline-flex; align-items: center; min-height: 3rem; font-family: var(--display); font-weight: 800; font-size: 1.125rem; }
+.acts { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+.acts .btn { margin-bottom: 0.5rem; }
+.side > p + .acts { margin-top: 1.5rem; }
+
+/* A lot: display type */
+h1, .block h2, .said p {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: var(--lot);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  overflow-wrap: normal;
+  text-wrap: balance;
+}
+.nw { white-space: nowrap; }
+
+/* A little: a photo the size of a word */
+.chip {
+  display: inline-block;
+  width: 1.36em; height: 0.8em;
+  margin-left: 0.04em;
+  vertical-align: -0.07em;
+  border-radius: 0.13em;
+  background: var(--photo) center / cover no-repeat;
+}
+
+/* Blocks: the heading, a little text, then a wall. On phones the wall comes first. */
+.block { display: flex; flex-direction: column; padding-top: var(--space); }
+.block > .wrap:first-child { padding-bottom: clamp(1.75rem, 3.2vw, 3rem); }
+.block--hero { padding-top: clamp(1.5rem, 3.4vw, 3rem); }
+.block--hero > .wrap:first-child { padding-bottom: clamp(1.5rem, 2.6vw, 2.25rem); }
+
+.copy > * + * { margin-top: 1.15em; }
+.lede { font-size: 1.2em; line-height: 1.45; font-weight: 500; }
+.block--hero .lede { font-size: 1.1em; }
+.block--hero .side { align-self: end; }
+
+/* A lot: a photo as wide as the page */
+.wall { overflow: clip; margin-top: clamp(2.5rem, 5vw, 4.5rem); aspect-ratio: 12 / 5; }
+.wall img { width: 100%; height: 100%; object-fit: cover; }
+.wall--harvest { margin-top: clamp(2rem, 3.2vw, 2.75rem); aspect-ratio: 16 / 7; }
+.wall--harvest img { object-position: 50% 62%; }
+.wall--tote img { object-position: 50% 58%; }
+.wall--tractor img { object-position: 50% 30%; }
+.wall--broccoli img { object-position: 50% 42%; }
+.wall--field img { object-position: 50% 70%; }
+
+@media (max-width: 47.99rem) {
+  .block { padding-top: 0; }
+  .block .wall { order: -1; margin-top: 0; margin-bottom: 2.25rem; aspect-ratio: 4 / 3; }
+  .block--hero .wall { aspect-ratio: 3 / 2; margin-bottom: 1.5rem; }
+  .wall--harvest img { object-position: 22% 60%; }
+  .wall--tractor img { object-position: 58% 40%; }
+  .wall--broccoli img { object-position: 30% 50%; }
+  .block > .wrap:last-of-type { padding-bottom: var(--space); }
+  .block--said { padding-top: var(--space); }
+  .block--said > .wrap:last-of-type, .block--hero > .wrap:last-of-type { padding-bottom: var(--space); }
+}
+
+/* The tractor band */
+.block--ask { margin-top: var(--space); background: var(--ask); color: var(--on-ask); }
+.block--ask .btn { background: var(--red-dirt); color: var(--white-cloud); }
+.block--ask .btn:focus-visible { outline-color: var(--on-ask); }
+.block--ask blockquote { padding-left: 1.25rem; border-left: 0.3rem solid var(--on-ask); }
+blockquote footer { margin-top: 0.6rem; font-weight: 700; }
+
+/* T.J.'s line */
+.block--said h2 { margin-bottom: 0.35em; }
+.said p { color: var(--said); }
+.said footer { margin-top: 1.5rem; font-family: var(--display); font-weight: 800; font-size: 1.125rem; }
+.block--said > .wrap:first-child { padding-bottom: clamp(2rem, 3.6vw, 3.25rem); }
+.block--said .acts { flex-direction: row; flex-wrap: wrap; gap: 0.35rem 2rem; }
+
+/* Volunteer facts, in the volunteer page's own questions */
+.facts > div + div { margin-top: 1.1em; }
+.facts dt { font-family: var(--display); font-weight: 800; }
+.facts a { font-weight: 700; }
+
+/* Gift sizes */
+.gifts li { font-family: var(--display); font-weight: 800; font-size: clamp(1.5rem, 2.6vw, 2.25rem); line-height: 1.2; letter-spacing: -0.015em; }
+.gifts li + li { margin-top: 0.45em; }
+
+/* Footer, on Cream */
+.foot { background: var(--paper); color: var(--on-paper); padding-block: clamp(3.5rem, 7vw, 6rem) 2.5rem; }
+.foot a { color: var(--paper-link); font-weight: 700; }
+.foot a:focus-visible { outline-color: var(--on-paper); }
+.foot-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 2.75rem; }
+.foot-who { grid-column: 1 / span 4; }
+.foot-where { grid-column: 5 / span 4; }
+.foot-links { grid-column: 9 / span 4; }
+.foot-who img { width: 7.5rem; margin-bottom: 1.5rem; }
+.foot address a, .foot-links a, .foot-where a { display: inline-flex; align-items: center; min-height: 3rem; }
+.foot-where h2 { font-family: var(--display); font-weight: 800; font-size: 1.75rem; line-height: 1.1; letter-spacing: -0.015em; margin-bottom: 0.9rem; }
+.foot-where p + p { margin-top: 0.8em; }
+.foot-links ul { columns: 2; column-gap: var(--gap); }
+.foot-fine { margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: 1.75rem; border-top: 2px solid var(--on-paper); }
+.foot-fine p + p { margin-top: 0.6em; }
+.foot-fine a { display: inline-flex; align-items: center; min-height: 3rem; }
+@media (max-width: 59.99rem) {
+  .foot-who, .foot-where, .foot-links { grid-column: 1 / -1; }
+}
+
+/* The one motion. T.J. writes that a smaller tractor could work the harvest "without doing
+   'wheelies' when the picking box is loaded." The old tractor comes into view nose up and
+   settles level as you scroll. The frame doesn't move; the picture tips inside it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes wheelie {
+      from { transform: rotate(-4deg) scale(1.24); }
+      to { transform: rotate(0deg) scale(1.24); }
+    }
+    .wall--tractor img {
+      transform-origin: 50% 60%;
+      animation: wheelie linear both;
+    }
+    html .wall--tractor img {
+      animation-timeline: view();
+      animation-range: entry 0% cover 52%;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .btn { border: 2px solid ButtonText; }
+  .chip { forced-color-adjust: none; }
+}
+@media print {
+  .top { position: static; }
+}

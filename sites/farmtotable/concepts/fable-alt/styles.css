@@ -88,7 +88,7 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-r
 .brand img { width: 3.4rem; height: auto; flex: none; }
 .nav { margin-left: auto; }
 .nav ul { display: flex; gap: 0.5rem; }
-.nav a { display: flex; align-items: center; min-height: 3rem; padding-inline: 0.9rem; text-decoration: none; font-weight: 600; font-size: 1.0625rem; }
+.nav a { display: flex; align-items: center; min-height: 3rem; padding-inline: 0.9rem; text-decoration: none; font-weight: 600; font-size: 1.125rem; }
 .nav a:hover { text-decoration: underline; }
 .top-acts { display: flex; align-items: center; gap: 1.25rem; }
 .top-acts .btn { min-height: 3rem; padding-inline: 1.4rem; }
@@ -131,6 +131,10 @@ h1, .block h2, .said p {
   text-wrap: balance;
 }
 .nw { white-space: nowrap; }
+@media (min-width: 48rem) {
+  h1 { font-size: clamp(2.6rem, 6.5vw, 5.9rem); text-wrap: wrap; }
+  h1 .line { display: block; white-space: nowrap; }
+}
 
 /* A little: a photo the size of a word */
 .chip {
@@ -151,24 +155,28 @@ h1, .block h2, .said p {
 .copy > * + * { margin-top: 1.15em; }
 .lede { font-size: 1.2em; line-height: 1.45; font-weight: 500; }
 .block--hero .lede { font-size: 1.1em; }
-.block--hero .side { align-self: end; }
+.block--hero .side { align-self: center; }
+.block--hero .acts { flex-direction: row; align-items: center; gap: 0.5rem 1.75rem; flex-wrap: wrap; }
+.block--hero .acts .btn { margin-bottom: 0; }
 
 /* A lot: a photo as wide as the page */
-.wall { overflow: clip; margin-top: clamp(2.5rem, 5vw, 4.5rem); aspect-ratio: 12 / 5; }
-.wall img { width: 100%; height: 100%; object-fit: cover; }
-.wall--harvest { margin-top: clamp(2rem, 3.2vw, 2.75rem); aspect-ratio: 16 / 7; }
-.wall--harvest img { object-position: 50% 62%; }
-.wall--tote img { object-position: 50% 58%; }
-.wall--tractor img { object-position: 50% 30%; }
-.wall--broccoli img { object-position: 50% 42%; }
-.wall--field img { object-position: 50% 70%; }
+.wall { position: relative; overflow: clip; margin-top: clamp(2.5rem, 5vw, 4.5rem); aspect-ratio: 12 / 5; }
+.wall img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.wall--harvest { margin-top: clamp(1.75rem, 2.8vw, 2.5rem); aspect-ratio: 16 / 7; }
+.wall--harvest img { object-position: 50% 100%; }
+.wall--tote img { object-position: 50% 60%; }
+.wall--tractor { aspect-ratio: 16 / 9; }
+.wall--tractor img { object-position: 50% 10%; }
+.wall--broccoli img { object-position: 50% 46%; }
+.wall--field { aspect-ratio: 2 / 1; }
+.wall--field img { object-position: 50% 100%; }
 
 @media (max-width: 47.99rem) {
   .block { padding-top: 0; }
   .block .wall { order: -1; margin-top: 0; margin-bottom: 2.25rem; aspect-ratio: 4 / 3; }
   .block--hero .wall { aspect-ratio: 3 / 2; margin-bottom: 1.5rem; }
-  .wall--harvest img { object-position: 22% 60%; }
-  .wall--tractor img { object-position: 58% 40%; }
+  .wall--harvest img { object-position: 22% 100%; }
+  .wall--tractor img { object-position: 60% 10%; }
   .wall--broccoli img { object-position: 30% 50%; }
   .block > .wrap:last-of-type { padding-bottom: var(--space); }
   .block--said { padding-top: var(--space); }
@@ -176,7 +184,7 @@ h1, .block h2, .said p {
 }
 
 /* The tractor band */
-.block--ask { margin-top: var(--space); background: var(--ask); color: var(--on-ask); }
+.block--ask { background: var(--ask); color: var(--on-ask); }
 .block--ask .btn { background: var(--red-dirt); color: var(--white-cloud); }
 .block--ask .btn:focus-visible { outline-color: var(--on-ask); }
 .block--ask blockquote { padding-left: 1.25rem; border-left: 0.3rem solid var(--on-ask); }
@@ -224,11 +232,11 @@ blockquote footer { margin-top: 0.6rem; font-weight: 700; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     @keyframes wheelie {
-      from { transform: rotate(-4deg) scale(1.24); }
-      to { transform: rotate(0deg) scale(1.24); }
+      from { transform: rotate(-3deg) scale(1.16); }
+      to { transform: rotate(0deg) scale(1.16); }
     }
     .wall--tractor img {
-      transform-origin: 50% 60%;
+      transform-origin: 50% 32%;
       animation: wheelie linear both;
     }
     html .wall--tractor img {

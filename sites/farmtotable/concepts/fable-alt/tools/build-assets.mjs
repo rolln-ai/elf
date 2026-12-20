@@ -10,9 +10,9 @@ fs.mkdirSync(OUT, { recursive: true });
 
 // Walls: [key, source, extract {left, top, width, height} or null for the whole photo]
 const walls = [
-  ['wall-harvest', 'harvest-crew-red-tractor-peaks.jpg', { left: 0, top: 250, width: 2400, height: 1050 }],
+  ['wall-harvest', 'harvest-crew-red-tractor-peaks.jpg', { left: 0, top: 330, width: 2400, height: 1050 }],
   ['wall-tote', 'cabbages-in-harvest-box.jpg', null],
-  ['wall-tractor', 'farmer-on-old-red-tractor.jpg', { left: 0, top: 620, width: 2400, height: 1780 }],
+  ['wall-tractor', 'farmer-on-old-red-tractor.jpg', { left: 0, top: 800, width: 2400, height: 1600 }],
   ['wall-broccoli', 'broccoli-harvest-snowy-peak.jpg', null],
   ['wall-field', 'crew-in-field-under-mountains.jpg', { left: 0, top: 300, width: 2400, height: 1400 }],
 ];

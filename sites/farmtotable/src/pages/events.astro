@@ -31,8 +31,8 @@ const past = events.filter((e) => e.end < now && e.link).reverse();
             {past.map((e) => <li><time datetime={e.start}>{fullDate(e.start)}</time> <a href={e.link!.href}>{e.link!.label}</a></li>)}
           </ul>
         )}
-        <p><a href="/newsletter-signup">{signup.fixed?.label}</a></p>
-        <h3><a href="/volunteer">{volunteer.heading}</a></h3>
+        <p><a class="alone" href="/newsletter-signup">{signup.fixed?.label}</a></p>
+        <h3><a class="alone" href="/volunteer">{volunteer.heading}</a></h3>
         <div class="choices"><a class="button" href={site.links.volunteer}>Apply Here <Go /></a><a class="text-link" href="/blog">Blog</a></div>
       </section>
       {events.length > 0 && (

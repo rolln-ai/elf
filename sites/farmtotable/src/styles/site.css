@@ -372,10 +372,13 @@ figcaption { margin-top: 10px; font-size: 1.0625rem; line-height: 1.4; }
 
 /* The gallery and events. */
 .spread { display: grid; gap: var(--gap); justify-items: center; }
+.spread > figure { width: 100%; }
+.spread > figure.lone { width: calc(50% - var(--gap) / 2); }
 .spread .pair { display: flex; gap: var(--gap); width: 100%; }
 .spread .pair figure { flex: var(--r) 1 0; min-width: 0; }
 .index li.plain { grid-template-columns: minmax(0, 1fr); }
 .index h2 a { font: inherit; display: inline; }
+.index.issue h2 a { display: inline-flex; min-height: 48px; align-items: center; }
 .index.issue h2, .index.issue h2 time { font: 700 clamp(1.25rem, 1.7vw, 1.6rem)/1.25 Display, sans-serif; text-transform: none; letter-spacing: -.01em; }
 .events article { border-top: 2px solid var(--ink); padding-block: clamp(20px, 2.2vw, 40px); }
 .events h2 { font: 400 clamp(2.25rem, 4.2cqw, 4.4rem)/1 Anton, Impact, "Arial Narrow", sans-serif; text-transform: uppercase; margin-bottom: .3em; }
@@ -510,7 +513,7 @@ figcaption { margin-top: 10px; font-size: 1.0625rem; line-height: 1.4; }
   .people .bio { grid-column: 1/-1; margin-top: 16px; }
   .row-text.wide, .row-text.levels { grid-column: 1/-1; }
   .spread .pair { flex-direction: column; align-items: center; }
-  .spread .pair figure { flex: none; width: 100%; }
+  .spread .pair figure, .spread > figure.lone { flex: none; width: 100%; }
 }
 @media (max-width: 28rem) {
   .links { grid-template-columns: 1fr 1fr; }

@@ -29,7 +29,7 @@ for (const s of all) {
     <div class="wrap grid">
       <div class="spread">{rows.map((r) => r.length === 2 ? (
         <div class="pair">{r.map((s) => <figure class="frame" style={`--r:${s.ratio.toFixed(3)};max-width:${s.width}px`} set:html={s.html} />)}</div>
-      ) : <figure class="frame" style={`max-width:${r[0].width}px`} set:html={r[0].html} />)}</div>
+      ) : <figure class:list={['frame', { lone: !r[0].wide }]} style={`max-width:${r[0].width}px`} set:html={r[0].html} />)}</div>
       <p class="back"><a class="button" href={site.links.instagram}>{g.instagramLabel} <Go /></a></p>
     </div>
   </div>

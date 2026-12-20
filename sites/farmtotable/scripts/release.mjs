@@ -2,7 +2,7 @@
 // tree, so the deployment record names the exact source it was built from.
 //   node scripts/release.mjs            check, build, deploy, and verify
 //   node scripts/release.mjs --check    the checks only (nothing is built or deployed)
-// Run from sites/greccio/. It stops before building if:
+// Run from sites/farmtotable/. It stops before building if:
 //   1. any file in the repository is changed or untracked (git status),
 //   2. the commit is not on the remote branch (nobody else could rebuild it),
 //   3. the folder is linked to another Vercel project or team than the one in
@@ -20,7 +20,7 @@ const SCOPE = 'rolln';
 // With stdio: 'inherit' the command's output goes straight to the terminal and nothing comes back.
 const run = (cmd, args, opts = {}) => (execFileSync(cmd, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], ...opts }) ?? '').trim();
 const stop = (m) => { console.error('release: ' + m); process.exit(1); };
-if (!fs.existsSync('astro.config.mjs') || !fs.existsSync('.vercel/project.json')) stop('run this from sites/greccio/, with .vercel/project.json in place (README.md, "Deploy").');
+if (!fs.existsSync('astro.config.mjs') || !fs.existsSync('.vercel/project.json')) stop('run this from sites/farmtotable/, with .vercel/project.json in place (README.md, "Deploy").');
 
 // The right project, before anything is pulled, built, or sent: a folder linked
 // to another project would put this site over that one.

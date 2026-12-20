@@ -11,6 +11,7 @@ Checked 2026-12-20 against https://greccio.elf.rolln.ai. Source: `docs/url-map.c
 | 404 | 0 |
 | Redirect chains | 0 |
 | Redirects that land on the home page | 0 |
+| PDFs with one Content-Security-Policy, with `sandbox` | 7 of 7 |
 | Failures | 0 |
 | Kept and moved paths asked for again with a slash at the end | 107 |
 | Of those, the ones that take one hop | 107 |

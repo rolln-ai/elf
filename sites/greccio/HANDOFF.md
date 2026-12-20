@@ -68,7 +68,7 @@ These run against a served copy (`pnpm serve` in another terminal) in Chrome, th
 | `check:modes` | Text still reads at AA with protanopia, deuteranopia, tritanopia, and no color. In forced colors, buttons keep borders and icons follow the system colors. With more contrast, buttons and lines darken | 186 text pairs, 13 pages at 390 and 1440 pass |
 | `check:axe` | axe-core accessibility rules | 0 problems on 102 pages at 390 and 1440 pixels |
 | `check:lines` | A link inside a sentence stays a word in the line, an arrow stays beside its last word, no heading sits inside a list, and each 2021-2022 giving level on Ways to Give lists exactly the names your site lists under it | 1,985 links in sentences, 1,400 arrow links, and 20 level checks pass at 5 widths |
-| `check:redirects` | Every old address answers as the map says, live | 114 of 114 rows pass, with no chains, and all 228 answers carry `noindex, nofollow` (`docs/redirect-check.md`) |
+| `check:redirects` | Every old address answers as the map says, live | 114 of 114 rows pass, with no chains, all 228 answers carry `noindex, nofollow`, and all 7 PDFs get one sandboxed policy (`docs/redirect-check.md`) |
 
 Lighthouse 12.8.2, mobile, on the live preview, December 19, 2026:
 

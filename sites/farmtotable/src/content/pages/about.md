@@ -55,12 +55,4 @@ CFTT continues to receive recognition and financial support to continues its mis
 - [CFTT 2023 Annual Report](/_files/ugd/5c9309_4729724d3df64facafee61edc3d5d8a3.pdf) (PDF)
 - [CFTT 2024 Annual Report](/_files/ugd/5c9309_ffb265bba8e14e36a9116e8dfaf66daa.pdf) (PDF)
 
-## CFTT 990 Forms
-
-- [2020](/_files/ugd/5c9309_f80b83e477d54a7cb9047062738ae6ff.pdf) (PDF)
-- [2021](/_files/ugd/5c9309_9533c56b1bac4dad937e8cf7142661e9.pdf) (PDF)
-- [2022](/_files/ugd/5c9309_77a2878b307c4a8fb053b03823564946.pdf) (PDF)
-- [2023](/_files/ugd/5c9309_6e4f6c62ce394730bf8c9bb0f64ffada.pdf) (PDF)
-- [2024](/_files/ugd/5c9309_4d7555dd4b5b41e79feb4c9a09b175f7.pdf) (PDF)
-
 [Sign up for our newsletter!](/newsletter-signup)

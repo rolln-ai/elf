@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/check-secrets.mjs && node scripts/contrast.mjs && node scripts/check-uploads.mjs && node scripts/check-pdfs.mjs && node scripts/check-guards.mjs && node scripts/check-vendor.mjs && node scripts/check-map.mjs && node scripts/check-words.mjs && astro build && node scripts/finalize-output.mjs && node scripts/copy-check.mjs && node scripts/check-legal.mjs && node scripts/check-labels.mjs && node scripts/check-links.mjs && node scripts/check-cms.mjs && node scripts/words.mjs",
+    "build": "node scripts/check-secrets.mjs && node scripts/contrast.mjs && node scripts/check-uploads.mjs && node scripts/check-pdfs.mjs && node scripts/check-guards.mjs && node scripts/check-vendor.mjs && node scripts/check-map.mjs && node scripts/check-words.mjs && node scripts/check-paragraphs.mjs && astro build && node scripts/finalize-output.mjs && node scripts/copy-check.mjs && node scripts/check-legal.mjs && node scripts/check-labels.mjs && node scripts/check-links.mjs && node scripts/check-cms.mjs && node scripts/words.mjs",
     "preview": "astro preview",
     "serve": "node scripts/serve.mjs",
     "contrast": "node scripts/contrast.mjs",
@@ -44,7 +44,10 @@
     "check:lines": "node scripts/check-lines.mjs",
     "check:guards": "node scripts/check-guards.mjs",
     "check:uploads": "node scripts/check-uploads.mjs",
-    "check:browser": "node scripts/check-motion.mjs && node scripts/check-faces.mjs && node scripts/check-overlap.mjs && node scripts/check-dates.mjs && node scripts/check-edges.mjs && node scripts/check-overflow.mjs && node scripts/check-type.mjs && node scripts/check-focus.mjs && node scripts/check-call.mjs && node scripts/check-modes.mjs && node scripts/check-headings.mjs && node scripts/check-lines.mjs && node scripts/axe.mjs"
+    "check:browser": "node scripts/check-motion.mjs && node scripts/check-figures.mjs && node scripts/check-faces.mjs && node scripts/check-overlap.mjs && node scripts/check-dates.mjs && node scripts/check-edges.mjs && node scripts/check-overflow.mjs && node scripts/check-type.mjs && node scripts/check-focus.mjs && node scripts/check-call.mjs && node scripts/check-modes.mjs && node scripts/check-headings.mjs && node scripts/check-lines.mjs && node scripts/axe.mjs",
+    "check:paragraphs": "node scripts/check-paragraphs.mjs",
+    "check:pdfs": "node scripts/check-pdfs.mjs",
+    "check:figures": "node scripts/check-figures.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",

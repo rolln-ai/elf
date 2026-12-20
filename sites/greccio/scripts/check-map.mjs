@@ -31,7 +31,7 @@ const seen = new Map();
 for (const r of rows) {
   if (!['kept', '301', '410', 'new'].includes(r.status)) bad.push(`${r.old}: status "${r.status}" is not kept, 301, 410, or new`);
   const was = seen.get(r.old);
-  if (was && (was.status !== r.status || was.target !== r.target)) bad.push(`${r.old}: listed twice, and the rows differ`);
+  if (was) bad.push(`${r.old}: listed twice; keep one row and say why in its notes`);
   seen.set(r.old, r);
   if (!r.old.startsWith('/')) bad.push(`${r.old}: not a path`);
   if (r.old !== '/' && r.old.endsWith('/')) bad.push(`${r.old}: written with a slash at the end`);

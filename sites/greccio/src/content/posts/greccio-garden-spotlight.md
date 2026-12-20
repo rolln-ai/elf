@@ -1,5 +1,5 @@
 ---
-title: GRECCIO GARDEN SPOTLIGHT
+title: Greccio Garden Spotlight
 date: '2022-07-29'
 category: news
 description: Brien Greccio resident, Brien, has been putting in some hard work at the Santa Fe gardens this growing season.

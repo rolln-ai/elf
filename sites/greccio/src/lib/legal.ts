@@ -8,9 +8,9 @@ export const COORDINATOR_HEAD = 'Section 504 Coordinator Contact Information';
 export const SCREENING = 'A prospective tenant has the right to provide to the landlord a portable tenant screening report. As defined in section 38-12-902 (2.5), Colorado Revised Statutes and if the prospective tenant provided the landlord with a portable tenant screening report. The landlord is prohibited from charging the prospective tenant a rental application fee or charging the prospective tenant a fee for the landlord to address or use the portable tenant screening report.';
 
 // The Habitability Request page, word for word as Greccio publishes it at
-// /habitabilityrequest. The crawl of that page ends partway through item
-// (VIII); the text here stops at the last whole item, and the page links to
-// Greccio's own page for the rest (HANDOFF.md, "Habitability").
+// /habitabilityrequest, through item (XVI) and (c). The full list was fetched
+// once for the fix round (docs/crawl/habitabilityrequest-full.md). The jump
+// from (IV) to (VII), and from (X) to (XIII), is Greccio's own.
 export const HABITABILITY = {
   heading: 'Habitability Request Form',
   english: 'Tenant can mail or personally deliver written notice of an uninhabitable condition to the following address: 1015 E Pikes Peak Ave. Ste 110, Colorado Springs, CO 80903, by email at the following email address: Leasing@greccio.org , or through our online tenant portal or platform with the web address of: RentCafe.com .',
@@ -25,5 +25,13 @@ export const HABITABILITY = {
     '(III) Plumbing or gas facilities that conformed to applicable law in effect at the time of installation and that are maintained in good working order;',
     '(IV) Running water at all times and hot water in an amount necessary for the tenant to perform all ordinary activities related to maintaining cleanliness and health, furnished to appropriate fixtures and connected to a sewage disposal system approved under applicable law;',
     '(VII) Common areas and areas under the control of the landlord that are kept reasonably clean, sanitary, and free from all accumulations of debris, filth, rubbish, and garbage and that have appropriate extermination in response to the infestation of rodents, vermin, pests, or insects;',
+    '(VIII) Appropriate extermination in response to the infestation of rodents, vermin, pests, or insects throughout a residential premises, including compliance with all requirements under part 10 of this article 12;',
+    '(IX) An adequate number of appropriate exterior receptacles for garbage, waste, and rubbish, in good repair and scheduled to be serviced and emptied at sufficient intervals to ensure containment and proper disposal of all trash, waste, and rubbish;',
+    '(X) Floors, stairways, elevators, and railings maintained in good repair;',
+    '(XIII) Compliance with applicable standards from the American National Standards Institute, or its successor organization, and all applicable provisions of building, fire, health, and housing codes for the remediation and cleanup of a residential premises following an environmental public health event;',
+    '(XV) Compliance with all requirements in section 38–12–803 (RADON); or',
+    '(XVI) Compliance with all requirements related to cooling devices established in subsection (7) of this section; or',
   ],
+  c: '(c) It is otherwise unfit for human habitation.',
+  formNote: 'Does my request fall under one or more of the line items within the Warranty of Habitability 505 list above? If not please contact our Maintenance Office to create a ticket.',
 };

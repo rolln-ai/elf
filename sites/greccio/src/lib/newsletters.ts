@@ -13,5 +13,7 @@ export async function slice(src: string, alt: string, first: boolean, where: str
   const widths = [...new Set([480, 800, 1200].filter((w) => w < img.width * 0.9).concat(Math.min(img.width, 1600)))];
   const srcset = (await Promise.all(widths.map(async (w) => `${(await getImage({ src: img, width: w, format: 'webp', quality: 74 })).src} ${w}w`))).join(', ');
   const base = (await getImage({ src: img, width: Math.min(800, img.width), format: 'webp', quality: 74 })).src;
-  return `<img src="${base}" srcset="${srcset}" sizes="(min-width: 860px) 800px, 100vw" alt="${esc(alt)}" width="${img.width}" height="${img.height}" ${first ? '' : 'loading="lazy" '}decoding="async">`;
+  // Each slice links to its largest file, so a phone reader can open it and zoom (design review D10).
+  const full = (await getImage({ src: img, width: img.width, format: 'webp', quality: 82 })).src;
+  return `<a class="slice" href="${full}"><img src="${base}" srcset="${srcset}" sizes="(min-width: 860px) 800px, 100vw" alt="${esc(alt)}" width="${img.width}" height="${img.height}" ${first ? '' : 'loading="lazy" '}decoding="async"></a>`;
 }

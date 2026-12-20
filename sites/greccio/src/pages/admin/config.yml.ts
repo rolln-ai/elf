@@ -30,7 +30,7 @@ const BODY = { widget: 'markdown', modes: ['rich_text', 'raw'], buttons: ['bold'
 // What each settings field is called in the editor. A name that ends in Heading,
 // Text, Photo, Alt, Link, Label, or Name is built from the part before it.
 const NAMES: Record<string, string> = {
-  title: 'Page title (the browser tab and search engines)', description: 'One or two sentences for search engines', heading: 'Heading', text: 'Text', lead: 'First paragraph', subhead: 'Line under the heading',
+  title: 'Page title (the browser tab and search engines)', description: 'One or two sentences for search engines', heading: 'Heading', text: 'Text', lead: 'First paragraph', place: 'Where Greccio works (the first line under the headline)', subhead: 'Line under the heading',
   label: 'Words on the link', href: 'Where it goes', name: 'Name', legalName: 'Legal name', mission: 'Mission (footer)', note: 'Note', items: 'Items', id: 'Name used in pages, like {{impact}}',
   street: 'Street', city: 'City', region: 'State', regionCode: 'State code', zip: 'ZIP', phone: 'Phone', fax: 'Fax', email: 'Email', hours: 'Office hours (greccio.org lists none; left empty, the footer shows nothing)',
   waitlistEmail: 'Waitlist email', waitlistSubject: 'Waitlist email subject line', coordinator: 'Section 504 Coordinator (the footer notice)', address: 'Address', contacts: 'People to contact', role: 'Title',
@@ -186,6 +186,7 @@ export const GET: APIRoute = async ({ site }) => {
         fields: [
           text('title', 'Page title (the browser tab and search engines)'), text('heading', 'Heading'), text('description', 'One or two sentences for search engines', { widget: 'text' }), maybe('lead', 'First line', { widget: 'text' }),
           photo(false), maybe('photoAlt', ALT), flag('art', 'Show the drawn neighborhood in the page head (Properties and What We Do only)'),
+          maybe('sky', 'The heading of one row to set on the sky field (optional; Our Story uses its mission)'),
           link('actions', 'Buttons'),
           { name: 'body', label: 'Text (Markdown: "## " starts a row)', required: false, ...BODY },
         ],

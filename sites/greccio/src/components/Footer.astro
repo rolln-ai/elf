@@ -2,6 +2,7 @@
 // The concept's footer, with Greccio's whole menu, the newsletter signup and
 // careers as links to Greccio's own pages, the Notice of Right to Effective
 // Communication, and Colorado's anti-discrimination notice, word for word.
+import Go from './Go.astro';
 import { site, tel, dotted, mail, indexable } from '../lib/site';
 import { fixed } from '../lib/links';
 import { LAW, NOTICE, NOTICE_HEAD, COORDINATOR_HEAD } from '../lib/legal';
@@ -70,7 +71,7 @@ const c = site.coordinator;
       <div class="credit">
         <h2>About this preview</h2>
         <p>This is a volunteer-built concept for {note.org}, not their official site, which is <a href={note.officialUrl}>{note.officialLabel}</a>. You can read <a href={note.repoUrl}>how it was built</a>. If you work with Greccio and would like to use any of it, I’m happy to help: <a href={mail(note.helpEmail)}>{note.helpEmail}</a>.</p>
-        <a href={note.seriesUrl}>{note.seriesText}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href={note.seriesUrl}><Go label={note.seriesText} /></a>
       </div>
     )}
   </div>

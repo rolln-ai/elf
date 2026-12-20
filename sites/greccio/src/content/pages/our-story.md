@@ -5,8 +5,11 @@ description: Greccio Housing began in 1990 in a donated storefront near downtown
 lead: Greccio Housing is a local nonprofit that exists to create stable, safe, and supportive affordable housing options for low-income individuals and families who work and live in Colorado Springs.
 photo: /photos/opening-day-1990s-porch-balloons.webp
 photoAlt: A crowd with balloons gathers in front of an old house’s porch, in an older color print.
+sky: Our Mission
 ---
 ## Our Story
+
+![Bentley Commons, a three-story building of gray siding and stone, with mountains behind.](/photos/bentley-commons-mountain-view.webp)
 
 Over 3 decades ago in 1990, Greccio Housing began in a 100 square foot donated storefront near downtown Colorado Springs, with a dream of improving the quality of life for people in need of a stable and permanent home. Founder, Claudia Deats Rodgers, witnessed the need and dared to meet it. Today, we provide affordable housing and opportunities for a new generation of those with modest incomes who need and deserve safety, stability, and support.
 
@@ -28,9 +31,13 @@ Starting with a reduction in their housing expenses and moving towards life skil
 
 ## Safety
 
+![A playground seen through a covered breezeway at Rocky Mountain.](/photos/rocky-mountain-playground.webp)
+
 Greccio strives to provide safety to all of our residents through thorough background checks that ensure that all of our properties are family-friendly and community oriented. Greccio is also phasing in video surveillance equipment throughout our dozens of properties, allowing residents to feel more secure in their home environments.
 
 ## Support
+
+![Someone choosing from a long table of fresh produce in the pantry room; no faces shown.](/photos/pantry-shelves-resident-shopping.webp)
 
 Greccio continues to expand and develop supportive services to best meet the needs of the residents. Programs and services include eviction prevention and utility assistance, our No Cost Grocery Program to reduce food insecurity for residents and holiday programs to ease the financial burden that could impact a family's ability to meet their monthly bills.
 

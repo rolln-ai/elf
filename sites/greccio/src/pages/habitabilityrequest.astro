@@ -1,7 +1,9 @@
 ---
 // The Habitability Request page, whole and word for word (src/lib/legal.ts),
 // with RentCafe kept as Greccio wrote it. Nothing here posts: notice goes by
-// mail, in person, or by email, as the page says.
+// mail, in person, or by email, as the page says, and Greccio's own form stays
+// on greccio.org (the pinned fixed link).
+import Go from '../components/Go.astro';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { HABITABILITY as H } from '../lib/legal';
@@ -27,8 +29,9 @@ const mailto = (s: string) => s.replace('Leasing@greccio.org', '<a href="mailto:
         <p>{H.a}</p>
         <p>{H.b}</p>
         <ul class="statute">{H.items.map((i) => <li>{i}</li>)}</ul>
-        <p class="small">Item (VIII) and the rest of the list continue on Greccio Housing’s own page.</p>
-        <p><a href={fixed.habitability}>Read the full Warranty of Habitability list on greccio.org<svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
+        <p>{H.c}</p>
+        <p>{H.formNote}</p>
+        <p class="alone"><a href={fixed.habitability}><Go label="Habitability Request Form on greccio.org" /></a></p>
       </div>
     </section>
   </div>

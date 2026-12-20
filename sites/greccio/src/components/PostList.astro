@@ -1,5 +1,6 @@
 ---
 // A list of posts, by year, for the blog and its category pages.
+import Go from './Go.astro';
 import { longDate } from '../lib/when';
 import { picture } from '../lib/photos';
 import { catLabel } from '../lib/posts';
@@ -18,12 +19,12 @@ const tabs = [{ id: '', label: 'All Posts', href: '/blog' }, ...[['resident-news
       <h2 id={`y${y}`}>{y}</h2>
       {posts.filter((p) => p.data.date.startsWith(y)).map((p) => (
         <article class:list={['entry', { 'has-thumb': thumbs.has(p.id) }]}>
-          <h3><a href={`/post/${p.id}`}>{p.data.title}</a></h3>
+          <h3><a href={`/post/${p.id}`}><Go label={p.data.title} /></a></h3>
           <div class="meta">
             <p class="small"><time datetime={p.data.date}>{longDate(p.data.date)}</time>{catLabel(p.data.category) && <>, {catLabel(p.data.category)}</>}</p>
             <p>{p.data.description}</p>
           </div>
-          {thumbs.has(p.id) && <div class="thumb" aria-hidden="true"><Fragment set:html={thumbs.get(p.id)} /></div>}
+          {thumbs.has(p.id) && <a class="thumb" href={`/post/${p.id}`} tabindex="-1" aria-hidden="true"><Fragment set:html={thumbs.get(p.id)} /></a>}
         </article>
       ))}
     </section>

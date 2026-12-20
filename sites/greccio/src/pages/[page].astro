@@ -18,6 +18,6 @@ const a = Astro.props;
 {a.kind === 'property' ? <PropertyPage p={a.p} /> : (
   <Base title={a.e.data.title} description={a.e.data.description || brief(a.e.body ?? '')}>
     <PageHead heading={a.e.data.heading} lead={a.e.data.lead} photo={a.e.data.photo} photoAlt={a.e.data.photoAlt} art={a.e.data.art} actions={a.e.data.actions} where={`pages/${a.e.id}.md`} />
-    <div class="wrap grid rows"><Rows body={a.e.body ?? ''} where={`pages/${a.e.id}.md`} /></div>
+    <div class="wrap grid rows"><Rows body={a.e.body ?? ''} where={`pages/${a.e.id}.md`} sky={a.e.data.sky} /></div>
   </Base>
 )}

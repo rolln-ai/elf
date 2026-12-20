@@ -8,6 +8,8 @@ photoAlt: A row of people in hard hats holding shovels at the Bentley Commons gr
 ---
 ## Bentley Commons
 
+![Bentley Commons apartments with mountains and summer clouds in the distance.](/photos/bentley-commons-panorama-mountains.webp)
+
 The property is located on 7 acres in Southeast Colorado Springs, near Hancock and Astrozon, and has been successfully operated by the 3 nonprofits since 2009. Since 1999, [Greccio Housing](/), [Partners in Housing](https://partnersinhousing.org/), and [Rocky Mountain Community Land Trust](https://rmclt.org/) have provided housing stability for people with low incomes in Colorado Springs through various partnerships and as independent nonprofit housing providers.
 
 The expansion will include 168 new units across 6 buildings, renovation of the existing 24 units originally built in 2005, and reconfiguration of the community center and outdoor recreation areas.

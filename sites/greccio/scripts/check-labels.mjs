@@ -24,7 +24,9 @@ const parts = (s) => s.replace(/<span class="sr">[\s\S]*?<\/span>/g, '').replace
 // Event titles, places, people, dates, amounts, phones, and emails are data, not labels.
 const people = [];
 const data = (s) => people.includes(flat(s)) || /@|^(Call )?[\d() .-]+( to register)?$/.test(s) || /^([A-Z][a-z]+day, )?[A-Z][a-z]+ \d/.test(s) || /^(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day, \d/.test(ent(s)) || /^(\d{1,2}:\d{2}|noon)( [ap]m)? to (\d{1,2}:\d{2}|noon)( [ap]m)?$/.test(ent(s)) || titles.includes(flat(s));
-const fine = (s) => data(s) || ok.has(flat(s)) || crawl.includes(` ${flat(s)} `);
+const fine = (s) => data(s) || ok.has(flat(s)) || crawl.includes(` ${flat(s)} `) || lead(s);
+// Greccio's own lead-in with a phone number after it ("Office Phone: 719-445-3790") is the lead-in's label and the number's data.
+const lead = (s) => { const m = /^(.+?:)\s*\(?\d{3}\)?[ .-]\d{3}[.-]\d{4}$/.exec(s); return !!m && fine(m[1]); };
 // A label that joins two ("Free class · Garden Room"), or a line of sentences, passes when each piece does.
 const pieces = (s) => ent(s).split(/ · |(?<=[.!?])\s+(?=[A-Z])/).every(fine);
 const found = new Map();

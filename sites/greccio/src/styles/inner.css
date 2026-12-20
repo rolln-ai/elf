@@ -42,7 +42,8 @@ a.kicker { text-decoration: underline; text-decoration-thickness: .07em }
 .rows > .row:last-child, .rows > :last-child .row:last-child { border-bottom: 2px solid var(--sky) }
 .row > h2 { position: sticky; top: 8.5rem; grid-column: 1 / 4; font-size: clamp(1.875rem, 2.65vw, 2.6rem); letter-spacing: -.015em }
 .row > .text { grid-column: 4 / -1 }
-.intro-row > .text { grid-column: 1 / -1 }
+/* A page's opening words start on the rows' own text edge (design review D8). */
+.intro-row > .text { grid-column: 4 / -1 }
 .intro-row > .text p { font-size: clamp(1.1875rem, 1.6vw, 1.4rem); max-width: 56ch }
 .text > * + * { margin-top: 1rem }
 .text h3 { font-size: clamp(1.5rem, 2vw, 2rem); margin-top: 2rem }
@@ -59,7 +60,17 @@ a.kicker { text-decoration: underline; text-decoration-thickness: .07em }
 .lines { display: grid; grid-template-columns: max-content 1fr; gap: 0 1rem; align-items: center; margin: 0 }
 .lines dt { font-weight: 700 }
 .lines dd { margin: 0 }
-.row.legal { display: block; padding-left: 0; font-size: 1.0625rem; max-width: 72ch }
+/* A row with one or two photos: the words keep their measure, and the photos,
+   with their paper edge, take the grid's right-hand columns (design review D9). */
+.row:has(> .aside) > .text { grid-column: 4 / 8 }
+.row > .aside { grid-column: 8 / -1; display: grid; gap: 1.5rem; align-content: start; align-self: start; position: sticky; top: 8.5rem }
+/* One row on the sky field, as the page head is (Our Story's mission). */
+.row.sky-row { border-image: linear-gradient(var(--sky) 0 0) fill 0 / / 0 100vw; border-top-color: transparent; padding-block: var(--space) }
+.row.sky-row + .row { border-top-color: transparent }
+/* Resident voices: the home page's print-blue quote rule, on frost. */
+.text blockquote { background: var(--frost); padding: 1.25rem 1.5rem 1.25rem 1.55rem; border-radius: 0 var(--radius) var(--radius) 0; max-width: 62ch }
+.text blockquote p { max-width: none }
+.row.legal { display: block; padding-left: 0; font-size: 1.0625rem; max-width: 65ch }
 .row.legal { grid-column: 1 / -1 }
 
 /* Income tables: real tables, stacked on phones. */
@@ -80,12 +91,18 @@ a.kicker { text-decoration: underline; text-decoration-thickness: .07em }
 .entry { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; border-top: 2px solid var(--sky); padding-block: 1.25rem }
 .group > .entry:last-child { border-bottom: 2px solid var(--sky) }
 .entry h3 { grid-column: 1 / 4; font-size: clamp(1.625rem, 2.2vw, 2.125rem) }
-.entry h3 a { display: inline; text-decoration: none }
+/* A row's name is its link, with the same arrow as the home page's links, and
+   the arrow stays with the last word. */
+.entry h3 a { display: inline; min-height: 0; min-width: 0; text-decoration: none }
 .entry h3 a:hover { text-decoration: underline }
+.entry h3 a svg { display: inline-block; vertical-align: -.1em; margin-left: .2em; width: .8em; height: .8em }
 .entry .meta { grid-column: 4 / 8 }
 .entry .meta p { margin: 0 }
 .entry .go { grid-column: 8 / -1; justify-self: start }
-.entry .thumb { grid-column: 9 / -1; border: .35rem solid white; border-radius: .75rem; overflow: clip; outline: 1px solid var(--sky) }
+.entry .thumb { display: block; grid-column: 9 / -1; border: .35rem solid white; border-radius: .75rem; overflow: clip; outline: 1px solid var(--sky) }
+.entry .sizes { grid-column: 7 / 9; list-style: none; margin: 0; padding: 0; font-variant-numeric: tabular-nums }
+.entry .sizes:not(:has(~ .thumb)), .entry:not(.has-thumb) .sizes { grid-column: 7 / -1 }
+.entry:has(.sizes).has-thumb .meta { grid-column: 4 / 7 }
 .entry .thumb img { aspect-ratio: 3 / 2; object-fit: cover; width: 100% }
 .entry.has-thumb .meta { grid-column: 4 / 9 }
 .small { font-size: 1.0625rem; color: var(--action) }
@@ -104,16 +121,18 @@ a.kicker { text-decoration: underline; text-decoration-thickness: .07em }
 .post .files a { padding-block: max(0px, (48px - 1lh) / 2) }
 .post .back { margin-top: var(--space) }
 .post { padding-block: var(--space) }
-.post .text { grid-column: 2 / 9 }
+/* A post's words start on its title's edge (design review D8). */
+.post .text { grid-column: 1 / 8 }
 .post .text p, .post .text li { max-width: 62ch }
 .slices { grid-column: 1 / -1; display: grid; justify-items: center; gap: 0; margin-top: 2rem }
-.slices img { width: 100%; max-width: 50rem; border-inline: 1px solid var(--sky) }
-.slices img:first-child { border-top: 1px solid var(--sky) }
-.slices img:last-child { border-bottom: 1px solid var(--sky) }
-.transcript { grid-column: 2 / 9; margin-top: var(--space); background: var(--frost); border-radius: var(--radius); padding: clamp(1.5rem, 3vw, 2.5rem) }
+.slices .slice { display: block; width: 100%; max-width: 50rem }
+.slices img { width: 100%; border-inline: 1px solid var(--sky) }
+.slices .slice:first-child img { border-top: 1px solid var(--sky) }
+.slices .slice:last-child img { border-bottom: 1px solid var(--sky) }
+.transcript { grid-column: 1 / 9; margin-top: var(--space); background: var(--frost); border-radius: var(--radius); padding: clamp(1.5rem, 3vw, 2.5rem) }
 .transcript > h2 { font-size: clamp(2rem, 3vw, 2.75rem) }
 .label { display: inline-block; font-weight: 700; margin-top: .75rem }
-.photos { grid-column: 2 / 9; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin-top: 2rem }
+.photos { grid-column: 1 / 9; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin-top: 2rem }
 .photos .paper img { aspect-ratio: 4 / 3 }
 .cats { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 1rem }
 
@@ -147,11 +166,14 @@ a.kicker { text-decoration: underline; text-decoration-thickness: .07em }
 
 @media (max-width: 68rem) {
   .row > h2 { grid-column: 1 / 5 }
-  .row > .text { grid-column: 5 / -1 }
+  .row > .text, .intro-row > .text, .row:has(> .aside) > .text { grid-column: 5 / -1 }
+  .row > .aside { grid-column: 5 / -1; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); margin-top: 1.5rem; max-width: 40rem }
   .entry h3 { grid-column: 1 / 5 }
   .entry .meta, .entry.has-thumb .meta { grid-column: 5 / -1 }
   .entry .go { grid-column: 5 / -1; margin-top: .25rem }
   .entry .thumb { display: none }
+  .entry .sizes, .entry:not(.has-thumb) .sizes { grid-column: 5 / -1; margin-top: .35rem }
+  .entry:has(.sizes).has-thumb .meta { grid-column: 5 / -1 }
   .program h3 { grid-column: 1 / 5 }
   .program > div { grid-column: 5 / -1 }
   .post .text, .transcript, .photos { grid-column: 1 / -1 }
@@ -160,8 +182,9 @@ a.kicker { text-decoration: underline; text-decoration-thickness: .07em }
   .page-head .copy, .page-head.plain .copy, .page-head.art .copy, .page-head .paper { grid-column: 1 / -1 }
   .page-head .paper { grid-row: auto; order: -1 }
   .page-head.photo { padding-top: 1.5rem }
-  .row > h2 { position: static }
-  .row > h2, .row > .text, .program h3, .program > div, .entry h3, .entry .meta, .entry.has-thumb .meta, .entry .go { grid-column: 1 / -1 }
+  .row > h2, .row > .aside { position: static }
+  .intro-row > .text, .row:has(> .aside) > .text, .row > .aside { grid-column: 1 / -1 }
+  .row > h2, .row > .text, .program h3, .program > div, .entry h3, .entry .meta, .entry.has-thumb .meta, .entry:has(.sizes).has-thumb .meta, .entry .sizes, .entry .go { grid-column: 1 / -1 }
   .row > h2, .program h3 { margin-bottom: .75rem }
   .entry .meta { margin-top: .35rem }
   .giftbox > *, .group > .note { grid-column: 1 / -1 }

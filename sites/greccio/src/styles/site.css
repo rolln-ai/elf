@@ -75,6 +75,16 @@ a svg, button svg {
   stroke-linecap: round;
 }
 .down { transform: rotate(90deg) }
+/* A link inside a sentence is a word of that sentence: no 48px box, so the lines
+   keep their spacing (design review D6). Whole-line targets (.alone, buttons, and
+   arrow links) keep their height. */
+:where(p, li, dd) > a:where(:not(.button, .alone, .kicker, :has(svg))),
+:where(p, li) > :where(strong, b, em) > a:where(:not(.button, .alone, :has(svg))) { display: inline; min-height: 0; min-width: 0 }
+/* A text link with an arrow wraps like words, and its arrow keeps to the last word
+   (src/components/Go.astro). */
+a:where(:not(.button)):has(> .nb > svg) { display: inline-block; padding-block: max(0px, (48px - 1lh) / 2) }
+a .nb > svg { display: inline-block; vertical-align: -.17em; margin-left: .4em }
+.nb { white-space: nowrap }
 .skip { position: fixed; top: -15rem; left: 1rem; background: white; padding: .5rem 1rem; z-index: 6 }
 .skip:focus { top: 1rem }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 4px white }
@@ -146,7 +156,7 @@ h1 { font-size: min(6.7vw, 6.2rem); letter-spacing: -.031em; line-height: .98 }
 .lead .button:hover { background: var(--action) }
 
 /* A caption and two quick routes keep the focus on availability. */
-.homes, .help, #support { padding-block: var(--space) }
+.homes, .help, .home #support { padding-block: var(--space) }
 .intro, .response { grid-column: 1 / 6; align-self: center }
 .homes figure { grid-column: 6 / -1; position: relative; min-height: min(28vw, 26rem); border-radius: var(--radius) }
 .homes figure img, .gift img, .winter img {
@@ -173,7 +183,7 @@ figure + .listing { margin-top: clamp(3rem, 5vw, 5rem) }
 .listing p { grid-column: 3 / 6 }
 .listing a { grid-column: span 2; justify-self: start; font-size: clamp(1.125rem, 1.3vw, 1.1875rem) }
 .listing a:first-of-type { grid-column: 6 / 9 }
-#support { background: var(--frost) }
+.home #support { background: var(--frost) }
 .programs, .donation { grid-column: 6 / -1; align-self: center }
 .programs h3 { margin-top: 1.8rem; margin-bottom: .6rem }
 .pantry, .gift { grid-column: 1 / 6; grid-row: 1; position: relative; border-radius: var(--radius) }
@@ -189,7 +199,7 @@ blockquote {
   text-wrap: pretty;
 }
 .pantry figcaption { padding-left: 1.92rem }
-#resources { scroll-margin-top: 1.5rem }
+.home #resources { scroll-margin-top: 1.5rem }
 .gift { min-height: min(34vw, 36rem) }
 .gift img { object-position: center 34% }
 
@@ -250,6 +260,7 @@ footer nav { grid-column: span 2 }
 footer .fax { min-height: 48px; display: flex; align-items: center }
 .mission { margin-top: 1rem; font-size: 1.0625rem }
 .social { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 2rem; list-style: none; margin: 0; padding: 0 }
+.social a { display: inline-flex; min-height: 48px }
 .notice address a { justify-content: start }
 footer a { width: fit-content; justify-content: start; font-weight: 570 }
 footer nav, footer .office { display: flex; flex-direction: column }
@@ -322,7 +333,7 @@ address { font-style: normal }
   .lead { padding-block: 7.5vw 19vw }
   .portrait { width: min(48%, 24.5rem); right: max(1%, 26% - 12.25rem) }
   .grid { row-gap: 2rem }
-  .homes > *, .homes figure, .help > *, #support .grid > *, .weather .grid > * { grid-column: 1 / -1 }
+  .homes > *, .homes figure, .help > *, .home #support .grid > *, .weather .grid > * { grid-column: 1 / -1 }
   .listing { padding-block: 2rem 0 }
   .listing:last-child { padding-bottom: 2rem }
   figure + .listing { margin-top: 0 }

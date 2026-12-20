@@ -1,5 +1,5 @@
 ---
-title: MARCH NEWSLETTER
+title: March Newsletter
 date: '2023-02-28'
 category: resident-newsletter
 description: The MARCH NEWSLETTER from Greccio Housing, posted February 28, 2023.

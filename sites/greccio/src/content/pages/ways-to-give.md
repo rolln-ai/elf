@@ -13,6 +13,8 @@ actions:
 ---
 ## Donate
 
+![Wrapped Christmas gifts piled up under the Greccio Housing logo.](/photos/adopt-a-family-wrapped-gifts.webp)
+
 Big or small, monthly or one-time, we are always grateful for donations. Your financial contributions allow us to continue providing life-changing resources to our residents in need across all of our affordable housing units in El Paso County, CO. Our mission of providing safe, stable, and supportive housing is made easier with the help of our wonderful donors. Click [here](/financial-donations) to learn more about how to donate and the impact of that donation.
 
 [Financial Donations](/financial-donations)
@@ -30,6 +32,8 @@ As a nonprofit, Greccio Housing is committed to transparency with our financial 
 [Financial Information](/financial-information)
 
 ## Community Connections
+
+![The Pet Cross mobile clinic van parked at the Greccio office.](/photos/pet-cross-mobile-vet-van.webp)
 
 Greccio envisioned our Resident Resource Center to be a community asset, one that would be a hub of activity and resources for service offerings by nonprofits with related missions. With our expanded capacity, Greccio has partnered with numerous nonprofits, all of which are committed to improving our community; one household, one child, and one family at a time. Non-duplication of services and expansion of access to a variety of offerings at a single location is a model of effectiveness and efficiency. The Resident Resource Center leverages every donated dollar for the maximum benefit of our community residents.
 
@@ -75,7 +79,9 @@ In addition, we receive over $150.000 each year in financial donations from priv
 - Apartment Association of Southern Colorado
 - Art C Klein Construction
 - Kaiser Permanente
-- ###### $1,000-$4,999
+
+#### $1,000-$4,999
+
 - Tammy Apaydin and Chad Stevens
 - James Barry
 - Terry and Susan Darby
@@ -106,7 +112,9 @@ In addition, we receive over $150.000 each year in financial donations from priv
 - Pikes Peak Dream Homes Realty
 - Pikes Peak Kiwanis
 - Scott's Miracle-gro
-- ###### $500-$999
+
+#### $500-$999
+
 - Fran Amos
 - Mary Susan Costa
 - Kent Borges and Stephanie DiCenzo

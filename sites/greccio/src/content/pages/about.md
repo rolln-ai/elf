@@ -6,8 +6,6 @@ lead: Safe. Stable. Supportive.
 photo: /photos/staff-at-greccio-table.webp
 photoAlt: Six Greccio Housing staff members smiling behind a table draped with a Greccio Housing cloth.
 actions:
-  - label: Our Story
-    href: /our-story
   - label: What We Do
     href: /what-we-do
 ---

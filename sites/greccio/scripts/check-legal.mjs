@@ -14,7 +14,10 @@ const norm = (s) => s.replace(/&amp;/g, '&').replace(/&#39;|&#x27;|’/g, "'").r
 const text = (html) => norm(html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<(\/?)(a|em|b|i|strong|span)(\s[^>]*)?>/g, '').replace(/<[^>]+>/g, ' '));
 const crawl = norm(fs.readdirSync('docs/crawl').filter((f) => f.endsWith('.md')).map((f) => fs.readFileSync(`docs/crawl/${f}`, 'utf8').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_]{1,3}|^#{1,6} |^- /gm, '').replace(/\*\*/g, '')).join('\n'));
 const problems = [];
-const hab = [HABITABILITY.heading, HABITABILITY.english, HABITABILITY.spanish, HABITABILITY.listHeading, HABITABILITY.intro, HABITABILITY.a, HABITABILITY.b, ...HABITABILITY.items];
+const hab = [HABITABILITY.heading, HABITABILITY.english, HABITABILITY.spanish, HABITABILITY.listHeading, HABITABILITY.intro, HABITABILITY.a, HABITABILITY.b, ...HABITABILITY.items, HABITABILITY.c, HABITABILITY.formNote];
+// The whole list, through (XVI) and (c), as greccio.org has it (design review D3).
+const ROMAN = ['I', 'II', 'III', 'IV', 'VII', 'VIII', 'IX', 'X', 'XIII', 'XV', 'XVI'];
+if (HABITABILITY.items.map((i) => i.match(/^\(([IVX]+)\)/)?.[1]).join() !== ROMAN.join()) problems.push(`the Warranty of Habitability list must run ${ROMAN.join(', ')}, as greccio.org has it`);
 for (const s of [LAW, NOTICE_HEAD, NOTICE, COORDINATOR_HEAD, SCREENING, ...hab]) if (!crawl.includes(norm(s))) problems.push(`src/lib/legal.ts no longer matches greccio.org: "${s.slice(0, 90)}..."`);
 const page = (p) => text(fs.readFileSync(path.join(root, p === '/' ? 'index.html' : `${p}/index.html`), 'utf8'));
 const files = [];
@@ -28,6 +31,7 @@ const screened = fs.readdirSync('src/content/properties').filter((f) => /^screen
 if (!screened.includes('/villageatsolidrock')) problems.push('Village at Solid Rock must carry the screening notice (screening: true)');
 for (const p of screened) if (!page(p).includes(norm(SCREENING))) problems.push(`${p}: the screening notice is missing or changed`);
 const h = page('/habitabilityrequest');
+if (/continue on Greccio|rest of the list/i.test(h)) problems.push('/habitabilityrequest: the list is whole now; drop the note that sends readers elsewhere for the rest');
 for (const s of hab) if (!h.includes(norm(s))) problems.push(`/habitabilityrequest: missing or changed: "${s.slice(0, 70)}..."`);
 for (const p of problems) console.log(`check-legal: ${p}`);
 console.log(`check-legal: ${files.length} pages, ${screened.length} with the screening notice, ${problems.length} problem(s)`);

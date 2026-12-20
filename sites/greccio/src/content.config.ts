@@ -113,6 +113,8 @@ const pages = defineCollection({
     photoAlt: z.string().optional(),
     // The drawn neighborhood in the page head (Properties and What We Do only).
     art: z.boolean().default(false),
+    // The heading of the one row set on the sky field, as the page head is (Our Story's mission).
+    sky: z.string().optional(),
     actions: z.array(link).default([]),
   }).strict().refine((p) => !p.photo || p.photoAlt, 'a photo needs a description'),
 });

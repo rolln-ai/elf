@@ -36,14 +36,15 @@ const title = same ? `${d.title}, ${d.date.slice(0, 4)}` : d.title;
     {pages.length > 0 && (
       <>
         {transcript && <p class="text"><a href="#transcript">Read this newsletter as text</a></p>}
-        {!transcript && <p class="text small">This issue is shared as images.</p>}
+        {transcript && <p class="text small">Open an image to see it full size.</p>}
+        {!transcript && <p class="text small">This issue is shared as images. Open an image to see it full size.</p>}
         <div class="slices">{pages.map((p) => <Fragment set:html={p} />)}</div>
       </>
     )}
     {transcript && (
       <section class="transcript" id="transcript" aria-labelledby="transcript-h">
         <h2 id="transcript-h">The newsletter as text</h2>
-        <p class="small">Transcribed word for word from the newsletter images above, and checked against them twice{d.transcriptChecked && <> on {d.transcriptChecked}</>}: once by eye, and once word by word against a machine reading. Photos and logos are left out.</p>
+        <p class="small">This preview’s note: transcribed from the newsletter images above. Photos and logos are left out.</p>
         <Fragment set:html={transcript} />
       </section>
     )}

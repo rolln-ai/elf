@@ -1,5 +1,5 @@
 ---
-title: GRECCIO EXPANDS TO TELLER COUNTY!
+title: Greccio Expands to Teller County!
 date: '2023-08-02'
 category: news
 description: We are excited to announce that as of today, Greccio is managing the beautiful Valley View Apartments in Woodland Park!

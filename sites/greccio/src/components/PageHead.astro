@@ -4,6 +4,7 @@
 //   photo  a paper-edged photo at the right (first on phones)
 //   plain  the sky field alone
 // The first photo on a page also gets AVIF.
+import Go from './Go.astro';
 import { block, line } from '../lib/text';
 import { to } from '../lib/links';
 import { picture } from '../lib/photos';
@@ -28,7 +29,7 @@ const icon = (href: string) => (href.startsWith('tel:') ? 'phone' : href.startsW
       <slot />
       {actions.length > 0 && (
         <div class="actions">
-          {actions.map((a, i) => <a class={i === 0 ? 'button' : undefined} href={to(a.href, where)}>{icon(a.href) !== 'arrow' && <svg aria-hidden="true"><use href={`#${icon(a.href)}`}/></svg>}{a.label}{icon(a.href) === 'arrow' && <svg aria-hidden="true"><use href="#arrow"/></svg>}</a>)}
+          {actions.map((a, i) => <a class={i === 0 ? 'button' : undefined} href={to(a.href, where)}>{icon(a.href) !== 'arrow' && <svg aria-hidden="true"><use href={`#${icon(a.href)}`}/></svg>}{icon(a.href) === 'arrow' ? <Go label={a.label} /> : a.label}</a>)}
         </div>
       )}
     </div>

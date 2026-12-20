@@ -8,6 +8,8 @@ photoAlt: A four-story apartment building of white and gray siding on a corner, 
 ---
 ## Services
 
+![Two-story apartments with wooden balconies and stairs above a green lawn.](/photos/greccio-commercial-balconies-lawn-small.webp)
+
 - Quality 3rd party full-service Property Management for both not-for-profit and for-profit Owners of affordable apartments.
 - Support from Resident Resources provided by Greccio Housing for Residents of the units managed.
 - Comprehensive commercial real estate brokerage services for the broader Colorado Springs area providing buyers and sellers with market knowledge, current capitalization rates, and advice for sound investments decisions.
@@ -40,6 +42,8 @@ He also serves on the Board of Directors for Ithaka Housing, a Colorado Springs-
 Brian lives in Colorado Springs with his wife and family. His wife also has a background in housing, reflecting a shared commitment to the industry.
 
 ## Greccio Commercial Managed Properties
+
+![A row of gabled apartment rooftops with a rocky mountain behind.](/photos/greccio-commercial-gables-mountain-small.webp)
 
 ### East Hills
 

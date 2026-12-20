@@ -1,5 +1,5 @@
 ---
-title: 'COUNTDOWN TO COLORADO GIVES 2022: REASONS TO GIVE'
+title: 'Countdown to Colorado Gives 2022: Reasons to Give'
 date: '2022-11-09'
 updated: '2022-11-14'
 category: news

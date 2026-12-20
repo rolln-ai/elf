@@ -32,7 +32,7 @@ Farm Director T.J. McDaniel knows that successful farming depends on timing, pre
 
 A reliable tractor would make all these jobs easier and more efficient.
 
-We're planning for a Massey Ferguson M Series tractor with a front-end loader: a versatile, practical workhorse that can help T.J. tackle the many demands of running a productive farm.
+We're planning for a Massey Ferguson M Series tractor with a front-end loader—a versatile, practical workhorse that can help T.J. tackle the many demands of running a productive farm.
 
 With a dependable tractor, T.J. could get into the fields when work needs to happen, move materials, load pallets of freshly harvested produce, and help prepare our growing areas for future seasons. Its smaller, nimble size would also allow us to work more efficiently as we organize the farm into more intentional growing areas.
 
@@ -54,12 +54,12 @@ Our goal is to raise $50,000 for a tractor and the equipment needed to make it u
 
 Here's how you can help:
 
-- **$75** Help fuel the campaign. Every dollar adds momentum.
-- **$150** Put a little horsepower behind the mission.
-- **$250** Help us get into gear.
-- **$500** Put serious traction behind the campaign.
-- **$1,000** Become a Tractor Champion.
-- **$5,000** Help drive the campaign to the finish line.
+- $75 — Help fuel the campaign. Every dollar adds momentum.
+- $150 — Put a little horsepower behind the mission.
+- $250 — Help us get into gear.
+- $500 — Put serious traction behind the campaign.
+- $1,000 — Become a Tractor Champion.
+- $5,000 — Help drive the campaign to the finish line.
 
 Gifts of every size matter. When our community comes together, individual contributions add up to something powerful: the ability to grow and distribute more fresh food, more efficiently, for years to come.
 

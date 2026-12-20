@@ -1,12 +1,16 @@
 // Copy check (runs after `astro build`) on the text visitors see: page text,
 // alt, title, and meta/share text.
-//   1. No em dashes, spaced en dashes, or hyphens set as dashes ("word - word")
-//      anywhere, including in Greccio's
-//      own words (docs/copy-changes.md lists each one that was replaced).
+//   1. No hyphens set as dashes ("word - word") anywhere, CFTT's own words
+//      included (docs/copy-changes.md lists each one that was replaced). No em
+//      dashes or spaced en dashes either, except in CFTT's own sentences that
+//      have one: each such sentence is listed word for word, as a "dash: " line
+//      in docs/copy-check-ok.txt, and must also be in the crawl. A listed
+//      sentence that no page shows any more is a finding too, so the list
+//      stays exact.
 //   2. No run of three or more words in capitals in anything written for
 //      this site.
 //   3. List endings without a serial comma (", X and Y") in anything written
-//      for this site. Greccio's own sentences are skipped in 2 and 3: any
+//      for this site. CFTT's own sentences are skipped in 2 and 3: any
 //      sentence that appears in the crawl of their site (docs/crawl) stays as
 //      they wrote it. docs/copy-check-ok.txt holds hand-checked sentences that
 //      only look like a list.
@@ -19,12 +23,13 @@ const ent = (s) => s.replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replac
 // Compare on letters and digits only, so their sentences still match after the
 // dash and comma fixes.
 const flat = (t) => ent(t).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-// Greccio's own words: the crawl of greccio.org (link addresses dropped), and the
-// newsletter transcripts, which are their words read from the newsletter images.
+// CFTT's own words: the crawl of coloradofarmtotable.org (link addresses dropped).
 const crawlText = fs.readdirSync('docs/crawl', { recursive: true }).filter((f) => /\.md$/.test(f)).map((f) => fs.readFileSync(path.join('docs/crawl', f), 'utf8').replace(/\]\([^)]*\)/g, ']'));
-const transcripts = fs.readdirSync('src/content/posts').map((f) => fs.readFileSync(path.join('src/content/posts', f), 'utf8')).map((t) => (t.match(/^transcript: \|\n([\s\S]*?)\n(?=\S)/m)?.[1] ?? '').replace(/\]\([^)]*\)/g, ']'));
-const crawl = flat([...crawlText, ...transcripts].join('\n'));
-const ok = fs.existsSync('docs/copy-check-ok.txt') ? fs.readFileSync('docs/copy-check-ok.txt', 'utf8').split('\n').filter((l) => l && !l.startsWith('#')).map(flat) : [];
+const crawl = flat(crawlText.join('\n'));
+const okLines = fs.existsSync('docs/copy-check-ok.txt') ? fs.readFileSync('docs/copy-check-ok.txt', 'utf8').split('\n').filter((l) => l && !l.startsWith('#')) : [];
+const ok = okLines.filter((l) => !l.startsWith('dash: ')).map(flat);
+const keptDash = new Set(okLines.filter((l) => l.startsWith('dash: ')).map((l) => norm(l.slice(6))));
+const seenDash = new Set();
 const theirs = (sent) => { const f = flat(sent); return ok.includes(f) || (f.length > 12 && crawl.includes(f)); };
 const files = [];
 const walk = (d) => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) { if (!/^(admin|_astro|api)$/.test(f)) walk(p); } else if (p.endsWith('.html')) files.push(p); } };
@@ -37,6 +42,7 @@ const caps = /\b[A-Z]{2,}(?:[ ,]+[A-Z]{2,}){2,}\b/;
 // A hyphen with a space on either side, between words, is a dash. "4:30pm - 6:30pm"
 // counts too; "after-school", "3-18", and a list's own "- " do not.
 const DASH = /—|\s–|–\s|&mdash;|&#8212;|[^\s-]\s+-{1,2}\s+\S|[\p{L}\p{N}]--[\p{L}\p{N}]/u;
+const HYPHEN = /[^\s-]\s+-{1,2}\s+\S|[\p{L}\p{N}]--[\p{L}\p{N}]/u;
 for (const s of ['Teaching Artist - Substitute', 'a musician - then', '“one” - two', 'one — two', 'one – two', 'one -- two']) if (!DASH.test(s)) throw new Error(`copy-check should flag "${s}"`);
 for (const s of ['after-school', 'ages 3-18', 'September–May', '303-284-3639', '- a list', '3:00 PM–6:00 PM']) if (DASH.test(s)) throw new Error(`copy-check should allow "${s}"`);
 const problems = [];
@@ -45,7 +51,13 @@ for (const f of files) {
   const attrs = [...html.matchAll(/\s(?:alt|title|aria-label|content)="([^"]*)"/g)].map((m) => m[1]);
   const chunks = [...html.replace(/<(\/?)(a|em|b|i|abbr|strong|span)(\s[^>]*)?>/g, '').replace(/<[^>]+>/g, '\n').split('\n'), ...attrs].map((t) => norm(ent(t))).filter((t) => t.length > 3);
   for (const c of chunks) {
-    if (DASH.test(c)) problems.push([f, 'dash', c]);
+    if (DASH.test(c)) {
+      for (const sent of c.split(/(?<=[.!?])\s+/)) {
+        if (!DASH.test(sent)) continue;
+        if (HYPHEN.test(sent) || !keptDash.has(sent) || !(flat(sent).length > 12 && crawl.includes(flat(sent)))) problems.push([f, 'dash', sent]);
+        else seenDash.add(sent);
+      }
+    }
     // Capitals are judged by the run itself: their own run of capitals is in the crawl.
     if (caps.test(c) && !theirs(c) && !(c.match(new RegExp(caps, 'g')) ?? []).every((m) => crawl.includes(flat(m)))) problems.push([f, 'capitals', c]);
     for (const sent of c.split(/(?<=[.!?])\s+/)) {
@@ -57,7 +69,8 @@ for (const f of files) {
     }
   }
 }
+for (const k of keptDash) if (!seenDash.has(k)) problems.push(['docs/copy-check-ok.txt', 'kept dash no page shows', k]);
 const uniq = [...new Map(problems.map((p) => [p[1] + p[2], p])).values()];
-for (const [f, k, s] of uniq) console.log(`copy-check: ${k}: ${s.slice(0, 200)}  (${path.relative(root, f)})`);
+for (const [f, k, s] of uniq) console.log(`copy-check: ${k}: ${process.env.FULL ? s : s.slice(0, 200)}  (${path.relative(root, f)})`);
 console.log(`copy-check: ${files.length} pages, ${uniq.length} finding(s)`);
 process.exit(uniq.length ? 1 : 0);

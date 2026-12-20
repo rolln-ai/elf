@@ -7,7 +7,7 @@ tags: []
 
 Submitted by CFTT Volunteer Jillian Way
 
-While farming and gardening are obviously useful and essential endeavors and the grocery store presents a certain convenience, there are still many reasons to forage. One might enter the forest or meadow in hopes of obtaining treasures - fungi, crystals, wood, spring water, medicinal plants, or perhaps a colorful garnish for a seasonal dish. When it comes to wild plants, knowledge of local flora is your birthright and foraging is one method of exercising it.
+While farming and gardening are obviously useful and essential endeavors and the grocery store presents a certain convenience, there are still many reasons to forage. One might enter the forest or meadow in hopes of obtaining treasures: fungi, crystals, wood, spring water, medicinal plants, or perhaps a colorful garnish for a seasonal dish. When it comes to wild plants, knowledge of local flora is your birthright and foraging is one method of exercising it.
 
 Plants commonly foraged, studied, and cooked in other parts of America however, can be hard to find in the high country. Luckily, the mountain guardians of the Arkansas River Valley hold unique and rare plants that only grow at high elevations. Before grabbing your basket and knife, please remember the importance of employing ethical foraging guidelines in our fragile mountain ecosystems:
 
@@ -31,7 +31,7 @@ If you asked 100 herbalists to name their top 3 most beloved herbs, I’d wager 
 
 Achillea millefolium, contains achilleine; an alkaloid that reduces blood clotting time and speeds wound closure.
 
-Among a myriad of other actions, yarrow is also antibacterial. I like to brush my teeth with its leaves while camping for a refreshed mouth. There are no harvesting concerns with yarrow, but it is still important to encourage regrowth - cut stems back to just above a leaf node when the flower heads are mature and stiff, but before they turn brown. This umbel shaped white flower does have toxic look-alikes (such as poison hemlock) who grow in similar conditions, so this is an example of a plant you’ll want to know without question before even touching it. Getting to know yarrow means you have at least one quick and natural first aid remedy in your tool belt while out exploring nature.
+Among a myriad of other actions, yarrow is also antibacterial. I like to brush my teeth with its leaves while camping for a refreshed mouth. There are no harvesting concerns with yarrow, but it is still important to encourage regrowth: cut stems back to just above a leaf node when the flower heads are mature and stiff, but before they turn brown. This umbel shaped white flower does have toxic look-alikes (such as poison hemlock) who grow in similar conditions, so this is an example of a plant you’ll want to know without question before even touching it. Getting to know yarrow means you have at least one quick and natural first aid remedy in your tool belt while out exploring nature.
 
 Finally, my favorite trail snack, Campanula rotundifolia, the harebell. They can grow up to 12,000 feet, have a mildly sweet flavor, and have been used medicinally for everything from lung and heart problems to earaches. Harebells are not a significant food source, though they are a good source of vitamin C. They are delicate and best eaten fresh right off the stem. The next time you see them on trail and can recognize them 100%, I urge you to taste one! If you come upon a bountiful stand, collect some and use their periwinkle blooms as a garnish on just about anything.
 

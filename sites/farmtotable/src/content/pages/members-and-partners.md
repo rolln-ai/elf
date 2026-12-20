@@ -23,8 +23,8 @@ The collective generosity of Harvest Circle participants will expand our capacit
 
 ### The stark reality
 
-- 1 in 8 Coloradans face food insecurity: that’s more than 660,000 people
-- 1 in 7 Colorado children experience hunger: 180,000+ kids
+- 1 in 8 Coloradans face food insecurity—that’s more than 660,000 people
+- 1 in 7 Colorado children experience hunger—180,000+ kids
 - Every Colorado county has families struggling to afford food
 - Middle-income families struggle too: 22% earning $60-90K can’t afford enough food
 

@@ -22,3 +22,5 @@ const total = count(html);
 const header = count(part(/<header[\s\S]*?<\/header>/));
 const footer = count(part(/<footer[\s\S]*?<\/footer>/));
 console.log(`words on ${p}: ${total} (header ${header}, main ${total - header - footer}, footer with the preview note ${footer})`);
+// The home page stays under about 450 words (build task).
+if (!process.argv[2] && total > 450) { console.log('words: the home page is over 450 words'); process.exit(1); }

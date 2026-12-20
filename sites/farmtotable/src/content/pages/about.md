@@ -29,13 +29,13 @@ Engage youth and people of all ages in volunteer farming experiences to grow hig
 
 Currently 1 in 7 people in Colorado struggle with food insecurity. It is estimated that over 600,000 Coloradans don't know where their next meal will come from.
 
-Despite the large agricultural industry in Colorado and the many organizations dedicated to alleviating hunger, CFTT is the only non-profit organization combining a viable farming operation with an anti-hunger mission. Each active year, CFTT has raised and given away thousands of pounds of vegetables (cabbage, broccoli, sweet corn, acorn squash, and zucchini) grown exclusively for the hungry and food insecure in Colorado.
+Despite the large agricultural industry in Colorado and the many organizations dedicated to alleviating hunger, CFTT is the only non-profit organization combining a viable farming operation with an anti-hunger mission. Each active year, CFTT has raised and given away thousands of pounds of vegetables—cabbage, broccoli, sweet corn, acorn squash, and zucchini—grown exclusively for the hungry and food insecure in Colorado.
 
 The produce is then distributed at no cost to recipient organizations, or distribution partners; typically soup kitchens, churches, food banks, pantries and other aid-focused organizations serving at-risk populations across the state.
 
 These distribution partners then redistribute to the families and individuals who are the true recipients of our fresh produce.
 
-Distribution covers 8 Colorado counties including Chaffee County and 2 large regions: the Pike's Peak Region and Metro Denver Region.
+Distribution covers 8 Colorado counties including Chaffee County and 2 large regions— the Pike's Peak Region and Metro Denver Region.
 
 ![A white bin full of dark green acorn squash, with a field and a mountain behind.](/photos/acorn-squash-bin-mountains.webp)
 

@@ -11,7 +11,9 @@ Thomas J. McDaniel (TJ), farm manager and director, said it wouldn’t have been
 
 CFTT was founded in 1996 by Tony Madone, Jr. Its mission is to sustainably grow nutritious vegetables for donation to those in need of healthy food throughout Colorado. The yield this year included 39,756 pounds of cabbage, 38,800 pounds of broccoli, 15,173 pounds of winter squash, and 5,270 pounds of summer squash, totaling 98,999 pounds. CFTT works closely with 24 distribution partners in nine counties throughout Colorado including Chaffee, Custer, Denver, Fremont, Lake, Montrose, Park, San Luis Valley, and Summit counties.
 
-> "The produce donated by Colorado Farm to Table has significantly improved the health and well-being of the older adults. Access to fresh, nutritious vegetables has helped reduce health risks associated with poor diets while also promoting a sense of dignity and community among our participants.”  -  Aubrey Tamietti, AVHH Coordinator.
+> "The produce donated by Colorado Farm to Table has significantly improved the health and well-being of the older adults. Access to fresh, nutritious vegetables has helped reduce health risks associated with poor diets while also promoting a sense of dignity and community among our participants.”
+>
+> Aubrey Tamietti, AVHH Coordinator.
 
 One of those distribution partners is Ark Valley Helping Hands (AVHH), a program of Chaffee County Public Health. “The produce donated by Colorado Farm to Table has significantly improved the health and well-being of the older adults. Many of these individuals we serve are on a limited income and often have a hard time getting to a grocery store so are experiencing food insecurity. Access to fresh, nutritious vegetables has helped reduce health risks associated with poor diets while also promoting a sense of dignity and community among our participants. The folks who have received these produce donations have been so grateful and love the visit from the volunteer dropping off the produce,” said Aubrey Tamietti, AVHH Coordinator.
 

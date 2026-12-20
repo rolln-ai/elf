@@ -18,7 +18,7 @@ Click the dates below to sign up to volunteer to harvest squash this week:
 
 Glean Into CFTT!
 
-On Saturday September, 21 from 9:30am to 2:00pm, we’re opening the gates to the farm for gleaning of cabbage, broccoli, corn & squash - free to all!
+On Saturday September, 21 from 9:30am to 2:00pm, we’re opening the gates to the farm for gleaning of cabbage, broccoli, corn & squash: free to all!
 
 - Stock up on veggies to blanch & freeze
 

@@ -1,9 +1,10 @@
 // Lists every heading, link, and button label on the built site that is not in
-// the crawl of greccio.org (docs/crawl) or the 2026 newsletter transcripts, so no
-// one else's words stand in for Greccio's. Phone numbers, email addresses, dates,
+// the crawl of coloradofarmtotable.org (docs/crawl, with the link and menu
+// words in docs/crawl/_links.json), so no one else's words
+// stand in for CFTT's. Phone numbers, email addresses, dates,
 // and names are data, not labels. docs/labels-ok.txt holds the few working labels
-// a visitor needs that Greccio's site has no words for, each with its reason.
-// Part of "pnpm build". Once Greccio writes a heading of its own in the editor, the
+// a visitor needs that CFTT's site has no words for, each with its reason.
+// Part of "pnpm build". Once CFTT writes a heading of its own in the editor, the
 // old crawl won't have it: take this check out of the build at cutover (HANDOFF.md).
 //   node scripts/check-labels.mjs            (exit 1 on any finding)
 import fs from 'node:fs';
@@ -11,21 +12,19 @@ import path from 'node:path';
 const root = fs.existsSync('.vercel/output/static') ? '.vercel/output/static' : 'dist/client';
 const ent = (s) => s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"');
 const flat = (s) => ent(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9áéíóúñ$]+/g, ' ').trim();
-const posts = fs.readdirSync('src/content/posts').map((f) => fs.readFileSync(`src/content/posts/${f}`, 'utf8'));
-const transcripts = posts.map((t) => t.match(/^transcript: \|\n([\s\S]*?)\n(?=\S)/m)?.[1] ?? '');
-const crawl = ` ${flat([...fs.readdirSync('docs/crawl', { recursive: true }).filter((f) => f.endsWith('.md')).map((f) => fs.readFileSync(`docs/crawl/${f}`, 'utf8').replace(/\]\([^)]*\)/g, '] ')), ...transcripts].join('\n'))} `;
+const crawl = ` ${flat([...fs.readdirSync('docs/crawl', { recursive: true }).filter((f) => f.endsWith('.md')).map((f) => fs.readFileSync(`docs/crawl/${f}`, 'utf8').replace(/\]\([^)]*\)/g, '] ')), ...Object.values(JSON.parse(fs.readFileSync('docs/crawl/_links.json', 'utf8'))).flat().map((l) => l.text)].join('\n'))} `;
 // docs/words-ok.txt holds the prose lines check-words.mjs allows; a link or heading may carry one.
 const ok = new Set(['docs/labels-ok.txt', 'docs/words-ok.txt'].flatMap((f) => fs.readFileSync(f, 'utf8').split('\n')).filter((l) => l && !l.startsWith('#')).map((l) => flat(l.slice(0, l.lastIndexOf(' | ')).replace(/^#+ /, ''))));
 const field = (dir, key) => fs.readdirSync(`src/content/${dir}`).map((f) => fs.readFileSync(`src/content/${dir}/${f}`, 'utf8').match(new RegExp(`^${key}: ['"]?(.*?)['"]?$`, 'm'))?.[1]).filter(Boolean).map(flat);
-const titles = [...field('events', 'title'), ...field('posts', 'title'), ...field('properties', 'name')];
+const titles = [...field('events', 'title'), ...field('posts', 'title'), ...field('articles', 'title')];
+const people = fs.readdirSync('src/content/team').map((f) => fs.readFileSync(`src/content/team/${f}`, 'utf8').match(/^name: ['"]?(.*?)['"]?$/m)?.[1]).filter(Boolean).map(flat);
 const strip = (s) => s.replace(/<span class="sr">[\s\S]*?<\/span>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 // A name with its role, or a room with its size, is two labels set in one heading or link: each part is checked alone.
 const parts = (s) => s.replace(/<span class="sr">[\s\S]*?<\/span>/g, '').replace(/<span class="nb">([^<]*)<\/span>/g, '$1').split(/<\/?(?:span|p|h[1-6]|small|div|a)\b[^>]*>/).map(strip).filter(Boolean);
 // Event titles, places, people, dates, amounts, phones, and emails are data, not labels.
-const people = [];
 const data = (s) => people.includes(flat(s)) || /@|^(Call )?[\d() .-]+( to register)?$/.test(s) || /^([A-Z][a-z]+day, )?[A-Z][a-z]+ \d/.test(s) || /^(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day, \d/.test(ent(s)) || /^(\d{1,2}:\d{2}|noon)( [ap]m)? to (\d{1,2}:\d{2}|noon)( [ap]m)?$/.test(ent(s)) || titles.includes(flat(s));
 const fine = (s) => data(s) || ok.has(flat(s)) || crawl.includes(` ${flat(s)} `) || lead(s);
-// Greccio's own lead-in with a phone number after it ("Office Phone: 719-445-3790") is the lead-in's label and the number's data.
+// CFTT's own lead-in with a phone number after it ("Office Phone: 719-445-3790") is the lead-in's label and the number's data.
 const lead = (s) => { const m = /^(.+?:)\s*\(?\d{3}\)?[ .-]\d{3}[.-]\d{4}$/.exec(s); return !!m && fine(m[1]); };
 // A label that joins two ("Free class · Garden Room"), or a line of sentences, passes when each piece does.
 const pieces = (s) => ent(s).split(/ · |(?<=[.!?])\s+(?=[A-Z])/).every(fine);
@@ -33,7 +32,7 @@ const found = new Map();
 let n = 0;
 for (const f of fs.readdirSync(root, { recursive: true }).filter((f) => f.endsWith('.html') && !f.startsWith('admin'))) {
   // The preview note is ours, and says so.
-  const html = fs.readFileSync(path.join(root, f), 'utf8').match(/<body[\s\S]*<\/body>/)[0].replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<div class="credit">[\s\S]*?<\/div>/, '').replace(/<script[\s\S]*?<\/script>/g, '');
+  const html = fs.readFileSync(path.join(root, f), 'utf8').match(/<body[\s\S]*<\/body>/)[0].replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<div class="preview">[\s\S]*?<\/div>/, '').replace(/<script[\s\S]*?<\/script>/g, '');
   const items = [...html.matchAll(/<(h[1-6]|dt|a|button|summary|figcaption)\b[^>]*>([\s\S]*?)<\/\1>/g)].flatMap((m) => parts(m[2]));
   for (const s of items) {
     if (!s) continue;
@@ -44,5 +43,5 @@ for (const f of fs.readdirSync(root, { recursive: true }).filter((f) => f.endsWi
   }
 }
 for (const [s, where] of found) console.log(`check-labels: "${s}" is not in the crawl (${[...where].slice(0, 3).join(', ')}${where.size > 3 ? `, and ${where.size - 3} more` : ''})`);
-console.log(`check-labels: ${n} headings and labels, ${found.size} not in Greccio's words and not in docs/labels-ok.txt`);
+console.log(`check-labels: ${n} headings and labels, ${found.size} not in CFTT's words and not in docs/labels-ok.txt`);
 process.exit(found.size ? 1 : 0);

@@ -29,7 +29,7 @@ Supplies: (for a household size of 1-4 people producing scraps):
 
 Setting Up Your Vermicompost Ecosystem
 
-- First and foremost, look for an indoor place that will be in the dark most of the time.  Perhaps under your sink. The temperature needs to stay between 55F - 85F
+- First and foremost, look for an indoor place that will be in the dark most of the time.  Perhaps under your sink. The temperature needs to stay between 55F to 85F
 
 - Gather your supplies
 

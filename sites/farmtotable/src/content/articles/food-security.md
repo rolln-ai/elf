@@ -16,7 +16,7 @@ A Farmer’s Tan Practically Screams You Love Your Community!
 
 Lend a hand and rock those work boots. Helping out on the farm reduces food scarcity and disease for our neighbors in need. Can you help? Sign up for a shift today. Click here to volunteer
 
-Our farm truly relies on donations, sponsors, distribution partners, momma nature, and most importantly - an awesome team of volunteers.  This year, Farmer TJ is managing the farm without an assistant, so help from volunteers in and out of the greenhouse and during harvest season is more crucial than ever.
+Our farm truly relies on donations, sponsors, distribution partners, momma nature, and most importantly: an awesome team of volunteers.  This year, Farmer TJ is managing the farm without an assistant, so help from volunteers in and out of the greenhouse and during harvest season is more crucial than ever.
 
 In 2022, 52 thousand pounds of vegetables have been given away this year to 24 distribution partners in eight different counties.  To meet increased demand and production targets, we need volunteers to help plant, hoe, weed, and harvest.
 

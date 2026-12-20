@@ -33,5 +33,6 @@ Event Details:
 
 - Time: 5:00 PM to 9:00 PM
 
-- Location: Chaffee County Fairgrounds - 10165 CR 120, Salida, CO
+- Location: Chaffee County Fairgrounds  
+  10165 CR 120, Salida, CO
 

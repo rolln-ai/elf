@@ -25,7 +25,7 @@ body, regulating our mood and blood sugar levels. Depletion of this nutrient can
 cabbage in your diet, we can have better days and healthier futures.
 
 Pro Tip: Best ways to easily prepare cabbage without losing all the nutrients during the process:
-  1) Freshly harvested and raw - thinly slice and let it rest for 10 minutes to allow the full flavor to pop, then just add it to your favorite dish with a splash of vinegar or some mustard.
+  1) Freshly harvested and raw: thinly slice and let it rest for 10 minutes to allow the full flavor to pop, then just add it to your favorite dish with a splash of vinegar or some mustard.
   2) Steam it for about five minutes to enhance and preserve all its benefits. Enjoy topped with some toasted sesame oil and a dash of sea salt.
 
 ![A white bin full of dark green acorn squash, with a field and a mountain behind.](/photos/acorn-squash-bin-mountains.webp)

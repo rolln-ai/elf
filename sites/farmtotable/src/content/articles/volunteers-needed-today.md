@@ -3,6 +3,7 @@ title: "Volunteers Needed on the Farm"
 kind: "article"
 issue: "/june-15-2023"
 note: "From June 2023. These shifts have passed, and the sign-up links are gone."
+noteLink: { label: "How to Volunteer with CFTT", href: "/volunteer" }
 ---
 
 The times for each shift are 7:50 AM to 11 AM. 10 volunteers are needed each day.

@@ -1,7 +1,8 @@
 ---
 // Every page of CFTT's words (src/content/pages) and every kept one-off Wix
 // page (src/content/articles: newsletter articles, issue contents, and
-// committee pages), each at its old address.
+// committee pages), each at its old address. An out-of-date article's dated
+// note is its lede, at body size, with where to go instead (design review D12).
 import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
@@ -23,7 +24,7 @@ const where = a.kind === 'page' ? `pages/${a.e.id}.md` : `articles/${a.e.id}.md`
   <Base title={a.e.data.title} description={a.e.data.description || brief(a.e.body ?? '')}>
     <PageHead lang={a.e.data.lang} altLang={a.e.data.altLang} heading={a.e.data.heading ?? a.e.data.title} ground={a.e.data.ground} split={a.e.data.split} lede={a.e.data.lede} photo={a.e.data.photo} photoAlt={a.e.data.photoAlt} position={a.e.data.position} actions={a.e.data.actions} where={where} />
     {((a.e.body ?? '').trim() || a.e.data.fixed) && (
-      <div class="body on-paper" lang={a.e.data.lang === 'en' ? undefined : a.e.data.lang}>
+      <div class:list={['body', 'on-paper', `page-${a.e.id}`]} lang={a.e.data.lang === 'en' ? undefined : a.e.data.lang}>
         <div class="wrap grid">
           {(a.e.body ?? '').trim() && <Rows body={a.e.body ?? ''} where={where} altLang={a.e.data.altLang && a.e.data.altLang !== a.e.data.lang ? a.e.data.altLang : undefined} />}
           {a.e.data.fixed && (
@@ -37,12 +38,11 @@ const where = a.kind === 'page' ? `pages/${a.e.id}.md` : `articles/${a.e.id}.md`
   </Base>
 ) : (
   <Base title={a.e.data.title} description={a.e.data.description || brief(a.e.body ?? '') || a.e.data.title}>
-    <PageHead heading={a.e.data.heading ?? a.e.data.title} ground="corn" photo={a.e.data.photo} photoAlt={a.e.data.photoAlt} where={where} />
+    <PageHead heading={a.e.data.heading ?? a.e.data.title} ground="corn" lede={a.e.data.note || undefined} note={!!a.e.data.note} actions={a.e.data.noteLink ? [a.e.data.noteLink] : []} photo={a.e.data.photo} photoAlt={a.e.data.photoAlt} where={where} />
     <div class="body on-paper">
       <div class="wrap grid">
-        {(a.e.data.note || issue || a.e.data.kind === 'committee') && (
+        {(issue || a.e.data.kind === 'committee') && (
           <p class="kicker">
-            {a.e.data.note && <span>{a.e.data.note} </span>}
             {issue && <a href={`/${issue.id}`}>{issue.data.title}</a>}
             {a.e.data.kind === 'committee' && <a href="/committee-members">Committee Members</a>}
           </p>

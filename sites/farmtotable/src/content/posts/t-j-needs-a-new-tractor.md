@@ -5,7 +5,12 @@ updated: "2026-11-12"
 categories: ["colorado-gives"]
 tags: ["colorado-farm-to-table","colorado-gives-day","donations-fundraising","massey-ferguson-m-series","tj-mcdaniel"]
 campaign: true
+cover: "/photos/farmer-on-old-red-tractor.webp"
+coverAlt: "A man at the wheel of an old red tractor under a deep blue sky, with snowy peaks low behind."
+coverPosition: "50% 28%"
 ---
+
+![T.J. McDaniel, in sunglasses, a plaid shirt, and a cap, smiles as he crouches among the broccoli.](/photos/tj-crouching-in-broccoli.webp)
 
 From T.J. McDaniel  
 Farm Manager

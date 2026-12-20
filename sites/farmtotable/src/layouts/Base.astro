@@ -15,16 +15,18 @@ interface Props {
   ld?: Record<string, unknown>[];
   /** The share card's name in share.json, when it isn't the page's own. */
   card?: string;
+  /** A share card of the page's own (a post's cover, cut by scripts/og.mjs). */
+  image?: { file: string; alt: string };
 }
 const { title, description, noindex = false, noCanonical = false, home = false, ld = [] } = Astro.props;
 const path = Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/(.)\/$/, '$1') || '/';
-const named = [`${title} | ${site.name}`, `${title} | ${site.short}`].find((t) => t.length <= 64) ?? title;
-const fullTitle = home ? `${title} | ${site.name}` : named;
+// Every tab title ends the same way (design review D21).
+const fullTitle = title.endsWith(site.name) ? title : `${title} | ${site.name}`;
 const canonical = new URL(path, Astro.site).href;
 const cards = share.cards as Record<string, { file: string; alt: string }>;
 const pages = share.pages as Record<string, string>;
 const prefix = Object.keys(pages).filter((p) => p.endsWith('/*') && path.startsWith(p.slice(0, -1))).sort((a, b) => b.length - a.length)[0];
-const card = cards[Astro.props.card ?? pages[path] ?? (prefix ? pages[prefix] : 'default')] ?? cards.default;
+const card = Astro.props.image ?? cards[Astro.props.card ?? pages[path] ?? (prefix ? pages[prefix] : 'default')] ?? cards.default;
 const og = new URL(`/${card.file}`, Astro.site).href;
 // Everything here is also on the page: the name, mailing address, phone, and email in the footer.
 const org = {

@@ -56,6 +56,7 @@ const posts = defineCollection({
     description: z.string().default(''),
     cover: photo.optional(),
     coverAlt: z.string().optional(),
+    coverPosition: z.string().regex(/^\d{1,3}% \d{1,3}%$/, 'a position like 50% 30%').optional(),
     // Show the tractor campaign's Donate Now block after the text.
     campaign: z.boolean().default(false),
   }).strict().refine((p) => !p.cover || p.coverAlt, 'a cover photo needs a description'),
@@ -76,6 +77,8 @@ const articles = defineCollection({
     description: z.string().default(''),
     // A plain line at the top for a page that is out of date.
     note: z.string().default(''),
+    // Where to go instead, linked under the note (a page's own heading as the words).
+    noteLink: link.optional(),
     photo: photo.optional(),
     photoAlt: z.string().optional(),
     // An issue's contents, in its order, as CFTT's buttons named them.

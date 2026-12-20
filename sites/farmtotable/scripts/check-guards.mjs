@@ -160,7 +160,9 @@ assert.throws(() => md('https://evil.example/'), /must be/);
 assert.throws(() => md('Look: ![x](https://evil.example/x.png)'), /paragraph of its own/);
 assert.equal(line('Call 719-207-2209.', 'test'), 'Call <a class="tel" href="tel:+17192072209">719-207-2209</a>.');
 assert.equal(line('Call (719) 207-2209.', 'test'), 'Call <a class="tel" href="tel:+17192072209">(719) 207-2209</a>.');
-assert.equal(line('[Donate](pinned:donate "button")', 'test'), `<a class="button" href="${D}">Donate</a>`);
+// A button that leaves the site carries the arrow, as in a page head (D15); one to a page here does not.
+assert.equal(line('[Donate](pinned:donate "button")', 'test'), `<a class="button" href="${D}">Donate <svg aria-hidden="true"><use href="#out" /></svg></a>`);
+assert.equal(line('[Volunteer](/volunteer "button")', 'test'), '<a class="button" href="/volunteer">Volunteer</a>');
 assert.equal(line('[Apply Here](pinned:volunteer)', 'test'), `<a href="${V}">Apply Here</a>`);
 assert.equal(line('Visit www.coloradofarmtotable.org today.', 'test'), 'Visit www.coloradofarmtotable.org today.', 'the site’s own address in the words stays text');
 assert.equal(line('Visit www.themountainmail.com today.', 'test'), 'Visit <a href="https://www.themountainmail.com">www.themountainmail.com</a> today.', 'a bare www address is linked over https');

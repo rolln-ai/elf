@@ -2,17 +2,20 @@
 // A page's body, section by section (src/lib/md.ts). A section with a photo is
 // a story row: six columns of photo, five of copy, turning sides as they go.
 // A section with no photo is prose at a 65ch measure. More than one photo
-// sets the rest in a strip under the row.
+// sets the rest in a strip under the row. No photo is shown wider than its
+// file: a photo under 800 px takes a four-column slot (design review D14), and
+// on a wide screen prose sits on the grid's middle eight columns (D5).
 import { sections } from '../lib/md';
 interface Props { body: string; where: string; altLang?: string }
 const { body, where, altLang } = Astro.props;
 const parts = await sections(body, where);
 let turn = 0;
-const rows = parts.map((s) => ({ ...s, flip: s.figures.length > 0 && turn++ % 2 === 1 }));
+const rows = parts.map((s) => ({ ...s, flip: s.figures.length > 0 && turn++ % 2 === 1, small: s.figures.length > 0 && s.figures[0].width < 800 }));
+const cap = (w: number) => `max-width:${w}px`;
 ---
 {rows.map((s) => s.figures.length ? (
-  <section class:list={['row', { flip: s.flip }]} aria-labelledby={s.id}>
-    <figure class="row-shot">
+  <section class:list={['row', { flip: s.flip, small: s.small }]} aria-labelledby={s.id}>
+    <figure class="row-shot" style={cap(s.figures[0].width)}>
       <div class="frame" lang={altLang} set:html={s.figures[0].html} />
       {s.figures[0].caption && <figcaption set:html={s.figures[0].caption} />}
     </figure>
@@ -22,12 +25,12 @@ const rows = parts.map((s) => ({ ...s, flip: s.figures.length > 0 && turn++ % 2 
     </div>
     {s.figures.length > 1 && (
       <div class="strip">
-        {s.figures.slice(1).map((f) => <figure><div class="frame" lang={altLang} set:html={f.html} />{f.caption && <figcaption set:html={f.caption} />}</figure>)}
+        {s.figures.slice(1).map((f) => <figure style={cap(f.width)}><div class="frame" lang={altLang} set:html={f.html} />{f.caption && <figcaption set:html={f.caption} />}</figure>)}
       </div>
     )}
   </section>
 ) : (
-  <section class="prose" aria-labelledby={s.heading ? s.id : undefined}>
+  <section class="prose flow" aria-labelledby={s.heading ? s.id : undefined}>
     {s.heading && <h2 id={s.id} set:html={s.heading} />}
     <Fragment set:html={s.html} />
   </section>

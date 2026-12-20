@@ -51,7 +51,8 @@ export function reader(where: string, bare = false) {
         if (!rules.page(href)) throw new Error(`${where}: the link to ${JSON.stringify(href)} ${say('page')}.`);
         linked++; const words = this.parser.parseInline(tokens); linked--;
         const to = esc(resolve(href));
-        return title === 'button' ? `<a class="button" href="${to}">${words}</a>` : `<a href="${to}">${words}</a>`;
+        // A button that leaves the site carries the concept's arrow, as in a page head (design review D15).
+        return title === 'button' ? `<a class="button" href="${to}">${words}${/^https:/.test(to) ? ' <svg aria-hidden="true"><use href="#out" /></svg>' : ''}</a>` : `<a href="${to}">${words}</a>`;
       },
       // A link alone on its line is a target, not a word in a sentence: it gets the full 48px.
       paragraph({ tokens }) {

@@ -63,7 +63,7 @@ Here's how you can help:
 
 Gifts of every size matter. When our community comes together, individual contributions add up to something powerful: the ability to grow and distribute more fresh food, more efficiently, for years to come.
 
-[Donate Now](pinned:campaign)
+[Donate Now](pinned:campaign "button")
 
 ## Help Us Grow a Stronger Future
 

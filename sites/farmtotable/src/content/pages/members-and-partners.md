@@ -13,6 +13,8 @@ actions:
 
 ## Harvest Circle: the unified vision
 
+![The Harvest Circle mark.](/photos/harvest-circle-logo.png)
+
 Colorado Farm to Table is a volunteer-powered nonprofit farm in Salida that grows fresh produce for distribution to food banks throughout Colorado.
 
 Every row we plant feeds neighbors in need. Harvest Circle will help further advance our mission to deliver fresh vegetables to families across Colorado who struggle with food insecurity.

@@ -11,6 +11,7 @@ import { catLabel, tagLabel, movedTags } from '../../lib/posts';
 import { brief } from '../../lib/md';
 import { site } from '../../lib/site';
 import campaign from '../../content/settings/campaign.json';
+import { photo } from '../../lib/photos';
 export async function getStaticPaths() {
   return (await getCollection('posts')).map((p) => ({ params: { slug: p.id }, props: { post: p } }));
 }
@@ -18,9 +19,11 @@ const { post } = Astro.props;
 const d = post.data;
 const where = `posts/${post.id}.md`;
 const ownTags = d.tags.filter((t) => !movedTags.has(t));
+// A cover 1,200 px or wider is the post's own share card (scripts/og.mjs; D21).
+const image = d.cover && photo(d.cover, where).width >= 1200 ? { file: `og/post-${post.id}.jpg`, alt: d.coverAlt ?? '' } : undefined;
 ---
-<Base title={d.title} description={d.description || brief(post.body ?? '')} ld={[{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, datePublished: d.date, ...(d.updated ? { dateModified: d.updated } : {}), author: { '@type': 'Organization', name: d.author }, publisher: { '@id': new URL('/#org', Astro.site).href } }]}>
-  <PageHead heading={d.title} photo={d.cover} photoAlt={d.coverAlt} where={where} />
+<Base title={d.title} image={image} description={d.description || brief(post.body ?? '')} ld={[{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, datePublished: d.date, ...(d.updated ? { dateModified: d.updated } : {}), author: { '@type': 'Organization', name: d.author }, publisher: { '@id': new URL('/#org', Astro.site).href } }]}>
+  <PageHead heading={d.title} photo={d.cover} photoAlt={d.coverAlt} position={d.coverPosition} where={where} />
   <div class="body on-paper">
     <div class="wrap grid">
       <p class="kicker">

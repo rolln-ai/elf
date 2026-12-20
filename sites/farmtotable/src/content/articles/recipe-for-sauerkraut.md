@@ -8,29 +8,22 @@ issue: "/october-2-2023"
 
 Recipe Ingredients:
 
-• ½ Cabbage (red or green or a mix of both)
-
-• Salt, 2 -3 % of cabbage weight
+- ½ Cabbage (red or green or a mix of both)
+- Salt, 2 -3 % of cabbage weight
 
 Optional Spice Additions:
 
-• Caraway seeds, garlic, allspice, black pepper, chili flakes, cumin, turmeric, mustard seeds
+- Caraway seeds, garlic, allspice, black pepper, chili flakes, cumin, turmeric, mustard seeds
 
 Materials:
 
-• Wide mouth quart mason jar with lid
-
-• Cutting board
-
-• Knife
-
-• Large bowl
-
-• Food Grade pH strips
-
-• Clean paper towels/cheesecloth (optional)
-
-• Rubber band (optional)
+- Wide mouth quart mason jar with lid
+- Cutting board
+- Knife
+- Large bowl
+- Food Grade pH strips
+- Clean paper towels/cheesecloth (optional)
+- Rubber band (optional)
 
 Procedure:
 

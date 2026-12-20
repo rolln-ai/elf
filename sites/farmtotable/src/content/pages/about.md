@@ -11,6 +11,8 @@ position: "50% 60%"
 
 In 1996,  career farmer Tony Madone, Jr., started a two-acre garden plot in Salida, Colorado and donated all of the produce to the hungry. His commitment would eventually grow into what is Colorado Farm to Table (CFTT) which officially became a registered 501c3 nonprofit organization in 2006. With a mission to grow, harvest, and distribute fresh produce at no cost to food banks, soup kitchens, and pantries, CFFT serves families in need across Colorado with access to fresh, nourishing food.
 
+![Rows of young corn with mountains behind.](/photos/young-corn-rows-mountains.webp)
+
 ## Vision
 
 Sustain a mission farm rooted in stewardship, community and compassion for the hungry, where every Coloradan in need has equitable access to fresh, nutritious Colorado grown produce.

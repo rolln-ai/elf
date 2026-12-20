@@ -1,6 +1,8 @@
 ---
 // Newsletter Articles: every kept issue, newest first, each with its
-// articles under it, as a ruled index (the blog's own layout, by issue).
+// articles under it, as a ruled index (the blog's own layout, by issue). The
+// issue's date sits in the left column in sentence case, and "More" is an
+// ordinary heading, not an Anton title (design review D16).
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { getCollection } from 'astro:content';
@@ -15,13 +17,13 @@ const loose = all.filter((a) => a.data.kind === 'article' && !a.data.issue).sort
   <div class="body on-paper">
     <div class="wrap grid">
       {issues.map((i) => (
-        <section class="index" aria-labelledby={i.id}>
+        <section class="index issue" aria-labelledby={i.id}>
           <h2 id={i.id}><a href={`/${i.id}`}><time datetime={i.data.date}>{longDate(i.data.date ?? '')}</time></a></h2>
           <ol>{i.data.contents.map((c) => <li class="plain"><a href={c.href}>{titles.get(c.href) ?? c.label}</a></li>)}</ol>
         </section>
       ))}
       {loose.length > 0 && (
-        <section class="index" aria-labelledby="more">
+        <section class="index issue" aria-labelledby="more">
           <h2 id="more">More</h2>
           <ol>{loose.map((a) => <li class="plain"><a href={`/${a.id}`}>{a.data.title}</a></li>)}</ol>
         </section>

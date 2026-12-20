@@ -1,0 +1,281 @@
+/* Colorado Farm to Table, concept "More" (opus-alt).
+   One idea: the tagline Grow More. Give More. Feed More. set as wide as the page,
+   one word to a chapter, each chapter on its own seal color. */
+
+:root {
+  /* Role tokens: one color, one job. Contrast pairs are listed in README.md. */
+  --ground: #F0E4D8;        /* Cream: page ground, Feed chapter */
+  --ink: #0D2120;           /* text on Cream and Yellow Corn */
+  --red-dirt: #923A22;      /* hero band, Feed heading, Feed button */
+  --teal: #285A5B;          /* Grow chapter ground */
+  --corn: #E69805;          /* Donate fill, Give chapter ground, Grow heading */
+  --on-dark: #F0E4D8;       /* Cream text on Red Dirt and teal */
+  --footer: #0D2120;        /* footer ground */
+  --focus: #0D2120;
+
+  --pad: clamp(20px, 4.45vw, 64px);
+  --gap: clamp(16px, 2.25vw, 32px);
+  --max: 1312px;
+  --section: clamp(4.5rem, 9vw, 8.5rem);
+
+  --display: "Archivo", "Arial Black", sans-serif;
+  --text: "Wix Madefor Text", "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 1.25rem;          /* 20px desktop */
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+@media (max-width: 760px) { body { font-size: 1.125rem; } } /* 18px phones */
+
+img { display: block; max-width: 100%; height: auto; }
+p { margin: 0 0 1em; }
+h1, h2, h3 { margin: 0; font-family: var(--display); overflow-wrap: normal; }
+
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+.skip {
+  position: absolute; left: 12px; top: -80px; z-index: 50;
+  background: var(--ink); color: var(--ground); padding: 12px 16px; font-weight: 700;
+}
+.skip:focus { top: 12px; }
+
+/* One container, one twelve-column grid, everywhere. */
+.wrap {
+  width: min(100% - 2 * var(--pad), var(--max));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+.wrap > * { grid-column: 1 / -1; }
+@media (max-width: 760px) {
+  .wrap { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Buttons and links */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 1.5rem;
+  font-family: var(--display); font-weight: 800; font-stretch: 112%;
+  font-size: 1.125rem; letter-spacing: 0.01em;
+  text-decoration: none; border-radius: 4px;
+  border: 2px solid transparent;
+}
+.btn-corn { background: var(--corn); color: var(--ink); }
+.btn-ink  { background: var(--ink); color: var(--corn); }
+.btn-red  { background: var(--red-dirt); color: var(--on-dark); }
+.btn:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.site .btn-corn { border-color: var(--ink); }
+.text-link {
+  display: inline-flex; align-items: center; min-height: 48px;
+  font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px;
+}
+.text-link:hover { text-decoration-thickness: 4px; }
+
+/* Header */
+.site {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--ground);
+  border-bottom: 2px solid var(--ink);
+}
+.site-row { align-items: center; min-height: 76px; }
+.brand {
+  grid-column: 1 / span 4;
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none;
+}
+.brand img { width: 58px; height: auto; }
+.brand-name {
+  font-family: var(--display); font-weight: 800; font-stretch: 118%;
+  font-size: 1.05rem; line-height: 1.1; max-width: 13ch;
+}
+.nav { grid-column: 5 / span 5; justify-self: end; }
+.nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(12px, 2vw, 28px); }
+.nav a {
+  display: inline-flex; align-items: center; min-height: 48px;
+  text-decoration: none; font-weight: 600; font-size: 1.0625rem;
+}
+.nav a:hover { text-decoration: underline; }
+.actions {
+  grid-column: 10 / -1; justify-self: end;
+  display: flex; align-items: center; gap: 20px;
+}
+.actions .text-link { font-size: 1.0625rem; }
+
+@media (max-width: 1100px) {
+  .nav { display: none; }
+  .brand { grid-column: 1 / span 6; }
+  .actions { grid-column: 7 / -1; }
+}
+@media (max-width: 760px) {
+  .site-row { min-height: 64px; }
+  .brand { grid-column: 1 / span 1; }
+  .brand img { width: 48px; }
+  .brand-name { display: none; }
+  .actions { grid-column: 2 / -1; gap: 16px; }
+  .actions .btn { min-height: 48px; padding: 0 1.15rem; }
+}
+
+/* Full-bleed photos */
+.bleed { margin: 0; }
+.bleed img {
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  object-position: 50% var(--fy, 50%);
+}
+@media (max-width: 760px) {
+  .bleed img { aspect-ratio: 4 / 3; }
+}
+
+/* Hero: photo on top, the headline on Red Dirt below it */
+.hero-photo img { aspect-ratio: 32 / 9; object-position: 50% 30%; min-height: 300px; }
+@media (max-width: 760px) {
+  .hero-photo img { aspect-ratio: 4 / 3; min-height: 0; object-position: 50% 45%; }
+}
+.hero-band {
+  background: var(--red-dirt); color: var(--on-dark);
+  --focus: var(--corn);
+  padding-block: clamp(2rem, 2.8vw, 2.5rem) clamp(2.5rem, 3.4vw, 3rem);
+}
+.hero-band h1 {
+  font-weight: 800; font-stretch: 116%;
+  font-size: clamp(2.35rem, 6.25vw, 5.65rem);
+  line-height: 1.0; letter-spacing: -0.012em;
+  margin-bottom: clamp(1.25rem, 2.4vw, 2rem);
+  text-wrap: balance;
+}
+.hero-sub { grid-column: 1 / span 7; margin: 0; font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.5; max-width: 40ch; }
+.hero-actions { grid-column: 9 / -1; align-self: end; justify-self: end; display: flex; gap: 28px; align-items: center; }
+@media (max-width: 1100px) {
+  .hero-sub { grid-column: 1 / span 8; }
+  .hero-actions { grid-column: 9 / -1; }
+}
+@media (max-width: 760px) {
+  .hero-sub, .hero-actions { grid-column: 1 / -1; }
+  .hero-actions { justify-self: start; margin-top: 1.5rem; }
+}
+
+/* Chapters */
+.ch { padding-block: var(--section); overflow: clip; }
+.more {
+  font-weight: 900; font-stretch: 125%;
+  font-size: clamp(3.4rem, 12.5vw, 11.25rem);
+  line-height: 0.86; letter-spacing: -0.02em;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  white-space: nowrap;
+}
+.more span { display: inline-block; }
+@media (max-width: 760px) {
+  .more { font-size: 22.5vw; white-space: normal; }
+  .more span { display: block; }
+}
+.ch-body { margin-top: clamp(2.5rem, 5vw, 4.5rem); row-gap: 2rem; }
+.ch-body .col-a { grid-column: 1 / span 6; }
+.ch-body .col-b { grid-column: 8 / -1; }
+.ch-body p { max-width: 62ch; }
+.ch-body h3 {
+  font-weight: 800; font-stretch: 112%;
+  font-size: clamp(1.75rem, 2.9vw, 2.6rem);
+  line-height: 1.08; margin-bottom: 1.25rem;
+}
+.lead {
+  font-family: var(--display); font-weight: 700; font-stretch: 108%;
+  font-size: clamp(1.4rem, 2.1vw, 1.85rem); line-height: 1.25;
+}
+.block-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 1.75rem; }
+@media (max-width: 1100px) {
+  .ch-body .col-a { grid-column: 1 / span 6; }
+  .ch-body .col-b { grid-column: 7 / -1; }
+}
+@media (max-width: 760px) {
+  .ch-body .col-a, .ch-body .col-b { grid-column: 1 / -1; }
+}
+
+/* Grow: deep teal ground, Yellow Corn heading */
+.ch-grow { background: var(--teal); color: var(--on-dark); --focus: var(--corn); }
+.ch-grow .more { color: var(--corn); }
+
+/* Give: Yellow Corn ground, ink everything */
+.ch-give { background: var(--corn); color: var(--ink); --focus: var(--ink); }
+.ch-give .more { color: var(--ink); }
+.tj { margin: 0; grid-column: 1 / span 5; }
+.tj img { width: 100%; aspect-ratio: 843 / 1046; object-fit: cover; }
+.tj figcaption { margin-top: 0.75rem; font-size: 1rem; font-weight: 600; }
+.give-text { grid-column: 7 / -1; align-self: center; }
+.give-text blockquote {
+  margin: 1.75rem 0 0; padding: 0;
+}
+.give-text blockquote p {
+  font-family: var(--display); font-weight: 700; font-stretch: 104%;
+  font-size: clamp(1.4rem, 2.2vw, 1.95rem); line-height: 1.25; margin-bottom: 0.6rem;
+}
+.give-text blockquote footer { font-weight: 700; }
+.small { font-size: 1.0625rem; margin-top: 1.75rem; max-width: 56ch; }
+@media (max-width: 1100px) {
+  .tj { grid-column: 1 / span 5; }
+  .give-text { grid-column: 6 / -1; }
+}
+@media (max-width: 760px) {
+  .tj { grid-column: 1 / span 3; }
+  .give-text { grid-column: 1 / -1; }
+}
+
+/* Feed: Cream ground, Red Dirt heading */
+.ch-feed { background: var(--ground); color: var(--ink); --focus: var(--ink); }
+.ch-feed .more { color: var(--red-dirt); }
+
+/* Footer */
+.foot { background: var(--footer); color: var(--on-dark); --focus: var(--corn); padding-block: clamp(3.5rem, 6vw, 5.5rem) 2.5rem; font-size: 1.0625rem; }
+.foot-grid { row-gap: 2rem; }
+.foot-brand { grid-column: 1 / span 3; }
+.foot-brand img { width: 96px; }
+.foot-tag { margin-top: 1rem; font-family: var(--display); font-weight: 800; font-stretch: 112%; line-height: 1.3; }
+.foot-col { grid-column: span 3; }
+.foot-col h2 { font-weight: 800; font-stretch: 112%; font-size: 1.25rem; margin-bottom: 0.75rem; }
+.foot-col ul { list-style: none; margin: 0; padding: 0; }
+.foot-col li a, .foot-col p a { display: inline-block; min-height: 32px; }
+.foot-col p { margin-bottom: 0.75rem; }
+.foot-legal, .foot-note { grid-column: 1 / -1; margin: 0; font-size: 0.95rem; }
+.foot-legal { border-top: 1px solid rgba(240, 228, 216, 0.35); padding-top: 1.5rem; margin-top: 1rem; }
+@media (max-width: 1100px) {
+  .foot-brand { grid-column: 1 / -1; }
+  .foot-col { grid-column: span 4; }
+}
+@media (max-width: 760px) {
+  .foot-col { grid-column: 1 / -1; }
+}
+
+/* The one motion: each chapter's tagline word widens as it arrives,
+   from Archivo's narrowest width to its widest, so "More." takes more room.
+   It finishes before the word reaches the middle of the screen. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .more {
+      animation: more-room linear both;
+    }
+    html .more {
+      animation-timeline: view();
+      animation-range: entry 10% cover 42%;
+    }
+    @keyframes more-room {
+      from { font-stretch: 62%; }
+      to { font-stretch: 125%; }
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .btn { border-color: ButtonText; }
+}

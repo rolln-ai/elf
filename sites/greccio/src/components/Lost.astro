@@ -1,0 +1,26 @@
+---
+// The 404 and 410 pages: the sky field, a plain heading, and the pages people
+// most often look for. No drawn art here, so nothing can cover the words.
+import Base from '../layouts/Base.astro';
+import PageHead from './PageHead.astro';
+import { site, tel, shown } from '../lib/site';
+interface Props { title: string; heading: string; text: string }
+const { title, heading, text } = Astro.props;
+---
+<Base title={title} description={text} noindex noCanonical>
+  <PageHead heading={heading} lead={text} where="Lost.astro" actions={[{ label: 'Go to the home page', href: '/' }, { label: 'Properties', href: '/properties' }]} />
+  <div class="wrap grid lost">
+    <div class="text">
+      <ul class="features">
+        <li><a href="/properties">Properties</a></li>
+        <li><a href="/what-we-do">What We Do</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/ways-to-give">Ways to Give</a></li>
+        <li><a href="/blog">Newsfeed</a></li>
+        <li><a href="/habitabilityrequest">Habitability Request</a></li>
+        <li><a href={site.links.residents}>Pay rent</a></li>
+        <li><a href={tel(site.phone)}>Call {shown(site.phone)}</a></li>
+      </ul>
+    </div>
+  </div>
+</Base>

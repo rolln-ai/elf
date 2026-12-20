@@ -1,0 +1,14 @@
+---
+// The Newsfeed: every post, newest first, by year.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import PostList from '../components/PostList.astro';
+import heads from '../content/settings/heads.json';
+import { allPosts } from '../lib/posts';
+const h = heads.blog;
+const posts = await allPosts();
+---
+<Base title={h.title} description={h.description}>
+  <PageHead heading={h.heading} lead={h.lead} where="heads.json: blog" />
+  <PostList posts={posts} current="" />
+</Base>

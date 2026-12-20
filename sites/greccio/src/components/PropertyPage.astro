@@ -1,0 +1,75 @@
+---
+// One property, in the order the brief sets: the photo with its paper edge
+// first, then the town and address, the units, the income table exactly as
+// Greccio gives it, the amenities, the office phone, and any interest or
+// leasing link. A field Greccio leaves empty stays empty here.
+import Base from '../layouts/Base.astro';
+import PageHead from './PageHead.astro';
+import Rows from './Rows.astro';
+import type { Property } from '../lib/props';
+import { groupLabel } from '../lib/props';
+import { site, tel, mail } from '../lib/site';
+import { SCREENING } from '../lib/legal';
+import { line, plain } from '../lib/text';
+import { to } from '../lib/links';
+interface Props { p: Property }
+const { p } = Astro.props;
+const where = `properties/${p.id}.md`;
+const phone = p.phone ?? site.phone;
+const email = p.email ? mail(p.email, p.emailSubject) : undefined;
+// The property's own number is in its head's button, in the page's own words
+// ("Office Phone:"), so nobody dials the main line by mistake (design review D2).
+const actions = [{ label: p.phone ? `Office Phone: ${p.phone}` : 'Call Greccio Housing', href: tel(phone) }, ...(email ? [{ label: 'Send an email', href: email }] : [])];
+const description = p.description ?? `${p.name}: ${p.kind.toLowerCase()} at ${p.address}.${p.seniors ? ' For seniors 62+.' : ''}`;
+const fmt = (s: string) => line(s, where);
+// Greccio's description comes first; any "## Heading" rows after the amenities.
+const body = p.body?.trim() ?? '';
+const cut = body.search(/^## /m);
+const intro = cut < 0 ? body : body.slice(0, cut).trim();
+const rest = cut < 0 ? '' : body.slice(cut);
+---
+<Base title={p.title} description={description}>
+  <PageHead heading={p.name} kicker={groupLabel(p.group)} kickerHref={`/properties#${p.group}`} photo={p.photo} photoAlt={p.photoAlt} caption={p.rendering ? 'Rendering' : undefined} actions={actions} where={where}>
+    {p.tagline && <p class="tagline">{p.tagline}</p>}
+    {p.opening && <p class="tagline">{p.opening}</p>}
+    {p.banner.length > 0 && <p class="banner">{p.banner.map((b, i) => <>{i > 0 && <br />}{b}</>)}</p>}
+    <p class="place"><span class="town">{p.town}</span> <span class="nb-addr">{p.address}</span></p>
+  </PageHead>
+  <div class="wrap grid rows">
+    {intro && <Rows body={intro} where={where} />}
+    {p.units.length > 0 && (
+      <section class="row" aria-labelledby="units"><h2 id="units">{p.kind}</h2><div class="text"><ul class="units">{p.units.map((u) => <li set:html={plain(u)} />)}</ul></div></section>
+    )}
+    {p.incomes.length > 0 && (
+      <section class="row" aria-labelledby="incomes">
+        <h2 id="incomes">{p.incomesHeading ?? p.incomes[0].heading}</h2>
+        <div class="text">
+          {p.incomes.map((t) => (
+            <table class="incomes">
+              <caption>{(p.incomesHeading || p.incomes.length > 1) && <b>{t.heading}</b>}{t.note && <span>{t.note}</span>}{!p.incomesHeading && p.incomes.length === 1 && !t.note && <span class="sr">{t.heading}</span>}</caption>
+              <thead><tr><th scope="col">Household</th><th scope="col">Qualifying income</th></tr></thead>
+              <tbody>{t.rows.map((r) => <tr><th scope="row">{r.household}</th><td set:html={plain(r.range)} /></tr>)}</tbody>
+            </table>
+          ))}
+        </div>
+      </section>
+    )}
+    {p.features.map((f, i) => (
+      <section class="row" aria-labelledby={`features-${i}`}><h2 id={`features-${i}`}>{f.heading}</h2><div class="text"><ul class="features">{f.items.map((x) => <li set:html={fmt(x)} />)}</ul></div></section>
+    ))}
+    {rest && <Rows body={rest} where={where} />}
+    <section class="row contact" aria-labelledby="contact">
+      <h2 id="contact">{p.contactHeading ?? 'Learn More'}</h2>
+      <div class="text">
+        {!p.phone && <p>Call Greccio Housing to inquire about availability and see if you qualify today.</p>}
+        <dl class="lines">
+          <dt>Office Phone:</dt><dd><a href={tel(phone)}>{phone}</a></dd>
+          {p.email && <><dt>Email:</dt><dd><a href={email}>{p.email}</a></dd></>}
+        </dl>
+        {p.links.map((l) => <>{l.note && <p>{l.note}</p>}<p><a class="button" href={to(l.href, where)}>{l.label}<svg aria-hidden="true"><use href={l.href.startsWith('mailto:') ? '#envelope' : '#arrow'}/></svg></a></p></>)}
+        {!p.email && !p.links.length && <p class="alone"><a href={`mailto:${site.waitlistEmail}?subject=${encodeURIComponent(site.waitlistSubject)}`}><svg aria-hidden="true"><use href="#envelope"/></svg>Waitlist inquiry</a></p>}
+      </div>
+    </section>
+    {p.screening && <p class="row legal" data-legal="screening">{SCREENING}</p>}
+  </div>
+</Base>

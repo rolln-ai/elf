@@ -1,0 +1,25 @@
+---
+// The winter print: the Teller County snow photo under an arched paper edge,
+// with snow drifting across it on a view timeline (the site's second motion).
+// It stands on Home and in What We Do's Property Maintenance section.
+import { picture } from '../lib/photos';
+import { site } from '../lib/site';
+interface Props { heading: string; text: string; photo: string; photoAlt: string; id?: string; level?: 2 | 3; where: string }
+const { heading, text, photo, photoAlt, id = 'maintenance', where } = Astro.props;
+const img = await picture({ src: photo, alt: photoAlt, sizes: '(min-width: 880px) 46vw, 90vw', where, max: 1600 });
+---
+<section class="weather" aria-labelledby={id}>
+  <div class="wrap grid">
+    <div class="response">
+      <h2 id={id}>{heading}</h2>
+      <p>{text}</p>
+      <div class="actions">
+        <a class="button" href={site.links.residents}>Request maintenance<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="/habitabilityrequest">Habitability request</a>
+      </div>
+      <slot />
+    </div>
+    <div class="winter"><Fragment set:html={img} /></div>
+  </div>
+  <div class="snowbank" aria-hidden="true"></div>
+</section>

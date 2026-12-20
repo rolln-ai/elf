@@ -1,0 +1,11 @@
+---
+// A link's words and its arrow. The last word and the arrow share one unbreakable
+// span, so a link that wraps never leaves its arrow alone on a line or at the far
+// edge (design review D6).
+interface Props { label: string; down?: boolean }
+const { label, down = false } = Astro.props;
+const at = label.lastIndexOf(' ');
+const head = at < 0 ? '' : label.slice(0, at + 1);
+const last = label.slice(at + 1);
+---
+{head}<span class="nb">{last}<svg class:list={[{ down }]} aria-hidden="true"><use href="#arrow"/></svg></span>

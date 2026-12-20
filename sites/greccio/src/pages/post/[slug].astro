@@ -1,0 +1,53 @@
+---
+// One post. Newsletters are images; each keeps plain alt text, and the 2026
+// issues carry a word-for-word transcript, checked twice against the images.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { getCollection, render } from 'astro:content';
+import { block, transcriptHtml } from '../../lib/text';
+import { to } from '../../lib/links';
+import { picture } from '../../lib/photos';
+import { slice } from '../../lib/newsletters';
+import { longDate } from '../../lib/when';
+import { catLabel } from '../../lib/posts';
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((p) => ({ params: { slug: p.id }, props: { post: p, same: posts.filter((q) => q.data.title === p.data.title).length > 1 } }));
+}
+const { post, same } = Astro.props;
+const d = post.data;
+const where = `posts/${post.id}.md`;
+const body = post.body?.trim() ? block(post.body, where) : '';
+const lead = d.pages.length === 0 ? d.photos[0] : undefined;
+const photos = await Promise.all(d.photos.slice(lead ? 1 : 0).map((p) => picture({ src: p.src, alt: p.alt, sizes: '(min-width: 900px) 28vw, 90vw', max: 1200, where })));
+const pages = await Promise.all(d.pages.map((p, i) => slice(p.src, p.alt, i === 0 && !body, where)));
+const transcript = d.transcript.trim() ? transcriptHtml(d.transcript, where) : '';
+const cat = catLabel(d.category);
+const title = same ? `${d.title}, ${d.date.slice(0, 4)}` : d.title;
+---
+<Base title={title} description={d.description} ld={[{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, datePublished: d.date, ...(d.updated ? { dateModified: d.updated } : {}), publisher: { '@id': new URL('/#org', Astro.site).href } }]}>
+  <PageHead heading={d.title} photo={lead?.src} photoAlt={lead?.alt} kicker={cat || 'Newsfeed'} kickerHref={cat ? `/blog/categories/${d.category}` : '/blog'} where={where}>
+    <p class="dateline"><time datetime={d.date}>{longDate(d.date)}</time>{d.updated && <>, updated <time datetime={d.updated}>{longDate(d.updated)}</time></>}</p>
+  </PageHead>
+  <article class="wrap grid post">
+    {body && <div class="text" set:html={body} />}
+    {photos.length > 0 && <div class="photos">{photos.map((p) => <figure class="paper"><Fragment set:html={p} /></figure>)}</div>}
+    {d.files.length > 0 && <ul class="text files">{d.files.map((f) => <li><a href={to(f.href, where)}>{f.label}</a></li>)}</ul>}
+    {pages.length > 0 && (
+      <>
+        {transcript && <p class="text alone"><a href="#transcript">Read this newsletter as text</a></p>}
+        {transcript && <p class="text small">Open an image to see it full size.</p>}
+        {!transcript && <p class="text small">This issue is shared as images. Open an image to see it full size.</p>}
+        <div class="slices">{pages.map((p) => <Fragment set:html={p} />)}</div>
+      </>
+    )}
+    {transcript && (
+      <section class="transcript" id="transcript" aria-labelledby="transcript-h">
+        <h2 id="transcript-h">The newsletter as text</h2>
+        <p class="small">This preview’s note: transcribed from the newsletter images above. Photos and logos are left out.</p>
+        <Fragment set:html={transcript} />
+      </section>
+    )}
+    <p class="text back alone"><a href="/blog">All Posts</a></p>
+  </article>
+</Base>

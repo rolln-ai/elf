@@ -1,0 +1,41 @@
+---
+// What We Do: its own layout. The drawn neighborhood heads it (one of the two
+// inner pages allowed the art), then Greccio's rows, the Property Maintenance
+// section with the snow photo (the second motion's other home), and the
+// Resident Resources programs as directory rows, by group.
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Rows from '../components/Rows.astro';
+import Weather from '../components/Weather.astro';
+import heads from '../content/settings/heads.json';
+import page from '../content/settings/what-we-do.json';
+import { block } from '../lib/text';
+const h = heads.whatWeDo;
+const where = 'what-we-do.json';
+const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
+const groups = ['Stabilization Services', 'Enrichment Program & Services'].map((g) => ({ g, items: programs.filter((p) => p.data.group === g) }));
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
+---
+<Base title={h.title} description={h.description}>
+  <PageHead heading={h.heading} lead={h.lead} art where="heads.json: whatWeDo" actions={[{ label: 'Properties', href: '/properties' }, { label: 'Resident Newsletter', href: '/blog/categories/resident-newsletter' }]} />
+  <div class="wrap grid rows"><Rows body={page.rows} where={where} /></div>
+  <Weather heading={page.maintenance.heading} text={page.maintenance.text} photo={page.maintenance.photo} photoAlt={page.maintenance.photoAlt} id="property-maintenance" where={where} />
+  <div class="wrap grid groups" id="resident-resources">
+    <section class="group" aria-labelledby="resources-h">
+      <h2 id="resources-h">{page.resources.heading}</h2>
+      <div class="note" set:html={block(page.resources.text, where)} />
+    </section>
+    {groups.map(({ g, items }) => (
+      <section class="group" aria-labelledby={`${slug(g)}-h`}>
+        <h2 id={`${slug(g)}-h`} class="sub">{g}</h2>
+        {items.map((p) => (
+          <div class="program" id={p.id}>
+            <h3>{p.data.name}</h3>
+            <div set:html={block(p.body ?? '', `programs/${p.id}.md`)} />
+          </div>
+        ))}
+      </section>
+    ))}
+  </div>
+</Base>

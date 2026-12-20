@@ -1,0 +1,23 @@
+---
+// Every property page (src/content/properties) and every page of Greccio's
+// words set as directory rows (src/content/pages), each at its old address.
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import PropertyPage from '../components/PropertyPage.astro';
+import Rows from '../components/Rows.astro';
+import { properties } from '../lib/props';
+import { brief } from '../lib/md';
+export async function getStaticPaths() {
+  const props = (await properties()).map((p) => ({ params: { page: p.id }, props: { kind: 'property' as const, p } }));
+  const pages = (await getCollection('pages')).map((e) => ({ params: { page: e.id }, props: { kind: 'page' as const, e } }));
+  return [...props, ...pages];
+}
+const a = Astro.props;
+---
+{a.kind === 'property' ? <PropertyPage p={a.p} /> : (
+  <Base title={a.e.data.title} description={a.e.data.description || brief(a.e.body ?? '')}>
+    <PageHead heading={a.e.data.heading} lead={a.e.data.lead} photo={a.e.data.photo} photoAlt={a.e.data.photoAlt} art={a.e.data.art} actions={a.e.data.actions} where={`pages/${a.e.id}.md`} />
+    <div class="wrap grid rows"><Rows body={a.e.body ?? ''} where={`pages/${a.e.id}.md`} sky={a.e.data.sky} /></div>
+  </Base>
+)}

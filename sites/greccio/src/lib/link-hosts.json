@@ -1,0 +1,133 @@
+{
+  "_about": "Every outside address this site may link to. src/lib/links.ts reads it, and the build stops on anything else. To allow a new host, add it here in a reviewed commit. \"pinned\" holds Donate and the resident portal: each goes to its one exact address, path and all (security review S1 and S2). \"slots\" ties words to a pinned address: a link with those words goes there on every page, whoever edits it, and only those words may go there. \"placed\" says how many links with each slot's words a page must hold at least (\"*\" is every page), so a missing Pay rent, Maintenance, payment, maintenance request, or Donate placement stops the build. \"fixed\" holds Greccio's own live pages with the forms this preview does not copy (the newsletter signup, the volunteer application, and the habitability form): each has one address and one page (\"*\" is every page), its template writes it, never an editor, and the build stops if its page is missing it. \"forms\" holds the three outside forms, each pinned to its exact saved address and bound to its one page and words (S3); no other form on those hosts is allowed. \"open\" lists hosts by group; an editor may link any https page on them.",
+  "pinned": {
+    "donate": "https://www.coloradogives.org/organization/Greccio",
+    "residents": "https://account.appfolio.com/resident/sign-in"
+  },
+  "own": [
+    "www.greccio.org",
+    "greccio.org"
+  ],
+  "mail": [
+    "greccio.org"
+  ],
+  "fixed": {
+    "newsletter": {
+      "address": "https://www.greccio.org/",
+      "page": "*"
+    },
+    "volunteer": {
+      "address": "https://www.greccio.org/volunteer-opportunities",
+      "page": "/volunteer-opportunities"
+    },
+    "habitability": {
+      "address": "https://www.greccio.org/habitabilityrequest",
+      "page": "/habitabilityrequest"
+    }
+  },
+  "forms": {
+    "bentley": {
+      "address": "https://docs.google.com/forms/d/e/1FAIpQLScxJRAPZMvfG2YUtT3qOZUtksGSRg3tm1u9CpzeAFgZ6HdKWA/viewform",
+      "page": "/bentleycommonsleasing",
+      "words": "Questionnaire"
+    },
+    "adopt": {
+      "address": "https://forms.gle/mJ8MVgUquByjM1oT9",
+      "page": "/post/november-newsletter",
+      "words": "Adopt-A-Family"
+    },
+    "coolscience": {
+      "address": "https://docs.google.com/forms/d/e/1FAIpQLSddbN3fHwbkHqNY8_4p8QbavlPJX4-YWdfO7ZE6gprK5VsSdQ/viewform",
+      "page": "/post/march-newsletter",
+      "words": "REGISTER FOR COOL SCIENCE"
+    }
+  },
+  "open": {
+    "social": [
+      "www.facebook.com",
+      "www.instagram.com",
+      "www.linkedin.com",
+      "www.youtube.com"
+    ],
+    "careers": [
+      "www.indeed.com"
+    ],
+    "reports": [
+      "issuu.com"
+    ],
+    "media": [
+      "video.wixstatic.com",
+      "www.rmpbs.org"
+    ],
+    "content": [
+      "careandshare.org",
+      "cccs.edu",
+      "cdhs.colorado.gov",
+      "coolscience.org",
+      "fevogm.com",
+      "foodtopower.salsalabs.org",
+      "gazette.com",
+      "irs.treasury.gov",
+      "krdo.com",
+      "partnersinhousing.org",
+      "rmclt.org",
+      "studentaid.gov",
+      "woodmenvalley.org",
+      "www.chfainfo.com",
+      "www.fox21news.com",
+      "www.koaa.com",
+      "www.thepetcross.org",
+      "xfinity.com"
+    ],
+    "live": [
+      "www.greccio.org"
+    ]
+  },
+  "slots": [
+    {
+      "words": [
+        "Donate",
+        "Donate Today!",
+        "Donate today",
+        "Donate now",
+        "DONATE HERE",
+        "https://www.coloradogives.org/organization/Greccio",
+        "coloradogives.org/organization/Greccio"
+      ],
+      "goes": "pinned:donate"
+    },
+    {
+      "words": [
+        "Pay rent",
+        "Maintenance",
+        "Make a payment",
+        "Request maintenance"
+      ],
+      "goes": "pinned:residents"
+    }
+  ],
+  "placed": {
+    "*": {
+      "Pay rent": 2,
+      "Maintenance": 2,
+      "Make a payment": 1,
+      "Request maintenance": 1
+    },
+    "/": {
+      "Request maintenance": 2
+    },
+    "/what-we-do": {
+      "Request maintenance": 2
+    },
+    "/habitabilityrequest": {
+      "Request maintenance": 2
+    },
+    "/post/greccio-neighborhood-news-summer-2023": {
+      "DONATE HERE": 1
+    },
+    "/post/countdown-to-colorado-gives-2022-reasons-to-give": {
+      "https://www.coloradogives.org/organization/Greccio": 1,
+      "coloradogives.org/organization/Greccio": 1
+    }
+  }
+}

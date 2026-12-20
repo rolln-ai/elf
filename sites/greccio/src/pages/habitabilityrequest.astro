@@ -1,0 +1,38 @@
+---
+// The Habitability Request page, whole and word for word (src/lib/legal.ts),
+// with RentCafe kept as Greccio wrote it. Nothing here posts: notice goes by
+// mail, in person, or by email, as the page says, and Greccio's own form stays
+// on greccio.org (the pinned fixed link).
+import Go from '../components/Go.astro';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { HABITABILITY as H } from '../lib/legal';
+import { site } from '../lib/site';
+import { fixedLink } from '../lib/links';
+const mailto = (s: string) => s.replace('Leasing@greccio.org', '<a href="mailto:Leasing@greccio.org">Leasing@greccio.org</a>');
+---
+<Base title="Habitability Request" description="How a Greccio Housing tenant can give written notice of an uninhabitable condition, and the Warranty of Habitability list.">
+  <PageHead heading={H.heading} where="legal.ts" actions={[{ label: 'Email Leasing@greccio.org', href: 'mailto:Leasing@greccio.org' }, { label: 'Request maintenance', href: 'pinned:residents' }]} />
+  <div class="wrap grid rows">
+    <section class="row" aria-labelledby="notice-en">
+      <h2 id="notice-en">Notice</h2>
+      <div class="text"><p data-legal="habitability-en" set:html={mailto(H.english)} /></div>
+    </section>
+    <section class="row" aria-labelledby="notice-es" lang="es">
+      <h2 id="notice-es">Aviso</h2>
+      <div class="text"><p data-legal="habitability-es" set:html={mailto(H.spanish)} /></div>
+    </section>
+    <section class="row" aria-labelledby="list-h">
+      <h2 id="list-h">{H.listHeading}</h2>
+      <div class="text" data-legal="habitability-list">
+        <p>{H.intro}</p>
+        <p>{H.a}</p>
+        <p>{H.b}</p>
+        <ul class="statute">{H.items.map((i) => <li>{i}</li>)}</ul>
+        <p>{H.c}</p>
+        <p>{H.formNote}</p>
+        <p class="alone"><a href={fixedLink('habitability', '/habitabilityrequest')} data-fixed="habitability"><Go label="Habitability Request Form on greccio.org" /></a></p>
+      </div>
+    </section>
+  </div>
+</Base>

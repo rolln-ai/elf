@@ -1,0 +1,49 @@
+---
+// Properties: Greccio's directory, grouped (Colorado Springs, Teller County,
+// seniors), with the office call and the waitlist first, and a link to each
+// group under the head. Each row is a property page, in Greccio's own order,
+// with its unit sizes from the same content file.
+import Go from '../components/Go.astro';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import heads from '../content/settings/heads.json';
+import { listed, GROUPS } from '../lib/props';
+import { site, tel, shown, waitlist } from '../lib/site';
+import { picture } from '../lib/photos';
+import { plain } from '../lib/text';
+const h = heads.properties;
+const all = await listed();
+const groups = await Promise.all(GROUPS.map(async (g) => ({ ...g, items: await Promise.all(all.filter((p) => p.group === g.id).map(async (p) => ({ ...p, thumb: await picture({ src: p.photo, alt: '', sizes: '(min-width: 1088px) 18vw, 1px', where: `properties/${p.id}.md`, max: 480 }) }))) })));
+const names = ['M & O Properties 1', 'M & O Properties 2', 'M & O Properties 3', 'M & O Properties 4'];
+---
+<Base title={h.title} description={h.description}>
+  <PageHead heading={h.heading} lead={h.lead} art where="heads.json: properties" actions={[{ label: `Call ${shown(site.phone)}`, href: tel(site.phone) }, { label: 'Waitlist inquiry', href: waitlist }]} />
+  <nav class="wrap tabs" aria-label="Properties by area">
+    <ul>{[...groups, { id: 'mo', label: 'M & O Properties' }].map((g) => <li><a href={`#${g.id}`}>{g.label}</a></li>)}</ul>
+  </nav>
+  <div class="wrap grid groups">
+    {groups.map((g) => (
+      <section class="group" id={g.id} aria-labelledby={`${g.id}-h`}>
+        <h2 id={`${g.id}-h`}>{g.label}</h2>
+        {g.id === 'teller' && <p class="note"><a href="/copy-of-teller-county"><Go label="Affordable Housing in Teller County" /></a></p>}
+        {g.items.map((p) => (
+          <article class="entry has-thumb">
+            <h3><a href={`/${p.id}`}><Go label={p.name} /></a></h3>
+            <div class="meta">
+              {p.tagline && <p><b>{p.tagline}</b></p>}
+              {p.opening && <p><b>{p.opening}</b></p>}
+              <p>{p.kind}</p>
+              <p class="small">{p.address}</p>
+            </div>
+            {p.units.length > 0 && <ul class="sizes">{p.units.map((u) => <li set:html={plain(u)} />)}</ul>}
+            <a class="thumb" href={`/${p.id}`} tabindex="-1" aria-hidden="true"><Fragment set:html={p.thumb} /></a>
+          </article>
+        ))}
+      </section>
+    ))}
+    <section class="group" id="mo" aria-labelledby="mo-h">
+      <h2 id="mo-h">M & O Properties</h2>
+      <div class="entry"><ul class="names">{names.map((n) => <li>{n}</li>)}</ul></div>
+    </section>
+  </div>
+</Base>

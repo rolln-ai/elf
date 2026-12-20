@@ -1,0 +1,52 @@
+---
+// Affordable Housing in Teller County, at Wix's own address for it. The two
+// Teller County communities by town. The office line here is Greccio's main
+// number: the live page lists the fax number (HANDOFF.md, "Suggested edits").
+import Go from '../components/Go.astro';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import heads from '../content/settings/heads.json';
+import { listed } from '../lib/props';
+import { site, tel, mail } from '../lib/site';
+import { block } from '../lib/text';
+const h = heads.teller;
+const teller = (await listed()).filter((p) => p.group === 'teller');
+const towns = [...new Set(teller.map((p) => p.town))].sort((a, b) => (a === 'Woodland Park' ? -1 : b === 'Woodland Park' ? 1 : 0));
+const intro = (p: (typeof teller)[number]) => (p.body ?? '').split(/\n\s*\n/)[0]?.trim() ?? '';
+const email = mail('west@greccio.org', 'Interest in Hybrook Townhomes');
+---
+<Base title={h.title} description={h.description}>
+  <PageHead heading={h.heading} lead={h.lead} photo="/photos/teller-county-apartments-balconies.webp" photoAlt="Three-story apartments with red and tan siding and balconies under a cloudy sky." where="heads.json: teller" actions={[{ label: 'Call our office', href: tel(site.phone) }, { label: 'Send an email', href: email }]} />
+  <div class="wrap grid groups">
+    {towns.map((t) => (
+      <section class="group" aria-labelledby={`${t.replace(/\W+/g, '-').toLowerCase()}-h`}>
+        <h2 id={`${t.replace(/\W+/g, '-').toLowerCase()}-h`}>{t}</h2>
+        {teller.filter((p) => p.town === t).map((p) => (
+          <div class="program">
+            <h3><a href={`/${p.id}`}>{p.name}</a></h3>
+            <div>
+              {intro(p) && <Fragment set:html={block(intro(p), `properties/${p.id}.md`)} />}
+              <dl class="lines">
+                <dt>Address</dt><dd>{p.address}</dd>
+                {p.incomes[0] && <><dt>Qualifying Incomes</dt><dd>{p.incomes[0].heading.match(/\(([^)]*)\)/)?.[1]}</dd></>}
+              </dl>
+              <p><a href={`/${p.id}`}><Go label="Learn More" /></a></p>
+            </div>
+          </div>
+        ))}
+      </section>
+    ))}
+    <section class="group" aria-labelledby="learn-h">
+      <h2 id="learn-h">Learn More</h2>
+      <div class="program">
+        <h3>Office</h3>
+        <div>
+          <dl class="lines">
+            <dt>Office Phone:</dt><dd><a href={tel(site.phone)}>{site.phone}</a></dd>
+            <dt>Email:</dt><dd><a href={email}>west@greccio.org</a></dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>

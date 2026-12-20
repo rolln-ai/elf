@@ -1,0 +1,33 @@
+---
+// A page's Markdown set as directory rows: each "## Heading" starts one row,
+// its heading at the left and its words in one 62ch measure at the right. Text
+// before the first heading leads the page. A picture alone in a paragraph
+// becomes the row's photo, with a paper edge. One or two photos sit beside the
+// words, in the grid's right-hand columns; three or more stay under them.
+// `sky` names the one row set on the sky field, as the page head is.
+import { sections, plain } from '../lib/md';
+interface Props { body: string; where: string; first?: string; sky?: string }
+const { body, where, sky } = Astro.props;
+const parts = await sections(body, where);
+const flat = (h: string) => h.replace(/<[^>]+>/g, '').trim();
+if (sky && !parts.some((s) => s.heading && flat(s.heading) === flat(plain(sky)))) throw new Error(`${where}: sky names "${sky}", but no row has that heading.`);
+---
+{parts.map((s) => s.heading ? (
+  <section class:list={['row', { 'sky-row': sky && flat(s.heading) === flat(plain(sky)) }]} id={s.id} aria-labelledby={`${s.id}-h`}>
+    <h2 id={`${s.id}-h`} set:html={s.heading} />
+    <div class="text">
+      <Fragment set:html={s.html} />
+      {s.figures.length > 2 && s.figures.map((f) => <figure class="paper"><Fragment set:html={f.html} />{f.caption && <figcaption set:html={f.caption} />}</figure>)}
+    </div>
+    {s.figures.length > 0 && s.figures.length <= 2 && (
+      <div class="aside">{s.figures.map((f) => <figure class="paper"><Fragment set:html={f.html.replace(/sizes="[^"]*"/g, 'sizes="(min-width: 1088px) 28vw, (min-width: 721px) 50vw, 90vw"')} />{f.caption && <figcaption set:html={f.caption} />}</figure>)}</div>
+    )}
+  </section>
+) : (
+  <div class="row intro-row">
+    <div class="text">
+      <Fragment set:html={s.html} />
+      {s.figures.map((f) => <figure class="paper"><Fragment set:html={f.html} />{f.caption && <figcaption set:html={f.caption} />}</figure>)}
+    </div>
+  </div>
+))}

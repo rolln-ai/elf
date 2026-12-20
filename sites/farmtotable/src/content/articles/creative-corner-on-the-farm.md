@@ -11,4 +11,3 @@ This month we are looking to you, our supporters and fellow volunteers to submit
 Interested? Email your submissions here by April 5th and feel free to include a short description and/or the reason why you chose this as your favorite “food-art” picture. 
 (Only original submissions allowed – no web downloads please)
 
-.jpg)

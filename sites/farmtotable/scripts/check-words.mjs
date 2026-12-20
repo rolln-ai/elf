@@ -1,5 +1,5 @@
-// Greccio's words stay as Greccio wrote them. This compares the text in src/content
-// with the crawl of greccio.org (docs/crawl/), line by line and then sentence by
+// CFTT's words stay as CFTT wrote them. This compares the text in src/content
+// with the crawl of coloradofarmtotable.org (docs/crawl/), line by line and then sentence by
 // sentence, and stops the build on a word, a capital, or a punctuation mark
 // that is not theirs. A spelling slip "fixed" in passing fails here.
 //
@@ -16,7 +16,7 @@
 //   - a label listed in docs/labels-ok.txt.
 // Everything else is listed in docs/words-ok.txt with its reason. A listed line
 // that no page uses any more fails too, so the list cannot go stale.
-// Once Greccio edits the site itself, its new words won't be in the crawl. Remove
+// Once CFTT edits the site itself, its new words won't be in the crawl. Remove
 // this check from "pnpm build" at cutover (HANDOFF.md, "Removing noindex").
 //   node scripts/check-words.mjs            (exit 1 on any finding)
 //   node scripts/check-words.mjs --dashes   also prints each dash set as other punctuation
@@ -27,7 +27,7 @@ import { parse } from 'yaml';
 
 const OK = 'docs/words-ok.txt';
 const site = JSON.parse(fs.readFileSync('src/content/settings/site.json', 'utf8'));
-const FACTS = { office: site.phone, officeDashed: site.phone, address: `${site.street}, ${site.city}, ${site.region}, ${site.zip}`, ...Object.fromEntries(site.contacts.flatMap((c) => [[c.id, c.phone], [`${c.id}Email`, c.email]])) };
+const FACTS = { phone: site.phone, mailing: site.mailing, email: site.email };
 
 const clean = (s) => s
   .replace(/\{\{\s*([^{}]*?)\s*\}\}/g, (m, k) => FACTS[k] ?? m)
@@ -67,7 +67,7 @@ const crawl = fs.readdirSync('docs/crawl').filter((f) => f.endsWith('.md')).map(
   const { words } = split(`${text}\n\n${alts}`.replace(/^<!--.*-->$/gm, ' ').replace(/^#{1,6} /gm, ' ').replace(/^\s*(?:[*+-]|\d+\.) /gm, ' ').replace(/^\s*\|?[-| ]{5,}$/gm, ' ').replace(/\|/g, ' '));
   const at = new Map();
   words.forEach((w, i) => { const k = w.word.toLowerCase(); if (!at.has(k)) at.set(k, []); at.get(k).push(i); });
-  return { url: (text.match(/^<!-- source: https?:\/\/www\.greccio\.org([^\s?]*)/m)?.[1] || '/'), words, at };
+  return { url: (text.match(/^Source: https?:\/\/www\.coloradofarmtotable\.org([^\s?]*)/m)?.[1] || '/'), words, at };
 });
 /** How much of a line is in one page of the crawl, by its runs of four words. */
 function near(words, c) {
@@ -78,14 +78,14 @@ function near(words, c) {
   return runs.filter((r) => c.runs.has(r)).length / runs.length;
 }
 const dashes = new Map(), caps = new Map();
-/** null when Greccio wrote it; otherwise the nearest thing they wrote. */
+/** null when CFTT wrote it; otherwise the nearest thing they wrote. */
 function differs(line, url, heading) {
   const { words } = split(line);
   if (!words.length) return null;
   let best = null;
   const own = crawl.filter((c) => c.url === url);
   // A page is held to its own wording. Another page's counts only where this one
-  // has nothing close: Greccio says some things twice, and not always the same way.
+  // has nothing close: CFTT says some things twice, and not always the same way.
   const close = own.some((c) => near(words, c) > 0.6);
   for (const c of close ? own : [...own, ...crawl.filter((c) => c.url !== url)]) {
     next: for (const i of c.at.get(words[0].word.toLowerCase()) ?? []) {
@@ -129,7 +129,10 @@ let n = 0;
 function look(text, url, where, heading = false) {
   // A heading inside a page's body ("## Photos") is held to a heading's rules.
   if (/^#{1,6} /.test(text.trim())) heading = true;
-  const t = text.trim().replace(/^#{1,6} +(?:\d+\. +)?/, '');
+  // A fact kept once in Settings ({{phone}}) is CFTT's footer, word for word (check-legal.mjs).
+  if (/^\{\{\s*\w+\s*\}\}$/.test(text.trim())) return;
+  // "(PDF)" after a link says what the link opens; the link itself is a label.
+  const t = text.trim().replace(/^#{1,6} +(?:\d+\. +)?/, '').replace(/(\))\s*\(PDF\)$/, '$1');
   // A line of links alone (buttons) is checked on the built pages by check-labels.mjs.
   if (!t || /^[-| :]+$/.test(t) || !t.replace(/\[(?:[^\[\]\\]|\\.)*\]\((?:[^()]|\([^()]*\))*\)/g, '').trim()) return;
   n++;
@@ -146,8 +149,8 @@ function look(text, url, where, heading = false) {
 // once in Settings, and links and buttons are checked on the built pages by
 // check-labels.mjs. A newsletter transcript is checked against its images, not
 // the crawl (the crawl has no text for them).
-const SKIP = /^(title|description|label|href|id|photo|photos|alt|src|width|height|pages|start|end|order|group|kind|town|address|phone|fax|email|emailSubject|waitlistEmail|waitlistSubject|street|city|region|regionCode|zip|links|link|household|range|transcript|transcriptChecked|date|updated|category|cover|coverAlt|files|directory|seniors|rendering|screening|name|coordinator|card|key|icon|.+(?:Photo|Alt|Href|Link|Email|Phone))$/;
-const HEAD = /^(heading|kicker|.+(?:Heading))$/;
+const SKIP = /^(title|description|label|href|id|photo|photos|alt|src|width|height|pages|start|end|order|group|kind|address|phone|email|emailSubject|street|city|region|regionCode|zip|mailing|links|link|date|updated|categories|tags|category|cover|coverAlt|campaign|issue|contents|ground|position|press|lang|fixed|allDay|name|author|goal|farm|short|legalName|pageTitle|since|contact|card|key|icon|.+(?:Photo|Alt|Href|Link|Email|Phone|Label))$/;
+const HEAD = /^(heading|kicker|first|last|role|.+(?:Heading|HeadingFirst|HeadingLast|First|Last))$/;
 function fields(v, url, where, key = '') {
   if (typeof v === 'string') { if (!SKIP.test(key)) for (const l of v.split('\n')) look(l.replace(/^\s*(?:[-*>]|\d+\.) +/, ''), url, where, HEAD.test(key)); }
   else if (Array.isArray(v)) { if (!SKIP.test(key)) v.forEach((x) => fields(x, url, where, key)); }
@@ -155,14 +158,14 @@ function fields(v, url, where, key = '') {
 }
 const body = (text, url, where) => { for (const line of text.split('\n')) look(line.replace(/^\s*(?:(?:[-*>]|\d+\.|#{2,6}) +)+/, '').replace(/^\*\*([^*]+)\*\*$/, '$1'), url, where, /^#{2,6} /.test(line)); };
 // The page of the old site that each file's words come from.
-const URL_OF = { properties: (id) => `/${id}`, pages: (id) => `/${id}`, posts: (id) => `/post/${id}`, programs: () => '/what-we-do', roles: () => '/volunteer-opportunities', events: () => '/event-list' };
+const URL_OF = { pages: (id) => `/${id}`, articles: (id) => `/${id}`, posts: (id) => `/post/${id}`, team: () => '/team', events: () => '' };
 for (const dir of Object.keys(URL_OF)) for (const f of fs.readdirSync(`src/content/${dir}`).filter((f) => f.endsWith('.md')).sort()) {
   const [, front, text] = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(fs.readFileSync(`src/content/${dir}/${f}`, 'utf8'));
   const url = URL_OF[dir](path.basename(f, '.md'));
   fields(parse(front), url, `${dir}/${f}`);
   body(text, url, `${dir}/${f}`);
 }
-const SETTINGS = { 'home.json': '/', 'heads.json': '', 'what-we-do.json': '/what-we-do', 'giving.json': '/financial-donations', 'site.json': '/', 'categories.json': '/blog' };
+const SETTINGS = { 'home.json': '/', 'campaign.json': '/post/your-gift-gets-us-moving-help-tj-get-a-tractor-for-colorado-farm-to-table', 'volunteer.json': '/volunteer', 'impact.json': '/impact', 'giving.json': '/colorado-gives-day', 'partners.json': '/partners', 'equipment.json': '/equipment-for-sale', 'gallery.json': '/gallery', 'site.json': '/', 'categories.json': '/blog' };
 for (const [f, url] of Object.entries(SETTINGS)) fields(JSON.parse(fs.readFileSync(`src/content/settings/${f}`, 'utf8')), url, `settings/${f}`);
 // A time range is written with "to" (5:30 to 8:00 pm): a hyphen breaks the line
 // mid-range, and the range reads as one thing (design review D3).
@@ -177,5 +180,5 @@ if (process.argv.includes('--dashes')) for (const [u, d] of dashes.values()) con
 if (process.argv.includes('--caps')) for (const [u, a, b] of caps.values()) console.log(`  ${u} | ${a} | ${b}`);
 for (const b of bad) console.log(`check-words: ${b.where}: ${b.why}\n    ${b.text}`);
 for (const [l, v] of listed) if (!v.used) { bad.push(l); console.log(`check-words: ${OK} lists a line no page uses: "${l.slice(0, 90)}"`); }
-console.log(`check-words: ${n} lines compared with the crawl of greccio.org, ${listed.size - labels} listed in ${OK}, ${bad.length} problem(s)`);
+console.log(`check-words: ${n} lines compared with the crawl of coloradofarmtotable.org, ${listed.size - labels} listed in ${OK}, ${bad.length} problem(s)`);
 process.exit(bad.length ? 1 : 0);

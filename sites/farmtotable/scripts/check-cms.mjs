@@ -28,7 +28,7 @@ const walk = (value, fields, where) => {
   for (const f of fields) {
     if (!f.name || !f.widget) { say(`${where}: a field is missing its name or widget (${JSON.stringify(f).slice(0, 80)})`); continue; }
     const v = value[f.name];
-    if (v === undefined) { if (f.required !== false) say(`${where}.${f.name}: the editor requires it, but the content file has no value`); continue; }
+    if (v === undefined) { if (f.required !== false && f.default === undefined) say(`${where}.${f.name}: the editor requires it, but the content file has no value`); continue; }
     if (f.widget === 'object') walk(v, f.fields, `${where}.${f.name}`);
     if (f.widget === 'list') {
       if (!Array.isArray(v)) { say(`${where}.${f.name}: expected a list`); continue; }

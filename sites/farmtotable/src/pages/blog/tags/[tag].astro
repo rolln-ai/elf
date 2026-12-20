@@ -4,10 +4,8 @@
 import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
 import PostList from '../../../components/PostList.astro';
-import { allPosts, tags } from '../../../lib/posts';
-import { readFileSync } from 'node:fs';
+import { allPosts, tags, movedTags as moved } from '../../../lib/posts';
 export async function getStaticPaths() {
-  const moved = new Set(readFileSync('docs/url-map.csv', 'utf8').split('\n').filter((l) => /^\/blog\/tags\/[^,]+,301,/.test(l)).map((l) => l.split(',')[0].split('/').pop()));
   const posts = await allPosts();
   return tags.filter((t) => !moved.has(t.id)).map((t) => ({ params: { tag: t.id }, props: { label: t.label, posts: posts.filter((p) => p.data.tags.includes(t.id)) } }));
 }

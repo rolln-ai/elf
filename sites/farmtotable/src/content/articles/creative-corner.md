@@ -1,5 +1,5 @@
 ---
-title: "Creative Corner on the Farm"
+title: "Creative Corner"
 kind: "article"
 issue: "/november-28-2023"
 ---

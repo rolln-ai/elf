@@ -35,7 +35,7 @@ Where CFTT's text used " - " as a dash, it is set as "to" for a range, a colon f
 | /vermicomposting101 | "between 55F - 85F" | "between 55F to 85F" |
 | /volunteers-needed-today | "The times for each shift are 7:50 AM – 11 AM." | "The times for each shift are 7:50 AM to 11 AM." |
 | /partners | "Sangre de Cristo Electric - Operation Round Up" | the same on two lines |
-| /volunteer-spanish-language | the heading "Cultivar Alimentos - Cultivar Relaciones Nutrir la Comunidad - Alimenta al Hamriento" | the same on three lines |
+| /volunteer-spanish-language | the heading "Cultivar Alimentos - Cultivar Relaciones Nutrir la Comunidad - Alimenta al Hamriento" | the same words as the lede on three lines, each keeping its separator at the line's end (December 20, 2026, design review D4). The page's heading is now "Ser voluntario," cut from CFTT's own first sentence there |
 | /post/cabbage-broccoli-and-zucchini-oh-my | "corn & squash - free to all!" | "corn & squash: free to all!" |
 | /post/cftt-delivers-nearly-100000-pounds-of-fresh-produce-to-coloradans | the quote's attribution after a dash | the attribution on its own line: "Aubrey Tamietti, AVHH Coordinator." |
 | /post/cooling-herbs-for-summer | "Everyone is in bloom - plants and animals alike." | "Everyone is in bloom: plants and animals alike." |
@@ -59,7 +59,7 @@ Wix set these headings and buttons in capitals. Here they are in sentence case, 
 | Header and footer menu | "OUR IMPACT" | "Our impact" |
 | /about | "OUR HISTORY", "VISION", "VALUES" | "Our History", "Vision", "Values" |
 | Home | "OUR HISTORY" (a link) | "Our history" |
-| /board-application | "DOWNLOAD APPLICATION" | "Download application" |
+| /board-application | "DOWNLOAD APPLICATION" | cut with the PDF (December 20, 2026; see "Lines removed") |
 | /impact | "pounds DONATED", "NUTRITIONAL SERVINGS", "VOLUNTEER HOURS", "In Kind volunteer Support" | "pounds donated", "nutritional servings", "volunteer hours", "in kind volunteer support" |
 | /members-and-partners | "HARVEST CIRCLE: THE UNIFIED VISION", "THE COLORADO HUNGER PROBLEM", "THE STARK REALITY", "WHEN CHILDREN DON'T EAT, THEY CAN'T LEARN" | "Harvest Circle: the unified vision", "The Colorado hunger problem", "The stark reality", "When children don't eat, they can't learn" |
 | /volunteer | "HERE'S EVERYTHING YOU NEED TO KNOW FROM THE GROUND UP" | "Here's everything you need to know from the ground up" |
@@ -83,11 +83,27 @@ Footer links "Our Team" and "Our Partners" take title case from CFTT's own "our 
 | /committee-members | the headings "CFTT:" and "Committee Members" | joined into the page heading "CFTT: Committee Members" |
 | Posts and articles | Wix bylines, read times, view counts, "Recent Posts," and pictures of text (the 30 years banner, a sunset title card) | page furniture. A picture of text can't be read by a screen reader |
 | Committee pages | the stock photos repeated under each name | see "Lists" below |
+| /about | the "CFTT 990 Forms" heading and its five links | withheld, December 20, 2026 (security review S1 and S2): the packets include e-file authorization and contributor details. Nothing replaces them. The annual reports and the newsletter link stay |
+| /board-application | "Please fill out the following and return it to" a board member's own mailbox, and the "Download application" link to the PDF, which gives the same instruction | withheld, December 20, 2026 (security review S3): applicants' details should go to a role inbox CFTT chooses. "Apply" still links CFTT's own board page |
+| /colorado-gives-update | "Click here for details." | December 20, 2026 (design review D9): on CFTT's site it links the SDCEA's page, and the crawl has no address for it, so the sentence would tell readers to click text that goes nowhere |
+| /creative-corner | "Submit your writing HERE" and the row of hyphens under it | December 20, 2026 (design review D9): the link was a person's own mailbox, and the hyphens are a Wix divider, not words |
+| /impact | the "2024 Impact" list (pounds donated, the gain over 2023, servings, volunteer hours, and in-kind support) and the "2025" display figure | December 20, 2026 (design review D2): the list was a stat strip, which the brief rules out, and its figures are older than the page's 2025 sentences. Listed for CFTT in `HANDOFF.md` |
+| /colorado-gives-2025 | the page (a head and one button) | December 20, 2026 (design review D23): it redirects to /colorado-gives-day |
 
 ## Lines cut
 
-- **Home and /impact:** "Nearly 100 dedicated volunteers show up consistently throughout the year to help with many tasks including planting, harvesting, sorting, and delivery." is cut from "Equally vital are the nearly 100 dedicated volunteers who show up…" (the 30 years post), so it stands alone. Listed in `docs/words-ok.txt`.
+- **Home:** "Nearly 100 dedicated volunteers show up consistently throughout the year to help with many tasks including planting, harvesting, sorting, and delivery." is a reword, not a cut: it drops "Equally vital are the" and "who" from "Equally vital are the nearly 100 dedicated volunteers who show up…" (the 30 years post), so it stands alone. /impact now quotes that paragraph whole (December 20, 2026, design review D19 and D2). Listed in `docs/words-ok.txt`.
 - **Home intro:** "Colorado Farm to Table is a volunteer-powered nonprofit farm in Salida that grows fresh produce for distribution to food banks throughout Colorado." is one of CFTT's sentences, shortened, never reworded.
+
+## Lines joined and moved, no word changed
+
+December 20, 2026:
+
+- **Line breaks set as paragraphs** (design review D8). "Meet TJ McDaniel" (16 breaks), "Tips for Garden Harvesting," and "The Importance of Pollinators" had Wix line breaks that became paragraph breaks mid-sentence. They are joined again. A compare with whitespace set aside shows the same words in the same order. CFTT's "a v ariety" stays as written.
+- **/volunteer-spanish-language** (design review D4): "Muchas gracias por su interés..." moved from the head to the first paragraph, and the English page's two photos added to the body.
+- **/contact** (design review D22): the greenhouse sentence moved out of the farm's paragraph to its own heading, "The Greenhouse," and Facebook and Instagram moved up beside the mailing address.
+- **/recipe-for-sauerkraut** (design review D23): the ingredient and material lines, typed with "•," are a real list. The words are the same.
+- **/donations-appreciated** (design review D9): "Colorado Farm to Table, Inc. | Donate | Colorado Gives 365" is a link again, to general giving, as on CFTT's site. On /colorado-gives-update the same kind of line links CFTT's Colorado Gives organization page.
 
 ## Lines added
 
@@ -96,6 +112,8 @@ Listed in `docs/words-ok.txt`, each with its reason:
 - "CFTT: Newsletter Signup," the heading on /newsletter-signup, from CFTT's own menu label (the old page held only the embedded form).
 - "From June 2023." and "These shifts have passed, and the sign-up links are gone." on /volunteers-needed-today.
 - "The farm, Hwy 291, Salida," the place line of the past 2024 gleaning day, from CFTT's footer.
+
+Labels with no source, each listed with its reason in `docs/labels-ok.txt` (December 20, 2026): "All Posts," "Events," "Staff," "Ser voluntario," and "The Greenhouse." The empty Events page links the past events by their own titles, the newsletter sign-up with CFTT's "Sign up for our newsletter!", and the Volunteer page by its heading, "How to Volunteer with CFTT." /volunteers-needed-today links the same heading under its dated note.
 
 ## Headings and lists
 

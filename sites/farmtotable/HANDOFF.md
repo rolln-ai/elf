@@ -5,13 +5,13 @@ This is a rebuild of [coloradofarmtotable.org](https://www.coloradofarmtotable.o
 ## What you received
 
 - **The preview:** https://farmtotable.elf.rolln.ai/. Search engines are told to stay away from it, and every page says it is a volunteer-built concept, not your official site.
-- **113 pages, 112 of them at their old Wix addresses:**
+- **112 pages, 111 of them at their old Wix addresses:**
   - the home page, About, Our impact, Partners, Team, Contact, Volunteer (in English and Spanish), Colorado Gives Day, and the other pages from your menu;
   - the blog, its 11 categories, 3 of its tags, and all 32 posts;
   - the Newsletter articles archive and its 47 articles, recipes, and committee pages;
   - one new page, `/events`, which lists events from the editor and hides each one when it ends.
-- **Your 9 PDFs** (three annual reports, five Form 990s, and the board application), at their old `/_files/ugd/` addresses.
-- **Every old address has an answer.** Nine redirect (301) to the page that now carries them, and eleven answer "gone" (410). `docs/url-map.csv` has all 142 rows, each with its reason.
+- **Your three annual reports** (2022, 2023, and 2024), as PDFs at their old `/_files/ugd/` addresses. The five Form 990s and the board application PDF are withheld (see "Privacy notice for CFTT" and "The PDFs").
+- **Every old address has an answer.** Ten redirect (301) to the page that now carries them, and seventeen answer "gone" (410), six of them the withheld PDFs. `docs/url-map.csv` has all 142 rows, each with its reason.
 - **An editor** for what changes during the year:
   - the home page and the tractor campaign;
   - posts and newsletter articles;
@@ -19,7 +19,7 @@ This is a rebuild of [coloradofarmtotable.org](https://www.coloradofarmtotable.o
   - volunteer information;
   - the team and board;
   - partners and contributors;
-  - giving, annual reports, and 990s;
+  - giving and annual reports;
   - equipment for sale;
   - your contact details and the footer.
 - **No trackers, no pop-ups, no forms, and nothing embedded from another site.**
@@ -39,40 +39,45 @@ pnpm serve             # serves the built site at http://localhost:41162
 
 | Check | What it guards | Last result |
 | --- | --- | --- |
-| `check-secrets` | No auto-login link, session token, Google Maps key, or Mailchimp click id (`mc_cid`, `mc_eid`) in `docs/`, `src/`, or `public/` | 6,863 addresses in 404 files, none flagged |
-| `contrast` | The five color tokens and every pair on every ground: 4.5 to 1 for words, 3 to 1 for buttons and the focus ring. White never goes on corn or the action orange | 16 pairs pass |
-| `check-uploads` | Editors can upload images only, and `public/_files/` holds PDFs only | 71 files |
-| `check-guards` | Hostile cases against the link rules, the text formatter, editor sign-in (against a stand-in for GitHub), and the release script. Donate, the tractor campaign, Harvest Circle, and volunteer sign-up can't be swapped, changed, or dropped | 388 cases pass |
+| `check-secrets` | No auto-login link, session token, Google Maps key, Mailchimp or ad click id (`mc_cid`, `mc_eid`, `fbclid`, `gclid`, and the like, also nested and encoded), or Facebook link wrapper (`l.facebook.com/l.php`) in `docs/`, `src/`, or `public/` | 6,982 addresses in 409 files, none flagged |
+| `contrast` | The five color tokens and every pair on every ground: 4.5 to 1 for words, 3 to 1 for buttons and the focus ring. White never goes on corn or the action orange | 15 pairs pass |
+| `check-uploads` | Editors can upload images only, and `public/_files/` holds PDFs only | 66 files |
+| `check-pdfs` | Every PDF in `public/` is on `scripts/pdf-approved.json` by SHA-256 at its own path, with who reviewed its contents and what they found, and none holds Form 990, Schedule B, or Form 8879-EO text (in its bytes, its compressed streams, or its extracted text). It tries itself on made-up filings first | 3 annual reports pass; the self-test refuses 4 filings, an unlisted file, a moved file, and an unsigned approval |
+| `check-guards` | Hostile cases against the link rules (including each placed body link inside the page's main content), the text formatter, editor sign-in (against a stand-in for GitHub), and the release script (its settings pull runs in a throwaway folder). Donate, the tractor campaign, Harvest Circle, and volunteer sign-up can't be swapped, changed, or dropped | 512 cases pass |
 | `check-vendor` | The editor's files are the published Decap CMS 3.18.0, byte for byte | 98 files |
-| `check-map` | The URL map, the pages, and the routes agree, with no address listed twice | 142 rows: 121 kept, 1 new, 9 redirected, 11 gone |
-| `check-words` | Every line of text against the saved copy of your old site (`docs/crawl/`). A line that differs must be listed in `docs/words-ok.txt`, with its reason | 1,036 lines, 0 problems |
-| `copy-check` | No em dash, spaced en dash, or hyphen set as a dash, and Oxford commas. Your own sentences that keep an em or en dash are listed in `docs/copy-check-ok.txt`, word for word, and each must still be on a page | 115 pages, 0 findings |
-| `check-legal` | "Colorado Farm To Table is a 501 (c)(3) non-profit recognized by the IRS. Federal Tax ID: 20-4006105." and the footer's address, phone, and email, word for word on every page | 115 pages, 0 problems |
-| `check-labels` | Every heading, link, and button is in your words, or is listed with a reason in `docs/labels-ok.txt` | 4,443 labels, 0 problems |
-| `check-links` | Every link on every built page. Every Donate goes to general giving, every Donate Now to the tractor campaign, Harvest Circle to the organization page, and Apply Here to ChaffeeVolunteers.org. Every email link is one coloradofarmtotable.org mailbox. Every phone number is a `tel:` link. No link to a page that answers 410 | 4,381 internal links and 1,427 outside addresses on 115 pages, 0 problems |
-| `check-cms` | The editor has a field for everything in the content | 111 files, 0 problems |
-| `words` | The home page stays under 450 visible words | 391 (header 11, main 244, footer 136) |
+| `check-map` | The URL map, the pages, and the routes agree, with no address listed twice | 142 rows: 114 kept, 1 new, 10 redirected, 17 gone |
+| `check-words` | Every line of text against the saved copy of your old site (`docs/crawl/`). A line that differs must be listed in `docs/words-ok.txt`, with its reason | 976 lines, 0 problems |
+| `check-paragraphs` | No sentence is split into two paragraphs (a line break in your Wix text is not a paragraph). Poems and lettered steps keep their lines | 96 files, 0 problems |
+| `og --check` | Every post whose cover is 1,200 pixels or wider has its own share card | 4 of 4 |
+| `copy-check` | No em dash, spaced en dash, or hyphen set as a dash, and Oxford commas. Your own sentences that keep an em or en dash are listed in `docs/copy-check-ok.txt`, word for word, and each must still be on a page | 114 pages, 0 findings |
+| `check-legal` | "Colorado Farm To Table is a 501 (c)(3) non-profit recognized by the IRS. Federal Tax ID: 20-4006105." and the footer's address, phone, and email, word for word on every page | 114 pages, 0 problems |
+| `check-labels` | Every heading, link, and button is in your words, or is listed with a reason in `docs/labels-ok.txt` | 4,406 labels, 0 problems |
+| `check-links` | Every link on every built page. Every Donate goes to general giving, every Donate Now to the tractor campaign, Harvest Circle to the organization page, and Apply Here to ChaffeeVolunteers.org. The header's Volunteer goes to `/volunteer` on every page. Each placed body link must sit in the page's main content, and removing any one of them must fail. Every email link is one coloradofarmtotable.org mailbox. Every phone number is a `tel:` link. No link to a page that answers 410 | 4,389 internal links and 1,415 outside addresses on 114 pages, 16 placed body links each caught when removed, 0 problems |
+| `check-cms` | The editor has a field for everything in the content, its tab says "Colorado Farm to Table content editor," and no other organization's name is in the output | 110 files, 0 problems |
+| `words` | The home page stays under 450 visible words | 420 (header 11, main 273, footer 136) |
 
 These run against a served copy (`pnpm serve` in another terminal) in Chrome, through Playwright. `pnpm check:browser` runs them all:
 
 | Check | What it guards | Last result |
 | --- | --- | --- |
-| `check:motion` | The print pass runs only on the home page's tractor and transplanting photos, the Colorado Gives Day head, and the Volunteer head. It follows the scroll and finishes, and with reduced motion or forced colors the photos are simply in color. Nothing else on any page moves | 286 checks pass |
-| `check:faces` | No text sits over any photo's visible area, at 1440, 1024, 768, and 390, at the top and after a scroll, on every page and the 404 | 568 photo views on 114 pages pass |
-| `check:overlap` | No photo or halftone makes text hard to read | 26,468 lines on 114 pages at 6 widths pass |
+| `check:motion` | The print pass runs only on the home page's tractor and transplanting photos, never on a page head, and no photo in the top half of a first screen starts in halftone. No CSS ties a pass to page scroll (`scroll()`). It follows the photo into view and finishes, and with reduced motion or forced colors the photos are simply in color. Nothing else on any page moves | 252 checks pass |
+| `check:figures` | No stat strip: no run of three or more big-number figures (32 pixels and up) with fewer than 25 words between them, on any page at 1440 and 390. It tries itself on a made-up ledger first | 224 page views pass |
+| `check:sizes` | No photo is drawn wider than its file, on any page at 1440 and 390 | 224 page views pass |
+| `check:faces` | No text sits over any photo's visible area, at 1440, 1024, 768, and 390, at the top and after a scroll, on every page and the 404 | 620 photo views on 113 pages pass |
+| `check:overlap` | No photo or halftone makes text hard to read | 26,199 lines on 113 pages at 6 widths pass |
 | `check:dates` | An event leaves `/events` when it ends, Salida time, with no rebuild, and the empty line takes its place. The phone menu opens, closes on Escape, and returns focus, and works with no script | 29 checks pass |
-| `check:call` | Donate and Volunteer are on screen and pressable at every scroll stop on every page | 3,808 stops on 114 pages at 4 widths pass |
-| `check:edges` | Everything lines up on the twelve-column grid, never wider than 1,560 pixels | 10,139 items on 113 pages pass |
-| `check:overflow` | Nothing runs off the page, also with WCAG text spacing | 113 pages at 5 widths pass |
-| `check:type` | No text under 17 pixels on a phone, and no number or phone number broken across two lines | 3,105 numbers on 114 pages pass |
-| `check:focus` | Every link and button shows the focus ring, is on screen when the keyboard reaches it, and is at least 48 pixels tall | 8,638 stops pass |
+| `check:call` | Donate and Volunteer are on screen and pressable at every scroll stop on every page | 3,794 stops on 113 pages at 4 widths pass |
+| `check:edges` | Everything lines up on the twelve-column grid, never wider than 1,560 pixels | 10,076 items on 112 pages pass |
+| `check:overflow` | Nothing runs off the page, also with WCAG text spacing | 112 pages at 5 widths pass |
+| `check:type` | No text under 17 pixels on a phone, and no number or phone number broken across two lines | 3,065 numbers on 113 pages pass |
+| `check:focus` | Every link and button shows the focus ring, is on screen when the keyboard reaches it, and is at least 48 pixels tall | 8,573 stops pass |
 | `check:headings` | Headings sit with their own words, one h1 per page, and no skipped levels | 1,374 headings pass |
-| `check:lines` | A link inside a sentence stays a word in the line, an arrow stays beside its last word, and no heading sits inside a list | 2,355 links and 580 arrows pass |
-| `check:modes` | Text still reads at AA with protanopia, deuteranopia, tritanopia, and no color. In forced colors, buttons keep borders. With more contrast, buttons get a solid outline and lines darken | 165 text pairs on 15 pages pass |
-| `check:axe` | axe-core accessibility rules | 0 problems on 114 pages at 390 and 1440 pixels |
-| `check:redirects` | Every old address answers as the map says, live | 142 of 142 rows pass, with no chains, all 293 answers carry `noindex, nofollow`, and all 9 PDFs get one sandboxed policy (`docs/redirect-check.md`) |
+| `check:lines` | A link inside a sentence stays a word in the line, an arrow stays beside its last word, and no heading sits inside a list | 2,350 links and 575 arrows pass |
+| `check:modes` | Text still reads at AA with protanopia, deuteranopia, tritanopia, and no color. In forced colors, buttons keep borders. With more contrast, buttons get a solid outline and lines darken | 168 text pairs pass |
+| `check:axe` | axe-core accessibility rules | 0 problems on 113 pages at 390 and 1440 pixels |
+| `check:redirects` | Every old address answers as the map says, live. The five withheld Form 990 addresses must answer the firewall's 403 (see "The PDFs") | REDIRECT_RESULT |
 
-Lighthouse 12.8.2, mobile, on the live preview, December 20, 2026:
+Lighthouse 12.8.2, mobile, on the live preview, December 20, 2026, before the review fixes (not rerun since):
 
 - **Pages:** the home page, About, Volunteer, Team, and T.J.'s tractor letter.
 - **Scores:** 100 for performance, accessibility, and best practices on all five.
@@ -84,12 +89,12 @@ The editor is at `/admin`. On the preview it opens so you can look, but sign-in 
 
 | In the editor | What it holds |
 | --- | --- |
-| **Pages** (11) | About, Volunteer, the Spanish volunteer page, Harvest Circle (members and partners), Contact, Current openings, the board application, the Colorado Gives 2025 page, the Earth to Table 2025 recap, the newsletter sign-up page, and the old PayPal page. Each has a head ground (corn, paper, dirt, or ink), a photo, links under the head, and the text |
-| **Blog posts** (32) | Title, date, category, tags, author, cover photo, and text |
-| **Newsletter articles and committees** (47) | Title, date, kind (article, issue, recipe, or committee), an issue's contents in order, and text |
+| **Pages** (10) | About, Volunteer, the Spanish volunteer page, Harvest Circle (members and partners), Contact, Current openings, the board application, the Earth to Table 2025 recap, the newsletter sign-up page, and the old PayPal page. Each has a head ground (corn, paper, dirt, or ink), a photo and where its crop keeps its subject, links under the head, and the text |
+| **Blog posts** (32) | Title, date, category, tags, author, cover photo and where its crop keeps its subject, and text. A cover that stands upright or is under 1,300 pixels wide is shown whole beside the title, never cut to the wide band |
+| **Newsletter articles and committees** (47) | Title, date, kind (article, issue, recipe, or committee), an issue's contents in order, a dated note for an out-of-date page with where to go instead, and text |
 | **Events** (2) | Title, start and end in Salida time, place, a link, and text. An event leaves `/events` by itself when it ends, with no rebuild. When none are left, the page says "No upcoming events." Both events here (Earth to Table 2025 and the 2024 gleaning day) have passed |
 | **Team and board** (9) | Name, role, group (staff or board), photo, and bio |
-| **Settings** (10) | Contacts and the footer, the home page's words, the tractor campaign (heading, goal, letter link, gift levels, and button), giving (the gift sizes as you wrote them, Harvest Circle, and the mailing address for checks), volunteer information (the season, shift times, what to bring, the sign-up link, and the Spanish page), the impact page, partners and contributors, annual reports and 990s by year, equipment for sale, and the blog's categories |
+| **Settings** (10) | Contacts and the footer, the home page's words, the tractor campaign (heading, goal, letter link, gift levels, and button), giving (the gift sizes as you wrote them, Harvest Circle, and the mailing address for checks), volunteer information (the season, shift times, what to bring, the sign-up link, and the Spanish page), the impact page, partners and contributors, annual reports by year, equipment for sale, and the blog's categories |
 
 Some things to know:
 
@@ -113,7 +118,7 @@ It deploys only a clean tree whose commit is already pushed. It refuses to start
 
 The headers and routes are in `routing.json`, not `vercel.json`. `pnpm build` writes them into the finished output: headers first, then the nine redirects, then the eleven "gone" answers. Keep new rules out of `vercel.json`, because Vercel would put them ahead of these.
 
-Link the folder once before the first release: `vercel link --yes --project elf-farmtotable --scope rolln`, in `sites/farmtotable/`. Never link `gallery/`, which belongs to the concepts project (`elf-farmtotable-concepts`). Delete any `.env.local` that `vercel pull` writes.
+Link the folder once before the first release: `vercel link --yes --project elf-farmtotable --scope rolln`, in `sites/farmtotable/`. Never link `gallery/`, which belongs to the concepts project (`elf-farmtotable-concepts`). The release script pulls the production settings in a throwaway folder outside the site, copies back only `.vercel/project.json`, and deletes the folder even when the pull fails. It refuses to start if a `.env` file (other than `.env.example`) is already in the site folder or `.vercel/`.
 
 After each deploy:
 
@@ -122,7 +127,7 @@ curl -sI https://farmtotable.elf.rolln.ai/ | grep -i x-robots-tag
 node scripts/check-redirects.mjs https://farmtotable.elf.rolln.ai
 ```
 
-The second asks for every old address, with a short pause between each, and writes `docs/redirect-check.md`. Commit it.
+The second asks for every old address, with a short pause between each, and writes `docs/redirect-check.md`. Commit it. It asks for the five withheld Form 990 addresses with `HEAD` only and expects 403 from the Vercel firewall rule "Block Form 990 PDFs (donor and e-file data)" on project `elf-farmtotable`, which answers before the site's own 410. If one of them ever answers 200, it stops at once. Leave that rule in place on every host the site is served from, and copy it to your own Vercel project before you deploy there.
 
 On your own Vercel account:
 
@@ -164,7 +169,7 @@ Sign-in refuses to run on `*.elf.rolln.ai` and `*.vercel.app`. Until `CMS_REPO` 
 - **Update the volunteer season** in Settings each spring. The home page and the Volunteer page read it from there.
 - **New posts** go in Blog posts, with a category. A category page lists its posts by itself.
 - Run `pnpm outdated` and `pnpm audit` every few months. Every version is exact, so nothing changes until you choose. Decap CMS is copied into `public/admin/decap/`, so `pnpm audit` does not cover it.
-- Share images are drawn by `node scripts/og.mjs` from your own photos, with no text over faces. The icons, from your seal, are drawn by `node scripts/icons.mjs`.
+- Share images are drawn by `node scripts/og.mjs` from your own photos, over a corn band with your seal, with no text over the photo. Run it again after adding a post with a cover 1,200 pixels or wider; the build says so if you forget. The icons, from your seal, are drawn by `node scripts/icons.mjs`.
 
 ## Removing noindex at cutover
 
@@ -184,6 +189,7 @@ Do these in order, before coloradofarmtotable.org points at this site.
 - **Every answer from this site carries `noindex, nofollow`,** including the 404, the redirects, the 410s, and the redirect that takes a slash off an address.
 - **`?date=2027-03-14`** on a preview address shows the site as it will look on that day, so you can watch an event leave. It does nothing on your own domain.
 - **A single deployment's own long address** (`elf-farmtotable-...-rolln.vercel.app`) shows Vercel's team sign-in. That is Vercel's page, not this site's.
+- **Two edge answers are Vercel's, not the site's, and carry less than `noindex, nofollow`:** the `http://` to `https://` upgrade (a 308 with no robots header at all) and the blocked answer for a source map address (`noindex` only). Neither serves any of the site's content, and the build writes no source maps. The five withheld Form 990 addresses also answer with the firewall's 403, which has no robots header (security review S9).
 
 ## Forms, embeds, and outside links
 
@@ -196,35 +202,37 @@ Nothing on the preview posts anywhere, and nothing from another site is embedded
 | The tractor campaign | "Donate Now" on the home page's tractor band and on T.J.'s letter goes to https://www.coloradogives.org/story/0w7lze, pinned. The expired match lines ($1M+ Incentive Fund, the monthly match) are gone | When the campaign ends, change it in Settings |
 | Harvest Circle ("Become a Member or Partner") | Your Colorado Gives organization page, as on the live site | Nothing to do |
 | PayPal button page (`/don-329861`) | Kept, with its "Click here to donate using ColoradoGives" link to general giving. The PayPal button is not copied | Close the PayPal button if it is no longer used |
-| Volunteer sign-up | "Apply Here" and the header's Volunteer go to https://www.chaffeevolunteers.org/agency/detail/?agency_id=121250, pinned, with the email and phone your pages give | Nothing to do |
+| Volunteer sign-up | "Apply Here" goes to https://www.chaffeevolunteers.org/agency/detail/?agency_id=121250, pinned, with the email and phone your pages give. The header's Volunteer goes to this site's own `/volunteer` page, which holds the season, the hours, and Apply Here; `check-links` holds it there on every page | Nothing to do |
 | Newsletter sign-up (Mailchimp embed) | `/newsletter-signup` links to your live sign-up page | A sign-up you own, then its address in `src/lib/link-hosts.json`, under `fixed` |
-| Contact form (Wix form) | `/contact` has your phone, email, the farm on the map, and your social links, with the mailing address in the footer. "Contact form" links to your live contact page | A form you own, or drop the button and keep the email link |
-| Board application form (Wix form) | `/board-application` keeps "Download application" (the PDF, kept here) and the email, and "Apply" links to your live form page | A form you own, or the PDF and an email link |
+| Contact form (Wix form) | `/contact` has your mailing address, phone, email, and social links on the left, and the farm and the greenhouse, each with its own directions, on the right. "Contact form" links to your live contact page. Our Partners ends with a link to it | A form you own, or drop the button and keep the email link |
+| Board application form (Wix form) | `/board-application` keeps your words about the board, and "Apply" links to your live board page. The sentence that sends completed applications to a personal mailbox and the application PDF, which says the same, are withheld (see "Suggested edits") | A form you own, sent to a role inbox |
 | Instagram feed (`/gallery`) | Your Instagram account, as a link | Nothing to do |
 | Google Map (contact, footer) | A plain link to the farm on Google Maps | Nothing to do |
 | Facebook Like box | Facebook, as a link, in the footer | Nothing to do |
 | YouTube video (home) | "Watch video" links to it on YouTube | Nothing to do |
 | Earth to Table 2025 tickets (ticketbud) | Not linked. The event is past, and `/earth-to-table-2025` redirects to its recap | Nothing to do |
-| Annual reports and 990s | PDFs here, at their old addresses | Nothing to do |
+| Annual reports | PDFs here, at their old addresses | Nothing to do |
+| Form 990s | Withheld: not linked, and the five addresses answer 403 | Replace the packets on your own site (see "Privacy notice for CFTT") |
 | Events (Wix events) | A dated list from the editor that hides each event when it ends | Nothing to do |
 | Social | Facebook and Instagram in the footer | Nothing to do |
 | Pop-ups and analytics | None | Add your own analytics if you want them |
 
 ### The PDFs
 
-Each was downloaded once from your site with a plain request and is served byte for byte at its old address:
+Each annual report was downloaded once from your site with a plain request and is served byte for byte at its old address:
 
 | File | Address | Size | SHA-256 |
 | --- | --- | --- | --- |
 | 2024 Annual Report | `/_files/ugd/5c9309_ffb265bba8e14e36a9116e8dfaf66daa.pdf` | 9.0 MB | `dc3b72f42017df8fe536c26309788eabdfd2702eb8ffef1d77db26a9ba0202d2` |
 | 2023 Annual Report | `/_files/ugd/5c9309_4729724d3df64facafee61edc3d5d8a3.pdf` | 12 MB | `627d01a6ed2be718e5fce62664b77a8c8313399cc5f3fea573afc69e77ef207e` |
 | 2022 Annual Report | `/_files/ugd/5c9309_cfaa9b3aec6b4c3b953df433add92c51.pdf` | 18 MB | `3eadd0fa794b609a81ce7a1b2690022bf76b0f351d07b22528e831e274edbe71` |
-| 2024 Form 990 | `/_files/ugd/5c9309_4d7555dd4b5b41e79feb4c9a09b175f7.pdf` | 0.4 MB | `a20f291231275d6da035ab6864cd8340c5eb885147bb9b60254ab788f0ca7e8f` |
-| 2023 Form 990 | `/_files/ugd/5c9309_6e4f6c62ce394730bf8c9bb0f64ffada.pdf` | 0.5 MB | `6bf0f8939a1d355b5d2b5d0883f94333aaa58c2d6a74ffc0e7293edc87c00403` |
-| 2022 Form 990 | `/_files/ugd/5c9309_77a2878b307c4a8fb053b03823564946.pdf` | 0.4 MB | `819110366c87e5735bbe104c5256ecce1cf413cec3af013b8664c50057a11ab9` |
-| 2021 Form 990 | `/_files/ugd/5c9309_9533c56b1bac4dad937e8cf7142661e9.pdf` | 0.3 MB | `f3d656c9aec0fab9b530d0839cf87b3fcc60f7c39c6995f73c2ce02504335766` |
-| 2020 Form 990 | `/_files/ugd/5c9309_f80b83e477d54a7cb9047062738ae6ff.pdf` | 3.1 MB | `1fbf5107479a9c2cfaae92f5f47ff77d1f42dcdf71f32854b7c9fb8ac368387c` |
-| Board application | `/_files/ugd/5c9309_0795c35dcabb4ad5b5da6673d57e86b4.pdf` | 0.1 MB | `f0891e4bb92b91e7d828e0b4181bdde36c637369ae485b27c3e36e4b1c032801` |
+
+All three were read for signature pages, e-file PINs, tax forms, and donor addresses before they stayed. None has a signature page, a PIN, or any Form 990, Schedule B, or Form 8879-EO page. Donors appear by name only, as thanks, with no address or gift amount. The only address, mailbox, and phone in them are CFTT's own. The result is recorded beside each file's hash in `scripts/pdf-approved.json`, and `check-pdfs` refuses any PDF that isn't listed there or holds tax-form text.
+
+Withheld, answering "gone" or the firewall's 403 instead:
+
+- **The five Form 990 packets (2020 to 2024).** Each includes e-file signature authorization details, contributor names and addresses with gift amounts on Schedule B, or both. They are not linked anywhere on this site, they are not in its files or its history, and their five addresses answer 403 from a Vercel firewall rule, which comes before the site's own 410. `docs/url-map.csv` marks them "withheld: the filing includes e-file authorization and contributor details; CFTT to supply public-inspection copies." See "Privacy notice for CFTT."
+- **The board application PDF** (`/_files/ugd/5c9309_0795c35dcabb4ad5b5da6673d57e86b4.pdf`) answers 410. It tells applicants to send their completed form to a personal mailbox. `/board-application` links your own board page instead.
 
 The LEARN MORE and sponsorship PDFs linked from the Earth to Table pages were not fetched, since the event is past.
 
@@ -238,13 +246,15 @@ The LEARN MORE and sponsorship PDFs linked from the Earth to Table pages were no
   - `/creative-corner-1` to `/creative-corner`, a Wix copy;
   - `/for-sale` and `/items` to `/equipment-for-sale`, Wix copies of the same listing;
   - `/earth-to-table-2025` to `/earth-to-table-2025-recap`, since the event is past;
+  - `/colorado-gives-2025` to `/colorado-gives-day`, since the 2025 page was a head and one button with no words of its own;
   - four blog tags (`colorado-farm-to-table`, `colorado-gives-day`, `massey-ferguson-m-series`, and `tj-mcdaniel`) to the Colorado Gives category, which holds exactly the same two posts. The other three tags keep their own pages.
 - **Gone (410):**
   - `/2024-info-brochure`, `/appreciation-brunch`, `/southwestern-corn-salad`, and `/steak-tacos-with-cabbage`, which are only pictures of a brochure, a flyer, or a recipe card;
   - `/cftt-seeks-executive-director` and `/jobopenings`, filled job postings;
   - `/general-7`, an untouched Wix template;
-  - four `/profile/...` Wix member pages.
-- **Kept with a dated note:** `/volunteers-needed-today`, a June 2023 shift list, says "From June 2023. These shifts have passed, and the sign-up links are gone." at the top.
+  - four `/profile/...` Wix member pages;
+  - the five Form 990 packets and the board application PDF, withheld (see "The PDFs"). The 990 addresses answer the firewall's 403 before the site's 410 can.
+- **Kept with a dated note:** `/volunteers-needed-today`, a June 2023 shift list, opens with "From June 2023. These shifts have passed, and the sign-up links are gone." under its title, followed by a link to "How to Volunteer with CFTT."
 
 ## Brand rationale
 
@@ -264,13 +274,32 @@ Haydn looked at eight concepts on December 20, 2026 and chose GPT's round-two co
 
 White never sits on corn or the action orange, and every pair is checked in the build.
 
-**Layout.** One wrapper and a twelve-column grid, at most 1,560 pixels wide, on every page. The long photographs run the full width of the grid. Stories use six columns of photo and five of words, with one column to breathe. Inner pages keep the home page's order: an Anton page title on corn, paper, dirt, or ink; one wide photo from your own archive; the six-and-five story rows; and the corn tagline band before the footer. The blog, the team, the partners, and the impact page each have a layout of their own drawn from those rows and the poster type, not rows of equal cards. Board members' names stay beside their long bios as you read.
+**Layout.** One wrapper and a twelve-column grid, at most 1,560 pixels wide, on every page. The long photographs run the full width of the grid. Stories use six columns of photo and five of words, with one column to breathe, and the photo sits at the top of its words. Inner pages keep the home page's order: an Anton page title on corn, paper, dirt, or ink; one wide photo from your own archive; the six-and-five story rows; and the corn tagline band before the footer. A head photo that stands upright or is under 1,300 pixels wide sits whole beside the title instead, and no photo anywhere is shown wider than its file: a photo under 800 pixels takes four columns beside its words. On a wide screen, text with no photo sits on the grid's middle eight columns. The blog, the team, the partners, the gallery (even rows: a very wide photo alone, the rest in pairs of one height), and the impact page each have a layout of their own drawn from those rows and the poster type, not rows of equal cards. Board members' names stay beside their long bios as you read.
 
-**Motion.** One, the print pass, in CSS only. A five-pixel dot pattern over a single-color copy of the photo clears from the bottom up as the photo scrolls into view, and leaves it in full color. It runs on the home page's tractor and transplanting photos, and on the Colorado Gives Day and Volunteer heads. The photos and words never move. With reduced motion, in forced colors, or in a browser without scroll timelines, the photos are simply in color.
+**Motion.** One, the print pass, in CSS only. A five-pixel dot pattern over a single-color copy of the photo clears from the bottom up as the photo scrolls into view, and leaves it in full color. It runs on the home page's tractor and transplanting photos only. Every page head, the Volunteer and Colorado Gives Day heads included, opens in full color, so no face is ever under the dots when a page opens. The photos and words never move. With reduced motion, in forced colors, or in a browser without scroll timelines, the photos are simply in color.
+
+**Share cards.** Each share image is one of your photos over a band of corn with your seal, cut by `node scripts/og.mjs`, with no words over the photo. A post whose cover is 1,200 pixels or wider shares its own cover. Every tab title ends "| Colorado Farm to Table."
+
+## Privacy notice for CFTT
+
+**Your own site, coloradofarmtotable.org/about, links the same five Form 990 packets (2020 to 2024) that this preview withheld.** They are complete, unredacted filings. Four include the completed e-file signature authorization (Form 8879-EO), with the officer's and the preparer's PIN fields filled in, and four include Schedule B, which pairs contributors' names and mailing addresses with their gift amounts. The packets are still public on your site today.
+
+We recommend that you:
+
+1. **Replace the five links on your About page with public-inspection copies.** The IRS's public-disclosure rules do not require you to show contributor names or addresses on Schedule B, and Form 8879-EO is not part of the public return. Your preparer can give you copies with both left out.
+2. **Ask your preparer whether the exposed PINs need any action,** such as choosing new ones for future filings.
+3. **Delete the old files from your Wix media library,** not only the links, since a file's address keeps working after its link is gone.
+
+This preview does not quote any value from the filings, and the files are not in its repository or its history.
 
 ## Suggested edits
 
 Your words are here as you wrote them. These are for you to decide.
+
+### Privacy and contact
+
+- **Your Form 990s.** coloradofarmtotable.org/about links five unredacted Form 990 packets with e-file PINs and donors' names and addresses. Replace them with public-inspection copies, with no Schedule B names or addresses and no Form 8879-EO, and ask your preparer whether the exposed PINs need action. See "Privacy notice for CFTT."
+- **The board application** asks applicants to return it to a person's own mailbox, in the page's words and in the PDF. This site withholds both. Choose a role inbox (like the info@ address), or a form you own, and put the application back with it.
 
 ### Numbers that disagree
 
@@ -285,11 +314,13 @@ This site uses the newest figure in each page's own words, in sentences, with no
 
 ### Out of date or confusing
 
+- **Our Impact's 2024 figures.** This site tells the 2025 season in your sentences, with one pound count (98,999 pounds in 2025). The 2024 impact list (pounds donated, the gain over 2023, servings, volunteer hours, and in-kind support) is left off, since the page set it as a row of figures and its numbers don't match the newer ones. Update /impact with the figures you want to stand by.
+- **A photo that didn't come across.** "Colorado Gives Update" shows a photo of Laurie Kari and Betsy Dittenber on your site. It wasn't fetched for this build, so the article runs without it. "Click here for details," which on your site points to the SDCEA's own page, is cut here, since the saved copy of your site has no address for it.
 - **"Since you’ve already signed up..."** on /volunteer comes before the sign-up link. Consider moving it after.
 - **Laurie Kari** retired June 2 (/laurie-kari-announces-retirement), but /current-openings still names her, with her email address. This site shows Kelly Church as Executive Director, and Laurie as retired. Update /current-openings.
 - **The tractor's model.** T.J.'s letter says "our Massey 856," and "Your Gift Gets Us Moving" is tagged Massey Ferguson M Series. The tractor in the letter's photo (`farmer-on-old-red-tractor.jpg`) is badged International. The letter is kept word for word here, and no caption, alt text, or heading near the photo names a model. Confirm which tractor is pictured.
 - **Three names for one volunteer site:** ChaffeeVolunteers.org, Volunteers in Action, and viachaffee.org. This site links ChaffeeVolunteers.org. Use one name.
-- **The board.** The committee pages list Lisa Siegfried as Board President, and the tribute says she retired from the Board, with Allison Groom as President. The board application still names Lisa's email. Update the committee pages and the application.
+- **The board.** The committee pages list Lisa Siegfried as Board President, and the tribute says she retired from the Board, with Allison Groom as President. The board application on your site still sends completed forms to Lisa's own mailbox (withheld here; see "Privacy and contact"). Update the committee pages and the application.
 - **Equipment for sale.** The listing is kept as written, with its prices ($750, $600 with hydraulics, and $600) and contact. Confirm the items are still for sale. The prices carry no currency note; add "USD" or a dollar note if buyers outside the US might see it. Which price goes with which item is not always clear from the page.
 - **Wix copies.** `/copy-of-colorado-farm-to-table-impact`, `/creative-corner-1`, `/for-sale`, and `/items` are second copies of other pages. They redirect here. Remove them on Wix too.
 - **The 2024 brochure, the appreciation brunch flyer, and two recipe cards** are pages that hold only a picture of text. A screen reader can't read them. They answer "gone" here. If you want them back, type out their words.
@@ -302,7 +333,9 @@ This site uses the newest figure in each page's own words, in sentences, with no
 - "Dan Mackenben" in the team heading, against "Dan Mackeben" elsewhere and in the photo's file name.
 - "T.J. McDaniels" in Kelly Church's bio (/team), against "T.J. McDaniel" everywhere else.
 - "Para espanol haga clic aqui" (/volunteer), missing its accents ("Para español haga clic aquí").
-- "Alimenta al Hamriento" on the Spanish volunteer page ("Hambriento").
+- "Alimenta al Hamriento" on the Spanish volunteer page ("Hambriento"). It is kept in the page's lede.
+- "a v ariety" ("The Importance of Pollinators"), with a space inside "variety."
+- **The Spanish volunteer page** has no Spanish words for its button, its tab, its link to the English page, or its photo descriptions, so those stay in English and are marked as English for screen readers: "Apply Here," "Spanish language volunteer information," "How to Volunteer with CFTT," and the photo descriptions. Its short title, "Ser voluntario," is cut from your own first sentence there.
 - "much-need": the brief listed this slip from your site's banner, but the saved copy of your site has only "much-needed," so there was nothing to keep or fix here.
 
 ### Text that was changed
@@ -315,22 +348,27 @@ This site uses the newest figure in each page's own words, in sentences, with no
 
 - **The home page order** puts the corn tagline band right under the ink volunteering band, as the concept does. The house rule is no bright full-bleed band right under a dark one. The tagline band is flat corn, not a photo, and it is the concept's own close, so it stays.
 - **The intro sentence.** The concept's intro combined two pages. It is now one sentence you wrote, cut but not reworded: "Colorado Farm to Table is a volunteer-powered nonprofit farm in Salida that grows fresh produce for distribution to food banks throughout Colorado."
-- **Head photos** get the print pass over the first half screen of scroll, since they are on screen when the page opens.
-- **Split headlines** are fitted to the measure from Anton's letter widths (`src/lib/anton.ts`), so "Volunteer" and the campaign heads never overflow on any screen. A page title with one long word, like "Vermicomposting101," is fitted the same way.
+- **Head photos** are in full color when a page opens. The print pass belongs only to photos that scroll into view from below.
+- **Split headlines** are fitted to the measure from Anton's letter widths (`src/lib/anton.ts`), both lines at one size, the size at which the longer fills the measure, so "How to Volunteer" and "with CFTT" read as one title and Apply Here sits beside the second line, on the first screen at 1440 by 900 and 1280 by 720. A page title with one long word, like "Vermicomposting101," is fitted the same way.
 - **Board names stay in view** beside long bios on wide screens, so no name sits alone over empty space.
 
 **Words**
 
 - **Your em and en dashes are kept** inside your own sentences, such as "zucchini—grown exclusively for the hungry" (About), word for word. All 41 are listed in `docs/copy-check-ok.txt`. Hyphens used as dashes (" - ") were rewritten, and each is listed in `docs/copy-changes.md`.
 - **Labels with no source** on your site, such as "Skip to content," "A tractor for T.J.," "Watch video," and "Contact form," are in `docs/labels-ok.txt`, with a reason for each.
-- **Five lines are not word for word,** each listed in `docs/words-ok.txt`: the newsletter page's heading, the dated note on the June 2023 shift page, the place line of the past gleaning day, and "Nearly 100 dedicated volunteers show up consistently...," cut from the 30 years post so it stands alone.
-- **The home page** has 391 visible words: 244 in the main part, 11 in the header, and 136 in the footer (the legal line, the contact details, and the preview note).
+- **Five lines are not word for word,** each listed in `docs/words-ok.txt`: the newsletter page's heading, the dated note on the June 2023 shift page, the place line of the past gleaning day, and "Nearly 100 dedicated volunteers show up consistently...," a reword (it drops "Equally vital are the" and "who") so the home page's line stands alone. Our Impact quotes the same paragraph whole.
+- **Line breaks in your Wix text** became paragraph breaks in the first build, which split sentences in "Meet TJ McDaniel," "Tips for Garden Harvesting," and "The Importance of Pollinators." The lines are joined again, with no word changed, and `check-paragraphs` keeps them that way. Poems and lettered steps keep their lines.
+- **The home page** has 420 visible words: 273 in the main part (with the shift hours back in the volunteering band), 11 in the header, and 136 in the footer (the legal line, the contact details, and the preview note).
 
 **Pages and photos**
 
 - **Events are hidden when they end,** in the browser, Salida time. The built page also leaves out events already past on the day it was built.
 - **The yellow-squash photo** is not used, as the brief asked: its T-shirt slogan reads at any size. Its post, "Colorado Gives Day Is Tuesday, December 10," has no cover.
-- **T.J.'s letter has no cover photo.** The old red tractor is the campaign's photo on the home page, and the man on it stays unnamed.
+- **T.J.'s letter** opens with the old red tractor as its head photo, as the home page's appeal does. The man on it stays unnamed, and nothing near it names the tractor's model. T.J.'s own photo, crouching in the broccoli, sits beside "From T.J. McDaniel," and the letter is the blog's lead row.
+- **James Oberheide's portrait** on "The Farm" is shown whole beside the title, not cut at the mouth by the wide band.
+- **Volunteer Openings** opens with a volunteer walking beside the cabbage trailer, a face, not hands and boots.
+- **The Harvest Circle mark** from your page sits beside the program's first section.
+- **Our Team** sets the two staff names at least as large as the board's.
 - **Equipment photos are not used,** and the items are named from the photos' own descriptions. The prices stay as the page gives them.
 - **Committee pages** listed each member as a heading over a stock photo. Here each committee is a plain list of names, and the stock photos (one repeated on most pages) are left out.
 - **Phones were emulated** in desktop Chrome at 320, 390, 768, and 900 pixels. No physical phone was used.

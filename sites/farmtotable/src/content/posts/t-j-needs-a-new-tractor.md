@@ -4,11 +4,11 @@ date: "2026-11-09"
 updated: "2026-11-12"
 categories: ["colorado-gives"]
 tags: ["colorado-farm-to-table","colorado-gives-day","donations-fundraising","massey-ferguson-m-series","tj-mcdaniel"]
-cover: "/photos/farmer-on-old-red-tractor.webp"
-coverAlt: "A farmer at the wheel of the old red International tractor, with snowy peaks low behind him."
+campaign: true
 ---
 
-From T.J. McDaniel - Farm Manager
+From T.J. McDaniel  
+Farm Manager
 
 If you’ve spoken to me personally in the last few years, I hope you can tell how proud and amazed I am by the support the farm receives from the local community. I consider myself lucky to have a job where I am routinely inspired by people’s generosity, cooperation, and goodwill towards their neighbors. Just when I have seen one too many news stories about conflict and strife, a group of volunteers will come to the farm to pull weeds or cut cabbages in the sun motivated by the hope their labor will be a help to others in need.
 
@@ -24,6 +24,3 @@ I hope you will support us in this purchase. As excited as I am for next year’
 
 Thank you all again for your gifts of time, labor, and encouragement, and thanks in advance for supporting this major upgrade. I am so excited to see all of you next year, and I hope to make it one of our best!
 
-Monthly giving gets an extra boost right now, too. Colorado Gives Foundation will match the first $100 of any new monthly gift you set up during this time, as part of a $250K matching pool across all participating nonprofits. The sooner you start, the better your chances of getting the match!
-
-[Donate Now](pinned:organization)

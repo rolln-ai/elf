@@ -7,6 +7,8 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Rows from '../components/Rows.astro';
 import { brief } from '../lib/md';
+import Go from '../components/Go.astro';
+import { fixedLink } from '../lib/links';
 export async function getStaticPaths() {
   const pages = (await getCollection('pages')).map((e) => ({ params: { page: e.id }, props: { kind: 'page' as const, e } }));
   const articles = (await getCollection('articles')).map((e) => ({ params: { page: e.id }, props: { kind: 'article' as const, e } }));
@@ -19,8 +21,19 @@ const where = a.kind === 'page' ? `pages/${a.e.id}.md` : `articles/${a.e.id}.md`
 ---
 {a.kind === 'page' ? (
   <Base title={a.e.data.title} description={a.e.data.description || brief(a.e.body ?? '')}>
-    <PageHead heading={a.e.data.heading ?? a.e.data.title} ground={a.e.data.ground} split={a.e.data.split} lede={a.e.data.lede} photo={a.e.data.photo} photoAlt={a.e.data.photoAlt} position={a.e.data.position} press={a.e.data.press} actions={a.e.data.actions} where={where} />
-    {(a.e.body ?? '').trim() && <div class="body on-paper"><div class="wrap grid"><Rows body={a.e.body ?? ''} where={where} /></div></div>}
+    <PageHead lang={a.e.data.lang} heading={a.e.data.heading ?? a.e.data.title} ground={a.e.data.ground} split={a.e.data.split} lede={a.e.data.lede} photo={a.e.data.photo} photoAlt={a.e.data.photoAlt} position={a.e.data.position} press={a.e.data.press} actions={a.e.data.actions} where={where} />
+    {((a.e.body ?? '').trim() || a.e.data.fixed) && (
+      <div class="body on-paper" lang={a.e.data.lang === 'en' ? undefined : a.e.data.lang}>
+        <div class="wrap grid">
+          {(a.e.body ?? '').trim() && <Rows body={a.e.body ?? ''} where={where} />}
+          {a.e.data.fixed && (
+            <div class="prose ask">
+              <div class="choices"><a class="button" data-fixed={a.e.data.fixed.name} href={fixedLink(a.e.data.fixed.name, `/${a.e.id}`)}>{a.e.data.fixed.label} <Go /></a></div>
+            </div>
+          )}
+        </div>
+      </div>
+    )}
   </Base>
 ) : (
   <Base title={a.e.data.title} description={a.e.data.description || brief(a.e.body ?? '') || a.e.data.title}>

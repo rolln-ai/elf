@@ -1,0 +1,44 @@
+---
+// Our Team, in a layout of its own: the two staff as story rows, then the
+// board as a ruled roll, name and role beside each bio.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { getCollection } from 'astro:content';
+import { picture } from '../lib/photos';
+import { block } from '../lib/text';
+const all = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+const shot = async (p: (typeof all)[number], sizes: string, max: number) => (p.data.photo ? picture({ src: p.data.photo, alt: p.data.photoAlt ?? '', sizes, where: `team/${p.id}.md`, max }) : '');
+const staff = await Promise.all(all.filter((p) => p.data.group === 'staff').map(async (p, i) => ({ p, flip: i % 2 === 1, img: await shot(p, '(max-width: 44rem) 92vw, 46vw', 1200), html: block(p.body ?? '', `team/${p.id}.md`) })));
+const board = await Promise.all(all.filter((p) => p.data.group === 'board').map(async (p) => ({ p, img: await shot(p, '(max-width: 44rem) 40vw, 14vw', 600), html: block(p.body ?? '', `team/${p.id}.md`) })));
+---
+<Base title="The CFTT Team" description="Kelly Church, Executive Director; Thomas J. McDaniel, Farm Manager and Director; and the Colorado Farm to Table Board of Directors.">
+  <PageHead heading="Our Team" where="team.astro" />
+  <div class="body on-paper">
+    <div class="wrap grid">
+      <section class="staff" aria-labelledby="staff">
+        <h2 id="staff" class="sr">Staff</h2>
+        {staff.map(({ p, flip, img, html }) => (
+          <article class:list={['row', { flip }]} aria-labelledby={p.id}>
+            {img && <figure class="row-shot"><div class="frame" set:html={img} /></figure>}
+            <div class="row-text">
+              <h3 id={p.id} class="person"><span class="role">{p.data.role}</span> {p.data.name}</h3>
+              <Fragment set:html={html} />
+            </div>
+          </article>
+        ))}
+      </section>
+      <section class="people" aria-labelledby="board">
+        <h2 id="board">Board of Directors</h2>
+        <ol>
+          {board.map(({ p, img, html }) => (
+            <li>
+              <div class="face">{img ? <div class="frame" set:html={img} /> : null}</div>
+              <h3>{p.data.name}<span class="role">{p.data.role}</span></h3>
+              <div class="bio" set:html={html} />
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
+  </div>
+</Base>

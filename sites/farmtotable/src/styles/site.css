@@ -276,6 +276,64 @@ figcaption { margin-top: 10px; font-size: 1.0625rem; line-height: 1.4; }
 .index li a { font-size: clamp(1.125rem, 1.4vw, 1.3rem); }
 .index time, .index .cat { font: 650 1.0625rem/1.4 Display, sans-serif; }
 
+/* Our Impact: the season in sentences, a partner's words, and the 2024 ledger. */
+.display { font: 400 1em/1 Anton, Impact, "Arial Narrow", sans-serif; text-transform: uppercase; }
+.season { display: grid; grid-template-columns: subgrid; align-items: start; padding-bottom: clamp(30px, 3.4vw, 64px); }
+.season h2 { grid-column: 1/5; font-size: clamp(5rem, 14cqw, 15rem); line-height: .8; color: var(--dirt); }
+.season-text { grid-column: 6/-1; font-size: clamp(1.25rem, 1.8vw, 1.75rem); line-height: 1.4; font-weight: 620; }
+.season-text p { max-width: 40ch; }
+.season-text p + p { margin-top: 1em; }
+.said { border-block: 2px solid var(--ink); padding-block: clamp(28px, 3.4vw, 64px); display: grid; grid-template-columns: subgrid; }
+.said blockquote { grid-column: 1/10; margin: 0; font: 650 clamp(1.375rem, 2.1vw, 2rem)/1.35 Display, sans-serif; letter-spacing: -.02em; }
+.said figcaption { grid-column: 1/10; margin-top: 1em; font: 700 1.0625rem/1.4 Display, sans-serif; }
+.ledger { padding-top: clamp(30px, 3.4vw, 64px); }
+.ledger h2 { font: 400 clamp(2.25rem, 4.2cqw, 4.4rem)/1 Anton, Impact, "Arial Narrow", sans-serif; text-transform: uppercase; margin-bottom: .4em; }
+.ledger dl { margin: 0; }
+.ledger dl > div { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap); align-items: baseline; border-bottom: 2px solid var(--ink); padding-block: 10px; }
+.ledger dd { margin: 0; font-size: clamp(2.5rem, 6cqw, 6.5rem); line-height: 1; order: -1; font-variant-numeric: tabular-nums; }
+.ledger dt { font: 750 clamp(1.125rem, 1.6vw, 1.5rem)/1.25 Display, sans-serif; }
+.sale dl > div { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.sale dd { order: 0; font: 750 clamp(1.25rem, 2vw, 1.875rem)/1.25 Display, sans-serif; text-align: right; }
+.sale dt { font: 650 clamp(1.25rem, 2vw, 1.875rem)/1.25 Display, sans-serif; }
+.lede-line { font-size: clamp(1.25rem, 1.8vw, 1.75rem); font-weight: 620; margin-bottom: clamp(20px, 2vw, 40px); }
+.lede-line a { display: inline; min-height: 0; font: inherit; text-decoration-line: underline; }
+
+/* Our Team: staff as story rows, the board as a ruled roll. */
+.person { font-size: clamp(2rem, 3.6cqw, 3.6rem); }
+.person .role, .people .role { display: block; font: 700 1.0625rem/1.4 Display, sans-serif; letter-spacing: 0; margin-bottom: .3em; }
+.people { padding-top: clamp(30px, 3.4vw, 64px); }
+.people ol { list-style: none; padding: 0; }
+.people li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); border-top: 2px solid var(--ink); padding-block: clamp(20px, 2.2vw, 40px); align-items: start; }
+.people .face { grid-column: 1/3; }
+.people h3 { grid-column: 3/6; font-size: clamp(1.5rem, 2.1vw, 2rem); }
+.people h3 .role { margin: .35em 0 0; }
+.people .bio { grid-column: 6/-1; }
+.people .bio p { max-width: 65ch; }
+.people .bio p + p { margin-top: 1em; }
+
+/* Our Partners: a roll call in columns. */
+.groups { border-top: 2px solid var(--ink); padding-block: clamp(24px, 2.8vw, 52px); }
+.groups ul { list-style: none; padding: 0; columns: 3 15rem; column-gap: var(--gap); }
+.groups li { break-inside: avoid; padding-block: 6px; border-bottom: 1px solid var(--ink); font-weight: 600; }
+
+/* The campaign's gift levels. */
+.row-text.wide { grid-column: 1/7; }
+.row-text.levels { grid-column: 8/-1; }
+.levels dl { margin: .6em 0 0; }
+.levels dl > div { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 0 16px; border-bottom: 1px solid var(--ink); padding-block: 8px; }
+.levels dt { font: 800 1.25rem/1.3 Display, sans-serif; font-variant-numeric: tabular-nums; }
+.levels dd { margin: 0; }
+
+/* The gallery and events. */
+.spread { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: start; }
+.spread figure:nth-child(4n + 2), .spread figure:nth-child(4n + 3) { margin-top: clamp(0px, 4vw, 72px); }
+.index li.plain { grid-template-columns: minmax(0, 1fr); }
+.index h2 a { font: inherit; display: inline; }
+.events { list-style: none; padding: 0; }
+.events li { border-top: 2px solid var(--ink); padding-block: clamp(20px, 2.2vw, 40px); }
+.events h2 { font: 400 clamp(2.25rem, 4.2cqw, 4.4rem)/1 Anton, Impact, "Arial Narrow", sans-serif; text-transform: uppercase; margin-bottom: .3em; }
+.events li > p + p { margin-top: .5em; }
+
 /* One print pass. The second exposure uses the identical crop, with ink dots on cream. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
@@ -387,6 +445,16 @@ figcaption { margin-top: 10px; font-size: 1.0625rem; line-height: 1.4; }
   .index h2, .index ol { grid-column: 1/-1; }
   .index li { grid-template-columns: 4.6em minmax(0, 1fr); }
   .index li .cat { display: none; }
+  .season h2, .season-text, .said blockquote, .said figcaption { grid-column: 1/-1; }
+  .ledger dl > div { grid-template-columns: 1fr; }
+  .ledger dd { order: 0; }
+  .sale dd { text-align: left; }
+  .people .face { grid-column: 1/5; }
+  .people h3 { grid-column: 5/-1; }
+  .people .bio { grid-column: 1/-1; margin-top: 16px; }
+  .row-text.wide, .row-text.levels { grid-column: 1/-1; }
+  .spread { grid-template-columns: 1fr; }
+  .spread figure:nth-child(n) { margin-top: 0; }
 }
 @media (max-width: 28rem) {
   .links { grid-template-columns: 1fr 1fr; }

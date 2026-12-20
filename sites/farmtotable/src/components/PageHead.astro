@@ -12,18 +12,20 @@ interface Props {
   photo?: string; photoAlt?: string; position?: string; press?: boolean;
   split?: { first: string; last: string };
   actions?: { label: string; href: string }[];
+  lang?: string;
 }
-const { heading, ground = 'corn', lede, where, photo, photoAlt, position, press = false, split, actions = [] } = Astro.props;
+const { heading, ground = 'corn', lede, where, photo, photoAlt, position, press = false, split, actions = [], lang } = Astro.props;
+const lines = heading.split('\n');
 const sizes = '(max-width: 44rem) 92vw, min(92vw, 1560px)';
 const shot = photo ? await picture({ src: photo, alt: photoAlt ?? '', sizes, priority: true, where, pos: position }) : '';
 const style = [position ? `--position:${position}` : '', press && photo ? await plate(photo, where) : ''].filter(Boolean).join(';');
 ---
-<section class:list={['head', `on-${ground}`, { split }]} aria-labelledby="page-title">
+<section class:list={['head', `on-${ground}`, { split }]} aria-labelledby="page-title" lang={lang && lang !== 'en' ? lang : undefined}>
   <div class="wrap grid">
     {split ? (
       <h1 id="page-title"><span class="first">{split.first}</span> <span class="last">{split.last}</span></h1>
     ) : (
-      <h1 id="page-title">{heading}</h1>
+      <h1 id="page-title">{lines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</h1>
     )}
     {shot && <div class:list={['panorama', { press }]} style={style || undefined} set:html={shot} />}
     {lede && <p class="lede" set:html={line(lede, where)} />}

@@ -1,7 +1,7 @@
 // Checks docs/url-map.csv against the site's source before the build, so the
 // map and the site cannot drift apart:
 //   - every row is kept, 301, 410, or new, and a path listed twice says the same both times;
-//   - no path ends in a slash (as greccio.org writes them);
+//   - no path ends in a slash (as coloradofarmtotable.org writes them);
 //   - every kept or new row has a page or file here at the same path, and every
 //     page here is a kept or new row;
 //   - every 301 goes to a kept page in one hop, and none goes to the home page;
@@ -21,10 +21,13 @@ const add = (p, f) => {
 };
 const md = (d) => (fs.existsSync(d) ? fs.readdirSync(d).filter((x) => x.endsWith('.md')).map((x) => x.slice(0, -3)) : []);
 for (const f of fs.readdirSync('src/pages', { recursive: true }).filter((x) => x.endsWith('.astro') && !/^(admin|404|gone)\b|\[/.test(x))) add('/' + f.replace(/(^|\/)index\.astro$|\.astro$/, ''), f);
-for (const id of md('src/content/properties')) add(`/${id}`, `properties/${id}.md`);
+for (const id of md('src/content/articles')) add(`/${id}`, `articles/${id}.md`);
 for (const id of md('src/content/pages')) add(`/${id}`, `pages/${id}.md`);
 for (const id of md('src/content/posts')) add(`/post/${id}`, `posts/${id}.md`);
 for (const c of JSON.parse(fs.readFileSync('src/content/settings/categories.json', 'utf8')).categories) add(`/blog/categories/${c.id}`, 'categories.json');
+// A tag keeps its list unless the map sends it to a category (blog/tags/[tag].astro).
+const moved = new Set(rows.filter((r) => r.status === '301' && r.old.startsWith('/blog/tags/')).map((r) => r.old));
+for (const t of JSON.parse(fs.readFileSync('src/content/settings/categories.json', 'utf8')).tags) if (!moved.has(`/blog/tags/${t.id}`)) add(`/blog/tags/${t.id}`, 'categories.json');
 for (const f of fs.existsSync('public/_files/ugd') ? fs.readdirSync('public/_files/ugd') : []) add(`/_files/ugd/${f}`, f);
 
 const seen = new Map();
@@ -40,7 +43,7 @@ for (const r of rows) {
 }
 const here = new Set(rows.filter((r) => r.status === 'kept' || r.status === 'new').map((r) => r.old));
 for (const p of here) if (!pages.has(p)) bad.push(`${p}: ${seen.get(p).status} in the map, but no page here builds it`);
-for (const p of pages) if (!here.has(p)) bad.push(`${p}: a page here, but not a kept or new row in the map. A page that never was on greccio.org is a "new" row.`);
+for (const p of pages) if (!here.has(p)) bad.push(`${p}: a page here, but not a kept or new row in the map. A page that never was on coloradofarmtotable.org is a "new" row.`);
 for (const r of rows.filter((x) => x.status === '410')) if (pages.has(r.old)) bad.push(`${r.old}: marked 410, but a page builds it`);
 for (const r of rows.filter((x) => x.status === '301')) {
   const t = (r.target || '').replace(/#.*$/, '');

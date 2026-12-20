@@ -1,0 +1,20 @@
+---
+// CFTT Photo Gallery: the farm's own photos, large, in a loose two-column
+// spread. Instagram is a plain link (no feed is embedded).
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Go from '../components/Go.astro';
+import { picture } from '../lib/photos';
+import { site } from '../lib/site';
+import g from '../content/settings/gallery.json';
+const shots = await Promise.all(g.photos.map((p) => picture({ src: p.src, alt: p.alt, sizes: '(max-width: 44rem) 92vw, 46vw', where: 'gallery.json', max: 1400 })));
+---
+<Base title="CFTT Photo Gallery" description={g.lede}>
+  <PageHead heading={g.heading} ground="corn" lede={g.lede} where="gallery.json" />
+  <div class="body on-paper">
+    <div class="wrap grid">
+      <div class="spread">{shots.map((s) => <figure class="frame" set:html={s} />)}</div>
+      <p class="back"><a class="button" href={site.links.instagram}>{g.instagramLabel} <Go /></a></p>
+    </div>
+  </div>
+</Base>

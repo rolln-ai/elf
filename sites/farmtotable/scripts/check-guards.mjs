@@ -14,26 +14,28 @@ import { rules, pinned, fixed, forms, slots, placed, fixedLink, localPath, mailO
 import { reader, line, block, facts, slug } from '../src/lib/text.ts';
 
 const D = pinned.donate;
-const R = pinned.residents;
+const C = pinned.campaign, O = pinned.organization, V = pinned.volunteer;
 const live = Object.values(fixed).map((f) => f.address);
 const formAt = Object.values(forms).map((f) => f.address);
 const cases = {
-  donate: { ok: [D], no: ['https://www.coloradogives.org/organization/Other', `${D}?mode=edit`, `${D}/`, `${D}&x=1`, ` ${D}`, D.replace('https', 'http'), D.replace('www.coloradogives.org', 'www.coloradogives.org.evil.example'), 'https://secure.givelively.org/donate/greccio', 'javascript:alert(1)', ''] },
-  // The resident portal is pinned, path and all (security review S1): another path or a query on the same host is refused.
-  residents: { ok: [R], no: ['https://account.appfolio.com/', `${R}?next=https://evil.example/`, `${R}/`, 'https://account.appfolio.com/resident/sign-up', 'https://evil.appfolio.com/resident/sign-in', 'https://account.appfolio.com.evil.example/resident/sign-in', R.replace('https', 'http'), 'https://grecciohousing.appfolio.com/connect', ''] },
-  social: { ok: ['https://www.facebook.com/grecciohousing'], no: ['https://facebook.com.evil.example/x', 'https://www.greccio.org/', 'http://www.facebook.com/grecciohousing'] },
-  careers: { ok: ['https://www.indeed.com/q-greccio-housing-l-colorado-springs,-co-jobs.html'], no: ['https://www.indeed.com.evil.example/', 'http://www.indeed.com/'] },
+  donate: { ok: [D], no: ['https://www.coloradogives.org/organization/Other', `${D}?mode=edit`, `${D}/`, `${D}&x=1`, ` ${D}`, D.replace('https', 'http'), D.replace('www.coloradogives.org', 'www.coloradogives.org.evil.example'), 'https://secure.givelively.org/donate/farm', 'javascript:alert(1)', ''] },
+  // The campaign, the organization page, and volunteer sign-up are pinned, path and query and all.
+  campaign: { ok: [C], no: [`${C}/`, `${C}?x=1`, C.replace('https', 'http'), 'https://www.coloradogives.org/story/other', D, ''] },
+  organization: { ok: [O], no: [`${O}/`, 'https://www.coloradogives.org/organization/Other', O.replace('www.coloradogives.org', 'www.coloradogives.org.evil.example'), ''] },
+  volunteer: { ok: [V], no: [V.replace('121250', '121251'), `${V}&next=https://evil.example/`, V.replace('https', 'http'), 'https://www.chaffeevolunteers.org/', 'https://evil.chaffeevolunteers.org/agency/detail/?agency_id=121250', ''] },
+  social: { ok: ['https://www.facebook.com/nonprofitfarm/', 'https://www.instagram.com/colorado_farm_to_table/'], no: ['https://facebook.com.evil.example/x', 'https://www.coloradofarmtotable.org/', 'http://www.facebook.com/nonprofitfarm/'] },
+  media: { ok: ['https://www.youtube.com/watch?v=lfCxg-lF_SA'], no: ['https://www.youtube.com.evil.example/', 'http://www.youtube.com/'] },
   page: {
-    ok: ['/', '/properties', '/post/march-newsletter', '/about#our-mission', '#top', '/_files/ugd/f9df9e_61a87262f9274c4eb7965c86cc15ceed.pdf', 'mailto:info@greccio.org', 'mailto:Leasing@greccio.org?subject=Interest%20List%20-%20Jet%20Wing%20Flats', 'tel:+17194751422', 'pinned:donate', 'pinned:residents', 'https://www.facebook.com/grecciohousing', 'https://www.thepetcross.org/', ...formAt],
-    no: ['//evil.example', '/\\evil.example', '/properties/', 'javascript:alert(1)', 'JaVaScRiPt:alert(1)', 'data:text/html,x', 'http://www.greccio.org/', 'https://evil.example/', 'properties', 'tel:5551234', 'tel:+171947514222',
+    ok: ['/', '/about', '/post/t-j-needs-a-new-tractor', '/blog/categories/harvest', '/about#vision', '#top', '/_files/ugd/5c9309_0795c35dcabb4ad5b5da6673d57e86b4.pdf', 'mailto:info@coloradofarmtotable.org', 'mailto:info@coloradofarmtotable.org?subject=How%20can%20we%20help%3F', 'tel:+17192072209', 'pinned:donate', 'pinned:campaign', 'pinned:organization', 'pinned:volunteer', 'https://www.facebook.com/nonprofitfarm/', 'https://www.themountainmail.com/', ...formAt],
+    no: ['//evil.example', '/\\evil.example', '/properties/', 'javascript:alert(1)', 'JaVaScRiPt:alert(1)', 'data:text/html,x', 'http://www.coloradofarmtotable.org/', 'https://evil.example/', 'about', '/about/', 'tel:5551234', 'tel:+171920722099',
       'pinned:constructor', 'pinned:__proto__', 'pinned:', 'fixed:newsletter', 'constructor:name',
-      // Mail goes to one mailbox at greccio.org, with at most a subject (security review S4).
-      'mailto:someone@evil.example', 'mailto:info@greccio.org.evil.example', 'mailto:info@greccio.org,someone@evil.example', 'mailto:info%40evil.example@greccio.org',
-      'mailto:info@greccio.org?bcc=someone@evil.example', 'mailto:info@greccio.org?cc=someone@evil.example', 'mailto:info@greccio.org?body=x', 'mailto:info@greccio.org?to=someone@evil.example',
-      'mailto:info@greccio.org?subject=Hi&bcc=someone@evil.example', 'mailto:info@greccio.org?subject=a&subject=b', 'mailto:info@greccio.org?subject=Hi%0D%0ABcc:%20someone@evil.example', 'mailto:info@greccio.org?subject=Hi%0Abcc=x',
-      'mailto:info@greccio.org?subject=Interest List', 'mailto:info@greccio.org?Subject=Hi', 'mailto:info@greccio.org?subject=%E0%A4%A', 'mailto:info@greccio.org#x',
-      // Donate and the resident portal are written by name, never by address, and the live pages are not an editor's to write.
-      D, R, ...live,
+      // Mail goes to one mailbox at coloradofarmtotable.org, with at most a subject.
+      'mailto:someone@evil.example', 'mailto:info@coloradofarmtotable.org.evil.example', 'mailto:info@coloradofarmtotable.org,someone@evil.example', 'mailto:info%40evil.example@coloradofarmtotable.org',
+      'mailto:info@coloradofarmtotable.org?bcc=someone@evil.example', 'mailto:info@coloradofarmtotable.org?cc=someone@evil.example', 'mailto:info@coloradofarmtotable.org?body=x', 'mailto:info@coloradofarmtotable.org?to=someone@evil.example',
+      'mailto:info@coloradofarmtotable.org?subject=Hi&bcc=someone@evil.example', 'mailto:info@coloradofarmtotable.org?subject=a&subject=b', 'mailto:info@coloradofarmtotable.org?subject=Hi%0D%0ABcc:%20someone@evil.example', 'mailto:info@coloradofarmtotable.org?subject=Hi%0Abcc=x',
+      'mailto:info@coloradofarmtotable.org?subject=Interest List', 'mailto:info@coloradofarmtotable.org?Subject=Hi', 'mailto:info@coloradofarmtotable.org?subject=%E0%A4%A', 'mailto:info@coloradofarmtotable.org#x',
+      // Donate and the other pinned addresses are written by name, never by address, and the live pages are not an editor's to write.
+      D, C, O, V, ...live,
       // An outside form is its exact saved address, and no other form on the same host (S3).
       ...formAt.map((f) => `${f}?usp=sf_link`), 'https://forms.gle/AnotherForm1234', 'https://docs.google.com/forms/d/e/1FAIpQLSdOtherFormOtherFormOtherFormOtherForm/viewform', 'https://docs.google.com/forms/', 'https://form.jotform.com/123'],
   },
@@ -43,27 +45,27 @@ for (const [rule, { ok, no }] of Object.entries(cases)) {
   for (const h of ok) { assert.equal(rules[rule](h), true, `${rule} should allow ${h}`); n++; }
   for (const h of no) { assert.equal(rules[rule](h), false, `${rule} should refuse ${h}`); n++; }
 }
-assert.equal(mailOk('mailto:info@greccio.org?subject=Interest%20List'), true);
-assert.equal(mailOk('mailto:info@greccio.org?subject='), true);
+assert.equal(mailOk('mailto:info@coloradofarmtotable.org?subject=Interest%20List'), true);
+assert.equal(mailOk('mailto:info@coloradofarmtotable.org?subject='), true);
 // No content file writes a fixed address, a pinned address, or a form address outside its link.
 const content = fs.readdirSync('src/content', { recursive: true }).filter((f) => /\.(json|md)$/.test(f) && f !== 'settings/site.json').map((f) => [f, fs.readFileSync(`src/content/${f}`, 'utf8')]);
 const whole = (text, a) => text.includes(`(${a})`) || text.includes(`(${a} `) || text.includes(`"${a}"`);
-for (const [f, text] of content) for (const a of [...live, D, R]) assert.ok(!whole(text, a), `${f} repeats ${a}. Write pinned:donate or pinned:residents, or leave the live pages to their templates.`);
+for (const [f, text] of content) for (const a of [...live, D, C, O, V]) assert.ok(!whole(text, a), `${f} repeats ${a}. Write pinned:donate, pinned:campaign, pinned:organization, or pinned:volunteer, or leave the live pages to their templates.`);
 // The finished pages: each fixed address and form on its own page, and no other.
 const own = (o) => Object.values(o).filter((f) => f.page !== '*');
 for (const f of [...own(fixed), ...own(forms)]) {
-  for (const [page, want] of [[f.page, true], ['/', false], ['/about', false], ['/post/greccio-garden-spotlight', false]]) {
+  for (const [page, want] of [[f.page, true], ['/', false], ['/about', false], ['/post/t-j-needs-a-new-tractor', false]]) {
     assert.equal(strayLinks(`<p><a href="${f.address}">x</a></p>`, page).length === 0, want, `${f.address} on ${page} should be ${want ? 'allowed' : 'refused'}`); n++;
   }
 }
-for (const [page, href, want] of [['/', fixed.newsletter.address, true], ['/about', fixed.newsletter.address, true], ['/', D, true], ['/', R, true], ['/', 'https://evil.example/', false], ['/', 'https://www.greccio.org/about', true], ['/', 'https://docs.google.com/forms/d/e/x/viewform', false]]) {
+for (const [page, href, want] of [['/newsletter-signup', fixed.newsletter.address, true], ['/about', fixed.newsletter.address, false], ['/', D, true], ['/', C, true], ['/', V, true], ['/', 'https://evil.example/', false], ['/', 'https://www.coloradofarmtotable.org/about', false], ['/', 'https://docs.google.com/forms/d/e/x/viewform', false]]) {
   assert.equal(strayLinks(`<p><a href="${href}">x</a></p>`, page).length === 0, want, `${href} on ${page} should be ${want ? 'allowed' : 'refused'}`); n++;
 }
 
-// Every Donate and resident link goes to its one address, on every page, or the build stops.
+// Every Donate, Donate Now, Harvest Circle, and sign-up link goes to its one address, on every page, or the build stops.
 const a = (words, href) => `<a class="button" href="${href}">${words}</a>`;
 const head = a('Donate', D);
-const others = [...live, ...formAt, 'https://evil.example/', '/ways-to-give', 'https://www.coloradogives.org/organization/Other', `${R}?x=1`, 'https://account.appfolio.com/'];
+const others = [...live, ...formAt, 'https://evil.example/', '/members-and-partners', 'https://www.coloradogives.org/organization/Other', `${V}&x=1`, 'https://www.chaffeevolunteers.org/'];
 for (const s of slots) for (const w of s.words) {
   assert.deepEqual(wrongSlots(head + a(w, resolve(s.goes))), [], w); n++;
   for (const o of others) { assert.ok(wrongSlots(head + a(w, o)).length, `"${w}" must not go to ${o}`); n++; }
@@ -72,7 +74,7 @@ for (const s of slots) for (const w of s.words) {
 }
 assert.equal(wrongSlots(a('Read more', '/about')).length, 1, 'every page must hold a Donate button');
 assert.equal(wrongSlots(head + a('Read more', D)).length, 1, 'only words listed for it may go to Colorado Gives');
-assert.equal(wrongSlots(head + a('Sign in', R)).length, 1, 'only words listed for it may go to the resident portal');
+assert.equal(wrongSlots(head + a('Sign up', V)).length, 1, 'only words listed for it may go to volunteer sign-up');
 n += 3;
 // Every placement: a page that holds what "placed" asks passes; one missing,
 // swapped, or changed link stops the build.
@@ -81,11 +83,12 @@ for (const page of pages) {
   const want = { ...placed['*'] };
   for (const [w, k] of Object.entries(placed[page] ?? {})) want[w] = Math.max(want[w] ?? 0, k);
   const links = Object.entries(want).flatMap(([w, k]) => Array.from({ length: k }, () => [w, resolve(slots.find((s) => s.words.includes(w)).goes)]));
-  const html = (skip, swap) => head + links.map(([w, h], i) => (i === skip ? swap ?? '' : a(w, h))).join('');
+  // The page's own Donate links are among "links": every page holds two (header and footer).
+  const html = (skip, swap) => links.map(([w, h], i) => (i === skip ? swap ?? '' : a(w, h))).join('');
   assert.deepEqual([...wrongSlots(html()), ...wrongPlaced(html(), page)], [], page); n++;
   links.forEach(([w, h], i) => {
     assert.ok(wrongPlaced(html(i), page).length, `${page} without its link ${i + 1} ("${w}") must be refused`);
-    for (const o of ['https://evil.example/', `${h}?x=1`, '/ways-to-give']) assert.ok(wrongPlaced(html(i, a(w, o)), page).length && wrongSlots(html(i, a(w, o))).length, `${page}: "${w}" must not go to ${o}`);
+    for (const o of ['https://evil.example/', `${h}#x`, '/members-and-partners']) assert.ok(wrongPlaced(html(i, a(w, o)), page).length && wrongSlots(html(i, a(w, o))).length, `${page}: "${w}" must not go to ${o}`);
     n += 4;
   });
 }
@@ -93,13 +96,13 @@ for (const page of pages) {
 // The fixed links: the page that holds one must hold it, at its one address. A
 // swap, a page without it, the same words beside it going elsewhere, and a copy
 // on another page all stop the build.
-assert.deepEqual(Object.keys(fixed).sort(), ['habitability', 'newsletter', 'volunteer']);
+assert.deepEqual(Object.keys(fixed).sort(), ['board', 'contact', 'newsletter']);
 const fix = (name, href, words = name) => `<a href="${href}" data-fixed="${name}">${words}</a>`;
-const footer = fix('newsletter', fixed.newsletter.address);
+const footer = '';
 for (const [name, f] of Object.entries(fixed)) {
   const home = f.page === '*' ? '/about' : f.page;
   const mine = fix(name, f.address);
-  const rest = name === 'newsletter' ? '' : footer;
+  const rest = '';
   assert.equal(fixedLink(name, f.page), f.address);
   assert.deepEqual(wrongFixed(head + rest + mine, home), [], name);
   assert.ok(wrongFixed(head + rest, home).length, `${home} without its link "${name}" must be refused`);
@@ -119,7 +122,7 @@ for (const [name, f] of Object.entries(fixed)) {
 assert.throws(() => fixedLink('constructor', '/'), /may not hold/);
 assert.ok(wrongFixed(head + footer + fix('constructor', '/'), '/').length, 'a made-up fixed name is refused');
 // The outside forms: each on its page with its words, at its exact address.
-assert.deepEqual(Object.keys(forms).sort(), ['adopt', 'bentley', 'coolscience']);
+assert.deepEqual(Object.keys(forms).sort(), []);
 for (const [name, f] of Object.entries(forms)) {
   const mine = a(f.words, f.address);
   assert.deepEqual(wrongFixed(head + footer + mine, f.page), [], name);
@@ -130,9 +133,9 @@ for (const [name, f] of Object.entries(forms)) {
 // The editor's own rule for a link refuses the hostile ones too.
 const cfg = fs.readFileSync('src/pages/admin/config.yml.ts', 'utf8');
 const HREF = new RegExp(/const HREF = \['((?:[^'\\]|\\.)*)'/.exec(cfg)[1].replace(/\\\\/g, '\\'));
-for (const h of ['/properties', '/_files/ugd/file.pdf', 'pinned:donate', 'pinned:residents', 'tel:+17194751422', 'mailto:info@greccio.org', 'mailto:Leasing@greccio.org?subject=Interest%20List']) { assert.ok(HREF.test(h), `the editor should allow ${h}`); n++; }
-for (const h of ['javascript:alert(1)', 'mailto:x@evil.example', 'mailto:info@greccio.org?subject=Hi&bcc=x@evil.example', 'mailto:info@greccio.org?bcc=x@evil.example', 'mailto:info@greccio.org?subject=Hi there', 'pinned:constructor', 'http://www.greccio.org/']) { assert.equal(HREF.test(h), false, `the editor should refuse ${h}`); n++; }
-assert.match(cfg, /name === 'donate' \|\| name === 'residents'\)\) return \{[^}]*pattern: exact\(pinned\[name\]\)/, 'the editor holds Donate and the resident portal to their exact addresses');
+for (const h of ['/about', '/_files/ugd/file.pdf', 'pinned:donate', 'pinned:campaign', 'pinned:organization', 'pinned:volunteer', 'tel:+17192072209', 'mailto:info@coloradofarmtotable.org', 'mailto:info@coloradofarmtotable.org?subject=How%20can%20we%20help%3F']) { assert.ok(HREF.test(h), `the editor should allow ${h}`); n++; }
+for (const h of ['javascript:alert(1)', 'mailto:x@evil.example', 'mailto:info@coloradofarmtotable.org?subject=Hi&bcc=x@evil.example', 'mailto:info@coloradofarmtotable.org?bcc=x@evil.example', 'mailto:info@coloradofarmtotable.org?subject=Hi there', 'pinned:constructor', 'pinned:residents', 'http://www.coloradofarmtotable.org/']) { assert.equal(HREF.test(h), false, `the editor should refuse ${h}`); n++; }
+assert.match(cfg, /Object\.hasOwn\(pinned, name\)\) return \{[^}]*pattern: exact\(pinned\[name as keyof typeof pinned\]\)/, 'the editor holds every pinned address to its exact value');
 assert.equal(localPath('/about'), true); assert.equal(localPath('/about/'), false); assert.equal(localPath('//evil.example'), false);
 
 // The text formatter: raw HTML stops the build, a link must pass the page
@@ -143,19 +146,21 @@ assert.throws(() => line('a <img src=x onerror=alert(1)> b', 'test'), /raw HTML/
 assert.equal(line('a < b & "c"', 'test'), 'a &lt; b &amp; &quot;c&quot;');
 assert.throws(() => line('[x](https://evil.example/)', 'test'), /must be/);
 assert.throws(() => line('[x](javascript:alert(1))', 'test'), /must be/);
-assert.throws(() => line(`[Pay rent](${R})`, 'test'), /must be/, 'the resident portal is written pinned:residents, never by its address');
-assert.throws(() => line('[x](mailto:info@greccio.org?subject=Hi&bcc=x@evil.example)', 'test'), /must be/);
+assert.throws(() => line(`[Apply Here](${V})`, 'test'), /must be/, 'volunteer sign-up is written pinned:volunteer, never by its address');
+assert.throws(() => line('[x](mailto:info@coloradofarmtotable.org?subject=Hi&bcc=x@evil.example)', 'test'), /must be/);
 assert.throws(() => md('https://evil.example/'), /must be/);
 assert.throws(() => md('Look: ![x](https://evil.example/x.png)'), /paragraph of its own/);
-assert.equal(line('Call 719-475-1422.', 'test'), 'Call <a class="tel" href="tel:+17194751422">719-475-1422</a>.');
-assert.equal(line('Call (719) 475-1422.', 'test'), 'Call <a class="tel" href="tel:+17194751422">(719) 475-1422</a>.');
+assert.equal(line('Call 719-207-2209.', 'test'), 'Call <a class="tel" href="tel:+17192072209">719-207-2209</a>.');
+assert.equal(line('Call (719) 207-2209.', 'test'), 'Call <a class="tel" href="tel:+17192072209">(719) 207-2209</a>.');
 assert.equal(line('[Donate](pinned:donate "button")', 'test'), `<a class="button" href="${D}">Donate</a>`);
-assert.equal(line('[Pay rent](pinned:residents)', 'test'), `<a href="${R}">Pay rent</a>`);
+assert.equal(line('[Apply Here](pinned:volunteer)', 'test'), `<a href="${V}">Apply Here</a>`);
+assert.equal(line('Visit www.coloradofarmtotable.org today.', 'test'), 'Visit www.coloradofarmtotable.org today.', 'the site’s own address in the words stays text');
+assert.equal(line('Visit www.themountainmail.com today.', 'test'), 'Visit <a href="https://www.themountainmail.com">www.themountainmail.com</a> today.', 'a bare www address is linked over https');
 // A lead-in and one link on its own line is that link's line, with the full target (design review D12).
-assert.equal(block('Direct: 719-741-2790', 'test'), '<p>Direct: <a class="tel line" href="tel:+17197412790">719-741-2790</a></p>\n');
-assert.equal(block('Call 719-741-2790 today.', 'test'), '<p>Call <a class="tel" href="tel:+17197412790">719-741-2790</a> today.</p>\n');
-assert.equal(slug('Greccio’s "Story" <b>'), 'greccios-story');
-assert.equal(facts('{{office}}', 'test'), '(719) ' + JSON.parse(fs.readFileSync('src/content/settings/site.json', 'utf8')).phone.slice(4));
+assert.equal(block('Phone: 719-207-2209', 'test'), '<p>Phone: <a class="tel line" href="tel:+17192072209">719-207-2209</a></p>\n');
+assert.equal(block('Call 719-207-2209 today.', 'test'), '<p>Call <a class="tel" href="tel:+17192072209">719-207-2209</a> today.</p>\n');
+assert.equal(slug('T.J.’s "Tractor" <b>'), 't-j-s-tractor');
+assert.equal(facts('{{phone}}', 'test'), '(719) ' + JSON.parse(fs.readFileSync('src/content/settings/site.json', 'utf8')).phone.slice(4));
 for (const k of ['{{nope}}', '{{constructor}}', '{{__proto__}}']) assert.throws(() => facts(k, 'test'), /is not a fact/);
 
 // CMS sign-in: off unless the switch, the repository, and both GitHub values are
@@ -164,12 +169,12 @@ const { oauthConfig, noScope, callbackUrl, isDemoHost, pkceVerifier, pkceChallen
 const keep = { ...process.env };
 const set = (o) => { for (const k of ['CMS_SIGN_IN', 'CMS_REPO', 'CMS_OAUTH_SCOPE', 'GITHUB_CLIENT_ID', 'GITHUB_CLIENT_SECRET']) delete process.env[k]; Object.assign(process.env, o); };
 const all = { CMS_SIGN_IN: '1', CMS_REPO: 'example/site', GITHUB_CLIENT_ID: 'id', GITHUB_CLIENT_SECRET: 'secret' };
-const site = 'www.greccio.org';
+const site = 'www.coloradofarmtotable.org';
 set({}); assert.equal(oauthConfig(site).configured, false, 'sign-in must be off with nothing set');
 set({ ...all, CMS_SIGN_IN: '' }); assert.equal(oauthConfig(site).configured, false, 'credentials alone must not switch sign-in on');
 set({ ...all, CMS_REPO: '' }); assert.equal(oauthConfig(site).configured, false, 'sign-in must be off without CMS_REPO');
 set(all);
-for (const h of ['greccio.elf.rolln.ai', 'elf-greccio.vercel.app', 'elf-greccio-abc123-rolln.vercel.app', 'GRECCIO.ELF.ROLLN.AI', 'greccio.elf.rolln.ai:443']) {
+for (const h of ['farmtotable.elf.rolln.ai', 'elf-farmtotable.vercel.app', 'elf-farmtotable-abc123-rolln.vercel.app', 'FARMTOTABLE.ELF.ROLLN.AI', 'farmtotable.elf.rolln.ai:443']) {
   assert.equal(isDemoHost(h), true); assert.equal(oauthConfig(h).configured, false, `sign-in must stay off on ${h}`);
 }
 assert.equal(oauthConfig(site).configured, true, 'sign-in turns on only with every setting, off the preview hosts');
@@ -230,7 +235,7 @@ Object.assign(process.env, keep);
 
 // A release goes to one Vercel project. The release script runs here in a
 // folder linked to another one, and must stop before it pulls or deploys.
-assert.equal(target.projectName, 'elf-greccio');
+assert.equal(target.projectName, 'elf-farmtotable');
 assert.equal(wrongTarget(target), null);
 assert.match(wrongTarget({ ...target, projectId: 'prj_another' }), /the project is prj_another/);
 assert.match(wrongTarget({ ...target, orgId: 'team_another' }), /the team is team_another/);
@@ -246,18 +251,18 @@ for (const wrong of [{ projectId: 'prj_another' }, { orgId: 'team_another' }]) {
 }
 fs.rmSync(elsewhere, { recursive: true });
 
-// Greccio's PDFs get one policy, the sandboxed one, and pages never get it (security review S6).
+// CFTT's PDFs get one policy, the sandboxed one, and pages never get it (security review S6).
 const routing = JSON.parse(fs.readFileSync('routing.json', 'utf8'));
 const csp = (p) => routing.headers.filter((h) => new RegExp(`^${h.source}$`).test(p) && h.headers.some((x) => /^content-security-policy$/i.test(x.key))).map((h) => h.headers.find((x) => /^content-security-policy$/i.test(x.key)).value);
 for (const pdf of fs.readdirSync('public/_files/ugd').filter((f) => f.endsWith('.pdf'))) {
   const got = [...new Set(csp(`/_files/ugd/${pdf}`))];
   assert.equal(got.length, 1, `${pdf} must get one Content-Security-Policy`); assert.match(got[0], /sandbox/); assert.match(got[0], /default-src 'none'/); n++;
 }
-for (const p of ['/', '/about', '/post/march-newsletter', '/s/file.pdf']) { assert.ok(csp(p).length && csp(p).every((v) => !/sandbox/.test(v)), `${p} gets the page policy`); n++; }
+for (const p of ['/', '/about', '/post/t-j-needs-a-new-tractor', '/s/file.pdf']) { assert.ok(csp(p).length && csp(p).every((v) => !/sandbox/.test(v)), `${p} gets the page policy`); n++; }
 
 // The crawl of the old site is kept for reference. It must not keep Facebook
-// click IDs (security review S8) or a map key.
+// click IDs, Mailchimp click IDs, or a map key.
 const crawl = fs.readdirSync('docs/crawl', { recursive: true }).filter((f) => fs.statSync(`docs/crawl/${f}`).isFile()).map((f) => [f, fs.readFileSync(`docs/crawl/${f}`, 'utf8')]);
-const tracked = crawl.filter(([, t]) => /fbclid=|AIza[0-9A-Za-z_-]{30,}/.test(t)).map(([f]) => f);
+const tracked = crawl.filter(([, t]) => /fbclid=|mc_cid=|mc_eid=|AIza[0-9A-Za-z_-]{30,}/.test(t)).map(([f]) => f);
 assert.deepEqual(tracked, [], `docs/crawl still holds a click ID or a map key in: ${tracked.join(', ')}`);
-console.log(`check-guards: ${n} cases passed; Donate and the resident portal each go to one exact address, and a swap, a changed path, a query, or a missing placement stops the build; the three live-form links and the three outside forms are each on their own page at their exact address; mail links reach one greccio.org mailbox with at most a subject; raw HTML in a page stops the build; a release to another Vercel project is refused; each PDF gets the one sandboxed policy; CMS sign-in is off on the preview hosts and unless every setting is present, and a whole sign-in against a stand-in for GitHub passes`);
+console.log(`check-guards: ${n} cases passed; Donate, the tractor campaign, the Harvest Circle, and volunteer sign-up each go to one exact address, and a swap, a changed path, a query, or a missing placement stops the build; the three live-form links are each on their own page at their exact address; mail links reach one coloradofarmtotable.org mailbox with at most a subject; raw HTML in a page stops the build; a release to another Vercel project is refused; each PDF gets the one sandboxed policy; CMS sign-in is off on the preview hosts and unless every setting is present, and a whole sign-in against a stand-in for GitHub passes`);

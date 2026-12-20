@@ -5,11 +5,7 @@ categories: []
 tags: []
 ---
 
-From November 1 through December 10, every donation you make will be boosted with a $1M+ Incentive Fund, made possible by Colorado Gives Foundation and FirstBank. Each nonprofit will receive a share of the fund based on their percentage of the total raised.
-
-Plus, if you set up a new monthly donation, Colorado Gives Foundation will match your first monthly donation up to $100 and up to $250,000 in total across all organizations! This is a fantastic opportunity to double your impact and support our efforts to feed Coloradans who are in need of nutritious food.
-
-[Donate Now](pinned:organization)
+[Donate](pinned:donate)
 
 Let’s create a magnitude of good together. With your generosity, we can grow and give away tens of thousands of pounds annually. One in every seven of our Colorado neighbors is experiencing food scarcity. Colorado Farm to Table, based in Chaffee County, yields a bumper crop of healthy produce, free produce to people in need.
 

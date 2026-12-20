@@ -1,0 +1,39 @@
+---
+// Events from the CMS. Each leaves the page by itself once it ends (Salida
+// time, public/js/site.js), with no rebuild; what had ended when the build ran
+// is already hidden, so the page is right without scripts too. When none are
+// left, the honest empty state shows. On the preview hosts, ?date=2025-06-01
+// shows the page as it stood that day.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { allEvents, nowStamp } from '../lib/events';
+import { fullDate, hours } from '../lib/when';
+import { site } from '../lib/site';
+const events = await allEvents();
+const now = nowStamp();
+const live = events.filter((e) => e.end >= now).length;
+---
+<Base title="Events" description="Colorado Farm to Table events in Salida: fundraisers, gleaning days, and volunteer days.">
+  <PageHead heading="Events" where="events.astro" />
+  <div class="body on-paper">
+    <div class="wrap grid">
+      <section class="prose" aria-labelledby="none-h" id="none" hidden={live > 0 ? true : undefined}>
+        <h2 id="none-h">No upcoming events</h2>
+        <div class="choices"><a class="button" href={site.links.volunteer}>Apply Here</a><a class="text-link" href="/blog">Blog</a></div>
+      </section>
+      {events.length > 0 && (
+        <ol class="events" data-events data-none="#none" hidden={live === 0 ? true : undefined}>
+          {events.map((e) => (
+            <li data-until={e.end} hidden={e.end < now ? true : undefined}>
+              <p class="date"><time datetime={e.start}>{fullDate(e.start)}</time>{!e.allDay && <>, {hours(e.start, e.end)}</>}</p>
+              <h2>{e.title}</h2>
+              {e.place && <p>{e.place}</p>}
+              {e.summary && <p>{e.summary}</p>}
+              {e.link && <p><a class="text-link" href={e.link.href}>{e.link.label}</a></p>}
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  </div>
+</Base>

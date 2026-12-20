@@ -34,6 +34,11 @@ const pages = defineCollection({
     // The second printing pass on the head photo (Volunteer and the tractor campaign only).
     press: z.boolean().default(false),
     actions: z.array(link).default([]),
+    // The link to CFTT's live page with the form this preview does not copy
+    // (src/lib/link-hosts.json, "fixed"): its name and words.
+    fixed: z.object({ name: z.enum(['newsletter', 'contact', 'board']), label: z.string() }).strict().optional(),
+    // The language of the page's words (the head and footer stay English).
+    lang: z.enum(['en', 'es']).default('en'),
   }).strict().refine((p) => !p.photo || p.photoAlt, 'a photo needs a description'),
 });
 // A blog post. Its address is /post/ and its file name.

@@ -7,8 +7,7 @@ lede: "Thanks for your interest in volunteering with Colorado Farm to Table (CFT
 description: "We welcome people of all backgrounds to get involved growing high quality, nutritious produce for hungry families in Colorado. No experience required."
 photo: "/photos/transplanter-crew-1.webp"
 photoAlt: "Volunteers ride the transplanter behind the old red tractor in June, with trays of seedlings on the racks and peaks behind."
-position: "50% 55%"
-press: true
+position: "50% 30%"
 actions:
   - label: "Apply Here"
     href: "pinned:volunteer"

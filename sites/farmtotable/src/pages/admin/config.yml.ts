@@ -119,7 +119,6 @@ export const GET: APIRoute = async ({ site }) => {
           { name: 'split', label: 'Split headline around the photo (Volunteer and the tractor campaign only)', widget: 'object', required: false, collapsed: true, fields: [text('first', 'Top line'), text('last', 'Bottom line')] },
           maybe('lede', 'First paragraph', { widget: 'text' }), maybe('description', 'One or two sentences for search engines', { widget: 'text' }),
           photo(false), maybe('photoAlt', ALT), maybe('position', 'Where the crop keeps its subject (50% 30%)'),
-          flag('press', 'The printing pass on the head photo (Volunteer and the tractor campaign only)'),
           { name: 'actions', label: 'Links under the head (the first is a button)', widget: 'list', required: false, collapsed: true, summary: '{{label}}', fields: [text('label', 'Words on the link'), text('href', LINK, { pattern: HREF })] },
           { name: 'fixed', label: 'Link to CFTT’s live form page (newsletter, contact, or board; a change needs a code review)', widget: 'object', required: false, collapsed: true, fields: [{ name: 'name', label: 'Which', widget: 'select', options: ['newsletter', 'contact', 'board'] }, text('label', 'Words on the link')] },
           { name: 'lang', label: 'Language of the text', widget: 'select', options: [{ label: 'English', value: 'en' }, { label: 'Spanish', value: 'es' }], default: 'en' },

@@ -21,7 +21,7 @@ const where = a.kind === 'page' ? `pages/${a.e.id}.md` : `articles/${a.e.id}.md`
 ---
 {a.kind === 'page' ? (
   <Base title={a.e.data.title} description={a.e.data.description || brief(a.e.body ?? '')}>
-    <PageHead lang={a.e.data.lang} heading={a.e.data.heading ?? a.e.data.title} ground={a.e.data.ground} split={a.e.data.split} lede={a.e.data.lede} photo={a.e.data.photo} photoAlt={a.e.data.photoAlt} position={a.e.data.position} press={a.e.data.press} actions={a.e.data.actions} where={where} />
+    <PageHead lang={a.e.data.lang} heading={a.e.data.heading ?? a.e.data.title} ground={a.e.data.ground} split={a.e.data.split} lede={a.e.data.lede} photo={a.e.data.photo} photoAlt={a.e.data.photoAlt} position={a.e.data.position} actions={a.e.data.actions} where={where} />
     {((a.e.body ?? '').trim() || a.e.data.fixed) && (
       <div class="body on-paper" lang={a.e.data.lang === 'en' ? undefined : a.e.data.lang}>
         <div class="wrap grid">

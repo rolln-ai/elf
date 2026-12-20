@@ -16,6 +16,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { target, wrongTarget } from './lib/release-target.mjs';
+import { pullSettings, strayEnv } from './lib/release-pull.mjs';
 const SCOPE = 'rolln';
 // With stdio: 'inherit' the command's output goes straight to the terminal and nothing comes back.
 const run = (cmd, args, opts = {}) => (execFileSync(cmd, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], ...opts }) ?? '').trim();
@@ -31,6 +32,7 @@ if (linked()) stop(`this folder is linked to the wrong place: ${linked()}. ${lin
 // 1. a clean tree, in the whole repository: Vercel marks the record dirty otherwise
 const dirty = run('git', ['status', '--porcelain']);
 if (dirty) stop(`the tree is not clean. Commit or remove these first:\n${dirty}`);
+if (strayEnv('.').length) stop(`these .env files are in the way; move them out of the site folder first: ${strayEnv('.').join(', ')}`);
 // 2. the commit is pushed
 const head = run('git', ['rev-parse', 'HEAD']);
 const branch = run('git', ['rev-parse', '--abbrev-ref', 'HEAD']);
@@ -45,17 +47,13 @@ if (local !== engines) stop(`this is Node ${local}, and package.json asks for ${
 console.log(`release: clean tree at ${head.slice(0, 7)} on ${branch}, pushed. Node ${local}.`);
 if (process.argv.includes('--check')) process.exit(0);
 
-// "vercel pull" writes the project's settings and its environment values. The
-// values are not needed here (the build reads them on Vercel), so the .env
-// files it creates are removed at once. Only the files it created: an .env
-// file that was already here is someone's, and is left exactly as it was.
-const envFiles = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.startsWith('.env')).map((f) => `${dir}/${f}`) : []);
-const before = new Map([...envFiles('.vercel'), ...envFiles('.')].map((f) => [f, fs.statSync(f).mtimeMs]));
-run('vercel', ['pull', '--yes', '--environment', 'production', '--scope', SCOPE], { stdio: 'inherit' });
-for (const f of [...envFiles('.vercel'), ...envFiles('.')]) {
-  if (!before.has(f)) fs.rmSync(f);
-  else if (fs.statSync(f).mtimeMs !== before.get(f)) console.log(`release: vercel pull rewrote ${f}, which was already here. Check it; it may now hold the project's values.`);
-}
+// "vercel pull" fetches the project's settings for "vercel build". It runs in a
+// throwaway folder, and only .vercel/project.json comes back; the environment
+// values it also writes are deleted with the folder, even when the pull fails.
+// An .env file already in this folder stops the release first (scripts/lib/release-pull.mjs).
+try {
+  pullSettings('.', (dir) => run('vercel', ['pull', '--yes', '--environment', 'production', '--scope', SCOPE, '--cwd', dir], { stdio: 'inherit' }));
+} catch (e) { stop(`the settings pull stopped: ${e.message}`); }
 if (linked()) stop(`after the pull this folder is linked to the wrong place: ${linked()}. ${link}`);
 if (project() !== engines) stop(`the Vercel project builds with Node ${project()}, and package.json asks for ${engines}. Set the project's Node.js version to ${engines}.x.`);
 run('vercel', ['build', '--prod', '--scope', SCOPE], { stdio: 'inherit' });

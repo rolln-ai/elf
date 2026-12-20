@@ -10,12 +10,8 @@ Top 5 picked will be published in our newsletters and first 25 entries will rece
 
 Email with subject line: CFTT FALL WRITING CONTEST
 
-Submit your writing HERE
-
 (Feel free to include a picture and/or a picture of your handwritten
 piece along with your submission.  We love pictures!!)
-
---------------------
 
 Example:
 

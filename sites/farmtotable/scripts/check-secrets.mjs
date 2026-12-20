@@ -30,12 +30,15 @@ for (const bad of [
   'https://teams.microsoft.com/l/meetup-join/19%3ameeting_abc/0', 'https://example.webex.com/meet/someone',
   // A Mailchimp click id, even a short one, and a Maps key in a widget address.
   'https://case.example/news?mc_cid=abc123&mc_eid=def456', 'https://case.example/?MC_EID=x1', `https://maps.googleapis.com/maps/api/js?key=AIza${fake}`,
+  // An ad click id, plain or inside a Facebook link wrapper, encoded once or twice (security review S6).
+  'https://case.example/?fbclid=IwAR0abcDEF', 'https://l.facebook.com/l.php?u=http%3A%2F%2Fcase.example%2F%3Ffbclid%3DIwAR0abcDEF&h=AT0x',
+  `https://l.facebook.com/l.php?u=${encodeURIComponent('https://case.example/go?u=' + encodeURIComponent('https://case.example/?gclid=Cj0abc'))}`, 'https://case.example/?msclkid=abc123',
 ]) assert.notEqual(mayNotKeep(bad), '', `the check should refuse ${bad}`);
 for (const fine of [
-  'https://www.greccio.org/', 'https://www.facebook.com/grecciohousing', 'https://www.coloradogives.org/organization/Greccio',
+  'https://www.coloradofarmtotable.org/', 'https://www.facebook.com/nonprofitfarm/', 'https://www.coloradogives.org/organization/ColoradoFarmtoTable',
   'https://account.appfolio.com/resident/sign-in', 'https://forms.gle/abcdEFGH12345', 'https://example.org/login', 'https://example.org/hash/tables',
   widget, `${widget}&key=REDACTED`,
-  // A share link to one file is how the Beacon issues are offered; it names no folder.
+  // A share link to one file names no folder, so it may stay.
   'https://example-my.sharepoint.com/:b:/p/someone/AbCdEfGh123?e=xyz', 'https://www.goto.com/', 'https://zoom.us/', 'https://www.webex.com/',
 ]) assert.equal(mayNotKeep(fine), '', `the check should allow ${fine}`);
 
@@ -46,6 +49,10 @@ assert.equal(redact(`[Embed: ${widget}&key=${fake}&x=1]`), `[Embed: ${widget}&ke
 assert.equal(redact(`(https://case.example/auto-login/${fake})`), '([redacted: sign-in link])');
 assert.equal(redact(`See ${widget}.`), `See ${widget}.`);
 assert.equal(redact('Join at https://meet.goto.com/123456789 now'), 'Join at [redacted: meeting link] now');
+assert.equal(redact('"href": "https://l.facebook.com/l.php?u=http%3A%2F%2Fcase.example%2F%3Ffbclid%3DIwAR0abcDEF&h=AT0x"'), '"href": "http://case.example/?fbclid=REDACTED"');
+assert.equal(redact('https://case.example/?a=1&fbclid=IwAR0abc#top'), 'https://case.example/?a=1&fbclid=REDACTED#top');
+assert.equal(mayNotKeep('http://case.example/?fbclid=REDACTED'), '', 'a redacted click id is fine');
+assert.notEqual(mayNotKeep('https://l.facebook.com/l.php?u=http%3A%2F%2Fcase.example%2F&h=AT0x'), '', 'a Facebook wrapper is unwrapped');
 assert.equal(redact('"href": "https://example-my.sharepoint.com/:b:/r/personal/a_b_com/Documents/x.pdf?csf=1"'), '"href": "[redacted: personal file path]"');
 // A dial-in code beside its label goes; the label stays, so the page still reads.
 for (const [said, kept] of [['Access Code: 123-456-789', 'Access Code: [redacted]'], ['Meeting ID 812 3456 7890', 'Meeting ID: [redacted]'], ['Passcode: 482193', 'Passcode: [redacted]'], ['Conference number: 5551234', 'Conference number: [redacted]']]) {
@@ -79,4 +86,4 @@ for (const root of ['docs', 'src', 'public']) {
   }
 }
 assert.deepEqual(found, [], `These may not be kept in docs/, src/, or public/. Put [redacted] in place of the address or code, or REDACTED in place of a key:\n${found.join('\n')}\n`);
-console.log(`check-secrets: ${links} addresses in ${files} files under docs/, src/, and public/, and none signs anyone in, carries a token, a key (a Google Maps key included), or a Mailchimp click id, opens a private file, names a personal file path, or joins a meeting; no dial-in code is kept`);
+console.log(`check-secrets: ${links} addresses in ${files} files under docs/, src/, and public/, and none signs anyone in, carries a token, a key (a Google Maps key included), a Mailchimp or ad click id, or a Facebook link wrapper, opens a private file, names a personal file path, or joins a meeting; no dial-in code is kept`);

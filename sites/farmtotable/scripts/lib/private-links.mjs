@@ -7,6 +7,10 @@
 // A long run of letters and digits that is not a plain word or number: a token.
 const token = (s) => /^[A-Za-z0-9._~+-]{16,}$/.test(s) && /[0-9]/.test(s) && /[A-Za-z]/.test(s);
 const PATH_NAMES = /^(auto[-_]?login|autologin|magic[-_]?link|sso[-_]?login|login[-_]?token|hash|token|session|sid|auth[-_]?token|access[-_]?token)$/i;
+// Ad and mail click ids name the reader who clicked (security review S6). They are cut at any depth,
+// in an address inside an address too, encoded once or twice.
+const CLICK_IDS = /^(fbclid|gclid|dclid|gbraid|wbraid|msclkid|igshid|yclid|mc_cid|mc_eid)$/i;
+const CLICK_VALUE = /((?:^|[?&;]|%3F|%26|%253F|%2526)(?:fbclid|gclid|dclid|gbraid|wbraid|msclkid|igshid|yclid|mc_cid|mc_eid)(?:=|%3D|%253D))(?!REDACTED(?:$|[&#]|%26|%2526))[^&#]*?(?=$|[&#]|%26|%2526)/gi;
 const QUERY_NAMES = /^(token|access_token|id_token|refresh_token|auth|auth_token|authtoken|login_token|session|session_id|sessionid|sid|phpsessid|jsessionid|sesskey|hash|key|apikey|api_key|sig|signature|ticket|otp|magic|autologin|auto_login)$/i;
 
 /** A page of the old site that is for the board, not the public. */
@@ -56,10 +60,13 @@ export function mayNotKeep(href) {
   const parts = u.pathname.split('/').filter(Boolean).map((p) => { try { return decodeURIComponent(p); } catch { return p; } });
   if (parts.some((p) => /^(auto[-_]?login|magic[-_]?link)$/i.test(p))) return 'an auto-login address';
   if (/;jsessionid=/i.test(u.pathname)) return 'a session id in the address';
+  // Facebook's outbound wrapper signs the click for the reader who made it (h=, c[0]=); keep only where it goes.
+  if (/^l\.(facebook|instagram)\.com$/i.test(u.hostname) && u.pathname === '/l.php') return 'a Facebook link wrapper (keep only the address inside it)';
   for (let i = 0; i < parts.length - 1; i++) if (PATH_NAMES.test(parts[i]) && token(parts[i + 1])) return `a "${parts[i]}" token in the address`;
   for (const [name, value] of u.searchParams) {
-    // A Mailchimp click id names the reader who clicked (Day 20 build task).
-    if (/^mc_(cid|eid)$/i.test(name) && value) return 'a Mailchimp click id in the address';
+    // A Mailchimp or ad click id names the reader who clicked (Day 20 build task, security review S6).
+    if (/^mc_(cid|eid)$/i.test(name) && value && value !== 'REDACTED') return 'a Mailchimp click id in the address';
+    if (CLICK_IDS.test(name) && value && value !== 'REDACTED') return `a "${name}" click id in the address`;
     if (QUERY_NAMES.test(name) && token(value)) return `a "${name}" token in the address`;
     // An address inside an address, as video widgets write them.
     const inner = /^https?:\/\//i.test(value) ? mayNotKeep(value) : '';
@@ -74,7 +81,11 @@ export const URLS = /https?:\/\/[^\s"'<>`)\]]+/gi;
 /** Text with every such address cut: a key or token loses its value, and the rest go whole. */
 export const redact = (text) => text.replace(URLS, (href) => {
   if (!mayNotKeep(href)) return href;
-  const keyless = href.replace(/([?&](?:amp;)?)([\w-]+)=([^&#]*)/g, (m, lead, name, value) => (QUERY_NAMES.test(name) && token(value) ? `${lead}${name}=REDACTED` : m));
+  try {
+    const w = new URL(href);
+    if (/^l\.(facebook|instagram)\.com$/i.test(w.hostname) && w.pathname === '/l.php' && /^https?:\/\//i.test(w.searchParams.get('u') || '')) return redact(w.searchParams.get('u'));
+  } catch { /* not an address after all */ }
+  const keyless = href.replace(/([?&](?:amp;)?)([\w-]+)=([^&#]*)/g, (m, lead, name, value) => (QUERY_NAMES.test(name) && token(value) ? `${lead}${name}=REDACTED` : m)).replace(CLICK_VALUE, '$1REDACTED');
   return mayNotKeep(keyless) ? (ownFile(href) ? '[redacted: board file]' : personalPath(href) ? '[redacted: personal file path]' : meeting(href) ? '[redacted: meeting link]' : '[redacted: sign-in link]') : keyless;
 });
 /** Everything the crawl may not keep, cut: the addresses above and the dial-in codes. */

@@ -17,7 +17,7 @@
 //   node scripts/check-links.mjs [--hosts]      (exit 1 on any finding)
 import fs from 'node:fs';
 import path from 'node:path';
-import { fixed, forms, mailOk, pinned, strayLinks, wrongFixed, wrongPlaced, wrongSlots } from '../src/lib/links.ts';
+import { fixed, forms, mailOk, pinned, placedOn, strayLinks, wrongFixed, wrongPlaced, wrongSlots } from '../src/lib/links.ts';
 const root = fs.existsSync('.vercel/output/static') ? '.vercel/output/static' : 'dist/client';
 const cfg = JSON.parse(fs.readFileSync('routing.json', 'utf8'));
 const redirects = new Set((cfg.redirects || []).map((r) => r.source.replace('{/}?', '')));
@@ -31,7 +31,7 @@ const idsOf = (clean) => {
 };
 const pageOf = (f) => `/${f.replace(/\/?index\.html$|\.html$/, '')}`;
 const bad = [];
-let n = 0, ext = 0, placed = 0;
+let n = 0, ext = 0, placed = 0, removals = 0, volunteers = 0;
 // The preview note names who made it; that one address is the only mail link not at coloradofarmtotable.org.
 const CREDIT_MAIL = 'mailto:haydn@rolln.ai';
 const creditOf = (html) => /<div class="preview">[\s\S]*?<\/div>/.exec(html)?.[0] ?? '';
@@ -76,6 +76,18 @@ for (const f of files) {
   for (const s of [...strayLinks(content, page), ...wrongSlots(content), ...wrongPlaced(content, page), ...wrongFixed(content, page)]) bad.push(`${s}  ${where}`);
   if (/givelively/i.test(html)) bad.push(`links Give Lively; Donate is pinned to Colorado Gives  ${where}`);
   placed += content.split(`href="${pinned.donate}"`).length - 1;
+  // Removal tests (security review S5): take each placed body link off this rendered page, in memory,
+  // and the check must miss it, so the header, the menu, or the footer can never stand in for it.
+  for (const [words] of Object.entries(placedOn(page))) {
+    const esc = words.toLowerCase();
+    const without = content.replace(/(<main\b[\s\S]*?<\/main>)/i, (m) => m.replace(/<a\b[^>]*>([\s\S]*?)<\/a>/gi, (a, inner) => (inner.replace(/<span class="sr">[\s\S]*?<\/span>/gi, '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim().toLowerCase() === esc ? '' : a)));
+    if (!wrongPlaced(without, page).some((b) => b.includes(`"${words}"`))) bad.push(`taking the body's "${words}" link away was not caught  ${where}`);
+    removals++;
+  }
+  // The header's Volunteer goes to this site's own Volunteer page on every page (security review S4).
+  const mast = /<header\b[^>]*class="[^"]*\bmast\b[^"]*"[\s\S]*?<\/header>/.exec(html)?.[0] ?? '';
+  const vol = [...mast.matchAll(/<a\b([^>]*)>\s*Volunteer\s*<\/a>/g)];
+  if (vol.length !== 1 || !/\shref="\/volunteer"/.test(vol[0][1])) bad.push(`the header's Volunteer link must go to /volunteer, once  ${where}`); else volunteers++;
   // Nothing on this site collects a visitor's details, and nothing is embedded.
   if (/<form\b/i.test(html)) bad.push(`the page holds a form  ${where}`);
   if (/<(iframe|embed|object)\b/i.test(html)) bad.push(`the page embeds another site  ${where}`);
@@ -103,5 +115,5 @@ for (const f of files.filter((f) => !/^(admin|gone|home)\b|^404/.test(f))) {
 }
 for (const b of [...new Set(bad)]) console.log('check-links: ' + b);
 if (process.argv.includes('--hosts')) for (const [h, c] of [...hosts].sort()) console.log(`  ${h}: ${c}`);
-console.log(`check-links: ${files.length} pages, ${n} internal links, ${ext} outside addresses on ${hosts.size} hosts, no forms and nothing embedded, every phone number a tel: link, ${placed} Donate links, all to ${pinned.donate}, Donate Now to ${pinned.campaign}, Apply Here to ${pinned.volunteer}, ${Object.keys(fixed).length} fixed links and ${Object.keys(forms).length} outside forms each on its own page, ${new Set(bad).size} problem(s)`);
+console.log(`check-links: ${files.length} pages, ${n} internal links, ${ext} outside addresses on ${hosts.size} hosts, no forms and nothing embedded, every phone number a tel: link, ${placed} Donate links, all to ${pinned.donate}, Donate Now to ${pinned.campaign}, Apply Here to ${pinned.volunteer}, ${removals} placed body links each caught when taken away, the header's Volunteer to /volunteer on ${volunteers} pages, ${Object.keys(fixed).length} fixed links and ${Object.keys(forms).length} outside forms each on its own page, ${new Set(bad).size} problem(s)`);
 process.exit(bad.length ? 1 : 0);

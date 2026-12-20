@@ -10,6 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { target, wrongTarget } from './lib/release-target.mjs';
+import { pullSettings, strayEnv } from './lib/release-pull.mjs';
 import { rules, pinned, fixed, forms, slots, placed, fixedLink, localPath, mailOk, resolve, strayLinks, wrongFixed, wrongPlaced, wrongSlots } from '../src/lib/links.ts';
 import { reader, line, block, facts, slug } from '../src/lib/text.ts';
 
@@ -80,16 +81,23 @@ n += 3;
 // swapped, or changed link stops the build.
 const pages = ['/', '/about', ...Object.keys(placed).filter((p) => p !== '*')];
 for (const page of pages) {
-  const want = { ...placed['*'] };
-  for (const [w, k] of Object.entries(placed[page] ?? {})) want[w] = Math.max(want[w] ?? 0, k);
-  const links = Object.entries(want).flatMap(([w, k]) => Array.from({ length: k }, () => [w, resolve(slots.find((s) => s.words.includes(w)).goes)]));
-  // The page's own Donate links are among "links": every page holds two (header and footer).
-  const html = (skip, swap) => links.map(([w, h], i) => (i === skip ? swap ?? '' : a(w, h))).join('');
+  // The header holds what "*" asks; the main content holds the page's own entry (security review S5).
+  const top = Object.entries(placed['*']).flatMap(([w, k]) => Array.from({ length: k }, () => [w, resolve(slots.find((s) => s.words.includes(w)).goes), 'top']));
+  const body = Object.entries(placed[page] ?? {}).flatMap(([w, k]) => Array.from({ length: k }, () => [w, resolve(slots.find((s) => s.words.includes(w)).goes), 'main']));
+  const links = [...top, ...body];
+  const html = (skip, swap) => {
+    const put = (where) => links.map(([w, h, at], i) => (at !== where ? '' : i === skip ? swap ?? '' : a(w, h))).join('');
+    return `<header>${put('top')}</header><main>${put('main')}</main>`;
+  };
   assert.deepEqual([...wrongSlots(html()), ...wrongPlaced(html(), page)], [], page); n++;
-  links.forEach(([w, h], i) => {
-    assert.ok(wrongPlaced(html(i), page).length, `${page} without its link ${i + 1} ("${w}") must be refused`);
-    for (const o of ['https://evil.example/', `${h}#x`, '/members-and-partners']) assert.ok(wrongPlaced(html(i, a(w, o)), page).length && wrongSlots(html(i, a(w, o))).length, `${page}: "${w}" must not go to ${o}`);
+  links.forEach(([w, h, at], i) => {
+    // A header link is missed only when the whole page falls short; a body link always is.
+    const short = at === 'main' || links.filter(([x], j) => x === w && j !== i).length < placed['*'][w];
+    if (short) assert.ok(wrongPlaced(html(i), page).length, `${page} without its link ${i + 1} ("${w}") must be refused`);
+    for (const o of ['https://evil.example/', `${h}#x`, '/members-and-partners']) assert.ok((!short || wrongPlaced(html(i, a(w, o)), page).length) && wrongSlots(html(i, a(w, o))).length, `${page}: "${w}" must not go to ${o}`);
     n += 4;
+    // The same link in the header or footer does not stand in for a body link that is gone.
+    if (at === 'main') { assert.ok(wrongPlaced(html(i).replace('</header>', `${a(w, h)}</header>`) + `<footer>${a(w, h)}</footer>`, page).length, `${page}: a header or footer "${w}" must not stand in for the body's`); n++; }
   });
 }
 
@@ -251,6 +259,38 @@ for (const wrong of [{ projectId: 'prj_another' }, { orgId: 'team_another' }]) {
 }
 fs.rmSync(elsewhere, { recursive: true });
 
+// The release's settings pull runs in a throwaway folder (security review S7),
+// tried here with a stand-in for "vercel pull" and dummy values.
+{
+  const site = fs.mkdtempSync(path.join(os.tmpdir(), 'release-pull-'));
+  fs.mkdirSync(`${site}/.vercel`);
+  fs.writeFileSync(`${site}/.vercel/project.json`, JSON.stringify({ ...target }));
+  fs.writeFileSync(`${site}/.env.example`, 'SITE_URL=\n');
+  const pulled = (dir) => {
+    assert.notEqual(path.resolve(dir), path.resolve(site), 'the pull must not run in the site folder');
+    fs.writeFileSync(`${dir}/.vercel/project.json`, JSON.stringify({ ...target, settings: { nodeVersion: '24.x' } }));
+    fs.writeFileSync(`${dir}/.vercel/.env.production.local`, 'GITHUB_CLIENT_SECRET=dummy-value\n');
+    fs.writeFileSync(`${dir}/.env.local`, 'GITHUB_CLIENT_SECRET=dummy-value\n');
+  };
+  let used = '';
+  pullSettings(site, (dir) => { used = dir; pulled(dir); });
+  assert.equal(JSON.parse(fs.readFileSync(`${site}/.vercel/project.json`, 'utf8')).settings.nodeVersion, '24.x', 'the pulled settings come back');
+  assert.deepEqual(strayEnv(site), [], 'no pulled value lands in the site folder'); n++;
+  assert.ok(!fs.existsSync(used), 'the throwaway folder is gone after a pull'); n++;
+  assert.throws(() => pullSettings(site, (dir) => { used = dir; fs.writeFileSync(`${dir}/.env.local`, 'X=dummy\n'); throw new Error('network down'); }), /network down/);
+  assert.ok(!fs.existsSync(used), 'the throwaway folder is gone after a failed pull'); assert.deepEqual(strayEnv(site), []); n++;
+  assert.throws(() => pullSettings(site, (dir) => { used = dir; fs.rmSync(`${dir}/.vercel/project.json`); }), /no .vercel\/project.json/); assert.ok(!fs.existsSync(used)); n++;
+  for (const f of ['.env.local', '.vercel/.env.production.local']) {
+    fs.writeFileSync(`${site}/${f}`, 'SITE_URL=someone-else\n');
+    let ran = false;
+    assert.throws(() => pullSettings(site, () => { ran = true; }), /in the way/, `an existing ${f} stops the release`);
+    assert.equal(ran, false, 'nothing is pulled beside an existing .env file');
+    assert.equal(fs.readFileSync(`${site}/${f}`, 'utf8'), 'SITE_URL=someone-else\n', 'and it is left as it was'); n++;
+    fs.rmSync(`${site}/${f}`);
+  }
+  fs.rmSync(site, { recursive: true });
+}
+
 // CFTT's PDFs get one policy, the sandboxed one, and pages never get it (security review S6).
 const routing = JSON.parse(fs.readFileSync('routing.json', 'utf8'));
 const csp = (p) => routing.headers.filter((h) => new RegExp(`^${h.source}$`).test(p) && h.headers.some((x) => /^content-security-policy$/i.test(x.key))).map((h) => h.headers.find((x) => /^content-security-policy$/i.test(x.key)).value);
@@ -263,6 +303,6 @@ for (const p of ['/', '/about', '/post/t-j-needs-a-new-tractor', '/s/file.pdf'])
 // The crawl of the old site is kept for reference. It must not keep Facebook
 // click IDs, Mailchimp click IDs, or a map key.
 const crawl = fs.readdirSync('docs/crawl', { recursive: true }).filter((f) => fs.statSync(`docs/crawl/${f}`).isFile()).map((f) => [f, fs.readFileSync(`docs/crawl/${f}`, 'utf8')]);
-const tracked = crawl.filter(([, t]) => /fbclid=|mc_cid=|mc_eid=|AIza[0-9A-Za-z_-]{30,}/.test(t)).map(([f]) => f);
+const tracked = crawl.filter(([, t]) => /(?:fbclid|gclid|msclkid|mc_cid|mc_eid)(?:=|%3D|%253D)(?!REDACTED)|l\.facebook\.com\/l\.php|AIza[0-9A-Za-z_-]{30,}/.test(t)).map(([f]) => f);
 assert.deepEqual(tracked, [], `docs/crawl still holds a click ID or a map key in: ${tracked.join(', ')}`);
-console.log(`check-guards: ${n} cases passed; Donate, the tractor campaign, the Harvest Circle, and volunteer sign-up each go to one exact address, and a swap, a changed path, a query, or a missing placement stops the build; the three live-form links are each on their own page at their exact address; mail links reach one coloradofarmtotable.org mailbox with at most a subject; raw HTML in a page stops the build; a release to another Vercel project is refused; each PDF gets the one sandboxed policy; CMS sign-in is off on the preview hosts and unless every setting is present, and a whole sign-in against a stand-in for GitHub passes`);
+console.log(`check-guards: ${n} cases passed; Donate, the tractor campaign, the Harvest Circle, and volunteer sign-up each go to one exact address, and a swap, a changed path, a query, or a missing placement stops the build; the three live-form links are each on their own page at their exact address; mail links reach one coloradofarmtotable.org mailbox with at most a subject; raw HTML in a page stops the build; a release to another Vercel project is refused, and its settings pull runs in a throwaway folder that is deleted even when the pull fails, with an existing .env file stopping it; each PDF gets the one sandboxed policy; CMS sign-in is off on the preview hosts and unless every setting is present, and a whole sign-in against a stand-in for GitHub passes`);

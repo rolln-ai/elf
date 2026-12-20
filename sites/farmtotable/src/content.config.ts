@@ -32,7 +32,6 @@ const pages = defineCollection({
     // Where the crop keeps its subject, like "50% 30%".
     position: z.string().regex(/^\d{1,3}% \d{1,3}%$/, 'a position like 50% 30%').optional(),
     // The second printing pass on the head photo (Volunteer and the tractor campaign only).
-    press: z.boolean().default(false),
     actions: z.array(link).default([]),
     // The link to CFTT's live page with the form this preview does not copy
     // (src/lib/link-hosts.json, "fixed"): its name and words.

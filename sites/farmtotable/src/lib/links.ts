@@ -139,20 +139,29 @@ export function wrongSlots(html: string): string[] {
   if (!anchors(html).some((a) => a.href === pinned.donate)) bad.push('there is no Donate link');
   return bad;
 }
-/** Every placement a built page is missing: fewer links with a slot's words, to its address, than "placed" asks. */
+/** A built page's main content, without the header, the menu, or the footer. */
+export const mainOf = (html: string): string => /<main\b[\s\S]*?<\/main>/i.exec(html)?.[0] ?? '';
+/**
+ * Every placement a built page is missing: fewer links with a slot's words, to its address, than "placed" asks.
+ * "*" counts the whole page. A page's own entry counts its main content only, so the header's
+ * Donate or Volunteer never stands in for a body link that is gone (security review S5).
+ */
 export function wrongPlaced(html: string, page: string): string[] {
   const bad: string[] = [];
-  const all = anchors(html);
-  const want: Record<string, number> = { ...placed['*'] };
-  for (const [w, n] of Object.entries(placed[page] ?? {})) want[w] = Math.max(want[w] ?? 0, n);
-  for (const [words, n] of Object.entries(want)) {
-    const s = slotOf(words.toLowerCase());
-    if (!s) { bad.push(`"${words}" is placed but in no slot`); continue; }
-    const got = all.filter((a) => a.words === words.toLowerCase() && a.href === resolve(s.goes)).length;
-    if (got < n) bad.push(`the page has ${got} "${words}" link(s) to ${resolve(s.goes)}, and needs ${n}`);
-  }
+  const check = (want: Record<string, number>, all: ReturnType<typeof anchors>, where: string) => {
+    for (const [words, n] of Object.entries(want)) {
+      const s = slotOf(words.toLowerCase());
+      if (!s) { bad.push(`"${words}" is placed but in no slot`); continue; }
+      const got = all.filter((a) => a.words === words.toLowerCase() && a.href === resolve(s.goes)).length;
+      if (got < n) bad.push(`${where} has ${got} "${words}" link(s) to ${resolve(s.goes)}, and needs ${n}`);
+    }
+  };
+  check({ ...placed['*'] }, anchors(html), 'the page');
+  if (placed[page]) check(placed[page], anchors(mainOf(html)), 'the main content');
   return bad;
 }
+/** The placements a page's own entry asks for, so a test can take each one away. */
+export const placedOn = (page: string): Record<string, number> => ({ ...(placed[page] ?? {}) });
 /** Every fixed link or form a built page is missing, sends somewhere else, or holds when it is not its page. */
 export function wrongFixed(html: string, page: string): string[] {
   const bad: string[] = [];

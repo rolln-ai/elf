@@ -4,7 +4,7 @@ kind: "article"
 issue: "/march-18-2024"
 ---
 
-Thank you to all who donated during Colorado Gives! We raised over $12,000 thanks to your generosity! Even though the Colorado Gives campaign is over, you can still donate to CFTT. Donations can be made at Colorado Farm to Table, Inc. | Donate | Colorado Gives 365. Or, checks or cash can be mailed to Colorado Farm to Table, PO Box 826, Salida, CO 81201. Our contact info is info@coloradofarmtotable.org and 719-207-2209. Your donations will help us provide free produce to food insecure Coloradans.
+Thank you to all who donated during Colorado Gives! We raised over $12,000 thanks to your generosity! Even though the Colorado Gives campaign is over, you can still donate to CFTT. Donations can be made at [Colorado Farm to Table, Inc. | Donate | Colorado Gives 365](pinned:donate). Or, checks or cash can be mailed to Colorado Farm to Table, PO Box 826, Salida, CO 81201. Our contact info is info@coloradofarmtotable.org and 719-207-2209. Your donations will help us provide free produce to food insecure Coloradans.
 
 Food insecurity continues to be a problem in Colorado. The COVID-19 pandemic, inflation, and the rising cost of living are just a few of the variables leading to a dramatic surge in hunger across the state. In 2023, the Colorado Health Foundation found that nearly 40% of Coloradans are worried about affording food, and the 2023 Kids Count In Colorado report found that 17% of families say their children are not eating enough because food isn’t affordable.
 

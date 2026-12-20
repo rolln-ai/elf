@@ -29,15 +29,15 @@ const board = await Promise.all(all.filter((p) => p.data.group === 'board').map(
       </section>
       <section class="people" aria-labelledby="board">
         <h2 id="board">Board of Directors</h2>
-        <ol>
+        <div class="roll">
           {board.map(({ p, img, html }) => (
-            <li>
+            <article class="member" aria-labelledby={p.id}>
               <div class="face">{img ? <div class="frame" set:html={img} /> : null}</div>
-              <h3>{p.data.name}<span class="role">{p.data.role}</span></h3>
+              <h3 id={p.id}>{p.data.name}<span class="role">{p.data.role}</span></h3>
               <div class="bio" set:html={html} />
-            </li>
+            </article>
           ))}
-        </ol>
+        </div>
       </section>
     </div>
   </div>

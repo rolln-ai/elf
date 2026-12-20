@@ -22,17 +22,17 @@ const live = events.filter((e) => e.end >= now).length;
         <div class="choices"><a class="button" href={site.links.volunteer}>Apply Here</a><a class="text-link" href="/blog">Blog</a></div>
       </section>
       {events.length > 0 && (
-        <ol class="events" data-events data-none="#none" hidden={live === 0 ? true : undefined}>
+        <div class="events" data-events data-none="#none" hidden={live === 0 ? true : undefined}>
           {events.map((e) => (
-            <li data-until={e.end} hidden={e.end < now ? true : undefined}>
+            <article data-until={e.end} hidden={e.end < now ? true : undefined}>
               <p class="date"><time datetime={e.start}>{fullDate(e.start)}</time>{!e.allDay && <>, {hours(e.start, e.end)}</>}</p>
               <h2>{e.title}</h2>
               {e.place && <p>{e.place}</p>}
               {e.summary && <p>{e.summary}</p>}
               {e.link && <p><a class="text-link" href={e.link.href}>{e.link.label}</a></p>}
-            </li>
+            </article>
           ))}
-        </ol>
+        </div>
       )}
     </div>
   </div>

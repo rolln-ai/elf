@@ -257,7 +257,7 @@ figcaption { margin-top: 10px; font-size: 1.0625rem; line-height: 1.4; }
 .prose ul.two { columns: 2 18rem; column-gap: var(--gap); max-width: none; }
 .prose ul.names { columns: 3 14rem; column-gap: var(--gap); max-width: none; }
 .prose ul.two li, .prose ul.names li { break-inside: avoid; }
-.row-text p.alone a, .prose p.alone a, .prose li > a:only-child, .contents li a, a.line, a.alone, .prose .choices a, .row-text .choices a, .lost a { min-height: 48px; min-width: 48px; display: inline-flex; align-items: center; }
+.row-text p.alone a, .prose p.alone a, .contents li a, a.line, a.alone, .prose .choices a, .row-text .choices a, .lost a { min-height: 48px; min-width: 48px; display: inline-flex; align-items: center; }
 .prose table { border-collapse: collapse; width: 100%; max-width: 50rem; font-variant-numeric: tabular-nums; }
 .prose th, .prose td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--ink); vertical-align: top; }
 .tel, .num, time { font-variant-numeric: tabular-nums; }
@@ -311,8 +311,7 @@ figcaption { margin-top: 10px; font-size: 1.0625rem; line-height: 1.4; }
 .staff { display: grid; grid-template-columns: subgrid; }
 .staff > .row { grid-column: 1/-1; }
 .people { padding-top: clamp(30px, 3.4vw, 64px); }
-.people ol { list-style: none; padding: 0; }
-.people li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); border-top: 2px solid var(--ink); padding-block: clamp(20px, 2.2vw, 40px); align-items: start; }
+.people .member { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); border-top: 2px solid var(--ink); padding-block: clamp(20px, 2.2vw, 40px); align-items: start; }
 .people .face { grid-column: 1/3; }
 .people h3 { grid-column: 3/6; font-size: clamp(1.5rem, 2.1vw, 2rem); }
 .people h3 .role { margin: .35em 0 0; }
@@ -338,10 +337,9 @@ figcaption { margin-top: 10px; font-size: 1.0625rem; line-height: 1.4; }
 .spread figure:nth-child(4n + 2), .spread figure:nth-child(4n + 3) { margin-top: clamp(0px, 4vw, 72px); }
 .index li.plain { grid-template-columns: minmax(0, 1fr); }
 .index h2 a { font: inherit; display: inline; }
-.events { list-style: none; padding: 0; }
-.events li { border-top: 2px solid var(--ink); padding-block: clamp(20px, 2.2vw, 40px); }
+.events article { border-top: 2px solid var(--ink); padding-block: clamp(20px, 2.2vw, 40px); }
 .events h2 { font: 400 clamp(2.25rem, 4.2cqw, 4.4rem)/1 Anton, Impact, "Arial Narrow", sans-serif; text-transform: uppercase; margin-bottom: .3em; }
-.events li > p + p { margin-top: .5em; }
+.events article > p + p { margin-top: .5em; }
 
 /* One print pass. The second exposure uses the identical crop, with ink dots on cream. */
 @supports (animation-timeline: view()) {

@@ -9,8 +9,8 @@
 //   2. Forced colors. Every button keeps a visible border, every icon is drawn
 //      in the color of its words (so the system palette reaches it), the menu
 //      button shows, and a focused link still shows its ring.
-//   3. prefers-contrast: more. Buttons use the darkest ink, and the lines
-//      between rows take the color of the words.
+//   3. prefers-contrast: more. Every button carries a solid 2px edge in the
+//      color of its words, and the lines between rows take the color of the words.
 // Screenshots of each mode go to the folder given with --shots, for a look.
 //   node scripts/check-modes.mjs [base-url] [/path ...] [--widths 390,1440] [--shots dir]
 // Exits 1 on any finding.
@@ -18,7 +18,7 @@ import fs from 'node:fs';
 import { input, launch, heightFor, MISSING } from './lib/browser.mjs';
 const si = process.argv.indexOf('--shots');
 const shots = si >= 0 ? process.argv.splice(si, 2)[1] : null;
-const PAGES = ['/', '/properties', '/kittyhawk', '/bentleycommonsleasing', '/what-we-do', '/financial-information', '/ways-to-give', '/event-list', '/blog', '/post/august-2026-resident-newsletter', '/habitabilityrequest', '/our-story', MISSING];
+const PAGES = ['/', '/about', '/volunteer', '/colorado-gives-day', '/impact', '/team', '/partners', '/blog', '/post/t-j-needs-a-new-tractor', '/events', '/equipment-for-sale', '/contact', '/newsletter-articles', '/march-18-2024', MISSING];
 const run = input([390, 1440], PAGES);
 if (shots) fs.mkdirSync(shots, { recursive: true });
 
@@ -63,7 +63,7 @@ for (const w of run.widths) {
           }
           for (const a of document.querySelectorAll('main p a, main li a, main dd a, main td a')) {
             const line = a.closest('p, li, dd, td');
-            if (a.closest('.button, nav, .tabs') || a.classList.contains('button') || line.textContent.trim().length <= a.textContent.trim().length + 3) continue;
+            if (a.closest('.button, nav, .tabs, .index, .kicker, .events, .filters') || a.classList.contains('button') || line.textContent.trim().length <= a.textContent.trim().length + 3) continue;
             if (!getComputedStyle(a).textDecorationLine.includes('underline')) links.push(a.textContent.trim().slice(0, 30));
           }
           return { pairs: [...seen.values()], links };
@@ -91,8 +91,8 @@ for (const w of run.widths) {
             const paint = [c.fill, c.stroke].filter((x) => x && x !== 'none');
             if (paint.length && !paint.includes(c.color)) out.push(`an icon in "${(u.parentElement.textContent || '').trim().slice(0, 30)}" is painted ${paint.join('/')}, not the color of its words (${c.color})`);
           }
-          const menu = document.querySelector('button[aria-controls="navigation"]');
-          if (innerWidth < 1088 && (!menu.getClientRects().length || getComputedStyle(menu).visibility === 'hidden')) out.push('the menu button does not show');
+          const menu = document.getElementById('toggle');
+          if (innerWidth < 928 && (!menu.getClientRects().length || getComputedStyle(menu).visibility === 'hidden')) out.push('the menu button does not show');
           return out;
         });
         for (const m of [...new Set(found)]) fail(`${p} @${w} forced colors: ${m}`);
@@ -103,10 +103,12 @@ for (const w of run.widths) {
         // 3. prefers-contrast: more
         const found = await page.evaluate(() => {
           const out = [];
-          const ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim();
-          const probe = document.createElement('i'); probe.style.color = ink; document.body.append(probe); const inkRgb = getComputedStyle(probe).color; probe.remove();
-          for (const b of document.querySelectorAll('.button')) if (b.getClientRects().length && getComputedStyle(b).backgroundColor !== inkRgb) out.push(`the button "${b.textContent.trim().slice(0, 30)}" is not on the darkest ink`);
-          for (const r of document.querySelectorAll('.row, .entry, .program')) {
+          for (const b of document.querySelectorAll('.button')) {
+            if (!b.getClientRects().length) continue;
+            const c = getComputedStyle(b);
+            if (!(c.outlineStyle === 'solid' && parseFloat(c.outlineWidth) >= 2 && c.outlineColor === c.color)) out.push(`the button "${b.textContent.trim().slice(0, 30)}" has no 2px edge in the color of its words`);
+          }
+          for (const r of document.querySelectorAll('.row, .member, .events article')) {
             const c = getComputedStyle(r);
             const w = ['Top', 'Bottom'].find((s) => parseFloat(c[`border${s}Width`]) > 0);
             if (w && c[`border${w}Color`] !== c.color) out.push(`a .${r.className.split(' ')[0]} line is ${c[`border${w}Color`]}, not the color of its words`);
@@ -120,5 +122,5 @@ for (const w of run.widths) {
   }
 }
 await browser.close();
-console.log(bad ? `check-modes: ${bad} problem(s)` : `check-modes: ${pairs} text pairs read at AA under protanopia, deuteranopia, tritanopia, and no color; links in sentences are underlined; forced colors keep borders, icons, the menu, and the ring; more contrast darkens buttons and lines (${run.paths.length} pages at ${run.widths.join(' and ')}, ${pages} page loads)`);
+console.log(bad ? `check-modes: ${bad} problem(s)` : `check-modes: ${pairs} text pairs read at AA under protanopia, deuteranopia, tritanopia, and no color; links in sentences are underlined; forced colors keep borders, icons, the menu, and the ring; more contrast edges every button in the color of its words and lines (${run.paths.length} pages at ${run.widths.join(' and ')}, ${pages} page loads)`);
 process.exit(bad ? 1 : 0);

@@ -24,7 +24,10 @@ async function settle(page) {
 
 async function capture(page, name, fullPage) {
   const pixels = await page.screenshot({ fullPage, timeout: 12000 });
-  await sharp(pixels).png({ compressionLevel: 9 }).toFile(file(name + '.png'));
+  // Preserve full color in the opening frames. Index the long reference images.
+  await sharp(pixels).png({
+    compressionLevel: 9, palette: fullPage, effort: 8, dither: .45,
+  }).toFile(file(name + '.png'));
 }
 
 try {
@@ -51,14 +54,16 @@ try {
         columns: [...new Set(edges('.grid').map(bounds => bounds.join('..')))],
         headings: all('h1').length,
         words: document.querySelector('main').innerText.trim().split(/\s+/).length,
-        targets: all('a,summary').filter(a => a.offsetHeight && a.offsetHeight < 48 && !a.closest('p'))
+        targets: all('a,summary').filter(a => a.offsetHeight && (a.offsetHeight < 48 || a.offsetWidth < 48))
           .map(a => a.innerText),
         fonts: [...document.fonts].map(f => f.status),
         actions: edges('.actions .button, .volunteer-link'),
+        brandEnd: edges('.identity')[0][1],
         animated: document.getAnimations().map(a => a.animationName),
       };
     });
     console.log(width, layout);
+    assert(layout.brandEnd < layout.actions[0][0]);
     assert.equal(width, layout.viewport);
     assert.equal(width, layout.width);
     assert.equal(layout.columns.length, 1);
@@ -82,6 +87,13 @@ try {
           samples.push(await page.evaluate(() => document.getAnimations().map(a =>
             [a.animationName, Math.round(a.effect.getComputedTiming().progress * 100)])));
         }
+      }
+      const [start, driven, waiting, passed] = samples.map(values => Object.fromEntries(values));
+      if (layout.animated.length) {
+        for (const name of ['roll', 'big-wheel', 'small-wheel']) {
+          assert(start[name] < driven[name], name);
+        }
+        assert(waiting.pass < passed.pass);
       }
       console.log('Scroll samples', JSON.stringify(samples));
     }

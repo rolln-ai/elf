@@ -122,12 +122,14 @@ a svg { width: 1.18em; flex: none; }
 .identity {
   grid-column: 1 / 4;
   width: fit-content;
+  min-height: 48px;
   gap: .55em;
   font: 800 clamp(1.25rem, 1.7vw, 1.625rem)/.98 var(--display);
   letter-spacing: -.045em;
   text-decoration: none;
   color: var(--field);
 }
+.identity span { white-space: nowrap; }
 .identity img { width: clamp(4.75rem, 6.3vw, 6.25rem); aspect-ratio: 1.2; }
 .primary, .actions { gap: clamp(1.6rem, 3vw, 3rem); justify-self: end; }
 .primary { grid-column: 4 / 9; grid-row: 1; }
@@ -141,7 +143,7 @@ a svg { width: 1.18em; flex: none; }
 /* Two hands, one offer. The source is a single photo under each clip. */
 .intro { padding-block: clamp(2.5rem, 4vw, 4.5rem) clamp(4rem, 6vw, 6.5rem); }
 .intro-copy { grid-row: 1; grid-column: 1 / 7; }
-h1 { font-size: min(5.78vw, 5.45rem); line-height: .995; letter-spacing: -.05em; }
+h1 { font-size: min(5.78vw, 5.45rem); line-height: .995; letter-spacing: -.046em; }
 .intro p {
   font-size: clamp(1.1875rem, 1.55vw, 1.5rem);
   line-height: 1.45;
@@ -150,7 +152,15 @@ h1 { font-size: min(5.78vw, 5.45rem); line-height: .995; letter-spacing: -.05em;
   max-width: 45ch;
   letter-spacing: -.012em;
 }
-.intro p a { display: inline-flex; min-height: 48px; align-items: center; font-weight: inherit; text-decoration-color: var(--field); }
+.intro p a {
+  display: inline-flex;
+  min-height: 48px;
+  margin-block: -.48em;
+  align-items: center;
+  vertical-align: baseline;
+  font-weight: inherit;
+  text-decoration-color: var(--field);
+}
 .offer { grid-column: 7 / -1; grid-row: 1; }
 .echo { fill: var(--gift); }
 
@@ -225,9 +235,6 @@ footer nav + nav { grid-column: 10 / -1; }
 .preview a { display: flex; align-items: center; font-weight: 450; }
 
 @media (max-width: 1200px) {
-  .primary { grid-column: 4 / 9; grid-row: 1; }
-  .actions { grid-column: 9 / -1; }
-  .intro-copy { grid-column: 1 / 7; }
   .button, .video, .text-link, .primary, .volunteer-link { font-size: 1.125rem; }
   .links { column-gap: 1.1rem; }
   .button { min-height: 54px; padding-inline: 1.12em; }
@@ -262,7 +269,8 @@ footer nav + nav { grid-column: 10 / -1; }
   .intro p { margin-top: 1.2rem; width: 97%; font-size: 1.125rem; }
   .links { margin-top: 1.25rem; }
 
-  .appeal h2 { text-wrap: pretty; }
+  .impact-copy { padding-right: 1rem; }
+  .contact h2 { max-width: 90%; }
   .appeal-copy { grid-column: 5 / -1; padding-left: 1.25rem; }
   .reach { grid-column: 7 / -1; }
   .shift { row-gap: 2rem; }
@@ -274,14 +282,14 @@ footer nav + nav { grid-column: 10 / -1; }
 @media (max-width: 740px) {
   .grid { width: min(89%, 32rem); }
   .masthead { padding-block: .875rem; }
-  .identity img { width: 4.5rem; }
+  .identity img { width: 4rem; }
   .identity span { display: none; }
   .identity { grid-column: 1 / 4; }
-  .actions { grid-column: 4 / -1; gap: clamp(.75rem, 4.5vw, 1.5rem); }
-  .actions .button { padding: .65em 1em; min-height: 48px; }
+  .actions { grid-column: 4 / -1; gap: clamp(.5rem, 3.5vw, 1rem); }
+  .actions .button { padding: .65em .92em; min-height: 48px; }
   .button, .video, .text-link, .volunteer-link { font-size: 1.0625rem; }
   .intro, .impact, .shift, .appeal .grid, .farmer { row-gap: 2rem; }
-  .intro { padding-block: 1rem 3.5rem; row-gap: 1.35rem; }
+  .intro { padding-block: 1rem 3rem; row-gap: 1.35rem; }
   .intro-copy, .offer, .tractor, .appeal-copy, .reach, .impact-copy, .join, .details,
   .farmer img, .farmer blockquote, .farmer figcaption, .contact {
     grid-column: 1 / -1;
@@ -289,9 +297,10 @@ footer nav + nav { grid-column: 10 / -1; }
     padding: 0;
   }
   .offer { width: 93%; justify-self: center; max-width: 23rem; }
-  h1 { font-size: min(10.95vw, 3.95rem); line-height: 1.01; }
-  .intro p { width: 100%; line-height: 1.45; margin-top: 1rem; }
-  .intro .video { display: flex; }
+  h1 { font-size: min(11.7vw, 3.75rem); line-height: 1.01; }
+  .intro p { width: 100%; line-height: 1.48; margin-top: 1rem; }
+  .intro .links { gap: .75rem; }
+  .intro .video { gap: .35em; }
   .links { gap: .6rem 1.2rem; }
   h2, .appeal h2 { font-size: clamp(2.65rem, 11.5vw, 3.5rem); }
   h2 + p { margin-top: 1rem; }
@@ -302,18 +311,23 @@ footer nav + nav { grid-column: 10 / -1; }
   .farmer { row-gap: 1rem; }
   .farmer img { width: 45%; margin-bottom: 1rem; }
   .farmer blockquote { font-size: clamp(1.9rem, 7.9vw, 2.4rem); }
-  .farmer figcaption { margin: 0; }
+  .farmer figcaption { margin: 0; text-wrap: balance; }
+  .farmer figcaption a { margin-block: -.55em; vertical-align: baseline; }
   .contact { margin-bottom: 2rem; }
   footer nav { grid-column: 1 / 7; }
   footer nav + nav { grid-column: 8 / -1; }
   .preview { margin-top: 2rem; }
   .preview p { margin-bottom: .55rem; }
 }
-@media (max-width: 370px) {
-  .identity img { width: 3.5rem; }
-  .actions { gap: .625rem; }
-  .actions .button svg { display: none; }
-  .menu summary { margin-right: -9px; }
+@media (max-width: 430px) {
+  .actions .button svg, .video span span { display: none; }
+  .actions .button { padding-inline: 1.12em; }
+}
+@media (max-width: 365px) {
+  .identity img { width: 3.125rem; }
+  .actions { gap: .45rem; }
+  .actions .button { padding-inline: .75em; }
+  .actions .volunteer-link { font-size: 1rem; }
 }
 @media (forced-colors: active) {
   .button { border: 2px solid ButtonText; }

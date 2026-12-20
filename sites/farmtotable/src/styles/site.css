@@ -140,6 +140,11 @@ h1, .story h2, .volunteer h2, .head h1, .band h2, .signoff, .display {
   object-position: var(--position, center);
 }
 .cover .panorama { grid-row: 2; height: 27.5cqw; margin-block: 1.05cqw; --position: 50% 27%; }
+/* On a laptop screen the photo gives up a little height so the intro sentence,
+   with Salida and the food banks in it, clears the fold (design review D13). */
+@media (min-width: 58.01rem) {
+  .cover .panorama { height: max(13rem, min(27.5cqw, calc(100svh - 22.02cqw - 16.5rem))); --position: 50% 36%; }
+}
 .intro, .cover-links { margin-top: clamp(18px, 1.4vw, 36px); align-self: center; }
 .intro { grid-column: 1/7; text-wrap: pretty; font-size: clamp(1.125rem, 1.47vw, 1.5rem); line-height: 1.4; font-weight: 620; letter-spacing: -.017em; }
 .cover-links { grid-column: 7/-1; justify-content: end; gap: .5em clamp(26px, 3.2vw, 64px); }
@@ -286,16 +291,11 @@ figcaption { margin-top: 10px; font-size: 1.0625rem; line-height: 1.4; }
 .index li a { font-size: clamp(1.125rem, 1.4vw, 1.3rem); }
 .index time, .index .cat { font: 650 1.0625rem/1.4 Display, sans-serif; }
 
-/* Our Impact: the season in sentences, a partner's words, and the 2024 ledger. */
-.display { font: 400 1em/1 Anton, Impact, "Arial Narrow", sans-serif; text-transform: uppercase; }
-.season { display: grid; grid-template-columns: subgrid; align-items: start; padding-bottom: clamp(30px, 3.4vw, 64px); }
-.season h2 { grid-column: 1/5; font-size: clamp(5rem, 14cqw, 15rem); line-height: .8; color: var(--dirt); }
-.season-text { grid-column: 6/-1; font-size: clamp(1.25rem, 1.8vw, 1.75rem); line-height: 1.4; font-weight: 620; }
-.season-text p { max-width: 40ch; }
-.season-text p + p { margin-top: 1em; }
+/* Our Impact: the season as a story row, and a partner's words. */
 .said { border-block: 2px solid var(--ink); padding-block: clamp(28px, 3.4vw, 64px); display: grid; grid-template-columns: subgrid; }
 .said blockquote { grid-column: 1/10; margin: 0; font: 650 clamp(1.375rem, 2.1vw, 2rem)/1.35 Display, sans-serif; letter-spacing: -.02em; }
 .said figcaption { grid-column: 1/10; margin-top: 1em; font: 700 1.0625rem/1.4 Display, sans-serif; }
+/* Equipment for sale: ruled rows of item and price. */
 .ledger { padding-top: clamp(30px, 3.4vw, 64px); }
 .ledger h2 { font: 400 clamp(2.25rem, 4.2cqw, 4.4rem)/1 Anton, Impact, "Arial Narrow", sans-serif; text-transform: uppercase; margin-bottom: .4em; }
 .ledger dl { margin: 0; }
@@ -464,7 +464,7 @@ figcaption { margin-top: 10px; font-size: 1.0625rem; line-height: 1.4; }
   .index h2, .index ol { grid-column: 1/-1; }
   .index li { grid-template-columns: 4.6em minmax(0, 1fr); }
   .index li .cat { display: none; }
-  .season h2, .season-text, .said blockquote, .said figcaption { grid-column: 1/-1; }
+  .said blockquote, .said figcaption { grid-column: 1/-1; }
   .ledger dl > div { grid-template-columns: 1fr; }
   .ledger dd { order: 0; }
   .sale dd { text-align: left; }

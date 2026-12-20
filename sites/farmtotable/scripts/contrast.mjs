@@ -36,7 +36,6 @@ const PAIRS = [
   ['white', 'ink', 4.5, 'words on ink (volunteering), and button words on an ink button'],
   ['corn', 'ink', 4.5, 'the Anton title on ink'],
   ['ink', 'action', 4.5, 'button words on an action button (on dirt and ink)'],
-  ['dirt', 'paper', 4.5, 'the year on Our Impact, in Anton on paper'],
   ['ink', 'white', 4.5, 'button words on hover on dirt and ink'],
   ['white', 'dirt', 4.5, 'button words on hover on corn and paper'],
   ['ink', 'corn', 3, 'the focus ring and an ink button on corn'],

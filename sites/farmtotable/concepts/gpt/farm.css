@@ -139,6 +139,7 @@ a svg { width: 1.18em; flex: none; }
 .volunteer-link { color: var(--field); }
 .actions .button { min-height: 54px; padding-inline: 1.35em; gap: .48em; }
 .actions .button svg { width: 1em; }
+.actions .gold:not(:focus-visible) { box-shadow: inset 0 0 0 2px var(--field); }
 .menu { display: none; }
 
 /* Two hands, one offer. The source is a single photo under each clip. */
@@ -184,7 +185,10 @@ h1 { font-size: min(5.78vw, 5.45rem); line-height: .995; letter-spacing: -.046em
 .volunteer { background: var(--cream); }
 .volunteer picture { display: block; }
 .volunteer img { height: clamp(20rem, 37vw, 45rem); object-fit: cover; object-position: 27% 51%; }
-.shift { padding-block: var(--spacing); }
+.shift {
+  padding-block: var(--spacing);
+  scroll-margin-top: clamp(0rem, 100svh - 31.5rem, min(37vw, 45rem));
+}
 .join { grid-column: 1 / 6; }
 .details { grid-column: 7 / -1; }
 .details h3 + p { margin-top: .8em; }
@@ -211,6 +215,9 @@ h1 { font-size: min(5.78vw, 5.45rem); line-height: .995; letter-spacing: -.046em
 }
 .farmer figcaption { margin-top: 1rem; }
 .farmer figcaption a { display: inline-flex; }
+@media (min-width: 741px) {
+  .farmer figcaption span::before { content: ", "; }
+}
 
 footer { background: var(--ink); color: var(--white); }
 footer .grid { padding-block: clamp(3.5rem, 5vw, 5rem) 1.75rem; align-items: start; }
@@ -255,6 +262,7 @@ footer nav + nav { grid-column: 10 / -1; }
     color: var(--field);
     margin-right: -11px;
   }
+  .menu:not([open]) nav { display: none; }
   .menu summary::-webkit-details-marker { display: none; }
   .menu summary svg { width: 26px; }
   .menu:not([open]) path + path, .menu[open] path:first-child { display: none; }
@@ -308,11 +316,12 @@ footer nav + nav { grid-column: 10 / -1; }
   .tractor { width: 68%; justify-self: center; }
   .reach { grid-row: 1; width: 88%; justify-self: center; }
   .volunteer img { height: 78vw; object-position: 30% center; }
-  .shift { row-gap: 2.6rem; }
+  .shift { row-gap: 2.6rem; scroll-margin-top: clamp(0rem, 100svh - 35rem, 24svh); }
   .farmer { row-gap: 1rem; }
   .farmer img { width: 45%; margin-bottom: 1rem; }
   .farmer blockquote { font-size: clamp(1.9rem, 7.9vw, 2.4rem); }
-  .farmer figcaption { margin: 0; text-wrap: balance; }
+  .farmer figcaption { margin: 0; }
+  .farmer figcaption span { display: block; }
   .farmer figcaption a { margin-block: -.55em; vertical-align: baseline; }
   .contact { margin-bottom: 2rem; }
   footer nav { grid-column: 1 / 7; }

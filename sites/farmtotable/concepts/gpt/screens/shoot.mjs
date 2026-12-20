@@ -124,7 +124,10 @@ try {
       await page.locator(link).focus();
       await page.keyboard.press('Enter');
       assert.equal(new URL(page.url()).hash, hash);
-      assert(await page.locator(hash).evaluate(el => el.getBoundingClientRect().top < 50));
+      assert(await page.locator(hash + ' .button').evaluate(el => {
+        const { top, bottom } = el.getBoundingClientRect();
+        return top >= 0 && bottom <= innerHeight;
+      }), hash + ' primary action must be in view');
     }
     assert.deepEqual(errors, []);
     await page.close();

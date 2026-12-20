@@ -120,7 +120,7 @@ a svg { width: 1.18em; flex: none; }
 /* The two actions always stay outside the menu. */
 .masthead { padding-block: clamp(1.1rem, 1.8vw, 1.8rem); position: relative; }
 .identity {
-  grid-column: 1 / 5;
+  grid-column: 1 / 4;
   width: fit-content;
   gap: .55em;
   font: 800 clamp(1.25rem, 1.7vw, 1.625rem)/.98 var(--display);
@@ -130,9 +130,9 @@ a svg { width: 1.18em; flex: none; }
 }
 .identity img { width: clamp(4.75rem, 6.3vw, 6.25rem); aspect-ratio: 1.2; }
 .primary, .actions { gap: clamp(1.6rem, 3vw, 3rem); justify-self: end; }
-.primary { grid-column: 5 / 10; }
+.primary { grid-column: 4 / 9; grid-row: 1; }
 .primary a, .menu nav a { text-decoration: none; }
-.actions { grid-column: 10 / -1; }
+.actions { grid-column: 9 / -1; }
 .volunteer-link { color: var(--field); }
 .actions .button { min-height: 54px; padding-inline: 1.35em; gap: .48em; }
 .actions .button svg { width: 1em; }
@@ -141,7 +141,7 @@ a svg { width: 1.18em; flex: none; }
 /* Two hands, one offer. The source is a single photo under each clip. */
 .intro { padding-block: clamp(2.5rem, 4vw, 4.5rem) clamp(4rem, 6vw, 6.5rem); }
 .intro-copy { grid-row: 1; grid-column: 1 / 7; }
-h1 { font-size: min(5.78vw, 5.45rem); line-height: .995; letter-spacing: -.057em; }
+h1 { font-size: min(5.78vw, 5.45rem); line-height: .995; letter-spacing: -.05em; }
 .intro p {
   font-size: clamp(1.1875rem, 1.55vw, 1.5rem);
   line-height: 1.45;
@@ -150,7 +150,7 @@ h1 { font-size: min(5.78vw, 5.45rem); line-height: .995; letter-spacing: -.057em
   max-width: 45ch;
   letter-spacing: -.012em;
 }
-.intro p a { font-weight: inherit; text-decoration-color: var(--field); }
+.intro p a { display: inline-flex; min-height: 48px; align-items: center; font-weight: inherit; text-decoration-color: var(--field); }
 .offer { grid-column: 7 / -1; grid-row: 1; }
 .echo { fill: var(--gift); }
 
@@ -225,7 +225,7 @@ footer nav + nav { grid-column: 10 / -1; }
 .preview a { display: flex; align-items: center; font-weight: 450; }
 
 @media (max-width: 1200px) {
-  .primary { grid-column: 4 / 9; }
+  .primary { grid-column: 4 / 9; grid-row: 1; }
   .actions { grid-column: 9 / -1; }
   .intro-copy { grid-column: 1 / 7; }
   .button, .video, .text-link, .primary, .volunteer-link { font-size: 1.125rem; }
@@ -261,7 +261,7 @@ footer nav + nav { grid-column: 10 / -1; }
   }
   .intro p { margin-top: 1.2rem; width: 97%; font-size: 1.125rem; }
   .links { margin-top: 1.25rem; }
-  .intro .video { display: none; }
+
   .appeal h2 { text-wrap: pretty; }
   .appeal-copy { grid-column: 5 / -1; padding-left: 1.25rem; }
   .reach { grid-column: 7 / -1; }

@@ -33,7 +33,7 @@ a:focus-visible{outline:3px solid var(--focus); outline-offset:3px; border-radiu
 .site-head{position:sticky; top:0; z-index:10; background:var(--cloud); border-bottom:3px solid var(--field)}
 .head-in{display:flex; align-items:center; gap:28px; min-height:84px; padding-top:8px; padding-bottom:8px}
 .brand{display:flex; align-items:center; gap:14px; text-decoration:none; color:var(--ink); min-height:48px}
-.brand-seal{width:62px; height:auto; border-radius:50%}
+.brand-seal{width:62px; height:auto}
 .brand-name{font-family:"Wix Madefor Display",sans-serif; font-weight:800; font-size:1.05rem; line-height:1.15}
 .head-nav{display:flex; gap:26px; margin-left:auto}
 .head-nav a{color:var(--ink); text-decoration:none; font-weight:700; font-size:1rem; min-height:48px; display:inline-flex; align-items:center}
@@ -65,7 +65,7 @@ a:focus-visible{outline:3px solid var(--focus); outline-offset:3px; border-radiu
 figure{margin:0}
 .photo img,.hero-photo img,.closing-photo img{border-radius:16px; width:100%; object-fit:cover}
 .photo img{aspect-ratio:4/3}
-.photo-tall img{aspect-ratio:4/4.4; object-position:center top}
+.photo-tall img{aspect-ratio:4/3.8; object-position:center top}
 figcaption{font-size:1rem; line-height:1.45; margin-top:10px}
 .sheet-teal figcaption{color:#fff}
 .sheet-sky .text-link,.sheet-corn .text-link{color:var(--ink)}
@@ -76,7 +76,8 @@ blockquote p{font-family:"Wix Madefor Display",sans-serif; font-weight:700; font
 cite{font-style:normal; font-weight:700}
 
 /* Ledger figures with the accounting double rule */
-.fig,.tally{position:relative; font-family:"IBM Plex Mono",monospace; font-weight:600; white-space:nowrap}
+.fig{position:relative; font-family:"IBM Plex Mono",monospace; font-weight:600; white-space:nowrap}
+.tally{position:relative; white-space:nowrap}
 .fig::after,.tally::after{content:""; position:absolute; left:0; right:0; bottom:-6px; height:6px; border-top:2.5px solid var(--dirt); border-bottom:1.5px solid var(--dirt)}
 .sheet-teal .fig::after{border-color:var(--corn)}
 .gift-line{font-size:1.25rem; font-weight:700}
@@ -87,7 +88,8 @@ cite{font-style:normal; font-weight:700}
 .hero-copy{grid-column:1 / span 6}
 .hero-photo{grid-column:7 / span 6}
 .hero-photo img{aspect-ratio:4/3.6; object-position:center 22%}
-h1{font-size:clamp(2.3rem,4.4vw,3.7rem); line-height:1.06; font-weight:800; margin:0 0 1.2rem}
+h1{font-size:clamp(2.3rem,4.4vw,3.7rem); line-height:1.14; font-weight:800; margin:0 0 1.2rem}
+h1 .tally::after{bottom:-0.05em}
 .hero-sub{font-size:1.3rem; line-height:1.5}
 
 /* Partners ledger */
@@ -148,7 +150,7 @@ h1{font-size:clamp(2.3rem,4.4vw,3.7rem); line-height:1.06; font-weight:800; marg
   .cols,.hero-grid,.closing,.foot-in{grid-template-columns:minmax(0,1fr)}
   .cols .copy,.cols .photo,.cols-flip .copy,.cols-flip .photo,.hero-copy,.hero-photo{grid-column:1 / -1}
   .cols{gap:32px}
-  .photo-tall img{aspect-ratio:4/4.2}
+  .photo-tall img{aspect-ratio:4/3.8}
   .closing-photo,.closing-copy{grid-column:1 / -1}
   .closing-photo img{aspect-ratio:16/10; min-height:0}
   .ledger{grid-template-columns:1fr}
@@ -168,7 +170,7 @@ h1{font-size:clamp(2.3rem,4.4vw,3.7rem); line-height:1.06; font-weight:800; marg
   .hero{background:var(--field); color:#fff; padding:18px 18px 36px 42px}
   .hero::before{border-color:rgba(255,255,255,.6)}
   .hero-photo{order:-1}
-  .hero-photo img{aspect-ratio:4/3.4}
+  .hero-photo img{aspect-ratio:4/2.95; object-position:center 26%}
   .hero .text-link{color:#fff}
   .hero .fig::after,.hero .tally::after{border-color:var(--corn)}
   .hero h1{margin-top:26px}

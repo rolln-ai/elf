@@ -66,7 +66,13 @@ These run against a served copy (`pnpm serve` in another terminal) in Chrome, th
 | `check:focus` | Every link and button shows the focus ring, is on screen when the keyboard reaches it, and is at least 48 pixels tall | 9,590 stops on 102 pages pass |
 | `check:modes` | Text still reads at AA with protanopia, deuteranopia, tritanopia, and no color. In forced colors, buttons keep borders and icons follow the system colors. With more contrast, buttons and lines darken | 186 text pairs, 13 pages at 390 and 1440 pass |
 | `check:axe` | axe-core accessibility rules | 0 problems on 102 pages at 390 and 1440 pixels |
-| `check:redirects` | Every old address answers as the map says, live | See `docs/redirect-check.md` |
+| `check:redirects` | Every old address answers as the map says, live | 114 of 114 rows pass, with no chains, and all 228 answers carry `noindex, nofollow` (`docs/redirect-check.md`) |
+
+Lighthouse 12.8.2, mobile, on the live preview, December 19, 2026:
+
+- **Pages:** the home page, Properties, Kittyhawk, What We Do, and the August 2026 newsletter.
+- **Scores:** 99 to 100 for performance, and 100 for accessibility and for best practices.
+- **SEO:** 69, only because of `is-crawlable`. The preview asks search engines not to index it, on purpose.
 
 ## Edit content
 

@@ -70,7 +70,13 @@ These run against a served copy (`pnpm serve` in another terminal) in Chrome, th
 | `check:lines` | A link inside a sentence stays a word in the line, an arrow stays beside its last word, and no heading sits inside a list | 2,355 links and 580 arrows pass |
 | `check:modes` | Text still reads at AA with protanopia, deuteranopia, tritanopia, and no color. In forced colors, buttons keep borders. With more contrast, buttons get a solid outline and lines darken | 165 text pairs on 15 pages pass |
 | `check:axe` | axe-core accessibility rules | 0 problems on 114 pages at 390 and 1440 pixels |
-| `check:redirects` | Every old address answers as the map says, live | See `docs/redirect-check.md` |
+| `check:redirects` | Every old address answers as the map says, live | 142 of 142 rows pass, with no chains, all 293 answers carry `noindex, nofollow`, and all 9 PDFs get one sandboxed policy (`docs/redirect-check.md`) |
+
+Lighthouse 12.8.2, mobile, on the live preview, December 20, 2026:
+
+- **Pages:** the home page, About, Volunteer, Team, and T.J.'s tractor letter.
+- **Scores:** 100 for performance, accessibility, and best practices on all five.
+- **SEO:** 69, only because of `is-crawlable`. The preview asks search engines not to index it, on purpose.
 
 ## Edit content
 

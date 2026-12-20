@@ -1,5 +1,5 @@
 // Checks every row of docs/url-map.csv against a running site and writes
-// docs/redirect-check.md. Greccio's Wix addresses have no slash at the end, so:
+// docs/redirect-check.md. CFTT's Wix addresses have no slash at the end, so:
 //   - a `kept` row passes when its exact path answers 200 with no redirect,
 //     and the same path with a slash at the end reaches it in one hop;
 //   - a `301` row passes when it answers 301 once, to the mapped page, and
@@ -7,15 +7,15 @@
 //     also take one hop;
 //   - a `410` row passes when it answers 410, with the slash and without.
 // On a preview host every answer (pages, redirects, 410s, and the 404) must
-// also carry both "noindex" and "nofollow" in X-Robots-Tag. On greccio.org, where
+// also carry both "noindex" and "nofollow" in X-Robots-Tag. On coloradofarmtotable.org, where
 // INDEXABLE=1 takes the header off, that part is counted only.
 // Every mapped PDF must also carry one Content-Security-Policy, the restrictive
 // one with "sandbox" (security review S6), on both hosts.
 // It asks one address at a time, with a pause between, to stay gentle.
-//   node scripts/check-redirects.mjs https://greccio.elf.rolln.ai
+//   node scripts/check-redirects.mjs https://farmtotable.elf.rolln.ai
 import fs from 'node:fs';
 import { urlMap } from './lib/csv.mjs';
-const base = (process.argv[2] || 'https://greccio.elf.rolln.ai').replace(/\/$/, '');
+const base = (process.argv[2] || 'https://farmtotable.elf.rolln.ai').replace(/\/$/, '');
 const rows = urlMap().filter((r) => r.old.startsWith('/'));
 const get = async (url) => {
   for (let i = 0; i < 4; i++) {
@@ -27,7 +27,7 @@ const get = async (url) => {
 };
 const s = { total: rows.length, ok200: 0, ok301: 0, ok410: 0, notFound: 0, chains: 0, home: 0, pdfs: 0, pdfOk: 0, noindex: 0, slashed: 0, slashedOk: 0, asked: 0, hidden: 0, fail: [] };
 const loc = (r) => (r.headers.get('location') || '').replace(base, '');
-const demo = !/^(www\.)?greccio\.org$/.test(new URL(base).hostname);
+const demo = !/^(www\.)?coloradofarmtotable\.org$/.test(new URL(base).hostname);
 const robots = (r, what) => {
   s.asked++;
   const d = new Set((r.headers.get('x-robots-tag') || '').toLowerCase().split(',').map((x) => x.trim()).filter(Boolean));
@@ -89,7 +89,7 @@ for (const { old, status, target } of rows) {
 const n = (st) => rows.filter((r) => r.status === st).length;
 const md = `# Redirect check
 
-Checked ${new Date().toISOString().slice(0, 10)} against ${base}. Source: \`docs/url-map.csv\`, ${s.total} rows: ${s.total - n('new')} addresses from greccio.org (${n('kept')} kept, ${n('301')} moved, and ${n('410')} gone), and ${n('new')} pages that are new.
+Checked ${new Date().toISOString().slice(0, 10)} against ${base}. Source: \`docs/url-map.csv\`, ${s.total} rows: ${s.total - n('new')} addresses from coloradofarmtotable.org (${n('kept')} kept, ${n('301')} moved, and ${n('410')} gone), and ${n('new')} ${n('new') === 1 ? 'page that is' : 'pages that are'} new.
 
 | Measure | Count |
 | --- | --- |
@@ -107,9 +107,9 @@ Checked ${new Date().toISOString().slice(0, 10)} against ${base}. Source: \`docs
 | Paths answered with both \`noindex\` and \`nofollow\` in \`X-Robots-Tag\` | ${s.noindex} of ${s.total} |
 | Every answer asked for (the paths, the paths with a slash at the end, the redirect targets, and a made-up address for the 404) with both | ${s.hidden} of ${s.asked} |
 
-Wix writes Greccio's addresses with no slash at the end, and so does this site. A kept path typed with one takes one redirect to the right address. A moved path takes one 301 either way.
+Wix writes CFTT's addresses with no slash at the end, and so does this site. A kept path typed with one takes one redirect to the right address. A moved path takes one 301 either way.
 
-${demo ? 'This is a preview host, so an answer without both `noindex` and `nofollow` counts as a failure.' : "This is Greccio's own domain, where the header is taken off at cutover, so a missing `noindex` or `nofollow` is counted and not failed."}
+${demo ? 'This is a preview host, so an answer without both `noindex` and `nofollow` counts as a failure.' : "This is CFTT's own domain, where the header is taken off at cutover, so a missing `noindex` or `nofollow` is counted and not failed."}
 
 The reason for each row is in the notes column of the map.
 

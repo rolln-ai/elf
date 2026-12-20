@@ -1,0 +1,36 @@
+---
+// The concept's footer: the farm's own tagline on corn, the address block as
+// CFTT's footer gives it, CFTT's menu in three groups, social links, the
+// 501(c)(3) line word for word (src/lib/legal.ts), and the preview note.
+import Go from './Go.astro';
+import { site, tel, shown, mail, menu, indexable } from '../lib/site';
+import { TAX, LEGAL_NAME, MAILING } from '../lib/legal';
+import note from '../lib/demo-note.json';
+---
+<footer id="contact-info">
+  <div class="wrap grid">
+    <p class="signoff">{site.tagline}</p>
+    <div class="address">
+      <h2>{LEGAL_NAME}</h2>
+      <address>
+        <span data-legal="mailing">{MAILING}</span><br />
+        <a class="tel" href={tel(site.phone)}>{shown(site.phone)}</a><br />
+        <a href={mail(site.email, site.emailSubject)}>{site.email}</a>
+      </address>
+      <a class="text-link" href={site.links.map}>{site.farm} <Go /></a>
+      <p class="tax" data-legal="tax">{TAX}</p>
+    </div>
+    {menu.map((group) => (
+      <nav aria-label={group.label}>
+        {group.links.map((l) => <a href={l.href}>{l.label}</a>)}
+        {group.label === 'News' && <><a href={site.links.instagram}>Instagram</a><a href={site.links.facebook}>Facebook</a></>}
+        {group.label === 'Get involved' && <a href={site.links.donate}>Donate</a>}
+      </nav>
+    ))}
+    {!indexable && (
+      <div class="preview">
+        <p><strong>About this preview.</strong> This is a volunteer-built concept for {note.org}, not their official site, which is <a href={note.officialUrl}>{note.officialLabel}</a>. The code is on <a href={note.repoUrl}>GitHub</a>. If you work with {note.org} and would like to use any of it, I’m happy to help refine it: <a href={mail(note.helpEmail)}>{note.helpEmail}</a>. <a href={note.seriesUrl}>{note.seriesText}</a></p>
+      </div>
+    )}
+  </div>
+</footer>

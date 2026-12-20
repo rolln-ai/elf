@@ -1,0 +1,44 @@
+---
+// The tractor campaign page: CFTT's Colorado Gives Day thank-you on Red Dirt,
+// the tractor story, the campaign's gift
+// levels, and the year-round gift sizes.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Go from '../components/Go.astro';
+import { site } from '../lib/site';
+import campaign from '../content/settings/campaign.json';
+import giving from '../content/settings/giving.json';
+---
+<Base title="Colorado Gives Day" description={giving.text}>
+  <PageHead heading={giving.heading} ground="dirt" lede={giving.text} photo={campaign.photo} photoAlt={campaign.photoAlt} position="50% 62%" where="campaign.json" />
+  <div class="body on-paper">
+    <div class="wrap grid">
+      <section class="row" aria-labelledby="tractor">
+        <div class="row-text wide">
+          <h2 id="tractor">{campaign.heading}</h2>
+          {campaign.text.map((p) => <p>{p}</p>)}
+          <div class="choices">
+            <a class="button" href={site.links.campaign}>{campaign.buttonLabel} <Go /></a>
+            <a class="text-link" href={campaign.letterLink}>{campaign.letterLabel}</a>
+          </div>
+        </div>
+        <div class="row-text levels">
+          <h3>{campaign.levelsHeading}</h3>
+          <dl>{campaign.levels.map((l) => <div><dt>{l.amount}</dt><dd>{l.text}</dd></div>)}</dl>
+        </div>
+      </section>
+      <section class="prose" aria-labelledby="late">
+        <h2 id="late">{giving.giftsHeading}</h2>
+        <p>{giving.giftsText}</p>
+        <ul>{giving.gifts.map((g) => <li>{g}</li>)}</ul>
+        <div class="choices"><a class="button" href={site.links.donate}>Donate <Go /></a></div>
+        <p>{giving.checksText}</p>
+      </section>
+      <section class="prose" aria-labelledby="circle">
+        <h2 id="circle">{giving.circleHeading}</h2>
+        <p>{giving.circleText}</p>
+        <p class="alone"><a class="text-link" href="/members-and-partners">Harvest Circle</a></p>
+      </section>
+    </div>
+  </div>
+</Base>

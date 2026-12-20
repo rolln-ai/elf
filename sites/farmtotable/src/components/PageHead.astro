@@ -1,0 +1,63 @@
+---
+// An inner page's head: the Anton title on corn, paper, dirt, or ink, an
+// optional lede and links, and one wide photo from CFTT's archive. With
+// `split`, the title's two lines hold the photo between them, as on the home
+// poster (Volunteer and the tractor campaign only). Both lines share one size,
+// the size at which the longer fills the measure, and the links sit beside the
+// shorter second line, so the first button is on the first screen.
+// A head photo is always in full color: the print pass belongs to photos that
+// scroll into view from below (the home page's two), never to a page head
+// (design review D1; scripts/check-motion.mjs holds it).
+// A photo that stands upright, or is under 1300 px wide, is never cut to the
+// wide band or stretched past its own size: the head turns to a side layout,
+// the title in the left six columns and the whole photo in the right six, at
+// most as wide as the file (design review D7 and D14; check-sizes holds it).
+import { fill } from '../lib/anton';
+import Go from './Go.astro';
+import { picture, photo as find } from '../lib/photos';
+import { line } from '../lib/text';
+import { to } from '../lib/links';
+interface Props {
+  heading: string; ground?: 'corn' | 'paper' | 'dirt' | 'ink'; lede?: string; where: string;
+  photo?: string; photoAlt?: string; position?: string;
+  split?: { first: string; last: string };
+  actions?: { label: string; href: string; lang?: string }[];
+  lang?: string; altLang?: string;
+  // The lede is a dated note on an out-of-date page: body size, not a lede's.
+  note?: boolean;
+}
+const { heading, ground = 'corn', lede, where, photo, photoAlt, position, split, actions = [], lang, altLang, note } = Astro.props;
+const lines = heading.split('\n');
+const meta = photo ? find(photo, where) : undefined;
+const side = !split && !!meta && (meta.width < 1300 || meta.height > meta.width);
+const sizes = side ? `(max-width: 44rem) min(92vw, ${meta!.width}px), min(46vw, ${meta!.width}px)` : '(max-width: 44rem) 92vw, min(92vw, 1560px)';
+const shot = photo ? await picture({ src: photo, alt: photoAlt ?? '', sizes, priority: true, where, pos: position }) : '';
+const style = [position && `--position:${position}`, side && `--max:${meta!.width}px;--ratio:${meta!.width}/${meta!.height}`].filter(Boolean).join(';');
+// The title's longest word always fits the measure on one line.
+const longest = heading.split(/\s+/).reduce((a, w) => (w.length > a.length ? w : a), '');
+const one = split ? [fill(split.first), fill(split.last)].sort((a, b) => parseFloat(a) - parseFloat(b))[0] : '';
+// A side title has half the measure, so its longest word fills half as much.
+const fit = split ? `--line:${one}` : `--word:${side ? `${(parseFloat(fill(longest)) * 0.48).toFixed(2)}cqw` : fill(longest)}`;
+const links = actions.map((a) => ({ label: a.label, href: to(a.href, where), lang: a.lang && a.lang !== (lang ?? 'en') ? a.lang : undefined }));
+---
+<section class:list={['head', `on-${ground}`, { split, side }]} aria-labelledby="page-title" lang={lang && lang !== 'en' ? lang : undefined}>
+  <div class="wrap grid">
+    {split ? (
+      <h1 id="page-title" style={fit}><span class="first">{split.first}</span> <span class="last">{split.last}</span></h1>
+    ) : (
+      <h1 id="page-title" style={fit}>{lines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</h1>
+    )}
+    {shot && <div class="panorama" style={style || undefined} lang={altLang && altLang !== (lang ?? 'en') ? altLang : undefined} set:html={shot} />}
+    {split && links.length > 0 && (
+      <div class="choices">
+        {links.map((a, i) => <a class={i === 0 ? 'button' : 'text-link'} href={a.href} lang={a.lang}>{a.label}{i === 0 && /^https:/.test(a.href) && <Go />}</a>)}
+      </div>
+    )}
+    {lede && <p class:list={['lede', { note }]} set:html={line(lede, where)} />}
+    {!split && links.length > 0 && (
+      <div class="choices">
+        {links.map((a, i) => <a class={i === 0 ? 'button' : 'text-link'} href={a.href} lang={a.lang}>{a.label}{i === 0 && /^https:/.test(a.href) && <Go />}</a>)}
+      </div>
+    )}
+  </div>
+</section>

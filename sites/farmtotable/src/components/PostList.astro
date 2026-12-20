@@ -1,0 +1,48 @@
+---
+// The blog's own layout: a ruled index, like a newspaper's contents. The
+// newest post leads with its photo; the rest are dated lines by year.
+import { picture, photo } from '../lib/photos';
+import { longDate, monthDay } from '../lib/when';
+import { catLabel, cats } from '../lib/posts';
+import type { CollectionEntry } from 'astro:content';
+// current: '' for All Posts, a category's id, or null on a tag page, where no filter is current (D19).
+interface Props { posts: CollectionEntry<'posts'>[]; current: string | null; lead?: boolean }
+const { posts, current, lead = true } = Astro.props;
+const first = lead ? posts[0] : undefined;
+const rest = lead ? posts.slice(1) : posts;
+const coverWidth = first?.data.cover ? photo(first.data.cover, `posts/${first.id}.md`).width : 0;
+const shot = first?.data.cover ? await picture({ src: first.data.cover, alt: first.data.coverAlt ?? '', sizes: '(max-width: 44rem) 92vw, 46vw', where: `posts/${first.id}.md`, max: 1400 }) : '';
+const years = [...new Set(rest.map((p) => p.data.date.slice(0, 4)))];
+---
+<div class="body on-paper">
+  <div class="wrap grid">
+    <nav class="filters" aria-label="Blog categories">
+      <a href="/blog" aria-current={current === '' ? 'page' : undefined}>All Posts</a>
+      {cats.map((c) => <a href={`/blog/categories/${c.id}`} aria-current={current === c.id ? 'page' : undefined}>{c.label}</a>)}
+    </nav>
+    {first && (
+      <article class="row lead-post">
+        {shot && <a class="row-shot frame" style={`max-width:${coverWidth}px`} href={`/post/${first.id}`} tabindex="-1" aria-hidden="true" set:html={shot} />}
+        <div class="row-text">
+          <p class="date"><time datetime={first.data.date}>{longDate(first.data.date)}</time></p>
+          <h2><a href={`/post/${first.id}`}>{first.data.title}</a></h2>
+          {first.data.categories[0] && <p class="cat">{catLabel(first.data.categories[0])}</p>}
+        </div>
+      </article>
+    )}
+    {years.map((y) => (
+      <section class="index" aria-labelledby={`y${y}`}>
+        <h2 id={`y${y}`}>{y}</h2>
+        <ol>
+          {rest.filter((p) => p.data.date.startsWith(y)).map((p) => (
+            <li>
+              <time datetime={p.data.date}>{monthDay(p.data.date)}</time>
+              <a href={`/post/${p.id}`}>{p.data.title}</a>
+              <span class="cat">{p.data.categories.map(catLabel).join(', ')}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
+</div>

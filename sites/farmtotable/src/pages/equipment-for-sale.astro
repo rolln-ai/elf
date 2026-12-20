@@ -1,0 +1,22 @@
+---
+// Equipment For Sale: CFTT's listing as written, prices and contact unchanged.
+// The listing's photos have words printed over them, so the items are listed
+// by the names CFTT gave each photo (docs/photos.md).
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { tel } from '../lib/site';
+import d from '../content/settings/equipment.json';
+const [before, after] = d.contact.split(d.email);
+const [mid, end] = after.split(d.phone);
+---
+<Base title="Equipment For Sale" description={`${d.contact}.`}>
+  <PageHead heading={d.heading} ground="corn" where="equipment.json" />
+  <div class="body on-paper">
+    <div class="wrap grid">
+      <p class="lede-line">{before}<a href={`mailto:${d.email}`}>{d.email}</a>{mid}<a class="tel" href={tel(d.phone)}>{d.phone}</a>{end}</p>
+      <section class="ledger sale" aria-label="For sale">
+        <dl>{d.items.map((i) => <div><dt>{i.name}</dt><dd>{i.price}</dd></div>)}</dl>
+      </section>
+    </div>
+  </div>
+</Base>

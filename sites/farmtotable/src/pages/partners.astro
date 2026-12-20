@@ -1,0 +1,23 @@
+---
+// Our Partners, in a layout of its own: a roll call in columns, one group
+// after another. Where the food goes comes first, and it ends with the way to
+// get in touch, for a food bank that wants to (design review D22).
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { slug } from '../lib/text';
+import d from '../content/settings/partners.json';
+---
+<Base title={d.title} description={d.description}>
+  <PageHead heading={d.heading} ground="corn" lede={d.lede} where="partners.json" />
+  <div class="body on-paper">
+    <div class="wrap grid">
+      {d.groups.map((g) => (
+        <section class="groups" aria-labelledby={slug(g.heading)}>
+          <h2 id={slug(g.heading)}>{g.heading}</h2>
+          <ul>{g.names.map((n) => <li>{n.split('\n').map((l, i) => <>{i > 0 && <br />}{l}</>)}</li>)}</ul>
+        </section>
+      ))}
+      <p class="back"><a class="text-link" href="/contact">Contact Us</a></p>
+    </div>
+  </div>
+</Base>

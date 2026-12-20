@@ -1,0 +1,46 @@
+---
+// Our Team, in a layout of its own: the two staff as story rows, then the
+// board as a ruled roll, name and role beside each bio.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { getCollection } from 'astro:content';
+import { picture, photo } from '../lib/photos';
+import { block } from '../lib/text';
+const all = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+const shot = async (p: (typeof all)[number], sizes: string, max: number) => (p.data.photo ? picture({ src: p.data.photo, alt: p.data.photoAlt ?? '', sizes, where: `team/${p.id}.md`, max }) : '');
+// A staff photo is never wider than its file; one under 800 px takes four columns (D14).
+const width = (p: (typeof all)[number]) => (p.data.photo ? photo(p.data.photo, `team/${p.id}.md`).width : 0);
+const staff = await Promise.all(all.filter((p) => p.data.group === 'staff').map(async (p, i) => ({ p, flip: i % 2 === 1, w: width(p), img: await shot(p, `(max-width: 44rem) min(92vw, ${width(p)}px), min(46vw, ${width(p)}px)`, 1200), html: block(p.body ?? '', `team/${p.id}.md`) })));
+const board = await Promise.all(all.filter((p) => p.data.group === 'board').map(async (p) => ({ p, img: await shot(p, '(max-width: 44rem) 40vw, 14vw', 600), html: block(p.body ?? '', `team/${p.id}.md`) })));
+---
+<Base title="The CFTT Team" description="Kelly Church, Executive Director; Thomas J. McDaniel, Farm Manager and Director; and the Colorado Farm to Table Board of Directors.">
+  <PageHead heading="Our Team" where="team.astro" />
+  <div class="body on-paper">
+    <div class="wrap grid">
+      <section class="staff" aria-labelledby="staff">
+        <h2 id="staff" class="sr">Staff</h2>
+        {staff.map(({ p, flip, w, img, html }) => (
+          <article class:list={['row', { flip, small: w > 0 && w < 800 }]} aria-labelledby={p.id}>
+            {img && <figure class="row-shot" style={`max-width:${w}px`}><div class="frame" set:html={img} /></figure>}
+            <div class="row-text">
+              <h3 id={p.id} class="person"><span class="role">{p.data.role}</span> {p.data.name}</h3>
+              <Fragment set:html={html} />
+            </div>
+          </article>
+        ))}
+      </section>
+      <section class="people" aria-labelledby="board">
+        <h2 id="board">Board of Directors</h2>
+        <div class="roll">
+          {board.map(({ p, img, html }) => (
+            <article class="member" aria-labelledby={p.id}>
+              <div class="face">{img ? <div class="frame" set:html={img} /> : null}</div>
+              <h3 id={p.id}>{p.data.name}<span class="role">{p.data.role}</span></h3>
+              <div class="bio" set:html={html} />
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
+  </div>
+</Base>

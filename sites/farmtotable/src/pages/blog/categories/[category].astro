@@ -1,0 +1,16 @@
+---
+// One blog category, kept as a list at its Wix address.
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import PostList from '../../../components/PostList.astro';
+import { allPosts, cats } from '../../../lib/posts';
+export async function getStaticPaths() {
+  const posts = await allPosts();
+  return cats.map((c) => ({ params: { category: c.id }, props: { label: c.label, posts: posts.filter((p) => p.data.categories.includes(c.id)) } }));
+}
+const { label, posts } = Astro.props;
+---
+<Base title={`${label} | CFTT Blog`} description={`Posts from Colorado Farm to Table filed under ${label}.`}>
+  <PageHead heading={label} where="categories.json" />
+  <PostList posts={posts} current={Astro.params.category} lead={posts.length > 2} />
+</Base>

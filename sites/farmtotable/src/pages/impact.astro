@@ -1,0 +1,30 @@
+---
+// Our Impact, in a layout of its own: the 2025 season in CFTT's own sentences
+// as a story row (one pound count, 98,999), and one partner's words with no
+// photo beside them. No stat strip: scripts/check-figures.mjs fails on any run
+// of three or more big-number figures (design review D2).
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import d from '../content/settings/impact.json';
+import { picture } from '../lib/photos';
+const season = await picture({ src: d.seasonPhoto, alt: d.seasonAlt, sizes: '(min-width: 900px) 46vw, 92vw', where: 'impact.json', max: 1600 });
+---
+<Base title={d.title} description={d.description}>
+  <PageHead heading={d.heading} ground="paper" lede={d.lede} photo={d.photo} photoAlt={d.photoAlt} where="impact.json" actions={[{ label: d.partnersLabel, href: '/partners' }]} />
+  <div class="body on-paper">
+    <div class="wrap grid">
+      <section class="row" aria-labelledby="season">
+        <figure class="row-shot"><div class="frame" set:html={season} /></figure>
+        <div class="row-text">
+          <h2 id="season">{d.yearHeading}</h2>
+          {d.year.map((p) => <p>{p}</p>)}
+        </div>
+      </section>
+      <figure class="said">
+        <blockquote><p>“{d.quote}”</p></blockquote>
+        <figcaption>{d.quoteName}</figcaption>
+      </figure>
+      <p class="back"><a class="text-link" href="/about#financial-information-and-annual-report">{d.reportsLabel}</a></p>
+    </div>
+  </div>
+</Base>

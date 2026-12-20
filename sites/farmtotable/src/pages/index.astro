@@ -1,0 +1,84 @@
+---
+// The home page: GPT's "The Harvest Print" (concepts/gpt-alt), section for
+// section. The words are CFTT's (src/content/settings/home.json and
+// campaign.json, "Home page" and "Tractor campaign" in the editor).
+import Go from '../components/Go.astro';
+import Base from '../layouts/Base.astro';
+import home from '../content/settings/home.json';
+import campaign from '../content/settings/campaign.json';
+import volunteer from '../content/settings/volunteer.json';
+import { site } from '../lib/site';
+import { picture, plate } from '../lib/photos';
+const where = 'home.json';
+const heroSizes = '(max-width: 44rem) 92vw, min(92vw, 1560px)';
+const hero = await picture({ src: home.heroPhoto, alt: home.heroAlt, sizes: heroSizes, priority: true, where });
+const tractor = await picture({ src: campaign.photo, alt: campaign.photoAlt, sizes: '(max-width: 44rem) 92vw, 46vw', where: 'campaign.json', max: 1600 });
+const driver = await picture({ src: home.impactPhoto, alt: home.impactAlt, sizes: '(max-width: 44rem) 92vw, 46vw', where, max: 1400 });
+const planting = await picture({ src: home.volunteerPhoto, alt: home.volunteerAlt, sizes: '(max-width: 44rem) 92vw, min(92vw, 1560px)', where });
+const [joinFirst, joinLast] = home.joinHeading.split(/(?<=\.) /);
+---
+<Base title={home.title} description={home.description} home>
+  <section class="wrap grid cover" aria-labelledby="title">
+    <h1 id="title">
+      <span class="first"><span>{home.headlineFirst.split(' ')[0]}</span> <span>{home.headlineFirst.split(' ').slice(1).join(' ')}</span></span>
+      <span class="last">{home.headlineLast}</span>
+    </h1>
+    <div class="panorama" set:html={hero} />
+    <p class="intro">{home.intro}</p>
+    <div class="cover-links">
+      <a class="text-link" href="#tractor">{home.tractorLabel} <Go icon="down" /></a>
+      <a class="watch" href={site.links.video}><Go icon="play" /> {home.videoLabel}</a>
+    </div>
+  </section>
+
+  <section class="campaign" aria-labelledby="campaign-title">
+    <div class="wrap grid feature">
+      <div class="shot press" style={await plate(campaign.photo, 'campaign.json')} set:html={tractor} />
+      <div class="story" id="tractor">
+        <h2 id="campaign-title">{campaign.heading}</h2>
+        {campaign.text.map((p) => <p>{p}</p>)}
+        <div class="choices">
+          <a class="button" href={site.links.campaign}>{campaign.buttonLabel} <Go /></a>
+          <a class="text-link" href={campaign.letterLink}>{campaign.letterLabel}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="impact" aria-labelledby="impact-title">
+    <div class="wrap grid feature">
+      <div class="shot" set:html={driver} />
+      <div class="story">
+        <h2 id="impact-title">{home.impactHeading}</h2>
+        {home.impact.map((p) => <p>{p}</p>)}
+        <div class="choices">
+          <a class="button" href="/partners">{home.partnersLabel}</a>
+          <a class="text-link" href="/post/cftt-celebrates-30-years-of-service">{home.historyLabel}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="volunteer" aria-labelledby="volunteer-title">
+    <div class="wrap grid">
+      <h2 id="volunteer-title">{home.volunteerHeadingFirst} <span>{home.volunteerHeadingLast}</span></h2>
+      <div class="panorama press" style={await plate(home.volunteerPhoto, where)} set:html={planting} />
+      <div class="join" id="volunteer">
+        <h3>{joinFirst}<br /> {joinLast}</h3>
+        <p>{home.joinText}</p>
+        <div class="choices">
+          <a class="button" href={site.links.volunteer}>{volunteer.signupLabel} <Go /></a>
+          <a class="text-link" lang="es" href="/volunteer-spanish-language">{home.spanishLabel}</a>
+        </div>
+      </div>
+      <div class="shifts">
+        <h3>{volunteer.harvestQuestion}</h3>
+        <p>{volunteer.season}</p>
+        <h3>{volunteer.timeQuestion}</h3>
+        <p>{volunteer.shifts}</p>
+        <h3>{volunteer.bringQuestion}</h3>
+        <p>{volunteer.bring}</p>
+      </div>
+    </div>
+  </section>
+</Base>

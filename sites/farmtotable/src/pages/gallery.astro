@@ -1,0 +1,36 @@
+---
+// CFTT Photo Gallery: the farm's own photos, large, in even rows: a very wide
+// photo across the twelve columns, the rest in pairs sized so both share one
+// height, none wider than its file (design review D17 and D14). Instagram is
+// a plain link (no feed is embedded).
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Go from '../components/Go.astro';
+import { picture, photo } from '../lib/photos';
+import { site } from '../lib/site';
+import g from '../content/settings/gallery.json';
+const all = await Promise.all(g.photos.map(async (p) => {
+  const m = photo(p.src, 'gallery.json');
+  const ratio = m.width / m.height;
+  return { ratio, width: m.width, wide: ratio >= 1.9, html: await picture({ src: p.src, alt: p.alt, sizes: ratio >= 1.9 ? `(max-width: 44rem) 92vw, min(92vw, ${m.width}px)` : `(max-width: 44rem) 92vw, min(46vw, ${m.width}px)`, where: 'gallery.json', max: 1600 }) };
+}));
+type Shot = (typeof all)[number];
+// A wide photo is a row of its own; the others pair up in order.
+const rows: Shot[][] = [];
+let open: Shot[] | null = null;
+for (const s of all) {
+  if (s.wide) { rows.push([s]); continue; }
+  if (open) { open.push(s); open = null; } else { open = [s]; rows.push(open); }
+}
+---
+<Base title="CFTT Photo Gallery" description={g.lede}>
+  <PageHead heading={g.heading} ground="corn" lede={g.lede} where="gallery.json" />
+  <div class="body on-paper">
+    <div class="wrap grid">
+      <div class="spread">{rows.map((r) => r.length === 2 ? (
+        <div class="pair">{r.map((s) => <figure class="frame" style={`--r:${s.ratio.toFixed(3)};max-width:${s.width}px`} set:html={s.html} />)}</div>
+      ) : <figure class:list={['frame', { lone: !r[0].wide }]} style={`max-width:${r[0].width}px`} set:html={r[0].html} />)}</div>
+      <p class="back"><a class="button" href={site.links.instagram}>{g.instagramLabel} <Go /></a></p>
+    </div>
+  </div>
+</Base>

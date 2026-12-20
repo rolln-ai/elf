@@ -1,0 +1,12 @@
+---
+// The blog: every post, newest first.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import PostList from '../components/PostList.astro';
+import { allPosts } from '../lib/posts';
+const posts = await allPosts();
+---
+<Base title="CFTT Blog" description="News, harvest updates, volunteer stories, and garden tips from Colorado Farm to Table in Salida.">
+  <PageHead heading="Blog" where="blog.astro" />
+  <PostList posts={posts} current="" />
+</Base>

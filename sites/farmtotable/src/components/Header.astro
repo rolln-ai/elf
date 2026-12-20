@@ -1,0 +1,31 @@
+---
+// The concept's masthead: the seal and the name, four links, Volunteer as a
+// text link, and Donate as the one solid button. Below 58rem the four links
+// fold behind the menu button (public/js/site.js), and the bar sticks to the
+// top so Donate and Volunteer stay in reach.
+import { getImage } from 'astro:assets';
+import seal from '../assets/brand/logo-seal.png';
+import Go from './Go.astro';
+import { site, nav } from '../lib/site';
+const path = Astro.url.pathname.replace(/(.)\/$/, '$1');
+const mark = await getImage({ src: seal, width: 168, format: 'webp' });
+const here = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+<div class="top">
+  <header class="wrap grid mast">
+    <a class="brand" href="/" aria-label={`${site.name} home`}>
+      <img src={mark.src} alt="" width="320" height="266" />
+      <span>Colorado<br />Farm to Table</span>
+    </a>
+    <nav class="links" aria-label="Main" id="links">
+      {nav.map((l) => <a href={l.href} aria-current={here(l.href) ? 'page' : undefined}>{l.label}</a>)}
+    </nav>
+    <div class="actions">
+      <a class="text-link" href="/volunteer" aria-current={here('/volunteer') ? 'page' : undefined}>Volunteer</a>
+      <a class="button" href={site.links.donate}>Donate <Go /></a>
+      <button type="button" id="toggle" aria-label="Menu" aria-expanded="false" aria-controls="links" hidden>
+        <svg aria-hidden="true" viewBox="0 0 28 28" stroke="currentColor" stroke-width="2.5"><path d="M1 6h26M1 14h26M1 22h26" /><path d="m4 4 20 20M24 4 4 24" /></svg>
+      </button>
+    </div>
+  </header>
+</div>

@@ -8,7 +8,8 @@ import { z } from 'astro/zod';
 const stamp = z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, 'a date and time like 2027-06-05T17:00');
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'a date like 2026-11-09');
 const photo = z.string().regex(/^\/photos\/[A-Za-z0-9._-]+$/, 'a photo like /photos/name.webp');
-const link = z.object({ label: z.string(), href: z.string() }).strict();
+// A link's words and address, and their language when it is not the page's (the Spanish page's links to English pages).
+const link = z.object({ label: z.string(), href: z.string(), lang: z.enum(['en', 'es']).optional() }).strict();
 
 // A page of CFTT's words at its old address (/about). The head is an Anton
 // title on one of four grounds, with one wide photo from CFTT's archive; each
@@ -31,13 +32,15 @@ const pages = defineCollection({
     photoAlt: z.string().optional(),
     // Where the crop keeps its subject, like "50% 30%".
     position: z.string().regex(/^\d{1,3}% \d{1,3}%$/, 'a position like 50% 30%').optional(),
-    // The second printing pass on the head photo (Volunteer and the tractor campaign only).
     actions: z.array(link).default([]),
     // The link to CFTT's live page with the form this preview does not copy
     // (src/lib/link-hosts.json, "fixed"): its name and words.
     fixed: z.object({ name: z.enum(['newsletter', 'contact', 'board']), label: z.string() }).strict().optional(),
     // The language of the page's words (the head and footer stay English).
     lang: z.enum(['en', 'es']).default('en'),
+    // The language of the photo descriptions, when it is not the page's: on the
+    // Spanish page they are English, since CFTT's Spanish page has none of its own.
+    altLang: z.enum(['en', 'es']).optional(),
   }).strict().refine((p) => !p.photo || p.photoAlt, 'a photo needs a description'),
 });
 // A blog post. Its address is /post/ and its file name.

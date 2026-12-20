@@ -17,10 +17,10 @@ interface Props {
   heading: string; ground?: 'corn' | 'paper' | 'dirt' | 'ink'; lede?: string; where: string;
   photo?: string; photoAlt?: string; position?: string;
   split?: { first: string; last: string };
-  actions?: { label: string; href: string }[];
-  lang?: string;
+  actions?: { label: string; href: string; lang?: string }[];
+  lang?: string; altLang?: string;
 }
-const { heading, ground = 'corn', lede, where, photo, photoAlt, position, split, actions = [], lang } = Astro.props;
+const { heading, ground = 'corn', lede, where, photo, photoAlt, position, split, actions = [], lang, altLang } = Astro.props;
 const lines = heading.split('\n');
 const sizes = '(max-width: 44rem) 92vw, min(92vw, 1560px)';
 const shot = photo ? await picture({ src: photo, alt: photoAlt ?? '', sizes, priority: true, where, pos: position }) : '';
@@ -29,7 +29,7 @@ const style = position ? `--position:${position}` : '';
 const longest = heading.split(/\s+/).reduce((a, w) => (w.length > a.length ? w : a), '');
 const one = split ? [fill(split.first), fill(split.last)].sort((a, b) => parseFloat(a) - parseFloat(b))[0] : '';
 const fit = split ? `--line:${one}` : `--word:${fill(longest)}`;
-const links = actions.map((a) => ({ label: a.label, href: to(a.href, where) }));
+const links = actions.map((a) => ({ label: a.label, href: to(a.href, where), lang: a.lang && a.lang !== (lang ?? 'en') ? a.lang : undefined }));
 ---
 <section class:list={['head', `on-${ground}`, { split }]} aria-labelledby="page-title" lang={lang && lang !== 'en' ? lang : undefined}>
   <div class="wrap grid">
@@ -38,16 +38,16 @@ const links = actions.map((a) => ({ label: a.label, href: to(a.href, where) }));
     ) : (
       <h1 id="page-title" style={fit}>{lines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</h1>
     )}
-    {shot && <div class="panorama" style={style || undefined} set:html={shot} />}
+    {shot && <div class="panorama" style={style || undefined} lang={altLang && altLang !== (lang ?? 'en') ? altLang : undefined} set:html={shot} />}
     {split && links.length > 0 && (
       <div class="choices">
-        {links.map((a, i) => <a class={i === 0 ? 'button' : 'text-link'} href={a.href}>{a.label}{i === 0 && /^https:/.test(a.href) && <Go />}</a>)}
+        {links.map((a, i) => <a class={i === 0 ? 'button' : 'text-link'} href={a.href} lang={a.lang}>{a.label}{i === 0 && /^https:/.test(a.href) && <Go />}</a>)}
       </div>
     )}
     {lede && <p class="lede" set:html={line(lede, where)} />}
     {!split && links.length > 0 && (
       <div class="choices">
-        {links.map((a, i) => <a class={i === 0 ? 'button' : 'text-link'} href={a.href}>{a.label}{i === 0 && /^https:/.test(a.href) && <Go />}</a>)}
+        {links.map((a, i) => <a class={i === 0 ? 'button' : 'text-link'} href={a.href} lang={a.lang}>{a.label}{i === 0 && /^https:/.test(a.href) && <Go />}</a>)}
       </div>
     )}
   </div>

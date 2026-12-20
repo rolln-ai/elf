@@ -4,8 +4,8 @@
 // A section with no photo is prose at a 65ch measure. More than one photo
 // sets the rest in a strip under the row.
 import { sections } from '../lib/md';
-interface Props { body: string; where: string }
-const { body, where } = Astro.props;
+interface Props { body: string; where: string; altLang?: string }
+const { body, where, altLang } = Astro.props;
 const parts = await sections(body, where);
 let turn = 0;
 const rows = parts.map((s) => ({ ...s, flip: s.figures.length > 0 && turn++ % 2 === 1 }));
@@ -13,7 +13,7 @@ const rows = parts.map((s) => ({ ...s, flip: s.figures.length > 0 && turn++ % 2 
 {rows.map((s) => s.figures.length ? (
   <section class:list={['row', { flip: s.flip }]} aria-labelledby={s.id}>
     <figure class="row-shot">
-      <div class="frame" set:html={s.figures[0].html} />
+      <div class="frame" lang={altLang} set:html={s.figures[0].html} />
       {s.figures[0].caption && <figcaption set:html={s.figures[0].caption} />}
     </figure>
     <div class="row-text">
@@ -22,7 +22,7 @@ const rows = parts.map((s) => ({ ...s, flip: s.figures.length > 0 && turn++ % 2 
     </div>
     {s.figures.length > 1 && (
       <div class="strip">
-        {s.figures.slice(1).map((f) => <figure><div class="frame" set:html={f.html} />{f.caption && <figcaption set:html={f.caption} />}</figure>)}
+        {s.figures.slice(1).map((f) => <figure><div class="frame" lang={altLang} set:html={f.html} />{f.caption && <figcaption set:html={f.caption} />}</figure>)}
       </div>
     )}
   </section>

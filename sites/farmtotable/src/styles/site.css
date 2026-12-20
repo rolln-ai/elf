@@ -32,6 +32,8 @@ body {
   overflow-wrap: break-word;
 }
 h1, h2, h3, h4, .signoff { overflow-wrap: normal; }
+/* A long address written out as its own link breaks anywhere rather than running off a phone. */
+.prose a, .row-text a { overflow-wrap: anywhere; }
 .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
 img, svg, picture { display: block; }
 img { max-width: 100%; height: auto; }
@@ -301,6 +303,8 @@ figcaption { margin-top: 10px; font-size: 1.0625rem; line-height: 1.4; }
 /* Our Team: staff as story rows, the board as a ruled roll. */
 .person { font-size: clamp(2rem, 3.6cqw, 3.6rem); }
 .person .role, .people .role { display: block; font: 700 1.0625rem/1.4 Display, sans-serif; letter-spacing: 0; margin-bottom: .3em; }
+.staff { display: grid; grid-template-columns: subgrid; }
+.staff > .row { grid-column: 1/-1; }
 .people { padding-top: clamp(30px, 3.4vw, 64px); }
 .people ol { list-style: none; padding: 0; }
 .people li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); border-top: 2px solid var(--ink); padding-block: clamp(20px, 2.2vw, 40px); align-items: start; }
@@ -426,7 +430,7 @@ figcaption { margin-top: 10px; font-size: 1.0625rem; line-height: 1.4; }
   .cover-links { align-items: center; flex-direction: row; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; margin-top: 14px; }
   .cover-links a { font-size: 1.0625rem; gap: .4em; }
   .watch svg { width: 1.5em; height: 1.5em; }
-  .campaign .shot, #impact .shot, .flip .shot, .feature .shot, .story, #impact .story, .flip .story, .join, .shifts { grid-column: 1/-1; grid-row: auto; grid-area: auto; }
+  .campaign .shot, #impact .shot, .flip .shot, .feature .shot, .story, #impact .story, .flip .story, .join, .shifts { grid-area: auto; grid-column: 1/-1; grid-row: auto; }
   .feature .shot { min-height: 0; aspect-ratio: 1.12; }
   .campaign .shot { aspect-ratio: 1.12; --position: 50% 92%; }
   #impact .shot { aspect-ratio: 1.32; }

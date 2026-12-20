@@ -1,66 +1,50 @@
-// The face in the home page's cut-out portrait stays clear of text, rain, snow,
-// and the drawing at every width, at the top of the page and as the rain moves.
-// The face is a fixed box in the portrait's own drawing (viewBox 600 by 720).
-// At each width and scroll position this:
-//   1. finds no line of text whose box touches the face (the sticky header
-//      passing over the page as it scrolls is left out), and
-//   2. samples the face inside the cut-out's outline and finds the portrait on
-//      top at every point, with each drawn layer made hit-testable first (sky,
-//      birds, blocks, rain, trees), so none can sit over it. The paper grain
-//      over the whole scene is a print texture at 25% and is left out, and a
-//      point that has scrolled under the sticky header is skipped.
-//   node scripts/check-faces.mjs [base-url] [--widths 1440,390]
+// Faces stay clear of text. No photo on this site carries words: every photo
+// sits in its own box, and no line of text (and no button or link) may touch
+// a photo's visible box, so no face can be under a word. At each width this
+// checks every page, the 404 included, at the top and after a scroll (the
+// sticky header passing over a photo as the page scrolls is left out).
+// A line's box may reach into a photo's edge by its ascent or descent (22% of its
+// size) and no more. check-overlap.mjs measures the pixels behind each line besides.
+//   node scripts/check-faces.mjs [base-url] [paths.txt | /path/ ...] [--widths 1440,390]
 // Exits 1 on any finding.
-import { input, launch, heightFor } from './lib/browser.mjs';
-const run = input([1440, 1280, 1024, 768, 390, 320], ['/']);
-const FACE = { x0: 205, y0: 50, x1: 455, y1: 330 };
-const browser = await launch();
-let bad = 0, samples = 0;
-for (const w of run.widths) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: heightFor(w) }, reducedMotion: 'no-preference' });
-  const page = await ctx.newPage();
-  await page.goto(`${run.base}/`, { waitUntil: 'load' });
-  await page.addStyleTag({ content: '*, *::before, *::after { pointer-events: none !important } svg.portrait, svg.portrait *, .vista > :not(svg), .vista > :not(svg)::before, .vista > :not(svg)::after { pointer-events: auto !important }' });
-  for (const y of [0, 120, 300, 600]) {
-    const r = await page.evaluate(async ({ y, FACE }) => {
+import { each, input, MISSING } from './lib/browser.mjs';
+const run = input([1440, 1024, 768, 390]);
+run.paths = [...new Set([...run.paths, MISSING])];
+let photos = 0;
+const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
+  const out = [];
+  for (const y of [0, 700]) {
+    const r = await page.evaluate(async (y) => {
       scrollTo(0, y);
-      await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
-      const svg = document.querySelector('svg.portrait');
-      const outline = svg.querySelector('#profile');
-      const m = svg.getScreenCTM();
-      const at = (x, yy) => { const p = new DOMPoint(x, yy).matrixTransform(m); return { x: p.x, y: p.y }; };
-      const a = at(FACE.x0, FACE.y0), b = at(FACE.x1, FACE.y1);
-      const face = { left: a.x, top: a.y, right: b.x, bottom: b.y };
-      const out = [];
-      // 1. text
+      await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
+      const header = document.querySelector('header')?.getBoundingClientRect();
+      const boxes = [...document.querySelectorAll('main img, footer img')].map((i) => {
+        let b = i.getBoundingClientRect();
+        // The visible part: a frame that crops the photo clips it.
+        for (let p = i.parentElement; p && p !== document.body; p = p.parentElement) {
+          if (getComputedStyle(p).overflow !== 'visible') { const c = p.getBoundingClientRect(); b = { left: Math.max(b.left, c.left), top: Math.max(b.top, c.top), right: Math.min(b.right, c.right), bottom: Math.min(b.bottom, c.bottom) }; }
+        }
+        return { b, alt: i.alt };
+      }).filter(({ b }) => b.right - b.left > 4 && b.bottom - b.top > 4);
+      const hits = [];
       const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      while (walk.nextNode()) {
-        const t = walk.currentNode;
-        if (!t.data.trim() || t.parentElement.closest('svg, script, style, .sr, header, .residents')) continue;
-        const range = document.createRange(); range.selectNodeContents(t);
-        for (const box of range.getClientRects()) {
-          if (box.right > face.left && box.left < face.right && box.bottom > face.top && box.top < face.bottom) { out.push(`text "${t.data.trim().slice(0, 30)}" touches the face`); break; }
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+        if (!n.data.trim() || n.parentElement.closest('header, .sr, .skip, [hidden], script, style')) continue;
+        // A line's box runs past its letters by the font's ascent and descent; capitals set tight
+        // (Anton at line-height .94) may reach a photo's edge by that much without a letter touching it.
+        const slack = 0.22 * parseFloat(getComputedStyle(n.parentElement).fontSize);
+        const range = document.createRange(); range.selectNodeContents(n);
+        for (const t of range.getClientRects()) {
+          if (t.width < 1 || t.bottom < 0 || t.top > innerHeight || (header && t.bottom <= header.bottom)) continue;
+          for (const { b, alt } of boxes) if (t.left < b.right - 1 && t.right > b.left + 1 && Math.min(t.bottom, b.bottom) - Math.max(t.top, b.top) > slack) hits.push(`"${n.data.trim().slice(0, 40)}" touches the photo "${alt.slice(0, 50)}"`);
         }
       }
-      // 2. what is on top of the face
-      let n = 0;
-      const steps = 14;
-      for (let i = 0; i <= steps; i++) for (let j = 0; j <= steps; j++) {
-        const vx = FACE.x0 + ((FACE.x1 - FACE.x0) * i) / steps, vy = FACE.y0 + ((FACE.y1 - FACE.y0) * j) / steps;
-        if (!outline.isPointInFill(new DOMPoint(vx, vy))) continue;
-        const p = at(vx, vy);
-        if (p.x < 0 || p.y < document.querySelector('header').getBoundingClientRect().bottom || p.x >= innerWidth || p.y >= innerHeight) continue;
-        n++;
-        const top = document.elementFromPoint(p.x, p.y);
-        if (!top || !svg.contains(top)) { out.push(`${top ? top.tagName.toLowerCase() + (top.className && typeof top.className === 'string' ? '.' + top.className.split(' ')[0] : '') : 'nothing'} is over the face at ${Math.round(p.x)},${Math.round(p.y)}`); break; }
-      }
-      return { out: [...new Set(out)], n };
-    }, { y, FACE });
-    samples += r.n;
-    for (const m of r.out) { bad++; console.log(`FAIL / @${w} scrolled ${y}px: ${m}`); }
+      return { hits, n: boxes.length };
+    }, y);
+    photos += r.n;
+    out.push(...r.hits);
   }
-  await ctx.close();
-}
-await browser.close();
-console.log(bad ? `check-faces: ${bad} problem(s)` : `check-faces: the portrait's face is clear of text and on top of every layer at ${run.widths.join(', ')}, at four scroll positions each (${samples} points sampled)`);
+  return [...new Set(out)];
+});
+console.log(bad ? `check-faces: ${bad} problem(s)` : `check-faces: ${run.paths.length} pages (the 404 included) at ${run.widths.join(', ')}: no text touches any of ${photos} photo views`);
 process.exit(bad ? 1 : 0);

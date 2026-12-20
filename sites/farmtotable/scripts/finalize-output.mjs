@@ -60,7 +60,7 @@ const stat = '.vercel/output/static';
 const used = new Set();
 for (const f of fs.readdirSync(stat, { recursive: true })) {
   if (!/\.(html|css|js|xml|txt)$/.test(f)) continue;
-  for (const m of fs.readFileSync(`${stat}/${f}`, 'utf8').matchAll(/\/_astro\/([^"'\s),]+)/g)) used.add(decodeURIComponent(m[1]));
+  for (const m of fs.readFileSync(`${stat}/${f}`, 'utf8').matchAll(/\/_astro\/([^"'\s),&]+)/g)) used.add(decodeURIComponent(m[1]));
 }
 let removed = 0;
 for (const f of fs.readdirSync(`${stat}/_astro`)) {

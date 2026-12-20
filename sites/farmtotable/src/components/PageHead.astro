@@ -3,6 +3,7 @@
 // optional lede and links, and one wide photo from CFTT's archive. With
 // `split`, the title's two lines hold the photo between them, as on the home
 // poster (Volunteer and the tractor campaign only).
+import { fill } from '../lib/anton';
 import Go from './Go.astro';
 import { picture, plate } from '../lib/photos';
 import { line } from '../lib/text';
@@ -19,11 +20,12 @@ const lines = heading.split('\n');
 const sizes = '(max-width: 44rem) 92vw, min(92vw, 1560px)';
 const shot = photo ? await picture({ src: photo, alt: photoAlt ?? '', sizes, priority: true, where, pos: position }) : '';
 const style = [position ? `--position:${position}` : '', press && photo ? await plate(photo, where) : ''].filter(Boolean).join(';');
+const fit = split ? `--first:${fill(split.first)};--last:${fill(split.last)}` : undefined;
 ---
 <section class:list={['head', `on-${ground}`, { split }]} aria-labelledby="page-title" lang={lang && lang !== 'en' ? lang : undefined}>
   <div class="wrap grid">
     {split ? (
-      <h1 id="page-title"><span class="first">{split.first}</span> <span class="last">{split.last}</span></h1>
+      <h1 id="page-title" style={fit}><span class="first">{split.first}</span> <span class="last">{split.last}</span></h1>
     ) : (
       <h1 id="page-title">{lines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</h1>
     )}

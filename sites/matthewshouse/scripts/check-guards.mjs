@@ -17,7 +17,7 @@ import { reader, line, block, facts, slug } from '../src/lib/text.ts';
 const D = pinned.donate, V = pinned.volunteer;
 const live = Object.values(fixed).map((f) => f.address);
 const formAt = Object.values(forms).map((f) => f.address);
-const F990 = 'https://www.thematthewshouse.org/wp-content/uploads/2026/10/2025_MATTHT_990E_PublicInspectionTaxDocuments_The-Matthews-House.pdf';
+const F990 = 'https://www.thematthewshouse.org/wp-content/uploads/2099/01/2099_EXAMPLE_990E_PublicInspectionTaxDocuments.pdf';
 const cases = {
   donate: { ok: [D], no: ['https://secure.qgiv.com/for/someoneelse/', `${D}?amount=50`, D.slice(0, -1), `${D}#x`, ` ${D}`, D.replace('https', 'http'), D.replace('secure.qgiv.com', 'secure.qgiv.com.evil.example'), 'https://matthewshouseco-bloom.kindful.com/?campaign=1296280', 'javascript:alert(1)', ''] },
   volunteer: { ok: [V], no: [`${V}/`, `${V}?x=1`, V.replace('https', 'http'), 'https://app.initlive.com/JE/another', 'https://app.initlive.com.evil.example/JE/p1iach8ozggtu0', ''] },
@@ -28,11 +28,11 @@ const cases = {
     no: ['//evil.example', '/\\evil.example', '/about-us', '/About-Us/', 'javascript:alert(1)', 'JaVaScRiPt:alert(1)', 'data:text/html,x', 'http://www.thematthewshouse.org/', 'https://evil.example/', 'about-us/', 'tel:5551234', 'tel:+197069938866', 'tel:912',
       'pinned:constructor', 'pinned:__proto__', 'pinned:', 'fixed:referral', 'constructor:name',
       // A tax filing is never linked, wherever it is.
-      F990, 'https://www.thematthewshouse.org/wp-content/uploads/2024/05/2023-Form-990.pdf', 'https://www.thematthewshouse.org/wp-content/uploads/2026/10/Schedule-B.pdf',
+      F990, 'https://www.thematthewshouse.org/wp-content/uploads/2099/01/Example-Form-990.pdf', 'https://www.thematthewshouse.org/wp-content/uploads/2099/01/Example-Schedule-B.pdf',
       // The old site's pages are not linked: this site has them.
       'https://www.thematthewshouse.org/about-us/', 'https://thematthewshouse.org/host-homes/',
       // Private files and a document link nobody here has opened.
-      'https://drive.google.com/file/d/1ESruVRcRoxbhgcgbshNkC_Gp9FELyvO6/view', 'https://docs.google.com/spreadsheets/d/x/edit', 'https://acrobat.adobe.com/id/urn:aaid:sc:US:a70c4dde-f613-4793-8359-b1fd6bd17d60',
+      'https://drive.google.com/file/d/EXAMPLE-not-a-real-file-id/view', 'https://docs.google.com/spreadsheets/d/x/edit', 'https://acrobat.adobe.com/id/urn:aaid:sc:US:00000000-0000-0000-0000-000000000000',
       // Mail goes to one mailbox at thematthewshouse.org, with at most a subject.
       'mailto:someone@evil.example', 'mailto:info@thematthewshouse.org.evil.example', 'mailto:info@thematthewshouse.org,someone@evil.example', 'mailto:info%40evil.example@thematthewshouse.org',
       'mailto:info@thematthewshouse.org?bcc=someone@evil.example', 'mailto:info@thematthewshouse.org?cc=someone@evil.example', 'mailto:info@thematthewshouse.org?body=x',

@@ -25,3 +25,5 @@ This is a preview host, so an answer without both `noindex` and `nofollow` count
 The reason for each row is in the notes column of the map.
 
 Rerun: `node scripts/check-redirects.mjs https://matthewshouse.elf.rolln.ai`
+
+This run followed the merge to main (`1558c372`): 80 of 80, 0 failures. The live site is the release of commit `0b7da12b` (`dpl_6Da4piEaUZoLbypEHUB1ZjBtFGW9`); main has the same site files, plus the redirect-check notes, `usage.json`, and the after captures.

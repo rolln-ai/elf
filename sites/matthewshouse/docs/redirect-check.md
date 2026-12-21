@@ -15,7 +15,8 @@ Checked 2026-12-21 against https://matthewshouse.elf.rolln.ai. Source: `docs/url
 | Kept and moved paths asked for again without the trailing slash | 55 |
 | Of those, the ones that take one hop | 55 |
 | Paths answered with both `noindex` and `nofollow` in `X-Robots-Tag` | 80 of 80 |
-| Every answer asked for (the paths, the paths without a slash, the redirect targets, and a made-up address for the 404) with both | 139 of 139 |
+| Editor sign-in addresses (`/api/auth/`, `/api/callback/`) that answer 503 directly, with no redirect | 2 of 2 |
+| Every answer asked for (the paths, the paths without a slash, the redirect targets, the sign-in addresses, and a made-up address for the 404) with both | 141 of 141 |
 
 The Matthews House's WordPress site writes every address with a trailing slash, and so does this one. A kept path without the slash takes one 308 to it. A moved path takes one 301 either way.
 

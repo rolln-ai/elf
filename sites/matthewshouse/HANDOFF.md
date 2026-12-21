@@ -31,7 +31,7 @@ node scripts/serve.mjs 41873   # serves the built site at http://localhost:41873
 
 | Check | What it guards | Last result |
 | --- | --- | --- |
-| `check-secrets` | No auto-login link, session token, key, Mailchimp or ad click id, Facebook link wrapper, or tax filing in `docs/`, `src/`, or `public/` (security review S2 and S4) | 3,679 addresses in 312 files, none flagged |
+| `check-secrets` | No auto-login link, session token, key, Mailchimp or ad click id, Facebook link wrapper, or tax filing in `docs/`, `src/`, or `public/` (security review S2 and S4) | 3,705 addresses in 312 files, none flagged |
 | `contrast` | The color tokens on every ground: 4.5 to 1 for words, 3 to 1 for buttons and the focus ring. White never goes on yellow | 13 pairs pass |
 | `check-uploads` | Editors can upload images only, and no PDF is served from this site | 58 photos |
 | `check-pdfs` | Any PDF in `public/` must be reviewed and listed by SHA-256, and none may hold Form 990, Schedule B, or Form 8879-EO text. It tries itself on made-up filings first | No PDFs here; the self-test refuses 4 filings, an unlisted file, a moved file, and an unsigned approval |
@@ -67,7 +67,7 @@ These run against the served copy in Chrome, through Playwright. `pnpm check:bro
 | `check:lines` | A link inside a sentence stays a word in the line, an arrow stays beside its last word, and no row of three or more equal card columns (design review D2) | 2,310 links and 670 arrows pass |
 | `check:modes` | Text still reads at AA with protanopia, deuteranopia, tritanopia, and no color; forced colors keep borders and the ring; more contrast edges every button | 317 text pairs on 16 pages pass |
 | `check:axe` | axe-core accessibility rules | 0 violations on 54 pages at 390 and 1440 |
-| `check:redirects` | Every old address answers as the map says, live (`docs/redirect-check.md`) | 80 of 80 rows pass on December 21, 2026, with no chains: 54 at their exact path, 3 one-hop 301s, and 23 410s. 55 paths without their slash take one 308. All 139 answers carry `noindex, nofollow` |
+| `check:redirects` | Every old address answers as the map says, live (`docs/redirect-check.md`), and on the preview both sign-in addresses answer 503 with no redirect (security review S3) | 80 of 80 rows pass on December 21, 2026, on both hosts, with no chains: 54 at their exact path, 3 one-hop 301s, and 23 410s. 55 paths without their slash take one 308. `/api/auth/` and `/api/callback/` answer 503 directly. All 141 answers carry `noindex, nofollow` |
 
 Lighthouse 12.8.2, mobile, on the live preview, December 21, 2026:
 

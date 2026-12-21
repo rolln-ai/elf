@@ -14,9 +14,11 @@ import fs from 'node:fs';
 import { urlMap } from './lib/csv.mjs';
 const base = (process.argv[2] || 'https://matthewshouse.elf.rolln.ai').replace(/\/$/, '');
 const rows = urlMap().filter((r) => r.old.startsWith('/'));
-const get = async (url) => {
+// A 429 or 5xx is retried, except where a 503 is the answer asked for (the
+// demo's sign-in addresses, security review S3): there the first answer counts.
+const get = async (url, { want503 = false } = {}) => {
   for (let i = 0; i < 4; i++) {
-    try { const r = await fetch(url, { redirect: 'manual' }); await r.arrayBuffer(); if (r.status !== 429 && r.status < 500) return r; } catch {}
+    try { const r = await fetch(url, { redirect: 'manual' }); await r.arrayBuffer(); if ((r.status !== 429 && r.status < 500) || (want503 && r.status === 503)) return r; } catch {}
     await new Promise((r) => setTimeout(r, 800 * (i + 1)));
   }
   return { status: 0, headers: new Headers() };
@@ -42,7 +44,7 @@ const robots = (r, what) => {
 // slash. On a preview host each must answer 503 itself, with no redirect first.
 const signIn = { start: 0, ok: 0 };
 if (demo) for (const p of ['/api/auth/', '/api/callback/']) {
-  const r = await get(base + p);
+  const r = await get(base + p, { want503: true });
   signIn.start++;
   robots(r, p);
   if (r.status === 503 && !r.headers.get('location')) signIn.ok++; else s.fail.push(`${p}: expected 503 with no redirect, got ${r.status} ${loc(r)}`);

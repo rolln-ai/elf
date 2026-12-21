@@ -7,15 +7,8 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Emergency from '../components/Emergency.astro';
 import Go from '../components/Go.astro';
-import { site, tel, sms, mail } from '../lib/site';
+import { site, places, mail } from '../lib/site';
 import { fixedLink } from '../lib/links';
-const NUMBER = /\d{3}[.-]\d{3}[.-]\d{4}/;
-const parts = (line: string) => {
-  const m = NUMBER.exec(line);
-  if (!m) return { before: line, number: '', after: '', href: '' };
-  const after = line.slice(m.index + m[0].length);
-  return { before: line.slice(0, m.index), number: m[0], after, href: /^\s*\(text\)/.test(after) ? sms(m[0]) : tel(m[0]) };
-};
 ---
 <Base title="Get In Touch With Us" description="Have a question or need support? Reach out about our youth services, shelter programs, education initiatives, and family support resources.">
   <PageHead heading="Contact The Matthews House" where="src/pages/contact.astro" />
@@ -29,12 +22,12 @@ const parts = (line: string) => {
         </div>
       </section>
       <div class="places contact">
-        {site.locations.map((l) => (
+        {places.map((l) => (
           <section aria-label={l.name}>
             <h2>{l.name}</h2>
             <address>
               <p>{l.street}</p>
-              {l.lines.map((x) => { const p = parts(x); const alone = !p.before.trim() && !p.after.trim(); return <p>{p.before}{p.number && <a class:list={['tel', { line: alone }]} href={p.href}>{p.number}</a>}{p.after}</p>; })}
+              {l.parts.map((p) => { const alone = !p.before.trim() && !p.after.trim(); return <p>{p.before}{p.number && <a class:list={['tel', { line: alone }]} href={p.href}>{p.number}</a>}{p.after}</p>; })}
             </address>
           </section>
         ))}

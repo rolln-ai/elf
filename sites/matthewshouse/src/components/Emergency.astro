@@ -1,18 +1,22 @@
 ---
 // The four numbers, word for word as the old site's "It’s An Emergency" menu
-// gives them, each a call link. One source (site.json) for every place they appear.
-import { site, tel } from '../lib/site';
-interface Props { heading?: boolean; intro?: boolean; id?: string }
-const { heading = true, intro = true, id } = Astro.props;
-const parts = (line: string) => {
-  const m = /(\d{3}-\d{3}-\d{4}|911)/.exec(line)!;
-  return { before: line.slice(0, m.index), number: m[1], after: line.slice(m.index + m[1].length) };
-};
+// gives them, each a call link. Each number comes from its role's one field
+// (src/lib/lines.ts); the build stops if a role is missing, doubled, or out of
+// the live order. With text, the shelter's text line follows the voice line, in
+// Contact's own form, "970.555.0101 (text)" (design review D4). With big, each
+// number is a full 48px target (D8).
+import { site, emergencyLines, shelterLine } from '../lib/site';
+interface Props { heading?: boolean; intro?: boolean; id?: string; text?: boolean; big?: boolean }
+const { heading = true, intro = true, id, text = false, big = false } = Astro.props;
 ---
-<div class="emergency" id={id}>
+<div class:list={['emergency', { big }]} id={id}>
   {heading && <h2>{site.emergency.heading}</h2>}
   {intro && <p>{site.emergency.intro}</p>}
   <ul>
-    {site.emergency.lines.map((l) => { const p = parts(l); return <li>{p.before}<a class="tel" href={tel(p.number)}>{p.number}</a>{p.after}</li>; })}
+    {emergencyLines.map((p, i) => (
+      <li>{p.before}<a class:list={['tel', { tap: big }]} href={p.href}>{p.number}</a>{p.after}
+        {text && i === 0 && <span class="text-line"><a class:list={['tel', { tap: big }]} href={shelterLine.textHref}>{shelterLine.text}</a> {shelterLine.textNote}</span>}
+      </li>
+    ))}
   </ul>
 </div>

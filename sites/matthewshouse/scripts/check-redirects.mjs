@@ -38,6 +38,15 @@ const robots = (r, what) => {
   if (r.status !== 404) s.fail.push(`${lost}: expected 404, got ${r.status} ${loc(r)}`);
   robots(r, lost);
 }
+// Security review S3: the editor's sign-in starts and ends at the handlers' own paths, with the
+// slash. On a preview host each must answer 503 itself, with no redirect first.
+const signIn = { start: 0, ok: 0 };
+if (demo) for (const p of ['/api/auth/', '/api/callback/']) {
+  const r = await get(base + p);
+  signIn.start++;
+  robots(r, p);
+  if (r.status === 503 && !r.headers.get('location')) signIn.ok++; else s.fail.push(`${p}: expected 503 with no redirect, got ${r.status} ${loc(r)}`);
+}
 for (const { old, status, target } of rows) {
   const r = await get(base + old);
   if (robots(r, old)) s.noindex++;
@@ -90,7 +99,8 @@ Checked ${new Date().toISOString().slice(0, 10)} against ${base}. Source: \`docs
 | Kept and moved paths asked for again without the trailing slash | ${s.slashed} |
 | Of those, the ones that take one hop | ${s.slashedOk} |
 | Paths answered with both \`noindex\` and \`nofollow\` in \`X-Robots-Tag\` | ${s.noindex} of ${s.total} |
-| Every answer asked for (the paths, the paths without a slash, the redirect targets, and a made-up address for the 404) with both | ${s.hidden} of ${s.asked} |
+| Editor sign-in addresses (\`/api/auth/\`, \`/api/callback/\`) that answer 503 directly, with no redirect | ${demo ? `${signIn.ok} of ${signIn.start}` : 'not asked on the own domain'} |
+| Every answer asked for (the paths, the paths without a slash, the redirect targets, the sign-in addresses, and a made-up address for the 404) with both | ${s.hidden} of ${s.asked} |
 
 The Matthews House's WordPress site writes every address with a trailing slash, and so does this one. A kept path without the slash takes one 308 to it. A moved path takes one 301 either way.
 

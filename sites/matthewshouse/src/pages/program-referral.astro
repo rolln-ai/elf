@@ -8,13 +8,13 @@ import Emergency from '../components/Emergency.astro';
 import Go from '../components/Go.astro';
 import home from '../content/settings/home.json';
 import { getEntry } from 'astro:content';
-import { tel } from '../lib/site';
+import { programLine } from '../lib/site';
 import { fixedLink } from '../lib/links';
 const ids = ['youth-young-adult-programs', 'parent-caregiver-programs', 'housing', 'graduation-support'];
 const programs = await Promise.all(ids.map(async (id) => {
   const e = await getEntry('pages', id);
   if (!e) throw new Error(`program-referral.astro: src/content/pages/${id}.md is missing.`);
-  return { href: `/${id}/`, name: e.data.title, phone: e.data.phone ?? '' };
+  return { href: `/${id}/`, name: e.data.title, call: programLine(e.data.line, `pages/${id}.md`) };
 }));
 ---
 <Base title="Program Referral Form" description="Looking for support for yourself or someone you care about? Start here to connect with youth, young adult, and family programs in Northern Colorado.">
@@ -29,7 +29,7 @@ const programs = await Promise.all(ids.map(async (id) => {
           {programs.map((p) => (
             <li>
               <a class="link" href={p.href}>{p.name} <Go /></a>
-              {p.phone && <a class="dial tel" href={tel(p.phone)}><Go icon="phone" />{p.phone}</a>}
+              {p.call && <a class="dial tel" href={p.call.href}><Go icon="phone" />{p.call.number}</a>}
             </li>
           ))}
         </ul>

@@ -5,18 +5,15 @@
 import { Marked, type Tokens } from 'marked';
 import { rules, say, resolve } from './links.ts';
 import site from '../content/settings/site.json' with { type: 'json' };
+import { fill, type Settings } from './lines.ts';
 
 const esc = (s: string) => s.replace(/&(?!(?:[a-z]+|#\d+|#x[0-9a-f]+);)/gi, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const slug = (s: string) => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/g, ' ').replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60).replace(/-$/, '') || 'section';
 // Facts kept in one place (Contacts in the editor). A page writes
-// {{shelterPhone}}, and every page follows when the number changes.
-const FACTS: Record<string, string> = {
-  shelterPhone: site.shelter.phone, officePhone: site.office.phone, email: `[${site.email}](mailto:${site.email})`,
-};
-export const facts = (text: string, where: string): string => text.replace(/\{\{\s*([^{}]*?)\s*\}\}/g, (m, k) => {
-  if (!Object.prototype.hasOwnProperty.call(FACTS, k)) throw new Error(`${where}: ${m} is not a fact. Use one of ${Object.keys(FACTS).map((f) => `{{${f}}}`).join(', ')}.`);
-  return FACTS[k];
-});
+// {{shelterVoice}} or {{officePhone}}, and every page follows when the number
+// changes (src/lib/lines.ts). {{email}} is the office's mailbox as a link.
+export const facts = (text: string, where: string, settings: Settings = site as Settings): string =>
+  fill(text.replace(/\{\{\s*email\s*\}\}/g, `[${site.email}](mailto:${site.email})`), settings, where);
 const PHONE = /(?<![\d.-])\(?(\d{3})\)?[ .-](\d{3})[-.](\d{4})(?![\d-])/g;
 const phones = (html: string) => html.replace(PHONE, (m, a, b, c) => `<a class="tel" href="tel:+1${a}${b}${c}">${m}</a>`).replace(/\b(call )911\b/gi, '$1<a class="tel" href="tel:911">911</a>');
 

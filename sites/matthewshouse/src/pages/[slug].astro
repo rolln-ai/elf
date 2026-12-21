@@ -12,7 +12,7 @@ import { line, brief } from '../lib/md';
 import { block } from '../lib/text';
 import { picture } from '../lib/photos';
 import { longDate } from '../lib/when';
-import { site, tel } from '../lib/site';
+import { programLine } from '../lib/site';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('posts')).map((p) => ({ params: { slug: p.id }, props: { kind: 'post' as const, entry: p } }));
@@ -25,6 +25,7 @@ const body = entry.body ?? '';
 const post = kind === 'post' ? entry.data as import('astro:content').CollectionEntry<'posts'>['data'] : null;
 const page = kind === 'page' ? entry.data as import('astro:content').CollectionEntry<'pages'>['data'] : null;
 const description = entry.data.description || brief(body);
+const call = page ? programLine(page.line, where) : null;
 const cover = post?.cover ? await picture({ src: post.cover, alt: post.coverAlt ?? '', priority: true, pos: post.coverPosition, sizes: '(max-width: 62rem) 90vw, 60vw', where, max: 1600 }) : '';
 const ld = post ? [{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, ...(post.date ? { datePublished: post.date } : {}), publisher: { '@id': new URL('/#org', Astro.site).href } }] : [];
 ---
@@ -52,7 +53,7 @@ const ld = post ? [{ '@context': 'https://schema.org', '@type': 'BlogPosting', h
   ) : (
     <>
       <PageHead heading={page!.heading ?? page!.title} kicker={page!.kicker || undefined} lede={page!.lede} photo={page!.photo} photoAlt={page!.photoAlt} position={page!.position} actions={page!.actions} where={where}>
-        {page!.phone && <p class="dial-line"><a class="dial" href={tel(page!.phone)}><Go icon="phone" />{page!.phone}</a></p>}
+        {call && <p class="dial-line"><a class="dial" href={call.href}><Go icon="phone" />{call.number}</a></p>}
       </PageHead>
       <div class="body">
         <div class="grid">

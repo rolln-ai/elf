@@ -139,7 +139,7 @@ Settings, all optional (`.env.example`):
 Nothing here depends on rolln or Elf Days once you take it.
 
 1. **Copy this folder into a repository in a GitHub organization you own.** Use a private one if drafts should stay private.
-2. **Create a GitHub App in that organization** with read and write access to Contents and Pull requests, and nothing else. Set its callback URL to exactly `https://www.thematthewshouse.org/api/callback`. A classic OAuth app does not work here, on purpose: its token could reach every repository an editor can write to.
+2. **Create a GitHub App in that organization** with read and write access to Contents and Pull requests, and nothing else. Set its callback URL to exactly `https://www.thematthewshouse.org/api/callback/`, with the slash at the end: that is the handler's own address, so GitHub reaches it with no redirect first. A classic OAuth app does not work here, on purpose: its token could reach every repository an editor can write to.
 3. **Install it on that one repository.** The site refuses an editor whose sign-in reaches any other.
 4. **In Vercel,** set `CMS_REPO` to `your-org/your-repo`, `CMS_SIGN_IN` to `1`, and the App's client ID and a client secret.
 5. **Who can edit** is whoever can write to the repository. Ask each editor to turn on two-factor sign-in, and protect the main branch so a second person approves each change.

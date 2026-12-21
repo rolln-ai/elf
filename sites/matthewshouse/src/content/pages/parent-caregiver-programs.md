@@ -8,7 +8,7 @@ photoAlt: "Parents talk around a table with a teal cloth at a Parent Café."
 actions:
   - label: "Refer someone or learn about self-referral"
     href: /program-referral/
-phone: "970-449-5191"
+line: "parents"
 referral: true
 ---
 ## Parent Café

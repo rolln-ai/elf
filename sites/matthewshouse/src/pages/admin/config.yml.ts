@@ -7,6 +7,7 @@
 // The output is JSON, which is also valid YAML.
 import type { APIRoute } from 'astro';
 import { pinned } from '../../lib/links';
+import { AUTH_PATH } from '../../lib/oauth';
 
 const env = (k: string, d = '') => (process.env[k] ?? import.meta.env[k] ?? d) as string;
 type Field = Record<string, unknown>;
@@ -17,8 +18,8 @@ const settings = load(import.meta.glob('../../content/settings/*.json', { eager:
 
 const quote = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const exact = (url: string) => [`^${quote(url)}$`, `This link is pinned to ${url}. A change needs a code review (src/lib/link-hosts.json).`];
-const PHONE = ['^[0-9]{3}[-.][0-9]{3}[-.][0-9]{4}$', 'Write it like 970-699-3886 or 970.699.3886'];
-const MAYBE_PHONE = ['^([0-9]{3}[-.][0-9]{3}[-.][0-9]{4})?$', 'Write it like 970-699-3886, or leave it empty'];
+const PHONE = ['^[0-9]{3}[-.][0-9]{3}[-.][0-9]{4}$', 'Write it like 970-555-0100 or 970.555.0100'];
+const MAYBE_PHONE = ['^([0-9]{3}[-.][0-9]{3}[-.][0-9]{4})?$', 'Write it like 970-555-0100, or leave it empty'];
 const MAIL = ['^[A-Za-z0-9._%+-]+@[Tt]he[Mm]atthews[Hh]ouse\\.org$', 'Use an address at thematthewshouse.org'];
 const MAYBE_MAIL = ['^([A-Za-z0-9._%+-]+@[Tt]he[Mm]atthews[Hh]ouse\\.org)?$', 'Use an address at thematthewshouse.org, or leave it empty'];
 const DATE = ['^[0-9]{4}-[0-9]{2}-[0-9]{2}$', 'Write a date like 2026-11-09'];
@@ -33,8 +34,10 @@ const NAMES: Record<string, string> = {
   title: 'Page title (the browser tab and search engines)', description: 'One or two sentences for search engines', heading: 'Heading', text: 'Text', intro: 'Introduction', lede: 'First paragraph',
   label: 'Words on the link', href: 'Where it goes', name: 'Name', mission: 'Mission (footer)', note: 'Note', items: 'Items', lines: 'Lines', kicker: 'The small heading above',
   ein: 'EIN line, word for word (footer)', email: 'Email', office: 'Administrative office', street: 'Street', city: 'City', region: 'State', zip: 'ZIP', phone: 'Phone', hours: 'Hours, as written',
-  shelter: 'The Landing Youth Shelter', text_: 'Text line', dockLabel: 'Words in the phone dock', schedule: 'Schedule note',
-  emergency: 'It’s An Emergency: the four numbers, word for word (Get help, Shelter, Contact, and the footer)', locations: 'Locations and hours (Contact)',
+  shelter: 'The Landing Youth Shelter', dockLabel: 'Words beside the shelter number (the dock and the header)', schedule: 'Schedule note',
+  crisis: 'The crisis numbers, one for each role (every page, the dock, the header, and the footer use these)', shelterVoice: 'The Landing, voice line', shelterText: 'The Landing, text line', youthPrograms: 'Youth and young adult programming', parents: 'Parents or caregivers of children under age 18',
+  line: 'Its line (youthPrograms or parents; the numbers are in Contacts)',
+  emergency: 'It’s An Emergency: the four lines, word for word, in this order: shelter, programming, parents, 911. Write a number as {{shelterVoice}}, {{youthPrograms}}, or {{parents}}', locations: 'Locations and hours (Contact)',
   links: 'Outside links', donate: 'Donate on Qgiv (pinned: a change needs a code review)', volunteer: 'Open volunteer positions on InitLive (pinned: a change needs a code review)', facebook: 'Facebook', instagram: 'Instagram', youtube: 'YouTube', store: 'Online Store', jobs: 'Work With Us (Indeed)', landingMap: 'The Landing on Google Maps',
   headingFirst: 'Headline, first part', headingMiddle: 'Headline, middle part', headingLast: 'Headline, last part', hero: 'Team photo', heroPhonePhoto: 'Team photo, the closer crop for phones',
   shelter_: 'A safe place to land', programs: 'Programs', story: 'From Day One', storyQuote: 'Jerri’s words, as quoted', give: 'Together We Are Stronger', volunteerLabel: 'Volunteer link: words',
@@ -66,7 +69,10 @@ function field(name: string, all: Json[], whole: boolean, at: string): Field {
     if (at === 'site.links' && Object.hasOwn(pinned, name)) return { ...base, label: call(name), widget: 'string', pattern: exact(pinned[name as keyof typeof pinned]) };
     if (at === 'site.links') return { ...base, label: call(name), widget: 'string', pattern: ['^https://[^\\s]+$', 'A full https address on a site listed in src/lib/link-hosts.json'] };
     if (name === 'href' || name.endsWith('Link')) return { ...base, label: name === 'href' ? LINK : call(name), widget: 'string', pattern: HREF };
-    if (name === 'phone' || name === 'text' && at === 'site.shelter') return { ...base, label: call(name === 'text' ? 'text_' : name), widget: 'string', pattern: whole ? PHONE : MAYBE_PHONE };
+    // A crisis number is one field per role, written with hyphens (src/lib/lines.ts).
+    if (at === 'site.crisis') return { ...base, required: true, label: call(name), widget: 'string', pattern: ['^[0-9]{3}-[0-9]{3}-[0-9]{4}$', 'Write it like 970-555-0100'] };
+    if (name === 'line') return { ...base, required: false, label: call(name), widget: 'select', options: ['', 'youthPrograms', 'parents'] };
+    if (name === 'phone') return { ...base, label: call(name), widget: 'string', pattern: whole ? PHONE : MAYBE_PHONE };
     if (name === 'email') return { ...base, label: call(name), widget: 'string', pattern: whole ? MAIL : MAYBE_MAIL };
     return { ...base, label: call(name), widget: all.some((x) => String(x).length > 90) ? 'text' : 'string' };
   }
@@ -106,7 +112,7 @@ export const GET: APIRoute = async ({ site }) => {
   const SETTING_LABELS: Record<string, string> = { site: 'Contacts, emergency numbers, locations and hours, and the footer', home: 'Home page', campaign: 'End-of-year campaign: dates, end date, levels, stops, and button', giving: 'Giving: planned giving, the tax credit, and the development contact', volunteer: 'Volunteer info', programs: 'Programs: ages, referral links, and contacts', shelter: 'The Landing Youth Shelter and Get help', about: 'About Us: the story, team headings, and partners', membership: 'Business Membership: tiers and contacts', report: 'Annual Report 2025: figures, stories, and donor lists' };
 
   const config = {
-    backend: { name: 'github', repo, branch, base_url: base, auth_endpoint: 'api/auth' },
+    backend: { name: 'github', repo, branch, base_url: base, auth_endpoint: AUTH_PATH.slice(1) },
     publish_mode: 'editorial_workflow',
     ...(process.env.VERCEL ? {} : { local_backend: true }),
     site_url: base,
@@ -124,7 +130,7 @@ export const GET: APIRoute = async ({ site }) => {
           maybe('lede', 'First paragraph', { widget: 'text' }), maybe('description', 'One or two sentences for search engines', { widget: 'text' }),
           photo(false), maybe('photoAlt', ALT), maybe('position', 'Where the crop keeps its subject (50% 30%)'),
           link('actions', 'Links under the head'),
-          maybe('phone', 'A program’s phone line (970-472-0609)', { pattern: ['^([0-9]{3}-[0-9]{3}-[0-9]{4})?$', 'Write it like 970-472-0609, or leave it empty'] }),
+          { name: 'line', label: 'A program’s line, by role (the numbers are in Settings, Contacts)', widget: 'select', required: false, options: ['', 'youthPrograms', 'parents'] },
           flag('referral', 'A program page: show Refer or Sign Up (to /program-referral/)'),
           { name: 'body', label: 'Text (Markdown: "## " starts a section)', required: false, ...BODY },
         ],

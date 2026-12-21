@@ -1,5 +1,6 @@
 import site from '../content/settings/site.json';
 import { mustBe, mailOk } from './links';
+import { crisis, emergency, locations, shelterLine as shelterOf, programLine as programOf, tel, sms } from './lines';
 export { site };
 
 // The demo host is noindexed. Set INDEXABLE=1 at cutover (HANDOFF.md).
@@ -16,16 +17,17 @@ mustBe('work', site.links.store, 'site.json: links.store');
 mustBe('work', site.links.jobs, 'site.json: links.jobs');
 mustBe('maps', site.links.landingMap, 'site.json: links.landingMap');
 const PHONE = /^[0-9]{3}[-.][0-9]{3}[-.][0-9]{4}$/;
-for (const [k, v] of [['office.phone', site.office.phone], ['shelter.phone', site.shelter.phone], ['shelter.text', site.shelter.text]]) {
-  if (!PHONE.test(v)) throw new Error(`site.json: ${k} must be written like 970-699-3886 or 970.699.3886. It is ${JSON.stringify(v)}.`);
-}
+if (!PHONE.test(site.office.phone)) throw new Error(`site.json: office.phone must be written like 970.472.4293. It is ${JSON.stringify(site.office.phone)}.`);
 if (!mailOk(`mailto:${site.email}`)) throw new Error(`site.json: ${JSON.stringify(site.email)} must be an address at thematthewshouse.org.`);
-// The four numbers are word for word (docs/build-task.md), each a call link.
-if (site.emergency.lines.length !== 4 || !site.emergency.lines.every((l) => /(\d{3}-\d{3}-\d{4}|911)/.test(l))) throw new Error('site.json: emergency.lines must hold the four lines, each with its number.');
-
-/** 970-699-3886 or 970.699.3886 to tel:+19706993886, and 911 to tel:911. */
-export const tel = (number: string) => (number === '911' ? 'tel:911' : `tel:+1${number.replace(/\D/g, '').slice(0, 10)}`);
-export const sms = (number: string) => `sms:+1${number.replace(/\D/g, '').slice(0, 10)}`;
+// The crisis numbers: one field per role, checked, and every place built from
+// them (src/lib/lines.ts, security review S1). The emergency lines must be the
+// four roles in the live order, or the build stops here.
+export const lines = crisis(site);
+export const emergencyLines = emergency(site);
+export const places = locations(site);
+export const shelterLine = shelterOf(site);
+export const programLine = (role: string, where: string) => programOf(role, site, where);
+export { tel, sms };
 export const mail = (address: string, subject?: string) => `mailto:${address}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
 export const officeLine = `${site.office.street}, ${site.office.city}, ${site.office.region} ${site.office.zip}`;
 

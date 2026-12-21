@@ -8,7 +8,8 @@ import Emergency from '../components/Emergency.astro';
 import Go from '../components/Go.astro';
 import Arrowed from '../components/Arrowed.astro';
 import s from '../content/settings/shelter.json';
-import { site, tel } from '../lib/site';
+import { site, shelterLine } from '../lib/site';
+import { facts } from '../lib/text';
 import { line, block } from '../lib/text';
 import { picture } from '../lib/photos';
 const where = 'settings/shelter.json';
@@ -19,9 +20,10 @@ const faq = {
   mainEntity: s.faq.map((q) => ({ '@type': 'Question', name: q.heading, acceptedAnswer: { '@type': 'Answer', text: block(q.text, where).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() } })),
 };
 ---
-<Base title={s.title} description={s.description} ld={[faq]}>
+<Base title={s.title} description={facts(s.description, where)} ld={[faq]}>
   <PageHead heading={s.heading} kicker={s.kicker} lede={s.lede} photo={s.photo} photoAlt={s.photoAlt} where={where}>
-    <p class="call-big"><a class="dial" href={tel(site.shelter.phone)} aria-label={`Call ${site.shelter.name}, ${site.shelter.phone}`}><Go icon="phone" />{site.shelter.phone}</a></p>
+    <p class="call-big"><a class="dial" href={shelterLine.voiceHref} aria-label={`Call ${site.shelter.name}, ${shelterLine.voice}`}><Go icon="phone" />{shelterLine.voice}</a></p>
+    <p class="text-big"><a class="dial" href={shelterLine.textHref} aria-label={`Text ${site.shelter.name}, ${shelterLine.text}`}>{shelterLine.text}</a> {shelterLine.textNote}</p>
     <p class="note" set:html={line(s.note, where)} />
     <p class="promise">{s.promise}</p>
     <p class="alone"><Arrowed href="/program-referral/" label={s.referLabel} /></p>
@@ -29,7 +31,7 @@ const faq = {
 
   <section class="band navy help-band" id="get-help">
     <div class="grid">
-      <Emergency />
+      <Emergency text big />
       <div class="facts">
         <ul>{s.facts.map((f) => <li>{f}</li>)}</ul>
         <div class="helping-links">

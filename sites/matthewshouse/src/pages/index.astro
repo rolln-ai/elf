@@ -10,7 +10,7 @@ import Receiver from '../components/Receiver.astro';
 import Telephone from '../components/Telephone.astro';
 import home from '../content/settings/home.json';
 import campaign from '../content/settings/campaign.json';
-import { site, tel, HELP } from '../lib/site';
+import { site, shelterLine, places, programLine } from '../lib/site';
 import { photo, picture } from '../lib/photos';
 import { getImage } from 'astro:assets';
 import { nowStamp } from '../lib/events';
@@ -25,7 +25,7 @@ const closeAvif = await getImage({ src: close, width: close.width, format: 'avif
 const closeWebp = await getImage({ src: close, width: close.width, format: 'webp', quality: 70 });
 const shelterShot = await picture({ src: home.shelterPhoto, alt: home.shelterAlt, class: 'scene', sizes: '(max-width: 62rem) 90vw, 46vw', where });
 const giveShot = await picture({ src: home.givePhoto, alt: home.giveAlt, class: 'scene', sizes: '(max-width: 62rem) 90vw, 46vw', where });
-const programs = await Promise.all(home.programs.map(async (p) => ({ ...p, shot: await picture({ src: p.photo, alt: p.photoAlt, class: 'scene', sizes: '(max-width: 62rem) 90vw, 38vw', where }) })));
+const programs = await Promise.all(home.programs.map(async (p) => ({ ...p, call: programLine(p.line, `${where}: programs`), shot: await picture({ src: p.photo, alt: p.photoAlt, class: 'scene', sizes: '(max-width: 62rem) 90vw, 38vw', where }) })));
 const empty = (await getImage({ src: photo(home.programs[0].photo, where), width: 1000, format: 'webp', quality: 70 })).src;
 const gift = campaign.levels[0];
 const live = nowStamp() <= campaign.end;
@@ -45,8 +45,8 @@ const live = nowStamp() <= campaign.end;
           <Receiver />
           <h2>{site.shelter.name}</h2>
           <div class="call-row">
-            <a class="number" href={tel(site.shelter.phone)}>
-              <span class="sr">Call {site.shelter.name}, </span><span>{site.shelter.phone}</span> <b>24/7</b>
+            <a class="number" href={shelterLine.voiceHref}>
+              <span class="sr">Call {site.shelter.name}, </span><span>{shelterLine.voice}</span> <b>24/7</b>
             </a>
           </div>
           <p>{site.shelter.schedule}</p>
@@ -61,8 +61,8 @@ const live = nowStamp() <= campaign.end;
       {home.shelterText.map((t) => <p>{t}</p>)}
       <address>
         <strong>The Landing</strong>
-        <a class="tel" href={tel(site.shelter.phone)}>{site.shelter.phone}</a>
-        <a href={site.links.landingMap}>{site.locations[1].street}</a>
+        <a class="tel" href={shelterLine.voiceHref}>{shelterLine.voice}</a>
+        <a href={site.links.landingMap}>{places[1].street}</a>
       </address>
       <a class="link" href={home.shelterLink.href}>{home.shelterLink.label} <Go /></a>
     </div>
@@ -82,7 +82,7 @@ const live = nowStamp() <= campaign.end;
             <p>{p.text}</p>
             <div class="routes">
               <a class="link" href={p.href}>{p.name} <Go /></a>
-              {p.phone && <a class="dial tel" href={tel(p.phone)}><Go icon="phone" />{p.phone}</a>}
+              {p.call && <a class="dial tel" href={p.call.href}><Go icon="phone" />{p.call.number}</a>}
             </div>
           </details>
         ))}

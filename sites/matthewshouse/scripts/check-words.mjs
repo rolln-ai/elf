@@ -26,11 +26,13 @@ import path from 'node:path';
 import { parse } from 'yaml';
 
 const OK = 'docs/words-ok.txt';
+import { fill } from '../src/lib/lines.ts';
 const site = JSON.parse(fs.readFileSync('src/content/settings/site.json', 'utf8'));
-const FACTS = { shelterPhone: site.shelter.phone, officePhone: site.office.phone, email: site.email };
+// A number kept once in Settings ({{shelterVoice}}, {{parents.dots}}) is filled in as the page
+// shows it, so the finished sentence is what is held to the crawl (security review S1).
+const facts = (s) => fill(s.replace(/\{\{\s*email\s*\}\}/g, site.email), site, 'check-words');
 
-const clean = (s) => s
-  .replace(/\{\{\s*([^{}]*?)\s*\}\}/g, (m, k) => FACTS[k] ?? m)
+const clean = (s) => facts(s)
   .replace(/!\[((?:[^\]\\]|\\.)*)\]\((?:[^()]|\([^()]*\))*\)/g, ' ')
   .replace(/\[((?:[^\[\]\\]|\\.)*)\]\((?:[^()]|\([^()]*\))*\)/g, ' $1 ')
   .replace(/<(https?:[^>]+)>/g, '$1')
@@ -149,7 +151,7 @@ function look(text, url, where, heading = false) {
 // once in Settings, and links and buttons are checked on the built pages by
 // check-labels.mjs. A newsletter transcript is checked against its images, not
 // the crawl (the crawl has no text for them).
-const SKIP = /^(title|description|label|href|id|photo|photos|alt|src|width|height|pages|start|end|order|group|kind|address|phone|email|emailSubject|street|city|region|regionCode|zip|mailing|links|link|date|updated|categories|tags|category|cover|coverAlt|coverPosition|altLang|campaign|issue|contents|ground|position|lang|fixed|allDay|name|author|goal|farm|short|legalName|pageTitle|since|contact|card|key|icon|.+(?:Photo|Alt|Href|Link|Email|Phone|Label))$/;
+const SKIP = /^(_about|crisis|line|title|description|label|href|id|photo|photos|alt|src|width|height|pages|start|end|order|group|kind|address|phone|email|emailSubject|street|city|region|regionCode|zip|mailing|links|link|date|updated|categories|tags|category|cover|coverAlt|coverPosition|altLang|campaign|issue|contents|ground|position|lang|fixed|allDay|name|author|goal|farm|short|legalName|pageTitle|since|contact|card|key|icon|.+(?:Photo|Alt|Href|Link|Email|Phone|Label))$/;
 const HEAD = /^(heading|kicker|first|last|role|.+(?:Heading|HeadingFirst|HeadingLast|First|Last))$/;
 function fields(v, url, where, key = '') {
   if (typeof v === 'string') { if (!SKIP.test(key)) for (const l of v.split('\n')) look(l.replace(/^\s*(?:[-*>]|\d+\.) +/, ''), url, where, HEAD.test(key)); }

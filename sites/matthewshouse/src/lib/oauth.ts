@@ -17,10 +17,16 @@ export const PKCE_COOKIE = '__Host-decap_oauth_pkce';
 /** True when the token carries no classic scope, as a GitHub App's never does. */
 export const noScope = (granted: string | undefined): boolean => !/[^\s,]/.test(granted ?? '');
 
+/** The handlers' own paths, with the slash at the end that Vercel's trailingSlash
+ *  setting serves them at. Without it, the first answer is a 308 that
+ *  carries none of the handlers' no-store and no-referrer headers (security
+ *  review S3), so the CMS, GitHub, and the tests all use these. */
+export const AUTH_PATH = '/api/auth/';
+export const CALLBACK_PATH = '/api/callback/';
 /** The one callback address. GitHub gets it twice, when sign-in starts and when
  *  the code is exchanged, and the two must match to the character (RFC 6749,
  *  4.1.3). The App's settings hold the same one (HANDOFF.md). */
-export const callbackUrl = (origin: string): string => new URL('/api/callback', origin).href;
+export const callbackUrl = (origin: string): string => new URL(CALLBACK_PATH, origin).href;
 
 /** The preview hosts. Sign-in is refused on them whatever the settings say. */
 export const isDemoHost = (host: string): boolean => /(^|\.)elf\.rolln\.ai$|\.vercel\.app$/i.test(host.trim().replace(/:\d+$/, ''));

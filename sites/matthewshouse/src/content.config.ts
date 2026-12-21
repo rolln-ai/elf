@@ -29,8 +29,9 @@ const pages = defineCollection({
     position: position.optional(),
     // Links under the head; the first is the page's main action.
     actions: z.array(link).default([]),
-    // A program page: its phone line and whether it shows the referral link.
-    phone: z.string().regex(/^(\d{3}-\d{3}-\d{4})?$/, 'a number like 970-472-0609').default(''),
+    // A program page: its line, by role (the number itself is in Settings,
+    // Contacts: src/lib/lines.ts), and whether it shows the referral link.
+    line: z.enum(['', 'youthPrograms', 'parents']).default(''),
     referral: z.boolean().default(false),
   }).strict().refine((p) => !p.photo || p.photoAlt, 'a photo needs a description'),
 });

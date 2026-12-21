@@ -8,7 +8,7 @@ photoAlt: "Youth and leaders at the foot of a granite cliff, with one climber hi
 actions:
   - label: "Refer someone or learn about self-referral"
     href: /program-referral/
-phone: "970-472-0609"
+line: "youthPrograms"
 referral: true
 ---
 ## Connect Up Program

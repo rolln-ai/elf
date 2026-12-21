@@ -168,8 +168,66 @@ assert.equal(line('Visit www.thematthewshouse.org today.', 'test'), 'Visit www.t
 assert.equal(block('Phone: 970.472.4293', 'test'), '<p>Phone: <a class="tel line" href="tel:+19704724293">970.472.4293</a></p>\n');
 assert.equal(block('Call 970-699-3886 today.', 'test'), '<p>Call <a class="tel" href="tel:+19706993886">970-699-3886</a> today.</p>\n');
 assert.equal(slug('T.J.’s "Tractor" <b>'), 't-j-s-tractor');
-assert.equal(facts('{{shelterPhone}}', 'test'), JSON.parse(fs.readFileSync('src/content/settings/site.json', 'utf8')).shelter.phone);
-for (const k of ['{{nope}}', '{{constructor}}', '{{__proto__}}']) assert.throws(() => facts(k, 'test'), /is not a fact/);
+const SITE = JSON.parse(fs.readFileSync('src/content/settings/site.json', 'utf8'));
+assert.equal(facts('{{shelterVoice}}', 'test'), SITE.crisis.shelterVoice);
+assert.equal(facts('{{shelterText.dots}} (text)', 'test'), `${SITE.crisis.shelterText.replace(/-/g, '.')} (text)`);
+for (const k of ['{{nope}}', '{{constructor}}', '{{__proto__}}', '{{shelterPhone}}', '{{officePhone.dots}}']) assert.throws(() => facts(k, 'test'), /is not a number this site knows/);
+
+// The crisis numbers (security review S1): one field per role, and every label,
+// link, and sentence built from it. Change one field and every place that
+// carries it changes, in both of its written forms and in its tel: or sms: link,
+// and nothing keeps the old number.
+{
+  const L = await import('../src/lib/lines.ts');
+  const SHELTER = JSON.parse(fs.readFileSync('src/content/settings/shelter.json', 'utf8'));
+  const HOME = JSON.parse(fs.readFileSync('src/content/settings/home.json', 'utf8'));
+  const PAGES = fs.readdirSync('src/content/pages').map((f) => fs.readFileSync(`src/content/pages/${f}`, 'utf8'));
+  // Everything the site builds from the four fields, as one text: the dock and the header (shelterLine),
+  // the home page's first screen and directory, the Get help band and the footer (emergency), Contact
+  // (locations), the program pages, and every sentence on /shelter/ that names a number.
+  const render = (st) => JSON.stringify({
+    emergency: L.emergency(st), places: L.locations(st), shelter: L.shelterLine(st),
+    programs: [...HOME.programs.map((p) => p.line), ...PAGES.map((t) => /^line: "([^"]*)"/m.exec(t)?.[1] ?? '')].map((r) => L.programLine(r, st, 'test')),
+    sentences: [SHELTER.description, ...SHELTER.places.map((p) => p.text), ...SHELTER.steps.map((x) => x.text), ...SHELTER.faq.map((q) => q.text)].map((t) => facts(t, 'test', st)),
+  });
+  const forms = (n) => [n, n.replace(/-/g, '.'), `+1${n.replace(/-/g, '')}`];
+  const count = (text, n) => forms(n).reduce((c, f) => c + text.split(f).length - 1, 0);
+  const before = render(SITE);
+  const fresh = ['970-555-0101', '970-555-0102', '970-555-0103', '970-555-0104'];
+  for (const [i, role] of L.ROLES.entries()) {
+    const old = SITE.crisis[role];
+    const changed = structuredClone(SITE); changed.crisis[role] = fresh[i];
+    const after = render(changed);
+    assert.ok(count(before, old) > 0, `${role} is used somewhere`);
+    assert.equal(count(after, old), 0, `changing crisis.${role} leaves no ${old} anywhere`);
+    assert.equal(count(after, fresh[i]), count(before, old), `changing crisis.${role} changes every one of its ${count(before, old)} places`);
+    for (const other of L.ROLES.filter((r) => r !== role)) assert.equal(count(after, SITE.crisis[other]), count(before, SITE.crisis[other]), `changing ${role} leaves ${other} alone`);
+    n += 4;
+  }
+  // The build stops when a role is missing, empty, doubled, or out of the live order.
+  const bad = (change, why) => { const st = structuredClone(SITE); change(st); assert.throws(() => L.emergency(st), why); n++; };
+  bad((st) => { delete st.crisis.parents; }, /crisis\.parents is missing/);
+  bad((st) => { st.crisis.shelterText = ''; }, /crisis\.shelterText is missing/);
+  bad((st) => { st.crisis.youthPrograms = '970.472.0609'; }, /must be written like/);
+  bad((st) => { st.crisis.parents = st.crisis.shelterVoice; }, /hold the same number/);
+  bad((st) => { st.crisis.hotline = '970-555-0199'; }, /is not a role/);
+  bad((st) => { st.emergency.lines = [st.emergency.lines[1], st.emergency.lines[0], ...st.emergency.lines.slice(2)]; }, /the order is youthPrograms, shelterVoice/);
+  bad((st) => { st.emergency.lines = st.emergency.lines.slice(0, 3); }, /911 is missing/);
+  bad((st) => { st.emergency.lines[2] = st.emergency.lines[0]; }, /parents is missing/);
+  bad((st) => { st.emergency.lines[1] = 'For youth and young adult programming, call 970-472-0609.'; }, /youthPrograms is missing/);
+  bad((st) => { st.emergency.lines[0] = 'Call {{shelterVoice}} or {{shelterText}}.'; }, /more than one number/);
+  assert.throws(() => L.programLine('shelterVoice', SITE, 'test'), /youthPrograms or parents/); n++;
+  // No crisis number is written out anywhere else in the source, so none can drift from its field.
+  // (Nicole Armstrong's own phone on Business Membership is a person's line, not a role.)
+  const digits = L.ROLES.map((r) => SITE.crisis[r].replace(/-/g, ''));
+  const loose = [];
+  for (const dir of ['src', 'public/js']) for (const f of fs.readdirSync(dir, { recursive: true })) {
+    const file = path.join(dir, f);
+    if (!/\.(astro|ts|js|mjs|json|md)$/.test(file) || file === path.join('src', 'content', 'settings', 'site.json') || /src\/content\/posts\//.test(file)) continue;
+    for (const [k, l] of fs.readFileSync(file, 'utf8').split('\n').entries()) for (const m of l.matchAll(/\d{3}[-.]\d{3}[-.]\d{4}/g)) if (digits.includes(m[0].replace(/\D/g, '')) && !(file.endsWith('membership.json') && /Nicole|"phone"/.test(l))) loose.push(`${file}:${k + 1}: ${m[0]}`);
+  }
+  assert.deepEqual(loose, [], `a crisis number is written out instead of read from its field:\n${loose.join('\n')}`); n++;
+}
 
 // CMS sign-in: off unless the switch, the repository, and both GitHub values are
 // set, never on a preview host, and only through a GitHub App, with no classic scope.
@@ -214,8 +272,8 @@ set(all);
 const { GET: start } = await import('../src/pages/api/auth.ts');
 const { GET: finish } = await import('../src/pages/api/callback.ts');
 const origin = `https://${site}`;
-assert.equal(callbackUrl(origin), `${origin}/api/callback`);
-const began = await start({ url: new URL(`${origin}/api/auth`) });
+assert.equal(callbackUrl(origin), `${origin}/api/callback/`, 'the callback is the handler\'s own path, with its slash');
+const began = await start({ url: new URL(`${origin}/api/auth/`) });
 const asked = new URL(began.headers.get('location'));
 assert.equal(asked.origin + asked.pathname, 'https://github.com/login/oauth/authorize');
 assert.equal(asked.searchParams.get('scope'), null, 'a GitHub App sign-in asks for no scope');
@@ -237,7 +295,11 @@ assert.equal(await pkceChallenge(good.sent[0].code_verifier), asked.searchParams
 assert.equal((await signIn({ scope: 'public_repo' })).status, 403, 'a classic token must be refused');
 assert.equal((await signIn({ reach: ['example/site', 'example/payroll'] })).status, 403, 'a token that reaches a second repository must be refused');
 const forged = await signIn({ state: 'forged' }); assert.equal(forged.status, 400); assert.equal(forged.sent.length, 0, 'a forged state never reaches GitHub');
-for (const f of ['HANDOFF.md', '.env.example']) assert.ok(!/\/api\/callback\//.test(fs.readFileSync(f, 'utf8')), `${f} must give the callback address with no slash at the end`);
+// Security review S3: the CMS, the callback helper, and the App registration in HANDOFF.md all
+// use the handlers' real paths, with the slash, so no sign-in step starts with a redirect.
+for (const f of ['HANDOFF.md', '.env.example']) assert.ok(!/\/api\/(auth|callback)(?![\/\w])/.test(fs.readFileSync(f, 'utf8')), `${f} must give the sign-in addresses with the slash at the end`);
+assert.match(fs.readFileSync('HANDOFF.md', 'utf8'), /https:\/\/www\.thematthewshouse\.org\/api\/callback\//, 'HANDOFF.md must give the callback address with its slash');
+assert.match(fs.readFileSync('src/pages/admin/config.yml.ts', 'utf8'), /auth_endpoint: AUTH_PATH\.slice\(1\)/, 'the CMS starts sign-in at the handler\'s own path');
 for (const k of [...Object.keys(all), 'CMS_OAUTH_SCOPE']) delete process.env[k];
 Object.assign(process.env, keep);
 
@@ -301,4 +363,4 @@ for (const p of ['/', '/about-us/', '/host-homes/', '/shelter/']) { assert.ok(cs
 const crawl = fs.readdirSync('docs/crawl', { recursive: true }).filter((f) => fs.statSync(`docs/crawl/${f}`).isFile()).map((f) => [f, fs.readFileSync(`docs/crawl/${f}`, 'utf8')]);
 const tracked = crawl.filter(([, t]) => /(?:fbclid|gclid|msclkid|mc_cid|mc_eid)(?:=|%3D|%253D)(?!REDACTED)|l\.facebook\.com\/l\.php|AIza[0-9A-Za-z_-]{30,}/.test(t)).map(([f]) => f);
 assert.deepEqual(tracked, [], `docs/crawl still holds a click ID or a map key in: ${tracked.join(', ')}`);
-console.log(`check-guards: ${n} cases passed; Donate and open volunteer positions each go to one exact address, and a swap, a changed path, a query, or a missing placement stops the build; a Form 990 or other filing is refused wherever it is written; the three live-form links and the three outside forms are each on their own page at their exact address; mail links reach one thematthewshouse.org mailbox with at most a subject; raw HTML in a page stops the build; a release to another Vercel project is refused, and its settings pull runs in a throwaway folder that is deleted even when the pull fails, with an existing .env file stopping it; CMS sign-in is off on the preview hosts and unless every setting is present, and a whole sign-in against a stand-in for GitHub passes`);
+console.log(`check-guards: ${n} cases passed; each crisis number is one field, and changing it changes every place it appears, while a missing, doubled, or reordered role stops the build; Donate and open volunteer positions each go to one exact address, and a swap, a changed path, a query, or a missing placement stops the build; a Form 990 or other filing is refused wherever it is written; the three live-form links and the three outside forms are each on their own page at their exact address; mail links reach one thematthewshouse.org mailbox with at most a subject; raw HTML in a page stops the build; a release to another Vercel project is refused, and its settings pull runs in a throwaway folder that is deleted even when the pull fails, with an existing .env file stopping it; CMS sign-in is off on the preview hosts and unless every setting is present, and a whole sign-in against a stand-in for GitHub passes`);

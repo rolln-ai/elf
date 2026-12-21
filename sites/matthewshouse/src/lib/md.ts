@@ -8,7 +8,9 @@ import { reader, facts } from './text.ts';
 export { line, facts, slug, plain } from './text.ts';
 
 export interface Figure { src: string; html: string; ratio: number; width: number; caption?: string }
-export interface Section { id?: string; heading?: string; html: string; figures: Figure[] }
+/** A "### Heading" inside a section, with the photo that follows it, if any. */
+export interface Item { heading: string; html: string; figure?: Figure }
+export interface Section { id?: string; heading?: string; html: string; figures: Figure[]; items: Item[] }
 
 const onlyImage = (t: Token): Tokens.Image[] | null => {
   if (t.type !== 'paragraph') return null;
@@ -16,36 +18,54 @@ const onlyImage = (t: Token): Tokens.Image[] | null => {
   return parts.length && parts.every((x) => x.type === 'image') ? (parts as Tokens.Image[]) : null;
 };
 
-export async function figure(src: string, alt: string, caption: string | undefined | null, where: string, sizes = '(min-width: 900px) 56vw, 90vw'): Promise<Figure> {
+export async function figure(src: string, alt: string, caption: string | undefined | null, where: string, sizes = '(min-width: 62rem) 45vw, 90vw'): Promise<Figure> {
   if (!alt?.trim()) throw new Error(`${where}: the picture ${src} needs a description.`);
   const img = photo(src, where);
   const { md } = reader(where);
-  return { src, html: await picture({ src, alt, sizes, where, max: 1600 }), ratio: img.width / img.height, width: img.width, caption: caption ? (md.parseInline(caption) as string) : undefined };
+  return { src, html: await picture({ src, alt, sizes, where, max: 1600, cap: true }), ratio: img.width / img.height, width: img.width, caption: caption ? (md.parseInline(caption) as string) : undefined };
 }
 
 // A link that is a whole line of its own, not a word in a sentence, gets room to be pressed.
 const alone = (html: string): string => html.replace(/(<(?:p|li)>(?:<(?:strong|em)>)*)<a ([^>]*)>(?=(?:(?!<\/a>)[\s\S])*<\/a>(?:<\/(?:strong|em)>)*(?: \(PDF\))?\s*<\/(?:p|li)>)/g, (_, open, attrs) =>
   /class="/.test(attrs) ? (/\bbutton\b/.test(attrs) ? `${open}<a ${attrs}>` : `${open}<a ${attrs.replace('class="', 'class="alone ')}>`) : `${open}<a class="alone" ${attrs}>`);
 
+/**
+ * A page's Markdown, section by section. Each "## Heading" starts a section.
+ * A picture at the top of a section is its lead photo (a six-and-five story
+ * row); a picture right under a "### Heading" belongs to that item (a small
+ * photo in a ruled row, at no more than its own size). Pictures go nowhere else.
+ */
 export async function sections(body: string, where: string): Promise<Section[]> {
   const { md, unique } = reader(where);
-  const out: { heading?: string; id?: string; tokens: Token[]; figures: Figure[] }[] = [{ tokens: [], figures: [] }];
+  type Raw = { heading?: string; id?: string; tokens: Token[]; figures: Figure[]; items: { heading: Token; tokens: Token[]; figure?: Figure }[] };
+  const out: Raw[] = [{ tokens: [], figures: [], items: [] }];
   const tokens = md.lexer(facts(body ?? '', where));
   for (const t of tokens) {
+    const now = out[out.length - 1];
     if (t.type === 'heading' && (t as Tokens.Heading).depth === 2) {
       const heading = md.parseInline((t as Tokens.Heading).text) as string;
-      out.push({ heading, id: unique(heading), tokens: [], figures: [] });
+      out.push({ heading, id: unique(heading), tokens: [], figures: [], items: [] });
       continue;
     }
-    const now = out[out.length - 1];
+    if (t.type === 'heading' && (t as Tokens.Heading).depth === 3) { now.items.push({ heading: t, tokens: [] }); continue; }
+    const item = now.items.at(-1);
     const pics = onlyImage(t);
-    if (pics) { for (const p of pics) now.figures.push(await figure(p.href, p.text, p.title, where)); continue; }
-    now.tokens.push(t);
+    if (pics) {
+      if (item && !item.tokens.some((x) => x.type !== 'space') && !item.figure && pics.length === 1) { item.figure = await figure(pics[0].href, pics[0].text, pics[0].title, where, '(min-width: 900px) 18rem, 40vw'); continue; }
+      if (!item && !now.tokens.some((x) => x.type !== 'space') && !now.figures.length && pics.length === 1) { now.figures.push(await figure(pics[0].href, pics[0].text, pics[0].title, where)); continue; }
+      throw new Error(`${where}: a picture may stand only at the top of a section (its story photo) or right under a "###" heading (that item's photo). ${pics.map((p) => p.href).join(', ')} is elsewhere.`);
+    }
+    (item ? item.tokens : now.tokens).push(t);
   }
+  const html = (list: Token[]) => alone(md.parser(Object.assign(list, { links: tokens.links }) as never) as string);
   return out
-    .filter((s) => s.heading || s.figures.length || s.tokens.some((t) => t.type !== 'space'))
-    // Three or more pictures share a row, so each needs a smaller file.
-    .map((s) => ({ id: s.id, heading: s.heading, figures: s.figures.length > 2 ? s.figures.map((f) => ({ ...f, html: f.html.replace(/sizes="[^"]*"/g, 'sizes="(min-width: 900px) 24vw, (min-width: 721px) 32vw, 46vw"') })) : s.figures, html: alone(md.parser(Object.assign(s.tokens, { links: tokens.links }) as never) as string) }));
+    .filter((s) => s.heading || s.figures.length || s.items.length || s.tokens.some((t) => t.type !== 'space'))
+    .map((s) => {
+      const photoItems = s.items.some((i) => i.figure);
+      // Without item photos, the "###" items are part of the section's words, as written.
+      if (!photoItems) return { id: s.id, heading: s.heading, figures: s.figures, items: [], html: html([...s.tokens, ...s.items.flatMap((i) => [i.heading, ...i.tokens])]) };
+      return { id: s.id, heading: s.heading, figures: s.figures, html: html(s.tokens), items: s.items.map((i) => ({ heading: html([i.heading]), html: html(i.tokens), figure: i.figure })) };
+    });
 }
 /** The words alone, for a description. */
 export const words = (body: string): string => body.replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/^#+ .*$/gm, ' ').replace(/[*_>]|^\s*-\s/gm, ' ').replace(/\s+/g, ' ').trim();

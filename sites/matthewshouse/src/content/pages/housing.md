@@ -1,14 +1,14 @@
 ---
 title: "Housing"
 description: "Housing support for youth and families in Northern Colorado, including youth shelter, family reunification, and resources that build stability."
-kicker: "Support to help you find and keep safe, stable housing"
 lede: "At The Matthews House, we walk alongside youth, young adults, and families as they move from uncertainty toward stability, connecting them with rental support, housing options, and a team that believes in what they can build. You can refer someone or reach out for yourself."
-photo: /photos/the-house-old-town.jpg
-photoAlt: "The House, a green Victorian with a turret, in Old Town Fort Collins."
+photo: /photos/the-house-front.jpg
+photoAlt: "The front of The House, a green Victorian with a turret and a wide porch."
 actions:
   - label: "Refer someone or learn about self-referral"
     href: /program-referral/
 referral: true
+band: "our-approach"
 ---
 ## Our Housing Programs
 

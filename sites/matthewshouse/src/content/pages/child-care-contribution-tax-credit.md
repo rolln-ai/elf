@@ -1,7 +1,6 @@
 ---
 title: "Child Care Contribution Tax Credit"
 description: "Donate $250+ to The Matthews House and you may qualify for a 50% Colorado state tax credit through the Child Care Contribution Tax Credit. See how it works."
-kicker: "Tax Credit Information"
 heading: "Maximize Your Impact With the Colorado Child Care Contribution Tax Credit"
 lede: "Give and Get Back: Your donation to The Matthews House may qualify for a 50% Colorado state tax credit through the Child Care Contribution Tax Credit."
 actions:
@@ -9,6 +8,7 @@ actions:
     href: https://docs.google.com/forms/d/e/1FAIpQLSf-zk3ifLghfxLJOWdlRZIy3tMm9OzuzgjyZWZdsZ5seBotBA/viewform
   - label: "Donate"
     href: pinned:donate
+band: "colorado-child-care-contribution-tax-credit-guidelines"
 ---
 Your gift to The Matthews House goes even further thanks to the Colorado Child Care Contribution Tax Credit (CCCTC). This program allows both individuals and businesses to claim a 50% state income tax credit on qualifying monetary donations ($250 or more) that support child care and youth development programs across Colorado.
 

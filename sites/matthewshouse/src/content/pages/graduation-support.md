@@ -6,6 +6,7 @@ actions:
   - label: "Refer or Sign Up"
     href: /program-referral/
 referral: true
+band: "services-we-offer"
 ---
 We believe that every student deserves the opportunity to succeed, regardless of the obstacles they may have encountered. Our programs are tailored to meet the individual needs of each student, offering a supportive and encouraging partnership that fosters growth and success.
 

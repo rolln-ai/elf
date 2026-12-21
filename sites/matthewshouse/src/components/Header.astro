@@ -2,11 +2,13 @@
 // The concept's header: the logo, four links, Volunteer as a text link, Get
 // help as an underlined link, and Donate as the one yellow button. Below 62rem
 // the four links fold behind the menu button (public/js/site.js); without
-// scripts they stay in view.
+// scripts they stay in view. From 62rem up the header is sticky and carries
+// The Landing's line beside Get help, in navy on paper, where the dock used to
+// (design review D1); below 62rem the yellow dock carries it.
 import { getImage } from 'astro:assets';
 import logo from '../assets/brand/logo.png';
 import Go from './Go.astro';
-import { site, nav, HELP } from '../lib/site';
+import { site, nav, HELP, shelterLine } from '../lib/site';
 const path = Astro.url.pathname;
 const mark = await getImage({ src: logo, width: 395, format: 'webp' });
 const here = (l: { href: string; also: string[] }) => path === l.href || l.also.includes(path) || (l.href !== '/#programs' && path.startsWith(l.href) && l.href !== '/');
@@ -21,6 +23,7 @@ const here = (l: { href: string; also: string[] }) => path === l.href || l.also.
     </nav>
     <div class="actions">
       <a href="/volunteer/" aria-current={path === '/volunteer/' ? 'page' : undefined}>Volunteer</a>
+      <a class="call" href={shelterLine.voiceHref}><span class="sr">Call </span><span class="call-label">{shelterLine.label}</span> <span class="digits">{shelterLine.voice}</span></a>
       <a class="help link" href={HELP}>Get help <Go /></a>
       <a class="button" href={site.links.donate}><Go icon="heart" />Donate</a>
       <button type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu" class="menu"><span></span><span></span></button>

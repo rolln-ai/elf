@@ -35,7 +35,7 @@ const NAMES: Record<string, string> = {
   label: 'Words on the link', href: 'Where it goes', name: 'Name', mission: 'Mission (footer)', note: 'Note', items: 'Items', lines: 'Lines', kicker: 'The small heading above',
   ein: 'EIN line, word for word (footer)', email: 'Email', office: 'Administrative office', street: 'Street', city: 'City', region: 'State', zip: 'ZIP', phone: 'Phone', hours: 'Hours, as written',
   shelter: 'The Landing Youth Shelter', dockLabel: 'Words beside the shelter number (the dock and the header)', schedule: 'Schedule note',
-  crisis: 'The crisis numbers, one for each role (every page, the dock, the header, and the footer use these)', shelterVoice: 'The Landing, voice line', shelterText: 'The Landing, text line', youthPrograms: 'Youth and young adult programming', parents: 'Parents or caregivers of children under age 18',
+  crisis: 'The crisis numbers, one for each role. Every page, the dock, the header, and the footer use these, and a sentence writes one as {{shelterVoice}} (970-555-0100) or {{shelterVoice.dots}} (970.555.0100). 911 is fixed in the code', shelterVoice: 'The Landing, voice line', shelterText: 'The Landing, text line', youthPrograms: 'Youth and young adult programming', parents: 'Parents or caregivers of children under age 18',
   line: 'Its line (youthPrograms or parents; the numbers are in Contacts)',
   emergency: 'It’s An Emergency: the four lines, word for word, in this order: shelter, programming, parents, 911. Write a number as {{shelterVoice}}, {{youthPrograms}}, or {{parents}}', locations: 'Locations and hours (Contact)',
   links: 'Outside links', donate: 'Donate on Qgiv (pinned: a change needs a code review)', volunteer: 'Open volunteer positions on InitLive (pinned: a change needs a code review)', facebook: 'Facebook', instagram: 'Instagram', youtube: 'YouTube', store: 'Online Store', jobs: 'Work With Us (Indeed)', landingMap: 'The Landing on Google Maps',
@@ -123,7 +123,7 @@ export const GET: APIRoute = async ({ site }) => {
     collections: [
       {
         name: 'pages', label: 'Pages', label_singular: 'Page', folder: `${c}/pages`, identifier_field: 'title', ...folder, create: false, delete: false,
-        description: 'The program pages, Volunteer, Ways to Give, Our Work, and the other pages. Each "## Heading" in the text starts a section; a section with a photo becomes a story row. A page’s address is its file name, so old links keep working.',
+        description: 'The program pages, Volunteer, Ways to Give, Our Work, and the other pages. Each "## Heading" in the text starts a section; a photo at the top of a section makes it a story row, and a photo right under a "### " heading is that item’s small photo. A page’s address is its file name, so old links keep working.',
         summary: '{{title}}',
         fields: [
           text('title', 'Page title (the browser tab and search engines)'), maybe('heading', 'Heading, if not the title'), maybe('kicker', 'The small heading above it'),
@@ -132,6 +132,7 @@ export const GET: APIRoute = async ({ site }) => {
           link('actions', 'Links under the head'),
           { name: 'line', label: 'A program’s line, by role (the numbers are in Settings, Contacts)', widget: 'select', required: false, options: ['', 'youthPrograms', 'parents'] },
           flag('referral', 'A program page: show Refer or Sign Up (to /program-referral/)'),
+          { name: 'band', label: 'The one section set on cream: its heading, lower case, with hyphens for spaces (our-approach). Leave empty for none.', widget: 'string', required: false, pattern: ['^[a-z0-9-]*$', 'a section id like our-approach'] },
           { name: 'body', label: 'Text (Markdown: "## " starts a section)', required: false, ...BODY },
         ],
       },

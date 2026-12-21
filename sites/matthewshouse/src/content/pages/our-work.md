@@ -3,11 +3,12 @@ title: "Our Work"
 heading: "Our Work at The Matthews House"
 description: "Empowering youth and families through connection, self-efficacy, and independence. Discover the programs and people behind The Matthews House."
 lede: "At The Matthews House, we are dedicated to breaking the cycles of poverty, abuse, and neglect by providing essential support and resources to youth and families in Northern Colorado. Our work is driven by a deep commitment to creating lasting change and empowering youth, young adults, and families to build brighter futures."
-photo: /photos/summer-program-team-game.jpg
-photoAlt: "Kids and leaders play a running game in a gym."
+photo: /photos/noco-unify-check.jpg
+photoAlt: "Five people hold a big check on the porch steps of a green house."
 actions:
   - label: "Donate"
     href: pinned:donate
+band: "why-your-donation-matters"
 ---
 ## Mission
 

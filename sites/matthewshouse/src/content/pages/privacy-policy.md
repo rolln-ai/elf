@@ -2,6 +2,7 @@
 title: "Privacy Policy"
 description: "The Matthews House respects your privacy and is committed to protecting the information you share with us through our website."
 lede: "The Matthews House respects your privacy and is committed to protecting the information you share with us through our website."
+band: "how-we-use-information"
 ---
 ## Information We Collect
 

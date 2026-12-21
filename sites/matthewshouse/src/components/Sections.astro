@@ -1,30 +1,62 @@
 ---
-// A page's Markdown, section by section (src/lib/md.ts). A section with a photo
-// is a row of the grid, photo and copy side by side and alternating; a section
-// without one is prose in the reading measure.
+// A page's Markdown, section by section (src/lib/md.ts), built from the home
+// page's parts and the annual report's (design review D2). Each section is a
+// full-width row with its own grid:
+// - with a photo at its top, a six-and-five story row, photo and words
+//   alternating sides;
+// - with photos under its "###" items, the heading beside ruled rows, each
+//   item's photo small and never wider than its own pixels;
+// - otherwise the heading beside its words: heading in columns 1 to 4, words
+//   from column 6, as the annual report sets them.
+// One section may be set on cream: the page's `band`, by its heading's id.
 import { sections } from '../lib/md';
-interface Props { body: string; where: string }
-const { body, where } = Astro.props;
+interface Props { body: string; where: string; band?: string }
+const { body, where, band } = Astro.props;
 const parts = await sections(body, where);
-let flip = false;
+if (band && !parts.some((s) => s.id === band)) throw new Error(`${where}: band "${band}" names no section. The sections are ${parts.filter((s) => s.id).map((s) => s.id).join(', ')}.`);
+let flip = true;
 ---
 {parts.map((s) => {
-  if (!s.figures.length) return (
-    <section class="prose" id={s.id} aria-labelledby={s.heading ? `${s.id}-h` : undefined}>
-      {s.heading && <h2 id={`${s.id}-h`} set:html={s.heading} />}
-      <Fragment set:html={s.html} />
-    </section>
-  );
-  flip = !flip;
+  const label = s.heading ? `${s.id}-h` : undefined;
+  const heading = s.heading && <h2 id={label} set:html={s.heading} />;
+  if (s.figures.length) {
+    flip = !flip;
+    const f = s.figures[0];
+    return (
+      <section class:list={['sec', 'feature', { flip, band: s.id === band }]} id={s.id} aria-labelledby={label}>
+        <div class="grid">
+          <figure class="shot">
+            <Fragment set:html={f.html} />
+            {f.caption && <figcaption set:html={f.caption} />}
+          </figure>
+          <div class="copy">
+            {heading}
+            <Fragment set:html={s.html} />
+          </div>
+        </div>
+      </section>
+    );
+  }
   return (
-    <section class:list={['feature', { flip: !flip }]} id={s.id} aria-labelledby={s.heading ? `${s.id}-h` : undefined}>
-      <figure class="shot">
-        <Fragment set:html={s.figures[0].html} />
-        {s.figures[0].caption && <figcaption set:html={s.figures[0].caption} />}
-      </figure>
-      <div class="copy">
-        {s.heading && <h2 id={`${s.id}-h`} set:html={s.heading} />}
-        <Fragment set:html={s.html} />
+    <section class:list={['sec', 'split', { band: s.id === band, lead: !s.heading }]} id={s.id} aria-labelledby={label}>
+      <div class="grid">
+        {s.heading && <div class="sec-head">{heading}</div>}
+        <div class="sec-text">
+          <Fragment set:html={s.html} />
+          {s.items.length > 0 && (
+            <ul class="rows" role="list">
+              {s.items.map((i) => (
+                <li class:list={['row', { bare: !i.figure }]}>
+                  {i.figure && <figure class:list={{ round: Math.abs(i.figure.ratio - 1) < 0.01 }} set:html={i.figure.html} />}
+                  <div>
+                    <Fragment set:html={i.heading} />
+                    <Fragment set:html={i.html} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
     </section>
   );

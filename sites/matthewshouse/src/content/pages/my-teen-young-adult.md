@@ -6,6 +6,8 @@ lede: "As a parent or caregiver, you want the best for your teen or young adult,
 actions:
   - label: "Register or Refer"
     href: /program-referral/
+photo: /photos/youth-fishing-trip.jpg
+photoAlt: "Three young people grin outdoors, one holding up a fish."
 ---
 ## Connect to programs, mentors, and community for young people ages 14–20
 

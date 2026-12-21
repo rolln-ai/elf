@@ -6,6 +6,8 @@ lede: "If you know a youth/young adult or family who could benefit from the enri
 actions:
   - label: "Register or Refer"
     href: /program-referral/
+photo: /photos/youth-group-movie-night.jpg
+photoAlt: "Five young people dressed up for a movie night pose in front of a dark backdrop."
 ---
 ## Help connect someone to The Matthews House
 

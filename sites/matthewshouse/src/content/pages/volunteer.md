@@ -12,6 +12,7 @@ actions:
     href: https://docs.google.com/forms/d/e/1FAIpQLSfLVnXAA0BEMiYhNaJFplmjUb09VdmiAz347vlIq39mYK0K7Q/viewform
   - label: "Contact Us"
     href: /contact/
+band: "internships"
 ---
 ## Volunteering at The Matthews House
 

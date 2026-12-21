@@ -1,7 +1,6 @@
 ---
 title: "Youth & Young Adult Programs"
 description: "Safe spaces, caring mentors, and new adventures. Our Northern Colorado youth programs help young people learn, explore, and gain confidence."
-kicker: "Programs, activities, and experiential education"
 lede: "At The Matthews House, we offer a wide range of activities designed to enrich the lives of children and young adults, fostering creativity, adventure, and personal growth. Our programs provide opportunities for fun, learning, and community building in a safe and supportive environment."
 photo: /photos/rock-climbing-group-cliff.jpg
 photoAlt: "Youth and leaders at the foot of a granite cliff, with one climber high on the wall."
@@ -10,6 +9,7 @@ actions:
     href: /program-referral/
 line: "youthPrograms"
 referral: true
+band: "experiential-education-program"
 ---
 ## Connect Up Program
 
@@ -47,17 +47,25 @@ Our Experiential Education Program offers a dynamic array of activities that enc
 
 ### Band/Music Practice
 
+![A band plays outdoors: a guitarist and two singers at microphones.](/photos/youth-band-outdoors.jpg)
+
 Opportunities for budding musicians to learn, practice, collaborate, and perform.
 
 ### Art
+
+![Clay sculptures of faces and creatures lined up on a shelf.](/photos/youth-clay-sculptures.jpg)
 
 Creative workshops that allow participants to explore various forms of artistic expression.
 
 ### Hiking and Camping
 
+![Three young people grin outdoors, one holding up a fish.](/photos/youth-fishing-trip.jpg)
+
 Outdoor adventures that promote physical fitness, environmental awareness, and self-reliance.
 
 ### Rock Climbing
+
+![A climber in a green helmet scales a rock face.](/photos/girl-climbing-rock.jpg)
 
 Indoor and outdoor climbing activities that build strength, confidence, and problem-solving skills.
 

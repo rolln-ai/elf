@@ -1,7 +1,6 @@
 ---
 title: "Planned Giving & Legacy Gifts"
 description: "A planned gift helps local youth and families for generations to come. Explore tax-smart options, life income gifts, and estate planning."
-kicker: "Ways to give"
 heading: "Leave a Legacy of Hope."
 lede: "There are many ways to support The Matthews House — and many of them create real financial benefits for you too. Find the giving option that fits your life."
 photo: /photos/ambassadors-couple.jpg
@@ -12,8 +11,11 @@ actions:
     href: pinned:donate
   - label: "Become a Business Member"
     href: /business-membership/
+band: "tax-credit-information"
 ---
 ## Your Values. Your Legacy.
+
+![Two supporters smile and hold an Ambassador of Hope sign at The Landing.](/photos/ambassadors-young-pair.jpg)
 
 A planned gift to The Matthews House is one of the most meaningful ways to ensure that youth and families in Northern Colorado have the support they need — not just today, but for generations to come.
 

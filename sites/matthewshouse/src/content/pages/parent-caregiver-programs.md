@@ -1,7 +1,6 @@
 ---
 title: "Parent & Caregiver Programs"
 description: "The Matthews House offers Northern Colorado parents and caregivers practical tools, education, connection, and help navigating local resources."
-kicker: "Programs designed to help your family thrive"
 lede: "At The Matthews House, we believe that strong families are the cornerstone of vibrant communities. Our Parent & Caregiver Programs are designed to support and empower parents and caregivers, providing them with the skills, resources, and confidence they need to nurture their families effectively."
 photo: /photos/parent-cafe-table.jpg
 photoAlt: "Parents talk around a table with a teal cloth at a Parent Café."
@@ -10,8 +9,11 @@ actions:
     href: /program-referral/
 line: "parents"
 referral: true
+band: "join-us"
 ---
 ## Parent Café
+
+![A low modern building with yellow umbrellas over picnic tables on its patio.](/photos/clc-genesis-project-building.jpg)
 
 Parent Café sessions are a welcoming, judgment-free space for parents and caregivers to connect, learn, and grow. Sessions focus on:
 

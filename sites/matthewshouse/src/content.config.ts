@@ -33,6 +33,8 @@ const pages = defineCollection({
     // Contacts: src/lib/lines.ts), and whether it shows the referral link.
     line: z.enum(['', 'youthPrograms', 'parents']).default(''),
     referral: z.boolean().default(false),
+    // The one section set on cream, by its heading's id (our-approach).
+    band: z.string().regex(/^[a-z0-9-]*$/, 'a section id like our-approach').default(''),
   }).strict().refine((p) => !p.photo || p.photoAlt, 'a photo needs a description'),
 });
 // A blog post. Its address is its file name, as on WordPress (/host-homes/).

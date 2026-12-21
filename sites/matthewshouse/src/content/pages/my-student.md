@@ -6,5 +6,7 @@ lede: "Teachers play a crucial role in supporting students facing diverse challe
 actions:
   - label: "Register or Refer"
     href: /program-referral/
+photo: /photos/youth-band-outdoors.jpg
+photoAlt: "A band plays outdoors: a guitarist and two singers at microphones."
 ---
 Our Experiential Education Program provides hands-on learning experiences to young people needing to expand their community and life skills through activities like music practice and rock climbing. By referring students to The Matthews House, teachers connect them with a comprehensive support network focused on their academic success and well-being.

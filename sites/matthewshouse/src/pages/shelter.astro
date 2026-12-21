@@ -13,15 +13,16 @@ import { facts } from '../lib/text';
 import { line, block } from '../lib/text';
 import { picture } from '../lib/photos';
 const where = 'settings/shelter.json';
-const alone = await picture({ src: s.alonePhoto, alt: s.aloneAlt, class: 'scene', sizes: '(max-width: 62rem) 90vw, 46vw', where });
-const believe = await picture({ src: s.believePhoto, alt: s.believeAlt, class: 'scene', sizes: '(max-width: 62rem) 90vw, 46vw', where });
+const alone = await picture({ src: s.alonePhoto, alt: s.aloneAlt, sizes: '(max-width: 62rem) 90vw, 46vw', where, cap: true });
+const quiet = await picture({ src: s.quotePhoto, alt: s.quoteAlt, sizes: '(max-width: 62rem) 90vw, 40vw', where, cap: true });
+const believe = await picture({ src: s.believePhoto, alt: s.believeAlt, sizes: '(max-width: 62rem) 90vw, 46vw', where, cap: true });
 const faq = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: s.faq.map((q) => ({ '@type': 'Question', name: q.heading, acceptedAnswer: { '@type': 'Answer', text: block(q.text, where).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() } })),
 };
 ---
 <Base title={s.title} description={facts(s.description, where)} ld={[faq]}>
-  <PageHead heading={s.heading} kicker={s.kicker} lede={s.lede} photo={s.photo} photoAlt={s.photoAlt} where={where}>
+  <PageHead heading={s.heading} lede={s.lede} photo={s.photo} photoAlt={s.photoAlt} where={where}>
     <p class="call-big"><a class="dial" href={shelterLine.voiceHref} aria-label={`Call ${site.shelter.name}, ${shelterLine.voice}`}><Go icon="phone" />{shelterLine.voice}</a></p>
     <p class="text-big"><a class="dial" href={shelterLine.textHref} aria-label={`Text ${site.shelter.name}, ${shelterLine.text}`}>{shelterLine.text}</a> {shelterLine.textNote}</p>
     <p class="note" set:html={line(s.note, where)} />
@@ -42,72 +43,101 @@ const faq = {
     </div>
   </section>
 
-  <div class="body">
-    <div class="grid">
-      <section class="feature" aria-labelledby="alone-h">
-        <Fragment set:html={alone} />
+  <!-- Below the Get help band, the home page's parts (design review D2, D9, and D16):
+       six-and-five story rows with the Landing's rooms, the heading beside its
+       words, services as two columns, steps and places as ruled rows. -->
+  <div class="body sections">
+    <section class="sec feature" aria-labelledby="alone-h">
+      <div class="grid">
+        <figure class="shot" set:html={alone} />
         <div class="copy">
           <h2 id="alone-h">{s.aloneHeading}</h2>
           <Fragment set:html={block(s.aloneText, where)} />
-          <p class="alone"><a class="link" href="/program-referral/">{s.referButton} <Go /></a></p>
+          <p class="alone"><Arrowed href="/program-referral/" label={s.referButton} /></p>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <figure class="pullquote">
-        <blockquote set:html={line(s.quoteText, where)} />
-        <figcaption>{s.quoteName}</figcaption>
-      </figure>
+    <section class="sec feature flip quote-row" aria-label="A young man on the day The Landing opened">
+      <div class="grid">
+        <figure class="shot" set:html={quiet} />
+        <figure class="copy pullquote">
+          <blockquote set:html={line(s.quoteText, where)} />
+          <figcaption>{s.quoteName}</figcaption>
+        </figure>
+      </div>
+    </section>
 
-      <section class="prose wide" aria-labelledby="services-h">
-        <p class="kicker">{s.servicesKicker}</p>
-        <h2 id="services-h">{s.servicesHeading}</h2>
-        <p>{s.servicesText}</p>
-      </section>
-      <ul class="services">
-        {s.services.map((x) => <li><h3>{x.heading}</h3><p>{x.text}</p></li>)}
-      </ul>
+    <section class="sec split band" aria-labelledby="services-h">
+      <div class="grid">
+        <div class="sec-head">
+          <p class="kicker">{s.servicesKicker}</p>
+          <h2 id="services-h">{s.servicesHeading}</h2>
+        </div>
+        <div class="sec-text">
+          <p>{s.servicesText}</p>
+          <ul class="services" role="list">
+            {s.services.map((x) => <li><h3>{x.heading}</h3><p>{x.text}</p></li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
 
-      <section class="prose" aria-labelledby="steps-h">
-        <h2 id="steps-h">{s.stepsHeading}</h2>
-        <p>{s.stepsText}</p>
-      </section>
-      <ol class="steps">
-        {s.steps.map((x) => <li><p class="step">{x.label}</p><h3>{x.heading}</h3><p set:html={line(x.text, where)} /></li>)}
-      </ol>
-      <p class="back"><a class="link" href="/program-referral/">{s.referButton} <Go /></a></p>
+    <section class="sec split" aria-labelledby="steps-h">
+      <div class="grid">
+        <div class="sec-head"><h2 id="steps-h">{s.stepsHeading}</h2></div>
+        <div class="sec-text">
+          <p>{s.stepsText}</p>
+          <ol class="rows steps" role="list">
+            {s.steps.map((x) => <li class="row"><p class="step">{x.label}</p><div><h3>{x.heading}</h3><p set:html={line(x.text, where)} /></div></li>)}
+          </ol>
+          <p class="alone"><Arrowed href="/program-referral/" label={s.referButton} /></p>
+        </div>
+      </div>
+    </section>
 
-      <section class="prose wide" aria-labelledby="where-h">
-        <h2 id="where-h">{s.locationsHeading}</h2>
-        <p class="alone"><a class="link" href="/contact/">{s.hoursLabel} <Go /></a></p>
-      </section>
-      <ul class="places">
-        {s.places.map((p, i) => (
-          <li>
-            <h3>{p.name}</h3>
-            <p class="kicker">{p.kind}</p>
-            <address>{i === 0 ? <a class="line" href={site.links.landingMap}>{p.address}</a> : p.address}</address>
-            {p.text && <p set:html={line(p.text, where)} />}
-          </li>
-        ))}
-      </ul>
+    <section class="sec split" aria-labelledby="where-h">
+      <div class="grid">
+        <div class="sec-head"><h2 id="where-h">{s.locationsHeading}</h2></div>
+        <div class="sec-text">
+          <ul class="rows places" role="list">
+            {s.places.map((p, i) => (
+              <li class="row">
+                <div class="place-name"><h3>{p.name}</h3><p class="kicker">{p.kind}</p></div>
+                <div>
+                  <address>{i === 0 ? <a class="line" href={site.links.landingMap}>{p.address}</a> : p.address}</address>
+                  {p.text && <p set:html={line(p.text, where)} />}
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p class="alone"><a class="link" href="/contact/">{s.hoursLabel} <Go /></a></p>
+        </div>
+      </div>
+    </section>
 
-      <section class="feature flip" aria-labelledby="believe-h">
-        <Fragment set:html={believe} />
+    <section class="sec feature" aria-labelledby="believe-h">
+      <div class="grid">
+        <figure class="shot" set:html={believe} />
         <div class="copy">
           <h2 id="believe-h">{s.believeHeading}</h2>
           <Fragment set:html={block(s.believeText, where)} />
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="faq" aria-labelledby="faq-h">
-        <h2 id="faq-h">{s.faqHeading}</h2>
-        {s.faq.map((q) => (
-          <details>
-            <summary>{q.heading}</summary>
-            <Fragment set:html={block(q.text, where)} />
-          </details>
-        ))}
-      </section>
-    </div>
+    <section class="sec split" aria-labelledby="faq-h">
+      <div class="grid">
+        <div class="sec-head"><h2 id="faq-h">{s.faqHeading}</h2></div>
+        <div class="sec-text faq">
+          {s.faq.map((q) => (
+            <details>
+              <summary>{q.heading}</summary>
+              <Fragment set:html={block(q.text, where)} />
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
   </div>
 </Base>

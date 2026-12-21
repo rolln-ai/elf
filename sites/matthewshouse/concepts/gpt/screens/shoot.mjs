@@ -55,6 +55,8 @@ async function check(page, width) {
       width: innerWidth, pageWidth: document.documentElement.scrollWidth,
       header: edges('header .grid'), heading: edges('h1'), room: edges('#shelter .scene'),
       programs: edges('.program-intro'), footer: edges('.office'),
+      dock: getComputedStyle(document.querySelector('.call-row')).position === 'fixed'
+        ? document.querySelector('.call-row').getBoundingClientRect().top : innerHeight,
       call: phone.bottom, schedule: document.querySelector('.helpline p').getBoundingClientRect().bottom,
       short: [...document.querySelectorAll('a, summary, button')].filter(el => el.checkVisibility()
         && el.getBoundingClientRect().height < 47.9).map(el => el.textContent.trim()),
@@ -62,16 +64,44 @@ async function check(page, width) {
         el.checkVisibility() && el.scrollWidth > el.clientWidth + 2).map(el => el.textContent.trim()),
     };
   });
-  console.log(layout);
+  console.log(width, 'grid', layout.header, 'heading', layout.heading, 'room', layout.room, 'call', Math.round(layout.call), 'note', Math.round(layout.schedule));
   assert.equal(layout.width, width);
   assert(layout.pageWidth <= width);
   assert.equal(layout.header[0], layout.heading[0]);
   for (const item of ['room', 'programs', 'footer']) assert.equal(layout.header[0], layout[item][0]);
   assert(layout.call <= page.viewportSize().height);
+  if (width <= 440 || width === 1440) assert(layout.schedule <= layout.dock, 'Shelter note outside first screen');
+  const overlap = await page.evaluate(() => {
+    const controls = [...document.querySelectorAll('.site-header a, .site-header button, .call-row a')]
+      .filter(el => el.checkVisibility()).map(el => el.getBoundingClientRect());
+    return controls.some((a, i) => controls.slice(i + 1).some(b =>
+      a.top < b.bottom && b.top < a.bottom && a.left < b.right && b.left < a.right));
+  });
+  assert(!overlap, 'Top actions overlapped');
   assert.deepEqual(layout.short, []);
   assert.deepEqual(layout.collisions, []);
   assert.equal(await page.locator('h1').count(), 1);
   assert.equal(await page.locator('img:not([alt])').count(), 0);
+}
+
+async function motion(page) {
+  // Sample the illustration, and confirm that its scroll timeline advances.
+  for (const selector of ['.coil', '.wheel']) {
+    const top = await page.locator(selector).evaluate(el => scrollY + el.getBoundingClientRect().top);
+    const states = [];
+    for (const point of [.7, .43, .22]) {
+      await page.evaluate(({ top, point }) => scrollTo(0, top - innerHeight * point), { top, point });
+      await settle(page);
+      states.push(await page.locator(selector).evaluate(el => {
+        const animation = el.getAnimations()[0];
+        return [animation?.effect.getComputedTiming().progress, getComputedStyle(el).transform, getComputedStyle(el).d];
+      }));
+    }
+    console.log(selector, states.map(([progress]) => progress));
+    assert(states.every(([progress]) => Number.isFinite(progress)));
+    assert(new Set(states.map(state => state.slice(1).join())).size > 1);
+  }
+  await page.evaluate(() => scrollTo(0, 0));
 }
 
 async function loadPage(page) {
@@ -97,7 +127,8 @@ try {
   browser = await chromium.launch();
   for (const [width, height, scale, label] of [
     [1440, 900, 1, 'desktop'], [390, 844, 2, 'mobile'], [1024, 900, 1], [768, 1024, 1],
-    [320, 740, 1], [1280, 800, 1],
+    [320, 740, 1], [1280, 800, 1], [375, 667, 1], [360, 640, 1],
+    [430, 932, 1], [992, 850, 1], [1185, 900, 1], [1920, 1080, 1],
   ]) {
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: scale,
       isMobile: width <= 704, hasTouch: width <= 704, reducedMotion: 'no-preference' });
@@ -112,6 +143,7 @@ try {
     await settle(page);
     await check(page, width);
     if (label) await shoot(page, label + '-first', false);
+    if (label) await motion(page);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await loadPage(page);
     assert.equal(await page.evaluate(() => document.getAnimations().length), 0);

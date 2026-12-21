@@ -163,8 +163,14 @@ async function run() {
     await mPage.waitForTimeout(250);
     await mPage.screenshot({ path: path.join(screensDir, "mobile-first.png"), fullPage: false });
 
-    const mobileAudit = await mPage.evaluate(() => {
+    const mobileAudit = await mPage.evaluate(async () => {
       const dock = document.querySelector(".phone-dock");
+      const atTop = Math.round(dock?.getBoundingClientRect().top || 0);
+      window.scrollTo({ top: 1400, behavior: "instant" });
+      await new Promise((r) => setTimeout(r, 80));
+      const atMid = Math.round(dock?.getBoundingClientRect().top || 0);
+      window.scrollTo({ top: 0, behavior: "instant" });
+      await new Promise((r) => setTimeout(r, 80));
       const dockRect = dock?.getBoundingClientRect();
       const dockLinks = [...document.querySelectorAll(".phone-dock a")].map((a) => ({
         text: a.innerText.replace(/\s+/g, " ").trim(),
@@ -178,9 +184,10 @@ async function run() {
         bodyFontSize: getComputedStyle(document.body).fontSize,
         overflow: document.documentElement.scrollWidth > window.innerWidth,
         heroMediaBottom: Math.round(heroMedia?.bottom || 0),
-        heroCopyTop: Math.round(heroCopy?.top || 0),
+        heroCopyBottom: Math.round(heroCopy?.bottom || 0),
         crisisBoxBottom: Math.round(crisisBox?.bottom || 0),
-        dockTop: Math.round(dockRect?.top || 0),
+        dockTopAtTop: atTop,
+        dockTopAtMid: atMid,
         dockHeight: Math.round(dockRect?.height || 0),
         dockLinks,
       };
@@ -188,10 +195,10 @@ async function run() {
     console.log("Mobile audit:", JSON.stringify(mobileAudit, null, 2));
     await mobileCtx.close();
 
-    // 4. Mobile full page (390 wide, deviceScaleFactor 2, reducedMotion: 'reduce')
+    // 4. Mobile full page (390 wide, full page, reducedMotion: 'reduce')
     const mobileFullCtx = await browser.newContext({
       viewport: { width: 390, height: 844 },
-      deviceScaleFactor: 2,
+      deviceScaleFactor: 1,
       hasTouch: true,
       isMobile: true,
       reducedMotion: "reduce",

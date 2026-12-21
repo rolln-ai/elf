@@ -40,8 +40,8 @@ Every color comes directly from The Matthews House's Elementor palette (`brief.m
 - **One shared 12-column grid** (`max-width: 1320px`, `40px` side padding, `24px` column gap on desktop; `28px` padding and single-column stacking below `1080px`; `20px` padding on `390px` phones) governs every section from the hero to the footer locations.
 - **No arbitrary insets or stair-step seams:** Every `.corner-frame` includes its `16px` (`12px` on phones) solid brand-color backing inside its column boundaries so the outer edge aligns flush to the 12-column grid lines, and the photo overlaps the backing seamlessly with zero gap.
 - **No stretched low-res photos:** The assigned lead photo (`summer-program-team-game.jpg`, 1000px wide) occupies 6 of 12 columns on desktop (~620px rendered width) so it stays crisp and sharp, and fills the container cleanly at `390px` on phones.
-- **Phone first screen (`390x844`):** Shows the hero photo first with zero text over faces, followed immediately by a solid Deep Navy copy panel holding the headline, The Landing's 24/7 number with `"Please call for an updated shelter schedule."`, and `Get help` + `Give a gift` links. The slim sticky phone dock stays anchored at the bottom at every scroll position with 48px+ tap targets.
-- **Concise homepage copy:** Visible body copy outside the header and footer stays around 390 words (well under the 450-word target) and uses zero JavaScript.
+- **Phone first screen (`390x844`):** Opens with the compact brand bar, a slim sticky Deep Navy crisis and giving bar (`24/7 Shelter 970-699-3886`, `Get help`, and the single solid orange `Donate` button, all 48px+ tap targets staying pinned to the top at every scroll position), the hero photo with zero text over faces, and a solid Deep Navy copy panel below holding the headline, `"Please call for an updated shelter schedule."`, and `Get help` + `Give a gift` links.
+- **Concise homepage copy:** Visible body copy outside the header and footer runs about 435 words (under the 450-word target) and uses zero JavaScript.
 
 ## Motion (CSS-only and reduced-motion behavior)
 

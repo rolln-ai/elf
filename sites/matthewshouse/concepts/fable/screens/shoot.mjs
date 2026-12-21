@@ -63,6 +63,10 @@ try {
         await new Promise((r) => setTimeout(r, 200));
       });
     }
+    if (s.full && s.mobile) {
+      // A fixed dock would be painted once, mid-page, in a single full-page capture. Park it at the foot of the page.
+      await page.addStyleTag({ content: 'body{position:relative}.dock{position:absolute !important;top:auto;bottom:0}' });
+    }
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     await page.screenshot({ path: path.join(here, `${s.name}.png`), fullPage: s.full });
     console.log(`${s.name}: ${s.width} wide, horizontal overflow ${overflow}px`);

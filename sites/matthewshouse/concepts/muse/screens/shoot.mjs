@@ -26,8 +26,8 @@ async function shoot(name, opts, full){
 }
 await shoot('desktop-first', { viewport:{width:1440,height:900} }, false);
 await shoot('desktop-full', { viewport:{width:1440,height:900} }, true);
-await shoot('mobile-first', { viewport:{width:390,height:844}, deviceScaleFactor:2, isMobile:true, hasTouch:true }, false);
-await shoot('mobile-full', { viewport:{width:390,height:844}, deviceScaleFactor:1, isMobile:true, hasTouch:true }, true);
+await shoot('mobile-first', { viewport:{width:390,height:844}, deviceScaleFactor:2, hasTouch:true }, false);
+await shoot('mobile-full', { viewport:{width:390,height:844}, deviceScaleFactor:1, hasTouch:true }, true);
 await browser.close();
 server.close();
 console.log('done');

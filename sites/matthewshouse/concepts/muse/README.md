@@ -49,7 +49,7 @@ Visible text above the footer contact block is about 410 words. Headings are the
 
 ## Photos used
 
-All from `sites/matthewshouse/docs/photos/`, copied into `assets/` as WebP near native width: `parent-cafe-table.jpg` (lead), `youth-band-outdoors.jpg`, `life-skills-cooking-class.jpg`, `landing-interior-006.jpg` (dining, for Housing), `landing-interior-102.jpg` (bedroom, beside the quote), and `starbucks-volunteers.jpg`. The color logo is `brand/logo-color.png`. Nobody is named, and no photo is captioned as a client, a shelter resident, or a storyteller. Alt text follows the site's own alt text where it gave one.
+All from `sites/matthewshouse/docs/photos/`, copied into `assets/` as WebP near native width: `parent-cafe-table.jpg` (lead), `youth-band-outdoors.jpg`, `life-skills-cooking-class.jpg`, `landing-interior-006.jpg` (dining, for Housing), `landing-interior-102.jpg` (bedroom, beside the quote), and `starbucks-volunteers.jpg`. The header mark is `brand/logo-tree-icon.png`, set beside the name in Fraunces so the wordmark stays legible at header size. Nobody is named, and no photo is captioned as a client, a shelter resident, or a storyteller. Alt text follows the site's own alt text where it gave one.
 
 ## Inner pages
 

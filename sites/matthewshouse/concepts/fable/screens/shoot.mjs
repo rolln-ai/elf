@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(path.join(process.cwd(), 'package.json'));
 const { chromium } = require('playwright');
+const sharp = require('sharp');
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
@@ -68,7 +69,10 @@ try {
       await page.addStyleTag({ content: 'body{position:relative}.dock{position:absolute !important;top:auto;bottom:0}' });
     }
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-    await page.screenshot({ path: path.join(here, `${s.name}.png`), fullPage: s.full });
+    const shot = await page.screenshot({ fullPage: s.full });
+    // Full pages are long: save them as 8-bit palette PNGs so the concept folder stays small.
+    const png = s.full ? sharp(shot).png({ palette: true, quality: 92, effort: 8 }) : sharp(shot).png({ compressionLevel: 9 });
+    await png.toFile(path.join(here, `${s.name}.png`));
     console.log(`${s.name}: ${s.width} wide, horizontal overflow ${overflow}px`);
     await ctx.close();
   }

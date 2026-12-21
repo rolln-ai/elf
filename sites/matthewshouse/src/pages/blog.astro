@@ -1,0 +1,30 @@
+---
+// The blog: one reading column, newest first. Six posts carry the date the old
+// blog index gave them; the rest never showed one, so they follow, by title.
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { line, brief } from '../lib/md';
+import { longDate } from '../lib/when';
+const where = 'src/pages/blog.astro';
+const posts = (await getCollection('posts')).sort((a, b) =>
+  a.data.date && b.data.date ? b.data.date.localeCompare(a.data.date)
+    : a.data.date ? -1 : b.data.date ? 1 : a.data.title.localeCompare(b.data.title));
+const description = 'Stay connected with The Matthews House. Explore impact stories and updates on youth and family programs in Northern Colorado.';
+---
+<Base title="Impact Stories & Updates" description={description}>
+  <PageHead heading="Blog" lede={description} where={where} />
+  <div class="body">
+    <div class="grid">
+      <ol class="post-list">
+        {posts.map((p) => (
+          <li>
+            {p.data.date && <time datetime={p.data.date}>{longDate(`${p.data.date}T12:00`)}</time>}
+            <h2><a href={`/${p.id}/`} set:html={line(p.data.title, `posts/${p.id}.md`)} /></h2>
+            <p>{p.data.description || brief(p.body ?? '')}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</Base>

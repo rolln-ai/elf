@@ -1,0 +1,40 @@
+---
+// Program Referral. The referral form (Community Care Link) stays on
+// thematthewshouse.org; this page links to it (link-hosts.json, "fixed") and
+// lists the programs with their numbers, then the four emergency numbers.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Emergency from '../components/Emergency.astro';
+import Go from '../components/Go.astro';
+import home from '../content/settings/home.json';
+import { getEntry } from 'astro:content';
+import { tel } from '../lib/site';
+import { fixedLink } from '../lib/links';
+const ids = ['youth-young-adult-programs', 'parent-caregiver-programs', 'housing', 'graduation-support'];
+const programs = await Promise.all(ids.map(async (id) => {
+  const e = await getEntry('pages', id);
+  if (!e) throw new Error(`program-referral.astro: src/content/pages/${id}.md is missing.`);
+  return { href: `/${id}/`, name: e.data.title, phone: e.data.phone ?? '' };
+}));
+---
+<Base title="Program Referral Form" description="Looking for support for yourself or someone you care about? Start here to connect with youth, young adult, and family programs in Northern Colorado.">
+  <PageHead heading="Program Referral" lede={home.programsText} where="src/pages/program-referral.astro">
+    <div class="routes"><a class="button" data-fixed="referral" href={fixedLink('referral', '/program-referral/')}>{home.programsLink.label} <Go /></a></div>
+  </PageHead>
+  <div class="body">
+    <div class="grid">
+      <section class="prose" aria-labelledby="programs-h">
+        <h2 id="programs-h">{home.programsHeading}</h2>
+        <ul class="program-list">
+          {programs.map((p) => (
+            <li>
+              <a class="link" href={p.href}>{p.name} <Go /></a>
+              {p.phone && <a class="dial tel" href={tel(p.phone)}><Go icon="phone" />{p.phone}</a>}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <Emergency />
+    </div>
+  </div>
+</Base>

@@ -75,7 +75,7 @@ for (const f of files) {
   const page = pageOf(f).replace(/^\/$|^\/index$/, '/');
   if (content.includes(CREDIT_MAIL)) bad.push(`${CREDIT_MAIL} is outside the preview note  ${where}`);
   for (const s of [...strayLinks(content, page), ...wrongSlots(content), ...wrongPlaced(content, page), ...wrongFixed(content, page)]) bad.push(`${s}  ${where}`);
-  if (/kindful|bloom\./i.test(html)) bad.push(`links the old Bloom donation page; Donate is pinned to Qgiv  ${where}`);
+  if (/kindful|https?:\/\/[^"\s]*bloom/i.test(html)) bad.push(`links the old Bloom donation page; Donate is pinned to Qgiv  ${where}`);
   if (/href="[^"]*(990|8879)[^"]*"/i.test(html)) bad.push(`links a tax filing  ${where}`);
   placed += content.split(`href="${pinned.donate}"`).length - 1;
   // Removal tests (security review S5): take each placed body link off this rendered page, in memory,

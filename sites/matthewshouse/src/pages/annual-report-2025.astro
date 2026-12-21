@@ -20,7 +20,7 @@ const nav = [...r.sections.map((s) => ({ id: s.id, label: s.kicker })), { id: 'f
     {r.sections.map((s) => (
       <section class="grid report-sec" id={s.id} aria-labelledby={`${s.id}-h`}>
         <header><p class="kicker">{s.kicker}</p><h2 id={`${s.id}-h`}>{s.heading}</h2></header>
-        <div class="content" set:html={block(s.text, where)} />
+        <div class="content" set:html={block(s.text, where).replace(/ id="/g, ` id="${s.id}-`)} />
       </section>
     ))}
     <section class="grid report-sec" id="financials" aria-labelledby="financials-h">

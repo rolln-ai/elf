@@ -1,4 +1,4 @@
-// How a date reads on the page. Times are written as Colorado Springs time
+// How a date reads on the page. Times are written as Fort Collins time
 // (2027-02-06T09:00), and formatted as they stand. For the browser, which
 // hides an event once it ends, each also gets its offset from UTC, worked out
 // for that day (Mountain Standard or Daylight Time).

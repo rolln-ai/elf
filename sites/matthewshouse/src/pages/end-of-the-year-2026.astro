@@ -1,0 +1,82 @@
+---
+// The end-of-year campaign, "The Next Stop": its words, dates, levels, and
+// stops as the campaign page gives them (Settings: End-of-year campaign), with
+// no running total and no countdown. The route runs stop by stop. The end date
+// lives in the CMS; the home page's link and callouts hide after it by
+// themselves (public/js/site.js), with no rebuild.
+import Base from '../layouts/Base.astro';
+import Go from '../components/Go.astro';
+import c from '../content/settings/campaign.json';
+import { site } from '../lib/site';
+import { block, line } from '../lib/text';
+import { to } from '../lib/links';
+import { getImage } from 'astro:assets';
+import mark from '../assets/brand/next-stop-campaign-mark.png';
+const where = 'settings/campaign.json';
+const markImg = await getImage({ src: mark, width: 640, format: 'webp', quality: 80 });
+const donate = site.links.donate;
+---
+<Base title={c.title} description={c.description}>
+  <section class="page-head campaign-head" aria-labelledby="page-title">
+    <div class="grid">
+      <div class="head-copy">
+        <p class="kicker">{c.kicker}</p>
+        <h1 id="page-title">{c.heading}</h1>
+        <p class="lede">{c.intro}</p>
+        <div class="routes">
+          <a class="button" href={donate}><Go icon="heart" />{c.button}</a>
+          <a class="link" href="#levels">{c.helpLabel} <Go /></a>
+        </div>
+      </div>
+      <img class="mark" src={markImg.src} width="320" height="320" alt="" />
+    </div>
+  </section>
+  <div class="body">
+    <div class="grid">
+      <section class="prose" aria-labelledby="journey-h">
+        <h2 id="journey-h">{c.journeyHeading}</h2>
+        <Fragment set:html={block(c.journeyText, where)} />
+      </section>
+
+      <section class="prose wide" id="levels" aria-labelledby="levels-h">
+        <h2 id="levels-h">{c.levelsHeading}</h2>
+      </section>
+      <ol class="levels">
+        {c.levels.map((l) => (
+          <li>
+            <p class="amount">{l.amount}</p>
+            <h3>{l.name}</h3>
+            <p>{l.text}</p>
+            {l.note && <p class="note">{l.note}</p>}
+          </li>
+        ))}
+      </ol>
+      <p class="back"><a class="button" href={donate}><Go icon="heart" />{c.button}</a></p>
+
+      <section class="prose wide" aria-labelledby="stops-h">
+        <h2 id="stops-h">{c.stopsHeading}</h2>
+      </section>
+      <ol class="route">
+        {c.stops.map((s) => (
+          <li>
+            <p class="when">{s.when}</p>
+            <h3>{s.heading}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+
+      <section class="prose" aria-labelledby="tax-h">
+        <h2 id="tax-h">{c.taxHeading}</h2>
+        <p set:html={line(c.taxText, where)} />
+        <p class="alone"><a class="link" href={to(c.taxLink, where)}>{c.taxLabel} <Go /></a></p>
+      </section>
+
+      <section class="prose" aria-labelledby="closing-h">
+        <h2 id="closing-h">{c.closingHeading}</h2>
+        <Fragment set:html={block(c.closingText, where)} />
+        <p><a class="button" href={donate}><Go icon="heart" />{c.button}</a></p>
+      </section>
+    </div>
+  </div>
+</Base>

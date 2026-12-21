@@ -75,6 +75,7 @@ address {display:flex; flex-direction:column; font-style:normal}
 .link, .dial {font-weight:700; line-height:1.25}
 .link:hover svg {stroke-width:3}
 .button {
+  display:inline-flex; align-items:center; min-height:48px;
   justify-content:center; gap:.45em;
   padding:.57em 1.22em;
   border:2px solid var(--navy);
@@ -404,6 +405,11 @@ footer .follow .link {margin-top:.75rem; text-decoration:underline}
 .route h3 {font:600 clamp(1.5rem, 2vw, 2rem)/1.15 var(--display); letter-spacing:-.03em; margin-block:.25rem .5rem}
 .route p {color:var(--body)}
 
+.campaign-head .head-copy {grid-column:1/8; display:grid; gap:1.5rem}
+.campaign-head .head-copy > * {max-width:none; grid-column:auto}
+.campaign-head .mark {grid-column:9/-1; width:min(100%, 20rem); justify-self:end}
+.levels .note {font-weight:700; color:var(--navy); margin-top:.75rem}
+
 /* Events */
 .events {grid-column:1/9; display:grid; gap:2rem}
 .events article {border-top:2px solid var(--navy); padding-top:1rem}
@@ -435,6 +441,8 @@ footer .follow .link {margin-top:.75rem; text-decoration:underline}
   .report-sec > header, .report-sec > .content {grid-column:1/-1}
   .report-sec > header {margin-bottom:1.5rem}
   .report-nav {position:static}
+  .campaign-head .head-copy {grid-column:1/-1; grid-row:2}
+  .campaign-head .mark {grid-column:1/-1; grid-row:1; justify-self:start; width:9rem}
   :root {--gutter:5.55vw}
   .site-header .grid {padding-block:.75rem}
   .brand {grid-column:1/4}
@@ -576,3 +584,27 @@ footer .follow .link {margin-top:.75rem; text-decoration:underline}
   .dock, .site-header nav, .actions, .receiver, .telephone {display:none}
   body {padding-bottom:0}
 }
+
+/* Contact, Program Referral, and Events: lists in the post list's rules */
+.places address {font-style:normal; display:grid; gap:.15rem; color:var(--body)}
+.places address .tel {font-weight:700; font-variant-numeric:tabular-nums}
+.body .emergency {grid-column:1/9}
+.body .emergency h2 {font-size:clamp(2rem, 3.4vw, 3.5rem); margin-bottom:.5rem}
+.body .emergency p, .body .emergency li {color:var(--body)}
+.prose + .places, .places + .emergency, .prose + .emergency {margin-top:clamp(2.5rem, 5vw, 4rem)}
+.program-list {list-style:none; padding:0 !important}
+.program-list li {border-top:2px solid var(--navy); padding-block:.75rem; display:flex; flex-wrap:wrap; gap:.5rem 2rem; align-items:center}
+.program-list li:last-child {border-bottom:2px solid var(--navy)}
+.program-list a {min-height:48px; display:inline-flex; align-items:center; gap:.5rem}
+.program-list .tel {font-variant-numeric:tabular-nums}
+.events {grid-column:1/9}
+.events article {border-top:2px solid var(--navy); padding-block:1.25rem}
+.events article:last-child {border-bottom:2px solid var(--navy)}
+.events h2 {font-size:clamp(1.5rem, 2.2vw, 2.25rem); letter-spacing:-.03em; margin-top:.25rem}
+.events p {color:var(--body); margin-top:.5rem}
+.events .date {font-weight:700; color:var(--navy); font-variant-numeric:tabular-nums}
+#no-events {grid-column:1/9}
+@media (max-width:61.999rem) { .events, #no-events, .body .emergency {grid-column:1/-1} }
+
+/* Contact: five places, three to a row on wide screens */
+@media (min-width:62rem) { .places.contact {grid-template-columns:repeat(3, minmax(0,1fr))} }

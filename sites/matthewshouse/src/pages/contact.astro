@@ -1,0 +1,45 @@
+---
+// Contact, in the old page's words: the five places with their numbers and
+// hours (the only page that gives hours, docs/build-task.md), and the four
+// emergency numbers. The contact form stays on thematthewshouse.org; this page
+// links to it (link-hosts.json, "fixed") and never posts anything itself.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Emergency from '../components/Emergency.astro';
+import Go from '../components/Go.astro';
+import { site, tel, sms, mail } from '../lib/site';
+import { fixedLink } from '../lib/links';
+const NUMBER = /\d{3}[.-]\d{3}[.-]\d{4}/;
+const parts = (line: string) => {
+  const m = NUMBER.exec(line);
+  if (!m) return { before: line, number: '', after: '', href: '' };
+  const after = line.slice(m.index + m[0].length);
+  return { before: line.slice(0, m.index), number: m[0], after, href: /^\s*\(text\)/.test(after) ? sms(m[0]) : tel(m[0]) };
+};
+---
+<Base title="Get In Touch With Us" description="Have a question or need support? Reach out about our youth services, shelter programs, education initiatives, and family support resources.">
+  <PageHead heading="Contact The Matthews House" where="src/pages/contact.astro" />
+  <div class="body">
+    <div class="grid">
+      <section class="prose" aria-labelledby="touch-h">
+        <h2 id="touch-h">Get In Touch</h2>
+        <p class="routes">
+          <a class="link" data-fixed="contact" href={fixedLink('contact', '/contact/')}>Message or Question <Go /></a>
+          <a class="link" href={mail(site.email)}>{site.email}</a>
+        </p>
+      </section>
+      <div class="places contact">
+        {site.locations.map((l) => (
+          <section aria-label={l.name}>
+            <h2>{l.name}</h2>
+            <address>
+              <span>{l.street}</span>
+              {l.lines.map((x) => { const p = parts(x); return <span>{p.before}{p.number && <a class="tel" href={p.href}>{p.number}</a>}{p.after}</span>; })}
+            </address>
+          </section>
+        ))}
+      </div>
+      <Emergency />
+    </div>
+  </div>
+</Base>

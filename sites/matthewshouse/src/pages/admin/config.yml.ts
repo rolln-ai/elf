@@ -42,7 +42,7 @@ const NAMES: Record<string, string> = {
   levels: 'Gift levels, word for word', amount: 'Amount', stops: 'Stops', when: 'When', storiesText: 'Stories', tax: 'Tax credit', closing: 'Closing',
   promise: 'Free, confidential line', refer: 'Referral link', facts: 'Quick facts', helping: 'Pages for helping someone else', alone: 'You don’t have to figure this out alone', referButton: 'Refer or Sign Up button: words',
   quote: 'Pull quote', services: 'Services', steps: 'How it works', places: 'Places', kind: 'What it is', address: 'Address', believe: 'We Believe in Your Full Potential', faq: 'Frequently asked questions',
-  administrative: 'Administrative Team', development: 'Development Team', board: 'Board of Directors', since: 'Serving TMH Since', partners: 'Our Partners',
+  administrative: 'Administrative Team', development: 'Development Team', board: 'Board of Directors', since: 'Serving TMH Since', partners: 'Our Partners', help: 'Link to the gift levels', journey: 'None of us get where we’re going alone',
   why: 'Why it matters', tiers: 'Membership tiers, word for word', members: 'Business members', talk: 'Ready to Get Rooted?', contacts: 'Development team contacts', role: 'Title',
   sections: 'Report sections', id: 'Link name (#section), lowercase with hyphens', financials: 'Financials', donations: '2025 donations', total: 'Total contributions', donors: 'Donors & Partners', lists: 'Donor and partner lists', names: 'Names',
 };
@@ -103,7 +103,7 @@ export const GET: APIRoute = async ({ site }) => {
   const link = (name: string, label: string): Field => ({ name, label, widget: 'list', required: false, collapsed: true, summary: '{{label}}', fields: [text('label', 'Words on the link'), text('href', LINK, { pattern: HREF }), maybe('note', 'Note after the link')] });
   const clock = { widget: 'datetime', format: 'YYYY-MM-DDTHH:mm', date_format: 'YYYY-MM-DD', time_format: 'HH:mm', picker_utc: false };
   const folder = { create: true, extension: 'md', format: 'frontmatter', slug: '{{slug}}', editor: { preview: false } };
-  const SETTING_LABELS: Record<string, string> = { site: 'Contacts, emergency numbers, locations and hours, and the footer', home: 'Home page', campaign: 'End-of-year campaign: dates, end date, levels, stops, and button', giving: 'Giving: planned giving, the tax credit, and the development contact', volunteer: 'Volunteer info', programs: 'Programs: ages, referral links, and contacts', shelter: 'The Landing Youth Shelter and Get help', about: 'About Us: the story, team headings, and partners', membership: 'Business Membership: tiers and contacts', report: 'Annual Report 2025: figures, stories, and donor lists', partners: 'Partners', membership: 'Business members and membership tiers', report: 'Annual Report 2025' };
+  const SETTING_LABELS: Record<string, string> = { site: 'Contacts, emergency numbers, locations and hours, and the footer', home: 'Home page', campaign: 'End-of-year campaign: dates, end date, levels, stops, and button', giving: 'Giving: planned giving, the tax credit, and the development contact', volunteer: 'Volunteer info', programs: 'Programs: ages, referral links, and contacts', shelter: 'The Landing Youth Shelter and Get help', about: 'About Us: the story, team headings, and partners', membership: 'Business Membership: tiers and contacts', report: 'Annual Report 2025: figures, stories, and donor lists' };
 
   const config = {
     backend: { name: 'github', repo, branch, base_url: base, auth_endpoint: 'api/auth' },

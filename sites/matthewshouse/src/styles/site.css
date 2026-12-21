@@ -693,6 +693,8 @@ li a.line, p a.line, address a.line {display:inline-flex; min-height:48px; align
 .sec-head h2, .sec.feature h2 {font-size:clamp(2rem, 3.2vw, 3.25rem); text-wrap:balance}
 .sec-text {grid-column:6/-1}
 .sec.lead .sec-text {grid-column:6/-1}
+/* A page whose only words have no heading reads on from the lede (My Student). */
+.sec.lead:only-child .sec-text {grid-column:1/8}
 .sec-text > * + *, .sec.feature .copy > * + * {margin-top:1.15em}
 .sec-text p, .sec-text li, .sec.feature .copy p, .sec.feature .copy li {color:var(--body)}
 .sec-text ul:not(.rows), .sec-text ol, .sec.feature .copy ul {padding-left:1.25em; max-width:32em}
@@ -726,7 +728,7 @@ li a.line, p a.line, address a.line {display:inline-flex; min-height:48px; align
   .sec.feature.flip .copy {grid-column:1/7}
 }
 @media (max-width: 61.999rem) {
-  .sec-head, .sec-text, .sec.lead .sec-text, .sec.feature .shot, .sec.feature .copy, .sec.feature.flip .shot, .sec.feature.flip .copy {grid-column:1/-1; grid-row:auto}
+  .sec-head, .sec-text, .sec.lead .sec-text, .sec.lead:only-child .sec-text, .sec.feature .shot, .sec.feature .copy, .sec.feature.flip .shot, .sec.feature.flip .copy {grid-column:1/-1; grid-row:auto}
   .sec.feature .shot {margin-bottom:1rem}
 }
 @media (max-width: 44rem) {
@@ -759,6 +761,7 @@ li a.line, p a.line, address a.line {display:inline-flex; min-height:48px; align
 .quote-row .pullquote figcaption {margin-top:1.25rem}
 .quote-row .shot img {aspect-ratio:1.16; object-fit:cover; object-position:50% 72%}
 .sec-text.faq {grid-column:6/-1}
+@media (max-width: 61.999rem) {.sec-text.faq {grid-column:1/-1}}
 .faq h2 + details, .sec-head + .faq {margin-top:0}
 @media (max-width: 44rem) {
   .sec-text .services {grid-template-columns:1fr}

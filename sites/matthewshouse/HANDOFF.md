@@ -31,39 +31,41 @@ node scripts/serve.mjs 41873   # serves the built site at http://localhost:41873
 
 | Check | What it guards | Last result |
 | --- | --- | --- |
-| `check-secrets` | No auto-login link, session token, key, Mailchimp or ad click id, or Facebook link wrapper in `docs/`, `src/`, or `public/` | 3,658 addresses in 304 files, none flagged |
+| `check-secrets` | No auto-login link, session token, key, Mailchimp or ad click id, Facebook link wrapper, or tax filing in `docs/`, `src/`, or `public/` (security review S2 and S4) | 3,679 addresses in 312 files, none flagged |
 | `contrast` | The color tokens on every ground: 4.5 to 1 for words, 3 to 1 for buttons and the focus ring. White never goes on yellow | 13 pairs pass |
 | `check-uploads` | Editors can upload images only, and no PDF is served from this site | 58 photos |
 | `check-pdfs` | Any PDF in `public/` must be reviewed and listed by SHA-256, and none may hold Form 990, Schedule B, or Form 8879-EO text. It tries itself on made-up filings first | No PDFs here; the self-test refuses 4 filings, an unlisted file, a moved file, and an unsigned approval |
-| `check-guards` | Hostile cases against the link rules, the text formatter, editor sign-in, and the release script. Donate and the volunteer sign-up can't be swapped, changed, or dropped, and a Form 990 or other tax filing is refused wherever it is written | 397 cases pass |
+| `check-guards` | Hostile cases against the link rules, the text formatter, editor sign-in, and the release script. Donate and the volunteer sign-up can't be swapped, changed, or dropped, and a Form 990 or other tax filing is refused wherever it is written | 484 cases pass |
 | `check-vendor` | The editor's files are the published Decap CMS 3.18.0, byte for byte | 98 files |
-| `check-words` | Every line of text against the saved copy of your site (`docs/crawl/`). A line that differs must be listed in `docs/words-ok.txt`, with its reason | 1,093 lines, 12 listed, 0 problems |
+| `check-words` | Every line of text against the saved copy of your site (`docs/crawl/`). A line that differs must be listed in `docs/words-ok.txt`, with its reason | 1,089 lines, 12 listed, 0 problems |
 | `check-paragraphs` | No sentence is split into two paragraphs | 60 files, 0 problems |
-| `og --check` | Share cards are present | 3 of 3 |
+| `og --check` | Share cards are present, and each post with a cover has its own card (design review D11) | 9 of 9 cards; 5 of 5 posts with a cover |
 | `check-map` | The URL map, the pages, and the routes agree | 80 rows: 54 kept, 3 redirected, 23 gone |
-| `check-links` | Every link on every built page. Every Donate goes to Qgiv, the open volunteer positions to InitLive, the header's Volunteer to `/volunteer/`. Every phone number is a `tel:` link. Every email link is one thematthewshouse.org mailbox. The three live-form links and three outside forms each sit on their own page. No link to an address that answers 410 | 1,658 internal links and 1,131 outside addresses on 55 pages, 68 Donate links, 0 problems |
+| `check-links` | Every link on every built page. Every Donate goes to Qgiv, the open volunteer positions to InitLive, the header's Volunteer to `/volunteer/`. Every phone number is a `tel:` link. Every email link is one thematthewshouse.org mailbox. The three live-form links and three outside forms each sit on their own page. The required Donate, volunteer, and form links each sit in their own section, and taking any one away fails (security review S5). No link to an address that answers 410 | 1,728 internal links and 1,193 outside addresses on 55 pages, 67 Donate links, 18 placed and required links each caught when taken away, 0 problems |
 | `copy-check` | No em dash, spaced en dash, or hyphen set as a dash, and Oxford commas. Your own sentences that keep a dash are listed in `docs/copy-check-ok.txt` | 55 pages, 0 findings |
 | `check-legal` | "EIN: 20-2894339" and the office address, phone, and email, word for word on every page | 55 pages, 0 problems |
-| `check-labels` | Every heading, link, and button is in your words, or listed with a reason in `docs/labels-ok.txt` | 2,477 labels, 0 problems |
+| `check-labels` | Every heading, link, and button is in your words, or listed with a reason in `docs/labels-ok.txt` | 2,598 labels, 0 problems |
 | `check-cms` | The editor has a field for everything in the content, and no other organization's name is in the output | 67 files, 0 problems |
-| `words` | The home page stays under 450 visible words | 438 (header 10, main 303, footer 125) |
+| `words` | The home page stays under 450 visible words | 443 (header 15, main 303, footer 125) |
 
 These run against the served copy in Chrome, through Playwright. `pnpm check:browser` runs them all:
 
 | Check | What it guards | Last result |
 | --- | --- | --- |
-| `check:motion` | The two motions, and nothing else: the receiver's cord on the home page's first screen, and the rotary phone's finger wheel in From Day One (home) and the /about-us/ story. Each follows the scroll to its end; with reduced motion both stand still | 130 checks pass |
-| `check:call` | The shelter phone and Get help are on screen and pressable at every scroll stop on every page, and Get help opens the shelter page at its help section | 2,210 stops on 54 pages at 320, 390, 768, and 1440 pass |
+| `check:motion` | The two motions, and nothing else: the receiver's cord on the home page's first screen, and the rotary phone's finger wheel in From Day One (home) and the /about-us/ story. Each follows the scroll to its end; with reduced motion, and in forced colors, both stand still | 142 checks pass |
+| `check:call` | The shelter phone and Get help are on screen and pressable at every scroll stop on every page. Nothing fixed or sticky covers the first screen's headline, number, or schedule note, a page's title, or a page's last words. Get help opens the shelter page at its help section (design review D1) | 4,338 stops on 54 pages at 320×568, 390×844, 768×1024, 1024×768, 1280×720, 1440×900, 1920×1080, and 640×360 at 200% pass |
 | `check:dates` | An event leaves `/events/` when it ends, Fort Collins time, with no rebuild, and "There are no upcoming events." takes its place. `?date=` works on the preview hosts only. The phone menu opens, closes on Escape, returns focus, and works with no script | 29 checks pass |
-| `check:faces` | No text touches a photo | 240 photo views on 54 pages pass |
-| `check:overlap` | Text reads against the real pixels behind it | 21,367 lines on 54 pages at 6 widths pass |
-| `check:edges` | Everything lines up on the twelve-column grid, never wider than 90rem | 4,774 items on 53 pages pass |
+| `check:faces` | No text touches a photo | 362 photo views on 54 pages at 4 widths pass |
+| `check:figures` | No strip of three or more big numbers | 106 page views at 1440 and 390 pass |
+| `check:sizes` | No photo is drawn wider than its file | 65 pictures in 106 page views pass |
+| `check:overlap` | Text reads against the real pixels behind it, with the dock and the sticky header where they really are at the top and end of each page | 27,027 lines on 54 pages at 6 widths pass |
+| `check:edges` | Everything lines up on the twelve-column grid, never wider than 90rem | 5,128 items on 53 pages pass |
 | `check:overflow` | Nothing runs off the page | 53 pages at 5 widths pass |
-| `check:type` | No text under 17 pixels on a phone, and no phone number broken across two lines | 1,661 numbers, 21,495 pieces of text pass |
-| `check:focus` | Every link and button shows the focus ring, is on screen, and is at least 48 pixels tall (links inside a sentence are exempt) | 4,199 stops on 54 pages at 390 and 1440 pass |
-| `check:headings` | Headings sit with their own words, one h1 per page, no skipped levels, and no paragraph wider than the 63ch measure | 2,004 headings on 53 pages pass |
-| `check:lines` | A link inside a sentence stays a word in the line, and an arrow stays beside its last word | 2,485 links and 675 arrows pass |
-| `check:modes` | Text still reads at AA with protanopia, deuteranopia, tritanopia, and no color; forced colors keep borders and the ring; more contrast edges every button | 294 text pairs on 16 pages pass |
+| `check:type` | No text under 17 pixels on a phone, and no phone number broken across two lines | 1,671 numbers, 21,305 pieces of text pass |
+| `check:focus` | Every link and button shows the focus ring, is on screen, and is at least 48 pixels tall (links inside a sentence are exempt) | 4,163 stops on 54 pages at 390 and 1440 pass |
+| `check:headings` | Headings sit with their own words, one h1 per page, no skipped levels, and no rendered line over 80 characters (design review D3) | 1,952 headings on 53 pages at 6 widths pass |
+| `check:lines` | A link inside a sentence stays a word in the line, an arrow stays beside its last word, and no row of three or more equal card columns (design review D2) | 2,310 links and 670 arrows pass |
+| `check:modes` | Text still reads at AA with protanopia, deuteranopia, tritanopia, and no color; forced colors keep borders and the ring; more contrast edges every button | 317 text pairs on 16 pages pass |
 | `check:axe` | axe-core accessibility rules | 0 violations on 54 pages at 390 and 1440 |
 | `check:redirects` | Every old address answers as the map says, live (`docs/redirect-check.md`) | 80 of 80 rows pass on December 21, 2026, with no chains: 54 at their exact path, 3 one-hop 301s, and 23 410s. 55 paths without their slash take one 308. All 139 answers carry `noindex, nofollow` |
 
@@ -206,6 +208,10 @@ Before you link either file again, open each copy and check it for:
 - contributor names and addresses (Schedule B).
 
 The public-inspection copy of a 990 should have none of these. If either file has them, take it down and ask your preparer for a public copy. Nobody on this project opened either file, and this preview does not link to, copy, or serve them. The build stops if a tax filing's address is written anywhere in this site's files (`scripts/check-secrets.mjs`).
+
+### Two Google files to check
+
+Your site linked a Giving Guide on Google Drive (from Ways to Give) and a Google Sheets resource list (from the Collaborative Community page). This site's files now keep only the host of each, with the address withheld, but the full addresses are still in earlier commits of this project's history. Nobody on this project opened either file. Open each one's sharing settings in Google Drive and limit them if they are wider than you mean (security review S2).
 
 ## Old links and redirects
 

@@ -23,7 +23,7 @@ let flip = true;
     flip = !flip;
     const f = s.figures[0];
     return (
-      <section class:list={['sec', 'feature', { flip, band: s.id === band }]} id={s.id} aria-labelledby={label}>
+      <section class:list={['sec', 'feature', { flip, band: !!band && s.id === band }]} id={s.id} aria-labelledby={label}>
         <div class="grid">
           <figure class="shot">
             <Fragment set:html={f.html} />
@@ -38,7 +38,7 @@ let flip = true;
     );
   }
   return (
-    <section class:list={['sec', 'split', { band: s.id === band, lead: !s.heading }]} id={s.id} aria-labelledby={label}>
+    <section class:list={['sec', 'split', { band: !!band && s.id === band, lead: !s.heading }]} id={s.id} aria-labelledby={label}>
       <div class="grid">
         {s.heading && <div class="sec-head">{heading}</div>}
         <div class="sec-text">

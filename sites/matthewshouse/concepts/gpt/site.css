@@ -61,13 +61,14 @@ address {display:flex; flex-direction:column; font-style:normal}
 .link:hover svg {stroke-width:3}
 .button {
   justify-content:center; gap:.45em;
-  padding:.63em 1.28em;
+  padding:.57em 1.22em;
+  border:2px solid var(--navy);
   border-radius:99px;
   background:var(--yellow); color:var(--navy);
   font-weight:730; line-height:1.35; text-decoration:none;
 }
 .button:hover svg {fill:currentColor}
-.button:hover {box-shadow:inset 0 0 0 2px currentColor}
+.button:hover {box-shadow:inset 0 0 0 1px currentColor}
 .skip {position:fixed; top:1rem; left:1rem; padding-inline:1.5rem; background:var(--paper); z-index:10; transform:translateY(-180%)}
 .skip:focus {transform:none}
 .site-header {position:relative; z-index:2; background:var(--paper); font-size:clamp(1.125rem, 1.32vw, 1.25rem); font-weight:620}
@@ -86,6 +87,8 @@ address {display:flex; flex-direction:column; font-style:normal}
 .team {
   width:100%;
   height:clamp(21rem, 32vw, 38rem);
+  max-width:118.75rem;
+  margin-inline:auto;
   object-fit:cover;
   object-position:50% 48%;
 }
@@ -96,7 +99,7 @@ address {display:flex; flex-direction:column; font-style:normal}
   background:var(--navy)
 }
 .welcome .grid {padding-block:clamp(3.5rem, 4.4vw, 5.5rem) clamp(4rem, 5.5vw, 6.75rem); align-items:center}
-h1 {grid-column:1/9; font-size:clamp(3rem, 4.85vw, 4.96rem); letter-spacing:-.036em; text-wrap:pretty}
+h1 {grid-column:1/9; font-size:clamp(3rem, 4.85vw, 4.96rem); letter-spacing:-.036em; line-height:1.075; text-wrap:balance}
 @media (min-width:62rem) { h1 span {display:block} }
 .helpline {grid-column:9/-1; position:relative; padding-top:clamp(4rem, 5.5vw, 6.25rem); align-self:center}
 .receiver {position:absolute; width:131%; height:auto; left:-1%; bottom:calc(100% - clamp(3.7rem, 4.7vw, 5.8rem)); overflow:visible; pointer-events:none}
@@ -105,10 +108,11 @@ h1 {grid-column:1/9; font-size:clamp(3rem, 4.85vw, 4.96rem); letter-spacing:-.03
 .number > span {text-decoration:underline; text-underline-offset:.12em; text-decoration-thickness:.06em}
 .number:hover > span {text-decoration-thickness:.1em}
 .number b {font-size:.54em; letter-spacing:0; font-weight:650; color:var(--paper)}
-.helpline p {font-size:1.125rem; line-height:1.35; margin-top:.3rem}
+.helpline p {font-size:1.1875rem; line-height:1.35; margin-top:.3rem}
 .scene {width:100%; object-fit:cover; border-radius:var(--round)}
 .feature .scene {grid-column:1/7; aspect-ratio:1.16}
 .feature .copy {grid-column:8/-1}
+#give .scene {object-position:50% 25%}
 .copy p, .programs p {margin-block:1.15em; color:var(--body)}
 .copy address {margin-block:1.25rem .75rem}
 .copy address a {line-height:1.25}
@@ -169,16 +173,16 @@ footer nav a:hover {text-decoration:underline}
 .preview .link {margin-left:auto}
 
 @media (max-width: 74rem) {
-  :root {--gutter:4vw}
+  :root {--gutter:4vw; --gap:3.25vw}
   .site-header nav, .actions {gap:2vw}
   .site-header nav {justify-content:start}
   .feature .scene {aspect-ratio:1.03}
-  .feature .copy {grid-column:7/-1; padding-left:var(--gap)}
+  .feature .copy {grid-column:7/-1}
   h1 {font-size:4.9vw}
   .helpline h2 {font-size:1.25rem}
   .number {font-size:2.85vw}
   .helpline p {max-width:28ch}
-  .directory:not(:has([open]))::after, .directory .scene {width:calc(50% - var(--gap) * 1.5)}
+  .directory:not(:has([open]))::after, .directory .scene {width:calc(50% - var(--gap) * .5)}
 }
 @media (max-width: 61.999rem) {
   :root {--gutter:5.55vw}
@@ -197,6 +201,8 @@ footer nav a:hover {text-decoration:underline}
   .number {font-size:3.75vw}
   .receiver {bottom:calc(100% - 2.5rem)}
   .feature .scene, .feature .copy, .story .copy, .program-intro, .directory {grid-column:1/-1; padding:0}
+  #give .scene {aspect-ratio:1.32; object-position:50% 22%}
+  .helpline p {font-size:1.125rem}
   .feature .scene {aspect-ratio:1.8; margin-bottom:2.6rem}
   .directory .scene {position:static; width:100%; height:auto; aspect-ratio:2; margin-bottom:1.6rem}
   .directory summary {font-size:1.9rem}
@@ -216,7 +222,7 @@ footer nav a:hover {text-decoration:underline}
   .actions .help {display:none}
   .menu {margin-inline:-.5rem -.7rem}
   .button {padding:.68em 1.15em}
-  .actions .button {padding:.55em 1em}
+  .actions .button {padding:.5em .9em}
   .actions .button svg {display:none}
   .site-header nav {flex-wrap:wrap; column-gap:2rem; row-gap:0}
   .site-header nav a {width:calc(50% - 1rem)}
@@ -230,6 +236,7 @@ footer nav a:hover {text-decoration:underline}
   .helpline h2 {font-size:1.25rem; line-height:1.2}
   .helpline p {max-width:26ch; margin-top:.5rem}
   .call-row {
+    border-top:2px solid var(--navy);
     display:flex;
     align-items:center;
     justify-content:space-between;
@@ -266,6 +273,11 @@ footer nav a:hover {text-decoration:underline}
   footer nav {font-size:1.125rem}
   footer nav a {line-height:1.2; padding-block:.4rem}
   .preview {margin-top:2rem}
+}
+@media (max-width: 44rem) and (max-height: 49rem) {
+  .team {height:min(72vw, 32svh); object-position:50% 41%}
+  .welcome .grid {padding-block:1.875rem 2.25rem; row-gap:1.6rem}
+  h1 {font-size:clamp(2rem, min(9.82vw,5.25svh),3.25rem)}
 }
 @media (max-width: 23.5rem) {
   .number {column-gap:0}

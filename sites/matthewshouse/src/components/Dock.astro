@@ -1,0 +1,17 @@
+---
+// The yellow phone dock, fixed to the bottom of every page at every width and
+// scroll position: the shelter line, its number, and Get help.
+// scripts/check-call.mjs holds it in reach at 390 by 844 on every page.
+import Go from './Go.astro';
+import { site, tel, HELP } from '../lib/site';
+---
+<aside class="dock" aria-label="Call or get help">
+  <div class="grid">
+    <a class="number" href={tel(site.shelter.phone)} aria-label={`Call ${site.shelter.name}, ${site.shelter.phone}, available 24/7`}>
+      <Go icon="phone" />
+      <b>{site.shelter.dockLabel}</b>
+      <span class="digits">{site.shelter.phone}</span>
+    </a>
+    <a class="dock-help link" href={HELP}>Get help <Go /></a>
+  </div>
+</aside>

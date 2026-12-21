@@ -1,0 +1,29 @@
+---
+// The concept's header: the logo, four links, Volunteer as a text link, Get
+// help as an underlined link, and Donate as the one yellow button. Below 62rem
+// the four links fold behind the menu button (public/js/site.js); without
+// scripts they stay in view.
+import { getImage } from 'astro:assets';
+import logo from '../assets/brand/logo.png';
+import Go from './Go.astro';
+import { site, nav, HELP } from '../lib/site';
+const path = Astro.url.pathname;
+const mark = await getImage({ src: logo, width: 395, format: 'webp' });
+const here = (l: { href: string; also: string[] }) => path === l.href || l.also.includes(path) || (l.href !== '/#programs' && path.startsWith(l.href) && l.href !== '/');
+---
+<header class="site-header">
+  <div class="grid">
+    <a class="brand" href="/" aria-label={`${site.name} home`}>
+      <img src={mark.src} alt={site.name} width="395" height="223" />
+    </a>
+    <nav aria-label="Main" id="navigation">
+      {nav.map((l) => <a href={l.href} aria-current={here(l) ? 'page' : undefined}>{l.label}</a>)}
+    </nav>
+    <div class="actions">
+      <a href="/volunteer/" aria-current={path === '/volunteer/' ? 'page' : undefined}>Volunteer</a>
+      <a class="help link" href={HELP}>Get help <Go /></a>
+      <a class="button" href={site.links.donate}><Go icon="heart" />Donate</a>
+      <button type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu" class="menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>

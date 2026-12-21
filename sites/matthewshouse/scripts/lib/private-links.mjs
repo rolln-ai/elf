@@ -55,6 +55,9 @@ export function mayNotKeep(href) {
   let u;
   try { u = new URL(href); } catch { return ''; }
   if (ownFile(href)) return "a file of the org's own at Google";
+  // A tax filing (a Form 990 and its e-file pages) can hold signatures, e-file PINs, and
+  // donors' names and addresses (Day 20; security review S4). Never kept, whoever hosts it.
+  if (/\.pdf$/i.test(u.pathname) && /990|8879|publicinspection|tax[-_ ]?(return|filing|document)/i.test(decodeURIComponent(u.pathname))) return 'a tax filing';
   if (personalPath(href)) return 'a file path in someone’s own OneDrive or SharePoint';
   if (meeting(href)) return 'an online meeting link';
   const parts = u.pathname.split('/').filter(Boolean).map((p) => { try { return decodeURIComponent(p); } catch { return p; } });
@@ -86,7 +89,7 @@ export const redact = (text) => text.replace(URLS, (href) => {
     if (/^l\.(facebook|instagram)\.com$/i.test(w.hostname) && w.pathname === '/l.php' && /^https?:\/\//i.test(w.searchParams.get('u') || '')) return redact(w.searchParams.get('u'));
   } catch { /* not an address after all */ }
   const keyless = href.replace(/([?&](?:amp;)?)([\w-]+)=([^&#]*)/g, (m, lead, name, value) => (QUERY_NAMES.test(name) && token(value) ? `${lead}${name}=REDACTED` : m)).replace(CLICK_VALUE, '$1REDACTED');
-  return mayNotKeep(keyless) ? (ownFile(href) ? '[redacted: board file]' : personalPath(href) ? '[redacted: personal file path]' : meeting(href) ? '[redacted: meeting link]' : '[redacted: sign-in link]') : keyless;
+  return mayNotKeep(keyless) ? (mayNotKeep(keyless) === 'a tax filing' ? '[withheld: tax filing, not linked or served]' : ownFile(href) ? '[redacted: board file]' : personalPath(href) ? '[redacted: personal file path]' : meeting(href) ? '[redacted: meeting link]' : '[redacted: sign-in link]') : keyless;
 });
 /** Everything the crawl may not keep, cut: the addresses above and the dial-in codes. */
 export const redactAll = (text) => redactCodes(redact(text));

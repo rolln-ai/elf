@@ -3,7 +3,8 @@
 // opens a private file on Google Drive, Docs, or Sheets (the rule came from
 // Day 17, where a board's finances were linked), a file's path in someone's own
 // OneDrive or SharePoint, or an online meeting link; or a labeled dial-in code
-// ("Access Code: ...") beside one (Day 18's security review, S2 and S3). The rule is in
+// ("Access Code: ...") beside one (Day 18's security review, S2 and S3), or a
+// tax filing such as a Form 990 (Day 21's security review, S4). The rule is in
 // scripts/lib/private-links.mjs, which the crawl uses too. Runs in "pnpm build".
 //   node scripts/check-secrets.mjs
 import assert from 'node:assert/strict';
@@ -31,6 +32,8 @@ for (const bad of [
   // A Mailchimp click id, even a short one, and a Maps key in a widget address.
   'https://case.example/news?mc_cid=abc123&mc_eid=def456', 'https://case.example/?MC_EID=x1', `https://maps.googleapis.com/maps/api/js?key=AIza${fake}`,
   // An ad click id, plain or inside a Facebook link wrapper, encoded once or twice (security review S6).
+  // A tax filing, wherever it is hosted (security review S4).
+  'https://case.example/wp-content/uploads/2026/10/2025_CASE_990E_PublicInspectionTaxDocuments.pdf', 'https://case.example/files/Form%20990%202024.pdf', 'https://case.example/8879-EO.pdf',
   'https://case.example/?fbclid=IwAR0abcDEF', 'https://l.facebook.com/l.php?u=http%3A%2F%2Fcase.example%2F%3Ffbclid%3DIwAR0abcDEF&h=AT0x',
   `https://l.facebook.com/l.php?u=${encodeURIComponent('https://case.example/go?u=' + encodeURIComponent('https://case.example/?gclid=Cj0abc'))}`, 'https://case.example/?msclkid=abc123',
 ]) assert.notEqual(mayNotKeep(bad), '', `the check should refuse ${bad}`);
@@ -40,6 +43,7 @@ for (const fine of [
   widget, `${widget}&key=REDACTED`,
   // A share link to one file names no folder, so it may stay.
   'https://example-my.sharepoint.com/:b:/p/someone/AbCdEfGh123?e=xyz', 'https://www.goto.com/', 'https://zoom.us/', 'https://www.webex.com/',
+  'https://example.org/990-main-st/', 'https://example.org/annual-report-2025.pdf',
 ]) assert.equal(mayNotKeep(fine), '', `the check should allow ${fine}`);
 
 // What the crawl saves goes through the same rule.
@@ -49,6 +53,7 @@ assert.equal(redact(`[Embed: ${widget}&key=${fake}&x=1]`), `[Embed: ${widget}&ke
 assert.equal(redact(`(https://case.example/auto-login/${fake})`), '([redacted: sign-in link])');
 assert.equal(redact(`See ${widget}.`), `See ${widget}.`);
 assert.equal(redact('Join at https://meet.goto.com/123456789 now'), 'Join at [redacted: meeting link] now');
+assert.equal(redact('"https://case.example/uploads/2023_PublicInspectionTaxDocuments.pdf"'), '"[withheld: tax filing, not linked or served]"');
 assert.equal(redact('"href": "https://l.facebook.com/l.php?u=http%3A%2F%2Fcase.example%2F%3Ffbclid%3DIwAR0abcDEF&h=AT0x"'), '"href": "http://case.example/?fbclid=REDACTED"');
 assert.equal(redact('https://case.example/?a=1&fbclid=IwAR0abc#top'), 'https://case.example/?a=1&fbclid=REDACTED#top');
 assert.equal(mayNotKeep('http://case.example/?fbclid=REDACTED'), '', 'a redacted click id is fine');
@@ -86,4 +91,4 @@ for (const root of ['docs', 'src', 'public']) {
   }
 }
 assert.deepEqual(found, [], `These may not be kept in docs/, src/, or public/. Put [redacted] in place of the address or code, or REDACTED in place of a key:\n${found.join('\n')}\n`);
-console.log(`check-secrets: ${links} addresses in ${files} files under docs/, src/, and public/, and none signs anyone in, carries a token, a key (a Google Maps key included), a Mailchimp or ad click id, or a Facebook link wrapper, opens a private file, names a personal file path, or joins a meeting; no dial-in code is kept`);
+console.log(`check-secrets: ${links} addresses in ${files} files under docs/, src/, and public/, and none signs anyone in, carries a token, a key (a Google Maps key included), a Mailchimp or ad click id, or a Facebook link wrapper, opens a private file, names a personal file path, joins a meeting, or is a tax filing; no dial-in code is kept`);

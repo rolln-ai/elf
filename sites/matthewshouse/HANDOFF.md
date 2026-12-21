@@ -165,6 +165,7 @@ Do these in order, before thematthewshouse.org points at this site.
 
 - **The editor's shell is public.** Anyone can open `/admin/` on the preview. Sign-in is off, both sign-in addresses answer 503, and nothing can be saved.
 - **Every answer from this site carries `noindex, nofollow`,** including the 404, the redirects, and the 410s.
+- **Two answers come from Vercel's edge, not from this site,** so they don't carry both robots directives. The `http://` address answers 308 to `https://` with no robots header, and the blocked source map (`/admin/decap/decap-cms.js.map`) answers 403 with `noindex` only. Neither serves a page or a file. Every answer the site itself gives carries both (security review S6).
 - **`?date=2026-12-10`** on a preview address shows the site as it would look that day, so you can watch the December Parent Café sessions appear and leave. It does nothing on your own domain.
 
 ## Forms, embeds, and outside links
@@ -185,7 +186,7 @@ Nothing on the preview posts anywhere, and nothing from another site is embedded
 | "Let's Talk!" chat pop-up | Not copied | Nothing to do |
 | Newsletter (Mailchimp, Elementor) | The footer's "Join our mailing list for updates & newsletters" links to your live home page, where the sign-up sits | A sign-up page you own, then its address under `fixed` |
 | Giving Guide | Not linked | Put it on a page you own if you want it back |
-| Form 990 (footer, Google Drive) | Not linked or mirrored anywhere | Nothing to do |
+| Form 990 (the footer's "View Our 990") | Not linked, mirrored, or served. The saved crawl keeps only the year and media id, with the note "withheld: tax filing, not linked or served" | Read the privacy notice below before you link it again |
 | Google Map (shelter) | A plain link to The Landing on Google Maps | Nothing to do |
 | Parent Café video (Gary Darling post) | A link to YouTube | Nothing to do |
 | Online store and Work With Us (Indeed) | Footer links, as on your site | Nothing to do |
@@ -193,6 +194,18 @@ Nothing on the preview posts anywhere, and nothing from another site is embedded
 | Analytics and trackers | None | Add your own analytics if you want them |
 
 No PDF is served from this site, and no tax filing is linked from it.
+
+### Privacy notice for The Matthews House
+
+thematthewshouse.org links its Form 990 filings. The footer's "View Our 990" link on every page opens a public-inspection PDF, and your media library holds the 2023 and 2025 public-inspection PDFs. (An earlier version of this handoff called the footer link a Google Drive link. The crawl shows it opening the 2025 PDF in your media library.)
+
+Before you link either file again, open each copy and check it for:
+
+- e-file authorization pages (Form 8879-EO);
+- e-file PINs and signatures;
+- contributor names and addresses (Schedule B).
+
+The public-inspection copy of a 990 should have none of these. If either file has them, take it down and ask your preparer for a public copy. Nobody on this project opened either file, and this preview does not link to, copy, or serve them. The build stops if a tax filing's address is written anywhere in this site's files (`scripts/check-secrets.mjs`).
 
 ## Old links and redirects
 
@@ -270,15 +283,21 @@ This site uses the 2025 annual report's figures, in sentences, with no counters.
 **The concept**
 
 - **Get help** is the help section of the shelter page (`/shelter/#get-help`): the four emergency numbers, then The Landing's facts, then the "I Want To Help" pages. The header's Get help and the dock both go there.
-- **The dock shows at every width,** not only on phones, so the shelter line is always one tap away.
+- **The shelter line has two homes (design review D1).** Below 62rem the yellow dock holds it at the bottom of the screen. From 62rem up the dock is gone and the header is sticky instead, with "Youth shelter line, 24/7" and 970-699-3886 beside Get help, in navy on paper, so nothing fixed sits over the first screen. Between 62rem and 84rem (992 to 1,343 px) the four page links fold behind the menu button, so the line, Volunteer, Get help, and Donate keep one row.
+- **The label** is "Youth shelter line, 24/7," which ties 24/7 to the phone line, as /contact/ does, not to the shelter, which /shelter/ says is sometimes closed.
+- **Every crisis number is one field** in Settings, Contacts (shelter voice, shelter text, youth programs, and parents and caregivers). Every label, call and text link, and repeated sentence is built from those four, and the build stops if one is missing, doubled, or out of the order your emergency menu uses. 911 is fixed in code.
 - **The footer is compact:** the office, the emergency numbers, two link lists, and Follow Us, to keep the home page under 450 words (438).
-- **Inner pages** use the home page's parts: a page head on paper (with a photo beside it where the page has one), story rows, and plain prose on the middle columns.
+- **Inner pages** use the concept's parts only (design review D2): each heading beside its words (heading in columns 1 to 4, words from column 6), six-and-five story rows with a photo, ruled rows for a section's items, and one section on cream per long page (the `band` field names it). Prose is capped at about 70 letters a line.
+- **Page labels** over titles stay only where they say something the title doesn't (D14): the campaign's "The Next Stop," "Business Membership Program," "I want to help" on the three audience pages, "Services we provide" on the shelter page, and the annual report's head and section names. The others were dropped.
+- **About Us** opens with its own title, "About Us," then the founder's story, then "Our team & board of directors" over the team and the board (D5).
+- **Business Membership's tiers** are one table, benefits down the side and tiers across. Where a benefit differs only in its number ("2 tables of 8," "1 table of 8") it is one row, and each cell gives that tier's own words. "Included" marks the same benefit in a tier's list; it is listed in `docs/labels-ok.txt`. On phones each tier is its own list, as on your page.
+- **The campaign** opens with an ambassador photo and shows Donate twice, in the head and at the foot.
 
 **Words**
 
 - **Your em dashes stay** inside your own sentences, each listed in `docs/copy-check-ok.txt`. Spaced en dashes and hyphens set as dashes were rewritten, each listed in `docs/copy-changes.md`.
 - **Counts** appear only in sentences, from the 2025 annual report, each listed in `docs/words-ok.txt`. Our Work's national statistics and undated impact numbers are cut. The volunteer page's counters are left out, because your page renders them as 0 without JavaScript.
-- **Labels with no source** on your site ("Youth shelter 24/7," "This page isn’t here.," and "This page is gone.") are in `docs/labels-ok.txt`, with a reason for each.
+- **Labels with no source** on your site ("Youth shelter line, 24/7," "This page isn’t here.," "This page is gone.," and the tier table’s "Included") are in `docs/labels-ok.txt`, with a reason for each.
 - **Event titles** use a colon where your calendar used a dash ("Parent Café: Spanish").
 
 **Pages and photos**
@@ -287,5 +306,6 @@ This site uses the 2025 annual report's figures, in sentences, with no counters.
 - **Staff photos** are described by name only. Board members are text only.
 - **Business Membership** lists members by name from the 2025 annual report, not as a logo grid.
 - **Three December Parent Café sessions** are in the editor as examples, all past by December 21, 2026, so `/events/` shows "There are no upcoming events." No future date was invented.
-- **Checks adapted from Day 20:** a few browser checks were written for the farm site's layout. Here they measure this site's own rules: the 63ch measure (not a fixed character count), the dock counted like the sticky header, and headings inside a list flagged only in written copy, since gift levels, campaign stops, and post lists head each item on purpose.
+- **Checks adapted from Day 20:** a few browser checks were written for the farm site's layout. Here they measure this site's own rules: no rendered line over 80 characters (counted letter by letter), the dock and the sticky header in the overlap check at the top and the end of each page, no row of three or more equal card columns, and headings inside a list flagged only in written copy, since gift levels, campaign stops, and post lists head each item on purpose.
+- **Required links are held by page and section** (security review S5): Donate and the volunteer link in the home page's giving block, both Our Work gift links, both Tax Credit Form links, and the others in `src/lib/link-hosts.json` under `required`. The build takes each one away in turn and must notice.
 - **Phones were emulated** in desktop Chrome at 320, 390, 768, and up. No physical phone was used.

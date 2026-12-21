@@ -46,7 +46,7 @@ const clean = (s) => s
 const WORD = /[\p{L}\p{N}]+(?:['.,/:@&-][\p{L}\p{N}]+)*/gu;
 const WEEKDAY = '(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day', MONTH = '(?:January|February|March|April|May|June|July|August|September|October|November|December)';
 // A dash between two times, dates, years, temperatures, weekdays, or months is a range, and reads "to".
-const RANGE = new RegExp(`(\\d(?:st|nd|rd|th|F)?(?:\\s?[ap]\\.?m\\.?)?)\\s?[–-]\\s?(?=\\d{1,2}(?:[:\\s]|[ap]m|st|nd|rd|th|F\\b|$)|\\d{4}\\b|present\\b|${MONTH}|${WEEKDAY})|\\b(${WEEKDAY})\\s?[–-]\\s?(?=${WEEKDAY})|\\b(${MONTH})\\s?[–-]\\s?(?=${MONTH})`, 'gi');
+const RANGE = new RegExp(`(\\d(?:st|nd|rd|th|F)?(?:\\s?[ap]\\.?m\\.?)?)\\s?[–-]\\s?(?=\\d{1,2}(?:[:\\s,.;)]|[ap]m|st|nd|rd|th|F\\b|$)|\\d{4}\\b|present\\b|${MONTH}|${WEEKDAY})|\\b(${WEEKDAY})\\s?[–-]\\s?(?=${WEEKDAY})|\\b(${MONTH})\\s?[–-]\\s?(?=${MONTH})`, 'gi');
 const split = (s) => {
   const t = clean(s).replace(/\s\|\s/g, ' ').replace(RANGE, '$1$2$3 to ').replace(/—|(^|\s)[–-]+(?=\s|$)|(?<=\D)–(?=\D)/g, ' ~ ');
   const out = [];

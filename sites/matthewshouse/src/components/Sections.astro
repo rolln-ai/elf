@@ -1,0 +1,31 @@
+---
+// A page's Markdown, section by section (src/lib/md.ts). A section with a photo
+// is a row of the grid, photo and copy side by side and alternating; a section
+// without one is prose in the reading measure.
+import { sections } from '../lib/md';
+interface Props { body: string; where: string }
+const { body, where } = Astro.props;
+const parts = await sections(body, where);
+let flip = false;
+---
+{parts.map((s) => {
+  if (!s.figures.length) return (
+    <section class="prose" id={s.id} aria-labelledby={s.heading ? `${s.id}-h` : undefined}>
+      {s.heading && <h2 id={`${s.id}-h`} set:html={s.heading} />}
+      <Fragment set:html={s.html} />
+    </section>
+  );
+  flip = !flip;
+  return (
+    <section class:list={['feature', { flip: !flip }]} id={s.id} aria-labelledby={s.heading ? `${s.id}-h` : undefined}>
+      <figure class="shot">
+        <Fragment set:html={s.figures[0].html} />
+        {s.figures[0].caption && <figcaption set:html={s.figures[0].caption} />}
+      </figure>
+      <div class="copy">
+        {s.heading && <h2 id={`${s.id}-h`} set:html={s.heading} />}
+        <Fragment set:html={s.html} />
+      </div>
+    </section>
+  );
+})}

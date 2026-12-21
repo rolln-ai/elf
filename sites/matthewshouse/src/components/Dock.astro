@@ -1,0 +1,19 @@
+---
+// The yellow phone dock, fixed to the bottom of the screen below 62rem, where
+// the header folds and loses Get help, as the concept drew it (design review
+// D1). From 62rem up the sticky header carries the same line. The number and
+// its label come from the crisis fields (src/lib/lines.ts).
+// scripts/check-call.mjs holds both in reach at every scroll stop on every page.
+import Go from './Go.astro';
+import { shelterLine, HELP } from '../lib/site';
+---
+<aside class="dock" aria-label="Call or get help">
+  <div class="grid">
+    <a class="number" href={shelterLine.voiceHref}>
+      <Go icon="phone" />
+      <span class="sr">Call </span><b>{shelterLine.label}</b>
+      <span class="digits">{shelterLine.voice}</span>
+    </a>
+    <a class="dock-help link" href={HELP}>Get help <Go /></a>
+  </div>
+</aside>

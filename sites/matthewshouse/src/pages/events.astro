@@ -1,0 +1,48 @@
+---
+// Events, from the CMS (src/content/events). Each event carries its end
+// (data-until, Fort Collins time), and public/js/site.js hides it once that
+// passes, with no rebuild; when none are left, the old site's own line,
+// "There are no upcoming events.", takes the list's place. Events that ended
+// in the last 60 days stay in the page, hidden, so ?date= on a preview host can
+// show them (scripts/check-dates.mjs). Older ones are left out of the build.
+// Under the empty state, three ways on, in the site's own labels (design review D15).
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Go from '../components/Go.astro';
+import { allEvents, nowStamp } from '../lib/events';
+import { fullDate, hours } from '../lib/when';
+import { block } from '../lib/text';
+import { to, fixedLink } from '../lib/links';
+import Arrowed from '../components/Arrowed.astro';
+const now = nowStamp();
+const cutoff = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 16);
+const events = (await allEvents()).filter((e) => e.end >= cutoff);
+const live = events.filter((e) => e.end >= now).length;
+---
+<Base title="Events" description="Upcoming events from The Matthews House in Fort Collins and Loveland, including Parent Café sessions for parents and caregivers.">
+  <PageHead heading="Events" where="src/pages/events.astro" />
+  <div class="body">
+    <div class="grid">
+      <div class="events" data-events data-none="#no-events" hidden={live === 0}>
+        {events.map((e) => (
+          <article lang={e.lang} data-until={e.end} hidden={e.end < now}>
+            <p class="date" lang="en"><time datetime={e.start}>{fullDate(e.start)}</time>, {hours(e.start, e.end)}</p>
+            <h2>{e.title}</h2>
+            {(e.place || e.address) && <p>{[e.place, e.address].filter(Boolean).join(', ')}</p>}
+            {e.summary && <p>{e.summary}</p>}
+            {e.body?.trim() && <Fragment set:html={block(e.body, `events/${e.id}.md`)} />}
+            {e.registration && <p><a class="link" href={to(e.registration.href, `events/${e.id}.md`)}>{e.registration.label} <Go /></a></p>}
+          </article>
+        ))}
+      </div>
+      <div id="no-events" class="prose" hidden={live > 0}>
+        <p>There are no upcoming events.</p>
+        <ul class="next" role="list">
+          <li><Arrowed href="/parent-caregiver-programs/" label="Parent & Caregiver Programs" /></li>
+          <li><Arrowed href="/blog/" label="News/Blog" /></li>
+          <li><a class="link wraps" data-fixed="newsletter" href={fixedLink('newsletter', '/events/')}>Join our mailing list for updates &amp; <span class="nb">newsletters <Go /></span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</Base>

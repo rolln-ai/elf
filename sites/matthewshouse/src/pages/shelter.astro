@@ -1,0 +1,143 @@
+---
+// The Landing Youth Shelter, and Get help (#get-help): the header's Get help and
+// the phone dock both land on the navy band with the four numbers. Every word
+// is The Matthews House's, from /shelter/ (Settings: The Landing Youth Shelter).
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Emergency from '../components/Emergency.astro';
+import Go from '../components/Go.astro';
+import Arrowed from '../components/Arrowed.astro';
+import s from '../content/settings/shelter.json';
+import { site, shelterLine } from '../lib/site';
+import { facts } from '../lib/text';
+import { line, block } from '../lib/text';
+import { picture } from '../lib/photos';
+const where = 'settings/shelter.json';
+const alone = await picture({ src: s.alonePhoto, alt: s.aloneAlt, sizes: '(max-width: 62rem) 90vw, 46vw', where, cap: true });
+const quiet = await picture({ src: s.quotePhoto, alt: s.quoteAlt, sizes: '(max-width: 62rem) 90vw, 40vw', where, cap: true });
+const believe = await picture({ src: s.believePhoto, alt: s.believeAlt, sizes: '(max-width: 62rem) 90vw, 46vw', where, cap: true });
+const faq = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: s.faq.map((q) => ({ '@type': 'Question', name: q.heading, acceptedAnswer: { '@type': 'Answer', text: block(q.text, where).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() } })),
+};
+---
+<Base title={s.title} description={facts(s.description, where)} ld={[faq]}>
+  <PageHead heading={s.heading} lede={s.lede} photo={s.photo} photoAlt={s.photoAlt} where={where}>
+    <p class="call-big"><a class="dial" href={shelterLine.voiceHref} aria-label={`Call ${site.shelter.name}, ${shelterLine.voice}`}><Go icon="phone" />{shelterLine.voice}</a></p>
+    <p class="text-big"><a class="dial" href={shelterLine.textHref} aria-label={`Text ${site.shelter.name}, ${shelterLine.text}`}>{shelterLine.text}</a> {shelterLine.textNote}</p>
+    <p class="note" set:html={line(s.note, where)} />
+    <p class="promise">{s.promise}</p>
+    <p class="alone"><Arrowed href="/program-referral/" label={s.referLabel} /></p>
+  </PageHead>
+
+  <section class="band navy help-band" id="get-help">
+    <div class="grid">
+      <Emergency text big />
+      <div class="facts">
+        <ul>{s.facts.map((f) => <li>{f}</li>)}</ul>
+        <div class="helping-links">
+          <h3 id="helping-h">{s.helpingHeading}</h3>
+          <ul class="helping">{s.helping.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Below the Get help band, the home page's parts (design review D2, D9, and D16):
+       six-and-five story rows with the Landing's rooms, the heading beside its
+       words, services as two columns, steps and places as ruled rows. -->
+  <div class="body sections">
+    <section class="sec feature" aria-labelledby="alone-h">
+      <div class="grid">
+        <figure class="shot" set:html={alone} />
+        <div class="copy">
+          <h2 id="alone-h">{s.aloneHeading}</h2>
+          <Fragment set:html={block(s.aloneText, where)} />
+          <p class="alone"><Arrowed href="/program-referral/" label={s.referButton} /></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec feature flip quote-row" aria-label="A young man on the day The Landing opened">
+      <div class="grid">
+        <figure class="shot" set:html={quiet} />
+        <figure class="copy pullquote">
+          <blockquote set:html={line(s.quoteText, where)} />
+          <figcaption>{s.quoteName}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec split band" aria-labelledby="services-h">
+      <div class="grid">
+        <div class="sec-head">
+          <p class="kicker">{s.servicesKicker}</p>
+          <h2 id="services-h">{s.servicesHeading}</h2>
+        </div>
+        <div class="sec-text">
+          <p>{s.servicesText}</p>
+          <ul class="services" role="list">
+            {s.services.map((x) => <li><h3>{x.heading}</h3><p>{x.text}</p></li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec split" aria-labelledby="steps-h">
+      <div class="grid">
+        <div class="sec-head"><h2 id="steps-h">{s.stepsHeading}</h2></div>
+        <div class="sec-text">
+          <p>{s.stepsText}</p>
+          <ol class="rows steps" role="list">
+            {s.steps.map((x) => <li class="row"><p class="step">{x.label}</p><div><h3>{x.heading}</h3><p set:html={line(x.text, where)} /></div></li>)}
+          </ol>
+          <p class="alone"><Arrowed href="/program-referral/" label={s.referButton} /></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec split" aria-labelledby="where-h">
+      <div class="grid">
+        <div class="sec-head"><h2 id="where-h">{s.locationsHeading}</h2></div>
+        <div class="sec-text">
+          <ul class="rows places" role="list">
+            {s.places.map((p, i) => (
+              <li class="row">
+                <div class="place-name"><h3>{p.name}</h3><p class="kicker">{p.kind}</p></div>
+                <div>
+                  <address>{i === 0 ? <a class="line" href={site.links.landingMap}>{p.address}</a> : p.address}</address>
+                  {p.text && <p set:html={line(p.text, where)} />}
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p class="alone"><a class="link" href="/contact/">{s.hoursLabel} <Go /></a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec feature" aria-labelledby="believe-h">
+      <div class="grid">
+        <figure class="shot" set:html={believe} />
+        <div class="copy">
+          <h2 id="believe-h">{s.believeHeading}</h2>
+          <Fragment set:html={block(s.believeText, where)} />
+        </div>
+      </div>
+    </section>
+
+    <section class="sec split" aria-labelledby="faq-h">
+      <div class="grid">
+        <div class="sec-head"><h2 id="faq-h">{s.faqHeading}</h2></div>
+        <div class="sec-text faq">
+          {s.faq.map((q) => (
+            <details>
+              <summary>{q.heading}</summary>
+              <Fragment set:html={block(q.text, where)} />
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>

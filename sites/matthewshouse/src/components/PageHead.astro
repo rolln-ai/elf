@@ -1,0 +1,37 @@
+---
+// An inner page's head: the heading, a line under it, and its links, on paper.
+// With a photo the copy takes six columns and the photo five, the home page's
+// rows; on phones the photo comes first.
+import Go from './Go.astro';
+import { line } from '../lib/md';
+import { picture } from '../lib/photos';
+import { to } from '../lib/links';
+interface Props { heading: string; lede?: string; kicker?: string; photo?: string; photoAlt?: string; position?: string; actions?: { label: string; href: string }[]; where: string }
+const { heading, lede = '', kicker, photo, photoAlt = '', position, actions = [], where } = Astro.props;
+const shot = photo ? await picture({ src: photo, alt: photoAlt, priority: true, pos: position, sizes: '(max-width: 62rem) 90vw, 40vw', where, cap: true }) : '';
+const links = actions.map((a, i) => { const href = to(a.href, where); return { ...a, href, main: i === 0 && /^https:\/\/secure\.qgiv\.com\//.test(href) }; });
+---
+<section class:list={['page-head', { 'with-shot': shot }]} aria-labelledby="page-title">
+  <div class="grid">
+    {shot ? (
+      <>
+        <div class="shot" set:html={shot} />
+        <div class="head-copy">
+          {kicker && <p class="kicker">{kicker}</p>}
+          <h1 id="page-title" set:html={line(heading, where)} />
+          {lede && <p class="lede" set:html={line(lede, where)} />}
+          {links.length > 0 && <div class="routes">{links.map((a) => a.main ? <a class="button" href={a.href}><Go icon="heart" />{a.label}</a> : <a class="link wraps" href={a.href}>{a.label.replace(/\s*\S+$/, '')} <span class="nb">{a.label.split(/\s+/).at(-1)} <Go /></span></a>)}</div>}
+          <slot />
+        </div>
+      </>
+    ) : (
+      <>
+        {kicker && <p class="kicker">{kicker}</p>}
+        <h1 id="page-title" set:html={line(heading, where)} />
+        {lede && <p class="lede" set:html={line(lede, where)} />}
+        {links.length > 0 && <div class="routes">{links.map((a) => a.main ? <a class="button" href={a.href}><Go icon="heart" />{a.label}</a> : <a class="link wraps" href={a.href}>{a.label.replace(/\s*\S+$/, '')} <span class="nb">{a.label.split(/\s+/).at(-1)} <Go /></span></a>)}</div>}
+        <slot />
+      </>
+    )}
+  </div>
+</section>

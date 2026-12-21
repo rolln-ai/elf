@@ -1,0 +1,36 @@
+---
+// The 404 and 410 pages: a plain heading, a line, the four numbers, and the
+// pages people most often look for. No photo or drawing here, so nothing can
+// cover the words.
+import Base from '../layouts/Base.astro';
+import Emergency from './Emergency.astro';
+import { site } from '../lib/site';
+interface Props { title: string; heading: string; text: string }
+const { title, heading, text } = Astro.props;
+---
+<Base title={title} description={text} noindex noCanonical>
+  <section class="page-head" aria-labelledby="page-title">
+    <div class="grid">
+      <h1 id="page-title">{heading}</h1>
+      <p class="lede">{text}</p>
+    </div>
+  </section>
+  <div class="body">
+    <div class="grid">
+      <nav class="prose lost" aria-label="Pages">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/shelter/">Shelter</a></li>
+          <li><a href="/youth-young-adult-programs/">Youth &amp; Young Adult Programs</a></li>
+          <li><a href="/parent-caregiver-programs/">Parent &amp; Caregiver Programs</a></li>
+          <li><a href="/housing/">Housing</a></li>
+          <li><a href="/about-us/">About Us</a></li>
+          <li><a href="/blog/">News/Blog</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href={site.links.donate}>Donate</a></li>
+        </ul>
+      </nav>
+      <Emergency />
+    </div>
+  </div>
+</Base>

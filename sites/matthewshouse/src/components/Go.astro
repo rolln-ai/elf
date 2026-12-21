@@ -1,0 +1,6 @@
+---
+// The concept's arrow after a link's words, or its heart before Donate.
+interface Props { icon?: 'arrow' | 'heart' | 'phone' }
+const { icon = 'arrow' } = Astro.props;
+---
+<svg aria-hidden="true"><use href={`#${icon}`} /></svg>

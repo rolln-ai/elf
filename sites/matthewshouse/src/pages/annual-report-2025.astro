@@ -1,0 +1,49 @@
+---
+// The 2025 annual report, laid out as a report: each section's name in the left
+// columns and its words to the right, the year's figures in sentences (never a
+// counter strip), the donations as a ledger, and the donor lists in columns.
+// Words and figures from /annual-report-2025/ (Settings: Annual Report 2025).
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import r from '../content/settings/report.json';
+import { block } from '../lib/text';
+import { slug } from '../lib/md';
+const where = 'settings/report.json';
+const nav = [...r.sections.map((s) => ({ id: s.id, label: s.kicker })), { id: 'financials', label: r.financialsHeading }, { id: 'donors-partners', label: r.donorsHeading }];
+---
+<Base title={r.title} description={r.description}>
+  <PageHead heading={r.heading} kicker={r.kicker} lede={r.lede} photo={r.photo} photoAlt={r.photoAlt} where={where} actions={[{ label: 'Donate', href: 'pinned:donate' }]} />
+  <nav class="report-nav" aria-label="Annual Report 2025">
+    <div class="grid"><ul>{nav.map((n) => <li><a href={`#${n.id}`}>{n.label}</a></li>)}</ul></div>
+  </nav>
+  <div class="body report">
+    {r.sections.map((s) => (
+      <section class="grid report-sec" id={s.id} aria-labelledby={`${s.id}-h`}>
+        <header><p class="kicker">{s.kicker}</p><h2 id={`${s.id}-h`}>{s.heading}</h2></header>
+        <div class="content" set:html={block(s.text, where).replace(/ id="/g, ` id="${s.id}-`)} />
+      </section>
+    ))}
+    <section class="grid report-sec" id="financials" aria-labelledby="financials-h">
+      <header><h2 id="financials-h">{r.financialsHeading}</h2><p>{r.financialsText}</p></header>
+      <div class="content ledger-one">
+        <h3>{r.donationsHeading}</h3>
+        <dl>
+          {r.donations.map((d) => <><dt>{d.label}</dt><dd>{d.amount}</dd></>)}
+          <dt class="total">{r.totalLabel}</dt><dd class="total">{r.total}</dd>
+        </dl>
+      </div>
+    </section>
+    <section class="grid report-sec" id="donors-partners" aria-labelledby="donors-partners-h">
+      <header><h2 id="donors-partners-h">{r.donorsHeading}</h2><p>{r.donorsText}</p></header>
+      <div class="content">
+        {r.lists.map((l) => (
+          <section aria-labelledby={`${slug(l.heading)}-h`}>
+            <h3 id={`${slug(l.heading)}-h`}>{l.heading}</h3>
+            <ul class="names">{l.names.map((n) => <li>{n}</li>)}</ul>
+          </section>
+        ))}
+      </div>
+    </section>
+    <div class="grid report-sec closing"><p class="content">{r.closing}</p></div>
+  </div>
+</Base>

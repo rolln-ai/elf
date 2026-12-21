@@ -1,0 +1,121 @@
+---
+// The home page, as GPT's concept "Keep in Touch" set it: the team under the
+// cottonwoods, the headline on navy, and the shelter line beside the receiver;
+// then A safe place to land, The Way We Help, From Day One on yellow beside
+// the rotary phone, and Together We Are Stronger. Every word is in the CMS
+// (Settings: Home page) and comes from the old site (docs/crawl).
+import Base from '../layouts/Base.astro';
+import Go from '../components/Go.astro';
+import Receiver from '../components/Receiver.astro';
+import Telephone from '../components/Telephone.astro';
+import home from '../content/settings/home.json';
+import campaign from '../content/settings/campaign.json';
+import { site, shelterLine, places, programLine } from '../lib/site';
+import { photo, picture } from '../lib/photos';
+import { getImage } from 'astro:assets';
+import { nowStamp } from '../lib/events';
+const where = 'settings/home.json';
+const wide = photo(home.heroPhoto, where);
+const close = photo(home.heroPhonePhoto, where);
+const widths = [800, 1200, 1500].filter((w) => w <= wide.width);
+const heroAvif = (await Promise.all(widths.map(async (w) => `${(await getImage({ src: wide, width: w, format: 'avif', quality: 52 })).src} ${w}w`))).join(', ');
+const heroWebp = (await Promise.all(widths.map(async (w) => `${(await getImage({ src: wide, width: w, format: 'webp', quality: 70 })).src} ${w}w`))).join(', ');
+const heroImg = await getImage({ src: wide, width: 1200, format: 'webp', quality: 70 });
+const closeAvif = await getImage({ src: close, width: close.width, format: 'avif', quality: 52 });
+const closeWebp = await getImage({ src: close, width: close.width, format: 'webp', quality: 70 });
+const shelterShot = await picture({ src: home.shelterPhoto, alt: home.shelterAlt, class: 'scene', sizes: '(max-width: 62rem) 90vw, 46vw', where });
+const giveShot = await picture({ src: home.givePhoto, alt: home.giveAlt, class: 'scene', sizes: '(max-width: 62rem) 90vw, 46vw', where });
+const programs = await Promise.all(home.programs.map(async (p) => ({ ...p, call: programLine(p.line, `${where}: programs`), shot: await picture({ src: p.photo, alt: p.photoAlt, class: 'scene', sizes: '(max-width: 62rem) 90vw, 38vw', where }) })));
+const empty = (await getImage({ src: photo(home.programs[0].photo, where), width: 1000, format: 'webp', quality: 70 })).src;
+const gift = campaign.levels[0];
+const live = nowStamp() <= campaign.end;
+---
+<Base title={home.title} description={home.description} home>
+  <div class="intro">
+    <picture>
+      <source media="(max-width: 44rem)" type="image/avif" srcset={closeAvif.src} />
+      <source media="(max-width: 44rem)" type="image/webp" srcset={closeWebp.src} />
+      <source type="image/avif" srcset={heroAvif} sizes="100vw" />
+      <img class="team" src={heroImg.src} srcset={heroWebp} sizes="100vw" width={wide.width} height={wide.height} alt={home.heroAlt} fetchpriority="high" />
+    </picture>
+    <div class="welcome">
+      <div class="grid">
+        <h1>{home.headingFirst} <span>{home.headingMiddle}</span> {home.headingLast}</h1>
+        <div class="helpline">
+          <Receiver />
+          <h2>{site.shelter.name}</h2>
+          <div class="call-row">
+            <a class="number" href={shelterLine.voiceHref}>
+              <span class="sr">Call {site.shelter.name}, </span><span>{shelterLine.voice}</span> <b>24/7</b>
+            </a>
+          </div>
+          <p>{site.shelter.schedule}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section class="grid feature space" id="shelter" aria-labelledby="shelter-h">
+    <Fragment set:html={shelterShot} />
+    <div class="copy">
+      <h2 id="shelter-h">{home.shelterHeading}</h2>
+      {home.shelterText.map((t) => <p>{t}</p>)}
+      <address>
+        <strong>The Landing</strong>
+        <a class="tel" href={shelterLine.voiceHref}>{shelterLine.voice}</a>
+        <a href={site.links.landingMap}>{places[1].street}</a>
+      </address>
+      <a class="link" href={home.shelterLink.href}>{home.shelterLink.label} <Go /></a>
+    </div>
+  </section>
+  <section class="programs space" id="programs" aria-labelledby="programs-h">
+    <div class="grid">
+      <div class="program-intro">
+        <h2 id="programs-h">{home.programsHeading}</h2>
+        <p>{home.programsText}</p>
+        <a class="link" href={home.programsLink.href}>{home.programsLink.label} <Go /></a>
+      </div>
+      <div class="directory" style={`--empty:url("${empty}")`}>
+        {programs.map((p, i) => (
+          <details open={i === 0 ? true : undefined} name="program">
+            <summary>{p.name}</summary>
+            <Fragment set:html={p.shot} />
+            <p>{p.text}</p>
+            <div class="routes">
+              <a class="link" href={p.href}>{p.name} <Go /></a>
+              {p.call && <a class="dial tel" href={p.call.href}><Go icon="phone" />{p.call.number}</a>}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section id="story" class="story space" aria-labelledby="story-h">
+    <div class="grid">
+      <div class="copy">
+        <h2 id="story-h">{home.storyHeading}</h2>
+        <p>{home.storyText}</p>
+        <figure>
+          <blockquote>{home.storyQuote}</blockquote>
+          <figcaption>{home.storyQuoteName}</figcaption>
+        </figure>
+        <a class="link" href={home.storyLink.href}>{home.storyLink.label} <Go /></a>
+      </div>
+      <Telephone />
+    </div>
+  </section>
+  <section class="grid feature space" id="give" aria-labelledby="give-h">
+    <Fragment set:html={giveShot} />
+    <div class="copy">
+      <h2 id="give-h">{home.giveHeading}</h2>
+      <dl class="gift" data-until={campaign.end} hidden={live ? undefined : true}>
+        <dt>{gift.amount} {gift.name}</dt>
+        <dd>{gift.text}</dd>
+      </dl>
+      <div class="routes">
+        <a class="button" href={site.links.donate}><Go icon="heart" />Donate</a>
+        <a class="link" href="/end-of-the-year-2026/" data-until={campaign.end} hidden={live ? undefined : true}>{campaign.linkLabel} <Go /></a>
+      </div>
+      <a class="link" href={site.links.volunteer}>{home.volunteerLabel} <Go /></a>
+    </div>
+  </section>
+</Base>

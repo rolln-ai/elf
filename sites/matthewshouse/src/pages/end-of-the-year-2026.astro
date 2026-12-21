@@ -1,0 +1,91 @@
+---
+// The end-of-year campaign, "The Next Stop": its words, dates, levels, and
+// stops as the campaign page gives them (Settings: End-of-year campaign), with
+// no running total and no countdown. Built from the concept's parts (design
+// review D7): a six-and-five head with supporters, the levels as ruled rows
+// (amount and name beside the organization's sentence), the stops as a plain
+// dated list, and Donate once in the head and once at the foot. The end date
+// lives in the CMS; the home page's link and callouts hide after it by
+// themselves (public/js/site.js), with no rebuild.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Go from '../components/Go.astro';
+import Arrowed from '../components/Arrowed.astro';
+import c from '../content/settings/campaign.json';
+import { site } from '../lib/site';
+import { block, line } from '../lib/text';
+import { to } from '../lib/links';
+const where = 'settings/campaign.json';
+const donate = site.links.donate;
+---
+<Base title={c.title} description={c.description}>
+  <PageHead heading={c.heading} kicker={c.kicker} lede={c.intro} photo={c.photo} photoAlt={c.photoAlt} position={c.position} where={where} actions={[{ label: c.button, href: 'pinned:donate' }]}>
+    <p class="alone"><Arrowed href="#levels" label={c.helpLabel} /></p>
+  </PageHead>
+  <div class="body sections">
+    <section class="sec split" aria-labelledby="journey-h">
+      <div class="grid">
+        <div class="sec-head"><h2 id="journey-h">{c.journeyHeading}</h2></div>
+        <div class="sec-text"><Fragment set:html={block(c.journeyText, where)} /></div>
+      </div>
+    </section>
+
+    <section class="sec split band" id="levels" aria-labelledby="levels-h">
+      <div class="grid">
+        <div class="sec-head"><h2 id="levels-h">{c.levelsHeading}</h2></div>
+        <div class="sec-text">
+          <ol class="rows levels" role="list">
+            {c.levels.map((l) => (
+              <li class="row">
+                <h3><span class="amount">{l.amount}</span> {l.name}</h3>
+                <div>
+                  <p>{l.text}</p>
+                  {l.note && <p class="note">{l.note}</p>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec split" aria-labelledby="stops-h">
+      <div class="grid">
+        <div class="sec-head"><h2 id="stops-h">{c.stopsHeading}</h2></div>
+        <div class="sec-text">
+          <ol class="rows stops" role="list">
+            {c.stops.map((s) => (
+              <li class="row">
+                <p class="when">{s.when}</p>
+                <div>
+                  <h3>{s.heading}</h3>
+                  <p>{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec split" aria-labelledby="tax-h">
+      <div class="grid">
+        <div class="sec-head"><h2 id="tax-h">{c.taxHeading}</h2></div>
+        <div class="sec-text">
+          <p set:html={line(c.taxText, where)} />
+          <p class="alone"><Arrowed href={to(c.taxLink, where)} label={c.taxLabel} /></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec split" aria-labelledby="closing-h">
+      <div class="grid">
+        <div class="sec-head"><h2 id="closing-h">{c.closingHeading}</h2></div>
+        <div class="sec-text">
+          <Fragment set:html={block(c.closingText, where)} />
+          <p><a class="button" href={donate}><Go icon="heart" />{c.button}</a></p>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>

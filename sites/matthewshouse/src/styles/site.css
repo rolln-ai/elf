@@ -324,24 +324,32 @@ footer .follow .link {margin-top:.75rem; text-decoration:underline}
 .faq details ul {padding-left:1.25em}
 
 /* About us: the team, as a directory, and the board as text */
-.people {grid-column:1/-1; display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); column-gap:var(--gap); row-gap:2.5rem}
-.people > h2 {grid-column:1/-1}
-.person {grid-column:span 4; display:grid; grid-template-columns:5.5rem minmax(0,1fr); gap:1rem; align-items:start}
-.person img {width:5.5rem; height:5.5rem; border-radius:50%; object-fit:cover}
-.person.text-only {grid-template-columns:1fr}
-.person h3 {margin:0; font:600 1.5rem/1.15 var(--display); letter-spacing:-.025em}
+/* About Us: the team on a fixed three-column grid with 160px photos, a paper
+   circle with initials where a photo is missing, and the board as a plain
+   two-column list on the same grid (design review D13). */
+.team-all {row-gap:clamp(2.5rem, 4vw, 4rem); align-items:start}
+.team-all > h2 {grid-column:1/-1}
+.people, .board {grid-column:1/-1; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); column-gap:var(--gap); row-gap:2.5rem; align-items:start}
+.people > h3, .board > h3 {grid-column:1/-1; font:600 clamp(1.75rem, 2.4vw, 2.5rem)/1.1 var(--display); letter-spacing:-.03em; border-top:2px solid var(--navy); padding-top:1rem}
+.person {display:grid; gap:1rem; align-content:start}
+.person img, .person .initials {width:10rem; height:10rem; border-radius:50%; object-fit:cover}
+.person .initials {display:grid; place-items:center; background:var(--paper); border:2px solid var(--navy); font:600 3rem/1 var(--display); color:var(--navy); letter-spacing:-.02em}
+.person h4, .board h4 {margin:0; font:600 1.5rem/1.15 var(--display); letter-spacing:-.025em}
 .person p {color:var(--body); font-size:1.125rem}
-.person a {min-height:48px; display:inline-flex}
+.person a.email {min-height:48px; display:inline-block; padding-block:.7rem; line-height:1.25; overflow-wrap:normal}
 .person > div {min-width:0}
-.person a, .prose a, .reading a {overflow-wrap:anywhere}
+.prose a, .reading a {overflow-wrap:anywhere}
 .prose, .reading {overflow-wrap:break-word}
-.board {grid-column:1/-1; display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); column-gap:var(--gap); row-gap:2rem}
-.board > h2 {grid-column:1/-1}
-.board .member {grid-column:span 6; border-top:2px solid var(--navy); padding-top:1rem}
-.board .member.short {grid-column:span 3}
-.board h3 {font:600 1.5rem/1.15 var(--display); letter-spacing:-.025em; margin:0}
+.board .members {grid-column:1/-1; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); column-gap:var(--gap); row-gap:2rem; list-style:none; padding:0}
+.board .member {border-top:1px solid var(--body); padding-top:1rem}
 .board .role {font-weight:700; color:var(--body)}
 .board .member p {color:var(--body); margin-top:.5rem; font-size:1.125rem}
+.partners {align-items:start; margin-top:clamp(3rem, 6vw, 6rem)}
+/* About Us, the story (D5): the phone sits at the top of the band beside the
+   heading, and stays in view while the story is read. */
+.story.space {padding-block:clamp(3rem, 5vw, 5.5rem) var(--space)}
+.story .grid {align-items:start}
+@media (min-width:62rem) { .story .telephone {position:sticky; top:calc(var(--head, 0px) + 2rem)} }
 
 /* The annual report: a ledger */
 .ledger {grid-column:1/-1; display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); column-gap:var(--gap); row-gap:2rem}
@@ -421,7 +429,6 @@ footer .follow .link {margin-top:.75rem; text-decoration:underline}
   .helpline .number {font-size:2.85vw}
   .helpline p {max-width:28ch}
   .directory:not(:has([open]))::after, .directory .scene {width:calc(50% - var(--gap) * .5)}
-  .person {grid-column:span 6}
   .reading, .post-list {grid-column:1/11}
 }
 @media (max-width: 61.999rem) {
@@ -458,7 +465,6 @@ footer .follow .link {margin-top:.75rem; text-decoration:underline}
   .page-head.with-shot .head-copy {grid-column:1/-1; grid-row:2}
   .services, .steps {grid-template-columns:1fr 1fr}
   .ledger > section {grid-column:1/-1}
-  .board .member, .board .member.short {grid-column:span 6}
 }
 @media (max-width: 44rem) {
   :root {--gutter:max(1.25rem, 6.15vw); --gap:.4rem; --dock:calc(5.2rem + env(safe-area-inset-bottom))}
@@ -502,8 +508,6 @@ footer .follow .link {margin-top:.75rem; text-decoration:underline}
   footer nav {font-size:1.125rem; grid-column:1/-1}
   footer nav a {line-height:1.2; padding-block:.4rem}
   .services, .steps {grid-template-columns:1fr}
-  .person {grid-column:1/-1}
-  .board .member, .board .member.short {grid-column:1/-1}
   .prose h2, .band h2, .copy h2.small {font-size:clamp(2rem, 8.4vw, 2.75rem)}
   .page-head h1 {font-size:clamp(2.25rem, 10vw, 3.25rem)}
 }
@@ -593,9 +597,7 @@ footer .follow .link {margin-top:.75rem; text-decoration:underline}
 
 /* Phones: three people to a row is too tight below 62rem, and the tax credit
    tables stack, each row's label over its three amounts */
-@media (max-width:61.999rem) { .person {grid-column:span 6} }
 @media (max-width:40rem) {
-  .person {grid-column:1/-1}
   .prose table, .prose thead, .prose tbody {display:block}
   .prose tr {display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); column-gap:.75rem; border-bottom:1px solid var(--body); padding-block:.6rem}
   .prose th, .prose td {border:0; padding:0}
@@ -790,4 +792,15 @@ li a.line, p a.line, address a.line {display:inline-flex; min-height:48px; align
 .rows.stops h3 {margin:0 0 .4rem; font:600 clamp(1.375rem, 1.8vw, 1.75rem)/1.15 var(--display); letter-spacing:-.03em}
 @media (max-width: 44rem) {
   .sec-text .rows.levels .row, .sec-text .rows.stops .row {grid-template-columns:1fr; row-gap:.5rem}
+}
+
+@media (max-width: 61.999rem) {
+  .people, .board {grid-template-columns:repeat(2, minmax(0,1fr))}
+  .partners .sec-head, .partners .sec-text {grid-column:1/-1}
+}
+@media (max-width: 44rem) {
+  .people, .board, .board .members {grid-template-columns:1fr}
+  .person {grid-template-columns:7rem minmax(0,1fr); align-items:start}
+  .person img, .person .initials {width:7rem; height:7rem}
+  .person .initials {font-size:2.25rem}
 }

@@ -1,13 +1,16 @@
 ---
-// About Us: the founder story on yellow beside the rotary phone (its finger
-// wheel turns as the story comes into view, the page's one motion), the team as
-// a directory, the board as text with no portraits, and the partners. Words
+// About Us: the page's own title, the founder story on yellow with the rotary
+// phone beside its heading (its finger wheel turns as the story comes into
+// view, the page's one motion), then "Our team & board of directors" over the
+// team on a fixed three-column grid, the board as a plain two-column list with
+// no portraits, and the partners (design review D5 and D13). Words
 // from /about-us/ (Settings: About Us; Team and board).
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Telephone from '../components/Telephone.astro';
 import Go from '../components/Go.astro';
+import Arrowed from '../components/Arrowed.astro';
 import a from '../content/settings/about.json';
 import { mail } from '../lib/site';
 import { block } from '../lib/text';
@@ -19,11 +22,15 @@ const groups = (['administrative', 'development', 'programs'] as const).map((g) 
   id: g, heading: a[`${g}Heading`],
   people: everyone.filter((p) => p.data.group === g),
 }));
-const staff = await Promise.all(groups.map(async (g) => ({ ...g, people: await Promise.all(g.people.map(async (p) => ({ ...p.data, shot: p.data.photo ? await picture({ src: p.data.photo, alt: p.data.photoAlt ?? '', sizes: '88px', max: 240, where: `team/${p.id}.md` }) : '' }))) })));
+const staff = await Promise.all(groups.map(async (g) => ({ ...g, people: await Promise.all(g.people.map(async (p) => ({ ...p.data, shot: p.data.photo ? await picture({ src: p.data.photo, alt: p.data.photoAlt ?? '', sizes: '160px', max: 480, where: `team/${p.id}.md` }) : '' }))) })));
 const board = everyone.filter((p) => p.data.group === 'board');
+// A name's initials, for the paper circle where a photo is missing (D13).
+const initials = (name: string) => name.replace(/,.*$/, '').split(/\s+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join('').slice(0, 2);
+// An email address breaks only at its "@" (D13).
+const halves = (email: string) => { const i = email.indexOf('@'); return [email.slice(0, i + 1), email.slice(i + 1)]; };
 ---
 <Base title={a.title} description={a.description}>
-  <PageHead heading={a.heading} kicker={a.kicker} where={where} />
+  <PageHead heading={a.title} where={where} />
 
   <section id="story" class="story space" aria-labelledby="story-h">
     <div class="grid">
@@ -37,18 +44,19 @@ const board = everyone.filter((p) => p.data.group === 'board');
   </section>
 
   <div class="body space-top">
-    <div class="grid">
+    <section class="grid team-all" aria-labelledby="team-h">
+      <h2 id="team-h">{a.heading}</h2>
       {staff.map((g) => (
         <section class="people" aria-labelledby={`${g.id}-h`}>
-          <h2 id={`${g.id}-h`}>{g.heading}</h2>
+          <h3 id={`${g.id}-h`}>{g.heading}</h3>
           {g.people.map((p) => (
-            <article class:list={['person', { 'text-only': !p.shot }]}>
-              {p.shot && <Fragment set:html={p.shot} />}
+            <article class="person">
+              {p.shot ? <Fragment set:html={p.shot} /> : <span class="initials" aria-hidden="true">{initials(p.name)}</span>}
               <div>
-                <h3>{p.name}</h3>
+                <h4>{p.name}</h4>
                 <p>{p.role}</p>
                 {p.since && <p>{a.sinceLabel} {p.since}</p>}
-                {p.email && <a href={mail(p.email)}>{p.email}</a>}
+                {p.email && <a class="email" href={mail(p.email)}><span class="nb">{halves(p.email)[0]}</span><wbr /><span class="nb">{halves(p.email)[1]}</span></a>}
               </div>
             </article>
           ))}
@@ -56,21 +64,25 @@ const board = everyone.filter((p) => p.data.group === 'board');
       ))}
 
       <section class="board" aria-labelledby="board-h">
-        <h2 id="board-h">{a.boardHeading}</h2>
-        {board.map((p) => (
-          <article class:list={['member', { short: !p.body?.trim() }]}>
-            <h3>{p.data.name}</h3>
-            {p.data.role && <p class="role">{p.data.role}</p>}
-            {p.body?.trim() && <Fragment set:html={block(p.body, `team/${p.id}.md`)} />}
-          </article>
-        ))}
+        <h3 id="board-h">{a.boardHeading}</h3>
+        <ul class="members" role="list">
+          {board.map((p) => (
+            <li class="member">
+              <h4>{p.data.name}</h4>
+              {p.data.role && <p class="role">{p.data.role}</p>}
+              {p.body?.trim() && <Fragment set:html={block(p.body, `team/${p.id}.md`)} />}
+            </li>
+          ))}
+        </ul>
       </section>
+    </section>
 
-      <section class="prose" id="partners" aria-labelledby="partners-h">
-        <h2 id="partners-h">{a.partnersHeading}</h2>
+    <section class="grid partners" id="partners" aria-labelledby="partners-h">
+      <div class="sec-head"><h2 id="partners-h">{a.partnersHeading}</h2></div>
+      <div class="sec-text">
         <Fragment set:html={block(a.partnersText, where)} />
-        <p class="alone"><a class="link" href={to(a.partnersLink, where)}>{a.partnersLabel} <Go /></a></p>
-      </section>
-    </div>
+        <p class="alone"><Arrowed href={to(a.partnersLink, where)} label={a.partnersLabel} /></p>
+      </div>
+    </section>
   </div>
 </Base>

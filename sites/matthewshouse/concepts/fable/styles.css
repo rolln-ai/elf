@@ -1,0 +1,419 @@
+/* The Matthews House, Day 21 concept "Shoulder to Shoulder" (fable).
+   One container, one 12-column grid, one motion (ranks of people close up as they scroll in). */
+
+@font-face {
+  font-family: "Besley";
+  src: url("fonts/besley-latin-var.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Franklin";
+  src: url("fonts/libre-franklin-latin-var.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Franklin";
+  src: url("fonts/libre-franklin-latin-italic-var.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* Role tokens: one color, one job. Contrast pairs are listed in README.md. */
+  --hope: #FACA47;   /* the field people stand on (first screen, giving) and phone numbers on night */
+  --night: #152C3F;  /* the help channel (header, dock, help panel, The Landing) and all text on light grounds */
+  --paper: #F2EEDC;  /* the reading ground, and text on night */
+  --slate: #324D62;  /* quiet text on light grounds, and the footer ground */
+  --give: #F25C05;   /* Donate, and nothing else */
+  --ink: #121212;    /* text on --give */
+  --leaf: #B4B500;   /* the logo green: small marks on night only */
+  --white: #FFFFFF;  /* text on slate */
+
+  --display: "Besley", Georgia, "Times New Roman", serif;
+  --text: "Libre Franklin", "Franklin Gothic Medium", Arial, sans-serif;
+
+  --pad: clamp(20px, 5vw, 72px);
+  --gap: clamp(12px, 1.667vw, 24px);
+  --max: 1296px;
+  --section: clamp(72px, 11vw, 160px);
+  --body: clamp(1.125rem, 0.95rem + 0.5vw, 1.25rem); /* 18 px on phones, 20 px on desktop */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 104px;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--night);
+  font-family: var(--text);
+  font-size: var(--body);
+  line-height: 1.55;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, figure, blockquote { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 4px; }
+:focus-visible { outline: 3px solid var(--night); outline-offset: 3px; border-radius: 4px; }
+.night :focus-visible, .foot :focus-visible { outline-color: var(--hope); }
+
+.skip {
+  position: absolute; left: 12px; top: -80px; z-index: 100;
+  padding: 14px 20px; background: var(--hope); color: var(--night); font-weight: 700;
+}
+.skip:focus { top: 12px; }
+
+/* The one grid. Every section's content sits on these twelve columns. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  box-sizing: content-box;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+.grid > * { grid-column: 1 / -1; }
+
+.h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 1.2rem + 4.6vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  overflow-wrap: normal;
+}
+.say {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1.375rem, 1.05rem + 1.3vw, 2rem);
+  line-height: 1.3;
+  max-width: 34ch;
+}
+
+/* Buttons: one solid per block. Orange is Donate and only Donate. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 26px;
+  border: 2px solid transparent; border-radius: 12px;
+  font-family: var(--text); font-weight: 700; font-size: 1.125rem; line-height: 1.1;
+  text-decoration: none; white-space: nowrap;
+}
+.btn--give { background: var(--give); color: var(--ink); border-color: var(--night); }
+.btn--give:hover { background: #FF7A2E; }
+.btn--line { border-color: currentColor; color: inherit; }
+.btn--line:hover { background: var(--paper); color: var(--night); border-color: var(--paper); }
+.btn--help { background: var(--night); color: var(--white); }
+.btn--help:hover { background: var(--slate); }
+.btn--call { background: var(--hope); color: var(--night); }
+.btn--call:hover { background: var(--paper); }
+
+/* ---------- Header ---------- */
+.night { background: var(--night); color: var(--paper); }
+.top { position: sticky; top: 0; z-index: 20; }
+.top__in {
+  display: flex; align-items: center; gap: clamp(14px, 2vw, 28px);
+  box-sizing: content-box; max-width: var(--max); margin-inline: auto;
+  padding: 12px var(--pad); min-height: 52px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 12px; min-height: 48px;
+  font-family: var(--display); font-weight: 600; font-size: 1.25rem; line-height: 1.1;
+  text-decoration: none; white-space: nowrap;
+}
+.brand img { width: 79px; height: 36px; }
+.top__nav { margin-left: auto; }
+.top__nav ul { display: flex; gap: clamp(14px, 1.8vw, 26px); }
+.top__nav a {
+  display: inline-flex; align-items: center; min-height: 48px;
+  font-weight: 600; font-size: 1.0625rem;
+}
+.top__acts { display: flex; align-items: center; gap: 14px; }
+.top__call {
+  display: inline-flex; align-items: baseline; gap: 10px; min-height: 48px; padding-block: 12px;
+  text-decoration: none; white-space: nowrap; font-size: 1.0625rem;
+}
+.top__call b { color: var(--hope); font-size: 1.1875rem; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.top__call:hover b { text-decoration-thickness: 4px; }
+.top .btn { min-height: 48px; padding-inline: 20px; }
+.wide-only { display: none; }
+@media (min-width: 1360px) { .wide-only { display: block; } }
+
+/* ---------- Dock (phones and tablets): the number stays one tap away ---------- */
+.dock { display: none; }
+@media (max-width: 999px) {
+  .top { position: static; }
+  .top__acts { display: none; }
+  .brand { font-size: 1.125rem; }
+  .brand img { width: 66px; height: 30px; }
+  body { padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+  html { scroll-padding-top: 16px; }
+  .dock {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch; gap: 8px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    border-top: 2px solid var(--paper);
+  }
+  .dock__call {
+    display: flex; flex-direction: column; justify-content: center; min-height: 56px;
+    text-decoration: none; line-height: 1.2;
+  }
+  .dock__call span { font-size: 0.9375rem; font-weight: 600; }
+  .dock__call b { color: var(--hope); font-size: 1.1875rem; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; white-space: nowrap; }
+  .dock .btn { min-height: 56px; padding-inline: 8px; font-size: 1.0625rem; }
+}
+@media (min-width: 600px) and (max-width: 999px) {
+  .dock { grid-template-columns: 1fr auto auto; padding-inline: var(--pad); gap: 14px; }
+  .dock .btn { padding-inline: 28px; }
+}
+
+/* ---------- First screen ---------- */
+.hero { background: var(--hope); padding-top: clamp(24px, 3vw, 44px); }
+.hero__h { font-family: var(--display); font-weight: 800; overflow-wrap: normal; }
+.hero__a, .hero__b { display: block; }
+.hero__a {
+  font-weight: 500;
+  font-size: clamp(1.3125rem, 0.9rem + 1.9vw, 2.375rem);
+  line-height: 1.2;
+  color: var(--slate);
+}
+.hero__b {
+  margin-top: 0.12em;
+  font-size: clamp(2.375rem, 0.6rem + 7vw, 6.5rem);
+  line-height: 1;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+.hero__lede { max-width: 62ch; margin-top: clamp(16px, 1.6vw, 24px); font-size: clamp(1.125rem, 0.95rem + 0.6vw, 1.375rem); line-height: 1.5; }
+.hero__photo, .help { margin-top: clamp(28px, 3vw, 44px); }
+.hero__photo img { width: 100%; height: 100%; aspect-ratio: 880 / 500; object-fit: cover; object-position: 50% 12%; }
+
+.help { padding: clamp(24px, 2.4vw, 36px); display: flex; flex-direction: column; }
+.help__say { font-family: var(--display); font-weight: 500; font-size: clamp(1.3125rem, 1rem + 0.9vw, 1.75rem); line-height: 1.28; }
+.help__who { margin-top: auto; padding-top: 24px; font-weight: 600; }
+.help__num { font-family: var(--display); font-weight: 800; font-size: clamp(2.125rem, 1.4rem + 1.9vw, 3rem); line-height: 1.15; letter-spacing: -0.01em; }
+.help__num a { display: inline-block; padding-block: 4px; color: var(--hope); text-decoration-thickness: 3px; white-space: nowrap; }
+.help__note { margin-top: 2px; }
+.help__more { margin-top: 18px; }
+.help__more a { display: inline-block; padding-block: 12px; font-weight: 600; }
+
+@media (min-width: 1000px) {
+  .hero__grid > .hero__h { grid-column: 1 / -1; }
+  .hero__grid > .hero__lede { grid-column: 1 / 9; }
+  /* The photo and the help panel stand shoulder to shoulder: the photo runs through the gutter to column 9's line. */
+  .hero__grid > .hero__photo { grid-column: 1 / 9; margin-right: calc(var(--gap) * -1); }
+  .hero__grid > .help { grid-column: 9 / -1; }
+}
+@media (max-width: 999px) {
+  /* Phones: photo first, then the words on solid color. No text over faces. */
+  .hero { padding-top: 0; }
+  .hero__grid > * { margin-inline: calc(var(--pad) * -1); }
+  .hero__photo { order: 1; margin-top: 0; }
+  .hero__photo img { aspect-ratio: 390 / 236; }
+  .hero__h { order: 2; padding: 22px var(--pad) 26px; }
+  .help { order: 3; margin-top: 0; padding: 24px var(--pad) 18px; }
+  .help__who { margin-top: 0; padding-top: 16px; }
+  .hero__lede { order: 4; max-width: none; margin-top: 0; padding: 36px var(--pad) 0; background: var(--paper); }
+}
+@media (min-width: 600px) and (max-width: 999px) {
+  .hero__photo img { aspect-ratio: 16 / 9; }
+}
+
+/* ---------- Ranks: people standing shoulder to shoulder ---------- */
+.rank { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); --spread: 22px; }
+.rank__ph { aspect-ratio: 4 / 5; background: var(--slate); }
+.rank__ph img { width: 100%; height: 100%; object-fit: cover; }
+.rank__who { padding: 14px 16px 0 0; line-height: 1.3; }
+.rank__who b { display: block; font-size: 1.125rem; }
+.rank__who span { display: block; margin-top: 2px; font-size: 1.0625rem; color: var(--slate); }
+.rank--crowd { --spread: 2.2vw; }
+@media (max-width: 999px) {
+  .rank { grid-template-columns: repeat(3, minmax(0, 1fr)); --spread: 18px; }
+  .rank--staff { row-gap: 28px; }
+}
+@media (max-width: 599px) {
+  .rank { grid-template-columns: repeat(2, minmax(0, 1fr)); --spread: 14px; }
+  .rank__who { padding-right: 10px; }
+  .rank__who b { font-size: 1.0625rem; }
+  .rank__who span { font-size: 1rem; }
+}
+
+/* ---------- We're Here For You ---------- */
+.here { padding-top: var(--section); padding-bottom: calc(var(--section) * 0.5); overflow-x: clip; }
+.here .rank { margin-top: clamp(36px, 5vw, 72px); }
+@media (min-width: 1000px) {
+  .here__h { grid-column: 1 / 7; }
+  .here__say { grid-column: 7 / -1; align-self: end; padding-bottom: 0.2em; }
+}
+@media (max-width: 999px) {
+  .here { padding-top: 56px; }
+  .here__say { margin-top: 20px; }
+}
+
+/* ---------- The Way We Help ---------- */
+.way { padding-top: calc(var(--section) * 0.5); padding-bottom: var(--section); }
+.ways {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gap); row-gap: clamp(36px, 4.4vw, 64px);
+  margin-top: clamp(32px, 4.4vw, 64px);
+}
+.ways h3 {
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(1.625rem, 1.15rem + 1.9vw, 2.625rem); line-height: 1.1; letter-spacing: -0.008em;
+  text-wrap: balance;
+}
+.ways h3 a { display: inline-block; padding-block: 4px; text-decoration-thickness: 3px; }
+.ways h3 a:hover { text-decoration-thickness: 6px; }
+.ways p { margin-top: 10px; max-width: 30ch; }
+.ways .ways__tel { margin-top: 2px; }
+.ways__tel a { display: inline-block; padding-block: 12px; font-weight: 700; font-size: 1.25rem; }
+.way__act { margin-top: clamp(36px, 4.4vw, 64px); }
+@media (max-width: 699px) {
+  .ways { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- A safe place to land ---------- */
+.landing { padding-block: var(--section); }
+.landing__q { margin-top: clamp(32px, 5vw, 72px); }
+.landing__q p {
+  font-family: var(--display); font-weight: 600; color: var(--hope);
+  font-size: clamp(2.25rem, 1rem + 5.4vw, 5.5rem); line-height: 1.04; letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.landing__q footer { margin-top: 24px; max-width: 34ch; }
+.landing__bunk, .landing__door { margin-top: clamp(32px, 5vw, 72px); }
+.landing__bunk img, .landing__door img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.landing__facts { margin-top: clamp(32px, 5vw, 72px); }
+.landing__facts p { max-width: 36ch; }
+.landing__facts p + p { margin-top: 18px; }
+.landing__facts > p:first-child { font-family: var(--display); font-weight: 500; font-size: clamp(1.375rem, 1.05rem + 1.3vw, 2rem); line-height: 1.3; max-width: 30ch; }
+.landing__facts .landing__act { margin-top: 32px; }
+.landing__facts .landing__note { margin-top: 12px; }
+.landing__links { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.landing__links a { display: inline-block; padding-block: 12px; font-weight: 600; text-decoration-color: var(--leaf); }
+.btn--call { min-height: 60px; padding-inline: 30px; font-size: 1.25rem; }
+@media (min-width: 1000px) {
+  .landing__q { grid-column: 1 / 8; align-self: center; }
+  .landing__bunk { grid-column: 8 / -1; }
+  .landing__door { grid-column: 1 / 6; }
+  .landing__facts { grid-column: 7 / -1; align-self: center; }
+}
+@media (max-width: 999px) {
+  .landing__bunk img, .landing__door img { aspect-ratio: 4 / 3; }
+  .landing__bunk { margin-inline: calc(var(--pad) * -1); }
+  .landing__door { order: 5; }
+}
+
+/* ---------- Together We Are Stronger ---------- */
+.together { background: var(--hope); padding-block: var(--section); overflow-x: clip; }
+.together__crowd { margin-top: clamp(36px, 5vw, 72px); }
+.together__crowd figcaption { margin-top: 14px; font-size: 1.0625rem; font-weight: 600; }
+.together__asks { margin-top: clamp(48px, 6vw, 96px); row-gap: 56px; }
+.ask h3 { font-family: var(--display); font-weight: 700; font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.375rem); line-height: 1.1; text-wrap: balance; }
+.ask p { margin-top: 16px; max-width: 34ch; }
+.ask .ask__act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 28px; max-width: none; }
+.ask__act a:not(.btn) { display: inline-block; padding-block: 12px; font-weight: 700; }
+@media (min-width: 1000px) {
+  .together__h { grid-column: 1 / 8; }
+  .together__say { grid-column: 8 / -1; align-self: end; padding-bottom: 0.2em; }
+}
+@media (min-width: 700px) {
+  .ask--give { grid-column: 1 / 7; }
+  .ask--volunteer { grid-column: 7 / -1; }
+}
+@media (max-width: 999px) {
+  .together__say { margin-top: 20px; }
+}
+
+/* ---------- The Story Behind The Matthews House ---------- */
+.story { padding-block: var(--section); }
+.story__photo, .story__text { margin-top: clamp(32px, 5vw, 72px); }
+.story__photo img { width: 100%; }
+.story__text p + p { margin-top: 20px; }
+.story__text a { display: inline-block; padding-block: 12px; font-weight: 700; }
+@media (min-width: 1000px) {
+  .story__h { grid-column: 1 / 11; }
+  .story__photo { grid-column: 1 / 7; }
+  .story__text { grid-column: 7 / -1; align-self: center; padding-left: var(--gap); }
+}
+
+/* ---------- Footer ---------- */
+.foot { background: var(--slate); color: var(--white); padding-block: clamp(56px, 7vw, 104px) clamp(40px, 5vw, 64px); font-size: 1.0625rem; }
+.foot__h { font-family: var(--display); font-weight: 700; font-size: clamp(1.875rem, 1.4rem + 2vw, 3rem); line-height: 1.05; }
+.places {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--gap); row-gap: 44px; margin-top: 36px;
+}
+.places h3 { font-family: var(--display); font-weight: 600; font-size: 1.3125rem; line-height: 1.2; text-wrap: balance; }
+.places p { margin-top: 6px; max-width: 30ch; }
+.places a { display: inline-block; padding-block: 8px; font-weight: 700; }
+.foot__base {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 40px;
+  margin-top: 64px; padding-top: 48px; border-top: 2px solid var(--white);
+}
+.foot__brand { grid-column: 1 / 5; }
+.foot__brand img { width: 220px; }
+.foot__brand p { margin-top: 20px; max-width: 30ch; }
+.foot__links { grid-column: 5 / -1; }
+.foot__links ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
+.foot__links a { display: inline-block; padding-block: 11px; font-weight: 600; }
+.foot__legal { margin-top: 48px; }
+.foot__preview { margin-top: 10px; }
+.foot__preview a { display: inline-block; padding-block: 10px; }
+@media (max-width: 999px) {
+  .places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot__brand, .foot__links { grid-column: 1 / -1; }
+}
+@media (max-width: 599px) {
+  .places { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+}
+
+/* ---------- The one motion: ranks close up, shoulder to shoulder ----------
+   Photos start a step apart and close the gaps as the row scrolls in. Only photos move, never words,
+   and never the phone number. Without support, or with reduced motion, the ranks simply stand closed. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes close-ranks {
+      from { transform: translateX(calc(var(--step, 0) * var(--spread))); }
+      to { transform: translateX(0); }
+    }
+    .rank__ph { animation: close-ranks linear both; }
+    /* Set after the shorthand, in its own rule, so the shorthand can't reset it. */
+    html .rank__ph { animation-timeline: view(); animation-range: entry 0% cover 42%; }
+
+    .rank > :nth-child(1) { --step: -2.5; }
+    .rank > :nth-child(2) { --step: -1.5; }
+    .rank > :nth-child(3) { --step: -0.5; }
+    .rank > :nth-child(4) { --step: 0.5; }
+    .rank > :nth-child(5) { --step: 1.5; }
+    .rank > :nth-child(6) { --step: 2.5; }
+    @media (max-width: 999px) {
+      .rank > :nth-child(3n + 1) { --step: -1; }
+      .rank > :nth-child(3n + 2) { --step: 0; }
+      .rank > :nth-child(3n) { --step: 1; }
+    }
+    @media (max-width: 599px) {
+      .rank > :nth-child(odd) { --step: -0.5; }
+      .rank > :nth-child(even) { --step: 0.5; }
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .btn { border-color: ButtonText; }
+}

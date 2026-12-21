@@ -65,7 +65,13 @@ These run against the served copy in Chrome, through Playwright. `pnpm check:bro
 | `check:lines` | A link inside a sentence stays a word in the line, and an arrow stays beside its last word | 2,485 links and 675 arrows pass |
 | `check:modes` | Text still reads at AA with protanopia, deuteranopia, tritanopia, and no color; forced colors keep borders and the ring; more contrast edges every button | 294 text pairs on 16 pages pass |
 | `check:axe` | axe-core accessibility rules | 0 violations on 54 pages at 390 and 1440 |
-| `check:redirects` | Every old address answers as the map says, live (`docs/redirect-check.md`) | see `docs/redirect-check.md` |
+| `check:redirects` | Every old address answers as the map says, live (`docs/redirect-check.md`) | 80 of 80 rows pass on December 21, 2026, with no chains: 54 at their exact path, 3 one-hop 301s, and 23 410s. 55 paths without their slash take one 308. All 139 answers carry `noindex, nofollow` |
+
+Lighthouse 12.8.2, mobile, on the live preview, December 21, 2026:
+
+- **Pages:** the home page, the shelter page, About Us, the end-of-year campaign, and Youth & Young Adult Programs.
+- **Scores:** performance 95, 94, 96, 100, and 99; 100 for accessibility and best practices on all five.
+- **SEO:** 69, only because of `is-crawlable`. The preview asks search engines not to index it, on purpose.
 
 ## Edit content
 

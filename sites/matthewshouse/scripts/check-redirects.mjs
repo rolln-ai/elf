@@ -45,7 +45,8 @@ for (const { old, status, target } of rows) {
   if (status === '410') { if (r.status === 410) s.ok410++; else s.fail.push(`${old}: expected 410, got ${r.status}`); continue; }
   if (status === 'kept' || status === 'new') {
     if (r.status === 200) s.ok200++; else s.fail.push(`${old}: expected 200 with no redirect, got ${r.status} ${loc(r)}`);
-    if (old !== '/') {
+    // A row with a query (/program-referral/?*) has no slash-less twin to ask for.
+    if (old !== '/' && old.endsWith('/')) {
       const bare = old.replace(/\/$/, '');
       s.slashed++;
       const b = await get(base + bare);

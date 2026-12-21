@@ -5,13 +5,15 @@
 // "There are no upcoming events.", takes the list's place. Events that ended
 // in the last 60 days stay in the page, hidden, so ?date= on a preview host can
 // show them (scripts/check-dates.mjs). Older ones are left out of the build.
+// Under the empty state, three ways on, in the site's own labels (design review D15).
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Go from '../components/Go.astro';
 import { allEvents, nowStamp } from '../lib/events';
 import { fullDate, hours } from '../lib/when';
 import { block } from '../lib/text';
-import { to } from '../lib/links';
+import { to, fixedLink } from '../lib/links';
+import Arrowed from '../components/Arrowed.astro';
 const now = nowStamp();
 const cutoff = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 16);
 const events = (await allEvents()).filter((e) => e.end >= cutoff);
@@ -33,7 +35,14 @@ const live = events.filter((e) => e.end >= now).length;
           </article>
         ))}
       </div>
-      <p id="no-events" class="prose" hidden={live > 0}>There are no upcoming events.</p>
+      <div id="no-events" class="prose" hidden={live > 0}>
+        <p>There are no upcoming events.</p>
+        <ul class="next" role="list">
+          <li><Arrowed href="/parent-caregiver-programs/" label="Parent & Caregiver Programs" /></li>
+          <li><Arrowed href="/blog/" label="News/Blog" /></li>
+          <li><a class="link wraps" data-fixed="newsletter" href={fixedLink('newsletter', '/events/')}>Join our mailing list for updates &amp; <span class="nb">newsletters <Go /></span></a></li>
+        </ul>
+      </div>
     </div>
   </div>
 </Base>

@@ -69,7 +69,9 @@ for (const { w, h, scale } of SIZES) {
           if (y === 0) for (const f of firsts) {
             for (const line of linesOf(f)) {
               if (line.bottom <= 0 || line.top >= innerHeight) continue;
-              for (const { e, b } of bars) if (!e.contains(f) && !f.contains(e) && hit(line, b)) covered.push(`${e.className || e.tagName} covers "${f.textContent.trim().replace(/\s+/g, ' ').slice(0, 40)}" at ${Math.round(y)} px`);
+              // A bar along the bottom (the dock) covers a line only if the line starts above it; one
+              // wholly below its top edge is simply further down the page, to be scrolled to.
+              for (const { e, b } of bars) if (!e.contains(f) && !f.contains(e) && hit(line, b) && !(b.bottom >= innerHeight - 1 && line.top >= b.top - 1)) covered.push(`${e.className || e.tagName} covers "${f.textContent.trim().replace(/\s+/g, ' ').slice(0, 40)}" at ${Math.round(y)} px`);
             }
           }
           if (y === at.at(-1)) {

@@ -1,6 +1,7 @@
 ---
 // Contact, in the old page's words: the five places with their numbers and
-// hours (the only page that gives hours, docs/build-task.md), and the four
+// hours, each a ruled row with its own building and its address on a map
+// (design review D2 and D19) (the only page that gives hours, docs/build-task.md), and the four
 // emergency numbers. The contact form stays on thematthewshouse.org; this page
 // links to it (link-hosts.json, "fixed") and never posts anything itself.
 import Base from '../layouts/Base.astro';
@@ -9,30 +10,46 @@ import Emergency from '../components/Emergency.astro';
 import Go from '../components/Go.astro';
 import { site, places, mail } from '../lib/site';
 import { fixedLink } from '../lib/links';
+import { picture } from '../lib/photos';
+const where = 'settings/site.json';
+const shots = await Promise.all(places.map((l) => (l.photo ? picture({ src: l.photo, alt: l.photoAlt ?? '', sizes: '(max-width: 44rem) 90vw, 16rem', where, cap: true }) : Promise.resolve(''))));
 ---
 <Base title="Get In Touch With Us" description="Have a question or need support? Reach out about our youth services, shelter programs, education initiatives, and family support resources.">
   <PageHead heading="Contact The Matthews House" where="src/pages/contact.astro" />
-  <div class="body">
-    <div class="grid">
-      <section class="prose" aria-labelledby="touch-h">
-        <h2 id="touch-h">Get In Touch</h2>
-        <div class="routes">
-          <a class="link" data-fixed="contact" href={fixedLink('contact', '/contact/')}>Message or Question <Go /></a>
-          <a class="link" href={mail(site.email)}>{site.email}</a>
+  <div class="body sections">
+    <section class="sec split" aria-labelledby="touch-h">
+      <div class="grid">
+        <div class="sec-head"><h2 id="touch-h">Get In Touch</h2></div>
+        <div class="sec-text">
+          <div class="routes">
+            <a class="link" data-fixed="contact" href={fixedLink('contact', '/contact/')}>Message or <span class="nb">Question <Go /></span></a>
+            <a class="link" href={mail(site.email)}>{site.email}</a>
+          </div>
         </div>
-      </section>
-      <div class="places contact">
-        {places.map((l) => (
-          <section aria-label={l.name}>
-            <h2>{l.name}</h2>
-            <address>
-              <p>{l.street}</p>
-              {l.parts.map((p) => { const alone = !p.before.trim() && !p.after.trim(); return <p>{p.before}{p.number && <a class:list={['tel', { line: alone }]} href={p.href}>{p.number}</a>}{p.after}</p>; })}
-            </address>
-          </section>
-        ))}
       </div>
-      <Emergency />
-    </div>
+    </section>
+    <section class="sec" aria-label="Locations">
+      <div class="grid">
+        <ul class="rows contact-rows" role="list">
+          {places.map((l, i) => (
+            <li class="row">
+              {shots[i] ? <figure set:html={shots[i]} /> : <span />}
+              <div>
+                <h2>{l.name}</h2>
+                <address><a class="line" href={l.map}>{l.street}</a></address>
+              </div>
+              <div class="lines">
+                {l.parts.map((p) => { const alone = !p.before.trim() && !p.after.trim(); return <p>{p.before}{p.number && <a class:list={['tel', { line: alone }]} href={p.href}>{p.number}</a>}{p.after}</p>; })}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="grid">
+        <Emergency />
+      </div>
+    </section>
   </div>
 </Base>

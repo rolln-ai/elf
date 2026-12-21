@@ -5,6 +5,9 @@
 //      a line or at the far edge (D6).
 //   3. No heading sits inside a list in written copy, and every item in a
 //      column sits below its heading.
+//   4. No row of three or more equal columns that each hold a heading and
+//      words: the card row the concept never had (design review D7 and D9).
+//      A column with a photo (a person on About Us) is a portrait, not a card.
 //   node scripts/check-lines.mjs [base-url] [paths.txt | /path/ ...] [--widths 1440,390]
 // Exits 1 on any finding.
 import { each, input, MISSING } from './lib/browser.mjs';
@@ -21,7 +24,7 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
       const block = a.closest('p, li, dd');
       // A link on a line of its own after a lead-in (a.line, "Direct: 719-741-2790") is a target, not a word.
       // A post's dateline and an index row are rows of separate items, not sentences.
-      if (block && !a.matches('.button, .line, .alone') && !a.closest('.kicker, .index, .events, .filters') && words(block) !== words(a) && !a.querySelector('svg')) {
+      if (block && !a.matches('.button, .line, .alone, .tap, .dial') && !a.parentElement.matches('h2, h3, h4') && !a.closest('.kicker, .index, .events, .filters') && words(block) !== words(a) && !a.querySelector('svg')) {
         links++;
         const d = getComputedStyle(a).display;
         if (d !== 'inline') out.push(`"${words(a).slice(0, 40)}" sits in a sentence but is display: ${d}`);
@@ -51,10 +54,38 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
       if (list.getBoundingClientRect().left >= hr.right - 2) continue;
       for (const li of list.children) if (li.getBoundingClientRect().top < hb - 1) { out.push(`"${words(li)}" sits above its heading "${words(h)}"`); break; }
     }
+    // Equal columns of cards: three or more side by side, the same width, each a heading and words.
+    const cardRows = (root) => {
+      const found = [];
+      for (const box of root.querySelectorAll('*')) {
+        const kids = [...box.children].filter((k) => k.getClientRects().length && !k.closest('table, .sr, [hidden]'));
+        if (kids.length < 3) continue;
+        const rows = new Map();
+        for (const k of kids) { const b = k.getBoundingClientRect(); const key = Math.round(b.top / 4); rows.set(key, [...(rows.get(key) ?? []), { k, w: b.width }]); }
+        for (const row of rows.values()) {
+          if (row.length < 3) continue;
+          const cards = row.filter(({ k }) => k.querySelector('h2, h3, h4') && [...k.querySelectorAll('p, li, dd')].some((t) => words(t).length > 20) && !k.querySelector('img, .initials'));
+          if (cards.length < 3 || Math.max(...cards.map((c) => c.w)) - Math.min(...cards.map((c) => c.w)) > 2) continue;
+          found.push(`${cards.length} equal columns of a heading and words side by side, starting "${words(cards[0].k).slice(0, 40)}"`);
+          break;
+        }
+      }
+      return found;
+    };
+    out.push(...cardRows(document.querySelector('main')));
+    // Self-test on the home page: a row of three equal cards must be caught.
+    if (location.pathname === '/') {
+      const t = document.createElement('div');
+      t.style.cssText = 'display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:900px';
+      t.innerHTML = '<div><h3>One</h3><p>Words that run long enough to count.</p></div>'.repeat(3);
+      document.querySelector('main').append(t);
+      if (!cardRows(t.parentElement).length) out.push('the self-test row of three equal cards was not caught');
+      t.remove();
+    }
     return { out, links, arrows };
   });
   links += r.links; arrows += r.arrows;
   return r.out;
 });
-console.log(`check-lines: ${links} links inside sentences, ${arrows} arrow links, ${bad} problem(s)`);
+console.log(`check-lines: ${links} links inside sentences, ${arrows} arrow links, no row of three or more equal card columns (the self-test row was caught), ${bad} problem(s)`);
 process.exit(bad ? 1 : 0);

@@ -61,8 +61,9 @@ h1, h2, blockquote, summary {
 }
 h2 {font-size:clamp(2.75rem, 4.75vw, 5.5rem)}
 h3 {font-size:clamp(1.25rem, 1.5vw, 1.5rem); line-height:1.25; font-weight:700; text-wrap:balance}
-/* About 70 letters a line in Atkinson (design review D3; check:headings counts them). */
-p {max-width:34em; text-wrap:pretty}
+/* About 70 letters a line in Atkinson at every width (design review D3;
+   check:headings counts them and fails a line over 80). */
+p {max-width:32em; text-wrap:pretty}
 address {display:flex; flex-direction:column; font-style:normal}
 .grid {
   width:min(calc(100% - 2 * var(--gutter)), 90rem);
@@ -87,6 +88,10 @@ address {display:flex; flex-direction:column; font-style:normal}
 .button svg {fill:none}
 .button:hover svg {fill:currentColor}
 .button:hover {box-shadow:inset 0 0 0 1px currentColor}
+/* Yellow is for Donate, the dock, the receiver, and the founder's story; any
+   other main button is navy (design review D19). */
+.button.dark {background:var(--navy); color:var(--paper)}
+.button.dark:hover {box-shadow:inset 0 0 0 2px var(--paper)}
 .skip {position:fixed; top:1rem; left:1rem; padding-inline:1.5rem; background:var(--paper); z-index:10; translate:0 -180%}
 .skip:focus {translate:none}
 
@@ -109,8 +114,6 @@ address {display:flex; flex-direction:column; font-style:normal}
 .team {
   width:100%;
   height:clamp(21rem, 32vw, 38rem);
-  max-width:118.75rem;
-  margin-inline:auto;
   object-fit:cover;
   object-position:50% 48%;
 }
@@ -214,9 +217,9 @@ figcaption {font-weight:700; margin-top:1.25rem}
 .telephone {grid-column:1/6; grid-row:1; width:100%}
 .wheel {transform-origin:0 0}
 #give .routes {margin-block:2rem 1rem}
-.gift {margin-block:1.5rem; padding-left:1.25rem; border-left:4px solid var(--navy)}
+.gift {margin-block:1.5rem}
 .gift dt {font:600 clamp(1.5rem, 2vw, 2rem)/1.15 var(--display); letter-spacing:-.03em}
-.gift dd {color:var(--body); margin-top:.5rem; max-width:63ch}
+.gift dd {color:var(--body); margin-top:.5rem; max-width:32em}
 
 /* Footer */
 footer {background:var(--navy); color:var(--paper); padding-block:calc(var(--space) * .65) calc(2.5rem + var(--dock))}
@@ -265,7 +268,7 @@ footer .follow .link {margin-top:.75rem; text-decoration:underline}
 .prose h2, .copy h2.small, .band h2 {font-size:clamp(2rem, 3.4vw, 3.5rem); margin-bottom:.25rem}
 .prose h3, .copy h3 {margin-top:1.75em}
 .prose h2 + h3, .copy h2 + h3 {margin-top:.5em}
-.prose ul, .prose ol, .copy ul {padding-left:1.25em; max-width:34em}
+.prose ul, .prose ol, .copy ul {padding-left:1.25em; max-width:32em}
 .prose li + li, .copy li + li {margin-top:.4em}
 .copy ul li {color:var(--body)}
 .prose a.alone, .prose p.alone a, .copy p.alone a, .sec-text a.alone, .sec-text p.alone a {font-weight:700}
@@ -327,14 +330,15 @@ footer .follow .link {margin-top:.75rem; text-decoration:underline}
 /* About Us: the team on a fixed three-column grid with 160px photos, a paper
    circle with initials where a photo is missing, and the board as a plain
    two-column list on the same grid (design review D13). */
-.team-all {row-gap:clamp(2.5rem, 4vw, 4rem); align-items:start}
-.team-all > h2 {grid-column:1/-1}
+.team-all {row-gap:2.5rem; align-items:start}
+.team-all > section + section {margin-top:clamp(0rem, 2vw, 1.5rem)}
+.team-all > h2 {grid-column:1/-1; margin-bottom:-1.25rem}
 .people, .board {grid-column:1/-1; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); column-gap:var(--gap); row-gap:2.5rem; align-items:start}
 .people > h3, .board > h3 {grid-column:1/-1; font:600 clamp(1.75rem, 2.4vw, 2.5rem)/1.1 var(--display); letter-spacing:-.03em; border-top:2px solid var(--navy); padding-top:1rem}
 .person {display:grid; gap:1rem; align-content:start}
 .person img, .person .initials {width:10rem; height:10rem; border-radius:50%; object-fit:cover}
 .person .initials {display:grid; place-items:center; background:var(--paper); border:2px solid var(--navy); font:600 3rem/1 var(--display); color:var(--navy); letter-spacing:-.02em}
-.person h4, .board h4 {margin:0; font:600 1.5rem/1.15 var(--display); letter-spacing:-.025em}
+.person h4, .board .name {margin:0; font:600 1.5rem/1.15 var(--display); letter-spacing:-.025em}
 .person p {color:var(--body); font-size:1.125rem}
 .person a.email {min-height:48px; display:inline-block; padding-block:.7rem; line-height:1.25; overflow-wrap:normal}
 .person > div {min-width:0}
@@ -384,21 +388,21 @@ footer .follow .link {margin-top:.75rem; text-decoration:underline}
 .names {columns:2 16rem; column-gap:var(--gap); list-style:none; padding:0}
 .names li {break-inside:avoid; color:var(--body); padding-block:.15rem}
 
-/* The blog: one reading column */
-.reading {grid-column:2/10}
+/* The blog: one reading column, on the site's left line (design review D18) */
+.reading {grid-column:1/9}
 .reading > * + * {margin-top:1.15em}
 .reading h2 {font-size:clamp(1.75rem, 2.6vw, 2.5rem); margin-top:1.5em}
 .reading h3 {margin-top:1.5em}
-.reading ul, .reading ol {padding-left:1.25em}
+.reading ul, .reading ol {padding-left:1.25em; max-width:32em}
 .reading p, .reading li {color:var(--body)}
 .reading figure img {border-radius:var(--round)}
 .reading figcaption {color:var(--body); font-weight:600; font-size:1.125rem}
 .dateline {font-weight:700; color:var(--body)}
-.post-list {grid-column:2/10; list-style:none; padding:0}
+.post-list {grid-column:1/9; list-style:none; padding:0}
 .post-list li {border-top:2px solid var(--navy); padding-block:1.25rem}
 .post-list li:last-child {border-bottom:2px solid var(--navy)}
 .post-list h2 {font-size:clamp(1.5rem, 2.2vw, 2.25rem); letter-spacing:-.03em}
-.post-list h2 a {min-height:48px; display:inline; text-decoration-thickness:.06em}
+.post-list h2 a {min-height:48px; display:block; padding-block:.35rem; text-decoration-thickness:.06em}
 .post-list p {color:var(--body); margin-top:.5rem}
 .post-list time {font-weight:700; color:var(--body); display:block; margin-bottom:.25rem}
 
@@ -542,7 +546,7 @@ footer .follow .link {margin-top:.75rem; text-decoration:underline}
    finger wheel turns and winds back as the founder's story comes into view.
    Each timeline sits in its own, more specific rule after the shorthand, so
    the minifier cannot fold it away. */
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   @supports (animation-timeline: view()) {
     @keyframes dial {
       0%, 100% {transform:rotate(0)}
@@ -593,15 +597,14 @@ footer .follow .link {margin-top:.75rem; text-decoration:underline}
 @media (max-width:61.999rem) { .events, #no-events, .body .emergency {grid-column:1/-1} }
 
 /* Contact: five places, three to a row on wide screens */
-@media (min-width:62rem) { .places.contact {grid-template-columns:repeat(3, minmax(0,1fr))} }
 
 /* Phones: three people to a row is too tight below 62rem, and the tax credit
    tables stack, each row's label over its three amounts */
 @media (max-width:40rem) {
-  .prose table, .prose thead, .prose tbody {display:block}
-  .prose tr {display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); column-gap:.75rem; border-bottom:1px solid var(--body); padding-block:.6rem}
-  .prose th, .prose td {border:0; padding:0}
-  .prose th:first-child, .prose td:first-child {grid-column:1/-1; text-align:left; padding-bottom:.25rem}
+  :is(.prose, .sec-text) table, :is(.prose, .sec-text) thead, :is(.prose, .sec-text) tbody {display:block}
+  :is(.prose, .sec-text) tr {display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); column-gap:.75rem; border-bottom:1px solid var(--body); padding-block:.6rem}
+  :is(.prose, .sec-text) th, :is(.prose, .sec-text) td {border:0; padding:0}
+  :is(.prose, .sec-text) th:first-child, :is(.prose, .sec-text) td:first-child {grid-column:1/-1; text-align:left; padding-bottom:.25rem}
 }
 
 /* A link on a line of its own is a full target; a long one wraps as words,
@@ -653,7 +656,10 @@ li a.line, p a.line, address a.line {display:inline-flex; min-height:48px; align
   .js .site-header:not(:has([aria-expanded="true"])) nav {display:none}
 }
 @media (min-width:84rem) {
-  .site-header .grid {display:flex; justify-content:space-between; column-gap:var(--gap)}
+  /* The links and the actions share columns 3 to 12, the links from the left
+     and the actions from the right, so the twelve columns stay. */
+  .site-header nav {grid-column:3/-1; grid-row:1; justify-self:start; justify-content:start}
+  .site-header .actions {grid-column:3/-1; grid-row:1; justify-self:end}
   .site-header nav, .actions {gap:clamp(1.5rem, 2.1vw, 3rem)}
 }
 /* Short screens below 62rem (a phone on its side, or 200% zoom on a laptop): the
@@ -689,7 +695,7 @@ li a.line, p a.line, address a.line {display:inline-flex; min-height:48px; align
 .sec.lead .sec-text {grid-column:6/-1}
 .sec-text > * + *, .sec.feature .copy > * + * {margin-top:1.15em}
 .sec-text p, .sec-text li, .sec.feature .copy p, .sec.feature .copy li {color:var(--body)}
-.sec-text ul:not(.rows), .sec-text ol, .sec.feature .copy ul {padding-left:1.25em; max-width:34em}
+.sec-text ul:not(.rows), .sec-text ol, .sec.feature .copy ul {padding-left:1.25em; max-width:32em}
 .sec-text li + li, .sec.feature .copy li + li {margin-top:.4em}
 .sec-text h3, .sec.feature .copy h3 {margin-top:1.75em}
 .sec-text > h3:first-child {margin-top:0}
@@ -733,7 +739,7 @@ li a.line, p a.line, address a.line {display:inline-flex; min-height:48px; align
    voice number, and every number in the Get help band a 48px target. */
 .text-big {font-weight:700; color:var(--navy)}
 .text-big .dial {display:inline-block; min-height:48px; padding-block:.55rem; font:600 clamp(1.625rem, 2.6vw, 2.375rem)/1.1 var(--display); letter-spacing:-.03em; font-variant-numeric:tabular-nums}
-.emergency.big a.tap {display:inline-block; min-height:48px; padding-block:.7rem; line-height:1.25}
+.emergency.big a.tap {display:inline-block; min-height:48px; min-width:44px; padding-block:.7rem; line-height:1.25; text-align:center}
 .emergency.big ul {gap:0}
 .emergency .text-line {display:block}
 
@@ -769,7 +775,7 @@ li a.line, p a.line, address a.line {display:inline-flex; min-height:48px; align
 .tier-table thead th {color:var(--navy); font-weight:700; border-bottom:2px solid var(--navy); width:15%}
 .tier-table thead td {border-bottom:2px solid var(--navy)}
 .tier-table tbody th {color:var(--navy); font-weight:700; width:32%}
-.tier-table .amount, .tier-lists .amount {display:block; font:600 clamp(1.75rem, 2.6vw, 2.5rem)/1.1 var(--display); letter-spacing:-.03em}
+.tier-table .amount, .tier-lists .amount {display:block; font:600 1.5rem/1.15 var(--display); letter-spacing:-.02em}
 .tier-lists {display:none; grid-column:1/-1; list-style:none; padding:0}
 .tier-lists > li {border-top:2px solid var(--navy); padding-block:1.25rem}
 .tier-lists h3 {margin:0 0 .5rem}
@@ -803,4 +809,36 @@ li a.line, p a.line, address a.line {display:inline-flex; min-height:48px; align
   .person {grid-template-columns:7rem minmax(0,1fr); align-items:start}
   .person img, .person .initials {width:7rem; height:7rem}
   .person .initials {font-size:2.25rem}
+}
+
+/* Contact: a ruled row per place, its building, its address on a map, and its lines (D2, D19) */
+.contact-rows {grid-column:1/-1}
+.contact-rows .row {grid-template-columns:minmax(0, 16rem) minmax(0, 1fr) minmax(0, 1fr); align-items:start}
+.contact-rows .row > div {grid-column:auto}
+.contact-rows h2 {font:600 clamp(1.5rem, 2.2vw, 2.25rem)/1.15 var(--display); letter-spacing:-.03em; margin-bottom:.35rem}
+.contact-rows address {font-style:normal; color:var(--body)}
+.contact-rows .lines p {color:var(--body)}
+.contact-rows .lines p + p {margin-top:.35em}
+.contact-rows figure img {width:100%; border-radius:calc(var(--round) / 2)}
+@media (max-width: 61.999rem) {
+  .contact-rows .row {grid-template-columns:minmax(0, 12rem) minmax(0, 1fr)}
+  .contact-rows .row > .lines {grid-column:2}
+}
+@media (max-width: 44rem) {
+  .contact-rows .row {grid-template-columns:1fr}
+  .contact-rows .row > .lines {grid-column:1}
+}
+/* Events, when there are none: three ways on (D15) */
+#no-events .next {list-style:none; padding:0; margin-top:1rem}
+/* A section's heading stays beside its words while they are read, as the annual report's do */
+@media (min-width:62rem) { .sec-head {position:sticky; top:calc(var(--head, 0px) + 2rem)} }
+.board .member p.name {margin:0; color:var(--navy)}
+@media (max-width: 24rem) {
+  .person {grid-template-columns:1fr}
+}
+.sec-text td.num, .sec-text th.num {text-align:right}
+/* A short phone: a head photo that comes first is cropped wider, so the title
+   starts above the dock on the first screen (check:call at 320 by 568). */
+@media (max-width: 44rem) and (max-height: 42rem) {
+  .page-head.with-shot .shot img {aspect-ratio:2}
 }

@@ -68,7 +68,7 @@ const halves = (email: string) => { const i = email.indexOf('@'); return [email.
         <ul class="members" role="list">
           {board.map((p) => (
             <li class="member">
-              <h4>{p.data.name}</h4>
+              <p class="name">{p.data.name}</p>
               {p.data.role && <p class="role">{p.data.role}</p>}
               {p.body?.trim() && <Fragment set:html={block(p.body, `team/${p.id}.md`)} />}
             </li>

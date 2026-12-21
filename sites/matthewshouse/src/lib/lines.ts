@@ -28,7 +28,7 @@ export interface Settings {
   office: { phone: string };
   shelter: { name: string; dockLabel: string; schedule: string };
   emergency: { heading: string; intro: string; lines: string[] };
-  locations: { name: string; street: string; lines: string[] }[];
+  locations: { name: string; street: string; lines: string[]; photo?: string; photoAlt?: string }[];
 }
 
 /** tel:+19706993886 for a number in either form, and tel:911 for 911. */
@@ -100,7 +100,9 @@ export function emergency(s: Settings, where = 'site.json'): Part[] {
 }
 
 /** Contact's places, each line filled in and split around its number. */
-export const locations = (s: Settings, where = 'site.json') => s.locations.map((l) => ({ ...l, parts: l.lines.map((x) => split(fill(x, s, where))) }));
+/** A street address on Google Maps, as /shelter/ links The Landing's (design review D19). */
+export const mapOf = (street: string) => `https://www.google.com/maps/place/${street.trim().split(/\s+/).map((w) => encodeURIComponent(w).replace(/%2C/g, ',')).join('+')}/`;
+export const locations = (s: Settings, where = 'site.json') => s.locations.map((l) => ({ ...l, map: mapOf(l.street), parts: l.lines.map((x) => split(fill(x, s, where))) }));
 
 /** The shelter's voice line, its text line, and the dock and header label. */
 export function shelterLine(s: Settings, where = 'site.json') {

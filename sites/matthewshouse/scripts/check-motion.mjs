@@ -1,5 +1,6 @@
 // The site has two motions, both CSS on a view timeline, behind
-// @supports (animation-timeline: view()) and prefers-reduced-motion: no-preference
+// @supports (animation-timeline: view()), prefers-reduced-motion: no-preference,
+// and forced-colors: none
 // (docs/build-task.md): the receiver's cord unwinds ("unwind" on
 // svg.receiver .coil) as the home page's head scrolls away, and the rotary
 // phone's finger wheel turns ("dial" on svg.telephone .wheel) as From Day One
@@ -8,7 +9,8 @@
 //   2. with motion on, each follows the scroll and ends at progress 1 (a view()
 //      timeline quietly attaches to the nearest scroll container, so one
 //      "overflow: hidden" on a parent freezes it, and no screenshot shows that);
-//   3. with reduced motion, nothing runs and the cord and wheel stand still;
+//   3. with reduced motion, and in forced colors (design review D17), nothing
+//      runs and the cord and wheel stand still;
 //   4. nothing else on any page moves: no other animation and no transition,
 //      on any element or its ::before and ::after.
 //   node scripts/check-motion.mjs [base-url] [paths.txt | /path/ ...] [--widths 390,1440]
@@ -27,12 +29,12 @@ const look = (page, name, sel, y) => page.evaluate(async ([name, sel, top]) => {
   return { progress: a ? a.effect.getComputedTiming().progress : null, running: document.getAnimations().length, css: el ? getComputedStyle(el).animationName : 'missing' };
 }, [name, sel, y]);
 const browser = await launch();
-for (const [path, names] of Object.entries(PAGES)) for (const w of run.widths) for (const mode of ['motion', 'reduce']) {
+for (const [path, names] of Object.entries(PAGES)) for (const w of run.widths) for (const mode of ['motion', 'reduce', 'forced']) {
   const height = heightFor(w);
-  const ctx = await browser.newContext({ viewport: { width: w, height }, reducedMotion: mode === 'reduce' ? 'reduce' : 'no-preference' });
+  const ctx = await browser.newContext({ viewport: { width: w, height }, reducedMotion: mode === 'reduce' ? 'reduce' : 'no-preference', forcedColors: mode === 'forced' ? 'active' : 'none' });
   const page = await ctx.newPage();
   await page.goto(`${run.base}${path}`, { waitUntil: 'networkidle' });
-  const label = `${path} @${w}${mode === 'reduce' ? ', reduced motion' : ''}`;
+  const label = `${path} @${w}${mode === 'reduce' ? ', reduced motion' : mode === 'forced' ? ', forced colors' : ''}`;
   for (const name of names) {
     const sel = MOTIONS[name];
     const at = await page.evaluate((sel) => { const el = document.querySelector(sel); if (!el) return null; const r = el.getBoundingClientRect(); return { top: r.top + scrollY, h: r.height, max: document.documentElement.scrollHeight - innerHeight }; }, sel);
@@ -40,7 +42,7 @@ for (const [path, names] of Object.entries(PAGES)) for (const w of run.widths) f
     const from = Math.max(0, at.top - height - 100), to = Math.min(at.max, at.top + at.h);
     const seen = [];
     for (let k = 0; k <= 30; k++) seen.push(await look(page, name, sel, from + ((to - from) * k) / 30));
-    if (mode === 'reduce') { test(seen.every((x) => x.progress === null && x.css === 'none' && !x.running), `${label}: the ${name} motion stands still and nothing runs`); continue; }
+    if (mode !== 'motion') { test(seen.every((x) => x.progress === null && x.css === 'none' && !x.running), `${label}: the ${name} motion stands still and nothing runs`); continue; }
     const p = seen.map((x) => x.progress);
     test(p.every((x) => x !== null) && p.every((x, j) => !j || x >= p[j - 1]) && new Set(p).size > 4 && p.at(-1) === 1,
       `${label}: ${name} follows the scroll from ${p[0]?.toFixed(2)} to ${p.at(-1)?.toFixed(2)} in ${new Set(p).size} steps`);
@@ -67,5 +69,5 @@ bad += await each(wide, { reducedMotion: 'no-preference' }, (page, path) => page
   }
   return [...new Set(out)];
 }, [MOTIONS, PAGES, path]));
-console.log(bad ? `check-motion: ${bad} problem(s) in ${n} checks` : `check-motion: ${n} checks pass. The cord unwinds on the home head and the finger wheel turns on the home page's From Day One and the /about-us/ story, each following the scroll to its end; with reduced motion both stand still; nothing else moves on any page.`);
+console.log(bad ? `check-motion: ${bad} problem(s) in ${n} checks` : `check-motion: ${n} checks pass. The cord unwinds on the home head and the finger wheel turns on the home page's From Day One and the /about-us/ story, each following the scroll to its end; with reduced motion, and in forced colors (design review D17), both stand still and document.getAnimations() is empty; nothing else moves on any page.`);
 process.exit(bad ? 1 : 0);

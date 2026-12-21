@@ -8,10 +8,9 @@
 //      screen beside them: this scrolls to the middle and the end of the words
 //      and looks for it there, under the header and not covered;
 //   3. each page has one h1 and no heading level is skipped;
-//   4. no paragraph is wider than the build task's measure, 63ch of its own type
-//      (in Atkinson Hyperlegible 63ch holds up to about 100 letters of ordinary
-//      text: narrow letters fit more than the zero that sets a ch). A card in a
-//      list is measured by its own paragraphs.
+//   4. no rendered line of a paragraph or list item holds more than 80
+//      characters, counted letter by letter from where each one lands
+//      (design review D3; the CSS sets prose at 34em, about 70).
 //   node scripts/check-headings.mjs [base-url] [paths.txt | /path/ ...] [--widths 1440,390]
 // Exits 1 on any finding.
 import { each, input } from './lib/browser.mjs';
@@ -27,7 +26,7 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
     let level = 1;
     for (const h of document.querySelectorAll('h1, h2, h3, h4')) { const l = +h.tagName[1]; if (l > level + 1) out.push(`"${h.textContent.trim().slice(0, 40)}" skips from h${level} to h${l}`); level = l; }
     // every box of words, photos, and controls in <main>
-    const boxes = [...document.querySelectorAll('main p, main li, main dt, main dd, main th, main td, main caption, main figure, main img, main h1, main h2, main h3, main h4, main .button, main a.row, main .more, main h2 + a, main h3 + a, main a.tel, main .routes > a')].filter(shown).map((el) => ({ el, b: el.getBoundingClientRect() }));
+    const boxes = [...document.querySelectorAll('main p, main li, main dt, main dd, main th, main td, main caption, main summary, main address, main figure, main img, main h1, main h2, main h3, main h4, main .button, main a.row, main .more, main h2 + a, main h3 + a, main a.tel, main .routes > a')].filter(shown).map((el) => ({ el, b: el.getBoundingClientRect() }));
     for (const h of heads) {
       const r = h.getBoundingClientRect(), text = h.textContent.trim().replace(/\s+/g, ' ').slice(0, 44);
       const others = boxes.filter(({ el }) => el !== h && !h.contains(el) && !el.contains(h));
@@ -63,25 +62,15 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
         if (t.parentElement.closest('.sr') || t.parentElement.closest('p, li') !== p) continue;
         for (let i = 0; i < t.length; i++) { range.setStart(t, i); range.setEnd(t, i + 1); const b = range.getClientRects()[0]; if (b) { const k = Math.round(b.bottom / 8); lines.set(k, (lines.get(k) ?? 0) + 1); } }
       }
+      // The measure is counted, not computed from the CSS (design review D3): no
+      // rendered line may hold more than 80 characters, spaces included.
       const most = Math.max(0, ...lines.values());
-      // The measure is 63ch of the paragraph's own type: its widest line may be no wider.
-      const probe = document.createElement('span');
-      probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap';
-      probe.textContent = '0'.repeat(63);
-      p.appendChild(probe);
-      const measure = probe.getBoundingClientRect().width;
-      probe.remove();
-      let widest = 0;
-      for (const r of [...p.getClientRects()]) widest = Math.max(widest, r.width);
-      const cs = getComputedStyle(p);
-      const inner = widest - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      // (63 zeros in the page's type run up to 3% narrower than CSS's 63ch, which takes the zero's advance before font features.)
-      if (inner > measure * 1.03 + 1) out.push(`a line of ${most} characters, ${Math.round(inner)}px against a 63ch measure of ${Math.round(measure)}px: "${p.textContent.trim().slice(0, 40)}"`);
+      if (most > 80) out.push(`a line of ${most} characters (80 at most): "${p.textContent.trim().slice(0, 40)}"`);
     }
     return { out: [...new Set(out)], n: heads.length };
   });
   checked += n;
   return out;
 });
-console.log(bad ? `check-headings: ${bad} problem(s)` : `check-headings: ${checked} headings on ${run.paths.length} page(s) at ${run.widths.join(', ')}: every one has its words right under it or beside it, one h1 a page, no skipped level, and no paragraph wider than 63ch`);
+console.log(bad ? `check-headings: ${bad} problem(s)` : `check-headings: ${checked} headings on ${run.paths.length} page(s) at ${run.widths.join(', ')}: every one has its words right under it or beside it, one h1 a page, no skipped level, and no rendered line over 80 characters`);
 process.exit(bad ? 1 : 0);

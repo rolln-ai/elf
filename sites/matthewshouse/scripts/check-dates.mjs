@@ -42,7 +42,7 @@ const LIST = (u) => new URL(u).pathname === '/events';
 const EVENT = '<article data-until="2027-03-03T13:00"><p class="date"><time datetime="2027-03-03T11:30">Wednesday, March 3, 2027</time>, 11:30 am to 1:00 pm</p><h2>Test event</h2></article>';
 await page.route(LIST, async (route) => {
   const res = await route.fetch();
-  const html = (await res.text()).replace(/(<div class="events" data-events data-none="#no-events")[^>]*>/, `$1>${EVENT}`).replace(/<p id="no-events" class="prose"[^>]*>/, '<p id="no-events" class="prose" hidden>');
+  const html = (await res.text()).replace(/(<div class="events" data-events data-none="#no-events")[^>]*>/, `$1>${EVENT}`).replace(/<div id="no-events" class="prose"[^>]*>/, '<div id="no-events" class="prose" hidden>');
   await route.fulfill({ response: res, body: html });
 });
 for (const [date, shows] of [['2027-03-02', true], ['2027-03-03T12:59', true], ['2027-03-03T13:01', false], ['2027-03-04', false]]) {

@@ -107,7 +107,7 @@ const live = nowStamp() <= campaign.end;
     <Fragment set:html={giveShot} />
     <div class="copy">
       <h2 id="give-h">{home.giveHeading}</h2>
-      <dl class="gift">
+      <dl class="gift" data-until={campaign.end} hidden={live ? undefined : true}>
         <dt>{gift.amount} {gift.name}</dt>
         <dd>{gift.text}</dd>
       </dl>

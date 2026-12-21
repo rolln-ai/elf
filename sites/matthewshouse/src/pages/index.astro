@@ -16,7 +16,7 @@ import { getImage } from 'astro:assets';
 import { nowStamp } from '../lib/events';
 const where = 'settings/home.json';
 const wide = photo(home.heroPhoto, where);
-const close = photo(home.heroPhoneCrop, where);
+const close = photo(home.heroPhonePhoto, where);
 const widths = [800, 1200, 1500].filter((w) => w <= wide.width);
 const heroAvif = (await Promise.all(widths.map(async (w) => `${(await getImage({ src: wide, width: w, format: 'avif', quality: 52 })).src} ${w}w`))).join(', ');
 const heroWebp = (await Promise.all(widths.map(async (w) => `${(await getImage({ src: wide, width: w, format: 'webp', quality: 70 })).src} ${w}w`))).join(', ');
@@ -107,7 +107,6 @@ const live = nowStamp() <= campaign.end;
     <Fragment set:html={giveShot} />
     <div class="copy">
       <h2 id="give-h">{home.giveHeading}</h2>
-      <p>{home.giveText}</p>
       <dl class="gift">
         <dt>{gift.amount} {gift.name}</dt>
         <dd>{gift.text}</dd>

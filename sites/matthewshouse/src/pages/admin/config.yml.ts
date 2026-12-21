@@ -36,7 +36,7 @@ const NAMES: Record<string, string> = {
   shelter: 'The Landing Youth Shelter', text_: 'Text line', dockLabel: 'Words in the phone dock', schedule: 'Schedule note',
   emergency: 'It’s An Emergency: the four numbers, word for word (Get help, Shelter, Contact, and the footer)', locations: 'Locations and hours (Contact)',
   links: 'Outside links', donate: 'Donate on Qgiv (pinned: a change needs a code review)', volunteer: 'Open volunteer positions on InitLive (pinned: a change needs a code review)', facebook: 'Facebook', instagram: 'Instagram', youtube: 'YouTube', store: 'Online Store', jobs: 'Work With Us (Indeed)', landingMap: 'The Landing on Google Maps',
-  headingFirst: 'Headline, first part', headingMiddle: 'Headline, middle part', headingLast: 'Headline, last part', hero: 'Team photo', heroPhoneCrop: 'Team photo, the closer crop for phones',
+  headingFirst: 'Headline, first part', headingMiddle: 'Headline, middle part', headingLast: 'Headline, last part', hero: 'Team photo', heroPhonePhoto: 'Team photo, the closer crop for phones',
   shelter_: 'A safe place to land', programs: 'Programs', story: 'From Day One', storyQuote: 'Jerri’s words, as quoted', give: 'Together We Are Stronger', volunteerLabel: 'Volunteer link: words',
   photo: 'Photo', alt: ALT, linkLabel: 'Words on the home page link', end: 'Ends (2026-12-31T23:59, Fort Collins time): the home link and callouts hide after this, with no rebuild', button: 'Button words',
   levels: 'Gift levels, word for word', amount: 'Amount', stops: 'Stops', when: 'When', storiesText: 'Stories', tax: 'Tax credit', closing: 'Closing',

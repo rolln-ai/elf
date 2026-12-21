@@ -1,9 +1,10 @@
 ---
-// The concept's footer on navy: the office as the old footer and /contact/ give
-// it, the four numbers, the old site's menus, the EIN word for word
-// (src/lib/legal.ts), and the preview note.
-import Go from './Go.astro';
+// The concept's footer on navy: the office as /contact/ gives it, the EIN word
+// for word (src/lib/legal.ts), the four emergency numbers, short link lists in
+// the old site's words, and the preview note. The lists carry no headings, as
+// in the concept, so the home page stays under 450 words (scripts/words.mjs).
 import Emergency from './Emergency.astro';
+import Go from './Go.astro';
 import { site, tel, mail, menu, officeLine, indexable } from '../lib/site';
 import { fixedLink } from '../lib/links';
 import note from '../lib/demo-note.json';
@@ -12,7 +13,6 @@ import note from '../lib/demo-note.json';
   <div class="grid">
     <div class="office">
       <h2>{site.name}</h2>
-      <p>{site.mission}</p>
       <address>
         <span data-legal="office">{officeLine}</span>
         <a class="tel" href={tel(site.office.phone)} data-legal="phone">{site.office.phone}</a>
@@ -20,17 +20,14 @@ import note from '../lib/demo-note.json';
       </address>
       <p class="ein" data-legal="ein">{site.ein}</p>
     </div>
-    <Emergency />
+    <Emergency intro={false} />
     {menu.map((group) => (
       <nav aria-label={group.label}>
-        <h2>{group.label}</h2>
         {group.links.map((l) => <a href={l.href}>{l.label}</a>)}
-        {group.label === 'I Want To Help' && <a href={site.links.donate}>Donate</a>}
-        {group.label === 'The Matthews House' && <><a href={site.links.store}>Online Store</a><a href={site.links.jobs}>Work With Us</a></>}
+        {group.label === 'I Want To Help' && <><a href={site.links.jobs}>Work With Us</a><a href={site.links.store}>Online Store</a></>}
       </nav>
     ))}
     <nav aria-label="Follow Us" class="follow">
-      <h2>Follow Us</h2>
       <a href={site.links.facebook}>Facebook</a>
       <a href={site.links.instagram}>Instagram</a>
       <a href={site.links.youtube}>Youtube</a>
@@ -38,7 +35,7 @@ import note from '../lib/demo-note.json';
     </nav>
     {!indexable && (
       <div class="preview">
-        <p><strong>About this preview.</strong> This is a volunteer-built concept for {note.org}, not their official site, which is <a href={note.officialUrl}>{note.officialLabel}</a>. The code is on <a href={note.repoUrl}>GitHub</a>. If you work with {note.org} and would like to use any of it, I’m happy to help refine it: <a href={mail(note.helpEmail)}>{note.helpEmail}</a>. <a href={note.seriesUrl}>{note.seriesText}</a></p>
+        <p><strong>About this preview.</strong> A volunteer-built concept, not the official site of {note.org} (<a href={note.officialUrl}>{note.officialLabel}</a>). The code is on <a href={note.repoUrl}>GitHub</a>. I’m happy to help you use any of it: <a href={mail(note.helpEmail)}>{note.helpEmail}</a>. <a href={note.seriesUrl}>{note.seriesText}</a></p>
       </div>
     )}
   </div>

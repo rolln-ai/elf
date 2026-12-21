@@ -15,23 +15,21 @@ import { urlMap, sourceOf } from './lib/csv.mjs';
 const rows = urlMap();
 const bad = [];
 
-// The pages this site builds: the home page, every entry with a "path" in
-// src/content/pages, ambassadors, and people, and each post by its section and
-// its file name.
-const pages = new Set(['/']);
+// The pages this site builds: every page in src/pages (not the 404, the 410
+// page, the editor, or a [dynamic] route), every page in src/content/pages,
+// and every post in src/content/posts, each at its file name with a slash.
+const pages = new Set();
 const add = (p, f) => {
   if (pages.has(p)) bad.push(`${p}: two files build this page (${f})`);
-  if (!/^\/([a-z0-9_-]+\/)+$/.test(p)) bad.push(`${f}: ${p} is not small letters, digits, and hyphens between slashes`);
+  if (p !== '/' && !/^\/([a-z0-9_-]+\/)+$/.test(p)) bad.push(`${f}: ${p} is not small letters, digits, and hyphens between slashes`);
   pages.add(p);
 };
-const front = (f) => parse(fs.readFileSync(f, 'utf8').match(/^---\n([\s\S]*?)\n---\n/)[1]);
-for (const dir of ['pages', 'ambassadors', 'people', 'news']) {
-  for (const f of fs.readdirSync(`src/content/${dir}`).filter((x) => x.endsWith('.md')).map((x) => `src/content/${dir}/${x}`)) {
-    const d = front(f);
-    const p = dir === 'news' ? `/${d.section ?? 'news'}/${f.split('/').pop().slice(0, -3)}/` : d.path;
-    if (p) add(p, f);
-  }
-}
+const md = (d) => (fs.existsSync(d) ? fs.readdirSync(d).filter((x) => x.endsWith('.md')).map((x) => x.slice(0, -3)) : []);
+for (const f of fs.readdirSync('src/pages', { recursive: true }).filter((x) => x.endsWith('.astro') && !/^(admin|404|gone)\b|\[/.test(x))) add('/' + f.replace(/(^|\/)index\.astro$/, '$1').replace(/\.astro$/, '/'), f);
+for (const id of md('src/content/pages')) add(`/${id}/`, `pages/${id}.md`);
+for (const id of md('src/content/posts')) add(`/${id}/`, `posts/${id}.md`);
+// A row for an address with a query ("/program-referral/?*") stands for its page with any query.
+const query = (r) => /\?\*$/.test(r.old);
 
 const seen = new Map();
 for (const r of rows) {
@@ -39,11 +37,14 @@ for (const r of rows) {
   if (seen.has(r.old)) bad.push(`${r.old}: listed twice`);
   seen.set(r.old, r);
   if (!r.old.startsWith('/')) bad.push(`${r.old}: not a path`);
-  if (!r.old.endsWith('/')) bad.push(`${r.old}: written without its trailing slash`);
-  if (r.status !== '301' && r.target) bad.push(`${r.old}: a ${r.status} row has no new path`);
+  if (!query(r) && !r.old.endsWith('/')) bad.push(`${r.old}: written without its trailing slash`);
+  if (query(r) && (r.status !== 'kept' || r.target !== r.old.slice(0, -2))) bad.push(`${r.old}: a query row is kept, at its own page`);
+  if (r.status === '410' && r.target) bad.push(`${r.old}: a 410 row has no new path`);
+  if (r.status === 'kept' && !query(r) && r.target !== r.old) bad.push(`${r.old}: a kept row keeps its own path`);
   if (!r.notes) bad.push(`${r.old}: no note saying why`);
 }
-const here = new Set(rows.filter((r) => r.status === 'kept' || r.status === 'new').map((r) => r.old));
+const here = new Set(rows.filter((r) => (r.status === 'kept' || r.status === 'new') && !query(r)).map((r) => r.old));
+for (const r of rows.filter(query)) if (!here.has(r.target)) bad.push(`${r.old}: its page ${r.target} is not a kept row`);
 for (const p of here) if (!pages.has(p)) bad.push(`${p}: ${seen.get(p).status} in the map, but no page here builds it`);
 for (const p of pages) if (!here.has(p)) bad.push(`${p}: a page here, but not a kept or new row in the map. A page that never was on thematthewshouse.org is a "new" row.`);
 for (const r of rows.filter((x) => x.status === '410')) if (pages.has(r.old)) bad.push(`${r.old}: marked 410, but a page builds it`);

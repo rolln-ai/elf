@@ -35,7 +35,7 @@ for (const bad of [
   `https://l.facebook.com/l.php?u=${encodeURIComponent('https://case.example/go?u=' + encodeURIComponent('https://case.example/?gclid=Cj0abc'))}`, 'https://case.example/?msclkid=abc123',
 ]) assert.notEqual(mayNotKeep(bad), '', `the check should refuse ${bad}`);
 for (const fine of [
-  'https://www.coloradofarmtotable.org/', 'https://www.facebook.com/nonprofitfarm/', 'https://www.coloradogives.org/organization/ColoradoFarmtoTable',
+  'https://www.thematthewshouse.org/', 'https://www.facebook.com/TheMatthewsHouse/', 'https://secure.qgiv.com/for/thematthewshouse/',
   'https://account.appfolio.com/resident/sign-in', 'https://forms.gle/abcdEFGH12345', 'https://example.org/login', 'https://example.org/hash/tables',
   widget, `${widget}&key=REDACTED`,
   // A share link to one file names no folder, so it may stay.

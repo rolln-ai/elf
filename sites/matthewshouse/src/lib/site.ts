@@ -42,29 +42,18 @@ export const nav = [
 ];
 // The old site's menus, in its words, grouped for the footer and the 404 page.
 export const menu = [
-  { label: 'I Need Help', links: [
-    { label: 'Youth & Young Adult Programs', href: '/youth-young-adult-programs/' },
-    { label: 'Parent & Caregiver Programs', href: '/parent-caregiver-programs/' },
-    { label: 'Housing', href: '/housing/' },
-    { label: 'Shelter', href: '/shelter/' },
-    { label: 'Graduation Support', href: '/graduation-support/' },
-    { label: 'Program Referral', href: '/program-referral/' },
-  ] },
-  { label: 'I Want To Help', links: [
-    { label: 'My Friend', href: '/my-friend/' },
-    { label: 'My Teen/Young Adult', href: '/my-teen-young-adult/' },
-    { label: 'My Student', href: '/my-student/' },
-    { label: 'Ways to Give', href: '/ways-to-give/' },
-    { label: 'Become a Business Member', href: '/business-membership/' },
-    { label: 'Volunteer', href: '/volunteer/' },
-    { label: 'Events', href: '/events/' },
-  ] },
   { label: 'The Matthews House', links: [
     { label: 'About Us', href: '/about-us/' },
     { label: 'Our Work', href: '/our-work/' },
     { label: 'Annual Report', href: '/annual-report-2025/' },
     { label: 'News/Blog', href: '/blog/' },
+    { label: 'Events', href: '/events/' },
     { label: 'Contact', href: '/contact/' },
     { label: 'Privacy Policy', href: '/privacy-policy/' },
+  ] },
+  { label: 'I Want To Help', links: [
+    { label: 'Ways to Give', href: '/ways-to-give/' },
+    { label: 'Volunteer', href: '/volunteer/' },
+    { label: 'Become a Business Member', href: '/business-membership/' },
   ] },
 ];

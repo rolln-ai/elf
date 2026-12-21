@@ -1,16 +1,16 @@
 // Checks the built site, page by page:
 //   - every internal link and image is a page or file in the build, is not an
 //     address routing.json redirects or one that is gone, and a page's address
-//     has no slash at the end (as coloradofarmtotable.org writes its own);
+//     ends in a slash (as thematthewshouse.org writes its own);
 //   - every #anchor exists on the page it points to;
 //   - every outside address is https, and is one src/lib/link-hosts.json
-//     allows there; every Donate link goes to Colorado Gives, and every page
-//     has one; Donate Now, the Harvest Circle, and Apply Here each go to their
-//     one address; each page holds the links link-hosts.json places on it; each
-//     fixed link and outside form is on its own page only, at its exact address;
-//     Give Lively is never linked; every email is one mailbox at coloradofarmtotable.org
-//     with at most a subject (the preview note alone may write rolln.ai), and
-//     every phone link is a plain US number;
+//     allows there; every Donate link goes to Qgiv, and every page has one;
+//     open volunteer positions go to InitLive; each page holds the links
+//     link-hosts.json places on it; each fixed link and outside form is on its
+//     own page only, at its exact address; no Form 990 or other filing and no
+//     old donation page (Bloom) is ever linked; every email is one mailbox at
+//     thematthewshouse.org with at most a subject (the preview note alone may
+//     write rolln.ai), and every phone link is a plain US number or 911;
 //   - every title, description, and canonical address is the page's own;
 //   - no page holds a form, and no page loads a script, frame, image, or
 //     style from another site.
@@ -29,10 +29,10 @@ const idsOf = (clean) => {
   if (!ids.has(clean)) ids.set(clean, new Set([...fs.readFileSync(fileOf(clean), 'utf8').matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
   return ids.get(clean);
 };
-const pageOf = (f) => `/${f.replace(/\/?index\.html$|\.html$/, '')}`;
+const pageOf = (f) => `/${f.replace(/index\.html$/, '').replace(/\.html$/, '')}`;
 const bad = [];
 let n = 0, ext = 0, placed = 0, removals = 0, volunteers = 0;
-// The preview note names who made it; that one address is the only mail link not at coloradofarmtotable.org.
+// The preview note names who made it; that one address is the only mail link not at thematthewshouse.org.
 const CREDIT_MAIL = 'mailto:haydn@rolln.ai';
 const creditOf = (html) => /<div class="preview">[\s\S]*?<\/div>/.exec(html)?.[0] ?? '';
 const unent = (v) => v.replace(/&amp;/g, '&').replace(/&#38;/g, '&').replace(/&#x26;/gi, '&');
@@ -54,7 +54,7 @@ for (const f of files) {
         if (redirects.has(clean)) { bad.push(`links to a redirect: ${v}  ${where}`); continue; }
         if (clean === '/') { if (hash && !idsOf('/').has(hash)) bad.push(`no such anchor: ${v}  ${where}`); continue; }
         if (isFile(path.join(root, clean))) continue;
-        if (clean.endsWith('/')) { bad.push(`written with a slash at the end: ${v}  ${where}`); continue; }
+        if (!clean.endsWith('/')) { bad.push(`written without its slash at the end: ${v}  ${where}`); continue; }
         if (!fileOf(clean)) { bad.push(`broken: ${v}  ${where}`); continue; }
         if (hash && !idsOf(clean).has(hash)) bad.push(`no such anchor: ${v}  ${where}`);
         continue;
@@ -64,8 +64,9 @@ for (const f of files) {
       try { u = new URL(v); } catch { /* reported below */ }
       if (!u) bad.push(`not a usable address: ${m[1]}="${raw}"  ${where}`);
       else if (u.protocol === 'https:') { if (u.username || u.port) bad.push(`odd address: ${v}  ${where}`); else if (m[1] !== 'href') bad.push(`outside file loaded by the page: ${v}  ${where}`); else hosts.set(u.hostname, (hosts.get(u.hostname) || 0) + 1); }
-      else if (u.protocol === 'mailto:') { if (!mailOk(v) && !(v === CREDIT_MAIL && creditOf(html).includes(`href="${CREDIT_MAIL}"`))) bad.push(`not one coloradofarmtotable.org mailbox with at most a subject: ${v}  ${where}`); }
-      else if (u.protocol === 'tel:') { if (!/^\+1[0-9]{10}$/.test(u.pathname)) bad.push(`not a plain phone number: ${v}  ${where}`); }
+      else if (u.protocol === 'mailto:') { if (!mailOk(v) && !(v === CREDIT_MAIL && creditOf(html).includes(`href="${CREDIT_MAIL}"`))) bad.push(`not one thematthewshouse.org mailbox with at most a subject: ${v}  ${where}`); }
+      else if (u.protocol === 'tel:') { if (!/^(\+1[0-9]{10}|911)$/.test(u.pathname)) bad.push(`not a plain phone number: ${v}  ${where}`); }
+      else if (u.protocol === 'sms:') { if (!/^\+1[0-9]{10}$/.test(u.pathname)) bad.push(`not a plain text number: ${v}  ${where}`); }
       else bad.push(`address scheme not allowed: ${v}  ${where}`);
     }
   }
@@ -74,7 +75,8 @@ for (const f of files) {
   const page = pageOf(f).replace(/^\/$|^\/index$/, '/');
   if (content.includes(CREDIT_MAIL)) bad.push(`${CREDIT_MAIL} is outside the preview note  ${where}`);
   for (const s of [...strayLinks(content, page), ...wrongSlots(content), ...wrongPlaced(content, page), ...wrongFixed(content, page)]) bad.push(`${s}  ${where}`);
-  if (/givelively/i.test(html)) bad.push(`links Give Lively; Donate is pinned to Colorado Gives  ${where}`);
+  if (/kindful|bloom\./i.test(html)) bad.push(`links the old Bloom donation page; Donate is pinned to Qgiv  ${where}`);
+  if (/href="[^"]*(990|8879)[^"]*"/i.test(html)) bad.push(`links a tax filing  ${where}`);
   placed += content.split(`href="${pinned.donate}"`).length - 1;
   // Removal tests (security review S5): take each placed body link off this rendered page, in memory,
   // and the check must miss it, so the header, the menu, or the footer can never stand in for it.
@@ -84,16 +86,20 @@ for (const f of files) {
     if (!wrongPlaced(without, page).some((b) => b.includes(`"${words}"`))) bad.push(`taking the body's "${words}" link away was not caught  ${where}`);
     removals++;
   }
-  // The header's Volunteer goes to this site's own Volunteer page on every page (security review S4).
-  const mast = /<header\b[^>]*class="[^"]*\bmast\b[^"]*"[\s\S]*?<\/header>/.exec(html)?.[0] ?? '';
+  // The header's Volunteer goes to this site's own Volunteer page on every page,
+  // and its Get help and the dock's go to the same place.
+  const mast = /<header\b[^>]*class="[^"]*\bsite-header\b[^"]*"[\s\S]*?<\/header>/.exec(html)?.[0] ?? '';
+  const dock = /<aside class="dock"[\s\S]*?<\/aside>/.exec(html)?.[0] ?? '';
   const vol = [...mast.matchAll(/<a\b([^>]*)>\s*Volunteer\s*<\/a>/g)];
-  if (vol.length !== 1 || !/\shref="\/volunteer"/.test(vol[0][1])) bad.push(`the header's Volunteer link must go to /volunteer, once  ${where}`); else volunteers++;
+  if (vol.length !== 1 || !/\shref="\/volunteer\/"/.test(vol[0][1])) bad.push(`the header's Volunteer link must go to /volunteer/, once  ${where}`); else volunteers++;
+  const helpOf = (h) => /<a class="[^"]*\b(?:help|dock-help)\b[^"]*" href="([^"]+)"/.exec(h)?.[1];
+  if (!helpOf(mast) || helpOf(mast) !== helpOf(dock)) bad.push(`the header's Get help and the dock's must go to the same place  ${where}`);
   // Nothing on this site collects a visitor's details, and nothing is embedded.
   if (/<form\b/i.test(html)) bad.push(`the page holds a form  ${where}`);
   if (/<(iframe|embed|object)\b/i.test(html)) bad.push(`the page embeds another site  ${where}`);
   for (const m of html.matchAll(/<link\b[^>]*\shref="(https?:[^"]*)"[^>]*>/g)) if (!/rel="canonical"/.test(m[0])) bad.push(`outside file loaded by the page: ${m[1]}  ${where}`);
   // Every phone number a visitor can read is a tel: link, so a tap calls it. A fax number is not.
-  const text = html.replace(/<head[\s\S]*?<\/head>|<script[\s\S]*?<\/script>|<a\b[^>]*href="tel:[^"]*"[^>]*>[\s\S]*?<\/a>/g, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ');
+  const text = html.replace(/<head[\s\S]*?<\/head>|<script[\s\S]*?<\/script>|<a\b[^>]*href="(?:tel|sms):[^"]*"[^>]*>[\s\S]*?<\/a>/g, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ');
   for (const m of text.matchAll(/\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/g)) if (!/fax:?\s*$/i.test(text.slice(Math.max(0, m.index - 12), m.index))) bad.push(`the phone number ${m[0]} is not a tel: link  ${where}`);
 }
 for (const r of cfg.redirects || []) {
@@ -115,5 +121,5 @@ for (const f of files.filter((f) => !/^(admin|gone|home)\b|^404/.test(f))) {
 }
 for (const b of [...new Set(bad)]) console.log('check-links: ' + b);
 if (process.argv.includes('--hosts')) for (const [h, c] of [...hosts].sort()) console.log(`  ${h}: ${c}`);
-console.log(`check-links: ${files.length} pages, ${n} internal links, ${ext} outside addresses on ${hosts.size} hosts, no forms and nothing embedded, every phone number a tel: link, ${placed} Donate links, all to ${pinned.donate}, Donate Now to ${pinned.campaign}, Apply Here to ${pinned.volunteer}, ${removals} placed body links each caught when taken away, the header's Volunteer to /volunteer on ${volunteers} pages, ${Object.keys(fixed).length} fixed links and ${Object.keys(forms).length} outside forms each on its own page, ${new Set(bad).size} problem(s)`);
+console.log(`check-links: ${files.length} pages, ${n} internal links, ${ext} outside addresses on ${hosts.size} hosts, no forms and nothing embedded, every phone number a tel: link, ${placed} Donate links, all to ${pinned.donate}, open volunteer positions to ${pinned.volunteer}, ${removals} placed body links each caught when taken away, the header's Volunteer to /volunteer/ on ${volunteers} pages, ${Object.keys(fixed).length} fixed links and ${Object.keys(forms).length} outside forms each on its own page, ${new Set(bad).size} problem(s)`);
 process.exit(bad.length ? 1 : 0);

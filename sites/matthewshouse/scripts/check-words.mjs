@@ -1,5 +1,5 @@
-// CFTT's words stay as CFTT wrote them. This compares the text in src/content
-// with the crawl of coloradofarmtotable.org (docs/crawl/), line by line and then sentence by
+// The Matthews House's words stay as they wrote them. This compares the text in src/content
+// with the crawl of thematthewshouse.org (docs/crawl/), line by line and then sentence by
 // sentence, and stops the build on a word, a capital, or a punctuation mark
 // that is not theirs. A spelling slip "fixed" in passing fails here.
 //
@@ -12,11 +12,11 @@
 //     which docs/copy-changes.md lists;
 //   - a phone number's punctuation, since each number is kept once in Settings;
 //   - a colon after a lead-in the old site set on its own line or in bold
-//     ("Address: 4921 Templeton Gap Road", "2/27/2024: The Gazette");
+//     ("Phone: 970-699-3886");
 //   - a label listed in docs/labels-ok.txt.
 // Everything else is listed in docs/words-ok.txt with its reason. A listed line
 // that no page uses any more fails too, so the list cannot go stale.
-// Once CFTT edits the site itself, its new words won't be in the crawl. Remove
+// Once The Matthews House edits the site itself, its new words won't be in the crawl. Remove
 // this check from "pnpm build" at cutover (HANDOFF.md, "Removing noindex").
 //   node scripts/check-words.mjs            (exit 1 on any finding)
 //   node scripts/check-words.mjs --dashes   also prints each dash set as other punctuation
@@ -27,7 +27,7 @@ import { parse } from 'yaml';
 
 const OK = 'docs/words-ok.txt';
 const site = JSON.parse(fs.readFileSync('src/content/settings/site.json', 'utf8'));
-const FACTS = { phone: site.phone, mailing: site.mailing, email: site.email };
+const FACTS = { shelterPhone: site.shelter.phone, officePhone: site.office.phone, email: site.email };
 
 const clean = (s) => s
   .replace(/\{\{\s*([^{}]*?)\s*\}\}/g, (m, k) => FACTS[k] ?? m)
@@ -67,7 +67,7 @@ const crawl = fs.readdirSync('docs/crawl').filter((f) => f.endsWith('.md')).map(
   const { words } = split(`${text}\n\n${alts}`.replace(/^<!--.*-->$/gm, ' ').replace(/^#{1,6} /gm, ' ').replace(/^\s*(?:[*+-]|\d+\.) /gm, ' ').replace(/^\s*\|?[-| ]{5,}$/gm, ' ').replace(/\|/g, ' '));
   const at = new Map();
   words.forEach((w, i) => { const k = w.word.toLowerCase(); if (!at.has(k)) at.set(k, []); at.get(k).push(i); });
-  return { url: (text.match(/^Source: https?:\/\/www\.coloradofarmtotable\.org([^\s?]*)/m)?.[1] || '/'), words, at };
+  return { url: (text.match(/^# SOURCE https?:\/\/www\.thematthewshouse\.org([^\s?#]*)/m)?.[1] || '/'), words, at };
 });
 /** How much of a line is in one page of the crawl, by its runs of four words. */
 function near(words, c) {
@@ -78,14 +78,14 @@ function near(words, c) {
   return runs.filter((r) => c.runs.has(r)).length / runs.length;
 }
 const dashes = new Map(), caps = new Map();
-/** null when CFTT wrote it; otherwise the nearest thing they wrote. */
+/** null when The Matthews House wrote it; otherwise the nearest thing they wrote. */
 function differs(line, url, heading) {
   const { words } = split(line);
   if (!words.length) return null;
   let best = null;
   const own = crawl.filter((c) => c.url === url);
   // A page is held to its own wording. Another page's counts only where this one
-  // has nothing close: CFTT says some things twice, and not always the same way.
+  // has nothing close: the old site says some things twice, and not always the same way.
   const close = own.some((c) => near(words, c) > 0.6);
   for (const c of close ? own : [...own, ...crawl.filter((c) => c.url !== url)]) {
     next: for (const i of c.at.get(words[0].word.toLowerCase()) ?? []) {
@@ -129,7 +129,7 @@ let n = 0;
 function look(text, url, where, heading = false) {
   // A heading inside a page's body ("## Photos") is held to a heading's rules.
   if (/^#{1,6} /.test(text.trim())) heading = true;
-  // A fact kept once in Settings ({{phone}}) is CFTT's footer, word for word (check-legal.mjs).
+  // A fact kept once in Settings ({{phone}}) is the old site's own, word for word (check-legal.mjs).
   if (/^\{\{\s*\w+\s*\}\}$/.test(text.trim())) return;
   // "(PDF)" after a link says what the link opens; the link itself is a label.
   const t = text.trim().replace(/^#{1,6} +(?:\d+\. +)?/, '').replace(/(\))\s*\(PDF\)$/, '$1');
@@ -158,15 +158,18 @@ function fields(v, url, where, key = '') {
 }
 const body = (text, url, where) => { for (const line of text.split('\n')) look(line.replace(/^\s*(?:(?:[-*>]|\d+\.|#{2,6}) +)+/, '').replace(/^\*\*([^*]+)\*\*$/, '$1'), url, where, /^#{2,6} /.test(line)); };
 // The page of the old site that each file's words come from.
-const URL_OF = { pages: (id) => `/${id}`, articles: (id) => `/${id}`, posts: (id) => `/post/${id}`, team: () => '/team', events: () => '' };
+const URL_OF = { pages: (id) => `/${id}/`, posts: (id) => `/${id}/`, team: () => '/about-us/', events: () => '' };
 for (const dir of Object.keys(URL_OF)) for (const f of fs.readdirSync(`src/content/${dir}`).filter((f) => f.endsWith('.md')).sort()) {
   const [, front, text] = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(fs.readFileSync(`src/content/${dir}/${f}`, 'utf8'));
   const url = URL_OF[dir](path.basename(f, '.md'));
   fields(parse(front), url, `${dir}/${f}`);
   body(text, url, `${dir}/${f}`);
 }
-const SETTINGS = { 'home.json': '/', 'campaign.json': '/post/your-gift-gets-us-moving-help-tj-get-a-tractor-for-colorado-farm-to-table', 'volunteer.json': '/volunteer', 'impact.json': '/impact', 'giving.json': '/colorado-gives-day', 'partners.json': '/partners', 'equipment.json': '/equipment-for-sale', 'gallery.json': '/gallery', 'site.json': '/', 'categories.json': '/blog' };
-for (const [f, url] of Object.entries(SETTINGS)) fields(JSON.parse(fs.readFileSync(`src/content/settings/${f}`, 'utf8')), url, `settings/${f}`);
+const SETTINGS = { 'home.json': '/', 'campaign.json': '/end-of-the-year-2026/', 'site.json': '/contact/', 'programs.json': '/', 'giving.json': '/ways-to-give/', 'volunteer.json': '/volunteer/', 'partners.json': '/about-us/', 'membership.json': '/business-membership/', 'report.json': '/annual-report-2025/', 'work.json': '/our-work/' };
+for (const f of fs.readdirSync('src/content/settings').filter((f) => f.endsWith('.json')).sort()) {
+  if (!(f in SETTINGS)) { console.log(`check-words: src/content/settings/${f} has no page of the old site in SETTINGS`); process.exit(1); }
+  fields(JSON.parse(fs.readFileSync(`src/content/settings/${f}`, 'utf8')), SETTINGS[f], `settings/${f}`);
+}
 // A time range is written with "to" (5:30 to 8:00 pm): a hyphen breaks the line
 // mid-range, and the range reads as one thing (design review D3).
 const HYPHEN_TIME = /\b\d{1,2}(?::\d{2})?\s?(?:[ap]\.?m\.?)?\s?[-–]\s?\d{1,2}:\d{2}(?!\d)/i;
@@ -180,5 +183,5 @@ if (process.argv.includes('--dashes')) for (const [u, d] of dashes.values()) con
 if (process.argv.includes('--caps')) for (const [u, a, b] of caps.values()) console.log(`  ${u} | ${a} | ${b}`);
 for (const b of bad) console.log(`check-words: ${b.where}: ${b.why}\n    ${b.text}`);
 for (const [l, v] of listed) if (!v.used) { bad.push(l); console.log(`check-words: ${OK} lists a line no page uses: "${l.slice(0, 90)}"`); }
-console.log(`check-words: ${n} lines compared with the crawl of coloradofarmtotable.org, ${listed.size - labels} listed in ${OK}, ${bad.length} problem(s)`);
+console.log(`check-words: ${n} lines compared with the crawl of thematthewshouse.org, ${listed.size - labels} listed in ${OK}, ${bad.length} problem(s)`);
 process.exit(bad.length ? 1 : 0);

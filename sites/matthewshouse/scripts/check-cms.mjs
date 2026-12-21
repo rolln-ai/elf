@@ -100,16 +100,16 @@ if (bi > 0) {
 {
   const shell = out.replace(/config\.yml$/, 'index.html');
   const title = existsSync(shell) ? /<title>([^<]*)<\/title>/.exec(readFileSync(shell, 'utf8'))?.[1] : undefined;
-  if (title !== 'Colorado Farm to Table content editor') say(`the editor's title is "${title}", not "Colorado Farm to Table content editor"`);
-  if (!/farmtotable/i.test(cfg.backend?.repo ?? '')) say(`the editor's repository setting "${cfg.backend?.repo}" does not name this site`);
+  if (title !== 'The Matthews House content editor') say(`the editor's title is "${title}", not "The Matthews House content editor"`);
+  if (!/matthewshouse/i.test(cfg.backend?.repo ?? '')) say(`the editor's repository setting "${cfg.backend?.repo}" does not name this site`);
   const site = out.replace(/admin\/config\.yml$/, '');
   for (const f of readdirSync(site, { recursive: true }).filter((x) => /\.(html|yml|json|xml|txt|js)$/.test(x) && !String(x).startsWith('admin/decap/'))) {
     const t = readFileSync(join(site, f), 'utf8');
-    const m = /\b(Greccio|Mt\.? Carmel|Mount Carmel)\b/i.exec(t);
+    const m = /\b(Colorado Farm to Table|coloradofarmtotable|CFTT|Greccio|Mount Carmel)\b/i.exec(t);
     if (m) say(`${f} names "${m[0]}", an organization from an earlier build`);
   }
 }
 
 for (const p of problems) console.log('   ' + p);
-console.log(`check-cms: the editor is titled for Colorado Farm to Table, no other organization's name in the output, ${(cfg.collections || []).length} collections, ${files} content files, ${problems.length} problem(s)`);
+console.log(`check-cms: the editor is titled for The Matthews House, no other organization's name in the output, ${(cfg.collections || []).length} collections, ${files} content files, ${problems.length} problem(s)`);
 process.exit(problems.length ? 1 : 0);

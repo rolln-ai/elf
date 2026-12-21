@@ -2,8 +2,8 @@
 // The four numbers, word for word as the old site's "It’s An Emergency" menu
 // gives them, each a call link. One source (site.json) for every place they appear.
 import { site, tel } from '../lib/site';
-interface Props { heading?: boolean; id?: string }
-const { heading = true, id } = Astro.props;
+interface Props { heading?: boolean; intro?: boolean; id?: string }
+const { heading = true, intro = true, id } = Astro.props;
 const parts = (line: string) => {
   const m = /(\d{3}-\d{3}-\d{4}|911)/.exec(line)!;
   return { before: line.slice(0, m.index), number: m[1], after: line.slice(m.index + m[1].length) };
@@ -11,7 +11,7 @@ const parts = (line: string) => {
 ---
 <div class="emergency" id={id}>
   {heading && <h2>{site.emergency.heading}</h2>}
-  <p>{site.emergency.intro}</p>
+  {intro && <p>{site.emergency.intro}</p>}
   <ul>
     {site.emergency.lines.map((l) => { const p = parts(l); return <li>{p.before}<a class="tel" href={tel(p.number)}>{p.number}</a>{p.after}</li>; })}
   </ul>

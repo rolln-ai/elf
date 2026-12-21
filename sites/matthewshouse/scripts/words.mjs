@@ -12,7 +12,7 @@ html = html.replace(/<(span|legend) class="sr">[\s\S]*?<\/\1>/g, ' ');
 html = html.replace(/<details[^>]*\shidden[^>]*>[\s\S]*?<\/details>/g, ' '); // dates shown only once others pass
 html = html.replace(/<details class="menu[\s\S]*?<\/details>/g, ' '); // the closed menu
 html = html.replace(/<div class="info">[\s\S]*?<\/div>/g, ' '); // inside a closed date
-html = html.replace(/<nav class="dock[\s\S]*?<\/nav>/g, ' '); // the phone bar repeats the header's two links
+html = html.replace(/<aside class="dock[\s\S]*?<\/aside>/g, ' '); // the phone dock repeats the first screen's number and the header's Get help
 html = html.replace(/<a class="skip"[\s\S]*?<\/a>/, ' ');
 html = html.replace(/<svg[\s\S]*?<\/svg>/g, ' ');
 html = html.replace(/<(span|p|li|div)[^>]*\shidden[^>]*>[\s\S]*?<\/\1>/g, ' '); // shown only by the script

@@ -11,13 +11,8 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 
 // Files whose short lines are the author's own layout, with the reason.
-const KEEP = {
-  'src/content/posts/the-farm.md': 'a poem, by line',
-  'src/content/posts/picking-corn-2013.md': 'a poem, by line',
-  'src/content/articles/vermicomposting101.md': 'lettered steps, one to a line',
-  'src/content/articles/creative-corner.md': 'the contest note and the example piece, by line',
-};
-const DIRS = ['src/content/posts', 'src/content/articles', 'src/content/pages', 'src/content/team', 'src/content/events'];
+const KEEP = {};
+const DIRS = ['src/content/posts', 'src/content/pages', 'src/content/team', 'src/content/events'];
 const block = (s) => /^\s*(#|>|[-*+] |\d+\. |[a-z]\. |!\[|\||```|<)/.test(s);
 
 export function fragments(body) {

@@ -54,7 +54,7 @@ export function findings(file, rel, approved) {
     for (const k of ['title', 'reviewed', 'reviewer', 'found']) if (!String(row[k] ?? '').trim()) bad.push(`${rel}: its approval has no "${k}"`);
   }
   const all = [...texts(buf), extracted(file)].join('\n');
-  for (const [re, name] of BANNED) if (re.test(all)) bad.push(`${rel}: carries ${name} text. Filings with e-file authorization or contributor details never go on this site; CFTT supplies public-inspection copies`);
+  for (const [re, name] of BANNED) if (re.test(all)) bad.push(`${rel}: carries ${name} text. Filings with e-file authorization or contributor details never go on this site; The Matthews House supplies public-inspection copies on request`);
   return bad;
 }
 

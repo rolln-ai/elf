@@ -109,7 +109,7 @@ async function loadPage(page) {
     for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight * .7) {
       scrollTo(0, y);
       await new Promise(resolve => requestAnimationFrame(resolve));
-      if (innerWidth <= 704) {
+      if (getComputedStyle(document.querySelector('.call-row')).position === 'fixed') {
         const number = document.querySelector('.number');
         const box = number.getBoundingClientRect();
         if (!number.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2))) {
@@ -127,7 +127,7 @@ try {
   browser = await chromium.launch();
   for (const [width, height, scale, label] of [
     [1440, 900, 1, 'desktop'], [390, 844, 2, 'mobile'], [1024, 900, 1], [768, 1024, 1],
-    [320, 740, 1], [1280, 800, 1], [375, 667, 1], [360, 640, 1],
+    [320, 568, 1], [844, 390, 1], [1280, 800, 1], [375, 667, 1], [360, 640, 1],
     [430, 932, 1], [992, 850, 1], [1185, 900, 1], [1920, 1080, 1],
   ]) {
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: scale,

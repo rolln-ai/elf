@@ -1,83 +1,91 @@
 ---
 // The end-of-year campaign, "The Next Stop": its words, dates, levels, and
 // stops as the campaign page gives them (Settings: End-of-year campaign), with
-// no running total and no countdown. The route runs stop by stop. The end date
+// no running total and no countdown. Built from the concept's parts (design
+// review D7): a six-and-five head with supporters, the levels as ruled rows
+// (amount and name beside the organization's sentence), the stops as a plain
+// dated list, and Donate once in the head and once at the foot. The end date
 // lives in the CMS; the home page's link and callouts hide after it by
 // themselves (public/js/site.js), with no rebuild.
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import Go from '../components/Go.astro';
 import Arrowed from '../components/Arrowed.astro';
 import c from '../content/settings/campaign.json';
 import { site } from '../lib/site';
 import { block, line } from '../lib/text';
 import { to } from '../lib/links';
-import { getImage } from 'astro:assets';
-import mark from '../assets/brand/next-stop-campaign-mark.png';
 const where = 'settings/campaign.json';
-const markImg = await getImage({ src: mark, width: 640, format: 'webp', quality: 80 });
 const donate = site.links.donate;
 ---
 <Base title={c.title} description={c.description}>
-  <section class="page-head campaign-head" aria-labelledby="page-title">
-    <div class="grid">
-      <div class="head-copy">
-        <p class="kicker">{c.kicker}</p>
-        <h1 id="page-title">{c.heading}</h1>
-        <p class="lede">{c.intro}</p>
-        <div class="routes">
-          <a class="button" href={donate}><Go icon="heart" />{c.button}</a>
-          <Arrowed href="#levels" label={c.helpLabel} />
+  <PageHead heading={c.heading} kicker={c.kicker} lede={c.intro} photo={c.photo} photoAlt={c.photoAlt} position={c.position} where={where} actions={[{ label: c.button, href: 'pinned:donate' }]}>
+    <p class="alone"><Arrowed href="#levels" label={c.helpLabel} /></p>
+  </PageHead>
+  <div class="body sections">
+    <section class="sec split" aria-labelledby="journey-h">
+      <div class="grid">
+        <div class="sec-head"><h2 id="journey-h">{c.journeyHeading}</h2></div>
+        <div class="sec-text"><Fragment set:html={block(c.journeyText, where)} /></div>
+      </div>
+    </section>
+
+    <section class="sec split band" id="levels" aria-labelledby="levels-h">
+      <div class="grid">
+        <div class="sec-head"><h2 id="levels-h">{c.levelsHeading}</h2></div>
+        <div class="sec-text">
+          <ol class="rows levels" role="list">
+            {c.levels.map((l) => (
+              <li class="row">
+                <h3><span class="amount">{l.amount}</span> {l.name}</h3>
+                <div>
+                  <p>{l.text}</p>
+                  {l.note && <p class="note">{l.note}</p>}
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
-      <img class="mark" src={markImg.src} width="320" height="320" alt="" />
-    </div>
-  </section>
-  <div class="body">
-    <div class="grid">
-      <section class="prose" aria-labelledby="journey-h">
-        <h2 id="journey-h">{c.journeyHeading}</h2>
-        <Fragment set:html={block(c.journeyText, where)} />
-      </section>
+    </section>
 
-      <section class="under" id="levels" aria-labelledby="levels-h">
-        <h2 id="levels-h">{c.levelsHeading}</h2>
-      <ol class="levels">
-        {c.levels.map((l) => (
-          <li>
-            <p class="amount">{l.amount}</p>
-            <h3>{l.name}</h3>
-            <p>{l.text}</p>
-            {l.note && <p class="note">{l.note}</p>}
-          </li>
-        ))}
-      </ol>
-      </section>
-      <p class="back"><a class="button" href={donate}><Go icon="heart" />{c.button}</a></p>
+    <section class="sec split" aria-labelledby="stops-h">
+      <div class="grid">
+        <div class="sec-head"><h2 id="stops-h">{c.stopsHeading}</h2></div>
+        <div class="sec-text">
+          <ol class="rows stops" role="list">
+            {c.stops.map((s) => (
+              <li class="row">
+                <p class="when">{s.when}</p>
+                <div>
+                  <h3>{s.heading}</h3>
+                  <p>{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
 
-      <section class="under" aria-labelledby="stops-h">
-        <h2 id="stops-h">{c.stopsHeading}</h2>
-      <ol class="route">
-        {c.stops.map((s) => (
-          <li>
-            <p class="when">{s.when}</p>
-            <h3>{s.heading}</h3>
-            <p>{s.text}</p>
-          </li>
-        ))}
-      </ol>
-      </section>
+    <section class="sec split" aria-labelledby="tax-h">
+      <div class="grid">
+        <div class="sec-head"><h2 id="tax-h">{c.taxHeading}</h2></div>
+        <div class="sec-text">
+          <p set:html={line(c.taxText, where)} />
+          <p class="alone"><Arrowed href={to(c.taxLink, where)} label={c.taxLabel} /></p>
+        </div>
+      </div>
+    </section>
 
-      <section class="prose" aria-labelledby="tax-h">
-        <h2 id="tax-h">{c.taxHeading}</h2>
-        <p set:html={line(c.taxText, where)} />
-        <p class="alone"><a class="link" href={to(c.taxLink, where)}>{c.taxLabel} <Go /></a></p>
-      </section>
-
-      <section class="prose" aria-labelledby="closing-h">
-        <h2 id="closing-h">{c.closingHeading}</h2>
-        <Fragment set:html={block(c.closingText, where)} />
-        <p><a class="button" href={donate}><Go icon="heart" />{c.button}</a></p>
-      </section>
-    </div>
+    <section class="sec split" aria-labelledby="closing-h">
+      <div class="grid">
+        <div class="sec-head"><h2 id="closing-h">{c.closingHeading}</h2></div>
+        <div class="sec-text">
+          <Fragment set:html={block(c.closingText, where)} />
+          <p><a class="button" href={donate}><Go icon="heart" />{c.button}</a></p>
+        </div>
+      </div>
+    </section>
   </div>
 </Base>

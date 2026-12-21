@@ -9,7 +9,7 @@ import { to } from '../lib/links';
 interface Props { heading: string; lede?: string; kicker?: string; photo?: string; photoAlt?: string; position?: string; actions?: { label: string; href: string }[]; where: string }
 const { heading, lede = '', kicker, photo, photoAlt = '', position, actions = [], where } = Astro.props;
 const shot = photo ? await picture({ src: photo, alt: photoAlt, priority: true, pos: position, sizes: '(max-width: 62rem) 90vw, 40vw', where, cap: true }) : '';
-const links = actions.map((a, i) => ({ ...a, href: to(a.href, where), main: i === 0 && /^https:\/\/secure\.qgiv\.com\//.test(a.href) }));
+const links = actions.map((a, i) => { const href = to(a.href, where); return { ...a, href, main: i === 0 && /^https:\/\/secure\.qgiv\.com\//.test(href) }; });
 ---
 <section class:list={['page-head', { 'with-shot': shot }]} aria-labelledby="page-title">
   <div class="grid">

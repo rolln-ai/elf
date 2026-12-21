@@ -22,6 +22,9 @@ export const forms = linkHosts.forms as Record<string, Place & { words: string }
 export const slots = linkHosts.slots as { words: string[]; goes: string }[];
 /** How many links with a slot's words a page holds at least, by page ("*" is every page). */
 export const placed = linkHosts.placed as Record<string, Record<string, number>>;
+/** Each page's required actions, by section: its words and its address (security review S5). */
+export type Required = { page: string; section: string; words: string; goes: string };
+export const required = linkHosts.required as Required[];
 const BASE = 'https://preview.invalid';
 const has = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k);
 
@@ -161,6 +164,29 @@ export function wrongPlaced(html: string, page: string): string[] {
   };
   check({ ...placed['*'] }, anchors(html), 'the page');
   if (placed[page]) check(placed[page], anchors(mainOf(html)), 'the main content');
+  return bad;
+}
+/** A required action's address: a pinned name, forms:<name>, or the address itself. */
+const goesTo = (goes: string): string => goes.startsWith('forms:') ? (forms[goes.slice(6)]?.address ?? `(no form ${goes})`) : resolve(goes);
+/** One region of a built page's main content: the section whose id, or whose labelling heading's id, is this. */
+export function region(html: string, key: string): string | null {
+  const main = mainOf(html);
+  const k = key.replace(/[^a-z0-9-]/g, '');
+  const open = new RegExp(`<section\\b[^>]*\\s(?:id|aria-labelledby)="${k}"[^>]*>`, 'i').exec(main);
+  if (!open) return null;
+  const rest = main.slice(open.index);
+  const end = rest.search(/<\/section>/i);
+  return end < 0 ? rest : rest.slice(0, end);
+}
+/** Every required action a built page is missing from its section (security review S5). */
+export function wrongRequired(html: string, page: string): string[] {
+  const bad: string[] = [];
+  for (const r of required.filter((x) => x.page === page)) {
+    const part = region(html, r.section);
+    if (part === null) { bad.push(`the section "${r.section}" that holds the required "${r.words}" is missing`); continue; }
+    const to = goesTo(r.goes);
+    if (!anchors(part).some((a) => a.words === r.words.toLowerCase() && a.href === to)) bad.push(`the section "${r.section}" is missing its required "${r.words}" link to ${to}`);
+  }
   return bad;
 }
 /** The placements a page's own entry asks for, so a test can take each one away. */

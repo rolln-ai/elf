@@ -17,7 +17,7 @@
 //   node scripts/check-links.mjs [--hosts]      (exit 1 on any finding)
 import fs from 'node:fs';
 import path from 'node:path';
-import { fixed, forms, mailOk, pinned, placedOn, strayLinks, wrongFixed, wrongPlaced, wrongSlots } from '../src/lib/links.ts';
+import { fixed, forms, mailOk, pinned, placedOn, region, required, strayLinks, wrongFixed, wrongPlaced, wrongRequired, wrongSlots } from '../src/lib/links.ts';
 const root = fs.existsSync('.vercel/output/static') ? '.vercel/output/static' : 'dist/client';
 const cfg = JSON.parse(fs.readFileSync('routing.json', 'utf8'));
 const redirects = new Set((cfg.redirects || []).map((r) => r.source.replace('{/}?', '')));
@@ -74,7 +74,7 @@ for (const f of files) {
   const content = html.replace(/<div class="preview">[\s\S]*?<\/div>/, '').replace(/<link rel="canonical"[^>]*>/, '');
   const page = pageOf(f).replace(/^\/$|^\/index$/, '/');
   if (content.includes(CREDIT_MAIL)) bad.push(`${CREDIT_MAIL} is outside the preview note  ${where}`);
-  for (const s of [...strayLinks(content, page), ...wrongSlots(content), ...wrongPlaced(content, page), ...wrongFixed(content, page)]) bad.push(`${s}  ${where}`);
+  for (const s of [...strayLinks(content, page), ...wrongSlots(content), ...wrongPlaced(content, page), ...wrongRequired(content, page), ...wrongFixed(content, page)]) bad.push(`${s}  ${where}`);
   if (/kindful|https?:\/\/[^"\s]*bloom/i.test(html)) bad.push(`links the old Bloom donation page; Donate is pinned to Qgiv  ${where}`);
   if (/href="[^"]*(990|8879)[^"]*"/i.test(html)) bad.push(`links a tax filing  ${where}`);
   placed += content.split(`href="${pinned.donate}"`).length - 1;
@@ -84,6 +84,17 @@ for (const f of files) {
     const esc = words.toLowerCase();
     const without = content.replace(/(<main\b[\s\S]*?<\/main>)/i, (m) => m.replace(/<a\b[^>]*>([\s\S]*?)<\/a>/gi, (a, inner) => (inner.replace(/<span class="sr">[\s\S]*?<\/span>/gi, '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim().toLowerCase() === esc ? '' : a)));
     if (!wrongPlaced(without, page).some((b) => b.includes(`"${words}"`))) bad.push(`taking the body's "${words}" link away was not caught  ${where}`);
+    removals++;
+  }
+  // And each required action by section (security review S5): take its one rendered anchor away, in
+  // memory, and the check must name it. Every anchor in that section with its words goes.
+  for (const r of required.filter((x) => x.page === page)) {
+    const part = region(content, r.section);
+    if (part === null) continue; // wrongRequired has already said so
+    const words = r.words.toLowerCase();
+    const cut = part.replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi, (a, attrs, inner) => ((/\saria-label="([^"]*)"/i.exec(attrs)?.[1] ?? inner.replace(/<span class="sr">[\s\S]*?<\/span>/gi, '').replace(/<[^>]+>/g, '')).replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim().toLowerCase() === words ? '' : a));
+    if (cut === part) { bad.push(`the required "${r.words}" in "${r.section}" has no anchor to take away  ${where}`); continue; }
+    if (!wrongRequired(content.replace(part, cut), page).some((b) => b.includes(`"${r.section}"`) && b.includes(`"${r.words}"`))) bad.push(`taking the required "${r.words}" away from "${r.section}" was not caught  ${where}`);
     removals++;
   }
   // The header's Volunteer goes to this site's own Volunteer page on every page,
@@ -102,6 +113,8 @@ for (const f of files) {
   const text = html.replace(/<head[\s\S]*?<\/head>|<script[\s\S]*?<\/script>|<a\b[^>]*href="(?:tel|sms):[^"]*"[^>]*>[\s\S]*?<\/a>/g, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ');
   for (const m of text.matchAll(/\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/g)) if (!/fax:?\s*$/i.test(text.slice(Math.max(0, m.index - 12), m.index))) bad.push(`the phone number ${m[0]} is not a tel: link  ${where}`);
 }
+const built = new Set(files.map((f) => pageOf(f).replace(/^\/$|^\/index$/, '/')));
+for (const r of required) if (!built.has(r.page)) bad.push(`the required "${r.words}" names ${r.page}, which is not built`);
 for (const r of cfg.redirects || []) {
   if (/^https:/.test(r.destination)) continue;
   const [p0, hash] = r.destination.split('#');
@@ -121,5 +134,5 @@ for (const f of files.filter((f) => !/^(admin|gone|home)\b|^404/.test(f))) {
 }
 for (const b of [...new Set(bad)]) console.log('check-links: ' + b);
 if (process.argv.includes('--hosts')) for (const [h, c] of [...hosts].sort()) console.log(`  ${h}: ${c}`);
-console.log(`check-links: ${files.length} pages, ${n} internal links, ${ext} outside addresses on ${hosts.size} hosts, no forms and nothing embedded, every phone number a tel: link, ${placed} Donate links, all to ${pinned.donate}, open volunteer positions to ${pinned.volunteer}, ${removals} placed body links each caught when taken away, the header's Volunteer to /volunteer/ on ${volunteers} pages, ${Object.keys(fixed).length} fixed links and ${Object.keys(forms).length} outside forms each on its own page, ${new Set(bad).size} problem(s)`);
+console.log(`check-links: ${files.length} pages, ${n} internal links, ${ext} outside addresses on ${hosts.size} hosts, no forms and nothing embedded, every phone number a tel: link, ${placed} Donate links, all to ${pinned.donate}, open volunteer positions to ${pinned.volunteer}, ${removals} placed and required body links each caught when taken away, the header's Volunteer to /volunteer/ on ${volunteers} pages, ${Object.keys(fixed).length} fixed links and ${Object.keys(forms).length} outside forms each on its own page, ${new Set(bad).size} problem(s)`);
 process.exit(bad.length ? 1 : 0);

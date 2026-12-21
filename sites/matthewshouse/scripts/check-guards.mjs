@@ -11,7 +11,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { target, wrongTarget } from './lib/release-target.mjs';
 import { pullSettings, strayEnv } from './lib/release-pull.mjs';
-import { rules, pinned, fixed, forms, slots, placed, fixedLink, localPath, mailOk, resolve, strayLinks, wrongFixed, wrongPlaced, wrongSlots, filing } from '../src/lib/links.ts';
+import { rules, pinned, fixed, forms, slots, placed, required, fixedLink, localPath, mailOk, resolve, strayLinks, wrongFixed, wrongPlaced, wrongRequired, wrongSlots, filing } from '../src/lib/links.ts';
 import { reader, line, block, facts, slug } from '../src/lib/text.ts';
 
 const D = pinned.donate, V = pinned.volunteer;
@@ -98,6 +98,26 @@ for (const page of pages) {
     for (const o of ['https://evil.example/', `${h}#x`, '/ways-to-give/']) assert.ok((!short || wrongPlaced(html(i, a(w, o)), page).length) && wrongSlots(html(i, a(w, o))).length, `${page}: "${w}" must not go to ${o}`);
     n += 4;
     if (at === 'main') { assert.ok(wrongPlaced(html(i).replace('</header>', `${a(w, h)}</header>`) + `<footer>${a(w, h)}</footer>`, page).length, `${page}: a header or footer "${w}" must not stand in for the body's`); n++; }
+  });
+}
+
+// Required actions by page and section (security review S5): each must be in its own
+// section, with its words, to its address. Missing, moved to another section, sent
+// elsewhere, or only in the header or footer, it stops the build.
+assert.ok(required.length >= 14, 'the required actions are listed');
+for (const p of ['/', '/our-work/', '/child-care-contribution-tax-credit/', '/volunteer/', '/end-of-the-year-2026/']) assert.ok(required.some((r) => r.page === p), `${p} has required actions`);
+assert.equal(required.filter((r) => r.page === '/child-care-contribution-tax-credit/' && r.words === 'Tax Credit Form').length, 2, 'both tax credit form placements are required');
+assert.equal(required.filter((r) => r.page === '/our-work/').length, 2, 'both Our Work gift links are required');
+assert.ok(required.some((r) => r.page === '/' && r.goes === 'pinned:volunteer'), 'the home volunteer link is required');
+const addressOf = (g) => (g.startsWith('forms:') ? forms[g.slice(6)].address : resolve(g));
+for (const page of new Set(required.map((r) => r.page))) {
+  const mine = required.filter((r) => r.page === page);
+  const secs = [...new Set(mine.map((r) => r.section))];
+  const build = (skip = -1, swap = null, elsewhere = false) => `<header>${mine.map((r) => `<a href="${addressOf(r.goes)}">${r.words}</a>`).join('')}</header><main>${secs.map((sec) => `<section ${sec.endsWith('-h') || sec === 'page-title' ? 'aria-labelledby' : 'id'}="${sec}"><h2>x</h2>${mine.map((r, i) => (r.section !== sec || i === skip ? '' : `<a href="${swap && i === swap.i ? swap.to : addressOf(r.goes)}">${r.words}</a>`)).join('')}</section>`).join('')}${elsewhere ? '<section id="elsewhere">' + mine.map((r) => `<a href="${addressOf(r.goes)}">${r.words}</a>`).join('') + '</section>' : ''}</main><footer>${mine.map((r) => `<a href="${addressOf(r.goes)}">${r.words}</a>`).join('')}</footer>`;
+  assert.deepEqual(wrongRequired(build(), page), [], page); n++;
+  mine.forEach((r, i) => {
+    assert.ok(wrongRequired(build(i, null, true), page).some((b) => b.includes(`"${r.words}"`)), `${page}: without "${r.words}" in "${r.section}" must be refused, even with it in the header, the footer, and another section`); n++;
+    for (const to of ['https://evil.example/', '/contact/', addressOf(r.goes) + 'x']) { assert.ok(wrongRequired(build(-1, { i, to }), page).some((b) => b.includes(`"${r.words}"`)), `${page}: "${r.words}" to ${to} must be refused`); n++; }
   });
 }
 

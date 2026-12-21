@@ -165,7 +165,7 @@ for (const dir of Object.keys(URL_OF)) for (const f of fs.readdirSync(`src/conte
   fields(parse(front), url, `${dir}/${f}`);
   body(text, url, `${dir}/${f}`);
 }
-const SETTINGS = { 'home.json': '/', 'campaign.json': '/end-of-the-year-2026/', 'site.json': '/contact/', 'programs.json': '/', 'giving.json': '/ways-to-give/', 'volunteer.json': '/volunteer/', 'partners.json': '/about-us/', 'membership.json': '/business-membership/', 'report.json': '/annual-report-2025/', 'work.json': '/our-work/' };
+const SETTINGS = { 'home.json': '/', 'campaign.json': '/end-of-the-year-2026/', 'site.json': '/contact/', 'programs.json': '/', 'giving.json': '/ways-to-give/', 'volunteer.json': '/volunteer/', 'partners.json': '/about-us/', 'membership.json': '/business-membership/', 'report.json': '/annual-report-2025/', 'work.json': '/our-work/', 'shelter.json': '/shelter/', 'about.json': '/about-us/' };
 for (const f of fs.readdirSync('src/content/settings').filter((f) => f.endsWith('.json')).sort()) {
   if (!(f in SETTINGS)) { console.log(`check-words: src/content/settings/${f} has no page of the old site in SETTINGS`); process.exit(1); }
   fields(JSON.parse(fs.readFileSync(`src/content/settings/${f}`, 'utf8')), SETTINGS[f], `settings/${f}`);

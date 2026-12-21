@@ -51,7 +51,7 @@ const ld = post ? [{ '@context': 'https://schema.org', '@type': 'BlogPosting', h
     </article>
   ) : (
     <>
-      <PageHead heading={page!.heading ?? page!.title} lede={page!.lede} photo={page!.photo} photoAlt={page!.photoAlt} position={page!.position} actions={page!.actions} where={where}>
+      <PageHead heading={page!.heading ?? page!.title} kicker={page!.kicker || undefined} lede={page!.lede} photo={page!.photo} photoAlt={page!.photoAlt} position={page!.position} actions={page!.actions} where={where}>
         {page!.phone && <p class="dial-line"><a class="dial" href={tel(page!.phone)}><Go icon="phone" />{page!.phone}</a></p>}
       </PageHead>
       <div class="body">

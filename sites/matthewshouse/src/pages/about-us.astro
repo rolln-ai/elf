@@ -1,0 +1,76 @@
+---
+// About Us: the founder story on yellow beside the rotary phone (its finger
+// wheel turns as the story comes into view, the page's one motion), the team as
+// a directory, the board as text with no portraits, and the partners. Words
+// from /about-us/ (Settings: About Us; Team and board).
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Telephone from '../components/Telephone.astro';
+import Go from '../components/Go.astro';
+import a from '../content/settings/about.json';
+import { mail } from '../lib/site';
+import { block } from '../lib/text';
+import { picture } from '../lib/photos';
+import { to } from '../lib/links';
+const where = 'settings/about.json';
+const everyone = (await getCollection('team')).sort((x, y) => x.data.order - y.data.order);
+const groups = (['administrative', 'development', 'programs'] as const).map((g) => ({
+  id: g, heading: a[`${g}Heading`],
+  people: everyone.filter((p) => p.data.group === g),
+}));
+const staff = await Promise.all(groups.map(async (g) => ({ ...g, people: await Promise.all(g.people.map(async (p) => ({ ...p.data, shot: p.data.photo ? await picture({ src: p.data.photo, alt: p.data.photoAlt ?? '', sizes: '88px', max: 240, where: `team/${p.id}.md` }) : '' }))) })));
+const board = everyone.filter((p) => p.data.group === 'board');
+---
+<Base title={a.title} description={a.description}>
+  <PageHead heading={a.heading} kicker={a.kicker} where={where} />
+
+  <section id="story" class="story space" aria-labelledby="story-h">
+    <div class="grid">
+      <div class="copy">
+        <h2 id="story-h">{a.storyHeading}</h2>
+        <Fragment set:html={block(a.storyText, where)} />
+        <a class="link" href={to(a.storyLink, where)}>{a.storyLabel} <Go /></a>
+      </div>
+      <Telephone />
+    </div>
+  </section>
+
+  <div class="body space-top">
+    <div class="grid">
+      {staff.map((g) => (
+        <section class="people" aria-labelledby={`${g.id}-h`}>
+          <h2 id={`${g.id}-h`}>{g.heading}</h2>
+          {g.people.map((p) => (
+            <article class:list={['person', { 'text-only': !p.shot }]}>
+              {p.shot && <Fragment set:html={p.shot} />}
+              <div>
+                <h3>{p.name}</h3>
+                <p>{p.role}</p>
+                {p.since && <p>{a.sinceLabel} {p.since}</p>}
+                {p.email && <a href={mail(p.email)}>{p.email}</a>}
+              </div>
+            </article>
+          ))}
+        </section>
+      ))}
+
+      <section class="board" aria-labelledby="board-h">
+        <h2 id="board-h">{a.boardHeading}</h2>
+        {board.map((p) => (
+          <article class:list={['member', { short: !p.body?.trim() }]}>
+            <h3>{p.data.name}</h3>
+            {p.data.role && <p class="role">{p.data.role}</p>}
+            {p.body?.trim() && <Fragment set:html={block(p.body, `team/${p.id}.md`)} />}
+          </article>
+        ))}
+      </section>
+
+      <section class="prose" id="partners" aria-labelledby="partners-h">
+        <h2 id="partners-h">{a.partnersHeading}</h2>
+        <Fragment set:html={block(a.partnersText, where)} />
+        <p class="alone"><a class="link" href={to(a.partnersLink, where)}>{a.partnersLabel} <Go /></a></p>
+      </section>
+    </div>
+  </div>
+</Base>

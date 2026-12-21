@@ -40,11 +40,16 @@ const NAMES: Record<string, string> = {
   shelter_: 'A safe place to land', programs: 'Programs', story: 'From Day One', storyQuote: 'Jerri’s words, as quoted', give: 'Together We Are Stronger', volunteerLabel: 'Volunteer link: words',
   photo: 'Photo', alt: ALT, linkLabel: 'Words on the home page link', end: 'Ends (2026-12-31T23:59, Fort Collins time): the home link and callouts hide after this, with no rebuild', button: 'Button words',
   levels: 'Gift levels, word for word', amount: 'Amount', stops: 'Stops', when: 'When', storiesText: 'Stories', tax: 'Tax credit', closing: 'Closing',
+  promise: 'Free, confidential line', refer: 'Referral link', facts: 'Quick facts', helping: 'Pages for helping someone else', alone: 'You don’t have to figure this out alone', referButton: 'Refer or Sign Up button: words',
+  quote: 'Pull quote', services: 'Services', steps: 'How it works', places: 'Places', kind: 'What it is', address: 'Address', believe: 'We Believe in Your Full Potential', faq: 'Frequently asked questions',
+  administrative: 'Administrative Team', development: 'Development Team', board: 'Board of Directors', since: 'Serving TMH Since', partners: 'Our Partners',
+  why: 'Why it matters', tiers: 'Membership tiers, word for word', members: 'Business members', talk: 'Ready to Get Rooted?', contacts: 'Development team contacts', role: 'Title',
+  sections: 'Report sections', id: 'Link name (#section), lowercase with hyphens', financials: 'Financials', donations: '2025 donations', total: 'Total contributions', donors: 'Donors & Partners', lists: 'Donor and partner lists', names: 'Names',
 };
-const PART: Record<string, string> = { Heading: 'heading', Text: 'text', Photo: 'photo', Alt: ALT.toLowerCase(), Name: 'name', Link: 'link', Label: 'words on the link', Quote: 'quote' };
+const PART: Record<string, string> = { Kicker: 'the small heading above', Heading: 'heading', Text: 'text', Photo: 'photo', Alt: ALT.toLowerCase(), Name: 'name', Link: 'link', Label: 'words on the link', Quote: 'quote' };
 function call(key: string): string {
   if (Object.hasOwn(NAMES, key)) return NAMES[key];
-  const m = /^(.+?)(Heading|Text|Photo|Alt|Name|Link|Label|Quote)$/.exec(key);
+  const m = /^(.+?)(Kicker|Heading|Text|Photo|Alt|Name|Link|Label|Quote)$/.exec(key);
   if (m && Object.hasOwn(NAMES, m[1])) return `${NAMES[m[1]].replace(/ \(.*\)$/, '')}: ${PART[m[2]]}`;
   if (m && Object.hasOwn(NAMES, `${m[1]}_`)) return `${NAMES[`${m[1]}_`]}: ${PART[m[2]]}`;
   throw new Error(`src/pages/admin/config.yml.ts has no name for the field "${key}"`);
@@ -98,7 +103,7 @@ export const GET: APIRoute = async ({ site }) => {
   const link = (name: string, label: string): Field => ({ name, label, widget: 'list', required: false, collapsed: true, summary: '{{label}}', fields: [text('label', 'Words on the link'), text('href', LINK, { pattern: HREF }), maybe('note', 'Note after the link')] });
   const clock = { widget: 'datetime', format: 'YYYY-MM-DDTHH:mm', date_format: 'YYYY-MM-DD', time_format: 'HH:mm', picker_utc: false };
   const folder = { create: true, extension: 'md', format: 'frontmatter', slug: '{{slug}}', editor: { preview: false } };
-  const SETTING_LABELS: Record<string, string> = { site: 'Contacts, emergency numbers, locations and hours, and the footer', home: 'Home page', campaign: 'End-of-year campaign: dates, end date, levels, stops, and button', giving: 'Giving: planned giving, the tax credit, and the development contact', volunteer: 'Volunteer info', programs: 'Programs: ages, referral links, and contacts', partners: 'Partners', membership: 'Business members and membership tiers', report: 'Annual Report 2025' };
+  const SETTING_LABELS: Record<string, string> = { site: 'Contacts, emergency numbers, locations and hours, and the footer', home: 'Home page', campaign: 'End-of-year campaign: dates, end date, levels, stops, and button', giving: 'Giving: planned giving, the tax credit, and the development contact', volunteer: 'Volunteer info', programs: 'Programs: ages, referral links, and contacts', shelter: 'The Landing Youth Shelter and Get help', about: 'About Us: the story, team headings, and partners', membership: 'Business Membership: tiers and contacts', report: 'Annual Report 2025: figures, stories, and donor lists', partners: 'Partners', membership: 'Business members and membership tiers', report: 'Annual Report 2025' };
 
   const config = {
     backend: { name: 'github', repo, branch, base_url: base, auth_endpoint: 'api/auth' },
@@ -115,7 +120,7 @@ export const GET: APIRoute = async ({ site }) => {
         description: 'The program pages, Volunteer, Ways to Give, Our Work, and the other pages. Each "## Heading" in the text starts a section; a section with a photo becomes a story row. A page’s address is its file name, so old links keep working.',
         summary: '{{title}}',
         fields: [
-          text('title', 'Page title (the browser tab and search engines)'), maybe('heading', 'Heading, if not the title'),
+          text('title', 'Page title (the browser tab and search engines)'), maybe('heading', 'Heading, if not the title'), maybe('kicker', 'The small heading above it'),
           maybe('lede', 'First paragraph', { widget: 'text' }), maybe('description', 'One or two sentences for search engines', { widget: 'text' }),
           photo(false), maybe('photoAlt', ALT), maybe('position', 'Where the crop keeps its subject (50% 30%)'),
           link('actions', 'Links under the head'),

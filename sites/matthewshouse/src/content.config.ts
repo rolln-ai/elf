@@ -20,6 +20,8 @@ const pages = defineCollection({
     title: z.string(),
     // The page's own heading. Defaults to the title.
     heading: z.string().optional(),
+    // The small heading above it, as the old site set it.
+    kicker: z.string().default(''),
     lede: z.string().default(''),
     description: z.string().default(''),
     photo: photo.optional(),

@@ -1,0 +1,67 @@
+---
+// Business Membership: the four tiers side by side, the members, and the
+// development team. Words from /business-membership/ (Settings: Business
+// Membership); the member names from the 2025 annual report.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Go from '../components/Go.astro';
+import m from '../content/settings/membership.json';
+import { mail, tel } from '../lib/site';
+import { block } from '../lib/text';
+import { to } from '../lib/links';
+const where = 'settings/membership.json';
+---
+<Base title={m.title} description={m.description}>
+  <PageHead heading={m.heading} kicker={m.kicker} lede={m.lede} photo={m.photo} photoAlt={m.photoAlt} where={where} actions={[{ label: 'Donate', href: 'pinned:donate' }]} />
+  <div class="body">
+    <div class="grid">
+      <section class="prose" aria-labelledby="why-h">
+        <p class="kicker">{m.whyKicker}</p>
+        <h2 id="why-h">{m.whyHeading}</h2>
+        <Fragment set:html={block(m.whyText, where)} />
+      </section>
+
+      <section class="prose wide" aria-labelledby="tiers-h">
+        <h2 id="tiers-h">{m.tiersHeading}</h2>
+        <p>{m.tiersText}</p>
+      </section>
+      <ol class="levels tiers">
+        {m.tiers.map((t) => (
+          <li>
+            <p class="amount">{t.amount}</p>
+            <h3>{t.name}</h3>
+            <ul>{t.items.map((i) => <li>{i}</li>)}</ul>
+          </li>
+        ))}
+      </ol>
+
+      <figure class="pullquote">
+        <blockquote>{m.quoteText}</blockquote>
+        <figcaption>{m.quoteName}</figcaption>
+      </figure>
+
+      <section class="prose" aria-labelledby="members-h">
+        <h2 id="members-h">{m.membersHeading}</h2>
+        <ul class="names">{m.members.map((n) => <li>{n}</li>)}</ul>
+        <p class="alone"><a class="link" href={to(m.membersLink, where)}>{m.membersLabel} <Go /></a></p>
+      </section>
+
+      <section class="prose" aria-labelledby="talk-h">
+        <h2 id="talk-h">{m.talkHeading}</h2>
+        <Fragment set:html={block(m.talkText, where)} />
+      </section>
+      <ul class="places">
+        {m.contacts.map((c) => (
+          <li>
+            <h3>{c.name}</h3>
+            <p class="kicker">{c.role}</p>
+            <ul class="lines">
+              <li><a href={mail(c.email)}>{c.email}</a></li>
+              <li><a class="tel" href={tel(c.phone)}>{c.phone}</a></li>
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</Base>

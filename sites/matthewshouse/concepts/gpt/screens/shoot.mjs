@@ -40,7 +40,7 @@ async function settle(page) {
 async function shoot(page, name, fullPage) {
   const bytes = await page.screenshot({ fullPage, timeout: 25000 });
   const filename = resolve(folder, name + '.png');
-  const { size, width, height } = await sharp(bytes).png({ compressionLevel: 9 }).toFile(filename);
+  const { size, width, height } = await sharp(bytes).png({ palette: true, colours: 256, dither: .55, effort: 8, compressionLevel: 9 }).toFile(filename);
   console.log(name, width, height, size);
 }
 

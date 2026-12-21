@@ -24,7 +24,6 @@
   color: var(--navy);
   background: var(--paper);
   font-family: Atkinson, Arial, sans-serif;
-  font-size-adjust: none;
   -webkit-text-size-adjust: 100%;
 }
 * {box-sizing:border-box}
@@ -82,13 +81,13 @@ address {display:flex; flex-direction:column; font-style:normal}
 .site-header a:not(.button, .brand):hover {text-decoration:underline}
 .help {font-weight:750; gap:.3em}
 .help svg, .dock-help svg {transform:rotate(-45deg) scale(.80)}
-.menu, .dock-help, .number svg {display:none}
+.menu, .dock-help, .number svg, .number b span {display:none}
 .intro {background:var(--navy); color:var(--paper); overflow:clip}
 .team {
   width:100%;
   height:clamp(21rem, 32vw, 38rem);
   object-fit:cover;
-  object-position:50% 46%;
+  object-position:50% 48%;
 }
 .welcome {
   position:relative;
@@ -97,13 +96,14 @@ address {display:flex; flex-direction:column; font-style:normal}
   background:var(--navy)
 }
 .welcome .grid {padding-block:clamp(3.5rem, 4.4vw, 5.5rem) clamp(4rem, 5.5vw, 6.75rem); align-items:center}
-h1 {grid-column:1/9; font-size:clamp(3rem, 4.85vw, 4.96rem); max-width:23ch; text-wrap:pretty}
+h1 {grid-column:1/9; font-size:clamp(3rem, 4.85vw, 4.96rem); letter-spacing:-.036em; text-wrap:pretty}
+@media (min-width:62rem) { h1 span {display:block} }
 .helpline {grid-column:9/-1; position:relative; padding-top:clamp(4rem, 5.5vw, 6.25rem); align-self:center}
-.receiver {position:absolute; width:124%; height:auto; left:-1%; bottom:calc(100% - clamp(3.7rem, 5vw, 5.8rem)); overflow:visible; pointer-events:none}
+.receiver {position:absolute; width:131%; height:auto; left:-1%; bottom:calc(100% - clamp(3.7rem, 4.7vw, 5.8rem)); overflow:visible; pointer-events:none}
 .helpline h2 {font:650 clamp(1.25rem, 1.7vw, 1.75rem)/1.2 Atkinson, sans-serif; letter-spacing:-.02em}
 .number {font-size:clamp(2rem, 2.95vw, 3.35rem); color:var(--yellow); font-weight:700; text-decoration:none; letter-spacing:-.035em; gap:.45em; line-height:1.45; white-space:nowrap}
-.number span {text-decoration:underline; text-underline-offset:.12em; text-decoration-thickness:.06em}
-.number:hover span {text-decoration-thickness:.1em}
+.number > span {text-decoration:underline; text-underline-offset:.12em; text-decoration-thickness:.06em}
+.number:hover > span {text-decoration-thickness:.1em}
 .number b {font-size:.54em; letter-spacing:0; font-weight:650; color:var(--paper)}
 .helpline p {font-size:1.125rem; line-height:1.35; margin-top:.3rem}
 .scene {width:100%; object-fit:cover; border-radius:var(--round)}
@@ -136,7 +136,14 @@ summary::before, summary::after {
   right:.22em; top:calc(50% - 1.5px); background:currentColor; border-radius:3px;
 }
 details:not([open]) summary::after {transform:rotate(90deg)}
-.directory .scene {position:absolute; top:0; right:0; width:calc((100% + var(--gap)) * 5 / 12 - var(--gap)); height:100%}
+@media (min-width:62rem) {
+  .directory:not(:has([open]))::after {
+    content:"";
+    background:center / cover url("./assets/youth.webp");
+    border-radius:var(--round);
+  }
+}
+.directory:not(:has([open]))::after, .directory .scene {position:absolute; top:0; right:0; width:calc((100% + var(--gap)) * 5 / 12 - var(--gap)); height:100%}
 .directory p {margin:0 0 .6rem}
 .directory a {margin-bottom:1.125rem}
 .routes {display:flex; gap:.45rem clamp(1.25rem, 2.35vw, 3rem); flex-wrap:wrap; align-items:center}
@@ -171,7 +178,7 @@ footer nav a:hover {text-decoration:underline}
   .helpline h2 {font-size:1.25rem}
   .number {font-size:2.85vw}
   .helpline p {max-width:28ch}
-  .directory .scene {width:calc(50% - var(--gap) * 1.5)}
+  .directory:not(:has([open]))::after, .directory .scene {width:calc(50% - var(--gap) * 1.5)}
 }
 @media (max-width: 61.999rem) {
   :root {--gutter:5.55vw}
@@ -200,7 +207,7 @@ footer nav a:hover {text-decoration:underline}
   .preview .link {margin-left:0}
 }
 @media (max-width: 44rem) {
-  :root {--gutter:max(1.25rem, 6.15vw); --gap:.4rem; --dock:calc(4.4rem + env(safe-area-inset-bottom)); scroll-padding-bottom:calc(var(--dock) + 1rem)}
+  :root {--gutter:max(1.25rem, 6.15vw); --gap:.4rem; --dock:calc(5.2rem + env(safe-area-inset-bottom)); scroll-padding-bottom:calc(var(--dock) + 1rem)}
   body {font-size:1.125rem}
   .site-header .grid {padding-block:.75rem}
   .site-header {font-size:1.025rem}
@@ -213,9 +220,10 @@ footer nav a:hover {text-decoration:underline}
   .actions .button svg {display:none}
   .site-header nav {flex-wrap:wrap; column-gap:2rem; row-gap:0}
   .site-header nav a {width:calc(50% - 1rem)}
-  .team {height:clamp(15rem,76vw,23rem); object-position:90% 46%}
+  .intro {min-height:min(52rem, 100svh - var(--dock))}
+  .team {height:clamp(15rem,76vw,23rem); object-position:50% 47%}
   .welcome {margin-top:-1.2rem}
-  .welcome .grid {padding-block:2.4rem 3rem; row-gap:2rem}
+  .welcome .grid {padding-block:2.4rem 3rem; row-gap:2.4rem}
   h1 {grid-column:1/-1; font-size:clamp(2rem,9.82vw,3.5rem); line-height:1.035; text-wrap:balance; max-width:100%}
   .helpline {grid-column:1/-1; padding:0 0 0 32%}
   .receiver {width:64%; left:-33.5%; bottom:auto; top:50%; transform:translateY(-50%) scaleX(-1)}
@@ -235,9 +243,15 @@ footer nav a:hover {text-decoration:underline}
     color:var(--navy);
     padding:.5rem var(--gutter) calc(.5rem + env(safe-area-inset-bottom));
   }
-  .number {color:var(--navy); font-size:clamp(1.125rem,5.2vw,1.5rem); gap:.35em}
-  .number svg {display:block; width:1em; height:1em}
-  .number b {color:inherit; font-size:.8em}
+  .number {
+    color:var(--navy); font-size:clamp(1.125rem,5.3vw,1.5rem);
+    display:grid; grid-template-columns:auto 1fr;
+    row-gap:0; line-height:1.25;
+  }
+  .number svg {display:block; grid-row:1/3; width:1.25em; height:1.25em}
+  .number b {color:inherit; font-size:1rem; grid-row:1; grid-column:2}
+  .number b span {display:inline}
+  .number > span {grid-row:2; grid-column:2}
   .dock-help {display:inline-flex; gap:.17em; white-space:nowrap}
   .feature .scene, .directory .scene {aspect-ratio:1.28}
   .feature .scene {margin-bottom:2.125rem}
@@ -254,6 +268,7 @@ footer nav a:hover {text-decoration:underline}
   .preview {margin-top:2rem}
 }
 @media (max-width: 23.5rem) {
+  .number {column-gap:0}
   .number svg {display:none}
   .site-header {font-size:1rem}
   .actions {gap:.5rem}
@@ -275,7 +290,7 @@ footer nav a:hover {text-decoration:underline}
     .coil {
       animation:unwind linear both;
       animation-timeline:view();
-      animation-range:exit-crossing 0% exit-crossing 100%;
+      animation-range:cover 32% cover 90%;
     }
     .wheel {
       animation:dial ease-in-out both;

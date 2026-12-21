@@ -230,14 +230,13 @@ footer .office p {color:var(--paper)}
 footer .emergency {grid-column:7/-1}
 footer .emergency p, footer .emergency li {color:var(--paper)}
 .emergency ul {list-style:none; padding:0; margin-top:.75rem; display:grid; gap:.25rem}
-.emergency li a {display:inline-flex; min-height:48px; align-items:center; font-weight:700}
+.emergency li a {font-weight:700}
 .ein {margin-top:1rem}
 footer nav {grid-column:span 4; display:flex; flex-direction:column}
 footer nav a {text-decoration:none}
 footer nav a:hover {text-decoration:underline}
 footer .follow .link {margin-top:.75rem; text-decoration:underline}
 .preview {grid-column:1/-1; margin-top:1.25rem; border-top:1px solid var(--cream); padding-top:2rem; font-size:1.125rem}
-.preview p {max-width:none}
 .preview a {min-height:0; display:inline}
 
 /* Inner pages: the home page's type scale, grid, palette, and spacing */
@@ -252,6 +251,7 @@ footer .follow .link {margin-top:.75rem; text-decoration:underline}
 .page-head.with-shot .head-copy {grid-row:1}
 .page-head.with-shot .shot img {aspect-ratio:1.16; object-fit:cover}
 .kicker {font-weight:700; color:var(--body)}
+.page-head .grid > .kicker {grid-column:1/-1}
 .body {padding-bottom:var(--space)}
 .band + .body, .space-top {padding-top:var(--space)}
 .body > .grid {row-gap:clamp(3.5rem, 6vw, 6rem); align-items:start}
@@ -288,7 +288,7 @@ footer .follow .link {margin-top:.75rem; text-decoration:underline}
 .facts ul {list-style:none; padding:0; display:grid; gap:.25rem}
 .facts li {font:600 clamp(1.25rem, 1.8vw, 1.75rem)/1.3 var(--display); letter-spacing:-.02em}
 .facts p {margin-top:1rem}
-.facts nav {margin-top:2rem}
+.facts .helping-links {margin-top:2rem}
 .facts h3 {font:700 1.125rem/1.3 Atkinson, sans-serif; letter-spacing:0; margin-bottom:.25rem}
 .facts .helping {list-style:none; padding:0}
 .facts .helping a {display:inline-flex; min-height:48px; align-items:center; font-weight:700}
@@ -311,7 +311,9 @@ footer .follow .link {margin-top:.75rem; text-decoration:underline}
 .places {grid-column:1/-1; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap:2rem var(--gap); list-style:none; padding:0}
 .places h3, .places h2 {font:600 clamp(1.5rem, 2vw, 2rem)/1.15 var(--display); letter-spacing:-.03em; margin:0 0 .5rem}
 .places p, .places li {color:var(--body)}
-.places address a, .places .lines a {min-height:48px; display:inline-flex; align-items:center}
+.places address a, .places .lines a {display:inline}
+.places .lines a.line {display:inline-flex; min-height:48px; align-items:center}
+.places address a.line {display:inline-flex; min-height:48px; align-items:center}
 .places .lines {list-style:none; padding:0}
 .faq {grid-column:1/9}
 .faq details {border-top:2px solid var(--navy)}
@@ -323,12 +325,15 @@ footer .follow .link {margin-top:.75rem; text-decoration:underline}
 /* About us: the team, as a directory, and the board as text */
 .people {grid-column:1/-1; display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); column-gap:var(--gap); row-gap:2.5rem}
 .people > h2 {grid-column:1/-1}
-.person {grid-column:span 4; display:grid; grid-template-columns:5.5rem 1fr; gap:1rem; align-items:start}
+.person {grid-column:span 4; display:grid; grid-template-columns:5.5rem minmax(0,1fr); gap:1rem; align-items:start}
 .person img {width:5.5rem; height:5.5rem; border-radius:50%; object-fit:cover}
 .person.text-only {grid-template-columns:1fr}
 .person h3 {margin:0; font:600 1.5rem/1.15 var(--display); letter-spacing:-.025em}
 .person p {color:var(--body); font-size:1.125rem}
 .person a {min-height:48px; display:inline-flex}
+.person > div {min-width:0}
+.person a, .prose a, .reading a {overflow-wrap:anywhere}
+.prose, .reading {overflow-wrap:break-word}
 .board {grid-column:1/-1; display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); column-gap:var(--gap); row-gap:2rem}
 .board > h2 {grid-column:1/-1}
 .board .member {grid-column:span 6; border-top:2px solid var(--navy); padding-top:1rem}
@@ -439,7 +444,7 @@ footer .follow .link {margin-top:.75rem; text-decoration:underline}
 }
 @media (max-width: 61.999rem) {
   .report-sec > header, .report-sec > .content {grid-column:1/-1}
-  .report-sec > header {margin-bottom:1.5rem}
+  .report-sec > header {margin-bottom:0}
   .report-nav {position:static}
   .campaign-head .head-copy {grid-column:1/-1; grid-row:2}
   .campaign-head .mark {grid-column:1/-1; grid-row:1; justify-self:start; width:9rem}
@@ -481,7 +486,7 @@ footer .follow .link {margin-top:.75rem; text-decoration:underline}
   :root {--gutter:max(1.25rem, 6.15vw); --gap:.4rem; --dock:calc(5.2rem + env(safe-area-inset-bottom))}
   body {font-size:1.125rem}
   .site-header .grid {padding-block:.75rem}
-  .site-header {font-size:1.025rem}
+  .site-header {font-size:1.0625rem}
   .brand {width:min(26vw,7rem); grid-column:1/5}
   .actions {grid-column:5/-1; gap:clamp(.75rem,3.7vw,1.5rem)}
   .actions .help {display:none}
@@ -505,7 +510,7 @@ footer .follow .link {margin-top:.75rem; text-decoration:underline}
   .dock .grid {display:flex}
   .dock .number {display:grid; grid-template-columns:auto 1fr; row-gap:0; column-gap:.6em; font-size:clamp(1.125rem,5.3vw,1.5rem)}
   .dock .number svg {grid-row:1/3}
-  .dock .number b {font-size:1rem; grid-row:1; grid-column:2}
+  .dock .number b {font-size:1.0625rem; grid-row:1; grid-column:2}
   .dock .digits {grid-row:2; grid-column:2}
   .feature .scene, .directory .scene {aspect-ratio:1.28}
   .feature .scene, .feature > .shot {margin-bottom:2.125rem}
@@ -542,12 +547,12 @@ footer .follow .link {margin-top:.75rem; text-decoration:underline}
 @media (max-width: 23.5rem) {
   .dock .number {column-gap:0}
   .dock .number svg {display:none}
-  .site-header {font-size:1rem}
+  .site-header {font-size:1.0625rem}
   .actions {gap:.5rem}
   .actions .button {padding-inline:.7em}
   .helpline {padding-left:27%}
   .receiver {left:-39%}
-  .dock-help {font-size:1rem}
+  .dock-help {font-size:1.0625rem}
   .dock-help svg {display:none}
 }
 
@@ -578,7 +583,7 @@ footer .follow .link {margin-top:.75rem; text-decoration:underline}
 }
 @media (prefers-contrast: more) {
   :root {--body:var(--navy)}
-  .button {border-width:3px}
+  .button {border-width:3px; outline:2px solid currentColor; outline-offset:2px}
 }
 @media print {
   .dock, .site-header nav, .actions, .receiver, .telephone {display:none}
@@ -608,3 +613,30 @@ footer .follow .link {margin-top:.75rem; text-decoration:underline}
 
 /* Contact: five places, three to a row on wide screens */
 @media (min-width:62rem) { .places.contact {grid-template-columns:repeat(3, minmax(0,1fr))} }
+
+/* Phones: three people to a row is too tight below 62rem, and the tax credit
+   tables stack, each row's label over its three amounts */
+@media (max-width:61.999rem) { .person {grid-column:span 6} }
+@media (max-width:40rem) {
+  .person {grid-column:1/-1}
+  .prose table, .prose thead, .prose tbody {display:block}
+  .prose tr {display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); column-gap:.75rem; border-bottom:1px solid var(--body); padding-block:.6rem}
+  .prose th, .prose td {border:0; padding:0}
+  .prose th:first-child, .prose td:first-child {grid-column:1/-1; text-align:left; padding-bottom:.25rem}
+}
+
+/* A link on a line of its own is a full target; a long one wraps as words,
+   its arrow kept beside its last word (.nb) */
+.back a, p.alone a, .routes a {min-height:48px; display:inline-flex; align-items:center}
+a.wraps {display:inline-block; min-height:48px; padding-block:.75rem; line-height:1.25}
+a.wraps svg {display:inline-block; vertical-align:-.2em; margin-left:.35em}
+.tel, .dial {white-space:nowrap}
+
+/* Annual report: on a wide screen each section's heading stays beside its words */
+@media (min-width:62rem) { .report-sec > header {position:sticky; top:7rem} }
+@media (max-width:61.999rem) { .body > .grid.report-sec, .grid.report-sec {row-gap:1.25rem} }
+/* Campaign: the levels and the stops sit right under their headings */
+.under {grid-column:1/-1}
+.under > h2 {font-size:clamp(2rem, 3.4vw, 3.5rem); margin-bottom:clamp(1.5rem, 3vw, 2.5rem)}
+.report-sec .content > :first-child {margin-top:0}
+li a.line, p a.line, address a.line {display:inline-flex; min-height:48px; align-items:center}

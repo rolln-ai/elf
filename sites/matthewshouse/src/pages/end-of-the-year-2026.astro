@@ -6,6 +6,7 @@
 // themselves (public/js/site.js), with no rebuild.
 import Base from '../layouts/Base.astro';
 import Go from '../components/Go.astro';
+import Arrowed from '../components/Arrowed.astro';
 import c from '../content/settings/campaign.json';
 import { site } from '../lib/site';
 import { block, line } from '../lib/text';
@@ -25,7 +26,7 @@ const donate = site.links.donate;
         <p class="lede">{c.intro}</p>
         <div class="routes">
           <a class="button" href={donate}><Go icon="heart" />{c.button}</a>
-          <a class="link" href="#levels">{c.helpLabel} <Go /></a>
+          <Arrowed href="#levels" label={c.helpLabel} />
         </div>
       </div>
       <img class="mark" src={markImg.src} width="320" height="320" alt="" />
@@ -38,9 +39,8 @@ const donate = site.links.donate;
         <Fragment set:html={block(c.journeyText, where)} />
       </section>
 
-      <section class="prose wide" id="levels" aria-labelledby="levels-h">
+      <section class="under" id="levels" aria-labelledby="levels-h">
         <h2 id="levels-h">{c.levelsHeading}</h2>
-      </section>
       <ol class="levels">
         {c.levels.map((l) => (
           <li>
@@ -51,11 +51,11 @@ const donate = site.links.donate;
           </li>
         ))}
       </ol>
+      </section>
       <p class="back"><a class="button" href={donate}><Go icon="heart" />{c.button}</a></p>
 
-      <section class="prose wide" aria-labelledby="stops-h">
+      <section class="under" aria-labelledby="stops-h">
         <h2 id="stops-h">{c.stopsHeading}</h2>
-      </section>
       <ol class="route">
         {c.stops.map((s) => (
           <li>
@@ -65,6 +65,7 @@ const donate = site.links.donate;
           </li>
         ))}
       </ol>
+      </section>
 
       <section class="prose" aria-labelledby="tax-h">
         <h2 id="tax-h">{c.taxHeading}</h2>

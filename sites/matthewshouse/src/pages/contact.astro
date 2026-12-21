@@ -23,18 +23,18 @@ const parts = (line: string) => {
     <div class="grid">
       <section class="prose" aria-labelledby="touch-h">
         <h2 id="touch-h">Get In Touch</h2>
-        <p class="routes">
+        <div class="routes">
           <a class="link" data-fixed="contact" href={fixedLink('contact', '/contact/')}>Message or Question <Go /></a>
           <a class="link" href={mail(site.email)}>{site.email}</a>
-        </p>
+        </div>
       </section>
       <div class="places contact">
         {site.locations.map((l) => (
           <section aria-label={l.name}>
             <h2>{l.name}</h2>
             <address>
-              <span>{l.street}</span>
-              {l.lines.map((x) => { const p = parts(x); return <span>{p.before}{p.number && <a class="tel" href={p.href}>{p.number}</a>}{p.after}</span>; })}
+              <p>{l.street}</p>
+              {l.lines.map((x) => { const p = parts(x); const alone = !p.before.trim() && !p.after.trim(); return <p>{p.before}{p.number && <a class:list={['tel', { line: alone }]} href={p.href}>{p.number}</a>}{p.after}</p>; })}
             </address>
           </section>
         ))}

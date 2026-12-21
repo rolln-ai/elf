@@ -1,0 +1,10 @@
+---
+// A link whose words may wrap: its arrow stays beside its last word, never
+// alone on a line (scripts/check-lines.mjs).
+import Go from './Go.astro';
+interface Props { href: string; label: string; class?: string }
+const { href, label, class: cls = 'link' } = Astro.props;
+const words = label.trim().split(/\s+/);
+const last = words.pop();
+---
+<a class:list={[cls, 'wraps']} href={href}>{words.join(' ')} <span class="nb">{last} <Go /></span></a>

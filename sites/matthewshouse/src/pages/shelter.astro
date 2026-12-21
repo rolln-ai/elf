@@ -6,6 +6,7 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Emergency from '../components/Emergency.astro';
 import Go from '../components/Go.astro';
+import Arrowed from '../components/Arrowed.astro';
 import s from '../content/settings/shelter.json';
 import { site, tel } from '../lib/site';
 import { line, block } from '../lib/text';
@@ -23,7 +24,7 @@ const faq = {
     <p class="call-big"><a class="dial" href={tel(site.shelter.phone)} aria-label={`Call ${site.shelter.name}, ${site.shelter.phone}`}><Go icon="phone" />{site.shelter.phone}</a></p>
     <p class="note" set:html={line(s.note, where)} />
     <p class="promise">{s.promise}</p>
-    <p><a class="link" href="/program-referral/">{s.referLabel} <Go /></a></p>
+    <p class="alone"><Arrowed href="/program-referral/" label={s.referLabel} /></p>
   </PageHead>
 
   <section class="band navy help-band" id="get-help">
@@ -31,10 +32,10 @@ const faq = {
       <Emergency />
       <div class="facts">
         <ul>{s.facts.map((f) => <li>{f}</li>)}</ul>
-        <nav aria-labelledby="helping-h">
+        <div class="helping-links">
           <h3 id="helping-h">{s.helpingHeading}</h3>
           <ul class="helping">{s.helping.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
-        </nav>
+        </div>
       </div>
     </div>
   </section>
@@ -82,7 +83,7 @@ const faq = {
           <li>
             <h3>{p.name}</h3>
             <p class="kicker">{p.kind}</p>
-            <address>{i === 0 ? <a href={site.links.landingMap}>{p.address}</a> : p.address}</address>
+            <address>{i === 0 ? <a class="line" href={site.links.landingMap}>{p.address}</a> : p.address}</address>
             {p.text && <p set:html={line(p.text, where)} />}
           </li>
         ))}

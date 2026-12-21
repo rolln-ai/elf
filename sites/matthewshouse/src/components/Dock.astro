@@ -7,9 +7,9 @@ import { site, tel, HELP } from '../lib/site';
 ---
 <aside class="dock" aria-label="Call or get help">
   <div class="grid">
-    <a class="number" href={tel(site.shelter.phone)} aria-label={`Call ${site.shelter.name}, ${site.shelter.phone}, available 24/7`}>
+    <a class="number" href={tel(site.shelter.phone)}>
       <Go icon="phone" />
-      <b>{site.shelter.dockLabel}</b>
+      <span class="sr">Call </span><b>{site.shelter.dockLabel}</b>
       <span class="digits">{site.shelter.phone}</span>
     </a>
     <a class="dock-help link" href={HELP}>Get help <Go /></a>

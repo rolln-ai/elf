@@ -45,8 +45,8 @@ const live = nowStamp() <= campaign.end;
           <Receiver />
           <h2>{site.shelter.name}</h2>
           <div class="call-row">
-            <a class="number" href={tel(site.shelter.phone)} aria-label={`Call ${site.shelter.name}, ${site.shelter.phone}, available 24/7`}>
-              <span>{site.shelter.phone}</span> <b>24/7</b>
+            <a class="number" href={tel(site.shelter.phone)}>
+              <span class="sr">Call {site.shelter.name}, </span><span>{site.shelter.phone}</span> <b>24/7</b>
             </a>
           </div>
           <p>{site.shelter.schedule}</p>

@@ -20,7 +20,7 @@ const links = actions.map((a, i) => ({ ...a, href: to(a.href, where), main: i ==
           {kicker && <p class="kicker">{kicker}</p>}
           <h1 id="page-title" set:html={line(heading, where)} />
           {lede && <p class="lede" set:html={line(lede, where)} />}
-          {links.length > 0 && <div class="routes">{links.map((a) => a.main ? <a class="button" href={a.href}><Go icon="heart" />{a.label}</a> : <a class="link" href={a.href}>{a.label} <Go /></a>)}</div>}
+          {links.length > 0 && <div class="routes">{links.map((a) => a.main ? <a class="button" href={a.href}><Go icon="heart" />{a.label}</a> : <a class="link wraps" href={a.href}>{a.label.replace(/\s*\S+$/, '')} <span class="nb">{a.label.split(/\s+/).at(-1)} <Go /></span></a>)}</div>}
           <slot />
         </div>
       </>
@@ -29,7 +29,7 @@ const links = actions.map((a, i) => ({ ...a, href: to(a.href, where), main: i ==
         {kicker && <p class="kicker">{kicker}</p>}
         <h1 id="page-title" set:html={line(heading, where)} />
         {lede && <p class="lede" set:html={line(lede, where)} />}
-        {links.length > 0 && <div class="routes">{links.map((a) => a.main ? <a class="button" href={a.href}><Go icon="heart" />{a.label}</a> : <a class="link" href={a.href}>{a.label} <Go /></a>)}</div>}
+        {links.length > 0 && <div class="routes">{links.map((a) => a.main ? <a class="button" href={a.href}><Go icon="heart" />{a.label}</a> : <a class="link wraps" href={a.href}>{a.label.replace(/\s*\S+$/, '')} <span class="nb">{a.label.split(/\s+/).at(-1)} <Go /></span></a>)}</div>}
         <slot />
       </>
     )}

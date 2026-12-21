@@ -1,5 +1,5 @@
 // Checks the one grid on every page at 1440, 1280, 1024, 768, and 390:
-//   1. every .grid has the same twelve columns (the concept's grid, at most 1,560 px wide) between the same two edges, so
+//   1. every .grid has the same twelve columns (the concept's grid, at most 90rem, 1,440 px, wide) between the same two edges, so
 //      headings, text, and photos line up from the header down;
 //   2. everything placed on a grid starts on a column line, or ends on one if
 //      it is set to the right;
@@ -15,12 +15,15 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
     let n = 0, first = null;
     const near = (a, b) => Math.abs(a - b) < 1.01;
     const name = (el) => el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\s+/).slice(0, 3).join('.') : '');
+    // The phone dock's row is a flex line between the same two edges: its number
+    // starts on the first column line and Get help ends on the last.
     for (const g of document.querySelectorAll('.grid')) {
       if (!g.getClientRects().length) continue;
+      if (g.closest('.dock')) { const b = g.getBoundingClientRect(), p = getComputedStyle(g); const a = g.firstElementChild.getBoundingClientRect(), z = g.lastElementChild.getBoundingClientRect(); if (!near(a.left, b.left + parseFloat(p.paddingLeft)) || !near(z.right, b.right - parseFloat(p.paddingRight))) out.push('the dock does not start and end on the grid edges'); continue; }
       const cs = getComputedStyle(g), box = g.getBoundingClientRect();
       const tracks = cs.gridTemplateColumns.split(/\s+/).map(parseFloat).filter((x) => !Number.isNaN(x));
       if (tracks.length !== 12) { out.push(`${name(g)} has ${tracks.length} tracks, not twelve columns`); continue; }
-      if (box.width > 1561) out.push(`${name(g)} is ${Math.round(box.width)} px wide, over 1,560`);
+      if (box.width > 1441) out.push(`${name(g)} is ${Math.round(box.width)} px wide, over 1,440 (90rem)`);
       const starts = [], ends = [];
       const gap = parseFloat(cs.columnGap) || 0;
       let x = box.left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth);

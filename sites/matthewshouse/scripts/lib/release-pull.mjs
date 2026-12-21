@@ -28,7 +28,7 @@ export const strayEnv = (site) => [...envFiles(site), ...envFiles(path.join(site
 export function pullSettings(site, pull) {
   const stray = strayEnv(site);
   if (stray.length) throw new Error(`these .env files are in the way; move them out of the site folder first: ${stray.join(', ')}`);
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cftt-pull-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'matthewshouse-pull-'));
   try {
     fs.mkdirSync(path.join(dir, '.vercel'));
     fs.copyFileSync(path.join(site, '.vercel/project.json'), path.join(dir, '.vercel/project.json'));

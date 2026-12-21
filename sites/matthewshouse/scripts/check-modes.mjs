@@ -18,7 +18,7 @@ import fs from 'node:fs';
 import { input, launch, heightFor, MISSING } from './lib/browser.mjs';
 const si = process.argv.indexOf('--shots');
 const shots = si >= 0 ? process.argv.splice(si, 2)[1] : null;
-const PAGES = ['/', '/about', '/volunteer', '/colorado-gives-day', '/impact', '/team', '/partners', '/blog', '/post/t-j-needs-a-new-tractor', '/events', '/equipment-for-sale', '/contact', '/newsletter-articles', '/march-18-2024', MISSING];
+const PAGES = ['/', '/shelter/', '/about-us/', '/youth-young-adult-programs/', '/our-work/', '/ways-to-give/', '/child-care-contribution-tax-credit/', '/business-membership/', '/annual-report-2025/', '/end-of-the-year-2026/', '/blog/', '/from-day-one/', '/events/', '/contact/', '/program-referral/', MISSING];
 const run = input([390, 1440], PAGES);
 if (shots) fs.mkdirSync(shots, { recursive: true });
 
@@ -86,13 +86,13 @@ for (const w of run.widths) {
             if (parseFloat(c.borderTopWidth) < 1 || c.borderTopStyle === 'none') out.push(`the button "${b.textContent.trim().slice(0, 30)}" has no border`);
           }
           for (const u of document.querySelectorAll('svg[aria-hidden="true"]')) {
-            if (!u.getClientRects().length || u.closest('.vista, .field')) continue;
+            if (!u.getClientRects().length || u.closest('svg.receiver, svg.telephone')) continue;
             const c = getComputedStyle(u);
             const paint = [c.fill, c.stroke].filter((x) => x && x !== 'none');
             if (paint.length && !paint.includes(c.color)) out.push(`an icon in "${(u.parentElement.textContent || '').trim().slice(0, 30)}" is painted ${paint.join('/')}, not the color of its words (${c.color})`);
           }
-          const menu = document.getElementById('toggle');
-          if (innerWidth < 928 && (!menu.getClientRects().length || getComputedStyle(menu).visibility === 'hidden')) out.push('the menu button does not show');
+          const menu = document.querySelector('header .menu');
+          if (innerWidth < 992 && (!menu.getClientRects().length || getComputedStyle(menu).visibility === 'hidden')) out.push('the menu button does not show');
           return out;
         });
         for (const m of [...new Set(found)]) fail(`${p} @${w} forced colors: ${m}`);
@@ -108,7 +108,7 @@ for (const w of run.widths) {
             const c = getComputedStyle(b);
             if (!(c.outlineStyle === 'solid' && parseFloat(c.outlineWidth) >= 2 && c.outlineColor === c.color)) out.push(`the button "${b.textContent.trim().slice(0, 30)}" has no 2px edge in the color of its words`);
           }
-          for (const r of document.querySelectorAll('.row, .member, .events article')) {
+          for (const r of document.querySelectorAll('.member, .events article, .post-list li, .program-list li, .levels li')) {
             const c = getComputedStyle(r);
             const w = ['Top', 'Bottom'].find((s) => parseFloat(c[`border${s}Width`]) > 0);
             if (w && c[`border${w}Color`] !== c.color) out.push(`a .${r.className.split(' ')[0]} line is ${c[`border${w}Color`]}, not the color of its words`);

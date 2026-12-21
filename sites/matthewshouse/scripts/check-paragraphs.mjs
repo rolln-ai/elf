@@ -26,7 +26,7 @@ export function fragments(body) {
   return out;
 }
 
-assert.equal(fragments('TJ McDaniel runs the farm. Originally\n\nfrom Mulvane, Kansas, TJ grew up on a farm.').length, 1, 'a split sentence must be caught');
+assert.equal(fragments('A sample sentence runs on. Originally\n\nfrom a sample town, it ends here.').length, 1, 'a split sentence must be caught');
 assert.equal(fragments('One sentence ends here.\n\nanother starts in lower case.\n\n## A heading\n\nby a writer\n\n- a list').length, 0, 'whole paragraphs pass');
 
 const bad = [];

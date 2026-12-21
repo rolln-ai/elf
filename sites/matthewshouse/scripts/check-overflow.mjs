@@ -49,7 +49,9 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
           continue;
         }
         // 3. A box that clips or scrolls its content, and the content is wider than it.
-        if (cs.overflowX !== 'visible' && !el.matches('.sunny, .vista, .weather, .winter, body, main') && el.scrollWidth > el.clientWidth + 1 && text) {
+        //    The home head (.intro) clips the receiver's cord at the screen's edge on
+        //    purpose, as in the concept; its words are checked as their own boxes above.
+        if (cs.overflowX !== 'visible' && !el.matches('.intro, body, main') && el.scrollWidth > el.clientWidth + 1 && text) {
           out.push(`${name(el)} clips its content: ${el.scrollWidth} wide in ${el.clientWidth}`);
         }
       }

@@ -3,8 +3,8 @@
 //      inline, so it never pushes its lines apart (design review D6).
 //   2. A link with an arrow keeps the arrow beside its last word, never alone on
 //      a line or at the far edge (D6).
-//   3. No heading sits inside a list, and every item in a column sits below
-//      its heading.
+//   3. No heading sits inside a list in written copy, and every item in a
+//      column sits below its heading.
 //   node scripts/check-lines.mjs [base-url] [paths.txt | /path/ ...] [--widths 1440,390]
 // Exits 1 on any finding.
 import { each, input, MISSING } from './lib/browser.mjs';
@@ -39,7 +39,9 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
         if (Math.abs((s.top + s.bottom) / 2 - (t.top + t.bottom) / 2) > t.height / 2 || s.left - t.right > 24 || s.left < t.right - 2) out.push(`the arrow of "${words(a).slice(0, 40)}" is not beside its last word`);
       }
     }
-    for (const h of document.querySelectorAll('main :is(ul, ol) :is(h1, h2, h3, h4, h5, h6)')) out.push(`the heading "${words(h)}" sits inside a list`);
+    // In written copy (Markdown), a heading inside a list is a slip in the source. The
+    // templates' card lists (posts, gift levels, stops, steps, places) head each item on purpose.
+    for (const h of document.querySelectorAll('main :is(.prose, .reading, .content, .faq) :is(ul, ol) :is(h1, h2, h3, h4, h5, h6)')) out.push(`the heading "${words(h)}" sits inside a list`);
     // A column of names never starts above the heading it belongs to.
     for (const list of document.querySelectorAll('main :is(ul, ol)')) {
       const h = list.previousElementSibling;

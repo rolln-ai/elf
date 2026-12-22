@@ -1,0 +1,52 @@
+---
+// Volunteer. A block of type on black that leads with the closed notice (a CMS
+// switch) and its link to the move; the volunteers' own count in a sentence,
+// beside a photo at its own size; what volunteers do as a two-column ruled list
+// on black; the benefits and "Already Applied?" on sky. No form and no link to
+// the closed sign-up: applications open again after the move.
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import Pic from '../components/Pic.astro';
+import { volunteer as v, home } from '../lib/site';
+import { whole } from '../lib/text';
+const W = 'volunteer.json';
+---
+<Base title="Volunteer" description={v.description}>
+  <Head title={home.give.volunteerHeading} lede={v.lede} where={W}>
+    {v.notice.show && (
+      <div class="notice notice--night" id="notice">
+        <h2 class="h4">{v.notice.heading}</h2>
+        {v.notice.text.map((t) => <p set:html={whole(t)} />)}
+        <p><a class="link" href="/move">Learn more about our move</a></p>
+      </div>
+    )}
+  </Head>
+
+  <section class="band band--paper" aria-label="Our volunteers">
+    <div class="grid rows-gap">
+      <p class="statement c1-7 r1 mid-a" set:html={whole(v.text.split('! ')[0] + '!')} />
+      <Pic figure="photo c9-12 r1 first-on-phone" src="/photos/customer-laughing-parts-bins.webp" alt="A woman laughs while looking through the bins of used parts." sizes="(min-width: 1100px) 28vw, 100vw" />
+      <p class="lede c1-7 r2">{v.text.split('! ').slice(1).join('! ')}</p>
+    </div>
+  </section>
+
+  <section class="band band--night" aria-labelledby="does-title">
+    <div class="grid rows-gap">
+      <h2 id="does-title" class="h2 h2--long c1-9">{v.doesHeading}</h2>
+      <ul class="ruled ruled--two c1-12">{v.does.map((t) => <li>{t}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="band band--sky" aria-labelledby="benefits-title">
+    <div class="grid rows-gap">
+      <div class="c1-6 r1">
+        <h2 id="benefits-title" class="h3">{v.benefitsHeading}</h2>
+        <ul class="ruled">{v.benefits.map((t) => <li>{t}</li>)}</ul>
+      </div>
+      <div class="c8-12 r1 top-a prose">
+        <h2 class="h3">{v.appliedHeading}</h2>
+        {v.applied.map((t, i) => <p class={i === 0 ? 'lede' : undefined}>{t}</p>)}
+      </div>
+    </div>
+  </section>
+</Base>

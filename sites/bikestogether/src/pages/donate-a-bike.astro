@@ -1,0 +1,54 @@
+---
+// Donate a bike: the photo head with the page's own count of donated bikes in
+// its sentence; one drawn plus where it meets "Donate Bikes + Bike Items"; the
+// drop-off days at the new shop on sun (the move's color), each leaving the page
+// after its day; the e-bike rule as a notice; and Donate Funds on sky.
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import Joint from '../components/Joint.astro';
+import { pages, site } from '../lib/site';
+import { line, head, whole } from '../lib/text';
+import { rows } from '../lib/dated';
+const p = pages.donateBike;
+const W = 'pages.json: donateBike';
+const drop = await rows('dropoff');
+const move = pages.move;
+---
+<Base title="Donate a bike" description={p.description}>
+  <Head title={p.title} lede={p.lede} photo="/photos/volunteer-with-wheel.webp" alt={p.photoAlt} where={W} />
+
+  <section class="band band--paper" aria-labelledby="give-title">
+    <Joint at="/donate-a-bike: Donate Bikes + Bike Items" />
+    <div class="grid rows-gap">
+      <h2 id="give-title" class="h2 c1-10 r1" set:html={head(p.heading)} />
+      <div class="c1-6 r2 prose">
+        <p class="lede">{p.text}</p>
+        {p.rack.show && <p>{p.rack.text}</p>}
+        <div class="notice">
+          <h3 class="h4">{p.ebikeHeading}</h3>
+          <p set:html={line(p.ebike, W)} />
+        </div>
+      </div>
+      {drop.length > 0 && (
+        <div class="c8-12 r2 top-a panel panel--sun" data-dated>
+          <h3 class="h4">{move.donationsHeading}</h3>
+          {move.donations.map((t) => <p set:html={whole(t)} />)}
+          <ul class="ruled dated">
+            {drop.map((r) => <li data-until={r.until} set:html={whole(r.label)} />)}
+          </ul>
+          <p><a class="link" href="/move">{site.move.linkLabel}</a></p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="band band--sky" aria-labelledby="funds-title">
+    <div class="grid">
+      <h2 id="funds-title" class="h2 c1-6 r1">{p.fundsHeading}</h2>
+      <div class="c7-12 r1 mid-a prose">
+        <p class="lede">{p.funds}</p>
+        <p class="actions"><a class="btn btn--solid" href="/donate">{p.fundsLink}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

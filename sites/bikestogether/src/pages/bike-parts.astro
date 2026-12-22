@@ -1,0 +1,38 @@
+---
+// Bike parts: a block of type on black, a full-bleed band of the parts wall,
+// then New and Used as two columns under the page's own "New + Used Bike
+// Parts" (one drawn plus, at that seam), and the shop's own sign-off.
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import Pic from '../components/Pic.astro';
+import Joint from '../components/Joint.astro';
+import { pages } from '../lib/site';
+import { line, head } from '../lib/text';
+const p = pages.parts;
+const W = 'pages.json: parts';
+---
+<Base title={p.title} description={p.description}>
+  <Head title={p.title} lede={p.lede} where={W} />
+  <section class="band band--paper" aria-labelledby="parts-title">
+    <Joint at="/bike-parts: New + Used Bike Parts" />
+    <Pic figure="photo photo--band" src="/photos/shop-interior.webp" alt={p.photoAlt} sizes="100vw" pos="50% 40%" />
+    <div class="grid rows-gap band__after">
+      <h2 id="parts-title" class="h2 c1-10 r1" set:html={head(p.heading)} />
+      <div class="c1-5 r2 prose">
+        <h3 class="h4">New</h3>
+        {p.newText.map((t) => <p set:html={line(t, W)} />)}
+      </div>
+      <div class="c7-12 r2 prose">
+        <h3 class="h4">Used</h3>
+        {p.usedText.map((t) => <p set:html={line(t, W)} />)}
+      </div>
+    </div>
+  </section>
+  <section class="band band--sky" aria-label="Shop manners">
+    <div class="grid rows-gap">
+      <p class="statement statement--big c1-7 r1">{p.together}</p>
+      <Pic figure="photo c9-12 r1-2 top-a first-on-phone" src="/photos/customer-laughing-parts-bins.webp" alt={p.binsAlt} sizes="(min-width: 1100px) 30vw, 100vw" />
+      <p class="lede c1-7 r2">{p.tidy}</p>
+    </div>
+  </section>
+</Base>

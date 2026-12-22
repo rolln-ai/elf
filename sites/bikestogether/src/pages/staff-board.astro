@@ -1,0 +1,53 @@
+---
+// Staff + Board: its own layout, not a card grid. Staff on black as ruled rows
+// in two columns, a portrait beside each name where the person has one of their
+// own (the scene photos on the old tiles stay off: photos.md), then the board
+// on paper as a plain three-column list. One drawn plus, at the seam the
+// page's title names: Staff + Board.
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import Joint from '../components/Joint.astro';
+import { getCollection } from 'astro:content';
+import { pages } from '../lib/site';
+import { picture } from '../lib/photos';
+const p = pages.staff;
+const people = (await getCollection('people')).map((e) => e.data).sort((a, b) => a.order - b.order);
+const staff = await Promise.all(people.filter((x) => x.group === 'staff').map(async (x) => ({ ...x, img: x.photo ? await picture({ src: x.photo, alt: x.photoAlt ?? '', sizes: '150px', max: 300 }) : '' })));
+const board = people.filter((x) => x.group === 'board');
+---
+<Base title={p.title} description={p.description}>
+  <Head title={p.title} where="pages.json: staff" />
+  <section class="band band--night band--same" aria-labelledby="staff-title">
+    <div class="grid rows-gap">
+      <h2 id="staff-title" class="h2 c1-10">{p.staffHeading}</h2>
+      <ul class="people c1-12">
+        {staff.map((x) => (
+          <li class:list={['person', !x.img && 'person--bare']}>
+            {x.img && <Fragment set:html={x.img} />}
+            <div>
+              <h3 class="person__name">{x.name}</h3>
+              <p>{x.role}{x.pronouns && <span class="pronouns"> ({x.pronouns})</span>}</p>
+              {x.email && <p><a href={`mailto:${x.email}`}>{x.email}</a></p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="band band--paper" aria-labelledby="board-title">
+    <Joint at="/staff-board: Staff + Board" />
+    <div class="grid rows-gap">
+      <h2 id="board-title" class="h2 c1-10">{p.boardHeading}</h2>
+      <ul class="people people--three c1-12">
+        {board.map((x) => (
+          <li class="person person--bare">
+            <div>
+              <h3 class="person__name">{x.name}</h3>
+              <p>{x.role}{x.pronouns && <span class="pronouns"> ({x.pronouns})</span>}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

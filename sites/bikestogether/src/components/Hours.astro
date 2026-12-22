@@ -7,12 +7,12 @@ import { site, phoneHref } from '../lib/site';
 import { current } from '../lib/dated';
 interface Props { where: 'foot' | 'page' }
 const { where } = Astro.props;
-const rows = site.hours.rows as { days: string; time: string }[];
+const rows = site.hours.rows as { label: string; text: string }[];
 ---
 {rows.length > 0 ? (
   <div class:list={['hours', `hours--${where}`]}>
     {site.hours.heading && <h3 class="h4">{site.hours.heading}</h3>}
-    <dl>{rows.map((r) => <><dt>{r.days}</dt><dd>{r.time}</dd></>)}</dl>
+    <dl>{rows.map((r) => <><dt>{r.label}</dt><dd>{r.text}</dd></>)}</dl>
   </div>
 ) : current(site.move.until) && (
   <p class:list={['reopen', `reopen--${where}`]} data-until={site.move.until}>{site.move.line} {where === 'foot' && <a href="/contact">Contact</a>}</p>

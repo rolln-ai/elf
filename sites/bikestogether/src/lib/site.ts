@@ -7,9 +7,10 @@ import services from '../content/settings/services.json';
 import programs from '../content/settings/programs.json';
 import volunteer from '../content/settings/volunteer.json';
 import campaign from '../content/settings/campaign.json';
+import pages from '../content/settings/pages.json';
 import { mustBe, mailOk } from './links';
 import { STREET, CITY, PHONE, EMAIL } from './legal';
-export { site, home, services, programs, volunteer, campaign };
+export { site, home, services, programs, volunteer, campaign, pages };
 
 // The demo host is noindexed. Set INDEXABLE=1 at cutover (HANDOFF.md).
 export const indexable = process.env.INDEXABLE === '1';

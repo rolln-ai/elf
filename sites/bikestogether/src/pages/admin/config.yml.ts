@@ -42,6 +42,17 @@ const NAMES: Record<string, string> = {
   classesNotice: 'Classes notice', after: 'Text after it', gemNotice: 'GEM notice', gemWhenWhere: 'GEM When + Where (old shop; off while closed)',
   notice: 'Applications closed notice (switch off when they open)', does: 'What volunteers do', benefits: 'Benefits', applied: 'Already applied',
   support: 'Support', match: 'Match line', majorGifts: 'Major gifts contact', lead: 'Lead-in', club: 'New Hub Club (hides after its date)',
+  // Inner pages (pages.json)
+  shopService: 'Bike Shop (/shop-service)', shop: 'Get a bike (/shop)', parts: 'Bike parts (/bike-parts)', donateBike: 'Donate a bike (/donate-a-bike)', learn: 'Classes + Events (/learn)',
+  joinUs: 'Get Involved! (/join-us)', about: 'Our Story + DNA (/about)', staff: 'Staff + Board (/staff-board)', work: 'Work with us (/work-with-us)',
+  title: 'Page title (the browser tab, search engines, and the big heading)', href: 'Where it goes (/page)', options: 'Bike options', refurb: 'Refurbished bikes', asIs: "'As-Is' bikes", noCost: 'The Learn + Repair line',
+  bikes: 'The refurbished bike list', newText: 'New parts', usedText: 'Used parts', together: 'Sign-off', tidy: 'Shop manners', bins: 'Parts bins photo', rack: 'The green bike rack line (old shop; off while closed)', funds: 'Donate Funds',
+  upcoming: 'Upcoming classes', dates: 'Dates', datesNote: 'Note under the dates', curriculum: 'Course curriculum', student: 'Class photo', logistics: 'Logistics', scholarships: 'Scholarships', quote: 'Quote, word for word', quoteBy: 'Who said it, as the site gives it', more: 'More questions',
+  mean: 'What GEM means', nights: 'GEM Nights', calendar: 'Clinic calendar', prioritize: 'We prioritize', priorities: 'Priorities', reach: 'How to reach us',
+  reasons: 'Reasons to give', gift: 'Make a financial gift', mailing: 'Mailing address, as /donate gives it', mailingLabel: 'Mailing address label', unrestricted: 'Unrestricted gifts', talk: 'Talk more',
+  limited: 'Limited offerings', repairs: 'Quick Repairs', donations: 'Bike donations', help: 'We would love your help',
+  band: 'Class photo band', who: 'Who we are', vision: 'Our Vision', goal: 'Our Goal', do: 'What we do', dna: 'Our DNA', story: 'Our Story', history: 'Scrapbook photo', impact: 'Impact + Media figures, word for word, in sentences', impactLinks: 'Impact PDFs', press: 'Press', date: 'Date', pressLabel: 'Words on each press link',
+  board: 'Board', repairWhen: 'Old appointment day (off while closed)', closures: 'Closures', streets: 'Bike Streets line (points at the old shop; off)', streetsShow: 'Show the Bike Streets line', kicker: 'The small heading above', location: 'Location', buy: 'Words on the store link',
 };
 const PART: Record<string, string> = { Heading: 'heading', Text: 'text', Alt: ALT.toLowerCase(), Link: 'link', Label: 'words on the link', Lede: 'first paragraph', Intro: 'introduction' };
 function call(key: string): string {

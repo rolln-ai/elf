@@ -1,0 +1,87 @@
+---
+// Service your bike. The head is a block of type with the two ways in as
+// buttons; Learn + Repair runs its photo from column 8 to the window's edge,
+// with the appointment details in a sun-free notice while the shop is closed;
+// Professional service opens on a full-bleed photo band; the packages are a
+// price list on the subgrid (name, price, what's in it), and the a-la-carte
+// services are a two-column menu on sky. One drawn plus: where the head meets
+// Learn + Repair, the one place this page writes "A + B" as a section.
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import Pic from '../components/Pic.astro';
+import Joint from '../components/Joint.astro';
+import Hours from '../components/Hours.astro';
+import { services as s, site, phoneHref } from '../lib/site';
+import { line, head } from '../lib/text';
+const W = 'services.json';
+---
+<Base title="Service your bike" description={s.description}>
+  <Head title="Service your bike" lede={s.intro} where={W}>
+    <p class="actions"><a class="btn btn--solid" href="#learn-repair">{s.repair.heading}</a><a class="btn btn--outline" href="#service">Mechanic Service</a></p>
+  </Head>
+
+  <section class="band band--paper" id="learn-repair" aria-labelledby="lr-title">
+    <Joint at="/services: head + Learn + Repair" />
+    <div class="grid rows-gap">
+      <div class="c1-6 r1 prose">
+        <h2 id="lr-title" class="h2" set:html={head(s.repair.heading)} />
+        {s.repair.text.map((t) => <p set:html={line(t, W)} />)}
+      </div>
+      <Pic figure="photo edge-r r1 top-a first-on-phone" src="/photos/person-repairing-through-spokes.webp" alt={s.repair.photoAlt} sizes="(min-width: 1100px) 46vw, 100vw" />
+      <div class="c1-6 r2 prose" id="appointments">
+        <h3 class="h3">{s.appointments.heading}</h3>
+        {s.appointments.text.map((t) => <p set:html={line(t, W)} />)}
+        {s.appointments.schedule.show && s.appointments.schedule.text.map((t) => <p set:html={line(t, W)} />)}
+        <p class="lede">{s.appointments.closing}</p>
+      </div>
+      <div class="c8-12 r2 top-a call">
+        <p class="call__num"><a class="tel" href={phoneHref}>{site.phone}</a></p>
+        <Hours where="page" />
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--night band--flush" id="service" aria-labelledby="service-title">
+    <Pic figure="photo photo--band" src="/photos/tool-wall-pro.webp" alt={s.service.photoAlt} sizes="100vw" pos="50% 45%" />
+    <div class="grid rows-gap band__after">
+      <h2 id="service-title" class="h2 h2--long c1-9 r1">{s.service.heading}</h2>
+      <p class="lede lede--big c1-6 r2 top-a">{s.service.text[1]}</p>
+      <div class="c7-12 r2 prose">
+        <p set:html={line(s.service.text[0], W)} />
+        <p set:html={line(s.service.ebike, W)} />
+        <p>{s.service.questions} {s.service.contact} <a href={`mailto:${s.service.email}`}>{s.service.email}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--paper" aria-labelledby="packages-title">
+    <div class="grid rows-gap">
+      <h2 id="packages-title" class="h2 c1-10">{s.packagesHeading}</h2>
+      <ul class="packages">
+        {s.packages.map((k) => (
+          <li class="package">
+            <h3 class="h3">{k.name}</h3>
+            <p class="package__price">{k.price}</p>
+            <p><strong>Includes:</strong> {k.includes}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--sky" aria-labelledby="alacarte-title">
+    <div class="grid rows-gap">
+      <div class="c1-4 r1 top-a prose">
+        <h2 id="alacarte-title" class="h2 h2--long">{s.alacarteHeading}</h2>
+        <p>{s.alacarteIntro}</p>
+      </div>
+      <ul class="menu-list c6-12 r1">
+        {s.alacarte.map((a) => <li><span>{a.name}</span><span class="num">{a.price}</span></li>)}
+      </ul>
+      <div class="c6-12 r2 prose">
+        <p class="lede">{s.assessment}</p>
+        <p>{s.service.questions} {s.service.contact} <a href={`mailto:${s.service.email}`}>{s.service.email}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

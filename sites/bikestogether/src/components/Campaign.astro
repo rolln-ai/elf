@@ -1,0 +1,35 @@
+---
+// The 'New Hub' Campaign block on sun yellow (the move's color), shared by
+// /donate and /move: the campaign's heading, the booklet, the match line, Donate
+// now to Colorado Gives, the New Hub Club (it leaves the page after its date),
+// and the major-gifts contact.
+import { campaign as c, site } from '../lib/site';
+import { current } from '../lib/dated';
+import { whole } from '../lib/text';
+interface Props { id: string }
+const { id } = Astro.props;
+const club = current(c.club.until);
+---
+<section class="band band--sun" id={id} aria-labelledby={`${id}-title`}>
+  <slot name="joint" />
+  <div class="grid rows-gap">
+    <h2 id={`${id}-title`} class="h2 h2--long c1-9 r1">{c.heading}</h2>
+    <div class="c1-6 r2 prose">
+      <p class="lede">{c.support}</p>
+      <p set:html={whole(c.match)} />
+      <p class="actions">
+        <a class="btn btn--donate" href={site.links.donate}>Donate now</a>
+        <span><a class="link" href={site.documents.booklet} data-doc>{c.bookletLabel}</a> (PDF)</span>
+      </p>
+    </div>
+    <div class="c8-12 r2 top-a prose">
+      {club && (
+        <div class="notice" data-until={c.club.until}>
+          <h3 class="h4">{c.club.heading}</h3>
+          <p set:html={whole(c.club.line)} />
+        </div>
+      )}
+      <p>{c.majorGifts.lead} <a href={`mailto:${c.majorGifts.email}`}>{c.majorGifts.email}</a>.</p>
+    </div>
+  </div>
+</section>

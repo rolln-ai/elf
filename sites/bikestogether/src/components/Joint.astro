@@ -1,0 +1,12 @@
+---
+// The concept's one motion: a big slanted hot-pink plus where two blocks meet,
+// drawn as two bars that draw themselves as it reaches you (crossbar first,
+// then the upright). It sits over the seam, at the first column line, in the
+// bands' padding, so it never covers text or a face (scripts/check-faces.mjs).
+// Use it only where the page itself writes "A + B", or between the two halves
+// of a page's sum, and no more than four on a page (scripts/check-motion.mjs
+// keeps the list). It is decorative: hidden from assistive technology.
+interface Props { at: string }
+const { at } = Astro.props;
+---
+<span class="joint" aria-hidden="true" data-joint={at}></span>

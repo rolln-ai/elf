@@ -1,0 +1,53 @@
+---
+// The concept's footer on black: location, contact, and hours (the address,
+// phone, and email as /contact gives them, src/lib/legal.ts), the reopening
+// line in sun yellow until the shop reopens, the old site's three menus in its
+// own words, the newsletter as a link to the form on Bikes Together's own site,
+// Instagram and Facebook, the badge, and the preview note.
+import { getImage } from 'astro:assets';
+import badge from '../assets/brand/logo-badge-white.png';
+import Hours from './Hours.astro';
+import { site, menu, phoneHref, mail, cityLine, indexable } from '../lib/site';
+import { fixedLink } from '../lib/links';
+import note from '../lib/demo-note.json';
+const b = await getImage({ src: badge, width: 320, format: 'webp' });
+---
+<footer class="band band--night foot">
+  <div class="grid">
+    <div class="foot__visit">
+      <h2 class="h4">{site.footer.heading}</h2>
+      <address>
+        <span data-legal="name">{site.name}</span><br />
+        <span data-legal="street">{site.address.street}</span><br />
+        <span data-legal="city">{cityLine}</span><br />
+        <a class="tel" href={phoneHref} data-legal="phone">{site.phone}</a><br />
+        <a href={mail(site.email)} data-legal="email">{site.email}</a>
+      </address>
+      <Hours where="foot" />
+    </div>
+    <div class="foot__nav">
+      {menu.map((g) => (
+        <nav aria-label={g.label}>
+          <a class="foot__head" href={g.href}>{g.label}</a>
+          <ul>{g.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </nav>
+      ))}
+      <div class="foot__loop">
+        <h2 class="h4">{site.footer.newsletterHeading}</h2>
+        <p><a data-fixed="newsletter" href={fixedLink('newsletter', '*')}>{site.footer.newsletterLabel}</a></p>
+        <h2 class="h4">{site.footer.followHeading}</h2>
+        <ul>
+          <li><a href={site.links.instagram}>Instagram</a></li>
+          <li><a href={site.links.facebook}>Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <img class="foot__badge" src={b.src} width="360" height="276" loading="lazy" alt="Bikes Together badge: Build. Learn. Ride." />
+    {!indexable && (
+      <div class="foot__note preview">
+        <p><strong>About this preview:</strong> a volunteer-built concept for {note.org}, not their official site (<a data-fixed="newsletter" href={note.officialUrl}>{note.officialLabel}</a>). The code is on <a href={note.repoUrl}>GitHub</a>. I’m happy to help you use any of it: <a href={mail(note.helpEmail)}>{note.helpEmail}</a>. <a href={note.seriesUrl}>{note.seriesText}</a></p>
+      </div>
+    )}
+    <p class="foot__copy">{site.footer.copyright}</p>
+  </div>
+</footer>

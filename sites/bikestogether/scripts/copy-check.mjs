@@ -1,8 +1,8 @@
 // Copy check (runs after `astro build`) on the text visitors see: page text,
 // alt, title, and meta/share text.
-//   1. No hyphens set as dashes ("word - word") anywhere, The Matthews House's own words
+//   1. No hyphens set as dashes ("word - word") anywhere, Bikes Together's own words
 //      included (docs/copy-changes.md lists each one that was replaced). No em
-//      dashes or spaced en dashes either, except in The Matthews House's own sentences that
+//      dashes or spaced en dashes either, except in Bikes Together's own sentences that
 //      have one: each such sentence is listed word for word, as a "dash: " line
 //      in docs/copy-check-ok.txt, and must also be in the crawl. A listed
 //      sentence that no page shows any more is a finding too, so the list
@@ -10,7 +10,7 @@
 //   2. No run of three or more words in capitals in anything written for
 //      this site.
 //   3. List endings without a serial comma (", X and Y") in anything written
-//      for this site. The Matthews House's own sentences are skipped in 2 and 3: any
+//      for this site. Bikes Together's own sentences are skipped in 2 and 3: any
 //      sentence that appears in the crawl of their site (docs/crawl) stays as
 //      they wrote it. docs/copy-check-ok.txt holds hand-checked sentences that
 //      only look like a list.
@@ -23,7 +23,7 @@ const ent = (s) => s.replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replac
 // Compare on letters and digits only, so their sentences still match after the
 // dash and comma fixes.
 const flat = (t) => ent(t).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-// The Matthews House's own words: the crawl of thematthewshouse.org (link addresses dropped).
+// Bikes Together's own words: the crawl of bikestogether.org (link addresses dropped).
 const crawlText = fs.readdirSync('docs/crawl', { recursive: true }).filter((f) => /\.md$/.test(f)).map((f) => fs.readFileSync(path.join('docs/crawl', f), 'utf8').replace(/\]\([^)]*\)/g, ']'));
 const crawl = flat(crawlText.join('\n'));
 const okLines = fs.existsSync('docs/copy-check-ok.txt') ? fs.readFileSync('docs/copy-check-ok.txt', 'utf8').split('\n').filter((l) => l && !l.startsWith('#')) : [];

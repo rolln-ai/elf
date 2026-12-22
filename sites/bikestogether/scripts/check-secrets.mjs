@@ -33,12 +33,14 @@ for (const bad of [
   'https://case.example/news?mc_cid=abc123&mc_eid=def456', 'https://case.example/?MC_EID=x1', `https://maps.googleapis.com/maps/api/js?key=AIza${fake}`,
   // An ad click id, plain or inside a Facebook link wrapper, encoded once or twice (security review S6).
   // A tax filing, wherever it is hosted (security review S4).
-  'https://case.example/wp-content/uploads/2026/10/2025_CASE_990E_PublicInspectionTaxDocuments.pdf', 'https://case.example/files/Form%20990%202024.pdf', 'https://case.example/8879-EO.pdf',
+  'https://case.example/wp-content/uploads/2026/10/2025_CASE_990E_PublicInspectionTaxDocuments.pdf', 'https://case.example/files/Form%20990%202024.pdf', 'https://case.example/8879-EO.pdf', 'https://case.example/_files/ugd/a5dbb0_990-2025.pdf',
   'https://case.example/?fbclid=IwAR0abcDEF', 'https://l.facebook.com/l.php?u=http%3A%2F%2Fcase.example%2F%3Ffbclid%3DIwAR0abcDEF&h=AT0x',
   `https://l.facebook.com/l.php?u=${encodeURIComponent('https://case.example/go?u=' + encodeURIComponent('https://case.example/?gclid=Cj0abc'))}`, 'https://case.example/?msclkid=abc123',
 ]) assert.notEqual(mayNotKeep(bad), '', `the check should refuse ${bad}`);
 for (const fine of [
-  'https://www.thematthewshouse.org/', 'https://www.facebook.com/TheMatthewsHouse/', 'https://secure.qgiv.com/for/thematthewshouse/',
+  'https://www.bikestogether.org/', 'https://www.facebook.com/BikesTogether', 'https://www.coloradogives.org/organization/bikestogether',
+  // A Wix file is named by a hex hash that may hold "990" by chance: that alone is not a filing.
+  'https://www.bikestogether.org/_files/ugd/a5dbb0_a2015006148f47d9900d08b8aec60bc2.pdf',
   'https://account.appfolio.com/resident/sign-in', 'https://forms.gle/abcdEFGH12345', 'https://example.org/login', 'https://example.org/hash/tables',
   widget, `${widget}&key=REDACTED`,
   // A share link to one file names no folder, so it may stay.

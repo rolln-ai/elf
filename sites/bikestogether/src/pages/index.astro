@@ -13,7 +13,7 @@
 import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
 import Joint from '../components/Joint.astro';
-import { site, home, programs, volunteer, campaign, phoneHref } from '../lib/site';
+import { site, home, volunteer, campaign, phoneHref } from '../lib/site';
 import { line, head } from '../lib/text';
 import { current } from '../lib/dated';
 const h = home;
@@ -70,11 +70,11 @@ const moving = current(site.move.until);
       <ul class="sum sum--home">
         <li class="sum__row">
           <h3 class="h3"><a href="/mechanics-classes"><span class="plus">+</span> {h.classes.mechanics.heading}</a></h3>
-          <div><p>{h.classes.mechanics.text}</p>{programs.classesNotice.show && <p>{programs.classesNotice.text}</p>}</div>
+          <div><p>{h.classes.mechanics.text}</p></div>
         </li>
         <li class="sum__row">
           <h3 class="h3"><a href="/community-events"><span class="plus">+</span> {h.classes.gem.heading}</a></h3>
-          <div><p>{h.classes.gem.text}</p>{programs.gemNotice.show && <p>{programs.gemNotice.text}</p>}</div>
+          <div><p>{h.classes.gem.text}</p></div>
         </li>
         <li class="sum__row">
           <h3 class="h3"><a href="/copy-of-gem-community-events"><span class="plus">+</span> {h.classes.clinics.heading}</a></h3>
@@ -96,7 +96,7 @@ const moving = current(site.move.until);
           <span><a class="link" href={site.documents.booklet}>{campaign.bookletLabel}</a> (PDF)</span>
         </p>
       </div>
-      <Pic figure="photo c7-12 r2 end-a" src="/photos/sun-valley-shop.webp" alt={h.hub.photoAlt} caption={`${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.zip}`} sizes="(min-width: 1100px) 46vw, 100vw" cap />
+      <Pic figure="photo c7-12 r2 end-a" src="/photos/sun-valley-shop.webp" alt={h.hub.photoAlt} sizes="(min-width: 1100px) 46vw, 100vw" />
     </div>
   </section>
 
@@ -109,7 +109,7 @@ const moving = current(site.move.until);
       </div>
       <div class="c7-12 prose">
         <h2 class="h3">{h.give.volunteerHeading}</h2>
-        <p>{h.give.volunteerLede}{volunteer.notice.show && <> {volunteer.notice.heading} {volunteer.notice.text[0]}</>}</p>
+        <p>{h.give.volunteerLede}{volunteer.notice.show && <> <strong>{volunteer.notice.heading}</strong></>}</p>
         <p class="actions"><a class="link" href="/engage-with-us">{h.give.volunteerLink}</a></p>
       </div>
     </div>

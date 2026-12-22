@@ -57,7 +57,8 @@ export function mayNotKeep(href) {
   if (ownFile(href)) return "a file of the org's own at Google";
   // A tax filing (a Form 990 and its e-file pages) can hold signatures, e-file PINs, and
   // donors' names and addresses (Day 20; security review S4). Never kept, whoever hosts it.
-  if (/\.pdf$/i.test(u.pathname) && /990|8879|publicinspection|tax[-_ ]?(return|filing|document)/i.test(decodeURIComponent(u.pathname))) return 'a tax filing';
+  // Wix names a file by a long hex hash, which can hold "990" by chance, so the hash is set aside first.
+  if (/\.pdf$/i.test(u.pathname) && /990|8879|publicinspection|tax[-_ ]?(return|filing|document)/i.test(decodeURIComponent(u.pathname).replace(/[0-9a-f]{24,}/gi, ''))) return 'a tax filing';
   if (personalPath(href)) return 'a file path in someone’s own OneDrive or SharePoint';
   if (meeting(href)) return 'an online meeting link';
   const parts = u.pathname.split('/').filter(Boolean).map((p) => { try { return decodeURIComponent(p); } catch { return p; } });

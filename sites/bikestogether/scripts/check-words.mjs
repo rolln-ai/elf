@@ -1,5 +1,5 @@
-// The Matthews House's words stay as they wrote them. This compares the text in src/content
-// with the crawl of thematthewshouse.org (docs/crawl/), line by line and then sentence by
+// Bikes Together's words stay as they wrote them. This compares the text in src/content
+// with the crawl of bikestogether.org (docs/crawl/), line by line and then sentence by
 // sentence, and stops the build on a word, a capital, or a punctuation mark
 // that is not theirs. A spelling slip "fixed" in passing fails here.
 //
@@ -12,11 +12,11 @@
 //     which docs/copy-changes.md lists;
 //   - a phone number's punctuation, since each number is kept once in Settings;
 //   - a colon after a lead-in the old site set on its own line or in bold
-//     ("Phone: 970-699-3886");
+//     ("Phone: (720) 403-8757");
 //   - a label listed in docs/labels-ok.txt.
 // Everything else is listed in docs/words-ok.txt with its reason. A listed line
 // that no page uses any more fails too, so the list cannot go stale.
-// Once The Matthews House edits the site itself, its new words won't be in the crawl. Remove
+// Once Bikes Together edits the site itself, its new words won't be in the crawl. Remove
 // this check from "pnpm build" at cutover (HANDOFF.md, "Removing noindex").
 //   node scripts/check-words.mjs            (exit 1 on any finding)
 //   node scripts/check-words.mjs --dashes   also prints each dash set as other punctuation
@@ -26,15 +26,11 @@ import path from 'node:path';
 import { parse } from 'yaml';
 
 const OK = 'docs/words-ok.txt';
-import { fill } from '../src/lib/lines.ts';
-const site = JSON.parse(fs.readFileSync('src/content/settings/site.json', 'utf8'));
-// A number kept once in Settings ({{shelterVoice}}, {{parents.dots}}) is filled in as the page
-// shows it, so the finished sentence is what is held to the crawl (security review S1).
-const facts = (s) => fill(s.replace(/\{\{\s*email\s*\}\}/g, site.email), site, 'check-words');
+const facts = (s) => s;
 
 const clean = (s) => facts(s)
   .replace(/!\[((?:[^\]\\]|\\.)*)\]\((?:[^()]|\([^()]*\))*\)/g, ' ')
-  .replace(/\[((?:[^\[\]\\]|\\.)*)\]\((?:[^()]|\([^()]*\))*\)/g, ' $1 ')
+  .replace(/\[((?:[^\[\]\\]|\\.)*)\]\((?:[^()]|\([^()]*\))*\)/g, '$1')
   .replace(/<(https?:[^>]+)>/g, '$1')
   .replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ')
   .replace(/\\([\\`*_{}[\]()#+.!|-])/g, '$1')
@@ -69,7 +65,7 @@ const crawl = fs.readdirSync('docs/crawl').filter((f) => f.endsWith('.md')).map(
   const { words } = split(`${text}\n\n${alts}`.replace(/^<!--.*-->$/gm, ' ').replace(/^#{1,6} /gm, ' ').replace(/^\s*(?:[*+-]|\d+\.) /gm, ' ').replace(/^\s*\|?[-| ]{5,}$/gm, ' ').replace(/\|/g, ' '));
   const at = new Map();
   words.forEach((w, i) => { const k = w.word.toLowerCase(); if (!at.has(k)) at.set(k, []); at.get(k).push(i); });
-  return { url: (text.match(/^# SOURCE https?:\/\/www\.thematthewshouse\.org([^\s?#]*)/m)?.[1] || '/'), words, at };
+  return { url: (text.match(/^Source: https?:\/\/www\.bikestogether\.org([^\s?#]*)/m)?.[1] || '/'), words, at };
 });
 /** How much of a line is in one page of the crawl, by its runs of four words. */
 function near(words, c) {
@@ -80,7 +76,7 @@ function near(words, c) {
   return runs.filter((r) => c.runs.has(r)).length / runs.length;
 }
 const dashes = new Map(), caps = new Map();
-/** null when The Matthews House wrote it; otherwise the nearest thing they wrote. */
+/** null when Bikes Together wrote it; otherwise the nearest thing they wrote. */
 function differs(line, url, heading) {
   const { words } = split(line);
   if (!words.length) return null;
@@ -151,7 +147,7 @@ function look(text, url, where, heading = false) {
 // once in Settings, and links and buttons are checked on the built pages by
 // check-labels.mjs. A newsletter transcript is checked against its images, not
 // the crawl (the crawl has no text for them).
-const SKIP = /^(_about|crisis|line|band|title|description|label|href|id|photo|photos|alt|src|width|height|pages|start|end|order|group|kind|address|phone|email|emailSubject|street|city|region|regionCode|zip|mailing|links|link|date|updated|categories|tags|category|cover|coverAlt|coverPosition|altLang|campaign|issue|contents|ground|position|lang|fixed|allDay|name|author|goal|farm|short|legalName|pageTitle|since|contact|card|key|icon|.+(?:Photo|Alt|Href|Link|Email|Phone|Label))$/;
+const SKIP = /^(_.*|until|reopens|show|sold|price|size|category|pronouns|order|streetsShow|documents|quoteBy|line|band|title|description|label|href|id|photo|photos|alt|src|width|height|pages|start|end|order|group|kind|address|phone|email|emailSubject|street|city|region|regionCode|zip|mailing|links|link|date|updated|categories|tags|category|cover|coverAlt|coverPosition|altLang|campaign|issue|contents|ground|position|lang|fixed|allDay|name|author|goal|farm|short|legalName|pageTitle|since|contact|card|key|icon|.+(?:Photo|Alt|Href|Link|Email|Phone|Label))$/;
 const HEAD = /^(heading|kicker|first|last|role|.+(?:Heading|HeadingFirst|HeadingLast|First|Last))$/;
 function fields(v, url, where, key = '') {
   if (typeof v === 'string') { if (!SKIP.test(key)) for (const l of v.split('\n')) look(l.replace(/^\s*(?:[-*>]|\d+\.) +/, ''), url, where, HEAD.test(key)); }
@@ -160,17 +156,27 @@ function fields(v, url, where, key = '') {
 }
 const body = (text, url, where) => { for (const line of text.split('\n')) look(line.replace(/^\s*(?:(?:[-*>]|\d+\.|#{2,6}) +)+/, '').replace(/^\*\*([^*]+)\*\*$/, '$1'), url, where, /^#{2,6} /.test(line)); };
 // The page of the old site that each file's words come from.
-const URL_OF = { pages: (id) => `/${id}/`, posts: (id) => `/${id}/`, team: () => '/about-us/', events: () => '' };
-for (const dir of Object.keys(URL_OF)) for (const f of fs.readdirSync(`src/content/${dir}`).filter((f) => f.endsWith('.md')).sort()) {
-  const [, front, text] = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(fs.readFileSync(`src/content/${dir}/${f}`, 'utf8'));
-  const url = URL_OF[dir](path.basename(f, '.md'));
-  fields(parse(front), url, `${dir}/${f}`);
-  body(text, url, `${dir}/${f}`);
+const DATE_PAGE = { class: '/mechanics-classes', gem: '/community-events', clinic: '/copy-of-gem-community-events', repair: '/move', dropoff: '/move' };
+const URL_OF = { bikes: () => '/shop', dates: (d) => DATE_PAGE[d.kind], people: () => '/staff-board', jobs: () => '/work-with-us' };
+for (const dir of Object.keys(URL_OF)) for (const f of fs.readdirSync(`src/content/${dir}`).filter((f) => f.endsWith('.json')).sort()) {
+  const data = JSON.parse(fs.readFileSync(`src/content/${dir}/${f}`, 'utf8'));
+  fields(data, URL_OF[dir](data), `${dir}/${f}`);
 }
-const SETTINGS = { 'home.json': '/', 'campaign.json': '/end-of-the-year-2026/', 'site.json': '/contact/', 'programs.json': '/', 'giving.json': '/ways-to-give/', 'volunteer.json': '/volunteer/', 'partners.json': '/about-us/', 'membership.json': '/business-membership/', 'report.json': '/annual-report-2025/', 'work.json': '/our-work/', 'shelter.json': '/shelter/', 'about.json': '/about-us/' };
+const SETTINGS = { 'home.json': '/', 'campaign.json': '/donate', 'site.json': '/contact', 'programs.json': '/mechanics-classes', 'services.json': '/services', 'volunteer.json': '/engage-with-us' };
+// pages.json holds one page's words under each key.
+const PAGES = { shopService: '/shop-service', shop: '/shop', parts: '/bike-parts', donateBike: '/donate-a-bike', learn: '/learn', mechanics: '/mechanics-classes', gem: '/community-events', clinics: '/copy-of-gem-community-events', joinUs: '/join-us', donate: '/donate', move: '/move', about: '/about', staff: '/staff-board', contact: '/contact', work: '/work-with-us', voucher: '/product-page/4-part-bicycle-mechanics-gift' };
 for (const f of fs.readdirSync('src/content/settings').filter((f) => f.endsWith('.json')).sort()) {
+  const data = JSON.parse(fs.readFileSync(`src/content/settings/${f}`, 'utf8'));
+  if (f === 'pages.json') {
+    for (const [k, v] of Object.entries(data)) {
+      if (k.startsWith('_')) continue;
+      if (!(k in PAGES)) { console.log(`check-words: pages.json has "${k}", with no page of the old site in PAGES`); process.exit(1); }
+      fields(v, PAGES[k], `settings/pages.json: ${k}`);
+    }
+    continue;
+  }
   if (!(f in SETTINGS)) { console.log(`check-words: src/content/settings/${f} has no page of the old site in SETTINGS`); process.exit(1); }
-  fields(JSON.parse(fs.readFileSync(`src/content/settings/${f}`, 'utf8')), SETTINGS[f], `settings/${f}`);
+  fields(data, SETTINGS[f], `settings/${f}`);
 }
 // A time range is written with "to" (5:30 to 8:00 pm): a hyphen breaks the line
 // mid-range, and the range reads as one thing (design review D3).
@@ -185,5 +191,5 @@ if (process.argv.includes('--dashes')) for (const [u, d] of dashes.values()) con
 if (process.argv.includes('--caps')) for (const [u, a, b] of caps.values()) console.log(`  ${u} | ${a} | ${b}`);
 for (const b of bad) console.log(`check-words: ${b.where}: ${b.why}\n    ${b.text}`);
 for (const [l, v] of listed) if (!v.used) { bad.push(l); console.log(`check-words: ${OK} lists a line no page uses: "${l.slice(0, 90)}"`); }
-console.log(`check-words: ${n} lines compared with the crawl of thematthewshouse.org, ${listed.size - labels} listed in ${OK}, ${bad.length} problem(s)`);
+console.log(`check-words: ${n} lines compared with the crawl of bikestogether.org, ${listed.size - labels} listed in ${OK}, ${bad.length} problem(s)`);
 process.exit(bad.length ? 1 : 0);

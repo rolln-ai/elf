@@ -1,7 +1,7 @@
 // No sentence broken into fragment paragraphs (design review D8). Hard line
 // breaks copied from the old site once became paragraph breaks, so sentences
-// stopped mid-line and started again as new paragraphs. This reads every page,
-// post, article, team bio, and event in src/content and fails on a paragraph
+// stopped mid-line and started again as new paragraphs. This reads every list
+// of paragraphs in src/content (each a JSON list of strings) and fails on a paragraph
 // that ends without closing punctuation when the next one starts in lower case:
 // the same sentence, split. Rejoin the lines with a space, changing no word.
 // Verse and lettered steps keep their lines on purpose; they are listed below.
@@ -12,7 +12,7 @@ import assert from 'node:assert/strict';
 
 // Files whose short lines are the author's own layout, with the reason.
 const KEEP = {};
-const DIRS = ['src/content/posts', 'src/content/pages', 'src/content/team', 'src/content/events'];
+const DIRS = ['src/content/settings', 'src/content/jobs'];
 const block = (s) => /^\s*(#|>|[-*+] |\d+\. |[a-z]\. |!\[|\||```|<)/.test(s);
 
 export function fragments(body) {
@@ -31,12 +31,19 @@ assert.equal(fragments('One sentence ends here.\n\nanother starts in lower case.
 
 const bad = [];
 let n = 0;
-for (const d of DIRS) for (const f of fs.readdirSync(d).filter((x) => x.endsWith('.md'))) {
+// Lists of whole lines (a schedule, a class list, the move's rows) are not paragraphs.
+const LINES = /^(lines|curriculum|schedule|logistics|does|benefits|nights|classes|priorities|mailing|titleLines|donations|impact)$/;
+function lists(v, at, key = '') {
+  if (Array.isArray(v)) {
+    if (v.every((x) => typeof x === 'string')) { if (!LINES.test(key)) { n++; for (const x of fragments(v.join('\n\n'))) bad.push(`${at}: a sentence split into two paragraphs: ${x}`); } }
+    else v.forEach((x, i) => lists(x, `${at}[${i}]`, key));
+  } else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) lists(x, `${at}.${k}`, k);
+}
+for (const d of DIRS) for (const f of fs.readdirSync(d).filter((x) => x.endsWith('.json'))) {
   const p = `${d}/${f}`;
   if (KEEP[p]) continue;
-  n++;
-  for (const x of fragments(fs.readFileSync(p, 'utf8'))) bad.push(`${p}: a sentence split into two paragraphs: ${x}`);
+  lists(JSON.parse(fs.readFileSync(p, 'utf8')), p);
 }
 for (const p of Object.keys(KEEP)) if (!fs.existsSync(p)) bad.push(`${p} is listed as kept by line in scripts/check-paragraphs.mjs, but is gone`);
 if (bad.length) { console.log(bad.map((b) => 'FAIL ' + b).join('\n')); console.log(`check-paragraphs: ${bad.length} problem(s)`); process.exit(1); }
-console.log(`check-paragraphs: ${n} content files, no sentence split into two paragraphs (${Object.keys(KEEP).length} files of verse or steps keep their lines on purpose); the self-test split was caught`);
+console.log(`check-paragraphs: ${n} lists of paragraphs, no sentence split into two paragraphs (${Object.keys(KEEP).length} files of verse or steps keep their lines on purpose); the self-test split was caught`);

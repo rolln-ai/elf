@@ -553,15 +553,17 @@ figcaption { margin-top: 12px; font-weight: 600; font-size: 18px; }
   .h2--long { font-size: clamp(2.2rem, 10vw, 3.4rem); }
 }
 
-/* Motion: the joint draws itself as it reaches you, across bar first; once
-   the bar passes its middle, the upright grows out of it, up and down. Only the mark moves; no text moves. Without support, with reduced
-   motion, or in forced colors, the plus is simply there. */
+/* Motion: the joint grows out of its own center as it reaches you, both bars
+   together, so at any point of the scroll it reads as a plus (a joint already
+   on the first screen opens as a smaller plus, never a lone bar). Only the
+   mark moves; no text moves. Without support, with reduced motion, or in
+   forced colors, the plus is simply there. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-    .joint::before { animation: joint-across linear both; transform-origin: 0 50%; }
+    .joint::before { animation: joint-across linear both; transform-origin: 50% 50%; }
     .joint::after { animation: joint-down linear both; transform-origin: 50% 50%; }
-    html .joint::before { animation-timeline: --joint; animation-range: entry 0% cover 30%; }
-    html .joint::after { animation-timeline: --joint; animation-range: cover 15% cover 42%; }
+    html .joint::before { animation-timeline: --joint; animation-range: entry 0% cover 35%; }
+    html .joint::after { animation-timeline: --joint; animation-range: entry 0% cover 35%; }
   }
 }
 @keyframes joint-across { from { transform: scaleX(0); } to { transform: scaleX(1); } }

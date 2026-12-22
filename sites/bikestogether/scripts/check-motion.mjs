@@ -1,7 +1,7 @@
 // The site has one motion (docs/build-task.md): the drawn plus. At a band joint
 // where the page writes "A + B", a big slanted hot-pink plus draws itself as it
-// reaches you, the crossbar first ("joint-across" on .joint::before), then the
-// upright ("joint-down" on .joint::after). It is CSS on a view timeline, behind
+// reaches you, growing from its center with both bars together ("joint-across" on
+// .joint::before, "joint-down" on .joint::after). It is CSS on a view timeline, behind
 // @supports (animation-timeline: view()), prefers-reduced-motion: no-preference,
 // and forced-colors: none. JOINTS below is the record of where each one runs,
 // and HANDOFF.md repeats it. In Chrome, this checks

@@ -25,3 +25,5 @@ This is a preview host, so an answer without both `noindex` and `nofollow` count
 The reason for each row is in the notes column of the map.
 
 Rerun: `node scripts/check-redirects.mjs https://bikestogether.elf.rolln.ai`
+
+This run followed the merge to main (`558b8f6c`): 28 of 28, 0 failures. The live site is the release of commit `90573da9` (`dpl_36DLJmrHdmDPQf4m7h1eMKHyEDWM`); main has the same site files.

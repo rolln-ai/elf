@@ -165,3 +165,4 @@ Still optional, for Haydn: connect Vercel's Git integration with production bran
 | 2026-12-19 | `05bbfeb` (pushed): Day 19 Greccio Housing published (#68) | `dpl_GbK7yUUVFhP5Vjf9HjqWkhmYNjvT` | https://elf.rolln.ai |
 | 2026-12-20 | `9e8742c` (pushed): Day 20 Colorado Farm to Table published (#70) | `dpl_Ft7FKQcBNEvv6TFKRsLogk2k5gjx` | https://elf.rolln.ai |
 | 2026-12-21 | `1558c37` (pushed): Day 21 The Matthews House published (#72) | `dpl_6V1CRF64ZU6fTWMhWongK5ghgwXh` | https://elf.rolln.ai |
+| 2026-12-22 | `558b8f6` (pushed): Day 22 Bikes Together published (#75) | `dpl_3fHMUheyESKxYWMHBv4pw6QfGGUN` | https://elf.rolln.ai |

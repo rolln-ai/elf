@@ -85,7 +85,7 @@ The same grid, faces, bands, and plus joints, with each page's own name and word
 
 ## Photos used
 
-All from `sites/bikestogether/docs/photos/`, resized to WebP in `assets/` (folder about 1.4 MB).
+All from `sites/bikestogether/docs/photos/`, resized to WebP in `assets/` (about 1.0 MB; the whole concept folder with screenshots is about 4.2 MB).
 
 - `class-mac-teaching.jpg` (lead, assigned): first screen; 2000 px and 1000 px versions. Faces are center and right; on desktop the crop holds every face, and on phones the photo sits above the text. Name tags are visible in the photo; nobody is named in text or alt.
 - `people-repairing-bike.jpg` (Learn + Repair), `two-women-thumbs-up.jpg` (Get a bike), `class-student-at-stand.jpg` (Classes + Events, 1800 px and 900 px), `sun-valley-shop.jpg` (at its own 952 px size), `mechanic-through-spokes.jpg` (Donate Bikes + Bike Items).

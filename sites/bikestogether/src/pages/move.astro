@@ -1,0 +1,60 @@
+---
+// Move + Campaign. The photo head (the new shop, at its own size); the move's
+// logistics and the limited offerings while closed on paper, each date from
+// the CMS leaving the page after its day; then the 'New Hub' Campaign on sun,
+// with the one drawn plus at the seam the page's own title names: Move + Campaign.
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import Joint from '../components/Joint.astro';
+import Campaign from '../components/Campaign.astro';
+import { pages } from '../lib/site';
+import { line, whole } from '../lib/text';
+import { rows } from '../lib/dated';
+const p = pages.move;
+const W = 'pages.json: move';
+const repairs = await rows('repair');
+const drop = await rows('dropoff');
+---
+<Base title={p.title} description={p.description}>
+  <Head title={p.heading} lede={p.lede} photo="/photos/sun-valley-shop.webp" alt={p.photoAlt} where={W} />
+
+  <section class="band band--paper" aria-labelledby="logistics-title">
+    <div class="grid rows-gap">
+      <div class="c1-5 r1 top-a">
+        <h2 id="logistics-title" class="h2 h2--long">{p.logisticsHeading}</h2>
+        <p class="lede" set:html={whole(p.logistics)} />
+      </div>
+      <div class="c7-12 r1">
+        <h3 class="h3">{p.limitedHeading}</h3>
+        <div data-dated data-none="#repairs-none">
+          {repairs.length > 0 && (
+            <div class="offer" data-dated>
+              <h4 class="h4">{p.repairsHeading}</h4>
+              <ul class="ruled dated">{repairs.map((r) => <li data-until={r.until} set:html={whole(r.label)} />)}</ul>
+            </div>
+          )}
+          {drop.length > 0 && (
+            <div class="offer" data-dated>
+              <h4 class="h4">{p.donationsHeading}</h4>
+              {p.donations.map((t) => <p set:html={whole(t)} />)}
+              <ul class="ruled dated">{drop.map((r) => <li data-until={r.until} set:html={whole(r.label)} />)}</ul>
+            </div>
+          )}
+        </div>
+        <p id="repairs-none" class="lede" hidden={repairs.length + drop.length > 0} set:html={whole(p.logistics.split('. ').slice(1).join('. '))} />
+      </div>
+      <div class="c1-6 r2 prose">
+        <h3 class="h4">{p.shopHeading}</h3>
+        <p set:html={line(p.shop, W)} />
+      </div>
+      <div class="c7-12 r2 prose">
+        <h3 class="h4">{p.helpHeading}</h3>
+        <p>{p.help}</p>
+      </div>
+    </div>
+  </section>
+
+  <Campaign id="campaign">
+    <Joint slot="joint" at="/move: Move + Campaign" />
+  </Campaign>
+</Base>

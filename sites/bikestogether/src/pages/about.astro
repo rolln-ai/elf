@@ -1,0 +1,96 @@
+---
+// Our Story + DNA. A block of type on black; the three lines of the home page's
+// headline on paper as the page's own "Bike Shop + Learning Community + Social
+// Change" (two drawn pluses, at its two seams); vision and goal as two columns;
+// what we do as rows on black; the DNA as a two-column ruled list on sky; the
+// story as a timeline of four rows beside the scrapbook; a full-bleed class
+// photo; impact and press on black, numbers in sentences only; and the shop
+// visitor's words as type, with no photo beside them.
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import Pic from '../components/Pic.astro';
+import Joint from '../components/Joint.astro';
+import { pages } from '../lib/site';
+import { line, head, whole } from '../lib/text';
+const p = pages.about;
+const W = 'pages.json: about';
+---
+<Base title={p.title} description={p.description}>
+  <Head title={p.title} lede={p.lede} where={W} />
+
+  <section class="band band--paper" aria-labelledby="who-title">
+    <Joint at="/about: Bike Shop + Learning Community" />
+    <div class="grid rows-gap">
+      <p class="about__lines c1-10 r1">{p.titleLines.map((l) => <span class="line" set:html={head(l)} />)}</p>
+      <h2 id="who-title" class="h3 c1-4 r2">{p.whoHeading}</h2>
+      <div class="c5-8 r2 prose"><h3 class="h4">{p.vision.heading}</h3><p>{p.vision.text}</p></div>
+      <div class="c9-12 r2 prose"><h3 class="h4">{p.goal.heading}</h3><p>{p.goal.text}</p></div>
+    </div>
+  </section>
+
+  <section class="band band--night" aria-labelledby="do-title">
+    <div class="grid rows-gap">
+      <div class="c1-5 r1 top-a">
+        <h2 id="do-title" class="h2">{p.doHeading}</h2>
+        <p class="lede">{p.doLede}</p>
+      </div>
+      <ul class="c7-12 r1 ruled defs">{p.do.map((d) => <li><strong class="def" set:html={head(d.heading)} /> {d.text}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="band band--sky" aria-labelledby="dna-title">
+    <div class="grid rows-gap">
+      <h2 id="dna-title" class="h2 c1-10">{p.dnaHeading}</h2>
+      <ul class="c1-12 ruled ruled--two defs">{p.dna.map((d) => <li><strong class="def">{d.heading}</strong> {d.text}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="band band--paper" aria-labelledby="story-title">
+    <Joint at="/about: Our Story + DNA" />
+    <div class="grid rows-gap">
+      <div class="c1-6 r1">
+        <h2 id="story-title" class="h2">{p.storyHeading}</h2>
+        <p class="lede">{p.storyLede}</p>
+      </div>
+      <Pic figure="photo c8-12 r1 top-a" src="/photos/history-park-hill-scrapbook-1.webp" alt={p.historyAlt} sizes="(min-width: 1100px) 34vw, 100vw" />
+      <ol class="timeline c1-12 r2">
+        {p.story.map((s) => (
+          <li class="timeline__row">
+            <h3 class="h3">{s.heading}</h3>
+            <div class="prose">{s.text.map((t) => <p set:html={line(t, W)} />)}</div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band--night band--flush" aria-labelledby="impact-title">
+    <Pic figure="photo photo--band" src="/photos/class-circle-in-shop.webp" alt={p.bandAlt} sizes="100vw" pos="50% 40%" />
+    <div class="grid rows-gap band__after">
+      <div class="c1-6 r1 prose">
+        <h2 id="impact-title" class="h2 h2--long" set:html={head(p.impactHeading)} />
+        <p class="lede">{p.impactLede}</p>
+        {p.impact.map((t) => <p set:html={whole(t)} />)}
+        <p class="actions">{p.impactLinks.map((l) => <span><a class="link" href={l.href} data-doc>{l.label}</a> (PDF)</span>)}</p>
+      </div>
+      <ul class="c8-12 r1 top-a ruled press">
+        {p.press.map((r) => (
+          <li>
+            <p class="press__name">{r.name} <span class="press__date">{r.date}</span></p>
+            <p>“{r.text}”</p>
+            <p><a class="link" href={r.href}>{p.pressLabel}<span class="sr"> ({r.name})</span></a></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--sky" aria-label="A shop visitor's words">
+    <div class="grid">
+      <blockquote class="quote c1-10">
+        <p>“{p.quote}”</p>
+        <footer>{p.quoteBy}</footer>
+      </blockquote>
+    </div>
+  </section>
+</Base>

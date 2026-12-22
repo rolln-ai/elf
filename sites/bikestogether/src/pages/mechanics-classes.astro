@@ -1,0 +1,82 @@
+---
+// Mechanics Classes: a portrait photo head with the year's notice; the
+// curriculum as a numbered ruled list beside "What will I learn?"; a full-bleed
+// class photo; logistics and scholarships on black; Emily's words as a block of
+// type with no photo beside them; and the other questions as ruled rows, each
+// question beside its answer.
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import Pic from '../components/Pic.astro';
+import { pages, programs } from '../lib/site';
+import { line, whole } from '../lib/text';
+import { rows } from '../lib/dated';
+const p = pages.mechanics;
+const W = 'pages.json: mechanics';
+const dates = await rows('class');
+---
+<Base title={p.title} description={p.description}>
+  <Head title={p.title} lede={p.lede} photo="/photos/instructor-with-student.webp" alt={p.photoAlt} pos="50% 30%" where={W}>
+    <div class="notice notice--night" id="upcoming">
+      <h2 class="h4">{p.upcomingHeading}</h2>
+      {dates.length > 0 && (
+        <div data-dated>
+          <p>{p.datesHeading}</p>
+          <ul class="ruled dated">{dates.map((r) => <li data-until={r.until} set:html={whole(r.label)} />)}</ul>
+          <p class="small">{p.datesNote}</p>
+        </div>
+      )}
+      {programs.classesNotice.show && <p><strong>{programs.classesNotice.text}</strong> {programs.classesNotice.after}</p>}
+      <p><a class="link" href="/product-page/4-part-bicycle-mechanics-gift">{pages.learn.voucher}</a></p>
+    </div>
+  </Head>
+
+  <section class="band band--paper" aria-labelledby="curriculum-title">
+    <div class="grid rows-gap">
+      <div class="c1-6 r1">
+        <h2 id="curriculum-title" class="h2 h2--long">{p.curriculumHeading}</h2>
+        <ol class="ruled curriculum">{p.curriculum.map((c) => <li>{c}</li>)}</ol>
+      </div>
+      <div class="c8-12 r1 top-a prose">
+        <h2 class="h3">{p.learnHeading}</h2>
+        <p>{p.learn}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--night band--flush" aria-labelledby="logistics-title">
+    <Pic figure="photo photo--band" src="/photos/class-around-stand-home.webp" alt={p.studentAlt} sizes="100vw" pos="50% 40%" />
+    <div class="grid rows-gap band__after">
+      <div class="c1-7 r1">
+        <h2 id="logistics-title" class="h3">{p.logisticsHeading}</h2>
+        <ul class="ruled">{p.logistics.map((t) => <li set:html={line(t, W)} />)}</ul>
+      </div>
+      <div class="c9-12 r1 top-a prose">
+        <h2 class="h3">{p.scholarshipsHeading}</h2>
+        {p.scholarships.map((t) => <p set:html={line(t, W)} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--sky" aria-label="A participant's words">
+    <div class="grid">
+      <blockquote class="quote c1-10">
+        <p>“{p.quote}”</p>
+        <footer>{p.quoteBy}</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="band band--paper" aria-labelledby="more-title">
+    <div class="grid rows-gap">
+      <h2 id="more-title" class="h2 h2--long c1-10 r1">{p.moreHeading}</h2>
+      <ul class="ruled qa c1-12 r2">
+        {p.more.map((m) => (
+          <li>
+            <h3 class="h4">{m.heading}</h3>
+            <p set:html={line(m.text, W)} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

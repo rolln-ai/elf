@@ -1,0 +1,74 @@
+---
+// Get a bike: the photo head; the two ways to buy as two columns of type; the
+// Learn + Repair line as one big statement on sky; then the refurbished bikes,
+// by category, from the CMS (each with a Sold switch), with "Inventory changes
+// daily" beside the list.
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import { getCollection } from 'astro:content';
+import { pages } from '../lib/site';
+import { line } from '../lib/text';
+import { picture } from '../lib/photos';
+const p = pages.shop;
+const W = 'pages.json: shop';
+const CATS = ['Hybrid + Commuter', 'Drop Bar Road Bikes', 'Flat Bar Road Bikes', 'Mountain Bikes'] as const;
+const all = (await getCollection('bikes')).map((b) => b.data).filter((b) => !b.sold).sort((a, b) => a.order - b.order);
+const cats = await Promise.all(CATS.map(async (c) => ({
+  name: c,
+  bikes: await Promise.all(all.filter((b) => b.category === c).map(async (b) => ({ ...b, img: await picture({ src: b.photo, alt: b.photoAlt, sizes: '160px', max: 320 }) }))),
+})));
+---
+<Base title={p.title} description={p.description}>
+  <Head title={p.title} lede={p.lede} photo="/photos/as-is-bikes-sidewalk.webp" alt={p.photoAlt} where={W}>
+    <p class="m" set:html={line(p.text, W)} />
+  </Head>
+
+  <section class="band band--paper" aria-labelledby="options">
+    <div class="grid rows-gap">
+      <h2 id="options" class="h2 c1-10 r1">{p.optionsHeading}</h2>
+      <div class="c1-5 r2 prose">
+        <h3 class="h3">{p.refurb.heading}</h3>
+        {p.refurb.text.map((t) => <p set:html={line(t, W)} />)}
+        <p class="actions"><a class="btn btn--solid" href="#refurb">{p.refurb.link}</a></p>
+      </div>
+      <div class="c7-12 r2 prose">
+        <h3 class="h3">{p.asIs.heading}</h3>
+        {p.asIs.text.map((t) => <p set:html={line(t, W)} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--sky" aria-label="Learn + Repair">
+    <div class="grid">
+      <p class="statement statement--big c1-10">{p.noCost}</p>
+      <p class="actions c1-10"><a class="btn btn--solid" href="/services">Learn + Repair</a><span class="m" set:html={line(p.questions, W)} /></p>
+    </div>
+  </section>
+
+  <section class="band band--paper" id="refurb" aria-labelledby="refurb-title">
+    <div class="grid rows-gap">
+      <div class="c1-4 r1 top-a stick">
+        <h2 id="refurb-title" class="h2 h2--long">{p.bikesHeading}</h2>
+        <p class="lede">{p.bikesText}</p>
+      </div>
+      <div class="c6-12 r1">
+        {cats.filter((c) => c.bikes.length).map((c) => (
+          <div class="cat">
+            <h3 class="h4">{c.name}</h3>
+            <ul class="bikes bikes--one">
+              {c.bikes.map((b) => (
+                <li class="bike">
+                  <Fragment set:html={b.img} />
+                  <div>
+                    <p class="bike__name">{[b.size, b.name].filter(Boolean).join(" ")}</p>
+                    <p class="bike__meta">{[b.note, b.price].filter(Boolean).join(' ')}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

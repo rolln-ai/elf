@@ -1,0 +1,19 @@
+---
+// Hours, as staff post them in Settings. Until the new shop's hours are posted,
+// this shows the reopening line instead (the pop-up's words), with the phone and
+// Contact: the Osage shop's hours are never shown as the new shop's. The
+// reopening line leaves the page after its date (site.json: move.until).
+import { site, phoneHref } from '../lib/site';
+import { current } from '../lib/dated';
+interface Props { where: 'foot' | 'page' }
+const { where } = Astro.props;
+const rows = site.hours.rows as { label: string; text: string }[];
+---
+{rows.length > 0 ? (
+  <div class:list={['hours', `hours--${where}`]}>
+    {site.hours.heading && <h3 class="h4">{site.hours.heading}</h3>}
+    <dl>{rows.map((r) => <><dt>{r.label}</dt><dd>{r.text}</dd></>)}</dl>
+  </div>
+) : current(site.move.until) && (
+  <p class:list={['reopen', `reopen--${where}`]} data-until={site.move.until}>{site.move.line} {where === 'foot' && <a href="/contact">Contact</a>}</p>
+)}

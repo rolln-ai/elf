@@ -1,0 +1,45 @@
+---
+// The concept's header on black: the white wordmark, four text links on wide
+// screens, Get or fix a bike as the outline control, and Donate as the one
+// solid button (hot pink, black text) to Colorado Gives. It sticks to the top
+// on every page, so both actions are on screen at every scroll position.
+// Below 1024 px the four links fold into a compact menu: a <details>
+// disclosure, so it opens and closes with no script; public/js/site.js adds
+// Escape (focus goes back to Menu), closing on a click outside, and closing
+// when focus leaves it.
+import { getImage } from 'astro:assets';
+import wordmark from '../assets/brand/logo-wordmark-white.png';
+import { site, nav, menu, GET_OR_FIX } from '../lib/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const mark = await getImage({ src: wordmark, width: 240, format: 'webp' });
+const here = (l: { href: string; also: string[] }) => path === l.href || l.also.includes(path);
+---
+<header class="top">
+  <div class="top__inner">
+    <a class="top__logo" href="/"><img src={mark.src} width="480" height="260" alt={`${site.name} home`} /></a>
+    <nav class="top__nav" aria-label="Main">
+      <ul>
+        {nav.map((l) => <li><a href={l.href} aria-current={here(l) ? 'page' : undefined}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="top__actions">
+      <a class="btn btn--outline" href={GET_OR_FIX}>Get or fix a bike</a>
+      <a class="btn btn--donate" href={site.links.donate}>Donate</a>
+      <details class="menu">
+        <summary class="btn btn--menu">Menu</summary>
+        <nav class="menu__panel" aria-label="Menu">
+          <div class="menu__groups">
+            {menu.map((g) => (
+              <div class="menu__group">
+                <a class="menu__head" href={g.href} aria-current={path === g.href ? 'page' : undefined}>{g.label}</a>
+                <ul>
+                  {g.links.map((l) => <li><a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a></li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

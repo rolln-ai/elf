@@ -1,0 +1,31 @@
+---
+// The 404 page and the 410 page: a black first screen in the site's own type,
+// then the old site's three menus on paper, so a lost visitor has somewhere to go.
+// Nothing covers it: the header is the same as every page's and nothing floats.
+import Base from '../layouts/Base.astro';
+import { menu, site, phoneHref } from '../lib/site';
+import { head } from '../lib/text';
+interface Props { title: string; heading: string; text: string }
+const { title, heading, text } = Astro.props;
+---
+<Base title={title} description={text} noindex noCanonical>
+  <section class="band band--night lost" aria-labelledby="lost-h">
+    <div class="wrap grid">
+      <h1 id="lost-h" class="h1 lost__h c1-10" set:html={head(heading)} />
+      <p class="lede c1-7">{text}</p>
+    </div>
+  </section>
+  <section class="band band--paper" aria-label="Pages on this site">
+    <div class="wrap grid lost__menus">
+      {menu.map((g) => (
+        <div class="lost__group">
+          <h2 class="h3"><a href={g.href}>{g.label}</a></h2>
+          <ul class="ruled">
+            {g.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </div>
+      ))}
+      <p class="lost__call"><a class="tel" href={phoneHref}>Call {site.phone}</a></p>
+    </div>
+  </section>
+</Base>

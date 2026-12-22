@@ -2,7 +2,7 @@
 //   timeout 180 node sites/bikestogether/concepts/opus/screens/shoot.mjs
 // Serves the concept folder under a sub-path on a local port, then shoots
 // desktop-first, desktop-full, mobile-first, and mobile-full, and prints
-// overflow checks at each width.
+// overflow checks at each width. PNGs are palette-compressed with sharp.
 import { createRequire } from 'node:module';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -10,6 +10,7 @@ import path from 'node:path';
 
 const require = createRequire(path.resolve('package.json'));
 const { chromium } = require('playwright');
+const sharp = require('sharp');
 
 const root = path.resolve('sites/bikestogether/concepts/opus');
 const out = path.join(root, 'screens');
@@ -71,7 +72,9 @@ for (const s of shots) {
   await settle(page);
   if (s.full) await scrollThrough(page);
   await overflow(page, s.name);
-  await page.screenshot({ path: path.join(out, `${s.name}.png`), fullPage: s.full });
+  // Palette PNG keeps the folder near the 8 MB budget.
+  const buf = await page.screenshot({ fullPage: s.full });
+  await sharp(buf).png({ palette: true, quality: 92, effort: 8 }).toFile(path.join(out, `${s.name}.png`));
   await ctx.close();
 }
 

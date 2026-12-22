@@ -1,0 +1,259 @@
+/* Bikes Together, Day 22 concept "fable": A Space to Ask Questions.
+   One container, one column grid (4 columns on phones, 12 from 768 px), solid brand fields,
+   and one motion: each question's mark straightens from ? to ! as its answer arrives. */
+
+@font-face {
+  font-family: "Sofia Sans Extra Condensed";
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+  src: url("fonts/sofia-sans-extra-condensed-900-italic-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Sofia Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("fonts/sofia-sans-latin.woff2") format("woff2");
+}
+
+:root {
+  /* Brand colors, from the Wix theme and the campaign booklet */
+  --sun: #FFF05C;
+  --pink: #FF2B93;
+  --sky: #00B2E4;
+  --ink: #000000;
+  --paper: #FAFAF8;
+  --white: #FFFFFF;
+
+  /* One container, one grid */
+  --maxw: 1296px;
+  --pad: clamp(16px, 5vw, 72px);
+  --edge: max(var(--pad), calc((100vw - var(--maxw)) / 2));
+  --gap: clamp(16px, 1.7vw, 24px);
+  --space: clamp(72px, 9.5vw, 144px);
+  --head: 64px;
+
+  --display: "Sofia Sans Extra Condensed", "Arial Narrow", "Helvetica Neue Condensed", Impact, sans-serif;
+  --text: "Sofia Sans", "Avenir Next", "Segoe UI", sans-serif;
+}
+
+/* Role tokens: each field sets the same five roles, so one color has one job per field. */
+.field {
+  --ground: var(--paper);   /* the field itself */
+  --type: var(--ink);       /* all text and links */
+  --mark: var(--ink);       /* the giant ? or ! */
+  --btn: var(--ink);        /* the one solid button */
+  --btn-type: var(--sun);   /* its label */
+  background: var(--ground);
+  color: var(--type);
+}
+.field--sun   { --ground: var(--sun);   --mark: var(--pink); }
+.field--pink  { --ground: var(--pink);  --mark: var(--sun); }
+.field--sky   { --ground: var(--sky);   --mark: var(--ink); }
+.field--paper { --ground: var(--paper); --mark: var(--pink); }
+.field--ink   { --ground: var(--ink);   --type: var(--white); --mark: var(--sun); --btn: var(--sun); --btn-type: var(--ink); }
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--head) + 16px); }
+body {
+  margin: 0;
+  background: var(--sun);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  font-weight: 450;
+  text-rendering: optimizeLegibility;
+}
+img { display: block; max-width: 100%; height: auto; }
+figure { margin: 0; }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; }
+address { font-style: normal; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 4px; }
+:focus-visible { outline: 4px solid currentColor; outline-offset: 3px; }
+
+.skip {
+  position: absolute; left: 16px; top: -100px; z-index: 30;
+  background: var(--ink); color: var(--sun); padding: 14px 18px; font-weight: 700;
+}
+.skip:focus { top: 8px; }
+
+.wrap { width: min(100% - 2 * var(--pad), var(--maxw)); margin-inline: auto; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); }
+
+.display {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: 0.004em;
+  overflow-wrap: normal;
+  text-wrap: balance;
+}
+
+/* Buttons and links */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 10px 24px;
+  background: var(--btn, var(--ink)); color: var(--btn-type, var(--sun));
+  border: 3px solid var(--btn, var(--ink));
+  font-weight: 800; font-size: 1.125rem; line-height: 1.2; text-decoration: none; text-align: center;
+}
+.btn:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+.btn--line { background: transparent; color: var(--type, var(--ink)); border-color: var(--type, var(--ink)); }
+.link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin: 0; }
+
+/* Header: the top actions stay put on every screen */
+.top {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--sun); color: var(--ink);
+  border-bottom: 3px solid var(--ink);
+  --type: var(--ink); --btn: var(--ink); --btn-type: var(--sun);
+}
+.top__row { display: flex; align-items: center; gap: 12px; min-height: var(--head); }
+.top__logo { display: flex; align-items: center; min-height: 48px; flex: none; }
+.top__logo img { width: 60px; }
+.top__nav { display: none; }
+.top__actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.top__tel { display: none; }
+.top .btn { min-height: 48px; padding: 6px 14px; font-size: 1rem; }
+
+/* First screen */
+.hero { padding-bottom: var(--space); overflow-x: clip; }
+.move { padding: 14px 0 16px; font-size: 1.125rem; line-height: 1.4; }
+.move a { font-weight: 700; white-space: nowrap; }
+.hero__grid { row-gap: 24px; }
+.hero__photo { grid-column: 1 / -1; order: -1; margin-inline: calc(-1 * var(--pad)); }
+.hero__photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.hero__title { grid-column: 1 / -1; font-size: clamp(2.75rem, 7.4vw, 5.5rem); }
+.hero__body { grid-column: 1 / -1; display: grid; gap: 20px; }
+.lede { font-size: 1.125rem; max-width: 64ch; }
+.hero .btn--line { width: 100%; }
+
+/* A question and its answer */
+.q { padding-block: var(--space); overflow-x: clip; }
+.q__grid { row-gap: 28px; }
+.mark { grid-column: 1 / span 1; grid-row: 1; align-self: start; }
+.mark svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mark__stroke { fill: none; stroke: var(--mark); stroke-width: 100; stroke-linecap: butt; stroke-linejoin: miter; }
+.mark__dot { fill: var(--mark); }
+.q__ask { grid-column: 2 / -1; grid-row: 1; font-size: clamp(2.75rem, 7.4vw, 6.5rem); align-self: start; }
+.q__photo { grid-column: 1 / -1; grid-row: 2; margin-inline: calc(-1 * var(--pad)); }
+.q__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.q__answer { grid-column: 1 / -1; grid-row: 3; display: grid; gap: 18px; align-content: start; max-width: 66ch; }
+.lead { font-size: 1.375rem; line-height: 1.3; font-weight: 800; }
+.note { font-weight: 700; }
+.q .actions { margin-top: 6px; }
+
+/* Donate a bike and Volunteer */
+.pair__item { grid-column: 1 / -1; display: grid; gap: 16px; align-content: start; }
+.pair__item + .pair__item { margin-top: 36px; }
+.pair__item figure { margin-inline: calc(-1 * var(--pad)); }
+.pair__item figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.pair__head { font-size: clamp(2.75rem, 6vw, 5.25rem); margin-top: 8px; }
+.pair__item p { max-width: 60ch; }
+
+/* The New Hub campaign */
+.hub__side { grid-column: 1 / -1; grid-row: 2; display: grid; gap: 22px; align-content: start; }
+.hub__side img { width: 100%; }
+.hub .q__answer { grid-row: 3; }
+.hub .hub__side .actions { order: 2; }
+
+/* Footer */
+.foot { padding-bottom: 56px; }
+.foot .q__answer { grid-row: 2; }
+.foot__cols { grid-column: 1 / -1; grid-row: 3; display: grid; gap: 32px; margin-top: 20px; }
+.foot h3 { font-size: 1.25rem; font-weight: 800; margin-bottom: 8px; }
+.foot a { display: inline-block; padding-block: 10px; }
+.foot address a, .foot__cols p a, .lead a { padding-block: 10px; }
+.foot__base { grid-column: 1 / -1; grid-row: 4; display: grid; gap: 14px; margin-top: 36px; padding-top: 28px; border-top: 3px solid var(--white); }
+.foot__base img { width: 132px; }
+.preview { max-width: 60ch; }
+
+/* 768 and up: twelve columns */
+@media (min-width: 768px) {
+  :root { --head: 76px; }
+  body { font-size: 1.1875rem; }
+  .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .top__logo img { width: 72px; }
+  .top .btn { padding: 8px 20px; font-size: 1.0625rem; }
+  .top__tel { display: inline-flex; align-items: center; min-height: 48px; font-weight: 800; margin-right: 8px; white-space: nowrap; }
+  .hero__photo { margin-inline: 0 calc(-1 * var(--edge)); }
+  .hero .btn--line { width: auto; }
+  .lede { font-size: 1.25rem; }
+
+  .mark { grid-column: 1 / span 2; grid-row: 1 / span 3; }
+  .q__ask { grid-column: 3 / -1; }
+  .q__photo { grid-column: 3 / -1; margin-inline: 0 calc(-1 * var(--edge)); }
+  .q__answer { grid-column: 3 / span 9; }
+  .lead { font-size: 1.625rem; }
+
+  .pair__item { grid-column: span 6; }
+  .pair__item figure { margin-inline: 0; }
+  .pair__item + .pair__item { margin-top: 0; }
+
+  .hub__side { grid-column: 3 / -1; }
+  .foot__cols { grid-column: 3 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap); }
+  .foot__base { grid-column: 3 / -1; }
+}
+
+/* 1100 and up: the answer and its photo share a row */
+@media (min-width: 1100px) {
+  body { font-size: 1.25rem; }
+  .top__fix { display: none; }
+  .top__nav { display: flex; gap: 4px 26px; margin-left: 28px; }
+  .top__nav a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; font-size: 1.0625rem; text-decoration: none; white-space: nowrap; }
+  .top__nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+
+  .q__grid { row-gap: 44px; }
+  .mark { grid-row: 1 / span 2; }
+  .q__answer { grid-column: 3 / span 5; grid-row: 2; }
+  .q__photo { grid-column: 8 / -1; grid-row: 2; }
+
+  .hub .q__answer { grid-row: 2; }
+  .hub__side { grid-column: 8 / -1; grid-row: 2; }
+
+  .foot .q__answer { grid-column: 3 / -1; max-width: none; }
+}
+
+/* 1200 and up: the first screen sets the promise beside the photo */
+@media (min-width: 1200px) {
+  .move { padding: 16px 0 20px; }
+  .hero__grid { row-gap: 28px; grid-template-rows: auto 1fr; }
+  .hero__title { grid-column: 1 / span 6; grid-row: 1 / span 2; font-size: clamp(4.75rem, 6.2vw, 5.75rem); }
+  .hero__photo { grid-column: 7 / -1; grid-row: 1; order: 0; }
+  .hero__body { grid-column: 7 / -1; grid-row: 2; }
+}
+
+/* The one motion: a question gets its answer. The mark's hook straightens from ? to !
+   while the question scrolls from the upper third of the screen to its top edge.
+   Without scroll timelines, or with reduced motion, every question keeps its plain ?. */
+@keyframes answer {
+  from { d: path("M 172,250 C 172,120 206,54 266,54 C 326,54 356,112 356,186 C 356,318 266,304 266,470"); }
+  to   { d: path("M 266,54 C 266,54 266,54 266,54 C 266,54 266,112 266,186 C 266,300 266,400 266,470"); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .mark--ask { view-timeline-name: --mark; view-timeline-axis: block; }
+    .mark--ask .mark__stroke { animation: answer linear both; }
+    html .mark--ask .mark__stroke { animation-timeline: --mark; animation-range: cover 46% cover 62%; }
+  }
+}
+
+@media (forced-colors: active) {
+  .btn { border-color: ButtonText; }
+  .mark__stroke { stroke: CanvasText; }
+  .mark__dot { fill: CanvasText; }
+}
+
+@media print {
+  .top { position: static; }
+}

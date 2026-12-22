@@ -117,7 +117,9 @@ try {
       assert.equal(await page.evaluate(() => document.getAnimations().length), 0)
       await page.screenshot({ path: join(out, name + '-full.png'), fullPage: true, scale: 'css' })
     }
-    if (process.env.TABLET_CHECK && [768, 1024].includes(width)) {
+    assert.ok(rects.links[3] <= height)
+    if (rects.phone[3] > height) assert.ok(await page.locator('.quick-call').isVisible())
+    if (process.env.TABLET_CHECK && !name) {
       await page.screenshot({ path: join(out, width + '.png'), fullPage: true })
     }
     if (await page.locator('#menu').isVisible()) {

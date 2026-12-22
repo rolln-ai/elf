@@ -13,7 +13,7 @@ We reimagined Bikes Together's website as part of a December project for Colorad
 
 It opens with your own line, "Bike Shop + Learning Community + Social Change," your January 20 reopening at 2617 W Holden Pl sits at the top of every page, and Learn + Repair is one tap away on a phone.
 
-There's no pressure to use any of it. I'm not selling anything; I just wanted to do a little something to give back. If any of it is useful, the code is open source on GitHub (https://github.com/rolln-ai/elf/tree/t3/day-22-bikestogether/sites/bikestogether), and I'm happy to help refine it, or to host it for you for a year for free, at no cost to you. The other sites in the series are at https://elf.rolln.ai/.
+There's no pressure to use any of it. I'm not selling anything; I just wanted to do a little something to give back. If any of it is useful, the code is open source on GitHub (https://github.com/rolln-ai/elf/tree/main/sites/bikestogether), and I'm happy to help refine it, or to host it for you for a year for free, at no cost to you. The other sites in the series are at https://elf.rolln.ai/.
 
 Haydn
 
@@ -23,7 +23,7 @@ Haydn
 
 Notes for Haydn:
 
-- **The GitHub link.** It points at the day branch, which returns 200 today. If the site merges to `main` before you send, switch it to https://github.com/rolln-ai/elf/tree/main/sites/bikestogether.
+- **The GitHub link** points at `main` (the site merged in #75).
 - **Nothing on the preview takes a form or a payment.**
   - Donate opens their Colorado Gives page.
   - The class gift voucher links to their live Wix store page; there's no cart here.
@@ -46,6 +46,6 @@ Checklist:
 - [x] Says there's no pressure, that Haydn isn't selling anything, and that it's a small way to give back
 - [x] Offers to host the site for a year for free, at no cost to them
 - [x] The preview URL is the `*.elf.rolln.ai` host and returns 200
-- [x] The GitHub link is the branch tree URL until the site is on `main`, and it returns 200
+- [x] The GitHub link is the `main` tree URL (check it returns 200 after the merge)
 - [x] The X cards are current (taken from the live site after the final deploy, Dec 22, 2026)
 - [x] Signed "Haydn". Nothing sent from the thread

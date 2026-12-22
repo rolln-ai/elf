@@ -37,14 +37,14 @@ const moving = current(site.move.until);
     <Joint at="home: first screen + Learn + Repair" />
     <div class="grid rows-gap">
       <h2 id="lr-title" class="h2 c1-10 r1" set:html={head(h.repair.heading)} />
-      <Pic figure="photo photo--43 edge-l5 r2 first-on-phone" src="/photos/people-repairing-bike.webp" alt={h.repair.photoAlt} sizes="(min-width: 1100px) 50vw, 100vw" />
       <div class="c7-12 r2 mid-a prose">
+        <p class="call-line"><a class="link tel" href={phoneHref}>Call {site.phone}</a></p>
         {h.repair.text.map((p) => <p set:html={line(p, 'home.json: repair')} />)}
         <p class="actions">
           <a class="btn btn--solid" href="/services">{h.repair.button}</a>
-          <a class="link tel" href={phoneHref}>Call {site.phone}</a>
         </p>
       </div>
+      <Pic figure="photo photo--43 edge-l5 r2" src="/photos/people-repairing-bike.webp" alt={h.repair.photoAlt} sizes="(min-width: 1100px) 50vw, 100vw" />
     </div>
   </section>
 

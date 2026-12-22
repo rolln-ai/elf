@@ -1,20 +1,20 @@
-// The shelter phone and Get help are always one tap away (docs/build-task.md,
-// design review D1). Below 62rem the yellow dock is fixed to the bottom of the
-// screen and holds both; from 62rem up the header is sticky and holds both.
-// On every page, and on the 404 page, this scrolls from the top to the bottom
-// in steps and, at every stop:
-//   1. finds the shelter number (a tel: link to The Landing's voice line) and
-//      Get help in the dock or the header, each on screen, at least 44 by
-//      48 px, and not under anything;
-//   2. checks, on the first screen, that nothing fixed or sticky (the dock,
-//      the header, the annual report's section list) covers its words: on the
-//      home page the headline, the hero's number, and the schedule note, and on
-//      every other page its title. What the dock and the header cover is tested
-//      here, not left out.
+// Donate and Get or fix a bike are always one tap away (docs/build-task.md):
+// the header is sticky at every width and holds both, beside the logo and,
+// below 1024 px, Menu. On every page, and on the 404 page, this scrolls from
+// the top to the bottom in steps and, at every stop:
+//   1. finds Get or fix a bike (to /#get-or-fix) and Donate (to Colorado
+//      Gives) in the header, each on screen, at least 44 by 48 px, and not
+//      under anything;
+//   2. checks, on the first screen, that the sticky header covers none of the
+//      home page's headline or the first line of another page's title.
 // At the last stop, nothing fixed covers the last words of the page.
+// Then, at each size, Get or fix a bike is pressed: it must open the home
+// page's Get or fix a bike section under the header, with the phone number
+// (a tel: link, at least 44 by 48 px) on screen, so the shop's phone is one
+// tap from it.
 // Sizes: 320 by 568, 390 by 844, 768 by 1024, 1024 by 768, 1280 by 720,
 // 1440 by 900, 1920 by 1080, and 200% zoom at 1280 by 720 (640 by 360 CSS
-// pixels at twice the density). Get help must reach the help section of /shelter/.
+// pixels at twice the density).
 //   node scripts/check-call.mjs [base-url] [paths.txt | /path/ ...] [--sizes 1280x720,390x844]
 // Exits 1 if any stop fails.
 import { input, launch, MISSING } from './lib/browser.mjs';
@@ -26,11 +26,11 @@ const SIZES = (si >= 0 ? args.splice(si, 2)[1] : '320x568,390x844,768x1024,1024x
 process.argv.splice(2, process.argv.length, ...args);
 const run = input([]);
 run.paths = [...new Set([...run.paths, MISSING])];
-const voice = JSON.parse(readFileSync('src/content/settings/site.json', 'utf8')).crisis.shelterVoice;
-const TEL = `tel:+1${voice.replace(/\D/g, '')}`;
+const SITE = JSON.parse(readFileSync('src/content/settings/site.json', 'utf8'));
+const TEL = `tel:+1${SITE.phone.replace(/\D/g, '')}`;
 const want = {
-  'the shelter phone': `.dock a.number[href="${TEL}"], .site-header a.call[href="${TEL}"]`,
-  'Get help': '.dock a.dock-help[href="/shelter/#get-help"], .site-header a.help[href="/shelter/#get-help"]',
+  'Get or fix a bike': 'header.top .top__actions a[href="/#get-or-fix"]',
+  'Donate': `header.top .top__actions a.btn--donate[href="${SITE.links.donate}"]`,
 };
 let stops = 0, bad = 0;
 const browser = await launch();
@@ -45,10 +45,10 @@ for (const { w, h, scale } of SIZES) {
         const max = document.documentElement.scrollHeight - innerHeight;
         const at = [...new Set([0, 30, 60, 120, 3000, ...Array.from({ length: Math.ceil(max / 700) + 1 }, (_, i) => i * 700), max].map((y) => Math.max(0, Math.min(y, max))))];
         const without = {}, covered = [];
-        // The first screen's words: the home page's headline, number, and note, every line of them,
+        // The first screen's words: the home page's headline, every line of it,
         // or the first line of a page's title (a long title on a small phone runs on below the fold).
-        const firsts = [...document.querySelectorAll('.welcome h1, .helpline .number, .helpline p, main h1')].filter((e) => e.getClientRects().length);
-        const linesOf = (f) => { const all = [...f.getClientRects()]; if (f.closest('.welcome')) return all; const r = document.createRange(); r.selectNodeContents(f); const first = [...r.getClientRects()].filter((b) => b.width > 1)[0]; return first ? [first] : []; };
+        const firsts = [...document.querySelectorAll('main h1')].filter((e) => e.getClientRects().length);
+        const linesOf = (f) => { const all = [...f.getClientRects()]; if (f.closest('.hero')) return all; const r = document.createRange(); r.selectNodeContents(f); const first = [...r.getClientRects()].filter((b) => b.width > 1)[0]; return first ? [first] : []; };
         // Everything that stays put while the page scrolls.
         const pinned = () => [...document.querySelectorAll('body *')].filter((e) => { const c = getComputedStyle(e); return (c.position === 'fixed' || c.position === 'sticky') && c.display !== 'none' && c.visibility !== 'hidden' && e.getClientRects().length && !e.classList.contains('skip'); });
         const hit = (a, b) => a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1;
@@ -93,19 +93,28 @@ for (const { w, h, scale } of SIZES) {
     await ctx.close();
   }));
 }
-// Get help lands on its section, under the header and not behind it.
-for (const [w, h] of [[390, 844], [1280, 720], [1440, 900]]) {
-  const page = await (await browser.newContext({ viewport: { width: w, height: h } })).newPage();
-  await page.goto(`${run.base}/shelter/#get-help`, { waitUntil: 'load' });
-  const ok = await page.evaluate((TEL) => {
-    const el = document.getElementById('get-help'); if (!el) return false;
-    const b = el.getBoundingClientRect(), head = document.querySelector('.site-header').getBoundingClientRect();
-    const stuck = getComputedStyle(document.querySelector('.site-header')).position === 'sticky' ? head.bottom : 0;
-    return b.top >= stuck - 2 && b.top < innerHeight / 2 && !!el.querySelector(`.emergency a[href="${TEL}"]`);
+// Get or fix a bike, pressed: its section opens under the header, with the phone number on screen.
+let taps = 0;
+for (const { w, h, scale } of SIZES) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: scale, reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  await page.goto(`${run.base}/services`, { waitUntil: 'load' });
+  await page.locator('header.top .top__actions a[href="/#get-or-fix"]').click();
+  await page.waitForURL(/\/#get-or-fix$/);
+  await page.waitForTimeout(200);
+  const r = await page.evaluate((TEL) => {
+    const el = document.getElementById('get-or-fix'); if (!el) return 'the section is missing';
+    const head = document.querySelector('header.top').getBoundingClientRect();
+    const b = el.getBoundingClientRect();
+    if (b.top < head.bottom - 2 || b.top > innerHeight / 2) return `the section starts at ${Math.round(b.top)} px, not just under the header (${Math.round(head.bottom)} px)`;
+    const call = [...el.querySelectorAll(`a[href="${TEL}"]`)].find((a) => { const c = a.getBoundingClientRect(); const hit = document.elementFromPoint(c.left + c.width / 2, c.top + c.height / 2); return c.top >= head.bottom - 1 && c.bottom <= innerHeight && c.width >= 44 && c.height >= 48 && hit && a.contains(hit); });
+    return call ? '' : 'the phone number is not on screen, big enough to press, and clear';
   }, TEL);
-  if (!ok) { bad++; console.log(`FAIL /shelter/#get-help @${w}x${h}: the help section is missing, under the header, or not near the top of the screen with the shelter number`); }
+  taps++;
+  if (r) { bad++; console.log(`FAIL Get or fix a bike @${w}x${h}${scale > 1 ? ` at ${scale * 100}%` : ''}: ${r}`); }
+  await ctx.close();
 }
 await browser.close();
 const sizes = SIZES.map(({ w, h, scale }) => `${w} by ${h}${scale > 1 ? ` at ${scale * 100}%` : ''}`).join(', ');
-console.log(bad ? `check-call: ${bad} problem(s)` : `check-call: the shelter phone and Get help are on screen and can be pressed at all ${stops} scroll stops on ${run.paths.length} pages at ${sizes}; nothing fixed or sticky covers the first screen's headline, number, or schedule note, or a page's title, or the last words of a page; and Get help opens /shelter/ at its help section, under the header`);
+console.log(bad ? `check-call: ${bad} problem(s)` : `check-call: Get or fix a bike and Donate are on screen and can be pressed at all ${stops} scroll stops on ${run.paths.length} pages at ${sizes}; the header covers no first-screen headline or page title, and nothing covers the last words of a page; and Get or fix a bike, pressed at all ${taps} sizes, opens its section under the header with the phone number on screen, one tap away`);
 process.exit(bad ? 1 : 0);

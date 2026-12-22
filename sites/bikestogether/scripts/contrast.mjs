@@ -34,7 +34,7 @@ const PAIRS = [
   ['light', 'night', 4.5, 'words on black (first screens, the header, the footer)'],
   ['sun', 'night', 4.5, 'the move line and the reopening line on black'],
   ['plus', 'night', 4.5, 'the plus glyph on black'],
-  ['plus', 'paper', 3, 'the plus glyph in display headings on paper (large text)'],
+  ['plus-deep', 'paper', 3, 'the plus glyph in display headings on paper (large text)'],
   ['ink', 'paper', 3, 'the focus ring, a button edge, and rules on paper'],
   ['ink', 'sky', 3, 'the focus ring, a button edge (Donate has a black edge), and rules on sky'],
   ['ink', 'sun', 3, 'the focus ring, a button edge, and rules on sun'],

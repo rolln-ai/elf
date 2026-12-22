@@ -1,4 +1,4 @@
-// robots.txt, with the sitemap on whatever SITE_URL is (the demo host now, thematthewshouse.org at cutover).
+// robots.txt, with the sitemap on whatever SITE_URL is (the demo host now, www.bikestogether.org at cutover).
 import type { APIRoute } from 'astro';
 
 export const GET: APIRoute = ({ site }) =>

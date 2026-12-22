@@ -9,8 +9,11 @@
 //   2. Forced colors. Every button keeps a visible border, every icon is drawn
 //      in the color of its words (so the system palette reaches it), the menu
 //      button shows, and a focused link still shows its ring.
-//   3. prefers-contrast: more. Every button carries a solid 2px edge in the
-//      color of its words, and the lines between rows take the color of the words.
+//   3. prefers-contrast: more. Every button carries a solid border at least
+//      2px wide in the color of its words, or (Donate in the black header, whose
+//      words are black on pink) in a color that stands out from the ground
+//      around it at 3 to 1, and the lines between rows (.ruled, .person,
+//      .menu-list) stand out from their ground at 3 to 1.
 // Screenshots of each mode go to the folder given with --shots, for a look.
 //   node scripts/check-modes.mjs [base-url] [/path ...] [--widths 390,1440] [--shots dir]
 // Exits 1 on any finding.
@@ -18,8 +21,8 @@ import fs from 'node:fs';
 import { input, launch, heightFor, MISSING } from './lib/browser.mjs';
 const si = process.argv.indexOf('--shots');
 const shots = si >= 0 ? process.argv.splice(si, 2)[1] : null;
-const PAGES = ['/', '/shelter/', '/about-us/', '/youth-young-adult-programs/', '/our-work/', '/ways-to-give/', '/child-care-contribution-tax-credit/', '/business-membership/', '/annual-report-2025/', '/end-of-the-year-2026/', '/blog/', '/from-day-one/', '/events/', '/contact/', '/program-referral/', MISSING];
-const run = input([390, 1440], PAGES);
+const run = input([390, 1440]);
+run.paths = [...new Set([...run.paths, MISSING])];
 if (shots) fs.mkdirSync(shots, { recursive: true });
 
 const SIM = {
@@ -63,7 +66,7 @@ for (const w of run.widths) {
           }
           for (const a of document.querySelectorAll('main p a, main li a, main dd a, main td a')) {
             const line = a.closest('p, li, dd, td');
-            if (a.closest('.button, nav, .tabs, .index, .kicker, .events, .filters') || a.classList.contains('button') || line.textContent.trim().length <= a.textContent.trim().length + 3) continue;
+            if (a.closest('.btn, nav, .kicker, .actions') || a.matches('.btn, .link') || a.parentElement.matches('h2, h3, h4') || line.textContent.trim().length <= a.textContent.trim().length + 3) continue;
             if (!getComputedStyle(a).textDecorationLine.includes('underline')) links.push(a.textContent.trim().slice(0, 30));
           }
           return { pairs: [...seen.values()], links };
@@ -80,7 +83,7 @@ for (const w of run.widths) {
         // 2. buttons, icons, the menu button, and the focus ring
         const found = await page.evaluate(() => {
           const out = [];
-          for (const b of document.querySelectorAll('.button')) {
+          for (const b of document.querySelectorAll('.btn')) {
             if (!b.getClientRects().length) continue;
             const c = getComputedStyle(b);
             if (parseFloat(c.borderTopWidth) < 1 || c.borderTopStyle === 'none') out.push(`the button "${b.textContent.trim().slice(0, 30)}" has no border`);
@@ -91,8 +94,8 @@ for (const w of run.widths) {
             const paint = [c.fill, c.stroke].filter((x) => x && x !== 'none');
             if (paint.length && !paint.includes(c.color)) out.push(`an icon in "${(u.parentElement.textContent || '').trim().slice(0, 30)}" is painted ${paint.join('/')}, not the color of its words (${c.color})`);
           }
-          const menu = document.querySelector('header .menu');
-          if (innerWidth < 992 && (!menu.getClientRects().length || getComputedStyle(menu).visibility === 'hidden')) out.push('the menu button does not show');
+          const menu = document.querySelector('header details.menu summary');
+          if (innerWidth < 1024 && (!menu.getClientRects().length || getComputedStyle(menu).visibility === 'hidden')) out.push('the menu button does not show');
           return out;
         });
         for (const m of [...new Set(found)]) fail(`${p} @${w} forced colors: ${m}`);
@@ -103,15 +106,22 @@ for (const w of run.widths) {
         // 3. prefers-contrast: more
         const found = await page.evaluate(() => {
           const out = [];
-          for (const b of document.querySelectorAll('.button')) {
+          const rgb = (s) => (s.match(/[\d.]+/g) || []).map(Number);
+          const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+          const lum = ([r, g, b]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+          const ratio = (a, b) => { const x = lum(rgb(a)), y = lum(rgb(b)); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+          const ground = (el) => { for (let e = el; e; e = e.parentElement) { const bg = getComputedStyle(e).backgroundColor; if (rgb(bg)[3] !== 0 && bg !== 'transparent' && bg !== 'rgba(0, 0, 0, 0)') return bg; } return 'rgb(255, 255, 255)'; };
+          for (const b of document.querySelectorAll('.btn')) {
             if (!b.getClientRects().length) continue;
             const c = getComputedStyle(b);
-            if (!(c.outlineStyle === 'solid' && parseFloat(c.outlineWidth) >= 2 && c.outlineColor === c.color)) out.push(`the button "${b.textContent.trim().slice(0, 30)}" has no 2px edge in the color of its words`);
+            const edge = c.borderTopStyle === 'solid' && parseFloat(c.borderTopWidth) >= 2;
+            if (!edge || (c.borderTopColor !== c.color && ratio(c.borderTopColor, ground(b.parentElement)) < 3)) out.push(`the button "${b.textContent.trim().slice(0, 30)}" has no 2px edge in the color of its words, or one that stands out from its ground`);
           }
-          for (const r of document.querySelectorAll('.member, .events article, .post-list li, .program-list li, .levels li')) {
+          for (const r of document.querySelectorAll('.ruled > li, .person, .menu-list li')) {
+            if (!r.getClientRects().length) continue;
             const c = getComputedStyle(r);
             const w = ['Top', 'Bottom'].find((s) => parseFloat(c[`border${s}Width`]) > 0);
-            if (w && c[`border${w}Color`] !== c.color) out.push(`a .${r.className.split(' ')[0]} line is ${c[`border${w}Color`]}, not the color of its words`);
+            if (w && ratio(c[`border${w}Color`], ground(r)) < 3) out.push(`a .${r.className.split(' ')[0] || r.parentElement.className.split(' ')[0]} line (${c[`border${w}Color`]}) does not stand out from its ground at 3 to 1`);
           }
           return out;
         });
@@ -122,5 +132,5 @@ for (const w of run.widths) {
   }
 }
 await browser.close();
-console.log(bad ? `check-modes: ${bad} problem(s)` : `check-modes: ${pairs} text pairs read at AA under protanopia, deuteranopia, tritanopia, and no color; links in sentences are underlined; forced colors keep borders, icons, the menu, and the ring; more contrast edges every button in the color of its words and lines (${run.paths.length} pages at ${run.widths.join(' and ')}, ${pages} page loads)`);
+console.log(bad ? `check-modes: ${bad} problem(s)` : `check-modes: ${pairs} text pairs read at AA under protanopia, deuteranopia, tritanopia, and no color; links in sentences are underlined; forced colors keep borders, the menu, and the ring; more contrast edges every button and every rule line so it stands out (${run.paths.length} pages at ${run.widths.join(' and ')}, ${pages} page loads)`);
 process.exit(bad ? 1 : 0);

@@ -2,7 +2,8 @@
 // Mechanics Classes: a portrait photo head with the year's notice; the
 // curriculum as a numbered ruled list beside "What will I learn?"; a full-bleed
 // class photo; logistics and scholarships on black; Emily's words as a block of
-// type with no photo beside them; and the other questions as three columns.
+// type with no photo beside them; and the other questions as ruled rows, each
+// question beside its answer.
 import Base from '../layouts/Base.astro';
 import Head from '../components/Head.astro';
 import Pic from '../components/Pic.astro';
@@ -68,12 +69,14 @@ const dates = await rows('class');
   <section class="band band--paper" aria-labelledby="more-title">
     <div class="grid rows-gap">
       <h2 id="more-title" class="h2 h2--long c1-10 r1">{p.moreHeading}</h2>
-      {p.more.map((m, i) => (
-        <div class:list={['prose r2 top-a', ['c1-4', 'c5-8', 'c9-12'][i]]}>
-          <h3 class="h4">{m.heading}</h3>
-          <p set:html={line(m.text, W)} />
-        </div>
-      ))}
+      <ul class="ruled qa c1-12 r2">
+        {p.more.map((m) => (
+          <li>
+            <h3 class="h4">{m.heading}</h3>
+            <p set:html={line(m.text, W)} />
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 </Base>

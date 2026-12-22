@@ -31,6 +31,7 @@
   --ink: #000000;     /* text on paper, sky, sun, and pink */
   --light: #FFFFFF;   /* text on night */
   --plus: #FF2B93;    /* the plus (glyph and drawn mark) and the Donate button */
+  --plus-deep: #E0007A; /* the plus glyph in headings on paper, so it reads under every color vision */
   --sky: #00B2E4;     /* ground: getting a bike */
   --sun: #FFF05C;     /* the move and the new shop: the move line, the Sun Valley ground */
   --rule-night: #5c5c5c; /* hairlines on night (UI, 3:1) */
@@ -43,7 +44,7 @@
   --m: clamp(20px, 4vw, 40px);
   --gap: clamp(12px, 1.8vw, 24px);
   --space: clamp(88px, 10vw, 160px);
-  --measure: 34em;
+  --measure: 29em;
   --joint: clamp(88px, 11vw, 168px);
   --head: 88px;
 }
@@ -108,7 +109,7 @@ address { font-style: normal; }
   margin: 0 auto; padding: 0 calc(var(--m) + var(--gap));
   min-height: var(--head);
 }
-.top__logo { flex: none; display: block; padding: 4px 0; }
+.top__logo { flex: none; display: block; padding: 6px 0; }
 .top__logo img { height: 56px; width: auto; }
 .top__nav { margin-left: auto; }
 .top__nav ul { display: flex; gap: 4px; }
@@ -163,6 +164,9 @@ address { font-style: normal; }
   text-decoration-thickness: 2px; text-underline-offset: 5px;
 }
 .link:hover { text-decoration-thickness: 4px; }
+/* The shop's phone, first in Get or fix a bike, so it is one tap from the header's button at every size. */
+.call-line { margin: 0 0 .6em; }
+.call-line .link { font-family: var(--display); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: clamp(28px, 3vw, 40px); line-height: 1; text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 1.6em; }
 .actions:first-child { margin-top: 0; }
 p a, li a, dd a { text-decoration-thickness: 2px; text-underline-offset: 4px; }
@@ -189,14 +193,29 @@ p a:hover, li a:hover, dd a:hover { text-decoration-thickness: 4px; }
 .h4 { font-size: clamp(1.6rem, 2.2vw, 2rem); line-height: 1; margin: 0 0 .5em; }
 .plus { color: var(--plus); }
 .band--paper .plus, .band--sky .plus, .band--sun .plus { color: var(--ink); }
-.band--paper .h1 .plus, .band--paper .h2 .plus, .band--paper .hero__title .plus { color: var(--plus); }
+.band--paper .h1 .plus, .band--paper .h2 .plus, .band--paper .hero__title .plus { color: var(--plus-deep); }
+/* A plus in a lede is set heavy, so it counts as large text on black. */
+.lede .plus { font-weight: 800; }
 .hero__title .plus, .h1 .plus, .h2 .plus { display: inline-block; font-size: 1.32em; line-height: 0; vertical-align: -.06em; margin-left: .02em; }
 .lede { font-size: 23px; line-height: 1.4; font-weight: 600; max-width: 30em; margin: .9em 0 0; }
 .prose > p, .prose > ul, .prose li, p.m, .m { max-width: var(--measure); }
+/* No line of running text over about 75 characters, wherever it sits. */
+main p, footer p, main dd, main li:not(:has(> :is(p, div, h3, h4, ul, ol))) { max-width: var(--measure); }
+/* A heading alone on its row: the words start close under it, as in the concept (.45em), not a whole row gap away. */
+.grid.rows-gap > :is(.h2, .h3) { margin-bottom: calc(clamp(24px, 3.4vw, 52px) - clamp(40px, 5vw, 72px)); }
 .prose > :last-child { margin-bottom: 0; }
 .statement { font-family: var(--display); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: .98; margin: 0 0 .5em; max-width: 18em; }
 .small { font-size: 18px; }
 strong { font-weight: 600; }
+
+/* Questions and answers in ruled rows: the question beside its answer on wide screens. */
+.qa > li { padding-block: 20px; }
+.qa h3 { margin: 0 0 .4em; }
+.qa p { margin: 0; }
+@media (min-width: 1100px) {
+  .qa > li { display: grid; grid-template-columns: 5fr 7fr; column-gap: calc(var(--gap) * 2); align-items: start; }
+  .qa h3 { margin: 0; }
+}
 
 /* Placement on the twelve columns (from 1100 px; below that, blocks stack). */
 @media (min-width: 1100px) {
@@ -226,11 +245,15 @@ strong { font-weight: 600; }
 @media (max-width: 1099px) {
   .grid > .first-on-phone { order: -1; }
   .grid > figure + *, .grid > * + figure { margin-top: clamp(32px, 6vw, 56px); }
+  /* The row gap already spaces these, and a heading keeps its own .45em to the photo under it. */
+  .grid.rows-gap > figure + *, .grid.rows-gap > * + figure, .grid > :is(.h2, .h3) + figure { margin-top: 0; }
 }
 .grid.rows-gap { row-gap: clamp(40px, 5vw, 72px); }
 
 /* Photos */
 .photo img { width: 100%; }
+/* A photo whose file is narrower than its column: never drawn wider than the file (612 px). */
+.photo--cap { max-width: 612px; }
 .photo--fill img { width: 100%; height: 100%; object-fit: cover; }
 .photo--43 img { aspect-ratio: 4 / 3; object-fit: cover; }
 .photo--32 img { aspect-ratio: 3 / 2; object-fit: cover; }
@@ -245,7 +268,7 @@ figcaption { margin-top: 12px; font-weight: 600; font-size: 18px; }
   margin: 0; color: var(--sun); font-weight: 600; font-size: 19px; line-height: 1.45;
   max-width: var(--measure);
 }
-.move-line a { padding-block: 13px; color: var(--sun); text-decoration-thickness: 2px; text-underline-offset: 4px; white-space: nowrap; }
+.move-line a { position: relative; z-index: 1; padding-block: 13px; color: var(--sun); text-decoration-thickness: 2px; text-underline-offset: 4px; white-space: nowrap; }
 .hero__photo { grid-column: full; }
 .hero__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 60% 30%; }
 .hero__title {
@@ -276,7 +299,7 @@ figcaption { margin-top: 12px; font-weight: 600; font-size: 18px; }
 .sum { display: grid; row-gap: clamp(40px, 5vw, 64px); }
 .sum__row p { max-width: var(--measure); margin: 0; }
 .sum__row p + p { margin-top: .8em; }
-.sum .h3 a { text-decoration: none; display: inline-block; padding-block: 8px; }
+.sum .h3 a { text-decoration: none; display: inline-block; padding-block: 10px; }
 .sum .h3 a:hover { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 8px; text-decoration-color: var(--plus); }
 .band--paper .sum .h3 a:hover, .band--sky .sum .h3 a:hover, .band--sun .sum .h3 a:hover { text-decoration-color: currentColor; }
 @media (min-width: 1100px) {
@@ -325,7 +348,7 @@ figcaption { margin-top: 12px; font-weight: 600; font-size: 18px; }
 
 /* Staff + Board */
 .people { display: grid; column-gap: var(--gap); }
-.person { display: grid; grid-template-columns: minmax(96px, 150px) 1fr; gap: 0 20px; align-items: center; border-top: 2px solid var(--rule-night); padding-block: 16px; }
+.person { display: grid; grid-template-columns: min(150px, 30%) minmax(0, 1fr); gap: 0 20px; align-items: center; border-top: 2px solid var(--rule-night); padding-block: 16px; }
 .person--bare { grid-template-columns: 1fr; }
 .person img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .person__name { font-family: var(--display); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: clamp(1.7rem, 2.6vw, 2.4rem); line-height: .95; margin: 0 0 6px; }
@@ -336,7 +359,7 @@ figcaption { margin-top: 12px; font-weight: 600; font-size: 18px; }
 
 /* Quotes: their words, in a block of type with no photo beside them. */
 .quote { margin: 0; }
-.quote p { font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 3vw, 2.75rem); line-height: 1.12; max-width: 24em; margin: 0 0 .6em; }
+.quote p { font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 3vw, 2.75rem); line-height: 1.12; max-width: 20em; margin: 0 0 .6em; }
 .quote footer { font-weight: 600; }
 
 /* Volunteer notice, reopening line */
@@ -344,7 +367,7 @@ figcaption { margin-top: 12px; font-weight: 600; font-size: 18px; }
 .band--night .notice { border-color: var(--sun); }
 .reopen { color: var(--ink); font-weight: 600; max-width: var(--measure); }
 .band--night .reopen, .reopen--foot { color: var(--sun); }
-.reopen a { display: inline-block; padding-block: 11px; color: inherit; }
+.reopen a { color: inherit; }
 
 /* The joint: one big hot-pink plus where two blocks meet. */
 .joint {
@@ -380,6 +403,7 @@ figcaption { margin-top: 12px; font-weight: 600; font-size: 18px; }
 .about__lines { font-family: var(--display); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: clamp(2.6rem, 6.4vw, 6.5rem); line-height: .9; margin: 0; }
 .about__lines .line { display: block; }
 .about__lines .plus { color: var(--plus); display: inline-block; font-size: 1.3em; line-height: 0; vertical-align: -.06em; }
+.band--paper .about__lines .plus { color: var(--plus-deep); }
 .defs .def { font-family: var(--display); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 1.25em; letter-spacing: .01em; }
 .band--night .defs .def .plus { color: var(--plus); }
 .timeline { display: grid; row-gap: 0; }
@@ -397,7 +421,7 @@ figcaption { margin-top: 12px; font-weight: 600; font-size: 18px; }
 .curriculum { counter-reset: c; }
 .curriculum li { font-weight: 600; }
 .contact-big { font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 3.4vw, 3.25rem); line-height: 1.12; margin: 0; }
-.contact-big a { text-decoration-thickness: 3px; text-underline-offset: 6px; display: inline-block; padding-block: 4px; }
+.contact-big a { text-decoration-thickness: 3px; text-underline-offset: 6px; display: inline-block; padding-block: 7px; }
 .legal p { margin: 0 0 .35em; font-variant-numeric: tabular-nums lining-nums; }
 .pronouns { white-space: nowrap; }
 .jobs .job { border-top: 3px solid currentColor; padding-block: 32px; display: grid; gap: 16px var(--gap); }
@@ -410,7 +434,9 @@ figcaption { margin-top: 12px; font-weight: 600; font-size: 18px; }
   .lost__group:nth-child(3) { grid-column: 10 / content-end; }
   .lost__call { grid-column: content; }
 }
-.lost__group .h3 a { text-decoration: none; }
+.lost__group .h3 a { text-decoration: none; display: inline-block; padding-block: 9px; }
+.lost__group .ruled > li { padding-block: 0; }
+.lost__group .ruled a, .lost__call a { display: inline-block; padding-block: 12px; }
 .lost__call { font-weight: 600; font-size: 22px; }
 @media (min-width: 1100px) { .stick { position: sticky; top: calc(var(--head) + 32px); } }
 .bikes--one { grid-template-columns: 1fr; }
@@ -429,8 +455,7 @@ figcaption { margin-top: 12px; font-weight: 600; font-size: 18px; }
 .foot__loop p { margin: 0 0 12px; }
 .foot__badge { width: 160px; }
 .foot__note { font-size: 18px; border-top: 1px solid var(--rule-night); padding-top: 24px; }
-.foot__note p { margin: 0; max-width: 60em; }
-.foot__note a { display: inline-block; padding-block: 11px; margin-block: -11px; }
+.foot__note p { margin: 0; max-width: 32em; }
 .foot__copy { font-size: 17px; margin: 0; }
 .hours dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 1em 0 0; }
 .hours dd { margin: 0; }
@@ -452,8 +477,11 @@ figcaption { margin-top: 12px; font-weight: 600; font-size: 18px; }
   .top__logo img { height: 36px; }
   .top__actions { gap: 6px; }
   .btn { font-size: 17px; padding: 0 10px; }
+  /* Black on pink reads as large text (19px bold) under every color vision. */
+  .btn--donate { font-size: 19px; }
 }
 @media (max-width: 359px) {
+  :root { --head: 118px; }
   .top__inner { flex-wrap: wrap; padding-block: 6px; row-gap: 6px; }
   .top__actions { flex-wrap: wrap; }
 }

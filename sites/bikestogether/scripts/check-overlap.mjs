@@ -1,15 +1,14 @@
-// No drawing or photo makes words hard to read. The dancers' loops, the hem,
-// and the ribbon are drawings, so axe and check-focus cannot see one that has
-// slipped under or over a line of text. For every line of text in
+// No drawing or photo makes words hard to read. The drawn pink pluses at the
+// band joins and the photos are pictures, so axe and check-focus cannot see one
+// that has slipped under or over a line of text. For every line of text in
 // <main>, this takes a picture of the page with the words made invisible and
 // measures the real pixels behind each line against the text's color: at least
 // 4.5 to 1 for 99% of them, and no less than 3 to 1 for large type.
-// The phone dock and the sticky header are in it (design review D1): at the top
-// and at the end of each page it looks at the real screen, with both where they
-// really are. No line may be under the header at the top or under the dock at
-// the end, where it could never come out, and every line in view is measured
-// against what is really behind it. The rest of the page is measured in one
-// tall picture, where a fixed bar would be drawn in the wrong place.
+// The sticky header is in it: at the top and at the end of each page it looks
+// at the real screen, with the header where it really is. No line may be under
+// the header at the top, and every line in view is measured against what is
+// really behind it. The rest of the page is measured in one tall picture,
+// where a sticky bar would be drawn in the wrong place.
 //   node scripts/check-overlap.mjs [base-url] [paths.txt | /path/ ...] [--widths 1440,390]
 // Exits 1 on any finding.
 import sharp from 'sharp';
@@ -51,7 +50,7 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
   for (const [y, end] of [[0, false], [view.max, true]]) {
     await page.evaluate((y) => new Promise((ok) => { scrollTo(0, y); requestAnimationFrame(() => requestAnimationFrame(ok)); }), y);
     const at = await page.evaluate(() => scrollY);
-    const bars = await page.evaluate(() => [['the header', '.site-header'], ['the dock', '.dock']].map(([name, sel]) => { const el = document.querySelector(sel); if (!el || !el.getClientRects().length || getComputedStyle(el).visibility === 'hidden') return null; const b = el.getBoundingClientRect(); return { name, top: b.top, bottom: b.bottom }; }).filter(Boolean));
+    const bars = await page.evaluate(() => [['the header', 'header.top']].map(([name, sel]) => { const el = document.querySelector(sel); if (!el || !el.getClientRects().length || getComputedStyle(el).visibility === 'hidden') return null; const b = el.getBoundingClientRect(); return { name, top: b.top, bottom: b.bottom }; }).filter(Boolean));
     const shot = await sharp(await page.screenshot()).removeAlpha().raw().toBuffer({ resolveWithObject: true });
     for (const l of lines) {
       const top = l.y - at, bottom = top + l.h;
@@ -68,7 +67,7 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
     }
   }
   await page.evaluate(() => scrollTo(0, 0));
-  await page.addStyleTag({ content: '.dock { visibility: hidden !important } .site-header { position: static !important }' });
+  await page.addStyleTag({ content: 'header.top { position: static !important }' });
   // In strips: Chrome repeats the top of a picture taller than 16,384 px.
   const size = await page.evaluate(() => ({ width: document.documentElement.clientWidth, height: document.documentElement.scrollHeight }));
   const strips = [];
@@ -83,5 +82,5 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
   }
   return [...new Set(out)];
 });
-console.log(bad ? `check-overlap: ${bad} problem(s)` : `check-overlap: ${checked} lines of text on ${run.paths.length} page(s) at ${run.widths.join(', ')} are readable against the real pixels behind them, with the dock and the sticky header where they really are at the top and the end of each page`);
+console.log(bad ? `check-overlap: ${bad} problem(s)` : `check-overlap: ${checked} lines of text on ${run.paths.length} page(s) at ${run.widths.join(', ')} are readable against the real pixels behind them, with the sticky header where it really is at the top and the end of each page`);
 process.exit(bad ? 1 : 0);

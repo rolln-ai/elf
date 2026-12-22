@@ -14,6 +14,7 @@ const p = pages.staff;
 const people = (await getCollection('people')).map((e) => e.data).sort((a, b) => a.order - b.order);
 const staff = await Promise.all(people.filter((x) => x.group === 'staff').map(async (x) => ({ ...x, img: x.photo ? await picture({ src: x.photo, alt: x.photoAlt ?? '', sizes: '150px', max: 300 }) : '' })));
 const board = people.filter((x) => x.group === 'board');
+// A role like "Mechanic/Instructor" may break after its slash on a narrow phone.
 ---
 <Base title={p.title} description={p.description}>
   <Head title={p.title} where="pages.json: staff" />
@@ -26,7 +27,7 @@ const board = people.filter((x) => x.group === 'board');
             {x.img && <Fragment set:html={x.img} />}
             <div>
               <h3 class="person__name">{x.name}</h3>
-              <p>{x.role}{x.pronouns && <span class="pronouns"> ({x.pronouns})</span>}</p>
+              <p>{x.role.split('/').map((part, i) => <Fragment>{i > 0 && <Fragment>/<wbr /></Fragment>}{part}</Fragment>)}{x.pronouns && <Fragment> <span class="pronouns">({x.pronouns})</span></Fragment>}</p>
               {x.email && <p><a href={`mailto:${x.email}`}>{x.email}</a></p>}
             </div>
           </li>
@@ -43,7 +44,7 @@ const board = people.filter((x) => x.group === 'board');
           <li class="person person--bare">
             <div>
               <h3 class="person__name">{x.name}</h3>
-              <p>{x.role}{x.pronouns && <span class="pronouns"> ({x.pronouns})</span>}</p>
+              <p>{x.role.split('/').map((part, i) => <Fragment>{i > 0 && <Fragment>/<wbr /></Fragment>}{part}</Fragment>)}{x.pronouns && <Fragment> <span class="pronouns">({x.pronouns})</span></Fragment>}</p>
             </div>
           </li>
         ))}

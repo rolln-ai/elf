@@ -1,0 +1,37 @@
+---
+// Work with us: the photo head, then each open job from the CMS as a ruled row
+// (title and hours large, the description beside them, the job description PDF
+// linked on bikestogether.org, never copied here).
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import { getCollection } from 'astro:content';
+import { pages } from '../lib/site';
+import { line } from '../lib/text';
+import { mustBe } from '../lib/links';
+const p = pages.work;
+const jobs = (await getCollection('jobs')).map((e) => e.data).filter((j) => j.open).sort((a, b) => a.order - b.order);
+for (const j of jobs) if (j.description) mustBe('document', j.description, `jobs: ${j.title}`);
+---
+<Base title={p.title} description={p.description}>
+  <Head title={p.heading} lede={p.lede} photo="/photos/mechanic-through-spokes.webp" alt={p.photoAlt} where="pages.json: work" />
+  {jobs.length > 0 && (
+    <section class="band band--paper" aria-label="Openings">
+      <div class="grid">
+        <ul class="jobs c1-12">
+          {jobs.map((j) => (
+            <li class="job">
+              <div>
+                <h2 class="h2 h2--long">{j.title}</h2>
+                {j.hours && <p class="lede">{j.hours}</p>}
+              </div>
+              <div class="prose">
+                <p set:html={line(j.text, 'jobs')} />
+                {j.description && <p><a class="link" href={j.description} data-doc>{j.descriptionLabel}</a> (PDF)</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+</Base>

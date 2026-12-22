@@ -1,0 +1,64 @@
+---
+// Donate a bike: the photo head under the page's own single heading, "Donate
+// Bikes + Parts," with its count of donated bikes in its sentence; what the shop
+// accepts and the e-bike rule as type on paper; where to bring a bike on sun (the
+// new shop's color), in a band of its own: the new shop's address always, and the
+// drop-off days while the shop is closed, each leaving the page after its day;
+// and Donate Funds on paper. No drawn plus: the page has no two blocks that its
+// sum adds together.
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import { pages, site } from '../lib/site';
+import { line, plain } from '../lib/text';
+import { rows } from '../lib/dated';
+const p = pages.donateBike;
+const W = 'pages.json: donateBike';
+const drop = await rows('dropoff');
+const move = pages.move;
+// "Drop off any bike, bike part or accessory. Any condition." and "At the new
+// location: 2617 W Holden Pl" say where to bring a bike at any date; the days
+// line and its rows are the closure's, and leave with the last of them.
+const [where, ...days] = [move.donations.slice(0, 2), ...move.donations.slice(2)];
+---
+<Base title="Donate a bike" description={p.description}>
+  <Head title={p.title} lede={p.lede} photo="/photos/volunteer-with-wheel.webp" alt={p.photoAlt} where={W} />
+
+  <section class="band band--paper" aria-label="What we accept">
+    <div class="grid rows-gap">
+      <p class="lede lede--big c1-7 r1">{p.text}</p>
+      {p.rack.show && <p class="c1-7 r2">{p.rack.text}</p>}
+      <div class="c8-12 r1 top-a notice">
+        <h2 class="h4">{p.ebikeHeading}</h2>
+        <p set:html={line(p.ebike, W)} />
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--sun" id="drop-off" aria-labelledby="drop-title">
+    <div class="grid rows-gap">
+      <h2 id="drop-title" class="h2 h2--long c1-6 r1">{move.donationsHeading}</h2>
+      <div class="c1-6 r2 prose">
+        {where.map((t) => <p class="lede" set:html={plain(t, W)} />)}
+      </div>
+      {drop.length > 0 && (
+        <div class="c8-12 r1-2 top-a drop" data-dated>
+          {days.map((t) => <p class="drop__when" set:html={plain(t, W)} />)}
+          <ul class="ruled dated">
+            {drop.map((r) => <li data-until={r.until} set:html={plain(r.label, W)} />)}
+          </ul>
+          <p><a class="link" href="/move">{site.move.linkLabel}</a></p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="band band--paper" aria-labelledby="funds-title">
+    <div class="grid">
+      <h2 id="funds-title" class="h2 c1-6 r1">{p.fundsHeading}</h2>
+      <div class="c7-12 r1 mid-a prose">
+        <p class="lede">{p.funds}</p>
+        <p class="actions"><a class="btn btn--solid" href="/donate">{p.fundsLink}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

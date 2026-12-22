@@ -1,0 +1,68 @@
+---
+// GEM (Gender Equity Mechanics), at its old address (docs/url-map.csv). The
+// photo head; what GEM means as a column of type beside its own short heading;
+// GEM Nights on black with the next nights from the CMS (each leaves after its
+// date) and the notice set as type; GEM Mechanics Classes on the same black;
+// and a line to the clinics page on paper. No drawn plus: the page's "femmes +
+// thems" is a phrase in a sentence, not a seam between two blocks.
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import { pages, programs } from '../lib/site';
+import { line, head, plain } from '../lib/text';
+import { rows } from '../lib/dated';
+const p = pages.gem;
+const W = 'pages.json: gem';
+const nights = await rows('gem');
+const ww = programs.gemWhenWhere;
+---
+<Base title="GEM (Gender Equity Mechanics)" description={p.description}>
+  <Head title={p.title} lede={p.lede} photo="/photos/gem-red-beanie-wheel.webp" alt={p.photoAlt} where={W} />
+
+  <section class="band band--paper" aria-labelledby="mean-title">
+    <div class="grid rows-gap">
+      <p class="lede lede--big c1-5 r1 top-a">{p.intro}</p>
+      <div class="c7-12 r1 prose">
+        <h2 id="mean-title" class="h3">{p.meanHeading}</h2>
+        {p.mean.map((t) => <p set:html={line(t, W)} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--night" aria-labelledby="nights-title">
+    <div class="grid rows-gap">
+      <div class="c1-6 r1">
+        <h2 id="nights-title" class="h2 h2--long">{p.nightsHeading}</h2>
+        <p class="lede" set:html={head(p.nightsLede)} />
+      </div>
+      <div class="c8-12 r1 top-a notice">
+        {nights.length > 0 && <ul class="ruled dated" data-dated>{nights.map((r) => <li data-until={r.until} set:html={plain(r.label, W)} />)}</ul>}
+        {programs.gemNotice.show && <p class="notice__text" set:html={plain(programs.gemNotice.text, 'programs.json')} />}
+        {ww.show && <><h3 class="h4">{ww.heading}</h3>{ww.lines.map((l) => <p class="tight">{l}</p>)}</>}
+      </div>
+      <div class="c1-12 r2">
+        <h3 class="h4">{p.moreHeading}</h3>
+        <ul class="ruled ruled--two">{p.nights.map((t) => <li set:html={plain(t, W)} />)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--night band--same" aria-labelledby="gem-classes-title">
+    <div class="grid rows-gap">
+      <div class="c1-5 r1 top-a">
+        <h2 id="gem-classes-title" class="h2 h2--long">{p.classesHeading}</h2>
+        <p class="statement statement--small">{p.classesLede}</p>
+      </div>
+      <div class="c7-12 r1">
+        <ul class="ruled">{p.classes.map((t) => <li>{t}</li>)}</ul>
+        <p class="actions"><a class="btn btn--solid" href="/mechanics-classes">{p.classesLink}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--paper" aria-labelledby="clinics-title">
+    <div class="grid">
+      <h2 id="clinics-title" class="h3 c1-5 r1">{p.clinicsHeading}</h2>
+      <p class="c7-12 r1">{p.clinics} <a class="link" href="/copy-of-gem-community-events">{p.clinicsLink}</a></p>
+    </div>
+  </section>
+</Base>

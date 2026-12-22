@@ -1,0 +1,123 @@
+---
+// The home page: Opus's concept "Plus," block for block, in its order. Each
+// block has its own composition on the twelve columns, so no two in a row look
+// alike (build task): the first screen (words in columns 1 to 6, the photo
+// from column 7 to the window's edge, as the concept has it); Learn + Repair
+// led by its heading across, its photo running from column 6 to the left edge;
+// Get a bike on sky, its words in columns 1 to 6 (the first sentence set large)
+// beside the concept's two people laughing in the shop; Classes + Events with a
+// full-bleed photo band and rows on the subgrid; the Sun Valley hub on sun
+// yellow with the shop at its own wide shape; and Donate Bikes + Bike Items
+// with Volunteering at BT beside the concept's mechanic seen through the spokes.
+// Three drawn pluses: where the first screen meets Learn + Repair, and at the
+// headline's own two pluses, where the bike shop meets the learning community
+// and the learning community meets social change.
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Joint from '../components/Joint.astro';
+import { site, home, volunteer, campaign, phoneHref, moveUntil, moveLine } from '../lib/site';
+import { line, head, firstSentence } from '../lib/text';
+import { current } from '../lib/dated';
+const h = home;
+const moving = current(moveUntil);
+const [bikeFirst, bikeRest] = firstSentence(h.bike.text[0]);
+---
+<Base title="Bikes Together | Bike Shop for Social Change | Denver" description="Bikes Together is Denver's nonprofit bike shop that uses bikes for social change. All people, all bikes, all knowledge levels are welcome." home>
+  <section class="band band--night hero" aria-labelledby="hero-title">
+    <div class="grid">
+      {moving && <p class="move-line" data-until={moveUntil}>{moveLine} <a href="/move">{site.move.linkLabel}</a></p>}
+      <Pic figure="hero__photo" src="/photos/class-mac-teaching.webp" alt={h.photoAlt} priority sizes="(min-width: 1024px) 52vw, 100vw" max={1800} />
+      <div class="hero__text">
+        <h1 id="hero-title" class="hero__title">
+          {h.titleLines.map((l) => <span class="line" set:html={head(l)} />)}
+        </h1>
+        <p class="hero__lede">{h.lede}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--paper" id="get-or-fix" aria-labelledby="lr-title">
+    <Joint at="home: first screen + Learn + Repair" />
+    <div class="grid rows-gap">
+      <h2 id="lr-title" class="h2 c1-10 r1" set:html={head(h.repair.heading)} />
+      <div class="c8-12 r2 mid-a prose">
+        <p class="call-line"><a class="link tel" href={phoneHref}>Call {site.phone}</a></p>
+        {h.repair.text.map((p) => <p set:html={line(p, 'home.json: repair')} />)}
+        <p class="actions">
+          <a class="btn btn--solid" href="/services">{h.repair.button}</a>
+        </p>
+      </div>
+      <Pic figure="photo photo--43 edge-l r2" src="/photos/people-repairing-bike.webp" alt={h.repair.photoAlt} sizes="(min-width: 1024px) 54vw, 100vw" />
+    </div>
+  </section>
+
+  <section class="band band--sky" aria-labelledby="bike-title">
+    <div class="grid rows-gap">
+      <Pic figure="photo photo--43 c7-12 r1-2 mid-a first-on-phone" src="/photos/two-women-thumbs-up.webp" alt={h.bike.photoAlt} sizes="(min-width: 1024px) 46vw, 100vw" />
+      <h2 id="bike-title" class="h2 c1-6 r1" set:html={head(h.bike.heading)} />
+      <div class="c1-6 r2 prose">
+        <p class="statement" set:html={line(bikeFirst, 'home.json: bike')} />
+        {bikeRest && <p class="lede lede--after" set:html={line(bikeRest, 'home.json: bike')} />}
+        {h.bike.text.slice(1).map((p) => <p class="lede" set:html={line(p, 'home.json: bike')} />)}
+        <p class="actions">
+          <a class="btn btn--solid" href="/shop">{h.bike.button}</a>
+          <a class="link" href="/bike-parts">{h.bike.link}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--night" id="classes" aria-labelledby="classes-title">
+    <Joint at="home: Bike Shop + Learning Community" />
+    <div class="grid">
+      <h2 id="classes-title" class="h2" set:html={head(h.classes.heading)} />
+      <Pic figure="photo photo--band full" src="/photos/class-student-at-stand.webp" alt={h.classes.photoAlt} sizes="100vw" max={1800} pos="50% 30%" />
+      <ul class="sum sum--home">
+        <li class="sum__row">
+          <h3 class="h3"><a href="/mechanics-classes"><span class="plus">+</span> {h.classes.mechanics.heading}</a></h3>
+          <div><p>{h.classes.mechanics.text}</p></div>
+        </li>
+        <li class="sum__row">
+          <h3 class="h3"><a href="/community-events"><span class="plus">+</span> {h.classes.gem.heading}</a></h3>
+          <div><p>{h.classes.gem.text}</p></div>
+        </li>
+        <li class="sum__row">
+          <h3 class="h3"><a href="/copy-of-gem-community-events"><span class="plus">+</span> {h.classes.clinics.heading}</a></h3>
+          <div><p>{h.classes.clinics.text}</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--sun" id="sun-valley" aria-labelledby="hub-title">
+    <Joint at="home: Learning Community + Social Change" />
+    <div class="grid rows-gap">
+      <h2 id="hub-title" class="h2 h2--long c1-9">{campaign.heading}</h2>
+      <div class="c1-6 r2 prose">
+        {h.hub.text.map((p) => <p set:html={line(p, 'home.json: hub')} />)}
+        <p>{campaign.match}</p>
+        <p class="actions">
+          <a class="btn btn--donate" href={site.links.donate}>Donate</a>
+          <span><a class="link" href={site.documents.booklet}>{campaign.bookletLabel}</a> (PDF)</span>
+        </p>
+      </div>
+      <Pic figure="photo c7-12 r2 end-a" src="/photos/sun-valley-shop.webp" alt={h.hub.photoAlt} sizes="(min-width: 1024px) 46vw, 100vw" />
+    </div>
+  </section>
+
+  <section class="band band--paper" aria-labelledby="give-title">
+    <div class="grid rows-gap">
+      <Pic figure="photo photo--43 c1-6 r1-2 top-a" src="/photos/mechanic-through-spokes.webp" alt={h.give.photoAlt} sizes="(min-width: 1024px) 46vw, 100vw" />
+      <div class="c7-12 r1 prose">
+        <h2 id="give-title" class="h3" set:html={head(h.give.heading)} />
+        <p>{h.give.text}</p>
+        <p class="actions"><a class="btn btn--solid" href="/donate-a-bike">{h.give.link}</a></p>
+      </div>
+      <div class="c7-12 r2 prose">
+        <h2 class="h3">{h.give.volunteerHeading}</h2>
+        <p>{h.give.volunteerLede}{volunteer.notice.show && <> <strong>{volunteer.notice.heading}</strong></>}</p>
+        <p class="actions"><a class="link" href="/engage-with-us">{h.give.volunteerLink}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

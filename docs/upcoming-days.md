@@ -12,6 +12,7 @@ Each line comes from the organization's own site, and every URL loaded (HTTP 200
 | People House | Denver | https://peoplehouse.org/ | Offers "affordable, low-cost mental health counseling" to people who might otherwise go without, plus classes (home page). |
 | St. Francis Center | Denver | https://www.sfcdenver.org/ | Offers "refuge and peace" to people experiencing homelessness and helps them move into housing (home page). **Started Dec 11, 2026 (Day 11)** |
 | El Sistema Colorado | Denver (Curtis Park) | https://www.elsistemacolorado.org/ | "A free after school string orchestra and music education program in Denver that serves children ages 3-18" (home page description). **Started Dec 17, 2026 (Day 17)** |
+| Bikes Together | Denver (La Alma Lincoln Park, moving to Sun Valley) | https://www.bikestogether.org/ | "A nonprofit bike shop and community hub for equitable bike access and education" (/about). **Started Dec 22, 2026 (Day 22)** |
 
 ## Fort Collins
 

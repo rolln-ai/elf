@@ -1,0 +1,115 @@
+{
+  "_about": "Every outside address this site may link to. src/lib/links.ts reads it, and the build stops on anything else. To allow a new host, add it here in a reviewed commit. \"pinned\" holds the giving address, exact, path and all: Colorado Gives for every Donate link. \"slots\" ties words to a pinned address: a link with those words goes there on every page, whoever edits it, and only those words may go there. \"placed\" says how many links with a slot's words a page must hold at least: \"*\" counts the whole page, header and footer included, and a page's own entry counts only links in its main content. \"fixed\" holds Bikes Together's own live pages that this preview links instead of copying (the newsletter form on the home page, and the class gift voucher in the Wix store): each has one address and its pages (\"*\" is every page), its template writes it, never an editor, and the build stops if its page is missing it. \"documents\" holds the PDFs on bikestogether.org this site may link to, each exact; a tax filing is never one of them, and none is copied here. \"open\" lists hosts by group; an editor may link any https page on them. \"required\" holds each page's required actions by section: the section is the id, or the heading id its region is labelled by, and the link must be there with its words and its address.",
+  "pinned": {
+    "donate": "https://www.coloradogives.org/organization/bikestogether"
+  },
+  "mail": [
+    "bikestogether.org"
+  ],
+  "fixed": {
+    "newsletter": {
+      "address": "https://www.bikestogether.org/",
+      "page": "*"
+    },
+    "voucher": {
+      "address": "https://www.bikestogether.org/product-page/4-part-bicycle-mechanics-gift",
+      "page": "/product-page/4-part-bicycle-mechanics-gift"
+    }
+  },
+  "documents": [
+    "https://www.bikestogether.org/_files/ugd/a5dbb0_7b9d8e31364943ca9d20911970dc156a.pdf",
+    "https://www.bikestogether.org/_files/ugd/a5dbb0_60eac9856a84489fba8b4ed0f0fcbcab.pdf",
+    "https://www.bikestogether.org/_files/ugd/a5dbb0_0dd5559fc6614abd9f86e56598b4edf6.pdf",
+    "https://www.bikestogether.org/_files/ugd/a5dbb0_a2015006148f47d9900d08b8aec60bc2.pdf"
+  ],
+  "open": {
+    "social": [
+      "www.instagram.com",
+      "www.facebook.com"
+    ],
+    "press": [
+      "denverite.com",
+      "www.denver7.com",
+      "www.cpr.org",
+      "www.youtube.com"
+    ],
+    "partners": [
+      "coloradohub.org",
+      "www.denverhousing.org",
+      "www.peopleforbikes.org",
+      "www.call2recycle.org",
+      "bikestreets.com",
+      "www.denvergov.org"
+    ]
+  },
+  "slots": [
+    {
+      "words": [
+        "Donate",
+        "Donate now",
+        "Donate Now"
+      ],
+      "goes": "pinned:donate"
+    }
+  ],
+  "placed": {
+    "*": {
+      "Donate": 1
+    },
+    "/": {
+      "Donate": 1
+    },
+    "/donate": {
+      "Donate now": 1
+    },
+    "/move": {
+      "Donate now": 1
+    }
+  },
+  "required": [
+    {
+      "page": "/",
+      "section": "get-or-fix",
+      "words": "Call (720) 403-8757",
+      "goes": "tel:+17204038757"
+    },
+    {
+      "page": "/",
+      "section": "sun-valley",
+      "words": "Donate",
+      "goes": "pinned:donate"
+    },
+    {
+      "page": "/services",
+      "section": "learn-repair",
+      "words": "(720) 403-8757",
+      "goes": "tel:+17204038757",
+      "count": 2
+    },
+    {
+      "page": "/contact",
+      "section": "contact-us",
+      "words": "(720) 403-8757",
+      "goes": "tel:+17204038757",
+      "count": 2
+    },
+    {
+      "page": "/donate",
+      "section": "give",
+      "words": "Donate now",
+      "goes": "pinned:donate"
+    },
+    {
+      "page": "/move",
+      "section": "campaign",
+      "words": "Donate now",
+      "goes": "pinned:donate"
+    },
+    {
+      "page": "/engage-with-us",
+      "section": "page-title",
+      "words": "Learn more about our move",
+      "goes": "/move"
+    }
+  ]
+}

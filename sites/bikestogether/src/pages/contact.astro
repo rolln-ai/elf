@@ -1,0 +1,39 @@
+---
+// Contact: a short block of type on black, then the new shop's address, phone,
+// and email set large on paper (legal text, word for word, src/lib/legal.ts),
+// with Learn + Repair, the hours from the CMS under the heading Hours once they
+// are posted (until then, no Hours heading: the reopening line shows in their
+// place, and leaves after the reopening), and the new shop's photo at its own
+// wide shape.
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import Pic from '../components/Pic.astro';
+import Hours from '../components/Hours.astro';
+import { pages, site, phoneHref, cityLine } from '../lib/site';
+import { line, head } from '../lib/text';
+const p = pages.contact;
+const W = 'pages.json: contact';
+---
+<Base title={p.title} description={p.description}>
+  <Head title={p.heading} where={W} />
+  <section class="band band--paper" id="contact-us" aria-label="Address and contact">
+    <div class="grid rows-gap">
+      <div class="c1-5 r1 contact-block">
+        <h2 class="h4">{p.addressHeading}</h2>
+        <p class="contact-big"><span data-legal="street">{site.address.street}</span><br /><span data-legal="city">{cityLine}</span></p>
+      </div>
+      <div class="c7-12 r1 contact-block">
+        <h2 class="h4">{p.contactHeading}</h2>
+        <p class="contact-big"><a class="tel" href={phoneHref} data-legal="phone">{site.phone}</a><br /><a href={`mailto:${site.email}`} data-legal="email">{site.email}</a></p>
+      </div>
+      <div class="c1-5 r2 prose">
+        <h2 class="h4" set:html={head(p.repairHeading)} />
+        <p set:html={line(p.repair, W)} />
+        {p.repairWhen.show && <p>{p.repairWhen.text}</p>}
+        <Hours where="page" heading={p.hoursHeading} />
+        {p.streetsShow && <p set:html={line(p.streets, W)} />}
+      </div>
+      <Pic figure="photo c7-12 r2 top-a" src="/photos/sun-valley-shop.webp" alt={pages.move.photoAlt} caption={`${site.address.street}, ${cityLine}`} sizes="(min-width: 1024px) 46vw, 100vw" />
+    </div>
+  </section>
+</Base>

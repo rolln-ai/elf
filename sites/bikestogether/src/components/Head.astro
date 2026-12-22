@@ -1,0 +1,30 @@
+---
+// An inner page's first screen, on black like the home page's: the move line,
+// the page's own title in the display face, its first words, and either a photo
+// from column 8 to the window's edge (head--photo) or no photo, a block of type
+// (head--type) whose black ends just under its words.
+// On phones and tablets held upright the move line comes first, right under the
+// header as on the home page, then the photo, then the words on solid black
+// below it. Anything in the slot goes under the words (a button, a notice, a price).
+import Pic from './Pic.astro';
+import { head, line } from '../lib/text';
+import { site, moveUntil, moveLine } from '../lib/site';
+import { current } from '../lib/dated';
+// wide: a photo shown at its own wide shape (the new shop, 952 by 390), never
+// cropped or enlarged; on wide screens it runs under the words, not beside them.
+interface Props { title: string; lede?: string; photo?: string; alt?: string; pos?: string; kicker?: string; where: string; wide?: boolean }
+const { title, lede, photo, alt = '', pos, kicker, where, wide = false } = Astro.props;
+const moving = current(moveUntil);
+---
+<section class:list={['band band--night head', photo ? 'head--photo' : 'head--type', wide && 'head--wide']} aria-labelledby="page-title">
+  <div class="grid">
+    {moving && <p class="move-line head__move" data-until={moveUntil}>{moveLine} <a href="/move">{site.move.linkLabel}</a></p>}
+    {photo && <Pic figure={wide ? 'head__photo head__photo--wide' : 'head__photo'} src={photo} alt={alt} pos={pos} cap={wide} priority sizes={wide ? "(min-width: 1024px) 952px, 100vw" : "(min-width: 1024px) 44vw, 100vw"} />}
+    <div class="head__text">
+      {kicker && <p class="kicker">{kicker}</p>}
+      <h1 id="page-title" class="h1" set:html={head(title)} />
+      {lede && <p class="lede" set:html={line(lede, where)} />}
+    </div>
+    {Astro.slots.has('default') && <div class="head__after"><slot /></div>}
+  </div>
+</section>

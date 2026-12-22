@@ -1,0 +1,70 @@
+---
+// Move + Campaign. The photo head (the new shop, at its own wide shape); the
+// move's logistics and the limited offerings while closed on paper, each date
+// from the CMS leaving the page after its day, and all of it, with the line
+// that stands in for the last of them, leaving after the reopening
+// (move.reopens); the new shop and how to help, which stay; then the 'New Hub'
+// Campaign on sun, with the one drawn plus at the seam the page's own title
+// names: Move + Campaign.
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import Joint from '../components/Joint.astro';
+import Campaign from '../components/Campaign.astro';
+import { pages, moveUntil } from '../lib/site';
+import { line, plain } from '../lib/text';
+import { rows, current } from '../lib/dated';
+import { fill } from '../lib/facts';
+const p = pages.move;
+const W = 'pages.json: move';
+const repairs = await rows('repair');
+const drop = await rows('dropoff');
+const closed = current(moveUntil);
+const [, ...after] = fill(p.logistics, W).split('. ');
+---
+<Base title={p.title} description={fill(p.description, W)}>
+  <Head title={p.heading} lede={p.lede} photo="/photos/sun-valley-shop.webp" alt={p.photoAlt} wide where={W} />
+
+  <section class="band band--paper" aria-labelledby="move-title">
+    <div class="grid rows-gap">
+      {closed && (
+        <div class="c1-5 top-a" data-until={moveUntil}>
+          <h2 id="move-title" class="h2 h2--long">{p.logisticsHeading}</h2>
+          <p class="lede" set:html={plain(p.logistics, W)} />
+        </div>
+      )}
+      {closed && (
+        <div class="c7-12" data-until={moveUntil}>
+          <h3 class="h3">{p.limitedHeading}</h3>
+          <div data-dated data-none="#repairs-none">
+            {repairs.length > 0 && (
+              <div class="offer" data-dated>
+                <h4 class="h4">{p.repairsHeading}</h4>
+                <ul class="ruled dated">{repairs.map((r) => <li data-until={r.until} set:html={plain(r.label, W)} />)}</ul>
+              </div>
+            )}
+            {drop.length > 0 && (
+              <div class="offer" data-dated>
+                <h4 class="h4">{p.donationsHeading}</h4>
+                {p.donations.map((t) => <p set:html={plain(t, W)} />)}
+                <ul class="ruled dated">{drop.map((r) => <li data-until={r.until} set:html={plain(r.label, W)} />)}</ul>
+              </div>
+            )}
+          </div>
+          <p id="repairs-none" class="lede" hidden={repairs.length + drop.length > 0} set:html={plain(after.join('. '), W)} />
+        </div>
+      )}
+      <div class="c1-6 prose">
+        <h2 class="h4" id={closed ? undefined : 'move-title'}>{p.shopHeading}</h2>
+        <p set:html={line(p.shop, W)} />
+      </div>
+      <div class="c7-12 prose">
+        <h2 class="h4">{p.helpHeading}</h2>
+        <p>{p.help}</p>
+      </div>
+    </div>
+  </section>
+
+  <Campaign id="campaign">
+    <Joint slot="joint" at="/move: Move + Campaign" />
+  </Campaign>
+</Base>

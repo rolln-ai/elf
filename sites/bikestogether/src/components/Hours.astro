@@ -1,0 +1,22 @@
+---
+// Hours, as staff post them in Settings, under the heading "Hours" (on Contact)
+// or as part of the footer's "Location, contact, and hours". Until the new
+// shop's hours are posted, there is no Hours heading and no "hours" in a label:
+// this shows the reopening line instead (the pop-up's words, with the date from
+// move.reopens), with Contact in the footer. The Osage shop's hours are never
+// shown as the new shop's. The reopening line leaves the page after its date.
+import { site, moveUntil, moveLine } from '../lib/site';
+import { current } from '../lib/dated';
+interface Props { where: 'foot' | 'page'; heading?: string }
+const { where, heading } = Astro.props;
+const rows = site.hours.rows as { label: string; text: string }[];
+---
+{rows.length > 0 ? (
+  <div class:list={['hours', `hours--${where}`]}>
+    {heading && <h2 class="h4">{heading}</h2>}
+    {site.hours.heading && <h3 class="h4">{site.hours.heading}</h3>}
+    <dl>{rows.map((r) => <><dt>{r.label}</dt><dd>{r.text}</dd></>)}</dl>
+  </div>
+) : current(moveUntil) && (
+  <p class:list={['reopen', `reopen--${where}`]} data-until={moveUntil}>{moveLine} {where === 'foot' && <a href="/contact">Contact</a>}</p>
+)}

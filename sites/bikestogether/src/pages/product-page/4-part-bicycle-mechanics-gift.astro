@@ -1,0 +1,32 @@
+---
+// The class gift voucher, at the Wix store's old address. The product's words
+// and price, beside a class at work, and Purchase a voucher (the solid button:
+// pink is only for the plus and Donate) to this same product on
+// bikestogether.org, where the store's checkout still works. No cart here
+// (HANDOFF.md).
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import { pages, site } from '../../lib/site';
+import { line, plain } from '../../lib/text';
+import { fixedLink } from '../../lib/links';
+const p = pages.voucher;
+const W = 'pages.json: voucher';
+const buy = fixedLink('voucher', '/product-page/4-part-bicycle-mechanics-gift');
+---
+<Base title={p.title} description={p.description}>
+  <Head title={p.title} kicker={p.kicker} lede={p.lede} photo="/photos/juan-hub-lesson.webp" alt={p.photoAlt} where={W}>
+    <p class="price">{p.price}</p>
+    <p class="actions"><a class="btn btn--solid" href={buy} data-fixed="voucher">{p.buy}</a></p>
+    <p set:html={plain(p.dates, W)} />
+    <p>{p.location}</p>
+  </Head>
+  <section class="band band--paper" aria-labelledby="schedule-title">
+    <div class="grid rows-gap">
+      <div class="c1-6 r1 prose">{p.text.map((t) => <p set:html={line(t, W)} />)}</div>
+      <div class="c8-12 r1 top-a">
+        <h2 id="schedule-title" class="h4">{p.scheduleHeading}</h2>
+        <ol class="ruled curriculum">{p.schedule.map((c) => <li>{c}</li>)}</ol>
+      </div>
+    </div>
+  </section>
+</Base>

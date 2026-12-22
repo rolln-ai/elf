@@ -1,0 +1,51 @@
+---
+// Donate Funds. The photo head; the four reasons as rows on the subgrid (the
+// lead words large, the rest beside them); the gift itself on black, with Donate
+// now and the logistics word for word (the EIN lines are legal text,
+// src/lib/legal.ts); then the 'New Hub' Campaign on sun.
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import Campaign from '../components/Campaign.astro';
+import { pages, site, campaign } from '../lib/site';
+import { line } from '../lib/text';
+import { EIN, ENTITY, STRUCTURE, PAYABLE } from '../lib/legal';
+const p = pages.donate;
+const W = 'pages.json: donate';
+---
+<Base title={p.title} description={p.description}>
+  <Head title={p.title} lede={p.lede} photo="/photos/kid-bmx-with-mechanic.webp" alt={p.photoAlt} where={W} />
+
+  <section class="band band--paper" aria-label="Why give">
+    <div class="grid">
+      <ul class="sum">
+        {p.reasons.map((r) => (
+          <li class="sum__row">
+            <h2 class="h3">{r.heading}</h2>
+            <div><p set:html={line(r.text, W)} /></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--night" id="give" aria-labelledby="give-title">
+    <div class="grid rows-gap">
+      <div class="c1-6 r1 prose">
+        <h2 id="give-title" class="h2 h2--long">{p.giftHeading}</h2>
+        <p class="lede">{p.gift}</p>
+        <p class="actions"><a class="btn btn--donate" href={site.links.donate}>Donate now</a></p>
+        <p>{p.unrestricted}</p>
+      </div>
+      <div class="c8-12 r1 top-a legal">
+        <h2 class="h4">{p.logisticsHeading}</h2>
+        <p data-legal="ein">{EIN}</p>
+        <p data-legal="entity">{ENTITY}</p>
+        <p data-legal="structure">{STRUCTURE}</p>
+        <p data-legal="payable">{PAYABLE}</p>
+        <p>{p.mailingLabel}<br />{p.mailing.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>
+      </div>
+    </div>
+  </section>
+
+  <Campaign id="campaign" />
+</Base>

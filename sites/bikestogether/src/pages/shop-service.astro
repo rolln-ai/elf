@@ -1,0 +1,19 @@
+---
+// Bike Shop: the old menu heading's own page, kept as a hub (docs/url-map.csv).
+// A block of type on black, then the shop's four doors as rows under a full-bleed photo.
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import Pic from '../components/Pic.astro';
+import Sum from '../components/Sum.astro';
+import { pages } from '../lib/site';
+const p = pages.shopService;
+---
+<Base title={p.title} description={p.description}>
+  <Head title={p.title} lede={p.lede} where="pages.json: shopService" />
+  <section class="band band--paper" aria-label="The shop">
+    <Pic figure="photo photo--band" src="/photos/wheel-rims.webp" alt={p.photoAlt} sizes="100vw" pos="50% 50%" />
+    <div class="grid">
+      <Sum rows={p.rows} where="pages.json: shopService" class="sum--after-band" />
+    </div>
+  </section>
+</Base>

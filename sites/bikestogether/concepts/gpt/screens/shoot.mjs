@@ -62,9 +62,32 @@ try {
     assert.equal(await page.locator('h1').count(), 1)
     if (name) {
       await page.screenshot({ path: join(out, name + '-first.png') })
-      await page.locator('.exploded').scrollIntoViewIfNeeded()
-      const progress = await page.evaluate(() => document.getAnimations().map(a => a.effect.getComputedTiming().progress))
-      console.log('Assembly progress', progress)
+      assert.ok(rects.phone[3] <= height, 'Phone must be visible at first paint')
+      if (process.env.AXE_PATH) {
+        await page.addScriptTag({ path: process.env.AXE_PATH })
+        const violations = await page.evaluate(async () => {
+          const { violations } = await window.axe.run(document, {
+            runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'],
+          })
+          return violations.map(({ id, nodes }) => [id, nodes.map(item => item.target)])
+        })
+        console.log('axe', violations)
+        assert.deepEqual(violations, [])
+      }
+      const samples = await page.evaluate(async () => {
+        const drawing = document.querySelector('.exploded')
+        const piece = drawing.querySelector('.fastener')
+        const { top, height } = drawing.getBoundingClientRect()
+        const values = []
+        for (const fraction of [0, .3, .6]) {
+          scrollTo(0, top - innerHeight + fraction * (innerHeight + height))
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+          values.push(new DOMMatrix(getComputedStyle(piece).transform).m41)
+        }
+        return values
+      })
+      console.log('Locknut offsets', samples)
+      assert.ok(samples[0] < samples[1] && samples[1] < samples[2] && samples[2] === 0)
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.evaluate(async () => {
         const frame = () => new Promise(resolve => requestAnimationFrame(resolve))
@@ -80,6 +103,9 @@ try {
       })
       assert.equal(await page.evaluate(() => document.getAnimations().length), 0)
       await page.screenshot({ path: join(out, name + '-full.png'), fullPage: true, scale: 'css' })
+    }
+    if (process.env.TABLET_CHECK && [768, 1024].includes(width)) {
+      await page.screenshot({ path: join(out, width + '.png'), fullPage: true })
     }
     if (await page.locator('#menu').isVisible()) {
       await page.locator('#menu').press('Enter')

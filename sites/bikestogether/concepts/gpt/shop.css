@@ -93,7 +93,8 @@ h1, h2, h3 {
   font-style: italic;
   font-stretch: 62%;
   font-variation-settings: "wdth" 62;
-  letter-spacing: -.035em;
+  letter-spacing: -.012em;
+  word-spacing: .055em;
   line-height: .91;
   text-transform: uppercase;
   text-wrap: balance;
@@ -112,17 +113,18 @@ h1, h2, h3 {
   padding-block: clamp(10px, 1.4vw, 26px);
   align-self: center;
 }
-h1 { font-size: 12.9cqi; line-height: .92; }
+h1 { font-size: 12.1cqi; line-height: .987; }
 h1 span { display: block; white-space: nowrap; }
-.detail { display: flex; align-items: center; justify-content: space-between; font-size: 1.43em; line-height: .86; }
+.detail { display: flex; align-items: center; justify-content: space-between; font-size: 1.38em; line-height: .95; }
 .hub { stroke: var(--ink); stroke-width: 3.3; stroke-linejoin: round; }
-.detail .hub { display: block; width: 35%; margin-right: 3%; flex: none; }
-.imprint { font-size: 1.293em; text-shadow: .043em .045em var(--pink); }
+.detail .hub { display: block; width: 34%; margin-right: 2%; flex: none; }
+.imprint { font-size: 1.315em; text-shadow: .043em .045em var(--pink); }
 .paths, .links { display: flex; align-items: center; flex-wrap: wrap; gap: 4px var(--gap); }
 .paths { margin: 5.5cqi 0 2.8cqi; gap: 0 6cqi; font-size: clamp(1.25rem, 4.6cqi, 2rem); letter-spacing: -.045em; }
 .link { gap: .32em; text-decoration-line: underline; font-weight: 800; }
 .link:hover { text-decoration-thickness: .18em; }
 .paths .arrow { width: .87em; height: .87em; }
+.intro p { text-wrap: balance; }
 .intro strong { display: block; }
 .move { background: var(--yellow); }
 .move .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--gap); padding-block: 16px; }
@@ -135,7 +137,7 @@ h3 { font-size: clamp(2.4rem, 3.5vw, 4rem); margin-top: .7em; }
 .copy { align-self: center; }
 .shop .photo { grid-column: 1 / 7; height: 100%; min-height: 0; }
 .shop .copy, .campaign .copy { grid-column: 7 / -1; }
-.copy p { margin-top: 1em; }
+.copy > p { margin-top: 1em; }
 .links { margin-top: .6em; }
 .learn { background: var(--blue); }
 .learn .copy { grid-column: 1 / 7; }
@@ -157,17 +159,18 @@ summary {
 summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; font-size: 1.2em; line-height: 1; }
 details[open] summary::after { content: "−"; }
-details p { margin: .35em 0 .25em !important; }
+details p { margin: .35em 0 .25em; }
 details .links { margin-block: 0 .35em; }
 .demonstration { grid-column: 7 / -1; position: relative; }
 .demonstration img { position: absolute; inset: 0; height: 100%; }
 .demonstration img:not(:first-child), .learn:has(#gem[open], #clinics[open]) img:first-child { display: none; }
 .learn:has(#gem[open]) img:nth-child(2), .learn:has(#clinics[open]) img:last-child { display: block; }
 
-blockquote { font-size: clamp(2rem, 4.6vw, 5rem); letter-spacing: -.055em; font-weight: 670; line-height: 1.08; text-wrap: balance; }
+blockquote { font-size: clamp(2rem, 4.6vw, 5rem); letter-spacing: -.04em; font-weight: 670; line-height: 1.08; text-wrap: balance; }
 figcaption { margin-top: 1.6em; }
 .campaign { background: var(--pink); }
-.campaign h2 { font-size: clamp(3rem, 5.4vw, 5.8rem); }
+.campaign h2 { font-size: clamp(3rem, 5.25vw, 5.5rem); text-wrap: wrap; }
+.campaign h2 span { display: block; }
 .campaign .links { margin-top: 1.3em; }
 .campaign .button:hover { background: var(--paper); color: var(--ink); }
 .exploded { grid-column: 1 / 7; align-self: center; width: 100%; }
@@ -222,12 +225,12 @@ footer a { display: flex; width: fit-content; font-weight: 500; }
   .shop .photo, .demonstration, .exploded { grid-area: 1 / 1 / 2 / -1; }
   .section { row-gap: 36px; }
   .demonstration, .shop .photo { aspect-ratio: 1.8; }
-  .exploded { width: 83%; justify-self: center; }
+  .exploded { grid-column: 2 / 12; }
   .learn h2, .campaign h2 { font-size: 8.25vw; }
-  footer .brand { grid-column: 1 / 4; }
-  .visit { grid-column: 1 / 6; grid-row: 2; }
-  footer nav:first-of-type { grid-column: 7 / 10; grid-row: 2; }
-  footer nav:last-of-type { grid-row: 2; }
+  footer .brand { grid-column: 1 / 5; }
+  .visit { grid-column: 7 / -1; grid-row: 1; }
+  footer nav:first-of-type { grid-column: 1 / 6; grid-row: 2; }
+  footer nav:last-of-type { grid-column: 7 / -1; grid-row: 2; }
 }
 @media (max-width: 46rem) {
   body { font-size: 1.125rem; }
@@ -246,11 +249,11 @@ footer a { display: flex; width: fit-content; font-weight: 500; }
   .demonstration, .shop .photo { aspect-ratio: 1.4; }
   .links { gap: 0 1.2em; }
   .learn h2, .campaign h2 { font-size: 11.1vw; }
-  .exploded { width: 100%; }
+  .exploded { grid-column: 1 / -1; }
   .campaign .links { gap: .7em 1.2em; }
-  .copy p { margin-top: .85em; }
+  .copy > p { margin-top: .85em; }
   .note { display: block; }
-  .visit { grid-column: 1 / -1; }
+  .visit { grid-column: 1 / -1; grid-row: 2; }
   footer .brand { grid-column: 1 / 6; }
   footer nav:first-of-type { grid-area: 3 / 1 / 4 / 7; }
   footer nav:last-of-type { grid-area: 3 / 7 / 4 / -1; }

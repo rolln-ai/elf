@@ -6,7 +6,7 @@ Bikes Together's own brand palette (hot pink, sun yellow, sky blue, and black on
 
 ## Typography
 
-- **Display face:** `Anybody` (Google Fonts variable font, Black Italic 900, condensed `wdth` 62 for display heads and `wdth` 68 for subheadings). It carries the same heavy, forward-leaning energy as Bikes Together's licensed Gotham XNarrow Black Italic while staying crisp in sentence case so multi-word headlines scan quickly.
+- **Display face:** `Anybody` (Google Fonts variable font, Black Italic 900, condensed `wdth` 66 for display heads and `wdth` 68 for subheadings). It carries the same heavy, forward-leaning energy as Bikes Together's licensed Gotham XNarrow Black Italic while staying crisp in sentence case so multi-word headlines scan quickly.
 - **Body face:** `Hanken Grotesk` (Google Fonts, weights 400 to 700). It pairs an open, grounded humanist sans with sturdy numerals (`$0`, `2,600`, `2027`, `2617`) that hold up at 18 px on phones and 19 to 20 px on desktop without feeling generic or dainty.
 - **Reading hygiene:** Running copy stays in sentence case (breaking the live site's all-caps paragraphs), uses a single body measure under 60 characters, and sets `overflow-wrap: normal` on headings so large display words never split across lines.
 

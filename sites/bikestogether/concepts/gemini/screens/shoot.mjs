@@ -140,6 +140,15 @@ async function run() {
     await dFull.goto(url, { waitUntil: 'networkidle' });
     await dFull.evaluate(() => document.fonts.ready);
     await scrollToLoadAll(dFull);
+    const fullImgCheck = await dFull.evaluate(() => ({
+      totalImgs: document.images.length,
+      brokenImgs: Array.from(document.images).filter((i) => i.naturalWidth === 0).length,
+      classesHeightDiff: Math.round(
+        (document.querySelector('.classes-photos')?.getBoundingClientRect().height || 0) -
+        (document.querySelector('.program-stack')?.getBoundingClientRect().height || 0)
+      ),
+    }));
+    console.log('Desktop full image & balance check:', JSON.stringify(fullImgCheck));
     await dFull.screenshot({ path: path.join(screensDir, 'desktop-full.png'), fullPage: true });
     await desktopFullCtx.close();
 

@@ -76,7 +76,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 a:hover { text-decoration-thickness: 4px; }
-:focus-visible { outline: 4px solid currentColor; outline-offset: 3px; }
+:focus-visible { outline: 4px solid var(--type, currentColor); outline-offset: 3px; }
 
 .skip {
   position: absolute; left: 16px; top: -100px; z-index: 30;
@@ -124,12 +124,12 @@ a:hover { text-decoration-thickness: 4px; }
 .top__nav { display: none; }
 .top__actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .top__tel { display: none; }
-.top .btn { min-height: 48px; padding: 6px 14px; font-size: 1rem; }
+.top .btn { min-height: 48px; padding: 6px 13px; font-size: 1.0625rem; }
 
 /* First screen */
 .hero { padding-bottom: var(--space); overflow-x: clip; }
-.move { padding: 14px 0 16px; font-size: 1.125rem; line-height: 1.4; }
-.move a { font-weight: 700; white-space: nowrap; }
+.move { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; padding: 12px 0 10px; font-size: 1.125rem; line-height: 1.4; }
+.move a { white-space: nowrap; }
 .hero__grid { row-gap: 24px; }
 .hero__photo { grid-column: 1 / -1; order: -1; margin-inline: calc(-1 * var(--pad)); }
 .hero__photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
@@ -162,10 +162,9 @@ a:hover { text-decoration-thickness: 4px; }
 .pair__item p { max-width: 60ch; }
 
 /* The New Hub campaign */
-.hub__side { grid-column: 1 / -1; grid-row: 2; display: grid; gap: 22px; align-content: start; }
+.hub .q__answer { grid-row: 2; }
+.hub__side { grid-column: 1 / -1; grid-row: 3; display: grid; gap: 22px; align-content: start; }
 .hub__side img { width: 100%; }
-.hub .q__answer { grid-row: 3; }
-.hub .hub__side .actions { order: 2; }
 
 /* Footer */
 .foot { padding-bottom: 56px; }
@@ -184,12 +183,13 @@ a:hover { text-decoration-thickness: 4px; }
   body { font-size: 1.1875rem; }
   .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .top__logo img { width: 72px; }
-  .top .btn { padding: 8px 20px; font-size: 1.0625rem; }
+  .top .btn { padding: 8px 20px; font-size: 1.125rem; }
   .top__tel { display: inline-flex; align-items: center; min-height: 48px; font-weight: 800; margin-right: 8px; white-space: nowrap; }
   .hero__photo { margin-inline: 0 calc(-1 * var(--edge)); }
   .hero .btn--line { width: auto; }
   .lede { font-size: 1.25rem; }
 
+  .q__grid { grid-template-rows: auto auto 1fr; }
   .mark { grid-column: 1 / span 2; grid-row: 1 / span 3; }
   .q__ask { grid-column: 3 / -1; }
   .q__photo { grid-column: 3 / -1; margin-inline: 0 calc(-1 * var(--edge)); }
@@ -210,10 +210,12 @@ a:hover { text-decoration-thickness: 4px; }
   body { font-size: 1.25rem; }
   .top__fix { display: none; }
   .top__nav { display: flex; gap: 4px 26px; margin-left: 28px; }
-  .top__nav a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; font-size: 1.0625rem; text-decoration: none; white-space: nowrap; }
+  .top__nav a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; font-size: 1.125rem; text-decoration: none; white-space: nowrap; }
   .top__nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
 
-  .q__grid { row-gap: 44px; }
+  .q__grid { row-gap: 44px; grid-template-rows: auto 1fr; }
+  .q__answer { font-size: 1.375rem; gap: 22px; }
+  .lead { font-size: 1.875rem; }
   .mark { grid-row: 1 / span 2; }
   .q__answer { grid-column: 3 / span 5; grid-row: 2; }
   .q__photo { grid-column: 8 / -1; grid-row: 2; }
@@ -221,16 +223,19 @@ a:hover { text-decoration-thickness: 4px; }
   .hub .q__answer { grid-row: 2; }
   .hub__side { grid-column: 8 / -1; grid-row: 2; }
 
+  .foot .q__grid { grid-template-rows: auto auto 1fr; row-gap: 28px; }
+  .foot .mark { grid-row: 1 / span 3; }
   .foot .q__answer { grid-column: 3 / -1; max-width: none; }
+  .foot__cols { margin-top: 28px; }
 }
 
 /* 1200 and up: the first screen sets the promise beside the photo */
 @media (min-width: 1200px) {
-  .move { padding: 16px 0 20px; }
+  .move { padding: 6px 0 10px; }
   .hero__grid { row-gap: 28px; grid-template-rows: auto 1fr; }
-  .hero__title { grid-column: 1 / span 6; grid-row: 1 / span 2; font-size: clamp(4.75rem, 6.2vw, 5.75rem); }
-  .hero__photo { grid-column: 7 / -1; grid-row: 1; order: 0; }
-  .hero__body { grid-column: 7 / -1; grid-row: 2; }
+  .hero__title { grid-column: 1 / span 7; grid-row: 1 / span 2; font-size: clamp(4.5rem, 6.25vw, 5.625rem); text-wrap: wrap; }
+  .hero__photo { grid-column: 8 / -1; grid-row: 1; order: 0; }
+  .hero__body { grid-column: 8 / -1; grid-row: 2; }
 }
 
 /* The one motion: a question gets its answer. The mark's hook straightens from ? to !
@@ -244,7 +249,10 @@ a:hover { text-decoration-thickness: 4px; }
   @media (prefers-reduced-motion: no-preference) {
     .mark--ask { view-timeline-name: --mark; view-timeline-axis: block; }
     .mark--ask .mark__stroke { animation: answer linear both; }
-    html .mark--ask .mark__stroke { animation-timeline: --mark; animation-range: cover 46% cover 62%; }
+    html .mark--ask .mark__stroke { animation-timeline: --mark; animation-range: cover 55% cover 70%; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+    html .mark--ask .mark__stroke { animation-range: cover 46% cover 62%; }
   }
 }
 

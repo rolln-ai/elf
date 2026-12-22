@@ -553,9 +553,9 @@ figcaption { margin-top: 12px; font-weight: 600; font-size: 18px; }
   .h2--long { font-size: clamp(2.2rem, 10vw, 3.4rem); }
 }
 
-/* Motion: the joint grows out of its own center as it reaches you, both bars
-   together, so at any point of the scroll it reads as a plus (a joint already
-   on the first screen opens as a smaller plus, never a lone bar). Only the
+/* Motion: the joint grows out of its own center as it reaches you, the whole
+   plus at once, so at any point of the scroll it reads as a plus (a joint
+   already on the first screen opens as a smaller plus, never a lone slab). Only the
    mark moves; no text moves. Without support, with reduced motion, or in
    forced colors, the plus is simply there. */
 @supports (animation-timeline: view()) {
@@ -566,8 +566,8 @@ figcaption { margin-top: 12px; font-weight: 600; font-size: 18px; }
     html .joint::after { animation-timeline: --joint; animation-range: entry 0% cover 35%; }
   }
 }
-@keyframes joint-across { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes joint-down { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes joint-across { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes joint-down { from { transform: scale(0); } to { transform: scale(1); } }
 
 @media (forced-colors: active) {
   /* The header keeps its own black, so the white logo still shows in a light theme. */

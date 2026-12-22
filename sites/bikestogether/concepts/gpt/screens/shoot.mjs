@@ -11,6 +11,7 @@ const devices = [
   { name: 'mobile', width: 390, height: 844, mobile: true },
   { width: 1024, height: 768 },
   { width: 768, height: 1024 },
+  { width: 375, height: 667 },
   { width: 320, height: 640 },
 ]
 
@@ -58,9 +59,21 @@ try {
     const rects = await layout(page)
     console.log(width, rects)
     assert.ok(rects.overflow <= 0)
+    assert.equal(rects.photo[0], rects.headline[0])
+    assert.equal(rects.shop[1], rects.lesson[1])
+    assert.equal(rects.classes[0], rects.photo[0])
+    assert.equal(rects.classPhoto[1], rects.campaign[1])
+    if (width >= 1024) {
+      assert.equal(rects.classes[1], rects.headline[1])
+      assert.equal(rects.classPhoto[0], rects.lesson[0])
+      assert.equal(rects.campaign[0], rects.shop[0])
+    }
     assert.deepEqual(rects.small, [])
     assert.equal(await page.locator('h1').count(), 1)
     if (name) {
+      console.log('Visible words before footer', await page.evaluate(() =>
+        ['header', 'main'].map(selector => document.querySelector(selector).innerText.trim().split(/\s+/).length).reduce((a, b) => a + b)
+      ))
       await page.screenshot({ path: join(out, name + '-first.png') })
       assert.ok(rects.phone[3] <= height, 'Phone must be visible at first paint')
       if (process.env.AXE_PATH) {

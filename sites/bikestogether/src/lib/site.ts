@@ -21,8 +21,11 @@ mustBe('social', site.links.facebook, 'site.json: links.facebook');
 mustBe('partners', site.links.bikeStreets, 'site.json: links.bikeStreets');
 for (const [k, v] of Object.entries(site.documents)) mustBe('document', v, `site.json: documents.${k}`);
 const STAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
-if (!STAMP.test(site.move.until)) throw new Error(`site.json: move.until must be a Denver date and time like 2027-01-20T23:59. It is ${JSON.stringify(site.move.until)}.`);
-if (!STAMP.test(campaign.club.until)) throw new Error(`campaign.json: club.until must be a Denver date and time like 2026-12-31T23:59. It is ${JSON.stringify(campaign.club.until)}.`);
+// The reopening date is checked, and the move line's expiry made from it, in src/lib/facts.ts.
+import { calendarDate } from './facts';
+export { moveUntil, moveLine, reopensLong, reopensShort } from './facts';
+if (!STAMP.test(campaign.club.until) || +campaign.club.until.slice(11, 13) > 23 || +campaign.club.until.slice(14) > 59) throw new Error(`campaign.json: club.until must be a Denver date and time like 2026-12-31T23:59. It is ${JSON.stringify(campaign.club.until)}.`);
+calendarDate(campaign.club.until.slice(0, 10), 'campaign.json: club.until');
 for (const [who, e] of [['site.json: email', site.email], ['campaign.json: majorGifts.email', campaign.majorGifts.email], ['services.json: service.email', services.service.email]]) {
   if (!mailOk(`mailto:${e}`)) throw new Error(`${who} must be one address at bikestogether.org. It is ${JSON.stringify(e)}.`);
 }

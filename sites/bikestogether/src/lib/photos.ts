@@ -22,10 +22,10 @@ const boxes = faces.photos as Record<string, number[][]>;
 export interface Shot { src: string; alt: string; sizes?: string; priority?: boolean; class?: string; pos?: string; max?: number; where?: string; cap?: boolean }
 /** One photo as WebP at responsive sizes; the first photo on a page also gets AVIF.
  *  With cap, it is never drawn wider than its own pixels. */
-export async function picture({ src, alt, sizes = '(min-width: 1100px) 45vw, 100vw', priority = false, class: cls, pos, max = 1800, where, cap = false }: Shot): Promise<string> {
+export async function picture({ src, alt, sizes = '(min-width: 1024px) 45vw, 100vw', priority = false, class: cls, pos, max = 1800, where, cap = false }: Shot): Promise<string> {
   const img = photo(src, where);
   const top = Math.min(img.width, max);
-  const widths = [...new Set([400, 800, 1200, 1600].filter((w) => w < top * 0.9).concat(top))];
+  const widths = [...new Set([400, 640, 720, 800, 1200, 1600].filter((w) => w < top * 0.9).concat(top))];
   const set = async (format: 'avif' | 'webp', quality: number) => (await Promise.all(widths.map(async (w) => `${(await getImage({ src: img, width: w, format, quality })).src} ${w}w`))).join(', ');
   const webp = await set('webp', 74);
   const base = (await getImage({ src: img, width: Math.min(800, top), format: 'webp', quality: 74 })).src;

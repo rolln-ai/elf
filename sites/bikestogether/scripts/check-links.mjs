@@ -18,6 +18,9 @@
 //   node scripts/check-links.mjs [--hosts]      (exit 1 on any finding)
 import fs from 'node:fs';
 import path from 'node:path';
+import { PHONE } from '../src/lib/legal.ts';
+const PHONE_DIGITS = PHONE.replace(/\D/g, '');
+const TEL = `+1${PHONE_DIGITS}`;
 import { fixed, mailOk, pinned, placedOn, region, required, strayLinks, wrongFixed, wrongPlaced, wrongRequired, wrongSlots } from '../src/lib/links.ts';
 const root = fs.existsSync('.vercel/output/static') ? '.vercel/output/static' : 'dist/client';
 const cfg = JSON.parse(fs.readFileSync('routing.json', 'utf8'));
@@ -32,7 +35,7 @@ const idsOf = (clean) => {
 };
 const pageOf = (f) => `/${f.replace(/\/?index\.html$/, '').replace(/\.html$/, '')}`;
 const bad = [];
-let n = 0, ext = 0, placed = 0, removals = 0, volunteers = 0;
+let n = 0, ext = 0, placed = 0, removals = 0, volunteers = 0, calls = 0;
 // The preview note names who made it; that one address is the only mail link not at bikestogether.org.
 const CREDIT_MAIL = 'mailto:haydn@rolln.ai';
 const NOTE = /<div class="[^"]*\bpreview\b[^"]*">[\s\S]*?<\/div>/;
@@ -87,16 +90,27 @@ for (const f of files) {
     if (!wrongPlaced(without, page).some((b) => b.includes(`"${words}"`))) bad.push(`taking the body's "${words}" link away was not caught  ${where}`);
     removals++;
   }
-  // And each required action by section (security review S5): take its one rendered anchor away, in
-  // memory, and the check must name it. Every anchor in that section with its words goes.
+  // And each required action by section (security reviews S4 and S5): take each
+  // of its rendered anchors away, one at a time, in memory, and the check must name it.
   for (const r of required.filter((x) => x.page === page)) {
     const part = region(content, r.section);
     if (part === null) continue; // wrongRequired has already said so
     const words = r.words.toLowerCase();
-    const cut = part.replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi, (a, attrs, inner) => ((/\saria-label="([^"]*)"/i.exec(attrs)?.[1] ?? inner.replace(/<span class="sr">[\s\S]*?<\/span>/gi, '').replace(/<[^>]+>/g, '')).replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim().toLowerCase() === words ? '' : a));
-    if (cut === part) { bad.push(`the required "${r.words}" in "${r.section}" has no anchor to take away  ${where}`); continue; }
-    if (!wrongRequired(content.replace(part, cut), page).some((b) => b.includes(`"${r.section}"`) && b.includes(`"${r.words}"`))) bad.push(`taking the required "${r.words}" away from "${r.section}" was not caught  ${where}`);
-    removals++;
+    const label = (attrs, inner) => (/\saria-label="([^"]*)"/i.exec(attrs)?.[1] ?? inner.replace(/<span class="sr">[\s\S]*?<\/span>/gi, '').replace(/<[^>]+>/g, '')).replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim().toLowerCase();
+    const mine = [...part.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)].filter((m) => label(m[1], m[2]) === words);
+    if (mine.length < (r.count ?? 1)) { bad.push(`the required "${r.words}" in "${r.section}" has ${mine.length} anchor(s), not ${r.count ?? 1}  ${where}`); continue; }
+    for (const m of mine) {
+      const cut = part.slice(0, m.index) + part.slice(m.index + m[0].length);
+      if (!wrongRequired(content.replace(part, cut), page).some((b) => b.includes(`"${r.section}"`) && b.includes(`"${r.words}"`))) bad.push(`taking one required "${r.words}" away from "${r.section}" was not caught  ${where}`);
+      removals++;
+    }
+  }
+  // Every call on the page dials the shop's one number, and its label shows that number (S4).
+  for (const m of html.matchAll(/<a\b([^>]*\shref="tel:([^"]*)"[^>]*)>([\s\S]*?)<\/a>/gi)) {
+    const shown = m[3].replace(/<[^>]+>/g, '').replace(/\D/g, '');
+    if (m[2] !== TEL) bad.push(`a call goes to tel:${m[2]}, not ${'tel:' + TEL}  ${where}`);
+    if (shown !== PHONE_DIGITS && shown !== '1' + PHONE_DIGITS) bad.push(`a call link reads "${m[3].replace(/<[^>]+>/g, '').trim()}", not the shop's ${PHONE}  ${where}`);
+    calls++;
   }
   // The header holds Get or fix a bike and Donate on every page.
   const mast = /<header\b[^>]*class="top"[\s\S]*?<\/header>/.exec(html)?.[0] ?? '';
@@ -134,5 +148,5 @@ for (const f of files.filter((f) => !/^(admin|gone|home)\b|^404/.test(f))) {
 }
 for (const b of [...new Set(bad)]) console.log('check-links: ' + b);
 if (process.argv.includes('--hosts')) for (const [h, c] of [...hosts].sort()) console.log(`  ${h}: ${c}`);
-console.log(`check-links: ${files.length} pages, ${n} internal links, ${ext} outside addresses on ${hosts.size} hosts, no forms and nothing embedded, every phone number a tel: link, ${placed} Donate links, all to ${pinned.donate}, ${removals} placed and required body links each caught when taken away, Get or fix a bike and Donate in the header of ${volunteers} pages, ${Object.keys(fixed).length} fixed links each on its own page, ${new Set(bad).size} problem(s)`);
+console.log(`check-links: ${files.length} pages, ${n} internal links, ${ext} outside addresses on ${hosts.size} hosts, no forms and nothing embedded, every phone number a tel: link, ${calls} calls all to the shop's one number with it as their label, ${placed} Donate links, all to ${pinned.donate}, ${removals} placed and required body links each caught when taken away, Get or fix a bike and Donate in the header of ${volunteers} pages, ${Object.keys(fixed).length} fixed links each on its own page, ${new Set(bad).size} problem(s)`);
 process.exit(bad.length ? 1 : 0);

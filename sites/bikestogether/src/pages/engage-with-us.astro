@@ -1,22 +1,22 @@
 ---
 // Volunteer. A block of type on black that leads with the closed notice (a CMS
-// switch) and its link to the move; the volunteers' own count in a sentence,
-// beside a photo at its own size; what volunteers do as a two-column ruled list
-// on black; the benefits and "Already Applied?" on sky. No form and no link to
-// the closed sign-up: applications open again after the move.
+// switch, set as type) and its link to the move; the volunteers' own count in a
+// sentence, beside a photo at its own size; what volunteers do as a two-column
+// ruled list on black; the benefits and "Already Applied?" on paper. No form and
+// no link to the closed sign-up: applications open again after the move.
 import Base from '../layouts/Base.astro';
 import Head from '../components/Head.astro';
 import Pic from '../components/Pic.astro';
 import { volunteer as v, home } from '../lib/site';
-import { whole } from '../lib/text';
+import { plain } from '../lib/text';
 const W = 'volunteer.json';
 ---
 <Base title="Volunteer" description={v.description}>
   <Head title={home.give.volunteerHeading} lede={v.lede} where={W}>
     {v.notice.show && (
-      <div class="notice notice--night" id="notice">
+      <div class="notice" id="notice">
         <h2 class="h4">{v.notice.heading}</h2>
-        {v.notice.text.map((t) => <p set:html={whole(t)} />)}
+        {v.notice.text.map((t) => <p set:html={plain(t, W)} />)}
         <p><a class="link" href="/move">Learn more about our move</a></p>
       </div>
     )}
@@ -24,8 +24,8 @@ const W = 'volunteer.json';
 
   <section class="band band--paper" aria-label="Our volunteers">
     <div class="grid rows-gap">
-      <p class="statement c1-7 r1 mid-a" set:html={whole(v.text.split('! ')[0] + '!')} />
-      <Pic figure="photo c9-12 r1 first-on-phone" src="/photos/customer-laughing-parts-bins.webp" alt="A woman laughs while looking through the bins of used parts." sizes="(min-width: 1100px) 28vw, 100vw" />
+      <p class="statement c1-7 r1 mid-a" set:html={plain(v.text.split('! ')[0] + '!', W)} />
+      <Pic figure="photo c9-12 r1 first-on-phone" src="/photos/class-student-ii.webp" alt={v.photoAlt} sizes="(min-width: 1024px) 34vw, 100vw" />
       <p class="lede c1-7 r2">{v.text.split('! ').slice(1).join('! ')}</p>
     </div>
   </section>
@@ -37,7 +37,7 @@ const W = 'volunteer.json';
     </div>
   </section>
 
-  <section class="band band--sky" aria-labelledby="benefits-title">
+  <section class="band band--paper" aria-labelledby="benefits-title">
     <div class="grid rows-gap">
       <div class="c1-6 r1">
         <h2 id="benefits-title" class="h3">{v.benefitsHeading}</h2>

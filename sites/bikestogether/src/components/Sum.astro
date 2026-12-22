@@ -1,6 +1,7 @@
 ---
-// A hub page's rows on the subgrid: each link's name, set large with its plus,
-// and one line in Bikes Together's words from the page it goes to.
+// A hub page's rows on the subgrid: each link's name, set large, and one line
+// in Bikes Together's words from the page it goes to. No plus before a row: the
+// ruled rows are list enough, and the plus means "and," never "item" (D8).
 import { line } from '../lib/text';
 interface Props { rows: { heading: string; href: string; text: string }[]; where: string; class?: string }
 const { rows, where, class: cls } = Astro.props;
@@ -8,7 +9,7 @@ const { rows, where, class: cls } = Astro.props;
 <ul class:list={['sum', cls]}>
   {rows.map((r) => (
     <li class="sum__row">
-      <h2 class="h3"><a href={r.href}><span class="plus" aria-hidden="true">+</span> {r.heading}</a></h2>
+      <h2 class="h3"><a href={r.href}>{r.heading}</a></h2>
       <div>{r.text && <p set:html={line(r.text, where)} />}</div>
     </li>
   ))}

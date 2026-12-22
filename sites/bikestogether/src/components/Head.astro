@@ -1,22 +1,26 @@
 ---
-// An inner page's first screen, on black like the home page's: the page's own
-// title in the display face, its first words, and either a photo from column 9
-// to the window's edge (head--photo) or no photo, a block of type (head--type).
-// On phones the photo comes first and the words sit on solid black below it.
-// Anything in the slot goes under the words (a button, a notice, a price).
+// An inner page's first screen, on black like the home page's: the move line,
+// the page's own title in the display face, its first words, and either a photo
+// from column 8 to the window's edge (head--photo) or no photo, a block of type
+// (head--type) whose black ends just under its words.
+// On phones and tablets held upright the move line comes first, right under the
+// header as on the home page, then the photo, then the words on solid black
+// below it. Anything in the slot goes under the words (a button, a notice, a price).
 import Pic from './Pic.astro';
 import { head, line } from '../lib/text';
-import { site } from '../lib/site';
+import { site, moveUntil, moveLine } from '../lib/site';
 import { current } from '../lib/dated';
-interface Props { title: string; lede?: string; photo?: string; alt?: string; pos?: string; kicker?: string; where: string }
-const { title, lede, photo, alt = '', pos, kicker, where } = Astro.props;
-const moving = current(site.move.until);
+// wide: a photo shown at its own wide shape (the new shop, 952 by 390), never
+// cropped or enlarged; on wide screens it runs under the words, not beside them.
+interface Props { title: string; lede?: string; photo?: string; alt?: string; pos?: string; kicker?: string; where: string; wide?: boolean }
+const { title, lede, photo, alt = '', pos, kicker, where, wide = false } = Astro.props;
+const moving = current(moveUntil);
 ---
-<section class:list={['band band--night head', photo ? 'head--photo' : 'head--type']} aria-labelledby="page-title">
+<section class:list={['band band--night head', photo ? 'head--photo' : 'head--type', wide && 'head--wide']} aria-labelledby="page-title">
   <div class="grid">
-    {photo && <Pic figure="head__photo first-on-phone" src={photo} alt={alt} pos={pos} priority sizes="(min-width: 1100px) 40vw, 100vw" />}
+    {moving && <p class="move-line head__move" data-until={moveUntil}>{moveLine} <a href="/move">{site.move.linkLabel}</a></p>}
+    {photo && <Pic figure={wide ? 'head__photo head__photo--wide' : 'head__photo'} src={photo} alt={alt} pos={pos} cap={wide} priority sizes={wide ? "(min-width: 1024px) 952px, 100vw" : "(min-width: 1024px) 44vw, 100vw"} />}
     <div class="head__text">
-      {moving && <p class="move-line" data-until={site.move.until}>{site.move.line} <a href="/move">{site.move.linkLabel}</a></p>}
       {kicker && <p class="kicker">{kicker}</p>}
       <h1 id="page-title" class="h1" set:html={head(title)} />
       {lede && <p class="lede" set:html={line(lede, where)} />}

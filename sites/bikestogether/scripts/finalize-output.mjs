@@ -25,13 +25,17 @@
 import fs from 'node:fs';
 import { getTransformedRoutes } from '@vercel/routing-utils';
 import { urlMap, goneRoutes } from './lib/csv.mjs';
+import { selfRedirects } from './lib/self-redirect.mjs';
 const file = '.vercel/output/config.json';
 const stop = (m) => { console.error(`finalize-output: ${m}`); process.exit(1); };
+const { headers, redirects } = JSON.parse(fs.readFileSync('routing.json', 'utf8'));
+const SITE = process.env.SITE_URL || 'https://bikestogether.elf.rolln.ai';
+const loops = selfRedirects(redirects, SITE);
+if (loops.length) stop(`${loops.length} redirect(s) in routing.json would send a visitor to the same address on ${new URL(SITE).host}: ${loops.map((r) => r.source.replace(/\{\/\}\?$/, '')).join(', ')}. Decide where each document goes before cutover (HANDOFF.md, "Cutover"), then update docs/url-map.csv and run node scripts/redirects.mjs.`);
 if (!fs.existsSync(file)) stop(`${file} is not there. Run "pnpm build".`);
 const cfg = JSON.parse(fs.readFileSync(file, 'utf8'));
 const rows = urlMap();
 const count = (s) => rows.filter((r) => r.status === s).length;
-const { headers, redirects } = JSON.parse(fs.readFileSync('routing.json', 'utf8'));
 const { routes: own, error } = getTransformedRoutes({ headers, redirects });
 if (error) stop(`routing.json: ${error.message}`);
 const head = own.filter((r) => r.continue && r.headers && !r.status);

@@ -30,11 +30,11 @@ const ALT = 'What the photo shows, for people who cannot see it';
 const NAMES: Record<string, string> = {
   name: 'Name', description: 'One or two sentences for search engines', heading: 'Heading', text: 'Text', lede: 'First paragraph', intro: 'Introduction', note: 'Note',
   address: 'Address (as Contact gives it)', street: 'Street', city: 'City', region: 'State', zip: 'ZIP', phone: 'Phone', email: 'Email',
-  move: 'The move line (top of every page)', line: 'The line, word for word', reopens: 'Reopening date', until: 'Shown until (Denver time, 2027-01-20T23:59): it hides after this with no rebuild', linkLabel: 'Words on its link',
+  move: 'The move line (top of every page)', line: 'The line, word for word', reopens: 'Reopening date (a Denver date like 2027-01-20): the move line, the reopening lines, and /move\'s closure details show it, and all hide after that day', until: 'Shown until (Denver time, 2027-01-20T23:59): it hides after this with no rebuild', linkLabel: 'Words on its link',
   hours: 'Hours (footer and Contact)', rows: 'Rows (empty: the reopening line shows instead)', label: 'Label', show: 'Show it',
   links: 'Outside links', donate: 'Donate on Colorado Gives (pinned: a change needs a code review)', newsletter: 'Newsletter sign-up (the live site)', instagram: 'Instagram', facebook: 'Facebook', bikeStreets: 'Bike Streets listing', voucher: 'Class gift voucher in the store',
   documents: 'PDFs on bikestogether.org', booklet: "'New Hub' Campaign Booklet", impacts: 'Impact sheet', highlights: 'Highlights', job: 'Job description',
-  footer: 'Footer', follow: 'Follow us', copyright: 'Copyright line',
+  footer: 'Footer', follow: 'Follow us', copyright: 'Copyright line', headingWithoutHours: 'Heading while no hours are posted (no "hours" in it)',
   titleLines: 'Headline lines (a " +" at the end draws a pink plus)', photoAlt: ALT, repair: 'Learn + Repair', bike: 'Get a bike', button: 'Button words', link: 'Link words',
   classes: 'Classes + Events', mechanics: 'Mechanics Classes', gem: 'GEM', clinics: 'Community Events', hub: 'The new hub', give: 'Donate Bikes and Volunteering', volunteer: 'Volunteering',
   service: 'Professional service', appointments: 'Appointments', schedule: 'Old appointment times (off while the shop is closed)', lines: 'Lines', closing: 'Closing', ebike: 'E-bike line', questions: 'Questions', contact: 'Contact',
@@ -52,7 +52,7 @@ const NAMES: Record<string, string> = {
   reasons: 'Reasons to give', gift: 'Make a financial gift', mailing: 'Mailing address, as /donate gives it', mailingLabel: 'Mailing address label', unrestricted: 'Unrestricted gifts', talk: 'Talk more',
   limited: 'Limited offerings', repairs: 'Quick Repairs', donations: 'Bike donations', help: 'We would love your help',
   band: 'Class photo band', who: 'Who we are', vision: 'Our Vision', goal: 'Our Goal', do: 'What we do', dna: 'Our DNA', story: 'Our Story', history: 'Scrapbook photo', impact: 'Impact + Media figures, word for word, in sentences', impactLinks: 'Impact PDFs', press: 'Press', date: 'Date', pressLabel: 'Words on each press link',
-  board: 'Board', repairWhen: 'Old appointment day (off while closed)', closures: 'Closures', streets: 'Bike Streets line (points at the old shop; off)', streetsShow: 'Show the Bike Streets line', kicker: 'The small heading above', location: 'Location', buy: 'Words on the store link',
+  board: 'Board', repairWhen: 'Old appointment day (off while closed)', closures: 'Closures', streets: 'Bike Streets line (points at the old shop; off)', streetsShow: 'Show the Bike Streets line', kicker: 'The small heading above', showPrices: 'Show the refurbished bikes\' prices on /shop (off while the list is a snapshot)', location: 'Location', buy: 'Words on the store link',
 };
 const PART: Record<string, string> = { Heading: 'heading', Text: 'text', Alt: ALT.toLowerCase(), Link: 'link', Label: 'words on the link', Lede: 'first paragraph', Intro: 'introduction' };
 function call(key: string): string {

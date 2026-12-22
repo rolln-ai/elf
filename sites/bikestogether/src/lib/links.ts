@@ -23,8 +23,8 @@ export const fixed = linkHosts.fixed as Record<string, Place>;
 export const slots = linkHosts.slots as { words: string[]; goes: string }[];
 /** How many links with a slot's words a page holds at least, by page ("*" is every page). */
 export const placed = linkHosts.placed as Record<string, Record<string, number>>;
-/** Each page's required actions, by section: its words and its address. */
-export type Required = { page: string; section: string; words: string; goes: string };
+/** Each page's required actions, by section: its words, its address, and how many (count, 1 if not given). */
+export type Required = { page: string; section: string; words: string; goes: string; count?: number };
 export const required = linkHosts.required as Required[];
 const BASE = 'https://preview.invalid';
 const has = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k);
@@ -174,7 +174,8 @@ export function wrongRequired(html: string, page: string): string[] {
     const part = region(html, r.section);
     if (part === null) { bad.push(`the section "${r.section}" that holds the required "${r.words}" is missing`); continue; }
     const want = resolve(r.goes);
-    if (!anchors(part).some((a) => a.words === r.words.toLowerCase() && a.href === want)) bad.push(`the section "${r.section}" is missing its required "${r.words}" link to ${want}`);
+    const found = anchors(part).filter((a) => a.words === r.words.toLowerCase() && a.href === want).length;
+    if (found < (r.count ?? 1)) bad.push(`the section "${r.section}" is missing its required "${r.words}" link to ${want}${(r.count ?? 1) > 1 ? ` (${found} of ${r.count})` : ''}`);
   }
   return bad;
 }

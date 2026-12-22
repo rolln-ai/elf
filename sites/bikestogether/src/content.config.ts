@@ -6,7 +6,9 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-const stamp = z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, 'a Denver date and time like 2027-01-20T23:59');
+// A day that is on the calendar (no 2027-02-30) and a time that is on the clock.
+const real = (s: string) => { const d = new Date(`${s.slice(0, 10)}T00:00:00Z`); return !isNaN(+d) && d.toISOString().slice(0, 10) === s.slice(0, 10) && +s.slice(11, 13) < 24 && +s.slice(14, 16) < 60; };
+const stamp = z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, 'a Denver date and time like 2027-01-20T23:59').refine(real, 'a day on the calendar and a time on the clock, like 2027-01-20T23:59');
 const photo = (dir: string) => z.string().regex(new RegExp(`^/${dir}/[A-Za-z0-9._-]+$`), `a photo like /${dir}/name.webp`);
 
 // "Available Refurb Bikes" on /shop. Inventory changes daily, so each has a

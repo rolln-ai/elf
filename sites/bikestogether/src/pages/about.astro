@@ -1,17 +1,18 @@
 ---
 // Our Story + DNA. A block of type on black; the three lines of the home page's
 // headline on paper as the page's own "Bike Shop + Learning Community + Social
-// Change" (two drawn pluses, at its two seams); vision and goal as two columns;
-// what we do as rows on black; the DNA as a two-column ruled list on sky; the
-// story as a timeline of four rows beside the scrapbook; a full-bleed class
-// photo; impact and press on black, numbers in sentences only; and the shop
-// visitor's words as type, with no photo beside them.
+// Change" (two drawn pluses: where the head meets it, and where the DNA meets the
+// story); vision and goal as two columns; what we do and the DNA on black, one
+// band, as rows and a two-column ruled list; the story as a timeline of four rows
+// beside the scrapbook; a full-bleed class photo; impact and press on black,
+// numbers in sentences only; and the shop visitor's words on paper, set in Barlow
+// (a long quote reads better in the reading face), with no photo beside them.
 import Base from '../layouts/Base.astro';
 import Head from '../components/Head.astro';
 import Pic from '../components/Pic.astro';
 import Joint from '../components/Joint.astro';
 import { pages } from '../lib/site';
-import { line, head, whole } from '../lib/text';
+import { line, head, plain } from '../lib/text';
 const p = pages.about;
 const W = 'pages.json: about';
 ---
@@ -38,7 +39,7 @@ const W = 'pages.json: about';
     </div>
   </section>
 
-  <section class="band band--sky" aria-labelledby="dna-title">
+  <section class="band band--night band--same" aria-labelledby="dna-title">
     <div class="grid rows-gap">
       <h2 id="dna-title" class="h2 c1-10">{p.dnaHeading}</h2>
       <ul class="c1-12 ruled ruled--two defs">{p.dna.map((d) => <li><strong class="def">{d.heading}</strong> {d.text}</li>)}</ul>
@@ -52,7 +53,7 @@ const W = 'pages.json: about';
         <h2 id="story-title" class="h2">{p.storyHeading}</h2>
         <p class="lede">{p.storyLede}</p>
       </div>
-      <Pic figure="photo c8-12 r1 top-a" src="/photos/history-park-hill-scrapbook-1.webp" alt={p.historyAlt} sizes="(min-width: 1100px) 34vw, 100vw" />
+      <Pic figure="photo c8-12 r1 top-a" src="/photos/history-park-hill-scrapbook-1.webp" alt={p.historyAlt} sizes="(min-width: 1024px) 40vw, 100vw" />
       <ol class="timeline c1-12 r2">
         {p.story.map((s) => (
           <li class="timeline__row">
@@ -70,7 +71,7 @@ const W = 'pages.json: about';
       <div class="c1-6 r1 prose">
         <h2 id="impact-title" class="h2 h2--long" set:html={head(p.impactHeading)} />
         <p class="lede">{p.impactLede}</p>
-        {p.impact.map((t) => <p set:html={whole(t)} />)}
+        {p.impact.map((t) => <p set:html={plain(t, W)} />)}
         <p class="actions">{p.impactLinks.map((l) => <span><a class="link" href={l.href} data-doc>{l.label}</a> (PDF)</span>)}</p>
       </div>
       <ul class="c8-12 r1 top-a ruled press">
@@ -85,9 +86,9 @@ const W = 'pages.json: about';
     </div>
   </section>
 
-  <section class="band band--sky" aria-label="A shop visitor's words">
+  <section class="band band--paper" aria-label="A shop visitor's words">
     <div class="grid">
-      <blockquote class="quote c1-10">
+      <blockquote class="quote quote--long c1-9">
         <p>“{p.quote}”</p>
         <footer>{p.quoteBy}</footer>
       </blockquote>

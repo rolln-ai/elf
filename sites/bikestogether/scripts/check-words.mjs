@@ -26,7 +26,11 @@ import path from 'node:path';
 import { parse } from 'yaml';
 
 const OK = 'docs/words-ok.txt';
-const facts = (s) => s;
+// Settings write the shop's phone and the reopening date as tokens ({phone},
+// {reopens}, {reopensShort}); the site fills them from one validated setting, so
+// the words are compared as a visitor reads them.
+import { fill } from '../src/lib/facts.ts';
+const facts = (s) => fill(s, 'check-words');
 
 const clean = (s) => facts(s)
   .replace(/!\[((?:[^\]\\]|\\.)*)\]\((?:[^()]|\([^()]*\))*\)/g, ' ')

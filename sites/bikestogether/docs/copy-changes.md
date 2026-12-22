@@ -6,6 +6,7 @@ The site keeps Bikes Together's words as bikestogether.org writes them (crawled 
 
 - **Capitals.** The old site types many headings in capitals ("LOCATION, CONTACT, AND HOURS," "SERVICE YOUR BIKE"). Here they are stored in normal case, and the display face sets them in capitals with CSS, so screen readers read words, not letters. Running text is in sentence case, as the org writes it.
 - **Dashes.** A spaced hyphen used as a dash, or a double hyphen, is set as the punctuation it stands for (below). The one en dash kept is in an org line quoted as written: "No need to sign up beforehand – just show up!" (GEM Nights), listed in `docs/copy-check-ok.txt`.
+- **Statements.** Where a block opens with a statement, only its first sentence is set in the display face's capitals; the sentences after it are in Barlow at the lede size (the Get a bike block on the home page, /engage-with-us, /shop). The words and their order don't change.
 - **Phone numbers** become tap-to-call links, and figures, prices, and dates are kept on one line. The words don't change.
 - **An invisible character** (a zero-width no-break space) inside "Group" in "Interested in a Group Booking or Custom Class..." (/mechanics-classes) is removed.
 
@@ -33,6 +34,9 @@ The site keeps Bikes Together's words as bikestogether.org writes them (crawled 
 | /donate-a-bike | "Stop by anytime we're open, place your donation by the green bike rack. Stop inside for a tax receipt and a hello!" | The green rack is at the old shop. The line is in the CMS, switched off. |
 | /contact | The Learn + Repair appointment times, and "Get low-stress bike routes to Bikes Together from anywhere in Denver with Bike Streets!" | The old shop's times, and a listing that gives the old address. Both are in the CMS, switched off. |
 | /contact | The list of November hours | As above. The reopening line takes their place. |
+| /contact and every footer | "and hours" in "Location, contact, and hours," and the "Hours" heading, while the CMS lists no opening hours | A heading that promises hours the page doesn't give. The footer reads "Location and contact" (`docs/labels-ok.txt`); both come back as the org writes them as soon as an editor adds the new shop's hours. |
+| /move, after January 20, 2027 | The Move Logistics block and "Classes, Learn and Repair appointments and in-store refurbished bike sales will not be available during this time..." | The closure is over. The campaign and the Sun Valley shop stay. |
+| /donate-a-bike | The heading "Donate Bikes + Bike Items" under the page's title "Donate Bikes + Parts" | Two headings that nearly repeat each other. The page's title stays, and its drop-off block keeps the org's "Bike Donations." |
 
 ## Words added
 

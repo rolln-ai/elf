@@ -12,7 +12,10 @@ import { spawnSync } from 'node:child_process';
 import { target, wrongTarget } from './lib/release-target.mjs';
 import { pullSettings, strayEnv } from './lib/release-pull.mjs';
 import { rules, pinned, fixed, documents, slots, placed, required, fixedLink, localPath, mailOk, telOk, resolve, strayLinks, wrongFixed, wrongPlaced, wrongRequired, wrongSlots, filing } from '../src/lib/links.ts';
-import { line, head as heading, slug } from '../src/lib/text.ts';
+import * as text from '../src/lib/text.ts';
+import { line, plain, phoneLink, head as heading, slug } from '../src/lib/text.ts';
+import { calendarDate, fill, spell } from '../src/lib/facts.ts';
+import { selfRedirects, pointsAtItself } from './lib/self-redirect.mjs';
 
 const D = pinned.donate;
 const live = Object.values(fixed).map((f) => f.address);
@@ -111,10 +114,11 @@ assert.ok(required.some((r) => r.page === '/' && r.goes === 'tel:+17204038757'),
 for (const page of new Set(required.map((r) => r.page))) {
   const mine = required.filter((r) => r.page === page);
   const secs = [...new Set(mine.map((r) => r.section))];
-  const build = (skip = -1, swap = null, elsewhere = false) => `<header>${mine.map((r) => `<a href="${resolve(r.goes)}">${r.words}</a>`).join('')}</header><main>${secs.map((sec) => `<section ${sec.endsWith('-h') || sec === 'page-title' ? 'aria-labelledby' : 'id'}="${sec}"><h2>x</h2>${mine.map((r, i) => (r.section !== sec || i === skip ? '' : `<a href="${swap && i === swap.i ? swap.to : resolve(r.goes)}">${r.words}</a>`)).join('')}</section>`).join('')}${elsewhere ? '<section id="elsewhere">' + mine.map((r) => `<a href="${resolve(r.goes)}">${r.words}</a>`).join('') + '</section>' : ''}</main><footer>${mine.map((r) => `<a href="${resolve(r.goes)}">${r.words}</a>`).join('')}</footer>`;
+  const build = (skip = -1, swap = null, elsewhere = false) => `<header>${mine.map((r) => `<a href="${resolve(r.goes)}">${r.words}</a>`).join('')}</header><main>${secs.map((sec) => `<section ${sec.endsWith('-h') || sec === 'page-title' ? 'aria-labelledby' : 'id'}="${sec}"><h2>x</h2>${mine.map((r, i) => (r.section !== sec || i === skip ? '' : `<a href="${swap && i === swap.i ? swap.to : resolve(r.goes)}">${r.words}</a>`.repeat(r.count ?? 1))).join('')}</section>`).join('')}${elsewhere ? '<section id="elsewhere">' + mine.map((r) => `<a href="${resolve(r.goes)}">${r.words}</a>`).join('') + '</section>' : ''}</main><footer>${mine.map((r) => `<a href="${resolve(r.goes)}">${r.words}</a>`).join('')}</footer>`;
   assert.deepEqual(wrongRequired(build(), page), [], page); n++;
   mine.forEach((r, i) => {
     assert.ok(wrongRequired(build(i, null, true), page).some((b) => b.includes(`"${r.words}"`)), `${page}: without "${r.words}" in "${r.section}" must be refused, even with it in the header, the footer, and another section`); n++;
+    if ((r.count ?? 1) > 1) { const [head, body] = build().split('<main>'); const one = `${head}<main>${body.replace(`<a href="${resolve(r.goes)}">${r.words}</a>`, '')}`; assert.ok(wrongRequired(one, page).some((b) => b.includes(`"${r.words}"`)), `${page}: one of the ${r.count} "${r.words}" taken away must be refused`); n++; }
     for (const to of ['https://evil.example/', '/contact', resolve(r.goes) + 'x']) { assert.ok(wrongRequired(build(-1, { i, to }), page).some((b) => b.includes(`"${r.words}"`)), `${page}: "${r.words}" to ${to} must be refused`); n++; }
   });
 }
@@ -173,6 +177,44 @@ assert.equal(heading('Learn + Repair'), 'Learn <span class="plus">+</span> Repai
 assert.equal(heading('<b>x</b> + y'), '&lt;b&gt;x&lt;/b&gt; <span class="plus">+</span> y');
 assert.equal(slug('Learn + Repair: "Our" <b>'), 'learn-repair-our-b');
 n += 17;
+// Plain text (date rows, notices, the campaign): escaped before anything else,
+// so markup and entities show as written, and only the formatter's own spans
+// and the shop's tel: link are elements (security review S1).
+assert.equal(plain('<b>Jan 9</b> &amp; &lt;i&gt; 1-4pm'), '&lt;b&gt;Jan 9&lt;/b&gt; &amp;amp; &amp;lt;i&amp;gt; <span class="nb">1-4pm</span>');
+assert.equal(plain('<img src=x onerror=alert(1)>'), '&lt;img src=x onerror=alert(1)&gt;');
+assert.equal(plain('$1,000+ by 12/31 &#60;'), '$1,000+ by <span class="nb">12/31</span> &amp;#60;');
+assert.equal(plain('Call {phone} today'), 'Call <a class="tel" href="tel:+17204038757">(720) 403-8757</a> today');
+assert.equal(plain('"><a href="https://evil.example/">x</a>'), '&quot;&gt;&lt;a href=&quot;https://evil.example/&quot;&gt;x&lt;/a&gt;');
+assert.equal(text.whole, undefined, 'the helper that takes HTML stays private to text.ts');
+assert.equal(heading('<i>x</i> &amp; y'), '&lt;i&gt;x&lt;/i&gt; &amp;amp; y');
+n += 7;
+// Only the shop's number is ever dialed (S4): another number in the words stops the build.
+for (const t of ['Call (303) 555-0100.', 'Call 303-555-0100.', 'Call (720) 403-8758.']) { assert.throws(() => line(t, 'test'), /not the shop's phone number/, t); assert.throws(() => plain(t, 'test'), /not the shop's phone number/, t); n += 2; }
+assert.throws(() => phoneLink('(303) 555-0100'), /not the shop's phone number/); n++;
+// Facts written once (S4, S6): {phone} and {reopens} fill in; an unknown {name} stops the build.
+assert.equal(fill('Call {phone} by {reopens} ({reopensShort})'), `Call (720) 403-8757 by ${spell(JSON.parse(fs.readFileSync('src/content/settings/site.json', 'utf8')).move.reopens, 'x').long} (${spell(JSON.parse(fs.readFileSync('src/content/settings/site.json', 'utf8')).move.reopens, 'x').short})`);
+for (const t of ['{nope}', '{constructor}', '{__proto__}', '{}', '{toString}']) { assert.throws(() => fill(t, 'test'), /is not a fact/, t); n++; }
+// The reopening date is a real day in one form (S6).
+assert.deepEqual(spell('2027-02-03', 'test'), { long: 'February 3, 2027', short: 'Feb 3, 2027' });
+assert.deepEqual(spell('2028-02-29', 'test'), { long: 'February 29, 2028', short: 'Feb 29, 2028' });
+for (const d of ['2027-02-30', '2027-02-29', '2027-13-01', '2027-00-10', '2027-04-31', '2027-1-20', '01/20/2027', 'January 20, 2027', '2027-01-20T23:59', '', null, 20270120, '1999-01-20']) { assert.throws(() => calendarDate(d, 'test'), undefined, String(d)); n++; }
+n += 3;
+
+// A cutover build stops on a redirect to its own address (security review S3).
+{
+  const { redirects } = JSON.parse(fs.readFileSync('routing.json', 'utf8'));
+  const pdfs = redirects.filter((r) => /^https:\/\/www\.bikestogether\.org\//.test(r.destination));
+  assert.ok(pdfs.length >= 1, 'routing.json still sends the PDFs to www.bikestogether.org');
+  for (const host of ['https://bikestogether.elf.rolln.ai', 'https://elf-bikestogether.vercel.app', 'http://localhost:41622']) { assert.deepEqual(selfRedirects(redirects, host), [], `no loop on ${host}`); n++; }
+  for (const host of ['https://www.bikestogether.org', 'https://bikestogether.org', 'https://WWW.BikesTogether.org']) { assert.equal(selfRedirects(redirects, host).length, pdfs.length, `on ${host} each PDF rule points at itself`); n++; }
+  assert.deepEqual(selfRedirects([{ source: '/a', destination: 'https://www.bikestogether.org/b' }, { source: '/c{/}?', destination: 'https://elsewhere.example/c' }], 'https://www.bikestogether.org'), [], 'a redirect to another path or host is not a loop');
+  assert.equal(selfRedirects([{ source: '/c{/}?', destination: 'https://bikestogether.org/c/' }], 'https://www.bikestogether.org').length, 1, 'the apex and a trailing slash are the same address');
+  const run = spawnSync(process.execPath, ['scripts/finalize-output.mjs', '--check'], { env: { ...process.env, SITE_URL: 'https://www.bikestogether.org' }, encoding: 'utf8' });
+  assert.ok(run.status !== 0 && /would send a visitor to the same address/.test(run.stderr), 'a build for www.bikestogether.org stops before it writes the output');
+  assert.equal(pointsAtItself('https://www.bikestogether.org', '/x.pdf', 'https://bikestogether.org/x.pdf'), true);
+  assert.equal(pointsAtItself('https://bikestogether.elf.rolln.ai', '/x.pdf', 'https://www.bikestogether.org/x.pdf'), false);
+  n += 5;
+}
 
 // CMS sign-in: off unless the switch, the repository, and both GitHub values are
 // set, never on a preview host, and only through a GitHub App, with no classic scope.

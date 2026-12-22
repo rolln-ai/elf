@@ -14,6 +14,7 @@
 //   node scripts/check-redirects.mjs https://bikestogether.elf.rolln.ai
 import fs from 'node:fs';
 import { urlMap } from './lib/csv.mjs';
+import { pointsAtItself } from './lib/self-redirect.mjs';
 const base = (process.argv[2] || 'https://bikestogether.elf.rolln.ai').replace(/\/$/, '');
 const rows = urlMap().filter((r) => r.old.startsWith('/'));
 // A 429 or 5xx is retried, except where a 503 is the answer asked for (the
@@ -81,6 +82,7 @@ for (const { old, status, target } of rows) {
     robots(b, slashed);
     if (b.status === 301 && loc(b) === target) s.slashedOk++; else s.fail.push(`${slashed}: expected one 301 to ${target}, got ${b.status} ${loc(b)}`);
   }
+  if (pointsAtItself(base, old, target)) { s.fail.push(`${old}: redirects to itself (${target})`); continue; }
   if (/^https?:/.test(target)) { s.outside++; s.ok301++; continue; }
   const tp = target.replace(/#.*$/, '');
   const t = await get(base + tp);

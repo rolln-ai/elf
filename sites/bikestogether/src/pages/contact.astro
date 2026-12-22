@@ -1,8 +1,10 @@
 ---
-// Contact: a block of type on black, then the new shop's address, phone, and
-// email set large on paper (legal text, word for word, src/lib/legal.ts), with
-// Learn + Repair, the hours from the CMS (until they are posted, the reopening
-// line), and the move closure, and the new shop's photo at its own size.
+// Contact: a short block of type on black, then the new shop's address, phone,
+// and email set large on paper (legal text, word for word, src/lib/legal.ts),
+// with Learn + Repair, the hours from the CMS under the heading Hours once they
+// are posted (until then, no Hours heading: the reopening line shows in their
+// place, and leaves after the reopening), and the new shop's photo at its own
+// wide shape.
 import Base from '../layouts/Base.astro';
 import Head from '../components/Head.astro';
 import Pic from '../components/Pic.astro';
@@ -14,7 +16,7 @@ const W = 'pages.json: contact';
 ---
 <Base title={p.title} description={p.description}>
   <Head title={p.heading} where={W} />
-  <section class="band band--paper" aria-label="Address and contact">
+  <section class="band band--paper" id="contact-us" aria-label="Address and contact">
     <div class="grid rows-gap">
       <div class="c1-5 r1 contact-block">
         <h2 class="h4">{p.addressHeading}</h2>
@@ -28,11 +30,10 @@ const W = 'pages.json: contact';
         <h2 class="h4" set:html={head(p.repairHeading)} />
         <p set:html={line(p.repair, W)} />
         {p.repairWhen.show && <p>{p.repairWhen.text}</p>}
-        <h2 class="h4">{p.hoursHeading}</h2>
-        <Hours where="page" />
+        <Hours where="page" heading={p.hoursHeading} />
         {p.streetsShow && <p set:html={line(p.streets, W)} />}
       </div>
-      <Pic figure="photo c7-12 r2 top-a" src="/photos/sun-valley-shop.webp" alt={pages.move.photoAlt} caption={`${site.address.street}, ${cityLine}`} sizes="(min-width: 1100px) 46vw, 100vw" />
+      <Pic figure="photo c7-12 r2 top-a" src="/photos/sun-valley-shop.webp" alt={pages.move.photoAlt} caption={`${site.address.street}, ${cityLine}`} sizes="(min-width: 1024px) 46vw, 100vw" />
     </div>
   </section>
 </Base>

@@ -1,6 +1,6 @@
 ---
-// Service your bike. The head is a block of type with the two ways in as
-// buttons; Learn + Repair runs its photo from column 8 to the window's edge,
+// Service your bike. The head is a block of type with the two ways in as text
+// links (they jump down the page; the call is the page's action); Learn + Repair runs its photo from column 8 to the window's edge,
 // with the appointment details in a sun-free notice while the shop is closed;
 // Professional service opens on a full-bleed photo band; the packages are a
 // price list on the subgrid (name, price, what's in it), and the a-la-carte
@@ -17,7 +17,7 @@ const W = 'services.json';
 ---
 <Base title="Service your bike" description={s.description}>
   <Head title="Service your bike" lede={s.intro} where={W}>
-    <p class="actions"><a class="btn btn--solid" href="#learn-repair">{s.repair.heading}</a><a class="btn btn--outline" href="#service">Mechanic Service</a></p>
+    <p class="actions"><a class="link" href="#learn-repair">{s.repair.heading}</a><a class="link" href="#service">Mechanic Service</a></p>
   </Head>
 
   <section class="band band--paper" id="learn-repair" aria-labelledby="lr-title">
@@ -27,7 +27,7 @@ const W = 'services.json';
         <h2 id="lr-title" class="h2" set:html={head(s.repair.heading)} />
         {s.repair.text.map((t) => <p set:html={line(t, W)} />)}
       </div>
-      <Pic figure="photo photo--cap c8-12 r1 top-a first-on-phone" src="/photos/person-repairing-through-spokes.webp" alt={s.repair.photoAlt} sizes="(min-width: 1100px) 36vw, 100vw" />
+      <Pic figure="photo photo--cap c8-12 r1 top-a first-on-phone" src="/photos/person-repairing-through-spokes.webp" alt={s.repair.photoAlt} sizes="(min-width: 1024px) 40vw, 100vw" />
       <div class="c1-6 r2 prose" id="appointments">
         <h3 class="h3">{s.appointments.heading}</h3>
         {s.appointments.text.map((t) => <p set:html={line(t, W)} />)}

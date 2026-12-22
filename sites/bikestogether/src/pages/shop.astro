@@ -2,20 +2,25 @@
 // Get a bike: the photo head; the two ways to buy as two columns of type; the
 // Learn + Repair line as one big statement on sky; then the refurbished bikes,
 // by category, from the CMS (each with a Sold switch), with "Inventory changes
-// daily" beside the list.
+// daily" beside the list. Names and sizes only: the shop is closed and the list
+// is a snapshot, so prices stay in the CMS and off the page until the shop turns
+// them on (pages.json: shop.showPrices; HANDOFF.md).
 import Base from '../layouts/Base.astro';
 import Head from '../components/Head.astro';
 import { getCollection } from 'astro:content';
 import { pages } from '../lib/site';
-import { line } from '../lib/text';
+import { line, firstSentence } from '../lib/text';
 import { picture } from '../lib/photos';
 const p = pages.shop;
 const W = 'pages.json: shop';
+const [noCostFirst, noCostRest] = firstSentence(p.noCost);
 const CATS = ['Hybrid + Commuter', 'Drop Bar Road Bikes', 'Flat Bar Road Bikes', 'Mountain Bikes'] as const;
 const all = (await getCollection('bikes')).map((b) => b.data).filter((b) => !b.sold).sort((a, b) => a.order - b.order);
+const same = (a: string, b: string) => a.replace(/\W+/g, ' ').trim().toLowerCase() === b.replace(/\W+/g, ' ').trim().toLowerCase();
 const cats = await Promise.all(CATS.map(async (c) => ({
   name: c,
-  bikes: await Promise.all(all.filter((b) => b.category === c).map(async (b) => ({ ...b, img: await picture({ src: b.photo, alt: b.photoAlt, sizes: '160px', max: 320 }) }))),
+  // A photo whose description only repeats the bike's name beside it is described by that name, so its alt is empty (no screen reader hears the name twice).
+  bikes: await Promise.all(all.filter((b) => b.category === c).map(async (b) => ({ ...b, img: await picture({ src: b.photo, alt: same(b.photoAlt, [b.size, b.name].filter(Boolean).join(' ')) ? '' : b.photoAlt, sizes: '160px', max: 320 }) }))),
 })));
 ---
 <Base title={p.title} description={p.description}>
@@ -40,7 +45,8 @@ const cats = await Promise.all(CATS.map(async (c) => ({
 
   <section class="band band--sky" aria-label="Learn + Repair">
     <div class="grid">
-      <p class="statement statement--big c1-10">{p.noCost}</p>
+      <p class="statement statement--big c1-10">{noCostFirst}</p>
+      {noCostRest && <p class="lede lede--big c1-10">{noCostRest}</p>}
       <p class="actions c1-10"><a class="btn btn--solid" href="/services">Learn + Repair</a><span class="m" set:html={line(p.questions, W)} /></p>
     </div>
   </section>
@@ -61,7 +67,7 @@ const cats = await Promise.all(CATS.map(async (c) => ({
                   <Fragment set:html={b.img} />
                   <div>
                     <p class="bike__name">{[b.size, b.name].filter(Boolean).join(" ")}</p>
-                    <p class="bike__meta">{[b.note, b.price].filter(Boolean).join(' ')}</p>
+                    {(b.note || (p.showPrices && b.price)) && <p class="bike__meta">{[b.note, p.showPrices ? b.price : ''].filter(Boolean).join(' ')}</p>}
                   </div>
                 </li>
               ))}

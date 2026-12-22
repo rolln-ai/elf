@@ -2,13 +2,13 @@
 // Community Events: the Bike Repair Clinics, at their old address
 // (docs/url-map.csv). A block of type on black; the clinic photo from column 5
 // to the left edge with the page's words beside it; any clinic dates from the
-// CMS; and the priorities as a ruled list on sky. No drawn plus: the page
+// CMS; and, on the same paper, the priorities as a ruled list. No drawn plus: the page
 // writes no "A + B".
 import Base from '../layouts/Base.astro';
 import Head from '../components/Head.astro';
 import Pic from '../components/Pic.astro';
 import { pages } from '../lib/site';
-import { line, whole } from '../lib/text';
+import { line, plain } from '../lib/text';
 import { rows } from '../lib/dated';
 const p = pages.clinics;
 const W = 'pages.json: clinics';
@@ -18,20 +18,20 @@ const clinics = await rows('clinic');
   <Head title={p.title} lede={p.lede} where={W} />
   <section class="band band--paper" aria-labelledby="clinics-title">
     <div class="grid rows-gap">
-      <Pic figure="photo photo--43 edge-l5 r1 first-on-phone" src="/photos/kids-arms-up-clinic.webp" alt={p.photoAlt} sizes="(min-width: 1100px) 46vw, 100vw" />
+      <Pic figure="photo photo--43 edge-l5 r1 first-on-phone" src="/photos/kids-arms-up-clinic.webp" alt={p.photoAlt} sizes="(min-width: 1024px) 54vw, 100vw" />
       <div class="c7-12 r1 mid-a prose">
         <h2 id="clinics-title" class="h3">{p.heading}</h2>
         <p set:html={line(p.text, W)} />
         {clinics.length > 0 && (
           <div data-dated>
             <h3 class="h4">{p.calendarHeading}</h3>
-            <ul class="ruled dated">{clinics.map((r) => <li data-until={r.until} set:html={whole(r.label)} />)}</ul>
+            <ul class="ruled dated">{clinics.map((r) => <li data-until={r.until} set:html={plain(r.label, W)} />)}</ul>
           </div>
         )}
       </div>
     </div>
   </section>
-  <section class="band band--sky" aria-labelledby="schedule-title">
+  <section class="band band--paper band--same" aria-labelledby="schedule-title">
     <div class="grid rows-gap">
       <h2 id="schedule-title" class="h2 h2--long c1-9 r1">{p.scheduleHeading}</h2>
       <div class="c1-7 r2">

@@ -1,21 +1,23 @@
 ---
 // The class gift voucher, at the Wix store's old address. The product's words
-// and price, and Purchase a voucher to this same product on bikestogether.org,
-// where the store's checkout still works. No cart here (HANDOFF.md).
+// and price, beside a class at work, and Purchase a voucher (the solid button:
+// pink is only for the plus and Donate) to this same product on
+// bikestogether.org, where the store's checkout still works. No cart here
+// (HANDOFF.md).
 import Base from '../../layouts/Base.astro';
 import Head from '../../components/Head.astro';
 import { pages, site } from '../../lib/site';
-import { line, whole } from '../../lib/text';
+import { line, plain } from '../../lib/text';
 import { fixedLink } from '../../lib/links';
 const p = pages.voucher;
 const W = 'pages.json: voucher';
 const buy = fixedLink('voucher', '/product-page/4-part-bicycle-mechanics-gift');
 ---
 <Base title={p.title} description={p.description}>
-  <Head title={p.title} kicker={p.kicker} lede={p.lede} photo="/photos/class-student-through-wheel.webp" alt={p.photoAlt} where={W}>
+  <Head title={p.title} kicker={p.kicker} lede={p.lede} photo="/photos/juan-hub-lesson.webp" alt={p.photoAlt} where={W}>
     <p class="price">{p.price}</p>
-    <p class="actions"><a class="btn btn--donate" href={buy} data-fixed="voucher">{p.buy}</a></p>
-    <p set:html={whole(p.dates)} />
+    <p class="actions"><a class="btn btn--solid" href={buy} data-fixed="voucher">{p.buy}</a></p>
+    <p set:html={plain(p.dates, W)} />
     <p>{p.location}</p>
   </Head>
   <section class="band band--paper" aria-labelledby="schedule-title">

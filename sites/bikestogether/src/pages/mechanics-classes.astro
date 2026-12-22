@@ -1,14 +1,14 @@
 ---
-// Mechanics Classes: a portrait photo head with the year's notice; the
-// curriculum as a numbered ruled list beside "What will I learn?"; a full-bleed
-// class photo; logistics and scholarships on black; Emily's words as a block of
-// type with no photo beside them; and the other questions as ruled rows, each
-// question beside its answer.
+// Mechanics Classes: a portrait photo head with the year's notice, set as type;
+// the curriculum as a numbered ruled list beside "What will I learn?"; a
+// full-bleed class photo; logistics and scholarships on black, and Emily's
+// words on the same black as a block of type with no photo beside them; and the
+// other questions on paper as ruled rows, each question beside its answer.
 import Base from '../layouts/Base.astro';
 import Head from '../components/Head.astro';
 import Pic from '../components/Pic.astro';
 import { pages, programs } from '../lib/site';
-import { line, whole } from '../lib/text';
+import { line, plain } from '../lib/text';
 import { rows } from '../lib/dated';
 const p = pages.mechanics;
 const W = 'pages.json: mechanics';
@@ -16,16 +16,16 @@ const dates = await rows('class');
 ---
 <Base title={p.title} description={p.description}>
   <Head title={p.title} lede={p.lede} photo="/photos/instructor-with-student.webp" alt={p.photoAlt} pos="50% 30%" where={W}>
-    <div class="notice notice--night" id="upcoming">
+    <div class="notice" id="upcoming">
       <h2 class="h4">{p.upcomingHeading}</h2>
       {dates.length > 0 && (
         <div data-dated>
           <p>{p.datesHeading}</p>
-          <ul class="ruled dated">{dates.map((r) => <li data-until={r.until} set:html={whole(r.label)} />)}</ul>
+          <ul class="ruled dated">{dates.map((r) => <li data-until={r.until} set:html={plain(r.label, W)} />)}</ul>
           <p class="small">{p.datesNote}</p>
         </div>
       )}
-      {programs.classesNotice.show && <p><strong>{programs.classesNotice.text}</strong> {programs.classesNotice.after}</p>}
+      {programs.classesNotice.show && <p><strong set:html={plain(programs.classesNotice.text, 'programs.json')} /> <Fragment set:html={plain(programs.classesNotice.after, 'programs.json')} /></p>}
       <p><a class="link" href="/product-page/4-part-bicycle-mechanics-gift">{pages.learn.voucher}</a></p>
     </div>
   </Head>
@@ -44,7 +44,7 @@ const dates = await rows('class');
   </section>
 
   <section class="band band--night band--flush" aria-labelledby="logistics-title">
-    <Pic figure="photo photo--band" src="/photos/class-around-stand-home.webp" alt={p.studentAlt} sizes="100vw" pos="50% 40%" />
+    <Pic figure="photo photo--band" src="/photos/class-around-stand-home.webp" alt={p.studentAlt} sizes="(min-width: 1024px) 100vw, 120vw" pos="50% 40%" />
     <div class="grid rows-gap band__after">
       <div class="c1-7 r1">
         <h2 id="logistics-title" class="h3">{p.logisticsHeading}</h2>
@@ -57,7 +57,7 @@ const dates = await rows('class');
     </div>
   </section>
 
-  <section class="band band--sky" aria-label="A participant's words">
+  <section class="band band--night band--same" aria-label="A participant's words">
     <div class="grid">
       <blockquote class="quote c1-10">
         <p>“{p.quote}”</p>

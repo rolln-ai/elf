@@ -21,12 +21,12 @@ const notes: Record<string, string[]> = {
       <ul class="sum">
         {p.rows.map((r) => (
           <li class="sum__row">
-            <h2 class="h3"><a href={r.href}><span class="plus" aria-hidden="true">+</span> {r.heading}</a></h2>
+            <h2 class="h3"><a href={r.href}>{r.heading}</a></h2>
             <div><p>{r.text}</p>{(notes[r.href] ?? []).map((n) => <p><strong>{n}</strong></p>)}</div>
           </li>
         ))}
         <li class="sum__row">
-          <h2 class="h3"><a href="/product-page/4-part-bicycle-mechanics-gift"><span class="plus" aria-hidden="true">+</span> {p.voucher}</a></h2>
+          <h2 class="h3"><a href="/product-page/4-part-bicycle-mechanics-gift">{p.voucher}</a></h2>
           <div><p>{pages.voucher.lede}</p></div>
         </li>
       </ul>

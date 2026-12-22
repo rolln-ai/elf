@@ -7,11 +7,19 @@
 // the "reopens" lines (until the reopening, January 20, 2027), Quick Repairs at
 // the temporary space and the drop-off weeks on /move and /donate-a-bike, and
 // the New Hub Club notice on /donate and /move (until December 31, 2026). The
-// build already leaves out rows that had ended when it ran.
+// build already leaves out rows that had ended when it ran. The reopening date
+// is read from the one setting the site uses (site.json, move.reopens), and the
+// day after it is checked on every page, with /contact, the footer, /move, and
+// /donate-a-bike in detail.
 //   node scripts/check-dates.mjs [base-url]
 import fs from 'node:fs';
 import { input, launch } from './lib/browser.mjs';
-const { base } = input([390]);
+const { base, paths } = input([390]);
+const site = JSON.parse(fs.readFileSync('src/content/settings/site.json', 'utf8'));
+const REOPENS = site.move.reopens;
+const after = new Date(`${REOPENS}T12:00:00Z`); after.setUTCDate(after.getUTCDate() + 1);
+const NEXT = after.toISOString().slice(0, 10);
+const hasHours = site.hours.rows.length > 0;
 let bad = 0, n = 0;
 const check = (ok, what) => { n++; if (ok) console.log('ok   ' + what); else { bad++; console.log('FAIL ' + what); } };
 const browser = await launch();
@@ -23,7 +31,7 @@ const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Denver' }).f
 const before = (stamp) => today < stamp.slice(0, 10);
 
 // The move line: on every page until the reopening, then gone (Denver time).
-for (const [date, want] of [['2027-01-20T23:58', true], ['2027-01-21T00:01', false]]) {
+for (const [date, want] of [[`${REOPENS}T23:58`, true], [`${NEXT}T00:01`, false]]) {
   for (const p of ['/', '/about', '/services', '/contact']) {
     await at(p, date);
     const line = await shows('.move-line');
@@ -55,10 +63,35 @@ if (before('2027-01-15')) {
     for (const [date, want] of [['2027-01-08T15:59', 2], ['2027-01-08T16:01', 1], ['2027-01-15T16:01', 0]]) {
       await at(p, date);
       const rows = (await shows('[data-dated] li')).filter((r) => /^Jan /.test(r));
-      const lists = await page.evaluate(() => [...document.querySelectorAll('.offer[data-dated], .panel[data-dated]')].filter((l) => l.getClientRects().length > 0 && /Jan \d/.test(l.textContent)).length);
+      const lists = await page.evaluate(() => [...document.querySelectorAll('.offer[data-dated], .drop[data-dated]')].filter((l) => l.getClientRects().length > 0 && /Jan \d/.test(l.textContent)).length);
       check(rows.length === want && (want ? lists >= 1 : lists === 0), `${p} on ${date}: ${want} drop-off week(s) show${want ? '' : ', and the list is gone'}`);
     }
   }
+}
+// The day after the reopening, on every page: no move line and no reopening line.
+for (const p of paths) {
+  await at(p, NEXT);
+  const left = [...await shows('.move-line'), ...await shows('.reopen')];
+  check(!left.length, `${p} on ${NEXT}: no move line and no reopening line${left.length ? ` (saw: ${left.join(' | ')})` : ''}`);
+}
+// /contact and the footer: "hours" only when the CMS lists hours.
+for (const date of [`${REOPENS}T12:00`, NEXT]) {
+  await at('/contact', date);
+  const heads = await shows('main h2');
+  const foot = (await shows('footer h2'))[0] ?? '';
+  check(heads.some((h) => /^Hours$/i.test(h)) === hasHours && /hours/i.test(foot) === hasHours, `/contact on ${date}: ${hasHours ? 'the Hours heading and "hours" in the footer heading show with the hours' : 'no Hours heading, and the footer heading reads "Location and contact" (no hours in the CMS)'} (footer: ${foot})`);
+}
+// /move after the reopening: the closure's logistics and its stand-in line are gone; the campaign stays.
+await at('/move', NEXT);
+{
+  const h2s = await shows('main h2');
+  check(!(await shows('#repairs-none')).length && !h2s.some((h) => /Move Logistics/i.test(h)) && !(await shows('main h3')).some((h) => /Limited Offerings/i.test(h)) && (await shows('#campaign h2')).length >= 1 && !(await shows('main')).some((t) => /we've reopened/i.test(t)), `/move on ${NEXT}: Move Logistics, the limited offerings, and their stand-in line are gone; the campaign stays, and no "we've reopened" line is added`);
+}
+// /donate-a-bike always says where to bring a bike.
+for (const date of [`${REOPENS}T12:00`, NEXT, '2027-06-01']) {
+  await at('/donate-a-bike', date);
+  const where = await shows('#drop-off .lede');
+  check(where.some((t) => /2617 W Holden Pl/.test(t)) && where.some((t) => /Drop off any bike/.test(t)), `/donate-a-bike on ${date}: where to bring a bike shows (${where.join(' | ')})`);
 }
 // The New Hub Club: never featured after December 31, 2026.
 for (const p of ['/donate', '/move']) {
@@ -69,7 +102,7 @@ for (const p of ['/donate', '/move']) {
   }
 }
 // The browser's own clock, with no ?date=: Denver time decides, not the visitor's (Tokyo here).
-for (const [utc, want, what] of [['2027-01-21T05:00:00Z', true, 'January 20, 10 pm in Denver (January 21 in Tokyo)'], ['2027-01-21T07:30:00Z', false, 'January 21, 12:30 am in Denver']]) {
+for (const [utc, want, what] of [[`${NEXT}T05:00:00Z`, true, 'the reopening day, 10 pm in Denver (the next day in Tokyo)'], [`${NEXT}T07:30:00Z`, false, 'the day after the reopening, 12:30 am in Denver']]) {
   const c = await browser.newContext({ viewport: { width: 1280, height: 900 }, timezoneId: 'Asia/Tokyo' });
   const p = await c.newPage();
   await p.clock.install({ time: new Date(utc) });
@@ -132,5 +165,5 @@ for (const width of [320, 390, 768, 1023]) {
   await plain.close();
 }
 await browser.close();
-console.log(bad ? `check-dates: ${bad} problem(s) in ${n} checks` : `check-dates: ${n} checks pass. The move line, Quick Repairs, the drop-off weeks, and the New Hub Club leave the page by Denver time with no rebuild, ?date= works on the preview hosts only, and the menu opens, closes on Escape and on a click outside, returns focus, and works with no JavaScript.`);
+console.log(bad ? `check-dates: ${bad} problem(s) in ${n} checks` : `check-dates: ${n} checks pass. The move line (on every page), the closure on /move, the hours wording on /contact and in the footer, Quick Repairs, the drop-off weeks, and the New Hub Club leave the page by Denver time with no rebuild, ?date= works on the preview hosts only, and the menu opens, closes on Escape and on a click outside, returns focus, and works with no JavaScript.`);
 process.exit(bad ? 1 : 0);

@@ -1,7 +1,8 @@
 ---
 // The concept's footer on black: location, contact, and hours (the address,
-// phone, and email as /contact gives them, src/lib/legal.ts), the reopening
-// line in sun yellow until the shop reopens, the old site's three menus in its
+// phone, and email as /contact gives them, src/lib/legal.ts), the hours once
+// staff post them (until then the heading leaves out "and hours", and the
+// reopening line shows in sun yellow until the shop reopens), the old site's three menus in its
 // own words, the newsletter as a link to the form on Bikes Together's own site,
 // Instagram and Facebook, the badge, and the preview note.
 import { getImage } from 'astro:assets';
@@ -18,7 +19,7 @@ const { home = false } = Astro.props as { home?: boolean };
 <footer class="band band--night foot">
   <div class="grid">
     <div class="foot__visit">
-      <h2 class="h4">{site.footer.heading}</h2>
+      <h2 class="h4">{site.hours.rows.length ? site.footer.heading : site.footer.headingWithoutHours}</h2>
       <address>
         <span data-legal="name">{site.name}</span><br />
         <span data-legal="street">{site.address.street}</span><br />

@@ -1,9 +1,13 @@
 ---
-// Staff + Board: its own layout, not a card grid. Staff on black as ruled rows
-// in two columns, a portrait beside each name where the person has one of their
-// own (the scene photos on the old tiles stay off: photos.md), then the board
-// on paper as a plain three-column list. One drawn plus, at the seam the
-// page's title names: Staff + Board.
+// Staff + Board: its own layout, not a card grid. A short block of type on
+// black (the archive has no photo of the whole staff); the three directors
+// first, four columns each, with the largest square their portraits allow
+// (Bikes Together's own files for two of them are 215 px); then everyone else on staff as
+// one list, each name on the same line, with the person's own portrait at one
+// fixed size in its own column, or a plain gap where the staff page has none
+// (the scene photos on the old tiles stay off: photos.md); then the board on
+// paper as a plain three-column list. One drawn plus, at the seam the page's
+// title names: Staff + Board.
 import Base from '../layouts/Base.astro';
 import Head from '../components/Head.astro';
 import Joint from '../components/Joint.astro';
@@ -12,22 +16,37 @@ import { pages } from '../lib/site';
 import { picture } from '../lib/photos';
 const p = pages.staff;
 const people = (await getCollection('people')).map((e) => e.data).sort((a, b) => a.order - b.order);
-const staff = await Promise.all(people.filter((x) => x.group === 'staff').map(async (x) => ({ ...x, img: x.photo ? await picture({ src: x.photo, alt: x.photoAlt ?? '', sizes: '150px', max: 300 }) : '' })));
+const staffAll = people.filter((x) => x.group === 'staff');
+// The directors, as the staff page lists them first: Executive, Service, and Programs.
+const isLead = (x: { role: string }) => /Director$/.test(x.role);
+const leads = await Promise.all(staffAll.filter(isLead).map(async (x) => ({ ...x, img: x.photo ? await picture({ src: x.photo, alt: x.photoAlt ?? '', sizes: '215px', max: 430 }) : '' })));
+const staff = await Promise.all(staffAll.filter((x) => !isLead(x)).map(async (x) => ({ ...x, img: x.photo ? await picture({ src: x.photo, alt: x.photoAlt ?? '', sizes: '(min-width: 1024px) 200px, 120px', max: 400 }) : '' })));
 const board = people.filter((x) => x.group === 'board');
 // A role like "Mechanic/Instructor" may break after its slash on a narrow phone.
+const role = (r: string) => r.split('/');
 ---
 <Base title={p.title} description={p.description}>
   <Head title={p.title} where="pages.json: staff" />
   <section class="band band--night band--same" aria-labelledby="staff-title">
     <div class="grid rows-gap">
       <h2 id="staff-title" class="h2 c1-10">{p.staffHeading}</h2>
+      <ul class="leads c1-12">
+        {leads.map((x) => (
+          <li class="lead">
+            {x.img && <Fragment set:html={x.img} />}
+            <h3 class="person__name">{x.name}</h3>
+            <p>{role(x.role).map((part, i) => <Fragment>{i > 0 && <Fragment>/<wbr /></Fragment>}{part}</Fragment>)}{x.pronouns && <Fragment> <span class="pronouns">({x.pronouns})</span></Fragment>}</p>
+            {x.email && <p><a href={`mailto:${x.email}`}>{x.email}</a></p>}
+          </li>
+        ))}
+      </ul>
       <ul class="people c1-12">
         {staff.map((x) => (
-          <li class:list={['person', !x.img && 'person--bare']}>
-            {x.img && <Fragment set:html={x.img} />}
+          <li class="person">
+            <div class="person__photo">{x.img && <Fragment set:html={x.img} />}</div>
             <div>
               <h3 class="person__name">{x.name}</h3>
-              <p>{x.role.split('/').map((part, i) => <Fragment>{i > 0 && <Fragment>/<wbr /></Fragment>}{part}</Fragment>)}{x.pronouns && <Fragment> <span class="pronouns">({x.pronouns})</span></Fragment>}</p>
+              <p>{role(x.role).map((part, i) => <Fragment>{i > 0 && <Fragment>/<wbr /></Fragment>}{part}</Fragment>)}{x.pronouns && <Fragment> <span class="pronouns">({x.pronouns})</span></Fragment>}</p>
               {x.email && <p><a href={`mailto:${x.email}`}>{x.email}</a></p>}
             </div>
           </li>
@@ -44,7 +63,7 @@ const board = people.filter((x) => x.group === 'board');
           <li class="person person--bare">
             <div>
               <h3 class="person__name">{x.name}</h3>
-              <p>{x.role.split('/').map((part, i) => <Fragment>{i > 0 && <Fragment>/<wbr /></Fragment>}{part}</Fragment>)}{x.pronouns && <Fragment> <span class="pronouns">({x.pronouns})</span></Fragment>}</p>
+              <p>{role(x.role).map((part, i) => <Fragment>{i > 0 && <Fragment>/<wbr /></Fragment>}{part}</Fragment>)}{x.pronouns && <Fragment> <span class="pronouns">({x.pronouns})</span></Fragment>}</p>
             </div>
           </li>
         ))}

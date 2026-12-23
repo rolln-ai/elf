@@ -20,7 +20,7 @@ const PHONE = ['^\\([0-9]{3}\\) [0-9]{3}-[0-9]{4}$', 'Write it like (719) 488-08
 const MAIL = ['^[A-Za-z0-9._-]+@wmmi\\.org$', 'Use an address at wmmi.org'];
 const DATE = ['^[0-9]{4}-[0-9]{2}-[0-9]{2}$', 'Write a date like 2027-02-09'];
 const PAGE = ['^(/|/[a-z0-9-]+/|/[a-z0-9-]+/[a-z0-9-]+\\.html|/[a-z0-9-]+\\.html)(#[a-z0-9-]+)?$', 'A page on this site, like /plan-your-visit/ or /education/steam-camp.html'];
-const FH = [`^https://fareharbor\\.com/wmmi/items/(${hosts.fareharborItems.join('|')})/(book/)?$`, 'One of the FareHarbor items in src/lib/link-hosts.json. A new item needs a code review.'];
+const FH = [`^https://fareharbor\\.com/(embeds/book/)?wmmi/items/(${hosts.fareharborItems.join('|')})/(calendar/)?(\\?full-items=yes&flow=(no|\\d+))?$`, 'One of the FareHarbor items in src/lib/link-hosts.json. A new item needs a code review.'];
 const ALT = 'What the photo shows, for people who cannot see it';
 
 // What some settings fields are called in the editor. Any other key is spelled out

@@ -529,7 +529,7 @@ figcaption { margin-top: .6rem; font-size: 1.0625rem; }
 /* Only bays marked .moves run it (about four per page); every other bay's beam is
    simply in place, as is the first screen's. scripts/check-motion.mjs proves it. */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
     .moves { view-timeline-name: --bay; view-timeline-axis: block; }
     @keyframes set-beam {
       from { transform: scaleX(0); }

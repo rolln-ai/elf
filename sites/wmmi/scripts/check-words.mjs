@@ -170,7 +170,7 @@ const body = (text, url, where) => { for (const line of text.split('\n')) look(l
 // The page of the old site that each file's words come from. A line not close to
 // its own page is matched against the whole crawl (WMMI says some things twice).
 const URL_OF = {
-  exhibits: (d) => (d.where === 'outdoor' ? '/plan-your-visit/outdoor-exhibits-and-historic-campus.html' : '/plan-your-visit/'),
+  exhibits: (d) => (d.place === 'outdoor' ? '/plan-your-visit/outdoor-exhibits-and-historic-campus.html' : '/plan-your-visit/'),
   people: (d) => (d.group === 'board' ? '/who-we-are/board-members.html' : '/who-we-are/team.html'),
   news: () => '/who-we-are/wmmi-news-and-notes.html',
   events: () => '/plan-your-visit/calendar-of-events.html',

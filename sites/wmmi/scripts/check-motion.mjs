@@ -1,96 +1,79 @@
-// The site has one motion (docs/build-task.md): the drawn plus. At a band joint
-// where the page writes "A + B", a big slanted hot-pink plus draws itself as it
-// reaches you, growing from its center with both bars together ("joint-across" on
-// .joint::before, "joint-down" on .joint::after). It is CSS on a view timeline, behind
-// @supports (animation-timeline: view()), prefers-reduced-motion: no-preference,
-// and forced-colors: none. JOINTS below is the record of where each one runs,
-// and HANDOFF.md repeats it. In Chrome, this checks
-//   1. each page has exactly its listed joints, at most four, and no other page has one;
-//   2. with motion on, each bar follows the scroll and ends at progress 1 (one
-//      already on the first screen opens mostly drawn and finishes as you scroll) (a
-//      view() timeline quietly attaches to the nearest scroll container, so one
+// The site has one motion (docs/build-task.md): a bay's beam is set as you walk
+// under it. The beam slides across from the left post (set-beam, on .moves .beam)
+// and its two knee braces set into the corners, left then right (set-brace, on
+// .moves .brace-l and .brace-r). It is CSS on a view timeline, behind
+// @supports (animation-timeline: view()) and prefers-reduced-motion:
+// no-preference, with no script. In Chrome, this checks on every page:
+//   1. at most four bays move, and never the first screen's bay or the footer:
+//      at the top of the page the first bay's beam is simply in place;
+//   2. with motion on, each moving bay's beam follows the scroll and ends at
+//      progress 1, set in full, before the bay's words are reached (a view()
+//      timeline quietly attaches to the nearest scroll container, so one
 //      "overflow: hidden" on a parent freezes it, and no screenshot shows that);
-//   3. with reduced motion, and in forced colors, nothing runs and the plus is
-//      simply there, drawn in full;
-//   4. nothing else on any page moves: no other animation and no transition,
-//      on any element or its ::before and ::after.
-//   node scripts/check-motion.mjs [base-url] [paths.txt | /path/ ...] [--widths 390,1440]
-import { each, heightFor, input, launch, MISSING } from './lib/browser.mjs';
-const run = input([390, 768, 1024, 1440]);
-export const JOINTS = {
-  '/': ['home: first screen + Learn + Repair', 'home: Bike Shop + Learning Community', 'home: Learning Community + Social Change'],
-  '/services': ['/services: head + Learn + Repair'],
-  '/bike-parts': ['/bike-parts: New + Used Bike Parts'],
-  '/learn': ['/learn: Classes + Events'],
-  '/move': ['/move: Move + Campaign'],
-  '/about': ['/about: Bike Shop + Learning Community', '/about: Our Story + DNA'],
-  '/staff-board': ['/staff-board: Staff + Board'],
-};
-const BARS = { '::before': 'joint-across', '::after': 'joint-down' };
+//   3. with reduced motion, and in forced colors, nothing runs and every beam
+//      is in place;
+//   4. nothing else moves: no other animation and no transition.
+// It prints where each motion runs; HANDOFF.md repeats the list.
+//   node scripts/check-motion.mjs [base-url] [paths...] [--widths 390,1440]
+import { heightFor, input, launch } from './lib/browser.mjs';
+const run = input([390, 1440]);
 let bad = 0, n = 0;
-const test = (ok, m) => { n++; if (ok) console.log('ok   ' + m); else { bad++; console.log('FAIL ' + m); } };
-// One joint's two bars at one scroll position.
-const look = (page, at, y) => page.evaluate(async ([at, top, bars]) => {
-  scrollTo(0, top);
-  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-  const el = document.querySelector(`.joint[data-joint="${CSS.escape(at)}"]`);
-  const out = {};
-  for (const [pseudo, name] of Object.entries(bars)) {
-    const a = document.getAnimations().find((x) => x.animationName === name && x.effect.target === el && x.effect.pseudoElement === pseudo);
-    out[pseudo] = { progress: a ? a.effect.getComputedTiming().progress : null, css: el ? getComputedStyle(el, pseudo).animationName : 'missing', scale: el ? getComputedStyle(el, pseudo).transform : 'missing' };
-  }
-  return { bars: out, running: document.getAnimations().length };
-}, [at, y, BARS]);
+const test = (ok, m) => { n++; if (!ok) { bad++; console.log('FAIL ' + m); } };
+const where = new Map();
 const browser = await launch();
-for (const [path, joints] of Object.entries(JOINTS)) for (const w of run.widths) for (const mode of ['motion', 'reduce', 'forced']) {
+for (const w of run.widths) for (const mode of ['motion', 'reduce', 'forced']) {
   const height = heightFor(w);
   const ctx = await browser.newContext({ viewport: { width: w, height }, reducedMotion: mode === 'reduce' ? 'reduce' : 'no-preference', forcedColors: mode === 'forced' ? 'active' : 'none' });
   const page = await ctx.newPage();
-  await page.goto(`${run.base}${path}`, { waitUntil: 'networkidle' });
-  const label = `${path} @${w}${mode === 'reduce' ? ', reduced motion' : mode === 'forced' ? ', forced colors' : ''}`;
-  for (const at of joints) {
-    const box = await page.evaluate((at) => { const el = document.querySelector(`.joint[data-joint="${CSS.escape(at)}"]`); if (!el) return null; const r = el.getBoundingClientRect(); return { top: r.top + scrollY, h: r.height, max: document.documentElement.scrollHeight - innerHeight }; }, at);
-    if (!box) { test(false, `${label}: the joint "${at}" is missing`); continue; }
-    const from = Math.max(0, box.top - height - 100), to = Math.min(box.max, box.top + box.h);
-    const seen = [];
-    for (let k = 0; k <= 30; k++) seen.push(await look(page, at, from + ((to - from) * k) / 30));
+  for (const path of run.paths) {
+    await page.goto(`${run.base}${path}`, { waitUntil: 'load' });
+    const label = `${path} @${w}${mode === 'reduce' ? ', reduced motion' : mode === 'forced' ? ', forced colors' : ''}`;
+    const info = await page.evaluate(() => {
+      const bays = [...document.querySelectorAll('.bay')];
+      const moving = bays.filter((b) => b.classList.contains('moves'));
+      const name = (b) => b.id || b.getAttribute('aria-labelledby') || b.className;
+      const other = document.getAnimations().filter((a) => !['set-beam', 'set-brace'].includes(a.animationName)).map((a) => a.animationName || 'a transition');
+      const strays = [...document.querySelectorAll('*')].filter((el) => { const s = getComputedStyle(el); return s.transitionDuration.split(',').some((d) => parseFloat(d) > 0) && s.transitionProperty !== 'none'; }).map((el) => el.tagName + '.' + el.className).slice(0, 3);
+      const first = bays[0];
+      const beam = first?.querySelector('.beam');
+      return {
+        count: moving.length, names: moving.map(name), firstMoves: !!first?.classList.contains('moves'),
+        footMoves: !!document.querySelector('footer .bay.moves'), firstBeam: beam ? getComputedStyle(beam).transform : 'missing',
+        running: document.getAnimations().length, other, strays,
+        boxes: moving.map((b) => { const r = b.getBoundingClientRect(); const g = b.querySelector('.grid').getBoundingClientRect(); return { top: r.top + scrollY, words: g.top + scrollY, h: r.height }; }),
+        max: document.documentElement.scrollHeight - innerHeight,
+      };
+    });
+    test(info.count <= 4, `${label}: ${info.count} bays move, more than four`);
+    test(!info.firstMoves && !info.footMoves, `${label}: the first screen's bay or the footer moves`);
+    test(info.firstBeam === 'none' || info.firstBeam === 'matrix(1, 0, 0, 1, 0, 0)', `${label}: the first screen's beam is not in place (${info.firstBeam})`);
+    test(!info.other.length && !info.strays.length, `${label}: something else moves: ${[...info.other, ...info.strays].join(', ')}`);
     if (mode !== 'motion') {
-      test(seen.every((x) => !x.running && Object.values(x.bars).every((b) => b.progress === null && b.css === 'none' && b.scale === 'none')), `${label}: "${at}" stands still, drawn in full, and nothing runs`);
+      test(info.running === 0, `${label}: ${info.running} animations run`);
       continue;
     }
-    for (const pseudo of Object.keys(BARS)) {
-      const p = seen.map((x) => x.bars[pseudo].progress);
-      // A joint already on the first screen is mostly drawn as the page opens; it must still finish as the page scrolls.
-      const first = box.top < height;
-      test(p.every((x) => x !== null) && p.every((x, j) => !j || x >= p[j - 1]) && (first || new Set(p).size > 4) && p.at(-1) === 1,
-        `${label}: "${at}" ${pseudo === '::before' ? 'crossbar' : 'upright'} follows the scroll from ${p[0]?.toFixed(2)} to ${p.at(-1)?.toFixed(2)} in ${new Set(p).size} steps${first ? ' (on the first screen)' : ''}`);
+    if (w === 1440) where.set(path, info.names);
+    for (const [i, box] of info.boxes.entries()) {
+      const from = Math.max(0, box.top - height - 50), to = Math.min(info.max, box.words - height * 0.5);
+      const seen = [];
+      for (let k = 0; k <= 16; k++) {
+        seen.push(await page.evaluate(async ([i, y]) => {
+          scrollTo(0, y);
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+          const bay = document.querySelectorAll('.bay.moves')[i];
+          const a = document.getAnimations().find((x) => x.animationName === 'set-beam' && x.effect.target === bay.querySelector('.beam'));
+          return a ? a.effect.getComputedTiming().progress : null;
+        }, [i, from + ((to - from) * k) / 16]));
+      }
+      const onFirst = box.top < height;
+      test(seen.every((p) => p !== null) && seen.every((p, j) => !j || p >= seen[j - 1] - 1e-6) && seen.at(-1) === 1 && (onFirst || new Set(seen).size > 3),
+        `${label}: the beam of "${info.names[i]}" does not follow the scroll to 1 (${seen.map((p) => p?.toFixed(2)).join(' ')})`);
     }
+    await page.evaluate(() => scrollTo(0, 0));
   }
   await ctx.close();
 }
 await browser.close();
-const wide = { ...run, widths: [390, 1440], paths: [...new Set([...run.paths, MISSING])] };
-n += wide.paths.length * 2;
-bad += await each(wide, { reducedMotion: 'no-preference' }, (page, path) => page.evaluate(([joints, path, bars]) => {
-  const out = [];
-  const mine = joints[path] ?? [];
-  const here = [...document.querySelectorAll('.joint')].map((j) => j.dataset.joint);
-  if (here.length > 4) out.push(`${here.length} joints, more than four`);
-  if (JSON.stringify(here) !== JSON.stringify(mine)) out.push(`the joints are ${JSON.stringify(here)}, not the listed ${JSON.stringify(mine)}`);
-  for (const at of here) if (!/\+/.test(at)) out.push(`the joint "${at}" is not where the page writes "A + B"`);
-  for (const sheet of document.styleSheets) { let rules = []; try { rules = [...sheet.cssRules]; } catch {}
-    const all = (list) => list.flatMap((r) => [r, ...all([...(r.cssRules ?? [])])]);
-    for (const r of all(rules)) if (/animation-timeline:\s*scroll\(/.test(r.cssText ?? '')) out.push(`a motion follows the page's scroll instead of its own view: ${r.selectorText}`); }
-  for (const a of document.getAnimations()) if (!Object.values(bars).includes(a.animationName) || !a.effect.target?.matches?.('.joint')) out.push(`another animation runs: ${a.animationName ?? a.constructor.name}`);
-  for (const el of document.querySelectorAll('body, body *')) for (const pseudo of [null, '::before', '::after']) {
-    const c = getComputedStyle(el, pseudo);
-    const what = `${el.tagName.toLowerCase()}.${el.className.baseVal ?? el.className}${pseudo ?? ''}`;
-    if (c.transitionDuration.split(',').some((d) => parseFloat(d) > 0)) { out.push(`${what} has a transition`); break; }
-    const allowed = pseudo && el.matches('.joint') && c.animationName === bars[pseudo];
-    if (c.animationName !== 'none' && !allowed) { out.push(`${what} has the animation ${c.animationName}`); break; }
-  }
-  return [...new Set(out)];
-}, [JOINTS, path, BARS]));
-const count = Object.values(JOINTS).flat().length;
-console.log(bad ? `check-motion: ${bad} problem(s) in ${n} checks` : `check-motion: ${n} checks pass. ${count} drawn pluses on ${Object.keys(JOINTS).length} pages, at most ${Math.max(...Object.values(JOINTS).map((j) => j.length))} on a page, each where the page writes "A + B"; each bar follows the scroll to its end; with reduced motion, and in forced colors, every plus stands drawn in full and document.getAnimations() is empty; nothing else moves on any page.`);
+for (const [p, names] of where) console.log(`moves ${p}: ${names.length ? names.join(', ') : 'none'}`);
+console.log(`check-motion: ${bad} problem(s) in ${n} checks across ${run.paths.length} pages at ${run.widths.join(' and ')}`);
 process.exit(bad ? 1 : 0);

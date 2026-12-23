@@ -1,6 +1,6 @@
 // Photo descriptions say what a photo shows: the action and the scene, never a
 // person's gender, age, or program, which a photo can't tell. Staff portraits
-// on /staff-board are the exception: each names its person as the staff page
+// on /who-we-are/team.html are the exception: each names its person as the staff page
 // does. This reads every built page's img alt, and its share card's
 // og:image:alt and twitter:image:alt, and stops the build on a gendered or
 // age word anywhere else. Part of `pnpm build`.
@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 const WORDS = /\b(wom[ae]n|m[ae]n|girls?|boys?|lad(?:y|ies)|guys?|gals?|females?|males?|gentlem[ae]n|mothers?|fathers?|moms?|dads?|sisters?|brothers?|daughters?|sons?|wives|wife|husbands?|grandm\w*|grandf\w*|kids?|child(?:ren)?|toddlers?|bab(?:y|ies)|teens?|teenagers?|young|elderly|youth|seniors?|she|her|hers|he|him|his)\b/i;
 const OUT = '.vercel/output/static';
-const EXEMPT = new Set(['/staff-board']);
+const EXEMPT = new Set(['/who-we-are/team']);
 const ALT = /<img\b[^>]*?\salt="([^"]*)"/g;
 const META = /<meta\s+(?:property|name)="(?:og|twitter):image:alt"\s+content="([^"]*)"/g;
 const unesc = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
@@ -42,5 +42,5 @@ for (const f of pages) {
   bad.push(...findings(fs.readFileSync(path.join(OUT, f), 'utf8'), page === '/' ? '/' : page.replace(/\/$/, '')));
 }
 for (const b of bad) console.error(`check-alt: ${b}`);
-console.log(bad.length ? `check-alt: ${bad.length} photo description(s) name a gender or an age. Describe the action and the scene instead (docs/photos.md).` : `check-alt: ${pages.length} pages, every photo description outside /staff-board names no gender and no age.`);
+console.log(bad.length ? `check-alt: ${bad.length} photo description(s) name a gender or an age. Describe the action and the scene instead (docs/photos.md).` : `check-alt: ${pages.length} pages, every photo description outside the Team page names no gender and no age.`);
 process.exit(bad.length ? 1 : 0);

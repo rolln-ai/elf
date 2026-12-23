@@ -31,8 +31,8 @@ assert.equal(fragments('One sentence ends here.\n\nanother starts in lower case.
 
 const bad = [];
 let n = 0;
-// Lists of whole lines (a schedule, a class list, the move's rows) are not paragraphs.
-const LINES = /^(lines|curriculum|schedule|logistics|does|benefits|nights|classes|priorities|mailing|titleLines|donations|impact)$/;
+// Lists of whole lines (bullet items, mailboxes, the prominent exhibits) are not paragraphs.
+const LINES = /^(items|emails|prominent|rows)$/;
 function lists(v, at, key = '') {
   if (Array.isArray(v)) {
     if (v.every((x) => typeof x === 'string')) { if (!LINES.test(key)) { n++; for (const x of fragments(v.join('\n\n'))) bad.push(`${at}: a sentence split into two paragraphs: ${x}`); } }

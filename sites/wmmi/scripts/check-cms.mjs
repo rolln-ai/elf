@@ -44,7 +44,7 @@ const walk = (value, fields, where) => {
     if (f.widget === 'select') {
       const allowed = new Set(f.options.map((o) => (typeof o === 'object' ? o.value : o)));
       for (const o of f.options) if (typeof (typeof o === 'object' ? o.value : o) !== 'string') say(`${where}.${f.name}: option values must be text (Decap rejects numbers)`);
-      for (const x of f.multiple ? v : [v]) if (!allowed.has(x)) say(`${where}.${f.name}: "${x}" is not one of the options`);
+      for (const x of f.multiple ? v : [v]) if (!(x === '' && f.required === false) && !allowed.has(x)) say(`${where}.${f.name}: "${x}" is not one of the options`);
     }
     if (f.pattern && typeof v === 'string' && !(v === '' && f.required === false) && !new RegExp(f.pattern[0]).test(v)) say(`${where}.${f.name}: "${v}" does not match the editor's rule`);
   }
@@ -101,8 +101,8 @@ if (bi > 0) {
 {
   const shell = out.replace(/config\.yml$/, 'index.html');
   const title = existsSync(shell) ? /<title>([^<]*)<\/title>/.exec(readFileSync(shell, 'utf8'))?.[1] : undefined;
-  if (title !== 'Bikes Together content editor') say(`the editor's title is "${title}", not "Bikes Together content editor"`);
-  if (!/bikestogether/i.test(cfg.backend?.repo ?? '')) say(`the editor's repository setting "${cfg.backend?.repo}" does not name this site`);
+  if (title !== 'WMMI content editor') say(`the editor's title is "${title}", not "WMMI content editor"`);
+  if (!/wmmi/i.test(cfg.backend?.repo ?? '')) say(`the editor's repository setting "${cfg.backend?.repo}" does not name this site`);
   const site = out.replace(/admin\/config\.yml$/, '');
   for (const f of readdirSync(site, { recursive: true }).filter((x) => /\.(html|yml|json|xml|txt|js)$/.test(x) && !String(x).startsWith('admin/decap/'))) {
     const t = readFileSync(join(site, f), 'utf8');
@@ -112,5 +112,5 @@ if (bi > 0) {
 }
 
 for (const p of problems) console.log('   ' + p);
-console.log(`check-cms: the editor is titled for Bikes Together, no other organization's name in the output, ${(cfg.collections || []).length} collections, ${files} content files, ${problems.length} problem(s)`);
+console.log(`check-cms: the editor is titled for WMMI, no other organization's name in the output, ${(cfg.collections || []).length} collections, ${files} content files, ${problems.length} problem(s)`);
 process.exit(problems.length ? 1 : 0);

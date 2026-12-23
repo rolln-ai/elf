@@ -24,6 +24,7 @@ pnpm check:browser                # all of them: check-first-screen, check-motio
                                   # check-lines, and axe
 node scripts/check-escape.mjs --browser   # builds a throwaway copy with hostile CMS entries, then runs
                                           # check-dates on it (a second build)
+node scripts/check-swaps.mjs              # builds a throwaway copy with swapped link destinations; each must fail
 ```
 
 Each browser check takes the address as its first argument (`node scripts/check-dates.mjs http://localhost:47391`), so you can serve on any port.
@@ -99,8 +100,17 @@ Editors sign in at `https://wmmi.org/admin`. Sign-in stays off on `*.elf.rolln.a
 
 Two decisions come first, because Firespring's site goes away with the domain:
 
-- **The live forms.** Contact, volunteer interest, the tour, Out-Reach, Outreach Kit, and Pumpkin Patch field trip inquiries, the board application, and the pumpkin patch survey are Firespring forms on wmmi.org. This site links to them (the list is in `link-hosts.json`, `wmmiPages`). Before the domain moves, give each a new home (a hosted form service, or FareHarbor where it already takes bookings) and change its link.
-- **The archive finding aids.** Archives, Guides, Collections & Listings links each collection's PDF at `https://wmmi.org/file_download/inline/...`. Those files live on Firespring. Download each, review it, host the ones you approve, and change the links.
+- **The live forms.** These are Firespring forms on wmmi.org, and each is linked from this site's page at the same address (`pages.json`; the list is also in `link-hosts.json`, `wmmiPages`). Before the domain moves, give each a new home (a hosted form service, or FareHarbor where it already takes bookings) and change its link:
+  - Contact: the Contact button on `/contact.html` (`pages.json`, `contact.buttons`)
+  - Volunteer interest, in two places on `/get-involved/volunteer.html`, both from the one setting (`pages.json`, `volunteer.buttons`): the "Interested in Volunteering?" button in the page head, and the same button in the Apply bay at the foot of the page. Change the setting once and both follow; the cutover check counts each.
+  - Field trip inquiry: `/education/tour-inquiry-form.html` (`form-tour`)
+  - Docent Led Out-Reach inquiry: `/education/outreach.html` (`form-outreach`)
+  - Outreach Kit inquiry: `/education/outreach-kit-inquiry-form.html` (`form-kit`)
+  - Pumpkin Patch field trip inquiry: `/education/pumpkin-patch-field-trips-inquiry-form.html` (`form-patch`)
+  - The board application: the Application Form section of `/who-we-are/board-members.html` (`board`)
+  - The pumpkin patch survey: `/pumpkin-patch-survey/` (`survey`)
+- **The archive finding aids.** Archives, Guides, Collections & Listings links 21 collection files at `https://wmmi.org/file_download/inline/...`. Those files live on Firespring. Download each, review it, host the ones you approve, and change the links.
+- **A cutover build refuses both (security review S7).** With `INDEXABLE=1`, the build stops at the first form still linking its own wmmi.org page or file still on the departing host (`src/lib/links.ts`, `contentWhy`), and `scripts/check-links.mjs` in the same mode lists every one (30 today: 9 form links and 21 finding aids). `node scripts/check-swaps.mjs` proves both. So the cutover deploy cannot go out until every item above has its new home.
 
 Then:
 
@@ -108,6 +118,13 @@ Then:
 2. Set `SITE_URL=https://wmmi.org` and `INDEXABLE=1` in Vercel, then deploy. `INDEXABLE=1` removes the noindex meta tag and the "About this preview" note. The `X-Robots-Tag: noindex, nofollow` header is set by host in `routing.json`, so wmmi.org never gets it, while `*.vercel.app` and the preview host keep it.
 3. Run `node scripts/check-redirects.mjs https://wmmi.org`. It fails any redirect that points at its own address.
 4. Submit `https://wmmi.org/sitemap-index.xml` in Google Search Console.
+
+Two edge responses come from Vercel, not from this site, and do not carry the site's headers (security review S10; Day 22 had the same):
+
+- **The HTTP upgrade.** `http://` on any host answers Vercel's 308 to `https://` with no `X-Robots-Tag`. It holds no page, and the https page it points to carries the header on the preview hosts.
+- **Blocked source maps.** `/admin/decap/decap-cms.js.map` answers 403 with `X-Robots-Tag: noindex` only (not `nofollow`), from the rule in `routing.json` that keeps the map unserved. It exposes no map.
+
+Every response the site itself makes on the preview hosts carries both directives, `noindex, nofollow`. After cutover neither edge response matters to search: wmmi.org drops the header on purpose.
 
 ## What each form, embed, outside link, and booking item became
 
@@ -118,8 +135,10 @@ On the preview hosts nothing posts a form, and nothing embeds another site: no b
 | Museum Tickets (FareHarbor item 77485, "Purchase Tickets") | A link to the item from the header on every page, at every scroll position, and from Plan Your Visit, Hours, Tours & Location, and Tickets. No FareHarbor script or lightbox. |
 | Donate (three paths: the Donate button, FareHarbor item 169719, and a Bloomerang hosted form) | Every Donate button goes to the Donate page, which puts FareHarbor item 169719 first. The Bloomerang form is never linked: its address carries a key. |
 | Membership (FareHarbor item 77488) | "Become a Member" links to the item, from Membership and the Get Involved hub. |
+
+Each booking and sign-up action is pinned to its one destination in `src/lib/link-hosts.json`, `pins` (security review S2 and S3): tickets 77485, donation 169719, membership 77488, the Reynolds House tour 477325, Homeschool Days 116855, the Winter Break STEAM Camp 582770, the lectures 213075, the Pumpkin Patch 489803, the newsletter one Emma list, and the catalogue and social links their one address or host. The editor's settings must match their pins or the build stops; page words reach them only as `site:<key>`; an event row books only through its own kind's item; and `scripts/check-links.mjs` holds every rendered label to its pin. `node scripts/check-swaps.mjs` swaps each one on a throwaway build and proves it fails. Changing a pin is a reviewed code change, not an edit.
 | The Reynolds House tour (FareHarbor item 477325) | "Farmhouse Tour: Reserve your space" links to the item, from the tours on Plan Your Visit, Hours, Tours & Location, and Tickets, the home page's campus bay, and the Farmhouse Tours row on Outdoor Exhibits & Historic Campus. It has no page of its own on wmmi.org, so it has none here. |
-| Homeschool Days (116855), STEAM Camp (582770), and the Lecture Series (213075) | Each dated row links to its FareHarbor item. |
+| Homeschool Days (116855), STEAM Camp (582770), and the Lecture Series (213075) | Each dated row links to its FareHarbor item. The STEAM Camp item is the Winter Break camp's: "Winter Break STEAM Camp" is the STEAM page's solid button near the top and sits beside the December 2026 rows only, and both go when the last of those rows ends. The summer, Thanksgiving, and winter 2027 camps have no booking link until the museum posts one (design review D11). |
 | Pumpkin Patch tickets (489803) | "Select Your Tickets" on the Miners Pumpkin Patch page. |
 | Newsletter (the Emma signup form in the footer) | A link to https://signup.e2ma.net/signup/1986604/1923180, from the footer and the Mailing List page. Nothing posts to a list. |
 | Contact form | Contact gives the address, phone, and department emails, and links to the live form on wmmi.org. |
@@ -135,10 +154,10 @@ On the preview hosts nothing posts a form, and nothing embeds another site: no b
 | Map | "Map" links to the Google Maps address the site uses. No embedded map. |
 | Facebook, Instagram, X, LinkedIn | Footer links. |
 | Rentals (Reynolds Ranch Rentals) | Linked from Rental Facilities and Weddings. |
-| The gift shop's "View Downloadable PDF" (`file:///C:/Users/GiftShop/...`) | Left off: it points to a file on a staff computer. |
+| The gift shop's "View Downloadable PDF" (a `file:///C:/Users/...` address) | Left off: it points to a file on a staff computer. The crawl no longer keeps the address, and `scripts/lib/private-links.mjs` flags any local drive or profile path, in any scheme (security review S5). |
 | In-Reach Details' "HERE" downloads | Not linked: the files weren't in the crawl to review. |
 | Archive finding aids (`/file_download/inline/...` PDFs) | Linked on wmmi.org, never copied here (see Cutover). |
-| The private volunteer calendar (`/education/education-volunteer.html`) | 410, "private page, not rebuilt." Nothing from it is shown, quoted, or rebuilt, and it is out of the sitemap. |
+| The private volunteer calendar (`/education/education-volunteer.html`) | 410, "private page, not rebuilt." Nothing from it is shown, quoted, or rebuilt, and it is out of the sitemap. The crawl in `docs/crawl/` keeps only its routing record, and `scripts/check-guards.mjs` fails the build if any inventory keeps more (security review S1; see "The private page in git history" below). |
 
 ## Addresses
 
@@ -158,7 +177,7 @@ These are on wmmi.org now. This site keeps the museum's words as written, so it 
 
 - **Three mission statements.** The home page: "The Western Museum of Mining and Industry (WMMI) is committed to preserving and interpreting the rich mining history of Colorado and the American West." STEAM Camps: "The mission of the WMMI is to educate the public about the history and continuing contributions of mining, ranching and other supporting industries in the American West." Donations: "in its mission of educating the public about the important history of mining and industry as it pertains to the Great American West" and "our mission of educating the public about the history and continuing contributions of mining in the American West through its collection, restoration, and exhibition of artifacts related to mining and its support industries."
 - **Two Executive Directors.** Team lists "Grant Dewey Executive Director museum.manager@wmmi.org" and "Colton Manchester Executive Director director@wmmi.org" ("appointed Executive Director in 2026"). Financials says "please contact our Executive Director, Grant Dewey," and the Tribune story on Media and Press is "Mining museum names new executive director." This site shows both as the Team page does.
-- **Admission ages.** Plan Your Visit and Hours, Tours & Location: "Free Children ages 3 and under - with paid Adult." Tickets: "Free - Children under 3 with paid adult." This site uses the first.
+- **Admission ages.** Plan Your Visit and Hours, Tours & Location: "Free Children ages 3 and under - with paid Adult." Tickets: "Free - Children under 3 with paid adult." Each page here keeps its own wording (Tickets has its own row text, `visit.json`, `admission.under3.ticketsWho`), so a 3-year-old is free on one page and not clearly so on the other, as on wmmi.org. The museum should pick one.
 - **Three donation paths.** The Donate button, FareHarbor's donation item, and a Bloomerang hosted form. This site sends every Donate to the Donate page with FareHarbor first, and never links Bloomerang.
 - **"Out-Reach," "Outreach," and "Outreaches."** In-Reach Details says "In-Reach and Out-Reach activities"; the program page is "Docent Led Out-Reach Programs" at `/education/outreaches.html`; the kits are "Outreach Kits"; the inquiry page is `/education/outreach.html`. This site keeps each page's own naming.
 - **Hours on one page.** The regular hours, "open Monday – Saturday, 9am – 4pm," appear only in Featured Exhibits' text, and Hours, Tours & Location gives no hours. This site shows them on the hours line on every page and on Hours, Tours & Location.
@@ -192,19 +211,19 @@ These are on wmmi.org now. This site keeps the museum's words as written, so it 
 This is Opus's "Post & Beam" concept (`concepts/opus/README.md`), built out, with Fable's Marcellus SC (`concepts/fable/README.md`) as its only display face.
 
 - **The frame (from Opus).** WMMI's machines run under the heavy timber frame of the machine hall; the trusses, posts, and knee braces fill the museum's own photos. So every page is that frame: two posts run the length of the page on the grid's outer lines, every section is one bay under its own beam, and two short knee braces tie each beam to its posts. Each bay sits on a solid ground, and photos sit inside the bays, never as a bright band under the dark first screen.
-- **Type (Marcellus SC from Fable, set big).** Marcellus SC is the closest face to the logo's flared small-caps wordmark, so the headings are set the way the logo is. As Fable set its phrase heads, each big heading's size comes from the grid's width divided by its longest word, so the longest word fills the grid and no word ever breaks: about 90 px for the home headline at 1440, up to 208 px for a short head. Long heads (more than five words) use a lower cap, so a sentence never towers. Archivo is the text face, at 18 px on phones and 20 px on desktop, on one measure of about 70 characters; its roots are the American grotesques of the late 1800s, the years of the 1895 Corliss engine. Both are self-hosted.
+- **Type (Marcellus SC from Fable, set big).** Marcellus SC is the closest face to the logo's flared small-caps wordmark, so the headings are set the way the logo is. As Fable set its phrase heads, each big heading's size comes from the grid's width divided by its longest word, so the longest word fills the grid and no word ever breaks, a hyphenated word included. Two caps (`src/lib/fit.ts`, design review D1 and D3): a head that sets in one or two lines at 1440 keeps the 13rem cap (208 px), and one that takes three or more steps down to 7.5rem (120 px), as does every head over working content (the admission table, Special Considerations, Hours, event lists, forms, and the price and membership lists). A page title is big only when it sets in one line, and holds its line breaks from 700 px up. Pages of one kind open at one cap: the four inquiry forms, and the Get Involved pages. No big head runs past twelve words; a sentence the museum set as a head is now a lede under a short head of the museum's own words. The home page's bay heads stay big; they are the blend. The home headline is sized to the screen's height as well as its width, so a child's face in the lead photo is in the first screen on a 1280 by 720 laptop. Archivo is the text face, at 18 px on phones and 20 px on desktop, on one measure of about 70 characters, with one lede size at each width (21 px, and 22 px from 1100 px up) and notes and lists at the body size (design review D19); its roots are the American grotesques of the late 1800s, the years of the 1895 Corliss engine. Both are self-hosted.
 - **Color.** Only the museum's own colors: logo black for the first screen and footer, cream, maroon, white, and deep maroon for the bays in turn, and the timber (copper on light grounds, cream on dark). Each bay sets its own roles (text, accent, timber, action, focus), so each color has one job. `scripts/contrast.mjs` holds every pair and fails the build under 4.5:1 for text or 3:1 for UI, and `scripts/check-modes.mjs` checks simulated color vision, forced colors, and more contrast.
-- **Layout.** One frame and one twelve-column grid on every page (`scripts/check-edges.mjs`). The home page leads with the headline across the grid, then the lead photo on columns 1 to 8 with its words on 9 to 12. Inner pages open with their title in big Marcellus on black, then bays of their own: the admission table, one bay per machine on the campus page, the education programs, the membership levels, the team (one bay per person), and the rental spaces. The phone menu is a `<details>`, so it works with no script, and Escape closes it and returns focus to Menu.
+- **Layout.** One frame and one twelve-column grid on every page (`scripts/check-edges.mjs`). The home page leads with the headline across the grid, then the lead photo on columns 1 to 8 with its words on 9 to 12. Inner pages open with their title in big Marcellus on black, then bays of their own: the admission table, one bay per machine on the campus page, the education programs, the membership levels, the team (one bay per person), and the rental spaces. Under 1100 px everything stacks in source order: a bay's head first, then each photo above its own words (D8). Menu shows at every width (D9): right after the badge on phones, and right after the four links on desktop, so all seven sections, Contact, and the phone are one tap away everywhere. It is a `<details>`, so it works with no script, and Escape closes it and returns focus to Menu. No equal tile grids: Rentals is six ruled rows with its two strongest photos larger, and Volunteer is a plain list of the six areas beside one photo of the grounds crew.
 - **Motion.** One motion, from Opus: as you walk under a bay, its beam slides across from the left post and its two knee braces set into the corners, left then right. It is CSS on a view timeline, with no script, and it runs only where the browser supports scroll-driven animation, motion isn't reduced, and colors aren't forced. Otherwise every beam is simply in place. The first screen's beam is always in place. It runs in at most four bays a page, never the first screen or the footer:
   - `/` and `/welcome.html`: exhibits, education, campus, support
-  - `/contact.html`: visit, emails
+  - `/contact.html`: emails, visit
   - `/education/`: field-trips, in-reach, out-reach
   - Homeschool Days: curriculum, dates
   - In-Reach Details: docent-led, details, teacher-led
   - Out-Reach (outreaches): docent-led, outreach-kits
   - Patch Field Trips: small-groups
   - School Trips: tour
-  - STEAM Camps: dear-camper, policies, camp-options
+  - STEAM Camps: dear-camper (the letter and its four policy parts, one bay), camp-options
   - Tour Inquiry: before-you-arrive
   - `/get-involved/`: membership, volunteer, legacy-gifts
   - Donations: donate-financially, sponsor
@@ -241,27 +260,47 @@ This is Opus's "Post & Beam" concept (`concepts/opus/README.md`), built out, wit
 ## Judgment calls
 
 - **Home:** `/` and `/welcome.html` both stay, with one canonical (`/`), so neither old link takes a hop.
-- **The headline** is option 5, "Our rich, western history comes to life with interactive exhibits, knowledgeable and entertaining docents, Gold Panning and more.", set at 90 px at 1440. At 1440 by 900, 46% of the lead photo shows; at 1440 by 1110, 86% (`scripts/check-first-screen.mjs`).
+- **The headline** is option 5, "Our rich, western history comes to life with interactive exhibits, knowledgeable and entertaining docents, Gold Panning and more." Its size follows the screen's height as well as its width (design review D2), and the lead photo is recropped (`docent-kids-hall-crop`, from `scripts/photos.mjs`) so the children's faces sit in its top third. `scripts/check-first-screen.mjs` prints, and requires a child's face whole in view at the first three:
+  - 1440 by 900: 72.5 px in 4 lines, 60% of the lead photo showing, 1 of 2 children's faces in view
+  - 1366 by 768: 53.4 px in 3 lines, 62% showing, 1 face in view
+  - 1280 by 720: 46.4 px in 3 lines, 62% showing, 1 face in view
+  - 1440 by 1110: 90 px in 5 lines, 71% showing, both faces in view, and the words beside the photo whole
 - **Calendar events:** upcoming event addresses 301 to the calendar rather than each getting a page, because the calendar's rows carry everything the event pages say. Past ones are 410.
 - **Calendar year:** the rows are entered as 2027, matching their weekdays (Suggested edits).
 - **Birthday Parties** 301s to Rental Facilities: the live page has no words of its own to rebuild.
 - **Western Saloon Night** is 410 rather than a past event: it advertises 2024, and there is nothing current to show.
 - **The pumpkin patch survey** stays as a page that links to the live survey, at its old address.
 - **The Reynolds House tour** has no page of its own on wmmi.org, so its text and booking link stay where the site has them (tours on Plan Your Visit, Hours, Tours & Location, and Tickets, and the Farmhouse Tours row on the campus page).
-- **Long headings** (more than five words) use a lower size cap than short ones, so a sentence-long head stays readable while one-word heads fill the grid.
-- **The home footer** shows only the menu group headings, to keep the home page under its word budget; inner pages show the full menus.
+- **Two caps by line count** (D1, D3) replace the old five-word rule; see Brand rationale. On every inner page at 1440 by 900 the title's bottom edge is at y=560 or higher and the lede and first action are whole in the first screen. At 1280 by 720 the title rule holds, and a line of the lede and the top of the head's button must show: a whole lede and a whole button beside a photo do not fit there without shrinking the museum's words or the title below 7.5rem, so the check asks for a start, not the whole (`scripts/check-first-screen.mjs`).
+- **Plan Your Visit at 1440 by 900:** the hours start at y=638, the admission table at y=1961 (2.2 screens; the check allows up to 1980, "about two screens"), and Purchase Tickets at y=2051. The head photo came off the page and the holiday list became one compact list to get there; the last 160 px would mean shrinking the hours or the museum's text.
+- **Five ledes split at their first sentence** (Membership, Archives, PPLD, Research, and Out-Reach Programs) so the button follows the first sentence and shares the first screen with the title; Notes for Researchers sets its three long paragraphs in two columns from 1100 px up for the same reason. `docs/copy-changes.md` lists them.
+- **Under 3 on Tickets** has its own row, "Children under 3 with paid adult" (D5); the other pages keep "Children ages 3 and under, with paid Adult." The conflict stays in Suggested edits for the museum.
+- **Booking links come from each event's kind** (D11, S2). Only the Winter Break STEAM Camp has a posted booking item, so only its rows and the STEAM page's button carry it.
+- **Share cards** name the part of the site in their cream band (D20): Plan Your Visit, Education, Exhibits and Historic Campus, Get Involved, Events & Venue Rentals, Featured Exhibit, and Research. The default card keeps the logo alone, since the logo names the museum. Eight cards, not one per page, so a new page needs no new image.
+- **One title suffix** (D20): a title's old suffix after " | " gives way to "| Western Museum of Mining & Industry", once.
+- **Education compositions** (D22): Homeschool Days takes its own photo (the surveying group), and the /education/ head takes the buoyancy photo the education share card uses, so no photo shows twice on the page. On the home page the education photo moved to the right.
+- **The footer** shows only the menu group headings on the home page (its word budget) and on phones on every page (D20), where Menu holds the full list; inner pages from 700 px up show the full menus.
 - **Holidays** appear in Holiday Hours only, not again as calendar rows.
 - **The in-reach photo** (a child with minerals) uses Fable's copy, with the handwritten first-name tag blurred the same way.
 - **New photos.** Nine of the museum's own photos were fetched from its uploads on `cdn.firespring.com`, one at a time: the Blacksmith Shop, the Ore House, the outdoor event space, and six team portraits.
-- **Team portraits** show at their own shape, at most 300 px wide, because the files are small; none is enlarged past its file (`scripts/check-sizes.mjs`).
+- **Team portraits** show at their own shape, at most 300 px wide (the files are 350 to 400 px), and `scripts/check-sizes.mjs` measures the drawn width on the page (D15).
 - **One measure.** Running text is held to about 70 characters a line everywhere (`scripts/check-headings.mjs` fails a line over 80), and every heading has its words right under it.
 - **Phone header.** Below 440 px the header sits 12 px from the screen edge (8 px below 360), not on the column line, so the badge, Donate, Museum Tickets, and Menu fit on one row down to 320 px at 17 px type, each at least 48 px tall. Below 400 px "Museum Tickets" takes two lines inside its button.
-- **Inline links.** Links inside sentences stay inline, so they never push lines apart; phone and email links get a 48 px tap area from padding that doesn't move the text.
+- **Inline links.** Links inside sentences stay inline, so they never push lines apart; phone and email links get a 48 px tap area from padding that doesn't move the text. A link that ends its sentence after a comma or colon as the sentence's only action ("...for the museum, WMMI Museum Tickets.") goes on its own line with a full 48 px tap area (`src/lib/text.ts`, D18).
 - **Media and Press links** must go to a host in `link-hosts.json`, like every other link, and an outlet link off that list stops the build (`scripts/check-escape.mjs` proves it).
-- **`scripts/lib/private-links.mjs`** is Day 22's version, a superset of the earlier ones.
+- **`scripts/lib/private-links.mjs`** is Day 22's version, a superset of the earlier ones, plus Day 23's share and widget parameters by name (Instagram's `stkn`, `igsh`, `si`, the reCAPTCHA frame's `bft` and `cb`) and local drive or profile paths inside any scheme (security review S4 and S5).
+- **Dependencies (S6).** `pnpm-workspace.yaml` moves SVGO from css-select 6 to css-select 7, which brings domutils 4.1.2 in place of 3.2.2. SVGO imports only `is`, `selectAll`, and `selectOne`, and `scripts/check-svgo.mjs` (in the build) proves selectors still match. A frozen install and `pnpm audit` report no known vulnerabilities, and the full build passes. Keep SVG out of editor uploads all the same (`scripts/check-uploads.mjs` refuses it).
+- **Prices (S9)** are dollar amounts ("$14", "$12.50") or "Free"; anything else stops the build (`src/lib/prices.ts`), and the editor's price fields carry the same pattern.
+- **Calls (S8).** Every call to the museum fills from the one phone setting, and `scripts/check-calls.mjs` checks each by its place: the footer and the menu on every page, Contact, the visit bays, and every `{phone}` in the museum's words, one for one. It proves itself first by taking a single call out of a page.
+- **The release record (S11).** Vercel leaves `gitDirty` out of a prebuilt deploy's record, so `scripts/release.mjs` reports the remote flag as "unknown" when it is absent and keeps the local clean-tree result beside it, in `.vercel/release.json` and in its output.
+
+### The private page in git history
+
+The first crawl of wmmi.org (commit `c03b3626`) kept the private volunteer calendar's text, links, and form details, and that commit is in the pushed site, build, and concept branches. Commit `90be9fd4` removed them from `docs/crawl/` and taught both crawl passes to skip the page and anything under it; the Day 23 guard (`scripts/lib/private-crawl.mjs`, run by `scripts/check-guards.mjs`) now fails the build if any inventory keeps more than the routing record. The history was not rewritten, as the brief asked: the branch will be squash-merged, so `main` never carries the old commit. Haydn decides whether to delete or rewrite the pushed day branches that still hold it.
 
 ## Maintain it
 
 - Dependencies: Astro 7, the Vercel adapter, and Decap CMS, vendored in `public/admin/` (`scripts/check-vendor.mjs` keeps it matching the release). Update Astro with `pnpm up astro @astrojs/vercel` and run `pnpm build` plus the browser checks.
-- The share cards (`public/og-*.jpg`) come from `node scripts/og.mjs`, and the icons from `node scripts/icons.mjs`.
+- The share cards (`public/og-*.jpg`) come from `node scripts/og.mjs` (it uses Chrome to set the band's name in Marcellus SC), and the icons from `node scripts/icons.mjs`.
+- After a change to `src/lib/links.ts`, `src/lib/link-hosts.json`, or the content schema, run `node scripts/check-swaps.mjs`: it builds a throwaway copy two dozen times with swapped, missing, and malformed destinations, and a cutover build, and each must fail.
 - If a check fails after an edit, its message says what to change. Most are words that don't match the crawl, a link the rules don't allow, or a dated row with a bad date.

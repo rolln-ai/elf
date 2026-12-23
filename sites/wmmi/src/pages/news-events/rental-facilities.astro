@@ -1,6 +1,7 @@
 ---
 // Rentals: the Hay Barn first (the site's own text), then every space the page
-// names as a ruled row, its name and its line of text, with the two strongest
+// names as a ruled row, its name and its line of text (a space the museum gives no
+// text for is a name in the row, not a heading over nothing), with the two strongest
 // photos set large and named (no grid of equal tiles: design review D10), then how
 // to ask. The planner's phone and mailbox also sit under the page's first
 // paragraph (D16); the rentals website and the weddings page are text links.
@@ -26,7 +27,7 @@ const here = '/news-events/rental-facilities.html';
   <Bay ground="white" moves id="spaces" labelledby="h-spaces">
     <Big text={p.spacesHeading} id="h-spaces" />
     <ul class="ruled two-col c-1-12 space-rows">
-      {p.spaces.map((s) => <li><h3>{s.name}</h3>{s.text && <p set:html={line(s.text, W)} />}</li>)}
+      {p.spaces.map((s) => s.text ? <li><h3>{s.name}</h3><p set:html={line(s.text, W)} /></li> : <li><p class="h3 space-name">{s.name}</p></li>)}
     </ul>
     <Pic figure="ph ph-43 c-1-8" src={big[0]!.photo} alt={big[0]!.photoAlt} caption={big[0]!.name} sizes="(min-width: 1440px) 824px, (min-width: 1100px) 57vw, 92vw" />
     <Pic figure="ph ph-43 c-9-12 self-end" src={big[1]!.photo} alt={big[1]!.photoAlt} caption={big[1]!.name} sizes="(min-width: 1440px) 400px, (min-width: 1100px) 28vw, 92vw" />

@@ -27,10 +27,11 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
       const block = a.closest('p, li, dd');
       // A link on a line of its own after a lead-in (a.line, "Direct: 719-741-2790") is a target, not a word.
       // A post's dateline and an index row are rows of separate items, not sentences.
+      // A sentence's only action set on its own line after it (.own, design review D18) is a target too.
       // A button (.btn) or a link set on its own as a target (.link) is not a word, and a block of
       // links with no other words in it (a row of actions, a footer list) is not a sentence.
       const rest = block && [...block.childNodes].map((n) => (n.nodeType === 3 ? n.data : n.matches?.('a, br') ? '' : n.textContent)).join('').replace(/[\s.,;:·|]+/g, '');
-      if (block && rest && !a.matches('.btn, .link, .link-title') && !a.parentElement.matches('h2, h3, h4') && !a.closest('.kicker, .actions') && words(block) !== words(a) && !a.querySelector('svg')) {
+      if (block && rest && !a.matches('.btn, .link, .link-title') && !a.parentElement.matches('h2, h3, h4, .own') && !a.closest('.kicker, .actions') && words(block) !== words(a) && !a.querySelector('svg')) {
         links++;
         const d = getComputedStyle(a).display;
         if (d !== 'inline') out.push(`"${words(a).slice(0, 40)}" sits in a sentence but is display: ${d}`);

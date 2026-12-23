@@ -62,3 +62,23 @@ Most of the museum's photos have no description or only a page name ("Homeschool
 ## Home page
 
 To stay under about 450 visible words (`scripts/words.mjs`; 436 now), the home page shortens some sections to their first sentence: education, the Reynolds House, the campus, membership, volunteering, and the fluorescent display. Each full text is on its own page.
+
+## Day 23 fix round
+
+The design and security reviews (`docs/design-review.md`, `docs/security-review.md`) asked for these. Each keeps the museum's words; only the order, the breaks, or the format changes.
+
+| On wmmi.org | Here | Why | Where |
+| --- | --- | --- | --- |
+| The phone written "719-488-0880" in page copy, the volunteer requirements, and the events stand-in line | "(719) 488-0880", filled from the one phone setting (`{phone}` in the copy) | S8: no copy can disagree with the setting. "(719) 488-0880" is how the museum's footer writes it. The bequest language on Legacy Gifts keeps its own words. | 12 places in `pages.json`, 1 in `involved.json`, and the events fallback |
+| Tickets: "Children ages 3 and under, with paid Adult - Free" | "Children under 3 with paid adult", Free | D5: Tickets gets its own row text; the conflict with "3 and under" on the other pages stays in `HANDOFF.md`, "Suggested edits" | Tickets only |
+| The Board page's 21-word heading sentence | Head "Application Form", the sentence as its lede | D7: a sentence is not a head; the head words are the museum's link text | Board of Trustees |
+| The Archives rules' heading sentence | Head "Notes for Researchers", "There are a few general rules..." as its lede | D7 | Archives, Guides & Collections |
+| STEAM Camps: "Dear Camper and Family," as a head, then "Health Guidelines" over the refund policy, mission, and vision | Head "STEAM Camp", "Dear Camper and Family," as its lede, the four policy parts under it with their own heads | D7 and D14: one bay with a head that covers its parts | STEAM Camps |
+| One paragraph each on Membership, Archives, PPLD, Research, and Out-Reach Programs | The first sentence as its own paragraph, then the button, then the rest | D1: the first action shares the first screen with the title | Those five page heads |
+| Rentals: the planner's contact at the foot of the page only | Also under the first paragraph: "(719) 488-0880, rentals@wmmi.org" | D16 | Event & Venue Rentals |
+| Weddings: "check out our new rentals website ([Reynolds Ranch Rentals](...)) with special package prices!" | "check out our new rentals website with special package prices: Reynolds Ranch Rentals", the link on its own line | D18: a sentence's only action gets a full tap area | Weddings |
+| Campus page: the outdoor head "WMMI Campus", the same words as the title | "27 Acre Campus", the museum's own words from the page title and text | D14 | Exhibits and Historic Campus |
+| Contact: an emails head "Contact", the same as the title | No head; the emails run under the title | D14 | Contact |
+| Featured Exhibit, Out-Reach Programs, Board of Trustees: a first head that repeats the title | No head; the first bay runs under the title | D14 | Those pages |
+| Donations: "Sponsor" over "Sponsor" | One "Sponsor" | D14 | Donations |
+| Tab titles ending "\| WMMI", "\| WMMI Membership", or "\| Western Museum of Mining and Industry" | One suffix: "\| Western Museum of Mining & Industry" | D20 | Every tab title |

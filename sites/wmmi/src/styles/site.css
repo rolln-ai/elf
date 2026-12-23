@@ -374,7 +374,7 @@ figcaption { margin-top: .6rem; font-size: 1.0625rem; }
 /* A link that ends its sentence as the sentence's only action sits on its own line
    with a 48 px tap area (src/lib/text.ts, design review D18). */
 .own { display: flex; align-items: center; }
-.own a { display: inline-flex; align-items: center; min-height: 48px; }
+.own a { display: inline-flex; align-items: center; min-height: 48px; min-width: 0; overflow-wrap: anywhere; }
 /* One stack spacing inside a bay (design review D17): a head, then its text, then
    its note and button together, and the next group a stack step below. */
 .cta + .split, .cta + .stack { margin-top: 2rem; }
@@ -458,6 +458,8 @@ figcaption { margin-top: .6rem; font-size: 1.0625rem; }
 @media (min-width: 1100px) {
   .event-list:not(.compact) { columns: 2; column-gap: var(--gap); }
   .event-list:not(.compact) .event { break-inside: avoid; }
+  /* a month stays in one column, so no row sits above its month head (check-lines) */
+  .event-list:not(.compact) .event-month { break-inside: avoid-column; }
   .event-month :is(h3, h4) { break-after: avoid; }
 }
 

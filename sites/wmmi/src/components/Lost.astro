@@ -1,0 +1,22 @@
+---
+// The 404 page and the 410 page share this: the heading, then WMMI's own menus,
+// so a visitor is one tap from any page.
+import Bay from './Bay.astro';
+import Big from './Big.astro';
+import { menu, hoursLine, VISIT } from '../lib/site';
+interface Props { heading: string; text: string }
+const { heading, text } = Astro.props;
+---
+<Bay ground="black" class="lost" labelledby="page-title">
+  <Big text={heading} level={1} id="page-title" />
+  <p class="lede c-1-8">{text}</p>
+  <p class="links c-1-8"><a href="/">Home</a><a href={VISIT}>{hoursLine}</a></p>
+  <nav class="foot-map" aria-label="All pages">
+    {menu.map((g) => (
+      <div>
+        <h2 class="h3"><a href={g.href}>{g.label}</a></h2>
+        <ul>{g.links.map((l) => <li><a class="text-link" href={l.href}>{l.label}</a></li>)}</ul>
+      </div>
+    ))}
+  </nav>
+</Bay>

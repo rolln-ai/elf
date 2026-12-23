@@ -1,0 +1,11 @@
+---
+// One photo (src/lib/photos.ts), with its face boxes for the faces check.
+import { picture, type Shot } from '../lib/photos';
+type Props = Shot & { caption?: string; figure?: string };
+const { caption, figure, ...shot } = Astro.props;
+const html = await picture({ where: Astro.url.pathname, ...shot });
+---
+<figure class={figure}>
+  <Fragment set:html={html} />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

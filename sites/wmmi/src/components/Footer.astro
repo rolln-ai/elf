@@ -1,0 +1,49 @@
+---
+// The footer, a logo-black bay like the first screen (its beam is in place, never
+// moving): the cog badge and the museum's name, address, and phone as WMMI's footer
+// gives them (legal text, src/lib/legal.ts), the hours, Contact, the mailing list,
+// social links, WMMI's own menus, and the preview note.
+import logo from '../assets/brand/logo-footer.png';
+import Bay from './Bay.astro';
+import { site, menu, phoneHref, cityLine, indexable, DONATE } from '../lib/site';
+import note from '../lib/demo-note.json';
+---
+<footer class="site-foot">
+  <Bay ground="black" tag="div">
+    <div class="foot-brand foot-col">
+      <img src={logo.src} width="96" height="96" alt="" loading="lazy" decoding="async" />
+      <p class="foot-name">{site.name}</p>
+    </div>
+    <div class="foot-visit foot-col">
+      <h2 class="foot-h"><a href="/plan-your-visit/">{site.footer.visitHeading}</a></h2>
+      <p><a href={site.address.map}>{site.address.street}<br />{cityLine}</a></p>
+      <p>Open {site.hours.regular}</p>
+      <p><a class="tel" href={phoneHref}>{site.phone}</a></p>
+      <ul>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href={DONATE}>Donate</a></li>
+        <li><a href={site.links.newsletter}>{site.footer.newsletterLabel}</a></li>
+        <li><a href={site.links.facebook}>Facebook</a></li>
+        <li><a href={site.links.instagram}>Instagram</a></li>
+        <li><a href={site.links.x}>Twitter</a></li>
+        <li><a href={site.links.linkedin}>LinkedIn</a></li>
+      </ul>
+    </div>
+    <nav class="foot-mapcol foot-col" aria-label="All pages">
+      <div class="foot-map">
+        {menu.map((g) => (
+          <div>
+            <h3><a href={g.href}>{g.label}</a></h3>
+            <ul>{g.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </nav>
+    {!indexable && (
+      <div class="preview-note">
+        <p><strong>About this preview:</strong> this is a volunteer-built concept for {note.org}, not its official site (<a href={note.officialUrl}>{note.officialLabel}</a>). The code is on <a href={note.repoUrl}>GitHub</a>. I’m happy to help you use any of it, or to refine it: <a href={`mailto:${note.helpEmail}`}>{note.helpEmail}</a>. <a href={note.seriesUrl}>{note.seriesText}</a></p>
+        <p class="foot-legal">Type: Marcellus SC and Archivo, under the SIL Open Font License (<a href="/fonts/OFL-marcellus-sc.txt">Marcellus SC</a>, <a href="/fonts/OFL-archivo.txt">Archivo</a>).</p>
+      </div>
+    )}
+  </Bay>
+</footer>

@@ -1,0 +1,18 @@
+---
+// One bay of the hall: a solid ground, two posts on the grid's outer lines, the
+// beam that caps it, and a knee brace in each corner, then the shared twelve-column
+// grid. moves: this bay's beam slides across and its braces set as you scroll into
+// it (about four per page; scripts/check-motion.mjs lists them). Every other bay's
+// timber is simply in place.
+interface Props { ground: 'black' | 'cream' | 'maroon' | 'white' | 'deep'; moves?: boolean; id?: string; labelledby?: string; class?: string; tag?: 'section' | 'div' }
+const { ground, moves = false, id, labelledby, class: cls, tag = 'section' } = Astro.props;
+const Tag = tag;
+---
+<Tag class:list={['bay', `bay-${ground}`, moves && 'moves', cls]} id={id} aria-labelledby={labelledby}>
+  <div class="frame">
+    <div class="beam" aria-hidden="true"></div><i class="brace brace-l" aria-hidden="true"></i><i class="brace brace-r" aria-hidden="true"></i>
+    <div class="grid">
+      <slot />
+    </div>
+  </div>
+</Tag>

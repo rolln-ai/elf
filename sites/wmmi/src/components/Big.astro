@@ -1,0 +1,9 @@
+---
+// A big Marcellus SC head across the full grid, sized so its longest word fills
+// the grid (src/lib/fit.ts), in the museum's own case.
+import { fitStyle } from '../lib/fit';
+interface Props { text: string; level?: 1 | 2; id?: string; class?: string }
+const { text, level = 2, id, class: cls } = Astro.props;
+const Tag = level === 1 ? 'h1' : 'h2';
+---
+<Tag class:list={['big', cls]} id={id} style={fitStyle(text)}>{text}</Tag>

@@ -1,0 +1,448 @@
+/* Western Museum of Mining & Industry, built from Opus's "Post & Beam" concept,
+   with Fable's Marcellus SC (from its "Through" concept) as the one display face.
+   One idea: the page is framed like the museum's timber machine hall. Two posts
+   run the length of the page on the grid's outer lines, and every section is one
+   bay of the hall, capped by its own beam, with knee braces in its corners. */
+
+@font-face {
+  font-family: "Marcellus SC";
+  src: url("/fonts/marcellus-sc-latin.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo-latin-var.woff2") format("woff2");
+  font-weight: 400 600; font-style: normal; font-display: swap;
+}
+
+:root {
+  /* Brand colors (brief section 6) */
+  --logo-black: #231F20;
+  --maroon: #7D0C00;
+  --deep-maroon: #4A0700;
+  --copper: #7D4500;
+  --cream: #E9E3B8;
+  --ink: #222222;
+  --white: #FFFFFF;
+
+  /* Frame geometry: edge (outside the posts), post, inset (post to content) */
+  --edge: 0px;
+  --post: 10px;
+  --beam: 14px;
+  --inset: 18px;
+  --gap: 16px;
+  --brace: 40px;
+  --pad: calc(var(--edge) + var(--post) + var(--inset));
+  --space: 4.5rem;
+
+  /* Big heads: each one's size is the grid's width over its longest word (in
+     ems of Marcellus SC, measured at build time into --w), up to --cap. */
+  --cap: 4.5rem;
+
+  --display: "Marcellus SC", Georgia, serif;
+  --text: "Archivo", "Helvetica Neue", Arial, sans-serif;
+}
+@media (min-width: 700px) {
+  :root { --edge: 16px; --post: 18px; --beam: 26px; --inset: 30px; --gap: 20px; --space: 6.5rem; --brace: 76px; --cap: 9rem; }
+}
+@media (min-width: 1100px) {
+  :root { --edge: 24px; --post: 28px; --beam: 40px; --inset: 44px; --gap: 24px; --space: 9rem; --brace: 104px; --cap: 13rem; }
+}
+
+/* Role tokens, one job each, set per bay (scripts/contrast.mjs checks every pair):
+   --ground  the bay's solid field
+   --fg      body and heading text
+   --accent  h3 and link text
+   --timber  posts, beam, and braces (decorative)
+   --action  solid button ground; --action-fg its label
+   --focus   focus ring */
+.bay-black  { --ground: var(--logo-black); --fg: var(--cream); --accent: var(--white); --timber: var(--cream);  --action: var(--maroon); --action-fg: var(--white); --action-edge: var(--cream); --focus: var(--cream); --rule: rgba(233, 227, 184, .35); }
+.bay-cream  { --ground: var(--cream);      --fg: var(--ink);   --accent: var(--maroon); --timber: var(--copper); --action: var(--maroon); --action-fg: var(--white); --action-edge: var(--maroon); --focus: var(--maroon); --rule: rgba(34, 34, 34, .3); }
+.bay-maroon { --ground: var(--maroon);     --fg: var(--white); --accent: var(--cream);  --timber: var(--cream);  --action: var(--cream);  --action-fg: var(--maroon); --action-edge: var(--cream); --focus: var(--cream); --rule: rgba(233, 227, 184, .45); }
+.bay-white  { --ground: var(--white);      --fg: var(--ink);   --accent: var(--maroon); --timber: var(--copper); --action: var(--maroon); --action-fg: var(--white); --action-edge: var(--maroon); --focus: var(--maroon); --rule: rgba(34, 34, 34, .3); }
+.bay-deep   { --ground: var(--deep-maroon); --fg: var(--white); --accent: var(--cream); --timber: var(--cream);  --action: var(--cream);  --action-fg: var(--deep-maroon); --action-edge: var(--cream); --focus: var(--cream); --rule: rgba(233, 227, 184, .45); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--logo-black);
+  color: var(--cream);
+  font-family: var(--text);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+@media (min-width: 1100px) { body { font-size: 1.25rem; } }
+img { display: block; max-width: 100%; height: auto; }
+figure { margin: 0; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--display); font-weight: 400; font-style: normal; letter-spacing: 0; overflow-wrap: normal; word-break: normal; hyphens: none; }
+p, dl, dd { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+[hidden] { display: none !important; }
+main:focus { outline: none; }
+
+a { color: inherit; text-underline-offset: .22em; }
+a:focus-visible, .btn:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--focus, var(--cream));
+  outline-offset: 3px;
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Phone numbers and prices in tabular figures; a phone link is a 48 px target. */
+.tel, .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+a.tel, a.mail { display: inline-block; padding-block: .55em; margin-block: -.55em; }
+.nb { white-space: nowrap; }
+
+.skip {
+  position: absolute; left: 12px; top: -80px; z-index: 50;
+  background: var(--cream); color: var(--logo-black);
+  padding: 12px 18px; font-weight: 600; --focus: var(--maroon);
+}
+.skip:focus { top: 12px; }
+
+/* ---------- Rows that share the frame's column lines ---------- */
+.frame-row {
+  width: min(1440px, 100%);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+/* ---------- Hours line ---------- */
+.hours-line { background: var(--logo-black); --focus: var(--cream); }
+.hours-line p { padding-block: 6px; font-size: 1.0625rem; line-height: 1.35; color: var(--cream); }
+@media (max-width: 699px) { .hours-line p { font-size: 1.0625rem; padding-block: 4px; } }
+.hours-line a {
+  display: inline-block; padding-block: 7px;
+  color: var(--cream); font-weight: 500;
+  text-decoration-thickness: 1px;
+}
+.hours-line .dated { margin-left: .75em; }
+
+/* ---------- Header ---------- */
+.site-head {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--logo-black);
+  --focus: var(--cream);
+  border-bottom: 1px solid rgba(233, 227, 184, .18);
+}
+.head-row {
+  display: flex; align-items: center; gap: 8px;
+  min-height: 68px; padding-block: 8px;
+}
+.brand { flex: none; display: block; border-radius: 50%; }
+.brand img { width: 48px; height: 48px; }
+@media (min-width: 1100px) { .brand img { width: 60px; height: 60px; } .head-row { min-height: 76px; gap: 12px; } }
+.nav { display: none; }
+@media (min-width: 1100px) {
+  .nav { display: flex; gap: 4px; margin-left: 20px; }
+  .nav a {
+    display: inline-flex; align-items: center; min-height: 48px; padding-inline: 12px;
+    color: var(--cream); text-decoration: none; font-weight: 500; font-size: 1.125rem;
+  }
+  .nav a:hover, .nav a[aria-current] { text-decoration: underline; text-underline-offset: .3em; }
+}
+.actions { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+
+/* The compact menu, below 1100 px: a <details> disclosure, so it opens and closes
+   without JavaScript. public/js/site.js adds Escape (focus goes back to Menu). */
+.menu { position: static; }
+.menu > summary {
+  list-style: none; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; min-width: 48px; padding: 0 12px;
+  font-weight: 600; font-size: 1.0625rem; color: var(--cream);
+  border: 2px solid transparent; text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 2px;
+}
+.menu > summary::-webkit-details-marker { display: none; }
+.menu[open] > summary { border-color: var(--cream); text-decoration: none; }
+.menu-panel {
+  position: absolute; left: 0; right: 0; top: 100%;
+  max-height: calc(100svh - 100%); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--logo-black); color: var(--cream);
+  border-top: 1px solid rgba(233, 227, 184, .3);
+  border-bottom: 2px solid var(--cream);
+}
+.menu-panel .frame-row { padding-block: 18px 28px; }
+.menu-visit { padding-bottom: 16px; border-bottom: 1px solid rgba(233, 227, 184, .3); }
+.menu-visit p + p { margin-top: .25rem; }
+.menu-visit a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; color: var(--white); }
+.menu-groups { display: grid; gap: 20px; padding-top: 18px; }
+@media (min-width: 700px) { .menu-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); } }
+.menu-groups h2 { font-size: 1.5rem; line-height: 1.15; }
+.menu-groups h2 a { display: inline-flex; align-items: center; min-height: 48px; color: var(--cream); }
+.menu-groups li a { display: inline-flex; align-items: center; min-height: 44px; color: var(--cream); }
+@media (min-width: 1100px) { .menu { display: none; } }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 14px;
+  font-family: var(--text); font-weight: 600; font-size: 1.0625rem; line-height: 1.1;
+  text-decoration: none; white-space: nowrap;
+  border: 2px solid transparent;
+}
+@media (min-width: 700px) { .btn { padding: 0 22px; font-size: 1.125rem; } }
+.btn-solid { background: var(--maroon); color: var(--white); border-color: var(--cream); }
+.btn-solid:hover { background: var(--deep-maroon); }
+.btn-line { color: var(--cream); border-color: var(--cream); }
+.btn-line:hover { background: var(--cream); color: var(--logo-black); }
+.btn-act { background: var(--action); color: var(--action-fg); border-color: var(--action-edge); min-height: 56px; padding-inline: 28px; }
+.btn-act:hover { background: transparent; color: var(--fg); border-color: var(--fg); }
+/* At phone widths the header has no posts beside it, so it takes the room they
+   would: the badge, Donate, Museum Tickets, and Menu fit in one row at 360 px. */
+@media (max-width: 439px) {
+  .head-row { gap: 6px; padding-inline: 12px; }
+  .brand img { width: 44px; height: 44px; }
+  .actions { gap: 6px; }
+  .actions .btn { padding-inline: 9px; font-size: 1rem; }
+  .menu > summary { padding-inline: 6px; font-size: 1rem; }
+}
+
+/* ---------- Bays: the hall's frame ---------- */
+.bay { background: var(--ground); color: var(--fg); }
+.frame {
+  position: relative;
+  width: min(1440px, 100%);
+  margin-inline: auto;
+  padding: calc(var(--beam) + var(--space) * .62) var(--pad) var(--space);
+  container-type: inline-size;
+}
+/* the two posts */
+.frame::before, .frame::after {
+  content: ""; position: absolute; top: 0; bottom: 0;
+  width: var(--post); background: var(--timber);
+}
+.frame::before { left: var(--edge); }
+.frame::after { right: var(--edge); }
+/* the beam that caps the bay: it rests on both posts and runs past them,
+   the way the hall's tie beams do */
+.beam {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: var(--beam); background: var(--timber);
+  transform-origin: left center;
+}
+/* knee braces: the diagonal timbers that tie each post to its beam */
+.brace {
+  position: absolute; top: var(--beam);
+  width: var(--brace); height: var(--brace);
+  --t: calc(var(--post) * .5);
+  pointer-events: none;
+}
+.brace-l {
+  left: calc(var(--edge) + var(--post));
+  background: linear-gradient(to bottom right, transparent calc(50% - var(--t)), var(--timber) calc(50% - var(--t)), var(--timber) calc(50% + var(--t)), transparent calc(50% + var(--t)));
+  transform-origin: top left;
+}
+.brace-r {
+  right: calc(var(--edge) + var(--post));
+  background: linear-gradient(to bottom left, transparent calc(50% - var(--t)), var(--timber) calc(50% - var(--t)), var(--timber) calc(50% + var(--t)), transparent calc(50% + var(--t)));
+  transform-origin: top right;
+}
+/* A bay's content starts below its braces, so no state of the timber touches the type. */
+.frame > .grid { position: relative; }
+
+/* ---------- One shared grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: calc(var(--space) * .42);
+}
+.grid > * { grid-column: 1 / -1; min-width: 0; }
+
+/* ---------- Type ---------- */
+/* The big heads, Fable's way: the full content width under the beam, sized so the
+   longest word fills the grid (100cqi is the grid's width; --w is that word's width
+   in ems), one weight, no italics, in the museum's own case. Marcellus SC draws
+   lowercase as small capitals, so their capitals ("WORKING") stay full size. */
+.big {
+  font-size: min(var(--cap), calc(100cqi / var(--w, 6)));
+  line-height: .96;
+  color: var(--fg);
+  text-wrap: balance;
+}
+h3, .h3 {
+  font-size: clamp(1.625rem, 2.6vw, 2.625rem);
+  line-height: 1.1;
+  color: var(--accent);
+}
+h4, .h4 { font-size: 1.5rem; line-height: 1.15; color: var(--accent); }
+.bay p + p, .bay p + ul, .bay ul + p { margin-top: .9em; }
+.measure { max-width: 34em; }
+.lede { font-size: 1.1875em; line-height: 1.45; max-width: 30em; }
+.text-link, .links a {
+  display: inline-flex; align-items: center; min-height: 48px;
+  color: var(--accent); font-weight: 600;
+  text-decoration-thickness: 2px; text-underline-offset: .28em;
+}
+.links { display: flex; flex-wrap: wrap; column-gap: 28px; }
+.cta { margin-top: 1.6rem !important; }
+.prose a { color: var(--accent); font-weight: 500; text-decoration-thickness: 1px; }
+.prose a.btn { text-decoration: none; }
+.prose ul.list > li { position: relative; padding-left: 1.1em; }
+.prose ul.list > li::before { content: ""; position: absolute; left: 0; top: .72em; width: .45em; height: 2px; background: currentColor; }
+.prose ul.list > li + li { margin-top: .35em; }
+.note { font-size: 1em; }
+
+/* ---------- Home: first screen ---------- */
+.hero .frame { padding-top: calc(var(--beam) + clamp(1.5rem, 2.6vw, 2.5rem)); padding-bottom: calc(var(--space) * .6); }
+.hero .grid { row-gap: clamp(1.25rem, 2vw, 1.75rem); }
+.hero h1 {
+  font-size: clamp(2rem, 6.3vw, 5.625rem);
+  line-height: .96;
+  color: var(--cream);
+  text-wrap: pretty;
+}
+/* The first line steps in past the left knee brace, so the brace never cuts the
+   first letter and the headline still starts right under the beam. */
+@media (min-width: 700px) { .hero h1 { text-indent: calc(var(--brace) - var(--inset) + .75rem); } }
+.hero-photo img { width: 100%; aspect-ratio: 1200 / 760; object-fit: cover; object-position: 50% 40%; }
+.hero-note p { max-width: 34em; }
+.hero-note .links a { color: var(--white); }
+@media (max-width: 699px) {
+  /* On phones the photo comes first, with no text on it, then the words on black. */
+  .hero-photo { order: -1; margin-inline: calc(var(--inset) * -1); }
+  .hero .frame { padding-top: calc(var(--beam) + 1rem); }
+  .hero h1 { font-size: clamp(1.875rem, 8.4vw, 2.5rem); line-height: 1.02; }
+}
+
+/* ---------- Photos ---------- */
+.ph img { width: 100%; }
+.ph-wide img { aspect-ratio: 2 / 1; object-fit: cover; }
+.ph-43 img { aspect-ratio: 4 / 3; object-fit: cover; }
+.ph-169 img { aspect-ratio: 16 / 9; object-fit: cover; }
+.ph-tall img { aspect-ratio: 3 / 4; object-fit: cover; }
+.ph-sq img { aspect-ratio: 1; object-fit: cover; }
+figcaption { margin-top: .6rem; font-size: 1.0625rem; }
+
+/* ---------- Text blocks beside or under photos ---------- */
+.block h3 { margin-bottom: .7rem; }
+.block p, .block ul { max-width: 34em; }
+.stack > * + * { margin-top: 2rem; }
+.stack-sm > * + * { margin-top: 1.25rem; }
+.split { display: grid; gap: 2rem; }
+
+/* ---------- Tables (admission) ---------- */
+.price-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.price-table caption { text-align: left; font-family: var(--display); font-size: clamp(1.625rem, 2.6vw, 2.625rem); color: var(--accent); padding-bottom: .8rem; line-height: 1.1; }
+.price-table th, .price-table td { text-align: left; padding: .7rem 0; border-top: 1px solid var(--rule); vertical-align: top; }
+.price-table tr:last-child th, .price-table tr:last-child td { border-bottom: 1px solid var(--rule); }
+.price-table th[scope="row"] { font-weight: 400; padding-right: 1.5rem; }
+.price-table td { font-weight: 600; text-align: right; white-space: nowrap; }
+.price-table thead th { font-weight: 600; font-size: 1rem; }
+
+/* ---------- Definition rows (hours, holiday hours, schedules) ---------- */
+.rows > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: .1rem 1.5rem; padding: .7rem 0; border-top: 1px solid var(--rule); }
+.rows > div:last-child { border-bottom: 1px solid var(--rule); }
+.rows dt { font-weight: 600; }
+@media (min-width: 700px) { .rows > div { grid-template-columns: minmax(10em, 1fr) 2fr; } }
+
+/* ---------- Named lists (programs, levels, machines, people) ---------- */
+.ruled > li, .ruled > div { padding-block: 1.5rem; border-top: 2px solid var(--timber); }
+.ruled > li:last-child, .ruled > div:last-child { border-bottom: 2px solid var(--timber); }
+.ruled h3 { margin-bottom: .6rem; }
+.two-col { display: grid; gap: 0 var(--gap); }
+@media (min-width: 700px) { .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); } .two-col > :nth-last-child(2):nth-child(odd) { border-bottom: 2px solid var(--timber); } }
+
+/* ---------- Copyable bequest language ---------- */
+.copy-text { font-size: 1.1875em; line-height: 1.5; max-width: 32em; padding: 1.5rem 0; border-block: 2px solid var(--timber); user-select: all; }
+
+/* ---------- Footer ---------- */
+.site-foot .frame { padding-bottom: calc(var(--space) * .5); }
+.foot-grid { row-gap: 2.25rem; font-size: 1.0625rem; }
+@media (max-width: 699px) { .foot-grid { font-size: 1.125rem; } }
+.foot-brand img { width: 96px; height: 96px; }
+.foot-name { margin-top: 1rem; font-family: var(--display); font-size: 1.5rem; line-height: 1.15; color: var(--cream); max-width: 12em; }
+.foot-h { font-size: 1.5rem; line-height: 1.15; color: var(--white); margin-bottom: .6rem; }
+.foot-col p + p { margin-top: .6em; }
+.foot-col a { color: var(--cream); }
+.foot-col li a { min-height: 44px; display: inline-flex; align-items: center; }
+.foot-map { display: grid; gap: 1.5rem var(--gap); }
+@media (min-width: 700px) { .foot-map { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .foot-map { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.foot-map h3 { font-size: 1.375rem; color: var(--white); }
+.foot-map h3 a { color: var(--white); display: inline-flex; min-height: 44px; align-items: center; }
+.preview-note {
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(233, 227, 184, .3);
+  font-size: 1.0625rem; color: var(--cream); max-width: 60em;
+}
+.preview-note p + p { margin-top: .4em; }
+.preview-note a { color: var(--cream); display: inline-block; padding-block: 10px; margin-block: -10px; }
+.foot-legal { font-size: 1rem; }
+.foot-legal a { color: var(--cream); }
+
+/* ---------- Twelve-column placements (wide screens) ---------- */
+@media (min-width: 1100px) {
+  .hero-photo  { grid-column: 1 / 9; }
+  .hero-note   { grid-column: 9 / 13; align-self: end; }
+
+  .c-1-6  { grid-column: 1 / 7; }  .c-7-12 { grid-column: 7 / 13; }
+  .c-1-7  { grid-column: 1 / 8; }  .c-8-12 { grid-column: 8 / 13; }
+  .c-1-8  { grid-column: 1 / 9; }  .c-9-12 { grid-column: 9 / 13; }
+  .c-1-4  { grid-column: 1 / 5; }  .c-5-12 { grid-column: 5 / 13; }
+  .c-1-5  { grid-column: 1 / 6; }  .c-6-12 { grid-column: 6 / 13; }
+  .c-1-9  { grid-column: 1 / 10; } .c-10-12 { grid-column: 10 / 13; }
+  .c-3-12 { grid-column: 3 / 13; } .c-4-12 { grid-column: 4 / 13; }
+  .c-1-3  { grid-column: 1 / 4; }  .c-4-9  { grid-column: 4 / 10; }
+  .c-2-12 { grid-column: 2 / 13; }
+  .sub { display: grid; grid-template-columns: subgrid; align-items: start; }
+  .self-end { align-self: end; } .self-center { align-self: center; }
+  .foot-brand { grid-column: 1 / 4; }
+  .foot-visit { grid-column: 4 / 7; }
+  .foot-mapcol { grid-column: 7 / 13; }
+  .r-first { order: 0; }
+}
+/* Mid widths: text keeps the left column line and its measure, photos take the full row */
+@media (min-width: 700px) and (max-width: 1099px) {
+  .m-1-9 { grid-column: 1 / 10; }
+  .m-half { grid-column: span 6; }
+  .foot-brand, .foot-visit { grid-column: span 6; }
+}
+@media (max-width: 1099px) {
+  .r-photo-first { order: -1; }
+}
+
+/* ---------- Motion: each bay's beam is set as you walk under it ---------- */
+/* Only bays marked .moves run it (about four per page); every other bay's beam is
+   simply in place, as is the first screen's. scripts/check-motion.mjs proves it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .moves { view-timeline-name: --bay; view-timeline-axis: block; }
+    @keyframes set-beam {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+    @keyframes set-brace {
+      from { transform: scale(0); }
+      to   { transform: scale(1); }
+    }
+    .moves .beam { animation: set-beam linear both; }
+    .moves .brace-l, .moves .brace-r { animation: set-brace linear both; }
+    html .moves .beam {
+      animation-timeline: --bay;
+      animation-range: entry 0% entry 45%;
+    }
+    /* the braces go in once the beam is across its post: left, then right */
+    html .moves .brace-l {
+      animation-timeline: --bay;
+      animation-range: entry 15% entry 40%;
+    }
+    html .moves .brace-r {
+      animation-timeline: --bay;
+      animation-range: entry 45% entry 60%;
+    }
+  }
+}
+
+/* Forced colors: keep the frame visible as system lines, drop the braces */
+@media (forced-colors: active) {
+  .frame::before, .frame::after, .beam { background: CanvasText; forced-color-adjust: none; }
+  .brace { display: none; }
+  .btn, .menu > summary { border-color: ButtonText; }
+  .ruled > li, .ruled > div { border-color: CanvasText; }
+}
+@media (prefers-contrast: more) {
+  .bay-black, .bay-maroon, .bay-deep { --rule: currentColor; }
+  .bay-cream, .bay-white { --rule: currentColor; }
+}

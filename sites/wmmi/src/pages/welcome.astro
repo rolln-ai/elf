@@ -1,0 +1,10 @@
+---
+// /welcome.html is the home page's other address on Firespring ("Home" in WMMI's
+// menu). It is kept, with the home page's words, and its canonical address is /.
+import Base from '../layouts/Base.astro';
+import Home from '../components/Home.astro';
+import { home } from '../lib/site';
+---
+<Base title={home.title} description={home.description} home canonicalPath="/">
+  <Home />
+</Base>

@@ -5,19 +5,21 @@
 import { events, when, monthOf, type Event } from '../../lib/dated';
 import { site } from '../../lib/site';
 import { line, plain, slug } from '../../lib/text';
-interface Props { kinds?: Event['kind'][]; limit?: number; id: string; details?: boolean; none?: string }
-const { kinds, limit, id, details = false, none = 'Events are updated regularly. Please check back or feel free to call 719-488-0880' } = Astro.props;
+interface Props { kinds?: Event['kind'][]; limit?: number; id: string; details?: boolean; none?: string; level?: 3 | 4 }
+const { kinds, limit, id, details = false, level = 3, none = 'Events are updated regularly. Please check back or feel free to call 719-488-0880' } = Astro.props;
 // limit is applied in the browser (public/js/site.js), so the next rows still show
 // once the first ones have ended; the build shows only the first ones without it.
+// With none="" there is no stand-in line: the list just goes.
+const Head = level === 4 ? 'h4' : 'h3';
 const rows = await events(kinds);
 const months = [...new Set(rows.map((r) => monthOf(r.date)))];
 const links = site.links as Record<string, string>;
 const LABELS: Record<string, string> = { lecture: 'Reserve Online', homeschool: 'Register for Homeschool Days', steamCamp: 'Winter Break STEAM Camp', reynoldsTour: 'Book a Reynolds House Tour', tickets: 'Purchase Tickets' };
 ---
-<div class="event-list" data-dated data-limit={limit} data-none={`#${id}-none`}>
+<div class="event-list" data-dated data-limit={limit} data-none={none ? `#${id}-none` : undefined}>
   {months.map((m) => (
     <section class="event-month" data-month hidden={!!limit && rows.findIndex((r) => monthOf(r.date) === m) >= limit} aria-labelledby={`${id}-${slug(m)}`}>
-      <h3 id={`${id}-${slug(m)}`}>{m}</h3>
+      <Head id={`${id}-${slug(m)}`}>{m}</Head>
       <ul class="ruled">
         {rows.filter((r) => monthOf(r.date) === m).map((r) => (
           <li data-until={r.until} class="event" hidden={!!limit && rows.indexOf(r) >= limit}>
@@ -31,4 +33,4 @@ const LABELS: Record<string, string> = { lecture: 'Reserve Online', homeschool: 
     </section>
   ))}
 </div>
-<p id={`${id}-none`} class="note" hidden={rows.length > 0} set:html={line(none, 'events: none')} />
+{none && <p id={`${id}-none`} class="note" hidden={rows.length > 0} set:html={line(none, 'events: none')} />}

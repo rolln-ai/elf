@@ -14,6 +14,7 @@ const id = s.id ?? slug(s.heading);
 const flip = index % 2 === 1;
 const has = !!s.photo;
 const w = `${where}: ${s.heading}`;
+const three = !!s.blocks && s.blocks.length > 4 && !s.blocks.some((b) => b.rows?.length);
 ---
 <Bay ground={ground} moves={moves} id={id} labelledby={`h-${id}`} class:list={['section', has && 'with-photo', flip && 'flip']}>
   <Big text={s.heading} id={`h-${id}`} />
@@ -29,10 +30,10 @@ const w = `${where}: ${s.heading}`;
   )}
   {s.items?.length && !has && <ul class="ruled two-col c-1-12 item-list">{s.items.map((t) => <li set:html={line(t, w)} />)}</ul>}
   {s.blocks?.length && (
-    <div class:list={['blocks', 'c-1-12', s.blocks.length > 4 && !s.blocks.some((b) => b.rows?.length) ? 'blocks-3' : 'blocks-2']}>
+    <div class:list={['blocks', 'c-1-12', three ? 'blocks-3' : 'blocks-2']}>
       {s.blocks.map((b) => (
         <div class="block">
-          {b.photo && <Pic figure="ph ph-43 block-photo" src={b.photo} alt={b.photoAlt ?? ''} sizes="(min-width: 1100px) 400px, 92vw" />}
+          {b.photo && <Pic figure="ph ph-43 block-photo" src={b.photo} alt={b.photoAlt ?? ''} sizes={three ? '(min-width: 1440px) 400px, (min-width: 1100px) 30vw, (min-width: 700px) 45vw, 92vw' : '(min-width: 1440px) 612px, (min-width: 700px) 45vw, 92vw'} />}
           {b.heading && <h3 set:html={line(b.heading, w)} />}
           {b.text?.map((t) => <p set:html={line(t, w)} />)}
           {b.items?.length && <ul class="bullets">{b.items.map((t) => <li set:html={line(t, w)} />)}</ul>}

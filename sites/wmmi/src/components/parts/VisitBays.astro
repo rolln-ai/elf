@@ -27,8 +27,9 @@ const W = 'visit.json';
         <p class="hours-big">{site.hours.regular}</p>
         <p class="lede"><a class="tel" href={phoneHref}>{site.phone}</a></p>
       </div>
-      <div class="c-7-12 m-half" id="holiday-hours">
-        <EventList kinds={['holiday']} id="holiday" none="" />
+      <div class="c-7-12 m-half holiday" id="holiday-hours" data-dated>
+        <h3>{h.holidayHeading}</h3>
+        <EventList kinds={['holiday']} id="holiday" level={4} none="" />
       </div>
     </Bay>
   ) : part === 'location' ? (

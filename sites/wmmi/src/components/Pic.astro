@@ -3,7 +3,11 @@
 import { picture, type Shot } from '../lib/photos';
 type Props = Shot & { caption?: string; figure?: string };
 const { caption, figure, ...shot } = Astro.props;
-const html = await picture({ where: Astro.url.pathname, ...shot });
+// The shape of the box the CSS crops each figure to (src/styles/site.css), so the
+// browser is told how wide a cropped photo is really drawn.
+const BOX: Record<string, number> = { 'hero-photo': 1200 / 760, 'head-photo': 3 / 2, 'sec-photo': 4 / 3, 'ph-43': 4 / 3, 'ph-169': 16 / 9, 'ph-wide': 2, 'ph-tall': 3 / 4, 'ph-sq': 1 };
+const ratio = (figure ?? '').split(/\s+/).map((c) => BOX[c]).find(Boolean);
+const html = await picture({ where: Astro.url.pathname, ratio, ...shot });
 ---
 <figure class={figure}>
   <Fragment set:html={html} />

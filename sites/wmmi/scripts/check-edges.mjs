@@ -1,14 +1,12 @@
 // Checks the one grid on every page at 1440, 1280, 1024, 768, and 390:
-//   1. every .grid has the same twelve columns (the concept's grid, at most
-//      --max, 1,360 px, of content) between the same two edges, with a margin
-//      track on each side for photos that run to the screen's edge, so
-//      headings, text, and photos line up from the header down;
-//   2. everything placed on a grid starts on a column line (or the screen's
-//      left edge, for a photo set to it), or ends on one if it is set to the right;
-//   3. the header's logo starts on the page's first column line. Below 441 px
-//      the header row is tighter than the page (16 px from the edge), so the
-//      logo, Get or fix a bike, Donate, and Menu fit on one line; there the
-//      logo starts 16 px in.
+//   1. every .grid (one per bay, inside its posts) has the same twelve columns
+//      between the same two edges, so headings, text, and photos line up from
+//      the first screen to the footer;
+//   2. everything placed on a grid starts on a column line, or ends on one if it
+//      is set to the right;
+//   3. the header's logo starts on the page's first column line. Below 440 px
+//      the header row is tighter than the page (12 px from the edge, 8 px below
+//      360), so the logo, Donate, Museum Tickets, and Menu fit on one line.
 //   node scripts/check-edges.mjs [base-url] [paths.txt | /path/ ...] [--widths 1440,390]
 // Exits 1 on any finding.
 import { each, input } from './lib/browser.mjs';
@@ -24,15 +22,12 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
       if (!g.getClientRects().length) continue;
       const cs = getComputedStyle(g), box = g.getBoundingClientRect();
       const all = cs.gridTemplateColumns.split(/\s+/).map(parseFloat).filter((x) => !Number.isNaN(x));
-      if (all.length !== 14) { out.push(`${name(g)} has ${all.length} tracks, not twelve columns and two margins`); continue; }
-      const tracks = all.slice(1, 13);
+      if (all.length !== 12) { out.push(`${name(g)} has ${all.length} tracks, not twelve columns`); continue; }
       const starts = [], ends = [];
       const gap = parseFloat(cs.columnGap) || 0;
-      let x = box.left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth) + all[0] + gap;
-      for (const t of tracks) { starts.push(x); x += t; ends.push(x); x += gap; }
-      if (ends[11] - starts[0] > 1361) out.push(`${name(g)}: its columns span ${Math.round(ends[11] - starts[0])} px, over 1,360 (--max)`);
-      // A photo set to the screen's edge starts or ends there.
-      starts.push(box.left); ends.push(box.right);
+      let x = box.left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth);
+      for (const t of all) { starts.push(x); x += t; ends.push(x); x += gap; }
+      if (!near(ends[11], box.right - parseFloat(cs.paddingRight))) out.push(`${name(g)}: its columns do not fill it`);
       if (!first) first = starts;
       n++;
       if (!starts.slice(0, 12).every((s, i) => near(s, first[i]))) out.push(`${name(g)}: its columns are not the page's columns`);
@@ -45,9 +40,10 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
         if (c.justifySelf === 'end' ? !ends.some((e) => near(e, right)) : !starts.some((s) => near(s, left))) out.push(`${name(g)} > ${name(it)}: ${c.justifySelf === 'end' ? `right ${right.toFixed(1)}` : `left ${left.toFixed(1)}`} is off the column lines`);
       }
     }
-    const logo = document.querySelector('header .top__logo').getBoundingClientRect();
+    const logo = document.querySelector('header .brand').getBoundingClientRect();
     n++;
-    if (first && !near(logo.left, innerWidth < 441 ? 16 : first[0])) out.push(`the logo starts at ${logo.left.toFixed(1)}, off the page edge`);
+    const want = innerWidth < 360 ? 8 : innerWidth < 440 ? 12 : first?.[0];
+    if (first && !near(logo.left, want)) out.push(`the logo starts at ${logo.left.toFixed(1)}, not ${want?.toFixed(1)}`);
     return { out, n };
   });
   checked += n;

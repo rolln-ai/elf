@@ -19,7 +19,7 @@ const three = !!s.blocks && s.blocks.length > 4 && !s.blocks.some((b) => b.rows?
 <Bay ground={ground} moves={moves} id={id} labelledby={`h-${id}`} class:list={['section', has && 'with-photo', flip && 'flip']}>
   <Big text={s.heading} id={`h-${id}`} />
   {has && <Pic figure={`ph sec-photo ${flip ? 'c-6-12 r-photo-first' : 'c-1-7'}`} src={s.photo!} alt={s.photoAlt ?? ''} pos={s.pos} sizes="(min-width: 1440px) 715px, (min-width: 1100px) 50vw, 92vw" />}
-  {(s.lede?.length || s.items?.length || s.buttons?.length || s.note || Astro.slots.has('default')) && (
+  {(s.lede?.length || (s.items?.length && has) || s.buttons?.length || s.note || Astro.slots.has('default')) && (
     <div class:list={['sec-text', has ? (flip ? 'c-1-5 self-center' : 'c-8-12 self-center') : 'c-1-8', 'm-1-9']}>
       {s.lede?.map((t) => <p set:html={line(t, w)} />)}
       {s.items?.length && has && <ul class="ruled ruled-sm">{s.items.map((t) => <li set:html={line(t, w)} />)}</ul>}

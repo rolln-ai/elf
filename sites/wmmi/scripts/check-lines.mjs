@@ -7,7 +7,10 @@
 //      column sits below its heading.
 //   4. No row of three or more equal columns that each hold a heading and
 //      words: the card row the concept never had (design review D7 and D9).
-//      A column with a photo (a person on About Us) is a portrait, not a card.
+//      A column with a photo (a person on About Us) is a portrait, not a card,
+//      and a nav of link lists is a site map.
+//   A link set on its own line as a title (.link-title on Resources and Media
+//   and Press) is a target, not a word in a sentence.
 //   node scripts/check-lines.mjs [base-url] [paths.txt | /path/ ...] [--widths 1440,390]
 // Exits 1 on any finding.
 import { each, input, MISSING } from './lib/browser.mjs';
@@ -27,7 +30,7 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
       // A button (.btn) or a link set on its own as a target (.link) is not a word, and a block of
       // links with no other words in it (a row of actions, a footer list) is not a sentence.
       const rest = block && [...block.childNodes].map((n) => (n.nodeType === 3 ? n.data : n.matches?.('a, br') ? '' : n.textContent)).join('').replace(/[\s.,;:·|]+/g, '');
-      if (block && rest && !a.matches('.btn, .link') && !a.parentElement.matches('h2, h3, h4') && !a.closest('.kicker, .actions') && words(block) !== words(a) && !a.querySelector('svg')) {
+      if (block && rest && !a.matches('.btn, .link, .link-title') && !a.parentElement.matches('h2, h3, h4') && !a.closest('.kicker, .actions') && words(block) !== words(a) && !a.querySelector('svg')) {
         links++;
         const d = getComputedStyle(a).display;
         if (d !== 'inline') out.push(`"${words(a).slice(0, 40)}" sits in a sentence but is display: ${d}`);
@@ -55,13 +58,14 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
       const hr = h.getBoundingClientRect(), hb = hr.bottom;
       // A heading set beside its column (the blog's years) heads it from the side.
       if (list.getBoundingClientRect().left >= hr.right - 2) continue;
-      for (const li of list.children) if (li.getBoundingClientRect().top < hb - 1) { out.push(`"${words(li)}" sits above its heading "${words(h)}"`); break; }
+      for (const li of list.children) if (li.getClientRects().length && li.getBoundingClientRect().top < hb - 1) { out.push(`"${words(li)}" sits above its heading "${words(h)}"`); break; }
     }
     // Equal columns of cards: three or more side by side, the same width, each a heading and words.
     const cardRows = (root) => {
       const found = [];
       for (const box of root.querySelectorAll('*')) {
-        const kids = [...box.children].filter((k) => k.getClientRects().length && !k.closest('table, .sr, [hidden]'));
+        // A nav of link lists (the 404 page's every page) is a site map, not cards.
+        const kids = [...box.children].filter((k) => k.getClientRects().length && !k.closest('table, .sr, [hidden], nav'));
         if (kids.length < 3) continue;
         const rows = new Map();
         for (const k of kids) { const b = k.getBoundingClientRect(); const key = Math.round(b.top / 4); rows.set(key, [...(rows.get(key) ?? []), { k, w: b.width }]); }

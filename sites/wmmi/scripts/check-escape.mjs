@@ -1,18 +1,15 @@
-// Security review S1 and S6, end to end. Builds a copy of the site, in a
-// temporary folder, whose settings and dated rows hold hostile words: literal
-// markup and entities in a date row, the campaign's lines, the New Hub Club
-// notice, the volunteer notice, and the class and GEM notices. The reopening
-// date is moved too (move.reopens = 2027-02-03). Then it reads the built pages:
+// Escaping, end to end. Builds a copy of the site, in a temporary folder, whose
+// CMS entries hold hostile words: literal markup and entities in an event's
+// title, time, and text, an exhibit's name and text, a team member's name, bio,
+// and fun fact, and a news link's title and text. Then it reads the built pages:
 //   - every hostile string shows as text, escaped, and nothing in it renders as
-//     an element: the only tags inside those lines are the template's own
-//     (a number span, or the shop's tel: link);
-//   - the moved date reaches every place that writes it: the move line on
-//     every page, its expiry (data-until), /move's description and logistics,
-//     and the reopening line in the footer, on /contact, and on /services.
+//     an element: the only tags inside those lines are the template's own;
+//   - the hostile event's last day reaches its row's expiry (data-until), so it
+//     leaves the page on time;
+//   - a news link that is not on an approved host stops the build.
 // With --browser it also serves the copy on an unused port and runs
-// scripts/check-dates.mjs against it, which advances the clock past the moved
-// date on every page. The real site's files and its .vercel/output are never
-// touched, and the copy is removed at the end.
+// scripts/check-dates.mjs against it. The real site's files and its
+// .vercel/output are never touched, and the copy is removed at the end.
 //   node scripts/check-escape.mjs [--browser] [--port 47393]
 import fs from 'node:fs';
 import os from 'node:os';
@@ -23,68 +20,65 @@ const here = process.cwd();
 const args = process.argv.slice(2);
 const browser = args.includes('--browser');
 const port = Number(args[args.indexOf('--port') + 1]) || 47393;
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bt-escape-'));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wmmi-escape-'));
 let bad = 0, n = 0;
 const check = (ok, what) => { n++; if (ok) console.log('ok   ' + what); else { bad++; console.log('FAIL ' + what); } };
-const read = (f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
 const write = (f, v) => fs.writeFileSync(path.join(dir, f), JSON.stringify(v, null, 2) + '\n');
 
 // Each marker is unique, so a line can be found in the output by it.
 const H = {
-  date: 'XD1 <img src=x onerror="window.pwned=1"> &amp; &lt;b&gt; Feb 1',
-  match: 'XC1 <script>window.pwned=2</script> &copy; for every dollar',
-  clubHead: 'XC2 <em id="xc2">Join the New Hub Club</em>',
-  clubLine: 'XC3 <a href="https://evil.example/">join</a> by donating $1,000+',
-  volunteer: 'XV1 <iframe src="https://evil.example/"></iframe> &nbsp; closed',
-  classes: 'XP1 <svg onload="window.pwned=3"></svg> wrapped up',
-  classesAfter: 'XP2 &lt;/strong&gt;<strong>bold</strong> soon',
-  gem: 'XP3 <style>body{display:none}</style> &#60;i&#62; Stay tuned',
+  title: 'XE1 <img src=x onerror="window.pwned=1"> &amp; &lt;b&gt;',
+  time: 'XE2 <b id="xe2">10am</b>',
+  text: 'XE3 <script>window.pwned=2</script> &copy; Gold Panning',
+  exName: 'XX1 <em id="xx1">Stamp Mill</em>',
+  exText: 'XX2 <a href="https://evil.example/">see</a> the mill',
+  person: 'XP1 <svg onload="window.pwned=3"></svg> Name',
+  bio: 'XP2 <iframe src="https://evil.example/"></iframe> &nbsp; bio',
+  fun: 'XP3 <style>body{display:none}</style> &#60;i&#62; fact',
+  news: 'XN1 &lt;/a&gt;<strong>bold</strong> news',
+  newsText: 'XN2 <a href="javascript:alert(1)">watch</a> now',
 };
 const ESCAPED = {
-  date: '&lt;img src=x onerror=&quot;window.pwned=1&quot;&gt; &amp;amp; &amp;lt;b&amp;gt;',
-  match: '&lt;script&gt;window.pwned=2&lt;/script&gt; &amp;copy;',
-  clubHead: '&lt;em id=&quot;xc2&quot;&gt;Join the New Hub Club&lt;/em&gt;',
-  clubLine: '&lt;a href=&quot;https://evil.example/&quot;&gt;join&lt;/a&gt;',
-  volunteer: '&lt;iframe src=&quot;https://evil.example/&quot;&gt;&lt;/iframe&gt; &amp;nbsp;',
-  classes: '&lt;svg onload=&quot;window.pwned=3&quot;&gt;&lt;/svg&gt;',
-  classesAfter: '&amp;lt;/strong&amp;gt;&lt;strong&gt;bold&lt;/strong&gt;',
-  gem: '&lt;style&gt;body{display:none}&lt;/style&gt; &amp;#60;i&amp;#62;',
+  title: '&lt;img src=x onerror=&quot;window.pwned=1&quot;&gt; &amp;amp; &amp;lt;b&amp;gt;',
+  time: '&lt;b id=&quot;xe2&quot;&gt;10am&lt;/b&gt;',
+  text: '&lt;script&gt;window.pwned=2&lt;/script&gt; &amp;copy;',
+  exName: '&lt;em id=&quot;xx1&quot;&gt;Stamp Mill&lt;/em&gt;',
+  exText: '&lt;a href=&quot;https://evil.example/&quot;&gt;see&lt;/a&gt;',
+  person: '&lt;svg onload=&quot;window.pwned=3&quot;&gt;&lt;/svg&gt;',
+  bio: '&lt;iframe src=&quot;https://evil.example/&quot;&gt;&lt;/iframe&gt; &amp;nbsp;',
+  fun: '&lt;style&gt;body{display:none}&lt;/style&gt; &amp;#60;i&amp;#62;',
+  news: '&amp;lt;/a&amp;gt;&lt;strong&gt;bold&lt;/strong&gt;',
+  newsText: '&lt;a href=&quot;javascript:alert(1)&quot;&gt;watch&lt;/a&gt;',
 };
 const PAGES = {
-  date: ['/mechanics-classes'], match: ['/', '/donate', '/move'], clubHead: ['/donate', '/move'], clubLine: ['/donate', '/move'],
-  volunteer: ['/engage-with-us'], classes: ['/mechanics-classes'], classesAfter: ['/mechanics-classes'], gem: ['/community-events'],
+  title: ['/plan-your-visit/calendar-of-events.html'], time: ['/plan-your-visit/calendar-of-events.html'], text: ['/plan-your-visit/calendar-of-events.html'],
+  exName: ['/plan-your-visit/outdoor-exhibits-and-historic-campus.html'], exText: ['/plan-your-visit/outdoor-exhibits-and-historic-campus.html'],
+  person: ['/who-we-are/team.html'], bio: ['/who-we-are/team.html'], fun: ['/who-we-are/team.html'],
+  news: ['/who-we-are/wmmi-news-and-notes.html'], newsText: ['/who-we-are/wmmi-news-and-notes.html'],
 };
+const UNTIL = '2027-11-30';
+const build = () => spawnSync('npx', ['astro', 'build', '--silent'], { cwd: dir, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' });
 
 try {
   for (const f of ['astro.config.mjs', 'package.json', 'tsconfig.json', 'routing.json']) if (fs.existsSync(f)) fs.copyFileSync(f, path.join(dir, f));
-  for (const d of ['src', 'public', 'scripts', 'docs']) fs.cpSync(d, path.join(dir, d), { recursive: true, filter: (s) => !s.includes(`${path.sep}crawl${path.sep}`) && !s.includes('design-review-evidence') });
+  for (const d of ['src', 'public', 'scripts', 'docs']) fs.cpSync(d, path.join(dir, d), { recursive: true, filter: (s) => !s.includes(`${path.sep}crawl${path.sep}`) && !s.includes(`${path.sep}concepts${path.sep}`) });
   fs.symlinkSync(path.join(here, 'node_modules'), path.join(dir, 'node_modules'), 'dir');
   // The browser checks load Playwright from the repository root, which the copy is not under.
   const lib = path.join(dir, 'scripts/lib/browser.mjs');
   fs.writeFileSync(lib, fs.readFileSync(lib, 'utf8').replace("resolve(import.meta.dirname, '../../../../package.json')", JSON.stringify(path.resolve(here, '../../package.json'))));
 
-  const site = read('src/content/settings/site.json');
-  site.move.reopens = '2027-02-03';
-  write('src/content/settings/site.json', site);
-  const campaign = read('src/content/settings/campaign.json');
-  Object.assign(campaign, { match: H.match });
-  Object.assign(campaign.club, { heading: H.clubHead, line: H.clubLine });
-  write('src/content/settings/campaign.json', campaign);
-  const volunteer = read('src/content/settings/volunteer.json');
-  volunteer.notice.show = true; volunteer.notice.text = [H.volunteer];
-  write('src/content/settings/volunteer.json', volunteer);
-  const programs = read('src/content/settings/programs.json');
-  Object.assign(programs.classesNotice, { show: true, text: H.classes, after: H.classesAfter });
-  Object.assign(programs.gemNotice, { show: true, text: H.gem });
-  write('src/content/settings/programs.json', programs);
-  // A class date (scripts/check-dates.mjs counts the drop-off and repair rows, so this stays out of them).
-  write('src/content/dates/zz-escape-test.json', { kind: 'class', label: H.date, until: '2027-03-01T16:00', order: 999 });
+  write(`src/content/events/${UNTIL}-zz-escape.json`, { title: H.title, kind: 'special', date: UNTIL, end: '', time: H.time, text: H.text, link: '' });
+  write('src/content/exhibits/zz-escape.json', { name: H.exName, place: 'indoor', text: H.exText, order: 999 });
+  write('src/content/people/zz-escape.json', { name: H.person, role: '', group: 'team', emails: [], bio: [H.bio], funFact: H.fun, order: 999 });
+  const someNews = JSON.parse(fs.readFileSync('src/content/news/museum-live-the-gold-rush.json', 'utf8'));
+  write('src/content/news/zz-escape.json', { title: H.news, text: H.newsText, link: someNews.link, date: '', order: 999 });
 
-  const built = spawnSync('npx', ['astro', 'build', '--silent'], { cwd: dir, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' });
-  check(built.status === 0, `the copy with hostile settings builds${built.status ? `:\n${(built.stderr || built.stdout).slice(-2000)}` : ''}`);
+  const built = build();
+  check(built.status === 0, `the copy with hostile entries builds${built.status ? `:\n${(built.stderr || built.stdout).slice(-2000)}` : ''}`);
   if (built.status !== 0) throw new Error('build failed');
+  spawnSync(process.execPath, ['scripts/finalize-output.mjs'], { cwd: dir, encoding: 'utf8' });
   const out = path.join(dir, '.vercel/output/static');
-  const page = (p) => fs.readFileSync(path.join(out, p === '/' ? 'index.html' : `${p.slice(1)}/index.html`), 'utf8');
+  const page = (p) => fs.readFileSync(path.join(out, p.endsWith('/') ? `${p}index.html` : p.endsWith('.html') ? p : `${p}/index.html`), 'utf8');
 
   for (const [key, pages] of Object.entries(PAGES)) for (const p of pages) {
     const html = page(p);
@@ -92,25 +86,18 @@ try {
     // Everything the hostile words became: from the marker to the end of the
     // line's own element. The only tags allowed in it are the template's.
     const at = html.indexOf(mark);
-    const ends = ['</p>', '</li>', '</h3>', '</h4>'].map((c) => html.indexOf(c, at)).filter((i) => i > 0);
+    const ends = ['</p>', '</li>', '</h2>', '</h3>', '</h4>', '</span>', '</a>'].map((c) => html.indexOf(c, at)).filter((i) => i > 0);
     const inner = at > 0 ? html.slice(at, Math.min(...ends)) : '';
-    const tags = (inner.match(/<[^>]+>/g) ?? []).filter((t) => !/^<span class="nb">$|^<\/span>$|^<a class="tel" href="tel:\+17204038757">$|^<\/a>$|^<\/strong>$|^<wbr>$/.test(t));
+    const tags = inner.match(/<[^>]+>/g) ?? [];
     check(at > 0 && html.includes(ESCAPED[key]) && !tags.length, `${p}: the ${key} line shows its markup and entities as text${tags.length ? ` (rendered: ${tags.join(' ')})` : ''}${html.includes(ESCAPED[key]) ? '' : ` (expected ${ESCAPED[key]})`}`);
   }
-  const all = fs.readdirSync(out, { recursive: true }).filter((f) => f.endsWith('.html')).map((f) => fs.readFileSync(path.join(out, f), 'utf8')).join('\n');
-  const leaks = all.match(/<img src=x|<script>window|<iframe|<em id="xc2"|<a href="https:\/\/evil\.example|<svg onload|<style>body\{display:none|<strong>bold/g) ?? [];
+  const all = fs.readdirSync(out, { recursive: true }).filter((f) => String(f).endsWith('.html')).map((f) => fs.readFileSync(path.join(out, f), 'utf8')).join('\n');
+  const leaks = all.match(/<img src=x|<script>window|<iframe|<em id="xx1"|<b id="xe2"|<a href="https:\/\/evil\.example|<a href="javascript:|<svg onload|<style>body\{display:none|<strong>bold/g) ?? [];
   check(!leaks.length, `no hostile element is in any built page${leaks.length ? ` (found: ${[...new Set(leaks)].join(' ')})` : ''}`);
-
-  // S6: the moved date reaches everything that writes it.
-  for (const p of ['/', '/about', '/services', '/contact', '/move', '/donate-a-bike', '/shop']) {
-    const html = page(p);
-    const line = /<p class="move-line[^"]*" data-until="([^"]+)">([^<]*)/.exec(html);
-    check(line && line[1] === '2027-02-03T23:59' && /February 3, 2027/.test(line[2]) && !/January 20/.test(line[2]), `${p}: the move line says February 3, 2027 and leaves after 2027-02-03T23:59 (${line ? line[1] : 'no move line'})`);
-    if (p !== '/') check(/class="reopen[^"]*" data-until="2027-02-03T23:59"/.test(html), `${p}: the reopening line leaves after the moved date`);
-  }
-  const move = page('/move');
-  check(/<meta name="description" content="[^"]*February 3, 2027/.test(move) && /Feb 3, 2027/.test(move) && !/Jan 20, 2027|January 20, 2027/.test(move), '/move: its description and logistics write the moved date, and the old one is nowhere');
-  check(!/January 20, 2027|Jan 20, 2027|2027-01-20/.test(all), 'no page writes the old reopening date');
+  // The hostile event's last day reaches its expiry.
+  const cal = page('/plan-your-visit/calendar-of-events.html');
+  const row = new RegExp(`<li data-until="([^"]+)"[^>]*>(?:(?!</li>).)*XE1`, 's').exec(cal);
+  check(row && row[1] === `${UNTIL}T23:59`, `the hostile event leaves after ${UNTIL}T23:59 (${row ? row[1] : 'no row'})`);
 
   if (browser) {
     const server = spawn(process.execPath, ['scripts/serve.mjs', String(port)], { cwd: dir, stdio: 'ignore' });
@@ -119,13 +106,19 @@ try {
       const dates = spawnSync(process.execPath, ['scripts/check-dates.mjs', `http://localhost:${port}`], { cwd: dir, encoding: 'utf8', timeout: 600000 });
       const tail = ((dates.stdout || '') + (dates.status ? dates.stderr || '' : '')).trim().split('\n');
       for (const l of tail.filter((l) => l.startsWith('FAIL'))) console.log('  ' + l);
-      check(dates.status === 0, `check-dates on the copy, with the date moved to February 3, 2027: ${tail.at(-1)}`);
+      check(dates.status === 0, `check-dates on the copy, with the hostile event on ${UNTIL}: ${tail.at(-1)}`);
     } finally { server.kill(); }
   }
+
+  // A news link off the approved hosts stops the build, with a message that names the file.
+  write('src/content/news/zz-escape.json', { title: 'XN3', text: '', link: 'https://evil.example/', date: '', order: 999 });
+  const refused = build();
+  const said = (refused.stderr || '') + (refused.stdout || '');
+  check(refused.status !== 0 && /news\/zz-escape/.test(said) && /not allowed/.test(said), 'a news link to https://evil.example/ stops the build and names news/zz-escape');
 } catch (e) {
   if (e.message !== 'build failed') { bad++; console.log('FAIL ' + e.message); }
 } finally {
   fs.rmSync(dir, { recursive: true, force: true });
 }
-console.log(bad ? `check-escape: ${bad} problem(s) in ${n} checks` : `check-escape: ${n} checks pass. Markup and entities an editor writes in dated rows, the campaign, and the notices show as text, and a moved reopening date reaches every line that writes it.`);
+console.log(bad ? `check-escape: ${bad} problem(s) in ${n} checks` : `check-escape: ${n} checks pass. Markup and entities an editor writes in events, exhibits, people, and news show as text, a hostile event still leaves on its last day, and a news link off the approved hosts stops the build.`);
 process.exit(bad ? 1 : 0);

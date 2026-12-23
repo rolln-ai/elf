@@ -20,8 +20,8 @@ const W = 'pages.json: rentals';
     <div class="c-1-12 spaces">
       {p.spaces.map((s: any) => (
         <div class:list={['space', s.photo && 'has-photo']}>
-          {s.photo && <Pic figure="ph ph-43" src={s.photo} alt={s.photoAlt} sizes="(min-width: 1440px) 400px, (min-width: 1100px) 30vw, (min-width: 700px) 45vw, 92vw" />}
           <h3>{s.name}</h3>
+          {s.photo && <Pic figure="ph ph-43" src={s.photo} alt={s.photoAlt} sizes="(min-width: 1440px) 400px, (min-width: 1100px) 30vw, (min-width: 700px) 45vw, 92vw" />}
           {s.text && <p set:html={line(s.text, W)} />}
         </div>
       ))}

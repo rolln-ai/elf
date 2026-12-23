@@ -1,17 +1,15 @@
-// Donate and Get or fix a bike are always one tap away (docs/build-task.md):
-// the header is sticky at every width and holds both, beside the logo and,
-// below 1024 px, Menu. On every page, and on the 404 page, this scrolls from
-// the top to the bottom in steps and, at every stop:
-//   1. finds Get or fix a bike (to /#get-or-fix) and Donate (to Colorado
-//      Gives) in the header, each on screen, at least 44 by 48 px, and not
-//      under anything;
+// Museum Tickets and Donate are always one tap away (docs/build-task.md): the
+// header is sticky at every width and holds both, beside the logo and, below
+// 1100 px, Menu. On every page, and on the 404 page, this scrolls from the top
+// to the bottom in steps and, at every stop:
+//   1. finds Museum Tickets (to FareHarbor) and Donate (to the Donations page)
+//      in the header, each on screen, at least 44 by 48 px, and not under
+//      anything;
 //   2. checks, on the first screen, that the sticky header covers none of the
 //      home page's headline or the first line of another page's title.
 // At the last stop, nothing fixed covers the last words of the page.
-// Then, at each size, Get or fix a bike is pressed: it must open the home
-// page's Get or fix a bike section under the header, with the phone number
-// (a tel: link, at least 44 by 48 px) on screen, so the shop's phone is one
-// tap from it.
+// Then, at each size, Menu is pressed, and the phone number and Plan Your
+// Visit must show in it, so each is one tap from Menu.
 // Sizes: 320 by 568, 390 by 844, 768 by 1024, 1024 by 768, 1280 by 720,
 // 1440 by 900, 1920 by 1080, and 200% zoom at 1280 by 720 (640 by 360 CSS
 // pixels at twice the density).
@@ -29,8 +27,8 @@ run.paths = [...new Set([...run.paths, MISSING])];
 const SITE = JSON.parse(readFileSync('src/content/settings/site.json', 'utf8'));
 const TEL = `tel:+1${SITE.phone.replace(/\D/g, '')}`;
 const want = {
-  'Get or fix a bike': 'header.top .top__actions a[href="/#get-or-fix"]',
-  'Donate': `header.top .top__actions a.btn--donate[href="${SITE.links.donate}"]`,
+  'Museum Tickets': `header.site-head .actions a.btn-solid[href="${SITE.links.tickets}"]`,
+  'Donate': 'header.site-head .actions a[href="/get-involved/donations.html"]',
 };
 let stops = 0, bad = 0;
 const browser = await launch();
@@ -93,28 +91,30 @@ for (const { w, h, scale } of SIZES) {
     await ctx.close();
   }));
 }
-// Get or fix a bike, pressed: its section opens under the header, with the phone number on screen.
+// Menu, pressed (below 1100 px): the phone number (a tel: link) and Plan Your
+// Visit (the hours line, to the Plan Your Visit page) are on screen in the open
+// menu, each at least 44 by 48 px and clear, so each is one tap from Menu. At
+// 1100 px and wider, Plan Your Visit is in the header itself.
 let taps = 0;
 for (const { w, h, scale } of SIZES) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: scale, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
-  await page.goto(`${run.base}/services`, { waitUntil: 'load' });
-  await page.locator('header.top .top__actions a[href="/#get-or-fix"]').click();
-  await page.waitForURL(/\/#get-or-fix$/);
-  await page.waitForTimeout(200);
-  const r = await page.evaluate((TEL) => {
-    const el = document.getElementById('get-or-fix'); if (!el) return 'the section is missing';
-    const head = document.querySelector('header.top').getBoundingClientRect();
-    const b = el.getBoundingClientRect();
-    if (b.top < head.bottom - 2 || b.top > innerHeight / 2) return `the section starts at ${Math.round(b.top)} px, not just under the header (${Math.round(head.bottom)} px)`;
-    const call = [...el.querySelectorAll(`a[href="${TEL}"]`)].find((a) => { const c = a.getBoundingClientRect(); const hit = document.elementFromPoint(c.left + c.width / 2, c.top + c.height / 2); return c.top >= head.bottom - 1 && c.bottom <= innerHeight && c.width >= 44 && c.height >= 48 && hit && a.contains(hit); });
-    return call ? '' : 'the phone number is not on screen, big enough to press, and clear';
-  }, TEL);
+  await page.goto(`${run.base}/education/school-trips.html`, { waitUntil: 'load' });
+  await page.evaluate(() => scrollTo(0, 1500));
+  const wide = !(await page.locator('details.menu').isVisible());
+  if (!wide) await page.locator('details.menu summary').click();
+  const r = await page.evaluate(({ TEL, wide }) => {
+    const clear = (a) => { if (!a.checkVisibility()) return false; const c = a.getBoundingClientRect(); const hit = document.elementFromPoint(c.left + c.width / 2, c.top + c.height / 2); return c.top >= 0 && c.bottom <= innerHeight && c.left >= 0 && c.right <= innerWidth && c.width >= 44 && c.height >= 48 && hit && a.contains(hit); };
+    const head = document.querySelector('header.site-head');
+    const visit = [...head.querySelectorAll(wide ? '.nav a[href="/plan-your-visit/"]' : '.menu-visit a[href="/plan-your-visit/"]')].some(clear);
+    const call = wide || [...head.querySelectorAll(`.menu-visit a[href="${TEL}"]`)].some(clear);
+    return [!visit && 'Plan Your Visit is not on screen, big enough to press, and clear', !call && 'the phone number is not on screen, big enough to press, and clear'].filter(Boolean).join('; ');
+  }, { TEL, wide });
   taps++;
-  if (r) { bad++; console.log(`FAIL Get or fix a bike @${w}x${h}${scale > 1 ? ` at ${scale * 100}%` : ''}: ${r}`); }
+  if (r) { bad++; console.log(`FAIL Menu @${w}x${h}${scale > 1 ? ` at ${scale * 100}%` : ''}: ${r}`); }
   await ctx.close();
 }
 await browser.close();
 const sizes = SIZES.map(({ w, h, scale }) => `${w} by ${h}${scale > 1 ? ` at ${scale * 100}%` : ''}`).join(', ');
-console.log(bad ? `check-call: ${bad} problem(s)` : `check-call: Get or fix a bike and Donate are on screen and can be pressed at all ${stops} scroll stops on ${run.paths.length} pages at ${sizes}; the header covers no first-screen headline or page title, and nothing covers the last words of a page; and Get or fix a bike, pressed at all ${taps} sizes, opens its section under the header with the phone number on screen, one tap away`);
+console.log(bad ? `check-call: ${bad} problem(s)` : `check-call: Museum Tickets and Donate are on screen and can be pressed at all ${stops} scroll stops on ${run.paths.length} pages at ${sizes}; the header covers no first-screen headline or page title, and nothing covers the last words of a page; and with Menu pressed at all ${taps} sizes, the phone number and Plan Your Visit are on screen, one tap away (at 1100 px and wider, Plan Your Visit is in the header)`);
 process.exit(bad ? 1 : 0);

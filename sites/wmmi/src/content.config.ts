@@ -59,7 +59,7 @@ const news = defineCollection({
   schema: z.object({
     title: z.string().min(1),
     text: z.string().default(''),
-    link: z.string().url(),
+    link: z.string().url().regex(/^https:\/\//, 'an https:// address'),
     date: z.union([z.literal(''), day]).default(''),
     order: z.number().int(),
   }).strict(),

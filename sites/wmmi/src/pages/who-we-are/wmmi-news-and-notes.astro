@@ -7,6 +7,7 @@ import Big from '../../components/Big.astro';
 import { getCollection } from 'astro:content';
 import { line } from '../../lib/text';
 import { page } from '../../lib/pages';
+import { to } from '../../lib/links';
 const p = page('press') as ReturnType<typeof page> & { durham: string; articlesHeading: string };
 const news = (await getCollection('news')).map((e) => ({ ...e.data, id: e.id })).sort((a, b) => a.order - b.order);
 ---
@@ -14,7 +15,7 @@ const news = (await getCollection('news')).map((e) => ({ ...e.data, id: e.id }))
   <Bay ground="cream" moves id="articles" labelledby="h-articles">
     <Big text={p.articlesHeading} id="h-articles" />
     <ul class="ruled link-list c-1-12">
-      {news.map((n) => <li><a class="link-title" href={n.link}>{n.title}</a>{n.text && <p set:html={line(n.text, `news/${n.id}`)} />}</li>)}
+      {news.map((n) => <li><a class="link-title" href={to(n.link, `news/${n.id}`)}>{n.title}</a>{n.text && <p set:html={line(n.text, `news/${n.id}`)} />}</li>)}
     </ul>
     <p class="c-1-8 note" set:html={line(p.durham, 'pages.json: press')} />
   </Bay>

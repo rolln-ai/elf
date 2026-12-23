@@ -68,7 +68,9 @@
 .bay-deep   { --ground: var(--deep-maroon); --fg: var(--white); --accent: var(--cream); --timber: var(--cream);  --action: var(--cream);  --action-fg: var(--deep-maroon); --action-edge: var(--cream); --focus: var(--cream); --rule: var(--rule-red); }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 88px; }
+/* the sticky header never covers a focused link or an anchor's target */
+@media (min-width: 1100px) { html { scroll-padding-top: 100px; } }
 body {
   margin: 0;
   background: var(--logo-black);
@@ -93,9 +95,11 @@ a:focus-visible, .btn:focus-visible, summary:focus-visible {
   outline-offset: 3px;
 }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-/* Phone numbers and prices in tabular figures; a phone link is a 48 px target. */
+/* Phone numbers and prices in tabular figures. A phone or mail link stays inline
+   in its sentence (so it never pushes lines apart), and its padding makes a 48 px
+   target without moving the text. */
 .tel, .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-a.tel, a.mail { display: inline-block; padding-block: .55em; margin-block: -.55em; }
+a.tel, a.mail { padding-block: calc(25px - .5em); }
 .nb { white-space: nowrap; }
 
 .skip {
@@ -114,10 +118,9 @@ a.tel, a.mail { display: inline-block; padding-block: .55em; margin-block: -.55e
 
 /* ---------- Hours line ---------- */
 .hours-line { background: var(--logo-black); --focus: var(--cream); }
-.hours-line p { padding-block: 6px; font-size: 1.0625rem; line-height: 1.35; color: var(--cream); }
-@media (max-width: 699px) { .hours-line p { font-size: 1.0625rem; padding-block: 4px; } }
+.hours-line p { padding-block: 0; font-size: 1.0625rem; line-height: 1.35; color: var(--cream); }
 .hours-line a {
-  display: inline-block; padding-block: 7px;
+  display: inline-flex; align-items: center; min-height: 48px;
   color: var(--cream); font-weight: 500;
   text-decoration-thickness: 1px;
 }
@@ -175,7 +178,7 @@ a.tel, a.mail { display: inline-block; padding-block: .55em; margin-block: -.55e
 @media (min-width: 700px) { .menu-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); } }
 .menu-groups h2 { font-size: 1.5rem; line-height: 1.15; }
 .menu-groups h2 a { display: inline-flex; align-items: center; min-height: 48px; color: var(--cream); }
-.menu-groups li a { display: inline-flex; align-items: center; min-height: 44px; color: var(--cream); }
+.menu-groups li a { display: inline-flex; align-items: center; min-height: 48px; color: var(--cream); }
 @media (min-width: 1100px) { .menu { display: none; } }
 
 /* ---------- Buttons ---------- */
@@ -196,20 +199,23 @@ a.tel, a.mail { display: inline-block; padding-block: .55em; margin-block: -.55e
 .btn-act { background: var(--action); color: var(--action-fg); border-color: var(--action-edge); min-height: 56px; padding-inline: 28px; }
 .btn-act:hover { background: transparent; color: var(--fg); border-color: var(--fg); }
 /* At phone widths the header has no posts beside it, so it takes the room they
-   would: the badge, Donate, Museum Tickets, and Menu fit in one row at 360 px. */
+   would: the badge, Donate, Museum Tickets, and Menu fit in one row down to
+   320 px, every label at 17 px and every target 48 px. Below 400 px "Museum
+   Tickets" takes two lines inside its button. */
 @media (max-width: 439px) {
   .head-row { gap: 6px; padding-inline: 12px; }
-  .brand img { width: 44px; height: 44px; }
   .actions { gap: 6px; }
-  .actions .btn { padding-inline: 9px; font-size: 1rem; }
-  .menu > summary { padding-inline: 6px; font-size: 1rem; }
+  .actions .btn { padding-inline: 9px; }
+  .menu > summary { padding-inline: 6px; }
+}
+@media (max-width: 399px) {
+  .actions .btn-solid { white-space: normal; text-align: center; max-width: 6.2em; padding-block: 4px; }
 }
 @media (max-width: 359px) {
   .head-row { gap: 4px; padding-inline: 8px; }
-  .brand img { width: 40px; height: 40px; }
   .actions { gap: 4px; }
-  .actions .btn { padding-inline: 6px; font-size: .9375rem; }
-  .menu > summary { padding-inline: 5px; font-size: .9375rem; }
+  .actions .btn { padding-inline: 7px; }
+  .menu > summary { padding-inline: 5px; }
 }
 
 /* ---------- Bays: the hall's frame ---------- */
@@ -282,21 +288,26 @@ h3, .h3 {
 }
 h4, .h4 { font-size: 1.5rem; line-height: 1.15; color: var(--accent); }
 .bay p + p, .bay p + ul, .bay ul + p { margin-top: .9em; }
-.measure { max-width: 34em; }
+.measure { max-width: 30em; }
+/* one measure for running text in every bay: about 70 characters a line */
+.bay p, .bay li { max-width: 30em; }
 .lede { font-size: 1.1875em; line-height: 1.45; max-width: 30em; }
 .text-link, .links a {
-  display: inline-flex; align-items: center; min-height: 48px;
+  display: inline-flex; align-items: center; min-height: 48px; min-width: 48px;
   color: var(--accent); font-weight: 600;
   text-decoration-thickness: 2px; text-underline-offset: .28em;
 }
 .links { display: flex; flex-wrap: wrap; column-gap: 28px; }
 .cta { margin-top: 1.6rem !important; }
+.sec-text > .cta:first-child, .head-note > .cta:first-child { margin-top: 0 !important; }
+/* the first row's words sit near the heading above it; its rule line stays */
+.grid > .rows > div:first-child, .grid > .email-rows > div:first-child { padding-top: .5rem; }
 .prose a { color: var(--accent); font-weight: 500; text-decoration-thickness: 1px; }
 .prose a.btn { text-decoration: none; }
 .prose ul.list > li { position: relative; padding-left: 1.1em; }
 .prose ul.list > li::before { content: ""; position: absolute; left: 0; top: .72em; width: .45em; height: 2px; background: currentColor; }
 .prose ul.list > li + li { margin-top: .35em; }
-.note { font-size: 1em; }
+.note { font-size: max(1em, 1.0625rem); }
 
 /* ---------- Home: first screen ---------- */
 .hero .frame { padding-top: calc(var(--beam) + clamp(1.5rem, 2.6vw, 2.5rem)); padding-bottom: calc(var(--space) * .6); }
@@ -331,7 +342,7 @@ figcaption { margin-top: .6rem; font-size: 1.0625rem; }
 
 /* ---------- Text blocks beside or under photos ---------- */
 .block h3 { margin-bottom: .7rem; }
-.block p, .block ul { max-width: 34em; }
+.block p, .block ul { max-width: 30em; }
 .stack > * + * { margin-top: 2rem; }
 .stack-sm > * + * { margin-top: 1.25rem; }
 .split { display: grid; gap: 2rem; }
@@ -343,7 +354,7 @@ figcaption { margin-top: .6rem; font-size: 1.0625rem; }
 .price-table tr:last-child th, .price-table tr:last-child td { border-bottom: 1px solid var(--rule); }
 .price-table th[scope="row"] { font-weight: 400; padding-right: 1.5rem; }
 .price-table td { font-weight: 600; text-align: right; white-space: nowrap; }
-.price-table thead th { font-weight: 600; font-size: 1rem; }
+.price-table thead th { font-weight: 600; font-size: 1.0625rem; }
 
 /* ---------- Definition rows (hours, holiday hours, schedules) ---------- */
 .rows > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: .1rem 1.5rem; padding: .7rem 0; border-top: 1px solid var(--rule); }
@@ -368,7 +379,7 @@ figcaption { margin-top: .6rem; font-size: 1.0625rem; }
 .page-head .grid { row-gap: clamp(1.25rem, 2vw, 1.75rem); }
 .page-head h1.big { color: var(--cream); }
 .head-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-.head-note { max-width: 40em; }
+.head-note { max-width: 36em; }
 .head-note p + p { margin-top: .9em; }
 .head-note .links a { color: var(--white); }
 .head-note.below { font-size: 1.0625rem; }
@@ -378,7 +389,7 @@ figcaption { margin-top: .6rem; font-size: 1.0625rem; }
 .sec-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .sec-text > * + * { margin-top: .9em; }
 .sec-text .cta { margin-top: 1.6rem; }
-.note { font-size: 1rem; }
+.note { font-size: 1.0625rem; }
 /* Small bullet lists inside blocks, membership levels, and the like */
 .bullets > li { position: relative; padding-left: 1.1em; }
 .bullets > li::before { content: ""; position: absolute; left: 0; top: .72em; width: .45em; height: 2px; background: var(--timber); }
@@ -393,7 +404,7 @@ figcaption { margin-top: .6rem; font-size: 1.0625rem; }
 .ruled-sm > li { padding-block: .8rem; border-top-width: 1px; }
 .ruled-sm > li:last-child { border-bottom-width: 1px; }
 .item-list > li { font-size: 1.125rem; }
-.link-list > li > p { margin-top: .3em; max-width: 44em; }
+.link-list > li > p { margin-top: .3em; max-width: 30em; }
 .link-title {
   display: inline-flex; align-items: center; min-height: 48px;
   font-family: var(--display); font-size: clamp(1.5rem, 2.4vw, 2.25rem); line-height: 1.1;
@@ -410,8 +421,8 @@ figcaption { margin-top: .6rem; font-size: 1.0625rem; }
 .event-time { font-weight: 400; }
 .event-time::before { content: ", "; }
 .event-title { font-size: 1.1875em; line-height: 1.35; margin-top: .2em; }
-.event-text { margin-top: .4em; max-width: 40em; }
-.event .text-link { min-height: 44px; }
+.event-text { margin-top: .4em; max-width: 30em; }
+.event .text-link { min-height: 48px; }
 @media (min-width: 1100px) { .event-columns .event-list { columns: 2; column-gap: var(--gap); } .event-columns .event-month { break-inside: avoid; } }
 
 /* Hours, address, and prices set large */
@@ -436,7 +447,7 @@ figcaption { margin-top: .6rem; font-size: 1.0625rem; }
 .area h3, .space h3 { font-size: clamp(1.5rem, 2.2vw, 2rem); }
 .level { padding-top: 1.25rem; border-top: 2px solid var(--timber); }
 .level h3 { margin-bottom: .8rem; }
-.level-price { font-family: var(--text); font-size: .6em; font-weight: 600; color: var(--fg); white-space: nowrap; }
+.level-price { font-family: var(--text); font-size: max(.6em, 1.0625rem); font-weight: 600; color: var(--fg); white-space: nowrap; }
 
 /* Legacy gifts: the bequest words to copy */
 .bequest { grid-column: 1 / -1; }
@@ -454,11 +465,11 @@ figcaption { margin-top: .6rem; font-size: 1.0625rem; }
 .person-role { font-weight: 600; color: var(--accent); }
 .person-id a.mail { color: var(--accent); overflow-wrap: anywhere; }
 .portrait img { width: 100%; max-width: 300px; height: auto; }
-.person-bio { max-width: 40em; font-size: 1.0625rem; }
+.person-bio { max-width: 30em; }
 .person-bio > * + * { margin-top: .9em; }
 
 /* Contact emails */
-.email-rows dd a { color: var(--accent); overflow-wrap: anywhere; display: inline-block; padding-block: 8px; margin-block: -8px; }
+.email-rows dd a { color: var(--accent); overflow-wrap: anywhere; display: inline-flex; align-items: center; min-height: 48px; padding-block: 0; }
 
 .bay p, .bay li, .bay dd { overflow-wrap: break-word; }
 .link-list p { overflow-wrap: anywhere; }
@@ -470,22 +481,23 @@ figcaption { margin-top: .6rem; font-size: 1.0625rem; }
 .foot-brand img { width: 96px; height: 96px; }
 .foot-name { margin-top: 1rem; font-family: var(--display); font-size: 1.5rem; line-height: 1.15; color: var(--cream); max-width: 12em; }
 .foot-h { font-size: 1.5rem; line-height: 1.15; color: var(--white); margin-bottom: .6rem; }
+.foot-h a { display: inline-flex; align-items: center; min-height: 48px; }
 .foot-col p + p { margin-top: .6em; }
 .foot-col a { color: var(--cream); }
-.foot-col li a { min-height: 44px; display: inline-flex; align-items: center; }
+.foot-col li a { min-height: 48px; display: inline-flex; align-items: center; }
 .foot-map { display: grid; gap: 1.5rem var(--gap); }
 @media (min-width: 700px) { .foot-map { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .foot-map { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .foot-map h3 { font-size: 1.375rem; color: var(--white); }
-.foot-map h3 a { color: var(--white); display: inline-flex; min-height: 44px; align-items: center; }
+.foot-map :is(h2, h3) a { color: var(--white); display: inline-flex; min-height: 48px; align-items: center; }
 .preview-note {
   padding-top: 1.5rem;
   border-top: 1px solid var(--rule-night);
   font-size: 1.0625rem; color: var(--cream); max-width: 60em;
 }
 .preview-note p + p { margin-top: .4em; }
-.preview-note a { color: var(--cream); display: inline-block; padding-block: 10px; margin-block: -10px; }
-.foot-legal { font-size: 1rem; }
+.preview-note a { color: var(--cream); padding-block: calc(25px - .5em); }
+.foot-legal { font-size: 1.0625rem; }
 .foot-legal a { color: var(--cream); }
 
 /* ---------- Twelve-column placements (wide screens) ---------- */

@@ -1,0 +1,86 @@
+---
+import '../styles/site.css';
+import Header from '../components/Header.astro';
+import HoursLine from '../components/HoursLine.astro';
+import Footer from '../components/Footer.astro';
+import { site, indexable, phoneHref, cityLine } from '../lib/site';
+import share from '../lib/share.json';
+import { readFileSync } from 'node:fs';
+import { address } from '../lib/route';
+import { createHash } from 'node:crypto';
+// site.js is served with a day's cache; the query string changes when the file does.
+const jsv = createHash('sha256').update(readFileSync('public/js/site.js')).digest('hex').slice(0, 10);
+
+interface Props {
+  title: string; description: string; home?: boolean; canonicalPath?: string; noindex?: boolean; noCanonical?: boolean;
+  ld?: Record<string, unknown>[];
+  /** The share card's name in share.json, when it isn't the page's own. */
+  card?: string;
+}
+const { title, description, home = false, noindex = false, noCanonical = false, ld = [] } = Astro.props;
+const path = Astro.props.canonicalPath ?? address(Astro.url.pathname);
+// Every tab title ends the same way, with one suffix (design review D20): a suffix
+// the old title carried after " | " ("| WMMI", "| Western Museum of Mining and
+// Industry") gives way to the museum's name, set once.
+const lead = title.split(' | ')[0].trim();
+const fullTitle = /Western Museum of Mining (&|and) Industry/.test(lead) ? lead : `${lead} | ${site.name}`;
+const canonical = new URL(path, Astro.site).href;
+const cards = share.cards as Record<string, { file: string; alt: string }>;
+const pages = share.pages as Record<string, string>;
+const card = cards[Astro.props.card ?? pages[path] ?? 'default'] ?? cards.default;
+const og = new URL(`/${card.file}`, Astro.site).href;
+// The museum as the footer and Plan your visit show it: name, address, phone, and
+// the regular hours (Monday to Saturday, 9am to 4pm).
+const org = {
+  '@context': 'https://schema.org', '@type': 'Museum', '@id': new URL('/#museum', Astro.site).href,
+  name: site.name, alternateName: site.short, url: new URL('/', Astro.site).href, description: site.description,
+  logo: new URL('/icon-512.png', Astro.site).href, image: og,
+  telephone: phoneHref.replace('tel:', ''),
+  address: { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.address.city, addressRegion: site.address.region, postalCode: site.address.zip, addressCountry: 'US' },
+  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '16:00' }],
+  hasMap: site.address.map,
+  sameAs: [site.links.facebook, site.links.instagram, site.links.x, site.links.linkedin],
+};
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: new URL('/', Astro.site).href, inLanguage: 'en', publisher: { '@id': org['@id'] } };
+const graph = home ? [org, website, ...ld] : [org, ...ld];
+void cityLine;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {!noCanonical && <link rel="canonical" href={canonical} />}
+    {(!indexable || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#231F20" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/marcellus-sc-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={card.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline src={`/js/site.js?v=${jsv}`} defer></script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
+  </head>
+  <body class={home ? 'home' : 'inner'}>
+    <a href="#main" class="skip">Skip to content</a>
+    <Header />
+    <HoursLine />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

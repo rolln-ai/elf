@@ -1,0 +1,14 @@
+---
+// Legacy Gifts: the bequest language word for word (src/lib/legal.ts), in a box
+// that selects whole with one tap, and a Copy button where scripts run.
+import Inner from '../../components/Inner.astro';
+import { BEQUEST } from '../../lib/legal';
+import { page } from '../../lib/pages';
+const p = page('legacy') as ReturnType<typeof page> & { copyLabel: string };
+---
+<Inner name="legacy" card="support">
+  <div class="bequest" slot="first">
+    <p class="copy-text" id="bequest">{BEQUEST}</p>
+    <p><button type="button" class="btn btn-line-fg copy" data-copy="#bequest" aria-live="polite" hidden>{p.copyLabel}</button></p>
+  </div>
+</Inner>

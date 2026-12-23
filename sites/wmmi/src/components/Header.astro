@@ -1,0 +1,49 @@
+---
+// The sticky header on every page and at every width: the round cog badge (never
+// animated), Museum Tickets (the one solid button, to FareHarbor), Donate (the
+// cream outline, to the Donate page), the four links from 1100 px up, and Menu at
+// every width, right after the badge and the four links (design review D9), so all
+// seven sections, Contact, and the phone are one tap away everywhere. The menu is
+// a <details> disclosure, so it works with no JavaScript; public/js/site.js closes
+// it on Escape and returns focus to Menu. Its first lines are the hours and the
+// phone, one tap from the button.
+import logo from '../assets/brand/logo-footer.png';
+import { site, nav, menu, hoursLine, phoneHref, VISIT, DONATE } from '../lib/site';
+import { address } from '../lib/route';
+const here = address(Astro.url.pathname);
+// The one nav link whose section holds this page (the longest match wins, so the
+// campus page lights WMMI Campus, not Plan Your Visit).
+const active = nav.filter((n) => here.startsWith(n.section)).sort((a, b) => b.section.length - a.section.length)[0]?.href;
+---
+<header class="site-head">
+  <div class="frame-row head-row">
+    <a class="brand" href="/"><img src={logo.src} width="64" height="64" alt="Western Museum of Mining & Industry home" /></a>
+    <nav class="nav" aria-label="Main">
+      {nav.map((n) => <a href={n.href} aria-current={n.href === active ? (here === n.href ? 'page' : 'true') : undefined}>{n.label}</a>)}
+    </nav>
+    <details class="menu">
+      <summary>Menu</summary>
+      <div class="menu-panel">
+        <div class="frame-row">
+          <div class="menu-visit">
+            <p><a href={VISIT}>{hoursLine}</a></p>
+            <p><a class="tel" data-call="menu" href={phoneHref}>{site.phone}</a></p>
+          </div>
+          <nav class="menu-groups" aria-label="All pages">
+            {menu.map((g) => (
+              <div>
+                <h2><a href={g.href}>{g.label}</a></h2>
+                <ul>{g.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+              </div>
+            ))}
+            <div><h2><a href="/contact.html">Contact</a></h2></div>
+          </nav>
+        </div>
+      </div>
+    </details>
+    <div class="actions">
+      <a class="btn btn-line" href={DONATE}>Donate</a>
+      <a class="btn btn-solid" href={site.links.tickets}>Museum Tickets</a>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,628 @@
+/* Western Museum of Mining & Industry, built from Opus's "Post & Beam" concept,
+   with Fable's Marcellus SC (from its "Through" concept) as the one display face.
+   One idea: the page is framed like the museum's timber machine hall. Two posts
+   run the length of the page on the grid's outer lines, and every section is one
+   bay of the hall, capped by its own beam, with knee braces in its corners. */
+
+@font-face {
+  font-family: "Marcellus SC";
+  src: url("/fonts/marcellus-sc-latin.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo-latin-var.woff2") format("woff2");
+  font-weight: 400 600; font-style: normal; font-display: swap;
+}
+
+:root {
+  /* Brand colors (brief section 6) */
+  --logo-black: #231F20;
+  --maroon: #7D0C00;
+  --deep-maroon: #4A0700;
+  --copper: #7D4500;
+  --cream: #E9E3B8;
+  --ink: #222222;
+  --white: #FFFFFF;
+  /* Hairlines (decorative; each row's words stand on their own) */
+  --rule-night: rgba(233, 227, 184, .35);
+  --rule-night-soft: rgba(233, 227, 184, .18);
+  --rule-red: rgba(233, 227, 184, .45);
+  --rule-paper: rgba(34, 34, 34, .3);
+
+  /* Frame geometry: edge (outside the posts), post, inset (post to content) */
+  --edge: 0px;
+  --post: 10px;
+  --beam: 14px;
+  --inset: 18px;
+  --gap: 16px;
+  --brace: 40px;
+  --pad: calc(var(--edge) + var(--post) + var(--inset));
+  --space: 4.5rem;
+
+  /* Big heads: each one's size is the grid's width over its longest word (in
+     ems of Marcellus SC, measured at build time into --w), up to --cap. */
+  --cap: 4.5rem;
+
+  --display: "Marcellus SC", Georgia, serif;
+  --text: "Archivo", "Helvetica Neue", Arial, sans-serif;
+}
+@media (min-width: 700px) {
+  :root { --edge: 16px; --post: 18px; --beam: 26px; --inset: 30px; --gap: 20px; --space: 6.5rem; --brace: 76px; --cap: 9rem; }
+}
+@media (min-width: 1100px) {
+  :root { --edge: 24px; --post: 28px; --beam: 40px; --inset: 44px; --gap: 24px; --space: 9rem; --brace: 104px; --cap: 13rem; }
+}
+
+/* Role tokens, one job each, set per bay (scripts/contrast.mjs checks every pair):
+   --ground  the bay's solid field
+   --fg      body and heading text
+   --accent  h3 and link text
+   --timber  posts, beam, and braces (decorative)
+   --action  solid button ground; --action-fg its label
+   --focus   focus ring */
+.bay-black  { --ground: var(--logo-black); --fg: var(--cream); --accent: var(--white); --timber: var(--cream);  --action: var(--maroon); --action-fg: var(--white); --action-edge: var(--cream); --focus: var(--cream); --rule: var(--rule-night); }
+.bay-cream  { --ground: var(--cream);      --fg: var(--ink);   --accent: var(--maroon); --timber: var(--copper); --action: var(--maroon); --action-fg: var(--white); --action-edge: var(--maroon); --focus: var(--maroon); --rule: var(--rule-paper); }
+.bay-maroon { --ground: var(--maroon);     --fg: var(--white); --accent: var(--cream);  --timber: var(--cream);  --action: var(--cream);  --action-fg: var(--maroon); --action-edge: var(--cream); --focus: var(--cream); --rule: var(--rule-red); }
+.bay-white  { --ground: var(--white);      --fg: var(--ink);   --accent: var(--maroon); --timber: var(--copper); --action: var(--maroon); --action-fg: var(--white); --action-edge: var(--maroon); --focus: var(--maroon); --rule: var(--rule-paper); }
+.bay-deep   { --ground: var(--deep-maroon); --fg: var(--white); --accent: var(--cream); --timber: var(--cream);  --action: var(--cream);  --action-fg: var(--deep-maroon); --action-edge: var(--cream); --focus: var(--cream); --rule: var(--rule-red); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 88px; }
+/* the sticky header never covers a focused link or an anchor's target */
+@media (min-width: 1100px) { html { scroll-padding-top: 100px; } }
+body {
+  margin: 0;
+  background: var(--logo-black);
+  color: var(--cream);
+  font-family: var(--text);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+@media (min-width: 1100px) { body { font-size: 1.25rem; } }
+img { display: block; max-width: 100%; height: auto; }
+figure { margin: 0; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--display); font-weight: 400; font-style: normal; letter-spacing: 0; overflow-wrap: normal; word-break: normal; hyphens: none; }
+p, dl, dd { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+[hidden] { display: none !important; }
+main:focus { outline: none; }
+
+a { color: inherit; text-underline-offset: .22em; }
+a:focus-visible, .btn:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--focus, var(--cream));
+  outline-offset: 3px;
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Phone numbers and prices in tabular figures. A phone or mail link stays inline
+   in its sentence (so it never pushes lines apart), and its padding makes a 48 px
+   target without moving the text. */
+.tel, .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+a.tel, a.mail { padding-block: calc(25px - .5em); }
+.nb { white-space: nowrap; }
+
+.skip {
+  position: absolute; left: 12px; top: -80px; z-index: 50;
+  background: var(--cream); color: var(--logo-black);
+  padding: 12px 18px; font-weight: 600; --focus: var(--maroon);
+}
+.skip:focus { top: 12px; }
+
+/* ---------- Rows that share the frame's column lines ---------- */
+.frame-row {
+  width: min(1440px, 100%);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+/* ---------- Hours line ---------- */
+.hours-line { background: var(--logo-black); --focus: var(--cream); }
+.hours-line p { padding-block: 0; font-size: 1.0625rem; line-height: 1.35; color: var(--cream); }
+.hours-line a {
+  display: inline-flex; align-items: center; min-height: 48px;
+  color: var(--cream); font-weight: 500;
+  text-decoration-thickness: 1px;
+}
+/* the Holiday Hours link sits beside the hours, or under them on the same column line */
+.hours-line p.frame-row { display: flex; flex-wrap: wrap; column-gap: .75em; }
+.hours-line .dated:not([hidden]) { display: flex; }
+
+/* ---------- Header ---------- */
+.site-head {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--logo-black);
+  --focus: var(--cream);
+  border-bottom: 1px solid var(--rule-night-soft);
+}
+.head-row {
+  display: flex; align-items: center; gap: 8px;
+  min-height: 68px; padding-block: 8px;
+}
+.brand { flex: none; display: block; border-radius: 50%; }
+.brand img { width: 48px; height: 48px; }
+@media (min-width: 1100px) { .brand img { width: 60px; height: 60px; } .head-row { min-height: 76px; gap: 12px; } }
+.nav { display: none; }
+@media (min-width: 1100px) {
+  .nav { display: flex; gap: 4px; margin-left: 20px; }
+  .nav a {
+    display: inline-flex; align-items: center; min-height: 48px; padding-inline: 12px;
+    color: var(--cream); text-decoration: none; font-weight: 500; font-size: 1.125rem;
+  }
+  .nav a:hover, .nav a[aria-current] { text-decoration: underline; text-underline-offset: .3em; }
+}
+.actions { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+
+/* Menu, at every width: a <details> disclosure, so it opens and closes without
+   JavaScript. public/js/site.js adds Escape (focus goes back to Menu). It follows
+   the badge on phones and the four links from 1100 px up. */
+.menu { position: static; }
+.menu > summary {
+  list-style: none; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; min-width: 48px; padding: 0 12px;
+  font-weight: 600; font-size: 1.0625rem; color: var(--cream);
+  border: 2px solid transparent; text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 2px;
+}
+.menu > summary::-webkit-details-marker { display: none; }
+.menu[open] > summary { border-color: var(--cream); text-decoration: none; }
+.menu-panel {
+  position: absolute; left: 0; right: 0; top: 100%;
+  max-height: calc(100svh - 100%); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--logo-black); color: var(--cream);
+  border-top: 1px solid var(--rule-night);
+  border-bottom: 2px solid var(--cream);
+}
+.menu-panel .frame-row { padding-block: 18px 28px; }
+.menu-visit { padding-bottom: 16px; border-bottom: 1px solid var(--rule-night); }
+.menu-visit p + p { margin-top: .25rem; }
+.menu-visit a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; color: var(--white); }
+.menu-groups { display: grid; gap: 20px; padding-top: 18px; }
+@media (min-width: 700px) { .menu-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); } }
+.menu-groups h2 { font-size: 1.5rem; line-height: 1.15; }
+.menu-groups h2 a { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; color: var(--cream); }
+.menu-groups li a { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; color: var(--cream); }
+@media (min-width: 1100px) {
+  .menu > summary { font-size: 1.125rem; }
+  .menu-groups { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .menu-visit { display: flex; flex-wrap: wrap; column-gap: 2rem; }
+  .menu-visit p + p { margin-top: 0; }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 14px;
+  font-family: var(--text); font-weight: 600; font-size: 1.0625rem; line-height: 1.1;
+  text-decoration: none; white-space: nowrap;
+  border: 2px solid transparent;
+}
+/* long labels in page bodies wrap instead of running past the post */
+.cta .btn, .btns .btn { white-space: normal; max-width: 100%; padding-block: 10px; text-align: center; }
+@media (min-width: 700px) { .btn { padding: 0 22px; font-size: 1.125rem; } }
+.btn-solid { background: var(--maroon); color: var(--white); border-color: var(--cream); }
+.btn-solid:hover { background: var(--deep-maroon); }
+.btn-line { color: var(--cream); border-color: var(--cream); }
+.btn-line:hover { background: var(--cream); color: var(--logo-black); }
+.btn-act { background: var(--action); color: var(--action-fg); border-color: var(--action-edge); min-height: 56px; padding-inline: 28px; }
+.btn-act:hover { background: transparent; color: var(--fg); border-color: var(--fg); }
+/* At phone widths the header has no posts beside it, so it takes the room they
+   would: the badge, Donate, Museum Tickets, and Menu fit in one row down to
+   320 px, every label at 17 px and every target 48 px. Below 400 px "Museum
+   Tickets" takes two lines inside its button. */
+@media (max-width: 439px) {
+  .head-row { gap: 6px; padding-inline: 12px; }
+  .actions { gap: 6px; }
+  .actions .btn { padding-inline: 9px; }
+  .menu > summary { padding-inline: 6px; }
+}
+@media (max-width: 399px) {
+  .actions .btn-solid { white-space: normal; text-align: center; max-width: 6.2em; padding-block: 4px; }
+}
+@media (max-width: 359px) {
+  .head-row { gap: 4px; padding-inline: 8px; }
+  .actions { gap: 4px; }
+  .actions .btn { padding-inline: 7px; }
+  .menu > summary { padding-inline: 5px; }
+}
+
+/* ---------- Bays: the hall's frame ---------- */
+.bay { background: var(--ground); color: var(--fg); }
+.frame {
+  position: relative;
+  width: min(1440px, 100%);
+  margin-inline: auto;
+  /* the first row starts below the knee braces, so no timber touches a word or a photo */
+  padding: calc(var(--beam) + max(var(--space) * .62, var(--brace) + .75rem)) var(--pad) var(--space);
+  container-type: inline-size;
+}
+/* the two posts */
+.frame::before, .frame::after {
+  content: ""; position: absolute; top: 0; bottom: 0;
+  width: var(--post); background: var(--timber);
+}
+.frame::before { left: var(--edge); }
+.frame::after { right: var(--edge); }
+/* the beam that caps the bay: it rests on both posts and runs past them,
+   the way the hall's tie beams do */
+.beam {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: var(--beam); background: var(--timber);
+  transform-origin: left center;
+}
+/* knee braces: the diagonal timbers that tie each post to its beam */
+.brace {
+  position: absolute; top: var(--beam);
+  width: var(--brace); height: var(--brace);
+  --t: calc(var(--post) * .5);
+  pointer-events: none;
+}
+.brace-l {
+  left: calc(var(--edge) + var(--post));
+  background: linear-gradient(to bottom right, transparent calc(50% - var(--t)), var(--timber) calc(50% - var(--t)), var(--timber) calc(50% + var(--t)), transparent calc(50% + var(--t)));
+  transform-origin: top left;
+}
+.brace-r {
+  right: calc(var(--edge) + var(--post));
+  background: linear-gradient(to bottom left, transparent calc(50% - var(--t)), var(--timber) calc(50% - var(--t)), var(--timber) calc(50% + var(--t)), transparent calc(50% + var(--t)));
+  transform-origin: top right;
+}
+/* A bay's content starts below its braces, so no state of the timber touches the type. */
+.frame > .grid { position: relative; }
+
+/* ---------- One shared grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: calc(var(--space) * .42);
+}
+.grid > * { grid-column: 1 / -1; min-width: 0; }
+
+/* ---------- Type ---------- */
+/* The big heads, Fable's way: the full content width under the beam, sized so the
+   longest word fills the grid (100cqi is the grid's width; --w is that word's width
+   in ems), one weight, no italics, in the museum's own case. Marcellus SC draws
+   lowercase as small capitals, so their capitals ("WORKING") stay full size. */
+.big {
+  --fw: var(--w, 6);
+  font-size: min(var(--cap), calc(100cqi / var(--fw)));
+  line-height: .96;
+  color: var(--fg);
+  text-wrap: balance;
+}
+/* From 700 px up a held head keeps its line count (src/lib/fit.ts): --wl is the
+   narrowest line, in ems, that sets it in one line (a big title) or two. */
+@media (min-width: 700px) { .big.held { --fw: var(--wl); } }
+/* On a laptop a page's title also gives way to a short screen, so its lede and its
+   first button share the first screen at 1280 by 720 (D1). At 900 px tall and up
+   neither limit binds. */
+@media (min-width: 1100px) {
+  h1.big { font-size: min(var(--cap), 23vh, calc(100cqi / var(--fw))); }
+  h1.big-m { font-size: min(var(--cap-m), 13.4vh, calc(100cqi / var(--fw))); }
+}
+h3, .h3 {
+  font-size: clamp(1.625rem, 2.6vw, 2.625rem);
+  line-height: 1.1;
+  color: var(--accent);
+}
+h4, .h4 { font-size: 1.5rem; line-height: 1.15; color: var(--accent); }
+.bay p + p, .bay p + ul, .bay ul + p { margin-top: .9em; }
+.measure { max-width: 30em; }
+/* one measure for running text in every bay: about 70 characters a line */
+.bay p, .bay li { max-width: 30em; }
+.lede { font-size: 1.3125rem; line-height: 1.45; max-width: 30em; }
+/* One lede size at each width (design review D19): 21 px, and 22 px from 1100 px up,
+   a clear step above the 20 px body that keeps the title, lede, and first action
+   on a 1280 by 720 screen. */
+@media (min-width: 1100px) { .lede { font-size: 1.375rem; } }
+.text-link, .links a {
+  display: inline-flex; align-items: center; min-height: 48px; min-width: 48px;
+  color: var(--accent); font-weight: 600;
+  text-decoration-thickness: 2px; text-underline-offset: .28em;
+}
+.links { display: flex; flex-wrap: wrap; column-gap: 28px; }
+.cta { margin-top: 1.6rem !important; }
+.sec-text > .cta:first-child, .head-note > .cta:first-child { margin-top: 0 !important; }
+/* the first row's words sit near the heading above it; its rule line stays */
+.grid > .rows > div:first-child, .grid > .email-rows > div:first-child { padding-top: .5rem; }
+.prose a { color: var(--accent); font-weight: 500; text-decoration-thickness: 1px; }
+.prose a.btn { text-decoration: none; }
+.prose ul.list > li { position: relative; padding-left: 1.1em; }
+.prose ul.list > li::before { content: ""; position: absolute; left: 0; top: .72em; width: .45em; height: 2px; background: currentColor; }
+.prose ul.list > li + li { margin-top: .35em; }
+.note { font-size: 1em; } /* notes at the body size (D19) */
+
+/* ---------- Home: first screen ---------- */
+/* The headline starts below the knee braces at every width, so every line keeps
+   the column line and no brace touches a letter (design review D4). */
+.hero .frame { padding-top: calc(var(--beam) + var(--brace) + .75rem); padding-bottom: calc(var(--space) * .6); }
+.hero .grid { row-gap: clamp(1.25rem, 2vw, 1.75rem); }
+/* Sized by the screen's height as well as its width, so a short laptop still shows
+   the lead photo's people under the headline (D2): the last term sets it in three
+   lines at 1366 by 768 and 1280 by 720, so a child's face shows. */
+.hero h1 {
+  font-size: clamp(2rem, min(6.3vw, 8.4vh, (100vh - 400px) * .145), 5.625rem);
+  line-height: .96;
+  color: var(--cream);
+  text-wrap: pretty;
+}
+.hero-photo img { width: 100%; aspect-ratio: 1200 / 760; object-fit: cover; object-position: 50% 40%; }
+.hero-note p { max-width: 34em; }
+.hero-note .links a { color: var(--white); }
+@media (max-width: 699px) {
+  /* On phones the photo comes first, with no text on it, then the words on black. */
+  .hero-photo { order: -1; margin-inline: calc(var(--inset) * -1); }
+  .hero h1 { font-size: clamp(1.875rem, 8.4vw, 2.5rem); line-height: 1.02; }
+}
+
+/* ---------- Photos ---------- */
+.ph img { width: 100%; }
+.ph-wide img { aspect-ratio: 2 / 1; object-fit: cover; }
+.ph-43 img { aspect-ratio: 4 / 3; object-fit: cover; }
+.ph-169 img { aspect-ratio: 16 / 9; object-fit: cover; }
+.ph-tall img { aspect-ratio: 3 / 4; object-fit: cover; }
+.ph-sq img { aspect-ratio: 1; object-fit: cover; }
+figcaption { margin-top: .6rem; font-size: 1.0625rem; }
+
+/* ---------- Text blocks beside or under photos ---------- */
+.block :is(h3, .h3) { margin-bottom: .7rem; }
+.block p, .block ul { max-width: 30em; }
+.stack > * + * { margin-top: 2rem; }
+.stack-sm > * + * { margin-top: 1.25rem; }
+.split { display: grid; gap: 2rem; }
+/* A link that ends its sentence as the sentence's only action sits on its own line
+   with a 48 px tap area (src/lib/text.ts, design review D18). */
+.own { display: flex; align-items: center; }
+.own a { display: inline-flex; align-items: center; min-height: 48px; min-width: 0; overflow-wrap: anywhere; }
+/* One stack spacing inside a bay (design review D17): a head, then its text, then
+   its note and button together, and the next group a stack step below. */
+.cta + .split, .cta + .stack { margin-top: 2rem; }
+@media (max-width: 1099px) { .sub > :is(h3, h4) + * { margin-top: .8em; } }
+
+/* ---------- Tables (admission) ---------- */
+.price-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.price-table caption { text-align: left; font-family: var(--display); font-size: clamp(1.625rem, 2.6vw, 2.625rem); color: var(--accent); padding-bottom: .8rem; line-height: 1.1; }
+.price-table th, .price-table td { text-align: left; padding: .7rem 0; border-top: 1px solid var(--rule); vertical-align: top; }
+.price-table tr:last-child th, .price-table tr:last-child td { border-bottom: 1px solid var(--rule); }
+.price-table th[scope="row"] { font-weight: 400; padding-right: 1.5rem; }
+.price-table td { font-weight: 600; text-align: right; white-space: nowrap; }
+.price-table thead th { font-weight: 600; font-size: 1.0625rem; }
+
+/* ---------- Definition rows (hours, holiday hours, schedules) ---------- */
+.rows > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: .1rem 1.5rem; padding: .7rem 0; border-top: 1px solid var(--rule); }
+.rows > div:last-child { border-bottom: 1px solid var(--rule); }
+.rows dt { font-weight: 600; }
+@media (min-width: 700px) { .rows > div { grid-template-columns: minmax(10em, 1fr) 2fr; } }
+
+/* ---------- Named lists (programs, levels, machines, people) ---------- */
+.ruled > li, .ruled > div { padding-block: 1.5rem; border-top: 2px solid var(--timber); }
+.ruled > li:last-child, .ruled > div:last-child { border-bottom: 2px solid var(--timber); }
+.ruled h3 { margin-bottom: .6rem; }
+.two-col { display: grid; gap: 0 var(--gap); }
+@media (min-width: 700px) { .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); } .two-col > :nth-last-child(2):nth-child(odd) { border-bottom: 2px solid var(--timber); } }
+
+/* ---------- Copyable bequest language ---------- */
+.copy-text { font-size: 1.1875em; line-height: 1.5; max-width: 32em; padding: 1.5rem 0; border-block: 2px solid var(--timber); user-select: all; }
+
+/* ---------- Inner pages ---------- */
+/* Page head: the black first bay, its big head, then the lead photo (8 columns) with
+   the words beside it, or the words alone under the head. */
+.page-head .frame { padding-bottom: calc(var(--space) * .6); }
+.page-head .grid { row-gap: clamp(1.25rem, 2vw, 1.75rem); }
+.page-head h1.big { color: var(--cream); }
+.head-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.head-note { max-width: 36em; }
+.head-note p + p { margin-top: .9em; }
+.head-note .links a { color: var(--white); }
+.btns { display: flex; flex-wrap: wrap; gap: 12px 14px; }
+.btn-line-fg { background: transparent; color: var(--fg); border-color: var(--fg); }
+.btn-line-fg:hover { background: var(--fg); color: var(--ground); }
+.sec-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.sec-text > * + * { margin-top: .9em; }
+.sec-text .cta { margin-top: 1.6rem; }
+/* Small bullet lists inside blocks, membership levels, and the like */
+.bullets > li { position: relative; padding-left: 1.1em; }
+.bullets > li::before { content: ""; position: absolute; left: 0; top: .72em; width: .45em; height: 2px; background: var(--timber); }
+.bullets > li + li { margin-top: .35em; }
+.block > * + * { margin-top: .8em; }
+.block .ph { margin-bottom: 1.1rem; }
+@media (min-width: 700px) { .block .rows > div { grid-template-columns: minmax(8em, 1fr) 2fr; } }
+@media (min-width: 700px) and (max-width: 1099px) { .blocks:has(.rows) { grid-template-columns: minmax(0, 1fr); } }
+.blocks { display: grid; gap: 2.75rem var(--gap); }
+@media (min-width: 700px) { .blocks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .blocks-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ruled-sm > li { padding-block: .8rem; border-top-width: 1px; }
+.ruled-sm > li:last-child { border-bottom-width: 1px; }
+.link-list > li > p { margin-top: .3em; max-width: 30em; }
+.link-title {
+  display: inline-flex; align-items: center; min-height: 48px;
+  font-family: var(--display); font-size: clamp(1.5rem, 2.4vw, 2.25rem); line-height: 1.1;
+  color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1100px) { .link-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); } .link-list > :nth-last-child(2):nth-child(odd) { border-bottom: 2px solid var(--timber); } }
+
+/* Event lists: month heads, then each row's date, title, and link */
+.event-month + .event-month { margin-top: 2.5rem; }
+.event-month h3, .event-month h4 { margin-bottom: .8rem; }
+.holiday > h3 { margin-bottom: .8rem; }
+.event-when { font-weight: 600; }
+.event-time { font-weight: 400; }
+.event-time::before { content: ", "; }
+.event-title { font-size: 1.1875em; line-height: 1.35; margin-top: .2em; }
+.event-text { margin-top: .4em; max-width: 30em; }
+.event .text-link { min-height: 48px; }
+/* Every event list runs in the calendar's two columns from 1100 px up (D12); a month
+   may run on into the second column, but a row and its month's head never split. */
+@media (min-width: 1100px) {
+  .event-list:not(.compact) { columns: 2; column-gap: var(--gap); }
+  .event-list:not(.compact) .event { break-inside: avoid; }
+  /* a month stays in one column, so no row sits above its month head (check-lines) */
+  .event-list:not(.compact) .event-month { break-inside: avoid-column; }
+  .event-month :is(h3, h4) { break-after: avoid; }
+}
+
+/* Hours, address, and prices set large */
+.hours-big { font-family: var(--display); font-style: normal; font-size: clamp(1.75rem, 3.4vw, 3.25rem); line-height: 1.1; color: var(--fg); }
+.big-prices th[scope="row"], .big-prices td { font-size: 1.1875rem; padding-block: .85rem; }
+.num-col { text-align: right !important; }
+
+/* The mid cap: heads that would take three or more lines at 1440, heads over working
+   content, and page titles that take more than one line (src/lib/fit.ts) */
+.big-m { font-size: min(var(--cap-m, 4.5rem), calc(100cqi / var(--fw))); }
+@media (min-width: 700px) { .big-m { --cap-m: 6rem; } }
+@media (min-width: 1100px) { .big-m { --cap-m: 7.5rem; } }
+.machine-row { display: grid; gap: 2rem var(--gap); }
+@media (min-width: 700px) { .machine-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .machine-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.machine figcaption { font-family: var(--display); font-size: 1.5rem; color: var(--fg); }
+
+/* Rentals spaces, volunteer areas, and membership levels: cards on the grid */
+.spaces, .areas, .levels { display: grid; gap: 2.5rem var(--gap); }
+@media (min-width: 700px) { .spaces, .areas, .levels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .spaces, .areas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.space > * + *, .area > * + * { margin-top: .8rem; }
+.area h3, .space h3 { font-size: clamp(1.5rem, 2.2vw, 2rem); }
+.level { padding-top: 1.25rem; border-top: 2px solid var(--timber); }
+.level h3 { margin-bottom: .8rem; }
+.level-price { font-family: var(--text); font-size: max(.6em, 1.0625rem); font-weight: 600; color: var(--fg); white-space: nowrap; }
+
+/* Legacy gifts: the bequest words to copy */
+.bequest { grid-column: 1 / -1; }
+.bequest .copy { margin-top: 1rem; }
+
+/* Board names, set in the display face */
+.names { display: grid; gap: 0 var(--gap); }
+.names > li { font-family: var(--display); font-size: clamp(1.75rem, 3.2vw, 3rem); line-height: 1.1; padding-block: 1rem; border-top: 2px solid var(--timber); }
+.names > li:last-child { border-bottom: 2px solid var(--timber); }
+@media (min-width: 700px) { .names { grid-template-columns: repeat(2, minmax(0, 1fr)); } .names > :nth-last-child(2):nth-child(odd) { border-bottom: 2px solid var(--timber); } }
+
+/* Team: one bay per person */
+.person-id > * + * { margin-top: .5rem; }
+.person-name { font-size: clamp(2rem, 3.6vw, 3.5rem); line-height: 1.02; color: var(--fg); margin-top: 1rem !important; }
+.person-role { font-weight: 600; color: var(--accent); }
+.person-id a.mail { color: var(--accent); overflow-wrap: anywhere; }
+.portrait img { width: 100%; height: auto; } /* at most 300 px wide (cap={300} in team.astro, D15) */
+.person-bio { max-width: 30em; }
+.person-bio > * + * { margin-top: .9em; }
+
+/* Contact emails */
+.email-rows dd a { color: var(--accent); overflow-wrap: anywhere; display: inline-flex; align-items: center; min-height: 48px; padding-block: 0; }
+
+.bay p, .bay li, .bay dd { overflow-wrap: break-word; }
+.link-list p { overflow-wrap: anywhere; }
+
+/* ---------- Footer ---------- */
+.site-foot .frame { padding-bottom: calc(var(--space) * .5); }
+.foot-grid { row-gap: 2.25rem; font-size: 1.0625rem; }
+@media (max-width: 699px) { .foot-grid { font-size: 1.125rem; } }
+.foot-brand img { width: 96px; height: 96px; }
+.foot-name { margin-top: 1rem; font-family: var(--display); font-size: 1.5rem; line-height: 1.15; color: var(--cream); max-width: 12em; }
+.foot-h { font-size: 1.5rem; line-height: 1.15; color: var(--white); margin-bottom: .6rem; }
+.foot-h a { display: inline-flex; align-items: center; min-height: 48px; }
+.foot-col p + p { margin-top: .6em; }
+.foot-col a { color: var(--cream); }
+.foot-col li a { min-height: 48px; display: inline-flex; align-items: center; }
+.foot-map { display: grid; gap: 1.5rem var(--gap); }
+@media (max-width: 699px) { .foot-map ul { display: none; } }
+@media (min-width: 700px) { .foot-map { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .foot-map { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.foot-map h3 { font-size: 1.375rem; color: var(--white); }
+.foot-map :is(h2, h3) a { color: var(--white); display: inline-flex; min-height: 48px; align-items: center; }
+.preview-note {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule-night);
+  font-size: 1.0625rem; color: var(--cream); max-width: 60em;
+}
+.preview-note p + p { margin-top: .4em; }
+.preview-note a { color: var(--cream); padding-block: calc(25px - .5em); }
+.foot-legal { font-size: 1.0625rem; }
+.foot-legal a { color: var(--cream); }
+
+/* ---------- Twelve-column placements (wide screens) ---------- */
+@media (min-width: 1100px) {
+  /* a photo set on the right comes first in the source (so phones show it first);
+     dense placement puts the words beside it on the same row */
+  .grid { grid-auto-flow: row dense; }
+  .hero-photo  { grid-column: 1 / 9; }
+  /* the words start at the photo's top edge, so they share the first screen (D1, D2) */
+  .hero-note   { grid-column: 9 / 13; align-self: start; }
+  .head-photo  { grid-column: 1 / 9; }
+  .head-note.beside { grid-column: 9 / 13; align-self: start; }
+  .head-note.cols { grid-column: 1 / -1; max-width: none; columns: 2; column-gap: var(--gap); }
+  .head-note.cols > p { break-inside: avoid; }
+  .head-note.cols > p:first-child { margin-top: 0; }
+  .head-note.below  { grid-column: 1 / 9; }
+
+  .c-1-6  { grid-column: 1 / 7; }  .c-7-12 { grid-column: 7 / 13; }
+  .c-1-7  { grid-column: 1 / 8; }  .c-8-12 { grid-column: 8 / 13; }
+  .c-1-8  { grid-column: 1 / 9; }  .c-9-12 { grid-column: 9 / 13; }
+  .c-1-4  { grid-column: 1 / 5; }  .c-5-12 { grid-column: 5 / 13; }
+  .c-1-5  { grid-column: 1 / 6; }  .c-6-12 { grid-column: 6 / 13; }
+  .c-1-9  { grid-column: 1 / 10; } .c-10-12 { grid-column: 10 / 13; }
+  .c-3-12 { grid-column: 3 / 13; } .c-4-12 { grid-column: 4 / 13; }
+  .c-1-3  { grid-column: 1 / 4; }  .c-4-9  { grid-column: 4 / 10; }
+  .c-2-12 { grid-column: 2 / 13; }
+  .sub { display: grid; grid-template-columns: subgrid; align-items: start; }
+  .self-end { align-self: end; } .self-center { align-self: center; }
+  .foot-brand { grid-column: 1 / 4; }
+  .foot-visit { grid-column: 4 / 7; }
+  .foot-mapcol { grid-column: 7 / 13; }
+  .r-first { order: 0; }
+}
+/* Mid widths: text keeps the left column line and its measure, photos take the full row */
+@media (min-width: 700px) and (max-width: 1099px) {
+  .m-1-9 { grid-column: 1 / 10; }
+  .m-half { grid-column: span 6; }
+  .head-note.below { grid-column: 1 / 10; }
+  .foot-brand, .foot-visit { grid-column: span 6; }
+}
+/* Under 1100 px everything stacks in source order: the bay's head first, then
+   each photo just above its own words (design review D8). A photo that sits on
+   the right at full width comes first in the source, and dense placement puts
+   its words beside it, so no reordering is needed. */
+
+/* ---------- Motion: each bay's beam is set as you walk under it ---------- */
+/* Only bays marked .moves run it (about four per page); every other bay's beam is
+   simply in place, as is the first screen's. scripts/check-motion.mjs proves it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .moves { view-timeline-name: --bay; view-timeline-axis: block; }
+    @keyframes set-beam {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+    @keyframes set-brace {
+      from { transform: scale(0); }
+      to   { transform: scale(1); }
+    }
+    .moves .beam { animation: set-beam linear both; }
+    .moves .brace-l, .moves .brace-r { animation: set-brace linear both; }
+    html .moves .beam {
+      animation-timeline: --bay;
+      animation-range: entry 0% entry 45%;
+    }
+    /* the braces go in once the beam is across its post: left, then right */
+    html .moves .brace-l {
+      animation-timeline: --bay;
+      animation-range: entry 15% entry 40%;
+    }
+    html .moves .brace-r {
+      animation-timeline: --bay;
+      animation-range: entry 45% entry 60%;
+    }
+  }
+}
+
+/* Forced colors: keep the frame visible as system lines, drop the braces */
+@media (forced-colors: active) {
+  .frame::before, .frame::after, .beam { background: CanvasText; forced-color-adjust: none; }
+  .brace { display: none; }
+  .btn, .menu > summary { border-color: ButtonText; }
+  .ruled > li, .ruled > div { border-color: CanvasText; }
+}
+@media (prefers-contrast: more) {
+  .bay-black, .bay-maroon, .bay-deep { --rule: currentColor; }
+  .bay-cream, .bay-white { --rule: currentColor; }
+}

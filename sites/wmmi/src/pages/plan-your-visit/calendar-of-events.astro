@@ -1,0 +1,15 @@
+---
+// Every upcoming dated row, by month. Each hides after its last day.
+import Inner from '../../components/Inner.astro';
+import Bay from '../../components/Bay.astro';
+import Big from '../../components/Big.astro';
+import EventList from '../../components/parts/EventList.astro';
+import { page } from '../../lib/pages';
+const p = page('calendar') as ReturnType<typeof page> & { listHeading: string };
+---
+<Inner name="calendar" card="visit">
+  <Bay ground="cream" moves id="events" labelledby="h-events" class="calendar">
+    <Big text={p.listHeading} id="h-events" working />
+    <div class="c-1-12"><EventList id="all" kinds={['closure', 'lecture', 'homeschool', 'saturday', 'camp', 'patch', 'special']} details /></div>
+  </Bay>
+</Inner>

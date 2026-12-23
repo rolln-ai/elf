@@ -1,0 +1,35 @@
+---
+// Volunteer: the six areas as the museum lists them, a plain list, beside one photo
+// of volunteers at work that the museum's own Volunteer page carries (the grounds
+// crew). No photo sits under an area's name, so none reads as its caption, and no
+// child's photo is here (design review D6). Then who may apply, and the interest
+// form on wmmi.org: the same button, from the same setting, as the page's head.
+import Inner from '../../components/Inner.astro';
+import Bay from '../../components/Bay.astro';
+import Big from '../../components/Big.astro';
+import Pic from '../../components/Pic.astro';
+import involved from '../../content/settings/involved.json' with { type: 'json' };
+import { line } from '../../lib/text';
+import { page } from '../../lib/pages';
+import { resolve } from '../../lib/links';
+import { address } from '../../lib/route';
+const v = involved.volunteer;
+const p = page('volunteer');
+const form = p.buttons![0];
+const note = p.lede?.find((t) => /^The form opens on /.test(t)) ?? 'The form opens on wmmi.org.';
+---
+<Inner name="volunteer" card="support">
+  <Bay ground="cream" moves id="areas" labelledby="h-areas">
+    <Big text="Volunteer" id="h-areas" />
+    <Pic figure="ph ph-43 c-1-6" src={v.photo} alt={v.photoAlt} sizes="(min-width: 1440px) 612px, (min-width: 1100px) 43vw, 92vw" />
+    <ul class="ruled c-7-12 self-center item-list">{v.areas.map((a) => <li>{a}</li>)}</ul>
+  </Bay>
+  <Bay ground="maroon" moves id="apply" labelledby="h-apply">
+    <Big text="Interested in Volunteering?" id="h-apply" />
+    <div class="c-1-8 sec-text">
+      <p class="lede" set:html={line(v.requirements, 'involved.json: volunteer.requirements')} />
+      <p class="note">{note}</p>
+      <p class="cta"><a class="btn btn-act" href={resolve(form.href, 'pages.json: volunteer.buttons', address(Astro.url.pathname))}>{form.label}</a></p>
+    </div>
+  </Bay>
+</Inner>

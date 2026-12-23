@@ -1,0 +1,59 @@
+---
+// Dated rows from the events collection, grouped by month, each hidden in the
+// browser after its last day (Denver time) with no rebuild. When every row has
+// ended, the list hides and the museum's own line shows instead.
+import { events, when, monthOf, type Event } from '../../lib/dated';
+import { site } from '../../lib/site';
+import { line, plain, slug } from '../../lib/text';
+interface Props { kinds?: Event['kind'][]; limit?: number; id: string; details?: boolean; none?: string; level?: 3 | 4; compact?: boolean }
+const { kinds, limit, id, details = false, level = 3, compact = false, none = 'Events are updated regularly. Please check back or feel free to call {phone}' } = Astro.props;
+// compact: one short list with no month heads, each row carrying its full date
+// (Holiday Hours, so the hours bay stays short and the prices come sooner).
+// limit is applied in the browser (public/js/site.js), so the next rows still show
+// once the first ones have ended; the build shows only the first ones without it.
+// With none="" there is no stand-in line: the list just goes.
+const Head = level === 4 ? 'h4' : 'h3';
+const rows = await events(kinds);
+const months = [...new Set(rows.map((r) => monthOf(r.date)))];
+const links = site.links as Record<string, string>;
+// Each kind books through its own item only (src/content.config.ts holds the same
+// rule for the editor), in the museum's own words for that link.
+const LABELS: Record<string, string> = { lecture: 'Reserve Online', homeschool: 'Register for Homeschool Days', steamCamp: 'Winter Break STEAM Camp', pumpkinPatch: 'Select Your Tickets' };
+// The museum has posted a camp booking link for the Winter Break camp alone, under
+// that name; any other camp row waits for its own (design review D11).
+for (const r of rows) if (r.link === 'steamCamp' && !r.title.startsWith('Winter Break STEAM Camp')) throw new Error(`events/${r.id}: "${r.title}" has the Winter Break STEAM Camp booking link. The museum has posted no booking link for this camp yet; leave Booking link empty until it does.`);
+// A booking link shared by two or more rows of one month shows once, in the last of
+// them (the row that ends last), so it hides with the month's rows.
+const shownLink = (r: (typeof rows)[number]) => {
+  if (!r.link || !links[r.link]) return false;
+  const same = rows.filter((x) => x.link === r.link && monthOf(x.date) === monthOf(r.date));
+  return same.at(-1) === r;
+};
+---
+<div class:list={['event-list', compact && 'compact']} data-dated data-limit={limit} data-none={none ? `#${id}-none` : undefined}>
+  {compact ? (
+    <ul class="ruled ruled-sm">
+      {rows.map((r) => (
+        <li data-until={r.until} class="event">
+          <p class="event-when">{when(r.date, r.end)}{r.time && <span class="event-time">{r.time}</span>}</p>
+          {r.kind !== 'holiday' && <p class="event-title" set:html={plain(r.title, `events/${r.id}`)} />}
+        </li>
+      ))}
+    </ul>
+  ) : months.map((m) => (
+    <section class="event-month" data-month hidden={!!limit && rows.findIndex((r) => monthOf(r.date) === m) >= limit} aria-labelledby={`${id}-${slug(m)}`}>
+      <Head id={`${id}-${slug(m)}`}>{m}</Head>
+      <ul class="ruled">
+        {rows.filter((r) => monthOf(r.date) === m).map((r) => (
+          <li data-until={r.until} class="event" hidden={!!limit && rows.indexOf(r) >= limit}>
+            <p class="event-when">{when(r.date, r.end)}{r.time && <span class="event-time">{r.time}</span>}</p>
+            {r.kind !== 'holiday' && <p class="event-title" set:html={plain(r.title, `events/${r.id}`)} />}
+            {details && r.text && <p class="event-text" set:html={line(r.text, `events/${r.id}`)} />}
+            {shownLink(r) && <p><a class="text-link" href={links[r.link]}>{LABELS[r.link]}</a></p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>
+{none && <p id={`${id}-none`} class="note" hidden={rows.length > 0} set:html={line(none, 'events: none')} />}

@@ -114,7 +114,7 @@ Use only WMMI's words and facts from these files.
   - Never fetch the photos.md "Left out on purpose" list: stock and clip art, news outlets' photos, the wedding photos, pictures of text (flyers, worksheets, badges, sponsor logos, gift shop products), or anything from the private volunteer page.
 - **Fonts.** Download the Archivo woff2 files (400, 500, 600, latin) from Google Fonts' own CSS and font hosts, and the OFL text for Archivo and Marcellus SC from the `google/fonts` repository on GitHub. Nothing else.
 
-**Documents: link, never re-host.** There are no PDFs to carry over. The gift shop's "View Downloadable PDF" points at a `file:///C:/Users/GiftShop/...` path on a staff computer; don't link it, and list it. Financials says "We make our IRS Form 990 available for review"; keep its words, and link nothing you'd have to host. No tax filings of any kind in the repo or the output (Day 20). `check-pdfs` still runs and passes with no PDFs present.
+**Documents: link, never re-host.** There are no PDFs to carry over. The gift shop's "View Downloadable PDF" points at a `file:///C:/Users/... (a staff profile folder)` path on a staff computer; don't link it, and list it. Financials says "We make our IRS Form 990 available for review"; keep its words, and link nothing you'd have to host. No tax filings of any kind in the repo or the output (Day 20). `check-pdfs` still runs and passes with no PDFs present.
 
 Don't fetch pages, and don't submit anything. If anything else is missing, say so in `HANDOFF.md` rather than fetching or inventing it.
 

@@ -47,7 +47,7 @@ Lists of three or more got a comma before "and" in the places below. The museum'
 ## Links
 
 - The Resources page's doubled links (`http://https//www.cde.state.co.us/` and the others) point to the real `https://` addresses. The link words are the museum's.
-- The Rock N' Gift Shop's "View Downloadable PDF" points to a file on a staff computer (`file:///C:/Users/GiftShop/...`). It is left off.
+- The Rock N' Gift Shop's "View Downloadable PDF" points to a file on a staff computer (`file:///C:/Users/... (a staff profile folder)`). It is left off.
 - In-Reach Details' "HERE" downloads are not linked: the files weren't in the crawl to review.
 - Every inquiry form, the volunteer interest form, the board application, the contact form, and the pumpkin patch survey link to the museum's live page on wmmi.org (`HANDOFF.md`, "What each form, embed, outside link, and booking item became").
 

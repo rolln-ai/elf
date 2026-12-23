@@ -12,10 +12,11 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { target, wrongTarget } from './lib/release-target.mjs';
 import { pullSettings, strayEnv } from './lib/release-pull.mjs';
-import { localPath, mailOk, telOk, fareharborOk, approvedUrl, refusedHref, pageLink, to, refused, strayLinks, wrongDonate, DONATE_PAGE, DONATE_ONLINE } from '../src/lib/links.ts';
+import { localPath, mailOk, telOk, fareharborOk, fareharborItem, pinOk, contentWhy, resolve, approvedUrl, refusedHref, pageLink, to, refused, strayLinks, wrongDonate, DONATE_PAGE, DONATE_ONLINE } from '../src/lib/links.ts';
 import * as text from '../src/lib/text.ts';
 import { line, plain, phoneLink, slug } from '../src/lib/text.ts';
 import { selfRedirects, pointsAtItself } from './lib/self-redirect.mjs';
+import { privateProblems } from './lib/private-crawl.mjs';
 
 let n = 0;
 const yes = (f, h, why = '') => { assert.equal(f(h), true, `${f.name} should allow ${h} ${why}`); n++; };
@@ -35,8 +36,27 @@ for (const h of ['https://fareharbor.com/wmmi/items/169719/', 'https://fareharbo
 for (const h of ['https://fareharbor.com/wmmi/', 'https://fareharbor.com/wmmi/items/999999/', 'http://fareharbor.com/wmmi/items/169719/', 'https://fareharbor.com.evil.example/wmmi/items/169719/', 'https://fareharbor.com/someoneelse/items/169719/', 'https://fareharbor.com/embeds/script/calendar/wmmi/', 'https://fareharbor.com:8443/wmmi/items/169719/', 'https://user:pass@fareharbor.com/wmmi/items/169719/']) no(fareharborOk, h);
 // Outside addresses: listed hosts only, https, no sign-in, key, or file address.
 for (const h of ['https://signup.e2ma.net/signup/1986604/1923180', 'https://www.youtube.com/watch?v=EXAMPLE0000', 'https://wmmi.org/contact.html', 'https://wmmi.org/file_download/inline/2c1d0990-4b8e-4f6a-9d2e-7a3b5c6d8e9f', 'http://opac.libraryworld.com/', 'https://github.com/rolln-ai/elf', 'https://elf.rolln.ai/']) yes(approvedUrl, h);
-for (const h of ['https://crm.bloomerang.co/HostedDonation?ApiKey=pub_EXAMPLE', 'https://bloomerang.co/', 'file:///C:/Users/GiftShop/Desktop/example.pdf', 'https://wmmi.org/who-we-are/team.html', 'https://wmmi.org/file_download/inline/not-an-id', 'http://wmmi.org/contact.html', 'http://opac.libraryworld.com/x', 'https://evil.example/', 'https://www.youtube.com.evil.example/', 'https://www.facebook.com:8443/x', 'https://user:pass@www.facebook.com/x', 'https://www.facebook.com/login?token=abc', 'https://example.org/?apikey=x', 'javascript:alert(1)', '']) no(approvedUrl, h);
+for (const h of ['https://crm.bloomerang.co/HostedDonation?ApiKey=pub_EXAMPLE', 'https://bloomerang.co/', 'file:///C:/Users/ExampleProfile/Desktop/example.pdf', 'https://wmmi.org/who-we-are/team.html', 'https://wmmi.org/file_download/inline/not-an-id', 'http://wmmi.org/contact.html', 'http://opac.libraryworld.com/x', 'https://evil.example/', 'https://www.youtube.com.evil.example/', 'https://www.facebook.com:8443/x', 'https://user:pass@www.facebook.com/x', 'https://www.facebook.com/login?token=abc', 'https://example.org/?apikey=x', 'javascript:alert(1)', '']) no(approvedUrl, h);
 for (const h of ['https://crm.bloomerang.co/x', 'file:///x', 'https://fareharbor.com/embeds/api/v1/', 'https://x.example/?session_id=1', null]) { assert.equal(refusedHref(h), true, `${h} is refused`); n++; }
+// Each action's pin (security review S2): the one FareHarbor item with only its
+// listed query options, the one Emma list, the one host. A different item on the
+// same host, another list, a lookalike host, and missing or malformed values fail.
+for (const [h, item] of [['https://fareharbor.com/wmmi/items/77485/', '77485'], ['https://fareharbor.com/embeds/book/wmmi/items/77488/?full-items=yes&flow=41147', '77488'], ['https://fareharbor.com/wmmi/items/489803/calendar/', '489803']]) { assert.equal(fareharborItem(h), item); n++; }
+for (const h of ['https://fareharbor.com/wmmi/items/77485/?ref=x', 'https://fareharbor.com/wmmi/items/77485/?flow=no&full-items=yes', 'https://fareharbor.com/wmmi/items/77485/#x', 'https://fareharbor.com/wmmi/items/77485', 'https://fareharbor.com/WMMI/items/77485/', 'https://fareharbor.com/wmmi/items/77485/x/', 'https://fareharbor.com/embeds/book/wmmi/items/77485/?full-items=yes&flow=no&asn=x', ' https://fareharbor.com/wmmi/items/77485/', '', null, 77485]) { assert.equal(fareharborItem(h), null, `fareharborItem should refuse ${h}`); n++; }
+yes((h) => pinOk('tickets', h), 'https://fareharbor.com/wmmi/items/77485/');
+yes((h) => pinOk('tickets', h), 'https://fareharbor.com/embeds/book/wmmi/items/77485/?full-items=yes&flow=no');
+for (const [k, h] of [['tickets', 'https://fareharbor.com/wmmi/items/77485/../77488/'], ['tickets', 'https://fareharbor.com/wmmi/items/77488/'], ['tickets', 'https://fareharbor.com/wmmi/items/169719/'], ['tickets', 'https://fareharbor.com/wmmi/items/999999/'], ['donateOnline', 'https://fareharbor.com/wmmi/items/77485/'], ['membership', 'https://fareharbor.com/wmmi/items/77485/'], ['lecture', 'https://fareharbor.com/wmmi/items/116855/'], ['newsletter', 'https://signup.e2ma.net/signup/1986604/9999999'], ['newsletter', 'https://signup.e2ma.net/signup/1986604/1923180?x=1'], ['newsletter', 'http://signup.e2ma.net/signup/1986604/1923180'], ['facebook', 'https://www.facebook.com.evil.example/WMMI'], ['facebook', 'https://m.facebook.com/WMMI'], ['facebook', 'https://www.facebook.com/x#y'], ['tickets', ''], ['tickets', null], ['tickets', 'not a link'], ['nosuchkey', 'https://fareharbor.com/wmmi/items/77485/']]) { no((h2) => pinOk(k, h2), h, `as ${k}`); }
+// The page-words rule: a known kind first, then the field's own destination.
+for (const [h, page] of [['/plan-your-visit/', undefined], ['#holiday-hours', undefined], ['mailto:info@wmmi.org', undefined], ['tel:+17194880880', undefined], ['https://www.youtube.com/watch?v=EXAMPLE0000', undefined], ['https://wmmi.org/contact.html', '/contact.html'], ['https://wmmi.org/file_download/inline/2c1d0990-4b8e-4f6a-9d2e-7a3b5c6d8e9f', '/research/archives-guides-collections-listings.html']]) { assert.equal(contentWhy(h, page), null, `contentWhy should allow ${h}`); n++; }
+for (const [h, page] of [[undefined], [''], [42], ['plan-your-visit/'], ['/no-such-page.html'], ['/plan-your-visit'], ['//evil.example/'], ['javascript:alert(1)'], ['data:text/html,x'], ['ftp://wmmi.org/'], ['map'], ['?x=1'], ['https://fareharbor.com/wmmi/items/77485/'], ['https://signup.e2ma.net/signup/1986604/1923180'], ['https://wmmi.org/contact.html', '/plan-your-visit/'], ['https://wmmi.org/contact.html'], ['https://wmmi.org/file_download/inline/2c1d0990-4b8e-4f6a-9d2e-7a3b5c6d8e9f', '/'], ['https://evil.example/'], ['mailto:someone@evil.example'], ['tel:911']]) { assert.notEqual(contentWhy(h, page), null, `contentWhy should refuse ${h} on ${page}`); n++; }
+// A cutover build (INDEXABLE=1) links no form to its own page and no file on the departing host (S7).
+process.env.INDEXABLE = '1';
+for (const [h, page] of [['https://wmmi.org/contact.html', '/contact.html'], ['https://wmmi.org/file_download/inline/2c1d0990-4b8e-4f6a-9d2e-7a3b5c6d8e9f', '/research/archives-guides-collections-listings.html']]) { assert.match(contentWhy(h, page) ?? '', /cutover/, `a cutover build should refuse ${h}`); n++; }
+delete process.env.INDEXABLE;
+// site:<key> fills in the pinned setting; anything else names no pin.
+assert.equal(resolve('site:tickets', 'test'), 'https://fareharbor.com/wmmi/items/77485/'); n++;
+for (const raw of ['site:', 'site:nosuch', 'site:__proto__', 'site:toString', 'SITE:tickets', 'site:tickets ', '', null, 7, 'https://fareharbor.com/wmmi/items/77488/']) { assert.throws(() => resolve(raw, 'test', '/'), /names no pinned link|is not allowed/, `resolve should refuse ${raw}`); n++; }
+
 // The page rule, and its error message.
 for (const h of ['/', 'mailto:info@wmmi.org', 'tel:+17194880880', 'https://fareharbor.com/wmmi/items/169719/']) yes(pageLink, h);
 assert.throws(() => to('https://evil.example/', 'test'), /is not allowed/); n++;
@@ -242,4 +262,37 @@ for (const p of ['/', '/welcome.html', '/plan-your-visit/', '/plan-your-visit/ex
 const crawl = fs.readdirSync('docs/crawl', { recursive: true }).filter((f) => fs.statSync(`docs/crawl/${f}`).isFile()).map((f) => [f, fs.readFileSync(`docs/crawl/${f}`, 'utf8')]);
 const tracked = crawl.filter(([, t]) => /(?:fbclid|gclid|msclkid|mc_cid|mc_eid)(?:=|%3D|%253D)(?!REDACTED)|l\.facebook\.com\/l\.php|AIza[0-9A-Za-z_-]{30,}/.test(t)).map(([f]) => f);
 assert.deepEqual(tracked, [], `docs/crawl still holds a click ID or a map key in: ${tracked.join(', ')}`);
-console.log(`check-guards: ${n} cases passed; links go only to pages here, one wmmi.org mailbox, the museum's phone, listed FareHarbor items, or listed hosts, and Bloomerang, file:/// paths, keys, and sign-in links are refused; every Donate link goes to the Donate page, and the FareHarbor donation item sits on that page only; HTML in the words is set as text, and only the museum's number is dialed; every redirect is one hop to a page here; a release to another Vercel project is refused, and its settings pull runs in a throwaway folder; CMS sign-in is off on the preview hosts and unless every setting is present, and a whole sign-in against a stand-in for GitHub passes`);
+
+// The private volunteer page (security review S1): the crawl keeps its routing
+// record only. First a made-up crawl, with made-up event paths and labels, so the
+// guard is known to bite; then the real one.
+{
+  const P = 'https://wmmi.org/education/education-volunteer.html';
+  const ok = [
+    ['_sitemap.json', JSON.stringify({ urls: [{ url: 'https://wmmi.org/', lastmod: 'x' }, { url: P, lastmod: 'x' }] })],
+    ['_index.json', JSON.stringify([{ url: P, finalUrl: P, status: 200, file: 'page--education--education-volunteer.md', title: 'Not kept', h1: '', words: 0, forms: [], embeds: [], note: 'Not kept: private.' }])],
+    ['_links.json', JSON.stringify({ [P]: [], 'https://wmmi.org/education/': [{ href: P, text: 'Volunteers' }] })],
+    ['_images.json', JSON.stringify([{ src: 'https://example.invalid/logo.png', pages: ['https://wmmi.org/', P] }])],
+    ['page--education--education-volunteer.md', 'Source: ' + P + '\n\nNot kept. Private.'],
+  ];
+  assert.deepEqual(privateProblems(ok), [], 'the routing record alone passes'); n++;
+  const swap = (name, text) => ok.map(([f, t]) => [f, f === name ? text : t]);
+  const bad = [
+    ['an event link kept on the page', swap('_links.json', JSON.stringify({ [P]: [{ href: 'https://example.invalid/booking/EXAMPLE-1', text: 'Example School, Grade 9' }] }))],
+    ['a page under it in the links', swap('_links.json', JSON.stringify({ 'https://wmmi.org/education/education-volunteer/example-event.html': [] }))],
+    ['a link from a public page to a page under it', swap('_links.json', JSON.stringify({ 'https://wmmi.org/': [{ href: '/education/education-volunteer/example-group-7.html', text: 'Example group' }] }))],
+    ['a title in its index record', swap('_index.json', JSON.stringify([{ url: P, finalUrl: P, title: 'Example Bookings', h1: '', words: 0, forms: [], embeds: [] }]))],
+    ['words in its index record', swap('_index.json', JSON.stringify([{ url: P, finalUrl: P, title: 'Not kept', h1: '', words: 412, forms: [], embeds: [] }]))],
+    ['a form in its index record', swap('_index.json', JSON.stringify([{ url: P, finalUrl: P, title: 'Not kept', h1: '', words: 0, forms: [{ action: 'https://example.invalid/f' }], embeds: [] }]))],
+    ['an extra field in its index record', swap('_index.json', JSON.stringify([{ url: P, finalUrl: P, title: 'Not kept', h1: '', words: 0, forms: [], embeds: [], events: ['Example School'] }]))],
+    ['an index record under it', swap('_index.json', JSON.stringify([{ url: 'https://wmmi.org/education/education-volunteer/example.html', title: 'Not kept', words: 0 }]))],
+    ['a sitemap address under it', swap('_sitemap.json', JSON.stringify({ urls: [{ url: 'https://wmmi.org/education/education-volunteer/example.html' }] }))],
+    ['an image only it shows', swap('_images.json', JSON.stringify([{ src: 'https://example.invalid/group.jpg', alt: 'Example group', pages: [P] }]))],
+    ['its text kept', swap('page--education--education-volunteer.md', 'Source: ' + P + '\n\nExample School, Grade 9, booked for an example date. '.repeat(30))],
+    ['another file naming it', [...ok, ['full-text/page--education.txt', 'See https://wmmi.org/education/education-volunteer.html?group=example']]],
+  ];
+  for (const [why, files] of bad) { assert.ok(privateProblems(files).length, `the private page guard should catch ${why}`); n++; }
+  const real = privateProblems(crawl);
+  assert.deepEqual(real, [], `docs/crawl keeps more than the private page's routing record:\n${real.join('\n')}`); n++;
+}
+console.log(`check-guards: ${n} cases passed; the crawl keeps only the private volunteer page's routing record; links go only to pages here, one wmmi.org mailbox, the museum's phone, listed FareHarbor items, or listed hosts, and Bloomerang, file:/// paths, keys, and sign-in links are refused; every Donate link goes to the Donate page, and the FareHarbor donation item sits on that page only; HTML in the words is set as text, and only the museum's number is dialed; every redirect is one hop to a page here; a release to another Vercel project is refused, and its settings pull runs in a throwaway folder; CMS sign-in is off on the preview hosts and unless every setting is present, and a whole sign-in against a stand-in for GitHub passes`);

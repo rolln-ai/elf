@@ -11,6 +11,16 @@ const PATH_NAMES = /^(auto[-_]?login|autologin|magic[-_]?link|sso[-_]?login|logi
 // in an address inside an address too, encoded once or twice.
 const CLICK_IDS = /^(fbclid|gclid|dclid|gbraid|wbraid|msclkid|igshid|yclid|mc_cid|mc_eid)$/i;
 const CLICK_VALUE = /((?:^|[?&;]|%3F|%26|%253F|%2526)(?:fbclid|gclid|dclid|gbraid|wbraid|msclkid|igshid|yclid|mc_cid|mc_eid)(?:=|%3D|%253D))(?!REDACTED(?:$|[&#]|%26|%2526))[^&#]*?(?=$|[&#]|%26|%2526)/gi;
+// Share and widget parameters (security review S4): Instagram's share token, share and
+// referral ids, and the reCAPTCHA frame's per-load values. Cut by name, whatever the value.
+export const SHARE_NAMES = /^(stkn|igsh|igshid|si|share_id|shareid|ref_src|ref_url|mibextid|xmt|bft|cb)$/i;
+const RECAPTCHA = (u) => /(^|\.)(google\.com|recaptcha\.net|gstatic\.com)$/i.test(u.hostname) && /\/recaptcha\//i.test(u.pathname);
+// A file's place on someone's own computer (security review S5): a drive letter with
+// a profile or system folder, or a home folder, inside any scheme, decoded once or twice.
+export const LOCAL_PATH = /(?<![A-Za-z0-9])[A-Za-z]:(?:\\{1,2}|\/)(?:Users|Documents and Settings|ProgramData|Windows)(?:\\{1,2}|\/)(?!\.\.\.)[^\\\/\s"'<>]+|(?:^|[\s"'(=:]|file:\/\/)\/(?:Users|home)\/[^\/\s"']+\/(?:Desktop|Documents|Downloads|OneDrive|Library|Pictures)\b/i;
+const decoded = (t) => { let out = t; for (let i = 0; i < 2; i++) { try { out = decodeURIComponent(out); } catch { break; } } return out; };
+/** True when the text names a place on someone's own computer, in any scheme or none. */
+export const localDrive = (t) => typeof t === 'string' && (LOCAL_PATH.test(t) || LOCAL_PATH.test(decoded(t)));
 const QUERY_NAMES = /^(token|access_token|id_token|refresh_token|auth|auth_token|authtoken|login_token|session|session_id|sessionid|sid|phpsessid|jsessionid|sesskey|hash|key|apikey|api_key|sig|signature|ticket|otp|magic|autologin|auto_login)$/i;
 
 /** A page of the old site that is for the board, not the public. */
@@ -52,8 +62,10 @@ export const redactCodes = (text) => text.replace(DIAL_CODE, (m) => `${m.replace
 
 /** Why an address may not be kept, or '' when it is fine. */
 export function mayNotKeep(href) {
+  if (localDrive(href)) return 'a local drive or profile path';
   let u;
   try { u = new URL(href); } catch { return ''; }
+  if (RECAPTCHA(u) && u.search) return 'a reCAPTCHA frame address with its per-load values (keep the widget name and origin only)';
   if (ownFile(href)) return "a file of the org's own at Google";
   // A tax filing (a Form 990 and its e-file pages) can hold signatures, e-file PINs, and
   // donors' names and addresses (Day 20; security review S4). Never kept, whoever hosts it.
@@ -72,6 +84,7 @@ export function mayNotKeep(href) {
     if (/^mc_(cid|eid)$/i.test(name) && value && value !== 'REDACTED') return 'a Mailchimp click id in the address';
     if (CLICK_IDS.test(name) && value && value !== 'REDACTED') return `a "${name}" click id in the address`;
     if (QUERY_NAMES.test(name) && token(value)) return `a "${name}" token in the address`;
+    if (SHARE_NAMES.test(name) && value) return `a "${name}" share or widget parameter`;
     // An address inside an address, as video widgets write them.
     const inner = /^https?:\/\//i.test(value) ? mayNotKeep(value) : '';
     if (inner) return inner;
@@ -85,6 +98,14 @@ export const URLS = /https?:\/\/[^\s"'<>`)\]]+/gi;
 /** Text with every such address cut: a key or token loses its value, and the rest go whole. */
 export const redact = (text) => text.replace(URLS, (href) => {
   if (!mayNotKeep(href)) return href;
+  if (localDrive(href)) return '[redacted: local file path]';
+  try {
+    const s = new URL(href);
+    if (RECAPTCHA(s)) return `${s.origin}${s.pathname}`;
+    let cut = false;
+    for (const name of [...s.searchParams.keys()]) if (SHARE_NAMES.test(name)) { s.searchParams.delete(name); cut = true; }
+    if (cut && !mayNotKeep(s.href)) return s.href;
+  } catch { /* not an address after all */ }
   try {
     const w = new URL(href);
     if (/^l\.(facebook|instagram)\.com$/i.test(w.hostname) && w.pathname === '/l.php' && /^https?:\/\//i.test(w.searchParams.get('u') || '')) return redact(w.searchParams.get('u'));
@@ -93,4 +114,4 @@ export const redact = (text) => text.replace(URLS, (href) => {
   return mayNotKeep(keyless) ? (mayNotKeep(keyless) === 'a tax filing' ? '[withheld: tax filing, not linked or served]' : ownFile(href) ? '[redacted: board file]' : personalPath(href) ? '[redacted: personal file path]' : meeting(href) ? '[redacted: meeting link]' : '[redacted: sign-in link]') : keyless;
 });
 /** Everything the crawl may not keep, cut: the addresses above and the dial-in codes. */
-export const redactAll = (text) => redactCodes(redact(text));
+export const redactAll = (text) => redactCodes(redact(text)).replace(new RegExp('(?:' + LOCAL_PATH.source + ')' + '[^\\s"\'<>)\\]]*', 'gi'), '[redacted: local file path]');

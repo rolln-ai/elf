@@ -39,6 +39,8 @@ export function refusedHref(href: unknown): boolean {
   return hosts.refused.some((r) => h.includes(r));
 }
 function plain(href: string): URL | null {
+  // Written exactly: no space or control character a browser would quietly strip.
+  if (/^[\s\u0000-\u001f]|[\s\u0000-\u001f]$/.test(href) || /[\t\n\r]/.test(href)) return null;
   try {
     const u = new URL(href);
     if (u.protocol !== 'https:' || u.username || u.password || u.port) return null;

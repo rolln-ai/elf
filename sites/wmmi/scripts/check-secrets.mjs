@@ -10,7 +10,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { mayNotKeep, redact, redactAll, URLS, DIAL_CODE, MAPS_KEY } from './lib/private-links.mjs';
+import { mayNotKeep, redact, redactAll, localDrive, URLS, DIAL_CODE, MAPS_KEY } from './lib/private-links.mjs';
 
 // The rule itself, with made-up addresses. None of these is a real link.
 const fake = 'a1b2c3d4e5'.repeat(4);
@@ -34,6 +34,10 @@ for (const bad of [
   // An ad click id, plain or inside a Facebook link wrapper, encoded once or twice (security review S6).
   // A tax filing, wherever it is hosted (security review S4).
   'https://case.example/wp-content/uploads/2026/10/2025_CASE_990E_PublicInspectionTaxDocuments.pdf', 'https://case.example/files/Form%20990%202024.pdf', 'https://case.example/8879-EO.pdf', 'https://case.example/_files/ugd/a5dbb0_990-2025.pdf',
+  // Share and widget parameters by name, and the reCAPTCHA frame's values (security review S4).
+  'https://www.instagram.com/p/EXAMPLE/?stkn=abc123', 'https://youtu.be/EXAMPLE?si=abc', 'https://www.google.com/recaptcha/api2/bframe?hl=en&v=x&k=6LeEXAMPLE&bft=0&cb=abc',
+  // A place on someone's own computer, inside any scheme (security review S5); the profile is made up.
+  'http://C:/Users/ExampleProfile/Desktop/Flyer.pdf', 'https://case.example/go?f=C%3A%5CUsers%5CExampleProfile%5CDocuments%5Cx.pdf', 'file:///Users/example/Documents/x.pdf',
   'https://case.example/?fbclid=IwAR0abcDEF', 'https://l.facebook.com/l.php?u=http%3A%2F%2Fcase.example%2F%3Ffbclid%3DIwAR0abcDEF&h=AT0x',
   `https://l.facebook.com/l.php?u=${encodeURIComponent('https://case.example/go?u=' + encodeURIComponent('https://case.example/?gclid=Cj0abc'))}`, 'https://case.example/?msclkid=abc123',
 ]) assert.notEqual(mayNotKeep(bad), '', `the check should refuse ${bad}`);
@@ -46,7 +50,13 @@ for (const fine of [
   // A share link to one file names no folder, so it may stay.
   'https://example-my.sharepoint.com/:b:/p/someone/AbCdEfGh123?e=xyz', 'https://www.goto.com/', 'https://zoom.us/', 'https://www.webex.com/',
   'https://example.org/990-main-st/', 'https://example.org/annual-report-2025.pdf',
+  'https://www.google.com/recaptcha/api2/bframe', 'https://www.youtube.com/watch?v=EXAMPLE0000', 'https://example.org/users/home/',
 ]) assert.equal(mayNotKeep(fine), '', `the check should allow ${fine}`);
+assert.equal(redact('"https://www.instagram.com/p/EXAMPLE/?stkn=abc123"'), '"https://www.instagram.com/p/EXAMPLE/"');
+assert.equal(redact('https://www.google.com/recaptcha/api2/anchor?ar=1&k=6LeEXAMPLE&co=x&cb=y'), 'https://www.google.com/recaptcha/api2/anchor');
+assert.equal(redactAll('see C:\\Users\\ExampleProfile\\Desktop\\x.pdf here'), 'see [redacted: local file path] here');
+for (const t of ['C:\\Users\\ExampleProfile\\x', 'mailto:C:/Users/ExampleProfile/x', 'C%3A%5CUsers%5CExampleProfile', '/home/example/Documents/x']) assert.ok(localDrive(t), `the check should find a local path in ${t}`);
+for (const t of ['Colorado: Users of the museum', '/who-we-are/team.html', 'https://example.org/users/home/']) assert.ok(!localDrive(t), `the check should allow ${t}`);
 
 // What the crawl saves goes through the same rule.
 assert.equal(redact(`[Button: FY23 Budget](${sheet})`), '[Button: FY23 Budget]([redacted: board file])');
@@ -82,6 +92,7 @@ for (const root of ['docs', 'src', 'public']) {
       // The code itself is never printed either.
       if (MAPS_KEY.test(line)) found.push(`${file}:${n + 1}: a Google Maps key`);
       MAPS_KEY.lastIndex = 0;
+      if (localDrive(line)) found.push(`${file}:${n + 1}: a local drive or profile path`);
       for (const m of line.matchAll(DIAL_CODE)) found.push(`${file}:${n + 1}: a dial-in code labeled "${m[0].replace(/[\d -]+$/, '').trim()}"`);
       for (const [href] of line.matchAll(URLS)) {
         links++;
@@ -93,4 +104,4 @@ for (const root of ['docs', 'src', 'public']) {
   }
 }
 assert.deepEqual(found, [], `These may not be kept in docs/, src/, or public/. Put [redacted] in place of the address or code, or REDACTED in place of a key:\n${found.join('\n')}\n`);
-console.log(`check-secrets: ${links} addresses in ${files} files under docs/, src/, and public/, and none signs anyone in, carries a token, a key (a Google Maps key included), a Mailchimp or ad click id, or a Facebook link wrapper, opens a private file, names a personal file path, joins a meeting, or is a tax filing; no dial-in code is kept`);
+console.log(`check-secrets: ${links} addresses in ${files} files under docs/, src/, and public/, and none signs anyone in, carries a token, a key (a Google Maps key included), a Mailchimp or ad click id, or a Facebook link wrapper, opens a private file, names a personal file path or a place on a local drive, carries a share or widget parameter, joins a meeting, or is a tax filing; no dial-in code is kept`);

@@ -9,6 +9,19 @@ import path from 'node:path';
 import { redactAll } from './lib/private-links.mjs';
 const redact = (s) => redactAll(s).replace(/AIza[0-9A-Za-z_-]{30,}/g, 'REDACTED-MAPS-KEY').replace(/(list-manage\.com\/track\/click)\?[^ )"]*/g, '$1?REDACTED');
 
+// Private pages: never fetched or saved, in either pass. The education
+// volunteer calendar says it is "private and meant only for the use of WMMI
+// Educational Volunteers, Interns, and Staff" and lists booked groups. Only a
+// routing record is kept for it and anything under it.
+const PRIVATE = [/^\/education\/education-volunteer\.html(\/|$)/i];
+const isPrivate = (u) => { try { return PRIVATE.some((re) => re.test(new URL(u).pathname)); } catch { return false; } };
+const PRIVATE_NOTE = 'Not kept: this page is marked private for WMMI education volunteers, interns, and staff, and lists booked groups.';
+// Saved inventories keep widget origins and paths only, and drop share and
+// tracking parameters, so no key, token, or session value is stored.
+const stripQuery = (u) => { try { const x = new URL(u); x.search = ''; x.hash = ''; return x.href; } catch { return u; } };
+const stripShare = (u) => { try { const x = new URL(u); for (const k of [...x.searchParams.keys()]) if (/^(stkn|igsh|igshid|fbclid|gclid|mc_eid|utm_\w+)$/i.test(k)) x.searchParams.delete(k); return x.href; } catch { return u; } };
+const LOCAL_PATH = /(file:\/{0,3}|[a-z]:[\\/])(users|documents and settings)[\\/]/i;
+
 const ROOT = 'https://wmmi.org';
 const OUT = 'sites/wmmi/docs/crawl';
 fs.mkdirSync(OUT, { recursive: true });
@@ -29,6 +42,13 @@ const page = await ctx.newPage();
 const index = [], images = {}, links = {};
 for (let qi = 0; qi < queue.length; qi++) {
   const u = queue[qi];
+  if (isPrivate(u)) {
+    const file = fileFor(u);
+    fs.writeFileSync(path.join(OUT, file), `Source: ${u}\n\n${PRIVATE_NOTE}\n`);
+    index.push({ url: u, status: 'withheld', file, title: 'Not kept', words: 0, forms: [], embeds: [], note: PRIVATE_NOTE });
+    links[u] = [];
+    continue;
+  }
   let status = 0, finalUrl = u;
   try {
     const r = await page.goto(u, { waitUntil: 'domcontentloaded', timeout: 40000 });
@@ -74,14 +94,16 @@ for (let qi = 0; qi < queue.length; qi++) {
   const words = data.md.replace(/!\[[^\]]*\]\([^)]*\)/g, '').split(/\s+/).filter(Boolean).length;
   fs.writeFileSync(path.join(OUT, file), `Source: ${u}\nFinal URL: ${finalUrl}\nStatus: ${status}\nTitle: ${data.title}\nMeta description: ${data.metaDesc}\n\n---\n\n${redact(data.md)}\n`);
   const lm = entries.find((e) => e.url === u)?.lastmod || null;
-  index.push({ url: u, finalUrl, status, file, title: data.title, h1: data.h1, words, forms: data.forms, embeds: data.embeds.filter(Boolean), lastmod: lm });
+  index.push({ url: u, finalUrl, status, file, title: data.title, h1: data.h1, words, forms: data.forms, embeds: data.embeds.filter(Boolean).map(stripQuery), lastmod: lm });
   for (const i of [...data.imgs, ...data.bgs.map((b) => ({ src: b, alt: '(css background)', w: 0, h: 0, srcset: '' }))]) {
     const key = i.src.replace(/\?.*$/, '');
     const rec = (images[key] ||= { src: i.src, srcset: i.srcset, alt: i.alt, shownAt: `${i.w}x${i.h}`, header: !!i.inHeader, footer: !!i.inFooter, pages: [] });
     if (!rec.pages.includes(u)) rec.pages.push(u);
     if (!rec.alt && i.alt) rec.alt = i.alt;
   }
-  links[u] = data.as;
+  links[u] = data.as
+    .filter((a) => !isPrivate(a.href) || new URL(a.href).pathname.replace(/\/$/, '') === '/education/education-volunteer.html')
+    .map((a) => ({ ...a, href: LOCAL_PATH.test((() => { try { return decodeURIComponent(a.href); } catch { return a.href; } })()) ? '[local file path removed]' : stripShare(a.href) }));
   for (const a of data.as) {
     if (a.where === 'body') continue;
     let h; try { h = new URL(a.href); } catch { continue; }

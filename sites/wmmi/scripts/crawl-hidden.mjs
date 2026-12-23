@@ -12,7 +12,11 @@ const index = JSON.parse(fs.readFileSync('sites/wmmi/docs/crawl/_index.json', 'u
 const b = await chromium.launch();
 const page = await b.newPage({ viewport: { width: 1440, height: 900 } });
 for (const p of index) {
-  if (p.status !== 200) continue;
+  // Withheld pages (status 'withheld', see PRIVATE in crawl.mjs) are never fetched.
+  if (p.status !== 200 || /^\/education\/education-volunteer\.html(\/|$)/i.test(new URL(p.url).pathname)) {
+    if (p.status === 'withheld') fs.writeFileSync(path.join(OUT, p.file.replace(/\.md$/, '.txt')), `Source: ${p.url}\n\n${p.note}\n`);
+    continue;
+  }
   await page.goto(p.url, { waitUntil: 'domcontentloaded', timeout: 40000 });
   await page.waitForTimeout(800);
   const text = await page.evaluate(() => {

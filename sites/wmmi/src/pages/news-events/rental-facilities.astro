@@ -1,0 +1,35 @@
+---
+// Rentals: the Hay Barn first (the site's own text), then every space the page
+// names, each with its own photo where the museum has one, then how to ask.
+import Inner from '../../components/Inner.astro';
+import Bay from '../../components/Bay.astro';
+import Big from '../../components/Big.astro';
+import Pic from '../../components/Pic.astro';
+import { line } from '../../lib/text';
+import { page } from '../../lib/pages';
+const p = page('rentals') as ReturnType<typeof page> & Record<string, any>;
+const W = 'pages.json: rentals';
+---
+<Inner name="rentals" card="reynolds">
+  <Bay ground="cream" moves id="hay-barn" labelledby="h-hay-barn">
+    <Big text={p.barn.heading} id="h-hay-barn" />
+    <p class="c-1-8 lede" set:html={line(p.barn.text, W)} />
+  </Bay>
+  <Bay ground="white" moves id="spaces" labelledby="h-spaces">
+    <Big text={p.spacesHeading} id="h-spaces" />
+    <div class="c-1-12 spaces">
+      {p.spaces.map((s: any) => (
+        <div class:list={['space', s.photo && 'has-photo']}>
+          {s.photo && <Pic figure="ph ph-43" src={s.photo} alt={s.photoAlt} sizes="(min-width: 1100px) 400px, 92vw" />}
+          <h3>{s.name}</h3>
+          {s.text && <p set:html={line(s.text, W)} />}
+        </div>
+      ))}
+    </div>
+  </Bay>
+  <Bay ground="maroon" moves id="ask" labelledby="h-ask">
+    <Big text={p.askHeading} id="h-ask" />
+    {p.ask.map((t: string) => <p class="c-1-8 lede" set:html={line(t, W)} />)}
+    <p class="c-1-8 cta btns"><a class="btn btn-act" href="https://www.reynoldsranchrentals.org/">reynoldsranchrentals.org</a><a class="btn btn-line-fg" href="/news-events/weddings-at-the-reynolds-ranch-complex.html">Weddings at the Reynolds Ranch Complex</a></p>
+  </Bay>
+</Inner>

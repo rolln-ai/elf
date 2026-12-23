@@ -1,0 +1,34 @@
+---
+// Dated rows from the events collection, grouped by month, each hidden in the
+// browser after its last day (Denver time) with no rebuild. When every row has
+// ended, the list hides and the museum's own line shows instead.
+import { events, when, monthOf, type Event } from '../../lib/dated';
+import { site } from '../../lib/site';
+import { line, plain, slug } from '../../lib/text';
+interface Props { kinds?: Event['kind'][]; limit?: number; id: string; details?: boolean; none?: string }
+const { kinds, limit, id, details = false, none = 'Events are updated regularly. Please check back or feel free to call 719-488-0880' } = Astro.props;
+// limit is applied in the browser (public/js/site.js), so the next rows still show
+// once the first ones have ended; the build shows only the first ones without it.
+const rows = await events(kinds);
+const months = [...new Set(rows.map((r) => monthOf(r.date)))];
+const links = site.links as Record<string, string>;
+const LABELS: Record<string, string> = { lecture: 'Reserve Online', homeschool: 'Register for Homeschool Days', steamCamp: 'Winter Break STEAM Camp', reynoldsTour: 'Book a Reynolds House Tour', tickets: 'Purchase Tickets' };
+---
+<div class="event-list" data-dated data-limit={limit} data-none={`#${id}-none`}>
+  {months.map((m) => (
+    <section class="event-month" data-month hidden={!!limit && rows.findIndex((r) => monthOf(r.date) === m) >= limit} aria-labelledby={`${id}-${slug(m)}`}>
+      <h3 id={`${id}-${slug(m)}`}>{m}</h3>
+      <ul class="ruled">
+        {rows.filter((r) => monthOf(r.date) === m).map((r) => (
+          <li data-until={r.until} class="event" hidden={!!limit && rows.indexOf(r) >= limit}>
+            <p class="event-when">{when(r.date, r.end)}{r.time && <span class="event-time">{r.time}</span>}</p>
+            {r.kind !== 'holiday' && <p class="event-title" set:html={plain(r.title, `events/${r.id}`)} />}
+            {details && r.text && <p class="event-text" set:html={line(r.text, `events/${r.id}`)} />}
+            {r.link && links[r.link] && <p><a class="text-link" href={links[r.link]}>{LABELS[r.link] ?? 'Reserve Online'}</a></p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>
+<p id={`${id}-none`} class="note" hidden={rows.length > 0} set:html={line(none, 'events: none')} />

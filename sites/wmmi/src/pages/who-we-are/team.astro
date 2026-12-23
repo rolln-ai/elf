@@ -1,0 +1,29 @@
+---
+// The Team as the page lists them: each person's name in Marcellus SC, their role
+// and emails, their own words, and their portrait where the page has one (a small
+// photo, set at its own size beside the name). Both Executive Directors appear as
+// the Team page lists them (HANDOFF.md, Suggested edits).
+import Inner from '../../components/Inner.astro';
+import Bay from '../../components/Bay.astro';
+import Pic from '../../components/Pic.astro';
+import { getCollection } from 'astro:content';
+import { line, slug } from '../../lib/text';
+const team = (await getCollection('people')).map((e) => ({ ...e.data, id: e.id })).filter((p) => p.group === 'team').sort((a, b) => a.order - b.order);
+const GROUNDS = ['cream', 'white'] as const;
+---
+<Inner name="team" card="support">
+  {team.map((p, i) => (
+    <Bay ground={GROUNDS[i % 2]} moves={i < 3} id={slug(p.name)} labelledby={`h-${slug(p.name)}`} class="person">
+      <div class="c-1-4 person-id">
+        {p.photo && <Pic figure="ph portrait" src={p.photo} alt="" cap sizes="(min-width: 1100px) 300px, 60vw" />}
+        <h2 class="person-name" id={`h-${slug(p.name)}`}>{p.name}</h2>
+        {p.role && <p class="person-role">{p.role}</p>}
+        {p.emails.map((m) => <p><a class="mail" href={`mailto:${m}`}>{m}</a></p>)}
+      </div>
+      <div class="c-5-12 person-bio">
+        {p.bio.map((t) => <p set:html={line(t, `people/${p.id}`)} />)}
+        {p.funFact && <p class="fun" set:html={line(p.funFact, `people/${p.id}`)} />}
+      </div>
+    </Bay>
+  ))}
+</Inner>

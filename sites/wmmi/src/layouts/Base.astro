@@ -6,6 +6,7 @@ import Footer from '../components/Footer.astro';
 import { site, indexable, phoneHref, cityLine } from '../lib/site';
 import share from '../lib/share.json';
 import { readFileSync } from 'node:fs';
+import { address } from '../lib/route';
 import { createHash } from 'node:crypto';
 // site.js is served with a day's cache; the query string changes when the file does.
 const jsv = createHash('sha256').update(readFileSync('public/js/site.js')).digest('hex').slice(0, 10);
@@ -17,7 +18,7 @@ interface Props {
   card?: string;
 }
 const { title, description, home = false, noindex = false, noCanonical = false, ld = [] } = Astro.props;
-const path = Astro.props.canonicalPath ?? Astro.url.pathname;
+const path = Astro.props.canonicalPath ?? address(Astro.url.pathname);
 // Every tab title ends the same way.
 const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
 const canonical = new URL(path, Astro.site).href;

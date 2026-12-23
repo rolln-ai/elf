@@ -1,0 +1,22 @@
+---
+// A whole inner page from its words in pages.json: the black first bay, then one
+// bay per section on the grounds in turn (cream, white, maroon, deep maroon). The
+// beam moves in the first three section bays only, so no page has more than four
+// moving bays. Pages with layouts of their own put their bays in the slot, before
+// or after the sections.
+import Base from '../layouts/Base.astro';
+import PageHead from './PageHead.astro';
+import Section from './Section.astro';
+import { page, groundAt } from '../lib/pages';
+interface Props { name: string; card?: string; ld?: Record<string, unknown>[]; start?: number; skip?: number }
+const { name, card, ld, start = 0 } = Astro.props;
+const p = page(name);
+const where = `pages.json: ${name}`;
+const secs = p.sections ?? [];
+---
+<Base title={p.title} description={p.description} card={card} ld={ld}>
+  <PageHead p={p} where={where}><slot name="head" /></PageHead>
+  <slot name="before" />
+  {secs.map((s, i) => <Section s={s} ground={groundAt(i + start)} moves={i + start < 3} index={i + start} where={where}>{i === 0 && <slot name="first" />}</Section>)}
+  <slot />
+</Base>

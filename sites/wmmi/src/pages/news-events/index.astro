@@ -1,0 +1,20 @@
+---
+// Events & Activities: the next dated rows, then the event and rental pages.
+import Inner from '../../components/Inner.astro';
+import Bay from '../../components/Bay.astro';
+import Big from '../../components/Big.astro';
+import EventList from '../../components/parts/EventList.astro';
+import { menu } from '../../lib/site';
+const group = menu.find((g) => g.href === '/news-events/')!;
+---
+<Inner name="events" card="campus">
+  <Bay ground="cream" moves id="upcoming" labelledby="h-upcoming">
+    <Big text="Scheduled Events" id="h-upcoming" />
+    <div class="c-1-8"><EventList id="upcoming" kinds={['closure', 'lecture', 'homeschool', 'saturday', 'camp', 'patch', 'special']} limit={10} /></div>
+    <p class="c-1-8 cta"><a class="btn btn-act" href="/plan-your-visit/calendar-of-events.html">Calendar of Events</a></p>
+  </Bay>
+  <Bay ground="maroon" moves id="more" labelledby="h-more">
+    <Big text={group.label} id="h-more" />
+    <ul class="ruled link-list c-1-12">{group.links.map((l) => <li><a class="link-title" href={l.href}>{l.label}</a></li>)}</ul>
+  </Bay>
+</Inner>

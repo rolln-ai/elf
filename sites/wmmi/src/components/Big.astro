@@ -5,5 +5,8 @@ import { fitStyle } from '../lib/fit';
 interface Props { text: string; level?: 1 | 2; id?: string; class?: string }
 const { text, level = 2, id, class: cls } = Astro.props;
 const Tag = level === 1 ? 'h1' : 'h2';
+// A long head (more than five words) takes the smaller cap, so it stays a head
+// and not a wall: still fitted to its longest word, never broken inside one.
+const long = text.trim().split(/\s+/).length > 5;
 ---
-<Tag class:list={['big', cls]} id={id} style={fitStyle(text)}>{text}</Tag>
+<Tag class:list={['big', long && 'big-m', cls]} id={id} style={fitStyle(text)}>{text}</Tag>

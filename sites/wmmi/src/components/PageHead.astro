@@ -1,0 +1,26 @@
+---
+// An inner page's first bay, on black like the home page's: the page's own heading
+// in big Marcellus SC across the grid, then either the photo in columns 1 to 8 with
+// the words in 9 to 12 (on phones the photo first), or the words on the measure.
+// Its beam is always in place; it never moves.
+import Bay from './Bay.astro';
+import Big from './Big.astro';
+import Pic from './Pic.astro';
+import { line } from '../lib/text';
+import type { Page } from '../lib/pages';
+interface Props { p: Page; where: string }
+const { p, where } = Astro.props;
+const has = !!p.photo;
+---
+<Bay ground="black" class:list={['page-head', has && 'with-photo']} labelledby="page-title">
+  <Big text={p.heading} level={1} id="page-title" />
+  {has && <Pic figure="head-photo" src={p.photo!} alt={p.photoAlt ?? ''} priority pos={p.pos} sizes="(min-width: 1440px) 824px, (min-width: 1100px) 57vw, 100vw" />}
+  {(p.lede?.length || p.buttons?.length || p.links?.length || Astro.slots.has('default')) && (
+    <div class:list={['head-note', has ? 'beside' : 'below']}>
+      {p.lede?.map((t, i) => <p class:list={[i === 0 && !has && 'lede']} set:html={line(t, `${where}: lede`)} />)}
+      <slot />
+      {p.buttons?.length && <p class="cta btns">{p.buttons.map((b, i) => <a class:list={['btn', i === 0 ? 'btn-act' : 'btn-line']} href={b.href}>{b.label}</a>)}</p>}
+      {p.links?.length && <p class="links">{p.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>}
+    </div>
+  )}
+</Bay>

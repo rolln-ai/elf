@@ -1,0 +1,30 @@
+---
+// Volunteer: the six areas as headed blocks, each with the museum's own photo of
+// that kind of work, then who may apply and the interest form on wmmi.org.
+import Inner from '../../components/Inner.astro';
+import Bay from '../../components/Bay.astro';
+import Big from '../../components/Big.astro';
+import Pic from '../../components/Pic.astro';
+import involved from '../../content/settings/involved.json' with { type: 'json' };
+import { line } from '../../lib/text';
+const v = involved.volunteer;
+---
+<Inner name="volunteer" card="support">
+  <Bay ground="cream" moves id="areas" labelledby="h-areas">
+    <Big text="Volunteer" id="h-areas" />
+    <ul class="areas c-1-12">
+      {v.areas.map((a) => (
+        <li class="area">
+          <Pic figure="ph ph-43" src={a.photo} alt={a.photoAlt} sizes="(min-width: 1100px) 400px, (min-width: 700px) 45vw, 92vw" />
+          <h3>{a.name}</h3>
+        </li>
+      ))}
+    </ul>
+  </Bay>
+  <Bay ground="maroon" moves id="apply" labelledby="h-apply">
+    <Big text="Interested in Volunteering?" id="h-apply" />
+    <p class="c-1-8 lede" set:html={line(v.requirements, 'involved.json')} />
+    <p class="c-1-8 note">The form opens on wmmi.org.</p>
+    <p class="c-1-8 cta"><a class="btn btn-act" href="https://wmmi.org/get-involved/volunteer.html">Interested in Volunteering?</a></p>
+  </Bay>
+</Inner>

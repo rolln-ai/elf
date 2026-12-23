@@ -7,13 +7,17 @@
 // first lines are the hours, the address, and the phone, one tap from the button.
 import logo from '../assets/brand/logo-footer.png';
 import { site, nav, menu, hoursLine, phoneHref, VISIT, DONATE } from '../lib/site';
-const here = Astro.url.pathname;
+import { address } from '../lib/route';
+const here = address(Astro.url.pathname);
+// The one nav link whose section holds this page (the longest match wins, so the
+// campus page lights WMMI Campus, not Plan Your Visit).
+const active = nav.filter((n) => here.startsWith(n.section)).sort((a, b) => b.section.length - a.section.length)[0]?.href;
 ---
 <header class="site-head">
   <div class="frame-row head-row">
     <a class="brand" href="/"><img src={logo.src} width="64" height="64" alt="Western Museum of Mining & Industry home" /></a>
     <nav class="nav" aria-label="Main">
-      {nav.map((n) => <a href={n.href} aria-current={here.startsWith(n.section) ? 'page' : undefined}>{n.label}</a>)}
+      {nav.map((n) => <a href={n.href} aria-current={n.href === active ? (here === n.href ? 'page' : 'true') : undefined}>{n.label}</a>)}
     </nav>
     <div class="actions">
       <a class="btn btn-line" href={DONATE}>Donate</a>

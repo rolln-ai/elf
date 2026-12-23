@@ -1,0 +1,26 @@
+---
+// Membership: the four 2026 levels side by side under one beam, each a plain list,
+// the price set big in Marcellus SC, then the join link and the eMembership apps.
+import Inner from '../../components/Inner.astro';
+import Bay from '../../components/Bay.astro';
+import Big from '../../components/Big.astro';
+import involved from '../../content/settings/involved.json' with { type: 'json' };
+import { site } from '../../lib/site';
+import { plain } from '../../lib/text';
+const m = involved.membership;
+---
+<Inner name="membership" card="support" start={1}>
+  <Bay ground="cream" moves id="levels" labelledby="h-levels" slot="before">
+    <Big text={m.heading} id="h-levels" />
+    <ul class="levels c-1-12">
+      {m.levels.map((l) => (
+        <li class="level">
+          <h3><span class="level-name">{l.name}</span> <span class="level-price">({l.price})</span></h3>
+          <ul class="bullets">{l.items.map((x) => <li set:html={plain(x, 'involved.json')} />)}</ul>
+        </li>
+      ))}
+    </ul>
+    <p class="c-1-8 note" set:html={plain(m.note, 'involved.json')} />
+    <p class="c-1-12 cta btns"><a class="btn btn-act" href={site.links.membership}>{m.button}</a>{m.apps.map((a) => <a class="btn btn-line-fg" href={a.href}>{a.label}</a>)}</p>
+  </Bay>
+</Inner>

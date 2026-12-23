@@ -1,0 +1,21 @@
+---
+// Media and Press: who to call, then each article or video as a link out to the
+// outlet's own page (no outlet's photos are hosted here).
+import Inner from '../../components/Inner.astro';
+import Bay from '../../components/Bay.astro';
+import Big from '../../components/Big.astro';
+import { getCollection } from 'astro:content';
+import { line } from '../../lib/text';
+import { page } from '../../lib/pages';
+const p = page('press') as ReturnType<typeof page> & { durham: string; articlesHeading: string };
+const news = (await getCollection('news')).map((e) => ({ ...e.data, id: e.id })).sort((a, b) => a.order - b.order);
+---
+<Inner name="press" card="default">
+  <Bay ground="cream" moves id="articles" labelledby="h-articles">
+    <Big text={p.articlesHeading} id="h-articles" />
+    <ul class="ruled link-list c-1-12">
+      {news.map((n) => <li><a class="link-title" href={n.link}>{n.title}</a>{n.text && <p set:html={line(n.text, `news/${n.id}`)} />}</li>)}
+    </ul>
+    <p class="c-1-8 note" set:html={line(p.durham, 'pages.json: press')} />
+  </Bay>
+</Inner>

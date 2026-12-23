@@ -10,7 +10,7 @@ export const launch = () => chromium.launch({ channel: 'chrome' });
 export const MISSING = '/a-page-that-is-not-here';
 export const heightFor = (w) => ({ 320: 568, 390: 844, 768: 1024 })[w] ?? 900;
 /** Every page in the build, when no list is given. */
-const built = () => readdirSync('.vercel/output/static', { recursive: true }).map(String).filter((f) => f.endsWith('.html') && !/^(admin|gone)\b|^404\.html$/.test(f)).map((f) => '/' + f.replace(/index\.html$/, '')).sort();
+export const built = () => readdirSync('.vercel/output/static', { recursive: true }).map(String).filter((f) => f.endsWith('.html') && !/^(admin|gone)\b|^404\.html$/.test(f)).map((f) => '/' + f.replace(/index\.html$/, '')).sort();
 export function input(widths, paths = built()) {
   const args = process.argv.slice(2);
   const i = args.indexOf('--widths');

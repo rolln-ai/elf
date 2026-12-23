@@ -1,0 +1,54 @@
+---
+// One bay per exhibit and per campus machine, nothing in a lightbox. The indoor
+// exhibits come first (the page's own order), then the outdoor campus.
+import Inner from '../../components/Inner.astro';
+import Bay from '../../components/Bay.astro';
+import Big from '../../components/Big.astro';
+import Pic from '../../components/Pic.astro';
+import { getCollection } from 'astro:content';
+import { line, slug } from '../../lib/text';
+import { site } from '../../lib/site';
+const all = (await getCollection('exhibits')).map((e) => ({ ...e.data, id: e.id })).sort((a, b) => a.order - b.order);
+const indoor = all.filter((e) => e.place === 'indoor');
+const outdoor = all.filter((e) => e.place === 'outdoor');
+const withText = outdoor.filter((e) => e.text);
+const machines = outdoor.filter((e) => !e.text);
+const GROUNDS = ['cream', 'white', 'maroon', 'deep'] as const;
+import { page } from '../../lib/pages';
+const p = page('campus') as ReturnType<typeof page> & Record<string, any>;
+---
+<Inner name="campus" card="campus">
+  <Bay ground="cream" moves id="indoor" labelledby="h-indoor">
+    <Big text={p.indoorHeading} id="h-indoor" />
+    <p class="c-1-8 lede">{p.prominentLead}</p>
+    <ul class="ruled two-col c-1-12 item-list">{p.prominent.map((x: string) => <li>{x}</li>)}</ul>
+  </Bay>
+  {indoor.map((e, i) => {
+    const flip = i % 2 === 1;
+    const g = GROUNDS[(i + 1) % 4];
+    return (
+      <Bay ground={g} moves={i < 2} id={slug(e.name)} labelledby={`h-${slug(e.name)}`} class:list={['exhibit', e.photo && 'with-photo']}>
+        <Big text={e.name} id={`h-${slug(e.name)}`} class="big-m" />
+        {e.photo && <Pic figure={`ph ph-43 ${flip ? 'c-7-12 r-photo-first' : 'c-1-6'}`} src={e.photo} alt={e.photoAlt ?? ''} sizes="(min-width: 1440px) 612px, (min-width: 1100px) 43vw, 92vw" />}
+        <p class:list={['lede', e.photo ? (flip ? 'c-1-6 self-center' : 'c-7-12 self-center') : 'c-1-8']} set:html={line(e.text, `exhibits/${e.id}`)} />
+      </Bay>
+    );
+  })}
+  <Bay ground="deep" id="outdoor" labelledby="h-outdoor">
+    <Big text={p.outdoorHeading} id="h-outdoor" />
+    <p class="c-1-8 lede" set:html={line(p.outdoorText, 'pages.json: campus')} />
+    <div class="c-1-12 machine-row">
+      {machines.map((e) => <Pic figure="ph ph-43 machine" src={e.photo!} alt={e.photoAlt ?? ''} caption={e.name} sizes="(min-width: 1100px) 400px, 92vw" />)}
+    </div>
+  </Bay>
+  {withText.map((e, i) => (
+    <Bay ground={i % 2 ? 'white' : 'cream'} id={slug(e.name)} labelledby={`h-${slug(e.name)}`} class="exhibit with-photo">
+      <Big text={e.name} id={`h-${slug(e.name)}`} class="big-m" />
+      <Pic figure={`ph ph-169 ${i % 2 ? 'c-5-12 r-photo-first' : 'c-1-8'}`} src={e.photo!} alt={e.photoAlt ?? ''} sizes="(min-width: 1440px) 824px, (min-width: 1100px) 57vw, 92vw" pos="50% 45%" />
+      <div class:list={[i % 2 ? 'c-1-4' : 'c-9-12', 'self-end m-1-9 block']}>
+        <p set:html={line(e.text, `exhibits/${e.id}`)} />
+        {e.name === 'Farmhouse Tours' && <p class="cta"><a class="btn btn-act" href={site.links.reynoldsTour}>{p.tourButton}</a></p>}
+      </div>
+    </Bay>
+  ))}
+</Inner>

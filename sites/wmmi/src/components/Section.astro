@@ -1,0 +1,50 @@
+---
+// One section of an inner page as one bay: its heading in big Marcellus SC, then
+// the words. With a photo, the photo and the words share the grid, the photo on the
+// left in even bays and on the right in odd ones (on phones the photo first). With
+// none, the words keep the measure and lists run in two ruled columns.
+import Bay from './Bay.astro';
+import Big from './Big.astro';
+import Pic from './Pic.astro';
+import { line, slug } from '../lib/text';
+import type { Section, Ground } from '../lib/pages';
+interface Props { s: Section; ground: Ground; moves?: boolean; index: number; where: string }
+const { s, ground, moves = false, index, where } = Astro.props;
+const id = s.id ?? slug(s.heading);
+const flip = index % 2 === 1;
+const has = !!s.photo;
+const w = `${where}: ${s.heading}`;
+---
+<Bay ground={ground} moves={moves} id={id} labelledby={`h-${id}`} class:list={['section', has && 'with-photo', flip && 'flip']}>
+  <Big text={s.heading} id={`h-${id}`} />
+  {has && <Pic figure={`ph sec-photo ${flip ? 'c-6-12 r-photo-first' : 'c-1-7'}`} src={s.photo!} alt={s.photoAlt ?? ''} pos={s.pos} sizes="(min-width: 1440px) 715px, (min-width: 1100px) 50vw, 92vw" />}
+  {(s.lede?.length || s.items?.length || s.buttons?.length || s.note || Astro.slots.has('default')) && (
+    <div class:list={['sec-text', has ? (flip ? 'c-1-5 self-center' : 'c-8-12 self-center') : 'c-1-8', 'm-1-9']}>
+      {s.lede?.map((t) => <p set:html={line(t, w)} />)}
+      {s.items?.length && has && <ul class="ruled ruled-sm">{s.items.map((t) => <li set:html={line(t, w)} />)}</ul>}
+      <slot />
+      {s.note && <p class="note" set:html={line(s.note, w)} />}
+      {s.buttons?.length && <p class="cta btns">{s.buttons.map((b, i) => <a class:list={['btn', i === 0 ? 'btn-act' : 'btn-line-fg']} href={b.href}>{b.label}</a>)}</p>}
+    </div>
+  )}
+  {s.items?.length && !has && <ul class="ruled two-col c-1-12 item-list">{s.items.map((t) => <li set:html={line(t, w)} />)}</ul>}
+  {s.blocks?.length && (
+    <div class:list={['blocks', 'c-1-12', s.blocks.length > 4 ? 'blocks-3' : 'blocks-2']}>
+      {s.blocks.map((b) => (
+        <div class="block">
+          {b.photo && <Pic figure="ph ph-43 block-photo" src={b.photo} alt={b.photoAlt ?? ''} sizes="(min-width: 1100px) 400px, 92vw" />}
+          {b.heading && <h3 set:html={line(b.heading, w)} />}
+          {b.text?.map((t) => <p set:html={line(t, w)} />)}
+          {b.items?.length && <ul class="bullets">{b.items.map((t) => <li set:html={line(t, w)} />)}</ul>}
+          {b.rows?.length && <dl class="rows">{b.rows.map((r) => <div><dt set:html={line(r.label, w)} /><dd set:html={line(r.value, w)} /></div>)}</dl>}
+          {b.link && <p><a class="text-link" href={b.link.href}>{b.link.label}</a></p>}
+        </div>
+      ))}
+    </div>
+  )}
+  {s.links?.length && (
+    <ul class="ruled link-list c-1-12">
+      {s.links.map((l) => <li><a class="link-title" href={l.href}>{l.label}</a>{l.text && <p set:html={line(l.text, w)} />}</li>)}
+    </ul>
+  )}
+</Bay>

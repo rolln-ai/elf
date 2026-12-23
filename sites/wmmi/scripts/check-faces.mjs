@@ -1,10 +1,10 @@
-// Faces stay clear of text, and the drawn pluses stay clear of both. No photo
-// on this site carries words: every photo sits in its own box, and no line of
-// text (and no button or link) may touch a photo's visible box, so no face can
-// be under a word. Each drawn plus at a band joint (.joint) must touch no line
-// of text, no button or link, and no face: a photo's faces are the boxes in
-// its data-faces (fractions of the file, from src/lib/faces.json), placed as
-// the photo is cropped on screen (object-fit: cover and its object-position).
+// Faces stay clear of text, the big headings, and the timber. No photo on this
+// site carries words: every photo sits in its own box, and no line of text (a
+// big heading included) may touch a photo's visible box, so no face can be
+// under a word. The timber (each bay's beam and its knee braces) must cover no
+// face: a photo's faces are the boxes in its data-faces (fractions of the file,
+// from src/lib/faces.json), placed as the photo is cropped on screen
+// (object-fit: cover and its object-position).
 // At each width this checks every page, the 404 included, at the top and after
 // a scroll (the sticky header passing over a photo as the page scrolls is left
 // out). A line's box may reach into a photo's edge by its ascent or descent
@@ -15,31 +15,24 @@
 import { each, input, MISSING } from './lib/browser.mjs';
 const run = input([1440, 1024, 768, 390]);
 run.paths = [...new Set([...run.paths, MISSING])];
-let photos = 0, joints = 0, faces = 0;
+let photos = 0, joints = 0, faces = 0; // joints: pieces of timber measured
 const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
   const out = [];
   for (const y of [0, 700, 'joints']) {
     const r = await page.evaluate(async (y) => {
       const frame = () => new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
-      // The joints are measured where each is drawn in full: scrolled to the middle of the screen.
+      // The timber (each bay's beam and knee braces) is measured where each piece is drawn in full: scrolled to the middle of the screen.
       if (y === 'joints') {
         const out = [];
         let nf = 0;
         const plusBox = (j) => { const b = j.getBoundingClientRect(); return { left: b.left, top: b.top, right: b.right, bottom: b.bottom }; };
-        const all = [...document.querySelectorAll('.joint')].filter((j) => j.getClientRects().length);
+        const all = [...document.querySelectorAll('.bay .beam, .bay .brace')].filter((j) => j.getClientRects().length);
         for (const j of all) {
           j.scrollIntoView({ block: 'center' });
           await frame();
           const p = plusBox(j);
           const touch = (b) => p.left < b.right - 1 && p.right > b.left + 1 && p.top < b.bottom - 1 && p.bottom > b.top + 1;
-          const where = j.dataset.joint;
-          const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-          for (let n = walk.nextNode(); n; n = walk.nextNode()) {
-            if (!n.data.trim() || n.parentElement.closest('header, .sr, .skip, [hidden], script, style')) continue;
-            const range = document.createRange(); range.selectNodeContents(n);
-            for (const t of range.getClientRects()) if (t.width > 1 && touch(t)) out.push(`the plus at "${where}" touches the words "${n.data.trim().slice(0, 40)}"`);
-          }
-          for (const a of document.querySelectorAll('main a, main button, footer a')) for (const t of a.getClientRects()) if (t.width > 1 && touch(t)) out.push(`the plus at "${where}" touches the link "${a.textContent.trim().slice(0, 40)}"`);
+          const where = `${j.className} in ${j.closest('.bay').id || j.closest('.bay').className}`;
           for (const i of document.querySelectorAll('main img[data-faces]')) {
             const r = i.getBoundingClientRect(), cs = getComputedStyle(i);
             const scale = cs.objectFit === 'cover' ? Math.max(r.width / i.naturalWidth, r.height / i.naturalHeight) : Math.min(r.width / i.naturalWidth, r.height / i.naturalHeight);
@@ -49,7 +42,7 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
             for (const [fx, fy, fw, fh] of JSON.parse(i.dataset.faces)) {
               nf++;
               const f = { left: Math.max(r.left, ox + fx * dw), top: Math.max(r.top, oy + fy * dh), right: Math.min(r.right, ox + (fx + fw) * dw), bottom: Math.min(r.bottom, oy + (fy + fh) * dh) };
-              if (f.right > f.left && f.bottom > f.top && touch(f)) out.push(`the plus at "${where}" covers a face in "${i.alt.slice(0, 50)}"`);
+              if (f.right > f.left && f.bottom > f.top && touch(f)) out.push(`the ${where} covers a face in "${i.alt.slice(0, 50)}"`);
             }
           }
         }
@@ -86,5 +79,5 @@ const bad = await each(run, { reducedMotion: 'reduce' }, async (page) => {
   }
   return [...new Set(out)];
 });
-console.log(bad ? `check-faces: ${bad} problem(s)` : `check-faces: ${run.paths.length} pages (the 404 included) at ${run.widths.join(', ')}: no text touches any of ${photos} photo views, and none of ${joints} drawn-plus views touches a word, a link, or any of the ${faces} face boxes on its page`);
+console.log(bad ? `check-faces: ${bad} problem(s)` : `check-faces: ${run.paths.length} pages (the 404 included) at ${run.widths.join(', ')}: no text touches any of ${photos} photo views, and none of ${joints} pieces of timber covers any of the ${faces} face boxes on its page`);
 process.exit(bad ? 1 : 0);

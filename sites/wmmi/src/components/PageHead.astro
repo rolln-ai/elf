@@ -2,7 +2,8 @@
 // An inner page's first bay, on black like the home page's: the page's own heading
 // in big Marcellus SC across the grid, then either the photo in columns 1 to 8 with
 // the words in 9 to 12 (on phones the photo first), or the words on the measure.
-// Its beam is always in place; it never moves.
+// Its beam is always in place; it never moves. It is not a labeled region: the
+// h1 names the page, and a section further down may share its words.
 import Bay from './Bay.astro';
 import Big from './Big.astro';
 import Pic from './Pic.astro';
@@ -12,7 +13,7 @@ interface Props { p: Page; where: string }
 const { p, where } = Astro.props;
 const has = !!p.photo;
 ---
-<Bay ground="black" class:list={['page-head', has && 'with-photo']} labelledby="page-title">
+<Bay ground="black" class:list={['page-head', has && 'with-photo']}>
   <Big text={p.heading} level={1} id="page-title" />
   {has && <Pic figure="head-photo" src={p.photo!} alt={p.photoAlt ?? ''} priority pos={p.pos} sizes="(min-width: 1440px) 824px, (min-width: 1100px) 57vw, 100vw" />}
   {(p.lede?.length || p.buttons?.length || p.links?.length || Astro.slots.has('default')) && (

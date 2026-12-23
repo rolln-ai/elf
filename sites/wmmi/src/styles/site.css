@@ -124,7 +124,9 @@ a.tel, a.mail { padding-block: calc(25px - .5em); }
   color: var(--cream); font-weight: 500;
   text-decoration-thickness: 1px;
 }
-.hours-line .dated { margin-left: .75em; }
+/* the Holiday Hours link sits beside the hours, or under them on the same column line */
+.hours-line p.frame-row { display: flex; flex-wrap: wrap; column-gap: .75em; }
+.hours-line .dated:not([hidden]) { display: flex; }
 
 /* ---------- Header ---------- */
 .site-head {
@@ -224,7 +226,8 @@ a.tel, a.mail { padding-block: calc(25px - .5em); }
   position: relative;
   width: min(1440px, 100%);
   margin-inline: auto;
-  padding: calc(var(--beam) + var(--space) * .62) var(--pad) var(--space);
+  /* the first row starts below the knee braces, so no timber touches a word or a photo */
+  padding: calc(var(--beam) + max(var(--space) * .62, var(--brace) + .75rem)) var(--pad) var(--space);
   container-type: inline-size;
 }
 /* the two posts */

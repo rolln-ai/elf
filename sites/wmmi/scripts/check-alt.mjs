@@ -28,7 +28,7 @@ export function findings(html, page) {
 if (process.argv.includes('--self-test')) {
   const bad = findings('<img alt="A woman fixes a bike"><meta property="og:image:alt" content="Kids cheer">', '/x');
   const ok = findings('<img alt="A person in a red beanie fixes a hub, seen through the spokes"><meta property="og:image:alt" content="A mechanics class in the shop">', '/x');
-  const staff = findings('<img alt="Colin Alber, a man with a beard">', '/staff-board');
+  const staff = findings('<img alt="Grant Dewey, a man in a cap">', '/who-we-are/team');
   if (bad.length !== 2 || ok.length || staff.length) { console.error('check-alt: self-test failed', { bad, ok, staff }); process.exit(1); }
   console.log('check-alt: self-test passes');
   process.exit(0);

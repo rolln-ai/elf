@@ -2,11 +2,12 @@
 // The hours line, right under the header on every page: the regular hours and
 // the address, linked to Plan your visit, and while any holiday hours are current,
 // a "Holiday Hours" link beside them to the list (it hides after the last one).
+// An aside, so it sits in a landmark of its own.
 import { site, hoursLine, VISIT, HOURS_PAGE } from '../lib/site';
 import { events } from '../lib/dated';
 const holidays = await events(['holiday']);
 const last = holidays.at(-1)?.until;
 ---
-<div class="hours-line">
+<aside class="hours-line" aria-label="Hours">
   <p class="frame-row"><a href={VISIT}>{hoursLine}</a>{last && <span class="dated" data-until={last}><a href={`${HOURS_PAGE}#holiday-hours`}>{site.hours.holidayLabel}</a></span>}</p>
-</div>
+</aside>

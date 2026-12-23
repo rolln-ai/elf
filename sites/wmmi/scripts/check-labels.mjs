@@ -45,5 +45,5 @@ for (const f of fs.readdirSync(root, { recursive: true }).filter((f) => f.endsWi
   }
 }
 for (const [s, where] of found) console.log(`check-labels: "${s}" is not in the crawl (${[...where].slice(0, 3).join(', ')}${where.size > 3 ? `, and ${where.size - 3} more` : ''})`);
-console.log(`check-labels: ${n} headings and labels, ${found.size} not in Bikes Together's words and not in docs/labels-ok.txt`);
+console.log(`check-labels: ${n} headings and labels, ${found.size} not in WMMI's words and not in docs/labels-ok.txt`);
 process.exit(found.size ? 1 : 0);

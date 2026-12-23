@@ -13,7 +13,7 @@ import { PHONE } from './legal.ts';
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const PHONE_RE = /(?<![\d.-])\(?(\d{3})\)?[ .-](\d{3})[-.](\d{4})(?![\d-])/g;
 const DIGITS = PHONE.replace(/\D/g, '');
-const MAIL_RE = /(?<![\w.@-])([A-Za-z0-9._+-]+@wmmi\.org)(?![\w-])/gi;
+const MAIL_RE = /(?<![\w.@-])([A-Za-z0-9._+-]+@wmmi\.org)(?!\.?[\w-])/gi;
 /** The museum's phone number as a tel: link; any other number stays text. */
 export const phoneLink = (shown: string) => shown.replace(/\D/g, '') === DIGITS ? `<a class="tel" href="tel:+1${DIGITS}">${shown}</a>` : `<span class="num">${shown}</span>`;
 const phones = (html: string) => html.replace(PHONE_RE, (m) => phoneLink(m));

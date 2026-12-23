@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 const root = '.vercel/output/static';
 const p = process.argv[2] || '/';
-const file = `${root}${p.replace(/\/$/, '')}/index.html`;
+const file = p.endsWith(".html") ? `${root}${p}` : `${root}${p.replace(/\/$/, "")}/index.html`;
 let html = fs.readFileSync(file, 'utf8').replace(/<head[\s\S]*?<\/head>|<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ');
 html = html.replace(/<(span|legend) class="sr">[\s\S]*?<\/\1>/g, ' ');
 html = html.replace(/<details[^>]*\shidden[^>]*>[\s\S]*?<\/details>/g, ' '); // dates shown only once others pass

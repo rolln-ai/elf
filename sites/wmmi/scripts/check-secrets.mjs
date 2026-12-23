@@ -38,9 +38,9 @@ for (const bad of [
   `https://l.facebook.com/l.php?u=${encodeURIComponent('https://case.example/go?u=' + encodeURIComponent('https://case.example/?gclid=Cj0abc'))}`, 'https://case.example/?msclkid=abc123',
 ]) assert.notEqual(mayNotKeep(bad), '', `the check should refuse ${bad}`);
 for (const fine of [
-  'https://www.bikestogether.org/', 'https://www.facebook.com/BikesTogether', 'https://www.coloradogives.org/organization/bikestogether',
-  // A Wix file is named by a hex hash that may hold "990" by chance: that alone is not a filing.
-  'https://www.bikestogether.org/_files/ugd/a5dbb0_a2015006148f47d9900d08b8aec60bc2.pdf',
+  'https://wmmi.org/', 'https://www.facebook.com/WMMI.ColoradoSprings', 'https://fareharbor.com/wmmi/items/169719/',
+  // A Firespring download is named by an id that may hold "990" by chance: that alone is not a filing.
+  'https://wmmi.org/file_download/inline/2c1d0990-4b8e-4f6a-9d2e-7a3b5c6d8e9f',
   'https://account.appfolio.com/resident/sign-in', 'https://forms.gle/abcdEFGH12345', 'https://example.org/login', 'https://example.org/hash/tables',
   widget, `${widget}&key=REDACTED`,
   // A share link to one file names no folder, so it may stay.

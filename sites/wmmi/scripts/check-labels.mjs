@@ -1,9 +1,9 @@
 // Lists every heading, link, and button label on the built site that is not in
-// the crawl of bikestogether.org (docs/crawl), so no one else's words
-// stand in for Bikes Together's. Phone numbers, email addresses, dates,
+// the crawl of wmmi.org (docs/crawl), so no one else's words
+// stand in for WMMI's. Phone numbers, email addresses, dates,
 // and names are data, not labels. docs/labels-ok.txt holds the few working labels
 // a visitor needs that the old site has no words for, each with its reason.
-// Part of "pnpm build". Once Bikes Together writes a heading of its own in the editor, the
+// Part of "pnpm build". Once WMMI writes a heading of its own in the editor, the
 // old crawl won't have it: take this check out of the build at cutover (HANDOFF.md).
 //   node scripts/check-labels.mjs            (exit 1 on any finding)
 import fs from 'node:fs';
@@ -11,12 +11,14 @@ import path from 'node:path';
 const root = fs.existsSync('.vercel/output/static') ? '.vercel/output/static' : 'dist/client';
 const ent = (s) => s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"');
 const flat = (s) => ent(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9áéíóúñ$]+/g, ' ').trim();
-const crawl = ` ${flat([...fs.readdirSync('docs/crawl', { recursive: true }).filter((f) => f.endsWith('.md')).map((f) => fs.readFileSync(`docs/crawl/${f}`, 'utf8').replace(/\]\([^)]*\)/g, '] ')), ...Object.values(JSON.parse(fs.readFileSync('docs/crawl/_links.json', 'utf8'))).flat().map((l) => (typeof l === 'string' ? '' : l.text))].join('\n'))} `;
+const crawl = ` ${flat([...fs.readdirSync('docs/crawl', { recursive: true }).filter((f) => /\.(md|txt)$/.test(f) && !f.includes('education-volunteer')).map((f) => fs.readFileSync(`docs/crawl/${f}`, 'utf8').replace(/\]\([^)]*\)/g, '] ')), ...Object.values(JSON.parse(fs.readFileSync('docs/crawl/_links.json', 'utf8'))).flat().map((l) => (typeof l === 'string' ? '' : l.text)),
+  // WMMI's own image titles and alt text (a gallery names each room it shows).
+  ...[...fs.readFileSync('docs/crawl/_images.json', 'utf8').matchAll(/"(?:alt|title|caption)": "([^"]*)"/g)].map((m) => m[1])].join('\n'))} `;
 // docs/words-ok.txt holds the prose lines check-words.mjs allows; a link or heading may carry one.
 const ok = new Set(['docs/labels-ok.txt', 'docs/words-ok.txt'].flatMap((f) => fs.readFileSync(f, 'utf8').split('\n')).filter((l) => l && !l.startsWith('#')).map((l) => flat(l.slice(0, l.lastIndexOf(' | ')).replace(/^#+ /, ''))));
 const field = (dir, key) => fs.readdirSync(`src/content/${dir}`).map((f) => JSON.parse(fs.readFileSync(`src/content/${dir}/${f}`, 'utf8'))[key]).filter(Boolean).map(flat);
-// Job titles and bike names are data from the CMS; so are people's names.
-const titles = [...field('jobs', 'title')];
+// Event titles and exhibit names are data from the CMS; so are people's names.
+const titles = [...field('events', 'title'), ...field('exhibits', 'name'), ...field('news', 'title')];
 const people = field('people', 'name');
 const strip = (s) => s.replace(/<span class="sr">[\s\S]*?<\/span>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 // A name with its role, or a room with its size, is two labels set in one heading or link: each part is checked alone.

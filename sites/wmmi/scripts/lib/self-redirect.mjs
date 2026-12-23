@@ -1,9 +1,8 @@
-// A redirect to its own absolute address (security review S3). The four PDF
-// rules in routing.json send each old document address to the same path on
-// www.bikestogether.org. On the demo hosts that is somewhere else; once this site
-// is www.bikestogether.org, each would send a visitor to itself, forever. So a
-// build whose SITE_URL is not a demo host stops on any such rule, and the
-// cutover steps in HANDOFF.md say what to decide first.
+// A redirect to its own absolute address. Every redirect in routing.json today
+// goes to a page on this site by path, so none can loop; but a rule that sent an
+// old address to the same path on wmmi.org would be somewhere else on the demo
+// hosts and would send a visitor to itself, forever, once this site is wmmi.org.
+// So a build whose SITE_URL is not a demo host stops on any such rule.
 export const DEMO_HOST = /(^|\.)elf\.rolln\.ai$|\.vercel\.app$|^localhost$|^127\.0\.0\.1$/i;
 const bare = (h) => h.toLowerCase().replace(/^www\./, '');
 /** The source path a rule answers at, without the optional trailing slash. */

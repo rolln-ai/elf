@@ -29,7 +29,7 @@ const w = `${where}: ${s.heading}`;
   )}
   {s.items?.length && !has && <ul class="ruled two-col c-1-12 item-list">{s.items.map((t) => <li set:html={line(t, w)} />)}</ul>}
   {s.blocks?.length && (
-    <div class:list={['blocks', 'c-1-12', s.blocks.length > 4 ? 'blocks-3' : 'blocks-2']}>
+    <div class:list={['blocks', 'c-1-12', s.blocks.length > 4 && !s.blocks.some((b) => b.rows?.length) ? 'blocks-3' : 'blocks-2']}>
       {s.blocks.map((b) => (
         <div class="block">
           {b.photo && <Pic figure="ph ph-43 block-photo" src={b.photo} alt={b.photoAlt ?? ''} sizes="(min-width: 1100px) 400px, 92vw" />}

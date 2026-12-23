@@ -12,7 +12,7 @@ import assert from 'node:assert/strict';
 
 // Files whose short lines are the author's own layout, with the reason.
 const KEEP = {};
-const DIRS = ['src/content/settings', 'src/content/jobs'];
+const DIRS = ['src/content/settings', 'src/content/exhibits', 'src/content/people', 'src/content/news', 'src/content/events'];
 const block = (s) => /^\s*(#|>|[-*+] |\d+\. |[a-z]\. |!\[|\||```|<)/.test(s);
 
 export function fragments(body) {

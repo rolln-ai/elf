@@ -24,7 +24,7 @@ const ent = (s) => s.replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replac
 // dash and comma fixes.
 const flat = (t) => ent(t).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 // Bikes Together's own words: the crawl of bikestogether.org (link addresses dropped).
-const crawlText = fs.readdirSync('docs/crawl', { recursive: true }).filter((f) => /\.md$/.test(f)).map((f) => fs.readFileSync(path.join('docs/crawl', f), 'utf8').replace(/\]\([^)]*\)/g, ']'));
+const crawlText = fs.readdirSync('docs/crawl', { recursive: true }).filter((f) => /\.(md|txt)$/.test(f) && !f.includes('education-volunteer')).map((f) => fs.readFileSync(path.join('docs/crawl', f), 'utf8').replace(/\]\([^)]*\)/g, ']'));
 const crawl = flat(crawlText.join('\n'));
 const okLines = fs.existsSync('docs/copy-check-ok.txt') ? fs.readFileSync('docs/copy-check-ok.txt', 'utf8').split('\n').filter((l) => l && !l.startsWith('#')) : [];
 const ok = okLines.filter((l) => !l.startsWith('dash: ')).map(flat);

@@ -7,6 +7,9 @@ import logo from '../assets/brand/logo-footer.png';
 import Bay from './Bay.astro';
 import { site, menu, phoneHref, cityLine, indexable, DONATE } from '../lib/site';
 import note from '../lib/demo-note.json';
+// On the home page the menus show only their group names, to keep that page short
+// (under about 450 words); every other page lists every page.
+const short = Astro.url.pathname === '/' || /^\/(index|welcome)(\.html|\/)?$/.test(Astro.url.pathname);
 ---
 <footer class="site-foot">
   <Bay ground="black" tag="div">
@@ -34,7 +37,7 @@ import note from '../lib/demo-note.json';
         {menu.map((g) => (
           <div>
             <h3><a href={g.href}>{g.label}</a></h3>
-            <ul>{g.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+            {!short && <ul>{g.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>}
           </div>
         ))}
       </div>

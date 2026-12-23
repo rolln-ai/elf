@@ -1,22 +1,21 @@
-// What an editor can upload (security review S5). The CMS writes photos to two
-// folders, and the build resizes both:
-//   src/assets/photos   page photos and staff portraits (/photos/name.webp)
-//   src/assets/bikes    refurbished-bike photos on /shop (/bikes/name.webp)
-// Every file in either folder is opened, not just named: it must decode as the
+// What an editor can upload. The CMS writes photos to one folder, and the build
+// resizes them:
+//   src/assets/photos   page photos, exhibit photos, and team portraits (/photos/name.webp)
+// Every file in it is opened, not just named: it must decode as the
 // image its extension says (JPEG, PNG, WebP, or AVIF), be at most 12 MB and
 // between 200 and 6,000 px a side, and carry no EXIF, IPTC, or XMP metadata
 // (camera details, places, and names stay off the site; strip them before
 // uploading). Anything else, a .js or .html file above all, would be served
 // from this site's own address, which its security policy trusts. No PDF lives
-// anywhere under public/: Bikes Together's documents stay on its own site,
+// anywhere under public/: WMMI's documents stay on its own site,
 // linked (scripts/check-pdfs.mjs). The build stops on any of these.
-//   node scripts/check-uploads.mjs               check both folders
-//   node scripts/check-uploads.mjs --self-test   prove it: put a bad, unreferenced file in each folder, and remove it after
+//   node scripts/check-uploads.mjs               check the folder
+//   node scripts/check-uploads.mjs --self-test   prove it: put a bad, unreferenced file in the folder, and remove it after
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 
-export const FOLDERS = ['src/assets/photos', 'src/assets/bikes'];
+export const FOLDERS = ['src/assets/photos'];
 const FORMAT = { jpg: 'jpeg', jpeg: 'jpeg', png: 'png', webp: 'webp', avif: 'heif' };
 const MAX_BYTES = 12 * 1024 * 1024, MIN_SIDE = 200, MAX_SIDE = 6000;
 
@@ -80,6 +79,6 @@ if (process.argv.includes('--self-test')) {
 const bad = [];
 const counts = [];
 for (const dir of FOLDERS) { const r = await examine(dir); bad.push(...r.bad); counts.push(`${r.n} in ${dir}`); }
-for (const f of fs.readdirSync('public', { recursive: true })) if (/\.pdf$/i.test(f)) bad.push(`public/${f}: no PDF is re-hosted here; link it on bikestogether.org instead`);
+for (const f of fs.readdirSync('public', { recursive: true })) if (/\.pdf$/i.test(f)) bad.push(`public/${f}: no PDF is re-hosted here; link it on wmmi.org instead`);
 if (bad.length) { console.error('check-uploads:\n  ' + bad.join('\n  ')); process.exit(1); }
 console.log(`check-uploads: ${counts.join(' and ')}, each opened as the image its name says, within size, with no EXIF, IPTC, or XMP; no PDF under public/`);

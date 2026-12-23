@@ -18,7 +18,7 @@ const p = page('contact') as ReturnType<typeof page> & { emails: { label: string
     <Big text={p.visitHeading} id="h-visit" />
     <address class="c-1-6 hours-big">{site.name}<br />{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.zip}</address>
     <div class="c-7-12 self-end">
-      <p class="lede"><a class="tel" href={phoneHref}>{site.phone}</a></p>
+      <p class="lede"><a class="tel" data-call="contact" href={phoneHref}>{site.phone}</a></p>
       <p class="lede">{site.hours.regular}</p>
       <p class="links"><a href={site.address.map}>Map</a></p>
     </div>

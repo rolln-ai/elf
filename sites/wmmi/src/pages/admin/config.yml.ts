@@ -49,6 +49,8 @@ function field(name: string, all: Json[], whole: boolean, at: string): Field {
     if (at === 'site.links') return { ...base, label, widget: 'string', pattern: ['^https?://[^\\s]+$', 'A full address on a site listed in src/lib/link-hosts.json'] };
     if (name === 'phone') return { ...base, label, widget: 'string', pattern: PHONE };
     if (name === 'email') return { ...base, label, widget: 'string', pattern: MAIL };
+    // Admission and membership prices: a dollar amount or "Free" (security review S9, src/lib/prices.ts).
+    if (name === 'price') return { ...base, label, widget: 'string', pattern: ['^(Free|\\$(0|[1-9][0-9]{0,3})(\\.[0-9]{2})?)$', 'A dollar amount like $14 or $12.50, or Free'] };
     if (name === 'href' && v.startsWith('/')) return { ...base, label, widget: 'string', pattern: PAGE };
     if (name === 'photo' || name.endsWith('Photo')) return { ...base, label, widget: 'image', choose_url: false };
     return { ...base, label, widget: all.some((x) => String(x).length > 90) ? 'text' : 'string' };

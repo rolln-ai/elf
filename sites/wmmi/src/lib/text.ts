@@ -20,7 +20,9 @@ const PHONE_RE = /(?<![\d.-])\(?(\d{3})\)?[ .-](\d{3})[-.](\d{4})(?![\d-])/g;
 const DIGITS = PHONE.replace(/\D/g, '');
 const MAIL_RE = /(?<![\w.@-])([A-Za-z0-9._+-]+@wmmi\.org)(?!\.?[\w-])/gi;
 /** The museum's phone number as a tel: link; any other number stays text. */
-export const phoneLink = (shown: string) => shown.replace(/\D/g, '') === DIGITS ? `<a class="tel" href="tel:+1${DIGITS}">${shown}</a>` : `<span class="num">${shown}</span>`;
+// data-call="copy" marks a call placed in the museum's words, so
+// scripts/check-calls.mjs can count each one against the words it came from.
+export const phoneLink = (shown: string) => shown.replace(/\D/g, '') === DIGITS ? `<a class="tel" data-call="copy" href="tel:+1${DIGITS}">${shown}</a>` : `<span class="num">${shown}</span>`;
 const phones = (html: string, where = 'content') => html.replace(PHONE_RE, (m) => {
   if (m.replace(/\D/g, '') === DIGITS) throw new Error(`${where}: the museum's phone is written out as "${m}". Write {phone} instead; it fills in from the phone setting.`);
   return phoneLink(m);

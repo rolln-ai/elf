@@ -17,6 +17,7 @@ import * as text from '../src/lib/text.ts';
 import { line, plain, phoneLink, slug } from '../src/lib/text.ts';
 import { selfRedirects, pointsAtItself } from './lib/self-redirect.mjs';
 import { privateProblems } from './lib/private-crawl.mjs';
+import { priceOk, checkPrices } from '../src/lib/prices.ts';
 
 let n = 0;
 const yes = (f, h, why = '') => { assert.equal(f(h), true, `${f.name} should allow ${h} ${why}`); n++; };
@@ -57,6 +58,12 @@ delete process.env.INDEXABLE;
 assert.equal(resolve('site:tickets', 'test'), 'https://fareharbor.com/wmmi/items/77485/'); n++;
 for (const raw of ['site:', 'site:nosuch', 'site:__proto__', 'site:toString', 'SITE:tickets', 'site:tickets ', '', null, 7, 'https://fareharbor.com/wmmi/items/77488/']) { assert.throws(() => resolve(raw, 'test', '/'), /names no pinned link|is not allowed/, `resolve should refuse ${raw}`); n++; }
 
+// Prices (security review S9): a dollar amount or the approved free label only.
+for (const p of ['Free', '$0', '$7', '$14', '$45', '$12.50', '$1200']) yes(priceOk, p);
+for (const p of ['See desk', 'free', 'FREE', '14', '$14 ', ' $14', '$14.5', '$014', '$14,00', '$12-14', '$14 or so', '<b>$14</b>', '$', '$12345', '', null, 14]) no(priceOk, p);
+checkPrices(); n++;
+assert.throws(() => checkPrices([['visit.json: admission.rows[0] (test)', 'See desk']]), /must be a dollar amount/); n++;
+
 // The page rule, and its error message.
 for (const h of ['/', 'mailto:info@wmmi.org', 'tel:+17194880880', 'https://fareharbor.com/wmmi/items/169719/']) yes(pageLink, h);
 assert.throws(() => to('https://evil.example/', 'test'), /is not allowed/); n++;
@@ -91,7 +98,7 @@ assert.throws(() => line('[x](mailto:info@wmmi.org?bcc=x@evil.example)', 'test')
 assert.throws(() => line('[x](/plan-your-visit)', 'test'), /is not allowed/, 'a folder is written with its slash');
 assert.equal(line('[Plan your visit](/plan-your-visit/)', 'test'), '<a href="/plan-your-visit/">Plan your visit</a>');
 assert.equal(line('[x"><script>](/)', 'test'), '<a href="/">x&quot;&gt;&lt;script&gt;</a>');
-assert.equal(line('Call {phone}.', 'test'), 'Call <a class="tel" href="tel:+17194880880">(719) 488-0880</a>.', 'the phone fills in from the setting');
+assert.equal(line('Call {phone}.', 'test'), 'Call <a class="tel" data-call="copy" href="tel:+17194880880">(719) 488-0880</a>.', 'the phone fills in from the setting');
 assert.throws(() => line('Call 719-488-0880.', 'test'), /Write \{phone\}/, 'the museum\'s number written by hand stops the build (S8)');
 assert.equal(line('Call (303) 555-0100.', 'test'), 'Call <span class="num">(303) 555-0100</span>.', 'another number is never dialed');
 assert.equal(line('Email info@wmmi.org today', 'test'), 'Email <a class="mail" href="mailto:info@wmmi.org">info@wmmi.org</a> today');

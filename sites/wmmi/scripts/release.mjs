@@ -12,7 +12,11 @@
 // Then it runs the deploy steps in docs/build-task.md, checks that the
 // function was built for the same Node version, deploys, and reads the
 // deployment record back: it must name this project and this commit, and must not be
-// marked dirty.
+// marked dirty. Vercel leaves gitDirty out of a prebuilt deploy's record, so the
+// report keeps the two apart (security review S11): the local clean-tree check is
+// what this script proved before building, and the remote flag is "unknown" when
+// the record does not carry it. Both go into the release record it writes to
+// .vercel/release.json (untracked) and prints.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { target, wrongTarget } from './lib/release-target.mjs';
@@ -72,9 +76,12 @@ if (!url) stop(`could not read the deployment address from:\n${out}`);
 const rec = JSON.parse(run('vercel', ['api', `/v13/deployments/${new URL(url).hostname}`, '--scope', SCOPE]));
 const sha = rec.meta?.githubCommitSha || rec.meta?.gitCommitSha || rec.gitSource?.sha || '';
 const marked = rec.meta?.gitDirty;
-console.log(`release: ${url}\nrelease: deployment ${rec.id}, state ${rec.readyState}, commit ${sha || '(none recorded)'}, gitDirty ${marked ?? '(not set)'}, function runtime nodejs${runtime}.x, project Node ${project()}.x`);
+const remote = marked === undefined || marked === null || marked === '' ? 'unknown (the record carries no gitDirty flag)' : String(marked) === '1' ? 'dirty' : 'clean';
+const record = { deployment: rec.id, url, state: rec.readyState, commit: sha || null, branch, localTree: `clean at ${head} (git status --porcelain was empty before the build and after it)`, remoteGitDirty: remote, runtime: `nodejs${runtime}.x`, at: new Date().toISOString() };
+fs.writeFileSync('.vercel/release.json', JSON.stringify(record, null, 2) + '\n');
+console.log(`release: ${url}\nrelease: deployment ${rec.id}, state ${rec.readyState}, commit ${sha || '(none recorded)'}, function runtime nodejs${runtime}.x, project Node ${project()}.x\nrelease: local tree: ${record.localTree}\nrelease: remote gitDirty: ${remote}`);
 const landed = wrongTarget({ projectId: rec.projectId, orgId: rec.ownerId ?? rec.team?.id });
 if (landed) stop(`the deployment went to the wrong place: ${landed}. Roll that project back in Vercel now.`);
 if (sha !== head) stop(`the deployment record names ${sha || 'no commit'}, not ${head}.`);
 if (String(marked) === '1') stop('the deployment record is marked dirty.');
-console.log(`release: the record is in ${target.projectName}, matches the pushed commit, and is clean.`);
+console.log(`release: the record is in ${target.projectName} and matches the pushed commit; the local tree was clean, and the remote flag is ${remote.split(' ')[0]}. Saved to .vercel/release.json.`);

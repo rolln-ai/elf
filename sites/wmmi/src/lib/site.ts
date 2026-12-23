@@ -5,6 +5,7 @@ import site from '../content/settings/site.json' with { type: 'json' };
 import home from '../content/settings/home.json' with { type: 'json' };
 import { pageLink, approvedUrl } from './links.ts';
 import { NAME, STREET, CITY, PHONE } from './legal.ts';
+import { checkPrices } from './prices.ts';
 export { site, home };
 
 // The demo host is noindexed. Set INDEXABLE=1 at cutover (HANDOFF.md).
@@ -14,6 +15,9 @@ for (const [k, v] of Object.entries(site.links)) if (!pageLink(v)) throw new Err
 if (!approvedUrl(site.address.map, ['map'])) throw new Error(`site.json: address.map (${site.address.map}) must be a Google Maps address (src/lib/link-hosts.json, map).`);
 const city = `${site.address.city}, ${site.address.region} ${site.address.zip}`;
 if (site.name !== NAME || site.address.street !== STREET || city !== CITY || site.phone !== PHONE) throw new Error(`site.json: the name, address, and phone must read "${NAME}", "${STREET}", "${CITY}", and "${PHONE}", as WMMI's footer gives them (src/lib/legal.ts).`);
+
+// Every admission and membership price is a dollar amount or "Free" (S9).
+checkPrices();
 
 export const phoneHref = `tel:+1${site.phone.replace(/\D/g, '')}`;
 export const cityLine = city;

@@ -29,7 +29,7 @@ const under3 = { price: a.under3.price, who: page === 'tickets' ? a.under3.ticke
       <Big text={h.heading} id="h-hours" working />
       <div class="c-1-6 m-half">
         <p class="hours-big">{site.hours.regular}</p>
-        <p class="lede"><a class="tel" href={phoneHref}>{site.phone}</a></p>
+        <p class="lede"><a class="tel" data-call="hours" href={phoneHref}>{site.phone}</a></p>
       </div>
       <div class="c-7-12 m-half holiday" id="holiday-hours" data-dated>
         <h3>{h.holidayHeading}</h3>
@@ -42,7 +42,7 @@ const under3 = { price: a.under3.price, who: page === 'tickets' ? a.under3.ticke
       {page === 'visit' && <Pic figure="ph ph-43 c-7-12" src={loc.photo} alt={loc.photoAlt} sizes="(min-width: 1440px) 612px, (min-width: 1100px) 43vw, 92vw" pos="50% 55%" />}
       <div class:list={[page === 'visit' ? 'c-1-6 self-center' : 'c-1-8', 'stack-sm']}>
         <address class="hours-big">{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.zip}</address>
-        <p class="links"><a href={site.address.map}>{loc.mapLabel}</a><a class="tel" href={phoneHref}>{site.phone}</a></p>
+        <p class="links"><a href={site.address.map}>{loc.mapLabel}</a><a class="tel" data-call="location" href={phoneHref}>{site.phone}</a></p>
       </div>
     </Bay>
   ) : part === 'admission' ? (

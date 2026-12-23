@@ -5,7 +5,8 @@
 // or malformed value, an event row booking through the ticket item) and the build
 // must stop. Then the rendered pages: a clean build passes scripts/check-links.mjs,
 // and each swap made in the finished HTML (the header's Museum Tickets to another
-// item, an unclassified address, a form linked from the wrong page) must fail it.
+// item, an unclassified address, a form linked from the wrong page) must fail it,
+// and so must every form and finding aid still on wmmi.org in a cutover (S7).
 // The copy shares node_modules (and its image cache) and is deleted at the end.
 // Not part of "pnpm build" (it builds the site a dozen times); run it after a
 // change to src/lib/links.ts, src/lib/link-hosts.json, or the content schema.
@@ -21,16 +22,16 @@ const SKIP = new Set(['node_modules', '.vercel', 'dist', 'gallery', 'concepts', 
 for (const f of fs.readdirSync(here)) if (!SKIP.has(f)) fs.cpSync(path.join(here, f), path.join(tmp, f), { recursive: true });
 fs.symlinkSync(path.join(here, 'node_modules'), path.join(tmp, 'node_modules'));
 
-const run = (cmd, args) => spawnSync(cmd, args, { cwd: tmp, encoding: 'utf8', env: { ...process.env, INDEXABLE: '' } });
-const build = () => { const r = run(path.join(tmp, 'node_modules/.bin/astro'), ['build']); return r.status === 0 ? run('node', ['scripts/finalize-output.mjs']) : r; };
+const run = (cmd, args, env = {}) => spawnSync(cmd, args, { cwd: tmp, encoding: 'utf8', env: { ...process.env, INDEXABLE: '', SITE_URL: '', ...env } });
+const build = (env) => { const r = run(path.join(tmp, 'node_modules/.bin/astro'), ['build'], env); return r.status === 0 ? run('node', ['scripts/finalize-output.mjs'], env) : r; };
 const edit = (file, fn) => { const p = path.join(tmp, file); const was = fs.readFileSync(p, 'utf8'); fs.writeFileSync(p, fn(was)); return () => fs.writeFileSync(p, was); };
 const json = (file, fn) => edit(file, (t) => { const d = JSON.parse(t); fn(d); return JSON.stringify(d, null, 1); });
 const why = (r) => (r.stderr + r.stdout).split('\n').find((l) => /not allowed|not its pinned|names no pinned|pinned|Booking link|is not|refused|missing|invalid/i.test(l))?.trim().slice(0, 160) ?? 'no message';
 
 let bad = 0, n = 0;
-const fails = (name, undo) => {
+const fails = (name, undo, env) => {
   n++;
-  const r = build();
+  const r = build(env);
   undo();
   if (r.status === 0) { bad++; console.log(`FAIL ${name}: the build went through`); } else console.log(`ok   ${name}: stopped (${why(r)})`);
 };
@@ -50,6 +51,10 @@ try {
   const ev = fs.readdirSync(path.join(tmp, 'src/content/events')).find((f) => /lecture/.test(f));
   fails('an event row booking through the ticket item', json(`src/content/events/${ev}`, (d) => { d.link = 'tickets'; }));
   fails('an event row booking through another kind\'s item', json(`src/content/events/${ev}`, (d) => { d.link = 'homeschool'; }));
+
+  // A cutover build (the museum's origin, indexing on) while a form still links its
+  // own page or a finding aid sits on the departing host (security review S7).
+  fails('a cutover build with the forms still on wmmi.org', () => {}, { SITE_URL: 'https://wmmi.org', INDEXABLE: '1' });
 
   // The rendered pages.
   const clean = build();
@@ -76,6 +81,10 @@ try {
     page('index.html', (t) => t.replace('</main>', '<a href="javascript:void(0)">Map</a></main>'), 'a javascript: address');
     page('index.html', (t) => t.replace('</main>', '<a href="https://wmmi.org/contact.html">Contact</a></main>'), 'a wmmi.org form linked from the wrong page');
     page('index.html', (t) => t.replace('</main>', '<a href="https://signup.e2ma.net/signup/1986604/9999999">Join Our Mailing List</a></main>'), 'Join Our Mailing List on another list');
+    n++;
+    const cut = run('node', ['scripts/check-links.mjs'], { INDEXABLE: '1' });
+    const caught = (cut.stdout.match(/cutover build links/g) ?? []).length;
+    if (cut.status === 0) { bad++; console.log('FAIL check-links in cutover mode passed the forms and finding aids on wmmi.org'); } else console.log(`ok   check-links in cutover mode caught ${caught} links to the departing host`);
   }
 } finally {
   fs.rmSync(tmp, { recursive: true, force: true });

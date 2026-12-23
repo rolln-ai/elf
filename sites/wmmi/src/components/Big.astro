@@ -5,6 +5,7 @@
 // and mid for a head over working content (working). A page's title passes its
 // size from PageHead. keep: the home page's bay heads, which stay big (the blend).
 import { fitStyle, sectionSize, titleSize, MAX_WORDS, type Size } from '../lib/fit';
+import { esc } from '../lib/text';
 interface Props { text: string; level?: 1 | 2; id?: string; class?: string; working?: boolean; keep?: boolean; size?: Size }
 const { text, level = 2, id, class: cls, working = false, keep = false } = Astro.props;
 const n = text.trim().split(/\s+/).length;
@@ -14,5 +15,8 @@ const size: Size = Astro.props.size ?? (level === 1 ? titleSize(text) : keep ? '
 // A title holds its line count from 700 px up (one line big, two lines mid); a big
 // section head holds two lines. A mid section head and a kept home head do not.
 const lines = level === 1 ? (size === 'big' ? 1 : 2) : !keep && size === 'big' ? 2 : undefined;
+// A hyphenated word ("On-Line") never breaks at its hyphen: fit.ts measures it as
+// one word, so it sets as one (design review D18).
+const html = esc(text).replace(/\S+-\S+/g, (w) => `<span class="nb">${w}</span>`);
 ---
-<Tag class:list={['big', size === 'mid' && 'big-m', lines && 'held', cls]} id={id} style={fitStyle(text, lines)} data-size={size} data-working={working ? '' : undefined}>{text}</Tag>
+<Tag class:list={['big', size === 'mid' && 'big-m', lines && 'held', cls]} id={id} style={fitStyle(text, lines)} data-size={size} data-working={working ? '' : undefined} set:html={html} />

@@ -8,7 +8,8 @@ import Bay from './Bay.astro';
 import { site, menu, phoneHref, cityLine, indexable, DONATE } from '../lib/site';
 import note from '../lib/demo-note.json';
 // On the home page the menus show only their group names, to keep that page short
-// (under about 450 words); every other page lists every page.
+// (under about 450 words); every other page lists every page, except on phones,
+// where the seven group heads stand alone and Menu holds the full list (D20).
 const short = Astro.url.pathname === '/' || /^\/(index|welcome)(\.html|\/)?$/.test(Astro.url.pathname);
 ---
 <footer class="site-foot">

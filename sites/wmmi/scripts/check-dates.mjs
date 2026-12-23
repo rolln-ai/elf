@@ -116,8 +116,8 @@ const re = m && new Function(`return ${m[1]}`)();
 check(!!re && ['wmmi.elf.rolln.ai', 'elf-wmmi.vercel.app', 'localhost'].every((h) => re.test(h)) && ['wmmi.org', 'www.wmmi.org', 'wmmi.org.evil.example', 'elf.rolln.ai.evil.example', 'vercel.app.evil.example'].every((h) => !re.test(h)), '?date= works on the preview hosts only, never on wmmi.org');
 await ctx.close();
 
-// The phone and tablet menu, from the keyboard.
-for (const width of [320, 390, 768, 1099]) {
+// Menu at every width (design review D9), from the keyboard.
+for (const width of [320, 390, 768, 1099, 1440]) {
   const phone = await browser.newContext({ viewport: { width, height: 844 } });
   const p = await phone.newPage();
   await p.goto(`${base}/plan-your-visit/`, { waitUntil: 'load' });
@@ -141,12 +141,13 @@ for (const width of [320, 390, 768, 1099]) {
   }
   await phone.close();
 }
-// Wide screens: the main links show in the header, and Menu does not.
+// Wide screens: the four main links show in the header, then Menu right after them.
 {
   const wide = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const p = await wide.newPage();
   await p.goto(`${base}/`, { waitUntil: 'load' });
-  check((await p.locator('.site-head .nav a:visible').count()) >= 4 && !(await p.locator('details.menu').isVisible()), '@1440: the four main links show, and Menu does not');
+  const row = await p.evaluate(() => { const links = [...document.querySelectorAll('.site-head .nav a')].filter((a) => a.checkVisibility()); const m = document.querySelector('details.menu summary').getBoundingClientRect(); const last = links.at(-1)?.getBoundingClientRect(); return { n: links.length, beside: !!last && m.left >= last.right && m.left - last.right < 40 && Math.abs(m.top - last.top) < 8 }; });
+  check(row.n === 4 && row.beside, '@1440: the four main links show, with Menu right beside them');
   await wide.close();
 }
 // Without JavaScript the menu opens and closes (it is a <details>), and dated rows still show as built.

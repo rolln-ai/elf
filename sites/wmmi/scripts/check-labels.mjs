@@ -32,10 +32,22 @@ const lead = (s) => { const m = /^(.+?:)\s*\(?\d{3}\)?[ .-]\d{3}[.-]\d{4}$/.exec
 const pieces = (s) => ent(s).split(/ · |(?<=[.!?])\s+(?=[A-Z])/).every(fine);
 const found = new Map();
 let n = 0;
+// No head repeats the page's title, and no h3 repeats the h2 it sits under
+// (design review D14): the first bay runs under the title instead.
+const repeats = [];
 for (const f of fs.readdirSync(root, { recursive: true }).filter((f) => f.endsWith('.html') && !f.startsWith('admin'))) {
   // The preview note is ours, and says so.
   const html = fs.readFileSync(path.join(root, f), 'utf8').match(/<body[\s\S]*<\/body>/)[0].replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<div class="[^"]*\bpreview\b[^"]*">[\s\S]*?<\/div>/, '').replace(/<script[\s\S]*?<\/script>/g, '');
   const items = [...html.matchAll(/<(h[1-6]|dt|a|button|summary|figcaption)\b[^>]*>([\s\S]*?)<\/\1>/g)].flatMap((m) => parts(m[2]));
+  const main = html.match(/<main[\s\S]*<\/main>/)?.[0] ?? '';
+  const heads = [...main.matchAll(/<(h[1-3])\b[^>]*>([\s\S]*?)<\/\1>/g)].map((m) => [m[1], flat(strip(m[2]))]);
+  const title = heads.find(([t]) => t === 'h1')?.[1];
+  let h2 = null;
+  for (const [t, words] of heads) {
+    if (t === 'h2' && words === title) repeats.push(`/${f}: an h2 repeats the title "${words}"`);
+    if (t === 'h3' && words === h2) repeats.push(`/${f}: an h3 repeats its h2 "${words}"`);
+    if (t === 'h2') h2 = words;
+  }
   for (const s of items) {
     if (!s) continue;
     n++;
@@ -45,5 +57,6 @@ for (const f of fs.readdirSync(root, { recursive: true }).filter((f) => f.endsWi
   }
 }
 for (const [s, where] of found) console.log(`check-labels: "${s}" is not in the crawl (${[...where].slice(0, 3).join(', ')}${where.size > 3 ? `, and ${where.size - 3} more` : ''})`);
-console.log(`check-labels: ${n} headings and labels, ${found.size} not in WMMI's words and not in docs/labels-ok.txt`);
-process.exit(found.size ? 1 : 0);
+for (const r of repeats) console.log(`check-labels: ${r}`);
+console.log(`check-labels: ${n} headings and labels, ${found.size} not in WMMI's words and not in docs/labels-ok.txt; ${repeats.length} repeated heads`);
+process.exit(found.size || repeats.length ? 1 : 0);

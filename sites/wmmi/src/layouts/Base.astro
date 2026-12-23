@@ -19,8 +19,11 @@ interface Props {
 }
 const { title, description, home = false, noindex = false, noCanonical = false, ld = [] } = Astro.props;
 const path = Astro.props.canonicalPath ?? address(Astro.url.pathname);
-// Every tab title ends the same way.
-const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
+// Every tab title ends the same way, with one suffix (design review D20): a suffix
+// the old title carried after " | " ("| WMMI", "| Western Museum of Mining and
+// Industry") gives way to the museum's name, set once.
+const lead = title.split(' | ')[0].trim();
+const fullTitle = /Western Museum of Mining (&|and) Industry/.test(lead) ? lead : `${lead} | ${site.name}`;
 const canonical = new URL(path, Astro.site).href;
 const cards = share.cards as Record<string, { file: string; alt: string }>;
 const pages = share.pages as Record<string, string>;

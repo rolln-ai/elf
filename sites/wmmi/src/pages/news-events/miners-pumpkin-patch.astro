@@ -1,10 +1,16 @@
 ---
+// The Miners' Pumpkin Patch: the dates, each hidden after its day. The head's
+// "Select the date ... on the calendar below" and its Select Your Tickets button
+// go with the last date, so neither points at an empty list (design review D21).
 import Inner from '../../components/Inner.astro';
 import Bay from '../../components/Bay.astro';
 import Big from '../../components/Big.astro';
 import EventList from '../../components/parts/EventList.astro';
+import { events } from '../../lib/dated';
+const stamp = (await events(['patch'])).map((r) => r.until).sort().at(-1);
+const until = { stamp, sentence: 'Select the date you would like to attend on the calendar below to purchase your tickets now.', buttons: true };
 ---
-<Inner name="pumpkinpatch" card="campus">
+<Inner name="pumpkinpatch" card="campus" until={until}>
   <Bay ground="cream" moves id="dates" labelledby="h-dates">
     <Big text="Scheduled Events" id="h-dates" working />
     <div class="c-1-12"><EventList kinds={['patch']} id="patch" /></div>

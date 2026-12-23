@@ -15,8 +15,17 @@ import { resolve } from '../lib/links';
 import { address } from '../lib/route';
 import { page, type Page } from '../lib/pages';
 import { titleSize, KINDS, type Size } from '../lib/fit';
-interface Props { p: Page; where: string; name: string }
-const { p, where, name } = Astro.props;
+// until: a sentence of the head's words, and its buttons, that go with a dated
+// list's last row (D21: "on the calendar below" above an empty list).
+interface Props { p: Page; where: string; name: string; until?: { stamp?: string; sentence?: string; buttons?: boolean } }
+const { p, where, name, until } = Astro.props;
+const dated = (html: string) => {
+  if (!until?.stamp || !until.sentence) return html;
+  const at = line(until.sentence, `${where}: lede`);
+  if (!html.includes(at)) return html;
+  return html.replace(at, `<span data-until="${until.stamp}">${at}</span>`);
+};
+if (until?.sentence && !(p.lede ?? []).some((t) => t.includes(until.sentence!))) throw new Error(`${where}: the dated sentence "${until.sentence}" is not in the page's words`);
 const has = !!p.photo;
 const here = address(Astro.url.pathname);
 const go = (h: string) => resolve(h, `${where}: buttons and links`, here);
@@ -28,17 +37,21 @@ const FORM_NOTE = /^The (sign-up )?form opens on /;
 const lede = p.lede ?? [];
 const first = p.buttons?.length ? [...lede.slice(0, 1), ...lede.slice(1).filter((t) => FORM_NOTE.test(t))] : lede;
 const rest = p.buttons?.length ? lede.slice(1).filter((t) => !FORM_NOTE.test(t)) : [];
+// Three or more long paragraphs with no photo and no button set in two columns from
+// 1100 px up, so the last one (a researcher's email on Notes for Researchers) is in
+// the first screen (D1).
+const cols = !has && !p.buttons?.length && lede.length >= 3 && lede.every((t) => t.length > 80);
 const size: Size = kin ? (kin.every((k) => titleSize(page(k).heading) === 'big') ? 'big' : 'mid') : titleSize(p.heading);
 ---
 <Bay ground="black" class:list={['page-head', has && 'with-photo']}>
   <Big text={p.heading} level={1} id="page-title" size={size} />
   {has && <Pic figure="head-photo" src={p.photo!} alt={p.photoAlt ?? ''} priority pos={p.pos} sizes="(min-width: 1440px) 824px, (min-width: 1100px) 57vw, 100vw" />}
   {(p.lede?.length || p.buttons?.length || p.links?.length || Astro.slots.has('default')) && (
-    <div class:list={['head-note', has ? 'beside' : 'below']}>
-      {first.map((t, i) => <p class:list={[i === 0 && !has && 'lede']} set:html={line(t, `${where}: lede`)} />)}
+    <div class:list={['head-note', has ? 'beside' : 'below', cols && 'cols']}>
+      {first.map((t, i) => <p class:list={[i === 0 && !has && 'lede']} set:html={dated(line(t, `${where}: lede`))} />)}
       <slot />
-      {p.buttons?.length && <p class="cta btns">{p.buttons.map((b, i) => <a class:list={['btn', i === 0 ? 'btn-act' : 'btn-line']} href={go(b.href)}>{b.label}</a>)}</p>}
-      {rest.map((t) => <p set:html={line(t, `${where}: lede`)} />)}
+      {p.buttons?.length && <p class="cta btns" data-until={until?.buttons && until.stamp ? until.stamp : undefined}>{p.buttons.map((b, i) => <a class:list={['btn', i === 0 ? 'btn-act' : 'btn-line']} href={go(b.href)}>{b.label}</a>)}</p>}
+      {rest.map((t) => <p set:html={dated(line(t, `${where}: lede`))} />)}
       {p.links?.length && <p class="links">{p.links.map((l) => <a href={go(l.href)}>{l.label}</a>)}</p>}
     </div>
   )}

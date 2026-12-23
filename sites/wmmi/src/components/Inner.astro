@@ -8,17 +8,21 @@ import Base from '../layouts/Base.astro';
 import PageHead from './PageHead.astro';
 import Section from './Section.astro';
 import { page, groundAt } from '../lib/pages';
-interface Props { name: string; card?: string; ld?: Record<string, unknown>[]; start?: number; skip?: number }
-const { name, card, ld, start = 0 } = Astro.props;
+// until: words in the page head that go when a dated list's last row ends (D21).
+interface Props { name: string; card?: string; ld?: Record<string, unknown>[]; start?: number; skip?: number; until?: { stamp?: string; sentence?: string; buttons?: boolean } }
+const { name, card, ld, start = 0, until } = Astro.props;
 const p = page(name);
 const where = `pages.json: ${name}`;
 const secs = p.sections ?? [];
+// A first section whose head repeats the title runs under the title with no head (D14).
+const norm = (t?: string) => (t ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+const untitled = (i: number) => i === 0 && !!secs[0]?.heading && norm(secs[0].heading) === norm(p.heading);
 ---
 <Base title={p.title} description={p.description} card={card} ld={ld}>
-  {Astro.slots.has('head') ? <PageHead p={p} where={where} name={name}><slot name="head" /></PageHead> : <PageHead p={p} where={where} name={name} />}
+  {Astro.slots.has('head') ? <PageHead p={p} where={where} name={name} until={until}><slot name="head" /></PageHead> : <PageHead p={p} where={where} name={name} until={until} />}
   <slot name="before" />
   {secs.map((s, i) => i === 0 && Astro.slots.has('first')
-    ? <Section s={s} ground={groundAt(i + start)} moves={i + start < 3} index={i + start} where={where}><slot name="first" /></Section>
-    : <Section s={s} ground={groundAt(i + start)} moves={i + start < 3} index={i + start} where={where} />)}
+    ? <Section s={s} ground={groundAt(i + start)} moves={i + start < 3} index={i + start} where={where} untitled={untitled(i)}><slot name="first" /></Section>
+    : <Section s={s} ground={groundAt(i + start)} moves={i + start < 3} index={i + start} where={where} untitled={untitled(i)} />)}
   <slot />
 </Base>

@@ -1,12 +1,21 @@
 ---
 // STEAM Camp: the letter and policies, then the camp dates with their booking
-// link, each hidden after its last day.
+// link, each hidden after its last day. The museum has posted one booking link,
+// for the Winter Break camp, so it shows once as the page's solid button near the
+// top and once beside the December rows (EventList), and both go when the last of
+// those rows ends (design review D11). Other camps carry no booking link.
 import Inner from '../../components/Inner.astro';
 import Bay from '../../components/Bay.astro';
 import Big from '../../components/Big.astro';
 import EventList from '../../components/parts/EventList.astro';
+import { events } from '../../lib/dated';
+import { resolve } from '../../lib/links';
+const booked = (await events(['camp'])).filter((r) => r.link === 'steamCamp');
+const until = booked.map((r) => r.until).sort().at(-1);
+const href = resolve('site:steamCamp', 'education/steam-camps: the Winter Break button', '/education/steam-camps.html');
 ---
 <Inner name="steam" card="education">
+  {until && <p class="cta btns" slot="head" data-until={until}><a class="btn btn-act" href={href}>Winter Break STEAM Camp</a></p>}
   <Bay ground="maroon" moves id="camp-options" labelledby="h-camps">
     <Big text="STEAM Camp Options:" id="h-camps" working />
     <div class="c-1-12"><EventList kinds={['camp']} id="camps" details /></div>

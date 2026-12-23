@@ -18,9 +18,9 @@ export const photo = (src: string, where = 'content'): ImageMetadata => {
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const boxes = faces.photos as Record<string, number[][]>;
 
-export interface Shot { src: string; alt: string; sizes?: string; priority?: boolean; class?: string; pos?: string; max?: number; where?: string; cap?: boolean; ratio?: number }
+export interface Shot { src: string; alt: string; sizes?: string; priority?: boolean; class?: string; pos?: string; max?: number; where?: string; cap?: boolean | number; ratio?: number }
 /** One photo as WebP at responsive sizes; the first photo on a page also gets AVIF.
- *  With cap, it is never drawn wider than its own pixels. */
+ *  With cap, it is never drawn wider than its own pixels; a number caps it lower still. */
 export async function picture({ src, alt, sizes: given = '(min-width: 1024px) 45vw, 100vw', priority = false, class: cls, pos, max = 1800, where, cap = false, ratio }: Shot): Promise<string> {
   const img = photo(src, where);
   // A photo wider in shape than its box is cropped at the sides and drawn wider than
@@ -37,6 +37,6 @@ export async function picture({ src, alt, sizes: given = '(min-width: 1024px) 45
   const name = src.split('/').pop()!.replace(/\.\w+$/, '');
   const f = boxes[name];
   if (!f && src.startsWith('/photos/')) throw new Error(`${where ?? 'content'}: ${src} has no face boxes in src/lib/faces.json. Add its boxes (or [] for a photo with no faces).`);
-  const style = [pos ? `object-position:${esc(pos)}` : '', cap ? `max-width:min(100%, ${img.width}px)` : ''].filter(Boolean).join(';');
+  const style = [pos ? `object-position:${esc(pos)}` : '', cap ? `max-width:min(100%, ${typeof cap === 'number' ? Math.min(cap, img.width) : img.width}px)` : ''].filter(Boolean).join(';');
   return `<picture>${avif}<img src="${base}" srcset="${webp}" sizes="${sizes}" alt="${esc(alt)}" width="${img.width}" height="${img.height}"${cls ? ` class="${cls}"` : ''}${style ? ` style="${style}"` : ''}${f ? ` data-faces="${esc(JSON.stringify(f))}"` : ''} ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
 }

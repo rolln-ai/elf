@@ -12,8 +12,12 @@ import { line, slug } from '../lib/text';
 import { resolve } from '../lib/links';
 import { address } from '../lib/route';
 import type { Section, Ground } from '../lib/pages';
-interface Props { s: Section; ground: Ground; moves?: boolean; index: number; where: string }
-const { s, ground, moves = false, index, where } = Astro.props;
+// untitled: the section's head repeats the page's title, so the bay runs under the
+// title with no head of its own, and its block heads step up to h2 (D14).
+interface Props { s: Section; ground: Ground; moves?: boolean; index: number; where: string; untitled?: boolean }
+const { s, ground, moves = false, index, where, untitled = false } = Astro.props;
+const H = untitled ? 'h2' : 'h3';
+const same = (a?: string, b?: string) => !!a && !!b && a.toLowerCase().replace(/[^a-z0-9]+/g, '') === b.toLowerCase().replace(/[^a-z0-9]+/g, '');
 const id = s.id ?? slug(s.heading);
 const flip = index % 2 === 1;
 const has = !!s.photo;
@@ -22,10 +26,10 @@ const here = address(Astro.url.pathname);
 const go = (h: string) => resolve(h, w, here);
 const three = !!s.blocks && s.blocks.length > 4 && !s.blocks.some((b) => b.rows?.length);
 ---
-<Bay ground={ground} moves={moves} id={id} labelledby={`h-${id}`} class:list={['section', has && 'with-photo', flip && 'flip']}>
-  <Big text={s.heading} id={`h-${id}`} />
+<Bay ground={ground} moves={moves} id={id} labelledby={untitled ? undefined : `h-${id}`} class:list={['section', has && 'with-photo', flip && 'flip', untitled && 'untitled']}>
+  {!untitled && <Big text={s.heading} id={`h-${id}`} />}
   {s.lead && <p class="lede c-1-8" set:html={line(s.lead, w)} />}
-  {has && <Pic figure={`ph sec-photo ${flip ? 'c-6-12 r-photo-first' : 'c-1-7'}`} src={s.photo!} alt={s.photoAlt ?? ''} pos={s.pos} sizes="(min-width: 1440px) 715px, (min-width: 1100px) 50vw, 92vw" />}
+  {has && <Pic figure={`ph sec-photo ${flip ? 'c-6-12' : 'c-1-7'}`} src={s.photo!} alt={s.photoAlt ?? ''} pos={s.pos} sizes="(min-width: 1440px) 715px, (min-width: 1100px) 50vw, 92vw" />}
   {(s.lede?.length || (s.items?.length && has) || s.buttons?.length || s.note || Astro.slots.has('default')) && (
     <div class:list={['sec-text', has ? (flip ? 'c-1-5 self-center' : 'c-8-12 self-center') : 'c-1-8', 'm-1-9']}>
       {s.lede?.map((t) => <p set:html={line(t, w)} />)}
@@ -41,7 +45,7 @@ const three = !!s.blocks && s.blocks.length > 4 && !s.blocks.some((b) => b.rows?
       {s.blocks.map((b) => (
         <div class="block">
           {b.photo && <Pic figure="ph ph-43 block-photo" src={b.photo} alt={b.photoAlt ?? ''} sizes={three ? '(min-width: 1440px) 400px, (min-width: 1100px) 30vw, (min-width: 700px) 45vw, 92vw' : '(min-width: 1440px) 612px, (min-width: 700px) 45vw, 92vw'} />}
-          {b.heading && <h3 set:html={line(b.heading, w)} />}
+          {b.heading && !same(b.heading, s.heading) && <H class="h3" set:html={line(b.heading, w)} />}
           {b.text?.map((t) => <p set:html={line(t, w)} />)}
           {b.items?.length && <ul class="bullets">{b.items.map((t) => <li set:html={line(t, w)} />)}</ul>}
           {b.rows?.length && <dl class="rows">{b.rows.map((r) => <div><dt set:html={line(r.label, w)} /><dd set:html={line(r.value, w)} /></div>)}</dl>}

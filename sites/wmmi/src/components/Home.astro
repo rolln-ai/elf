@@ -38,8 +38,8 @@ const { hero, exhibits: ex, education: ed, campus, support } = home;
 
 <Bay ground="maroon" moves id="education" labelledby="h-education">
   <Big text={ed.heading} id="h-education" keep />
-  <Pic figure="ph c-1-7" src={ed.photo} alt={ed.photoAlt} sizes="(min-width: 1440px) 715px, (min-width: 1100px) 50vw, 92vw" />
-  <div class="c-8-12 self-center block m-1-9">
+  <Pic figure="ph c-6-12" src={ed.photo} alt={ed.photoAlt} sizes="(min-width: 1440px) 715px, (min-width: 1100px) 50vw, 92vw" />
+  <div class="c-1-5 self-center block m-1-9">
     <h3>{ed.subheading}</h3>
     {ed.text.map((t) => <p set:html={line(t, 'home.json: education.text')} />)}
     <p class="cta"><a class="btn btn-act" href={go(ed.button.href, 'education.button')}>{ed.button.label}</a></p>
@@ -54,12 +54,12 @@ const { hero, exhibits: ex, education: ed, campus, support } = home;
     <h3>{campus.millHeading}</h3>
     <p set:html={line(campus.millText, 'home.json: campus.millText')} />
   </div>
+  <Pic figure="ph ph-169 c-5-12 house-photo" src={campus.housePhoto} alt={campus.houseAlt} sizes="(min-width: 1440px) 824px, (min-width: 1100px) 57vw, 92vw" pos="50% 40%" />
   <div class="c-1-4 self-end block m-1-9 house-text">
     <h3>{campus.houseHeading}</h3>
     <p set:html={line(campus.houseText, 'home.json: campus.houseText')} />
     <p class="cta"><a class="btn btn-act" href={site.links.reynoldsTour}>{campus.houseButton}</a></p>
   </div>
-  <Pic figure="ph ph-169 c-5-12 r-photo-first house-photo" src={campus.housePhoto} alt={campus.houseAlt} sizes="(min-width: 1440px) 824px, (min-width: 1100px) 57vw, 92vw" pos="50% 40%" />
 </Bay>
 
 <Bay ground="deep" moves id="support" labelledby="h-support">

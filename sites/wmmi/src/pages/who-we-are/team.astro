@@ -15,7 +15,7 @@ const GROUNDS = ['cream', 'white'] as const;
   {team.map((p, i) => (
     <Bay ground={GROUNDS[i % 2]} moves={i < 3} id={slug(p.name)} labelledby={`h-${slug(p.name)}`} class="person">
       <div class="c-1-4 person-id">
-        {p.photo && <Pic figure="ph portrait" src={p.photo} alt="" cap sizes="(min-width: 1100px) 300px, 60vw" />}
+        {p.photo && <Pic figure="ph portrait" src={p.photo} alt="" cap={300} sizes="300px" />}
         <h2 class="person-name" id={`h-${slug(p.name)}`}>{p.name}</h2>
         {p.role && <p class="person-role">{p.role}</p>}
         {p.emails.map((m) => <p><a class="mail" href={`mailto:${m}`}>{m}</a></p>)}

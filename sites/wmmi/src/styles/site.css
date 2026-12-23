@@ -153,8 +153,9 @@ a.tel, a.mail { padding-block: calc(25px - .5em); }
 }
 .actions { margin-left: auto; display: flex; gap: 8px; align-items: center; }
 
-/* The compact menu, below 1100 px: a <details> disclosure, so it opens and closes
-   without JavaScript. public/js/site.js adds Escape (focus goes back to Menu). */
+/* Menu, at every width: a <details> disclosure, so it opens and closes without
+   JavaScript. public/js/site.js adds Escape (focus goes back to Menu). It follows
+   the badge on phones and the four links from 1100 px up. */
 .menu { position: static; }
 .menu > summary {
   list-style: none; cursor: pointer;
@@ -179,9 +180,14 @@ a.tel, a.mail { padding-block: calc(25px - .5em); }
 .menu-groups { display: grid; gap: 20px; padding-top: 18px; }
 @media (min-width: 700px) { .menu-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); } }
 .menu-groups h2 { font-size: 1.5rem; line-height: 1.15; }
-.menu-groups h2 a { display: inline-flex; align-items: center; min-height: 48px; color: var(--cream); }
-.menu-groups li a { display: inline-flex; align-items: center; min-height: 48px; color: var(--cream); }
-@media (min-width: 1100px) { .menu { display: none; } }
+.menu-groups h2 a { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; color: var(--cream); }
+.menu-groups li a { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; color: var(--cream); }
+@media (min-width: 1100px) {
+  .menu > summary { font-size: 1.125rem; }
+  .menu-groups { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .menu-visit { display: flex; flex-wrap: wrap; column-gap: 2rem; }
+  .menu-visit p + p { margin-top: 0; }
+}
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -305,7 +311,11 @@ h4, .h4 { font-size: 1.5rem; line-height: 1.15; color: var(--accent); }
 .measure { max-width: 30em; }
 /* one measure for running text in every bay: about 70 characters a line */
 .bay p, .bay li { max-width: 30em; }
-.lede { font-size: 1.1875em; line-height: 1.45; max-width: 30em; }
+.lede { font-size: 1.3125rem; line-height: 1.45; max-width: 30em; }
+/* One lede size at each width (design review D19): 21 px, and 22 px from 1100 px up,
+   a clear step above the 20 px body that keeps the title, lede, and first action
+   on a 1280 by 720 screen. */
+@media (min-width: 1100px) { .lede { font-size: 1.375rem; } }
 .text-link, .links a {
   display: inline-flex; align-items: center; min-height: 48px; min-width: 48px;
   color: var(--accent); font-weight: 600;
@@ -321,7 +331,7 @@ h4, .h4 { font-size: 1.5rem; line-height: 1.15; color: var(--accent); }
 .prose ul.list > li { position: relative; padding-left: 1.1em; }
 .prose ul.list > li::before { content: ""; position: absolute; left: 0; top: .72em; width: .45em; height: 2px; background: currentColor; }
 .prose ul.list > li + li { margin-top: .35em; }
-.note { font-size: max(1em, 1.0625rem); }
+.note { font-size: 1em; } /* notes at the body size (D19) */
 
 /* ---------- Home: first screen ---------- */
 /* The headline starts below the knee braces at every width, so every line keeps
@@ -356,11 +366,19 @@ h4, .h4 { font-size: 1.5rem; line-height: 1.15; color: var(--accent); }
 figcaption { margin-top: .6rem; font-size: 1.0625rem; }
 
 /* ---------- Text blocks beside or under photos ---------- */
-.block h3 { margin-bottom: .7rem; }
+.block :is(h3, .h3) { margin-bottom: .7rem; }
 .block p, .block ul { max-width: 30em; }
 .stack > * + * { margin-top: 2rem; }
 .stack-sm > * + * { margin-top: 1.25rem; }
 .split { display: grid; gap: 2rem; }
+/* A link that ends its sentence as the sentence's only action sits on its own line
+   with a 48 px tap area (src/lib/text.ts, design review D18). */
+.own { display: flex; align-items: center; }
+.own a { display: inline-flex; align-items: center; min-height: 48px; }
+/* One stack spacing inside a bay (design review D17): a head, then its text, then
+   its note and button together, and the next group a stack step below. */
+.cta + .split, .cta + .stack { margin-top: 2rem; }
+@media (max-width: 1099px) { .sub > :is(h3, h4) + * { margin-top: .8em; } }
 
 /* ---------- Tables (admission) ---------- */
 .price-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -397,14 +415,12 @@ figcaption { margin-top: .6rem; font-size: 1.0625rem; }
 .head-note { max-width: 36em; }
 .head-note p + p { margin-top: .9em; }
 .head-note .links a { color: var(--white); }
-.head-note.below { font-size: 1.0625rem; }
 .btns { display: flex; flex-wrap: wrap; gap: 12px 14px; }
 .btn-line-fg { background: transparent; color: var(--fg); border-color: var(--fg); }
 .btn-line-fg:hover { background: var(--fg); color: var(--ground); }
 .sec-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .sec-text > * + * { margin-top: .9em; }
 .sec-text .cta { margin-top: 1.6rem; }
-.note { font-size: 1.0625rem; }
 /* Small bullet lists inside blocks, membership levels, and the like */
 .bullets > li { position: relative; padding-left: 1.1em; }
 .bullets > li::before { content: ""; position: absolute; left: 0; top: .72em; width: .45em; height: 2px; background: var(--timber); }
@@ -418,7 +434,6 @@ figcaption { margin-top: .6rem; font-size: 1.0625rem; }
 @media (min-width: 1100px) { .blocks-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .ruled-sm > li { padding-block: .8rem; border-top-width: 1px; }
 .ruled-sm > li:last-child { border-bottom-width: 1px; }
-.item-list > li { font-size: 1.125rem; }
 .link-list > li > p { margin-top: .3em; max-width: 30em; }
 .link-title {
   display: inline-flex; align-items: center; min-height: 48px;
@@ -486,7 +501,7 @@ figcaption { margin-top: .6rem; font-size: 1.0625rem; }
 .person-name { font-size: clamp(2rem, 3.6vw, 3.5rem); line-height: 1.02; color: var(--fg); margin-top: 1rem !important; }
 .person-role { font-weight: 600; color: var(--accent); }
 .person-id a.mail { color: var(--accent); overflow-wrap: anywhere; }
-.portrait img { width: 100%; max-width: 300px; height: auto; }
+.portrait img { width: 100%; height: auto; } /* at most 300 px wide (cap={300} in team.astro, D15) */
 .person-bio { max-width: 30em; }
 .person-bio > * + * { margin-top: .9em; }
 
@@ -508,6 +523,7 @@ figcaption { margin-top: .6rem; font-size: 1.0625rem; }
 .foot-col a { color: var(--cream); }
 .foot-col li a { min-height: 48px; display: inline-flex; align-items: center; }
 .foot-map { display: grid; gap: 1.5rem var(--gap); }
+@media (max-width: 699px) { .foot-map ul { display: none; } }
 @media (min-width: 700px) { .foot-map { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .foot-map { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .foot-map h3 { font-size: 1.375rem; color: var(--white); }
@@ -532,6 +548,9 @@ figcaption { margin-top: .6rem; font-size: 1.0625rem; }
   .hero-note   { grid-column: 9 / 13; align-self: start; }
   .head-photo  { grid-column: 1 / 9; }
   .head-note.beside { grid-column: 9 / 13; align-self: start; }
+  .head-note.cols { grid-column: 1 / -1; max-width: none; columns: 2; column-gap: var(--gap); }
+  .head-note.cols > p { break-inside: avoid; }
+  .head-note.cols > p:first-child { margin-top: 0; }
   .head-note.below  { grid-column: 1 / 9; }
 
   .c-1-6  { grid-column: 1 / 7; }  .c-7-12 { grid-column: 7 / 13; }
@@ -557,9 +576,10 @@ figcaption { margin-top: .6rem; font-size: 1.0625rem; }
   .head-note.below { grid-column: 1 / 10; }
   .foot-brand, .foot-visit { grid-column: span 6; }
 }
-@media (max-width: 1099px) {
-  .r-photo-first { order: -1; }
-}
+/* Under 1100 px everything stacks in source order: the bay's head first, then
+   each photo just above its own words (design review D8). A photo that sits on
+   the right at full width comes first in the source, and dense placement puts
+   its words beside it, so no reordering is needed. */
 
 /* ---------- Motion: each bay's beam is set as you walk under it ---------- */
 /* Only bays marked .moves run it (about four per page); every other bay's beam is

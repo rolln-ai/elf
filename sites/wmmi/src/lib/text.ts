@@ -40,8 +40,16 @@ export function line(raw: string, where = 'content'): string {
     out += `<a href="${esc(href)}">${esc(m[1])}</a>`;
     last = (m.index ?? 0) + m[0].length;
   }
-  return out + mails(phones(esc(text.slice(last)), where));
+  out += mails(phones(esc(text.slice(last)), where));
+  return own(out);
 }
+/** A link that ends its line after a comma or colon is the line's only action
+ *  ("…for the museum, WMMI Museum Tickets."): it goes on its own line with a 48 px
+ *  tap area, keeping its closing stop (design review D18). */
+const own = (html: string) => {
+  const m = /^([\s\S]*[,:]) (<a href="[^"]*">[^<]*<\/a>)([.!]?)$/.exec(html);
+  return m && !m[1].includes('<a ') ? `${m[1]} <span class="own">${m[2]}${m[3]}</span>` : html;
+};
 /** Words with no links, escaped first, with the phone in tabular numerals. */
 export const plain = (raw: string, where = 'content'): string => phones(esc(fill(raw, where)), where);
 /** A slug for an id. */

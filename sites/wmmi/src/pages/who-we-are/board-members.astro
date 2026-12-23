@@ -1,15 +1,14 @@
 ---
-// The Board of Trustees as the page lists them, then the call for applicants with
+// The Board of Trustees as the page lists them, right under the title (a hidden
+// head that repeated it is gone, D14), then the call for applicants with
 // the application on wmmi.org.
 import Inner from '../../components/Inner.astro';
 import Bay from '../../components/Bay.astro';
-import Big from '../../components/Big.astro';
 import { getCollection } from 'astro:content';
 const board = (await getCollection('people')).map((e) => e.data).filter((p) => p.group === 'board').sort((a, b) => a.order - b.order);
 ---
 <Inner name="board" card="reynolds" start={1}>
-  <Bay ground="cream" moves id="trustees" labelledby="h-trustees" slot="before">
-    <Big text="Board of Trustees" id="h-trustees" class="sr" />
+  <Bay ground="cream" moves id="trustees" slot="before">
     <ul class="names c-1-12">{board.map((p) => <li>{p.name}</li>)}</ul>
   </Bay>
 </Inner>

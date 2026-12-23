@@ -7,6 +7,7 @@
 // sets from the file in src/assets/photos). A small photo in a wide band, or
 // a pair stretched past its originals, fails. Run it with the other browser
 // checks; it tries itself first on a stretched photo, so it is known to bite.
+// Team portraits are held to 300 px drawn width as well (D15).
 //   node scripts/check-sizes.mjs [base-url] [paths.txt | /path/ ...] [--widths 1440,390]
 import { each, input, launch } from './lib/browser.mjs';
 const run = input([1440, 390]);
@@ -20,6 +21,8 @@ const find = () => {
     // With object-fit: cover, a box taller than the file's shape scales the file up past the box's width.
     const cover = getComputedStyle(img).objectFit === 'cover' && fileH ? Math.max(1, (box.height / box.width) / (fileH / file)) : 1;
     const need = box.width * cover;
+    // Team portraits are small files: each is drawn 300 px wide at most (design review D15).
+    if (img.closest('.portrait') && box.width > 300.5) { out.push(`${name} is a portrait drawn ${Math.round(box.width)}px wide, over 300`); continue; }
     if (need > file + 1) { out.push(`${name} is drawn ${Math.round(need)}px wide from a ${file}px file`); continue; }
     // The file the browser chose from the srcset is at least as wide as the photo is drawn (D14).
     const set = (img.getAttribute('srcset') || '').split(',').map((c) => c.trim().split(/\s+/)).filter((c) => c[1]?.endsWith('w')).map(([u, w]) => ({ u: new URL(u, location.href).href, w: parseInt(w, 10) }));

@@ -94,20 +94,20 @@ for (const { w, h, scale } of SIZES) {
 // Menu, pressed (below 1100 px): the phone number (a tel: link) and Plan Your
 // Visit (the hours line, to the Plan Your Visit page) are on screen in the open
 // menu, each at least 44 by 48 px and clear, so each is one tap from Menu. At
-// 1100 px and wider, Plan Your Visit is in the header itself.
+// 1100 px and wider, Plan Your Visit is in the header itself as well.
 let taps = 0;
 for (const { w, h, scale } of SIZES) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: scale, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   await page.goto(`${run.base}/education/school-trips.html`, { waitUntil: 'load' });
   await page.evaluate(() => scrollTo(0, 1500));
-  const wide = !(await page.locator('details.menu').isVisible());
-  if (!wide) await page.locator('details.menu summary').click();
+  const wide = w >= 1100;
+  await page.locator('details.menu summary').click();
   const r = await page.evaluate(({ TEL, wide }) => {
     const clear = (a) => { if (!a.checkVisibility()) return false; const c = a.getBoundingClientRect(); const hit = document.elementFromPoint(c.left + c.width / 2, c.top + c.height / 2); return c.top >= 0 && c.bottom <= innerHeight && c.left >= 0 && c.right <= innerWidth && c.width >= 44 && c.height >= 48 && hit && a.contains(hit); };
     const head = document.querySelector('header.site-head');
-    const visit = [...head.querySelectorAll(wide ? '.nav a[href="/plan-your-visit/"]' : '.menu-visit a[href="/plan-your-visit/"]')].some(clear);
-    const call = wide || [...head.querySelectorAll(`.menu-visit a[href="${TEL}"]`)].some(clear);
+    const visit = [...head.querySelectorAll('.menu-visit a[href="/plan-your-visit/"]')].some(clear) || (wide && [...head.querySelectorAll('.nav a[href="/plan-your-visit/"]')].some(clear));
+    const call = [...head.querySelectorAll(`.menu-visit a[href="${TEL}"]`)].some(clear);
     return [!visit && 'Plan Your Visit is not on screen, big enough to press, and clear', !call && 'the phone number is not on screen, big enough to press, and clear'].filter(Boolean).join('; ');
   }, { TEL, wide });
   taps++;
@@ -116,5 +116,5 @@ for (const { w, h, scale } of SIZES) {
 }
 await browser.close();
 const sizes = SIZES.map(({ w, h, scale }) => `${w} by ${h}${scale > 1 ? ` at ${scale * 100}%` : ''}`).join(', ');
-console.log(bad ? `check-call: ${bad} problem(s)` : `check-call: Museum Tickets and Donate are on screen and can be pressed at all ${stops} scroll stops on ${run.paths.length} pages at ${sizes}; the header covers no first-screen headline or page title, and nothing covers the last words of a page; and with Menu pressed at all ${taps} sizes, the phone number and Plan Your Visit are on screen, one tap away (at 1100 px and wider, Plan Your Visit is in the header)`);
+console.log(bad ? `check-call: ${bad} problem(s)` : `check-call: Museum Tickets and Donate are on screen and can be pressed at all ${stops} scroll stops on ${run.paths.length} pages at ${sizes}; the header covers no first-screen headline or page title, and nothing covers the last words of a page; and with Menu pressed at all ${taps} sizes, the phone number and Plan Your Visit are on screen, one tap away (Menu shows at every width)`);
 process.exit(bad ? 1 : 0);

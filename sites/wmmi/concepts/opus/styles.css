@@ -1,0 +1,354 @@
+/* WMMI, "Post & Beam" concept (opus).
+   One idea: the page is framed like the museum's timber machine hall.
+   Two posts run the length of the page on the grid's outer lines, and
+   every section is one bay of the hall, capped by its own beam. */
+
+:root {
+  /* Brand colors (brief section 6) */
+  --logo-black: #231F20;
+  --maroon: #7D0C00;
+  --deep-maroon: #4A0700;
+  --copper: #7D4500;
+  --cream: #E9E3B8;
+  --ink: #222222;
+  --white: #FFFFFF;
+
+  /* Frame geometry: edge (outside the posts), post, inset (post to content) */
+  --edge: 0px;
+  --post: 10px;
+  --beam: 14px;
+  --inset: 18px;
+  --gap: 16px;
+  --brace: 40px;
+  --pad: calc(var(--edge) + var(--post) + var(--inset));
+  --space: 4.5rem;
+
+  --display: "Unbounded", "Arial Black", sans-serif;
+  --text: "Archivo", "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (min-width: 700px) {
+  :root { --edge: 16px; --post: 18px; --beam: 26px; --inset: 30px; --gap: 20px; --space: 6.5rem; --brace: 76px; }
+}
+@media (min-width: 1100px) {
+  :root { --edge: 24px; --post: 28px; --beam: 40px; --inset: 44px; --gap: 24px; --space: 9rem; --brace: 104px; }
+}
+
+/* Role tokens, one job each, set per bay:
+   --ground  the bay's solid field
+   --fg      body and heading text
+   --accent  h3 and link text
+   --timber  posts and beam (decorative)
+   --action  solid button ground; --action-fg its label
+   --focus   focus ring */
+.bay-black  { --ground: var(--logo-black); --fg: var(--cream); --accent: var(--white); --timber: var(--cream);  --action: var(--maroon); --action-fg: var(--white); --focus: var(--cream); }
+.bay-cream  { --ground: var(--cream);      --fg: var(--ink);   --accent: var(--maroon); --timber: var(--copper); --action: var(--maroon); --action-fg: var(--white); --focus: var(--maroon); }
+.bay-maroon { --ground: var(--maroon);     --fg: var(--white); --accent: var(--cream);  --timber: var(--cream);  --action: var(--cream);  --action-fg: var(--maroon); --focus: var(--cream); }
+.bay-white  { --ground: var(--white);      --fg: var(--ink);   --accent: var(--maroon); --timber: var(--copper); --action: var(--maroon); --action-fg: var(--white); --focus: var(--maroon); }
+.bay-deep   { --ground: var(--deep-maroon); --fg: var(--white); --accent: var(--cream); --timber: var(--cream);  --action: var(--cream);  --action-fg: var(--deep-maroon); --focus: var(--cream); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--logo-black);
+  color: var(--cream);
+  font-family: var(--text);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+@media (min-width: 1100px) { body { font-size: 1.25rem; } }
+img { display: block; max-width: 100%; height: auto; }
+figure { margin: 0; }
+h1, h2, h3 { margin: 0; font-family: var(--display); overflow-wrap: normal; hyphens: none; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+[hidden] { display: none !important; }
+
+a { color: inherit; }
+a:focus-visible, .btn:focus-visible {
+  outline: 3px solid var(--focus, var(--cream));
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute; left: 12px; top: -80px; z-index: 50;
+  background: var(--cream); color: var(--logo-black);
+  padding: 12px 18px; font-weight: 600; --focus: var(--maroon);
+}
+.skip:focus { top: 12px; }
+
+/* ---------- Rows that share the frame's column lines ---------- */
+.frame-row {
+  width: min(1440px, 100%);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+/* ---------- Hours line ---------- */
+.hours { background: var(--logo-black); --focus: var(--cream); }
+.hours p { padding-block: 10px; font-size: 1.0625rem; line-height: 1.4; }
+@media (max-width: 699px) { .hours p { font-size: 1.125rem; } }
+.hours a {
+  display: inline-block; padding-block: 6px;
+  color: var(--cream); font-weight: 500;
+  text-decoration-thickness: 1px; text-underline-offset: .25em;
+}
+
+/* ---------- Header ---------- */
+.site-head {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--logo-black);
+  --focus: var(--cream);
+  border-bottom: 1px solid rgba(233, 227, 184, .18);
+}
+.head-row {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 72px; padding-block: 10px;
+}
+.brand { flex: none; display: block; border-radius: 50%; }
+.brand img { width: 52px; height: 52px; }
+@media (min-width: 1100px) { .brand img { width: 64px; height: 64px; } .head-row { min-height: 88px; } }
+.nav { display: none; }
+@media (min-width: 1100px) {
+  .nav { display: flex; gap: 8px; margin-left: 28px; }
+  .nav a {
+    display: inline-flex; align-items: center; min-height: 48px; padding-inline: 12px;
+    color: var(--cream); text-decoration: none; font-weight: 500; font-size: 1.125rem;
+  }
+  .nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+}
+.actions { margin-left: auto; display: flex; gap: 8px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 16px;
+  font-family: var(--text); font-weight: 600; font-size: 1.0625rem; line-height: 1.1;
+  text-decoration: none; white-space: nowrap;
+  border: 2px solid transparent;
+}
+@media (min-width: 700px) { .btn { padding: 0 22px; font-size: 1.125rem; } }
+.btn-solid { background: var(--maroon); color: var(--white); border-color: var(--cream); }
+.btn-solid:hover { background: var(--deep-maroon); }
+.btn-line { color: var(--cream); border-color: var(--cream); }
+.btn-line:hover { background: var(--cream); color: var(--logo-black); }
+.btn-cream, .btn-maroon { background: var(--action); color: var(--action-fg); border-color: var(--action); min-height: 56px; padding-inline: 28px; }
+.btn-cream:hover, .btn-maroon:hover { background: transparent; color: var(--fg); border-color: var(--fg); }
+
+/* ---------- Bays: the hall's frame ---------- */
+.bay { background: var(--ground); color: var(--fg); }
+.frame {
+  position: relative;
+  width: min(1440px, 100%);
+  margin-inline: auto;
+  padding: calc(var(--beam) + var(--space) * .62) var(--pad) var(--space);
+}
+/* the two posts */
+.frame::before, .frame::after {
+  content: ""; position: absolute; top: 0; bottom: 0;
+  width: var(--post); background: var(--timber);
+}
+.frame::before { left: var(--edge); }
+.frame::after { right: var(--edge); }
+/* the beam that caps the bay: it rests on both posts and runs past them,
+   the way the hall's tie beams do */
+.beam {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: var(--beam); background: var(--timber);
+  transform-origin: left center;
+}
+/* knee braces: the diagonal timbers that tie each post to its beam */
+.brace {
+  position: absolute; top: var(--beam);
+  width: var(--brace); height: var(--brace);
+  --t: calc(var(--post) * .5);
+  pointer-events: none;
+}
+.brace-l {
+  left: calc(var(--edge) + var(--post));
+  background: linear-gradient(to bottom right, transparent calc(50% - var(--t)), var(--timber) calc(50% - var(--t)), var(--timber) calc(50% + var(--t)), transparent calc(50% + var(--t)));
+  transform-origin: top left;
+}
+.brace-r {
+  right: calc(var(--edge) + var(--post));
+  background: linear-gradient(to bottom left, transparent calc(50% - var(--t)), var(--timber) calc(50% - var(--t)), var(--timber) calc(50% + var(--t)), transparent calc(50% + var(--t)));
+  transform-origin: top right;
+}
+
+/* ---------- One shared grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: calc(var(--space) * .42);
+}
+.grid > * { grid-column: 1 / -1; min-width: 0; }
+
+h2 {
+  font-weight: 900;
+  font-size: clamp(2.125rem, 6.4vw, 5.75rem);
+  line-height: 1.02;
+  letter-spacing: -.015em;
+  color: var(--fg);
+}
+h3 {
+  font-weight: 800;
+  font-size: clamp(1.25rem, 2.1vw, 1.875rem);
+  line-height: 1.18;
+  color: var(--accent);
+}
+.bay p + p { margin-top: .9em; }
+.text-link, .more-links a, .hero-links a {
+  display: inline-flex; align-items: center; min-height: 48px;
+  color: var(--accent); font-weight: 600;
+  text-decoration-thickness: 2px; text-underline-offset: .28em;
+}
+.cta { margin-top: 1.6rem !important; }
+
+/* ---------- Hero ---------- */
+.hero .frame { padding-top: calc(var(--beam) + clamp(2.25rem, 4vw, 3.75rem)); }
+.hero .grid { row-gap: calc(var(--space) * .32); }
+.hero h1 {
+  font-weight: 900;
+  font-size: clamp(1.625rem, 4.75vw, 4.25rem);
+  line-height: 1.06;
+  letter-spacing: -.012em;
+  color: var(--cream);
+  max-width: none;
+}
+.hero-links { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 1rem !important; }
+.hero-links a { color: var(--white); font-size: 1.1875rem; }
+.hero-photo img { width: 100%; }
+.hero-note p { max-width: 34em; }
+
+/* ---------- Exhibits ---------- */
+.wide-photo img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 58%; }
+.corliss h3 { margin-bottom: .6rem; }
+.corliss p { max-width: 36em; }
+.glow-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.exhibit-list li + li { margin-top: 2rem; }
+.exhibit-list h3 { margin-bottom: .45rem; }
+.exhibit-list p { max-width: 34em; }
+.list-link { margin-top: 1.25rem !important; }
+
+/* ---------- Education ---------- */
+.edu-photo img { width: 100%; aspect-ratio: 1270 / 836; object-fit: cover; }
+.edu-text h3 { margin-bottom: .8rem; }
+.edu-text p { max-width: 34em; }
+.more-links { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: .6rem !important; }
+
+/* ---------- Campus ---------- */
+.mill-photo img, .house-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.house-photo img { object-position: 50% 40%; }
+.mill-text h3, .house-text h3 { margin-bottom: .8rem; }
+.mill-text p, .house-text p { max-width: 34em; }
+
+/* ---------- Support ---------- */
+.crew-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.support-lede { font-size: 1.1875em; line-height: 1.45; max-width: 30em; }
+.support-pair { margin-top: 2.75rem; display: grid; gap: 1.75rem; }
+.support-pair h3 a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .22em; display: inline-flex; min-height: 48px; align-items: center; }
+.support-pair p { max-width: 34em; }
+
+/* ---------- Footer ---------- */
+.site-foot .frame { padding-bottom: calc(var(--space) * .6); }
+.foot-grid { row-gap: 2.25rem; font-size: 1.0625rem; }
+@media (max-width: 699px) { .foot-grid { font-size: 1.125rem; } }
+.foot-brand img { width: 96px; height: 96px; }
+.foot-brand p { margin-top: 1rem; font-family: var(--display); font-weight: 800; font-size: 1.125rem; line-height: 1.25; color: var(--cream); max-width: 12em; }
+.foot-h { font-family: var(--display); font-weight: 800; font-size: 1.125rem; color: var(--white); margin-bottom: .75rem; }
+.foot-col p + p { margin-top: .6em; }
+.foot-col a { display: inline-block; padding-block: 5px; color: var(--cream); text-underline-offset: .22em; }
+.foot-col li a { min-height: 44px; display: inline-flex; align-items: center; padding-block: 0; }
+.preview-note {
+  margin-top: 1.5rem !important; padding-top: 1.5rem;
+  border-top: 1px solid rgba(233, 227, 184, .3);
+  font-size: 1rem; color: var(--cream);
+}
+@media (max-width: 699px) { .preview-note { font-size: 1.0625rem; } }
+.preview-note a { color: var(--cream); display: inline-flex; min-height: 44px; align-items: center; }
+
+/* ---------- Twelve-column placements (wide screens) ---------- */
+@media (min-width: 1100px) {
+  .hero-photo  { grid-column: 1 / 9; }
+  .hero-note   { grid-column: 9 / 13; align-self: end; }
+
+  .corliss { display: grid; grid-template-columns: subgrid; align-items: start; }
+  .corliss h3 { grid-column: 1 / 6; margin: 0; }
+  .corliss p  { grid-column: 7 / 13; }
+  .glow-photo   { grid-column: 1 / 7; }
+  .exhibit-list { grid-column: 7 / 13; align-self: center; }
+
+  .edu-photo { grid-column: 1 / 8; }
+  .edu-text  { grid-column: 8 / 13; align-self: center; }
+
+  .mill-photo  { grid-column: 1 / 9; }
+  .mill-text   { grid-column: 9 / 13; align-self: end; }
+  .house-text  { grid-column: 1 / 5; align-self: end; grid-row: span 1; }
+  .house-photo { grid-column: 5 / 13; }
+
+  .crew-photo   { grid-column: 1 / 7; }
+  .support-text { grid-column: 7 / 13; align-self: center; }
+
+  .foot-brand { grid-column: 1 / 4; }
+  .foot-col:nth-of-type(2) { grid-column: 4 / 7; }
+  .foot-col:nth-of-type(3) { grid-column: 7 / 10; }
+  .foot-col:nth-of-type(4) { grid-column: 10 / 13; }
+}
+
+/* Mid widths: text keeps the left column line, photos take the full row */
+@media (min-width: 700px) and (max-width: 1099px) {
+  .edu-text, .mill-text, .house-text, .support-text, .hero-note { grid-column: 1 / 10; }
+  .exhibit-list { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; row-gap: 2rem; }
+  .exhibit-list li { grid-column: span 6; }
+  .exhibit-list li + li { margin-top: 0; }
+  .foot-brand, .foot-col { grid-column: span 6; }
+}
+/* On narrow screens the house photo comes before its text, like every other bay */
+@media (max-width: 1099px) {
+  .house-photo { order: 1; }
+  .house-text { order: 2; }
+}
+@media (max-width: 699px) {
+  .actions .btn { padding-inline: 14px; }
+}
+
+/* ---------- Motion: each bay's beam is set as you walk under it ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bay { view-timeline-name: --bay; view-timeline-axis: block; }
+    @keyframes set-beam {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+    @keyframes set-brace {
+      from { transform: scale(0); }
+      to   { transform: scale(1); }
+    }
+    html .bay:not(.hero) .beam {
+      animation: set-beam linear both;
+      animation-timeline: --bay;
+      animation-range: entry 0% entry 45%;
+    }
+    /* the braces go in once the beam is across: left first, then right */
+    html .bay:not(.hero) .brace-l {
+      animation: set-brace linear both;
+      animation-timeline: --bay;
+      animation-range: entry 15% entry 40%;
+    }
+    html .bay:not(.hero) .brace-r {
+      animation: set-brace linear both;
+      animation-timeline: --bay;
+      animation-range: entry 45% entry 60%;
+    }
+  }
+}
+
+/* Forced colors: keep the frame visible as system lines */
+@media (forced-colors: active) {
+  .frame::before, .frame::after, .beam { background: CanvasText; forced-color-adjust: none; }
+  .brace { display: none; }
+  .btn { border-color: ButtonText; }
+}

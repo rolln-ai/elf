@@ -1,0 +1,502 @@
+/* Western Museum of Mining & Industry: "Through" (Day 23 concept, fable) */
+
+@font-face {
+  font-family: "Marcellus SC";
+  src: url("fonts/marcellus-sc-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Franklin";
+  src: url("fonts/libre-franklin-latin-var.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* The museum's own colors */
+  --cream: #E9E3B8;
+  --maroon: #7D0C00;
+  --deep-maroon: #4A0700;
+  --copper: #7D4500;
+  --logo-black: #231F20;
+  --ink: #222222;
+  --white: #FFFFFF;
+
+  /* Role tokens: one color, one job */
+  --ground-plate: var(--cream);          /* the opening and closing ground, and the header bar */
+  --field-machinery: var(--maroon);      /* "historic machinery" */
+  --field-exhibits: var(--logo-black);   /* "interactive exhibits" */
+  --field-tours: var(--copper);          /* "guided tours" */
+  --field-education: var(--white);       /* "educational experiences" */
+  --field-give: var(--deep-maroon);      /* Donate */
+  --ground-foot: var(--logo-black);      /* footer */
+  --text-on-light: var(--ink);           /* running text on cream and white */
+  --display-on-light: var(--logo-black); /* display type on cream */
+  --action-on-light: var(--maroon);      /* buttons and links on cream and white */
+  --text-on-dark: var(--white);          /* running text and links on maroon, black, and copper */
+  --display-on-dark: var(--cream);       /* display type and button grounds on dark fields */
+
+  /* One container and one twelve-column grid for every section */
+  --m: 1.25rem;
+  --gap: 1rem;
+  --W: min(100vw - 2 * var(--m), 85rem);
+  --col: calc((var(--W) - 11 * var(--gap)) / 12);
+  --header-h: 4.25rem;
+
+  /* The through-line: one centered column of portrait photos */
+  --pass-w: var(--W);
+  --pass-h: calc(var(--pass-w) * 1.5);
+  --hold: calc(var(--pass-h) / 2 + 4rem);
+  --pin: calc(var(--header-h) + max(1.5rem, (100svh - var(--header-h) - var(--pass-h)) / 2));
+
+  --sect: clamp(4.5rem, 9vw, 9rem);
+  --row: clamp(2.5rem, 5vw, 4.5rem);
+
+  --display: "Marcellus SC", Georgia, serif;
+  --text: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+}
+@media (min-width: 48rem) {
+  :root {
+    --m: 2rem;
+    --gap: 1.25rem;
+    --header-h: 5rem;
+    --pass-w: calc(6 * var(--col) + 5 * var(--gap));
+  }
+}
+@media (min-width: 64rem) {
+  :root {
+    --m: 2.5rem;
+    --gap: 1.5rem;
+    --header-h: 5.5rem;
+    --pass-w: calc(4 * var(--col) + 3 * var(--gap));
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--header-h); }
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--ground-plate);
+  color: var(--text-on-light);
+  font-family: var(--text);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+@media (min-width: 64rem) { body { font-size: 1.25rem; } }
+img { display: block; width: 100%; height: auto; }
+figure { margin: 0; }
+h1, h2, h3, p, ul, dl, dd, address { margin: 0; }
+ul { padding: 0; list-style: none; }
+address { font-style: normal; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; overflow-wrap: normal; }
+a { color: inherit; }
+a:focus-visible {
+  outline: 3px solid var(--focus, var(--logo-black));
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: var(--m);
+  top: -6rem;
+  z-index: 30;
+  padding: 0.75rem 1rem;
+  background: var(--logo-black);
+  color: var(--white);
+  font-weight: 600;
+}
+.skip:focus { top: 0.5rem; }
+
+.wrap { width: min(100% - 2 * var(--m), 85rem); margin-inline: auto; }
+.grid, .pass, .hero-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+.grid > *, .pass > *, .hero-grid > * { grid-column: 1 / -1; }
+
+/* Header: who, the sentence's four phrases, and the two top actions */
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: var(--header-h);
+  background: var(--ground-plate);
+  color: var(--display-on-light);
+  --focus: var(--logo-black);
+}
+.top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  height: 100%;
+}
+.brand { display: block; flex: none; }
+.brand img { width: auto; }
+.brand-full { display: none; height: 3.25rem; }
+.brand-cog { height: 3rem; }
+@media (min-width: 48rem) {
+  .brand-full { display: block; }
+  .brand-cog { display: none; }
+}
+@media (min-width: 64rem) { .brand-full { height: 3.75rem; } }
+
+.through { display: none; }
+@media (min-width: 75rem) {
+  .through {
+    display: flex;
+    gap: 1.75rem;
+    margin-inline: auto;
+  }
+  .through a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .through a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.4rem;
+    height: 3px;
+    background: var(--action-on-light);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  .through a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+}
+
+.acts { display: flex; gap: 0.5rem; flex: none; }
+@media (min-width: 48rem) { .acts { gap: 0.75rem; } }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0 0.9rem;
+  border: 2px solid transparent;
+  border-radius: 2px;
+  font-family: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.15;
+  text-decoration: none;
+  white-space: nowrap;
+}
+@media (min-width: 48rem) { .btn { padding: 0 1.4rem; font-size: 1.0625rem; } }
+.btn-solid {
+  background: var(--btn-bg, var(--action-on-light));
+  border-color: var(--btn-bg, var(--action-on-light));
+  color: var(--btn-fg, var(--white));
+}
+.btn-solid:hover { background: var(--btn-hover, var(--deep-maroon)); border-color: var(--btn-hover, var(--deep-maroon)); }
+.btn-outline { border-color: var(--action-on-light); color: var(--action-on-light); }
+.btn-outline:hover { background: var(--action-on-light); color: var(--white); }
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+.text-link:hover { text-decoration-thickness: 4px; }
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.75rem;
+  margin-top: 1.25rem;
+}
+
+/* Fields: each one is a solid brand color, and its last strip is already the next field's color.
+   The centered portrait at the foot of each field stands across that line. */
+
+.field {
+  --band: calc(var(--pass-h) / 2);
+  color: var(--txt);
+  background: linear-gradient(to bottom, var(--own) 0, var(--own) calc(100% - var(--band)), var(--next) calc(100% - var(--band)), var(--next) 100%);
+}
+.hero {
+  --own: var(--ground-plate); --next: var(--field-machinery);
+  --txt: var(--text-on-light); --dsp: var(--display-on-light); --link: var(--action-on-light);
+  --focus: var(--logo-black);
+}
+.machinery {
+  --own: var(--field-machinery); --next: var(--field-exhibits);
+  --txt: var(--text-on-dark); --dsp: var(--display-on-dark); --link: var(--text-on-dark);
+  --btn-bg: var(--display-on-dark); --btn-fg: var(--logo-black); --btn-hover: var(--white);
+  --focus: var(--cream);
+  view-timeline: --machinery block;
+}
+.exhibits {
+  --own: var(--field-exhibits); --next: var(--field-tours);
+  --txt: var(--text-on-dark); --dsp: var(--display-on-dark); --link: var(--text-on-dark);
+  --btn-bg: var(--display-on-dark); --btn-fg: var(--logo-black); --btn-hover: var(--white);
+  --focus: var(--cream);
+  view-timeline: --exhibits block;
+}
+.tours {
+  --own: var(--field-tours); --next: var(--field-education);
+  --txt: var(--text-on-dark); --dsp: var(--display-on-dark); --link: var(--text-on-dark);
+  --btn-bg: var(--display-on-dark); --btn-fg: var(--logo-black); --btn-hover: var(--white);
+  --focus: var(--white);
+  view-timeline: --tours block;
+}
+.education {
+  --own: var(--field-education); --next: var(--field-give);
+  --txt: var(--text-on-light); --dsp: var(--action-on-light); --link: var(--action-on-light);
+  --focus: var(--logo-black);
+  view-timeline: --education block;
+}
+.give {
+  --own: var(--field-give); --next: var(--ground-plate);
+  --txt: var(--text-on-dark); --dsp: var(--display-on-dark); --link: var(--text-on-dark);
+  --btn-bg: var(--display-on-dark); --btn-fg: var(--logo-black); --btn-hover: var(--white);
+  --focus: var(--cream);
+}
+.visit {
+  --own: var(--ground-plate); --next: var(--ground-plate); --band: 0px;
+  --txt: var(--text-on-light); --dsp: var(--display-on-light); --link: var(--action-on-light);
+  --focus: var(--logo-black);
+  padding-bottom: var(--sect);
+}
+.machinery, .exhibits, .tours, .education { view-timeline-inset: var(--header-h) 0px; }
+
+.field > .grid { padding-top: var(--sect); row-gap: var(--row); }
+.field > .pass { margin-top: var(--sect); }
+
+.pass-photo {
+  aspect-ratio: 2 / 3;
+  align-self: start;
+  background: var(--logo-black);
+}
+.pass-photo img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 48rem) { .pass > .pass-photo, .hero-grid > .pass-photo { grid-column: 4 / 10; } }
+@media (min-width: 64rem) { .pass > .pass-photo, .hero-grid > .pass-photo { grid-column: 5 / 9; } }
+
+/* First screen */
+
+.hours { padding-block: 0.75rem 1.5rem; }
+.hours a {
+  display: inline-block;
+  padding-block: 0.6rem;
+  color: var(--display-on-light);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: var(--action-on-light);
+}
+.hours a:hover { text-decoration-thickness: 4px; }
+
+h1 {
+  color: var(--dsp);
+  font-size: clamp(1.75rem, 7.6vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: 0.005em;
+  padding-bottom: 2.25rem;
+  text-wrap: balance;
+}
+h1 a {
+  color: var(--action-on-light);
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.16em;
+}
+h1 a:hover { text-decoration-thickness: 0.12em; }
+.h1-b { color: var(--action-on-light); }
+@media (max-width: 47.99rem) {
+  /* On phones each phrase is its own 48 px line, so the sentence doubles as four tap targets. */
+  .h1-a { display: block; padding-bottom: 0.35rem; }
+  .h1-b > span { display: block; }
+  .h1-b a { display: inline-block; line-height: 3rem; }
+}
+
+@media (min-width: 64rem) {
+  .hero { --band: 8rem; --stage-pad: 4.5rem; }
+  .hero-grid { grid-template-rows: var(--stage-pad) auto var(--band); }
+  .hours { grid-row: 1; padding-block: 0.5rem 0; }
+  h1 {
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: subgrid;
+    padding-bottom: 0;
+    font-size: calc(var(--W) / 26);
+    text-wrap: wrap;
+  }
+  .h1-a { grid-column: 1 / 5; align-self: start; }
+  .h1-b { grid-column: 9 / 13; align-self: end; padding-bottom: 2.5rem; }
+  .h1-b > span { display: block; }
+  .hero-grid > .pass-photo { grid-row: 2 / 4; }
+}
+
+/* Each phrase of the headline, at the width of the grid */
+
+.phrase {
+  color: var(--dsp);
+  font-size: calc(var(--W) / 7);
+  line-height: 0.94;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+.phrase span { display: block; }
+.phrase span + span { text-align: right; }
+
+.head {
+  color: var(--dsp);
+  font-size: clamp(2.5rem, 6.2vw, 5.5rem);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+h3 {
+  color: var(--dsp);
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  line-height: 1.14;
+  text-wrap: balance;
+}
+.item p:not(.links) { margin-top: 0.85rem; max-width: 36em; }
+.stack { display: flex; flex-direction: column; gap: var(--row); }
+
+.wide img { aspect-ratio: 8 / 5; object-fit: cover; }
+@media (min-width: 64rem) {
+  .half-a { grid-column: 1 / 7; }
+  .half-b { grid-column: 7 / 13; }
+  .wide img { aspect-ratio: 2 / 1; }
+  .tall { display: grid; }
+  .tall img { height: 100%; min-height: 100%; object-fit: cover; }
+  .square img { aspect-ratio: 1; object-fit: cover; }
+}
+
+/* Donate: centered under the through-line */
+
+.center { text-align: center; }
+.center p:not(.links) { margin: 1.5rem auto 0; max-width: 36em; }
+.center .links { justify-content: center; margin-top: 2rem; }
+@media (min-width: 64rem) { .center { grid-column: 2 / 12; } }
+
+/* Plan your visit */
+
+.visit .lede { margin-top: 1.75rem; font-weight: 600; }
+.visit .half-a p:not(.links):not(.lede) { margin-top: 1rem; max-width: 36em; }
+.visit .links { margin-top: 1.75rem; }
+.rates h3 { padding-top: 0.5rem; }
+.rates dl { margin-top: 1.25rem; border-top: 2px solid var(--logo-black); }
+.rates dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--logo-black);
+}
+.rates dd { font-weight: 600; white-space: nowrap; }
+
+/* Footer */
+
+.foot {
+  background: var(--ground-foot);
+  color: var(--text-on-dark);
+  padding-block: var(--sect) 3rem;
+  --focus: var(--cream);
+}
+.foot .grid { row-gap: 3rem; }
+.foot-name {
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  line-height: 1.14;
+  color: var(--display-on-dark);
+  margin-bottom: 1rem;
+}
+.foot a {
+  display: inline-block;
+  padding-block: 0.55rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+.foot a:hover { text-decoration-thickness: 3px; }
+.foot address { line-height: 1.5; }
+.foot-nav { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); }
+.preview-note a { padding-block: 0.8rem; }
+.preview-note {
+  font-size: 1rem;
+  color: var(--display-on-dark);
+  border-top: 1px solid var(--cream);
+  padding-top: 1.5rem;
+}
+@media (min-width: 64rem) {
+  .foot-id { grid-column: 1 / 7; }
+  .foot-nav { grid-column: 7 / 13; }
+}
+
+/* Motion, one idea in two places.
+   1. The hold: each centered portrait stays put for a moment while the next field's color
+      comes up behind it, so the photograph is what carries you through to the next field.
+   2. The sentence in the header (wide screens): a line is drawn under each phrase as you go
+      through its field.
+   Without motion the portraits simply stand across each color line and the header has no line. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .pass { height: calc(var(--pass-h) + var(--hold)); }
+  .pass > .pass-photo { position: sticky; top: var(--pin); }
+
+  @media (max-width: 63.99rem) {
+    .hero-grid { grid-template-rows: auto auto calc(var(--pass-h) + var(--hold)); }
+    .hero-grid > .pass-photo { position: sticky; top: var(--pin); }
+  }
+  @media (min-width: 64rem) {
+    .hero { --stage-pad: max(4.5rem, (100svh - var(--header-h) - var(--pass-h)) / 2); }
+    .hero-grid {
+      grid-template-rows: var(--stage-pad) 1fr var(--band);
+      min-height: calc(100svh - var(--header-h) + var(--band));
+    }
+    .h1-b { padding-bottom: var(--stage-pad); }
+    .hero-grid > .pass-photo { position: sticky; top: calc(var(--header-h) + var(--stage-pad)); }
+  }
+
+  @supports (animation-timeline: view()) and (timeline-scope: --a) {
+    body { timeline-scope: --machinery, --exhibits, --tours, --education; }
+    .through a::after { animation: through-line linear both; }
+    .through a[data-part="machinery"]::after { animation-timeline: --machinery; }
+    .through a[data-part="exhibits"]::after { animation-timeline: --exhibits; }
+    .through a[data-part="tours"]::after { animation-timeline: --tours; }
+    .through a[data-part="education"]::after { animation-timeline: --education; }
+    .through a::after { animation-range: exit-crossing 0% exit-crossing 100%; }
+  }
+}
+@keyframes through-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (forced-colors: active) {
+  .field { background: Canvas; border-bottom: 1px solid CanvasText; }
+  .btn { border-color: ButtonText; }
+  .through a::after { background: Highlight; }
+}
+
+@media print {
+  .top { position: static; }
+  .pass { height: auto; }
+  .pass-photo { position: static !important; }
+}

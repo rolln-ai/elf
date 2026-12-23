@@ -25,3 +25,5 @@ This is a preview host, so an answer without both `noindex` and `nofollow` count
 The reason for each row is in the notes column of the map.
 
 Rerun: `node scripts/check-redirects.mjs https://wmmi.elf.rolln.ai`
+
+This run followed the merge to main (`dcc8c635`): 79 of 79, 0 failures. The live site is the release of commit `d48200fb` (`dpl_Aw4D9icM5ZfHXmSbRSmkEWwLHHVc`); main has the same site files apart from the X card script, which is not part of the build.

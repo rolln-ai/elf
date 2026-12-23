@@ -108,7 +108,7 @@ export const GET: APIRoute = async ({ site }) => {
             { label: 'Lecture Series', value: 'lecture' }, { label: 'Super Saturday', value: 'saturday' }, { label: 'Pumpkin Patch', value: 'patch' }, { label: 'Special event', value: 'special' }] },
           text('date', 'First day (2027-02-09)', { pattern: DATE }), maybe('end', 'Last day, if more than one (2027-02-13)', { pattern: ['^([0-9]{4}-[0-9]{2}-[0-9]{2})?$', DATE[1]] }),
           maybe('time', 'Time (9:00 am to 12:00 pm)'), maybe('text', 'About it', { widget: 'text' }),
-          { name: 'link', label: 'Booking link', widget: 'select', required: false, options: Object.keys((settings.site as { links: Record<string, string> }).links) },
+          { name: 'link', label: 'Booking link (a camp: steamCamp; a Homeschool Day: homeschool; a lecture: lecture; the pumpkin patch: pumpkinPatch; nothing else books)', widget: 'select', required: false, options: ['steamCamp', 'homeschool', 'lecture', 'pumpkinPatch'] },
         ],
       },
       {

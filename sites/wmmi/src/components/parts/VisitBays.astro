@@ -2,7 +2,10 @@
 // The visit facts as bays of their own, on Plan Your Visit, Hours, Tours &
 // Location, and Tickets: the hours with any holiday rows, the address and map, the
 // admission table with Museum Tickets, the special considerations, and tours.
-// "order" picks which bays a page shows and in what order.
+// "order" picks which bays a page shows and in what order. "page" names the page,
+// for the two places pages differ: Tickets sets the under-3 row in its own words
+// (design review D5), and Plan Your Visit shows the machine hall beside the
+// address, so its head opens on the words and its hours and prices come sooner.
 import Bay from '../Bay.astro';
 import Big from '../Big.astro';
 import Pic from '../Pic.astro';
@@ -11,52 +14,56 @@ import visit from '../../content/settings/visit.json' with { type: 'json' };
 import { site, phoneHref } from '../../lib/site';
 import { line, plain } from '../../lib/text';
 type Part = 'hours' | 'admission' | 'considerations' | 'tours' | 'location';
-interface Props { order: Part[]; start?: number; moving?: number }
-const { order, start = 0, moving = 3 } = Astro.props;
+interface Props { order: Part[]; start?: number; moving?: number; page?: 'visit' | 'hours' | 'tickets' }
+const { order, start = 0, moving = 3, page } = Astro.props;
 const GROUNDS = ['cream', 'white', 'maroon', 'deep'] as const;
 const g = (i: number) => GROUNDS[(i + start) % GROUNDS.length];
 const m = (i: number) => i + start < moving;
 const a = visit.admission, c = visit.considerations, t = visit.tours, h = visit.hours, loc = visit.location;
 const W = 'visit.json';
+const under3 = { price: a.under3.price, who: page === 'tickets' ? a.under3.ticketsWho : a.under3.who };
 ---
 {order.map((part, i) => (
   part === 'hours' ? (
     <Bay ground={g(i)} moves={m(i)} id="hours" labelledby="h-hours" class="visit-hours">
-      <Big text={h.heading} id="h-hours" />
+      <Big text={h.heading} id="h-hours" working />
       <div class="c-1-6 m-half">
         <p class="hours-big">{site.hours.regular}</p>
         <p class="lede"><a class="tel" href={phoneHref}>{site.phone}</a></p>
       </div>
       <div class="c-7-12 m-half holiday" id="holiday-hours" data-dated>
         <h3>{h.holidayHeading}</h3>
-        <EventList kinds={['holiday']} id="holiday" level={4} none="" />
+        <EventList kinds={['holiday']} id="holiday" level={4} none="" compact />
       </div>
     </Bay>
   ) : part === 'location' ? (
     <Bay ground={g(i)} moves={m(i)} id="location" labelledby="h-location" class="visit-location">
       <Big text={loc.heading} id="h-location" />
-      <address class="c-1-8 hours-big">{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.zip}</address>
-      <p class="c-1-8 links"><a href={site.address.map}>{loc.mapLabel}</a><a class="tel" href={phoneHref}>{site.phone}</a></p>
+      {page === 'visit' && <Pic figure="ph ph-43 c-7-12 r-photo-first" src={loc.photo} alt={loc.photoAlt} sizes="(min-width: 1440px) 612px, (min-width: 1100px) 43vw, 92vw" pos="50% 55%" />}
+      <div class:list={[page === 'visit' ? 'c-1-6 self-center' : 'c-1-8', 'stack-sm']}>
+        <address class="hours-big">{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.zip}</address>
+        <p class="links"><a href={site.address.map}>{loc.mapLabel}</a><a class="tel" href={phoneHref}>{site.phone}</a></p>
+      </div>
     </Bay>
   ) : part === 'admission' ? (
     <Bay ground={g(i)} moves={m(i)} id="admission" labelledby="h-admission" class="visit-admission">
-      <Big text={a.heading} id="h-admission" />
+      <Big text={a.heading} id="h-admission" working />
       <div class="c-1-7">
         <table class="price-table big-prices">
           <caption class="sr">{a.heading}</caption>
           <thead><tr><th scope="col">Admission Rate</th><th scope="col" class="num-col">Price</th></tr></thead>
-          <tbody>{a.rows.map((r) => <tr><th scope="row" set:html={plain(r.who, W)} /><td>{r.price}</td></tr>)}</tbody>
+          <tbody>{[...a.rows, under3].map((r) => <tr><th scope="row" set:html={plain(r.who, W)} /><td>{r.price}</td></tr>)}</tbody>
         </table>
         <p class="note" set:html={plain(a.note, W)} />
       </div>
-      <div class="c-8-12 self-end m-1-9">
+      <div class="c-8-12 m-1-9">
         <p class="lede" set:html={plain(a.fees, W)} />
         <p class="cta"><a class="btn btn-act" href={site.links.tickets}>{a.button}</a></p>
       </div>
     </Bay>
   ) : part === 'considerations' ? (
     <Bay ground={g(i)} moves={m(i)} id="special-considerations" labelledby="h-considerations">
-      <Big text={c.heading} id="h-considerations" />
+      <Big text={c.heading} id="h-considerations" working />
       <ul class="ruled two-col c-1-12 item-list">{c.items.map((x) => <li set:html={plain(x, W)} />)}</ul>
     </Bay>
   ) : (

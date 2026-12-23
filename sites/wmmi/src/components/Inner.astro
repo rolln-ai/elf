@@ -15,7 +15,7 @@ const where = `pages.json: ${name}`;
 const secs = p.sections ?? [];
 ---
 <Base title={p.title} description={p.description} card={card} ld={ld}>
-  {Astro.slots.has('head') ? <PageHead p={p} where={where}><slot name="head" /></PageHead> : <PageHead p={p} where={where} />}
+  {Astro.slots.has('head') ? <PageHead p={p} where={where} name={name}><slot name="head" /></PageHead> : <PageHead p={p} where={where} name={name} />}
   <slot name="before" />
   {secs.map((s, i) => i === 0 && Astro.slots.has('first')
     ? <Section s={s} ground={groundAt(i + start)} moves={i + start < 3} index={i + start} where={where}><slot name="first" /></Section>

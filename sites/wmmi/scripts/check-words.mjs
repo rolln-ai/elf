@@ -26,10 +26,10 @@ import path from 'node:path';
 import { parse } from 'yaml';
 
 const OK = 'docs/words-ok.txt';
-// The hours line in Settings is a template ({hours}, {street}); it is compared
-// as a visitor reads it.
+// The hours line in Settings is a template ({hours}, {street}), and the phone in
+// page words fills in from Settings ({phone}); each is compared as a visitor reads it.
 const site = JSON.parse(fs.readFileSync('src/content/settings/site.json', 'utf8'));
-const facts = (s) => s.replace('{hours}', site.hours.regular).replace('{street}', site.address.street);
+const facts = (s) => s.replace('{hours}', site.hours.regular).replace('{street}', site.address.street).replaceAll('{phone}', site.phone);
 
 const clean = (s) => facts(s)
   .replace(/!\[((?:[^\]\\]|\\.)*)\]\((?:[^()]|\([^()]*\))*\)/g, ' ')

@@ -12,6 +12,9 @@ const real = (s: string) => { const d = new Date(`${s}T00:00:00Z`); return !isNa
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'a date like 2027-02-09').refine(real, 'a day on the calendar, like 2027-02-09');
 const photo = z.string().regex(/^\/photos\/[A-Za-z0-9._-]+$/, 'a photo like /photos/name.webp');
 const bookings = Object.keys(site.links) as [string, ...string[]];
+// Each kind books through its own FareHarbor item only: no event can pick Museum
+// Tickets, membership, the donation, or another kind's item (security review S2).
+export const KIND_LINKS: Record<string, string[]> = { camp: ['steamCamp'], homeschool: ['homeschool'], lecture: ['lecture'], patch: ['pumpkinPatch'] };
 
 // One dated row on the calendar, Plan your visit, or a program page. It leaves the
 // page after its last day (Denver time), in the build and in the browser.
@@ -25,7 +28,8 @@ const events = defineCollection({
     time: z.string().default(''),
     text: z.string().default(''),
     link: z.union([z.literal(''), z.enum(bookings)]).default(''),
-  }).strict().refine((e) => !e.end || e.end >= e.date, 'the last day comes on or after the first'),
+  }).strict().refine((e) => !e.end || e.end >= e.date, 'the last day comes on or after the first')
+    .refine((e) => !e.link || (KIND_LINKS[e.kind] ?? []).includes(e.link), 'a row books through its own kind\'s item only: a camp through steamCamp, a Homeschool Day through homeschool, a lecture through lecture, the pumpkin patch through pumpkinPatch, and nothing else through any'),
 });
 // The exhibits and campus machines on Exhibits and Historic Campus, one bay or row each.
 const exhibits = defineCollection({

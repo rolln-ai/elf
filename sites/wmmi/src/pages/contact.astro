@@ -6,6 +6,7 @@ import Bay from '../components/Bay.astro';
 import Big from '../components/Big.astro';
 import { site, phoneHref } from '../lib/site';
 import { page } from '../lib/pages';
+import { resolve } from '../lib/links';
 const p = page('contact') as ReturnType<typeof page> & { emails: { label: string; email: string }[]; emailsHeading: string; visitHeading: string };
 ---
 <Inner name="contact" card="default">
@@ -20,6 +21,6 @@ const p = page('contact') as ReturnType<typeof page> & { emails: { label: string
   </Bay>
   <Bay ground="white" moves id="emails" labelledby="h-emails">
     <Big text={p.emailsHeading} id="h-emails" />
-    <dl class="rows c-1-12 email-rows">{p.emails.map((e) => <div><dt>{e.label}</dt><dd><a class="mail" href={`mailto:${e.email}`}>{e.email}</a></dd></div>)}</dl>
+    <dl class="rows c-1-12 email-rows">{p.emails.map((e) => <div><dt>{e.label}</dt><dd><a class="mail" href={resolve(`mailto:${e.email}`, 'pages.json: contact.emails', '/contact.html')}>{e.email}</a></dd></div>)}</dl>
   </Bay>
 </Inner>

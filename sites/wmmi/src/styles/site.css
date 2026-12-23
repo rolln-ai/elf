@@ -279,10 +279,21 @@ a.tel, a.mail { padding-block: calc(25px - .5em); }
    in ems), one weight, no italics, in the museum's own case. Marcellus SC draws
    lowercase as small capitals, so their capitals ("WORKING") stay full size. */
 .big {
-  font-size: min(var(--cap), calc(100cqi / var(--w, 6)));
+  --fw: var(--w, 6);
+  font-size: min(var(--cap), calc(100cqi / var(--fw)));
   line-height: .96;
   color: var(--fg);
   text-wrap: balance;
+}
+/* From 700 px up a held head keeps its line count (src/lib/fit.ts): --wl is the
+   narrowest line, in ems, that sets it in one line (a big title) or two. */
+@media (min-width: 700px) { .big.held { --fw: var(--wl); } }
+/* On a laptop a page's title also gives way to a short screen, so its lede and its
+   first button share the first screen at 1280 by 720 (D1). At 900 px tall and up
+   neither limit binds. */
+@media (min-width: 1100px) {
+  h1.big { font-size: min(var(--cap), 23vh, calc(100cqi / var(--fw))); }
+  h1.big-m { font-size: min(var(--cap-m), 13.4vh, calc(100cqi / var(--fw))); }
 }
 h3, .h3 {
   font-size: clamp(1.625rem, 2.6vw, 2.625rem);
@@ -313,24 +324,25 @@ h4, .h4 { font-size: 1.5rem; line-height: 1.15; color: var(--accent); }
 .note { font-size: max(1em, 1.0625rem); }
 
 /* ---------- Home: first screen ---------- */
-.hero .frame { padding-top: calc(var(--beam) + clamp(1.5rem, 2.6vw, 2.5rem)); padding-bottom: calc(var(--space) * .6); }
+/* The headline starts below the knee braces at every width, so every line keeps
+   the column line and no brace touches a letter (design review D4). */
+.hero .frame { padding-top: calc(var(--beam) + var(--brace) + .75rem); padding-bottom: calc(var(--space) * .6); }
 .hero .grid { row-gap: clamp(1.25rem, 2vw, 1.75rem); }
+/* Sized by the screen's height as well as its width, so a short laptop still shows
+   the lead photo's people under the headline (D2): the last term sets it in three
+   lines at 1366 by 768 and 1280 by 720, so a child's face shows. */
 .hero h1 {
-  font-size: clamp(2rem, 6.3vw, 5.625rem);
+  font-size: clamp(2rem, min(6.3vw, 8.4vh, (100vh - 400px) * .145), 5.625rem);
   line-height: .96;
   color: var(--cream);
   text-wrap: pretty;
 }
-/* The first line steps in past the left knee brace, so the brace never cuts the
-   first letter and the headline still starts right under the beam. */
-@media (min-width: 700px) { .hero h1 { text-indent: calc(var(--brace) - var(--inset) + .75rem); } }
 .hero-photo img { width: 100%; aspect-ratio: 1200 / 760; object-fit: cover; object-position: 50% 40%; }
 .hero-note p { max-width: 34em; }
 .hero-note .links a { color: var(--white); }
 @media (max-width: 699px) {
   /* On phones the photo comes first, with no text on it, then the words on black. */
   .hero-photo { order: -1; margin-inline: calc(var(--inset) * -1); }
-  .hero .frame { padding-top: calc(var(--beam) + 1rem); }
   .hero h1 { font-size: clamp(1.875rem, 8.4vw, 2.5rem); line-height: 1.02; }
 }
 
@@ -419,22 +431,29 @@ figcaption { margin-top: .6rem; font-size: 1.0625rem; }
 /* Event lists: month heads, then each row's date, title, and link */
 .event-month + .event-month { margin-top: 2.5rem; }
 .event-month h3, .event-month h4 { margin-bottom: .8rem; }
-.holiday > h3 { margin-bottom: 1.25rem; }
+.holiday > h3 { margin-bottom: .8rem; }
 .event-when { font-weight: 600; }
 .event-time { font-weight: 400; }
 .event-time::before { content: ", "; }
 .event-title { font-size: 1.1875em; line-height: 1.35; margin-top: .2em; }
 .event-text { margin-top: .4em; max-width: 30em; }
 .event .text-link { min-height: 48px; }
-@media (min-width: 1100px) { .event-columns .event-list { columns: 2; column-gap: var(--gap); } .event-columns .event-month { break-inside: avoid; } }
+/* Every event list runs in the calendar's two columns from 1100 px up (D12); a month
+   may run on into the second column, but a row and its month's head never split. */
+@media (min-width: 1100px) {
+  .event-list:not(.compact) { columns: 2; column-gap: var(--gap); }
+  .event-list:not(.compact) .event { break-inside: avoid; }
+  .event-month :is(h3, h4) { break-after: avoid; }
+}
 
 /* Hours, address, and prices set large */
 .hours-big { font-family: var(--display); font-style: normal; font-size: clamp(1.75rem, 3.4vw, 3.25rem); line-height: 1.1; color: var(--fg); }
 .big-prices th[scope="row"], .big-prices td { font-size: 1.1875rem; padding-block: .85rem; }
 .num-col { text-align: right !important; }
 
-/* Smaller big heads where a page lists many (exhibits), still fitted to the grid */
-.big-m { font-size: min(var(--cap-m, 4.5rem), calc(100cqi / var(--w, 6))); }
+/* The mid cap: heads that would take three or more lines at 1440, heads over working
+   content, and page titles that take more than one line (src/lib/fit.ts) */
+.big-m { font-size: min(var(--cap-m, 4.5rem), calc(100cqi / var(--fw))); }
 @media (min-width: 700px) { .big-m { --cap-m: 6rem; } }
 @media (min-width: 1100px) { .big-m { --cap-m: 7.5rem; } }
 .machine-row { display: grid; gap: 2rem var(--gap); }
@@ -509,9 +528,10 @@ figcaption { margin-top: .6rem; font-size: 1.0625rem; }
      dense placement puts the words beside it on the same row */
   .grid { grid-auto-flow: row dense; }
   .hero-photo  { grid-column: 1 / 9; }
-  .hero-note   { grid-column: 9 / 13; align-self: end; }
+  /* the words start at the photo's top edge, so they share the first screen (D1, D2) */
+  .hero-note   { grid-column: 9 / 13; align-self: start; }
   .head-photo  { grid-column: 1 / 9; }
-  .head-note.beside { grid-column: 9 / 13; align-self: end; }
+  .head-note.beside { grid-column: 9 / 13; align-self: start; }
   .head-note.below  { grid-column: 1 / 9; }
 
   .c-1-6  { grid-column: 1 / 7; }  .c-7-12 { grid-column: 7 / 13; }

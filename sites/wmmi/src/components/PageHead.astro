@@ -2,26 +2,44 @@
 // An inner page's first bay, on black like the home page's: the page's own heading
 // in big Marcellus SC across the grid, then either the photo in columns 1 to 8 with
 // the words in 9 to 12 (on phones the photo first), or the words on the measure.
-// Its beam is always in place; it never moves. It is not a labeled region: the
-// h1 names the page, and a section further down may share its words.
+// The words start at the photo's top edge, so the lede and the first button share
+// the first screen with the title. Its beam is always in place; it never moves. It
+// is not a labeled region: the h1 names the page, and a section further down may
+// share its words. The title's cap comes from src/lib/fit.ts: big when it sets in
+// one line at 1440, else mid, and one cap for every page of a kind.
 import Bay from './Bay.astro';
 import Big from './Big.astro';
 import Pic from './Pic.astro';
 import { line } from '../lib/text';
-import type { Page } from '../lib/pages';
-interface Props { p: Page; where: string }
-const { p, where } = Astro.props;
+import { resolve } from '../lib/links';
+import { address } from '../lib/route';
+import { page, type Page } from '../lib/pages';
+import { titleSize, KINDS, type Size } from '../lib/fit';
+interface Props { p: Page; where: string; name: string }
+const { p, where, name } = Astro.props;
 const has = !!p.photo;
+const here = address(Astro.url.pathname);
+const go = (h: string) => resolve(h, `${where}: buttons and links`, here);
+const kin = Object.values(KINDS).find((k) => k.includes(name));
+// The page's first action comes right after its first paragraph, so it shares the
+// first screen with the title (D1): the lede, then a form's note ("The form opens on
+// wmmi.org."), then the buttons, then any other paragraphs.
+const FORM_NOTE = /^The (sign-up )?form opens on /;
+const lede = p.lede ?? [];
+const first = p.buttons?.length ? [...lede.slice(0, 1), ...lede.slice(1).filter((t) => FORM_NOTE.test(t))] : lede;
+const rest = p.buttons?.length ? lede.slice(1).filter((t) => !FORM_NOTE.test(t)) : [];
+const size: Size = kin ? (kin.every((k) => titleSize(page(k).heading) === 'big') ? 'big' : 'mid') : titleSize(p.heading);
 ---
 <Bay ground="black" class:list={['page-head', has && 'with-photo']}>
-  <Big text={p.heading} level={1} id="page-title" />
+  <Big text={p.heading} level={1} id="page-title" size={size} />
   {has && <Pic figure="head-photo" src={p.photo!} alt={p.photoAlt ?? ''} priority pos={p.pos} sizes="(min-width: 1440px) 824px, (min-width: 1100px) 57vw, 100vw" />}
   {(p.lede?.length || p.buttons?.length || p.links?.length || Astro.slots.has('default')) && (
     <div class:list={['head-note', has ? 'beside' : 'below']}>
-      {p.lede?.map((t, i) => <p class:list={[i === 0 && !has && 'lede']} set:html={line(t, `${where}: lede`)} />)}
+      {first.map((t, i) => <p class:list={[i === 0 && !has && 'lede']} set:html={line(t, `${where}: lede`)} />)}
       <slot />
-      {p.buttons?.length && <p class="cta btns">{p.buttons.map((b, i) => <a class:list={['btn', i === 0 ? 'btn-act' : 'btn-line']} href={b.href}>{b.label}</a>)}</p>}
-      {p.links?.length && <p class="links">{p.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>}
+      {p.buttons?.length && <p class="cta btns">{p.buttons.map((b, i) => <a class:list={['btn', i === 0 ? 'btn-act' : 'btn-line']} href={go(b.href)}>{b.label}</a>)}</p>}
+      {rest.map((t) => <p set:html={line(t, `${where}: lede`)} />)}
+      {p.links?.length && <p class="links">{p.links.map((l) => <a href={go(l.href)}>{l.label}</a>)}</p>}
     </div>
   )}
 </Bay>

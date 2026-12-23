@@ -9,19 +9,21 @@ import Big from './Big.astro';
 import Pic from './Pic.astro';
 import { home, site, DONATE } from '../lib/site';
 import { line } from '../lib/text';
+import { resolve } from '../lib/links';
+const go = (h: string, w: string) => resolve(h, `home.json: ${w}`, '/');
 const { hero, exhibits: ex, education: ed, campus, support } = home;
 ---
 <Bay ground="black" class="hero" labelledby="h1">
   <h1 id="h1">{hero.headline}</h1>
-  <Pic figure="hero-photo" src={hero.photo} alt={hero.photoAlt} priority sizes="(min-width: 1440px) 824px, (min-width: 1100px) 57vw, 100vw" pos="50% 40%" />
+  <Pic figure="hero-photo" src={hero.photo} alt={hero.photoAlt} priority sizes="(min-width: 1440px) 824px, (min-width: 1100px) 57vw, 100vw" pos="40% 50%" />
   <div class="hero-note">
     <p set:html={line(hero.text, 'home.json: hero.text')} />
-    <p class="links">{hero.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
+    <p class="links">{hero.links.map((l) => <a href={go(l.href, 'hero.links')}>{l.label}</a>)}</p>
   </div>
 </Bay>
 
 <Bay ground="cream" moves id="exhibits" labelledby="h-exhibits">
-  <Big text={ex.heading} id="h-exhibits" />
+  <Big text={ex.heading} id="h-exhibits" keep />
   <Pic figure="ph ph-wide" src={ex.photo} alt={ex.photoAlt} sizes="(min-width: 1440px) 1248px, 92vw" pos="50% 58%" />
   <div class="corliss sub">
     <h3 class="c-1-5">{ex.corlissHeading}</h3>
@@ -30,23 +32,23 @@ const { hero, exhibits: ex, education: ed, campus, support } = home;
   <Pic figure="ph ph-43 c-1-6" src={ex.glowPhoto} alt={ex.glowAlt} sizes="(min-width: 1440px) 612px, (min-width: 1100px) 43vw, 92vw" />
   <ul class="c-7-12 self-center stack exhibit-list">
     {ex.items.map((i) => <li class="block"><h3>{i.heading}</h3><p set:html={line(i.text, 'home.json: exhibits.items')} /></li>)}
-    <li><a class="text-link" href={ex.link.href}>{ex.link.label}</a></li>
+    <li><a class="text-link" href={go(ex.link.href, 'exhibits.link')}>{ex.link.label}</a></li>
   </ul>
 </Bay>
 
 <Bay ground="maroon" moves id="education" labelledby="h-education">
-  <Big text={ed.heading} id="h-education" />
+  <Big text={ed.heading} id="h-education" keep />
   <Pic figure="ph c-1-7" src={ed.photo} alt={ed.photoAlt} sizes="(min-width: 1440px) 715px, (min-width: 1100px) 50vw, 92vw" />
   <div class="c-8-12 self-center block m-1-9">
     <h3>{ed.subheading}</h3>
     {ed.text.map((t) => <p set:html={line(t, 'home.json: education.text')} />)}
-    <p class="cta"><a class="btn btn-act" href={ed.button.href}>{ed.button.label}</a></p>
-    <p class="links">{ed.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
+    <p class="cta"><a class="btn btn-act" href={go(ed.button.href, 'education.button')}>{ed.button.label}</a></p>
+    <p class="links">{ed.links.map((l) => <a href={go(l.href, 'education.links')}>{l.label}</a>)}</p>
   </div>
 </Bay>
 
 <Bay ground="white" moves id="campus" labelledby="h-campus">
-  <Big text={campus.heading} id="h-campus" />
+  <Big text={campus.heading} id="h-campus" keep />
   <Pic figure="ph ph-169 c-1-8" src={campus.millPhoto} alt={campus.millAlt} sizes="(min-width: 1440px) 824px, (min-width: 1100px) 57vw, 92vw" />
   <div class="c-9-12 self-end block m-1-9">
     <h3>{campus.millHeading}</h3>
@@ -61,7 +63,7 @@ const { hero, exhibits: ex, education: ed, campus, support } = home;
 </Bay>
 
 <Bay ground="deep" moves id="support" labelledby="h-support">
-  <Big text={support.heading} id="h-support" />
+  <Big text={support.heading} id="h-support" keep />
   <Pic figure="ph ph-43 c-1-6" src={support.photo} alt={support.photoAlt} sizes="(min-width: 1440px) 612px, (min-width: 1100px) 43vw, 92vw" />
   <div class="c-7-12 self-center m-1-9">
     <p class="lede" set:html={line(support.text, 'home.json: support.text')} />
@@ -69,7 +71,7 @@ const { hero, exhibits: ex, education: ed, campus, support } = home;
     <div class="split support-pair">
       {[support.member, support.volunteer].map((s) => (
         <div class="block">
-          <h3><a class="text-link" href={s.href}>{s.heading}</a></h3>
+          <h3><a class="text-link" href={go(s.href, 'support')}>{s.heading}</a></h3>
           <p set:html={line(s.text, 'home.json: support')} />
         </div>
       ))}

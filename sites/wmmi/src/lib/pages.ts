@@ -6,7 +6,7 @@ export interface Link { label: string; href: string }
 export interface Row { label: string; value: string }
 export interface Block { heading?: string; text?: string[]; items?: string[]; rows?: Row[]; link?: Link; photo?: string; photoAlt?: string }
 export interface Section {
-  heading: string; id?: string; lede?: string[]; photo?: string; photoAlt?: string; pos?: string;
+  heading: string; id?: string; lead?: string; lede?: string[]; photo?: string; photoAlt?: string; pos?: string;
   items?: string[]; blocks?: Block[]; links?: (Link & { text?: string })[]; buttons?: Link[]; note?: string;
 }
 export interface Page {

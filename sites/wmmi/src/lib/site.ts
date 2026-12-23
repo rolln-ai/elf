@@ -3,7 +3,7 @@
 // footer's legal text (src/lib/legal.ts) stops the build instead of publishing.
 import site from '../content/settings/site.json' with { type: 'json' };
 import home from '../content/settings/home.json' with { type: 'json' };
-import { pageLink } from './links.ts';
+import { pageLink, approvedUrl } from './links.ts';
 import { NAME, STREET, CITY, PHONE } from './legal.ts';
 export { site, home };
 
@@ -11,6 +11,7 @@ export { site, home };
 export const indexable = process.env.INDEXABLE === '1';
 
 for (const [k, v] of Object.entries(site.links)) if (!pageLink(v)) throw new Error(`site.json: links.${k} (${v}) is not an address the site may link to (src/lib/links.ts).`);
+if (!approvedUrl(site.address.map, ['map'])) throw new Error(`site.json: address.map (${site.address.map}) must be a Google Maps address (src/lib/link-hosts.json, map).`);
 const city = `${site.address.city}, ${site.address.region} ${site.address.zip}`;
 if (site.name !== NAME || site.address.street !== STREET || city !== CITY || site.phone !== PHONE) throw new Error(`site.json: the name, address, and phone must read "${NAME}", "${STREET}", "${CITY}", and "${PHONE}", as WMMI's footer gives them (src/lib/legal.ts).`);
 

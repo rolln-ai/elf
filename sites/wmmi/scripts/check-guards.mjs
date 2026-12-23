@@ -71,8 +71,8 @@ assert.throws(() => line('[x](mailto:info@wmmi.org?bcc=x@evil.example)', 'test')
 assert.throws(() => line('[x](/plan-your-visit)', 'test'), /is not allowed/, 'a folder is written with its slash');
 assert.equal(line('[Plan your visit](/plan-your-visit/)', 'test'), '<a href="/plan-your-visit/">Plan your visit</a>');
 assert.equal(line('[x"><script>](/)', 'test'), '<a href="/">x&quot;&gt;&lt;script&gt;</a>');
-assert.equal(line('Call (719) 488-0880.', 'test'), 'Call <a class="tel" href="tel:+17194880880">(719) 488-0880</a>.');
-assert.equal(line('Call 719-488-0880.', 'test'), 'Call <a class="tel" href="tel:+17194880880">719-488-0880</a>.');
+assert.equal(line('Call {phone}.', 'test'), 'Call <a class="tel" href="tel:+17194880880">(719) 488-0880</a>.', 'the phone fills in from the setting');
+assert.throws(() => line('Call 719-488-0880.', 'test'), /Write \{phone\}/, 'the museum\'s number written by hand stops the build (S8)');
 assert.equal(line('Call (303) 555-0100.', 'test'), 'Call <span class="num">(303) 555-0100</span>.', 'another number is never dialed');
 assert.equal(line('Email info@wmmi.org today', 'test'), 'Email <a class="mail" href="mailto:info@wmmi.org">info@wmmi.org</a> today');
 assert.equal(line('Email someone@evil.example', 'test'), 'Email someone@evil.example');

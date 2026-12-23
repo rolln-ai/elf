@@ -1,5 +1,5 @@
 {
-  "_about": "Every outside address this site may link to. src/lib/links.ts reads it, and the build stops on anything else. To allow a new host, add it here in a reviewed commit. \"donatePage\" is where every Donate button goes: the site's own Donate page, which puts the FareHarbor donation item first. \"fareharborItems\" lists the FareHarbor items the site links to by number; the storefront itself (fareharbor.com/wmmi with no item) and any FareHarbor embed script are refused. \"refused\" lists hosts and paths the site never links: the Bloomerang hosted form (its address carries an API key), and the gift shop's file:/// path on a staff computer. \"http\" lists the only plain http addresses allowed, each exact, because the museum's own pages give no https form. \"wmmiPages\" lists WMMI's live pages this preview links to instead of copying (forms and file downloads): at cutover each one needs a new home (HANDOFF.md, Cutover). \"open\" lists hosts by group; any https page on them may be linked.",
+  "_about": "Every outside address this site may link to. src/lib/links.ts reads it, and the build stops on anything else. To allow a new host, add it here in a reviewed commit. \"donatePage\" is where every Donate button goes: the site's own Donate page, which puts the FareHarbor donation item first. \"fareharborItems\" lists the FareHarbor items the site links to by number; the storefront itself (fareharbor.com/wmmi with no item) and any FareHarbor embed script are refused. \"refused\" lists hosts and paths the site never links: the Bloomerang hosted form (its address carries an API key), and the gift shop's file:/// path on a staff computer. \"http\" lists the only plain http addresses allowed, each exact, because the museum's own pages give no https form. \"wmmiPages\" lists WMMI's live pages this preview links to instead of copying (forms and file downloads): at cutover each one needs a new home (HANDOFF.md, Cutover). \"open\" lists hosts by group; any https page on them may be linked. \"pins\" ties each outside action to its one reviewed destination (security review S2): a FareHarbor item, matched by number with only the listed query options (full-items=yes, then flow=no or a flow number), or one exact address. Every key in site.json's links must have a pin, and the build stops when a setting points anywhere else, even another item on the same host. Page words never write a FareHarbor or Emma address: they write site:<key> (site:tickets), which fills in from the pinned setting, so the mailing list lives in one place. A wmmi.org page may be linked only from this site's page at the same path (each form links to its own page on wmmi.org), and a wmmi.org file only from the Archives page; a cutover build (INDEXABLE=1) refuses both until each has a new home.",
   "donatePage": "/get-involved/donations.html",
   "donateOnline": "https://fareharbor.com/wmmi/items/169719/",
   "fareharborItems": [
@@ -12,6 +12,51 @@
     "213075",
     "489803"
   ],
+  "pins": {
+    "tickets": {
+      "fareharbor": "77485"
+    },
+    "donateOnline": {
+      "fareharbor": "169719"
+    },
+    "membership": {
+      "fareharbor": "77488"
+    },
+    "reynoldsTour": {
+      "fareharbor": "477325"
+    },
+    "homeschool": {
+      "fareharbor": "116855"
+    },
+    "steamCamp": {
+      "fareharbor": "582770"
+    },
+    "lecture": {
+      "fareharbor": "213075"
+    },
+    "pumpkinPatch": {
+      "fareharbor": "489803"
+    },
+    "newsletter": {
+      "exact": "https://signup.e2ma.net/signup/1986604/1923180"
+    },
+    "catalogue": {
+      "exact": "http://opac.libraryworld.com/"
+    },
+    "facebook": {
+      "host": "www.facebook.com"
+    },
+    "instagram": {
+      "host": "instagram.com"
+    },
+    "x": {
+      "host": "twitter.com"
+    },
+    "linkedin": {
+      "host": "www.linkedin.com"
+    }
+  },
+  "archivesPage": "/research/archives-guides-collections-listings.html",
   "refused": [
     "crm.bloomerang.co",
     "bloomerang.co",

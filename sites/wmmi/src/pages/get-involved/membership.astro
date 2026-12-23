@@ -7,11 +7,14 @@ import Big from '../../components/Big.astro';
 import involved from '../../content/settings/involved.json' with { type: 'json' };
 import { site } from '../../lib/site';
 import { plain } from '../../lib/text';
+import { resolve } from '../../lib/links';
+const W = 'involved.json: membership';
+const here = '/get-involved/membership.html';
 const m = involved.membership;
 ---
 <Inner name="membership" card="support" start={1}>
   <Bay ground="cream" moves id="levels" labelledby="h-levels" slot="before">
-    <Big text={m.heading} id="h-levels" />
+    <Big text={m.heading} id="h-levels" working />
     <ul class="levels c-1-12">
       {m.levels.map((l) => (
         <li class="level">
@@ -21,6 +24,6 @@ const m = involved.membership;
       ))}
     </ul>
     <p class="c-1-8 note" set:html={plain(m.note, 'involved.json')} />
-    <p class="c-1-12 cta btns"><a class="btn btn-act" href={site.links.membership}>{m.button}</a>{m.apps.map((a) => <a class="btn btn-line-fg" href={a.href}>{a.label}</a>)}</p>
+    <p class="c-1-12 cta btns"><a class="btn btn-act" href={site.links.membership}>{m.button}</a>{m.apps.map((a) => <a class="btn btn-line-fg" href={resolve(a.href, `${W}.apps`, here)}>{a.label}</a>)}</p>
   </Bay>
 </Inner>

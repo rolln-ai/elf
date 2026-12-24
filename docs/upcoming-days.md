@@ -30,6 +30,7 @@ Each line comes from the organization's own site, and every URL loaded (HTTP 200
 | Bridge House | Boulder | https://boulderbridgehouse.org/ | Serves people experiencing homelessness and connects them to housing and employment (/about/). |
 | Emergency Family Assistance Association (EFAA) | Boulder | https://www.efaa.org/ | "We ensure our community has access to food, housing, and other resources to move toward financial stability and resilience" (home page). — **started Dec 3, 2026 (Day 3 restart)** |
 | Meals on Wheels Boulder | Boulder | https://mowboulder.org/ | Delivers "fresh, nutritious meals and a daily well-being check to Boulder residents regardless of age or income" (home page). **Started Dec 13, 2026 (Day 13)** |
+| Colorado Therapeutic Riding Center | Longmont (Boulder County) | https://ctrcinc.org/ | "The Mission of the Colorado Therapeutic Riding Center is to change the lives of people with disabilities by promoting their physical, psychological and social well being through equine assisted activities" (home page). **Started Dec 24, 2026 (Day 24)** |
 
 ## Colorado Springs
 

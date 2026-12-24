@@ -17,7 +17,7 @@ Every section uses a single solid field from CTRC's brand palette, with one colo
 | Role | Foreground | Background | Ratio | Standard |
 | --- | --- | --- | --- | --- |
 | First-screen display heading and nav | CTRC Blue `#105378` | Warm Paper `#FAF9F5` | 7.88:1 | AAA |
-| First-screen body and address | Ink `#1D252C` | Warm Paper `#FAF9F5` | 14.74:1 | AAA |
+| First-screen body and address | Ink `#1D252C` | Warm Paper `#FAF9F5` | 14.73:1 | AAA |
 | Primary solid button (Header, Hero, Volunteer) | White `#FFFFFF` | CTRC Blue `#105378` | 8.30:1 | AAA |
 | Header Volunteer outline control | CTRC Blue `#105378` | Warm Paper `#FAF9F5` | 7.88:1 | AAA |
 | Programs headings and copy | White `#FFFFFF` | CTRC Blue `#105378` | 8.30:1 | AAA |
@@ -33,12 +33,12 @@ Every section uses a single solid field from CTRC's brand palette, with one colo
 | Sanctuary accent links | Sky Blue `#6EC1E4` | Deep Blue `#0A3650` | 6.29:1 | AA |
 | Sanctuary primary button ("Meet the Herd") | Ink `#1D252C` | Sky Blue `#6EC1E4` | 7.69:1 | AAA |
 | Footer headings | Meadow Green `#A0CE4E` | Charcoal `#282A2B` | 7.85:1 | AAA |
-| Footer links and address | White `#FFFFFF` / Ice Tint `#E3F2FA` | Charcoal `#282A2B` | 14.37:1 / 12.56:1 | AAA |
+| Footer links and address | White `#FFFFFF` / Ice Tint `#E3F2FA` | Charcoal `#282A2B` | 14.42:1 / 12.60:1 | AAA |
 
 ## Layout and 12-column grid
 
 - Every section aligns to one shared 1320 px container and 12-column grid with matching outer gutters across 1440, 1280, 1024, 768, and 390 px viewports.
-- **First-screen framing math:** `abigail-riding-1.jpg` is 1500x1200 (5:4), and its three smiling faces span from 6% (top of Abigail's helmet) to 70% (bottom of the right volunteer's chin), which is 765 px vertically across 1500 px wide. Placed alone across a 1440 px viewport at 420 px tall, `object-fit: cover` would inevitably slice either Abigail's helmet or a volunteer's face. To keep the edge-to-edge full-bleed top band at both 1440x900 and 1280x720 without cropping a single face, desktop pairs `abigail-riding-1.jpg` (left) beside its exact companion frame from the same ride, `abigail-riding-2.jpg` (right, showing Abigail, her horse, and her full volunteer team). Both photos are cleanly pre-cropped above the lower corner watermarks. On phones (below 768 px), `abigail-riding-1.jpg` runs full-bleed alone at its natural 1500:940 cropped aspect, placing Warm Paper copy cleanly below the image with zero text over faces.
+- **First-screen framing math:** `abigail-riding-1.jpg` is 1500x1200 (5:4), and its three smiling faces span from 6% (top of Abigail's helmet) to 70% (bottom of the right volunteer's chin), which is 765 px vertically across 1500 px wide. Placed alone across a 1440 px viewport at 420 px tall, `object-fit: cover` would inevitably slice either Abigail's helmet or a volunteer's face. To keep the edge-to-edge full-bleed top band at both 1440x900 and 1280x720 without cropping a single face, desktop pairs `abigail-riding-1.jpg` (left) beside its exact companion frame from the same ride, `abigail-riding-2.jpg` (right, showing Abigail, her horse, and her full volunteer team). Both photos are cleanly pre-cropped above the lower corner watermarks. On phones (below 768 px), `abigail-riding-1.jpg` runs full-bleed alone at its natural 1500:1040 cropped aspect, placing Warm Paper copy cleanly below the image with zero text over faces.
 - **No 3-card row or stat strip:** Programs sit as a full-width three-row stride index on CTRC Blue, and gift amounts sit as a three-row ledger on Meadow Green with the mid-level $500 gift highlighted in Deep Blue (following science-led mid-tier framing and concrete impact).
 - **Always-visible top actions:** The sticky header keeps "Give a gift" (solid CTRC Blue button) and "Volunteer" (CTRC Blue outline pill) visible at both desktop and 390 px phone widths without opening a menu, with 48 px minimum tap targets throughout.
 

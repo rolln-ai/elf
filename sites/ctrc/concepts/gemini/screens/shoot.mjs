@@ -65,8 +65,8 @@ async function scrollAndReturn(page) {
   });
 }
 
-async function runChecks(page, label) {
-  const report = await page.evaluate(() => {
+async function runChecks(page, label, { checkAllImages = false } = {}) {
+  const report = await page.evaluate((allImgs) => {
     const overflow = document.documentElement.scrollWidth > window.innerWidth;
     const h1 = document.querySelector('h1');
     const h1Rect = h1 ? h1.getBoundingClientRect() : null;
@@ -76,7 +76,8 @@ async function runChecks(page, label) {
       const r = a.getBoundingClientRect();
       return { text: a.textContent.trim(), width: Math.round(r.width), height: Math.round(r.height), visible: r.width > 0 && r.height > 0 && r.right <= window.innerWidth };
     });
-    const brokenImgs = Array.from(document.images).filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.getAttribute('src'));
+    const imgsToCheck = Array.from(document.images).filter((i) => allImgs || i.loading !== 'lazy');
+    const brokenImgs = imgsToCheck.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.getAttribute('src'));
     const mainText = (document.querySelector('header')?.innerText || '') + ' ' + (document.querySelector('main')?.innerText || '');
     const wordCount = mainText.trim().split(/\s+/).filter(Boolean).length;
     return {
@@ -90,7 +91,7 @@ async function runChecks(page, label) {
       brokenImgs,
       wordCount,
     };
-  });
+  }, checkAllImages);
   console.log(`[${label}]`, JSON.stringify(report));
   if (report.overflow) {
     throw new Error(`Horizontal overflow detected at ${label}: scrollWidth=${report.scrollWidth} > innerWidth=${report.innerWidth}`);
@@ -120,7 +121,7 @@ async function main() {
     await pageDeskFull.goto(url, { waitUntil: 'networkidle' });
     await pageDeskFull.evaluate(() => document.fonts.ready);
     await scrollAndReturn(pageDeskFull);
-    await runChecks(pageDeskFull, 'desktop-full-1440');
+    await runChecks(pageDeskFull, 'desktop-full-1440', { checkAllImages: true });
     await pageDeskFull.screenshot({ path: path.join(screensDir, 'desktop-full.png'), fullPage: true });
     await ctxDeskFull.close();
 
@@ -140,7 +141,7 @@ async function main() {
     await pageMobFull.goto(url, { waitUntil: 'networkidle' });
     await pageMobFull.evaluate(() => document.fonts.ready);
     await scrollAndReturn(pageMobFull);
-    await runChecks(pageMobFull, 'mobile-full-390');
+    await runChecks(pageMobFull, 'mobile-full-390', { checkAllImages: true });
     await pageMobFull.screenshot({ path: path.join(screensDir, 'mobile-full.png'), fullPage: true });
     await ctxMobFull.close();
 

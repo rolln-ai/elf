@@ -1,6 +1,6 @@
 # Redirect check: Colorado Therapeutic Riding Center
 
-- **Date:** 2026-12-24T19:54:38.983Z
+- **Date:** 2026-12-24T20:22:09.744Z
 - **Checked host:** https://ctrc.elf.rolln.ai
 - **Total old paths checked:** 190
 - **200 kept:** 36

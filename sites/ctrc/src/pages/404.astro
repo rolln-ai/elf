@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import site from '../content/site.json';
+---
+<Base
+  title="Page Not Found"
+  description="The page you requested could not be found on the Colorado Therapeutic Riding Center website."
+  noCanonical={true}
+>
+  <PageHero
+    title="Page not found"
+    lede="That address is not on this site. Try one of the main paths below or call CTRC at (303) 652-9131."
+    ctaLabel="Back to Home"
+    ctaHref="/"
+    ctaStyle="gift"
+    secondaryLabel="Contact Us"
+    secondaryHref="/contact/"
+  />
+
+  <section class="band band-paper" aria-labelledby="not-found-links">
+    <div class="wrap grid">
+      <div class="prose-block">
+        <h2 id="not-found-links">Start from a main page</h2>
+        <ul>
+          <li><a href="/rider/">Become a Participant</a></li>
+          <li><a href="/become-a-volunteer/">Become a Volunteer</a></li>
+          <li><a href="/becomeasupporter/">Ways to Give</a> or <a href={site.links.donate}>Donate online</a></li>
+          <li><a href="/meettheherd/">Meet the Herd</a> and <a href="/retired-horse-sanctuary/">Retired Horse Sanctuary</a></li>
+          <li><a href="/stories-from-the-saddle/">Stories from the Saddle</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

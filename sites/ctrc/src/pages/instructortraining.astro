@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import site from '../content/site.json';
+---
+<Base
+  title="Instructor-in-Training"
+  description="Prepare for PATH International Certified Therapeutic Riding Instructor (CTRI) certification with mentoring and practical teaching hours at CTRC."
+  canonicalPath="/instructortraining/"
+  currentPath="/instructortraining/"
+>
+  <PageHero
+    title="Instructor-in-Training"
+    lede="CTRC offers mentored instructor training adaptable to your timeline to help you prepare for PATH International CTRI certification or professional development."
+    ctaLabel="Instructor Application"
+    ctaHref={site.links.instructorApply}
+    ctaStyle="gift"
+    secondaryLabel="Careers at CTRC"
+    secondaryHref="/careers/"
+    photo="/photos/ray-riding.webp"
+    photoAlt="Youth Rider of the Year Ray smiles with arms stretched wide on a pinto horse outdoors."
+    photoWidth={1200}
+    photoHeight={1369}
+    portrait={true}
+  />
+
+  <section class="band band-paper" aria-labelledby="iit-req">
+    <div class="wrap grid">
+      <div class="prose-block">
+        <h2 id="iit-req">Requirements and process</h2>
+        <p>No previous teaching experience is required. Candidates must be 18 or older, able to commit to a regular training schedule, familiar with the PATH Intl. CTRI application, and complete 20 volunteer hours as a CTRC sidewalker or horse leader (30 horse-leader hours and 25 sidewalker hours preferred, plus current first aid and CPR before CTRI submission).</p>
+        <p>Complete the online <a href={site.links.instructorApply}>Instructor-in-Training application</a> on JotForm to schedule an interview. Questions? Call Jessica Arts at <a href={site.phoneHref}>{site.phone}</a>.</p>
+      </div>
+      <aside class="aside-box">
+        <h3>Program fees</h3>
+        <ul>
+          <li>$50 non-refundable application fee</li>
+          <li>$50/week Classic riding lessons</li>
+          <li>$35/class teaching hours</li>
+          <li>$75 video portion</li>
+          <li>$500 educational components</li>
+          <li><strong>$1,700 All-In Bundle</strong> (10% savings; payment plans available with approval)</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</Base>

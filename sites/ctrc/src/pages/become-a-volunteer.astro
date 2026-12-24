@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import site from '../content/site.json';
+import events from '../content/events.json';
+---
+<Base
+  title="Become a Volunteer"
+  description="Volunteer as a sidewalker, horse leader, Barn Buddy, or farm helper at Colorado Therapeutic Riding Center in Longmont, Colorado. Training provided."
+  canonicalPath="/become-a-volunteer/"
+  currentPath="/become-a-volunteer/"
+>
+  <PageHero
+    title="Become a Volunteer"
+    lede="Volunteers are the heart and soul of CTRC’s programs. Over 1,000 volunteers a year support riders in weekly lessons, care for horses, and tend the 39-acre farm."
+    ctaLabel="Volunteer Application"
+    ctaHref={site.links.volunteerApply}
+    ctaStyle="gift"
+    ctaIcon="arrow"
+    secondaryLabel="Volunteer Opportunities"
+    secondaryHref="/volunteeropportunities/"
+    photo="/photos/sarah-magic-smile.webp"
+    photoAlt="Volunteer Sarah smiles in a CTRC shirt while holding red dun Quarter Horse Magic by the pasture."
+    photoWidth={1080}
+    photoHeight={1350}
+    portrait={true}
+  />
+
+  <section class="band band-paper" aria-labelledby="vol-steps">
+    <div class="wrap grid">
+      <div class="prose-block">
+        <h2 id="vol-steps">How to get started</h2>
+        <p>Individuals ages 14 to 15 with prior horse experience, or anyone age 16 and older without horse experience, are welcome to apply. CTRC provides all the training you need, both inside and outside the arena.</p>
+        <ol>
+          <li><strong>Submit a Volunteer Application:</strong> Create your account on <a href={site.links.volunteerApply}>CTRC’s NeonCRM volunteer form</a>.</li>
+          <li><strong>Complete a Background Screening (ages 18+):</strong> Complete screening with <a href={site.links.backgroundCheck}>Sterling Volunteers</a> (~$15, valid for one year; project groups and court-mandated volunteers are exempt).</li>
+          <li><strong>Attend New Volunteer Orientation &amp; Sidewalker Training:</strong> Required before working directly with horses and riders; Horse Leader Clinics follow after sidewalker training.</li>
+        </ol>
+        <h3>Volunteering guidelines</h3>
+        <ul>
+          <li>Lesson volunteers commit to at least one class (two hours) per week on the same day and time, or join the substitute volunteer list.</li>
+          <li>Arena roles involve walking and light jogging in sand footing. Office administration or barn care are alternatives if you prefer a different physical pace.</li>
+          <li>CTRC cannot accept applicants arrested for or convicted of crimes against persons or animals.</li>
+        </ul>
+      </div>
+      <aside class="aside-box">
+        <h3>Volunteer Coordinator</h3>
+        <p>Questions about training dates, roles, or scheduling a site visit?</p>
+        <ul>
+          <li><strong>Phone:</strong> <a href={site.phoneHref}>{site.phone}</a>, ext. 4</li>
+          <li><strong>Email:</strong> <a href={`mailto:${site.emails.volunteer}`}>{site.emails.volunteer}</a></li>
+          <li><strong>Current volunteers:</strong> <a href={site.links.volunteerPortal}>Volunteer Portal Login</a></li>
+          <li><strong>FAQs:</strong> <a href="/volunteer-faqs/">Volunteer FAQs</a></li>
+        </ul>
+        <a href={site.links.volunteerApply} class="button">Apply to Volunteer</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band band-ice" aria-labelledby="training-dates">
+    <div class="wrap grid">
+      <h2 id="training-dates" style="grid-column: 1 / -1;">Upcoming training dates</h2>
+      <ul class="ruled-list">
+        {events.trainings.map((t) => (
+          <li data-until={t.until}>
+            <span class="ruled-label">{t.dateLabel}<br />{t.time}</span>
+            <span class="ruled-body">
+              <strong>{t.title}</strong>
+              <p>{t.details} RSVP: <a href={site.phoneHref}>{site.phone}</a> (ext. 4) or <a href={`mailto:${site.emails.volunteer}`}>{site.emails.volunteer}</a>.</p>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p class="prose-block" data-events-empty hidden style="margin-top: 24px;">
+        Email <a href={`mailto:${site.emails.volunteer}`}>{site.emails.volunteer}</a> or call <a href={site.phoneHref}>{site.phone}</a> (ext. 4) for upcoming New Volunteer Orientation and Horse Leader Clinic dates.
+      </p>
+    </div>
+  </section>
+</Base>

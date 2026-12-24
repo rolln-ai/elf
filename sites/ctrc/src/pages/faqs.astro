@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import site from '../content/site.json';
+---
+<Base
+  title="Participant FAQs"
+  description="Answers to common questions about ages, weight limits, weekly fees, insurance, appointments, and programs at Colorado Therapeutic Riding Center."
+  canonicalPath="/faqs/"
+  currentPath="/faqs/"
+>
+  <PageHero
+    title="Participant FAQs"
+    lede="Answers to the questions families, riders, and caregivers ask most often before starting at CTRC."
+    ctaLabel="Become a Participant"
+    ctaHref="/rider/"
+    ctaStyle="outline"
+    secondaryLabel={`Call ${site.phone}`}
+    secondaryHref={site.phoneHref}
+    photo="/photos/dakota-riding-1.webp"
+    photoAlt="Dakota smiles on a spotted horse surrounded by three smiling volunteers outside the barn."
+    photoWidth={1400}
+    photoHeight={1120}
+  />
+
+  <section class="band band-paper" aria-labelledby="faq-list">
+    <div class="wrap grid">
+      <h2 id="faq-list" style="grid-column: 1 / -1;">Common questions</h2>
+      <ul class="ruled-list">
+        <li>
+          <span class="ruled-label">How do I become a participant?</span>
+          <span class="ruled-body">Start with the online <a href={site.links.participantApply}>Participant Application</a> and review the four-step intake process on <a href="/rider/">Become a Participant</a>. Participants must be at least 2½ years old for Equine Assisted Therapy and at least 4 years old for Therapeutic Horsemanship, with no maximum age.</span>
+        </li>
+        <li>
+          <span class="ruled-label">Therapeutic Horsemanship vs. Equine Assisted Therapy</span>
+          <span class="ruled-body">Therapeutic Horsemanship is taught by a PATH Intl. Certified Therapeutic Riding Instructor in group or private lessons focused on horsemanship and life skills. Equine Assisted Therapy (hippotherapy) is one-on-one clinical therapy led by a licensed PT, OT, or Speech-Language Pathologist credentialed by AHA and PATH Intl.</span>
+        </li>
+        <li>
+          <span class="ruled-label">Eligibility and weight limit</span>
+          <span class="ruled-body">CTRC follows PATH Intl. safety precautions and maintains a 200 lb weight limit for mounted activities to protect the horses (riders between 180 and 200 lbs ride based on horse availability each session). Unmounted Ground Lessons are open to riders over the mounted limit.</span>
+        </li>
+        <li>
+          <span class="ruled-label">Do I need an appointment to visit?</span>
+          <span class="ruled-body">Yes. Please schedule a visit in advance by calling <a href={site.phoneHref}>{site.phone}</a> so a staff member can escort you safely around the 39-acre campus. All visitors must check in at the main office.</span>
+        </li>
+        <li>
+          <span class="ruled-label">Costs and insurance</span>
+          <span class="ruled-body">Therapeutic Horsemanship is $50 to $60/week; Equine Assisted Therapy is $40/week paid to CTRC plus a separate weekly therapist fee. CTRC does not bill insurance directly, though receipts are provided on request and Flexible Spending Accounts often cover fees.</span>
+        </li>
+        <li>
+          <span class="ruled-label">Classics lessons for family and volunteers</span>
+          <span class="ruled-body">CTRC also offers able-bodied riding lessons in its Classics program for current rider parents, caregivers, and volunteers.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>

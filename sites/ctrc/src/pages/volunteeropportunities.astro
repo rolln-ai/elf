@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import site from '../content/site.json';
+---
+<Base
+  title="Volunteer Opportunities"
+  description="Lesson volunteers (Horse Leaders and Sidewalkers), Barn Team, Turn-in/Turn-out, Muckers, Schooling Team, Office, Events, and Group volunteering at CTRC."
+  canonicalPath="/volunteeropportunities/"
+  currentPath="/volunteeropportunities/"
+>
+  <PageHero
+    title="Volunteer Opportunities"
+    lede="Without volunteers and their dedication, riders simply could not ride. Whatever your skills or horse experience, there is a role for you at CTRC."
+    ctaLabel="Volunteer Application"
+    ctaHref={site.links.volunteerApply}
+    ctaStyle="gift"
+    secondaryLabel="Volunteer FAQs"
+    secondaryHref="/volunteer-faqs/"
+    photo="/photos/volunteer-bonnie.webp"
+    photoAlt="Volunteer Bonnie smiles beside a chestnut horse by the red arena fence in Longmont."
+    photoWidth={1400}
+    photoHeight={1120}
+  />
+
+  <section class="band band-paper" aria-labelledby="roles-h">
+    <div class="wrap grid">
+      <h2 id="roles-h" style="grid-column: 1 / -1;">Ways to volunteer</h2>
+      <ul class="ruled-list">
+        <li>
+          <span class="ruled-label">Lesson Volunteers (Greatest Need)</span>
+          <span class="ruled-body">Serve as a <strong>Horse Leader</strong> (responsible for leading the horse during warm-up, mounting, class, and dismounting) or <strong>Sidewalker</strong> (supporting rider balance, safety, and cues alongside the instructor). Two hours per week for the session, or serve as a substitute.</span>
+        </li>
+        <li>
+          <span class="ruled-label">Office, Events &amp; Groups</span>
+          <span class="ruled-body">Help in the main office with administrative projects, plan fundraisers and special events, or organize a seasonal volunteer group (ages 14+) for outdoor facility projects like painting fences and weeding. Internships for school credit and court-mandated community service hours (ages 18+, daytime facility/office work) are also available.</span>
+        </li>
+        <li>
+          <span class="ruled-label">Turn-in / Turn-out &amp; Mucking</span>
+          <span class="ruled-body">Move 30+ horses between barns and six pastures or clean stalls Monday through Friday (1 to 2 hours per week, training required).</span>
+        </li>
+        <li>
+          <span class="ruled-label">Barn Team (Barn Buddies)</span>
+          <span class="ruled-body">Give an assigned horse weekly grooming, stall care, and extra TLC after volunteering in at least one 10-week session.</span>
+        </li>
+        <li>
+          <span class="ruled-label">Schooling &amp; Training Teams</span>
+          <span class="ruled-body">Advanced equestrians help condition horses through lunging and groundwork (evaluation required), while experienced lesson volunteers help mentor newcomers at orientation trainings.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import site from '../content/site.json';
+---
+<Base
+  title="Equine Assisted Mental Health"
+  description="Equine Assisted Mental Health and Equine Facilitated Psychotherapy at CTRC in partnership with All in Stride, LLC (Angelique Saunders, MA, LPC)."
+  canonicalPath="/equine-assisted-mental-health/"
+  currentPath="/equine-assisted-mental-health/"
+>
+  <PageHero
+    title="Equine Assisted Mental Health"
+    lede="Typical talk therapy is transformed into a hands-on and experiential process with the inclusion of a horse, offered on site with All in Stride, LLC."
+    ctaLabel={`Call All in Stride: ${site.mentalHealthPartner.phone}`}
+    ctaHref={site.mentalHealthPartner.phoneHref}
+    ctaStyle="gift"
+    ctaIcon="phone"
+    secondaryLabel="Keldon’s story"
+    secondaryHref="/2026/11/13/keldons-path-to-empowerment/"
+    photo="/photos/keldon-pasture-hug.webp"
+    photoAlt="Keldon leans warmly against a golden horse in a sunlit paddock at CTRC."
+    photoWidth={1200}
+    photoHeight={1600}
+    portrait={true}
+  />
+
+  <section class="band band-paper" aria-labelledby="eamh-about">
+    <div class="wrap grid">
+      <div class="prose-block">
+        <h2 id="eamh-about">Equine Facilitated Psychotherapy</h2>
+        <p>Equine Assisted Mental Health (EAMH) and Equine Facilitated Psychotherapy (EFP) transform talk therapy into a hands-on, experiential process with horses. Horses serve as a mirror to our emotional state and provide honest, in-the-moment feedback.</p>
+        <p>Unlike people, horses are incapable of judgment and criticism, making them an ideal partner for the therapeutic process. The presence and connection with the horse support emotional regulation, boundary setting, relationships, and healing.</p>
+      </div>
+      <aside class="aside-box">
+        <h3>Contact All in Stride, LLC</h3>
+        <p>Mental health sessions at CTRC are provided directly by <strong>{site.mentalHealthPartner.contact}</strong> at <strong>{site.mentalHealthPartner.name}</strong>.</p>
+        <ul>
+          <li><strong>Phone:</strong> <a href={site.mentalHealthPartner.phoneHref}>{site.mentalHealthPartner.phone}</a></li>
+          <li><strong>Email:</strong> <a href={`mailto:${site.mentalHealthPartner.email}`}>{site.mentalHealthPartner.email}</a></li>
+          <li><strong>Website:</strong> <a href={site.mentalHealthPartner.website}>allinstridecounseling.com</a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</Base>

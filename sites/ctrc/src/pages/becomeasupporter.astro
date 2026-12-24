@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import site from '../content/site.json';
+---
+<Base
+  title="Ways to Give"
+  description="Our lesson fees cover less than 30% of lesson costs. Give online, sponsor a rider or therapy horse, donate wish-list gear, or plan a legacy gift to CTRC."
+  canonicalPath="/becomeasupporter/"
+  currentPath="/becomeasupporter/"
+>
+  <PageHero
+    title="Ways to Give"
+    lede="Our lesson fees cover less than 30% of our lesson costs. All donations to CTRC are tax deductible, and 100% of all donations go directly toward program services."
+    ctaLabel="Give a gift online"
+    ctaHref={site.links.donate}
+    ctaStyle="gift"
+    ctaIcon="heart"
+    secondaryLabel="Be a Horse Hero"
+    secondaryHref="/horsehero/"
+    photo="/photos/lesson-arena-team-1.webp"
+    photoAlt="A rider and sidewalker raise their arms together in celebration inside CTRC’s indoor arena."
+    photoWidth={1200}
+    photoHeight={960}
+  />
+
+  <section class="band band-dark" aria-labelledby="impact-h">
+    <div class="wrap grid">
+      <h2 id="impact-h" style="grid-column: 1 / -1;">Here’s what your gift can do</h2>
+      <ul class="ruled-list">
+        <li><span class="ruled-label">$55</span><span class="ruled-body">Sponsor a therapeutic riding class for one rider.</span></li>
+        <li><span class="ruled-label">$125</span><span class="ruled-body">Support the cost of one set of new shoes for a therapy horse.</span></li>
+        <li><span class="ruled-label">$275</span><span class="ruled-body">Help with routine dental care and vaccinations for the herd.</span></li>
+        <li><span class="ruled-label">$500</span><span class="ruled-body">Help support 5 Equine-Assisted Therapy riders for one week, or cover one month of average care for one therapy horse.</span></li>
+        <li><span class="ruled-label">$1,250</span><span class="ruled-body">Buy 100 bales of grass hay to feed the herd for ten days in the winter.</span></li>
+        <li><span class="ruled-label">$2,750</span><span class="ruled-body">Enable two participants to experience Therapeutic Riding for a 12-week session.</span></li>
+        <li><span class="ruled-label">$6,000</span><span class="ruled-body">Sponsor a CTRC therapeutic riding horse for one year, covering veterinary care, farrier care, feed, and supplements.</span></li>
+      </ul>
+      <div style="grid-column: 1 / -1; margin-top: 32px;" class="line">
+        <a href={site.links.donate} class="button gift">Give a gift <svg class="icon" aria-hidden="true"><use href="#heart" /></svg></a>
+        <a href="/2026-paint-the-pony/" class="link">Paint the Pony annual campaign <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-paper" aria-labelledby="guide-h">
+    <div class="wrap grid">
+      <div class="prose-block">
+        <h2 id="guide-h">Gift giving guide</h2>
+        <ul>
+          <li><strong>Annual Campaign (Paint the Pony):</strong> Unrestricted support for CTRC’s daily programs, riders, and horses. <a href="/2026-paint-the-pony/">Learn about Paint the Pony</a>.</li>
+          <li><strong>Sponsor a Therapy Horse:</strong> Monthly or annual sponsorships dedicated to a specific active or retired horse. <a href="/horsehero/">Be a Horse Hero</a>.</li>
+          <li><strong>In-Kind &amp; Wish List:</strong> Donate riding helmets, horse care items, tack, and farm supplies. <a href="/wishlist/">View the Wish List</a>.</li>
+          <li><strong>Donate a Horse:</strong> CTRC relies 100% on horse donations from our community. <a href="/becomeasupporter/horsedonations/">What we look for in a therapy horse</a>.</li>
+          <li><strong>Legacy &amp; Planned Giving:</strong> Include CTRC in your will, trust, retirement account, life insurance, IRA rollover, or stock gift. <a href="/legacy-giving/">Explore Legacy Giving</a>.</li>
+          <li><strong>Employer Matching &amp; Everyday Rewards:</strong> Ask your employer about matching monetary gifts or volunteer hours. Link your King Soopers card to account code <strong>HM411</strong> via <a href={site.links.kingSoopers}>King Soopers Community Rewards</a>, or shop via <a href={site.links.goodshop}>Goodshop</a> and <a href={site.links.igive}>iGive</a>.</li>
+          <li><strong>Memorial &amp; Honorary Gifts:</strong> Give in memory or honor of a loved one, two-legged or four-legged.</li>
+        </ul>
+      </div>
+      <aside class="aside-box">
+        <h3>Donate by check or ask a question</h3>
+        <p>Mail checks to <strong>CTRC, 11968 Mineral Road, Longmont, CO 80504</strong> (501(c)(3), EIN {site.ein}).</p>
+        <p>For stock gifts, pledges, or sponsorships, email <a href={`mailto:${site.emails.development}`}>{site.emails.development}</a> or call <a href={site.phoneHref}>{site.phone}</a>.</p>
+      </aside>
+    </div>
+  </section>
+</Base>

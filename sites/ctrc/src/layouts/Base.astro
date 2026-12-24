@@ -1,0 +1,240 @@
+---
+import site from '../content/site.json';
+import '../styles/high-five.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  noCanonical?: boolean;
+  currentPath?: string;
+}
+
+const { title, description, canonicalPath, noCanonical = false, currentPath = '' } = Astro.props;
+const isIndexable = process.env.INDEXABLE === '1';
+const origin = (process.env.SITE_URL || 'https://ctrc.elf.rolln.ai').replace(/\/$/, '');
+const path = canonicalPath ?? Astro.url.pathname;
+const canonical = `${origin}${path}`;
+const ogImage = `${origin}/og.jpg`;
+const fullTitle = title.includes('Colorado Therapeutic Riding Center') ? title : `${title} | Colorado Therapeutic Riding Center`;
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  nonprofitStatus: 'Nonprofit501c3',
+  name: site.legalName,
+  alternateName: site.shortName,
+  url: origin,
+  telephone: '+1-303-652-9131',
+  taxID: site.ein,
+  foundingDate: '1980',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '11968 Mineral Road',
+    addressLocality: 'Longmont',
+    addressRegion: 'CO',
+    postalCode: '80504',
+    addressCountry: 'US',
+  },
+  sameAs: site.social.map((s) => s.href),
+};
+const safeJsonLd = JSON.stringify(orgSchema)
+  .replace(/</g, '\\u003c')
+  .replace(/>/g, '\\u003e')
+  .replace(/&/g, '\\u0026');
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {!isIndexable && <meta name="robots" content="noindex, nofollow">}
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}>
+  {!noCanonical && <link rel="canonical" href={canonical}>}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content={site.name}>
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={description}>
+  {!noCanonical && <meta property="og:url" content={canonical}>}
+  <meta property="og:image" content={ogImage}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dakota smiles and reaches up for a high five from horseback at Colorado Therapeutic Riding Center in Longmont, Colorado.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={fullTitle}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={ogImage}>
+  <link rel="preload" href="/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="application/ld+json" set:html={safeJsonLd} />
+</head>
+<body id="top">
+  <a href="#main" class="skip">Skip to content</a>
+
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+    <defs>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M2 12h19m-8-8 8 8-8 8"/>
+      </symbol>
+      <symbol id="heart" viewBox="0 0 24 24">
+        <path d="M12 21C8 17 2 13.2 2 7.8A5.4 5.4 0 0 1 12 5a5.4 5.4 0 0 1 10 2.8c0 5.4-6 9.2-10 13.2Z"/>
+      </symbol>
+      <symbol id="phone" viewBox="0 0 24 24">
+        <path d="M8 3H4a2 2 0 0 0-2 2c.8 9 8 16.2 17 17a2 2 0 0 0 2-2v-4l-5-2-2 2a15 15 0 0 1-6-6l2-2Z"/>
+      </symbol>
+      <symbol id="five" viewBox="0 0 320 175">
+        <path d="M83 146C64 145 26 138 11 130C-4 122 2 100 19 103C36 106 74 122 88 131Q99 147 83 146Z"/>
+        <path d="M101 100C88 91 51 57 46 45C37 26 60 15 70 28C79 39 107 79 113 91Q115 107 101 100Z"/>
+        <path d="M150 78C145 61 136 29 138 13C140 -5 168 -4 168 13C168 26 167 62 164 78Q157 91 150 78Z"/>
+        <path d="M205 90C212 73 230 38 240 28C255 13 274 33 261 49C250 62 229 86 217 98Q201 105 205 90Z"/>
+        <path d="M241 138C257 131 289 117 304 116C321 115 326 139 306 143C289 147 255 151 242 151Q229 146 241 138Z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header>
+    <div class="utility">
+      <div class="wrap line">
+        <div class="line contact">
+          <span>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+            {site.shortAddress}
+          </span>
+          <a href={site.phoneHref}>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H4a2 2 0 0 0-2 2c.8 9 8 16.2 17 17a2 2 0 0 0 2-2v-4l-5-2-2 2a15 15 0 0 1-6-6l2-2Z"/></svg>
+            {site.phone}
+          </a>
+        </div>
+        <div class="line extra">
+          <a href="/session-schedule/">Session schedule</a>
+          <a href="/contact/">Contact</a>
+        </div>
+      </div>
+    </div>
+
+    <nav class="wrap main-nav" aria-label="Main">
+      <a href="/" class="brand" aria-label="Colorado Therapeutic Riding Center, home">
+        <img src="/images/logo.png" width="206" height="60" alt="Colorado Therapeutic Riding Center Inc.">
+      </a>
+      <div class="paths line">
+        <a href="/rider/" aria-current={currentPath === '/rider/' ? 'page' : undefined}>Ride with us</a>
+        <a href="/services/" aria-current={currentPath === '/services/' ? 'page' : undefined}>Programs</a>
+        <a href="/meettheherd/" aria-current={currentPath === '/meettheherd/' ? 'page' : undefined}>Our herd</a>
+        <a class="more" href="/about/" aria-current={currentPath === '/about/' ? 'page' : undefined}>About</a>
+      </div>
+      <div class="actions line">
+        <a href="/become-a-volunteer/" class="button outline">Volunteer</a>
+        <a href={site.links.donate} class="button gift">Donate <svg class="icon" aria-hidden="true"><use href="#heart"/></svg></a>
+        <button id="menu-toggle" class="menu-btn" type="button" aria-expanded="false" aria-controls="site-drawer">Menu</button>
+      </div>
+    </nav>
+
+    <div id="site-drawer" class="site-drawer" hidden>
+      <div class="wrap drawer-grid">
+        <div class="drawer-group">
+          <p>Programs &amp; Riders</p>
+          <ul>
+            <li><a href="/rider/">Become a Participant</a></li>
+            <li><a href="/services/">All Programs</a></li>
+            <li><a href="/therapeuticriding/">Therapeutic Horsemanship</a></li>
+            <li><a href="/hippotherapy/">Equine Assisted Therapy</a></li>
+            <li><a href="/equine-assisted-mental-health/">Equine Assisted Mental Health</a></li>
+            <li><a href="/session-schedule/">Session Schedule</a></li>
+            <li><a href="/faqs/">Participant FAQs</a></li>
+          </ul>
+        </div>
+        <div class="drawer-group">
+          <p>Volunteer</p>
+          <ul>
+            <li><a href="/become-a-volunteer/">Become a Volunteer</a></li>
+            <li><a href="/volunteeropportunities/">Volunteer Opportunities</a></li>
+            <li><a href="/volunteer-faqs/">Volunteer FAQs</a></li>
+            <li><a href={site.links.volunteerPortal}>Volunteer Portal Login</a></li>
+          </ul>
+        </div>
+        <div class="drawer-group">
+          <p>Herd &amp; Giving</p>
+          <ul>
+            <li><a href="/meettheherd/">Meet the Herd</a></li>
+            <li><a href="/retired-horse-sanctuary/">Retired Horse Sanctuary</a></li>
+            <li><a href="/becomeasupporter/">Ways to Give</a></li>
+            <li><a href="/horsehero/">Be a Horse Hero</a></li>
+            <li><a href="/2026-paint-the-pony/">Paint the Pony</a></li>
+            <li><a href="/legacy-giving/">Legacy Giving</a></li>
+            <li><a href="/wishlist/">Wish List</a></li>
+            <li><a href="/becomeasupporter/horsedonations/">Donate a Horse</a></li>
+          </ul>
+        </div>
+        <div class="drawer-group">
+          <p>About CTRC</p>
+          <ul>
+            <li><a href="/about/">About CTRC</a></li>
+            <li><a href="/stories-from-the-saddle/">Stories from the Saddle</a></li>
+            <li><a href="/history-of-ctrc/">History of CTRC</a></li>
+            <li><a href="/meettheteam/">Meet the Team</a></li>
+            <li><a href="/instructortraining/">Instructor Training</a></li>
+            <li><a href="/careers/">Careers</a></li>
+            <li><a href="/contact/">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer id="contact">
+    <div class="wrap grid">
+      <div class="col">
+        <a href="/" class="brand" aria-label="Colorado Therapeutic Riding Center, home">
+          <img src="/images/logo.png" width="206" height="60" alt="Colorado Therapeutic Riding Center Inc.">
+        </a>
+        <p>501(c)(3) nonprofit<br>EIN {site.ein}<br>PATH Intl. Premier Accredited since 1982</p>
+      </div>
+      <div class="col">
+        <address>
+          {site.legalName}<br>
+          11968 Mineral Road<br>
+          Longmont, CO 80504<br>
+          <a href={site.phoneHref}>{site.phone}</a>
+        </address>
+        <p>{site.hours}</p>
+      </div>
+      <div class="col">
+        <a href="/contact/">Contact</a>
+        <a href="/about/">About CTRC</a>
+        <a href="/stories-from-the-saddle/">Stories from the Saddle</a>
+        <a href="/session-schedule/">Session schedule</a>
+        <a href="/careers/">Careers</a>
+      </div>
+      <div class="col">
+        <a href="/rider/">Ride with us</a>
+        <a href="/become-a-volunteer/">Volunteer</a>
+        <a href="/becomeasupporter/">Ways to give</a>
+        <a href="/horsehero/">Be a Horse Hero</a>
+        <a href={site.links.newsletter}>Get our newsletter</a>
+      </div>
+
+      <div class="social-row">
+        {site.social.map((s) => (
+          <a href={s.href}>{s.label}</a>
+        ))}
+        <a href="/policies/">Policies</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/accessibility/">Accessibility</a>
+      </div>
+
+      {!isIndexable && (
+        <p class="demo-note">
+          About this preview: this volunteer-built rebuild for Colorado Therapeutic Riding Center is not their official site (<a href={site.links.officialSite}>ctrcinc.org</a>). The code is open source on <a href={site.demoNote.repoUrl}>GitHub</a>, and I am happy to help refine it at <a href={`mailto:${site.demoNote.email}`}>{site.demoNote.email}</a>. <a href={site.demoNote.hubUrl}>See the other Colorado nonprofit sites in this series.</a>
+        </p>
+      )}
+    </div>
+  </footer>
+
+  <script src="/js/site.js" defer></script>
+</body>
+</html>

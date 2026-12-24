@@ -1,0 +1,148 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../content/site.json';
+import home from '../content/home.json';
+---
+<Base
+  title="Colorado Therapeutic Riding Center | Longmont, CO"
+  description="Change the lives of people with disabilities by promoting their physical, psychological, and social well-being through equine-assisted activities in Longmont, Colorado."
+  canonicalPath="/"
+  currentPath="/"
+>
+  <section class="intro" aria-labelledby="mission">
+    <div class="wrap grid">
+      <h1 id="mission">
+        <span>{home.hero.line1}</span>
+        <span>{home.hero.line2}</span>
+        <span class="continuation">{home.hero.continuation}</span>
+      </h1>
+      <figure class="feature">
+        <div class="moment">
+          <img
+            src={home.hero.photo}
+            width={home.hero.photoWidth}
+            height={home.hero.photoHeight}
+            alt={home.hero.photoAlt}
+            fetchpriority="high"
+          />
+          <svg class="fan" aria-hidden="true" viewBox="0 0 320 175"><use href="#five" /></svg>
+        </div>
+        <figcaption class="line">
+          <a class="link" href={home.hero.storyHref}>
+            {home.hero.storyLabel} <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+          </a>
+          <a class="link" href={home.hero.allStoriesHref}>
+            {home.hero.allStoriesLabel} <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+          </a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="ride" id="programs" aria-labelledby="ride-title">
+    <div class="wrap grid section">
+      <div class="primary">
+        <h2 id="ride-title">{home.ride.heading}</h2>
+        <p>{home.ride.body}</p>
+        <a class="button" href={home.ride.ctaHref}>
+          {home.ride.ctaLabel} <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+        </a>
+      </div>
+      <img
+        class="lesson"
+        src={home.ride.photo}
+        width={home.ride.photoWidth}
+        height={home.ride.photoHeight}
+        loading="lazy"
+        alt={home.ride.photoAlt}
+      />
+      <ul class="programs">
+        {home.ride.programs.map((prog) => (
+          <li>
+            <a href={prog.href}>
+              {prog.label} <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="volunteer" aria-labelledby="volunteer-title">
+    <div class="wrap grid section">
+      <img
+        class="portrait"
+        src={home.volunteer.photo}
+        width={home.volunteer.photoWidth}
+        height={home.volunteer.photoHeight}
+        loading="lazy"
+        alt={home.volunteer.photoAlt}
+      />
+      <div class="copy">
+        <h2 id="volunteer-title">{home.volunteer.heading}</h2>
+        <blockquote>
+          <p>{home.volunteer.quote}</p>
+          <cite>
+            <a class="link" href={home.volunteer.citeHref}>
+              {home.volunteer.citeLabel} <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+            </a>
+          </cite>
+        </blockquote>
+        <p>{home.volunteer.body}</p>
+        <a href={home.volunteer.ctaHref} class="button">
+          {home.volunteer.ctaLabel} <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="herd" id="herd" aria-labelledby="herd-title">
+    <div class="wrap grid section">
+      <h2 id="herd-title">{home.herd.heading}</h2>
+      <div class="faces">
+        {home.herd.members.map((horse) => (
+          <figure>
+            <img loading="lazy" src={horse.photo} width={horse.width} height={horse.height} alt={horse.alt} />
+            <figcaption>{horse.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p>{home.herd.body}</p>
+      <div class="line">
+        <a href={home.herd.ctaHref} class="button">
+          {home.herd.ctaLabel} <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+        </a>
+        <a href={home.herd.secondaryHref} class="link">
+          {home.herd.secondaryLabel} <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="giving" aria-labelledby="gift-title">
+    <div class="wrap grid section">
+      <div class="celebrate">
+        <img
+          src={home.giving.photo}
+          width={home.giving.photoWidth}
+          height={home.giving.photoHeight}
+          alt={home.giving.photoAlt}
+          loading="lazy"
+        />
+        <svg class="fan" aria-hidden="true" viewBox="0 0 320 175"><use href="#five" /></svg>
+      </div>
+      <div class="copy">
+        <h2 id="gift-title">{home.giving.heading}</h2>
+        <p>{home.giving.body}</p>
+        <div class="line">
+          <a href={site.links.donate} class="button gift">
+            {home.giving.ctaLabel} <svg class="icon" aria-hidden="true"><use href="#heart" /></svg>
+          </a>
+          <a class="link" href={home.giving.secondaryHref}>
+            {home.giving.secondaryLabel} <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

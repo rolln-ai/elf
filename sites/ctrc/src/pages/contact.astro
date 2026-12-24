@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import site from '../content/site.json';
+const isIndexable = process.env.INDEXABLE === '1';
+---
+<Base
+  title="Contact Us"
+  description="Address, phone, fax, office hours, and department contacts for Colorado Therapeutic Riding Center at 11968 Mineral Road, Longmont, CO 80504."
+  canonicalPath="/contact/"
+  currentPath="/contact/"
+>
+  <PageHero
+    title="Contact Us"
+    lede="CTRC sits on 39 acres along the Front Range just outside Boulder, with easy access from Longmont, Boulder, Lafayette, Louisville, and Denver."
+    ctaLabel={`Call ${site.phone}`}
+    ctaHref={site.phoneHref}
+    ctaStyle="gift"
+    ctaIcon="phone"
+    secondaryLabel="Directions on Google Maps"
+    secondaryHref={site.links.maps}
+    photo="/photos/abraham-riding-1.webp"
+    photoAlt="Young rider Abraham smiles on horseback with two smiling CTRC staff members beside the horse."
+    photoWidth={1200}
+    photoHeight={960}
+  />
+
+  <section class="band band-paper" aria-labelledby="contact-info">
+    <div class="wrap grid">
+      <div class="prose-block">
+        <h2 id="contact-info">Visit or reach CTRC</h2>
+        <p><strong>{site.legalName}</strong><br />{site.address}</p>
+        <p><strong>Phone:</strong> <a href={site.phoneHref}>{site.phone}</a> · <strong>Fax:</strong> {site.fax}</p>
+        <p><strong>Office hours:</strong> {site.hours}</p>
+        <p><strong>Appointments required:</strong> Please call ahead before visiting the farm so a staff member can safely escort you around the property. All visitors must check in at the main office.</p>
+
+        <h3>Direct department contacts</h3>
+        <ul>
+          <li><strong>Volunteer Coordinator:</strong> <a href={`mailto:${site.emails.volunteer}`}>{site.emails.volunteer}</a> or <a href={site.phoneHref}>{site.phone}</a>, ext. 4</li>
+          <li><strong>Giving, Sponsorships, &amp; Paint the Pony:</strong> <a href={`mailto:${site.emails.development}`}>{site.emails.development}</a></li>
+          <li><strong>Equine Assisted Mental Health (All in Stride, LLC):</strong> <a href={site.mentalHealthPartner.phoneHref}>{site.mentalHealthPartner.phone}</a> or <a href={`mailto:${site.mentalHealthPartner.email}`}>{site.mentalHealthPartner.email}</a></li>
+        </ul>
+
+        <div class="notice-box">
+          {isIndexable ? (
+            <p><strong>Need to reach the office?</strong> Call <a href={site.phoneHref}>{site.phone}</a> or email the department above for the fastest response.</p>
+          ) : (
+            <p><strong>Sending a message on this preview:</strong> No contact form submits from this preview host. Call <a href={site.phoneHref}>{site.phone}</a>, email the department above, or use the live form on <a href="https://ctrcinc.org/contact/">ctrcinc.org/contact/</a>.</p>
+          )}
+        </div>
+      </div>
+      <aside class="aside-box">
+        <h3>Newsletter</h3>
+        <p>Sign up for CTRC’s eNewsletter to stay in the know about stories, sessions, and events.</p>
+        <a href={site.links.newsletter} class="button">Get Our Newsletter</a>
+      </aside>
+    </div>
+  </section>
+</Base>

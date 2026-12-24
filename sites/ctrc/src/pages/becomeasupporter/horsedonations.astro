@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import site from '../../content/site.json';
+---
+<Base
+  title="Donate a Horse"
+  description="CTRC relies 100% on horse donations from the community. Learn what CTRC looks for in a therapy horse and how the 60-day trial works."
+  canonicalPath="/becomeasupporter/horsedonations/"
+  currentPath="/becomeasupporter/horsedonations/"
+>
+  <PageHero
+    title="Donate a Horse"
+    lede="CTRC maintains a herd of 25+ therapy horses, and every single one has been donated by horsemen and horsewomen in our community."
+    ctaLabel={`Call ${site.phone}`}
+    ctaHref={site.phoneHref}
+    ctaStyle="gift"
+    ctaIcon="phone"
+    secondaryLabel="Meet the Herd"
+    secondaryHref="/meettheherd/"
+    photo="/photos/farm-pasture-1.webp"
+    photoAlt="A curious Fjord horse looks over the paddock rail at CTRC’s 39-acre Longmont farm."
+    photoWidth={1400}
+    photoHeight={933}
+  />
+
+  <section class="band band-paper" aria-labelledby="horse-qualities">
+    <div class="wrap grid">
+      <div class="prose-block">
+        <h2 id="horse-qualities">What CTRC looks for in a therapy horse</h2>
+        <p>A great therapeutic riding horse is physically sound at the walk, trot, and canter with three rhythmic, balanced gaits, at least six years of age, with good vision, professional training, and a quiet, patient attitude.</p>
+        <ul>
+          <li>Tolerates two sidewalkers working on both sides simultaneously</li>
+          <li>Handles uneven rider weight and stops patiently if a rider becomes unbalanced</li>
+          <li>Stays calm around loud noises, arena props, and moving objects</li>
+          <li>Enjoys people and has no major soundness or health issues</li>
+        </ul>
+        <h3>The 60-day trial process</h3>
+        <p>CTRC staff first evaluate conformation, movement, ground manners, and suitability under saddle. Selected horses come to CTRC for a 60-day trial period; if the trial succeeds, donation papers are signed and the horse joins CTRC’s herd, receiving daily pasture turnout on 30 irrigated acres, Barn Buddy care, equine massage, chiropractic, and lifelong retirement care.</p>
+      </div>
+      <aside class="aside-box">
+        <h3>Talk with our Equine Manager</h3>
+        <p>Call <a href={site.phoneHref}>{site.phone}</a> or reach out via <a href="/contact/">Contact Us</a> to discuss a prospective horse donation.</p>
+      </aside>
+    </div>
+  </section>
+</Base>

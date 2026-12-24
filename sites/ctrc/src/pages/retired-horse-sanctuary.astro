@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import sanctuary from '../content/sanctuary.json';
+
+const pictured = sanctuary.retirees.filter((r) => r.photo);
+const others = sanctuary.retirees.filter((r) => !r.photo);
+---
+<Base
+  title="Retired Horse Sanctuary"
+  description="Accredited by the Global Federation of Animal Sanctuaries (GFAS), CTRC’s Retired Horse Sanctuary gives retired therapy horses a lifelong home in Longmont."
+  canonicalPath="/retired-horse-sanctuary/"
+  currentPath="/retired-horse-sanctuary/"
+>
+  <PageHero
+    title="Retired Horse Sanctuary"
+    lede={sanctuary.intro}
+    ctaLabel="Sponsor a Retired Horse"
+    ctaHref="/horsehero/"
+    ctaStyle="gift"
+    ctaIcon="heart"
+    secondaryLabel="Meet the Active Herd"
+    secondaryHref="/meettheherd/"
+    photo="/photos/sanctuary-saunder.webp"
+    photoAlt="Saunder, a Norwegian Fjord gelding who served 17 years as a therapy horse before retiring at CTRC."
+    photoWidth={700}
+    photoHeight={1050}
+    portrait={true}
+  />
+
+  <section class="band band-ice" aria-labelledby="gfas-h">
+    <div class="wrap grid">
+      <div class="prose-block">
+        <h2 id="gfas-h">GFAS Accredited Sanctuary</h2>
+        <p>{sanctuary.accreditation}</p>
+        <blockquote>
+          <p>{sanctuary.gfasQuote}</p>
+          <cite>{sanctuary.gfasAuthor}</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-paper" aria-labelledby="retirees-h">
+    <div class="wrap grid">
+      <h2 id="retirees-h" style="grid-column: 1 / -1;">Meet our retired horses</h2>
+      <div class="herd-grid">
+        {pictured.map((r) => (
+          <article class="horse-entry">
+            <img src={r.photo} width="700" height="805" loading="lazy" alt={r.alt || r.name} />
+            <h3>{r.name}</h3>
+            <p class="horse-meta">{[r.breed, r.color, r.size].filter(Boolean).join(' · ')}</p>
+            <p>{r.bio}</p>
+            <p class="horse-sponsor">{r.sponsor}</p>
+          </article>
+        ))}
+      </div>
+      {others.length > 0 && (
+        <ul class="ruled-list" style="margin-top: 40px;">
+          {others.map((r) => (
+            <li>
+              <span class="ruled-label">{r.name}</span>
+              <span class="ruled-body">
+                <p class="horse-meta">{[r.breed, r.color, r.size].filter(Boolean).join(' · ')}</p>
+                <p>{r.bio}</p>
+                <p class="horse-sponsor">{r.sponsor}</p>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+</Base>

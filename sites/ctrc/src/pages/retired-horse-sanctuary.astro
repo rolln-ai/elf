@@ -2,6 +2,9 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import sanctuary from '../content/sanctuary.json';
+
+const pictured = sanctuary.retirees.filter((r) => r.photo);
+const others = sanctuary.retirees.filter((r) => !r.photo);
 ---
 <Base
   title="Retired Horse Sanctuary"
@@ -15,6 +18,7 @@ import sanctuary from '../content/sanctuary.json';
     ctaLabel="Sponsor a Retired Horse"
     ctaHref="/horsehero/"
     ctaStyle="gift"
+    ctaIcon="heart"
     secondaryLabel="Meet the Active Herd"
     secondaryHref="/meettheherd/"
     photo="/photos/sanctuary-saunder.webp"
@@ -41,9 +45,9 @@ import sanctuary from '../content/sanctuary.json';
     <div class="wrap grid">
       <h2 id="retirees-h" style="grid-column: 1 / -1;">Meet our retired horses</h2>
       <div class="herd-grid">
-        {sanctuary.retirees.map((r) => (
+        {pictured.map((r) => (
           <article class="horse-entry">
-            {r.photo && <img src={r.photo} width="700" height="805" loading="lazy" alt={r.alt || r.name} />}
+            <img src={r.photo} width="700" height="805" loading="lazy" alt={r.alt || r.name} />
             <h3>{r.name}</h3>
             <p class="horse-meta">{[r.breed, r.color, r.size].filter(Boolean).join(' · ')}</p>
             <p>{r.bio}</p>
@@ -51,6 +55,20 @@ import sanctuary from '../content/sanctuary.json';
           </article>
         ))}
       </div>
+      {others.length > 0 && (
+        <ul class="ruled-list" style="margin-top: 40px;">
+          {others.map((r) => (
+            <li>
+              <span class="ruled-label">{r.name}</span>
+              <span class="ruled-body">
+                <p class="horse-meta">{[r.breed, r.color, r.size].filter(Boolean).join(' · ')}</p>
+                <p>{r.bio}</p>
+                <p class="horse-sponsor">{r.sponsor}</p>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   </section>
 </Base>

@@ -16,6 +16,7 @@ import events from '../content/events.json';
     ctaLabel="Volunteer Application"
     ctaHref={site.links.volunteerApply}
     ctaStyle="gift"
+    ctaIcon="arrow"
     secondaryLabel="Volunteer Opportunities"
     secondaryHref="/volunteeropportunities/"
     photo="/photos/sarah-magic-smile.webp"
@@ -65,7 +66,7 @@ import events from '../content/events.json';
             <span class="ruled-label">{t.dateLabel}<br />{t.time}</span>
             <span class="ruled-body">
               <strong>{t.title}</strong>
-              <p>{t.details}</p>
+              <p>{t.details} RSVP: <a href={site.phoneHref}>{site.phone}</a> (ext. 4) or <a href={`mailto:${site.emails.volunteer}`}>{site.emails.volunteer}</a>.</p>
             </span>
           </li>
         ))}

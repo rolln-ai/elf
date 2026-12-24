@@ -20,7 +20,8 @@ const fullTitle = title.includes('Colorado Therapeutic Riding Center') ? title :
 
 const orgSchema = {
   '@context': 'https://schema.org',
-  '@type': 'NonprofitOrganization',
+  '@type': 'NGO',
+  nonprofitStatus: 'Nonprofit501c3',
   name: site.legalName,
   alternateName: site.shortName,
   url: origin,
@@ -37,6 +38,10 @@ const orgSchema = {
   },
   sameAs: site.social.map((s) => s.href),
 };
+const safeJsonLd = JSON.stringify(orgSchema)
+  .replace(/</g, '\\u003c')
+  .replace(/>/g, '\\u003e')
+  .replace(/&/g, '\\u0026');
 ---
 <!doctype html>
 <html lang="en">
@@ -62,7 +67,7 @@ const orgSchema = {
   <meta name="twitter:image" content={ogImage}>
   <link rel="preload" href="/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
-  <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+  <script type="application/ld+json" set:html={safeJsonLd} />
 </head>
 <body id="top">
   <a href="#main" class="skip">Skip to content</a>
@@ -74,6 +79,9 @@ const orgSchema = {
       </symbol>
       <symbol id="heart" viewBox="0 0 24 24">
         <path d="M12 21C8 17 2 13.2 2 7.8A5.4 5.4 0 0 1 12 5a5.4 5.4 0 0 1 10 2.8c0 5.4-6 9.2-10 13.2Z"/>
+      </symbol>
+      <symbol id="phone" viewBox="0 0 24 24">
+        <path d="M8 3H4a2 2 0 0 0-2 2c.8 9 8 16.2 17 17a2 2 0 0 0 2-2v-4l-5-2-2 2a15 15 0 0 1-6-6l2-2Z"/>
       </symbol>
       <symbol id="five" viewBox="0 0 320 175">
         <path d="M83 146C64 145 26 138 11 130C-4 122 2 100 19 103C36 106 74 122 88 131Q99 147 83 146Z"/>
@@ -110,15 +118,15 @@ const orgSchema = {
         <img src="/images/logo.png" width="206" height="60" alt="Colorado Therapeutic Riding Center Inc.">
       </a>
       <div class="paths line">
-        <a href="/rider/" class={currentPath === '/' ? 'is-highlight' : ''} aria-current={currentPath === '/rider/' ? 'page' : undefined}>Ride with us</a>
+        <a href="/rider/" aria-current={currentPath === '/rider/' ? 'page' : undefined}>Ride with us</a>
         <a href="/services/" aria-current={currentPath === '/services/' ? 'page' : undefined}>Programs</a>
         <a href="/meettheherd/" aria-current={currentPath === '/meettheherd/' ? 'page' : undefined}>Our herd</a>
         <a class="more" href="/about/" aria-current={currentPath === '/about/' ? 'page' : undefined}>About</a>
-        <button id="menu-toggle" class="menu-btn" type="button" aria-expanded="false" aria-controls="site-drawer">Menu</button>
       </div>
       <div class="actions line">
         <a href="/become-a-volunteer/" class="button outline">Volunteer</a>
         <a href={site.links.donate} class="button gift">Donate <svg class="icon" aria-hidden="true"><use href="#heart"/></svg></a>
+        <button id="menu-toggle" class="menu-btn" type="button" aria-expanded="false" aria-controls="site-drawer">Menu</button>
       </div>
     </nav>
 

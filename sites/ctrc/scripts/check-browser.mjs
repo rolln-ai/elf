@@ -68,6 +68,7 @@ const viewports = [
   [1280, 720],
   [768, 1024],
   [390, 844],
+  [320, 640],
 ];
 
 const browser = await chromium.launch();
@@ -94,7 +95,7 @@ try {
     }
   }
 
-  // Test keyboard menu open -> focus inside drawer -> Escape closes & restores focus
+  // Test keyboard menu open -> focus inside drawer -> Shift+Tab returns to Menu -> Escape closes & restores focus
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${base}/`, { waitUntil: 'networkidle' });
   await page.focus('#menu-toggle');
@@ -107,6 +108,12 @@ try {
   if (openState.expanded !== 'true' || openState.hidden || !openState.activeInDrawer) {
     failures.push(`Menu open keyboard check failed: ${JSON.stringify(openState)}`);
   }
+  await page.keyboard.press('Shift+Tab');
+  const shiftTabBack = await page.evaluate(() => document.activeElement?.id === 'menu-toggle');
+  if (!shiftTabBack) {
+    failures.push('Shift+Tab from first drawer link did not return focus directly to #menu-toggle');
+  }
+  await page.keyboard.press('Tab');
   await page.keyboard.press('Escape');
   const closedState = await page.evaluate(() => ({
     expanded: document.getElementById('menu-toggle').getAttribute('aria-expanded'),

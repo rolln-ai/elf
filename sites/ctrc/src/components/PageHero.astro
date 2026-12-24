@@ -5,6 +5,7 @@ interface Props {
   ctaLabel?: string;
   ctaHref?: string;
   ctaStyle?: 'gift' | 'outline';
+  ctaIcon?: 'heart' | 'arrow' | 'phone';
   secondaryLabel?: string;
   secondaryHref?: string;
   photo?: string;
@@ -12,6 +13,7 @@ interface Props {
   photoWidth?: number;
   photoHeight?: number;
   portrait?: boolean;
+  topCrop?: boolean;
 }
 
 const {
@@ -20,6 +22,7 @@ const {
   ctaLabel,
   ctaHref,
   ctaStyle = 'gift',
+  ctaIcon = 'arrow',
   secondaryLabel,
   secondaryHref,
   photo,
@@ -27,7 +30,10 @@ const {
   photoWidth = 1200,
   photoHeight = 900,
   portrait = false,
+  topCrop = false,
 } = Astro.props;
+
+const mediaClass = portrait ? 'hero-media portrait-crop' : topCrop ? 'hero-media top-crop' : 'hero-media';
 ---
 <section class="page-hero">
   <div class="wrap grid">
@@ -39,7 +45,7 @@ const {
           {ctaLabel && ctaHref && (
             <a href={ctaHref} class={`button ${ctaStyle}`}>
               {ctaLabel}
-              <svg class="icon" aria-hidden="true"><use href={ctaStyle === 'gift' ? '#heart' : '#arrow'} /></svg>
+              <svg class="icon" aria-hidden="true"><use href={`#${ctaIcon}`} /></svg>
             </a>
           )}
           {secondaryLabel && secondaryHref && (
@@ -52,7 +58,7 @@ const {
       )}
     </div>
     {photo && (
-      <div class={portrait ? 'hero-media portrait-crop' : 'hero-media'}>
+      <div class={mediaClass}>
         <img src={photo} width={photoWidth} height={photoHeight} alt={photoAlt} fetchpriority="high" />
       </div>
     )}

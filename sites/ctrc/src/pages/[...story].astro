@@ -26,6 +26,7 @@ const others = stories.filter((s) => s.slug !== story.slug).slice(0, 3);
     ctaLabel="Give a gift"
     ctaHref={site.links.donate}
     ctaStyle="gift"
+    ctaIcon="heart"
     secondaryLabel="All Stories from the Saddle"
     secondaryHref="/stories-from-the-saddle/"
     photo={story.photo}
@@ -40,10 +41,12 @@ const others = stories.filter((s) => s.slug !== story.slug).slice(0, 3);
         {story.paragraphs.map((p: string) => (
           <p>{p}</p>
         ))}
-        <blockquote>
-          <p>{story.quote}</p>
-          <cite>{story.quoteBy}</cite>
-        </blockquote>
+        {story.quote && (
+          <blockquote>
+            <p>{story.quote}</p>
+            <cite>{story.quoteBy}</cite>
+          </blockquote>
+        )}
       </div>
       <aside class="aside-box">
         <h2>Support riders and volunteers</h2>

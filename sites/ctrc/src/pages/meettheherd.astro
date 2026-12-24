@@ -2,10 +2,13 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import herd from '../content/herd.json';
+
+const pictured = herd.horses.filter((h) => h.photo);
+const roster = herd.horses.filter((h) => !h.photo);
 ---
 <Base
   title="Meet the Herd"
-  description="Meet CTRC’s 25+ therapy horses on 39 acres in Longmont, Colorado, including Roarke, Handsome, Trigger, Dilly, Magic, and more."
+  description="Meet CTRC’s 25+ therapy horses on 39 acres in Longmont, Colorado, including Roarke, Handsome, Trigger, Dilly, Cream, Sink, Magic, and more."
   canonicalPath="/meettheherd/"
   currentPath="/meettheherd/"
 >
@@ -15,6 +18,7 @@ import herd from '../content/herd.json';
     ctaLabel="Be a Horse Hero"
     ctaHref="/horsehero/"
     ctaStyle="gift"
+    ctaIcon="heart"
     secondaryLabel="Retired Horse Sanctuary"
     secondaryHref="/retired-horse-sanctuary/"
     photo="/photos/herd-pasture-wide.webp"
@@ -37,13 +41,13 @@ import herd from '../content/herd.json';
     </div>
   </section>
 
-  <section class="band band-paper" aria-labelledby="herd-roster">
+  <section class="band band-paper" aria-labelledby="herd-featured">
     <div class="wrap grid">
-      <h2 id="herd-roster" style="grid-column: 1 / -1;">Our therapeutic riding horses</h2>
+      <h2 id="herd-featured" style="grid-column: 1 / -1;">Featured herd portraits</h2>
       <div class="herd-grid">
-        {herd.horses.map((h) => (
+        {pictured.map((h) => (
           <article class="horse-entry">
-            {h.photo && <img src={h.photo} width="700" height="805" loading="lazy" alt={h.alt || h.name} />}
+            <img src={h.photo} width="700" height="805" loading="lazy" alt={h.alt || h.name} />
             <h3>{h.name}</h3>
             <p class="horse-meta">{[h.breed, h.color, h.size].filter(Boolean).join(' · ')}</p>
             <p>{h.bio}</p>
@@ -51,6 +55,24 @@ import herd from '../content/herd.json';
           </article>
         ))}
       </div>
+    </div>
+  </section>
+
+  <section class="band band-ice" aria-labelledby="herd-roster">
+    <div class="wrap grid">
+      <h2 id="herd-roster" style="grid-column: 1 / -1;">More therapy horses</h2>
+      <ul class="ruled-list">
+        {roster.map((h) => (
+          <li>
+            <span class="ruled-label">{h.name}</span>
+            <span class="ruled-body">
+              <p class="horse-meta">{[h.breed, h.color, h.size].filter(Boolean).join(' · ')}</p>
+              <p>{h.bio}</p>
+              <p class="horse-sponsor">{h.sponsor}</p>
+            </span>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 </Base>

@@ -7,6 +7,19 @@ const CSV_PATH = path.resolve('docs/url-map.csv');
 const ROUTING_PATH = path.resolve('routing.json');
 const INDEXABLE = process.env.INDEXABLE === '1';
 
+if (INDEXABLE) {
+  let host = '';
+  try {
+    host = new URL(process.env.SITE_URL || '').hostname.toLowerCase();
+  } catch {
+    host = '';
+  }
+  if (host !== 'ctrcinc.org' && host !== 'www.ctrcinc.org') {
+    console.error(`redirects: refusing INDEXABLE=1 build unless SITE_URL is https://ctrcinc.org (got "${process.env.SITE_URL || ''}").`);
+    process.exit(1);
+  }
+}
+
 const KEPT = new Set([
   '/',
   '/rider/',
@@ -147,14 +160,29 @@ const secHeaders = [
   { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
-  {
-    key: 'Content-Security-Policy',
-    value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
-  },
 ];
 if (!INDEXABLE) {
   secHeaders.unshift({ key: 'X-Robots-Tag', value: 'noindex, nofollow' });
 }
+
+const headerRules = [
+  { source: '/(.*)', headers: secHeaders },
+  {
+    source: '/((?!api/callback).*)',
+    headers: [
+      {
+        key: 'Content-Security-Policy',
+        value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+      },
+    ],
+  },
+  // Always keep attached preview/Vercel hosts noindexed, even after production cutover (INDEXABLE=1).
+  {
+    source: '/(.*)',
+    has: [{ type: 'host', value: '(.*\\.)?(elf\\.rolln\\.ai|vercel\\.app)' }],
+    headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+  },
+];
 
 const redirects = [];
 const gone = [];
@@ -175,7 +203,7 @@ fs.writeFileSync(
   ROUTING_PATH,
   JSON.stringify(
     {
-      headers: [{ source: '/(.*)', headers: secHeaders }],
+      headers: headerRules,
       redirects,
       gone,
     },

@@ -28,7 +28,7 @@ pnpm check:browser # Playwright overflow, axe-core, keyboard menu, and date-hidi
 
 ## Edit content (Decap CMS)
 
-Decap CMS is wired at `/admin/` with config at `/admin/config.yml` and GitHub OAuth endpoints at `/api/auth` and `/api/callback`. On the preview host, sign-in stays disabled (`503`) until CTRC connects its own GitHub repository.
+Decap CMS configuration is prepared at `/admin/config.yml`, with hardened GitHub OAuth endpoints at `/api/auth` and `/api/callback`. On preview hosts (`elf.rolln.ai` and `*.vercel.app`), sign-in is blocked (`503`) and `/admin/` shows a static status page until CTRC enables editing on its own repository (see "Own the CMS and auth" below).
 
 | File | What it controls |
 | --- | --- |
@@ -79,13 +79,17 @@ vercel deploy --prebuilt --prod --scope rolln
 
 ## Own the CMS and auth
 
-Copy `sites/ctrc/` into CTRC's own GitHub repository, create a GitHub OAuth App whose callback URL is `https://ctrcinc.org/api/callback`, and set `CMS_REPO`, `CMS_BRANCH`, `GITHUB_CLIENT_ID`, and `GITHUB_CLIENT_SECRET` in Vercel (see `.env.example`). Anyone with write access to that GitHub repository can edit and publish content via `/admin/`.
+1. Copy `sites/ctrc/` into CTRC's own dedicated GitHub repository (the OAuth endpoints refuse `rolln-ai/elf` and refuse preview hosts).
+2. Create a GitHub OAuth App (or fine-grained GitHub App scoped solely to CTRC's site repo) with callback URL `https://ctrcinc.org/api/callback`. Note that `/api/auth` defaults to the narrower `public_repo` scope (set `CMS_OAUTH_SCOPE=repo` only if CTRC's repo is private), and `/api/callback` verifies the signed-in account has write (`push`) permission on `CMS_REPO` before releasing a token.
+3. Set `SITE_URL=https://ctrcinc.org`, `CMS_REPO`, `CMS_BRANCH`, `GITHUB_CLIENT_ID`, and `GITHUB_CLIENT_SECRET` in Vercel (see `.env.example`).
+4. Replace `public/admin/index.html` with a pinned, self-hosted or SRI-verified Decap CMS bundle and add a scoped `/admin/` CSP rule allowing Decap's script and `connect-src https://api.github.com`.
+5. Note on `stories.json`: because `stories.json` is a JSON array, edit it directly in GitHub or convert stories to a Markdown folder collection before enabling in-browser story editing.
 
 ## Cutover to ctrcinc.org
 
 1. Confirm all `ctrcinc.org` subdomains support HTTPS (this site sends HSTS with `includeSubDomains`).
-2. Attach `ctrcinc.org` and `www.ctrcinc.org` in Vercel.
-3. Set `SITE_URL=https://ctrcinc.org` and `INDEXABLE=1` in Vercel production environment variables and redeploy (`pnpm build && vercel deploy --prebuilt --prod`). That removes `<meta name="robots" content="noindex, nofollow">`, removes the `X-Robots-Tag` header, switches `robots.txt` to allow crawling with the sitemap URL, and removes the "About this preview" footer note.
+2. Deploy CTRC's live site in its own dedicated Vercel project (or remove `ctrc.elf.rolln.ai` and disable `*.vercel.app` indexing). As a defense-in-depth safeguard, `scripts/redirects.mjs` always emits a host-scoped `X-Robots-Tag: noindex, nofollow` header for `*.elf.rolln.ai` and `*.vercel.app` even when `INDEXABLE=1`, and refuses `INDEXABLE=1` unless `SITE_URL` is `https://ctrcinc.org`.
+3. Attach `ctrcinc.org` and `www.ctrcinc.org` in Vercel, set `SITE_URL=https://ctrcinc.org` and `INDEXABLE=1` in Vercel production environment variables, and redeploy (`pnpm build && vercel deploy --prebuilt --prod`). That removes `<meta name="robots" content="noindex, nofollow">` on `ctrcinc.org`, switches `robots.txt` to allow crawling with the sitemap URL, and removes the preview footer note and preview-only links on `/contact/` and `/careers/`.
 4. Re-run `node scripts/check-redirects.mjs https://ctrcinc.org` and submit `https://ctrcinc.org/sitemap-index.xml` in Google Search Console.
 
 ## Suggested edits for CTRC

@@ -2,10 +2,12 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import stories from '../content/stories.json';
+
+const [featured, ...restStories] = stories;
 ---
 <Base
   title="Stories from the Saddle"
-  description="Real stories of CTRC riders, families, therapists, and volunteers in Longmont, Colorado: Dakota, Sarah, Zachary, Pat, Keldon, Abraham, Abigail, Craig, and Dot."
+  description="Real stories of CTRC riders, families, therapists, and volunteers in Longmont, Colorado: Sarah, Zachary, Keldon, Dot, Pat, Dakota, Abraham, Abigail, and Craig."
   canonicalPath="/stories-from-the-saddle/"
   currentPath="/stories-from-the-saddle/"
 >
@@ -14,7 +16,8 @@ import stories from '../content/stories.json';
     lede="Meet the riders, families, and volunteers who bring Colorado Therapeutic Riding Center to life every week."
     ctaLabel="Become a Participant"
     ctaHref="/rider/"
-    ctaStyle="outline"
+    ctaStyle="gift"
+    ctaIcon="arrow"
     secondaryLabel="Become a Volunteer"
     secondaryHref="/become-a-volunteer/"
     photo="/photos/abigail-riding-1.webp"
@@ -26,10 +29,33 @@ import stories from '../content/stories.json';
   <section class="band band-paper" aria-labelledby="all-stories-h">
     <div class="wrap grid">
       <h2 id="all-stories-h" style="grid-column: 1 / -1;">Featured stories</h2>
+      <article class="story-featured">
+        <img
+          src={featured.photo}
+          width="1200"
+          height="900"
+          loading="lazy"
+          alt={featured.alt}
+          class={featured.photo.includes('saunder') ? 'mid-crop' : undefined}
+        />
+        <div class="story-featured-copy">
+          <p class="story-date">{featured.date}</p>
+          <h3><a href={`/${featured.slug}/`}>{featured.title}</a></h3>
+          <p>{featured.summary}</p>
+          <a class="link" href={`/${featured.slug}/`}>Read story <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a>
+        </div>
+      </article>
       <div class="stories-grid">
-        {stories.map((s) => (
+        {restStories.map((s) => (
           <article class="story-item">
-            <img src={s.photo} width="1200" height="900" loading="lazy" alt={s.alt} />
+            <img
+              src={s.photo}
+              width="1200"
+              height="900"
+              loading="lazy"
+              alt={s.alt}
+              class={s.photo.includes('saunder') ? 'mid-crop' : undefined}
+            />
             <p class="story-date">{s.date}</p>
             <h3><a href={`/${s.slug}/`}>{s.title}</a></h3>
             <p>{s.summary}</p>

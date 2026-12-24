@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import site from '../content/site.json';
+const isIndexable = process.env.INDEXABLE === '1';
 ---
 <Base
   title="Contact Us"
@@ -15,6 +16,7 @@ import site from '../content/site.json';
     ctaLabel={`Call ${site.phone}`}
     ctaHref={site.phoneHref}
     ctaStyle="gift"
+    ctaIcon="phone"
     secondaryLabel="Directions on Google Maps"
     secondaryHref={site.links.maps}
     photo="/photos/abraham-riding-1.webp"
@@ -40,7 +42,11 @@ import site from '../content/site.json';
         </ul>
 
         <div class="notice-box">
-          <p><strong>Sending a message on this preview:</strong> No contact form submits from this preview host. Call <a href={site.phoneHref}>{site.phone}</a>, email the department above, or use the live form on <a href="https://ctrcinc.org/contact/">ctrcinc.org/contact/</a>.</p>
+          {isIndexable ? (
+            <p><strong>Need to reach the office?</strong> Call <a href={site.phoneHref}>{site.phone}</a> or email the department above for the fastest response.</p>
+          ) : (
+            <p><strong>Sending a message on this preview:</strong> No contact form submits from this preview host. Call <a href={site.phoneHref}>{site.phone}</a>, email the department above, or use the live form on <a href="https://ctrcinc.org/contact/">ctrcinc.org/contact/</a>.</p>
+          )}
         </div>
       </div>
       <aside class="aside-box">

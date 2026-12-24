@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import site from '../content/site.json';
+const isIndexable = process.env.INDEXABLE === '1';
 ---
 <Base
   title="Careers"
@@ -14,13 +15,14 @@ import site from '../content/site.json';
     lede="CTRC offers a dynamic working environment of engaging staff, heroic participants, benevolent volunteers, and a commendable herd of therapy horses."
     ctaLabel="Instructor Training"
     ctaHref="/instructortraining/"
-    ctaStyle="outline"
+    ctaStyle="gift"
+    ctaIcon="arrow"
     secondaryLabel="Contact Us"
     secondaryHref="/contact/"
-    photo="/photos/volunteer-sidewalkers.webp"
-    photoAlt="A smiling CTRC team member stands beside a golden therapy horse in the barn."
+    photo="/photos/lesson-arena-team-2.webp"
+    photoAlt="CTRC riders, horses, and team members prepare for lessons under the sunlit covered arena."
     photoWidth={1400}
-    photoHeight={1001}
+    photoHeight={1120}
   />
 
   <section class="band band-paper" aria-labelledby="open-roles">
@@ -41,7 +43,11 @@ import site from '../content/site.json';
         </li>
       </ul>
       <div class="notice-box" style="grid-column: 1 / 9;">
-        <p><strong>How to apply:</strong> Both positions are open until filled. Call Program Director Loraine O’Keefe at <a href={site.phoneHref}>{site.phone}</a> or apply through <a href="https://ctrcinc.org/careers/">ctrcinc.org/careers/</a>.</p>
+        {isIndexable ? (
+          <p><strong>How to apply:</strong> Both positions are open until filled. Call Program Director Loraine O’Keefe at <a href={site.phoneHref}>{site.phone}</a> or email <a href={`mailto:${site.emails.volunteer}`}>{site.emails.volunteer}</a>.</p>
+        ) : (
+          <p><strong>How to apply:</strong> Both positions are open until filled. Call Program Director Loraine O’Keefe at <a href={site.phoneHref}>{site.phone}</a> or apply through <a href="https://ctrcinc.org/careers/">ctrcinc.org/careers/</a>.</p>
+        )}
       </div>
     </div>
   </section>

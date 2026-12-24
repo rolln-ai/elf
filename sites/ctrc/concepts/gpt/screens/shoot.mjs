@@ -22,6 +22,26 @@ async function save(page, name, fullPage = false) {
     : png);
 }
 
+async function checkContrast(page) {
+  const failures = await page.evaluate(() => {
+    const luminance = color => color.match(/[0-9.]+/g).slice(0, 3).reduce((sum, c, i) => {
+      const s = Number(c) / 255;
+      return sum + [.2126, .7152, .0722][i] * (s <= .04045 ? s / 12.92 : ((s + .055) / 1.055) ** 2.4);
+    }, .05);
+    const issues = [];
+    for (const el of document.querySelectorAll('body *')) {
+      if (!el.getClientRects().length || ![...el.childNodes].some(node => node.nodeType === 3 && node.textContent.trim())) continue;
+      let surface = el;
+      while (getComputedStyle(surface).backgroundColor === 'rgba(0, 0, 0, 0)') surface = surface.parentElement;
+      const a = luminance(getComputedStyle(el).color);
+      const b = luminance(getComputedStyle(surface).backgroundColor);
+      if (Math.max(a, b) / Math.min(a, b) < 4.5) issues.push(el.textContent);
+    }
+    return issues;
+  });
+  assert.deepEqual(failures, []);
+}
+
 try {
   for (const [width, height, name] of sizes) {
     const page = await browser.newPage({
@@ -56,8 +76,13 @@ try {
     assert.equal(metrics.nav, true);
     assert.equal(metrics.broken, 0);
     assert.deepEqual(metrics.small, []);
+    await checkContrast(page);
     if (name) await save(page, name + '-first');
     else if (process.env.REVIEW && [1440, 1280, 768, 1024].includes(width)) await save(page, 'check-' + width);
+    if (process.env.REVIEW && [768, 1024, 1440].includes(width) && height !== 1110) {
+      await page.locator('.lesson').evaluate(img => img.decode());
+      await page.locator('.ride').screenshot({path: output('check-programs-' + width)});
+    }
     if (width === 1440 && height === 900) {
       for (const selector of ['.moment', '.faces', '.celebrate']) {
         await page.locator(selector).evaluate(el => el.scrollIntoView({block: 'center'}));
@@ -78,6 +103,17 @@ try {
     assert.deepEqual(errors, []);
     assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
     if (name) await save(page, name + '-full', true);
+    if (name) {
+      await page.keyboard.press('Tab');
+      assert.equal(await page.evaluate(() => document.activeElement.className), 'skip');
+      await page.keyboard.press('Enter');
+      await page.keyboard.press('Tab');
+      assert.equal(await page.evaluate(() => document.activeElement.textContent.trim()), 'Dakota’s story');
+      for (const selector of ['nav .outline', 'nav .gift', '.primary .button']) {
+        await page.locator(selector).hover();
+        await checkContrast(page);
+      }
+    }
     await page.close();
   }
 } finally {

@@ -1,0 +1,964 @@
+/* ==========================================================================
+   Colorado Therapeutic Riding Center (CTRC) - "In Stride" Concept
+   Tokens, shared 12-column grid, full-bleed color fields, and stride motion.
+   ========================================================================== */
+
+:root {
+  /* CTRC Brand Palette */
+  --ctrc-blue: #105378;
+  --deep-blue: #0A3650;
+  --sky-blue: #6EC1E4;
+  --ice-tint: #E3F2FA;
+  --meadow-green: #A0CE4E;
+  --meadow-dark: #4A6E14;
+  --warm-paper: #FAF9F5;
+  --charcoal: #282A2B;
+  --ink: #1D252C;
+  --white: #FFFFFF;
+
+  /* Role Tokens */
+  --surface-paper: var(--warm-paper);
+  --surface-blue: var(--ctrc-blue);
+  --surface-deep: var(--deep-blue);
+  --surface-meadow: var(--meadow-green);
+  --surface-ice: var(--ice-tint);
+  --surface-footer: var(--charcoal);
+
+  /* Typography */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Atkinson Hyperlegible Next", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Shared Grid & Rhythm */
+  --container-max: 1320px;
+  --gutter: clamp(16px, 3vw, 40px);
+  --col-gap: clamp(16px, 2vw, 32px);
+  --section-pad: clamp(3.5rem, 7vw, 6.25rem);
+
+  /* Intentional Radius System (no uniform rounded-2xl slop) */
+  --radius-pill: 999px;
+  --radius-wide: 6px;
+  --radius-portrait: 14px;
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--surface-paper);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.1875rem; /* 19px desktop base */
+  line-height: 1.55;
+  background-color: var(--surface-paper);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+blockquote,
+address {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 50, "opsz" 72;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sky-blue);
+  outline-offset: 3px;
+}
+
+.band-ice :focus-visible,
+.hero :focus-visible,
+.site-header :focus-visible,
+.band-meadow :focus-visible {
+  outline-color: var(--deep-blue);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Skip Link */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -120px;
+  z-index: 200;
+  padding: 14px 20px;
+  background: var(--deep-blue);
+  color: var(--white);
+  font-weight: 700;
+  border-radius: var(--radius-wide);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Shared Container and 12-Column Grid */
+.container {
+  width: min(100%, var(--container-max));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  row-gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.col-all { grid-column: 1 / -1; }
+.col-left-5 { grid-column: 1 / span 5; }
+.col-left-6 { grid-column: 1 / span 6; }
+.col-left-7 { grid-column: 1 / span 7; }
+.col-right-5 { grid-column: 8 / -1; }
+.col-right-6 { grid-column: 7 / -1; }
+.col-right-7 { grid-column: 6 / -1; }
+
+.col-1-3 { grid-column: 1 / span 3; }
+.col-1-4 { grid-column: 1 / span 4; }
+.col-1-5 { grid-column: 1 / span 5; }
+.col-1-8 { grid-column: 1 / span 8; }
+.col-4-12 { grid-column: 4 / -1; }
+.col-5-8 { grid-column: 5 / span 4; }
+.col-6-8 { grid-column: 6 / span 3; }
+.col-6-12 { grid-column: 6 / -1; }
+.col-9-10 { grid-column: 9 / span 2; }
+.col-9-12 { grid-column: 9 / -1; }
+.col-11-12 { grid-column: 11 / -1; }
+
+/* ==========================================================================
+   Buttons and Links (All >= 48px tap targets, WCAG AA/AAA checked)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.72rem 1.5rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+/* White on CTRC Blue: 8.30:1 */
+.btn-solid-blue {
+  background-color: var(--ctrc-blue);
+  color: var(--white);
+}
+.btn-solid-blue:hover {
+  background-color: var(--deep-blue);
+}
+
+/* CTRC Blue outline on Warm Paper: 7.88:1 */
+.btn-outline-blue {
+  background-color: transparent;
+  color: var(--ctrc-blue);
+  border-color: var(--ctrc-blue);
+}
+.btn-outline-blue:hover {
+  background-color: var(--ice-tint);
+  color: var(--deep-blue);
+  border-color: var(--deep-blue);
+}
+
+/* Ink on Meadow Green: 8.45:1 (NEVER white on meadow green) */
+.btn-solid-meadow {
+  background-color: var(--meadow-green);
+  color: var(--ink);
+}
+.btn-solid-meadow:hover {
+  background-color: var(--white);
+  color: var(--deep-blue);
+}
+
+/* White on Deep Blue: 12.68:1 */
+.btn-solid-deep {
+  background-color: var(--deep-blue);
+  color: var(--white);
+}
+.btn-solid-deep:hover {
+  background-color: var(--ink);
+}
+
+/* Ink on Sky Blue: 7.69:1 (NEVER white on sky blue) */
+.btn-solid-sky {
+  background-color: var(--sky-blue);
+  color: var(--ink);
+}
+.btn-solid-sky:hover {
+  background-color: var(--white);
+  color: var(--deep-blue);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding-inline: 0.2rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 2px;
+}
+
+.text-link-blue { color: var(--ctrc-blue); }
+.text-link-blue:hover { color: var(--deep-blue); }
+
+.text-link-ice { color: var(--ice-tint); }
+.text-link-ice:hover { color: var(--white); }
+
+.text-link-ink { color: var(--ink); }
+.text-link-ink:hover { color: var(--deep-blue); }
+
+.text-link-sky { color: var(--sky-blue); }
+.text-link-sky:hover { color: var(--white); }
+
+.action-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+/* ==========================================================================
+   Header (Donate solid + Volunteer clear second action on desktop AND phone)
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background-color: var(--surface-paper);
+  border-bottom: 1px solid rgba(16, 83, 120, 0.14);
+}
+
+.header-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 68px;
+  padding-block: 8px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  height: 42px;
+  width: auto;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem 1.75rem;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--ctrc-blue);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--deep-blue);
+  text-decoration: underline;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-shrink: 0;
+}
+
+.stride-rail {
+  height: 3px;
+  width: 100%;
+  background-color: var(--meadow-green);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* ==========================================================================
+   Band 1: Hero (Full-bleed Abigail top band + Warm Paper below)
+   ========================================================================== */
+.hero {
+  background-color: var(--surface-paper);
+  color: var(--ink);
+  overflow: clip;
+}
+
+.hero-band {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 49.5% 50.5%;
+  gap: 4px;
+  background-color: var(--surface-paper);
+  height: clamp(290px, 47vh, 450px);
+  overflow: clip;
+}
+
+.hero-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: clip;
+}
+
+.hero-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Frame Abigail's helmet + all 3 smiling faces cleanly above bottom edge */
+.hero-frame-primary img {
+  object-position: 50% 24%;
+}
+
+/* Frame Abigail, horse, sidewalkers, and horse leader cleanly */
+.hero-frame-companion img {
+  object-position: 50% 18%;
+}
+
+.hero-copy-wrap {
+  padding-block: clamp(1.35rem, 3.2vh, 2.5rem) clamp(1.75rem, 4.2vh, 3.25rem);
+}
+
+.hero-headline {
+  font-size: clamp(1.625rem, min(2.9vw, 4.3vh), 2.75rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ctrc-blue);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.35rem;
+}
+
+.hero-location {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem 0.65rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hero-location a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--ctrc-blue);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.loc-sep {
+  color: var(--ctrc-blue);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Shared Full-Bleed Color Bands
+   ========================================================================== */
+.band {
+  padding-block: var(--section-pad);
+  overflow: clip;
+}
+
+.band-blue {
+  background-color: var(--surface-blue);
+  color: var(--white);
+}
+
+.band-meadow {
+  background-color: var(--surface-meadow);
+  color: var(--ink);
+}
+
+.band-ice {
+  background-color: var(--surface-ice);
+  color: var(--ink);
+}
+
+.band-deep {
+  background-color: var(--surface-deep);
+  color: var(--white);
+}
+
+.section-heading {
+  font-size: clamp(2.125rem, 4.4vw, 3.625rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.band-blue .section-heading,
+.band-deep .section-heading {
+  color: var(--white);
+}
+
+.band-meadow .section-heading {
+  color: var(--deep-blue);
+}
+
+.band-ice .section-heading {
+  color: var(--ctrc-blue);
+}
+
+.band-intro {
+  align-items: end;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.band-lede {
+  font-size: clamp(1.125rem, 1.45vw, 1.3125rem);
+  line-height: 1.5;
+  max-width: 58ch;
+}
+
+.band-blue .band-lede {
+  color: var(--ice-tint);
+}
+
+.band-deep .band-lede {
+  color: var(--ice-tint);
+}
+
+.band-meadow .band-lede {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.band-cta {
+  align-items: center;
+  margin-top: clamp(2.25rem, 4.5vw, 3.5rem);
+}
+
+/* ==========================================================================
+   Band 2: Programs Stride Index (Full-width rows, NOT 3 equal cards)
+   ========================================================================== */
+.stride-list {
+  list-style: none;
+  padding: 0;
+  border-top: 2px solid rgba(227, 242, 250, 0.32);
+}
+
+.stride-row {
+  padding-block: clamp(1.75rem, 3.2vw, 2.75rem);
+  border-bottom: 1px solid rgba(227, 242, 250, 0.28);
+  align-items: center;
+}
+
+.stride-title h3 {
+  font-size: clamp(1.5rem, 2.3vw, 2.125rem);
+  font-weight: 800;
+  line-height: 1.12;
+  color: var(--white);
+}
+
+.stride-meta {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ice-tint);
+}
+
+.stride-body p {
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+
+.inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.stride-photo {
+  border-radius: var(--radius-wide);
+  overflow: clip;
+  aspect-ratio: 4 / 3;
+  background-color: var(--deep-blue);
+}
+
+.stride-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+.eligibility-note {
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--ice-tint);
+}
+
+/* ==========================================================================
+   Band 3: Concrete Gift Impact Ledger on Meadow Green
+   ========================================================================== */
+.gift-ledger {
+  list-style: none;
+  padding: 0;
+  border-top: 2px solid var(--deep-blue);
+}
+
+.gift-row {
+  align-items: baseline;
+  padding-block: clamp(1.25rem, 2.4vw, 1.85rem);
+  padding-inline: clamp(0.75rem, 1.8vw, 1.5rem);
+  border-bottom: 1px solid rgba(10, 54, 80, 0.32);
+}
+
+.gift-amount {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--deep-blue);
+}
+
+.gift-impact {
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Highlighted mid-level gift ($500) in Deep Blue with crisp White text (12.68:1) */
+.gift-row-featured {
+  background-color: var(--deep-blue);
+  color: var(--white);
+  border-radius: var(--radius-wide);
+  border-bottom: none;
+  margin-block: 0.5rem;
+}
+
+.gift-row-featured .gift-amount {
+  color: var(--meadow-green); /* 6.90:1 on Deep Blue */
+}
+
+.gift-row-featured .gift-impact {
+  color: var(--white);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Band 4: Volunteer & Sarah's Happy Place on Ice Tint
+   ========================================================================== */
+.volunteer-layout {
+  align-items: center;
+}
+
+.portrait-frame {
+  border-radius: var(--radius-portrait);
+  overflow: clip;
+  background-color: var(--ctrc-blue);
+}
+
+.portrait-frame img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.volunteer-content {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 2.2vw, 1.75rem);
+}
+
+.story-quote {
+  padding-left: 1.25rem;
+  border-left: 4px solid var(--ctrc-blue);
+}
+
+.story-quote p {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2.1vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--deep-blue);
+}
+
+.story-quote footer {
+  margin-top: 0.75rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--ctrc-blue);
+}
+
+.body-copy {
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  color: var(--ink);
+  max-width: 58ch;
+}
+
+/* ==========================================================================
+   Band 5: Retired Horse Sanctuary & Herd on Deep Blue
+   ========================================================================== */
+.sanctuary-spread {
+  align-items: start;
+}
+
+.spread-wide {
+  border-radius: var(--radius-wide);
+  overflow: clip;
+}
+
+.spread-wide img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.spread-portrait img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border-radius: var(--radius-portrait);
+}
+
+.spread-portrait figcaption {
+  margin-top: 0.85rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--ice-tint);
+}
+
+/* ==========================================================================
+   Footer (Charcoal #282A2B)
+   ========================================================================== */
+.site-footer {
+  background-color: var(--surface-footer);
+  color: var(--white);
+  padding-block: clamp(3rem, 6vw, 4.75rem) 2.25rem;
+}
+
+.footer-logo {
+  height: 44px;
+  width: auto;
+  filter: brightness(0) invert(1);
+  margin-bottom: 1.25rem;
+}
+
+.footer-address {
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ice-tint);
+}
+
+.footer-address a {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.footer-ein {
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  color: var(--ice-tint);
+}
+
+.footer-col h2 {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--meadow-green); /* 7.85:1 on Charcoal */
+  margin-bottom: 0.75rem;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.footer-col a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1rem;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.footer-col a:hover {
+  color: var(--sky-blue);
+  text-decoration: underline;
+}
+
+.footer-note {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(227, 242, 250, 0.22);
+  font-size: 0.9375rem;
+  color: var(--ice-tint);
+}
+
+.footer-note a {
+  color: var(--ice-tint);
+  text-decoration: underline;
+}
+
+.footer-note a:hover {
+  color: var(--white);
+}
+
+/* ==========================================================================
+   Scroll-Driven Stride Motion (CSS-only, progressive enhancement)
+   - Never moves text someone is trying to read
+   - animation-timeline declared in its own rule AFTER animation shorthand
+   - All ancestors use overflow: clip (never overflow: hidden)
+   ========================================================================== */
+@keyframes stride-rail-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes stride-hero-settle {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+@keyframes stride-photo-step {
+  from {
+    transform: scale(0.96);
+    clip-path: inset(4% 0 0 0);
+  }
+  to {
+    transform: scale(1);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stride-rail {
+      animation: stride-rail-progress linear both;
+    }
+    html .stride-rail {
+      animation-timeline: scroll(root block);
+    }
+
+    .hero-frame img {
+      animation: stride-hero-settle linear both;
+    }
+    html .hero-frame img {
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+
+    .stride-photo img,
+    .spread-wide img,
+    .spread-portrait img {
+      animation: stride-photo-step ease-out both;
+    }
+    html .stride-photo img,
+    html .spread-wide img,
+    html .spread-portrait img {
+      animation-timeline: view();
+      animation-range: entry 0% cover 26%;
+    }
+  }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (1024, 768, 390 - zero horizontal overflow)
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .site-nav {
+    display: none;
+  }
+
+  .col-left-5,
+  .col-left-6,
+  .col-left-7,
+  .col-right-5,
+  .col-right-6,
+  .col-right-7 {
+    grid-column: 1 / -1;
+  }
+
+  .hero-location {
+    justify-content: flex-start;
+  }
+
+  .stride-title { grid-column: 1 / span 6; }
+  .stride-body { grid-column: 1 / span 6; }
+  .stride-photo {
+    grid-column: 7 / -1;
+    grid-row: 1 / span 2;
+  }
+
+  .col-1-5 { grid-column: 1 / span 5; }
+  .col-6-12 { grid-column: 6 / -1; }
+
+  .footer-brand { grid-column: 1 / -1; margin-bottom: 1rem; }
+  .col-6-8 { grid-column: 1 / span 4; }
+  .col-9-10 { grid-column: 5 / span 4; }
+  .col-11-12 { grid-column: 9 / -1; }
+}
+
+@media (max-width: 767px) {
+  body {
+    font-size: 1.125rem; /* 18px minimum on phones */
+  }
+
+  .header-grid {
+    min-height: 64px;
+    gap: 0.5rem;
+  }
+
+  .brand-logo {
+    height: 32px;
+  }
+
+  .header-actions {
+    gap: 0.45rem;
+  }
+
+  .header-actions .btn {
+    padding: 0.65rem 0.9rem;
+    font-size: 0.9375rem;
+  }
+
+  /* On phones, Abigail's primary photo runs edge-to-edge alone with all 3 faces clean */
+  .hero-band {
+    grid-template-columns: 1fr;
+    height: auto;
+    aspect-ratio: 1500 / 940;
+  }
+
+  .hero-frame-companion {
+    display: none;
+  }
+
+  .hero-copy-wrap {
+    padding-block: 1.35rem 2rem;
+  }
+
+  .hero-headline {
+    font-size: 1.6rem;
+    line-height: 1.16;
+  }
+
+  .hero-location {
+    font-size: 1rem;
+  }
+
+  .grid-12 {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+  }
+
+  .col-1-3,
+  .col-1-4,
+  .col-1-5,
+  .col-1-8,
+  .col-4-12,
+  .col-5-8,
+  .col-6-8,
+  .col-6-12,
+  .col-9-10,
+  .col-9-12,
+  .col-11-12,
+  .stride-title,
+  .stride-body,
+  .stride-photo {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .stride-photo {
+    order: -1;
+  }
+
+  .gift-row {
+    row-gap: 0.45rem;
+    padding-inline: 1rem;
+  }
+
+  .footer-col a {
+    min-height: 48px;
+  }
+}

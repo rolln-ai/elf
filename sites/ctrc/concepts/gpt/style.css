@@ -56,7 +56,7 @@ header, .intro, .giving, footer { background: var(--blue); color: white; --focus
 .contact, .extra { gap: 1.6em; }
 .utility a { font-weight: 600; }
 nav { display: flex; align-items: center; justify-content: space-between; padding-top: clamp(18px, 2.8vh, 32px); }
-.brand img { width: clamp(160px, 14.3vw, 206px); filter: brightness(0) invert(1); }
+.brand img { width: clamp(160px, 14.3vw, 206px); filter: grayscale(1) invert(1) brightness(1.42); mix-blend-mode: screen; }
 .actions { gap: .7em; }
 .paths { gap: clamp(24px, 3vw, 54px); }
 .paths a { white-space: nowrap; }
@@ -66,11 +66,11 @@ nav { display: flex; align-items: center; justify-content: space-between; paddin
 /* The end of the mission shares the baseline area of its second display line. */
 h1 {
   grid-column: 1/-1; display: grid; grid-template-columns: auto 1fr; align-items: center;
-  column-gap: .32em; padding-block: clamp(36px, 6.3vh, 86px) clamp(58px, 8vh, 88px);
-  font: 400 clamp(3rem, min(6.73vw, 11.5vh), 103px)/1 var(--display); letter-spacing: -.055em;
+  gap: .06em .36em; padding-block: clamp(30px, 5.55vh, 86px) clamp(58px, 8vh, 88px);
+  font: 400 clamp(3rem, min(6.58vw, 11.42vh), 101px)/1 var(--display); letter-spacing: -.037em;
 }
 h1 > span:first-child { grid-column: 1/-1; }
-.continuation { font: 500 clamp(19px, min(1.8vw, 3vh), 28px)/1.15 var(--text); letter-spacing: -.017em; color: var(--ice); text-wrap: pretty; }
+.continuation { font: 500 clamp(19px, min(1.73vw, 3vh), 28px)/1.15 var(--text); letter-spacing: -.017em; color: var(--ice); text-wrap: pretty; }
 .feature { grid-column: 1/-1; }
 .moment, .celebrate { position: relative; }
 .moment img, .celebrate img { border-radius: 0 9vw 0 9vw; }
@@ -78,7 +78,7 @@ h1 > span:first-child { grid-column: 1/-1; }
 .fan { position: absolute; fill: var(--green); width: 29%; left: 3.2%; top: 0; transform: translateY(-29%); transform-origin: 50% 94%; pointer-events: none; }
 .feature figcaption { padding: 18px 0 30px; }
 .section { padding-block: clamp(76px, 8vw, 144px); align-items: center; }
-h2 { font: 400 clamp(3rem, min(6.3vw, 11vh), 98px)/1 var(--display); letter-spacing: -.055em; color: var(--blue); }
+h2 { font: 400 clamp(3rem, min(6.3vw, 11vh), 98px)/1 var(--display); letter-spacing: -.037em; color: var(--blue); }
 .primary, .programs { grid-column: 1/7; }
 .primary { align-self: end; }
 .primary p, .copy > p { margin: 1.15em 0 1.45em; max-width: 46ch; }
@@ -88,7 +88,7 @@ h2 { font: 400 clamp(3rem, min(6.3vw, 11vh), 98px)/1 var(--display); letter-spac
 .programs li:last-child { border-bottom: 2px solid var(--blue); }
 .programs a { width: 100%; justify-content: space-between; font-size: clamp(21px, 2.05vw, 32px); color: var(--blue); line-height: 1.14; padding-block: .65em; }
 .volunteer { background: var(--ice); }
-.portrait { grid-column: 1/6; border-radius: 50% 50% 0 0 / 40% 40% 0 0; }
+.portrait { grid-column: 1/6; border-radius: 0 42% 0 42% / 0 33.6% 0 33.6%; }
 .copy { grid-column: 7/-1; }
 blockquote { margin: 1.25em 0 1.6em; color: var(--deep); }
 blockquote p { font-size: clamp(26px, 2.65vw, 40px); line-height: 1.18; letter-spacing: -.025em; font-weight: 550; text-wrap: pretty; }
@@ -159,20 +159,24 @@ footer .grid .credit { grid-column: 1/-1; padding-top: 24px; border-top: 1px sol
   .portrait { grid-column: 1/7; }
   .giving .copy { padding: 0; }
   .giving .line { gap: 8px 18px; }
-  footer .grid > * { grid-column: span 3; }
   footer { font-size: 18px; }
+}
+@media (min-width: 761px) and (max-width: 835px) {
+  .brand img { width: 133px; }
+  nav .button { padding-inline: .75em; }
+  nav .gift .icon { display: none; }
 }
 @media (max-width: 760px) {
   body { font-size: 18px; }
   .extra, .contact .icon { display: none; }
   .contact { justify-content: space-between; width: 100%; gap: .35em; font-size: clamp(14px, 3.9vw, 17px); letter-spacing: -.02em; }
   nav { flex-wrap: wrap; padding-top: 13px; row-gap: 8px; }
-  .brand img { width: min(35vw, 164px); }
+  .brand img { width: min(33vw, 164px); }
   .actions { gap: 8px; }
-  nav .button { font-size: clamp(16px, 4.4vw, 18px); padding-inline: .84em; min-height: 48px; }
+  nav .button { font-size: clamp(16px, 4.4vw, 18px); padding-inline: .78em; min-height: 48px; }
   nav .icon { display: none; }
   .paths { order: 1; flex-basis: 100%; gap: 0; justify-content: space-between; }
-  h1 { display: block; font-size: clamp(31px, min(11.3vw, 6.9vh), 64px); line-height: .99; padding-block: 30px 46px; }
+  h1 { display: block; font-size: clamp(31px, min(10.85vw, 6.9vh), 64px); line-height: 1.035; padding-block: 30px 42px; }
   h1 span { display: block; }
   .continuation { font-size: clamp(20px, 4.9vw, 24px); line-height: 1.26; margin-top: 16px; }
   .moment img { aspect-ratio: 1.12; object-position: 30% top; }
@@ -190,6 +194,7 @@ footer .grid .credit { grid-column: 1/-1; padding-top: 24px; border-top: 1px sol
   blockquote { margin: 1.15em 0; }
   .faces { gap: 1.4vw; }
   .faces figcaption { display: none; }
+  .herd p { grid-column: 1/-1; }
   .herd .line, .giving .line { flex-wrap: wrap; gap: 8px 20px; }
   .giving .section { padding-top: 84px; row-gap: 34px; }
   .giving h2 { font-size: clamp(40px, 11.3vw, 62px); }
@@ -198,8 +203,9 @@ footer .grid .credit { grid-column: 1/-1; padding-top: 24px; border-top: 1px sol
 }
 @media (max-width: 365px) {
   .contact { flex-wrap: wrap; justify-content: center; padding-top: 10px; gap: 0 10px; }
+  .brand img { width: 30vw; }
   .actions { gap: 5px; }
-  nav .button { padding-inline: .6em; }
+  nav .button { padding-inline: .52em; }
   .paths, .feature figcaption { font-size: 16px; }
   .feature figcaption { flex-wrap: wrap; gap: 0 12px; }
   footer .grid > * { grid-column: 1/-1; }
@@ -207,6 +213,6 @@ footer .grid .credit { grid-column: 1/-1; padding-top: 24px; border-top: 1px sol
 @media (forced-colors: active) {
   .button { border-color: LinkText; }
   .fan { display: none; }
-  .brand img { filter: none; background: white; forced-color-adjust: none; }
+  .brand img { filter: none; mix-blend-mode: normal; background: white; forced-color-adjust: none; }
   :focus-visible { outline-color: Highlight; }
 }

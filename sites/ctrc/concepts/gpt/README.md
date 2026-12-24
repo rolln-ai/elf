@@ -39,7 +39,7 @@ Focus rings are white against dark fields and blue against light ones. The fan i
 
 ## Sources and judgment calls
 
-Photography and logo come from the supplied CTRC photo inventory. The lead uses dakota-riding-2, followed by abraham-speech-2, sarah-grooming-magic, herd-roarke, herd-trigger, herd-handsome, sanctuary-saunder, herd-dilly, and lesson-arena-team-1. The source images retain their original credits in the WebP copies. The wide lead uses a top crop to keep the high five in view.
+Photography and logo come from the supplied CTRC photo inventory. The lead uses dakota-riding-2, followed by abraham-speech-2, sarah-grooming-magic, herd-roarke, herd-trigger, herd-handsome, sanctuary-saunder, herd-dilly, and lesson-arena-team-1. The source images retain their original credits in the WebP copies. The supplied logo PNG has a white background. Grayscale, inversion, and screen blending leave the wordmark white on blue. The wide lead uses a top crop to keep the high five in view.
 
 [Mission](https://ctrcinc.org/), [Dakota](https://ctrcinc.org/2026/06/23/2025-child-rider-of-the-year-dakota/), [ages](https://ctrcinc.org/about/), [Sarah](https://ctrcinc.org/2026/12/14/sarahs-happy-place/), [volunteer requirements](https://ctrcinc.org/become-a-volunteer/), [herd](https://ctrcinc.org/meettheherd/), [Saunder](https://ctrcinc.org/retired-horse-sanctuary/), [lesson fees](https://ctrcinc.org/becomeasupporter/), and [gift example](https://ctrcinc.org/2026-paint-the-pony/) come from CTRC’s local crawl and shared brief. The $55 example is set as a sentence. The header uses Donate as assigned and the closing action uses Give a gift. Links go to the supplied destinations. No forms are embedded or submitted.
 

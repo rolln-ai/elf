@@ -36,7 +36,7 @@ async function shoot({ name, width, height, dsf, full, isMobile = false }) {
 await shoot({ name: 'desktop-first.png', width: 1440, height: 900, dsf: 1, full: false });
 await shoot({ name: 'desktop-full.png', width: 1440, height: 900, dsf: 1, full: true });
 await shoot({ name: 'mobile-first.png', width: 390, height: 844, dsf: 2, full: false, isMobile: true });
-await shoot({ name: 'mobile-full.png', width: 390, height: 844, dsf: 2, full: true, isMobile: true });
+await shoot({ name: 'mobile-full.png', width: 390, height: 844, dsf: 1, full: true, isMobile: true });
 
 // Extra check viewports, not committed as deliverables beyond logging overflow.
 for (const [width, height] of [[1280, 720], [1024, 768], [768, 1024]]) {

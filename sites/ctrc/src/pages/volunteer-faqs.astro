@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import site from '../content/site.json';
+---
+<Base
+  title="Volunteer FAQs"
+  description="Answers about age limits, background screening, what to wear at the barn, training, and schedules for CTRC volunteers."
+  canonicalPath="/volunteer-faqs/"
+  currentPath="/volunteer-faqs/"
+>
+  <PageHero
+    title="Volunteer FAQs"
+    lede="What to expect, what to wear in the arena, and how training works before your first shift at CTRC."
+    ctaLabel="Apply to Volunteer"
+    ctaHref={site.links.volunteerApply}
+    ctaStyle="gift"
+    secondaryLabel="Become a Volunteer"
+    secondaryHref="/become-a-volunteer/"
+    photo="/photos/volunteer-debi-patron.webp"
+    photoAlt="Volunteer Debi smiles warmly nose-to-nose with a white therapy horse in the barn."
+    photoWidth={1200}
+    photoHeight={1800}
+    portrait={true}
+  />
+
+  <section class="band band-paper" aria-labelledby="vfaq-h">
+    <div class="wrap grid">
+      <h2 id="vfaq-h" style="grid-column: 1 / -1;">Common volunteer questions</h2>
+      <ul class="ruled-list">
+        <li>
+          <span class="ruled-label">Who can volunteer?</span>
+          <span class="ruled-body">Anyone age 14 with prior horse experience, or age 16 and older without horse experience. No previous experience with horses or disabilities is needed; CTRC staff train every volunteer.</span>
+        </li>
+        <li>
+          <span class="ruled-label">Is a background check required?</span>
+          <span class="ruled-body">Yes, volunteers age 18 and older complete a Verified Volunteer screening via <a href={site.links.backgroundCheck}>Sterling Volunteers</a> (~$15, valid for one year), except project-based group volunteers and court-mandated volunteers.</span>
+        </li>
+        <li>
+          <span class="ruled-label">What should I wear?</span>
+          <span class="ruled-body">Closed-toe, securely tied hard-soled shoes or boots (sneakers are permitted; no sandals, open-toed, or slip-on shoes). Dress in weather-appropriate layers, mid-thigh or longer shorts or pants (no skirts), and comfortable tops with thick straps that cover the midsection.</span>
+        </li>
+        <li>
+          <span class="ruled-label">When are shifts held?</span>
+          <span class="ruled-body">Classes run five days a week (Tuesday through Saturday during sessions), and barn help and mucking run Mondays too. Staff are on site Monday to Friday 9:00am to 4:00pm and Saturday 8:30am to 3:30pm during sessions.</span>
+        </li>
+        <li>
+          <span class="ruled-label">Can I visit first?</span>
+          <span class="ruled-body">Yes. Call <a href={site.phoneHref}>{site.phone}</a> or email <a href={`mailto:${site.emails.volunteer}`}>{site.emails.volunteer}</a> to schedule a guided tour of the farm.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>

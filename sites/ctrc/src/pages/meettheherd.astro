@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import herd from '../content/herd.json';
+---
+<Base
+  title="Meet the Herd"
+  description="Meet CTRC’s 25+ therapy horses on 39 acres in Longmont, Colorado, including Roarke, Handsome, Trigger, Dilly, Magic, and more."
+  canonicalPath="/meettheherd/"
+  currentPath="/meettheherd/"
+>
+  <PageHero
+    title="Meet the Herd"
+    lede={herd.intro}
+    ctaLabel="Be a Horse Hero"
+    ctaHref="/horsehero/"
+    ctaStyle="gift"
+    secondaryLabel="Retired Horse Sanctuary"
+    secondaryHref="/retired-horse-sanctuary/"
+    photo="/photos/herd-pasture-wide.webp"
+    photoAlt="Five CTRC therapy horses stand together in snowy Colorado winter pasture under golden morning light."
+    photoWidth={1600}
+    photoHeight={1067}
+  />
+
+  <section class="band band-ice" aria-labelledby="care-h">
+    <div class="wrap grid">
+      <div class="prose-block">
+        <h2 id="care-h">Part of the family</h2>
+        <p>{herd.care}</p>
+      </div>
+      <aside class="aside-box">
+        <h3>Lifelong retirement care</h3>
+        <p>Every horse who serves CTRC has a safe, loving home for life through CTRC’s GFAS-accredited Retired Horse Sanctuary.</p>
+        <a href="/retired-horse-sanctuary/" class="button">Visit the Sanctuary</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band band-paper" aria-labelledby="herd-roster">
+    <div class="wrap grid">
+      <h2 id="herd-roster" style="grid-column: 1 / -1;">Our therapeutic riding horses</h2>
+      <div class="herd-grid">
+        {herd.horses.map((h) => (
+          <article class="horse-entry">
+            {h.photo && <img src={h.photo} width="700" height="805" loading="lazy" alt={h.alt || h.name} />}
+            <h3>{h.name}</h3>
+            <p class="horse-meta">{[h.breed, h.color, h.size].filter(Boolean).join(' · ')}</p>
+            <p>{h.bio}</p>
+            <p class="horse-sponsor">{h.sponsor}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

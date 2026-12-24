@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import site from '../content/site.json';
+---
+<Base
+  title="Paint the Pony"
+  description="Paint the Pony is CTRC’s annual campaign funding three-quarters of lesson costs, horse care, and rider scholarships in Longmont, Colorado."
+  canonicalPath="/2026-paint-the-pony/"
+  currentPath="/2026-paint-the-pony/"
+>
+  <PageHero
+    title="Paint the Pony"
+    lede="Paint the Pony is CTRC’s largest annual campaign, raising funds to eliminate financial barriers so individuals with disabilities can ride regardless of financial situation."
+    ctaLabel="Give to Paint the Pony"
+    ctaHref={site.links.paintThePonyDonate}
+    ctaStyle="gift"
+    secondaryLabel="All ways to give"
+    secondaryHref="/becomeasupporter/"
+    photo="/photos/zachary-portrait.webp"
+    photoAlt="Zachary smiles from horseback in a riding helmet beside the red arena fence."
+    photoWidth={1200}
+    photoHeight={1800}
+    portrait={true}
+  />
+
+  <section class="band band-paper" aria-labelledby="why-ptp">
+    <div class="wrap grid">
+      <div class="prose-block">
+        <h2 id="why-ptp">Why we fundraise</h2>
+        <p>Individuals with disabilities typically incur substantially greater expenses related to medical care, education, transportation, recreation, and daily living. At CTRC, we work to eliminate financial barriers, covering three-quarters of our lesson costs through fundraising.</p>
+        <p>In 2025, CTRC served more than 363 clients across 42 weeks of service, delivering over 14,082 program hours supported by more than 14,741 volunteer hours, 19 program horses, and more than 3,500 supporters.</p>
+        <h3>Stories made possible by Paint the Pony</h3>
+        <ul>
+          <li><a href="/2026/10/21/pat-found-hope-on-horseback-at-ctrc/">Pat Found Hope on Horseback at CTRC</a> (riding weekly for over 10 years while living with ALS)</li>
+          <li><a href="/2026/11/13/keldons-path-to-empowerment/">Keldon’s Path to Empowerment</a> (18 months of equine-assisted therapy on the 39-acre farm)</li>
+          <li><a href="/2026/12/11/zachary-finds-his-light-again/">Zachary Finds His Light Again</a> (two years building trust, curiosity, and confidence on horseback)</li>
+        </ul>
+      </div>
+      <aside class="aside-box">
+        <h3>Donate by check or online</h3>
+        <p>Give online through CTRC’s <a href={site.links.paintThePonyDonate}>Paint the Pony NeonCRM form</a>, or mail a check to CTRC, 11968 Mineral Road, Longmont, CO 80504.</p>
+        <p>Questions? Email <a href={`mailto:${site.emails.development}`}>{site.emails.development}</a>.</p>
+      </aside>
+    </div>
+  </section>
+</Base>

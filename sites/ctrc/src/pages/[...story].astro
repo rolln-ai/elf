@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import stories from '../content/stories.json';
+import site from '../content/site.json';
+
+export function getStaticPaths() {
+  return stories.map((story) => ({
+    params: { story: story.slug },
+    props: { story },
+  }));
+}
+
+const { story } = Astro.props;
+const others = stories.filter((s) => s.slug !== story.slug).slice(0, 3);
+---
+<Base
+  title={story.title}
+  description={story.summary}
+  canonicalPath={`/${story.slug}/`}
+  currentPath={`/${story.slug}/`}
+>
+  <PageHero
+    title={story.title}
+    lede={story.summary}
+    ctaLabel="Give a gift"
+    ctaHref={site.links.donate}
+    ctaStyle="gift"
+    secondaryLabel="All Stories from the Saddle"
+    secondaryHref="/stories-from-the-saddle/"
+    photo={story.photo}
+    photoAlt={story.alt}
+    portrait={story.photo.includes('zachary') || story.photo.includes('keldon') || story.photo.includes('sarah') || story.photo.includes('saunder')}
+  />
+
+  <section class="band band-paper" aria-labelledby="story-body-h">
+    <div class="wrap grid">
+      <div class="prose-block">
+        <p class="story-date" id="story-body-h">Published {story.date}</p>
+        {story.paragraphs.map((p: string) => (
+          <p>{p}</p>
+        ))}
+        <blockquote>
+          <p>{story.quote}</p>
+          <cite>{story.quoteBy}</cite>
+        </blockquote>
+      </div>
+      <aside class="aside-box">
+        <h2>Support riders and volunteers</h2>
+        <p>Lesson fees cover less than 30% of lesson costs. A gift of $55 sponsors a therapeutic riding class for one rider.</p>
+        <a href={site.links.donate} class="button">Give a gift</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band band-ice" aria-labelledby="more-stories-h">
+    <div class="wrap grid">
+      <h2 id="more-stories-h" style="grid-column: 1 / -1;">More stories</h2>
+      <ul class="ruled-list">
+        {others.map((o) => (
+          <li>
+            <span class="ruled-label"><a href={`/${o.slug}/`}>{o.title}</a></span>
+            <span class="ruled-body">{o.summary}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

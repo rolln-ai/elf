@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import site from '../content/site.json';
+---
+<Base
+  title="Legacy Giving"
+  description="Planned and legacy gifts through wills, trusts, retirement accounts, life insurance, IRA rollovers, and stock gifts help sustain CTRC for future generations."
+  canonicalPath="/legacy-giving/"
+  currentPath="/legacy-giving/"
+>
+  <PageHero
+    title="Legacy Giving"
+    lede="When you include Colorado Therapeutic Riding Center in your will or trust, you create a legacy of healing and hope that carries forward for generations."
+    ctaLabel="Planned Giving Inquiry"
+    ctaHref={site.links.plannedGiving}
+    ctaStyle="gift"
+    secondaryLabel="Ways to Give"
+    secondaryHref="/becomeasupporter/"
+    photo="/photos/herd-cream-saunder.webp"
+    photoAlt="Cream and Saunder graze across snowy Colorado Front Range pasture at CTRC."
+    photoWidth={1600}
+    photoHeight={1067}
+  />
+
+  <section class="band band-paper" aria-labelledby="legacy-ways">
+    <div class="wrap grid">
+      <h2 id="legacy-ways" style="grid-column: 1 / -1;">Ways to leave a legacy gift</h2>
+      <ul class="ruled-list">
+        <li><span class="ruled-label">Will or Trust</span><span class="ruled-body">Include Colorado Therapeutic Riding Center, Inc. (EIN {site.ein}, 11968 Mineral Road, Longmont, CO 80504) in your will or living trust.</span></li>
+        <li><span class="ruled-label">Retirement Assets</span><span class="ruled-body">Designate CTRC as a beneficiary of your retirement account to support future generations of riders and horses.</span></li>
+        <li><span class="ruled-label">Life Insurance</span><span class="ruled-body">Name CTRC as a beneficiary of your life insurance policy to sustain equine-assisted programs.</span></li>
+        <li><span class="ruled-label">Charitable Gift Annuity</span><span class="ruled-body">Support CTRC’s future while receiving lifetime income for yourself or loved ones.</span></li>
+        <li><span class="ruled-label">IRA Rollover &amp; Stock Gifts</span><span class="ruled-body">Make a qualified charitable distribution from an IRA or donate appreciated stock to support riders and horses while reducing taxable income.</span></li>
+      </ul>
+      <div style="grid-column: 1 / -1; margin-top: 28px;" class="line">
+        <a href={site.links.plannedGiving} class="button">Open Planned Giving Questionnaire <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a>
+        <a href={`mailto:${site.emails.development}`} class="link">Email {site.emails.development}</a>
+      </div>
+    </div>
+  </section>
+</Base>

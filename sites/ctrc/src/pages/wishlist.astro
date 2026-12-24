@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import site from '../content/site.json';
+---
+<Base
+  title="Wish List"
+  description="High-priority riding helmets, horse supplies, tack room equipment, farm tools, and office supplies needed at CTRC in Longmont, Colorado."
+  canonicalPath="/wishlist/"
+  currentPath="/wishlist/"
+>
+  <PageHero
+    title="Wish List"
+    lede="In-kind donations of riding helmets, horse care items, tack, and farm supplies ease CTRC’s daily operating costs year-round."
+    ctaLabel="Give a gift online"
+    ctaHref={site.links.donate}
+    ctaStyle="gift"
+    secondaryLabel="Contact Us"
+    secondaryHref="/contact/"
+    photo="/photos/saddle-fitting-sink.webp"
+    photoAlt="Black Quarter Horse Sink being fitted with a saddle inside CTRC’s indoor riding arena."
+    photoWidth={1200}
+    photoHeight={1600}
+    portrait={true}
+  />
+
+  <section class="band band-paper" aria-labelledby="wl-priority">
+    <div class="wrap grid">
+      <div class="prose-block">
+        <h2 id="wl-priority">High priority items</h2>
+        <ul>
+          <li>2 Small-sized Troxel Spirit Riding Helmets in navy</li>
+          <li>2 Medium-sized Troxel Spirit Riding Helmets in periwinkle</li>
+          <li>2 Large-sized Troxel Spirit Riding Helmets in teal</li>
+          <li>1 XL-sized Troxel Liberty Riding Helmet in black</li>
+        </ul>
+
+        <h3>For the horses</h3>
+        <ul>
+          <li>Pyranha 1-gallon Wipe’N’Spray, fly masks (with and without ears), and Farnam Apple Elite electrolyte paste</li>
+          <li>70-gallon and 100-gallon Rubbermaid stock water tanks with plugs</li>
+          <li>Unopened large salt blocks and holders, de-wormers (Strongid and Panacur), and Timothy grass or beet pulp pellets</li>
+          <li>Vet supplies (vet wrap, Elastikon, Betadine) and feed store gift cards</li>
+        </ul>
+
+        <h3>For the tack room and center</h3>
+        <ul>
+          <li>Pro Lite multi-riser pads, gel seat savers, stirrup leathers, side-pulls, and new ASTM/SEI certified riding helmets (all sizes)</li>
+          <li>Trail lumber, wheelbarrows, mucking forks and rakes, landscape-grade weed mat, and home or ranch store gift cards</li>
+        </ul>
+
+        <h3>For the office</h3>
+        <ul>
+          <li>Sensory toys, copier paper, card stock, cleaning supplies, coffee, tea, hot chocolate, and volunteer snacks</li>
+        </ul>
+      </div>
+      <aside class="aside-box">
+        <h3>Drop-off and delivery</h3>
+        <p>Drop off new items Monday through Friday, 9:00am to 4:00pm, or ship directly to:</p>
+        <p><strong>Colorado Therapeutic Riding Center</strong><br />11968 Mineral Road<br />Longmont, CO 80504</p>
+        <p>Call <a href={site.phoneHref}>{site.phone}</a> before bringing large equipment.</p>
+      </aside>
+    </div>
+  </section>
+</Base>

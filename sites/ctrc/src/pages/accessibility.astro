@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import site from '../content/site.json';
+---
+<Base
+  title="Accessibility"
+  description="Accessibility statement for the Colorado Therapeutic Riding Center website: WCAG AA/AAA contrast, keyboard navigation, Atkinson Hyperlegible Next type, and reduced motion."
+  canonicalPath="/accessibility/"
+  currentPath="/accessibility/"
+>
+  <PageHero
+    title="Accessibility"
+    lede="Serving people with disabilities starts with a website everyone can read, navigate with a keyboard, and use comfortably on a phone or screen reader."
+    ctaLabel="Contact Us"
+    ctaHref="/contact/"
+    ctaStyle="outline"
+  />
+
+  <section class="band band-paper" aria-labelledby="a11y-body">
+    <div class="wrap grid">
+      <div class="prose-block">
+        <h2 id="a11y-body">How this site is built for access</h2>
+        <ul>
+          <li><strong>Legible type:</strong> Body text uses Atkinson Hyperlegible Next, created for low-vision readers, at 18 to 20 px with generous line spacing.</li>
+          <li><strong>High contrast:</strong> Every text and button color pair meets or exceeds WCAG 2.1 AA contrast, and forced-colors mode is supported.</li>
+          <li><strong>Keyboard and focus:</strong> Every link, button, and menu works by keyboard with a skip-to-content link and clear focus outlines.</li>
+          <li><strong>Reduced motion:</strong> Scroll-linked graphics switch off automatically whenever your device prefers reduced motion.</li>
+        </ul>
+        <p>If you run into any accessibility barrier on this site or need information in an alternate format, please call CTRC at <a href={site.phoneHref}>{site.phone}</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>

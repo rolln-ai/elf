@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import site from '../content/site.json';
+---
+<Base
+  title="Become a Participant"
+  description="Eligibility, weekly fees, and the four-step intake process for therapeutic riding, equine-assisted therapy, and ground lessons at CTRC in Longmont, Colorado."
+  canonicalPath="/rider/"
+  currentPath="/rider/"
+>
+  <PageHero
+    title="Become a Participant"
+    lede="Each week upwards of 130 participants achieve their goals with the aid of committed volunteers, dedicated instructors, and outstanding horses."
+    ctaLabel="Participant Application"
+    ctaHref={site.links.participantApply}
+    ctaStyle="outline"
+    secondaryLabel="Participant FAQs"
+    secondaryHref="/faqs/"
+    photo="/photos/abigail-riding-2.webp"
+    photoAlt="Abigail smiles on horseback alongside her horse leader and two sidewalkers outside the barn."
+    photoWidth={1400}
+    photoHeight={1120}
+  />
+
+  <section class="band band-paper" aria-labelledby="facts-heading">
+    <div class="wrap grid">
+      <div class="prose-block">
+        <h2 id="facts-heading">Need to know</h2>
+        <p>While no clinical diagnosis is necessary to participate, it is required that participants have a need for CTRC’s specialized, therapeutic environment.</p>
+        <ul>
+          <li><strong>Ages:</strong> Participants must be at least 2½ years old to enroll in Equine Assisted Therapy and at least 4 years old to enroll in other equine-assisted activities. There is no maximum age; CTRC’s oldest riders are in their 90s.</li>
+          <li><strong>Mounted weight limit and Ground Lessons:</strong> CTRC has a 200 lb weight limit for mounted riding to protect the horses. Mounted participants between 180 and 200 lbs ride based on horse availability each session. Participants over the weight limit or unable to safely mount can enroll in unmounted Ground Lessons.</li>
+          <li><strong>Class formats:</strong> Group classes (2 to 6 participants) run 45 to 60 minutes per week, and private classes run 30 minutes per week (limited availability), all led by PATH Intl. Certified Therapeutic Riding Instructors. Equine Assisted Therapy is 30 to 60 minutes once a week with a licensed PT, OT, or Speech-Language Pathologist.</li>
+          <li><strong>Weekly fees:</strong> Therapeutic Horsemanship and other equine-assisted services are $50 to $60 per week. Equine Assisted Therapy is $40 per week paid to CTRC plus a separate weekly fee paid directly to the therapist. CTRC does not bill insurance directly, and provides paperwork or receipts on request.</li>
+        </ul>
+      </div>
+      <aside class="aside-box">
+        <h3>Ready to apply?</h3>
+        <p>Complete CTRC’s online Participant Application on JotForm to join the waitlist. A program team member will reach out when space opens.</p>
+        <p>Questions? Call <a href={site.phoneHref}>{site.phone}</a> or visit <a href="/contact/">Contact Us</a>.</p>
+        <a href={site.links.participantApply} class="button">Open Participant Application</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band band-ice" aria-labelledby="intake-heading">
+    <div class="wrap grid">
+      <h2 id="intake-heading" style="grid-column: 1 / -1;">Participant intake process</h2>
+      <ol class="ruled-list">
+        <li>
+          <span class="ruled-label">1. Contact us</span>
+          <span class="ruled-body">Fill out the online <a href={site.links.participantApply}>Participant Application</a>. Once submitted, you are automatically placed on CTRC’s waitlist and a program staff member will contact you as soon as space opens.</span>
+        </li>
+        <li>
+          <span class="ruled-label">2. Submit paperwork</span>
+          <span class="ruled-body">When space becomes available, CTRC sends a Participant Enrollment Packet, including a medical form that must be completed by the participant’s doctor.</span>
+        </li>
+        <li>
+          <span class="ruled-label">3. Evaluation</span>
+          <span class="ruled-body">Once CTRC receives the enrollment packet and medical form, staff schedule a New Participant Evaluation ($50 for Therapeutic Horsemanship; $85 for Equine Assisted Therapy, which may be covered by CES Waivers or insurance) to check safety, develop goals, and build the right rider, volunteer, and horse team.</span>
+        </li>
+        <li>
+          <span class="ruled-label">4. Register to ride</span>
+          <span class="ruled-body">After evaluation confirms CTRC can safely accommodate the participant, you register for the seasonal session and class best suited to your goals.</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band-paper" aria-labelledby="explore-programs">
+    <div class="wrap grid">
+      <div class="prose-block">
+        <h2 id="explore-programs">Explore CTRC programs</h2>
+        <p>Not sure which service is the right fit? Review each program below or call <a href={site.phoneHref}>{site.phone}</a> to talk with our program staff.</p>
+      </div>
+      <ul class="programs" style="grid-column: 1 / 9; margin-right: 0;">
+        <li><a href="/therapeuticriding/">Therapeutic Horsemanship &amp; Ground Lessons <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a></li>
+        <li><a href="/hippotherapy/">Equine Assisted Therapy (PT, OT, Speech) <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a></li>
+        <li><a href="/equine-assisted-mental-health/">Equine Assisted Mental Health <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a></li>
+        <li><a href="/session-schedule/">Session Schedule <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a></li>
+      </ul>
+    </div>
+  </section>
+</Base>

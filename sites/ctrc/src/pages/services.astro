@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import site from '../content/site.json';
+---
+<Base
+  title="Programs & Services"
+  description="Therapeutic Horsemanship, Equine Assisted Therapy (hippotherapy), Equine Assisted Mental Health, Ground Lessons, and Community Groups at CTRC."
+  canonicalPath="/services/"
+  currentPath="/services/"
+>
+  <PageHero
+    title="Equine Assisted Services"
+    lede="Our dynamic equine-assisted services are far more than a mere pony ride. Through working with the horse as a partner and modality, our services produce tangible physical, psychological, cognitive, social, and educational benefits."
+    ctaLabel="Become a Participant"
+    ctaHref="/rider/"
+    ctaStyle="outline"
+    secondaryLabel="Session Schedule"
+    secondaryHref="/session-schedule/"
+    photo="/photos/pat-riding-wide.webp"
+    photoAlt="Pat smiles on horseback inside CTRC’s indoor arena with a horse leader and two sidewalkers."
+    photoWidth={1600}
+    photoHeight={1067}
+  />
+
+  <section class="band band-paper" aria-labelledby="prog-list-h">
+    <div class="wrap grid">
+      <h2 id="prog-list-h" style="grid-column: 1 / -1;">Our core programs</h2>
+      <ul class="ruled-list">
+        <li>
+          <span class="ruled-label">Therapeutic Horsemanship</span>
+          <span class="ruled-body">
+            <p>Group and private riding lessons led by PATH Intl. Certified Instructors with trained volunteers, using the horse’s three-dimensional stride to build balance, strength, coordination, and confidence. Ages 4 and up; $50 to $60 per week.</p>
+            <p><a href="/therapeuticriding/">Explore Therapeutic Horsemanship</a></p>
+          </span>
+        </li>
+        <li>
+          <span class="ruled-label">Equine Assisted Therapy</span>
+          <span class="ruled-body">
+            <p>One-on-one 30 to 60 minute therapy sessions led by licensed Physical Therapists, Occupational Therapists, and Speech-Language Pathologists credentialed by the American Hippotherapy Association and PATH Intl. Ages 2½ and up; $40 per week plus therapist fee.</p>
+            <p><a href="/hippotherapy/">Explore Equine Assisted Therapy</a></p>
+          </span>
+        </li>
+        <li>
+          <span class="ruled-label">Equine Assisted Mental Health</span>
+          <span class="ruled-body">
+            <p>Hands-on, experiential psychotherapy with horses offered on site in partnership with All in Stride, LLC (Angelique Saunders, MA, LPC). Call <a href={site.mentalHealthPartner.phoneHref}>{site.mentalHealthPartner.phone}</a>.</p>
+            <p><a href="/equine-assisted-mental-health/">Explore Equine Assisted Mental Health</a></p>
+          </span>
+        </li>
+        <li>
+          <span class="ruled-label">Ground Lessons &amp; Community Groups</span>
+          <span class="ruled-body">
+            <p>Unmounted grooming, tacking, leading, and horsemanship for riders over the 200 lb mounted weight limit or unable to mount, plus group sessions for schools, recreation departments, and therapy providers.</p>
+            <p><a href="/therapeuticriding/#additional">Read about Ground Lessons and Community Groups</a></p>
+          </span>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>

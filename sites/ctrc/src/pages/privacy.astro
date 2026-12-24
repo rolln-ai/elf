@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import site from '../content/site.json';
+---
+<Base
+  title="Privacy"
+  description="Privacy statement for the Colorado Therapeutic Riding Center website rebuild: no cookies, no analytics, and no tracking scripts."
+  canonicalPath="/privacy/"
+  currentPath="/privacy/"
+>
+  <PageHero
+    title="Privacy"
+    lede="This website sets no cookies, runs no analytics, and loads no third-party tracking scripts."
+    ctaLabel="Contact Us"
+    ctaHref="/contact/"
+    ctaStyle="outline"
+  />
+
+  <section class="band band-paper" aria-labelledby="priv-body">
+    <div class="wrap grid">
+      <div class="prose-block">
+        <h2 id="priv-body">How your information is handled</h2>
+        <p>Browsing this site does not set cookies or send data to ad networks or analytics services. All fonts and images are served directly from this site.</p>
+        <p>When you choose to donate, apply to volunteer, apply as a participant, or sign up for CTRC’s newsletter, links open CTRC’s own secure pages on NeonCRM, JotForm, Sterling Volunteers, or Constant Contact. Those external services are governed by their own privacy policies and CTRC’s donor privacy practices.</p>
+        <p>Questions about CTRC’s donor or participant privacy policies? Call <a href={site.phoneHref}>{site.phone}</a> or write to {site.legalName}, {site.address}.</p>
+      </div>
+    </div>
+  </section>
+</Base>

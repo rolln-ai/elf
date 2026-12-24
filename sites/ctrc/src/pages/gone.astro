@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import site from '../content/site.json';
+---
+<Base
+  title="Archived Page Removed"
+  description="This past event, fundraiser, or archived page has been retired from the Colorado Therapeutic Riding Center website."
+  noCanonical={true}
+>
+  <PageHero
+    title="This page has been retired"
+    lede="That past event, fundraiser, or archived post is no longer active. Use the links below to find current programs, stories, and ways to support CTRC."
+    ctaLabel="Back to Home"
+    ctaHref="/"
+    ctaStyle="gift"
+    secondaryLabel="Stories from the Saddle"
+    secondaryHref="/stories-from-the-saddle/"
+  />
+
+  <section class="band band-paper" aria-labelledby="gone-links">
+    <div class="wrap grid">
+      <div class="prose-block">
+        <h2 id="gone-links">Current CTRC pages</h2>
+        <ul>
+          <li><a href="/rider/">Become a Participant</a> and <a href="/services/">Programs</a></li>
+          <li><a href="/become-a-volunteer/">Become a Volunteer</a></li>
+          <li><a href="/becomeasupporter/">Ways to Give</a> and <a href={site.links.donate}>Donate online</a></li>
+          <li><a href="/meettheherd/">Meet the Herd</a> and <a href="/retired-horse-sanctuary/">Retired Horse Sanctuary</a></li>
+          <li><a href="/contact/">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

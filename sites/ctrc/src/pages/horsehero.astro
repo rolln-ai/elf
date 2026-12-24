@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import site from '../content/site.json';
+---
+<Base
+  title="Be a Horse Hero"
+  description="Sponsor, adopt, or foster a CTRC therapy horse. Monthly Horse Hero sponsorships fund feed, farrier care, veterinary care, and supplements."
+  canonicalPath="/horsehero/"
+  currentPath="/horsehero/"
+>
+  <PageHero
+    title="Be a Horse Hero"
+    lede="On average, it costs about $500 each month to provide one therapy horse with the nutrition, veterinary care, and farrier support they need to stay healthy and serve CTRC riders."
+    ctaLabel="Sponsor a Horse"
+    ctaHref={site.links.donate}
+    ctaStyle="gift"
+    secondaryLabel="Meet the Herd"
+    secondaryHref="/meettheherd/"
+    photo="/photos/herd-pasture-wide.webp"
+    photoAlt="Five CTRC therapy horses stand together in snowy Colorado winter pasture under golden morning light."
+    photoWidth={1600}
+    photoHeight={1067}
+  />
+
+  <section class="band band-paper" aria-labelledby="levels-h">
+    <div class="wrap grid">
+      <h2 id="levels-h" style="grid-column: 1 / -1;">Horse Hero sponsorship levels</h2>
+      <ul class="ruled-list">
+        <li>
+          <span class="ruled-label">Hay and Oats Hero<br />$200/month ($2,400/year)</span>
+          <span class="ruled-body">Helps cover the cost of your horse’s feed, and includes a photo and story of your sponsored horse.</span>
+        </li>
+        <li>
+          <span class="ruled-label">Care Companion<br />$300/month ($3,600/year)</span>
+          <span class="ruled-body">Covers feed, supplements, and medications, plus quarterly updates and website recognition.</span>
+        </li>
+        <li>
+          <span class="ruled-label">Equine Guardian<br />$500/month ($6,000/year)</span>
+          <span class="ruled-body">Full annual sponsorship covering feed, supplements, medication, farrier and hoof care, and routine veterinary care, plus a barn tour, private meet-and-greet, annual report recognition, and a sponsor plaque on your horse’s stall and tackroom cubby.</span>
+        </li>
+        <li>
+          <span class="ruled-label">Stablemates Guardian<br />$12,000/year</span>
+          <span class="ruled-body">Full annual care for two horse buddies, biannual visits, and an afternoon picnic at the center with your sponsored horses.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band-ice" aria-labelledby="three-ways-h">
+    <div class="wrap grid">
+      <div class="prose-block">
+        <h2 id="three-ways-h">Sponsor, adopt, or foster</h2>
+        <p><strong>Sponsor:</strong> Select an active, inactive, or retired horse to sponsor through a single gift or monthly pledge. Families or groups can sponsor a horse together.</p>
+        <p><strong>Adoption:</strong> Welcome a retiring therapy horse into an approved adoptive home carefully matched by CTRC staff.</p>
+        <p><strong>Foster:</strong> Care for a retired program horse at an approved foster facility while CTRC retains ownership (care expenses are tax-deductible).</p>
+        <p>Call <a href={site.phoneHref}>{site.phone}</a> or email <a href={`mailto:${site.emails.development}`}>{site.emails.development}</a> to choose your horse or ask about adoption and fostering.</p>
+      </div>
+    </div>
+  </section>
+</Base>

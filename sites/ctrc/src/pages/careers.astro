@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import site from '../content/site.json';
+---
+<Base
+  title="Careers"
+  description="Open therapeutic riding instructor positions at Colorado Therapeutic Riding Center, a PATH Intl. Premier Accredited Center in Longmont, Colorado."
+  canonicalPath="/careers/"
+  currentPath="/careers/"
+>
+  <PageHero
+    title="Careers at CTRC"
+    lede="CTRC offers a dynamic working environment of engaging staff, heroic participants, benevolent volunteers, and a commendable herd of therapy horses."
+    ctaLabel="Instructor Training"
+    ctaHref="/instructortraining/"
+    ctaStyle="outline"
+    secondaryLabel="Contact Us"
+    secondaryHref="/contact/"
+    photo="/photos/volunteer-sidewalkers.webp"
+    photoAlt="A smiling CTRC team member stands beside a golden therapy horse in the barn."
+    photoWidth={1400}
+    photoHeight={1001}
+  />
+
+  <section class="band band-paper" aria-labelledby="open-roles">
+    <div class="wrap grid">
+      <h2 id="open-roles" style="grid-column: 1 / -1;">Open positions</h2>
+      <ul class="ruled-list">
+        <li>
+          <span class="ruled-label">Head Riding Instructor<br />20 to 40 hrs/week</span>
+          <span class="ruled-body">
+            <p>Provides and manages therapeutic riding instruction according to PATH Intl. standards and CTRC guidelines, conducts participant evaluations, supervises instructors, and supports safety and special events. Requires current PATH Intl. CTRI certification and ability to work on site in all weather. Pay rate: $18 to $23/hour DOE.</p>
+          </span>
+        </li>
+        <li>
+          <span class="ruled-label">Therapeutic Riding Instructor<br />Part-time or Full-time</span>
+          <span class="ruled-body">
+            <p>Teaches assigned riding classes, develops individual participant goals, selects tack and adaptive equipment, and guides volunteers in arena lessons. Requires current PATH Intl. CTRI certification; full-time benefits include vacation, sick leave, and health insurance. Pay rate: $15 to $17/hour depending on experience.</p>
+          </span>
+        </li>
+      </ul>
+      <div class="notice-box" style="grid-column: 1 / 9;">
+        <p><strong>How to apply:</strong> Both positions are open until filled. Call Program Director Loraine O’Keefe at <a href={site.phoneHref}>{site.phone}</a> or apply through <a href="https://ctrcinc.org/careers/">ctrcinc.org/careers/</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>

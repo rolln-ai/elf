@@ -1,0 +1,60 @@
+---
+interface Props {
+  title: string;
+  lede: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  ctaStyle?: 'gift' | 'outline';
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  photo?: string;
+  photoAlt?: string;
+  photoWidth?: number;
+  photoHeight?: number;
+  portrait?: boolean;
+}
+
+const {
+  title,
+  lede,
+  ctaLabel,
+  ctaHref,
+  ctaStyle = 'gift',
+  secondaryLabel,
+  secondaryHref,
+  photo,
+  photoAlt = '',
+  photoWidth = 1200,
+  photoHeight = 900,
+  portrait = false,
+} = Astro.props;
+---
+<section class="page-hero">
+  <div class="wrap grid">
+    <div class={photo ? 'hero-copy' : 'hero-copy full'}>
+      <h1>{title}</h1>
+      <p class="lede">{lede}</p>
+      {(ctaLabel || secondaryLabel) && (
+        <div class="hero-actions">
+          {ctaLabel && ctaHref && (
+            <a href={ctaHref} class={`button ${ctaStyle}`}>
+              {ctaLabel}
+              <svg class="icon" aria-hidden="true"><use href={ctaStyle === 'gift' ? '#heart' : '#arrow'} /></svg>
+            </a>
+          )}
+          {secondaryLabel && secondaryHref && (
+            <a href={secondaryHref} class="link">
+              {secondaryLabel}
+              <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+    {photo && (
+      <div class={portrait ? 'hero-media portrait-crop' : 'hero-media'}>
+        <img src={photo} width={photoWidth} height={photoHeight} alt={photoAlt} fetchpriority="high" />
+      </div>
+    )}
+  </div>
+</section>

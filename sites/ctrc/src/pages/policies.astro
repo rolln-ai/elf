@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import site from '../content/site.json';
+---
+<Base
+  title="Policies"
+  description="Participant safety policies, visitor check-in policy, privacy policy, and accessibility information for Colorado Therapeutic Riding Center."
+  canonicalPath="/policies/"
+  currentPath="/policies/"
+>
+  <PageHero
+    title="Policies"
+    lede="Safety is CTRC’s highest priority for every rider, volunteer, staff member, visitor, and horse."
+    ctaLabel="Participant FAQs"
+    ctaHref="/faqs/"
+    ctaStyle="outline"
+    secondaryLabel="Contact Us"
+    secondaryHref="/contact/"
+  />
+
+  <section class="band band-paper" aria-labelledby="pol-list">
+    <div class="wrap grid">
+      <div class="prose-block">
+        <h2 id="pol-list">Key organizational policies</h2>
+        <ul>
+          <li><strong>Visitor check-in:</strong> All campus visits must be scheduled in advance by calling <a href={site.phoneHref}>{site.phone}</a>, and every visitor must check in at the main office.</li>
+          <li><strong>Safety and mounted weight limit:</strong> CTRC follows PATH Intl. safety standards, including a 200 lb mounted weight limit to protect horse health, with Ground Lessons offered for participants who cannot mount.</li>
+          <li><strong>Background screening:</strong> Volunteers age 18 and older complete annual screening via Sterling Volunteers.</li>
+          <li><strong>Equal opportunity:</strong> CTRC provides equal employment opportunity without regard to race, color, religion, gender, gender identity or expression, sexual orientation, national origin, genetics, disability, age, or veteran status.</li>
+          <li><strong>Website policies:</strong> Read our <a href="/privacy/">Privacy Policy</a> and <a href="/accessibility/">Accessibility Statement</a>. For CTRC’s full grievance or social media policies, call <a href={site.phoneHref}>{site.phone}</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

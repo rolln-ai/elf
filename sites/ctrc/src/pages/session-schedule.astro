@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import site from '../content/site.json';
+import events from '../content/events.json';
+---
+<Base
+  title="Session Schedule"
+  description="Year-round seasonal riding sessions and upcoming volunteer orientation dates at Colorado Therapeutic Riding Center in Longmont, Colorado."
+  canonicalPath="/session-schedule/"
+  currentPath="/session-schedule/"
+>
+  <PageHero
+    title="Session Schedule"
+    lede={events.sessionNote}
+    ctaLabel="Become a Participant"
+    ctaHref="/rider/"
+    ctaStyle="outline"
+    secondaryLabel="Volunteer Portal Login"
+    secondaryHref={site.links.volunteerPortal}
+    photo="/photos/lesson-arena-team-2.webp"
+    photoAlt="Horses, riders, and volunteers gather in the sunlit arena before lessons at CTRC."
+    photoWidth={1400}
+    photoHeight={1120}
+  />
+
+  <section class="band band-paper" aria-labelledby="sched-details">
+    <div class="wrap grid">
+      <div class="prose-block">
+        <h2 id="sched-details">Year-round classes</h2>
+        <p>Because CTRC has a full indoor riding arena built in 2001 alongside outdoor arenas and a sensory trail, classes run year-round in seasonal sessions ranging from 5 to 14 weeks.</p>
+        <p>Office hours are {site.hours}. For the current session calendar, class availability, or weather updates, call <a href={site.phoneHref}>{site.phone}</a>.</p>
+      </div>
+      <aside class="aside-box">
+        <h3>Current volunteers</h3>
+        <p>Log in to CTRC’s NeonCRM Volunteer Portal to view your shift schedule and current substitute volunteer needs.</p>
+        <a href={site.links.volunteerPortal} class="button">Volunteer Portal Login</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band band-ice" aria-labelledby="upcoming-trainings">
+    <div class="wrap grid">
+      <h2 id="upcoming-trainings" style="grid-column: 1 / -1;">Upcoming volunteer trainings</h2>
+      <ul class="ruled-list">
+        {events.trainings.map((t) => (
+          <li data-until={t.until}>
+            <span class="ruled-label">{t.dateLabel}<br />{t.time}</span>
+            <span class="ruled-body">
+              <strong>{t.title}</strong>
+              <p>{t.details}</p>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p class="prose-block" data-events-empty hidden style="margin-top: 24px;">
+        New volunteer orientation and horse leader clinic dates are posted before each session. Email <a href={`mailto:${site.emails.volunteer}`}>{site.emails.volunteer}</a> or call <a href={site.phoneHref}>{site.phone}</a> (ext. 4) for the next date.
+      </p>
+    </div>
+  </section>
+</Base>

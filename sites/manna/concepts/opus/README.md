@@ -54,7 +54,7 @@ Every section uses one 12-column grid, 1440 px at most, with gutters of 64, 40, 
 2. **The box:** Take-Out Meals, with Community Fridge, Resource Center, and Food Market hours in the lid, and food in the tray.
 3. **Resource Center** on deep crimson.
 4. **Culinary Program and Backpack Program** on cream, with photos running off opposite edges.
-5. **Garden** on dark olive, above a full-width greenhouse photo.
+5. **Garden:** a full-width greenhouse photo above a dark olive field.
 6. **Volunteer** on white, beside a photo of stacked to-go boxes.
 7. **The box again:** what $250, $50, and $100 do.
 
@@ -105,6 +105,6 @@ All are from `sites/manna/docs/photos/`: `takeout-window-handoff.jpg` (first scr
 
 ## Checks
 
-At 1920, 1440, 1280, 1024, 768, 390, and 320 px, there was no horizontal scroll and axe-core 4.14.1 reported no violations. All visible links are at least 48 px tall. The lid was checked at six scroll positions at 1440 and 390 px. Testing was in Chromium with emulated screen sizes, not on physical phones or in Safari or Firefox.
+At eleven widths from 320 to 2560 px, including 390, 768, 1024, 1280, and 1440, there was no horizontal scroll and axe-core 4.14.1 reported no violations. All visible links are at least 48 px tall. The lid was checked at six scroll positions at 1440 and 390 px. Testing was in Chromium with emulated screen sizes, not on physical phones or in Safari or Firefox.
 
 To preview, open `index.html`. To retake the screenshots, run `timeout 180 node sites/manna/concepts/opus/screens/shoot.mjs` from the repo root.

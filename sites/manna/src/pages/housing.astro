@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import MenuList from '../components/MenuList.astro';
+---
+<Base
+  title="Housing Programs"
+  description="Manna's Homelessness Prevention Program serves households at risk of eviction or homelessness and aims to keep them housed in La Plata County."
+>
+  <PageHead
+    title="Housing Programs"
+    lede="Manna's Homelessness Prevention Program serves households at risk of eviction or homelessness and aims to keep them housed."
+    photo="resource-desk-help"
+    position="50% 40%"
+    band="deep"
+    alt="At the Resource Center front desk, a staff member and a woman with a shopping cart go over a form together."
+  />
+
+  <section class="field field--cream" aria-labelledby="prevention-title">
+    <div class="wrap grid">
+      <div class="prose">
+        <h2 id="prevention-title">Homelessness Prevention</h2>
+        <p>This program functions with the understanding that one important way to combat homelessness is to support at risk populations before they are unhoused. This program provides support for back rent, short-term rental assistance, utility and/or moving assistance in addition to general case management services.</p>
+        <p>To access these resources, potential participants program participants need to meet with Manna's Homeless Prevention Case Manager and go through our rental assistance request process, which includes an intake, income verification, budgeting, and case management. Qualifying households will have an income below 30% AMI and hold a lease in a unit priced within La Plata County's Fair Market Rent.</p>
+        <p>This program is funded by Colorado DOLA's Homeless Resolution Program (HRP) and Transformational Homelessness Response (THR) Grant.</p>
+        <p>For more information, or if you think you may qualify, reach out to our Homeless Prevention Case Manager, Kasey Perkins by phone at <a href="tel:9703855095,113">970-385-5095 ext. 113</a> or email.</p>
+        <p class="field__actions">
+          <a class="btn btn--crimson" href="mailto:kasey.perkins@mannasoupkitchen.com?subject=Homeless%20Prevention%20Inquiry">Email Kasey Perkins</a>
+        </p>
+      </div>
+      <aside class="aside" aria-label="Homeless Prevention Case Manager">
+        <p class="aside__label">Kasey Perkins</p>
+        <p>Homeless Prevention Case Manager</p>
+        <p><a class="link" href="tel:9703855095,113">970-385-5095 ext. 113</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="field field--deep" aria-labelledby="rapid-title">
+    <div class="wrap grid">
+      <h2 id="rapid-title" class="sr-only">Rapid Rehousing</h2>
+      <div class="hs-status">
+        <MenuList items={[
+          { item: 'Rapid Rehousing', price: 'FULL', when: 'We are currently FULL and NOT taking any new applications!' },
+        ]} />
+      </div>
+      <div class="prose hs-rapid">
+        <p>The Rapid Rehousing Program provides participants with rental assistance and/or security deposit. To qualify for this program, participants must be experiencing chronic homelessness. Participants enrolled in this program also receive case manager assistance through the Housing Navigator to help them establish long term goals and ensure that they will be able to sustain their housing once they complete the program.</p>
+        <p>Potential program participants need to meet with the Housing Navigator to fill out a Housing Assessment to determine if they qualify and must then be selected through Coordinated Entry. Coordinated Entry is a monthly meeting where people are matched to available, qualified housing programs: Permanent supportive housing, rental assistance or security deposit assistance. This program is funded by Colorado DOLA's Homeless Resolution Program (HRP) and Transformational Homelessness Response (THR) Grant.</p>
+        <p>For more information, reach out to our Housing Navigator, Christian Belman by phone at <a href="tel:9708280155">970-828-0155</a> or <a href="mailto:housing@mannasoupkitchen.com?subject=Rapid%20Rehousing%20Inquiry">email</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="field field--orange" aria-labelledby="other-title">
+    <div class="wrap grid">
+      <div class="prose">
+        <h2 id="other-title">For those who don’t qualify for these housing programs,</h2>
+        <p class="lead">Manna may still be able to assist with security deposits and rental payments on a case-by-case basis.</p>
+        <p>Please connect with our Resource Center at <a href="tel:9708280155">970-828-0155</a> and set up an appointment with a Resource Navigator to see if you are eligible.</p>
+        <p class="field__actions">
+          <a class="btn btn--deep" href="/resource-center/">Resource Center</a>
+          <a class="link" href="/resilience-housing-initiatives/">Resilience Housing Initiatives</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hs-status :global(.menu) { margin-top: 0; }
+  .hs-rapid { margin-top: clamp(28px, 3vw, 44px); }
+</style>

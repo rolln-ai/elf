@@ -1,0 +1,195 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Photo from '../components/Photo.astro';
+import site from '../content/site.json';
+import gifts from '../content/gifts.json';
+
+const hctcHandbook = 'https://drive.google.com/file/d/1KoigETxpMwSzKRQDnC-BlcSH2ZJmdXzh/view';
+const goodSamaritan = 'https://www.usda.gov/media/blog/2020/08/13/good-samaritan-act-provides-liability-protection-food-donations';
+---
+<Base
+  title="Donate"
+  description="When you support Manna, you are creating opportunity. Give online, mail a check, claim the Colorado Homeless Contribution Income Tax Credit, or donate food."
+>
+  <PageHead
+    title="Donate"
+    lede="Your contribution can change lives."
+    band="deep"
+    photo="holiday-volunteers-packing"
+    position="50% 45%"
+    alt="Volunteers in aprons pack meals at long tables in the Food Market."
+    action={{ label: 'Donate', href: site.links.donate, style: 'orange' }}
+    link={{ label: 'Mail a check', href: '#checks' }}
+  />
+
+  <section class="field field--orange" aria-labelledby="gifts-title">
+    <div class="wrap grid">
+      <h2 id="gifts-title" class="section-title section-title--deep">What does my donation do?</h2>
+      <div class="prose donate-intro">
+        <p class="lead">{gifts.intro}</p>
+        <p>Manna is working to meet a spectrum of needs in our community. This work would not be possible without supporters like you. This may be the opportunity to enjoy a hot meal; to feed a student through the school year; to plant a garden bed of fresh vegetables; to pay for an ID that helps someone attain employment or housing; or to assist a neighbor with a rental payment following a crisis.</p>
+      </div>
+      <ul class="gifts" role="list">
+        {gifts.gifts.map((g) => (
+          <li class="gift"><span class="gift__amount">{g.amount}</span><span class="leader leader--draw" aria-hidden="true"></span><span class="gift__does">{g.does}</span></li>
+        ))}
+      </ul>
+      <p class="field__actions">
+        <a class="btn btn--deep" href={site.links.donate}>Donate</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="field field--cream" aria-labelledby="financial-title">
+    <div class="wrap grid">
+      <div class="prose">
+        <h2 id="financial-title">Financial Donations</h2>
+        <p id="checks">If you prefer to contribute with a check, they can be brought to our Administrative Building or mailed to Manna, {site.mailing}.</p>
+        <h3>Colorado Homeless Contribution Income Tax Credit</h3>
+        <p>Manna would like to inform you that our organization is participating in the Colorado Homeless Contribution Income Tax Credit (HCTC) program. If you have donated $250.00 or more to Manna in the current tax year, your contribution would qualify for a 30% state income tax credit to Colorado taxpayers. Once you have made a donation, you will receive information from Manna about how to submit your tax credit for this program.</p>
+        <p>For more information, please visit the <a href={hctcHandbook}>HCTC Taxpayer Handbook</a>.</p>
+        <details class="qa">
+          <summary>Credit card fees and the HCTC</summary>
+          <div class="qa__body">
+            <p>Created by Colorado House Bill 2022 - 1083 (HB22-1083), the Colorado Homeless Contribution Income Tax Credit (HCTC) provides a state income tax credit to Colorado taxpayers who contribute to eligible homelessness-related projects within Colorado.</p>
+            <p>Currently, the HCTC Nonprofit Handbook lists credit card fee donations as ineligible for HCTC.</p>
+            <ol>
+              <li>If donors elect to cover the credit card or administrative fees, that fee donation is not considered part of the HCTC-intended donation. Example: Contribution to Nonprofit: $100 + Credit Card Fees Covered by the Donor: $3.99 = (Amount Received by the Nonprofit: $100) Amount eligible for HCTC: $100</li>
+              <li>If donors do not elect to cover the fees, their full intended donation amount is eligible for the tax credit, even though the nonprofit still pays for the fees. Example: Contribution to Nonprofit: $100 - Credit Card Fees Not Covered by the Donor: $3.99 = (Amount Received by the Nonprofit: $96.01) Amount eligible for HCTC: $100</li>
+            </ol>
+            <p>Please contact Jamie Matthews, Manna’s Accountant (<a href="mailto:books@mannasoupkitchen.com">books@mannasoupkitchen.com</a>) or Marissa Hunt, Co-Executive Director (<a href="mailto:director@mannasoupkitchen.com">director@mannasoupkitchen.com</a>), should you have any questions or need help applying for the tax credit.</p>
+          </div>
+        </details>
+        <h3>Planned Giving</h3>
+        <p>Planned giving allows donors to give at a more substantial level using other resources such as life insurance, surplus real estate, stocks and securities, or other investments that may incur substantial taxes should you liquidate. We recommend that you speak with an attorney who specializes in estate planning when making these decisions. If you would like to leave a “legacy,” please contact Marissa Hunt, Co-Executive Director, today at <a href="tel:9703855095,107">(970) 385-5095, ext. 107</a> or <a href="mailto:director@mannasoupkitchen.com?subject=Planned%20Giving%20Inquiry">send an email</a> for more information on different giving avenues.</p>
+        <p class="field__actions">
+          <a class="btn btn--crimson" href="/legacy-giving/">Manna Legacy Circle</a>
+        </p>
+      </div>
+      <aside class="aside" aria-label="Mail a check">
+        <p class="aside__label">Mail a check</p>
+        <p>Manna<br>PO Box 1196<br>Durango, CO 81302</p>
+        <p>Manna is a 501(c)3 nonprofit organization.<br>EIN: {site.ein}</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="field field--olive" aria-labelledby="material-title">
+    <div class="wrap grid">
+      <figure class="split__photo">
+        <Photo name="kitchen-staff-slicing-bread" sizes="(max-width: 860px) 100vw, 56vw"
+          alt="In the kitchen, a staff member in a gray chef coat and gloves slices a braided loaf of bread." />
+      </figure>
+      <div class="split__copy">
+        <h2 id="material-title" class="section-title">Material Donations</h2>
+        <p class="lead">The only material donations that Manna accepts are food items and hygiene supplies.</p>
+        <p>Both perishable and non-perishable food items are accepted (see Food Donation Guidelines below).</p>
+      </div>
+      <div class="material-qa">
+        <details class="qa">
+          <summary>How to Donate</summary>
+          <div class="qa__body">
+            <p>If you have food or hygiene items you wish to donate, please visit the Manna community kitchen door (located to the right of the take-out window) during the take-out window’s hours of operation. Knock or ring the doorbell and specify that you have a donation and ask to talk to a chef or member of kitchen staff to help process the donation.</p>
+            <p>If you are unsure where Manna community kitchen door is, then visit the Manna take-out window. The take-out window is the area with an awning located to your right when you pull into our parking lot. Once you find the take-out window, tell the volunteer attending the window know that you have a donation and ask to talk a kitchen staff member. They will direct you to the adjacent community kitchen door to drop off your donation. We will provide a confirmation of donation receipt (for your tax purposes).</p>
+            <p>Questions related to food &amp; hygiene items, please call: <a href="tel:9703855095,105">(970) 385-5095 ext. 105</a>.</p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary>What to Donate</summary>
+          <div class="qa__body">
+            <p>You can also donate new/unused hygiene items such as toiletries (shampoo, conditioner, soap, toothbrushes, toothpaste, packaged razors, combs, lotion, etc.</p>
+            <p>Manna does not accept donations of used clothing or household items; but we do work with United Methodist Thrift, Durango Humane Society, and Goodwill. If you have clothing donation, please take it to these community partners. We will occasionally partner with local organizations to collect new and used warm-weather clothing; check the front page of our website to see if we are promoting any winter clothing drives.</p>
+            <p>You can also access our <a href={site.links.wishlist}>Amazon Wishlist</a> to send us bulk items (including some clothing such as gloves) needed to support daily operations and services at Manna.</p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary>Food Donation Guidelines</summary>
+          <div class="qa__body">
+            <p>Manna adheres strictly to the food safety guidelines outlined by the USDA and FDA. We do accept products that are expired, they must be considered wholesome beyond the date printed on the product and distributed in accordance with the specific extension periods.</p>
+            <p>Additionally, we want you to know that the <a href={goodSamaritan}>Good Samaritan Food Donation Act of 1996</a> provides limited liability to any individual who makes a good faith food and grocery donation to feed the hungry.</p>
+            <h3>What food we can safely accept</h3>
+            <ul>
+              <li>Any canned, bagged or boxed goods, in original packaging</li>
+              <li>Produce: whole fresh produce or cut produce in food-grade packaging</li>
+              <li>Chilled perishable packaged foods, in their original packaging</li>
+              <li>Meat: packaged in a USDA approved facility and chilled to 41˚F maximum or frozen</li>
+              <li>Frozen foods, in original packaging</li>
+              <li>Dairy products, chilled to 41˚F maximum</li>
+              <li>Shelled eggs</li>
+              <li>Bakery Items: day-old bread, bagels, etc.</li>
+            </ul>
+            <h3>What we cannot accept</h3>
+            <ul>
+              <li>Home canned, baked, or cooked products</li>
+              <li>Foods with damaged or compromised packaging, resulting in the loss of a sanitary barrier protection</li>
+              <li>Foods that have been previously reheated or served or put on a buffet table</li>
+              <li>Foods that have been kept in the danger temperature zone for more than 2 hours</li>
+              <li>Any food containing alcohol</li>
+              <li>Frozen foods with severe freezer burn</li>
+              <li>Open, punctured, bulging or seriously damaged canned goods</li>
+              <li>Any meat NOT packaged in USDA approved facility</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+      <p class="field__actions material-actions">
+        <a class="btn btn--orange" href={site.links.foodDriveNeeds}>Full List of Current Food Drive / Donation Needs (PDF)</a>
+        <a class="link" href="tel:9703855095,105">Call ext. 105</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="field field--cream" aria-labelledby="other-title">
+    <div class="wrap grid">
+      <h2 id="other-title" class="section-title section-title--crimson other-title">Other Ways to Donate</h2>
+      <div class="other">
+        <div class="other__col">
+          <h3 class="other__head">Fulfill our Wishlist Requests!</h3>
+          <p>Our Amazon Wishlist is where you can purchase and send us items needed to support daily operations and services at Manna!</p>
+          <p>Helpful tip: If you want to look at the items we need the most, once you click on the Amazon Wishlist link, click on ‘Filter &amp; Sort’ in the top right and click on ‘Priority (high to low)’. This will put the items we need most at the top of the list.</p>
+          <p class="field__actions">
+            <a class="btn btn--crimson" href={site.links.wishlist}>Amazon Wishlist</a>
+            <a class="link" href={site.links.wishlistBusiness}>Amazon Business Wishlist</a>
+          </p>
+        </div>
+        <div class="other__col">
+          <h3 class="other__head">Donate your time!</h3>
+          <p>Every year our volunteers donate close to 10,000 hours of service. This not only helps people in need, but it also contributes to Manna’s leading role in bettering our community. Simply stated, we wouldn’t be where we are without the dedication of our volunteers.</p>
+          <p class="field__actions"><a class="link" href="/volunteer/">Volunteer with us</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .donate-intro { margin-top: clamp(20px, 2.4vw, 32px); }
+  .field--orange .prose .lead { color: var(--deep); }
+  .prose .qa { margin-top: 1.4em; }
+  .prose .qa + h3 { margin-top: 1.6em; }
+  .qa__body ol { padding-left: 1.3em; }
+  .qa__body li + li { margin-top: 0.5em; }
+  .qa__body h3 { font: 800 1.05em/1.3 var(--text); margin-top: 1.2em; }
+
+  .material-qa { grid-column: 1 / span 10; margin-top: clamp(40px, 5vw, 64px); }
+  .field--olive .qa { border-color: rgba(255, 255, 255, 0.28); }
+  .field--olive .qa summary::after { color: var(--orange); }
+  .field--olive .qa__body a { color: var(--white); font-weight: 700; text-underline-offset: 0.2em; }
+  .field--olive .qa__body li::marker { color: var(--orange); }
+  .material-actions { grid-column: 1 / -1; }
+
+  .other-title { grid-column: 1 / span 8; }
+  .other { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); margin-top: clamp(28px, 3vw, 44px); }
+  .other__col { grid-column: span 6; }
+  .other__col + .other__col { grid-column: 8 / span 5; }
+  .other__col > * + * { margin-top: 14px; }
+  .other__head { font: 700 clamp(1.6rem, 1.1rem + 1.2vw, 2.2rem)/1.1 var(--display); }
+  @media (max-width: 1023px) {
+    .material-qa { grid-column: 1 / -1; }
+  }
+  @media (max-width: 860px) {
+    .other__col, .other__col + .other__col { grid-column: 1 / -1; }
+    .other__col + .other__col { margin-top: 48px; }
+  }
+</style>

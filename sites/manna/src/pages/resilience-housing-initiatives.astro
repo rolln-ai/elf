@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import MenuList from '../components/MenuList.astro';
+
+const helpEmail = 'mailto:Programs@mannasoupkitchen.com?subject=Resilience%20Housing%20Initiative%20-%20I%20want%20to%20help!';
+---
+<Base
+  title="Resilience Housing Initiatives"
+  description="The Manna Resilience House provides affordable housing for four community members who are seniors and/or living with disabilities in La Plata County."
+>
+  <PageHead
+    title="Resilience Housing Initiatives"
+    lede="Today, the Manna Resilience House provides affordable housing for four community members who are seniors and/or living with disabilities."
+    photo="campus-aerial-wide"
+    position="50% 60%"
+    alt="A wide drone view of the Manna campus and its garden at golden hour, with hills behind."
+  />
+
+  <section class="field field--cream" aria-labelledby="expands-title">
+    <div class="wrap grid">
+      <div class="prose">
+        <h2 id="expands-title">Manna Expands Housing Stability Efforts with New Program</h2>
+        <p class="lead">In alignment with Manna’s mission to provide, in the spirit of faith and love, nourishing meals and supportive services in an atmosphere of acceptance and caring for those in need, Manna is proud to announce the expansion of its efforts to address housing insecurity in La Plata County through a new initiative focused on transitional support and stable housing that is safe, affordable, and accessible for those who may otherwise have barriers to housing stability.</p>
+        <p>This development was made possible through the generous donation of a residential property, which will continue to serve individuals in need just as it has over the last 25 years. Manna is honored to carry forward this legacy with care and integrity.</p>
+        <p>The property includes four individual units, all offered at rents below local market value. By operating the property as low-income housing, tenants pay no more than 30% of their gross monthly income in rent, and all residents fall below 60% of the Area Median Income (AMI) for La Plata County.</p>
+        <blockquote>
+          <p>This home has been a foundation for rebuilding lives. We are confident Manna will carry this forward with care.</p>
+          <p>Donor</p>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="field field--deep" aria-labelledby="repairs-title">
+    <div class="wrap grid">
+      <h2 id="repairs-title" class="section-title">Originally built in the late 1800s</h2>
+      <p class="lead rh-intro">The Manna Resilience House has served our community for generations and now requires ongoing repairs and thoughtful restoration to preserve its future. Thanks to the incredible generosity of community members, local businesses, and dedicated supporters, we've already completed several major improvements.</p>
+      <MenuList small items={[
+        { item: 'Replacing the driveway and walkways', price: 'completed' },
+        { item: 'Removing hazardous trees', price: 'completed', when: 'To improve safety and accessibility' },
+        { item: 'Critical roof repairs', price: 'completed' },
+        { item: 'A radon mitigation system', price: 'completed', when: 'To create a healthier living environment' },
+        { item: 'The first apartment renovation', price: 'complete' },
+        { item: 'The second apartment', price: 'underway' },
+      ]} />
+      <p class="rh-note">In 2026, we've focused on the next phase of this important work with extensive apartment renovations.</p>
+    </div>
+  </section>
+
+  <section class="field field--orange" aria-labelledby="join-title">
+    <div class="wrap grid">
+      <div class="prose">
+        <h2 id="join-title">Join the Movement!</h2>
+        <p class="lead">The Manna Resilience House represents more than a housing project, it's an investment in stability, dignity, and hope for some of our community's most vulnerable neighbors.</p>
+        <p>Manna also welcomes local businesses willing to donate building materials, skilled labor, or services to help complete these vital improvements.</p>
+        <p>We are especially grateful to the Michael &amp; Elaine Moravan Foundation for believing in this vision. A portion of their generous $50,000 matching gift is helping fund these renovations while inspiring others to invest in the future of affordable housing in Southwest Colorado. With your support we were able to meet our match!</p>
+        <p>For those looking to leave a lasting legacy, there is no greater investment than helping provide someone with the security of a place to call home. Together, we can preserve this historic property, expand affordable housing opportunities, and build a stronger, more compassionate community for generations to come.</p>
+        <p class="field__actions">
+          <a class="btn btn--deep" href={helpEmail}>Email Chris Andrews</a>
+          <a class="link" href="/donate/">Donate</a>
+          <a class="link" href="/housing/">Housing Programs</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rh-intro { grid-column: 1 / span 9; margin-top: 20px; }
+  .rh-note { grid-column: 1 / span 9; margin-top: 28px; }
+  @media (max-width: 1023px) {
+    .rh-intro, .rh-note { grid-column: 1 / -1; }
+  }
+</style>

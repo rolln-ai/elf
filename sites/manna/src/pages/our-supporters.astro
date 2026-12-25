@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+
+import supporters from '../content/supporters.json';
+
+// Logos as Manna shows them on its supporters page (edit in the CMS: Our Supporters).
+const { corporate, teamUp, funders, tourDeFarms } = supporters;
+---
+<Base
+  title="Our Supporters"
+  description="Manna serves 3,500 people annually, bridging gaps in food, financial, and housing insecurity, with the support of funders and local business owners."
+>
+  <PageHead
+    title="Manna’s Supporters"
+    lede="Manna serves 3,500 people annually, bridging gaps in food, financial, and housing insecurity."
+    photo="garden-volunteers-harvest-day"
+    position="50% 30%"
+    alt="Volunteers in sun hats gather beside the greenhouse in Manna’s garden, with buckets of harvested greens at their feet."
+  />
+
+  <section class="field field--cream" aria-labelledby="corp-title">
+    <div class="wrap grid">
+      <p class="lead supporters-intro">This would not be possible without the support of our funders and local business owners. Thank you for making positive change in Southwest Colorado!</p>
+      <div class="supporters-pair">
+        <div>
+          <h2 id="corp-title" class="supporters-title">Thank you to our Corporate Sponsors.</h2>
+          <ul class="logos" role="list">
+            {corporate.map((l) => (
+              <li>{l.href ? <a href={l.href}><img src={l.image} width={l.width} height={l.height} alt={l.name} loading="lazy" decoding="async" /></a> : <img src={l.image} width={l.width} height={l.height} alt={l.name} loading="lazy" decoding="async" />}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 class="supporters-title">Manna is a proud Community Partner of Team Up.</h2>
+          <ul class="logos" role="list">
+            {teamUp.map((l) => (
+              <li>{l.href ? <a href={l.href}><img src={l.image} width={l.width} height={l.height} alt={l.name} loading="lazy" decoding="async" /></a> : <img src={l.image} width={l.width} height={l.height} alt={l.name} loading="lazy" decoding="async" />}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="field field--deep" aria-labelledby="funders-title">
+    <div class="wrap grid">
+      <h2 id="funders-title" class="section-title">Thank you to our Funders!</h2>
+      <ul class="logos logos--wide" role="list">
+        {funders.map((l) => (
+          <li>{l.href ? <a href={l.href}><img src={l.image} width={l.width} height={l.height} alt={l.name} loading="lazy" decoding="async" /></a> : <img src={l.image} width={l.width} height={l.height} alt={l.name} loading="lazy" decoding="async" />}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="field field--orange" aria-labelledby="tour-title">
+    <div class="wrap grid">
+      <h2 id="tour-title" class="section-title section-title--deep">Thank you, 2025 Tour de Farms Sponsors!</h2>
+      <ul class="logos logos--wide" role="list">
+        {tourDeFarms.map((l) => (
+          <li>{l.href ? <a href={l.href}><img src={l.image} width={l.width} height={l.height} alt={l.name} loading="lazy" decoding="async" /></a> : <img src={l.image} width={l.width} height={l.height} alt={l.name} loading="lazy" decoding="async" />}</li>
+        ))}
+      </ul>
+      <p class="field__actions">
+        <a class="btn btn--deep" href="/donate/">Donate</a>
+        <a class="link" href="/legacy-giving/">Manna Legacy Circle</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .supporters-intro { grid-column: 1 / span 8; }
+  .supporters-pair { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gap); row-gap: 48px; margin-top: clamp(40px, 5vw, 64px); }
+  .supporters-title { font: 700 clamp(1.6rem, 1.1rem + 1.4vw, 2.4rem)/1.1 var(--display); color: var(--crimson); text-wrap: balance; }
+  .logos { margin-top: 24px; }
+  .logos--wide { margin-top: clamp(32px, 4vw, 48px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); }
+  .logos li { border-radius: 6px; }
+  .logos a { display: grid; place-items: center; width: 100%; height: 100%; }
+  .logos img { max-width: 100%; height: auto; max-height: 84px; }
+  .field--deep .logos li, .field--orange .logos li { border-color: transparent; }
+  @media (min-width: 861px) {
+    .logos--wide { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+  }
+  @media (max-width: 860px) {
+    .supporters-intro { grid-column: 1 / -1; }
+    .supporters-pair { grid-template-columns: 1fr; }
+  }
+</style>

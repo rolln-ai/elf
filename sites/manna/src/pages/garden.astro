@@ -1,0 +1,165 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import MenuList from '../components/MenuList.astro';
+import Photo from '../components/Photo.astro';
+import site from '../content/site.json';
+
+// The live page tells this history in a 17-slide carousel. Here it reads top to bottom, in Manna's own captions.
+const history = [
+  {
+    title: 'It was originally designed as a labyrinth.',
+    body: ['The garden was first created in collaboration with The Garden Project of Southwest Colorado.'],
+    photo: 'garden-labyrinth-aerial',
+    alt: 'A drone view of a spiral labyrinth garden, with Durango and the hills behind it.',
+  },
+  {
+    title: 'We first installed a high tunnel to have a warm place to grow food!',
+    body: ['Next we built a greenhouse to get the most out of each growing season. Raised beds were added inside the greenhouse. The construction of our greenhouse was complete!'],
+    photo: 'greenhouse-raised-beds',
+    alt: 'Empty wooden raised beds inside a new greenhouse.',
+  },
+  {
+    title: 'With the help from the community... our greenhouse was soon full of plants!',
+    body: [
+      'We had to bring in tables so we could have even more room to grow.',
+      'Through the years, we have hosted consistent volunteer workdays in the garden, which has been instrumental in providing produce to our kitchen. And painted a beautiful mural on the Northern side of the greenhouse.',
+    ],
+    photo: 'greenhouse-seedlings',
+    alt: 'Trays of seedlings on benches inside the greenhouse.',
+  },
+  {
+    title: 'In 2023, we added raised beds and a gazebo in place of the labyrinth!',
+    body: ['The raised beds allow us to grow even more produce!'],
+    photo: 'garden-daisies-gazebo',
+    alt: 'Daisies in front of the gazebo and a painted greenhouse.',
+  },
+  {
+    title: 'The community pavilion was built in the Manna Garden as a multipurpose space.',
+    body: ['All of the food we grow here feeds people in our community. The Manna Garden is made to support our community in so many ways!'],
+    photo: 'pavilion-garden',
+    alt: 'The green-roofed Community Pavilion beside the garden under a big sky.',
+  },
+];
+---
+<Base
+  title="The Manna Garden"
+  description="Manna is one of the few soup kitchens in the United States that has an onsite garden. Produce goes to the Food Market, take-out meals, and Culinary Program."
+>
+  <PageHead
+    title="The Manna Garden"
+    lede="Manna is one of the few soup kitchens in the United States that has an onsite garden."
+    photo="garden-volunteers-raised-bed"
+    position="50% 40%"
+    band="cream"
+    alt="Three volunteers plant a metal raised bed in the sun."
+  />
+
+  <section class="field field--olive" aria-labelledby="about-title">
+    <div class="wrap grid">
+      <figure class="split__photo">
+        <Photo name="greenhouse-seedlings-volunteers" sizes="(max-width: 860px) 100vw, 56vw"
+          alt="Two volunteers pot seedlings in the greenhouse." />
+      </figure>
+      <div class="split__copy">
+        <h2 id="about-title" class="section-title">About Manna’s Garden</h2>
+        <p class="lead">In the 2025 growing season, we harvested over 2,147 pounds of fresh produce!</p>
+        <p>The purpose of the Manna Garden is multidimensional and it serves a number of different groups within our community. Primarily, the garden helps Manna be more self-sustaining and provides educational and nutritional benefits to the community.</p>
+        <p>Produce harvested from our garden is distributed to our clients through the Manna Food Market and in prepared foods for our take-out meals. The garden also supplies instructional produce for Manna’s Culinary Program. The garden provides an excellent demonstration site for small plot biointensive growing methods. It's a place where community members gather to learn, volunteer, and spend time together.</p>
+        <p class="field__actions"><a class="link" href="/community-expectations/#garden-visitors">Garden Visitor Agreements</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="field field--orange" aria-labelledby="volunteer-title">
+    <div class="wrap grid">
+      <h2 id="volunteer-title" class="section-title section-title--deep">Garden Volunteer Days are back!</h2>
+      <p class="lead gd-intro">All are welcome! We are excited to offer morning hours, allowing more of our community to get involved with gardening. Learn about growing produce and biodynamic gardening while building community and giving back!</p>
+      <h3 class="gd-sub">Weekly Morning Volunteer Opportunities</h3>
+      <p class="gd-register"><strong>Please register on VOMO before attending:</strong></p>
+      <MenuList items={[
+        { item: 'Tuesday Morning Registration', href: site.links.gardenWorkday, price: 'VOMO', when: 'Tuesdays from 9 to 11 AM, starting May 19th' },
+        { item: 'Thursday Morning Registration', href: site.links.gardenThursday, price: 'VOMO', when: 'Thursdays from 9 AM - 11 PM, starting May 21st' },
+      ]} />
+      <div class="gd-notes">
+        <p>What to bring: water bottles, hat, sunscreen, gloves (if you have them!)</p>
+        <p>If volunteering with children under 12, please contact Brooke at <a href="mailto:garden@mannasoupkitchen.com?subject=I%20am%20bringing%20my%20kids!">garden@mannasoupkitchen.com</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="field field--cream" aria-labelledby="history-title">
+    <div class="wrap grid">
+      <h2 id="history-title" class="section-title section-title--crimson">The History of the Manna Garden</h2>
+      <p class="lead gd-intro">Manna's garden has grown significantly over the past 20 years.</p>
+      <ol class="gd-history" role="list">
+        {history.map((h) => (
+          <li class="gd-step">
+            <figure class="gd-step__photo">
+              <Photo name={h.photo} alt={h.alt} sizes="(max-width: 760px) 100vw, 40vw" />
+            </figure>
+            <div class="gd-step__copy">
+              <h3 class="gd-step__title">{h.title}</h3>
+              {h.body.map((b) => <p>{b}</p>)}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="field field--deep" aria-labelledby="sale-title">
+    <div class="wrap grid">
+      <figure class="wide__photo">
+        <Photo name="garden-volunteers-group" sizes="(max-width: 1360px) 100vw, 1296px" position="50% 45%"
+          alt="About a dozen smiling volunteers and staff gathered together in the greenhouse." />
+      </figure>
+      <h2 id="sale-title" class="section-title gd-sale__title">Annual Garden Fundraiser!</h2>
+      <div class="gd-sale__copy">
+        <p class="lead">A Garden of Generosity: Over $20,000 Raised in Just 2 Days!</p>
+        <p>Our Manna Garden Plant Sale blossomed into a true celebration of community, growth, and generosity.</p>
+        <p>Thank you so much for your support and we will see you in 2027!</p>
+        <p class="field__actions">
+          <a class="btn btn--orange" href="/donate/">Donate</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .gd-intro { grid-column: 1 / span 9; margin-top: 20px; }
+  .gd-sub { margin-bottom: 0; grid-column: 1 / -1; margin-top: clamp(36px, 4vw, 56px); font: 700 clamp(1.5rem, 1rem + 1.2vw, 2.2rem)/1.1 var(--display); color: var(--deep); }
+  .gd-register { grid-column: 1 / -1; margin-top: 10px; }
+  .gd-register + :global(.menu) { margin-top: 16px; }
+  .gd-notes { grid-column: 1 / span 9; margin-top: 28px; }
+  .gd-notes > * + * { margin-top: 10px; }
+  .gd-notes a { font-weight: 700; overflow-wrap: anywhere; }
+
+  .gd-history { list-style: none; padding: 0; margin-top: clamp(36px, 4vw, 56px); }
+  .gd-step {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: center;
+    padding-block: clamp(24px, 3vw, 40px);
+    border-top: 1px solid rgba(31, 26, 23, 0.18);
+  }
+  .gd-step:last-child { border-bottom: 1px solid rgba(31, 26, 23, 0.18); }
+  .gd-step__photo { grid-column: 1 / span 5; }
+  .gd-step__photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .gd-step__copy { grid-column: 7 / span 6; }
+  .gd-step__copy > * + * { margin-top: 0.8em; }
+  .gd-step__title { margin: 0; font: 700 clamp(1.6rem, 1.1rem + 1.4vw, 2.5rem)/1.12 var(--display); color: var(--crimson); text-wrap: balance; }
+
+  .gd-sale__title { grid-column: 1 / span 6; margin-top: clamp(32px, 4vw, 56px); }
+  .gd-sale__copy { grid-column: 7 / span 6; margin-top: clamp(32px, 4vw, 56px); }
+  .gd-sale__copy > * + * { margin-top: 16px; }
+
+  @media (max-width: 1023px) {
+    .gd-intro, .gd-notes { grid-column: 1 / -1; }
+    .gd-sale__title, .gd-sale__copy { grid-column: 1 / -1; }
+    .gd-sale__copy { margin-top: 20px; }
+  }
+  @media (max-width: 760px) {
+    .gd-step__photo, .gd-step__copy { grid-column: 1 / -1; }
+    .gd-step__copy { margin-top: 18px; }
+  }
+</style>

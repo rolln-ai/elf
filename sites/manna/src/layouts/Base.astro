@@ -1,0 +1,178 @@
+---
+import site from '../content/site.json';
+import '../styles/manna.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  noCanonical?: boolean;
+}
+
+const { title, description, canonicalPath, noCanonical = false } = Astro.props;
+const isIndexable = process.env.INDEXABLE === '1';
+const origin = (process.env.SITE_URL || 'https://manna.elf.rolln.ai').replace(/\/$/, '');
+const path = canonicalPath ?? Astro.url.pathname;
+const current = Astro.url.pathname;
+const canonical = `${origin}${path}`;
+const ogImage = `${origin}/og.jpg`;
+const fullTitle = title.includes('Manna') ? title : `${title} | Manna, The Durango Soup Kitchen`;
+const here = (href: string) => (current === href ? 'page' : undefined);
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  nonprofitStatus: 'Nonprofit501c3',
+  name: 'Manna',
+  alternateName: 'The Durango Soup Kitchen',
+  slogan: site.tagline,
+  url: origin,
+  telephone: '+1-970-385-5095',
+  taxID: site.ein,
+  foundingDate: '1985',
+  areaServed: 'La Plata County, Colorado',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '1100 Avenida Del Sol',
+    addressLocality: 'Durango',
+    addressRegion: 'CO',
+    postalCode: '81301',
+    addressCountry: 'US',
+  },
+  sameAs: site.social.map((s) => s.href),
+};
+const safeJsonLd = JSON.stringify(orgSchema)
+  .replace(/</g, '\\u003c')
+  .replace(/>/g, '\\u003e')
+  .replace(/&/g, '\\u0026');
+
+const groups = [
+  { label: 'Services', links: [['Take-Out Meals', '/take-out-meals/'], ['Resource Center', '/resource-center/'], ['Community Expectations', '/community-expectations/']] },
+  { label: 'Programs', links: [['Community Kitchen', '/community-kitchen/'], ['Culinary Program', '/culinary-program/'], ['Garden', '/garden/'], ['Housing', '/housing/'], ['WAGEES', '/wagees/'], ['Events', '/events/']] },
+  { label: 'Get Involved', links: [['Volunteer', '/volunteer/'], ['Donate', '/donate/'], ['Resilience Housing Initiatives', '/resilience-housing-initiatives/'], ['Legacy Circle', '/legacy-giving/']] },
+  { label: 'About Us', links: [['Our Story', '/our-story/'], ['Board of Directors', '/board/'], ['Manna Staff', '/manna-staff/'], ['Our Supporters', '/our-supporters/'], ['Careers', '/careers/'], ['Contact', '/contact/']] },
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {!isIndexable && <meta name="robots" content="noindex, nofollow">}
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}>
+  {!noCanonical && <link rel="canonical" href={canonical}>}
+  <meta name="theme-color" content="#5E0A27">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Manna, The Durango Soup Kitchen">
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={description}>
+  {!noCanonical && <meta property="og:url" content={canonical}>}
+  <meta property="og:image" content={ogImage}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="At Manna's take-out window in Durango, a volunteer hands a to-go box of food to a smiling woman, beside the words: Anyone who needs food is welcome.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={fullTitle}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={ogImage}>
+  <meta name="twitter:image:alt" content="At Manna's take-out window in Durango, a volunteer hands a to-go box of food to a smiling woman, beside the words: Anyone who needs food is welcome.">
+  <link rel="preload" href="/fonts/baskervville.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="application/ld+json" set:html={safeJsonLd} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="top">
+    <div class="wrap top__in">
+      <a class="top__logo" href="/"><img src="/images/logo.png" width="720" height="160" alt="Manna home"></a>
+      <nav class="top__nav" aria-label="Main">
+        <a href="/take-out-meals/" aria-current={here('/take-out-meals/')}>Take-Out Meals</a>
+        <a href="/resource-center/" aria-current={here('/resource-center/')}>Resource Center</a>
+        <a href="/garden/" aria-current={here('/garden/')}>Garden</a>
+        <a href="/our-story/" aria-current={here('/our-story/')}>Our Story</a>
+      </nav>
+      <div class="top__actions">
+        <a class="btn btn--line" href="/volunteer/">Volunteer</a>
+        <a class="btn btn--deep" href="/donate/">Donate</a>
+      </div>
+      <button id="menu-toggle" class="menu-btn" type="button" aria-expanded="false" aria-controls="site-drawer">
+        <span class="menu-btn__bars" aria-hidden="true"><i></i><i></i><i></i></span>Menu
+      </button>
+      <div class="top__phone-actions">
+        <a class="btn btn--line" href="/volunteer/">Volunteer</a>
+        <a class="btn btn--deep" href="/donate/">Donate</a>
+      </div>
+    </div>
+    <nav id="site-drawer" class="drawer" aria-label="All pages" hidden>
+      <div class="wrap grid drawer__grid">
+        {groups.map((g) => (
+          <div class="drawer__group">
+            <p class="drawer__label">{g.label}</p>
+            <ul role="list">
+              {g.links.map(([label, href]) => (
+                <li><a href={href} aria-current={here(href)}>{label}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <p class="drawer__where">
+          <a href="/">Home</a>
+          <span>Take-out window: {site.hours.takeOut}</span>
+          <span>{site.shortAddress}</span>
+          <a href={site.phoneHref}>{site.phone}</a>
+        </p>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="foot">
+    <div class="wrap grid">
+      <div class="foot__id">
+        <a class="foot__logo" href="/"><img src="/images/logo.png" width="720" height="160" alt="Manna home" loading="lazy"></a>
+        <p>The Durango Soup Kitchen</p>
+        <p>{site.address}<br><a href={site.phoneHref}>{site.phone}</a></p>
+        <p>Mail: {site.mailing}</p>
+      </div>
+      <div class="foot__hours">
+        <p class="foot__label">Hours</p>
+        <p>Take-out window: {site.hours.takeOut}</p>
+        <p>Community fridge: {site.hours.fridge}</p>
+        <p>Resource Center and Food Market: {site.hours.resourceCenter}</p>
+      </div>
+      <nav class="foot__links" aria-label="Footer">
+        <a href="/community-kitchen/">Community Kitchen</a>
+        <a href="/culinary-program/">Culinary Program</a>
+        <a href="/housing/">Housing</a>
+        <a href="/wagees/">WAGEES</a>
+        <a href="/events/">Events</a>
+        <a href="/manna-staff/">Our Team</a>
+        <a href="/careers/">Careers</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <div class="foot__legal">
+        <p class="foot__social">
+          {site.social.map((s) => <a href={s.href}>{s.label}</a>)}
+          <a href={site.links.newsletter}>Newsletter</a>
+        </p>
+        <p>Manna is a 501(c)3 nonprofit organization. EIN {site.ein}. Manna is an equal opportunity provider &amp; employer. Manna's campus is ADA accessible.</p>
+        <p><a href={site.links.usdaStatement}>USDA Nondiscrimination Statement</a> · <a href={site.links.antiDiscrimination}>Anti-Discrimination for Employment, Housing, &amp; Public Accommodation</a></p>
+        {!isIndexable && (
+          <p class="foot__note">
+            About this preview: this is a volunteer-built rebuild of Manna's website, not their official site (<a href={site.links.officialSite}>mannasoupkitchen.org</a>). The code is open source on <a href={site.demoNote.repoUrl}>GitHub</a>, and I'm happy to help refine it at <a href={`mailto:${site.demoNote.email}`}>{site.demoNote.email}</a>. <a href={site.demoNote.hubUrl}>See the other Colorado nonprofit sites in this series.</a>
+          </p>
+        )}
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/site.js" defer></script>
+  <script src="/js/leaders.js" defer></script>
+</body>
+</html>

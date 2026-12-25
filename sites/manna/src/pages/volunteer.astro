@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Photo from '../components/Photo.astro';
+
+const reel = 'https://www.facebook.com/reel/873214829168898';
+const natalie = 'mailto:meals@mannasoupkitchen.com?subject=2027%20Volunteer%20Opportunities';
+const ways = [
+  {
+    item: 'Kitchen volunteer inquiries',
+    href: 'mailto:meals@mannasoupkitchen.com?subject=Kitchen%20Volunteer%20Inquiry',
+    hrefLabel: 'meals@mannasoupkitchen.com',
+    price: 'email',
+    when: 'For general kitchen volunteer inquiries, please email.',
+  },
+  {
+    item: 'Community Service Hours',
+    href: 'tel:9703855095,105',
+    hrefLabel: 'Call',
+    price: 'ext. 105',
+    when: 'For Community Service Hours, please call (970) 385-5095 ext. 105, or stop by in person to inquire.',
+  },
+  {
+    item: 'Group or individual tour',
+    href: 'mailto:director@mannasoupkitchen.com?subject=Manna%20Tour%20Inquiry',
+    hrefLabel: 'director@mannasoupkitchen.com',
+    price: 'one hour',
+    when: 'To schedule a group or individual one-hour tour or get answers to your questions, contact Marissa Hunt, Co-Executive Director.',
+  },
+];
+---
+<Base
+  title="Volunteer"
+  description="Volunteers are core to the operations of Manna’s Community Kitchen. New volunteer enrollments are paused until Manna onboards its Bloomerang software."
+>
+  <PageHead
+    title="Volunteer"
+    lede="Volunteers are core to the operations of our Community Kitchen."
+    band="olive"
+    photo="market-fridge-volunteers"
+    position="50% 30%"
+    alt="Two volunteers in aprons, one in a yellow plaid shirt, stock the freezers in Manna’s Food Market."
+    row={{ item: 'New volunteer enrollments', price: 'paused' }}
+  />
+
+  <section class="field field--cream" aria-labelledby="start-title">
+    <div class="wrap grid">
+      <div class="prose">
+        <h2 id="start-title">How do I start Volunteering?</h2>
+        <p class="lead">New volunteer enrollments are paused until we complete onboarding our new Bloomerang volunteer software.</p>
+        <p>To be added to future 2027 volunteer opportunities please email Natalie Bailey.</p>
+        <p class="field__actions">
+          <a class="btn btn--crimson" href={natalie}>Email Natalie Bailey</a>
+        </p>
+        <p>Our volunteers frequently help sort donations, cook meals, stock shelves in our Food Market, and pick up food donations.</p>
+        <p>The minimum age to volunteer independently is 13. Younger volunteers must be accompanied by an adult. Individuals and groups are welcome.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="field field--deep" aria-labelledby="info-title">
+    <div class="wrap grid">
+      <h2 id="info-title" class="section-title">Want more information or interested in a tour?</h2>
+      <ul class="menu" role="list">
+        {ways.map((w) => (
+          <li>
+            <p class="menu-row">
+              <a class="menu-row__item" href={w.href}>{w.item}</a>
+              <span class="leader leader--draw" aria-hidden="true"></span>
+              <span class="menu-row__price">{w.price}</span>
+            </p>
+            <p class="menu__when">{w.when} <a class="when-link" href={w.href}>{w.hrefLabel}</a></p>
+          </li>
+        ))}
+      </ul>
+      <div class="prose skills">
+        <p>If you want to share your experience or interest with us, we accept volunteers to help us with specific projects on a case-by-case basis. We love working with volunteers who have a background in areas such as training &amp; education, repair, painting, construction, building or grounds maintenance, listening &amp; compassionate presence, chef/culinary training, volunteer development, event planning, docent/ambassador/tour guide, photography, Board of Directors, and leadership.</p>
+        <p>If you have an area of expertise you want to share with Manna contact Marissa Hunt and include what experience you have and that you would be interested in utilizing those skills while volunteering at Manna.</p>
+        <p class="field__actions">
+          <a class="btn btn--orange" href="mailto:director@mannasoupkitchen.com?subject=Volunteer%20Inquiry">Email Marissa Hunt</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="field field--cream" aria-labelledby="thanks-title">
+    <div class="wrap grid">
+      <div class="split__copy split__copy--first">
+        <h2 id="thanks-title" class="section-title section-title--crimson">Volunteer Appreciation Event</h2>
+        <p class="lead">Manna Durango was honored to celebrate our annual Volunteer Appreciation Event, and what an incredible evening it was.</p>
+        <p class="field__actions"><a class="link" href={reel}>View our video on Facebook</a></p>
+      </div>
+      <figure class="split__photo split__photo--right">
+        <Photo name="volunteer-appreciation-table" sizes="(max-width: 860px) 100vw, 56vw"
+          alt="Tulips, lemonade, and a jar of cucumber water on a table, with guests talking behind it." />
+      </figure>
+    </div>
+  </section>
+
+  <section class="field field--orange" aria-labelledby="support-title">
+    <div class="wrap grid">
+      <h2 id="support-title" class="section-title section-title--deep support-title">Want to support Manna but don't have the time to volunteer?</h2>
+      <p class="field__actions support-actions">
+        <a class="btn btn--deep" href="/donate/">Donate today!</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .prose .lead { color: var(--crimson); }
+  .when-link { font-weight: 800; color: var(--orange); text-underline-offset: 0.2em; overflow-wrap: anywhere; display: inline-block; padding-block: 6px; }
+  .skills { margin-top: clamp(40px, 5vw, 64px); }
+  .support-title { grid-column: 1 / span 9; }
+  .support-actions { grid-column: 1 / -1; }
+  @media (max-width: 860px) {
+    .support-title { grid-column: 1 / -1; }
+  }
+</style>

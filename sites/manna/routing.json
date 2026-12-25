@@ -1,0 +1,192 @@
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/((?!api/callback).*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(.*\\.)?(elf\\.rolln\\.ai|vercel\\.app)"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/manna-staff",
+      "destination": "/manna-staff/",
+      "statusCode": 301
+    },
+    {
+      "source": "/take-out-meals",
+      "destination": "/take-out-meals/",
+      "statusCode": 301
+    },
+    {
+      "source": "/community-kitchen",
+      "destination": "/community-kitchen/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/volunteer",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/our-story",
+      "destination": "/our-story/",
+      "statusCode": 301
+    },
+    {
+      "source": "/garden",
+      "destination": "/garden/",
+      "statusCode": 301
+    },
+    {
+      "source": "/community-expectations",
+      "destination": "/community-expectations/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home{/}?",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/culinary-program",
+      "destination": "/culinary-program/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resource-center",
+      "destination": "/resource-center/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wagees",
+      "destination": "/wagees/",
+      "statusCode": 301
+    },
+    {
+      "source": "/housing",
+      "destination": "/housing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/careers",
+      "destination": "/careers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/our-supporters",
+      "destination": "/our-supporters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/thank-you",
+      "destination": "/thank-you/",
+      "statusCode": 301
+    },
+    {
+      "source": "/events",
+      "destination": "/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resilience-housing-initiatives",
+      "destination": "/resilience-housing-initiatives/",
+      "statusCode": 301
+    },
+    {
+      "source": "/board",
+      "destination": "/board/",
+      "statusCode": 301
+    },
+    {
+      "source": "/legacy-giving",
+      "destination": "/legacy-giving/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us{/}?",
+      "destination": "/our-story/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services{/}?",
+      "destination": "/resource-center/",
+      "statusCode": 301
+    },
+    {
+      "source": "/programs{/}?",
+      "destination": "/community-kitchen/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-involved{/}?",
+      "destination": "/volunteer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/our-team{/}?",
+      "destination": "/manna-staff/",
+      "statusCode": 301
+    }
+  ],
+  "gone": [
+    "/cart"
+  ]
+}

@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import MenuList from '../components/MenuList.astro';
+import Photo from '../components/Photo.astro';
+
+const timEmail = 'mailto:tim.heydinger@mannasoupkitchen.com?subject=WAGEES%20Inquiry';
+---
+<Base
+  title="WAGEES"
+  description="WAGEES (Work and Gain Education & Employment Skills) at Manna offers case management to those exiting the Department of Corrections on parole."
+>
+  <PageHead
+    title="WAGEES"
+    lede="WAGEES (Work and Gain Education & Employment Skills) is specifically designed for those exiting the Department of Corrections on parole, and only accepts referrals directly from CDOC and the parole department."
+    photo="wagees-case-management"
+    position="50% 45%"
+    band="olive"
+    alt="Two men sit at a desk with computer monitors, one of them filling in a form."
+  />
+
+  <section class="field field--cream" aria-labelledby="at-manna-title">
+    <div class="wrap grid">
+      <figure class="split__photo">
+        <Photo name="wagees-conversation" sizes="(max-width: 860px) 100vw, 56vw" position="50% 40%"
+          alt="Two men talk and smile beside a window." />
+      </figure>
+      <div class="split__copy">
+        <h2 id="at-manna-title" class="section-title section-title--crimson">WAGEES at Manna</h2>
+        <p class="lead">We offer individual case management, resource navigation, and peer support to assist participants in reaching their goals, both short and long term.</p>
+        <p>Primary areas of focus are employment, education, transportation, family re-unification and housing. WAGEES also assists participants in any other areas that will increase their chances of completing parole successfully as well as reduce the chance of recidivism to increase the odds of long-term success.</p>
+        <p>Case management is offered for the duration of their parole, as well as one year after successful completion.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="field field--deep" aria-labelledby="hours-title">
+    <div class="wrap grid">
+      <h2 id="hours-title" class="section-title">When are your office hours?</h2>
+      <MenuList items={[
+        { item: 'Office hours', price: '8am to 4pm', when: 'Monday through Friday. Scheduled appointments are encouraged.' },
+      ]} />
+      <p class="wg-contact">To schedule a meeting, contact Tim Heydinger at <a href="tel:9706371477">970-637-1477</a> or by email.</p>
+      <p class="field__actions">
+        <a class="btn btn--orange" href={timEmail}>Email Tim Heydinger</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="field field--white" aria-labelledby="faq-title">
+    <div class="wrap grid">
+      <div class="prose">
+        <h2 id="faq-title">Frequently Asked Questions</h2>
+        <h3>How do I enroll?</h3>
+        <p>WAGEES services are only available to those on parole, not probation. The a referral must be completed by the participant's parole officer or the Colorado Department of Corrections.</p>
+        <h3>Where can I find more information about WAGEES?</h3>
+        <p>For more information go to <a href="https://wageesco.org">https://wageesco.org</a>.</p>
+        <p class="field__actions"><a class="link" href="/housing/">Housing Programs</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .wg-contact { grid-column: 1 / span 9; margin-top: 28px; }
+  .wg-contact a { font-weight: 700; }
+  @media (max-width: 1023px) {
+    .wg-contact { grid-column: 1 / -1; }
+  }
+</style>

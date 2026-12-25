@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Photo from '../components/Photo.astro';
+
+const expectations = [
+  'The dignity and confidentiality of each person is recognized and respected in all interactions provided by Manna. We aim for relationships of mutual respect.',
+  'Everyone has the right to feel safe. We aim to ensure a safe and respectful environment. Violence, theft, profanity, physical or verbal abuse, harassment and destruction of property will not be tolerated. Access to services may be limited, suspended, and/or terminated.',
+  'Weapons of any kind are not permitted on Manna’s property.',
+  'Manna is a drug and alcohol-free establishment. Anyone under the influence of drugs, cannabis and/or alcohol will be asked to leave Manna immediately.',
+  'Everyone will be informed of the nature and purpose of any services rendered or revoked by Manna.',
+  'Each person has the choice to request, accept or refuse all or part of services offered by Manna.',
+  'Only service animals are allowed inside Manna buildings.',
+  'Everyone has the responsibility to maintain a litter-free community. Manna asks everyone to clean up after themselves and their pets.',
+  'Everyone has the option to submit grievances or complaints to Manna Staff in written form. Please ask any staff member for a grievance form and let us know if you require assistance to complete the form.',
+];
+
+const pets = [
+  'Animals must be leashed and under supervision of an adult at all times.',
+  'Barking, aggression, and/or disruptive behavior will not be tolerated.',
+  'All animal waste/poop must be picked up immediately. Manna provides bags for this purpose.',
+  'Only service animals are allowed inside Manna buildings.',
+  'In the event that any animal is left unattended, La Plata County Animal Protection will be contacted and asked to investigate.',
+  'La Plata County requires all dogs to be licensed with the La Plata County Humane Society.',
+];
+
+const garden = [
+  'No smoking in the garden, only at designated smoking area.',
+  'Only service animals allowed (no pets).',
+  'Please do not harvest, water, or disturb plants.',
+  'No application of pesticides, herbicides, amendments or fertilizers, including compost.',
+  'To discourage attracting animals, do not leave food/waste in the garden or compost area.',
+  'Only staff allowed in the shed, greenhouse, and high tunnel growing area.',
+  'Do not touch (turn on, off, or move) water valves or irrigation system.',
+  'Do not handle garden tools or equipment.',
+  'Children are welcome and must be supervised by an adult.',
+  'Walkways must always remain clear for access.',
+];
+---
+<Base
+  title="Community Expectations"
+  description="The dignity and confidentiality of each person is recognized and respected in all interactions provided by Manna. Pet Agreement and Garden Visitor Agreements."
+>
+  <PageHead
+    title="Community Expectations"
+    photo="pavilion"
+    position="50% 55%"
+    band="cream"
+    alt="The green-roofed Community Pavilion."
+  />
+
+  <section class="field field--deep" aria-labelledby="expect-title">
+    <div class="wrap grid">
+      <div class="prose">
+        <h2 id="expect-title">Manna’s Community Expectations</h2>
+        <ul class="ce-list">
+          {expectations.map((e) => <li>{e}</li>)}
+        </ul>
+        <p class="lead">Manna is an equal opportunity provider.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="field field--cream" aria-labelledby="pets-title">
+    <div class="wrap grid">
+      <div class="prose">
+        <h2 id="pets-title">Manna’s Pet Agreement</h2>
+        <ul class="ce-list">
+          {pets.map((e) => <li>{e}</li>)}
+        </ul>
+        <h3>How can Manna help?</h3>
+        <p>Manna can help with licensing, rabies vaccinations, and spaying/neutering through the Humane Society of La Plata County (located at 1111 South Camino Del Rio, Durango CO) and other organizations. For more information on animal services, please speak with a Manna staff member.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="garden-visitors" class="field field--olive" aria-labelledby="garden-title">
+    <div class="wrap grid">
+      <div class="split__copy split__copy--first ce-garden">
+        <h2 id="garden-title" class="section-title">Garden Visitor Agreements</h2>
+        <p>The Manna Garden is a biodynamic, organic garden that provides high quality, nutritious, and safe produce to our Community Kitchen Takeout Window and Food Market. Our Garden Visitor Agreements ensure that our produce meets these high standards while maintaining a beautiful, inclusive, and enjoyable garden experience for the community.</p>
+        <ul class="ce-list ce-list--garden">
+          {garden.map((e) => <li>{e}</li>)}
+        </ul>
+        <p class="field__actions"><a class="btn btn--orange" href="/garden/">The Manna Garden</a></p>
+      </div>
+      <figure class="split__photo split__photo--right ce-garden__photo">
+        <Photo name="greenhouse-exterior" sizes="(max-width: 860px) 100vw, 56vw"
+          alt="The greenhouse, with garden beds in front of it." />
+      </figure>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ce-list li + li { margin-top: 0.7em; }
+  .ce-list--garden { padding-left: 1.3em; }
+  .ce-list--garden li::marker { color: var(--orange); }
+  .ce-list--garden li + li { margin-top: 0.4em; }
+  .ce-garden { align-self: start; }
+  .ce-garden__photo { align-self: start; position: sticky; top: 24px; }
+  @media (max-width: 860px) {
+    .ce-garden__photo { position: static; }
+  }
+</style>

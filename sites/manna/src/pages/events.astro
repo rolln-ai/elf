@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Photo from '../components/Photo.astro';
+import site from '../content/site.json';
+import events from '../content/events.json';
+import { isCurrent } from '../lib/dates';
+---
+<Base
+  title="Events"
+  description="Building community through service and connection: Manna’s upcoming events, including the Weekly All-Recovery Meeting every Wednesday at the Manna Pavilion."
+>
+  <PageHead
+    title="Events"
+    lede={events.intro}
+    band="deep"
+    photo="campus-thanksgiving-line"
+    position="50% 75%"
+    alt="People gather outside the Manna building for a holiday meal on a sunny fall day, with mountains behind."
+  />
+
+  <section class="field field--cream" aria-labelledby="calendar-title">
+    <div class="wrap grid">
+      <h2 id="calendar-title" class="section-title section-title--crimson">Upcoming Events Calendar</h2>
+      <ul class="events" role="list">
+        {events.events.filter(isCurrent).map((e) => (
+          <li class="event" data-until={e.until || undefined}>
+            <div>
+              <p class="event__when">{e.when}</p>
+              <p class="event__where">Location: {e.where}</p>
+            </div>
+            <div class="event__body">
+              <h3 class="event__title">{e.title}</h3>
+              {e.heading && e.heading !== e.title && <p class="event__lead">{e.heading}</p>}
+              {e.body.map((p) => <p>{p}</p>)}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="events-empty" data-events-empty hidden>No upcoming events are listed right now. Please check back at a later time.</p>
+    </div>
+  </section>
+
+  <section class="field field--olive" aria-labelledby="pavilion-title">
+    <div class="wrap grid">
+      <figure class="split__photo">
+        <Photo name="pavilion-garden" sizes="(max-width: 860px) 100vw, 56vw" position="50% 55%"
+          alt="Manna's Community Pavilion, with its green roof, beside the garden under a big sky." />
+      </figure>
+      <div class="split__copy">
+        <h2 id="pavilion-title" class="section-title">Manna Pavilion</h2>
+        <p class="lead">Our pavilion offers a space for community members to share a meal and is accessible through all seasons.</p>
+        <p>The pavilion is located on the Southern side of the parking lot. Once you pull into Manna’s parking lot, continue around the side of the building and you’ll see the pavilion with a green roof.</p>
+        <p class="field__actions">
+          <a class="btn btn--orange" href={site.links.maps}>Directions</a>
+          <a class="link" href="/take-out-meals/">Take-Out Meals</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .event__lead { font-weight: 800; font-size: 1.1em; }
+  .events-empty { grid-column: 1 / span 8; margin-top: 32px; font-weight: 700; font-size: 1.2em; }
+</style>

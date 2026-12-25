@@ -93,6 +93,50 @@ try {
   });
   console.log(`words: header ${words.header} + main ${words.main} = ${words.header + words.main} (footer not counted)`);
   if (words.header + words.main > 450) fail('over 450 words');
+  // Contrast of every text node against the solid field behind it, plus basic structure checks.
+  const audit = await page.evaluate(() => {
+    const lum = ({ r, g, b }) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+    const parse = (s) => { const m = s.match(/[\d.]+/g).map(Number); return { r: m[0], g: m[1], b: m[2], a: m[3] === undefined ? 1 : m[3] }; };
+    const hex = ({ r, g, b }) => '#' + [r, g, b].map((v) => Math.round(v).toString(16).padStart(2, '0')).join('').toUpperCase();
+    const bgOf = (el) => { for (let e = el; e; e = e.parentElement) { const c = parse(getComputedStyle(e).backgroundColor); if (c.a > 0.99) return c; } return { r: 255, g: 255, b: 255 }; };
+    const pairs = new Map();
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      if (!n.textContent.trim()) continue;
+      const el = n.parentElement;
+      if (!el.getClientRects().length || el.closest('script, style')) continue;
+      const cs = getComputedStyle(el);
+      const fg = parse(cs.color), bg = bgOf(el);
+      const size = parseFloat(cs.fontSize), weight = parseInt(cs.fontWeight, 10);
+      const large = size >= 24 || (size >= 18.66 && weight >= 700);
+      const l1 = lum(fg), l2 = lum(bg);
+      const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      const key = `${hex(fg)} on ${hex(bg)}`;
+      const prev = pairs.get(key);
+      if (!prev || size < prev.size) pairs.set(key, { key, ratio: Math.round(ratio * 100) / 100, size, large, need: large ? 3 : 4.5, sample: n.textContent.trim().slice(0, 32) });
+    }
+    const levels = [...document.querySelectorAll('h1, h2, h3, h4')].map((h) => Number(h.tagName[1]));
+    const skips = levels.filter((l, i) => i && l - levels[i - 1] > 1).length;
+    return {
+      pairs: [...pairs.values()],
+      h1: document.querySelectorAll('h1').length,
+      skips,
+      noAlt: [...document.images].filter((i) => !i.getAttribute('alt')).length,
+      lang: document.documentElement.lang,
+      unnamed: [...document.querySelectorAll('a, button')].filter((a) => !(a.textContent.trim() || a.getAttribute('aria-label'))).length,
+      absolute: [...document.querySelectorAll('[src], link[href]')].map((e) => e.getAttribute('src') || e.getAttribute('href')).filter((v) => /^(\/|https?:)/.test(v)),
+    };
+  });
+  for (const p of audit.pairs) {
+    console.log(`contrast ${p.key}: ${p.ratio}:1 (smallest ${p.size}px, needs ${p.need}:1) "${p.sample}"`);
+    if (p.ratio < p.need) fail(`contrast ${p.key} is ${p.ratio}:1`);
+  }
+  if (audit.h1 !== 1) fail(`${audit.h1} h1 elements`);
+  if (audit.skips) fail('heading levels skip');
+  if (audit.noAlt) fail(`${audit.noAlt} images without alt text`);
+  if (audit.lang !== 'en') fail('lang is not en');
+  if (audit.unnamed) fail(`${audit.unnamed} links without a name`);
+  if (audit.absolute.length) fail(`asset URLs that are not relative: ${audit.absolute.join(', ')}`);
   const dashes = await page.evaluate(() => (document.body.innerText.match(/[\u2014]| \u2013 /g) || []).length);
   if (dashes) fail(`${dashes} em dashes or spaced en dashes in page text`);
   await ctx.close();

@@ -167,3 +167,4 @@ Still optional, for Haydn: connect Vercel's Git integration with production bran
 | 2026-12-21 | `1558c37` (pushed): Day 21 The Matthews House published (#72) | `dpl_6V1CRF64ZU6fTWMhWongK5ghgwXh` | https://elf.rolln.ai |
 | 2026-12-22 | `558b8f6` (pushed): Day 22 Bikes Together published (#75) | `dpl_3fHMUheyESKxYWMHBv4pw6QfGGUN` | https://elf.rolln.ai |
 | 2026-12-23 | `dcc8c63` (pushed): Day 23 Western Museum of Mining & Industry published (#77) | `dpl_HMx7E8ucatGeLqJgDY8VpmXZNR82` | https://elf.rolln.ai |
+| 2026-12-24 | [`dee193ca`](https://github.com/rolln-ai/elf/commit/dee193ca022003ecc129820200e30bf29b5d5f96) Day 24 Colorado Therapeutic Riding Center published ([#79](https://github.com/rolln-ai/elf/pull/79)) | [`dpl_5uStmiHzffiCPkn7cS27J3Smpjj4`](https://vercel.com/rolln/elf-day-hub/5uStmiHzffiCPkn7cS27J3Smpjj4) | https://elf.rolln.ai/days/ctrc/ |

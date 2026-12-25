@@ -189,6 +189,11 @@ const teams: Team[] = [
 ];
 
 const first = (name: string) => name.split(' ')[0];
+// Portraits from Manna's own staff page, saved as public/images/people/<first>-<last>.webp (320x400).
+const photoFor = (name: string) => {
+  const parts = name.replace(/,.*$/, '').replace(/\bCJ\b /, '').toLowerCase().split(' ');
+  return `/images/people/${parts.join('-')}.webp`;
+};
 ---
 <Base
   title="Manna Staff"
@@ -196,7 +201,7 @@ const first = (name: string) => name.split(' ')[0];
 >
   <PageHead
     title="Manna Staff"
-    band="olive"
+    band="cream"
     photo="team-mural-group"
     position="50% 35%"
     alt="A large group of Manna staff stands and kneels together in front of a brightly painted mural."
@@ -213,13 +218,16 @@ const first = (name: string) => name.split(' ')[0];
           <h2 class="section-title section-title--crimson">{t.title}</h2>
           <ul class="people" role="list">
             {t.people.map((p) => (
-              <li class="person">
-                <p class="person__name">{p.name}</p>
-                <p class="person__role">{p.role}</p>
-                <p class="person__contact">
-                  {p.email && <a href={`mailto:${p.email}`}>{p.email}</a>}
-                  {p.phones?.map((ph) => <><br /><a href={ph.tel}>{ph.label}</a></>)}
-                </p>
+              <li class="person person--photo">
+                <img class="person__photo" src={photoFor(p.name)} width="320" height="400" alt="" loading="lazy" decoding="async" />
+                <div class="person__text">
+                  <p class="person__name">{p.name}</p>
+                  <p class="person__role">{p.role}</p>
+                  <p class="person__contact">
+                    {p.email && <a href={`mailto:${p.email}`}>{p.email.split('@')[0]}<wbr />@{p.email.split('@')[1]}</a>}
+                    {p.phones?.map((ph) => <><br /><a href={ph.tel}>{ph.label}</a></>)}
+                  </p>
+                </div>
                 <details>
                   <summary>About {first(p.name)}</summary>
                   {p.bio.map((b) => <p>{b}</p>)}

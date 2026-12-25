@@ -1,5 +1,202 @@
 # Manna design review, Day 25
 
+## Approving review (Fable 5.2)
+
+**Verdict: approve with fixes.** December 25, 2026, 10:00 to 10:30 MST, on the [public preview](https://manna.elf.rolln.ai/) built from commit `0ceca9f1`. No high findings. 5 medium and 10 low. Fix the five mediums before the handoff email goes out. The lows can ship as they are if each one is recorded as accepted.
+
+This is the approving design review that [BUILD_STANDARD.md](../../../BUILD_STANDARD.md#design-and-art-direction-process-required) asks Fable 5.2 or Opus 5.5 to run. I formed my own view from the live site first, then read the earlier pass and checked its Fixes table. I reviewed and did not fix.
+
+The first screen is the best thing here. A woman is smiling, a meal is changing hands, and the page says "Anyone who needs food is welcome." with the hours, the cost, the address, and the phone under it. That holds at all five sizes. The problems start one click in, where the inner-page photo strip is cut to the window height and the menu idea gets stretched over rows that have no price to show.
+
+### Brand rationale judgment
+
+The rationale passes the swap test where it counts. A soup kitchen's menu whose price column reads "no cost," "barrier-free," and "free," with dollar amounts appearing only beside what a gift buys, cannot move to another nonprofit without losing its point. The take-out window photo is Manna's own, the orange and olive come from the logo, and Baskervville is the face Manna already uses. Two parts of the build do not pass. The leader rows that end in "email," "one hour," "weekends," "thank you," and "start here" would read the same on any site, because nothing in them is a price or a status (F5). The band color behind each page title also rotates among orange, crimson, olive, and cream with no rule I can find, and the Garden page gets cream while the rationale calls olive the garden color (F13). The rationale should say what each color means or the build should assign one. There is no `style-board/` directory in this checkout, so no idea is borrowed from the shared board and none is credited to it.
+
+### Earlier fixes, checked on the live site
+
+Fifteen of the eighteen hold as written. Three hold only in part, and each has a new finding.
+
+| Finding | On the live site | Evidence |
+| --- | --- | --- |
+| D1 | Partly holds. Home shows the full address and phone on the first screen at all five sizes. Take-Out Meals and Resource Center carry them in the page head, but both fall below the fold at 1280×720 and 320×640. See F1. | [Home 320](/private/tmp/claude-501/manna-fable/fs-320-home.jpg), [Take-Out 1280](/private/tmp/claude-501/manna-fable/fs-1280-take-out-meals.jpg) |
+| D2 | Holds. All five culinary PDFs and the food drive list return 200 at their old `/s/` paths and are linked on the page. | [Culinary 1440](/private/tmp/claude-501/manna-fable/tile-1440-culinary-program-1.jpg) |
+| D3 | Holds. No Christmas Brunch on Home or Events. Only the weekly meeting is listed. | [Events 1440](/private/tmp/claude-501/manna-fable/tile-1440-events-0.jpg) |
+| D4 | Holds. I focused all 914 focusable elements across the 22 pages at 1440 wide. Every one gets a 3px outline at 3:1 or better against its ground. | [Ring samples](/private/tmp/claude-501/manna-fable/mont-focus.jpg), [sweep.json](/private/tmp/claude-501/manna-fable/sweep.json) |
+| D5 | Holds. Linked menu rows are one anchor. Contact rows are `tel:` or `mailto:` links, and the 404 and Events numbers dial. | [Contact 390](/private/tmp/claude-501/manna-fable/tile-390-contact-0.jpg) |
+| D6 | Partly holds. Past culinary sessions and the May garden sign-up are hidden. The garden heading and its "All are welcome!" intro stayed behind with nothing to act on. See F4. | [Garden 1440](/private/tmp/claude-501/manna-fable/tile-1440-garden-0.jpg) |
+| D7 | Holds at 1440, 390, and 320. Enter on Menu focuses Take-Out Meals, Shift+Tab returns to Menu, and Escape returns to Menu. | [interact.json](/private/tmp/claude-501/manna-fable/interact.json), [drawer 390](/private/tmp/claude-501/manna-fable/drawer-390.jpg) |
+| D8 | Holds. The home event stacks and nothing overruns at 1280 or 1440. | [Home 1440](/private/tmp/claude-501/manna-fable/tile-1440-home-1.jpg) |
+| D9 | Holds. Resource Center opens on the front desk. Housing opens on the empty lounge and mural. | [First screens, 1280](/private/tmp/claude-501/manna-fable/sheet-1280-3.jpg) |
+| D10 | Holds for the three pages it named. The same crop defect is still on Take-Out Meals, Community Kitchen, and Garden. See F2. | [First screens, 1280](/private/tmp/claude-501/manna-fable/sheet-1280-3.jpg) |
+| D11 | Holds. The bulk-items sentence opens the business list and the video link opens YouTube. The link label is F12. | [Donate 1440](/private/tmp/claude-501/manna-fable/tile-1440-donate-0.jpg) |
+| D12 | Holds. The pavilion answer links to "Community Pavilion hours and directions" and no longer restates the hours. | [copy.log](/private/tmp/claude-501/manna-fable/copy.log) |
+| D13 | Holds. On phones the order is photo, History heading, history text, then the guest chef subsection. | [Culinary 390](/private/tmp/claude-501/manna-fable/tile-390-culinary-program-0.jpg) |
+| D14 | Holds for what it named. Contact uses "Connect With Us," the "available" tags are gone, and the HCTC label is Manna's sentence. The Contact row labels are still written by us. See F5. | [Contact 1440](/private/tmp/claude-501/manna-fable/tile-1440-contact-0.jpg) |
+| D15 | Holds. With reduced motion, no element on Home has an animation or a timed transition, and the leaders are drawn in full. | [Reduced motion](/private/tmp/claude-501/manna-fable/leader-1440-reduced.jpg) |
+| D16 | Holds. Emails break at the @ and no page scrolls sideways at 320. | [Contact 390](/private/tmp/claude-501/manna-fable/tile-390-contact-0.jpg) |
+| D17 | Holds. The home description is 148 characters and both image alternatives carry the hours, cost, address, and phone. | [og.jpg](/private/tmp/claude-501/manna-fable/og.jpg) |
+| D18 | Holds as described. I think the result is the wrong answer. See F9. | [Donate 390](/private/tmp/claude-501/manna-fable/tile-390-donate-0.jpg) |
+
+### New findings
+
+Every link opens signed out. Screenshots, logs, and the scripts that made them are in [the review folder](/private/tmp/claude-501/manna-fable/).
+
+#### F1 · Medium · Take-Out Meals and Resource Center lose the address below the fold
+
+[Take-Out Meals](https://manna.elf.rolln.ai/take-out-meals/) and [Resource Center](https://manna.elf.rolln.ai/resource-center/), 1280×720 and 320×640. These are the two pages a neighbor lands on from a search for a meal or the market. At [1280×720](/private/tmp/claude-501/manna-fable/fs-1280-take-out-meals.jpg) the address and phone line starts at y=700 and the fold cuts the letters in half. At [320×640](/private/tmp/claude-501/manna-fable/fs-320-take-out-meals.jpg) the address starts at y=653 on Take-Out Meals and y=631 on Resource Center, so neither it nor the phone is on the first screen. The other three sizes pass. Home passes at all five, with the 1280×720 line sitting flush on the fold.
+
+Shorten the head photo on short windows, the way the D1 fix did for the home photo, and tighten the band padding. Add 1280×720 and 320×640 to the browser check with a rule that the address and phone links end above the fold on these two pages.
+
+#### F2 · Medium · The head photo strip cuts faces on three more pages
+
+[Take-Out Meals](https://manna.elf.rolln.ai/take-out-meals/), [Community Kitchen](https://manna.elf.rolln.ai/community-kitchen/), and [Garden](https://manna.elf.rolln.ai/garden/), 1280×720 and 1440×900. On Take-Out Meals the top edge runs through the server's eyes at [1440](/private/tmp/claude-501/manna-fable/fs-1440-take-out-meals.jpg) and removes them at [1280](/private/tmp/claude-501/manna-fable/fs-1280-take-out-meals.jpg). [Community Kitchen](/private/tmp/claude-501/manna-fable/fs-1280-community-kitchen.jpg) shows no whole face. [Garden](/private/tmp/claude-501/manna-fable/fs-1280-garden.jpg) leaves one volunteer as a torso. The phone crops are fine.
+
+The cause is in `.page-head__photo img`. Its height is `min(46vh, 38vw)`, which gives a 1280×331 strip, close to 4:1, from 3:2 photos. D10 moved the focal point on three pages and left the rule alone. Day 12 already taught this one. Give the strip a fixed aspect ratio with a minimum height, set a focal point for every people photo, and add the face boxes to the browser check at both laptop sizes.
+
+#### F3 · Medium · Staff and Board lost every headshot
+
+[Manna Staff](https://manna.elf.rolln.ai/manna-staff/) and [Board of Directors](https://manna.elf.rolln.ai/board/), all sizes. Manna's own [staff page](https://www.mannasoupkitchen.org/manna-staff) and [board page](https://www.mannasoupkitchen.org/board) show a portrait beside each person. The crawl lists 23 images on the first and 10 on the second in `crawl/_images.json`. The rebuild has [one group photo and a text directory](/private/tmp/claude-501/manna-fable/tile-1440-manna-staff-0.jpg) for staff, and the [Board page](/private/tmp/claude-501/manna-fable/tile-1440-board-0.jpg) opens on an empty Food Market with no person anywhere on it. The photo inventory says headshots are "fine for the full build's team page." HANDOFF does not record the decision to drop them.
+
+This is the page where the science brief's first rule applies most plainly, and it is content the organization published. Bring the portraits back beside each name, with the bios still behind their disclosures. If Haydn decides to leave them out, write the reason in HANDOFF and give Board a head photo with people in it.
+
+#### F4 · Medium · "Garden Volunteer Days are back!" with no days and no way to join
+
+[The Manna Garden](https://manna.elf.rolln.ai/garden/#volunteer-title), all sizes. The D6 fix hid the dated sign-up rows. What is left is an [orange band](/private/tmp/claude-501/manna-fable/tile-1440-garden-0.jpg) that says volunteer days are back, that all are welcome, and what to bring. It gives no day, no time, and no link. Two clicks away, [Volunteer](https://manna.elf.rolln.ai/volunteer/) says new enrollments are paused. A visitor in December gets an invitation they cannot accept and a second page that contradicts it.
+
+Hide the whole band on the same date as its rows, or keep it and make "email Brooke" the one action. Add the conflict to the suggested edits so Manna sees it.
+
+#### F5 · Medium · The menu idea is used on rows that have no price
+
+[Contact](https://manna.elf.rolln.ai/contact/#who-title), [Volunteer](https://manna.elf.rolln.ai/volunteer/), [Community Kitchen](https://manna.elf.rolln.ai/community-kitchen/), and the [404](https://manna.elf.rolln.ai/manna-fable-missing/), all sizes. The concept is that a leader ends where a price would be, in Manna's words. That works for "no cost," "barrier-free," "free," "FULL," "paused," the market's weekly limits, and the hours table. It does not work when the right side is a word we made up to fill the slot. [Contact](/private/tmp/claude-501/manna-fable/tile-1440-contact-0.jpg) ends two rows in "email." [Volunteer](/private/tmp/claude-501/manna-fable/tile-1440-volunteer-0.jpg) ends rows in "email" and "one hour." Community Kitchen ends the Backpack Program in "weekends." The [404](/private/tmp/claude-501/manna-fable/tile-1440-404-0.jpg) ends Donate in "thank you" and Home in "start here."
+
+The Contact row labels are also ours. Manna's Contact page has two headings, "Contact" and "Connect With Us." "Kitchen and food donations," "Giving, tours, and volunteering," and "Programs and operations" were written for this build and set in the display face. The directory itself is a real improvement over the original page and should stay.
+
+Keep leaders for a cost, a status, an hour, or a number. Rows that only have an email become a plain label with the address. Use Manna's team names from the staff page for the Contact labels, or set them in the text face so they read as navigation. On the 404, drop the two invented words.
+
+#### F6 · Low · Leaders sit half-drawn on some first screens
+
+The [404](https://manna.elf.rolln.ai/manna-fable-missing/) at [1280×720](/private/tmp/claude-501/manna-fable/fs-1280-404.jpg) and [390×844](/private/tmp/claude-501/manna-fable/fs-390-404.jpg), and [Resource Center](https://manna.elf.rolln.ai/resource-center/) at [768×1024](/private/tmp/claude-501/manna-fable/fs-768-resource-center.jpg). The scroll range is `cover 8%` to `cover 40%`, so a row in the lower half of the window is partly drawn until the page moves. On load the 404 shows one leader stopped halfway and the next row with a blank gap. The hours table on a tablet does the same. Mid-scroll the effect is good, and [this frame](/private/tmp/claude-501/manna-fable/leader-1440-2.jpg) shows it working. Day 22 covered the same trap. Draw leaders in full when they are inside the window at load, or end the range lower so a row completes soon after it enters.
+
+#### F7 · Low · Long text bands run 90 characters wide beside an empty third
+
+19 text bands on 13 pages at 1440 and 1280, listed in [sweep.json](/private/tmp/claude-501/manna-fable/sweep.json). The worst are [Legacy Circle](/private/tmp/claude-501/manna-fable/tile-1440-legacy-giving-0.jpg), where one crimson band is 1,109px tall, and [Our Story](/private/tmp/claude-501/manna-fable/tile-1440-our-story-0.jpg) at 1,142px. Body text spans 8 of 12 columns, about 855px and 90 characters a line, and the last 4 columns hold 430 to 600px of flat color. Take-Out Meals, Housing, and Donate already solve this with an aside in those columns. Do the same on Legacy with the contact block, and on Our Story with the mission or a photo. Otherwise narrow the measure to about 70 characters.
+
+#### F8 · Low · Culinary downloads and merch
+
+[Culinary Program](https://manna.elf.rolln.ai/culinary-program/), 1440 and 1280. Three large headings each sit over [one small PDF link](/private/tmp/claude-501/manna-fable/tile-1440-culinary-program-1.jpg) with 600px blank beside them. "Culinary Events This Year!" opens the 2026 file on December 25. Under "Culinary Merch!" the solid button says "Donate Now" and the shop is the text link. Set the three downloads as one short list under a single heading, hide the events file by date like the sessions, and make the shop the button under the merch heading.
+
+#### F9 · Low · Gift dots lead to nothing on narrow screens
+
+[Home](https://manna.elf.rolln.ai/#give-title) and [Donate](https://manna.elf.rolln.ai/donate/#gifts-title) at 768, 390, and 320. Below 860px each amount is followed by [dots that run to the right edge and stop](/private/tmp/claude-501/manna-fable/tile-390-donate-0.jpg), with the outcome on the next line. A leader has to arrive somewhere. At 768 there is room for the desktop row. On phones, drop the dots and let the amount sit over its sentence.
+
+#### F10 · Low · At 200% zoom the first screen is a header and a photo
+
+All pages, 1280×720 at 200%, which is 640×360 in CSS pixels. Nothing scrolls sideways on the eight pages I checked. On [Home](/private/tmp/claude-501/manna-fable/zoom-home.jpg) the headline starts at y=423. On [inner pages](/private/tmp/claude-501/manna-fable/zoom-take-out-meals.jpg) the title starts at y=550, a screen and a half down, because the photo switches to a 3:2 block under 860px. Cap the photo height against the window on short, wide viewports.
+
+#### F11 · Low · Supporters is one logo per row at 320
+
+[Our Supporters](https://manna.elf.rolln.ai/our-supporters/), 320×640. The page is [9,230px tall](/private/tmp/claude-501/manna-fable/tile-320-our-supporters-0.jpg), over 14 screens, against 5,148px at 390. Two columns fit at 320.
+
+#### F12 · Low · Two Donate links do not say where they go
+
+[Donate](https://manna.elf.rolln.ai/donate/#gifts-title), all sizes. "Colorado Gives / Marissa Hunt / 92.9" is Manna's caption, but as a [bare link beside the Donate button](/private/tmp/claude-501/manna-fable/tile-1440-donate-0.jpg) nobody can tell it is a video. Add "Watch on YouTube" in the text face. Further down, two links both read "Amazon Wishlist" and open different lists. That is Manna's wording, so add it to the suggested edits.
+
+#### F13 · Low · Page-head colors have no rule
+
+All inner pages. The title band is orange on Take-Out Meals, Culinary, Resilience, Our Story, Supporters, and Thank You. It is crimson on Resource Center, Housing, Donate, Events, and Board. It is olive on Community Kitchen, WAGEES, Volunteer, Careers, and Staff. It is cream on Garden, Legacy, Contact, Community Expectations, and the 404. Staff and Board sit side by side in the menu and get different colors. See [the 1280 sheet](/private/tmp/claude-501/manna-fable/sheet-1280-3.jpg). Day 11 asked that one color have one job. Assign the bands by family, for example orange for food, crimson for help, olive for growing and volunteering, and cream for about pages, then write the rule into the rationale.
+
+#### F14 · Low · Phone header focus
+
+All pages at 390 and 320. Focus runs logo, Volunteer, Donate, then back up to Menu. That order puts Menu next to the drawer it opens, which is what the D7 fix needed, and I would keep it. The Menu ring's lower edge is [covered by the Donate button](/private/tmp/claude-501/manna-fable/crop-menu-focus-390.jpg). Add a few pixels between the rows or raise the button's stacking order while it has focus.
+
+#### F15 · Low · Hours and phone are only at the top and bottom on phones
+
+All pages at 390 and 320. The header scrolls away, and Home is 7,384px tall at 390. Day 15 put a call link at every scroll position for a shelter. Manna's first screen already answers when and where, so I am not asking for a dock. Decide it on purpose and record the choice.
+
+### Checks I ran
+
+Chromium through Playwright, signed out, with each response cached after its first fetch so the preview saw one request per asset. The drawer lists 19 inner pages and Home. Thank You makes 21 content pages, and `/manna-fable-missing/` returned the branded 404 with status 404. All 22 layouts were captured at 1440×900, 1280×720, 768×1024, 390×844, and 320×640. Phone and tablet sizes are emulated, not physical devices. No forms, payments, calls, or emails were sent.
+
+- **First screens.** [1280](/private/tmp/claude-501/manna-fable/sheet-1280-3.jpg), [768](/private/tmp/claude-501/manna-fable/sheet-768-6.jpg), [390](/private/tmp/claude-501/manna-fable/sheet-390-8.jpg), and [320](/private/tmp/claude-501/manna-fable/sheet-320-8.jpg) contact sheets. Full pages are the `tile-<width>-<page>-<n>.jpg` files in the folder.
+- **Overflow and structure.** No horizontal scroll in any of the 110 runs. Each page has one H1 and no skipped heading level. Every page answers with the noindex header and the robots meta tag.
+- **Axe.** axe-core 4.14.1 reported zero violations and zero incomplete checks in all 110 runs. Results are in [capture.json](/private/tmp/claude-501/manna-fable/capture.json).
+- **Keyboard.** The skip link is the first stop. The drawer opens on Enter, closes on Escape, and returns focus to Menu. It is an inline disclosure with groups for Services, Programs, Get Involved, and About Us, so it traps nothing and stays open if you tab past its last link. That is acceptable for a disclosure. See the [desktop drawer](/private/tmp/claude-501/manna-fable/drawer-1440.jpg).
+- **Zoom and spacing.** 200% zoom is F10. With WCAG text spacing applied at 390, Home, Resource Center, Contact, and Donate still fit the width.
+- **Reduced motion and forced colors.** Covered under D15. In forced colors the leaders become dotted borders and buttons get an outline, per the CSS. I did not test a real Windows contrast theme.
+- **Motion.** One motion, the leaders, on 10 of Home's 11 leader rows. The hero leader is static. Samples at five scroll positions are `leader-1440-*.jpg` and `leader-390-*.jpg`.
+- **Share image.** [og.jpg](/private/tmp/claude-501/manna-fable/og.jpg) is 1200×630, shows both faces and the meal, and keeps the type on solid orange. Titles and descriptions are unique on all 21 pages. Descriptions run 141 to 159 characters.
+- **Copy.** I compared every rendered line with all 21 crawl bodies. The log is [copy.log](/private/tmp/claude-501/manna-fable/copy.log). Garden, Our Story, Careers, Supporters, Community Expectations, and Thank You match the crawl line for line. Elsewhere the differences are reformatted hours, button labels, the disclosure labels on Staff and Board, and the Contact labels in F5. I found no invented story, statistic, or quote. Manna's slips are kept, including "a month of weekend of meals" and the missing serial comma in "love, hope and compassion."
+- **Writing rules.** No em dash and no spaced en dash in page text that we wrote. The spaced hyphens that remain are Manna's own. They are in the House Bill number, the legal name, and "the root cause - poverty" on Our Story. Alt text describes what is in the frame and names no one.
+
+### AI-slop audit
+
+| Banned pattern | Result |
+| --- | --- |
+| Purple or blue gradients, glowing blobs | Pass. Flat brand color. The only gradient draws the leader dots. |
+| Glass panels | Pass. No blur and no translucent panels. |
+| Centered hero, three icon cards, CTA band | Pass. Photo, statement, hours, then the menu. |
+| Emoji or checkmark bullets | Pass. |
+| Inter or system type only | Pass. Baskervville and Nunito, body 19px, section heads 56px. |
+| Sparkles, stars, orbs | Pass. |
+| Stock marketing copy, dash-heavy prose | Pass for the organization's text. "Empower" on Culinary and Donate is Manna's. The labels in F5 are ours. |
+| Template cards and shadows | Pass. No shadows. The sponsor logos sit on plain white tiles, which is a static grid, as required. |
+| Fake testimonials or stats, abstract 3D | Pass. The two block quotes, on Resilience and Legacy Circle, are Manna's. |
+| Animation unrelated to the organization | Pass. The only scroll motion is the menu leader. The 150ms button lift is generic and harmless. |
+| Uppercase tracked eyebrows | Pass. The stylesheet has no `text-transform` and no positive tracking above 0.01em. |
+| Numbered circles or rings | Pass. |
+| Equal-width text cards, paired pills in every section | Pass. Staff and Board are name-and-role lists in a column grid, not cards. Each block has one solid button and a text link. |
+| Ledes in quote marks | Pass. |
+| Wordy home | Pass. 324 words in main. The footer brings the page to 480. The purpose is clear before any scrolling. |
+
+Other required checks. No marquees. No stacked or overlapping captions. Every garden history step has its own heading. The phone first screen has room. Balance is F7 and F8. No accent recolors type.
+
+### Science-led check
+
+| Rule | Assessment |
+| --- | --- |
+| 1. Lead with people | Met on Home and the share card. Weakened by the crops in F2. Not met on Staff and Board (F3). Housing opens on an empty lounge by the D9 decision, Our Story on bread, Thank You on serving trays, and Legacy and Resilience on aerials. |
+| 2. Concrete gift impact | Met with Manna's six amounts. |
+| 3. Gift, not Donate | Not applied. The brief fixes the header label as Donate. Legacy uses gift language. |
+| 4. Public sharing | Not applied. Manna publishes no share invitation after a gift, and none was invented. |
+| 5. Precise numbers | Met. "Over 2,147 pounds," 3,500 people, 450 volunteers, and the weekly limits, each inside a sentence or a row. |
+| 6. Specific social proof | Met. Named funders and sponsors. No participant stories exist and none were written. |
+| 7. Names | Not applicable. The site collects nothing. |
+| 8. Three related claims | Met on the first screen with welcome, when, and no cost. |
+| 9. Rounded buttons and frames | Partial. Buttons have an 8px radius. Photos are square-edged by concept. |
+| 10. Handwritten thanks | Outside the site. |
+| 11. "I," not "we" | Not applied. The page text is Manna's institutional voice, and the footer note about the preview is written in the third person. |
+| 12. Thanks after friction | Partial. The 404 offers the address, phone, and four ways on. The paused volunteer notice gives an email. F4 is friction with no remedy. |
+| 13. Statement headlines | Met for the lead. The question headings are Manna's own. |
+| 14. Mid-level gift | Not applicable. The amounts are a list, not a selector. |
+| 15. Who it is and is not for | Met. WAGEES states referral only, Rapid Rehousing reads FULL, and Resource Center says no proof is required. |
+| 16. Honest cost | Met. "No cost" is the main claim of the site, and the tax credit terms are stated in full. |
+| 17. Words match the picture | Met on Home and the card, where the headline about food sits beside a meal changing hands. Not met where the photo has no people (rule 1). |
+| 18. Name the gap | Met once, with "No one should have to face recovery alone" on Events. |
+
+### Fixes (builder, after the Fable review)
+
+All five mediums are fixed. Nine of the ten lows are fixed. F15 is a recorded decision. Checks after the fixes: `pnpm build` passes (contrast, copy-check, destinations), and `scripts/check-browser.mjs` passes on 22 routes at 5 sizes with 0 overflow and 0 axe violations. It now also asserts that the address and phone end above the fold on Home, Take-Out Meals, and Resource Center at every size.
+
+| Finding | Status | What changed |
+| --- | --- | --- |
+| F1 (medium) | Fixed | On pages with the `where` line (Take-Out Meals, Resource Center), the title band comes first and the photo follows it, so the title, hours row, address, and phone open the page. The browser check enforces this at all five sizes, including 1280×720 and 320×640. |
+| F2 (medium) | Fixed | The head photo is now a 5:2 strip with a minimum height, capped at 64% of the window, replacing `min(46vh, 38vw)`. At 1280 wide it is about 2.8:1, not 3.9:1. Community Kitchen and Garden have higher focal points. On Take-Out Meals the photo now sits below the band (F1) at the same crop as Home. |
+| F3 (medium) | Fixed | 21 staff and 8 board portraits, the ones Manna publishes, are saved as 320×400 WebP in `public/images/people/` and placed beside each name, with bios still behind disclosures. Board's head photo is now the greenhouse group of volunteers and staff. Emails break at the @ beside the portrait. |
+| F4 (medium) | Fixed | The whole Garden volunteer-days band is seasonal. It is left out of the build after October 31, 2026 and hidden in the browser by `data-until`. The conflict with Volunteer's "enrollments paused" is in the suggested edits. `check-destinations` allows the two garden sign-up URLs to be absent out of season. |
+| F5 (medium) | Fixed | Leaders now run only to a cost, status, hour, or number. "email", "one hour", "weekends", "thank you", and "start here" are gone, and those rows are plain linked labels. Contact labels are Manna's own program and title names: Community Kitchen, Kitchen Volunteers, Resource Center, Housing, Culinary Program, Garden, Finance & Engagement, and Programs & Operations. |
+| F6 (low) | Fixed | `leaders.js` draws any leader already on screen at load in full. Only rows below the first screen dot out as they arrive. |
+| F7 (low) | Fixed in part | `.prose` is capped at 36em, about 70 characters. Text bands that do not use `.prose` keep their measure. |
+| F8 (low) | Fixed | The three culinary downloads are one list of Manna's own headings as PDF links. The 2026 events file leaves the page after December 31, 2026. Under "Culinary Merch!" the shop is the button and Donate Now is the text link. |
+| F9 (low) | Fixed | Tablets (641 to 860px) keep the desktop gift row. Phones drop the dots and set the amount over its sentence. |
+| F10 (low) | Fixed | The 64% window cap on the head photo applies at every width, so at 200% zoom the inner-page title starts higher on the first screen. |
+| F11 (low) | Fixed | Supporter logo tiles have a 130px minimum, so 320 wide shows two columns. |
+| F12 (low) | Fixed | The video link reads "Watch on YouTube: Colorado Gives / Marissa Hunt / 92.9". The two "Amazon Wishlist" links are in the suggested edits. |
+| F13 (low) | Fixed | Bands follow the menu groups: orange for Services, olive for Programs, deep crimson for Get Involved, and cream for About Us, the 404, gone, and thank-you pages. The rule is in `PageHead.astro` and HANDOFF. |
+| F14 (low) | Fixed | The Menu button rises above the phone Donate row while it has focus, so its ring is not covered. |
+| F15 (low) | Decided | No sticky call bar. The first screen answers when and where, and the footer repeats it. Recorded in HANDOFF under "Maintain it". |
+
+## Earlier pass (Codex, supporting)
+
 **Open · December 25, 2026 · 09:50 to 09:56 MST · 4 high, 10 medium, and 4 low.** On the [public preview](https://manna.elf.rolln.ai/), a neighbor sees the meal handoff, welcome, hours, address, and phone at 390×844. At 320×640 the address disappears below the fold. Direct arrivals on Take-Out Meals have to scroll several screens for directions. Five working Culinary PDFs return 404, the Christmas delivery offer has no next step, and keyboard focus nearly vanishes on Donate.
 
 This is a supporting Codex review. The [build standard](../../../BUILD_STANDARD.md#design-and-art-direction-process-required) reserves visual approval for Fable 5.2 or Opus 5.5. Findings describe the deployment captured at review time. The build thread has separate local changes for D7 and D16 to retest.

@@ -4,6 +4,7 @@ import PageHead from '../components/PageHead.astro';
 import MenuList from '../components/MenuList.astro';
 import Photo from '../components/Photo.astro';
 import site from '../content/site.json';
+import { isCurrent } from '../lib/dates';
 
 const culinaryEmail = 'mailto:culinary@mannasoupkitchen.com';
 // Manna's five Culinary PDFs, kept at their original Squarespace paths under public/s/.
@@ -20,6 +21,7 @@ const pdf = {
   description="The Manna Culinary Program is a free 5-week job skills training program in food safety, cooking, and cleaning, as well as life and professional skills."
 >
   <PageHead
+    band="olive"
     title="Culinary Program"
     lede="The Manna Culinary Program is a free 5-week job skills training program, meant to empower and confirm people's ability to pick up or improve their skills in the kitchen."
     photo="culinary-students-kitchen"
@@ -82,21 +84,15 @@ const pdf = {
     </div>
   </section>
 
-  <section class="field field--white" aria-labelledby="kitchen-title">
+  {/* F8: Manna's three download headings as one short list; the 2026 events file leaves with the year. */}
+  <section class="field field--white" aria-label="Culinary Program downloads">
     <div class="wrap grid">
       <div class="cp-files">
-        <div class="cp-file">
-          <h2 id="kitchen-title" class="section-title section-title--crimson">Do You Need a Kitchen for your Event?</h2>
-          <p><a class="link" href={pdf.kitchen}>Kitchen for your event (PDF)</a></p>
-        </div>
-        <div class="cp-file">
-          <h2 id="events-title" class="section-title section-title--crimson">Culinary Events This Year!</h2>
-          <p><a class="link" href={pdf.events}>Culinary Events 2026 (PDF)</a></p>
-        </div>
-        <div class="cp-file">
-          <h2 id="faqs-title" class="section-title section-title--crimson">FAQs</h2>
-          <p><a class="link" href={pdf.faqs}>Culinary Program FAQs (PDF)</a></p>
-        </div>
+        <MenuList light items={[
+          { item: 'Do You Need a Kitchen for your Event? (PDF)', href: pdf.kitchen },
+          ...(isCurrent({ until: '2026-12-31' }) ? [{ item: 'Culinary Events This Year! (PDF)', href: pdf.events, until: '2026-12-31' }] : []),
+          { item: 'FAQs (PDF)', href: pdf.faqs },
+        ]} />
       </div>
     </div>
   </section>
@@ -106,8 +102,8 @@ const pdf = {
       <div class="split__copy split__copy--first">
         <h2 id="merch-title" class="section-title section-title--deep">Culinary Merch!</h2>
         <p class="field__actions">
-          <a class="btn btn--deep" href={site.links.donateCulinary}>Donate Now</a>
-          <a class="link" href={site.links.merch}>Culinary Merch</a>
+          <a class="btn btn--deep" href={site.links.merch}>Culinary Merch</a>
+          <a class="link" href={site.links.donateCulinary}>Donate Now</a>
         </p>
       </div>
       <figure class="split__photo split__photo--right">
@@ -130,9 +126,6 @@ const pdf = {
   .cp-chef a { font-weight: 700; overflow-wrap: anywhere; }
   .cp-chef .link { display: inline-block; }
   .cp-files { grid-column: 1 / span 8; }
-  .cp-file + .cp-file { margin-top: clamp(32px, 4vw, 48px); padding-top: clamp(28px, 3vw, 40px); border-top: 1px solid rgba(31, 26, 23, 0.16); }
-  .cp-file .section-title { font-size: clamp(1.7rem, 1.1rem + 1.6vw, 2.6rem); }
-  .cp-file > * + * { margin-top: 8px; }
   /* Keep the document order (photo, history H2, guest-chef H3) when the split stacks: no order swap here. */
   @media (max-width: 860px) {
     .cp-history .split__photo--right, .cp-history .split__copy--first { order: 0; }

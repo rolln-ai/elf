@@ -93,6 +93,8 @@ const atLarge: Member[] = [
 ];
 
 const first = (name: string) => name.replace(/^Dr\.\s+/, '').split(' ')[0];
+// Portraits from Manna's own board page, for the eight members it shows one for (320x400).
+const photoFor = (name: string) => `/images/people/${name.replace(/^Dr\.\s+/, '').toLowerCase().split(' ').join('-')}.webp`;
 ---
 <Base
   title="Board of Directors"
@@ -100,10 +102,10 @@ const first = (name: string) => name.replace(/^Dr\.\s+/, '').split(' ')[0];
 >
   <PageHead
     title="Board of Directors"
-    band="deep"
-    photo="food-market-interior"
-    position="50% 60%"
-    alt="Manna’s Food Market before opening, with wooden produce racks, stocked shelves, and yellow chairs."
+    band="cream"
+    photo="garden-volunteers-group"
+    position="50% 45%"
+    alt="About a dozen smiling volunteers and staff gathered together in the greenhouse."
   />
 
   <section class="field field--cream" aria-labelledby="exec-title">
@@ -111,9 +113,12 @@ const first = (name: string) => name.replace(/^Dr\.\s+/, '').split(' ')[0];
       <h2 id="exec-title" class="section-title section-title--crimson">Executive Board</h2>
       <ul class="people" role="list">
         {executive.map((m) => (
-          <li class="person">
-            <p class="person__name">{m.name}</p>
-            <p class="person__role">{m.role}</p>
+          <li class="person person--photo">
+            <img class="person__photo" src={photoFor(m.name)} width="320" height="400" alt="" loading="lazy" decoding="async" />
+            <div class="person__text">
+              <p class="person__name">{m.name}</p>
+              <p class="person__role">{m.role}</p>
+            </div>
             {m.bio && (
               <details>
                 <summary>About {first(m.name)}</summary>
@@ -127,7 +132,8 @@ const first = (name: string) => name.replace(/^Dr\.\s+/, '').split(' ')[0];
       <h2 id="large-title" class="section-title section-title--crimson board-large">Board Members at Large</h2>
       <ul class="people" role="list" aria-labelledby="large-title">
         {atLarge.map((m) => (
-          <li class="person">
+          <li class={m.bio ? 'person person--photo' : 'person'}>
+            {m.bio && <img class="person__photo" src={photoFor(m.name)} width="320" height="400" alt="" loading="lazy" decoding="async" />}
             <p class="person__name">{m.name}</p>
             {m.bio && (
               <details>

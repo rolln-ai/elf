@@ -4,6 +4,11 @@ import PageHead from '../components/PageHead.astro';
 import MenuList from '../components/MenuList.astro';
 import Photo from '../components/Photo.astro';
 import site from '../content/site.json';
+import { isCurrent } from '../lib/dates';
+
+// F4: the whole volunteer-days band is seasonal. It leaves the page (at build time, and in the browser via
+// data-until) when the season's sign-ups close, so no one is invited to a day they cannot join.
+const volunteerSeason = { until: '2026-10-31' };
 
 // The live page tells this history in a 17-slide carousel. Here it reads top to bottom, in Manna's own captions.
 const history = [
@@ -50,8 +55,8 @@ const history = [
     title="The Manna Garden"
     lede="Manna is one of the few soup kitchens in the United States that has an onsite garden."
     photo="garden-volunteers-raised-bed"
-    position="50% 40%"
-    band="cream"
+    position="50% 15%"
+    band="olive"
     alt="Three volunteers plant a metal raised bed in the sun."
   />
 
@@ -71,12 +76,12 @@ const history = [
     </div>
   </section>
 
-  <section class="field field--orange" aria-labelledby="volunteer-title">
+  {isCurrent(volunteerSeason) && (
+  <section class="field field--orange" aria-labelledby="volunteer-title" data-until={volunteerSeason.until}>
     <div class="wrap grid">
       <h2 id="volunteer-title" class="section-title section-title--deep">Garden Volunteer Days are back!</h2>
       <p class="lead gd-intro">All are welcome! We are excited to offer morning hours, allowing more of our community to get involved with gardening. Learn about growing produce and biodynamic gardening while building community and giving back!</p>
-      <!-- Seasonal: the 2026 registration starts (May 19 and 21) hide after the season ends. -->
-      <div class="gd-season" data-until="2026-10-31">
+      <div class="gd-season">
         <h3 class="gd-sub">Weekly Morning Volunteer Opportunities</h3>
         <p class="gd-register"><strong>Please register on VOMO before attending:</strong></p>
         <MenuList items={[
@@ -90,6 +95,7 @@ const history = [
       </div>
     </div>
   </section>
+  )}
 
   <section class="field field--cream" aria-labelledby="history-title">
     <div class="wrap grid">

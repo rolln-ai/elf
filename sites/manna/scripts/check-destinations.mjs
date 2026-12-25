@@ -81,12 +81,14 @@ for (const file of htmlFiles) {
     failures.push(`${rel}: link to an unreviewed host "${raw}"`);
   }
 }
+// Seasonal sign-ups leave the build when their season ends (garden.astro), so they may be absent.
+const SEASONAL = new Set(['gardenWorkday', 'gardenThursday']);
 for (const [key, url] of PINNED) {
-  if (!seen.has(url)) failures.push(`Built HTML is missing the pinned destination ${key}: ${url}`);
+  if (!seen.has(url) && !SEASONAL.has(key)) failures.push(`Built HTML is missing the pinned destination ${key}: ${url}`);
 }
 
 if (failures.length) {
   console.error('check-destinations FAILED:\n' + failures.join('\n'));
   process.exit(1);
 }
-console.log(`check-destinations: PASS (${checked} links in ${htmlFiles.length} HTML files; ${PINNED.size} pinned destinations present; no unreviewed hosts).`);
+console.log(`check-destinations: PASS (${checked} links in ${htmlFiles.length} HTML files; ${[...PINNED.values()].filter((u) => seen.has(u)).length} of ${PINNED.size} pinned destinations present, seasonal ones may be out of season; no unreviewed hosts).`);

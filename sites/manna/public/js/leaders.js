@@ -3,6 +3,11 @@
 // and hands the count to `steps(var(--dots))`. Without this script the leaders still draw, in 16 steps.
 (() => {
   const PITCH_EM = 0.5; // matches `background-size: 0.5em 100%` on .leader
+  // F6: a leader already on screen when the page opens is drawn in full, so no row sits half-drawn
+  // until the visitor scrolls. Only rows below the first screen dot out as they arrive.
+  document.querySelectorAll('.leader--draw').forEach((el) => {
+    if (el.getBoundingClientRect().top < window.innerHeight) el.classList.remove('leader--draw');
+  });
   const leaders = document.querySelectorAll('.leader--draw');
   if (!leaders.length || !('ResizeObserver' in window)) return;
 

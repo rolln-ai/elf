@@ -71,12 +71,15 @@ Manna's own sentences are kept as written on these pages. These are the slips we
 - The embedded YouTube video (caption "Colorado Gives / Marissa Hunt / 92.9") isn't in the crawl's link list; the design review found it on the live page (https://www.youtube.com/watch?v=jgk1edDZi-4), and the rebuild links it with that caption.
 - The bulk-items sentence ("You can also access our Amazon Wishlist to send us bulk items") links to the Amazon Business Wishlist, as on the live page.
 - The credit card fee details open under Manna's own sentence ("Currently, the HCTC Nonprofit Handbook lists credit card fee donations as ineligible for HCTC.") rather than a new label.
+- Two links read "Amazon Wishlist" and open different lists: the bulk-items sentence opens the Amazon Business list, and the button under the wish list section opens the personal list. A label such as "Amazon Business Wishlist" on the first would tell them apart. The rebuild keeps Manna's wording.
+- The video link now starts with "Watch on YouTube:" so it reads as a video beside the Donate button; the caption after it is Manna's.
 
 ### Volunteer (`/volunteer/`)
 
 - "please email - Natalie Bailey": the rebuild drops the spaced hyphen ("please email Natalie Bailey").
 - "call (970)385-5095 ext 105": "(970) 385-5095 ext. 105".
 - The Community Kitchen page says "We are accepting volunteers!" while this page says enrollments are paused.
+- The Garden page says "Garden Volunteer Days are back!" and "All are welcome!" under the 2026 Tuesday and Thursday sign-ups (from May 19 and 21), while this page says new volunteer enrollments are paused. On the rebuild the whole Garden volunteer-days section is seasonal and leaves the page after October 31, 2026, so in December it no longer invites anyone. Manna can set next season's dates and sign-up links in `garden.astro` (or ask for them to be moved into the CMS).
 
 ### Manna Legacy Circle (`/legacy-giving/`)
 

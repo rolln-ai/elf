@@ -3,18 +3,19 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import site from '../content/site.json';
 
-interface Line { item: string; href: string; price: string; who?: string; email?: string }
+interface Line { item: string; href: string; price?: string; who?: string; email?: string }
 
-// Contacts from Manna's own pages (staff, volunteer, housing, culinary, garden, donate).
+// Contacts from Manna's own pages (staff, volunteer, housing, culinary, garden, donate). Labels are Manna's
+// program and team names; a leader only runs to a phone number, and email-only rows are a plain label (F5).
 const lines: Line[] = [
-  { item: 'Kitchen and food donations', href: 'tel:9703855095,105', price: 'ext. 105', email: 'meals@mannasoupkitchen.com' },
-  { item: 'Kitchen volunteers', href: 'mailto:kitchenvolunteers@mannasoupkitchen.com', price: 'email', email: 'kitchenvolunteers@mannasoupkitchen.com' },
-  { item: 'Resource Center appointments', href: 'tel:9708280155', price: '970-828-0155', email: 'resourcemanager@mannasoupkitchen.com' },
-  { item: 'Housing', href: 'mailto:housing@mannasoupkitchen.com', price: 'email', email: 'housing@mannasoupkitchen.com' },
+  { item: 'Community Kitchen', href: 'tel:9703855095,105', price: 'ext. 105', email: 'meals@mannasoupkitchen.com' },
+  { item: 'Kitchen Volunteers', href: 'mailto:kitchenvolunteers@mannasoupkitchen.com', email: 'kitchenvolunteers@mannasoupkitchen.com' },
+  { item: 'Resource Center', href: 'tel:9708280155', price: '970-828-0155', email: 'resourcemanager@mannasoupkitchen.com' },
+  { item: 'Housing', href: 'mailto:housing@mannasoupkitchen.com', email: 'housing@mannasoupkitchen.com' },
   { item: 'Culinary Program', href: 'tel:9708280150', price: '(970) 828-0150', who: 'Megan Feuerbacher, Culinary Director', email: 'culinary@mannasoupkitchen.com' },
   { item: 'Garden', href: 'tel:9703855095,108', price: 'ext. 108', who: 'Brooke Frazer, Garden Manager', email: 'garden@mannasoupkitchen.com' },
-  { item: 'Giving, tours, and volunteering', href: 'tel:9703855095,107', price: 'ext. 107', who: 'Marissa Hunt, Co-Executive Director of Finance & Engagement', email: 'director@mannasoupkitchen.com' },
-  { item: 'Programs and operations', href: 'tel:9708280158', price: '970-828-0158', who: 'Chris Andrews, Co-Executive Director of Programs & Operations', email: 'programs@mannasoupkitchen.com' },
+  { item: 'Finance & Engagement', href: 'tel:9703855095,107', price: 'ext. 107', who: 'Marissa Hunt, Co-Executive Director of Finance & Engagement', email: 'director@mannasoupkitchen.com' },
+  { item: 'Programs & Operations', href: 'tel:9708280158', price: '970-828-0158', who: 'Chris Andrews, Co-Executive Director of Programs & Operations', email: 'programs@mannasoupkitchen.com' },
 ];
 
 // Long addresses break before the @ first (see the <wbr> below), then anywhere if they still don't fit.
@@ -47,11 +48,11 @@ const splitEmail = (e: string) => { const at = e.indexOf('@'); return [e.slice(0
       <ul class="menu" role="list">
         {lines.map((l) => (
           <li>
-            {/* The whole line (label, dots, and number or "email") is one link, so tapping the number calls it. */}
+            {/* The whole line (label, dots, and number) is one link, so tapping the number calls it. */}
             <a class="menu-row menu-row--link" href={l.href}>
               <span class="menu-row__item">{l.item}</span>
-              <span class="leader leader--draw" aria-hidden="true"></span>
-              <span class="menu-row__price">{l.price}</span>
+              {l.price && <span class="leader leader--draw" aria-hidden="true"></span>}
+              {l.price && <span class="menu-row__price">{l.price}</span>}
             </a>
             <p class="menu__when">
               {l.who && <span>{l.who}: </span>}

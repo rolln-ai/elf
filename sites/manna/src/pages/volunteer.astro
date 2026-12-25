@@ -5,12 +5,11 @@ import Photo from '../components/Photo.astro';
 
 const reel = 'https://www.facebook.com/reel/873214829168898';
 const natalie = 'mailto:meals@mannasoupkitchen.com?subject=2027%20Volunteer%20Opportunities';
-const ways = [
+const ways: { item: string; href: string; hrefLabel: string; price?: string; when: string }[] = [
   {
     item: 'Kitchen volunteer inquiries',
     href: 'mailto:meals@mannasoupkitchen.com?subject=Kitchen%20Volunteer%20Inquiry',
     hrefLabel: 'meals@mannasoupkitchen.com',
-    price: 'email',
     when: 'For general kitchen volunteer inquiries, please email.',
   },
   {
@@ -24,7 +23,6 @@ const ways = [
     item: 'Group or individual tour',
     href: 'mailto:director@mannasoupkitchen.com?subject=Manna%20Tour%20Inquiry',
     hrefLabel: 'director@mannasoupkitchen.com',
-    price: 'one hour',
     when: 'To schedule a group or individual one-hour tour or get answers to your questions, contact Marissa Hunt, Co-Executive Director.',
   },
 ];
@@ -36,7 +34,7 @@ const ways = [
   <PageHead
     title="Volunteer"
     lede="Volunteers are core to the operations of our Community Kitchen."
-    band="olive"
+    band="deep"
     photo="market-fridge-volunteers"
     position="50% 22%"
     alt="Two volunteers in aprons, one in a yellow plaid shirt, stock the freezers in Manna’s Food Market."
@@ -66,8 +64,8 @@ const ways = [
           <li>
             <p class="menu-row">
               <a class="menu-row__item" href={w.href}>{w.item}</a>
-              <span class="leader leader--draw" aria-hidden="true"></span>
-              <span class="menu-row__price">{w.price}</span>
+              {w.price && <span class="leader leader--draw" aria-hidden="true"></span>}
+              {w.price && <span class="menu-row__price">{w.price}</span>}
             </p>
             <p class="menu__when">{w.when} <a class="when-link" href={w.href}>{w.hrefLabel}</a></p>
           </li>

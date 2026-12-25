@@ -295,7 +295,8 @@ a.menu-row__item:hover { text-decoration: underline; text-decoration-thickness: 
 }
 
 /* ---------- Inner-page head: photo, then the title on a solid band ---------- */
-.page-head__photo img { width: 100%; height: clamp(220px, min(46vh, 38vw), 520px); object-fit: cover; }
+/* F2: a 5:2 strip, never shorter than the faces need, capped against the window so short screens still see the title (F10). */
+.page-head__photo img { width: 100%; height: auto; aspect-ratio: 5 / 2; min-height: min(240px, 50vh); max-height: min(600px, 64vh); object-fit: cover; }
 .page-head__band { padding-block: clamp(36px, 6vw, 80px) clamp(36px, 5vw, 72px); }
 .page-head--orange .page-head__band { background: var(--orange); color: var(--deep); }
 .page-head--deep .page-head__band { background: var(--deep); color: var(--cream); }
@@ -317,7 +318,7 @@ a.menu-row__item:hover { text-decoration: underline; text-decoration-thickness: 
 }
 
 /* ---------- Reading text ---------- */
-.prose { grid-column: 1 / span 8; }
+.prose { grid-column: 1 / span 8; max-width: 36em; } /* F7: about 70 characters a line */
 .prose--wide { grid-column: 1 / span 10; }
 .prose > * + * { margin-top: 1em; }
 .prose h2 { font: 700 clamp(1.9rem, 1.2rem + 2vw, 3rem)/1.08 var(--display); letter-spacing: -0.01em; margin-top: 1.6em; text-wrap: balance; }
@@ -371,6 +372,17 @@ a.menu-row__item:hover { text-decoration: underline; text-decoration-thickness: 
 .person details { margin-top: 10px; }
 .person summary { cursor: pointer; font-weight: 800; padding-block: 8px; color: var(--crimson); }
 .person details p { margin-top: 10px; }
+/* F3: Manna's own portraits beside each name; the bio disclosure runs the full width underneath. */
+.person--photo { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 20px; align-items: start; }
+.person__photo { grid-row: 1; width: 112px; height: 140px; object-fit: cover; background: var(--white); }
+.person--photo > details { grid-column: 1 / -1; }
+.person--photo .person__contact { font-size: 0.94em; }
+.person--photo .person__contact a { overflow-wrap: normal; word-break: normal; }
+.person--photo .person__text { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 380px) {
+  .person--photo { grid-template-columns: 88px minmax(0, 1fr); column-gap: 14px; }
+  .person__photo { width: 88px; height: 110px; }
+}
 
 /* ---------- Questions and answers ---------- */
 .qa { border-top: 1px solid rgba(31, 26, 23, 0.18); }
@@ -397,7 +409,7 @@ a.menu-row__item:hover { text-decoration: underline; text-decoration-thickness: 
 }
 
 /* ---------- Logos (supporters) ---------- */
-.logos { list-style: none; padding: 0; margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+.logos { list-style: none; padding: 0; margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
 .logos li { background: var(--white); display: grid; place-items: center; padding: 16px; aspect-ratio: 3 / 2; border: 1px solid rgba(31, 26, 23, 0.12); }
 .logos img { max-height: 84px; width: auto; object-fit: contain; }
 
@@ -437,10 +449,11 @@ a.menu-row:hover .menu-row__item { text-decoration-thickness: 0.1em; }
 .page-head--deep :focus-visible, .page-head--olive :focus-visible { outline-color: var(--white); box-shadow: 0 0 0 5px var(--ink); }
 .top__nav a[aria-current="page"] { text-decoration-color: var(--crimson); }
 
-/* D18: keep a short run of dots between each gift amount and its outcome on narrow screens. */
-@media (max-width: 860px) {
-  .gift .leader { display: block; flex: 1 1 0; }
-  .gift__does { order: 3; }
+/* F9: tablets keep the desktop gift row (amount, dots, outcome); phones drop the dots and set the amount over its sentence. */
+@media (min-width: 641px) and (max-width: 860px) {
+  .gift { flex-wrap: nowrap; }
+  .gift .leader { display: block; }
+  .gift__does { flex: 0 0 48%; }
 }
 
 /* D15: no movement on controls when the visitor asks for reduced motion. */
@@ -461,3 +474,6 @@ a.menu-row:hover .menu-row__item { text-decoration-thickness: 0.1em; }
 
 /* Visually hidden, for labels that only screen readers need */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* F14: the Menu button's focus ring sits above the phone Donate row instead of under it. */
+.menu-btn:focus-visible { position: relative; z-index: 2; }

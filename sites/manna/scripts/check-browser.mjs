@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Browser verification across key routes at 1440x900, 1280x720, 768x1024, and 390x844:
 // - zero horizontal overflow
+// - address and phone above the fold on Home, Take-Out Meals, and Resource Center
 // - axe-core 0 violations
 // - keyboard menu open + Escape focus restoration
 // - automatic data-until hiding once an event's date has passed (clock set to 2027-01-10)
@@ -70,6 +71,15 @@ try {
       await page.goto(`${base}${r}`, { waitUntil: 'networkidle' });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       if (overflow > 0) failures.push(`${r} @ ${w}x${h}: horizontal overflow ${overflow}px`);
+
+      // F1: on the two pages people land on for food, the address and phone end above the fold at every size.
+      if (r === '/' || r === '/take-out-meals/' || r === '/resource-center/') {
+        const sel = r === '/' ? '.hero__where a' : '.page-head__where a';
+        // The links carry extra tap padding (offset by negative margins), so measure where the text itself ends.
+        const bottoms = await page.$$eval(sel, (els) => els.map((el) => el.getBoundingClientRect().bottom - parseFloat(getComputedStyle(el).paddingBottom)));
+        if (bottoms.length < 2) failures.push(`${r} @ ${w}x${h}: address and phone links not found (${sel})`);
+        else if (Math.max(...bottoms) > h) failures.push(`${r} @ ${w}x${h}: address or phone ends at ${Math.round(Math.max(...bottoms))}px, below the ${h}px fold`);
+      }
 
       if (w === 1440 || w === 390) {
         await page.addScriptTag({ content: axeSource });

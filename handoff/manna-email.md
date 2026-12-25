@@ -13,7 +13,7 @@ We reimagined Manna Soup Kitchen's website as part of a December project for Col
 
 It opens on your take-out window with "Anyone who needs food is welcome." Every service is set like a menu ending in your own words, "no cost," and your hours, address, and phone are one tap away on a phone.
 
-There's no pressure to use any of it. I'm not selling anything; I just wanted to do a little something to give back. If any of it is useful, the code is open source on GitHub (https://github.com/rolln-ai/elf/tree/t3/day-25-manna/sites/manna), and I'm happy to help refine it, or to host it for you for a year for free, at no cost to you. The other sites in the series are at https://elf.rolln.ai/.
+There's no pressure to use any of it. I'm not selling anything; I just wanted to do a little something to give back. If any of it is useful, the code is open source on GitHub (https://github.com/rolln-ai/elf/tree/main/sites/manna), and I'm happy to help refine it, or to host it for you for a year for free, at no cost to you. The other sites in the series are at https://elf.rolln.ai/.
 
 Haydn
 
@@ -23,7 +23,7 @@ Haydn
 
 Notes for Haydn:
 
-- **The GitHub link** points at the `t3/day-25-manna` branch tree until PR #82 merges; switch it to `https://github.com/rolln-ai/elf/tree/main/sites/manna` after the merge.
+- **The GitHub link** points at `main` (PR #82 merged Dec 25, 2026).
 - **Nothing on the preview takes a form or a payment.**
   - Donate opens Manna's own giving page; the culinary donation, Amazon wish lists, garden workday signups, merch, and newsletter open Manna's own third-party pages. `scripts/check-destinations.mjs` pins all 11 of those exact URLs and fails the build on anything else.
   - OAuth on `/api/auth` and `/api/callback` stays disabled (`503`) on every demo host, and `/admin/` says the editor is not active. `sites/manna/HANDOFF.md` has the activation and cutover steps.
@@ -35,7 +35,7 @@ Checklist:
 - [x] Says there's no pressure, that Haydn isn't selling anything, and that it's a small way to give back.
 - [x] Offers to host the site for a year for free, at no cost to them.
 - [x] The preview URL is the `*.elf.rolln.ai` host and returns 200.
-- [x] The GitHub link is the branch tree URL and returns 200 (site not yet on `main`).
+- [x] The GitHub link is the `main` tree URL and returns 200 (checked after the merge).
 - [x] Before and after images are attached, current, and under 1 MB each: the X cards as JPEGs (267 KB before, 238 KB after). The before card was shot from mannasoupkitchen.org on Dec 25, 2026 at about 7:55 AM, and the after card from the live preview after the Fable fix deploy.
 - [ ] Sent, after Haydn confirms he likes the site.
 

@@ -39,7 +39,9 @@ try {
       return {
         overflow: document.documentElement.scrollWidth - innerWidth,
         photo: Math.round(innerHeight - box('.kitchen').y),
-        titleLines: Math.round(box('h1').height / parseFloat(getComputedStyle(document.querySelector('h1')).lineHeight)),
+        columns: innerWidth <= 920
+          ? ['.market img', '.crew img', '.garden img'].every(sel => Math.abs(box(sel).width - box('.wrap').width) < 1)
+          : box('.office').y === box('footer nav').y,
         small: [...document.querySelectorAll('a,summary')].filter(el => {
           const { width, height } = el.getBoundingClientRect()
           return width && (height < 48 || width < 48)
@@ -51,12 +53,19 @@ try {
     console.log(width, height, result)
     assert.equal(result.overflow, 0)
     assert.deepEqual(result.small, [])
-    assert.ok(result.top && result.photo > 0)
+    assert.ok(result.top && result.columns && result.photo > 0)
     if (name) await shoot(page, name + '-first', false)
     else if (process.env.EXTRA && (width === 1280 || width === 1440 || width === 1024 || width === 768)) {
       await shoot(page, 'check-' + width, false)
     }
 
+    if (name && process.env.AXE_PATH) {
+      await page.addScriptTag({ path: process.env.AXE_PATH })
+      const violations = await page.evaluate(async () => (await window.axe.run(document, {
+        runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
+      })).violations.map(rule => [rule.id, rule.nodes.map(node => node.target)]))
+      assert.deepEqual(violations, [])
+    }
     const menu = page.locator('summary')
     await menu.focus()
     await page.keyboard.press('Enter')
@@ -71,6 +80,15 @@ try {
     await menu.blur()
 
     if (name) {
+      const angles = []
+      for (const ratio of [.91, .73, .42]) {
+        await page.locator('.bed').evaluate((bed, ratio) => {
+          scrollBy(0, bed.getBoundingClientRect().top - innerHeight * ratio)
+        }, ratio)
+        await paint(page)
+        angles.push(await page.locator('.roots').evaluate(el => getComputedStyle(el, '::after').transform))
+      }
+      assert.equal(new Set(angles).size, 3)
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.evaluate(async () => {
         for (let y = 0; y < document.body.scrollHeight; y += innerHeight * .7) {

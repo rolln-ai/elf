@@ -19,6 +19,7 @@ const OUT = join(HERE, 'dist');
 const BRANCH = process.env.DAY_BRANCH || 't3/day-25-manna';
 
 const ROSTER = [
+  { key: 'blend', model: 'Blend: Opus 5.6, Fable 5.2, and GPT-6.3 Astra' },
   { key: 'opus', model: 'Claude Opus 5.6' },
   { key: 'fable', model: 'Claude Fable 5.2' },
   { key: 'gpt', model: 'GPT-6.3 Astra' },

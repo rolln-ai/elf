@@ -1,6 +1,6 @@
 # Redirect check: Manna, The Durango Soup Kitchen
 
-- **Date:** 2026-12-25T17:10:25.125Z
+- **Date:** 2026-12-25T17:39:35.686Z
 - **Checked host:** https://manna.elf.rolln.ai
 - **Total old paths checked:** 35
 - **200 kept:** 8

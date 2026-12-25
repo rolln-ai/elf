@@ -36,7 +36,7 @@ Checklist:
 - [x] Offers to host the site for a year for free, at no cost to them.
 - [x] The preview URL is the `*.elf.rolln.ai` host and returns 200.
 - [x] The GitHub link is the branch tree URL and returns 200 (site not yet on `main`).
-- [ ] Before and after images attached, current, and under 1 MB each (after the final deploy).
+- [x] Before and after images are attached, current, and under 1 MB each: the X cards as JPEGs (267 KB before, 238 KB after). The before card was shot from mannasoupkitchen.org on Dec 25, 2026 at about 7:55 AM, and the after card from the live preview after the Fable fix deploy.
 - [ ] Sent, after Haydn confirms he likes the site.
 
 X post (draft, not posted). Haydn posts it by hand with the two cards, Before first:

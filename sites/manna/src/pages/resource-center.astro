@@ -8,12 +8,12 @@ import site from '../content/site.json';
 const days = site.hours.resourceCenterDays.map((d) => ({ item: d.day, price: d.hours }));
 
 const services = [
-  { item: 'SNAP Assistance', price: 'available', when: 'We will help you submit your applications and redeterminations to receive food benefits.' },
-  { item: 'Housing Assistance', href: '/housing/', price: 'available', when: 'Housed or not, we can connect you to housing resources.' },
-  { item: 'Prescription Assistance', price: 'available', when: 'We can help cover the costs of prescriptions for non-narcotic medicines and eyeglasses assistance programs.' },
-  { item: 'ID Assistance', price: 'available', when: 'We offer help with obtaining ID\u2019s, driver licenses, birth certificates, & social security cards.' },
-  { item: 'Phone Assistance', price: 'available', when: 'We can help you order a government issued phone.' },
-  { item: 'Job Assistance', price: 'available', when: 'We can help you build your resume, find suitable jobs, fill out job applications, and can help you find professional attire.' },
+  { item: 'SNAP Assistance', when: 'We will help you submit your applications and redeterminations to receive food benefits.' },
+  { item: 'Housing Assistance', href: '/housing/', when: 'Housed or not, we can connect you to housing resources.' },
+  { item: 'Prescription Assistance', when: 'We can help cover the costs of prescriptions for non-narcotic medicines and eyeglasses assistance programs.' },
+  { item: 'ID Assistance', when: 'We offer help with obtaining ID\u2019s, driver licenses, birth certificates, & social security cards.' },
+  { item: 'Phone Assistance', when: 'We can help you order a government issued phone.' },
+  { item: 'Job Assistance', when: 'We can help you build your resume, find suitable jobs, fill out job applications, and can help you find professional attire.' },
 ];
 
 const partners = [
@@ -51,11 +51,12 @@ const partners = [
   <PageHead
     title="Resource Center"
     lede="Manna’s Resource Center is barrier-free and available to everyone."
-    photo="resource-center-lounge"
-    position="50% 55%"
+    photo="resource-desk-help"
+    position="50% 15%"
     band="deep"
-    alt="The Resource Center lounge, with chairs, tables, and a large painted mural that reads “it takes a community.”"
+    alt="At the Resource Center front desk, a staff member and a woman with a shopping cart go over a form together."
     row={{ item: 'Food Market', href: '#food-market', price: 'no cost' }}
+    where
   />
 
   <section class="field field--cream" aria-labelledby="hours-title">
@@ -84,8 +85,9 @@ const partners = [
       <div class="split__copy">
         <h2 id="market-title" class="section-title section-title--deep">Visit Our Food Market</h2>
         <p class="lead">We are a free choice food market with rotating offerings based on donations.</p>
+        <p class="rc-market-hours"><span>Food Market hours</span>{site.hours.resourceCenter}</p>
         <p>Manna’s food market operates through generous donations from businesses, organizations, and community members. We are located in the Manna Resource Center and offer a wide array of food options, including produce, dried and canned goods, meat, bread, desserts, and dairy. Occasionally, we have prepared foods such as sandwiches and salads.</p>
-        <p>The food market is open during the same hours as the Resource Center. Once you meet with a front desk employee and complete a short intake questionairre, you can access the Market. To check out from the Market, we ask that people weigh their groceries so we can track how much food we distribute.</p>
+        <p>Once you meet with a front desk employee and complete a short intake questionairre, you can access the Market. To check out from the Market, we ask that people weigh their groceries so we can track how much food we distribute.</p>
       </div>
       <div class="rc-limits">
         <h3 class="rc-limits__title">Are there limits on how much food I can get?</h3>
@@ -204,6 +206,9 @@ const partners = [
   .rc-limits :global(.menu) { margin-top: 24px; }
   .rc-limits__title { margin: 0; font: 700 clamp(1.7rem, 1.1rem + 1.6vw, 2.6rem)/1.1 var(--display); color: var(--deep); text-wrap: balance; }
   .rc-limits__note { font-weight: 700; margin-top: 20px; }
+
+  .rc-market-hours { font-weight: 700; color: var(--deep); }
+  .rc-market-hours span { display: block; font: 700 1.4rem/1.2 var(--display); }
 
   .rc-navigators { margin-top: clamp(40px, 5vw, 64px); }
 

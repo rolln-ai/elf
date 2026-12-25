@@ -8,13 +8,8 @@ const ROUTING_PATH = path.resolve('routing.json');
 const INDEXABLE = process.env.INDEXABLE === '1';
 
 if (INDEXABLE) {
-  let host = '';
-  try {
-    host = new URL(process.env.SITE_URL || '').hostname.toLowerCase();
-  } catch {
-    host = '';
-  }
-  if (host !== 'www.mannasoupkitchen.org' && host !== 'mannasoupkitchen.org') {
+  const origin = (process.env.SITE_URL || '').replace(/\/+$/, '');
+  if (origin !== 'https://www.mannasoupkitchen.org') {
     console.error(`redirects: refusing INDEXABLE=1 build unless SITE_URL is https://www.mannasoupkitchen.org (got "${process.env.SITE_URL || ''}").`);
     process.exit(1);
   }
@@ -29,7 +24,11 @@ const PAGES = new Set([
 ]);
 
 // Paths served as-is (200).
-const KEPT = new Set(['/', '/resource-center/#food-market', '/s/2025-Manna-Food-Drive-Donation-Needs.pdf']);
+const KEPT = new Set([
+  '/', '/resource-center/#food-market', '/s/2025-Manna-Food-Drive-Donation-Needs.pdf',
+  // Culinary Program PDFs (Manna's own public flyers, re-hosted at their old paths after a content check)
+  '/s/Cul-Website-Version-One-Pager.pdf', '/s/guest-chef-blurb.pdf', '/s/DO-YOU-NEED-A-KITCHEN.pdf', '/s/2026-Events-7eb8.pdf', '/s/culinary-faqs.pdf',
+]);
 
 // Old paths whose content now lives at a different page: [target, why].
 const REDIRECTS = {
@@ -112,7 +111,7 @@ if (!INDEXABLE) {
 const headerRules = [
   { source: '/(.*)', headers: secHeaders },
   {
-    source: '/((?!api/callback).*)',
+    source: '/((?!api/callback/?$).*)',
     headers: [
       {
         key: 'Content-Security-Policy',

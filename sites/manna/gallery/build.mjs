@@ -109,7 +109,7 @@ const html = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Manna concepts, Elf Days Day 25</title>
-<meta name="description" content="Homepage concepts for Manna, the Durango Soup Kitchen, each designed by a different AI model. A private review page.">
+<meta name="description" content="Homepage concepts for Manna, the Durango Soup Kitchen, each designed by a different AI model. A review page, not indexed.">
 <style>
   :root { --ink:#1F1A17; --paper:#FBF6EC; --line:#E6DCCB; --brand:#970F3F; --muted:#5A4E45; }
   * { box-sizing: border-box; }
@@ -158,14 +158,14 @@ const html = `<!doctype html>
 ${cards.map(card).join('\n')}
 </main>
 <footer>
-  <p>A private review page for Haydn. Not indexed. The prototypes are not affiliated with or endorsed by Manna.</p>
+  <p>A review page for Haydn. Not indexed. The prototypes are not affiliated with or endorsed by Manna.</p>
 </footer>
 </body>
 </html>
 `;
 
 await writeFile(join(OUT, 'index.html'), html);
-await writeFile(join(OUT, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+await writeFile(join(OUT, 'robots.txt'), 'User-agent: *\nAllow: /\n');
 const size = async (d) => {
   let t = 0;
   for (const e of await readdir(d, { withFileTypes: true })) {

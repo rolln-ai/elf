@@ -38,7 +38,9 @@ const goneRoutes = routing.gone.map((p) => ({
 
 const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
 const oursSet = new Set([...headRoutes, ...redirectRoutes, ...goneRoutes].map((r) => JSON.stringify(r)));
-const rest = (cfg.routes || []).filter((r) => !oursSet.has(JSON.stringify(r)));
+// Drop Astro's unused on-demand image and server-island endpoints (security review S6); the site serves only prebuilt files.
+const unused = (r) => typeof r.src === 'string' && /_image|_server-islands/.test(r.src);
+const rest = (cfg.routes || []).filter((r) => !oursSet.has(JSON.stringify(r)) && !unused(r));
 cfg.routes = [...headRoutes, ...redirectRoutes, ...goneRoutes, ...rest];
 
 fs.writeFileSync(cfgPath, JSON.stringify(cfg, null, '\t'));

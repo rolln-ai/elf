@@ -2,6 +2,7 @@
 // The head of every inner page: an optional full-bleed photo, then the page title on a solid band.
 // band: orange (default), deep, olive, or cream. row: one menu line (item, leader, Manna's word for the price).
 import Photo from './Photo.astro';
+import site from '../content/site.json';
 
 interface Row { item: string; href?: string; price: string }
 interface Action { label: string; href: string; style?: 'deep' | 'crimson' | 'orange' | 'line' }
@@ -15,9 +16,10 @@ interface Props {
   row?: Row;
   action?: Action;
   link?: { label: string; href: string };
+  where?: boolean;
 }
 
-const { title, lede, photo, alt = '', position, band = 'orange', row, action, link } = Astro.props;
+const { title, lede, photo, alt = '', position, band = 'orange', row, action, link, where = false } = Astro.props;
 ---
 <section class={`page-head page-head--${band}`}>
   {photo && (
@@ -34,6 +36,12 @@ const { title, lede, photo, alt = '', position, band = 'orange', row, action, li
           {row.href ? <a class="menu-row__item" href={row.href}>{row.item}</a> : <span class="menu-row__item">{row.item}</span>}
           <span class="leader" aria-hidden="true"></span>
           <span class="menu-row__price">{row.price}</span>
+        </p>
+      )}
+      {where && (
+        <p class="page-head__where">
+          <a href={site.links.maps}>{site.shortAddress}</a>
+          <a href={site.phoneHref}>{site.phone}</a>
         </p>
       )}
       {(action || link) && (

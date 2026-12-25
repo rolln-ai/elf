@@ -1,5 +1,8 @@
+# Suggested edits for Manna
 
-## Group A pages
+The rebuild keeps Manna's own words as Manna wrote them. These are typos, slips, and stale details we noticed on the live site (December 25, 2026), page by page, so Manna can decide what to change. Nothing here was silently corrected on the rebuild, except where noted.
+
+## Services and programs
 
 Manna's own sentences are kept as written on these pages. These are the slips we noticed, for Manna to decide on.
 
@@ -20,18 +23,19 @@ Manna's own sentences are kept as written on these pages. These are the slips we
 - "There is no cost assocaited with shopping in the market": "associated".
 - "close the entrance to the parking lot" (community fridge): "close to the entrance".
 - "Want to Volunteer in the Community Kitchen? We are accepting volunteers!" conflicts with the Volunteer page, which says new volunteer enrollments are paused until Bloomerang onboarding is complete. The rebuild shows the Bloomerang sentence instead.
+- Pavilion hours disagree. This page says "The Manna community pavilion is now open during the same hours as the take-out window" (the window opens at 9am), while Take-Out Meals says "The Manna Community Pavilion is now open from 8am - 1 pm, Monday through Friday." The rebuild's FAQ keeps the four-seasons and dine-in sentences and links to the pavilion hours on Take-Out Meals instead of repeating the comparison. Manna can confirm which opening time is right.
 
 ### Culinary Program (`/culinary-program/`)
 
-- All three listed sessions are in 2026 and have passed (the last ended October 2, 2026). The 2027 session dates are needed.
+- All three listed sessions are in 2026 and have passed (the last ended October 2, 2026). The 2027 session dates are needed. On the rebuild each 2026 session (and the "3 open-enrollment sessions" sentence) hides itself after its last day, so the page no longer reads as open for enrollment.
 - "Fill out this quick questionnaire" points to a form on the Squarespace page; the rebuild links to an email to the Culinary Manager instead.
 - "We also hold one class per Year": lowercase "year".
-- "Do You Need a Kitchen for your Event?" and "Culinary Events This Year!" are headings with no text under them on the live page, so they were left out.
+- "Do You Need a Kitchen for your Event?" and "Culinary Events This Year!" are headings with no text under them on the live page; their content is in image-linked PDFs. The rebuild keeps the five PDFs at their original paths and links each with a text label: the student overview, guest chef, kitchen rental, 2026 events, and FAQ files. The events PDF is labeled "2026" since it covers this year only.
 
 ### The Manna Garden (`/garden/`)
 
 - "Thursdays from 9 AM - 11 PM": almost certainly "9 to 11 AM". Kept verbatim.
-- The volunteer start dates ("Starting May 21st", "Starting May 19th") are from the 2026 season.
+- The volunteer start dates ("Starting May 21st", "Starting May 19th") are from the 2026 season. On the rebuild the weekly registration block hides itself after October 31, 2026; the next season's dates (and the Thursday end time) are needed to bring it back.
 - "A Garden of Generosity – Over $20,000 Raised in Just 2 Days!" uses a spaced en dash; the rebuild shows it with a colon.
 
 ### Housing Programs (`/housing/`)
@@ -49,7 +53,7 @@ Manna's own sentences are kept as written on these pages. These are the slips we
 
 - "more than a housing project, it's an investment": a comma splice; a semicolon or period would read better.
 
-## Group B pages
+## Giving and about
 
 Manna's own sentences are kept as written on these pages. These are the slips we noticed, for Manna to decide on.
 
@@ -64,7 +68,9 @@ Manna's own sentences are kept as written on these pages. These are the slips we
 - "Questions related to food & hygiene items, please call: (970)385-5095 ext. 105": missing space after "(970)". The rebuild writes the number as "(970) 385-5095".
 - The "What we cannot accept" list ends each line with "not accepted" under a heading that already says so. The rebuild drops the repeated words. The list items also used spaced hyphens ("in original packaging"), which became commas or colons.
 - The HCTC fee examples were labeled "For examples:" and "Example #1/#2"; the rebuild uses "Example:" in a numbered list.
-- The embedded YouTube video (caption "Colorado Gives / Marissa Hunt / 92.9") has no URL in the crawl, so it isn't linked. Manna can send the link.
+- The embedded YouTube video (caption "Colorado Gives / Marissa Hunt / 92.9") isn't in the crawl's link list; the design review found it on the live page (https://www.youtube.com/watch?v=jgk1edDZi-4), and the rebuild links it with that caption.
+- The bulk-items sentence ("You can also access our Amazon Wishlist to send us bulk items") links to the Amazon Business Wishlist, as on the live page.
+- The credit card fee details open under Manna's own sentence ("Currently, the HCTC Nonprofit Handbook lists credit card fee donations as ineligible for HCTC.") rather than a new label.
 
 ### Volunteer (`/volunteer/`)
 

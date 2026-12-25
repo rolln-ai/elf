@@ -75,12 +75,15 @@ const history = [
     <div class="wrap grid">
       <h2 id="volunteer-title" class="section-title section-title--deep">Garden Volunteer Days are back!</h2>
       <p class="lead gd-intro">All are welcome! We are excited to offer morning hours, allowing more of our community to get involved with gardening. Learn about growing produce and biodynamic gardening while building community and giving back!</p>
-      <h3 class="gd-sub">Weekly Morning Volunteer Opportunities</h3>
-      <p class="gd-register"><strong>Please register on VOMO before attending:</strong></p>
-      <MenuList items={[
-        { item: 'Tuesday Morning Registration', href: site.links.gardenWorkday, price: 'VOMO', when: 'Tuesdays from 9 to 11 AM, starting May 19th' },
-        { item: 'Thursday Morning Registration', href: site.links.gardenThursday, price: 'VOMO', when: 'Thursdays from 9 AM - 11 PM, starting May 21st' },
-      ]} />
+      <!-- Seasonal: the 2026 registration starts (May 19 and 21) hide after the season ends. -->
+      <div class="gd-season" data-until="2026-10-31">
+        <h3 class="gd-sub">Weekly Morning Volunteer Opportunities</h3>
+        <p class="gd-register"><strong>Please register on VOMO before attending:</strong></p>
+        <MenuList items={[
+          { item: 'Tuesday Morning Registration', href: site.links.gardenWorkday, when: 'Tuesdays from 9 to 11 AM, starting May 19th' },
+          { item: 'Thursday Morning Registration', href: site.links.gardenThursday, when: 'Thursdays from 9 AM - 11 PM, starting May 21st' },
+        ]} />
+      </div>
       <div class="gd-notes">
         <p>What to bring: water bottles, hat, sunscreen, gloves (if you have them!)</p>
         <p>If volunteering with children under 12, please contact Brooke at <a href="mailto:garden@mannasoupkitchen.com?subject=I%20am%20bringing%20my%20kids!">garden@mannasoupkitchen.com</a>.</p>
@@ -129,6 +132,7 @@ const history = [
 
 <style>
   .gd-intro { grid-column: 1 / span 9; margin-top: 20px; }
+  .gd-season { grid-column: 1 / -1; }
   .gd-sub { margin-bottom: 0; grid-column: 1 / -1; margin-top: clamp(36px, 4vw, 56px); font: 700 clamp(1.5rem, 1rem + 1.2vw, 2.2rem)/1.1 var(--display); color: var(--deep); }
   .gd-register { grid-column: 1 / -1; margin-top: 10px; }
   .gd-register + :global(.menu) { margin-top: 16px; }

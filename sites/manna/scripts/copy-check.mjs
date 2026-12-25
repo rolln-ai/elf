@@ -30,6 +30,8 @@ for (const f of files) {
   if (text.includes('—')) findings.push(`${f}: em dash found`);
   if (text.includes(' – ')) findings.push(`${f}: spaced en dash found`);
   if (/\[\/?fusion_|\]\(|TODO|Lorem ipsum/i.test(text)) findings.push(`${f}: raw markup or placeholder found`);
+  // Names from earlier Elf Days sites this scaffold came from (security review S2).
+  if (/\bCTRC\b|Therapeutic Riding|WeeCycle/i.test(html)) findings.push(`${f}: another organization's name found`);
 }
 
 if (findings.length) {
@@ -37,3 +39,13 @@ if (findings.length) {
   process.exit(1);
 }
 console.log(`copy-check: ${files.length} built HTML pages clean (0 em dashes, 0 spaced en dashes, 0 leaks).`);
+
+// CMS uploads must be raster images only (security review S3): an uploaded HTML or script file would run on the site's origin.
+const uploads = 'public/images/uploads';
+if (fs.existsSync(uploads)) {
+  const bad = fs.readdirSync(uploads, { recursive: true }).filter((f) => !fs.statSync(path.join(uploads, f)).isDirectory() && !/\.(jpe?g|png|webp|gif|avif)$/i.test(f));
+  if (bad.length) {
+    console.error('copy-check FAILED: non-image files in public/images/uploads:\n' + bad.join('\n'));
+    process.exit(1);
+  }
+}

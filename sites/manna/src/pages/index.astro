@@ -14,7 +14,7 @@ const upcoming = events.events.filter(isCurrent).map((e) => ({ item: e.title, hr
 ---
 <Base
   title="Manna, The Durango Soup Kitchen: anyone who needs food is welcome"
-  description="Free meals at Manna's take-out window, Monday to Friday, 9am to 1pm, at 1100 Avenida Del Sol in Durango, Colorado. Food Market, Resource Center, garden, and housing help for La Plata County."
+  description="Free meals at Manna's take-out window, Monday to Friday, 9am to 1pm, at 1100 Avenida Del Sol in Durango, Colorado. Anyone who needs food is welcome."
   canonicalPath="/"
 >
   <section class="hero">
@@ -45,7 +45,7 @@ const upcoming = events.events.filter(isCurrent).map((e) => ({ item: e.title, hr
         { item: 'Take-Out Window', href: '/take-out-meals/', price: 'no cost', when: site.hours.takeOut },
         { item: 'Community Fridge', href: '/take-out-meals/', price: 'no cost', when: site.hours.fridge },
         { item: 'Food Market', href: '/resource-center/#food-market', price: 'no cost', when: site.hours.resourceCenter },
-        { item: 'Resource Center', href: '/resource-center/', price: 'barrier-free', when: 'Same hours as the Food Market' },
+        { item: 'Resource Center', href: '/resource-center/', price: 'barrier-free', when: site.hours.resourceCenter },
         { item: 'Culinary Program', href: '/culinary-program/', price: 'free', when: 'A free 5-week job skills training program' },
       ]} />
       <p class="field__actions">
@@ -129,7 +129,7 @@ const upcoming = events.events.filter(isCurrent).map((e) => ({ item: e.title, hr
       </div>}
       <div class="home-news__events">
         <h2 class="home-news__label">Events</h2>
-        <MenuList items={upcoming} light small />
+        <MenuList items={upcoming} light small stack />
         <p class="field__actions"><a class="link" href="/events/">Upcoming Events Calendar</a></p>
       </div>
     </div>

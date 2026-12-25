@@ -3,7 +3,7 @@ import { randomBytes, timingSafeEqual } from 'node:crypto';
 
 export const prerender = false;
 
-const REPO_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+const REPO_RE = /^(?!\.{1,2}\/)[A-Za-z0-9_.-]+\/(?!\.{1,2}$)[A-Za-z0-9_.-]+$/;
 const STATE_RE = /^[0-9a-f]{48}$/;
 const CLEAR_COOKIE = 'manna_cms_state=; Path=/api/callback; HttpOnly; Secure; SameSite=Lax; Max-Age=0';
 
@@ -66,6 +66,7 @@ function errorResponse(body: string, status: number): Response {
     status,
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',
+      'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
       'Set-Cookie': CLEAR_COOKIE,
       'Cache-Control': 'no-store',
       'X-Robots-Tag': 'noindex, nofollow',
@@ -80,6 +81,7 @@ export const GET: APIRoute = async ({ request, url }) => {
       status: 503,
       headers: {
         'Content-Type': 'text/plain; charset=utf-8',
+        'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
         'X-Robots-Tag': 'noindex, nofollow',
         'Cache-Control': 'no-store',
       },
@@ -93,7 +95,11 @@ export const GET: APIRoute = async ({ request, url }) => {
     return errorResponse('Invalid OAuth state or code.', 400);
   }
 
-  const tokenRes = await fetch('https://github.com/login/oauth/access_token', {
+  let tokenRes: Response;
+  let data: { access_token?: string; error?: string };
+  try {
+    tokenRes = await fetch('https://github.com/login/oauth/access_token', {
+    signal: AbortSignal.timeout(10000),
     method: 'POST',
     headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -103,23 +109,33 @@ export const GET: APIRoute = async ({ request, url }) => {
       redirect_uri: `${cfg.origin}/api/callback`,
     }),
   });
-  const data = (await tokenRes.json()) as { access_token?: string; error?: string };
+    data = (await tokenRes.json()) as { access_token?: string; error?: string };
+  } catch {
+    return errorResponse('GitHub OAuth token exchange failed.', 502);
+  }
   if (!tokenRes.ok || !data.access_token) {
     return errorResponse('GitHub OAuth token exchange failed.', 401);
   }
 
   // Verify the authenticated GitHub user has write access to the configured CMS_REPO before releasing the token.
-  const repoRes = await fetch(`https://api.github.com/repos/${cfg.repo}`, {
+  let repoRes: Response;
+  let repoMeta: { permissions?: { push?: boolean } };
+  try {
+    repoRes = await fetch(`https://api.github.com/repos/${cfg.repo}`, {
+    signal: AbortSignal.timeout(10000),
     headers: {
       Accept: 'application/vnd.github+json',
       Authorization: `Bearer ${data.access_token}`,
       'User-Agent': 'manna-site-cms',
     },
   });
-  if (!repoRes.ok) {
-    return errorResponse('Authenticated GitHub account cannot access the configured CMS repository.', 403);
+    if (!repoRes.ok) {
+      return errorResponse('Authenticated GitHub account cannot access the configured CMS repository.', 403);
+    }
+    repoMeta = (await repoRes.json()) as { permissions?: { push?: boolean } };
+  } catch {
+    return errorResponse('Could not verify repository access with GitHub.', 502);
   }
-  const repoMeta = (await repoRes.json()) as { permissions?: { push?: boolean } };
   if (!repoMeta.permissions?.push) {
     return errorResponse('Authenticated GitHub account lacks write permission on the configured CMS repository.', 403);
   }

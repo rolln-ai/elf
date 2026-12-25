@@ -3,7 +3,7 @@ import { randomBytes } from 'node:crypto';
 
 export const prerender = false;
 
-const REPO_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+const REPO_RE = /^(?!\.{1,2}\/)[A-Za-z0-9_.-]+\/(?!\.{1,2}$)[A-Za-z0-9_.-]+$/;
 
 function isPreviewHost(hostname: string): boolean {
   const h = hostname.toLowerCase();

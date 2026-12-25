@@ -7,9 +7,10 @@ interface Props {
   description: string;
   canonicalPath?: string;
   noCanonical?: boolean;
+  noindex?: boolean;
 }
 
-const { title, description, canonicalPath, noCanonical = false } = Astro.props;
+const { title, description, canonicalPath, noCanonical = false, noindex = false } = Astro.props;
 const isIndexable = process.env.INDEXABLE === '1';
 const origin = (process.env.SITE_URL || 'https://manna.elf.rolln.ai').replace(/\/$/, '');
 const path = canonicalPath ?? Astro.url.pathname;
@@ -58,7 +59,7 @@ const groups = [
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {!isIndexable && <meta name="robots" content="noindex, nofollow">}
+  {(!isIndexable || noindex) && <meta name="robots" content="noindex, nofollow">}
   <title>{fullTitle}</title>
   <meta name="description" content={description}>
   {!noCanonical && <link rel="canonical" href={canonical}>}
@@ -72,12 +73,12 @@ const groups = [
   <meta property="og:image" content={ogImage}>
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="At Manna's take-out window in Durango, a volunteer hands a to-go box of food to a smiling woman, beside the words: Anyone who needs food is welcome.">
+  <meta property="og:image:alt" content="At Manna's take-out window in Durango, a volunteer hands a to-go box of food to a smiling woman, beside the words: Anyone who needs food is welcome. Take-out window, Monday to Friday, 9am to 1pm, no cost. 1100 Avenida Del Sol, Durango, CO, (970) 385-5095.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content={fullTitle}>
   <meta name="twitter:description" content={description}>
   <meta name="twitter:image" content={ogImage}>
-  <meta name="twitter:image:alt" content="At Manna's take-out window in Durango, a volunteer hands a to-go box of food to a smiling woman, beside the words: Anyone who needs food is welcome.">
+  <meta name="twitter:image:alt" content="At Manna's take-out window in Durango, a volunteer hands a to-go box of food to a smiling woman, beside the words: Anyone who needs food is welcome. Take-out window, Monday to Friday, 9am to 1pm, no cost. 1100 Avenida Del Sol, Durango, CO, (970) 385-5095.">
   <link rel="preload" href="/fonts/baskervville.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
   <script type="application/ld+json" set:html={safeJsonLd} />
@@ -98,13 +99,13 @@ const groups = [
         <a class="btn btn--line" href="/volunteer/">Volunteer</a>
         <a class="btn btn--deep" href="/donate/">Donate</a>
       </div>
-      <button id="menu-toggle" class="menu-btn" type="button" aria-expanded="false" aria-controls="site-drawer">
-        <span class="menu-btn__bars" aria-hidden="true"><i></i><i></i><i></i></span>Menu
-      </button>
       <div class="top__phone-actions">
         <a class="btn btn--line" href="/volunteer/">Volunteer</a>
         <a class="btn btn--deep" href="/donate/">Donate</a>
       </div>
+      <button id="menu-toggle" class="menu-btn" type="button" aria-expanded="false" aria-controls="site-drawer">
+        <span class="menu-btn__bars" aria-hidden="true"><i></i><i></i><i></i></span>Menu
+      </button>
     </div>
     <nav id="site-drawer" class="drawer" aria-label="All pages" hidden>
       <div class="wrap grid drawer__grid">

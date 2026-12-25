@@ -6,6 +6,8 @@ import site from '../content/site.json';
 import gifts from '../content/gifts.json';
 
 const hctcHandbook = 'https://drive.google.com/file/d/1KoigETxpMwSzKRQDnC-BlcSH2ZJmdXzh/view';
+// Manna's giving video, linked from the original Donate page (the CSP blocks embeds).
+const givingVideo = 'https://www.youtube.com/watch?v=jgk1edDZi-4';
 const goodSamaritan = 'https://www.usda.gov/media/blog/2020/08/13/good-samaritan-act-provides-liability-protection-food-donations';
 ---
 <Base
@@ -37,6 +39,7 @@ const goodSamaritan = 'https://www.usda.gov/media/blog/2020/08/13/good-samaritan
       </ul>
       <p class="field__actions">
         <a class="btn btn--deep" href={site.links.donate}>Donate</a>
+        <a class="link" href={givingVideo}>Colorado Gives / Marissa Hunt / 92.9</a>
       </p>
     </div>
   </section>
@@ -46,14 +49,12 @@ const goodSamaritan = 'https://www.usda.gov/media/blog/2020/08/13/good-samaritan
       <div class="prose">
         <h2 id="financial-title">Financial Donations</h2>
         <p id="checks">If you prefer to contribute with a check, they can be brought to our Administrative Building or mailed to Manna, {site.mailing}.</p>
-        <h3>Colorado Homeless Contribution Income Tax Credit</h3>
-        <p>Manna would like to inform you that our organization is participating in the Colorado Homeless Contribution Income Tax Credit (HCTC) program. If you have donated $250.00 or more to Manna in the current tax year, your contribution would qualify for a 30% state income tax credit to Colorado taxpayers. Once you have made a donation, you will receive information from Manna about how to submit your tax credit for this program.</p>
+        <h3>Colorado Homeless Contribution Income Tax Credit Information</h3>
+        <p>Manna would like to inform you that our organization is participating in the Colorado Homeless Contribution Income Tax Credit (HCTC) program. Created by Colorado House Bill 2022 - 1083 (HB22-1083), the Colorado Homeless Contribution Income Tax Credit (HCTC) provides a state income tax credit to Colorado taxpayers who contribute to eligible homelessness-related projects within Colorado. If you have donated $250.00 or more to Manna in the current tax year, your contribution would qualify for a 30% state income tax credit to Colorado taxpayers. Once you have made a donation, you will receive information from Manna about how to submit your tax credit for this program.</p>
         <p>For more information, please visit the <a href={hctcHandbook}>HCTC Taxpayer Handbook</a>.</p>
         <details class="qa">
-          <summary>Credit card fees and the HCTC</summary>
+          <summary>Currently, the HCTC Nonprofit Handbook lists credit card fee donations as ineligible for HCTC.</summary>
           <div class="qa__body">
-            <p>Created by Colorado House Bill 2022 - 1083 (HB22-1083), the Colorado Homeless Contribution Income Tax Credit (HCTC) provides a state income tax credit to Colorado taxpayers who contribute to eligible homelessness-related projects within Colorado.</p>
-            <p>Currently, the HCTC Nonprofit Handbook lists credit card fee donations as ineligible for HCTC.</p>
             <ol>
               <li>If donors elect to cover the credit card or administrative fees, that fee donation is not considered part of the HCTC-intended donation. Example: Contribution to Nonprofit: $100 + Credit Card Fees Covered by the Donor: $3.99 = (Amount Received by the Nonprofit: $100) Amount eligible for HCTC: $100</li>
               <li>If donors do not elect to cover the fees, their full intended donation amount is eligible for the tax credit, even though the nonprofit still pays for the fees. Example: Contribution to Nonprofit: $100 - Credit Card Fees Not Covered by the Donor: $3.99 = (Amount Received by the Nonprofit: $96.01) Amount eligible for HCTC: $100</li>
@@ -100,7 +101,7 @@ const goodSamaritan = 'https://www.usda.gov/media/blog/2020/08/13/good-samaritan
           <div class="qa__body">
             <p>You can also donate new/unused hygiene items such as toiletries (shampoo, conditioner, soap, toothbrushes, toothpaste, packaged razors, combs, lotion, etc.</p>
             <p>Manna does not accept donations of used clothing or household items; but we do work with United Methodist Thrift, Durango Humane Society, and Goodwill. If you have clothing donation, please take it to these community partners. We will occasionally partner with local organizations to collect new and used warm-weather clothing; check the front page of our website to see if we are promoting any winter clothing drives.</p>
-            <p>You can also access our <a href={site.links.wishlist}>Amazon Wishlist</a> to send us bulk items (including some clothing such as gloves) needed to support daily operations and services at Manna.</p>
+            <p>You can also access our <a href={site.links.wishlistBusiness}>Amazon Wishlist</a> to send us bulk items (including some clothing such as gloves) needed to support daily operations and services at Manna.</p>
           </div>
         </details>
         <details class="qa">

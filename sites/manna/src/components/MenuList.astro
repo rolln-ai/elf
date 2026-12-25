@@ -1,19 +1,24 @@
 ---
 // A menu: each line is an item, a dotted leader, and Manna's own word where a price would be.
-// Set light for cream or white grounds. Leaders dot out as they scroll in (see manna.css, "Motion").
-interface Item { item: string; href?: string; price: string; when?: string; until?: string }
-interface Props { items: Item[]; light?: boolean; small?: boolean }
-const { items, light = false, small = false } = Astro.props;
+// A row with an href is one link (label, dots, and word), so the whole line is tappable.
+// A row without a price shows no leader. Set light for cream or white grounds; stack to always put the
+// label on its own line (for narrow columns). Leaders dot out as they scroll in (see manna.css, "Motion").
+interface Item { item: string; href?: string; price?: string; when?: string; until?: string }
+interface Props { items: Item[]; light?: boolean; small?: boolean; stack?: boolean }
+const { items, light = false, small = false, stack = false } = Astro.props;
 ---
-<ul class:list={['menu', { 'menu--light': light, 'menu--small': small }]} role="list">
-  {items.map((i) => (
-    <li data-until={i.until}>
-      <p class="menu-row">
-        {i.href ? <a class="menu-row__item" href={i.href}>{i.item}</a> : <span class="menu-row__item">{i.item}</span>}
-        <span class="leader leader--draw" aria-hidden="true"></span>
-        <span class="menu-row__price">{i.price}</span>
-      </p>
-      {i.when && <p class="menu__when">{i.when}</p>}
-    </li>
-  ))}
+<ul class:list={['menu', { 'menu--light': light, 'menu--small': small, 'menu--stack': stack }]} role="list">
+  {items.map((i) => {
+    const Row = i.href ? 'a' : 'p';
+    return (
+      <li data-until={i.until}>
+        <Row class:list={['menu-row', { 'menu-row--link': i.href }]} href={i.href}>
+          <span class="menu-row__item">{i.item}</span>
+          {i.price && <span class="leader leader--draw" aria-hidden="true"></span>}
+          {i.price && <span class="menu-row__price">{i.price}</span>}
+        </Row>
+        {i.when && <p class="menu__when">{i.when}</p>}
+      </li>
+    );
+  })}
 </ul>

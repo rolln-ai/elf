@@ -5,6 +5,10 @@ import Photo from '../components/Photo.astro';
 import site from '../content/site.json';
 import events from '../content/events.json';
 import { isCurrent } from '../lib/dates';
+
+// Split event text around US phone numbers like (970) 828-0157 so each number renders as a tel: link.
+const PHONE = /(\(\d{3}\) \d{3}-\d{4})/;
+const parts = (text: string) => text.split(PHONE).map((t) => ({ t, tel: PHONE.test(t) ? `tel:${t.replace(/\D/g, '')}` : '' }));
 ---
 <Base
   title="Events"
@@ -32,7 +36,7 @@ import { isCurrent } from '../lib/dates';
             <div class="event__body">
               <h3 class="event__title">{e.title}</h3>
               {e.heading && e.heading !== e.title && <p class="event__lead">{e.heading}</p>}
-              {e.body.map((p) => <p>{p}</p>)}
+              {e.body.map((p) => <p>{parts(p).map((x) => (x.tel ? <a href={x.tel}>{x.t}</a> : x.t))}</p>)}
             </div>
           </li>
         ))}

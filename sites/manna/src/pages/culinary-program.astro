@@ -1,0 +1,136 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import MenuList from '../components/MenuList.astro';
+import Photo from '../components/Photo.astro';
+import site from '../content/site.json';
+import { isCurrent } from '../lib/dates';
+
+const culinaryEmail = 'mailto:culinary@mannasoupkitchen.com';
+// Manna's five Culinary PDFs, kept at their original Squarespace paths under public/s/.
+const pdf = {
+  student: '/s/Cul-Website-Version-One-Pager.pdf',
+  guestChef: '/s/guest-chef-blurb.pdf',
+  kitchen: '/s/DO-YOU-NEED-A-KITCHEN.pdf',
+  events: '/s/2026-Events-7eb8.pdf',
+  faqs: '/s/culinary-faqs.pdf',
+};
+---
+<Base
+  title="Culinary Program"
+  description="The Manna Culinary Program is a free 5-week job skills training program in food safety, cooking, and cleaning, as well as life and professional skills."
+>
+  <PageHead
+    band="olive"
+    title="Culinary Program"
+    lede="The Manna Culinary Program is a free 5-week job skills training program, meant to empower and confirm people's ability to pick up or improve their skills in the kitchen."
+    photo="culinary-students-kitchen"
+    position="50% 15%"
+    alt="Three culinary students in black chef coats laugh over a sheet of cookies in the kitchen."
+    row={{ item: '5-week job skills training', price: 'free' }}
+    link={{ label: 'Email the Culinary Manager', href: culinaryEmail }}
+  />
+
+  <section class="field field--deep cp-sessions" aria-labelledby="session-title">
+    <div class="wrap grid">
+      <h2 id="session-title" class="section-title">When is the Culinary Program in Session?</h2>
+      <!-- Each session hides after its last day (public/js/site.js reads data-until); the intro goes with the last one. -->
+      <p class="lead cp-intro" data-until="2026-10-02">There will be 3 open-enrollment sessions for the year of 2026.</p>
+      <MenuList items={[
+        { item: 'January 6 to February 6, 2026', until: '2026-02-06' },
+        { item: 'May 12 to June 12, 2026', until: '2026-06-12' },
+        { item: 'September 1 to October 2, 2026', until: '2026-10-02' },
+      ]} />
+      <p class="cp-classes">Classes take place Tuesday through Thursday, 9 am to 3 pm, through the duration of each session. We also hold one class per Year with Big Picture High School and Wolverine Academy of Bayfield.</p>
+    </div>
+  </section>
+
+  <section class="field field--cream" aria-labelledby="student-title">
+    <div class="wrap grid">
+      <figure class="split__photo">
+        <Photo name="culinary-dinner-guests" sizes="(max-width: 860px) 100vw, 56vw"
+          alt="Culinary students in chef coats present a meal to guests seated at an outdoor table set with flowers." />
+      </figure>
+      <div class="split__copy">
+        <h2 id="student-title" class="section-title section-title--crimson">Are You Interested in becoming a Culinary Student?</h2>
+        <p>In this class, we will learn the basics of food safety, cooking, and cleaning, as well as life and professional skills. Guest chefs work with us each week to give insights and recipe tips. Graduates earn a 3-year food handlers license, a certificate of program completion, a certificate from the National Restaurant Association, and a letter of recommendation.</p>
+        <p>Any Southwest Colorado community member who is interested in entering, reentering, changing, or elevating jobs in the hospitality industry is welcome to reach out and apply. We hold open-enrollment classes for community members and we partner with local high schools for youth classes.</p>
+        <p class="cp-contact"><strong>Megan Feuerbacher, Culinary Manager</strong><br /><a href="tel:9708280150">(970) 828-0150</a></p>
+        <p class="field__actions">
+          <a class="btn btn--crimson" href={culinaryEmail}>Email the Culinary Manager</a>
+          <a class="link" href={pdf.student}>Are You Interested in becoming a Culinary Student? (PDF)</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="field field--olive cp-history" aria-labelledby="history-title">
+    <div class="wrap grid">
+      <figure class="split__photo split__photo--right">
+        <Photo name="culinary-plating-desserts" sizes="(max-width: 860px) 100vw, 56vw"
+          alt="A chef plates desserts topped with strawberries." />
+      </figure>
+      <div class="split__copy split__copy--first">
+        <h2 id="history-title" class="section-title">History of the Manna Culinary Program</h2>
+        <p>Manna’s Culinary Program was established in 2014 as a way to help people gain the necessary skills to secure a job in the food service industry. The Culinary Program is open to the public and is the only program of its kind in the area.</p>
+        <p>The Culinary Program offers a 5-week course with teachings by guest chefs from our community. Partnerships with local resources offer other services with weekly classroom presentations. Active participation in Community Kitchen preparation offers real-life job experience. By combining cooking skills obtained in our commercial kitchen, and life skills taught in our classroom, graduates leave ready to take the next steps toward independence.</p>
+      </div>
+      <div class="cp-chef">
+        <h3 class="cp-chef__title">Do you have industry experience? Support our students as a guest chef!</h3>
+        <p>By having guest chefs working side-by-side with our students to prepare select dishes, the Manna Culinary Program offers an opportunity to gain vital hands-on experience and knowledge from those who know the industry best. It also provides students the ability to network with potential employers. As a guest chef, you could bring informative tips on interviewing and what they look for when hiring. We’re always in search of guest chefs to take part in our program. Our goal is to have at least one guest chef per week.</p>
+        <p>Please email our Culinary Manager, Megan Feuerbacher, <a href={culinaryEmail}>culinary@mannasoupkitchen.com</a> to volunteer as a guest chef.</p>
+        <p><a class="link" href={pdf.guestChef}>Are You Interested in Volunteering or being a Guest Chef? (PDF)</a></p>
+      </div>
+    </div>
+  </section>
+
+  {/* F8: Manna's three download headings as one short list; the 2026 events file leaves with the year. */}
+  <section class="field field--white" aria-label="Culinary Program downloads">
+    <div class="wrap grid">
+      <div class="cp-files">
+        <MenuList light items={[
+          { item: 'Do You Need a Kitchen for your Event? (PDF)', href: pdf.kitchen },
+          ...(isCurrent({ until: '2026-12-31' }) ? [{ item: 'Culinary Events This Year! (PDF)', href: pdf.events, until: '2026-12-31' }] : []),
+          { item: 'FAQs (PDF)', href: pdf.faqs },
+        ]} />
+      </div>
+    </div>
+  </section>
+
+  <section class="field field--orange" aria-labelledby="merch-title">
+    <div class="wrap grid">
+      <div class="split__copy split__copy--first">
+        <h2 id="merch-title" class="section-title section-title--deep">Culinary Merch!</h2>
+        <p class="field__actions">
+          <a class="btn btn--deep" href={site.links.merch}>Culinary Merch</a>
+          <a class="link" href={site.links.donateCulinary}>Donate Now</a>
+        </p>
+      </div>
+      <figure class="split__photo split__photo--right">
+        <Photo name="culinary-students-plating" sizes="(max-width: 860px) 100vw, 56vw" position="50% 45%"
+          alt="Culinary students in chef coats plate fish dishes." />
+      </figure>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cp-intro { grid-column: 1 / span 9; margin-top: 20px; }
+  .cp-classes { grid-column: 1 / span 9; margin-top: 28px; }
+  /* Once every dated session has passed, drop the empty list so no gap is left. */
+  .cp-sessions :global(.menu:not(:has(> li:not([hidden])))) { display: none; }
+  .cp-contact a { font-weight: 700; }
+  .cp-chef { grid-column: 1 / span 8; margin-top: clamp(48px, 6vw, 88px); padding-top: clamp(28px, 3vw, 40px); border-top: 1px solid rgba(255, 255, 255, 0.24); }
+  .cp-chef > * + * { margin-top: 1em; }
+  .cp-chef__title { margin: 0; font: 700 clamp(1.7rem, 1.1rem + 1.6vw, 2.6rem)/1.1 var(--display); text-wrap: balance; }
+  .cp-chef a { font-weight: 700; overflow-wrap: anywhere; }
+  .cp-chef .link { display: inline-block; }
+  .cp-files { grid-column: 1 / span 8; }
+  /* Keep the document order (photo, history H2, guest-chef H3) when the split stacks: no order swap here. */
+  @media (max-width: 860px) {
+    .cp-history .split__photo--right, .cp-history .split__copy--first { order: 0; }
+  }
+  @media (max-width: 1023px) {
+    .cp-intro, .cp-classes, .cp-chef, .cp-files { grid-column: 1 / -1; }
+  }
+</style>

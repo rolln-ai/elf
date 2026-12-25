@@ -1,0 +1,154 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import MenuList from '../components/MenuList.astro';
+import Photo from '../components/Photo.astro';
+import site from '../content/site.json';
+---
+<Base
+  title="Community Kitchen"
+  description="Manna's Community Kitchen has served quality, balanced meals since 1985: the take-out window, community fridge, Food Market, and Backpack Program."
+>
+  <PageHead
+    title="Community Kitchen"
+    lede="Manna’s Community Kitchen is the foundation of our organization."
+    photo="kitchen-volunteers-chopping"
+    position="50% 22%"
+    band="olive"
+    alt="Four volunteers chop vegetables at steel counters in Manna's kitchen."
+    row={{ item: 'Take-out window', href: '/take-out-meals/', price: 'no cost' }}
+  />
+
+  <section class="field field--cream" aria-labelledby="meals-title">
+    <div class="wrap grid">
+      <div class="split__copy split__copy--first">
+        <h2 id="meals-title" class="section-title section-title--crimson">Since 1985</h2>
+        <p class="lead">Through the combined effort of staff and volunteers, we have served quality, balanced meals in a safe and respectful environment since 1985.</p>
+        <p>Our meals are prepared by volunteers and kitchen staff. When preparing our meals for the day we aim to provide options, varieties, and account for dietary restrictions.</p>
+        <p>We are able to source the ingredients needed to provide meals through working with Care and Share, Colorado's Food Bank, and local grocers and farmers such as City Market, Natural Grocers, Sunnyside Market and James Ranch. In addition, we also utilize produce from Manna's garden, local farmers market, and local food donations as well.</p>
+        <p class="field__actions"><a class="link" href="/garden/">Manna’s Garden</a></p>
+      </div>
+      <figure class="split__photo split__photo--right">
+        <Photo name="kitchen-volunteers-prep" sizes="(max-width: 860px) 100vw, 56vw"
+          alt="Volunteers in caps and aprons prepare onions and greens in the kitchen." />
+      </figure>
+    </div>
+  </section>
+
+  <section class="field field--deep" aria-labelledby="programs-title">
+    <div class="wrap grid">
+      <h2 id="programs-title" class="section-title">Community Kitchen Programs</h2>
+      <MenuList items={[
+        { item: 'Take-Out Window', href: '#take-out', price: 'no cost', when: site.hours.takeOut },
+        { item: 'Community Fridge', href: '#fridge', price: 'no cost', when: site.hours.fridge },
+        { item: 'Food Market', href: '/resource-center/#food-market', price: 'no cost', when: site.hours.resourceCenter },
+        { item: 'Backpack Program', href: '#backpack', when: 'Seven nutritional meals each weekend during the school year' },
+      ]} />
+    </div>
+  </section>
+
+  <section class="field field--cream" aria-labelledby="take-out">
+    <div class="wrap grid">
+      <div class="ck-qa">
+        <h2 id="take-out" class="section-title section-title--crimson">Take-Out Window</h2>
+        <details class="qa">
+          <summary>What is the take-out window?</summary>
+          <div class="qa__body"><p>The Manna take-out window offers no-cost meals prepared and served by staff and volunteers. Everything is served hot and ready-to-eat. Meals are served from 9am to 1pm, Monday through Friday.</p></div>
+        </details>
+        <details class="qa">
+          <summary>Who is eligible to use the take-out window?</summary>
+          <div class="qa__body"><p>Anyone who needs food is eligible, no questions asked. Just come by the window and see what we have to offer.</p></div>
+        </details>
+        <details class="qa">
+          <summary>Where is the take-out window located?</summary>
+          <div class="qa__body"><p>The take-out window is located on the West side of the building close to the entrance of the parking lot.</p></div>
+        </details>
+        <details class="qa">
+          <summary>Where can I eat my take-out meal?</summary>
+          <div class="qa__body">
+            <p>The Manna community pavilion is now open and is accessible during all four seasons. People can dine at Manna or take their food to-go.</p>
+            <p><a href="/take-out-meals/#pavilion-title">Community Pavilion hours and directions</a></p>
+          </div>
+        </details>
+
+        <h2 id="fridge" class="section-title section-title--crimson ck-qa__next">Community Fridge</h2>
+        <details class="qa">
+          <summary>What is the community fridge?</summary>
+          <div class="qa__body"><p>The community fridge is a refrigerator located by the take-out window that holds cold, to-go meals at no cost.</p></div>
+        </details>
+        <details class="qa">
+          <summary>Who can use the community fridge?</summary>
+          <div class="qa__body"><p>The community fridge has meals to-go for anyone who needs food, no questions asked.</p></div>
+        </details>
+        <details class="qa">
+          <summary>Where is the community fridge located?</summary>
+          <div class="qa__body"><p>The community fridge is located on the West side of the building close the entrance to the parking lot next to the take-out window.</p></div>
+        </details>
+
+        <h2 class="section-title section-title--crimson ck-qa__next">Food Market</h2>
+        <details class="qa">
+          <summary>What is the Manna Food Market?</summary>
+          <div class="qa__body"><p>Manna’s Market is a barrier free, choice-based food market located within the Manna Resource Center. The market is a food service aimed at helping families and people seeking assistance. There is no cost assocaited with shopping in the market.</p></div>
+        </details>
+        <details class="qa">
+          <summary>Who can use the Food Market?</summary>
+          <div class="qa__body"><p>Anyone is able to use the Food Market. It just takes a few minutes to gather basic information and create a profile so that they can access the Food Market and Resource Center. The Food Market is open at the same time as the Resource Center.</p></div>
+        </details>
+        <p class="field__actions">
+          <a class="btn btn--crimson" href="/take-out-meals/">Take-Out Meals</a>
+          <a class="link" href="/resource-center/#food-market">Food Market</a>
+        </p>
+      </div>
+      <figure class="ck-fridge">
+        <Photo name="community-fridge" sizes="(max-width: 1023px) 100vw, 36vw" position="50% 40%"
+          alt="The community fridge with its door open, its shelves stocked with boxed meals." />
+      </figure>
+    </div>
+  </section>
+
+  <section id="backpack" class="field field--orange" aria-labelledby="backpack-title">
+    <div class="wrap grid">
+      <figure class="split__photo">
+        <Photo name="backpack-program-food" sizes="(max-width: 860px) 100vw, 56vw" position="50% 50%"
+          alt="The contents of a backpack laid out: macaroni and cheese, ravioli, peanut butter, and canned fruit." />
+      </figure>
+      <div class="split__copy">
+        <h2 id="backpack-title" class="section-title section-title--deep">Backpack Program</h2>
+        <p class="lead">Manna collaborates with the Durango 9-R School District to provide children who are food insecure with seven nutritional meals each weekend during the school year.</p>
+        <p>Once per week Manna volunteers, many of which are retired school teachers, pack and deliver the backpacks to schools with identified families. This program has operated since 2010.</p>
+        <p>It is essential for children who are food insecure to have access to food, as it is proven that nutrition is essential to academic success. While the free and reduced lunch program offers families support for their children during the school week, Manna is able to offer families support over the weekends.</p>
+        <p>School faculty identify food insecure students in-need to qualify for this program.</p>
+        <p>The backpacks are filled with nonperishable items that are easy to prepare. Each backpack contains two breakfasts, two lunches, three dinners, two snacks, a can of vegetables and a can of fruit.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="field field--deep" aria-labelledby="volunteer-title">
+    <div class="wrap grid">
+      <h2 id="volunteer-title" class="section-title">Want to Volunteer in the Community Kitchen?</h2>
+      <div class="prose ck-volunteer">
+        <p class="lead">New volunteer enrollments are paused until we complete onboarding our new Bloomerang volunteer software.</p>
+        <p>Volunteers are core to the operations of our Community Kitchen. Our volunteers frequently help sort donations, cook meals, stock shelves in our Food Market, and pick up food donations.</p>
+      </div>
+      <p class="field__actions">
+        <a class="btn btn--orange" href="/volunteer/">Volunteer</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ck-qa { grid-column: 1 / span 7; }
+  .ck-qa .section-title { margin-bottom: 20px; font-size: clamp(1.9rem, 1.2rem + 2vw, 3rem); }
+  .ck-qa__next { margin-top: clamp(40px, 5vw, 64px); }
+  .ck-fridge { grid-column: 9 / span 4; align-self: start; position: sticky; top: 24px; }
+  .ck-fridge img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .ck-volunteer { margin-top: 28px; }
+  @media (max-width: 1023px) {
+    .ck-qa { grid-column: 1 / -1; }
+    .ck-fridge { grid-column: 1 / span 8; position: static; margin-top: 48px; }
+  }
+  @media (max-width: 640px) {
+    .ck-fridge { grid-column: 1 / -1; }
+  }
+</style>

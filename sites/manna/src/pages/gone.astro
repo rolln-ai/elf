@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import MenuList from '../components/MenuList.astro';
+import site from '../content/site.json';
+---
+<Base title="This page has been retired" description="This page is no longer on Manna's website. Find take-out meals, the Resource Center, and ways to help." noCanonical={true} noindex={true}>
+  <PageHead
+    title="This page has been retired"
+    lede={`That page is no longer on this site. Call Manna, or start from one of these pages.`}
+    band="cream"
+    where
+  />
+  <section class="field field--cream field--tight" aria-label="Main pages">
+    <div class="wrap grid">
+      <MenuList light small items={[
+        { item: 'Take-Out Meals', href: '/take-out-meals/', price: 'no cost', when: site.hours.takeOut },
+        { item: 'Resource Center', href: '/resource-center/', price: 'barrier-free', when: site.hours.resourceCenter },
+        { item: 'Donate', href: '/donate/' },
+        { item: 'Home', href: '/' },
+      ]} />
+    </div>
+  </section>
+</Base>

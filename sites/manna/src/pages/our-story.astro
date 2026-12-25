@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+---
+<Base
+  title="Our Story"
+  description="Manna’s Mission is to provide, in the spirit of faith and love, nourishing meals and supportive services in an atmosphere of acceptance and caring."
+>
+  <PageHead
+    band="cream"
+    title="Our Story"
+    lede="Manna provides food and wraparound supportive resources to help improve the health and well-being of individuals, families and, ultimately, the community."
+    photo="bread-closeup"
+    position="50% 50%"
+    alt="Gloved hands slice a braided loaf of bread on a red cutting board."
+  />
+
+  <section class="field field--deep" aria-label="Mission, vision, and values">
+    <div class="wrap grid">
+      <div class="creed">
+        <div class="creed__row">
+          <h2 class="creed__head">Manna’s Mission</h2>
+          <p class="creed__text">is to provide, in the spirit of faith and love, nourishing meals and supportive services in an atmosphere of acceptance and caring for those in need.</p>
+        </div>
+        <div class="creed__row">
+          <h2 class="creed__head">Manna’s Vision</h2>
+          <p class="creed__text">is to build strength, resilience and equity in La Plata County, through innovative and holistic services that cultivate a sustainable future with our community.</p>
+        </div>
+        <div class="creed__row">
+          <h2 class="creed__head">Manna’s Values</h2>
+          <ul class="creed__text creed__values" role="list">
+            <li>Cultivate an equitable community.</li>
+            <li>Serve with integrity.</li>
+            <li>Help each other thrive.</li>
+            <li>Support with love, hope and compassion.</li>
+            <li>Embrace challenge &amp; celebrate success.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="field field--cream" aria-labelledby="history-title">
+    <div class="wrap grid">
+      <div class="prose">
+        <h2 id="history-title">History of Manna</h2>
+        <p>Disparity in food security represents one of the most dramatic indicators of economic and health inequality. The obstacles that many of our program participants face include addiction, mental illness, physical disabilities, homelessness, lack of education and/or marketable job skills, lapses of income, and loss of self-confidence associated with these experiences.</p>
+        <p>To break the cycle of poverty and the barriers to employment, Manna's Board decided to create a food service job skills training program. In 2014, Manna built a second building, which houses a training/commercial kitchen, meeting space, and administrative offices. On June 25th, 2020, Manna merged with The Garden Project of SW Colorado's providing a broader range of food security, garden education and nutrition programs.</p>
+        <p>Manna was founded in 1985 after a woman was discovered dead of starvation in the horse stalls at the La Plata County Fairgrounds. She had written, “nobody cares” on the stall wall. In response to this community tragedy, a group of caring citizens organized to provide food for the hungry in a church parking lot. In 2001, our first physical building was built and operated as a traditional soup kitchen for 20 years.</p>
+        <p>During 2020, Manna’s Board and staff participated in comprehensive strategic planning to create our new 3-Year Strategic Plan. This process and our participation in community driven discussions helped us to recognize the need for more centralized assistance and provisions in the model of a Resource Center.</p>
+        <p>Manna’s new Strategic Plan and model change came as a result of better understanding the community’s needs. With many lessons learned and countless hours of research, Manna took the next steps needed to tackle food insecurity and ultimately, the root cause - poverty. To do this Manna remodeled the soup kitchen building, transforming it into a Community Kitchen with a Take-out Window, Food Market and a Resource Center. This remodel created the infrastructure needed to support the expansion and essential elements of Manna’s programming.</p>
+        <p>Since 2021, we have added grant-funded programs that specialize in stability and housing. These include Street Outreach, which supports unhoused community members in meeting basic needs and connecting to supportive services; Rapid Rehousing, which specializes in helping unhoused community members become rehoused; WAGEES, which provides reentry support to people exiting the Department of Corrections; Family Bridge Housing, which provides temporary housing options to unhoused families in the process of obtaining stable housing; and Homeless Prevention, which supports households at-risk of homelessness with rental assistance and supportive services to remain housed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="field field--olive" aria-labelledby="space-title">
+    <div class="wrap grid">
+      <div class="prose">
+        <h2 id="space-title">Manna is an inclusive, trauma-informed space, providing low barrier access to resources.</h2>
+        <p class="lead">There are no income qualification, identification, or miscellaneous proofs needed to access services.</p>
+        <p>By instituting more progressive operations, Manna aims to decrease stigma and uphold dignity in reaching low-income households, unhoused community members, families of color or those who have experienced systemic injustices.</p>
+        <p>Manna has members of staff with lived experience of being unhoused, food insecure, experiencing addiction/recovery, navigating the justice system, navigating immigration processes, and navigating in public benefit systems. These individuals’ voices, thoughts and suggestions are invaluable to planning and implementing successful programs. Individuals with lived experience bring their direct interactions and stories with services and a well-informed awareness of the supports that are most needed and desired.</p>
+        <p class="field__actions">
+          <a class="btn btn--orange" href="/manna-staff/">Manna Staff</a>
+          <a class="link" href="/board/">Board of Directors</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .creed { grid-column: 1 / -1; }
+  .creed__row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--gap); padding-block: clamp(24px, 3vw, 40px); border-top: 1px solid rgba(251, 246, 236, 0.22); }
+  .creed__row:last-child { border-bottom: 1px solid rgba(251, 246, 236, 0.22); }
+  .creed__head { font: 700 clamp(1.9rem, 1.2rem + 2vw, 3rem)/1.05 var(--display); color: var(--orange); }
+  .creed__text { font: 700 clamp(1.3rem, 1rem + 0.9vw, 1.8rem)/1.35 var(--display); }
+  .creed__values { list-style: none; padding: 0; }
+  .creed__values li + li { margin-top: 0.3em; }
+  .field--olive .prose h2 { color: var(--white); }
+  @media (max-width: 760px) {
+    .creed__row { grid-template-columns: 1fr; row-gap: 10px; }
+  }
+</style>

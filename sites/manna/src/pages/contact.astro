@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import site from '../content/site.json';
+
+interface Line { item: string; href: string; price?: string; who?: string; email?: string }
+
+// Contacts from Manna's own pages (staff, volunteer, housing, culinary, garden, donate). Labels are Manna's
+// program and team names; a leader only runs to a phone number, and email-only rows are a plain label (F5).
+const lines: Line[] = [
+  { item: 'Community Kitchen', href: 'tel:9703855095,105', price: 'ext. 105', email: 'meals@mannasoupkitchen.com' },
+  { item: 'Kitchen Volunteers', href: 'mailto:kitchenvolunteers@mannasoupkitchen.com', email: 'kitchenvolunteers@mannasoupkitchen.com' },
+  { item: 'Resource Center', href: 'tel:9708280155', price: '970-828-0155', email: 'resourcemanager@mannasoupkitchen.com' },
+  { item: 'Housing', href: 'mailto:housing@mannasoupkitchen.com', email: 'housing@mannasoupkitchen.com' },
+  { item: 'Culinary Program', href: 'tel:9708280150', price: '(970) 828-0150', who: 'Megan Feuerbacher, Culinary Director', email: 'culinary@mannasoupkitchen.com' },
+  { item: 'Garden', href: 'tel:9703855095,108', price: 'ext. 108', who: 'Brooke Frazer, Garden Manager', email: 'garden@mannasoupkitchen.com' },
+  { item: 'Finance & Engagement', href: 'tel:9703855095,107', price: 'ext. 107', who: 'Marissa Hunt, Co-Executive Director of Finance & Engagement', email: 'director@mannasoupkitchen.com' },
+  { item: 'Programs & Operations', href: 'tel:9708280158', price: '970-828-0158', who: 'Chris Andrews, Co-Executive Director of Programs & Operations', email: 'programs@mannasoupkitchen.com' },
+];
+
+// Long addresses break before the @ first (see the <wbr> below), then anywhere if they still don't fit.
+const splitEmail = (e: string) => { const at = e.indexOf('@'); return [e.slice(0, at), e.slice(at)]; };
+---
+<Base
+  title="Contact"
+  description="Visit Manna at 1100 Avenida Del Sol, Durango, Colorado 81301, call (970) 385-5095, or email the kitchen, Resource Center, housing, culinary, and garden teams."
+>
+  <PageHead
+    title="Contact"
+    band="cream"
+    photo="market-volunteer-eat-the-rainbow"
+    position="50% 40%"
+    alt="A smiling volunteer in a yellow plaid shirt arranges food on a cart beside the market fridges, under an Eat the Rainbow recipe wall."
+  >
+    <div class="visit">
+      <p><span class="visit__label">Visit us at</span>{site.address}</p>
+      <p><span class="visit__label">Phone</span><a href={site.phoneHref}>{site.phone}</a></p>
+      <p><span class="visit__label">Mail</span>{site.mailing}</p>
+    </div>
+    <p class="field__actions">
+      <a class="btn btn--crimson" href={site.links.maps}>Directions</a>
+    </p>
+  </PageHead>
+
+  <section class="field field--orange" aria-labelledby="connect-title">
+    <div class="wrap grid">
+      <h2 id="connect-title" class="section-title section-title--deep">Connect With Us</h2>
+      <ul class="menu" role="list">
+        {lines.map((l) => (
+          <li>
+            {/* The whole line (label, dots, and number) is one link, so tapping the number calls it. */}
+            <a class="menu-row menu-row--link" href={l.href}>
+              <span class="menu-row__item">{l.item}</span>
+              {l.price && <span class="leader leader--draw" aria-hidden="true"></span>}
+              {l.price && <span class="menu-row__price">{l.price}</span>}
+            </a>
+            <p class="menu__when">
+              {l.who && <span>{l.who}: </span>}
+              {l.email && <a class="contact-email" href={`mailto:${l.email}`}>{splitEmail(l.email)[0]}<wbr />{splitEmail(l.email)[1]}</a>}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p class="hours-note">Take-out window: {site.hours.takeOut}. Resource Center and Food Market: {site.hours.resourceCenter}.</p>
+      <ul class="follow" role="list" aria-label="Manna on social media">
+        {site.social.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+      </ul>
+      <p class="field__actions">
+        <a class="btn btn--deep" href={site.links.newsletter}>Read the newsletter</a>
+        <a class="link" href="/events/">Events</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .visit { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px var(--gap); margin-top: clamp(24px, 3vw, 40px); color: var(--ink); font-weight: 700; }
+  .visit__label { display: block; font: 700 1.4rem/1.2 var(--display); color: var(--crimson); margin-bottom: 4px; }
+  .visit a { padding-block: 6px; }
+  .menu .menu-row { font-size: clamp(1.5rem, 0.9rem + 1.9vw, 2.8rem); }
+  .menu-row--link { color: var(--deep); text-decoration: none; }
+  .menu-row--link .menu-row__item { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+  .contact-email { font-weight: 800; color: var(--deep); overflow-wrap: anywhere; text-underline-offset: 0.2em; display: inline-block; padding-block: 6px; }
+  .hours-note { grid-column: 1 / span 9; margin-top: 32px; font-weight: 600; }
+  .follow { grid-column: 1 / -1; list-style: none; padding: 0; margin-top: clamp(24px, 3vw, 40px); display: flex; flex-wrap: wrap; gap: 8px clamp(24px, 4vw, 56px); }
+  .follow a { font: 700 clamp(1.8rem, 1.1rem + 2.2vw, 3rem)/1.1 var(--display); color: var(--deep); text-underline-offset: 0.15em; text-decoration-thickness: 2px; display: inline-block; padding-block: 6px; }
+  @media (max-width: 860px) {
+    .visit { grid-template-columns: 1fr; }
+    .hours-note { grid-column: 1 / -1; }
+  }
+</style>

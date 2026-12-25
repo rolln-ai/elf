@@ -1,0 +1,65 @@
+---
+// The head of every inner page: an optional full-bleed photo, then the page title on a solid band.
+// band: orange (default), deep, olive, or cream, by menu group: Services orange, Programs olive,
+// Get Involved deep, About Us cream (and the 404, gone, and thank-you pages). row: one menu line (item, leader, Manna's word for the price).
+import Photo from './Photo.astro';
+import site from '../content/site.json';
+
+interface Row { item: string; href?: string; price: string }
+interface Action { label: string; href: string; style?: 'deep' | 'crimson' | 'orange' | 'line' }
+interface Props {
+  title: string;
+  lede?: string;
+  photo?: string;
+  alt?: string;
+  position?: string;
+  band?: 'orange' | 'deep' | 'olive' | 'cream';
+  row?: Row;
+  action?: Action;
+  link?: { label: string; href: string };
+  where?: boolean;
+}
+
+const { title, lede, photo, alt = '', position, band = 'orange', row, action, link, where = false } = Astro.props;
+// Pages with `where` (Take-Out Meals, Resource Center) put the band first so the hours, address,
+// and phone are on the first screen at every size; their photo follows the band.
+
+---
+<section class={`page-head page-head--${band}`}>
+  {photo && !where && (
+    <figure class="page-head__photo">
+      <Photo name={photo} alt={alt} eager position={position} />
+    </figure>
+  )}
+  <div class="page-head__band">
+    <div class="wrap grid">
+      <h1 class="page-head__title">{title}</h1>
+      {lede && <p class="page-head__lede">{lede}</p>}
+      {row && (
+        <p class="menu-row">
+          {row.href ? <a class="menu-row__item" href={row.href}>{row.item}</a> : <span class="menu-row__item">{row.item}</span>}
+          <span class="leader" aria-hidden="true"></span>
+          <span class="menu-row__price">{row.price}</span>
+        </p>
+      )}
+      {where && (
+        <p class="page-head__where">
+          <a href={site.links.maps}>{site.shortAddress}</a>
+          <a href={site.phoneHref}>{site.phone}</a>
+        </p>
+      )}
+      {(action || link) && (
+        <p class="field__actions">
+          {action && <a class={`btn btn--${action.style ?? 'deep'}`} href={action.href}>{action.label}</a>}
+          {link && <a class="link" href={link.href}>{link.label}</a>}
+        </p>
+      )}
+      <slot />
+    </div>
+  </div>
+  {photo && where && (
+    <figure class="page-head__photo">
+      <Photo name={photo} alt={alt} eager position={position} />
+    </figure>
+  )}
+</section>

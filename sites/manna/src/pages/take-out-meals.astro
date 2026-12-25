@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import MenuList from '../components/MenuList.astro';
+import Photo from '../components/Photo.astro';
+import site from '../content/site.json';
+---
+<Base
+  title="Take-Out Meals"
+  description="Free meals at Manna's take-out window, Monday to Friday, 9am to 1pm, and cold boxed meals in the community fridge until 4pm. Anyone who needs food is welcome."
+>
+  <PageHead
+    title="Take-Out Meals"
+    lede="Anyone who needs food is welcome to access these meals."
+    photo="takeout-window-handoff"
+    position="50% 42%"
+    alt="At Manna's take-out window, a volunteer in an apron hands a to-go box of food to a smiling woman, with a man waiting behind her."
+    row={{ item: `Take-out window, ${site.hours.takeOut}`, price: 'no cost' }}
+    where
+  />
+
+  <section class="field field--deep" aria-labelledby="core-title">
+    <div class="wrap grid">
+      <h2 id="core-title" class="section-title">The core of Manna’s mission is to address hunger.</h2>
+      <MenuList items={[
+        { item: 'Take-Out Window', price: 'no cost', when: site.hours.takeOut },
+        { item: 'Community Fridge', price: 'no cost', when: site.hours.fridge },
+        { item: 'Community Pavilion', price: 'open', when: site.hours.pavilion },
+      ]} />
+    </div>
+  </section>
+
+  <section class="field field--cream" aria-labelledby="two-title">
+    <div class="wrap grid">
+      <div class="prose">
+        <h2 id="two-title">Manna now offers two methods to access free nutritious meals: the take-out window and community fridge.</h2>
+        <p>Both the take-out window and community fridge host meals prepared by staff and volunteers using food donations from Care and Share, grants, and local food donations. Anyone who needs food is welcome to access these meals.</p>
+        <p>At the take-out window we have a rotating menu of hot dishes, sides, and hot and cold beverages. Once one dish is gone, we bring out another, giving you options throughout the day. We offer disposable to-go boxes and reuseable food trays.</p>
+        <p>If you can’t make it during our typical service hours, our community fridge offers cold, boxed meals until 4pm, Monday through Friday.</p>
+      </div>
+      <aside class="aside" aria-label="Where to find us">
+        <p class="aside__label">Find us</p>
+        <p>{site.address}</p>
+        <p><a class="link" href={site.links.maps}>Directions</a></p>
+        <p><a class="link" href={site.phoneHref}>{site.phone}</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="field field--olive" aria-labelledby="pavilion-title">
+    <div class="wrap grid">
+      <figure class="wide__photo">
+        <Photo name="pavilion-garden" sizes="(max-width: 1360px) 100vw, 1296px" position="50% 55%"
+          alt="Manna's Community Pavilion, with its green roof, beside the garden under a big sky." />
+      </figure>
+      <h2 id="pavilion-title" class="section-title garden__title">The Community Pavilion is now open!</h2>
+      <div class="garden__copy">
+        <p class="lead">Our pavilion offers a space for community members to share a meal and is accessible through all seasons.</p>
+      </div>
+      <div class="prose" style="margin-top: 32px">
+        <p>The Manna Community Pavilion is now open from 8am to 1 pm, Monday through Friday. The pavilion is located on the Southern side of the parking lot. Once you pull into Manna’s parking lot, continue around the side of the building and you’ll see the pavilion with a green roof. The sidewalk to the right side of the pavilion leads to a gate that is unlocked during hours of operation.</p>
+      </div>
+      <p class="field__actions" style="grid-column: 1 / -1">
+        <a class="btn btn--orange" href="/resource-center/#food-market">Food Market</a>
+        <a class="link" href="/community-kitchen/">Community Kitchen</a>
+      </p>
+    </div>
+  </section>
+
+</Base>

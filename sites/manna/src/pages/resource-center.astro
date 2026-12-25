@@ -1,0 +1,238 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import MenuList from '../components/MenuList.astro';
+import Photo from '../components/Photo.astro';
+import site from '../content/site.json';
+
+const days = site.hours.resourceCenterDays.map((d) => ({ item: d.day, price: d.hours }));
+
+const services = [
+  { item: 'SNAP Assistance', when: 'We will help you submit your applications and redeterminations to receive food benefits.' },
+  { item: 'Housing Assistance', href: '/housing/', when: 'Housed or not, we can connect you to housing resources.' },
+  { item: 'Prescription Assistance', when: 'We can help cover the costs of prescriptions for non-narcotic medicines and eyeglasses assistance programs.' },
+  { item: 'ID Assistance', when: 'We offer help with obtaining ID\u2019s, driver licenses, birth certificates, & social security cards.' },
+  { item: 'Phone Assistance', when: 'We can help you order a government issued phone.' },
+  { item: 'Job Assistance', when: 'We can help you build your resume, find suitable jobs, fill out job applications, and can help you find professional attire.' },
+];
+
+const partners = [
+  {
+    name: 'Axis Health System',
+    href: 'https://www.axishealthsystem.org/',
+    body: 'Axis Health System offers services at Manna to help with applications for Medicaid and SNAP. They also help set up appointments with Axis doctors, therapists, or dentists and coordinate with providers if someone is already a patient.',
+  },
+  {
+    name: 'SASO',
+    href: 'https://www.durangosaso.org/',
+    body: 'Sexual Assault Services Organization (SASO) is a non-profit committed to end and prevent sexual violence. They offer services in our satellite office at Manna Soup Kitchen that range from in person advocacy with listening, helping survivors find resources, and offering healing hope.',
+  },
+  {
+    name: 'Alternative Horizons',
+    href: 'https://alternativehorizons.org/',
+    body: 'Alternative Horizon\u2019s services are free, confidential, and voluntary. They offer therapeutic services, legal advocacy, access to the Bridges of Hope legal program, and safety planning. They have a 24/7/365 hotline and offer virtual support groups. The Bridges of Hope Legal Project provides civil legal assistance to survivors of domestic violence in cases of dissolution of marriage/legal separation, allocation of parental rights, child support. Alternative Horizons cannot provide legal representation; however, they can provide free legal consults for survivors to answer legal questions and help prepare paperwork if they are representing themselves in court.',
+  },
+  {
+    name: 'Planned Parenthood',
+    href: 'https://www.plannedparenthood.org/health-center/colorado/durango/81303/durango-health-center-2174-90210',
+    body: 'Planned Parenthood Colorado HIV Programs provides HIV testing and safer sex materials the 4th Thursday of each month at Manna. HIV tests are free, confidential, and the entire process takes about 10 minutes. Sexual health materials include, but are not limited to, condoms, dental dams, fentanyl test strips, and pregnancy tests.',
+  },
+  {
+    name: 'La Plata County Public Health Department',
+    href: 'https://www.lpcgov.org/departments/public_health_2/index.php',
+    body: 'La Plata County Public Health Department\u2019s harm reduction program regularly attends Manna providing overdose prevention supplies (naloxone and fentanyl testing strips), risk reduction education, HIV and hepatitis C testing, and connects people to medical, behavioral health, recovery and other social services in the community through the trusted team. Periodically other public health services are also offered like health insurance navigation, immunizations and more.',
+  },
+];
+---
+<Base
+  title="Resource Center"
+  description="Manna's Resource Center is barrier-free and available to everyone: a free choice Food Market, showers, mail, and help with SNAP, IDs, housing, and jobs."
+>
+  <PageHead
+    title="Resource Center"
+    lede="Manna’s Resource Center is barrier-free and available to everyone."
+    photo="resource-desk-help"
+    position="50% 15%"
+    band="orange"
+    alt="At the Resource Center front desk, a staff member and a woman with a shopping cart go over a form together."
+    row={{ item: 'Food Market', href: '#food-market', price: 'no cost' }}
+    where
+  />
+
+  <section class="field field--cream" aria-labelledby="hours-title">
+    <div class="wrap grid">
+      <div class="rc-hours">
+        <h2 id="hours-title" class="section-title section-title--crimson">Resource Center Hours</h2>
+        <MenuList items={days} light small />
+      </div>
+      <div class="rc-visit">
+        <p class="lead">During your first visit to the Resource Center, you’ll check in at the front desk, provide a preferred name and birthdate, and a team member will let you in.</p>
+        <p>Once inside we will ask additional demographic questions including gender, race, and employment status, but everyone has the right to decline to answer. We do not require any proof of ID, financial status, or residency to make a profile or receive services.</p>
+        <p class="field__actions">
+          <a class="btn btn--crimson" href={site.links.maps}>Directions</a>
+          <a class="link" href={site.phoneHref}>{site.phone}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="food-market" class="field field--orange" aria-labelledby="market-title">
+    <div class="wrap grid">
+      <figure class="split__photo">
+        <Photo name="market-shopper-shelves" sizes="(max-width: 860px) 100vw, 56vw"
+          alt="A woman with a shopping cart reaches for canned goods on the shelves of the Food Market." />
+      </figure>
+      <div class="split__copy">
+        <h2 id="market-title" class="section-title section-title--deep">Visit Our Food Market</h2>
+        <p class="lead">We are a free choice food market with rotating offerings based on donations.</p>
+        <p class="rc-market-hours"><span>Food Market hours</span>{site.hours.resourceCenter}</p>
+        <p>Manna’s food market operates through generous donations from businesses, organizations, and community members. We are located in the Manna Resource Center and offer a wide array of food options, including produce, dried and canned goods, meat, bread, desserts, and dairy. Occasionally, we have prepared foods such as sandwiches and salads.</p>
+        <p>Once you meet with a front desk employee and complete a short intake questionairre, you can access the Market. To check out from the Market, we ask that people weigh their groceries so we can track how much food we distribute.</p>
+      </div>
+      <div class="rc-limits">
+        <h3 class="rc-limits__title">Are there limits on how much food I can get?</h3>
+        <p>We do have limits on the total weight that any individual/household can take and we do limit the quantity of specific items. Our limits may change week-to-week based on availability but typically our limits are as follows:</p>
+        <MenuList small items={[
+          { item: '1 to 2 People', price: '60 lbs/week' },
+          { item: '3 to 4 People', price: '110 lbs/week' },
+          { item: '5+ People', price: '130 lbs/week' },
+        ]} />
+        <p class="rc-limits__note">Please check the current limits when you enter the Resource Center.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="field field--deep" aria-labelledby="access-title">
+    <div class="wrap grid">
+      <h2 id="access-title" class="section-title">What can we help you with?</h2>
+      <MenuList items={services} small />
+      <div class="prose rc-navigators">
+        <p>Resource Center services are available to everyone. Manna’s Resource Navigators can assist you with a variety of needs and can connect you to services to help you reach your goals. While our primary services are listed, please reach out if you are seeking other forms of assistance and we will do our best to connect you.</p>
+        <p class="lead">Have questions or want to book an appointment? Call <a href={site.phoneHref}>(970)385-5095</a> or come visit us in person during operating hours!</p>
+      </div>
+      <p class="field__actions">
+        <a class="btn btn--orange" href={site.phoneHref}>Call {site.phone}</a>
+        <a class="link" href="/manna-staff/">Meet Our Team</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="field field--cream" aria-labelledby="more-title">
+    <div class="wrap grid">
+      <h2 id="more-title" class="section-title section-title--crimson">Additional Services</h2>
+      <div class="rc-more">
+        <details class="qa">
+          <summary>Showers</summary>
+          <div class="qa__body">
+            <p>Manna has two ADA accessible private shower rooms. You can book a shower at the front desk, on the day of, during one of our predetermined 25 minute time slots. This allows 20 minutes to shower and 5 minutes to clean.</p>
+            <p>You can book a shower, on the day of, at the front desk. Once the shower slots have been booked that is all we can accommodate on that day.</p>
+            <p><strong>On Tuesdays, Thursdays, and Fridays</strong> you can book a shower at: 9:05am, 9:50am, 10:35am, 11:20am, 12:05pm.</p>
+            <p><strong>On Wednesdays</strong> you can book a shower at: 3:05pm, 3:50pm, 4:35pm, 5:20pm, 6:05pm.</p>
+            <p>Manna provides a towel, a washcloth, bathmat, 3-in-1 shampoo, and cleaning supplies.</p>
+            <p>Please exit the shower and clean it before the conclusion of your time slot. Use the cleaning solution to spray then scrub the shower walls, seat, handles and floor return the bathmat to the bar on the wall, and mop the floor if needed.</p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary>Clothing Assistance</summary>
+          <div class="qa__body">
+            <h3>Thrift Store Vouchers</h3>
+            <p>We offer thrift store vouchers to United Methodist Thrift for the amount of $18 for adults and $10 for children, available every six months. Come visit our Resource Center and ask about availability to see if we are able to write one for you at that time.</p>
+            <h3>Community Closet</h3>
+            <p>Our Community Closet operates as a community donated system with clothing, shoes, bedding, and other used items. It is located by our take-out window and is open Monday through Friday 9am to 4:00pm.</p>
+            <h3>Laundry Love</h3>
+            <p>In partnership with Laundry Love, Manna is able to provide a monthly laundry service at North Main Laundry. At these events, a Manna staff member will be available to facilitate the program. Laundry Love happens on every 3rd Wednesday of the month at North Main Laundry at 2980 N. Main Ave Durango. This program will pay for the laundry of participants who register in advance. You can register for Laundry Love in-person at Manna the Front Desk during Resource Center operating hours.</p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary>Transportation Services</summary>
+          <div class="qa__body">
+            <h3>Bus Passes</h3>
+            <p>We offer monthly bus passes through the Durango Transit Center. Bus passes are a limited resource and are distributed from the first Tuesday of each month until the 10th of that month, or until we run out. There is a limit of two bus passes per person per calendar year, and recipients must qualify for this through employment, employment search, housing search, or other circumstances. Please see a Resource Navigator to access this resource.</p>
+            <h3>Bus Tokens</h3>
+            <p>We offer bus tokens through the Durango Transit Center. Bus tokens are a limited resource and there is a maximum of 2 tokens per person per week. Please see someone at the Front Desk or a Resource Navigator to access this resource.</p>
+            <h3>Gas Vouchers</h3>
+            <p>We provide gas vouchers. Gas vouchers are a limited resource and are distributed from the first Tuesday of each month until we run out. There is a limit of one gas voucher per household per 6 month period. Please see a Resource Navigator to access this resource.</p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary>Mail Service</summary>
+          <div class="qa__body">
+            <p>You can use Manna’s address as your mailing address. Please see someone at the front desk or a Resource Navigator for more information and to access this resource.</p>
+            <p>You can check your mail while the Resource Center is open.</p>
+            <p>You should check to see if you have received mail once a week. It is important to actively check your mail as we only hold mail for 2 months. This means if mail is received at Manna in January, it will be marked as return-to-sender and sent back on the first business day of March. You can also call the Manna front desk to check your mail up to one time each month.</p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary>Business Center</summary>
+          <div class="qa__body">
+            <p>Our Business Center is located within the Manna Resource Center. It has two computers and a phone that can be booked at our front desk by anyone in the community.</p>
+            <p>The Business Center is open during the same hours as the Resource Center.</p>
+            <p>The Business Center computers and phone can typically only be used for a 30-minute period. Additionally, all content from the searches and calls in the Business Center must be family friendly.</p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary>Front Desk Supplies</summary>
+          <div class="qa__body">
+            <p>We occasionally have supplies at the the Front Desk such as socks, hand warmers, rain ponchos, beanies, gloves, can openers, and emergency blankets.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="field field--olive" aria-labelledby="partners-title">
+    <div class="wrap grid">
+      <h2 id="partners-title" class="section-title">Resource Center Partners</h2>
+      <ul class="rc-partners" role="list">
+        {partners.map((p) => (
+          <li class="rc-partner">
+            <h3 class="rc-partner__name"><a href={p.href}>{p.name}</a></h3>
+            <p class="rc-partner__body">{p.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rc-hours { grid-column: 1 / span 6; }
+  .rc-hours :global(.menu) { margin-top: 28px; }
+  .rc-visit { grid-column: 8 / span 5; align-self: center; }
+  .rc-visit > * + * { margin-top: 18px; }
+
+  .rc-limits { grid-column: 1 / span 9; margin-top: clamp(48px, 6vw, 88px); }
+  .rc-limits > * + * { margin-top: 14px; }
+  .rc-limits :global(.menu) { margin-top: 24px; }
+  .rc-limits__title { margin: 0; font: 700 clamp(1.7rem, 1.1rem + 1.6vw, 2.6rem)/1.1 var(--display); color: var(--deep); text-wrap: balance; }
+  .rc-limits__note { font-weight: 700; margin-top: 20px; }
+
+  .rc-market-hours { font-weight: 700; color: var(--deep); }
+  .rc-market-hours span { display: block; font: 700 1.4rem/1.2 var(--display); }
+
+  .rc-navigators { margin-top: clamp(40px, 5vw, 64px); }
+
+  .rc-more { grid-column: 1 / span 9; margin-top: clamp(28px, 3vw, 44px); }
+  .rc-more h3 { margin: 0; font: 800 1.05em/1.3 var(--text); color: var(--crimson); }
+  .rc-more h3:not(:first-child) { margin-top: 1.4em; }
+  .rc-more h3 + p { margin-top: 0.4em; }
+
+  .rc-partners { list-style: none; padding: 0; margin-top: clamp(28px, 3vw, 44px); }
+  .rc-partner {
+    display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--gap);
+    padding-block: clamp(20px, 2.4vw, 32px);
+    border-top: 1px solid rgba(255, 255, 255, 0.24);
+  }
+  .rc-partner:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.24); }
+  .rc-partner__name { margin: 0; font: 700 clamp(1.5rem, 1rem + 1.2vw, 2.2rem)/1.1 var(--display); }
+  .rc-partner__name a { text-decoration-thickness: 2px; text-underline-offset: 0.18em; text-decoration-color: var(--orange); }
+  .rc-partner__name a:hover { text-decoration-thickness: 4px; }
+
+  @media (max-width: 1023px) {
+    .rc-hours, .rc-visit, .rc-limits, .rc-more { grid-column: 1 / -1; }
+    .rc-visit { margin-top: 48px; }
+  }
+  @media (max-width: 760px) {
+    .rc-partner { grid-template-columns: 1fr; row-gap: 10px; }
+  }
+</style>

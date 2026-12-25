@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+---
+<Base
+  title="Careers"
+  description="Manna is not hiring at this time; please check back later. Manna’s programs are made possible with the service of over 450 annual volunteers."
+>
+  <PageHead
+    title="Careers"
+    band="cream"
+    photo="team-bikes-mural"
+    position="50% 10%"
+    alt="Smiling Manna staff with bicycles raise their arms and cheer in front of a colorful painted mural."
+  />
+
+  <section class="field field--cream" aria-labelledby="hiring-title">
+    <div class="wrap grid">
+      <div class="prose">
+        <h2 id="hiring-title">Manna is Not hiring at this time.</h2>
+        <p class="lead">Please check back at a later time.</p>
+        <p class="field__actions"><a class="link" href="/manna-staff/">Manna Staff</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="field field--orange" aria-labelledby="volunteer-title">
+    <div class="wrap grid">
+      <h2 id="volunteer-title" class="section-title section-title--deep careers-title">Volunteers are vital to our mission.</h2>
+      <p class="lead careers-copy">Manna’s programs are made possible with the service of over 450 annual volunteers.</p>
+      <p class="field__actions careers-copy">
+        <a class="btn btn--deep" href="/volunteer/">Volunteer</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .careers-title { grid-column: 1 / span 9; }
+  .careers-copy { grid-column: 1 / span 8; }
+  .careers-copy.lead { margin-top: 20px; }
+  @media (max-width: 860px) {
+    .careers-title, .careers-copy { grid-column: 1 / -1; }
+  }
+</style>

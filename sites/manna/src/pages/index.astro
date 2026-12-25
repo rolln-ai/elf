@@ -1,0 +1,149 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import MenuList from '../components/MenuList.astro';
+import site from '../content/site.json';
+import home from '../content/home.json';
+import gifts from '../content/gifts.json';
+import events from '../content/events.json';
+import news from '../content/news.json';
+import { isCurrent } from '../lib/dates';
+
+const lead = news.items.filter(isCurrent)[0];
+const upcoming = events.events.filter(isCurrent).map((e) => ({ item: e.title, href: '/events/', price: e.short, until: e.until || undefined }));
+---
+<Base
+  title="Manna, The Durango Soup Kitchen: anyone who needs food is welcome"
+  description="Free meals at Manna's take-out window, Monday to Friday, 9am to 1pm, at 1100 Avenida Del Sol in Durango, Colorado. Anyone who needs food is welcome."
+  canonicalPath="/"
+>
+  <section class="hero">
+    <figure class="hero__photo">
+      <Photo name="takeout-window-handoff" eager position="50% 42%"
+        alt="At Manna's take-out window, a volunteer in an apron hands a to-go box of food to a smiling woman, with a man waiting behind her." />
+    </figure>
+    <div class="hero__band">
+      <div class="wrap grid">
+        <h1 class="hero__title">{home.hero.title}</h1>
+        <p class="menu-row menu-row--hero">
+          <a class="menu-row__item" href="/take-out-meals/">{home.hero.rowItem}</a>
+          <span class="leader" aria-hidden="true"></span>
+          <span class="menu-row__price">{home.hero.rowPrice}</span>
+        </p>
+        <p class="hero__where">
+          <a href={site.links.maps}>{site.shortAddress}</a>
+          <a href={site.phoneHref}>{site.phone}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="field field--deep" aria-labelledby="menu-title">
+    <div class="wrap grid">
+      <h2 id="menu-title" class="section-title">{home.menuTitle}</h2>
+      <MenuList items={[
+        { item: 'Take-Out Window', href: '/take-out-meals/', price: 'no cost', when: site.hours.takeOut },
+        { item: 'Community Fridge', href: '/take-out-meals/', price: 'no cost', when: site.hours.fridge },
+        { item: 'Food Market', href: '/resource-center/#food-market', price: 'no cost', when: site.hours.resourceCenter },
+        { item: 'Resource Center', href: '/resource-center/', price: 'barrier-free', when: site.hours.resourceCenter },
+        { item: 'Culinary Program', href: '/culinary-program/', price: 'free', when: 'A free 5-week job skills training program' },
+      ]} />
+      <p class="field__actions">
+        <a class="btn btn--orange" href="/take-out-meals/">Take-Out Meals</a>
+        <a class="link" href="/community-kitchen/">Community Kitchen</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="field field--cream" aria-labelledby="help-title">
+    <div class="wrap grid">
+      <figure class="split__photo">
+        <Photo name="resource-desk-help" sizes="(max-width: 860px) 100vw, 56vw"
+          alt="At the Resource Center front desk, a staff member and a woman with a shopping cart go over a form together." />
+      </figure>
+      <div class="split__copy">
+        <h2 id="help-title" class="section-title section-title--crimson">{home.help.title}</h2>
+        <p class="lead">{home.help.lead}</p>
+        <p>{home.help.body}</p>
+        <p class="field__actions">
+          <a class="btn btn--crimson" href="/resource-center/">Resource Center</a>
+          <a class="link" href="/housing/">Housing</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="field field--olive" aria-labelledby="garden-title">
+    <div class="wrap grid">
+      <figure class="wide__photo">
+        <Photo name="greenhouse-tomatoes" sizes="(max-width: 1360px) 100vw, 1296px"
+          alt="A volunteer reaches up into tall tomato vines in Manna's greenhouse." />
+      </figure>
+      <h2 id="garden-title" class="section-title garden__title">{home.garden.title}</h2>
+      <div class="garden__copy">
+        <p class="lead">{home.garden.lead}</p>
+        <p class="field__actions"><a class="link" href="/garden/">Manna’s Garden</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="field field--orange" aria-labelledby="give-title">
+    <div class="wrap grid">
+      <h2 id="give-title" class="section-title section-title--deep">{home.give.title}</h2>
+      <ul class="gifts" role="list">
+        {gifts.gifts.filter((g) => g.home).map((g) => (
+          <li class="gift"><span class="gift__amount">{g.amount}</span><span class="leader leader--draw" aria-hidden="true"></span><span class="gift__does">{g.does}</span></li>
+        ))}
+      </ul>
+      <p class="field__actions">
+        <a class="btn btn--deep" href="/donate/">Donate</a>
+        <a class="link" href={site.links.wishlist}>Amazon Wishlist</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="field field--cream" aria-labelledby="volunteer-title">
+    <div class="wrap grid">
+      <div class="split__copy split__copy--first">
+        <h2 id="volunteer-title" class="section-title section-title--crimson">{home.volunteer.title}</h2>
+        <p class="lead">{home.volunteer.lead}</p>
+        <p>{home.volunteer.note}</p>
+        <p class="field__actions">
+          <a class="btn btn--crimson" href="/volunteer/">Volunteer</a>
+          <a class="link" href="/our-story/">Our Story</a>
+        </p>
+      </div>
+      <figure class="split__photo split__photo--right">
+        <Photo name="market-holiday-volunteers" sizes="(max-width: 860px) 100vw, 56vw"
+          alt="Staff and volunteers work side by side in the Food Market, packing and handing out food." />
+      </figure>
+    </div>
+  </section>
+
+  <section class="field field--white home-news" aria-label="News and events">
+    <div class="wrap grid">
+      {lead && <div class="home-news__lead" data-until={lead.until || undefined}>
+        <h2 id="news-title" class="section-title section-title--crimson">{lead.title}</h2>
+        <p>{lead.body}</p>
+        <p class="field__actions"><a class="link" href={lead.href}>{lead.linkLabel}</a></p>
+      </div>}
+      <div class="home-news__events">
+        <h2 class="home-news__label">Events</h2>
+        <MenuList items={upcoming} light small stack />
+        <p class="field__actions"><a class="link" href="/events/">Upcoming Events Calendar</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .home-news__lead { grid-column: 1 / span 6; }
+  .home-news__lead > * + * { margin-top: 18px; }
+  .home-news__events { grid-column: 8 / span 5; }
+  .home-news__label { font: 700 clamp(2rem, 1.2rem + 2.6vw, 3.6rem)/1.05 var(--display); color: var(--crimson); }
+  .home-news__events .menu { margin-top: 20px; }
+  @media (max-width: 960px) {
+    .home-news__lead, .home-news__events { grid-column: 1 / -1; }
+    .home-news__events { margin-top: 56px; }
+  }
+</style>

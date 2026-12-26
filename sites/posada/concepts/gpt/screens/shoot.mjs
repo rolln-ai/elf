@@ -8,7 +8,8 @@ const browser = await chromium.launch()
 const save = async (page, name, fullPage = false) => {
   const png = await page.screenshot({ fullPage, timeout: 15000 })
   const path = fileURLToPath(new URL(name + '.png', import.meta.url))
-  await sharp(png).png({ palette: true, colours: 256, effort: 6, dither: .5 }).toFile(path)
+  const options = fullPage ? { palette: true, colours: 256, effort: 6, dither: .5 } : { compressionLevel: 9 }
+  await sharp(png).png(options).toFile(path)
 }
 const settle = page => page.evaluate(() => new Promise(resolve =>
   requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
@@ -40,6 +41,10 @@ try {
       }
     })
     console.log(width, height, data)
+    assert.equal(await page.locator('h1').count(), 1)
+    assert.equal(await page.locator('img:not([alt])').count(), 0)
+    assert.equal(await page.locator('h1').evaluate(h1 => h1.textContent.trim().replace(/\s+/g, ' ')),
+      'Posada supports young adults and families experiencing homelessness or housing instability in Pueblo.')
     assert.equal(data.width, width)
     assert.deepEqual(data.shortTargets, [])
     for (const href of ['tel:7195458776', 'https://www.coloradogives.org/organization/Posada', 'https://www.posadapueblo.org/get-involved']) {

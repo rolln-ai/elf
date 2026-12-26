@@ -19,12 +19,13 @@ const OUT = join(HERE, 'dist');
 const BRANCH = process.env.DAY_BRANCH || 't3/day-26-posada';
 
 const ROSTER = [
-  { key: 'round2', model: 'Round 2, Claude Opus 5.6' },
+  { key: 'alongside', model: 'Fable\'s concept, extended' },
   { key: 'opus', model: 'Claude Opus 5.6' },
   { key: 'fable', model: 'Claude Fable 5.2' },
   { key: 'gpt', model: 'GPT-6.3 Astra' },
   { key: 'gemini', model: 'Gemini 4 Neon' },
   { key: 'muse', model: 'Muse Wonder Full 1.0' },
+  { key: 'round2', model: 'Round 2, Claude Opus 5.6' },
 ];
 const NOTES = existsSync(join(HERE, 'notes.json')) ? JSON.parse(await readFile(join(HERE, 'notes.json'), 'utf8')) : {};
 const MISSING = existsSync(join(HERE, 'missing.json')) ? JSON.parse(await readFile(join(HERE, 'missing.json'), 'utf8')) : {};
@@ -146,7 +147,7 @@ const html = `<!doctype html>
 <header>
   <p class="kicker">Elf Days, Day 26, December 26, 2026</p>
   <h1>Posada of Pueblo: homepage concepts</h1>
-  <p>Round 2 comes first. It was built after Haydn's review, around what a visitor needs to do and how to do it there. The round 1 concepts below it each came from a different AI model working from the same brief. All are working prototypes of the homepage only.</p>
+  <p>The current direction comes first: Fable's concept, extended with a clearer structure after Haydn's review. Below it are the round 1 concepts, each from a different AI model working from the same brief, and a round 2 idea that was set aside. All are working prototypes of the homepage only.</p>
   ${(NOTES.intro || []).map((p) => `<p>${p}</p>`).join('\n  ')}
   <p>Live site today: <a href="https://www.posadapueblo.org/">posadapueblo.org</a>. Brief: <a href="https://github.com/rolln-ai/elf/blob/${BRANCH}/sites/posada/docs/brief.md">sites/posada/docs/brief.md</a>.</p>
   <div class="before">

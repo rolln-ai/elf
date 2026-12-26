@@ -7,6 +7,7 @@ All files in `photos/` are Posada's own photographs, downloaded at the largest s
 - **Many of the people in the fair photos may be Posada's guests.** The Take Care Fair is a free event for anyone, including people without housing. Don't caption anyone as unhoused, a client, a resident, a volunteer, or staff unless the shirt or the scene says so plainly, and never put text over a face.
 - **The dove release is a memorial.** The fair's flyer lists a "Memorial service for unhoused Population," and the signs held at the rail in `fair-dove-release-crowd.jpg` carry the names of people being remembered. Use these two photos with dignity: no playful motion on them, no crop that makes a name on a sign legible and large, and no doves as a decorative motif elsewhere.
 - **Children** (`fair-girl-face-paint.jpg`, `event-toddler-snow-cone.jpg`, `family-winter-coats-subaru.jpg`): fine to show as Posada did, never as a cutout, a sticker, or a mascot.
+- **Names on the sign in `family-winter-coats-subaru.jpg`:** children's handwritten first names are legible. Use the smoothed version (`concepts/alongside/assets/family-winter-coats-*.webp`), never the original.
 - **`graduate-2026.jpg`** shows a young woman in a cap and gown on Posada's Programs page. Posada doesn't say who she is or how she's connected; don't caption her story.
 - **`mural-room-haircut.jpg`** shows a haircut in a room with the butterfly mural. Posada doesn't name the building.
 

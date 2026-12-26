@@ -1,0 +1,29 @@
+{
+  "name": "posada-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.2",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/redirects.mjs && node scripts/contrast.mjs && astro build && node scripts/finalize-output.mjs && node scripts/copy-check.mjs && node scripts/check-destinations.mjs",
+    "preview": "astro preview",
+    "photos": "node scripts/photos.mjs",
+    "og": "node scripts/og.mjs",
+    "check:redirects": "node scripts/check-redirects.mjs",
+    "check:browser": "node scripts/check-browser.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.6",
+    "@astrojs/vercel": "11.0.22",
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "@vercel/routing-utils": "6.6.2",
+    "axe-core": "4.14.1",
+    "sharp": "0.35.6"
+  }
+}

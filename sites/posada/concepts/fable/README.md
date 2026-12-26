@@ -83,7 +83,7 @@ All from `sites/posada/docs/photos/`, cropped by `tools/photos.mjs`. Every crop 
 
 | File | Where | Note |
 | --- | --- | --- |
-| `family-winter-coats-subaru.jpg` | first screen | Assigned lead. Cropped to 8:5, hats to boots. Captioned with Posada's event name only. |
+| `family-winter-coats.jpg` | first screen | Assigned lead. Cropped to 8:5, hats to boots. Captioned with Posada's event name only. |
 | `patio-adirondack-chairs.jpg` | beside the programs | A row of chairs. From Posada's Programs page. No property named. |
 | `fair-grill-crew.jpg`, `fair-haircut-sangre-tent.jpg`, `fair-haircut-under-trees.jpg` | Community Events lineup | No captions, and no roles in the alt text. |
 | `rio-sacramento-apartments.jpg`, `castle-royal-units.jpg`, `sunset-senior-lawn-gazebo.jpg` | Our Communities lineup | Captioned with the three names Posada gives. |

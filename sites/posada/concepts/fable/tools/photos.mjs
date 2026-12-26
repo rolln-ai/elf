@@ -15,7 +15,7 @@ const out = path.resolve(here, '../assets');
 // left, top, width, and height are in source pixels. widths are the output widths.
 const jobs = [
   // Lead photo: the family of seven, hats to boots, 8:5.
-  { file: 'family-winter-coats-subaru.jpg', name: 'family-winter-coats', crop: [0, 110, 2400, 1500], widths: [2000, 1000], q: 74 },
+  { file: 'family-winter-coats.jpg', name: 'family-winter-coats', crop: [0, 110, 2400, 1500], widths: [2000, 1000], q: 74 },
   // The fair lineup: 6, 3, and 3 columns at one height (6:5, 3:5, 3:5).
   { file: 'fair-grill-crew.jpg', name: 'fair-grill-crew', crop: [0, 0, 1920, 1600], widths: [1200, 700], q: 72 },
   { file: 'fair-haircut-sangre-tent.jpg', name: 'fair-haircut-tent', crop: [0, 0, 1440, 2400], widths: [720], q: 72 },

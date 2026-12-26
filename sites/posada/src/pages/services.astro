@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import Sec from '../components/Sec.astro';
+import site from '../content/site.json';
+
+const services = [
+  { id: 'case-management', name: 'Comprehensive Case Management', intro: 'Clients work one-on-one with a dedicated case manager who helps them:', items: ['Set achievable goals', 'Access public benefits and services', 'Secure identification and documentation', 'Overcome barriers to housing and stability'], end: 'Our case managers provide consistent support and accountability while empowering clients to move forward at their own pace.' },
+  { id: 'housing-navigation', name: 'Housing Navigation', intro: 'Posada helps clients secure safe, affordable housing and helps prevent homelessness through:', items: ['Security deposit assistance, supported by grant funding, for households that meet eligibility requirements', 'Rental arrears grants for households that meet eligibility requirements', 'Navigation of the complex journey back to stable housing'], end: 'Our goal is to ensure every transition into housing happens with dignity and confidence.' },
+  { id: 'employment', name: 'Employment & Education Support', intro: 'We connect clients to opportunities that support long-term financial stability, including:', items: ['Workforce and employment resources', 'Job training and skill-building programs', 'GED and continuing education referrals'], end: 'Building income stability is a key step toward long-term housing success.' },
+  { id: 'basic-needs', name: 'Access to Basic Needs', intro: 'Stability begins with meeting essential needs. Posada provides or connects clients to:', items: ['Food resources', 'Hygiene supplies', 'Clothing', 'Referrals for medical and behavioral health care'], end: 'We work to ensure no one is left without the basics they need to move forward.' },
+  { id: 'community-resources', name: 'Community Resource Connections', intro: 'Posada partners with organizations throughout Pueblo County to connect clients with:', items: ['Healthcare providers', 'Veterans services', 'Behavioral health care', 'Family supports', 'Education and community-based resources'], end: 'We help clients navigate systems so they don’t have to do it alone.' },
+  { id: 'advocacy', name: 'Advocacy & Guidance', intro: 'Our team stands beside clients as they navigate complex systems, advocating for their needs in:', items: ['Housing programs', 'Schools and education settings', 'Employment environments', 'Healthcare and benefit systems'], end: '' },
+];
+---
+<Base title="Our Services" description="Case management, housing navigation, employment and education support, basic needs, community resources, and advocacy for people experiencing homelessness in Pueblo.">
+  <Head title="Our Services" lead="We meet individuals and families experiencing homelessness where they are, offering guidance, resources, and advocacy so every person has a real path toward stability, independence, and hope." photo="fair-signup-table-shower-trailer" alt="People in blue shirts help someone sign up at a table in the park, beside a mobile shower trailer." position="50% 40%" field="green" caption="Petra McCulley Memorial Take Care Fair and Picnic">
+    <a class="btn btn--big" href={site.phoneHref}>Call {site.phone}</a>
+    <p><a class="link" href="/contact/?topic=housing-support#message">Send a message</a></p>
+  </Head>
+
+  <Sec id="alone" title="You Don’t Have to Navigate This Alone" field="green" under>
+    <p class="statement">Whether you’re seeking housing stability, employment support, or access to essential services, <em>Posada is here to help.</em></p>
+    <a class="btn btn--big" href={site.phoneHref}>Call {site.phone}</a>
+    <p class="note">{site.hours}</p>
+  </Sec>
+
+  <div class="wrap services">
+    <div class="entries">
+      {services.map((s) => (
+        <section class="entry" id={s.id} aria-labelledby={`${s.id}-h`}>
+          <div class="entry__name"><h2 id={`${s.id}-h`}>{s.name}</h2></div>
+          <div class="entry__text">
+            <p>{s.intro}</p>
+            <ul class="list">{s.items.map((i) => <li>{i}</li>)}</ul>
+            {s.end && <p>{s.end}</p>}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>

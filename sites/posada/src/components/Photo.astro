@@ -1,0 +1,34 @@
+---
+// One of Posada's own photos from public/photos/, served as 900 px and 1600 px WebP.
+// Photo names are the file names in docs/photos/ without ".jpg" (see docs/photos.md).
+import sizes from '../content/photo-sizes.json';
+
+interface Props {
+  name: string;
+  alt: string;
+  sizes?: string;
+  eager?: boolean;
+  position?: string;
+  class?: string;
+}
+
+const { name, alt, sizes: sizesAttr = '100vw', eager = false, position, class: className } = Astro.props;
+const meta = (sizes as Record<string, { width: number; height: number }>)[name];
+if (!meta) throw new Error(`Photo "${name}" is not in src/content/photo-sizes.json. Run pnpm photos.`);
+const w = Math.min(1600, meta.width);
+const h = Math.round((meta.height / meta.width) * w);
+const small = Math.min(900, meta.width);
+---
+<img
+  class={className}
+  src={`/photos/${name}-1600.webp`}
+  srcset={`/photos/${name}-900.webp ${small}w, /photos/${name}-1600.webp ${w}w`}
+  sizes={sizesAttr}
+  width={w}
+  height={h}
+  alt={alt}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : undefined}
+  decoding={eager ? 'sync' : 'async'}
+  style={position ? `object-position: ${position}` : undefined}
+/>

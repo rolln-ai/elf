@@ -1,0 +1,130 @@
+---
+import site from '../content/site.json';
+import '../styles/posada.css';
+import '../styles/drawings-2.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  noCanonical?: boolean;
+  noindex?: boolean;
+}
+
+const { title, description, canonicalPath, noCanonical = false, noindex = false } = Astro.props;
+const isIndexable = process.env.INDEXABLE === '1';
+const origin = (process.env.SITE_URL || 'https://posada.elf.rolln.ai').replace(/\/$/, '');
+const current = Astro.url.pathname;
+const canonical = `${origin}${canonicalPath ?? current}`;
+const ogImage = `${origin}/og.jpg`;
+const ogAlt = 'A family of seven in new winter coats and hats beside the words: We walk alongside individuals and families across Pueblo County. Posada, 501 Belmont Ave, Pueblo, Colorado, 719-545-8776.';
+const fullTitle = title.includes('Posada') ? title : `${title} | Posada`;
+const here = (href: string) => (current === href ? 'page' : undefined);
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  nonprofitStatus: 'Nonprofit501c3',
+  name: 'Posada',
+  alternateName: 'Posada of Pueblo',
+  url: origin,
+  telephone: '+1-719-545-8776',
+  foundingDate: '1987-02',
+  areaServed: 'Pueblo County, Colorado',
+  address: { '@type': 'PostalAddress', streetAddress: site.street, addressLocality: 'Pueblo', addressRegion: 'CO', postalCode: '81004', addressCountry: 'US' },
+  sameAs: [site.links.facebook],
+};
+const safeJsonLd = JSON.stringify(orgSchema).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
+
+// The first five stand in the header on wide screens. Phones and tablets get all of them in the menu.
+const nav = [['Get Help', '/get-help/'], ['Housing', '/housing/'], ['Volunteer', '/get-involved/'], ['Events', '/events/'], ['About Us', '/about-us/']];
+const more = [['Programs', '/programs/'], ['Services', '/services/'], ['Our Team', '/our-team/'], ['Annual Reports', '/annual-reports/'], ['Contact', '/contact/']];
+const footer = [
+  { label: 'Get Help', links: [['Get Help', '/get-help/'], ['Programs', '/programs/'], ['Services', '/services/'], ['Housing', '/housing/']] },
+  { label: 'Get Involved', links: [['Donate', '/donate/'], ['Volunteer', '/get-involved/'], ['Events', '/events/']] },
+  { label: 'About Posada', links: [['About Us', '/about-us/'], ['Our Team', '/our-team/'], ['Annual Reports', '/annual-reports/'], ['Privacy Policy', '/privacy-policy/']] },
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {(!isIndexable || noindex) && <meta name="robots" content="noindex, nofollow">}
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}>
+  {!noCanonical && <link rel="canonical" href={canonical}>}
+  <meta name="theme-color" content="#FAF3E9">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Posada">
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={description}>
+  {!noCanonical && <meta property="og:url" content={canonical}>}
+  <meta property="og:image" content={ogImage}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content={ogAlt}>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={fullTitle}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={ogImage}>
+  <meta name="twitter:image:alt" content={ogAlt}>
+  <link rel="preload" href="/fonts/dm-serif-display-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/red-hat-text-var.woff2" as="font" type="font/woff2" crossorigin>
+  <slot name="head" />
+  <noscript><style>.menu-btn { display: none !important; }</style></noscript>
+  <script is:inline type="application/ld+json" set:html={safeJsonLd} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="masthead" id="masthead">
+    <div class="wrap masthead__row">
+      <a class="logo" href="/"><img src="/images/logo.png" width="640" height="138" alt="Posada home"></a>
+      <nav class="sitenav" id="site-nav" aria-label="Main">
+        {nav.map(([label, href]) => <a href={href} aria-current={here(href)}>{label}</a>)}
+        {more.map(([label, href]) => <a class="menu-only" href={href} aria-current={here(href)}>{label}</a>)}
+        <a class="menu-call" href={site.phoneHref}>Call {site.phone}</a>
+      </nav>
+      <a class="call" href={site.phoneHref}><span>Call </span>{site.phone}</a>
+      <a class="btn" href="/donate/" aria-current={here('/donate/')}>Donate</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="footer__id">
+          <a href={site.phoneHref} class="tel">{site.phone}</a>
+          <p>{site.hours}<br>{site.street}, {site.city}</p>
+          <p class="footer__more"><a href="/contact/">Contact Posada</a> <a href={site.links.facebook}>Facebook</a></p>
+        </div>
+        <nav class="footer__nav" aria-label="All pages">
+          {footer.map((group) => (
+            <div>
+              <h2>{group.label}</h2>
+              <ul>{group.links.map(([label, href]) => <li><a href={href} aria-current={here(href)}>{label}</a></li>)}</ul>
+            </div>
+          ))}
+        </nav>
+      </div>
+      <div class="footer__legal">
+        <p>Posada of Pueblo is a registered 501(c)(3) nonprofit organization.</p>
+        {!isIndexable && (
+          <p>
+            About this preview: this is a volunteer-built rebuild of Posada’s website, not their official site (<a href={site.links.officialSite}>posadapueblo.org</a>). The code is open source on <a href={site.demoNote.repoUrl}>GitHub</a>, and I’m happy to help refine it at <a href={`mailto:${site.demoNote.email}`}>{site.demoNote.email}</a>. <a href={site.demoNote.hubUrl}>See the other Colorado nonprofit sites in this series.</a>
+          </p>
+        )}
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline src="/js/site.js" defer></script>
+</body>
+</html>

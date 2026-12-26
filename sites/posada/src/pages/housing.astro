@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import Sec from '../components/Sec.astro';
+import Photo from '../components/Photo.astro';
+import DrawShade from '../components/DrawShade.astro';
+import site from '../content/site.json';
+import { communities } from '../content/communities.json';
+---
+<Base title="Housing" description="Posada owns and operates seven affordable housing communities in Pueblo County, each designed to provide a safe, stable, and dignified place to live.">
+  <Head title="Housing" lead="At Posada, housing is more than a place to live. It’s the foundation for safety, health, and opportunity.">
+    <a class="btn btn--big" href="/contact/?topic=an-apartment#message">Ask about an apartment</a>
+    <p><a class="link" href={site.phoneHref}>Call {site.phone}</a></p>
+    <DrawShade slot="art" />
+  </Head>
+
+  <section class="sec field--green" id="emergency" aria-labelledby="emergency-h">
+    <div class="wrap grid">
+      <div class="side"><h2 class="h2" id="emergency-h">Shelter & Supportive Housing</h2></div>
+      <ul class="rows">
+        <li><div><h3><a href="/programs/#elko">Elko Family Shelter</a></h3><p class="who">for families who have nowhere else to go</p></div><p>Safe, temporary shelter with private family rooms.</p></li>
+        <li><div><h3><a href="/programs/#norman">Norman House</a></h3><p class="who">for young adults ages 18–24</p></div><p>Transitional housing with supportive case management and reduced rent.</p></li>
+        <li><div><h3><a href="/programs/#supportive-housing">Permanent Supportive Housing</a></h3><p class="who">for individuals with disabilities and complex needs</p></div><p>Housing that lasts, with support that adapts as residents’ needs change.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="communities" aria-labelledby="communities-h">
+    <div class="wrap">
+      <h2 class="h2" id="communities-h">Our Communities</h2>
+      <p class="lead intro">Posada owns and operates affordable housing properties throughout Pueblo County, each designed to provide safe, stable, and dignified living environments.</p>
+      <div class="entries">
+        {communities.map((c) => (
+          <article class="entry" id={c.id}>
+            <div class="entry__name">
+              <h3>{c.name}</h3>
+              <p class="who">{c.short}</p>
+              {c.photo && <figure><Photo name={c.photo} alt={c.alt ?? ''} sizes="(min-width: 1280px) 440px, (min-width: 1000px) 36vw, (min-width: 600px) 50vw, 100vw" /></figure>}
+            </div>
+            <div class="entry__text">
+              {c.text.map((t) => <p>{t}</p>)}
+              {c.upgrades.length > 0 && <ul class="list">{c.upgrades.map((u) => <li>{u}</li>)}</ul>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Sec id="apartment" title="Need Housing Support?" field="green" lead="Whether you’re seeking housing stability, employment support, or access to essential services, Posada is here to help.">
+    <a slot="side" class="btn btn--big" href={site.phoneHref}>Call {site.phone}</a>
+    <p slot="side" class="note">{site.hours}</p>
+    <a slot="side" class="link" href="/contact/?topic=an-apartment#message">Ask about an apartment</a>
+    <p class="statement">Each community is maintained with a focus on <em>safety, energy efficiency,</em> and <span class="keep">long-term</span> sustainability.</p>
+  </Sec>
+</Base>

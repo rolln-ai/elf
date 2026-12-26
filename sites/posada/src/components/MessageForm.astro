@@ -1,0 +1,21 @@
+---
+import site from '../content/site.json';
+interface Props { labelledby: string }
+const { labelledby } = Astro.props;
+const preview = process.env.INDEXABLE !== '1';
+---
+<form class="main form" id="message" action="/api/message/" method="post" aria-labelledby={labelledby} data-preview={preview ? '' : undefined}>
+  <label for="topic">I’m writing about</label>
+  <select id="topic" name="topic">
+    {site.topics.map((t) => <option value={t.id}>{t.label}</option>)}
+  </select>
+  <div class="form__two">
+    <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="120" required></div>
+    <div><label for="reach">Phone or email</label><input id="reach" name="reach" maxlength="160" required></div>
+  </div>
+  <label for="note">Message</label>
+  <textarea id="note" name="note" rows="4" maxlength="4000"></textarea>
+  <div class="form__trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+  <button class="btn btn--big" type="submit">Send message</button>
+  <p class="note" role="status">{preview && 'Preview site: this form doesn’t send yet. To reach Posada now, call.'}</p>
+</form>

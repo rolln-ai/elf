@@ -1,0 +1,174 @@
+---
+import Base from '../layouts/Base.astro';
+import MessageForm from '../components/MessageForm.astro';
+import DrawShade from '../components/DrawShade.astro';
+import DrawWater from '../components/DrawWater.astro';
+import DrawCoffee from '../components/DrawCoffee.astro';
+import site from '../content/site.json';
+import { communities } from '../content/communities.json';
+import { events, intro as eventsIntro } from '../content/events.json';
+---
+<Base title="Posada | Pueblo, Colorado" description="Posada provides safe housing and person-centered services to the unhoused in Pueblo so they can heal, regain stability, and move toward long-term independence.">
+  <link slot="head" rel="preload" href="/fonts/dm-serif-display-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <h1 id="h1">
+        <span class="hero__lead">We walk alongside</span>
+        <span class="hero__rest"><em>individuals and families<svg class="underline" viewBox="0 0 440 28" aria-hidden="true" focusable="false">
+          <path d="M3 14C22 8 100 5 161 7C217 9 246 16 298 16C361 16 397 3 427 3C436 3 441 7 435 12L431 13C435 9 432 8 425 8C396 9 355 21 298 21C242 21 208 12 159 12C95 12 27 20 7 20C2 20-1 16 3 14Z"/>
+          <path d="M431 13Q433 11 433 9L437 9C438 17 399 23 365 24C357 24 355 22 363 21Q411 16 431 13Z"/>
+        </svg></em> across Pueblo County</span>
+      </h1>
+      <p class="hero__what">Posada provides safe housing and <span class="keep">person-centered</span> services to the unhoused in Pueblo.</p>
+      <ul class="paths" aria-label="Start here">
+        <li><h2>Need housing support?</h2><a class="btn" href={site.phoneHref}>Call {site.phone}</a></li>
+        <li><h2>Donate</h2><a class="btn" href={site.links.donate}>Give online</a></li>
+        <li><h2>Volunteer</h2><a class="btn" href="#message" data-topic="volunteering">Offer your time</a></li>
+      </ul>
+      <figure class="hero__photo">
+        <img src="/photos/family-winter-coats-2000.webp" srcset="/photos/family-winter-coats-1000.webp 1000w, /photos/family-winter-coats-2000.webp 2000w" sizes="(min-width: 1280px) 1200px, 100vw" width="2000" height="1167" fetchpriority="high" alt="A family of seven in new winter coats and hats stands together in a gym, beside a sign that reads Thank you Subaru.">
+        <figcaption class="caption">Winter Coat Giveaway (Operation Warm)</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec field--green sec--help" id="help" aria-labelledby="help-h">
+    <div class="wrap grid">
+      <div class="side">
+        <div class="side__stick">
+          <h2 class="h2" id="help-h">Get Help</h2>
+          <p>Posada supports young adults and families experiencing homelessness or housing instability in Pueblo.</p>
+          <a class="btn btn--big" href={site.phoneHref}>Call {site.phone}</a>
+          <p class="note">{site.hours}<br>{site.street}, {site.city}</p>
+          <a class="link" href="#message" data-topic="housing-support">Send a message</a>
+        </div>
+      </div>
+      <ul class="rows">
+        <li><div><h3><a href="/programs/#elko">Elko Family Shelter</a></h3><p class="who">for families who have nowhere else to go</p></div><p>Safe, temporary shelter with private family rooms designed to keep families together.</p></li>
+        <li><div><h3><a href="/programs/#norman">Norman House</a></h3><p class="who">for young adults ages 18–24</p></div><p>Transitional housing for up to seven residents, with supportive case management and reduced rent.</p></li>
+        <li><div><h3><a href="/programs/#rapid-rehousing">Rapid Rehousing</a></h3><p class="who">for individuals and families</p></div><p>Short-term assistance with deposits, rent, and move-in costs. Referrals come through the Coordinated Entry By-Name List.</p></li>
+        <li><div><h3><a href="/programs/#supportive-housing">Permanent Supportive Housing</a></h3><p class="who">for individuals with disabilities and complex needs</p></div><p>Housing that lasts, with support that adapts as residents’ needs change.</p></li>
+        <li><div><h3><a href="/services/#case-management">Case Management</a></h3><p class="who">one-on-one, at your own pace</p></div><p>Help to access public benefits, secure identification, and overcome barriers to housing.</p></li>
+        <li><div><h3><a href="/services/#housing-navigation">Deposits and Back Rent</a></h3><p class="who">for households that meet eligibility requirements</p></div><p>Security deposit assistance and rental arrears grants.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="housing" aria-labelledby="housing-h">
+    <div class="wrap grid">
+      <div class="side">
+        <div class="side__stick">
+          <h2 class="h2" id="housing-h">Our Communities</h2>
+          <div class="side__copy">
+            <p>Posada owns and operates seven affordable housing communities in Pueblo County.</p>
+            <a class="btn" href="#message" data-topic="an-apartment">Ask about an apartment</a>
+          </div>
+          <DrawShade />
+        </div>
+      </div>
+      <ul class="rows rows--tight">
+        {communities.map((c) => <li><h3><a href={`/housing/#${c.id}`}>{c.name}</a></h3><p>{c.short}</p></li>)}
+      </ul>
+    </div>
+    <div class="wrap">
+      <div class="lineup lineup--homes">
+        <img src="/photos/rio-sacramento-833.webp" width="833" height="633" loading="lazy" alt="Rio Sacramento: tan two-story apartments under autumn trees, with a playground at left.">
+        <img src="/photos/castle-royal-500.webp" width="500" height="633" loading="lazy" alt="Castle Royal: two-story units behind a large tree.">
+        <img src="/photos/sunset-senior-666.webp" width="666" height="633" loading="lazy" alt="Sunset Senior Housing: a green lawn and a gazebo in the courtyard.">
+      </div>
+      <p class="caption">Rio Sacramento, Castle Royal, and Sunset Senior Housing</p>
+    </div>
+  </section>
+
+  <section class="sec field--rust" id="donate" aria-labelledby="donate-h">
+    <div class="wrap grid">
+      <div class="side">
+        <h2 class="h2" id="donate-h">Donate</h2>
+        <p>Your donation helps provide safe housing, case management, daily necessities, and long-term stability.</p>
+        <a class="btn btn--big" href={site.links.donate}>Give on Colorado Gives</a>
+        <img class="side__photo" src="/photos/clothing-room-1200.webp" srcset="/photos/clothing-room-700.webp 700w, /photos/clothing-room-1200.webp 1200w" sizes="(min-width: 1280px) 486px, (min-width: 1000px) 40vw, 100vw" width="1200" height="1200" loading="lazy" alt="Two smiling women stand behind tables of donated clothing, with a Posada banner in front.">
+      </div>
+      <div class="main">
+        <p class="statement">In 2025, Posada sheltered <em>40 families.</em> Of those 138 people, <em>84 were children.</em></p>
+        <ul class="rows rows--stack">
+          <li>
+            <h3><a href="/donate/#tax-credit">Claim the Tax Credit</a></h3>
+            <p>Donations of $100 or more may be eligible for Colorado’s Homeless Contribution Tax Credit (HCTC), equal to 25 percent of your contribution.</p>
+          </li>
+          <li>
+            <h3><a href="/donate/#items">Give Items</a></h3>
+            <p>Cleaning supplies, household items, personal care items, and pantry items meet immediate needs for families and young adults.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="volunteer" aria-labelledby="volunteer-h">
+    <div class="wrap grid">
+      <div class="side">
+        <h2 class="h2" id="volunteer-h">Volunteer</h2>
+        <div class="side__copy">
+          <p>We welcome individuals and groups who can help with any of these.</p>
+          <a class="btn" href="#message" data-topic="volunteering">Offer your time</a>
+        </div>
+        <DrawWater />
+      </div>
+      <ul class="rows rows--names">
+        <li><h3>Maintenance and repair</h3></li>
+        <li><h3>Landscaping and property care</h3></li>
+        <li><h3>Support for special projects</h3></li>
+        <li><h3><a href="/get-involved/#adopt-a-room">Adopting a room at the Elko Family Shelter</a></h3><p>Your group helps create a clean, welcoming, and dignified space for families in need of shelter.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sec--events" id="events" aria-labelledby="events-h">
+    <div class="wrap">
+      <div class="lineup lineup--fair">
+        <img src="/photos/fair-grill-crew-1200.webp" srcset="/photos/fair-grill-crew-700.webp 700w, /photos/fair-grill-crew-1200.webp 1200w" sizes="(min-width: 1280px) 600px, (min-width: 600px) 50vw, 100vw" width="1200" height="1000" loading="lazy" alt="A grill crew in red and black shirts slices and cooks side by side at a flat-top grill in the park.">
+        <img src="/photos/fair-haircut-tent-720.webp" width="720" height="1200" loading="lazy" alt="A barber trims a man’s beard under a tent at the fair.">
+        <img src="/photos/fair-haircut-trees-720.webp" width="720" height="1200" loading="lazy" alt="A woman in a green cap gives a haircut under the trees.">
+      </div>
+      <p class="caption">Petra McCulley Memorial Take Care Fair and Picnic</p>
+    </div>
+    <div class="wrap grid">
+      <div class="side">
+        <h2 class="h2" id="events-h">Community Events</h2>
+        <p>{eventsIntro}</p>
+        <a class="btn btn--outline" href={site.links.facebook}>Follow Posada on Facebook</a>
+      </div>
+      <ul class="rows rows--tight">
+        {events.map((e) => <li><h3><a href={`/events/#${e.id}`}>{e.homeName}</a></h3><p>{e.short}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec field--green" id="about" aria-labelledby="about-h">
+    <div class="wrap grid">
+      <div class="side">
+        <h2 class="h2" id="about-h">About Us</h2>
+        <p>Posada was incorporated in February 1987 to address homelessness in Pueblo County, Colorado.</p>
+        <a class="btn" href="/our-team/">Meet the team</a>
+      </div>
+      <div class="main">
+        <p class="statement">We believe <em>everyone</em> deserves secure shelter, nourishment, stability, and the opportunity to rebuild.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="contact" aria-labelledby="contact-h">
+    <div class="wrap grid">
+      <div class="side">
+        <h2 class="h2" id="contact-h">Contact Posada</h2>
+        <div class="side__copy">
+          <p>Call <a class="tel" href={site.phoneHref}>{site.phone}</a>, {site.hours}, or send a message.</p>
+          <p>{site.street}<br>{site.city}</p>
+        </div>
+        <DrawCoffee />
+      </div>
+      <MessageForm labelledby="contact-h" />
+    </div>
+  </section>
+</Base>

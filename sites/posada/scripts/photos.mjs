@@ -1,0 +1,34 @@
+#!/usr/bin/env node
+// Turn Posada's curated photos (docs/photos/*.jpg) into 900 px and 1600 px WebP files in public/photos/.
+import fs from 'node:fs';
+import path from 'node:path';
+import sharp from 'sharp';
+
+const src = 'docs/photos';
+const out = 'public/photos';
+fs.mkdirSync(out, { recursive: true });
+// Only the photos the pages use. The home page's own crops (public/photos/*-<width>.webp) were made for its lineups.
+const used = [
+  'fair-pointing-the-way', 'elko-cottage-porch', 'renovated-kitchen', 'patio-adirondack-chairs', 'patio-garden-umbrella',
+  'mural-butterflies-wall', 'shared-living-room', 'rio-sacramento-apartments', 'brick-fourplex', 'castle-royal-units',
+  'sunset-senior-lawn-gazebo', 'apartments-gated-trees', 'stand-down-clothing-room', 'fair-smiling-pair',
+  'fair-haircut-kids-table', 'fair-signup-table-shower-trailer', 'fair-haircut-young-barber', 'fair-grill-apron', 'staff-group-holding-bowls',
+];
+// One photo carries a dark edge from the original files. Trim it: [left, top, right, bottom] in pixels.
+const trim = { 'staff-group-holding-bowls': [12, 0, 16, 0] };
+const sizes = {};
+for (const f of used.map((n) => `${n}.jpg`)) {
+  const name = f.replace(/\.jpg$/, '');
+  const full = await sharp(path.join(src, f)).metadata();
+  const [l, t, r, b] = trim[name] ?? [0, 0, 0, 0];
+  const meta = { width: full.width - l - r, height: full.height - t - b };
+  for (const w of [900, 1600]) {
+    const target = path.join(out, `${name}-${w}.webp`);
+    if (!fs.existsSync(target)) {
+      await sharp(path.join(src, f)).extract({ left: l, top: t, width: meta.width, height: meta.height }).resize({ width: Math.min(w, meta.width) }).webp({ quality: 74 }).toFile(target);
+    }
+  }
+  sizes[name] = { width: meta.width, height: meta.height };
+}
+fs.writeFileSync('src/content/photo-sizes.json', JSON.stringify(sizes, null, 2) + '\n');
+console.log(`photos: ${Object.keys(sizes).length} photos in ${out}`);

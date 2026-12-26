@@ -6,8 +6,8 @@ All files in `photos/` are Posada's own photographs, downloaded at the largest s
 
 - **Many of the people in the fair photos may be Posada's guests.** The Take Care Fair is a free event for anyone, including people without housing. Don't caption anyone as unhoused, a client, a resident, a volunteer, or staff unless the shirt or the scene says so plainly, and never put text over a face.
 - **The dove release is a memorial.** The fair's flyer lists a "Memorial service for unhoused Population," and the signs held at the rail in `fair-dove-release-crowd.jpg` carry the names of people being remembered. Use these two photos with dignity: no playful motion on them, no crop that makes a name on a sign legible and large, and no doves as a decorative motif elsewhere.
-- **Children** (`fair-girl-face-paint.jpg`, `event-toddler-snow-cone.jpg`, `family-winter-coats-subaru.jpg`): fine to show as Posada did, never as a cutout, a sticker, or a mascot.
-- **Names on the sign in `family-winter-coats-subaru.jpg`:** children's handwritten first names are legible. Use the smoothed version (`concepts/alongside/assets/family-winter-coats-*.webp`), never the original.
+- **Children** (`fair-girl-face-paint.jpg`, `event-toddler-snow-cone.jpg`, `family-winter-coats.jpg`): fine to show as Posada did, never as a cutout, a sticker, or a mascot.
+- **Names on the sign in `family-winter-coats.jpg`:** the original has children's handwritten first names on the sign. This copy has them smoothed out, and the original is not in this folder. Never use the original.
 - **`graduate-2026.jpg`** shows a young woman in a cap and gown on Posada's Programs page. Posada doesn't say who she is or how she's connected; don't caption her story.
 - **`mural-room-haircut.jpg`** shows a haircut in a room with the butterfly mural. Posada doesn't name the building.
 
@@ -41,7 +41,7 @@ The red shirts read "Picnic and Take Care Fair." These photos appear on /service
 
 | File | Size | What it shows | Full-bleed? |
 | --- | --- | --- | --- |
-| `family-winter-coats-subaru.jpg` | 2400×1800 | A family of seven in new winter coats beside a "Thank you Subaru" sign (Operation Warm, per /services) | **Strong.** Smiling kids; the sign names the partner |
+| `family-winter-coats.jpg` | 2400×1800 | A family of seven in new winter coats beside a "Thank you Subaru" sign (Operation Warm, per /services) | **Strong.** Smiling kids; the sign names the partner |
 | `staff-group-holding-bowls.jpg` | 1388×1080 | Six women, several in Posada shirts, each holding a handmade bowl | Good; medium size |
 | `staff-group-black-shirts.jpg` | 1400×1154 | Six women in matching black shirts, posed in a waiting area | Medium |
 | `staff-group-evening-event.jpg` | 940×788 | Seven women with name tags at an evening event | Small |
@@ -63,6 +63,7 @@ The red shirts read "Picnic and Take Care Fair." These photos appear on /service
 | `brick-fourplex.jpg` | 1080×1080 | A two-story tan brick fourplex in winter | Unnamed |
 | `sunset-senior-lawn-gazebo.jpg` | 844×633 | A green lawn and gazebo inside the single-story Sunset Senior Housing courtyard | File name "sunset" |
 | `sunset-motel-sign.jpg` | 639×249 | The old "Sunset Motel / Vacancy" sign | Tiny; the motel that became Sunset Senior Housing. Not a motif. |
+| `elko-cottage-porch.jpg`, `elko-cottage-door.jpg`, `elko-cottages-yard.jpg` | 1800×2400 | The Elko Family Shelter's tan cottages with red trim, from the gallery on /programs | Portrait. Only the porch photo is on the site |
 | `renovated-kitchen.jpg` | 1800×2400 | A renovated unit kitchen: new cabinets, vinyl plank floor | Portrait |
 | `patio-adirondack-chairs.jpg` | 1800×2400 | A fenced patio with a row of wooden Adirondack chairs | Portrait |
 | `patio-garden-umbrella.jpg` | 929×809 | A small patio with potted plants, a table, and a red umbrella | Small |
@@ -83,3 +84,19 @@ The red shirts read "Picnic and Take Care Fair." These photos appear on /service
 - **Staff and board headshots** (18 on /our-team): not needed for a homepage concept. The full build should map each headshot to its name from the page's DOM order and use them on Our Team (the Day 25 lesson).
 - **Screenshots** on /housing, /services, and /about-us that are pictures of other images or text.
 - Four more phone shots of unit exteriors on /programs (two others are kept as `renovated-kitchen.jpg` and `patio-adirondack-chairs.jpg`).
+
+## Matched for the full site
+
+Building photos were matched to their communities from the cards on /housing, and the program photos from the two galleries on /programs:
+
+| Photo | Place |
+| --- | --- |
+| `apartments-gated-trees` | Villa Andrea |
+| `rio-sacramento-apartments` | Rio Sacramento |
+| `brick-fourplex` | Monterey Apartments |
+| `castle-royal-units`, `townhomes-two-story` | Castle Royal |
+| `sunset-senior-lawn-gazebo` | Sunset Senior Housing (Posada also shows it for Robert Myscofski, so that entry has no photo here) |
+| `elko-cottage-*`, `renovated-kitchen`, `patio-adirondack-chairs` | Elko Family Shelter |
+| `mural-*`, `shared-*`, `patio-garden-umbrella`, `graduate-2026` | Norman House |
+
+The 17 portraits in `public/images/people/` were matched to names from Posada's own team page.

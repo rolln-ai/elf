@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import Sec from '../components/Sec.astro';
+import DrawDoor from '../components/DrawDoor.astro';
+import site from '../content/site.json';
+---
+<Base title="Get Help" description="Posada supports young adults and families experiencing homelessness or housing instability in Pueblo. Call 719-545-8776, Monday to Friday, 9 a.m. to 1 p.m.">
+  <Head title="Get Help" lead="Posada supports young adults and families experiencing homelessness or housing instability in Pueblo." photo="fair-pointing-the-way" alt="A woman in a red shirt and cap points the way for two young men at an outdoor fair." position="50% 30%" field="green">
+    <a class="btn btn--big" href={site.phoneHref}>Call {site.phone}</a>
+    <p class="note">{site.hours}<br><a href={site.links.maps}>{site.street}, {site.city}</a></p>
+    <a class="link" href="/contact/?topic=housing-support#message">Send a message</a>
+  </Head>
+
+  <Sec id="path" title="A Path Toward Stability & Independence" field="green" under>
+    <ul class="rows">
+      <li><h3>Immediate Support</h3><p>Access shelter, food, safety, and essential resources.</p></li>
+      <li><h3>Stability Planning</h3><p>Work with compassionate case managers to build a personalized plan.</p></li>
+      <li><h3>Long-Term Housing</h3><p>Secure an affordable home with ongoing support to maintain independence.</p></li>
+    </ul>
+  </Sec>
+
+  <Sec id="programs" title="Programs" lead="Posada’s programs address immediate needs while building long-term pathways to stability.">
+    <a slot="side" class="btn" href="/programs/">View programs</a>
+    <DrawDoor slot="art" />
+    <ul class="rows">
+      <li><div><h3><a href="/programs/#elko">Elko Family Shelter</a></h3><p class="who">for families who have nowhere else to go</p></div><p>Safe, temporary shelter with private family rooms.</p></li>
+      <li><div><h3><a href="/programs/#norman">Norman House</a></h3><p class="who">for young adults ages 18–24</p></div><p>Transitional housing with supportive case management and reduced rent.</p></li>
+      <li><div><h3><a href="/programs/#rapid-rehousing">Rapid Rehousing</a></h3><p class="who">for individuals and families</p></div><p>Short-term assistance with deposits, rent, and move-in costs.</p></li>
+      <li><div><h3><a href="/programs/#supportive-housing">Permanent Supportive Housing</a></h3><p class="who">for individuals with disabilities and complex needs</p></div><p>Housing that lasts, with support that adapts as residents’ needs change.</p></li>
+    </ul>
+  </Sec>
+
+  <Sec id="services" title="Services" field="green" lead="We provide person-centered support: outreach, family services, benefits assistance, and referrals to community resources.">
+    <a slot="side" class="btn" href="/services/">View services</a>
+    <ul class="rows rows--tight">
+      <li><h3><a href="/services/#case-management">Case Management</a></h3><p>Work one-on-one with a dedicated case manager</p></li>
+      <li><h3><a href="/services/#housing-navigation">Housing Navigation</a></h3><p>Security deposit assistance and rental arrears grants</p></li>
+      <li><h3><a href="/services/#employment">Employment & Education</a></h3><p>Job training, GED, and continuing education referrals</p></li>
+      <li><h3><a href="/services/#basic-needs">Basic Needs</a></h3><p>Food, hygiene supplies, clothing, and health care referrals</p></li>
+      <li><h3><a href="/services/#community-resources">Community Resources</a></h3><p>Healthcare, veterans services, and family supports</p></li>
+      <li><h3><a href="/services/#advocacy">Advocacy & Guidance</a></h3><p>Our team stands beside clients as they navigate complex systems</p></li>
+    </ul>
+  </Sec>
+
+  <Sec id="questions" title="Frequently Asked Questions">
+    <ul class="rows rows--stack">
+      <li><h3>Who does Posada serve?</h3><p>Posada supports young adults and families experiencing homelessness or housing instability in Pueblo.</p></li>
+      <li><h3>Do you offer emergency shelter?</h3><p>Posada connects young adults (18–24) and families to emergency temporary shelter options and provides outreach services for those without safe housing.</p></li>
+      <li><h3>What types of housing programs are available?</h3><p>We support pathways to affordable housing, transitional programs, supportive housing, and long-term independent living.</p></li>
+      <li><h3>How can I support Posada’s mission?</h3><p><a href="/donate/">Donating</a>, <a href="/get-involved/">volunteering</a>, and community partnerships all help expand poverty-reducing, housing-focused solutions.</p></li>
+    </ul>
+  </Sec>
+</Base>

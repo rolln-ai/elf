@@ -1,0 +1,147 @@
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/((?!api/callback/?$).*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(.*\\.)?(elf\\.rolln\\.ai|vercel\\.app)"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/about-us",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/our-team",
+      "destination": "/our-team/",
+      "statusCode": 301
+    },
+    {
+      "source": "/copy-of-our-team{/}?",
+      "destination": "/annual-reports/",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate",
+      "destination": "/donate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/housing",
+      "destination": "/housing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/programs",
+      "destination": "/programs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services",
+      "destination": "/services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-involved",
+      "destination": "/get-involved/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-list{/}?",
+      "destination": "/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/_files/ugd/7b2a71_3b8b33111bd6407ea0ecb8e1c4a403fa.pdf{/}?",
+      "destination": "/annual-reports/",
+      "statusCode": 301
+    },
+    {
+      "source": "/_files/ugd/7b2a71_6f4814650d964e8eb780125f35d32eed.pdf{/}?",
+      "destination": "/annual-reports/",
+      "statusCode": 301
+    },
+    {
+      "source": "/_files/ugd/7b2a71_b4a4c24b3d4f494ab5bb28d1dfd9d150.pdf{/}?",
+      "destination": "/annual-reports/",
+      "statusCode": 301
+    },
+    {
+      "source": "/_files/ugd/7b2a71_cb204bbc17b64f4a89b1d0e204b9eedd.pdf{/}?",
+      "destination": "/annual-reports/",
+      "statusCode": 301
+    },
+    {
+      "source": "/_files/ugd/7b2a71_2bfbfec369ca430a9b7d8030dfc450aa.pdf{/}?",
+      "destination": "/annual-reports/",
+      "statusCode": 301
+    },
+    {
+      "source": "/_files/ugd/7b2a71_3182d6e837a949a7a6191791cfcc1ffa.pdf{/}?",
+      "destination": "/annual-reports/",
+      "statusCode": 301
+    }
+  ],
+  "gone": [
+    "/play-around"
+  ]
+}

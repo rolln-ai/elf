@@ -125,7 +125,7 @@ a:hover:not(.button, .brand), .volunteer, .number { text-decoration-line: underl
 /* The green follows the space between the raised wing and the crowd.
    The picture stays full width, with no scroll effects on the memorial. */
 .opening { --depth: min(15.6vw, 18.5rem); background: var(--cream) }
-h1 { background: var(--green); font-size: clamp(2rem, min(4.33vw, 7.4vh + .55vw), 5.1rem) }
+h1 { color: white; background: var(--green); font-size: clamp(2rem, min(4.33vw, 7.4vh + .55vw), 5.1rem) }
 .statement {
   grid-column: 1 / -1;
   text-align: center;
@@ -151,10 +151,10 @@ h1 { background: var(--green); font-size: clamp(2rem, min(4.33vw, 7.4vh + .55vw)
   position: relative;
   grid-column: 1 / -1;
   justify-self: end;
-  font-size: clamp(4rem, min(10.65vw, 15vh + 2.25vw), 12.9rem);
-  letter-spacing: -.055em;
+  font-size: clamp(4rem, min(10.25vw, 15vh + 2.25vw), 12.9rem);
+  letter-spacing: -.044em;
   line-height: .96;
-  padding-right: 3vw;
+  padding-right: 2vw;
 }
 .memorial { aspect-ratio: 1.65; object-fit: cover; object-position: center top }
 .credit {
@@ -208,8 +208,9 @@ details p { max-width: 54ch; padding: 0 1.4rem 1.55rem 0 }
 }
 .property figcaption {
   position: relative;
+  isolation: isolate;
   margin-top: -1.55em;
-  padding-top: .5em;
+  padding-top: .75em;
   font: italic 500 clamp(1.75rem, 3.35vw, 4rem)/1.1 var(--serif);
   letter-spacing: -.04em;
 }
@@ -219,9 +220,8 @@ details p { max-width: 54ch; padding: 0 1.4rem 1.55rem 0 }
   z-index: -1;
   inset: -.15em -2px -2px;
   background: var(--rust);
-  border-top-right-radius: 23% 100%;
+  clip-path: url("#caption-edge");
 }
-.property figcaption { isolation: isolate }
 .property img { aspect-ratio: 1.45; object-fit: cover }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -266,7 +266,6 @@ footer a:hover:not(.brand) { text-decoration-thickness: 2px }
 @media (max-width: 72rem) {
   .masthead nav a:last-child { display: none }
   .masthead .button { padding-inline: 1em }
-  .support { grid-column: 1 / 6 }
   .support .actions { gap: .5em 1em }
 }
 @media (max-width: 61rem) {
@@ -297,7 +296,7 @@ footer a:hover:not(.brand) { text-decoration-thickness: 2px }
   h1 { font-size: clamp(1.875rem, min(9.75vw, 4vh + 1.5vw), 3.3rem) }
   .opening { --depth: 24vw }
   .place i { font-size: min(13vw, 12vh + 3vw); padding: 0; line-height: .92 }
-  .curve { transform: scaleX(1.12); transform-origin: 100% 0 }
+  .curve { transform: scaleX(1.085); transform-origin: 100% 0 }
   .memorial { aspect-ratio: 1.15; object-position: 41% top }
   .credit, .communities { flex-direction: column; gap: .25rem; align-items: start }
   .credit { padding-top: 1.5rem }
@@ -308,6 +307,7 @@ footer a:hover:not(.brand) { text-decoration-thickness: 2px }
   .block .actions { gap: .6rem 1.25rem }
   .block .button { padding-inline: 1em }
   #housing p { margin: .9rem 0 2rem }
+  .communities h2 { font-size: min(11.6vw, 4.25rem) }
   .communities .more { margin-top: .6rem }
   .property + .property { margin-top: 2.5rem }
   .property figcaption { font-size: 7vw }

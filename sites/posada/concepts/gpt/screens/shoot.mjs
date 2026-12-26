@@ -24,6 +24,10 @@ try {
     })
     await page.goto(home)
     await page.evaluate(() => document.fonts.ready)
+    assert.ok(await page.evaluate(() =>
+      getComputedStyle(document.querySelector('h1')).fontFamily.includes('Playfair Display') &&
+      [...document.fonts].every(face => face.status === 'loaded')
+    ))
     await settle(page)
     const data = await page.evaluate(() => {
       const rect = selector => document.querySelector(selector).getBoundingClientRect()

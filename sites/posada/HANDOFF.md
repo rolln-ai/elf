@@ -25,7 +25,7 @@ pnpm install          # pnpm 10, Node 24
 pnpm dev              # http://localhost:4321
 pnpm build            # url map, contrast check, astro build, headers, copy check, and link check
 pnpm check:browser    # Playwright: 17 pages at 7 sizes, axe-core, keyboard menu, the form, links, and drawings
-pnpm photos           # turn docs/photos/*.jpg into 900 and 1600 px WebP in public/photos/
+pnpm photos           # turn docs/photos/*.jpg into WebP, 480 to 1600 px wide, in public/photos/
 pnpm og               # regenerate public/og.jpg (1200x630)
 node scripts/check-redirects.mjs https://posada.elf.rolln.ai   # check every old address (writes docs/redirect-check.md)
 ```

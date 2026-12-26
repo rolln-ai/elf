@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Turn Posada's curated photos (docs/photos/*.jpg) into 900 px and 1600 px WebP files in public/photos/.
+// Turn Posada's curated photos (docs/photos/*.jpg) into WebP files 480, 900, 1200, and 1600 px wide in public/photos/.
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -24,7 +24,8 @@ for (const f of used.map((n) => `${n}.jpg`)) {
   const full = await sharp(path.join(src, f)).metadata();
   const [l, t, r, b] = trim[name] ?? [0, 0, 0, 0];
   const meta = { width: full.width - l - r, height: full.height - t - b };
-  for (const w of [900, 1600]) {
+  for (const w of [480, 900, 1200, 1600]) {
+    if (w > 900 && w < 1600 && w >= meta.width) continue;
     const target = path.join(out, `${name}-${w}.webp`);
     if (!fs.existsSync(target)) {
       await sharp(path.join(src, f)).extract({ left: l, top: t, width: meta.width, height: meta.height }).resize({ width: Math.min(w, meta.width) }).webp({ quality: quality[name] ?? 74, effort: 6 }).toFile(target);

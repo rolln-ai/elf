@@ -1,5 +1,5 @@
 ---
-// One of Posada's own photos from public/photos/, served as 900 px and 1600 px WebP.
+// One of Posada's own photos from public/photos/, served as WebP, 480 to 1600 px wide.
 // Photo names are the file names in docs/photos/ without ".jpg" (see docs/photos.md).
 import sizes from '../content/photo-sizes.json';
 
@@ -20,11 +20,12 @@ if (!meta) throw new Error(`Photo "${name}" is not in src/content/photo-sizes.js
 const w = Math.min(1600, meta.width);
 const h = Math.round((meta.height / meta.width) * w);
 const small = Math.min(900, meta.width);
+const srcset = [[480, 480], [900, small], ...(meta.width > 1200 ? [[1200, 1200]] : []), [1600, w]].map(([file, width]) => `/photos/${name}-${file}.webp ${width}w`).join(', ');
 ---
 <img
   class={className}
   src={`/photos/${name}-1600.webp`}
-  srcset={`/photos/${name}-900.webp ${small}w, /photos/${name}-1600.webp ${w}w`}
+  srcset={srcset}
   sizes={sizesAttr}
   width={w}
   height={h}

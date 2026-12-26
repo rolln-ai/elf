@@ -1,6 +1,6 @@
 # Redirect check: Posada
 
-- **Date:** 2026-12-26T17:18:13.069Z
+- **Date:** 2026-12-26T17:27:58.724Z
 - **Checked host:** https://posada.elf.rolln.ai
 - **Total old paths checked:** 19
 - **200 kept:** 1

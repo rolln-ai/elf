@@ -13,3 +13,5 @@ Each key fills the `{...}` placeholders in `concept-task.md` with its own row. A
 `{OTHER_PHOTOS}` for each key is every other row's lead photo. `fair-dove-release-crowd.jpg`, `stand-down-clothing-room.jpg`, `staff-group-holding-bowls.jpg`, and the housing photos are nobody's first-screen photo; every key may use them lower down.
 
 **Model note:** the `opus` key runs on `claude-opus-5-6` (high), per the kickoff prompt Haydn updated on Dec 25.
+
+**Gemini note (Dec 26):** Antigravity reported "Provider is not authenticated," so the `gemini` row was not started. Its lead photo, `fair-haircut-young-barber.jpg`, stays off the other four first screens. The filled-in task for each started key is in `concept-tasks/<key>.md`.

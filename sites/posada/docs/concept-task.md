@@ -4,7 +4,7 @@ Elf Days, Day 26: one homepage concept for Posada (Pueblo, Colorado). Your conce
 
 Elf Days (repo rolln-ai/elf) rebuilds one Colorado nonprofit's website a day, for free. Today five models each design one homepage concept for the same nonprofit, working in parallel from the same shared brief. Haydn picks one, and it gets built out. Your job is one strong, original, working homepage prototype. Work alone: no subagents, no questions. Make sensible calls and write them down in your README.
 
-Posada is a 501(c)(3) nonprofit at 501 Belmont Ave in Pueblo, founded in February 1987. It "provides safe housing and person-centered services to the unhoused in Pueblo," above all young adults (18 to 24) and families: the Elko Family Shelter, Norman House for young adults, Rapid Rehousing, Permanent Supportive Housing, case management, and eight affordable housing communities it owns across Pueblo County (Rio Sacramento, Sunset Senior Housing, Hudson Homes for Heroes, and more). It also holds the Petra McCulley Memorial Take Care Fair and Picnic, a free day in the park with haircuts, food, immunizations, and legal help; its photos include a memorial dove release.
+Posada is a 501(c)(3) nonprofit at 501 Belmont Ave in Pueblo, founded in February 1987. It "provides safe housing and person-centered services to the unhoused in Pueblo," above all young adults (18 to 24) and families: the Elko Family Shelter, Norman House for young adults, Rapid Rehousing, Permanent Supportive Housing, case management, and seven affordable housing communities it owns across Pueblo County (Rio Sacramento, Sunset Senior Housing, Hudson Homes for Heroes, and more). It also holds the Petra McCulley Memorial Take Care Fair and Picnic, a free day in the park with haircuts, food, immunizations, and legal help; its photos include a memorial dove release.
 
 You are in your own git worktree of the repo, started from branch `t3/day-26-posada`. Use the repo root as your working directory. Node is managed with fnm (`eval "$(fnm env)" && fnm use`), and the repo uses pnpm (`pnpm install --frozen-lockfile` gives you `playwright` and `sharp` in the root `node_modules`).
 
@@ -30,7 +30,7 @@ Haydn's taste, from Days 17 to 25: one bold idea, committed at real scale, in so
 - house outlines, roof shapes, keys, keyholes, doors, welcome mats, or "home" built from blocks, and animating Posada's house, heart, and hand mark (show the logo cleanly)
 - Posada's own three-step "A Path Toward Stability & Independence" (Immediate Support, Stability Planning, Long-Term Housing) as numbered steps, a path, a road, stairs, or a journey line
 - a stat strip or animated counter of the 2025 impact numbers, and a 1987 to 2026 timeline
-- three equal cards for Programs, Services, and Housing (the current site's structure), or eight equal cards for the housing communities
+- three equal cards for Programs, Services, and Housing (the current site's structure), or a wall of equal cards for the housing communities
 - the monarch butterflies from the mural as a "transformation" motif, doves as decoration (the dove release is a memorial; see `photos.md`), the Sunset Motel sign as kitsch, sunrise or "brighter future" gradients, and hands of any kind
 - cardboard, handwritten signs, tents, or any image of homelessness as hardship; Posada shows people at a fair, staff, families, and well-kept homes, and so should you
 - the Spanish meaning of "posada," Las Posadas, nativity, or any holiday decoration (the concept must work in July)
@@ -90,7 +90,7 @@ It must:
 ## Deliverables in `sites/posada/concepts/{KEY}/`
 
 1. `index.html` plus its CSS, JS (if any), and `assets/`.
-2. `README.md`: the big idea in two sentences, then type, palette (role tokens and checked WCAG contrast pairs), layout and grid, motion (and reduced-motion behavior), what it would do on inner pages (Programs, Services, Housing and its eight communities, About Us and History, Our Team, Annual Reports, Get Involved, Donate, Contact), photos used, and any judgment calls or suggested edits.
+2. `README.md`: the big idea in two sentences, then type, palette (role tokens and checked WCAG contrast pairs), layout and grid, motion (and reduced-motion behavior), what it would do on inner pages (Programs, Services, Housing and its seven communities, About Us and History, Our Team, Annual Reports, Get Involved, Donate, Contact), photos used, and any judgment calls or suggested edits.
 3. `concept.json`: `{"key":"{KEY}","model":"{MODEL}","title":"<short concept name>","idea":"<one sentence>"}`
 4. PNG screenshots in `screens/`: `desktop-first.png` (1440×900 viewport), `desktop-full.png` (1440 wide, full page), `mobile-first.png` (390×844, deviceScaleFactor 2), and `mobile-full.png` (390 wide, full page). For full-page shots, emulate `reducedMotion: 'reduce'`, scroll top to bottom so lazy images load, then return to the top before shooting. Save your script as `screens/shoot.mjs` and run it in the foreground with a timeout (for example `timeout 180 node ...`); never background it. Commit your work BEFORE shooting so nothing is lost, then inspect your own screenshots (also check 1440×900, 1280×720, and 390×844) and fix anything off before committing the screenshots.
 

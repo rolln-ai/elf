@@ -1,0 +1,41 @@
+---
+// The top of every inner page: its name, one sentence, and one action. A photo may stand on the color field below it.
+import Photo from './Photo.astro';
+
+interface Props {
+  title: string;
+  lead: string;
+  photo?: string;
+  alt?: string;
+  position?: string;
+  caption?: string;
+  field?: 'green' | 'rust';
+  long?: boolean;
+}
+const { title, lead, photo, alt, position, caption, field, long = false } = Astro.props;
+const stands = Boolean(photo) || Astro.slots.has('photos');
+---
+<header class:list={['head', stands && field && `head--stand head--${field}`]}>
+  <div class="wrap">
+    <div class="head__text">
+      <h1 class:list={[long && 'h1--long']}>{title}</h1>
+      <div class="head__copy">
+        <p class="lead">{lead}</p>
+        <slot />
+      </div>
+      <slot name="art" />
+    </div>
+    {photo && (
+      <figure class="head__photo">
+        <Photo name={photo} alt={alt ?? ''} position={position} eager sizes="(min-width: 1280px) 1200px, 100vw" />
+        {caption && <figcaption class="caption">{caption}</figcaption>}
+      </figure>
+    )}
+    {Astro.slots.has('photos') && (
+      <figure class="head__photo">
+        <slot name="photos" />
+        {caption && <figcaption class="caption">{caption}</figcaption>}
+      </figure>
+    )}
+  </div>
+</header>

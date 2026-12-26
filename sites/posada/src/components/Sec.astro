@@ -1,0 +1,28 @@
+---
+// One structure for every section. Left: its name, one sentence, and one action. Right: ruled rows.
+interface Props {
+  id: string;
+  title: string;
+  field?: 'green' | 'rust';
+  lead?: string;
+  under?: boolean; // sits directly under a page's head
+}
+const { id, title, field, lead, under = false } = Astro.props;
+const long = title.split(' ').some((word) => word.length > 12); // "Administration" needs a smaller size to stay in its column
+---
+<section class:list={['sec', field && `field--${field}`, under && 'sec--under']} id={id} aria-labelledby={`${id}-h`}>
+  <div class="wrap grid">
+    <div class="side">
+      <div class="side__stick">
+        <h2 class:list={["h2", long && "h2--long"]} id={`${id}-h`}>{title}</h2>
+        <div class="side__copy">
+          {lead && <p>{lead}</p>}
+          <slot name="side" />
+        </div>
+        <slot name="art" />
+      </div>
+    </div>
+    <div class="main"><slot /></div>
+  </div>
+  <slot name="below" />
+</section>

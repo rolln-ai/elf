@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import Sec from '../components/Sec.astro';
+import Photo from '../components/Photo.astro';
+import site from '../content/site.json';
+---
+<Base title="Our Programs" description="Posada’s programs move individuals and families from crisis to stability: the Elko Family Shelter, Norman House, Rapid Rehousing, and Permanent Supportive Housing.">
+  <Head title="Our Programs" lead="Posada’s programs are designed to move individuals and families from crisis to stability by pairing housing solutions with meaningful support." field="green" caption="Elko Family Shelter">
+    <a class="btn btn--big" href={site.phoneHref}>Call {site.phone}</a>
+    <p><a class="link" href="/contact/?topic=housing-support#message">Send a message</a></p>
+    <div class="lineup lineup--even" slot="photos">
+      <Photo name="elko-cottage-porch" alt="A tan cottage with red trim, a stone base, and a covered porch under a blue sky." position="50% 25%" eager sizes="(min-width: 600px) 34vw, 100vw" />
+      <Photo name="renovated-kitchen" alt="A bright kitchen with wood cabinets, open shelves, a window over the sink, and a small table." position="50% 40%" eager first={false} sizes="(min-width: 600px) 34vw, 50vw" />
+      <Photo name="patio-adirondack-chairs" alt="A row of wooden Adirondack chairs on a sunny patio." position="30% 70%" eager first={false} sizes="(min-width: 600px) 34vw, 50vw" />
+    </div>
+  </Head>
+
+  <Sec id="elko" title="Elko Family Shelter" field="green" under lead="Safe, temporary shelter for families in Pueblo who have nowhere else to go.">
+    <a slot="side" class="btn" href={site.phoneHref}>Call {site.phone}</a>
+    <p class="lead">More than just a roof, Elko offers stability, dignity, and a compassionate environment for parents and children during times of crisis.</p>
+    <ul class="rows rows--plain">
+      <li><h3>Private family rooms</h3><p>Designed to keep families together</p></li>
+      <li><h3>Case management and support staff</h3></li>
+      <li><h3>Connections to resources</h3><p>Housing resources, employment assistance, and essential services</p></li>
+      <li><h3>Clear pathways to <span class="keep">long-term</span> housing and stability</h3></li>
+    </ul>
+    <p>The Family Shelter follows established standards and guidelines to ensure a safe, respectful, and comfortable environment for all families in residence.</p>
+  </Sec>
+
+  <Sec id="norman" title="Norman House" lead="A transitional housing program serving up to seven young adults ages 18–24 who are experiencing homelessness.">
+    <a slot="side" class="btn" href={site.phoneHref}>Call {site.phone}</a>
+    <p class="lead">Residents work toward stability and independence. Through housing, guidance, and ongoing support, Norman House helps young adults build a sustainable path forward.</p>
+    <ul class="rows rows--plain">
+      <li><h3>Supportive case management</h3></li>
+      <li><h3>Reduced rent</h3></li>
+      <li><h3>Individualized assistance</h3></li>
+    </ul>
+    <div class="wrap" slot="below">
+      <div class="lineup lineup--fair">
+        <Photo name="patio-garden-umbrella" alt="A patio with a table and chairs, potted plants, a flower barrel, and a red umbrella." position="50% 60%" sizes="(min-width: 600px) 50vw, 100vw" />
+        <Photo name="mural-butterflies-wall" alt="A wall painted with monarch butterflies, a gold moon, and a blue flower." position="50% 45%" sizes="(min-width: 600px) 25vw, 50vw" />
+        <Photo name="shared-living-room" alt="A living room with armchairs, a sofa, and a bookshelf by a sunny window." sizes="(min-width: 600px) 25vw, 50vw" />
+      </div>
+      <p class="caption">Norman House</p>
+    </div>
+  </Sec>
+
+  <Sec id="rapid-rehousing" title="Rapid Rehousing" field="rust" lead="Helps individuals and families exit homelessness quickly and move into stable housing using a Housing First approach.">
+    <a slot="side" class="btn" href={site.phoneHref}>Call {site.phone}</a>
+    <ul class="rows rows--plain">
+      <li><h3>Referrals</h3><p>Through the Coordinated Entry By-Name List</p></li>
+      <li><h3>Short-term assistance</h3><p>With deposits, rent, and move-in costs</p></li>
+      <li><h3>Ongoing supportive services</h3><p>After housing placement</p></li>
+      <li><h3>Focus on maintaining housing independently</h3><p>Once assistance ends</p></li>
+    </ul>
+  </Sec>
+
+  <Sec id="supportive-housing" title="Permanent Supportive Housing" lead="Long-term housing solutions that combine affordability with supportive services, ensuring residents can maintain stability and independence over time.">
+    <a slot="side" class="btn" href={site.phoneHref}>Call {site.phone}</a>
+    <p class="statement">Housing that <em>lasts,</em> with support that adapts as residents’ needs change.</p>
+    <ul class="rows rows--plain">
+      <li><h3>For individuals with disabilities and complex needs</h3></li>
+      <li><h3>Housing-first approaches that prioritize stability</h3></li>
+      <li><h3>Wrap-around case management</h3></li>
+    </ul>
+  </Sec>
+
+  <Sec id="grants" title="Grant Administration" field="green" lead="In response to Pueblo County’s critical shortage of affordable housing, the organization has made housing development a strategic priority.">
+    <a slot="side" class="btn" href="/contact/?topic=something-else#message">Contact Posada</a>
+    <p>Posada collaborates with local and state agencies, community partners, and philanthropic funders to pursue competitive grants, leverage public and private funding, and align projects with funder priorities and community needs. Participation in coordinated planning efforts, including the Colorado Coalition for the Homeless, strengthens alignment with shared outcomes and increases grant competitiveness.</p>
+    <p>These strategic partnerships expand housing opportunities for low-income and unhoused individuals while maximizing collective impact to reduce homelessness and housing instability across Pueblo County.</p>
+  </Sec>
+</Base>

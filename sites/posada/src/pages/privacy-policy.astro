@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+const preview = process.env.INDEXABLE !== '1';
+---
+<Base title="Privacy Policy" description="How Posada’s website handles information about its visitors.">
+  <Head title="Privacy Policy" long lead={preview ? 'This preview doesn’t use Google Analytics, cookies, or any other tracking. The policy below is from Posada’s current website.' : 'Like millions of other website owners, we use Google Analytics on this website.'} />
+  <div class="wrap">
+    <div class="entries">
+      <section class="entry"><h2>What does Google Analytics record?</h2>
+        <div class="entry__text">
+          {preview && <p>Like millions of other website owners, we use Google Analytics on this website.</p>}
+          <p>Google Analytics is a piece of software that grabs data about our visitors (you). It’s something like an advanced server log.</p>
+          <ul class="list"><li>What website you came from to get here.</li><li>How long you stay for.</li><li>What pages you visited.</li><li>Are you using a mobile phone or desktop computer.</li><li>And quite a bit more.</li></ul>
+        </div>
+      </section>
+      <section class="entry"><h2>What do we do with your data?</h2>
+        <div class="entry__text">
+          <p>The tracking information allows us to better understand the kind of people who come to this site and what content they’re reading. This allows us to make better decisions about design and writing.</p>
+          <p>Occasionally, we will compile aggregate statistics about the number of visitors this site receives and browsers being used. No personally identifying data is included in this type of reporting.</p>
+          <p>All of our activity falls within the bounds of the Google Analytics Terms of Service.</p>
+        </div>
+      </section>
+      <section class="entry"><h2>Want to opt out of tracking?</h2>
+        <div class="entry__text"><p>You can also opt out of Google’s advertising tracking cookie or use a browser plugin to opt out of all Google Analytics tracking software.</p></div>
+      </section>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import Sec from '../components/Sec.astro';
+import DrawBasket from '../components/DrawBasket.astro';
+import site from '../content/site.json';
+import { intro, lists } from '../content/items.json';
+const lili = site.taxCredit;
+---
+<Base title="Donate" description="Your donation helps Posada provide safe housing, case management, daily necessities, and long-term stability in Pueblo. Gifts of $100 or more may qualify for a Colorado tax credit.">
+  <Head title="Donate" lead="Your donation helps provide safe housing, case management, daily necessities, and long-term stability." photo="stand-down-clothing-room" alt="Two smiling women stand behind tables of donated clothing, with a Posada banner in front." position="50% 88%" field="rust">
+    <a class="btn btn--big" href={site.links.donate}>Give on Colorado Gives</a>
+    <p class="links"><a class="link" href="#items">Give items</a> <a class="link" href="#tax-credit">Claim the tax credit</a></p>
+  </Head>
+
+  <Sec id="impact" title="In 2025" field="rust" under>
+    <p class="statement">Posada sheltered <em>40 families.</em> Of those 138 people, <em>84 were children.</em></p>
+    <ul class="rows rows--plain">
+      <li><h3>19 families</h3><p>received rental assistance through the Tenant Based Rental Assistance Program</p></li>
+      <li><h3>17 aging adults</h3><p>were provided housing</p></li>
+      <li><h3>104 aging adults</h3><p>were provided supportive services</p></li>
+    </ul>
+  </Sec>
+
+  <Sec id="tax-credit" title="Claim the Tax Credit" lead="Your contribution may qualify for Colorado’s Homeless Contribution Tax Credit (HCTC).">
+    <a slot="side" class="btn" href={lili.phoneHref}>Call {lili.phone}</a>
+    <p slot="side" class="note">Ask for {lili.name}, or email <a href={`mailto:${lili.email}`}>Lili.Avalos<wbr>@posadapueblo.org</a></p>
+    <p class="statement">The credit equals <em>25 percent</em> of your contribution.</p>
+    <ul class="rows rows--plain">
+      <li><h3>Who may be eligible</h3><p>Donations of $100 or more. In-kind donations valued at $5,000 or more may qualify too. The most that can be credited is $100,000 per donor per tax year.</p></li>
+      <li><h3>When you give</h3><p>Include your email address and a note requesting the HCTC.</p></li>
+      <li><h3>For the certificate</h3><p>A donor’s full Social Security number is required. Please don’t send it through this website.</p></li>
+    </ul>
+    <p><a class="link" href={site.links.taxCredit}>Read the program details from the State of Colorado</a></p>
+  </Sec>
+
+  <Sec id="items" title="Give Items" field="green" lead={intro}>
+    <a slot="side" class="btn" href={site.phoneHref}>Call {site.phone}</a>
+    <p slot="side" class="note">Ask when and where to bring them.</p>
+    <ul class="rows rows--stack">
+      {lists.map((l) => <li><h3>{l.name}</h3><ul class="list list--two">{l.items.map((i) => <li>{i}</li>)}</ul></li>)}
+    </ul>
+  </Sec>
+
+  <Sec id="more-ways" title="More Ways to Give">
+    <DrawBasket slot="art" />
+    <ul class="rows rows--stack">
+      <li><h3><a href={site.links.registry}>Back-to-School Registry</a></h3><p>Donations from this Walmart registry will provide school supplies and other essentials to children in Pueblo’s Bessemer neighborhood.</p></li>
+      <li><h3>Combined Federal Campaign</h3><p>Posada is proud to be part of the Rocky Mountain Combined Federal Campaign (CFC) Charity List. To contribute through the CFC, please <a href="/contact/?topic=donating#message">contact us</a> for details.</p></li>
+      <li><h3><a href="/get-involved/">Your Time and Skills</a></h3><p>Volunteers play an essential role in Posada’s ability to serve the community.</p></li>
+    </ul>
+  </Sec>
+</Base>

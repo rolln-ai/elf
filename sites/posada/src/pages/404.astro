@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import site from '../content/site.json';
+---
+<Base title="Page Not Found" description="This page isn’t here, but help is one call away." noindex noCanonical>
+  <Head title="Page Not Found" lead="This page isn’t here, but help is one call away." long>
+    <a class="btn btn--big" href={site.phoneHref}>Call {site.phone}</a>
+    <p class="links"><a class="link" href="/get-help/">Get help</a> <a class="link" href="/donate/">Donate</a> <a class="link" href="/">Home</a></p>
+  </Head>
+</Base>

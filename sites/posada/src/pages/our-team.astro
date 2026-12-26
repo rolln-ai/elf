@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import Sec from '../components/Sec.astro';
+import site from '../content/site.json';
+import team from '../content/team.json';
+const groups = [
+  ...team.staff.map((g) => ({ ...g, field: undefined })),
+  ...team.board.map((g) => ({ ...g, field: 'green' as const })),
+];
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');
+const first = (n: string) => n.split(' ')[0];
+---
+<Base title="Our Team" description="Meet the staff and board of Posada in Pueblo, Colorado, led by Executive Director Jolene Hausman.">
+  <Head title="Meet the People Behind Posada" lead="Posada’s work is powered by a compassionate team of dedicated professionals committed to providing a full continuum of care for individuals and families experiencing homelessness." long>
+    <a class="btn btn--big" href="/contact/">Contact Posada</a>
+    <p><a class="link" href={site.links.directorVideo}>Watch Jolene Hausman’s introduction on posadapueblo.org</a></p>
+  </Head>
+
+  {groups.map((g, i) => (
+    <Sec id={slug(g.title)} title={g.title} field={g.field} under={i > 0 && !g.field}>
+      <div class="people">
+        {g.people.map((p) => (
+          <article class="person">
+            <img src={`/images/people/${p.photo}.webp`} width="480" height="600" loading="lazy" alt={`Portrait of ${p.name}`}>
+            <div>
+              <h3>{p.name}</h3>
+              <p class="who">{p.role}</p>
+              <details>
+                <summary><span>About {first(p.name)}</span></summary>
+                <p>{p.bio}</p>
+              </details>
+            </div>
+          </article>
+        ))}
+      </div>
+    </Sec>
+  ))}
+</Base>

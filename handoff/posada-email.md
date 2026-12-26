@@ -23,7 +23,7 @@ Haydn
 
 Notes for Haydn:
 
-- **The GitHub link** points at `main` and works once PR #85 merges.
+- **The GitHub link** points at `main` (PR #85 merged Dec 26, 2026).
 - **Nothing on the preview takes a payment or sends a message.**
   - Donate opens Posada's own Colorado Gives page, and the Back-to-School registry opens Posada's own Walmart page.
   - The message form says it sends nothing on the preview.
@@ -40,8 +40,8 @@ Checklist:
 - [x] Says there's no pressure, that Haydn isn't selling anything, and that it's a small way to give back.
 - [x] Offers to host the site for a year for free, at no cost to them.
 - [x] The preview URL is the `*.elf.rolln.ai` host and returns 200.
-- [ ] The GitHub link is the `main` tree URL and returns 200 (check after the merge).
-- [x] Before and after images are attached, current, and under 1 MB each: the X cards as JPEGs (199 KB before, 247 KB after), both made on Dec 26, 2026, after the last site deploy.
+- [x] The GitHub link is the `main` tree URL and returns 200 (checked after the merge).
+- [x] Before and after images are attached, current, and under 1 MB each: the X cards as JPEGs (199 KB before, 247 KB after), both made on Dec 26, 2026. The only change deployed since is the GitHub link in the preview note at the bottom of each page.
 - [ ] Sent, after Haydn says to send it.
 
 X post (draft, not posted). Haydn posts it by hand with the two cards, Before first:

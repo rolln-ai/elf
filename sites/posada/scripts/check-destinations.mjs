@@ -24,7 +24,7 @@ const REPORTS = [
   '7b2a71_cb204bbc17b64f4a89b1d0e204b9eedd', '7b2a71_2bfbfec369ca430a9b7d8030dfc450aa', '7b2a71_3182d6e837a949a7a6191791cfcc1ffa',
 ].map((id) => `https://www.posadapueblo.org/_files/ugd/${id}.pdf`);
 const OTHER = [
-  'https://www.posadapueblo.org/', 'https://github.com/rolln-ai/elf', 'https://elf.rolln.ai/',
+  'https://www.posadapueblo.org/', 'https://github.com/rolln-ai/elf/tree/main/sites/posada', 'https://elf.rolln.ai/',
   'tel:7195458776', 'tel:7195458776,5', 'mailto:Lili.Avalos@posadapueblo.org', 'mailto:haydn@rolln.ai',
 ];
 const ALLOWED = new Set([...PINNED.values(), ...REPORTS, ...OTHER]);

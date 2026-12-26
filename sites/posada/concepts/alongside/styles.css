@@ -6,6 +6,7 @@
 
 :root {
   --cream: #FAF3E9; --green: #00563F; --rust: #8B3E26; --ink: #3A3A3A; --blush: #F2D2C0;
+  --marigold: #E8AB26;
   /* Roles. A color field changes these, and everything inside follows. */
   --ground: var(--cream); --text: var(--ink); --head: var(--green); --people: var(--rust);
   --rule: var(--green); --btn: var(--green); --btn-text: #fff; --focus: var(--rust);
@@ -31,7 +32,8 @@ ul { padding: 0; list-style: none; }
 h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; }
 em { font-style: italic; color: var(--people); }
 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 5px; }
-.tel { font-weight: 700; white-space: nowrap; }
+.tel { font-weight: 700; }
+.tel, .keep { white-space: nowrap; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 main:focus { outline: 0; }
 .skip { position: absolute; left: 12px; top: -80px; z-index: 30; padding: 12px 18px; background: var(--green); color: #fff; font-weight: 700; }
@@ -75,6 +77,10 @@ main:focus { outline: 0; }
 .hero h1 { color: var(--green); }
 .hero__lead { display: block; font-size: clamp(2.125rem, 11vw, 5.25rem); line-height: 0.95; letter-spacing: -0.012em; white-space: nowrap; }
 .hero__rest { display: block; margin-top: 0.34em; font-size: clamp(1.5rem, 6.4vw, 2rem); line-height: 1.14; text-wrap: balance; }
+/* Give the f room above the low point of the stroke. */
+.hero__rest em { display: inline-block; position: relative; color: inherit; white-space: nowrap; }
+.underline { position: absolute; top: 0.91em; left: -1.5%; width: 103%; fill: var(--marigold); pointer-events: none; }
+@media (width < 600px) { .hero__rest em { margin-bottom: 0.35em; } }
 .hero__what { margin: 14px auto 0; line-height: 1.45; text-wrap: balance; }
 .paths { margin-top: 24px; text-align: left; }
 .paths li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 3px solid var(--green); }
@@ -88,6 +94,7 @@ main:focus { outline: 0; }
 @media (max-width: 420px) { .paths li:first-child { flex-direction: column; align-items: stretch; gap: 8px; } }
 @media (min-width: 600px) {
   .hero { --straddle: clamp(56px, 8vw, 112px); }
+  .hero__what { margin-top: 19px; }
   .hero__lead { font-size: clamp(3.5rem, min(9vw, 11.4vh), 6.75rem); }
   .hero__rest { font-size: clamp(1.625rem, min(3.6vw, 4.4vh), 2.625rem); }
   .paths { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: var(--gutter); margin-top: clamp(20px, 3.2vh, 34px); }
@@ -147,6 +154,42 @@ h3 { font-size: clamp(1.5rem, 2.3vw, 1.9375rem); line-height: 1.12; color: var(-
   .side__photo { aspect-ratio: 1; }
 }
 
+/* Three scenes on the patio. The brush is green ink with a second pass in gold. */
+.patio {
+  display: block;
+  width: min(90%, 278px);
+  height: auto;
+  margin: 18px auto 0;
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.patio .solid { fill: var(--green); stroke-width: 1.5; }
+.patio .paper { fill: var(--cream); }
+.patio .sun { fill: var(--marigold); }
+.patio .swash { fill: var(--marigold); stroke: none; }
+.patio .bold { stroke-width: 5; }
+.patio .fine { stroke-width: 1.8; }
+.patio .light { stroke: var(--cream); }
+.patio .steam { stroke-width: 3.6; }
+@media (width < 1000px) {
+  .side:has(.patio) + :is(.rows, .form) { margin-top: 22px; }
+}
+@media (600px <= width < 1000px) {
+  .side:has(> .patio), .side__stick:has(> .patio) { grid-template-rows: auto 1fr; }
+  .side .h2:has(~ .patio) { grid-row: 1; }
+  .side .side__copy { grid-row: 1 / 3; }
+  .side .patio { grid-area: 2 / 1; width: min(100%, 245px); margin: 16px 0 0; }
+}
+@media (width >= 1000px) {
+  .patio { width: 100%; margin: 42px 0 0; }
+  .patio--water { width: 82%; margin: 25px 0 -32px; }
+  .patio--coffee { width: 94%; margin-top: 26px; }
+}
+
 /* ---------- Lineups: photographs close ranks until they stand shoulder to shoulder ---------- */
 .lineup { display: grid; grid-template-columns: 1fr 1fr; }
 .lineup img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3 / 3.8; }
@@ -159,12 +202,38 @@ h3 { font-size: clamp(1.5rem, 2.3vw, 1.9375rem); line-height: 1.12; color: var(-
   .lineup--homes { grid-template-columns: 5fr 3fr 4fr; aspect-ratio: 12 / 3.8; }
   .lineup img, .lineup img:first-child { grid-column: auto; aspect-ratio: auto; min-height: 0; }
 }
-@media (prefers-reduced-motion: no-preference) and (min-width: 600px) {
-  @supports (animation-timeline: view()) {
-    .lineup img { animation: close-ranks linear both; animation-timeline: view(); animation-range: entry 0% cover 48%; }
-    .lineup img:first-child { --from: calc(-1 * var(--rank-gap)); }
-    .lineup img:nth-child(3) { --from: var(--rank-gap); }
-    @keyframes close-ranks { from { transform: translateX(var(--from, 0px)); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  /* The only motion on load: a pen underlines the people, then doubles back. */
+  .underline path:first-child { animation: draw 900ms 350ms cubic-bezier(.45, .05, .25, .95) both; }
+  .underline path:last-child { animation: flick 260ms 1230ms ease-out both; }
+  @keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes flick { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+
+  @supports (animation-timeline: view()) and (view-timeline-name: --patio) and (animation-range: entry 60% cover 40%) {
+    @keyframes close-ranks { from { transform: translateX(var(--from, 0px)); } to { transform: none; } }
+    @keyframes tip { from { transform: rotate(-22deg); } to { transform: none; } }
+    @keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes open { from { transform: scale(.28); } to { transform: none; } }
+
+    /* Pull up two chairs, water the flowers until they open, and share a coffee. */
+    .patio { view-timeline-name: --patio; }
+    .patio :where(.pair-left, .pair-right, .pour, .spray path, .bloom, .steam) { animation: close-ranks linear both; animation-timeline: --patio; animation-range: entry 60% cover 36%; }
+    .pair-left { --from: -40px; }
+    .pair-right { --from: 40px; }
+    .patio .pour { transform-origin: 226px 66px; animation-name: tip; animation-range: entry 60% cover 26%; }
+    .patio :is(.spray path, .steam) { stroke-dasharray: 1; animation-name: trace; }
+    .patio .spray path { animation-range: cover 22% cover 32%; }
+    .patio .bloom { transform-box: fill-box; transform-origin: center; animation-name: open; animation-range: cover calc(26% + var(--n) * 3%) cover calc(36% + var(--n) * 3%); }
+    /* The coffee sits near the foot of the page, so it finishes before the scroll runs out. */
+    .patio--coffee :is(.pair-left, .pair-right) { --from: -24px; animation-range: entry 60% entry calc(100% + 130px); }
+    .patio--coffee .pair-right { --from: 24px; }
+    .patio--coffee .steam { animation-range: entry 100% entry calc(100% + 150px); }
+
+    @media (min-width: 600px) {
+      .lineup img { animation: close-ranks linear both; animation-timeline: view(); animation-range: entry 0% cover 48%; }
+      .lineup img:first-child { --from: calc(-1 * var(--rank-gap)); }
+      .lineup img:nth-child(3) { --from: var(--rank-gap); }
+    }
   }
 }
 
@@ -173,6 +242,7 @@ h3 { font-size: clamp(1.5rem, 2.3vw, 1.9375rem); line-height: 1.12; color: var(-
 .form label { display: block; margin-top: 18px; font-weight: 700; }
 .form > label:first-child { margin-top: 0; }
 .form input, .form select, .form textarea { display: block; width: 100%; min-height: 56px; margin-top: 6px; padding: 12px 14px; background: #fff; color: var(--ink); border: 2px solid var(--green); border-radius: 0; font: 400 1.125rem/1.4 var(--sans); }
+.form select { -webkit-appearance: none; appearance: none; padding-right: 48px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' fill='none' stroke='%2300563F' stroke-width='2.5'%3E%3Cpath d='M1.5 1.5 8 8l6.5-6.5'/%3E%3C/svg%3E") no-repeat right 16px center; }
 .form textarea { resize: vertical; }
 .form .btn { margin-top: 24px; }
 .form .note { margin-top: 14px; font-size: 1.0625rem; }

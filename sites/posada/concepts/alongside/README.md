@@ -2,7 +2,13 @@
 
 Claude Fable 5.2's round 1 design (`../fable/`), extended by Claude Opus 5.6 on December 26, 2026 after Haydn asked: "Can you extend the fable original build but give it more structure."
 
-**Kept from Fable:** the "We walk alongside" headline, the family photo standing on the green field, DM Serif Display with Red Hat Text, roman for Posada and italic for the people, cream, green, and rust, square corners, and the photo rows that close ranks as you scroll.
+**Kept from Fable:** the "We walk alongside" headline, the family photo standing on the green field, DM Serif Display with Red Hat Text, roman for Posada and italic for the people, cream, green, and rust fields, square corners, and the photo rows that close ranks as you scroll.
+
+**Illustration and motion added** by GPT-6.3 Astra, with the motion tuned by Claude Opus 5.6, after Haydn asked for "a little more animation/illustration flare" and said the green and rust headline "looks like christmas" (brief: `docs/concept-tasks/alongside-astra.md`).
+
+- **Headline:** all green. "individuals and families" keeps its italic and gets a marigold pen underline that draws itself once on load.
+- **One idea, a shared patio,** from Posada's own photo `docs/photos/patio-garden-umbrella.jpg`. Our Communities: two chairs pull up to the table. Volunteer: a watering can tips, the water runs, and the flowers open. Contact: two mugs come together and the steam rises.
+- **Motion follows the scroll,** and each scene finishes by about the middle of the window. With reduced motion, or in a browser without scroll timelines, the scenes are finished and still. No script is involved.
 
 **The structure added**
 
@@ -22,4 +28,4 @@ Claude Fable 5.2's round 1 design (`../fable/`), extended by Claude Opus 5.6 on 
 - The children's handwritten first names on the sign in the lead photo are smoothed out. Nobody in the photo is changed. The same file now replaces the one in `../fable/`.
 - The form doesn't send. It says so before and after the button is pressed.
 
-**Checked** at 320, 390, 600, 758, 1024, 1280, 1440, and 1920 px: no sideways scroll, no clipped text, and no axe violations (WCAG 2.2 AA and best practice).
+**Checked** at 320, 390, 600, 758, 1024, 1280, 1440, and 1920 px: no sideways scroll, no clipped text, and no axe violations (WCAG 2.2 AA and best practice). Motion measured at ten window sizes in Chromium. Also opened at 390, 758, and 1440 px in WebKit 26.5.

@@ -1,0 +1,335 @@
+@font-face {
+  font-family: "Playfair Display";
+  src: url("assets/playfair-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Playfair Display";
+  src: url("assets/playfair-italic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: Lato;
+  src: url("assets/lato-400.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Lato;
+  src: url("assets/lato-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --green: #00563f;
+  --rust: #8b3e26;
+  --cream: #faf3e9;
+  --ink: #3a3a3a;
+  --serif: "Playfair Display", Georgia, serif;
+  --gutter: clamp(1.125rem, 4.5vw, 7rem);
+  --gap: clamp(.75rem, 2vw, 2.25rem);
+  --beat: clamp(4rem, 8vw, 9rem);
+}
+* { box-sizing: border-box }
+body, h1, h2, p, figure { margin: 0 }
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font: clamp(1.125rem, 1.45vw, 1.25rem)/1.55 Lato, sans-serif;
+}
+img { display: block; width: 100%; height: auto }
+.green, .rust { color: white; background: var(--green) }
+.rust { background: var(--rust) }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  width: min(calc(100% - 2 * var(--gutter)), 108rem);
+  margin-inline: auto;
+}
+.block { padding-block: var(--beat) }
+h1, h2, summary { font: 500 1em/1.04 var(--serif); letter-spacing: -.035em }
+h2 { color: var(--green); font-size: clamp(3.125rem, 6.3vw, 7.25rem); text-wrap: balance }
+p { text-wrap: pretty }
+a, summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  text-underline-offset: .23em;
+  text-decoration-thickness: .08em;
+}
+:focus-visible { outline: 3px solid var(--rust); outline-offset: 4px }
+:is(.green, .rust) :focus-visible { outline-color: white }
+.skip {
+  position: absolute;
+  z-index: 5;
+  top: 8px;
+  left: 8px;
+  background: var(--cream);
+  padding: .5rem 1rem;
+  transform: translateY(-150%);
+}
+.skip:focus { transform: none }
+.actions { display: flex; align-items: center; gap: var(--gap); flex-wrap: wrap; font-weight: 700 }
+.button {
+  justify-content: center;
+  gap: 1.1em;
+  background: var(--green);
+  color: var(--cream);
+  padding: .7em 1.35em;
+  border-radius: .45rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.green .button { background: var(--cream); color: var(--green) }
+.button svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2.2 }
+.more { color: var(--rust); font-weight: 700; gap: .7em }
+.more::after {
+  content: "";
+  width: 1.4em;
+  height: .86em;
+  background: currentColor;
+  clip-path: polygon(0 44%, 84% 44%, 62% 8%, 68% 0, 100% 50%, 68% 100%, 62% 92%, 84% 56%, 0 56%);
+}
+a:hover:not(.button, .brand), .volunteer, .number { text-decoration-line: underline }
+.button:hover { background: var(--rust); color: white }
+.green .button:hover { background: white; color: var(--rust) }
+.urgent:hover .number, .volunteer:hover { text-decoration-thickness: .15em }
+
+.masthead, .credit, .communities {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+}
+.masthead {
+  padding-block: clamp(1rem, 2.6vh, 2rem);
+  border-bottom: 1px solid rgb(255 255 255 / .38);
+  font-size: clamp(1.0625rem, 1.32vw, 1.25rem);
+  font-weight: 700;
+}
+.brand { width: clamp(10rem, 15vw, 17rem) }
+.masthead nav { display: flex; gap: clamp(1rem, 2.1vw, 2.75rem) }
+.urgent { gap: .55em }
+.call { display: none }
+.urgent.small { display: none }
+.number { white-space: nowrap; font-variant-numeric: lining-nums }
+.volunteer { text-decoration-thickness: 1px }
+
+/* The green follows the space between the raised wing and the crowd.
+   The picture stays full width, with no scroll effects on the memorial. */
+.opening { --depth: min(15.6vw, 18.5rem); background: var(--cream) }
+h1 { color: white; background: var(--green); font-size: clamp(2rem, min(4.33vw, 7.4vh + .55vw), 5.1rem) }
+.statement {
+  grid-column: 1 / -1;
+  text-align: center;
+  line-height: 1.12;
+  padding-block: clamp(1.5rem, 4.2vh, 4rem) 1.8vw;
+}
+.statement > span { display: block }
+.place {
+  display: block;
+  position: relative;
+  height: var(--depth);
+  margin-bottom: calc(-1 * var(--depth));
+  color: var(--cream);
+}
+.curve {
+  position: absolute;
+  inset: -1px 0 0;
+  width: 100%;
+  height: calc(100% + 1px);
+  fill: var(--green);
+}
+.place i {
+  position: relative;
+  grid-column: 1 / -1;
+  justify-self: end;
+  font-size: clamp(4rem, min(10.25vw, 15vh + 2.25vw), 12.9rem);
+  letter-spacing: -.044em;
+  line-height: .96;
+  padding-right: 2vw;
+}
+.memorial { aspect-ratio: 1.65; object-fit: cover; object-position: center top }
+.credit {
+  color: var(--green);
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--green);
+}
+.credit > span { font: italic 500 clamp(1.375rem, 2vw, 2.25rem)/1.2 var(--serif); letter-spacing: -.025em }
+.credit a { flex-shrink: 0 }
+
+/* Housing support */
+.support, .give { grid-column: 1 / 6; align-self: center }
+.support p, .give p { margin: 1.6rem 0 1.9rem; max-width: 46ch }
+.programs { grid-column: 7 / -1; border-top: 2px solid var(--green) }
+details { border-bottom: 1px solid var(--green) }
+summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  list-style: none;
+  font-size: clamp(1.5rem, 2.35vw, 2.75rem);
+  padding-block: .73em;
+  line-height: 1.15;
+  color: var(--green);
+}
+summary::-webkit-details-marker { display: none }
+summary::after {
+  content: "";
+  flex: none;
+  width: .39em;
+  height: .39em;
+  margin: 0 .2em .15em 0;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+details[open] summary::after { transform: rotate(225deg); margin-block: .15em 0 }
+summary:hover { color: var(--rust) }
+details p { max-width: 54ch; padding: 0 1.4rem 1.55rem 0 }
+.programs .more { margin-top: 1rem }
+
+/* The same curve makes room for each place name at the foot of its photograph. */
+.communities { align-items: baseline }
+.communities h2, .rust .more { color: var(--cream) }
+#housing p { grid-column: 1 / 9; max-width: 65ch; margin: 1.6rem 0 3rem }
+.property {
+  grid-column: span 6;
+  position: relative;
+  overflow: clip;
+  color: var(--cream);
+}
+.property figcaption {
+  position: relative;
+  isolation: isolate;
+  margin-top: -1.55em;
+  padding-top: .75em;
+  font: italic 500 clamp(1.75rem, 3.35vw, 4rem)/1.1 var(--serif);
+  letter-spacing: -.04em;
+}
+.property figcaption::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -.15em -2px -2px;
+  background: var(--rust);
+  clip-path: url("#caption-edge");
+}
+.property img { aspect-ratio: 1.45; object-fit: cover }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .property figcaption::before {
+      transform-origin: left bottom;
+      animation: extend-ground linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+    @keyframes extend-ground {
+      from { transform: scale(1.28, 1.55) }
+      to { transform: scale(1) }
+    }
+  }
+}
+.picnic { grid-column: 1 / 7; align-self: center }
+.give { grid-column: 8 / -1 }
+.give h2 { color: var(--rust) }
+.give p + p { margin-top: -.5rem }
+
+/* Contact */
+footer { padding-block: calc(var(--beat) * .65) 1rem }
+.identity { grid-column: span 4 }
+.office, .hours { grid-column: span 3 }
+footer nav { grid-column: span 2; display: flex; flex-direction: column; align-items: start }
+footer h2 { font-size: 1.65rem; color: var(--cream); margin-bottom: .8rem }
+footer address { font-style: normal }
+footer a:not(.brand) { text-decoration: underline; text-underline-offset: .23em; text-decoration-thickness: 1px }
+footer a:hover:not(.brand) { text-decoration-thickness: 2px }
+.note {
+  grid-column: 1 / -1;
+  border-top: 1px solid rgb(255 255 255 / .38);
+  margin-top: 3rem;
+  padding-block: .6rem;
+  font-size: 1rem;
+}
+
+@media (min-width: 62rem) {
+  body { font-size: clamp(1.1875rem, 1.45vw, 1.25rem) }
+}
+@media (min-width: 62rem) and (min-aspect-ratio: 5/3) {
+  .masthead { padding-block: 1.6vh }
+  .statement { padding-block: 2.75vh .95vw; line-height: 1.09 }
+  h1 { font-size: clamp(2.5rem, min(4.1vw, 7.2vh), 5rem) }
+}
+@media (max-width: 72rem) {
+  .masthead nav a:last-child { display: none }
+  .masthead .button { padding-inline: 1em }
+  .support .actions { gap: .5em 1em }
+}
+@media (max-width: 61rem) {
+  .masthead nav { display: none }
+  .call { display: inline; margin-left: -.55em }
+  .support { grid-column-end: 7 }
+  .property figcaption { font-size: 3.45vw }
+  .give { grid-column-start: 7 }
+  .picnic { height: 100%; object-fit: cover }
+  .identity { grid-column: 1 / -1; margin-bottom: 2rem }
+  .office, .hours, footer nav { grid-column: span 4 }
+}
+@media (max-width: 46rem) {
+  .masthead {
+    padding: .95rem 0 0;
+    flex-wrap: wrap;
+    gap: .75rem .25rem;
+    font-size: 1.0625rem;
+  }
+  .urgent.large { display: none }
+  .urgent.small { display: inline-flex }
+  .masthead .actions { gap: clamp(.65rem, 4vw, 1.25rem) }
+  .masthead .button { padding-inline: .85em; gap: .5em }
+  .masthead .brand { width: min(35vw, 11rem) }
+  .urgent { font-size: 1.125rem; width: 100%; border-top: 1px solid rgb(255 255 255 / .38); justify-content: center }
+  .statement > span { display: inline }
+  .statement { padding: 2rem 0 .55em; text-wrap: balance; line-height: 1.09 }
+  h1 { font-size: clamp(1.875rem, min(9.75vw, 4vh + 1.5vw), 3.3rem) }
+  .opening { --depth: 24vw }
+  .place i { font-size: min(13vw, 12vh + 3vw); padding: 0; line-height: .92 }
+  .curve { transform: scaleX(1.045); transform-origin: 100% 0 }
+  .memorial { aspect-ratio: 1.15; object-position: 41% top }
+  .credit, .communities { flex-direction: column; gap: .25rem; align-items: start }
+  .credit { padding-top: 1.5rem }
+  .credit > span { text-wrap: balance }
+  .support, .programs, .property, #housing p, .picnic, .give { grid-column: 1 / -1 }
+  .support p, .give p { margin-block: 1.35rem }
+  .programs, .give { margin-top: 2.5rem }
+  h2 { font-size: clamp(2.5rem, 12vw, 4.25rem); text-wrap: pretty }
+  .block .actions { gap: .6rem 1.25rem }
+  .block .button { padding-inline: 1em }
+  #housing p { margin: .9rem 0 2rem }
+  .communities h2 { font-size: min(11.6vw, 4.25rem) }
+  .communities .more { margin-top: .6rem }
+  .property + .property { margin-top: 2.5rem }
+  .property figcaption { font-size: 7vw }
+  .identity { margin-bottom: 1.75rem }
+  .office, .hours { grid-column: span 6 }
+  footer nav { grid-column: 1 / -1; flex-flow: row wrap; gap: 0 1.25rem; margin-top: 1.5rem }
+  .note { margin-top: 1.5rem }
+}
+@media (max-width: 23rem) {
+  .masthead .brand { width: 33vw }
+  .masthead .button svg { display: none }
+  .masthead .button { padding-inline: .7em }
+  .office, .hours { grid-column: 1 / -1 }
+  .office { margin-bottom: 1.5rem }
+}
+@media (forced-colors: active) {
+  .button { border: 2px solid ButtonText }
+  .curve { fill: Canvas }
+  .property figcaption { margin: 0 }
+}

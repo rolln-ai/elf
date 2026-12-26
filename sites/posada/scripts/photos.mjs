@@ -12,10 +12,10 @@ const used = [
   'fair-pointing-the-way', 'elko-cottage-porch', 'renovated-kitchen', 'patio-adirondack-chairs', 'patio-garden-umbrella',
   'mural-butterflies-wall', 'shared-living-room', 'rio-sacramento-apartments', 'brick-fourplex', 'castle-royal-units',
   'sunset-senior-lawn-gazebo', 'apartments-gated-trees', 'stand-down-clothing-room', 'fair-smiling-pair',
-  'fair-haircut-kids-table', 'fair-signup-table-shower-trailer', 'fair-haircut-young-barber', 'fair-grill-apron', 'staff-group-holding-bowls',
+  'fair-haircut-kids-table', 'fair-haircut-under-trees', 'fair-food-volunteers', 'fair-haircut-young-barber', 'fair-grill-apron', 'staff-group-holding-bowls',
 ];
-// One photo carries a dark edge from the original files. Trim it: [left, top, right, bottom] in pixels.
-const trim = { 'staff-group-holding-bowls': [12, 0, 16, 0] };
+// Two photos carry dark edges or corners from the original files. Trim them: [left, top, right, bottom] in pixels.
+const trim = { 'staff-group-holding-bowls': [12, 0, 16, 0], 'fair-food-volunteers': [0, 14, 40, 99] };
 // Leaves, stone, and wood grain make these files heavy, so they get a little more compression.
 const quality = { 'elko-cottage-porch': 50, 'patio-adirondack-chairs': 60, 'fair-grill-apron': 60 };
 const sizes = {};

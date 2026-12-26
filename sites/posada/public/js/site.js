@@ -40,7 +40,7 @@ if (form) {
       event.preventDefault();
       const note = form.querySelector('.note');
       note.classList.add('sent');
-      note.innerHTML = 'Preview site: nothing was sent. To reach Posada, call <a class="tel" href="tel:7195458776">719-545-8776</a>.';
+      note.replaceChildren('Preview site: nothing was sent. To reach Posada, call ', note.querySelector('a'), '.');
     });
   }
 }

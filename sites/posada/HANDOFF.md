@@ -11,9 +11,9 @@ A volunteer-built rebuild of https://www.posadapueblo.org/ for Elf Days, Day 26 
 - **What to do comes first.** The home page opens with who Posada helps, then one section for each reason people come: get help, find housing, give, and volunteer. Every section has the same parts in the same places: a name, one sentence, and one action on the left, and the details in ruled rows on the right.
 - **A Get Help page.** It gathers the phone number, office hours, the programs by who they're for, and Posada's Frequently Asked Questions. They were on different pages before.
 - **Housing in one list.** The eight cards that opened "Read More" pop-ups are now seven communities on one page, each with its text, its upgrades, and Posada's own photo where there is one.
-- **One message form.** The same form was on five pages. It's now on the Contact page, and links from other pages choose the topic for the visitor.
+- **One message form.** The same form was on five pages. It's now on the home and Contact pages, and links from other pages choose the topic for the visitor.
 - **Five drawings that move with the scroll.** An umbrella opens, a watering can pours, two mugs steam, a door opens, and a laundry basket fills. They're CSS only and stay still for anyone who asks for reduced motion.
-- **Posada's own green and rust**, with a dark enough version of each for text. Every text and background pair passes WCAG AA, and `scripts/contrast.mjs` fails the build otherwise.
+- **Posada's own green and rust**, with a dark enough version of each for text. The typefaces are a deliberate change: DM Serif Display and Red Hat Text replace Playfair Display and Lato, which remain the fallbacks. Every text and background pair passes WCAG AA, and `scripts/contrast.mjs` fails the build otherwise.
 - **Posada's own photos.** Children's first names on a sign in the winter coat photo were smoothed out before it was used.
 - **Private:** no cookies, analytics, embeds, or third-party scripts.
 
@@ -52,7 +52,7 @@ Everything else is plain text in `src/pages/*.astro`.
 
 | Live item | Live page | On the rebuild | Notes |
 | --- | --- | --- | --- |
-| Message form (first name, last name, phone, email, message) | Home, Programs, Services, Housing, Contact | One form on Contact: topic, name, phone or email, and an optional message | It sends nothing on the preview, and says so. See "Turn on the message form" |
+| Message form (first name, last name, phone, email, message) | Home, Programs, Services, Housing, Contact | One form, on the home and Contact pages: topic, name, phone or email, and an optional message | It sends nothing on the preview, and says so. See "Turn on the message form" |
 | Email list sign-up | Home | The "Joining the email list" topic on the form | If Posada uses a mailing service, link its sign-up page instead |
 | Donate (Colorado Gives) | Donate, Get Involved | Same link | Unchanged |
 | Back-to-School registry (Walmart) | Donate | Same link | Unchanged |
@@ -127,6 +127,7 @@ Only with Posada's written go-ahead.
 - **Hours or phone:** change them once in `site.json`. A new phone number also needs its `tel:` address approved in `scripts/check-destinations.mjs`. The header, footer, and pages read from it. The share image (`public/og.jpg`) has the phone number in it, so run `pnpm og` after a change, and update its description in `src/layouts/Base.astro`.
 - **Events:** put the next date in the status line in `events.json`.
 - **Photos:** add a JPEG to `docs/photos/`, add its name to `scripts/photos.mjs`, run `pnpm photos`, and use it with `<Photo name="…" alt="…" />`. Check photos of children for names first.
+- **Logo:** shown as Posada supplied it, and its tagline is too small to read in the header. A version without the tagline, as an SVG, would fix that.
 - **Portraits:** save a WebP in `public/images/people/` and use its name in `team.json`.
 - **Updates:** run `pnpm outdated` every few months. Versions are pinned and the lockfile is committed. As of December 26, 2026, `pnpm audit` reports 31 advisories in `tar` (through `@astrojs/vercel`), and `domutils` and `css-what` (through `astro`'s `svgo`). They run only at build time, on files in this repository. Update the parent packages when fixed versions ship.
 - **Backups:** the content is the Git repository.

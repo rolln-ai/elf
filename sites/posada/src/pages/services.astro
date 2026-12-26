@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Head from '../components/Head.astro';
+import Photo from '../components/Photo.astro';
 import Sec from '../components/Sec.astro';
 import site from '../content/site.json';
 
@@ -14,8 +15,9 @@ const services = [
 ];
 ---
 <Base title="Our Services" description="Case management, housing navigation, employment and education support, basic needs, community resources, and advocacy for people experiencing homelessness in Pueblo.">
-  <Head title="Our Services" lead="We meet individuals and families experiencing homelessness where they are, offering guidance, resources, and advocacy so every person has a real path toward stability, independence, and hope." photo="fair-signup-table-shower-trailer" alt="People in blue shirts help someone sign up at a table in the park, beside a mobile shower trailer." position="50% 40%" field="green" caption="Petra McCulley Memorial Take Care Fair and Picnic">
+  <Head title="Our Services" lead="We meet individuals and families experiencing homelessness where they are, offering guidance, resources, and advocacy so every person has a real path toward stability, independence, and hope." photo="fair-haircut-under-trees" alt="A woman in a green cap gives someone a haircut under the trees at the fair." position="50% 30%" field="green" caption="At the Petra McCulley Memorial Take Care Fair and Picnic">
     <a class="btn btn--big" href={site.phoneHref}>Call {site.phone}</a>
+    <p class="note">{site.hours}</p>
     <p><a class="link" href="/contact/?topic=housing-support#message">Send a message</a></p>
   </Head>
 
@@ -29,7 +31,9 @@ const services = [
     <div class="entries">
       {services.map((s) => (
         <section class="entry" id={s.id} aria-labelledby={`${s.id}-h`}>
-          <div class="entry__name"><h2 id={`${s.id}-h`}>{s.name}</h2></div>
+          <div class="entry__name"><h2 id={`${s.id}-h`}>{s.name}</h2>
+            {s.id === 'basic-needs' && <figure><Photo name="fair-food-volunteers" alt="Two women in red fair shirts and gloves prepare food at a table in the park." sizes="(min-width: 1000px) 430px, (min-width: 600px) 45vw, 100vw" /></figure>}
+          </div>
           <div class="entry__text">
             <p>{s.intro}</p>
             <ul class="list">{s.items.map((i) => <li>{i}</li>)}</ul>

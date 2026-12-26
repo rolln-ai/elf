@@ -99,7 +99,7 @@ try {
   if (closed.expanded !== 'false' || closed.shown || !closed.onButton) failures.push(`Escape did not close the menu: ${JSON.stringify(closed)}`);
 
   // Every drawing and photo lineup really moves with the scroll (a CSS minifier once broke this without an error).
-  for (const r of ['/', '/get-help/', '/programs/', '/housing/', '/donate/', '/get-involved/', '/events/', '/contact/']) {
+  for (const r of ['/', '/get-help/', '/programs/', '/housing/', '/donate/', '/get-involved/', '/events/']) {
     await page.setViewportSize({ width: 758, height: 900 });
     await page.goto(`${base}${r}`, { waitUntil: 'load' });
     const still = await page.evaluate(() => {
@@ -108,6 +108,11 @@ try {
     });
     if (still.length) failures.push(`${r}: not tied to the scroll: ${still.join(', ')}`);
   }
+  // The Contact page's drawing is on the first screen, so it plays once and finishes without a scroll.
+  await page.goto(`${base}/contact/`, { waitUntil: 'load' });
+  await page.waitForTimeout(2400);
+  const unfinished = await page.evaluate(() => document.getAnimations().filter((a) => a.effect.target.closest('.patio') && a.playState !== 'finished').length);
+  if (unfinished) failures.push(`/contact/: ${unfinished} parts of the drawing never finished`);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${base}/`, { waitUntil: 'load' });
 

@@ -7,9 +7,9 @@ import site from '../content/site.json';
 import { events, intro, status } from '../content/events.json';
 ---
 <Base title="Community Events" description="Posada’s community events in Pueblo: the Take Care Fair and Picnic, Winter Coat Giveaway, Pueblo Veterans Stand Down, Back to School Giveaway, and Trunk or Treat.">
-  <Head title="Community Events" lead="Haircuts, food, winter coats, school supplies, and neighborhood connection." long field="green" caption="Petra McCulley Memorial Take Care Fair and Picnic">
+  <Head title="Community Events" lead={intro} long field="green" caption="At the Petra McCulley Memorial Take Care Fair and Picnic">
+    <p class="lead"><strong>{status}</strong></p>
     <a class="btn" href={site.links.facebook}>Follow Posada on Facebook</a>
-    <p class="note">{status}</p>
     <div class="lineup lineup--fair" slot="photos">
       <Photo name="fair-haircut-kids-table" alt="A boy gets a haircut at an outdoor table while a man in green gloves looks on." position="60% 50%" eager sizes="(min-width: 600px) 50vw, 100vw" />
       <Photo name="fair-haircut-young-barber" alt="A young barber in gloves cuts a woman’s hair under a tent." position="50% 40%" eager first={false} sizes="(min-width: 600px) 25vw, 50vw" />
@@ -17,7 +17,7 @@ import { events, intro, status } from '../content/events.json';
     </div>
   </Head>
 
-  <Sec id="events" title="Join Us" field="green" under lead={intro}>
+  <Sec id="events" title="About the Events" field="green" under>
     <a slot="side" class="btn" href="/contact/?topic=events#message">Ask about an event</a>
     <ul class="rows rows--stack">
       {events.map((e) => <li id={e.id}><h3>{e.name}</h3><p>{e.text}</p></li>)}

@@ -11,6 +11,10 @@ The rebuild uses Posada's own words. These are the slips, gaps, and mismatches w
 | **Three of the four Housing tabs carry text from the Services page.** Emergency Shelter & Transitional Housing shows the case management text, Permanent & Supportive Housing shows housing navigation, and Affordable Housing Development shows employment support. | `/housing` | The tab text stays on Our Services, and the housing page links each kind of housing to its program. New text from Posada would be welcome |
 | **The tax credit has two names:** "Homeless Contribution Tax Credit (HCTC)" and "Colorado unhoused Contribution Income Tax Credit." | `/get-involved` | Homeless Contribution Tax Credit (HCTC) |
 | **Where and when to bring donated items** isn't on the site. | `/get-involved` | "Ask when and where to bring them," with the phone number |
+| **How many communities Posada has.** The site lists them but never gives a number. We counted seven, with Castle Royal's two addresses as one. | `/housing` | "Seven affordable housing communities" on the home and housing pages |
+| **What Posada runs today.** The live sentence says "emergency temporary shelter for 12 families: 7 unhoused youth (18-24), 32 units of housing for veterans, and 101 units of affordable permanent housing," which reads as if the youth were the 12 families. | `/about-us` | "For 12 families, housing for 7 unhoused youth (18–24), 32 units of housing for veterans, and 101 units of affordable permanent housing" |
+| **Whether the coat giveaway is on this winter.** The text says "this winter" and "while supplies last," but the events page says "No events at the moment." | `/services`, `/event-list` | Both lines, as written |
+| **Where the park photos were taken.** We took them to be from the Take Care Fair, because the red shirts say so. | `/services`, `/donate` | "At the Petra McCulley Memorial Take Care Fair and Picnic" under four photo groups |
 | **Rachel Schulman's name is spelled "Shulman"** in the first line of her bio. | `/our-team` | Schulman in the heading, and "Rachel" in the bio |
 
 ## Page by page
@@ -23,7 +27,7 @@ The rebuild uses Posada's own words. These are the slips, gaps, and mismatches w
 ### About
 
 - "pathways toward a independent tomorrow": "an independent tomorrow." Corrected.
-- "emergency temporary shelter for 12 families: 7 unhoused youth (18-24), 32 units…" reads as if the youth were the 12 families. The rebuild reads "for 12 families, housing for 7 unhoused youth (18–24), 32 units of housing for veterans, and 101 units of affordable permanent housing."
+- "emergency temporary shelter for 12 families: 7 unhoused youth": see above.
 
 ### Housing
 
@@ -45,6 +49,8 @@ The rebuild uses Posada's own words. These are the slips, gaps, and mismatches w
 - "Pasta" is listed twice under pantry items. The rebuild lists it once.
 - The donate page points to the Frequently Asked Questions on the home page. The rebuild has them at `/get-help/#questions`.
 
+- We added one sentence after the note that a donor's full Social Security number is required for the tax credit certificate: "Please don't send it through this website."
+
 ### Our Team
 
 - "for the past 1.5 years" in LeAnn Aumiller's bio will go out of date. A start date would last longer.
@@ -59,4 +65,4 @@ The rebuild uses Posada's own words. These are the slips, gaps, and mismatches w
 - Em dashes became commas, colons, or periods.
 - Serial commas were added ("Pots and pans" and other pairs stay as they are).
 - Some sentences were shortened, or split into a heading and a line. Meaning was kept.
-- These short labels are new because the pages needed them: the button names, "Shelter & Supportive Housing," "Vision and Approach," "Adopt a Room," "Give Items," "Claim the Tax Credit," "More Ways to Give," "Join Us," and the text on the error pages.
+- These short labels are new because the pages needed them: the button names, "Shelter & Supportive Housing," "Vision and Approach," "Adopt a Room," "Give Items," "Claim the Tax Credit," "More Ways to Give," "About the Events," and the text on the error pages.

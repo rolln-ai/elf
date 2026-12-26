@@ -16,7 +16,7 @@ const ROOT = resolve(SITE, '../..');
 const require = createRequire(join(ROOT, 'package.json'));
 const sharp = require('sharp');
 const OUT = join(HERE, 'dist');
-const BRANCH = process.env.DAY_BRANCH || 't3/day-26-posada-site';
+const BRANCH = process.env.DAY_BRANCH || 'main';
 
 const ROSTER = [
   { key: 'alongside', model: 'Fable\'s concept, extended, with drawings by Astra' },

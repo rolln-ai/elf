@@ -24,6 +24,7 @@ try {
   const page = await browser.newPage({ viewport: { width: WIN_W, height: WIN_H }, deviceScaleFactor: 2 });
   await page.goto('https://posada.elf.rolln.ai/', { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(2500); // the headline underline draws once on load
   const afterShot = await page.screenshot({ type: 'png' });
   await page.close();
 

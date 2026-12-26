@@ -593,7 +593,9 @@ def collect(
     codex_best: dict[str, tuple[str, dict[str, int], dict[str, Any]]] = {}
     # Claude Code writes one log line per content block and repeats the same
     # message usage on each, so count each message id once (keep the largest).
-    claude_best: dict[tuple[str, str], tuple[str, dict[str, int], dict[str, Any]]] = {}
+    # A resumed session gets a new file that starts with a copy of the old one,
+    # so the id is matched across sessions too, not only within one.
+    claude_best: dict[str, tuple[str, str, dict[str, int], dict[str, Any]]] = {}
 
     def add(sid: str, model: str, amounts: dict[str, int], ctx: dict[str, Any]) -> None:
         add_tokens(tokens[model], **amounts)
@@ -618,10 +620,13 @@ def collect(
             msg = obj.get("message") if isinstance(obj.get("message"), dict) else {}
             mid = msg.get("id") or obj.get("requestId") or obj.get("uuid")
             if mid:
-                key = (sid, str(mid))
+                key = str(mid)
                 prev = claude_best.get(key)
-                if prev is None or amounts.get("output", 0) >= prev[1].get("output", 0):
-                    claude_best[key] = (model, amounts, ctx)
+                if prev is None:
+                    claude_best[key] = (sid, model, amounts, ctx)
+                elif amounts.get("output", 0) >= prev[2].get("output", 0):
+                    # Stay with the session and role that logged it first.
+                    claude_best[key] = (prev[0], model, amounts, prev[3])
             else:
                 add(sid, model, amounts, ctx)
             continue
@@ -648,7 +653,7 @@ def collect(
             add(sid, model, amounts, ctx)
             session_ids.add(sid)
 
-    for (sid, _), (model, amounts, ctx) in claude_best.items():
+    for sid, model, amounts, ctx in claude_best.values():
         add(sid, model, amounts, ctx)
 
     for sid, (model, amounts, ctx) in codex_best.items():

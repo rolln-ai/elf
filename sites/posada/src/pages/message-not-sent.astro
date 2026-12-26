@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import site from '../content/site.json';
+---
+<Base title="Message Not Sent" description="Your message didn’t go through. Please call Posada instead." noindex noCanonical>
+  <Head title="Message Not Sent" lead="Your message didn’t go through. Please call Posada instead." long>
+    <a class="btn btn--big" href={site.phoneHref}>Call {site.phone}</a>
+    <p class="links"><a class="link" href="/get-help/">Get help</a> <a class="link" href="/donate/">Donate</a> <a class="link" href="/">Home</a></p>
+  </Head>
+</Base>

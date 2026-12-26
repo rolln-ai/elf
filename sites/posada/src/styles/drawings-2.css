@@ -1,0 +1,71 @@
+.patio .door-leaf {
+  transform-origin: 235px 113px;
+  transform: scaleX(.375);
+}
+
+/* The rails converge toward the far edge as the door swings inward. */
+.patio .door-top {
+  transform-origin: 235px 29px;
+  transform: skewY(-8deg) scaleY(.9);
+}
+.patio .door-bottom {
+  transform-origin: 235px 208px;
+  transform: skewY(9deg) scaleY(.9);
+}
+
+.patio .door-knob {
+  transform-origin: 141px 111px;
+  transform: scaleX(2.45);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (view-timeline-name: --patio) and (animation-range: entry 60% cover 40%) {
+    @keyframes door-swing {
+      from { transform: scaleX(1); }
+      50% { transform: scaleX(.73); }
+      to { transform: scaleX(.375); }
+    }
+    @keyframes door-angle {
+      from { transform: skewY(0deg) scaleY(1); }
+    }
+    @keyframes door-turn {
+      from { transform: scaleX(1); }
+      50% { transform: scaleX(1.3); }
+      80% { transform: scaleX(1.8); }
+      to { transform: scaleX(2.45); }
+    }
+    @keyframes door-spill {
+      from { transform: scaleX(0); }
+      50% { transform: scaleX(.44); }
+      to { transform: none; }
+    }
+
+    .patio :is(.door-leaf, .door-top, .door-bottom, .door-knob, .door-light) {
+      animation: door-swing linear both;
+      animation-timeline: --patio;
+      animation-range: entry 65% cover 39%;
+    }
+    .patio :is(.door-top, .door-bottom) { animation-name: door-angle; }
+    .patio .door-knob { animation-name: door-turn; }
+    .patio .door-light { animation-name: door-spill; }
+
+    @keyframes item-settle {
+      from { opacity: 0; transform: translateY(-18px) rotate(var(--tilt)); }
+      30% { opacity: 1; }
+      to { opacity: 1; transform: none; }
+    }
+
+    .patio :is(.item-pillow, .item-soap, .item-towels, .item-can, .item-socks) {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: item-settle ease-out both;
+      animation-timeline: --patio;
+      animation-range: cover var(--start) cover calc(var(--start) + 7%);
+    }
+    .patio .item-pillow { --start: 10%; --tilt: -4deg; }
+    .patio .item-soap { --start: 16%; --tilt: 6deg; }
+    .patio .item-towels { --start: 22%; --tilt: -5deg; }
+    .patio .item-can { --start: 28%; --tilt: 3deg; }
+    .patio .item-socks { --start: 33%; --tilt: -6deg; }
+  }
+}

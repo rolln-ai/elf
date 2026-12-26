@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import site from '../content/site.json';
+---
+<Base title="Annual Reports" description="Posada’s annual reports from 2020 to 2025: progress, milestones, and lives transformed through the Pueblo community’s generosity.">
+  <Head title="Annual Reports" lead="Discover the impact your support makes. We share our progress, celebrate milestones, and highlight lives transformed through our community’s generosity." long>
+    <a class="btn" href={site.reports[0].href}>Read the {site.reports[0].year} report (PDF)</a>
+  </Head>
+  <div class="wrap reports">
+    <ul class="rows rows--plain">
+      {site.reports.slice(1).map((r) => <li><h2 class="h3"><a href={r.href}>{r.year} Annual Report (PDF)</a></h2></li>)}
+    </ul>
+  </div>
+</Base>

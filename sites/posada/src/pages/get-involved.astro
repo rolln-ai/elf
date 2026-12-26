@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import Sec from '../components/Sec.astro';
+import DrawWater from '../components/DrawWater.astro';
+import site from '../content/site.json';
+---
+<Base title="Volunteer" description="Volunteers play an essential role in Posada’s ability to serve Pueblo. Help with maintenance, landscaping, or special projects, or adopt a room at the Elko Family Shelter.">
+  <Head title="Volunteer" lead="Your time, experience, and skills provide meaningful support to people who are working to create stability in their lives." photo="fair-smiling-pair" alt="A man in a brown polo shirt and a smiling woman in a red fair shirt and cap stand together under summer trees." position="50% 22%" field="green" caption="At the Petra McCulley Memorial Take Care Fair and Picnic">
+    <a class="btn btn--big" href="/contact/?topic=volunteering#message">Offer your time</a>
+    <p><a class="link" href={site.phoneHref}>Call {site.phone}</a></p>
+  </Head>
+
+  <Sec id="adopt-a-room" title="Adopt a Room" field="green" under lead="For organizations, at the Elko Family Shelter.">
+    <a slot="side" class="btn" href="/contact/?topic=volunteering#message">Ask about a room</a>
+    <p class="statement">Adopting a room helps create a <em>clean, welcoming, and dignified</em> space for families in need of shelter.</p>
+  </Sec>
+
+  <Sec id="skills" title="Who We Are Looking For" lead="We welcome individuals and groups with skills such as these.">
+    <a slot="side" class="btn" href="/contact/?topic=volunteering#message">Offer your time</a>
+    <DrawWater slot="art" />
+    <ul class="rows rows--names">
+      <li><h3>Maintenance and repair</h3></li>
+      <li><h3>Landscaping and property care</h3></li>
+      <li><h3>Support for special projects</h3></li>
+    </ul>
+  </Sec>
+
+  <Sec id="give" title="Ways to Donate" field="rust" lead="Financial contributions support housing programs, emergency temporary shelter, youth services, outreach efforts, and essential items for individuals and families.">
+    <a slot="side" class="btn" href={site.links.donate}>Give on Colorado Gives</a>
+    <ul class="rows rows--stack">
+      <li><h3><a href="/donate/#tax-credit">Homeless Contribution Tax Credit</a></h3><p>Donations of $100 or more may be eligible for a credit equal to 25 percent of your contribution.</p></li>
+      <li><h3><a href="/donate/#items">Donation Items</a></h3><p>In-kind contributions meet immediate needs for families and young adults entering shelter or transitioning into housing.</p></li>
+    </ul>
+  </Sec>
+</Base>

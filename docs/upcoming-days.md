@@ -46,7 +46,7 @@ Each line comes from the organization's own site, and every URL loaded (HTTP 200
 | Organization | City | Official site | What they do (from their site) |
 | --- | --- | --- | --- |
 | Pueblo Cooperative Care Center | Pueblo | https://cooperativecare.org/ | "A community faith-based organization with a mission to prevent hunger and improve the quality of life to citizens residing in Pueblo County" (home page). |
-| Posada | Pueblo | https://www.posadapueblo.org/ | Supports young adults and families experiencing homelessness or housing instability in Pueblo (home page). |
+| Posada | Pueblo | https://www.posadapueblo.org/ | Supports young adults and families experiencing homelessness or housing instability in Pueblo (home page). **Started Dec 26, 2026 (Day 26)** |
 
 ## Mountains
 

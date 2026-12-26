@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import MessageForm from '../components/MessageForm.astro';
+import DrawCoffee from '../components/DrawCoffee.astro';
+import site from '../content/site.json';
+---
+<Base title="Contact Posada" description={`Call Posada at ${site.phone}, ${site.hours}, send a message, or visit ${site.street} in Pueblo, Colorado.`}>
+  <section class="sec sec--contact" aria-labelledby="contact-h">
+    <div class="wrap grid">
+      <div class="side">
+        <h1 class="h2" id="contact-h">Contact Posada</h1>
+        <div class="side__copy">
+          <p>Whether you need assistance, want to learn more about our services, or hope to partner with us, we’re ready to connect.</p>
+          <a class="btn btn--big" href={site.phoneHref}>Call {site.phone}</a>
+          <p class="note">{site.hours}<br><a href={site.links.maps}>{site.street}, {site.city}</a></p>
+          <a class="link" href={site.links.facebook}>Posada on Facebook</a>
+        </div>
+        <DrawCoffee />
+      </div>
+      <MessageForm labelledby="contact-h" />
+    </div>
+  </section>
+</Base>

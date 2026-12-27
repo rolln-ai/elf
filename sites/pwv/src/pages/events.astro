@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import Sec from '../components/Sec.astro';
+import data from '../content/events.json';
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Denver' }).format(new Date());
+const events = data.events.filter((e) => e.date >= today);
+const day = (d: string) => new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`));
+const hour = (t: string) => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}${m ? `:${String(m).padStart(2, '0')}` : ''} ${h < 12 ? 'a.m.' : 'p.m.'}`; };
+const stamp = (d: string, t: string) => `${d.replace(/-/g, '')}T${t.replace(':', '')}00`;
+const google = (e: (typeof events)[number]) => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.title)}&dates=${stamp(e.date, e.start)}/${stamp(e.date, e.end)}&ctz=America/Denver&location=${encodeURIComponent(e.place)}`;
+---
+<Base title="Events" description="Upcoming PWV board meetings, talks, outings, and service events open to the public.">
+  <Head title="Events" lead="PWV has events for both members and non-members including speakers, outings and service events like trail restoration projects. We hope you will join us!">
+    <a class="button arrow" href="/newsletter-sign-up/">Get event news by email</a>
+    <a class="plain" href="/public-workdays/">Public Workdays</a>
+  </Head>
+  <Sec id="upcoming" title="Upcoming events" lead="These are the future events available to the general public.">
+    <dl class="rows events">
+      {events.map((e) => (
+        <div data-date={e.date}>
+          <dt><time datetime={`${e.date}T${e.start}`}>{day(e.date)}</time></dt>
+          <dd><p><strong>{e.title}</strong><br>{hour(e.start)} to {hour(e.end)}, {e.place.replace(' - ', ', ')}</p><p><a href={google(e)} aria-label={`Add ${e.title}, ${day(e.date)}, to Google Calendar`}>Google Calendar</a></p></dd>
+        </div>
+      ))}
+    </dl>
+    <p class="no-events" hidden={events.length > 0}>No public events are listed right now.</p>
+  </Sec>
+  <Sec id="board-meetings" title="PWV board meetings" ground="forest" lead="The general public and PWV members are welcome to attend.">
+    <a slot="act" class="arrow" href="/contact-us/5-board-of-directors/">Request the Zoom login</a>
+    <p>Monthly Board Meetings are scheduled for the third Thursday of each month with the exception of May (no meeting scheduled).</p>
+    <p>Meetings are held in person at the Arapaho and Roosevelt National Forests Office at 2150 Centre Ave, Building E, Fort Collins, CO 80526 and on Zoom. For virtual meetings, non-members can request login information to join the meeting.</p>
+    <p>To learn about past board meetings, you can view the <a href="/about-us/documents-minutes/">Board Meeting Minutes</a>.</p>
+  </Sec>
+</Base>

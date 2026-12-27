@@ -1,0 +1,22 @@
+---
+interface Trail { key: string; slug: string; area: string; areaName: string; number: string; name: string; miles: string; hiker: string; stock: string; dogs: string; bikes: string; winterOnly: boolean; tags: string[] }
+interface Props { trails: Trail[]; area?: boolean; label: string }
+const { trails, area = false, label } = Astro.props;
+---
+<table class:list={['trails-table', area && 'trails-table--area']} role="table" aria-label={label}>
+  <thead role="rowgroup"><tr role="row">
+    <th role="columnheader" scope="col">Trail</th><th role="columnheader" scope="col">One-way miles</th><th role="columnheader" scope="col">Hikers</th><th role="columnheader" scope="col">Stock</th><th role="columnheader" scope="col">Dogs</th><th role="columnheader" scope="col">Bicycles</th>
+  </tr></thead>
+  <tbody role="rowgroup">
+    {trails.map((t) => (
+      <tr role="row" data-area={t.area} data-tags={t.tags.join(' ')} data-hiker={t.hiker.split('/')[0].toLowerCase()} data-name={t.name.toLowerCase()}>
+        <th role="rowheader" scope="row"><a href={`/trails/${t.area}/${t.slug}/`}>{t.name}</a><span>{area ? `${t.areaName}, ` : ''}No. {t.number}{t.winterOnly ? ', winter only' : ''}</span></th>
+        <td role="cell" data-label="One-way miles">{t.miles}</td>
+        <td role="cell" data-label="Hikers">{t.hiker}</td>
+        <td role="cell" data-label="Stock">{t.stock}</td>
+        <td role="cell" data-label="Dogs">{t.dogs}</td>
+        <td role="cell" data-label="Bicycles">{t.bikes}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import Sec from '../../components/Sec.astro';
+import TrailTable from '../../components/TrailTable.astro';
+import index from '../../content/trail-index.json';
+import site from '../../content/site.json';
+const trails = [...index.trails].sort((a, b) => a.name.localeCompare(b.name));
+const FS = 'https://www.fs.usda.gov/r02/arp';
+---
+<Base title="Trail Finder" description="Find a trail in the Canyon Lakes Ranger District by area, interest, and difficulty, with descriptions, maps, and regulations for 62 trails." ground="cream">
+  <Head title="Trail Finder" lead="Here you will find helpful information to make your day hike, stock outing, camping, or backpacking trip safe and enjoyable.">
+    <a class="button arrow" href="/trails/trail-conditions/">Check trail conditions</a>
+    <a class="plain" href={site.visitorCenter.phoneHref}>Call the USFS: {site.visitorCenter.phone}</a>
+  </Head>
+  <div class="wrap" id="finder">
+    <form class="finder needs-js" role="search" aria-label="Filter trails">
+      <div><label for="f-name">Trail name</label><input id="f-name" name="name" type="search" autocomplete="off"></div>
+      <div><label for="f-area">Area</label><select id="f-area" name="area"><option value="">All areas</option>{index.areas.map((a) => <option value={a.key}>{a.name}</option>)}</select></div>
+      <div><label for="f-interest">Interest</label><select id="f-interest" name="interest"><option value="">All trails</option><option value="winter">Cameron Pass winter activities</option><option value="stock">Stock trails</option><option value="bikes">Bicycle friendly trails</option><option value="dogs">Dogs off-leash trails</option></select></div>
+      <div><label for="f-hiker">Hikers</label><select id="f-hiker" name="hiker"><option value="">Any difficulty</option><option value="easy">Easy</option><option value="moderate">Moderate</option><option value="difficult">Difficult</option></select></div>
+      <p><span id="f-count" role="status">{trails.length} trails</span> <button class="linkish" type="reset" hidden>Show all trails</button></p>
+    </form>
+    <TrailTable trails={trails} area label="All trails" />
+    <p class="after">Always check trail descriptions for regulations and seasonal closings on open trails.</p>
+  </div>
+  <Sec id="news" title="Current trail news" ground="forest">
+    <dl class="rows rows--stack">
+      <div><dt>North Fork</dt><dd>Trail open but re-routed due to large animal carcass. Be cautious of predators. August 25, 2026. <a href="https://www.fs.usda.gov/r02/arp/recreation/trails/north-fork-trail">North Fork Trail on the Forest Service website</a></dd></div>
+      <div><dt>Mountain lions</dt><dd>In 2026 the news has been active with reports of mountain lion activity. You can read how to deal with those big cats on the <a href="https://cpw.state.co.us/living-mountain-lions">CPW website</a>.</dd></div>
+      <div><dt>Road closures and fire restrictions</dt><dd>Other information such as road closures and fire restrictions can be found on the <a href={FS}>USDA Forest Service website</a>.</dd></div>
+      <div><dt>Trailnotes videos</dt><dd>Now you can view <a href="/trails/trailnotes-videos/">trail information videos</a> of some of our most popular trails.</dd></div>
+    </dl>
+  </Sec>
+  <Sec id="areas" title="Trails by area" ground="gold">
+    <ul class="dir">{index.areas.map((a) => <li><a class="arrow" href={`/trails/${a.key}/`}>{a.name}</a></li>)}</ul>
+  </Sec>
+  <Sec id="hiking-with-kids" title="Hiking with kids" ground="cream">
+    <ul class="dir dir--small">
+      <li><a class="arrow" href="https://pwv.org/images/kin/KIN_Trails_for_Children_FINAL.pdf">Recommended Trails for Children (PDF)</a></li>
+      <li><a class="arrow" href="https://pwv.org/images/kin/KIN_Hiking_With_Kids_2024_compressed.pdf">Hiking With Kids Brochure (PDF)</a></li>
+      <li><a class="arrow" lang="es" href="https://pwv.org/images/kin/Hiking_with_Kids_Brochure_Spanish.pdf">Folleto de senderismo con niños (PDF)</a></li>
+    </ul>
+  </Sec>
+  <Sec id="dogs" title="Good reasons to leash your dog" ground="gold">
+    <a slot="act" class="arrow" href="/trails/?interest=dogs#finder">Dogs off-leash trails</a>
+    <ul class="list">
+      <li>Leashes protect dogs from becoming lost and from other wilderness hazards.</li>
+      <li>Unleashed dogs may intimidate other visitors and their dogs and may deprive other visitors of a peaceful wilderness experience.</li>
+      <li>Unleashed dogs may harass, injure, and sometimes kill wildlife.</li>
+      <li>A leashed dog’s keen senses can alert you to nearby wildlife or other wilderness visitors.</li>
+      <li>Unleashed dogs increase the probability of dogs being banned from your favorite public lands.</li>
+      <li>Failure to leash your dog on trails that prohibit off-leash dogs may result in a fine.</li>
+    </ul>
+    <p>Please be aware that all Canyon Lakes Ranger District trails are open to dogs ON-leash except Twin Sisters Trail.</p>
+  </Sec>
+  <Sec id="more" title="Before you go" ground="cream">
+    <ul class="dir dir--small">
+      <li><a class="arrow" href="/trails/leave-no-trace/">Leave No Trace</a></li>
+      <li><a class="arrow" href="https://pwv.org/images/PublicTrailInformation/Trails_Comparison_Charts/stock-trails-comparison-chart.pdf">Stock Trails Comparison Chart (PDF)</a></li>
+      <li><a class="arrow" href="https://www.natgeomaps.com/trail-maps/trails-illustrated-maps/colorado">Trails Illustrated maps</a></li>
+      <li><a class="arrow" href="/donate/">Make a donation</a></li>
+    </ul>
+  </Sec>
+</Base>

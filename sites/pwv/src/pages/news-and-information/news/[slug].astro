@@ -1,0 +1,40 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { allPosts, longDate, picFor, altFor, postHtml } from '../../../lib/news';
+import topicData from '../../../content/topics.json';
+export async function getStaticPaths() {
+  const posts = await allPosts();
+  return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, newer: posts[i - 1], older: posts[i + 1] } }));
+}
+const { post, newer, older } = Astro.props;
+const html = postHtml(post.rendered?.html ?? '');
+const pic = picFor(post.data.lead);
+// Leave out a lead picture the post repeats in its own text, and the two generic header banners.
+const lead = pic && !html.includes(`/news/${pic.name}.webp`) && !/news-header|newsletter-header|thank-you-header/.test(pic.name) ? pic : undefined;
+const topics = topicData.topics.filter((t) => t.posts.includes(post.id));
+const plain = html.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/g, ' ').replace(/\s+/g, ' ').trim();
+const description = plain.length > 60 ? `${plain.slice(0, 150).replace(/\s+\S*$/, '')}...` : `${post.data.title}, from Poudre Wilderness Volunteers.`;
+const name = (t: string) => t.toLowerCase().replace(/[^a-z]+/g, '-');
+---
+<Base title={post.data.title} description={description} ground="cream">
+  <article class="wrap head article" data-verbatim>
+    <a class="up" href="/news-and-information/news/">Latest News</a>
+    <h1 class="h1 h1--long">{post.data.title}</h1>
+    <div class="grid">
+      <aside>
+        <p><time datetime={post.data.date.slice(0, 10)}>{longDate(post.data.date)}</time></p>
+        {topics.map((t) => <p><a href={`/news-and-information/resources/#${name(t.name)}`}>{t.name}</a></p>)}
+      </aside>
+      <div class="prose">
+        {lead && <img src={`/news/${lead.name}.webp`} width={lead.w} height={lead.h} alt={altFor(lead.name)} class={lead.w < 480 ? 'small' : undefined}>}
+        <div set:html={html} />
+      </div>
+    </div>
+  </article>
+  <nav class="wrap" aria-label="More news">
+    <ul class="dir dir--small pager">
+      {newer && <li><a class="arrow" href={`/news-and-information/news/${newer.id}/`} data-verbatim>{newer.data.title}</a></li>}
+      {older && <li><a class="arrow" href={`/news-and-information/news/${older.id}/`} data-verbatim>{older.data.title}</a></li>}
+    </ul>
+  </nav>
+</Base>

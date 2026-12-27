@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import Sec from '../../components/Sec.astro';
+import Photo from '../../components/Photo.astro';
+import Videos from '../../components/Videos.astro';
+import videos from '../../content/videos.json';
+---
+<Base title="Mounted Patrols" description="Mounted Patrol members ride the trails of the Canyon Lakes Ranger District and carry gear for trail restoration teams." ground="cream">
+  <Head title="Mounted Patrols" lead="Mounted Patrol members are an invaluable part of PWV. Their goal is the same as hiking patrollers, which is to educate trail users about the regulations of each trail as well as Leave No Trace principles." photo="mounted-patrol-pack-horses" alt="Mounted Patrol riders with a string of loaded pack horses in the forest." position="50% 30%">
+    <a class="button arrow" href="/join/">Learn how to join PWV</a>
+    <a class="plain" href="/trails/?interest=stock">Stock trails</a>
+  </Head>
+  <Sec id="gear" title="Another crucial role" ground="forest">
+    <Photo slot="act" name="rider-and-deer" alt="A smiling rider on a buckskin horse, with a mule deer behind." sizes="(min-width: 700px) 38vw, 91vw" />
+    <p>Another crucial role for Mounted Patrol is for horses to carry gear used by trail restoration teams, (e.g. saws, lumber, shovels, etc.) Horses are also used to move heavy logs off trails.</p>
+    <p>Whether out for a leisurely ride, or delivering gear to a restoration site, mounted patrollers get to enjoy the trails, and at the same time ensure that the trails remain safe for all.</p>
+  </Sec>
+  <Sec id="while-patrolling" title="While patrolling" ground="cream">
+    <a slot="act" class="arrow" href="/trails/trail-conditions/">Trail conditions</a>
+    <p>They ride the trails in the Canyon Lakes District of the U.S. Forest Service, which includes Arapaho and Roosevelt National Forests & Pawnee National Grassland.</p>
+    <p>While patrolling, Mounted Patrol members keep records and report observations to the U.S. Forest Service. Members engage with hikers, bikers and riders on the trails to educate and answer any questions the trail users may have. Members look for and report trail-safety issues including downed trees and washouts. Illegal/improper campsites and fire rings are dispersed and trash is removed.</p>
+  </Sec>
+  <Sec id="meet" title="Meet two of our Mounted Patrol members" ground="gold">
+    <a slot="act" class="arrow" href="/about-us/member-profiles/">More member profiles</a>
+    <Videos videos={videos.members.filter((v) => v.poster === 'brenda-dyer-and-loralee-carter')} level={3} />
+  </Sec>
+</Base>

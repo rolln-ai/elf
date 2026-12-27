@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import Sec from '../../components/Sec.astro';
+import board from '../../content/board.json';
+---
+<Base title="Boards & Committees" description="The 2027 governing board, advisory board, and committees of Poudre Wilderness Volunteers." ground="cream">
+  <Head title="Boards & Committees" long lead="PWV has no paid staff and is managed by an elected board of directors and officers." up={['About Us', '/about-us/']}>
+    <a class="button arrow" href="/contact-us/5-board-of-directors/">Contact the board</a>
+    <a class="plain" href="/about-us/documents-minutes/">Documents & Minutes</a>
+  </Head>
+  <Sec id="governing" title="Governing Board 2027" ground="forest">
+    <img slot="act" src="/news/board-2027.webp" width="1200" height="1202" alt="Portraits of the 16 members of the 2027 governing board, in the same order as the list." loading="lazy">
+    <ol class="roster">{board.governing.map(([name, role]) => <li><strong>{name}</strong>{role && <span>{role}</span>}</li>)}</ol>
+  </Sec>
+  <Sec id="advisory" title="Advisory Board 2027" ground="cream">
+    <ul class="names">{board.advisory.map((n) => <li>{n}</li>)}</ul>
+  </Sec>
+  <Sec id="committees" title="PWV Committees" ground="gold">
+    <dl class="facts">{board.committees.map(([c, who]) => <div><dt>{c}</dt><dd>{who}</dd></div>)}</dl>
+  </Sec>
+</Base>

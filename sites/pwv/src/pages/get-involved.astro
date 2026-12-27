@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import Sec from '../components/Sec.astro';
+import Photo from '../components/Photo.astro';
+import site from '../content/site.json';
+---
+<Base title="Get Involved" description="Board meetings, guided hikes, presentations, public workdays, membership, and giving. No membership required.">
+  <Head title="Get Involved" lead="Whether you’re a lifelong hiker or just beginning to explore the trails of Northern Colorado, there are many ways to connect with Poudre Wilderness Volunteers, no membership required." photo="crew-setting-rocks" alt="Volunteers in hard hats work a rock loose with a pry bar." position="50% 34%">
+    <a class="button arrow" href="/events/">Upcoming events</a>
+  </Head>
+  <Sec id="workday" title="Attend a public workday" lead="No experience necessary, just a willingness to dig in.">
+    <a slot="act" class="arrow" href="/public-workdays/">Attend a public work day</a>
+    <p>Roll up your sleeves and make a direct difference on the trails. Our public workdays invite community members to join PWV volunteers for hands-on trail maintenance and restoration projects.</p>
+    <p>Some of our recent workdays have been:</p>
+    <ul class="list"><li>Fish Creek Trail public work day</li><li>Fort Collins Clean-up Event</li><li>Lady Moon ADA trail construction</li></ul>
+  </Sec>
+  <Sec id="hike" title="Join us on the trail" ground="forest">
+    <a slot="act" class="arrow" href="/events/">Join us on the trail</a>
+    <p>Our guided hikes offer a unique opportunity to explore the wilderness alongside experienced PWV volunteer rangers. Learn about Leave No Trace principles, local ecology, and trail stewardship firsthand, while enjoying some of the most beautiful landscapes in Colorado.</p>
+  </Sec>
+  <Sec id="presentation" title="Attend a presentation or workshop" ground="cream">
+    <Photo slot="act" name="map-and-compass-class" alt="PWV members lean over a map at a map and compass class." sizes="(min-width: 700px) 38vw, 91vw" />
+    <p>Throughout the year, PWV hosts public presentations and workshops on topics ranging from wilderness navigation and wildlife identification to wildfire recovery and trail safety. These programs are open to the community and designed to deepen your connection to the natural places we all enjoy.</p>
+    <p>Some of our public presentations include:</p>
+    <ul class="list"><li>Amphibians and Reptiles</li><li>U.S. Forest Service Q and A: from Beetle Kill to Volunteering</li><li>Antarctica today</li><li>Reading the Skies (Plan Ahead, Prepare, Evaluate: skills to interpret the clouds)</li></ul>
+    <p><a class="arrow" href="/events/">Attend a presentation</a></p>
+  </Sec>
+  <Sec id="member" title="Become a member" ground="gold" lead="Recruitment opens each January.">
+    <a slot="act" class="arrow" href="/join/">Join</a>
+    <p>PWV members make a commitment to “hike and ride with a purpose,” patrolling the trails and serving as the eyes and ears of the U.S. Forest Service. Being a member comes with not only the satisfaction of taking action to preserve the wilderness we enjoy, but also some extra training, presentations and get-togethers that are not open to the public.</p>
+    <p>Some recent member benefits include:</p>
+    <ul class="list"><li>A year end event to review the year’s accomplishments</li><li>Classes in basic first aid, as well as classes in wilderness first aid taught by accredited trainers</li><li>Presentations from Bird Conservancy of the Rockies</li><li>Map and Compass classes</li><li>Classes in tectonics and geology of the Rockies</li><li>Llamas!</li><li>Privileged use of certain forest service facilities as base camp for work days</li><li>Social get-togethers</li></ul>
+  </Sec>
+  <Sec id="board-meetings" title="Attend our monthly board meetings" ground="cream" lead="All are welcome to attend.">
+    <a slot="act" class="arrow" href="/events/">Meeting dates</a>
+    <p>Each month, on the third Thursday of the month (except for May when we do our spring training), PWV holds its board meetings.</p>
+    <p>You can review the information from recent board meetings on <a href="/about-us/documents-minutes/">Documents & Minutes</a>, and see <a href="/about-us/board-committees/">our 2027 board</a>.</p>
+  </Sec>
+  <Sec id="donate" title="Donate" ground="forest" lead="We rely entirely on donations and volunteers to fund our programs.">
+    <a slot="act" class="button arrow" href="/donate/">Donate</a>
+    <p>Your tax-deductible gift goes directly to the work of educating the public and maintaining the trails and wild places we all cherish. See our <a href={site.links.form990}>tax form 990, and non-profit information</a>.</p>
+  </Sec>
+</Base>

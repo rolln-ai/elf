@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import Sec from '../../components/Sec.astro';
+import docs from '../../content/documents.json';
+const [latest] = docs.newsletters;
+---
+<Base title="Poudre Trails Newsletters" description="Every issue of Poudre Trails, the PWV newsletter, from 1996 to today." ground="cream">
+  <Head title="Newsletters" lead={`Poudre Trails is the PWV newsletter. The latest issue is ${latest.label}.`}>
+    <a class="button arrow" href={latest.href}>Read {latest.label} (PDF)</a>
+    <a class="plain" href="/newsletter-sign-up/">Subscribe</a>
+  </Head>
+  <Sec id="poudre-trails" title="Poudre Trails" lead="Every issue is a PDF.">
+    <ul class="names issues">{docs.newsletters.map((d) => <li><a href={d.href}>{d.label}</a></li>)}</ul>
+  </Sec>
+  <Sec id="clrd" title="Canyon Lakes Ranger District Volunteer Newsletters" ground="forest">
+    <ul class="dir dir--small">{docs.clrd.map((d) => <li><a class="arrow" href={d.href}>{d.label}</a></li>)}</ul>
+  </Sec>
+</Base>

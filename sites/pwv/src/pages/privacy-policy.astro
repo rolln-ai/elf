@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import Sec from '../components/Sec.astro';
+const preview = process.env.INDEXABLE !== '1';
+---
+<Base title="Privacy" description="What this website does with visitor information." ground="cream">
+  <Head title="Privacy" lead="This website doesn’t use analytics, advertising, or tracking cookies." />
+  <Sec id="messages" title="Messages">
+    <p>{preview ? 'The forms on this preview don’t send or store anything.' : 'What you type into a form goes by email to Poudre Wilderness Volunteers. This website keeps no copy.'}</p>
+    <p>We use your email to send you newsletter information, if you ask for it.</p>
+  </Sec>
+  <Sec id="other-sites" title="Other websites" ground="forest">
+    <p>Donations are made on Colorado Gives. Videos play from PWV’s video storage at Amazon when you press play. Trail reports are at clrdvol.org. Each of these websites has its own privacy policy.</p>
+  </Sec>
+</Base>

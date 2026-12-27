@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import Sec from '../../components/Sec.astro';
+import docs from '../../content/documents.json';
+const [latest] = docs.factSheets;
+---
+<Base title="Fact Sheets" description="What PWV members did each year: annual fact sheets from 2013 to 2025." ground="cream">
+  <Head title="Fact Sheets" lead="In 2025, we contacted more than 9,729 trail users while completing over 1,001 patrols, and removed over 2,997 trees from trails.">
+    <a class="button arrow" href={latest.href}>{latest.label} fact sheet (PDF)</a>
+    <a class="plain" href="/news-and-information/news/649-pwv-2025-fact-sheet/">Read about 2025</a>
+  </Head>
+  <Sec id="past" title="Past fact sheets">
+    <ul class="dir dir--small">{docs.factSheets.slice(1).map((d) => <li><a class="arrow" href={d.href}>{d.label}</a></li>)}</ul>
+  </Sec>
+</Base>

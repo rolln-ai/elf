@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import Sec from '../../components/Sec.astro';
+import Photo from '../../components/Photo.astro';
+import Videos from '../../components/Videos.astro';
+import videos from '../../content/videos.json';
+---
+<Base title="Restoration" description="PWV’s restoration team clears fallen trees, builds bridges, and repairs trails in the Canyon Lakes Ranger District." ground="cream" saw>
+  <Head title="Restoration" lead="Without the PWV restoration team, the Forest Service would have a difficult time keeping up with the work." photo="log-bridge-creek-wide" alt="A crew works along a log over a creek in a spruce forest." position="50% 60%">
+    <a class="button arrow" href="/public-workdays/">Join a public workday</a>
+    <a class="plain" href="/join/">Learn how to join PWV</a>
+  </Head>
+  <Sec id="the-work" title="The work">
+    <a slot="act" class="arrow" href="/trails/cameron-peak-fire-trail-restoration-project/">After the Cameron Peak Fire</a>
+    <p>There are over 60 trails in the Canyon Lakes District of the US Forest Service that need monitoring for fallen trees, erosion, rock slides, wild fires, flooding. Bridges need building and repair.</p>
+    <p>Most restoration projects are performed during the workday, but projects further into the wilderness can require a team to backpack in. The PWV Mounted Patrol also plays a crucial role, carrying in necessary gear (e.g. saws, lumber, shovels, etc.)</p>
+  </Sec>
+  <Sec id="public-help" title="Extra hands" ground="forest">
+    <Photo slot="act" name="sawyer-cutting-downed-tree" alt="A crew in PWV shirts clears branches from a downed tree." sizes="(min-width: 700px) 38vw, 91vw" />
+    <p>Although most restoration work is done by PWV members, each year PWV enlists the public for help. Individuals, teams from corporations and organizations provide extra hands needed on large projects.</p>
+    <p><a href="/contact-us/17-request-a-trail-workday-for-your-company-or-organization/">Request a trail workday for your company or organization</a></p>
+    <div slot="below" class="wrap saw-end"><svg class="crosscut stroke" aria-hidden="true"><use href="#saw"/></svg></div>
+  </Sec>
+  <Sec id="videos" title="Videos" ground="gold">
+    <a slot="act" class="arrow" href="/about-us/videos/">All PWV videos</a>
+    <Videos videos={videos.program.filter((v) => ['nft-build-2024', 'introductiontotrailcrew'].includes(v.poster))} level={3} />
+  </Sec>
+</Base>

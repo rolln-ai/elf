@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import site from '../content/site.json';
+---
+<Base title="Poudre Wilderness Volunteers | Northern Colorado" description="Become a volunteer ranger, find a trail, or donate to Poudre Wilderness Volunteers in Fort Collins, Colorado." saw>
+    <div class="wrap opening">
+      <h1><span>Hike and ride</span> <span>with a purpose</span></h1>
+      <svg class="crosscut" aria-hidden="true"><use href="#saw"/></svg>
+      <section class="choice grid">
+        <h2>Volunteer ranger</h2>
+        <p>Apply starting in January, interview in March or April, train in the field in May, and patrol at least six days a year.</p>
+        <a class="arrow" href="/contact-us/3-recruitmentvolunteering/">Put me on the list</a>
+      </section>
+      <section class="choice grid">
+        <h2>Find a trail</h2>
+        <p>Find trail descriptions, maps, and regulations by area, plus <a href="/trails/trail-conditions/">trail conditions</a> from PWV members.</p>
+        <a class="arrow" href="/trails/">Open Trail Finder</a>
+      </section>
+      <section class="choice grid">
+        <h2>Donate</h2>
+        <p>We’re 100% volunteer with no paid staff, so every dollar donated goes toward our work.</p>
+        <a class="arrow" href={site.links.donate}>Give online</a>
+      </section>
+      <Photo name="patrol-rock-wall-canyon" class="patrol" alt="Two patrollers on a stone wall trail above the canyon." eager sizes="(min-width: 1210px) 1100px, 91vw" />
+    </div>
+
+    <section class="wrap grid block join">
+      <div class="intro">
+        <h2>How to join</h2>
+        <p>Volunteer rangers patrol the Canyon Lakes Ranger District on foot or horseback, answer questions, and report trail damage to the U.S. Forest Service.</p>
+        <a class="button arrow" href="/contact-us/3-recruitmentvolunteering/">Put me on the list</a>
+        <a class="plain" href="/join/">Membership requirements</a>
+      </div>
+      <dl class="detail rows">
+        <div>
+          <dt>January</dt>
+          <dd>Join the list to hear when applications open each January. Apply online through early March.</dd>
+        </div>
+        <div>
+          <dt>March and April</dt>
+          <dd>Interview with PWV volunteers and Forest Service personnel.</dd>
+        </div>
+        <div>
+          <dt>May</dt>
+          <dd>New members attend a mandatory weekend of field training.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="forest">
+      <div class="wrap block">
+        <div class="grid work">
+          <div class="intro">
+            <h2>Public workdays</h2>
+            <p>Adults and older teens can help clear downed trees and restore trails alongside volunteer rangers.</p>
+            <a class="button arrow" href="/events/">Upcoming events</a>
+            <a class="plain" href="/public-workdays/">Public workday details</a>
+          </div>
+          <Photo name="sawyers-big-log" alt="Two volunteers in yellow hard hats working on a fallen tree." sizes="(min-width: 700px) 46vw, 91vw" />
+        </div>
+        <svg class="crosscut stroke" aria-hidden="true"><use href="#saw"/></svg>
+        <div class="grid packing">
+          <div>
+            <h3>What to bring</h3>
+            <p>Sturdy, closed-toe boots, water, snacks, sun protection, and layers for changing mountain weather.</p>
+          </div>
+          <div>
+            <h3>What to expect</h3>
+            <p>No prior experience is needed. Workdays generally run four to six hours. Work gloves and basic tools are provided.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cream">
+      <div class="wrap grid block trails">
+        <div class="intro">
+          <h2>Trails by area</h2>
+          <p>Check trail descriptions, maps, and regulations before heading out.</p>
+          <a class="button arrow" href="/trails/trail-conditions/">Check trail conditions</a>
+          <Photo name="wildflower-trail-hiker" alt="A hiker follows a trail through yellow wildflowers toward the mountains." sizes="(min-width: 700px) 40vw, 91vw" />
+        </div>
+        <ul class="detail dir">
+          <li><a class="arrow" href="/trails/big-thompson-estes-park/">Big Thompson/Estes Park</a></li>
+          <li><a class="arrow" href="/trails/lower-poudre-canyon/">Lower Poudre Canyon</a></li>
+          <li><a class="arrow" href="/trails/upper-poudre-canyon/">Upper Poudre Canyon</a></li>
+          <li><a class="arrow" href="/trails/pawnee-buttes/">Pawnee Buttes</a></li>
+          <li><a class="arrow" href="/trails/pingree-park/">Soule Park (Pingree Park) Area</a></li>
+          <li><a class="arrow" href="/trails/rawah-wilderness-trails/">Rawah Wilderness</a></li>
+          <li><a class="arrow" href="/trails/redfeather-lakes/">Red Feather Lakes Area</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap block">
+      <Photo name="bridge-little-beaver-finished" class="bridge" alt="Two volunteers cross the new footbridge over Little Beaver Creek." sizes="(min-width: 1210px) 1100px, 91vw" />
+      <div class="grid give">
+        <div class="intro">
+          <h2>Your donation matters</h2>
+          <p>Your gift helps provide training, tools, and supplies for patrolling and restoring trails.</p>
+          <a class="button arrow" href={site.links.donate}>Donate online</a>
+          <a class="plain" href={site.links.donateByMail}>Donate by mail (PDF)</a>
+        </div>
+        <div class="detail">
+          <h3>Restoration</h3>
+          <p>In 2025, volunteers removed over 2,997 trees from trails and cleared brush and limbs from over 11.9 miles of trails.</p>
+          <p>Crews built bridges, rock walls, and steps.</p>
+        </div>
+      </div>
+    </section>
+</Base>

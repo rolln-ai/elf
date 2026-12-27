@@ -1,0 +1,24 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Head from '../../../components/Head.astro';
+import TrailTable from '../../../components/TrailTable.astro';
+import index from '../../../content/trail-index.json';
+export function getStaticPaths() {
+  return index.areas.map((area) => ({ params: { area: area.key }, props: { area } }));
+}
+const { area } = Astro.props;
+const trails = index.trails.filter((t) => t.area === area.key);
+const map = `https://www.google.com/maps/d/viewer?mid=${area.map.match(/mid=([\w-]+)/)![1]}`;
+const list = trails.map((t) => t.name);
+const some = trails.length > 1 ? `${trails.length} trails, from ${list[0]} to ${list[list.length - 1]}` : list[0];
+---
+<Base title={area.title} description={`${area.title}: ${some}. Length, difficulty, dogs, bicycles, maps, and regulations.`} ground="cream">
+  <Head title={area.title} long lead="Always check trail descriptions for regulations and seasonal closings on open trails." up={['Trail Finder', '/trails/']}>
+    <a class="button arrow" href="/trails/trail-conditions/">Check trail conditions</a>
+    <a class="plain" href={map}>Map of these trails (Google Maps)</a>
+  </Head>
+  <div class="wrap area">
+    <TrailTable trails={trails} label={area.title} />
+    <p class="after">For wilderness areas, camping is prohibited within 200 feet from any water or trail. Read the trail description for more details.</p>
+  </div>
+</Base>

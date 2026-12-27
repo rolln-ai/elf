@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import Sec from '../../components/Sec.astro';
+import site from '../../content/site.json';
+---
+<Base title="Contact PWV" description="Send a message to Poudre Wilderness Volunteers about membership, donations, trails, Kids in Nature, or a company workday.">
+  <Head title="Contact PWV" lead="Choose what your message is about, and it goes to the right people.">
+    <a class="button arrow" href="/contact-us/14-contact-chair/">General Information</a>
+  </Head>
+  <Sec id="topics" title="Contacts">
+    <address slot="act"><strong>Mailing address</strong><br>{site.street}<br>{site.city}</address>
+    <p slot="act">For trail conditions and road closures, call the USFS Visitor Center: <a href={site.visitorCenter.phoneHref}>{site.visitorCenter.phone}</a>.</p>
+    <ul class="dir dir--small">{site.topics.map((t) => <li><a class="arrow" href={`/contact-us/${t.id}/`}>{t.label}</a></li>)}</ul>
+  </Sec>
+</Base>

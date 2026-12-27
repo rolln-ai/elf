@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import Sec from '../components/Sec.astro';
+import site from '../content/site.json';
+---
+<Base title="US Forest Service" description="Call the Fort Collins USFS Visitor Center at 970-295-6600 for trail conditions and road closures before you go." ground="cream">
+  <Head title="US Forest Service" long lead="Before you hike, bike, ride a horse or backpack, we suggest you call the USFS Visitor Center. The helpful staff can give you updates on trail conditions, road closures and other information that will make your trip more enjoyable.">
+    <a class="button" href={site.visitorCenter.phoneHref}>Call {site.visitorCenter.phone}</a>
+    <a class="plain" href={site.links.forestService}>US Forest Service (USFS) website</a>
+  </Head>
+  <Sec id="fort-collins" title="Fort Collins USFS Visitor Center" ground="forest">
+    <img slot="act" src="/news/usfs-fort-collins.webp" width="318" height="181" alt="The entrance to the Forest Service office in Fort Collins." loading="lazy">
+    <p>Arapaho and Roosevelt National Forests & Pawnee National Grassland Visitor Center and Forest Supervisor’s Office</p>
+    <address><a href="https://www.google.com/maps/search/?api=1&query=2150+Centre+Avenue%2C+Building+E%2C+Fort+Collins%2C+CO+80526">2150 Centre Avenue, Building E<br>Fort Collins, CO 80526</a><br><a href={site.visitorCenter.phoneHref}>{site.visitorCenter.phone}</a></address>
+    <p class="spaced">The visitor center is open by appointment Monday thru Friday. Information is available by calling the office at the above number.</p>
+  </Sec>
+  <Sec id="arrowhead" title="Arrowhead Lodge Visitor Center" ground="gold">
+    <img slot="act" src="/news/arrowhead-lodge.webp" width="413" height="195" alt="Arrowhead Lodge, a log building under pines." loading="lazy">
+    <p><strong>The lodge is closed for the season.</strong> The lodge is normally open from Memorial Day through Labor Day.</p>
+    <p>From Fort Collins, take Highway 287 north eleven miles, turn west onto Colorado Highway 14. Travel 34 miles west. The lodge will be on your right. More information can be found on the <a href="https://www.fs.usda.gov/r02/arp/recreation/arrowhead-lodge-visitor-center">USDA website</a>.</p>
+  </Sec>
+  <Sec id="pwv" title="Working together" ground="cream">
+    <p>PWV is a volunteer organization that works closely with the US Forest Service, specifically the Canyon Lakes Ranger District and Pawnee National Grasslands.</p>
+    <p><a class="arrow" href="/join/">Learn how to join PWV</a></p>
+  </Sec>
+</Base>

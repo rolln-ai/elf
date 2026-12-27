@@ -1,0 +1,29 @@
+---
+// The crosscut saw from the approved concept. Pages use it with <svg class="crosscut"><use href="#saw"/></svg>.
+---
+  <svg class="definitions" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- A pair of cutters on either side of a forked raker. -->
+      <g id="teeth">
+        <path fill="currentColor" d="M0 0h40v4l-4 10-4-10-4 10-4-10h-1v5l2 4-5-3-5 3 2-4V4h-1l-4 10L8 4 4 14 0 4Z"/>
+      </g>
+      <g id="cutters">
+        <use href="#teeth"/><use href="#teeth" x="40"/><use href="#teeth" x="80"/>
+        <use href="#teeth" x="120"/><use href="#teeth" x="160"/>
+      </g>
+      <g id="grip" fill="currentColor">
+        <path d="M6 2Q7 0 13 0t7 2l-2 19v19l2 18q-1 3-7 3t-7-3l2-18V21Z"/>
+        <path d="M1 24h24v13H1q-2-6 0-13Z"/>
+        <circle cx="13" cy="30.5" r="3.5" fill="var(--ground)"/>
+      </g>
+      <symbol id="saw" viewBox="0 0 1080 62" preserveAspectRatio="none">
+        <path fill="currentColor" d="M23 19Q540 9 1057 19v18l-17 4H40l-17-4Z"/>
+        <g transform="translate(40 39)">
+          <use href="#cutters"/><use href="#cutters" x="200"/><use href="#cutters" x="400"/>
+          <use href="#cutters" x="600"/><use href="#cutters" x="800"/>
+        </g>
+        <use href="#grip"/>
+        <use href="#grip" transform="translate(1080 0) scale(-1 1)"/>
+      </symbol>
+    </defs>
+  </svg>

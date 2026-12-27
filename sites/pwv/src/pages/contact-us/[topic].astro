@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import MessageForm from '../../components/MessageForm.astro';
+import site from '../../content/site.json';
+export function getStaticPaths() {
+  return site.topics.map((t) => ({ params: { topic: t.id }, props: { t } }));
+}
+const { t } = Astro.props as { t: { id: string; label: string; lead?: string } };
+const membership = t.id.startsWith('3-');
+---
+<Base title={t.label} description={`Send a message to Poudre Wilderness Volunteers: ${t.label}.`}>
+  <div class="wrap head contact">
+    <a class="up" href="/contact-us/">Contact PWV</a>
+    <h1 class:list={['h1', t.label.length > 14 && 'h1--long']}>{t.label}</h1>
+    <div class="grid contact__grid">
+      <div class="intro">
+        {membership && <p>Recruitment for new Poudre Wilderness Volunteers opens January through early March of each year with an online application process.</p>}
+        {t.lead && <p>{t.lead}</p>}
+        {membership && <a class="arrow" href="/join/">How to join</a>}
+        {t.id.startsWith('12-') && <p>For trail conditions and road closures, call the USFS Visitor Center: <a href={site.visitorCenter.phoneHref}>{site.visitorCenter.phone}</a>.</p>}
+        <address><strong>Mailing address</strong><br>{site.street}<br>{site.city}</address>
+      </div>
+      <div class="detail"><MessageForm topic={t.id} /></div>
+    </div>
+  </div>
+</Base>

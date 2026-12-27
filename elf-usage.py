@@ -748,6 +748,7 @@ def main() -> int:
         paths.append(path)
         if sep and role in ROLES:
             path_ctx[path] = {"role": role, "windows": None, "harness": T3_HARNESS}
+            session_threads.setdefault(session_key(path, "codex" if "codex" in str(path) else "claude"), {"threadId": None, "title": None, "role": role})
     missing: list[str] = []
     spec_by_id = {t["id"]: t for t in args.threads}
     thread_rows: list[dict[str, Any]] = []
